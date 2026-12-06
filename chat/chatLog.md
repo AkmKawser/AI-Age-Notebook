@@ -3525,3 +3525,21 @@ This file records the chronological session log of all user requests, architectu
   - No document changes. The remaining patterns are on hold.
 - **Agent Response**:
   - Asked what should change in the MVC sample before approval.
+
+
+---
+
+## 📅 Session 154: Universal Rules Audit & Non-Destructive Application on Tab `t.logrt8pr6i27` (`1. Architectural Styles`)
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *"check the universal rule and apply it on here https://docs.google.com/document/d/1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY/edit?tab=t.logrt8pr6i27#heading=h.ka4d5p55sxpy"*
+- **Agentic Log**:
+  - Performed mandatory live pre-read (`gdocs readonly structure`, `dump-body`, `read --json` on `t.logrt8pr6i27`, **Rule 22**: `220` elements, `endIndex: 29416`, `0` comments).
+  - Audited all applicable Universal Rules:
+    - **Passing**: **Rule 9** (no `3-Tier LLD Mapping (Java 21 -> UML -> JVM Heap State)`), **Rule 18** (`0` ASCII diagrams), **Rule 19** (`9/9` images `CENTER`-aligned; Tables `1–7` at `698.0pt` full-canvas width and Table `8` at `695.2pt` with `prev_align=CENTER`).
+    - **Applied Non-Destructively (Rules 6, 7, 21, 23)**: Inserted `8` descending-index blocks (`29415` → `1354`) adding Plain-English Intuition, everyday analogies, and Real-World Failure Modes across all 7 styles (`2.1–2.7`, **Rule 6**) plus a formal `5. Source Attribution & References` section (`Head First Software Architecture`, `Fundamentals of Software Architecture`, `Software Architecture: The Hard Parts`, **Rule 7**), matching `spaceBelow: 10pt`, `BULLET_DISC_CIRCLE_SQUARE`, and bold lead-ins without modifying any existing content or tables.
+    - **Flagged for HITL (Rules 20, 21, 23)**: Existing top list `[4..10]` styled as `HEADING_2`, `2.2` & `2.3` styled as `HEADING_1` instead of `HEADING_3`, `9` empty newline headings, Table `8` at `695.2pt` (vs `698.0pt`), and missing `.svg` companions locally under `1. Architecture Styles/output/query_Architecture_Styles/images/` (**Rule 20**).
+  - Verified live state after edits, ran `python engine/scripts/audit_rendering.py`, logged Session 154 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Universal Rules 1–3.
+- **Agent Response**:
+  - Delivered the Universal Rules audit summary, confirmed non-destructive application of Rules `6` and `7`, and listed HITL-gated style/local-SVG items.
