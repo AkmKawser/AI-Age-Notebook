@@ -245,6 +245,45 @@ These rules are permanent operational constraints. The agent must enforce them p
   1. **Preserve Existing Formatting Untouched**: Never run `update-table` (which clones Row 0's header style onto all data rows), `auto-fit-tables` on already-formatted tables, or global style overrides over existing user-formatted sections/headings/tables without explicit user request.
   2. **Match Existing Typography & Structure on New Additions**: Before inserting new sections or rows, inspect the live doc's `namedStyleType` hierarchy, paragraph spacing (`spaceBelow` / `spaceAbove`), bullet presets, inline bold lead-ins, and table cell styles (background colors, borders, alignments, font sizes, bolding, column widths), and apply the exact same styling to the newly added content.
 
+### Rule 24: Always Respond in English
+- **Directive**: Reply to the user in English, even when the user writes in Bengali. Write study notes in simple English unless the user asks otherwise.
+
+### Rule 25: Architecture Pattern Study Note Standard (Zero to Advanced)
+- **Directive**: Architecture pattern notes must take an absolute beginner to an advanced level from one note.
+- **Scope**:
+  1. Architecture patterns only. General system design basics (such as DNS or IP) belong in their own tabs.
+  2. Write everything in one tab ("Architecture Patterns: Zero to Advanced" in the `System Design` Google Doc). The original patterns tab stays unchanged and supplies the list and order of patterns.
+  3. Cover every pattern in the original tab, then add important missing ones.
+  4. Show one pattern for approval before writing the next ones. MVC is the sample for depth, structure and style.
+- **Required Structure for Every Pattern (in this order)**:
+  1. One-line summary.
+  2. Where it fits in system design (requirements, high-level design, application architecture, low-level design), with the current level highlighted.
+  3. Where a software engineer applies it: frameworks, tools, typical jobs, how to recognise it, and where it is not the main choice.
+  4. Basics: every term explained before it is used.
+  5. What the pattern means.
+  6. The problem it solves, told as a detailed story.
+  7. Real-life analogy.
+  8. The parts (table and diagram), then each part in detail.
+  9. How the parts cooperate, step by step, with a sequence diagram.
+  10. What happens behind the scenes in a real framework.
+  11. Code example, explained line by line.
+  12. Error handling and testing.
+  13. Going deeper (advanced points).
+  14. Common beginner mistakes.
+  15. Comparison with similar patterns.
+  16. When to use it, when to avoid it, trade-offs and real tools.
+  17. Interview questions with answers.
+  18. Check-yourself questions with answers.
+  19. Source attribution (Rule 7).
+- **Depth**: Explain in full paragraphs with reasons and examples, not only short bullet points. Do not repeat the same point in different sections.
+
+### Rule 26: Colourful Professional Formatting, Spacing and Diagram Quality for Study Notes
+- **Directive**: Study notes must look professional, colourful and enjoyable to read. This applies to the agent's own new note content; Rules 21 and 23 still protect existing user content.
+- **Formatting**: Title banner; clear, coloured heading levels; full-width tables with a coloured header row, light body tint and comfortable cell padding; highlighted callouts; code in a styled code box.
+- **Spacing**: Clear space above headings, tight lists, equal space around diagrams and tables, no space gaps inside code blocks, and no large blank gaps. Check spacing after every write.
+- **Diagrams**: Colourful, graphical, at least 3840 px wide, centred. Look at every image before inserting it and reject clipped or overlapping text.
+- **Honest Reporting**: State what was not done or not checked.
+
 ---
 
 ## 🏛️ 2. Finalized Repository Architecture & Output Guidelines (Learning-Roadmap Architecture)

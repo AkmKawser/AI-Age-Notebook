@@ -3472,3 +3472,17 @@ This file records the chronological session log of all user requests, architectu
   - Consolidated the requirements gathered in Sessions 154-163 into one reusable prompt.
 - **Agent Response**:
   - Showed the prompt in chat.
+
+
+---
+
+## 📅 Session 165: Added Study Note Rules to universal_rules.md
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *@"chat/universal_rules.md" update this .md file accordingly*
+- **Agentic Log**:
+  - Read the rules file and added Rules 24, 25 and 26 from the consolidated requirements prompt. No existing rule was changed or removed.
+  - Ran the rendering audit, committed and pushed.
+- **Agent Response**:
+  - Reported the three new rules and the conflict between Rule 17.7 (animated SVG diagrams) and the current static MVC diagrams, and asked which should apply.
