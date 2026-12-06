@@ -100,7 +100,7 @@ The waiter does not cook, and the chef does not take orders at the table.
 | View | Displays the data | Decide business rules |
 | Controller | Receives input, calls the model, picks the view | Contain heavy business logic |
 
-![MVC parts and how they talk](images/13-mvc-parts.svg)
+![MVC parts and how they talk](images/15-mvc-parts-colour.svg)
 
 ---
 
@@ -135,7 +135,7 @@ Example: a user presses **Place Order**.
 5. The controller chooses the confirmation view and gives it the order.
 6. The view builds the page, and the user sees "Order confirmed".
 
-![Place order sequence](images/14-mvc-sequence.svg)
+![Place order sequence](images/16-mvc-sequence-colour.svg)
 
 ---
 

@@ -3445,3 +3445,17 @@ This file records the chronological session log of all user requests, architectu
   - Inserted "Where does MVC fit in system design?" with a four-level table; mirrored into `005_mvc_beginner_sample.md`.
 - **Agent Response**:
   - Reported the changes and asked for approval to replace the two diagrams.
+
+
+---
+
+## 📅 Session 163: Replaced MVC Diagrams with Colour Versions
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *"Yes, replace both"*
+- **Agentic Log**:
+  - Fresh live read; with approval (Rule 21), replaced the two diagrams in tab `t.2x5ix85h4e1i` with `15-mvc-parts-colour` and `16-mvc-sequence-colour`, centred. Old image files stay in the repository.
+  - Updated the image links in `005_mvc_beginner_sample.md`.
+- **Agent Response**:
+  - Reported the replacement and asked whether the MVC sample is approved for the remaining patterns.
