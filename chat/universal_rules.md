@@ -181,7 +181,7 @@ These rules are permanent operational constraints. The agent must enforce them p
   7. **Universal Diagram Archetype Policy (Mandatory Claude Animated SVG)**:
      - Moving forward, **ALL diagrams created across the repository MUST use this Canonical Claude Animated SVG format** adhering to the respective archetype in [`architecture/diagram_style_guide.md`](../architecture/diagram_style_guide.md) (Horizontal Pipeline, Sequence Diagram, Topology, or State Machine).
      - Static Mermaid diagrams are preserved as companion text-mode code representations, but the primary pedagogical visualization asset must always be the theme-adaptive, animated standalone SVG.
-     - **Google Docs Exception**: Google Docs cannot show an animated SVG as an inline image, so documents there use static high-resolution PNGs (Rules 19 and 20). The repository files keep the animated SVG as the primary diagram.
+     - **Animated SVGs Only for `.md` Work**: When the user asks for work on a document (such as a Google Doc), do **not** create animated SVGs; use static high-resolution PNGs (Rules 19 and 20). Create animated SVGs only when the user says they want to work with `.md` files. This overrides Rule 17 for document work.
 
 ### Rule 18: Strict Prohibition of ASCII Diagrams (Mandatory Graphical Diagrams Only)
 - **Directive**: The creation, generation, or embedding of ASCII text diagrams (e.g., text boxes constructed with `+---+`, `| |`, `+===+`, `┌───┐`, `└───┘`, `-->`, or Unicode box-drawing characters inside code fences or blockquotes) is **STRICTLY AND PERMANENTLY PROHIBITED** across the entire repository.

@@ -3499,3 +3499,16 @@ This file records the chronological session log of all user requests, architectu
   - Added the Google Docs exception under Rule 17.7 in `universal_rules.md`; ran the audit, committed and pushed.
 - **Agent Response**:
   - Confirmed the exception and noted that the MVC sample still has no animated SVG diagrams in the repository.
+
+
+---
+
+## 📅 Session 167: Animated SVGs Only for .md Work
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *Add a rule: when asked to work on a document, no animated SVGs are needed; make them only when I say I want to work with .md files.* (Original in Bengali.)
+- **Agentic Log**:
+  - Replaced the Google Docs exception under Rule 17.7 with the new condition; ran the audit, committed and pushed. No animated SVGs created.
+- **Agent Response**:
+  - Confirmed the rule and asked again whether the MVC sample is approved for the remaining patterns.
