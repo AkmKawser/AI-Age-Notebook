@@ -3664,3 +3664,16 @@ This file records the chronological session log of all user requests, architectu
   - Removed Modular Monolith (6.8) from the draft catalog because it is an architecture style covered in the styles tab. Rechecked for gaps and proposed four more patterns. No document changes.
 - **Agent Response**:
   - Showed the corrected catalog changes and asked for approval.
+
+
+---
+
+## 📅 Session 178: No More Pushing
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *"you dont have to push to github. dont do it."*
+- **Agentic Log**:
+  - Saved the preference to memory. This session entry is committed locally and not pushed. Rule 3 in `universal_rules.md` is unchanged and now conflicts with this instruction.
+- **Agent Response**:
+  - Confirmed, and asked whether to update Rule 3.
