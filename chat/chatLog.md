@@ -3486,3 +3486,16 @@ This file records the chronological session log of all user requests, architectu
   - Ran the rendering audit, committed and pushed.
 - **Agent Response**:
   - Reported the three new rules and the conflict between Rule 17.7 (animated SVG diagrams) and the current static MVC diagrams, and asked which should apply.
+
+
+---
+
+## 📅 Session 166: Google Docs Exception to Rule 17.7
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *"Yes, add it"*
+- **Agentic Log**:
+  - Added the Google Docs exception under Rule 17.7 in `universal_rules.md`; ran the audit, committed and pushed.
+- **Agent Response**:
+  - Confirmed the exception and noted that the MVC sample still has no animated SVG diagrams in the repository.
