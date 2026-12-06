@@ -3388,3 +3388,17 @@ This file records the chronological session log of all user requests, architectu
   - No Google Doc change; replacing or removing content needs approval (Rules 4, 21).
 - **Agent Response**:
   - Acknowledged the wrong scope, restated the requirement, proposed a per-pattern layout and formatting standard, and asked which tab should hold the result.
+
+
+---
+
+## 📅 Session 159: MVC Beginner Sample in the New Tab
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *"A, the new tab"* (approving replacement of the Level 0 text in that tab)
+- **Agentic Log**:
+  - Fresh live read of tab `t.2x5ix85h4e1i`; deleted the Level 0 text and images there (approved) and inserted a formatted MVC sample with headings, bullets, three tables and two diagrams.
+  - Added `005_mvc_beginner_sample.md`; updated `README.md`, `index.md`, `topics/outline/outline.md`. `004` is kept in the repository.
+- **Agent Response**:
+  - Reported the sample and asked whether its depth and formatting are approved before writing the remaining patterns.
