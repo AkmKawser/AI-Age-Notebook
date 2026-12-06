@@ -3320,3 +3320,16 @@ This file records the chronological session log of all user requests, architectu
   - Scanned the tab for coverage gaps and prepared three structural options.
 - **Agent Response**:
   - Listed candidate missing patterns and offered: (A, recommended) new beginner-to-advanced tab with the old tab untouched; (B) additive insertions into the current tab; (C) in-place rewrite requiring replacement approval. Awaiting the user's choice.
+
+
+---
+
+## 📅 Session 155: Language Preference — English Replies
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *"plz respond in english always"*
+- **Agentic Log**:
+  - Saved the preference to agent memory. No Google Doc or manual changes.
+- **Agent Response**:
+  - Confirmed English replies from now on, restated options A (new tab, recommended), B (additive insertions), C (in-place rewrite), and asked the user to pick.
