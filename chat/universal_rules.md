@@ -285,6 +285,15 @@ These rules are permanent operational constraints. The agent must enforce them p
 - **Diagrams**: Colourful, graphical, at least 3840 px wide, centred. Look at every image before inserting it and reject clipped or overlapping text.
 - **Honest Reporting**: State what was not done or not checked.
 
+### Rule 27: Always Expand and Write in Ultra Detail
+- **Directive**: Always expand explanations and write in ultra detail, without waiting to be asked. This is a general rule for all notes and explanatory content the agent writes for the user.
+- **Mandatory Practice**:
+  1. Explain every concept in full paragraphs: what it is, why it exists, how it works step by step, what happens internally, with at least one concrete example.
+  2. Cover advanced points, edge cases, failure cases and trade-offs, not only the basics.
+  3. Explain every code example line by line.
+  4. Never make a later topic shorter or shallower than an earlier approved one.
+  5. Add depth, not repetition (Rule 25).
+
 ---
 
 ## 🏛️ 2. Finalized Repository Architecture & Output Guidelines (Learning-Roadmap Architecture)

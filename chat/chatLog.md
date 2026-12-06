@@ -3585,3 +3585,16 @@ This file records the chronological session log of all user requests, architectu
   - Updated `README.md`, `index.md` and `topics/outline/outline.md`. The Vue code was not run.
 - **Agent Response**:
   - Reported the MVVM note and asked for approval before writing MVP.
+
+
+---
+
+## 📅 Session 172: Ultra-Detail Rule
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *"Make it a general rule to always expand it and write in ultra detail."*
+- **Agentic Log**:
+  - Added Rule 27 to `universal_rules.md`; ran the audit, committed and pushed. No document changes.
+- **Agent Response**:
+  - Confirmed the rule and asked whether to expand MVVM to that standard now.
