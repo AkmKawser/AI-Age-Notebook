@@ -3570,3 +3570,18 @@ This file records the chronological session log of all user requests, architectu
   - Recorded the formatting approval. No document changes.
 - **Agent Response**:
   - Asked whether to start the next pattern from the original tab.
+
+
+---
+
+## 📅 Session 171: MVVM Study Note
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *"Yes, write MVVM"*
+- **Agentic Log**:
+  - Wrote `006_mvvm.md`, rendered two colour diagrams (`01-the-three-parts`, `02-how-the-parts-cooperate`) and viewed both.
+  - Fresh live read; appended MVVM after MVC in tab `t.2x5ix85h4e1i` with tables, images and formatting. MVC text and the original patterns tab verified unchanged.
+  - Updated `README.md`, `index.md` and `topics/outline/outline.md`. The Vue code was not run.
+- **Agent Response**:
+  - Reported the MVVM note and asked for approval before writing MVP.
