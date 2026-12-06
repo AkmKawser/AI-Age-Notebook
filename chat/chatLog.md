@@ -3375,3 +3375,16 @@ This file records the chronological session log of all user requests, architectu
   - Filled tab `t.2x5ix85h4e1i` with the Level 0 text, headings and 12 centred images. Verified by live read: 12 images on their own lines; old tab `t.xlbamg66amln` text unchanged.
 - **Agent Response**:
   - Reported Level 0 as delivered and asked whether it is easy enough before writing Level 1.
+
+
+---
+
+## 📅 Session 158: Level 0 Rejected — Scope and Formatting Correction
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *"আসলে I disagree with what you have done. আমি আসলে এভাবে চাই নাই। ... আমি জাস্ট আর্কিটেকচারাল প্যাটার্নের ব্যাপারে বিস্তারিত ডিটেইল একদম বিগিনার ফ্রেন্ডলি হিসেবে জানতে চাচ্ছিলাম।"* (Summary: only architecture patterns, no general system design basics; everything in one tab; detailed basics before each concept; professional formatting.)
+- **Agentic Log**:
+  - No Google Doc change; replacing or removing content needs approval (Rules 4, 21).
+- **Agent Response**:
+  - Acknowledged the wrong scope, restated the requirement, proposed a per-pattern layout and formatting standard, and asked which tab should hold the result.
