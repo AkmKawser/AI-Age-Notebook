@@ -2,6 +2,23 @@
 
 **In one line:** MVC splits an application into three parts: one holds the data and rules, one shows them, and one handles what the user does.
 
+## Where does MVC fit in system design?
+
+System design is decided level by level, from the whole system down to single classes. MVC belongs to level 3: you use it after you know which applications you are building, and before you write the individual classes.
+
+| Design level | What you decide there | Examples |
+|---|---|---|
+| 1. Requirements | What the system must do, and for how many users | Place orders; 10,000 visitors a day |
+| 2. High-level design | Which applications, databases and servers exist, and how they talk | Monolith or microservices, load balancer, cache |
+| **3. Application architecture (you are here)** | How the code inside one application is organised | MVC, layered, hexagonal |
+| 4. Low-level design | How single classes and objects work together | Strategy, Factory, Observer |
+
+**You work with MVC when:** you start a new web application, add a feature or page to one, or review where a piece of code should live.
+
+**What MVC does not decide:** how many servers you need, which database to use, or how to handle more traffic. Those belong to level 2.
+
+**Example:** in an online shop, level 2 says there is one web application and one database. Level 3 says that inside the web application, the order screen is handled by a controller, a model and a view.
+
 ## Where will you use MVC as a software engineer?
 
 You will meet MVC mainly when you build an application that receives user actions, works with data and shows a result. Many web frameworks already set it up for you.

@@ -3429,3 +3429,19 @@ This file records the chronological session log of all user requests, architectu
   - Fresh live read; insert-only paragraph explanations into tab `t.2x5ix85h4e1i` (meaning of MVC, deeper problem story, cooperation of parts, framework request journey, service and repository, code walkthrough, error handling, testing, interview questions). Mirrored into `005_mvc_beginner_sample.md`.
 - **Agent Response**:
   - Reported the additions and asked whether this depth is now sufficient.
+
+
+---
+
+## 📅 Session 162: Colourful Formatting, Spacing Fix and System Design Placement
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *Use maximum professional, colourful formatting with beautiful tables and high-quality images.* (Original in Bengali.)
+  > *Fix the spacing between lines and blocks, and explain first where this topic fits in system design.* (Original in Bengali.)
+- **Agentic Log**:
+  - Styled tables, headings, callouts and the code block in tab `t.2x5ix85h4e1i`; rendered colourful diagrams `15-mvc-parts-colour` and `16-mvc-sequence-colour` (not yet inserted; replacing the current images needs approval).
+  - Fresh live read; set spacing around headings, lists, images, tables and code (nothing deleted).
+  - Inserted "Where does MVC fit in system design?" with a four-level table; mirrored into `005_mvc_beginner_sample.md`.
+- **Agent Response**:
+  - Reported the changes and asked for approval to replace the two diagrams.
