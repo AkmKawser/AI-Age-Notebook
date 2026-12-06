@@ -3305,3 +3305,18 @@ This file records the chronological session log of all user requests, architectu
   - Audited rendering via `python engine/scripts/audit_rendering.py`, logged Session 153 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Universal Rules 1–3.
 - **Agent Response**:
   - Explained why the Controller implements/exposes an API endpoint rather than being the API itself, using the restaurant menu vs. waiter analogy and framework/architecture mappings.
+
+
+---
+
+## 📅 Session 154: Planning — Beginner-to-Advanced Rework of the Architecture Patterns Tab
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *"এখানে আমার যে প্রবলেমটা সেটা হচ্ছে আমি চাচ্ছিলাম যে এটা একদমই অ্যাবসোলিউট বিগিনার ফ্রেন্ডলি হোক। আমি চাই যে এই একটা নোট পড়ে আমি একদম অ্যাডভান্স লেভেলে চলে যাই। বাট আসলে আমার সিস্টেম ডিজাইন সম্পর্কে কোনো আইডিয়া নাই। সো আমি চাই যে এই নোটটাকে এমনভাবে মডিফাই করা হোক যেন একদম অ্যাবসোলিউট বিগিনার যার আসলে কোনো আইডিয়াই নাই, কিচ্ছু জানে না, সে যেন সিস্টেম ডিজাইন সম্পর্কে একদম অ্যাডভান্স লেভেলের নলেজ নিতে পারে। তাই আমি চাই এই নোটটাকে এমনভাবে সাজানো হোক এবং এই নোটে যদি আর কোনো ডিজাইন মানে হচ্ছে আর যদি কোনো আর্কিটেকচারাল প্যাটার্ন বাকি থাকে সেগুলো যেন অ্যাড করা হয়। তবে এখানে যে বিষয়গুলো আমি আপনাকে একটা ইউনিভার্সাল রুলস দিচ্ছি, সেই ইউনিভার্সাল রুলসটা ফলো করে এটা অ্যাড করতে হবে। আমি সেই ইউনিভার্সাল রুলসের এমডি ফাইলটা আমি আপনাকে এখন পেস্ট করছি।"*
+  > Follow-up: attached `chat/universal_rules.md`.
+- **Agentic Log**:
+  - Read `chat/universal_rules.md`; performed a live read of tab `t.xlbamg66amln` (Rule 22). No Google Doc content was changed (Rules 4, 21).
+  - Scanned the tab for coverage gaps and prepared three structural options.
+- **Agent Response**:
+  - Listed candidate missing patterns and offered: (A, recommended) new beginner-to-advanced tab with the old tab untouched; (B) additive insertions into the current tab; (C) in-place rewrite requiring replacement approval. Awaiting the user's choice.
