@@ -40,6 +40,8 @@ The waiter does not cook, and the chef does not take orders at the table.
 
 ![MVC parts and how they talk](images/13-mvc-parts.svg)
 
+---
+
 ## How it works, step by step
 
 Example: a user presses **Place Order**.
@@ -52,6 +54,8 @@ Example: a user presses **Place Order**.
 6. The view builds the page, and the user sees "Order confirmed".
 
 ![Place order sequence](images/14-mvc-sequence.svg)
+
+---
 
 ## Going deeper
 
