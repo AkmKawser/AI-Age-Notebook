@@ -39,6 +39,14 @@ You will meet MVC mainly when you build an application that receives user action
 - **Framework:** ready-made code that gives your project a structure, so you fill in your own parts.
 - **Route:** a rule that says which code handles which address, for example /orders.
 
+## What MVC really means
+
+MVC is not a library you install. It is a decision about where each piece of code should live. Whenever you write a line of code in a web application, you can ask three questions. Is this line about showing something? Then it belongs to the view. Is it about understanding what the user wants? Then it belongs to the controller. Is it about the truth of the business, such as what is allowed and how a value is calculated? Then it belongs to the model.
+
+The idea is called separation of concerns. A concern is one kind of worry. How a page looks is one worry, and how a discount is calculated is a different worry. They change for different reasons and are often changed by different people, so keeping them apart means that a change in one is less likely to break the other.
+
+MVC is old. Trygve Reenskaug described it in the late 1970s while working with the Smalltalk language at Xerox PARC, for desktop programs. Web frameworks later adapted it, which is why web MVC behaves a little differently from the original.
+
 ## The problem
 
 Imagine one file that draws the order page, checks the stock, calculates the price and saves the order. It works at first. Later:
@@ -48,6 +56,14 @@ Imagine one file that draws the order page, checks the stock, calculates the pri
 - Testing one rule means opening the whole screen.
 
 The root cause is that **how it looks** and **what it decides** are mixed together.
+
+## The same problem, in more detail
+
+Suppose your first version of the Place Order page is a single file. At the top it reads the form. In the middle it opens the database, reads the stock, multiplies price by quantity and adds tax. At the bottom it prints HTML. For one developer and one page, this is quick.
+
+Now the shop grows. The cart page also needs the total, so you copy the calculation. The mobile app needs it too, so you copy it again. One day the tax rate changes. You update two copies and forget the third. Customers now see one price in the app and another on the website. The bug did not come from difficult mathematics. It came from the same rule living in three places.
+
+With MVC the calculation lives once, in the model. The website controller and the mobile app controller both ask the same model. Changing the tax rate means changing one place.
 
 ## Real-life analogy
 
@@ -85,6 +101,12 @@ The view turns data into something a person or program can read: an HTML page, a
 
 The controller is the traffic officer. It reads the input, checks that it is in the right form, asks the model to act and picks the reply. A healthy controller method is short.
 
+## How the parts cooperate
+
+The three parts are not equals who all talk freely. The direction matters. The controller depends on the model, because it must call it. The view depends on the data it is asked to show. The model depends on neither of them. If you open a model class and find words like button, page, HTML or HTTP request, something has leaked into the wrong place.
+
+A useful way to check your design is to imagine replacing one part. Replacing the view, for example turning an HTML page into JSON for a mobile app, should leave the model untouched. Replacing the controller, for example accepting orders from a command line tool instead of a browser, should also leave the model untouched. If the model has to change in either case, the separation is not clean.
+
 ## How it works, step by step
 
 Example: a user presses **Place Order**.
@@ -99,6 +121,22 @@ Example: a user presses **Place Order**.
 ![Place order sequence](images/14-mvc-sequence.svg)
 
 ---
+
+## What happens inside a web framework
+
+When you press Place Order, more happens than the six steps above show. Here is the longer journey in Spring Web MVC. Other frameworks follow a similar idea with different names.
+
+First, the browser sends an HTTP request: the method POST, the address /orders, and the form values. Second, one central component of Spring, called DispatcherServlet, receives every request. It is a front controller: a single entrance that decides who should handle what. Third, it looks at the address and the method and finds your controller method. Fourth, it converts the text from the form into Java values, such as a number for the quantity.
+
+Fifth, your controller method runs and calls the service. The service checks the stock, calculates the total and asks a repository to save the order. Sixth, the controller returns the name of a view. Seventh, Spring finds the template with that name, fills it with the data and sends the finished HTML back to the browser.
+
+You write only a few of these pieces yourself: the controller, the model classes and the template. The framework does the routing and the conversion for you. This is why beginners often use MVC for months without noticing it.
+
+## Where the service and repository fit
+
+Many beginners ask: if there are only three parts, what are service and repository? They are not a fourth and fifth letter. They are subdivisions of the model side. An entity describes a thing, such as an Order with its items and total. A service performs a business action, such as placing an order, which may involve several entities. A repository saves and loads entities, so that the rest of the code does not need to write database queries.
+
+For a small application one class per topic may be enough. As rules grow, this split keeps each class small and easy to test.
 
 ## See it in code
 
@@ -122,6 +160,22 @@ class OrderController {
 
 - The controller does not check the stock itself. OrderService does.
 - The word Model in the method parameters is a Spring container for passing data to the view. It is not the whole model of MVC.
+
+## Understanding the code line by line
+
+The annotation @Controller tells Spring that this class handles web requests. The field orders holds the service, and the constructor receives it from outside instead of creating it. This is called dependency injection, and it lets a test pass in a fake service.
+
+The annotation @PostMapping connects the method to POST requests for /orders. Each @RequestParam takes one value from the form. The call orders.create is the only line where business work happens, and it happens outside the controller. The call data.addAttribute hands the result to the view. The returned text is not shown to the user; it is the name of the template to use.
+
+## What if something goes wrong?
+
+Suppose the item is out of stock. The service should refuse the order, usually by returning a failure result or raising an error with a clear meaning. The controller then chooses a different view, such as the order form with a message. Notice the division of work: the model decides that the order is not allowed, the controller decides which reply to give, and the view decides how the message looks.
+
+Input checking also has two levels. The controller checks the form of the input, for example that quantity is a number. The model checks the meaning, for example that enough items are in stock.
+
+## Testing each part
+
+Because the model knows nothing about screens, you can test it by calling its methods directly: create an order for more items than exist and confirm that it is refused. A controller test uses a fake service and checks that the right view name comes back. A view is usually checked by looking at the page or with browser tests, which are slower. The clearer the separation, the more of your rules you can test quickly.
 
 ## Going deeper
 
@@ -160,6 +214,20 @@ class OrderController {
 | Designers and developers can work in parallel | Too much structure for very small apps |
 
 **Real tools:** Spring Web MVC (Java), Ruby on Rails, ASP.NET Core MVC, Laravel (PHP).
+
+## Questions an interviewer may ask
+
+### Is MVC an architecture pattern or a design pattern?
+
+You will find both descriptions. It organises the presentation side of an application, so it is usually classed as an architecture pattern for the user interface. Internally it often uses design patterns.
+
+### Is MVC the same as three-tier or layered architecture?
+
+No. Layered architecture divides the whole application into layers such as presentation, business and data, where a request passes down through them. MVC mainly describes how the presentation side cooperates with the model. A real application often uses both.
+
+### Does a REST API have a view?
+
+There is no page, but the shape of the JSON reply plays the same role: it is how the result is presented to whoever asked.
 
 ## Check yourself
 

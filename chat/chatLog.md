@@ -3416,3 +3416,16 @@ This file records the chronological session log of all user requests, architectu
   - Mirrored the additions into `005_mvc_beginner_sample.md`.
 - **Agent Response**:
   - Reported the additions and asked whether this depth is the standard for the other patterns.
+
+
+---
+
+## 📅 Session 161: Detailed Explanations Added to MVC
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *"I mainly want more detail; detail and detailed explanation are lacking."* (Original in Bengali.)
+- **Agentic Log**:
+  - Fresh live read; insert-only paragraph explanations into tab `t.2x5ix85h4e1i` (meaning of MVC, deeper problem story, cooperation of parts, framework request journey, service and repository, code walkthrough, error handling, testing, interview questions). Mirrored into `005_mvc_beginner_sample.md`.
+- **Agent Response**:
+  - Reported the additions and asked whether this depth is now sufficient.
