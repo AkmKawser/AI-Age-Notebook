@@ -3512,3 +3512,16 @@ This file records the chronological session log of all user requests, architectu
   - Replaced the Google Docs exception under Rule 17.7 with the new condition; ran the audit, committed and pushed. No animated SVGs created.
 - **Agent Response**:
   - Confirmed the rule and asked again whether the MVC sample is approved for the remaining patterns.
+
+
+---
+
+## 📅 Session 168: MVC Sample Not Yet Approved
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *"Not yet"*
+- **Agentic Log**:
+  - No document changes. The remaining patterns are on hold.
+- **Agent Response**:
+  - Asked what should change in the MVC sample before approval.
