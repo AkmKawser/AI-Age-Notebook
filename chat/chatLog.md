@@ -3402,3 +3402,17 @@ This file records the chronological session log of all user requests, architectu
   - Added `005_mvc_beginner_sample.md`; updated `README.md`, `index.md`, `topics/outline/outline.md`. `004` is kept in the repository.
 - **Agent Response**:
   - Reported the sample and asked whether its depth and formatting are approved before writing the remaining patterns.
+
+
+---
+
+## 📅 Session 160: Expanded MVC Sample
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *Make MVC more beginner friendly and detailed; state at the very start where a software engineer applies it (frameworks, practical scope); show a sample.* (Original in Bengali.)
+- **Agentic Log**:
+  - Fresh live read; insert-only edits to tab `t.2x5ix85h4e1i` (no deletions): where-to-apply section with framework table at the top, more basic terms, each part in detail, a Spring code example, common mistakes and a comparison table.
+  - Mirrored the additions into `005_mvc_beginner_sample.md`.
+- **Agent Response**:
+  - Reported the additions and asked whether this depth is the standard for the other patterns.
