@@ -3333,3 +3333,17 @@ This file records the chronological session log of all user requests, architectu
   - Saved the preference to agent memory. No Google Doc or manual changes.
 - **Agent Response**:
   - Confirmed English replies from now on, restated options A (new tab, recommended), B (additive insertions), C (in-place rewrite), and asked the user to pick.
+
+
+---
+
+## 📅 Session 156: Option A Chosen — Outline for New Beginner-to-Advanced Tab
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *"Option A, new tab"*
+- **Agentic Log**:
+  - Checked tooling: no `gdocs` CLI found on PATH or common install folders; the Google Docs connector supports text, table, style and image insertion (images need a public URL). Tab creation not yet verified.
+  - Drafted the outline for approval before writing (Rule 4). No Google Doc content changed.
+- **Agent Response**:
+  - Proposed tab "Architecture Patterns: Zero to Advanced" with Level 0 (foundations), Level 1 (single app), Level 2 (data and scale), Level 3 (distributed communication), Level 4 (resiliency and operations), Level 5 (decomposition, antipatterns, design practice), a fixed per-topic template, and level-by-level delivery starting with Level 0. Awaiting approval.
