@@ -3543,3 +3543,17 @@ This file records the chronological session log of all user requests, architectu
   - Verified live state after edits, ran `python engine/scripts/audit_rendering.py`, logged Session 154 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Universal Rules 1–3.
 - **Agent Response**:
   - Delivered the Universal Rules audit summary, confirmed non-destructive application of Rules `6` and `7`, and listed HITL-gated style/local-SVG items.
+
+
+---
+
+## 📅 Session 169: MVC Formatting Fix
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *"Fix the formatting"*
+- **Agentic Log**:
+  - Fresh live read; one write was rejected because the Architecture Styles tab had changed, so the tab was re-compared and the write retried.
+  - In tab `t.2x5ix85h4e1i` only: coloured section and sub-section headings, coloured lead-in labels, alternating table rows, bold coloured first column, cell padding. No text changed.
+- **Agent Response**:
+  - Reported the formatting and asked whether the MVC sample is approved.
