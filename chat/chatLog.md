@@ -4384,3 +4384,56 @@ This file records the chronological session log of all user requests, architectu
   - Audited rendering via `python engine/scripts/audit_rendering.py`, logged Session 158 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Rules 1–3.
 - **Agent Response**:
   - Reported the exact diff between `universal_rules.bak3.md` and `universal_rules.md` in English (Rule 24) and confirmed deletion of the `.bak3` file with zero missing content.
+
+
+---
+
+## 📅 Session 159: Auditing `Security_and_IAM` Tab (`t.gxuw2zdfib3o`) Against `universal_rules.md` (`Rules 1–53`)
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"check this note : https://docs.google.com/document/d/1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY/edit?tab=t.gxuw2zdfib3o#heading=h.o3hqog1nbsls also check universal riules .md file"*
+- **Agentic Log**:
+  - Read [`chat/universal_rules.md`](universal_rules.md) (`Rules 1–53`) and performed a live read (`gdocs readonly dump-body` and `gdocs readonly read --json` per **Rule 22**) of tab `t.gxuw2zdfib3o` (`Security and IAM: Catalog and Relations`, `442` elements, `endIndex: 84113`, `0` comments, `7,437` prose words, `54` images, `49` tables).
+  - Resolved `#heading=h.o3hqog1nbsls` to `[3] HEADING_2: 1. Foundations` inside the top catalog.
+  - Audited against all applicable rules (`Rules 9, 18, 19, 25, 37, 44, 48, 50, 53`):
+    - **Passing**: **Rule 9** (`0` 3-Tier LLD / Java 21 / JVM Heap blocks), **Rule 18** (`0` ASCII / raw Mermaid blocks), **Rule 25** (full 21-step structure on `1.1 IAM basics` & `1.2 IdP, PEP and PDP`), **Rule 44** (`0` missing blank lines after all `49` tables), **Rule 48** (`0` `"back end"` / `"front end"` / `"full stack"` misspellings), `0` empty headings, `54/54` images `CENTER`-aligned.
+    - **Violations / Gaps Found**: **Rule 53** (`Security_and_IAM` is still in the ~104–108 MB `System Design` doc rather than its own smaller document), **Rule 19.9** (`Tables 10–44` are `468pt` narrow instead of `698pt`, and `Tables 45–49` have `0pt` widths), **Rule 50** (`9` remaining 1-character unstyled first-letter runs inside tables), and **Rule 37** (`0` `"That is,"` / `"By this I mean,"` / `"In other words,"` unpacking lines across `7,437` prose words).
+  - Appended Session 159 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` **without committing or pushing** per **Universal Rule 28**.
+- **Agent Response**:
+  - Delivered the live Universal Rules audit of `t.gxuw2zdfib3o` (`#heading=h.o3hqog1nbsls`) with passing checks, exact rule violations, and next-step options.
+
+
+---
+
+## 📅 Session 160: Document-Editing Rules Summary & Study of Claude's Styling in `t.gxuw2zdfib3o`
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"আমি এটা ক্লড দিয়ে করছি, তো ক্লডের ইমেজের যে স্টাইলিংটা, এটা তুমি শিখতে পারো পুরো এই নোটের ট্যাবটা ভালোমতো একটু রিড করে। তুমি দেখো তো ও কিভাবে করে কাজগুলো। আর সেগুলো হুবহু কপি করো, নিজের মধ্যে জিনিসগুলো নাও, রপ্ত করো। তারপর এখানে যে বাকি নোটগুলো আছে সেগুলো কম্লিট করতে হবে। এখানে কিছু নোট আছে অলরেডি কম্লিట్ করা, তুমি সেগুলো ভালোমতো আগে দেখো। তার আগে তুমি আমাকে একটু বলো যে এই ডকুমেন্ট এডিটিংয়ের উপর কী কী রুলস তুমি ইউনিভার্সাল রুলসে পাইছো?"*
+- **Agentic Log**:
+  - Extracted Claude's exact design tokens and note structure from `live_sec_iam_body.json` (`1.1 IAM basics` & `1.2 IdP, PEP and PDP`):
+    - **H1 Banner**: `#1f3b8a` navy background shading, `22pt` bold white text, `spaceAbove: 30pt`, `spaceBelow: 14pt`.
+    - **H2 Step Headings**: `#f2f5fa` tint shading, `4.5pt` solid `#475469` left border (`padding: 6pt`), `#475469` text, `spaceAbove: 22pt`, `spaceBelow: 10pt`.
+    - **Callout Boxes**: `#fff7d9` warm amber tint, `4pt` solid `#b5540a` left border (`padding: 8pt`), `spaceAbove: 4pt`, `spaceBelow: 10pt`.
+    - **Inline Lead-Ins & Captions**: Deep indigo (`#302e82`) bold lead-in labels; `CENTER`-aligned images (`spaceAbove: 6pt`, `spaceBelow: 2pt`) paired with `10pt` italic `#596678` captions (`spaceBelow: 14pt`).
+    - **Tables**: `#475469` dark slate header row, `#ffffff` / light body rows, followed by a blank `NORMAL_TEXT` spacer paragraph.
+  - Checked `1. Foundations` catalog (`1.1` and `1.2` written; `1.3–1.7` and Chapters `2–9` remaining).
+  - Appended Session 160 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` **without committing or pushing** per **Universal Rule 28**.
+- **Agent Response**:
+  - Answered in English (**Rule 24**) listing all document-editing rules from `universal_rules.md`, summarizing Claude's exact styling tokens and 21-step layout learned from `t.gxuw2zdfib3o`, and asking which remaining topic to build next.
+
+
+---
+
+## 📅 Session 161: Codifying Rule 54 & `Claude Styling Using Anti-Gravity` Blueprint in `universal_rules.md`
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"এখন তুমি ক্লডের থেকে যা যা শিখেছো, সেগুলো তুমি এই universal_rules.md ফাইলের মধ্যেই একটা সেকশন রাখো যে Claude Styling Using Anti-Gravity। যখন আমি Anti-Gravity বা Gemini দিয়ে কাজ করবো, তখন তুমি ক্লডের ওই স্টাইলিংগুলা এপ্লাই করবে। ও যেভাবে যেভাবে এনালাইসিস করে, যেভাবে যেভাবে নোটের ব্যাখ্যাগুলো দিয়েছে, সবকিছু ভালোমতো স্টাডি করো, রিড করো, ক্লোন করো। কিভাবে ও কি করছে এ টু জেড, কিভাবে কি করতেছে সবকিছু ভালোমতো শিখো। এখন তোমাকে দিয়ে আমি এগুলো করাবো, ক্লডকে দিয়ে আর করাবো না।"*
+- **Agentic Log**:
+  - Extracted the remaining styling tokens (`Consolas 9pt` teal-bordered `#F2F5F7`/`#0F756E` code boxes, two-pass `#475469`/`#FFFFFF`/`#F2F5FA` table cell formatting with `#302E82` Col 0 bold indigo, `1.1` / `1.2` 21-step pedagogical cadence) from `live_sec_iam_body.json`.
+  - Added **Rule 54** (Category C, **Rule 36** compliant) and **Section 3: `Claude Styling Using Anti-Gravity`** to [`chat/universal_rules.md`](universal_rules.md), documenting the exact RGB/hex palette, borders, padding, font sizes, spacing, two-pass table workflow, conceptual `60%`-sized diagram pipeline, and 21-step pedagogical structure.
+  - Audited rendering via `python engine/scripts/audit_rendering.py`, logged Session 161 in [`chat/chatLog.md`](chatLog.md), and committed/pushed `chat/universal_rules.md` + `chat/chatLog.md` to `origin/main` per Rules 1–3.
+- **Agent Response**:
+  - Confirmed in English (**Rule 24**) that **Rule 54** and **Section 3 (`Claude Styling Using Anti-Gravity`)** are codified in `chat/universal_rules.md` and pushed to GitHub.

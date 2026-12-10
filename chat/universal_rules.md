@@ -32,7 +32,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 |---|---|---|
 | A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41 |
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
-| C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50 |
+| C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16 |
@@ -92,6 +92,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 51 | Write Without the Revision Check, Verify With One Full Read After Each Finished Note | C |
 | 52 | Take Insert Positions From a Live Read and Verify Placement, Not Only Counts | C |
 | 53 | Keep Each Large Note Series in Its Own Small Document | C |
+| 54 | Claude Styling Using Anti-Gravity (A-to-Z Visual & Pedagogical Clone Standard) | C |
 
 ---
 
@@ -291,6 +292,10 @@ _How every document must look and be checked before it is finished._
 - **Why**: The System Design doc is about 108 MB because of its images, and `read_doc` always returns every tab (about 19 MB), so reads fail and checks cannot run. The separate document "Security and IAM" is about 34 MB and reads in a few seconds.
 - **Mandatory Practice**: Create or copy a new document for a new note series; never delete tabs of the original without the user's yes; shrink new diagrams to about 1200 px wide before upload.
 - **Enforcement**: Applies together with Rules 21 and 51. Chosen by the user on 2026-12-11.
+
+### Rule 54: Claude Styling Using Anti-Gravity (A-to-Z Visual & Pedagogical Clone Standard)
+- **Directive**: When creating or completing Google Doc study notes with Anti-Gravity / Gemini, the agent **MUST apply the exact visual design tokens, layout geometry, diagram pipeline, and 21-step pedagogical analysis method cloned from Claude's completed notes** (`1.1 IAM basics` & `1.2 IdP, PEP and PDP`), as specified in **Section 3 (`Claude Styling Using Anti-Gravity`)** below.
+- **Enforcement**: Applies together with Rules 25, 26, 37, 43, 44, 47, 49, 50, 51, 52, and 53. Never restyle existing user content (Rule 32).
 
 ---
 
@@ -649,7 +654,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 53 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 54 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
@@ -686,3 +691,53 @@ System-Design/
         ├── 5.DISTRIBUTED_RESILIENCE_OBSERVABILITY/ # Terminal Leaf: template/, Data_Ingestion/, output/
         └── 6.SYSTEM_DESIGN_CASE_STUDIES/     # Terminal Leaf: template/, Data_Ingestion/, output/
 ```
+
+
+---
+
+## 🎨 3. Claude Styling Using Anti-Gravity
+
+This blueprint captures **A-to-Z** the exact visual design tokens, Google Docs API layout geometry, diagram standards, and pedagogical writing method observed in Claude's completed notes (`1.1 IAM basics` & `1.2 IdP, PEP and PDP`). Anti-Gravity / Gemini **must replicate this specification verbatim** on all newly authored Google Doc study notes.
+
+### 3.1 Exact Google Docs Visual Design Tokens
+
+| Element | Style / Shading | Border & Padding | Text Styling | Paragraph Spacing |
+| :--- | :--- | :--- | :--- | :--- |
+| **`HEADING_1` (Topic Banner)** | Shading `#1F3B8A` (`rgb(0.1216, 0.2314, 0.5412)`) | None | `22pt` Bold White (`#FFFFFF`) | `spaceAbove: 30pt`, `spaceBelow: 14pt` |
+| **`HEADING_2` (Steps `1.`–`21.`)** | Shading `#F2F5FA` (`rgb(0.949, 0.961, 0.980)`) | Left: `4.5pt` solid `#475469` (`rgb(0.2784, 0.3294, 0.4118)`), `padding: 6pt` | `#475469` | `spaceAbove: 22pt`, `spaceBelow: 10pt` |
+| **`HEADING_3` (Sub-Parts)** | None | None | Default `HEADING_3` | Default |
+| **Body Paragraph (`NORMAL_TEXT`)** | None | None | Default body font | `spaceAbove: 0pt`, `spaceBelow: 8pt` |
+| **Inline Lead-In Labels** | None | None | Bold Indigo `#302E82` (`rgb(0.1882, 0.1804, 0.5098)`) | Same paragraph (`Why it matters:`, `Source attribution:`, `Using it:`, etc.) |
+| **`Key idea:` Callout Box** | Shading `#FFF7D9` (`rgb(1.0, 0.9686, 0.851)`) | Left: `4pt` solid `#B5540A` (`rgb(0.7098, 0.3294, 0.0392)`), `padding: 8pt` | Bold `#302E82` on `Key idea:` + normal body text | `spaceAbove: 4pt`, `spaceBelow: 10pt` |
+| **Code Box (`13.` & `14.`)** | Shading `#F2F5F7` (`rgb(0.949, 0.961, 0.969)`) | Left: `3pt` solid `#0F756E` (`rgb(0.0588, 0.4588, 0.4314)`), `padding: 8pt` | `Consolas` `9pt`, soft line breaks (`\v` / `\x0b`) inside one paragraph | `spaceAbove: 4pt`, `spaceBelow: 10pt` |
+| **Image Paragraph** | None | None | `alignment: CENTER` | `spaceAbove: 6pt`, `spaceBelow: 2pt` |
+| **Diagram Caption (`Diagram N:`)** | None | None | `10pt` Italic `#596678` (`rgb(0.349, 0.40, 0.4706)`), `alignment: CENTER` | `spaceAbove: 0pt`, `spaceBelow: 14pt` |
+| **Data / Comparison Tables** | Header (`Row 0`): `#475469`; Odd rows: `#FFFFFF`; Even rows: `#F2F5FA` | `paddingTop/Bottom: 4pt`; total width `698.0pt` (`Rule 19.9`) | Header: `10pt` Bold `#FFFFFF`; Col `0`: `10pt` Bold `#302E82`; Other cols: `10pt` dark | Followed by empty `NORMAL_TEXT` blank line (`Rule 44`) |
+
+### 3.2 A-to-Z Authoring & Insertion Workflow (Google Docs API)
+1. **Separate Small Doc First (Rule 53)**: Keep large diagram-heavy note series in their own smaller Google Doc rather than inside the `~108 MB` `System Design` master doc.
+2. **Read Live Positions First (Rules 22, 51, 52)**:
+   - Fetch the live document (`--tab`), take the real insert index, and insert plain text + placeholder markers first **without `requiredRevisionId`**.
+   - Read back once to confirm every placeholder sits at the start of an empty paragraph before applying styles, tables, and images.
+3. **Two-Pass Table Styling (Rule 50)**:
+   - Insert all tables with `insertTable` + populate cell text from highest index down.
+   - Read the live document back to get exact `startIndex`/`endIndex` of every cell run, then apply `Row 0` (`#475469`, `10pt` bold white) and body row styling (`#FFFFFF`/`#F2F5FA`, `10pt`, Col `0` bold `#302E82`), verifying `0` unstyled 1st-letter runs.
+   - Always keep a blank `NORMAL_TEXT` paragraph immediately after every table (`Rule 44`).
+4. **Conceptual Diagrams & `60%` Display Size (Rules 34, 35, 39, 45, 47, 49)**:
+   - Check each step's `Diagram?` dropdown (`Diagram` vs. `Table` vs. `No diagram`).
+   - Draw conceptual, icon-driven vector graphics (`1–2` words per node, layout carrying meaning—inside/outside, before/after, timeline, comparison—never sentence-filled boxes).
+   - Export static PNG (`~1200px` wide, `< 25 MP`), upload to the user's public Drive folder (*"Pattern note category diagrams"*), and embed centered at **`60%` of standard size (`<= 411pt` wide × `<= 288pt` high)** followed immediately by `Diagram N: ...` italic caption.
+
+### 3.3 Pedagogical Analysis & Writing Method (21-Step Zero-to-Advanced Clone)
+1. **Open With `Source attribution:`** right under the navy `HEADING_1` banner, then execute **all `21` steps in exact order (`Rule 25`)**:
+   - `1. The concept in detail` (multi-paragraph full explanation + `Why this matters so much:` + conceptual `Diagram 1` + `Key idea:` amber callout; **no** "at a glance" shortcuts)
+   - `2. History and origin` (`Why it was created:`, `What came before:`, timeline table + `Diagram 2`)
+   - `3. Why it has this name` (word-breakdown table + core-idea sentence + naming caution)
+   - `4. Where it fits in system design` · `5. Where you will use it` · `6. Before you start: the basics` (every term unpacked before use)
+   - `7. What it means` · `8. The problem it solves` (detailed concrete story) · `9. Real-life analogy`
+   - `10. The parts` (overview table + diagram + `HEADING_3` deep dive per part) · `11. How the parts cooperate` (step-by-step + sequence diagram)
+   - `12. What happens inside the tools` · `13. See it in code` (`Consolas 9pt` teal-bordered box + line-by-line mapping table + `Using it:` trace)
+   - `14. Error handling and testing` (fail-closed table + test code box + negative tests) · `15. Going deeper` · `16. Common beginner mistakes`
+   - `17. Close relatives` · `18. When to use it and trade-offs` · `19. Questions an interviewer may ask` · `20. Check yourself` · `21. Sources and further reading`
+2. **Unpack Every Technical Statement (`Rule 37`)**: Immediately follow any abstract claim or technical term with *"That is,"*, *"In other words,"*, or *"By this I mean,"* plus a concrete example.
+3. **Spelling & Catalog Hygiene (`Rules 33, 42, 48`)**: Always spell `backend`, `frontend`, and `fullstack` as one word, and update the top Catalog table Status + bullets + links after finishing each note.
