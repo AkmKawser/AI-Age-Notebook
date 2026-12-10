@@ -3729,3 +3729,553 @@ This file records the chronological session log of all user requests, architectu
   - Inserted at the start of the new tab only (insert-only; the original tab was compared and is unchanged): a banner heading, an intro, seven coloured category tables (77 patterns with Written/Original/New status and a one-line meaning), and a "How the patterns relate" section with four Map headings, each with a "Why they are related" and a "How they connect" note. The four map images are not inserted yet because the document needs public image links, which require a push, and pushing is paused. Committed locally, not pushed.
 - **Agent Response**:
   - Reported what was added and asked whether a push of only the four map images is allowed.
+
+
+---
+
+## 📅 Session 183: Work Only in the Doc, Images Uploaded Through Drive
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *(Bengali)* Claude's only relation is the Google Doc; GitHub and .md files are the user's separate work with another tool. Create everything, including images, directly in the doc, and add the images now.
+- **Agentic Log**:
+  - Saved a memory rule (doc-only). Uploaded the four relation-map PNGs to the user's Google Drive, set them to anyone-with-the-link on the user's explicit instruction, and inserted them centred (640 pt wide) under the Map 1 to 4 headings of the new tab. No GitHub use.
+- **Agent Response**:
+  - Reported the images are in the doc, that the Drive files were left shared as instructed, and asked whether to write MVP next.
+
+
+---
+
+## 📅 Session 184: Lower-Token Design
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *(Bengali)* How can the work be designed to use fewer tokens while the writing stays exactly as wanted?
+- **Agentic Log**:
+  - Explained that formatting requests, re-reading the large doc and long context cost the most. Recommended an Apps Script formatter, one pattern per session and no full re-reads.
+- **Agent Response**:
+  - Proposed writing the formatter script first and testing it on a sample.
+
+
+---
+
+## 📅 Session 185: Pattern Formatter Script
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *"Yes, write it"*
+- **Agentic Log**:
+  - Wrote `PatternFormatter.gs` (Apps Script) in the Claude Code Projects folder: marker block `@@FORMAT-START` / `@@FORMAT-END`, headings, bold labels, tables, lists, code blocks, image markers, plus a sample inserter. Syntax checked only; not run against the doc. Sent to the user.
+- **Agent Response**:
+  - Gave install and test steps and noted that heading bars and borders are not possible in plain Apps Script.
+
+
+---
+
+## 📅 Session 186: Only chatLog.md Is Updated
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *(Bengali)* Only update chat.md always, in the same format, to store the chat and what is being worked on. Do not update anything else in GitHub and do not push; the user pushes manually.
+- **Agentic Log**:
+  - Replaced the memory rule: only `chat/chatLog.md` is appended after each exchange; no commits, no pushes, no other repo files. Caught up the log for Sessions 183 to 186. Nothing committed.
+- **Agent Response**:
+  - Confirmed the new rule.
+
+
+---
+
+## 📅 Session 187: Micro-frontends Written, Other Presentation Patterns as Headlines
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *(Bengali)* Stop work on the other presentation and interaction patterns for now; only finish Micro-frontends, and leave just the headlines for the rest.
+- **Agentic Log**:
+  - Appended to the end of the new tab, as marked plain text for the Pattern Formatter: headline-only banners for MVP, MVI, Front Controller, MVT, Page Controller and Flux and Redux (numbers 3 to 8), then the full Micro-frontends note (number 9) with all Rule 25 sections. Rendered two diagrams (parts, page-load sequence) in the scratchpad, uploaded both PNGs to Drive and set them to anyone-with-the-link so they can be inserted. Nothing run against the doc yet: the text is still unformatted until the Pattern Formatter is run. Not committed.
+- **Agent Response**:
+  - Asked the user to run Pattern Formatter > Format marked block, then said the two images would be inserted at the image markers.
+
+
+---
+
+## 📅 Session 188: Diagrams and Tables Everywhere
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *(Bengali)* For every pattern, add as many diagrams as possible, wherever a concept can be shown visually; add this to the basic notes, and add more tables too.
+- **Agentic Log**:
+  - Saved a memory rule (diagrams and tables everywhere). Applied it to Micro-frontends: rendered eight more coloured diagrams (levels, before and after, how to split, ways to combine, shared libraries, when a part fails, independent releases, should you use it), uploaded them to Drive with link sharing, and inserted them, plus the two earlier ones, at their sections in the tab (10 in total). Updated PatternFormatter.gs so picture paragraphs survive formatting. `universal_rules.md` was not edited. Not committed.
+- **Agent Response**:
+  - Reported the ten diagrams, that the formatter must be re-pasted, and asked the user to run it.
+
+
+---
+
+## 📅 Session 189: Formatter Fix for Spacing, Look and Image Centring
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *(Bengali)* Spacing is not as it should be, the formatting is not exactly like before, and many images are not centred. Fix the script so the result matches the earlier look exactly.
+- **Agentic Log**:
+  - Tried to create a standalone Apps Script through Drive: it produced a blank Google Doc, which was moved to the trash. Then rewrote `PatternFormatter.gs` with a second pass through the Google Docs API (advanced service) that applies paragraph shading and left bars on headings, exact spacing for every paragraph type, shaded code blocks, air after tables, and centres every paragraph that holds a picture. Syntax checked only; not run. Not committed.
+- **Agent Response**:
+  - Gave the user the updated script and the one-time Docs API service step.
+
+
+---
+
+## 📅 Session 190: History First in Every Pattern
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *(Bengali)* In every pattern, discuss why it had to be created, what existed before, where the problem was, in which year it was first discussed, who invented it, and in which book. I want this at the start.
+- **Agentic Log**:
+  - Re-inserted `@@FORMAT-START` before the MVP heading (the end marker was already there). Saved a memory rule (history first in every pattern). Inserted a "History and origin" section (what existed before, the problem, a timeline table, who and where to read) at the start of the Micro-frontends note, inside the marked block so the formatter styles it. Not committed.
+- **Agent Response**:
+  - Reported the section, that dates are from memory and need checking, and offered the same for MVC and MVVM.
+
+
+---
+
+## 📅 Session 191: History Sections for MVC and MVVM
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > Yes, add both.
+- **Agentic Log**:
+  - Inserted a "History and origin" section (before, problem, timeline table, inventor and sources) right after the MVC and MVVM headings, each wrapped in its own `@@FORMAT-START` / `@@FORMAT-END` pair so the formatter styles them. Not committed.
+- **Agent Response**:
+  - Said the formatter must be run three times (MVC, MVVM, then the Micro-frontends block) and that dates need verifying.
+
+
+---
+
+## 📅 Session 192: Why the Formatting Broke, and the Safer Script
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *(Bengali)* Gemini will not do it; give me the latest script and how to use it. My formatting is broken: explain in Bengali why.
+- **Agentic Log**:
+  - Read the doc state: the formatter had been run over the already-formatted Micro-frontends block, so numbered H1 lines became list items; my inserted history text inherited the heading's navy shading. Fixed `PatternFormatter.gs`: already-formatted headings are skipped, and the Docs API pass clears inherited shading and left bars on normal text. Syntax checked only. Not committed.
+- **Agent Response**:
+  - Explained the causes in Bengali, sent the script, and gave the version-history repair steps.
+
+
+---
+
+## 📅 Session 193: Repairing the Broken Formatting
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *(Bengali)* I cannot go back; fix the whole thing first, formatting included.
+- **Agentic Log**:
+  - Read the doc: in the Micro-frontends block the earlier formatter run had turned headings, labels and code lines into plain text, and the MVP to Micro-frontends H1 lines into bullets. In one batch: removed the bullets, put `# N. `, `## `, `### ` and code-fence markup back in front of the right lines, and wrapped the MVC history with `@@FORMAT-START` / `@@FORMAT-END` (MVVM and Micro-frontends markers were already there). `PatternFormatter.gs` also counts already-formatted H2 headings for the colour cycle. Syntax checked; not run against the doc. Not committed.
+- **Agent Response**:
+  - Told the user to paste the script again and run Format marked block three times (MVC, MVVM, then the rest).
+
+
+---
+
+## 📅 Session 194: One-Click Whole-Tab Formatter
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *(Bengali)* Make the script so that I can run it on the whole document, without choosing specific places, because that is where I make mistakes.
+- **Agentic Log**:
+  - Rewrote `PatternFormatter.gs`: no markers or selection are needed any more. The menu has "Format whole tab". It splits the tab at each Heading 1, skips the catalog section, and formats only sections that still contain plain markup (`#`, `**`, backticks, `|`, fences, `[[IMAGE`). Paragraphs that already have their own look (callouts, bold labels, colours, code) are protected, so repeated runs are safe. Old marker lines are removed. Syntax checked only; not run. Not committed.
+- **Agent Response**:
+  - Sent the script and the three install steps; noted that the Docs API service is required.
+
+
+---
+
+## 📅 Session 195: "Cannot insert an empty text element"
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > The formatter formats, but it also shows: Exception: Cannot insert an empty text element.
+- **Agentic Log**:
+  - Probable cause: an empty table cell or list text passed to `insertTable` / `insertListItem`. Fixed both (empty becomes a space). Each paragraph is now handled inside its own try/catch, so one bad line cannot stop the run or skip the exact-look pass; the Done message lists the first five problems with the start of the offending text. Syntax checked only. Not committed.
+- **Agent Response**:
+  - Sent the script and asked the user to run it again and report any listed problem.
+
+
+---
+
+## 📅 Session 196: The Reason for the Name
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *(Bengali)* Add to the notes the reason for the name, how the name matches the main concept, and how the two are related.
+- **Agentic Log**:
+  - Saved a memory rule (name reason in every pattern). Inserted a "Why it has this name" section (short version, word table, how the name connects to the idea, caution) after the History section of MVC, MVVM and Micro-frontends, as plain markup for the formatter. Not committed.
+- **Agent Response**:
+  - Asked the user to run Format whole tab again; dates and origins are from memory.
+
+
+---
+
+## 📅 Session 197: Workflow Checklist at the Start of the Tab
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > Add this (the per-pattern step list) at the beginning of the doc, and do the formatting yourself.
+- **Agentic Log**:
+  - Inserted a new first section at the start of the tab, formatted directly through the Docs API (not the script): navy H1 "How every pattern note is built", an intro, a 23-row checklist table (steps 2 and 3 in amber), a violet H2 "Rules applied through all steps" with 5 bullets, and a blue H2 "Current status" with 4 bullets. The catalog section follows it. Checked the structure by reading the doc back. Not committed.
+- **Agent Response**:
+  - Reported the new section and its position.
+
+
+---
+
+## 📅 Session 198: Links to the Pattern Catalog
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > Add a link to the pattern catalog so that clicking it takes me directly to that part.
+- **Agentic Log**:
+  - In the new first section added the sentence "Jump to the Pattern Catalog and Relations section to see every pattern." with the phrase linked to the catalog heading (an internal heading link). Also linked MVC, MVVM, Micro-frontends and MVP in the status bullets to their H1 headings. Not committed.
+- **Agent Response**:
+  - Reported the links and asked the user to click-test them.
+
+
+---
+
+## 📅 Session 199: Link All Patterns
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > Yes, link all.
+- **Agentic Log**:
+  - Linked MVI, Front Controller, MVT, Page Controller and Flux and Redux in the status bullets, and linked the nine pattern names in the catalog tables (MVC to Micro-frontends) to their H1 headings with internal heading links. Not committed.
+- **Agent Response**:
+  - Reported the links; only the nine patterns that have a heading can be linked.
+
+
+---
+
+## 📅 Session 200: Protecting the User's Own Edits
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > *(Bengali)* Edits that I make personally and directly in the document must never be touched. Is that rule already in the system? Claude may add but has no right to delete. Tell me which rule exists now.
+- **Agentic Log**:
+  - Checked the saved rules: there was no rule that protects the user's own edits, only "never delete existing doc content without approval" and "leave the original tab alone". Saved a memory rule (never touch the user's own edits). Noted that the formatter script can restyle plain paragraphs in sections that contain markup. Not committed.
+- **Agent Response**:
+  - Listed the rules that exist, the gap, and asked whether to limit the formatter to marked-up paragraphs.
+
+
+---
+
+## 📅 Session 201: Formatter Limited to Marked-up Text; Formatting Is Protected Too
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > Yes, limit it. *(Bengali, added)* Also, whenever Claude formats, it must never overwrite the user's own formatting.
+- **Agentic Log**:
+  - Changed `PatternFormatter.gs`: only paragraphs that contain markup are changed; plain paragraphs, pictures, callouts and empty lines are never touched, and the exact-look pass restyles only paragraphs that pass 1 changed. Removed the style-protection scan that is no longer needed. Extended the memory rule (never touch the user's own edits) to cover formatting. Syntax checked only. Not committed.
+- **Agent Response**:
+  - Sent the script and explained what is and is not touched now.
+
+
+---
+
+## 📅 Session 202: Easier Explanations Across the Tab
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > Add more "that is", "because", "it means" so that it becomes easier to understand. Do it for the whole tab.
+- **Agentic Log**:
+  - Read the whole tab text, then inserted one short explanatory sentence ("That is...", "It means...", "This is because...") at the end of about 260 body paragraphs in MVC, MVVM, Micro-frontends and the catalog intro. Insert-only: no existing text was changed or deleted. Skipped headings, tables, code, source and verify lines, and paragraphs that contain the user's own Bengali edits. Every write used the latest revision id. Not committed.
+- **Agent Response**:
+  - Reported the scope, the skipped places, and two stray "##" marks found in the Micro-frontends text.
+
+
+---
+
+## 📅 Session 203: Micro-frontends Marked Written; Catalog Always Updated
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > You have written about micro-frontends, so change its status to Written. Make sure you always update the catalog.
+- **Agentic Log**:
+  - Changed the Status cell of the Micro-frontends row (catalog 1.9) from New to Written, with the same bold green text as MVC and MVVM. Saved a memory rule (always update the catalog: status, status bullets, links). The "Current status" bullets already list Micro-frontends under Complete. Not committed.
+- **Agent Response**:
+  - Reported the change and the new standing rule.
+
+
+---
+
+## 📅 Session 204: Catalog Category Check
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > Check the catalog categories. Are they 100% correct?
+- **Agentic Log**:
+  - Read all seven catalog tables (77 patterns, counts 9, 18, 11, 12, 13, 12, 2 add up). Judged each placement from general architecture knowledge. Found about ten placements that are debatable or misplaced and one overlap (Event Contracts versus the two event rows). Changed nothing in the doc. Not committed.
+- **Agent Response**:
+  - Said the categories are not 100% correct, listed the questionable rows with a suggested move, and asked which changes to make.
+
+
+---
+
+## 📅 Session 205: Full Re-categorise of the Catalog
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > Full re-categorise
+- **Agentic Log**:
+  - Rebuilt the catalog area of the Google Doc tab: 76 patterns in 9 categories (was 77 in 7). Merged Event Contracts into Event-Carried State Transfer (fat event) and Event Notification (thin event). Moved Repository, Unit of Work and Anti-Corruption Layer to category 6, Idempotency Key to category 5, five infrastructure patterns to new category 7 and four structure patterns to new category 8; Antipatterns became category 9. Kept the 9 pattern links and the Written status (MVC, MVVM, Micro-frontends), fixed the Map 2 sentence. Not committed.
+- **Agent Response**:
+  - Reported the new structure and that the map images still show the old node names.
+
+---
+
+## 📅 Session 206: Colour and Link Fix, Relation Maps Regenerated
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > Yes, regenerate (the relation maps). Also: "There are some formatting issue with colour also linking issue plz fix them."
+- **Agentic Log**:
+  - Found that my catalog rebuild styled every table cell one character too far right, so the first letter of each header/name lost its colour and the pattern links missed their first letter. Re-applied header, name, status colours and the 9 heading links on the exact cell ranges. Checked: 340 table runs, 0 wrong. Regenerated maps 2, 3 and 4 with the new categories (merged fat/thin event nodes, new category colours), uploaded them to Drive (shared by link) and swapped them into the doc. Map 1 did not change. Not committed.
+- **Agent Response**:
+  - Reported the fixes.
+
+---
+
+## 📅 Session 207: Relation Map Label Positions and Universal Rules Update
+
+- **Timestamp**: 2026-12-06
+- **User Instruction**:
+  > fix the images. the text between two nodes are in the middle of the edges. plz place then in a better postion so the relation text can be seen properly
+  >
+  > plz update the universal rule .md file with all the rules i have added newly. but remember for you i mean when i work with claude you only update the doc do nothing with g tihub.
+- **Agentic Log**:
+  - Re-rendered the 4 relation maps with straight edges, more rank spacing and edge labels lifted above the lines with a white halo. Viewed maps 2 and 3 (labels sit beside the lines, readable); uploaded all four as new Drive files shared by link and swapped them into the doc at their existing positions with `requiredRevisionId`. Map 1 and 4 were not viewed after rendering.
+  - Updated `chat/universal_rules.md`: added Rules 28 to 33 (doc and chat log only with no git, history first, name reason, diagrams and tables everywhere, never touch the user's edits or formatting, keep the catalog current), rewrote Rule 25 to the 22-step structure, added a Google Doc exception to Rule 3. Not committed or pushed, as instructed.
+- **Agent Response**:
+  - Reported the new images and the rule updates.
+
+---
+
+## 📅 Session 208: Relation Maps Resized to Fit the Doc
+
+- **Timestamp**: 2026-12-07
+- **User Instruction**:
+  > (Bengali) The images are a problem: they do not fit the doc and everything looks very small. Fix the images so I can view them properly in the doc. You know best what will fix it, so just fix it.
+- **Agentic Log**:
+  - Cause: the maps were very wide landscape pictures (about 4:1), so at page width the text shrank to a few points. Re-rendered all maps top-to-bottom (compact, near-square) with edge labels beside the lines. Split Map 3 into two images (3a gateway and edge, 3b mesh and resilience) because it was still too wide. Uploaded 5 new Drive files (shared by link) and swapped them into the doc at the existing positions with `requiredRevisionId`; the second Map 3 image sits in a new centred paragraph. Heights capped at 480 pt. Not checked in the live doc after the swap. Not committed.
+- **Agent Response**:
+  - Reported the fix.
+
+---
+
+## 📅 Session 209: Image Readability Added as Universal Rule
+
+- **Timestamp**: 2026-12-07
+- **User Instruction**:
+  > great work. update this as universal rule.
+- **Agentic Log**:
+  - Added Rule 34 (diagram images in Google Docs must be readable at page width: near-square top-to-bottom layout, split large diagrams, size limits, labels beside lines, look before inserting) to `chat/universal_rules.md`. Not committed or pushed (Rule 28).
+- **Agent Response**:
+  - Confirmed the new rule.
+
+---
+
+## 📅 Session 210: API Gateway Pattern Note
+
+- **Timestamp**: 2026-12-07
+- **User Instruction**:
+  > now write about the pattern API Gateway
+- **Agentic Log**:
+  - Wrote the API Gateway note as plain markup at the end of the tab, before the old `@@FORMAT-END` marker, with a hand-styled H1 "10. API Gateway" (same banner style as the other H1s, so the catalog link works). It follows the 22 steps: history with timeline table, name reason, in one line, system design fit table, where you use it, basics, meaning, problem story, analogy, parts, ways to place gateways, step-by-step cooperation, tool internals (Spring Cloud Gateway, Kong, Amazon API Gateway, Envoy, NGINX, Kubernetes), Spring Cloud Gateway code with a line-by-line explanation (not run), error handling and testing tables, going deeper, mistakes, relatives table, trade-offs, 12 interview questions, 8 check-yourself questions, sources.
+  - Rendered 11 colourful top-to-bottom diagrams (Rule 34), looked at each one, uploaded them to Drive (shared by link) and put them in the doc, centred, at the marker positions. Not all images were re-checked inside the live doc.
+  - Updated the catalog: row 3.1 API Gateway now Written and linked to the new heading; the Complete bullet lists API Gateway with a link.
+  - Not formatted yet: the text, tables and code blocks are plain markup for the Pattern Formatter. Dates and names are from memory and flagged "please verify". Not committed or pushed (Rule 28).
+- **Agent Response**:
+  - Reported the note, the diagrams, the catalog update and the formatter step.
+
+## Session 211 — Pattern Formatter fix (plain "Label: text" lines)
+- Cause: only paragraphs containing markup (`**`, `#`, backticks, lists) were formatted, and a section with no markup left was skipped entirely, so plain lines such as "CDN: ...", "Component: ...", "Deploy and release: ..." never got the bold blue label.
+- Fix in `PatternFormatter.gs`: new `isPlainLabel_` rule. An unstyled "Label: sentence" paragraph gets a bold coloured label; sections with only such lines are processed too. Already-styled text is never matched (the user's own formatting is safe; running twice changes nothing).
+- No commit or push.
+
+## Session 212 — Rule 35 (a summary diagram in every category)
+- Added Rule 35 to `universal_rules.md`: each of the 22 categories of a pattern note needs at least one summary diagram, more where useful. Count updated to 35. No commit or push.
+
+## Session 213 — Summary diagrams added to every category (Rule 35 applied to existing notes)
+- Request: "fix the whole doc now". Added 63 new summary diagrams (Mermaid, rendered at 4K, near-square per Rule 34) to the four written notes: MVC (21), MVVM (19-section note), Micro-frontends, API Gateway. Diagrams sit under each H2 heading, centred.
+- Images are in the public Drive folder "Pattern note category diagrams"; six very tall timelines were downscaled to about 12 MP to fit the 25 MP Docs limit.
+- Verified after the write: MVC 26/26 sections have images, MVVM 19/19, API Gateway 21/21; Micro-frontends has images in every real category (3 blank or extra headings have none).
+- Known gaps (not changed): MVC, MVVM and Micro-frontends have no Sources section; Micro-frontends has no "Check yourself" H2.
+- Only the Google Doc and this log were changed. No commit or push.
+
+## Session 214 — Sources sections added to MVC and MVVM
+- Added a "Sources and further reading" H2 (intro caveat, Books, Articles and documentation) at the end of MVC and MVVM, formatted like API Gateway's. The older one-line "Source:" notes were left in place.
+- Micro-frontends already has "Check yourself" and "Sources and further reading" as plain lines (they become H2 when Pattern Formatter runs), so nothing was added there.
+- No summary diagram yet for the new Sources sections. Only the Google Doc and this log changed. No commit or push.
+
+## Session 215 — Universal rules grouped into categories
+- Request (Bengali): reorganise `universal_rules.md` into categories such as text editing, formatting, and how each content type is written.
+- Result: the 35 rules are now grouped under six categories (A Process and Communication, B Text Editing and Document Safety, C Formatting and Rendering, D Diagrams and Images, E Content, F Repository Structure) with an index table at the top. Rule numbers are unchanged so existing references stay valid. No rule text was edited; backup kept in the scratchpad. No commit or push.
+
+## Session 216 — Rule 36 (every new rule goes into a category)
+- Request (Bengali): put a rule at the very start saying that any new rule must be filed in a category, creating a new category when none fits.
+- Added Rule 36 as the first item of the Universal Rules section (before the index), listed under category A in the index. Count line updated to 36. No commit or push.
+
+## Session 217 — Rule 37 (explain every explanatory line)
+- Request (Bengali): add a rule that every explanatory line must itself be explained ("that is", "by this I mean"); decide the category; check whether it already exists.
+- Checked first: Rules 6, 25 and 27 cover explaining concepts and code, but none requires unpacking each statement. Added Rule 37 to category E (Content) and updated the index and the count (37). No commit or push.
+
+## Session 218 — Rule 37 applied to the four written notes
+- Request: "Yes, add them" (add "That is," follow-ups to existing notes).
+- Audit: MVC, MVVM and Micro-frontends already followed the "That is" style almost everywhere; only 2, 0 and 2 lines lacked it. API Gateway had about 118 explanatory lines with none.
+- Added 67 short "That is, ..." follow-ups (MVC 2, Micro-frontends 2, API Gateway 63) at the end of the matching paragraphs, found by text so a one-character edit by the user earlier in the doc did not shift anything. Nothing existing was changed or deleted.
+- Not covered: pure fact lines (dates, names, versions), story lines, analogy text, interview answers, code line-by-line paragraphs and tool descriptions in API Gateway. No commit or push.
+
+## Session 219 — Rules 38 to 43 (instructions missing from the rules)
+- Request: find instructions given earlier that are not in the universal rules, show them, then add all six after the user's approval ("Add all six").
+- Added: Rule 38 Pattern Formatter script (C), Rule 39 Drive image hosting (D), Rule 40 Show it first, then add it (A), Rule 41 Only do what the user names (A), Rule 42 What the catalog must contain (E), Rule 43 Format your own additions yourself (C). Index tables and count (43) updated; backup of the previous file kept in the scratchpad. No commit or push.
+
+## Session 220 — Audit fixes applied to the doc
+- Request: "Yes, fix them" (items 1–6 and 8 of the whole-document audit).
+- Replaced 12 images with redrawn ones that respect Rule 34 (ratio ≤2.5, ≤685 pt wide, ≤480 pt high): MVC and MVVM "The three parts", the History timelines, and the wide diagrams in Micro-frontends including the decision tree.
+- Added diagrams under the MVC and MVVM Sources sections; made MF "Check yourself" and "Sources and further reading" proper H2 headings with diagrams; removed the stray "## " in an MF interview answer; fixed the stale catalog bullet.
+- Left alone: the three blank/Bengali headings above MF "History" (the user's own edit, item 7). Item 9 (55 API Gateway lines without "That is,") not done; optional.
+- Note: "The three parts" diagrams for MVC and MVVM are narrow (237 and 232 pt wide) because they are tall flows; downscaled to ~12 MP to fit the Docs 25 MP image limit. No commit or push.
+
+## Session 221 — "Diagram?" column in the 22-step table
+- Request (Bengali): not every one of the 22 steps needs a diagram; add a column to the right of "Step" where the user can choose per step whether a diagram is wanted, then use that choice when updating notes.
+- First looked for a Google Sheet (none found); the user pointed out the 22 steps are the table at the start of the doc tab, so the column was added there.
+- Added a new column "Diagram?" between "Step" and "What goes into the note" (widths 105 and 388 pt). Each step row has two tick-boxes: "Diagram" and "No diagram". Nothing is ticked yet; the user ticks them.
+- Not done yet: reading the choices and applying them to pattern notes; adding this to the rules (Rule 25 and the "Diagrams and tables" bullet) until the user confirms. No commit or push.
+
+## Session 222 — "Diagram?" column changed from tick-boxes to dropdowns
+- Request (Bengali): the choice must be a dropdown, not tick-boxes.
+- Found that the Docs API supports dropdown chips (createDropdownDefinition + insertDropdown), found by probing the connector and checking the API reference.
+- Replaced the tick-boxes in all 22 step rows with one shared dropdown "Diagram?" with options Choose..., Diagram, No diagram (default Choose...). Header unchanged. No commit or push.
+- The user's earlier tick-box choices could not be read through the connector, so nothing was lost; the diagrams in the notes are still unchanged, waiting for the user's choices.
+
+## Session 223 — Step 4 "In one line" removed (21 steps now)
+- Request: remove step 4 ("In one line") from the steps table and from every pattern note.
+- Doc: deleted the four "In one line: ..." callouts (MVC, MVVM, Micro-frontends, API Gateway); deleted row 4 of the steps table (its Diagram? dropdown went with it); renumbered rows 5–22 to 4–21; changed "22 steps" to "21 steps" in the intro and "steps 1 to 22" to "steps 1 to 21" in the status bullet.
+- Rules: Rule 25 list renumbered to 21 steps; Rule 35 now covers 21 categories and says the "Diagram?" dropdown decides (categories left on "Choose..." count as Diagram until the user decides).
+- Not changed: the sample text in PatternFormatter.gs (a demo, not a pattern note). No commit or push.
+
+## Session 224 — Diagrams removed according to the Diagram? dropdowns
+- The user set the dropdowns in the 21-step table. Diagram: steps 7, 8, 9, 11, 12, 13, 14, 15. No diagram: steps 1–6, 10, 16–21.
+- Removed the 52 diagrams that sat in "No diagram" sections of MVC (14), MVVM (12), Micro-frontends (13) and API Gateway (13). Where an image sat directly above a table, only the image was deleted and an empty line remains.
+- Mapping calls (mine): MVC "Where the service and repository fit" counted with step 12; "Ways to put the parts together" (Micro-frontends, API Gateway) counted with step 10 "The parts"; "The same problem, in more detail" with step 8. Not re-drawn or added: diagrams for "Diagram" steps already exist. No commit or push.
+
+## Session 225 — Rules 44, 45 and 46
+- Request (Bengali): add a rule that a blank line must follow every table and explain why the mistake happens; add any other new instructions from this discussion that are not yet in the universal rules.
+- Added Rule 44 (C): blank line after every table, with the two causes (new table followed straight by text; deleting the empty line or image next to a table), and how to delete next to a table. Rule 45 (E): the "Diagram?" dropdown decides diagrams (real dropdowns, read before acting, state the heading-to-step mapping, how to remove a diagram). Rule 46 (E): changing the step standard updates table, counts, notes and rules in the same turn. Index tables and the count (46) updated. Not added: the 25 MP image limit and the "can't read tick-boxes" fact were already in Rule 39 / are now in Rule 45. No commit or push.
+
+## Session 226 — Scan and fix: blank line after tables
+- Request: "Yes, scan and fix" (Rule 44 check on the tab).
+- Scanned all 45 tables in the tab: 1 already had a blank line, 28 are followed by a heading with its own space above (14–22 pt), 16 were followed directly by plain text or a callout with no space above.
+- Inserted an empty Normal-text paragraph after those 16 tables (MVC 3, MVVM 3, Micro-frontends 3, API Gateway 7), with no shading or border. The user's own text was not touched. Clarified Rule 44: a heading counts as spaced if its space-above is at least 10 pt. No commit or push.
+
+## Session 227 — Heading is not a step; concept-first; conceptual diagrams
+- Request (Bengali/English): remove "Heading" from the steps (it is only the topic name); before History and origin the reader must get the concept with a diagram; the current diagrams are wrong, they should be conceptual and not illustrate the written text.
+- Steps table: row 1 "Heading" replaced by "The concept at a glance" (concept diagram first, two or three plain sentences; the H1 is only the title). Its dropdown set to Diagram (the user's concept-diagram request). Count stays 21.
+- Rules: Rule 25 step 1 changed; new Rule 47 (D): diagrams must be conceptual, with the ask-first test, one idea per diagram and rejection of text copies.
+- Made one draft concept diagram (MVC) and showed it to the user first (Rule 40). Nothing inserted into the doc yet; the 4 concept sections and the redraw of existing diagrams wait for approval. No commit or push.
+
+## Session 228 — Icon-based diagrams (draft)
+- User feedback (Bengali): the sample was wrong; diagrams must show each part as an icon (for example an icon for the controller) and show the flow with arrows, not boxes full of text.
+- Built a small SVG icon set (person, game pad, database, screen) rendered with Edge through Playwright, and drew a draft MVC flow: User, Controller, Model, View with numbered arrows. Shown to the user first; nothing in the doc yet. Rule 47 got item 5, Icons Not Text Boxes. No commit or push.
+
+## Session 229 — Full redraw in icon style, and "The concept at a glance"
+- Request (Bengali): the icon style is approved; redraw every diagram this way, only where the Diagram? dropdown says Diagram, and update the whole note.
+- Built an icon diagram engine (57 hand-drawn vector icons, numbered arrows, one-word labels, dashed red arrows for problems) rendered to PNG with Edge through Playwright. Each diagram was checked by eye and fixed for clipped labels and overlapping captions.
+- Added 4 new "The concept at a glance" sections (concept diagram plus two plain sentences ending with a "That is," line) before "History and origin" in MVC, MVVM, Micro-frontends and API Gateway.
+- Replaced all 40 old diagrams in "Diagram" sections with icon diagrams (MVC 13, MVVM 8, Micro-frontends 8, API Gateway 11). Total 44 images, all at most 685 pt wide, 480 pt high and ratio 2.5. Images are in the public Drive folder "Pattern note category diagrams".
+- Rule 29 now says the note opens with the concept section, then History. Not changed: the catalog "How the patterns relate" images, other sections. No commit or push.
+
+## Session 230 — "The concept in detail" instead of "at a glance"
+- User correction (Bengali): the user never asked for an "at a glance" or any short or shortcut section. The first section must explain the concept in detail, with the diagram, and then History and origin follows. Everything must be full length.
+- In MVC, MVVM, Micro-frontends and API Gateway the section is renamed "The concept in detail" and now has five full paragraphs each (what it is, how to read the diagram, the key rule or parts, an analogy, why choose it), every explanatory line followed by "That is,". The diagrams stay. The steps table row 1 is renamed and re-described the same way.
+- Rules 25, 29 and 47 now say "The concept in detail" and forbid short or at-a-glance sections. No commit or push.
+
+## Session 231 — "Table" option added to the Diagram? dropdown
+- Request (Bengali): add a third option "Table" next to Diagram and No diagram in the steps table; the user will then say where tables go.
+- Google Docs has no request to edit a dropdown definition, so I created a new definition (kix.diagram02: Choose..., Diagram, No diagram, Table) and replaced all 21 chips with it, keeping each selected option as it was (8 Diagram plus the concept row, rest No diagram). The "Diagram?" header is unchanged. No table content added yet: waiting for the user's list.
+- Rule 45 updated (Table option, how to add an option). No commit or push.
+
+
+## Session 232 - Tables in every "Table" step
+
+- The user set the steps-table dropdowns and said "complete the note". Steps marked "Table" were converted to real tables, each followed by a blank line (Rule 44).
+- MVC: Check yourself (# | Question | Answer) and Questions an interviewer may ask (Question | Answer).
+- MVVM: Questions an interviewer may ask, Check yourself, Sources and further reading (Kind | Source | What it is for).
+- Micro-frontends: Where will you use it, The parts, Common beginner mistakes, Questions an interviewer may ask, Check yourself, Sources and further reading.
+- API Gateway: Common beginner mistakes, Questions an interviewer may ask, Check yourself, Sources and further reading.
+- All text, including the "That is," lines, was kept. Table colours follow each note's accent colour.
+- Technical note: when a table replaces the last paragraph of the document, the final newline cannot be deleted, so delete up to end-1 and remove the extra blank paragraph.
+
+
+## Session 233 - Edge, gateway and ingress patterns: Backend-for-Frontend written
+
+- The user asked to complete all of category 3 (Edge, gateway and ingress). Note 11, Backend-for-Frontend (BFF), is now in the doc with all 21 steps: 11 icon diagrams (concept, meaning, problem x2, analogy, cooperation x2, tools, code flow, error handling, going deeper) and 11 tables (history timeline, word meanings, system-design fit, where used, the parts, beginner mistakes, relatives, trade-offs, interview, check yourself, sources).
+- Catalog: row 3.2 now says Written (bold green) and links to the note heading; the Current status bullet lists BFF as complete.
+- Not yet written: 3.3 Aggregator and Scatter-Gather, 3.4 Gateway Routing and Offloading, 3.5 Reverse Proxy, 3.6 Edge Caching and CDN, 3.7 API Versioning.
+- Technical note: each note is about 100 KB of batchUpdate requests, so notes are sent in about 10 chunks of 8 to 13 KB; every request needs tabId, or the whole batch fails. Generator files live in the scratchpad (nb.py, mk.py, notes/n11.py).
+- Doc facts that were verified from the doc itself: BFF H1 at index 173978, 11 tables, no errors in the final batches. No commit or push.
+
+- Session 233 addendum: user corrected "back end" to "backend". Fixed 3 places in the BFF note (own text only) and added Rule 48 to universal_rules.md. No commit or push.
+
+
+## Session 234 - Edge, gateway and ingress patterns: notes 12 to 16 written
+
+- The user said "complete the other patterns". Five notes were added after BFF, each with all 21 steps, 9 icon diagrams and 11 tables: 12 Aggregator and Scatter-Gather, 13 Gateway Routing and Offloading, 14 Reverse Proxy, 15 Edge Caching and CDN, 16 API Versioning.
+- Catalog: rows 3.3 to 3.7 now say Written (bold green) and link to each note heading; the "Complete (steps 1 to 21)" bullet lists all five.
+- Diagrams that show a request and its reply now have arrows in both directions (the user's feedback on the Aggregator diagram).
+- All new text uses "backend" and "frontend" as one word (Rule 48). The notes' sources keep official titles as published.
+- Repair: earlier image replacements had left a stray image inside the H1 of notes 11 and 13, a missing letter in the H1 of notes 11, 12 and 13 (Frontend, Scatter, and), and note 12's concept image paragraph styled as a heading. All of these were in my own text and are fixed.
+- Verified from the doc: notes 12 to 16 have 11 tables and 9 images each; H1 order is correct; note 11 has 11 images, which was left as it was.
+- Still open: older notes 9, 10 and 11 contain the spaced "back end" and "front end" forms (written before Rule 48). Not changed; asked the user.
+- Technical note: the doc revision can change between chunks, giving a "does not match the latest revision" error. Nothing is applied then; re-read, check the end index and resend.
+- No commit or push.
+
+- Session 234 addendum: at the user's request, the spaced and hyphenated "back end" and "front end" forms were replaced with "backend" and "frontend" in the Micro-frontends, API Gateway and BFF notes and in one line of the MVC note (60 places). The official Calcado article title was kept as published. No commit or push.
+
+
+## Session 235 - Distributed data and consistency patterns (category 2): notes 17 onward
+
+- The user asked to complete category 2 (Distributed data and consistency, 15 patterns). The notes are appended after API Versioning and numbered 17 to 31, so the existing note numbers do not change.
+- 135 icon diagrams were drawn for the 15 patterns (9 per note: concept, meaning, problem, analogy, cooperation, tools, code flow, error handling, going deeper), checked on contact sheets, redrawn where arrows crossed labels, and uploaded to the public Drive folder "Pattern note category diagrams".
+- Each note has all 21 steps, 9 diagrams and 10 tables (steps marked Table in the steps table), and "That is," follow-ups. Close relatives is text, because its dropdown is "No diagram".
+- Written so far: 17 CQRS, 18 Event Sourcing, 19 Saga, 20 Transactional Outbox. Catalog rows 2.1 to 2.4 now say Written (bold green) and link to their H1; the "Complete" bullet lists and links them.
+- Technical note: each note is about 100 KB of batchUpdate requests, sent in 4 chunks of up to 30 KB with requiredRevisionId chained from each reply. Generator files are in this session's scratchpad (nb.py, mk.py, notes/n17.py onward, ic/specA-C.py).
+- No commit or push.
+
+- Progress update: notes 21 (Cache-Aside), 22 (Read-Through, Write-Through, Write-Behind) and 23 (Service and Database Sharding) are now in the doc. Notes 24 to 31 and the catalog updates for 2.5 to 2.15 are still to do.
+
+- Final update: all 15 notes (17 to 31) are now in the doc. That includes 24 Database per Service, 25 Transactional Inbox and Polling Publisher, 26 Change Data Capture (CDC), 27 Materialized View, 28 Two-Phase Commit and TCC, 29 Leader-Follower Replication, 30 Consistent Hashing and 31 Polyglot Persistence. Catalog rows 2.1 to 2.15 all say Written (bold green) and link to their H1, and the "Complete" bullet lists and links all 15. A check on a fresh read showed every note with 10 tables and 9 diagrams, headings 17 to 31 in order, and no "back end" or "front end". Category 2 is complete. No commit or push.
+
+## Session 236 - Image display size reduced to 60% in the pattern notes, Rule 49 added
+
+- The user said the image pixel sizes are perfect and must not change, but each picture almost fills a page and two pictures fill a whole page, so the text and the picture cannot be seen together. They asked to show the images smaller across all the notes and to make a universal rule for it.
+- Done in the Google Doc (tab "Architecture Patterns: Zero to Advanced"): all 307 images were replaced in place at 60% of their former display size (aspect ratio kept, at most about 411 pt wide and 288 pt high). The Drive PNG files and their pixel sizes were not touched. The Docs API cannot resize an inline image, so each image was deleted and re-inserted at the same index from the same Drive link. 8 batches, highest index first.
+- New universal rule: Rule 49 "Show Images at 60% of the Standard Size So Text and Diagram Share a Page" (category D). Rule 34 now points to it, the index tables and the invariant count (49) were updated, and the note generator (nb.py) now computes the 60% size for future images.
+- No commit or push.
+
+## Session 237 - Workflow and coordination patterns (category 4): notes 32 to 40
+
+- The user asked to complete the Workflow and coordination patterns category (9 patterns, catalog rows 4.1 to 4.9). The notes are appended after Polyglot Persistence and numbered 32 to 40.
+- Notes 32 to 38 were already complete in the doc (Orchestration vs. Choreography, Claim Check, Competing Consumers and Load Leveling, Publish-Subscribe, Request-Reply over Messaging, Message Router, Process Manager). Note 39 (Event-Carried State Transfer) had been left half written; this session finished it from "The parts" onward. Note 40 (Event Notification) was written from scratch with all 21 steps, 9 diagrams, 10 tables and "That is," follow-ups.
+- Images in the new notes use the Rule 49 size (60%, at most about 411 pt by 288 pt).
+- Technical note: one chunk failed validation because a tabId was dropped while copying; nothing was applied, and the corrected resend worked.
+- No commit or push.
+
+
+---
+
+## Session 238 - Security and IAM catalog and 12 relation maps
+
+- **Timestamp**: 2026-12-10
+- **User Instruction**:
+  > *"do it in our style" / "redraw all"*
+- **Agentic Log**:
+  - Listed 73 Security and IAM topics in 9 categories, drew 12 relation maps (Rules 31, 34, 49: top-to-bottom, white-outlined labels, 60% size), viewed every image, and built a Word file. The Google Doc was not changed. Not committed or pushed.

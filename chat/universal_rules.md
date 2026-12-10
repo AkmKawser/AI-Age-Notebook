@@ -16,6 +16,85 @@ This repository (**System-Design**) holds all **LLD** (`1.LLD/`) and **HLD** (`2
 
 These rules are permanent operational constraints. The agent must enforce them proactively on every step:
 
+### Rule 36: Every New Rule Goes Into a Category (Grouping Rule, Read First)
+- **Directive**: Every rule in this file belongs to exactly one category. When the user adds, splits or changes a rule, the agent files it in the best existing category (A to F below), or creates a new category if none fits, and never leaves a rule outside a category.
+- **Mandatory Practice**:
+  1. **Pick the Category First**: Before writing, decide where the rule belongs: existing category if the topic matches, otherwise a new one.
+  2. **New Category**: Give it the next free letter (G, H, ...), a short title and a one-line description, create the heading `## 🌐 1.<letter> <Title>` after the last category, and add a row for it in the category index.
+  3. **Number**: Take the next free rule number (never renumber old rules, because other files refer to them), and add the rule to the rule index table with its category.
+  4. **Keep the Counts True**: Update the "Permanent Operational Invariants" count in the folder-structure block, and mention the category in the chat log entry.
+  5. **Moving a Rule**: If a rule fits another category better, move it and update the index; keep its number.
+- **Enforcement**: Applies together with Rules 5 and 32 (never delete or rewrite existing rules when filing a new one). Check the index tables after every change to this file.
+
+### Index of Categories (rule numbers never change, so every reference such as "Rule 19" stays valid)
+
+| Category | Topic | Rules |
+|---|---|---|
+| A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41 |
+| B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
+| C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44 |
+| D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49 |
+| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48 |
+| F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16 |
+
+| Rule | Title | Category |
+|---|---|---|
+| 1 | Continuous Conversation Logging (Exhaustive Full-Transcript Protocol) | A |
+| 2 | Strict Rendering & Formatting Audit (Zero-Failure Policy via Optimized Algorithm) | C |
+| 3 | Global Rule on Mandatory Automated Git Commit & Push (Every Prompt Guarantee) | A |
+| 4 | Human-in-the-Loop (HITL) for Architectural Choices | A |
+| 5 | Non-Destructive Ingestion & Zero Data Loss | B |
+| 6 | Global Rule on Autonomous Reasoning & Pedagogical Simplification | A |
+| 7 | Global Rule on Mandatory Skill & Concept Source Attribution | E |
+| 8 | Continuous Synchronization of the Canonical Folder Structure | F |
+| 9 | Mandatory 3-Tier LLD Modeling Mapping (`1.LLD` Topics Exclusively — Never `0.FUNDAMENTALS` or `2.HLD`) | F |
+| 10 | Single README Policy (One `README.md` Per Project) | F |
+| 11 | Continuous Output and Query Manual Indexing in Root `README.md` | F |
+| 12 | Continuous Synchronization of `index.md` (Master Navigation Catalog) | F |
+| 13 | No `.gitignore` Without Explicit User Instruction | F |
+| 14 | Comprehensive Resource Image Ingestion for Queries (Book & Course Visual Grounding) | D |
+| 15 | Canonical Master Topic Outline Protocol (`topics/outline/outline.md`) | F |
+| 16 | Isolated Book Encapsulation & Concise Naming Protocol (Max Length Limits) | F |
+| 17 | Standalone Animated SVG & Diagram Style Guide (Vector & Animation Standards) | D |
+| 18 | Strict Prohibition of ASCII Diagrams (Mandatory Graphical Diagrams Only) | D |
+| 19 | Mandatory Pre-Rendered Graphical Diagram Images in Documents & Pre-Sync Engine Execution | D |
+| 20 | Mandatory Vector (`.svg`) & Ultra 4K HD (`>= 3840px`) Visual Asset Standard | D |
+| 21 | Zero-Deletion Invariant & Mandatory HITL Approval on User-Shared Google Docs | B |
+| 22 | Mandatory Live Document Read Before Inspecting or Adding Content to Shared Google Docs | B |
+| 23 | Formatting Parity & Non-Destructive Formatting Hygiene on Shared Google Docs | B |
+| 24 | Always Respond in English | A |
+| 25 | Architecture Pattern Study Note Standard (Zero to Advanced) | E |
+| 26 | Colourful Professional Formatting, Spacing and Diagram Quality for Study Notes | C |
+| 27 | Always Expand and Write in Ultra Detail | A |
+| 28 | Google Doc Work Means Doc and Chat Log Only (No Git, No Push) | A |
+| 29 | History First in Every Pattern Note | E |
+| 30 | Explain the Name of Every Pattern | E |
+| 31 | Diagrams and Tables Everywhere | D |
+| 32 | Never Touch the User's Own Edits or Formatting | B |
+| 33 | Always Keep the Pattern Catalog Up to Date | E |
+| 34 | Diagram Images in Google Docs Must Be Readable at Page Width | D |
+| 35 | At Least One Summary Diagram in Every Category of a Pattern Note | D |
+| 36 | Every New Rule Goes Into a Category (Grouping Rule, Read First) | A (placed first) |
+| 37 | Explain Every Explanatory Line (Unpack Each Statement With "That Is" or "By This I Mean") | E |
+| 38 | Pattern Formatter Script: One Run on the Whole Tab | C |
+| 39 | Diagram Images in Google Docs Come From the User's Public Drive Folder | D |
+| 40 | Show It First, Then Add It | A |
+| 41 | Only Do What the User Names | A |
+| 42 | What the Pattern Catalog Must Contain | E |
+| 43 | Format Your Own Additions Yourself | C |
+| 44 | Always Leave a Blank Line After Every Table | C |
+| 45 | The "Diagram?" Dropdown Decides Which Steps Get Diagrams | E |
+| 46 | Changing the Step Standard Updates Everything in the Same Turn | E |
+| 47 | Diagrams Must Be Conceptual, Not an Illustration of the Text | D |
+| 48 | Spell "backend" and "frontend" as One Word | E |
+| 49 | Show Images at 60% of the Standard Size So Text and Diagram Share a Page | D |
+
+---
+
+## 🌐 1.A Process and Communication
+
+_How the agent works with you: logging, Git, language, asking before big choices, depth of answers._
+
 ### Rule 1: Continuous Conversation Logging (Exhaustive Full-Transcript Protocol)
 - **Directive**: Every single interaction without exception must be systematically recorded in [chat/chatLog.md](chatLog.md) in chronological session format **immediately after the agent finishes formulating the response**.
 - **Mandatory Contents for Every Session Entry**:
@@ -23,6 +102,102 @@ These rules are permanent operational constraints. The agent must enforce them p
   2. **Agentic Log**: Key internal actions, decisions made, tools invoked, file modifications, and verification steps executed.
   3. **Agent Response**: The complete response, solution, or guidance delivered to the user.
 - **Enforcement**: By default, automatically update chat/chatLog.md on every turn before finalizing the Git commit and push (Rule 3). Never conclude an exchange without an exhaustive log entry in chat/chatLog.md.
+
+### Rule 3: Global Rule on Mandatory Automated Git Commit & Push (Every Prompt Guarantee)
+- **Directive**: The agent must **automatically commit and push to GitHub (`origin/main`)** on every single task, user prompt, or repository modification without ever requiring the user to prompt for it.
+- **Exception (Rule 28)**: When the user is working with Claude on a Google Doc, do **not** commit or push anything. Only the Google Doc is updated and `chat/chatLog.md` is appended, left uncommitted. This exception overrides every Git step below.
+- **Enforcement & Operational Protocol**:
+  1. Inspect `git status --porcelain` before completing any response.
+  2. If any tracked or untracked changes exist, stage them with `git add <files>`.
+  3. Craft a clean semantic Git commit message conforming to Conventional Commits (`feat:`, `docs:`, `fix:`, `refactor:`, `chore:`).
+  4. Immediately execute `git push origin main` to synchronize the remote repository.
+  5. The turn is only complete when the local workspace and remote `origin/main` are 100% in sync.
+
+### Rule 4: Human-in-the-Loop (HITL) for Architectural Choices
+- **Directive**: The agent must never unilaterally guess diagram categories or pick arbitrary designs when trade-offs exist (e.g. Composition vs Aggregation, Synchronous Call vs Asynchronous Event, State Machine vs Strategy Pattern, Microservice Component Boundary). Present options with trade-offs and seek explicit user confirmation.
+
+### Rule 6: Global Rule on Autonomous Reasoning & Pedagogical Simplification
+- **Directive**: Using skills as reference **never** restricts the agent from thinking independently. The agent **MUST** inject its own reasoning, analogies, state machine breakdowns, and step-by-step simplifications so that any reader can understand complex UML metamodels, design patterns, and distributed system architectures effortlessly.
+- **Enforcement**: Every manual must blend canonical standards (OMG UML 2.5, Fowler, Booch) with the agent's own intuitive explanations, real-world engineering metaphors, and practical runtime insights.
+
+### Rule 24: Always Respond in English
+- **Directive**: Reply to the user in English, even when the user writes in Bengali. Write study notes in simple English unless the user asks otherwise.
+
+### Rule 27: Always Expand and Write in Ultra Detail
+- **Directive**: Always expand explanations and write in ultra detail, without waiting to be asked. This is a general rule for all notes and explanatory content the agent writes for the user.
+- **Mandatory Practice**:
+  1. Explain every concept in full paragraphs: what it is, why it exists, how it works step by step, what happens internally, with at least one concrete example.
+  2. Cover advanced points, edge cases, failure cases and trade-offs, not only the basics.
+  3. Explain every code example line by line.
+  4. Never make a later topic shorter or shallower than an earlier approved one.
+  5. Add depth, not repetition (Rule 25).
+
+### Rule 28: Google Doc Work Means Doc and Chat Log Only (No Git, No Push)
+- **Directive**: When the user works with Claude on a Google Doc, the agent updates **only the Google Doc** and appends the session entry to `chat/chatLog.md`. It must **not** commit, push, stage, or otherwise touch GitHub.
+- **Enforcement**:
+  1. `chat/chatLog.md` is appended (Rule 1) but stays uncommitted.
+  2. This overrides Rule 3 (automatic commit and push) for all Google Doc work.
+  3. Never edit other repository files (README, index, outline) during Google Doc work unless the user asks.
+
+### Rule 40: Show It First, Then Add It
+- **Directive**: Before adding any large or structural piece to the doc, show it to the user in the chat and wait for approval. This includes full pattern lists, the catalog, step lists for each pattern, prompts and rule changes, and any time the user says "show me first".
+- **Mandatory Practice**:
+  1. **Preview**: Show the piece in the chat, in a clear table or list.
+  2. **Wait for a Clear Yes**: Add it to the doc only after the user approves; apply any corrections they give first.
+  3. **After Approval**: Add it exactly as approved and say what was added and where.
+- **Enforcement**: Extends Rule 25 (one pattern shown for approval) and Rule 4 (human in the loop). Small fixes the user has plainly asked for do not need a preview.
+
+### Rule 41: Only Do What the User Names
+- **Directive**: Work only on the patterns and tasks the user names. The user may choose which patterns to finish first and which to pause.
+- **Mandatory Practice**:
+  1. **Named Patterns Only**: When the user names a pattern to write (for example Micro-frontends), write only that one completely.
+  2. **Others Stay Headline Only**: Patterns the user has paused keep only their headline and catalog row, with the correct status (Rule 33), until the user asks for them.
+  3. **No Extras**: Do not start unrequested work, and do not change other patterns or other tabs.
+  4. **Offer, Don't Do**: A useful follow-up may be suggested in one line, but only done when the user says yes.
+- **Enforcement**: Applies together with Rules 28 and 32.
+
+---
+
+## 🌐 1.B Text Editing and Document Safety
+
+_How to edit existing text and Google Docs without losing or damaging anything._
+
+### Rule 5: Non-Destructive Ingestion & Zero Data Loss
+- **Directive**: Raw source files, staging workbooks, or challenge documents dropped into `put the file here/` or staging documents must **never** be deleted or cleared until the extracted entry is 100% verified inside `question bank.md`.
+
+### Rule 21: Zero-Deletion Invariant & Mandatory HITL Approval on User-Shared Google Docs
+- **Directive**: **NEVER delete or remove ANY existing content inside a Google Doc link (or tab) shared by the user.** The agent is **permitted only to ADD / INSERT new content** (`insertText`, `append`, surgical `--index`/`--after`/`--before` insertions) and apply non-destructive formatting/styling—it has **ZERO permission to delete, clear, or wipe existing document content**.
+- **Strict Enforcement & Mandatory HITL Protocol**:
+  1. **Prohibited Destructive Operations**: Never run `delete`, `delete-range`, `deleteContentRange`, `clear`, `write --clear`, `--replace-all`, `delete-tab`, `delete-row`, `delete-column`, `delete-doc`, or unapproved `replace` / `replace-image-safe` (which deletes an inline object) on any user-shared Google Doc.
+  2. **Mandatory HITL Confirmation for Replacements**: Whenever fixing, upgrading, resizing, or updating an existing shared document would require **replacing or overwriting any existing text, paragraph, table, image, or section**, the agent **MUST STOP and explicitly ask the user via Human-in-the-Loop (HITL) approval**—listing the exact existing content/ranges to be replaced and why—before executing any replacement.
+  3. **Default Non-Destructive Mode**: Without explicit HITL user confirmation in the current turn, treat all existing user content in shared Google Docs as immutable (`append` / `insert` additions only, never deletions).
+
+### Rule 22: Mandatory Live Document Read Before Inspecting or Adding Content to Shared Google Docs
+- **Directive**: **ALWAYS fetch and read the latest live version of a user-shared Google Doc (and its specific `--tab` / `#heading` anchor) directly from Google Docs whenever the user posts a doc link AND strictly BEFORE adding or inserting any content.**
+- **Strict Invariants**:
+  1. **Zero Stale Cache or Local-Copy Assumption**: Never rely on cached scratch JSON dumps from earlier turns, compacted session summaries, or local repository `.md` files as a substitute for the current live Google Doc—the user may have edited paragraphs, rearranged sections, or added comments in Google Docs since the previous turn.
+  2. **Mandatory Pre-Write Live Refresh**: Immediately before executing any `insert`, `append`, or formatting command on a shared Google Doc, perform a fresh live read (`gdocs readonly read`, `gdocs readonly structure`, and/or `gdocs readonly dump-body` for the exact `--tab`) to capture up-to-the-second text, active comments, `headingId` anchors, and exact UTF-16 character offsets (`startIndex`/`endIndex`) so new additions never drift, duplicate user edits, or corrupt existing blocks.
+  3. **Exact Tab & Heading Targeting**: Always parse and honor the `tab=` ID and `#heading=` anchor from the user's shared URL during both the live pre-read and any subsequent content insertion.
+
+### Rule 23: Formatting Parity & Non-Destructive Formatting Hygiene on Shared Google Docs
+- **Directive**: **NEVER overwrite or alter the existing formatting/styles of existing content or existing tables in a user-shared Google Doc.** Whenever adding new content or new table rows, inspect and replicate the document's existing formatting conventions on the **new additions only** (unless the user explicitly asks to reformat existing elements).
+- **Strict Invariants**:
+  1. **Preserve Existing Formatting Untouched**: Never run `update-table` (which clones Row 0's header style onto all data rows), `auto-fit-tables` on already-formatted tables, or global style overrides over existing user-formatted sections/headings/tables without explicit user request.
+  2. **Match Existing Typography & Structure on New Additions**: Before inserting new sections or rows, inspect the live doc's `namedStyleType` hierarchy, paragraph spacing (`spaceBelow` / `spaceAbove`), bullet presets, inline bold lead-ins, and table cell styles (background colors, borders, alignments, font sizes, bolding, column widths), and apply the exact same styling to the newly added content.
+
+### Rule 32: Never Touch the User's Own Edits or Formatting
+- **Directive**: Anything the user typed, edited or formatted directly in the Google Doc is immutable. The agent may only add its own content and may only style paragraphs it created itself.
+- **Enforcement** (extends Rules 21 and 23):
+  1. Before every write, read the fresh live revision and send the write with `requiredRevisionId`, so a stale write fails instead of overwriting.
+  2. Insert at precise positions; never replace or delete paragraphs, tables or images the agent did not create without explicit approval.
+  3. No tab-wide rewrites or restyles over text that may contain user edits.
+  4. The original patterns tab stays untouched.
+
+---
+
+## 🌐 1.C Formatting and Rendering
+
+_How every document must look and be checked before it is finished._
 
 ### Rule 2: Strict Rendering & Formatting Audit (Zero-Failure Policy via Optimized Algorithm)
 - **Directive**: Always run or invoke the **Optimized Single-Pass Rendering Auditor** ([`scripts/audit_rendering.py`](../scripts/audit_rendering.py)) before finalizing any prompt or task.
@@ -39,71 +214,45 @@ These rules are permanent operational constraints. The agent must enforce them p
   7. **Asset Reference Validation**: Verifies that every local image reference (`!` `[alt](path)`) exists on physical disk.
 - **CLI Command**: Run `python scripts/audit_rendering.py` (audits active modified/query files) or `python scripts/audit_rendering.py --all` (full repo audit).
 
-### Rule 3: Global Rule on Mandatory Automated Git Commit & Push (Every Prompt Guarantee)
-- **Directive**: The agent must **automatically commit and push to GitHub (`origin/main`)** on every single task, user prompt, or repository modification without ever requiring the user to prompt for it.
-- **Enforcement & Operational Protocol**:
-  1. Inspect `git status --porcelain` before completing any response.
-  2. If any tracked or untracked changes exist, stage them with `git add <files>`.
-  3. Craft a clean semantic Git commit message conforming to Conventional Commits (`feat:`, `docs:`, `fix:`, `refactor:`, `chore:`).
-  4. Immediately execute `git push origin main` to synchronize the remote repository.
-  5. The turn is only complete when the local workspace and remote `origin/main` are 100% in sync.
+### Rule 26: Colourful Professional Formatting, Spacing and Diagram Quality for Study Notes
+- **Directive**: Study notes must look professional, colourful and enjoyable to read. This applies to the agent's own new note content; Rules 21 and 23 still protect existing user content.
+- **Formatting**: Title banner; clear, coloured heading levels; full-width tables with a coloured header row, light body tint and comfortable cell padding; highlighted callouts; code in a styled code box.
+- **Spacing**: Clear space above headings, tight lists, equal space around diagrams and tables, no space gaps inside code blocks, and no large blank gaps. Check spacing after every write.
+- **Diagrams**: Colourful, graphical, at least 3840 px wide, centred. Look at every image before inserting it and reject clipped or overlapping text.
+- **Honest Reporting**: State what was not done or not checked.
 
-### Rule 4: Human-in-the-Loop (HITL) for Architectural Choices
-- **Directive**: The agent must never unilaterally guess diagram categories or pick arbitrary designs when trade-offs exist (e.g. Composition vs Aggregation, Synchronous Call vs Asynchronous Event, State Machine vs Strategy Pattern, Microservice Component Boundary). Present options with trade-offs and seek explicit user confirmation.
+### Rule 38: Pattern Formatter Script: One Run on the Whole Tab
+- **Directive**: The Apps Script `PatternFormatter.gs` formats a whole tab in one run (menu "Pattern Formatter > Format whole tab"). The user must never have to select ranges or find places to edit, because that is where mistakes happen.
+- **Mandatory Practice**:
+  1. **Whole Tab, One Click**: The script works on the full tab and needs no selection or position from the user.
+  2. **What It Must Keep**: Heading levels, coloured bold labels (also on plain "Label: text" lines), spacing above and below, tables, code cards, and centred diagrams. The result must look the same as the agent's own formatting.
+  3. **Never Damage**: Running it twice changes nothing, and it never changes text, user-formatted lines or already-styled content (Rule 32). It must not fail on empty text (no empty text elements).
+  4. **Keep It Current**: When the user reports a formatting problem (missing spacing, uncentred images, lines left unformatted), fix the script, check its syntax, and give the user the full updated file to paste into Apps Script.
+- **Enforcement**: Applies together with Rules 26 and 43. Report honestly what the script was and was not tested on.
 
-### Rule 5: Non-Destructive Ingestion & Zero Data Loss
-- **Directive**: Raw source files, staging workbooks, or challenge documents dropped into `put the file here/` or staging documents must **never** be deleted or cleared until the extracted entry is 100% verified inside `question bank.md`.
+### Rule 43: Format Your Own Additions Yourself
+- **Directive**: Whenever the agent adds content to a Google Doc, it applies the full professional formatting itself at the moment of insertion (Rule 26). New content is never left raw for the user or for the Pattern Formatter script to fix later.
+- **Mandatory Practice**:
+  1. **Match the Document**: Use the document's heading levels, colours, spacing, table style and centred images (Rule 23), on the new content only.
+  2. **Check After Writing**: Read the result back and fix spacing or style problems in the same turn.
+  3. **Script Is a Safety Net**: Pattern Formatter (Rule 38) exists to repair formatting, not to replace the agent's own formatting.
+- **Enforcement**: Never restyle the user's own content while formatting (Rule 32).
 
-### Rule 6: Global Rule on Autonomous Reasoning & Pedagogical Simplification
-- **Directive**: Using skills as reference **never** restricts the agent from thinking independently. The agent **MUST** inject its own reasoning, analogies, state machine breakdowns, and step-by-step simplifications so that any reader can understand complex UML metamodels, design patterns, and distributed system architectures effortlessly.
-- **Enforcement**: Every manual must blend canonical standards (OMG UML 2.5, Fowler, Booch) with the agent's own intuitive explanations, real-world engineering metaphors, and practical runtime insights.
+### Rule 44: Always Leave a Blank Line After Every Table
+- **Directive**: Every table in a Google Doc must be followed by an empty paragraph (a blank line) before the next heading, text or image. A table is never glued to what comes after it. A heading counts as spaced only if its own space-above is at least 10 pt (normal headings are); plain text, callouts and images after a table always need the empty paragraph.
+- **Why the Mistake Happens**: A Google Docs table has no space below it, so the next line sits tight against the last row. The gap is lost in two ways: (1) a new table is inserted and the next paragraph is written straight after it; (2) the empty line or the image paragraph that used to sit between a table and the next block is deleted while cleaning up (for example when a diagram above a table is removed), and nothing is put back.
+- **Mandatory Practice**:
+  1. **Insert**: When adding a table, add an empty paragraph after it in the same request, in Normal text with no shading or border.
+  2. **Delete Next to a Table**: When removing an image or paragraph that touches a table, never delete the empty paragraph that separates them. If the paragraph sits directly before a table, Docs refuses to delete it, so delete only the image character and keep the empty paragraph.
+  3. **Check After Writing**: Read the result back and make sure that no table is followed directly by a heading or text (Rule 43). Fix any gap in the same turn.
+  4. **User's Tables**: Add the missing blank line after a table only if it is the agent's own table; for the user's tables, report it instead (Rule 32).
+- **Enforcement**: Applies together with Rules 26 and 43.
 
-### Rule 7: Global Rule on Mandatory Skill & Concept Source Attribution
-- **Directive**: Whenever any concept, quote, diagram, or explanation is generated from a skill, the agent **MUST explicitly state the exact skill name, specification clause, or reference source** where that particular concept or text was taken from (e.g. `> **Source Attribution**: Derived from @UML25Spec (Section 11: Structured Classifiers) and Fowler UML Distilled (Chapter 3: Class Diagrams)`).
-- **Enforcement**: Every major section of a generated manual must include a clear source attribution callout alongside a dedicated synthesis table mapping which skill contributed which concept.
+---
 
-### Rule 8: Continuous Synchronization of the Canonical Folder Structure
-- **Directive**: The agent must maintain and continuously update the **latest, complete folder structure tree** inside this document (`chat/universal_rules.md`). Whenever directories are moved, added, or restructured, the canonical architecture diagram in Section 2 must be refreshed immediately to reflect the exact state of the project.
+## 🌐 1.D Diagrams and Images
 
-### Rule 9: Mandatory 3-Tier LLD Modeling Mapping (`1.LLD` Topics Exclusively — Never `0.FUNDAMENTALS` or `2.HLD`)
-- **Directive**: Exclusively for **Low-Level Design (`1.LLD/`) topics** (e.g., OOP Design Patterns, Object/Class Modeling, and UML Metamodels), the agent **MUST** provide an end-to-end 3-tier demonstration detailing what happens at three distinct layers:
-  1. **Coding Level (Strictly Java / OOP Application Logic)**: Show the concrete backend object-oriented implementation in **Java** (e.g., classes, interfaces, abstract classes, field references, method signatures, dependency injection, concurrency primitives, or design pattern wiring).
-  2. **UML Diagram Level**: Show the exact formal diagram specification in **Mermaid** and/or **PlantUML** (e.g., Class diagram with multiplicities and visibility, Sequence diagram with lifelines and activation boxes, State Machine with guards/triggers, or Component diagram with ports and interfaces).
-  3. **Runtime Architecture / Memory State Level**: Show the concrete physical execution state at runtime. Illustrate the JVM heap object graph, pointer references, and stack frames during execution using graphical state diagrams (Mermaid sequence/flowchart diagrams or standalone vector SVGs).
-- **Strict Scope Boundary**: **Do NOT include or enforce the 3-Tier LLD Mapping (`Java OOP -> UML -> JVM Heap State`) on `0.FUNDAMENTALS/` topics or `2.HLD/` (High-Level Design) topics.** Fundamentals and HLD manuals must stay focused on systems architecture, protocols, distributed trade-offs, and infrastructure without forced LLD boilerplate.
-
-### Rule 10: Single README Policy (One `README.md` Per Project)
-- **Directive**: There must be **exactly one `README.md` in the entire project**, located at the repository root (`System-Design/README.md`). Every other readme-style or guide file must be named after its topic as `<Topic>.md` (e.g. `Observer_Pattern.md`, `Query_Hub.md`, `Skills_Output_Guide.md`), never `README.md` or `HLD_Overview.md`.
-- **Enforcement**:
-  1. Before creating any new documentation file, confirm it is not named `README.md` (case-insensitive) unless it is the root file.
-  2. When renaming a file under this rule, update every markdown link and reference that points to the old name.
-  3. The final rendering audit must flag any extra `README.md` found outside the repository root.
-
-### Rule 11: Continuous Output and Query Manual Indexing in Root `README.md`
-- **Directive**: The root `README.md` must continuously and dynamically feature an exhaustive, dedicated **Master Output & Query Catalog** table indexing **every single output, query manual, and architectural deliverable** created in this repository (such as files under `topics/<topic>/output/query_<topic>/` and topic-level guides).
-- **Required Metadata in Root `README.md` for Each Output**:
-  1. **Output ID / Scope**: Serialized identifier (e.g. `QUERY-001`, `QUERY-002`, `LLD-DP-001`, `ARCH-001`).
-  2. **Topic / Category**: Target category or query subfolder (e.g. `UML_Metamodels`, `DESIGN_PATTERNS`, `1.ARCHITECTURE`).
-  3. **Output Title / Name**: Human-readable, descriptive topic title.
-  4. **Core Focus / Description**: Summary of core invariants, 3-tier models, or design analysis covered.
-  5. **Direct Clickable Link**: Direct file link to the output artifact.
-- **Enforcement**:
-  - Whenever any query manual, design pattern guide, or topic output is produced or updated, the agent **MUST immediately add or refresh its entry in the root `README.md` catalog** before concluding the turn.
-  - The rendering audit script (`audit_rendering.py`) and agent verification steps must ensure all links in this catalog resolve cleanly.
-
-### Rule 12: Continuous Synchronization of `index.md` (Master Navigation Catalog)
-- **Directive**: Whenever a new topic, subtopic, query manual, versioned study note, or roadmap deliverable is created, modified, or relocated anywhere in the repository, the agent **MUST immediately update the master navigation catalog**:
-  - **Root Master Catalog ([`index.md`](../index.md))**: The primary navigation catalog at the repository root must always index the topic name, category/scope, terminal subfolder path, active query manuals, and versioned notes.
-- **Enforcement**:
-  - The turn is considered incomplete if changes were made to topics or outputs without updating `index.md`.
-  - All relative links inside `index.md` must resolve cleanly to existing files and directories on disk.
-
-### Rule 13: No `.gitignore` Without Explicit User Instruction
-- **Directive**: The agent must **never create, add, or modify any `.gitignore` file** (at the repository root or in any subfolder) unless the user explicitly tells it to.
-- **Enforcement**:
-  1. Do not use `.gitignore` to hide, exclude, or untrack files (including large files, build output, or private folders) on your own initiative.
-  2. If a file or folder seems like it should be ignored, ask the user first instead of adding a `.gitignore` entry.
-  3. Existing `.gitignore` files inside the project may only be edited when the user explicitly requests it.
+_How diagrams are drawn, rendered, sized and inserted._
 
 ### Rule 14: Comprehensive Resource Image Ingestion for Queries (Book & Course Visual Grounding)
 - **Directive**: Whenever the user poses an analytical query or request referencing an ingested resource (book PDF, video course, documentation, or technical slide deck), the agent **MUST** extract, preserve, and integrate all pertinent visual assets (diagrams, architecture topologies, workflow schematics, taxonomy charts, and scorecard ratings) into the generated query manual.
@@ -112,28 +261,6 @@ These rules are permanent operational constraints. The agent must enforce them p
   2. **In-Prose Visual Embedding**: Directly embed each extracted figure in the corresponding section of the generated `.md` file using clean markdown image syntax with backticks or relative path syntax.
   3. **Multi-Modal Synchronization**: Every embedded diagram must be paired with precise source attribution (Figure number, chapter, page number) alongside the agent's autonomous architectural explanation, failure mode analysis, and trade-off evaluation.
   4. **Disk Existence & Integrity Verification**: The agent must verify that every embedded image path physically resolves on disk (audited via `scripts/audit_rendering.py`). Broken or non-existent image paths are strictly forbidden.
-
-### Rule 15: Canonical Master Topic Outline Protocol (`topics/outline/outline.md`)
-- **Directive**: The detailed, comprehensive master topic curriculum is authored and maintained in [`topics/outline/outline.md`](../topics/outline/outline.md), with a high-level mirror and navigation bridge preserved at the repository root [`outline.md`](../outline.md). It consolidates all learning roadmaps, domain syllabi, and architectural modules across **0.FUNDAMENTALS**, **1.LLD**, and **2.HLD**.
-- **Mandatory Principles & Invariants**:
-  1. **Strictly Topic Outline Content**: `topics/outline/outline.md` is strictly reserved for holding the comprehensive pedagogical curriculum and topic syllabus breakdown across all engineering domains.
-  2. **Centralized Outline Maintenance**: All topic-level and subtopic-level learning outlines are consolidated inside `topics/outline/outline.md` and mirrored at root `outline.md`.
-  3. **Continuous Synchronization**: Whenever a new topic, subtopic, or curriculum module is created, modified, or reorganized, the agent **MUST** update `topics/outline/outline.md` and root `outline.md` to reflect the complete project-wide curriculum.
-
-### Rule 16: Isolated Book Encapsulation & Concise Naming Protocol (Max Length Limits)
-- **Directive**: Every PDF book in the repository **MUST** reside inside its own dedicated subfolder under `Data_Ingestion/Books/<Book_Folder_Name>/`. Loose PDF book files directly under `Data_Ingestion/Books/` are strictly prohibited. Both the folder name and the PDF file name **MUST adhere to strict character length limits and clean slug conventions** to prevent Windows OS MAX_PATH (260 characters) violations and ensure desktop accessibility.
-- **Strict Character Length & Slug Limits**:
-  1. **Folder Name Character Limit**: **Maximum 25 characters** (`len(folder_name) <= 25`). Must use clean, concise kebab-case or snake_case slugs without spaces, subtitles, authors, or special punctuation (e.g., `fund-soft-arch/`, `arch-patterns/`, `arch-viewpoints/`, `headfirst/`, `umlBook/`).
-  2. **PDF File Name Character Limit**: **Maximum 30 characters** (`len(file_name) <= 30`, including the `.pdf` extension). Must be concise, matching the folder slug (e.g., `fund-soft-arch.pdf`, `arch-patterns.pdf`, `arch-viewpoints.pdf`, `uml-diagramming.pdf`).
-  3. **Zero Whitespace & URL Safety**: No spaces or special characters (`[]`, `()`, `&`, `+`) are permitted in book folder or file names. This eliminates URL-encoding artifacts (`%20`) in markdown image links and guarantees cross-platform compatibility across Windows Explorer, macOS, Linux, and terminal CLIs.
-- **Mandatory Principles & Invariants**:
-  1. **Automated Folder Creation by Agent**: Whenever the user supplies, drops, or requests the ingestion of a book PDF, the agent **MUST automatically create** a dedicated concise subfolder obeying the maximum 25-character limit inside `Data_Ingestion/Books/`.
-  2. **Complete Book Asset Co-location**: All data, assets, extracted figures, vector diagrams, chapter breakdowns, and indices derived from that book **MUST** be placed and preserved exclusively inside that specific book's dedicated folder:
-     - Source PDF: `Data_Ingestion/Books/<short_slug>/<short_slug>.pdf`
-     - Extracted figures/images: `Data_Ingestion/Books/<short_slug>/images/` (or `vector_images/`)
-     - Extracted chapters: `Data_Ingestion/Books/<short_slug>/chapters/`
-     - Book documentation and guides: `Data_Ingestion/Books/<short_slug>/<short_slug>.md`
-  3. **Strict Inter-Book Isolation**: No book assets or images may spill into the parent `Data_Ingestion/Books/` directory or mix with assets belonging to another book. Every book folder forms an isolated, self-contained knowledge package.
 
 ### Rule 17: Standalone Animated SVG & Diagram Style Guide (Vector & Animation Standards)
 - **Directive**: All standalone animated vector diagrams created or embedded across the repository **MUST strictly adhere to the Canonical Animated Diagram Style Guide** ([`architecture/diagram_style_guide.md`](../architecture/diagram_style_guide.md)), using [`animated_images/ui-api-backend-flow.svg`](../animated_images/ui-api-backend-flow.svg) as the reference standard.
@@ -226,28 +353,59 @@ These rules are permanent operational constraints. The agent must enforce them p
   2. **Ultra 4K HD Resolution (`>= 3840px` Width)**: Vector viewports must scale cleanly to `width="3840"` (4K UHD), and whenever a target platform requires a raster image (such as Google Docs API, which rejects `.svg` inline uploads), the companion `.png` must be rendered directly from the vector SVG at **Ultra 4K HD resolution (`>= 3840px` horizontal pixel width)** with crisp vector anti-aliasing and a clean opaque white canvas.
   3. **Zero Compression Blur**: Lossy low-bitrate JPEG compression or sub-4K upscaling is strictly forbidden; all technical schematics must preserve razor-sharp typography and vector edge fidelity.
 
-### Rule 21: Zero-Deletion Invariant & Mandatory HITL Approval on User-Shared Google Docs
-- **Directive**: **NEVER delete or remove ANY existing content inside a Google Doc link (or tab) shared by the user.** The agent is **permitted only to ADD / INSERT new content** (`insertText`, `append`, surgical `--index`/`--after`/`--before` insertions) and apply non-destructive formatting/styling—it has **ZERO permission to delete, clear, or wipe existing document content**.
-- **Strict Enforcement & Mandatory HITL Protocol**:
-  1. **Prohibited Destructive Operations**: Never run `delete`, `delete-range`, `deleteContentRange`, `clear`, `write --clear`, `--replace-all`, `delete-tab`, `delete-row`, `delete-column`, `delete-doc`, or unapproved `replace` / `replace-image-safe` (which deletes an inline object) on any user-shared Google Doc.
-  2. **Mandatory HITL Confirmation for Replacements**: Whenever fixing, upgrading, resizing, or updating an existing shared document would require **replacing or overwriting any existing text, paragraph, table, image, or section**, the agent **MUST STOP and explicitly ask the user via Human-in-the-Loop (HITL) approval**—listing the exact existing content/ranges to be replaced and why—before executing any replacement.
-  3. **Default Non-Destructive Mode**: Without explicit HITL user confirmation in the current turn, treat all existing user content in shared Google Docs as immutable (`append` / `insert` additions only, never deletions).
+### Rule 31: Diagrams and Tables Everywhere
+- **Directive**: Use as many diagrams and tables as are useful in every pattern note: every section that can be shown visually or compared in rows should be. All diagrams stay graphical, never ASCII (Rules 18, 19, 20).
+- **Enforcement**: Look at every rendered image before inserting it. Edge labels in relation maps must sit clearly beside the lines, never struck through by them, and must stay readable.
 
-### Rule 22: Mandatory Live Document Read Before Inspecting or Adding Content to Shared Google Docs
-- **Directive**: **ALWAYS fetch and read the latest live version of a user-shared Google Doc (and its specific `--tab` / `#heading` anchor) directly from Google Docs whenever the user posts a doc link AND strictly BEFORE adding or inserting any content.**
-- **Strict Invariants**:
-  1. **Zero Stale Cache or Local-Copy Assumption**: Never rely on cached scratch JSON dumps from earlier turns, compacted session summaries, or local repository `.md` files as a substitute for the current live Google Doc—the user may have edited paragraphs, rearranged sections, or added comments in Google Docs since the previous turn.
-  2. **Mandatory Pre-Write Live Refresh**: Immediately before executing any `insert`, `append`, or formatting command on a shared Google Doc, perform a fresh live read (`gdocs readonly read`, `gdocs readonly structure`, and/or `gdocs readonly dump-body` for the exact `--tab`) to capture up-to-the-second text, active comments, `headingId` anchors, and exact UTF-16 character offsets (`startIndex`/`endIndex`) so new additions never drift, duplicate user edits, or corrupt existing blocks.
-  3. **Exact Tab & Heading Targeting**: Always parse and honor the `tab=` ID and `#heading=` anchor from the user's shared URL during both the live pre-read and any subsequent content insertion.
+### Rule 34: Diagram Images in Google Docs Must Be Readable at Page Width
+- **Directive**: Every diagram image inserted into a Google Doc must stay readable at the doc's real page width. Design the diagram for the page, not for the screen.
+- **Mandatory Practice**:
+  1. **Near-Square Shape**: Use a top-to-bottom layout (`flowchart TB`) so the picture is close to square or portrait. Never insert very wide landscape pictures (aspect ratio wider than about 2.5:1): scaled to page width, their text shrinks to a few points.
+  2. **Split Large Diagrams**: If a diagram is still too wide or crowded, split it into two or more images under the same heading (for example 3a and 3b) instead of shrinking the text.
+  3. **Size Limits**: Width at most the active canvas width (for example 685 pt on the System Design doc); height at most 480 pt for the image file's standard size. The size shown in the doc is then reduced by Rule 49. Set height from the true aspect ratio so the picture is never stretched.
+  4. **Labels Beside the Lines**: Edge labels must sit beside or just above the line with a white outline, never struck through by it, and keep a font size that stays readable after scaling.
+  5. **Look Before Inserting**: View every rendered image and reject any with clipped, overlapping or tiny text. Check the inserted size in the doc, not only the file.
+- **Enforcement**: Applies together with Rules 19, 20 and 31. Swap images only at positions the agent created (Rule 32), using `requiredRevisionId`.
 
-### Rule 23: Formatting Parity & Non-Destructive Formatting Hygiene on Shared Google Docs
-- **Directive**: **NEVER overwrite or alter the existing formatting/styles of existing content or existing tables in a user-shared Google Doc.** Whenever adding new content or new table rows, inspect and replicate the document's existing formatting conventions on the **new additions only** (unless the user explicitly asks to reformat existing elements).
-- **Strict Invariants**:
-  1. **Preserve Existing Formatting Untouched**: Never run `update-table` (which clones Row 0's header style onto all data rows), `auto-fit-tables` on already-formatted tables, or global style overrides over existing user-formatted sections/headings/tables without explicit user request.
-  2. **Match Existing Typography & Structure on New Additions**: Before inserting new sections or rows, inspect the live doc's `namedStyleType` hierarchy, paragraph spacing (`spaceBelow` / `spaceAbove`), bullet presets, inline bold lead-ins, and table cell styles (background colors, borders, alignments, font sizes, bolding, column widths), and apply the exact same styling to the newly added content.
+### Rule 35: At Least One Summary Diagram in Every Category of a Pattern Note
+- **Directive**: A pattern note has 21 categories (steps). Every one of the 21 whose "Diagram?" dropdown in the steps table (at the start of the tab) is set to "Diagram" must contain at least one diagram that summarises that category, so the reader gets the whole idea of the category at a glance. More is better: add several diagrams per category wherever they help.
+- **Mandatory Practice**:
+  1. **Minimum One Where Chosen**: A category marked "Diagram" may not be text only. This includes the short ones (history, name reason, analogy, mistakes, interview questions, check yourself, sources): use a timeline, concept map, mind map, comparison or checklist diagram.
+  2. **Summary Role**: The diagram must restate the category's key points visually, not decorate it.
+  3. **Prefer More**: Where a category has several ideas (parts, cooperation, going deeper, trade-offs), give each idea its own diagram.
+  4. **Quality**: Every diagram follows Rules 19, 20, 26, 31 and 34 (graphical, readable at page width).
+- **Enforcement**: Before finishing a note, read the "Diagram?" dropdown of every step, check that each category marked "Diagram" holds at least one diagram, and add the missing ones before reporting done. Categories marked "No diagram" get none; categories still on "Choose..." are treated as "Diagram" until the user decides.
 
-### Rule 24: Always Respond in English
-- **Directive**: Reply to the user in English, even when the user writes in Bengali. Write study notes in simple English unless the user asks otherwise.
+### Rule 47: Diagrams Must Be Conceptual, Not an Illustration of the Text
+- **Directive**: A diagram must show the idea itself: the mental model, the roles and how they relate, the forces that pull against each other, or the before and after. It must never simply redraw the sentences of the paragraph as boxes and arrows. If the reader could get the same thing from the text just as fast, the diagram is wrong.
+- **Mandatory Practice**:
+  1. **Ask First**: Before drawing, write down in one line what the reader should understand from the picture that the text does not already give at a glance. If there is no such line, do not draw it.
+  2. **Show Structure and Meaning**: Use layout to carry meaning (inside and outside, above and below, one thing splitting into many, a before and after side by side), a clear picture metaphor, and very few words per box.
+  3. **One Idea Per Diagram**: Keep each diagram to one concept; use another diagram for the next concept.
+  4. **Reject Text Copies**: A diagram whose boxes are sentences, or that only lists the steps already written below it, is rejected and redrawn.
+  5. **Icons, Not Text Boxes**: Show each part as a simple icon (a person for the user, a game pad for the controller, a database for the model, a screen for the view) with a one-word label, joined by numbered arrows that show the order. Never use boxes filled with sentences. Draw the icons as vector shapes and render them with a browser, because Mermaid cannot draw icons.
+  6. **Concept First**: Every note opens with "The concept in detail" (Rule 25 step 1): the full idea explained in detail, with one concept diagram of the whole pattern, before the history. Never use "at a glance", "short version" or other shortcut sections; explanations are always full.
+- **Enforcement**: Applies together with Rules 19, 31, 34 and 45. Show a sample concept diagram to the user before redrawing many diagrams (Rule 40).
+
+
+### Rule 39: Diagram Images in Google Docs Come From the User's Public Drive Folder
+- **Directive**: The user authorised the agent to upload diagram images to the user's own Google Drive, make them viewable by link, and insert them into the doc from there. The user owns the Drive and has the right.
+- **Mandatory Practice**:
+  1. **One Folder**: Keep the images in a dedicated folder (currently "Pattern note category diagrams") whose link sharing is "anyone with the link can view". Files inherit that sharing.
+  2. **Insert by Link**: Insert each image with `insertInlineImage` using the Drive view link, centred, at the size set by Rule 34.
+  3. **Size Limit**: Google Docs rejects images over about 25 megapixels. Downscale very tall images (about 12 megapixels is safe) and upload the smaller file.
+  4. **Verify the Upload**: Check the file hash before uploading and confirm that every image placed in the doc resolves.
+- **Enforcement**: The public sharing applies only to this diagram folder. Never make other Drive files public without the user's approval. Applies together with Rules 19, 20 and 34.
+
+---
+
+## 🌐 1.E Content: What to Write and How
+
+_What each type of content (pattern notes, sources, history, names, catalog) must contain._
+
+### Rule 7: Global Rule on Mandatory Skill & Concept Source Attribution
+- **Directive**: Whenever any concept, quote, diagram, or explanation is generated from a skill, the agent **MUST explicitly state the exact skill name, specification clause, or reference source** where that particular concept or text was taken from (e.g. `> **Source Attribution**: Derived from @UML25Spec (Section 11: Structured Classifiers) and Fowler UML Distilled (Chapter 3: Class Diagrams)`).
+- **Enforcement**: Every major section of a generated manual must include a clear source attribution callout alongside a dedicated synthesis table mapping which skill contributed which concept.
 
 ### Rule 25: Architecture Pattern Study Note Standard (Zero to Advanced)
 - **Directive**: Architecture pattern notes must take an absolute beginner to an advanced level from one note.
@@ -256,43 +414,170 @@ These rules are permanent operational constraints. The agent must enforce them p
   2. Write everything in one tab ("Architecture Patterns: Zero to Advanced" in the `System Design` Google Doc). The original patterns tab stays unchanged and supplies the list and order of patterns.
   3. Cover every pattern in the original tab, then add important missing ones.
   4. Show one pattern for approval before writing the next ones. MVC is the sample for depth, structure and style.
-- **Required Structure for Every Pattern (in this order)**:
-  1. One-line summary.
-  2. Where it fits in system design (requirements, high-level design, application architecture, low-level design), with the current level highlighted.
-  3. Where a software engineer applies it: frameworks, tools, typical jobs, how to recognise it, and where it is not the main choice.
-  4. Basics: every term explained before it is used.
-  5. What the pattern means.
-  6. The problem it solves, told as a detailed story.
-  7. Real-life analogy.
-  8. The parts (table and diagram), then each part in detail.
-  9. How the parts cooperate, step by step, with a sequence diagram.
-  10. What happens behind the scenes in a real framework.
-  11. Code example, explained line by line.
-  12. Error handling and testing.
-  13. Going deeper (advanced points).
-  14. Common beginner mistakes.
-  15. Comparison with similar patterns.
-  16. When to use it, when to avoid it, trade-offs and real tools.
-  17. Interview questions with answers.
-  18. Check-yourself questions with answers.
-  19. Source attribution (Rule 7).
+- **Required Structure for Every Pattern (21 steps, in this order)**:
+  1. The concept in detail: the full idea in several explained paragraphs plus a concept diagram (Rule 47), before the history. No short or summary version. The H1 pattern name is only the note's title, not a step.
+  2. History and origin (Rule 29).
+  3. Why it has this name (Rule 30).
+  4. Where it fits in system design (requirements, high-level design, application architecture, low-level design), with the current level highlighted.
+  5. Where you will use it: frameworks, tools, typical jobs, how to recognise it, and where it is not the main choice.
+  6. Before you start: the basics. Every term explained before it is used.
+  7. What it means.
+  8. The problem it solves, told as a detailed story.
+  9. Real-life analogy.
+  10. The parts (table and diagram), then each part in detail.
+  11. How the parts cooperate, step by step, with a sequence diagram.
+  12. What happens inside the tools (a real framework behind the scenes).
+  13. See it in code, explained line by line.
+  14. Error handling and testing.
+  15. Going deeper (advanced points).
+  16. Common beginner mistakes.
+  17. Close relatives (comparison with similar patterns).
+  18. When to use it and trade-offs, with real tools.
+  19. Questions an interviewer may ask, with answers.
+  20. Check yourself, with answers.
+  21. Sources and further reading (Rule 7).
+- **Catalog**: The tab opens with a Pattern Catalog and Relations section (Rule 33).
 - **Depth**: Explain in full paragraphs with reasons and examples, not only short bullet points. Do not repeat the same point in different sections.
 
-### Rule 26: Colourful Professional Formatting, Spacing and Diagram Quality for Study Notes
-- **Directive**: Study notes must look professional, colourful and enjoyable to read. This applies to the agent's own new note content; Rules 21 and 23 still protect existing user content.
-- **Formatting**: Title banner; clear, coloured heading levels; full-width tables with a coloured header row, light body tint and comfortable cell padding; highlighted callouts; code in a styled code box.
-- **Spacing**: Clear space above headings, tight lists, equal space around diagrams and tables, no space gaps inside code blocks, and no large blank gaps. Check spacing after every write.
-- **Diagrams**: Colourful, graphical, at least 3840 px wide, centred. Look at every image before inserting it and reject clipped or overlapping text.
-- **Honest Reporting**: State what was not done or not checked.
+### Rule 29: History First in Every Pattern Note
+- **Directive**: Every pattern note opens with "The concept in detail" (Rule 25 step 1, Rule 47), and right after it comes a "History and origin" section: why the pattern was created, what came before it, the year, the inventor or community, and the book or paper that named it.
+- **Enforcement**: Mark uncertain dates or origins so the user can verify them. Do not invent citations.
 
-### Rule 27: Always Expand and Write in Ultra Detail
-- **Directive**: Always expand explanations and write in ultra detail, without waiting to be asked. This is a general rule for all notes and explanatory content the agent writes for the user.
+### Rule 30: Explain the Name of Every Pattern
+- **Directive**: Right after the history, every note has a "Why it has this name" section: why each word of the name was chosen, how well the name matches the core idea, how the name was spelled or changed over time, and a caution about any misleading word.
+- **Required Parts**: a short version, a table (word, why this word, example), a "how the name connects to the idea" part (core idea in one sentence, why the name fits), and a caution.
+
+### Rule 33: Always Keep the Pattern Catalog Up to Date
+- **Directive**: Whenever a pattern note is written, changed, put on hold or left as a headline only, in the same turn update: its Status cell in the catalog table (Written = bold green; Original and New = unwritten patterns), the "Current status" bullets (Complete, On hold, Headline only, Not started), and the links from the catalog row and the bullets to the note's H1 heading.
+- **Enforcement**: Edit only cells the agent owns (Rule 32). Re-check the links and colours after every catalog change.
+
+### Rule 37: Explain Every Explanatory Line (Unpack Each Statement With "That Is" or "By This I Mean")
+- **Directive**: Every explanatory line the agent writes must itself be explained. After a statement that states an idea, a definition or a rule, add a short follow-up that unpacks it in simpler words, so a beginner never has to guess what the line means.
 - **Mandatory Practice**:
-  1. Explain every concept in full paragraphs: what it is, why it exists, how it works step by step, what happens internally, with at least one concrete example.
-  2. Cover advanced points, edge cases, failure cases and trade-offs, not only the basics.
-  3. Explain every code example line by line.
-  4. Never make a later topic shorter or shallower than an earlier approved one.
-  5. Add depth, not repetition (Rule 25).
+  1. **Add the Follow-Up**: Put the unpacking right after the line, starting with a plain phrase such as "That is,", "In other words,", "By this I mean," or "For example,". It says the same thing again in easier words or with a concrete case.
+  2. **Which Lines**: Every definition, every abstract or technical claim, every sentence that uses a term the reader may not know, and every rule or comparison. Plain facts that are already clear (a date, a name) do not need it.
+  3. **Add Meaning, Not Repetition**: The follow-up must make the line clearer or more concrete (a small example, a number, a real-life picture), not repeat the same words (Rule 25).
+  4. **Keep It Short**: One or two sentences, in simple English (Rule 24), with any new term explained at once.
+  5. **Where**: Notes, answers, diagram captions and code explanations alike. Only the agent's own new text is written this way; never rewrite the user's own lines (Rule 32).
+- **Example**: "The model owns the business rules. That is, the model is the only part that decides whether an order is allowed, for example whether the item is in stock, so no screen can break that rule by mistake."
+- **Enforcement**: Applies together with Rules 6 and 27. Before finishing a note, read through the new text and add the missing follow-up to any line that a beginner might not understand.
+
+### Rule 42: What the Pattern Catalog Must Contain
+- **Directive**: The catalog at the top of the tab is complete, correctly categorised and explained, and it shows how the patterns relate.
+- **Mandatory Practice**:
+  1. **Full List**: Every pattern from the user's original tab, plus important missing ones the user approves (Rule 40), grouped into correct categories.
+  2. **Relations Map**: A graphical map of how the patterns relate, with edge labels placed beside the lines so they stay readable (Rules 31 and 34), plus a short note on why and how they are related.
+  3. **Check the Categories**: When asked, verify that every pattern sits in the right category, and re-categorise fully if not.
+  4. **Patterns Are Not Styles**: Architectural styles (Monolithic, Layered / 3-Tier, Microservices, Event-Driven, Space-Based, Service-Based, Modular Monolith) are not patterns. Do not list them as patterns; mention them only as context.
+  5. **Links and Status**: Each row links to its note and shows its status (Rule 33).
+- **Enforcement**: Applies together with Rules 25 and 33.
+
+### Rule 45: The "Diagram?" Dropdown Decides Which Steps Get Diagrams
+- **Directive**: The steps table at the start of the tab has a "Diagram?" column. For each step, the user chooses **Diagram**, **Table** or **No diagram** in a dropdown. Rule 35 applies only to steps marked "Diagram". A step marked "Table" must explain its content with a table (rows and columns, with a header row, followed by a blank line, Rule 44); do not add a diagram there unless the step is also marked Diagram. Steps marked "No diagram" get no diagram, and an existing one is removed. When the user says where tables go, the agent uses the Table option or follows the user's list.
+- **Mandatory Practice**:
+  1. **Real Dropdowns**: The choice is a real Google Docs dropdown (created with `createDropdownDefinition` and `insertDropdown`; options "Choose...", "Diagram", "No diagram", "Table"; Google Docs cannot edit a dropdown definition, so to add an option, create a new definition and replace every chip, keeping each selected option), never tick-boxes. The agent cannot read whether a tick-box is ticked, but it can read the selected option of a dropdown.
+  2. **Read Before Acting**: Before adding, redrawing or removing diagrams, read the live dropdowns (Rule 22). A step still on "Choose..." counts as "Diagram" until the user decides.
+  3. **Map Headings to Steps**: Each section of a note belongs to one step. When a heading does not match a step name clearly, the agent states the mapping it used in its report, so the user can correct it.
+  4. **Removing a Diagram**: Delete only the image paragraph of that step, keep tables, text and the blank line after tables (Rule 44), and log the count per note.
+- **Enforcement**: Applies together with Rules 31, 35 and 25. Never remove a diagram from a step marked "Diagram" or still on "Choose...".
+
+### Rule 46: Changing the Step Standard Updates Everything in the Same Turn
+- **Directive**: When a step is added, removed or renamed in the pattern-note standard (currently 21 steps), the agent updates every place that depends on it in the same turn, so nothing refers to the old list.
+- **Mandatory Practice**:
+  1. **Steps Table**: Add or remove the row, renumber the rest, and keep the "Diagram?" dropdowns of the other rows (Rule 45).
+  2. **Counts in Text**: Fix every "N steps" and "steps 1 to N" sentence in the tab (intro, status bullets).
+  3. **Written Notes**: Remove or add the matching section in every written note, so all notes keep the same structure.
+  4. **Rules**: Update Rule 25 (list and count), Rule 35 and any other rule that mentions the count, and log the change.
+- **Enforcement**: Applies together with Rules 25, 33 and 36. Do not touch the user's own edits while doing this (Rule 32).
+
+### Rule 48: Spell "backend" and "frontend" as One Word
+- **Directive**: Write backend, frontend and fullstack as single words, never "back end", "front end" or "full stack", in every note, table, diagram label, catalog line, chat reply and rule. The hyphenated form appears only inside a quoted official title (for example a book or blog title).
+- **Mandatory Practice**:
+  1. **Before Sending**: Scan every text block and every diagram label for "back end", "front end", "back-end" and "front-end" and fix them.
+  2. **After Sending**: Search the new note once more after it is written.
+  3. **Existing Notes**: When a wrong spelling is found, fix only the agent's own text. The user's own edits are never touched (Rule 32).
+- **Enforcement**: Applies together with Rules 25 and 29. The user corrected this on 2026-12-08 after the Backend-for-Frontend note was written with "back end".
+
+### Rule 49: Show Images at 60% of the Standard Size So Text and Diagram Share a Page
+- **Directive**: The standard image size of Rule 34 (width up to 685 pt, height up to 480 pt) is correct and never changes. The image file and its pixel size stay exactly as they are. Only the size shown in the Google Doc is reduced, to 60% of the standard size, so a page holds the text and the picture together and the text inside the picture is still readable. Two pictures must never fill one whole page.
+- **Mandatory Practice**:
+  1. **Scale Factor**: Insert every image with `insertInlineImage` and an `objectSize` of 60% of the Rule 34 size (so at most about 411 pt wide and 288 pt high). Keep the aspect ratio. Do not re-render or crop the file.
+  2. **No Pixel Change**: Never change the width or height of the source PNG to fit this rule. Only the displayed size changes.
+  3. **Existing Images**: The Docs API cannot resize an inline image in place, so replace each image the agent created: delete the one-character image, then insert the same Drive link at the same index with the reduced size. Work from the highest index down, in batches, with `requiredRevisionId` and `tabId` on every range.
+  4. **New Notes**: Compute the 60% size in the note generator, so new images are inserted at the reduced size from the start.
+  5. **Check**: After inserting, read the doc back and confirm that no image is taller than 288 pt or wider than 411 pt.
+- **Enforcement**: Applies together with Rules 34 and 47. The user set this on 2026-12-10 after seeing that two images filled a page. A user can change the factor; until then 60% is the standard.
+
+---
+
+## 🌐 1.F Repository Structure and Documentation
+
+_Folders, README, index, outline and naming of the repository._
+
+### Rule 8: Continuous Synchronization of the Canonical Folder Structure
+- **Directive**: The agent must maintain and continuously update the **latest, complete folder structure tree** inside this document (`chat/universal_rules.md`). Whenever directories are moved, added, or restructured, the canonical architecture diagram in Section 2 must be refreshed immediately to reflect the exact state of the project.
+
+### Rule 9: Mandatory 3-Tier LLD Modeling Mapping (`1.LLD` Topics Exclusively — Never `0.FUNDAMENTALS` or `2.HLD`)
+- **Directive**: Exclusively for **Low-Level Design (`1.LLD/`) topics** (e.g., OOP Design Patterns, Object/Class Modeling, and UML Metamodels), the agent **MUST** provide an end-to-end 3-tier demonstration detailing what happens at three distinct layers:
+  1. **Coding Level (Strictly Java / OOP Application Logic)**: Show the concrete backend object-oriented implementation in **Java** (e.g., classes, interfaces, abstract classes, field references, method signatures, dependency injection, concurrency primitives, or design pattern wiring).
+  2. **UML Diagram Level**: Show the exact formal diagram specification in **Mermaid** and/or **PlantUML** (e.g., Class diagram with multiplicities and visibility, Sequence diagram with lifelines and activation boxes, State Machine with guards/triggers, or Component diagram with ports and interfaces).
+  3. **Runtime Architecture / Memory State Level**: Show the concrete physical execution state at runtime. Illustrate the JVM heap object graph, pointer references, and stack frames during execution using graphical state diagrams (Mermaid sequence/flowchart diagrams or standalone vector SVGs).
+- **Strict Scope Boundary**: **Do NOT include or enforce the 3-Tier LLD Mapping (`Java OOP -> UML -> JVM Heap State`) on `0.FUNDAMENTALS/` topics or `2.HLD/` (High-Level Design) topics.** Fundamentals and HLD manuals must stay focused on systems architecture, protocols, distributed trade-offs, and infrastructure without forced LLD boilerplate.
+
+### Rule 10: Single README Policy (One `README.md` Per Project)
+- **Directive**: There must be **exactly one `README.md` in the entire project**, located at the repository root (`System-Design/README.md`). Every other readme-style or guide file must be named after its topic as `<Topic>.md` (e.g. `Observer_Pattern.md`, `Query_Hub.md`, `Skills_Output_Guide.md`), never `README.md` or `HLD_Overview.md`.
+- **Enforcement**:
+  1. Before creating any new documentation file, confirm it is not named `README.md` (case-insensitive) unless it is the root file.
+  2. When renaming a file under this rule, update every markdown link and reference that points to the old name.
+  3. The final rendering audit must flag any extra `README.md` found outside the repository root.
+
+### Rule 11: Continuous Output and Query Manual Indexing in Root `README.md`
+- **Directive**: The root `README.md` must continuously and dynamically feature an exhaustive, dedicated **Master Output & Query Catalog** table indexing **every single output, query manual, and architectural deliverable** created in this repository (such as files under `topics/<topic>/output/query_<topic>/` and topic-level guides).
+- **Required Metadata in Root `README.md` for Each Output**:
+  1. **Output ID / Scope**: Serialized identifier (e.g. `QUERY-001`, `QUERY-002`, `LLD-DP-001`, `ARCH-001`).
+  2. **Topic / Category**: Target category or query subfolder (e.g. `UML_Metamodels`, `DESIGN_PATTERNS`, `1.ARCHITECTURE`).
+  3. **Output Title / Name**: Human-readable, descriptive topic title.
+  4. **Core Focus / Description**: Summary of core invariants, 3-tier models, or design analysis covered.
+  5. **Direct Clickable Link**: Direct file link to the output artifact.
+- **Enforcement**:
+  - Whenever any query manual, design pattern guide, or topic output is produced or updated, the agent **MUST immediately add or refresh its entry in the root `README.md` catalog** before concluding the turn.
+  - The rendering audit script (`audit_rendering.py`) and agent verification steps must ensure all links in this catalog resolve cleanly.
+
+### Rule 12: Continuous Synchronization of `index.md` (Master Navigation Catalog)
+- **Directive**: Whenever a new topic, subtopic, query manual, versioned study note, or roadmap deliverable is created, modified, or relocated anywhere in the repository, the agent **MUST immediately update the master navigation catalog**:
+  - **Root Master Catalog ([`index.md`](../index.md))**: The primary navigation catalog at the repository root must always index the topic name, category/scope, terminal subfolder path, active query manuals, and versioned notes.
+- **Enforcement**:
+  - The turn is considered incomplete if changes were made to topics or outputs without updating `index.md`.
+  - All relative links inside `index.md` must resolve cleanly to existing files and directories on disk.
+
+### Rule 13: No `.gitignore` Without Explicit User Instruction
+- **Directive**: The agent must **never create, add, or modify any `.gitignore` file** (at the repository root or in any subfolder) unless the user explicitly tells it to.
+- **Enforcement**:
+  1. Do not use `.gitignore` to hide, exclude, or untrack files (including large files, build output, or private folders) on your own initiative.
+  2. If a file or folder seems like it should be ignored, ask the user first instead of adding a `.gitignore` entry.
+  3. Existing `.gitignore` files inside the project may only be edited when the user explicitly requests it.
+
+### Rule 15: Canonical Master Topic Outline Protocol (`topics/outline/outline.md`)
+- **Directive**: The detailed, comprehensive master topic curriculum is authored and maintained in [`topics/outline/outline.md`](../topics/outline/outline.md), with a high-level mirror and navigation bridge preserved at the repository root [`outline.md`](../outline.md). It consolidates all learning roadmaps, domain syllabi, and architectural modules across **0.FUNDAMENTALS**, **1.LLD**, and **2.HLD**.
+- **Mandatory Principles & Invariants**:
+  1. **Strictly Topic Outline Content**: `topics/outline/outline.md` is strictly reserved for holding the comprehensive pedagogical curriculum and topic syllabus breakdown across all engineering domains.
+  2. **Centralized Outline Maintenance**: All topic-level and subtopic-level learning outlines are consolidated inside `topics/outline/outline.md` and mirrored at root `outline.md`.
+  3. **Continuous Synchronization**: Whenever a new topic, subtopic, or curriculum module is created, modified, or reorganized, the agent **MUST** update `topics/outline/outline.md` and root `outline.md` to reflect the complete project-wide curriculum.
+
+### Rule 16: Isolated Book Encapsulation & Concise Naming Protocol (Max Length Limits)
+- **Directive**: Every PDF book in the repository **MUST** reside inside its own dedicated subfolder under `Data_Ingestion/Books/<Book_Folder_Name>/`. Loose PDF book files directly under `Data_Ingestion/Books/` are strictly prohibited. Both the folder name and the PDF file name **MUST adhere to strict character length limits and clean slug conventions** to prevent Windows OS MAX_PATH (260 characters) violations and ensure desktop accessibility.
+- **Strict Character Length & Slug Limits**:
+  1. **Folder Name Character Limit**: **Maximum 25 characters** (`len(folder_name) <= 25`). Must use clean, concise kebab-case or snake_case slugs without spaces, subtitles, authors, or special punctuation (e.g., `fund-soft-arch/`, `arch-patterns/`, `arch-viewpoints/`, `headfirst/`, `umlBook/`).
+  2. **PDF File Name Character Limit**: **Maximum 30 characters** (`len(file_name) <= 30`, including the `.pdf` extension). Must be concise, matching the folder slug (e.g., `fund-soft-arch.pdf`, `arch-patterns.pdf`, `arch-viewpoints.pdf`, `uml-diagramming.pdf`).
+  3. **Zero Whitespace & URL Safety**: No spaces or special characters (`[]`, `()`, `&`, `+`) are permitted in book folder or file names. This eliminates URL-encoding artifacts (`%20`) in markdown image links and guarantees cross-platform compatibility across Windows Explorer, macOS, Linux, and terminal CLIs.
+- **Mandatory Principles & Invariants**:
+  1. **Automated Folder Creation by Agent**: Whenever the user supplies, drops, or requests the ingestion of a book PDF, the agent **MUST automatically create** a dedicated concise subfolder obeying the maximum 25-character limit inside `Data_Ingestion/Books/`.
+  2. **Complete Book Asset Co-location**: All data, assets, extracted figures, vector diagrams, chapter breakdowns, and indices derived from that book **MUST** be placed and preserved exclusively inside that specific book's dedicated folder:
+     - Source PDF: `Data_Ingestion/Books/<short_slug>/<short_slug>.pdf`
+     - Extracted figures/images: `Data_Ingestion/Books/<short_slug>/images/` (or `vector_images/`)
+     - Extracted chapters: `Data_Ingestion/Books/<short_slug>/chapters/`
+     - Book documentation and guides: `Data_Ingestion/Books/<short_slug>/<short_slug>.md`
+  3. **Strict Inter-Book Isolation**: No book assets or images may spill into the parent `Data_Ingestion/Books/` directory or mix with assets belonging to another book. Every book folder forms an isolated, self-contained knowledge package.
 
 ---
 
@@ -320,7 +605,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 22 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 49 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
