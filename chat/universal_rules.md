@@ -35,7 +35,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48 |
-| F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16 |
+| F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57 |
 
 | Rule | Title | Category |
 |---|---|---|
@@ -95,6 +95,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 54 | Claude Styling Using Anti-Gravity (A-to-Z Visual & Pedagogical Clone Standard) | C |
 | 55 | Mandatory Catalog HITL Selection Before Writing Any Detailed Note | A |
 | 56 | Mandatory Full-Page Middle Alignment for All Tables | C |
+| 57 | Save All Reusable Automation & Study-Note Scripts in `engine/scripts/` | F |
 
 ---
 
@@ -648,6 +649,13 @@ _Folders, README, index, outline and naming of the repository._
      - Book documentation and guides: `Data_Ingestion/Books/<short_slug>/<short_slug>.md`
   3. **Strict Inter-Book Isolation**: No book assets or images may spill into the parent `Data_Ingestion/Books/` directory or mix with assets belonging to another book. Every book folder forms an isolated, self-contained knowledge package.
 
+### Rule 57: Save All Reusable Automation & Study-Note Scripts in `engine/scripts/`
+- **Directive**: Every script created to generate diagrams, author/format Google Doc notes, style tables, or verify live outputs **MUST be saved inside `engine/scripts/`** (e.g., `engine/scripts/gdocs_notes/`) rather than left solely in ephemeral scratch directories, so future notes and updates can reuse and lightly modify the exact same proven pipeline.
+- **Mandatory Practice**:
+  1. **Persist Proven Pipelines**: Whenever a new or updated automation script is written and verified (diagram generators, 3-pass `gdocs` note writers, table stylers, verification suites), store a clean copy under `engine/scripts/` (e.g., `engine/scripts/gdocs_notes/`).
+  2. **Reuse Before Rewriting**: For subsequent topics (such as `1.4`, `2.1`, etc.), start by copying/adapting the saved `engine/scripts/` templates rather than rebuilding boilerplate from scratch.
+- **Enforcement**: Added per user instruction on 2026-12-11. Applies together with Rules 36, 51, 52, 54, and 56.
+
 ---
 
 ## 🏛️ 2. Finalized Repository Architecture & Output Guidelines (Learning-Roadmap Architecture)
@@ -674,7 +682,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 56 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 57 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
