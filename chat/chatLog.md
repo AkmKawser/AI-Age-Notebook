@@ -4279,3 +4279,13 @@ This file records the chronological session log of all user requests, architectu
   > *"do it in our style" / "redraw all"*
 - **Agentic Log**:
   - Listed 73 Security and IAM topics in 9 categories, drew 12 relation maps (Rules 31, 34, 49: top-to-bottom, white-outlined labels, 60% size), viewed every image, and built a Word file. The Google Doc was not changed. Not committed or pushed.
+
+## Session 238 (update) - Catalog and maps written into the Google Doc tab, Drive cleanup, sync rule
+
+- **User Instruction**: "can you add them to the tab now?", then "Yes, trash them", then "yes from now on always sync these two files with github", then "Yes, sync now".
+- **Agentic Log**:
+  - Wrote the Security and IAM catalog (title, intro, 9 colored tables, 73 topics) and the "How the topics relate" section into tab t.gxuw2zdfib3o (Security_and_IAM), which was empty. The architecture-patterns tab was not touched.
+  - Uploaded the 12 final maps to the Drive folder "Pattern note category diagrams" (sec2-map-01 to sec2-map-12), shared by link, and inserted them centered at the Rule 49 size (at most 411 x 288 pt) after each "Map N" heading.
+  - Moved the 9 old sec-map-1 to sec-map-9 images from the Drive root to the trash.
+  - Updated the memory rule: chat/chatLog.md and chat/universal_rules.md are now always committed and pushed to GitHub; no other repo file is staged.
+- **Not verified**: the finished tab was not opened in the browser, so the layout is unchecked.
