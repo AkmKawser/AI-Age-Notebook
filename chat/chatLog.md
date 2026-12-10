@@ -4468,3 +4468,36 @@ This file records the chronological session log of all user requests, architectu
   - Audited rendering via `python engine/scripts/audit_rendering.py`, logged Session 163 in [`chat/chatLog.md`](chatLog.md), and committed/pushed `chat/universal_rules.md` + `chat/chatLog.md` to `origin/main` per Rules 1–3.
 - **Agent Response**:
   - Confirmed in English (**Rule 24**) that the separate-document rule has been removed/superseded in `universal_rules.md` and asked to confirm starting **`1.3 Workforce, Customer and Workload IAM`** directly inside `t.gxuw2zdfib3o`.
+
+
+---
+
+## 📅 Session 164: Writing 1.3 Workforce, Customer and Workload IAM in Security_and_IAM (`t.gxuw2zdfib3o`)
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"এখন কাজ শুরু করো।"*
+- **Agentic Log**:
+  - Authored and inserted **`1.3 Workforce, Customer and Workload IAM`** directly into Google Doc `1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY` (`tab: t.gxuw2zdfib3o`) following **Rule 53**, **Rule 54** (`Claude Styling Using Anti-Gravity`), **Rule 44**, **Rule 48**, **Rule 49**, **Rule 50**, **Rule 51**, and **Rule 52**:
+    - **Pass 1**: Inserted all `21` structured steps, `Source attribution:` / `Key idea:` callouts, `2` `Consolas 9pt` code boxes, `21` `10pt` italic centered diagram captions, and isolated `[[IMG_01]]`–`[[IMG_21]]` and `[[TBL_02]]`–`[[TBL_21]]` placeholders (verified via live `live_1_3_pass1.json`).
+    - **Pass 2**: Generated `21` conceptual diagrams (`1120x740px` @ `200 DPI`) via Playwright Chromium + Pillow and inserted all `21` images + `7` structured tables (`5x3` History, `4x3` Name, `7x3` Parts, `10x3` Code lines, `5x3` Error handling, `6x4` Trade-offs, `5x3` Sources) from highest index down with `698.0pt` column widths.
+    - **Pass 3**: Styled all `7` new tables (`Tables 50–56`, `132` cells) using exact live cell indices (`#475469` header, alternating `#FFFFFF` / `#F2F5FA` body rows, `10pt` font size, Row `0` & Col `0` bold) and updated Catalog Table 1 rows `1.2` and `1.3` from `New` to `Written`.
+    - **Verification (`verify_1_3_final.py`)**: `PASS` (`21/21` steps, `0` leftover placeholders, `21/21` `CENTER` images, `7/7` tables with `0` Rule 44 missing blank lines, `0` Rule 50 1-char first-letter bugs, `0` Rule 48 spelling violations, `1.2` & `1.3` marked `Written`).
+  - Appended Session 164 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` **without committing or pushing** per **Rule 28**.
+- **Agent Response**:
+  - Reported completion and full verification results for **`1.3 Workforce, Customer and Workload IAM`** in English (**Rule 24**) and asked whether to proceed to **`1.4 CIA triad and non-repudiation`**.
+
+
+---
+
+## 📅 Session 165: Adding Rule 55 (Mandatory Catalog HITL Selection Before Writing Any Detailed Note)
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"এখন থেকে আমরা তো অলরেডি একটা আউটলাইন বা ক্যাটালগ দেওয়া আছে, সো ওই ক্যাটালগটা এইচআইটিএল করে দেখাবা সবগুলার। ফাউন্ডেশন অথেন্টিকেশনের আন্ডারে যেগুলা আছে সেশন টোকেন, ফেডারেশন, সিঙ্গেল—এইরকম নেক্সট টাইম যত নোটই থাকুক, যত নোটের জন্য আমরা কাজ করি, প্রতিটারই তো প্রথমে একটা ক্যাটালগ জেনারেট করতে হয়। সো ওই ক্যাটালগের ক্যাটালগটা এইচআইটিএল করে দেখাবা যে আমি এখন কোন ক্যাটালগের ডিটেইল নোটটা চাচ্ছি। আশা করি বুঝতে পেরেছ।"*
+- **Agentic Log**:
+  - Added **Rule 55 (`Mandatory Catalog HITL Selection Before Writing Any Detailed Note`)** under Category **1.A Process and Communication** in [`chat/universal_rules.md`](universal_rules.md), updated the Category A index, Rule Index Table, and invariant count (`55`) per **Rule 36**.
+  - Audited rendering via `python engine/scripts/audit_rendering.py`, appended Session 165 to [`chat/chatLog.md`](chatLog.md), and committed/pushed `chat/universal_rules.md` + `chat/chatLog.md` to `origin/main` per Rules 1–3.
+  - Presented the full `9`-category / `73`-topic `Security_and_IAM` live catalog via HITL (`ask_question`) for the user to select the next topic.
+- **Agent Response**:
+  - Confirmed **Rule 55** is saved in `chat/universal_rules.md` and presented the complete `9`-category catalog (`3` `Written`, `70` `New`) via HITL to let the user pick which category/topic to write next.

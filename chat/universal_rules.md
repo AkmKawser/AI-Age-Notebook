@@ -30,7 +30,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 
 | Category | Topic | Rules |
 |---|---|---|
-| A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41 |
+| A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55 |
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49 |
@@ -93,6 +93,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 52 | Take Insert Positions From a Live Read and Verify Placement, Not Only Counts | C |
 | 53 | Always Work in the Exact Google Doc Tab Provided by the User | C |
 | 54 | Claude Styling Using Anti-Gravity (A-to-Z Visual & Pedagogical Clone Standard) | C |
+| 55 | Mandatory Catalog HITL Selection Before Writing Any Detailed Note | A |
 
 ---
 
@@ -160,6 +161,14 @@ _How the agent works with you: logging, Git, language, asking before big choices
   3. **No Extras**: Do not start unrequested work, and do not change other patterns or other tabs.
   4. **Offer, Don't Do**: A useful follow-up may be suggested in one line, but only done when the user says yes.
 - **Enforcement**: Applies together with Rules 28 and 32.
+
+### Rule 55: Mandatory Catalog HITL Selection Before Writing Any Detailed Note
+- **Directive**: Whenever working on any catalog-driven study document (whether an existing outline/catalog like `Security_and_IAM` or a newly created note where a catalog is generated first), the agent **MUST present the complete catalog (every category, its topics, and their current `Written`/`New` status) to the user via Human-in-the-Loop (HITL)** and let the user explicitly pick which category/topic's detailed note to write next.
+- **Mandatory Practice**:
+  1. **Catalog First, Always**: For any new multi-topic note, generate/confirm the full category-and-topic catalog first. For an existing doc with a catalog, read the live catalog tables first.
+  2. **Show All Categories via HITL**: Never auto-pick or silently assume the next sequential topic (`1.4`, etc.). Display all categories and their topics/statuses clearly via HITL (`ask_question` or an explicit numbered catalog selection) and wait for the user's selection.
+  3. **Write Only the Selected Topic**: Once the user picks a category and topic, write only that topic's detailed note completely (Rule 41, Rule 54), mark its status `Written` (Rule 33), and then return to the HITL catalog for the next pick.
+- **Enforcement**: Applies together with Rules 4, 22, 33, 41, 53, and 54. Added per user instruction on 2026-12-11.
 
 ---
 
@@ -652,7 +661,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 54 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 55 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
