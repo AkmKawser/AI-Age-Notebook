@@ -4298,3 +4298,9 @@ This file records the chronological session log of all user requests, architectu
   - Cause: the cell styles were computed with a position formula that was right for the first cell of each table and one character off for every other cell, because rows and cells add hidden marker characters.
   - Fix: copied each cell's own style onto its exact first-letter range in two update calls. Read back afterwards: 0 unstyled first letters left.
   - New Rule 50 (category C): style table cell text from the live document, never from predicted positions; scan must return 0. Index tables and the invariant count (50) updated.
+
+### 2026-12-11 — Rule 51: write without the revision check
+- **User Request**: Repeated read failures and rejected writes while adding note 1.2 to the Security_and_IAM tab. The user asked for the cause and a fix, approved sending the remaining batches without the revision check, and asked for a permanent rule: always write that way, and run the full check only once, after the note on a topic is finished. The rule had to be added to the universal rules first.
+- **Agentic Log**:
+  - Cause: the doc is about 104 MB and one full read returns about 18.7 MB, so `read_doc` often fails with "service unavailable"; the revision id also changes between writes, so a write that requires the last revision is rejected. Writes themselves work.
+  - New Rule 51 (category C): send batches without `requiredRevisionId`; read once for table cell positions (Rule 50); verify with one full read after each finished note; report the check as pending if the read is down. Index table and invariant count (51) updated.

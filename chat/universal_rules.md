@@ -89,6 +89,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 48 | Spell "backend" and "frontend" as One Word | E |
 | 49 | Show Images at 60% of the Standard Size So Text and Diagram Share a Page | D |
 | 50 | Style Table Cell Text From the Live Document, Never From Predicted Positions | C |
+| 51 | Write Without the Revision Check, Verify With One Full Read After Each Finished Note | C |
 
 ---
 
@@ -260,6 +261,19 @@ _How every document must look and be checked before it is finished._
   3. **Fix**: If a first letter is unstyled, copy the style of the second run onto the first character's exact range; the fix needs no change to the text.
   4. **Also Applies To**: Header cells with white text, status cells, and any bold label at the start of a cell.
 - **Enforcement**: Applies together with Rules 26, 43 and 44. The user reported the bug on 2026-12-10; 173 first letters in the 9 catalog tables were repaired and the scan returned 0.
+
+---
+
+### Rule 51: Write Without the Revision Check, Verify With One Full Read After Each Finished Note
+- **Directive**: When writing a note into a large Google Doc, send `update_doc` batches without `requiredRevisionId`, and do the full `read_doc` check once, after the note on a topic is finished, not before each batch.
+- **Why the Mistake Happens**: The System Design doc is about 104 MB, and a full `read_doc` returns about 18.7 MB. The Google service often answers "service unavailable" for a payload that size, and the revision id changes between writes (autosave, an open browser tab), so a write that demands the last revision is rejected. On 2026-12-11 this stalled note 1.2 in a loop of failed reads and rejected writes, although the writes themselves worked every time they were sent.
+- **Mandatory Practice**:
+  1. **Write Without the Check**: Send insert, paragraph-style and placeholder batches with no `requiredRevisionId`. The agent is the only writer, so it knows every index. Send batches in the planned order, insert first, then styles, then images and tables from the highest position down.
+  2. **Never Skip the Read Where Positions Come From**: Table cell styling (Rule 50) still needs one live read, because cell positions cannot be predicted. Do that read once, after all the tables are in.
+  3. **Verify Once, After the Note Is Finished**: When a note on a topic is complete, run a full `read_doc` and check it: headings and spacing, every table styled with 0 first-letter mismatches (Rule 50), a blank line after each table (Rule 44), every image present, centred and within the size limit, and no text out of place.
+  4. **If the Read Fails**: Retry it. Do not stop the writing work while the read is down; report the check as pending, never as passed.
+  5. **Fix What the Check Finds**: Repair only the agent's own content, in the same turn (Rules 32 and 43).
+- **Enforcement**: Applies together with Rules 43, 44 and 50. Requested by the user on 2026-12-11.
 
 ---
 
@@ -618,7 +632,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 50 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 51 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
