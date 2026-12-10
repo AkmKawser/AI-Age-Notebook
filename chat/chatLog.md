@@ -4538,3 +4538,40 @@ This file records the chronological session log of all user requests, architectu
   - Audited rendering via `python engine/scripts/audit_rendering.py`, appended Session 167 to [`chat/chatLog.md`](chatLog.md), and committed/pushed `engine/scripts/gdocs_notes/`, `chat/universal_rules.md`, and `chat/chatLog.md` to `origin/main` per Rules 1–3.
 - **Agent Response**:
   - Confirmed in English (**Rule 24**) that all `6` pipeline scripts are saved in `engine/scripts/gdocs_notes/` and **Rule 57** is codified and pushed.
+
+
+---
+
+## 📅 Session 166: Adding Rule 56 (Mandatory Full-Page Middle Alignment for All Tables)
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"ইউনিভার্সাল রুলে টেবিলগুলো কেন মিডলে এলাইন করা হচ্ছে না, সেটার জন্য আলাদাভাবে একটা রুলস ক্রিয়েট করো। টেবিলসের জন্য অবশ্যই পুরো পেইজের মিডল এলাইনমেন্ট করতে হবে।"*
+- **Agentic Log**:
+  - Inspected live table widths in `verify_1_3_final.json` (`Table 1`–`2`: `697.89pt`, `Table 10`: `468pt`, `Table 49`: `None`, `Table 50`–`56`: `698pt`).
+  - Added standalone **Rule 56 (`Mandatory Full-Page Middle Alignment for All Tables`)** under Category **1.C Formatting and Rendering** in [`chat/universal_rules.md`](universal_rules.md), explaining the Docs REST API `v1` root cause (no `tableAlignment` property + narrow/unset width pinning tables left) and enforcing `100%` printable page-width spanning (`698.0pt` on wide canvases).
+  - Updated Category C index, Rule Index Table, and invariant count (`56`) per **Rule 36**.
+  - Audited rendering via `python engine/scripts/audit_rendering.py`, appended Session 166 to [`chat/chatLog.md`](chatLog.md), and committed/pushed `chat/universal_rules.md` + `chat/chatLog.md` to `origin/main` per Rules 1–3.
+- **Agent Response**:
+  - Explained in English (**Rule 24**) why tables left-align in Google Docs API, confirmed **Rule 56** is saved and pushed, and re-presented the catalog HITL choice for the next `Security_and_IAM` topic.
+
+
+---
+
+## 📅 Session 167: Saving Reusable Study-Note Pipeline Scripts & Adding Rule 57
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"স্ক্রিপ্ট যা যা ক্রিয়েট করা হবে সেগুলো সবগুলো সেভ করে রাখো যেন পরবর্তীতে সেইম স্ক্রিপ্টটাকে হালকা মডিফাই করে ইউজ করা যায়।"*
+- **Agentic Log**:
+  - Copied all `6` proven `1.3` Google Docs & diagram pipeline scripts into [`engine/scripts/gdocs_notes/`](../engine/scripts/gdocs_notes/):
+    - `build_1_3_diagrams.py`
+    - `write_1_3_note_pass1.py`
+    - `apply_1_3_visuals_and_tables.py`
+    - `resume_pass2.py`
+    - `style_1_3_tables_and_catalog.py`
+    - `verify_1_3_final.py`
+  - Added **Rule 57 (`Save All Reusable Automation & Study-Note Scripts in engine/scripts/`)** under Category **1.F Repository Structure and Documentation** in [`chat/universal_rules.md`](universal_rules.md), updated the Category F index, Rule Index Table, and invariant count (`57`) per **Rule 36**.
+  - Audited rendering via `python engine/scripts/audit_rendering.py`, appended Session 167 to [`chat/chatLog.md`](chatLog.md), and committed/pushed `engine/scripts/gdocs_notes/`, `chat/universal_rules.md`, and `chat/chatLog.md` to `origin/main` per Rules 1–3.
+- **Agent Response**:
+  - Confirmed in English (**Rule 24**) that all `6` pipeline scripts are saved in `engine/scripts/gdocs_notes/` and **Rule 57** is codified and pushed.
