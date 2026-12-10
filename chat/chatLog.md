@@ -4353,3 +4353,18 @@ This file records the chronological session log of all user requests, architectu
   - Audited rendering via `python engine/scripts/audit_rendering.py`, logged Session 156 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Universal Rules 1–3.
 - **Agent Response**:
   - Confirmed `gdocs` connection (`kawserreading@gmail.com`) and live access to the **System Design** Google Doc.
+
+
+---
+
+## 📅 Session 157: Reviewing Updated Universal Rules (`Rules 1–53`, Categories A–F)
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"check the updated uniserla rules"*
+- **Agentic Log**:
+  - Read the full updated [`chat/universal_rules.md`](universal_rules.md) (`688` lines, **`53` Permanent Operational Invariants** grouped into Categories **A–F** per **Rule 36**).
+  - Absorbed all newly added rules (`Rules 24–53`), including **Rule 28** (Google Doc work updates only the Google Doc and appends `chat/chatLog.md` uncommitted — no Git commit/push), **Rule 25 / 29 / 30 / 37 / 48** (21-step Zero-to-Advanced pattern note standard, history first, name explanation, `"That is"` unpacking, `backend`/`frontend`/`fullstack` one-word spelling), **Rule 32 / 40 / 41** (immutable user edits, preview before structural additions, named tasks only), and **Rules 43–53** (blank line after every table, `Diagram?` dropdowns, conceptual diagrams at `60%` display size, two-pass live table cell styling, writing without `requiredRevisionId`, live insert position verification, and separate small Google Docs for large note series).
+  - Audited rendering via `python engine/scripts/audit_rendering.py`, logged Session 157 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Rules 1–3.
+- **Agent Response**:
+  - Confirmed full review of all `53` Universal Rules across Categories A–F and summarized the key invariants now active.
