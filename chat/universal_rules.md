@@ -91,7 +91,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 50 | Style Table Cell Text From the Live Document, Never From Predicted Positions | C |
 | 51 | Write Without the Revision Check, Verify With One Full Read After Each Finished Note | C |
 | 52 | Take Insert Positions From a Live Read and Verify Placement, Not Only Counts | C |
-| 53 | Keep Each Large Note Series in Its Own Small Document | C |
+| 53 | Always Work in the Exact Google Doc Tab Provided by the User | C |
 | 54 | Claude Styling Using Anti-Gravity (A-to-Z Visual & Pedagogical Clone Standard) | C |
 
 ---
@@ -287,11 +287,9 @@ _How every document must look and be checked before it is finished._
   3. **Placement Check After the Note**: The Rule 51 check must test placement: nothing before a table except a blank spacer, a blank or image paragraph right after it, images centred and within size, headings only on headings, no stray text.
 - **Enforcement**: Applies together with Rules 44, 50 and 51. Found by the user's complaint and the agent's own check on 2026-12-11.
 
-### Rule 53: Keep Each Large Note Series in Its Own Small Document
-- **Directive**: A series of notes with many diagrams (for example Security and IAM) lives in its own Google Doc, not in a tab of the big System Design doc.
-- **Why**: The System Design doc is about 108 MB because of its images, and `read_doc` always returns every tab (about 19 MB), so reads fail and checks cannot run. The separate document "Security and IAM" is about 34 MB and reads in a few seconds.
-- **Mandatory Practice**: Create or copy a new document for a new note series; never delete tabs of the original without the user's yes; shrink new diagrams to about 1200 px wide before upload.
-- **Enforcement**: Applies together with Rules 21 and 51. Chosen by the user on 2026-12-11.
+### Rule 53: Always Work in the Exact Google Doc Tab Provided by the User
+- **Directive**: Always work directly inside the exact Google Doc and `--tab` link provided by the user. **NEVER** create, split, or move a note series into a separate Google Doc unless the user explicitly asks.
+- **Enforcement**: Supersedes the earlier separate-document rule per user instruction on 2026-12-11. Applies together with Rules 21, 22, 51, and 52 (use `--tab <TAB_ID>` on reads/writes).
 
 ### Rule 54: Claude Styling Using Anti-Gravity (A-to-Z Visual & Pedagogical Clone Standard)
 - **Directive**: When creating or completing Google Doc study notes with Anti-Gravity / Gemini, the agent **MUST apply the exact visual design tokens, layout geometry, diagram pipeline, and 21-step pedagogical analysis method cloned from Claude's completed notes** (`1.1 IAM basics` & `1.2 IdP, PEP and PDP`), as specified in **Section 3 (`Claude Styling Using Anti-Gravity`)** below.
@@ -715,7 +713,7 @@ This blueprint captures **A-to-Z** the exact visual design tokens, Google Docs A
 | **Data / Comparison Tables** | Header (`Row 0`): `#475469`; Odd rows: `#FFFFFF`; Even rows: `#F2F5FA` | `paddingTop/Bottom: 4pt`; total width `698.0pt` (`Rule 19.9`) | Header: `10pt` Bold `#FFFFFF`; Col `0`: `10pt` Bold `#302E82`; Other cols: `10pt` dark | Followed by empty `NORMAL_TEXT` blank line (`Rule 44`) |
 
 ### 3.2 A-to-Z Authoring & Insertion Workflow (Google Docs API)
-1. **Separate Small Doc First (Rule 53)**: Keep large diagram-heavy note series in their own smaller Google Doc rather than inside the `~108 MB` `System Design` master doc.
+1. **Work Directly in the User's Provided Tab (Rule 53)**: Always write directly inside the exact Google Doc and `--tab` provided by the user—never split into a separate document unless explicitly asked.
 2. **Read Live Positions First (Rules 22, 51, 52)**:
    - Fetch the live document (`--tab`), take the real insert index, and insert plain text + placeholder markers first **without `requiredRevisionId`**.
    - Read back once to confirm every placeholder sits at the start of an empty paragraph before applying styles, tables, and images.
