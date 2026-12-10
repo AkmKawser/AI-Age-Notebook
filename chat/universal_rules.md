@@ -32,7 +32,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 |---|---|---|
 | A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55 |
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
-| C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54 |
+| C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16 |
@@ -94,6 +94,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 53 | Always Work in the Exact Google Doc Tab Provided by the User | C |
 | 54 | Claude Styling Using Anti-Gravity (A-to-Z Visual & Pedagogical Clone Standard) | C |
 | 55 | Mandatory Catalog HITL Selection Before Writing Any Detailed Note | A |
+| 56 | Mandatory Full-Page Middle Alignment for All Tables | C |
 
 ---
 
@@ -303,6 +304,18 @@ _How every document must look and be checked before it is finished._
 ### Rule 54: Claude Styling Using Anti-Gravity (A-to-Z Visual & Pedagogical Clone Standard)
 - **Directive**: When creating or completing Google Doc study notes with Anti-Gravity / Gemini, the agent **MUST apply the exact visual design tokens, layout geometry, diagram pipeline, and 21-step pedagogical analysis method cloned from Claude's completed notes** (`1.1 IAM basics` & `1.2 IdP, PEP and PDP`), as specified in **Section 3 (`Claude Styling Using Anti-Gravity`)** below.
 - **Enforcement**: Applies together with Rules 25, 26, 37, 43, 44, 47, 49, 50, 51, 52, and 53. Never restyle existing user content (Rule 32).
+
+### Rule 56: Mandatory Full-Page Middle Alignment for All Tables
+- **Directive**: Every table created or updated in any Google Doc **MUST appear centered/middle-aligned across the full printable page width**, never pinned to the left edge with a blank gap on the right.
+- **Why Tables Are Not Aligned in the Middle (Root Cause)**:
+  1. **No `tableAlignment` Field in Google Docs REST API `v1`**: Unlike paragraphs (`alignment: "CENTER"`), Google Docs API `v1` `TableStyle` has **no horizontal table-alignment property**. Newly inserted tables default to left (`START`) alignment.
+  2. **Paragraph Centering Does Not Center Tables**: Setting `alignment: "CENTER"` on the paragraph before or after a table has zero effect on the table box itself.
+  3. **Width Mismatch Pins Tables Left**: Leaving `tableColumnProperties` unset (`None`) or hardcoding a narrow width (such as `468.0pt` Portrait Letter width) on a wider canvas (`698.0pt`) leaves `230pt` of empty space on the right, making the table look left-aligned.
+- **Mandatory Practice**:
+  1. **Pre-Flight Page Width Check**: Before setting column widths, inspect the live doc's `documentStyle` (`pageSize.width - marginLeft - marginRight`) or existing full-width catalog tables (e.g., `698.0pt` in `Security_and_IAM` `t.gxuw2zdfib3o`, or `468.0pt` in `1in`-margin Letter docs).
+  2. **Span 100% of Printable Page Width**: Explicitly set `style-table-columns` (`tableColumnProperties`) on every new table so `sum(col_widths) == active_printable_width` (e.g., `698.0pt` total). Full-canvas width makes left and right table edges flush with the margins, producing true middle alignment across the page.
+  3. **Intentionally Narrow Tables**: Because the Docs REST API cannot center a table narrower than the printable width, do **not** create narrow tables via API; if a narrow table must be centered without full width, flag it for Google Docs UI (`Table properties -> Alignment -> Center`).
+- **Enforcement**: Standalone rule in Category C (extracted and promoted from Rule 17 bullet 9 per user request on 2026-12-11). Applies together with Rules 44, 50, 52, and 54.
 
 ---
 
@@ -661,7 +674,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 55 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 56 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
