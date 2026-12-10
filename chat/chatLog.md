@@ -4368,3 +4368,19 @@ This file records the chronological session log of all user requests, architectu
   - Audited rendering via `python engine/scripts/audit_rendering.py`, logged Session 157 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Rules 1–3.
 - **Agent Response**:
   - Confirmed full review of all `53` Universal Rules across Categories A–F and summarized the key invariants now active.
+
+
+---
+
+## 📅 Session 158: Diffing & Removing Obsolete `universal_rules.bak3.md`
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"এখানে দুইটা ফাইল আছে, একটা হচ্ছে universalRules.bak.md আর একটা হচ্ছে universalRules.md। দুটার মধ্যে ডিফারেন্সটা বের করে যেটাতে লেটেস্ট আপডেট আছে বা বেশি কন্টেন্ট আছে, সেটা রাখেন। বাকিটা ডিলিট করে দিন এবং সেটাতে মার্জ করে দিন। কোনো কিছু মিসিং থাকলে মার্জ করে দিন। আমি জাস্ট একটা ফাইলই চাই, সেটা হচ্ছে universalRules.md। তাই এটাতে কোনো কিছু মিসিং থাকলে ওই .bak থেকে নিয়ে এখানে রাখেন। কোনো এখানে এক্সট্রা কোনো কিছু থাকা যাবে না।"*
+- **Agentic Log**:
+  - Compared [`chat/universal_rules.bak3.md`](universal_rules.bak3.md) (`632` lines, `70,870` chars, Rules `1–48`) against [`chat/universal_rules.md`](universal_rules.md) (`688` lines, `79,431` chars, Rules `1–53`).
+  - Confirmed `universal_rules.md` is the latest version and a strict superset of `universal_rules.bak3.md` (`0` rules missing from `universal_rules.md`; the only 5 lines unique to `.bak3.md` were older Category Index rows, the pre-`Rule 49` wording of `Rule 34`, and the old `47 Permanent Operational Invariants` count).
+  - Deleted `chat/universal_rules.bak3.md`, leaving only [`chat/universal_rules.md`](universal_rules.md) (and `chatLog.md`) in `chat/`.
+  - Audited rendering via `python engine/scripts/audit_rendering.py`, logged Session 158 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Rules 1–3.
+- **Agent Response**:
+  - Reported the exact diff between `universal_rules.bak3.md` and `universal_rules.md` in English (Rule 24) and confirmed deletion of the `.bak3` file with zero missing content.
