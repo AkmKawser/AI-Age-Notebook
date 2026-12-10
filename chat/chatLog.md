@@ -4304,3 +4304,12 @@ This file records the chronological session log of all user requests, architectu
 - **Agentic Log**:
   - Cause: the doc is about 104 MB and one full read returns about 18.7 MB, so `read_doc` often fails with "service unavailable"; the revision id also changes between writes, so a write that requires the last revision is rejected. Writes themselves work.
   - New Rule 51 (category C): send batches without `requiredRevisionId`; read once for table cell positions (Rule 50); verify with one full read after each finished note; report the check as pending if the read is down. Index table and invariant count (51) updated.
+
+### 2026-12-11 — Note 1.2 "IdP, PEP and PDP" written into the Security_and_IAM tab
+- **User Request**: "Next one, 1.2": write only topic 1.2 in the same 21-step standard (Rule 41), then wait for direction.
+- **Agentic Log**:
+  - Inserted note 1.2 into tab t.gxuw2zdfib3o: heading, source attribution, 21 sections with history first, name reason, "That is" / "By this I mean" lines, 21 diagrams (public Drive folder, inserted as images) and 20 tables. The architecture-patterns tab was not touched.
+  - Styled paragraphs, captions, code cards and callouts, then styled every table (header row, column widths, banded rows, bold first column) from live indices (Rule 50), sent without `requiredRevisionId` (Rule 51). All write batches returned no errors and no warnings.
+  - Live read after the inserts (before table styling): 49 tables, 54 images, 0 first-letter mismatches in the 29 earlier tables.
+- **Not verified**: the final Rule 51 check (first-letter scan of the 20 new tables, blank line after each table, image sizes and centring) is pending because `read_doc` returned "service unavailable" three times after the last write. The catalog rows for 1.1 and 1.2 (Status "Written" and links) are not updated yet for the same reason.
+- **Known gaps**: the Security tab has no dropdown-steps table, so all 21 steps got a diagram. Several history dates are marked "(verify)" (COPS RFC 2748/2753, XACML 1.0, SAML 2.0, OIDC, OPA, Zanzibar, NIST 800-207, Cedar, Kerberos).
