@@ -4313,3 +4313,13 @@ This file records the chronological session log of all user requests, architectu
   - Live read after the inserts (before table styling): 49 tables, 54 images, 0 first-letter mismatches in the 29 earlier tables.
 - **Not verified**: the final Rule 51 check (first-letter scan of the 20 new tables, blank line after each table, image sizes and centring) is pending because `read_doc` returned "service unavailable" three times after the last write. The catalog rows for 1.1 and 1.2 (Status "Written" and links) are not updated yet for the same reason.
 - **Known gaps**: the Security tab has no dropdown-steps table, so all 21 steps got a diagram. Several history dates are marked "(verify)" (COPS RFC 2748/2753, XACML 1.0, SAML 2.0, OIDC, OPA, Zanzibar, NIST 800-207, Cedar, Kerberos).
+
+### 2026-12-11 — Security notes moved to their own document; note 1.2 rebuilt and verified
+- **User Request**: The user asked why the earlier work was easy and this one failed, then decided: "Move the Security notes into their own document."
+- **Agentic Log**:
+  - Real cause: the System Design doc is dominated by images (about 108 MB) and `read_doc` always returns all tabs (19 MB), not a model problem. Copied the doc to a new document "Security and IAM" (Security_and_IAM tab only, about 34 MB, read about 1.4 MB). The original doc and its tabs were not changed.
+  - Own mistake: the first build of note 1.2 used a fixed base position that was 4 characters off, so tables and images landed mid-sentence, styles spilled onto neighbouring paragraphs, and the earlier check passed only because it counted objects. Deleted that note in the new doc and rebuilt it from a live base position.
+  - Rebuilt note 1.2: text, styles, 21 images, 20 tables with Rule 50 styling; catalog rows 1.1 and 1.2 set to Written with heading links (the 1.1 link pointed to a deleted tab and was repaired).
+  - Verification after the rebuild: 49 tables, 54 images, 0 first-letter mismatches; every new table has a blank paragraph before and after; 21 images centred; 21 section headings correct; code card left-aligned in Consolas.
+  - New Rules 52 (live positions, verify placement) and 53 (own document per series); invariant count 53.
+- **Known gaps**: the original doc still holds the old (corrupted) 1.2 in its Security tab; 4 catalog map images exceed 411 x 288 pt and the catalog tables lack a blank paragraph after them (both older than today); several "(verify)" dates remain (COPS RFC 2748/2753, XACML 1.0, SAML 2.0, OIDC, OPA, Zanzibar, NIST 800-207, Cedar, Kerberos).

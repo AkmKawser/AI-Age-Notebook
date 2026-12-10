@@ -90,6 +90,8 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 49 | Show Images at 60% of the Standard Size So Text and Diagram Share a Page | D |
 | 50 | Style Table Cell Text From the Live Document, Never From Predicted Positions | C |
 | 51 | Write Without the Revision Check, Verify With One Full Read After Each Finished Note | C |
+| 52 | Take Insert Positions From a Live Read and Verify Placement, Not Only Counts | C |
+| 53 | Keep Each Large Note Series in Its Own Small Document | C |
 
 ---
 
@@ -274,6 +276,21 @@ _How every document must look and be checked before it is finished._
   4. **If the Read Fails**: Retry it. Do not stop the writing work while the read is down; report the check as pending, never as passed.
   5. **Fix What the Check Finds**: Repair only the agent's own content, in the same turn (Rules 32 and 43).
 - **Enforcement**: Applies together with Rules 43, 44 and 50. Requested by the user on 2026-12-11.
+
+### Rule 52: Take Insert Positions From a Live Read and Verify Placement, Not Only Counts
+- **Directive**: Never compute insert, style, image or table positions from a fixed base number. Read the live document first, take the real start index from it, and after inserting check that every placeholder sits on an empty paragraph start before sending styles.
+- **Why the Mistake Happens**: On 2026-12-11 the builder for note 1.2 used a fixed base (55559) while the text actually landed 4 characters later (55563). Every table and image went in 3 to 4 characters early, mid-sentence, tails such as "es." stayed after tables, and paragraph styles spilled onto the previous paragraph (body lines became Heading 2). The earlier check passed because it only counted tables, images and first letters.
+- **Mandatory Practice**:
+  1. **Live Base**: After inserting the text, do one live read and pass the real start index to the builder.
+  2. **Placeholder Check**: Before styles, images and tables, confirm that every placeholder position is the start of an empty paragraph; if any is not, stop and rebuild.
+  3. **Placement Check After the Note**: The Rule 51 check must test placement: nothing before a table except a blank spacer, a blank or image paragraph right after it, images centred and within size, headings only on headings, no stray text.
+- **Enforcement**: Applies together with Rules 44, 50 and 51. Found by the user's complaint and the agent's own check on 2026-12-11.
+
+### Rule 53: Keep Each Large Note Series in Its Own Small Document
+- **Directive**: A series of notes with many diagrams (for example Security and IAM) lives in its own Google Doc, not in a tab of the big System Design doc.
+- **Why**: The System Design doc is about 108 MB because of its images, and `read_doc` always returns every tab (about 19 MB), so reads fail and checks cannot run. The separate document "Security and IAM" is about 34 MB and reads in a few seconds.
+- **Mandatory Practice**: Create or copy a new document for a new note series; never delete tabs of the original without the user's yes; shrink new diagrams to about 1200 px wide before upload.
+- **Enforcement**: Applies together with Rules 21 and 51. Chosen by the user on 2026-12-11.
 
 ---
 
@@ -632,7 +649,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 51 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 53 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
