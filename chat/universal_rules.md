@@ -32,7 +32,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 |---|---|---|
 | A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41 |
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
-| C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44 |
+| C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16 |
@@ -88,6 +88,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 47 | Diagrams Must Be Conceptual, Not an Illustration of the Text | D |
 | 48 | Spell "backend" and "frontend" as One Word | E |
 | 49 | Show Images at 60% of the Standard Size So Text and Diagram Share a Page | D |
+| 50 | Style Table Cell Text From the Live Document, Never From Predicted Positions | C |
 
 ---
 
@@ -247,6 +248,18 @@ _How every document must look and be checked before it is finished._
   3. **Check After Writing**: Read the result back and make sure that no table is followed directly by a heading or text (Rule 43). Fix any gap in the same turn.
   4. **User's Tables**: Add the missing blank line after a table only if it is the agent's own table; for the user's tables, report it instead (Rule 32).
 - **Enforcement**: Applies together with Rules 26 and 43.
+
+---
+
+### Rule 50: Style Table Cell Text From the Live Document, Never From Predicted Positions
+- **Directive**: After a table is created and filled, every bold, colour or size change inside its cells must use the real index of each cell's text, read back from the document. The agent never calculates cell positions by a formula and styles them blind.
+- **Why the Mistake Happens**: In a Google Docs table, every row and every cell adds hidden marker characters before its text, so a text position cannot be guessed from the text lengths alone. On 2026-12-10 the Security and IAM catalog tables were styled with a computed offset that was correct for the first cell of each table and one character too far for every other cell. The first cell of each row was right, but in every other cell the style missed the first letter and spilled onto the end-of-cell mark. The result: the first letter of every header, topic and status stayed plain (white-on-colour headers lost their first letter, which then disappeared on the coloured band) while the rest of the word was bold. A plain-text paragraph does not have this problem, because its positions are the running text length.
+- **Mandatory Practice**:
+  1. **Two Passes**: First insert the table and the cell text. Then read the document back, find each cell paragraph, and style the exact `startIndex` to `endIndex` of its text run. Never combine insert and style in one blind batch for table cells.
+  2. **Check**: After styling, scan every table paragraph that has more than one text run and confirm that the first run is not a single unstyled character. The count of such cases must be 0 before the work is reported done.
+  3. **Fix**: If a first letter is unstyled, copy the style of the second run onto the first character's exact range; the fix needs no change to the text.
+  4. **Also Applies To**: Header cells with white text, status cells, and any bold label at the start of a cell.
+- **Enforcement**: Applies together with Rules 26, 43 and 44. The user reported the bug on 2026-12-10; 173 first letters in the 9 catalog tables were repaired and the scan returned 0.
 
 ---
 
@@ -605,7 +618,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 49 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 50 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints

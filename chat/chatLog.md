@@ -4289,3 +4289,12 @@ This file records the chronological session log of all user requests, architectu
   - Moved the 9 old sec-map-1 to sec-map-9 images from the Drive root to the trash.
   - Updated the memory rule: chat/chatLog.md and chat/universal_rules.md are now always committed and pushed to GitHub; no other repo file is staged.
 - **Not verified**: the finished tab was not opened in the browser, so the layout is unchecked.
+
+## Session 238 (update 2) - First letters of table cells not styled, fixed, Rule 50 added
+
+- **User Instruction**: "the 1st letter of the sentences are not highlighting. can you fix that? why did that happen? fix it and update it on universal rule."
+- **Agentic Log**:
+  - Read the tab back and scanned every paragraph. In the 9 catalog tables, 173 cells (header, topic and status cells) had an unstyled first letter; the bold and colour started one character late. The map labels ("Why they are related:", "How they connect:") were correct.
+  - Cause: the cell styles were computed with a position formula that was right for the first cell of each table and one character off for every other cell, because rows and cells add hidden marker characters.
+  - Fix: copied each cell's own style onto its exact first-letter range in two update calls. Read back afterwards: 0 unstyled first letters left.
+  - New Rule 50 (category C): style table cell text from the live document, never from predicted positions; scan must return 0. Index tables and the invariant count (50) updated.
