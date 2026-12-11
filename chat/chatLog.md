@@ -4796,3 +4796,7 @@ This file records the chronological session log of all user requests, architectu
 ### 2026-12-11 — Rule 61: one master copy of the universal rules, synced to GitHub from every tool
 - **User Request**: The user updates the universal rules from Claude Code and from Gemini/Antigravity. Set a rule so the master file is always updated and synced to GitHub, whichever tool is used, then sync it now.
 - **Agentic Log**: Added Rule 61 (category F) to `chat/universal_rules.md`: one master file in the repository, pull first, edit only the master, merge never overwrite, keep index and counts true, commit and push at once, never force-push, report the commit hash. Said honestly that nothing watches the file in the background; the sync happens because every tool follows the rule, and a watcher would be installed only after the user agrees. Index, category list and count (61) updated. Synced to GitHub in the same turn.
+
+### 2026-12-11 — Universal rules shown as a diagram; Rule 58 added to category C's list
+- **User Request**: Show the universal rules as a diagram.
+- **Agentic Log**: Drew the 61 rules as one map (root, six categories with rule counts, Section 3). While counting, found that Rule 58 had a row in the rule table but was missing from category C's list; added it (C now has 12). Pushed to GitHub (Rule 61).
