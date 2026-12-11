@@ -4809,3 +4809,29 @@ This file records the chronological session log of all user requests, architectu
 ### 2026-12-11 — Watcher now covers the chat log too
 - **User Request**: Make the watcher cover both `chat/universal_rules.md` and `chat/chatLog.md`.
 - **Agentic Log**: Changed `engine/scripts/watch_universal_rules.py` to watch and commit both files (and only those two), restarted it (old process 10248 stopped, new process 3036), and updated Rule 61. This entry and the Rule 61 edit are the test: the watcher should commit and push them without a manual git command.
+
+
+---
+
+## 📅 Session 178: Reordering All 11 Authored Notes (`1.3` and `2.1`–`2.10`) to the New 21-Step Standard (Rules 25, 59, 60) in `t.gxuw2zdfib3o`
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"এখন আমার নোটটাকে আপডেট করো। যেহেতু অর্ডারে কিছুটা চেঞ্জ আসছে, সেই অর্ডার অনুযায়ী আমার নোটটাকে আপডেট করো। ইউনিভার্সাল রুলসটা ফলো করো। https://docs.google.com/document/d/1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY/edit?tab=t.gxuw2zdfib3o#heading=h.bx71c0w6tq0t"*
+  > *(HITL confirmation: Update all 11 notes we authored `1.3` and `2.1`–`2.10` + add the Rule 60 21-step table at the top of `t.gxuw2zdfib3o`, leaving Claude's `1.1` & `1.2` untouched.)*
+- **Agentic Log**:
+  - Dumped live `--tab t.gxuw2zdfib3o` (**Rule 22**) and confirmed all `11` authored notes were on the previous 21-step order and no Rule 60 table existed yet at index `1`.
+  - Authored `11` complete **Rule 59 `Real-world example`** sections (familiar everyday app, blue-bordered `Words you need` box, numbered step-by-step walkthrough, `Without and with`, honest `Real products`, and `3` `"What to notice"` points with `"That is,"` follow-ups per **Rule 37**) plus `11` brand-new connected Claude Icon-Tile `d02_realworld.png` PNGs (`2048px` wide, **Rule 49** `<= 411×288pt`) in [`engine/scripts/gdocs_notes/real_world_examples.py`](../engine/scripts/gdocs_notes/real_world_examples.py).
+  - Built and executed reusable lossless reorder script [`engine/scripts/gdocs_notes/reorder_note_steps.py`](../engine/scripts/gdocs_notes/reorder_note_steps.py) (**Rule 57**) across two descending-index waves (`Wave 1`: `2.10`–`2.5`, `Wave 2`: `2.4`–`1.3` + `--add-rule60-table`):
+    - Merged old Step `7` (*What it means*) cleanly into Step `1` (*The concept in detail*) before the `Key idea:` callout.
+    - Inserted new Step `2` (*Real-world example*) + `d02_realworld.png` (`Diagram 2`).
+    - Reordered Steps `3`–`9` (`3. Where it fits`, `4. Before you start`, `5. History and origin`, `6. Why it has this name`, `7. The problem it solves`, `8. Real-life analogy`, `9. Where you will use it`), preserving 100% of existing prose, bold indigo labels, `#FFF59D` yellow highlights (**Rule 58**), inline `[1]`–`[4]` citations (**Rule 7**), `698pt` Rule 50/56 tables, and centered Icon-Tile diagrams (renumbered `Diagram 1`–`Diagram 9`), while leaving Steps `10`–`21` and Claude's `1.1` & `1.2` completely untouched.
+    - Inserted the **Rule 60 21-Step Table** (`22` rows × `4` columns, `698.0pt` full width, Header `#475469`, Col `0` bold `#302E82`, zebra rows, Rule 44 blank line after) at index `1` of `--tab t.gxuw2zdfib3o`.
+  - Verified live `verify_reordered_final.json` (**Rule 51**):
+    - `verify_auth_category2_all.py`: **`ALL 10 PASS`** (`2.1`–`2.10`, `0` Rule 44/48/50 issues, `0` leftover placeholders, all `698pt` tables and Catalog Table 2 links intact).
+    - `verify_rule7.py`: **`ALL 11 PASS`** (`top_src=0`, `h21='21. References'`, `1-to-1` `[1, 2, 3, 4]`, Claude's `1.1` & `1.2` untouched).
+    - `extract_topic_images.py`: **`TOTAL: 231`** (`21/21` centered Icon-Tile images across all `11` notes).
+    - `inspect_order.py`: Confirmed Rule 60 table at index `1` and exact new 21-step order across all `11` authored notes.
+  - Appended Session 178 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed all `11` authored notes (`1.3` and `2.1`–`2.10`) and the top **Rule 60 21-Step Table** in `t.gxuw2zdfib3o` are updated and passed `100%` live verification.
