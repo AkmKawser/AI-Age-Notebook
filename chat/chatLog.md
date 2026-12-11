@@ -4969,3 +4969,41 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 185 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed all `24` surgical Rule 63 plain-English rewrites are live on `--tab t.gxuw2zdfib3o` with zero regressions, and offered the next catalog pick.
+
+
+---
+
+## 📅 Session 186: Full Section-by-Section Rule 63 Plain-English Rewrite of All 600 Prose Paragraphs Across All 11 Authored Notes (`1.3` and `2.1`–`2.10`) in `t.gxuw2zdfib3o`
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"Rewrite all 11 authored notes (1.3 and 2.1–2.10) section-by-section right away in waves (leaving Claude's 1.1 & 1.2 untouched)."*
+- **Agentic Log**:
+  - Built reusable extraction & batch-apply engine [`engine/scripts/gdocs_notes/rule63_prose_engine.py`](../engine/scripts/gdocs_notes/rule63_prose_engine.py) (**Rule 57**).
+  - Dumped live `--tab t.gxuw2zdfib3o` (`live_for_r63_full.json`, **Rule 22**) and extracted all **`600` prose paragraphs** across all **`220` sections (`1.`–`20.`)** of `1.3` and `2.1`–`2.10`.
+  - Dispatched `3` parallel mentor subagents (`Wave 1`: `2.10`–`2.7` [211 paras], `Wave 2`: `2.6`–`2.3` [214 paras], `Wave 3`: `2.2`, `2.1`, `1.3` [175 paras]) to rewrite **every single paragraph** into **Rule 63** Senior Mentor plain everyday English (`10–18` word sentences, step-by-step breakdowns, zero heavy academic prose, while retaining 100% of senior technical depth, `[1]`–`[4]` citations, bold indigo lead-ins, and `#FFF59D` yellow highlights).
+  - Applied all `600/600` rewritten paragraphs (`2,199` API operations across `6` descending-index batch calls) strictly on `--tab t.gxuw2zdfib3o` with zero errors—leaving all `172` `698pt` tables, `9` centered Icon-Tile diagrams per note, `21` native dropdown chips, code boxes, `21. References` tables, and Claude's `1.1` & `1.2` completely untouched.
+  - Verified live `verify_r63_full_final.json` (**Rule 51**):
+    - `audit_all_tables_live.py`: **`172/172` tables `698pt`, `0` bad widths, `0` missing headers, `0` bad header text**.
+    - `verify_rule7.py`: **`ALL 11 PASS`** (`top_src=0`, `21. References`, `1-to-1` `[1, 2, 3, 4]`, Claude's `1.1` & `1.2` untouched).
+    - `verify_rule45_live.py`: All `11` notes `img_steps=[1, 2, 7, 8, 11, 12, 13, 14, 15]`, `caps=[1..9]`, `rule44_blanks_missing=0`, and all `21` native interactive dropdown chips intact in Table 1.
+    - `scan_heavy_english.py`: **Zero** heavy academic phrases remaining across all `600` paragraphs (only exact technical terms like `Enterprise Attestation` / `app attestation`).
+  - Appended Session 186 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed all `600` prose paragraphs across all `220` sections of `1.3` and `2.1`–`2.10` are now rewritten in full Rule 63 plain English and passed `100%` live verification.
+
+
+---
+
+## 📅 Session 187: Formalizing Rule 64 (High-Visibility Formatting for Sequential Steps & Ordering Markers)
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"যেখানে কোনো স্টেপ ১, স্টেপ ২ বা ফার্স্ট, সেকেন্ড, থার্ড এই ধরনের অর্ডারিং থাকবে, সেগুলোকে সুন্দরভাবে ফরম্যাট করে লিখতে হবে। টেক্সটের ভেতরে থাকলেও সেগুলোকে সুন্দর মতো ফরম্যাট করে লিখতে হবে যেন ফার্স্ট, সেকেন্ড, থার্ড বা ফার্স্টলি, সেকেন্ডলি, থার্ডলি বা স্টেপ ১, স্টেপ ২, স্টেপ ৩ এগুলো যেন ভিজিবল হয়। এই জিনিসগুলো ইউনিভার্সাল রুলসে অ্যাড করো।"*
+- **Agentic Log**:
+  - Added **Rule 64 (`High-Visibility Formatting for Sequential Steps & Ordering Markers`)** to [`chat/universal_rules.md`](universal_rules.md) (Quick Reference Table, Category `1.C Formatting and Rendering`, and `Section 3.1` Design Tokens):
+    - Mandates breaking `3+` sequential steps onto separate clean lines whenever possible (`**Step 1:**`, `**Step 2:**`, `**Step 3:**`).
+    - Mandates **Bold Indigo (`#302E82`)** styling on every ordering marker (`Step 1/2/3`, `First/Second/Third/Fourth`, `Firstly/Secondly/Thirdly`, `Next`, `Finally`) even when appearing inline inside running text.
+  - Audited [`chat/universal_rules.md`](universal_rules.md) via `python engine/scripts/audit_rendering.py` (`0` errors), appended Session 187 to [`chat/chatLog.md`](chatLog.md), and committed/pushed to `origin/main` per Rules 1–3 & 61.
+- **Agent Response**:
+  - Confirmed **Rule 64** is codified and pushed to `origin/main`, and offered to apply it across our 11 authored notes in `t.gxuw2zdfib3o` as well if desired.

@@ -102,6 +102,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 61 | One Master Copy of the Universal Rules: Every Tool Edits It, Merges, Commits and Pushes at Once | F |
 | 62 | Native Google Docs Dropdown Workflow (Claude Direct API vs. Anti-Gravity / Gemini Browser Subagent + Remote-Debugging HITL) | C |
 | 63 | Senior Mentor Voice, Plain Everyday English & Step-by-Step Breakdown (Zero Heavy Academic Prose) | A |
+| 64 | High-Visibility Formatting for Sequential Steps & Ordering Markers (`Step 1/2/3`, `First/Second/Third`, `Firstly/Secondly/Thirdly`) | C |
 
 ---
 
@@ -364,6 +365,19 @@ _How every document must look and be checked before it is finished._
      - Therefore, Anti-Gravity / Gemini first tries connecting the `browser` subagent directly (if remote debugging is already on, it completes with zero user effort).
      - If Chrome returns `DevToolsActivePort` not found (`ENOENT`), the agent **MUST immediately pause and send a structured HITL prompt (`ask_question`)** giving the user the exact 1-step instruction (`chrome://inspect/#remote-debugging` → enable Remote Debugging) with an action option (e.g., *"I enabled remote debugging — retry now"*). Once the user confirms, the agent immediately resumes the existing `browser` subagent via `send_message` to finish all `21` dropdowns.
 - **Enforcement**: Added per user instruction on 2026-12-11. Applies together with Rules 4, 45, 56, 60, and 61.
+
+### Rule 64: High-Visibility Formatting for Sequential Steps & Ordering Markers (`Step 1/2/3`, `First/Second/Third`, `Firstly/Secondly/Thirdly`)
+- **Directive**: Whenever any study note, explanation, or walkthrough uses sequential ordering markers—such as **`Step 1` / `Step 2` / `Step 3`**, **`First` / `Second` / `Third` / `Fourth`**, **`Firstly` / `Secondly` / `Thirdly`**, **`Next`**, or **`Finally`**—those ordering markers **MUST be visually formatted so they stand out immediately to the reader's eye**, even when they appear inside running paragraph text.
+- **Mandatory Practice**:
+  1. **Break Long Sequences Into Clean Numbered Lines**: Whenever a paragraph walks through `3` or more sequential steps, prefer separating each step onto its own clean line (`**Step 1:** ...`, `**Step 2:** ...`, `**Step 3:** ...` or `**1.** ...`, `**2.** ...`, `**3.** ...`) instead of burying all steps inside one dense wall of text.
+  2. **Bold Indigo Visual Emphasis Inside Running Text**: Whenever an ordering marker (`Step 1:`, `Step 2:`, `First,`, `Second,`, `Third,`, `Fourth,`, `Firstly,`, `Secondly,`, `Thirdly,`, `Next,`, `Finally,`) stays inline inside a paragraph, **ALWAYS format that marker in Bold Indigo (`#302E82`, `rgb(0.1882, 0.1804, 0.5098)`)** in Google Docs (or `**First,**` / `**Step 1:**` bold in Markdown) so the sequence pops visually at a glance.
+  3. **Concrete Before vs. After Example**:
+     - **BAD**: *"First, the gateway checks your token. Second, the app checks if you own the file. Third, the server logs the action."* (plain text, blends together)
+     - **GOOD**: *"**First,** the gateway checks your token. **Second,** the app checks if you own the file. **Third,** the server logs the action."* — or broken onto clean lines:
+       - **Step 1:** The gateway checks your token.
+       - **Step 2:** The app checks if you own the file.
+       - **Step 3:** The server logs the action.
+- **Enforcement**: Added per user instruction on 2026-12-11. Applies together with Rules 26, 43, 54 (Section 3.1), 58, and 63. Never restyle existing user/Claude content without approval (Rule 32).
 
 ---
 
@@ -855,6 +869,7 @@ This blueprint captures **A-to-Z** the exact visual design tokens, Google Docs A
 | **Inline Lead-In Labels** | None | None | Bold Indigo `#302E82` (`rgb(0.1882, 0.1804, 0.5098)`) | Same paragraph (`Why it matters:`, `Source attribution:`, `Using it:`, etc.) |
 | **`Key idea:` Callout Box** | Shading `#FFF7D9` (`rgb(1.0, 0.9686, 0.851)`) | Left: `4pt` solid `#B5540A` (`rgb(0.7098, 0.3294, 0.0392)`), `padding: 8pt` | Bold `#302E82` on `Key idea:` + normal body text | `spaceAbove: 4pt`, `spaceBelow: 10pt` |
 | **Yellow Text Highlighter (`Rule 58`)** | Text `backgroundColor: #FFF59D` (`rgb(1.0, 0.9608, 0.6157)`) | None | Applied selectively to `3–12`-word key takeaways, invariants & interview punchlines in `NORMAL_TEXT` | Inline only (never inside headings, code boxes, or `#FFF7D9` callouts) |
+| **Ordering Markers (`Rule 64`)** | None | None | Bold Indigo `#302E82` (`rgb(0.1882, 0.1804, 0.5098)`) on `Step 1/2/3`, `First/Second/Third`, `Firstly/Secondly/Thirdly`, `Next`, `Finally` | Prefer separate clean lines for `3+` steps; always bold-indigo when inline |
 | **Code Box (`13.` & `14.`)** | Shading `#F2F5F7` (`rgb(0.949, 0.961, 0.969)`) | Left: `3pt` solid `#0F756E` (`rgb(0.0588, 0.4588, 0.4314)`), `padding: 8pt` | `Consolas` `9pt`, soft line breaks (`\v` / `\x0b`) inside one paragraph | `spaceAbove: 4pt`, `spaceBelow: 10pt` |
 | **Image Paragraph** | None | None | `alignment: CENTER` | `spaceAbove: 6pt`, `spaceBelow: 2pt` |
 | **Diagram Caption (`Diagram N:`)** | None | None | `10pt` Italic `#596678` (`rgb(0.349, 0.40, 0.4706)`), `alignment: CENTER` | `spaceAbove: 0pt`, `spaceBelow: 14pt` |
