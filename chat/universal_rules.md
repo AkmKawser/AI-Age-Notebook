@@ -34,7 +34,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49 |
-| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48 |
+| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57 |
 
 | Rule | Title | Category |
@@ -97,6 +97,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 56 | Mandatory Full-Page Middle Alignment for All Tables | C |
 | 57 | Save All Reusable Automation & Study-Note Scripts in `engine/scripts/` | F |
 | 58 | Strategic Yellow Text Highlighter (`#FFF59D`) for Key Phrases & Critical Rules | C |
+| 59 | Real-World Example Step: Right After the Concept, Broken Down for Absolute Beginners | E |
 
 ---
 
@@ -527,6 +528,21 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
 - **Catalog**: The tab opens with a Pattern Catalog and Relations section (Rule 33).
 - **Depth**: Explain in full paragraphs with reasons and examples, not only short bullet points. Do not repeat the same point in different sections.
 
+### Rule 59: Real-World Example Step: Right After the Concept, Broken Down for Absolute Beginners
+- **Directive**: Every pattern or topic note has a "Real-world example" step directly after "The concept in detail". It shows the concept working inside one real application that a beginner already knows from daily life (an online shop, a ride-hailing app, a video streaming app, a banking app, a chat app), and it breaks that application down slowly, because the reader may know nothing about how applications are built.
+- **Why**: The concept section explains the idea; a beginner still cannot picture it. A real application turns the idea into something seen and used. The earlier order put "What it means" and the analogy far below the concept, and had no step that walks through a real application at all (decided with the user on 2026-12-11).
+- **How the Step Is Covered (in this order)**:
+  1. **Pick One Familiar Application**: Name it, say in two sentences what the user does in it, and why the concept truly appears there. Prefer a case where the concept is the main reason the application works.
+  2. **Words You Need**: A small box defining every technical word of the example at its first use, in one plain line each (Rule 37). No term is used before it is defined; the full basics step comes next and goes deeper.
+  3. **Walk One User Action Step by Step**: Choose one action the reader can picture (for example tapping Pay, pressing Play, requesting a ride). Number the steps. Each step says what the user sees, what the system does, and where the concept acts. Keep each step to one or two sentences.
+  4. **Without and With**: Show the same action without the concept and what breaks (a failure the reader can feel), then with it and what changes. That is, the example proves why the concept is worth having.
+  5. **Real Products, Honestly**: Name the real tools or products that do each job. If a company's inner design is not public, say that the walk-through is a typical, simplified design and never invent internals. Mark uncertain claims "(verify)".
+  6. **Diagram and Table**: One conceptual diagram of the user action with the concept highlighted (Rule 47), and one table with the columns step, what happens, role of the concept (Rules 44 and 56).
+  7. **What to Notice**: End with three short points saying what the example teaches, each followed by a "That is" line (Rule 37).
+- **Not the Same as the Analogy**: The real-life analogy compares the concept to something outside software (an airport, a post office). The real-world example is software, a real application, so the two never repeat each other (Rule 25: do not repeat the same point).
+- **Size**: Full paragraphs, not a list of bullets: at least six short paragraphs plus the table and the diagram. It is as long as any main step.
+- **Enforcement**: Applies together with Rules 25, 37, 45, 46 and 47. Adding the step changes the step list, so Rule 46 applies (update every dependent place in the same turn) once the user approves the new order. Written on request, 2026-12-11.
+
 ### Rule 29: History First in Every Pattern Note
 - **Directive**: Every pattern note opens with "The concept in detail" (Rule 25 step 1, Rule 47), and right after it comes a "History and origin" section: why the pattern was created, what came before it, the year, the inventor or community, and the book or paper that named it.
 - **Enforcement**: Mark uncertain dates or origins so the user can verify them. Do not invent citations.
@@ -700,7 +716,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 57 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 59 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints

@@ -4770,3 +4770,11 @@ This file records the chronological session log of all user requests, architectu
   - Audited [`chat/universal_rules.md`](universal_rules.md) via `python engine/scripts/audit_rendering.py` (`0` errors), appended Session 177 to [`chat/chatLog.md`](chatLog.md), and committed/pushed `chat/universal_rules.md` + `chat/chatLog.md` to `origin/main` per Rules 1–3.
 - **Agent Response**:
   - Confirmed Rule 58 is codified in `universal_rules.md` and pushed to `origin/main`, and confirmed `70` yellow highlights are live across `1.3` and `2.1`–`2.10` in `t.gxuw2zdfib3o`.
+
+### 2026-12-11 — Rule 59 added: real-world example step; new 21-step order proposed
+- **User Request**: The user said the 21-step order is wrong: "What it means" sits too low and repeats the concept; a real-world example, broken down for a beginner who knows nothing about applications, is missing and should come right after "The concept in detail". First write in the rules file how that section is covered, then show the order change.
+- **Agentic Log**:
+  - Added Rule 59 (category E) to `chat/universal_rules.md`: how the real-world example step is covered (one familiar application, words-you-need box, one user action walked step by step, without/with, real products stated honestly, diagram and table, what to notice), and how it differs from the analogy. Index table, category list and invariant count (59) updated.
+  - Rule 25 (the step list) was not changed: the new order is waiting for the user's approval (Rules 40 and 46).
+  - The old Security document still cannot be read; its note 1.2 table styling, catalog edit and blank lines are still pending (see the earlier entry).
+- **Not done**: no Google Doc was edited in this step.
