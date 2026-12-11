@@ -4575,3 +4575,77 @@ This file records the chronological session log of all user requests, architectu
   - Audited rendering via `python engine/scripts/audit_rendering.py`, appended Session 167 to [`chat/chatLog.md`](chatLog.md), and committed/pushed `engine/scripts/gdocs_notes/`, `chat/universal_rules.md`, and `chat/chatLog.md` to `origin/main` per Rules 1–3.
 - **Agent Response**:
   - Confirmed in English (**Rule 24**) that all `6` pipeline scripts are saved in `engine/scripts/gdocs_notes/` and **Rule 57** is codified and pushed.
+
+
+---
+
+## 📅 Session 168: Adding Missing Catalog Table 1 H1 Heading URLs for 1.2 and 1.3 (Rule 33)
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"একটা নোট শেষ করার পর ক্যাটালগে তো ইউআরএল অ্যাড করতে হবে, সেটা কেন করো নাই এখনো? এটা তো ইউনিভার্সাল রুলে থাকার কথা, তাহলে তুমি কেন করো নাই?"*
+- **Agentic Log**:
+  - Audited Catalog Table 1 in `verify_1_3_final.json` (`t.gxuw2zdfib3o`) and confirmed that while `1.1 IAM basics` had a link, `1.2` (`h.l3do9smhkisb`) and `1.3` (`h.ooaz9mt6i7s9`) were missing their `#heading=` links required by **Rule 33 (`Always Keep the Pattern Catalog Up to Date`)**.
+  - Added the exact H1 heading URLs to Catalog Table 1 Topic cells via `gdocs mutate format-text --url`:
+    - `1.2 IdP, PEP and PDP` (`557..573`) → `#heading=h.l3do9smhkisb`
+    - `1.3 Workforce, Customer and Workload IAM` (`663..699`) → `#heading=h.ooaz9mt6i7s9`
+  - Verified both links in live `verify_1_3_final.json`.
+  - Appended Session 168 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` **without committing or pushing** per **Rule 28**.
+- **Agent Response**:
+  - Acknowledged the **Rule 33** oversight in English (**Rule 24**), confirmed both `1.2` and `1.3` H1 heading URLs are now live and verified in Catalog Table 1, and asked which topic from the catalog to write next.
+
+
+---
+
+## 📅 Session 169: Answering Model-Selection Question Before Category 2 (Authentication `2.1–2.10`)
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"আমি এখন যা চাচ্ছি সেটা হচ্ছে অথেন্টিকেশনের যতগুলো আছে সবগুলো শেষ করো এখন। আচ্ছা তার আগে আমাকে অ্যানসার দাও আমি কি মডেলটা চেঞ্জ করে নিব? হাইড্রোজেন মিডিয়ামে আছে এখন।"*
+- **Agentic Log**:
+  - Paused execution per user instruction (*"তার আগে আমাকে অ্যানসার দাও"*) before starting **Category 2: Authentication** (`2.1`–`2.10`, `10` topics).
+  - Appended Session 169 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` **without committing or pushing** per **Rule 28**.
+- **Agent Response**:
+  - Answered in English (**Rule 24**) comparing **Medium** vs. **High / Pro** for a 10-topic Authentication batch (`2.1`–`2.10`) and waited for confirmation to begin **`2.1 Identity proofing`** first.
+
+
+---
+
+## 📅 Session 170: Writing 2.1 Identity proofing in Security_and_IAM (`t.gxuw2zdfib3o`)
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"অথেন্টিকেশন সেকশনে যতগুলো নোট আছে সেগুলো একটা একটা করে স্টার্ট করো। একটা নোট যেমন ২.১ শেষ হলে তারপর আমাকে জানাবে যে ২.২ কি লিখবো। সো, স্টার্ট নাও।"*
+- **Agentic Log**:
+  - Inspected live `t.gxuw2zdfib3o` (`live_pre_2_1.json` per **Rule 22**, endIndex `102377`, Catalog Table 2 `2.1` row at `1325..1405`, and exact RGB `shading`/`borderLeft` specs from `1.1 IAM basics`).
+  - Saved reusable `2.1` pipeline scripts under [`engine/scripts/gdocs_notes/`](../engine/scripts/gdocs_notes/) per **Rule 57**:
+    - `build_2_1_diagrams.py`, `write_2_1_note_pass1.py`, `apply_2_1_pass2.py`, `verify_2_1_final.py`.
+  - Rendered `21` conceptual diagrams (`1120x740px` @ `200 DPI` → `~403x266pt`, **Rule 49**) and visually verified overlapping fixes (`d08_problem.png`).
+  - Executed Batch 1 (`137` styled ops, `1,143` API requests in 1 batch: `21` steps, amber/teal callouts, `Consolas 9pt` code boxes, `7` full-width `698.0pt` tables per **Rule 56** with `#475469`/`#FFFFFF`/`#F2F5FA` fills and `#302E82` Col `0` bold text).
+  - Executed Pass 2 (`apply_2_1_pass2.py`: `31` `raw` `updateParagraphStyle` borders/shading + `21` centered diagrams + Catalog Table 2 `2.1` Status `Written` & H1 link `#heading=h.zdb6576e2zt0`), then fixed Catalog Table 2 link target via `gdocs mutate format-text` so it binds directly to `#heading=h.zdb6576e2zt0`.
+  - Verified full live tab (`verify_2_1_final.py`): `PASS` (`H1 navy shading OK`, `21/21` H2 shading+borders, `0` placeholders, `21/21` `CENTER` images, `7/7` `698pt` tables with `0` Rule 44/50 issues, `0` Rule 48 issues, Catalog `2.1` `Written` + H1 link).
+  - Appended Session 170 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` **without committing or pushing** per **Rule 28**.
+- **Agent Response**:
+  - Reported completion & verification of **`2.1 Identity proofing`** in English (**Rule 24**) and asked HITL confirmation before starting **`2.2 Identification, authentication and authorization`**.
+
+
+---
+
+## 📅 Session 171: Completing All Remaining Category 2 (Authentication `2.2–2.10`) Study Notes Overnight
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"এভাবে বাকি সবগুলো করতে থাকো, আমি এখন একটু ঘুমাবো। উঠে যেন দেখি যে সবগুলো শেষ। আরেকটা বিষয় হচ্ছে, তুমি অবশ্যই ইউনিভার্সাল রুলসে যত রুলস আছে সেগুলো সব সময় পড়ে নিবে নোটগুলো অ্যাড করার সময়। কারণ এখানে একটা-দুইটা নোট মনে না রাখলে তখন তো ফরমেটিং ঠিকমতো হয় না বা নোটগুলোর ডেপথও ঠিকমতো হয় না। সো, অবশ্যই রুলসগুলো সব পড়ে নিতে হবে।"*
+- **Agentic Log**:
+  - Re-read all `57` Universal Rules in [`chat/universal_rules.md`](universal_rules.md) (`1`–`57` + `Section 3`) and verified Claude `1.2 IdP, PEP and PDP` depth benchmarks (`Short version:`, `How the names connect`, `Caution:` callouts, `12` rich `698pt` tables per note).
+  - Engineered and saved modular reusable automation modules under [`engine/scripts/gdocs_notes/`](../engine/scripts/gdocs_notes/) per **Rule 57**:
+    - `note_engine.py`, `svg_helpers.py`, `run_wave.py`, `verify_auth_category2_all.py`, `doc_builder.py`, and individual topic modules `topic_2_2.py` through `topic_2_10.py`.
+  - Executed all `9` remaining Authentication topics sequentially across three verified waves into Google Doc `1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY` (`tab: t.gxuw2zdfib3o`):
+    - **Wave 1** (`task-5173`, 32m53s): `2.2 Identification, authentication and authorization`, `2.3 The authentication factors`, `2.4 Password storage` → all `PASS`.
+    - **Wave 2** (`task-5219`, 35m36s): `2.5 Password policy and NIST 800-63B`, `2.6 Multi-factor authentication (MFA)`, `2.7 Passkeys (WebAuthn and FIDO2)` → all `PASS`.
+    - **Wave 3** (`task-5242`, 35m30s): `2.8 Account recovery`, `2.9 OS, SSH, Kerberos and database authentication`, `2.10 Mutual TLS (mTLS)` → all `PASS`.
+  - Audited all `10` Category 2 topics (`2.1`–`2.10`) via `verify_auth_category2_all.py` on live `verify_2_10_final.json`:
+    - **`10/10` PASS**: `210/210` styled steps (`H1` navy `#1F3B8A` + `21/21` `H2` `#F2F5FA` + `#475469` left-bordered per note), `210/210` `CENTER`-aligned conceptual diagrams (`1120x740px` @ `200 DPI` ≈ `403x266pt`, **Rule 49**), `115/115` full-width `698.0pt` tables (**Rule 56**) with `0` Rule 44 missing blank lines & `0` Rule 50 1st-letter bugs, `0` leftover placeholders, `0` Rule 48 violations, and all `10/10` rows of Catalog Table 2 marked **`Written`** with `#heading=` links (**Rule 33**).
+  - Appended Session 171 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` **without committing or pushing** per **Rule 28**.
+- **Agent Response**:
+  - Reported full completion & `10/10 PASS` audit of **Category 2: Authentication** (`2.1`–`2.10`) in English (**Rule 24**) and presented the full `9`-category catalog (**Rule 55** HITL) for choosing the next category/topic.
