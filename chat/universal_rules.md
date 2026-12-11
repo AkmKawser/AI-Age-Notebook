@@ -503,16 +503,16 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
   2. Write everything in one tab ("Architecture Patterns: Zero to Advanced" in the `System Design` Google Doc). The original patterns tab stays unchanged and supplies the list and order of patterns.
   3. Cover every pattern in the original tab, then add important missing ones.
   4. Show one pattern for approval before writing the next ones. MVC is the sample for depth, structure and style.
-- **Required Structure for Every Pattern (21 steps, in this order)**:
-  1. The concept in detail: the full idea in several explained paragraphs plus a concept diagram (Rule 47), before the history. No short or summary version. The H1 pattern name is only the note's title, not a step.
-  2. History and origin (Rule 29).
-  3. Why it has this name (Rule 30).
-  4. Where it fits in system design (requirements, high-level design, application architecture, low-level design), with the current level highlighted.
-  5. Where you will use it: frameworks, tools, typical jobs, how to recognise it, and where it is not the main choice.
-  6. Before you start: the basics. Every term explained before it is used.
-  7. What it means.
-  8. The problem it solves, told as a detailed story.
-  9. Real-life analogy.
+- **Required Structure for Every Pattern (21 steps, in this order; reordered on 2026-12-11, "What it means" merged into step 1)**:
+  1. The concept in detail: the full idea in several explained paragraphs plus a concept diagram (Rule 47), before anything else. It also says what the idea is not. No short or summary version. The H1 pattern name is only the note's title, not a step.
+  2. Real-world example (Rule 59): one familiar application, broken down step by step for a beginner.
+  3. Where it fits in system design (requirements, high-level design, application architecture, low-level design), with the current level highlighted.
+  4. Before you start: the basics. Every term explained before it is used.
+  5. History and origin (Rule 29).
+  6. Why it has this name (Rule 30).
+  7. The problem it solves, told as a detailed story.
+  8. Real-life analogy (a comparison outside software; never repeats step 2).
+  9. Where you will use it: frameworks, tools, typical jobs, how to recognise it, and where it is not the main choice.
   10. The parts (table and diagram), then each part in detail.
   11. How the parts cooperate, step by step, with a sequence diagram.
   12. What happens inside the tools (a real framework behind the scenes).
@@ -533,7 +533,7 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
 - **Why**: The concept section explains the idea; a beginner still cannot picture it. A real application turns the idea into something seen and used. The earlier order put "What it means" and the analogy far below the concept, and had no step that walks through a real application at all (decided with the user on 2026-12-11).
 - **How the Step Is Covered (in this order)**:
   1. **Pick One Familiar Application**: Name it, say in two sentences what the user does in it, and why the concept truly appears there. Prefer a case where the concept is the main reason the application works.
-  2. **Words You Need**: A small box defining every technical word of the example at its first use, in one plain line each (Rule 37). No term is used before it is defined; the full basics step comes next and goes deeper.
+  2. **Words You Need**: A small box defining every technical word of the example at its first use, in one plain line each (Rule 37). No term is used before it is defined; the full basics step (step 4) comes after the design-level step and goes deeper.
   3. **Walk One User Action Step by Step**: Choose one action the reader can picture (for example tapping Pay, pressing Play, requesting a ride). Number the steps. Each step says what the user sees, what the system does, and where the concept acts. Keep each step to one or two sentences.
   4. **Without and With**: Show the same action without the concept and what breaks (a failure the reader can feel), then with it and what changes. That is, the example proves why the concept is worth having.
   5. **Real Products, Honestly**: Name the real tools or products that do each job. If a company's inner design is not public, say that the walk-through is a typical, simplified design and never invent internals. Mark uncertain claims "(verify)".
@@ -544,7 +544,7 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
 - **Enforcement**: Applies together with Rules 25, 37, 45, 46 and 47. Adding the step changes the step list, so Rule 46 applies (update every dependent place in the same turn) once the user approves the new order. Written on request, 2026-12-11.
 
 ### Rule 29: History First in Every Pattern Note
-- **Directive**: Every pattern note opens with "The concept in detail" (Rule 25 step 1, Rule 47), and right after it comes a "History and origin" section: why the pattern was created, what came before it, the year, the inventor or community, and the book or paper that named it.
+- **Directive**: Every pattern note opens with "The concept in detail" (Rule 25 step 1, Rule 47) and then the real-world example (step 2), the design level (step 3) and the basics (step 4); "History and origin" is step 5: why the pattern was created, what came before it, the year, the inventor or community, and the book or paper that named it.
 - **Enforcement**: Mark uncertain dates or origins so the user can verify them. Do not invent citations.
 
 ### Rule 30: Explain the Name of Every Pattern

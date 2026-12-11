@@ -4778,3 +4778,8 @@ This file records the chronological session log of all user requests, architectu
   - Rule 25 (the step list) was not changed: the new order is waiting for the user's approval (Rules 40 and 46).
   - The old Security document still cannot be read; its note 1.2 table styling, catalog edit and blank lines are still pending (see the earlier entry).
 - **Not done**: no Google Doc was edited in this step.
+
+### 2026-12-11 — New 21-step order applied to Rule 25
+- **User Request**: Move "Where it fits in system design" to step 3.
+- **Agentic Log**: Rule 25 now lists the new order: 1 concept, 2 real-world example (Rule 59), 3 where it fits in system design, 4 basics, 5 history, 6 name, 7 problem it solves, 8 real-life analogy, 9 where you will use it, 10 to 21 unchanged. "What it means" is merged into step 1. Rules 29 and 59 wording fixed to match. Count stays 21.
+- **Not done (Rule 46)**: the steps table in the Google Doc tab and the written notes 1.1 and 1.2 still use the old order; the old Security document cannot be read, so they are not changed yet.
