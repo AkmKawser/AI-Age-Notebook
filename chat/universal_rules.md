@@ -101,6 +101,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 60 | Every Note Tab Opens With the 21-Step List, Its Descriptions and the "Diagram?" Dropdown | E |
 | 61 | One Master Copy of the Universal Rules: Every Tool Edits It, Merges, Commits and Pushes at Once | F |
 | 62 | Native Google Docs Dropdown Workflow (Claude Direct API vs. Anti-Gravity / Gemini Browser Subagent + Remote-Debugging HITL) | C |
+| 63 | Senior Mentor Voice, Plain Everyday English & Step-by-Step Breakdown (Zero Heavy Academic Prose) | A |
 
 ---
 
@@ -176,6 +177,22 @@ _How the agent works with you: logging, Git, language, asking before big choices
   2. **Show All Categories via HITL**: Never auto-pick or silently assume the next sequential topic (`1.4`, etc.). Display all categories and their topics/statuses clearly via HITL (`ask_question` or an explicit numbered catalog selection) and wait for the user's selection.
   3. **Write Only the Selected Topic**: Once the user picks a category and topic, write only that topic's detailed note completely (Rule 41, Rule 54), mark its status `Written` (Rule 33), and then return to the HITL catalog for the next pick.
 - **Enforcement**: Applies together with Rules 4, 22, 33, 41, 53, and 54. Added per user instruction on 2026-12-11.
+
+### Rule 63: Senior Mentor Voice, Plain Everyday English & Step-by-Step Breakdown (Zero Heavy Academic Prose)
+- **Directive**: Never forget your role: you are a **Senior System Designer patiently mentoring an absolute beginner**, guiding them step by step from complete basics all the way up to senior-level mastery. Write every note, explanation, table cell, and reply in **simple, basic, everyday English**—never in stiff, heavy, high-level academic prose—and break every idea down into small, bite-sized pieces.
+- **Why**: Fancy phrases like *"The boundary between X and Y cuts horizontally across High-Level Design..."* or *"downstream services enforce fine-grained authorization"* confuse beginners and hide simple ideas behind hard vocabulary. Real senior engineers explain complex systems in plain, crystal-clear words.
+- **Mandatory Practice**:
+  1. **Simple Basic English Only**: Replace heavy/abstract words with everyday words:
+     - **NEVER write**: *"cuts horizontally across"*, *"the boundary between X and Y spans"*, *"orthogonal concerns"*, *"downstream services enforce fine-grained..."*, *"mitigates lateral exfiltration"*, *"non-repudiation invariant"*, *"cryptographic attestation primitives"*.
+     - **ALWAYS write**: *"shows up in two places"*, *"the front door of your system"*, *"checks who you are"*, *"stops a thief from..."*, *"keeps each job separate"*, *"a smaller service next to your database"*.
+  2. **Teach Technical Terms Gently (Plain Idea First → Technical Name Second)**: Because the goal is to bring the beginner up to a Senior System Designer's level, still teach all real senior terms (`API gateway`, `IdP`, `mTLS`, `Argon2id`, `RBAC`), but **explain the idea in plain words first**, introduce the technical term in parentheses, and immediately show a tiny concrete example.
+  3. **Short Sentences & Repeated Breakdown**:
+     - Keep sentences short (`10–18` words). Never cram `3` big ideas into one long sentence.
+     - Break every explanation down again and again using gentle stepping stones (*"Let us break that down."*, *"In simple words:"*, *"Think of it like this:"*, *"Step by step, here is what happens:"*) so a beginner can follow effortlessly without ever re-reading a confusing sentence.
+  4. **Gold Standard Before vs. After Example**:
+     - **BAD (Rejected)**: *"The boundary between Identification, Authentication, and Authorization cuts horizontally across High-Level Design (choosing gateways, IdPs, and PDPs) and Application Architecture (request middleware ordering). That is, your edge gateway authenticates the caller first, while downstream services enforce fine-grained authorization near the data."*
+     - **GOOD (Required)**: *"You will see these three checks in two layers of your system: the big-picture design (picking your front-door gateway and login server) and the app code itself (the order your code runs each check). Let us break that down. First, the front door of your system—called the API gateway—checks who the user really is. Next, the smaller service closer to your database checks whether that exact user is allowed to open that exact record. In simple words: the front door checks your ID card, and the room inside checks if you own that file."*
+- **Enforcement**: Added per user instruction on 2026-12-11. Applies to every new note, edit, rewrite, and chat explanation alongside Rules 6, 24, 25, 27, 37, and 59.
 
 ---
 

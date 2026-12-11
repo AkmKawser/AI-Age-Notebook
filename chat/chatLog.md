@@ -4933,3 +4933,21 @@ This file records the chronological session log of all user requests, architectu
   - Audited [`chat/universal_rules.md`](universal_rules.md) via `python engine/scripts/audit_rendering.py` (`0` errors), appended Session 183 to [`chat/chatLog.md`](chatLog.md), and committed/pushed to `origin/main` per Rules 1–3 & 61.
 - **Agent Response**:
   - Answered clearly why Playwright cannot auto-enable Chrome remote debugging on a running personal profile, and confirmed **Rule 62** is codified and pushed to `origin/main` with the exact browser subagent + HITL workflow.
+
+
+---
+
+## 📅 Session 184: Formalizing Rule 63 (Senior Mentor Voice, Plain Everyday English & Step-by-Step Breakdown)
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"The boundary between Identification, Authentication, and Authorization cuts horizontally across High-Level Design... আমি বুঝি না আসলে এক্সপ্লেনেশনগুলো এত কঠিন করে ইংলিশ ওয়ার্ড দিয়ে কেন করা হচ্ছে? একদম সহজ সহজ বেসিক ইংলিশ ওয়ার্ড দিয়ে কেন করা হচ্ছে না? ... তোমার রোলটা হচ্ছে তুমি একটা সিনিয়র সিস্টেম ডিজাইনার। তোমার রোলটা হচ্ছে তুমি একজন বিগিনার, একদম অ্যাবসলুট বিগিনারকে এমনভাবে গাইড করবা যে একদম বেসিক থেকে একদম অ্যাডভান্স লেভেল পর্যন্ত তোমার লেভেলে চলে যেতে পারে। ... সহজ সহজ শব্দ ইউজ করো। আর বেশিরভাগ বেশি বেশি করে ভেঙে ভেঙে কথা বলো। যেটা বলছো সেটাকে আবার ভাঙো, বুঝায় বলো জিনিসটা কি বলছো। এগুলো প্লিজ এখন ইউনিভার্সাল রুলে অ্যাড করো।"*
+- **Agentic Log**:
+  - Added **Rule 63 (`Senior Mentor Voice, Plain Everyday English & Step-by-Step Breakdown — Zero Heavy Academic Prose`)** to [`chat/universal_rules.md`](universal_rules.md) (Quick Reference Table + Category `1.A Process and Communication`), explicitly locking in:
+    1. Permanent Senior System Designer mentoring an absolute beginner persona (from zero to senior level).
+    2. Simple, basic everyday English (banning heavy academic/jargon phrasing like *"cuts horizontally across"* or *"the boundary between X and Y spans"*).
+    3. Plain idea first → technical term in parentheses → concrete example.
+    4. Short sentences (`10–18` words) and repeated step-by-step breakdowns (*"Let us break that down."*, *"In simple words:"*), anchored with a concrete Before-vs-After gold example using the user's exact `2.2` sentence.
+  - Audited [`chat/universal_rules.md`](universal_rules.md) via `python engine/scripts/audit_rendering.py` (`0` errors), appended Session 184 to [`chat/chatLog.md`](chatLog.md), and committed/pushed to `origin/main` per Rules 1–3 & 61.
+- **Agent Response**:
+  - Acknowledged the feedback directly, showed the plain-English rewrite of that exact `2.2` line as proof of the new standard, and confirmed **Rule 63** is live and pushed to `origin/main`.
