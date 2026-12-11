@@ -4670,3 +4670,61 @@ This file records the chronological session log of all user requests, architectu
   - Audited rendering via `python engine/scripts/audit_rendering.py`, appended Session 172 to [`chat/chatLog.md`](chatLog.md), and committed/pushed `chat/universal_rules.md` + `chat/chatLog.md` to `origin/main` per Rules 1–3.
 - **Agent Response**:
   - Summarized the exact visual differences found in Claude's reference diagrams in English (**Rule 24**), confirmed `universal_rules.md` (`Section 3.4` & `Rule 54`) is updated and pushed, and asked HITL whether to apply the new Icon-Tile style to upcoming topics or also rebuild/replace existing `Security_and_IAM` diagrams.
+
+
+---
+
+## 📅 Session 173: Redrawing & Replacing All 231 Diagrams (`1.3` and `2.1`–`2.10`) in Claude's Icon-Tile Standard (`t.gxuw2zdfib3o`)
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"Redraw and replace the existing diagrams we added in 1.3 and/or 2.1–2.10 inside t.gxuw2zdfib3o using this Icon-Tile standard (requires your explicit Rule 21 approval to replace existing images)?"*
+- **Agentic Log**:
+  - Built and polished the reusable Claude Icon-Tile SVG & Playwright renderer at [`engine/scripts/gdocs_notes/claude_icon_tiles.py`](../engine/scripts/gdocs_notes/claude_icon_tiles.py) (`29` solid silhouette vector icons, `7` pastel/saturated role palettes, `5` canonical layout archetypes: `arch_linear`, `arch_fanout`, `arch_l_turn`, `arch_before_after`, `arch_grid4`, sleek `markerUnits="userSpaceOnUse"` `18×14` arrowheads, white label halo on diagonal arrows, `2048px`-wide `2×` retina PNGs with auto-computed **Rule 49** DPI `>= 360` so every image embeds at `<= 409.6pt × 285pt`).
+  - Dumped live `--tab t.gxuw2zdfib3o` (**Rule 22**) and mapped all `231` existing diagram captions across `1.3` and `2.1`–`2.10` via [`engine/scripts/gdocs_notes/extract_topic_images.py`](../engine/scripts/gdocs_notes/extract_topic_images.py).
+  - Authored `231` custom, caption-matched Icon-Tile diagram specs in [`engine/scripts/gdocs_notes/icon_specs_part1.py`](../engine/scripts/gdocs_notes/icon_specs_part1.py) (`1.3`, `2.1`–`2.5` = `126` diagrams) and [`engine/scripts/gdocs_notes/icon_specs_part2.py`](../engine/scripts/gdocs_notes/icon_specs_part2.py) (`2.6`–`2.10` = `105` diagrams), and rendered all `231/231` PNGs via [`engine/scripts/gdocs_notes/render_all_icon_tiles.py`](../engine/scripts/gdocs_notes/render_all_icon_tiles.py) (visually spot-checking previews via `read_file`).
+  - Replaced all `231` inline images strictly inside `--tab t.gxuw2zdfib3o` (**Rule 53**) from highest `startIndex` (`318955`) down to lowest (`85652`) using [`engine/scripts/gdocs_notes/replace_icon_tile_diagrams.py`](../engine/scripts/gdocs_notes/replace_icon_tile_diagrams.py) across safe waves (`Wave A`: `2.10`–`2.7` [84], `Wave B`: `2.6`–`2.3` [84], `Wave C`: `2.2`, `2.1`, `1.3` [63]), preserving all text, tables, captions, and leaving Claude's `1.1` & `1.2` untouched.
+  - Verified live `verify_icon_tiles_final.json` (**Rule 51**): `verify_auth_category2_all.py -> ALL 10 PASS` (`2.1`–`2.10`), `extract_topic_images.py -> 21/21` images across all `11` topics (`TOTAL: 231`, zero index drift, `0` placeholders, `0` Rule 48 violations).
+  - Appended Session 173 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` **without committing or pushing** per **Rule 28**.
+- **Agent Response**:
+  - Confirmed all `231` diagrams across `1.3` and `2.1`–`2.10` have been redrawn and replaced in Claude's Icon-Tile style with `100%` live verification pass, and presented the Catalog HITL (**Rule 55**) for selecting the next topic.
+
+
+---
+
+## 📅 Session 174: Fixing Missing Arrows in 66 Icon-Tile Diagrams & Codifying Mandatory Connectivity in `Section 3.4`
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"ডায়াগ্রামের ক্ষেত্রে রুলসগুলো একটু ভালোমতো দেখো। তারপর দেখো এখানে কিছু অ্যারো মিসিং আছে কিছু ডায়াগ্রামে, এগুলো একটু ফিক্স করো।"*
+- **Agentic Log**:
+  - Audited all `231` Icon-Tile diagram specs against `Section 3.4` of [`chat/universal_rules.md`](universal_rules.md) and identified two connectivity defects:
+    1. **`55` `arch_grid4` diagrams** (`Diagrams 5, 6, 19, 20, 21` across all `11` topics) rendered `4` floating tiles with **`0` arrows**.
+    2. **`11` `arch_l_turn` diagrams** (`Diagram 11` across all `11` topics) dropped Step `4` vertically from column `3` (`xs[2]`) instead of column `4` (`xs[3]`), leaving the 4th top-row tile as a dead-end.
+  - Upgraded [`engine/scripts/gdocs_notes/claude_icon_tiles.py`](../engine/scripts/gdocs_notes/claude_icon_tiles.py):
+    - Converted `arch_grid4` into a connected clockwise U-flow (`TL (1)→ TR (2)↓ BR (3)← BL`) with numbered dark-navy step badges and `18×14` arrowheads.
+    - Updated `arch_l_turn` so Step `4` drops cleanly from column `4` (`xs[3]`) with left-aligned label + right-side badge `(4)`, then returns left via Step `5` with zero dead-end nodes.
+  - Updated **Section `3.4` item 5** in [`chat/universal_rules.md`](universal_rules.md) to explicitly mandate directional arrow connectivity on every diagram (forbidding floating arrowless grids and dead-end L-turn nodes).
+  - Re-rendered all `231` PNGs, visually verified `1_3/d05.png` and `2_10/d11.png` via `read_file`, and replaced all **`66` affected diagrams** (`Diagrams 5, 6, 11, 19, 20, 21` across `1.3` and `2.1`–`2.10`) inside `--tab t.gxuw2zdfib3o` via [`engine/scripts/gdocs_notes/replace_icon_tile_diagrams.py`](../engine/scripts/gdocs_notes/replace_icon_tile_diagrams.py) (`--diagrams 5 6 11 19 20 21`).
+  - Verified live `verify_arrows_fixed_final.json` (**Rule 51**): `verify_auth_category2_all.py -> ALL 10 PASS`, `extract_topic_images.py -> TOTAL: 231` (`21/21` across all `11` topics, zero index drift), and `ZERO-ARROW DIAGRAMS: 0`.
+  - Appended Session 174 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed all `66` diagrams with missing/disconnected arrows are fixed and verified live (`0` zero-arrow diagrams remaining), and confirmed `Section 3.4` of `universal_rules.md` now enforces mandatory arrow connectivity.
+
+
+---
+
+## 📅 Session 175: Updating Rule 7 to Research-Paper Style Numbered Citations (`[1]`, `[2]`) & End-of-Note `References`
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"রুল সেভেনটা এভাবে আপডেট করো: নোটের একদম লাস্টের দিকে রেফারেন্সেস নামে একটা সেকশন থাকবে, সেখানে ডিটেইল বলা থাকবে। রেফারেন্সের নাম্বারটা শুধুমাত্র মেইন নোটে থাকবে। আর রেফারেন্সেস সেকশনে নাম্বার অনুযায়ী কোন রেফারেন্স থেকে নেওয়া হয়েছে সেটা উল্লেখ থাকবে। এই ফরম্যাটে আমরা কাজ করবো, এটা রিসার্চ পেপার যেভাবে কাজ করে।"*
+- **Agentic Log**:
+  - Updated **Rule 7** (Quick Reference Table + Category E body), **Rule 25** (step `21`), and **Section `3.3`** in [`chat/universal_rules.md`](universal_rules.md):
+    - Removed the top-of-note `Source attribution:` block requirement under `HEADING_1`.
+    - Standardized **research-paper style inline numbered citations** (`[1]`, `[2]`, `[1, 3]`) in the main body of every note.
+    - Mandated a dedicated **`References`** section at the very end of every note (`21. References` in 21-step study notes / `## References` in Markdown manuals) listing full source details in exact numerical order matching the inline citation numbers (`1-to-1` consistency).
+  - Ran `python engine/scripts/audit_rendering.py` (`chat\universal_rules.md` passed with 0 errors).
+  - Appended Session 175 to [`chat/chatLog.md`](chatLog.md) and committed/pushed `chat/universal_rules.md` + `chat/chatLog.md` to `origin/main` per Rules 1–3.
+- **Agent Response**:
+  - Confirmed Rule 7, Rule 25 step 21, and Section 3.3 are updated to research-paper style numbered citations (`[1]`, `[2]` inline + `References` section at the end), committed and pushed to `origin/main`.

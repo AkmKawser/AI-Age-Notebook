@@ -45,7 +45,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 4 | Human-in-the-Loop (HITL) for Architectural Choices | A |
 | 5 | Non-Destructive Ingestion & Zero Data Loss | B |
 | 6 | Global Rule on Autonomous Reasoning & Pedagogical Simplification | A |
-| 7 | Global Rule on Mandatory Skill & Concept Source Attribution | E |
+| 7 | Research-Paper Style Numbered Citations & End-of-Note `References` | E |
 | 8 | Continuous Synchronization of the Canonical Folder Structure | F |
 | 9 | Mandatory 3-Tier LLD Modeling Mapping (`1.LLD` Topics Exclusively — Never `0.FUNDAMENTALS` or `2.HLD`) | F |
 | 10 | Single README Policy (One `README.md` Per Project) | F |
@@ -473,9 +473,14 @@ _How diagrams are drawn, rendered, sized and inserted._
 
 _What each type of content (pattern notes, sources, history, names, catalog) must contain._
 
-### Rule 7: Global Rule on Mandatory Skill & Concept Source Attribution
-- **Directive**: Whenever any concept, quote, diagram, or explanation is generated from a skill, the agent **MUST explicitly state the exact skill name, specification clause, or reference source** where that particular concept or text was taken from (e.g. `> **Source Attribution**: Derived from @UML25Spec (Section 11: Structured Classifiers) and Fowler UML Distilled (Chapter 3: Class Diagrams)`).
-- **Enforcement**: Every major section of a generated manual must include a clear source attribution callout alongside a dedicated synthesis table mapping which skill contributed which concept.
+### Rule 7: Research-Paper Style Numbered Citations & End-of-Note `References`
+- **Directive**: Every study note and manual **MUST use academic research-paper style numbered citations (IEEE/ACM style)** instead of top-of-note or per-section `Source attribution:` callouts.
+- **Mandatory Practice**:
+  1. **No Top `Source attribution:` Block**: Never place a `Source attribution:` paragraph under the note's `HEADING_1` title banner or scatter inline source-attribution callouts across body sections.
+  2. **Numbers Only in the Main Note**: Inside the main body of the note, cite sources strictly using concise bracketed reference numbers inline (e.g. `[1]`, `[2]`, `[1, 3]`) right where the concept, standard, date, or specification is discussed.
+  3. **Dedicated `References` Section at the Very End**: Place a single **`References`** section at the very end of the note (`21. References` in 21-step study notes, or `## References` in Markdown manuals). List every cited source in exact numerical order (`[1]`, `[2]`, `[3]`, ...) with full details (standard/RFC number, book/paper title, author, section/clause, and which concepts it backs).
+  4. **Strict 1-to-1 Consistency**: Every `[N]` appearing in the main note must have a matching `[N]` entry in `References`, and every entry in `References` must be cited at least once in the main note. Do not invent citations.
+- **Enforcement**: Supersedes the earlier top-of-note `Source attribution:` format per user instruction on 2026-12-11. Applies together with Rules 25, 29, and 54 (Section 3.3).
 
 ### Rule 25: Architecture Pattern Study Note Standard (Zero to Advanced)
 - **Directive**: Architecture pattern notes must take an absolute beginner to an advanced level from one note.
@@ -505,7 +510,7 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
   18. When to use it and trade-offs, with real tools.
   19. Questions an interviewer may ask, with answers.
   20. Check yourself, with answers.
-  21. Sources and further reading (Rule 7).
+  21. References (Rule 7 — numbered `[1]`, `[2]`, ... matching the inline citation numbers in the main note).
 - **Catalog**: The tab opens with a Pattern Catalog and Relations section (Rule 33).
 - **Depth**: Explain in full paragraphs with reasons and examples, not only short bullet points. Do not repeat the same point in different sections.
 
@@ -757,7 +762,7 @@ This blueprint captures **A-to-Z** the exact visual design tokens, Google Docs A
    - Export static PNG (`~1200px` wide, `< 25 MP`), upload to the user's public Drive folder (*"Pattern note category diagrams"*), and embed centered at **`60%` of standard size (`<= 411pt` wide × `<= 288pt` high)** followed immediately by `Diagram N: ...` italic caption.
 
 ### 3.3 Pedagogical Analysis & Writing Method (21-Step Zero-to-Advanced Clone)
-1. **Open With `Source attribution:`** right under the navy `HEADING_1` banner, then execute **all `21` steps in exact order (`Rule 25`)**:
+1. **Open Directly With `1. The concept in detail`** right under the navy `HEADING_1` banner (no top `Source attribution:` block — use research-paper inline `[1]`, `[2]` citations in the body and list full numbered details in `21. References` per **Rule 7**), then execute **all `21` steps in exact order (`Rule 25`)**:
    - `1. The concept in detail` (multi-paragraph full explanation + `Why this matters so much:` + conceptual `Diagram 1` + `Key idea:` amber callout; **no** "at a glance" shortcuts)
    - `2. History and origin` (`Why it was created:`, `What came before:`, timeline table + `Diagram 2`)
    - `3. Why it has this name` (word-breakdown table + core-idea sentence + naming caution)
@@ -766,7 +771,7 @@ This blueprint captures **A-to-Z** the exact visual design tokens, Google Docs A
    - `10. The parts` (overview table + diagram + `HEADING_3` deep dive per part) · `11. How the parts cooperate` (step-by-step + sequence diagram)
    - `12. What happens inside the tools` · `13. See it in code` (`Consolas 9pt` teal-bordered box + line-by-line mapping table + `Using it:` trace)
    - `14. Error handling and testing` (fail-closed table + test code box + negative tests) · `15. Going deeper` · `16. Common beginner mistakes`
-   - `17. Close relatives` · `18. When to use it and trade-offs` · `19. Questions an interviewer may ask` · `20. Check yourself` · `21. Sources and further reading`
+   - `17. Close relatives` · `18. When to use it and trade-offs` · `19. Questions an interviewer may ask` · `20. Check yourself` · `21. References` (Rule 7 numbered `[1]`, `[2]`, ... list matching inline citations)
 2. **Unpack Every Technical Statement (`Rule 37`)**: Immediately follow any abstract claim or technical term with *"That is,"*, *"In other words,"*, or *"By this I mean,"* plus a concrete example.
 3. **Spelling & Catalog Hygiene (`Rules 33, 42, 48`)**: Always spell `backend`, `frontend`, and `fullstack` as one word, and update the top Catalog table Status + bullets + links after finishing each note.
 
@@ -790,8 +795,9 @@ Observed directly across Claude's reference diagrams (`mvc_concept.png`, `mvc_st
    - **Optional Subtitle**: `2–4` short lowercase words in dark slate (`#334155`), regular weight (`sends the form`, `from a small change`, `knows nothing of the web`). **Never write sentences.**
 4. **Zero Internal Top Title Banner**:
    - Do **NOT** render a big blue header title inside the PNG. The Google Doc's centered italic `Diagram N: ...` caption provides the title; the graphic stays pure, airy, and uncluttered on a clean `#FFFFFF` background.
-5. **Arrows, Numbered Dark-Navy Badges & Curved Loops**:
-   - **Normal flows**: Thick solid dark-slate arrows (`#1E293B`) with crisp filled triangular arrowheads.
+5. **Arrows, Numbered Dark-Navy Badges & Curved Loops (Zero Disconnected Tiles)**:
+   - **Mandatory Connectivity**: Every diagram **MUST** connect its icon tiles with directional arrows—**NEVER** render floating, disconnected icon grids with zero arrows, and **NEVER** leave a dead-end tile at the end of a top row in a 2-row L-turn sequence (Step `4` must drop cleanly from the final active node on the top row).
+   - **Normal flows**: Thick solid dark-slate arrows (`#1E293B`) with crisp filled triangular arrowheads (`markerUnits="userSpaceOnUse"` `18×14`).
    - **Failure / problem / attack fan-outs**: Thick **dashed crimson** arrows (`#BE123C`, `stroke-dasharray`).
    - **Return / feedback paths**: Smooth **curved cubic Bézier arrows** looping cleanly beneath or around the row.
    - **Step Badges**: Solid dark-navy circle (`#1E293B`) containing a bold white step number (`1`, `2`, `3`, `4`, `5`) positioned cleanly beside/above the arrow, paired with a `1–3` word plain action label (`clicks`, `updates`, `data`, `HTML page`) on the opposite side of the shaft—never intersecting lines or tiles.
