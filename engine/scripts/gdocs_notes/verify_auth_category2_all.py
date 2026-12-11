@@ -47,12 +47,17 @@ def main():
 
     # Catalog Table 2 check (table index 1)
     all_tables = [el for el in body if "table" in el]
-    cat2 = all_tables[1]["table"]["tableRows"]
+    cat2 = next(
+        t["table"]["tableRows"]
+        for t in all_tables
+        if len(t["table"]["tableRows"]) >= 11
+        and para_text(t["table"]["tableRows"][1]["tableCells"][0]["content"][0]).strip() == "2.1"
+    )
 
     # Global placeholder & Rule 48 check across Category 2 slice
     first_2_1_idx = h1_positions["2.1 Identity proofing"][0]
     cat2_slice = body[first_2_1_idx:]
-    leftover_ph = [para_text(el) for el in body if "paragraph" in el and re.search(r"\[\[(IMG|TBL)_\d+\]\]", para_text(el))]
+    leftover_ph = [para_text(el) for el in body if "paragraph" in el and re.search(r"(\[\[(IMG|TBL)_\d+\]\]|__(REORD|RULE60)_(IMG|TBL)_\d+__)", para_text(el))]
     rule48 = [para_text(el)[:90] for el in cat2_slice if "paragraph" in el and re.search(r"\b(back[\s-]end|front[\s-]end|full[\s-]stack)\b", para_text(el), re.I)]
 
     # Sort topic starts by body position so each topic gets its own slice cleanly
