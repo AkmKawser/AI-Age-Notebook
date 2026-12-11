@@ -4835,3 +4835,28 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 178 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed all `11` authored notes (`1.3` and `2.1`–`2.10`) and the top **Rule 60 21-Step Table** in `t.gxuw2zdfib3o` are updated and passed `100%` live verification.
+
+
+---
+
+## 📅 Session 179: Fixing Root Cause in Rules 45 & 60 (Canonical `Diagram` / `Table` / `No diagram` Mapping) & Syncing All 11 Authored Notes in `t.gxuw2zdfib3o`
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"কোনটাতে টেবিল দিতে হবে, কোনটাতে ডায়াগ্রাম হবে, এটা তো আমরা আগেই সেট করে রেখেছিলাম, সেগুলোতে ব্যাক করো এবং সেই অনুযায়ী নোটগুলোকে সেট করো। কেন এখানে ভুল হলো? কোনো রুল থাকলে সেগুলো আগে ফিক্স করো।"*
+- **Agentic Log**:
+  - **Root-Cause Diagnosis**:
+    1. **Rule 60 in `universal_rules.md` omitted the user's canonical `Diagram` / `Table` / `No diagram` choices** (from `t.2x5ix85h4e1i` `MVC`/`MVVM`), stating only that *"A step still on `Choose...` counts as Diagram"*. That caused the new Rule 60 table in `t.gxuw2zdfib3o` to default all `21` steps to `Diagram`, and kept `21` diagrams per note instead of obeying Rule 45.
+    2. **`gdocs readonly dump-body` strips Google Docs dropdown chip values** (`{}`), so reading only the dropdown cell text in `t.2x5ix85h4e1i` did not reveal the selected options without inspecting the actual `MVC`/`MVVM` note media.
+  - **Fixed Universal Rules FIRST ([`chat/universal_rules.md`](universal_rules.md))**:
+    - Updated **Rule 45** and **Rule 60** with the exact canonical 21-step mapping cloned from `t.2x5ix85h4e1i` (`9` `Diagram`: steps `1, 2, 7, 8, 11, 12, 13, 14, 15`; `11` `Table` — NO diagram: steps `3, 5, 6, 9, 10, 16, 17, 18, 19, 20, 21`; `1` `No diagram`: step `4`), explicitly forbidding defaulting all `21` rows to `Diagram`.
+  - **Synced `t.gxuw2zdfib3o` in 1 Single Atomic Batch (`454` API requests)** via [`engine/scripts/gdocs_notes/enforce_rule45_media.py`](../engine/scripts/gdocs_notes/enforce_rule45_media.py) (**Rule 57**):
+    - Updated Col `2` (`Diagram?`) of the top **Rule 60 21-Step Table** to the exact `9 Diagram / 11 Table / 1 No diagram` mapping.
+    - Across all `11` authored notes (`1.3` and `2.1`–`2.10`, leaving Claude's `1.1` & `1.2` untouched), removed the `132` extra diagrams + captions (`12` per note) on `Table` and `No diagram` steps while preserving every table and every **Rule 44** blank line after tables, and renumbered the remaining `9` kept diagrams cleanly as `Diagram 1:`–`Diagram 9:`.
+  - **Verified Live (`verify_rule45_final.json`, Rule 51)** via [`verify_rule45_live.py`](../engine/scripts/gdocs_notes/verify_rule45_live.py) & [`verify_rule7.py`](../engine/scripts/gdocs_notes/verify_rule7.py):
+    - `RULE 60 TOP TABLE (9 Diagram / 11 Table / 1 No diagram): PASS`.
+    - `RULE 45 / RULE 60 LIVE AUDIT: ALL 11 PASS` (`img_steps=[1, 2, 7, 8, 11, 12, 13, 14, 15]`, `caps=[1..9]`, `rule44_blanks_missing=0`).
+    - `RULE 7 AUDIT: ALL 11 PASS` (Claude's `1.1` & `1.2` untouched: `2/2`).
+  - Audited [`chat/universal_rules.md`](universal_rules.md) via `python engine/scripts/audit_rendering.py` (`0` errors), appended Session 179 to [`chat/chatLog.md`](chatLog.md), and committed/pushed `chat/universal_rules.md` + `chat/chatLog.md` to `origin/main`.
+- **Agent Response**:
+  - Explained the exact two root causes honestly, confirmed the permanent fix in Rules 45 & 60 (pushed to `origin/main`), and reported `100%` live verification across the Rule 60 table and all `11` authored notes in `t.gxuw2zdfib3o`.
