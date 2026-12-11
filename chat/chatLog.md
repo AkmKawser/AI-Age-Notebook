@@ -4649,3 +4649,24 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 171 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` **without committing or pushing** per **Rule 28**.
 - **Agent Response**:
   - Reported full completion & `10/10 PASS` audit of **Category 2: Authentication** (`2.1`–`2.10`) in English (**Rule 24**) and presented the full `9`-category catalog (**Rule 55** HITL) for choosing the next category/topic.
+
+
+---
+
+## 📅 Session 172: Studying Claude's Icon-Tile Diagrams (`t.2x5ix85h4e1i`) & Codifying Section 3.4 in `universal_rules.md`
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"আমি এখন নিওনে শিফট হয়েছি। এই পুরো নোটে গ্রাফিক্সের যে কাজগুলো করা হয়েছে, অর্থাৎ ইমেজের যে কাজগুলো বা ডায়াগ্রামগুলো ক্লডের মতো হয় নাই। আমি তোমাকে অন্য একটা লিংক দিচ্ছি যেখান থেকে তুমি স্টাডি করতে পারো যে ক্লড কীভাবে তার ডায়াগ্রামগুলো ড্র করছে। লিংকটা দিয়ে দিছি, এখান থেকে তোমার দেখা শেষ হলে তারপর তুমি এখানে আসলে যেই ওয়েতে ইমেজগুলোকে রেডি করা হয়েছে, ডায়াগ্রামগুলোকে যেভাবে আঁকা হয়েছে, সেভাবে তোমাকে আঁকতে হবে। তুমি এখান থেকে আবার ভালোমতো স্টাডি করো এবং সেটা ইউনিভার্সাল রুলসে আপডেট করো। https://docs.google.com/document/d/1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY/edit?tab=t.2x5ix85h4e1i#heading=h.f3hafys3ydnt"*
+- **Agentic Log**:
+  - Fetched live tab `t.2x5ix85h4e1i` (`Architecture Patterns`, `321` inline diagrams) and downloaded `5` representative Claude reference diagrams (`mvc_concept.png` `2048×852`, `mvc_story.png` `2048×1942`, `mvc_parts.png` `2048×1285`, `mvc_seq.png` `2048×959`, `mvvm_analogy.png` `2048×852`).
+  - Visually inspected all `5` diagrams via `read_file` and extracted Claude's exact **Icon-Tile Visual Language**:
+    - Square squircle icon tiles (`1:1`, `rx ≈ 24%`, pastel fill + thick saturated stroke) holding ONE large solid silhouette vector icon (`55–65%` fill) with zero text inside boxes.
+    - External bold colored `1–3` word title + optional `2–4` word lowercase dark-slate subtitle placed directly below each tile.
+    - Zero internal top title banner inside the PNG (the Google Doc italic caption carries the title).
+    - Thick solid dark-slate arrows (`#1E293B`), dashed crimson problem fan-out arrows (`#BE123C`), smooth curved cubic Bézier return loops, and dark-navy numbered circle badges (`1`, `2`, `3`, ...).
+    - `2048px`-wide retina canvas with tight dynamic height matching 5 core layout archetypes (`Linear + Return Loop`, `1 -> N Fan-Out`, `1 -> 2 Ownership`, `2-Row L/U-Turn Sequence`, `Linear Analogy Strip`).
+  - Added **Section `3.4 Claude Icon-Tile Diagram & Graphics Standard (Cloned From t.2x5ix85h4e1i)`** and updated **Rule 54** in [`chat/universal_rules.md`](universal_rules.md).
+  - Audited rendering via `python engine/scripts/audit_rendering.py`, appended Session 172 to [`chat/chatLog.md`](chatLog.md), and committed/pushed `chat/universal_rules.md` + `chat/chatLog.md` to `origin/main` per Rules 1–3.
+- **Agent Response**:
+  - Summarized the exact visual differences found in Claude's reference diagrams in English (**Rule 24**), confirmed `universal_rules.md` (`Section 3.4` & `Rule 54`) is updated and pushed, and asked HITL whether to apply the new Icon-Tile style to upcoming topics or also rebuild/replace existing `Security_and_IAM` diagrams.
