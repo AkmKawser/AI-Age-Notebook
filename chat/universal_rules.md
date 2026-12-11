@@ -793,11 +793,11 @@ This blueprint captures **A-to-Z** the exact visual design tokens, Google Docs A
 
 ### 3.3 Pedagogical Analysis & Writing Method (21-Step Zero-to-Advanced Clone)
 1. **Open Directly With `1. The concept in detail`** right under the navy `HEADING_1` banner (no top `Source attribution:` block — use research-paper inline `[1]`, `[2]` citations in the body and list full numbered details in `21. References` per **Rule 7**), then execute **all `21` steps in exact order (`Rule 25`)**:
-   - `1. The concept in detail` (multi-paragraph full explanation + `Why this matters so much:` + conceptual `Diagram 1` + `Key idea:` amber callout; **no** "at a glance" shortcuts)
-   - `2. History and origin` (`Why it was created:`, `What came before:`, timeline table + `Diagram 2`)
-   - `3. Why it has this name` (word-breakdown table + core-idea sentence + naming caution)
-   - `4. Where it fits in system design` · `5. Where you will use it` · `6. Before you start: the basics` (every term unpacked before use)
-   - `7. What it means` · `8. The problem it solves` (detailed concrete story) · `9. Real-life analogy`
+   - `1. The concept in detail` (multi-paragraph full explanation + `Why this matters so much:` + conceptual `Diagram 1` + `Key idea:` amber callout; says what the idea is not; **no** "at a glance" shortcuts)
+   - `2. Real-world example` (Rule 59: one familiar application, words-you-need box, one user action walked step by step, without and with, diagram + table, three "what to notice" points)
+   - `3. Where it fits in system design` (four levels with the current one highlighted, table) · `4. Before you start: the basics` (every term unpacked before use)
+   - `5. History and origin` (`Why it was created:`, `What came before:`, timeline table + `Diagram 2`) · `6. Why it has this name` (word-breakdown table + core-idea sentence + naming caution)
+   - `7. The problem it solves` (detailed concrete story) · `8. Real-life analogy` (outside software, never repeats step 2) · `9. Where you will use it`
    - `10. The parts` (overview table + diagram + `HEADING_3` deep dive per part) · `11. How the parts cooperate` (step-by-step + sequence diagram)
    - `12. What happens inside the tools` · `13. See it in code` (`Consolas 9pt` teal-bordered box + line-by-line mapping table + `Using it:` trace)
    - `14. Error handling and testing` (fail-closed table + test code box + negative tests) · `15. Going deeper` · `16. Common beginner mistakes`

@@ -4783,3 +4783,7 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Move "Where it fits in system design" to step 3.
 - **Agentic Log**: Rule 25 now lists the new order: 1 concept, 2 real-world example (Rule 59), 3 where it fits in system design, 4 basics, 5 history, 6 name, 7 problem it solves, 8 real-life analogy, 9 where you will use it, 10 to 21 unchanged. "What it means" is merged into step 1. Rules 29 and 59 wording fixed to match. Count stays 21.
 - **Not done (Rule 46)**: the steps table in the Google Doc tab and the written notes 1.1 and 1.2 still use the old order; the old Security document cannot be read, so they are not changed yet.
+
+### 2026-12-11 — Section 3.3 step list brought in line with the new order
+- **User Request**: Show how the content of every step is written (the current instructions), so the user can update them.
+- **Agentic Log**: Collected the per-step instructions from Rules 7, 25, 29, 30, 37, 45, 47, 59 and Section 3.3 and listed them for the user. Found that Section 3.3 still used the old step order; fixed it to match Rule 25 (Rule 46). No Google Doc was edited.
