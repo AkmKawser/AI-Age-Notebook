@@ -4860,3 +4860,27 @@ This file records the chronological session log of all user requests, architectu
   - Audited [`chat/universal_rules.md`](universal_rules.md) via `python engine/scripts/audit_rendering.py` (`0` errors), appended Session 179 to [`chat/chatLog.md`](chatLog.md), and committed/pushed `chat/universal_rules.md` + `chat/chatLog.md` to `origin/main`.
 - **Agent Response**:
   - Explained the exact two root causes honestly, confirmed the permanent fix in Rules 45 & 60 (pushed to `origin/main`), and reported `100%` live verification across the Rule 60 table and all `11` authored notes in `t.gxuw2zdfib3o`.
+
+
+---
+
+## 📅 Session 180: Full-Tab Table Formatting & `698pt` Middle-Alignment Repair (`172/172` Tables) + Rules 45/56/60 Hardening (`t.gxuw2zdfib3o`)
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"তুমি যখন এক্সিকিউট করো তখন কি সবগুলো রুলস পড়ে করো? কারণ এখানে ফরম্যাট পুরা চেঞ্জ হয়ে গেছে। টেবিলগুলোর যে ফরম্যাটিং ছিল সেগুলো নাই। ... টেবিলের ফরম্যাটিংগুলো মাঝখানে এলাইন করতে হবে। ... ডায়াগ্রামের যে অংশটা এখানে তো অপশন ছিল হয় টেবিল অথবা নোট ডায়াগ্রাম এখানে সিলেক্ট করা যেত মানে ড্রপডাউন ছিল। সেই ড্রপডাউনগুলো কোথায়? এগুলা তুমি সবগুলো ইউনিভার্সাল রুলে আগে ফিক্সড করো। নেক্সট টাইম যেন কখনো আর এগুলো বলতে না হয়।"*
+- **Agentic Log**:
+  - Audited all `172` tables in live `--tab t.gxuw2zdfib3o` via [`engine/scripts/gdocs_notes/audit_all_tables_live.py`](../engine/scripts/gdocs_notes/audit_all_tables_live.py) and found:
+    - `40` narrow `468pt` left-aligned tables (`20` in `1.1`, `20` in `1.2`).
+    - `5` unstyled tables in `1.2` (missing header background & bold white text).
+    - `5` tables in `1.3` with black text on dark `#475469` headers + `9` catalog header runs needing white/bold normalization.
+    - Missing cell borders (`#CBD5E1`), horizontal padding (`8pt`), and `MIDDLE` vertical alignment on newly rebuilt tables.
+    - Plain text instead of interactive dropdown chips in the Rule 60 `"Diagram?"` column.
+  - Hardened **Rule 56** and **Rule 60** in [`chat/universal_rules.md`](universal_rules.md) to mandate `698.0pt` full-width middle alignment, complete table cell polish (`#1F3B8A`/`#475469` bold white `10pt` headers, `8pt`/`5pt` padding, `MIDDLE` alignment, `#CBD5E1` `0.5pt` borders), mandatory post-write `audit_all_tables_live.py` verification (`0` bad widths / `0` missing headers / `0` bad header text), and interactive dropdown chips (`createDropdownDefinition` + `insertDropdown`) for Rule 60.
+  - Executed [`engine/scripts/gdocs_notes/fix_all_tables_and_dropdowns.py`](../engine/scripts/gdocs_notes/fix_all_tables_and_dropdowns.py) (`468` API requests across `all_tables_0` & `all_tables_1`) + [`style_rule60_table.py`](../engine/scripts/gdocs_notes/style_rule60_table.py) (`47` API requests):
+    - Upgraded all `172/172` tables in `t.gxuw2zdfib3o` to `698.0pt` full-width middle alignment, `#CBD5E1` `0.5pt` borders, `8pt`/`5pt` padding, `MIDDLE` vertical alignment, and crisp bold white `10pt` headers.
+    - Tested `createDropdownDefinition` + `insertDropdown` via `gdocs mutate batch` and confirmed the installed `gdocs` Go CLI strips those newer Docs API fields to `{}` (`Invalid requests[0]: No request set`); styled the Rule 60 table with Navy `#1F3B8A` header, `[34, 170, 119, 375]` (`698pt`) widths, and color-coded `Diagram` (green), `Table` (blue), and `No diagram` (rose) badges, and reported the `gdocs` CLI dropdown limitation honestly per **Rule 26**.
+  - Verified live `verify_all_tables_polished.json` via `audit_all_tables_live.py`: **`TOTAL TABLES IN TAB: 172 | BAD WIDTH (<690pt): 0 | MISSING HEADER BG: 0 | BAD HEADER TEXT STYLE: 0`**.
+  - Audited via `python engine/scripts/audit_rendering.py`, appended Session 180 to [`chat/chatLog.md`](chatLog.md), and committed/pushed `chat/universal_rules.md` + `chat/chatLog.md` to `origin/main`.
+- **Agent Response**:
+  - Reported every repaired table issue (`172/172` tables now `698pt` middle-aligned with `0` formatting defects), confirmed Rules 45/56/60 are hardened and pushed to `origin/main`, and honestly reported the `gdocs` CLI limitation on native interactive dropdown chips along with the color-coded badges applied in the Rule 60 table.
