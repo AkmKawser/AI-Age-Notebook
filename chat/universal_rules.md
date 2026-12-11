@@ -35,7 +35,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60 |
-| F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57 |
+| F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61 |
 
 | Rule | Title | Category |
 |---|---|---|
@@ -99,6 +99,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 58 | Strategic Yellow Text Highlighter (`#FFF59D`) for Key Phrases & Critical Rules | C |
 | 59 | Real-World Example Step: Right After the Concept, Broken Down for Absolute Beginners | E |
 | 60 | Every Note Tab Opens With the 21-Step List, Its Descriptions and the "Diagram?" Dropdown | E |
+| 61 | One Master Copy of the Universal Rules: Every Tool Edits It, Merges, Commits and Pushes at Once | F |
 
 ---
 
@@ -723,6 +724,20 @@ _Folders, README, index, outline and naming of the repository._
   2. **Reuse Before Rewriting**: For subsequent topics (such as `1.4`, `2.1`, etc.), start by copying/adapting the saved `engine/scripts/` templates rather than rebuilding boilerplate from scratch.
 - **Enforcement**: Added per user instruction on 2026-12-11. Applies together with Rules 36, 51, 52, 54, and 56.
 
+### Rule 61: One Master Copy of the Universal Rules: Every Tool Edits It, Merges, Commits and Pushes at Once
+- **Directive**: The universal rules live in exactly one master file: `chat/universal_rules.md` in the user's GitHub repository `System-Design` (remote `AkmKawser/System-Design`, branch `main`; local clone `C:\Users\USER\Documents\.MYGITHUB\System-Design`). The user updates the rules from several tools (Claude Code, Gemini, Antigravity, and any other agent). Whatever tool is used, every rules change ends in that one file and is on GitHub before the tool finishes its turn.
+- **Why**: Two tools editing separate copies make the rules drift apart, and the later upload silently erases the earlier one. One master file that is always merged and pushed keeps every tool on the same rules.
+- **Mandatory Practice (for every tool, every time the rules change)**:
+  1. **Pull First**: Before editing, bring the master up to date: `git pull --rebase origin main` in the repository folder. Read the file as it is now, not from memory or an older upload.
+  2. **Edit Only the Master**: Change `chat/universal_rules.md` in the repository. Never edit a copy kept elsewhere (a Drive file, a pasted text, a tool's own folder) as the real version.
+  3. **Merge, Never Overwrite**: Add or change only the rules the user asked for. Keep every rule that another tool added. If the user uploads or pastes a copy of the file into a tool, the tool first compares it with the master, merges any rule that is new or changed into the master, and never replaces the master with the upload (Rules 5 and 32).
+  4. **Keep It Consistent**: In the same change, update the rule index table, the category list, the "Permanent Operational Invariants" count (Rule 4's category steps), and the chat log. The next free rule number is the highest number in the master plus one, taken after the pull, so two tools never reuse a number.
+  5. **Commit and Push at Once**: Right after the change, in the same turn: `git add chat/universal_rules.md chat/chatLog.md`, `git commit -m "<what changed>"`, `git push origin main`. Only these two files are staged for a rules change. Add the tool's own co-author line to the commit message when its instructions ask for one.
+  6. **If the Push Fails**: Run `git pull --rebase origin main` again, resolve any conflict by keeping both sides' rules, and push again. Never force-push and never reset the master. If it still fails, say so plainly in the reply and leave the file saved for the user, never claim it is synced.
+  7. **Report It**: End the turn with the commit hash, or with a clear statement that the push failed.
+- **What "Automatic" Means Here**: No background program watches the file. The sync is automatic because every tool follows this rule at the end of every rules change. If the user wants a watcher as well (for example a Git hook or a scheduled task that pulls and pushes), the agent proposes it first and installs it only after the user says yes (Rule 40).
+- **Enforcement**: Applies together with Rules 1, 5, 32 and 57 and with the memory rule that chat/chatLog.md and chat/universal_rules.md are always committed and pushed. Requested by the user on 2026-12-11.
+
 ---
 
 ## 🏛️ 2. Finalized Repository Architecture & Output Guidelines (Learning-Roadmap Architecture)
@@ -749,7 +764,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 60 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 61 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
