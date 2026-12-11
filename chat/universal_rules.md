@@ -34,7 +34,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49 |
-| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59 |
+| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57 |
 
 | Rule | Title | Category |
@@ -98,6 +98,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 57 | Save All Reusable Automation & Study-Note Scripts in `engine/scripts/` | F |
 | 58 | Strategic Yellow Text Highlighter (`#FFF59D`) for Key Phrases & Critical Rules | C |
 | 59 | Real-World Example Step: Right After the Concept, Broken Down for Absolute Beginners | E |
+| 60 | Every Note Tab Opens With the 21-Step List, Its Descriptions and the "Diagram?" Dropdown | E |
 
 ---
 
@@ -468,7 +469,7 @@ _How diagrams are drawn, rendered, sized and inserted._
   3. **One Idea Per Diagram**: Keep each diagram to one concept; use another diagram for the next concept.
   4. **Reject Text Copies**: A diagram whose boxes are sentences, or that only lists the steps already written below it, is rejected and redrawn.
   5. **Icons, Not Text Boxes**: Show each part as a simple icon (a person for the user, a game pad for the controller, a database for the model, a screen for the view) with a one-word label, joined by numbered arrows that show the order. Never use boxes filled with sentences. Draw the icons as vector shapes and render them with a browser, because Mermaid cannot draw icons.
-  6. **Concept First**: Every note opens with "The concept in detail" (Rule 25 step 1): the full idea explained in detail, with one concept diagram of the whole pattern, before the history. Never use "at a glance", "short version" or other shortcut sections; explanations are always full.
+  6. **Concept First**: Every note opens with "The concept in detail" (Rule 25 step 1): the full idea explained in detail, with one concept diagram of the whole pattern when the step's dropdown says Diagram (Rule 45). Never use "at a glance", "short version" or other shortcut sections; explanations are always full.
 - **Enforcement**: Applies together with Rules 19, 31, 34 and 45. Show a sample concept diagram to the user before redrawing many diagrams (Rule 40).
 
 
@@ -503,8 +504,8 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
   2. Write everything in one tab ("Architecture Patterns: Zero to Advanced" in the `System Design` Google Doc). The original patterns tab stays unchanged and supplies the list and order of patterns.
   3. Cover every pattern in the original tab, then add important missing ones.
   4. Show one pattern for approval before writing the next ones. MVC is the sample for depth, structure and style.
-- **Required Structure for Every Pattern (21 steps, in this order; reordered on 2026-12-11, "What it means" merged into step 1)**:
-  1. The concept in detail: the full idea in several explained paragraphs plus a concept diagram (Rule 47), before anything else. It also says what the idea is not. No short or summary version. The H1 pattern name is only the note's title, not a step.
+- **Required Structure for Every Pattern (21 steps, in this order; reordered on 2026-12-11, "What it means" merged into step 1)**. Whether a step gets a diagram or a table is never fixed here: the "Diagram?" dropdown of that step in the document decides (Rule 45), and the agent reads it each time.
+  1. The concept in detail: the full idea in several explained paragraphs, before anything else. It also says what the idea is not. No short or summary version. The H1 pattern name is only the note's title, not a step.
   2. Real-world example (Rule 59): one familiar application, broken down step by step for a beginner.
   3. Where it fits in system design (requirements, high-level design, application architecture, low-level design), with the current level highlighted.
   4. Before you start: the basics. Every term explained before it is used.
@@ -513,8 +514,8 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
   7. The problem it solves, told as a detailed story.
   8. Real-life analogy (a comparison outside software; never repeats step 2).
   9. Where you will use it: frameworks, tools, typical jobs, how to recognise it, and where it is not the main choice.
-  10. The parts (table and diagram), then each part in detail.
-  11. How the parts cooperate, step by step, with a sequence diagram.
+  10. The parts: each part and its role, then each part in detail.
+  11. How the parts cooperate, step by step.
   12. What happens inside the tools (a real framework behind the scenes).
   13. See it in code, explained line by line.
   14. Error handling and testing.
@@ -524,7 +525,7 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
   18. When to use it and trade-offs, with real tools.
   19. Questions an interviewer may ask, with answers.
   20. Check yourself, with answers.
-  21. References (Rule 7 — numbered `[1]`, `[2]`, ... matching the inline citation numbers in the main note).
+  21. References (Rule 7: numbered `[1]`, `[2]`, ... matching the inline citation numbers in the main note).
 - **Catalog**: The tab opens with a Pattern Catalog and Relations section (Rule 33).
 - **Depth**: Explain in full paragraphs with reasons and examples, not only short bullet points. Do not repeat the same point in different sections.
 
@@ -537,11 +538,43 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
   3. **Walk One User Action Step by Step**: Choose one action the reader can picture (for example tapping Pay, pressing Play, requesting a ride). Number the steps. Each step says what the user sees, what the system does, and where the concept acts. Keep each step to one or two sentences.
   4. **Without and With**: Show the same action without the concept and what breaks (a failure the reader can feel), then with it and what changes. That is, the example proves why the concept is worth having.
   5. **Real Products, Honestly**: Name the real tools or products that do each job. If a company's inner design is not public, say that the walk-through is a typical, simplified design and never invent internals. Mark uncertain claims "(verify)".
-  6. **Diagram and Table**: One conceptual diagram of the user action with the concept highlighted (Rule 47), and one table with the columns step, what happens, role of the concept (Rules 44 and 56).
+  6. **Diagram or Table Only as the Dropdown Says**: The step's "Diagram?" dropdown decides (Rule 45). If it says Diagram, draw one conceptual diagram of the user action with the concept highlighted (Rule 47); if it says Table, use a table with the columns step, what happens, role of the concept (Rules 44 and 56).
   7. **What to Notice**: End with three short points saying what the example teaches, each followed by a "That is" line (Rule 37).
 - **Not the Same as the Analogy**: The real-life analogy compares the concept to something outside software (an airport, a post office). The real-world example is software, a real application, so the two never repeat each other (Rule 25: do not repeat the same point).
-- **Size**: Full paragraphs, not a list of bullets: at least six short paragraphs plus the table and the diagram. It is as long as any main step.
+- **Size**: Full paragraphs, not a list of bullets: at least six short paragraphs plus whatever the dropdown asks for. It is as long as any main step.
 - **Enforcement**: Applies together with Rules 25, 37, 45, 46 and 47. Adding the step changes the step list, so Rule 46 applies (update every dependent place in the same turn) once the user approves the new order. Written on request, 2026-12-11.
+
+### Rule 60: Every Note Tab Opens With the 21-Step List, Its Descriptions and the "Diagram?" Dropdown
+- **Directive**: Every new tab that holds notes (every topic, every new tab of this System Design document) opens with the list of the 21 steps before anything else is written. Each row has the step number, the step name, the detailed description of how that step is written (below), and a real "Diagram?" dropdown (Rule 45) that the user changes at any time.
+- **Why**: The user edits the dropdown directly in the document and changes it often. The descriptions therefore say nothing about diagrams or tables; the agent takes that decision from the dropdown each time it writes or redraws a note, so the decision is always dynamic.
+- **Mandatory Practice**:
+  1. **Place**: The steps list is the first block of the tab, before the catalog and the notes. If a tab already has one, do not add a second (Rule 32: never touch the user's own edits).
+  2. **Columns**: Number, step name, "Diagram?" dropdown (options "Choose...", "Diagram", "Table", "No diagram", as Rule 45), and the description below. A step still on "Choose..." counts as Diagram until the user decides.
+  3. **Descriptions Are Fixed Text, Dropdowns Are Not**: Copy the 21 descriptions below. Never write "with a diagram" or "with a table" in a description. Read the live dropdown before writing, redrawing or removing anything (Rule 22).
+  4. **Updating**: When the user changes a description, change it here and in every tab's list in the same turn (Rule 46).
+- **The 21 Descriptions (current text; the user may edit them)**:
+  1. **The concept in detail**: The full idea in several explained paragraphs: what it is, how the parts work together, why you would choose it, and what it is not. It opens with why it matters and ends with a "Key idea:" callout. It is a full explanation, not a short summary. The H1 name is only the title, not a step.
+  2. **Real-world example**: One familiar application broken down for a beginner: a words-you-need box, one user action walked step by step, what breaks without the concept and what changes with it, real products named honestly, and three "what to notice" points (Rule 59).
+  3. **Where it fits in system design**: The design level it belongs to (requirements, high-level design, application architecture, low-level design), with the current level highlighted.
+  4. **Before you start: the basics**: Plain definitions for beginners. Every term is explained before it is used.
+  5. **History and origin**: What existed before, the problem that hurt, a timeline (year, event, who), who invented it and where to read, and a "please verify" line.
+  6. **Why it has this name**: A short version, a word breakdown (word, why, example), how the name connects to the core idea, and a caution about a misleading word.
+  7. **The problem it solves**: A detailed story, why it happens, and what the pattern changes.
+  8. **Real-life analogy**: An analogy from outside software and where it stops. It never repeats step 2.
+  9. **Where you will use it**: Real situations, frameworks, tools, typical jobs, how to recognise it, and an honest warning about where it is not the main choice.
+  10. **The parts**: Each component and its role, then each part in detail.
+  11. **How the parts cooperate**: A step-by-step flow.
+  12. **What happens inside the tools**: How real frameworks implement it behind the scenes.
+  13. **See it in code**: Sample code explained line by line, with a short trace of using it.
+  14. **Error handling and testing**: What can fail, how it fails safely, and the test layers, including negative tests.
+  15. **Going deeper**: Advanced points.
+  16. **Common beginner mistakes**: The mistakes and why they happen.
+  17. **Close relatives**: A comparison with similar patterns.
+  18. **When to use it and trade-offs**: A decision guide, benefits, costs and real tools.
+  19. **Questions an interviewer may ask**: Questions with answers.
+  20. **Check yourself**: Self-test questions with answers.
+  21. **References**: Books, articles, standards and documentation, numbered to match the inline citations (Rule 7).
+- **Enforcement**: Applies together with Rules 25, 45, 46 and 59. Requested by the user on 2026-12-11. Whether the list sits before or after the catalog is the agent's reading (before); the user may correct it.
 
 ### Rule 29: History First in Every Pattern Note
 - **Directive**: Every pattern note opens with "The concept in detail" (Rule 25 step 1, Rule 47) and then the real-world example (step 2), the design level (step 3) and the basics (step 4); "History and origin" is step 5: why the pattern was created, what came before it, the year, the inventor or community, and the book or paper that named it.
@@ -549,7 +582,7 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
 
 ### Rule 30: Explain the Name of Every Pattern
 - **Directive**: Right after the history, every note has a "Why it has this name" section: why each word of the name was chosen, how well the name matches the core idea, how the name was spelled or changed over time, and a caution about any misleading word.
-- **Required Parts**: a short version, a table (word, why this word, example), a "how the name connects to the idea" part (core idea in one sentence, why the name fits), and a caution.
+- **Required Parts**: a short version, a word breakdown (word, why this word, example), laid out as the step's dropdown says (Rule 45), a "how the name connects to the idea" part (core idea in one sentence, why the name fits), and a caution.
 
 ### Rule 33: Always Keep the Pattern Catalog Up to Date
 - **Directive**: Whenever a pattern note is written, changed, put on hold or left as a headline only, in the same turn update: its Status cell in the catalog table (Written = bold green; Original and New = unwritten patterns), the "Current status" bullets (Complete, On hold, Headline only, Not started), and the links from the catalog row and the bullets to the note's H1 heading.
@@ -716,7 +749,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 59 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 60 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
@@ -793,14 +826,15 @@ This blueprint captures **A-to-Z** the exact visual design tokens, Google Docs A
 
 ### 3.3 Pedagogical Analysis & Writing Method (21-Step Zero-to-Advanced Clone)
 1. **Open Directly With `1. The concept in detail`** right under the navy `HEADING_1` banner (no top `Source attribution:` block — use research-paper inline `[1]`, `[2]` citations in the body and list full numbered details in `21. References` per **Rule 7**), then execute **all `21` steps in exact order (`Rule 25`)**:
-   - `1. The concept in detail` (multi-paragraph full explanation + `Why this matters so much:` + conceptual `Diagram 1` + `Key idea:` amber callout; says what the idea is not; **no** "at a glance" shortcuts)
-   - `2. Real-world example` (Rule 59: one familiar application, words-you-need box, one user action walked step by step, without and with, diagram + table, three "what to notice" points)
-   - `3. Where it fits in system design` (four levels with the current one highlighted, table) · `4. Before you start: the basics` (every term unpacked before use)
-   - `5. History and origin` (`Why it was created:`, `What came before:`, timeline table + `Diagram 2`) · `6. Why it has this name` (word-breakdown table + core-idea sentence + naming caution)
+   - Diagrams and tables are never fixed by this list: each step's "Diagram?" dropdown decides (Rule 45).
+   - `1. The concept in detail` (multi-paragraph full explanation + `Why this matters so much:` + `Key idea:` amber callout; says what the idea is not; **no** "at a glance" shortcuts)
+   - `2. Real-world example` (Rule 59: one familiar application, words-you-need box, one user action walked step by step, without and with, three "what to notice" points)
+   - `3. Where it fits in system design` (four levels with the current one highlighted) · `4. Before you start: the basics` (every term unpacked before use)
+   - `5. History and origin` (`Why it was created:`, `What came before:`, timeline) · `6. Why it has this name` (word breakdown + core-idea sentence + naming caution)
    - `7. The problem it solves` (detailed concrete story) · `8. Real-life analogy` (outside software, never repeats step 2) · `9. Where you will use it`
-   - `10. The parts` (overview table + diagram + `HEADING_3` deep dive per part) · `11. How the parts cooperate` (step-by-step + sequence diagram)
-   - `12. What happens inside the tools` · `13. See it in code` (`Consolas 9pt` teal-bordered box + line-by-line mapping table + `Using it:` trace)
-   - `14. Error handling and testing` (fail-closed table + test code box + negative tests) · `15. Going deeper` · `16. Common beginner mistakes`
+   - `10. The parts` (overview, then a `HEADING_3` deep dive per part) · `11. How the parts cooperate` (step by step)
+   - `12. What happens inside the tools` · `13. See it in code` (`Consolas 9pt` teal-bordered box + line-by-line mapping + `Using it:` trace)
+   - `14. Error handling and testing` (fail-closed behaviour + test code box + negative tests) · `15. Going deeper` · `16. Common beginner mistakes`
    - `17. Close relatives` · `18. When to use it and trade-offs` · `19. Questions an interviewer may ask` · `20. Check yourself` · `21. References` (Rule 7 numbered `[1]`, `[2]`, ... list matching inline citations)
 2. **Unpack Every Technical Statement (`Rule 37`)**: Immediately follow any abstract claim or technical term with *"That is,"*, *"In other words,"*, or *"By this I mean,"* plus a concrete example.
 3. **Spelling & Catalog Hygiene (`Rules 33, 42, 48`)**: Always spell `backend`, `frontend`, and `fullstack` as one word, and update the top Catalog table Status + bullets + links after finishing each note.

@@ -4787,3 +4787,8 @@ This file records the chronological session log of all user requests, architectu
 ### 2026-12-11 — Section 3.3 step list brought in line with the new order
 - **User Request**: Show how the content of every step is written (the current instructions), so the user can update them.
 - **Agentic Log**: Collected the per-step instructions from Rules 7, 25, 29, 30, 37, 45, 47, 59 and Section 3.3 and listed them for the user. Found that Section 3.3 still used the old step order; fixed it to match Rule 25 (Rule 46). No Google Doc was edited.
+
+### 2026-12-11 — Rule 60: every note tab opens with the 21-step list; diagram/table words removed from descriptions
+- **User Request**: Remove diagram and table from the step descriptions, because the "Diagram?" dropdown (which the user changes in the document) decides them; add a rule that every note tab starts with the 21 steps, their detailed descriptions and the dropdown.
+- **Agentic Log**: Rewrote the step list in Rule 25 and Section 3.3 without diagram or table wording; Rules 30, 47 and 59 now defer to the dropdown (Rule 45). Added Rule 60 (category E) with the 21 canonical descriptions, the dropdown column and the placement (first block of the tab). Index, category list and count (60) updated. No Google Doc edited.
+- **Assumption to confirm**: the steps list sits before the catalog at the top of each tab.
