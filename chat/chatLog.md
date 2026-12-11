@@ -4800,3 +4800,8 @@ This file records the chronological session log of all user requests, architectu
 ### 2026-12-11 — Universal rules shown as a diagram; Rule 58 added to category C's list
 - **User Request**: Show the universal rules as a diagram.
 - **Agentic Log**: Drew the 61 rules as one map (root, six categories with rule counts, Section 3). While counting, found that Rule 58 had a row in the rule table but was missing from category C's list; added it (C now has 12). Pushed to GitHub (Rule 61).
+
+### 2026-12-11 — Watcher installed: universal_rules.md syncs to GitHub automatically
+- **User Request**: Build the watcher suggested with Rule 61.
+- **Agentic Log**: Wrote `engine/scripts/watch_universal_rules.py` (polls the file every 3 s; 10 s after the last change it commits only `chat/universal_rules.md`, runs `git pull --rebase --autostash`, and pushes; never force-pushes; stops after a conflict until the file changes again; single instance; log in the home folder). Started it in the background and added a Startup-folder shortcut (the scheduled-task route was refused without admin rights). Tested end to end: an edit to Rule 61 was committed and pushed by the watcher (`c11f179`) within seconds. Rule 61 now describes the watcher.
+- **Not done**: the script file itself is not committed (only the two chat files are pushed by this agent); it works from the local folder.
