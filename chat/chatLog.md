@@ -4884,3 +4884,17 @@ This file records the chronological session log of all user requests, architectu
   - Audited via `python engine/scripts/audit_rendering.py`, appended Session 180 to [`chat/chatLog.md`](chatLog.md), and committed/pushed `chat/universal_rules.md` + `chat/chatLog.md` to `origin/main`.
 - **Agent Response**:
   - Reported every repaired table issue (`172/172` tables now `698pt` middle-aligned with `0` formatting defects), confirmed Rules 45/56/60 are hardened and pushed to `origin/main`, and honestly reported the `gdocs` CLI limitation on native interactive dropdown chips along with the color-coded badges applied in the Rule 60 table.
+
+
+---
+
+## 📅 Session 181: Clarifying `gdocs` CLI Dropdown Limitation in Bengali & Enforcing Mandatory Interactive Dropdown Policy in Rule 60
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"ড্রপডাউন সিস্টেমে চাই, এটা ইউনিভার্সাল রুলসে সেট করো। ড্রপডাউন আপনি কি এক্সেস করতে পারতেন না? সমস্যাটা কোথায় আমাকে একটু ক্লিয়ারলি বলেন তো বাংলায়।"*
+- **Agentic Log**:
+  - Updated **Rule 60** in [`chat/universal_rules.md`](universal_rules.md) to explicitly document the `gdocs` Go CLI binary's limitation (`createDropdownDefinition` / `insertDropdown` stripped to `{}` on write and dropdown chip values stripped to `{}` on `dump-body` read) and mandate that interactive dropdowns are required (never silently substituting plain text as final without notifying the user / providing a direct REST or Apps Script path).
+  - Ran `python engine/scripts/audit_rendering.py` (`0` errors), appended Session 181 to [`chat/chatLog.md`](chatLog.md), and committed/pushed `chat/universal_rules.md` + `chat/chatLog.md` to `origin/main`.
+- **Agent Response**:
+  - Explained the exact technical root cause of the `gdocs` CLI dropdown limitation clearly in Bengali (as explicitly requested by the user) and offered immediate options to place native interactive dropdown chips in `t.gxuw2zdfib3o`.
