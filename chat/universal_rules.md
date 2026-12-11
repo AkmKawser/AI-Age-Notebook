@@ -100,6 +100,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 59 | Real-World Example Step: Right After the Concept, Broken Down for Absolute Beginners | E |
 | 60 | Every Note Tab Opens With the 21-Step List, Its Descriptions and the "Diagram?" Dropdown | E |
 | 61 | One Master Copy of the Universal Rules: Every Tool Edits It, Merges, Commits and Pushes at Once | F |
+| 62 | Native Google Docs Dropdown Workflow (Claude Direct API vs. Anti-Gravity / Gemini Browser Subagent + Remote-Debugging HITL) | C |
 
 ---
 
@@ -335,6 +336,18 @@ _How every document must look and be checked before it is finished._
   4. **Non-Destructive (Rules 21 & 32)**: Apply yellow highlights strictly to the agent's own authored notes unless the user explicitly asks to highlight existing user/Claude sections.
 - **Enforcement**: Added per user instruction on 2026-12-11. Applies together with Rules 26, 43, and 54 (Section 3.1).
 
+### Rule 62: Native Google Docs Dropdown Workflow (Claude Direct API vs. Anti-Gravity / Gemini Browser Subagent + Remote-Debugging HITL)
+- **Directive**: Whenever a Rule 60 21-step table or native Google Docs `"Diagram?"` dropdown chips (`Choose...`, `Diagram`, `Table`, `No diagram`) must be created or updated:
+  1. **When Working With Claude**: Claude inserts native dropdown chips directly through its Google Docs API / MCP path (`createDropdownDefinition` + `insertDropdown`) with zero browser step needed.
+  2. **When Working With Anti-Gravity / Gemini**: Because the installed `gdocs` Go CLI binary strips `createDropdownDefinition` / `insertDropdown` into `{}`, Anti-Gravity / Gemini **MUST** automatically execute this exact 2-step workflow (proven on `t.gxuw2zdfib3o` on 2026-12-11):
+     - **Step A (Table Structure via `gdocs`)**: Build and style the `698.0pt` Rule 60 table (`#1F3B8A` Navy header, Bold White `10pt`, `[34, 170, 119, 375]` widths, `#CBD5E1` borders, `8pt`/`5pt` padding, `MIDDLE` alignment) with the canonical `9 Diagram / 11 Table / 1 No diagram` defaults.
+     - **Step B (Native Dropdown Chips via `browser` Subagent)**: Immediately launch the `browser` subagent (`Google Docs Dropdown Editor`) to open the target tab in the user's Chrome session and replace all `21` plain-text cells in Column `3` (`Diagram?`) with **real clickable Google Docs Dropdown chips** (template `Diagram?`: `Choose...`, `Diagram` [green], `Table` [blue], `No diagram` [red]), set all `21` rows to the exact canonical selections, and verify visually that Google Docs shows **"Saved to Drive"**.
+  3. **Chrome Remote Debugging HITL Protocol (No Playwright Auto-Enable)**:
+     - Playwright **cannot** automatically toggle `chrome://inspect/#remote-debugging` on an already-running personal Chrome profile (Chrome blocks external scripts from flipping that security flag, and Playwright's isolated Chromium does not hold the user's Google session).
+     - Therefore, Anti-Gravity / Gemini first tries connecting the `browser` subagent directly (if remote debugging is already on, it completes with zero user effort).
+     - If Chrome returns `DevToolsActivePort` not found (`ENOENT`), the agent **MUST immediately pause and send a structured HITL prompt (`ask_question`)** giving the user the exact 1-step instruction (`chrome://inspect/#remote-debugging` → enable Remote Debugging) with an action option (e.g., *"I enabled remote debugging — retry now"*). Once the user confirms, the agent immediately resumes the existing `browser` subagent via `send_message` to finish all `21` dropdowns.
+- **Enforcement**: Added per user instruction on 2026-12-11. Applies together with Rules 4, 45, 56, 60, and 61.
+
 ---
 
 ## 🌐 1.D Diagrams and Images
@@ -555,7 +568,7 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
      - **`Diagram` (`9` steps)**: `1. The concept in detail`, `2. Real-world example`, `7. The problem it solves`, `8. Real-life analogy`, `11. How the parts cooperate`, `12. What happens inside the tools`, `13. See it in code`, `14. Error handling and testing`, `15. Going deeper`.
      - **`Table` (`11` steps — NO diagram)**: `3. Where it fits in system design`, `5. History and origin`, `6. Why it has this name`, `9. Where you will use it`, `10. The parts`, `16. Common beginner mistakes`, `17. Close relatives`, `18. When to use it and trade-offs`, `19. Questions an interviewer may ask`, `20. Check yourself`, `21. References`.
      - **`No diagram` (`1` step — NO diagram)**: `4. Before you start: the basics`.
-     - *(Note: The current `gdocs` Go CLI binary strips `createDropdownDefinition` / `insertDropdown` into `{}` on write and strips dropdown chip values into `{}` on `dump-body` read. Whenever an interactive dropdown cannot be written via `gdocs`, NEVER silently leave plain text as final: immediately report the CLI limitation and either use a direct REST/Apps Script path or prompt the user to copy the live dropdown chips from `t.2x5ix85h4e1i`, while keeping the canonical `9 Diagram / 11 Table / 1 No diagram` mapping enforced.)*
+     - *(Note: For how Claude vs. Anti-Gravity / Gemini creates native interactive dropdown chips—including the mandatory `browser` subagent + Chrome Remote Debugging HITL workflow when `gdocs` CLI strips `createDropdownDefinition` / `insertDropdown`—follow **Rule 62**.)*
   3. **Descriptions Are Fixed Text, Dropdowns Are Not**: Copy the 21 descriptions below. Never write "with a diagram" or "with a table" in a description. Read the live dropdown before writing, redrawing or removing anything (Rule 22).
   4. **Updating**: When the user changes a description, change it here and in every tab's list in the same turn (Rule 46).
 - **The 21 Descriptions (current text; the user may edit them)**:

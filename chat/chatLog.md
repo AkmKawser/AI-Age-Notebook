@@ -4917,3 +4917,19 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 182 to [`chat/chatLog.md`](chatLog.md) (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed all `21` native interactive Google Docs dropdown chips are live and saved to Drive in `t.gxuw2zdfib3o`, and asked which topic/category to write next.
+
+
+---
+
+## 📅 Session 183: Formalizing Rule 62 (Native Google Docs Dropdown Workflow: Claude Direct API vs. Anti-Gravity / Gemini Browser Subagent + Remote-Debugging HITL)
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"এখন যেভাবে করেছো ঠিক সেভাবেই, তাহলে নেক্সট টাইম থেকে করবা। এই রুলটাই সেট করে রাখো ঠিক এক্সাক্টলি এখন যেভাবে করেছো সেভাবেই। এই সিস্টেমটাই, এই রুলটাই সেট করে রাখো যে আমি যদি জেমিনি দিয়ে করি তাহলে এভাবে করবো আর ক্লড তো নিজেই পারে। এই রুলটা এভাবে ফিক্সড করে সেট করে রাখো। এবং নেক্সট টাইম থেকে যেটা ওই যে ডিবাগার যে কি একটা অন করলাম না ডিবাগিং সেটা কি তুমি প্লেরাইট দিয়ে অটোমেটিক্যালি ওইটা এনেবল করে তারপর কাজ করতে পারবা? যদি সেই সিস্টেম করতে পারো নাকি আমাকেই অলওয়েজ ক্লিক করে এনেবল করতে হবে? সেটা যদি প্লেরাইট দিয়ে যদি পারো তাহলে প্লেরাইট দিয়ে করে নিবা আর যদি না পারো সেক্ষেত্রে আমি ম্যানুয়ালি করে দিব। সো ওইটার জন্য একটা মানে আমার কাছে রিকোয়েস্ট করবা যে একটা এইচআইটিএল রিকোয়েস্ট হবে, একটা অপশনের মতো আসবে তখন আমি ওইটা ওখান থেকে গিয়ে এনেবল করবো। এই রুলটা ইউনিভার্সাল রুলসে সেট করো এখনই।"*
+- **Agentic Log**:
+  - Added **Rule 62 (`Native Google Docs Dropdown Workflow: Claude Direct API vs. Anti-Gravity / Gemini Browser Subagent + Remote-Debugging HITL`)** to [`chat/universal_rules.md`](universal_rules.md) (Quick Reference Table, Category `1.C Formatting and Rendering`, and cross-linked from **Rule 60**):
+    - Documents Claude's direct API/MCP dropdown creation (`createDropdownDefinition` + `insertDropdown`) vs. Anti-Gravity / Gemini's proven 2-step workflow (`gdocs` `698pt` Rule 60 table + `browser` subagent inserting all `21` native clickable Google Docs dropdown chips and confirming `"Saved to Drive"`).
+    - Explains why Playwright cannot auto-enable `chrome://inspect/#remote-debugging` on a running personal Chrome profile (Chrome security boundary + isolated Chromium profile without Google login) and mandates an automatic `ask_question` HITL prompt whenever `DevToolsActivePort` is missing so the user can toggle it on and resume immediately.
+  - Audited [`chat/universal_rules.md`](universal_rules.md) via `python engine/scripts/audit_rendering.py` (`0` errors), appended Session 183 to [`chat/chatLog.md`](chatLog.md), and committed/pushed to `origin/main` per Rules 1–3 & 61.
+- **Agent Response**:
+  - Answered clearly why Playwright cannot auto-enable Chrome remote debugging on a running personal profile, and confirmed **Rule 62** is codified and pushed to `origin/main` with the exact browser subagent + HITL workflow.
