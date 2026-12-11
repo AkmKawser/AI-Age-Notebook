@@ -4805,3 +4805,7 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Build the watcher suggested with Rule 61.
 - **Agentic Log**: Wrote `engine/scripts/watch_universal_rules.py` (polls the file every 3 s; 10 s after the last change it commits only `chat/universal_rules.md`, runs `git pull --rebase --autostash`, and pushes; never force-pushes; stops after a conflict until the file changes again; single instance; log in the home folder). Started it in the background and added a Startup-folder shortcut (the scheduled-task route was refused without admin rights). Tested end to end: an edit to Rule 61 was committed and pushed by the watcher (`c11f179`) within seconds. Rule 61 now describes the watcher.
 - **Not done**: the script file itself is not committed (only the two chat files are pushed by this agent); it works from the local folder.
+
+### 2026-12-11 — Watcher now covers the chat log too
+- **User Request**: Make the watcher cover both `chat/universal_rules.md` and `chat/chatLog.md`.
+- **Agentic Log**: Changed `engine/scripts/watch_universal_rules.py` to watch and commit both files (and only those two), restarted it (old process 10248 stopped, new process 3036), and updated Rule 61. This entry and the Rule 61 edit are the test: the watcher should commit and push them without a manual git command.
