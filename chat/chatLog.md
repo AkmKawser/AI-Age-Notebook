@@ -4728,3 +4728,45 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 175 to [`chat/chatLog.md`](chatLog.md) and committed/pushed `chat/universal_rules.md` + `chat/chatLog.md` to `origin/main` per Rules 1–3.
 - **Agent Response**:
   - Confirmed Rule 7, Rule 25 step 21, and Section 3.3 are updated to research-paper style numbered citations (`[1]`, `[2]` inline + `References` section at the end), committed and pushed to `origin/main`.
+
+
+---
+
+## 📅 Session 176: Migrating 11 Notes (`1.3` and `2.1`–`2.10`) in `t.gxuw2zdfib3o` to Rule 7 Research-Paper Numbered Citations
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"Update only the 11 notes we authored (1.3 and 2.1–2.10)."* (explicit Rule 21 HITL approval following Session 175's Rule 7 update)
+- **Agentic Log**:
+  - Built reusable migration and verification scripts under [`engine/scripts/gdocs_notes/`](../engine/scripts/gdocs_notes/) per **Rule 57**:
+    - [`apply_rule7_references.py`](../engine/scripts/gdocs_notes/apply_rule7_references.py)
+    - [`verify_rule7.py`](../engine/scripts/gdocs_notes/verify_rule7.py)
+    - [`inspect_rule7.py`](../engine/scripts/gdocs_notes/inspect_rule7.py)
+  - Executed `110` surgical edits (`165` raw API requests) in a single descending-index `gdocs mutate batch` call strictly on `--tab t.gxuw2zdfib3o` across `1.3` and `2.1`–`2.10`:
+    1. Removed the opening `Source attribution:` paragraph under each `HEADING_1` banner (leaving Claude's `1.1` and `1.2` untouched).
+    2. Inserted inline research-paper citations `[1]`, `[2]`, `[3]`, `[4]` directly into the corresponding body paragraphs of sections `1.`–`20.`.
+    3. Renamed `21. Sources and further reading` → `21. References` preserving the exact `HEADING_2` styling (`#F2F5FA` + `#475469` border).
+    4. Prepended bold `#302E82` (`10pt`, **Rule 50**) `[1] `–`[4] ` prefixes to Rows 1–4 Col 0 of every Step 21 Reference table.
+  - Verified live `verify_rule7_final.json` (**Rule 51**):
+    - `verify_auth_category2_all.py`: **`ALL 10 PASS`** (`0` Rule 44/48/50 issues, `21/21` images, all `698pt` tables and catalog links intact).
+    - `verify_rule7.py`: **`ALL 11 PASS`** (`top_src=0`, `h21='21. References'`, `inline=[1, 2, 3, 4]`, `refs=[1, 2, 3, 4]`, Claude's `1.1` & `1.2` untouched).
+  - Appended Session 176 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed all `11` authored notes (`1.3` and `2.1`–`2.10`) in `t.gxuw2zdfib3o` are migrated to Rule 7 research-paper numbered citations and passed `100%` live verification.
+
+
+---
+
+## 📅 Session 177: Formalizing Rule 58 (Strategic Yellow Highlighter `#FFF59D`) & Implementing Across 11 Authored Notes (`t.gxuw2zdfib3o`)
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"যেখানে ফিট করে সেই জায়গায় হলুদ কালারের হাইলাইটার ইউজ করতে হবে। এটা ইউনিভার্সাল রুলসে অ্যাড করো এবং আমাদের ডকুমেন্টে ইমপ্লিমেন্ট করো।"*
+- **Agentic Log**:
+  - Added **Rule 58 (`Strategic Yellow Text Highlighter (#FFF59D) for Key Phrases & Critical Rules`)** to [`chat/universal_rules.md`](universal_rules.md) (Quick Reference Table, Category `1.C Formatting and Rendering`, and `Section 3.1` Design Tokens):
+    - Mandates soft study-note yellow `backgroundColor: #FFF59D` (`rgb(1.0, 0.9608, 0.6157)`) applied selectively to concise `3–12`-word high-signal takeaways, critical security invariants, and interview punchlines in `NORMAL_TEXT` body paragraphs (never inside headings, code boxes, `#FFF7D9` `Key idea:` callouts, or table header rows).
+  - Built and saved reusable highlighter script [`engine/scripts/gdocs_notes/apply_yellow_highlights.py`](../engine/scripts/gdocs_notes/apply_yellow_highlights.py) (**Rule 57**).
+  - Applied **`70` strategic `#FFF59D` yellow highlights** (`5–8` per topic across `1.3` and `2.1`–`2.10`, zero text deletions, Claude's `1.1` & `1.2` untouched) in a single `gdocs mutate batch` call (`70` API requests) on `--tab t.gxuw2zdfib3o`.
+  - Audited [`chat/universal_rules.md`](universal_rules.md) via `python engine/scripts/audit_rendering.py` (`0` errors), appended Session 177 to [`chat/chatLog.md`](chatLog.md), and committed/pushed `chat/universal_rules.md` + `chat/chatLog.md` to `origin/main` per Rules 1–3.
+- **Agent Response**:
+  - Confirmed Rule 58 is codified in `universal_rules.md` and pushed to `origin/main`, and confirmed `70` yellow highlights are live across `1.3` and `2.1`–`2.10` in `t.gxuw2zdfib3o`.

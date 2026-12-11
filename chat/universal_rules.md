@@ -96,6 +96,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 55 | Mandatory Catalog HITL Selection Before Writing Any Detailed Note | A |
 | 56 | Mandatory Full-Page Middle Alignment for All Tables | C |
 | 57 | Save All Reusable Automation & Study-Note Scripts in `engine/scripts/` | F |
+| 58 | Strategic Yellow Text Highlighter (`#FFF59D`) for Key Phrases & Critical Rules | C |
 
 ---
 
@@ -317,6 +318,18 @@ _How every document must look and be checked before it is finished._
   2. **Span 100% of Printable Page Width**: Explicitly set `style-table-columns` (`tableColumnProperties`) on every new table so `sum(col_widths) == active_printable_width` (e.g., `698.0pt` total). Full-canvas width makes left and right table edges flush with the margins, producing true middle alignment across the page.
   3. **Intentionally Narrow Tables**: Because the Docs REST API cannot center a table narrower than the printable width, do **not** create narrow tables via API; if a narrow table must be centered without full width, flag it for Google Docs UI (`Table properties -> Alignment -> Center`).
 - **Enforcement**: Standalone rule in Category C (extracted and promoted from Rule 17 bullet 9 per user request on 2026-12-11). Applies together with Rules 44, 50, 52, and 54.
+
+### Rule 58: Strategic Yellow Text Highlighter (`#FFF59D`) for Key Phrases & Critical Rules
+- **Directive**: Apply a **soft study-note yellow text highlighter** (`backgroundColor: #FFF59D`, `rgb(1.0, 0.9608, 0.6157)`) strategically wherever it fits inside Google Doc study notes so the reader's eye immediately locks onto the highest-signal takeaways, critical security invariants, and exam/interview punchlines.
+- **Mandatory Practice**:
+  1. **Exact Color Token**: Use warm readable yellow `#FFF59D` (`rgb(1.0, 0.9608, 0.6157)`) via `updateTextStyle` (`fields: "backgroundColor"`). It contrasts cleanly on white `#FFFFFF` pages without clashing with the `#FFF7D9` `Key idea:` amber callout boxes.
+  2. **Where It Fits (High-Signal Only)**:
+     - **Core definitions & mental models** (`1. The concept in detail`, `7. What it means`, `8. The problem it solves`): highlight the `1` decisive phrase that captures the core distinction.
+     - **Critical security invariants & "never do X" rules** (`14. Error handling and testing`, `15. Going deeper`, `16. Common beginner mistakes`): highlight exact fail-closed thresholds, attack defenses, or anti-pattern warnings.
+     - **Interview & self-check punchlines** (`19. Questions an interviewer may ask`, `20. Check yourself`): highlight the concise answer core.
+  3. **Selective, Never Noisy**: Highlight **short high-signal phrases (`3–12` words)** — never highlight entire paragraphs, headings (`HEADING_1`/`2`/`3`), code boxes (`Consolas`), already-shaded `Key idea:` callouts (`#FFF7D9`), or table header rows (`#475469`). Target roughly `8–12` crisp yellow highlights per full 21-step note.
+  4. **Non-Destructive (Rules 21 & 32)**: Apply yellow highlights strictly to the agent's own authored notes unless the user explicitly asks to highlight existing user/Claude sections.
+- **Enforcement**: Added per user instruction on 2026-12-11. Applies together with Rules 26, 43, and 54 (Section 3.1).
 
 ---
 
@@ -742,6 +755,7 @@ This blueprint captures **A-to-Z** the exact visual design tokens, Google Docs A
 | **Body Paragraph (`NORMAL_TEXT`)** | None | None | Default body font | `spaceAbove: 0pt`, `spaceBelow: 8pt` |
 | **Inline Lead-In Labels** | None | None | Bold Indigo `#302E82` (`rgb(0.1882, 0.1804, 0.5098)`) | Same paragraph (`Why it matters:`, `Source attribution:`, `Using it:`, etc.) |
 | **`Key idea:` Callout Box** | Shading `#FFF7D9` (`rgb(1.0, 0.9686, 0.851)`) | Left: `4pt` solid `#B5540A` (`rgb(0.7098, 0.3294, 0.0392)`), `padding: 8pt` | Bold `#302E82` on `Key idea:` + normal body text | `spaceAbove: 4pt`, `spaceBelow: 10pt` |
+| **Yellow Text Highlighter (`Rule 58`)** | Text `backgroundColor: #FFF59D` (`rgb(1.0, 0.9608, 0.6157)`) | None | Applied selectively to `3–12`-word key takeaways, invariants & interview punchlines in `NORMAL_TEXT` | Inline only (never inside headings, code boxes, or `#FFF7D9` callouts) |
 | **Code Box (`13.` & `14.`)** | Shading `#F2F5F7` (`rgb(0.949, 0.961, 0.969)`) | Left: `3pt` solid `#0F756E` (`rgb(0.0588, 0.4588, 0.4314)`), `padding: 8pt` | `Consolas` `9pt`, soft line breaks (`\v` / `\x0b`) inside one paragraph | `spaceAbove: 4pt`, `spaceBelow: 10pt` |
 | **Image Paragraph** | None | None | `alignment: CENTER` | `spaceAbove: 6pt`, `spaceBelow: 2pt` |
 | **Diagram Caption (`Diagram N:`)** | None | None | `10pt` Italic `#596678` (`rgb(0.349, 0.40, 0.4706)`), `alignment: CENTER` | `spaceAbove: 0pt`, `spaceBelow: 14pt` |
