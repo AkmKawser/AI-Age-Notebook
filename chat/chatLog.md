@@ -5007,3 +5007,48 @@ This file records the chronological session log of all user requests, architectu
   - Audited [`chat/universal_rules.md`](universal_rules.md) via `python engine/scripts/audit_rendering.py` (`0` errors), appended Session 187 to [`chat/chatLog.md`](chatLog.md), and committed/pushed to `origin/main` per Rules 1–3 & 61.
 - **Agent Response**:
   - Confirmed **Rule 64** is codified and pushed to `origin/main`, and offered to apply it across our 11 authored notes in `t.gxuw2zdfib3o` as well if desired.
+
+
+---
+
+## 📅 Session 188: Applying Rule 64 Bold-Indigo Styling to All 227 Sequential Ordering Markers Across 11 Authored Notes (`t.gxuw2zdfib3o`)
+
+- **Timestamp**: 2026-12-11
+- **User Instruction**:
+  > *"yes"*
+- **Agentic Log**:
+  - Built and saved reusable script [`engine/scripts/gdocs_notes/apply_rule64_ordering_markers.py`](../engine/scripts/gdocs_notes/apply_rule64_ordering_markers.py) (**Rule 57**).
+  - Applied **Bold Indigo (`#302E82`)** styling to **`227` sequential ordering markers** (`Step 1/2/3`, `First/Second/Third/Fourth/Fifth`, `Firstly/Secondly/Thirdly`, `Next,`, `Finally,`, and numbered walkthrough leads `1.`, `2.`, `3.`) across all `11` authored notes (`1.3` [11], `2.1` [22], `2.2` [38], `2.3` [18], `2.4` [18], `2.5` [20], `2.6` [27], `2.7` [20], `2.8` [17], `2.9` [17], `2.10` [19]) in a single non-destructive `gdocs mutate batch` call (`227` API requests, `0` text changes, Claude's `1.1` & `1.2` untouched).
+  - Appended Session 188 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed all `227` sequential ordering markers are now Bold Indigo (`#302E82`) across `1.3` and `2.1`–`2.10` in `t.gxuw2zdfib3o`.
+
+
+---
+
+## 📅 Session 189: Fixing Comma-Less Rule 64 Ordering Patterns (`First is ...:`, `Second is ...:`, `Third is ...:`) Across All 11 Authored Notes (`t.gxuw2zdfib3o`)
+
+- **Timestamp**: 2026-12-12
+- **User Instruction**:
+  > *"did not work. Safe storage uses three separate shields. First is Salting:... Second is Key Stretching and Memory Hardness:... Third is optional Peppering:... যেটা ইমপ্লিমেন্ট করছো সেটা তো কাজ করছে না। ... সো প্লিজ ভালোমতো ফুল টেক্সটটা, পুরা এই ডকুমেন্টটাকে রিভাইজ করো..."*
+- **Agentic Log**:
+  - Identified the exact regex gap in Session 188: `MARKER_PAT` had required a comma after `First,` / `Second,` / `Third,`, which missed comma-less patterns like `"First is Salting:"`, `"Second is Key Stretching and Memory Hardness:"`, `"Third is optional Peppering:"`, `"First is Resolution:"`, `"Second is Validation:"`, `"Third is Verification:"`, and `"First is Identification:"`.
+  - Dumped a fresh live snapshot (`live_rule64_audit.json`, **Rule 22**) and upgraded [`engine/scripts/gdocs_notes/apply_rule64_ordering_markers.py`](../engine/scripts/gdocs_notes/apply_rule64_ordering_markers.py) to match all comma-less `"First/Second/Third is <Label>:"` phrases, standalone sentence-start ordering words, `Step N` / `Stage N`, and leading numbered items (`1. `, `2. `, `3. `).
+  - Executed `246` Bold Indigo (`#302E82`) styling operations in a single batch call on `--tab t.gxuw2zdfib3o` across all `11` authored notes (`1.3` and `2.1`–`2.10`, leaving Claude's `1.1` & `1.2` untouched).
+  - Appended Session 189 to [`chat/chatLog.md`](chatLog.md) (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed all `246` ordering markers—including `First is Salting:`, `Second is Key Stretching and Memory Hardness:`, and `Third is optional Peppering:` in `2.4 Password storage`—are now styled Bold Indigo (`#302E82`) live in `t.gxuw2zdfib3o`.
+
+
+---
+
+## 📅 Session 190: Updating Rule 64 in `universal_rules.md` to Explicitly Cover Comma-Less Ordering Phrases (`First is <Label>:`)
+
+- **Timestamp**: 2026-12-12
+- **User Instruction**:
+  > *"update unive ssaal rules. md"*
+- **Agentic Log**:
+  - Updated **Rule 64** in [`chat/universal_rules.md`](universal_rules.md) to explicitly cover **both comma and comma-less ordering forms** (`First is Salting:`, `Second is Key Stretching and Memory Hardness:`, `Third is optional Peppering:`, `Stage 1/2/3`, leading `1. / 2. / 3.`), mandating Bold Indigo (`#302E82`) styling on the entire ordering phrase up to the colon and forbidding comma-only regexes.
+  - Audited [`chat/universal_rules.md`](universal_rules.md) via `python engine/scripts/audit_rendering.py` (`0` errors), appended Session 190 to [`chat/chatLog.md`](chatLog.md), and committed/pushed `chat/universal_rules.md` + `chat/chatLog.md` to `origin/main` per Rules 1–3 & 61.
+- **Agent Response**:
+  - Confirmed Rule 64 in `universal_rules.md` is updated and pushed to `origin/main`.
