@@ -5167,3 +5167,21 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 196 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed Rule 65 is saved in `chat/universal_rules.md` and asked HITL approval to surgically replace only the Step 1 prose in `1.2` (`t.wtjk7egjht0y`) with the deep conceptual version.
+
+
+---
+
+## 📅 Session 197: Added Rule 66 (Extra Mathematical/Graph Diagrams) & Surgically Updated `1.2` Step 1 Live
+
+- **Timestamp**: 2026-12-12
+- **User Instruction**:
+  > *"আমদাহালস ল-এ একটা ডায়াগ্রাম থাকার কথা। এই কনসেপ্টের ক্ষেত্রে ডায়াগ্রামটা একটা গ্রাফ ডায়াগ্রাম হওয়া উচিত... প্লিজ আপডেট দ্য ইউনিভার্সাল রুলস... অ্যাড করার পরে আমার পুরো নোটে এটা ইমপ্লিমেন্ট করো।"*
+- **Agentic Log**:
+  - Added **Rule 66: Extra Mathematical, Graph & Curve Diagrams Where Concepts Require Them (Beyond the 9 Baseline Diagrams)** to [`chat/universal_rules.md`](universal_rules.md) (Category D + Index of Categories + Rule Index table).
+  - Created reusable surgical updater [`engine/scripts/gdocs_notes/update_ds_1_2_step1.py`](../engine/scripts/gdocs_notes/update_ds_1_2_step1.py) (**Rule 57**) and executed it strictly on `--tab t.wtjk7egjht0y`:
+    - Rendered a crisp plotted **Amdahl's Law vs. Universal Scalability Law (USL)** SVG-to-PNG graph (`d01b_amdahl_usl_graph.png`, `2048px` wide, Rule 49 `<= 410x285pt`) showing **Ideal Linear Scaling**, **Amdahl's `1/α = 20x` ceiling**, and **USL's peak `N* ≈ 22` + shaded Retrograde Scaling drop-off zone**.
+    - Surgically replaced **only** the 3 old prose paragraphs inside `1. The concept in detail` of `1.2` (leaving `Diagram 1`, `Key idea:`, and Steps `2`–`21` untouched) with the **6 deep conceptual paragraphs** (**Rule 65**, pure conceptual mechanics, zero examples, bold indigo **Rule 64** ordering markers, **Rule 58** `#FFF59D` yellow highlights) + the new `Diagram 1B` mathematical graph!
+  - Verified live `verify_ds_1_2_step1_live.json` via `audit_all_tables_live.py` (`TOTAL TABLES IN TAB: 12 | BAD WIDTH (<690pt): 0 | MISSING HEADER BG: 0 | BAD HEADER TEXT STYLE: 0`) and confirmed `10 / 10` centered images (`9` Icon-Tiles + `1` Amdahl/USL graph) and `0` leftover placeholders.
+  - Appended Session 197 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed Rule 66 is saved in `chat/universal_rules.md` and `1.2`'s `1. The concept in detail` is updated live with deep conceptual prose + the Amdahl's Law & USL scaling curve graph (`10` centered images, `12/12` `698pt` tables, `0` defects).
