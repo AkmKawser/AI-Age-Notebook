@@ -5237,3 +5237,21 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 200 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed Rule 66 is updated in `chat/universal_rules.md` and both graph walkthroughs are live and verified in `Distributed Systems` (`t.wtjk7egjht0y`).
+
+
+---
+
+## 📅 Session 201: `1.6 CAP & PACELC Theorems` Written & Verified in `Distributed Systems` (`t.wtjk7egjht0y`)
+
+- **Timestamp**: 2026-12-12
+- **User Instruction**:
+  > HITL Selection: **`CAP & PACELC Theorems`** (`1.6`)
+- **Agentic Log**:
+  - Created reusable script [`engine/scripts/gdocs_notes/topic_ds_1_6.py`](../engine/scripts/gdocs_notes/topic_ds_1_6.py) (**Rule 57**) and executed it on `--tab t.wtjk7egjht0y` (resetting the first attempt's +18-shifted `1.6` tail cleanly before re-running):
+    - Rendered `10` PNG diagrams (`2048px` wide, Rule 49 `<= 410x285pt`): `9` Claude Icon-Tile PNGs for canonical Diagram steps `1, 2, 7, 8, 11, 12, 13, 14, 15` + `1` **Rule 66** CAP + PACELC Decision Map (`d01b_pacelc_map.png`) with the 4 real-world database quadrants (`PC/EC`, `PC/EL`, `PA/EL`, `PA/EC`) and a **`How to read this graph (Beginner to Advanced):`** walkthrough right below it.
+    - Wrote the complete **21-Step Study Note** (`1.6 CAP & PACELC Theorems`) following **Rule 65** (deep, long-form Step 1 with `Why this matters so much:`, `First`–`Fourth` conceptual mechanics, zero examples, `What this is NOT:`), **Rule 45/60** (`10` Diagrams, `11` Tables, `1` No-diagram), **Rule 63** plain everyday English, **Rule 64** bold indigo ordering markers, **Rule 59** blue `Words you need:` box, **Rule 58** `#FFF59D` yellow highlights, **Rule 7** inline `[1]`–`[4]` citations + `21. References`, and **Rule 48** compliance.
+    - Updated Pillar 1 Catalog row `6` (`1.6`) to bold teal **`Written`** with clickable `#heading=` link.
+  - Verified live via `note_engine.verify_note` (`h1=True, steps=21, h2_styled=21, imgs=10, tbls=11, blank_err=0, narrow=[], bugs=0, r48=0, status=Written, hlink=True => PASS`) and `audit_all_tables_live.py` (`34` tables total across `t.wtjk7egjht0y`).
+  - Appended Session 201 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed `1.6 CAP & PACELC Theorems` is live and verified in `Distributed Systems` (`t.wtjk7egjht0y`), and listed the remaining Pillar 1 topics (`1.3`–`1.5`, `1.7`–`1.10`) for the next pick.
