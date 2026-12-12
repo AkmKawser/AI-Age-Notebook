@@ -5255,3 +5255,23 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 201 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed `1.6 CAP & PACELC Theorems` is live and verified in `Distributed Systems` (`t.wtjk7egjht0y`), and listed the remaining Pillar 1 topics (`1.3`–`1.5`, `1.7`–`1.10`) for the next pick.
+
+
+---
+
+## 📅 Session 202: Pillar 2 Catalog & `2.7 Distributed Rate Limiting & Load Shedding` in `Traffic Ingress` (`t.a1nop1g6zmy9`)
+
+- **Timestamp**: 2026-12-12
+- **User Instruction**:
+  > *"now wrte about : 2.2 Traffic Ingress, Edge & Load Balancing in here https://docs.google.com/document/d/1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY/edit?tab=t.a1nop1g6zmy9"* -> HITL Selection: **`2.7 Distributed Rate Limiting & Load Shedding (Planned)`**
+- **Agentic Log**:
+  - Audited live `t.a1nop1g6zmy9` (`elements: 2, endIndex: 2, tables: 0` — empty) and presented all 8 Pillar 2 topics (`2.1`–`2.8`) via HITL `ask_question` (**Rule 55**); user selected `2.7 Distributed Rate Limiting & Load Shedding`.
+  - Created reusable script [`engine/scripts/gdocs_notes/topic_ingress_2_7.py`](../engine/scripts/gdocs_notes/topic_ingress_2_7.py) (**Rule 57**) and executed it on `--tab t.a1nop1g6zmy9`:
+    - Inserted Pillar 2 H1 (`2. Traffic Ingress, Edge & Load Balancing`) + **Pillar 2 Catalog (`8` Topics: `2.1`–`2.8`)** (`698pt` full-width middle-aligned, `#475469` header, Rule 44 blank line).
+    - Rendered `10` PNG diagrams (`2048px` wide, Rule 49 `<= 410x285pt`): `9` Claude Icon-Tile PNGs for canonical Diagram steps `1, 2, 7, 8, 11, 12, 13, 14, 15` + `1` **Rule 66** Goodput Under Overload curve (`d01b_goodput_graph.png`) showing Goodput Collapse vs. Protected Plateau with a **`How to read this graph (Beginner to Advanced):`** walkthrough right below it.
+    - Wrote the complete **21-Step Study Note** (`2.7 Distributed Rate Limiting & Load Shedding`) following **Rule 65** (deep, long-form Step 1 with `Why this matters so much:`, `First`–`Fourth` conceptual mechanics, zero examples, `What this is NOT:`), **Rule 45/60**, **Rule 63** plain everyday English, **Rule 64** bold indigo ordering markers, **Rule 59** blue `Words you need:` box, **Rule 58** `#FFF59D` yellow highlights, **Rule 7** inline `[1]`–`[4]` citations + `21. References`, and **Rule 48** compliance.
+    - Updated Pillar 2 Catalog row `7` (`2.7`) to bold teal **`Written`** with clickable `#heading=` link.
+  - Verified live via `note_engine.verify_note` (`h1=True, steps=21, h2_styled=21, imgs=10, tbls=11, blank_err=0, narrow=[], bugs=0, r48=0, status=Written, hlink=True => PASS`) and `audit_all_tables_live.py` (`12` tables total across `t.a1nop1g6zmy9`).
+  - Appended Session 202 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed Pillar 2 Catalog + `2.7 Distributed Rate Limiting & Load Shedding` are live and verified in `t.a1nop1g6zmy9`, and listed the remaining Pillar 2 topics (`2.1`–`2.6`, `2.8`) for the next pick.
