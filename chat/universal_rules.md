@@ -33,7 +33,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55 |
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58 |
-| D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49 |
+| D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61 |
 
@@ -104,6 +104,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 63 | Senior Mentor Voice, Plain Everyday English & Step-by-Step Breakdown (Zero Heavy Academic Prose) | A |
 | 64 | High-Visibility Formatting for Sequential Steps & Ordering Markers (`Step 1/2/3`, `First/Second/Third`, `Firstly/Secondly/Thirdly`) | C |
 | 65 | Deep Conceptual Breakdown in Step 1 (`1. The concept in detail`) — Pure Conceptual Mechanics, Zero Examples | E |
+| 66 | Extra Mathematical, Graph & Curve Diagrams Where Concepts Require Them (Beyond the 9 Baseline Diagrams) | D |
 
 ---
 
@@ -697,6 +698,14 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
   4. **New Notes**: Compute the 60% size in the note generator, so new images are inserted at the reduced size from the start.
   5. **Check**: After inserting, read the doc back and confirm that no image is taller than 288 pt or wider than 411 pt.
 - **Enforcement**: Applies together with Rules 34 and 47. The user set this on 2026-12-10 after seeing that two images filled a page. A user can change the factor; until then 60% is the standard.
+
+### Rule 66: Extra Mathematical, Graph & Curve Diagrams Where Concepts Require Them (Beyond the 9 Baseline Diagrams)
+- **Directive**: The 9 canonical `Diagram` steps in Rule 60 (`1, 2, 7, 8, 11, 12, 13, 14, 15`) are the **minimum baseline**, not an upper limit. Whenever a topic involves **mathematical laws, scaling curves, latency percentiles, trade-off frontiers, or quantitative formulas** (such as Amdahl's Law, the Universal Scalability Law / USL, Little's Law, or p50/p95/p99 tail latency), the agent **MUST** generate and insert extra **Mathematical / Graph Diagrams** (with labeled axes, clean plotted curves, and annotated key points such as `1/α`, peak `N*`, and `retrograde scaling`) directly where that concept is explained—even when that adds extra images beyond the 9 baseline diagrams.
+- **Mandatory Practice**:
+  1. **Match Concept With Visual Type**: Use **Claude Icon-Tile** diagrams for architecture/flows/analogies, and use **clean plotted SVG-to-PNG Graph Diagrams** whenever a law, curve, or formula is being taught.
+  2. **Strict Rule 49 Sizing & Centering**: Every extra graph PNG must be rendered at `2x` (`2048px` wide) with DPI set so it displays at `<= 411pt` wide x `<= 288pt` high, centered, with a centered italic caption underneath.
+  3. **No Empty-Placeholder Leftovers**: Always verify live after insertion that every extra graph renders cleanly with zero leftover placeholders.
+- **Enforcement**: Applies together with Rules 34, 45, 47, 49, 60, and 65. The user established this on 2026-12-12 when requesting an Amdahl's Law / USL graph diagram in `1.2`.
 
 ### Rule 65: Deep Conceptual Breakdown in Step 1 (`1. The concept in detail`) — Pure Conceptual Mechanics, Zero Examples
 - **Directive**: Step 1 (`1. The concept in detail`) MUST be a **deep, thorough conceptual explanation** of how the topic works under the hood—never a short 2–3 paragraph overview, and **never** mixed with real-world application examples (examples belong strictly in Step 2 `2. Real-world example` per Rule 59).
