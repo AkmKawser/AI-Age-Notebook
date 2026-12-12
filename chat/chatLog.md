@@ -5052,3 +5052,65 @@ This file records the chronological session log of all user requests, architectu
   - Audited [`chat/universal_rules.md`](universal_rules.md) via `python engine/scripts/audit_rendering.py` (`0` errors), appended Session 190 to [`chat/chatLog.md`](chatLog.md), and committed/pushed `chat/universal_rules.md` + `chat/chatLog.md` to `origin/main` per Rules 1–3 & 61.
 - **Agent Response**:
   - Confirmed Rule 64 in `universal_rules.md` is updated and pushed to `origin/main`.
+
+
+---
+
+## 📅 Session 191: Rebuilding Master `Outline.` Tab (`t.avot8g27g9t9`) as a Google-Doc-Native Fundamentals & 8-Pillar HLD Outline (No LLD)
+
+- **Timestamp**: 2026-12-12
+- **User Instruction**:
+  > *"আমি তোমাকে যে শিটটা দিয়েছি এবং তুমি যে নতুন সাজেশন দিয়েছো, সেই অনুযায়ী আউটলাইনটা সম্পূর্ণ নতুনভাবে আপডেট করো। ... ফান্ডামেন্টাল এবং এইচডিএলটা তুমি জাস্ট দেখো। ... লো লেভেল যেটা, এলএলডি, সেটা আমি এখানে রাখি নাই, সেটা এখানে রাখবো না। ... আর এই যে এখানে প্রথমে আউটলাইন যেটা (`t.avot8g27g9t9`), এইখানে মূলত সেই আউটলাইনগুলো লিখবা। ... সেভাবে তুমি এখন কাজ করো।"*
+- **Agentic Log**:
+  - Inspected all `24` tabs in Google Doc `1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`, including `2. HLD` (`t.n5w6y293ippa`), `Distributed Systems` (`t.wtjk7egjht0y`), `Scaling Databases` (`t.nrlv5aen8zu5`), and `Outline.` (`t.avot8g27g9t9`).
+  - Built and executed reusable outline builder [`engine/scripts/gdocs_notes/rebuild_master_outline_tab.py`](../engine/scripts/gdocs_notes/rebuild_master_outline_tab.py) (**Rule 57**) strictly on `--tab t.avot8g27g9t9` (`904` API operations, zero errors):
+    - Replaced the legacy GitHub-`.md` outline with a clean Google-Doc-native Master Outline covering strictly **Part 1: Fundamentals** (`6` live areas / `16` tabs) and **Part 2: High-Level Design (HLD)** (`8` non-overlapping pillars, `62` ordered topics, incorporating existing `Distributed Systems` and `Scaling Databases` tabs plus `6` planned new tabs and `14` real-world case studies), with **LLD completely excluded**.
+    - Styled with Claude Navy `HEADING_1`, `#F2F5FA` + `#475469` `HEADING_2` banners, `11` color-coded `698.0pt` full-width middle-aligned tables (**Rule 56**), `#CBD5E1` `0.5pt` borders, `8pt`/`5pt` padding, `MIDDLE` alignment, **Rule 50** live-index Bold White `10pt` headers & Bold Indigo Col `0`, **Rule 44** blank lines, and **Rule 63** plain everyday English.
+  - Verified live `verify_master_outline_final.json` (**Rule 51 & Rule 56**) via `audit_all_tables_live.py`: **`TOTAL TABLES IN TAB: 11 | BAD WIDTH (<690pt): 0 | MISSING HEADER BG: 0 | BAD HEADER TEXT STYLE: 0`**.
+  - Appended Session 191 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed the master `Outline.` tab (`t.avot8g27g9t9`) is completely rebuilt and verified live (`11/11` tables `698pt`, `0` defects), ready as the single living outline for Fundamentals + HLD.
+
+
+---
+
+## 📅 Session 192: Expanding Master `Outline.` Tab (`t.avot8g27g9t9`) With 7 Suggested Fundamentals Areas (`1.7`–`1.13`) & Pillar 2.9 Modern Data/SaaS/AI HLD (`9.1`–`9.4`)
+
+- **Timestamp**: 2026-12-12
+- **User Instruction**:
+  > *"এখন এখানে অ্যানালাইসিস করে তোমার সাজেস্টেড নামগুলো অ্যাড করে দাও। ফান্ডামেন্টালসে তোমার আর কী কী সাজেশন আছে সেগুলোও অ্যাড করো।"*
+- **Agentic Log**:
+  - Updated [`engine/scripts/gdocs_notes/rebuild_master_outline_tab.py`](../engine/scripts/gdocs_notes/rebuild_master_outline_tab.py) and rebuilt `--tab t.avot8g27g9t9` (`1,030` API operations, zero errors):
+    - Added **7 suggested new Fundamentals tabs (`1.7`–`1.13`)** directly in the Part 1 table: `System Requirements & SLA Thinking`, `Operating Systems & Concurrency Basics`, `Single-Node Database Fundamentals (SQL & ACID)`, `Science of Backend Language Frameworks`, `Frontend & Design System Fundamentals`, `Technology Stack Selection`, and `Linux, Containers & Cloud Basics`.
+    - Added **Pillar `2.9 Modern Data, SaaS & AI Systems HLD`** (`9.1` Data Pipelines/Lakes/Warehouses, `9.2` Recommendation & Ranking Systems, `9.3` LLM & RAG System Design, `9.4` Multi-Tenant SaaS Architecture), bringing Part 2 HLD to **`9` pillars / `66` topics** (zero LLD, zero overlap with Fundamentals).
+  - Verified live `verify_master_outline_v2.json` via `audit_all_tables_live.py`: **`TOTAL TABLES IN TAB: 12 | BAD WIDTH (<690pt): 0 | MISSING HEADER BG: 0 | BAD HEADER TEXT STYLE: 0`**.
+  - Appended Session 192 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed all `7` suggested Fundamentals areas and Pillar `2.9` modern HLD topics are live and verified (`12/12` `698pt` tables, `0` defects) inside `Outline.` (`t.avot8g27g9t9`).
+
+
+---
+
+## 📅 Session 193: Merging All 14 `outline.md` Concepts + 3 New Fundamentals Areas (`1.14`–`1.16`) & 6 New HLD Topics Into Master `Outline.` Tab (`t.avot8g27g9t9`)
+
+- **Timestamp**: 2026-12-12
+- **User Instruction**:
+  > *"yes. also check if any more topics can be added in system design fundamental and hld"*
+- **Agentic Log**:
+  - Updated reusable scripts [`engine/scripts/gdocs_notes/build_hld_outline_tab.py`](../engine/scripts/gdocs_notes/build_hld_outline_tab.py) and [`engine/scripts/gdocs_notes/rebuild_master_outline_tab.py`](../engine/scripts/gdocs_notes/rebuild_master_outline_tab.py) (**Rule 57**) and rebuilt `--tab t.avot8g27g9t9` cleanly (`1,111` API operations, zero errors):
+    - Merged all **14 missing high-value concepts from `topics/outline/outline.md`** into their exact matching Fundamentals & HLD rows (Gherkin & GDPR/HIPAA/SOC 2/PCI-DSS, Conway's Law/Pact/Mutation/SAST-DAST, Arch Anti-Patterns & Space-Based/Modular Monolith, WCAG/Storybook/Monorepos, TCO/MCDA/PoC, RFC 7807/Versioning/AsyncAPI, `io_uring`/Nagle/`syncookies`/`tcpdump`, STRIDE/PASETO/Zanzibar/RLS, Amdahl/USL, BFT vs. CFT/ZAB/Consul, DSR/DSA/Flap Damping, Directory Sharding/B+ write amp/3PC, Refresh-Ahead/SLRU/`XFetch`, Pulsar/Deep vs. Shallow Probes/MTTD-MTTR).
+    - Added **3 new Fundamentals areas (`1.14`–`1.16`)**, bringing Part 1 Fundamentals to **`16` areas** (`6` live + `10` suggested):
+      - `1.14 Data Serialization, Encoding & Compression` (JSON vs. Protobuf vs. Avro vs. Parquet, schema evolution, gzip/Brotli/Zstd)
+      - `1.15 Testing & Load Testing for Backend Systems` (Unit/Integration/Pact, k6/Locust load & stress testing, Shadow Traffic)
+      - `1.16 Cloud Fundamentals, IaC & FinOps` (Regions vs. AZs, managed vs. self-hosted, Terraform, egress/FinOps)
+    - Added **6 new HLD topics**, bringing Part 2 HLD to **`9` pillars / `72` topics** (zero LLD, zero overlap with Fundamentals):
+      - `2.8 DDoS Protection, WAF & Bot Mitigation at the Edge` (Pillar 2.2)
+      - `3.9 Zero-Downtime Schema Migrations & Live Backfills` (Pillar 2.3)
+      - `5.7 Workflow Orchestration Engines (Temporal / Step Functions)` (Pillar 2.5)
+      - `6.7 Cell-Based Architecture & Blast-Radius Isolation` (Pillar 2.6)
+      - `8.15 Collaborative Real-Time Editor (Google Docs / Notion)` (Pillar 2.8)
+      - `8.16 Ad Click Aggregator & Real-Time Metrics Pipeline` (Pillar 2.8)
+  - Verified live `verify_master_outline_v3.json` (**Rule 51 & Rule 56**) via `audit_all_tables_live.py`: **`TOTAL TABLES IN TAB: 12 | BAD WIDTH (<690pt): 0 | MISSING HEADER BG: 0 | BAD HEADER TEXT STYLE: 0`**.
+  - Appended Session 193 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed all `14` `outline.md` concepts, `3` new Fundamentals areas (`1.14`–`1.16`, `16` total), and `6` new HLD topics (`72` total across `9` pillars) are live and verified (`12/12` `698pt` tables, `0` defects) inside `Outline.` (`t.avot8g27g9t9`).
