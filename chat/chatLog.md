@@ -5292,3 +5292,22 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 203 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed Rule 67 is saved in `chat/universal_rules.md` and all `4` written notes (`1.1`, `1.2`, `1.6`, `2.7`) + `2.2 Traffic Ingress` tab status are now synced live in both `Outline.` (`t.avot8g27g9t9`) and `2. HLD` (`t.n5w6y293ippa`).
+
+
+---
+
+## 📅 Session 204: `2.2 CDNs & Edge Caching` Written & Synced to `Outline.` (`t.avot8g27g9t9`) & `2. HLD` (`t.n5w6y293ippa`)
+
+- **Timestamp**: 2026-12-12
+- **User Instruction**:
+  > *"complete : CDNs & Edge Caching (PoPs, Origin Shield, DSA, Edge Workers)"*
+- **Agentic Log**:
+  - Created reusable script [`engine/scripts/gdocs_notes/topic_ingress_2_2.py`](../engine/scripts/gdocs_notes/topic_ingress_2_2.py) (**Rule 57**) and executed it on `--tab t.a1nop1g6zmy9`:
+    - Rendered `10` PNG diagrams (`2048px` wide, Rule 49 `<= 410x285pt`): `9` Claude Icon-Tile PNGs for canonical Diagram steps `1, 2, 7, 8, 11, 12, 13, 14, 15` + `1` **Rule 66** CDN Latency Breakdown graph (`d01b_cdn_latency.png`) comparing Edge PoP Hit, Origin Shield Hit, DSA Dynamic API, and Direct Origin, with a **`How to read this graph (Beginner to Advanced):`** walkthrough right below it.
+    - Wrote the complete **21-Step Study Note** (`2.2 CDNs & Edge Caching (PoPs, Origin Shield, DSA, Edge Workers)`) following **Rule 65** (deep, long-form Step 1 with `Why this matters so much:`, `First`–`Fifth` conceptual mechanics, zero examples, `What this is NOT:`), **Rule 45/60**, **Rule 63** plain everyday English, **Rule 64** bold indigo ordering markers, **Rule 59** blue `Words you need:` box, **Rule 58** `#FFF59D` yellow highlights, **Rule 7** inline `[1]`–`[4]` citations + `21. References`, and **Rule 48** compliance.
+    - Updated Pillar 2 Catalog row `2` (`2.2`) to bold teal **`Written`** with clickable `#heading=` link.
+  - Updated [`engine/scripts/gdocs_notes/sync_written_to_outline_tabs.py`](../engine/scripts/gdocs_notes/sync_written_to_outline_tabs.py) and ran it (**Rule 67**) to sync `2.2` as **`Written`** + clickable `#heading=` link in both `Outline.` (`t.avot8g27g9t9`) and `2. HLD` (`t.n5w6y293ippa`).
+  - Verified live via `note_engine.verify_note` (`h1=True, steps=21, h2_styled=21, imgs=10, tbls=11, blank_err=0, narrow=[], bugs=0, r48=0, status=Written, hlink=True => PASS`) and `audit_all_tables_live.py` (`TOTAL TABLES IN TAB: 23 | BAD WIDTH (<690pt): 0 | MISSING HEADER BG: 0 | BAD HEADER TEXT STYLE: 0`).
+  - Appended Session 204 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed `2.2 CDNs & Edge Caching` is live and verified across `t.a1nop1g6zmy9`, `Outline.` (`t.avot8g27g9t9`), and `2. HLD` (`t.n5w6y293ippa`), and listed the remaining Pillar 2 topics for the next pick.
