@@ -704,7 +704,11 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
 - **Mandatory Practice**:
   1. **Match Concept With Visual Type**: Use **Claude Icon-Tile** diagrams for architecture/flows/analogies, and use **clean plotted SVG-to-PNG Graph Diagrams** whenever a law, curve, or formula is being taught.
   2. **Strict Rule 49 Sizing & Centering**: Every extra graph PNG must be rendered at `2x` (`2048px` wide) with DPI set so it displays at `<= 411pt` wide x `<= 288pt` high, centered, with a centered italic caption underneath.
-  3. **No Empty-Placeholder Leftovers**: Always verify live after insertion that every extra graph renders cleanly with zero leftover placeholders.
+  3. **Step-by-Step Beginner-to-Advanced Graph Explanation Right After the Graph**: Never leave a mathematical or graph diagram unexplained. Immediately **after** the graph's caption, add a **`How to read this graph (Beginner to Advanced):`** breakdown using bold indigo ordering markers (Rule 64) and plain everyday English (Rule 63):
+     - **First (The Axes & Baseline — Beginner Level):** Explain what the X-axis, Y-axis, and baseline represent in simple words.
+     - **Second (Following the Curves / Bars — Intermediate Level):** Walk step-by-step through what changes as values grow, calling out every ceiling (`1/α`), peak (`N*`), or order-of-magnitude jump.
+     - **Third (The Senior Takeaway — Advanced Level):** Explain the deeper mathematical or architectural implication (why a curve bends down, why quadratic growth hurts, or what design decision it forces).
+  4. **No Empty-Placeholder Leftovers**: Always verify live after insertion that every extra graph renders cleanly with zero leftover placeholders.
 - **Enforcement**: Applies together with Rules 34, 45, 47, 49, 60, and 65. The user established this on 2026-12-12 when requesting an Amdahl's Law / USL graph diagram in `1.2`.
 
 ### Rule 65: Deep, Long-Form Conceptual Breakdown in Step 1 (`1. The concept in detail`) — Pure Conceptual Mechanics, Zero Examples
