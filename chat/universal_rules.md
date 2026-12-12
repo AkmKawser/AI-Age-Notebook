@@ -34,7 +34,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49 |
-| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60 |
+| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61 |
 
 | Rule | Title | Category |
@@ -103,6 +103,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 62 | Native Google Docs Dropdown Workflow (Claude Direct API vs. Anti-Gravity / Gemini Browser Subagent + Remote-Debugging HITL) | C |
 | 63 | Senior Mentor Voice, Plain Everyday English & Step-by-Step Breakdown (Zero Heavy Academic Prose) | A |
 | 64 | High-Visibility Formatting for Sequential Steps & Ordering Markers (`Step 1/2/3`, `First/Second/Third`, `Firstly/Secondly/Thirdly`) | C |
+| 65 | Deep Conceptual Breakdown in Step 1 (`1. The concept in detail`) — Pure Conceptual Mechanics, Zero Examples | E |
 
 ---
 
@@ -696,6 +697,18 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
   4. **New Notes**: Compute the 60% size in the note generator, so new images are inserted at the reduced size from the start.
   5. **Check**: After inserting, read the doc back and confirm that no image is taller than 288 pt or wider than 411 pt.
 - **Enforcement**: Applies together with Rules 34 and 47. The user set this on 2026-12-10 after seeing that two images filled a page. A user can change the factor; until then 60% is the standard.
+
+### Rule 65: Deep Conceptual Breakdown in Step 1 (`1. The concept in detail`) — Pure Conceptual Mechanics, Zero Examples
+- **Directive**: Step 1 (`1. The concept in detail`) MUST be a **deep, thorough conceptual explanation** of how the topic works under the hood—never a short 2–3 paragraph overview, and **never** mixed with real-world application examples (examples belong strictly in Step 2 `2. Real-world example` per Rule 59).
+- **Mandatory Practice**:
+  1. **Pure Conceptual Depth, Zero Examples**: Keep Step 1 100% focused on **what the concept is, why it exists, how its internal mechanics work, and how every sub-part interacts**. Do not put shopping-cart, chat-app, or product stories inside Step 1.
+  2. **Dedicated Sub-Breakdowns for Multi-Part Topics**: Whenever a topic covers multiple core mechanisms, principles, or laws (e.g., Vertical Scaling + Horizontal Scaling + Amdahl's Law + Universal Scalability Law), give **each sub-topic its own dedicated multi-paragraph conceptual breakdown**:
+     - What it means fundamentally (down to CPU, RAM, network, disk, or state intuition).
+     - Why it behaves that way internally (the physical or mathematical bottleneck/force driving it).
+     - How every variable, curve, or rule connects in plain everyday English (Rule 63) with bold indigo ordering markers (Rule 64).
+     - Clear conceptual boundaries (**What it is NOT**).
+  3. **Opening Motivation & Closing Anchor**: Open with why the concept matters fundamentally, include the Step 1 conceptual diagram (`Diagram 1`), and end with the amber **`Key idea:`** callout.
+- **Enforcement**: Applies together with Rules 27, 59, 60, 63, and 64. The user established this on 2026-12-12 after finding Step 1 of `1.2` too brief conceptually.
 
 ---
 

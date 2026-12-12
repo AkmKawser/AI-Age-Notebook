@@ -5152,3 +5152,18 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 195 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed Pillar 1 Catalog + `1.2 Vertical vs. Horizontal Scaling (Amdahl's & USL)` are live and verified in `Distributed Systems` (`t.wtjk7egjht0y`), and presented the remaining Pillar 1 topics (`1.1`, `1.3`–`1.10`) via HITL for the next pick.
+
+
+---
+
+## 📅 Session 196: Added Rule 65 (Deep Conceptual Breakdown in Step 1) & Prepared Expanded `1.2` Step 1 for HITL
+
+- **Timestamp**: 2026-12-12
+- **User Instruction**:
+  > *"কনসেপ্ট ইন ডিটেইলস এটা আসলে খুব বেশি সুন্দর হয় নাই... ভার্টিকাল স্কেলিং অ্যান্ড হরিজন্টাল স্কেলিং অ্যান্ড আমদাহাস ল অ্যান্ড ইউএসএ... কনসেপ্টুয়ালি আরও ডিটেইলে এক্সপ্লেইন করার জন্য আমি বলতেছি। সো আমাদের ইউনিভার্সাল যে রুলটা আছে সেটাকে এখন আপডেট করো।"*
+- **Agentic Log**:
+  - Added **Rule 65: Deep Conceptual Breakdown in Step 1 (`1. The concept in detail`) — Pure Conceptual Mechanics, Zero Examples** to [`chat/universal_rules.md`](universal_rules.md) (Category E + Index of Categories + Rule Index table).
+  - Drafted an expanded, deep conceptual `1. The concept in detail` for `1.2 Vertical vs. Horizontal Scaling (Amdahl's & USL)` covering Vertical Scaling, Horizontal Scaling, Amdahl's Law, and Universal Scalability Law (USL) in plain everyday English with zero examples (kept strictly for Step 2) and presented it for **Rule 21 HITL approval** before replacing the existing Step 1 prose in `t.wtjk7egjht0y`.
+  - Appended Session 196 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed Rule 65 is saved in `chat/universal_rules.md` and asked HITL approval to surgically replace only the Step 1 prose in `1.2` (`t.wtjk7egjht0y`) with the deep conceptual version.
