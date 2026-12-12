@@ -5352,3 +5352,20 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 206 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed `2.3` and `2.4` are live and verified across `t.a1nop1g6zmy9`, `Outline.` (`t.avot8g27g9t9`), and `2. HLD` (`t.n5w6y293ippa`), and listed the remaining Pillar 2 topics (`2.1`, `2.5`, `2.6`, `2.8`).
+
+
+---
+
+## 📅 Session 207: Added Top-Priority Rule 68 (Long-Form Deep Descriptions Across EVERY Section `1`–`20` + Multiple Examples)
+
+- **Timestamp**: 2026-12-13
+- **User Instruction**:
+  > *"তোমার একটা ভুলই বারবার হচ্ছে, সেটা হচ্ছে তোমার ডেসক্রিপশনগুলো অনেক শর্ট হচ্ছে... সবগুলো ডেসক্রিপশন অনেক বড় হতে হবে, অনেক বড় বড় ডেসক্রিপশন হতে হবে। একটা জিনিসকে বারবার বুঝাও, আরও বেশি বেশি এক্সাম্পল দিয়ে বুঝাও। প্রতিটা সেকশন আপডেট হবে। এটা ইউনিভার্সাল রুল হিসেবে ইমিডিয়েটলি এবং সবচেয়ে মেজর ইম্পর্ট্যান্ট রুল হিসেবে এটাকে আপডেট করো।"*
+- **Agentic Log**:
+  - Added **Rule 68: `[MAJOR TOP-PRIORITY RULE]` Long-Form, Deep Descriptions Across EVERY Section (`1`–`20`), Repeated Re-Explanations & Multiple Examples** to [`chat/universal_rules.md`](universal_rules.md) (plus a Top-Priority Banner right under `## 🌐 1. Universal Rules`, Category E, and the Rule Index table):
+    - Prohibits 1–2 sentence section stubs: mandates `6–10+` full paragraphs in major narrative steps (`1, 2, 7, 8, 11, 12, 14, 15`) and `2–4+` full paragraphs + rich table cells in table/supporting steps (`3, 4, 5, 6, 9, 10, 13, 16–20`).
+    - Mandates repeated re-explanations from multiple angles (*"In other words..."*, *"Why does that happen?"*) and `2–3` concrete examples in Steps `2`–`20` (while keeping Step 1 purely conceptual per Rule 65).
+    - Sets both forward and retroactive scope across all existing notes (subject to **Rule 21** HITL approval before replacing existing Google Doc text).
+  - Appended Session 207 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed Rule 68 is live at the top of `chat/universal_rules.md` and asked HITL confirmation on which existing notes to expand first (`Traffic Ingress 2.2/2.3/2.4/2.7`, `Distributed Systems 1.1/1.2/1.6`, `Scaling Databases 3.1`, or `Security & IAM`).

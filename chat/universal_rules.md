@@ -14,6 +14,8 @@ This repository (**System-Design**) holds all **LLD** (`1.LLD/`) and **HLD** (`2
 
 ## 🌐 1. Universal Rules (Mandatory for Every Prompt & Action)
 
+> **CRITICAL TOP-PRIORITY RULE (READ FIRST BEFORE WRITING ANY NOTE — Rule 68):** Every single section (`1` through `20`) MUST have **long, massive, deeply detailed descriptions**—never short 1–3 sentence intros! Re-explain every important point multiple ways in simple everyday words, and pack every section (`2`–`20`) with multiple concrete examples. Both future notes and all existing notes must meet this standard.
+
 These rules are permanent operational constraints. The agent must enforce them proactively on every step:
 
 ### Rule 36: Every New Rule Goes Into a Category (Grouping Rule, Read First)
@@ -34,7 +36,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66 |
-| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67 |
+| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61 |
 
 | Rule | Title | Category |
@@ -106,6 +108,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 65 | Deep Conceptual Breakdown in Step 1 (`1. The concept in detail`) — Pure Conceptual Mechanics, Zero Examples | E |
 | 66 | Extra Mathematical, Graph & Curve Diagrams Where Concepts Require Them (Beyond the 9 Baseline Diagrams) | D |
 | 67 | Sync `Written` Status & `#heading=` Links Back to the Root `Outline.` Tab and Parent Overview Tabs | E |
+| 68 | **[MAJOR TOP-PRIORITY RULE]** Long-Form, Deep Descriptions Across EVERY Section (`1`–`20`), Repeated Re-Explanations & Multiple Examples | E |
 
 ---
 
@@ -734,6 +737,22 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
   2. **Topic Cross-Tab Link**: Hyperlink the `Topic` cell in `Outline.` and `2. HLD` directly to `https://docs.google.com/document/d/<DOC_ID>/edit?tab=<child_tab_id>#heading=<h1_headingId>` so the user can jump from the Root `Outline.` straight to any finished note.
   3. **Tab Status Sync**: When a previously `Suggested New Tab` pillar gets its live child tab and first note, update its `Doc Tab Status` cell in the summary table as well.
 - **Enforcement**: Applies together with Rules 12, 33, 50, and 53. Never rewrite the whole `Outline.` tab to update statuses—always apply surgical cell updates from live `dump-body` indices. The user established this on 2026-12-12.
+
+### Rule 68: [MAJOR TOP-PRIORITY RULE] Long-Form, Deep Descriptions Across EVERY Section (`1`–`20`), Repeated Re-Explanations & Multiple Examples
+- **Directive**: Short descriptions in any section are strictly forbidden. Every single section from `1` through `20` MUST be **long, thorough, and deeply explained**—with repeated re-explanations from different angles and **multiple concrete examples** so an absolute beginner understands effortlessly and reaches senior-level mastery.
+- **Mandatory Practice**:
+  1. **Minimum Depth Per Section (Zero 1–2 Sentence Stubs)**:
+     - **Narrative Sections (`1, 2, 7, 8, 11, 12, 14, 15`)**: Write **`6–10+` full, rich paragraphs** (plus bullets/diagrams/walkthroughs), never just 1–2 short paragraphs.
+     - **Table & Supporting Sections (`3, 4, 5, 6, 9, 10, 13, 16, 17, 18, 19, 20`)**: Never drop a 1-line intro followed by a table! Write **`2–4+` full explanatory paragraphs** unpacking *why* the table matters, walking through concrete examples of the rows, and explaining edge cases—AND make every table cell a complete, clear explanation rather than a 5-word fragment.
+  2. **Explain the Same Point Repeatedly in Multiple Ways (Rule 37 + Rule 63)**:
+     - Never state a concept once and move on. After introducing an idea, **say it again in simpler words** (*"In other words,..."* / *"Think about what that actually means:..."*), **explain why it happens** (*"Why does that happen? Because..."*), and **walk through what changes** when it is present vs. absent.
+  3. **More Examples Everywhere (Steps `2`–`20`)**:
+     - Keep Step 1 (`1. The concept in detail`) focused on **pure conceptual mechanics without app stories** (Rule 65), while still unpacking every single mechanism, variable, and trade-off in massive multi-paragraph detail.
+     - In **Steps `2`–`20`**, include **2–3 concrete, relatable examples** per major section (`2. Real-world example`, `7. The problem it solves`, `9. Where you will use it`, `12. What happens inside the tools`, `14. Error handling and testing`, `15. Going deeper`, and in the `16`–`20` discussions).
+  4. **Forward & Retroactive Enforcement**:
+     - **All future notes** MUST be written at this long-form depth from the start.
+     - **All existing notes** across the Google Doc (`1.1`, `1.2`, `1.6` in `Distributed Systems`; `2.2`, `2.3`, `2.4`, `2.7` in `Traffic Ingress`; `3.1` in `Scaling Databases`; plus `1.3` & `2.1`–`2.10` in `Security and IAM`) must be upgraded to this standard (with **Rule 21** HITL approval before replacing existing Google Doc text).
+- **Enforcement**: This is the **#1 highest-priority content quality rule**, overriding brevity instincts and working alongside Rules 27, 37, 63, 64, 65, and 66. Established by the user on 2026-12-13.
 
 ---
 
