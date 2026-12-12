@@ -5220,3 +5220,20 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 199 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed `1.1 What is a Distributed System?` is live and verified in `Distributed Systems` (`t.wtjk7egjht0y`), and listed the remaining Pillar 1 topics (`1.3`–`1.10`) for the next pick.
+
+
+---
+
+## 📅 Session 200: Updated Rule 66 (Beginner-to-Advanced Graph Walkthroughs) & Surgically Added to `1.1` and `1.2`
+
+- **Timestamp**: 2026-12-12
+- **User Instruction**:
+  > *"তুমি একটা ডায়াগ্রাম অ্যাড করছো, এখন সেই ডায়াগ্রামটাকে এক্সপ্লেইন করতে হবে ইন ডিটেইল... বিগিনার থেকে একদম একটা অ্যাডভান্স লেভেলের মানুষ যেন বুঝে সেভাবে ইন ডিটেইল স্টেপ বাই স্টেপ কিন্তু ওই গ্রাফটাকে ব্যাখ্যা করতে হবে... সো universal_rules টাকে আপডেট করো এবং এই নোটটাকেও আপডেট করো।"*
+- **Agentic Log**:
+  - Updated **Rule 66** in [`chat/universal_rules.md`](universal_rules.md) to mandate a **`How to read this graph (Beginner to Advanced):`** step-by-step walkthrough immediately after every mathematical/graph diagram (`First` Beginner axes/baseline -> `Second` Intermediate curve/bar movement -> `Third` Advanced architectural takeaway).
+  - Created reusable surgical script [`engine/scripts/gdocs_notes/add_graph_explanations_ds.py`](../engine/scripts/gdocs_notes/add_graph_explanations_ds.py) (**Rule 57**) and executed it on `--tab t.wtjk7egjht0y` (`22` API operations, zero errors):
+    - Surgically inserted the Beginner-to-Advanced graph walkthroughs right below `Diagram 1B` in **`1.2`** (index `5857`) and `Diagram 2` in **`1.1`** (index `26001`) without touching any other content.
+  - Verified live `verify_ds_graph_expl_live.json` via `audit_all_tables_live.py` (`TOTAL TABLES IN TAB: 23 | BAD WIDTH (<690pt): 0 | MISSING HEADER BG: 0 | BAD HEADER TEXT STYLE: 0`).
+  - Appended Session 200 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed Rule 66 is updated in `chat/universal_rules.md` and both graph walkthroughs are live and verified in `Distributed Systems` (`t.wtjk7egjht0y`).
