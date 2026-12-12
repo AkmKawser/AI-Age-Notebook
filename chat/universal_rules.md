@@ -707,17 +707,20 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
   3. **No Empty-Placeholder Leftovers**: Always verify live after insertion that every extra graph renders cleanly with zero leftover placeholders.
 - **Enforcement**: Applies together with Rules 34, 45, 47, 49, 60, and 65. The user established this on 2026-12-12 when requesting an Amdahl's Law / USL graph diagram in `1.2`.
 
-### Rule 65: Deep Conceptual Breakdown in Step 1 (`1. The concept in detail`) — Pure Conceptual Mechanics, Zero Examples
-- **Directive**: Step 1 (`1. The concept in detail`) MUST be a **deep, thorough conceptual explanation** of how the topic works under the hood—never a short 2–3 paragraph overview, and **never** mixed with real-world application examples (examples belong strictly in Step 2 `2. Real-world example` per Rule 59).
-- **Mandatory Practice**:
-  1. **Pure Conceptual Depth, Zero Examples**: Keep Step 1 100% focused on **what the concept is, why it exists, how its internal mechanics work, and how every sub-part interacts**. Do not put shopping-cart, chat-app, or product stories inside Step 1.
-  2. **Dedicated Sub-Breakdowns for Multi-Part Topics**: Whenever a topic covers multiple core mechanisms, principles, or laws (e.g., Vertical Scaling + Horizontal Scaling + Amdahl's Law + Universal Scalability Law), give **each sub-topic its own dedicated multi-paragraph conceptual breakdown**:
-     - What it means fundamentally (down to CPU, RAM, network, disk, or state intuition).
-     - Why it behaves that way internally (the physical or mathematical bottleneck/force driving it).
-     - How every variable, curve, or rule connects in plain everyday English (Rule 63) with bold indigo ordering markers (Rule 64).
-     - Clear conceptual boundaries (**What it is NOT**).
-  3. **Opening Motivation & Closing Anchor**: Open with why the concept matters fundamentally, include the Step 1 conceptual diagram (`Diagram 1`), and end with the amber **`Key idea:`** callout.
-- **Enforcement**: Applies together with Rules 27, 59, 60, 63, and 64. The user established this on 2026-12-12 after finding Step 1 of `1.2` too brief conceptually.
+### Rule 65: Deep, Long-Form Conceptual Breakdown in Step 1 (`1. The concept in detail`) — Pure Conceptual Mechanics, Zero Examples
+- **Directive**: Step 1 (`1. The concept in detail`) MUST be a **substantial, long-form, deeply detailed conceptual explanation** (minimum **`5–7+` full conceptual paragraphs**, typically `400–600+` words—matching the depth of `1.2 Vertical vs. Horizontal Scaling` in `Distributed Systems`). Never write a short 2–3 paragraph overview, and **never** mix in real-world application examples (examples belong strictly in Step 2 `2. Real-world example` per Rule 59).
+- **Mandatory Structure & Practice**:
+  1. **Open With `Why this matters so much:`**: Start with a clear conceptual paragraph explaining the fundamental engineering force or problem this topic addresses.
+  2. **Dedicated Paragraph Per Core Sub-Topic (`First, ...`, `Second, ...`, `Third, ...`, `Fourth, ...`)**: Whenever a topic has multiple core mechanisms, layers, or laws, give **each sub-topic its own full, detailed conceptual paragraph** using bold indigo ordering markers (Rule 64) and plain everyday English (Rule 63):
+     - Explain what it means fundamentally (down to CPU, RAM, network, disk, protocol, or state intuition).
+     - Explain why it behaves that way internally (the physical, logical, or mathematical bottleneck/force driving it).
+     - Unpack every variable, curve, or rule conceptually in simple words—no heavy academic jargon.
+  3. **Close With `What this is NOT:`**: Explicitly state the conceptual boundaries so beginners know what the concept does not solve.
+  4. **Visuals & Anchor**: Include `Diagram 1` (plus any **Rule 66** mathematical/graph diagrams where laws or curves are explained) and end with the amber **`Key idea:`** callout.
+- **Forward & Retroactive Scope**:
+  - **All future notes** MUST use this long-form Step 1 standard automatically from the first draft.
+  - **All previously authored agent notes** (`1.3` and `2.1`–`2.10` in `Security and IAM` `t.gxuw2zdfib3o`, leaving Claude's `1.1` & `1.2` untouched) must also be upgraded to this deep Step 1 standard (with **Rule 21** HITL confirmation before replacing existing Google Doc prose).
+- **Enforcement**: Applies together with Rules 27, 59, 60, 63, 64, and 66. The user established and strengthened this on 2026-12-12 after reviewing `1.2`'s expanded `1. The concept in detail`.
 
 ---
 

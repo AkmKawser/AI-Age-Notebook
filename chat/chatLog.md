@@ -5185,3 +5185,20 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 197 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed Rule 66 is saved in `chat/universal_rules.md` and `1.2`'s `1. The concept in detail` is updated live with deep conceptual prose + the Amdahl's Law & USL scaling curve graph (`10` centered images, `12/12` `698pt` tables, `0` defects).
+
+
+---
+
+## 📅 Session 198: Strengthened Rule 65 (Long-Form 5–7+ Paragraph Step 1 Standard + Forward & Retroactive Scope)
+
+- **Timestamp**: 2026-12-12
+- **User Instruction**:
+  > *"'Why This Matters So Much' এর 'Concept in Detail' প্যারাগ্রাফের ভেতরে যে নতুন একটা পোর্শন অ্যাড করলা... universal_rules-এ এই জিনিসটাকে অ্যাড করো যে 'Concept in Detail' এটা আসলে ইন ডিটেইলই হতে হবে, এরকম বড়সড় হতে হবে... নেক্সট টাইম থেকে যতগুলো আমাদের নোট হবে সব এভাবে আপডেট হয় এবং প্রিভিয়াস যে নোটগুলো আছে সেগুলো যেন আপডেট করা হয়।"*
+- **Agentic Log**:
+  - Strengthened **Rule 65** in [`chat/universal_rules.md`](universal_rules.md) to explicitly mandate:
+    - Long-form Step 1 (`1. The concept in detail`) depth (**`5–7+` full conceptual paragraphs**, `400–600+` words, matching `1.2`'s expanded Step 1).
+    - Exact structure: `Why this matters so much:` opening -> dedicated `First/Second/Third/Fourth` multi-paragraph conceptual breakdowns per sub-topic (Rule 63 plain English + Rule 64 bold indigo markers, zero examples) -> `What this is NOT:` -> `Diagram 1` (+ Rule 66 graph diagrams where applicable) -> `Key idea:` amber callout.
+    - Explicit **Forward & Retroactive Scope**: mandatory for all future notes and queued for the `11` previously authored notes (`1.3` and `2.1`–`2.10` in `Security and IAM` `t.gxuw2zdfib3o`, leaving Claude's `1.1` & `1.2` untouched) pending **Rule 21** HITL approval.
+  - Appended Session 198 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed Rule 65 is updated in `chat/universal_rules.md` and asked HITL confirmation to upgrade Step 1 (`1. The concept in detail`) across the `11` previously authored notes (`1.3` and `2.1`–`2.10` in `t.gxuw2zdfib3o`), or whether to continue with `1. Distributed Systems Foundations` first.
