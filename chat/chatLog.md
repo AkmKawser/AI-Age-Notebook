@@ -5131,3 +5131,24 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 194 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed `2. HLD` (`t.n5w6y293ippa`) is completely populated and verified live (`11/11` `698pt` tables, `0` defects) with all `9` HLD pillars (`72` topics) and the 21-step Rule 60 standard.
+
+
+---
+
+## 📅 Session 195: Pillar 1 Catalog & `1.2 Vertical vs. Horizontal Scaling (Amdahl's & USL)` in `Distributed Systems` (`t.wtjk7egjht0y`)
+
+- **Timestamp**: 2026-12-12
+- **User Instruction**:
+  > *"complet 1. Distributed Systems Foundations"* -> HITL selection: **`1.2 Vertical vs. Horizontal Scaling - Amdahl's & USL (Planned)`**
+- **Agentic Log**:
+  - Audited live `Distributed Systems` tab (`t.wtjk7egjht0y`) via `gdocs readonly dump-body` (`elements: 10, endIndex: 29, tables: 0`).
+  - Presented all 10 Pillar 1 topics (`1.1`–`1.10`) via HITL `ask_question` (**Rule 55**); user selected `1.2 Vertical vs. Horizontal Scaling (Amdahl's & USL)`.
+  - Created reusable script [`engine/scripts/gdocs_notes/topic_ds_1_2.py`](../engine/scripts/gdocs_notes/topic_ds_1_2.py) (**Rule 57**) and executed it on `--tab t.wtjk7egjht0y`:
+    - Inserted the **Pillar 1 Catalog: Distributed Systems Foundations (10 Topics)** table (`698pt` full-width middle-aligned, `#475469` header, Rule 44 blank line).
+    - Rendered `9` Claude Icon-Tile PNG diagrams (`2048px` wide, Rule 49 `<= 410x285pt`) via `claude_icon_tiles.py` for canonical Diagram steps `1, 2, 7, 8, 11, 12, 13, 14, 15`.
+    - Wrote the complete **21-Step Study Note** (`1.2 Vertical vs. Horizontal Scaling (Amdahl's & USL)`) following **Rule 45/60** (`9` Diagrams, `11` Tables, `1` No-diagram), **Rule 63** plain everyday English, **Rule 64** bold indigo ordering markers, **Rule 59** blue `Words you need:` box, **Rule 58** `#FFF59D` yellow highlights, **Rule 7** inline `[1]`–`[4]` citations + `21. References`, and **Rule 48** compliance.
+    - Updated Pillar 1 Catalog row `1.2` to bold teal **`Written`** with clickable `#heading=` link.
+  - Verified live via `note_engine.verify_note` (`h1=True, steps=21, h2_styled=21, imgs=9, tbls=11, blank_err=0, narrow=[], bugs=0, r48=0, status=Written, hlink=True => PASS`) and `audit_all_tables_live.py` (`TOTAL TABLES IN TAB: 12 | BAD WIDTH (<690pt): 0 | MISSING HEADER BG: 0 | BAD HEADER TEXT STYLE: 0`).
+  - Appended Session 195 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed Pillar 1 Catalog + `1.2 Vertical vs. Horizontal Scaling (Amdahl's & USL)` are live and verified in `Distributed Systems` (`t.wtjk7egjht0y`), and presented the remaining Pillar 1 topics (`1.1`, `1.3`–`1.10`) via HITL for the next pick.
