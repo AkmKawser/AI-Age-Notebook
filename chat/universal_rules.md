@@ -34,7 +34,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66 |
-| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65 |
+| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61 |
 
 | Rule | Title | Category |
@@ -105,6 +105,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 64 | High-Visibility Formatting for Sequential Steps & Ordering Markers (`Step 1/2/3`, `First/Second/Third`, `Firstly/Secondly/Thirdly`) | C |
 | 65 | Deep Conceptual Breakdown in Step 1 (`1. The concept in detail`) — Pure Conceptual Mechanics, Zero Examples | E |
 | 66 | Extra Mathematical, Graph & Curve Diagrams Where Concepts Require Them (Beyond the 9 Baseline Diagrams) | D |
+| 67 | Sync `Written` Status & `#heading=` Links Back to the Root `Outline.` Tab and Parent Overview Tabs | E |
 
 ---
 
@@ -725,6 +726,14 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
   - **All future notes** MUST use this long-form Step 1 standard automatically from the first draft.
   - **All previously authored agent notes** (`1.3` and `2.1`–`2.10` in `Security and IAM` `t.gxuw2zdfib3o`, leaving Claude's `1.1` & `1.2` untouched) must also be upgraded to this deep Step 1 standard (with **Rule 21** HITL confirmation before replacing existing Google Doc prose).
 - **Enforcement**: Applies together with Rules 27, 59, 60, 63, 64, and 66. The user established and strengthened this on 2026-12-12 after reviewing `1.2`'s expanded `1. The concept in detail`.
+
+### Rule 67: Sync `Written` Status & `#heading=` Links Back to the Root `Outline.` Tab and Parent Overview Tabs
+- **Directive**: Updating only the child tab's local catalog when a note is completed is NOT enough. Every time a topic note is finished in any child tab (such as `Distributed Systems` or `Traffic Ingress, Edge & Load Balancing`), the agent **MUST** also surgically update the matching topic row in the **Root `Outline.` tab (`t.avot8g27g9t9`)**—and in any parent pillar overview tab (such as `2. HLD` `t.n5w6y293ippa`).
+- **Mandatory Practice**:
+  1. **Status Cell**: Surgically update the matching topic row's `Status` cell in `Outline.` (`t.avot8g27g9t9`) and `2. HLD` (`t.n5w6y293ippa`) to bold teal **`Written`** (`#0F756E`, `10pt`).
+  2. **Topic Cross-Tab Link**: Hyperlink the `Topic` cell in `Outline.` and `2. HLD` directly to `https://docs.google.com/document/d/<DOC_ID>/edit?tab=<child_tab_id>#heading=<h1_headingId>` so the user can jump from the Root `Outline.` straight to any finished note.
+  3. **Tab Status Sync**: When a previously `Suggested New Tab` pillar gets its live child tab and first note, update its `Doc Tab Status` cell in the summary table as well.
+- **Enforcement**: Applies together with Rules 12, 33, 50, and 53. Never rewrite the whole `Outline.` tab to update statuses—always apply surgical cell updates from live `dump-body` indices. The user established this on 2026-12-12.
 
 ---
 
