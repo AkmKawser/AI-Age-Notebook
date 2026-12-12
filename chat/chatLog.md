@@ -5311,3 +5311,26 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 204 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed `2.2 CDNs & Edge Caching` is live and verified across `t.a1nop1g6zmy9`, `Outline.` (`t.avot8g27g9t9`), and `2. HLD` (`t.n5w6y293ippa`), and listed the remaining Pillar 2 topics for the next pick.
+
+
+---
+
+## 📅 Session 205: Pillar 3 Catalog & `3.1 Choosing the Right Database` Written & Synced (`t.nrlv5aen8zu5`, `Outline.`, `2. HLD`)
+
+- **Timestamp**: 2026-12-12
+- **User Instruction**:
+  > *"2.3 Scaling Databases & Distributed Storage complete now"* -> HITL Selection: **`3.1 Choosing the Right Database - SQL vs. NoSQL Families (Planned)`**
+- **Agentic Log**:
+  - Audited live `Scaling Databases` tab (`t.nrlv5aen8zu5`, `elements: 9, endIndex: 84, tables: 0`) and preserved the user's 4 intro lines untouched (**Rule 21 & Rule 32**).
+  - Presented all 9 Pillar 3 topics (`3.1`–`3.9`) via HITL `ask_question` (**Rule 55**); user selected `3.1 Choosing the Right Database (SQL vs. NoSQL Families)`.
+  - Added a 3-second settle delay before `pre_img_json` in [`engine/scripts/gdocs_notes/note_engine.py`](../engine/scripts/gdocs_notes/note_engine.py) to prevent index drift before image replacement.
+  - Created reusable script [`engine/scripts/gdocs_notes/topic_db_3_1.py`](../engine/scripts/gdocs_notes/topic_db_3_1.py) (**Rule 57**) and executed it on `--tab t.nrlv5aen8zu5`:
+    - Appended **Pillar 3 Catalog (`9` Topics: `3.1`–`3.9`)** (`698pt` full-width middle-aligned, `#475469` header, Rule 44 blank line).
+    - Rendered `10` PNG diagrams (`2048px` wide, Rule 49 `<= 410x285pt`): `9` Claude Icon-Tile PNGs for canonical Diagram steps `1, 2, 7, 8, 11, 12, 13, 14, 15` + `1` **Rule 66** Database Family Selector Map (`d01b_db_selector.png`) with a **`How to read this graph (Beginner to Advanced):`** walkthrough right below it.
+    - Wrote the complete **21-Step Study Note** (`3.1 Choosing the Right Database (SQL vs. NoSQL Families)`) following **Rule 65**, **Rule 45/60**, **Rule 63**, **Rule 64**, **Rule 59**, **Rule 58**, **Rule 7**, and **Rule 48**.
+    - Updated Pillar 3 Catalog row `1` (`3.1`) to bold teal **`Written`** with clickable `#heading=` link.
+  - Updated [`engine/scripts/gdocs_notes/sync_written_to_outline_tabs.py`](../engine/scripts/gdocs_notes/sync_written_to_outline_tabs.py) and ran it (**Rule 67**) to sync `3.1` as **`Written`** + clickable `#heading=` link in both `Outline.` (`t.avot8g27g9t9`) and `2. HLD` (`t.n5w6y293ippa`).
+  - Verified live via `note_engine.verify_note` (`h1=True, steps=21, h2_styled=21, imgs=10, tbls=11, blank_err=0, narrow=[], bugs=0, r48=0, status=Written, hlink=True => PASS`) and `audit_all_tables_live.py` (`TOTAL TABLES IN TAB: 12 | BAD WIDTH (<690pt): 0 | MISSING HEADER BG: 0 | BAD HEADER TEXT STYLE: 0`).
+  - Appended Session 205 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed Pillar 3 Catalog + `3.1 Choosing the Right Database` are live and verified across `Scaling Databases` (`t.nrlv5aen8zu5`), `Outline.` (`t.avot8g27g9t9`), and `2. HLD` (`t.n5w6y293ippa`), and listed the remaining Pillar 3 topics (`3.2`–`3.9`) for the next pick.
