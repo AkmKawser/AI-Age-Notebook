@@ -5477,3 +5477,22 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 213 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Explained honestly where `universal_rules.md` had the gap (Rule 35 only covered inside-note diagrams, not tab-level `How the topics relate` maps), confirmed **Rule 71** is now added, and confirmed all 4 HLD tabs now have their `How the topics relate` Relationship Map Diagrams live.
+
+
+---
+
+## 📅 Session 214: Updated Rule 71 to Claude's Directed Relationship Graph Style & Replaced All 4 HLD Tab Graphs
+
+- **Timestamp**: 2026-12-13
+- **User Instruction**:
+  > *"you are wrong. the claude relationship diagraams are designed like this"* (uploaded `media_1797144335251_a1648dc3.png` showing Mermaid-style Directed Concept Relationship Graph)
+- **Agentic Log**:
+  - Updated **Rule 71** in [`chat/universal_rules.md`](universal_rules.md) to mandate Claude's exact **Directed Concept Relationship Graph** style (every individual topic as its own pastel rectangular box with colored border, connected by solid/dashed directed arrows with bold relationship verb labels).
+  - Created reusable script [`engine/scripts/gdocs_notes/replace_claude_relationship_graphs.py`](../engine/scripts/gdocs_notes/replace_claude_relationship_graphs.py) (**Rule 57**), rendered all `4` true Directed Relationship Graph PNGs (`2048px` wide, Rule 49 `<= 410x285pt`), and replaced the relationship images inside `How the topics relate` across all `4` active HLD tabs:
+    - `Distributed Systems` (`t.wtjk7egjht0y`, `10` topic nodes)
+    - `Traffic Ingress` (`t.a1nop1g6zmy9`, `8` topic nodes)
+    - `Scaling Databases` (`t.nrlv5aen8zu5`, `9` topic nodes)
+    - `Messaging, Queues & Stream Processing` (`t.p30lrnph23z8`, `7` topic nodes)
+  - Appended Session 214 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed Rule 71 is updated to Claude's exact Directed Concept Relationship Graph standard and all 4 HLD tabs now display the updated per-topic directed relationship graphs.
