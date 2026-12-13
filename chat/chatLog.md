@@ -5681,3 +5681,19 @@ This file records the chronological session log of all user requests, architectu
   - Verified with `audit_universal.py --tab t.n5w6y293ippa --fix`, appended Session 225 to [`chat/chatLog.md`](chatLog.md), and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed the relationship map is live in `2. HLD` (`t.n5w6y293ippa`) and passed `audit_universal.py`.
+
+
+---
+
+## 📅 Session 227: Updated Rule 71 (Beginner-Friendly Transitions + Mandatory Post-Diagram Explanation) & Upgraded `2. HLD` Relationship Map
+
+- **Timestamp**: 2026-12-13
+- **User Instruction**:
+  > *"@[System Design] তুমি যে ডায়াগ্রামটা দিছো এটা খুব একটা বেশি আন্ডারস্ট্যান্ডেবল না, বিকজ checks hot data governs locks governs cap and quorums roots rice. What do you mean by this sort of relations? এখানে তো you are trying to understand someone who is absolutely beginner. What sort of transition statement is this? এগুলাকে আরও ইজি করে লেখো। Also universal_rules.md তে এরকম একটা ডায়াগ্রাম ড্র করার ক্ষেত্রে রিলেশনশিপ ডায়াগ্রাম যেটা সেটার ক্ষেত্রে ট্রানজিশনগুলো যেন একদম ইজি টু আন্ডারস্ট্যান্ড হয় এবং আরেকটু যদি লংও হয় তাও সমস্যা নাই বাট ইট হ্যাজ টু বি আন্ডারস্ট্যান্ডেবল। এবং অলসো এটার একটা এক্সপ্লেনেশন নিচে থাকবে। প্রতিটা রিলেশনশিপ ডায়াগ্রামের একটা এক্সপ্লেনেশন নিচে থাকবে যে আসলে এটার সাথে কেন রিলেটেড, কিভাবে রিলেট হইছে সেটার একটা এক্সপ্লেনেশন থাকবে ইন ডিটেইল। সো অ্যাড দ্যাট ইন দ্য universal_rules.md ফাইল অলসো।"*
+- **Agentic Log**:
+  - Updated **Rule 71** in [`chat/universal_rules.md`](universal_rules.md) to mandate: (1) clear, beginner-friendly multi-line plain-English transition labels on relationship diagram arrows (banning cryptic shorthand like *"checks hot data"* or *"governs locks"*), and (2) a mandatory detailed step-by-step explanation immediately **below** every relationship diagram (`Why they are related:` + `First, / Second, / Third, / Fourth,`).
+  - Synced this Rule 71 check into [`engine/scripts/gdocs_notes/audit_universal.py`](../engine/scripts/gdocs_notes/audit_universal.py) (verifies post-diagram explanation exists).
+  - Updated [`engine/scripts/gdocs_notes/add_hld_root_relationship_map.py`](../engine/scripts/gdocs_notes/add_hld_root_relationship_map.py) with `render_multiline_rel_graph` (`2048x1088px` -> `404.0x214.6pt`) and replaced the `How the HLD Pillars Relate` section in `2. HLD` (`t.n5w6y293ippa`) with clear multi-line transitions and a full step-by-step walkthrough below `Diagram 1:`.
+  - Verified with `audit_universal.py` (`PASS`, `Failures=0`), appended Session 227 to [`chat/chatLog.md`](chatLog.md), and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed Rule 71, `audit_universal.py`, and the `2. HLD` relationship diagram + post-diagram explanation are all updated and verified.
