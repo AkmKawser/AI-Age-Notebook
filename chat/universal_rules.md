@@ -786,8 +786,9 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
 - **Mandatory Structure**:
   1. **Intro Line**: Explain that the topics inside the tab are not isolated—most solve a problem created by another topic or cooperate in one end-to-end flow.
   2. **Centered Directed Relationship Graph (`Rule 49` <= 411x288pt — Exact Claude `t.2x5ix85h4e1i` Style)**: Never use a generic 6-tile flow for `How the topics relate`. Render a **Mermaid-style Directed Concept Relationship Graph** where:
-     - **Every individual topic** in the tab has its own clean pastel rectangular node box with a crisp colored border (e.g., Purple `#F3E8FF`/`#7C3AED`, Teal `#CCFBF1`/`#0F766E`, Blue `#DBEAFE`/`#1D4ED8`, Amber `#FEF3C7`/`#B45309`, Green `#DCFCE7`/`#15803D`) grouped by sub-theme.
-     - **Directed arrows** connect topics with **bold relationship verb labels** on every edge (`uses`, `requires`, `drives`, `feeds`, `evolved into` as solid arrows; `alternative to`, `trades off with` as dashed arrows).
+     - **Every individual topic** in the tab has its own clean pastel rectangular node box with a crisp colored border (e.g., Purple `#F3E8FF`/`#7C3AED`, Teal `#CCFBF1`/`#0F766E`, Blue `#DBEAFE`/`#1D4ED8`, Amber `#FEF3C7`/`#B45309`, Green `#DCFCE7`/`#15803D`).
+     - **Logical Flow Layout (Never Forced Numerical Order)**: Position nodes top-to-bottom strictly by **actual conceptual dependency or request flow** (e.g., GeoDNS -> Edge/WAF -> Rate Limit -> L4/L7 -> Hashing -> Health Checks), NOT by `2.1, 2.2, ...` numbers.
+     - **Crisp Readable Labels on Top Layer**: Draw directed arrows (solid for `uses`/`drives`/`feeds`; dashed for `alternative to`) and render **all edge labels on the top SVG layer** with generous row spacing and white halos so **no text ever hides behind a box or collides with a line**.
   3. **`Why they are related:`** and **`How they connect:`**: Two clear paragraphs (Rule 63 plain English + Rule 64 bold indigo labels) explaining how the topics chain together from start to finish.
 - **Forward & Retroactive Scope**: Required on every new pillar tab and added to all active HLD tabs (`1. Distributed Systems`, `2. Traffic Ingress`, `3. Scaling Databases`, `5. Messaging, Queues & Stream Processing`).
 - **Enforcement**: Applies together with Rules 35, 42, 49, 54, and 69. Established by the user on 2026-12-13.
