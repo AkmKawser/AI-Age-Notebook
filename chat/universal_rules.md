@@ -32,7 +32,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 
 | Category | Topic | Rules |
 |---|---|---|
-| A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55, Rule 70 |
+| A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55, Rule 70, Rule 72 |
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71 |
@@ -112,6 +112,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 69 | Mandatory In-Depth Pillar / Tab Introduction Before the Catalog (Explain Every Term in the Tab Title First) | E |
 | 70 | Mandatory Pre-Write Rule-Read, Define Every Term Before Using It, & Automated `note_engine.py` Depth/Jargon Gate | A |
 | 71 | Mandatory Tab-Level Relationship Diagram (`How the Topics Relate`) Right After Every Tab's Catalog Table | D |
+| 72 | Strict Serial Catalog Ordering of Notes Inside Every Tab (Insert Before Later Notes, Never Out of Order) | A |
 
 ---
 
@@ -799,6 +800,14 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
   3. **2x High-DPI Render (`Rule 49`)**: Pass to `claude_icon_tiles.render_icon_tile_specs()` (`device_scale_factor=2`, `2048px` wide PNG, DPI scaled to `<= 410x285pt` centered in Google Docs).
 - **Forward & Retroactive Scope**: Required on every new pillar tab and added to all active HLD tabs (`1. Distributed Systems`, `2. Traffic Ingress`, `3. Scaling Databases`, `5. Messaging, Queues & Stream Processing`).
 - **Enforcement**: Applies together with Rules 35, 42, 49, 54, and 69. Established and refined by the user on 2026-12-13.
+
+### Rule 72: Strict Serial Catalog Ordering of Notes Inside Every Tab (Insert Before Later Notes, Never Out of Order)
+- **Directive**: Even when the user selects topics out of order via HITL (e.g., writing `2.7` first and later writing `2.2`), the notes inside every tab **MUST always appear in strict ascending serial catalog order** (e.g., `1.1 -> 1.2 -> 1.6`, `2.2 -> 2.3 -> 2.4 -> 2.7`).
+- **Mandatory Practice**:
+  1. **Never Blindly Append to Tail**: Before inserting any new note `X.Y`, scan all existing `HEADING_1` topic codes in the live tab.
+  2. **Insert Before the First Greater Code**: If any existing `HEADING_1` has a catalog number `> X.Y`, insert the new note **immediately before that `HEADING_1`'s `startIndex`** (only append at the end of the tab if all existing notes have numbers `< X.Y`).
+  3. **Automated Enforcement (`find_serial_insert_index` in `note_engine.py`)**: `run_topic_pipeline()` automatically computes the exact serial insertion index and `verify_note()` fails if any tab's `HEADING_1` topic codes are out of ascending order.
+- **Enforcement**: Applies together with Rules 22, 52, 53, and 55. Established by the user on 2026-12-13.
 
 ---
 
