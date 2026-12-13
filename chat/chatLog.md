@@ -5665,3 +5665,19 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 224 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
 - **Agent Response**:
   - Confirmed `audit_universal.py`, Rule 75, `note_engine.py` auto-audit hook, and `README.md` architecture are live and verified across all 4 HLD tabs.
+
+
+---
+
+## 📅 Session 225: Added HLD Pillars Relationship Map to `2. HLD` (`t.n5w6y293ippa`)
+
+- **Timestamp**: 2026-12-13
+- **User Instruction**:
+  > *"https://docs.google.com/document/d/1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY/edit?tab=t.n5w6y293ippa#heading=h.movqsbdsomc3 এখানে একটা রিলেশনশিপ ম্যাপ অ্যাড করো। এখানে যে টপিকগুলো দেওয়া আছে সেগুলো কিভাবে রিলেটেড সেটার একটা রিলেশনশিপ ম্যাপ অ্যাড করো। এখানে রিলেশনশিপ ম্যাপ অ্যাড করা হয়নি। যেগুলোর মধ্যে রিলেশনশিপ ম্যাপ অ্যাড করতে হবে সেগুলো হলো: ডিস্ট্রিবিউটেড সিস্টেম ফাউন্ডেশন, ট্রাফিক ইনগ্রেস, এজ অ্যান্ড লোড ব্যালেন্সিং, স্কেলিং ডেটাবেস, ডিস্ট্রিবিউটেড স্টোরেজ, এবং ডিস্ট্রিবিউটেড ক্যাচিং অ্যান্ড লকিং। এগুলোর মধ্যে যে রিলেশনটা আছে সেটা এখানে আগে অ্যাড করো।"*
+- **Agentic Log**:
+  - Created and executed [`engine/scripts/gdocs_notes/add_hld_root_relationship_map.py`](../engine/scripts/gdocs_notes/add_hld_root_relationship_map.py):
+    - Rendered a 3-layer Claude-style relationship graph (`hld_pillars_rel_map.png`, `2048x888px` -> `404.0x175.2pt`, Rule 49 compliant) showing how **Traffic Ingress**, **Edge & Load Balancing**, **Distributed Caching & Locking**, **Scaling Databases**, **Distributed Storage**, and **Distributed Systems Foundations** interact in a live request flow (with white-haloed edge labels and zero overlapping lines).
+    - Inserted `How the HLD Pillars Relate` (`HEADING_2`, styled with `H2_BG_RGB` + `H2_BORDER`), a plain-English walkthrough with inline bracket definitions (**Rule 70**), the centered diagram, and `Diagram 1:` caption right after the `9-Pillar HLD Overview` table in `2. HLD` (`t.n5w6y293ippa`).
+  - Verified with `audit_universal.py --tab t.n5w6y293ippa --fix`, appended Session 225 to [`chat/chatLog.md`](chatLog.md), and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed the relationship map is live in `2. HLD` (`t.n5w6y293ippa`) and passed `audit_universal.py`.
