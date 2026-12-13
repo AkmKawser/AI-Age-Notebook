@@ -5595,3 +5595,24 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 220 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
 - **Agent Response**:
   - Confirmed Rule 73 is now saved in `universal_rules.md` and will be strictly followed across all notes, tables, and replies.
+
+
+---
+
+## 📅 Session 221: Full Universal Rules Audit on `Distributed Systems` (`t.wtjk7egjht0y`) & `1.6` Link Fix
+
+- **Timestamp**: 2026-12-13
+- **User Instruction**:
+  > *"https://docs.google.com/document/d/1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY/edit?tab=t.wtjk7egjht0y run complete audit and make sure all the univeral rules is followed by this doc."*
+- **Agentic Log**:
+  - Created and ran [`engine/scripts/gdocs_notes/audit_tab_universal_rules.py`](../engine/scripts/gdocs_notes/audit_tab_universal_rules.py) across `Distributed Systems` (`t.wtjk7egjht0y`):
+    - **Rule 72**: Serial `HEADING_1` order `[(1, 1), (1, 2), (1, 6)]` -> **PASS**.
+    - **Rule 69 & 71**: `Pillar Overview`, `8 Core Distributed System Attributes`, and `How the topics relate` + relationship diagram all present -> **PASS**.
+    - **Rule 49**: `31` inline images, `0` oversized (`> 411x288pt`) -> **PASS**.
+    - **Rule 56 & 44**: `36` tables, `0` narrow (`< 690pt`), `0` missing/unstyled headers, `0` missing blank lines after tables -> **PASS**.
+    - **Rule 25, 26, 46, 48, 68**: Notes `1.1` (`2114` words), `1.2` (`2577` words), and `1.6` (`2136` words) all have `21/21` styled `HEADING_2`s and `0` leftover `[[IMG_XX]]` tags.
+    - **Rule 73**: Checked all `14` non-code prose paragraphs containing semicolons and all intro/conjunction punctuation; `0` violations found.
+  - Caught one stale `#heading=` link on Row `6` (`1.6`) in the Catalog table (`h.k45awo76de8j` instead of live `h.bq3ctvelabze`), updated it in `t.wtjk7egjht0y`, and re-synced `Outline.` (`t.avot8g27g9t9`, `14` links) and `2. HLD` (`t.n5w6y293ippa`, `11` links).
+  - Appended Session 221 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Reported the full audit results and confirmed `Distributed Systems` (`t.wtjk7egjht0y`) passes all Universal Rules.
