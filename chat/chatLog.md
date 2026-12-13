@@ -5563,3 +5563,21 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 218 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed Rule 72 is enforced in both `universal_rules.md` and `note_engine.py`, and all HLD tabs (`Distributed Systems`, `Traffic Ingress`, `Scaling Databases`, `Messaging`) and outline links are now in strict ascending serial order.
+
+
+---
+
+## 📅 Session 219: Added the 8 Distributed System Attributes & Topic `1.11` (`Durability, Reliability & Fault Tolerance`) to `Distributed Systems` (`t.wtjk7egjht0y`)
+
+- **Timestamp**: 2026-12-13
+- **User Instruction**:
+  > *"@[c:\Users\USER\Desktop\Extracted pages from [BEST] system-design-guide-software-professionals.pdf] please add these attributes to https://docs.google.com/document/d/1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY/edit?tab=t.wtjk7egjht0y also. i think its better organizaation."*
+- **Agentic Log**:
+  - Reviewed all 14 pages of `Extracted pages from [BEST] system-design-guide-software-professionals.pdf` (Chapter 2: *Distributed System Attributes*: Consistency, Availability, Partition Tolerance, Latency, Durability, Reliability, Fault Tolerance, Scalability + Hotel Booking Read/Write Trade-offs).
+  - Created and ran [`engine/scripts/gdocs_notes/add_ds_attributes_from_pdf.py`](../engine/scripts/gdocs_notes/add_ds_attributes_from_pdf.py):
+    - Updated `Pillar Overview` and `Pillar 1 Catalog` in `Distributed Systems` (`t.wtjk7egjht0y`) from `10` to `11` topics and added row **`1.11 Durability, Reliability & Fault Tolerance (Redundancy, Backups & Failover)`** (`Planned`).
+    - Inserted **`The 8 Core Distributed System Attributes (Quick Map)`** (`HEADING_2` + beginner-friendly intro + `698pt` 8-attribute table + `698pt` Write/Read Trade-offs table covering `(R + W) > N`, Serial Sync, Serial/Parallel Async, Queue-Backed Writes, and Single/Quorum/All Reads) right after `Pillar 1 Catalog` and before `How the topics relate`.
+    - Updated `2. HLD` (`t.n5w6y293ippa`) Row 1 summary to `11 topics` including the 8 attributes (`Outline.` `t.avot8g27g9t9` already had `1.11` or was checked).
+  - Appended Session 219 to [`chat/chatLog.md`](chatLog.md) and verified live tables + `audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed all 8 Distributed System Attributes, the Hotel Booking Read/Write trade-offs table, and topic `1.11` are live in `Distributed Systems` (`t.wtjk7egjht0y`) with `0` table defects.
