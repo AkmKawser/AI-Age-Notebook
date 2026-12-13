@@ -5581,3 +5581,17 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 219 to [`chat/chatLog.md`](chatLog.md) and verified live tables + `audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed all 8 Distributed System Attributes, the Hotel Booking Read/Write trade-offs table, and topic `1.11` are live in `Distributed Systems` (`t.wtjk7egjht0y`) with `0` table defects.
+
+
+---
+
+## 📅 Session 220: Added Rule 73 (Perfect English Grammar, Comma, and Semicolon Usage)
+
+- **Timestamp**: 2026-12-13
+- **User Instruction**:
+  > *"তোমার কমা, সেমিকোলন এগুলোর ইউজগুলো ঠিক হচ্ছে না। প্রপারলি এগুলো ইউজ করো কারণ এগুলোর জন্য দেখা যায় সেন্টেন্সটা পড়ে বোঝা যাচ্ছে না। ইংলিশ গ্রামারের এই বিষয়গুলোকে খুব ভালোমতো মাথায় রাখতে হবে। এগুলো universal_rules.md ফাইলে আগে আপডেট করো। লেখার ক্ষেত্রে অবশ্যই কমা, সেমিকোলন বা গ্রামাটিক্যাল যেসব বিষয়গুলো আছে সেগুলো সবগুলো যেন পারফেক্টলি এখানে ফলো করা হয়।"*
+- **Agentic Log**:
+  - Added **Rule 73: Perfect English Grammar, Comma, and Semicolon Usage (Zero Run-On or Ambiguous Sentences)** under Category E (`Content: What to Write and How`) in [`chat/universal_rules.md`](universal_rules.md) (updated Category Index, Rule Index Table, and Rule 73 body).
+  - Appended Session 220 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
+- **Agent Response**:
+  - Confirmed Rule 73 is now saved in `universal_rules.md` and will be strictly followed across all notes, tables, and replies.

@@ -36,7 +36,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71 |
-| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69 |
+| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61 |
 
 | Rule | Title | Category |
@@ -113,6 +113,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 70 | Mandatory Pre-Write Rule-Read, Define Every Term Before Using It, & Automated `note_engine.py` Depth/Jargon Gate | A |
 | 71 | Mandatory Tab-Level Relationship Diagram (`How the Topics Relate`) Right After Every Tab's Catalog Table | D |
 | 72 | Strict Serial Catalog Ordering of Notes Inside Every Tab (Insert Before Later Notes, Never Out of Order) | A |
+| 73 | Perfect English Grammar, Comma, and Semicolon Usage (Zero Run-On or Ambiguous Sentences) | E |
 
 ---
 
@@ -808,6 +809,22 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
   2. **Insert Before the First Greater Code**: If any existing `HEADING_1` has a catalog number `> X.Y`, insert the new note **immediately before that `HEADING_1`'s `startIndex`** (only append at the end of the tab if all existing notes have numbers `< X.Y`).
   3. **Automated Enforcement (`find_serial_insert_index` in `note_engine.py`)**: `run_topic_pipeline()` automatically computes the exact serial insertion index and `verify_note()` fails if any tab's `HEADING_1` topic codes are out of ascending order.
 - **Enforcement**: Applies together with Rules 22, 52, 53, and 55. Established by the user on 2026-12-13.
+
+### Rule 73: Perfect English Grammar, Comma, and Semicolon Usage (Zero Run-On or Ambiguous Sentences)
+- **Directive**: Every study note, table cell, diagram caption, and chat response written in English **MUST** follow strict, natural English grammar and punctuation rules—especially for **commas (`,`)**, **semicolons (`;`)**, **colons (`:`)**, and **sentence boundaries**. Never write run-on sentences, comma splices, or unpunctuated clauses that force the reader to guess where one idea ends and the next begins.
+- **Mandatory Practice**:
+  1. **Commas (`,`) — Separate Clauses and Intro Phrases Clearly**:
+     - Always place a comma after introductory words or phrases (*"However, ..."*, *"For example, ..."*, *"When a server crashes, ..."*).
+     - Place a comma before a coordinating conjunction (`and`, `but`, `so`, `or`, `yet`) when joining two complete independent clauses (*"The client sends the request, and the gateway routes it."*).
+     - Use commas around non-essential side remarks (*"The database, which sits behind a firewall, never talks directly to browsers."*).
+     - Use the Oxford comma in lists of three or more items (*"consistency, availability, and partition tolerance"*).
+  2. **Semicolons (`;`) — Never Misuse or Overuse**:
+     - Use a semicolon **only** to join two closely related complete sentences (*"Vertical scaling upgrades one machine; horizontal scaling adds more machines."*) or to separate complex list items that already contain commas inside them (*"Topic 1.1 covers basics; Topic 1.2, scaling; and Topic 1.6, CAP."*).
+     - **Never** use a semicolon before a dependent fragment, and **never** use a comma alone (comma splice) to join two independent sentences (*"The server crashed, the backup took over"* is **wrong** — write *"The server crashed, so the backup took over."* or *"The server crashed; the backup took over."*).
+  3. **Short, Clean Sentences Over Tangled Clauses**:
+     - When a sentence packs more than two ideas, split it into two short sentences instead of chaining commas and semicolons together. Read every sentence back to verify that a beginner understands it on the first read without pausing to untangle the punctuation.
+- **Scope**: Applies to **every** written artifact—Google Docs notes, table cells, callouts, `chatLog.md`, `universal_rules.md`, and all user-facing replies.
+- **Enforcement**: Applies together with Rules 24, 37, 63, 68, and 70. Established by the user on 2026-12-13.
 
 ---
 
