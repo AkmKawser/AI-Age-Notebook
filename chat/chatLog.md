@@ -5616,3 +5616,20 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 221 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Reported the full audit results and confirmed `Distributed Systems` (`t.wtjk7egjht0y`) passes all Universal Rules.
+
+
+---
+
+## 📅 Session 222: Cleared Inherited Navy Background Shading on `1.2` (`83` Paragraphs) & Hardened `note_engine.py` + `audit_tab_universal_rules.py`
+
+- **Timestamp**: 2026-12-13
+- **User Instruction**:
+  > *"এই ডকুমেন্ট এ স্টিল কিছু ইস্যু আছে, ব্যাকগ্রাউন্ডে নীল কালারের একটা প্রলেপ পড়ে আছে। এগুলো ফিক্স করেন। এখানে স্টিল ইস্যু আছে, আমি স্ক্রিনশট দিচ্ছি এখন। হোয়াট ইজ দিস? এগুলো কি? এখানে নীল কালারের ব্যাকগ্রাউন্ডে এগুলো কিভাবে আসলো? এগুলো ঠিক করেন এখন।"*
+- **Agentic Log**:
+  - **Root Cause**: When `1.2` was serially inserted before `1.6`'s navy `HEADING_1`, Google Docs inherited `NAVY_RGB` paragraph `shading` onto `83` `NORMAL_TEXT` paragraphs in `1.2`. `note_engine.py` had reset `namedStyleType` to `NORMAL_TEXT`, but had not cleared `shading` / `borderLeft`.
+  - Updated [`engine/scripts/gdocs_notes/note_engine.py`](../engine/scripts/gdocs_notes/note_engine.py) so `Batch 2a` clears `shading,borderLeft` on every non-`HEADING_1`/non-`HEADING_2`/non-callout/non-code paragraph.
+  - Updated [`engine/scripts/gdocs_notes/audit_tab_universal_rules.py`](../engine/scripts/gdocs_notes/audit_tab_universal_rules.py) to flag any non-`HEADING_1` paragraph carrying `NAVY_RGB` shading.
+  - Created and ran [`engine/scripts/gdocs_notes/fix_inherited_navy_shading.py`](../engine/scripts/gdocs_notes/fix_inherited_navy_shading.py) on `t.wtjk7egjht0y`: cleared all `83` affected paragraphs in 1 batch (`Inherited Navy Shading Bleed=0 -> PASS`).
+  - Appended Session 222 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Explained why the navy background appeared, confirmed all `83` paragraphs are now cleared, and confirmed both `note_engine.py` and the audit script now prevent and detect it automatically.
