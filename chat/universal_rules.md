@@ -35,7 +35,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55, Rule 70 |
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58 |
-| D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66 |
+| D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61 |
 
@@ -111,6 +111,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 68 | **[MAJOR TOP-PRIORITY RULE]** Long-Form, Deep Descriptions Across EVERY Section (`1`–`20`), Repeated Re-Explanations & Multiple Examples | E |
 | 69 | Mandatory In-Depth Pillar / Tab Introduction Before the Catalog (Explain Every Term in the Tab Title First) | E |
 | 70 | Mandatory Pre-Write Rule-Read, Define Every Term Before Using It, & Automated `note_engine.py` Depth/Jargon Gate | A |
+| 71 | Mandatory Tab-Level Relationship Diagram (`How the Topics Relate`) Right After Every Tab's Catalog Table | D |
 
 ---
 
@@ -779,6 +780,15 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
      - Any table/code step (`3, 4, 5, 6, 9, 10, 13, 16–20`) has `< 2` prose paragraphs or `< 65` words; or
      - Any Rule 48 hyphenation (`back-end` / `front-end`) appears.
 - **Enforcement**: Enforced automatically in Python by `note_engine.py` before every Batch 1 API write. Established by the user on 2026-12-13.
+
+### Rule 71: Mandatory Tab-Level Relationship Diagram (`How the Topics Relate`) Right After Every Tab's Catalog Table
+- **Directive**: Modeled directly on Claude's `How the patterns relate` section in `t.2x5ix85h4e1i`, every pillar/category tab MUST include a dedicated **`How the topics relate`** (`HEADING_2`) section immediately **after** the tab's Catalog table (and **before** the first detailed topic note).
+- **Mandatory Structure**:
+  1. **Intro Line**: Explain that the topics inside the tab are not isolated—most solve a problem created by another topic or cooperate in one end-to-end flow.
+  2. **Centered Relationship Map Diagram (`Rule 49` <= 411x288pt)**: A crisp visual map (using connected Icon-Tiles / flow arrows) showing how every topic in that tab connects in one coherent architecture.
+  3. **`Why they are related:`** and **`How they connect:`**: Two clear paragraphs (Rule 63 plain English + Rule 64 bold indigo labels) explaining how the topics chain together from start to finish.
+- **Forward & Retroactive Scope**: Required on every new pillar tab and added to all active HLD tabs (`1. Distributed Systems`, `2. Traffic Ingress`, `3. Scaling Databases`, `5. Messaging, Queues & Stream Processing`).
+- **Enforcement**: Applies together with Rules 35, 42, 49, 54, and 69. Established by the user on 2026-12-13.
 
 ---
 
