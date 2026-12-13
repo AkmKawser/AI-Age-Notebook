@@ -352,6 +352,7 @@ def run_topic_pipeline(
     # Set Topic H1 hyperlink explicitly via format-text --url (guaranteed URL #heading= link)
     url = f"https://docs.google.com/document/d/{DOC_ID}/edit?tab={TAB_ID}#heading={h1_hid}"
     print(run_gdocs(f'mutate format-text {DOC_ID} --start {top_s} --end {top_e} --url "{url}" --tab {TAB_ID}'), flush=True)
+    time.sleep(3.0)
 
     # 5. Live pre-image dump (Rule 52) & insert 21 images highest -> lowest
     pre_img_json = SCRATCH / f"live_{slug}_pre_images.json"
