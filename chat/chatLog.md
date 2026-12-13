@@ -5424,3 +5424,19 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 210 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed Rule 69 is saved in `chat/universal_rules.md` and the Pillar 5 Overview is live in `t.p30lrnph23z8`, and asked if they'd like the same Pillar Overview added to `Traffic Ingress`, `Distributed Systems`, and `Scaling Databases` next.
+
+
+---
+
+## 📅 Session 211: Added Rule 70 & Automated `note_engine.py` Pre-Write Depth/Jargon Gate
+
+- **Timestamp**: 2026-12-13
+- **User Instruction**:
+  > *"আমি তো তোমাকে খুব ডিটেইল করে লিখতে বলেছিলাম, সেই রুলটা কত নম্বর আছে দেখাও তো। তুমি কি কন্টেন্টগুলো লেখার আগে সবগুলো রুল পড়ে নাও? যদি সবগুলো পড়ে না নাও, তাহলে সেটা আমাদের আর্কিটেকচারে অ্যাড করো... অনেক টার্ম আছে যেগুলো আগে ডিফাইন না করেই সেই টার্মগুলো ইউজ করতেছো... ইউনিভার্সাল রুলসকে মডিফাই করো।"*
+- **Agentic Log**:
+  - Identified the exact detail rules (**Rule 27**, **Rule 37**, **Rule 63**, **Rule 65**, **Rule 68**) and diagnosed the three architectural root causes (passive 1,000-line rules file without a pre-write gate, `verify_note()` checking layout only instead of word/paragraph depth, and advanced terms used before inline definition).
+  - Added **Rule 70: Mandatory Pre-Write Rule-Read, Define Every Term Before Using It, & Automated `note_engine.py` Depth/Jargon Gate** to [`chat/universal_rules.md`](universal_rules.md) (Category A + Rule Index table).
+  - Built `rule68_70_content_gate(ops, topic_code)` directly inside [`engine/scripts/gdocs_notes/note_engine.py`](../engine/scripts/gdocs_notes/note_engine.py) so `run_topic_pipeline()` now **blocks (`sys.exit(1)`) before touching Google Docs** if any step falls below Rule 68 minimum paragraph/word thresholds or violates Rule 48.
+  - Verified `py_compile` on `note_engine.py` and ran `python engine/scripts/audit_rendering.py` (passed, uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Showed the exact rule numbers (`Rules 27, 37, 63, 65, 68, 70`), explained the root causes honestly, and confirmed the new automated depth gate in `note_engine.py` + `Rule 70` in `chat/universal_rules.md` are active.
