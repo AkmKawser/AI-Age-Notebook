@@ -5697,3 +5697,20 @@ This file records the chronological session log of all user requests, architectu
   - Verified with `audit_universal.py` (`PASS`, `Failures=0`), appended Session 227 to [`chat/chatLog.md`](chatLog.md), and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed Rule 71, `audit_universal.py`, and the `2. HLD` relationship diagram + post-diagram explanation are all updated and verified.
+
+
+---
+
+## 📅 Session 228: Removed Leftover `[[IMG_01]]`, Cleared Inherited `H2` Shading/Border in `2. HLD` (`t.n5w6y293ippa`), & Hardened `audit_universal.py`
+
+- **Timestamp**: 2026-12-13
+- **User Instruction**:
+  > *"why [[IMG_01]] below image"*
+- **Agentic Log**:
+  - **Root Cause**: `BatchNoteBuilder.add_diagram()` already inserts `[[IMG_01]]`, so adding `[[HLD_REL_IMG]]` created a duplicate placeholder (`[[IMG_01]]` stayed behind); inserting before `21-Step Study Note Standard` (`HEADING_2`) also inherited `H2_BG_RGB` shading + `borderLeft` onto the image and `Diagram 1:` caption.
+  - Deleted `[[IMG_01]]` (`[2921, 2932)`) in `2. HLD` (`t.n5w6y293ippa`) and updated [`engine/scripts/gdocs_notes/add_hld_root_relationship_map.py`](../engine/scripts/gdocs_notes/add_hld_root_relationship_map.py) to use `[[IMG_01]]` directly and clear `shading,borderLeft` on all inserted `NORMAL_TEXT` paragraphs.
+  - Upgraded [`engine/scripts/gdocs_notes/audit_universal.py`](../engine/scripts/gdocs_notes/audit_universal.py) to scan the **entire tab** (including tabs with `H1s=0` like `2. HLD`) for leftover `[[IMG_XX]]`/`[[HLD_REL_IMG]]` placeholders and inherited `borderLeft`/shading on `NORMAL_TEXT` paragraphs.
+  - Verified live via `audit_universal.audit_after_edit("t.n5w6y293ippa", auto_fix=True)`: auto-fixed `2` inherited shading/border paragraphs, `PASS` (`Failures=0`).
+  - Appended Session 228 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Explained why `[[IMG_01]]` appeared, confirmed both `[[IMG_01]]` and the inherited `H2` shading/border are now removed live, and confirmed `audit_universal.py` now catches both across every tab.
