@@ -34,7 +34,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 |---|---|---|
 | A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55, Rule 70, Rule 72 |
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
-| C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 74 |
+| C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 74, Rule 75 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61 |
@@ -115,6 +115,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 72 | Strict Serial Catalog Ordering of Notes Inside Every Tab (Insert Before Later Notes, Never Out of Order) | A |
 | 73 | Perfect English Grammar, Comma, and Semicolon Usage (Zero Run-On or Ambiguous Sentences) | E |
 | 74 | Inherited Heading & Navy-Shading Bleed Prevention (Zero Background Bleed on Serial Inserts) | C |
+| 75 | Mandatory Universal Audit Engine Sync & Post-Edit Execution (`audit_universal.py`) | C |
 
 ---
 
@@ -401,6 +402,14 @@ _How every document must look and be checked before it is finished._
   1. **Clear `namedStyleType,shading,borderLeft` in `note_engine.py`**: In `run_topic_pipeline()` (`Batch 2a`), any paragraph inside `[sec_idx, next_h1_idx)` that is not the note's own `HEADING_1`, a `HEADING_2`, a callout, or a code block must explicitly clear `shading` and `borderLeft` (and reset `namedStyleType` to `NORMAL_TEXT` if it inherited `HEADING_1`).
   2. **Post-Write Audit Gate**: Both `verify_note()` and `audit_tab_universal_rules.py` must check every non-`HEADING_1` paragraph in the tab for `NAVY_RGB` shading (`red < 0.25`) and fail immediately if any bleed is found.
 - **Enforcement**: Applies together with Rules 26, 51, 58, and 72. Established by the user on 2026-12-13.
+
+### Rule 75: Mandatory Universal Audit Engine Sync & Post-Edit Execution (`audit_universal.py`)
+- **Directive**: The repository maintains a unified Google Docs Universal Auditor at [`engine/scripts/gdocs_notes/audit_universal.py`](../engine/scripts/gdocs_notes/audit_universal.py) covering structure, serial order, visual formatting, navy-bleed prevention, depth, citations, grammar, and cross-tab `#heading=` links.
+- **Mandatory Practice**:
+  1. **Research & Sync Every New Rule**: Whenever a new rule is added to `chat/universal_rules.md`, the agent **MUST** research whether it can be verified programmatically; if yes, the agent **MUST** add a corresponding check and `RULE_CHECKS` entry to `audit_universal.py` in the same session.
+  2. **Automatic Post-Write & Post-Edit Audit**: `note_engine.py` automatically runs `audit_universal.audit_after_edit(TAB_ID, auto_fix=True)` at the end of every note. Whenever any script edits even a single small section inside an existing note, it **MUST** call `audit_universal.audit_after_edit(tab_id, auto_fix=True)` right after the edit.
+  3. **Multi-Tab Sweep**: Use `python engine/scripts/gdocs_notes/audit_universal.py --all-tabs` (and `--fix` if needed) to verify all active HLD tabs together.
+- **Enforcement**: Applies together with Rules 2, 36, 51, and 74. Established by the user on 2026-12-13.
 
 ---
 
