@@ -5647,3 +5647,21 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 223 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (passed; uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed Rule 74 is recorded in `universal_rules.md` and presented a concrete architecture proposal for a unified **Final Universal Audit (`audit_universal.py`)** system for the user's approval.
+
+
+---
+
+## 📅 Session 224: Built Unified `audit_universal.py`, Wired Auto-Audit Into `note_engine.py`, Added Rule 75 & Updated `README.md`
+
+- **Timestamp**: 2026-12-13
+- **User Instruction**:
+  > *"এটা এমনভাবে ক্রিয়েট করো যেন আমি ইউনিভার্সাল রুলসে কোনো কিছু যদি অ্যাড করি এবং সেটা যদি অডিট রিলেটেড হয়, তাহলে অটোমেটিক্যালি সেটা audit_universal.py তে অ্যাড হয়। সেটা অ্যাড হওয়ার আগে তুমি আগে সেটাকে রিসার্চ করে নিবা যে এটা audit_universal.py তে অ্যাড করা যাবে কিনা বা এটা অডিট রিলেটেড কোনো কিছু কিনা। তোমার যে আইডিয়াটা, যে অটোমেটিক্যালি রান হবে আফটার এফটি নোট অর ব্যাচ অফ নোটস অথবা আমি জাস্ট একটা নোটের ভিতরে একটা ছোট সেকশন অ্যাড করলাম, সেখানেও অ্যাড করার পরেও ওখানে একটা অডিট চেক হবে। আরেকটা বিষয় সেটা হচ্ছে আমাদের এই যে টোটাল যে প্রসেসটা, যেটা কিভাবে কাজ করতেছে সেটার আর্কিটেকচারটা README.md ফাইলে আপডেট করো।"*
+- **Agentic Log**:
+  - Created [`engine/scripts/gdocs_notes/audit_universal.py`](../engine/scripts/gdocs_notes/audit_universal.py) with a `RULE_CHECKS` registry, 4-layer rule validation (`--tab`, `--all-tabs`, `--fix`), and `audit_after_edit(tab_id, auto_fix=True)` hook.
+  - Wired `audit_universal.audit_after_edit(TAB_ID, auto_fix=True)` into the end of `run_topic_pipeline()` in [`engine/scripts/gdocs_notes/note_engine.py`](../engine/scripts/gdocs_notes/note_engine.py).
+  - Added **Rule 75: Mandatory Universal Audit Engine Sync & Post-Edit Execution (`audit_universal.py`)** under Category C in [`chat/universal_rules.md`](universal_rules.md) so every new auditable rule added to `universal_rules.md` is researched and synced into `audit_universal.py`.
+  - Updated [`README.md`](../README.md) with the end-to-end Google Docs HLD pipeline architecture and updated Mermaid diagram.
+  - Executed `python engine/scripts/gdocs_notes/audit_universal.py --all-tabs --fix`: all 4 active HLD tabs (`Distributed Systems`, `Traffic Ingress`, `Scaling Databases`, `Messaging & Queues`) passed with `Failures=0`.
+  - Appended Session 224 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
+- **Agent Response**:
+  - Confirmed `audit_universal.py`, Rule 75, `note_engine.py` auto-audit hook, and `README.md` architecture are live and verified across all 4 HLD tabs.
