@@ -34,7 +34,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 |---|---|---|
 | A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55, Rule 70, Rule 72 |
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
-| C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58 |
+| C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 74 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61 |
@@ -114,6 +114,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 71 | Mandatory Tab-Level Relationship Diagram (`How the Topics Relate`) Right After Every Tab's Catalog Table | D |
 | 72 | Strict Serial Catalog Ordering of Notes Inside Every Tab (Insert Before Later Notes, Never Out of Order) | A |
 | 73 | Perfect English Grammar, Comma, and Semicolon Usage (Zero Run-On or Ambiguous Sentences) | E |
+| 74 | Inherited Heading & Navy-Shading Bleed Prevention (Zero Background Bleed on Serial Inserts) | C |
 
 ---
 
@@ -391,6 +392,15 @@ _How every document must look and be checked before it is finished._
        - **Step 2:** The app checks if you own the file.
        - **Step 3:** The server logs the action.
 - **Enforcement**: Added per user instruction on 2026-12-11. Applies together with Rules 26, 43, 54 (Section 3.1), 58, and 63. Never restyle existing user/Claude content without approval (Rule 32).
+
+### Rule 74: Inherited Heading & Navy-Shading Bleed Prevention (Zero Background Bleed on Serial Inserts)
+- **Why This Problem Happened (Root Cause)**:
+  - Under **Rule 72**, when a note (for example, `1.2`) is inserted *before* an existing later note (`1.6`), `gdocs mutate batch --index <idx>` inserts right in front of `1.6`'s dark-navy `HEADING_1`. Google Docs automatically copies the following paragraph's `namedStyleType` (`HEADING_1`) **and** its `NAVY_RGB` paragraph `shading` onto every newly inserted `NORMAL_TEXT` paragraph and blank line. Resetting `namedStyleType` alone leaves the dark-navy background behind.
+- **Directive**: Every serial insertion **MUST** strip inherited `HEADING_1`, `shading`, and `borderLeft` from all body and blank paragraphs inside the newly inserted note, and every post-write audit **MUST** verify zero navy-shading bleed.
+- **Mandatory Practice**:
+  1. **Clear `namedStyleType,shading,borderLeft` in `note_engine.py`**: In `run_topic_pipeline()` (`Batch 2a`), any paragraph inside `[sec_idx, next_h1_idx)` that is not the note's own `HEADING_1`, a `HEADING_2`, a callout, or a code block must explicitly clear `shading` and `borderLeft` (and reset `namedStyleType` to `NORMAL_TEXT` if it inherited `HEADING_1`).
+  2. **Post-Write Audit Gate**: Both `verify_note()` and `audit_tab_universal_rules.py` must check every non-`HEADING_1` paragraph in the tab for `NAVY_RGB` shading (`red < 0.25`) and fail immediately if any bleed is found.
+- **Enforcement**: Applies together with Rules 26, 51, 58, and 72. Established by the user on 2026-12-13.
 
 ---
 

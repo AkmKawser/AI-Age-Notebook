@@ -5633,3 +5633,17 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 222 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Explained why the navy background appeared, confirmed all `83` paragraphs are now cleared, and confirmed both `note_engine.py` and the audit script now prevent and detect it automatically.
+
+
+---
+
+## 📅 Session 223: Documented Rule 74 (Inherited Navy-Shading Bleed Prevention) & Proposed Universal Final Audit Architecture
+
+- **Timestamp**: 2026-12-13
+- **User Instruction**:
+  > *"এই প্রবলেমটা কেন হলো সেটা আমাদের ইউনিভার্সাল রুলসে অ্যাড করো। নেক্সট টাইম যেন এই ধরনের কোনো প্রবলেম না হয় সেটাও ঠিক করো। আর আমার মনে হয় অডিট নামে একটা কিছু বানানো উচিত যেটা আসলে আমাদের সবগুলো নোট অ্যাড করার পরে ফাইনালি একটা চেক দিবে যে কোনো প্রবলেম আছে কিনা বা সবগুলো রুল ফলো করা হয়েছে কিনা। এমন কিছু কি বানানো যায় কিনা আগে আমাকে আইডিয়া দাও।"*
+- **Agentic Log**:
+  - Added **Rule 74: Inherited Heading & Navy-Shading Bleed Prevention (Zero Background Bleed on Serial Inserts)** under Category C (`Formatting and Rendering`) in [`chat/universal_rules.md`](universal_rules.md), recording the exact root cause (`gdocs mutate batch --index` inheriting `HEADING_1` + `NAVY_RGB` shading from a following `HEADING_1`) and the permanent fix in `note_engine.py` + `audit_tab_universal_rules.py`.
+  - Appended Session 223 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (passed; uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed Rule 74 is recorded in `universal_rules.md` and presented a concrete architecture proposal for a unified **Final Universal Audit (`audit_universal.py`)** system for the user's approval.
