@@ -5496,3 +5496,22 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 214 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed Rule 71 is updated to Claude's exact Directed Concept Relationship Graph standard and all 4 HLD tabs now display the updated per-topic directed relationship graphs.
+
+
+---
+
+## 📅 Session 215: Fixed Relationship Graphs to Logical Flow Order + Top-Layer Readable Labels Across All 4 HLD Tabs
+
+- **Timestamp**: 2026-12-13
+- **User Instruction**:
+  > *"এখানে তোমার ডায়াগ্রাম ভুল আছে। এখানে তুমি অর্ডার করছো, কিন্তু আসলে আমি কোনো অর্ডারিং চাচ্ছিলাম না। এটা যেটার পর যেটা আসে সেভাবেই জিনিসটা ফ্লো হবে... মাঝখানের লেখাগুলা ক্লিয়ার না... ফন্ট ইমেজেও প্রবলেম আছে, ওগুলা ঠিক করো।"*
+- **Agentic Log**:
+  - Updated **Rule 71** in [`chat/universal_rules.md`](universal_rules.md) to mandate **logical dependency/traffic flow** (never forced `2.1/2.2` numerical ordering) and **top-layer edge labels** with white halos so no text ever hides behind boxes or lines.
+  - Updated [`engine/scripts/gdocs_notes/replace_claude_relationship_graphs.py`](../engine/scripts/gdocs_notes/replace_claude_relationship_graphs.py) with 3-layer SVG rendering (arrows -> `16.5px` crisp node boxes -> top-layer `14.5px` bold edge labels with `11pt` white halos), removed artificial `1.1/2.1` number-order forcing, re-rendered all `4` graphs, and replaced them cleanly across:
+    - `Distributed Systems` (`t.wtjk7egjht0y`)
+    - `Traffic Ingress` (`t.a1nop1g6zmy9`)
+    - `Scaling Databases` (`t.nrlv5aen8zu5`)
+    - `Messaging, Queues & Stream Processing` (`t.p30lrnph23z8`)
+  - Appended Session 215 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed Rule 71 and all 4 relationship graphs are updated with true logical flow, larger fonts, and top-layer crisp edge labels.
