@@ -5531,3 +5531,18 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 216 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (passed, uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed Rule 71 in `chat/universal_rules.md` now includes the full step-by-step technical recipe for building future relationship diagrams identically.
+
+
+---
+
+## 📅 Session 217: Strengthened Rule 70 (Inline Bracket Definitions at First Use) & Fixed `stateless`/`stateful` in `Scaling Databases` (`t.nrlv5aen8zu5`)
+
+- **Timestamp**: 2026-12-13
+- **User Instruction**:
+  > *"here you used a new keyword stateless. why havent you defined it in the bracket? its aa technical term right? your should have define it in the bracket waht it means in a begiiner freindly way. now do this and update universal rules.md"*
+- **Agentic Log**:
+  - Updated **Rule 70** in [`chat/universal_rules.md`](universal_rules.md) to mandate **inline bracketed definitions `(...)` at first use** for every technical term (`stateless`, `stateful`, `load balancer`, `replication`, `sharding`, `idempotency`, `quorum`, `DMA`, `syscall`, `ISR`, `TTL`, `PoP`, `Anycast`, `ACID`, etc.).
+  - Updated [`engine/scripts/gdocs_notes/insert_all_pillar_intros.py`](../engine/scripts/gdocs_notes/insert_all_pillar_intros.py) and surgically updated the `Why this pillar matters so much:` paragraph in `Scaling Databases` (`t.nrlv5aen8zu5`, `[188, 588)`, `10` ops) so `Stateless`, `load balancer`, and `stateful` are all defined inline in brackets in plain everyday English.
+  - Appended Session 217 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (passed, uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed Rule 70 now mandates inline bracketed definitions at first use and `Scaling Databases` (`t.nrlv5aen8zu5`) is updated live.
