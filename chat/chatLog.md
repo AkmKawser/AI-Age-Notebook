@@ -5546,3 +5546,20 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 217 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (passed, uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed Rule 70 now mandates inline bracketed definitions at first use and `Scaling Databases` (`t.nrlv5aen8zu5`) is updated live.
+
+
+---
+
+## 📅 Session 218: Added Rule 72 (Strict Serial Catalog Ordering Inside Every Tab) & Reordered HLD Tabs Live
+
+- **Timestamp**: 2026-12-13
+- **User Instruction**:
+  > *"আমি যখন একটা HLD ড্রাফট করি এবং কোনো নোটকে আগে লিখতে বলি, তার মানে এই না যে ওই নোটটা একদম ফার্স্টের দিকে থাকবে। আমি যদি পরবর্তীতে এমন একটা সেকশন লিখতে বলি যেটার অর্ডারিংটা আমার ওটার আগে ছিল, তাহলে ওটাকে ওটার আগের সেকশনের আগে রাখতে হবে। এই পজিশনগুলো সিরিয়াল ওয়াইজ ফলো হবে। তুমি এখন HLD ট্যাবের আন্ডারে যতগুলো ট্যাব আছে সবগুলোতে অর্ডারিং মেইনটেইন হচ্ছে কিনা সেটা ঠিক করো এবং universal_rules-এ এই জিনিসটাকে সেট করে দাও যাতে নেক্সট টাইম কোনো প্রবলেম না হয়।"*
+- **Agentic Log**:
+  - Added **Rule 72: Strict Serial Catalog Ordering of Notes Inside Every Tab** to [`chat/universal_rules.md`](universal_rules.md) (Category A + Rule Index + body).
+  - Updated [`engine/scripts/gdocs_notes/note_engine.py`](../engine/scripts/gdocs_notes/note_engine.py): added `parse_topic_tuple()` and `find_serial_insert_index()` so `run_topic_pipeline()` always inserts each note right before the first existing `HEADING_1` whose `(major, minor)` exceeds the target topic, scoped `next_h1_idx` to `HEADING_1` with `parse_topic_tuple(t) is not None`, reset inherited `HEADING_1` on body/callout/code paragraphs when inserting before a later `HEADING_1`, and added `serial_ok` verification in `verify_note()`.
+  - Created and executed [`engine/scripts/gdocs_notes/reorder_hld_tabs.py`](../engine/scripts/gdocs_notes/reorder_hld_tabs.py) to reorder `Distributed Systems` (`t.wtjk7egjht0y`: `1.1 -> 1.2 -> 1.6`, with Step 1 deep prose + Amdahl/USL graph + walkthrough) and `Traffic Ingress` (`t.a1nop1g6zmy9`: `2.2 -> 2.3 -> 2.4 -> 2.7`, with full Rule 68 expansion), and re-synced `#heading=` links in `Outline.` (`t.avot8g27g9t9`, 14 links) and `2. HLD` (`t.n5w6y293ippa`, 11 links) via `sync_written_to_outline_tabs.py`. (`Scaling Databases` `3.1` and `Messaging` `5.2` were already in serial order.)
+  - Verified live via `audit_all_tables_live.py`: `Distributed Systems` (`34` tables, `0` defects, `[(1, 1), (1, 2), (1, 6)]`) and `Traffic Ingress` (`45` tables, `0` defects, `[(2, 2), (2, 3), (2, 4), (2, 7)]`).
+  - Appended Session 218 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed Rule 72 is enforced in both `universal_rules.md` and `note_engine.py`, and all HLD tabs (`Distributed Systems`, `Traffic Ingress`, `Scaling Databases`, `Messaging`) and outline links are now in strict ascending serial order.
