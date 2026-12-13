@@ -32,7 +32,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 
 | Category | Topic | Rules |
 |---|---|---|
-| A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55 |
+| A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55, Rule 70 |
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66 |
@@ -110,6 +110,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 67 | Sync `Written` Status & `#heading=` Links Back to the Root `Outline.` Tab and Parent Overview Tabs | E |
 | 68 | **[MAJOR TOP-PRIORITY RULE]** Long-Form, Deep Descriptions Across EVERY Section (`1`–`20`), Repeated Re-Explanations & Multiple Examples | E |
 | 69 | Mandatory In-Depth Pillar / Tab Introduction Before the Catalog (Explain Every Term in the Tab Title First) | E |
+| 70 | Mandatory Pre-Write Rule-Read, Define Every Term Before Using It, & Automated `note_engine.py` Depth/Jargon Gate | A |
 
 ---
 
@@ -766,6 +767,18 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
   2. **Placement**: Always place this Pillar Overview **after** `HEADING_1` and **before** the Catalog `HEADING_2` + Catalog table so an absolute beginner understands the entire pillar's vocabulary before picking a topic.
   3. **Forward & Retroactive Scope**: Required on every new pillar tab and added to existing pillar tabs (`5. Messaging, Queues & Stream Processing`, `2. Traffic Ingress`, `1. Distributed Systems`, `3. Scaling Databases`).
 - **Enforcement**: Applies together with Rules 33, 55, 63, 64, and 68. Established by the user on 2026-12-13.
+
+### Rule 70: Mandatory Pre-Write Rule-Read, Define Every Term Before Using It, & Automated `note_engine.py` Depth/Jargon Gate
+- **Directive**: Never write any note or pillar overview from memory without first reading the active rules in `chat/universal_rules.md` AND passing the automated depth/jargon gate inside `engine/scripts/gdocs_notes/note_engine.py`. Furthermore, **every technical term** (such as `DMA`, `syscall`, `ISR`, `BGP`, `Anycast`, `ARP`, `IPIP`, `V8 isolate`, `quorum`, `idempotency`) **MUST be defined in plain everyday words right before or at the exact moment it is first used**—never dropped unexplained.
+- **Mandatory Practice**:
+  1. **Pre-Write Rule Read**: Before authoring any new note script (`topic_*.py`), read the Category A/C/D/E content rules (`Rules 27, 37, 45, 48, 58, 59, 60, 63, 64, 65, 66, 67, 68, 69, 70`) from `chat/universal_rules.md`.
+  2. **Define Every Term Before/When First Used**: If a beginner could ask *"What does that word mean?"*, immediately define it in plain English (`"X (which means ...)"`, `"Think of X as ..."`, or inside `Words you need:` / `4. Before you start: the basics`) before relying on it.
+  3. **Automated Code Gate (`rule68_70_content_gate` in `note_engine.py`)**: `run_topic_pipeline()` MUST automatically block (`sys.exit(1)`) any note before touching Google Docs if:
+     - Step `1` has `< 5` paragraphs or `< 350` words;
+     - Any narrative step (`2, 7, 8, 11, 12, 14, 15`) has `< 4` paragraphs/bullets or `< 180` words;
+     - Any table/code step (`3, 4, 5, 6, 9, 10, 13, 16–20`) has `< 2` prose paragraphs or `< 65` words; or
+     - Any Rule 48 hyphenation (`back-end` / `front-end`) appears.
+- **Enforcement**: Enforced automatically in Python by `note_engine.py` before every Batch 1 API write. Established by the user on 2026-12-13.
 
 ---
 
