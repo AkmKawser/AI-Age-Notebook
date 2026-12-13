@@ -5714,3 +5714,19 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 228 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Explained why `[[IMG_01]]` appeared, confirmed both `[[IMG_01]]` and the inherited `H2` shading/border are now removed live, and confirmed `audit_universal.py` now catches both across every tab.
+
+
+---
+
+## 📅 Session 229: Added Auto-Fix for Duplicate Image Placeholders & Inherited Shading, Plus Rule 75 Bug-to-Auditor Feedback Loop
+
+- **Timestamp**: 2026-12-13
+- **User Instruction**:
+  > *"যখনই আমি কোনো প্রবলেম ফিক্সের জন্য আপনাকে বলবো, তখনই আপনি ডিসাইড করবেন সেটা audit_rendering.py তে দেওয়া যায় কিনা। ওই ধরনের ফিক্সগুলোও কি অ্যাড করা যায় কিনা, যেন পরবর্তীতে এই ধরনের প্রবলেম আসলে audit_rendering.py সেটা ফিক্স করে ফেলতে পারে। এটার ক্ষেত্রে কি এমন কিছু ছিল কিনা? থাকলে সেটা অবশ্যই audit_rendering.py তে অ্যাড করেন, যেন পরবর্তীতে এই ধরনের ইস্যু আসলে এটা অটোমেটিক্যালি ফিক্স হয়ে যায়।"*
+- **Agentic Log**:
+  - Updated **Rule 75** in [`chat/universal_rules.md`](universal_rules.md) to mandate evaluating every user-reported fix for both detection **and** safe auto-fix inside `audit_universal.py` (Google Docs) and `audit_rendering.py` (Markdown).
+  - Upgraded [`engine/scripts/gdocs_notes/audit_universal.py`](../engine/scripts/gdocs_notes/audit_universal.py) so `--fix` / `audit_after_edit(..., auto_fix=True)` automatically deletes any duplicate `[[IMG_XX]]`/`[[HLD_REL_IMG]]` placeholder sitting immediately after an inline image (in addition to clearing inherited `NAVY_RGB` and `H2` shading/borderLeft bleed).
+  - Upgraded [`engine/scripts/audit_rendering.py`](../engine/scripts/audit_rendering.py) to also flag any stray `[[IMG_XX]]` / `[[HLD_REL_IMG]]` placeholder tags in Markdown files.
+  - Appended Session 229 to [`chat/chatLog.md`](chatLog.md), compiled `audit_universal.py` + `audit_rendering.py`, and ran `python engine/scripts/audit_rendering.py`.
+- **Agent Response**:
+  - Explained the split between `audit_rendering.py` (Markdown) and `audit_universal.py` (Google Docs), confirmed both auditors and Rule 75 now include this auto-fix loop, and verified all scripts compile and pass.

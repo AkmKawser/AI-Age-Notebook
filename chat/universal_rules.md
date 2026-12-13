@@ -407,8 +407,9 @@ _How every document must look and be checked before it is finished._
 - **Directive**: The repository maintains a unified Google Docs Universal Auditor at [`engine/scripts/gdocs_notes/audit_universal.py`](../engine/scripts/gdocs_notes/audit_universal.py) covering structure, serial order, visual formatting, navy-bleed prevention, depth, citations, grammar, and cross-tab `#heading=` links.
 - **Mandatory Practice**:
   1. **Research & Sync Every New Rule**: Whenever a new rule is added to `chat/universal_rules.md`, the agent **MUST** research whether it can be verified programmatically; if yes, the agent **MUST** add a corresponding check and `RULE_CHECKS` entry to `audit_universal.py` in the same session.
-  2. **Automatic Post-Write & Post-Edit Audit**: `note_engine.py` automatically runs `audit_universal.audit_after_edit(TAB_ID, auto_fix=True)` at the end of every note. Whenever any script edits even a single small section inside an existing note, it **MUST** call `audit_universal.audit_after_edit(tab_id, auto_fix=True)` right after the edit.
-  3. **Multi-Tab Sweep**: Use `python engine/scripts/gdocs_notes/audit_universal.py --all-tabs` (and `--fix` if needed) to verify all active HLD tabs together.
+  2. **Evaluate Every User-Reported Bug/Fix for Auditor Auto-Fix**: Whenever the user reports any formatting, rendering, or structural problem to fix, the agent **MUST** evaluate whether detection **and** safe auto-fix for that defect can be added to [`audit_universal.py`](../engine/scripts/gdocs_notes/audit_universal.py) (for Google Docs) and/or [`audit_rendering.py`](../engine/scripts/audit_rendering.py) (for Markdown), and implement them in the same session so the issue auto-fixes if it ever recurs.
+  3. **Automatic Post-Write & Post-Edit Audit**: `note_engine.py` automatically runs `audit_universal.audit_after_edit(TAB_ID, auto_fix=True)` at the end of every note. Whenever any script edits even a single small section inside an existing note, it **MUST** call `audit_universal.audit_after_edit(tab_id, auto_fix=True)` right after the edit.
+  4. **Multi-Tab Sweep**: Use `python engine/scripts/gdocs_notes/audit_universal.py --all-tabs` (and `--fix` if needed) to verify all active HLD tabs together.
 - **Enforcement**: Applies together with Rules 2, 36, 51, and 74. Established by the user on 2026-12-13.
 
 ---
