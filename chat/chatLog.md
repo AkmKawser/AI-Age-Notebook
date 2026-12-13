@@ -5730,3 +5730,18 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 229 to [`chat/chatLog.md`](chatLog.md), compiled `audit_universal.py` + `audit_rendering.py`, and ran `python engine/scripts/audit_rendering.py`.
 - **Agent Response**:
   - Explained the split between `audit_rendering.py` (Markdown) and `audit_universal.py` (Google Docs), confirmed both auditors and Rule 75 now include this auto-fix loop, and verified all scripts compile and pass.
+
+
+---
+
+## 📅 Session 230: Added the Relationship "Sentence Test" to Rule 71 & Fixed All Arrow Statements in `2. HLD` (`t.n5w6y293ippa`)
+
+- **Timestamp**: 2026-12-13
+- **User Instruction**:
+  > *"এখানে রিলেশনশিপটা আসলে হয় নাই। কারণটা হচ্ছে এখানে একটা অ্যারো দেওয়া আছে। অ্যারোটা কিন্তু বোথ ডিরেকশন হতে পারে, যেকোনো একটা সিঙ্গেল ডিরেকশন হতে পারে। একটা ডিরেকশন থেকে আরেকটা ডিরেকশনে যাওয়ার জন্য তাদের মধ্যে যে রিলেশনটা সেটার ডেসক্রিপশন অ্যাড করার কথা... যেমন ট্রাফিক ইনজেস্ট ইউজার রিকোয়েস্ট অ্যারাইভ ফার্স্ট হিয়ার। এখানে হিয়ার কোনটা?... এখানে তো সম্পূর্ণ রং রিলেশনশিপের যে ক্রাইটেরিয়াটা দেখানো হয়েছে এখানে, মাঝখানে যে লেখাটা সম্পূর্ণ রং। এটা তো হয় নাই। এটা ফিক্স করো এবং এখানে প্রথমত আগে বলো যে এখানে কোথায় ভুল হয়েছে। তারপর হচ্ছে এটার ফিক্সটা কিভাবে তুমি করবা তারপর সেটাকে ফিক্স করো এবং সেটাকে অবশ্যই ইউনিভার্সাল রুলসে অ্যাড করতে হবে।"*
+- **Agentic Log**:
+  - Updated **Rule 71** in [`chat/universal_rules.md`](universal_rules.md) to enforce the **Sentence Test** (`<Source Box> <arrow label> <Target Box>` must read as one grammatically complete, technically accurate, plain-English sentence—banning dangling pronouns like *"here"* or broken clauses like *"if missing in cache, reads from database"*).
+  - Updated [`engine/scripts/gdocs_notes/add_hld_root_relationship_map.py`](../engine/scripts/gdocs_notes/add_hld_root_relationship_map.py) with clean Sentence-Test arrow statements (`uses`, `sends requests toward`, `routes uncached writes toward`, `reduces read load on`, `offloads large files & search to`, `defines lock & consistency rules for`, `defines CAP & replication rules for`, `defines durability & fault rules for`), re-rendered `hld_pillars_rel_map.png` (`404.0x214.6pt`), and replaced the section in `2. HLD` (`t.n5w6y293ippa`).
+  - Verified with `audit_universal.py` (`PASS`, `Failures=0`), appended Session 230 to [`chat/chatLog.md`](chatLog.md), and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Explained the exact grammatical and technical mistake in the previous arrow labels, showed the Sentence-Test fix, confirmed the updated diagram is live in `2. HLD`, and confirmed Rule 71 is updated.
