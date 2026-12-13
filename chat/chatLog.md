@@ -5407,3 +5407,20 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 209 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed Pillar 5 Catalog + `5.2 Kafka Internals` are live and verified across `t.p30lrnph23z8`, `Outline.` (`t.avot8g27g9t9`), and `2. HLD` (`t.n5w6y293ippa`), and listed the remaining Pillar 5 topics (`5.1`, `5.3`–`5.7`) for the next pick.
+
+
+---
+
+## 📅 Session 210: Added Rule 69 (Tab-Opening Pillar Intro Before Catalog) & Inserted Into `Messaging, Queues & Stream Processing` (`t.p30lrnph23z8`)
+
+- **Timestamp**: 2026-12-13
+- **User Instruction**:
+  > *"প্রতিটা সেকশন শুরুর আগে সেই সেকশনে কোন বিষয় নিয়ে আলোচনা করা হবে তার ইন-ডেপথ ডিসকাশন কিন্তু নাই। যেমন, Messaging, Queues & Stream Processing ট্যাবে... মেসেজিং কি, কিউ কি, স্ট্রিম প্রসেসিং কি, এগুলো নিয়ে কিন্তু কোনো কথাই নেই শুরুতে... প্লিজ ইউনিভার্সাল রুলস টাকে মডিফাই করো এবং এই জিনিসগুলো অ্যাড করো।"*
+- **Agentic Log**:
+  - Added **Rule 69: Mandatory In-Depth Pillar / Tab Introduction Before the Catalog (Explain Every Term in the Tab Title First)** to [`chat/universal_rules.md`](universal_rules.md) (Category E + Rule Index table).
+  - Created reusable surgical script [`engine/scripts/gdocs_notes/insert_pillar5_intro.py`](../engine/scripts/gdocs_notes/insert_pillar5_intro.py) (**Rule 57**) and executed it on `--tab t.p30lrnph23z8` (`52` atomic requests, zero errors):
+    - Inserted **`Pillar Overview: Understanding Messaging, Queues & Stream Processing`** (`HEADING_2`) directly below `HEADING_1` and **above** the Pillar 5 Catalog (index `42`), explaining **Messaging**, **Queues**, **Stream Processing**, and how they fit together at **Rule 68** long-form depth with concrete examples, bold indigo markers (Rule 64), yellow highlights (Rule 58), and an amber `Key idea:` callout—without touching the Catalog or `5.2`.
+  - Verified live `verify_msg_intro_live.json` via `audit_all_tables_live.py` (`TOTAL TABLES IN TAB: 12 | BAD WIDTH (<690pt): 0 | MISSING HEADER BG: 0 | BAD HEADER TEXT STYLE: 0`).
+  - Appended Session 210 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed Rule 69 is saved in `chat/universal_rules.md` and the Pillar 5 Overview is live in `t.p30lrnph23z8`, and asked if they'd like the same Pillar Overview added to `Traffic Ingress`, `Distributed Systems`, and `Scaling Databases` next.
