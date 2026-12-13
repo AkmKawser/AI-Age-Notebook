@@ -255,6 +255,75 @@ def para_text(el) -> str:
     return "".join(r.get("textRun", {}).get("content", "") for r in el.get("paragraph", {}).get("elements", [])).rstrip("\n")
 
 
+def parse_topic_tuple(code_str: str):
+    m = re.match(r"^(\d+)\.(\d+)\b", code_str.strip())
+    return (int(m.group(1)), int(m.group(2))) if m else None
+
+
+def find_serial_insert_index(body: list, topic_code: str) -> int:
+    """Rule 72: insert immediately before the first existing H1 with a greater catalog number, or at tail."""
+    target = parse_topic_tuple(topic_code)
+    if target is not None:
+        for el in body:
+            if "paragraph" in el:
+                st = el["paragraph"].get("paragraphStyle", {}).get("namedStyleType", "")
+                if st == "HEADING_1":
+                    existing = parse_topic_tuple(para_text(el))
+                    if existing is not None and existing > target:
+                        return el["startIndex"]
+    return body[-1]["endIndex"] - 1
+
+
+def rule68_70_content_gate(ops: list, topic_code: str):
+    """Automated pre-flight Rule 68 & Rule 70 depth/jargon gate before touching Google Docs."""
+    rules_path = Path(__file__).resolve().parents[2] / "chat" / "universal_rules.md"
+    if not rules_path.exists():
+        print(f"[{topic_code}] BLOCKED: {rules_path} missing!", file=sys.stderr)
+        sys.exit(1)
+
+    steps = {}
+    cur_step = None
+    for op in ops:
+        if op.get("op") == "heading" and str(op.get("level")) == "2":
+            m = re.match(r"^(\d+)\.\s+", op.get("text", "").strip())
+            if m:
+                cur_step = int(m.group(1))
+                steps[cur_step] = {"paras": 0, "words": 0, "text": []}
+        elif cur_step is not None:
+            if op.get("op") == "rich-text":
+                txt = "".join(r.get("text", "") for r in op.get("runs", [])).strip()
+                if txt and not txt.startswith("Diagram "):
+                    steps[cur_step]["paras"] += 1
+                    steps[cur_step]["words"] += len(txt.split())
+                    steps[cur_step]["text"].append(txt)
+            elif op.get("op") == "insert-table":
+                for row in op.get("table_data", []):
+                    for cell in row:
+                        steps[cur_step]["words"] += len(str(cell).split())
+
+    errors = []
+    narrative_steps = {1, 2, 7, 8, 11, 12, 14, 15}
+    for s in range(1, 21):
+        info = steps.get(s)
+        if not info:
+            errors.append(f"Step {s} missing")
+            continue
+        if s == 1 and (info["paras"] < 5 or info["words"] < 350):
+            errors.append(f"Step 1 too short ({info['paras']} paras, {info['words']} words; min 5 paras / 350 words)")
+        elif s in narrative_steps and (info["paras"] < 4 or info["words"] < 180):
+            errors.append(f"Step {s} too short ({info['paras']} paras, {info['words']} words; min 4 paras / 180 words)")
+        elif s not in narrative_steps and (info["paras"] < 2 or info["words"] < 65):
+            errors.append(f"Step {s} too short ({info['paras']} paras, {info['words']} words; min 2 paras / 65 words)")
+        joined = " ".join(info["text"])
+        if re.search(r"\b(back[\s-]end|front[\s-]end|full[\s-]stack)\b", joined, re.I):
+            errors.append(f"Step {s} violates Rule 48 hyphenation")
+
+    if errors:
+        print(f"[{topic_code}] RULE 68/70 CONTENT GATE FAILED:\n  - " + "\n  - ".join(errors), file=sys.stderr)
+        sys.exit(1)
+    print(f"[{topic_code}] Rule 68/70 Content Gate PASSED across all 20 steps.", flush=True)
+
+
 def run_topic_pipeline(
     slug: str,
     heading_title: str,
@@ -286,11 +355,12 @@ def run_topic_pipeline(
             print(f"[{topic_code}] Heading '{heading_title}' already exists in live doc! Aborting duplicate insert.", file=sys.stderr)
             sys.exit(1)
 
-    start_index = body_pre[-1]["endIndex"] - 1
-    print(f"[{topic_code}] Live tail insertion index: {start_index}", flush=True)
+    start_index = find_serial_insert_index(body_pre, topic_code)
+    print(f"[{topic_code}] Serial insertion index (Rule 72): {start_index}", flush=True)
 
     # 3. Batch 1: Build & execute text + rich styling + tables
     builder = build_note_fn()
+    rule68_70_content_gate(builder.ops, topic_code)
     ops_path = SCRATCH / f"note_{slug}_pass1_ops.json"
     ops_path.write_text(json.dumps(builder.ops, indent=2), encoding="utf-8")
     print(f"[{topic_code}] Batch 1: executing {len(builder.ops)} ops at {start_index}...", flush=True)
@@ -303,15 +373,21 @@ def run_topic_pipeline(
     body1 = d1.get("body", d1).get("content", [])
 
     sec_idx, h1_hid = None, None
+    next_h1_idx = len(body1)
     for i, el in enumerate(body1):
-        if "paragraph" in el and para_text(el).strip() == heading_title:
-            sec_idx = i
-            h1_hid = el["paragraph"].get("paragraphStyle", {}).get("headingId")
-            break
+        if "paragraph" in el:
+            st = el["paragraph"].get("paragraphStyle", {}).get("namedStyleType", "")
+            t = para_text(el).strip()
+            if sec_idx is None and t == heading_title:
+                sec_idx = i
+                h1_hid = el["paragraph"].get("paragraphStyle", {}).get("headingId")
+            elif sec_idx is not None and i > sec_idx and st == "HEADING_1" and parse_topic_tuple(t) is not None:
+                next_h1_idx = i
+                break
     assert sec_idx is not None and h1_hid, f"Could not find live H1 or headingId for {heading_title}"
 
     b2_ops = []
-    for el in body1[sec_idx:]:
+    for idx_b, el in enumerate(body1[sec_idx:next_h1_idx], sec_idx):
         if "paragraph" not in el:
             continue
         p = el["paragraph"]
@@ -322,14 +398,38 @@ def run_topic_pipeline(
             r.get("textRun", {}).get("textStyle", {}).get("weightedFontFamily", {}).get("fontFamily") == "Consolas"
             for r in p["elements"]
         )
-        if st == "HEADING_1":
+        if idx_b == sec_idx:
             b2_ops.append(make_raw_para_style(s, e, shading_rgb=NAVY_RGB))
         elif st == "HEADING_2":
             b2_ops.append(make_raw_para_style(s, e, shading_rgb=H2_BG_RGB, border_left=H2_BORDER))
-        elif txt.startswith(("Key idea:", "Caution:", "Where the analogy breaks:")):
-            b2_ops.append(make_raw_para_style(s, e, shading_rgb=CALLOUT_BG_RGB, border_left=CALLOUT_BORDER))
-        elif is_code:
-            b2_ops.append(make_raw_para_style(s, e, shading_rgb=CODE_BG_RGB, border_left=CODE_BORDER))
+        else:
+            # Rule 72 safety: reset any inherited HEADING_1 + NAVY_RGB shading from inserting before a later H1
+            if st == "HEADING_1":
+                b2_ops.append({
+                    "op": "raw",
+                    "raw_request": {
+                        "updateParagraphStyle": {
+                            "range": {"startIndex": s, "endIndex": e, "tabId": TAB_ID},
+                            "paragraphStyle": {"namedStyleType": "NORMAL_TEXT"},
+                            "fields": "namedStyleType,shading,borderLeft",
+                        }
+                    },
+                })
+            if txt.startswith(("Key idea:", "Caution:", "Where the analogy breaks:")):
+                b2_ops.append(make_raw_para_style(s, e, shading_rgb=CALLOUT_BG_RGB, border_left=CALLOUT_BORDER))
+            elif is_code:
+                b2_ops.append(make_raw_para_style(s, e, shading_rgb=CODE_BG_RGB, border_left=CODE_BORDER))
+            elif p.get("paragraphStyle", {}).get("shading"):
+                b2_ops.append({
+                    "op": "raw",
+                    "raw_request": {
+                        "updateParagraphStyle": {
+                            "range": {"startIndex": s, "endIndex": e, "tabId": TAB_ID},
+                            "paragraphStyle": {},
+                            "fields": "shading,borderLeft",
+                        }
+                    },
+                })
 
     # Catalog update: Topic cell -> H1 URL, Status cell -> bold green Written
     tables1 = [el for el in body1 if "table" in el]
@@ -377,24 +477,39 @@ def run_topic_pipeline(
         print(f"[{topic_code}] Image [{idx}/{len(img_tasks)}] {tag} -> {fname_by_num[tag]} at {s}", flush=True)
         time.sleep(2.5)
 
-    # 6. Final verification read (Rule 51)
+    # 6. Final verification read (Rule 51) + Unified Universal Audit (Rule 75)
     final_json = SCRATCH / f"verify_{slug}_final.json"
     dump_live(final_json)
-    return verify_note(final_json, heading_title, topic_code, catalog_table_idx, catalog_row_idx, expected_tables, len(diagram_specs))
+    ok = verify_note(final_json, heading_title, topic_code, catalog_table_idx, catalog_row_idx, expected_tables, len(diagram_specs))
+    import audit_universal
+    audit_universal.audit_after_edit(TAB_ID, auto_fix=True)
+    return ok
 
 
 def verify_note(json_path: Path, heading_title: str, topic_code: str, cat_tbl_idx: int, cat_row_idx: int, exp_tables: int, exp_imgs: int):
     d = load_json(json_path)
     body = d.get("body", d).get("content", [])
     start_idx = None
+    next_h1_idx = len(body)
     h1_shaded = False
+    all_h1_codes = []
     for i, el in enumerate(body):
-        if "paragraph" in el and para_text(el).strip() == heading_title:
-            start_idx = i
-            h1_shaded = bool(el["paragraph"].get("paragraphStyle", {}).get("shading"))
-            break
+        if "paragraph" in el:
+            st = el["paragraph"].get("paragraphStyle", {}).get("namedStyleType", "")
+            t = para_text(el).strip()
+            if st == "HEADING_1":
+                ct = parse_topic_tuple(t)
+                if ct is not None:
+                    all_h1_codes.append(ct)
+            if start_idx is None and t == heading_title:
+                start_idx = i
+                h1_shaded = bool(el["paragraph"].get("paragraphStyle", {}).get("shading"))
+            elif start_idx is not None and i > start_idx and st == "HEADING_1" and parse_topic_tuple(t) is not None:
+                next_h1_idx = i
+                break
     assert start_idx is not None, f"{heading_title} missing in final dump!"
-    sec = body[start_idx:]
+    sec = body[start_idx:next_h1_idx]
+    serial_ok = (all_h1_codes == sorted(all_h1_codes))
 
     steps = []
     h2_styled = 0
@@ -451,8 +566,9 @@ def verify_note(json_path: Path, heading_title: str, topic_code: str, cat_tbl_id
         and c_num == topic_code
         and c_status == "Written"
         and has_hlink
+        and serial_ok
     )
-    print(f"[{topic_code}] VERIFY -> h1={h1_shaded}, steps={len(steps)}, h2_styled={h2_styled}, imgs={len(imgs)}, tbls={len(tbl_indices)}, blank_err={len(missing_blank)}, narrow={narrow}, bugs={len(first_bugs)}, r48={len(rule48)}, status={c_status}, hlink={has_hlink} => {'PASS' if ok else 'FAIL'}", flush=True)
+    print(f"[{topic_code}] VERIFY -> h1={h1_shaded}, steps={len(steps)}, h2_styled={h2_styled}, imgs={len(imgs)}, tbls={len(tbl_indices)}, blank_err={len(missing_blank)}, narrow={narrow}, bugs={len(first_bugs)}, r48={len(rule48)}, status={c_status}, hlink={has_hlink}, serial={serial_ok} => {'PASS' if ok else 'FAIL'}", flush=True)
     if not ok:
         print(f"FAIL DETAILS for {topic_code}: leftover={leftover}, rule48={rule48}, links={c_links}", file=sys.stderr)
         sys.exit(1)

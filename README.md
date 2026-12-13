@@ -18,27 +18,38 @@ The repository is organized into distinct operational and domain subsystems:
 
 1. **`architecture/`**: Comprehensive system design blueprints, sequence interaction models, canonical filesystem topology specifications ([`architecture/folderstructure.md`](architecture/folderstructure.md)), and the vector animation style guide ([`architecture/diagram_style_guide.md`](architecture/diagram_style_guide.md)).
 2. **`animated_images/`**: Standalone animated vector SVGs complying with Rule 17 (e.g., [`animated_images/ui-api-backend-flow.svg`](animated_images/ui-api-backend-flow.svg) and [`animated_images/checkout-sequence-diagram.svg`](animated_images/checkout-sequence-diagram.svg)).
-3. **`engine/`**: Autonomous execution engine, leaf discovery algorithms, multi-source data ingestion pipelines (Books, Courses, Random), and rendering audit tooling ([`engine/scripts/audit_rendering.py`](engine/scripts/audit_rendering.py)).
-4. **`chat/`**: Permanent governance invariants ([`chat/universal_rules.md`](chat/universal_rules.md)) and full-fidelity chronological session transcript ([`chat/chatLog.md`](chat/chatLog.md)).
+3. **`engine/`**: Autonomous execution engine, leaf discovery algorithms, multi-source data ingestion pipelines (Books, Courses, Random), Markdown rendering audit ([`engine/scripts/audit_rendering.py`](engine/scripts/audit_rendering.py)), and the Google Docs HLD pipeline (`engine/scripts/gdocs_notes/`: `note_engine.py`, `claude_icon_tiles.py`, `audit_universal.py`, `sync_written_to_outline_tabs.py`).
+4. **`chat/`**: Permanent governance invariants ([`chat/universal_rules.md`](chat/universal_rules.md) — Rules 1–75) and full-fidelity chronological session transcript ([`chat/chatLog.md`](chat/chatLog.md)).
 5. **`topics/`**: Domain knowledge root hosting all learning topics (Fundamentals, LLD, HLD), structured into modular leaf nodes with standardized `Data_Ingestion/`, `template/`, and `output/` directories.
 6. **`index.md`**: Master navigation catalog indexing all topics, query deliverables, and versioned notes across the project ([`index.md`](index.md)).
 7. **`topics/outline/outline.md`**: Consolidated universal topic curriculum outline covering all system design tracks ([`topics/outline/outline.md`](topics/outline/outline.md)).
+
+### 🔄 End-to-End Google Docs HLD Pipeline Architecture
+
+Every HLD study note and pillar tab flows through a single closed-loop pipeline governed by [`chat/universal_rules.md`](chat/universal_rules.md):
+
+1. **Governance (`chat/universal_rules.md`)**: Defines formatting, beginner-first plain English (Rule 63, Rule 70), grammar/punctuation (Rule 73), diagram aesthetics (Rule 49, Section 3.4), and strict serial ordering (Rule 72). Whenever a new rule is added, it is researched and synced into `audit_universal.py`'s `RULE_CHECKS` registry (Rule 75).
+2. **Visual Rendering (`claude_icon_tiles.py`)**: Renders 2048px Retina Icon-Tile diagrams and mathematical curve graphs scaled to `<= 411x288pt` (Rule 49).
+3. **Serial Write & Style Engine (`note_engine.py`)**: Inserts notes in strict ascending serial order (`find_serial_insert_index`), enforces depth/jargon gates (Rules 68 & 70), resets any inherited `HEADING_1` + `NAVY_RGB` shading bleed (Rule 74), applies `698pt` full-width tables (Rule 56), and embeds diagrams.
+4. **Unified Universal Audit (`audit_universal.py`)**: Runs automatically after every full note or single-section edit (`audit_after_edit`) and across all tabs (`--all-tabs --fix`) to verify structure, serial order, visual formatting, zero navy bleed, depth, citations, grammar, and live `#heading=` links.
+5. **Cross-Tab Sync & Logging (`sync_written_to_outline_tabs.py` + `chat/chatLog.md`)**: Syncs `Written` status and live `#heading=` hyperlinks back to `Outline.` and `2. HLD` (Rule 67), then records every session in `chat/chatLog.md` (Rule 1).
 
 ```mermaid
 flowchart TD
     User(["User Queries & Instructions"]) <--> Agent(["AI Agent Core"])
     
     subgraph Control_Plane ["Control Plane & Operations"]
-        Rules["chat/universal_rules.md (23 Operational Invariants)"]
+        Rules["chat/universal_rules.md (Rules 1-75)"]
         ChatLog["chat/chatLog.md (Full-Fidelity Activity Log)"]
         Nav["index.md & topics/outline/outline.md (Master Catalogs)"]
         StyleGuide["architecture/diagram_style_guide.md (Vector Animation Standards)"]
     end
     
-    subgraph Execution_Engine ["Project Engine (engine/engine.md)"]
-        Scaffold["Autonomous Leaf Scaffolder"]
-        Ingestion["Two-Tier Book RAG & Resource Ingestion"]
-        Auditor["audit_rendering.py (Zero-Tolerance Rendering Auditor)"]
+    subgraph Execution_Engine ["Project Engine (engine/)"]
+        GDocsEngine["gdocs_notes/note_engine.py + claude_icon_tiles.py"]
+        UnivAudit["gdocs_notes/audit_universal.py (4-Layer Rule Gate + --fix)"]
+        SyncTabs["gdocs_notes/sync_written_to_outline_tabs.py"]
+        Auditor["audit_rendering.py (Markdown Rendering Auditor)"]
     end
     
     subgraph Visual_Assets ["Animated Vectors (animated_images/)"]
@@ -46,14 +57,17 @@ flowchart TD
         SVGSeq["checkout-sequence-diagram.svg"]
     end
 
-    subgraph Knowledge_Domain ["Topics Hierarchy (topics/)"]
+    subgraph Knowledge_Domain ["Topics Hierarchy (topics/ & Google Docs)"]
         Fundamentals["0.FUNDAMENTALS/ (Requirements, Modeling, Frameworks, API, Networking)"]
         LLD["1.LLD/ (DESIGN_PATTERNS & Object-Oriented Modeling)"]
-        HLD["2.HLD/ (HLD_Overview & Distributed Systems)"]
+        HLD["2.HLD/ & Google Docs Pillar Tabs"]
     end
 
     Agent --> Control_Plane
     Agent --> Execution_Engine
+    Rules -. "Rule 75: sync auditable rules" .-> UnivAudit
+    GDocsEngine --> UnivAudit
+    UnivAudit --> SyncTabs
     Execution_Engine --> Visual_Assets
     Execution_Engine --> Knowledge_Domain
 ```
