@@ -790,8 +790,15 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
      - **Logical Flow Layout (Never Forced Numerical Order)**: Position nodes top-to-bottom strictly by **actual conceptual dependency or request flow** (e.g., GeoDNS -> Edge/WAF -> Rate Limit -> L4/L7 -> Hashing -> Health Checks), NOT by `2.1, 2.2, ...` numbers.
      - **Crisp Readable Labels on Top Layer**: Draw directed arrows (solid for `uses`/`drives`/`feeds`; dashed for `alternative to`) and render **all edge labels on the top SVG layer** with generous row spacing and white halos so **no text ever hides behind a box or collides with a line**.
   3. **`Why they are related:`** and **`How they connect:`**: Two clear paragraphs (Rule 63 plain English + Rule 64 bold indigo labels) explaining how the topics chain together from start to finish.
+- **Exact Technical Build Recipe (`render_rel_graph` in `engine/scripts/gdocs_notes/replace_claude_relationship_graphs.py`)**:
+  1. **3-Layer SVG Stack (Arrows -> Nodes -> Top-Layer Labels)**:
+     - **Layer 1 (Bottom — Directed Arrows)**: `#334155` `2.6px` lines or quadratic Bezier curves (`Q` control point offset when routing around a node) with `#rel_ah` arrowhead markers (`14x11`). Use solid lines for `uses`/`drives`/`feeds`/`enforces`/`streams into` and `stroke-dasharray="6 5"` for `alternative to`/`pairs with`/`runs on`.
+     - **Layer 2 (Middle — Pastel Topic Nodes)**: Crisp `rx="3"` rectangles (`46px` tall, `220–270px` wide) with `2.8px` border and `16.5px` `font-weight="600"` centered label using the 5 exact palettes: Purple (`#F3E8FF`/`#7C3AED`/`#5B21B6`), Teal (`#CCFBF1`/`#0F766E`/`#115E59`), Blue (`#DBEAFE`/`#1D4ED8`/`#1E40AF`), Amber (`#FEF3C7`/`#B45309`/`#92400E`), Green (`#DCFCE7`/`#15803D`/`#166534`).
+     - **Layer 3 (Top — Readable Edge Labels)**: Render ALL edge verb labels **last** (after all arrows and boxes) at `14.5px` bold (`#1E293B`) with `paint-order="stroke" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round"` so every label stays 100% crisp and never hides behind a box or line.
+  2. **Logical Top-Down Layout (Zero Numeric Prefixes)**: Omit `1.1`/`2.1` numbers inside the relationship boxes and place rows (`~120px` vertical spacing) strictly by real conceptual dependency or packet flow (`1024px` wide canvas).
+  3. **2x High-DPI Render (`Rule 49`)**: Pass to `claude_icon_tiles.render_icon_tile_specs()` (`device_scale_factor=2`, `2048px` wide PNG, DPI scaled to `<= 410x285pt` centered in Google Docs).
 - **Forward & Retroactive Scope**: Required on every new pillar tab and added to all active HLD tabs (`1. Distributed Systems`, `2. Traffic Ingress`, `3. Scaling Databases`, `5. Messaging, Queues & Stream Processing`).
-- **Enforcement**: Applies together with Rules 35, 42, 49, 54, and 69. Established by the user on 2026-12-13.
+- **Enforcement**: Applies together with Rules 35, 42, 49, 54, and 69. Established and refined by the user on 2026-12-13.
 
 ---
 

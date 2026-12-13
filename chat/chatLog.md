@@ -5515,3 +5515,19 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 215 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed Rule 71 and all 4 relationship graphs are updated with true logical flow, larger fonts, and top-layer crisp edge labels.
+
+
+---
+
+## 📅 Session 216: Documented Exact 3-Layer Relationship Graph Build Recipe Inside Rule 71 (`universal_rules.md`)
+
+- **Timestamp**: 2026-12-13
+- **User Instruction**:
+  > *"যেটা করেছো সেটাকে universal_rules.md তে আপডেট করো। কিভাবে ডায়াগ্রামগুলো তুমি ফাইনালি এরকম বানাইলা সেই জিনিসগুলো universal_rules.md তে সুন্দরভাবে অ্যাড করো।"*
+- **Agentic Log**:
+  - Updated **Rule 71** in [`chat/universal_rules.md`](universal_rules.md) with the exact technical build recipe used in [`engine/scripts/gdocs_notes/replace_claude_relationship_graphs.py`](../engine/scripts/gdocs_notes/replace_claude_relationship_graphs.py):
+    - **3-Layer SVG Stack**: Layer 1 Arrows (`#334155`, `2.6px`, solid & `6 5` dashed) -> Layer 2 Pastel Topic Nodes (`46px` tall, `rx="3"`, `16.5px` semi-bold, 5 exact color palettes) -> Layer 3 Top-Layer Edge Labels (`14.5px` bold with `11px` white halo).
+    - **Logical Top-Down Flow**: Zero numeric prefixes inside boxes; `~120px` row spacing by real conceptual/traffic dependency (`1024px` canvas -> `2x` `2048px` PNG with Rule 49 DPI scaling).
+  - Appended Session 216 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (passed, uncommitted per **Rule 28**).
+- **Agent Response**:
+  - Confirmed Rule 71 in `chat/universal_rules.md` now includes the full step-by-step technical recipe for building future relationship diagrams identically.
