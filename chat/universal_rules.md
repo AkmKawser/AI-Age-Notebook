@@ -36,7 +36,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66 |
-| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68 |
+| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61 |
 
 | Rule | Title | Category |
@@ -109,6 +109,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 66 | Extra Mathematical, Graph & Curve Diagrams Where Concepts Require Them (Beyond the 9 Baseline Diagrams) | D |
 | 67 | Sync `Written` Status & `#heading=` Links Back to the Root `Outline.` Tab and Parent Overview Tabs | E |
 | 68 | **[MAJOR TOP-PRIORITY RULE]** Long-Form, Deep Descriptions Across EVERY Section (`1`–`20`), Repeated Re-Explanations & Multiple Examples | E |
+| 69 | Mandatory In-Depth Pillar / Tab Introduction Before the Catalog (Explain Every Term in the Tab Title First) | E |
 
 ---
 
@@ -753,6 +754,18 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
      - **All future notes** MUST be written at this long-form depth from the start.
      - **All existing notes** across the Google Doc (`1.1`, `1.2`, `1.6` in `Distributed Systems`; `2.2`, `2.3`, `2.4`, `2.7` in `Traffic Ingress`; `3.1` in `Scaling Databases`; plus `1.3` & `2.1`–`2.10` in `Security and IAM`) must be upgraded to this standard (with **Rule 21** HITL approval before replacing existing Google Doc text).
 - **Enforcement**: This is the **#1 highest-priority content quality rule**, overriding brevity instincts and working alongside Rules 27, 37, 63, 64, 65, and 66. Established by the user on 2026-12-13.
+
+### Rule 69: Mandatory In-Depth Pillar / Tab Introduction Before the Catalog (Explain Every Term in the Tab Title First)
+- **Directive**: Never jump straight into a tab's Catalog table or first topic without first teaching the core meaning of the tab's own title! Immediately below the tab's `HEADING_1` banner (and **above** the Catalog table), every pillar/category tab MUST include a dedicated, long-form **`Pillar Overview: Understanding <Tab Title>`** (`HEADING_2`) introduction.
+- **Mandatory Practice**:
+  1. **Unpack Every Term in the Tab Title**: Break down each key word/concept in the tab's title in plain everyday English (Rule 63) at **Rule 68** long-form depth with bold indigo ordering markers (Rule 64). For example, in `5. Messaging, Queues & Stream Processing`, thoroughly explain:
+     - `First, What Messaging Is` (async event/message passing vs. synchronous HTTP calls).
+     - `Second, What a Queue Is` (buffers, producers, consumers, work distribution, absorbing spikes).
+     - `Third, What Stream Processing Is` (continuous real-time event processing, windows, and aggregations vs. batch jobs).
+     - `Fourth, How All Three Fit Together` (showing how they cooperate in real systems with 2–3 concrete examples) + an amber **`Key idea:`** callout.
+  2. **Placement**: Always place this Pillar Overview **after** `HEADING_1` and **before** the Catalog `HEADING_2` + Catalog table so an absolute beginner understands the entire pillar's vocabulary before picking a topic.
+  3. **Forward & Retroactive Scope**: Required on every new pillar tab and added to existing pillar tabs (`5. Messaging, Queues & Stream Processing`, `2. Traffic Ingress`, `1. Distributed Systems`, `3. Scaling Databases`).
+- **Enforcement**: Applies together with Rules 33, 55, 63, 64, and 68. Established by the user on 2026-12-13.
 
 ---
 
