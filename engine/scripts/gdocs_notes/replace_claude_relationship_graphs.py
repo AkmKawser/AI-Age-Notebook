@@ -62,9 +62,15 @@ def render_rel_graph(nodes, edges, w=1024, h=640):
             lx, ly = (x1 + x2) / 2, (y1 + y2) / 2
 
         if label:
+            lines = label.split("|")
+            start_y = ly - (len(lines) - 1) * 7.5 + 4
+            tspans = "".join(
+                f'<tspan x="{lx:.1f}" dy="{0 if i == 0 else 16}">{ln}</tspan>'
+                for i, ln in enumerate(lines)
+            )
             label_parts.append(
-                f'<text x="{lx:.1f}" y="{ly + 5:.1f}" text-anchor="middle" font-family=\'{FONT}\' font-size="14.5" font-weight="700" '
-                f'fill="#1E293B" paint-order="stroke" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round">{label}</text>'
+                f'<text x="{lx:.1f}" y="{start_y:.1f}" text-anchor="middle" font-family=\'{FONT}\' font-size="13" font-weight="700" '
+                f'fill="#1E293B" paint-order="stroke" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round">{tspans}</text>'
             )
 
     # Layer 2: Node boxes (crisp, high-legibility 16.5px text)
@@ -79,107 +85,107 @@ def render_rel_graph(nodes, edges, w=1024, h=640):
 def build_p1_ds_graph():
     """Logical flow: Distributed Systems -> Scaling/Latency/Capacity -> CAP/Consistency -> Clocks/Quorums -> Consensus."""
     nodes = [
-        ("ds",    512, 42,  250, 46, "blue",   "Distributed Systems"),
-        ("scale", 200, 158, 250, 46, "blue",   "Scaling (Amdahl & USL)"),
-        ("lat",   512, 158, 230, 46, "teal",   "Tail Latency (p99)"),
-        ("capm",  824, 158, 220, 46, "teal",   "Capacity & SLA Math"),
-        ("avail", 200, 276, 250, 46, "teal",   "Availability & RPO/RTO"),
-        ("cap",   512, 276, 230, 46, "purple", "CAP & PACELC"),
-        ("cons",  512, 394, 240, 46, "purple", "Consistency Models"),
-        ("clk",   824, 394, 240, 46, "amber",  "Clocks & Ordering"),
-        ("quor",  330, 512, 250, 46, "green",  "Quorums & Fencing"),
-        ("raft",  700, 512, 250, 46, "green",  "Raft / Paxos / BFT"),
+        ("ds",    512, 46,  250, 46, "blue",   "Distributed Systems"),
+        ("scale", 185, 176, 250, 46, "blue",   "Scaling (Amdahl & USL)"),
+        ("lat",   512, 176, 230, 46, "teal",   "Tail Latency (p99)"),
+        ("capm",  839, 176, 220, 46, "teal",   "Capacity & SLA Math"),
+        ("avail", 185, 310, 250, 46, "teal",   "Availability & RPO/RTO"),
+        ("cap",   512, 310, 230, 46, "purple", "CAP & PACELC"),
+        ("cons",  512, 444, 240, 46, "purple", "Consistency Models"),
+        ("clk",   839, 444, 240, 46, "amber",  "Clocks & Ordering"),
+        ("quor",  310, 578, 250, 46, "green",  "Quorums & Fencing"),
+        ("raft",  710, 578, 250, 46, "green",  "Raft / Paxos / BFT"),
     ]
     edges = [
-        ("ds", "scale", "grows via", False, 0),
-        ("ds", "lat", "adds network", False, 0),
-        ("ds", "capm", "sized by", False, 0),
-        ("scale", "avail", "improves", False, 0),
-        ("avail", "cap", "forces choice", False, 0),
-        ("lat", "cap", "drives", False, 0),
-        ("cap", "cons", "selects", False, 0),
-        ("cons", "clk", "needs order", False, 0),
-        ("cons", "quor", "enforced by", False, 0),
-        ("clk", "raft", "supports", False, 0),
-        ("quor", "raft", "used inside", False, 0),
+        ("ds", "scale", "grows to handle|more users via", False, 0),
+        ("ds", "lat", "introduces network|delays to", False, 0),
+        ("ds", "capm", "must be sized|upfront using", False, 0),
+        ("scale", "avail", "increases uptime|& supports", False, 0),
+        ("avail", "cap", "creates trade-offs|under", False, 0),
+        ("lat", "cap", "guides normal-mode|choices in", False, 0),
+        ("cap", "cons", "determines which|guarantees fit in", False, 0),
+        ("cons", "clk", "needs event|timestamps from", False, 0),
+        ("cons", "quor", "is enforced across|replicas by", False, 0),
+        ("clk", "raft", "helps order log|entries inside", False, 0),
+        ("quor", "raft", "forms the voting|core of", False, 0),
     ]
-    return render_rel_graph(nodes, edges, w=1024, h=564)
+    return render_rel_graph(nodes, edges, w=1024, h=632)
 
 
 def build_p2_ingress_graph():
     """Logical packet flow from user to backend: GeoDNS -> Edge CDN / WAF -> Rate Limit / Gateway -> L4/L7 -> Hashing -> Health."""
     nodes = [
-        ("dns",  512, 42,  240, 46, "blue",   "GeoDNS & Anycast"),
-        ("cdn",  260, 162, 250, 46, "blue",   "CDNs & Edge Workers"),
-        ("waf",  764, 162, 250, 46, "amber",  "DDoS, WAF & Bots"),
-        ("rate", 260, 282, 270, 46, "amber",  "Rate Limit & Shedding"),
-        ("gw",   764, 282, 250, 46, "purple", "API Gateway vs. Mesh"),
-        ("lb",   512, 402, 250, 46, "teal",   "L4 vs. L7 & DSR"),
-        ("hash", 260, 522, 270, 46, "teal",   "P2C & Consistent Hash"),
-        ("hlth", 764, 522, 250, 46, "green",  "Health & Failover"),
+        ("dns",  512, 46,  240, 46, "blue",   "GeoDNS & Anycast"),
+        ("cdn",  250, 178, 250, 46, "blue",   "CDNs & Edge Workers"),
+        ("waf",  774, 178, 250, 46, "amber",  "DDoS, WAF & Bots"),
+        ("rate", 250, 312, 270, 46, "amber",  "Rate Limit & Shedding"),
+        ("gw",   774, 312, 250, 46, "purple", "API Gateway vs. Mesh"),
+        ("lb",   512, 446, 250, 46, "teal",   "L4 vs. L7 & DSR"),
+        ("hash", 250, 580, 270, 46, "teal",   "P2C & Consistent Hash"),
+        ("hlth", 774, 580, 250, 46, "green",  "Health & Failover"),
     ]
     edges = [
-        ("dns", "cdn", "routes to nearest", False, 0),
-        ("dns", "waf", "scrubbed by", False, 0),
-        ("cdn", "rate", "enforces quota", False, 0),
-        ("waf", "gw", "passes clean", False, 0),
-        ("rate", "lb", "protects", False, 0),
-        ("gw", "lb", "runs on L7", True, 0),
-        ("lb", "hash", "picks backend", False, 0),
-        ("lb", "hlth", "checks", False, 0),
-        ("hlth", "hash", "updates pool", False, 0),
+        ("dns", "cdn", "routes users to|the closest", False, 0),
+        ("dns", "waf", "sends incoming|traffic through", False, 0),
+        ("cdn", "rate", "blocks abuse|early using", False, 0),
+        ("waf", "gw", "forwards clean|traffic to", False, 0),
+        ("rate", "lb", "protects backend|servers behind", False, 0),
+        ("gw", "lb", "performs routing|on top of", True, 0),
+        ("lb", "hash", "picks a healthy|server using", False, 0),
+        ("lb", "hlth", "monitors server|health via", False, 0),
+        ("hlth", "hash", "removes dead|servers from", False, 0),
     ]
-    return render_rel_graph(nodes, edges, w=1024, h=574)
+    return render_rel_graph(nodes, edges, w=1024, h=634)
 
 
 def build_p3_db_graph():
     """Logical storage flow: SQL vs. NoSQL -> Storage Engines -> Replication -> Sharding -> Sagas/Search/Migrations."""
     nodes = [
-        ("db",   280, 42,  240, 46, "blue",   "SQL vs. NoSQL"),
-        ("eng",  744, 42,  250, 46, "blue",   "B+ Trees vs. LSM"),
-        ("rep",  280, 164, 250, 46, "teal",   "Leader Replication"),
-        ("dyn",  744, 164, 250, 46, "teal",   "Dynamo Leaderless"),
-        ("shd",  280, 286, 260, 46, "purple", "Sharding & Hot Keys"),
-        ("pag",  744, 286, 270, 46, "purple", "Scatter-Gather & Paging"),
-        ("saga", 210, 412, 250, 46, "amber",  "2PC vs. Saga + CDC"),
-        ("s3",   540, 412, 240, 46, "green",  "S3 & Elasticsearch"),
-        ("mig",  845, 412, 220, 46, "green",  "Live Migrations"),
+        ("db",   270, 46,  240, 46, "blue",   "SQL vs. NoSQL"),
+        ("eng",  754, 46,  250, 46, "blue",   "B+ Trees vs. LSM"),
+        ("rep",  270, 184, 250, 46, "teal",   "Leader Replication"),
+        ("dyn",  754, 184, 250, 46, "teal",   "Dynamo Leaderless"),
+        ("shd",  270, 322, 260, 46, "purple", "Sharding & Hot Keys"),
+        ("pag",  754, 322, 270, 46, "purple", "Scatter-Gather & Paging"),
+        ("saga", 200, 464, 250, 46, "amber",  "2PC vs. Saga + CDC"),
+        ("s3",   535, 464, 240, 46, "green",  "S3 & Elasticsearch"),
+        ("mig",  850, 464, 220, 46, "green",  "Live Migrations"),
     ]
     edges = [
-        ("db", "eng", "built on", False, 0),
-        ("db", "rep", "scales reads", False, 0),
-        ("rep", "dyn", "alternative to", True, 0),
-        ("rep", "shd", "outgrows into", False, 0),
-        ("shd", "pag", "requires", False, 0),
-        ("shd", "saga", "forces", False, 0),
-        ("saga", "s3", "syncs to", False, 0),
-        ("eng", "mig", "evolves via", False, 75),
+        ("db", "eng", "stores rows on|disk using", False, 0),
+        ("db", "rep", "scales read|traffic using", False, 0),
+        ("rep", "dyn", "is a single-leader|alternative to", True, 0),
+        ("rep", "shd", "grows beyond one|machine via", False, 0),
+        ("shd", "pag", "creates multi-shard|queries needing", False, 0),
+        ("shd", "saga", "splits cross-shard|writes into", False, 0),
+        ("saga", "s3", "streams committed|changes into", False, 0),
+        ("eng", "mig", "changes schema|safely using", False, 85),
     ]
-    return render_rel_graph(nodes, edges, w=1024, h=470)
+    return render_rel_graph(nodes, edges, w=1024, h=520)
 
 
 def build_p5_msg_graph():
     """Logical event flow: CDC / Queues & Commit Logs -> Kafka / Backpressure -> Delivery Guarantees -> Flink / Temporal."""
     nodes = [
-        ("cdc",  260, 42,  230, 46, "purple", "CDC (Debezium)"),
-        ("qlog", 730, 42,  270, 46, "blue",   "Queues vs. Commit Logs"),
-        ("kaf",  260, 168, 240, 46, "blue",   "Kafka Internals"),
-        ("bp",   730, 168, 270, 46, "teal",   "Backpressure & Leveling"),
-        ("del",  495, 294, 270, 46, "teal",   "Delivery Guarantees"),
-        ("flk",  260, 420, 260, 46, "purple", "Flink Stream Windows"),
-        ("tmp",  730, 420, 260, 46, "green",  "Temporal Workflows"),
+        ("cdc",  250, 46,  230, 46, "purple", "CDC (Debezium)"),
+        ("qlog", 740, 46,  270, 46, "blue",   "Queues vs. Commit Logs"),
+        ("kaf",  250, 186, 240, 46, "blue",   "Kafka Internals"),
+        ("bp",   740, 186, 270, 46, "teal",   "Backpressure & Leveling"),
+        ("del",  495, 326, 270, 46, "teal",   "Delivery Guarantees"),
+        ("flk",  250, 466, 260, 46, "purple", "Flink Stream Windows"),
+        ("tmp",  740, 466, 260, 46, "green",  "Temporal Workflows"),
     ]
     edges = [
-        ("cdc", "kaf", "streams into", False, 0),
-        ("qlog", "kaf", "implemented by", False, 0),
-        ("qlog", "bp", "protects via", False, 0),
-        ("kaf", "del", "enforces", False, 0),
-        ("bp", "del", "pairs with", True, 0),
-        ("kaf", "flk", "feeds", False, -55),
-        ("del", "flk", "guarantees", False, 0),
-        ("del", "tmp", "orchestrated by", False, 0),
+        ("cdc", "kaf", "streams database|changes into", False, 0),
+        ("qlog", "kaf", "is implemented|at scale by", False, 0),
+        ("qlog", "bp", "absorbs traffic|spikes via", False, 0),
+        ("kaf", "del", "achieves reliable|delivery via", False, 0),
+        ("bp", "del", "works|alongside", True, 0),
+        ("kaf", "flk", "feeds real-time|event streams into", False, -65),
+        ("del", "flk", "protects stateful|math inside", False, 0),
+        ("del", "tmp", "supports long-running|jobs in", False, 0),
     ]
-    return render_rel_graph(nodes, edges, w=1024, h=478)
+    return render_rel_graph(nodes, edges, w=1024, h=522)
 
 
 TABS = [
