@@ -142,6 +142,10 @@ def audit_file(file_path: Path) -> list[str]:
                 if not target_img.exists():
                     errors.append(f"Line {line_idx}: Image target does not exist on disk: '{clean_rel}'")
 
+            # Rule 48: Stray image placeholder tags must never remain in Markdown prose
+            if re.search(r"\[\[IMG_\d+\]\]|\[\[HLD_REL_IMG\]\]", clean_prose):
+                errors.append(f"Line {line_idx}: Leftover image placeholder tag detected in Markdown.")
+
     # 4. Global Structural Parity Check
     if fence_count % 2 != 0:
         errors.append(f"Unbalanced code fences detected: total count is {fence_count} (expected even number).")

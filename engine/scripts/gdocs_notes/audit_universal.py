@@ -90,11 +90,28 @@ def audit_tab(tab_id: str, auto_fix: bool = False) -> bool:
         failures.append(f"[Rule 72] Out-of-order H1s: {codes}")
 
     has_overview = any("paragraph" in el and "Pillar Overview" in ne.para_text(el) for el in body[:15])
-    has_rel = any("paragraph" in el and ne.para_text(el).strip() == "How the topics relate" for el in body[:60])
+    rel_idx = next((idx for idx, el in enumerate(body[:60]) if "paragraph" in el and ne.para_text(el).strip() in ("How the topics relate", "How the HLD Pillars Relate")), None)
     if not has_overview:
         warnings.append("[Rule 69] Missing 'Pillar Overview' heading near top of tab")
-    if not has_rel:
+    if rel_idx is None:
         warnings.append("[Rule 71] Missing 'How the topics relate' section near top of tab")
+    else:
+        # Rule 71: verify a detailed explanation exists AFTER the Diagram caption in the relationship section
+        post_diag_words = 0
+        saw_diag = False
+        for el in body[rel_idx + 1 : rel_idx + 15]:
+            if "paragraph" not in el:
+                continue
+            ps_t = el["paragraph"].get("paragraphStyle", {}).get("namedStyleType", "")
+            if ps_t in ("HEADING_1", "HEADING_2"):
+                break
+            txt_t = ne.para_text(el).strip()
+            if txt_t.startswith("Diagram "):
+                saw_diag = True
+            elif saw_diag and txt_t:
+                post_diag_words += len(txt_t.split())
+        if saw_diag and post_diag_words < 40:
+            warnings.append(f"[Rule 71] Relationship diagram has only {post_diag_words} words of explanation below it (expected detailed walkthrough)")
 
     # Layer 2: Visual Formatting, Images, Tables & Bleed (Rules 26, 44, 49, 56, 74)
     bad_imgs = []
@@ -146,20 +163,52 @@ def audit_tab(tab_id: str, auto_fix: bool = False) -> bool:
         failures.append(f"[Rule 44] {len(no_blank)} tables missing blank line after: {no_blank[:5]}")
 
     bleed_els = []
-    for el in body:
+    tab_leftover_imgs = []
+    dup_img_els = []
+    for b_idx, el in enumerate(body):
         if "paragraph" not in el:
             continue
         ps = el["paragraph"].get("paragraphStyle", {})
         ns = ps.get("namedStyleType", "")
+        t_el = ne.para_text(el).strip()
+        if re.fullmatch(r"\[\[IMG_\d+\]\]|\[\[HLD_REL_IMG\]\]", t_el):
+            prev_has_img = (
+                b_idx > 0
+                and "paragraph" in body[b_idx - 1]
+                and any("inlineObjectElement" in r for r in body[b_idx - 1]["paragraph"].get("elements", []))
+            )
+            if prev_has_img:
+                dup_img_els.append(el)
+            else:
+                tab_leftover_imgs.append((el["startIndex"], t_el))
+        elif re.search(r"\[\[IMG_\d+\]\]|\[\[HLD_REL_IMG\]\]", t_el):
+            tab_leftover_imgs.append((el["startIndex"], t_el))
         sh = ps.get("shading", {}).get("backgroundColor", {}).get("color", {}).get("rgbColor", {})
         if sh and sh.get("red", 0) < 0.25 and ns != "HEADING_1":
             bleed_els.append(el)
+        # Also catch inherited H2_BG_RGB / borderLeft on NORMAL_TEXT non-callout/non-code paragraphs
+        elif ns == "NORMAL_TEXT" and ps.get("borderLeft") and not t_el.startswith(("Key idea:", "Caution:", "Where the analogy breaks:")):
+            is_c = any(
+                r.get("textRun", {}).get("textStyle", {}).get("weightedFontFamily", {}).get("fontFamily") in ("Consolas", "Courier New")
+                for r in el["paragraph"].get("elements", [])
+            )
+            if not is_c:
+                bleed_els.append(el)
+    if dup_img_els:
+        if auto_fix:
+            for d_el in sorted(dup_img_els, key=lambda x: x["startIndex"], reverse=True):
+                ne.run_gdocs(f"mutate delete {DOC_ID} {d_el['startIndex']} {d_el['endIndex']} --confirm --tab {tab_id}")
+            print(f"[{tab_id}] Auto-deleted {len(dup_img_els)} duplicate placeholder tag(s) after inline image.", flush=True)
+        else:
+            failures.append(f"[Rule 48] Duplicate image placeholder(s) after inline image: {[(x['startIndex'], ne.para_text(x).strip()) for x in dup_img_els]}")
+    if tab_leftover_imgs:
+        failures.append(f"[Rule 48] Leftover image placeholder(s) in tab: {tab_leftover_imgs}")
     if bleed_els:
         if auto_fix:
             fixed = clear_navy_bleed(tab_id, bleed_els)
-            print(f"[{tab_id}] Auto-fixed {fixed} inherited NAVY_RGB paragraphs (Rule 74).", flush=True)
+            print(f"[{tab_id}] Auto-fixed {fixed} inherited shading/border paragraphs (Rule 74).", flush=True)
         else:
-            failures.append(f"[Rule 74] {len(bleed_els)} non-H1 paragraphs have inherited NAVY_RGB shading")
+            failures.append(f"[Rule 74] {len(bleed_els)} non-H1/H2 paragraphs have inherited shading or borderLeft")
 
     # Layer 3: Per-Note Checks (Rules 7, 25, 48, 68, 73)
     for n_i, (start_idx, s_char, ct, title, ps) in enumerate(h1s):
