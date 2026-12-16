@@ -32,7 +32,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 
 | Category | Topic | Rules |
 |---|---|---|
-| A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55, Rule 70, Rule 72 |
+| A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55, Rule 70, Rule 72, Rule 81 |
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 74, Rule 75 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71 |
@@ -122,6 +122,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 78 | Suggested Git Commit Message at End of Every Response (`suggest_commit_msg.py`) | G |
 | 79 | Fast Google Docs Manifest & `modifiedTime` Smart Cache (`gdocs_manifest.py`) | G |
 | 80 | Automated `System_Design_Index.docx` Sync Checker (`check_index_sync.py`) | G |
+| 81 | Silent Backend-Only Execution (Never Hijack or Disturb the User's Visible Browser) | A |
 
 ---
 
@@ -836,6 +837,10 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
   3. **Automated Enforcement (`find_serial_insert_index` in `note_engine.py`)**: `run_topic_pipeline()` automatically computes the exact serial insertion index and `verify_note()` fails if any tab's `HEADING_1` topic codes are out of ascending order.
 - **Enforcement**: Applies together with Rules 22, 52, 53, and 55. Established by the user on 2026-12-13.
 
+### Rule 81: Silent Backend-Only Execution (Never Hijack or Disturb the User's Visible Browser)
+- **Directive**: All Google Docs reads, writes, subtab creation, dropdown edits, and audits **MUST** run silently in the backend (`gdocs` API / Python / headless background browser). **NEVER** open or drive tabs inside the user's visible desktop Chrome window while they are working, unless the user explicitly asks to see it in the browser.
+- **Enforcement**: Supersedes the visible browser-subagent fallback in Rule 62. Established by the user on 2026-12-16.
+
 ### Rule 73: Perfect English Grammar, Comma, and Semicolon Usage (Zero Run-On or Ambiguous Sentences)
 - **Directive**: Every study note, table cell, diagram caption, and chat response written in English **MUST** follow strict, natural English grammar and punctuation rules—especially for **commas (`,`)**, **semicolons (`;`)**, **colons (`:`)**, and **sentence boundaries**. Never write run-on sentences, comma splices, or unpunctuated clauses that force the reader to guess where one idea ends and the next begins.
 - **Mandatory Practice**:
@@ -1016,7 +1021,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 80 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 81 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
