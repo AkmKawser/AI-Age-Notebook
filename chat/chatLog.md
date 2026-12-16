@@ -5879,3 +5879,17 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 239 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
 - **Agent Response**:
   - Confirmed Category G and Rule 77 now list all repository watchers and auto-checkers in `universal_rules.md`.
+
+
+---
+
+## 📅 Session 240: Advised on Local Backup & Access Strategy Replacing `index.md`
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"আমাদের আর্কিটেকচারটা যেহেতু একটু চেঞ্জ হয়েছে, আমরা সব কন্টেন্ট এখন গুগল ডক্সে হোস্ট করছি। সেক্ষেত্রে আমাদের ইনডেক্স ডট এমডি ফাইলগুলো আর লাগবে না। এগুলোর পরিবর্তে এখন আমাদের বিকল্প কী করতে পারি যেন আমার কাছে একটা লোকাল কপিও থাকে এবং আমি সেই গুগল ডক্সগুলো অ্যাক্সেস করতে পারি? কারণ গুগল ডক্সে তো আমি সরাসরি ফাইল আকারে রাখতে পারছি না, কারণ এগুলো সব ক্লাউডে আছে। সেক্ষেত্রে তোমার সাজেশন কী?"*
+- **Agentic Log**:
+  - Formulated a two-part replacement for `index.md`: (1) automated local snapshot export (`backup_gdocs_local.py` exporting `.pdf` + `.docx` / `.html` via `gdrive`/`gdocs`), and (2) turning `index.html` into a dual-link Master Portal (`Open in Google Docs` `#heading=` link + `Open Local Copy` offline link).
+  - Appended Session 240 to [`chat/chatLog.md`](chatLog.md).
+- **Agent Response**:
+  - Presented the recommended `index.html` + automated `.pdf`/`.docx` local backup architecture and asked if the user wants it built now.
