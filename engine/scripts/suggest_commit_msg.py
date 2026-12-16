@@ -132,8 +132,8 @@ def build_feature_commit(items: list[tuple[str, str]]) -> str:
                     features.append(hs[0])
         elif norm.startswith("Ingestion/"):
             features.append("Set up 3-channel Ingestion inbox folders")
-        elif norm.startswith("Miscellaneous/"):
-            features.append("Archive legacy Markdown outputs into Miscellaneous")
+        elif norm.startswith("Archived/"):
+            features.append("Archive legacy Markdown outputs into Archived")
         elif norm.lower().endswith(".docx"):
             features.append("Update local clickable Google Docs URL index")
 

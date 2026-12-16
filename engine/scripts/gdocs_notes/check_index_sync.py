@@ -18,6 +18,15 @@ import sync_written_to_outline_tabs as sync_out
 DOCX_PATH = portal.OUT_DOCX
 
 
+def get_docx_tab_names() -> set[str]:
+    if not DOCX_PATH.exists():
+        return set()
+    doc = Document(DOCX_PATH)
+    if not doc.tables:
+        return set()
+    return {row.cells[0].text.strip() for row in doc.tables[0].rows[1:] if row.cells[0].text.strip()}
+
+
 def get_docx_topic_codes() -> set[str]:
     if not DOCX_PATH.exists():
         return set()
@@ -50,13 +59,16 @@ def sync_if_needed(refresh: bool = False, force_regen: bool = False) -> bool:
 
     manifest_topics = get_manifest_topics()
     docx_codes = get_docx_topic_codes()
+    docx_tabs = get_docx_tab_names()
+    expected_tabs = {name for name, _, _ in portal.MAIN_TABS}
+    missing_tabs = sorted(expected_tabs - docx_tabs)
     missing_in_docx = sorted(set(manifest_topics.keys()) - docx_codes, key=lambda c: tuple(int(x) for x in c.split(".")))
 
-    if missing_in_docx or not DOCX_PATH.exists() or force_regen:
-        print(f"[IndexChecker] Syncing System_Design_Index.docx (new/missing topics: {missing_in_docx or 'refresh'})...", flush=True)
+    if missing_tabs or missing_in_docx or not DOCX_PATH.exists() or force_regen:
+        print(f"[IndexChecker] Syncing System_Design_Index.docx (missing tabs: {len(missing_tabs)}, new topics: {missing_in_docx})...", flush=True)
         portal.main()
         return True
-    print(f"[IndexChecker] System_Design_Index.docx is up to date ({len(docx_codes)} topics).", flush=True)
+    print(f"[IndexChecker] System_Design_Index.docx is up to date ({len(docx_tabs)} tabs, {len(docx_codes)} topics).", flush=True)
     return False
 
 

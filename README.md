@@ -31,8 +31,8 @@ The repository separates **source ingestion, diagram rendering, and automation**
 5. **Cross-Tab Sync & Local Clickable Portal (`System_Design_Index.docx`)**:
    - [`sync_written_to_outline_tabs.py`](engine/scripts/gdocs_notes/sync_written_to_outline_tabs.py) syncs `Written` status badges and live `#heading=` links back to the `Outline.` and `2. HLD` tabs.
    - [`generate_gdocs_portal_docx.py`](engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py) builds [`System_Design_Index.docx`](System_Design_Index.docx) at the repository root with clickable Word hyperlinks to every Google Docs tab and written note.
-6. **Legacy Markdown Archive (`Miscellaneous/`)**:
-   - Historical `.md` study notes and the retired `index.md` are archived inside [`Miscellaneous/`](Miscellaneous/) for reference while all new notes live in Google Docs.
+6. **Legacy Markdown Archive (`Archived/`)**:
+   - Historical `.md` study notes are archived inside [`Archived/`](Archived/) for reference while all new notes live in Google Docs.
 
 ```mermaid
 flowchart TD
@@ -43,7 +43,7 @@ flowchart TD
     Engine --> Audit["audit_universal.py (4-Layer Verification & --fix)"]
     Audit --> Sync["sync_written_to_outline_tabs.py"]
     Sync --> Portal["System_Design_Index.docx (Local Clickable URL Portal)"]
-    Legacy["Miscellaneous/ (Archived Legacy .md Notes)"]
+    Legacy["Archived/ (Archived Legacy .md Notes)"]
 ```
 
 ---
@@ -63,7 +63,7 @@ System-Design/
 │   ├── Courses/                              # Course URLs, syllabi & transcripts
 │   └── Random/                               # Isolated papers, cheat-sheets & audio files
 │
-├── Miscellaneous/                            # Archived legacy .md study notes & retired index.md
+├── Archived/                                 # Archived legacy .md study notes
 │
 ├── animated_images/                          # Standalone Animated Vector SVGs
 │   ├── ui-api-backend-flow.svg               # Horizontal pipeline animation
@@ -173,7 +173,6 @@ flowchart TD
 | [`audit_rendering.py`](engine/scripts/audit_rendering.py) | Single-pass validator checking local Markdown files for code fences, Mermaid syntax, raw `$` signs, and valid image paths. |
 | [`suggest_commit_msg.py`](engine/scripts/suggest_commit_msg.py) | Inspects `git status` and generates a clean Conventional Commit message suggestion for uncommitted changes. |
 | [`prepare_doc_for_sync.py`](engine/scripts/prepare_doc_for_sync.py) | Compiles vector diagrams and formats image dividers for clean document syncing. |
-| [`watch_universal_rules.py`](engine/scripts/watch_universal_rules.py) | Background Git sync watcher that auto-commits and pushes governance/log updates cleanly (`--once` or background). |
 
 ### 4.2 Book Extraction, Vector SVG & Legacy Catalog Tooling (`engine/scripts/`)
 
@@ -188,7 +187,7 @@ flowchart TD
 | [`generate_chapter_markdowns.py`](engine/scripts/generate_chapter_markdowns.py) | Generates per-chapter `.md` files for all 40 UML chapters. |
 | [`refactor_rich_chapters.py`](engine/scripts/refactor_rich_chapters.py) | Upgrades the 40 UML chapter manuals with richer architectural explanations. |
 | [`refactor_uml_chapters.py`](engine/scripts/refactor_uml_chapters.py) | Refactors UML chapter Markdown files and restores original problem statements cleanly. |
-| [`generate_deep_patterns_catalog.py`](engine/scripts/generate_deep_patterns_catalog.py) | Legacy generator for the deep architectural patterns catalog (`Miscellaneous/`). |
+| [`generate_deep_patterns_catalog.py`](engine/scripts/generate_deep_patterns_catalog.py) | Legacy generator for the deep architectural patterns catalog (`Archived/`). |
 | [`generate_graphical_patterns_catalog.py`](engine/scripts/generate_graphical_patterns_catalog.py) | Converts legacy patterns catalog diagrams to graphical Mermaid flowcharts. |
 | [`generate_polished_patterns_catalog.py`](engine/scripts/generate_polished_patterns_catalog.py) | Polishes diagram aspect ratios, dividers, and headings in the legacy patterns catalog. |
 | [`render_all_catalog_diagrams.py`](engine/scripts/render_all_catalog_diagrams.py) | Renders Mermaid catalog diagrams to PNGs via Playwright. |
@@ -202,7 +201,7 @@ flowchart TD
 | [`doc_builder.py`](engine/scripts/gdocs_notes/doc_builder.py) | Low-level `GdocsOpBuilder` helper for constructing `gdocs mutate batch` operations and bold/bullet ranges. |
 | [`audit_universal.py`](engine/scripts/gdocs_notes/audit_universal.py) | 4-layer Google Docs auditor (`--tab`, `--all-tabs`, `--fix`) checking order, diagrams, tables, images, shading bleed, citations, grammar, and `#heading=` links. |
 | [`gdocs_manifest.py`](engine/scripts/gdocs_notes/gdocs_manifest.py) | Maintains `gdocs_manifest.json` (`--summary`, `--seed`, `--refresh`) and `modifiedTime` smart cache for `< 0.1s` Google Docs lookups with zero redundant API calls. |
-| [`audit_tab_universal_rules.py`](engine/scripts/gdocs_notes/audit_tab_universal_rules.py) & [`audit_all_tables_live.py`](engine/scripts/gdocs_notes/audit_all_tables_live.py) | Live-JSON diagnostic inspectors for single-tab parity and `698pt` table column/header checks. |
+| [`audit_all_tables_live.py`](engine/scripts/gdocs_notes/audit_all_tables_live.py) | Live-JSON diagnostic inspector for `698pt` table column/header checks. |
 | [`sync_written_to_outline_tabs.py`](engine/scripts/gdocs_notes/sync_written_to_outline_tabs.py) | Syncs `Written` statuses and clickable `#heading=` links back to `Outline.` and `2. HLD`, then refreshes [`System_Design_Index.docx`](System_Design_Index.docx). |
 | [`generate_gdocs_portal_docx.py`](engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py) | Builds [`System_Design_Index.docx`](System_Design_Index.docx) at the repository root with clickable Word links to every tab and written note. |
 | [`check_index_sync.py`](engine/scripts/gdocs_notes/check_index_sync.py) | Checks if new Google Docs topics are missing from [`System_Design_Index.docx`](System_Design_Index.docx) and auto-syncs the `.docx` index automatically. |

@@ -27,7 +27,7 @@ def get_target_files(all_files: bool = False) -> list[Path]:
     """Gets markdown files to audit using git diff/status for O(1) file scaling."""
     if all_files:
         all_mds = sorted(list(ROOT_DIR.glob("**/*.md")))
-        return [p for p in all_mds if ".venv" not in p.parts and "Miscellaneous" not in p.parts and "site-packages" not in str(p)]
+        return [p for p in all_mds if ".venv" not in p.parts and "Archived" not in p.parts and "site-packages" not in str(p)]
 
     # Get changed/untracked markdown files via git
     try:
@@ -47,7 +47,7 @@ def get_target_files(all_files: bool = False) -> list[Path]:
             if " -> " in path_str:
                 path_str = path_str.split(" -> ")[1].strip().strip('"\'')
             p = ROOT_DIR / path_str
-            if p.suffix.lower() == ".md" and p.exists() and "Miscellaneous" not in p.parts:
+            if p.suffix.lower() == ".md" and p.exists() and "Archived" not in p.parts:
                 changed_paths.append(p)
         
         # If no uncommitted files, audit query/ and chat/ by default
