@@ -1095,18 +1095,19 @@ This blueprint captures **A-to-Z** the exact visual design tokens, Google Docs A
    - Draw conceptual, icon-driven vector graphics (`1–2` words per node, layout carrying meaning—inside/outside, before/after, timeline, comparison—never sentence-filled boxes).
    - Export static PNG (`~1200px` wide, `< 25 MP`), upload to the user's public Drive folder (*"Pattern note category diagrams"*), and embed centered at **`60%` of standard size (`<= 411pt` wide × `<= 288pt` high)** followed immediately by `Diagram N: ...` italic caption.
 
-### 3.3 Pedagogical Analysis & Writing Method (21-Step Zero-to-Advanced Clone)
-1. **Open Directly With `1. The concept in detail`** right under the navy `HEADING_1` banner (no top `Source attribution:` block — use research-paper inline `[1]`, `[2]` citations in the body and list full numbered details in `21. References` per **Rule 7**), then execute **all `21` steps in exact order (`Rule 25`)**:
-   - Diagrams and tables are never fixed by this list: each step's "Diagram?" dropdown decides (Rule 45).
-   - `1. The concept in detail` (multi-paragraph full explanation + `Why this matters so much:` + `Key idea:` amber callout; says what the idea is not; **no** "at a glance" shortcuts)
-   - `2. Real-world example` (Rule 59: one familiar application, words-you-need box, one user action walked step by step, without and with, three "what to notice" points)
-   - `3. Where it fits in system design` (four levels with the current one highlighted) · `4. Before you start: the basics` (every term unpacked before use)
-   - `5. History and origin` (`Why it was created:`, `What came before:`, timeline) · `6. Why it has this name` (word breakdown + core-idea sentence + naming caution)
-   - `7. The problem it solves` (detailed concrete story) · `8. Real-life analogy` (outside software, never repeats step 2) · `9. Where you will use it`
-   - `10. The parts` (overview, then a `HEADING_3` deep dive per part) · `11. How the parts cooperate` (step by step)
-   - `12. What happens inside the tools` · `13. See it in code` (`Consolas 9pt` teal-bordered box + line-by-line mapping + `Using it:` trace)
-   - `14. Error handling and testing` (fail-closed behaviour + test code box + negative tests) · `15. Going deeper` · `16. Common beginner mistakes`
-   - `17. Close relatives` · `18. When to use it and trade-offs` · `19. Questions an interviewer may ask` · `20. Check yourself` · `21. References` (Rule 7 numbered `[1]`, `[2]`, ... list matching inline citations)
+### 3.3 Pedagogical Analysis & Writing Method (22-Step Zero-to-Scale + Zero-to-Advanced Clone)
+1. **Open Directly With `1. Concept Buildup: From Zero to Scale`** right under the navy `HEADING_1` banner (no top `Source attribution:` block — use research-paper inline `[1]`, `[2]` citations in the body and list full numbered details in `22. References` per **Rule 7**), then execute **all `22` steps in exact order (`Rule 25`)**:
+   - Diagrams and tables are never fixed by this list: each step's "Diagram?" dropdown decides (Rule 45), and `1. Concept Buildup: From Zero to Scale` always includes progressive Alex Xu style diagrams (`alex_xu_diagrams.py`).
+   - `1. Concept Buildup: From Zero to Scale` (walks through **every major concept covered in the note** as a single progressive buildup from zero to production scale, adding one concept/component per stage with progressive Alex Xu style diagrams)
+   - `2. The concept in detail` (multi-paragraph full explanation + `Why this matters so much:` + `Key idea:` amber callout; says what the idea is not; **no** "at a glance" shortcuts)
+   - `3. Real-world example` (Rule 59: one familiar application, words-you-need box, one user action walked step by step, without and with, three "what to notice" points)
+   - `4. Where it fits in system design` (four levels with the current one highlighted + Stage-Link Tag to `Architecture` Stages `1`–`9`) · `5. Before you start: the basics` (every term unpacked before use)
+   - `6. History and origin` (`Why it was created:`, `What came before:`, timeline) · `7. Why it has this name` (word breakdown + core-idea sentence + naming caution)
+   - `8. The problem it solves` (detailed concrete story) · `9. Real-life analogy` (outside software, never repeats step 3) · `10. Where you will use it`
+   - `11. The parts` (overview, then a `HEADING_3` deep dive per part) · `12. How the parts cooperate` (step by step)
+   - `13. What happens inside the tools` · `14. See it in code` (`Consolas 9pt` teal-bordered box + line-by-line mapping + `Using it:` trace)
+   - `15. Error handling and testing` (fail-closed behaviour + test code box + negative tests) · `16. Going deeper` · `17. Common beginner mistakes`
+   - `18. Close relatives` · `19. When to use it and trade-offs` · `20. Questions an interviewer may ask` · `21. Check yourself` · `22. References` (Rule 7 numbered `[1]`, `[2]`, ... list matching inline citations)
 2. **Unpack Every Technical Statement (`Rule 37`)**: Immediately follow any abstract claim or technical term with *"That is,"*, *"In other words,"*, or *"By this I mean,"* plus a concrete example.
 3. **Spelling & Catalog Hygiene (`Rules 33, 42, 48`)**: Always spell `backend`, `frontend`, and `fullstack` as one word, and update the top Catalog table Status + bullets + links after finishing each note.
 
@@ -1159,10 +1160,10 @@ For **all architecture, networking, distributed-systems, and HLD/LLD system diag
    - Every diagram is rendered via Playwright at `device_scale_factor=2` (`~2048px` wide) and saved with DPI tuned so embedded Google Docs images stay strictly within **Rule 49 (`<= 411pt` wide × `<= 288pt` high)**.
    - Visually inspect rendered PNGs via `read_file` before embedding to guarantee zero text overlap or clipping.
 
-### 3.6 Iterative Buildup Integration Standard (3-Layer Zero-to-Scale Progression)
+### 3.6 Iterative Buildup Integration Standard (Point #1 Concept Buildup System)
 
-Every new or updated study note MUST integrate the *System Design Interview* Chapter 1 iterative buildup methodology **without renumbering or deleting any of the 21 steps**:
+Every new or updated study note MUST open with the *System Design Interview* Chapter 1 iterative buildup methodology at **Point #1** (`1. Concept Buildup: From Zero to Scale`):
 
-1. **Stage-Link Tag in Step 3 (`Where it fits in system design`)**: Explicitly map the topic to its stage(s) in the `Architecture` tab (`t.hlp06bo1t273`, Stages 1–9), showing what breaks before this component is introduced and what unlocks after it is added.
-2. **Zero-to-Scale Progression in Step 11 (`How the parts cooperate`)**: Include a dedicated `"From Zero to Scale (Step-by-Step Buildup)"` walkthrough starting from the simplest single-node baseline and adding one architectural piece at a time (explaining why each bottleneck forces the next upgrade).
-3. **Progressive Alex Xu Style Diagrams**: Pair the buildup walkthrough with before-vs-after / stage-by-stage diagrams generated via `alex_xu_diagrams.py` so the reader sees the exact system evolve visually from baseline to production scale.
+1. **Point #1 (`1. Concept Buildup: From Zero to Scale`)**: Opens directly under the `HEADING_1` banner by walking through **every major concept covered in that note** as a single continuous buildup from zero to production scale. Start from the simplest single-node baseline, explain the exact bottleneck that forces each upgrade, and add one concept/component per stage.
+2. **Progressive Alex Xu Style Diagrams**: Pair the buildup stages in Point #1 with step-by-step diagrams rendered via [`alex_xu_diagrams.py`](../engine/scripts/alex_xu_diagrams.py) so the reader visually sees the architecture grow stage by stage.
+3. **Stage-Link Tag in Point #4 (`4. Where it fits in system design`)**: Explicitly map the topic to its stage(s) in the `Architecture` tab (`t.hlp06bo1t273`, Stages `1`–`9`), showing what breaks before this component is introduced and what unlocks after it is added.
