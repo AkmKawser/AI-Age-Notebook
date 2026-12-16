@@ -5386,3 +5386,18 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 208 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
 ... [truncated for diff preview]
+
+
+---
+
+## 📅 Session 245: Rewrote `README.md` With New Project Architecture (Zero `universal_rules` Exposure)
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"README ফাইলে আমাদের নতুন আর্কিটেকচারটা অ্যাড করো। README.md ফাইল পুরো প্রজেক্টে একটাই থাকবে, এটা আমি আগেও বলছি। এখানে আমাদের পুরো প্রজেক্টের আর্কিটেকচারটা পুরোপুরি স্ট্রাকচার করো। README.md ফাইলে কখনোই universal_rules-এর কোনো কিছু অ্যাড করবা না, কারণ এটা সিক্রেট একটা জিনিস। এটা universal_rules চ্যাটের মধ্যেই থাকবে, এটা এখানে অ্যাড করবা না। এর বাইরে প্রজেক্ট আর্কিটেকচার নিয়ে এখানে অ্যাড করো।"*
+- **Agentic Log**:
+  - Rewrote [`README.md`](../README.md) cleanly as the single root `README.md` reflecting the new architecture (`Books/`, `topics/`, `engine/scripts/` + `gdocs_notes/`, Google Docs cloud host, `System_Design_Index.docx`, `Miscellaneous/`), removing all `universal_rules.md` rules/references and `chat/` governance details.
+  - Updated **Rule 10** in [`chat/universal_rules.md`](universal_rules.md) to permanently forbid exposing `universal_rules.md` inside `README.md`.
+  - Appended Session 245 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
+- **Agent Response**:
+  - Confirmed `README.md` is updated with the complete new project architecture and zero `universal_rules` content.

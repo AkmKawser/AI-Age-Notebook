@@ -866,7 +866,7 @@ _Folders, README, index, outline and naming of the repository._
 - **Strict Scope Boundary**: **Do NOT include or enforce the 3-Tier LLD Mapping (`Java OOP -> UML -> JVM Heap State`) on `0.FUNDAMENTALS/` topics or `2.HLD/` (High-Level Design) topics.** Fundamentals and HLD manuals must stay focused on systems architecture, protocols, distributed trade-offs, and infrastructure without forced LLD boilerplate.
 
 ### Rule 10: Single README Policy (One `README.md` Per Project)
-- **Directive**: There must be **exactly one `README.md` in the entire project**, located at the repository root (`System-Design/README.md`). Every other readme-style or guide file must be named after its topic as `<Topic>.md` (e.g. `Observer_Pattern.md`, `Query_Hub.md`, `Skills_Output_Guide.md`), never `README.md` or `HLD_Overview.md`.
+- **Directive**: There must be **exactly one `README.md` in the entire project**, located at the repository root (`System-Design/README.md`). Every other readme-style or guide file must be named after its topic as `<Topic>.md` (e.g. `Observer_Pattern.md`, `Query_Hub.md`, `Skills_Output_Guide.md`), never `README.md` or `HLD_Overview.md`. **Never include or expose `universal_rules.md` contents, rule numbers, or `chat/` internal governance inside `README.md`** — `README.md` documents only the public project architecture.
 - **Enforcement**:
   1. Before creating any new documentation file, confirm it is not named `README.md` (case-insensitive) unless it is the root file.
   2. When renaming a file under this rule, update every markdown link and reference that points to the old name.
