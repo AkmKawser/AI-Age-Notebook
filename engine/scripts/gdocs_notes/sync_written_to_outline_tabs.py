@@ -131,6 +131,9 @@ def main():
     sync_tab(PARENT_HLD_TAB, topic_urls)
     print("ROOT OUTLINE & PARENT 2. HLD SYNC COMPLETE!", flush=True)
 
+    import generate_gdocs_portal_docx
+    generate_gdocs_portal_docx.main()
+
 
 if __name__ == "__main__":
     main()
