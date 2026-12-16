@@ -38,6 +38,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61, Rule 76 |
+| G | Watchers, Auto-Checks & Automated Hooks | Rule 77 |
 
 | Rule | Title | Category |
 |---|---|---|
@@ -117,6 +118,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 74 | Inherited Heading & Navy-Shading Bleed Prevention (Zero Background Bleed on Serial Inserts) | C |
 | 75 | Mandatory Universal Audit Engine Sync & Post-Edit Execution (`audit_universal.py`) | C |
 | 76 | Root `Books/` Inbox + HITL Book Routing, Google Docs-First Output Architecture, & `Miscellaneous/` Legacy Archive | F |
+| 77 | Canonical Registry of Repository Watchers, Auto-Checkers & Automated Hooks | G |
 
 ---
 
@@ -950,6 +952,26 @@ _Folders, README, index, outline and naming of the repository._
 
 ---
 
+## 🌐 1.G Watchers, Auto-Checks & Automated Hooks
+
+_All background file watchers, auto-HITL triggers, and automated post-edit auditors in the repository._
+
+### Rule 77: Canonical Registry of Repository Watchers, Auto-Checkers & Automated Hooks
+- **Directive**: Every watcher, folder monitor, and automated audit hook in this repository **MUST** reside inside `engine/scripts/` (or `engine/scripts/gdocs_notes/` for Google Docs tooling) and be registered in the table below so the user and agent always have a single source of truth for what is watching and checking the workspace.
+
+| Watcher / Auto-Checker | Script Path | What It Watches / Checks | Trigger / Command | Governing Rules |
+|---|---|---|---|---|
+| **Books Inbox Auto-HITL Watcher** | [`engine/scripts/watch_books_inbox.py`](../engine/scripts/watch_books_inbox.py) | Watches `System-Design/Books/` for newly dropped `.pdf`/book files and lists valid `topics/**/Data_Ingestion/Books/` destinations for HITL routing via `route_books.py`. | Agent preflight: `python engine/scripts/watch_books_inbox.py --check --json`; Local GUI watcher: `python engine/scripts/watch_books_inbox.py --watch --gui` | Rule 4, Rule 16, Rule 76 |
+| **Universal Rules & ChatLog Sync Watcher** | [`engine/scripts/watch_universal_rules.py`](../engine/scripts/watch_universal_rules.py) | Watches `chat/universal_rules.md` and `chat/chatLog.md` and auto-commits, pulls with rebase, and pushes only those two files to `origin/main`. | Background: `pythonw engine/scripts/watch_universal_rules.py` (or `--once`) | Rule 1, Rule 3, Rule 61 |
+| **Google Docs 4-Layer Universal Auditor** | [`engine/scripts/gdocs_notes/audit_universal.py`](../engine/scripts/gdocs_notes/audit_universal.py) | Audits Google Docs tabs for serial order, Pillar Overview/relationship diagrams, `698pt` tables, `<=411x288pt` images, inherited `NAVY_RGB`/`H2` bleed, duplicate `[[IMG_XX]]` tags, citations, grammar, and live `#heading=` links (with `--fix` auto-repair). | Auto-runs at end of `note_engine.py` (`audit_after_edit`) and after section edits; Sweep: `python engine/scripts/gdocs_notes/audit_universal.py --all-tabs --fix` | Rules 7, 25, 26, 44, 48, 49, 56, 67, 68, 69, 71, 72, 73, 74, 75 |
+| **Markdown Rendering Auditor** | [`engine/scripts/audit_rendering.py`](../engine/scripts/audit_rendering.py) | Audits active `.md` files (excluding `Miscellaneous/`) for code fences, Mermaid syntax, raw `$` signs, relative image paths, and leftover `[[IMG_XX]]` tags. | Pre-finish check: `python engine/scripts/audit_rendering.py` (or `--all`) | Rule 2, Rule 17, Rule 18, Rule 19, Rule 75 |
+| **Live Tab & Table Diagnostics** | [`engine/scripts/gdocs_notes/audit_tab_universal_rules.py`](../engine/scripts/gdocs_notes/audit_tab_universal_rules.py), [`audit_all_tables_live.py`](../engine/scripts/gdocs_notes/audit_all_tables_live.py) | Diagnostic live-JSON inspectors for single-tab rule parity and `698pt` table column/header checks. | Manual diagnostic run | Rule 56, Rule 74 |
+
+- **Mandatory Practice**: Whenever a new watcher or auto-checker script is created in `engine/scripts/`, add a row for it here under Category G in the same session.
+- **Enforcement**: Applies together with Rules 2, 36, 61, 75, and 76. Established by the user on 2026-12-16.
+
+---
+
 ## 🏛️ 2. Finalized Repository Architecture & Output Guidelines (Learning-Roadmap Architecture)
 
 ### Canonical Repository Folder Structure (Always Kept Up to Date)
@@ -978,7 +1000,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 76 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 77 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints

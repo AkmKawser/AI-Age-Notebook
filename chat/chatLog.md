@@ -5865,3 +5865,17 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 238 to [`chat/chatLog.md`](chatLog.md), ran `python engine/scripts/audit_rendering.py`, and presented the HITL (`ask_question`) to route `[PART-1] System Design Interview.pdf`.
 - **Agent Response**:
   - Confirmed `watch_books_inbox.py` is live in `engine/scripts/` and asked via HITL where to route `[PART-1] System Design Interview.pdf`.
+
+
+---
+
+## 📅 Session 239: Created Category G (`Watchers, Auto-Checks & Automated Hooks`) & Rule 77 in `universal_rules.md`
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"ইউনিভার্সাল রুলসে যতগুলো আছে সেগুলোকে আলাদা একটা ক্যাটাগরি করে রাখো যে ওয়াচার কোনটা কোনটা আছে।"*
+- **Agentic Log**:
+  - Added **Category G (`## 🌐 1.G Watchers, Auto-Checks & Automated Hooks`)** and **Rule 77: Canonical Registry of Repository Watchers, Auto-Checkers & Automated Hooks** to [`chat/universal_rules.md`](universal_rules.md), indexing all 5 watchers/auto-checkers (`watch_books_inbox.py`, `watch_universal_rules.py`, `audit_universal.py`, `audit_rendering.py`, and live-tab diagnostic scripts `audit_tab_universal_rules.py` / `audit_all_tables_live.py`).
+  - Appended Session 239 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
+- **Agent Response**:
+  - Confirmed Category G and Rule 77 now list all repository watchers and auto-checkers in `universal_rules.md`.
