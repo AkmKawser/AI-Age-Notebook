@@ -32,7 +32,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 
 | Category | Topic | Rules |
 |---|---|---|
-| A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55, Rule 70, Rule 72, Rule 81 |
+| A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55, Rule 70, Rule 72, Rule 81, Rule 84 |
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 74, Rule 75, Rule 83 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71 |
@@ -125,6 +125,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 81 | Silent Backend-Only Execution (Never Hijack or Disturb the User's Visible Browser) | A |
 | 82 | Zero-Assumed-Knowledge Explanation Method ("Anatomy Before Action") | E |
 | 83 | Inline Bracketed Definitions Styled in Blue (`#1D4ED8`) | C |
+| 84 | Automatic Retroactive Propagation of New Rules Across All Existing Notes | A |
 
 ---
 
@@ -1160,3 +1161,10 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
   - Applies to parenthetical explanations in `NORMAL_TEXT` paragraphs, bullet lists, callouts, and table cells (for example, `DNS (`<span style="color:#1D4ED8">`(the internet's distributed phonebook)`</span>`)`).
   - Does **not** apply inside `Consolas` code boxes, function signatures, or `[1]` reference citations.
 - **Automation**: [`engine/scripts/gdocs_notes/html_note_base.py`](../engine/scripts/gdocs_notes/html_note_base.py) includes `.brk { color: #1D4ED8; }` and `style_brackets_blue()` to apply this automatically across future HTML notes.
+
+### Rule 84: Automatic Retroactive Propagation of New Rules Across All Existing Notes
+
+- **Directive**: Whenever a new content, formatting, diagram, or structural rule is added to `universal_rules.md`, it MUST **not** apply only to future notes—it must also be **propagated automatically to fix all existing notes** so the entire knowledge base stays 100% consistent.
+- **Mandatory Workflow**:
+  1. **Update Gate & Base Template First**: Encode the new rule into [`html_note_base.py`](../engine/scripts/gdocs_notes/html_note_base.py), [`html_depth_gate.py`](../engine/scripts/gdocs_notes/html_depth_gate.py), and/or [`audit_universal.py`](../engine/scripts/gdocs_notes/audit_universal.py) so any non-compliant note is flagged or fixed automatically.
+  2. **Sweep & Fix All Existing Notes**: Run the updated gate/fixer across all existing note builders (`scratch/build_*_html.py` / `topic_*.py`) and affected Google Docs tabs (respecting **Rule 21** safety when replacing live text), then re-publish and visually verify `"Saved to Drive"`.
