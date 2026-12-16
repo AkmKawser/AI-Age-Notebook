@@ -5532,3 +5532,19 @@ This file records the chronological session log of all user requests, architectu
   - Updated **Rule 78** in [`chat/universal_rules.md`](universal_rules.md), appended Session 259 to [`chat/chatLog.md`](chatLog.md), ran `python engine/scripts/audit_rendering.py`, and tested `python engine/scripts/suggest_commit_msg.py`.
 - **Agent Response**:
   - Confirmed `suggest_commit_msg.py` now outputs feature-focused commit text describing what was built/updated.
+
+
+---
+
+## 📅 Session 260: Created `check_index_sync.py` (`System_Design_Index.docx` Auto-Sync Checker) & Added Rule 80
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"একটা চেকার অ্যাড করতে হবে। সিস্টেম ডিজাইন ইনডেক্স নামে যে গুগল ডক্সটা আছে, এই ডক্স ফাইলটার জন্য একটা চেকার অ্যাড করতে হবে যে নতুন কোনো কিছু আমাদের এখানে অ্যাড হলো কিনা। হলে সেখানে অটোমেটিক্যালি জিনিসগুলো এখানে চলে আসবে। সো এই চেকারটাকেও অ্যাড করো।"*
+- **Agentic Log**:
+  - Created [`engine/scripts/gdocs_notes/check_index_sync.py`](../engine/scripts/gdocs_notes/check_index_sync.py) to compare `gdocs_manifest.json` topics against `System_Design_Index.docx` and auto-regenerate `System_Design_Index.docx` whenever any new topic is added in Google Docs.
+  - Upgraded [`generate_gdocs_portal_docx.py`](../engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py) to merge `WRITTEN_TOPICS` with any newly discovered topics in `gdocs_manifest.json`, and wired `check_index_sync.sync_if_needed()` into [`note_engine.py`](../engine/scripts/gdocs_notes/note_engine.py).
+  - Documented `check_index_sync.py` in [`README.md`](../README.md) and added **Rule 80** under Category G in [`chat/universal_rules.md`](universal_rules.md).
+  - Appended Session 260 to [`chat/chatLog.md`](chatLog.md), compiled all scripts, tested `check_index_sync.py`, ran `audit_rendering.py`, and ran `suggest_commit_msg.py`.
+- **Agent Response**:
+  - Confirmed `check_index_sync.py` is live and wired into `note_engine.py` and Category G, and included the suggested commit message.
