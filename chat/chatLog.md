@@ -6072,3 +6072,18 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 293 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
 - **Agent Response**:
   - Confirmed `html_note_base.py` and `html_depth_gate.py` are updated, all live tables across `Networking` and `0.1`–`0.6` are centered and middle-aligned (`Saved to Drive`), and row `0.4` in `Networking` is restored.
+
+
+---
+
+## 📅 Session 294: Added Rule 83 — Inline Bracketed Definitions Styled in Blue (`#1D4ED8`)
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"একটা রুল সেট করো যে জিনিসগুলো ব্র্যাকেটে থাকবে সেগুলো অবশ্যই ব্লু কালার হবে। এই রুলটা সেট করো এবং এটা ইউনিভার্সাল রুলসে অ্যাড করো। কারণ আমরা জানি যে ডকুমেন্ট রাইটিংয়ের ক্ষেত্রে ব্র্যাকেটে কিছু কথা থাকে, জিনিসটা কী সেটা বোঝানোর জন্য, তো সেইটা অবশ্যই ব্লু কালার হবে।"*
+- **Agentic Log**:
+  - Added **Rule 83 (`Inline Bracketed Definitions Styled in Blue (#1D4ED8)`)** to [`chat/universal_rules.md`](universal_rules.md) (Category C, Rule Index, Section `3.1` Design Tokens table, and full Rule 83 section).
+  - Updated [`engine/scripts/gdocs_notes/html_note_base.py`](../engine/scripts/gdocs_notes/html_note_base.py) with `.brk { color: #1D4ED8; }` and `style_brackets_blue()` inside `wrap_note_html()` so prose parenthetical explanations automatically render in blue while skipping code boxes and headings.
+  - Appended Session 294 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
+- **Agent Response**:
+  - Confirmed Rule 83 is locked into `universal_rules.md` and automated in `html_note_base.py`, and asked whether to proceed with the next topic (`SDLC` or `API Overview`) or apply Rules 82 + 83 to `0.1`–`0.6`.
