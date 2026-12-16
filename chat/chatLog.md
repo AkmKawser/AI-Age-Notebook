@@ -5518,3 +5518,17 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 258 to [`chat/chatLog.md`](chatLog.md), compiled all modified Python files, ran `python engine/scripts/audit_rendering.py`, and ran `python engine/scripts/suggest_commit_msg.py`.
 - **Agent Response**:
   - Confirmed `gdocs_manifest.py`, `note_engine.py`, `audit_universal.py`, `README.md`, and Rule 79 are all live and verified, and included the suggested commit message.
+
+
+---
+
+## 📅 Session 259: Upgraded `suggest_commit_msg.py` & Rule 78 to Feature-Focused Commit Messages
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"আমার মনে হয় তুমি কমিট জিনিসটাকে বোঝোই না। কমিটে লেখা থাকে যে নতুন কী কী ফিচার অ্যাড করা হয়েছে, সেই জিনিসগুলো এখানে থাকবে। এখানে কী আপডেট করা হয়েছে সেটা লেখা থাকবে। এখানে সেগুলো কিছুই নাই। নতুন কী ফিচার অ্যাড করা হয়েছে সেগুলো লেখো এখানে।"*
+- **Agentic Log**:
+  - Rewrote [`engine/scripts/suggest_commit_msg.py`](../engine/scripts/suggest_commit_msg.py) to extract actual **feature descriptions** from docstrings, diff headings, and engine enhancements instead of listing raw filenames.
+  - Updated **Rule 78** in [`chat/universal_rules.md`](universal_rules.md), appended Session 259 to [`chat/chatLog.md`](chatLog.md), ran `python engine/scripts/audit_rendering.py`, and tested `python engine/scripts/suggest_commit_msg.py`.
+- **Agent Response**:
+  - Confirmed `suggest_commit_msg.py` now outputs feature-focused commit text describing what was built/updated.

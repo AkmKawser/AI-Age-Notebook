@@ -975,7 +975,7 @@ _All background file watchers, auto-HITL triggers, and automated post-edit audit
 - **Enforcement**: Applies together with Rules 2, 36, 61, 75, and 76. Established by the user on 2026-12-16.
 
 ### Rule 78: Suggested Git Commit Message for Engine/Project Changes (`suggest_commit_msg.py`)
-- **Directive**: Whenever a turn modifies **engine or project-related files** (ignoring `chat/`), the agent **MUST** run `python engine/scripts/suggest_commit_msg.py` at the end of the response and output **only** the exact, single-line natural commit text in a **`Suggested Commit Message:`** block (no bullet lists, no file stats, no extra prose inside the commit box). If only `chat/` files changed (`NO_PROJECT_CHANGES`), omit the commit suggestion.
+- **Directive**: Whenever a turn modifies **engine or project-related files** (ignoring `chat/`), the agent **MUST** run `python engine/scripts/suggest_commit_msg.py` at the end of the response and output **only** the clean, feature-focused commit message describing **what new features or improvements were added/updated** (never a raw list of file names). If only `chat/` files changed (`NO_PROJECT_CHANGES`), omit the commit suggestion.
 - **Enforcement**: Applies together with Rule 77. Established by the user on 2026-12-16.
 
 ### Rule 79: Fast Google Docs Manifest & `modifiedTime` Smart Cache (`gdocs_manifest.py`)
