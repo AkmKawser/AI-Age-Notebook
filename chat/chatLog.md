@@ -5654,3 +5654,17 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 267 to [`chat/chatLog.md`](chatLog.md).
 - **Agent Response**:
   - Explained the exact root cause and gave clear steps to fix it (restart/update Antigravity, toggle `gdocs` in Customizations, or update Windows Root CAs).
+
+
+---
+
+## 📅 Session 268: Re-tested `gdocs --version` (Still Blocked by `SEC_E_UNTRUSTED_ROOT`)
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"try now"*
+- **Agentic Log**:
+  - Re-tested `gdocs --version` after server restart: still fails with `curl: (60) schannel: SEC_E_UNTRUSTED_ROOT (0x80090325)` downloading `https://storage.googleapis.com/antigravity-public/plugin/cli/999922155/windows_x86_64/gdocs`.
+  - Appended Session 268 to [`chat/chatLog.md`](chatLog.md).
+- **Agent Response**:
+  - Reported honestly that `gdocs` still hits the exact same `SEC_E_UNTRUSTED_ROOT` error and remains blocked.
