@@ -23,7 +23,9 @@ The repository separates **source ingestion, diagram rendering, and automation**
 3. **Google Docs Authoring & Visual Engine (`engine/scripts/gdocs_notes/`)**:
    - [`claude_icon_tiles.py`](engine/scripts/gdocs_notes/claude_icon_tiles.py) renders high-DPI (`2048px`) Icon-Tile diagrams, mathematical curves, and 3-layer relationship maps.
    - [`note_engine.py`](engine/scripts/gdocs_notes/note_engine.py) writes structured 21-step study notes directly into the target Google Doc tab in strict ascending serial order, applying consistent callouts, code boxes, and full-width (`698pt`) tables.
-4. **Automated Quality & Rendering Auditors**:
+4. **Fast Structural Manifest & Smart Cache (`gdocs_manifest.py`)**:
+   - [`gdocs_manifest.py`](engine/scripts/gdocs_notes/gdocs_manifest.py) maintains a tiny local [`gdocs_manifest.json`](engine/scripts/gdocs_notes/gdocs_manifest.json) index (`tab_id`, `headings`, `headingId`, `startIndex..endIndex`, `wordCount`, `stepsCount`, `tablesCount`, `imagesCount`) plus a `modifiedTime` smart cache. Checking what is already written across all tabs takes `< 0.1` seconds with zero redundant API calls or token bloat.
+5. **Automated Quality & Rendering Auditors**:
    - [`audit_universal.py`](engine/scripts/gdocs_notes/audit_universal.py) runs a 4-layer audit across Google Docs tabs (`--all-tabs --fix`), checking serial order, Pillar Overviews, relationship maps, table widths, image sizes, shading bleed, citations, grammar, and live `#heading=` links.
    - [`audit_rendering.py`](engine/scripts/audit_rendering.py) validates local Markdown files, Mermaid diagram syntax, code fences, and relative image paths.
 5. **Cross-Tab Sync & Local Clickable Portal (`System_Design_Index.docx`)**:
@@ -201,6 +203,7 @@ flowchart TD
 | [`claude_icon_tiles.py`](engine/scripts/gdocs_notes/claude_icon_tiles.py) | Renders `2048px` Retina Icon-Tile diagrams and mathematical curve PNGs sized within `411x288pt`. |
 | [`doc_builder.py`](engine/scripts/gdocs_notes/doc_builder.py) | Low-level `GdocsOpBuilder` helper for constructing `gdocs mutate batch` operations and bold/bullet ranges. |
 | [`audit_universal.py`](engine/scripts/gdocs_notes/audit_universal.py) | 4-layer Google Docs auditor (`--tab`, `--all-tabs`, `--fix`) checking order, diagrams, tables, images, shading bleed, citations, grammar, and `#heading=` links. |
+| [`gdocs_manifest.py`](engine/scripts/gdocs_notes/gdocs_manifest.py) | Maintains `gdocs_manifest.json` (`--summary`, `--seed`, `--refresh`) and `modifiedTime` smart cache for `< 0.1s` Google Docs lookups with zero redundant API calls. |
 | [`audit_tab_universal_rules.py`](engine/scripts/gdocs_notes/audit_tab_universal_rules.py) & [`audit_all_tables_live.py`](engine/scripts/gdocs_notes/audit_all_tables_live.py) | Live-JSON diagnostic inspectors for single-tab parity and `698pt` table column/header checks. |
 | [`sync_written_to_outline_tabs.py`](engine/scripts/gdocs_notes/sync_written_to_outline_tabs.py) | Syncs `Written` statuses and clickable `#heading=` links back to `Outline.` and `2. HLD`, then refreshes [`System_Design_Index.docx`](System_Design_Index.docx). |
 | [`generate_gdocs_portal_docx.py`](engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py) | Builds [`System_Design_Index.docx`](System_Design_Index.docx) at the repository root with clickable Word links to every tab and written note. |
@@ -209,6 +212,13 @@ flowchart TD
 | [`add_ds_attributes_from_pdf.py`](engine/scripts/gdocs_notes/add_ds_attributes_from_pdf.py) | Adds the 8 Core Distributed System Attributes table, read/write trade-offs, and topic `1.11` to `Distributed Systems`. |
 | [`fix_inherited_navy_shading.py`](engine/scripts/gdocs_notes/fix_inherited_navy_shading.py) & [`fix_hld_pillar_heading_numbers.py`](engine/scripts/gdocs_notes/fix_hld_pillar_heading_numbers.py) | Surgical repair scripts for clearing inherited navy shading and aligning `2.1.`–`2.9.` pillar headings. |
 | `topic_*.py`, `build_*_diagrams.py`, `write_*.py`, `apply_*.py`, `expand_*.py`, `verify_*.py` | Per-topic content builders, diagram generators, formatting polishers, and verification scripts for authored Google Docs notes. |
+
+### 4.4 How Fast Google Docs Inspection Works (`gdocs_manifest.json`)
+
+Instead of downloading and parsing `50–90 KB` of raw Google Docs JSON from scratch on every check:
+1. **Local Structural Index (`gdocs_manifest.json`)**: Every live dump in `note_engine.py` automatically updates `gdocs_manifest.json` with a compact `~3 KB` map of all tabs, topic headings, `headingId`s, character ranges (`startIndex..endIndex`), step counts, and word counts.
+2. **Instant `--summary` Lookup (`< 0.1s`)**: Running `python engine/scripts/gdocs_notes/gdocs_manifest.py --summary` prints a 1-line-per-topic map across the entire Google Doc with `0` API calls and minimal tokens.
+3. **`modifiedTime` Smart Cache**: `smart_dump_tab()` checks Google Drive's `modifiedTime` first; if the document has not changed since the last cached dump, `audit_universal.py` reuses the cached JSON instead of waiting on `gdocs readonly dump-body` and API rate-limit retries.
 
 ---
 

@@ -204,6 +204,11 @@ def dump_live(out_path: Path, retries: int = 4):
         res = subprocess.run(f"gdocs readonly dump-body {DOC_ID} --tab {TAB_ID}", shell=True, capture_output=True)
         if res.returncode == 0 and len(res.stdout) > 1000:
             out_path.write_bytes(res.stdout)
+            try:
+                import gdocs_manifest
+                gdocs_manifest.update_manifest_from_json(TAB_ID, out_path)
+            except Exception:
+                pass
             return
         print(f"dump-body retry {attempt}/{retries}...", flush=True)
         time.sleep(15 * attempt)

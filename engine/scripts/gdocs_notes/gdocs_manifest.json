@@ -1,0 +1,133 @@
+{
+  "doc_id": "1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY",
+  "modifiedTime": "",
+  "tabs": {
+    "t.wtjk7egjht0y": {
+      "name": "Distributed Systems",
+      "tablesCount": 36,
+      "imagesCount": 31,
+      "cachedDumpPath": "C:\\Users\\USER\\.gemini\\antigravity\\brain\\c3475fc9-8fb8-4c9f-a99d-17dd5554654a\\scratch\\audit_univ_t.wtjk7egjht0y.json",
+      "headings": [
+        {
+          "code": "1.1",
+          "title": "1.1 What is a Distributed System?",
+          "headingId": "h.t8ey3kdcg9sj",
+          "startIndex": 8982,
+          "endIndex": 28963,
+          "wordCount": 2114,
+          "stepsCount": 21
+        },
+        {
+          "code": "1.2",
+          "title": "1.2 Vertical vs. Horizontal Scaling (Amdahl's & USL)",
+          "headingId": "h.2nuaxwh84cre",
+          "startIndex": 28963,
+          "endIndex": 50844,
+          "wordCount": 2577,
+          "stepsCount": 21
+        },
+        {
+          "code": "1.6",
+          "title": "1.6 CAP & PACELC Theorems",
+          "headingId": "h.bq3ctvelabze",
+          "startIndex": 50844,
+          "endIndex": 70239,
+          "wordCount": 2136,
+          "stepsCount": 21
+        }
+      ]
+    },
+    "t.a1nop1g6zmy9": {
+      "name": "Traffic Ingress",
+      "tablesCount": 45,
+      "imagesCount": 41,
+      "cachedDumpPath": "C:\\Users\\USER\\.gemini\\antigravity\\brain\\c3475fc9-8fb8-4c9f-a99d-17dd5554654a\\scratch\\audit_univ_t.a1nop1g6zmy9.json",
+      "headings": [
+        {
+          "code": "2.2",
+          "title": "2.2 CDNs & Edge Caching (PoPs, Origin Shield, DSA, Edge Workers)",
+          "headingId": "h.63d1hgb1su7g",
+          "startIndex": 4323,
+          "endIndex": 28276,
+          "wordCount": 2840,
+          "stepsCount": 21
+        },
+        {
+          "code": "2.3",
+          "title": "2.3 Layer 4 vs. Layer 7 Load Balancing & DSR",
+          "headingId": "h.pl18a97g3xmv",
+          "startIndex": 28276,
+          "endIndex": 49857,
+          "wordCount": 2484,
+          "stepsCount": 21
+        },
+        {
+          "code": "2.4",
+          "title": "2.4 Load-Balancing Algorithms & Consistent Hashing",
+          "headingId": "h.40yhwade4hqm",
+          "startIndex": 49857,
+          "endIndex": 71189,
+          "wordCount": 2355,
+          "stepsCount": 21
+        },
+        {
+          "code": "2.7",
+          "title": "2.7 Distributed Rate Limiting & Load Shedding",
+          "headingId": "h.l88gqsuzrnjk",
+          "startIndex": 71189,
+          "endIndex": 99191,
+          "wordCount": 3422,
+          "stepsCount": 21
+        }
+      ]
+    },
+    "t.nrlv5aen8zu5": {
+      "name": "Scaling Databases",
+      "tablesCount": 12,
+      "imagesCount": 11,
+      "cachedDumpPath": "C:\\Users\\USER\\.gemini\\antigravity\\brain\\c3475fc9-8fb8-4c9f-a99d-17dd5554654a\\scratch\\audit_univ_t.nrlv5aen8zu5.json",
+      "headings": [
+        {
+          "code": "3.1",
+          "title": "3.1 Choosing the Right Database (SQL vs. NoSQL Families)",
+          "headingId": "h.loxld9ym3q8q",
+          "startIndex": 4354,
+          "endIndex": 23692,
+          "wordCount": 1932,
+          "stepsCount": 21
+        }
+      ]
+    },
+    "t.p30lrnph23z8": {
+      "name": "Messaging & Queues",
+      "tablesCount": 12,
+      "imagesCount": 11,
+      "cachedDumpPath": "C:\\Users\\USER\\.gemini\\antigravity\\brain\\c3475fc9-8fb8-4c9f-a99d-17dd5554654a\\scratch\\audit_univ_t.p30lrnph23z8.json",
+      "headings": [
+        {
+          "code": "5.2",
+          "title": "5.2 Kafka Internals (Partitions, Consumer Groups, Zero-Copy)",
+          "headingId": "h.9xsj99ch9udz",
+          "startIndex": 6128,
+          "endIndex": 32559,
+          "wordCount": 3033,
+          "stepsCount": 21
+        }
+      ]
+    },
+    "t.n5w6y293ippa": {
+      "name": "2. HLD",
+      "tablesCount": 11,
+      "imagesCount": 1,
+      "cachedDumpPath": "C:\\Users\\USER\\.gemini\\antigravity\\brain\\c3475fc9-8fb8-4c9f-a99d-17dd5554654a\\scratch\\audit_univ_t.n5w6y293ippa.json",
+      "headings": []
+    },
+    "t.avot8g27g9t9": {
+      "name": "Outline.",
+      "tablesCount": 12,
+      "imagesCount": 0,
+      "cachedDumpPath": "C:\\Users\\USER\\.gemini\\antigravity\\brain\\c3475fc9-8fb8-4c9f-a99d-17dd5554654a\\scratch\\outline_attr_pre.json",
+      "headings": []
+    }
+  }
+}

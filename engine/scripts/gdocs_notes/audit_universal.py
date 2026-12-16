@@ -69,7 +69,8 @@ def audit_tab(tab_id: str, auto_fix: bool = False) -> bool:
     ne.TAB_ID = tab_id
     label = ACTIVE_HLD_TABS.get(tab_id, tab_id)
     out_json = SCRATCH / f"audit_univ_{tab_id}.json"
-    ne.dump_live(out_json)
+    import gdocs_manifest
+    gdocs_manifest.smart_dump_tab(tab_id, out_json)
     d = ne.load_json(out_json)
     body = d.get("body", d).get("content", [])
     inline_objs = d.get("inlineObjects", {})
