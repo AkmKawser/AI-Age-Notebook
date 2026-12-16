@@ -5395,3 +5395,17 @@ This file records the chronological session log of all user requests, architectu
 - **Timestamp**: 2026-12-16
 - **User Instruction**:
 ... [truncated for diff preview]
+
+
+---
+
+## 📅 Session 251: Added Complete `engine/scripts/` & `gdocs_notes/` Scripts Reference to `README.md`
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"স্ক্রিপ্টস-এর ভিতরে যতগুলো স্ক্রিপ্টস আছে, সেগুলোর প্রত্যেকটার কাজ কী, এটা রিডমি ফাইলে অ্যাড করো।"*
+- **Agentic Log**:
+  - Inspected all `.py` scripts inside `engine/scripts/` (19 top-level scripts) and `engine/scripts/gdocs_notes/` and added a complete 3-part **Scripts Reference** (Section 4.1–4.3) to [`README.md`](../README.md) with zero `universal_rules` exposure.
+  - Appended Session 251 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
+- **Agent Response**:
+  - Confirmed all scripts in `engine/scripts/` and `engine/scripts/gdocs_notes/` are now documented in `README.md`.
