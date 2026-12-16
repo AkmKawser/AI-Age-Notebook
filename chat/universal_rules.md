@@ -837,9 +837,9 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
   3. **Automated Enforcement (`find_serial_insert_index` in `note_engine.py`)**: `run_topic_pipeline()` automatically computes the exact serial insertion index and `verify_note()` fails if any tab's `HEADING_1` topic codes are out of ascending order.
 - **Enforcement**: Applies together with Rules 22, 52, 53, and 55. Established by the user on 2026-12-13.
 
-### Rule 81: Silent Backend-Only Execution (Never Hijack or Disturb the User's Visible Browser)
-- **Directive**: All Google Docs reads, writes, subtab creation, dropdown edits, and audits **MUST** run silently in the backend (`gdocs` API / Python / headless background browser). **NEVER** open or drive tabs inside the user's visible desktop Chrome window while they are working, unless the user explicitly asks to see it in the browser.
-- **Enforcement**: Supersedes the visible browser-subagent fallback in Rule 62. Established by the user on 2026-12-16.
+### Rule 81: Non-Disruptive Backend-First Execution (Never Disturb the User's Active Work)
+- **Directive**: All Google Docs reads, writes, and audits **MUST** run silently in the backend (`gdocs` API / Python) whenever `gdocs` is working. When a UI-only task (creating/nesting subtabs, native dropdowns) or a `gdocs` CLI block requires the `browser` subagent, the subagent **MUST** work non-disruptively inside a single dedicated Google Docs tab/window without closing, switching, or interfering with the user's other active windows or tabs.
+- **Enforcement**: Supersedes the earlier visible-focus behavior in Rule 62. Updated by the user on 2026-12-16.
 
 ### Rule 73: Perfect English Grammar, Comma, and Semicolon Usage (Zero Run-On or Ambiguous Sentences)
 - **Directive**: Every study note, table cell, diagram caption, and chat response written in English **MUST** follow strict, natural English grammar and punctuation rules—especially for **commas (`,`)**, **semicolons (`;`)**, **colons (`:`)**, and **sentence boundaries**. Never write run-on sentences, comma splices, or unpunctuated clauses that force the reader to guess where one idea ends and the next begins.
