@@ -6087,3 +6087,17 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 294 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
 - **Agent Response**:
   - Confirmed Rule 83 is locked into `universal_rules.md` and automated in `html_note_base.py`, and asked whether to proceed with the next topic (`SDLC` or `API Overview`) or apply Rules 82 + 83 to `0.1`–`0.6`.
+
+
+---
+
+## 📅 Session 295: Added Rule 84 — Automatic Retroactive Propagation of New Rules Across All Existing Notes
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"কোনো নতুন রুল যদি অ্যাড করা হয়, সেগুলো সবগুলো নোটে অটোমেটিক্যালি অ্যাড হয়ে যাবে ফিক্সিংয়ের জন্য। এরকম একটা রুল সেট করো।"*
+- **Agentic Log**:
+  - Added **Rule 84 (`Automatic Retroactive Propagation of New Rules Across All Existing Notes`)** to [`chat/universal_rules.md`](universal_rules.md) (Category A, Rule Index, and full Rule 84 workflow requiring immediate gate/template updates + retroactive sweep across all existing notes).
+  - Appended Session 295 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
+- **Agent Response**:
+  - Confirmed Rule 84 is locked into `universal_rules.md` and asked to proceed with retroactively propagating Rules `69`, `71`, `82`, `83`, and clean HTML formatting across `Networking` (`t.i800qvqpu3xz`) and `0.1`–`0.6`.
