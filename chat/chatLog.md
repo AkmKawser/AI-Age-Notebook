@@ -5444,3 +5444,19 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 248 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
 - **Agent Response**:
   - Confirmed zero GitHub Pages files or workflows remain in the repository and noted the GitHub.com **Settings -> Pages -> Source: None** toggle if still enabled remotely.
+
+
+---
+
+## 📅 Session 249: Created `Ingestion/{Books,Courses,Random}/` 3-Channel Inbox & Updated Watcher/Router
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"আমাদের এখানে ইনজেশন এর তিন রকমের কাজ আছে। তাহলে তুমি একটা ফোল্ডার বানাও ইনজেশন। তার ভিতরে বুকস রাখো এবং টোটাল যে তিনটা ক্যাটাগরি সবগুলো ক্যাটাগরি রাখো... বুকস এ যেভাবে আমরা কাজ করতেছি যে বুকস এ কোনো কিছু রাখলে সেটা অটোমেটিক্যালি ওর ডিজায়ার্ড এইচআইটিএল আসবে এবং সেখানে চলে যাবে, সেভাবেই এই তিনটা ফোল্ডারে কাজ হবে।"*
+- **Agentic Log**:
+  - Created `System-Design/Ingestion/` containing `Books/`, `Courses/`, and `Random/` (migrated root `Books/` into `Ingestion/Books/` and removed empty root `Books/`).
+  - Updated [`engine/scripts/route_books.py`](../engine/scripts/route_books.py) and [`engine/scripts/watch_books_inbox.py`](../engine/scripts/watch_books_inbox.py) to monitor and route across all 3 channels (`Ingestion/Books/`, `Ingestion/Courses/`, `Ingestion/Random/`) with HITL (`--check --json` and `--watch --gui`).
+  - Updated [`README.md`](../README.md) and [`chat/universal_rules.md`](universal_rules.md) (**Rule 76**, **Rule 77**, and Canonical Tree).
+  - Appended Session 249 to [`chat/chatLog.md`](chatLog.md), compiled scripts, tested `watch_books_inbox.py --check --json`, and ran `python engine/scripts/audit_rendering.py`.
+- **Agent Response**:
+  - Confirmed `Ingestion/{Books,Courses,Random}/` is live, auto-HITL watcher/router supports all 3 channels, and `README.md` + `universal_rules.md` are updated.
