@@ -5415,3 +5415,17 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 246 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
 - **Agent Response**:
   - Confirmed `engine.md` contents are merged into `README.md` and `engine/engine.md` is removed.
+
+
+---
+
+## 📅 Session 247: Expanded `README.md` With Complete A-to-Z Architecture & Full `engine.md` Details
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"README.md তে কি ডিটেইল engine.md তে যা ছিল সবকিছু আনা হয়েছে? সবকিছু নিয়ে আসো এবং নতুনভাবে README.md টাকে সাজাও যেন README.md দেখে পুরো প্রজেক্টের এ টু জেড আর্কিটেকচার সম্পর্কে ক্লিন আইডিয়া চলে আসে।"*
+- **Agentic Log**:
+  - Rewrote [`README.md`](../README.md) with a complete A-to-Z architecture: (1) End-to-End Flow + Mermaid diagram, (2) Canonical Repository Tree + `topics/` Leaf Topology, (3) Full 3-Channel Source-Aware Data Ingestion Pipelines + Mermaid flowchart (`query_book.py` CLI, TOC indices, Playwright Courses scraping, Whisper/Gemini Audio STT), (4) Complete `engine/scripts/` & `gdocs_notes/` table, and (5) Quick Navigation—with zero `universal_rules` exposure.
+  - Appended Session 247 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
+- **Agent Response**:
+  - Confirmed `README.md` now contains the full A-to-Z architecture and all `engine.md` details cleanly structured.
