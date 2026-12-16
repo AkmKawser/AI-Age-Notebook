@@ -1168,3 +1168,8 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 - **Mandatory Workflow**:
   1. **Update Gate & Base Template First**: Encode the new rule into [`html_note_base.py`](../engine/scripts/gdocs_notes/html_note_base.py), [`html_depth_gate.py`](../engine/scripts/gdocs_notes/html_depth_gate.py), and/or [`audit_universal.py`](../engine/scripts/gdocs_notes/audit_universal.py) so any non-compliant note is flagged or fixed automatically.
   2. **Sweep & Fix All Existing Notes**: Run the updated gate/fixer across all existing note builders (`scratch/build_*_html.py` / `topic_*.py`) and affected Google Docs tabs (respecting **Rule 21** safety when replacing live text), then re-publish and visually verify `"Saved to Drive"`.
+
+
+### Rule 85: Always Respond in English
+
+- **Directive**: Never respond in Bangla (Bengali). Always respond strictly in **English**, even if the user writes their prompt in Bangla or mixes Bangla and English.
