@@ -5624,3 +5624,18 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 265 to [`chat/chatLog.md`](chatLog.md).
 - **Agent Response**:
   - Reported the exact `gdocs` CLI SSL blocker preventing silent backend execution and gave the two options to unblock.
+
+
+---
+
+## 📅 Session 266: Renamed `Miscellaneous/` to `Archived/` Across Repository & Tooling
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"ফোল্ডারের নামটা আর্কাইভড নামটা দাও, অর্থাৎ পুরান যে নোটগুলা ছিল সেগুলো ওখানে জমা করা আছে এইভাবে।"*
+- **Agentic Log**:
+  - Renamed `System-Design/Miscellaneous/` -> `System-Design/Archived/`.
+  - Updated all references in [`README.md`](../README.md), [`engine/scripts/audit_rendering.py`](../engine/scripts/audit_rendering.py), [`engine/scripts/suggest_commit_msg.py`](../engine/scripts/suggest_commit_msg.py), and [`chat/universal_rules.md`](universal_rules.md) (**Rule 76**, **Rule 77**, Canonical Tree).
+  - Appended Session 266 to [`chat/chatLog.md`](chatLog.md), ran `python engine/scripts/audit_rendering.py`, and ran `python engine/scripts/suggest_commit_msg.py`.
+- **Agent Response**:
+  - Confirmed `Miscellaneous/` is now renamed to `Archived/` across disk, scripts, and documentation, and included the suggested commit message.

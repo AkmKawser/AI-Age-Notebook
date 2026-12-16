@@ -117,7 +117,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 73 | Perfect English Grammar, Comma, and Semicolon Usage (Zero Run-On or Ambiguous Sentences) | E |
 | 74 | Inherited Heading & Navy-Shading Bleed Prevention (Zero Background Bleed on Serial Inserts) | C |
 | 75 | Mandatory Universal Audit Engine Sync & Post-Edit Execution (`audit_universal.py`) | C |
-| 76 | Root `Books/` Inbox + HITL Book Routing, Google Docs-First Output Architecture, & `Miscellaneous/` Legacy Archive | F |
+| 76 | Root `Ingestion/` Inbox + HITL Routing, Google Docs-First Output Architecture, & `Archived/` Legacy Archive | F |
 | 77 | Canonical Registry of Repository Watchers, Auto-Checkers & Automated Hooks | G |
 | 78 | Suggested Git Commit Message at End of Every Response (`suggest_commit_msg.py`) | G |
 | 79 | Fast Google Docs Manifest & `modifiedTime` Smart Cache (`gdocs_manifest.py`) | G |
@@ -951,11 +951,11 @@ _Folders, README, index, outline and naming of the repository._
 
 ---
 
-### Rule 76: Root `Books/` Inbox + HITL Book Routing, Google Docs-First Output Architecture, & `Miscellaneous/` Legacy Archive
+### Rule 76: Root `Ingestion/` Inbox + HITL Routing, Google Docs-First Output Architecture, & `Archived/` Legacy Archive
 - **Directive**:
   1. **Root `Ingestion/{Books,Courses,Random}/` Inbox + Auto-HITL Watcher**: The user drops any random book/PDF, course material, or isolated document/audio into `System-Design/Ingestion/Books/`, `Ingestion/Courses/`, or `Ingestion/Random/`. Whenever new items appear in `Ingestion/` (checked automatically via [`engine/scripts/watch_books_inbox.py`](../engine/scripts/watch_books_inbox.py) `--check --json` on every new prompt), the agent **MUST** pause and present an **HITL (`ask_question`)** listing the valid topic `Data_Ingestion/<Channel>/` destinations under `topics/` (`0.FUNDAMENTALS`, `1.LLD`, `2.HLD`), then route the selected item via [`engine/scripts/route_books.py`](../engine/scripts/route_books.py) (enforcing Rule 16 naming) before ingesting it. Users can also run `python engine/scripts/watch_books_inbox.py --watch --gui` locally for an instant native Windows picker popup.
   2. **Google Drive / Google Docs-First Output**: All new study notes, pillar overviews, and reference guides are hosted and edited directly in **Google Docs on Google Drive**—**never** create new `.md` study-note files under `topics/**/output/`.
-  3. **`Miscellaneous/` Legacy Archive (`System-Design/Miscellaneous/`) + `System_Design_Index.docx` Local Portal**: All legacy `.md` study notes are archived (never deleted) inside `System-Design/Miscellaneous/`. Both `outline/` and `index.md` are permanently retired/deleted; [`System_Design_Index.docx`](../System_Design_Index.docx) is auto-generated at the repository root by [`generate_gdocs_portal_docx.py`](../engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py) (triggered automatically by `sync_written_to_outline_tabs.py`) mirroring the live Google Docs `Outline.` & tab links.
+  3. **`Archived/` Legacy Archive (`System-Design/Archived/`) + `System_Design_Index.docx` Local Portal**: All legacy `.md` study notes are archived (never deleted) inside `System-Design/Archived/`. Both `outline/` and `index.md` are permanently retired/deleted; [`System_Design_Index.docx`](../System_Design_Index.docx) is auto-generated at the repository root by [`generate_gdocs_portal_docx.py`](../engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py) (triggered automatically by `sync_written_to_outline_tabs.py`) mirroring the live Google Docs `Outline.` & tab links.
 - **Enforcement**: Applies together with Rules 4, 5, 8, 16, 28, and 67. Established by the user on 2026-12-16.
 
 ---
@@ -972,7 +972,7 @@ _All background file watchers, auto-HITL triggers, and automated post-edit audit
 | **Ingestion Inbox Auto-HITL Watcher** | [`engine/scripts/watch_books_inbox.py`](../engine/scripts/watch_books_inbox.py) | Watches `System-Design/Ingestion/{Books,Courses,Random}/` for newly dropped items and lists valid `topics/**/Data_Ingestion/<Channel>/` destinations for HITL routing via `route_books.py`. | Agent preflight: `python engine/scripts/watch_books_inbox.py --check --json`; Local GUI watcher: `python engine/scripts/watch_books_inbox.py --watch --gui` | Rule 4, Rule 16, Rule 76 |
 | **Universal Rules & ChatLog Sync Watcher** | [`engine/scripts/watch_universal_rules.py`](../engine/scripts/watch_universal_rules.py) | Watches `chat/universal_rules.md` and `chat/chatLog.md` and auto-commits, pulls with rebase, and pushes only those two files to `origin/main`. | Background: `pythonw engine/scripts/watch_universal_rules.py` (or `--once`) | Rule 1, Rule 3, Rule 61 |
 | **Google Docs 4-Layer Universal Auditor** | [`engine/scripts/gdocs_notes/audit_universal.py`](../engine/scripts/gdocs_notes/audit_universal.py) | Audits Google Docs tabs for serial order, Pillar Overview/relationship diagrams, `698pt` tables, `<=411x288pt` images, inherited `NAVY_RGB`/`H2` bleed, duplicate `[[IMG_XX]]` tags, citations, grammar, and live `#heading=` links (with `--fix` auto-repair). | Auto-runs at end of `note_engine.py` (`audit_after_edit`) and after section edits; Sweep: `python engine/scripts/gdocs_notes/audit_universal.py --all-tabs --fix` | Rules 7, 25, 26, 44, 48, 49, 56, 67, 68, 69, 71, 72, 73, 74, 75 |
-| **Markdown Rendering Auditor** | [`engine/scripts/audit_rendering.py`](../engine/scripts/audit_rendering.py) | Audits active `.md` files (excluding `Miscellaneous/`) for code fences, Mermaid syntax, raw `$` signs, relative image paths, and leftover `[[IMG_XX]]` tags. | Pre-finish check: `python engine/scripts/audit_rendering.py` (or `--all`) | Rule 2, Rule 17, Rule 18, Rule 19, Rule 75 |
+| **Markdown Rendering Auditor** | [`engine/scripts/audit_rendering.py`](../engine/scripts/audit_rendering.py) | Audits active `.md` files (excluding `Archived/`) for code fences, Mermaid syntax, raw `$` signs, relative image paths, and leftover `[[IMG_XX]]` tags. | Pre-finish check: `python engine/scripts/audit_rendering.py` (or `--all`) | Rule 2, Rule 17, Rule 18, Rule 19, Rule 75 |
 | **Live Tab & Table Diagnostics** | [`engine/scripts/gdocs_notes/audit_tab_universal_rules.py`](../engine/scripts/gdocs_notes/audit_tab_universal_rules.py), [`audit_all_tables_live.py`](../engine/scripts/gdocs_notes/audit_all_tables_live.py) | Diagnostic live-JSON inspectors for single-tab rule parity and `698pt` table column/header checks. | Manual diagnostic run | Rule 56, Rule 74 |
 | **Commit Message Suggester** | [`engine/scripts/suggest_commit_msg.py`](../engine/scripts/suggest_commit_msg.py) | Inspects `git status` + `git diff` for engine/project changes only (ignoring `chat/`) and generates a detailed Conventional Commit message. | Pre-reply check: `python engine/scripts/suggest_commit_msg.py` | Rule 78 |
 | **Google Docs Manifest & Cache** | [`engine/scripts/gdocs_notes/gdocs_manifest.py`](../engine/scripts/gdocs_notes/gdocs_manifest.py) | Maintains `gdocs_manifest.json` (`~3 KB` structural index) and `modifiedTime` smart cache for `< 0.1s` tab/topic lookups. | `python engine/scripts/gdocs_notes/gdocs_manifest.py --summary` | Rule 79 |
@@ -1009,7 +1009,7 @@ System-Design/
 │
 ├── Ingestion/                                # 3-Channel Drop-Off Inbox: Books/, Courses/, Random/ (routed via HITL + route_books.py)
 │
-├── Miscellaneous/                            # Archived legacy .md output notes moved from topics/**/output/ (Rule 76)
+├── Archived/                                 # Archived legacy .md output notes moved from topics/**/output/ (Rule 76)
 │
 ├── architecture/                             # Architectural Specifications Subsystem
 │   ├── architecture.md                       # Comprehensive Project Architecture & Sequence Lifecycles
