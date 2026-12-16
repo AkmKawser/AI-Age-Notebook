@@ -980,8 +980,6 @@ _All background file watchers, auto-HITL triggers, and automated post-edit audit
 System-Design/
 ├── README.md                                 # Single root project overview & Master Output Catalog
 ├── System_Design_Index.docx                  # Local clickable Word index of all Google Docs tabs & written notes (Rule 76)
-├── .gitbook.yaml                             # GitBook Space & Root Configuration
-├── gitbook-docs.yaml                         # GitBook Site-Wide Git Sync Architecture
 ├── animated_images/                          # Standalone Animated Vector SVGs
 │   ├── ui-api-backend-flow.svg               # Canonical reference animated diagram
 │   └── checkout-sequence-diagram.svg         # 6-participant 12-step sequence diagram animation
