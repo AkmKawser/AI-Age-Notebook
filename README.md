@@ -1,4 +1,4 @@
-# System Design & Software Architecture
+# System Design
 
 A structured, source-grounded engineering repository for **Software Engineering Fundamentals**, **Low-Level Design (LLD)**, and **High-Level Design (HLD)**. All active study notes are hosted live in **Google Docs on Google Drive**, backed by a local Python ingestion, diagram-rendering, and auditing engine and indexed locally via [`System_Design_Index.docx`](System_Design_Index.docx).
 
@@ -14,10 +14,10 @@ A structured, source-grounded engineering repository for **Software Engineering 
 
 The repository separates **source ingestion, diagram rendering, and automation** (stored locally in Git) from **live study notes** (hosted in Google Docs on Google Drive):
 
-1. **Book Inbox & HITL Routing (`Books/` -> `topics/**/Data_Ingestion/Books/`)**:
-   - Any random book or PDF is dropped into [`Books/`](Books/).
-   - [`engine/scripts/watch_books_inbox.py`](engine/scripts/watch_books_inbox.py) detects incoming PDFs (`--check --json` or `--watch --gui`) and prompts for the target topic folder.
-   - [`engine/scripts/route_books.py`](engine/scripts/route_books.py) moves the book into `topics/<Track>/<Topic>/Data_Ingestion/Books/<slug>/` with clean, concise naming.
+1. **Ingestion Inbox & HITL Routing (`Ingestion/{Books,Courses,Random}/` -> `topics/**/Data_Ingestion/<Channel>/`)**:
+   - Any random book, course material, or isolated document/audio file is dropped into [`Ingestion/Books/`](Ingestion/Books/), [`Ingestion/Courses/`](Ingestion/Courses/), or [`Ingestion/Random/`](Ingestion/Random/).
+   - [`engine/scripts/watch_books_inbox.py`](engine/scripts/watch_books_inbox.py) detects incoming items (`--check --json` or `--watch --gui`) and prompts for the target topic folder.
+   - [`engine/scripts/route_books.py`](engine/scripts/route_books.py) moves the item into `topics/<Track>/<Topic>/Data_Ingestion/<Channel>/<slug>/` with clean, concise naming.
 2. **Multi-Channel Source Ingestion (`Data_Ingestion/`)**:
    - Books, courses, and isolated papers/audio are structured inside each topic's `Data_Ingestion/` directory (`Books/`, `Courses/`, `Random/`) for surgical, token-efficient retrieval.
 3. **Google Docs Authoring & Visual Engine (`engine/scripts/gdocs_notes/`)**:
@@ -34,7 +34,7 @@ The repository separates **source ingestion, diagram rendering, and automation**
 
 ```mermaid
 flowchart TD
-    Books["Books/ Inbox (Random PDFs)"] --> Watcher["watch_books_inbox.py + route_books.py"]
+    Books["Ingestion/{Books,Courses,Random}/ Inbox"] --> Watcher["watch_books_inbox.py + route_books.py"]
     Watcher --> Topics["topics/ (Data_Ingestion/Books, Courses, Random & template/)"]
     Topics --> Engine["engine/scripts/gdocs_notes/ (note_engine + claude_icon_tiles)"]
     Engine --> GDocs["Google Drive / Google Docs (Live Study Notes)"]
@@ -56,7 +56,10 @@ System-Design/
 ├── System_Design_Index.docx                  # Local clickable Word index of all Google Docs tabs & written notes
 ├── .gitignore                                # Repository ignore rules
 │
-├── Books/                                    # Random Book Drop-Off Inbox (routed into topics/**/Data_Ingestion/Books/)
+├── Ingestion/                                # 3-Channel Drop-Off Inbox (routed via HITL into topics/**/Data_Ingestion/)
+│   ├── Books/                                # Random books & PDFs
+│   ├── Courses/                              # Course URLs, syllabi & transcripts
+│   └── Random/                               # Isolated papers, cheat-sheets & audio files
 │
 ├── Miscellaneous/                            # Archived legacy .md study notes & retired index.md
 │
@@ -165,8 +168,8 @@ flowchart TD
 
 | Component | Path | Purpose |
 |---|---|---|
-| **Books Inbox Watcher** | [`engine/scripts/watch_books_inbox.py`](engine/scripts/watch_books_inbox.py) | Detects new PDFs in `Books/` (`--check --json` or `--watch --gui`) and triggers topic selection. |
-| **Book Router** | [`engine/scripts/route_books.py`](engine/scripts/route_books.py) | Routes selected books from `Books/` into `topics/**/Data_Ingestion/Books/<slug>/`. |
+| **Ingestion Inbox Watcher** | [`engine/scripts/watch_books_inbox.py`](engine/scripts/watch_books_inbox.py) | Detects new items in `Ingestion/{Books,Courses,Random}/` (`--check --json` or `--watch --gui`) and triggers topic selection. |
+| **Ingestion Router** | [`engine/scripts/route_books.py`](engine/scripts/route_books.py) | Routes selected items from `Ingestion/<Channel>/` into `topics/**/Data_Ingestion/<Channel>/<slug>/`. |
 | **Note Engine** | [`engine/scripts/gdocs_notes/note_engine.py`](engine/scripts/gdocs_notes/note_engine.py) | Inserts 21-step study notes in strict ascending order with callouts, code blocks, `698pt` tables, and shading-bleed cleanup. |
 | **Diagram Renderer** | [`engine/scripts/gdocs_notes/claude_icon_tiles.py`](engine/scripts/gdocs_notes/claude_icon_tiles.py) | Renders `2048px` Retina Icon-Tile diagrams, math curves, and 3-layer relationship graphs (`<= 411x288pt`). |
 | **Google Docs Auditor** | [`engine/scripts/gdocs_notes/audit_universal.py`](engine/scripts/gdocs_notes/audit_universal.py) | 4-layer verification & `--fix` auto-repair across Google Docs tabs. |
