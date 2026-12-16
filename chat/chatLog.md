@@ -5639,3 +5639,18 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 266 to [`chat/chatLog.md`](chatLog.md), ran `python engine/scripts/audit_rendering.py`, and ran `python engine/scripts/suggest_commit_msg.py`.
 - **Agent Response**:
   - Confirmed `Miscellaneous/` is now renamed to `Archived/` across disk, scripts, and documentation, and included the suggested commit message.
+
+
+---
+
+## 📅 Session 267: Diagnosed `gdocs` CLI `SEC_E_UNTRUSTED_ROOT` Blocker
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"ব্লকড কেন, ওটা কিভাবে ঠিক করা যায় একটু দেখো তো।"*
+- **Agentic Log**:
+  - Verified `C:\Users\USER\.gemini\antigravity\plugin_bin\gdocs\gdocs.exe` exists locally, while the `gdocs` shim (`agy.exe plugin-cli gdocs`) attempts to download `999922155` from `storage.googleapis.com` and fails with `curl: (60) schannel: SEC_E_UNTRUSTED_ROOT (0x80090325)`.
+  - Tested `curl.exe -Iv https://storage.googleapis.com/antigravity-public/plugin/cli/999922155/windows_x86_64/gdocs` directly from shell: returned `HTTP/1.1 200 OK` (with TLS renegotiation), confirming the network is reachable and the root-trust failure occurs inside `agy.exe plugin-cli`'s updater/sandbox.
+  - Appended Session 267 to [`chat/chatLog.md`](chatLog.md).
+- **Agent Response**:
+  - Explained the exact root cause and gave clear steps to fix it (restart/update Antigravity, toggle `gdocs` in Customizations, or update Windows Root CAs).
