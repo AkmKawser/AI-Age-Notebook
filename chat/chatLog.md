@@ -6039,3 +6039,18 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 291 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
 - **Agent Response**:
   - Confirmed all 6 Networking subtabs (`0.1`–`0.6`) are now live, Rule 68-verified, and complete under `Networking`, with direct links and suggested commit message.
+
+
+---
+
+## 📅 Session 292: Added Rule 82 — Zero-Assumed-Knowledge Explanation Method ("Anatomy Before Action")
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"তোমার এই টাইপের এক্সপ্লেনেশনগুলো খুবই অদ্ভুত কারণ আমি তোমাকে আগেই বলছিলাম যে এক্সপ্লেনেশন এমনভাবে করতে হবে যে কিছুই জানে না। ... এখন রিকার্সিভ রিজলভারের যে একটা ক্যাশ থাকে এটা তো আমি জানিই না। ... সো প্লিজ এটা জেনেরিক রুল বানাও এবং ইউনিভার্সাল রুলসে অ্যাড করো ব্যাখ্যা ক্ষেত্রে কীভাবে ব্যাখ্যা করতে হবে। আগে যা ছিল তার সাথে এগুলোও অ্যাড করো।"*
+- **Agentic Log**:
+  - Diagnosed the exact pedagogical failure: *"Action Before Anatomy / Assumed Hidden Knowledge"* (jumping straight to *"Recursive Resolver checks its cache"* and stacking `Root`, `TLD`, and `Authoritative` in one compressed sentence without first introducing what a Recursive Resolver is, that it holds an internal temporary memory notebook, or what each layer stores).
+  - Added **Rule 82 (`Zero-Assumed-Knowledge Explanation Method — "Anatomy Before Action"`)** to [`chat/universal_rules.md`](universal_rules.md) (Category E, Rule Index, and full 4-step method + Good/Bad example, mandatory across all sections including `1. Concept Buildup`).
+  - Appended Session 292 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
+- **Agent Response**:
+  - Explained the exact mistake, presented the new generic 4-step **Rule 82 ("Anatomy Before Action")** method added to `universal_rules.md`, and asked whether to retroactively rewrite `0.1`–`0.6` under Rule 82 or apply it going forward.
