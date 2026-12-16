@@ -5758,3 +5758,17 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 274 to [`chat/chatLog.md`](chatLog.md), ran `audit_rendering.py`, and ran `suggest_commit_msg.py`.
 - **Agent Response**:
   - Confirmed the `Architecture` tab (`t.hlp06bo1t273`) is live with all Chapter 1 observations, `System_Design_Index.docx` is synced, and included the suggested commit message.
+
+
+---
+
+## 📅 Session 275: Suggested 3-Layer Integration of Chapter 1 Iterative Buildup Style Into Every Study Note
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"এখন এই আর্কিটেকচারটাকে আমি আমার নোটের প্রতিটা ট্যাবে কিভাবে ইন্টিগ্রেট করতে পারি? আমি চাচ্ছি যে আমার সবগুলো নোটে এই আর্কিটেকচারটাকে ইন্টিগ্রেট করতে... ক্যান ইউ প্লিজ সাজেস্ট মি?"*
+- **Agentic Log**:
+  - Proposed a non-destructive 3-part integration into the existing 21-Step Study Note Standard (no renumbering or deleting): (1) Stage-link tag in Step 3 (`Where it fits`) tying back to the `Architecture` tab's Stages 1–9, (2) "From Zero to Scale (Step-by-Step Buildup)" progression inside Step 11 (`How the parts cooperate`), and (3) before-vs-after progression diagrams.
+  - Appended Session 275 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
+- **Agent Response**:
+  - Presented the 3-part integration suggestion and asked if the user wants it added to `universal_rules.md` and applied starting with `Networking`.
