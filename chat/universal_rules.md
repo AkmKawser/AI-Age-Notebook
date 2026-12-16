@@ -1026,7 +1026,7 @@ System-Design/
     │
     ├── 0.FUNDAMENTALS/                       # Core Software Engineering Foundations
     │   ├── System Requirements/
-    │   │   └── UML-DIAGRAMMING/              # Terminal Leaf: template/, Data_Ingestion/Books/umlBook/, output/
+    │   │   └── UML-DIAGRAMMING/              # Terminal Leaf: Data_Ingestion/Books/umlBook/
     │   ├── Software Development Lifecycle/
     │   ├── Software Architecture and Modeling/
     │   │   ├── 1.ARCHITECTURE/               # Terminal Leaf: 1. Architecture Styles & 2. Architecture Patterns

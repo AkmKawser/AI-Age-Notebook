@@ -5548,3 +5548,18 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 260 to [`chat/chatLog.md`](chatLog.md), compiled all scripts, tested `check_index_sync.py`, ran `audit_rendering.py`, and ran `suggest_commit_msg.py`.
 - **Agent Response**:
   - Confirmed `check_index_sync.py` is live and wired into `note_engine.py` and Category G, and included the suggested commit message.
+
+
+---
+
+## 📅 Session 261: Deleted All 17 Unused `template/` Folders Under `topics/`
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"টেমপ্লেট ফোল্ডার ডিলিট করে দাও। দেয়ার ইজ নো ইউজ অফ দ্যাট।"*
+- **Agentic Log**:
+  - Deleted all `17` unused `template/` folders under `topics/` (`0.FUNDAMENTALS`, `1.LLD`, `2.HLD`).
+  - Updated [`README.md`](../README.md) (Sections 1, 2.1, 2.2) and [`chat/universal_rules.md`](universal_rules.md) to remove `template/` from the topic leaf topology.
+  - Appended Session 261 to [`chat/chatLog.md`](chatLog.md), ran `python engine/scripts/audit_rendering.py`, and ran `python engine/scripts/suggest_commit_msg.py`.
+- **Agent Response**:
+  - Confirmed all `17` `template/` folders are removed and `README.md` is updated, and included the suggested commit message.
