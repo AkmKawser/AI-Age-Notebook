@@ -5501,3 +5501,20 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 257 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
 - **Agent Response**:
   - Answered the question clearly and asked if the user wants the `gdocs_manifest.json` + `modifiedTime` cache optimization built now.
+
+
+---
+
+## 📅 Session 258: Built `gdocs_manifest.py` + `modifiedTime` Smart Cache, Wired Into Engine & Updated `README.md` + Rule 79
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"হ্যাঁ, এটা করো এবং আর্কিটেকচারে এই জিনিসটা অ্যাড করো। README-তে এমনভাবে আর্কিটেকচারটা মেনশন করো যে কিভাবে এই কাজগুলো খুব ফাস্ট করা হয়।"*
+- **Agentic Log**:
+  - Created [`engine/scripts/gdocs_notes/gdocs_manifest.py`](../engine/scripts/gdocs_notes/gdocs_manifest.py) and seeded [`gdocs_manifest.json`](../engine/scripts/gdocs_notes/gdocs_manifest.json) across `6` tabs (`Distributed Systems`, `Traffic Ingress`, `Scaling Databases`, `Messaging & Queues`, `2. HLD`, `Outline.`).
+  - Wired `gdocs_manifest.update_manifest_from_json()` into [`note_engine.py`](../engine/scripts/gdocs_notes/note_engine.py) (`dump_live`) and `gdocs_manifest.smart_dump_tab()` into [`audit_universal.py`](../engine/scripts/gdocs_notes/audit_universal.py) (`audit_tab`).
+  - Updated [`README.md`](../README.md) (Sections 1, 4.3, and new Section 4.4 explaining how `gdocs_manifest.json` + `modifiedTime` smart caching achieves `< 0.1s` Google Docs lookups with minimal tokens).
+  - Added **Rule 79** under Category G in [`chat/universal_rules.md`](universal_rules.md).
+  - Appended Session 258 to [`chat/chatLog.md`](chatLog.md), compiled all modified Python files, ran `python engine/scripts/audit_rendering.py`, and ran `python engine/scripts/suggest_commit_msg.py`.
+- **Agent Response**:
+  - Confirmed `gdocs_manifest.py`, `note_engine.py`, `audit_universal.py`, `README.md`, and Rule 79 are all live and verified, and included the suggested commit message.

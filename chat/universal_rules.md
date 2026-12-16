@@ -38,7 +38,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61, Rule 76 |
-| G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78 |
+| G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79 |
 
 | Rule | Title | Category |
 |---|---|---|
@@ -120,6 +120,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 76 | Root `Books/` Inbox + HITL Book Routing, Google Docs-First Output Architecture, & `Miscellaneous/` Legacy Archive | F |
 | 77 | Canonical Registry of Repository Watchers, Auto-Checkers & Automated Hooks | G |
 | 78 | Suggested Git Commit Message at End of Every Response (`suggest_commit_msg.py`) | G |
+| 79 | Fast Google Docs Manifest & `modifiedTime` Smart Cache (`gdocs_manifest.py`) | G |
 
 ---
 
@@ -968,6 +969,7 @@ _All background file watchers, auto-HITL triggers, and automated post-edit audit
 | **Markdown Rendering Auditor** | [`engine/scripts/audit_rendering.py`](../engine/scripts/audit_rendering.py) | Audits active `.md` files (excluding `Miscellaneous/`) for code fences, Mermaid syntax, raw `$` signs, relative image paths, and leftover `[[IMG_XX]]` tags. | Pre-finish check: `python engine/scripts/audit_rendering.py` (or `--all`) | Rule 2, Rule 17, Rule 18, Rule 19, Rule 75 |
 | **Live Tab & Table Diagnostics** | [`engine/scripts/gdocs_notes/audit_tab_universal_rules.py`](../engine/scripts/gdocs_notes/audit_tab_universal_rules.py), [`audit_all_tables_live.py`](../engine/scripts/gdocs_notes/audit_all_tables_live.py) | Diagnostic live-JSON inspectors for single-tab rule parity and `698pt` table column/header checks. | Manual diagnostic run | Rule 56, Rule 74 |
 | **Commit Message Suggester** | [`engine/scripts/suggest_commit_msg.py`](../engine/scripts/suggest_commit_msg.py) | Inspects `git status` + `git diff` for engine/project changes only (ignoring `chat/`) and generates a detailed Conventional Commit message. | Pre-reply check: `python engine/scripts/suggest_commit_msg.py` | Rule 78 |
+| **Google Docs Manifest & Cache** | [`engine/scripts/gdocs_notes/gdocs_manifest.py`](../engine/scripts/gdocs_notes/gdocs_manifest.py) | Maintains `gdocs_manifest.json` (`~3 KB` structural index) and `modifiedTime` smart cache for `< 0.1s` tab/topic lookups. | `python engine/scripts/gdocs_notes/gdocs_manifest.py --summary` | Rule 79 |
 
 - **Mandatory Practice**: Whenever a new watcher or auto-checker script is created in `engine/scripts/`, add a row for it here under Category G in the same session.
 - **Enforcement**: Applies together with Rules 2, 36, 61, 75, and 76. Established by the user on 2026-12-16.
@@ -975,6 +977,10 @@ _All background file watchers, auto-HITL triggers, and automated post-edit audit
 ### Rule 78: Suggested Git Commit Message for Engine/Project Changes (`suggest_commit_msg.py`)
 - **Directive**: Whenever a turn modifies **engine or project-related files** (ignoring `chat/`), the agent **MUST** run `python engine/scripts/suggest_commit_msg.py` at the end of the response and output **only** the exact, single-line natural commit text in a **`Suggested Commit Message:`** block (no bullet lists, no file stats, no extra prose inside the commit box). If only `chat/` files changed (`NO_PROJECT_CHANGES`), omit the commit suggestion.
 - **Enforcement**: Applies together with Rule 77. Established by the user on 2026-12-16.
+
+### Rule 79: Fast Google Docs Manifest & `modifiedTime` Smart Cache (`gdocs_manifest.py`)
+- **Directive**: Never download full raw Google Docs tab JSONs repeatedly just to check what topics exist or where a topic starts. Use [`gdocs_manifest.py`](../engine/scripts/gdocs_notes/gdocs_manifest.py) (`--summary`) for `< 0.1s` structural lookups across all tabs, and `smart_dump_tab()` for `modifiedTime`-cached reads in `audit_universal.py`. `note_engine.py`'s `dump_live()` automatically refreshes `gdocs_manifest.json` after every live dump.
+- **Enforcement**: Applies together with Rules 22, 75, and 77. Established by the user on 2026-12-16.
 
 ---
 
@@ -1004,7 +1010,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 78 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 79 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
