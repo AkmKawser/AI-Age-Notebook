@@ -37,7 +37,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 74, Rule 75 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73 |
-| F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61 |
+| F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61, Rule 76 |
 
 | Rule | Title | Category |
 |---|---|---|
@@ -116,6 +116,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 73 | Perfect English Grammar, Comma, and Semicolon Usage (Zero Run-On or Ambiguous Sentences) | E |
 | 74 | Inherited Heading & Navy-Shading Bleed Prevention (Zero Background Bleed on Serial Inserts) | C |
 | 75 | Mandatory Universal Audit Engine Sync & Post-Edit Execution (`audit_universal.py`) | C |
+| 76 | Root `Books/` Inbox + HITL Book Routing, Google Docs-First Output Architecture, & `Miscellaneous/` Legacy Archive | F |
 
 ---
 
@@ -940,6 +941,15 @@ _Folders, README, index, outline and naming of the repository._
 
 ---
 
+### Rule 76: Root `Books/` Inbox + HITL Book Routing, Google Docs-First Output Architecture, & `Miscellaneous/` Legacy Archive
+- **Directive**:
+  1. **Root `Books/` Inbox (`System-Design/Books/`)**: The user drops any random or uncategorized book/PDF into `System-Design/Books/`. Whenever new files appear in `Books/`, the agent **MUST** pause and present an **HITL (`ask_question`)** listing the valid topic `Data_Ingestion/Books/` destinations under `topics/` (`0.FUNDAMENTALS`, `1.LLD`, `2.HLD`), then route the selected book via [`engine/scripts/route_books.py`](../engine/scripts/route_books.py) (enforcing Rule 16 naming) before ingesting it.
+  2. **Google Drive / Google Docs-First Output**: All new study notes, pillar overviews, and reference guides are hosted and edited directly in **Google Docs on Google Drive**—**never** create new `.md` study-note files under `topics/**/output/`.
+  3. **`Miscellaneous/` Legacy Archive (`System-Design/Miscellaneous/`)**: All legacy `.md` study notes and query outputs previously stored under `topics/**/output/` are archived (never deleted) inside `System-Design/Miscellaneous/` preserving their relative folder layout.
+- **Enforcement**: Applies together with Rules 4, 5, 8, 16, 28, and 67. Established by the user on 2026-12-16.
+
+---
+
 ## 🏛️ 2. Finalized Repository Architecture & Output Guidelines (Learning-Roadmap Architecture)
 
 ### Canonical Repository Folder Structure (Always Kept Up to Date)
@@ -954,6 +964,10 @@ System-Design/
 │   ├── ui-api-backend-flow.svg               # Canonical reference animated diagram
 │   └── checkout-sequence-diagram.svg         # 6-participant 12-step sequence diagram animation
 │
+├── Books/                                    # Random Book Drop-Off Inbox (routed via HITL + route_books.py to topics/**/Data_Ingestion/Books/)
+│
+├── Miscellaneous/                            # Archived legacy .md output notes moved from topics/**/output/ (Rule 76)
+│
 ├── architecture/                             # Architectural Specifications Subsystem
 │   ├── architecture.md                       # Comprehensive Project Architecture & Sequence Lifecycles
 │   ├── folderstructure.md                    # Canonical Filesystem Topology Specification
@@ -964,7 +978,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 61 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 76 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints

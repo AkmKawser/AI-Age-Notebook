@@ -5832,3 +5832,20 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 236 to [`chat/chatLog.md`](chatLog.md).
 - **Agent Response**:
   - Summarized Chapter 1's exact 9-stage buildup pattern (Problem -> Bottleneck -> Add 1 Component -> Updated Architecture -> Next Bottleneck) and asked how the user wants to apply it (into `universal_rules.md` and/or as a Google Doc note).
+
+
+---
+
+## 📅 Session 237: Created `Books/` Inbox + `route_books.py`, Archived Legacy `.md` Notes Into `Miscellaneous/`, & Added Rule 76 (Google Docs-First Architecture)
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"সিস্টেম ডিজাইনের আন্ডারে একটা সাবফোল্ডার করতে হবে Books... ওই বইটা টপিক ওয়াইজ চলে যাবে। এখানে একটা HITL আসবে... আমাদের Topics-এর আন্ডারে আউটপুটে হচ্ছে MD ফাইলের কথা বলা আছে... এখন থেকে যেটা হবে সেটা হচ্ছে আমাদের Google ড্রাইভে সবকিছু হোস্ট থাকবে। কোনো ডকুমেন্ট আমি আর .md ফাইলে করব না। আপাতত এগুলো ডিলিট করার দরকার নাই... নাম দাও হচ্ছে Miscellaneous. সেটার ভিতর সব .md ফাইলগুলো নিয়ে আসো... এবং আর্কিটেকচারটাকে চেঞ্জ করে নিয়ে যাও Google ড্রাইভের Google ডক্স-এ... এই কাজটা আমি কীভাবে করতে পারি?"*
+- **Agentic Log**:
+  - Created `System-Design/Books/` inbox folder (with `.gitkeep` per Rule 10 single-`README.md` policy).
+  - Created [`engine/scripts/route_books.py`](../engine/scripts/route_books.py) to scan `Books/`, list all `16` valid `topics/**/Data_Ingestion/Books/` destinations for HITL selection, and route books with Rule 16 naming.
+  - Created `System-Design/Miscellaneous/` and moved all `19` legacy `topics/**/output/*` folders (`20` `.md` study/query notes + co-located images) into `Miscellaneous/`, preserving their relative paths and keeping all image links valid.
+  - Added **Rule 76: Root `Books/` Inbox + HITL Book Routing, Google Docs-First Output Architecture, & `Miscellaneous/` Legacy Archive** to [`chat/universal_rules.md`](universal_rules.md) and updated the canonical trees in `universal_rules.md` and [`README.md`](../README.md).
+  - Compiled `route_books.py`, appended Session 237 to [`chat/chatLog.md`](chatLog.md), and ran `python engine/scripts/audit_rendering.py --all` (all `225` Markdown files passed).
+- **Agent Response**:
+  - Summarized the new `Books/` + HITL + `Miscellaneous/` + Google Docs-first architecture and gave a clear step-by-step guide on how the user can use this workflow.
