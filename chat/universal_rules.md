@@ -1196,3 +1196,11 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 
 - **Directive**: Every `How to read Diagram N:` walkthrough paragraph placed beneath a diagram MUST be styled with a distinct highlighter block (`.diagram-read`: soft sky-blue `#E0F2FE` background, `#0284C7` left accent bar, `6pt 10pt` padding, `11pt` body font) so readers can immediately spot the step-by-step visual reading guide for every diagram.
 - **Automation**: [`html_note_base.py`](../engine/scripts/gdocs_notes/html_note_base.py) automatically wraps `<p><b>How to read Diagram ...</b>...</p>` in `<div class="diagram-read">...</div>` inside `wrap_note_html()`, and [`html_depth_gate.py`](../engine/scripts/gdocs_notes/html_depth_gate.py) blocks any note that contains `"How to read Diagram"` without `class="diagram-read"`.
+
+
+### Rule 89: Batched Browser Publishing & In-Place `PatternFormatter.gs` Optimization
+
+- **Directive**: Never trigger full browser HTML re-pastes and image re-uploads one rule at a time.
+- **Two-Tier Optimization Workflow**:
+  1. **Before Publishing (Local Zero-Token Batching)**: Lock in and verify all active rules (`Pages` `468pt`, `11pt` body text, `Rule 83` blue brackets, `Rule 88` diagram-read highlighters) in [`html_note_base.py`](../engine/scripts/gdocs_notes/html_note_base.py) and [`html_depth_gate.py`](../engine/scripts/gdocs_notes/html_depth_gate.py) first, so each new Google Docs tab is uploaded **once**.
+  2. **After Publishing (In-Place Formatting)**: For formatting-only updates on already-published Google Docs (such as `11pt` sizing, `468pt` table resizing, `#1D4ED8` blue brackets, or `#E0F2FE` `How to read Diagram` highlights), use [`PatternFormatter.gs`](../engine/scripts/gdocs_notes/PatternFormatter.gs) (`Pattern Formatter -> Format active tab` / `Format ALL tabs in document`) directly inside Google Docs so images are never deleted or re-uploaded.
