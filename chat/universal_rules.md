@@ -947,7 +947,7 @@ _Folders, README, index, outline and naming of the repository._
 - **Directive**:
   1. **Root `Books/` Inbox (`System-Design/Books/`) + Auto-HITL Watcher**: The user drops any random or uncategorized book/PDF into `System-Design/Books/`. Whenever new files appear in `Books/` (checked automatically via [`engine/scripts/watch_books_inbox.py`](../engine/scripts/watch_books_inbox.py) `--check --json` on every new prompt), the agent **MUST** pause and present an **HITL (`ask_question`)** listing the valid topic `Data_Ingestion/Books/` destinations under `topics/` (`0.FUNDAMENTALS`, `1.LLD`, `2.HLD`), then route the selected book via [`engine/scripts/route_books.py`](../engine/scripts/route_books.py) (enforcing Rule 16 naming) before ingesting it. Users can also run `python engine/scripts/watch_books_inbox.py --watch --gui` locally for an instant native Windows picker popup.
   2. **Google Drive / Google Docs-First Output**: All new study notes, pillar overviews, and reference guides are hosted and edited directly in **Google Docs on Google Drive**—**never** create new `.md` study-note files under `topics/**/output/`.
-  3. **`Miscellaneous/` Legacy Archive (`System-Design/Miscellaneous/`)**: All legacy `.md` study notes and query outputs previously stored under `topics/**/output/` are archived (never deleted) inside `System-Design/Miscellaneous/` preserving their relative folder layout.
+  3. **`Miscellaneous/` Legacy Archive (`System-Design/Miscellaneous/`) + `System_Design_Index.docx` Local Portal**: All legacy `.md` study notes and `index.md` are archived (never deleted) inside `System-Design/Miscellaneous/`. Instead of `index.md`, [`System_Design_Index.docx`](../System_Design_Index.docx) is auto-generated at the repository root by [`generate_gdocs_portal_docx.py`](../engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py) (triggered automatically by `sync_written_to_outline_tabs.py`) with clickable Google Docs tab & topic `#heading=` URLs.
 - **Enforcement**: Applies together with Rules 4, 5, 8, 16, 28, and 67. Established by the user on 2026-12-16.
 
 ---
@@ -979,7 +979,7 @@ _All background file watchers, auto-HITL triggers, and automated post-edit audit
 ```
 System-Design/
 ├── README.md                                 # Single root project overview & Master Output Catalog
-├── index.md                                  # Master Navigation Catalog: Topics, Queries & Notes
+├── System_Design_Index.docx                  # Local clickable Word index of all Google Docs tabs & written notes (Rule 76)
 ├── .gitbook.yaml                             # GitBook Space & Root Configuration
 ├── gitbook-docs.yaml                         # GitBook Site-Wide Git Sync Architecture
 ├── animated_images/                          # Standalone Animated Vector SVGs
