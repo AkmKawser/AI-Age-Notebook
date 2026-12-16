@@ -5460,3 +5460,17 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 249 to [`chat/chatLog.md`](chatLog.md), compiled scripts, tested `watch_books_inbox.py --check --json`, and ran `python engine/scripts/audit_rendering.py`.
 - **Agent Response**:
   - Confirmed `Ingestion/{Books,Courses,Random}/` is live, auto-HITL watcher/router supports all 3 channels, and `README.md` + `universal_rules.md` are updated.
+
+
+---
+
+## 📅 Session 250: Updated `README.md` Title to `# System Design`
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"README-এর টাইটেল চেঞ্জ করো। It should only be System Design."*
+- **Agentic Log**:
+  - Updated line 1 of [`README.md`](../README.md) from `# System Design & Software Architecture` to `# System Design`.
+  - Appended Session 250 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
+- **Agent Response**:
+  - Confirmed `README.md` title is now `# System Design`.
