@@ -5803,3 +5803,17 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 234 to [`chat/chatLog.md`](chatLog.md).
 - **Agent Response**:
   - Explained clearly that I cannot remove a connected OAuth account from my tools, and directed the user to **Plugins Manager** -> **Google Drive (`gdrive`)** -> disconnect **`akmkawserog@gmail.com`**.
+
+
+---
+
+## 📅 Session 235: Provided Direct `customization://gdrive` Link & Plugins Manager Navigation
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"how to find plugins mangaer"*
+- **Agentic Log**:
+  - Read `C:\Users\USER\.gemini\antigravity\builtin\skills\plugin\SKILL.md` (`Quick Start`) and confirmed `[gdrive](customization://gdrive)` opens the plugin's page directly in **Customizations / Plugins**.
+  - Appended Session 235 to [`chat/chatLog.md`](chatLog.md).
+- **Agent Response**:
+  - Provided the direct `[gdrive](customization://gdrive)` link along with the **Customizations** / **Plugins** sidebar and `/plugin` navigation steps.
