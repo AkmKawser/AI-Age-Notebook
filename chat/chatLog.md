@@ -6020,3 +6020,22 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 290 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
 - **Agent Response**:
   - Confirmed `0.4 Proxies, Load Balancing & Routing` (`t.5o0osboyo6n3`) is live with all 22 Rule 68-verified sections and 4 Alex Xu diagrams, and `Networking` (`t.i800qvqpu3xz`) shows `0.4` as `Written`, leaving only `0.5 Network Performance & HTTP/3 (QUIC)`.
+
+
+---
+
+## 📅 Session 291: Completed Networking (`0.5` & `0.6`) — Full Rule 68 Depth + 6 Alex Xu Diagrams
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"ok add tthem"*
+- **Agentic Log**:
+  - Created [`engine/scripts/gdocs_notes/build_net_perf_http3_diagrams.py`](../engine/scripts/gdocs_notes/build_net_perf_http3_diagrams.py) (3 PNGs: `perf_01_keepalive_compression.png`, `perf_02_http2_hol_vs_quic.png`, `perf_03_p99_tail_latency.png`) and [`engine/scripts/gdocs_notes/build_realtime_streaming_diagrams.py`](../engine/scripts/gdocs_notes/build_realtime_streaming_diagrams.py) (3 PNGs: `rt_01_polling_vs_sse_ws.png`, `rt_02_websocket_stateful_lb.png`, `rt_03_grpc_http2_streaming.png`), visually verifying all 6 via `read_file`.
+  - Generated `scratch/net_perf_http3_22step_note.html` (`0.5`) and `scratch/realtime_streaming_22step_note.html` (`0.6`) and verified **22/22 sections PASS** on both via `html_depth_gate.py` (`exit code 0`).
+  - Delegated to the background `browser` subagent (`053bc67b-612e-4ca7-929b-0c077c092653`):
+    - Published **`0.5 Network Performance & HTTP/3 (QUIC)`** (`t.406zelxkgp8y`) and **`0.6 Real-Time & Streaming Networking`** (`t.a2blj2uq6ci3`) as nested subtabs under `Networking`, replacing all 3 + 3 `[[IMG_0N]]` placeholders (`0 of 0` leftover, `"Saved to Drive"`).
+    - Updated `Networking` outline tab (`t.i800qvqpu3xz`) with `0.5` `Written` and added row `0.6` `Written`.
+  - Visually verified all 3 live screenshots (`steps/931/media_0.png`, `steps/1030/media_0.png`, `steps/1096/media_0.png`) via `read_file`.
+  - Appended Session 291 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
+- **Agent Response**:
+  - Confirmed all 6 Networking subtabs (`0.1`–`0.6`) are now live, Rule 68-verified, and complete under `Networking`, with direct links and suggested commit message.
