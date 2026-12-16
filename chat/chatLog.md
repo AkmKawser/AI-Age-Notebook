@@ -5817,3 +5817,18 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 235 to [`chat/chatLog.md`](chatLog.md).
 - **Agent Response**:
   - Provided the direct `[gdrive](customization://gdrive)` link along with the **Customizations** / **Plugins** sidebar and `/plugin` navigation steps.
+
+
+---
+
+## 📅 Session 236: Downloaded & Analyzed Chapter 1 ("Scale From Zero to Millions of Users") Buildup Style
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"@[[PART-1] System Design Interview.pdf](https://drive.google.com/file/d/1MpJU5l7MNB0zMrjHLjE8S4rlLkkAfxDT/view?usp=drivesdk) I want this type of buildup style note. 1st check chapter 1 only."*
+- **Agentic Log**:
+  - Downloaded `[PART-1] System Design Interview.pdf` (`27.8 MB`, 281 pages) via `gdrive readonly download 1MpJU5l7MNB0zMrjHLjE8S4rlLkkAfxDT` using connected `kawserrabbi3@gmail.com` account.
+  - Extracted Chapter 1 (`ch1_only.pdf`, pages 1–29 of the book: *Scale From Zero to Millions of Users*) and analyzed its 9-stage iterative buildup pedagogy.
+  - Appended Session 236 to [`chat/chatLog.md`](chatLog.md).
+- **Agent Response**:
+  - Summarized Chapter 1's exact 9-stage buildup pattern (Problem -> Bottleneck -> Add 1 Component -> Updated Architecture -> Next Bottleneck) and asked how the user wants to apply it (into `universal_rules.md` and/or as a Google Doc note).
