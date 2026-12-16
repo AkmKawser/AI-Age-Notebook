@@ -5401,3 +5401,17 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 245 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
 - **Agent Response**:
   - Confirmed `README.md` is updated with the complete new project architecture and zero `universal_rules` content.
+
+
+---
+
+## 📅 Session 246: Merged `engine/engine.md` Into `README.md` & Removed `engine/engine.md`
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"engine.md এর কোনো দরকার নাই, এই জিনিসগুলোকে সব রিডমিতে নিয়ে আসো।"*
+- **Agentic Log**:
+  - Merged the 3-channel Data Ingestion Pipeline specs (`Books/`, `Courses/`, `Random/`) from `engine/engine.md` into [`README.md`](../README.md) (with zero `universal_rules` exposure), removed `engine.md` from `README.md`'s tree and navigation, and deleted `engine/engine.md`.
+  - Appended Session 246 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
+- **Agent Response**:
+  - Confirmed `engine.md` contents are merged into `README.md` and `engine/engine.md` is removed.
