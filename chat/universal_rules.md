@@ -34,7 +34,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 |---|---|---|
 | A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55, Rule 70, Rule 72, Rule 81 |
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
-| C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 74, Rule 75 |
+| C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 74, Rule 75, Rule 83 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61, Rule 76 |
@@ -124,6 +124,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 80 | Automated `System_Design_Index.docx` Sync Checker (`check_index_sync.py`) | G |
 | 81 | Silent Backend-Only Execution (Never Hijack or Disturb the User's Visible Browser) | A |
 | 82 | Zero-Assumed-Knowledge Explanation Method ("Anatomy Before Action") | E |
+| 83 | Inline Bracketed Definitions Styled in Blue (`#1D4ED8`) | C |
 
 ---
 
@@ -1076,6 +1077,7 @@ This blueprint captures **A-to-Z** the exact visual design tokens, Google Docs A
 | **Inline Lead-In Labels** | None | None | Bold Indigo `#302E82` (`rgb(0.1882, 0.1804, 0.5098)`) | Same paragraph (`Why it matters:`, `Source attribution:`, `Using it:`, etc.) |
 | **`Key idea:` Callout Box** | Shading `#FFF7D9` (`rgb(1.0, 0.9686, 0.851)`) | Left: `4pt` solid `#B5540A` (`rgb(0.7098, 0.3294, 0.0392)`), `padding: 8pt` | Bold `#302E82` on `Key idea:` + normal body text | `spaceAbove: 4pt`, `spaceBelow: 10pt` |
 | **Yellow Text Highlighter (`Rule 58`)** | Text `backgroundColor: #FFF59D` (`rgb(1.0, 0.9608, 0.6157)`) | None | Applied selectively to `3–12`-word key takeaways, invariants & interview punchlines in `NORMAL_TEXT` | Inline only (never inside headings, code boxes, or `#FFF7D9` callouts) |
+| **Blue Bracketed Definitions (`Rule 83`)** | None | None | `#1D4ED8` (`rgb(0.1137, 0.3059, 0.8471)`) on parenthetical explanations `(...)` in body prose | Prose only (never inside `Consolas` code boxes or headings) |
 | **Ordering Markers (`Rule 64`)** | None | None | Bold Indigo `#302E82` (`rgb(0.1882, 0.1804, 0.5098)`) on `Step 1/2/3`, `First/Second/Third`, `Firstly/Secondly/Thirdly`, `Next`, `Finally` | Prefer separate clean lines for `3+` steps; always bold-indigo when inline |
 | **Code Box (`13.` & `14.`)** | Shading `#F2F5F7` (`rgb(0.949, 0.961, 0.969)`) | Left: `3pt` solid `#0F756E` (`rgb(0.0588, 0.4588, 0.4314)`), `padding: 8pt` | `Consolas` `9pt`, soft line breaks (`\v` / `\x0b`) inside one paragraph | `spaceAbove: 4pt`, `spaceBelow: 10pt` |
 | **Image Paragraph** | None | None | `alignment: CENTER` | `spaceAbove: 6pt`, `spaceBelow: 2pt` |
@@ -1150,3 +1152,11 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
      - *Good*: *"Inside your ISP or a public DNS service like `8.8.8.8` runs a helper server called a **Recursive Resolver**—a middleman computer whose job is to hunt down IP addresses for you. Inside that helper sits a fast temporary memory notebook called a **cache** (a short-term lookup table holding domain-to-IP answers other users asked for recently). Why does it keep that notebook? So it does not have to ask global servers from scratch every time. When your browser asks for `api.myapp.com`, the helper looks inside that temporary notebook first."*
   3. **One New Concept Per Stepping Stone (Never Stack Unexplained Nouns)**: Never cram 3–4 new system roles (`Root`, `TLD`, `Authoritative`) into one sentence. Unpack **one** role at a time in plain everyday words (`what it holds` + `why the previous layer needs it`) before moving to the next hop.
   4. **Zero Shortcuts in `1. Concept Buildup`**: Even in `1. Concept Buildup: From Zero to Scale`, never compress a stage into a dense 3-line summary; unpack every new component's purpose and anatomy step by step as it enters the architecture.
+
+### Rule 83: Inline Bracketed Definitions Styled in Blue (`#1D4ED8`)
+
+- **Directive**: Whenever a study note explains a technical term or concept inline inside parentheses `(...)` in body prose (per **Rule 70** and **Rule 82**), that entire bracketed explanation `(...)` MUST be styled in **Blue** (`#1D4ED8` / `rgb(0.1137, 0.3059, 0.8471)`).
+- **Scope**:
+  - Applies to parenthetical explanations in `NORMAL_TEXT` paragraphs, bullet lists, callouts, and table cells (for example, `DNS (`<span style="color:#1D4ED8">`(the internet's distributed phonebook)`</span>`)`).
+  - Does **not** apply inside `Consolas` code boxes, function signatures, or `[1]` reference citations.
+- **Automation**: [`engine/scripts/gdocs_notes/html_note_base.py`](../engine/scripts/gdocs_notes/html_note_base.py) includes `.brk { color: #1D4ED8; }` and `style_brackets_blue()` to apply this automatically across future HTML notes.
