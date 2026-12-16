@@ -5414,3 +5414,18 @@ This file records the chronological session log of all user requests, architectu
 ---
 
 ... [truncated for diff preview]
+
+
+---
+
+## 📅 Session 252: Created `suggest_commit_msg.py` & Added Rule 78 (Commit Message Suggestion at End of Every Response)
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"আরেকটা স্ক্রিপ্ট অ্যাড করো যেটা আমার কমিটে কী টেক্সট লিখব সেটা বলে দেবে। এমন একটা অটোমেটেড স্ক্রিপ্ট অ্যাড করো যেটা আমাকে এই ধরনের সাজেশনগুলো দেবে যে আমি কমিটে কী লিখব। প্রতিটা রেসপন্সের শেষে ওই কমিটের জন্য কী লিখতে হবে সেটার একটা সাজেশন আসবে।"*
+- **Agentic Log**:
+  - Created [`engine/scripts/suggest_commit_msg.py`](../engine/scripts/suggest_commit_msg.py) to inspect `git status --porcelain` and output a ready-to-copy Conventional Commit subject + file summary (`--json` or plain text).
+  - Added **Rule 78: Suggested Git Commit Message at End of Every Response (`suggest_commit_msg.py`)** under **Category G** in [`chat/universal_rules.md`](universal_rules.md) and documented `suggest_commit_msg.py` in [`README.md`](../README.md).
+  - Appended Session 252 to [`chat/chatLog.md`](chatLog.md), ran `python engine/scripts/audit_rendering.py`, and ran `python engine/scripts/suggest_commit_msg.py`.
+- **Agent Response**:
+  - Confirmed `suggest_commit_msg.py` and Rule 78 are active, and included the live `Suggested Commit Message:` at the end of the reply.

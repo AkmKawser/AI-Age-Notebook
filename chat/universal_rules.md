@@ -38,7 +38,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61, Rule 76 |
-| G | Watchers, Auto-Checks & Automated Hooks | Rule 77 |
+| G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78 |
 
 | Rule | Title | Category |
 |---|---|---|
@@ -119,6 +119,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 75 | Mandatory Universal Audit Engine Sync & Post-Edit Execution (`audit_universal.py`) | C |
 | 76 | Root `Books/` Inbox + HITL Book Routing, Google Docs-First Output Architecture, & `Miscellaneous/` Legacy Archive | F |
 | 77 | Canonical Registry of Repository Watchers, Auto-Checkers & Automated Hooks | G |
+| 78 | Suggested Git Commit Message at End of Every Response (`suggest_commit_msg.py`) | G |
 
 ---
 
@@ -966,9 +967,14 @@ _All background file watchers, auto-HITL triggers, and automated post-edit audit
 | **Google Docs 4-Layer Universal Auditor** | [`engine/scripts/gdocs_notes/audit_universal.py`](../engine/scripts/gdocs_notes/audit_universal.py) | Audits Google Docs tabs for serial order, Pillar Overview/relationship diagrams, `698pt` tables, `<=411x288pt` images, inherited `NAVY_RGB`/`H2` bleed, duplicate `[[IMG_XX]]` tags, citations, grammar, and live `#heading=` links (with `--fix` auto-repair). | Auto-runs at end of `note_engine.py` (`audit_after_edit`) and after section edits; Sweep: `python engine/scripts/gdocs_notes/audit_universal.py --all-tabs --fix` | Rules 7, 25, 26, 44, 48, 49, 56, 67, 68, 69, 71, 72, 73, 74, 75 |
 | **Markdown Rendering Auditor** | [`engine/scripts/audit_rendering.py`](../engine/scripts/audit_rendering.py) | Audits active `.md` files (excluding `Miscellaneous/`) for code fences, Mermaid syntax, raw `$` signs, relative image paths, and leftover `[[IMG_XX]]` tags. | Pre-finish check: `python engine/scripts/audit_rendering.py` (or `--all`) | Rule 2, Rule 17, Rule 18, Rule 19, Rule 75 |
 | **Live Tab & Table Diagnostics** | [`engine/scripts/gdocs_notes/audit_tab_universal_rules.py`](../engine/scripts/gdocs_notes/audit_tab_universal_rules.py), [`audit_all_tables_live.py`](../engine/scripts/gdocs_notes/audit_all_tables_live.py) | Diagnostic live-JSON inspectors for single-tab rule parity and `698pt` table column/header checks. | Manual diagnostic run | Rule 56, Rule 74 |
+| **Commit Message Suggester** | [`engine/scripts/suggest_commit_msg.py`](../engine/scripts/suggest_commit_msg.py) | Inspects `git status --porcelain` and generates a Conventional Commit message suggestion for the user. | Pre-reply check: `python engine/scripts/suggest_commit_msg.py` | Rule 78 |
 
 - **Mandatory Practice**: Whenever a new watcher or auto-checker script is created in `engine/scripts/`, add a row for it here under Category G in the same session.
 - **Enforcement**: Applies together with Rules 2, 36, 61, 75, and 76. Established by the user on 2026-12-16.
+
+### Rule 78: Suggested Git Commit Message at End of Every Response (`suggest_commit_msg.py`)
+- **Directive**: At the end of **every** response where local repository files were changed (or uncommitted changes exist), the agent **MUST** run `python engine/scripts/suggest_commit_msg.py` and include a clean **`Suggested Commit Message:`** block at the bottom of its reply so the user can copy and commit easily.
+- **Enforcement**: Applies together with Rule 77. Established by the user on 2026-12-16.
 
 ---
 
@@ -998,7 +1004,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 77 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 78 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
