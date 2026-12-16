@@ -36,7 +36,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 74, Rule 75 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71 |
-| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73 |
+| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61, Rule 76 |
 | G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80 |
 
@@ -123,6 +123,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 79 | Fast Google Docs Manifest & `modifiedTime` Smart Cache (`gdocs_manifest.py`) | G |
 | 80 | Automated `System_Design_Index.docx` Sync Checker (`check_index_sync.py`) | G |
 | 81 | Silent Backend-Only Execution (Never Hijack or Disturb the User's Visible Browser) | A |
+| 82 | Zero-Assumed-Knowledge Explanation Method ("Anatomy Before Action") | E |
 
 ---
 
@@ -1138,3 +1139,14 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 
 1. **Parent Topic Tab = Topic Outline Only**: The top-level tab for any topic (e.g., `Networking`, `SDLC`, `API Overview & Communication`) MUST ONLY contain that topic's **Outline / Catalog table** listing all sub-concepts to be covered under it, their status (`Written` / `Pending`), and clickable links to their subtabs. **Never** write a full 22-step study note directly inside a parent topic tab.
 2. **Subtabs = Individual 22-Step Study Notes**: Every individual concept listed in the parent topic's outline gets its own dedicated **subtab** nested under that parent tab (e.g., `0.1 Networking & DNS` under `Networking`), authored using the full 22-step structure (`1. Concept Buildup: From Zero to Scale` through `22. References`) and Alex Xu diagrams (`alex_xu_diagrams.py`).
+
+### Rule 82: Zero-Assumed-Knowledge Explanation Method ("Anatomy Before Action")
+
+- **Why This Exists**: Writing *"your Recursive Resolver checks its cache first; if missing, it asks a Root (.) server, then a TLD (.com) server, and finally your domain's Authoritative nameserver"* fails an absolute beginner because it assumes the reader already knows that a Recursive Resolver *has* a cache inside it, and drops 4–5 new roles in a single compressed sentence.
+- **Generic 4-Step Method (Mandatory Across Every Section, Including `1. Concept Buildup`)**:
+  1. **Introduce the Actor & Its Purpose First (*What is it & Why does it exist?*)**: Never say *"X checks Y"* or *"X sends Z to W"* until you first explain **what X is**, **why X exists**, and **what would break without X**.
+  2. **Explain Internal Parts Before Actions (*Anatomy Before Action*)**: Before describing any component using an internal part (e.g., a cache, a queue, a table, a buffer, a key store), **explicitly introduce that internal part first**—what it is, what it stores, and why the component keeps it.
+     - *Bad*: *"Your Recursive Resolver checks its cache first."*
+     - *Good*: *"Inside your ISP or a public DNS service like `8.8.8.8` runs a helper server called a **Recursive Resolver**—a middleman computer whose job is to hunt down IP addresses for you. Inside that helper sits a fast temporary memory notebook called a **cache** (a short-term lookup table holding domain-to-IP answers other users asked for recently). Why does it keep that notebook? So it does not have to ask global servers from scratch every time. When your browser asks for `api.myapp.com`, the helper looks inside that temporary notebook first."*
+  3. **One New Concept Per Stepping Stone (Never Stack Unexplained Nouns)**: Never cram 3–4 new system roles (`Root`, `TLD`, `Authoritative`) into one sentence. Unpack **one** role at a time in plain everyday words (`what it holds` + `why the previous layer needs it`) before moving to the next hop.
+  4. **Zero Shortcuts in `1. Concept Buildup`**: Even in `1. Concept Buildup: From Zero to Scale`, never compress a stage into a dense 3-line summary; unpack every new component's purpose and anatomy step by step as it enters the architecture.
