@@ -6001,3 +6001,22 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 289 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
 - **Agent Response**:
   - Confirmed hybrid files and Claude diagram rules are removed and Alex Xu's version is the sole active diagram standard, and asked if the user is ready to proceed with `0.4 Proxies, Load Balancing & Routing`.
+
+
+---
+
+## 📅 Session 290: Published `0.4 Proxies, Load Balancing & Routing` Subtab (`t.5o0osboyo6n3`) + 4 Alex Xu Diagrams
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"yes"*
+- **Agentic Log**:
+  - Created [`engine/scripts/gdocs_notes/build_proxies_routing_diagrams.py`](../engine/scripts/gdocs_notes/build_proxies_routing_diagrams.py) and rendered 4 Alex Xu Retina PNGs (`proxy_01_forward_vs_reverse.png`, `proxy_02_l4_vs_l7_lb.png`, `proxy_03_bgp_anycast_routing.png`, `proxy_04_nat_vpc_peering.png`), visually verifying all 4 via `read_file`.
+  - Generated `scratch/proxies_routing_22step_note.html` via `scratch/build_proxies_routing_html.py` and verified **22/22 sections PASS** in `html_depth_gate.py` (`exit code 0`).
+  - Delegated to the background `browser` subagent (`053bc67b-612e-4ca7-929b-0c077c092653`):
+    - Created nested subtab **`0.4 Proxies, Load Balancing & Routing`** (`t.5o0osboyo6n3`) under `Networking`, pasted the 22-step note, uploaded all 4 Alex Xu diagrams (`0 of 0` leftover `[[IMG_` placeholders, `"Saved to Drive"`).
+    - Updated row `0.4` Status in parent `Networking` outline tab (`t.i800qvqpu3xz`) from `Pending` to `Written` (`"Saved to Drive"`).
+  - Visually verified both live screenshots (`steps/784/media_0.png` and `steps/801/media_0.png`) via `read_file`.
+  - Appended Session 290 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
+- **Agent Response**:
+  - Confirmed `0.4 Proxies, Load Balancing & Routing` (`t.5o0osboyo6n3`) is live with all 22 Rule 68-verified sections and 4 Alex Xu diagrams, and `Networking` (`t.i800qvqpu3xz`) shows `0.4` as `Written`, leaving only `0.5 Network Performance & HTTP/3 (QUIC)`.
