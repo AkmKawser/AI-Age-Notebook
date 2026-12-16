@@ -973,7 +973,7 @@ _All background file watchers, auto-HITL triggers, and automated post-edit audit
 - **Enforcement**: Applies together with Rules 2, 36, 61, 75, and 76. Established by the user on 2026-12-16.
 
 ### Rule 78: Suggested Git Commit Message for Engine/Project Changes (`suggest_commit_msg.py`)
-- **Directive**: Whenever a turn modifies **engine or project-related files** (ignoring `chat/`), the agent **MUST** run `python engine/scripts/suggest_commit_msg.py` at the end of the response and include a detailed **`Suggested Commit Message:`** block explaining **what** was updated. If only `chat/` files changed (`NO_PROJECT_CHANGES`), omit the commit suggestion.
+- **Directive**: Whenever a turn modifies **engine or project-related files** (ignoring `chat/`), the agent **MUST** run `python engine/scripts/suggest_commit_msg.py` at the end of the response and output **only** the clean, copy-ready commit message text in a **`Suggested Commit Message:`** block (no raw line counts or diff-stat noise). If only `chat/` files changed (`NO_PROJECT_CHANGES`), omit the commit suggestion.
 - **Enforcement**: Applies together with Rule 77. Established by the user on 2026-12-16.
 
 ---

@@ -5444,3 +5444,17 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 253 to [`chat/chatLog.md`](chatLog.md), ran `python engine/scripts/audit_rendering.py`, and ran `python engine/scripts/suggest_commit_msg.py`.
 - **Agent Response**:
   - Confirmed `suggest_commit_msg.py` now filters to engine/project changes only and outputs a detailed commit message.
+
+
+---
+
+## 📅 Session 254: Cleaned `suggest_commit_msg.py` Output to Pure Commit Text Only
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"শুধু যেই জিনিসটা কমিটে লিখব, সেটা শুধু সাজেস্ট করবে। এর বাইরে আর অন্য কোনো কিছু এখানে লেখার দরকার নাই।"*
+- **Agentic Log**:
+  - Updated [`engine/scripts/suggest_commit_msg.py`](../engine/scripts/suggest_commit_msg.py) and **Rule 78** in [`chat/universal_rules.md`](universal_rules.md) to output clean, copy-ready commit text without raw line-count or diff-stat noise.
+  - Appended Session 254 to [`chat/chatLog.md`](chatLog.md), ran `python engine/scripts/audit_rendering.py`, and ran `python engine/scripts/suggest_commit_msg.py`.
+- **Agent Response**:
+  - Confirmed `suggest_commit_msg.py` now outputs clean commit text only and included the updated `Suggested Commit Message:` block.
