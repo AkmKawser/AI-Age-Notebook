@@ -164,18 +164,53 @@ flowchart TD
 
 ---
 
-## ⚙️ 4. Google Docs Engine & Automation Scripts (`engine/scripts/`)
+## ⚙️ 4. Complete Scripts Reference (`engine/scripts/`)
 
-| Component | Path | Purpose |
-|---|---|---|
-| **Ingestion Inbox Watcher** | [`engine/scripts/watch_books_inbox.py`](engine/scripts/watch_books_inbox.py) | Detects new items in `Ingestion/{Books,Courses,Random}/` (`--check --json` or `--watch --gui`) and triggers topic selection. |
-| **Ingestion Router** | [`engine/scripts/route_books.py`](engine/scripts/route_books.py) | Routes selected items from `Ingestion/<Channel>/` into `topics/**/Data_Ingestion/<Channel>/<slug>/`. |
-| **Note Engine** | [`engine/scripts/gdocs_notes/note_engine.py`](engine/scripts/gdocs_notes/note_engine.py) | Inserts 21-step study notes in strict ascending order with callouts, code blocks, `698pt` tables, and shading-bleed cleanup. |
-| **Diagram Renderer** | [`engine/scripts/gdocs_notes/claude_icon_tiles.py`](engine/scripts/gdocs_notes/claude_icon_tiles.py) | Renders `2048px` Retina Icon-Tile diagrams, math curves, and 3-layer relationship graphs (`<= 411x288pt`). |
-| **Google Docs Auditor** | [`engine/scripts/gdocs_notes/audit_universal.py`](engine/scripts/gdocs_notes/audit_universal.py) | 4-layer verification & `--fix` auto-repair across Google Docs tabs. |
-| **Cross-Tab Sync** | [`engine/scripts/gdocs_notes/sync_written_to_outline_tabs.py`](engine/scripts/gdocs_notes/sync_written_to_outline_tabs.py) | Updates `Written` statuses and `#heading=` links in `Outline.` and `2. HLD`. |
-| **Local `.docx` Portal** | [`engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py`](engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py) | Generates [`System_Design_Index.docx`](System_Design_Index.docx) with clickable links to every tab and written note. |
-| **Markdown Auditor** | [`engine/scripts/audit_rendering.py`](engine/scripts/audit_rendering.py) | Validates local Markdown, Mermaid syntax, code fences, and image paths. |
+### 4.1 Ingestion, Watchers, Scaffolding & Auditors (`engine/scripts/`)
+
+| Script | What It Does |
+|---|---|
+| [`watch_books_inbox.py`](engine/scripts/watch_books_inbox.py) | Watches `Ingestion/{Books,Courses,Random}/` for newly dropped files (`--check --json` or `--watch --gui`) and triggers topic selection. |
+| [`route_books.py`](engine/scripts/route_books.py) | Moves selected items from `Ingestion/<Channel>/` into `topics/**/Data_Ingestion/<Channel>/<slug>/` with clean naming. |
+| [`scaffold_engine.py`](engine/scripts/scaffold_engine.py) | Automatically scaffolds new query subfolders and `topics/` leaf directories. |
+| [`audit_rendering.py`](engine/scripts/audit_rendering.py) | Single-pass validator checking local Markdown files for code fences, Mermaid syntax, raw `$` signs, and valid image paths. |
+| [`prepare_doc_for_sync.py`](engine/scripts/prepare_doc_for_sync.py) | Compiles vector diagrams and formats image dividers for clean document syncing. |
+| [`watch_universal_rules.py`](engine/scripts/watch_universal_rules.py) | Background Git sync watcher that auto-commits and pushes governance/log updates cleanly (`--once` or background). |
+
+### 4.2 Book Extraction, Vector SVG & Legacy Catalog Tooling (`engine/scripts/`)
+
+| Script | What It Does |
+|---|---|
+| [`extract_chapters.py`](engine/scripts/extract_chapters.py) | Parses all 40 chapters of *UML Diagramming: A Case Study Approach* into structured chapter data. |
+| [`extract_highres_book_images.py`](engine/scripts/extract_highres_book_images.py) | Extracts `2000px+` lossless raster figures from `uml-diagramming.pdf` with contrast and sharpness tuning. |
+| [`vectorize_book_images.py`](engine/scripts/vectorize_book_images.py) | Converts extracted book figures into Scalable Vector Graphics (`.svg`) organized by chapter using `vtracer`. |
+| [`remake_canonical_diagrams.py`](engine/scripts/remake_canonical_diagrams.py) | Rebuilds blurry source diagrams across all 40 UML chapters into crisp standalone vector SVGs. |
+| [`generate_decision_tree_svg.py`](engine/scripts/generate_decision_tree_svg.py) | Generates the standalone animated SVG `api-communication-decision-tree.svg` in `animated_images/`. |
+| [`convert_all_svgs_to_gif.py`](engine/scripts/convert_all_svgs_to_gif.py) | Renders animated SVGs into `.gif` previews via Playwright + Pillow. |
+| [`generate_chapter_markdowns.py`](engine/scripts/generate_chapter_markdowns.py) | Generates per-chapter `.md` files for all 40 UML chapters. |
+| [`refactor_rich_chapters.py`](engine/scripts/refactor_rich_chapters.py) | Upgrades the 40 UML chapter manuals with richer architectural explanations. |
+| [`refactor_uml_chapters.py`](engine/scripts/refactor_uml_chapters.py) | Refactors UML chapter Markdown files and restores original problem statements cleanly. |
+| [`generate_deep_patterns_catalog.py`](engine/scripts/generate_deep_patterns_catalog.py) | Legacy generator for the deep architectural patterns catalog (`Miscellaneous/`). |
+| [`generate_graphical_patterns_catalog.py`](engine/scripts/generate_graphical_patterns_catalog.py) | Converts legacy patterns catalog diagrams to graphical Mermaid flowcharts. |
+| [`generate_polished_patterns_catalog.py`](engine/scripts/generate_polished_patterns_catalog.py) | Polishes diagram aspect ratios, dividers, and headings in the legacy patterns catalog. |
+| [`render_all_catalog_diagrams.py`](engine/scripts/render_all_catalog_diagrams.py) | Renders Mermaid catalog diagrams to PNGs via Playwright. |
+
+### 4.3 Google Docs Engine & Verification (`engine/scripts/gdocs_notes/`)
+
+| Script / Group | What It Does |
+|---|---|
+| [`note_engine.py`](engine/scripts/gdocs_notes/note_engine.py) | Core Google Docs batch writer: inserts 21-step notes in ascending serial order, enforces depth/plain-English gates, builds `698pt` tables, clears inherited shading bleed, and embeds diagrams. |
+| [`claude_icon_tiles.py`](engine/scripts/gdocs_notes/claude_icon_tiles.py) | Renders `2048px` Retina Icon-Tile diagrams and mathematical curve PNGs sized within `411x288pt`. |
+| [`doc_builder.py`](engine/scripts/gdocs_notes/doc_builder.py) | Low-level `GdocsOpBuilder` helper for constructing `gdocs mutate batch` operations and bold/bullet ranges. |
+| [`audit_universal.py`](engine/scripts/gdocs_notes/audit_universal.py) | 4-layer Google Docs auditor (`--tab`, `--all-tabs`, `--fix`) checking order, diagrams, tables, images, shading bleed, citations, grammar, and `#heading=` links. |
+| [`audit_tab_universal_rules.py`](engine/scripts/gdocs_notes/audit_tab_universal_rules.py) & [`audit_all_tables_live.py`](engine/scripts/gdocs_notes/audit_all_tables_live.py) | Live-JSON diagnostic inspectors for single-tab parity and `698pt` table column/header checks. |
+| [`sync_written_to_outline_tabs.py`](engine/scripts/gdocs_notes/sync_written_to_outline_tabs.py) | Syncs `Written` statuses and clickable `#heading=` links back to `Outline.` and `2. HLD`, then refreshes [`System_Design_Index.docx`](System_Design_Index.docx). |
+| [`generate_gdocs_portal_docx.py`](engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py) | Builds [`System_Design_Index.docx`](System_Design_Index.docx) at the repository root with clickable Word links to every tab and written note. |
+| [`reorder_hld_tabs.py`](engine/scripts/gdocs_notes/reorder_hld_tabs.py) | Relocates out-of-order HLD notes into strict ascending catalog order and re-syncs links. |
+| [`add_hld_root_relationship_map.py`](engine/scripts/gdocs_notes/add_hld_root_relationship_map.py) & [`replace_claude_relationship_graphs.py`](engine/scripts/gdocs_notes/replace_claude_relationship_graphs.py) | Renders and embeds 3-layer relationship flowcharts in `2. HLD` and across pillar tabs. |
+| [`add_ds_attributes_from_pdf.py`](engine/scripts/gdocs_notes/add_ds_attributes_from_pdf.py) | Adds the 8 Core Distributed System Attributes table, read/write trade-offs, and topic `1.11` to `Distributed Systems`. |
+| [`fix_inherited_navy_shading.py`](engine/scripts/gdocs_notes/fix_inherited_navy_shading.py) & [`fix_hld_pillar_heading_numbers.py`](engine/scripts/gdocs_notes/fix_hld_pillar_heading_numbers.py) | Surgical repair scripts for clearing inherited navy shading and aligning `2.1.`–`2.9.` pillar headings. |
+| `topic_*.py`, `build_*_diagrams.py`, `write_*.py`, `apply_*.py`, `expand_*.py`, `verify_*.py` | Per-topic content builders, diagram generators, formatting polishers, and verification scripts for authored Google Docs notes. |
 
 ---
 
