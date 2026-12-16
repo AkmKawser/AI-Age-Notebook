@@ -1074,7 +1074,7 @@ This blueprint captures **A-to-Z** the exact visual design tokens, Google Docs A
 | **`HEADING_1` (Topic Banner)** | Shading `#1F3B8A` (`rgb(0.1216, 0.2314, 0.5412)`) | None | `22pt` Bold White (`#FFFFFF`) | `spaceAbove: 30pt`, `spaceBelow: 14pt` |
 | **`HEADING_2` (Steps `1.`–`21.`)** | Shading `#F2F5FA` (`rgb(0.949, 0.961, 0.980)`) | Left: `4.5pt` solid `#475469` (`rgb(0.2784, 0.3294, 0.4118)`), `padding: 6pt` | `#475469` | `spaceAbove: 22pt`, `spaceBelow: 10pt` |
 | **`HEADING_3` (Sub-Parts)** | None | None | Default `HEADING_3` | Default |
-| **Body Paragraph (`NORMAL_TEXT`)** | None | None | Default body font | `spaceAbove: 0pt`, `spaceBelow: 8pt` |
+| **Body Paragraph (`NORMAL_TEXT`)** | None | None | `11pt` Arial (`#1E293B`) | `spaceAbove: 0pt`, `spaceBelow: 8pt` |
 | **Inline Lead-In Labels** | None | None | Bold Indigo `#302E82` (`rgb(0.1882, 0.1804, 0.5098)`) | Same paragraph (`Why it matters:`, `Source attribution:`, `Using it:`, etc.) |
 | **`Key idea:` Callout Box** | Shading `#FFF7D9` (`rgb(1.0, 0.9686, 0.851)`) | Left: `4pt` solid `#B5540A` (`rgb(0.7098, 0.3294, 0.0392)`), `padding: 8pt` | Bold `#302E82` on `Key idea:` + normal body text | `spaceAbove: 4pt`, `spaceBelow: 10pt` |
 | **Yellow Text Highlighter (`Rule 58`)** | Text `backgroundColor: #FFF59D` (`rgb(1.0, 0.9608, 0.6157)`) | None | Applied selectively to `3–12`-word key takeaways, invariants & interview punchlines in `NORMAL_TEXT` | Inline only (never inside headings, code boxes, or `#FFF7D9` callouts) |
@@ -1182,3 +1182,11 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
   1. **Tables (`Rule 56` updated for `Pages`)**: All tables MUST use **`width: 468pt`** (matching the `468pt` printable width of Letter Portrait `1.0"` margins), `Table alignment: Center`, and `Cell vertical alignment: Middle`. Never leave `698pt` Pageless-width tables in a `Pages` document, as they overflow the right page margin.
   2. **Images (`Rule 49` in `Pages`)**: All embedded diagrams and images MUST be centered and sized to fit cleanly within the `468pt` printable width (`<= 411pt` wide × `<= 288pt` high), with `10pt` italic captions centered underneath.
 - **Default Enforcement**: When creating or editing any Google Doc in the browser, verify `File -> Page setup` is set to **Pages** (click **Set as default** in Google Docs so new documents default to `Pages`).
+
+
+### Rule 87: Mandatory `11pt` Body Text Size
+
+- **Directive**: All body content inside Google Docs (`NORMAL_TEXT` paragraphs, bullet/numbered list items, and callout boxes) MUST use **`11pt`** font size (`font-size: 11pt`).
+- **Scope**:
+  - Applies to `body`, `p`, `li`, and `.key-idea` / `.callout-key` in [`html_note_base.py`](../engine/scripts/gdocs_notes/html_note_base.py), enforced by [`html_depth_gate.py`](../engine/scripts/gdocs_notes/html_depth_gate.py).
+  - Headings (`H1` `20pt`, `H2` `14pt`, `H3` `12pt`), `Consolas` code blocks (`9pt`), italic captions (`10pt`), and compact table cells (`9.5pt`) retain their dedicated sizes.
