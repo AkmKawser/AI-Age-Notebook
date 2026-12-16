@@ -5420,3 +5420,18 @@ This file records the chronological session log of all user requests, architectu
     - HLD `2.1` (`13yKwPuHzpZCtNE44GWI5FB91VV5ZMwPoXqle1Uk3NAg`), `2.2` (`1Ncf3b6nYGeX8wxGvKFW2bzSJXlT5BRmRpwaEfIqfocQ`), `2.3` (`10feJI6O4N7W0HWYttDS1D140whpa-zdPMdmrnwAdx-o`), `2.5` (`1pxFg0_rOOfqTf2N2OE7RwZtqeVqQ8-PQV1e5pR9d71A`).
   - Removed the 8 migrated heavy tab trees from `System Design` (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`), unlocking it, and updated `Outline.` (`t.avot8g27g9t9`) with clickable links to both folders and all 8 dedicated Google Docs.
   - Updated [`engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py`](../engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py) and regenerated `System_Design_Index.docx`.
+
+
+---
+
+## 📅 Session 297: Completed Full Extraction from `System Design` (`Outline.` Only) + Created All Remaining `Fundamentals` & `HLD` Dedicated Google Docs
+
+- **Timestamp**: 2026-12-17
+- **User Instruction**:
+  > Move ALL remaining tabs out of `System Design` (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`) so literally ONLY `Outline.` remains in `System Design`.
+- **Agentic Log**:
+  - Created the remaining 12 `Fundamentals` docs + `Tab 14` (`1_eMbYhKOQv-XKpoRPKChH9UYbxMplma6yAUJ4Tzz3o0`) + `API Collection` (`1Q9fS4UbytNT5wmWJApUvnF0RgcPkZtIfVsx6__D1VH0`) inside `Fundamentals` (`1U_sScWwjWa72M5EMReHfT73NNUCo-GNx`), migrating all non-empty content (`SDLC`, `Security and IAM`, `System Requirements & SLA Thinking`, `Tab 14`, `API Collection`).
+  - Created `2.0 HLD Overview & Relationship Map` (`1dRZWx-1mmDmLb41epL-5bw4kcMsxQrO3ygBW9XFmUkY`), `2.4`, `2.6`, `2.7`, `2.8`, `2.9`, and `Architecture (Chapter 1 Buildup)` (`1-40t5YCmiSPNcqgeRs7SqSs2ksqkb6X1OhXXF384iyM`) inside `HLD` (`1XPcF27WhZi1ICS4LjfC0CrJURQdPYAeq`), migrating `2. HLD` and `Architecture`.
+  - Deleted `1.Fundamentals` (and all 12 subtabs), `Tab 14`, `api collction`, `2. HLD`, and `Architecture` from `System Design` (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`), verified ONLY `Outline.` remains in the sidebar.
+  - Updated `Outline.` (`t.avot8g27g9t9`) with centered, middle-aligned tables linking all `Fundamentals` (`0`–`17`) and `HLD` (`0`, `2.0`–`2.9`) Google Docs.
+  - Updated [`engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py`](../engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py) and regenerated `System_Design_Index.docx`.
