@@ -126,8 +126,30 @@ def fig_net_05_dns_hierarchy():
     return wrap_svg("\n".join(parts), w, h, title="DNS Resolution Deep Dive: Recursive & Authoritative Lookup"), w, h
 
 
+def fig_net_00_relationship_map():
+    """Rule 71 Relationship Map connecting all 6 Networking subtabs (0.1 - 0.6)."""
+    w, h = 1080, 620
+    parts = [
+        tier_box(55, 65, 970, 515, "Networking Architecture Dependency Flow (0.1 -> 0.6)"),
+        service_box(225, 160, "0.1 Networking & DNS\n(IP, Subnets, DNS)", w=230, h=66, stroke=COLORS["arrow_blue"], fill="#EFF6FF"),
+        service_box(540, 160, "0.2 TCP, UDP & Queues\n(Sockets, SYN/Accept)", w=230, h=66, stroke=COLORS["user_stroke"], fill="#F0FDFA"),
+        service_box(855, 160, "0.3 TLS & Certificates\n(HTTPS, CA, SNI, mTLS)", w=230, h=66, stroke=COLORS["arrow_purple"], fill="#FAF5FF"),
+        service_box(540, 345, "0.4 Proxies, LB & Routing\n(Reverse Proxy, Anycast)", w=250, h=66, stroke=COLORS["arrow_blue"], fill="#EFF6FF"),
+        service_box(260, 495, "0.5 Network Perf & HTTP/3\n(QUIC, Keep-Alive, p99)", w=250, h=66, stroke=COLORS["arrow_green"], fill="#F0FDF4"),
+        service_box(820, 495, "0.6 Real-Time Streaming\n(SSE, WebSockets, gRPC)", w=250, h=66, stroke=COLORS["user_stroke"], fill="#F0FDFA"),
+        arrow(342, 160, 422, 160, "resolves IPs for", COLORS["arrow_blue"], label_dy=-18),
+        arrow(658, 160, 738, 160, "carries encrypted", COLORS["arrow_purple"], label_dy=-18),
+        arrow(855, 196, 668, 325, "terminates certs at", COLORS["arrow_purple"], label_dx=45, label_dy=8),
+        arrow(480, 380, 315, 460, "cuts latency via", COLORS["arrow_green"], label_dx=-42, label_dy=-6),
+        arrow(600, 380, 765, 460, "upgrades sockets for", COLORS["arrow_blue"], label_dx=46, label_dy=-6),
+        arrow(388, 495, 692, 495, "removes HoL blocking for", COLORS["arrow_green"], dashed=True, label_dy=-16),
+    ]
+    return wrap_svg("\n".join(parts), w, h, title="How Networking Topics Relate (0.1 to 0.6)"), w, h
+
+
 def main() -> None:
     specs = [
+        ("networking_relationship_map.png", fig_net_00_relationship_map()),
         ("networking_01_raw_ip_dns.png", fig_net_01_dns_and_ip()),
         ("networking_02_tcp_tls_handshake.png", fig_net_02_tcp_tls_sequence()),
         ("networking_03_lb_private_vpc.png", fig_net_03_lb_private_vpc()),

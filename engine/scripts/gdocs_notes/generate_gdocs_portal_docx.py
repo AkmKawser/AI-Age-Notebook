@@ -21,25 +21,38 @@ OUT_DOCX = ROOT / "System_Design_Index.docx"
 DOC_ID = ne.DOC_ID
 
 MAIN_TABS = [
-    ("Outline.", "t.avot8g27g9t9", "Master roadmap & status across Fundamentals and HLD"),
-    ("Architecture", "t.hlp06bo1t273", "Chapter 1 step-by-step iterative system design buildup observations (Stages 1–9)"),
-    ("1. Fundamentals", "t.gxuw2zdfib3o", "Core software engineering, auth, & security foundations"),
-    ("1.1 Networking", "t.i800qvqpu3xz", "Fundamentals subtab: OSI/TCP-IP, IP/CIDR/NAT, UDP, TCP, TLS, L7, sockets, VPCs"),
-    ("1.7 System Requirements & SLA Thinking", "t.enk7zyob8dxr", "Fundamentals subtab: Functional/NFR goals, Gherkin, SLAs, compliance"),
-    ("1.8 Operating Systems & Concurrency Basics", "t.46wd6wl2rrgc", "Fundamentals subtab: Processes, threads, cores, locks, non-blocking I/O"),
-    ("1.9 Single-Node Database Fundamentals (SQL & ACID)", "t.z3m2xe1s6qgc", "Fundamentals subtab: Tables, B-Trees, joins, ACID, isolation, pooling"),
-    ("1.10 Science of Backend Language Frameworks", "t.yuh4qf1giebn", "Fundamentals subtab: Runtimes, event loops, GC, ORMs vs. SQL"),
-    ("1.11 Frontend & Design System Fundamentals", "t.7cikaeiytgt2", "Fundamentals subtab: Browser rendering, state, tokens, a11y, monorepos"),
-    ("1.12 Technology Stack Selection", "t.7m99h212hera", "Fundamentals subtab: TCO, weighted scoring, PoC spikes"),
-    ("1.13 Linux, Containers & Cloud Basics", "t.zcdo6t4r59kw", "Fundamentals subtab: Linux processes/ports, Docker vs. VMs, Kubernetes"),
-    ("1.14 Data Serialization, Encoding & Compression", "t.q7ccnoevn2rn", "Fundamentals subtab: JSON, Protobuf, Avro, Parquet, gzip/Brotli/Zstd"),
-    ("1.15 Testing & Load Testing for Backend Systems", "t.6oz0klszmxod", "Fundamentals subtab: Unit, integration, contract (Pact), k6/Locust"),
-    ("1.16 Cloud Fundamentals, IaC & FinOps", "t.him1qtr07r0e", "Fundamentals subtab: Regions/AZs, Terraform IaC, FinOps cost control"),
-    ("2. HLD", "t.n5w6y293ippa", "9-Pillar High-Level Design master outline & relationship map"),
-    ("Distributed Systems (2.1)", "t.wtjk7egjht0y", "11 topics + 8 Core Distributed System Attributes"),
-    ("Traffic Ingress (2.2)", "t.a1nop1g6zmy9", "CDNs, L4/L7 load balancing, consistent hashing, rate limiting"),
-    ("Scaling Databases (2.3)", "t.nrlv5aen8zu5", "SQL vs. NoSQL, storage engines, replication, sharding, sagas"),
-    ("Messaging & Queues (2.5)", "t.p30lrnph23z8", "Queues, Kafka internals, delivery guarantees, Flink, Temporal"),
+    ("Outline.", "t.avot8g27g9t9", "Master roadmap & links to all dedicated Fundamentals and HLD Google Docs"),
+    ("1. Fundamentals (Drive Folder)", "https://drive.google.com/drive/folders/1U_sScWwjWa72M5EMReHfT73NNUCo-GNx", "Google Drive folder containing all dedicated Fundamentals Google Docs"),
+    ("0. Networking", "https://docs.google.com/document/d/1FZRml8bP4Osn88Qv3q03KWY3rqo0aqSCf1bhY-tlmsg/edit?tab=t.0", "Pillar Overview, Relationship Map, and subtabs 0.1–0.6"),
+    ("1. SDLC", "https://docs.google.com/document/d/1XK1B1C8gFdIK9MLVp8hO35523nPlDh-7tGSowBEGmL8/edit?tab=t.0", "Software Development Lifecycle stages and delivery workflows"),
+    ("2. Software Architecture & Modeling", "https://docs.google.com/document/d/1Iv3bC7F_fAeaFgfPEOX4ZVgyrtI3-2DNI9uq1A6ZtO8/edit?tab=t.0", "Architecture Styles, Architecture Patterns, and Architecture Modeling"),
+    ("3. Software Principles", "https://docs.google.com/document/d/1wGZ5hVUlV5qhUde0p8dzkxc1EFZM0KqWG36YCzG0788/edit?tab=t.0", "Separation of Concerns, Coupling & Cohesion"),
+    ("4. Security and IAM", "https://docs.google.com/document/d/1VXGqTgVZV6illasdMG_l1jk0crKA1AeoCNWSYF60h4E/edit?tab=t.0", "Authentication, authorization, OAuth, JWT, RBAC/ABAC"),
+    ("5. API Overview & Communication Patterns", "https://docs.google.com/document/d/1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0/edit?tab=t.0", "API Design, REST APIs, Security, Governance & Observability"),
+    ("6. System Requirements & SLA Thinking", "https://docs.google.com/document/d/1SxzJSuixNXHRsbFWQfgMoRJ4aaif8BduNH-GCHfAJg4/edit?tab=t.0", "Functional/NFR goals, SLAs, SLOs, SLIs, capacity estimation"),
+    ("7. Operating Systems & Concurrency Basics", "https://docs.google.com/document/d/1RTJ3LTbzJ9XtXayM9wThR1gD2lLCpTqSBnIZH6oWXp0/edit?tab=t.0", "Processes, threads, locks, deadlocks, non-blocking I/O"),
+    ("8. Single-Node Database Fundamentals", "https://docs.google.com/document/d/1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI/edit?tab=t.0", "Tables, B-Trees, joins, ACID, isolation levels, pooling"),
+    ("9. Science of Backend Language Frameworks", "https://docs.google.com/document/d/19p1xvc54cTzRmdBTxolF1oezTDF4QTKamZoHQjRxG0Y/edit?tab=t.0", "Runtimes, event loops, GC, ORMs vs. SQL"),
+    ("10. Frontend & Design System Fundamentals", "https://docs.google.com/document/d/1sPeRsoNnr1bgwZJoFd5amaG9xxtD6uGcMpfXmQtXEuE/edit?tab=t.0", "Browser rendering, state, design tokens, accessibility"),
+    ("11. Technology Stack Selection", "https://docs.google.com/document/d/1324TP0Ddn97tmI4bvRkkXQOVGVI_pyx5VhkEG6lpgR0/edit?tab=t.0", "TCO, weighted decision matrices, PoC spikes"),
+    ("12. Linux, Containers & Cloud Basics", "https://docs.google.com/document/d/1nKiacEMbbbRpAAnh0jW8QwMXU38HS9MwS6oZK5d70Lg/edit?tab=t.0", "Linux namespaces/cgroups, Docker vs. VMs, Kubernetes"),
+    ("13. Data Serialization & Compression", "https://docs.google.com/document/d/1nM9ZCyLwKibkDOcLuYvNSVX7J45l2FFSFdBfnGcZXdM/edit?tab=t.0", "JSON, Protobuf, Avro, Parquet, gzip/Brotli/Zstd"),
+    ("14. Testing & Load Testing", "https://docs.google.com/document/d/1UyspjMhlqqOSjb6vV-gC_yOthsm9BXHmL5uqkx444hU/edit?tab=t.0", "Unit, integration, contract testing, k6/Locust"),
+    ("15. Cloud Fundamentals, IaC & FinOps", "https://docs.google.com/document/d/1xZtjqrK4C28xBTjWbtE1_CIUv-4lNS6SEMauJ8ZxL5s/edit?tab=t.0", "Regions/AZs, Terraform IaC, FinOps cost control"),
+    ("16. API Collection", "https://docs.google.com/document/d/1Q9fS4UbytNT5wmWJApUvnF0RgcPkZtIfVsx6__D1VH0/edit?tab=t.0", "Core mental models and fundamentals for API collections"),
+    ("17. Tab 14 (Architecture Styles Note)", "https://docs.google.com/document/d/1_eMbYhKOQv-XKpoRPKChH9UYbxMplma6yAUJ4Tzz3o0/edit?tab=t.0", "Migrated Architecture Styles note and diagram"),
+    ("2. HLD (Drive Folder)", "https://drive.google.com/drive/folders/1XPcF27WhZi1ICS4LjfC0CrJURQdPYAeq", "Google Drive folder containing all dedicated HLD Google Docs"),
+    ("0. Architecture (Chapter 1 Buildup)", "https://docs.google.com/document/d/1-40t5YCmiSPNcqgeRs7SqSs2ksqkb6X1OhXXF384iyM/edit?tab=t.0", "Chapter 1 step-by-step iterative system design buildup (Stages 1–9)"),
+    ("2.0 HLD Overview & Relationship Map", "https://docs.google.com/document/d/1dRZWx-1mmDmLb41epL-5bw4kcMsxQrO3ygBW9XFmUkY/edit?tab=t.0", "9-pillar HLD roadmap and system-wide relationship map"),
+    ("2.1 Distributed Systems Foundations", "https://docs.google.com/document/d/13yKwPuHzpZCtNE44GWI5FB91VV5ZMwPoXqle1Uk3NAg/edit?tab=t.0", "Distributed systems foundations, Amdahl's & USL, CAP & PACELC"),
+    ("2.2 Traffic Ingress, Edge & Load Balancing", "https://docs.google.com/document/d/1Ncf3b6nYGeX8wxGvKFW2bzSJXlT5BRmRpwaEfIqfocQ/edit?tab=t.0", "CDNs, L4/L7 load balancing, consistent hashing, rate limiting"),
+    ("2.3 Scaling Databases & Distributed Storage", "https://docs.google.com/document/d/10feJI6O4N7W0HWYttDS1D140whpa-zdPMdmrnwAdx-o/edit?tab=t.0", "SQL vs. NoSQL, storage engines, replication, sharding, sagas"),
+    ("2.4 Distributed Caching & Locking", "https://docs.google.com/document/d/10e5LwzWXM6gAElSWf6D7Y5nR9aOF5Bs2_3aobD9CQ_A/edit?tab=t.0", "Multi-tier caches, SLRU/ARC, XFetch, Bloom filters, distributed locks"),
+    ("2.5 Messaging, Queues & Stream Processing", "https://docs.google.com/document/d/1pxFg0_rOOfqTf2N2OE7RwZtqeVqQ8-PQV1e5pR9d71A/edit?tab=t.0", "Queues, Kafka internals, delivery guarantees, Flink, Temporal"),
+    ("2.6 Resilience & Fault Tolerance", "https://docs.google.com/document/d/1SWKnY0efvzhg3jTuWvz_itAmkgfhWiIDtXXVNtXiCxk/edit?tab=t.0", "Timeouts, jitter, Circuit Breakers, Bulkheads, Cell-Based Architecture"),
+    ("2.7 Observability, Deployment & Operations", "https://docs.google.com/document/d/1PHCu_RE2flXionuhrbLHHdxBTm0y2I8sCg_sBG3CfE4/edit?tab=t.0", "RED/USE metrics, logs, OpenTelemetry tracing, SLOs, canary rollouts"),
+    ("2.8 Real-World HLD Case Studies", "https://docs.google.com/document/d/1q5s7o2Q6e8viVcvNDIN786GC7liXNwz-iHQSQYrXxwk/edit?tab=t.0", "16 end-to-end system design blueprints"),
+    ("2.9 Modern Data, SaaS & AI Systems HLD", "https://docs.google.com/document/d/1dYpSRMSgH_1QQaM8l8aHE6GBDASihYd_cGNglSh-Y0k/edit?tab=t.0", "Data Lakes/Warehouses, Recommendations, LLM/RAG, Multi-Tenant SaaS"),
 ]
 
 
@@ -121,7 +134,7 @@ def main():
     for r_i, (name, tid, desc) in enumerate(MAIN_TABS, 1):
         row = t1.add_row()
         bg = "FFFFFF" if r_i % 2 == 1 else "F2F5FA"
-        url = f"https://docs.google.com/document/d/{DOC_ID}/edit?tab={tid}"
+        url = tid if tid.startswith("http") else f"https://docs.google.com/document/d/{DOC_ID}/edit?tab={tid}"
         for ci, val in enumerate((name, desc)):
             c = row.cells[ci]
             c.width = Inches(w1[ci])

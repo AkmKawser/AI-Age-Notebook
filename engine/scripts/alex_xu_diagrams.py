@@ -553,10 +553,11 @@ def sequence_diagram(
     for idx, (src, dst, lbl, col) in enumerate(messages):
         y = top_y + 52 + idx * step_y
         if src == dst:
+            pw = max(152, len(lbl) * 7.2 + 24)
             parts.append(
                 f'<line x1="{xs[0] + 15}" y1="{y}" x2="{xs[-1] - 15}" y2="{y}" '
                 f'stroke="{COLORS["muted"]}" stroke-width="1.8" stroke-dasharray="6 5"/>'
-                f'<rect x="{w / 2 - 76}" y="{y - 11}" width="152" height="22" fill="#FFFFFF"/>'
+                f'<rect x="{w / 2 - pw / 2}" y="{y - 11}" width="{pw}" height="22" fill="#FFFFFF"/>'
                 f'<text x="{w / 2}" y="{y + 4}" text-anchor="middle" font-family=\'{FONT}\' '
                 f'font-size="12.5" font-weight="600" fill="{COLORS["muted"]}">{lbl}</text>'
             )

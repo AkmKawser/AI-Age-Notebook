@@ -202,6 +202,7 @@ flowchart TD
 | [`claude_icon_tiles.py`](engine/scripts/gdocs_notes/claude_icon_tiles.py) | Renders `2048px` Retina Icon-Tile diagrams and mathematical curve PNGs sized within `411x288pt`. |
 | [`doc_builder.py`](engine/scripts/gdocs_notes/doc_builder.py) | Low-level `GdocsOpBuilder` helper for constructing `gdocs mutate batch` operations and bold/bullet ranges. |
 | [`audit_universal.py`](engine/scripts/gdocs_notes/audit_universal.py) | 4-layer Google Docs auditor (`--tab`, `--all-tabs`, `--fix`) checking order, diagrams, tables, images, shading bleed, citations, grammar, and `#heading=` links. |
+| [`html_depth_gate.py`](engine/scripts/gdocs_notes/html_depth_gate.py) | Automated Rule 68 & Rule 70 depth/citation/spelling gate that blocks (`exit 1`) any generated 22-step HTML note before Google Docs paste if any section is too short. |
 | [`gdocs_manifest.py`](engine/scripts/gdocs_notes/gdocs_manifest.py) | Maintains `gdocs_manifest.json` (`--summary`, `--seed`, `--refresh`) and `modifiedTime` smart cache for `< 0.1s` Google Docs lookups with zero redundant API calls. |
 | [`audit_all_tables_live.py`](engine/scripts/gdocs_notes/audit_all_tables_live.py) | Live-JSON diagnostic inspector for `698pt` table column/header checks. |
 | [`sync_written_to_outline_tabs.py`](engine/scripts/gdocs_notes/sync_written_to_outline_tabs.py) | Syncs `Written` statuses and clickable `#heading=` links back to `Outline.` and `2. HLD`, then refreshes [`System_Design_Index.docx`](System_Design_Index.docx). |
