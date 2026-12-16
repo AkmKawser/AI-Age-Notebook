@@ -5492,3 +5492,17 @@ This file records the chronological session log of all user requests, architectu
   - Updated [`engine/scripts/gdocs_notes/html_note_base.py`](../engine/scripts/gdocs_notes/html_note_base.py) (`body`, `p`, `li`, `.key-idea` set to `font-size: 11pt;`) and [`engine/scripts/gdocs_notes/html_depth_gate.py`](../engine/scripts/gdocs_notes/html_depth_gate.py) (`Rule 87` check in both outline and 22-step note gates).
   - Rebuilt and verified `master_outline_tab.html`, `networking_outline_tab.html` (`--outline` gate passed), and all 6 `Networking` subtabs (`0.1`–`0.6` all passed `html_depth_gate.py` at `11pt` + `468pt`).
   - Republished `System Design` (`Outline.`) and `Networking` (`0.0`–`0.6`) to Google Docs in `Pages` mode, verified `0 of 0` `[[IMG_` and `"Saved to Drive."`, and visually confirmed `Normal text | Arial | 11` in the live screenshot.
+
+
+---
+
+## 📅 Session 301: Added Rule 88 (`#E0F2FE` `How to read Diagram` Highlighter) Across All `Networking` (`0.1`–`0.6`) Subtabs & Added `PatternFormatter.gs` (`Rule 89`)
+
+- **Timestamp**: 2026-12-17
+- **User Instruction**:
+  > Highlight `"How to read Diagram N:"` walkthroughs, add to universal rules, apply across all tabs of `Networking`, and implement the token-saving optimization.
+- **Agentic Log**:
+  - Added **Rule 88** (`.diagram-read` `#E0F2FE` sky-blue highlighter block for `"How to read Diagram N:"`) and **Rule 89** (Batched Browser Publishing & In-Place `PatternFormatter.gs` Optimization) to [`chat/universal_rules.md`](universal_rules.md).
+  - Updated [`engine/scripts/gdocs_notes/html_note_base.py`](../engine/scripts/gdocs_notes/html_note_base.py) with `highlight_diagram_readers()` and `.diagram-read`, and updated [`engine/scripts/gdocs_notes/html_depth_gate.py`](../engine/scripts/gdocs_notes/html_depth_gate.py) to enforce Rule 88 and count `diagram-read` blocks.
+  - Created [`engine/scripts/gdocs_notes/PatternFormatter.gs`](../engine/scripts/gdocs_notes/PatternFormatter.gs) for 1-click in-place Google Docs formatting (`11pt`, `468pt` centered/middle-aligned tables, `#1D4ED8` blue brackets, `#E0F2FE` diagram-reading highlights, `Pages` setup, and `<= 411pt` centered images) without re-uploading images.
+  - Rebuilt and verified all 6 `Networking` HTML notes (`0.1`–`0.6` all passed `html_depth_gate.py`), republished all 6 subtabs to `Networking` (`1FZRml8bP4Osn88Qv3q03KWY3rqo0aqSCf1bhY-tlmsg`, `0 of 0` `[[IMG_` verified, `"Saved to Drive."`), and visually verified screenshots of `0.1` and `0.6`.
