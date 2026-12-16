@@ -5449,3 +5449,17 @@ This file records the chronological session log of all user requests, architectu
   - Fixed `check_outline_html` placement in [`engine/scripts/gdocs_notes/html_depth_gate.py`](../engine/scripts/gdocs_notes/html_depth_gate.py) so `check_html_note` runs its full 22-step Rule 68/70/48/7/56/83/hygiene gate, and updated [`engine/scripts/gdocs_notes/html_note_base.py`](../engine/scripts/gdocs_notes/html_note_base.py) to protect `<th>` headers from `.brk` wrapping.
   - Created [`engine/scripts/gdocs_notes/upgrade_networking_01_06.py`](../engine/scripts/gdocs_notes/upgrade_networking_01_06.py) to retroactively upgrade `0.1`–`0.6` HTML notes with Rule 82 (Anatomy-Before-Action in `0.1` Stage 2 DNS), Rule 83 (`#1D4ED8` blue parenthetical explanations), Rule 56 (`698pt` centered middle-aligned tables), and zero raw Markdown `` ` `` / `**` in prose; verified all 6 pass `html_depth_gate.py` (`exit code 0`).
   - Published all 6 upgraded subtabs (`0.1`–`0.6`) to the dedicated `Networking` Google Doc (`1FZRml8bP4Osn88Qv3q03KWY3rqo0aqSCf1bhY-tlmsg`), inserted all Alex Xu diagrams (`0 of 0` `[[IMG_` verified), set all tables to `Center` / `Middle`, and visually verified screenshots (`0.1` and `0.6`).
+
+
+---
+
+## 📅 Session 299: Enforced Mandatory `Pages` Page Setup (`Rule 86`) Across All Active Google Docs & Resized Tables/Images to `468pt`
+
+- **Timestamp**: 2026-12-17
+- **User Instruction**:
+  > Fix the page setup in Google Docs (`Pages` mode mandatory, `Pageless` strictly forbidden), resize tables and images accordingly, and add this to `universal_rules.md`.
+- **Agentic Log**:
+  - Added **Rule 86** (Mandatory `Pages` Page Setup — US Letter `8.5" x 11"`, Portrait, `1.0"` margins -> `468pt` printable width; `Pageless` strictly forbidden) to [`chat/universal_rules.md`](universal_rules.md).
+  - Updated [`engine/scripts/gdocs_notes/html_note_base.py`](../engine/scripts/gdocs_notes/html_note_base.py) (`max-width: 468pt`, `table { width: 468pt; margin: 8pt auto 12pt auto; }`) and [`engine/scripts/gdocs_notes/html_depth_gate.py`](../engine/scripts/gdocs_notes/html_depth_gate.py) (`468pt` table gate).
+  - Rebuilt and verified `master_outline_tab.html`, `networking_outline_tab.html` (`--outline` gate passed), and all 6 `Networking` subtabs (`0.1`–`0.6` all passed `html_depth_gate.py` at `468pt`).
+  - Switched `System Design` (`Outline.`), `Networking` (`0.0`–`0.6`), and all 14 populated `Fundamentals` & `HLD` Google Docs from `Pageless` to **`Pages`** (`Letter 8.5" x 11"`, Portrait, `1.0"` margins; clicked `Set as default` on `System Design`), republished `Outline.` + `Networking` (`0.0`–`0.6`) with `468pt` centered/middle-aligned tables and `<= 411pt` centered Alex Xu diagrams (`0 of 0` `[[IMG_` verified), and visually verified screenshots.
