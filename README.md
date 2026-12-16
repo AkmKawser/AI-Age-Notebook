@@ -75,10 +75,7 @@ System-Design/
 ├── engine/                                   # Automation, Ingestion & Google Docs Engine
 │   └── scripts/                              # Reusable CLI utilities (watch_books_inbox.py, route_books.py, audit_rendering.py, ...)
 │       └── gdocs_notes/                      # Google Docs engine (note_engine.py, claude_icon_tiles.py, audit_universal.py, sync_written_to_outline_tabs.py, generate_gdocs_portal_docx.py)
-│
-├── outline/                                  # Curriculum Outline
-│   └── outline.md                            # Master topic outline
-│
+
 ├── Upcoming Updates/                         # Forward-Looking Blueprints
 │   └── Upcoming Updates.md                   # Roadmap & planned improvements
 │
@@ -174,6 +171,7 @@ flowchart TD
 | [`route_books.py`](engine/scripts/route_books.py) | Moves selected items from `Ingestion/<Channel>/` into `topics/**/Data_Ingestion/<Channel>/<slug>/` with clean naming. |
 | [`scaffold_engine.py`](engine/scripts/scaffold_engine.py) | Automatically scaffolds new query subfolders and `topics/` leaf directories. |
 | [`audit_rendering.py`](engine/scripts/audit_rendering.py) | Single-pass validator checking local Markdown files for code fences, Mermaid syntax, raw `$` signs, and valid image paths. |
+| [`suggest_commit_msg.py`](engine/scripts/suggest_commit_msg.py) | Inspects `git status` and generates a clean Conventional Commit message suggestion for uncommitted changes. |
 | [`prepare_doc_for_sync.py`](engine/scripts/prepare_doc_for_sync.py) | Compiles vector diagrams and formats image dividers for clean document syncing. |
 | [`watch_universal_rules.py`](engine/scripts/watch_universal_rules.py) | Background Git sync watcher that auto-commits and pushes governance/log updates cleanly (`--once` or background). |
 
@@ -217,6 +215,5 @@ flowchart TD
 ## 🧭 5. Quick Navigation
 
 - **Local Google Docs Portal**: [`System_Design_Index.docx`](System_Design_Index.docx)
-- **Master Topic Outline**: [`outline/outline.md`](outline/outline.md)
 - **Project Architecture Specs**: [`architecture/architecture.md`](architecture/architecture.md)
 - **Vector & Animation Guide**: [`architecture/diagram_style_guide.md`](architecture/diagram_style_guide.md)
