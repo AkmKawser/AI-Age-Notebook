@@ -1143,3 +1143,26 @@ Observed directly across Claude's reference diagrams (`mvc_concept.png`, `mvc_st
    - **2-Row L-Turn / U-Turn Sequence** (`2048 × ~960–1150px`): Top row flows left→right (`1, 2, 3`), drops vertically (`4`), returns right→left (`5`)—preferred over cramped vertical swimlanes.
    - **Linear Analogy Strip** (`2048 × ~852px`): 3–4 tiles mapping an everyday physical metaphor in one glance.
    - **Retina Resolution & Rule 49 Sizing**: Render from a `1024px`-wide SVG viewBox at `device_scale_factor=2` (`2048px` PNG width, tight dynamic height matching the layout—never a rigid padded rectangle) and save with DPI tuned (`~360–400 DPI`) so the embedded Google Doc image stays strictly within **Rule 49 (`<= 411pt` wide × `<= 288pt` high)** with razor-sharp vector clarity.
+
+### 3.5 Alex Xu (*System Design Interview*) Diagram Standard (`alex_xu_diagrams.py` & `create_diagram_script.py`)
+
+For **all architecture, networking, distributed-systems, and HLD/LLD system diagrams** across every study note, Anti-Gravity MUST use the dedicated deterministic SVG + Playwright engine in [`engine/scripts/alex_xu_diagrams.py`](../engine/scripts/alex_xu_diagrams.py) and scaffold per-topic builders via [`engine/scripts/create_diagram_script.py`](../engine/scripts/create_diagram_script.py) (`--preset starter | ch1_demo | full_showcase`):
+
+1. **Exact Book-Wide Visual Primitives (Chapters 1–16)**:
+   - **Canvas & Tier Containers**: Crisp `#FFFFFF` background with dashed rounded tier boxes (`tier_box`: `Web tier`, `Data tier`, `DC1 US-East`, etc.).
+   - **Clients & Entry**: Teal-bordered `user_box` (`Web browser` laptop, `Mobile app` phone, optional `Smart TV`), dark-gray `dns_icon` globe, sky-blue `cdn_icon` cloud with lightning bolt, and royal-blue `load_balancer_icon`.
+   - **Compute & Middleware**: Green `server_icon` racks, 3-rack `server_cluster_icon` (`API servers`), `service_box`, `hex_node`, `barrier_box` (`Rate limiter`), and purple-bordered `tools_box`.
+   - **Storage, Cache & Queues**: 3D cylinders (`db_icon`, `db_cluster_icon`, `nosql_icon` `{ }`, `cache_icon`, `cache_cluster_icon`, `graph_db_icon`), green S3/Object `bucket_icon`, and teal-bordered `mq_icon` (`Message Queue` with 3 envelopes).
+   - **Specialized Book Diagrams**: `hash_ring` (Consistent Hashing Ring), `sequence_diagram` (Client/Server lifelines), `flowchart_diamond`, and `flowchart_terminal`.
+   - **Connectors & Callouts**: Color-coded `arrow` and orthogonal `elbow_arrow` (solid/dashed, inline white-pill labels, `step_badge` `① ② ③ ④`, and `error_x=True` red `✖` rejected arrows).
+2. **Retina Quality & Rule 49 Sizing**:
+   - Every diagram is rendered via Playwright at `device_scale_factor=2` (`~2048px` wide) and saved with DPI tuned so embedded Google Docs images stay strictly within **Rule 49 (`<= 411pt` wide × `<= 288pt` high)**.
+   - Visually inspect rendered PNGs via `read_file` before embedding to guarantee zero text overlap or clipping.
+
+### 3.6 Iterative Buildup Integration Standard (3-Layer Zero-to-Scale Progression)
+
+Every new or updated study note MUST integrate the *System Design Interview* Chapter 1 iterative buildup methodology **without renumbering or deleting any of the 21 steps**:
+
+1. **Stage-Link Tag in Step 3 (`Where it fits in system design`)**: Explicitly map the topic to its stage(s) in the `Architecture` tab (`t.hlp06bo1t273`, Stages 1–9), showing what breaks before this component is introduced and what unlocks after it is added.
+2. **Zero-to-Scale Progression in Step 11 (`How the parts cooperate`)**: Include a dedicated `"From Zero to Scale (Step-by-Step Buildup)"` walkthrough starting from the simplest single-node baseline and adding one architectural piece at a time (explaining why each bottleneck forces the next upgrade).
+3. **Progressive Alex Xu Style Diagrams**: Pair the buildup walkthrough with before-vs-after / stage-by-stage diagrams generated via `alex_xu_diagrams.py` so the reader sees the exact system evolve visually from baseline to production scale.
