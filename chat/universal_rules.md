@@ -948,7 +948,7 @@ _Folders, README, index, outline and naming of the repository._
 - **Directive**:
   1. **Root `Ingestion/{Books,Courses,Random}/` Inbox + Auto-HITL Watcher**: The user drops any random book/PDF, course material, or isolated document/audio into `System-Design/Ingestion/Books/`, `Ingestion/Courses/`, or `Ingestion/Random/`. Whenever new items appear in `Ingestion/` (checked automatically via [`engine/scripts/watch_books_inbox.py`](../engine/scripts/watch_books_inbox.py) `--check --json` on every new prompt), the agent **MUST** pause and present an **HITL (`ask_question`)** listing the valid topic `Data_Ingestion/<Channel>/` destinations under `topics/` (`0.FUNDAMENTALS`, `1.LLD`, `2.HLD`), then route the selected item via [`engine/scripts/route_books.py`](../engine/scripts/route_books.py) (enforcing Rule 16 naming) before ingesting it. Users can also run `python engine/scripts/watch_books_inbox.py --watch --gui` locally for an instant native Windows picker popup.
   2. **Google Drive / Google Docs-First Output**: All new study notes, pillar overviews, and reference guides are hosted and edited directly in **Google Docs on Google Drive**—**never** create new `.md` study-note files under `topics/**/output/`.
-  3. **`Miscellaneous/` Legacy Archive (`System-Design/Miscellaneous/`) + `System_Design_Index.docx` Local Portal**: All legacy `.md` study notes and `index.md` are archived (never deleted) inside `System-Design/Miscellaneous/`. Instead of `index.md`, [`System_Design_Index.docx`](../System_Design_Index.docx) is auto-generated at the repository root by [`generate_gdocs_portal_docx.py`](../engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py) (triggered automatically by `sync_written_to_outline_tabs.py`) with clickable Google Docs tab & topic `#heading=` URLs.
+  3. **`Miscellaneous/` Legacy Archive (`System-Design/Miscellaneous/`) + `System_Design_Index.docx` Local Portal**: All legacy `.md` study notes are archived (never deleted) inside `System-Design/Miscellaneous/`. Both `outline/` and `index.md` are permanently retired/deleted; [`System_Design_Index.docx`](../System_Design_Index.docx) is auto-generated at the repository root by [`generate_gdocs_portal_docx.py`](../engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py) (triggered automatically by `sync_written_to_outline_tabs.py`) mirroring the live Google Docs `Outline.` & tab links.
 - **Enforcement**: Applies together with Rules 4, 5, 8, 16, 28, and 67. Established by the user on 2026-12-16.
 
 ---
@@ -1011,8 +1011,6 @@ System-Design/
 │   └── Upcoming Updates.md                   # Shared Agent Memory roadmap & implementation plan
 │
 └── topics/                                   # Domain Knowledge & Learning Roadmaps Root
-    ├── outline/                              # Dedicated Master Curriculum Directory
-    │   └── outline.md                        # Master Detailed Topic Outline
     │
     ├── 0.FUNDAMENTALS/                       # Core Software Engineering Foundations
     │   ├── System Requirements/

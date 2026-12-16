@@ -5472,3 +5472,18 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 255 to [`chat/chatLog.md`](chatLog.md), ran `python engine/scripts/audit_rendering.py`, and ran `python engine/scripts/suggest_commit_msg.py`.
 - **Agent Response**:
   - Confirmed `suggest_commit_msg.py` now outputs only the exact commit text to paste on GitHub.
+
+
+---
+
+## 📅 Session 256: Deleted `outline/` Folder & `Miscellaneous/index.md` (`System_Design_Index.docx` Sole Index)
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"আউটলাইন ফোল্ডার পুরোপুরি ডিলিট করে দাও, এটার কোনো কাজ নাই। তারপর এই সিডিএল-এর ভেতরে ইনডেক্স ডট এমডি ডিলিট করে দাও, এটার কোনো কাজ নাই। সবকিছু আমার সিস্টেম ডিজাইন ইনডেক্স ডট ডক্স এখানেই তো আসবে... সো এর বাইরে আর কোনো ইনডেক্স-মিনডেক্স দরকার নাই।"*
+- **Agentic Log**:
+  - Deleted `System-Design/outline/` and `System-Design/Miscellaneous/index.md`.
+  - Updated [`README.md`](../README.md) and **Rule 76** + Canonical Tree in [`chat/universal_rules.md`](universal_rules.md) to reflect that `outline/` and `index.md` are retired and [`System_Design_Index.docx`](../System_Design_Index.docx) is the sole local clickable index.
+  - Appended Session 256 to [`chat/chatLog.md`](chatLog.md), ran `python engine/scripts/audit_rendering.py`, and ran `python engine/scripts/suggest_commit_msg.py`.
+- **Agent Response**:
+  - Confirmed `outline/` and `Miscellaneous/index.md` are deleted and included the suggested commit message.
