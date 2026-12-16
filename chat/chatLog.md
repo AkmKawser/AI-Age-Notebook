@@ -5849,3 +5849,19 @@ This file records the chronological session log of all user requests, architectu
   - Compiled `route_books.py`, appended Session 237 to [`chat/chatLog.md`](chatLog.md), and ran `python engine/scripts/audit_rendering.py --all` (all `225` Markdown files passed).
 - **Agent Response**:
   - Summarized the new `Books/` + HITL + `Miscellaneous/` + Google Docs-first architecture and gave a clear step-by-step guide on how the user can use this workflow.
+
+
+---
+
+## 📅 Session 238: Built Auto-HITL `Books/` Watcher (`watch_books_inbox.py`) & Triggered First Auto-HITL for `[PART-1] System Design Interview.pdf`
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"আমি যখন Books ফোল্ডারে কোনো বই আপলোড করব, তখন একটা অটো স্ক্রিপ্ট প্রিপেয়ার করো যেটা অটোমেটিক্যালি আমার কাছে HITL চাবে। ওই ফোল্ডারে যদি কোনো PDF অ্যাড করা হয়, তাহলে অটোমেটিক্যালি আমার কাছে একটা HITL আসবে—এমন একটা স্ক্রিপ্ট রেডি করো। স্ক্রিপ্টগুলো সব রাখতে হবে engine/scripts-এর ভিতরে।"*
+- **Agentic Log**:
+  - Created [`engine/scripts/watch_books_inbox.py`](../engine/scripts/watch_books_inbox.py) supporting `--check --json` (agent auto-preflight, exits `2` when unrouted PDFs exist) and `--watch [--gui]` (continuous folder watcher with optional Windows topic-picker popup).
+  - Updated **Rule 76** in [`chat/universal_rules.md`](universal_rules.md) to run `watch_books_inbox.py --check --json` automatically and trigger `ask_question` HITL whenever any PDF is in `Books/`.
+  - First run of `watch_books_inbox.py --check --json` immediately detected `[PART-1] System Design Interview.pdf` in `Books/` (`"hitl_required": true`).
+  - Appended Session 238 to [`chat/chatLog.md`](chatLog.md), ran `python engine/scripts/audit_rendering.py`, and presented the HITL (`ask_question`) to route `[PART-1] System Design Interview.pdf`.
+- **Agent Response**:
+  - Confirmed `watch_books_inbox.py` is live in `engine/scripts/` and asked via HITL where to route `[PART-1] System Design Interview.pdf`.
