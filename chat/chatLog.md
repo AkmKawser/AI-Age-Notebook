@@ -5937,3 +5937,19 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 243 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
 - **Agent Response**:
   - Confirmed `System_Design_Index.docx` is generated and auto-synced, and `index.md` is archived in `Miscellaneous/index.md`.
+
+
+---
+
+## 📅 Session 244: Cleaned `__pycache__/` & Approved Stray Root Files (Kept `engine/scripts/` Intact)
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"জেনেরিক যত স্ক্রিপ্ট আছে সেগুলো কখনোই রিমুভ করবা না, সেগুলা ইঞ্জিনের ভেতরে স্ক্রিপ্ট ফোল্ডারের ভেতর থাকবে, কারণ এই স্ক্রিপ্টগুলো আমরা রিইউজ করতে পারব পরবর্তীতে। আর এর বাদে পুরো প্রজেক্টে আননেসেসারি যত ফাইল আছে সেগুলো সব রিমুভ করে দাও।"*
+- **Agentic Log**:
+  - Preserved all reusable scripts inside `engine/scripts/` and `engine/scripts/gdocs_notes/` 100% intact.
+  - Cleaned `__pycache__/` bytecode folders inside `engine/scripts/` and `engine/scripts/gdocs_notes/`.
+  - Obtained explicit HITL confirmation via `ask_question` and removed the `8` stray root/legacy GitBook files: `test_ch2_derivation.py`, `test_parse_chapter.py`, `apply_all_derivation.py`, `enhanced_derivation_generator.py`, `index.html`, `.nojekyll`, `.gitbook.yaml`, `gitbook-docs.yaml`.
+  - Appended Session 244 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
+- **Agent Response**:
+  - Confirmed all `engine/scripts/` files remain untouched and listed the removed unnecessary files.
