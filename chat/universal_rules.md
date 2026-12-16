@@ -990,7 +990,7 @@ _All background file watchers, auto-HITL triggers, and automated post-edit audit
 - **Enforcement**: Applies together with Rules 22, 75, and 77. Established by the user on 2026-12-16.
 
 ### Rule 80: Automated `System_Design_Index.docx` Sync Checker (`check_index_sync.py`)
-- **Directive**: Keep [`System_Design_Index.docx`](../System_Design_Index.docx) automatically synchronized with all written topics in Google Docs (`gdocs_manifest.json`). [`check_index_sync.py`](../engine/scripts/gdocs_notes/check_index_sync.py) runs automatically at the end of `note_engine.py` (`sync_if_needed()`) and can be run standalone (`--refresh`) to detect any new topics added to Google Docs and regenerate `System_Design_Index.docx` immediately.
+- **Directive**: Keep [`System_Design_Index.docx`](../System_Design_Index.docx) automatically synchronized with **all Google Docs tabs/subtabs AND all written topics** (`gdocs_manifest.json`). [`check_index_sync.py`](../engine/scripts/gdocs_notes/check_index_sync.py) runs automatically at the end of `note_engine.py` (`sync_if_needed()`), and **MUST also be run immediately whenever any new tab or subtab is created** (including via the `browser` subagent) so `System_Design_Index.docx` updates right away.
 - **Enforcement**: Applies together with Rules 76, 77, and 79. Established by the user on 2026-12-16.
 
 ---

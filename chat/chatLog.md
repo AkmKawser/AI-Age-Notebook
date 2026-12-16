@@ -5697,3 +5697,18 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 270 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
 - **Agent Response**:
   - Listed all `10` Fundamentals subtabs (`1.7`–`1.16`) with their exact `?tab=...` URLs.
+
+
+---
+
+## 📅 Session 271: Synced All `10` New Fundamentals Subtabs Into `System_Design_Index.docx` & Upgraded `check_index_sync.py`
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"যখনই নতুন কোনো ট্যাব ক্রিয়েট হচ্ছে, অটোমেটিক্যালি তো সিস্টেম ডিজাইন ইনডেক্স ডকসটা আপডেট হয়ে যাওয়ার কথা। কিন্তু এখনো কেন আপডেট হয় নি?"*
+- **Agentic Log**:
+  - Updated [`generate_gdocs_portal_docx.py`](../engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py) (`MAIN_TABS`) with all `10` Fundamentals subtabs (`1.7`–`1.16`, total `17` tabs).
+  - Upgraded [`check_index_sync.py`](../engine/scripts/gdocs_notes/check_index_sync.py) to check **both** `Table 1` (all tabs/subtabs) and `Table 2` (all written topics) inside `System_Design_Index.docx`, and updated **Rule 80** in [`chat/universal_rules.md`](universal_rules.md) to mandate running `check_index_sync.py` immediately after any tab/subtab creation as well.
+  - Ran `check_index_sync.py`, regenerating [`System_Design_Index.docx`](../System_Design_Index.docx) (`17` tabs, `9` written notes), appended Session 271 to [`chat/chatLog.md`](chatLog.md), ran `audit_rendering.py`, and ran `suggest_commit_msg.py`.
+- **Agent Response**:
+  - Explained why it hadn't auto-updated (only wired to note creation, not tab creation) and confirmed `System_Design_Index.docx` is now updated with all `17` tabs and `9` written notes.
