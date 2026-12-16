@@ -5896,3 +5896,22 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 283 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
 - **Agent Response**:
   - Confirmed the full 22-step Networking & DNS note and all 5 Alex Xu diagrams are live and saved in `t.i800qvqpu3xz`, noting that `gdocs` CLI remains blocked by `SEC_E_UNTRUSTED_ROOT` for automated `Outline.` / `System_Design_Index.docx` sync unless run via browser.
+
+
+---
+
+## 📅 Session 284: Moved 22-Step Networking & DNS Note to Nested Subtab (`t.u9lartfeyl4f`) & Converted Parent `Networking` Tab (`t.i800qvqpu3xz`) to Outline Only
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"কোন একটা টপিকের প্রথম যে ট্যাবটা, সেই ট্যাবে মূলত আউটলাইনটা থাকবে। ওই ট্যাবে আউটলাইনে যেই টপিক নিয়ে আলোচনা করা হবে সেই জিনিসগুলো থাকবে না। নেটওয়ার্কিং যে ট্যাবটা, এটা তো আউটলাইন ট্যাব, এখানে শুধু আউটলাইনটা থাকবে যে নেটওয়ার্কিং আন্ডারে কোন কোন কনসেপ্ট সিস্টেম ডিজাইনে আমরা আলোচনা করব। আর এটার আন্ডারে যে সাবট্যাব থাকবে সেটাতে হচ্ছে মূলত এই যে নেটওয়ার্কিং অ্যান্ড ডিএনএস, তারপর এভাবে যেগুলো যেগুলো আউটলাইনে যা যা পড়ে সেগুলো একটা একটা করে আলাদা আলাদা ট্যাবে হবে। সো প্লিজ ফিক্স করো এই জিনিসটা।"*
+- **Agentic Log**:
+  - Added **Section `3.7` (Parent Topic Tabs vs. Subtabs — Outline-Only Parent Rule)** to [`chat/universal_rules.md`](universal_rules.md) so parent topic tabs hold only the topic outline/catalog, while every individual 22-step study note lives in its own nested subtab.
+  - Created `scratch/networking_outline_tab.html` (`0. Networking — Topic Outline` + `Networking Subtabs & Coverage` table for `0.1`–`0.5`).
+  - Delegated to the background `browser` subagent (`053bc67b-612e-4ca7-929b-0c077c092653`):
+    - Created nested subtab **`0.1 Networking & DNS`** (`t.u9lartfeyl4f`) under `Networking`, pasted the full 22-step note + all 5 Alex Xu diagrams (`0 of 0` leftover `[[IMG_` placeholders, `"Saved to Drive"`).
+    - Replaced the parent **`Networking`** tab (`t.i800qvqpu3xz`) with `networking_outline_tab.html` (`"Saved to Drive"`).
+  - Visually verified both live screenshots (`steps/279/media_0.png` and `steps/293/media_0.png`) via `read_file`.
+  - Appended Session 284 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
+- **Agent Response**:
+  - Confirmed `Networking` (`t.i800qvqpu3xz`) is now strictly an Outline tab (`0.1`–`0.5`), and the full 22-step `0.1 Networking & DNS` note + 5 Alex Xu diagrams now live in nested subtab `t.u9lartfeyl4f`.
