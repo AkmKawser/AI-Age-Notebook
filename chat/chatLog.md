@@ -5478,3 +5478,17 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Fix all oversized diagrams in the Networking Google Doc (after the `0.2` tab was fixed).
 - **Agentic Log**: Replaced the 20 remaining oversized images (outline 1, `0.1` 5, `0.3` 4, `0.4` 4, `0.5` 3, `0.6` 3; widths 498 to 1536 pt) with 411 pt wide copies (200 to 241 pt high). The Docs API cannot resize an existing image, so the 20 source PNGs from `engine/scripts/cache/alex_xu_diagrams/` were uploaded to the public Drive folder "Pattern note category diagrams" (Rule 39, files named `net-*.png`) and each image was swapped in place from the bottom of each tab up. In tab `0.1` the images are in the order 01, 05, 02, 03, 04, matched by their shape. Centred the outline tab's image (it was not centred). Read the whole doc back: all 24 images are at most 411 x 288 pt, text and positions identical in every tab, end indexes unchanged.
 - **Not done**: the Networking doc is still Pageless (Rule 86 wants Pages); the revision check could not be used because the revision id changes between a read and a write while the doc is open, so each write was sized from a fresh read and verified afterwards.
+
+
+---
+
+## 📅 Session 300: Enforced Mandatory `11pt` Body Text Size (`Rule 87`) Across Universal Rules, HTML Gate, and All `Outline.` + `Networking` (`0.0`–`0.6`) Tabs
+
+- **Timestamp**: 2026-12-17
+- **User Instruction**:
+  > Body content text size must be `11pt`.
+- **Agentic Log**:
+  - Added **Rule 87** (Mandatory `11pt` Body Text Size) and updated the Section 3.1 `NORMAL_TEXT` specification in [`chat/universal_rules.md`](universal_rules.md).
+  - Updated [`engine/scripts/gdocs_notes/html_note_base.py`](../engine/scripts/gdocs_notes/html_note_base.py) (`body`, `p`, `li`, `.key-idea` set to `font-size: 11pt;`) and [`engine/scripts/gdocs_notes/html_depth_gate.py`](../engine/scripts/gdocs_notes/html_depth_gate.py) (`Rule 87` check in both outline and 22-step note gates).
+  - Rebuilt and verified `master_outline_tab.html`, `networking_outline_tab.html` (`--outline` gate passed), and all 6 `Networking` subtabs (`0.1`–`0.6` all passed `html_depth_gate.py` at `11pt` + `468pt`).
+  - Republished `System Design` (`Outline.`) and `Networking` (`0.0`–`0.6`) to Google Docs in `Pages` mode, verified `0 of 0` `[[IMG_` and `"Saved to Drive."`, and visually confirmed `Normal text | Arial | 11` in the live screenshot.
