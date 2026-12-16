@@ -5775,3 +5775,17 @@ This file records the chronological session log of all user requests, architectu
   - Verified all 4 tabs via `audit_universal.py --all-tabs --fix`, appended Session 232 to [`chat/chatLog.md`](chatLog.md), and ran `python engine/scripts/audit_rendering.py` (uncommitted per **Rule 28**).
 - **Agent Response**:
   - Confirmed all 4 child pillar relationship diagrams are now upgraded and live with Sentence-Test transitions and verified via `audit_universal.py`.
+
+
+---
+
+## 📅 Session 233: Checked Connected Google Drive / Docs Plugin Accounts
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"remove connection from drive"* / *"which gdrive account i aam currenly connected to"*
+- **Agentic Log**:
+  - Called `list_plugin_accounts`: `gdrive` is connected as `akmkawserog@gmail.com`, and `gdocs` is connected as `kawserreading@gmail.com` (`gsheets` and `gslides` are not connected).
+  - Appended Session 233 to [`chat/chatLog.md`](chatLog.md).
+- **Agent Response**:
+  - Reported the exact connected accounts (`gdrive`: `akmkawserog@gmail.com`, `gdocs`: `kawserreading@gmail.com`) and explained how to disconnect `gdrive` in the **Plugins Manager** UI.
