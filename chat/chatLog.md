@@ -5789,3 +5789,17 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 233 to [`chat/chatLog.md`](chatLog.md).
 - **Agent Response**:
   - Reported the exact connected accounts (`gdrive`: `akmkawserog@gmail.com`, `gdocs`: `kawserreading@gmail.com`) and explained how to disconnect `gdrive` in the **Plugins Manager** UI.
+
+
+---
+
+## 📅 Session 234: Clarified Plugins Manager UI Step to Disconnect `akmkawserog@gmail.com`
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"remove akmkawserog@gmail.com from connection"*
+- **Agentic Log**:
+  - Confirmed no agent tool exists to revoke/disconnect plugin OAuth accounts (only `list_plugin_accounts` read-only inspection is available; OAuth tokens are managed by Antigravity's Plugins Manager UI).
+  - Appended Session 234 to [`chat/chatLog.md`](chatLog.md).
+- **Agent Response**:
+  - Explained clearly that I cannot remove a connected OAuth account from my tools, and directed the user to **Plugins Manager** -> **Google Drive (`gdrive`)** -> disconnect **`akmkawserog@gmail.com`**.
