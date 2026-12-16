@@ -173,6 +173,8 @@ flowchart TD
 | [`audit_rendering.py`](engine/scripts/audit_rendering.py) | Single-pass validator checking local Markdown files for code fences, Mermaid syntax, raw `$` signs, and valid image paths. |
 | [`suggest_commit_msg.py`](engine/scripts/suggest_commit_msg.py) | Inspects `git status` and generates a clean Conventional Commit message suggestion for uncommitted changes. |
 | [`prepare_doc_for_sync.py`](engine/scripts/prepare_doc_for_sync.py) | Compiles vector diagrams and formats image dividers for clean document syncing. |
+| [`alex_xu_diagrams.py`](engine/scripts/alex_xu_diagrams.py) | Dedicated SVG + Playwright diagram engine cloning Alex Xu's *System Design Interview* visual style (teal User boxes, DNS globes, green servers, 3D DB/Cache/NoSQL cylinders, CDN clouds, Message Queues, dashed tiers, and step-numbered arrows at `2x` Retina DPI). |
+| [`create_diagram_script.py`](engine/scripts/create_diagram_script.py) | Dedicated Python script generator that scaffolds standalone `build_<topic>_diagrams.py` scripts pre-wired to `alex_xu_diagrams.py` (with `--preset starter` / `ch1_demo` and `--run`). |
 
 ### 4.2 Book Extraction, Vector SVG & Legacy Catalog Tooling (`engine/scripts/`)
 

@@ -22,6 +22,7 @@ DOC_ID = ne.DOC_ID
 
 MAIN_TABS = [
     ("Outline.", "t.avot8g27g9t9", "Master roadmap & status across Fundamentals and HLD"),
+    ("Architecture", "t.hlp06bo1t273", "Chapter 1 step-by-step iterative system design buildup observations (Stages 1–9)"),
     ("1. Fundamentals", "t.gxuw2zdfib3o", "Core software engineering, auth, & security foundations"),
     ("1.1 Networking", "t.i800qvqpu3xz", "Fundamentals subtab: OSI/TCP-IP, IP/CIDR/NAT, UDP, TCP, TLS, L7, sockets, VPCs"),
     ("1.7 System Requirements & SLA Thinking", "t.enk7zyob8dxr", "Fundamentals subtab: Functional/NFR goals, Gherkin, SLAs, compliance"),

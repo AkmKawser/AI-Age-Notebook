@@ -237,7 +237,7 @@ def audit_tab(tab_id: str, auto_fix: bool = False) -> bool:
                 if m:
                     num = int(m.group(1))
                     h2s.append(num)
-                    in_refs = (num == 21)
+                    in_refs = ("reference" in t.lower()) or (num in (21, 22))
                     if pst.get("shading") and pst.get("borderLeft"):
                         h2_styled += 1
                 if re.match(r"^Step\s+\d+\s*:", t):
@@ -257,7 +257,8 @@ def audit_tab(tab_id: str, auto_fix: bool = False) -> bool:
                     r73_issues.append(("missing_intro_comma", el["startIndex"], t[:60]))
 
         code_str = f"{ct[0]}.{ct[1]}"
-        if len(h2s) != 21 or h2s != list(range(1, 22)):
+        valid_steps = h2s in (list(range(1, 22)), list(range(1, 23)))
+        if not valid_steps:
             failures.append(f"[Rule 25] {code_str} steps={h2s}")
         if h2_styled != len(h2s):
             failures.append(f"[Rule 26] {code_str} H2_styled={h2_styled}/{len(h2s)}")
@@ -269,7 +270,7 @@ def audit_tab(tab_id: str, auto_fix: bool = False) -> bool:
             warnings.append(f"[Rule 68] {code_str} word count low ({words} words)")
         missing_refs = cites_body - cites_refs
         if missing_refs:
-            warnings.append(f"[Rule 7] {code_str} citations {sorted(missing_refs)} missing in 21. References")
+            warnings.append(f"[Rule 7] {code_str} citations {sorted(missing_refs)} missing in References")
         if r73_issues:
             warnings.append(f"[Rule 73] {code_str} punctuation flags ({len(r73_issues)}): {r73_issues[:3]}")
 
