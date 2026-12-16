@@ -488,6 +488,11 @@ def run_topic_pipeline(
     ok = verify_note(final_json, heading_title, topic_code, catalog_table_idx, catalog_row_idx, expected_tables, len(diagram_specs))
     import audit_universal
     audit_universal.audit_after_edit(TAB_ID, auto_fix=True)
+    try:
+        import check_index_sync
+        check_index_sync.sync_if_needed(refresh=False)
+    except Exception:
+        pass
     return ok
 
 

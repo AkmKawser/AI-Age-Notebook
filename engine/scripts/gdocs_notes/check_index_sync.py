@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""
+engine/scripts/gdocs_notes/check_index_sync.py
+Checks whether any new topics exist in Google Docs (via gdocs_manifest.json)
+that are missing from System_Design_Index.docx, and automatically regenerates
+System_Design_Index.docx so all written notes and links stay in sync.
+"""
+import argparse
+import sys
+from pathlib import Path
+from docx import Document
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gdocs_manifest as gm
+import generate_gdocs_portal_docx as portal
+import sync_written_to_outline_tabs as sync_out
+
+DOCX_PATH = portal.OUT_DOCX
+
+
+def get_docx_topic_codes() -> set[str]:
+    if not DOCX_PATH.exists():
+        return set()
+    doc = Document(DOCX_PATH)
+    if len(doc.tables) < 2:
+        return set()
+    codes = set()
+    for row in doc.tables[1].rows[1:]:
+        code = row.cells[0].text.strip()
+        if code:
+            codes.add(code)
+    return codes
+
+
+def get_manifest_topics() -> dict:
+    mf = gm.load_manifest()
+    found = {}
+    for tid, info in mf.get("tabs", {}).items():
+        for h in info.get("headings", []):
+            code = h.get("code", "")
+            if code:
+                found[code] = (tid, h.get("title", ""), h.get("headingId", ""))
+    return found
+
+
+def sync_if_needed(refresh: bool = False, force_regen: bool = False) -> bool:
+    if refresh:
+        for tid in gm.KNOWN_TABS:
+            gm.smart_dump_tab(tid, gm.SCRATCH / f"audit_univ_{tid}.json")
+
+    manifest_topics = get_manifest_topics()
+    docx_codes = get_docx_topic_codes()
+    missing_in_docx = sorted(set(manifest_topics.keys()) - docx_codes, key=lambda c: tuple(int(x) for x in c.split(".")))
+
+    if missing_in_docx or not DOCX_PATH.exists() or force_regen:
+        print(f"[IndexChecker] Syncing System_Design_Index.docx (new/missing topics: {missing_in_docx or 'refresh'})...", flush=True)
+        portal.main()
+        return True
+    print(f"[IndexChecker] System_Design_Index.docx is up to date ({len(docx_codes)} topics).", flush=True)
+    return False
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Check and auto-sync System_Design_Index.docx with Google Docs")
+    ap.add_argument("--refresh", action="store_true", help="Check Google Drive modifiedTime and refresh changed tabs first")
+    ap.add_argument("--force", action="store_true", help="Force regenerate System_Design_Index.docx")
+    args = ap.parse_args()
+    sync_if_needed(refresh=args.refresh, force_regen=args.force)
+
+
+if __name__ == "__main__":
+    main()

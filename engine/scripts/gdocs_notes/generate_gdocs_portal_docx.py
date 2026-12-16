@@ -140,10 +140,23 @@ def main():
     style_table_header(t2.rows[0], ["#", "Topic Title", "Tab", "Direct Link"], w2)
 
     tab_label = {tid: name for name, tid, _ in MAIN_TABS}
-    for r_i, (code, (tid, title, dump_p)) in enumerate(
-        sorted(sync_out.WRITTEN_TOPICS.items(), key=lambda x: tuple(int(n) for n in x[0].split("."))), 1
+    # Merge WRITTEN_TOPICS with any newly discovered topics in gdocs_manifest.json
+    import gdocs_manifest as gm
+    merged_topics = {}
+    for code, (tid, title, dump_p) in sync_out.WRITTEN_TOPICS.items():
+        merged_topics[code] = (tid, title, sync_out.get_heading_url(tid, title, dump_p))
+    mf = gm.load_manifest()
+    for tid, info in mf.get("tabs", {}).items():
+        for h in info.get("headings", []):
+            code = h.get("code", "")
+            hid = h.get("headingId", "")
+            if code and code not in merged_topics and hid:
+                url = f"https://docs.google.com/document/d/{DOC_ID}/edit?tab={tid}#heading={hid}"
+                merged_topics[code] = (tid, h.get("title", code), url)
+
+    for r_i, (code, (tid, title, url)) in enumerate(
+        sorted(merged_topics.items(), key=lambda x: tuple(int(n) for n in x[0].split("."))), 1
     ):
-        url = sync_out.get_heading_url(tid, title, dump_p)
         row = t2.add_row()
         bg = "FFFFFF" if r_i % 2 == 1 else "F2F5FA"
         vals = [code, title, tab_label.get(tid, tid)]
@@ -168,7 +181,7 @@ def main():
         add_hyperlink(p3, url, "Open Note ↗", bold=True)
 
     doc.save(OUT_DOCX)
-    print(f"Generated {OUT_DOCX} ({len(MAIN_TABS)} tabs, {len(sync_out.WRITTEN_TOPICS)} written notes)!", flush=True)
+    print(f"Generated {OUT_DOCX} ({len(MAIN_TABS)} tabs, {len(merged_topics)} written notes)!", flush=True)
 
 
 if __name__ == "__main__":

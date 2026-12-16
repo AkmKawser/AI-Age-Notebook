@@ -37,7 +37,7 @@ The repository separates **source ingestion, diagram rendering, and automation**
 ```mermaid
 flowchart TD
     Books["Ingestion/{Books,Courses,Random}/ Inbox"] --> Watcher["watch_books_inbox.py + route_books.py"]
-    Watcher --> Topics["topics/ (Data_Ingestion/Books, Courses, Random & template/)"]
+    Watcher --> Topics["topics/ (Data_Ingestion/Books, Courses, Random)"]
     Topics --> Engine["engine/scripts/gdocs_notes/ (note_engine + claude_icon_tiles)"]
     Engine --> GDocs["Google Drive / Google Docs (Live Study Notes)"]
     Engine --> Audit["audit_universal.py (4-Layer Verification & --fix)"]
@@ -81,7 +81,7 @@ System-Design/
 ├── Upcoming Updates/                         # Forward-Looking Blueprints
 │   └── Upcoming Updates.md                   # Roadmap & planned improvements
 │
-└── topics/                                   # Domain Knowledge Sources (Data_Ingestion/ & template/)
+└── topics/                                   # Domain Knowledge Sources (Data_Ingestion/)
     ├── 0.FUNDAMENTALS/                       # API Architecture, Networking, Security/IAM, Modeling, UML, Frameworks
     ├── 1.LLD/                                # DESIGN_PATTERNS
     └── 2.HLD/                                # Generic Books, Distributed Foundations, Traffic Ingress, Storage, Messaging, Resilience, Case Studies
@@ -89,20 +89,18 @@ System-Design/
 
 ### 2.2 Topic Leaf Node Topology (`topics/`)
 
-Every terminal topic leaf under `topics/` follows a standardized layout separating raw sources from custom templates:
+Every terminal topic leaf under `topics/` follows a standardized layout organizing raw sources by channel:
 
 ```
 topics/<Track>/<Topic>/
-├── Data_Ingestion/
-│   ├── Books/
-│   │   ├── <short_slug>/            # Isolated book folder (PDF + extracted assets)
-│   │   ├── raw_books/               # Original reference volumes
-│   │   ├── indices/                 # Fast structural lookup (toc_book*.json, table_of_contents.md)
-│   │   └── scripts/                 # Book-specific extraction helpers (e.g., query_book.py)
-│   ├── Courses/                     # Structured course syllabi (curriculum.md) & transcripts/
-│   └── Random/                      # Isolated papers, cheat-sheets & audio transcripts
-└── template/
-    └── template.md                  # Topic-specific custom template (when provided)
+└── Data_Ingestion/
+    ├── Books/
+    │   ├── <short_slug>/            # Isolated book folder (PDF + extracted assets)
+    │   ├── raw_books/               # Original reference volumes
+    │   ├── indices/                 # Fast structural lookup (toc_book*.json, table_of_contents.md)
+    │   └── scripts/                 # Book-specific extraction helpers (e.g., query_book.py)
+    ├── Courses/                     # Structured course syllabi (curriculum.md) & transcripts/
+    └── Random/                      # Isolated papers, cheat-sheets & audio transcripts
 ```
 
 ---
@@ -207,6 +205,7 @@ flowchart TD
 | [`audit_tab_universal_rules.py`](engine/scripts/gdocs_notes/audit_tab_universal_rules.py) & [`audit_all_tables_live.py`](engine/scripts/gdocs_notes/audit_all_tables_live.py) | Live-JSON diagnostic inspectors for single-tab parity and `698pt` table column/header checks. |
 | [`sync_written_to_outline_tabs.py`](engine/scripts/gdocs_notes/sync_written_to_outline_tabs.py) | Syncs `Written` statuses and clickable `#heading=` links back to `Outline.` and `2. HLD`, then refreshes [`System_Design_Index.docx`](System_Design_Index.docx). |
 | [`generate_gdocs_portal_docx.py`](engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py) | Builds [`System_Design_Index.docx`](System_Design_Index.docx) at the repository root with clickable Word links to every tab and written note. |
+| [`check_index_sync.py`](engine/scripts/gdocs_notes/check_index_sync.py) | Checks if new Google Docs topics are missing from [`System_Design_Index.docx`](System_Design_Index.docx) and auto-syncs the `.docx` index automatically. |
 | [`reorder_hld_tabs.py`](engine/scripts/gdocs_notes/reorder_hld_tabs.py) | Relocates out-of-order HLD notes into strict ascending catalog order and re-syncs links. |
 | [`add_hld_root_relationship_map.py`](engine/scripts/gdocs_notes/add_hld_root_relationship_map.py) & [`replace_claude_relationship_graphs.py`](engine/scripts/gdocs_notes/replace_claude_relationship_graphs.py) | Renders and embeds 3-layer relationship flowcharts in `2. HLD` and across pillar tabs. |
 | [`add_ds_attributes_from_pdf.py`](engine/scripts/gdocs_notes/add_ds_attributes_from_pdf.py) | Adds the 8 Core Distributed System Attributes table, read/write trade-offs, and topic `1.11` to `Distributed Systems`. |
