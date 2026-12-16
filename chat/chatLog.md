@@ -5435,3 +5435,17 @@ This file records the chronological session log of all user requests, architectu
   - Deleted `1.Fundamentals` (and all 12 subtabs), `Tab 14`, `api collction`, `2. HLD`, and `Architecture` from `System Design` (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`), verified ONLY `Outline.` remains in the sidebar.
   - Updated `Outline.` (`t.avot8g27g9t9`) with centered, middle-aligned tables linking all `Fundamentals` (`0`–`17`) and `HLD` (`0`, `2.0`–`2.9`) Google Docs.
   - Updated [`engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py`](../engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py) and regenerated `System_Design_Index.docx`.
+
+
+---
+
+## 📅 Session 298: Retroactive Rule 56, 82, 83 & HTML Hygiene Upgrade Across All `Networking` (`0.1`–`0.6`) Subtabs + Added Rule 85
+
+- **Timestamp**: 2026-12-17
+- **User Instruction**:
+  > Always respond strictly in English (even when user writes in Bangla) and proceed with retroactive Rule 82/83 cleanup on `Networking` (`0.1`–`0.6`).
+- **Agentic Log**:
+  - Added **Rule 85** (Always Respond in English) to [`chat/universal_rules.md`](universal_rules.md).
+  - Fixed `check_outline_html` placement in [`engine/scripts/gdocs_notes/html_depth_gate.py`](../engine/scripts/gdocs_notes/html_depth_gate.py) so `check_html_note` runs its full 22-step Rule 68/70/48/7/56/83/hygiene gate, and updated [`engine/scripts/gdocs_notes/html_note_base.py`](../engine/scripts/gdocs_notes/html_note_base.py) to protect `<th>` headers from `.brk` wrapping.
+  - Created [`engine/scripts/gdocs_notes/upgrade_networking_01_06.py`](../engine/scripts/gdocs_notes/upgrade_networking_01_06.py) to retroactively upgrade `0.1`–`0.6` HTML notes with Rule 82 (Anatomy-Before-Action in `0.1` Stage 2 DNS), Rule 83 (`#1D4ED8` blue parenthetical explanations), Rule 56 (`698pt` centered middle-aligned tables), and zero raw Markdown `` ` `` / `**` in prose; verified all 6 pass `html_depth_gate.py` (`exit code 0`).
+  - Published all 6 upgraded subtabs (`0.1`–`0.6`) to the dedicated `Networking` Google Doc (`1FZRml8bP4Osn88Qv3q03KWY3rqo0aqSCf1bhY-tlmsg`), inserted all Alex Xu diagrams (`0 of 0` `[[IMG_` verified), set all tables to `Center` / `Middle`, and visually verified screenshots (`0.1` and `0.6`).
