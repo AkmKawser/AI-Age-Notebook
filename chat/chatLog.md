@@ -5458,3 +5458,17 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 254 to [`chat/chatLog.md`](chatLog.md), ran `python engine/scripts/audit_rendering.py`, and ran `python engine/scripts/suggest_commit_msg.py`.
 - **Agent Response**:
   - Confirmed `suggest_commit_msg.py` now outputs clean commit text only and included the updated `Suggested Commit Message:` block.
+
+
+---
+
+## 📅 Session 255: Simplified `suggest_commit_msg.py` to Clean Single-Line Commit Text
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"আমি আসলে তোমার কমিটের অর্গানাইজেশনটা বুঝলাম না। কেন উপরে এগুলা লেখা হচ্ছে? আমি তো বললাম শুধু কমিটে আমি, আপনি জানেন যে আমি যদি যখন গিটহাবে আমি কোনো কিছু আপলোড করি তখন কিন্তু একটা কমিট টেক্সট লিখতে হয়। তো কমিট টেক্সটের আমি যতটুকু কথা লিখব শুধু ততটুকু আমার এই সাজেস্টেড কমিট মেসেজে আসবে। এর বাইরে কোনো কিছু আসবে না।"*
+- **Agentic Log**:
+  - Simplified [`engine/scripts/suggest_commit_msg.py`](../engine/scripts/suggest_commit_msg.py) and **Rule 78** in [`chat/universal_rules.md`](universal_rules.md) to output only a single clean, natural commit message line (no `feat(engine):` prefix, no file-list bullets, no raw diff stats).
+  - Appended Session 255 to [`chat/chatLog.md`](chatLog.md), ran `python engine/scripts/audit_rendering.py`, and ran `python engine/scripts/suggest_commit_msg.py`.
+- **Agent Response**:
+  - Confirmed `suggest_commit_msg.py` now outputs only the exact commit text to paste on GitHub.
