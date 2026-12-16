@@ -5834,3 +5834,18 @@ This file records the chronological session log of all user requests, architectu
   - Ran `python engine/scripts/audit_rendering.py` (passed).
 - **Agent Response**:
   - Confirmed `universal_rules.md` is updated with Sections `3.5` and `3.6`, presented a structured preview of the Networking iterative buildup + 4 verified Alex Xu diagrams, and asked for approval to write the full 21-step Networking note into `t.i800qvqpu3xz`.
+
+
+---
+
+## 📅 Session 280: Moved Concept Buildup System to Point #1 (`1. Concept Buildup: From Zero to Scale`)
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"এটা এক নম্বরে রাখবে। এক নম্বরে থাকবে এভাবে যে আমার ওই নোটে টোটাল যতগুলো কনসেপ্ট নিয়ে ডিসকাস করা হবে, সেগুলোকে এরকম বিল্ড আপ সিস্টেমে দেখাবা। এক নম্বরে থাকবে। এখন এটার নাম কী দিবা? সেভাবে তুমি একটা নাম দাও, কনসেপ্ট বিল্ড আপ বা যেভাবে নাম দিলে বেটার হয় সেভাবে নাম দিয়ে প্রথমে নাম্বার ওয়ান পয়েন্ট হবে সেটা। যেখানে একটা ডায়াগ্রাম থাকবে, এটাকে আস্তে আস্তে বিল্ড আপ করা হবে জিরো থেকে একদম টপিকগুলো দিয়ে দিয়ে আস্তে আস্তে বিল্ড আপ করা হবে। এই সিস্টেমটা ডেভেলপ করো এখন।"*
+- **Agentic Log**:
+  - Updated [`chat/universal_rules.md`](universal_rules.md) (`Section 3.3` and `Section 3.6`) to establish **`1. Concept Buildup: From Zero to Scale`** as **Point #1** of every study note (covering every major concept in the note progressively from zero to scale with Alex Xu diagrams), shifting the remaining 21 pedagogical steps cleanly to `2.`–`22.` (`2. The concept in detail` ... `22. References`).
+  - Updated [`engine/scripts/gdocs_notes/audit_universal.py`](../engine/scripts/gdocs_notes/audit_universal.py) so `Rule 25` and `Rule 7` support both legacy `1..21` notes and new `1..22` Concept-Buildup notes (`22. References`).
+  - Verified syntax via `py_compile` and ran `audit_rendering.py` (passed).
+- **Agent Response**:
+  - Confirmed `1. Concept Buildup: From Zero to Scale` is now Point #1 in `universal_rules.md` and `audit_universal.py`, and asked whether to write the full 22-step `Networking` note (`t.i800qvqpu3xz`) starting with Point #1 now.
