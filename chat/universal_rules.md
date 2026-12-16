@@ -1111,43 +1111,9 @@ This blueprint captures **A-to-Z** the exact visual design tokens, Google Docs A
 2. **Unpack Every Technical Statement (`Rule 37`)**: Immediately follow any abstract claim or technical term with *"That is,"*, *"In other words,"*, or *"By this I mean,"* plus a concrete example.
 3. **Spelling & Catalog Hygiene (`Rules 33, 42, 48`)**: Always spell `backend`, `frontend`, and `fullstack` as one word, and update the top Catalog table Status + bullets + links after finishing each note.
 
-### 3.4 Claude Icon-Tile Diagram & Graphics Standard (Cloned From `t.2x5ix85h4e1i`)
+### 3.4 Alex Xu (*System Design Interview*) Diagram Standard — Sole Active Style (`alex_xu_diagrams.py` & `create_diagram_script.py`)
 
-Observed directly across Claude's reference diagrams (`mvc_concept.png`, `mvc_story.png`, `mvc_parts.png`, `mvc_seq.png`, `mvvm_analogy.png` in tab `t.2x5ix85h4e1i`). Anti-Gravity / Gemini **MUST NEVER draw wide rectangular text-box cards with sentence subtitles inside boxes**; every new diagram MUST follow this exact Icon-Tile specification:
-
-1. **Square Squircle Icon Tiles (Zero Text Inside Boxes)**:
-   - Every node is a **square squircle tile** (`1:1` aspect ratio, rounded corners `rx ≈ 24%` of side length) with a soft pastel fill and a thick saturated border (`~2.5px` in a `1024px` viewBox / `~5px` at `2048px` output).
-   - Inside each tile sits **ONE large, solid silhouette-style custom SVG vector icon** filling `55–65%` of the square (person bust, browser window, door/gateway, gamepad/controller, 3-tier database cylinder, monitor screen, crimson bug/flask/tangled-yarn, 3×3 data grid, calculator/key/shield, tag/token). **Never place text inside an icon tile.**
-2. **Exact Role Color Palette (Pastel Fill / Saturated Border & Icon & Title)**:
-   - **Actor / User / Browser (Amber)**: Fill `#FEF3C7`, Border/Icon/Title `#B45309`
-   - **Gateway / Door / Entry (Teal)**: Fill `#CCFBF1`, Border/Icon/Title `#0F766E`
-   - **Controller / Logic / Engine (Royal Blue)**: Fill `#DBEAFE`, Border/Icon/Title `#1D4ED8`
-   - **Model / Data / Vault / Safe (Emerald Green)**: Fill `#DCFCE7`, Border/Icon/Title `#15803D`
-   - **View / UI / Token / Output (Purple)**: Fill `#F3E8FF`, Border/Icon/Title `#7E22CE`
-   - **Problem / Failure / Attack / Risk (Crimson)**: Fill `#FFE4E6`, Border/Icon/Title `#BE123C`
-   - **Neutral / Grid / Infrastructure (Slate)**: Fill `#F1F5F9`, Border/Icon/Title `#475569`
-3. **External Labels Directly Below Each Tile**:
-   - **Title**: `1–3` words, **Bold**, colored in the **exact saturated color** of its icon tile (`User`, `Controller`, `Model`, `View`, `Big breakage`), centered immediately below the squircle.
-   - **Optional Subtitle**: `2–4` short lowercase words in dark slate (`#334155`), regular weight (`sends the form`, `from a small change`, `knows nothing of the web`). **Never write sentences.**
-4. **Zero Internal Top Title Banner**:
-   - Do **NOT** render a big blue header title inside the PNG. The Google Doc's centered italic `Diagram N: ...` caption provides the title; the graphic stays pure, airy, and uncluttered on a clean `#FFFFFF` background.
-5. **Arrows, Numbered Dark-Navy Badges & Curved Loops (Zero Disconnected Tiles)**:
-   - **Mandatory Connectivity**: Every diagram **MUST** connect its icon tiles with directional arrows—**NEVER** render floating, disconnected icon grids with zero arrows, and **NEVER** leave a dead-end tile at the end of a top row in a 2-row L-turn sequence (Step `4` must drop cleanly from the final active node on the top row).
-   - **Normal flows**: Thick solid dark-slate arrows (`#1E293B`) with crisp filled triangular arrowheads (`markerUnits="userSpaceOnUse"` `18×14`).
-   - **Failure / problem / attack fan-outs**: Thick **dashed crimson** arrows (`#BE123C`, `stroke-dasharray`).
-   - **Return / feedback paths**: Smooth **curved cubic Bézier arrows** looping cleanly beneath or around the row.
-   - **Step Badges**: Solid dark-navy circle (`#1E293B`) containing a bold white step number (`1`, `2`, `3`, `4`, `5`) positioned cleanly beside/above the arrow, paired with a `1–3` word plain action label (`clicks`, `updates`, `data`, `HTML page`) on the opposite side of the shaft—never intersecting lines or tiles.
-6. **Five Canonical Layout Archetypes & Dynamic `2048px` Canvas**:
-   - **Linear Flow + Curved Return Loop** (`2048 × ~852px`): 3–4 tiles in one row with a curved feedback arrow underneath.
-   - **1 → N Fan-Out** (`2048 × ~1600–1942px`): 1 source tile on the left branching via dashed crimson or solid arrows to 2–3 stacked target tiles on the right.
-   - **1 → 2 Directional Ownership** (`2048 × ~1285px`): 1 owner tile pointing to 2 stacked dependents (visually proving absence of illegal edges).
-   - **2-Row L-Turn / U-Turn Sequence** (`2048 × ~960–1150px`): Top row flows left→right (`1, 2, 3`), drops vertically (`4`), returns right→left (`5`)—preferred over cramped vertical swimlanes.
-   - **Linear Analogy Strip** (`2048 × ~852px`): 3–4 tiles mapping an everyday physical metaphor in one glance.
-   - **Retina Resolution & Rule 49 Sizing**: Render from a `1024px`-wide SVG viewBox at `device_scale_factor=2` (`2048px` PNG width, tight dynamic height matching the layout—never a rigid padded rectangle) and save with DPI tuned (`~360–400 DPI`) so the embedded Google Doc image stays strictly within **Rule 49 (`<= 411pt` wide × `<= 288pt` high)** with razor-sharp vector clarity.
-
-### 3.5 Alex Xu (*System Design Interview*) Diagram Standard (`alex_xu_diagrams.py` & `create_diagram_script.py`)
-
-For **all architecture, networking, distributed-systems, and HLD/LLD system diagrams** across every study note, Anti-Gravity MUST use the dedicated deterministic SVG + Playwright engine in [`engine/scripts/alex_xu_diagrams.py`](../engine/scripts/alex_xu_diagrams.py) and scaffold per-topic builders via [`engine/scripts/create_diagram_script.py`](../engine/scripts/create_diagram_script.py) (`--preset starter | ch1_demo | full_showcase`):
+For **all diagrams across every study note**, Anti-Gravity MUST use **only** Alex Xu's *System Design Interview* visual style via [`engine/scripts/alex_xu_diagrams.py`](../engine/scripts/alex_xu_diagrams.py) and scaffold per-topic builders via [`engine/scripts/create_diagram_script.py`](../engine/scripts/create_diagram_script.py) (`--preset starter | ch1_demo | full_showcase`). **Do NOT use Claude Icon-Tile or Hybrid diagram styles.**
 
 1. **Exact Book-Wide Visual Primitives (Chapters 1–16)**:
    - **Canvas & Tier Containers**: Crisp `#FFFFFF` background with dashed rounded tier boxes (`tier_box`: `Web tier`, `Data tier`, `DC1 US-East`, etc.).

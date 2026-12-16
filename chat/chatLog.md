@@ -5986,3 +5986,18 @@ This file records the chronological session log of all user requests, architectu
   - Appended Session 288 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
 - **Agent Response**:
   - Delivered the `hybrid_diagrams.py` engine and 3 verified Hybrid showcase PNGs, and asked whether the user wants to adopt this Hybrid style as the default for upcoming notes (starting with `0.4 Proxies, Load Balancing & Routing`).
+
+
+---
+
+## 📅 Session 289: Removed Hybrid & Claude Diagram Standards — Locked Alex Xu (`alex_xu_diagrams.py`) as Sole Diagram Style
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > *"No, I don't want the hybrid version. For diagrams, only stick to Alex Xu's version. Remove the Claude version."*
+- **Agentic Log**:
+  - Deleted `engine/scripts/hybrid_diagrams.py`, `engine/scripts/gdocs_notes/build_hybrid_showcase_diagrams.py`, and `engine/scripts/cache/hybrid_preview/`. (Retained `claude_icon_tiles.py` only so legacy `topic_*.py` scripts do not break on import.)
+  - Updated [`chat/universal_rules.md`](universal_rules.md): removed the Claude Icon-Tile Diagram Standard (`Section 3.4`) and locked **Alex Xu (*System Design Interview*) Diagram Standard (`alex_xu_diagrams.py` & `create_diagram_script.py`)** as the sole active diagram standard across all study notes.
+  - Appended Session 289 to [`chat/chatLog.md`](chatLog.md) and ran `python engine/scripts/audit_rendering.py`.
+- **Agent Response**:
+  - Confirmed hybrid files and Claude diagram rules are removed and Alex Xu's version is the sole active diagram standard, and asked if the user is ready to proceed with `0.4 Proxies, Load Balancing & Routing`.
