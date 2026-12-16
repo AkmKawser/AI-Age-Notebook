@@ -5400,3 +5400,23 @@ This file records the chronological session log of all user requests, architectu
 ---
 
 ... [truncated for diff preview]
+
+
+---
+
+## 📅 Session 296: Reorganized Google Drive into Dedicated Topic Docs (`Fundamentals` & `HLD`), Published `Networking` Outline + Relationship Map, and Linked Master Outline
+
+- **Timestamp**: 2026-12-16
+- **User Instruction**:
+  > Split `System Design` (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`) after hitting Google Docs' 1.02M character limit: keep `System Design` as the Master Outline only, create `Fundamentals` and `HLD` folders inside the `System Design` Drive folder, create dedicated Google Docs per topic, and link every doc from `Outline.`.
+- **Agentic Log**:
+  - Created [`engine/scripts/gdocs_notes/html_note_base.py`](../engine/scripts/gdocs_notes/html_note_base.py) with `wrap_note_html()` enforcing **Rule 56** (`698pt` centered middle-aligned tables) and **Rule 83** (`#1D4ED8` blue parenthetical explanations).
+  - Upgraded [`engine/scripts/gdocs_notes/html_depth_gate.py`](../engine/scripts/gdocs_notes/html_depth_gate.py) with `--outline` mode, raw Markdown leak checks, and **Rule 83** blue-bracket checks.
+  - Added `fig_net_00_relationship_map()` to [`engine/scripts/gdocs_notes/build_networking_diagrams.py`](../engine/scripts/gdocs_notes/build_networking_diagrams.py) rendering `networking_relationship_map.png` in Alex Xu style (**Rule 71** Sentence-Test labels).
+  - Created Google Drive folders `Fundamentals` (`1U_sScWwjWa72M5EMReHfT73NNUCo-GNx`) and `HLD` (`1XPcF27WhZi1ICS4LjfC0CrJURQdPYAeq`) inside `1Am_toot7F1zKVB5rvvMPhuF_ewa3RnDR`.
+  - Migrated all 8 active topics into dedicated Google Docs:
+    - `Networking` (`1FZRml8bP4Osn88Qv3q03KWY3rqo0aqSCf1bhY-tlmsg`) with `0.1`–`0.6` subtabs, Pillar Overview, centered/middle-aligned table, and `networking_relationship_map.png` (`0 of 0` `[[IMG_` verified).
+    - `Software Architecture and Modeling` (`1Iv3bC7F_fAeaFgfPEOX4ZVgyrtI3-2DNI9uq1A6ZtO8`), `Software Principles` (`1wGZ5hVUlV5qhUde0p8dzkxc1EFZM0KqWG36YCzG0788`), `API Overview & Communication Patterns` (`1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0`).
+    - HLD `2.1` (`13yKwPuHzpZCtNE44GWI5FB91VV5ZMwPoXqle1Uk3NAg`), `2.2` (`1Ncf3b6nYGeX8wxGvKFW2bzSJXlT5BRmRpwaEfIqfocQ`), `2.3` (`10feJI6O4N7W0HWYttDS1D140whpa-zdPMdmrnwAdx-o`), `2.5` (`1pxFg0_rOOfqTf2N2OE7RwZtqeVqQ8-PQV1e5pR9d71A`).
+  - Removed the 8 migrated heavy tab trees from `System Design` (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`), unlocking it, and updated `Outline.` (`t.avot8g27g9t9`) with clickable links to both folders and all 8 dedicated Google Docs.
+  - Updated [`engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py`](../engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py) and regenerated `System_Design_Index.docx`.
