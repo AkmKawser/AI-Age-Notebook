@@ -5571,3 +5571,15 @@ This file records the chronological session log of all user requests, architectu
 - **Agentic Log**:
   - Updated `build_master_outline_html.py` to pull all `72` outlined HLD subtopics across `2.1`–`2.9` directly from [`engine/scripts/gdocs_notes/build_hld_outline_tab.py`](../engine/scripts/gdocs_notes/build_hld_outline_tab.py) into the 4-column (`#` | `Topic` | `Subtopic` | `Status`) `2. High-Level Design — HLD` table (`Written` for `1.1`, `1.2`, `1.6`, `2.2`, `2.3`, `2.4`, `2.7`, `3.1`, `5.2`; `Planned` for all remaining outlined subtopics), alongside all `Fundamentals` topics and subtopics.
   - Published `master_outline_tab.html` to `System Design` `Outline.` (`t.avot8g27g9t9`), set both tables to `Center` / `Middle`, replaced `[[IMG_01: networking_relationship_map.png]]` (`0 of 0` remaining, `"Saved to Drive."`), and visually verified the `2. High-Level Design — HLD` table screenshot.
+
+
+---
+
+## 📅 Session 307: Restructured `System Design` `Outline.` Into Non-Overlapping 3-Level Hierarchy (`#` | `Topic` | `Sub-Topic` | `Sub-Sub-Topic` | `Status`)
+
+- **Timestamp**: 2026-12-18
+- **User Instruction**:
+  > Divide the Master Index into three non-overlapping levels: `Topic`, `Sub-Topic`, and `Sub-Sub-Topic`.
+- **Agentic Log**:
+  - Updated `build_master_outline_html.py` into a unified 5-column table (`#` | `Topic` | `Sub-Topic` | `Sub-Sub-Topic` | `Status`) where `Topic` = `1. Fundamentals` / `2. High-Level Design (HLD)`, `Sub-Topic` = each dedicated Google Doc, and `Sub-Sub-Topic` = every individual written or planned note (`Networking` `0.1`–`0.6`, `Software Architecture` `1`–`3`, `Software Principles` `a`–`b`, `API Overview`, `OS` `0.1`–`0.6`, and all `72` HLD subtopics across `2.1`–`2.9`).
+  - Published `master_outline_tab.html` to `System Design` `Outline.` (`t.avot8g27g9t9`), set table to `Center` / `Middle`, replaced `[[IMG_01: networking_relationship_map.png]]` (`0 of 0` remaining, `"Saved to Drive."`), and visually verified the screenshot.
