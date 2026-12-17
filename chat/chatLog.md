@@ -5559,3 +5559,15 @@ This file records the chronological session log of all user requests, architectu
 - **Agentic Log**:
   - Updated `build_master_outline_html.py` so `1. Fundamentals` and `2. High-Level Design — HLD` each use a single 4-column table (`#` | `Topic` | `Subtopic` | `Status`) with direct clickable links to every subtab (`Networking` `0.1`–`0.6`, `Software Architecture` `1`–`3`, `Software Principles` `a`–`b`, `API Overview`, `OS` `0.1`–`0.6`), plus the centered `networking_relationship_map.png` below.
   - Published `master_outline_tab.html` to `System Design` `Outline.` (`t.avot8g27g9t9`), set both tables to `Center` / `Middle`, replaced `[[IMG_01: networking_relationship_map.png]]` (`0 of 0` remaining, `"Saved to Drive."`), and visually verified the screenshot.
+
+
+---
+
+## 📅 Session 306: Added All 72 Outlined HLD Subtopics (`2.1`–`2.9`, Both `Written` and `Planned`) to `System Design` `Outline.`
+
+- **Timestamp**: 2026-12-18
+- **User Instruction**:
+  > Include all subtopics that already have outlines created even if their notes have not been written yet.
+- **Agentic Log**:
+  - Updated `build_master_outline_html.py` to pull all `72` outlined HLD subtopics across `2.1`–`2.9` directly from [`engine/scripts/gdocs_notes/build_hld_outline_tab.py`](../engine/scripts/gdocs_notes/build_hld_outline_tab.py) into the 4-column (`#` | `Topic` | `Subtopic` | `Status`) `2. High-Level Design — HLD` table (`Written` for `1.1`, `1.2`, `1.6`, `2.2`, `2.3`, `2.4`, `2.7`, `3.1`, `5.2`; `Planned` for all remaining outlined subtopics), alongside all `Fundamentals` topics and subtopics.
+  - Published `master_outline_tab.html` to `System Design` `Outline.` (`t.avot8g27g9t9`), set both tables to `Center` / `Middle`, replaced `[[IMG_01: networking_relationship_map.png]]` (`0 of 0` remaining, `"Saved to Drive."`), and visually verified the `2. High-Level Design — HLD` table screenshot.
