@@ -97,6 +97,8 @@ def check_html_note(path: Path) -> bool:
         failures.append('Rule 83: Parenthetical prose explanations must use blue <span class="brk">(...)</span>')
     if "font-size: 11pt" not in src:
         failures.append("Rule 87: Note body/paragraphs must use `font-size: 11pt`")
+    if "How to read Diagram" in prose_text and 'class="diagram-read"' not in src:
+        failures.append('Rule 88: "How to read Diagram" walkthroughs must use <div class="diagram-read"> highlighter')
     # Rule 56 / Table Alignment check if <table> exists
     if "<table" in src.lower():
         if "vertical-align: middle" not in src:
@@ -123,9 +125,9 @@ def check_html_note(path: Path) -> bool:
         plain = _strip_tags(body)
         words = len(plain.split())
 
-        # Count meaningful blocks: <p>, <li>, <div class="key-idea">, <div class="code-box">, <tr>
+        # Count meaningful blocks: <p>, <li>, <div class="key-idea|code-box|diagram-read">, <tr>
         blocks = len(
-            re.findall(r"<(?:p|li|tr)\b|<div class=\"(?:key-idea|code-box)\"", body, re.I)
+            re.findall(r"<(?:p|li|tr)\b|<div class=\"(?:key-idea|code-box|diagram-read)\"", body, re.I)
         )
         # Exclude image-slot / caption-only <p> from prose block count
         img_captions = len(re.findall(r'class="(?:img-slot|caption)"', body, re.I))

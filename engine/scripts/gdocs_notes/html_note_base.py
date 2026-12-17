@@ -16,6 +16,7 @@ SHARED_STYLE = """<style>
   ul, ol { margin-top: 0; margin-bottom: 8pt; }
   .key-idea { background-color: #FFF7D9; border-left: 4pt solid #B5540A; padding: 8pt 10pt; margin: 6pt 0 10pt 0; font-size: 11pt; }
   .key-idea b { color: #302E82; }
+  .diagram-read { background-color: #E0F2FE; border-left: 3.5pt solid #0284C7; padding: 6pt 10pt; margin: 4pt 0 10pt 0; font-size: 11pt; }
   .code-box { background-color: #F2F5F7; border-left: 3pt solid #0F756E; padding: 8pt 10pt; font-family: Consolas, monospace; font-size: 9pt; white-space: pre-wrap; margin: 6pt 0 10pt 0; }
   .caption { color: #596678; font-style: italic; font-size: 10pt; text-align: center; margin-top: 2pt; margin-bottom: 14pt; }
   .img-slot { text-align: center; font-weight: 700; color: #1F3B8A; margin: 8pt 0 2pt 0; }
@@ -51,9 +52,21 @@ def style_brackets_blue(body_html: str) -> str:
     return masked
 
 
+def highlight_diagram_readers(body_html: str) -> str:
+    """Wrap <p><b>How to read Diagram ...</b>...</p> in .diagram-read highlighter blocks (Rule 88)."""
+    return re.sub(
+        r"<p>\s*(<b>How to read Diagram\b.*?)</p>",
+        r'<div class="diagram-read">\1</div>',
+        body_html,
+        flags=re.DOTALL | re.I,
+    )
+
+
 def wrap_note_html(body_html: str, blue_brackets: bool = True) -> str:
-    """Wrap note body in the single canonical Rule 56 / 83 / Section 3.1 HTML shell."""
-    processed = style_brackets_blue(body_html) if blue_brackets else body_html
+    """Wrap note body in the single canonical Rule 56 / 83 / 87 / 88 HTML shell."""
+    processed = highlight_diagram_readers(body_html)
+    if blue_brackets:
+        processed = style_brackets_blue(processed)
     return (
         '<!DOCTYPE html>\n<html>\n<head>\n<meta charset="utf-8">\n'
         f"{SHARED_STYLE}\n</head>\n<body>\n{processed}\n</body>\n</html>\n"
