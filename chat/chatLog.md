@@ -5519,3 +5519,17 @@ This file records the chronological session log of all user requests, architectu
   - Created [`engine/scripts/gdocs_notes/build_os_server_diagrams.py`](../engine/scripts/gdocs_notes/build_os_server_diagrams.py) rendering 5 Alex Xu style diagrams (`os_server_relationship_map.png`, `os_server_01_hardware_anatomy.png`, `os_server_02_port_binding_process.png`, `os_server_03_request_lifecycle.png`, `os_server_04_concurrency_bottleneck.png`), visually verified zero overlap.
   - Authored `os_outline_tab.html` (`--outline` gate passed) and `os_server_01_22step_note.html` (`html_depth_gate.py` passed all 22 steps with Rule 68/70, Rule 82, Rule 83 `#1D4ED8` blue brackets, Rule 86 `468pt` tables, Rule 87 `11pt` body text, and Rule 88 `#E0F2FE` `"How to read Diagram N:"` highlighter blocks).
   - Switched `Operating Systems & Concurrency Basics` (`1RTJ3LTbzJ9XtXayM9wThR1gD2lLCpTqSBnIZH6oWXp0`) to `Pages` (`8.5" x 11"` Letter Portrait, `1.0"` margins), published `t.0` and nested subtab `0.1 What Is a Server?` (`t.z91p1ttsjsp5`), linked `0.1` in the Catalog table, replaced all `[[IMG_...]]` placeholders (`0 of 0` remaining, `"Saved to Drive."`), and visually verified screenshots.
+
+
+---
+
+## 📅 Session 303: Standardized All Google Docs, `Rule 86`, `PatternFormatter.gs`, and HTML Engine to Mandatory `Pages` `Landscape` (`648pt`)
+
+- **Timestamp**: 2026-12-18
+- **User Instruction**:
+  > Yes, for all docs it should be landscape.
+- **Agentic Log**:
+  - Updated **Rule 86** in [`chat/universal_rules.md`](universal_rules.md) to mandate **`Pages` -> `Landscape`** (`US Letter 11" x 8.5"`, `1.0"` margins = `648pt` printable width).
+  - Updated [`engine/scripts/gdocs_notes/PatternFormatter.gs`](../engine/scripts/gdocs_notes/PatternFormatter.gs) (`792pt x 612pt` Landscape, `648pt` centered/middle-aligned tables), [`engine/scripts/gdocs_notes/html_note_base.py`](../engine/scripts/gdocs_notes/html_note_base.py) (`648pt`), and [`engine/scripts/gdocs_notes/html_depth_gate.py`](../engine/scripts/gdocs_notes/html_depth_gate.py) (`648pt` gate).
+  - Rebuilt and verified all 9 local HTML files (`networking_outline_tab.html`, `os_outline_tab.html`, `networking` `0.1`–`0.6`, `os_server_01_22step_note.html`) pass `html_depth_gate.py` at `648pt`.
+  - Switched `System Design` (`Set as default`), `Networking` (all 7 tabs), `Operating Systems & Concurrency Basics` (both tabs), and all 14 remaining populated `Fundamentals` & `HLD` Google Docs (including every subtab in multi-tab docs) to **`Pages` -> `Landscape`** (`Letter`, `1.0"` margins) and verified `"Document status: Saved to Drive."`.
