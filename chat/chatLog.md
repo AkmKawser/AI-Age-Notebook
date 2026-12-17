@@ -5533,3 +5533,17 @@ This file records the chronological session log of all user requests, architectu
   - Updated [`engine/scripts/gdocs_notes/PatternFormatter.gs`](../engine/scripts/gdocs_notes/PatternFormatter.gs) (`792pt x 612pt` Landscape, `648pt` centered/middle-aligned tables), [`engine/scripts/gdocs_notes/html_note_base.py`](../engine/scripts/gdocs_notes/html_note_base.py) (`648pt`), and [`engine/scripts/gdocs_notes/html_depth_gate.py`](../engine/scripts/gdocs_notes/html_depth_gate.py) (`648pt` gate).
   - Rebuilt and verified all 9 local HTML files (`networking_outline_tab.html`, `os_outline_tab.html`, `networking` `0.1`–`0.6`, `os_server_01_22step_note.html`) pass `html_depth_gate.py` at `648pt`.
   - Switched `System Design` (`Set as default`), `Networking` (all 7 tabs), `Operating Systems & Concurrency Basics` (both tabs), and all 14 remaining populated `Fundamentals` & `HLD` Google Docs (including every subtab in multi-tab docs) to **`Pages` -> `Landscape`** (`Letter`, `1.0"` margins) and verified `"Document status: Saved to Drive."`.
+
+
+---
+
+## 📅 Session 304: Centralized All Subtab Indexes (`Networking` `0.1`–`0.6` + Relationship Map, `OS` `0.1`) Inside `System Design` `Outline.` & Removed Separate `Networking` Outline Tab
+
+- **Timestamp**: 2026-12-18
+- **User Instruction**:
+  > Move all subtab outlines and direct links (starting with `Networking` `0.1`–`0.6` and its Relationship Map) directly into the main `System Design` `Outline.` index, and remove the separate outline tab from `Networking`.
+- **Agentic Log**:
+  - Updated Section 3.7 of [`chat/universal_rules.md`](universal_rules.md) so `System Design` `Outline.` is the single centralized Master Outline & Subtab Index, and dedicated topic Google Docs hold only the actual note tabs.
+  - Promoted `0.1`–`0.6` in `Networking` (`1FZRml8bP4Osn88Qv3q03KWY3rqo0aqSCf1bhY-tlmsg`) to top-level tabs and deleted the separate `Networking` outline tab (`t.0`), verifying all six `?tab=` IDs remained intact and `"Saved to Drive."`.
+  - Updated `System Design` `Outline.` (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`, `t.avot8g27g9t9`) with `1.0 Networking — Pillar Overview, Subtab Index & Relationship Map` (`0.1`–`0.6` clickable links + centered `networking_relationship_map.png`, `0 of 0` `[[IMG_` remaining) and `1.7 Operating Systems & Concurrency Basics — Subtab Index` (`0.1` clickable link), with all 4 tables centered/middle-aligned.
+  - Updated [`engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py`](../engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py) and regenerated `System_Design_Index.docx` (`37 tabs, 9 written notes`).
