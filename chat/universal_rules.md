@@ -1175,13 +1175,13 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 - **Directive**: Never respond in Bangla (Bengali). Always respond strictly in **English**, even if the user writes their prompt in Bangla or mixes Bangla and English.
 
 
-### Rule 86: Mandatory `Pages` Page Setup (Pageless Mode Strictly Forbidden)
+### Rule 86: Mandatory `Pages` -> `Landscape` Page Setup (Pageless Mode Strictly Forbidden)
 
-- **Directive**: Every Google Doc in this project MUST use **`Pages`** page setup (`File -> Page setup -> Pages`, US Letter `8.5" × 11"` Portrait, `1.0"` margins -> `468pt` printable width). **Pageless** mode is strictly forbidden and must never be used.
-- **Table & Image Sizing for `Pages` Mode**:
-  1. **Tables (`Rule 56` updated for `Pages`)**: All tables MUST use **`width: 468pt`** (matching the `468pt` printable width of Letter Portrait `1.0"` margins), `Table alignment: Center`, and `Cell vertical alignment: Middle`. Never leave `698pt` Pageless-width tables in a `Pages` document, as they overflow the right page margin.
-  2. **Images (`Rule 49` in `Pages`)**: All embedded diagrams and images MUST be centered and sized to fit cleanly within the `468pt` printable width (`<= 411pt` wide × `<= 288pt` high), with `10pt` italic captions centered underneath.
-- **Default Enforcement**: When creating or editing any Google Doc in the browser, verify `File -> Page setup` is set to **Pages** (click **Set as default** in Google Docs so new documents default to `Pages`).
+- **Directive**: Every Google Doc in this project MUST use **`Pages` -> `Landscape`** page setup (`File -> Page setup -> Pages`, Orientation: **`Landscape`**, US Letter `11" × 8.5"`, `1.0"` margins -> **`648pt`** printable width). **Pageless** mode is strictly forbidden and must never be used.
+- **Table & Image Sizing for `Pages` `Landscape` Mode**:
+  1. **Tables (`Rule 56` updated for `Pages` `Landscape`)**: All tables MUST use **`width: 648pt`** (matching the `648pt` printable width of Letter Landscape `1.0"` margins), `Table alignment: Center`, and `Cell vertical alignment: Middle`.
+  2. **Images (`Rule 49` in `Pages` `Landscape`)**: All embedded diagrams and images MUST be centered and sized cleanly within the `648pt` printable width (`<= 411pt` wide × `<= 288pt` high, or up to `540pt` wide when full-diagram clarity is needed), with `10pt` italic captions centered underneath.
+- **Default Enforcement**: When creating or editing any Google Doc in the browser, verify `File -> Page setup` is set to **`Pages` + `Landscape`** (click **Set as default** in Google Docs so new documents default to `Pages` `Landscape`).
 
 
 ### Rule 87: Mandatory `11pt` Body Text Size
