@@ -1138,10 +1138,10 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 2. **Progressive Alex Xu Style Diagrams**: Pair the buildup stages in Point #1 with step-by-step diagrams rendered via [`alex_xu_diagrams.py`](../engine/scripts/alex_xu_diagrams.py) so the reader visually sees the architecture grow stage by stage.
 3. **Stage-Link Tag in Point #4 (`4. Where it fits in system design`)**: Explicitly map the topic to its stage(s) in the `Architecture` tab (`t.hlp06bo1t273`, Stages `1`–`9`), showing what breaks before this component is introduced and what unlocks after it is added.
 
-### 3.7 Parent Topic Tabs vs. Subtabs (Outline-Only Parent Rule)
+### 3.7 Centralized Master Outline (`System Design` `Outline.`) vs. Dedicated Topic Docs
 
-1. **Parent Topic Tab = Topic Outline Only**: The top-level tab for any topic (e.g., `Networking`, `SDLC`, `API Overview & Communication`) MUST ONLY contain that topic's **Outline / Catalog table** listing all sub-concepts to be covered under it, their status (`Written` / `Pending`), and clickable links to their subtabs. **Never** write a full 22-step study note directly inside a parent topic tab.
-2. **Subtabs = Individual 22-Step Study Notes**: Every individual concept listed in the parent topic's outline gets its own dedicated **subtab** nested under that parent tab (e.g., `0.1 Networking & DNS` under `Networking`), authored using the full 22-step structure (`1. Concept Buildup: From Zero to Scale` through `22. References`) and Alex Xu diagrams (`alex_xu_diagrams.py`).
+1. **All Topic & Subtab Outlines Live in `System Design` (`Outline.`)**: The `Outline.` tab in the master `System Design` Google Doc (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`) is the **single source of truth** for all topic outlines, subtopic catalogs, relationship maps, and direct clickable links to every subtab/note across `Fundamentals` and `HLD`.
+2. **No Redundant Per-Doc Outline Tabs**: Dedicated topic Google Docs (such as `Networking`) MUST NOT contain a separate redundant outline tab—they hold only the actual 22-step study-note tabs (e.g., `0.1 Networking & DNS` through `0.6 Real-Time & Streaming Networking`), each linked directly from `System Design` `Outline.`.
 
 ### Rule 82: Zero-Assumed-Knowledge Explanation Method ("Anatomy Before Action")
 
