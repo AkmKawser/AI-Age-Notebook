@@ -5547,3 +5547,15 @@ This file records the chronological session log of all user requests, architectu
   - Promoted `0.1`–`0.6` in `Networking` (`1FZRml8bP4Osn88Qv3q03KWY3rqo0aqSCf1bhY-tlmsg`) to top-level tabs and deleted the separate `Networking` outline tab (`t.0`), verifying all six `?tab=` IDs remained intact and `"Saved to Drive."`.
   - Updated `System Design` `Outline.` (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`, `t.avot8g27g9t9`) with `1.0 Networking — Pillar Overview, Subtab Index & Relationship Map` (`0.1`–`0.6` clickable links + centered `networking_relationship_map.png`, `0 of 0` `[[IMG_` remaining) and `1.7 Operating Systems & Concurrency Basics — Subtab Index` (`0.1` clickable link), with all 4 tables centered/middle-aligned.
   - Updated [`engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py`](../engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py) and regenerated `System_Design_Index.docx` (`37 tabs, 9 written notes`).
+
+
+---
+
+## 📅 Session 305: Reorganized `System Design` `Outline.` Into Strict 4-Column (`#` | `Topic` | `Subtopic` | `Status`) Index Layout
+
+- **Timestamp**: 2026-12-18
+- **User Instruction**:
+  > Reorganize the Master Outline index into 4 columns (`#`, `Topic`, `Subtopic`, `Status`) with every subtopic placed directly beside its topic and no duplicate subtab index tables.
+- **Agentic Log**:
+  - Updated `build_master_outline_html.py` so `1. Fundamentals` and `2. High-Level Design — HLD` each use a single 4-column table (`#` | `Topic` | `Subtopic` | `Status`) with direct clickable links to every subtab (`Networking` `0.1`–`0.6`, `Software Architecture` `1`–`3`, `Software Principles` `a`–`b`, `API Overview`, `OS` `0.1`–`0.6`), plus the centered `networking_relationship_map.png` below.
+  - Published `master_outline_tab.html` to `System Design` `Outline.` (`t.avot8g27g9t9`), set both tables to `Center` / `Middle`, replaced `[[IMG_01: networking_relationship_map.png]]` (`0 of 0` remaining, `"Saved to Drive."`), and visually verified the screenshot.
