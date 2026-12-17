@@ -47,8 +47,8 @@ def check_outline_html(path: Path) -> bool:
     if "[[IMG_" not in src:
         failures.append("Rule 71: Missing [[IMG_0N: ...]] Relationship Map placeholder")
     if "<table" in src.lower():
-        if "vertical-align: middle" not in src or "468pt" not in src:
-            failures.append("Rule 56 / 86: Outline table must use 468pt width and vertical-align: middle")
+        if "vertical-align: middle" not in src or "648pt" not in src:
+            failures.append("Rule 56 / 86: Outline table must use 648pt width and vertical-align: middle")
     if "font-size: 11pt" not in src:
         failures.append("Rule 87: Outline body/paragraphs must use `font-size: 11pt`")
     if re.search(r"\([^()]{4,}\)", prose_text) and 'class="brk"' not in src:
@@ -103,8 +103,8 @@ def check_html_note(path: Path) -> bool:
     if "<table" in src.lower():
         if "vertical-align: middle" not in src:
             failures.append("Rule 56: HTML tables must use `vertical-align: middle`")
-        if "468pt" not in src:
-            failures.append("Rule 56 / 86: HTML tables must use `width: 468pt` for Pages mode")
+        if "648pt" not in src:
+            failures.append("Rule 56 / 86: HTML tables must use `width: 648pt` for Landscape Pages mode")
         if "margin: 8pt auto" not in src and "margin-left: auto" not in src:
             failures.append("Rule 56: HTML tables must be horizontally centered (`margin: ... auto`)")
 

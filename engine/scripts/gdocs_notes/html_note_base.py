@@ -8,7 +8,7 @@ cells, and blue (#1D4ED8) parenthetical definitions in prose.
 import re
 
 SHARED_STYLE = """<style>
-  body { font-family: Arial, sans-serif; font-size: 11pt; color: #1E293B; line-height: 1.6; max-width: 468pt; margin: 0 auto; }
+  body { font-family: Arial, sans-serif; font-size: 11pt; color: #1E293B; line-height: 1.6; max-width: 648pt; margin: 0 auto; }
   h1 { background-color: #1F3B8A; color: #FFFFFF; padding: 14px 16px; font-size: 20pt; font-weight: 700; margin-top: 24pt; margin-bottom: 12pt; }
   h2 { background-color: #F2F5FA; color: #1F3B8A; border-left: 4.5pt solid #475469; padding: 6px 10px; font-size: 14pt; font-weight: 700; margin-top: 16pt; margin-bottom: 8pt; }
   h3 { color: #302E82; font-size: 12pt; font-weight: 700; margin-top: 12pt; margin-bottom: 4pt; }
@@ -20,7 +20,7 @@ SHARED_STYLE = """<style>
   .code-box { background-color: #F2F5F7; border-left: 3pt solid #0F756E; padding: 8pt 10pt; font-family: Consolas, monospace; font-size: 9pt; white-space: pre-wrap; margin: 6pt 0 10pt 0; }
   .caption { color: #596678; font-style: italic; font-size: 10pt; text-align: center; margin-top: 2pt; margin-bottom: 14pt; }
   .img-slot { text-align: center; font-weight: 700; color: #1F3B8A; margin: 8pt 0 2pt 0; }
-  table { border-collapse: collapse; width: 468pt; margin: 8pt auto 12pt auto; font-size: 9.5pt; }
+  table { border-collapse: collapse; width: 648pt; margin: 8pt auto 12pt auto; font-size: 10pt; }
   th { background-color: #475469; color: #FFFFFF; font-weight: 700; padding: 6pt 8pt; text-align: left; vertical-align: middle; border: 1px solid #CBD5E1; }
   td { padding: 6pt 8pt; border: 1px solid #CBD5E1; vertical-align: middle; }
   tr:nth-child(even) td { background-color: #F2F5FA; }

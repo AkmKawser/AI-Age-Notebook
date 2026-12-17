@@ -8,7 +8,7 @@
 function onOpen() {
   DocumentApp.getUi()
     .createMenu("Pattern Formatter")
-    .addItem("Format active tab (11pt, 468pt, Blue brackets, Diagram highlight)", "formatActiveTab")
+    .addItem("Format active tab (11pt, Landscape 648pt, Blue brackets, Diagram highlight)", "formatActiveTab")
     .addItem("Format ALL tabs in document", "formatAllTabs")
     .addToUi();
 }
@@ -42,9 +42,9 @@ function formatAllTabs() {
 }
 
 function formatBody_(body) {
-  // Rule 86: US Letter Portrait (612pt x 792pt), 1.0" margins (72pt) => 468pt printable width
-  body.setPageWidth(612);
-  body.setPageHeight(792);
+  // Rule 86: US Letter Landscape (792pt x 612pt), 1.0" margins (72pt) => 648pt printable width
+  body.setPageWidth(792);
+  body.setPageHeight(612);
   body.setMarginTop(72);
   body.setMarginBottom(72);
   body.setMarginLeft(72);
@@ -98,9 +98,11 @@ function formatParagraph_(p) {
 
   var textObj = p.editAsText();
   var font = textObj.getFontFamily(0);
-  // Skip Consolas code blocks and italic captions
+  // Skip Consolas code blocks, italic captions, and dark-navy Rule 60 banners
   if (font && font.toLowerCase().indexOf("consolas") !== -1) return;
   if (text.indexOf("Diagram ") === 0 && textObj.isItalic(0)) return;
+  var bg = p.getAttributes()[DocumentApp.Attribute.BACKGROUND_COLOR];
+  if (bg && String(bg).toLowerCase() === "#1f3b8a") return;
 
   // Rule 87: 11pt Arial body text
   textObj.setFontFamily("Arial");
@@ -149,18 +151,18 @@ function formatTable_(table) {
   tAttrs[DocumentApp.Attribute.HORIZONTAL_ALIGNMENT] = DocumentApp.HorizontalAlignment.CENTER;
   table.setAttributes(tAttrs);
 
-  // Scale column widths to 468pt (Rule 56 / Rule 86)
+  // Scale column widths to 648pt (Rule 56 / Rule 86 Landscape)
   var numCols = table.getRow(0).getNumCells();
   if (numCols > 0) {
     var totalW = 0;
     var widths = [];
     for (var c = 0; c < numCols; c++) {
-      var cw = table.getColumnWidth(c) || (468 / numCols);
+      var cw = table.getColumnWidth(c) || (648 / numCols);
       widths.push(cw);
       totalW += cw;
     }
     if (totalW > 0) {
-      var scale = 468 / totalW;
+      var scale = 648 / totalW;
       for (var c2 = 0; c2 < numCols; c2++) {
         table.setColumnWidth(c2, Math.round(widths[c2] * scale));
       }
