@@ -2,7 +2,7 @@
 
 Step 1 diagrams: the simplest system, and the journey of one order.
 Step 2 diagrams: before/after, the request path, the TLS handshake.
-Step 3 diagrams: login flow, token-checked request, roles.
+Step 3 diagrams: login scramble, role grid, two gates.
 Output: engine/scripts/cache/alex_xu_diagrams/sbs_*.png (2x PNG, fits Rule 49 at 411 pt wide).
 """
 
@@ -18,10 +18,13 @@ from alex_xu_diagrams import (  # noqa: E402
     COLORS,
     FONT,
     arrow,
+    barrier_box,
     db_icon,
     dns_icon,
+    flowchart_diamond,
     render_alex_xu_specs,
     server_icon,
+    service_box,
     tier_box,
     user_box,
     wrap_svg,
@@ -163,59 +166,78 @@ def fig_05_tls_handshake():
     return wrap_svg("\n".join(parts), w, h, title=""), w, h
 
 
-# ------------------------------------------------------------ 6 (Step 3)
-def fig_06_login_flow():
-    w, h = 1000, 440
-    xs = [150, 500, 850]
-    names = [("Customer's app", "#F0FDFA", COLORS["user_stroke"]), ("Backend", "#F0FDF4", GREEN), ("Database", "#EFF6FF", BLUE)]
-    parts = []
-    for x, (n, f, st) in zip(xs, names):
-        parts.append(B(x, 45, 190, 54, n, fill=f, stroke=st, size=17))
-        parts.append(f'<line x1="{x}" y1="75" x2="{x}" y2="420" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6 6"/>')
-    parts += [
-        arrow(150, 120, 500, 120, "Email + password, over HTTPS", BLUE, step=1, label_dy=-16),
-        arrow(500, 190, 850, 190, "Find this user's salted hash", PURPLE, step=2, label_dy=-16),
-        arrow(850, 255, 500, 255, "Stored hash", SLATE, dashed=True, step=3, label_dy=-16),
-        pill(500, 310, 300, "Hash the typed password and compare", "#FEF9C3", "#CA8A04"),
-        arrow(500, 375, 150, 375, "Signed token that expires in 1 hour", GREEN, dashed=True, step=4, label_dy=-16),
-    ]
-    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+# ------------------------------------------------------------ 9 (Step 3)
+RED = COLORS["arrow_red"]
 
 
-# ------------------------------------------------------------ 7 (Step 3)
-def fig_07_token_request():
-    w, h = 1000, 380
+def fig_09_login_scramble():
+    """Concept: the database keeps only a scramble of the password, never the password."""
+    w, h = 900, 620
     parts = [
-        B(100, 170, 150, 90, ["Customer's", "app"], fill="#F0FDFA", stroke=COLORS["user_stroke"], size=16),
-        B(380, 170, 190, 100, ["Check the token", "signature and expiry"], fill="#EFF6FF", stroke=BLUE, size=15),
-        B(650, 170, 190, 100, ["Check the role", "and who owns it"], fill="#FAF5FF", stroke=PURPLE, size=15),
-        db_icon(900, 165, "Database", ""),
-        arrow(175, 170, 285, 170, "Request + token", BLUE, step=1, label_dy=-62),
-        arrow(475, 170, 555, 170, "Who is it?", SLATE, step=2, label_dy=-62),
-        arrow(745, 170, 850, 170, "Allowed", GREEN, step=3, label_dy=-62),
-        arrow(380, 225, 380, 300, "", "#DC2626", dashed=True),
-        arrow(650, 225, 650, 300, "", "#DC2626", dashed=True),
-        pill(380, 335, 240, "401: not logged in", "#FEE2E2", "#DC2626"),
-        pill(650, 335, 240, "403: not allowed", "#FEE2E2", "#DC2626"),
-        T(500, 30, "Every request is checked on the server before the database is touched", 18, 700, MUTED),
+        user_box(200, 85, show_browser=True, show_mobile=True, label="Customer"),
+        service_box(200, 260, "Backend\nscramble + compare", w=190, h=64, stroke=GREEN),
+        db_icon(200, 490, "Users table", "scramble + salt only"),
+        arrow(200, 150, 200, 228, "Email + password", BLUE, step=1, label_dx=118),
+        arrow(200, 292, 200, 430, "Fetch stored scramble", PURPLE, step=2, label_dx=135),
+        arrow(298, 260, 500, 260, "Compare", SLATE, step=3, label_dy=-14),
+        flowchart_diamond(560, 260, "Same?", rx=60, ry=36),
+        B(560, 110, 130, 58, ["Signed token", "1 hour"], fill="#F0FDF4", stroke=GREEN, size=14),
+        arrow(560, 224, 560, 142, "yes", GREEN, label_dx=28),
+        arrow(500, 100, 284, 88, "Token back to the app", GREEN, dashed=True, step=4, label_dx=-6, label_dy=-14),
+        arrow(560, 296, 560, 400, "no", RED, error_x=True, label_dx=28),
+        pill(560, 440, 230, "401: wrong password", "#FEE2E2", RED),
+        T(450, 585, "The database never holds a password, only its scramble", 16, 700, MUTED),
     ]
     return wrap_svg("\n".join(parts), w, h, title=""), w, h
 
 
-# ------------------------------------------------------------ 8 (Step 3)
-def fig_08_roles():
-    w, h = 1000, 400
-    cols = [
-        (180, "Customer", "#F0FDFA", COLORS["user_stroke"], ["Browse restaurants", "Place my own order", "See my own orders"]),
-        (500, "Restaurant", "#F0FDF4", GREEN, ["Edit my own menu", "See orders sent to me", "Accept or reject them"]),
-        (820, "Admin", "#FAF5FF", PURPLE, ["Add or remove restaurants", "See every order", "Suspend an account"]),
+# ------------------------------------------------------------ 10 (Step 3)
+def fig_10_role_grid():
+    """Concept: what each role may touch, one row per role, one column per kind of data."""
+    w, h = 900, 600
+    cols = [(400, "Menus"), (590, "Orders"), (780, "Accounts")]
+    rows = [
+        (230, "Customer", "#F0FDFA", COLORS["user_stroke"], ["read", "own only", "no"]),
+        (360, "Restaurant", "#F0FDF4", GREEN, ["edit own", "own only", "no"]),
+        (490, "Admin", "#FAF5FF", PURPLE, ["all", "all", "all"]),
     ]
-    parts = []
-    for x, name, fill, stroke, items in cols:
-        parts.append(B(x, 60, 250, 62, name, fill=fill, stroke=stroke, size=20))
-        for i, it in enumerate(items):
-            parts.append(pill(x, 150 + i * 62, 270, it, fill, stroke))
-    parts.append(T(500, 365, "Same API, different roles: the server decides what each role may do", 18, 700, MUTED))
+    parts = [tier_box(30, cy - 58, 840, 116, "", dashed=True) for cy, *_ in rows]
+    for cx, name in cols:
+        parts.append(db_icon(cx, 72, name, ""))
+    for cy, name, fill, stroke, cells in rows:
+        parts.append(service_box(130, cy, name, w=170, h=56, fill=fill, stroke=stroke))
+        for (cx, _), c in zip(cols, cells):
+            if c == "no":
+                parts.append(pill(cx, cy, 130, "no", "#FEE2E2", RED))
+            elif c == "all":
+                parts.append(pill(cx, cy, 130, c, "#EDE9FE", PURPLE))
+            else:
+                parts.append(pill(cx, cy, 130, c, "#DCFCE7", GREEN))
+    parts.append(T(450, 586, "Same API for everyone: the server decides by role, and by owner", 16, 700, MUTED))
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
+# ------------------------------------------------------------ 11 (Step 3)
+def fig_11_two_gates():
+    """Concept: two gates stand between every request and the database."""
+    w, h = 900, 620
+    parts = [
+        tier_box(285, 120, 370, 310, "Backend", label_pos="top"),
+        user_box(100, 300, show_browser=True, show_mobile=True, label="Customer"),
+        barrier_box(370, 310, h=150, label=""),
+        barrier_box(570, 310, h=150, label=""),
+        T(370, 208, "Who are you?", 16, 700, INK),
+        T(570, 208, "May you?", 16, 700, INK),
+        db_icon(800, 300, "Database", ""),
+        arrow(180, 300, 360, 300, "Request + token", BLUE, step=1, label_dx=10, label_dy=-30),
+        arrow(380, 300, 560, 300, "Passed", SLATE, step=2, label_dy=-30),
+        arrow(580, 300, 745, 300, "Allowed", GREEN, step=3, label_dy=-30),
+        arrow(370, 392, 370, 470, "", RED, error_x=True),
+        arrow(570, 392, 570, 470, "", RED, error_x=True),
+        pill(370, 505, 210, "401: not logged in", "#FEE2E2", RED),
+        pill(570, 505, 210, "403: not allowed", "#FEE2E2", RED),
+        T(450, 590, "Every request passes two gates before the database is touched", 16, 700, MUTED),
+    ]
     return wrap_svg("\n".join(parts), w, h, title=""), w, h
 
 
@@ -226,9 +248,9 @@ def main() -> None:
         ("sbs_03_before_after.png", fig_03_before_after()),
         ("sbs_04_request_path.png", fig_04_request_path()),
         ("sbs_05_tls_handshake.png", fig_05_tls_handshake()),
-        ("sbs_06_login_flow.png", fig_06_login_flow()),
-        ("sbs_07_token_request.png", fig_07_token_request()),
-        ("sbs_08_roles.png", fig_08_roles()),
+        ("sbs_09_login_scramble.png", fig_09_login_scramble()),
+        ("sbs_10_role_grid.png", fig_10_role_grid()),
+        ("sbs_11_two_gates.png", fig_11_two_gates()),
     ]
     asyncio.run(render_alex_xu_specs(specs, OUT_DIR))
 
