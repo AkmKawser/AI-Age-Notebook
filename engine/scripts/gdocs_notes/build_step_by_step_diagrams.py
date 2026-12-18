@@ -321,7 +321,7 @@ def fig_14_speed_ladder():
         parts.append(T(40, cy + 6, name, 16, 700, INK, anchor="start"))
         parts.append(f'<rect x="300" y="{cy - 24}" width="{length}" height="48" rx="10" fill="{col}" opacity="0.85"/>')
         parts.append(T(300 + length + 14, cy + 7, val, 18, 800, col, anchor="start"))
-    parts.append(T(450, 470, "Bar length is on a log scale: each longer bar is about 10 times slower", 14, 600, MUTED))
+    parts.append(T(450, 470, "Bars use a log scale: a little more length means many times slower", 14, 600, MUTED))
     parts.append(T(450, 540, "Speed comes from not doing the slow work at all", 16, 700, MUTED))
     return wrap_svg("\n".join(parts), w, h, title=""), w, h
 
