@@ -737,6 +737,7 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
   3. **Existing Images**: The Docs API cannot resize an inline image in place, so replace each image the agent created: delete the one-character image, then insert the same Drive link at the same index with the reduced size. Work from the highest index down, in batches, with `requiredRevisionId` and `tabId` on every range.
   4. **New Notes**: Compute the 60% size in the note generator, so new images are inserted at the reduced size from the start.
   5. **Check**: After inserting, read the doc back and confirm that no image is taller than 288 pt or wider than 411 pt.
+  6. **Landscape Step Docs (updated 2026-12-19)**: In a landscape page (792 x 612 pt, 648 pt printable width) the 60% size is too small. The user said the images look small on a landscape page. For the Step by Step Understanding docs and any other landscape doc, show each image as large as the page allows: at most 648 pt wide and 420 pt high (so the picture, its caption and the "How to read" block still sit on one page), aspect ratio kept. In the HTML generators use `width="864"` (864 px shows as 648 pt). Check: no image wider than 648 pt or taller than 420 pt. This overrides items 1 and 5 for landscape pages only; portrait pages keep 411 x 288 pt.
 - **Enforcement**: Applies together with Rules 34 and 47. The user set this on 2026-12-10 after seeing that two images filled a page. A user can change the factor; until then 60% is the standard.
 
 ### Rule 66: Extra Mathematical, Graph & Curve Diagrams Where Concepts Require Them (Beyond the 9 Baseline Diagrams)
@@ -1193,7 +1194,7 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 - **Directive**: Every Google Doc in this project MUST use **`Pages` -> `Landscape`** page setup (`File -> Page setup -> Pages`, Orientation: **`Landscape`**, US Letter `11" × 8.5"`, `1.0"` margins -> **`648pt`** printable width). **Pageless** mode is strictly forbidden and must never be used.
 - **Table & Image Sizing for `Pages` `Landscape` Mode**:
   1. **Tables (`Rule 56` updated for `Pages` `Landscape`)**: All tables MUST use **`width: 648pt`** (matching the `648pt` printable width of Letter Landscape `1.0"` margins), `Table alignment: Center`, and `Cell vertical alignment: Middle`.
-  2. **Images (`Rule 49` in `Pages` `Landscape`)**: All embedded diagrams and images MUST be centered and sized cleanly within the `648pt` printable width (`<= 411pt` wide × `<= 288pt` high, or up to `540pt` wide when full-diagram clarity is needed), with `10pt` italic captions centered underneath.
+  2. **Images (`Rule 49` in `Pages` `Landscape`)**: All embedded diagrams and images MUST be centered and sized cleanly within the `648pt` printable width (on landscape pages up to `648pt` wide × `420pt` high per Rule 49 item 6; portrait keeps `<= 411pt` × `<= 288pt`), with `10pt` italic captions centered underneath.
 - **Default Enforcement**: When creating or editing any Google Doc in the browser, verify `File -> Page setup` is set to **`Pages` + `Landscape`** (click **Set as default** in Google Docs so new documents default to `Pages` `Landscape`).
 
 

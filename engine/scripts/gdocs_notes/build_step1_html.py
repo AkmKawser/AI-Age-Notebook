@@ -28,7 +28,7 @@ def table(head,rows,widths=None):
 def h2(t): return f'<h2>{E(t)}</h2>'
 def h3(t): return f'<h3>{E(t)}</h3>'
 def p(t): return f'<p>{t}</p>'
-def img(name): return f'<p class="c"><img src="https://raw.githubusercontent.com/AkmKawser/System-Design/main/engine/scripts/cache/alex_xu_diagrams/{name}" width="548"></p>'
+def img(name): return f'<p class="c"><img src="https://raw.githubusercontent.com/AkmKawser/System-Design/main/engine/scripts/cache/alex_xu_diagrams/{name}" width="864"></p>'
 B=lambda t:f'<b>{E(t)}</b>'
 parts=[]
 parts.append('<h1>Step 1: The Problem and the Simplest System That Works</h1>')

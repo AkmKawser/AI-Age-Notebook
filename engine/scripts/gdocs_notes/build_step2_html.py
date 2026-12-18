@@ -31,7 +31,7 @@ def p(t): return f'<p>{t}</p>'
 def img(name, cap='', read=''):
     extra=(f'<p class="c">{E(cap)}</p><p>{read}</p>' if cap else '')
     return img0(name)+extra
-def img0(name): return f'<p class="c"><img src="https://raw.githubusercontent.com/AkmKawser/System-Design/main/engine/scripts/cache/alex_xu_diagrams/{name}" width="548"></p>'
+def img0(name): return f'<p class="c"><img src="https://raw.githubusercontent.com/AkmKawser/System-Design/main/engine/scripts/cache/alex_xu_diagrams/{name}" width="864"></p>'
 B=lambda t:f'<b>{E(t)}</b>'
 
 parts=[]

@@ -5691,3 +5691,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: "complete step 4"; earlier said to push automatically with the script to save tokens.
 - **Agentic Log**: Drew three Alex Xu style diagrams checked against Rules 34 and 47 (`sbs_12_scan_vs_index.png`, `sbs_13_cache_aside.png`, `sbs_14_speed_ladder.png`) in `build_step_by_step_diagrams.py`, wrote `build_step4_html.py`, pushed both automatically (`b95c8a8`). Created the Google Doc "Step 4: Slow Reads, Indexes and Caching" in the "Step by Step Understanding" folder and applied the project format. Read back: 792 x 612 page, 9 tables at 648 pt each followed by a blank line, 3 images at 411 pt wide and 256 pt high.
 - **Agent Response**: Reported the result. Not checked by eye: the rendered look of the doc. Steps 1 and 2 diagrams are still unchecked against Rules 34 and 47.
+
+### 2026-12-19 — Images enlarged for landscape pages (Rule 49 item 6)
+- **User Request**: Images look small on a landscape page; enlarge them and update the universal rules.
+- **Agentic Log**: Added Rule 49 item 6 (landscape docs: images up to 648 x 420 pt) and updated the line in the landscape section. Swapped the 3 images in Step 3 and the 3 in Step 4 to 648 pt wide (Step 3 first two picture heights capped at 420 pt). Generators now use `width="864"`.
+- **Agent Response**: Reported. Steps 1 and 2 images still at the old size; not checked by eye.
