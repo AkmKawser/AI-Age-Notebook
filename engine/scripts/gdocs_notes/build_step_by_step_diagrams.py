@@ -23,9 +23,11 @@ from alex_xu_diagrams import (  # noqa: E402
     cache_icon,
     db_icon,
     dns_icon,
+    elbow_arrow,
     flowchart_diamond,
     render_alex_xu_specs,
     server_icon,
+    step_badge,
     service_box,
     tier_box,
     user_box,
@@ -266,21 +268,20 @@ def fig_12_scan_vs_index():
         return f'<rect x="{cx - wd / 2}" y="{cy - 17}" width="{wd}" height="34" rx="8" fill="{fill}" stroke="{stroke}" stroke-width="2"/>'
     def line(x1, y1, x2, y2, col=BLUE, wd=2.2):
         return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{col}" stroke-width="{wd}"/>'
-    xs2 = [560, 670, 780]
-    xs3 = [520, 600, 640, 700, 740, 820]
-    parts.append(node(670, 120))
+    xs2 = [564, 680, 796]
+    xs3 = [535, 593, 651, 709, 767, 825]
+    parts.append(node(680, 120))
     for x in xs2:
-        parts.append(line(670, 137, x, 193))
+        parts.append(line(680, 137, x, 193))
         parts.append(node(x, 210))
-    for x, px in zip(xs3, [560, 560, 670, 670, 780, 780]):
+    for x, px in zip(xs3, [564, 564, 680, 680, 796, 796]):
         parts.append(line(px, 227, x, 283, "#94A3B8", 1.8))
     for i, x in enumerate(xs3):
         hit = i == 3
-        parts.append(node(x, 300, "#16A34A" if hit else "#E2E8F0", "#15803D" if hit else "#94A3B8", 58))
-    parts.append(line(670, 137, 670, 137))
-    parts.append(line(670, 227, 700, 283, GREEN, 3.4))
-    parts.append(line(670, 137, 670, 193, GREEN, 3.4))
-    parts.append(T(670, 345, "The index is a sorted shortcut list", 14, 600, MUTED))
+        parts.append(node(x, 300, "#16A34A" if hit else "#E2E8F0", "#15803D" if hit else "#94A3B8", 46))
+    parts.append(line(680, 227, 709, 283, GREEN, 3.4))
+    parts.append(line(680, 137, 680, 193, GREEN, 3.4))
+    parts.append(T(680, 345, "The index is a sorted shortcut list", 14, 600, MUTED))
     parts.append(pill(670, 405, 300, "About 4 steps", "#DCFCE7", GREEN))
     parts.append(T(450, 510, "Same question, same answer: one reads everything, one jumps", 16, 700, MUTED))
     return wrap_svg("\n".join(parts), w, h, title=""), w, h
@@ -298,7 +299,8 @@ def fig_13_cache_aside():
         pill(760, 150, 150, "Hit: about 1 ms", "#DCFCE7", GREEN),
         arrow(225, 322, 560, 440, "Miss: ask database", PURPLE, bidirectional=True, step=2, label_dx=-20, label_dy=24),
         pill(780, 460, 150, "about 50 ms", "#FEF9C3", "#CA8A04"),
-        arrow(215, 300, 560, 300, "Save a copy for 60 s", SLATE, dashed=True, step=3, label_dy=-14),
+        elbow_arrow([(150, 268), (150, 50), (620, 50), (620, 82)], "Save a copy for 60 s", SLATE, dashed=True, label_pos=(400, 42)),
+        step_badge(268, 41, 3, SLATE),
         T(450, 530, "Look in the fast place first; only a miss reaches the database", 16, 700, MUTED),
     ]
     return wrap_svg("\n".join(parts), w, h, title=""), w, h
@@ -315,12 +317,11 @@ def fig_14_speed_ladder():
     ]
     parts = [T(450, 60, "How long one lookup takes", 18, 700, INK)]
     for cy, name, val, units, col in rows:
-        length = units * 150
+        length = units * 120
         parts.append(T(40, cy + 6, name, 16, 700, INK, anchor="start"))
         parts.append(f'<rect x="300" y="{cy - 24}" width="{length}" height="48" rx="10" fill="{col}" opacity="0.85"/>')
         parts.append(T(300 + length + 14, cy + 7, val, 18, 800, col, anchor="start"))
-    parts.append(f'<line x1="300" y1="470" x2="860" y2="470" stroke="#94A3B8" stroke-width="2"/>')
-    parts.append(T(580, 498, "Each tick to the right is about 10 times slower", 14, 600, MUTED))
+    parts.append(T(450, 470, "Bar length is on a log scale: each longer bar is about 10 times slower", 14, 600, MUTED))
     parts.append(T(450, 540, "Speed comes from not doing the slow work at all", 16, 700, MUTED))
     return wrap_svg("\n".join(parts), w, h, title=""), w, h
 
