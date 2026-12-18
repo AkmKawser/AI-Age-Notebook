@@ -5583,3 +5583,17 @@ This file records the chronological session log of all user requests, architectu
 - **Agentic Log**:
   - Updated `build_master_outline_html.py` into a unified 5-column table (`#` | `Topic` | `Sub-Topic` | `Sub-Sub-Topic` | `Status`) where `Topic` = `1. Fundamentals` / `2. High-Level Design (HLD)`, `Sub-Topic` = each dedicated Google Doc, and `Sub-Sub-Topic` = every individual written or planned note (`Networking` `0.1`–`0.6`, `Software Architecture` `1`–`3`, `Software Principles` `a`–`b`, `API Overview`, `OS` `0.1`–`0.6`, and all `72` HLD subtopics across `2.1`–`2.9`).
   - Published `master_outline_tab.html` to `System Design` `Outline.` (`t.avot8g27g9t9`), set table to `Center` / `Middle`, replaced `[[IMG_01: networking_relationship_map.png]]` (`0 of 0` remaining, `"Saved to Drive."`), and visually verified the screenshot.
+
+
+---
+
+## 📅 Session 308: Created & Published `Fundamentals -> Data` (`0.1 Data Flow & Storage Mental Model`) With Video Ideas, Corrections & 4 Alex Xu Diagrams
+
+- **Timestamp**: 2026-12-18
+- **User Instruction**:
+  > Create a separate `Data` section under `Fundamentals` explaining Piyush Garg's *"It's All About Data"* viewpoint (`fkQUkZRFq8g`) with diagrams and technical corrections (no 22-step template required).
+- **Agentic Log**:
+  - Created [`engine/scripts/gdocs_notes/build_data_mental_model_diagrams.py`](../engine/scripts/gdocs_notes/build_data_mental_model_diagrams.py) rendering 4 Alex Xu style PNGs (`data_01_req_server_db.png`, `data_02_rate_limit_queue_parallel.png`, `data_03_indexing_btree_vs_scan.png`, `data_04_traffic_patterns_youtube_netflix.png`), visually verified zero overlap.
+  - Authored `data_mental_model_note.html` covering all video ideas (Request/Server/DB data flow, Rate Limiting, FIFO Queues & Barber Shop waiting room, Horizontal Scaling, Telephone Directory/Binary Search/Truecaller Reverse Indexing, YouTube vs. Netflix vs. Hotstar traffic patterns, Budget, and Iterative Building) plus a **Technical Corrections** table (`epoll` vs. `while(true)`, DBMS ACID/WAL vs. raw files, B+ Tree/LSM-Tree vs. flat sorted array, async queues vs. sync HTTP reads, controlled denormalization/caching vs. zero duplication).
+  - Created dedicated Google Doc **`Data`** (`1j2BU6EDEr0qXDDlqVps3VkZVvqFjdFKfok9wNslFkDk`) inside `Fundamentals` (`1U_sScWwjWa72M5EMReHfT73NNUCo-GNx`), verified `Pages` -> `Landscape`, published `0.1 Data Flow & Storage Mental Model` (`11pt`, `648pt` centered/middle-aligned table, `#1D4ED8` blue brackets, `#E0F2FE` diagram-reading highlighters, `0 of 0` `[[IMG_` remaining, `"Saved to Drive."`).
+  - Linked `Data` in `System Design` `Outline.` (`1.0a`) and regenerated `System_Design_Index.docx` (`38 tabs, 9 written notes`).
