@@ -37,7 +37,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 74, Rule 75, Rule 83 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82 |
-| F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61, Rule 76 |
+| F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61, Rule 76, Rule 90 |
 | G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80 |
 
 | Rule | Title | Category |
@@ -126,6 +126,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 82 | Zero-Assumed-Knowledge Explanation Method ("Anatomy Before Action") | E |
 | 83 | Inline Bracketed Definitions Styled in Blue (`#1D4ED8`) | C |
 | 84 | Automatic Retroactive Propagation of New Rules Across All Existing Notes | A |
+| 90 | Claude Also Syncs Its Own Project Changes to GitHub (Commit and Push Only Its Own Files) | F |
 
 ---
 
@@ -961,6 +962,17 @@ _Folders, README, index, outline and naming of the repository._
   3. **`Archived/` Legacy Archive (`System-Design/Archived/`) + `System_Design_Index.docx` Local Portal**: All legacy `.md` study notes are archived (never deleted) inside `System-Design/Archived/`. Both `outline/` and `index.md` are permanently retired/deleted; [`System_Design_Index.docx`](../System_Design_Index.docx) is auto-generated at the repository root by [`generate_gdocs_portal_docx.py`](../engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py) (triggered automatically by `sync_written_to_outline_tabs.py`) mirroring the live Google Docs `Outline.` & tab links.
 - **Enforcement**: Applies together with Rules 4, 5, 8, 16, 28, and 67. Established by the user on 2026-12-16.
 
+### Rule 90: Claude Also Syncs Its Own Project Changes to GitHub (Commit and Push Only Its Own Files)
+- **Directive**: From 2026-12-19, Claude syncs to the `System-Design` GitHub repository (`AkmKawser/System-Design`, branch `main`, local clone `C:\Users\USER\Documents\.MYGITHUB\System-Design`) not only `chat/chatLog.md` and `chat/universal_rules.md`, but every project file Claude creates or changes in the repository in a turn (diagram builder scripts, the diagrams they render into `engine/scripts/cache/alex_xu_diagrams/`, other scripts, notes' source files).
+- **Why**: The user works from several tools. Anything Claude builds and leaves only on this computer is lost to the other tools and to GitHub. This rule overrides the earlier "chat files only" practice and the part of Rule 78 that leaves the commit to the user, for files Claude itself changed.
+- **Mandatory Practice**:
+  1. **Own Files Only**: Stage by explicit path, only the files Claude created or edited in this turn. Never `git add -A` or `git add .`. Files changed by Gemini, Antigravity or the user (for example `README.md`, `System_Design_Index.docx`, other scripts, other diagrams) stay untouched and uncommitted.
+  2. **Pull First, Then Push**: `git pull --rebase --autostash origin main`, then commit with a feature-focused message (Rule 78 style, the co-author line the session asks for), then `git push origin main`. Never force-push.
+  3. **Report**: Say in the reply which files were pushed and the commit hash. If the push fails, say so plainly.
+  4. **Not in the Repository**: Google Docs content (the notes themselves live in Google Docs, Rule 76), credentials, tokens and temporary files in the scratchpad.
+  5. **Chat Files**: `chat/chatLog.md` and `chat/universal_rules.md` are still pushed automatically by the watcher (Rule 61).
+- **Enforcement**: Applies together with Rules 57, 61, 76 and 78. Requested by the user on 2026-12-19.
+
 ---
 
 ## 🌐 1.G Watchers, Auto-Checks & Automated Hooks
@@ -1024,7 +1036,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 81 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 90 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
