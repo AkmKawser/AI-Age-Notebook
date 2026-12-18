@@ -5645,3 +5645,15 @@ This file records the chronological session log of all user requests, architectu
 - **Agentic Log**:
   - Updated `build_data_note_html.py` and generated `data_req_actions_snippet.html` (`648pt` centered/middle-aligned table, `11pt` body text, `#1D4ED8` blue brackets).
   - Inserted `data_req_actions_snippet.html` in `Data` (`1j2BU6EDEr0qXDDlqVps3VkZVvqFjdFKfok9wNslFkDk`, `tab=t.0`) right before `1. Core Idea #1`, set the table to `Center` / `Middle`, verified `"Saved to Drive."`, and visually verified the screenshot.
+
+
+---
+
+## 📅 Session 313: Re-Centered & Balanced All 4 `Data` Diagrams Inside Their Containers & Replaced Live Images
+
+- **Timestamp**: 2026-12-18
+- **User Instruction**:
+  > Fix the image formatting in the `Data` tab so the inner boxes sit centered inside their background containers.
+- **Agentic Log**:
+  - Updated [`engine/scripts/gdocs_notes/build_data_mental_model_diagrams.py`](../engine/scripts/gdocs_notes/build_data_mental_model_diagrams.py) to balance top/bottom/side padding inside every dashed `tier_box` across all 4 diagrams and remove the `step=3` badge overlap on `data_02_rate_limit_queue_parallel.png`.
+  - Visually verified all 4 re-rendered PNGs, replaced all 4 images in `Data` (`1j2BU6EDEr0qXDDlqVps3VkZVvqFjdFKfok9wNslFkDk`, `tab=t.0`) without altering text or tables, verified `"Saved to Drive."`, and inspected live screenshots.
