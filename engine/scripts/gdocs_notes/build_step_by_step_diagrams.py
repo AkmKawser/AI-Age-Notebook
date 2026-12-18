@@ -183,7 +183,7 @@ def fig_09_login_scramble():
         flowchart_diamond(560, 260, "Same?", rx=60, ry=36),
         B(560, 110, 130, 58, ["Signed token", "1 hour"], fill="#F0FDF4", stroke=GREEN, size=14),
         arrow(560, 224, 560, 142, "yes", GREEN, label_dx=28),
-        arrow(500, 100, 284, 88, "Token back to the app", GREEN, dashed=True, step=4, label_dx=-6, label_dy=-14),
+        arrow(495, 100, 292, 90, "Token", GREEN, dashed=True, step=4, label_dy=-16),
         arrow(560, 296, 560, 400, "no", RED, error_x=True, label_dx=28),
         pill(560, 440, 230, "401: wrong password", "#FEE2E2", RED),
         T(450, 585, "The database never holds a password, only its scramble", 16, 700, MUTED),
@@ -220,25 +220,25 @@ def fig_10_role_grid():
 # ------------------------------------------------------------ 11 (Step 3)
 def fig_11_two_gates():
     """Concept: two gates stand between every request and the database."""
-    w, h = 900, 620
+    w, h = 900, 560
     parts = [
-        tier_box(285, 120, 370, 310, "Backend", label_pos="top"),
+        tier_box(310, 120, 360, 310, "Backend", label_pos="top"),
         user_box(100, 300, show_browser=True, show_mobile=True, label="Customer"),
-        barrier_box(370, 310, h=150, label=""),
-        barrier_box(570, 310, h=150, label=""),
-        T(370, 208, "Who are you?", 16, 700, INK),
-        T(570, 208, "May you?", 16, 700, INK),
+        barrier_box(375, 310, h=150, label=""),
+        barrier_box(575, 310, h=150, label=""),
+        T(375, 208, "Who are you?", 16, 700, INK),
+        T(575, 208, "May you?", 16, 700, INK),
         db_icon(800, 300, "Database", ""),
-        arrow(180, 300, 360, 300, "Request + token", BLUE, step=1, label_dx=10, label_dy=-30),
-        arrow(380, 300, 560, 300, "Passed", SLATE, step=2, label_dy=-30),
-        arrow(580, 300, 745, 300, "Allowed", GREEN, step=3, label_dy=-30),
-        arrow(370, 392, 370, 470, "", RED, error_x=True),
-        arrow(570, 392, 570, 470, "", RED, error_x=True),
-        pill(370, 505, 210, "401: not logged in", "#FEE2E2", RED),
-        pill(570, 505, 210, "403: not allowed", "#FEE2E2", RED),
+        arrow(180, 300, 365, 300, "Call + token", BLUE, step=1, label_dx=-18, label_dy=-30),
+        arrow(385, 300, 565, 300, "Passed", SLATE, step=2, label_dy=-30),
+        arrow(585, 300, 745, 300, "Allowed", GREEN, step=3, label_dy=-30),
+        arrow(375, 392, 375, 470, "", RED, error_x=True),
+        arrow(575, 392, 575, 470, "", RED, error_x=True),
+        pill(375, 505, 190, "401: not logged in", "#FEE2E2", RED),
+        pill(575, 505, 190, "403: not allowed", "#FEE2E2", RED),
         T(450, 590, "Every request passes two gates before the database is touched", 16, 700, MUTED),
     ]
-    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+    return wrap_svg('<g transform="translate(0,-60)">' + "\n".join(parts) + "</g>", w, h, title=""), w, h
 
 
 def main() -> None:
