@@ -5633,3 +5633,15 @@ This file records the chronological session log of all user requests, architectu
 - **Agentic Log**:
   - Updated `build_data_note_html.py` and generated `data_req_is_data_snippet.html` (`11pt` body text, `Consolas` `POST /signup` HTTP envelope code box, `#1D4ED8` blue brackets).
   - Inserted `data_req_is_data_snippet.html` in `Data` (`1j2BU6EDEr0qXDDlqVps3VkZVvqFjdFKfok9wNslFkDk`, `tab=t.0`) right before `1. Core Idea #1`, verified `"Saved to Drive."`, and visually verified the screenshot.
+
+
+---
+
+## 📅 Session 312: Added `What Can You Do Through a Request?` Formatted Table to `Data`
+
+- **Timestamp**: 2026-12-18
+- **User Instruction**:
+  > Add the list of actions a request can perform to the `Data` note with proper formatting.
+- **Agentic Log**:
+  - Updated `build_data_note_html.py` and generated `data_req_actions_snippet.html` (`648pt` centered/middle-aligned table, `11pt` body text, `#1D4ED8` blue brackets).
+  - Inserted `data_req_actions_snippet.html` in `Data` (`1j2BU6EDEr0qXDDlqVps3VkZVvqFjdFKfok9wNslFkDk`, `tab=t.0`) right before `1. Core Idea #1`, set the table to `Center` / `Middle`, verified `"Saved to Drive."`, and visually verified the screenshot.
