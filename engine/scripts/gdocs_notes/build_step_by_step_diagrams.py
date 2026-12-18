@@ -3,6 +3,7 @@
 Step 1 diagrams: the simplest system, and the journey of one order.
 Step 2 diagrams: before/after, the request path, the TLS handshake.
 Step 3 diagrams: login scramble, role grid, two gates.
+Step 4 diagrams: scan vs index, cache-aside, speed ladder.
 Output: engine/scripts/cache/alex_xu_diagrams/sbs_*.png (2x PNG, fits Rule 49 at 411 pt wide).
 """
 
@@ -19,6 +20,7 @@ from alex_xu_diagrams import (  # noqa: E402
     FONT,
     arrow,
     barrier_box,
+    cache_icon,
     db_icon,
     dns_icon,
     flowchart_diamond,
@@ -241,6 +243,88 @@ def fig_11_two_gates():
     return wrap_svg('<g transform="translate(0,-60)">' + "\n".join(parts) + "</g>", w, h, title=""), w, h
 
 
+# ------------------------------------------------------------ 12 (Step 4)
+def fig_12_scan_vs_index():
+    """Concept: without an index the database reads every row; with one it jumps straight to the row."""
+    w, h = 900, 560
+    parts = [
+        tier_box(30, 50, 400, 400, "No index", stroke=RED, fill="#FFF7F7", label_pos="top"),
+        tier_box(470, 50, 400, 400, "With an index", stroke=GREEN, fill="#F6FEF9", label_pos="top"),
+    ]
+    # left: grid of rows, all visited
+    for r in range(8):
+        for c in range(10):
+            x, y = 62 + c * 34, 105 + r * 34
+            hit = (r, c) == (5, 7)
+            parts.append(
+                f'<rect x="{x}" y="{y}" width="26" height="26" rx="5" fill="{"#16A34A" if hit else "#FECACA"}" '
+                f'stroke="{"#15803D" if hit else RED}" stroke-width="1.8"/>'
+            )
+    parts.append(pill(230, 405, 330, "Reads every row: 1,000,000", "#FEE2E2", RED))
+    # right: a small tree down to one row
+    def node(cx, cy, fill="#DBEAFE", stroke=BLUE, wd=70):
+        return f'<rect x="{cx - wd / 2}" y="{cy - 17}" width="{wd}" height="34" rx="8" fill="{fill}" stroke="{stroke}" stroke-width="2"/>'
+    def line(x1, y1, x2, y2, col=BLUE, wd=2.2):
+        return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{col}" stroke-width="{wd}"/>'
+    xs2 = [560, 670, 780]
+    xs3 = [520, 600, 640, 700, 740, 820]
+    parts.append(node(670, 120))
+    for x in xs2:
+        parts.append(line(670, 137, x, 193))
+        parts.append(node(x, 210))
+    for x, px in zip(xs3, [560, 560, 670, 670, 780, 780]):
+        parts.append(line(px, 227, x, 283, "#94A3B8", 1.8))
+    for i, x in enumerate(xs3):
+        hit = i == 3
+        parts.append(node(x, 300, "#16A34A" if hit else "#E2E8F0", "#15803D" if hit else "#94A3B8", 58))
+    parts.append(line(670, 137, 670, 137))
+    parts.append(line(670, 227, 700, 283, GREEN, 3.4))
+    parts.append(line(670, 137, 670, 193, GREEN, 3.4))
+    parts.append(T(670, 345, "The index is a sorted shortcut list", 14, 600, MUTED))
+    parts.append(pill(670, 405, 300, "About 4 steps", "#DCFCE7", GREEN))
+    parts.append(T(450, 510, "Same question, same answer: one reads everything, one jumps", 16, 700, MUTED))
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
+# ------------------------------------------------------------ 13 (Step 4)
+def fig_13_cache_aside():
+    """Concept: ask the fast memory first, go to the database only on a miss, then save a copy."""
+    w, h = 900, 560
+    parts = [
+        service_box(150, 300, "Backend", w=150, h=64, stroke=GREEN),
+        cache_icon(620, 120, "Cache", "in memory"),
+        db_icon(620, 440, "Database", "on disk"),
+        arrow(225, 280, 560, 135, "Ask cache", BLUE, bidirectional=True, step=1, label_dx=-20, label_dy=-26),
+        pill(760, 150, 150, "Hit: about 1 ms", "#DCFCE7", GREEN),
+        arrow(225, 322, 560, 440, "Miss: ask database", PURPLE, bidirectional=True, step=2, label_dx=-20, label_dy=24),
+        pill(780, 460, 150, "about 50 ms", "#FEF9C3", "#CA8A04"),
+        arrow(215, 300, 560, 300, "Save a copy for 60 s", SLATE, dashed=True, step=3, label_dy=-14),
+        T(450, 530, "Look in the fast place first; only a miss reaches the database", 16, 700, MUTED),
+    ]
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
+# ------------------------------------------------------------ 14 (Step 4)
+def fig_14_speed_ladder():
+    """Concept: each step down the ladder is about ten times slower."""
+    w, h = 900, 560
+    rows = [
+        (150, "Cache (memory)", "1 ms", 1.0, GREEN),
+        (270, "Database with an index", "5 ms", 1.7, BLUE),
+        (390, "Database, no index", "800 ms", 3.9, RED),
+    ]
+    parts = [T(450, 60, "How long one lookup takes", 18, 700, INK)]
+    for cy, name, val, units, col in rows:
+        length = units * 150
+        parts.append(T(40, cy + 6, name, 16, 700, INK, anchor="start"))
+        parts.append(f'<rect x="300" y="{cy - 24}" width="{length}" height="48" rx="10" fill="{col}" opacity="0.85"/>')
+        parts.append(T(300 + length + 14, cy + 7, val, 18, 800, col, anchor="start"))
+    parts.append(f'<line x1="300" y1="470" x2="860" y2="470" stroke="#94A3B8" stroke-width="2"/>')
+    parts.append(T(580, 498, "Each tick to the right is about 10 times slower", 14, 600, MUTED))
+    parts.append(T(450, 540, "Speed comes from not doing the slow work at all", 16, 700, MUTED))
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
 def main() -> None:
     specs = [
         ("sbs_01_one_machine.png", fig_01_one_machine()),
@@ -251,6 +335,9 @@ def main() -> None:
         ("sbs_09_login_scramble.png", fig_09_login_scramble()),
         ("sbs_10_role_grid.png", fig_10_role_grid()),
         ("sbs_11_two_gates.png", fig_11_two_gates()),
+        ("sbs_12_scan_vs_index.png", fig_12_scan_vs_index()),
+        ("sbs_13_cache_aside.png", fig_13_cache_aside()),
+        ("sbs_14_speed_ladder.png", fig_14_speed_ladder()),
     ]
     asyncio.run(render_alex_xu_specs(specs, OUT_DIR))
 
