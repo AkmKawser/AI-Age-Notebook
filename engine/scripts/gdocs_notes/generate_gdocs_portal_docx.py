@@ -23,6 +23,7 @@ DOC_ID = ne.DOC_ID
 MAIN_TABS = [
     ("Outline.", "t.avot8g27g9t9", "Master roadmap & links to all dedicated Fundamentals and HLD Google Docs"),
     ("1. Fundamentals (Drive Folder)", "https://drive.google.com/drive/folders/1U_sScWwjWa72M5EMReHfT73NNUCo-GNx", "Google Drive folder containing all dedicated Fundamentals Google Docs"),
+    ("0.0 Data — Data Flow & Storage Mental Model", "https://docs.google.com/document/d/1j2BU6EDEr0qXDDlqVps3VkZVvqFjdFKfok9wNslFkDk/edit?tab=t.0", "It's All About Data: request/server/DB flow, queues, indexing, traffic patterns, and corrections"),
     ("0.1 Networking & DNS", "https://docs.google.com/document/d/1FZRml8bP4Osn88Qv3q03KWY3rqo0aqSCf1bhY-tlmsg/edit?tab=t.sn7mif66ocuq", "IPv4/IPv6, Anycast, DNS hierarchy, TTL, GeoDNS"),
     ("0.2 TCP, UDP, Sockets & Kernel Queues", "https://docs.google.com/document/d/1FZRml8bP4Osn88Qv3q03KWY3rqo0aqSCf1bhY-tlmsg/edit?tab=t.bgjqn1m5owzw", "TCP 3-way handshake, UDP, sockets, SYN/Accept queues, epoll"),
     ("0.3 TLS, HTTPS & Certificates", "https://docs.google.com/document/d/1FZRml8bP4Osn88Qv3q03KWY3rqo0aqSCf1bhY-tlmsg/edit?tab=t.sf5l505hq0e1", "TLS 1.3 1-RTT/0-RTT, CAs, OCSP stapling, mTLS"),
