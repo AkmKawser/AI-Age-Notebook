@@ -1,6 +1,7 @@
 """Alex Xu style diagrams for the "Step by Step Understanding" series (FoodTown food-delivery app).
 
 Step 1 diagrams: the simplest system, and the journey of one order.
+Step 2 diagrams: before/after, the request path, the TLS handshake.
 Output: engine/scripts/cache/alex_xu_diagrams/sbs_*.png (2x PNG, fits Rule 49 at 411 pt wide).
 """
 
@@ -105,10 +106,69 @@ def fig_02_order_journey():
     return wrap_svg("\n".join(parts), w, h, title=""), w, h
 
 
+# ------------------------------------------------------------ 3 (Step 2)
+def fig_03_before_after():
+    w, h = 1000, 400
+    parts = [
+        T(260, 40, "Step 1: only we can reach it", 20, 700, INK),
+        T(740, 40, "Step 2: reachable by everyone, safely", 20, 700, INK),
+        B(260, 200, 300, 150, ["One machine", "at our desk"], fill="#FEF2F2", stroke="#DC2626", size=18),
+        pill(260, 300, 250, "No public address", "#FEE2E2", "#DC2626"),
+        pill(260, 345, 250, "No encryption, no firewall", "#FEE2E2", "#DC2626"),
+        B(740, 200, 300, 150, ["Cloud virtual machine", "in a data centre"], fill="#F0FDF4", stroke=GREEN, size=18),
+        pill(740, 300, 290, "Public IP + name foodtown.app", "#DCFCE7", GREEN),
+        pill(740, 345, 290, "HTTPS + firewall + auto restart", "#DCFCE7", GREEN),
+        arrow(430, 200, 570, 200, "Move", SLATE, step=1, label_dy=-16),
+    ]
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
+# ------------------------------------------------------------ 4 (Step 2)
+def fig_04_request_path():
+    w, h = 1000, 440
+    parts = [
+        user_box(90, 290, show_browser=True, show_mobile=True, label="Customer"),
+        dns_icon(330, 70, "DNS", "foodtown.app -> IP"),
+        tier_box(560, 215, 780, 250, "Cloud virtual machine (public IP)", label_pos="top"),
+        B(380, 270, 120, 70, ["Firewall", "80 and 443 only"], fill="#FFFBEB", stroke="#D97706", size=14),
+        B(560, 270, 130, 70, ["Web entry", "HTTPS (TLS)"], fill="#EFF6FF", stroke=BLUE, size=14),
+        server_icon(730, 270, "Backend", "managed service"),
+        db_icon(900, 270, "Database", "local only"),
+        arrow(120, 235, 290, 95, "Where is it?", BLUE, step=1, label_dx=-50, label_dy=-10),
+        arrow(330, 105, 140, 245, "IP address", GREEN, dashed=True, step=2, label_dx=60, label_dy=30),
+        arrow(150, 290, 318, 290, "HTTPS request", BLUE, step=3, label_dy=-16),
+        arrow(442, 270, 495, 270, "", SLATE),
+        arrow(625, 270, 680, 270, "Plain, inside", PURPLE, step=4, label_dy=-30),
+        arrow(790, 270, 850, 270, "", PURPLE),
+        T(500, 425, "Only the firewall door is open to the internet; the database is not", 17, 700, MUTED),
+    ]
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
+# ------------------------------------------------------------ 5 (Step 2)
+def fig_05_tls_handshake():
+    w, h = 1000, 420
+    cx, sx = 200, 800
+    parts = [
+        B(cx, 50, 200, 56, "Customer's app", fill="#F0FDFA", stroke=COLORS["user_stroke"], size=17),
+        B(sx, 50, 200, 56, "FoodTown server", fill="#F0FDF4", stroke=GREEN, size=17),
+        f'<line x1="{cx}" y1="80" x2="{cx}" y2="390" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6 6"/>',
+        f'<line x1="{sx}" y1="80" x2="{sx}" y2="390" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6 6"/>',
+        arrow(cx, 130, sx, 130, "Hello, I speak these encryption methods", BLUE, step=1, label_dy=-16),
+        arrow(sx, 200, cx, 200, "Hello + my certificate (proves I am foodtown.app)", GREEN, dashed=True, step=2, label_dy=-16),
+        arrow(cx, 270, sx, 270, "Secret key, locked so only you can open it", PURPLE, step=3, label_dy=-16),
+        arrow(cx, 340, sx, 340, "Now everything is encrypted both ways", SLATE, step=4, label_dy=-16),
+    ]
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
 def main() -> None:
     specs = [
         ("sbs_01_one_machine.png", fig_01_one_machine()),
         ("sbs_02_order_journey.png", fig_02_order_journey()),
+        ("sbs_03_before_after.png", fig_03_before_after()),
+        ("sbs_04_request_path.png", fig_04_request_path()),
+        ("sbs_05_tls_handshake.png", fig_05_tls_handshake()),
     ]
     asyncio.run(render_alex_xu_specs(specs, OUT_DIR))
 
