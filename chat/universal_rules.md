@@ -1150,10 +1150,10 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 2. **Progressive Alex Xu Style Diagrams**: Pair the buildup stages in Point #1 with step-by-step diagrams rendered via [`alex_xu_diagrams.py`](../engine/scripts/alex_xu_diagrams.py) so the reader visually sees the architecture grow stage by stage.
 3. **Stage-Link Tag in Point #4 (`4. Where it fits in system design`)**: Explicitly map the topic to its stage(s) in the `Architecture` tab (`t.hlp06bo1t273`, Stages `1`–`9`), showing what breaks before this component is introduced and what unlocks after it is added.
 
-### 3.7 Centralized Master Outline (`System Design` `Outline.`) vs. Dedicated Topic Docs
+### 3.7 Centralized Master Outline (`System Design — Master Outline & Document Directory` `Outline.`) vs. Dedicated Topic Docs
 
-1. **All Topic & Subtab Outlines Live in `System Design` (`Outline.`)**: The `Outline.` tab in the master `System Design` Google Doc (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`) is the **single source of truth** for all topic outlines, subtopic catalogs, relationship maps, and direct clickable links to every subtab/note across `Fundamentals` and `HLD`.
-2. **No Redundant Per-Doc Outline Tabs**: Dedicated topic Google Docs (such as `Networking`) MUST NOT contain a separate redundant outline tab—they hold only the actual 22-step study-note tabs (e.g., `0.1 Networking & DNS` through `0.6 Real-Time & Streaming Networking`), each linked directly from `System Design` `Outline.`.
+1. **All Topic & Subtab Outlines Live in `System Design — Master Outline & Document Directory` (`Outline.`)**: The `Outline.` tab in the master **`System Design — Master Outline & Document Directory`** Google Doc (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`) is the **single source of truth** for all topic outlines, subtopic catalogs, relationship maps, and direct clickable links to every subtab/note across `Fundamentals` and `HLD`.
+2. **No Redundant Per-Doc Outline Tabs**: Dedicated topic Google Docs (such as `Networking`) MUST NOT contain a separate redundant outline tab—they hold only the actual 22-step study-note tabs (e.g., `0.1 Networking & DNS` through `0.6 Real-Time & Streaming Networking`), each linked directly from `System Design — Master Outline & Document Directory` (`Outline.`).
 
 ### Rule 82: Zero-Assumed-Knowledge Explanation Method ("Anatomy Before Action")
 
@@ -1216,3 +1216,11 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 - **Two-Tier Optimization Workflow**:
   1. **Before Publishing (Local Zero-Token Batching)**: Lock in and verify all active rules (`Pages` `468pt`, `11pt` body text, `Rule 83` blue brackets, `Rule 88` diagram-read highlighters) in [`html_note_base.py`](../engine/scripts/gdocs_notes/html_note_base.py) and [`html_depth_gate.py`](../engine/scripts/gdocs_notes/html_depth_gate.py) first, so each new Google Docs tab is uploaded **once**.
   2. **After Publishing (In-Place Formatting)**: For formatting-only updates on already-published Google Docs (such as `11pt` sizing, `468pt` table resizing, `#1D4ED8` blue brackets, or `#E0F2FE` `How to read Diagram` highlights), use [`PatternFormatter.gs`](../engine/scripts/gdocs_notes/PatternFormatter.gs) (`Pattern Formatter -> Format active tab` / `Format ALL tabs in document`) directly inside Google Docs so images are never deleted or re-uploaded.
+
+
+### Rule 90: Exact 1:1 Mirror Sync Between `System Design — Master Outline & Document Directory` and Local `System_Design_Index.docx`
+
+- **Directive**: The local [`System_Design_Index.docx`](../System_Design_Index.docx) file in the repository root MUST stay permanently linked and synchronized as an **exact 1:1 copy** of the **`System Design — Master Outline & Document Directory`** Google Doc (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`).
+- **Mandatory Sync Behavior**:
+  1. **Every Change Mirrors Locally**: Whenever any row, link, status, or heading is added or modified in **`System Design — Master Outline & Document Directory`** (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`), [`check_index_sync.py`](../engine/scripts/gdocs_notes/check_index_sync.py) MUST export an exact `.docx` copy directly from Google Docs (`gdocs readonly export 1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY --format docx --output System_Design_Index.docx`) so the local file is always identical to the live Master Outline.
+  2. **Automatic Execution**: Runs automatically at the end of note-publishing pipelines and whenever the Master Outline is updated.
