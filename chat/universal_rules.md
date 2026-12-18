@@ -1225,3 +1225,12 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 - **Strict Unidirectional Sync Rules**:
   1. **Cloud -> Local Only (Never Local -> Cloud)**: Whatever is in the Cloud Master Outline Google Doc MUST be exported/updated into the local `.docx` file. **Never** overwrite or push changes from the local `.docx` file back up to the Cloud Google Doc.
   2. **Automatic Exact Export**: Any Master Outline update is applied to the Cloud Google Doc first, and [`check_index_sync.py`](../engine/scripts/gdocs_notes/check_index_sync.py) immediately exports an exact `.docx` copy from Google Docs (`gdocs readonly export 1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY --format docx --output "System Design — Master Outline & Document Directory.docx"`).
+
+
+### Rule 91: Dual-Agent GitHub Auto-Sync (`Claude` + `Antigravity`)
+
+- **Directive**: Because both **Claude Code** and **Google Antigravity** work on this repository, all changes from both tools MUST stay continuously synchronized with `origin/main` on GitHub.
+- **Mandatory Sync Architecture**:
+  1. **Shared Entry Point ([`CLAUDE.md`](../CLAUDE.md))**: Instructs Claude Code (and any other AI tool) to pull with rebase before editing and rely on or trigger `watch_github_autopush.py --once`.
+  2. **60-Second Background Pull/Push**: [`watch_github_autopush.py`](../engine/scripts/watch_github_autopush.py) polls local changes every `5s` (pushing after `15s` quiet) and pulls `origin/main` with `--rebase --autostash` every `60s` so commits from either agent arrive promptly.
+  3. **Windows Auto-Start Launcher**: [`engine/scripts/start_watchers.ps1`](../engine/scripts/start_watchers.ps1) (and the Windows Startup `.vbs` launcher) starts both `watch_universal_rules.py` and `watch_github_autopush.py` automatically on login.
