@@ -1218,9 +1218,9 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
   2. **After Publishing (In-Place Formatting)**: For formatting-only updates on already-published Google Docs (such as `11pt` sizing, `468pt` table resizing, `#1D4ED8` blue brackets, or `#E0F2FE` `How to read Diagram` highlights), use [`PatternFormatter.gs`](../engine/scripts/gdocs_notes/PatternFormatter.gs) (`Pattern Formatter -> Format active tab` / `Format ALL tabs in document`) directly inside Google Docs so images are never deleted or re-uploaded.
 
 
-### Rule 90: Exact 1:1 Mirror Sync Between `System Design — Master Outline & Document Directory` and Local `System_Design_Index.docx`
+### Rule 90: Exact 1:1 Dual-Sync Between `System Design — Master Outline & Document Directory` (Google Doc & Local `.docx`)
 
-- **Directive**: The local [`System_Design_Index.docx`](../System_Design_Index.docx) file in the repository root MUST stay permanently linked and synchronized as an **exact 1:1 copy** of the **`System Design — Master Outline & Document Directory`** Google Doc (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`).
-- **Mandatory Sync Behavior**:
-  1. **Every Change Mirrors Locally**: Whenever any row, link, status, or heading is added or modified in **`System Design — Master Outline & Document Directory`** (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`), [`check_index_sync.py`](../engine/scripts/gdocs_notes/check_index_sync.py) MUST export an exact `.docx` copy directly from Google Docs (`gdocs readonly export 1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY --format docx --output System_Design_Index.docx`) so the local file is always identical to the live Master Outline.
-  2. **Automatic Execution**: Runs automatically at the end of note-publishing pipelines and whenever the Master Outline is updated.
+- **Directive**: The local [`System Design — Master Outline & Document Directory.docx`](../System%20Design%20—%20Master%20Outline%20&%20Document%20Directory.docx) file in the repository root carries the **exact same name** as the **`System Design — Master Outline & Document Directory`** Google Doc (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`) and MUST stay permanently linked and synchronized as an **exact 1:1 copy**.
+- **Mandatory Dual-Update Behavior**:
+  1. **Mentioning Either Updates Both**: Whenever the user asks to update either the Master Outline Google Doc **or** the local `.docx` directory file (naming either one), the agent MUST update **both** in the same turn so they never drift.
+  2. **Automatic Exact Export**: [`check_index_sync.py`](../engine/scripts/gdocs_notes/check_index_sync.py) exports an exact `.docx` copy directly from Google Docs (`gdocs readonly export 1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY --format docx --output "System Design — Master Outline & Document Directory.docx"`) after every Master Outline change and at the end of note-publishing pipelines.
