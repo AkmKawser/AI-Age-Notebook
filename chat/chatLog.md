@@ -5609,3 +5609,15 @@ This file records the chronological session log of all user requests, architectu
 - **Agentic Log**:
   - Updated `build_data_note_html.py` and generated `data_intro_snippet.html` explaining Step 1 (User → API Server Request), Step 2 (API Server → User Response), and the `API` (Menu) vs. `API Server` (Waiter + Kitchen) table (`648pt` centered/middle-aligned, `11pt` body text, `#1D4ED8` blue brackets).
   - Inserted `data_intro_snippet.html` at the top of `Data` (`1j2BU6EDEr0qXDDlqVps3VkZVvqFjdFKfok9wNslFkDk`, `tab=t.0`) without modifying existing sections or diagrams, set the new table to `Center` / `Middle`, verified `"Saved to Drive."`, and visually verified the screenshot.
+
+
+---
+
+## 📅 Session 310: Added API Server Software vs. Hardware & Backend Framework Clarification to `Data`
+
+- **Timestamp**: 2026-12-18
+- **User Instruction**:
+  > Add the clarification that an API Server is software (not hardware) and is built with a backend framework to the `Data` note.
+- **Agentic Log**:
+  - Updated `build_data_note_html.py` and generated `data_sw_hw_snippet.html` (`11pt` body text, `#1D4ED8` blue brackets).
+  - Inserted `data_sw_hw_snippet.html` immediately below the `API` vs. `API Server` table in `Data` (`1j2BU6EDEr0qXDDlqVps3VkZVvqFjdFKfok9wNslFkDk`, `tab=t.0`), verified `"Saved to Drive."`, and visually verified the live screenshot.
