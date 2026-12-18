@@ -17,8 +17,9 @@ import os
 import subprocess
 import sys
 import time
+from pathlib import Path
 
-REPO = r"C:\Users\USER\Documents\.MYGITHUB\System-Design"
+REPO = str(Path(__file__).resolve().parents[2])  # this repository, wherever it is cloned
 FILES = ["chat/universal_rules.md", "chat/chatLog.md"]
 HOME = os.path.expanduser("~")
 LOG = os.path.join(HOME, "universal_rules_watcher.log")
@@ -41,6 +42,8 @@ def git(*args):
         ["git", "-C", REPO, *args],
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         creationflags=NO_WINDOW,
     )
 
@@ -124,19 +127,23 @@ def main():
     last_sync = time.time()
     while True:
         time.sleep(POLL_SECONDS)
-        seen = modified_time()
-        if seen != last_seen:
-            last_seen = seen
-            changed_at = time.time()
-            blocked = False
-        now = time.time()
-        if changed_at is not None and now - changed_at >= QUIET_SECONDS and not blocked:
-            blocked = not sync()
-            changed_at = None
-            last_sync = now
-        elif now - last_sync >= SYNC_EVERY and not blocked:
-            blocked = not sync()
-            last_sync = now
+        try:
+            seen = modified_time()
+            if seen != last_seen:
+                last_seen = seen
+                changed_at = time.time()
+                blocked = False
+            now = time.time()
+            if changed_at is not None and now - changed_at >= QUIET_SECONDS and not blocked:
+                blocked = not sync()
+                changed_at = None
+                last_sync = now
+            elif now - last_sync >= SYNC_EVERY and not blocked:
+                blocked = not sync()
+                last_sync = now
+        except Exception as error:  # never let the watcher die silently under pythonw
+            log(f"ERROR (will retry): {error!r}")
+            time.sleep(30)
 
 
 if __name__ == "__main__":

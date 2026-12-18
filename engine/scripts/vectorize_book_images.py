@@ -131,7 +131,7 @@ def process_single_task(task_idx, task):
         if tmp_png.exists():
             try:
                 tmp_png.unlink()
-            except:
+            except OSError:
                 pass
 
 def main():
@@ -172,7 +172,7 @@ def main():
         for f in TEMP_DIR.iterdir():
             f.unlink()
         TEMP_DIR.rmdir()
-    except:
+    except OSError:
         pass
         
     total_time = time.time() - start_total

@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 
 def run_git(args: list[str]) -> str:
     return subprocess.run(
-        ["git", *args],
+        ["git", "-c", "core.quotepath=off", *args],
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -67,10 +67,12 @@ def extract_new_py_feature(path: str) -> str:
             if s and not s.startswith("engine/"):
                 doc_lines.append(s)
     if doc_lines:
-        feat = " ".join(doc_lines).rstrip(".")
-        feat = re.sub(r"\s+", " ", feat)
-        if len(feat) > 78:
-            feat = feat[:78].rsplit(" ", 1)[0]
+        # Use the first docstring line only: joined lines were cut mid-sentence before.
+        feat = re.sub(r"\s+", " ", doc_lines[0]).rstrip(".")
+        if len(feat) > 90:
+            feat = feat[:90].rsplit(" ", 1)[0]
+        if feat.count("(") > feat.count(")"):  # do not leave an open bracket
+            feat = feat.rsplit("(", 1)[0].rstrip(" ,;:-")
         return feat
     return ""
 

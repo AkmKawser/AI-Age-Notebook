@@ -37,7 +37,7 @@ def log(message: str):
 
 def git(*args: str):
     return subprocess.run(
-        ["git", "-C", REPO, *args],
+        ["git", "-C", REPO, "-c", "core.quotepath=off", *args],
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -66,6 +66,8 @@ def get_changes() -> list[str]:
         if len(line) < 4:
             continue
         p = line[3:].strip().strip('"')
+        if " -> " in p:  # rename entry: stage the new path
+            p = p.split(" -> ", 1)[1].strip().strip('"')
         # Skip Office/Word lock files (~$...) and temp files
         base = os.path.basename(p)
         if base.startswith("~$") or base.endswith(".tmp") or base.endswith(".lock"):
@@ -153,7 +155,12 @@ def main():
 
     while True:
         time.sleep(POLL_SECONDS)
-        current_snapshot = tuple(get_changes())
+        try:
+            current_snapshot = tuple(get_changes())
+        except Exception as error:  # keep running under pythonw
+            log(f"ERROR reading git status (will retry): {error!r}")
+            time.sleep(30)
+            continue
 
         if current_snapshot != last_snapshot:
             last_snapshot = current_snapshot
@@ -165,7 +172,11 @@ def main():
         should_periodic_sync = (now - last_sync >= SYNC_EVERY) and not conflict_paused
 
         if should_quiet_sync or should_periodic_sync:
-            ok = sync()
+            try:
+                ok = sync()
+            except Exception as error:
+                log(f"ERROR during sync: {error!r}")
+                ok = False
             last_sync = now
             if ok:
                 last_snapshot = tuple(get_changes())

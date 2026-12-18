@@ -26,7 +26,7 @@ from alex_xu_diagrams import (
     wrap_svg,
 )
 
-OUT_DIR = Path(r"C:\Users\USER\Documents\.MYGITHUB\System-Design\engine\scripts\cache\alex_xu_diagrams")
+OUT_DIR = Path(__file__).resolve().parents[1] / "cache" / "alex_xu_diagrams"
 
 
 def fig_net_01_dns_and_ip():
