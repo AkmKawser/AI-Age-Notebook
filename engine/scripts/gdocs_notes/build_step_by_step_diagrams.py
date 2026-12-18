@@ -2,6 +2,7 @@
 
 Step 1 diagrams: the simplest system, and the journey of one order.
 Step 2 diagrams: before/after, the request path, the TLS handshake.
+Step 3 diagrams: login flow, token-checked request, roles.
 Output: engine/scripts/cache/alex_xu_diagrams/sbs_*.png (2x PNG, fits Rule 49 at 411 pt wide).
 """
 
@@ -162,6 +163,62 @@ def fig_05_tls_handshake():
     return wrap_svg("\n".join(parts), w, h, title=""), w, h
 
 
+# ------------------------------------------------------------ 6 (Step 3)
+def fig_06_login_flow():
+    w, h = 1000, 440
+    xs = [150, 500, 850]
+    names = [("Customer's app", "#F0FDFA", COLORS["user_stroke"]), ("Backend", "#F0FDF4", GREEN), ("Database", "#EFF6FF", BLUE)]
+    parts = []
+    for x, (n, f, st) in zip(xs, names):
+        parts.append(B(x, 45, 190, 54, n, fill=f, stroke=st, size=17))
+        parts.append(f'<line x1="{x}" y1="75" x2="{x}" y2="420" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6 6"/>')
+    parts += [
+        arrow(150, 120, 500, 120, "Email + password, over HTTPS", BLUE, step=1, label_dy=-16),
+        arrow(500, 190, 850, 190, "Find this user's salted hash", PURPLE, step=2, label_dy=-16),
+        arrow(850, 255, 500, 255, "Stored hash", SLATE, dashed=True, step=3, label_dy=-16),
+        pill(500, 310, 300, "Hash the typed password and compare", "#FEF9C3", "#CA8A04"),
+        arrow(500, 375, 150, 375, "Signed token that expires in 1 hour", GREEN, dashed=True, step=4, label_dy=-16),
+    ]
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
+# ------------------------------------------------------------ 7 (Step 3)
+def fig_07_token_request():
+    w, h = 1000, 380
+    parts = [
+        B(100, 170, 150, 90, ["Customer's", "app"], fill="#F0FDFA", stroke=COLORS["user_stroke"], size=16),
+        B(380, 170, 190, 100, ["Check the token", "signature and expiry"], fill="#EFF6FF", stroke=BLUE, size=15),
+        B(650, 170, 190, 100, ["Check the role", "and who owns it"], fill="#FAF5FF", stroke=PURPLE, size=15),
+        db_icon(900, 165, "Database", ""),
+        arrow(175, 170, 285, 170, "Request + token", BLUE, step=1, label_dy=-62),
+        arrow(475, 170, 555, 170, "Who is it?", SLATE, step=2, label_dy=-62),
+        arrow(745, 170, 850, 170, "Allowed", GREEN, step=3, label_dy=-62),
+        arrow(380, 225, 380, 300, "", "#DC2626", dashed=True),
+        arrow(650, 225, 650, 300, "", "#DC2626", dashed=True),
+        pill(380, 335, 240, "401: not logged in", "#FEE2E2", "#DC2626"),
+        pill(650, 335, 240, "403: not allowed", "#FEE2E2", "#DC2626"),
+        T(500, 30, "Every request is checked on the server before the database is touched", 18, 700, MUTED),
+    ]
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
+# ------------------------------------------------------------ 8 (Step 3)
+def fig_08_roles():
+    w, h = 1000, 400
+    cols = [
+        (180, "Customer", "#F0FDFA", COLORS["user_stroke"], ["Browse restaurants", "Place my own order", "See my own orders"]),
+        (500, "Restaurant", "#F0FDF4", GREEN, ["Edit my own menu", "See orders sent to me", "Accept or reject them"]),
+        (820, "Admin", "#FAF5FF", PURPLE, ["Add or remove restaurants", "See every order", "Suspend an account"]),
+    ]
+    parts = []
+    for x, name, fill, stroke, items in cols:
+        parts.append(B(x, 60, 250, 62, name, fill=fill, stroke=stroke, size=20))
+        for i, it in enumerate(items):
+            parts.append(pill(x, 150 + i * 62, 270, it, fill, stroke))
+    parts.append(T(500, 365, "Same API, different roles: the server decides what each role may do", 18, 700, MUTED))
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
 def main() -> None:
     specs = [
         ("sbs_01_one_machine.png", fig_01_one_machine()),
@@ -169,6 +226,9 @@ def main() -> None:
         ("sbs_03_before_after.png", fig_03_before_after()),
         ("sbs_04_request_path.png", fig_04_request_path()),
         ("sbs_05_tls_handshake.png", fig_05_tls_handshake()),
+        ("sbs_06_login_flow.png", fig_06_login_flow()),
+        ("sbs_07_token_request.png", fig_07_token_request()),
+        ("sbs_08_roles.png", fig_08_roles()),
     ]
     asyncio.run(render_alex_xu_specs(specs, OUT_DIR))
 
