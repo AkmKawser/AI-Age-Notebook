@@ -5597,3 +5597,15 @@ This file records the chronological session log of all user requests, architectu
   - Authored `data_mental_model_note.html` covering all video ideas (Request/Server/DB data flow, Rate Limiting, FIFO Queues & Barber Shop waiting room, Horizontal Scaling, Telephone Directory/Binary Search/Truecaller Reverse Indexing, YouTube vs. Netflix vs. Hotstar traffic patterns, Budget, and Iterative Building) plus a **Technical Corrections** table (`epoll` vs. `while(true)`, DBMS ACID/WAL vs. raw files, B+ Tree/LSM-Tree vs. flat sorted array, async queues vs. sync HTTP reads, controlled denormalization/caching vs. zero duplication).
   - Created dedicated Google Doc **`Data`** (`1j2BU6EDEr0qXDDlqVps3VkZVvqFjdFKfok9wNslFkDk`) inside `Fundamentals` (`1U_sScWwjWa72M5EMReHfT73NNUCo-GNx`), verified `Pages` -> `Landscape`, published `0.1 Data Flow & Storage Mental Model` (`11pt`, `648pt` centered/middle-aligned table, `#1D4ED8` blue brackets, `#E0F2FE` diagram-reading highlighters, `0 of 0` `[[IMG_` remaining, `"Saved to Drive."`).
   - Linked `Data` in `System Design` `Outline.` (`1.0a`) and regenerated `System_Design_Index.docx` (`38 tabs, 9 written notes`).
+
+
+---
+
+## 📅 Session 309: Added Plain-English `Before You Start: What Is an API vs. an API Server?` Section at the Beginning of `Data`
+
+- **Timestamp**: 2026-12-18
+- **User Instruction**:
+  > Add the plain-English explanation of Request vs. Response and API vs. API Server at the beginning of the `Data` note.
+- **Agentic Log**:
+  - Updated `build_data_note_html.py` and generated `data_intro_snippet.html` explaining Step 1 (User → API Server Request), Step 2 (API Server → User Response), and the `API` (Menu) vs. `API Server` (Waiter + Kitchen) table (`648pt` centered/middle-aligned, `11pt` body text, `#1D4ED8` blue brackets).
+  - Inserted `data_intro_snippet.html` at the top of `Data` (`1j2BU6EDEr0qXDDlqVps3VkZVvqFjdFKfok9wNslFkDk`, `tab=t.0`) without modifying existing sections or diagrams, set the new table to `Center` / `Middle`, verified `"Saved to Drive."`, and visually verified the screenshot.
