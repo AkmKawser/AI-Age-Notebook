@@ -15,7 +15,7 @@ import gdocs_manifest as gm
 import generate_gdocs_portal_docx as portal
 import sync_written_to_outline_tabs as sync_out
 
-DOCX_PATH = portal.OUT_DOCX
+DOCX_PATH = portal.ROOT / "System Design — Master Outline & Document Directory.docx"
 
 
 def get_docx_tab_names() -> set[str]:
@@ -52,6 +52,21 @@ def get_manifest_topics() -> dict:
     return found
 
 
+MASTER_OUTLINE_DOC_ID = "1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY"
+
+
+def export_master_outline_docx() -> bool:
+    """Rule 90: Export an exact 1:1 .docx copy of System Design — Master Outline & Document Directory."""
+    import subprocess
+
+    cmd = f'gdocs readonly export {MASTER_OUTLINE_DOC_ID} --format docx --output "{DOCX_PATH}"'
+    res = subprocess.run(cmd, shell=True, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if res.returncode != 0:
+        raise RuntimeError(f"Master Outline export failed: {res.stderr or res.stdout}")
+    print(f"[IndexChecker] Exported exact 1:1 copy of Master Outline ({MASTER_OUTLINE_DOC_ID}) -> {DOCX_PATH.name}", flush=True)
+    return True
+
+
 def sync_if_needed(refresh: bool = False, force_regen: bool = False) -> bool:
     if refresh:
         for tid in gm.KNOWN_TABS:
@@ -66,8 +81,7 @@ def sync_if_needed(refresh: bool = False, force_regen: bool = False) -> bool:
 
     if missing_tabs or missing_in_docx or not DOCX_PATH.exists() or force_regen:
         print(f"[IndexChecker] Syncing System_Design_Index.docx (missing tabs: {len(missing_tabs)}, new topics: {missing_in_docx})...", flush=True)
-        portal.main()
-        return True
+        return export_master_outline_docx()
     print(f"[IndexChecker] System_Design_Index.docx is up to date ({len(docx_tabs)} tabs, {len(docx_codes)} topics).", flush=True)
     return False
 

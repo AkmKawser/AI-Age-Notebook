@@ -17,7 +17,7 @@ import note_engine as ne
 import sync_written_to_outline_tabs as sync_out
 
 ROOT = Path(__file__).resolve().parent.parent.parent.parent
-OUT_DOCX = ROOT / "System_Design_Index.docx"
+OUT_DOCX = ROOT / "System Design — Master Outline & Document Directory.docx"
 DOC_ID = ne.DOC_ID
 
 MAIN_TABS = [
