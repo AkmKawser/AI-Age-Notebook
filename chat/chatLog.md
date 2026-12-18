@@ -5621,3 +5621,15 @@ This file records the chronological session log of all user requests, architectu
 - **Agentic Log**:
   - Updated `build_data_note_html.py` and generated `data_sw_hw_snippet.html` (`11pt` body text, `#1D4ED8` blue brackets).
   - Inserted `data_sw_hw_snippet.html` immediately below the `API` vs. `API Server` table in `Data` (`1j2BU6EDEr0qXDDlqVps3VkZVvqFjdFKfok9wNslFkDk`, `tab=t.0`), verified `"Saved to Drive."`, and visually verified the live screenshot.
+
+
+---
+
+## 📅 Session 311: Added `Why Is a Request Just Data?` (`POST /signup` Example) to `Data`
+
+- **Timestamp**: 2026-12-18
+- **User Instruction**:
+  > Add the explanation and HTTP example showing how a request is already data to the `Data` note.
+- **Agentic Log**:
+  - Updated `build_data_note_html.py` and generated `data_req_is_data_snippet.html` (`11pt` body text, `Consolas` `POST /signup` HTTP envelope code box, `#1D4ED8` blue brackets).
+  - Inserted `data_req_is_data_snippet.html` in `Data` (`1j2BU6EDEr0qXDDlqVps3VkZVvqFjdFKfok9wNslFkDk`, `tab=t.0`) right before `1. Core Idea #1`, verified `"Saved to Drive."`, and visually verified the screenshot.
