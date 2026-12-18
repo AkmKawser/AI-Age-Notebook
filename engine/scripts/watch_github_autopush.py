@@ -25,7 +25,7 @@ LOCK = os.path.join(HOME, ".github_autopush_watcher.lock")
 
 POLL_SECONDS = 5       # Check git status every 5 seconds
 QUIET_SECONDS = 15     # Wait until changes settle for 15 seconds before committing
-SYNC_EVERY = 300       # Periodic pull/push check every 5 minutes
+SYNC_EVERY = 60        # Pull & push every 60 seconds so Claude & Antigravity stay in sync
 NO_WINDOW = 0x08000000
 
 

@@ -1,0 +1,18 @@
+# System Design Repository — Shared Instructions (Claude & Antigravity)
+
+This repository is actively worked on by **both Claude Code and Google Antigravity**. To keep every tool and machine synchronized without conflicts:
+
+1. **Always Read Universal Rules First**: Follow [`chat/universal_rules.md`](chat/universal_rules.md) as the single source of truth (including Rule 85: always respond in English, and Rule 90: Cloud-First `System Design — Master Outline & Document Directory`).
+2. **Sync Before & After Every Task (Rule 91)**:
+   - Before editing any files, ensure the latest remote changes from the other agent are pulled:
+     ```bash
+     git pull --rebase --autostash origin main
+     ```
+   - After finishing edits, either let the background watchers (`watch_universal_rules.py` and `watch_github_autopush.py`) push automatically, or run a one-shot sync:
+     ```bash
+     python engine/scripts/watch_github_autopush.py --once
+     ```
+3. **Background Watchers**:
+   - `engine/scripts/watch_universal_rules.py` — syncs `chat/universal_rules.md` and `chat/chatLog.md`.
+   - `engine/scripts/watch_github_autopush.py` — auto-commits, rebases, and pushes all repository updates to `origin/main` (and pulls every 60s).
+   - Start both silently on Windows via `engine/scripts/start_watchers.ps1`.
