@@ -125,22 +125,22 @@ def fig_03_before_after():
 
 # ------------------------------------------------------------ 4 (Step 2)
 def fig_04_request_path():
-    w, h = 1000, 440
+    w, h = 1000, 450
     parts = [
         user_box(90, 290, show_browser=True, show_mobile=True, label="Customer"),
-        dns_icon(330, 70, "DNS", "foodtown.app -> IP"),
-        tier_box(560, 215, 780, 250, "Cloud virtual machine (public IP)", label_pos="top"),
-        B(380, 270, 120, 70, ["Firewall", "80 and 443 only"], fill="#FFFBEB", stroke="#D97706", size=14),
-        B(560, 270, 130, 70, ["Web entry", "HTTPS (TLS)"], fill="#EFF6FF", stroke=BLUE, size=14),
-        server_icon(730, 270, "Backend", "managed service"),
-        db_icon(900, 270, "Database", "local only"),
-        arrow(120, 235, 290, 95, "Where is it?", BLUE, step=1, label_dx=-50, label_dy=-10),
-        arrow(330, 105, 140, 245, "IP address", GREEN, dashed=True, step=2, label_dx=60, label_dy=30),
-        arrow(150, 290, 318, 290, "HTTPS request", BLUE, step=3, label_dy=-16),
-        arrow(442, 270, 495, 270, "", SLATE),
-        arrow(625, 270, 680, 270, "Plain, inside", PURPLE, step=4, label_dy=-30),
-        arrow(790, 270, 850, 270, "", PURPLE),
-        T(500, 425, "Only the firewall door is open to the internet; the database is not", 17, 700, MUTED),
+        dns_icon(260, 70, "DNS", ""),
+        tier_box(430, 150, 545, 250, "Cloud virtual machine (public IP)", label_pos="top"),
+        B(330, 290, 120, 70, ["Firewall", "80 and 443 only"], fill="#FFFBEB", stroke="#D97706", size=14),
+        B(520, 290, 130, 70, ["Web entry", "HTTPS (TLS)"], fill="#EFF6FF", stroke=BLUE, size=14),
+        server_icon(720, 290, "Backend", "managed service"),
+        db_icon(890, 290, "Database", "local only"),
+        arrow(110, 232, 215, 105, "Where is it?", BLUE, step=1, label_dx=-20, label_dy=0),
+        arrow(300, 105, 195, 232, "IP address", GREEN, dashed=True, step=2, label_dx=100, label_dy=10),
+        arrow(160, 290, 268, 290, "HTTPS", BLUE, step=3, label_dy=-30),
+        arrow(390, 290, 455, 290, "", SLATE),
+        arrow(585, 290, 665, 290, "Inside", PURPLE, step=4, label_dy=40),
+        arrow(775, 290, 840, 290, "", PURPLE),
+        T(500, 435, "Only the firewall door is open to the internet; the database is not", 17, 700, MUTED),
     ]
     return wrap_svg("\n".join(parts), w, h, title=""), w, h
 
