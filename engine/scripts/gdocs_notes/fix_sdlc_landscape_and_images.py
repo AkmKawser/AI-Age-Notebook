@@ -67,8 +67,8 @@ def main():
     imgs_json = json.loads(run_gdocs(f"readonly list-images {DOC_ID} --json"))
     for img in imgs_json:
         tid = img["tab_id"]
-        w = float(img["width"])
-        h = float(img["height"])
+        w = float(img["width_pt"])
+        h = float(img["height_pt"])
         uri = img["uri"]
         obj_id = img["object_id"]
         if w <= 411.0 and h <= 288.0:
