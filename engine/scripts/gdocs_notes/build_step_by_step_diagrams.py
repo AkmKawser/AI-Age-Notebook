@@ -521,12 +521,12 @@ def fig_25_request_path():
         dns_icon(450, 100, "DNS"),
         barrier_box(340, 370, 220, "Firewall"),
         tier_box(480, 190, 380, 360, "Cloud machine", label_pos="top"),
-        server_icon(590, 255, "Backend"),
+        server_icon(590, 275, "Backend"),
         db_icon(590, 450, "Database", "not reachable from outside"),
         arrow(150, 295, 395, 125, "Where is it?", BLUE, bidirectional=True, step=1, label_dy=-24),
         arrow(185, 360, 335, 360, "HTTPS", GREEN, step=2, label_dy=-24),
-        arrow(345, 350, 535, 275, "", GREEN, step=3),
-        arrow(590, 338, 590, 395, "", PURPLE, step=4, label_dx=44, label_dy=0),
+        arrow(345, 350, 535, 295, "", GREEN, step=3),
+        arrow(590, 358, 590, 398, "", PURPLE, step=4, label_dx=44, label_dy=0),
     ]
     return wrap_svg("\n".join(parts), w, h, title=""), w, h
 
