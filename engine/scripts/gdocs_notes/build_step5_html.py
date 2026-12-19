@@ -1,4 +1,4 @@
-"""Builds the HTML of Step 5 (load balancer, stateless servers, scaling out) for the Step by Step Understanding series.
+"""Builds the HTML of Step 5 (load balancer, stateless servers, scaling out) for the Project series.
 
 Output: step5.html in the scratchpad folder, ready to upload as a Google Doc and format with format_step_doc.py.
 """
@@ -63,7 +63,7 @@ def photo(name, cap, width=420):
 
 parts = []
 parts.append('<h1>Step 5: Too Much Traffic, Load Balancer and Scaling Out</h1>')
-parts.append(p(f'{B("Series:")} Step by Step Understanding &nbsp;|&nbsp; {B("Problem:")} FoodTown, a food-delivery app &nbsp;|&nbsp; {B("Step:")} 5 of 14 &nbsp;|&nbsp; {B("Status:")} Written'))
+parts.append(p(f'{B("Series:")} Project &nbsp;|&nbsp; {B("Problem:")} FoodTown, a food-delivery app &nbsp;|&nbsp; {B("Step:")} 5 of 14 &nbsp;|&nbsp; {B("Status:")} Written'))
 
 parts.append(h2('Topics covered in this step'))
 parts.append(p('Before the story starts, here is what this step uses. Each row is one topic from the Master Outline. The Pillar column is the section of the outline that the topic belongs to (that is, its group, such as Networking or Database). The Status column says whether the full reference note is written yet. Click a topic name to open its note.'))
