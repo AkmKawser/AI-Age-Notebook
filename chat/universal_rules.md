@@ -1280,7 +1280,7 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 - **Master Outline Sync**: Each separate Google Doc's direct URL is linked on its corresponding row in **`System Design — Master Outline & Document Directory`** (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`), and mirrored to [`System Design — Master Outline & Document Directory.docx`](../System%20Design%20—%20Master%20Outline%20&%20Document%20Directory.docx) via **Rule 90**.
 
 
-### Rule 95: Auto-Add Missing Topics to the Master Outline as `Planned` (No Approval Needed)
+### Rule 98: Auto-Add Missing Topics to the Master Outline as `Planned` (No Approval Needed)
 
 - **Directive**: While writing any `Step by Step Understanding` note (or any project, question note or plan), if a topic the work needs is **not** in the `System Design — Master Outline & Document Directory`, Claude **adds it to the Master Outline automatically**, with no approval step. The user has pre-approved this permanently.
 - **Status**: A newly added row always has the status **`Planned`**, because no reference note has been written for it yet. If the note already exists, use its real status instead.
