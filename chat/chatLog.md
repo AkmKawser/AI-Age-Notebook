@@ -5721,3 +5721,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: "Write Step 5" (after the shown outline; user also said to drop SDLC and continue the Step by Step Understanding notes).
 - **Agentic Log**: Drew four Alex Xu style diagrams (`sbs_27` scale up vs out, `sbs_28` load balancer, `sbs_29` health check, `sbs_30` stateless) and added one Wikimedia photo (`sbs_p4_farm.jpg`, Midom, CC BY 2.0) for the Rule 92 picture. Wrote `build_step5_html.py`, created the Google Doc by HTML import, formatted it with `format_step_doc.py` in five batches. Fixed a formatter bug: body colour was applied after bracket-blue, hiding blue definitions (Steps 1 to 4 may still have it). Pushed figures in `d2ad898`.
 - **Agent Response**: Reported. Read-back confirmed 9 headings, 9 tables at 648 pt each followed by a blank paragraph, 4 diagrams at 648 x 403 pt and the photo centred, no em dashes, no "back end". Not checked by eye. The Step series is not yet linked from the Master Outline.
+
+### 2026-12-19 — Blue bracket definitions repaired in Steps 1 to 4
+- **User Request**: "Yes, repair them" (blue bracket definitions lost in Steps 1 to 4; mark Step 5 as Written in their roadmaps).
+- **Agentic Log**: Read each Step doc, recoloured every parenthetical in body paragraphs and table body cells (not headings, captions or links) to blue `#1D4ED8` (Step 1: 17, Step 2: 9, Step 3: 9, Step 4: 12). Changed the Step 5 roadmap cell from Planned to Written in all four.
+- **Agent Response**: Reported. Read-back of Step 4 confirmed 12 blue runs and Step 5 Written; Steps 1 to 3 applied with no errors but not re-read. Not checked by eye.
