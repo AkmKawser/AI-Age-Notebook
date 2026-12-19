@@ -1296,6 +1296,11 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 ### Rule 97: Dedicated Folder Overview Google Doc (`0.0 <Folder Name> - Overview`)
 
 - **Directive**: Every topic folder inside `1. Fundamentals` (and any similar topic folder) MUST contain a dedicated Overview Google Doc named **`0.0 <Folder Name> - Overview`** (e.g., `0.0 Operating Systems - Overview`, `0.0 Backend Communication Design Patterns - Overview`, `0.0 Networking - Overview`, `0.0 Data - Overview`), so it always sorts first above `0.1`, `0.2`, etc.
+- **Required & Allowed Content (Only These Three Parts)**:
+  1. **Overview & Sub-Topic Directory**: An overview of all separate sub-topic Google Docs (`0.1`, `0.2`, ...) inside that same folder, with direct clickable links to each doc.
+  2. **Relationship Map (Diagram)**: A Relationship Map diagram showing how the sub-topics inside that folder connect and depend on one another (with `How to read Diagram` highlighters per **Rule 88** and `Pages -> Landscape` sizing per **Rule 49**).
+  3. **Relationship Map Explanation**: Clear explanation of why and how those sub-topics relate to each other.
+  - **Strictly Excluded**: Do **NOT** place full sub-topic study notes or unrelated content inside `0.0 <Folder Name> - Overview`—all full sub-topic notes live in their own separate Google Docs (**Rule 96**).
 - **Formatting & Ownership**: Created/renamed under **`kawserreading@gmail.com`** (**Rule 95**) in **`Pages -> Landscape`** (`792x612pt`, `72pt` margins per **Rule 86**).
 
 
