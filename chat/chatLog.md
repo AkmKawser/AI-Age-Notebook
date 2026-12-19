@@ -5751,3 +5751,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: "Yes, split them" (API and Security and Identity were merged in one lane; they are two topics).
 - **Agentic Log**: In the v2 plan, lane 2 became "API and communication" (about 5 entries) and a new lane 3 "Security and identity" was inserted (about 10 entries, shared with lanes 6, 9 and 10). Lanes 4 to 10 renumbered, every "nine lanes" changed to "ten lanes", and the cross-reference "lanes 3 and 6" changed to "lanes 4 and 7". The Master Outline intro and table row were changed to ten lanes.
 - **Agent Response**: Read back the v2 plan: lane table has 10 rows in order, no "nine" left. Master Outline replacements reported one change each; that tab was not re-read. Not checked by eye.
+
+### 2026-12-19 — Lane sheet restructured to one row per outline topic
+- **User Request**: "Yes, restructure" (the merged lanes hid topics; each row should be one Master Outline topic).
+- **Agentic Log**: In the plan document (now renamed "Project Plan" by the user, inside the new Project Plan folder) replaced the 10-row lane table with a 28-row table: lane heading in the first column, one outline topic per row, entry counts. Security lane has a row for security entries that live inside other topics. Updated Rule A, section 3 intro (28 topics; the 16 case studies are the projects), section 4 (lane sheet has one row per outline topic), and the Master Outline intro sentence ("every topic ... grouped into ten lanes").
+- **Agent Response**: Read back the plan: 28 topic rows in order, table followed by the blank paragraph, no "nine" left. The Master Outline tab was not re-read. Not checked by eye.
