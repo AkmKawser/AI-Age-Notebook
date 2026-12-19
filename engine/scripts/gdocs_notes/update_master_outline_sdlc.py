@@ -10,16 +10,17 @@ TAB_ID = "t.avot8g27g9t9"
 SCRATCH = Path(r"C:\Users\USER\.gemini\antigravity\brain\c3475fc9-8fb8-4c9f-a99d-17dd5554654a\scratch")
 
 FUNDAMENTALS_URL = "https://drive.google.com/drive/folders/1U_sScWwjWa72M5EMReHfT73NNUCo-GNx"
-SDLC_DOC_URL = "https://docs.google.com/document/d/1XK1B1C8gFdIK9MLVp8hO35523nPlDh-7tGSowBEGmL8/edit?tab=t.0"
+SDLC_BASE = "https://docs.google.com/document/d/1XK1B1C8gFdIK9MLVp8hO35523nPlDh-7tGSowBEGmL8/edit"
+SDLC_DOC_URL = f"{SDLC_BASE}?tab=t.0"
 
 SDLC_ROWS = [
-    ("1.1.1", "1. Fundamentals", "SDLC", "0.1 SDLC Overview & Core Phases", "Planned"),
-    ("1.1.2", "1. Fundamentals", "SDLC", "0.2 SDLC Models & Methodologies (Waterfall, Agile, Scrum, Kanban, DevOps)", "Planned"),
-    ("1.1.3", "1. Fundamentals", "SDLC", "0.3 Requirements Engineering, RFCs & Architecture Design Docs (ADRs)", "Planned"),
-    ("1.1.4", "1. Fundamentals", "SDLC", "0.4 Version Control, Branching (Trunk-Based vs. GitFlow) & Code Review", "Planned"),
-    ("1.1.5", "1. Fundamentals", "SDLC", "0.5 Build, CI/CD & Release Management (Blue-Green, Canary, Rollbacks)", "Planned"),
-    ("1.1.6", "1. Fundamentals", "SDLC", "0.6 Environments, 12-Factor Config, On-Call & Blameless Postmortems", "Planned"),
-    ("1.1.7", "1. Fundamentals", "SDLC", "0.7 SDLC Security (DevSecOps), Threat Modeling & Governance", "Planned"),
+    ("1.1.1", "1. Fundamentals", "SDLC", "0.1 SDLC Overview & Core Phases", f"{SDLC_BASE}?tab=t.0", "Written"),
+    ("1.1.2", "1. Fundamentals", "SDLC", "0.2 SDLC Models & Methodologies (Waterfall, Agile, Scrum, Kanban, DevOps)", f"{SDLC_BASE}?tab=t.sh5bxr6wdkns", "Written"),
+    ("1.1.3", "1. Fundamentals", "SDLC", "0.3 Requirements Engineering, RFCs & Architecture Design Docs (ADRs)", f"{SDLC_BASE}?tab=t.9ituyzama48", "Written"),
+    ("1.1.4", "1. Fundamentals", "SDLC", "0.4 Version Control, Branching (Trunk-Based vs. GitFlow) & Code Review", f"{SDLC_BASE}?tab=t.ut5z67o80umo", "Written"),
+    ("1.1.5", "1. Fundamentals", "SDLC", "0.5 Build, CI/CD & Release Management (Blue-Green, Canary, Rollbacks)", f"{SDLC_BASE}?tab=t.56kjz7h56nzd", "Written"),
+    ("1.1.6", "1. Fundamentals", "SDLC", "0.6 Environments, 12-Factor Config, On-Call & Blameless Postmortems", f"{SDLC_BASE}?tab=t.8lcoe6prtxsp", "Written"),
+    ("1.1.7", "1. Fundamentals", "SDLC", "0.7 SDLC Security (DevSecOps), Threat Modeling & Governance", f"{SDLC_BASE}?tab=t.k1ijchsth2c4", "Written"),
 ]
 
 
@@ -93,7 +94,8 @@ def main():
     for offset, row_vals in enumerate(SDLC_ROWS):
         ri = first_ri + offset
         row = rows1[ri]
-        for ci, new_txt in enumerate(row_vals):
+        col_texts = [row_vals[0], row_vals[1], row_vals[2], row_vals[3], row_vals[5]]
+        for ci, new_txt in enumerate(col_texts):
             cp = row["tableCells"][ci]["content"][0]
             edits.append((cp["startIndex"], cp["endIndex"], new_txt))
 
@@ -122,7 +124,7 @@ def main():
     rows2 = tbl2["table"]["tableRows"]
 
     style_ops = []
-    for offset, _ in enumerate(SDLC_ROWS):
+    for offset, row_vals in enumerate(SDLC_ROWS):
         ri = first_ri + offset
         row = rows2[ri]
         bg_hex = "#F2F5FA" if ri % 2 == 0 else "#FFFFFF"
@@ -135,6 +137,7 @@ def main():
             "col_span": 5,
             "bg_color": bg_hex,
         })
+        sub_url = row_vals[4]
         for ci in range(5):
             cp = row["tableCells"][ci]["content"][0]
             cs = cp["startIndex"]
@@ -147,9 +150,9 @@ def main():
             elif ci == 2:
                 style_ops.append({"op": "style", "start": cs, "end": ce, "font_size": 10, "url": SDLC_DOC_URL})
             elif ci == 3:
-                style_ops.append({"op": "style", "start": cs, "end": ce, "font_size": 10, "text_color": "#1E293B"})
+                style_ops.append({"op": "style", "start": cs, "end": ce, "font_size": 10, "url": sub_url})
             elif ci == 4:
-                style_ops.append({"op": "style", "start": cs, "end": ce, "bold": True, "font_size": 10, "text_color": "#B5540A"})
+                style_ops.append({"op": "style", "start": cs, "end": ce, "bold": True, "font_size": 10, "text_color": "#0F756E"})
 
     p_st = SCRATCH / "mo_sdlc_style_ops.json"
     p_st.write_text(json.dumps(style_ops, indent=2), encoding="utf-8")
