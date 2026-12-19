@@ -2,7 +2,7 @@
 
 Output: step7.html (path in argv[1]), ready to upload as a Google Doc and format with format_step_doc.py.
 """
-import json, html, sys
+import json, html, sys, re
 
 OUTLINE = 'C:/Users/USER/.claude/projects/C--Users-USER-Documents-Claude-Code-Projects/201e36ac-eab4-479b-8ada-fae2a9b2f877/tool-results/mcp-8908445a-b04b-4393-9cdd-c8f6de44f5a5-read_doc-ouhblxcziufb.txt'
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'step7.html'
@@ -21,6 +21,7 @@ for r in rows[1:]:
     c2, c3, c4 = cell(r['tableCells'][2]), cell(r['tableCells'][3]), cell(r['tableCells'][4])
     name = ' '.join(t for t, _ in c3) if c3 and c3[0][0] != '\u2014' else ' '.join(t for t, _ in c2)
     url = next((u for _, u in c3 if u), '') or next((u for _, u in c2 if u), '')
+    name = re.sub(r'^\d+(\.\d+)*\s+', '', name)
     L[code] = (name, url, ' '.join(t for t, _ in c4))
 
 
