@@ -58,13 +58,20 @@ MASTER_OUTLINE_DOC_ID = "1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY"
 def export_master_outline_docx() -> bool:
     """Rule 90: Export an exact 1:1 .docx copy of System Design — Master Outline & Document Directory."""
     import subprocess
+    import time
 
     cmd = f'gdocs readonly export {MASTER_OUTLINE_DOC_ID} --format docx --output "{DOCX_PATH}"'
-    res = subprocess.run(cmd, shell=True, capture_output=True, text=True, encoding="utf-8", errors="replace")
-    if res.returncode != 0:
-        raise RuntimeError(f"Master Outline export failed: {res.stderr or res.stdout}")
-    print(f"[IndexChecker] Exported exact 1:1 copy of Master Outline ({MASTER_OUTLINE_DOC_ID}) -> {DOCX_PATH.name}", flush=True)
-    return True
+    for attempt in range(4):
+        res = subprocess.run(cmd, shell=True, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if res.returncode == 0:
+            print(f"[IndexChecker] Exported exact 1:1 copy of Master Outline ({MASTER_OUTLINE_DOC_ID}) -> {DOCX_PATH.name}", flush=True)
+            return True
+        err = res.stderr or res.stdout
+        if ("rateLimitExceeded" in err or "Quota exceeded" in err) and attempt < 3:
+            time.sleep(25 * (attempt + 1))
+            continue
+        raise RuntimeError(f"Master Outline export failed: {err}")
+    return False
 
 
 def sync_if_needed(refresh: bool = False, force_regen: bool = False) -> bool:
