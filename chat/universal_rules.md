@@ -1266,3 +1266,15 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 - **Checks Enforced**:
   1. **Pre-Flight (`preflight_check`)**: Blocks upload if `1.`–`22.` headings are missing (unless `--allow-non-22` is set for the `Step by Step` folder exception under Rule 93), if fewer than `10` diagrams (`[[IMG_]]`) or fewer than `5` tables (`[[TBL_]]`) are present in a 22-step note, if upfront `In real life:` physical reality (Rule 92) is missing, or if `How to read Diagram` (Rule 88) is missing.
   2. **Post-Publish (`postpublish_verify`)**: Verifies live `10+` diagrams (`CENTER`-aligned, `500pt` Landscape standard `460–525pt` wide × `<= 285pt` high, Rule 49), `5+` `648pt` tables, and exported PDF `MediaBox` `width > height` (`792x612` true `Landscape`, Rule 86).
+
+
+### Rule 95: Auto-Add Missing Topics to the Master Outline as `Planned` (No Approval Needed)
+
+- **Directive**: While writing any `Step by Step Understanding` note (or any project, question note or plan), if a topic the work needs is **not** in the `System Design — Master Outline & Document Directory`, Claude **adds it to the Master Outline automatically**, with no approval step. The user has pre-approved this permanently.
+- **Status**: A newly added row always has the status **`Planned`**, because no reference note has been written for it yet. If the note already exists, use its real status instead.
+- **How**:
+  1. Before building a step, compare its topic list with the Master Outline index. A topic is "missing" when no row covers it (check the Sub-Sub-Topic names, not only the Sub-Topic).
+  2. Add the row to the index table in the right place (next free number inside its Topic and Sub-Topic, same row style, links only if a doc exists), by a guarded `update_doc` insert. Never change or delete rows the user wrote (Rules 21 and 32).
+  3. Use the new row in the step's "Topics covered in this step" table, with status `Planned`.
+  4. Record each addition in `chat/chatLog.md` and in the final reply (one line: which topic, which row number), so the user can see it afterwards. Reporting is required; asking first is not.
+- **Scope**: This covers adding missing rows only. Renaming, moving, merging or deleting existing rows still follows the old rules and needs the user.
