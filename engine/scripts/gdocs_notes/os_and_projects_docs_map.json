@@ -1,0 +1,42 @@
+[
+  {
+    "folder_id": "1XC3IeGRNmlFcJrBvbvqYcysurnk25cOh",
+    "title": "0.0 Projects - Overview",
+    "doc_id": "17Y_gEChR1se75zkflVool1hzxDBDVDODMGz7ILEYgc4"
+  },
+  {
+    "folder_id": "1KO6p6AA4ihPY3T2S33o9syePQDgHHFsE",
+    "title": "0.1 What Is a Server? (Hardware, OS Kernel, Ports & Request Lifecycle)",
+    "doc_id": "1qf7s4bktvW0s5ckfR3jr0sns2Tf_n9ctQBMu-8NTg-o"
+  },
+  {
+    "folder_id": "1KO6p6AA4ihPY3T2S33o9syePQDgHHFsE",
+    "title": "0.2 Processes, Threads, Context Switching & CPU Scheduling",
+    "doc_id": "1EHV1z1bwAAsOE6Sgn7XJGj1muj2lnTd7Cnh9oSyCHxI"
+  },
+  {
+    "folder_id": "1KO6p6AA4ihPY3T2S33o9syePQDgHHFsE",
+    "title": "0.3 Virtual Memory, Page Cache & Zero-Copy I/O",
+    "doc_id": "1YlUM5HvMNq5YOJHiYQRTuk6UGKhFwxW56D_T_y-TfGc"
+  },
+  {
+    "folder_id": "1KO6p6AA4ihPY3T2S33o9syePQDgHHFsE",
+    "title": "0.4 Concurrency, Locks, Mutexes & Deadlocks",
+    "doc_id": "1-NjIO5La29TWi6e-u1Yg_k6E7gt5eaMIhbNTW-nLsgM"
+  },
+  {
+    "folder_id": "1KO6p6AA4ihPY3T2S33o9syePQDgHHFsE",
+    "title": "0.5 Blocking vs. Non-Blocking I/O, epoll & Event Loops",
+    "doc_id": "11eTs4rlS_ySlBTe3kYo9tJWp1HTbO5rk0zgYL7GvG_g"
+  },
+  {
+    "folder_id": "1KO6p6AA4ihPY3T2S33o9syePQDgHHFsE",
+    "title": "0.6 Thread Pools, Async Workers & Server Capacity Limits",
+    "doc_id": "1i0tp-W703Z2Nn3pFDc5nUz2NPYAx3GPmJTeD-JtQQeg"
+  },
+  {
+    "folder_id": "1KO6p6AA4ihPY3T2S33o9syePQDgHHFsE",
+    "title": "0.7 Backend Socket Execution Patterns (Listener, Acceptor, Reader & Socket Sharding)",
+    "doc_id": "1W04TFv6W5DLb2-_IiWiznU3cl2qpNMKD2lESO8uyIwc"
+  }
+]
