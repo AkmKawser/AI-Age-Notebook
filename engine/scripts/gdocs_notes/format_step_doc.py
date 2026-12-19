@@ -41,7 +41,7 @@ for e in body:
         style_par(e,{"borderBottom":{"color":{},"width":pt(0),"padding":pt(0),"dashStyle":"SOLID"},"spaceAbove":pt(12),"spaceBelow":pt(4),"keepWithNext":True},"spaceAbove,spaceBelow,keepWithNext",{"foregroundColor":rgb('#302E82'),"bold":True,"fontSize":pt(12),**FONT},"foregroundColor,bold,fontSize,weightedFontFamily")
     elif hasimg:
         R.append({"updateParagraphStyle":{"range":rng(s,en),"paragraphStyle":{"alignment":"CENTER","spaceAbove":pt(6),"spaceBelow":pt(2)},"fields":"alignment,spaceAbove,spaceBelow"}})
-    elif t.startswith('Diagram ') and ':' in t[:12]:
+    elif (t.startswith('Diagram ') and ':' in t[:12]) or t.startswith('Real-life photo:'):
         style_par(e,{"alignment":"CENTER","spaceAbove":pt(0),"spaceBelow":pt(8)},"alignment,spaceAbove,spaceBelow",{"italic":True,"bold":False,"fontSize":pt(10),"foregroundColor":rgb('#596678'),**FONT},"italic,bold,fontSize,foregroundColor,weightedFontFamily")
     elif t.startswith('How to read Diagram'):
         style_par(e,{"alignment":"START","shading":{"backgroundColor":rgb('#E0F2FE')},"borderLeft":bd('#0284C7',3.5,6),"spaceAbove":pt(4),"spaceBelow":pt(10)},"alignment,shading,borderLeft,spaceAbove,spaceBelow",{"fontSize":pt(11),"foregroundColor":rgb('#1E293B'),"italic":False,**FONT},"fontSize,foregroundColor,italic,weightedFontFamily")
