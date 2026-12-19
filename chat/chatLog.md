@@ -5701,3 +5701,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: "Rule 92." then "Steps 1 to 4" (apply the physical-nature rule to the Step docs).
 - **Agentic Log**: Inserted a short "What X physically is" paragraph (software or hardware, what it looks like in real life) after the first explanation of: machine/backend/database (Step 1); VM, DNS, firewall, certificate (Step 2); stored hash, token (Step 3); index, cache (Step 4).
 - **Agent Response**: Reported. Not checked by eye; inserted paragraphs take the style of the paragraph they follow.
+
+### 2026-12-19 — Rule 92 now requires a picture
+- **User Request**: Update Rule 92 so each physical description comes with an image: real-life photo for hardware (search for it), self-drawn picture when no real photo is possible or for software. Keep the Git watcher active so chats sync.
+- **Agentic Log**: Added item 3 "Picture of It" to Rule 92 in `chat/universal_rules.md`. Confirmed the watcher `watch_universal_rules.py` is running (pythonw PID 12088).
+- **Agent Response**: Reported. The images for Steps 1 to 4 are not added yet.
