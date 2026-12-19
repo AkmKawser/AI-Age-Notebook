@@ -5716,3 +5716,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Do the pending fix: Steps 1 and 2 diagrams at the landscape size and checked against Rules 34 and 47.
 - **Agentic Log**: Redrew the five old diagrams near-square and concept-first as `sbs_22` to `sbs_26` (one machine, order journey, before/after, request path, TLS handshake), viewed each and fixed overlaps. Pushed (`f50f620`). Swapped them into Step 1 and Step 2 at 648 x 403 pt and reworded the "How to read" lines and two captions that described the old pictures.
 - **Agent Response**: Reported. Read-back confirmed sizes, shaded How-to-read blocks and bold ordering words. Not checked by eye.
+
+### 2026-12-19 — Step 5 written (load balancer and scaling out)
+- **User Request**: "Write Step 5" (after the shown outline; user also said to drop SDLC and continue the Step by Step Understanding notes).
+- **Agentic Log**: Drew four Alex Xu style diagrams (`sbs_27` scale up vs out, `sbs_28` load balancer, `sbs_29` health check, `sbs_30` stateless) and added one Wikimedia photo (`sbs_p4_farm.jpg`, Midom, CC BY 2.0) for the Rule 92 picture. Wrote `build_step5_html.py`, created the Google Doc by HTML import, formatted it with `format_step_doc.py` in five batches. Fixed a formatter bug: body colour was applied after bracket-blue, hiding blue definitions (Steps 1 to 4 may still have it). Pushed figures in `d2ad898`.
+- **Agent Response**: Reported. Read-back confirmed 9 headings, 9 tables at 648 pt each followed by a blank paragraph, 4 diagrams at 648 x 403 pt and the photo centred, no em dashes, no "back end". Not checked by eye. The Step series is not yet linked from the Master Outline.
