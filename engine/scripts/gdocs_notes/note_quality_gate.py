@@ -15,14 +15,24 @@ import subprocess
 import sys
 from pathlib import Path
 
+import time
+
 SCRATCH = Path(r"C:\Users\USER\.gemini\antigravity\brain\c3475fc9-8fb8-4c9f-a99d-17dd5554654a\scratch")
 
 
-def _run_gdocs(args_str: str) -> str:
-    res = subprocess.run(f"gdocs {args_str}", shell=True, capture_output=True, text=True, encoding="utf-8", errors="replace")
-    if res.returncode != 0:
-        raise RuntimeError(f"gdocs failed: {res.stderr or res.stdout}")
-    return res.stdout.strip()
+def _run_gdocs(args_str: str, retries: int = 4) -> str:
+    for attempt in range(retries):
+        res = subprocess.run(f"gdocs {args_str}", shell=True, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if res.returncode == 0:
+            return res.stdout.strip()
+        err = res.stderr or res.stdout
+        if ("429" in err or "rateLimitExceeded" in err or "Quota exceeded" in err) and attempt < retries - 1:
+            wait_s = 20 * (attempt + 1)
+            print(f"[rate-limit] Waiting {wait_s}s...", flush=True)
+            time.sleep(wait_s)
+            continue
+        raise RuntimeError(f"gdocs failed: {err}")
+    raise RuntimeError("gdocs failed after retries")
 
 
 def _para_text(el: dict) -> str:
