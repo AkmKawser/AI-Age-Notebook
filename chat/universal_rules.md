@@ -1274,6 +1274,12 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 - **Enforcement**: Whenever running `gdocs` or `gdrive` CLI commands in a multi-account environment, explicitly select `kawserreading@gmail.com` (`AGY_ACCOUNT` / `$env:AGY_ACCOUNT`), and when using the `browser` subagent, verify the active Google session is **`kawserreading@gmail.com`**.
 
 
+### Rule 96: Dedicated Separate Google Doc Per Sub-Topic / Sub-Category
+
+- **Directive**: Every sub-topic / sub-category under a topic folder (for example `0.1 Request–Response Pattern` through `0.11 Distributed Messaging & Resiliency` inside `2. Backend Communication Design Patterns/`) MUST be created as its **own separate Google Doc file** inside that topic's Google Drive folder (using `kawserreading@gmail.com` per **Rule 95**, set to **`Pages -> Landscape`** per **Rule 86**), rather than bundling all sub-topics into one multi-tab doc.
+- **Master Outline Sync**: Each separate Google Doc's direct URL is linked on its corresponding row in **`System Design — Master Outline & Document Directory`** (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`), and mirrored to [`System Design — Master Outline & Document Directory.docx`](../System%20Design%20—%20Master%20Outline%20&%20Document%20Directory.docx) via **Rule 90**.
+
+
 ### Rule 95: Auto-Add Missing Topics to the Master Outline as `Planned` (No Approval Needed)
 
 - **Directive**: While writing any `Step by Step Understanding` note (or any project, question note or plan), if a topic the work needs is **not** in the `System Design — Master Outline & Document Directory`, Claude **adds it to the Master Outline automatically**, with no approval step. The user has pre-approved this permanently.
