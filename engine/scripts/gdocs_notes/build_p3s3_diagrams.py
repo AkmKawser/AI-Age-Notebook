@@ -21,21 +21,21 @@ def fig_01_split():
     parts.append(service_box(250, 140, "Post service", w=150, h=56))
     parts.append(arrow(125, 168, 172, 168, "", BLUE))
     # decision diamond
-    parts.append(f'<polygon points="450,110 560,170 450,230 340,170" fill="{YEL}" stroke="{YST}" stroke-width="3"/>')
-    parts.append(T(450, 164, "Followers", 13, 700, SLATE))
-    parts.append(T(450, 184, "over 10,000?", 13, 700, SLATE))
-    parts.append(arrow(327, 168, 338, 168, "", BLUE))
+    parts.append(f'<polygon points="480,110 590,170 480,230 370,170" fill="{YEL}" stroke="{YST}" stroke-width="3"/>')
+    parts.append(T(480, 164, "Followers", 13, 700, SLATE))
+    parts.append(T(480, 184, "over 10,000?", 13, 700, SLATE))
+    parts.append(arrow(327, 168, 368, 168, "", BLUE))
     # no branch
-    parts.append(arrow(450, 232, 450, 330, "", PURPLE))
-    parts.append(T(478, 285, "No", 14, 700, PURPLE))
-    parts.append(service_box(330, 332, "Fan-out queue and workers", w=240, h=60))
-    parts.append(arrow(450, 394, 450, 460, "", PURPLE))
-    parts.append(f'<rect x="300" y="462" width="300" height="70" rx="12" fill="{LGR}" stroke="{GREEN}" stroke-width="3"/>')
-    parts.append(T(450, 492, "Timelines of the followers", 14, 700, SLATE))
-    parts.append(T(450, 514, "post id added to each (as in Step 2)", 12, 400, SLATE))
+    parts.append(arrow(480, 232, 480, 298, "", PURPLE))
+    parts.append(T(508, 285, "No", 14, 700, PURPLE))
+    parts.append(service_box(480, 332, "Fan-out queue and workers", w=240, h=60))
+    parts.append(arrow(480, 366, 480, 460, "", PURPLE))
+    parts.append(f'<rect x="330" y="462" width="300" height="70" rx="12" fill="{LGR}" stroke="{GREEN}" stroke-width="3"/>')
+    parts.append(T(480, 492, "Timelines of the followers", 14, 700, SLATE))
+    parts.append(T(480, 514, "post id added to each (as in Step 2)", 12, 400, SLATE))
     # yes branch
-    parts.append(arrow(560, 170, 690, 170, "", RED))
-    parts.append(T(625, 150, "Yes", 14, 700, RED))
+    parts.append(arrow(590, 170, 690, 170, "", RED))
+    parts.append(T(640, 150, "Yes", 14, 700, RED))
     parts.append(f'<rect x="690" y="130" width="190" height="80" rx="12" fill="{LRD}" stroke="{RED}" stroke-width="3"/>')
     parts.append(T(785, 164, "Celebrity posts store", 14, 700, SLATE))
     parts.append(T(785, 186, "one insert, nothing else", 12, 400, SLATE))
@@ -67,9 +67,8 @@ def fig_02_merge():
     parts.append(T(685, 508, "a merge of 4 short sorted lists", 12, 400, SLATE))
     parts.append(arrow(327, 312, 518, 150, "", GREEN))
     parts.append(arrow(327, 330, 518, 320, "", RED))
-    parts.append(arrow(250, 362, 250, 450, "", BLUE))
-    parts.append(arrow(250, 500, 518, 500, "", BLUE))
-    parts.append(T(250, 480, "merge", 13, 700, BLUE))
+    parts.append(arrow(280, 336, 518, 490, "", BLUE))
+    parts.append(T(330, 440, "merge", 13, 700, BLUE))
     parts += [
         pill(450, 585, 820, "Per open: 1 list read + about 3 celebrity reads, not 200 author lookups", YEL, YST),
         T(450, 628, "A small, bounded cost on the read side buys the end of the 20 million inserts", 14, 700, MUTED),
@@ -78,7 +77,7 @@ def fig_02_merge():
 
 
 def fig_03_trade():
-    w, h = 900, 560
+    w, h = 900, 580
     parts = [T(450, 34, "The hybrid trade: write load falls a lot, read cost rises a little", 17, 700, SLATE)]
     groups = [("Push all", "Inserts a second at peak", 35000, 35000, LRD, RED, "35,000"),
               ("Hybrid", "Inserts a second at peak", 15600, 35000, LGR, GREEN, "15,600"),
@@ -94,8 +93,8 @@ def fig_03_trade():
         parts.append(T(x, base + 44, sub, 12, 400, SLATE))
     parts.append(f'<line x1="40" y1="{base}" x2="870" y2="{base}" stroke="{MUTED}" stroke-width="2"/>')
     parts += [
-        pill(450, 450, 820, "A 20-million-follower post: 20,000,000 inserts become 1 insert", YEL, YST),
-        T(450, 520, "The price: 3 more cache reads on every feed open, and a merge step", 15, 700, MUTED),
+        pill(450, 475, 820, "A 20-million-follower post: 20,000,000 inserts become 1 insert", YEL, YST),
+        T(450, 535, "The price: 3 more cache reads on every feed open, and a merge step", 15, 700, MUTED),
     ]
     return wrap_svg("\n".join(parts), w, h, title=""), w, h
 
