@@ -5871,3 +5871,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Continue the project (standing instruction).
 - **Agentic Log**: Rendered 3 diagrams (pull flow, merge, wall), added Athens newspaper kiosk photo (CC0, athenswalk, via Wikimedia Commons), built HTML (14 tables, 4 images), uploaded to the Project 3 folder, applied 3 guarded formatting batches, verified (tables = fills = blanks = 14, em dashes 0).
 - **Agent Response**: Project 3 Step 1 written. Next: roadmap row swap, then Step 2 (push model).
+
+### 2026-12-20 — Project 3, Step 2 (the push model)
+- **User Request**: Continue the project (standing instruction): write Project 3, Step 2, fan-out on write.
+- **Agentic Log**: Built 3 Alex Xu style diagrams (push, timeline cache, trade-off chart) and a mail carrier photo (Michael Coghlan, CC BY-SA 2.0, Wikimedia Commons); pushed assets (bb1bc98) and checked raw URLs; built HTML (13 tables, 4 images); uploaded to Drive as a Google Doc; formatted with 3 guarded batches (no errors); verified page 792x612, 13 tables, 4 images, 0 em dashes.
+- **Agent Response**: Step 2 doc written and verified (title "Project 3, Step 2: The Push Model. Fan-Out on Write, the Timeline Cache, Workers and Queues"). Next: roadmap swap in the problem note, then Step 3 (celebrity problem).
