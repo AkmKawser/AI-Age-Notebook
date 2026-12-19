@@ -1293,14 +1293,22 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 - **Scope**: This covers adding missing rows only. Renaming, moving, merging or deleting existing rows still follows the old rules and needs the user.
 
 
-### Rule 97: Dedicated Folder Overview Google Doc (`0.0 <Folder Name> - Overview`)
+### Rule 97: Dedicated Folder Overview Google Doc (`0.0 <Folder Name> - Overview`) & Summarized Flow-Map Methodology
 
 - **Directive**: Every topic folder inside `1. Fundamentals` (and any similar topic folder) MUST contain a dedicated Overview Google Doc named **`0.0 <Folder Name> - Overview`** (e.g., `0.0 Operating Systems - Overview`, `0.0 Backend Communication Design Patterns - Overview`, `0.0 Networking - Overview`, `0.0 Data - Overview`), so it always sorts first above `0.1`, `0.2`, etc.
-- **Required & Allowed Content (Only These Three Parts)**:
-  1. **Overview & Sub-Topic Directory**: An overview of all separate sub-topic Google Docs (`0.1`, `0.2`, ...) inside that same folder, with direct clickable links to each doc.
-  2. **Relationship Map (Diagram)**: A Relationship Map diagram showing how the sub-topics inside that folder connect and depend on one another (with `How to read Diagram` highlighters per **Rule 88** and `Pages -> Landscape` sizing per **Rule 49**).
-  3. **Relationship Map Explanation**: Clear explanation of why and how those sub-topics relate to each other.
+- **Required & Allowed Content (Only These Four Parts)**:
+  1. **`1. Sub-Topic Overview & Directory`**: An overview of all separate sub-topic Google Docs (`0.1`, `0.2`, ...) inside that same folder, with direct clickable links to each doc (`648pt` Landscape table).
+  2. **`2. Relationship Map` (Diagram 1)**: Shows how the sub-topics inside that folder depend on and connect to one another (with `How to read Diagram 1:` highlighted in `#E0F2FE` per **Rule 88** and `Pages -> Landscape` `500pt` sizing per **Rule 49**).
+  3. **`3. Relationship Map Explanation`**: Clear `11pt` explanation of why and how those sub-topics relate to each other.
+  4. **`4. Following a Request` (Diagram 2 — Request-Journey Flow Map)**: Shows **where a real user request/action travels** step by step through that folder's concepts from start to finish (matching the AlgoMaster `Following a Request` style).
   - **Strictly Excluded**: Do **NOT** place full sub-topic study notes or unrelated content inside `0.0 <Folder Name> - Overview`—all full sub-topic notes live in their own separate Google Docs (**Rule 96**).
+- **Mandatory Diagram & Concept-Building Methodology (AlgoMaster Summarized Flow Standard)**:
+  1. **Concrete Scenario First (`11pt`)**: Always open with one relatable real-world action (e.g., *"Imagine a user opens a photo-sharing app..."*, *"Imagine a user taps 'Place Order' (`POST /v1/orders`)..."*, *"Imagine 1,000 users hit port 443..."*) before introducing abstract terms.
+  2. **One Summarized Left-to-Right Flow Diagram**: Connect all key concepts/hops of the topic in **one clean left-to-right diagram**:
+     - Short, crisp single-phrase box labels (`Client App`, `API Gateway`, `REST / Handler`, `DB & Services`) — never cramming paragraphs inside boxes.
+     - **Numbered action arrows (`1.`, `2.`, `3.`, `4.`)** showing exact sequence (`1. Auth & Limit`, `2. Contract`, `3. Log & Trace`, `4. Read / Write`).
+     - Clean light-mode white background (`#FFFFFF`), soft drop shadow, distinct color-coded roles (Blue `#12B5F5` = entry/client, Orange `#FCA652` = gateway/kernel/broker, Green `#67D968` = compute/workers/handlers, Mint `#3BD5A4` = lookup/locks/cache/DB cylinders), centered at `500pt` Landscape width (**Rule 49**) with **`How to read Diagram N:`** highlighted in `#E0F2FE` (**Rule 88**).
+  3. **Summarized Bold-Lead Bullets + Takeaway (`11pt`)**: Follow the diagram with `4–6` concise bold-lead bullets (`1–2` sentences each, mapping each numbered arrow to its sub-topic `0.1`, `0.2`, ...) and a 1-sentence closing takeaway explaining why each hop matters (latency, security, or reliability).
 - **Formatting & Ownership**: Created/renamed under **`kawserreading@gmail.com`** (**Rule 95**) in **`Pages -> Landscape`** (`792x612pt`, `72pt` margins per **Rule 86**).
 
 
