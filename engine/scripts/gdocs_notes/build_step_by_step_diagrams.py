@@ -463,12 +463,12 @@ def fig_22_one_machine():
     """Step 1: everything lives on one machine."""
     w, h = 900, 560
     parts = [
-        user_box(120, 270, show_browser=True, show_mobile=True, label="Customer"),
-        tier_box(330, 100, 520, 330, "One machine", label_pos="top"),
-        server_icon(500, 260, "Backend", "program"),
-        db_icon(720, 260, "Database", "program"),
-        arrow(185, 270, 330, 270, "", BLUE, bidirectional=True),
-        arrow(560, 260, 665, 260, "", PURPLE, bidirectional=True),
+        user_box(120, 285, show_browser=True, show_mobile=True, label="Customer"),
+        tier_box(330, 150, 520, 270, "One machine", label_pos="top"),
+        server_icon(500, 290, "Backend", "program"),
+        db_icon(720, 290, "Database", "program"),
+        arrow(185, 285, 330, 285, "", BLUE, bidirectional=True),
+        arrow(560, 290, 665, 290, "", PURPLE, bidirectional=True),
         T(450, 510, "Version 1: the backend and the database share one machine", 16, 700, MUTED),
     ]
     return wrap_svg("\n".join(parts), w, h, title=""), w, h
@@ -520,13 +520,13 @@ def fig_25_request_path():
         user_box(120, 360, show_browser=True, show_mobile=True, label="Customer"),
         dns_icon(450, 100, "DNS"),
         barrier_box(340, 370, 220, "Firewall"),
-        tier_box(480, 190, 380, 320, "Cloud machine", label_pos="top"),
-        server_icon(590, 300, "Backend"),
-        db_icon(590, 440, "Database", "not reachable from outside"),
+        tier_box(480, 190, 380, 360, "Cloud machine", label_pos="top"),
+        server_icon(590, 255, "Backend"),
+        db_icon(590, 450, "Database", "not reachable from outside"),
         arrow(150, 295, 395, 125, "Where is it?", BLUE, bidirectional=True, step=1, label_dy=-24),
         arrow(185, 360, 335, 360, "HTTPS", GREEN, step=2, label_dy=-24),
-        arrow(345, 350, 535, 310, "", GREEN, step=3),
-        arrow(590, 345, 590, 395, "", PURPLE, step=4, label_dx=44, label_dy=0),
+        arrow(345, 350, 535, 275, "", GREEN, step=3),
+        arrow(590, 338, 590, 395, "", PURPLE, step=4, label_dx=44, label_dy=0),
     ]
     return wrap_svg("\n".join(parts), w, h, title=""), w, h
 
@@ -535,7 +535,7 @@ def fig_26_tls_handshake():
     """Step 2: four short messages turn a plain connection into an encrypted one."""
     w, h = 900, 560
     parts = [
-        user_box(150, 90, show_browser=False, show_mobile=True, label="Customer app"),
+        user_box(150, 90, show_browser=False, show_mobile=True, label="App"),
         server_icon(750, 90, "FoodTown server"),
         '<line x1="150" y1="165" x2="150" y2="520" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="8 6"/>',
         '<line x1="750" y1="165" x2="750" y2="520" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="8 6"/>',
