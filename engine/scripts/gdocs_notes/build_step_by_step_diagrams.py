@@ -458,13 +458,98 @@ def fig_21_index_on_disk():
 
 
 
+# ------------------------------------------------ Steps 1-2 redraw (near-square, concept first)
+def fig_22_one_machine():
+    """Step 1: everything lives on one machine."""
+    w, h = 900, 560
+    parts = [
+        user_box(120, 270, show_browser=True, show_mobile=True, label="Customer"),
+        tier_box(330, 100, 520, 330, "One machine", label_pos="top"),
+        server_icon(500, 260, "Backend", "program"),
+        db_icon(720, 260, "Database", "program"),
+        arrow(185, 270, 330, 270, "", BLUE, bidirectional=True),
+        arrow(560, 260, 665, 260, "", PURPLE, bidirectional=True),
+        T(450, 510, "Version 1: the backend and the database share one machine", 16, 700, MUTED),
+    ]
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
+def fig_23_order_journey():
+    """Step 1: the five moves of one order, as a small loop of icons."""
+    w, h = 900, 560
+    parts = [
+        user_box(130, 340, show_browser=False, show_mobile=True, label="Customer"),
+        dns_icon(450, 110, "DNS", "name to address"),
+        server_icon(450, 340, "Backend", "program"),
+        db_icon(770, 340, "Database", "program"),
+        arrow(160, 275, 390, 135, "Where is it?", BLUE, bidirectional=True, step=1, label_dy=-26),
+        arrow(185, 330, 385, 330, "Tap: place order", BLUE, step=2, label_dy=-26),
+        arrow(515, 330, 715, 330, "Save", PURPLE, step=3, label_dy=-26),
+        arrow(715, 375, 515, 375, "Saved", SLATE, dashed=True, step=4, label_dy=26),
+        elbow_arrow([(450, 410), (450, 480), (130, 480), (130, 410)], "Order confirmed", GREEN, dashed=True, label_pos=(290, 472)),
+        step_badge(180, 480, 5, GREEN),
+    ]
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
+def fig_24_before_after():
+    """Step 2: from a machine only we can reach to one everybody can reach safely."""
+    w, h = 900, 560
+    parts = [
+        T(450, 40, "Step 1: only we can reach it", 19, 700, "#B91C1C"),
+        user_box(110, 140, show_browser=True, show_mobile=True, label="Customer"),
+        arrow(175, 140, 380, 140, "No public address", "#DC2626", error_x=True, label_dy=-24),
+        server_icon(500, 140, "Machine at our desk"),
+        pill(760, 140, 190, "No encryption, no firewall", "#FEE2E2", "#DC2626"),
+        '<line x1="60" y1="270" x2="840" y2="270" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="8 6"/>',
+        T(450, 312, "Step 2: reachable by everyone, safely", 19, 700, GREEN),
+        user_box(110, 420, show_browser=True, show_mobile=True, label="Customer"),
+        arrow(175, 420, 380, 420, "foodtown.app", GREEN, step=1, label_dy=-24),
+        server_icon(500, 420, "Cloud machine"),
+        pill(740, 375, 190, "Public IP + name", "#DCFCE7", GREEN),
+        pill(740, 420, 190, "HTTPS + firewall", "#DCFCE7", GREEN),
+        pill(740, 465, 190, "Restarts itself", "#DCFCE7", GREEN),
+    ]
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
+def fig_25_request_path():
+    """Step 2: name lookup, one firewall door, then the private inside."""
+    w, h = 900, 560
+    parts = [
+        user_box(120, 360, show_browser=True, show_mobile=True, label="Customer"),
+        dns_icon(450, 100, "DNS"),
+        barrier_box(340, 370, 220, "Firewall"),
+        tier_box(480, 190, 380, 320, "Cloud machine", label_pos="top"),
+        server_icon(590, 300, "Backend"),
+        db_icon(590, 440, "Database", "not reachable from outside"),
+        arrow(150, 295, 395, 125, "Where is it?", BLUE, bidirectional=True, step=1, label_dy=-24),
+        arrow(185, 360, 335, 360, "HTTPS", GREEN, step=2, label_dy=-24),
+        arrow(345, 350, 535, 310, "", GREEN, step=3),
+        arrow(590, 345, 590, 395, "", PURPLE, step=4, label_dx=44, label_dy=0),
+    ]
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
+def fig_26_tls_handshake():
+    """Step 2: four short messages turn a plain connection into an encrypted one."""
+    w, h = 900, 560
+    parts = [
+        user_box(150, 90, show_browser=False, show_mobile=True, label="Customer app"),
+        server_icon(750, 90, "FoodTown server"),
+        '<line x1="150" y1="165" x2="150" y2="520" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="8 6"/>',
+        '<line x1="750" y1="165" x2="750" y2="520" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="8 6"/>',
+        arrow(150, 215, 745, 215, "Hello + my methods", BLUE, step=1, label_dy=-26),
+        arrow(745, 305, 155, 305, "Certificate: I am foodtown.app", GREEN, dashed=True, step=2, label_dy=-26),
+        arrow(150, 395, 745, 395, "Secret key, locked for you", PURPLE, step=3, label_dy=-26),
+        arrow(150, 485, 745, 485, "Now everything is encrypted", SLATE, bidirectional=True, step=4, label_dy=-26),
+    ]
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
+
 def main() -> None:
     specs = [
-        ("sbs_01_one_machine.png", fig_01_one_machine()),
-        ("sbs_02_order_journey.png", fig_02_order_journey()),
-        ("sbs_03_before_after.png", fig_03_before_after()),
-        ("sbs_04_request_path.png", fig_04_request_path()),
-        ("sbs_05_tls_handshake.png", fig_05_tls_handshake()),
         ("sbs_09_login_scramble.png", fig_09_login_scramble()),
         ("sbs_10_role_grid.png", fig_10_role_grid()),
         ("sbs_11_two_gates.png", fig_11_two_gates()),
@@ -478,6 +563,11 @@ def main() -> None:
         ("sbs_19_hash_in_row.png", fig_19_hash_in_row()),
         ("sbs_20_token_text.png", fig_20_token_text()),
         ("sbs_21_index_on_disk.png", fig_21_index_on_disk()),
+        ("sbs_22_one_machine.png", fig_22_one_machine()),
+        ("sbs_23_order_journey.png", fig_23_order_journey()),
+        ("sbs_24_before_after.png", fig_24_before_after()),
+        ("sbs_25_request_path.png", fig_25_request_path()),
+        ("sbs_26_tls_handshake.png", fig_26_tls_handshake()),
     ]
     asyncio.run(render_alex_xu_specs(specs, OUT_DIR))
 
