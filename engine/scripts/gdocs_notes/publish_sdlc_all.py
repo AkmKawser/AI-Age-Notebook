@@ -52,11 +52,19 @@ LEAD_INS = [
 ]
 
 
-def run_gdocs(args_str: str) -> str:
-    res = subprocess.run(f"gdocs {args_str}", shell=True, capture_output=True, text=True, encoding="utf-8", errors="replace")
-    if res.returncode != 0:
-        raise RuntimeError(f"gdocs failed: {res.stderr or res.stdout}")
-    return res.stdout.strip()
+def run_gdocs(args_str: str, retries: int = 4) -> str:
+    for attempt in range(retries):
+        res = subprocess.run(f"gdocs {args_str}", shell=True, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if res.returncode == 0:
+            return res.stdout.strip()
+        err = res.stderr or res.stdout
+        if ("rateLimitExceeded" in err or "Quota exceeded" in err or "429" in err) and attempt < retries - 1:
+            wait_s = 20 * (attempt + 1)
+            print(f"[rate-limit] Waiting {wait_s}s before retry ({attempt + 1}/{retries})...", flush=True)
+            time.sleep(wait_s)
+            continue
+        raise RuntimeError(f"gdocs failed: {err}")
+    raise RuntimeError("gdocs failed after retries")
 
 
 def dump_live(tab_id: str, path: Path):
@@ -458,12 +466,35 @@ def publish_tab(spec: dict):
     h1_title = spec["h1"]
     print(f"\n=== Publishing {h1_title} ({tab_id}) ===", flush=True)
 
+    # Check if already complete (has inlineObjectElement image and H1)
+    d0 = dump_live(tab_id, SCRATCH / f"{slug}_live0.json")
+    body0 = d0.get("body", d0).get("content", [])
+    has_h1 = any("paragraph" in el and para_text(el).strip() == h1_title for el in body0)
+    has_img = any("paragraph" in el and any("inlineObjectElement" in e for e in el["paragraph"].get("elements", [])) for el in body0)
+    has_tbl = any("table" in el for el in body0)
+    if has_h1 and has_img and has_tbl:
+        print(f"[{slug}] Already complete; skipping.", flush=True)
+        return
+
+    # If text/table/styles already done (only image missing, e.g. 0.3 after rate limit), just embed image
+    if has_h1 and has_tbl and not has_img:
+        img_el = next((el for el in body0 if "paragraph" in el and para_text(el).strip() == "[[IMG_01]]"), None)
+        if img_el is not None:
+            is_, ie = img_el["startIndex"], img_el["endIndex"]
+            run_gdocs(f"mutate delete {DOC_ID} {is_} {ie - 1} --confirm --tab {tab_id}")
+        else:
+            cap_el = next(el for el in body0 if "paragraph" in el and para_text(el).startswith("Diagram 1:"))
+            is_ = cap_el["startIndex"]
+        png_path = IMG_DIR / spec["img_file"]
+        run_gdocs(f'mutate insert-image-from-file {DOC_ID} "{png_path}" --index {is_} --tab {tab_id}')
+        print(f"[{slug}] Resumed & embedded diagram {spec['img_file']}", flush=True)
+        time.sleep(5.0)
+        return
+
     # 1. Set Landscape (Rule 86)
     set_landscape(tab_id)
 
     # 2. Clear existing stub text if any (e.g., "1. SDLC" in t.0)
-    d0 = dump_live(tab_id, SCRATCH / f"{slug}_live0.json")
-    body0 = d0.get("body", d0).get("content", [])
     end_idx0 = body0[-1]["endIndex"] - 1
     if end_idx0 > 1:
         run_gdocs(f"mutate delete {DOC_ID} 1 {end_idx0} --confirm --tab {tab_id}")
@@ -606,7 +637,7 @@ def publish_tab(spec: dict):
     png_path = IMG_DIR / spec["img_file"]
     run_gdocs(f'mutate insert-image-from-file {DOC_ID} "{png_path}" --index {is_} --tab {tab_id}')
     print(f"[{slug}] Completed {h1_title} with diagram {spec['img_file']}", flush=True)
-    time.sleep(1.5)
+    time.sleep(5.0)
 
 
 def main():
