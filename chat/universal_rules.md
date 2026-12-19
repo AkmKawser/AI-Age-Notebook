@@ -1235,3 +1235,15 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
   1. **Shared Entry Point ([`CLAUDE.md`](../CLAUDE.md))**: Instructs Claude Code (and any other AI tool) to pull with rebase before editing and rely on or trigger `watch_github_autopush.py --once`.
   2. **60-Second Background Pull/Push**: [`watch_github_autopush.py`](../engine/scripts/watch_github_autopush.py) polls local changes every `5s` (pushing after `15s` quiet) and pulls `origin/main` with `--rebase --autostash` every `60s` so commits from either agent arrive promptly.
   3. **Windows Auto-Start Launcher**: [`engine/scripts/start_watchers.ps1`](../engine/scripts/start_watchers.ps1) (and the Windows Startup `.vbs` launcher) starts both `watch_universal_rules.py` and `watch_github_autopush.py` automatically on login.
+
+
+### Rule 92: Physical Nature, Software vs. Hardware Identity & Real-Life Appearance Upfront
+
+- **Directive**: Right at the **very beginning** of every note (at the start of `1. Concept Buildup: From Zero to Scale` and `2. The concept in detail`), whenever a system design element is introduced, you MUST explicitly state:
+  1. **What It Actually Is (Software vs. Hardware Identity)**: Clarify whether the element is **software** (a running program/process), **physical hardware / memory** (RAM, disk, NIC), or a **server/infrastructure node**—never leave beginners guessing whether a diagram box is a physical machine or a piece of code.
+  2. **What It Looks Like in Real Life**: Describe how an engineer actually sees, runs, or touches it in production (e.g., a running Linux process listening on a TCP port, RAM chips inside a VM, a Docker container, or a cloud-managed service).
+- **Mandatory Examples to Follow**:
+  - **Cache (Caching)**: Explicitly state upfront that a cache is **fast RAM memory** (data stored inside RAM chips via a server process like Redis or Memcached, rather than slow SSD/HDD disk)—and describe what it looks like in real life (a running in-memory key-value server process using the machine's RAM sticks).
+  - **API Server**: Explicitly state upfront that an API Server is **software** (a backend program written in Go, Node.js, Python, Java, etc., listening on a port)—**not** a separate piece of physical hardware.
+  - **API Gateway**: Explicitly state upfront that an API Gateway is a **server** (a specialized reverse-proxy server such as NGINX, Kong, Envoy, or AWS API Gateway sitting at the edge of the network).
+- **Enforcement**: Applies alongside **Rule 82** ("Anatomy Before Action") and **Rule 84** (retroactive propagation across notes).
