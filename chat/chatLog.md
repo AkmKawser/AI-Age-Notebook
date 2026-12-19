@@ -5831,3 +5831,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: "project 1, project 2 should be in a separate folder. So follow that folder order. Also add this into universal rules."
 - **Agentic Log**: Created `Projects` (with `Project 1 - FoodTown` and `Project 2 - TinyLink` inside), `Interview Questions` and `Shared` in the main folder, following the Project Plan's folder order. Moved Steps 1 to 14 and the Coverage Matrix into Project 1, and the Project 2 problem note into Project 2. `Project Plan` and `0.0 Projects - Overview` stay in the main folder. Doc links did not change. Added Rule 99 to `chat/universal_rules.md`.
 - **Agent Response**: Folders created, 16 docs moved, rule added. New Project 2 notes now go straight into `Project 2 - TinyLink`.
+
+### 2026-12-20 — Project 2 Step 1 (the key) written
+- **User Request**: "continue doing the project. That is your ultimate goal." (standing instruction; Project 2 Step 1 of 5)
+- **Agentic Log**: Drew 4 Alex Xu style diagrams (base62 capacity, key strategies, collision retry, key ranges) plus a take-a-number photo; built the HTML; uploaded to Drive folder "Project 2 - TinyLink"; formatted in 3 guarded batches (errors: none); read back: landscape 792x612, 13 tables with header fill and a blank line after each, 5 images, no em dash.
+- **Agent Response**: Step 1 "The Key. Base 62, Collisions and Unique ID Generation" is written. Design: key service hands out blocks of 1,000 numbers, each server scrambles the number and encodes 7 base62 characters, inserts, and retries on a duplicate. Photo: take-a-number dispenser, Mike Mozart, CC BY 2.0, via Wikimedia Commons. Numbers and history are illustrative or from memory. Next: Step 2, the read path.
