@@ -180,21 +180,23 @@ def set_landscape(doc_id: str):
     run_cmd(f'gdocs mutate batch {doc_id} -f "{p}" --tab t.0')
 
 
-def clear_t0(doc_id: str):
+def clear_t0(doc_id: str) -> str:
     d = json.loads(run_cmd(f"gdocs readonly read {doc_id} --json"))
+    tab_id = d["tabs"][0]["tabProperties"]["tabId"]
     body = d["tabs"][0]["documentTab"]["body"]["content"]
     end_idx = body[-1]["endIndex"]
     if end_idx > 2:
         p = SCRATCH / f"ov_clr_{doc_id[:8]}.json"
         p.write_text(
-            json.dumps([{"op": "raw", "raw_request": {"deleteContentRange": {"range": {"startIndex": 1, "endIndex": end_idx - 1, "tabId": "t.0"}}}}]),
+            json.dumps([{"op": "raw", "raw_request": {"deleteContentRange": {"range": {"startIndex": 1, "endIndex": end_idx - 1, "tabId": tab_id}}}}]),
             encoding="utf-8",
         )
-        run_cmd(f'gdocs mutate batch {doc_id} -f "{p}" --tab t.0')
+        run_cmd(f'gdocs mutate batch {doc_id} -f "{p}" --tab {tab_id}')
+    return tab_id
 
 
 def populate_overview(folder_name: str, folder_id: str, doc_id: str, png_name: str, intro: str, how_to_read: str, explanation: str):
-    clear_t0(doc_id)
+    tab_id = clear_t0(doc_id)
 
     # List all non-0.0 docs in this folder (sorted by name)
     items = json.loads(run_cmd(f"gdrive readonly ls {folder_id} --max 100 --json"))
@@ -261,11 +263,11 @@ def populate_overview(folder_name: str, folder_id: str, doc_id: str, png_name: s
         },
     ]
     p1 = SCRATCH / f"ov_p1_{doc_id[:8]}.json"
-    p1.write_text(json.dumps(ops1, indent=2), encoding="utf-8")
-    run_cmd(f'gdocs mutate batch {doc_id} -f "{p1}" --tab t.0')
+    p1.write_text(json.dumps(ops1, indent=2).replace('"t.0"', f'"{tab_id}"'), encoding="utf-8")
+    run_cmd(f'gdocs mutate batch {doc_id} -f "{p1}" --tab {tab_id}')
 
     # Re-dump live doc to populate table + append Relationship Map + Explanation
-    live = json.loads(run_cmd(f"gdocs readonly dump-body {doc_id} --tab t.0 --json"))
+    live = json.loads(run_cmd(f"gdocs readonly dump-body {doc_id} --tab {tab_id} --json"))
     body = live.get("body", live).get("content", [])
     tbl_el = [x for x in body if "table" in x][0]
     t_start = tbl_el["startIndex"]
@@ -364,8 +366,8 @@ def populate_overview(folder_name: str, folder_id: str, doc_id: str, png_name: s
             ops2.append({"op": "raw", "raw_request": {"updateTextStyle": {"range": {"startIndex": cs, "endIndex": cs + u16len(txt), "tabId": "t.0"}, "textStyle": ts, "fields": fields}}})
 
     p2 = SCRATCH / f"ov_p2_{doc_id[:8]}.json"
-    p2.write_text(json.dumps(ops2, indent=2), encoding="utf-8")
-    out = run_cmd(f'gdocs mutate batch {doc_id} -f "{p2}" --tab t.0')
+    p2.write_text(json.dumps(ops2, indent=2).replace('"t.0"', f'"{tab_id}"'), encoding="utf-8")
+    out = run_cmd(f'gdocs mutate batch {doc_id} -f "{p2}" --tab {tab_id}')
     print(f"[Overview Populated] {folder_name} ({doc_id}): {out}", flush=True)
 
 
