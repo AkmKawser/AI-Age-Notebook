@@ -5866,3 +5866,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Keep working through the project plan without stopping.
 - **Agentic Log**: Started Project 3 (social feed, home of case study 2.8.4). Created the Drive folder "Project 3 - Social Feed" under Projects. Planned 8 steps (pull model, push model, celebrities, follow graph, ranking and pages, media and notifications, failure, ship and prove). Built the problem note with 3 Alex Xu style diagrams (flow, estimate chain, roadmap; each viewed and one redrawn to remove an overlap) and a public domain photo of newspaper delivery boys (John Vachon, Galveston 1943, via Wikimedia Commons). 7 tables, 4 images, history, name reasons (feed, fan-out), estimate (58 posts a second, 3,500 feed opens at peak, 700,000 author lookups for pull, 20 million inserts for one celebrity post), API with cursor, first design, symptom table, roadmap. Formatted with 2 guarded batches (errors none); verified landscape 792x612, 7 tables, 7 fills, 7 blanks, 4 images, 0 em dashes. No Rule 98 additions needed (2.8.4 and 2.3.5 already in the Outline).
 - **Agent Response**: Project 3 problem note is written. Next: Step 1, the pull model.
+
+### 2026-12-20 — Project 3, Step 1 (the pull model)
+- **User Request**: Continue the project (standing instruction).
+- **Agentic Log**: Rendered 3 diagrams (pull flow, merge, wall), added Athens newspaper kiosk photo (CC0, athenswalk, via Wikimedia Commons), built HTML (14 tables, 4 images), uploaded to the Project 3 folder, applied 3 guarded formatting batches, verified (tables = fills = blanks = 14, em dashes 0).
+- **Agent Response**: Project 3 Step 1 written. Next: roadmap row swap, then Step 2 (push model).
