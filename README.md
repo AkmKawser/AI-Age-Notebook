@@ -42,7 +42,7 @@ flowchart TD
     Engine --> GDocs["Google Drive / Google Docs (Live Study Notes)"]
     Engine --> Audit["audit_universal.py (4-Layer Verification & --fix)"]
     Audit --> Sync["sync_written_to_outline_tabs.py"]
-    Sync --> Portal["System_Design_Index.docx (Local Clickable URL Portal)"]
+    Sync --> Portal["System Design — Master Outline & Document Directory.docx (Cloud-First 1:1 Mirror)"]
     Legacy["Archived/ (Archived Legacy .md Notes)"]
 ```
 
@@ -55,7 +55,8 @@ flowchart TD
 ```
 System-Design/
 ├── README.md                                 # Single root project architecture & A-to-Z overview
-├── System_Design_Index.docx                  # Local clickable Word index of all Google Docs tabs & written notes
+├── CLAUDE.md                                 # Shared Claude Code + Antigravity sync & rules entry point
+├── System Design — Master Outline & Document Directory.docx  # Cloud-First 1:1 local mirror of Master Outline Google Doc
 ├── .gitignore                                # Repository ignore rules
 │
 ├── Ingestion/                                # 3-Channel Drop-Off Inbox (routed via HITL into topics/**/Data_Ingestion/)
@@ -168,6 +169,8 @@ flowchart TD
 | Script | What It Does |
 |---|---|
 | [`watch_books_inbox.py`](engine/scripts/watch_books_inbox.py) | Watches `Ingestion/{Books,Courses,Random}/` for newly dropped files (`--check --json` or `--watch --gui`) and triggers topic selection. |
+| [`watch_github_autopush.py`](engine/scripts/watch_github_autopush.py) | Dual-agent (`Claude` + `Antigravity`) background watcher that polls changes (`5s`), auto-commits after `15s` quiet, pulls with `--rebase --autostash` every `60s`, and pushes to `origin/main` (Rule 91). |
+| [`start_watchers.ps1`](engine/scripts/start_watchers.ps1) | Silently launches both `watch_universal_rules.py` and `watch_github_autopush.py` in the background (wired to Windows Startup). |
 | [`route_books.py`](engine/scripts/route_books.py) | Moves selected items from `Ingestion/<Channel>/` into `topics/**/Data_Ingestion/<Channel>/<slug>/` with clean naming. |
 | [`scaffold_engine.py`](engine/scripts/scaffold_engine.py) | Automatically scaffolds new query subfolders and `topics/` leaf directories. |
 | [`audit_rendering.py`](engine/scripts/audit_rendering.py) | Single-pass validator checking local Markdown files for code fences, Mermaid syntax, raw `$` signs, and valid image paths. |
@@ -205,9 +208,14 @@ flowchart TD
 | [`html_depth_gate.py`](engine/scripts/gdocs_notes/html_depth_gate.py) | Automated Rule 68 & Rule 70 depth/citation/spelling gate that blocks (`exit 1`) any generated 22-step HTML note before Google Docs paste if any section is too short. |
 | [`gdocs_manifest.py`](engine/scripts/gdocs_notes/gdocs_manifest.py) | Maintains `gdocs_manifest.json` (`--summary`, `--seed`, `--refresh`) and `modifiedTime` smart cache for `< 0.1s` Google Docs lookups with zero redundant API calls. |
 | [`audit_all_tables_live.py`](engine/scripts/gdocs_notes/audit_all_tables_live.py) | Live-JSON diagnostic inspector for `698pt` table column/header checks. |
-| [`sync_written_to_outline_tabs.py`](engine/scripts/gdocs_notes/sync_written_to_outline_tabs.py) | Syncs `Written` statuses and clickable `#heading=` links back to `Outline.` and `2. HLD`, then refreshes [`System_Design_Index.docx`](System_Design_Index.docx). |
-| [`generate_gdocs_portal_docx.py`](engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py) | Builds [`System_Design_Index.docx`](System_Design_Index.docx) at the repository root with clickable Word links to every tab and written note. |
-| [`check_index_sync.py`](engine/scripts/gdocs_notes/check_index_sync.py) | Checks if new Google Docs topics are missing from [`System_Design_Index.docx`](System_Design_Index.docx) and auto-syncs the `.docx` index automatically. |
+| [`note_quality_gate.py`](engine/scripts/gdocs_notes/note_quality_gate.py) | Automated Pre-Flight (`22`-step Rule 93, upfront `In real life:` Rule 92, Rule 88) and Post-Publish (`500pt` Landscape images Rule 49, `648pt` tables, PDF `/MediaBox` `792x612` Landscape Rule 86) quality gate (Rule 94). |
+| [`publish_sdlc_22step.py`](engine/scripts/gdocs_notes/publish_sdlc_22step.py) & [`sdlc_22step_data.py`](engine/scripts/gdocs_notes/sdlc_22step_data.py) | Full 22-step publisher & content specs for all 7 SDLC tabs (`0.1`–`0.7`) in `Pages -> Landscape` with `11pt` body text, code boxes, `648pt` tables, and Alex Xu diagrams. |
+| [`fix_sdlc_landscape_and_images.py`](engine/scripts/gdocs_notes/fix_sdlc_landscape_and_images.py) | Enforces `792x612pt` Landscape setup and resizes/centers diagrams to the `500pt` Landscape standard (`480–520pt` wide × `<=285pt` high). |
+| [`append_api_overview_t0.py`](engine/scripts/gdocs_notes/append_api_overview_t0.py) | Appends the formatted API Overview study guide + `648pt` tables + Alex Xu diagrams to `t.0` while preserving existing content. |
+| `update_master_outline_{api,testing,sdlc}.py` | Updates `System Design — Master Outline & Document Directory` (`t.avot8g27g9t9`) rows and `#heading=` links for API, Testing (`1.14.1`–`1.14.8`), and SDLC (`1.1.1`–`1.1.7`). |
+| [`sync_written_to_outline_tabs.py`](engine/scripts/gdocs_notes/sync_written_to_outline_tabs.py) | Syncs `Written` statuses and clickable `#heading=` links back to `Outline.` and `2. HLD`, then refreshes [`System Design — Master Outline & Document Directory.docx`](System%20Design%20—%20Master%20Outline%20&%20Document%20Directory.docx). |
+| [`generate_gdocs_portal_docx.py`](engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py) | Fallback local `.docx` portal generator targeting [`System Design — Master Outline & Document Directory.docx`](System%20Design%20—%20Master%20Outline%20&%20Document%20Directory.docx). |
+| [`check_index_sync.py`](engine/scripts/gdocs_notes/check_index_sync.py) | Cloud-First 1:1 mirror (Rule 90): exports [`System Design — Master Outline & Document Directory.docx`](System%20Design%20—%20Master%20Outline%20&%20Document%20Directory.docx) directly from Google Docs (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`). |
 | [`reorder_hld_tabs.py`](engine/scripts/gdocs_notes/reorder_hld_tabs.py) | Relocates out-of-order HLD notes into strict ascending catalog order and re-syncs links. |
 | [`add_hld_root_relationship_map.py`](engine/scripts/gdocs_notes/add_hld_root_relationship_map.py) & [`replace_claude_relationship_graphs.py`](engine/scripts/gdocs_notes/replace_claude_relationship_graphs.py) | Renders and embeds 3-layer relationship flowcharts in `2. HLD` and across pillar tabs. |
 | [`add_ds_attributes_from_pdf.py`](engine/scripts/gdocs_notes/add_ds_attributes_from_pdf.py) | Adds the 8 Core Distributed System Attributes table, read/write trade-offs, and topic `1.11` to `Distributed Systems`. |
@@ -225,6 +233,7 @@ Instead of downloading and parsing `50–90 KB` of raw Google Docs JSON from scr
 
 ## 🧭 5. Quick Navigation
 
-- **Local Google Docs Portal**: [`System_Design_Index.docx`](System_Design_Index.docx)
+- **Local Master Outline Mirror**: [`System Design — Master Outline & Document Directory.docx`](System%20Design%20—%20Master%20Outline%20&%20Document%20Directory.docx)
+- **Shared Dual-Agent Sync Guide**: [`CLAUDE.md`](CLAUDE.md)
 - **Project Architecture Specs**: [`architecture/architecture.md`](architecture/architecture.md)
 - **Vector & Animation Guide**: [`architecture/diagram_style_guide.md`](architecture/diagram_style_guide.md)
