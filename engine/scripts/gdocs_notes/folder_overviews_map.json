@@ -1,0 +1,86 @@
+[
+  {
+    "folder": "1.Data",
+    "folder_id": "1q92jyOGFQCjH13jBgL7Fk_iWo9osD91z",
+    "doc_id": "1j2BU6EDEr0qXDDlqVps3VkZVvqFjdFKfok9wNslFkDk",
+    "title": "0.0 Data - Overview",
+    "action": "renamed"
+  },
+  {
+    "folder": "API",
+    "folder_id": "1YQxGv092XSDVBq7UTlzsgytZXa6aytMp",
+    "doc_id": "1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0",
+    "title": "0.0 API - Overview",
+    "action": "renamed"
+  },
+  {
+    "folder": "Networking",
+    "folder_id": "1r8P6afpTqGoTVTfDsRq8cUzBV2SNgzEV",
+    "doc_id": "1FZRml8bP4Osn88Qv3q03KWY3rqo0aqSCf1bhY-tlmsg",
+    "title": "0.0 Networking - Overview",
+    "action": "renamed"
+  },
+  {
+    "folder": "Operating Systems",
+    "folder_id": "1KO6p6AA4ihPY3T2S33o9syePQDgHHFsE",
+    "doc_id": "1RTJ3LTbzJ9XtXayM9wThR1gD2lLCpTqSBnIZH6oWXp0",
+    "title": "0.0 Operating Systems - Overview",
+    "action": "renamed"
+  },
+  {
+    "folder": "SDLC",
+    "folder_id": "1GKVuoFVPCg3p7lcNwQZeMQTbON8n_DM9",
+    "doc_id": "1XK1B1C8gFdIK9MLVp8hO35523nPlDh-7tGSowBEGmL8",
+    "title": "0.0 SDLC - Overview",
+    "action": "renamed"
+  },
+  {
+    "folder": "Security and IAM",
+    "folder_id": "1PWQzVeO_7LqKsc30I55XMsr9o18d3c0I",
+    "doc_id": "1VXGqTgVZV6illasdMG_l1jk0crKA1AeoCNWSYF60h4E",
+    "title": "0.0 Security and IAM - Overview",
+    "action": "renamed"
+  },
+  {
+    "folder": "2. Backend Communication Design Patterns",
+    "folder_id": "1TSQDCNvxhoB_HT893xm59V5OWsS_NOeQ",
+    "doc_id": "1QRIBhPubRxBDf1e40OAnn9p3TwiFrgeK5xqNhVn6_8I",
+    "title": "0.0 Backend Communication Design Patterns - Overview",
+    "action": "created"
+  },
+  {
+    "folder": "Cloud Computing",
+    "folder_id": "1OolhgjAY5UJ8eWjA9_K7ss_hkInQ--0b",
+    "doc_id": "1MtjaUkBRzzyHvypGchm-SQ9MtaR54cjkPSEi7w7RLNk",
+    "title": "0.0 Cloud Computing - Overview",
+    "action": "created"
+  },
+  {
+    "folder": "Database",
+    "folder_id": "1lbW92UAHPUYrJmO79BK8Wd7snEHdah51",
+    "doc_id": "1jTUiBSlDKI_1WlcCwYsBa_hRqZfDBc6_0yQFfzU0mnI",
+    "title": "0.0 Database - Overview",
+    "action": "created"
+  },
+  {
+    "folder": "Frameworks, Frontend & Tech Stack",
+    "folder_id": "15F1OdWQ3i5ZHK7F-ci9yLyNTMPo7qQhl",
+    "doc_id": "1ucxhmKQjyQIve7-09H7640NMla8CCBydbFL_VhYggnI",
+    "title": "0.0 Frameworks, Frontend & Tech Stack - Overview",
+    "action": "created"
+  },
+  {
+    "folder": "Software Architecture & Principles",
+    "folder_id": "1SiIYTO-82YTY0KotK3i0Uvt0eVsRyEbm",
+    "doc_id": "1XrMioKJ1TpE71mQS-RQaEuKuEi1XGo6uXAir5GQxRQ8",
+    "title": "0.0 Software Architecture & Principles - Overview",
+    "action": "created"
+  },
+  {
+    "folder": "Testing",
+    "folder_id": "14gFmRtYcnLUJEBEp5sZ78Y4cR-Xr_J3W",
+    "doc_id": "1EC0wLvEJDLHOle2Bo7ym5YabZhhDr5-Ym_CTrXd2wkM",
+    "title": "0.0 Testing - Overview",
+    "action": "created"
+  }
+]
