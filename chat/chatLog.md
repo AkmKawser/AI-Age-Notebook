@@ -5766,3 +5766,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: "Yes, update them" (Step 6 row in the roadmap tables of Steps 1 to 5); then (Bengali) if a topic is missing from the Master Outline while working on the Step by Step notes, add it automatically with status Planned, no approval, and put this in the universal rules.
 - **Agentic Log**: Changed the Step 6 row status from Planned to Written in the series roadmap of Steps 1 to 5 (guarded insert and delete inside the one cell). Added Rule 95 to `chat/universal_rules.md`. Checked every Step 6 topic against the Master Outline index (2.1, 2.3, 1.19.4): all are covered, so no row had to be added this time.
 - **Agent Response**: Step 1 was read back; the other four edits returned no errors but were not read back. Rule 95 applies from now on. Steps 2 to 4 still show as Planned in the Step 1 roadmap (not changed).
+
+### 2026-12-19 — Roadmap statuses in Steps 1 to 5 brought up to date
+- **User Request**: "yes do it" (set every written step to Written in the roadmap tables of Steps 1 to 5).
+- **Agentic Log**: Re-read all five docs and looked for roadmap rows 1 to 6 still marked Planned. Step 1: rows 2, 3 and 4. Step 2: rows 3 and 4. Step 3: row 4. Steps 4 and 5: none left. Changed each by a guarded insert and delete inside the status cell.
+- **Agent Response**: Edits returned no errors; not read back, not checked by eye. Rows for Steps 7 to 14 stay Planned.
