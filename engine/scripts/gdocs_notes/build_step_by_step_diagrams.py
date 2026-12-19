@@ -326,6 +326,137 @@ def fig_14_speed_ladder():
     return wrap_svg("\n".join(parts), w, h, title=""), w, h
 
 
+# ------------------------------------------------ Rule 92 pictures (software lives inside hardware)
+HW = "#E2E8F0"
+SW = "#DCFCE7"
+
+
+def chip(cx, cy, w, text):
+    return B(cx, cy, w, 44, text, fill=HW, stroke="#64748B", size=15)
+
+
+def fig_15_programs_in_machine():
+    """Step 1: one real machine, two programs living inside it."""
+    w, h = 900, 560
+    parts = [
+        tier_box(110, 50, 680, 420, "", dashed=False),
+        T(450, 90, "One real machine (hardware)", 20, 700, INK),
+        B(290, 200, 230, 80, ["Backend", "a program"], fill=SW, stroke=GREEN, size=19),
+        B(610, 200, 230, 80, ["Database", "a program"], fill=SW, stroke=GREEN, size=19),
+        T(450, 300, "Programs (software): you cannot touch them", 16, 700, GREEN),
+        chip(210, 400, 170, "Processor"),
+        chip(450, 400, 170, "RAM"),
+        chip(690, 400, 170, "Disk"),
+        T(450, 450, "Parts (hardware): you can touch them", 16, 700, MUTED),
+        T(450, 525, "Two programs share one computer", 16, 700, MUTED),
+    ]
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
+def fig_16_dns_software():
+    """Step 2: DNS is a program on name servers that answers from a list."""
+    w, h = 900, 560
+    parts = [
+        user_box(120, 280, show_browser=False, show_mobile=True, label="Customer app"),
+        tier_box(330, 90, 520, 380, "", dashed=False),
+        T(590, 128, "Name servers (real computers far away)", 18, 700, INK),
+        B(590, 220, 300, 70, ["DNS program", "software"], fill=SW, stroke=GREEN, size=18),
+        B(590, 360, 400, 90, ["List of records", "foodtown.com = 203.0.113.10"], fill="#FFFFFF", size=16),
+        arrow(590, 256, 590, 313, "Looks up", SLATE, label_dx=60, label_dy=0),
+        arrow(185, 262, 438, 220, "Where is foodtown.com?", BLUE, step=1, label_dy=-24),
+        arrow(438, 244, 185, 300, "203.0.113.10", GREEN, step=2, label_dy=26),
+        T(450, 525, "DNS is a lookup service made of programs, not a device we own", 16, 700, MUTED),
+    ]
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
+def fig_17_firewall_rules():
+    """Step 2: a firewall is a list of rules applied to traffic, not a box."""
+    w, h = 900, 560
+    parts = [
+        user_box(110, 280, show_browser=True, show_mobile=True, label="Internet"),
+        barrier_box(400, 280, 230, "Firewall rules"),
+        tier_box(560, 150, 290, 260, "Our machine", label_pos="top"),
+        B(705, 290, 200, 70, ["Backend", "program"], fill=SW, stroke=GREEN, size=18),
+        arrow(170, 230, 560, 250, "Port 443 (HTTPS)", GREEN, step=1, label_dy=-22),
+        arrow(170, 330, 395, 330, "Port 3306 (database)", "#DC2626", error_x=True, label_dy=26),
+        T(450, 525, "The rules are settings; the provider's servers enforce them", 16, 700, MUTED),
+    ]
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
+def fig_18_certificate_file():
+    """Step 2: a certificate is a file on disk that the web server hands over."""
+    w, h = 900, 560
+    parts = [
+        tier_box(60, 90, 500, 380, "", dashed=False),
+        T(310, 128, "Our machine", 18, 700, INK),
+        B(310, 220, 300, 70, ["Web server", "program"], fill=SW, stroke=GREEN, size=18),
+        db_icon(310, 390, "Disk", "holds the file"),
+        B(470, 390, 150, 60, ["certificate", "file"], fill="#FEF9C3", stroke="#CA8A04", size=15),
+        arrow(310, 256, 310, 336, "Reads", SLATE, step=1, label_dx=50, label_dy=0),
+        user_box(780, 280, show_browser=False, show_mobile=True, label="Customer app"),
+        arrow(462, 215, 725, 270, "Hands it over", BLUE, step=2, label_dy=-22),
+        T(450, 525, "A certificate is data in a file, not a device", 16, 700, MUTED),
+    ]
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
+def fig_19_hash_in_row():
+    """Step 3: the hash is a string saved in a row on disk; the code that makes it runs once."""
+    w, h = 900, 560
+    parts = [
+        B(150, 200, 220, 80, ["Hash code", "runs at login"], fill=SW, stroke=GREEN, size=18),
+        tier_box(330, 80, 520, 400, "", dashed=False),
+        T(590, 118, "Database machine, on disk", 18, 700, INK),
+        T(590, 170, "users table", 17, 700, MUTED),
+        B(470, 230, 200, 44, "email", fill=HW, stroke="#64748B", size=15),
+        B(710, 230, 250, 44, "password hash", fill=HW, stroke="#64748B", size=15),
+        B(470, 290, 200, 44, "sam@mail.com", size=15),
+        B(710, 290, 250, 44, "a1f9c3...e07b", fill="#FEF9C3", stroke="#CA8A04", size=15),
+        arrow(262, 215, 580, 290, "Saves", BLUE, step=1, label_dy=-26),
+        T(590, 380, "The hash is just text saved in one field", 16, 700, MUTED),
+        T(450, 525, "Data on disk plus a small calculation, not a separate device", 16, 700, MUTED),
+    ]
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
+def fig_20_token_text():
+    """Step 3: a token is only text that the app keeps and sends back."""
+    w, h = 900, 560
+    parts = [
+        B(130, 280, 190, 80, ["Backend", "program"], fill=SW, stroke=GREEN, size=18),
+        B(450, 280, 250, 60, "eyJhbGci...Zx9", fill="#FEF9C3", stroke="#CA8A04", size=18),
+        T(450, 238, "The token: a short piece of text", 16, 700, MUTED),
+        user_box(780, 280, show_browser=False, show_mobile=True, label="Phone"),
+        arrow(225, 280, 322, 280, "Creates", BLUE, step=1, label_dy=-22),
+        arrow(578, 280, 725, 280, "Gives", BLUE, step=2, label_dy=-22),
+        T(780, 380, "keeps it in its storage", 15, 700, MUTED),
+        elbow_arrow([(780, 408), (780, 470), (130, 470), (130, 322)], "Sends it back with every call", PURPLE, dashed=True, label_pos=(450, 462)),
+        step_badge(450, 470, 3, PURPLE),
+        T(450, 535, "Nothing runs for a token: it is only data", 16, 700, MUTED),
+    ]
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
+def fig_21_index_on_disk():
+    """Step 4: an index is a thin sorted copy stored next to the table; the database reads it first."""
+    w, h = 900, 560
+    parts = [
+        B(140, 280, 190, 80, ["Database", "program"], fill=SW, stroke=GREEN, size=18),
+        tier_box(330, 80, 520, 400, "", dashed=False),
+        T(590, 118, "Disk of the database machine", 18, 700, INK),
+        B(470, 250, 170, 100, ["Index", "thin, sorted"], fill="#DBEAFE", stroke=BLUE, size=17),
+        B(710, 290, 190, 220, ["Table", "all the rows"], fill="#FFFFFF", size=17),
+        arrow(235, 260, 385, 250, "Reads first", BLUE, step=1, label_dy=-26),
+        arrow(555, 262, 612, 290, "", GREEN, step=2),
+        pill(590, 440, 300, "Busiest parts also kept in RAM", "#FEF9C3", "#CA8A04"),
+        T(450, 525, "An index is data stored next to the table, like a book's index", 16, 700, MUTED),
+    ]
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
+
 def main() -> None:
     specs = [
         ("sbs_01_one_machine.png", fig_01_one_machine()),
@@ -339,6 +470,13 @@ def main() -> None:
         ("sbs_12_scan_vs_index.png", fig_12_scan_vs_index()),
         ("sbs_13_cache_aside.png", fig_13_cache_aside()),
         ("sbs_14_speed_ladder.png", fig_14_speed_ladder()),
+        ("sbs_15_programs_in_machine.png", fig_15_programs_in_machine()),
+        ("sbs_16_dns_software.png", fig_16_dns_software()),
+        ("sbs_17_firewall_rules.png", fig_17_firewall_rules()),
+        ("sbs_18_certificate_file.png", fig_18_certificate_file()),
+        ("sbs_19_hash_in_row.png", fig_19_hash_in_row()),
+        ("sbs_20_token_text.png", fig_20_token_text()),
+        ("sbs_21_index_on_disk.png", fig_21_index_on_disk()),
     ]
     asyncio.run(render_alex_xu_specs(specs, OUT_DIR))
 
