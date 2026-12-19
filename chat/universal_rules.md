@@ -1281,16 +1281,19 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 - **Master Outline Sync**: Each separate Google Doc's direct URL is linked on its corresponding row in **`System Design — Master Outline & Document Directory`** (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`), and mirrored to [`System Design — Master Outline & Document Directory.docx`](../System%20Design%20—%20Master%20Outline%20&%20Document%20Directory.docx) via **Rule 90**.
 
 
-### Rule 98: Auto-Add Missing Topics to the Master Outline as `Planned` (No Approval Needed)
+### Rule 98: Auto-Add Missing Concepts to the Master Outline & Wherever Else Needed (No Approval Needed)
 
-- **Directive**: While writing any `Step by Step Understanding` note (or any project, question note or plan), if a topic the work needs is **not** in the `System Design — Master Outline & Document Directory`, Claude **adds it to the Master Outline automatically**, with no approval step. The user has pre-approved this permanently.
-- **Status**: A newly added row always has the status **`Planned`**, because no reference note has been written for it yet. If the note already exists, use its real status instead.
+- **Directive**: While writing **any note** (`Fundamentals`, `HLD`, `Projects`, `Step by Step`) or performing **any task**, if the agent (Antigravity or Claude) notices that a **concept or topic is missing**, it MUST **automatically add that missing concept** to:
+  1. **`System Design — Master Outline & Document Directory`** (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`) in the exact matching Topic/Sub-Topic section (and immediately sync [`System Design — Master Outline & Document Directory.docx`](../System%20Design%20—%20Master%20Outline%20&%20Document%20Directory.docx) per **Rule 90**).
+  2. **Wherever else it belongs** — e.g., the relevant `0.0 <Folder Name> - Overview` directory/flow map, a separate sub-topic Google Doc if creating docs for that pillar (**Rule 96**), or the relevant study note/table.
+  The user has **permanently pre-approved** this automatic addition—never wait for approval to add a missing concept.
+- **Status**: A newly added row in the Master Outline uses **`Planned`** if no note is written yet, **`Doc Created`** if a blank doc was created, or **`Written`** if the note is already written.
 - **How**:
-  1. Before building a step, compare its topic list with the Master Outline index. A topic is "missing" when no row covers it (check the Sub-Sub-Topic names, not only the Sub-Topic).
-  2. Add the row to the index table in the right place (next free number inside its Topic and Sub-Topic, same row style, links only if a doc exists), by a guarded `update_doc` insert. Never change or delete rows the user wrote (Rules 21 and 32).
-  3. Use the new row in the step's "Topics covered in this step" table, with status `Planned`.
-  4. Record each addition in `chat/chatLog.md` and in the final reply (one line: which topic, which row number), so the user can see it afterwards. Reporting is required; asking first is not.
-- **Scope**: This covers adding missing rows only. Renaming, moving, merging or deleting existing rows still follows the old rules and needs the user.
+  1. Before or during any note/task, check the Master Outline index and the target folder/overview. A concept is "missing" when no row or section covers it.
+  2. Insert the row in the Master Outline at the right place (next free serial inside its Topic/Sub-Topic, matching row style) without ever altering or deleting user-written rows (**Rules 21 and 32**).
+  3. Add the concept wherever else it belongs (Overview directory/diagram, or relevant note).
+  4. Report every automatic addition clearly in the final reply (what concept was added, which Master Outline serial/row, and which Overview/doc was updated) and record it in `chat/chatLog.md`.
+- **Scope**: Covers adding missing concepts/rows automatically. Renaming, moving, merging, or deleting user-edited rows/files still strictly requires explicit user approval (**Rule 32**).
 
 
 ### Rule 97: Dedicated Folder Overview Google Doc (`0.0 <Folder Name> - Overview`) & 5-Lens Flow-Map Methodology
