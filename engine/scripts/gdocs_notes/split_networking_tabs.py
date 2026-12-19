@@ -141,6 +141,8 @@ def build_para_ops(tab_id: str, insert_idx: int, para: dict, inline_objs: dict, 
         fields = []
         for k in ("bold", "italic", "underline", "strikethrough", "foregroundColor", "backgroundColor", "fontSize", "weightedFontFamily", "link"):
             if k in ts:
+                if k == "link" and "url" not in ts[k]:
+                    continue
                 clean_ts[k] = ts[k]
                 fields.append(k)
         if clean_ts:
@@ -290,7 +292,11 @@ def migrate_tab(dst_doc_id: str, tab_data: dict):
                                 if not rc:
                                     continue
                                 ts2 = tr2.get("textStyle", {})
-                                clean_ts2 = {k: ts2[k] for k in ("bold", "italic", "foregroundColor", "backgroundColor", "fontSize", "weightedFontFamily", "link") if k in ts2}
+                                clean_ts2 = {
+                                    k: ts2[k]
+                                    for k in ("bold", "italic", "foregroundColor", "backgroundColor", "fontSize", "weightedFontFamily", "link")
+                                    if k in ts2 and (k != "link" or "url" in ts2[k])
+                                }
                                 if clean_ts2:
                                     t_ops.append({
                                         "op": "raw",
