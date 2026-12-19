@@ -1290,3 +1290,9 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
   3. Use the new row in the step's "Topics covered in this step" table, with status `Planned`.
   4. Record each addition in `chat/chatLog.md` and in the final reply (one line: which topic, which row number), so the user can see it afterwards. Reporting is required; asking first is not.
 - **Scope**: This covers adding missing rows only. Renaming, moving, merging or deleting existing rows still follows the old rules and needs the user.
+
+
+### Rule 97: Dedicated Folder Overview Google Doc (`0.0 <Folder Name> - Overview`)
+
+- **Directive**: Every topic folder inside `1. Fundamentals` (and any similar topic folder) MUST contain a dedicated Overview Google Doc named **`0.0 <Folder Name> - Overview`** (e.g., `0.0 Operating Systems - Overview`, `0.0 Backend Communication Design Patterns - Overview`, `0.0 Networking - Overview`, `0.0 Data - Overview`), so it always sorts first above `0.1`, `0.2`, etc.
+- **Formatting & Ownership**: Created/renamed under **`kawserreading@gmail.com`** (**Rule 95**) in **`Pages -> Landscape`** (`792x612pt`, `72pt` margins per **Rule 86**).
