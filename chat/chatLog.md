@@ -5696,3 +5696,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Images look small on a landscape page; enlarge them and update the universal rules.
 - **Agentic Log**: Added Rule 49 item 6 (landscape docs: images up to 648 x 420 pt) and updated the line in the landscape section. Swapped the 3 images in Step 3 and the 3 in Step 4 to 648 pt wide (Step 3 first two picture heights capped at 420 pt). Generators now use `width="864"`.
 - **Agent Response**: Reported. Steps 1 and 2 images still at the old size; not checked by eye.
+
+### 2026-12-19 — Rule 92 added to Steps 1 to 4
+- **User Request**: "Rule 92." then "Steps 1 to 4" (apply the physical-nature rule to the Step docs).
+- **Agentic Log**: Inserted a short "What X physically is" paragraph (software or hardware, what it looks like in real life) after the first explanation of: machine/backend/database (Step 1); VM, DNS, firewall, certificate (Step 2); stored hash, token (Step 3); index, cache (Step 4).
+- **Agent Response**: Reported. Not checked by eye; inserted paragraphs take the style of the paragraph they follow.
