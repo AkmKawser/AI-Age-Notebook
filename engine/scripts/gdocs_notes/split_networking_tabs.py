@@ -189,12 +189,28 @@ def migrate_tab(dst_doc_id: str, tab_data: dict):
     batch_ops = []
 
     def flush_ops():
-        nonlocal batch_ops
+        nonlocal batch_ops, cur_idx
         if not batch_ops:
             return
         p = SCRATCH / f"mig_{dst_doc_id[:8]}.json"
-        p.write_text(json.dumps(batch_ops, indent=2), encoding="utf-8")
-        run_cmd(f'gdocs mutate batch {dst_doc_id} -f "{p}" --tab t.0')
+        while batch_ops:
+            p.write_text(json.dumps(batch_ops, indent=2), encoding="utf-8")
+            try:
+                run_cmd(f'gdocs mutate batch {dst_doc_id} -f "{p}" --tab t.0')
+                break
+            except RuntimeError as e:
+                msg = str(e)
+                import re
+                m = re.search(r"Invalid requests\[(\d+)\]\.insertInlineImage", msg)
+                if m and "forbidden" in msg.lower():
+                    bad_i = int(m.group(1))
+                    bad_op = batch_ops[bad_i]
+                    loc = bad_op["raw_request"]["insertInlineImage"]["location"]
+                    print(f"[Warn] Skipping forbidden image at idx {loc['index']}", flush=True)
+                    # Replace forbidden image with 1-char space so all subsequent indices remain exact!
+                    batch_ops[bad_i] = {"op": "raw", "raw_request": {"insertText": {"location": loc, "text": " "}}}
+                    continue
+                raise
         batch_ops = []
 
     for el in body:
