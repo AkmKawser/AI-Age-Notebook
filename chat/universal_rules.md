@@ -1195,7 +1195,7 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 - **Directive**: Every Google Doc in this project MUST use **`Pages` -> `Landscape`** page setup (`File -> Page setup -> Pages`, Orientation: **`Landscape`**, US Letter `11" × 8.5"`, `1.0"` margins -> **`648pt`** printable width). **Pageless** mode is strictly forbidden and must never be used.
 - **Table & Image Sizing for `Pages` `Landscape` Mode**:
   1. **Tables (`Rule 56` updated for `Pages` `Landscape`)**: All tables MUST use **`width: 648pt`** (matching the `648pt` printable width of Letter Landscape `1.0"` margins), `Table alignment: Center`, and `Cell vertical alignment: Middle`.
-  2. **Images (`Rule 49` in `Pages` `Landscape`)**: All embedded diagrams and images MUST be centered and sized cleanly within the `648pt` printable width (on landscape pages up to `648pt` wide × `420pt` high per Rule 49 item 6; portrait keeps `<= 411pt` × `<= 288pt`), with `10pt` italic captions centered underneath.
+  2. **Images (`Rule 49` in `Pages` `Landscape`)**: All embedded diagrams and images MUST be centered and sized to **`500 pt` wide** (`480–520 pt`, **`~77%` of the `648 pt` Landscape printable width**, with a max height of **`<= 285 pt`**) so diagram labels stay crisp alongside `11pt` body text without taking over the whole page, with `10pt` italic captions centered underneath.
 - **Default Enforcement**: When creating or editing any Google Doc in the browser, verify `File -> Page setup` is set to **`Pages` + `Landscape`** (click **Set as default** in Google Docs so new documents default to `Pages` `Landscape`).
 
 
@@ -1262,4 +1262,4 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 - **Directive**: Before publishing any new study note and immediately after publishing any Google Docs tab, run [`note_quality_gate.py`](../engine/scripts/gdocs_notes/note_quality_gate.py) to block structural or formatting regressions automatically.
 - **Checks Enforced**:
   1. **Pre-Flight (`preflight_check`)**: Blocks upload if `1.`–`22.` headings are missing (unless `--allow-non-22` is set for the single Data exception under Rule 93), if upfront `In real life:` physical reality (Rule 92) is missing, or if `How to read Diagram` (Rule 88) is missing.
-  2. **Post-Publish (`postpublish_verify`)**: Verifies live `648pt` tables, `CENTER`-aligned images `<= 411x288pt` (Rule 49), and exported PDF `MediaBox` `width > height` (`792x612` true `Landscape`, Rule 86).
+  2. **Post-Publish (`postpublish_verify`)**: Verifies live `648pt` tables, `CENTER`-aligned images sized to the `500pt` Landscape standard (`460–525pt` wide × `<= 285pt` high, Rule 49), and exported PDF `MediaBox` `width > height` (`792x612` true `Landscape`, Rule 86).
