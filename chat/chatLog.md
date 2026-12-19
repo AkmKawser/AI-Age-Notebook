@@ -5771,3 +5771,13 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: "yes do it" (set every written step to Written in the roadmap tables of Steps 1 to 5).
 - **Agentic Log**: Re-read all five docs and looked for roadmap rows 1 to 6 still marked Planned. Step 1: rows 2, 3 and 4. Step 2: rows 3 and 4. Step 3: row 4. Steps 4 and 5: none left. Changed each by a guarded insert and delete inside the status cell.
 - **Agent Response**: Edits returned no errors; not read back, not checked by eye. Rows for Steps 7 to 14 stay Planned.
+
+### 2026-12-19 — Series renamed to "Project"; Step 7 written (queues, workers, rate limiting)
+- **User Request**: "renamed step by step to Project. it should be called as Project from now on. You keep doing it according to the project plan. dont wait for approval."
+- **Agentic Log**:
+  - Replaced "Step by Step Understanding" with "Project" in the Master Outline, Project Plan, Steps 1-6 docs (replaceAllText) and in build_step5_html.py and build_step6_html.py.
+  - Drew four Alex Xu style diagrams (sbs_35 sync vs async, sbs_36 queue and workers, sbs_37 retries, sbs_38 rate limit), viewed them, fixed overlaps, pushed with build_step7_diagrams.py.
+  - Wrote build_step7_html.py, uploaded it as a Google Doc in the Drive folder (shown as "Interview"), formatted it in 4 guarded batches, read back: landscape 792x612, 17 tables each followed by a blank paragraph, 5 images, topics table first.
+  - Set Step 7 to Written in the roadmap tables of Steps 1-6 and changed "Steps 1 to 6 are written" to "Steps 1 to 7" in the Master Outline.
+  - Rule 95 check: all Step 7 topics already exist in the Master Outline index, nothing added.
+- **Agent Response**: Step 7 is written. Numbers in it (3 s order, 600 to 2,400 req/s burst) are labelled illustrative. The Drive folder still shows the title "Interview". The Step 1-6 roadmap edits and the Outline replacement returned no errors but were not read back; the visual look was not checked by eye.
