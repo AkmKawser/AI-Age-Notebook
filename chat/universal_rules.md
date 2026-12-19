@@ -1311,10 +1311,11 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
   - **Strictly Excluded**: Do **NOT** place full 22-step sub-topic study notes or unrelated content inside `0.0 <Folder Name> - Overview`—all full sub-topic notes live in their own separate Google Docs (**Rule 96**).
 - **Mandatory Diagram & Concept-Building Methodology (AlgoMaster Summarized Flow Standard)**:
   1. **Concrete Scenario First (`11pt`)**: Always open each lens with one relatable real-world action (e.g., *"Imagine a user taps 'Place Order'..."*) before introducing abstract terms.
-  2. **One Summarized Left-to-Right Flow Diagram per Lens**:
+  2. **One Summarized Diagram Matching Real-Life Topology (NO Fixed Box-Count Template)**:
+     - **Never** force different topics into the same box count or identical layout (e.g., always `3 boxes -> 2 branches`). Choose the diagram shape that matches how the system **actually works in real life**: a **linear round-trip** (for data flow), an **early-exit gate/funnel** (for failures/security), a **multi-stage evolution** (for scaling `100 -> 10M`), a **loop/cycle** (for CI/CD & rollbacks), or a **fan-out** (for pub/sub or DB + cache).
      - Short, crisp single-phrase box labels — never cramming paragraphs inside boxes.
      - **Numbered action arrows (`1.`, `2.`, `3.`, `4.`)** showing exact sequence.
-     - Clean light-mode white background (`#FFFFFF`), soft drop shadow, distinct color-coded roles (Blue `#12B5F5` = entry/client/idea, Orange `#FCA652` = gateway/kernel/broker/trigger, Green `#67D968` = compute/workers/handlers/CI, Mint `#3BD5A4` = lookup/locks/cache/DB cylinders/observability), centered at `500pt` Landscape width (**Rule 49**) with **`How to read Diagram N:`** highlighted in `#E0F2FE` (**Rule 88**).
+     - Clean light-mode white background (`#FFFFFF`), soft drop shadow, distinct color-coded roles (Blue `#12B5F5` = entry/client/idea, Orange `#FCA652` = gateway/kernel/broker/trigger, Green `#67D968` = compute/workers/handlers/CI, Mint `#3BD5A4` = lookup/locks/cache/DB cylinders/observability, Soft Red `#FCA5A5` = early rejection/error exit), centered at `500pt` Landscape width (**Rule 49**) with **`How to read Diagram N:`** highlighted in `#E0F2FE` (**Rule 88**).
   3. **Detailed Plain-English Step-by-Step Description (`11pt`)**: Follow each diagram with detailed, beginner-friendly numbered steps explaining *why* each step exists, *what* happens inside it, and *what* breaks without it, ending with a clear takeaway.
 - **Formatting & Ownership**: Created/renamed under **`kawserreading@gmail.com`** (**Rule 95**) in **`Pages -> Landscape`** (`792x612pt`, `72pt` margins per **Rule 86**).
 
