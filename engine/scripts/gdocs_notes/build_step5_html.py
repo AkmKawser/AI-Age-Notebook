@@ -65,6 +65,21 @@ parts = []
 parts.append('<h1>Step 5: Too Much Traffic, Load Balancer and Scaling Out</h1>')
 parts.append(p(f'{B("Series:")} Step by Step Understanding &nbsp;|&nbsp; {B("Problem:")} FoodTown, a food-delivery app &nbsp;|&nbsp; {B("Step:")} 5 of 14 &nbsp;|&nbsp; {B("Status:")} Written'))
 
+parts.append(h2('Topics covered in this step'))
+parts.append(p('Before the story starts, here is what this step uses. Each row is one topic from the Master Outline. The Pillar column is the section of the outline that the topic belongs to (that is, its group, such as Networking or Database). The Status column says whether the full reference note is written yet. Click a topic name to open its note.'))
+use = [
+    ('Scaling', '2.1.2', 'Vertical against horizontal scaling, and why a single machine hits a ceiling.'),
+    ('Networking', '1.0.4', 'Proxies and load balancers: what stands in front of the servers.'),
+    ('Load balancing', '2.2.3', 'Layer 4 against layer 7: how much of the request the balancer reads before choosing.'),
+    ('Load balancing', '2.2.4', 'Round robin, least connections, weighted and hashing rules.'),
+    ('Load balancing', '2.2.5', 'Health checks and failover: removing a dead server automatically.'),
+    ('Caching', '2.4.1', 'Why the in-process cache moves to a shared store such as Redis.'),
+    ('Performance', '2.1.3', 'Latency and throughput, the numbers used to size the fleet.'),
+    ('Operations', '2.7.6', 'Autoscaling: adding and removing servers as the load changes.'),
+    ('Cloud', '1.19.2', 'Rented virtual machines and managed load balancers on a cloud provider.'),
+]
+parts.append(table(['Pillar', 'Topic', 'Status', 'How it is used here'], [[a, link(c), L[c][2], h] for a, c, h in use]))
+
 parts.append(h2('Where we left off'))
 parts.append(p('In Step 4 FoodTown became fast. Indexes make the database find rows quickly, and a cache answers the most repeated questions from memory. A single request now takes a few milliseconds. But on Friday at 7 pm, when half the town orders dinner at the same time, the one backend machine still has to run every request by itself. Its processor (CPU) climbs to 100 percent, requests wait in a line, and customers see spinning wheels. That is, each request is cheap, but there are too many of them for one machine.'))
 parts.append(p(f'{B("Key idea:")} when one machine is not enough, you can either buy a bigger machine (scale up) or run several ordinary machines side by side (scale out). Scaling out needs a new part in front, the <b>load balancer</b>, and it needs the backend servers to be <b>stateless</b> (they keep nothing important in their own memory), so that any server can answer any request.'))
@@ -169,21 +184,6 @@ parts.append(table(['Step', 'Title', 'New idea that enters', 'Status'], [
     ['13', 'Shipping safely', 'CI/CD, testing, monitoring, infrastructure as code', 'Planned'],
     ['14', 'Cost and final review', 'Cloud cost control and the full coverage matrix', 'Planned'],
 ]))
-
-parts.append(h2('Pillar topics used in this step'))
-parts.append(p('This table links the story to the reference notes. Click a topic to read the full note.'))
-use = [
-    ('Scaling', '2.1.2', 'Vertical against horizontal scaling, and why a single machine hits a ceiling.'),
-    ('Networking', '1.0.4', 'Proxies and load balancers: what stands in front of the servers.'),
-    ('Load balancing', '2.2.3', 'Layer 4 against layer 7: how much of the request the balancer reads before choosing.'),
-    ('Load balancing', '2.2.4', 'Round robin, least connections, weighted and hashing rules.'),
-    ('Load balancing', '2.2.5', 'Health checks and failover: removing a dead server automatically.'),
-    ('Caching', '2.4.1', 'Why the in-process cache moves to a shared store such as Redis.'),
-    ('Performance', '2.1.3', 'Latency and throughput, the numbers used to size the fleet.'),
-    ('Operations', '2.7.6', 'Autoscaling: adding and removing servers as the load changes.'),
-    ('Cloud', '1.19.2', 'Rented virtual machines and managed load balancers on a cloud provider.'),
-]
-parts.append(table(['Pillar', 'Topic', 'Status', 'How it is used here'], [[a, link(c), L[c][2], h] for a, c, h in use]))
 
 parts.append(h2('Check your understanding'))
 parts.append(p('1. What is the difference between scaling up and scaling out, and why does FoodTown choose scaling out?<br>2. What does a load balancer do, and what does a health check add to it?<br>3. Why must the backend be stateless, and where do the login proof and the cache live now?<br>4. Which two problems does the load balancer not fix, and in which steps do we meet them?'))

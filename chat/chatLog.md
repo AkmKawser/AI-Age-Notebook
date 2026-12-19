@@ -5726,3 +5726,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: "Yes, repair them" (blue bracket definitions lost in Steps 1 to 4; mark Step 5 as Written in their roadmaps).
 - **Agentic Log**: Read each Step doc, recoloured every parenthetical in body paragraphs and table body cells (not headings, captions or links) to blue `#1D4ED8` (Step 1: 17, Step 2: 9, Step 3: 9, Step 4: 12). Changed the Step 5 roadmap cell from Planned to Written in all four.
 - **Agent Response**: Reported. Read-back of Step 4 confirmed 12 blue runs and Step 5 Written; Steps 1 to 3 applied with no errors but not re-read. Not checked by eye.
+
+### 2026-12-19 — Move the topics table to the top of every Step note
+- **User Request**: (Bengali) The "Pillar topics used in this step" table sits at the bottom and is vague. At the very start of each note, state which topics are covered and which sections (pillars) they belong to. Fix this for all five notes.
+- **Agentic Log**: Replaced the bottom section in Steps 1 to 5 with an H2 "Topics covered in this step", an intro that explains the Pillar and Status columns, and the same table (header, zebra rows, links kept), placed right after the metadata line. Removed the old section. Step 1 sentence "Every step ends with a table" changed to "opens with". Rebuilt `build_step5_html.py` so future steps open with the table. Saved a feedback memory.
+- **Agent Response**: Read back all five docs: heading, intro, table and next heading are in the right order, old heading gone, table counts as expected. Not checked by eye in the rendered doc. `build_step1..4_html.py` still use the old layout (not used again).
