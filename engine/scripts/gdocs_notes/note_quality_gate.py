@@ -121,13 +121,13 @@ def postpublish_verify(doc_id: str, tab_id: str, check_pdf_landscape: bool = Tru
             if align != "CENTER":
                 errors.append(f"Image paragraph alignment is '{align}' (expected CENTER)")
 
-    # Rule 49 image dimensions via list-images
+    # Rule 49 Landscape image dimensions via list-images (target ~500pt wide, 460-520pt, <=285pt tall)
     imgs = json.loads(_run_gdocs(f"readonly list-images {doc_id} --json"))
     tab_imgs = [im for im in imgs if im.get("tab_id") == tab_id]
     for im in tab_imgs:
         w, h = float(im.get("width_pt", 0)), float(im.get("height_pt", 0))
-        if w > 411.0 or h > 288.0:
-            errors.append(f"Rule 49: image {im.get('object_id')} is {w}x{h}pt (max 411x288pt)")
+        if w < 460.0 or w > 525.0 or h > 285.0:
+            errors.append(f"Rule 49: image {im.get('object_id')} is {w:.1f}x{h:.1f}pt (expected 460-525pt wide, <=285pt high)")
 
     # Rule 86 true Landscape PDF MediaBox check
     if check_pdf_landscape:
@@ -145,7 +145,7 @@ def postpublish_verify(doc_id: str, tab_id: str, check_pdf_landscape: bool = Tru
         print(f"[GATE FAIL] {tab_id}:\n  - " + "\n  - ".join(errors), file=sys.stderr)
         return False
 
-    print(f"[GATE PASS] {tab_id}: H2={len(h2s)}, imgs={len(tab_imgs)} (<=411x288pt), tables=648pt, Landscape=True", flush=True)
+    print(f"[GATE PASS] {tab_id}: H2={len(h2s)}, imgs={len(tab_imgs)} (500pt Landscape), tables=648pt, Landscape=True", flush=True)
     return True
 
 

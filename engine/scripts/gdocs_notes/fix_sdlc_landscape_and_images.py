@@ -77,11 +77,11 @@ def main():
         h = float(img["height_pt"])
         uri = img["uri"]
         obj_id = img["object_id"]
-        if w <= 411.0 and h <= 288.0:
-            print(f"[Image] {tid} ({obj_id}) already {w}x{h}pt; skipping.", flush=True)
+        if 480.0 <= w <= 520.0 and h <= 285.0:
+            print(f"[Image] {tid} ({obj_id}) already {w:.1f}x{h:.1f}pt; skipping.", flush=True)
             continue
 
-        scale = min(410.0 / w, 280.0 / h)
+        scale = min(500.0 / w, 280.0 / h)
         new_w = round(w * scale, 1)
         new_h = round(h * scale, 1)
 
