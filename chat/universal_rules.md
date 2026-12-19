@@ -1296,3 +1296,12 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 
 - **Directive**: Every topic folder inside `1. Fundamentals` (and any similar topic folder) MUST contain a dedicated Overview Google Doc named **`0.0 <Folder Name> - Overview`** (e.g., `0.0 Operating Systems - Overview`, `0.0 Backend Communication Design Patterns - Overview`, `0.0 Networking - Overview`, `0.0 Data - Overview`), so it always sorts first above `0.1`, `0.2`, etc.
 - **Formatting & Ownership**: Created/renamed under **`kawserreading@gmail.com`** (**Rule 95**) in **`Pages -> Landscape`** (`792x612pt`, `72pt` margins per **Rule 86**).
+
+
+### Rule 99: One Drive Folder Per Project (`Projects/Project N - <Name>`)
+
+- **Directive**: Every Project has its own Google Drive sub-folder. Inside the main series folder (`1XC3IeGRNmlFcJrBvbvqYcysurnk25cOh`) the order is: `Project Plan`, `Projects`, `Interview Questions`, `Shared`. Inside `Projects` there is one folder per Project, named **`Project N - <Name>`** (for example `Project 1 - FoodTown`, `Project 2 - TinyLink`).
+- **What goes where**: All notes of one Project (its problem note, lane sheet, Step notes and any coverage matrix for it) live in that Project's folder and nowhere else. Never mix two Projects in one folder. Cross-project material goes in `Shared`, and the question bank goes in `Interview Questions`.
+- **New Project**: Create its folder first (under `Projects`, with `kawserreading@gmail.com` per Rule 95), then create every doc of that Project directly inside it.
+- **Moving**: A Drive move keeps the doc link, so notes may be moved into the right folder without breaking links. Record the move in `chat/chatLog.md`.
+- **Folder ids (2026-12-20)**: Projects `1OxRFrtYzfJ4J7O9b4TxqWpcK0W8OlBQu`; Project 1 - FoodTown `13M5xwUOtzkcC7WkflrzdtVkVC8ievKS3`; Project 2 - TinyLink `17Dm1a0zF_puOwi3UQNK-KUEb4jPHAhoz`; Interview Questions `1aAtLXEKAlZgVV5_mkg9XygcbH2-OfC4z`; Shared `1GYQXV8ixU7L2WKLntg9YAOVuNGILSYY3`.
