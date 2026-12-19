@@ -1268,6 +1268,12 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
   2. **Post-Publish (`postpublish_verify`)**: Verifies live `10+` diagrams (`CENTER`-aligned, `500pt` Landscape standard `460–525pt` wide × `<= 285pt` high, Rule 49), `5+` `648pt` tables, and exported PDF `MediaBox` `width > height` (`792x612` true `Landscape`, Rule 86).
 
 
+### Rule 95: Mandatory Google Account (`kawserreading@gmail.com`) for All Drive & Docs Writes
+
+- **Directive**: Always write, create, move, and organize all Google Drive folders and Google Docs notes using the **`kawserreading@gmail.com`** Google account (never another account).
+- **Enforcement**: Whenever running `gdocs` or `gdrive` CLI commands in a multi-account environment, explicitly select `kawserreading@gmail.com` (`AGY_ACCOUNT` / `$env:AGY_ACCOUNT`), and when using the `browser` subagent, verify the active Google session is **`kawserreading@gmail.com`**.
+
+
 ### Rule 95: Auto-Add Missing Topics to the Master Outline as `Planned` (No Approval Needed)
 
 - **Directive**: While writing any `Step by Step Understanding` note (or any project, question note or plan), if a topic the work needs is **not** in the `System Design — Master Outline & Document Directory`, Claude **adds it to the Master Outline automatically**, with no approval step. The user has pre-approved this permanently.
