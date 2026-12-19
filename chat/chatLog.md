@@ -5746,3 +5746,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: (Bengali) Add the plan to the Master Outline first (before Step 6), and keep a separate outline with the full plan inside the Step by Step folder.
 - **Agentic Log**: Appended an H2 "Step by Step Understanding (project series)" with an intro and a 7-row table (plan link, folder link, P1 FoodTown, P2 to P14, question bank, coverage matrix) at the end of the Master Outline tab, after the index table. Nothing existing was changed. The separate outline in the folder is the v2 plan document already created.
 - **Agent Response**: Read back the Master Outline: index table still 152 rows, new heading, intro, table (7 rows) and trailing paragraph in order. Not checked by eye.
+
+### 2026-12-19 — Split API and security into two lanes (ten lanes)
+- **User Request**: "Yes, split them" (API and Security and Identity were merged in one lane; they are two topics).
+- **Agentic Log**: In the v2 plan, lane 2 became "API and communication" (about 5 entries) and a new lane 3 "Security and identity" was inserted (about 10 entries, shared with lanes 6, 9 and 10). Lanes 4 to 10 renumbered, every "nine lanes" changed to "ten lanes", and the cross-reference "lanes 3 and 6" changed to "lanes 4 and 7". The Master Outline intro and table row were changed to ten lanes.
+- **Agent Response**: Read back the v2 plan: lane table has 10 rows in order, no "nine" left. Master Outline replacements reported one change each; that tab was not re-read. Not checked by eye.
