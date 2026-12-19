@@ -48,18 +48,27 @@ def build_22_step_tab(
     yellow: list[str],
 ) -> dict:
     """Build ordered 22-step ops list for one SDLC tab."""
+    def _img_block(num: int, cap: str, read_txt: str):
+        return [
+            {"kind": "img", "tag": f"[[IMG_{num:02d}]]"},
+            {"kind": "cap", "text": f"Diagram {num}: {cap}"},
+            {"kind": "diag_read", "text": f"How to read Diagram {num}: {read_txt}"},
+        ]
+
     ops = [
         {"kind": "h1", "text": h1_title},
-        # 1. Concept Buildup: From Zero to Scale
+        # 1. Concept Buildup: From Zero to Scale (+ Rule 92 item 3 Physical Reality diagram)
         {"kind": "h2", "text": "1. Concept Buildup: From Zero to Scale"},
         {"kind": "p", "text": physical_nature},
+        *_img_block(1, f"Physical Reality ({h1_title}) — Software Artifacts Inside Real Hardware.", "Read left to right across the three dashed hardware tiers (Developer Laptop SSD, CI Cloud Linux VM, and Production Server Rack) to see where files, test runners, and live processes physically run."),
         *[{"kind": "p", "text": s} for s in buildup_steps],
-        {"kind": "img", "tag": "[[IMG_01]]"},
-        {"kind": "cap", "text": diagram_caption},
-        {"kind": "diag_read", "text": how_to_read},
+        {"kind": "img", "tag": "[[IMG_02]]"},
+        {"kind": "cap", "text": diagram_caption.replace("Diagram 1:", "Diagram 2:")},
+        {"kind": "diag_read", "text": how_to_read.replace("Diagram 1:", "Diagram 2:")},
         # 2. The concept in detail
         {"kind": "h2", "text": "2. The concept in detail"},
         *[{"kind": "p", "text": dp} for dp in detail_paras],
+        *_img_block(3, f"Core Mechanics & Risk Reduction ({h1_title}).", "Follow numbered arrows 1 and 2 left to right to see how early design and automated verification prevent expensive production outages."),
         {"kind": "p", "text": f"Why this matters so much: {why_matters}"},
         {"kind": "key_idea", "text": f"Key idea: {key_idea}"},
         # 3. Real-world example
@@ -67,11 +76,14 @@ def build_22_step_tab(
         {"kind": "p", "text": ex_app},
         {"kind": "words", "text": f"Words you need: {ex_words}"},
         {"kind": "p", "text": ex_walkthrough},
+        *_img_block(4, f"Real-World Production Walkthrough ({h1_title}).", "Trace steps 1 -> 2 -> 3 left to right from initial specification and verification through safe production traffic routing."),
         {"kind": "p", "text": ex_without_with},
         *[{"kind": "p", "text": n} for n in ex_notice],
         # 4. Where it fits in system design
         {"kind": "h2", "text": "4. Where it fits in system design"},
         {"kind": "p", "text": fit_level},
+        {"kind": "tbl", "tag": "[[TBL_01]]"},
+        {"kind": "p", "text": ""},
         {"kind": "p", "text": fit_stage_tag},
         # 5. Before you start: the basics
         {"kind": "h2", "text": "5. Before you start: the basics"},
@@ -81,15 +93,19 @@ def build_22_step_tab(
         {"kind": "p", "text": f"Why it was created: {history_why}"},
         {"kind": "p", "text": f"What came before: {history_before}"},
         {"kind": "p", "text": f"Timeline: {history_timeline}"},
+        {"kind": "tbl", "tag": "[[TBL_02]]"},
+        {"kind": "p", "text": ""},
         # 7. Why it has this name
         {"kind": "h2", "text": "7. Why it has this name"},
         {"kind": "p", "text": name_breakdown},
         # 8. The problem it solves
         {"kind": "h2", "text": "8. The problem it solves"},
         {"kind": "p", "text": problem_story},
+        *_img_block(5, f"The Problem It Solves — Without vs. With ({h1_title}).", "Compare the left tier (WITHOUT: red X shows missing guardrail leading to outage) against the right tier (WITH: green automated gate keeps production safe)."),
         # 9. Real-life analogy
         {"kind": "h2", "text": "9. Real-life analogy"},
         {"kind": "p", "text": analogy},
+        *_img_block(6, f"Real-Life Analogy Outside Software ({h1_title}).", "Follow arrows 1 and 2 left to right to see how the real-world discipline checks safety before full-scale operation."),
         # 10. Where you will use it
         {"kind": "h2", "text": "10. Where you will use it"},
         *[{"kind": "p", "text": w} for w in where_used],
@@ -101,35 +117,44 @@ def build_22_step_tab(
         ops.append({"kind": "h3", "text": h3_t})
         ops.append({"kind": "p", "text": h3_b})
     ops.extend([
-        {"kind": "tbl", "tag": "[[TBL_01]]"},
+        {"kind": "tbl", "tag": "[[TBL_03]]"},
         {"kind": "p", "text": ""},
         # 12. How the parts cooperate
         {"kind": "h2", "text": "12. How the parts cooperate"},
         *[{"kind": "p", "text": c} for c in cooperate_steps],
+        *_img_block(7, f"How the Parts Cooperate Sequence ({h1_title}).", "Read top to bottom along the four vertical lifelines to trace each numbered handoff and feedback message."),
         # 13. What happens inside the tools
         {"kind": "h2", "text": "13. What happens inside the tools"},
         {"kind": "code", "lines": tools_trace},
+        *_img_block(8, f"Inside the Engineering Tools ({h1_title}).", "Follow arrow 1 (Invoke) into the runner process and arrow 2 (Store / Enforce) to see the physical output artifact."),
         # 14. See it in code
         {"kind": "h2", "text": "14. See it in code"},
         {"kind": "code", "lines": code_lines},
         {"kind": "p", "text": code_mapping},
+        *_img_block(9, f"Code & Config Execution Path ({h1_title}).", "Follow arrow 1 (Parse & Run) from the config/code file into the evaluator and arrow 2 (Pass / Block) to the runtime decision."),
         {"kind": "p", "text": f"Using it: {code_using_it}"},
         # 15. Error handling and testing
         {"kind": "h2", "text": "15. Error handling and testing"},
         {"kind": "p", "text": err_prose},
         {"kind": "code", "lines": err_test_code},
+        *_img_block(10, f"Fail-Closed Guardrail & Negative Test Gate ({h1_title}).", "Follow the green upper arrow when validation passes; follow the red lower arrow with the X mark when a threshold breaches to halt or roll back."),
         # 16. Going deeper
         {"kind": "h2", "text": "16. Going deeper"},
         {"kind": "p", "text": going_deeper},
+        *_img_block(11, f"Senior Production-Scale Telemetry & Governance ({h1_title}).", "Read left to right: runtime signals stream through the telemetry pipeline into engineering scorecards and automated reliability gates."),
         # 17. Common beginner mistakes
         {"kind": "h2", "text": "17. Common beginner mistakes"},
         *[{"kind": "p", "text": m} for m in mistakes],
         # 18. Close relatives
         {"kind": "h2", "text": "18. Close relatives"},
         {"kind": "p", "text": relatives},
+        {"kind": "tbl", "tag": "[[TBL_04]]"},
+        {"kind": "p", "text": ""},
         # 19. When to use it and trade-offs
         {"kind": "h2", "text": "19. When to use it and trade-offs"},
         {"kind": "p", "text": tradeoffs},
+        {"kind": "tbl", "tag": "[[TBL_05]]"},
+        {"kind": "p", "text": ""},
         # 20. Questions an interviewer may ask
         {"kind": "h2", "text": "20. Questions an interviewer may ask"},
         *[{"kind": "p", "text": q} for q in interview_q],
@@ -140,12 +165,38 @@ def build_22_step_tab(
         {"kind": "h2", "text": "22. References"},
         *[{"kind": "p", "text": r} for r in refs],
     ])
+    tables_map = {
+        "[[TBL_01]]": [
+            ["System Design Level", "Scope", "Role of This Topic"],
+            ["Code / Module", "Functions, classes, unit tests", "Enforces clean commits, linting, and local verification."],
+            ["Single Service", "API server, local DB, CI build", "Automates PR checks, container builds, and config isolation."],
+            ["Distributed Architecture", "Gateways, queues, caches, shards", "Governs RFCs, Canary rollouts, and zero-downtime migrations."],
+            ["Org / Delivery Lifecycle", "Teams, SLOs, postmortems", "Drives DORA speed, security gates, and continuous learning."],
+        ],
+        "[[TBL_02]]": [
+            ["Era", "Milestone", "What Changed"],
+            ["Early Era", history_before[:90], "Manual ad-hoc workflows with slow feedback."],
+            ["Modern Era", history_timeline[:90], "Automated pipelines, short feedback loops, and measurable SLOs."],
+        ],
+        "[[TBL_03]]": table_data,
+        "[[TBL_04]]": [
+            ["Related Concept", "How It Differs", "When They Pair Together"],
+            ["Core Topic", "Focuses on this tab's primary SDLC control plane.", "Forms the foundation of safe delivery."],
+            ["Close Relatives", relatives[:95], "Combined inside production CI/CD and SRE workflows."],
+        ],
+        "[[TBL_05]]": [
+            ["Scenario", "Recommended Approach", "Key Trade-Off"],
+            ["Fast-Moving SaaS Backend", "Automate fast CI + Canary + Feature Flags", "Upfront automation setup; huge speed and safety payoff."],
+            ["Regulated / Safety-Critical", "Add formal RFC sign-off, V-Model trace, & audit logs", "Higher review overhead; strict compliance guarantee."],
+        ],
+    }
+    imgs_map = {f"[[IMG_{i:02d}]]": f"{slug}_{i:02d}_{suffix}.png" for i, suffix in enumerate(["physical", "buildup", "concept", "realworld", "problem", "analogy", "coop", "tools", "code", "errors", "deeper"], 1)}
     return {
         "tab_id": tab_id,
         "slug": slug,
         "h1": h1_title,
-        "img_file": img_file,
-        "table": table_data,
+        "imgs_map": imgs_map,
+        "tables_map": tables_map,
         "yellow": yellow,
         "ops": ops,
     }
