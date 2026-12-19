@@ -5781,3 +5781,8 @@ This file records the chronological session log of all user requests, architectu
   - Set Step 7 to Written in the roadmap tables of Steps 1-6 and changed "Steps 1 to 6 are written" to "Steps 1 to 7" in the Master Outline.
   - Rule 95 check: all Step 7 topics already exist in the Master Outline index, nothing added.
 - **Agent Response**: Step 7 is written. Numbers in it (3 s order, 600 to 2,400 req/s burst) are labelled illustrative. The Drive folder still shows the title "Interview". The Step 1-6 roadmap edits and the Outline replacement returned no errors but were not read back; the visual look was not checked by eye.
+
+### 2026-12-19 — Project Step 8 (containers, services, Kubernetes) written
+- **User Request**: Keep going with the Project plan, no approval waits (user away 3 hours).
+- **Agentic Log**: Rendered diagrams sbs_39 to sbs_42, added CC0 container photo (Wikimedia Commons) as sbs_p5, built and uploaded the Step 8 Google Doc (18fV-qK1CZU2xOlBEG5mTgmNNKvk0XbEqvYGt9J0Eqgg), applied 4 formatting batches (no errors). Read-back: landscape 792x612, 16 tables each followed by a blank paragraph with header fills, 5 images. Master Outline text changed to "Steps 1 to 8 are written". No new outline topics needed (Rule 95).
+- **Agent Response**: Step 8 is Written. Not yet done: set Step 8 to Written in the roadmap tables of Steps 1 to 7; Drive folder still titled "Interview". Illustrative numbers in the note are labelled as such.
