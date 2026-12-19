@@ -5706,3 +5706,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Update Rule 92 so each physical description comes with an image: real-life photo for hardware (search for it), self-drawn picture when no real photo is possible or for software. Keep the Git watcher active so chats sync.
 - **Agentic Log**: Added item 3 "Picture of It" to Rule 92 in `chat/universal_rules.md`. Confirmed the watcher `watch_universal_rules.py` is running (pythonw PID 12088).
 - **Agent Response**: Reported. The images for Steps 1 to 4 are not added yet.
+
+### 2026-12-19 — Rule 92 pictures added to Steps 1 to 4
+- **User Request**: "Add them now" (pictures for every "what it physically is" paragraph in Steps 1 to 4).
+- **Agentic Log**: Downloaded 3 free-licence photos from Wikimedia Commons: server (Cyber-Complex Foundation, CC BY-SA 4.0), data-center racks (Carl Lender, CC BY 2.0), RAM modules (smial, Free Art License); viewed each. Drew 7 Alex Xu style pictures (`sbs_15` to `sbs_21`) in `build_step_by_step_diagrams.py` and fixed overlaps after viewing. Pushed to GitHub (`cf2cf8e`), then inserted 10 images with captions after the Rule 92 paragraphs (Step 1: 2, Step 2: 4, Step 3: 2, Step 4: 2). Credits are in each caption.
+- **Agent Response**: Reported. Read-back confirmed sizes and centered captions. Not checked by eye. Steps 1 and 2 older diagrams are still at the old size.
