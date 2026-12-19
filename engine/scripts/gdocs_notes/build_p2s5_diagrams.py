@@ -43,7 +43,7 @@ def fig_01_loadtest():
         parts.append(arrow(a, 395, b, 395, "", MUTED))
     parts += [
         pill(450, 470, 840, "Test above the peak: 18,000 a second is 1.5 times the 12,000 target, and the knee is near 20,000", LGR, GREEN),
-        pill(450, 512, 840, "Watch every tier, not only the app: the first one to saturate is the real limit (here the cache network)", LBL, BLUE),
+        pill(450, 512, 840, "Watch every tier, not only the app: the first one to saturate is the real limit (here the connection pool to the cache)", LBL, BLUE),
         pill(450, 554, 840, "The soak finds slow leaks (memory, connections, disk) that a short test never shows", YEL, YST),
     ]
     return wrap_svg("\n".join(parts), w, h, title=""), w, h
