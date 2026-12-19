@@ -46,8 +46,9 @@ def preflight_check(ops_spec: list[dict], allow_non_22_exception: bool = False) 
     h2_nums: list[int] = []
     texts: list[str] = []
     has_in_real_life = False
-    has_img = False
-    has_diag_read = False
+    img_count = 0
+    tbl_count = 0
+    diag_read_count = 0
 
     for item in ops_spec:
         k = item.get("kind", "")
@@ -61,19 +62,25 @@ def preflight_check(ops_spec: list[dict], allow_non_22_exception: bool = False) 
             if txt.startswith("In real life:"):
                 has_in_real_life = True
             if txt.startswith("How to read Diagram"):
-                has_diag_read = True
+                diag_read_count += 1
         if k == "img":
-            has_img = True
+            img_count += 1
+        if k == "tbl":
+            tbl_count += 1
 
     if not allow_non_22_exception:
         if h2_nums != list(range(1, 23)):
             errors.append(f"Rule 93 violation: expected H2 steps 1..22 in order, got {h2_nums}")
+        if img_count < 10:
+            errors.append(f"Rule 93 violation: 22-step note has only {img_count} diagrams (expected >= 10, never 1 diagram per tab)")
+        if tbl_count < 5:
+            errors.append(f"Rule 93 violation: 22-step note has only {tbl_count} tables (expected >= 5 across table steps)")
 
     if not has_in_real_life:
         errors.append("Rule 92 violation: missing upfront 'In real life:' physical/software-vs-hardware explanation")
 
-    if has_img and not has_diag_read:
-        errors.append("Rule 88 violation: diagram present without 'How to read Diagram N:' walkthrough")
+    if img_count > 0 and diag_read_count < img_count:
+        errors.append(f"Rule 88 violation: {img_count} diagrams present but only {diag_read_count} 'How to read Diagram N:' walkthroughs")
 
     joined = " ".join(texts)
     if re.search(r"\b(back[\s-]end|front[\s-]end|full[\s-]stack)\b", joined, re.I):
@@ -124,6 +131,11 @@ def postpublish_verify(doc_id: str, tab_id: str, check_pdf_landscape: bool = Tru
     # Rule 49 Landscape image dimensions via list-images (target ~500pt wide, 460-520pt, <=285pt tall)
     imgs = json.loads(_run_gdocs(f"readonly list-images {doc_id} --json"))
     tab_imgs = [im for im in imgs if im.get("tab_id") == tab_id]
+    if expected_22_steps and len(tab_imgs) < 10:
+        errors.append(f"Rule 93: 22-step tab has only {len(tab_imgs)} images (expected >= 10, never 1 diagram per tab)")
+    tbl_count = sum(1 for e in body if "table" in e)
+    if expected_22_steps and tbl_count < 5:
+        errors.append(f"Rule 93: 22-step tab has only {tbl_count} tables (expected >= 5)")
     for im in tab_imgs:
         w, h = float(im.get("width_pt", 0)), float(im.get("height_pt", 0))
         if w < 460.0 or w > 525.0 or h > 285.0:
