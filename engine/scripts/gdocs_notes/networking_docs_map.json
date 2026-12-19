@@ -1,0 +1,26 @@
+[
+  {
+    "title": "0.1 Networking & DNS",
+    "doc_id": "1FIkXAnUikT5vjhoUpWFikbFArUzD5GZ0RM0kQwH0uWo"
+  },
+  {
+    "title": "0.2 TCP, UDP, Sockets & Kernel Queues",
+    "doc_id": "1sG-oQ_vKWWZVfXTVqiIuVH9g-3L5FYuw9_u_psFRGAc"
+  },
+  {
+    "title": "0.3 TLS, HTTPS & Certificates",
+    "doc_id": "1i8LSpUKG60yMdGhHqEyJKev7vP08QwigugFzys_JYak"
+  },
+  {
+    "title": "0.4 Proxies, Load Balancing & Routing",
+    "doc_id": "1lgdWT_9h7ooojvwzYSUJ23r4aF1ywkfuIfwspVAtZmE"
+  },
+  {
+    "title": "0.5 Network Performance & HTTP/3 (QUIC)",
+    "doc_id": "1tODY5qDyiiq43MumfPO_5bTMnVFPO3q-6yj6quE8G54"
+  },
+  {
+    "title": "0.6 Real-Time & Streaming Networking",
+    "doc_id": "1YsETTz0ZZreSWQMRpqxR5KvKC_OjCF8eZf0Ha2QEbgw"
+  }
+]
