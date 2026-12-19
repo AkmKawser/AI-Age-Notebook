@@ -1251,15 +1251,18 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 - **Enforcement**: Applies alongside **Rule 82** ("Anatomy Before Action") and **Rule 84** (retroactive propagation across notes).
 
 
-### Rule 93: Mandatory 22-Step Format Across All Fundamentals & HLD Notes (Single Exception: Step-by-Step / Data Section)
+### Rule 93: Three-Folder Format Separation (`Step by Step` vs. `Foundations` & `High-Level Design`) + Multi-Diagram 22-Step Mandate
 
-- **Directive**: Every study note across **`0.FUNDAMENTALS`** and **`2.HLD`** (including SDLC, Networking, Operating Systems, Databases, APIs, Security & IAM, Testing, Cloud Computing, and all HLD topics) MUST strictly follow the full **22-Step Zero-to-Scale + Zero-to-Advanced format** (`1. Concept Buildup: From Zero to Scale` through `22. References` in Section 3.3), with **zero** abbreviated 3-section or 5-section shortcuts.
-- **Single Explicit Exception**: Only the dedicated **Step-by-Step / Data mental model section** (`Data` — `0.1 Data Flow & Storage Mental Model`) is exempt from the 21/22-step template; every other Fundamentals and HLD note MUST use the full 22-step structure.
+- **Directive**: The knowledge base has **three distinct folder tracks** with **two separate note patterns** (never mix them):
+  1. **`Step by Step` Folder (`Step by Step Understanding` / `Data`) — Separate Pattern**: Does **NOT** use the 22-step template. Uses its own progressive, video/book-viewpoint step-by-step mental-model format with `Pages -> Landscape` and large readable diagrams.
+  2. **`Foundations` (`0.FUNDAMENTALS`) & `High-Level Design` (`2.HLD`) Folders — Full 22-Step Format**: Every study note in both `Foundations` and `High-Level Design` MUST strictly follow the **full 22-Step Zero-to-Scale + Zero-to-Advanced format** (`1. Concept Buildup: From Zero to Scale` through `22. References`), with **Rule 68** long-form depth.
+- **Strictly Forbidden: "Only One Diagram Per Tab"**:
+  - A 22-step note in `Foundations` or `HLD` MUST **never** have only 1 diagram. Every diagram-designated step (`1. Concept Buildup`, `2. Concept in detail`, `3. Real-world example`, `8. Problem it solves`, `9. Real-life analogy`, `12. How the parts cooperate`, `13. What happens inside the tools`, `14. See it in code`, `15. Error handling & testing`, `16. Going deeper` — plus **Rule 92 item 3** physical-reality picture and **Rule 66** extra graphs) MUST have its own conceptual Alex Xu diagram (`10+` diagrams per 22-step note), and table-designated steps (`4, 6, 7, 10, 11, 17, 18, 19, 20, 21`) MUST include `648pt` tables.
 
 
 ### Rule 94: Automated Pre-Flight & Post-Publish Quality Gate (`note_quality_gate.py`)
 
 - **Directive**: Before publishing any new study note and immediately after publishing any Google Docs tab, run [`note_quality_gate.py`](../engine/scripts/gdocs_notes/note_quality_gate.py) to block structural or formatting regressions automatically.
 - **Checks Enforced**:
-  1. **Pre-Flight (`preflight_check`)**: Blocks upload if `1.`–`22.` headings are missing (unless `--allow-non-22` is set for the single Data exception under Rule 93), if upfront `In real life:` physical reality (Rule 92) is missing, or if `How to read Diagram` (Rule 88) is missing.
-  2. **Post-Publish (`postpublish_verify`)**: Verifies live `648pt` tables, `CENTER`-aligned images sized to the `500pt` Landscape standard (`460–525pt` wide × `<= 285pt` high, Rule 49), and exported PDF `MediaBox` `width > height` (`792x612` true `Landscape`, Rule 86).
+  1. **Pre-Flight (`preflight_check`)**: Blocks upload if `1.`–`22.` headings are missing (unless `--allow-non-22` is set for the `Step by Step` folder exception under Rule 93), if fewer than `10` diagrams (`[[IMG_]]`) or fewer than `5` tables (`[[TBL_]]`) are present in a 22-step note, if upfront `In real life:` physical reality (Rule 92) is missing, or if `How to read Diagram` (Rule 88) is missing.
+  2. **Post-Publish (`postpublish_verify`)**: Verifies live `10+` diagrams (`CENTER`-aligned, `500pt` Landscape standard `460–525pt` wide × `<= 285pt` high, Rule 49), `5+` `648pt` tables, and exported PDF `MediaBox` `width > height` (`792x612` true `Landscape`, Rule 86).
