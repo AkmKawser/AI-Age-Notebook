@@ -357,7 +357,7 @@ def fig_16_dns_software():
     """Step 2: DNS is a program on name servers that answers from a list."""
     w, h = 900, 560
     parts = [
-        user_box(120, 280, show_browser=False, show_mobile=True, label="Customer app"),
+        user_box(120, 280, show_browser=False, show_mobile=True, label="App"),
         tier_box(330, 90, 520, 380, "", dashed=False),
         T(590, 128, "Name servers (real computers far away)", 18, 700, INK),
         B(590, 220, 300, 70, ["DNS program", "software"], fill=SW, stroke=GREEN, size=18),
@@ -395,7 +395,7 @@ def fig_18_certificate_file():
         db_icon(310, 390, "Disk", "holds the file"),
         B(470, 390, 150, 60, ["certificate", "file"], fill="#FEF9C3", stroke="#CA8A04", size=15),
         arrow(310, 256, 310, 336, "Reads", SLATE, step=1, label_dx=50, label_dy=0),
-        user_box(780, 280, show_browser=False, show_mobile=True, label="Customer app"),
+        user_box(780, 280, show_browser=False, show_mobile=True, label="App"),
         arrow(462, 215, 725, 270, "Hands it over", BLUE, step=2, label_dy=-22),
         T(450, 525, "A certificate is data in a file, not a device", 16, 700, MUTED),
     ]
@@ -406,15 +406,15 @@ def fig_19_hash_in_row():
     """Step 3: the hash is a string saved in a row on disk; the code that makes it runs once."""
     w, h = 900, 560
     parts = [
-        B(150, 200, 220, 80, ["Hash code", "runs at login"], fill=SW, stroke=GREEN, size=18),
+        B(120, 290, 190, 80, ["Hash code", "runs at login"], fill=SW, stroke=GREEN, size=18),
         tier_box(330, 80, 520, 400, "", dashed=False),
         T(590, 118, "Database machine, on disk", 18, 700, INK),
         T(590, 170, "users table", 17, 700, MUTED),
-        B(470, 230, 200, 44, "email", fill=HW, stroke="#64748B", size=15),
-        B(710, 230, 250, 44, "password hash", fill=HW, stroke="#64748B", size=15),
-        B(470, 290, 200, 44, "sam@mail.com", size=15),
-        B(710, 290, 250, 44, "a1f9c3...e07b", fill="#FEF9C3", stroke="#CA8A04", size=15),
-        arrow(262, 215, 580, 290, "Saves", BLUE, step=1, label_dy=-26),
+        B(500, 230, 200, 44, "password hash", fill=HW, stroke="#64748B", size=15),
+        B(710, 230, 180, 44, "email", fill=HW, stroke="#64748B", size=15),
+        B(500, 290, 200, 44, "a1f9c3...e07b", fill="#FEF9C3", stroke="#CA8A04", size=15),
+        B(710, 290, 180, 44, "sam@mail.com", size=15),
+        arrow(215, 290, 395, 290, "Saves", BLUE, step=1, label_dy=-26),
         T(590, 380, "The hash is just text saved in one field", 16, 700, MUTED),
         T(450, 525, "Data on disk plus a small calculation, not a separate device", 16, 700, MUTED),
     ]
@@ -432,11 +432,12 @@ def fig_20_token_text():
         arrow(225, 280, 322, 280, "Creates", BLUE, step=1, label_dy=-22),
         arrow(578, 280, 725, 280, "Gives", BLUE, step=2, label_dy=-22),
         T(780, 380, "keeps it in its storage", 15, 700, MUTED),
-        elbow_arrow([(780, 408), (780, 470), (130, 470), (130, 322)], "Sends it back with every call", PURPLE, dashed=True, label_pos=(450, 462)),
-        step_badge(450, 470, 3, PURPLE),
+        elbow_arrow([(780, 408), (780, 470), (130, 470), (130, 322)], "Sends it back with every call", PURPLE, dashed=True, label_pos=(560, 462)),
+        step_badge(240, 470, 3, PURPLE),
         T(450, 535, "Nothing runs for a token: it is only data", 16, 700, MUTED),
     ]
-    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+    body = "\n".join(parts[:-1])
+    return wrap_svg(f'<g transform="translate(0,-70)">{body}</g>' + parts[-1], w, h, title=""), w, h
 
 
 def fig_21_index_on_disk():
