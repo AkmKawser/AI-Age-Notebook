@@ -23,16 +23,16 @@ def fig_35_sync_vs_async():
         pill(280, 285, 220, "Send email  (1.5 s)", "#FEE2E2", RED),
         pill(280, 335, 220, "Send SMS  (1 s)", "#FEE2E2", RED),
         pill(280, 385, 220, "Make PDF  (0.5 s)", "#FEE2E2", RED),
-        pill(225, 480, 380, "Customer waits about 3 seconds", "#FEE2E2", RED),
+        pill(225, 500, 380, "Customer waits about 3 seconds", "#FEE2E2", RED),
         user_box(520, 140, show_browser=False, show_mobile=True, label="Customer"),
         service_box(700, 140, "Backend", w=120, h=60),
         arrow(570, 140, 638, 140, "Order", BLUE, step=1, label_dy=-26),
-        pill(700, 225, 190, "Save order  (50 ms)", "#DCFCE7", GREEN),
+        pill(610, 240, 190, "Save order  (50 ms)", "#DCFCE7", GREEN),
         mq_icon(830, 290, "Queue"),
         arrow(745, 165, 800, 262, "Message", PURPLE, step=2, label_dx=-22, label_dy=-6),
-        service_box(830, 410, "Workers\nemail, SMS, PDF", w=120, h=60),
-        arrow(830, 322, 830, 378, "", PURPLE, step=3),
-        pill(675, 480, 380, "Customer waits about 0.1 seconds", "#DCFCE7", GREEN),
+        service_box(830, 440, "Workers\nemail, SMS, PDF", w=120, h=60),
+        arrow(830, 352, 830, 408, "", PURPLE, step=3, label_dx=0),
+        pill(675, 500, 380, "Customer waits about 0.1 seconds", "#DCFCE7", GREEN),
         T(450, 545, "Do the quick part now, queue the slow part for later", 16, 700, MUTED),
     ]
     return wrap_svg("\n".join(parts), w, h, title=""), w, h
@@ -55,10 +55,10 @@ def fig_36_queue_workers():
         arrow(655, 280, 755, 280, "", SLATE),
         arrow(655, 430, 755, 298, "", SLATE),
         pill(320, 140, 250, "Backlog = messages waiting", YEL, YST),
-        pill(590, 520, 330, "Done, so the message is deleted (ack)", "#DCFCE7", GREEN),
+        pill(590, 505, 330, "Done, so the message is deleted (ack)", "#DCFCE7", GREEN),
         mq_icon(320, 460, "Dead-letter queue"),
         arrow(320, 328, 320, 424, "Failed 5 times", RED, dashed=True, label_dx=62, label_dy=0),
-        pill(820, 400, 150, "Add workers if the backlog grows", "#EDE9FE", PURPLE),
+        pill(740, 50, 300, "Add workers if the backlog grows", "#EDE9FE", PURPLE),
         T(450, 548, "The queue lets producers and workers run at different speeds", 16, 700, MUTED),
     ]
     return wrap_svg("\n".join(parts), w, h, title=""), w, h
@@ -95,7 +95,7 @@ def fig_38_rate_limit():
     w, h = 900, 560
     parts = [
         user_box(80, 120, show_browser=False, show_mobile=True, label="Customer"),
-        user_box(80, 280, show_browser=False, show_mobile=True, label="Busy customer"),
+        user_box(80, 280, show_browser=False, show_mobile=True, label="Heavy user"),
         server_icon(80, 440, "Bot", "1,000 requests/s"),
         barrier_box(340, 280, h=320, label="Rate limiter"),
         server_icon(640, 200, "Backends", "protected"),
