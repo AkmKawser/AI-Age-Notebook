@@ -68,7 +68,6 @@ def main():
         run_gdocs(f'readonly export {DOC_ID} --tab {check_tid} --format pdf --output "{pdf_out}"')
         boxes = re.findall(rb"/MediaBox\s*\[([^\]]+)\]", pdf_out.read_bytes())
         print(f"[Verify PDF {check_tid}] MediaBox={boxes[:2]}", flush=True)
-    return
 
     # 2. List all inline images and resize any > 411pt wide to 410pt wide (proportional height)
     imgs_json = json.loads(run_gdocs(f"readonly list-images {DOC_ID} --json"))
