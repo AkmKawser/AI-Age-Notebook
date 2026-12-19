@@ -5711,3 +5711,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: "Add them now" (pictures for every "what it physically is" paragraph in Steps 1 to 4).
 - **Agentic Log**: Downloaded 3 free-licence photos from Wikimedia Commons: server (Cyber-Complex Foundation, CC BY-SA 4.0), data-center racks (Carl Lender, CC BY 2.0), RAM modules (smial, Free Art License); viewed each. Drew 7 Alex Xu style pictures (`sbs_15` to `sbs_21`) in `build_step_by_step_diagrams.py` and fixed overlaps after viewing. Pushed to GitHub (`cf2cf8e`), then inserted 10 images with captions after the Rule 92 paragraphs (Step 1: 2, Step 2: 4, Step 3: 2, Step 4: 2). Credits are in each caption.
 - **Agent Response**: Reported. Read-back confirmed sizes and centered captions. Not checked by eye. Steps 1 and 2 older diagrams are still at the old size.
+
+### 2026-12-19 — Steps 1 and 2 diagrams redrawn and enlarged
+- **User Request**: Do the pending fix: Steps 1 and 2 diagrams at the landscape size and checked against Rules 34 and 47.
+- **Agentic Log**: Redrew the five old diagrams near-square and concept-first as `sbs_22` to `sbs_26` (one machine, order journey, before/after, request path, TLS handshake), viewed each and fixed overlaps. Pushed (`f50f620`). Swapped them into Step 1 and Step 2 at 648 x 403 pt and reworded the "How to read" lines and two captions that described the old pictures.
+- **Agent Response**: Reported. Read-back confirmed sizes, shaded How-to-read blocks and bold ordering words. Not checked by eye.
