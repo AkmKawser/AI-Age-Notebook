@@ -102,12 +102,13 @@ def fig_03_createpipeline():
     parts.append(T(450, 225, "known bad site", 12, 400, MUTED))
     parts.append(T(630, 225, "key from Step 1", 12, 400, MUTED))
     parts.append(T(810, 225, "after the answer", 12, 400, MUTED))
+    parts.append(T(850, 276, "queue", 12, 700, BLUE))
     parts.append(service_box(810, 330, "Scan worker\n(fetch, check)", w=150, h=64))
-    parts.append(arrow(810, 182, 810, 296, "queue", BLUE))
+    parts.append(arrow(810, 250, 810, 296, "", BLUE))
     parts.append(service_box(540, 330, "Block\nflag + cache delete", w=170, h=64))
     parts.append(arrow(735, 330, 627, 330, "bad", RED))
-    parts.append(user_box(210, 330, show_browser=True, show_mobile=False, label="Report button"))
-    parts.append(arrow(250, 330, 453, 330, "report", RED))
+    parts.append(user_box(210, 330, show_browser=True, show_mobile=False, label="Visitor"))
+    parts.append(arrow(250, 330, 453, 330, "reports abuse", RED))
     parts += [
         pill(450, 420, 840, "Gates 1 to 3 are cheap and run inside the request, in about 2 milliseconds", LGR, GREEN),
         pill(450, 465, 840, "The deep scan is slow, so it never blocks the visitor: it runs in the background", LBL, BLUE),
@@ -134,7 +135,7 @@ def fig_04_guessing():
     for i, line in enumerate(["62 to the power 22 = about 2.7 times 10 to the 39",
                               "(about 130 bits of randomness)",
                               "1 billion links exist",
-                              "One random guess is live: about 4 in 10 to the 31",
+                              "One random guess is live: about 1 in 10 to the 30",
                               "The bot would need longer than",
                               "the age of the universe"]):
         parts.append(T(665, 140 + i * 32, line, 14, 400 if i not in (3, 5) else 700, SLATE))
