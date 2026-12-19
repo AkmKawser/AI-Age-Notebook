@@ -58,14 +58,15 @@ for e in body:
         if t.strip()=='' : 
             R.append({"updateParagraphStyle":{"range":rng(s,en),"paragraphStyle":{"spaceAbove":pt(0),"spaceBelow":pt(0)},"fields":"spaceAbove,spaceBelow"}})
             continue
+        base_i=len(R)+2
         R.append({"updateParagraphStyle":{"range":rng(s,en),"paragraphStyle":{"alignment":"START","spaceAbove":pt(0),"spaceBelow":pt(8),"lineSpacing":115},"fields":"alignment,spaceAbove,spaceBelow,lineSpacing"}})
         R.append({"updateTextStyle":{"range":rng(s,en-1),"textStyle":{"fontSize":pt(11),**FONT},"fields":"fontSize,weightedFontFamily"}})
         # ordering marker lead-ins and labels
         for m in re.finditer(r'^(Series:|Key idea:)|(?<=\|\s)(Problem:|Step:|Status:)|\b(First,|Second,|Third,)',t):
             R.append({"updateTextStyle":{"range":rng(s+m.start(),s+m.end()),"textStyle":{"bold":True,"foregroundColor":rgb('#302E82')},"fields":"bold,foregroundColor"}})
-        brackets(p)
         if not any(x.get('textRun',{}).get('textStyle',{}).get('foregroundColor') for x in p['elements']):
-            R.append({"updateTextStyle":{"range":rng(s,en-1),"textStyle":{"foregroundColor":rgb('#1E293B')},"fields":"foregroundColor"}})
+            R.insert(base_i,{"updateTextStyle":{"range":rng(s,en-1),"textStyle":{"foregroundColor":rgb('#1E293B')},"fields":"foregroundColor"}})
+        brackets(p)
 # tables compact
 CB={"color":rgb('#CBD5E1'),"width":pt(0.5),"dashStyle":"SOLID"}
 for e in tables:
@@ -79,10 +80,7 @@ for e in tables:
     for ci in range(ncol):
         R.append({"updateTableColumnProperties":{"tableStartLocation":TS,"columnIndices":[ci],"tableColumnProperties":{"widthType":"FIXED_WIDTH","width":pt(round(w[ci],2))},"fields":"widthType,width"}})
     def tr_(r0,c0,rs,cs):return {"tableCellLocation":{"tableStartLocation":TS,"rowIndex":r0,"columnIndex":c0},"rowSpan":rs,"columnSpan":cs}
-    R.append({"updateTableCellStyle":{"tableRange":tr_(0,0,nr,ncol),"tableCellStyle":{"paddingTop":pt(6),"paddingBottom":pt(6),"paddingLeft":pt(8),"paddingRight":pt(8),"contentAlignment":"MIDDLE","borderTop":CB,"borderBottom":CB,"borderLeft":CB,"borderRight":CB},"fields":"paddingTop,paddingBottom,paddingLeft,paddingRight,contentAlignment,borderTop,borderBottom,borderLeft,borderRight"}})
-    R.append({"updateTableCellStyle":{"tableRange":tr_(0,0,1,ncol),"tableCellStyle":{"backgroundColor":rgb('#475469')},"fields":"backgroundColor"}})
-    for ri in range(1,nr):
-        R.append({"updateTableCellStyle":{"tableRange":tr_(ri,0,1,ncol),"tableCellStyle":{"backgroundColor":rgb('#FFFFFF' if ri%2==1 else '#F2F5FA')},"fields":"backgroundColor"}})
+    R.append({"updateTableCellStyle":{"tableRange":tr_(0,0,nr,ncol),"tableCellStyle":{"paddingTop":pt(6),"paddingBottom":pt(6),"paddingLeft":pt(8),"paddingRight":pt(8),"contentAlignment":"MIDDLE"},"fields":"paddingTop,paddingBottom,paddingLeft,paddingRight,contentAlignment"}})
     ps0=rows[0]['tableCells'][0]['startIndex'];pe=rows[-1]['tableCells'][-1]['endIndex']
     R.append({"updateParagraphStyle":{"range":rng(ps0,pe),"paragraphStyle":{"alignment":"START","spaceAbove":pt(0),"spaceBelow":pt(0)},"fields":"alignment,spaceAbove,spaceBelow"}})
     R.append({"updateTextStyle":{"range":rng(ps0,pe-1),"textStyle":{"fontSize":pt(10),"bold":False,**FONT},"fields":"fontSize,bold,weightedFontFamily"}})
