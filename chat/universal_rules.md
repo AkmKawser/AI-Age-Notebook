@@ -994,6 +994,7 @@ _All background file watchers, auto-HITL triggers, and automated post-edit audit
 | **Google Docs Manifest & Cache** | [`engine/scripts/gdocs_notes/gdocs_manifest.py`](../engine/scripts/gdocs_notes/gdocs_manifest.py) | Maintains `gdocs_manifest.json` (`~3 KB` structural index) and `modifiedTime` smart cache for `< 0.1s` tab/topic lookups. | `python engine/scripts/gdocs_notes/gdocs_manifest.py --summary` | Rule 79 |
 | **System Design Index Checker** | [`engine/scripts/gdocs_notes/check_index_sync.py`](../engine/scripts/gdocs_notes/check_index_sync.py) | Checks if any newly added Google Docs topics are missing from `System Design — Master Outline & Document Directory.docx` and auto-exports an exact 1:1 `.docx` copy from Google Docs. | Auto-runs at end of `note_engine.py`; CLI: `python engine/scripts/gdocs_notes/check_index_sync.py` | Rule 80, Rule 90 |
 | **GitHub Auto-Push Watcher** | [`engine/scripts/watch_github_autopush.py`](../engine/scripts/watch_github_autopush.py) | Watches the entire repository for any non-ignored file updates, waits for edits to settle (`15s`), auto-commits, pulls with rebase, and pushes to `origin/main`. | Background: `pythonw engine/scripts/watch_github_autopush.py` (or `--once`) | Rule 77 |
+| **Note Quality Gate** | [`engine/scripts/gdocs_notes/note_quality_gate.py`](../engine/scripts/gdocs_notes/note_quality_gate.py) | Pre-flight (`22`-step + `In real life:` Rule 92/93) and post-publish live verifier (PDF `Landscape` `MediaBox`, `<=411x288pt` images, `648pt` tables). | `python engine/scripts/gdocs_notes/note_quality_gate.py --doc DOC_ID --all-tabs` | Rule 94 |
 
 - **Mandatory Practice**: Whenever a new watcher or auto-checker script is created in `engine/scripts/`, add a row for it here under Category G in the same session.
 - **Enforcement**: Applies together with Rules 2, 36, 61, 75, and 76. Established by the user on 2026-12-16.
@@ -1254,3 +1255,11 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 
 - **Directive**: Every study note across **`0.FUNDAMENTALS`** and **`2.HLD`** (including SDLC, Networking, Operating Systems, Databases, APIs, Security & IAM, Testing, Cloud Computing, and all HLD topics) MUST strictly follow the full **22-Step Zero-to-Scale + Zero-to-Advanced format** (`1. Concept Buildup: From Zero to Scale` through `22. References` in Section 3.3), with **zero** abbreviated 3-section or 5-section shortcuts.
 - **Single Explicit Exception**: Only the dedicated **Step-by-Step / Data mental model section** (`Data` — `0.1 Data Flow & Storage Mental Model`) is exempt from the 21/22-step template; every other Fundamentals and HLD note MUST use the full 22-step structure.
+
+
+### Rule 94: Automated Pre-Flight & Post-Publish Quality Gate (`note_quality_gate.py`)
+
+- **Directive**: Before publishing any new study note and immediately after publishing any Google Docs tab, run [`note_quality_gate.py`](../engine/scripts/gdocs_notes/note_quality_gate.py) to block structural or formatting regressions automatically.
+- **Checks Enforced**:
+  1. **Pre-Flight (`preflight_check`)**: Blocks upload if `1.`–`22.` headings are missing (unless `--allow-non-22` is set for the single Data exception under Rule 93), if upfront `In real life:` physical reality (Rule 92) is missing, or if `How to read Diagram` (Rule 88) is missing.
+  2. **Post-Publish (`postpublish_verify`)**: Verifies live `648pt` tables, `CENTER`-aligned images `<= 411x288pt` (Rule 49), and exported PDF `MediaBox` `width > height` (`792x612` true `Landscape`, Rule 86).
