@@ -5876,3 +5876,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Continue the project (standing instruction): write Project 3, Step 2, fan-out on write.
 - **Agentic Log**: Built 3 Alex Xu style diagrams (push, timeline cache, trade-off chart) and a mail carrier photo (Michael Coghlan, CC BY-SA 2.0, Wikimedia Commons); pushed assets (bb1bc98) and checked raw URLs; built HTML (13 tables, 4 images); uploaded to Drive as a Google Doc; formatted with 3 guarded batches (no errors); verified page 792x612, 13 tables, 4 images, 0 em dashes.
 - **Agent Response**: Step 2 doc written and verified (title "Project 3, Step 2: The Push Model. Fan-Out on Write, the Timeline Cache, Workers and Queues"). Next: roadmap swap in the problem note, then Step 3 (celebrity problem).
+
+### 2026-12-20 — Project 3, Step 3 (the celebrity problem / hybrid feed)
+- **User Request**: Continue the Project plan without stopping (standing instruction).
+- **Agentic Log**: Built 3 Alex Xu style diagrams (hybrid write, hybrid read, trade-off bars), pushed them with a Wikimedia town crier photo (CC BY-SA 3.0) and confirmed raw URLs returned 200. Built `build_p3s3_html.py`, uploaded it to the Project 3 Drive folder, applied 3 guarded formatting batches (no errors), and verified the doc: landscape page, 16 tables with fills and blank paragraphs, 4 images, no em dashes.
+- **Agent Response**: Project 3, Step 3 (The Celebrity Problem. The Hybrid Feed, the Follower Threshold and Merge at Read Time) is written and formatted. Numbers and history are illustrative or from memory. Next: roadmap row swap, then Step 4 (follow graph).
