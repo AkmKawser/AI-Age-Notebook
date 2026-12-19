@@ -1248,3 +1248,9 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
   - **API Server**: Explicitly state upfront that an API Server is **software** (a backend program written in Go, Node.js, Python, Java, etc., listening on a port)—**not** a separate piece of physical hardware.
   - **API Gateway**: Explicitly state upfront that an API Gateway is a **server** (a specialized reverse-proxy server such as NGINX, Kong, Envoy, or AWS API Gateway sitting at the edge of the network).
 - **Enforcement**: Applies alongside **Rule 82** ("Anatomy Before Action") and **Rule 84** (retroactive propagation across notes).
+
+
+### Rule 93: Mandatory 22-Step Format Across All Fundamentals & HLD Notes (Single Exception: Step-by-Step / Data Section)
+
+- **Directive**: Every study note across **`0.FUNDAMENTALS`** and **`2.HLD`** (including SDLC, Networking, Operating Systems, Databases, APIs, Security & IAM, Testing, Cloud Computing, and all HLD topics) MUST strictly follow the full **22-Step Zero-to-Scale + Zero-to-Advanced format** (`1. Concept Buildup: From Zero to Scale` through `22. References` in Section 3.3), with **zero** abbreviated 3-section or 5-section shortcuts.
+- **Single Explicit Exception**: Only the dedicated **Step-by-Step / Data mental model section** (`Data` — `0.1 Data Flow & Storage Mental Model`) is exempt from the 21/22-step template; every other Fundamentals and HLD note MUST use the full 22-step structure.
