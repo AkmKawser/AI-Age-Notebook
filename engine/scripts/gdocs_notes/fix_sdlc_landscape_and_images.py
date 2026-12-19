@@ -36,14 +36,13 @@ def run_gdocs(args_str: str, retries: int = 5) -> str:
 
 
 def main():
-    # 1. Set flipPageOrientation=True + 792x612 + 72pt margins on all 7 tabs
+    # 1. Set 792x612 + 72pt margins on all 7 tabs (without flipPageOrientation)
     for tid in TABS:
         ops = [{
             "op": "raw",
             "raw_request": {
                 "updateDocumentStyle": {
                     "documentStyle": {
-                        "flipPageOrientation": True,
                         "pageSize": {
                             "width": {"magnitude": 792, "unit": "PT"},
                             "height": {"magnitude": 612, "unit": "PT"},
@@ -53,7 +52,7 @@ def main():
                         "marginLeft": {"magnitude": 72, "unit": "PT"},
                         "marginRight": {"magnitude": 72, "unit": "PT"},
                     },
-                    "fields": "flipPageOrientation,pageSize,marginTop,marginBottom,marginLeft,marginRight",
+                    "fields": "pageSize,marginTop,marginBottom,marginLeft,marginRight",
                     "tabId": tid,
                 }
             },
@@ -62,6 +61,14 @@ def main():
         p.write_text(json.dumps(ops, indent=2), encoding="utf-8")
         run_gdocs(f'mutate batch {DOC_ID} -f "{p}" --tab {tid}')
         print(f"[Landscape] Updated {tid}", flush=True)
+
+    # Verify PDFs for t.0 and t.sh5bxr6wdkns
+    for check_tid in ["t.0", "t.sh5bxr6wdkns"]:
+        pdf_out = SCRATCH / f"sdlc_check_{check_tid}.pdf"
+        run_gdocs(f'readonly export {DOC_ID} --tab {check_tid} --format pdf --output "{pdf_out}"')
+        boxes = re.findall(rb"/MediaBox\s*\[([^\]]+)\]", pdf_out.read_bytes())
+        print(f"[Verify PDF {check_tid}] MediaBox={boxes[:2]}", flush=True)
+    return
 
     # 2. List all inline images and resize any > 411pt wide to 410pt wide (proportional height)
     imgs_json = json.loads(run_gdocs(f"readonly list-images {DOC_ID} --json"))
