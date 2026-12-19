@@ -255,6 +255,7 @@ _How to edit existing text and Google Docs without losing or damaging anything._
   2. Insert at precise positions; never replace or delete paragraphs, tables or images the agent did not create without explicit approval.
   3. No tab-wide rewrites or restyles over text that may contain user edits.
   4. The original patterns tab stays untouched.
+  5. **User-Edited Files & File Names (Drive & Repo)**: If the user creates, edits, or renames any file or folder (in Google Drive or in the repository), **never** modify its inside content **and never** rename that file or folder without the user's explicit instruction.
 
 ---
 
