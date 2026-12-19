@@ -548,6 +548,95 @@ def fig_26_tls_handshake():
 
 
 
+# ------------------------------------------------ Step 5 (scaling out, load balancer)
+def fig_27_scale_up_out():
+    """Step 5: one bigger machine has a ceiling; many ordinary machines can keep growing."""
+    w, h = 900, 560
+    parts = [
+        T(225, 50, "Scale up", 22, 700, "#B91C1C"),
+        T(675, 50, "Scale out", 22, 700, GREEN),
+        '<line x1="450" y1="30" x2="450" y2="520" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="8 6"/>',
+        f'<g transform="translate(225,250) scale(1.9) translate(-225,-250)">{server_icon(225, 250, "", "")}</g>',
+        T(225, 400, "One bigger machine", 18, 700, INK),
+        pill(225, 450, 330, "A ceiling, and one failure stops all", "#FEE2E2", "#DC2626"),
+        server_icon(560, 150, "Machine 1"),
+        server_icon(790, 150, "Machine 2"),
+        server_icon(560, 330, "Machine 3"),
+        server_icon(790, 330, "Machine 4"),
+        T(675, 435, "Many ordinary machines", 18, 700, INK),
+        pill(675, 485, 270, "Add one more any time", "#DCFCE7", GREEN),
+    ]
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
+def fig_28_load_balancer():
+    """Step 5: customers see one address; the balancer hands each request to one of several servers."""
+    w, h = 900, 560
+    parts = [
+        user_box(90, 280, show_browser=True, show_mobile=True, label="Customers"),
+        tier_box(200, 190, 190, 180, "Own machine", label_pos="top"),
+        B(295, 290, 150, 70, ["Load balancer", "program"], fill=SW, stroke=GREEN, size=16),
+        server_icon(580, 110, "Backend 1"),
+        server_icon(580, 280, "Backend 2"),
+        server_icon(580, 450, "Backend 3"),
+        db_icon(820, 280, "Database", "shared"),
+        arrow(150, 280, 220, 280, "", BLUE, step=1),
+        arrow(372, 270, 520, 130, "", GREEN, step=2),
+        arrow(372, 290, 520, 290, "", GREEN),
+        arrow(372, 310, 520, 440, "", GREEN),
+        arrow(640, 130, 770, 250, "", PURPLE),
+        arrow(640, 290, 765, 290, "", PURPLE),
+        arrow(640, 440, 770, 320, "", PURPLE),
+        T(110, 380, "One address", 15, 700, MUTED),
+        T(450, 535, "Customers see one door; the work is shared behind it", 16, 700, MUTED),
+    ]
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
+def fig_29_health_check():
+    """Step 5: the balancer spreads requests and skips a server that fails its health check."""
+    w, h = 900, 560
+    parts = [
+        B(160, 280, 210, 90, ["Load balancer", "program"], fill=SW, stroke=GREEN, size=18),
+        server_icon(620, 110, "Backend 1"),
+        server_icon(620, 280, "Backend 2", "not answering"),
+        server_icon(620, 450, "Backend 3"),
+        arrow(265, 260, 560, 125, "Request 1", GREEN, step=1, label_dy=-26),
+        arrow(265, 285, 555, 285, "Health check", "#DC2626", error_x=True, dashed=True, label_dy=-26),
+        arrow(265, 305, 560, 440, "Request 2", GREEN, step=2, label_dy=26),
+        pill(160, 380, 290, "Skips it until it answers again", "#FEF9C3", "#CA8A04"),
+        pill(800, 280, 150, "Down", "#FEE2E2", "#DC2626"),
+        T(450, 535, "Round robin takes turns; the health check removes a dead server", 16, 700, MUTED),
+    ]
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
+def fig_30_stateless():
+    """Step 5: login memory kept inside one server breaks when servers share work; a shared store fixes it."""
+    w, h = 900, 560
+    parts = [
+        T(225, 36, "Memory inside each server", 19, 700, "#B91C1C"),
+        T(675, 36, "One shared store", 19, 700, GREEN),
+        '<line x1="450" y1="20" x2="450" y2="540" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="8 6"/>',
+        user_box(225, 120, show_browser=False, show_mobile=True, label="Sam"),
+        server_icon(110, 330, "Server A"),
+        server_icon(340, 330, "Server B"),
+        arrow(205, 192, 125, 280, "", GREEN, step=1),
+        arrow(245, 192, 325, 280, "", "#DC2626", error_x=True, step=2),
+        pill(110, 440, 190, "Sam is logged in", "#DCFCE7", GREEN),
+        pill(340, 440, 190, "Who is Sam?", "#FEE2E2", "#DC2626"),
+        user_box(675, 120, show_browser=False, show_mobile=True, label="Sam"),
+        server_icon(560, 300, "Server A"),
+        server_icon(790, 300, "Server B"),
+        arrow(655, 192, 575, 250, "", GREEN, step=1),
+        arrow(695, 192, 775, 250, "", GREEN, step=2),
+        cache_icon(675, 470, "Shared store", "Sam is logged in"),
+        arrow(575, 360, 635, 430, "", PURPLE),
+        arrow(775, 360, 715, 430, "", PURPLE),
+    ]
+    return wrap_svg("\n".join(parts), w, h, title=""), w, h
+
+
 def main() -> None:
     specs = [
         ("sbs_09_login_scramble.png", fig_09_login_scramble()),
@@ -568,6 +657,10 @@ def main() -> None:
         ("sbs_24_before_after.png", fig_24_before_after()),
         ("sbs_25_request_path.png", fig_25_request_path()),
         ("sbs_26_tls_handshake.png", fig_26_tls_handshake()),
+        ("sbs_27_scale_up_out.png", fig_27_scale_up_out()),
+        ("sbs_28_load_balancer.png", fig_28_load_balancer()),
+        ("sbs_29_health_check.png", fig_29_health_check()),
+        ("sbs_30_stateless.png", fig_30_stateless()),
     ]
     asyncio.run(render_alex_xu_specs(specs, OUT_DIR))
 
