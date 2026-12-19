@@ -93,9 +93,9 @@ def fig_46_cache_layers():
               (310, "3. Redis", "Shared by all servers", YEL, YST, "Hit about 20%"),
               (415, "4. Database", "Source of truth, slowest", LRD, RED, "About 5% arrive")]
     for cy, name, note, f, s, rate in layers:
-        parts += [B(260, cy, 360, 70, [name], fill=f, stroke=s),
-                  pill(670, cy, 240, note, f, s),
-                  pill(840, cy, 130, rate, "#FFFFFF", s)]
+        parts += [B(250, cy, 340, 70, [name], fill=f, stroke=s),
+                  pill(580, cy, 250, note, f, s),
+                  pill(790, cy, 160, rate, "#FFFFFF", s)]
     parts += [
         arrow(60, 135, 60, 170, "", SLATE),
         arrow(60, 240, 60, 275, "", SLATE),
