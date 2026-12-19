@@ -146,9 +146,9 @@ def run_cmd(cmd: str, retries: int = 4) -> str:
         if res.returncode == 0:
             return res.stdout.strip()
         err = res.stderr or res.stdout
-        if ("RATE_LIMIT_EXCEEDED" in err or "rateLimitExceeded" in err) and attempt < retries - 1:
-            wait = 20 * (attempt + 1)
-            print(f"[RateLimit] Waiting {wait}s...", flush=True)
+        if ("RATE_LIMIT_EXCEEDED" in err or "rateLimitExceeded" in err or "502" in err or "connectex" in err) and attempt < retries - 1:
+            wait = (20 if "rate" in err.lower() else 3) * (attempt + 1)
+            print(f"[Retry] Waiting {wait}s...", flush=True)
             time.sleep(wait)
             continue
         raise RuntimeError(f"Command failed: {cmd}\n{err}")
