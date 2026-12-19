@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sdlc_22step_data import ALL_SDLC_TABS
+from note_quality_gate import preflight_check, postpublish_verify
 
 DOC_ID = "1XK1B1C8gFdIK9MLVp8hO35523nPlDh-7tGSowBEGmL8"
 SCRATCH = Path(r"C:\Users\USER\.gemini\antigravity\brain\c3475fc9-8fb8-4c9f-a99d-17dd5554654a\scratch")
