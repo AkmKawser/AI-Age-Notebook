@@ -5997,3 +5997,12 @@ This file records the chronological session log of all user requests, architectu
   - Verified `0.5` with `note_quality_gate.py`: `[GATE PASS] t.0: H2=22, imgs=10 (500pt Landscape), tables=648pt, Landscape=True`.
   - Deleted temporary scratch script.
 - **Agent Response**: Confirmed all 5 unique DNS items migrated, 3 duplicate blocks trimmed in `0.1 Networking & DNS`, and `note_quality_gate.py` passed.
+
+
+### 2026-12-21 — Renamed `0.1 Networking & DNS` to `0.1 Networking`
+- **User Request**: Rename `0.1 Networking & DNS` to `0.1 Networking`.
+- **Agentic Log**:
+  - Renamed Google Doc `1FIkXAnUikT5vjhoUpWFikbFArUzD5GZ0RM0kQwH0uWo` to `0.1 Networking` (`kawserreading@gmail.com`).
+  - Updated `0.1 Networking & DNS` → `0.1 Networking` inside its H1 title, `0.0 03. Networking - Overview` (`1FZRml8bP4Osn88Qv3q03KWY3rqo0aqSCf1bhY-tlmsg`), `System Design — Master Outline & Document Directory` (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`), and `engine/scripts/gdocs_notes/networking_docs_map.json`.
+  - Attempted `.docx` export for `Master Outline` (hit temporary Drive API `RATE_LIMIT_EXCEEDED`).
+- **Agent Response**: Confirmed rename and sync across all 3 Google Docs and `networking_docs_map.json`.
