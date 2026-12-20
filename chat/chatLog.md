@@ -5906,3 +5906,15 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Keep doing the project (standing instruction): write Project 3 Step 8.
 - **Agentic Log**: Wrote the Step 8 body (skewed load test, autoscaling, deploy pipeline and canary, migrations, cost, final review, interview answer), built `build_p3s8_html.py` (24 tables, 4 images), uploaded as a Google Doc into the Project 3 folder, applied the 4 guarded format batches (all `errors: []`), verified (page 792x612, tables 24 = fills 24 = blank 24, imgs 4, em 0), and swapped roadmap row 8 in the P3 problem note from Planned to Written. All eight rows of the Project 3 roadmap now read Written. No missing outline topics, so nothing was added under Rule 98.
 - **Agent Response**: Project 3 Step 8 is complete, which finishes Steps 1 to 8 of Project 3. Next: the Project 3 lane sheet, then Project 4 (chat and messaging).
+
+
+### 2026-12-20 — 2-Tier Cross-Topic Relationship Standard & Full 5-Lens Overview Completion (All 14 Overviews)
+- **User Request**: Evaluated intra-topic vs. cross-topic relationship diagramming; approved the 2-Tier Cross-Topic Relationship Standard; requested updating `universal_rules.md`, reusable scripts, and all Overview Google Docs with complete 5-Lens coverage, fixing `03. Networking` Lens 1 naming, cleaning temporary scripts, and auditing A-to-Z.
+- **Agentic Log**:
+  - Updated `Rule 97` in `chat/universal_rules.md` to define the **2-Tier Relationship Standard** (Tier 1: intra-topic Relationship Map + Cross-Topic Bridges + `Cross-Topic Connections` table inside each `0.0 <Folder Name> - Overview`; Tier 2: Global System-Wide Cross-Topic Map in `0.0 HLD - Overview`).
+  - Added `bridge_badge()` to `engine/scripts/alex_xu_diagrams.py`.
+  - Updated `engine/scripts/gdocs_notes/render_all_overviews_alex_xu.py` and created `engine/scripts/gdocs_notes/render_all_5_lenses.py`, rendering and pushing the Cross-Topic Bridge maps, `ov_hld_global_map.png`, and 48 topic-specific PNGs for Lenses 2–5.
+  - Created and ran `engine/scripts/gdocs_notes/apply_cross_topic_overviews.py`, `engine/scripts/gdocs_notes/apply_all_5_lenses.py`, `engine/scripts/gdocs_notes/rename_lens1_headings.py`, and `engine/scripts/gdocs_notes/audit_all_overviews.py` under `kawserreading@gmail.com`.
+  - Fixed `Cross-Topic Connections` placement and `Pages -> Landscape` (`792x612pt`) on `02. Operating Systems` and `0.0 HLD - Overview`, standardized `4. Lens 1 — Follow ...` headings across Overviews (including `03. Networking`), and deleted temporary scratch scripts/JSONs.
+  - Verified with `audit_all_overviews.py`: `FINAL_AUDIT_ALL_OK=True` across all 14 Overview Google Docs (`01.`–`12.` Fundamentals, `3. Projects`, and `0.0 HLD - Overview`).
+- **Agent Response**: Confirmed `FINAL_AUDIT_ALL_OK=True`, listed all 5 System Design Lenses from `Rule 97`, and confirmed all reusable scripts are committed while temporary scratch files are removed.
