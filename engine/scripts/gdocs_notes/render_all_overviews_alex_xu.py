@@ -116,11 +116,11 @@ def vert_4tier(
         r3_svg,
     ]
     if bridge_in:
-        parts.append(bridge_badge(132, 122, "in", bridge_in[0], bridge_in[1], w=178, h=58))
-        parts.append(arrow(226, 122, 344, 122, "enables", "#0284C7", dashed=True, label_dy=-10))
+        parts.append(bridge_badge(132, 274, "in", bridge_in[0], bridge_in[1], w=178, h=58))
+        parts.append(arrow(226, 274, 368, 274, "enables", "#0284C7", dashed=True, label_dy=-10))
     if bridge_out:
-        parts.append(bridge_badge(732, 122, "out", bridge_out[0], bridge_out[1], w=178, h=58))
-        parts.append(arrow(520, 122, 638, 122, "feeds", "#7C3AED", dashed=True, label_dy=-10))
+        parts.append(bridge_badge(732, 274, "out", bridge_out[0], bridge_out[1], w=178, h=58))
+        parts.append(arrow(496, 274, 638, 274, "feeds", "#7C3AED", dashed=True, label_dy=-10))
     xs = [185, 432, 686] if len(branches) == 3 else [260, 604]
     sx_list = [368, 432, 496] if len(branches) == 3 else [382, 482]
     for (lbl, col, dx, dy), sx, tx in zip(branches, sx_list, xs):
@@ -130,37 +130,46 @@ def vert_4tier(
 
 
 def hld_global_map() -> tuple[str, int, int]:
-    w, h = 960, 560
+    w, h = 960, 640
+    def layer_hdr(y: float, text: str) -> str:
+        return (
+            f'<text x="44" y="{y}" font-family=\'-apple-system, "Segoe UI", Helvetica, Arial, sans-serif\' '
+            f'font-size="13" font-weight="800" fill="#475569">{text}</text>'
+        )
+
     parts = [
-        tier_box(24, 52, 912, 118, "Layer 1 — Core Machine & Network Foundations (01–03)"),
-        db_icon(140, 116, "01. Data", "Serialization · Bytes"),
-        arrow(205, 116, 405, 116, "stored & served by", COLORS["arrow_blue"]),
-        server_icon(480, 116, "02. OS", "Threads · epoll · RAM"),
-        arrow(545, 116, 745, 116, "opens sockets over", COLORS["arrow_green"]),
-        dns_icon(820, 116, "03. Networking"),
+        tier_box(24, 54, 912, 146, ""),
+        layer_hdr(74, "LAYER 1 — CORE MACHINE & NETWORK FOUNDATIONS (01–03)"),
+        db_icon(140, 122, "01. Data", "Encoding · Bytes"),
+        arrow(205, 122, 405, 122, "stored & served by", COLORS["arrow_blue"]),
+        server_icon(480, 122, "02. OS", "Threads · epoll · RAM"),
+        arrow(545, 122, 745, 122, "opens sockets over", COLORS["arrow_green"]),
+        dns_icon(820, 122, "03. Net"),
 
-        tier_box(24, 186, 912, 118, "Layer 2 — Contracts, Messaging & Security (04, 05, 07)"),
-        load_balancer_icon(140, 250, "04. API"),
-        arrow(205, 250, 405, 250, "async & events", COLORS["arrow_purple"]),
-        mq_icon(480, 250, "05. Backend Comm."),
-        arrow(545, 250, 745, 250, "AuthN / AuthZ", COLORS["arrow_blue"]),
-        tools_box(820, 250, ["07. Security & IAM", "TLS · JWT · RBAC"]),
+        tier_box(24, 214, 912, 142, ""),
+        layer_hdr(236, "LAYER 2 — CONTRACTS, MESSAGING & SECURITY (04, 05, 07)"),
+        load_balancer_icon(140, 290, "04. API"),
+        arrow(205, 290, 405, 290, "async & events", COLORS["arrow_purple"]),
+        mq_icon(480, 290, "05. Backend Comm."),
+        arrow(545, 290, 745, 290, "AuthN / AuthZ", COLORS["arrow_blue"]),
+        tools_box(820, 290, ["TLS · JWT · RBAC"], title="07. Security & IAM"),
 
-        tier_box(24, 320, 912, 118, "Layer 3 — Persistence, Architecture & Delivery (06, 08–12)"),
-        db_cluster_icon(140, 384, "06. Database"),
-        arrow(210, 384, 395, 384, "modeled by", COLORS["arrow_slate"]),
-        server_cluster_icon(480, 384, "08. Arch & 09. Stack"),
-        arrow(560, 384, 735, 384, "verified & shipped", COLORS["arrow_green"]),
-        tools_box(820, 384, ["10. Test · 11. SDLC", "12. Cloud / K8s"]),
+        tier_box(24, 374, 912, 142, ""),
+        layer_hdr(396, "LAYER 3 — PERSISTENCE, ARCHITECTURE & DELIVERY (06, 08–12)"),
+        db_cluster_icon(140, 450, "06. Database"),
+        arrow(210, 450, 395, 450, "modeled by", COLORS["arrow_slate"]),
+        server_cluster_icon(480, 450, "08. Arch & 09. Stack"),
+        arrow(560, 450, 735, 450, "verified & shipped", COLORS["arrow_green"]),
+        tools_box(820, 450, ["10. Test · 11. SDLC", "12. Cloud / K8s"], title="Delivery & Ops"),
 
-        arrow(480, 170, 480, 196, "", COLORS["arrow_blue"], dashed=True),
-        arrow(480, 304, 480, 330, "", COLORS["arrow_purple"], dashed=True),
-        arrow(480, 438, 480, 466, "converges into", COLORS["arrow_green"], step=1),
+        arrow(480, 196, 480, 224, "", COLORS["arrow_blue"], dashed=True),
+        arrow(480, 356, 480, 384, "", COLORS["arrow_purple"], dashed=True),
+        arrow(480, 516, 480, 546, "converges into", COLORS["arrow_green"], step=1, label_dx=62, label_dy=0),
 
-        tier_box(160, 468, 640, 76, ""),
-        service_box(320, 506, "2. HLD (9 Pillars)\nDistributed Scale", w=210, h=54),
-        arrow(435, 506, 545, 506, "applied in", COLORS["arrow_green"]),
-        tools_box(645, 506, ["FoodTown · TinyLink"], title="3. Projects"),
+        tier_box(160, 548, 640, 78, ""),
+        service_box(320, 587, "2. HLD (9 Pillars)\nDistributed Scale", w=210, h=54),
+        arrow(435, 587, 545, 587, "applied in", COLORS["arrow_green"]),
+        tools_box(645, 587, ["FoodTown · TinyLink"], title="3. Projects"),
     ]
     return wrap_svg("\n".join(parts), w, h, title="System-Wide Cross-Topic Map (All 12 Fundamentals → HLD → Projects)"), w, h
 
