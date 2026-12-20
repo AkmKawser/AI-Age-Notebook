@@ -224,9 +224,9 @@ def server_cluster_icon(cx: float, cy: float, label: str = "API servers") -> str
             f'</g>'
         )
     return f'''<g transform="translate({cx},{cy})">
-      <rect x="-48" y="-42" width="96" height="96" rx="14" fill="#FFFFFF" stroke="{COLORS["user_stroke"]}" stroke-width="2" stroke-dasharray="6 5"/>
+      <rect x="-48" y="-42" width="96" height="78" rx="14" fill="#FFFFFF" stroke="{COLORS["user_stroke"]}" stroke-width="2" stroke-dasharray="6 5"/>
       {"".join(racks)}
-      <text x="0" y="42" text-anchor="middle" font-family='{FONT}' font-size="13.5" font-weight="700" fill="{COLORS["ink"]}">{label}</text>
+      <text x="0" y="54" text-anchor="middle" font-family='{FONT}' font-size="14" font-weight="700" fill="{COLORS["ink"]}">{label}</text>
     </g>'''
 
 
