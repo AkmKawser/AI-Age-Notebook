@@ -600,21 +600,25 @@ def arrow(
     markers = f'marker-end="url(#{mid})"'
     if bidirectional:
         markers += f' marker-start="url(#{mstart})"'
-    mx, my = (x1 + x2) / 2 + label_dx, (y1 + y2) / 2 + label_dy
+    is_vertical = abs(x2 - x1) < 12
+    mx = (x1 + x2) / 2 + (14 if (is_vertical and label_dx == 0) else label_dx)
+    my = (y1 + y2) / 2 + (0 if (is_vertical and label_dy == -12) else label_dy)
+    anchor = "start" if (is_vertical and label_dx == 0) else "middle"
 
     lbl_svg = ""
     if label:
-        bw = max(len(label) * 7.6 + 16, 48)
         lbl_svg = (
-            f'<rect x="{mx - bw / 2}" y="{my - 11}" width="{bw}" height="20" '
-            f'rx="4" fill="#FFFFFF" opacity="0.94"/>'
-            f'<text x="{mx}" y="{my + 3.5}" text-anchor="middle" '
-            f'font-family=\'{FONT}\' font-size="13" font-weight="600" fill="{color}">{label}</text>'
+            f'<text x="{mx}" y="{my + 3.5}" text-anchor="{anchor}" '
+            f'font-family=\'{FONT}\' font-size="13" font-weight="600" fill="{color}" '
+            f'paint-order="stroke" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round">{label}</text>'
         )
 
     step_svg = ""
     if step is not None:
-        sx = (x1 + x2) / 2 - (len(label) * 3.8 + 20 if label else 0) + label_dx
+        if is_vertical and label_dx == 0:
+            sx = (x1 + x2) / 2 - 22
+        else:
+            sx = (x1 + x2) / 2 - (len(label) * 3.8 + 20 if label else 0) + label_dx
         step_svg = step_badge(sx, my - 1, step, color=color)
 
     err_svg = ""
@@ -658,12 +662,10 @@ def elbow_arrow(
             (points[0][0] + points[-1][0]) / 2,
             (points[0][1] + points[-1][1]) / 2 - 12,
         )
-        bw = max(len(label) * 7.6 + 16, 48)
         lbl_svg = (
-            f'<rect x="{lx - bw / 2}" y="{ly - 11}" width="{bw}" height="20" '
-            f'rx="4" fill="#FFFFFF" opacity="0.94"/>'
             f'<text x="{lx}" y="{ly + 3.5}" text-anchor="middle" '
-            f'font-family=\'{FONT}\' font-size="13" font-weight="600" fill="{color}">{label}</text>'
+            f'font-family=\'{FONT}\' font-size="13" font-weight="600" fill="{color}" '
+            f'paint-order="stroke" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round">{label}</text>'
         )
     return f'''<g>
       <defs>
