@@ -122,11 +122,30 @@ def postpublish_verify(doc_id: str, tab_id: str, check_pdf_landscape: bool = Tru
         if abs(tw - 648.0) > 2.0:
             errors.append(f"Rule 86: table {ti} width is {tw}pt (expected 648pt)")
 
+    prev_had_img = False
+    img_inline_count = 0
+    cap_count = 0
     for el in body:
-        if "paragraph" in el and any("inlineObjectElement" in e for e in el["paragraph"].get("elements", [])):
-            align = el["paragraph"].get("paragraphStyle", {}).get("alignment", "")
-            if align != "CENTER":
-                errors.append(f"Image paragraph alignment is '{align}' (expected CENTER)")
+        if "paragraph" in el:
+            p_elems = el["paragraph"].get("elements", [])
+            has_img = any("inlineObjectElement" in e for e in p_elems)
+            p_txt = _para_text(el).strip()
+            if re.match(r"^Diagram \d+:", p_txt):
+                cap_count += 1
+            if has_img:
+                img_inline_count += sum(1 for e in p_elems if "inlineObjectElement" in e)
+                align = el["paragraph"].get("paragraphStyle", {}).get("alignment", "")
+                if align != "CENTER":
+                    errors.append(f"Image paragraph alignment is '{align}' (expected CENTER)")
+                if p_txt:
+                    errors.append(f"Misplaced image mixed with text (never combine replaceAllText with index-based image ops in one batch): '{p_txt[:60]}'")
+                if prev_had_img:
+                    errors.append(f"Duplicate/stacked consecutive image paragraphs detected at index {el.get('startIndex')}")
+            prev_had_img = has_img
+        else:
+            prev_had_img = False
+    if cap_count > 0 and img_inline_count != cap_count:
+        errors.append(f"Image/caption mismatch: found {img_inline_count} inline images vs {cap_count} 'Diagram N:' captions")
 
     # Rule 49 Landscape image dimensions via list-images (target ~500pt wide, 460-520pt, <=285pt tall)
     imgs = json.loads(_run_gdocs(f"readonly list-images {doc_id} --json"))
