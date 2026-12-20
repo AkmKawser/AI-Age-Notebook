@@ -189,8 +189,9 @@ def draw_lens5(title: str, steps: tuple[str, str, str, str]) -> tuple[str, int, 
         load_balancer_icon(580, 160, p3),
         arrow(645, 160, 725, 160, "100%", COLORS["arrow_green"]),
         server_cluster_icon(775, 160, "Live Prod"),
-        elbow_arrow([(580, 222), (580, 326), (365, 326), (365, 224)], f"error spike -> {p4}", COLORS["arrow_red"], dashed=True),
-        tools_box(580, 366, [p4, "Zero-Downtime Revert"], title="Safety Loop"),
+        elbow_arrow([(580, 226), (580, 282), (365, 282), (365, 226)], "", COLORS["arrow_red"], dashed=True),
+        f'<text x="472" y="272" text-anchor="middle" font-family=\'-apple-system, "Segoe UI", Helvetica, Arial, sans-serif\' font-size="13" font-weight="700" fill="{COLORS["arrow_red"]}">error spike → {p4}</text>',
+        tools_box(472, 366, [p4, "Zero-Downtime Revert"], title="Safety Loop"),
     ]
     return wrap_svg("\n".join(parts), w, h, title=f"{title} — Lens 5: Follow a Code Change"), w, h
 
