@@ -6044,3 +6044,13 @@ This file records the chronological session log of all user requests, architectu
   - Styled strictly per `Rule 56` (`#475469` Bold White header, `#F2F5FA` zebra rows, Bold Indigo `#302E82` Col 0, `MIDDLE` alignment, `0.5pt` `#CBD5E1` borders), `Rule 83` (Blue `#1D4ED8` inline bracketed definitions), `Rule 50` (two-pass live cell indices), and `Rule 44` (`NORMAL_TEXT` blank spacer line after the table).
   - Temporary scratch script deleted.
 - **Agent Response**: Confirmed the 13-row table added cleanly inside `10. Where you will use it`.
+
+
+### 2026-12-21 — Moved "All Types of Web & Cloud Hosting" Table After "What it is NOT:" in `0.5 Domain, DNS & Web Hosting`
+- **User Request**: Move the hosting types table directly after the `"What it is NOT: buying a domain name..."` paragraph inside `2. The concept in detail`.
+- **Agentic Log**:
+  - Removed the previous block from `10. Where you will use it` (`16294..19434`) first so lower indices stayed unchanged.
+  - Re-read the live doc, inserted `All Types of Web & Cloud Hosting (Complete Provider Map)` + 13-row `648pt` Landscape table (`Rule 56`, `Rule 83`, `Rule 50`, `Rule 44`) directly after `"What it is NOT: buying a domain name..."`.
+  - Verified exact placement live (`Preceded by: 'What it is NOT: buying a domain name does NOT include a web '`).
+  - Temporary scratch script deleted.
+- **Agent Response**: Confirmed exact placement directly after `"What it is NOT:"` inside `2. The concept in detail`.
