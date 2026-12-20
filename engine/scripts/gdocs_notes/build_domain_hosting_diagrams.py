@@ -53,16 +53,16 @@ def d01_zero_to_scale():
 
 
 def d02_concept_in_detail():
-    """Step 2: Two halves — Domain/DNS (Name -> IP) + Hosting (Where Code Lives)."""
+    """Step 2: Two separate parts — Domain/DNS (Name -> IP) + Hosting (Where Code Lives)."""
     w, h = 920, 380
     parts = [
         tier_box(24, 52, 412, 304, ""),
         tier_box(484, 52, 412, 304, ""),
-        tools_box(230, 128, ["Registrar (Namecheap · Cloudflare)", "Nameservers (NS) & Zone File"], title="DOMAIN & DNS HALF"),
+        tools_box(230, 128, ["Registrar (Namecheap · Cloudflare)", "Nameservers (NS) & Zone File"], title="DOMAIN & DNS"),
         dns_icon(230, 258, "DNS"),
         arrow(230, 178, 230, 212, "resolves", COLORS["arrow_blue"], label_dx=42, label_dy=0),
         arrow(280, 258, 560, 258, "returns IP / CNAME", COLORS["arrow_green"], step=1),
-        tools_box(690, 128, ["Shared · VPS · PaaS · Cloud", "Static (S3+CDN) · Containers"], title="WEB HOSTING HALF"),
+        tools_box(690, 128, ["Shared · VPS · PaaS · Cloud", "Static (S3+CDN) · Containers"], title="WEB HOSTING"),
         server_cluster_icon(690, 258, "Live Origin Host"),
         arrow(690, 178, 690, 212, "runs app", COLORS["arrow_purple"], label_dx=40, label_dy=0),
     ]
