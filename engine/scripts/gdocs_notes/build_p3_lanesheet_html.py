@@ -66,134 +66,134 @@ LANES = [
     ('Lane 1. Requirements, SDLC and architecture', [
         ('SDLC (overview, models, requirements and RFCs, version control, build and CI/CD, environments and on-call, DevSecOps)',
          touched('1.1.1', '1.1.3', '1.1.5', '1.1.6', '1.1.7'),
-         f'One small team, trunk-based work, a staged pipeline with a canary release, and on-call driven by burn-rate alerts. The method is the same as {ftl(13)}; the team is smaller, so there is no release train.',
-         'Delta', where(5)),
+         f'Trunk-based work, a staged pipeline, canary at 1, 10, 50 and 100 percent, and on-call driven by burn-rate alerts. Same method as {tll(5)}; the new part is a rule that a rollback must never need a data change.',
+         'Delta', where(8)),
         ('System Requirements and SLA Thinking',
          touched('2.1.3', '2.1.4', '2.1.5', '2.7.4'),
-         f'Numbers come first: p99 redirect under 100 ms, 99.9 percent availability, 12,000 reads a second at peak, 100 million new links a month. Step 5 checks each number against a load test. Same method as {ftl(1)}.',
-         'Delta', where(0, 5)),
+         f'Numbers first: feed open p99 under 300 ms, freshness p99 under 10 s, 99.9 percent availability, 58 posts and 1,200 feed opens a second. The load test in Step 8 checks each one. Same method as {tll(1)}.',
+         'Delta', where(0, 8)),
         ('Software Architecture and Modeling',
          touched('1.2.1', '1.2.2', '1.2.3'),
-         f'One stateless redirect service in front of a cache and a database, plus one separate counting pipeline. No microservice split on the redirect path, because one team owns one small data shape. Compare {ftl(8)}, which had to split.',
-         'Delta', where(1, 4)),
+         f'A post service, a feed service, a ranker and a push queue, split because their load and failure shapes differ (writes, reads, scoring, delivery). Compare {ftl(8)}, which split by business domain.',
+         'Delta', where(1, 2, 8)),
         ('Software Principles',
          touched('1.3.1', '1.3.2'),
-         f'Separation of concerns: the read path (redirect), the write path (create) and the counting path never wait on each other, so each can fail or scale alone. Same principle as {ftl(7)}.',
-         'Delta', where(2, 4)),
+         f'Separation of concerns: posting never waits for fan-out, and a feed open never waits for the ranker (a 60 ms timeout with a newest-first fallback). Same principle as {tll(2)}.',
+         'Delta', where(2, 5)),
     ]),
     ('Lane 2. API and communication', [
         ('API Overview and Communication Patterns',
          touched('1.5.1', '1.5.3', '1.5b.1', '1.5b.2'),
-         f'Two calls: create a link (POST) and follow a link (GET, answered with a 301 or 302). Click counting is asynchronous, so a redirect never waits for it. The 301 versus 302 choice is new here; the rest follows {ftl(2)}.',
-         'Delta', where(1, 2, 4)),
+         'Cursor pagination is taught in full here: why offset paging breaks on a moving feed, how an opaque cursor works, and how ranked pages stay stable. Post, follow and open-feed calls round out the API.',
+         'Home', where(0, 5)),
     ]),
     ('Lane 3. Security and identity', [
         ('Security and IAM',
          touched('1.4'),
-         f'Redirects are public. Creating links is rate limited per client, every target URL is checked for spam and malware, and keys are not guessable. This is lighter than {ftl(3)} because there are no payments or private user data.',
-         'Delta', where(3)),
+         f'Private accounts, blocks, mutes and hard delete: a deleted post or a new block must vanish from every feed within 1 second. Lighter on payments than {ftl(3)}, heavier on who may see what.',
+         'Delta', where(7)),
         ('Security entries inside other topics (TLS, API security, cloud IAM and secrets, DDoS and WAF, DevSecOps, fuzz testing)',
          touched('1.0.3', '1.5.6', '1.15.3', '2.2.8', '1.1.7', '1.14.7'),
-         f'TLS ends at the load balancer, WAF and bot rules sit in front of the create call, and secrets live in a managed store. Fuzz testing is not run as its own step, because the only input is one validated URL field. Hardening follows {ftl(11)}.',
-         'Delta', where(3, 5)),
+         f'Signed upload links limit what a client may write, rate limits cap posts and follows per account, and WAF rules sit in front of the gateway. Hardening follows {tll(3)}.',
+         'Delta', where(6, 8)),
     ]),
     ('Lane 4. Data and storage', [
         ('Data Flow and Storage Mental Model',
          touched('1.0a'),
-         'A link is written once and read thousands of times, and it can expire. The storage is shaped for reads, and a janitor job removes expired links (soft delete first, hard delete later). The expiry life cycle is taught in full here.',
-         'Home', where(1, 3)),
+         f'Posts are written once and read many times, so the store is shaped for reads: a timeline cache of 800 ids per reader, with the posts themselves stored once. Same mental model as {tll(1)}.',
+         'Delta', where(2, 3)),
         ('Single-Node Database Fundamentals',
          touched('1.8.1'),
-         f'A links table with the key as the primary key. The unique index is also the collision check: a duplicate-key error means "pick a new key", at most five times. Indexes themselves follow {ftl(4)}; the collision rule is new.',
-         'Home', where(1)),
+         f'Posts keyed by author and time so one author\'s recent posts are one range read. Indexes themselves follow {ftl(4)}.',
+         'Delta', where(1, 4)),
         ('Data Serialization, Encoding and Compression',
          touched('1.0b'),
-         'Base 62 turns a counter into a seven-character key (62 to the power of 7 is about 3.5 trillion keys). Click events are sent as small compact records. Base 62 is taught in full here.',
-         'Home', where(1, 4)),
+         f'Timeline entries are 8-byte ids, and a cursor is a small opaque token that carries a score and a post id. Same compact-record idea as {tll(4)}.',
+         'Delta', where(3, 5)),
         ('2.3 Scaling Databases and Distributed Storage',
          touched('2.3.3', '2.3.5', '2.3.10', '2.3.11'),
-         f'One primary, a standby and a read replica. Sharding is not needed at this size, and Step 2 shows the math. Unique visitors use HyperLogLog, and click history goes to a columnar store; both are taught in full here. Replication follows {ftl(6)}.',
-         'Home', where(2, 4)),
+         'Taught in full here: two sharded tables for the follow graph (who follows me, whom I follow), 256 virtual shards, hot-user handling, and sharding posts by author. Schema changes use expand then contract.',
+         'Home', where(2, 4, 8)),
     ]),
     ('Lane 5. Application and machine', [
         ('Science of Backend Language Frameworks',
          touched('1.9.0'),
-         'Not chosen by speed. The hot path waits on the cache and the network, not on the language, so any mainstream backend framework works and the team picks the one it knows.',
+         'Not chosen by speed. The hot paths wait on the cache and the network, not on the language, so the team picks a mainstream framework it knows.',
          'Not needed', 'Reason in the decision column'),
         ('Frontend and Design System Fundamentals',
          touched('1.9.0'),
-         'The visible product is one form and a redirect. There is no design system, no client state and no rendering path worth a lesson. FoodTown already teaches the frontend side.',
+         'The client is a scrolling list that asks for the next page by cursor. There is no design system or rendering lesson worth adding; FoodTown already covers the frontend side.',
          'Not needed', 'Reason in the decision column'),
         ('Technology Stack Selection',
          touched('1.9.0', '2.3.1'),
-         f'Each part is chosen by its access pattern: a relational primary for unique keys, an in-memory cache for hot reads, a commit log for click events, a columnar store for analytics. Same method as {ftl(1)}.',
-         'Delta', where(1, 2, 4)),
+         f'Each part by access pattern: a sharded store for posts and edges, an in-memory cache for timelines, a queue for fan-out, object storage and a CDN for media. Same method as {tll(1)}.',
+         'Delta', where(1, 2, 6)),
         ('Operating Systems and Concurrency Basics',
          touched('1.7.5', '1.7.6'),
-         f'The first load test failed at 12,000 reads a second because the cache connection pool held only 2 connections; raising it to 32 fixed it. Pool and thread limits follow {ftl(5)}.',
-         'Delta', where(5)),
+         f'The skewed load test found an exhausted connection pool to the post store (50 raised to 200, with a bulkhead per dependency). Pool limits follow {tll(5)}.',
+         'Delta', where(7, 8)),
     ]),
     ('Lane 6. Networking and traffic', [
         ('Networking (DNS, TCP and UDP, TLS, proxies, HTTP/3, real-time)',
          touched('1.0.1', '1.0.2', '1.0.3', '1.0.4', '1.0.5'),
-         f'A short domain name is the product, so DNS and TLS are on the critical path and are shared with {ftl(2)}. Real-time networking is not needed, because nothing is pushed to the browser after the redirect.',
-         'Delta', where(2, 5)),
+         f'Phones talk to a gateway over TLS, and pushes use the phone makers\' own channels. DNS and TLS work as in {tll(2)}. Real-time sockets are not used, because the feed refreshes on open or pull.',
+         'Delta', where(6)),
         ('2.2 Traffic Ingress, Edge and Load Balancing',
          touched('2.2.3', '2.2.5', '2.2.7', '2.2.8'),
-         f'A managed layer 7 load balancer spreads traffic over three zones, with shallow health checks. A token bucket limits creates. Browser caching of a 301 is traded against exact click counts. Layout follows {ftl(5)}; the token bucket is new.',
-         'Delta', where(2, 3, 5)),
+         'The CDN is taught in full here: immutable media files, three image sizes, cache keys and signed links. Layer 7 load balancing and rate limits follow earlier projects.',
+         'Home', where(6, 8)),
     ]),
     ('Lane 7. Distributed foundations, caching and messaging', [
         ('2.1 Distributed Systems Foundations',
          touched('2.1.3', '2.1.4', '2.1.5', '2.1.6', '2.1.7'),
-         f'Capacity and availability math is done in Step 5. Counts and replica reads accept eventual consistency; key creation does not, because two links must never share a key. Same reasoning as {ftl(6)}.',
-         'Delta', where(2, 5)),
+         f'Capacity math in the problem note and Step 8. A feed may be a few seconds stale, but a post must never be lost. Same reasoning as {tll(2)}.',
+         'Delta', where(0, 2, 8)),
         ('2.4 Distributed Caching and Locking',
          touched('2.4.1', '2.4.2', '2.4.3', '2.4.4'),
-         f'Cache in front of a read replica, with defences against stampede, penetration and avalanche for hot keys. A distributed lock is not needed, because the unique index decides the winner. Builds on {ftl(4)}.',
-         'Delta', where(2, 3)),
+         'Taught in full here: the timeline cache as the main read path, rebuild on loss with a cap per shard, hot post lists, single-flight reads and pre-warming for celebrity posts.',
+         'Home', where(2, 3, 7, 8)),
         ('2.5 Messaging, Queues and Stream Processing',
          touched('2.5.1', '2.5.3', '2.5.4', '2.5.5'),
-         f'A commit log carries click events. Delivery is at least once, and counts are deduplicated. Window counts handle late events. The same ideas as {ftl(7)}, applied to counting instead of orders.',
-         'Delta', where(4)),
+         'Taught in full here: a fan-out queue with an outbox, idempotent inserts, retries with full jitter, a retry budget, a dead-letter queue, and backpressure with two lanes (live and backfill).',
+         'Home', where(2, 4, 7)),
     ]),
     ('Lane 8. Resilience, observability and operations', [
         ('2.6 Resilience and Fault Tolerance',
          touched('2.6.1', '2.6.2', '2.6.4', '2.6.5', '2.6.6'),
-         f'Timeouts, bounded retries and a circuit breaker around the cache, proved by five failure drills. One region only, so multi-region active-active is not needed (the lens for this project). Compare {ftl(12)}.',
-         'Delta', where(5)),
+         f'Timeouts, bounded retries, a circuit breaker and graceful degradation (pull on open when a cache shard is gone), proved by a shard-kill phase in the load test. One region only; multi-region is left to {ftl(12)}.',
+         'Delta', where(7, 8)),
         ('2.7 Observability, Deployment and Operations',
          touched('2.7.1', '2.7.4', '2.7.5', '2.7.6'),
-         f'RED and USE metrics, an SLO of 99.95 percent against a promise of 99.9 percent, burn-rate alerts, deep and shallow health probes, and a canary release. Follows {ftl(13)}.',
-         'Delta', where(5)),
+         'Fan-out lag and freshness are the two reader-facing metrics, with burn-rate alerts on the error budget. Autoscaling uses queue lag for workers, not CPU. Canary and deep and shallow probes as in Step 8.',
+         'Delta', where(7, 8)),
     ]),
     ('Lane 9. Cloud, containers and infrastructure', [
         ('Cloud: Linux, Containers and Cloud Basics',
          touched('1.12.1', '1.12.2', '1.12.3', '1.12.4'),
-         f'Cloud lens: a single region with three zones and a managed load balancer. App servers run as containers on plain managed compute. Compare {ftl(8)}.',
-         'Delta', where(5)),
+         f'Cloud lens: managed services on AWS, one region with three zones. App servers run as containers. Compare {tll(5)}.',
+         'Delta', where(8)),
         ('Cloud: Cloud Fundamentals, IaC and FinOps',
          touched('1.15.1', '1.15.5', '1.15.8'),
-         f'The layout is described as code. Cost is about 5,030 dollars a month, or 0.48 dollars per million redirects, and the levers bring it to about 3,965. Method as in {ftl(14)}.',
-         'Delta', where(5)),
+         f'The layout is code. Cost is about 70,000 dollars a month, or 0.7 cent per active user, and a saving menu brings it to about 56,500. Method as in {ftl(14)}.',
+         'Delta', where(8)),
         ('Cloud: Containers and Orchestration',
          touched('1.18.1', '1.18.3', '1.18.4'),
-         f'Containers and managed orchestration with autoscaling are enough. No service mesh and no custom operators, because there is one service. The full orchestration lesson is {ftl(8)}.',
-         'Delta', where(5)),
+         f'Managed orchestration with autoscaling on latency and queue lag is enough. The full lesson is {ftl(8)}.',
+         'Delta', where(8)),
         ('Cloud: AWS Core Services and provider map',
          touched('1.19.1', '1.19.3', '1.19.9'),
-         'The design is provider neutral, and every part has a close equivalent on each large cloud. The provider map from FoodTown applies unchanged, so it is not repeated.',
+         'The design is provider neutral and the provider map from FoodTown applies unchanged, so it is not repeated.',
          'Not needed', 'Reason in the decision column'),
     ]),
     ('Lane 10. Testing and delivery', [
         ('Testing and Load Testing for Backend Systems',
          touched('1.14.4', '1.14.5', '1.14.6'),
-         f'Testing lens: a simple load test with a soak run, plus five failure drills and a canary in production. The load test found two real faults. Method as in {ftl(13)}.',
-         'Delta', where(5)),
+         f'Testing lens: a skewed load test in five phases (warm up, steady, peak, celebrity burst, kill a shard), probes for freshness and deletes, and game days. The first run failed on purpose. Method as in {tll(5)}, with skew added.',
+         'Delta', where(7, 8)),
         ('CI/CD, release strategies and environments (shared)',
          touched('1.1.5', '1.15.6', '1.14.8'),
-         f'Pipeline stages with quality gates, a canary release, and expand-then-contract schema changes so the database never breaks the running code. Follows {ftl(13)}.',
-         'Delta', where(5)),
+         f'Pipeline gates, a canary compared against the old build, feature flags for the ranker, and two-step migrations. Follows {tll(5)}.',
+         'Delta', where(5, 8)),
     ]),
 ]
 
@@ -221,26 +221,26 @@ def p(t): return f'<p>{t}</p>'
 def B(t): return f'<b>{E(t)}</b>'
 
 
-parts = ['<h1>Project 2 Lane Sheet: TinyLink, a URL Shortener and Paste Service</h1>']
-parts.append(p(f'{B("Series:")} Project &nbsp;|&nbsp; {B("Problem:")} <a href="{DOC}{P2[0]}/edit">TinyLink</a> &nbsp;|&nbsp; '
-               f'{B("Purpose:")} show, for every Master Outline topic, what TinyLink decided and where the note teaches it'))
+parts = ['<h1>Project 3 Lane Sheet: ChirpLine, a Social Feed</h1>']
+parts.append(p(f'{B("Series:")} Project &nbsp;|&nbsp; {B("Problem:")} <a href="{DOC}{P3[0]}/edit">ChirpLine</a> &nbsp;|&nbsp; '
+               f'{B("Purpose:")} show, for every Master Outline topic, what ChirpLine decided and where the note teaches it'))
 parts.append('<h2>Why this sheet exists</h2>')
 parts.append(p('Rule A of the Project Plan says a project may be called Written only when its lane sheet is complete. '
                'A lane sheet is a table with one row per outline topic, grouped under ten lane headings. '
                '(That is, it is the proof that this project looked at every topic of the course and either taught it, adapted it, or explained why it is not needed.)'))
-parts.append(p(f'{B("Home")} means the topic is taught in full in this project. {B("Delta")} means the topic is taught in the FoodTown note, and this project keeps the same idea with a stated difference. '
+parts.append(p(f'{B("Home")} means the topic is taught in full in this project. {B("Delta")} means the topic is taught in the FoodTown or TinyLink note, and this project keeps the same idea with a stated difference. '
                f'{B("Not needed")} means the topic does not apply here, and the reason is written in the decision column. '
                '(By this I mean: Home is a full lesson, Delta is a short adaptation of a lesson you already read, and Not needed is a reasoned skip.)'))
 parts.append('<h2>The result in numbers</h2>')
 parts.append(table(['Measure', 'Count', 'What it means'], [
     ['Rows on the sheet', str(total), 'One row for each outline topic named in the lane list of the Project Plan.'],
-    ['Home', str(n_home), 'Taught in full here: base 62 keys, collision handling, link expiry, HyperLogLog and columnar counting.'],
-    ['Delta', str(n_delta), 'Same idea as the FoodTown note, with the difference written in the row.'],
+    ['Home', str(n_home), 'Taught in full here: cursor pagination, sharded follow graph, CDN and media, timeline caching, queues and backpressure.'],
+    ['Delta', str(n_delta), 'Same idea as the FoodTown or TinyLink note, with the difference written in the row.'],
     ['Not needed', str(n_not), 'Skipped on purpose, with a reason in the row.'],
 ], [200, 60, 388]))
-parts.append(p(f'{B("Lenses of this project.")} Cloud lens: a single region with three zones and a managed load balancer. '
-               'Testing lens: a simple load test plus five failure drills. '
-               f'{B("Mechanisms that only TinyLink teaches:")} key generation and base 62, collision handling, expiry, a token bucket on creates, and counting with HyperLogLog.'))
+parts.append(p(f'{B("Lenses of this project.")} Cloud lens: managed AWS services, one region with three zones, autoscaling on latency and queue lag. '
+               'Testing lens: a skewed load test with a shard kill, plus game days. '
+               f'{B("Mechanisms that only ChirpLine teaches:")} fan-out on write and read, the celebrity hybrid, the timeline cache, the follow graph, cursor pagination and the CDN.'))
 for title, rows_ in LANES:
     parts.append(f'<h2>{E(title)}</h2>')
     parts.append(table(['Outline topic', 'Topics touched', "This project's decision", 'Type', 'Where'],
@@ -253,7 +253,7 @@ CSS = ('body,p,td,th,li{font-family:Arial;font-size:11pt}p{line-height:1.35}h1{b
        'h2{background:#F2F5FA;border-left:4.5pt solid #47546B;padding:4pt 8pt;font-size:14pt;color:#1E293B;font-family:Arial}'
        'table{width:648pt;border-collapse:collapse}th{background:#47546B;color:#fff;font-weight:bold;padding:4pt;border:1px solid #cbd5e1;font-size:10pt}'
        'td{padding:4pt;border:1px solid #cbd5e1;font-size:10pt;vertical-align:top}td.a{background:#FFFFFF}td.b{background:#F2F5FA}a{color:#1155CC}')
-doc = ('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Project 2 Lane Sheet: TinyLink</title><style>' + CSS +
+doc = ('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Project 3 Lane Sheet: ChirpLine</title><style>' + CSS +
        '</style></head><body>' + ''.join(parts) + '</body></html>')
 open(OUT, 'w', encoding='utf-8').write(doc)
 print('rows', total, 'home', n_home, 'delta', n_delta, 'not', n_not, 'bytes', len(doc))
