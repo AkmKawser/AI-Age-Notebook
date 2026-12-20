@@ -683,6 +683,41 @@ def elbow_arrow(
     </g>'''
 
 
+def bridge_badge(
+    cx: float,
+    cy: float,
+    direction: str,
+    folder_label: str,
+    detail: str = "",
+    w: float = 152,
+    h: float = 54,
+) -> str:
+    """Dashed external Cross-Topic Bridge badge (Rule 97 Tier 1: 'in' / 'out')."""
+    is_in = direction.lower() == "in"
+    stroke = "#0284C7" if is_in else "#7C3AED"
+    fill = "#F0F9FF" if is_in else "#FAF5FF"
+    tag = "← DEPENDS ON" if is_in else "FEEDS INTO →"
+    x, y = cx - w / 2, cy - h / 2
+    detail_svg = (
+        f'<text x="{cx}" y="{y + 44}" text-anchor="middle" font-family=\'{FONT}\' '
+        f'font-size="11" font-weight="600" fill="{COLORS["muted"]}">{detail}</text>'
+        if detail
+        else ""
+    )
+    lbl_y = y + 30 if detail else y + 36
+    return (
+        f'<g>'
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" '
+        f'fill="{fill}" stroke="{stroke}" stroke-width="2" stroke-dasharray="6 4"/>'
+        f'<text x="{cx}" y="{y + 15}" text-anchor="middle" font-family=\'{FONT}\' '
+        f'font-size="9.5" font-weight="800" fill="{stroke}">{tag}</text>'
+        f'<text x="{cx}" y="{lbl_y}" text-anchor="middle" font-family=\'{FONT}\' '
+        f'font-size="12" font-weight="700" fill="{COLORS["ink"]}">{folder_label}</text>'
+        f'{detail_svg}'
+        f'</g>'
+    )
+
+
 async def render_alex_xu_specs(
     specs: Iterable[Tuple[str, Tuple[str, int, int]]], out_dir: Path
 ) -> None:
