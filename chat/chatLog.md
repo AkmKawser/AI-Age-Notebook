@@ -5918,3 +5918,8 @@ This file records the chronological session log of all user requests, architectu
   - Fixed `Cross-Topic Connections` placement and `Pages -> Landscape` (`792x612pt`) on `02. Operating Systems` and `0.0 HLD - Overview`, standardized `4. Lens 1 — Follow ...` headings across Overviews (including `03. Networking`), and deleted temporary scratch scripts/JSONs.
   - Verified with `audit_all_overviews.py`: `FINAL_AUDIT_ALL_OK=True` across all 14 Overview Google Docs (`01.`–`12.` Fundamentals, `3. Projects`, and `0.0 HLD - Overview`).
 - **Agent Response**: Confirmed `FINAL_AUDIT_ALL_OK=True`, listed all 5 System Design Lenses from `Rule 97`, and confirmed all reusable scripts are committed while temporary scratch files are removed.
+
+### 2026-12-20 — Project 3, lane sheet
+- **User Request**: Keep doing the project (standing instruction). Rule A: every project needs a complete lane sheet.
+- **Agentic Log**: Built `engine/scripts/gdocs_notes/build_p3_lanesheet_html.py` from the Project 2 template (28 rows: 5 Home, 20 Delta, 3 Not needed, 11 tables). Uploaded to the Project 3 folder as a Google Doc, then applied landscape page and column widths in one guarded batch (54 requests, errors none).
+- **Agent Response**: Project 3 Lane Sheet: ChirpLine created in the Project 3 Drive folder. Home topics: cursor pagination, follow graph sharding, CDN, timeline caching, queues and backpressure.
