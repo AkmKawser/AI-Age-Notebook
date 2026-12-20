@@ -6063,3 +6063,12 @@ This file records the chronological session log of all user requests, architectu
   - Styled strictly per `Rule 56`, `Rule 83` (Blue `#1D4ED8` inline bracketed definitions), `Rule 50`, and `Rule 44` (blank spacer line after table).
   - Temporary scratch script deleted.
 - **Agent Response**: Confirmed the 9-row Domains/TLDs/DNS Providers table added right after the Hosting table in `2. The concept in detail`.
+
+
+### 2026-12-21 — Added Monthly & Yearly Approx Cost Columns to Hosting and Domains Tables (`0.5 Domain, DNS & Web Hosting`)
+- **User Request**: Add approximate monthly and yearly cost for every row in both the Hosting and Domains tables.
+- **Agentic Log**:
+  - Added column 5 (`Approx Cost (Mo / Yr)`) to both `All Types of Web & Cloud Hosting (Complete Provider Map)` (14 rows incl. header, widths `[108, 148, 152, 134, 106]` = `648pt`) and `All Types of Domains, TLDs & DNS Providers (Complete Map)` (10 rows incl. header, widths `[110, 154, 144, 134, 106]` = `648pt`) in `0.5 Domain, DNS & Web Hosting` (`1rSOY_vtRbSOjVbNGc13C1Ry_IIlnHnGY4VXMNAP5k_4`).
+  - Styled strictly per `Rule 56`, `Rule 50` (two-pass live cell indices), and `Rule 83` (Blue `#1D4ED8` inline parentheses).
+  - Temporary scratch script deleted.
+- **Agent Response**: Confirmed `Approx Cost (Mo / Yr)` added to all rows of both tables at `648pt` Landscape width.
