@@ -5954,3 +5954,13 @@ This file records the chronological session log of all user requests, architectu
   - Populated `0.0 CI/CD & Deployment - Overview` and `0.0 DevOps & SRE - Overview` (full `Rule 97` 5-Lens + 2-Tier Cross-Topic standard), updated `11. SDLC` (`0.1`–`0.2` directory), `14. Cloud Computing`, and `0.0 HLD - Overview`, and synced `System Design — Master Outline & Document Directory` + `.docx`.
   - Ran `engine/scripts/gdocs_notes/audit_all_overviews.py` across all 16 Overview Google Docs: `FINAL_AUDIT_ALL_OK=True`.
 - **Agent Response**: Confirmed all folder/doc creations, Master Outline & `.docx` sync, and `16/16` Overview audit pass.
+
+
+### 2026-12-21 — Completed `0.5 Domain, DNS & Web Hosting` (22-Step Study Note)
+- **User Request**: Complete `0.5 Domain, DNS & Web Hosting`.
+- **Agentic Log**:
+  - Rendered and pushed 10 bespoke Alex Xu diagrams (`dh_01.png`–`dh_10.png`) via `engine/scripts/gdocs_notes/build_domain_hosting_diagrams.py` (fixed globe labels and elbow-arrow label placement after visual inspection).
+  - Published the complete 22-step study note (`1. Concept Buildup: From Zero to Scale` through `22. References`) to `0.5 Domain, DNS & Web Hosting` (`1rSOY_vtRbSOjVbNGc13C1Ry_IIlnHnGY4VXMNAP5k_4`) under `kawserreading@gmail.com` via `engine/scripts/gdocs_notes/publish_domain_hosting_22step.py`.
+  - Applied shaded Navy `HEADING_1` banner and verified with `note_quality_gate.py`: `[GATE PASS] t.0: H2=22, imgs=10 (500pt Landscape), tables=648pt, Landscape=True`.
+  - Updated Master Outline row `1.15.11` from `Doc Created` to `Written`, exported `System Design — Master Outline & Document Directory.docx` (Rule 90), and removed all temporary scratch scripts.
+- **Agent Response**: Confirmed `0.5 Domain, DNS & Web Hosting` passed `note_quality_gate.py` (`22` steps, `10` Alex Xu diagrams, `648pt` tables, Landscape) and Master Outline sync.
