@@ -1344,3 +1344,11 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
   - Place directly beneath the italic `Diagram N:` caption and the `#E0F2FE` `How to read Diagram N:` quick-scan block (**Rule 88**).
   - Style the `Diagram N Description:` paragraph with `11pt` Arial (`#1E293B`), subtle `#F8FAFC` background shading with a `3.5pt` `#64748B` left accent bar, **Bold Indigo `#302E82`** lead-in (`Diagram N Description:`, **Rule 64**), and **Blue `#1D4ED8`** inline bracketed definitions (**Rule 83**).
 - **Enforcement**: Applies together with **Rules 47, 63, 82, 83, and 88**. Every diagram in every new or updated note MUST have its own `Diagram N Description:` block; never skip a diagram.
+
+
+### Rule 101: Center-Aligned Tab Title Banner Standard (Style B + Yellow Subtitle, Category C)
+
+- **Directive**: Every note tab's `HEADING_1` title banner across `Fundamentals`, `HLD`, `Projects`, and `Step by Step` notes MUST be **center-aligned (`CENTER`)** using **Style B (Soft Blue Tint + Top & Bottom Navy Bars)** with a **yellow-styled subtitle** directly beneath it.
+- **Exact Design Tokens**:
+  - **Title (`HEADING_1`)**: `alignment: CENTER`, `22pt` Bold `#1F3B8A` (`rgb(0.1216, 0.2314, 0.5412)`), paragraph shading `#EFF6FF` (`rgb(0.9412, 0.9725, 1.0)`), `borderTop`: `3pt` solid `#1F3B8A`.
+  - **Subtitle Line (Folder · Note Type)**: `alignment: CENTER`, `11pt` Bold dark gold `#854D0E` (`rgb(0.5216, 0.3020, 0.0549)`) with **`#FFF59D` yellow text highlighter** (`rgb(1.0, 0.9608, 0.6157)`), paragraph shading `#EFF6FF`, `borderBottom`: `3pt` solid `#1F3B8A`, `spaceBelow: 10pt`.
