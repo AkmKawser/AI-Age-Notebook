@@ -5923,3 +5923,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Keep doing the project (standing instruction). Rule A: every project needs a complete lane sheet.
 - **Agentic Log**: Built `engine/scripts/gdocs_notes/build_p3_lanesheet_html.py` from the Project 2 template (28 rows: 5 Home, 20 Delta, 3 Not needed, 11 tables). Uploaded to the Project 3 folder as a Google Doc, then applied landscape page and column widths in one guarded batch (54 requests, errors none).
 - **Agent Response**: Project 3 Lane Sheet: ChirpLine created in the Project 3 Drive folder. Home topics: cursor pagination, follow graph sharding, CDN, timeline caching, queues and backpressure.
+
+### 2026-12-20 — Project 4, problem note (PingChat, chat and messaging)
+- **User Request**: Keep doing the project (standing instruction). Project 3 is complete, so start Project 4.
+- **Agentic Log**: Created Drive folder "Project 4 - Chat and Messaging". Built `build_p4_diagrams.py` (3 Alex Xu diagrams, viewed, pushed, raw URLs 200) and photo `sbs_p4_1_telegraph.jpg` (Tokyo Central Telegraph Office, NTT Public Corporation, public domain). Built `build_p4_problem_html.py` (7 tables, 4 images), uploaded as a Google Doc, formatted in 2 guarded batches (257 requests, errors none), verified: landscape, 7 tables, 4 images, no em dashes.
+- **Agent Response**: Problem note written with requirements, numbers (50M users, 20M connections, 23k msg/s, 250 gateways, 670k heartbeats/s), API, first design (polling) and an 8-step roadmap (polling, connections, order, delivery, groups, presence, encryption, ship and prove). Roadmap rows are Planned.
