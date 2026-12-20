@@ -5901,3 +5901,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Continue the project (standing instruction: keep working through the Project plan without stopping).
 - **Agentic Log**: Built 3 Alex Xu style diagrams (lag ladder, retry/breaker/dead-letter, delete and unfollow) plus a circuit-breaker panel photo (Shawn from Airdrie, CC BY-SA 2.0). Wrote Step 7 (18 tables, 4 images), uploaded to the Project 3 Drive folder, formatted with 4 guarded batches (all errors empty), verified (page 792x612, tables 18 = fills 18 = blank 18, imgs 4, em 0), and swapped roadmap row 7 to Written. No Master Outline rows were added or edited.
 - **Agent Response**: Step 7 complete. Next is Step 8 (Ship and prove), then the Project 3 lane sheet. The Drive folder still shows as "Interview"; numbers and history are illustrative.
+
+### 2026-12-20 — Project 3, Step 8 (ship and prove)
+- **User Request**: Keep doing the project (standing instruction): write Project 3 Step 8.
+- **Agentic Log**: Wrote the Step 8 body (skewed load test, autoscaling, deploy pipeline and canary, migrations, cost, final review, interview answer), built `build_p3s8_html.py` (24 tables, 4 images), uploaded as a Google Doc into the Project 3 folder, applied the 4 guarded format batches (all `errors: []`), verified (page 792x612, tables 24 = fills 24 = blank 24, imgs 4, em 0), and swapped roadmap row 8 in the P3 problem note from Planned to Written. All eight rows of the Project 3 roadmap now read Written. No missing outline topics, so nothing was added under Rule 98.
+- **Agent Response**: Project 3 Step 8 is complete, which finishes Steps 1 to 8 of Project 3. Next: the Project 3 lane sheet, then Project 4 (chat and messaging).
