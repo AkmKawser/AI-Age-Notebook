@@ -28,26 +28,22 @@ def box(x, y, w, h, fill, stroke, lines):
 def fig_01_funnel():
     w, h = 900, 620
     parts = [T(450, 34, "The ranked feed is a funnel: many candidates in, one short page out", 17, 700, SLATE)]
-    # sources
-    parts.append(box(40, 80, 250, 80, LGR, GREEN, [("Timeline cache", 14, 700), ("800 post ids (pushed)", 12, 400)]))
-    parts.append(box(40, 190, 250, 80, LPU, PURPLE, [("Celebrity store", 14, 700), ("up to 50 authors x 20 posts", 12, 400)]))
-    parts.append(arrow(292, 120, 358, 175, "", GREEN))
-    parts.append(arrow(292, 230, 358, 205, "", PURPLE))
-    parts.append(box(360, 140, 200, 100, YEL, YST, [("Candidates", 14, 700), ("about 850 post ids", 12, 400), ("merged, no repeats", 12, 400)]))
-    parts.append(arrow(562, 190, 618, 190, "", SLATE))
-    parts.append(box(620, 120, 240, 140, LBL, BLUE, [("Ranker", 14, 700), ("score = affinity x weight", 12, 400), ("x freshness", 12, 400), ("about 25 ms for 850 posts", 12, 400)]))
-    # feature stores
-    parts.append(box(620, 300, 240, 70, LOR, ORG, [("Post stats cache", 13, 700), ("likes, replies, age", 12, 400)]))
-    parts.append(box(350, 300, 240, 70, LOR, ORG, [("Affinity cache", 13, 700), ("top 100 authors per reader", 12, 400)]))
-    parts.append(arrow(740, 298, 740, 262, "", ORG))
-    parts.append(arrow(592, 335, 700, 262, "", ORG))
-    parts.append(arrow(740, 262, 740, 262, "", ORG)) if False else None
-    # output
-    parts.append(box(40, 400, 250, 80, LGR, GREEN, [("Snapshot", 14, 700), ("top 200 ids, kept 10 min", 12, 400)]))
-    parts.append(arrow(740, 262, 292, 435, "", BLUE, dashed=True))
-    parts.append(arrow(292, 440, 358, 440, "", SLATE))
-    parts.append(box(360, 400, 250, 80, LBL, BLUE, [("Page 1", 14, 700), ("20 posts shown", 12, 400)]))
-    parts.append(pill(450, 535, 820, "850 candidates in, 200 kept, 20 shown: each stage is smaller and costs more per post", YEL, YST))
+    parts.append(box(40, 150, 240, 80, LGR, GREEN, [("Timeline cache", 14, 700), ("newest 300 of 800 ids", 12, 400)]))
+    parts.append(box(40, 260, 240, 80, LPU, PURPLE, [("Celebrity store", 14, 700), ("newest 3 posts per author", 12, 400)]))
+    parts.append(arrow(282, 190, 328, 235, "", GREEN))
+    parts.append(arrow(282, 300, 328, 285, "", PURPLE))
+    parts.append(box(330, 200, 200, 130, YEL, YST, [("Candidates", 14, 700), ("about 350 post ids", 12, 400), ("merged, no repeats", 12, 400)]))
+    parts.append(arrow(532, 265, 588, 265, "", SLATE))
+    parts.append(box(590, 200, 270, 130, LBL, BLUE, [("Ranker", 14, 700), ("score = affinity x weight", 12, 400), ("x freshness", 12, 400), ("about 10 ms for 350 posts", 12, 400)]))
+    parts.append(box(590, 70, 130, 70, LOR, ORG, [("Affinity cache", 13, 700), ("top 100 per reader", 11, 400)]))
+    parts.append(box(730, 70, 130, 70, LOR, ORG, [("Post stats cache", 13, 700), ("likes, replies, age", 11, 400)]))
+    parts.append(arrow(655, 142, 655, 198, "", ORG))
+    parts.append(arrow(795, 142, 795, 198, "", ORG))
+    parts.append(arrow(725, 332, 725, 398, "keep top 200", BLUE, label_dy=-6))
+    parts.append(box(590, 400, 270, 80, LGR, GREEN, [("Snapshot", 14, 700), ("top 200 ids, kept 10 min", 12, 400)]))
+    parts.append(arrow(588, 440, 552, 440, "", SLATE))
+    parts.append(box(300, 400, 250, 80, LBL, BLUE, [("Page 1", 14, 700), ("20 posts shown", 12, 400)]))
+    parts.append(pill(450, 535, 820, "350 candidates in, 200 kept, 20 shown: each stage is smaller and costs more per post", YEL, YST))
     parts.append(pill(450, 585, 820, "The cheap stage (cache read) sees every post; the costly stage (scoring) sees only candidates", LGR, GREEN))
     return wrap_svg("\n".join(parts), w, h, title=""), w, h
 
