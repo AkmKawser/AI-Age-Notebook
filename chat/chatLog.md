@@ -6081,3 +6081,12 @@ This file records the chronological session log of all user requests, architectu
   - Styled strictly per `Rule 56` (`#475469` Bold White headers, `#F2F5FA` zebra rows) and `Rule 50` (two-pass live cell indices).
   - Temporary scratch script deleted.
 - **Agent Response**: Confirmed both tables now have separate `Monthly Cost` and `Yearly Cost` columns at `648pt` Landscape width.
+
+
+### 2026-12-21 — Added `Rule 101` (Style B Centered Title Banner + Yellow Subtitle) & Applied to `0.5 Domain, DNS & Web Hosting`
+- **User Request**: Selected Style B (soft blue `#EFF6FF` tint + top/bottom `3pt` `#1F3B8A` Navy bars, center-aligned) with a yellow subtitle (`14. Cloud Computing · 22-Step Study Guide`).
+- **Agentic Log**:
+  - Added **`Rule 101: Center-Aligned Tab Title Banner Standard (Style B + Yellow Subtitle, Category C)`** to `chat/universal_rules.md`.
+  - Applied Style B centered `HEADING_1` + yellow-highlighted subtitle (`#FFF59D` bg, `#854D0E` bold text inside `#EFF6FF` strip with `3pt` `#1F3B8A` bottom bar) to `0.5 Domain, DNS & Web Hosting` (`1rSOY_vtRbSOjVbNGc13C1Ry_IIlnHnGY4VXMNAP5k_4`).
+  - Temporary scratch script deleted.
+- **Agent Response**: Confirmed `Rule 101` saved in `universal_rules.md` and applied live to `0.5 Domain, DNS & Web Hosting`.
