@@ -59,7 +59,7 @@ def d02_concept_in_detail():
         tier_box(24, 52, 412, 304, ""),
         tier_box(484, 52, 412, 304, ""),
         tools_box(230, 128, ["Registrar (Namecheap · Cloudflare)", "Nameservers (NS) & Zone File"], title="DOMAIN & DNS HALF"),
-        dns_icon(230, 258, "DNS Records"),
+        dns_icon(230, 258, "DNS"),
         arrow(230, 178, 230, 212, "resolves", COLORS["arrow_blue"], label_dx=42, label_dy=0),
         arrow(280, 258, 560, 258, "returns IP / CNAME", COLORS["arrow_green"], step=1),
         tools_box(690, 128, ["Shared · VPS · PaaS · Cloud", "Static (S3+CDN) · Containers"], title="WEB HOSTING HALF"),
@@ -125,15 +125,15 @@ def d06_parts_cooperate():
     parts = [
         tier_box(24, 52, 872, 346, ""),
         user_box(125, 152, show_browser=False, show_mobile=True, label="Browser Stub"),
-        arrow(220, 152, 310, 152, "1. query", COLORS["arrow_blue"], step=1),
+        arrow(220, 152, 310, 152, "1. query", COLORS["arrow_blue"]),
         cache_icon(380, 152, "Recursive", "ISP / 1.1.1.1"),
-        arrow(445, 152, 540, 152, "2. who handles .com?", COLORS["arrow_slate"], step=2),
+        arrow(450, 152, 545, 152, "2. .com?", COLORS["arrow_slate"]),
         dns_icon(610, 152, "Root (.)"),
-        arrow(610, 204, 610, 270, "3. ask .com", COLORS["arrow_purple"], step=3, label_dx=52, label_dy=0),
-        dns_icon(610, 322, "TLD (.com)"),
-        arrow(545, 322, 445, 322, "4. ask NS", COLORS["arrow_green"], step=4),
+        arrow(610, 204, 610, 270, "3. ask TLD", COLORS["arrow_purple"], label_dx=52, label_dy=0),
+        dns_icon(610, 322, "TLD"),
+        arrow(545, 322, 445, 322, "4. ask NS", COLORS["arrow_green"]),
         dns_icon(380, 322, "Auth NS"),
-        arrow(315, 322, 220, 210, "5. A record IP", COLORS["arrow_blue"], step=5, label_dx=-42, label_dy=10),
+        arrow(315, 322, 220, 210, "5. A record IP", COLORS["arrow_blue"], label_dx=-42, label_dy=10),
         tools_box(800, 236, ["TTL caches IP", "at Browser &", "Recursive", "Resolver"], title="Fast Cache"),
     ]
     return wrap_svg("\n".join(parts), w, h, title="Diagram 6: How DNS Parts Cooperate (Recursive Lookup)"), w, h
@@ -202,7 +202,8 @@ def d10_going_deeper():
         service_box(450, 165, "2. Stand Up New Host\nVerify via /etc/hosts", w=200, h=64),
         arrow(555, 165, 650, 165, "cutover", COLORS["arrow_green"], step=2),
         service_box(760, 165, "3. Update A/CNAME\nRaise TTL back", w=190, h=64),
-        elbow_arrow([(760, 202), (760, 272), (155, 272), (155, 202)], "keep old host warm for 48h (instant rollback)", COLORS["arrow_purple"], dashed=True),
+        elbow_arrow([(760, 202), (760, 276), (155, 276), (155, 202)], "", COLORS["arrow_purple"], dashed=True),
+        f'<text x="458" y="266" text-anchor="middle" font-family=\'-apple-system, "Segoe UI", Helvetica, Arial, sans-serif\' font-size="13" font-weight="700" fill="{COLORS["arrow_purple"]}">keep old host warm for 48h (instant rollback)</text>',
     ]
     return wrap_svg("\n".join(parts), w, h, title="Diagram 10: Zero-Downtime Hosting Migration With TTL Strategy"), w, h
 
