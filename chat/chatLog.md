@@ -6025,3 +6025,13 @@ This file records the chronological session log of all user requests, architectu
   - Upgraded `engine/scripts/gdocs_notes/note_quality_gate.py` (`postpublish_verify`) to fail immediately on: **(1)** any inline image mixed with text inside a paragraph, **(2)** consecutive duplicate/stacked image paragraphs, and **(3)** inline image count != `Diagram N:` caption count.
   - Verified `0.5` with upgraded `note_quality_gate.py`: `FINAL_IMAGE_COUNT=10`, `[GATE PASS] t.0: H2=22, imgs=10 (500pt Landscape), tables=648pt, Landscape=True`.
 - **Agent Response**: Explained the exact root cause, confirmed fix (`10/10` diagrams cleanly matched to captions), and confirmed the permanent guard added to `note_quality_gate.py`.
+
+
+### 2026-12-21 — Restored `0.1 Networking & DNS` & Synced All Related Files
+- **User Request**: Keep DNS in Networking; restore the `0.1 Networking & DNS` note, its name, and check/update all related files.
+- **Agentic Log**:
+  - Renamed Drive file `1FIkXAnUikT5vjhoUpWFikbFArUzD5GZ0RM0kQwH0uWo` back to **`0.1 Networking & DNS`** and restored its H1 heading.
+  - Restored all `5` DNS blocks (`Stage 2` + `Diagram 2` `networking_05_dns_hierarchy.png` at `500x264.2pt` + `#E0F2FE` `How to read Diagram 2:`, `11.2 DNS Hierarchy & Record Types`, `systemd-resolved` hash map, `EDNS Client Subnet (ECS)`, and `UDP port 53` Q&A) using separate `replaceAllText` vs. index-based batches, with `Rule 83` Blue `#1D4ED8` inline definitions and `Rule 64` Bold Indigo `#302E82` lead-ins.
+  - Synced `0.0 03. Networking - Overview` (`1FZRml8bP4Osn88Qv3q03KWY3rqo0aqSCf1bhY-tlmsg`), `System Design — Master Outline & Document Directory` (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`), exported `.docx` (`Rule 90`), and updated `engine/scripts/gdocs_notes/networking_docs_map.json`.
+  - Verified live: `Title: 0.1 Networking & DNS`, `IMGS_IN_01: 5`, `HAS_11_2: True`, `HAS_ST2: True`.
+- **Agent Response**: Confirmed full restoration and sync of `0.1 Networking & DNS` and all related files.
