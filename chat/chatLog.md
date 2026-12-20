@@ -5987,3 +5987,13 @@ This file records the chronological session log of all user requests, architectu
   - Resized Diagram 1 (`kix.8i3t3m3va36p`) to `500 x 195.7 pt` to satisfy `Rule 49`.
   - Verified with `note_quality_gate.py`: `[GATE PASS] t.0: H2=22, imgs=10 (500pt Landscape), tables=648pt, Landscape=True`.
 - **Agent Response**: Confirmed `Rule 100` saved in `universal_rules.md`, all 10 detailed diagram descriptions added to `0.5 Domain, DNS & Web Hosting`, and gate verification passed.
+
+
+### 2026-12-21 — Consolidated DNS From `0.1 Networking & DNS` Into `0.5 Domain, DNS & Web Hosting`
+- **User Request**: Approved integrating the 5 unique DNS items from `0.1 Networking & DNS` into `0.5 Domain, DNS & Web Hosting` and trimming the duplicate deep DNS sections in `0.1 Networking & DNS`.
+- **Agentic Log**:
+  - Integrated into `0.5 Domain, DNS & Web Hosting` (`1rSOY_vtRbSOjVbNGc13C1Ry_IIlnHnGY4VXMNAP5k_4`): **(1)** UDP port 53 vs. TCP fallback (`Section 20` table), **(2)** EDNS Client Subnet / ECS & **(3)** Tokyo→Virginia `~180ms` vs. `~10ms` Edge PoP latency math (`Section 16`), **(4)** resolver cache hash map `(domain, record_type) -> now + TTL` + `dig +trace` (`Section 13`), and **(5)** Python `socket.gethostbyname` + negative test `test_dns_rejects_invalid_domain` (`Sections 14–15`), styled with `#1D4ED8` blue inline definitions, `#302E82` bold indigo lead-ins, and `Consolas` code cards.
+  - Replaced the `3` duplicate deep DNS blocks in `0.1 Networking & DNS` (`1FIkXAnUikT5vjhoUpWFikbFArUzD5GZ0RM0kQwH0uWo`: `Stage 2`, `11.2`, and `Section 20` UDP-53 Q&A) with concise cross-links pointing to `14. Cloud Computing / 0.5 Domain, DNS & Web Hosting`.
+  - Verified `0.5` with `note_quality_gate.py`: `[GATE PASS] t.0: H2=22, imgs=10 (500pt Landscape), tables=648pt, Landscape=True`.
+  - Deleted temporary scratch script.
+- **Agent Response**: Confirmed all 5 unique DNS items migrated, 3 duplicate blocks trimmed in `0.1 Networking & DNS`, and `note_quality_gate.py` passed.
