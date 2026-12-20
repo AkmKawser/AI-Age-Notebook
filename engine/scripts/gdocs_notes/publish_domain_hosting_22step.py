@@ -359,7 +359,7 @@ def main() -> None:
             print(f"[Progress] {idx + 1}/{len(ITEMS)} blocks published...", flush=True)
 
     # 4. Post-publish Quality Gate (Rule 94)
-    postpublish_verify(DOC_ID, tab_id, allow_non_22_exception=False)
+    postpublish_verify(DOC_ID, tab_id)
     print(f"[DONE] 0.5 Domain, DNS & Web Hosting ({DOC_ID}) passed ALL Rule 94 checks!")
 
 
