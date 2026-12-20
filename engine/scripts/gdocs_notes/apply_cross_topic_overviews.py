@@ -95,10 +95,24 @@ OVERVIEWS = [
         "12. Cloud Computing (deploying containers to Kubernetes/AWS) and 2.7 HLD Observability, Deployment & Operations.",
     ),
     (
-        "12. Cloud Computing",
+        "12. CI/CD & Deployment",
+        "1WkfDTwRrOznKPdpYIyuPozaSOr7Jdt-ASE2K0ZXESR4",
+        "ov_12_cicd_map.png", 600.0, 264.0,
+        "10. Testing (unit, contract, and k6 load gates) and 11. SDLC (Agile sprint increments ready to ship).",
+        "13. DevOps & SRE (IaC, DevSecOps, monitoring) and 14. Cloud Computing (Kubernetes, AWS, and hosting targets).",
+    ),
+    (
+        "13. DevOps & SRE",
+        "1MEGXO9gh20BgcF_6vlXitxiVbo51yk1Ew3HkvqCr8qE",
+        "ov_13_devops_map.png", 600.0, 264.0,
+        "12. CI/CD & Deployment (build artifacts and release triggers) and 07. Security & IAM (least-privilege policies).",
+        "14. Cloud Computing (AWS/GCP/Kubernetes execution) and 2.7 HLD Observability, Deployment & Operations.",
+    ),
+    (
+        "14. Cloud Computing",
         "1MtjaUkBRzzyHvypGchm-SQ9MtaR54cjkPSEi7w7RLNk",
         "ov_12_cloud_map.png", 600.0, 264.0,
-        "02. Operating Systems (Linux containers), 03. Networking (VPCs, DNS, ALB), 07. Security (IAM), and 11. SDLC (CI/CD).",
+        "12. CI/CD & Deployment (automated releases), 13. DevOps & SRE (IaC, DevSecOps, SLOs), and 03. Networking (VPCs, DNS).",
         "2.2–2.7 HLD Pillars (multi-AZ scaling, auto-scaling, FinOps) and 3. Projects (production deployment).",
     ),
     (
