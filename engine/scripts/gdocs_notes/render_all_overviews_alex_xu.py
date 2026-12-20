@@ -158,7 +158,7 @@ def hld_global_map() -> tuple[str, int, int]:
         arrow(480, 438, 480, 466, "converges into", COLORS["arrow_green"], step=1),
 
         tier_box(160, 468, 640, 76, ""),
-        service_box(320, 506, "2. HLD (9 Pillars)", w=210, h=54, sublabel="Distributed Scale"),
+        service_box(320, 506, "2. HLD (9 Pillars)\nDistributed Scale", w=210, h=54),
         arrow(435, 506, 545, 506, "applied in", COLORS["arrow_green"]),
         tools_box(645, 506, ["FoodTown · TinyLink"], title="3. Projects"),
     ]
