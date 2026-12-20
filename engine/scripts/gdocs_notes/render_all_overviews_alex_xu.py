@@ -17,6 +17,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 from alex_xu_diagrams import (
     COLORS,
     arrow,
+    bridge_badge,
     cache_icon,
     cdn_icon,
     db_cluster_icon,
@@ -40,27 +41,56 @@ SCRATCH = Path(r"C:\Users\USER\.gemini\antigravity\brain\c3475fc9-8fb8-4c9f-a99d
 RAW_BASE = "https://raw.githubusercontent.com/AkmKawser/System-Design/main/engine/scripts/cache/alex_xu_diagrams"
 
 
-def rel_chain_2(title: str, left_svg: str, right_svg: str, lbl: str, col: str) -> tuple[str, int, int]:
-    w, h = 864, 340
+def rel_chain_2(
+    title: str,
+    left_svg: str,
+    right_svg: str,
+    lbl: str,
+    col: str,
+    bridge_in: tuple[str, str] | None = None,
+    bridge_out: tuple[str, str] | None = None,
+) -> tuple[str, int, int]:
+    w, h = 864, 380
     parts = [
-        tier_box(24, 48, 816, 276, ""),
+        tier_box(24, 48, 816, 210, ""),
         left_svg,
-        arrow(290, 186, 574, 186, lbl, col, step=1),
+        arrow(290, 155, 574, 155, lbl, col, step=1),
         right_svg,
     ]
+    if bridge_in:
+        parts.append(bridge_badge(216, 322, "in", bridge_in[0], bridge_in[1], w=250, h=58))
+        parts.append(arrow(216, 290, 216, 232, "powers", "#0284C7", dashed=True, label_dx=36, label_dy=0))
+    if bridge_out:
+        parts.append(bridge_badge(648, 322, "out", bridge_out[0], bridge_out[1], w=250, h=58))
+        parts.append(arrow(648, 232, 648, 290, "feeds", "#7C3AED", dashed=True, label_dx=32, label_dy=0))
     return wrap_svg("\n".join(parts), w, h, title=title), w, h
 
 
-def rel_chain_3(title: str, n1: str, n2: str, n3: str, l1: str, l2: str) -> tuple[str, int, int]:
-    w, h = 864, 340
+def rel_chain_3(
+    title: str,
+    n1: str,
+    n2: str,
+    n3: str,
+    l1: str,
+    l2: str,
+    bridge_in: tuple[str, str] | None = None,
+    bridge_out: tuple[str, str] | None = None,
+) -> tuple[str, int, int]:
+    w, h = 864, 380
     parts = [
-        tier_box(24, 48, 816, 276, ""),
+        tier_box(24, 48, 816, 210, ""),
         n1,
-        arrow(205, 186, 365, 186, l1, COLORS["arrow_blue"], step=1),
+        arrow(205, 155, 365, 155, l1, COLORS["arrow_blue"], step=1),
         n2,
-        arrow(495, 186, 655, 186, l2, COLORS["arrow_green"], step=2),
+        arrow(495, 155, 655, 155, l2, COLORS["arrow_green"], step=2),
         n3,
     ]
+    if bridge_in:
+        parts.append(bridge_badge(216, 322, "in", bridge_in[0], bridge_in[1], w=250, h=58))
+        parts.append(arrow(216, 290, 216, 232, "powers", "#0284C7", dashed=True, label_dx=36, label_dy=0))
+    if bridge_out:
+        parts.append(bridge_badge(648, 322, "out", bridge_out[0], bridge_out[1], w=250, h=58))
+        parts.append(arrow(648, 232, 648, 290, "feeds", "#7C3AED", dashed=True, label_dx=32, label_dy=0))
     return wrap_svg("\n".join(parts), w, h, title=title), w, h
 
 
@@ -73,6 +103,8 @@ def vert_4tier(
     r3_svg: str,
     branches: list[tuple[str, str, int, int]],
     r4_svgs: list[str],
+    bridge_in: tuple[str, str] | None = None,
+    bridge_out: tuple[str, str] | None = None,
 ) -> tuple[str, int, int]:
     w, h = 864, 676
     parts = [
@@ -83,6 +115,12 @@ def vert_4tier(
         arrow(432, 334, 432, 390, a2_lbl, COLORS["arrow_green"], step=2),
         r3_svg,
     ]
+    if bridge_in:
+        parts.append(bridge_badge(132, 122, "in", bridge_in[0], bridge_in[1], w=178, h=58))
+        parts.append(arrow(226, 122, 344, 122, "enables", "#0284C7", dashed=True, label_dy=-10))
+    if bridge_out:
+        parts.append(bridge_badge(732, 122, "out", bridge_out[0], bridge_out[1], w=178, h=58))
+        parts.append(arrow(520, 122, 638, 122, "feeds", "#7C3AED", dashed=True, label_dy=-10))
     xs = [185, 432, 686] if len(branches) == 3 else [260, 604]
     sx_list = [368, 432, 496] if len(branches) == 3 else [382, 482]
     for (lbl, col, dx, dy), sx, tx in zip(branches, sx_list, xs):
@@ -91,14 +129,52 @@ def vert_4tier(
     return wrap_svg("\n".join(parts), w, h, title=title), w, h
 
 
+def hld_global_map() -> tuple[str, int, int]:
+    w, h = 960, 560
+    parts = [
+        tier_box(24, 52, 912, 118, "Layer 1 — Core Machine & Network Foundations (01–03)"),
+        db_icon(140, 116, "01. Data", "Serialization · Bytes"),
+        arrow(205, 116, 405, 116, "stored & served by", COLORS["arrow_blue"]),
+        server_icon(480, 116, "02. OS", "Threads · epoll · RAM"),
+        arrow(545, 116, 745, 116, "opens sockets over", COLORS["arrow_green"]),
+        dns_icon(820, 116, "03. Networking"),
+
+        tier_box(24, 186, 912, 118, "Layer 2 — Contracts, Messaging & Security (04, 05, 07)"),
+        load_balancer_icon(140, 250, "04. API"),
+        arrow(205, 250, 405, 250, "async & events", COLORS["arrow_purple"]),
+        mq_icon(480, 250, "05. Backend Comm."),
+        arrow(545, 250, 745, 250, "AuthN / AuthZ", COLORS["arrow_blue"]),
+        tools_box(820, 250, ["07. Security & IAM", "TLS · JWT · RBAC"]),
+
+        tier_box(24, 320, 912, 118, "Layer 3 — Persistence, Architecture & Delivery (06, 08–12)"),
+        db_cluster_icon(140, 384, "06. Database"),
+        arrow(210, 384, 395, 384, "modeled by", COLORS["arrow_slate"]),
+        server_cluster_icon(480, 384, "08. Arch & 09. Stack"),
+        arrow(560, 384, 735, 384, "verified & shipped", COLORS["arrow_green"]),
+        tools_box(820, 384, ["10. Test · 11. SDLC", "12. Cloud / K8s"]),
+
+        arrow(480, 170, 480, 196, "", COLORS["arrow_blue"], dashed=True),
+        arrow(480, 304, 480, 330, "", COLORS["arrow_purple"], dashed=True),
+        arrow(480, 438, 480, 466, "converges into", COLORS["arrow_green"], step=1),
+
+        tier_box(160, 468, 640, 76, ""),
+        service_box(320, 506, "2. HLD (9 Pillars)", w=210, h=54, sublabel="Distributed Scale"),
+        arrow(435, 506, 545, 506, "applied in", COLORS["arrow_green"]),
+        tools_box(645, 506, ["FoodTown · TinyLink"], title="3. Projects"),
+    ]
+    return wrap_svg("\n".join(parts), w, h, title="System-Wide Cross-Topic Map (All 12 Fundamentals → HLD → Projects)"), w, h
+
+
 SPECS_PNG = {
     # 01. Data
     "ov_01_data_map.png": lambda: rel_chain_2(
-        "01. Data — Relationship Map",
-        user_box(190, 186, show_browser=False, show_mobile=True, label="0.1 Data Flow & Storage"),
-        db_cluster_icon(680, 186, "0.2 Serialization & Compression"),
+        "01. Data — Relationship Map & Cross-Topic Bridges",
+        user_box(190, 155, show_browser=False, show_mobile=True, label="0.1 Data Flow & Storage"),
+        db_cluster_icon(680, 155, "0.2 Serialization & Compression"),
         "encodes & shrinks via",
         COLORS["arrow_blue"],
+        bridge_in=("App Payloads", "JSON · Media · Events"),
+        bridge_out=("04. API · 06. Database", "Wire Format · WAL Pages"),
     ),
     "ov_01_data_flow.png": lambda: vert_4tier(
         "Following Data From App to Disk",
@@ -120,10 +196,12 @@ SPECS_PNG = {
         server_cluster_icon(432, 434, "Thread Pools & Async Workers"),
         [("3. Locks (0.4)", COLORS["arrow_purple"], -46, -14), ("4. RAM (0.3)", COLORS["arrow_blue"], 58, 0), ("5. Sharding (0.7)", COLORS["arrow_green"], 50, -14)],
         [tools_box(185, 582, ["Mutex & Locks", "Concurrency (0.4)"]), cache_icon(432, 576, "Virtual Memory", "Page Cache · 0.3"), server_icon(686, 576, "Socket Workers", "Zero-Copy")],
+        bridge_in=("01. Data", "Bytes · Buffers · Files"),
+        bridge_out=("03. Networking · 09. Stack", "Sockets · Thread Pools"),
     ),
     # 03. Networking (Relationship Map upgraded to clean Alex Xu icons; Section 4 already has exact AlgoMaster diagram!)
     "ov_03_networking_map.png": lambda: vert_4tier(
-        "03. Networking — Sub-Topic Relationship Map",
+        "03. Networking — Relationship Map & Cross-Topic Bridges",
         user_box(432, 122, show_browser=True, show_mobile=True, label="Client Device"),
         "1. Resolve IP (0.1)",
         dns_icon(432, 274, "DNS & Anycast (0.1)"),
@@ -131,15 +209,30 @@ SPECS_PNG = {
         load_balancer_icon(432, 434, "CDN / Load Balancer (0.4)"),
         [("3. HTTP/3 (0.5)", COLORS["arrow_purple"], -46, -14), ("4. Streams (0.6)", COLORS["arrow_blue"], 62, 0), ("5. TLS Edge (0.3)", COLORS["arrow_green"], 48, -14)],
         [server_icon(185, 576, "QUIC / HTTP3", "Low Latency"), mq_icon(432, 576, "WebSockets / SSE"), tools_box(686, 582, ["Certificates", "TLS 1.3 · HTTPS"])],
+        bridge_in=("02. Operating Systems", "Sockets · epoll · Kernel"),
+        bridge_out=("04. API · 07. Security", "HTTPS · LB · mTLS"),
+    ),
+    # 04. API
+    "ov_04_api_map.png": lambda: rel_chain_3(
+        "04. API — Relationship Map & Cross-Topic Bridges",
+        tools_box(140, 155, ["0.1–0.2 Collections", "& Async APIs"]),
+        server_icon(430, 155, "0.3–0.4 REST, GraphQL", "& DTOs"),
+        load_balancer_icon(720, 155, "0.5 API Gateway"),
+        "shaped by",
+        "protected by",
+        bridge_in=("03. Networking", "DNS · TCP · TLS · LB"),
+        bridge_out=("05. BCP & 07. Security", "Events · AuthN / AuthZ"),
     ),
     # 05. Backend Communication Design Patterns
     "ov_05_bcp_map.png": lambda: rel_chain_3(
-        "05. Backend Communication Patterns — Relationship Map",
-        user_box(140, 186, show_browser=False, show_mobile=True, label="0.1–0.6 Client/Server"),
-        mq_icon(430, 186, "0.7–0.9 Async & Pub/Sub"),
-        tools_box(720, 186, ["0.10 Sidecar Proxy", "0.11 Outbox & Retries"]),
+        "05. Backend Comm. Patterns — Relationship & Bridges",
+        user_box(140, 155, show_browser=False, show_mobile=True, label="0.1–0.6 Client/Server"),
+        mq_icon(430, 155, "0.7–0.9 Async & Pub/Sub"),
+        tools_box(720, 155, ["0.10 Sidecar Proxy", "0.11 Outbox & Retries"]),
         "decouples via",
         "hardened by",
+        bridge_in=("02. OS · 04. API", "epoll · HTTP · Contracts"),
+        bridge_out=("06. DB · 2.5 HLD Queues", "Outbox · Kafka · Streams"),
     ),
     "ov_05_bcp_flow.png": lambda: vert_4tier(
         "Following an Async Order Across Communication Patterns",
@@ -153,11 +246,13 @@ SPECS_PNG = {
     ),
     # 06. Database
     "ov_06_database_map.png": lambda: rel_chain_2(
-        "06. Database — Relationship Map",
-        db_icon(190, 186, "0.1 Single-Node DB", "SQL · ACID · B-Trees"),
-        db_cluster_icon(680, 186, "HLD 2.3 Scaling DBs"),
+        "06. Database — Relationship Map & Cross-Topic Bridges",
+        db_icon(190, 155, "0.1 Single-Node DB", "SQL · ACID · B-Trees"),
+        db_cluster_icon(680, 155, "2.3 HLD Scaling DBs"),
         "scales outward into",
         COLORS["arrow_blue"],
+        bridge_in=("01. Data · 02. OS", "Encoding · Page Cache · SSD"),
+        bridge_out=("2.3 HLD · 2.4 Caching", "Sharding · Replicas · Redis"),
     ),
     "ov_06_database_flow.png": lambda: vert_4tier(
         "Following a Write & Query Inside One Database",
@@ -171,11 +266,13 @@ SPECS_PNG = {
     ),
     # 07. Security and IAM
     "ov_07_security_map.png": lambda: rel_chain_2(
-        "07. Security and IAM — Relationship Map",
-        tools_box(190, 186, ["0.1 AuthN & AuthZ", "OAuth2 · JWT · RBAC"]),
-        server_cluster_icon(680, 186, "APIs, DBs & Cloud IAM"),
+        "07. Security & IAM — Relationship Map & Cross-Topic Bridges",
+        tools_box(190, 155, ["0.1 AuthN & AuthZ", "OAuth2 · JWT · RBAC"]),
+        server_cluster_icon(680, 155, "APIs, DBs & Cloud IAM"),
         "enforces identity on",
         COLORS["arrow_blue"],
+        bridge_in=("03. Networking · 04. API", "TLS · Gateway · Tokens"),
+        bridge_out=("11. SDLC · 12. Cloud", "DevSecOps · Least Privilege"),
     ),
     "ov_07_security_flow.png": lambda: vert_4tier(
         "Following an Authenticated Request (AuthN -> AuthZ)",
@@ -189,12 +286,14 @@ SPECS_PNG = {
     ),
     # 08. Software Architecture & Principles
     "ov_08_arch_map.png": lambda: rel_chain_3(
-        "08. Software Architecture — Relationship Map",
-        tools_box(140, 186, ["0.1 Requirements", "SLAs & Constraints"]),
-        server_icon(430, 186, "0.2–0.3 Principles", "SoC · Patterns"),
-        server_cluster_icon(720, 186, "0.4 Architecture Styles"),
+        "08. Software Architecture — Relationship & Bridges",
+        tools_box(140, 155, ["0.1 Requirements", "SLAs & Constraints"]),
+        server_icon(430, 155, "0.2–0.3 Principles", "SoC · Patterns"),
+        server_cluster_icon(720, 155, "0.4 Architecture Styles"),
         "guides",
         "shapes",
+        bridge_in=("04. API · 05. BCP", "Contracts · Event Boundaries"),
+        bridge_out=("09. Stack · 2.1 HLD", "Services · Distributed Scale"),
     ),
     "ov_08_arch_flow.png": lambda: vert_4tier(
         "Following a Feature Through Architecture Layers",
@@ -208,12 +307,14 @@ SPECS_PNG = {
     ),
     # 09. Frameworks, Frontend & Tech Stack
     "ov_09_frameworks_map.png": lambda: rel_chain_3(
-        "09. Frameworks & Tech Stack — Relationship Map",
-        server_icon(140, 186, "0.1 Backend", "Runtimes & Pools"),
-        user_box(430, 186, show_browser=True, show_mobile=False, label="0.2 Frontend"),
-        tools_box(720, 186, ["0.3 Tech Stack", "Trade-offs & SLA"]),
+        "09. Frameworks & Tech Stack — Relationship & Bridges",
+        server_icon(140, 155, "0.1 Backend", "Runtimes & Pools"),
+        user_box(430, 155, show_browser=True, show_mobile=False, label="0.2 Frontend"),
+        tools_box(720, 155, ["0.3 Tech Stack", "Trade-offs & SLA"]),
         "serves",
         "informs",
+        bridge_in=("02. OS · 08. Architecture", "Event Loops · Clean Modules"),
+        bridge_out=("10. Testing · 3. Projects", "App Code · MVP Build"),
     ),
     "ov_09_frameworks_flow.png": lambda: vert_4tier(
         "Following a Request From Frontend UI to Backend Framework",
@@ -227,11 +328,13 @@ SPECS_PNG = {
     ),
     # 10. Testing
     "ov_10_testing_map.png": lambda: rel_chain_2(
-        "10. Testing — Relationship Map",
-        tools_box(190, 186, ["0.1 Unit, Contract", "& Load Testing"]),
-        server_cluster_icon(680, 186, "11. SDLC & 12. Cloud Prod"),
+        "10. Testing — Relationship Map & Cross-Topic Bridges",
+        tools_box(190, 155, ["0.1 Unit, Contract", "& Load Testing"]),
+        server_cluster_icon(680, 155, "11. SDLC & 12. Cloud Prod"),
         "verifies before release",
         COLORS["arrow_green"],
+        bridge_in=("04. API · 09. Frameworks", "Contracts · App Services"),
+        bridge_out=("11. SDLC · 2.6 HLD", "CI Gates · Chaos Resilience"),
     ),
     "ov_10_testing_flow.png": lambda: vert_4tier(
         "Following a Change Through Automated & Load Testing",
@@ -245,12 +348,14 @@ SPECS_PNG = {
     ),
     # 11. SDLC
     "ov_11_sdlc_map.png": lambda: rel_chain_3(
-        "11. SDLC — Relationship Map",
-        tools_box(140, 186, ["0.1–0.3 Plan", "RFCs & ADRs"]),
-        server_icon(430, 186, "0.4–0.5 Build", "Git & CI/CD"),
-        tools_box(720, 186, ["0.6–0.7 Operate", "Env · DevSecOps"]),
+        "11. SDLC — Relationship Map & Cross-Topic Bridges",
+        tools_box(140, 155, ["0.1–0.3 Plan", "RFCs & ADRs"]),
+        server_icon(430, 155, "0.4–0.5 Build", "Git & CI/CD"),
+        tools_box(720, 155, ["0.6–0.7 Operate", "Env · DevSecOps"]),
         "builds via",
         "ships safely to",
+        bridge_in=("07. Security · 10. Testing", "DevSecOps · Quality Gates"),
+        bridge_out=("12. Cloud · 2.7 HLD Ops", "Canary · Observability"),
     ),
     "ov_11_sdlc_flow.png": lambda: vert_4tier(
         "Following a Code Change From RFC to Production",
@@ -264,12 +369,14 @@ SPECS_PNG = {
     ),
     # 12. Cloud Computing
     "ov_12_cloud_map.png": lambda: rel_chain_3(
-        "12. Cloud Computing — Relationship Map",
-        server_icon(140, 186, "0.1 Linux", "Containers"),
-        server_cluster_icon(430, 186, "0.2–0.3 AWS & K8s"),
-        tools_box(720, 186, ["0.4 IaC & FinOps", "VPCs & Cost"]),
+        "12. Cloud Computing — Relationship Map & Bridges",
+        server_icon(140, 155, "0.1 Linux", "Containers"),
+        server_cluster_icon(430, 155, "0.2–0.3 AWS & K8s"),
+        tools_box(720, 155, ["0.4 IaC & FinOps", "VPCs & Cost"]),
         "runs on",
         "governed by",
+        bridge_in=("02. OS · 03. Net · 11. SDLC", "Containers · VPC · CI/CD"),
+        bridge_out=("2.2–2.7 HLD · 3. Projects", "Multi-AZ · K8s · FinOps"),
     ),
     "ov_12_cloud_flow.png": lambda: vert_4tier(
         "Following a Request Inside Production Cloud Infrastructure",
@@ -283,13 +390,17 @@ SPECS_PNG = {
     ),
     # 13. Projects
     "ov_13_projects_map.png": lambda: rel_chain_3(
-        "3. Projects — Relationship Map",
-        server_icon(140, 186, "Steps 1–4", "Core MVP"),
-        server_cluster_icon(430, 186, "Steps 5–9: Scale Out"),
-        tools_box(720, 186, ["Steps 10–14", "DR · CI/CD · Cost"]),
+        "3. Projects — Relationship Map & Cross-Topic Bridges",
+        server_icon(140, 155, "Steps 1–4", "Core MVP"),
+        server_cluster_icon(430, 155, "Steps 5–9: Scale Out"),
+        tools_box(720, 155, ["Steps 10–14", "DR · CI/CD · Cost"]),
         "scales into",
         "hardened by",
+        bridge_in=("1. Fundamentals · 2. HLD", "All 12 Pillars + 9 HLD"),
+        bridge_out=("Interview Mastery", "End-to-End Blueprints"),
     ),
+    # Tier 2: Global System-Wide Cross-Topic Map (for 0.0 HLD - Overview)
+    "ov_hld_global_map.png": hld_global_map,
     "ov_13_projects_flow.png": lambda: vert_4tier(
         "Following One Product From MVP to Millions of Users",
         user_box(432, 122, show_browser=True, show_mobile=True, label="FoodTown Users (Steps 1–3)"),
