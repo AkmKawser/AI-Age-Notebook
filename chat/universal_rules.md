@@ -1352,3 +1352,16 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 - **Exact Design Tokens**:
   - **Title (`HEADING_1`)**: `alignment: CENTER`, `22pt` Bold **White `#FFFFFF`** (`rgb(1.0, 1.0, 1.0)`), paragraph shading **Deep Slate `#0F172A`** (`rgb(0.0588, 0.0902, 0.1647)`), `spaceAbove: 10pt`, `spaceBelow: 4pt`.
   - **Seamless Single Paragraph (Zero Middle Line)**: Always put the title and subtitle inside **one single `HEADING_1` paragraph separated by a soft line break (`\v`)**, never two separate paragraphs—so Google Docs renders one continuous `#0F172A` banner with zero white seam between lines.
+
+
+### Rule 102: Zero-Defect Google Docs Batching & Visual QA Checklist (Category C)
+
+- **Directive**: Every agent editing or creating Google Docs study notes MUST follow these mandatory safeguards distilled from real production bugs:
+  1. **Never Mix `replaceAllText` With Index-Based Ops in One Batch**: Always execute `replaceAllText` in its own batch first, then perform a fresh live read before any `deleteContentRange`, `insertInlineImage`, or `insertTable` operation (prevents index drift, damaged captions, and duplicate images).
+  2. **Seamless Multi-Line Banners (`\v` Soft Break)**: Never stack two separate shaded paragraphs expecting them to merge—use a soft line break (`\v`) inside one paragraph (**Rule 101**).
+  3. **Reset Table Spacer Lines (`Rule 44`)**: After inserting a blank spacer paragraph following a table, explicitly set `namedStyleType: NORMAL_TEXT` with no shading or border so it never inherits `HEADING_2` or bleeds styling.
+  4. **Two-Pass Live Table Edits & `648pt` Rebalance (`Rules 50, 56, 86`)**: Insert tables/columns first, re-read live cell `startIndex`es, then populate & style (`#475469` Bold White header, `#F2F5FA` zebra, Bold Indigo `#302E82` Col 0, `MIDDLE` alignment) summing strictly to **`648pt` Landscape**.
+  5. **Natural Naming Only**: Never invent awkward composite terms (like `"X half"` / `"Y half"`) in prose or diagram titles—refer to topics by their real names or `"two separate parts"`.
+  6. **Visual Pre-Check on Diagrams**: Inspect newly rendered PNGs before uploading to Google Docs to catch overlapping labels, clipped globe/icon text, or misplaced arrow labels.
+  7. **Post-Publish Gate (`note_quality_gate.py`, `Rule 94`)**: Every edit must pass checks for zero mixed image+text paragraphs, zero consecutive duplicate images, `image_count == caption_count`, `460–525pt` Landscape image width, **`Rule 83`** Blue `#1D4ED8` inline definitions, **`Rule 58`** Yellow `#FFF59D` highlights, **`Rule 64`** Bold Indigo `#302E82` lead-ins, and **`Rule 100`** `Diagram N Description:` blocks.
+  8. **Script Hygiene**: Save reusable scripts in `engine/scripts/`; immediately delete one-off temporary scripts and JSON payloads from `scratch/`.

@@ -6108,3 +6108,10 @@ This file records the chronological session log of all user requests, architectu
   - Updated **`Rule 101`** in `chat/universal_rules.md` to mandate the single-paragraph `\v` soft-break method so future banners never have a middle gap.
   - Temporary scratch script deleted.
 - **Agent Response**: Confirmed the middle seam is removed and `Rule 101` updated.
+
+
+### 2026-12-21 — Added `Rule 102` (Zero-Defect Google Docs Batching & Visual QA Checklist)
+- **User Request**: Turn all the fixes made during this session into a permanent universal rule.
+- **Agentic Log**:
+  - Added **`Rule 102: Zero-Defect Google Docs Batching & Visual QA Checklist (Category C)`** to `chat/universal_rules.md`, covering 8 mandatory safeguards (separate `replaceAllText` batches, `\v` seamless banners, `NORMAL_TEXT` table spacers, two-pass `648pt` table edits, natural naming, visual diagram pre-check, `note_quality_gate.py` checks, and scratch script cleanup).
+- **Agent Response**: Confirmed `Rule 102` saved in `universal_rules.md` and pushed to `origin/main`.
