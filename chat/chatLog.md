@@ -5933,3 +5933,13 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Continue the project plan without waiting for approval.
 - **Agentic Log**: Built diagrams (3 PNGs) and a period photo, wrote the Step 1 note (15 tables, 4 images), uploaded it to the Project 4 folder, applied 4 formatting batches (all errors none), verified (landscape, 15 tables, 4 images, no em dashes), and marked roadmap row 1 as Written in the Project 4 problem note.
 - **Agent Response**: Project 4, Step 1 (Polling) is complete. Next: Step 2 (persistent connections and WebSocket gateways).
+
+
+### 2026-12-20 — Created `0.5 Domain, DNS & Web Hosting` (Option B) in `12. Cloud Computing`
+- **User Request**: Picked Option B to create `0.5 Domain, DNS & Web Hosting` inside `12. Cloud Computing` and asked where **CI/CD**, **DevOps**, and **Deployment** should live (existing vs. new section).
+- **Agentic Log**:
+  - Created Google Doc `0.5 Domain, DNS & Web Hosting` (`1rSOY_vtRbSOjVbNGc13C1Ry_IIlnHnGY4VXMNAP5k_4`) inside `12. Cloud Computing` (`1OolhgjAY5UJ8eWjA9_K7ss_hkInQ--0b`) under `kawserreading@gmail.com` (`Pages -> Landscape` `792x612pt`, H1 title).
+  - Added row `5 | 0.5 Domain, DNS & Web Hosting | Document` to `0.0 12. Cloud Computing - Overview` (`1MtjaUkBRzzyHvypGchm-SQ9MtaR54cjkPSEi7w7RLNk`).
+  - Added row `1.15.11` (`0.5 Domain, DNS & Web Hosting`, `Doc Created`) to `System Design — Master Outline & Document Directory` (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`) and exported `System Design — Master Outline & Document Directory.docx` per Rule 90.
+  - Deleted temporary scratch scripts/JSONs.
+- **Agent Response**: Confirmed creation and sync of `0.5 Domain, DNS & Web Hosting`, and recommended keeping CI/CD, DevOps, and Deployment mapped cleanly across `11. SDLC`, `12. Cloud Computing`, and `2.7 HLD` rather than creating a redundant top-level folder.
