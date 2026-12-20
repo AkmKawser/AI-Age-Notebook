@@ -6006,3 +6006,12 @@ This file records the chronological session log of all user requests, architectu
   - Updated `0.1 Networking & DNS` → `0.1 Networking` inside its H1 title, `0.0 03. Networking - Overview` (`1FZRml8bP4Osn88Qv3q03KWY3rqo0aqSCf1bhY-tlmsg`), `System Design — Master Outline & Document Directory` (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`), and `engine/scripts/gdocs_notes/networking_docs_map.json`.
   - Attempted `.docx` export for `Master Outline` (hit temporary Drive API `RATE_LIMIT_EXCEEDED`).
 - **Agent Response**: Confirmed rename and sync across all 3 Google Docs and `networking_docs_map.json`.
+
+
+### 2026-12-21 — Removed "Half / Halves" Wording From `0.5 Domain, DNS & Web Hosting` & Diagram 2
+- **User Request**: Remove all `"Domain & DNS half"` / `"Web Hosting half"` wording from `0.5 Domain, DNS & Web Hosting` because calling them "halves" sounded like a new technical term.
+- **Agentic Log**:
+  - Updated `build_domain_hosting_diagrams.py` (`DOMAIN & DNS HALF` → `DOMAIN & DNS`, `WEB HOSTING HALF` → `WEB HOSTING`), re-rendered and pushed `dh_02.png`.
+  - Replaced all `half`/`halves` occurrences across `0.5 Domain, DNS & Web Hosting` (`1rSOY_vtRbSOjVbNGc13C1Ry_IIlnHnGY4VXMNAP5k_4`) with clean terms (`Domain & DNS`, `Web Hosting`, `two separate parts`, `both parts`), and replaced Diagram 2 (`500x206.5pt`).
+  - Verified **`REMAINING_HALF_HITS=0`**.
+- **Agent Response**: Confirmed `0` remaining `half`/`halves` hits in `0.5 Domain, DNS & Web Hosting` and Diagram 2 refreshed.
