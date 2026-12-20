@@ -6099,3 +6099,12 @@ This file records the chronological session log of all user requests, architectu
   - Applied Style D live to `0.5 Domain, DNS & Web Hosting` (`1rSOY_vtRbSOjVbNGc13C1Ry_IIlnHnGY4VXMNAP5k_4`), clearing the prior `#FFF59D` highlight box so yellow `#FDE047` pops directly on `#0F172A`.
   - Temporary scratch script deleted.
 - **Agent Response**: Apologized briefly for the Style B mix-up and confirmed Style D + yellow subtitle is live in both `universal_rules.md` and `0.5 Domain, DNS & Web Hosting`.
+
+
+### 2026-12-21 — Fixed Middle Seam in Style D Title Banner (`0.5 Domain, DNS & Web Hosting` & `Rule 101`)
+- **User Request**: Remove the middle line/seam between the title and subtitle inside the Style D banner.
+- **Agentic Log**:
+  - Merged the two separate paragraphs into **one single `HEADING_1` paragraph separated by a soft line break (`\v`)** inside `0.5 Domain, DNS & Web Hosting` (`1rSOY_vtRbSOjVbNGc13C1Ry_IIlnHnGY4VXMNAP5k_4`), producing one seamless `#0F172A` banner with zero seam, centered `22pt` Bold White title, centered `11pt` Bold Yellow `#FDE047` subtitle, and a `4pt` `#0D9488` teal bottom border.
+  - Updated **`Rule 101`** in `chat/universal_rules.md` to mandate the single-paragraph `\v` soft-break method so future banners never have a middle gap.
+  - Temporary scratch script deleted.
+- **Agent Response**: Confirmed the middle seam is removed and `Rule 101` updated.
