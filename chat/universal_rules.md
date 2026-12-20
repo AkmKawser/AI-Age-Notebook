@@ -1330,3 +1330,17 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 - **New Project**: Create its folder first (under `Projects`, with `kawserreading@gmail.com` per Rule 95), then create every doc of that Project directly inside it.
 - **Moving**: A Drive move keeps the doc link, so notes may be moved into the right folder without breaking links. Record the move in `chat/chatLog.md`.
 - **Folder ids (2026-12-20)**: Projects `1OxRFrtYzfJ4J7O9b4TxqWpcK0W8OlBQu`; Project 1 - FoodTown `13M5xwUOtzkcC7WkflrzdtVkVC8ievKS3`; Project 2 - TinyLink `17Dm1a0zF_puOwi3UQNK-KUEb4jPHAhoz`; Interview Questions `1aAtLXEKAlZgVV5_mkg9XygcbH2-OfC4z`; Shared `1GYQXV8ixU7L2WKLntg9YAOVuNGILSYY3`.
+
+
+### Rule 100: Mandatory Detailed Description Beneath Every Conceptual Diagram (Category D)
+
+- **Directive**: Every diagram across **every** note (`Fundamentals`, `HLD`, `Projects`, `Step by Step`, and `Overview` docs) MUST be **conceptual** (consistent with **Rule 47**—never a bare illustration of text) AND MUST include a **detailed plain-English description (`Diagram N Description:`)** directly beneath it. Zero diagrams may be left with only a short caption or a one-line summary.
+- **Required Elements Inside Every `Diagram N Description:` Block**:
+  1. **Every Box, Actor & Layer**: Name each component shown in the diagram, state its role in plain everyday English (inline definitions styled in **Blue `#1D4ED8`** per **Rule 83**), and explain why it exists.
+  2. **Every Arrow & Flow in Sequence**: Walk through every arrow/connection in exact order—stating what moves across it (request, IP, packet, record, trigger) and what happens next.
+  3. **What Would Break Without It**: Explain clearly what fails if a key box, layer, or arrow is removed.
+  4. **Takeaway**: End with one crisp sentence summarizing what the reader should remember from the diagram.
+- **Placement & Visual Styling**:
+  - Place directly beneath the italic `Diagram N:` caption and the `#E0F2FE` `How to read Diagram N:` quick-scan block (**Rule 88**).
+  - Style the `Diagram N Description:` paragraph with `11pt` Arial (`#1E293B`), subtle `#F8FAFC` background shading with a `3.5pt` `#64748B` left accent bar, **Bold Indigo `#302E82`** lead-in (`Diagram N Description:`, **Rule 64**), and **Blue `#1D4ED8`** inline bracketed definitions (**Rule 83**).
+- **Enforcement**: Applies together with **Rules 47, 63, 82, 83, and 88**. Every diagram in every new or updated note MUST have its own `Diagram N Description:` block; never skip a diagram.
