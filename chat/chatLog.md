@@ -6035,3 +6035,12 @@ This file records the chronological session log of all user requests, architectu
   - Synced `0.0 03. Networking - Overview` (`1FZRml8bP4Osn88Qv3q03KWY3rqo0aqSCf1bhY-tlmsg`), `System Design — Master Outline & Document Directory` (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`), exported `.docx` (`Rule 90`), and updated `engine/scripts/gdocs_notes/networking_docs_map.json`.
   - Verified live: `Title: 0.1 Networking & DNS`, `IMGS_IN_01: 5`, `HAS_11_2: True`, `HAS_ST2: True`.
 - **Agent Response**: Confirmed full restoration and sync of `0.1 Networking & DNS` and all related files.
+
+
+### 2026-12-21 — Added Complete "All Types of Web & Cloud Hosting" Table to `0.5 Domain, DNS & Web Hosting`
+- **User Request**: Add a table to `0.5 Domain, DNS & Web Hosting` covering all types of hosting available, including Cloud IaaS providers.
+- **Agentic Log**:
+  - Inserted sub-heading `All Types of Web & Cloud Hosting (Complete Provider Map)` and a 13-row `648pt` Landscape table (`[128, 174, 180, 166]`) inside `10. Where you will use it` of `0.5 Domain, DNS & Web Hosting` (`1rSOY_vtRbSOjVbNGc13C1Ry_IIlnHnGY4VXMNAP5k_4`), covering Shared, Managed WordPress, VPS, Dedicated/Bare Metal, Colocation, Static & Edge, PaaS, BaaS, Cloud IaaS (AWS, GCP, Azure, Oracle OCI, Alibaba Cloud, IBM Cloud), Container Hosting (CaaS), Managed Kubernetes (K8s), Serverless/FaaS, and Object & Media Storage.
+  - Styled strictly per `Rule 56` (`#475469` Bold White header, `#F2F5FA` zebra rows, Bold Indigo `#302E82` Col 0, `MIDDLE` alignment, `0.5pt` `#CBD5E1` borders), `Rule 83` (Blue `#1D4ED8` inline bracketed definitions), `Rule 50` (two-pass live cell indices), and `Rule 44` (`NORMAL_TEXT` blank spacer line after the table).
+  - Temporary scratch script deleted.
+- **Agent Response**: Confirmed the 13-row table added cleanly inside `10. Where you will use it`.
