@@ -6115,3 +6115,11 @@ This file records the chronological session log of all user requests, architectu
 - **Agentic Log**:
   - Added **`Rule 102: Zero-Defect Google Docs Batching & Visual QA Checklist (Category C)`** to `chat/universal_rules.md`, covering 8 mandatory safeguards (separate `replaceAllText` batches, `\v` seamless banners, `NORMAL_TEXT` table spacers, two-pass `648pt` table edits, natural naming, visual diagram pre-check, `note_quality_gate.py` checks, and scratch script cleanup).
 - **Agent Response**: Confirmed `Rule 102` saved in `universal_rules.md` and pushed to `origin/main`.
+
+
+### 2026-12-21 — Added "DNS vs. DNS Server" Subsection & Table to `0.5 Domain, DNS & Web Hosting`
+- **User Request**: Asked whether `DNS` and `DNS server` are the same thing, whether `DNS server` was discussed in the note, and requested writing a clear section for `DNS server`.
+- **Agentic Log**:
+  - Inserted `DNS vs. DNS Server (Not the Same Thing)` (`HEADING_3`, `Rule 83` Blue `#1D4ED8` inline definitions, `Rule 64` Bold Indigo `Key distinction:`) + a 5-row `648pt` Landscape comparison table (`Recursive Resolver`, `Root Server (.)`, `TLD Server`, `Authoritative Server`, `Local Stub / Forwarder` with real software: `BIND9`, `Unbound`, `PowerDNS`, `CoreDNS`, `dnsmasq`, `systemd-resolved`, `1.1.1.1`, `8.8.8.8`, `9.9.9.9`, `Route 53`) inside `11. The parts` of `0.5 Domain, DNS & Web Hosting` (`1rSOY_vtRbSOjVbNGc13C1Ry_IIlnHnGY4VXMNAP5k_4`), strictly following `Rule 102`.
+  - Temporary scratch script deleted.
+- **Agent Response**: Answered `DNS` vs. `DNS server` clearly and confirmed the new subsection and table added to `11. The parts`.
