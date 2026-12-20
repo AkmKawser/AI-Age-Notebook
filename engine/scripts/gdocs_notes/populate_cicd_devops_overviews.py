@@ -331,8 +331,8 @@ print("[Updated] 14. Cloud Computing Overview")
 d_h = json.loads(run(f"gdocs readonly read {HLD_OV} --json"))
 h_tab = d_h["tabs"][0]["tabProperties"]["tabId"]
 h_body = d_h["tabs"][0]["documentTab"]["body"]["content"]
-gm_idx = next(el["startIndex"] for el in h_body if "paragraph" in el and "System-Wide Cross-Topic Map" in "".join(r.get("textRun", {}).get("content", "") for r in el["paragraph"].get("elements", [])))
-gm_img = next((el["startIndex"], el["endIndex"]) for el in h_body if el["startIndex"] > gm_idx and "paragraph" in el for r in el["paragraph"].get("elements", []) if "inlineObjectElement" in r)
+gm_idx = next(el.get("startIndex", 0) for el in h_body if "paragraph" in el and "System-Wide Cross-Topic Map" in "".join(r.get("textRun", {}).get("content", "") for r in el["paragraph"].get("elements", [])))
+gm_img = next((el["startIndex"], el["endIndex"]) for el in h_body if el.get("startIndex", 0) > gm_idx and "paragraph" in el for r in el["paragraph"].get("elements", []) if "inlineObjectElement" in r)
 mutate(HLD_OV, h_tab, [
     {"op": "raw", "raw_request": {"deleteContentRange": {"range": {"startIndex": gm_img[0], "endIndex": gm_img[1] - 1, "tabId": h_tab}}}},
     {"op": "raw", "raw_request": {"insertInlineImage": {"location": {"index": gm_img[0], "tabId": h_tab}, "uri": f"{RAW_BASE}/ov_hld_global_map.png", "objectSize": {"width": {"magnitude": 648, "unit": "PT"}, "height": {"magnitude": 432, "unit": "PT"}}}}},
