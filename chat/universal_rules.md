@@ -1346,9 +1346,9 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 - **Enforcement**: Applies together with **Rules 47, 63, 82, 83, and 88**. Every diagram in every new or updated note MUST have its own `Diagram N Description:` block; never skip a diagram.
 
 
-### Rule 101: Center-Aligned Tab Title Banner Standard (Style B + Yellow Subtitle, Category C)
+### Rule 101: Center-Aligned Tab Title Banner Standard (Style D + Yellow Subtitle, Category C)
 
-- **Directive**: Every note tab's `HEADING_1` title banner across `Fundamentals`, `HLD`, `Projects`, and `Step by Step` notes MUST be **center-aligned (`CENTER`)** using **Style B (Soft Blue Tint + Top & Bottom Navy Bars)** with a **yellow-styled subtitle** directly beneath it.
+- **Directive**: Every note tab's `HEADING_1` title banner across `Fundamentals`, `HLD`, `Projects`, and `Step by Step` notes MUST be **center-aligned (`CENTER`)** using **Style D (Deep Slate `#0F172A` + `4pt` Teal `#0D9488` Bottom Bar)** with a **yellow subtitle** directly beneath it.
 - **Exact Design Tokens**:
-  - **Title (`HEADING_1`)**: `alignment: CENTER`, `22pt` Bold `#1F3B8A` (`rgb(0.1216, 0.2314, 0.5412)`), paragraph shading `#EFF6FF` (`rgb(0.9412, 0.9725, 1.0)`), `borderTop`: `3pt` solid `#1F3B8A`.
-  - **Subtitle Line (Folder · Note Type)**: `alignment: CENTER`, `11pt` Bold dark gold `#854D0E` (`rgb(0.5216, 0.3020, 0.0549)`) with **`#FFF59D` yellow text highlighter** (`rgb(1.0, 0.9608, 0.6157)`), paragraph shading `#EFF6FF`, `borderBottom`: `3pt` solid `#1F3B8A`, `spaceBelow: 10pt`.
+  - **Title (`HEADING_1`)**: `alignment: CENTER`, `22pt` Bold **White `#FFFFFF`** (`rgb(1.0, 1.0, 1.0)`), paragraph shading **Deep Slate `#0F172A`** (`rgb(0.0588, 0.0902, 0.1647)`), `spaceAbove: 10pt`, `spaceBelow: 4pt`.
+  - **Subtitle Line (Folder · Note Type)**: `alignment: CENTER`, `11pt` Bold **Yellow `#FDE047`** (`rgb(0.9922, 0.8784, 0.2784)` — no highlight box, crisp directly on `#0F172A`), paragraph shading **Deep Slate `#0F172A`**, **`borderBottom`: `4pt` solid Teal `#0D9488`** (`rgb(0.0510, 0.5804, 0.5333)`), `spaceBelow: 10pt`.

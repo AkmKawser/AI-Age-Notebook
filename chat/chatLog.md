@@ -6090,3 +6090,12 @@ This file records the chronological session log of all user requests, architectu
   - Applied Style B centered `HEADING_1` + yellow-highlighted subtitle (`#FFF59D` bg, `#854D0E` bold text inside `#EFF6FF` strip with `3pt` `#1F3B8A` bottom bar) to `0.5 Domain, DNS & Web Hosting` (`1rSOY_vtRbSOjVbNGc13C1Ry_IIlnHnGY4VXMNAP5k_4`).
   - Temporary scratch script deleted.
 - **Agent Response**: Confirmed `Rule 101` saved in `universal_rules.md` and applied live to `0.5 Domain, DNS & Web Hosting`.
+
+
+### 2026-12-21 — Updated `Rule 101` to Style D (Deep Slate `#0F172A` + Teal `#0D9488` + Yellow `#FDE047` Subtitle)
+- **User Request**: Clarified selection as **Style D** (not Style B) with a yellow subtitle.
+- **Agentic Log**:
+  - Updated **`Rule 101`** in `chat/universal_rules.md` to **Style D** (`#0F172A` Deep Slate background, centered `22pt` Bold White `#FFFFFF` title, centered `11pt` Bold Yellow `#FDE047` subtitle, `4pt` Teal `#0D9488` bottom border).
+  - Applied Style D live to `0.5 Domain, DNS & Web Hosting` (`1rSOY_vtRbSOjVbNGc13C1Ry_IIlnHnGY4VXMNAP5k_4`), clearing the prior `#FFF59D` highlight box so yellow `#FDE047` pops directly on `#0F172A`.
+  - Temporary scratch script deleted.
+- **Agent Response**: Apologized briefly for the Style B mix-up and confirmed Style D + yellow subtitle is live in both `universal_rules.md` and `0.5 Domain, DNS & Web Hosting`.
