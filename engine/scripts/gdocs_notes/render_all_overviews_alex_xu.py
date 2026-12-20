@@ -107,7 +107,7 @@ SPECS_PNG = {
         server_icon(432, 274, "Serializer", "Protobuf / zstd"),
         "2. Buffer & Write",
         server_cluster_icon(432, 434, "Backend & WAL (0.1)"),
-        [("3. Fast RAM", COLORS["arrow_purple"], -46, -6), ("4. Disk Pages", COLORS["arrow_blue"], 48, 0), ("5. Shrink Log", COLORS["arrow_green"], 48, -6)],
+        [("3. Fast RAM", COLORS["arrow_purple"], -46, -14), ("4. Disk Pages", COLORS["arrow_blue"], 62, 0), ("5. Shrink Log", COLORS["arrow_green"], 48, -14)],
         [cache_icon(185, 576, "Memory Cache", "Hot Keys"), db_icon(432, 576, "Database", "B-Tree / SSD"), tools_box(686, 582, ["Compression (0.2)", "gzip · zstd · Avro"])],
     ),
     # 02. Operating Systems (Relationship Map + Flow Map already Alex Xu style, upgrade both to 648pt icon flow)
@@ -118,7 +118,7 @@ SPECS_PNG = {
         load_balancer_icon(432, 274, "OS Kernel & Socket Queue (0.1, 0.7)"),
         "2. Dispatch to Workers (0.2, 0.6)",
         server_cluster_icon(432, 434, "Thread Pools & Async Workers"),
-        [("3. Locks (0.4)", COLORS["arrow_purple"], -46, -6), ("4. RAM (0.3)", COLORS["arrow_blue"], 48, 0), ("5. Sharding (0.7)", COLORS["arrow_green"], 50, -6)],
+        [("3. Locks (0.4)", COLORS["arrow_purple"], -46, -14), ("4. RAM (0.3)", COLORS["arrow_blue"], 58, 0), ("5. Sharding (0.7)", COLORS["arrow_green"], 50, -14)],
         [tools_box(185, 582, ["Mutex & Locks", "Concurrency (0.4)"]), cache_icon(432, 576, "Virtual Memory", "Page Cache · 0.3"), server_icon(686, 576, "Socket Workers", "Zero-Copy")],
     ),
     # 03. Networking (Relationship Map upgraded to clean Alex Xu icons; Section 4 already has exact AlgoMaster diagram!)
@@ -129,7 +129,7 @@ SPECS_PNG = {
         dns_icon(432, 274, "DNS & Anycast (0.1)"),
         "2. TCP + TLS Handshake (0.2, 0.3)",
         load_balancer_icon(432, 434, "CDN / Load Balancer (0.4)"),
-        [("3. HTTP/3 (0.5)", COLORS["arrow_purple"], -46, -6), ("4. Streams (0.6)", COLORS["arrow_blue"], 50, 0), ("5. TLS Edge (0.3)", COLORS["arrow_green"], 48, -6)],
+        [("3. HTTP/3 (0.5)", COLORS["arrow_purple"], -46, -14), ("4. Streams (0.6)", COLORS["arrow_blue"], 62, 0), ("5. TLS Edge (0.3)", COLORS["arrow_green"], 48, -14)],
         [server_icon(185, 576, "QUIC / HTTP3", "Low Latency"), mq_icon(432, 576, "WebSockets / SSE"), tools_box(686, 582, ["Certificates", "TLS 1.3 · HTTPS"])],
     ),
     # 05. Backend Communication Design Patterns
@@ -148,7 +148,7 @@ SPECS_PNG = {
         load_balancer_icon(432, 274, "API & Sidecar Proxy (0.8–0.10)"),
         "2. Publish via Outbox (0.7, 0.11)",
         mq_icon(432, 434, "Pub/Sub & Event Stream (0.7)"),
-        [("3. Push Live (0.4)", COLORS["arrow_purple"], -48, -6), ("4. Webhook (0.6)", COLORS["arrow_blue"], 48, 0), ("5. Retry/DLQ (0.11)", COLORS["arrow_green"], 52, -6)],
+        [("3. Push Live (0.4)", COLORS["arrow_purple"], -48, -14), ("4. Webhook (0.6)", COLORS["arrow_blue"], 64, 0), ("5. Retry/DLQ (0.11)", COLORS["arrow_green"], 52, -14)],
         [server_icon(185, 576, "WebSocket / SSE", "Live Client Push"), server_icon(432, 576, "Webhook Callback", "Partner Notify"), tools_box(686, 582, ["Resiliency (0.11)", "Retries · Circuit Breaker"])],
     ),
     # 06. Database
@@ -166,7 +166,7 @@ SPECS_PNG = {
         server_icon(432, 274, "Query Planner", "ACID Transaction"),
         "2. Append WAL + Update Index",
         db_icon(432, 434, "Storage Engine (0.1)", "B-Tree + WAL"),
-        [("3. Buffer Pool", COLORS["arrow_purple"], -46, -6), ("4. Flush SSD", COLORS["arrow_blue"], 46, 0)],
+        [("3. Buffer Pool", COLORS["arrow_purple"], -46, -14), ("4. Flush SSD", COLORS["arrow_blue"], 50, -14)],
         [cache_icon(260, 576, "Shared Buffers", "RAM Pages"), db_cluster_icon(604, 576, "Disk Data & Indexes")],
     ),
     # 07. Security and IAM
@@ -184,7 +184,7 @@ SPECS_PNG = {
         server_icon(432, 274, "Identity Server", "OAuth2 / OIDC"),
         "2. Verify Token & RBAC",
         load_balancer_icon(432, 434, "API Gateway (AuthZ)"),
-        [("3. Allowed (200)", COLORS["arrow_green"], -48, -6), ("4. Audit Log", COLORS["arrow_blue"], 48, 0)],
+        [("3. Allowed (200)", COLORS["arrow_green"], -48, -14), ("4. Audit Log", COLORS["arrow_blue"], 50, -14)],
         [server_cluster_icon(260, 576, "Protected Backend"), tools_box(604, 582, ["IAM & Audit (0.1)", "Least Privilege"])],
     ),
     # 08. Software Architecture & Principles
@@ -203,7 +203,7 @@ SPECS_PNG = {
         tools_box(432, 274, ["Separation of Concerns", "Low Coupling (0.2)"]),
         "2. Model & Style (0.3, 0.4)",
         server_cluster_icon(432, 434, "Modular / Service Layer"),
-        [("3. Data Access", COLORS["arrow_blue"], -46, -6), ("4. Events", COLORS["arrow_green"], 46, 0)],
+        [("3. Data Access", COLORS["arrow_blue"], -46, -14), ("4. Events", COLORS["arrow_green"], 48, -14)],
         [db_icon(260, 576, "Domain Storage", "Clean Boundaries"), mq_icon(604, 576, "Event-Driven Bus")],
     ),
     # 09. Frameworks, Frontend & Tech Stack
@@ -222,7 +222,7 @@ SPECS_PNG = {
         cdn_icon(432, 274, "Static Edge / SPA (0.2)"),
         "2. Route to Runtime (0.1)",
         server_cluster_icon(432, 434, "Backend Framework (0.1)"),
-        [("3. Async / Threads", COLORS["arrow_blue"], -50, -6), ("4. Stack Fit (0.3)", COLORS["arrow_green"], 50, 0)],
+        [("3. Async / Threads", COLORS["arrow_blue"], -50, -14), ("4. Stack Fit (0.3)", COLORS["arrow_green"], 54, -14)],
         [db_icon(260, 576, "ORM & Database", "Driver Pool"), tools_box(604, 582, ["Tech Stack (0.3)", "Team · Latency · Cost"])],
     ),
     # 10. Testing
@@ -240,7 +240,7 @@ SPECS_PNG = {
         tools_box(432, 274, ["Test Pyramid (0.1)", "Unit · Testcontainers"]),
         "2. Stress & Spike Load",
         load_balancer_icon(432, 434, "Load Generator (k6 · 0.1)"),
-        [("3. Check p99", COLORS["arrow_blue"], -46, -6), ("4. Chaos / Canary", COLORS["arrow_green"], 50, 0)],
+        [("3. Check p99", COLORS["arrow_blue"], -46, -14), ("4. Chaos / Canary", COLORS["arrow_green"], 54, -14)],
         [server_cluster_icon(260, 576, "Staging Under Load"), tools_box(604, 582, ["Quality Gate", "Zero Regressions"])],
     ),
     # 11. SDLC
@@ -259,7 +259,7 @@ SPECS_PNG = {
         server_icon(432, 274, "Git + DevSecOps", "0.4, 0.7"),
         "3. Build & CI/CD (0.5)",
         server_cluster_icon(432, 434, "CI/CD Pipeline (0.5)"),
-        [("4. Canary Prod (0.6)", COLORS["arrow_green"], -54, -6), ("5. Postmortem (0.6)", COLORS["arrow_blue"], 54, 0)],
+        [("4. Canary Prod (0.6)", COLORS["arrow_green"], -54, -14), ("5. Postmortem (0.6)", COLORS["arrow_blue"], 58, -14)],
         [load_balancer_icon(260, 576, "Live Production"), tools_box(604, 582, ["Logs & Alerts", "Rollback if Broken"])],
     ),
     # 12. Cloud Computing
@@ -278,7 +278,7 @@ SPECS_PNG = {
         load_balancer_icon(432, 274, "Cloud ALB / VPC (0.2, 0.4)"),
         "2. Schedule Pods (0.1, 0.3)",
         server_cluster_icon(432, 434, "Kubernetes Cluster (0.3)"),
-        [("3. Managed DB (0.2)", COLORS["arrow_blue"], -54, -6), ("4. IaC & FinOps (0.4)", COLORS["arrow_green"], 54, 0)],
+        [("3. Managed DB (0.2)", COLORS["arrow_blue"], -54, -14), ("4. IaC & FinOps (0.4)", COLORS["arrow_green"], 58, -14)],
         [db_cluster_icon(260, 576, "RDS / S3 Storage"), tools_box(604, 582, ["Terraform & FinOps", "Auto-Scale & Cost"])],
     ),
     # 13. Projects
@@ -297,7 +297,7 @@ SPECS_PNG = {
         load_balancer_icon(432, 274, "LB + Redis Cache"),
         "2. Shard, Queue & K8s (Steps 6–9)",
         server_cluster_icon(432, 434, "Microservices & K8s"),
-        [("3. Live Tracking (10)", COLORS["arrow_purple"], -54, -6), ("4. Payments (11)", COLORS["arrow_blue"], 46, 0), ("5. DR & Cost (12–14)", COLORS["arrow_green"], 54, -6)],
+        [("3. Live Tracking (10)", COLORS["arrow_purple"], -54, -14), ("4. Payments (11)", COLORS["arrow_blue"], 66, 0), ("5. DR & Cost (12–14)", COLORS["arrow_green"], 58, -14)],
         [mq_icon(185, 576, "Real-Time Events"), db_cluster_icon(432, 576, "Sharded DBs"), tools_box(686, 582, ["DR · CI/CD · FinOps", "Coverage Matrix"])],
     ),
 }
