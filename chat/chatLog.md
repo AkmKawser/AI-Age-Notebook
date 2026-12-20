@@ -5977,3 +5977,13 @@ This file records the chronological session log of all user requests, architectu
   - Verified with `note_quality_gate.py`: `[GATE PASS] t.0: H2=22, imgs=10 (500pt Landscape), tables=648pt, Landscape=True`.
   - Deleted temporary scratch scripts.
 - **Agent Response**: Listed every rule gap caught and fixed, along with exact live verification counts.
+
+
+### 2026-12-21 — Added `Rule 100` (Detailed Diagram Descriptions) & Applied to `0.5 Domain, DNS & Web Hosting`
+- **User Request**: Add a new universal rule requiring every diagram to be conceptual and accompanied by a detailed description; apply it to all diagrams in `0.5 Domain, DNS & Web Hosting`.
+- **Agentic Log**:
+  - Added **`Rule 100: Mandatory Detailed Description Beneath Every Conceptual Diagram (Category D)`** to `chat/universal_rules.md`.
+  - Created and ran `engine/scripts/gdocs_notes/add_diagram_descriptions_05.py`, inserting `Diagram 1 Description:` through `Diagram 10 Description:` directly beneath every `#E0F2FE` `How to read Diagram N:` block in `0.5 Domain, DNS & Web Hosting` (`1rSOY_vtRbSOjVbNGc13C1Ry_IIlnHnGY4VXMNAP5k_4`), with `#F8FAFC` shading, `3.5pt` `#64748B` left bar, Bold Indigo `#302E82` lead-ins (`Rule 64`), and **`63` Blue `#1D4ED8` inline bracketed definitions** (`Rule 83`).
+  - Resized Diagram 1 (`kix.8i3t3m3va36p`) to `500 x 195.7 pt` to satisfy `Rule 49`.
+  - Verified with `note_quality_gate.py`: `[GATE PASS] t.0: H2=22, imgs=10 (500pt Landscape), tables=648pt, Landscape=True`.
+- **Agent Response**: Confirmed `Rule 100` saved in `universal_rules.md`, all 10 detailed diagram descriptions added to `0.5 Domain, DNS & Web Hosting`, and gate verification passed.
