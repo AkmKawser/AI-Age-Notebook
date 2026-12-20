@@ -126,7 +126,8 @@ def user_box(
 ) -> str:
     """Teal-bordered User container with TV, Web browser, and Mobile app icons."""
     count = int(show_browser) + int(show_mobile) + int(show_tv)
-    w = 210 if count == 3 else (156 if count == 2 else 104)
+    base_w = 210 if count == 3 else (156 if count == 2 else 112)
+    w = max(base_w, len(label) * 9.6 + 32)
     h = 128
     x, y = cx - w / 2, cy - h / 2
     parts = [
