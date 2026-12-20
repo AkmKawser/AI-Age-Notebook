@@ -5964,3 +5964,16 @@ This file records the chronological session log of all user requests, architectu
   - Applied shaded Navy `HEADING_1` banner and verified with `note_quality_gate.py`: `[GATE PASS] t.0: H2=22, imgs=10 (500pt Landscape), tables=648pt, Landscape=True`.
   - Updated Master Outline row `1.15.11` from `Doc Created` to `Written`, exported `System Design — Master Outline & Document Directory.docx` (Rule 90), and removed all temporary scratch scripts.
 - **Agent Response**: Confirmed `0.5 Domain, DNS & Web Hosting` passed `note_quality_gate.py` (`22` steps, `10` Alex Xu diagrams, `648pt` tables, Landscape) and Master Outline sync.
+
+
+### 2026-12-21 — Retroactive Universal-Rule Polish on `0.5 Domain, DNS & Web Hosting`
+- **User Request**: Caught missing formatting and missing blue inline term definitions (`Rule 83`); asked to read `universal_rules.md` thoroughly and fix every mistake in `0.5 Domain, DNS & Web Hosting`.
+- **Agentic Log**:
+  - Read `chat/universal_rules.md` (`Rules 2, 26, 43, 44, 50, 54, 56, 58, 63, 64, 82, 83, 88, 92, 93, 94`) and `engine/scripts/gdocs_notes/publish_sdlc_22step.py`.
+  - Created and ran `engine/scripts/gdocs_notes/polish_domain_hosting_universal.py` on `1rSOY_vtRbSOjVbNGc13C1Ry_IIlnHnGY4VXMNAP5k_4`:
+    - Applied `5` `Rule 82` "Anatomy Before Action" prose upgrades with plain-English inline definitions.
+    - Inserted `10` `Rule 44` blank `NORMAL_TEXT` spacer lines after tables (reset inherited `HEADING_2` back to `NORMAL_TEXT`).
+    - Applied `481` live style ops: **`109` Blue `#1D4ED8` inline bracketed definitions** (`Rule 83`), **`8` Yellow `#FFF59D` highlights** (`Rule 58`), **`26` Bold Indigo `#302E82` lead-ins** (`Rule 64`), `10` full-width `648pt` tables with `#475469` Bold White headers, `#F2F5FA` zebra rows, and Bold Indigo Col 0 (`Rule 56`), plus exact H1/H2/callout/code tokens (`Rule 54`, `Rule 88`).
+  - Verified with `note_quality_gate.py`: `[GATE PASS] t.0: H2=22, imgs=10 (500pt Landscape), tables=648pt, Landscape=True`.
+  - Deleted temporary scratch scripts.
+- **Agent Response**: Listed every rule gap caught and fixed, along with exact live verification counts.
