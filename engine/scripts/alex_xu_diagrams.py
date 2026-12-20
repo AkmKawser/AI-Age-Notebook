@@ -308,9 +308,9 @@ def cache_cluster_icon(cx: float, cy: float, label: str = "Metadata Cache") -> s
             f'</g>'
         )
     return f'''<g transform="translate({cx},{cy})">
-      <rect x="-52" y="-42" width="104" height="96" rx="14" fill="#FFFFFF" stroke="{COLORS["user_stroke"]}" stroke-width="2"/>
+      <rect x="-52" y="-42" width="104" height="78" rx="14" fill="#FFFFFF" stroke="{COLORS["user_stroke"]}" stroke-width="2"/>
       {"".join(cyls)}
-      <text x="0" y="42" text-anchor="middle" font-family='{FONT}' font-size="13" font-weight="700" fill="{COLORS["ink"]}">{label}</text>
+      <text x="0" y="54" text-anchor="middle" font-family='{FONT}' font-size="13.5" font-weight="700" fill="{COLORS["ink"]}">{label}</text>
     </g>'''
 
 
@@ -325,9 +325,9 @@ def db_cluster_icon(cx: float, cy: float, label: str = "Metadata DB") -> str:
             f'</g>'
         )
     return f'''<g transform="translate({cx},{cy})">
-      <rect x="-52" y="-42" width="104" height="96" rx="14" fill="#FFFFFF" stroke="{COLORS["user_stroke"]}" stroke-width="2"/>
+      <rect x="-52" y="-42" width="104" height="78" rx="14" fill="#FFFFFF" stroke="{COLORS["user_stroke"]}" stroke-width="2"/>
       {"".join(cyls)}
-      <text x="0" y="42" text-anchor="middle" font-family='{FONT}' font-size="13" font-weight="700" fill="{COLORS["ink"]}">{label}</text>
+      <text x="0" y="54" text-anchor="middle" font-family='{FONT}' font-size="13.5" font-weight="700" fill="{COLORS["ink"]}">{label}</text>
     </g>'''
 
 
@@ -468,23 +468,27 @@ def flowchart_terminal(cx: float, cy: float, label: str, r: float = 28) -> str:
 def tools_box(
     cx: float,
     cy: float,
-    items: Tuple[str, ...] = ("Logging", "Metrics", "Monitoring", "Automation"),
+    items: str | Sequence[str] = ("Logging", "Metrics", "Monitoring", "Automation"),
+    title: str = "Tools",
 ) -> str:
     """Purple-bordered Tools box listing observability and automation items."""
-    w, h = 156, 36 + len(items) * 24
+    items_list = [ln.strip() for ln in items.splitlines() if ln.strip()] if isinstance(items, str) else list(items)
+    max_len = max([len(title)] + [len(it) for it in items_list])
+    w = max(156, max_len * 8.2 + 28)
+    h = 36 + len(items_list) * 24
     x, y = cx - w / 2, cy - h / 2
     rows = [
         f'<text x="{cx}" y="{y + 48 + idx * 24}" text-anchor="middle" '
         f'font-family=\'{FONT}\' font-size="13.5" font-weight="600" '
         f'fill="{COLORS["ink"]}">{item}</text>'
-        for idx, item in enumerate(items)
+        for idx, item in enumerate(items_list)
     ]
     return (
         f'<g>\n'
         f'  <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" '
         f'fill="{COLORS["tools_fill"]}" stroke="{COLORS["tools_stroke"]}" stroke-width="2.4"/>\n'
         f'  <text x="{cx}" y="{y + 24}" text-anchor="middle" font-family=\'{FONT}\' '
-        f'font-size="15" font-weight="700" fill="{COLORS["tools_stroke"]}">Tools</text>\n'
+        f'font-size="15" font-weight="700" fill="{COLORS["tools_stroke"]}">{title}</text>\n'
         f'  {"".join(rows)}\n'
         f'</g>'
     )
