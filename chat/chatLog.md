@@ -5928,3 +5928,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Keep doing the project (standing instruction). Project 3 is complete, so start Project 4.
 - **Agentic Log**: Created Drive folder "Project 4 - Chat and Messaging". Built `build_p4_diagrams.py` (3 Alex Xu diagrams, viewed, pushed, raw URLs 200) and photo `sbs_p4_1_telegraph.jpg` (Tokyo Central Telegraph Office, NTT Public Corporation, public domain). Built `build_p4_problem_html.py` (7 tables, 4 images), uploaded as a Google Doc, formatted in 2 guarded batches (257 requests, errors none), verified: landscape, 7 tables, 4 images, no em dashes.
 - **Agent Response**: Problem note written with requirements, numbers (50M users, 20M connections, 23k msg/s, 250 gateways, 670k heartbeats/s), API, first design (polling) and an 8-step roadmap (polling, connections, order, delivery, groups, presence, encryption, ship and prove). Roadmap rows are Planned.
+
+### 2026-12-20 — Project 4, Step 1 (polling)
+- **User Request**: Continue the project plan without waiting for approval.
+- **Agentic Log**: Built diagrams (3 PNGs) and a period photo, wrote the Step 1 note (15 tables, 4 images), uploaded it to the Project 4 folder, applied 4 formatting batches (all errors none), verified (landscape, 15 tables, 4 images, no em dashes), and marked roadmap row 1 as Written in the Project 4 problem note.
+- **Agent Response**: Project 4, Step 1 (Polling) is complete. Next: Step 2 (persistent connections and WebSocket gateways).
