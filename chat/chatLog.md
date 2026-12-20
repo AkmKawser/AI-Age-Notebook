@@ -5881,3 +5881,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Continue the Project plan without stopping (standing instruction).
 - **Agentic Log**: Built 3 Alex Xu style diagrams (hybrid write, hybrid read, trade-off bars), pushed them with a Wikimedia town crier photo (CC BY-SA 3.0) and confirmed raw URLs returned 200. Built `build_p3s3_html.py`, uploaded it to the Project 3 Drive folder, applied 3 guarded formatting batches (no errors), and verified the doc: landscape page, 16 tables with fills and blank paragraphs, 4 images, no em dashes.
 - **Agent Response**: Project 3, Step 3 (The Celebrity Problem. The Hybrid Feed, the Follower Threshold and Merge at Read Time) is written and formatted. Numbers and history are illustrative or from memory. Next: roadmap row swap, then Step 4 (follow graph).
+
+### 2026-12-20 — Project 3, Step 4 (the follow graph)
+- **User Request**: Keep doing the project (standing instruction).
+- **Agentic Log**: Built three Alex Xu style diagrams (two edge tables, virtual shards, hot-user counters and buckets), one real-life photo (card catalogue), the HTML builder `build_p3s4_html.py`, uploaded to the Project 3 Drive folder, applied four guarded formatting batches (errors none), verified (page 792x612, 17 tables, 4 images, 0 em dashes), and swapped the Step 4 roadmap row in the Project 3 problem note to Written.
+- **Agent Response**: Project 3, Step 4 is complete: edges stored in both directions, sharding by user with virtual shards, and hot-user handling. Next is Step 5 (ranking and pages).
