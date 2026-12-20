@@ -6072,3 +6072,12 @@ This file records the chronological session log of all user requests, architectu
   - Styled strictly per `Rule 56`, `Rule 50` (two-pass live cell indices), and `Rule 83` (Blue `#1D4ED8` inline parentheses).
   - Temporary scratch script deleted.
 - **Agent Response**: Confirmed `Approx Cost (Mo / Yr)` added to all rows of both tables at `648pt` Landscape width.
+
+
+### 2026-12-21 — Split `Monthly Cost` & `Yearly Cost` Columns in `0.5 Domain, DNS & Web Hosting`
+- **User Request**: Split cost into separate `Monthly Cost` and `Yearly Cost` columns inside the doc.
+- **Agentic Log**:
+  - Split `Approx Cost (Mo / Yr)` into two dedicated columns (`Monthly Cost` and `Yearly Cost`, widths `[102, 134, 136, 120, 78, 78]` = `648pt` Landscape) in both `All Types of Web & Cloud Hosting` (14 rows) and `All Types of Domains, TLDs & DNS Providers` (10 rows) in `0.5 Domain, DNS & Web Hosting` (`1rSOY_vtRbSOjVbNGc13C1Ry_IIlnHnGY4VXMNAP5k_4`).
+  - Styled strictly per `Rule 56` (`#475469` Bold White headers, `#F2F5FA` zebra rows) and `Rule 50` (two-pass live cell indices).
+  - Temporary scratch script deleted.
+- **Agent Response**: Confirmed both tables now have separate `Monthly Cost` and `Yearly Cost` columns at `648pt` Landscape width.
