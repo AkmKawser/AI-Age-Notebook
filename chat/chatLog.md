@@ -5886,3 +5886,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Keep doing the project (standing instruction).
 - **Agentic Log**: Built three Alex Xu style diagrams (two edge tables, virtual shards, hot-user counters and buckets), one real-life photo (card catalogue), the HTML builder `build_p3s4_html.py`, uploaded to the Project 3 Drive folder, applied four guarded formatting batches (errors none), verified (page 792x612, 17 tables, 4 images, 0 em dashes), and swapped the Step 4 roadmap row in the Project 3 problem note to Written.
 - **Agent Response**: Project 3, Step 4 is complete: edges stored in both directions, sharding by user with virtual shards, and hot-user handling. Next is Step 5 (ranking and pages).
+
+### 2026-12-20 — Project 3, Step 5 (ranking and pages)
+- **User Request**: Standing instruction to keep doing the project (Project 3, ChirpLine) without waiting for approval.
+- **Agentic Log**: Rendered 3 Alex Xu style diagrams (candidate funnel, score formula, snapshot cursor) and added a bookmark photo (Wikimedia Commons, PJeganathan, CC BY-SA 3.0). Built build_p3s5_html.py, uploaded to the Project 3 folder, applied 4 guarded formatting batches (all errors empty), verified page 792x612, 17 tables with fills and blank lines, 4 images, no em dashes. Swapped the Step 5 roadmap row in the problem note to Written.
+- **Agent Response**: Step 5 written: ranking funnel (about 350 candidates scored, top 200 kept), affinity x weight x freshness score, 10-minute snapshot plus signed cursor, Bloom filter seen list, 60 ms ranker timeout with newest-first fallback, 5% flag rollout. Illustrative numbers; history from memory. Cost about 38,000 per month.
