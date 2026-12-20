@@ -5943,3 +5943,14 @@ This file records the chronological session log of all user requests, architectu
   - Added row `1.15.11` (`0.5 Domain, DNS & Web Hosting`, `Doc Created`) to `System Design — Master Outline & Document Directory` (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`) and exported `System Design — Master Outline & Document Directory.docx` per Rule 90.
   - Deleted temporary scratch scripts/JSONs.
 - **Agent Response**: Confirmed creation and sync of `0.5 Domain, DNS & Web Hosting`, and recommended keeping CI/CD, DevOps, and Deployment mapped cleanly across `11. SDLC`, `12. Cloud Computing`, and `2.7 HLD` rather than creating a redundant top-level folder.
+
+
+### 2026-12-20 — Restructured `11. SDLC` → `12. CI/CD & Deployment` → `13. DevOps & SRE` → `14. Cloud Computing`
+- **User Request**: Approved creating dedicated `12. CI/CD & Deployment` and `13. DevOps & SRE` sections, renumbering `12. Cloud Computing` to `14. Cloud Computing`, and scoping `11. SDLC` purely to lifecycle phases and models (`0.1`–`0.2`).
+- **Agentic Log**:
+  - Under `kawserreading@gmail.com` (`1. Fundamentals` `1U_sScWwjWa72M5EMReHfT73NNUCo-GNx`): renamed `12. Cloud Computing` (`1OolhgjAY5UJ8eWjA9_K7ss_hkInQ--0b`) to `14. Cloud Computing`, and created `12. CI/CD & Deployment` (`1Vi-51058c5Qyy9Hgz4vKu4nG425B3UG3`) and `13. DevOps & SRE` (`17uPrlvV7uh4JiUWP0aPw2UEOKjNW08BN`).
+  - Created 10 Landscape Google Docs (`0.0 - Overview` + `0.1`–`0.4`) across `12. CI/CD & Deployment` and `13. DevOps & SRE`.
+  - Rendered and pushed Alex Xu diagrams for `11. SDLC`, `12. CI/CD & Deployment`, `13. DevOps & SRE`, `14. Cloud Computing`, and `0.0 HLD - Overview` Tier 2 Global Map (`ov_hld_global_map.png`).
+  - Populated `0.0 CI/CD & Deployment - Overview` and `0.0 DevOps & SRE - Overview` (full `Rule 97` 5-Lens + 2-Tier Cross-Topic standard), updated `11. SDLC` (`0.1`–`0.2` directory), `14. Cloud Computing`, and `0.0 HLD - Overview`, and synced `System Design — Master Outline & Document Directory` + `.docx`.
+  - Ran `engine/scripts/gdocs_notes/audit_all_overviews.py` across all 16 Overview Google Docs: `FINAL_AUDIT_ALL_OK=True`.
+- **Agent Response**: Confirmed all folder/doc creations, Master Outline & `.docx` sync, and `16/16` Overview audit pass.
