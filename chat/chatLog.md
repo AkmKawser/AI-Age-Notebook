@@ -6015,3 +6015,13 @@ This file records the chronological session log of all user requests, architectu
   - Replaced all `half`/`halves` occurrences across `0.5 Domain, DNS & Web Hosting` (`1rSOY_vtRbSOjVbNGc13C1Ry_IIlnHnGY4VXMNAP5k_4`) with clean terms (`Domain & DNS`, `Web Hosting`, `two separate parts`, `both parts`), and replaced Diagram 2 (`500x206.5pt`).
   - Verified **`REMAINING_HALF_HITS=0`**.
 - **Agent Response**: Confirmed `0` remaining `half`/`halves` hits in `0.5 Domain, DNS & Web Hosting` and Diagram 2 refreshed.
+
+
+### 2026-12-21 — Fixed Duplicate Diagram 2 in `0.5 Domain, DNS & Web Hosting` & Added Permanent Gate Guard
+- **User Request**: Fix the duplicate image appearing twice in `0.5 Domain, DNS & Web Hosting`, find the root cause, and ensure it never happens again.
+- **Root Cause**: The earlier `fix_half_wording.py` batch placed 8 `replaceAllText` operations (which shortened the document by ~38 characters) *before* `deleteContentRange(4515, 4516)` + `insertInlineImage(4515)` in the **same batch**. That shifted the index so `4515` landed inside Diagram 2's caption, deleted the `s` in `Hosting`, and inserted a second `dh_02.png` (`kix.f7ykcnphicg`).
+- **Agentic Log**:
+  - Deleted duplicate `kix.f7ykcnphicg`, restored exact Diagram 2 caption (`Diagram 2: How Domain/DNS and Web Hosting Fit Together.`), and resized Diagram 1 (`kix.tvrcf8owkecr`) to `500 x 195.7 pt`.
+  - Upgraded `engine/scripts/gdocs_notes/note_quality_gate.py` (`postpublish_verify`) to fail immediately on: **(1)** any inline image mixed with text inside a paragraph, **(2)** consecutive duplicate/stacked image paragraphs, and **(3)** inline image count != `Diagram N:` caption count.
+  - Verified `0.5` with upgraded `note_quality_gate.py`: `FINAL_IMAGE_COUNT=10`, `[GATE PASS] t.0: H2=22, imgs=10 (500pt Landscape), tables=648pt, Landscape=True`.
+- **Agent Response**: Explained the exact root cause, confirmed fix (`10/10` diagrams cleanly matched to captions), and confirmed the permanent guard added to `note_quality_gate.py`.
