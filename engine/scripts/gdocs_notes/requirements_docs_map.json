@@ -1,0 +1,44 @@
+[
+  {
+    "num": "0.0",
+    "code": "1.6.0",
+    "title": "0.0 System Requirements - Overview",
+    "doc_id": "1yUYW3pSAgLo-xfznukvzoR709BaP4DK6Jk2dWbZoeF8"
+  },
+  {
+    "num": "0.1",
+    "code": "1.6.1",
+    "title": "0.1 Requirements Elicitation, Scope & Stakeholder Discovery",
+    "doc_id": "1Z6bg6uPtHzjXyCf9cc9DNtfviL8Dve00X8hIePHhVgY"
+  },
+  {
+    "num": "0.2",
+    "code": "1.6.2",
+    "title": "0.2 Functional Requirements (FR), User Stories & Acceptance Criteria (Gherkin)",
+    "doc_id": "19X69rzWcqJnRnQB1rRwpjcqqZgK4XF8e-e_MrrU7QtU"
+  },
+  {
+    "num": "0.3",
+    "code": "1.6.3",
+    "title": "0.3 Non-Functional Requirements (NFR), Durability, Compliance & Constraints",
+    "doc_id": "1K1SYUIYhTvZaqE5jHc6LBiHDSpsNpM003fRS3UMH5Ow"
+  },
+  {
+    "num": "0.4",
+    "code": "1.6.4",
+    "title": "0.4 HLD vs. LLD Requirements & Production Template",
+    "doc_id": "1yDgM10WH1ByYB6cbjAYdBsqhxqx4xyiVX6kRTqjAoOg"
+  },
+  {
+    "num": "0.5",
+    "code": "1.6.5",
+    "title": "0.5 Product & Engineering Docs: BRD, PRD, SRS, RFCs & ADRs",
+    "doc_id": "1DBhjG0eNUF7lx9lujh7EhA7WOlVTqZhjAZ8POa32Tf4"
+  },
+  {
+    "num": "0.6",
+    "code": "1.6.6",
+    "title": "0.6 Visualizing Requirements (UML/C4) & Traceability (RTM)",
+    "doc_id": "146tSoXTFf9We_2xfPBiaPQeXiq1cSw5anQ48aSgmlUk"
+  }
+]
