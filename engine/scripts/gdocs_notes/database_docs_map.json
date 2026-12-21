@@ -110,5 +110,69 @@
     "doc_id": "1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI",
     "sources": "withNasser \u00a72,\u00a78,\u00a716-18 | RDB Outline \u00a710-11 | query/003",
     "reused": true
+  },
+  {
+    "num": "0.14",
+    "code": "1.8.14",
+    "title": "0.14 Recovery, WAL, Redo/Undo Logs, Checkpoints & ARIES",
+    "doc_id": "10kzGSKaGb8WgnXdYviREA2Kw2hiCVD9hpiVFpzm8YG4",
+    "sources": "withNasser \u00a717 | RDB Outline \u00a712",
+    "reused": false
+  },
+  {
+    "num": "0.15",
+    "code": "1.8.15",
+    "title": "0.15 Database Engines: Postgres vs. MySQL & Process Architecture",
+    "doc_id": "1ayyB2DAX2aQyB8p775GXDDrls9hW-zuOPSVdEuKxp0E",
+    "sources": "withNasser \u00a76,\u00a711,\u00a716-17 (MVCC, VACUUM, Uber trade-off)",
+    "reused": false
+  },
+  {
+    "num": "0.16",
+    "code": "1.8.16",
+    "title": "0.16 Database Security & Homomorphic Encryption",
+    "doc_id": "1xkT7DuQF3YsDVxN3Dt0jXrL_0rzvptzEIMBRXJC9dEI",
+    "sources": "withNasser \u00a714-15 | RDB Outline \u00a713",
+    "reused": false
+  },
+  {
+    "num": "0.17",
+    "code": "1.8.17",
+    "title": "0.17 Migrations, Seeding, ORMs & Practical SQL Lab",
+    "doc_id": "15gs9FOrMU-xXSKeCx819-d1mm-AoO3d6mrvGHW89m84",
+    "sources": "Theory!R260-R279,R305-R317 | withBara \u00a724",
+    "reused": false
+  },
+  {
+    "num": "0.18",
+    "code": "1.8.18",
+    "title": "0.18 NoSQL Architecture & MongoDB Fundamentals",
+    "doc_id": "1i0vvucFk1OE8lCVRaAIme0dr0okP-TII0omgVQLRR2g",
+    "sources": "Theory!R280-R281 | withNasser \u00a713 (cross-link HLD 2.3.1)",
+    "reused": false
+  },
+  {
+    "num": "0.19",
+    "code": "1.8.19",
+    "title": "0.19 Connection Pooling, Read-Write Splitting & Query Caching",
+    "doc_id": "1zr8VyDcMsj3o0EK6hfyTOZVZnJa6dYXGi4OkHnz-f1Q",
+    "sources": "Scaling: PgBouncer, ProxySQL, RDS Proxy, replica lag, MatViews",
+    "reused": false
+  },
+  {
+    "num": "0.20",
+    "code": "1.8.20",
+    "title": "0.20 High-Throughput Writes, Bulk Ops, Bloat (VACUUM) & Retention",
+    "doc_id": "1ZWABwGvH1W0ob1n4ignIiQ2ID-S5dCApj_XvaTL3XU0",
+    "sources": "Scaling: Batch/COPY, Upserts, queues, autovacuum, TTL archiving",
+    "reused": false
+  },
+  {
+    "num": "0.21",
+    "code": "1.8.21",
+    "title": "0.21 Table Partitioning, Scaling Ladder & Safe Online Changes",
+    "doc_id": "1_bCr6q8FABw-F6WKIulyPQWeoYULDVCdO0zsOK2U9vc",
+    "sources": "Scaling: Range/List/Hash partition, pruning, lock-safe DDL",
+    "reused": false
   }
 ]
