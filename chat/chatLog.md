@@ -6238,3 +6238,16 @@ This file records the chronological session log of all user requests, architectu
   - Inserted rows `1.6.0`–`1.6.6` directly below row `1.6` in Master Outline (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`, tab `t.avot8g27g9t9`) with clickable hyperlinks and bold green **`Written`** status via `engine/scripts/gdocs_notes/add_requirements_to_master_outline.py`.
   - Re-exported `System Design — Master Outline & Document Directory.docx` (`Rule 90`).
 - **Agent Response**: Shared all 7 clickable Google Doc links, gate results, Master Outline sync, and Git commit.
+
+
+### 2026-12-21 — Fixed `PAGELESS` → `PAGES` Landscape Mode Across All 7 Requirements Docs & Guarded Scripts (`Rule 103`)
+- **User Request**: Fix page setup on `0.0 System Requirements - Overview` (must NOT be `PAGELESS`, must match system Landscape `PAGES` setup).
+- **Root Cause**:
+  - `gdocs mutate create` initializes new Google Docs with `documentFormat.documentMode = "PAGELESS"`.
+  - Publisher scripts set `pageSize: 792x612pt` + `72pt` margins without explicitly setting `"documentFormat": {"documentMode": "PAGES"}`, and `check_and_fix_doc_rules.py` only checked `pageSize.width > pageSize.height`.
+- **Agentic Log**:
+  - Converted all **7** docs (`1.6.0`–`1.6.6`) from `PAGELESS` → **`PAGES` (`792x612pt`, `72pt` margins, `flip=None`)** and verified live.
+  - Updated `engine/scripts/gdocs_notes/check_and_fix_doc_rules.py` to detect & auto-fix `documentMode != "PAGES"` and `flipPageOrientation == True`.
+  - Updated `engine/scripts/gdocs_notes/publish_requirements_series.py` and `publish_requirements_note.py` to always set `"documentFormat": {"documentMode": "PAGES"}`.
+  - Updated `chat/universal_rules.md` (`Rule 103` addendum) to permanently enforce `documentMode: "PAGES"` on every new/touched Google Doc.
+- **Agent Response**: Explained the exact root cause, confirmed all 7 docs are now `PAGES` Landscape, and confirmed the permanent rule + script safeguards are pushed.
