@@ -14,5 +14,53 @@
     "doc_id": "1ZnuaxU54zourIE5ENJtjgKDBkdYWxcheJvs0mg-QU80",
     "sources": "Theory!R234-R242 | Intro to DBMS | RDB Outline \u00a71 | withBara \u00a71",
     "reused": false
+  },
+  {
+    "num": "0.2",
+    "code": "1.8.2",
+    "title": "0.2 Data Modeling: Tabular vs. Dimensional & Warehousing",
+    "doc_id": "1OTfE1Xs1trO-gSya3ORkAMATtoMhod8EH9fYG-6yM2A",
+    "sources": "Theory!R244-R253 | Data Model | withBara \u00a725-27",
+    "reused": false
+  },
+  {
+    "num": "0.3",
+    "code": "1.8.3",
+    "title": "0.3 ER & Enhanced ER (EER) Modeling",
+    "doc_id": "1p_YKWBDAWykqm8xDTUx_ZPky6f7T5cnroWyZF14xOg8",
+    "sources": "Theory!R254-R257 | ER/EER Model | RDB Outline \u00a72",
+    "reused": false
+  },
+  {
+    "num": "0.4",
+    "code": "1.8.4",
+    "title": "0.4 Relational Model, Keys, Integrity & ER-to-Relational Mapping",
+    "doc_id": "1cIqwwcS1rhYtHO3wbFaNf1Z645PNMvQWK79v72bCeXE",
+    "sources": "Theory!R241,R243 | Relational Model | RDB Outline \u00a73",
+    "reused": false
+  },
+  {
+    "num": "0.5",
+    "code": "1.8.5",
+    "title": "0.5 Functional Dependencies & Normalization (1NF\u20135NF)",
+    "doc_id": "1eJ9fqtXGJ5e_pJtrUc2OBVq9SDZM45FukYT3caAsHJg",
+    "sources": "Theory!R256,R258 | Normalization | RDB Outline \u00a76",
+    "reused": false
+  },
+  {
+    "num": "0.6",
+    "code": "1.8.6",
+    "title": "0.6 SQL Core: DDL, DML, DCL, TCL, DQL & Dialect Map",
+    "doc_id": "1pDgNXwFMumkttN-o0FT2MiNlVKXDrethWn1WhpMwpE4",
+    "sources": "withBara \u00a71,\u00a73-4 | query/002-003 | SQL subtabs",
+    "reused": false
+  },
+  {
+    "num": "0.7",
+    "code": "1.8.7",
+    "title": "0.7 Querying Data: Execution Order, Filtering, Joins & Set Ops",
+    "doc_id": "1qHEWG0MwK6X943aNX0PX4zGvuBVlUu81elijryIdv20",
+    "sources": "Theory!R284-R301 | withBara \u00a72,\u00a75-7 | query/001",
+    "reused": false
   }
 ]
