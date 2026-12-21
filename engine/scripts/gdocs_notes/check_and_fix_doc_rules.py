@@ -73,13 +73,15 @@ def check_and_fix(doc_id: str, fix: bool = False) -> int:
     issues: list[str] = []
     fix_ops: list[dict] = []
 
-    # Rule 86: Landscape
-    ps = dt.get("documentStyle", {}).get("pageSize", {})
+    # Rule 86: Pages -> Landscape (and NEVER PAGELESS)
+    ds = dt.get("documentStyle", {})
+    doc_mode = ds.get("documentFormat", {}).get("documentMode", "")
+    ps = ds.get("pageSize", {})
     w, h = ps.get("width", {}).get("magnitude", 0), ps.get("height", {}).get("magnitude", 0)
-    if w <= h:
-        issues.append(f"Rule 86: Page is Portrait ({w}x{h}pt), expected Landscape 792x612pt")
+    if doc_mode != "PAGES" or w <= h or ds.get("flipPageOrientation") is True:
+        issues.append(f"Rule 86: Invalid page setup (mode={doc_mode or 'MISSING'}, size={w}x{h}pt, flip={ds.get('flipPageOrientation')}); expected PAGES + Landscape 792x612pt + flip=False")
         if fix:
-            fix_ops.append({"op": "raw", "raw_request": {"updateDocumentStyle": {"documentStyle": {"pageSize": {"width": {"magnitude": 792, "unit": "PT"}, "height": {"magnitude": 612, "unit": "PT"}}, "marginTop": {"magnitude": 72, "unit": "PT"}, "marginBottom": {"magnitude": 72, "unit": "PT"}, "marginLeft": {"magnitude": 72, "unit": "PT"}, "marginRight": {"magnitude": 72, "unit": "PT"}}, "fields": "pageSize,marginTop,marginBottom,marginLeft,marginRight"}}})
+            fix_ops.append({"op": "raw", "raw_request": {"updateDocumentStyle": {"documentStyle": {"documentFormat": {"documentMode": "PAGES"}, "flipPageOrientation": False, "pageSize": {"width": {"magnitude": 792, "unit": "PT"}, "height": {"magnitude": 612, "unit": "PT"}}, "marginTop": {"magnitude": 72, "unit": "PT"}, "marginBottom": {"magnitude": 72, "unit": "PT"}, "marginLeft": {"magnitude": 72, "unit": "PT"}, "marginRight": {"magnitude": 72, "unit": "PT"}}, "fields": "documentFormat,flipPageOrientation,pageSize,marginTop,marginBottom,marginLeft,marginRight"}}})
 
     # Rule 101: Seamless centered H1 banner
     h1 = next((el for el in body if "paragraph" in el and el["paragraph"].get("paragraphStyle", {}).get("namedStyleType") == "HEADING_1"), None)

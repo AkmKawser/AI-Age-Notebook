@@ -94,6 +94,7 @@ def _write_doc(doc_id: str, title: str, items: list[dict], yellow_phrases: list[
 
     ops0 = [{"op": "raw", "raw_request": {"updateDocumentStyle": {
         "documentStyle": {
+            "documentFormat": {"documentMode": "PAGES"},
             "flipPageOrientation": False,
             "pageSize": {"width": {"magnitude": 792, "unit": "PT"}, "height": {"magnitude": 612, "unit": "PT"}},
             "marginTop": {"magnitude": 72, "unit": "PT"},
@@ -101,7 +102,7 @@ def _write_doc(doc_id: str, title: str, items: list[dict], yellow_phrases: list[
             "marginLeft": {"magnitude": 72, "unit": "PT"},
             "marginRight": {"magnitude": 72, "unit": "PT"},
         },
-        "fields": "flipPageOrientation,pageSize,marginTop,marginBottom,marginLeft,marginRight",
+        "fields": "documentFormat,flipPageOrientation,pageSize,marginTop,marginBottom,marginLeft,marginRight",
         "tabId": tab_id,
     }}}]
     if end0 > 1:

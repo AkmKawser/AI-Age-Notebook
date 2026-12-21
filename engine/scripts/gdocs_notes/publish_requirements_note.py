@@ -414,6 +414,7 @@ def publish_requirements(cfg: dict) -> None:
     # Step 1: Landscape + explicit flipPageOrientation=False (Rule 103) + clear old stub
     ops0 = [{"op": "raw", "raw_request": {"updateDocumentStyle": {
         "documentStyle": {
+            "documentFormat": {"documentMode": "PAGES"},
             "flipPageOrientation": False,
             "pageSize": {"width": {"magnitude": 792, "unit": "PT"}, "height": {"magnitude": 612, "unit": "PT"}},
             "marginTop": {"magnitude": 72, "unit": "PT"},
@@ -421,7 +422,7 @@ def publish_requirements(cfg: dict) -> None:
             "marginLeft": {"magnitude": 72, "unit": "PT"},
             "marginRight": {"magnitude": 72, "unit": "PT"},
         },
-        "fields": "flipPageOrientation,pageSize,marginTop,marginBottom,marginLeft,marginRight",
+        "fields": "documentFormat,flipPageOrientation,pageSize,marginTop,marginBottom,marginLeft,marginRight",
         "tabId": tab_id,
     }}}]
     if end0 > 1:
