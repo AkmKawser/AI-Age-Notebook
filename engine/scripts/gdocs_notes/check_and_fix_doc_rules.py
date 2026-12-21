@@ -135,7 +135,7 @@ def check_and_fix(doc_id: str, fix: bool = False) -> int:
         # Rule 83 check (NORMAL_TEXT outside code)
         is_code = any(r.get("textRun", {}).get("textStyle", {}).get("weightedFontFamily", {}).get("fontFamily", "") == "Consolas" for r in p_elems)
         st = el["paragraph"].get("paragraphStyle", {}).get("namedStyleType", "")
-        if st == "NORMAL_TEXT" and not is_code and txt:
+        if st == "NORMAL_TEXT" and not is_code and txt and not re.match(r"^Diagram \d+:", txt.strip()):
             s = el["startIndex"]
             for m in re.finditer(r"\([^()]{2,}\)", txt):
                 m_start = s + u16len(txt[:m.start()])

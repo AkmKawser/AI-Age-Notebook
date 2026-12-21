@@ -6151,3 +6151,12 @@ This file records the chronological session log of all user requests, architectu
     - Applied `167` style ops: **`70` Blue `#1D4ED8` inline definitions** (`Rule 83`), **`5` Yellow `#FFF59D` highlights** (`Rule 58`), `H2` `#F2F5FA` banners + `#475469` left bar (`Rule 54`), `#E0F2FE` `How to read Diagram N:` callouts (`Rule 88`), and both `648pt` Landscape tables with `#475469` Bold White headers, `#F2F5FA` zebra rows, and Bold Indigo Col 0 (`Rule 56`).
   - Verified live: `H1_ALIGN: CENTER HAS_SOFTBREAK: True IMGS: 6 CAPS: 6 HOWS: 6 DESCS: 6 TBLS: 2`.
 - **Agent Response**: Confirmed `0.0 CI/CD & Deployment - Overview` is now 100% aligned with Rules `44, 54, 56, 58, 64, 83, 86, 88, 97, 100, 101, 102`.
+
+
+### 2026-12-21 — Added `Rule 104` & `check_and_fix_doc_rules.py` Auto-Compliance Checker/Fixer
+- **User Request**: Automatically check and apply any missing latest universal rules whenever working on any Google Doc/sheet, and build a reusable watcher/checker script for it.
+- **Agentic Log**:
+  - Added **`Rule 104: Auto-Compliance Check & Auto-Fix On Every Touched Sheet (Category G)`** to `chat/universal_rules.md`.
+  - Created **`engine/scripts/gdocs_notes/check_and_fix_doc_rules.py`** (`--doc <DOC_ID> [--fix]`) checking `Rules 44, 56, 64, 83, 86, 88, 100, 101, 102` (Landscape, Style D `\v` banner, `#E0F2FE` callouts, `Diagram N Description:` coverage, `#1D4ED8` blue inline brackets, `NORMAL_TEXT` table spacers, zero mixed/duplicate images).
+  - Verified live: `PASS: Zero missing universal-rule items!` on both `0.0 CI/CD & Deployment - Overview` (`6/6`) and `0.5 Domain, DNS & Web Hosting` (`10/10`).
+- **Agent Response**: Confirmed `Rule 104` saved, `check_and_fix_doc_rules.py` implemented and verified on both docs.
