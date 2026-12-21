@@ -6251,3 +6251,12 @@ This file records the chronological session log of all user requests, architectu
   - Updated `engine/scripts/gdocs_notes/publish_requirements_series.py` and `publish_requirements_note.py` to always set `"documentFormat": {"documentMode": "PAGES"}`.
   - Updated `chat/universal_rules.md` (`Rule 103` addendum) to permanently enforce `documentMode: "PAGES"` on every new/touched Google Doc.
 - **Agent Response**: Explained the exact root cause, confirmed all 7 docs are now `PAGES` Landscape, and confirmed the permanent rule + script safeguards are pushed.
+
+
+### 2026-12-21 — Added `Cloud? / Category` Column to Hosting Table in `0.5 Domain, DNS & Web Hosting`
+- **User Request**: Add a new column classifying each hosting type as Cloud vs. Not Cloud (and specifying the category when not cloud) in `0.5 Domain, DNS & Web Hosting`.
+- **Agentic Log**:
+  - Updated the 14×6 hosting table in `1rSOY_vtRbSOjVbNGc13C1Ry_IIlnHnGY4VXMNAP5k_4` (`t.0`) to 14×7 using a two-pass live edit (`Rule 50`), inserting **`Cloud? / Category`** right after `Hosting Type` and rebalancing all 7 columns to **`648pt`** Landscape (`[84, 96, 124, 108, 108, 64, 64]`).
+  - Classified all 13 hosting types (8 `Cloud`, 4 `Not Cloud`, 1 `Usually Not Cloud (Hybrid)`), with Green bold for `Cloud`, Amber bold for `Not Cloud`, and Blue `#1D4ED8` inline definitions (`Rule 83`).
+  - Verified live: `check_and_fix_doc_rules.py` → **`PASS: Zero missing universal-rule items! (imgs=10, caps=10, hows=10, descs=10)`**.
+- **Agent Response**: Shared the classification summary and live doc link.
