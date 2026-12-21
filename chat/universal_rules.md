@@ -1375,3 +1375,12 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
   2. **Fix the Live Issue**: Repair the affected document/file cleanly and verify the fix live.
   3. **Prevent Recurrence in Code & Rules**: Add the preventive safeguard directly to **`chat/universal_rules.md`** (and, when enforceable programmatically, to **`note_quality_gate.py`** or the relevant script) in the **same turn**, log it in **`chat/chatLog.md`**, and push to `origin/main`.
 - **Pre-Approval**: Permanently pre-approved by the user on 2026-12-21; never ask permission before recording a root-cause fix rule.
+
+
+### Rule 104: Auto-Compliance Check & Auto-Fix On Every Touched Sheet (Category G)
+
+- **Directive**: Whenever the user shares, opens, or works on **any** Google Doc/sheet, the agent MUST automatically check that doc against **all latest universal rules** during the same editing session and auto-apply any missing updates—without waiting to be asked.
+- **Automated Script (`engine/scripts/gdocs_notes/check_and_fix_doc_rules.py`)**:
+  - Run `python engine/scripts/gdocs_notes/check_and_fix_doc_rules.py --doc <DOC_ID>` to audit (`--fix` to auto-repair formatting).
+  - Checks: **Rule 86** (`Pages -> Landscape`), **Rule 101** (Style D centered `\v` banner), **Rule 88** (`#E0F2FE` `How to read Diagram N:`), **Rule 100** (1-to-1 `Diagram N Description:` coverage), **Rule 83** (Blue `#1D4ED8` inline definitions), **Rule 64** (Bold Indigo `#302E82` lead-ins with `bold: False` body reset), **Rule 56** (`648pt` tables, `#475469` header, `#F2F5FA` zebra, Indigo Col 0), **Rule 44** (`NORMAL_TEXT` spacer after every table), and **Rule 102** (zero mixed image+text or duplicate consecutive images).
+  - Any missing prose content flagged by the script (such as missing **Rule 100** `Diagram N Description:` blocks) is written and inserted in the **same turn**.
