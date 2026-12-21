@@ -1384,3 +1384,31 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
   - Run `python engine/scripts/gdocs_notes/check_and_fix_doc_rules.py --doc <DOC_ID>` to audit (`--fix` to auto-repair formatting).
   - Checks: **Rule 86** (`Pages -> Landscape`), **Rule 101** (Style D centered `\v` banner), **Rule 88** (`#E0F2FE` `How to read Diagram N:`), **Rule 100** (1-to-1 `Diagram N Description:` coverage), **Rule 83** (Blue `#1D4ED8` inline definitions), **Rule 64** (Bold Indigo `#302E82` lead-ins with `bold: False` body reset), **Rule 56** (`648pt` tables, `#475469` header, `#F2F5FA` zebra, Indigo Col 0), **Rule 44** (`NORMAL_TEXT` spacer after every table), and **Rule 102** (zero mixed image+text or duplicate consecutive images).
   - Any missing prose content flagged by the script (such as missing **Rule 100** `Diagram N Description:` blocks) is written and inserted in the **same turn**.
+
+
+### Rule 105: Brain-First 22-Step Learning Order (Category D)
+
+- **Directive**: Starting 2026-12-21, all new and revised 22-step study notes MUST follow the **Brain-First 22-Step Learning Order** (maintaining `H2=22` for `note_quality_gate.py` compatibility while fixing the inverted motivation/analogy flow and adding a dedicated Failure Modes & Recovery playbook):
+  1. `1. The problem it solves` *(motivation first — what hurts without it)*
+  2. `2. Real-life analogy` *(instant everyday mental picture)*
+  3. `3. Before you start: the basics` *(prerequisites)*
+  4. `4. The concept in detail` *(core mental model & definitions)*
+  5. `5. Concept Buildup: From Zero to Scale` *(evolution from simple to scale)*
+  6. `6. Where it fits in system design` *(big-picture placement)*
+  7. `7. The parts` *(building blocks / taxonomy / matrix)*
+  8. `8. How the parts cooperate` *(step-by-step end-to-end flow)*
+  9. `9. Real-world example` *(worked production example)*
+  10. `10. Where you will use it` *(real contexts)*
+  11. `11. What happens inside the tools` *(HLD vs. LLD / internals)*
+  12. `12. See it in code` *(code or copy-paste production template)*
+  13. `13. Error handling and testing` *(validation gates & tests)*
+  14. `14. Going deeper` *(advanced depth, traceability & anti-drift)*
+  15. `15. Origin and why it has this name` *(merged History + Etymology)*
+  16. `16. How it breaks at 3 AM` *(Failure Modes, Blast Radius & Recovery Playbook)*
+  17. `17. Common beginner mistakes`
+  18. `18. Close relatives`
+  19. `19. When to use it and trade-offs`
+  20. `20. Questions an interviewer may ask`
+  21. `21. Check yourself`
+  22. `22. References`
+- **Rule 103 Addendum (Landscape PDF Export Safeguard)**: Whenever setting `updateDocumentStyle` to Landscape (`792x612pt`), **always explicitly set `"flipPageOrientation": false`** in the same request (with `"tabId": tab_id`), because existing stub docs sometimes carry `flipPageOrientation: true`, which flips `792x612` back to Portrait on PDF export.
