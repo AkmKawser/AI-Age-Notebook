@@ -1,0 +1,18 @@
+[
+  {
+    "num": "0.0",
+    "code": "1.8.0",
+    "title": "0.0 Database - Overview",
+    "doc_id": "1jTUiBSlDKI_1WlcCwYsBa_hRqZfDBc6_0yQFfzU0mnI",
+    "sources": "Big-picture map, OLTP vs. OLAP, SQL vs. NoSQL, 2-tier cross-topic map",
+    "reused": true
+  },
+  {
+    "num": "0.1",
+    "code": "1.8.1",
+    "title": "0.1 DBMS Foundations, Architecture, Schema, Data Types & OLTP vs. OLAP",
+    "doc_id": "1ZnuaxU54zourIE5ENJtjgKDBkdYWxcheJvs0mg-QU80",
+    "sources": "Theory!R234-R242 | Intro to DBMS | RDB Outline \u00a71 | withBara \u00a71",
+    "reused": false
+  }
+]
