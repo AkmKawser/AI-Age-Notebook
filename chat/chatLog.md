@@ -6123,3 +6123,13 @@ This file records the chronological session log of all user requests, architectu
   - Inserted `DNS vs. DNS Server (Not the Same Thing)` (`HEADING_3`, `Rule 83` Blue `#1D4ED8` inline definitions, `Rule 64` Bold Indigo `Key distinction:`) + a 5-row `648pt` Landscape comparison table (`Recursive Resolver`, `Root Server (.)`, `TLD Server`, `Authoritative Server`, `Local Stub / Forwarder` with real software: `BIND9`, `Unbound`, `PowerDNS`, `CoreDNS`, `dnsmasq`, `systemd-resolved`, `1.1.1.1`, `8.8.8.8`, `9.9.9.9`, `Route 53`) inside `11. The parts` of `0.5 Domain, DNS & Web Hosting` (`1rSOY_vtRbSOjVbNGc13C1Ry_IIlnHnGY4VXMNAP5k_4`), strictly following `Rule 102`.
   - Temporary scratch script deleted.
 - **Agent Response**: Answered `DNS` vs. `DNS server` clearly and confirmed the new subsection and table added to `11. The parts`.
+
+
+### 2026-12-21 — Fixed Stray Bold Inheritance in `0.5 Domain, DNS & Web Hosting` & Added `Rule 102` Item 9
+- **User Request**: Fix all-bold formatting on `How to read Diagram 6:` and `Diagram 6 Description:` (and anywhere else in the note), identify root cause, and add a universal rule so it never happens again.
+- **Root Cause**: Using `replaceAllText` on paragraphs starting with a bold lead-in caused Google Docs to inherit `bold: True` across the entire replaced paragraph (and the follow-up styling pass only styled the lead-in and blue parentheses without resetting `bold: False` on the body).
+- **Agentic Log**:
+  - Audited every `NORMAL_TEXT` paragraph in `0.5 Domain, DNS & Web Hosting` (`1rSOY_vtRbSOjVbNGc13C1Ry_IIlnHnGY4VXMNAP5k_4`) and fixed all **`7`** affected paragraphs (including `How to read Diagram 6:`, `Diagram 6 Description:`, `Step 2:`, `Without ...`, `Resolver Cache Internals`, `Anycast + EDNS`), resetting body `bold: False`, keeping lead-ins **Bold Indigo `#302E82`**, and keeping inline definitions **Blue `#1D4ED8`**.
+  - Added **`Rule 102` item 9** to `chat/universal_rules.md`.
+  - Temporary scratch script deleted.
+- **Agent Response**: Explained the exact root cause, listed all 7 fixed paragraphs, and confirmed `Rule 102` item 9 is saved and pushed.
