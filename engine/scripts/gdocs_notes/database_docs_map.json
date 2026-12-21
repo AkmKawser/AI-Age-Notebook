@@ -174,5 +174,13 @@
     "doc_id": "1_bCr6q8FABw-F6WKIulyPQWeoYULDVCdO0zsOK2U9vc",
     "sources": "Scaling: Range/List/Hash partition, pruning, lock-safe DDL",
     "reused": false
+  },
+  {
+    "num": "0.22",
+    "code": "1.8.22",
+    "title": "0.22 NewSQL, Cloud-Native Disaggregated Storage & DB Observability",
+    "doc_id": "1fyoDFMRCsPJiQQdgmgqHyFQT4T_FwRdW72f-emleq4s",
+    "sources": "Scaling: Spanner/Cockroach/TiDB, Aurora/Neon, pg_stat_statements",
+    "reused": false
   }
 ]
