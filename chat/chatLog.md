@@ -6282,3 +6282,14 @@ This file records the chronological session log of all user requests, architectu
   - Re-exported `System Design — Master Outline & Document Directory.docx` (`Rule 90`).
   - Diagnosed the exact `API` link issues (`1.5.2` & `1.5.5` only link to base tab `t.0`; `1.5.7`–`1.5.9` only link to the folder; `t.ydrnnjiseoul` `Outline` subtab isn't linked in the Master Outline).
 - **Agent Response**: Confirmed all 20 `Security and IAM` rows are added & synced, and summarized the exact `API` link mismatches ready to fix on approval.
+
+
+### 2026-12-22 — Added `Rule 106–108`, `Note Type` Column Across All 243 Master Outline Rows & Completed `0.7 Technology Stack Selection` (`Catalog`)
+- **User Request**: Implement the proposed `Note Type` column categorizing every row in the Master Outline, and complete `0.7 Technology Stack Selection` using the new `Catalog` pattern.
+- **Agentic Log**:
+  - Added **`Rule 106` (`Catalog` 9-Section Standard)**, **`Rule 107` (`Case Study` 8-Section Blueprint)**, and **`Rule 108` (`Note Type` Master Outline Standard)** to `chat/universal_rules.md`.
+  - Created and ran `engine/scripts/gdocs_notes/add_note_type_column_master.py` to insert the color-coded **`Note Type`** column (Col 4, rebalancing all 6 cols to `648pt` Landscape) and classify all **243 rows**: `184` `Concept`, `27` `Catalog`, `16` `Overview`, `16` `Case Study`.
+  - Rendered and pushed 3 Alex Xu Catalog diagrams (`ts_01_landscape.png`, `ts_02_decision_tree.png`, `ts_03_combos.png`, commit `b5df666`) via `build_techstack_diagrams.py`.
+  - Published `1.6.7 — 0.7 Technology Stack Selection` (`1324TP0Ddn97tmI4bvRkkXQOVGVI_pyx5VhkEG6lpgR0`) via `publish_techstack_catalog.py` using `Rule 106` (preserving 100% of `Technology_Stack_Selection_Guide.md`).
+  - Updated row `1.6.7` status to **`Written`**.
+- **Agent Response**: Shared the `Note Type` breakdown, clickable doc link, verification result, and Git commit.
