@@ -6206,3 +6206,17 @@ This file records the chronological session log of all user requests, architectu
   - Verified live: `note_quality_gate.py` → **`[GATE PASS] t.0: H2=22, imgs=10 (500pt Landscape), tables=648pt, Landscape=True`** and `check_and_fix_doc_rules.py` → **`PASS: Zero missing universal-rule items! (imgs=10, caps=10, hows=10, descs=10)`**.
   - Updated Master Outline (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`, tab `t.avot8g27g9t9`) row **`1.6`** from `Migrated` → **`Written`** and re-exported `System Design — Master Outline & Document Directory.docx`.
 - **Agent Response**: Shared the completed note link, exact gate results, Master Outline sync, and Git commit.
+
+
+### 2026-12-21 — Added `Rule 105` (Brain-First 22-Step Order) & Re-Published `0.1 System Requirements & SLA Thinking`
+- **User Request**: Change the 22-step learning order to the improved flow and re-implement `0.1 System Requirements & SLA Thinking`.
+- **Agentic Log**:
+  - Added **`Rule 105: Brain-First 22-Step Learning Order (Category D)`** + **`Rule 103` `flipPageOrientation: false` safeguard** to `chat/universal_rules.md`:
+    - Reordered Steps 1–14 to `Problem → Analogy → Basics → Detail → Zero to Scale → Fit → Parts → Cooperation → Real-World Example → Use Cases → Internals → Code/Template → Error Handling & Testing → Going Deeper`.
+    - Merged History & Name into `15. Origin and why it has this name`.
+    - Added **`16. How it breaks at 3 AM`** (Failure Modes, Blast Radius & Recovery Playbook).
+  - Rewrote `engine/scripts/gdocs_notes/publish_requirements_note.py` to follow `Rule 105` and set explicit `flipPageOrientation: false`.
+  - Re-published `0.1 System Requirements & SLA Thinking` (`1SxzJSuixNXHRsbFWQfgMoRJ4aaif8BduNH-GCHfAJg4`) and verified live on the first try:
+    - `note_quality_gate.py`: **`[GATE PASS] t.0: H2=22, imgs=10 (500pt Landscape), tables=648pt, Landscape=True`**
+    - `check_and_fix_doc_rules.py`: **`PASS: Zero missing universal-rule items! (imgs=10, caps=10, hows=10, descs=10)`**
+- **Agent Response**: Shared the updated doc link, new Brain-First order summary, exact gate results, and Git commit.
