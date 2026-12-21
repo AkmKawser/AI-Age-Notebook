@@ -1411,4 +1411,4 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
   20. `20. Questions an interviewer may ask`
   21. `21. Check yourself`
   22. `22. References`
-- **Rule 103 Addendum (Landscape PDF Export Safeguard)**: Whenever setting `updateDocumentStyle` to Landscape (`792x612pt`), **always explicitly set `"flipPageOrientation": false`** in the same request (with `"tabId": tab_id`), because existing stub docs sometimes carry `flipPageOrientation: true`, which flips `792x612` back to Portrait on PDF export.
+- **Rule 103 Addendum (Landscape & `PAGES` Mode Safeguard)**: Newly created Google Docs via `gdocs mutate create` default to **`documentFormat.documentMode = "PAGELESS"`**, and legacy stubs sometimes carry `flipPageOrientation: true`. Every `updateDocumentStyle` call MUST explicitly set **`"documentFormat": {"documentMode": "PAGES"}`**, **`"flipPageOrientation": false`**, and **`pageSize: 792x612pt`** (with `72pt` margins and `"tabId": tab_id`), and `check_and_fix_doc_rules.py` enforces this check automatically on every touched doc.
