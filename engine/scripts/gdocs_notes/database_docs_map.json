@@ -62,5 +62,53 @@
     "doc_id": "1qHEWG0MwK6X943aNX0PX4zGvuBVlUu81elijryIdv20",
     "sources": "Theory!R284-R301 | withBara \u00a72,\u00a75-7 | query/001",
     "reused": false
+  },
+  {
+    "num": "0.8",
+    "code": "1.8.8",
+    "title": "0.8 SQL Functions, Window Functions & Conditional Logic",
+    "doc_id": "1k1oZJ41UQEfA5LrXq-Clq_rNgdoUlpuzWo6rSkh_8Xk",
+    "sources": "withBara \u00a78-15 (String, Date, NULL, CASE, Window Functions)",
+    "reused": false
+  },
+  {
+    "num": "0.9",
+    "code": "1.8.9",
+    "title": "0.9 Subqueries, CTEs, Views, CTAS/Temp Tables, Procedures, Triggers & Cursors",
+    "doc_id": "1msJyVHCJ_EVSM_Vk0W3jN4Mu5fD_7QdV79SJeSOEj8k",
+    "sources": "withBara \u00a716-20 | withNasser \u00a712 | RDB Outline \u00a75",
+    "reused": false
+  },
+  {
+    "num": "0.10",
+    "code": "1.8.10",
+    "title": "0.10 Relational Algebra & Relational Calculus",
+    "doc_id": "1ywLufoZQxGLdMP7Imeg3jd79-fvpYeCmo8OuAqx0Z3s",
+    "sources": "RDB Outline \u00a74 | Database - All in One",
+    "reused": false
+  },
+  {
+    "num": "0.11",
+    "code": "1.8.11",
+    "title": "0.11 Database Internals: Disk Storage, 8KB Pages & Row vs. Column",
+    "doc_id": "1PhJIAGQb_vxPt_3RUSOE20Y5EqBm8bqx-gYC3MtCJzQ",
+    "sources": "RDB Outline \u00a77 | withNasser \u00a73,\u00a717 (Write Amplification)",
+    "reused": false
+  },
+  {
+    "num": "0.12",
+    "code": "1.8.12",
+    "title": "0.12 Indexing, Hashing, B-Tree vs. B+Tree & Query Optimizer",
+    "doc_id": "1G4WCK5Bo8dLFXGL5q8JPLw65hGwqwGixTxDqsaAsS8s",
+    "sources": "withBara \u00a721,\u00a723 | withNasser \u00a74-5,\u00a716-17 (COUNT(*), UUIDv7)",
+    "reused": false
+  },
+  {
+    "num": "0.13",
+    "code": "1.8.13",
+    "title": "0.13 ACID Transactions, Concurrency Control & Isolation Levels",
+    "doc_id": "1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI",
+    "sources": "withNasser \u00a72,\u00a78,\u00a716-18 | RDB Outline \u00a710-11 | query/003",
+    "reused": true
   }
 ]
