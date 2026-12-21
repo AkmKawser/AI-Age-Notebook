@@ -6272,3 +6272,13 @@ This file records the chronological session log of all user requests, architectu
   - Created and ran `engine/scripts/gdocs_notes/update_master_outline_database.py` to update `1.8.1` and insert rows `1.8.2`–`1.8.22` in Master Outline (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`, tab `t.avot8g27g9t9`) with clickable hyperlinks and **`Doc Created`** status.
   - Re-exported `System Design — Master Outline & Document Directory.docx` (`Rule 90`).
 - **Agent Response**: Shared the 23-doc index table with clickable Google Doc links and exact verification count.
+
+
+### 2026-12-21 — Added All 20 `Security and IAM` Sub-Subtopics to Master Outline & Diagnosed `API` Links
+- **User Request**: Diagnose the `API` linker issues and add all sub-subtopics under `Security and IAM` to the Master Index.
+- **Agentic Log**:
+  - Extracted all **13 written sub-subtopics** (`1.1`–`2.10`) with exact `#heading=` anchor links from `0.1 Authentication, Authorization & IAM` (`1VXGqTgVZV6illasdMG_l1jk0crKA1AeoCNWSYF60h4E`), plus the **7 planned parts (`3`–`9`)** from its catalog.
+  - Created and ran `engine/scripts/gdocs_notes/add_security_subtopics_to_master.py` to insert **20 rows** (`1.4.1.1`–`1.4.2.10` as **`Written`**, `1.4.3`–`1.4.9` as **`Planned`**) right below row `1.4` in Master Outline (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`, tab `t.avot8g27g9t9`).
+  - Re-exported `System Design — Master Outline & Document Directory.docx` (`Rule 90`).
+  - Diagnosed the exact `API` link issues (`1.5.2` & `1.5.5` only link to base tab `t.0`; `1.5.7`–`1.5.9` only link to the folder; `t.ydrnnjiseoul` `Outline` subtab isn't linked in the Master Outline).
+- **Agent Response**: Confirmed all 20 `Security and IAM` rows are added & synced, and summarized the exact `API` link mismatches ready to fix on approval.
