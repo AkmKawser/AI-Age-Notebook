@@ -6133,3 +6133,10 @@ This file records the chronological session log of all user requests, architectu
   - Added **`Rule 102` item 9** to `chat/universal_rules.md`.
   - Temporary scratch script deleted.
 - **Agent Response**: Explained the exact root cause, listed all 7 fixed paragraphs, and confirmed `Rule 102` item 9 is saved and pushed.
+
+
+### 2026-12-21 — Added `Rule 103` (Auto-Update Universal Rules After Any Editing Issue)
+- **User Request**: Automatically identify root cause, fix the issue, and update `universal_rules.md` whenever any editing-related issue is reported.
+- **Agentic Log**:
+  - Added **`Rule 103: Auto-Update Universal Rules After Any Editing Issue (Root Cause → Permanent Fix, Category A)`** to `chat/universal_rules.md`.
+- **Agent Response**: Confirmed `Rule 103` is saved and pushed to `origin/main`.

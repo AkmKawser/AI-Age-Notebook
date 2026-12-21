@@ -1366,3 +1366,12 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
   7. **Post-Publish Gate (`note_quality_gate.py`, `Rule 94`)**: Every edit must pass checks for zero mixed image+text paragraphs, zero consecutive duplicate images, `image_count == caption_count`, `460–525pt` Landscape image width, **`Rule 83`** Blue `#1D4ED8` inline definitions, **`Rule 58`** Yellow `#FFF59D` highlights, **`Rule 64`** Bold Indigo `#302E82` lead-ins, and **`Rule 100`** `Diagram N Description:` blocks.
   8. **Script Hygiene**: Save reusable scripts in `engine/scripts/`; immediately delete one-off temporary scripts and JSON payloads from `scratch/`.
   9. **Reset `bold: False` After `replaceAllText` on Lead-In Paragraphs**: When `replaceAllText` replaces a paragraph whose first character is bold (e.g., `How to read Diagram N:` or `Diagram N Description:`), Google Docs inherits `bold: True` across the entire replaced paragraph. Always explicitly reset `bold: False` across the full paragraph before re-applying `bold: True` strictly to the lead-in span.
+
+
+### Rule 103: Auto-Update Universal Rules After Any Editing Issue (Root Cause → Permanent Fix, Category A)
+
+- **Directive**: Whenever the user reports **any editing, formatting, batching, image, table, or placement issue** in a Google Doc or repository file, the agent MUST automatically—**without waiting to be asked**:
+  1. **Find the Root Cause**: Trace *why* the defect happened (e.g., index shift, style inheritance, wrong batch order, missing gate check).
+  2. **Fix the Live Issue**: Repair the affected document/file cleanly and verify the fix live.
+  3. **Prevent Recurrence in Code & Rules**: Add the preventive safeguard directly to **`chat/universal_rules.md`** (and, when enforceable programmatically, to **`note_quality_gate.py`** or the relevant script) in the **same turn**, log it in **`chat/chatLog.md`**, and push to `origin/main`.
+- **Pre-Approval**: Permanently pre-approved by the user on 2026-12-21; never ask permission before recording a root-cause fix rule.
