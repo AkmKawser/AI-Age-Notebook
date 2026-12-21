@@ -1412,3 +1412,41 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
   21. `21. Check yourself`
   22. `22. References`
 - **Rule 103 Addendum (Landscape & `PAGES` Mode Safeguard)**: Newly created Google Docs via `gdocs mutate create` default to **`documentFormat.documentMode = "PAGELESS"`**, and legacy stubs sometimes carry `flipPageOrientation: true`. Every `updateDocumentStyle` call MUST explicitly set **`"documentFormat": {"documentMode": "PAGES"}`**, **`"flipPageOrientation": false`**, and **`pageSize: 792x612pt`** (with `72pt` margins and `"tabId": tab_id`), and `check_and_fix_doc_rules.py` enforces this check automatically on every touched doc.
+
+
+### Rule 106: Catalog Note Standard (9-Section Reference & Decision Matrix, Category D)
+
+- **Directive**: Notes classified as **`Catalog`** in the Master Outline `Note Type` column (tool directories, cloud service maps, stack comparisons, dialects, labs, multi-item catalogs) MUST NOT be forced into the 22-step Concept pattern. Instead, use the zero-filler **9-Section Catalog Standard**:
+  1. `1. Scope & Quick-Jump Index` — what this catalog covers and how to use it in 10 seconds
+  2. `2. Visual Landscape Map` — Alex Xu diagram grouping all options at a glance
+  3. `3. Master Comparison Matrix` — side-by-side table (`Option`, `How It Works`, `Best For`, `Weaknesses`, `Approx. Cost / Limits`, `Popular Tools`)
+  4. `4. Category Deep-Dive Tables` — grouped reference data (specs, quotas, trade-offs, pricing)
+  5. `5. Decision Tree (If X → Pick Y)` — visual decision diagram + crisp selection rules
+  6. `6. Recommended Real-World Combos` — proven pairings (e.g., *Solo MVP*, *Growth SaaS*, *Enterprise / Fintech*)
+  7. `7. Common Selection Traps` — `Mistake → Why It Hurts → Better Choice`
+  8. `8. Quick Comparison Q&A` — fast interview answers (*"X vs. Y?"*)
+  9. `9. Official Docs & References`
+- **Visual Compliance**: All formatting rules still apply (`Rule 86/103` `PAGES` Landscape `792×612pt`, `Rule 101` Style D `\v` banner, `Rule 56` `648pt` tables, `Rule 83` Blue `#1D4ED8` inline definitions, `Rule 58` Yellow highlights, `Rule 64` Bold Indigo lead-ins, `Rule 100` `Diagram N Description:` blocks).
+
+
+### Rule 107: Case-Study Note Standard (8-Section Design Interview Blueprint, Category D)
+
+- **Directive**: Notes classified as **`Case Study`** in the Master Outline `Note Type` column (real-world HLD problems such as `2.8.1`–`2.8.16`) MUST follow the **8-Section Design Interview Blueprint**:
+  1. `1. Problem Statement & Scope` *(In-Scope / Out-of-Scope)*
+  2. `2. FR, NFR & SLA Targets`
+  3. `3. Back-of-the-Envelope Capacity Math` *(QPS, BW, IOPS, 5-yr storage)*
+  4. `4. Core APIs & Data Schema`
+  5. `5. High-Level Architecture Diagram` *(Alex Xu + `Rule 100` description)*
+  6. `6. Deep Dives & Key Bottlenecks`
+  7. `7. Failure Modes & Scaling Ladder (10× → 100×)`
+  8. `8. Interview Follow-Ups & References`
+
+
+### Rule 108: Master Outline `Note Type` Column Standard (Category G)
+
+- **Directive**: Every row in the Master Outline index table MUST carry a **`Note Type`** value matching one of five canonical labels so agents always choose the right note structure automatically:
+  - **`Overview`** — Section landing pages (`0.0 ... - Overview`, 2-Tier Relationship Map + 5 Lenses)
+  - **`Concept`** — Single concepts & internals (Brain-First 22-Step, **`Rule 105`**)
+  - **`Catalog`** — Reference data, matrices, service maps & labs (9-Section Catalog, **`Rule 106`**)
+  - **`Case Study`** — Real-world HLD interview designs (8-Section Blueprint, **`Rule 107`**)
+  - **`Project`** — Full applied multi-step builds (`3.x` / `P2`–`P14`)
