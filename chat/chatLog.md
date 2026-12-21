@@ -6220,3 +6220,21 @@ This file records the chronological session log of all user requests, architectu
     - `note_quality_gate.py`: **`[GATE PASS] t.0: H2=22, imgs=10 (500pt Landscape), tables=648pt, Landscape=True`**
     - `check_and_fix_doc_rules.py`: **`PASS: Zero missing universal-rule items! (imgs=10, caps=10, hows=10, descs=10)`**
 - **Agent Response**: Shared the updated doc link, new Brain-First order summary, exact gate results, and Git commit.
+
+
+### 2026-12-21 — Added & Completed Full System Requirements Series (`1.6.0`–`1.6.6`)
+- **User Request**: Add the dedicated Requirements notes (`0.0`–`0.6`) to the Master Index and complete all of them.
+- **Agentic Log**:
+  - Created 7 Google Docs under `kawserreading@gmail.com` (`engine/scripts/gdocs_notes/requirements_docs_map.json`).
+  - Rendered and pushed **66** bespoke Alex Xu diagrams (`rs00_01..06.png`, `rs01_01..10.png`–`rs06_01..10.png`, commit `7a23fb3`) via `engine/scripts/gdocs_notes/build_requirements_series_diagrams.py`.
+  - Published all 7 docs via `engine/scripts/gdocs_notes/publish_requirements_series.py all` following **`Rule 105` (Brain-First 22-Step Learning Order)**:
+    - `1.6.0` `0.0 System Requirements - Overview` (`1yUYW3pSAgLo-xfznukvzoR709BaP4DK6Jk2dWbZoeF8`) — `imgs=6, caps=6, hows=6, descs=6`, `Rule 104 PASS`
+    - `1.6.1` `0.1 Requirements Elicitation, Scope & Stakeholder Discovery` (`1Z6bg6uPtHzjXyCf9cc9DNtfviL8Dve00X8hIePHhVgY`) — `H2=22, imgs=10, tables=648pt, Landscape=True`, `Rule 104 PASS`
+    - `1.6.2` `0.2 Functional Requirements (FR), User Stories & Acceptance Criteria (Gherkin)` (`19X69rzWcqJnRnQB1rRwpjcqqZgK4XF8e-e_MrrU7QtU`) — `H2=22, imgs=10, tables=648pt, Landscape=True`, `Rule 104 PASS`
+    - `1.6.3` `0.3 Non-Functional Requirements (NFR), Durability, Compliance & Constraints` (`1K1SYUIYhTvZaqE5jHc6LBiHDSpsNpM003fRS3UMH5Ow`) — `H2=22, imgs=10, tables=648pt, Landscape=True`, `Rule 104 PASS`
+    - `1.6.4` `0.4 HLD vs. LLD Requirements & Production Template` (`1yDgM10WH1ByYB6cbjAYdBsqhxqx4xyiVX6kRTqjAoOg`) — `H2=22, imgs=10, tables=648pt, Landscape=True`, `Rule 104 PASS`
+    - `1.6.5` `0.5 Product & Engineering Docs: BRD, PRD, SRS, RFCs & ADRs` (`1DBhjG0eNUF7lx9lujh7EhA7WOlVTqZhjAZ8POa32Tf4`) — `H2=22, imgs=10, tables=648pt, Landscape=True`, `Rule 104 PASS`
+    - `1.6.6` `0.6 Visualizing Requirements (UML/C4) & Traceability (RTM)` (`146tSoXTFf9We_2xfPBiaPQeXiq1cSw5anQ48aSgmlUk`) — `H2=22, imgs=10, tables=648pt, Landscape=True`, `Rule 104 PASS`
+  - Inserted rows `1.6.0`–`1.6.6` directly below row `1.6` in Master Outline (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`, tab `t.avot8g27g9t9`) with clickable hyperlinks and bold green **`Written`** status via `engine/scripts/gdocs_notes/add_requirements_to_master_outline.py`.
+  - Re-exported `System Design — Master Outline & Document Directory.docx` (`Rule 90`).
+- **Agent Response**: Shared all 7 clickable Google Doc links, gate results, Master Outline sync, and Git commit.
