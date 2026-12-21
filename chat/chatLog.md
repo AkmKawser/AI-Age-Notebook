@@ -6282,3 +6282,11 @@ This file records the chronological session log of all user requests, architectu
   - Re-exported `System Design — Master Outline & Document Directory.docx` (`Rule 90`).
   - Diagnosed the exact `API` link issues (`1.5.2` & `1.5.5` only link to base tab `t.0`; `1.5.7`–`1.5.9` only link to the folder; `t.ydrnnjiseoul` `Outline` subtab isn't linked in the Master Outline).
 - **Agent Response**: Confirmed all 20 `Security and IAM` rows are added & synced, and summarized the exact `API` link mismatches ready to fix on approval.
+
+
+### 2026-12-22 — Moved `Technology Stack Selection` (`1.11`) → `1.6.7` Under `System Requirements`
+- **User Request**: Place `Technology Stack Selection` under Requirement Analysis (`System Requirements`).
+- **Agentic Log**:
+  - Removed row `1.11` and inserted row **`1.6.7`** (`1. Fundamentals` | `System Requirements` | `0.7 Technology Stack Selection` | `Doc Created`) directly below `1.6.6` in Master Outline (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`, tab `t.avot8g27g9t9`), preserving the exact doc link (`1324TP0Ddn97tmI4bvRkkXQOVGVI_pyx5VhkEG6lpgR0`).
+  - Re-exported `System Design — Master Outline & Document Directory.docx` (`Rule 90`).
+- **Agent Response**: Confirmed the move, clickable link, and synced `.docx` export.
