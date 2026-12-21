@@ -1,7 +1,7 @@
 """Publish the complete 22-step study note:
   0.1 System Requirements & SLA Thinking (1SxzJSuixNXHRsbFWQfgMoRJ4aaif8BduNH-GCHfAJg4)
-with 100% Universal-Rule compliance on the very first pass:
-  Rules 44, 49, 50, 54, 56, 58, 63, 64, 82, 83, 86, 88, 92, 93, 94, 100, 101, 102, 104.
+using the Brain-First 22-Step Learning Order (Rule 105) and 100% Universal-Rule compliance:
+  Rules 44, 49, 50, 54, 56, 58, 63, 64, 82, 83, 86, 88, 92, 93, 94, 100, 101, 102, 103, 104, 105.
 """
 
 import json
@@ -32,32 +32,36 @@ def build_cfg() -> dict:
         "doc_id": DOC_ID,
         "prefix": "req01",
         "title": "0.1 System Requirements & SLA Thinking",
-        "subtitle": "1. Fundamentals  ·  System Requirements & SLA Thinking  ·  22-Step Study Guide",
+        "subtitle": "1. Fundamentals  ·  System Requirements & SLA Thinking  ·  Brain-First 22-Step Guide",
         "intro": (
-            "Complete 22-Step Study Guide (1. Fundamentals) — how engineers turn vague business wishes into "
-            "clear, measurable Functional Requirements (FR), Non-Functional Requirements (NFR), Constraints, "
-            "SLAs/SLOs, HLD/LLD specifications, RFCs/ADRs, and testable acceptance criteria [1, 2]. "
+            "Complete Brain-First 22-Step Study Guide (1. Fundamentals, Rule 105) — how engineers turn vague "
+            "business wishes into clear, measurable Functional Requirements (FR), Non-Functional Requirements (NFR), "
+            "Constraints, SLAs/SLOs, HLD/LLD specifications, RFCs/ADRs, and testable acceptance criteria [1, 2]. "
             "Synthesizes and expands the restored archive note System_Requirements_Engineering.md."
         ),
-        "in_real_life": (
-            "In real life: Imagine hiring a builder and saying, \"Build me a nice house.\" Without rooms, budget, "
-            "plumbing specs, or earthquake rules, you get a house you cannot live in—and tearing down concrete "
-            "walls costs 100x more than changing a pencil line on a blueprint. Software works the exact same way."
+        "s1_problem": (
+            "Without structured requirements, teams suffer four expensive failures: "
+            "(1) Ambiguity (engineers build conflicting interpretations of the same feature), "
+            "(2) Scope creep (untracked wishes expand deadlines endlessly), "
+            "(3) Hidden bottlenecks (systems crash on launch day because nobody estimated peak QPS or IOPS), and "
+            "(4) Unmeasurable quality (\"make it fast\" cannot be tested or alerted on). "
+            "A structured spec fixes all four by locking boundaries, numbers, and Gherkin pass/fail criteria early."
         ),
-        "s1_p1": (
-            "Every software system starts as an ambiguous problem (\"users want faster checkout\"). "
-            "First, engineers elicit scope and boundaries (explicit In-Scope vs. Out-of-Scope). "
-            "Second, they classify every requirement using a clean taxonomy (a structured classification system) "
-            "into three buckets: Functional Requirements (what the system does), Non-Functional Requirements "
-            "(how well it performs), and Constraints (fixed legal, budget, or vendor limits). "
-            "Third, they quantify numbers—DAU (Daily Active Users), QPS (Queries Per Second), p99 latency, "
-            "availability, and durability—so the team builds one predictable, testable contract."
+        "s2_analogy": (
+            "In real life: Think of constructing an office tower. The client brief describes goals and budget. "
+            "The architect's blueprint specifies room counts (FRs), wind-load and fire-safety ratings (NFRs), "
+            "and city zoning height caps (Constraints). Only after the blueprint passes inspection do builders "
+            "pour concrete. Moving a doorway in pencil costs $10; moving it with a jackhammer costs $100,000."
         ),
-        "s1_key": (
-            "Key idea: System Requirements Engineering turns ambiguous ideas into measurable engineering contracts "
-            "before a single line of production code is written."
+        "s3_basics": (
+            "Before you draft a specification, make sure you understand three core ideas: "
+            "(1) Request/response basics (how a client calls an API and receives status codes), "
+            "(2) The difference between an average and a tail percentile like p99 (100 slow requests can hide inside "
+            "a healthy average), and "
+            "(3) Basic trade-offs (every engineering choice—consistency vs. latency, cost vs. redundancy—gives up "
+            "something to gain something else)."
         ),
-        "s2_p1": (
+        "s4_detail_p1": (
             "Functional Requirements (FR) define what the system must specifically do—its features, core user workflows, "
             "inputs, validation rules, pre-conditions (what must be true before an action runs), deterministic outputs, "
             "error handling, and post-conditions (the guaranteed state after completion). "
@@ -65,7 +69,7 @@ def build_cfg() -> dict:
             "(Independent, Negotiable, Valuable, Estimable, Small, Testable) and verified with Gherkin acceptance "
             "criteria (Given/When/Then scenarios)."
         ),
-        "s2_p2": (
+        "s4_detail_p2": (
             "Non-Functional Requirements (NFR / Quality Attributes) define how well the system operates: "
             "Performance (p50/p95/p99 latency and throughput — cross-link 1.14.9), Scalability (RPS/QPS, 10x spikes, "
             "horizontal vs. vertical), Availability (99.9% vs. 99.99% uptime, MTTR/MTTD — cross-link 2.7.5), "
@@ -75,9 +79,22 @@ def build_cfg() -> dict:
             "(metrics, logs, distributed tracing). Constraints lock fixed limits such as GDPR, HIPAA, PCI-DSS, "
             "cloud vendor rules, legacy interoperability, and monthly budget."
         ),
-        "s2_key": (
+        "s4_key": (
             "Key idea: FRs shape your APIs and business code; NFRs shape your architecture, caching, and replication; "
             "Constraints eliminate disallowed options immediately."
+        ),
+        "s5_scale": (
+            "Every software system starts as an ambiguous problem (\"users want faster checkout\"). "
+            "First, engineers elicit scope and boundaries (explicit In-Scope vs. Out-of-Scope). "
+            "Second, they classify every requirement using a clean taxonomy (a structured classification system) "
+            "into three buckets: Functional Requirements (what the system does), Non-Functional Requirements "
+            "(how well it performs), and Constraints (fixed legal, budget, or vendor limits). "
+            "Third, they quantify numbers—DAU (Daily Active Users), QPS (Queries Per Second), p99 latency, "
+            "availability, and durability—so the team builds one predictable, testable contract."
+        ),
+        "s5_key": (
+            "Key idea: System Requirements Engineering turns ambiguous ideas into measurable engineering contracts "
+            "before a single line of production code is written."
         ),
         "words": (
             "Words you need: Taxonomy (structured filing system separating FR, NFR, and Constraints). "
@@ -87,7 +104,16 @@ def build_cfg() -> dict:
             "Durability (probability stored data is never lost). "
             "PACELC (extends CAP: even without a partition, trade Latency vs. Consistency)."
         ),
-        "s3_p1": (
+        "s8_coop": (
+            "Follow the 5-Step Requirements Elicitation Framework so nothing slips through: "
+            "Step 1 (Clarify Scope & Boundaries) explicitly lists In-Scope and Out-of-Scope items with stakeholders. "
+            "Step 2 (Enumerate Functional Use Cases) maps primary actors, entry points, and end-to-end journeys. "
+            "Step 3 (Derive Traffic & Capacity Math) converts DAU/MAU into Read/Write QPS, bandwidth, IOPS, and "
+            "5-year storage (cross-link 2.1.5 Back-of-the-Envelope Capacity Math). "
+            "Step 4 (Pinpoint NFRs & CAP/PACELC Priorities) picks AP vs. CP and Latency vs. Consistency intentionally. "
+            "Step 5 (Formalize Acceptance Criteria) locks testable Gherkin scenarios and measurable SLIs/SLOs."
+        ),
+        "s9_rw_p1": (
             "Consider a real-world E-Commerce Checkout flow. Instead of writing \"build checkout,\" an architect "
             "breaks it into concrete, deterministic FRs: "
             "FR-1 (Cart Conversion) converts active cart items into an immutable Order record only after payment "
@@ -97,48 +123,13 @@ def build_cfg() -> dict:
             "FR-3 (Async Notification) emits an order-confirmed event to dispatch emails and warehouse webhooks "
             "without blocking the shopper's HTTP response."
         ),
-        "s3_p2": (
+        "s9_rw_p2": (
             "Beside those FRs sit measurable NFRs and SLAs: Checkout API p99 latency < 250 ms, error rate < 0.01%, "
             "payment writes strictly idempotent (safe to retry without double-charging), 99.99% availability "
             "(~52 minutes downtime/year), strong consistency on inventory decrement, and 99.999999999% (eleven nines) "
             "durability on finalized order records under PCI-DSS compliance."
         ),
-        "s5": (
-            "Before you draft a specification, make sure you understand three core ideas: "
-            "(1) Request/response basics (how a client calls an API and receives status codes), "
-            "(2) The difference between an average and a tail percentile like p99 (100 slow requests can hide inside "
-            "a healthy average), and "
-            "(3) Basic trade-offs (every engineering choice—consistency vs. latency, cost vs. redundancy—gives up "
-            "something to gain something else)."
-        ),
-        "s6_p": (
-            "Requirements engineering evolved from rigid upfront paperwork into living, collaborative specifications "
-            "that stay tied to automated tests and live production SLOs."
-        ),
-        "s8": (
-            "Without structured requirements, teams suffer four expensive failures: "
-            "(1) Ambiguity (engineers build conflicting interpretations of the same feature), "
-            "(2) Scope creep (untracked wishes expand deadlines endlessly), "
-            "(3) Hidden bottlenecks (systems crash on launch day because nobody estimated peak QPS or IOPS), and "
-            "(4) Unmeasurable quality (\"make it fast\" cannot be tested or alerted on). "
-            "A structured spec fixes all four by locking boundaries, numbers, and Gherkin pass/fail criteria early."
-        ),
-        "s9": (
-            "Think of constructing an office tower. The client brief describes goals and budget. "
-            "The architect's blueprint specifies room counts (FRs), wind-load and fire-safety ratings (NFRs), "
-            "and city zoning height caps (Constraints). Only after the blueprint passes inspection do builders "
-            "pour concrete. Moving a doorway in pencil costs $10; moving it with a jackhammer costs $100,000."
-        ),
-        "s12": (
-            "Follow the 5-Step Requirements Elicitation Framework so nothing slips through: "
-            "Step 1 (Clarify Scope & Boundaries) explicitly lists In-Scope and Out-of-Scope items with stakeholders. "
-            "Step 2 (Enumerate Functional Use Cases) maps primary actors, entry points, and end-to-end journeys. "
-            "Step 3 (Derive Traffic & Capacity Math) converts DAU/MAU into Read/Write QPS, bandwidth, IOPS, and "
-            "5-year storage (cross-link 2.1.5 Back-of-the-Envelope Capacity Math). "
-            "Step 4 (Pinpoint NFRs & CAP/PACELC Priorities) picks AP vs. CP and Latency vs. Consistency intentionally. "
-            "Step 5 (Formalize Acceptance Criteria) locks testable Gherkin scenarios and measurable SLIs/SLOs."
-        ),
-        "s13": (
+        "s11_internals": (
             "HLD (High-Level Design) and LLD (Low-Level Design) requirements zoom in at different altitudes. "
             "HLD governs macro system boundaries, distributed topology, data pipelines, capacity scoping "
             "(QPS, DAU, network bandwidth, TB/PB storage), external protocols (HTTP/2, gRPC, WebSocket, message "
@@ -146,7 +137,7 @@ def build_cfg() -> dict:
             "LLD governs micro class structure, object interfaces, memory footprint, thread pools, lock contention, "
             "GC pauses, method signatures, exceptions, DTOs, dependency injection, concurrency safety, and SOLID."
         ),
-        "s14_p": (
+        "s12_code_p": (
             "Below is the reusable Production Requirements Template (preserved from the restored archive note and "
             "updated with Gherkin, Durability, 5-year storage, incoming/outgoing bandwidth, and IOPS). Copy it "
             "at the start of any HLD, LLD, or RFC document:"
@@ -163,7 +154,7 @@ def build_cfg() -> dict:
             "  Scale: DAU/MAU | Read:Write QPS (100:1) | IOPS\n"
             "  Storage: Daily GB/day -> 5-Year TB | BW In/Out MB/s"
         ),
-        "s15": (
+        "s13_testing": (
             "Review every draft spec through two strict gates before coding starts. "
             "Gate 1 (Ambiguity & Scope Gate) blocks specs missing an explicit Out-of-Scope list, actor list, or "
             "failure-path behavior. "
@@ -171,12 +162,17 @@ def build_cfg() -> dict:
             "unless replaced by numbers (p99 < 200 ms, 10k RPS peak, OAuth2 + encrypted at rest) and pass/fail "
             "Given/When/Then acceptance tests."
         ),
-        "s16": (
+        "s14_deeper": (
             "Keep requirements alive after launch with a Requirement Traceability Matrix (RTM). "
             "Every requirement ID (FR-01, NFR-02) links forward to its RFC/ADR decision, UML/C4 diagram "
             "(Use Case, Activity, Sequence, State), API contract, automated test suite, and live production SLO "
             "dashboard. When a requirement changes, update the RFC and write a new ADR rather than letting code "
             "silently drift away from documentation."
+        ),
+        "s15_origin_p": (
+            "Requirements engineering evolved from heavy upfront Waterfall paperwork (IEEE 830 SRS in the 1970s–80s) "
+            "into Agile User Stories (2001), Google SRE's mathematical SLI/SLO/Error Budget framework (2010s), "
+            "and modern Git-versioned RFCs and ADRs."
         ),
         "yellow": [
             "ambiguous problem",
@@ -200,35 +196,14 @@ def build_cfg() -> dict:
             ("Traceability Matrix (RTM) & Anti-Drift Loop", "Follow steps 1 to 3 from FR/NFR ID through RFC/UML and API/Code to Test/SLO, with the dashed red feedback loop catching drift.", "This diagram visualizes the Requirement Traceability Matrix (RTM). Every numbered FR/NFR maps forward to its design doc (RFC/UML), implementation (API/Code), and verification (automated Test/live SLO). Whenever requirements change or SLOs drift, the red feedback arrow routes back to update the ID, RFC, and ADR together—eliminating stale specs and silent scope creep."),
         ]),
         "tables": {
-            "s4": ([168, 240, 240], [
+            "s6": ([168, 240, 240], [
                 ["Stage", "What Requirements Feed", "Downstream Artifact"],
                 ["Discovery (0.1)", "Problem, actors, In-Scope / Out-of-Scope", "BRD / PRD"],
                 ["Architecture (HLD)", "QPS, IOPS, 5-yr storage, CAP/PACELC, SLA", "RFC / C4 Diagrams"],
                 ["Implementation (LLD)", "FRs, DTOs, method contracts, thread safety", "UML / API OpenAPI"],
                 ["Testing & Ops", "Gherkin criteria, p99 target, error rate", "E2E Tests & SLO Alerts"],
             ]),
-            "s6": ([118, 190, 340], [
-                ["Era", "Milestone", "Why It Matters"],
-                ["1970s-80s", "Waterfall SRS (IEEE 830)", "Introduced formal FR/NFR specs, but too rigid for fast changes"],
-                ["2001", "Agile Manifesto & User Stories", "Shifted toward iterative discovery and testable acceptance criteria"],
-                ["2010s", "Google SRE (SLI / SLO / Error Budget)", "Replaced vague uptime wishes with mathematical reliability targets"],
-                ["Modern", "RFCs, ADRs & Living Traceability", "Lightweight peer-reviewed design docs versioned right inside Git"],
-            ]),
-            "s7": ([175, 225, 248], [
-                ["Term", "Literal Meaning", "Simple Mental Model"],
-                ["Taxonomy", "Arrangement / classification", "Filing cabinet separating FR, NFR, and Constraints"],
-                ["Elicitation", "Drawing out hidden facts", "Interviewing stakeholders to uncover unspoken needs"],
-                ["SLA / SLO / SLI", "Agreement / Objective / Indicator", "Promise / Target / Thermometer reading"],
-                ["ADR", "Architecture Decision Record", "Short receipt explaining why you picked X over Y"],
-            ]),
-            "s10": ([175, 235, 238], [
-                ["Context", "Primary Focus", "Key Output"],
-                ["System Design Interview", "5-step scoping in 5-7 minutes", "FR list, NFR list, QPS/storage estimate"],
-                ["Startup MVP", "Strict In-Scope vs. Out-of-Scope", "Lean 1-page PRD + top 3 Gherkin flows"],
-                ["Enterprise / Fintech", "Compliance, audit & DR rigor", "Signed SRS, PCI-DSS/GDPR matrix, SLA"],
-                ["Platform Migration", "Zero downtime & legacy limits", "RFC, ADR log & rollback criteria"],
-            ]),
-            "s11": ([145, 260, 243], [
+            "s7": ([145, 260, 243], [
                 ["NFR Category", "Primary Metrics & Dimensions", "Key Architect Question"],
                 ["Performance", "Latency (p50/p95/p99), Throughput (1.14.9)", "Is read p99 < 50ms and write p99 < 100ms?"],
                 ["Scalability", "RPS/QPS, concurrent users, 10x spikes", "Horizontal vs. vertical scaling at peak?"],
@@ -238,6 +213,28 @@ def build_cfg() -> dict:
                 ["Durability", "99.999999999% (eleven nines) persistence", "Zero data loss allowed after ACK?"],
                 ["Security", "OAuth2, OIDC, RBAC, masking, audit logs", "Tamper-evident logs & encrypted data?"],
                 ["Observability", "Metrics, logs, distributed tracing", "Can you trace 1 request across services?"],
+            ]),
+            "s10": ([175, 235, 238], [
+                ["Context", "Primary Focus", "Key Output"],
+                ["System Design Interview", "5-step scoping in 5-7 minutes", "FR list, NFR list, QPS/storage estimate"],
+                ["Startup MVP", "Strict In-Scope vs. Out-of-Scope", "Lean 1-page PRD + top 3 Gherkin flows"],
+                ["Enterprise / Fintech", "Compliance, audit & DR rigor", "Signed SRS, PCI-DSS/GDPR matrix, SLA"],
+                ["Platform Migration", "Zero downtime & legacy limits", "RFC, ADR log & rollback criteria"],
+            ]),
+            "s15": ([155, 215, 278], [
+                ["Term / Era", "Literal / Historical Meaning", "Simple Mental Model"],
+                ["Taxonomy (1970s+)", "Structured classification", "Filing cabinet separating FR, NFR & Constraints"],
+                ["Elicitation (IEEE)", "Drawing out unspoken facts", "Interviewing stakeholders to surface hidden needs"],
+                ["SLA / SLO / SLI (SRE)", "Agreement / Objective / Indicator", "Legal promise / Internal target / Live thermometer"],
+                ["ADR (Nygard)", "Architecture Decision Record", "1-page receipt explaining why X beat Y"],
+            ]),
+            "s16": ([185, 215, 248], [
+                ["3 AM Failure Mode", "Root Requirement Gap", "Recovery & Prevention Playbook"],
+                ["Launch-Day Traffic Crash", "Missing peak QPS / 10x spike NFR", "Autoscale + shed load; add capacity math in RFC"],
+                ["Double-Charged Customers", "Missing idempotency FR on retries", "Enforce idempotency keys & unique DB constraints"],
+                ["Surprise SLA Breach Penalty", "Set SLO equal to public SLA", "Add error-budget buffer (SLO tighter than SLA)"],
+                ["GDPR / Audit Fine", "Skipped Compliance Constraints", "Map GDPR/PCI-DSS retention & masking upfront"],
+                ["Silent Requirement Drift", "No RTM linking specs to tests", "Sync RFC/ADR + automated Gherkin tests in CI"],
             ]),
             "s17": ([205, 215, 228], [
                 ["Beginner Mistake", "Why It Hurts", "Better Habit"],
@@ -290,11 +287,123 @@ def build_cfg() -> dict:
     }
 
 
+def make_brain_first_items(cfg: dict) -> list[dict]:
+    """Rule 105: Brain-First 22-Step Learning Order (H2=22, imgs=10, tables=10)."""
+    p = cfg["prefix"]
+    d = cfg["diags"]
+    t = cfg["tables"]
+    return [
+        {"kind": "h1", "text": f"{cfg['title']}\v{cfg['subtitle']}"},
+        {"kind": "p", "text": cfg["intro"]},
+
+        {"kind": "h2", "text": "1. The problem it solves"},
+        {"kind": "p", "text": cfg["s1_problem"]},
+        {"kind": "img", "file": f"{p}_04.png", "w": 500, "h": 196, "cap": d[3][0]},
+        {"kind": "diag_read", "text": d[3][1]},
+        {"kind": "desc", "text": d[3][2]},
+
+        {"kind": "h2", "text": "2. Real-life analogy"},
+        {"kind": "p", "text": cfg["s2_analogy"]},
+        {"kind": "img", "file": f"{p}_05.png", "w": 500, "h": 196, "cap": d[4][0]},
+        {"kind": "diag_read", "text": d[4][1]},
+        {"kind": "desc", "text": d[4][2]},
+
+        {"kind": "h2", "text": "3. Before you start: the basics"},
+        {"kind": "p", "text": cfg["s3_basics"]},
+
+        {"kind": "h2", "text": "4. The concept in detail"},
+        {"kind": "p", "text": cfg["s4_detail_p1"]},
+        {"kind": "p", "text": cfg["s4_detail_p2"]},
+        {"kind": "img", "file": f"{p}_02.png", "w": 500, "h": 196, "cap": d[1][0]},
+        {"kind": "diag_read", "text": d[1][1]},
+        {"kind": "desc", "text": d[1][2]},
+        {"kind": "key_idea", "text": cfg["s4_key"]},
+
+        {"kind": "h2", "text": "5. Concept Buildup: From Zero to Scale"},
+        {"kind": "p", "text": cfg["s5_scale"]},
+        {"kind": "img", "file": f"{p}_01.png", "w": 500, "h": 196, "cap": d[0][0]},
+        {"kind": "diag_read", "text": d[0][1]},
+        {"kind": "desc", "text": d[0][2]},
+        {"kind": "key_idea", "text": cfg["s5_key"]},
+
+        {"kind": "h2", "text": "6. Where it fits in system design"},
+        {"kind": "tbl", "widths": t["s6"][0], "rows": t["s6"][1]},
+
+        {"kind": "h2", "text": "7. The parts"},
+        {"kind": "tbl", "widths": t["s7"][0], "rows": t["s7"][1]},
+
+        {"kind": "h2", "text": "8. How the parts cooperate"},
+        {"kind": "p", "text": cfg["s8_coop"]},
+        {"kind": "img", "file": f"{p}_06.png", "w": 500, "h": 196, "cap": d[5][0]},
+        {"kind": "diag_read", "text": d[5][1]},
+        {"kind": "desc", "text": d[5][2]},
+
+        {"kind": "h2", "text": "9. Real-world example"},
+        {"kind": "words", "text": cfg["words"]},
+        {"kind": "p", "text": cfg["s9_rw_p1"]},
+        {"kind": "p", "text": cfg["s9_rw_p2"]},
+        {"kind": "img", "file": f"{p}_03.png", "w": 500, "h": 196, "cap": d[2][0]},
+        {"kind": "diag_read", "text": d[2][1]},
+        {"kind": "desc", "text": d[2][2]},
+
+        {"kind": "h2", "text": "10. Where you will use it"},
+        {"kind": "tbl", "widths": t["s10"][0], "rows": t["s10"][1]},
+
+        {"kind": "h2", "text": "11. What happens inside the tools"},
+        {"kind": "p", "text": cfg["s11_internals"]},
+        {"kind": "img", "file": f"{p}_07.png", "w": 500, "h": 196, "cap": d[6][0]},
+        {"kind": "diag_read", "text": d[6][1]},
+        {"kind": "desc", "text": d[6][2]},
+
+        {"kind": "h2", "text": "12. See it in code"},
+        {"kind": "p", "text": cfg["s12_code_p"]},
+        {"kind": "code", "text": cfg["code"]},
+        {"kind": "img", "file": f"{p}_08.png", "w": 500, "h": 196, "cap": d[7][0]},
+        {"kind": "diag_read", "text": d[7][1]},
+        {"kind": "desc", "text": d[7][2]},
+
+        {"kind": "h2", "text": "13. Error handling and testing"},
+        {"kind": "p", "text": cfg["s13_testing"]},
+        {"kind": "img", "file": f"{p}_09.png", "w": 500, "h": 207, "cap": d[8][0]},
+        {"kind": "diag_read", "text": d[8][1]},
+        {"kind": "desc", "text": d[8][2]},
+
+        {"kind": "h2", "text": "14. Going deeper"},
+        {"kind": "p", "text": cfg["s14_deeper"]},
+        {"kind": "img", "file": f"{p}_10.png", "w": 500, "h": 207, "cap": d[9][0]},
+        {"kind": "diag_read", "text": d[9][1]},
+        {"kind": "desc", "text": d[9][2]},
+
+        {"kind": "h2", "text": "15. Origin and why it has this name"},
+        {"kind": "p", "text": cfg["s15_origin_p"]},
+        {"kind": "tbl", "widths": t["s15"][0], "rows": t["s15"][1]},
+
+        {"kind": "h2", "text": "16. How it breaks at 3 AM"},
+        {"kind": "tbl", "widths": t["s16"][0], "rows": t["s16"][1]},
+
+        {"kind": "h2", "text": "17. Common beginner mistakes"},
+        {"kind": "tbl", "widths": t["s17"][0], "rows": t["s17"][1]},
+
+        {"kind": "h2", "text": "18. Close relatives"},
+        {"kind": "tbl", "widths": t["s18"][0], "rows": t["s18"][1]},
+
+        {"kind": "h2", "text": "19. When to use it and trade-offs"},
+        {"kind": "tbl", "widths": t["s19"][0], "rows": t["s19"][1]},
+
+        {"kind": "h2", "text": "20. Questions an interviewer may ask"},
+        {"kind": "tbl", "widths": t["s20"][0], "rows": t["s20"][1]},
+
+        {"kind": "h2", "text": "21. Check yourself"},
+        {"kind": "tbl", "widths": t["s21"][0], "rows": t["s21"][1]},
+
+        {"kind": "h2", "text": "22. References"},
+        *[{"kind": "p", "text": r} for r in cfg["refs"]],
+    ]
+
+
 def publish_requirements(cfg: dict) -> None:
     doc_id = cfg["doc_id"]
-    items = pub.make_note(cfg)
-    # Replace hardcoded CI/CD subtitle with the exact System Requirements subtitle
-    items[0]["text"] = f"{cfg['title']}\v{cfg['subtitle']}"
+    items = make_brain_first_items(cfg)
     yellow_phrases = cfg["yellow"]
 
     d0 = json.loads(pub.run(f"gdocs readonly read {doc_id} --json"))
@@ -302,8 +411,19 @@ def publish_requirements(cfg: dict) -> None:
     body0 = d0["tabs"][0]["documentTab"]["body"]["content"]
     end0 = body0[-1]["endIndex"] - 1
 
-    # Step 1: Landscape + clear stub
-    ops0 = [{"op": "raw", "raw_request": {"updateDocumentStyle": {"documentStyle": {"pageSize": {"width": {"magnitude": 792, "unit": "PT"}, "height": {"magnitude": 612, "unit": "PT"}}, "marginTop": {"magnitude": 72, "unit": "PT"}, "marginBottom": {"magnitude": 72, "unit": "PT"}, "marginLeft": {"magnitude": 72, "unit": "PT"}, "marginRight": {"magnitude": 72, "unit": "PT"}}, "fields": "pageSize,marginTop,marginBottom,marginLeft,marginRight"}}}]
+    # Step 1: Landscape + explicit flipPageOrientation=False (Rule 103) + clear old stub
+    ops0 = [{"op": "raw", "raw_request": {"updateDocumentStyle": {
+        "documentStyle": {
+            "flipPageOrientation": False,
+            "pageSize": {"width": {"magnitude": 792, "unit": "PT"}, "height": {"magnitude": 612, "unit": "PT"}},
+            "marginTop": {"magnitude": 72, "unit": "PT"},
+            "marginBottom": {"magnitude": 72, "unit": "PT"},
+            "marginLeft": {"magnitude": 72, "unit": "PT"},
+            "marginRight": {"magnitude": 72, "unit": "PT"},
+        },
+        "fields": "flipPageOrientation,pageSize,marginTop,marginBottom,marginLeft,marginRight",
+        "tabId": tab_id,
+    }}}]
     if end0 > 1:
         ops0.append({"op": "raw", "raw_request": {"deleteContentRange": {"range": {"startIndex": 1, "endIndex": end0, "tabId": tab_id}}}})
     pub.mutate(doc_id, tab_id, ops0, "req_init")
