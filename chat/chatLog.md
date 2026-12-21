@@ -6173,3 +6173,25 @@ This file records the chronological session log of all user requests, architectu
   - Updated `System Design — Master Outline & Document Directory` (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`, tab `t.avot8g27g9t9`) rows `1.12b.1`–`1.12b.4` from `Doc Created` → **`Written`** and exported `System Design — Master Outline & Document Directory.docx` (`38.8 KB`, `Rule 90`).
   - Cleaned up all temporary scratch scripts and `gate_*.pdf` files.
 - **Agent Response**: Confirmed all 5 notes in `12. CI/CD & Deployment` (`0.0`–`0.4`) are now complete, verified against `note_quality_gate.py` and `check_and_fix_doc_rules.py`, synced in the Master Outline `.docx`, and pushed to `origin/main`.
+
+
+### 2026-12-21 — Restored Deleted Authored Notes from Git History into `Archived/`
+- **User Request**: Restore the missing System Requirements Engineering note to `Archived/` and audit Git history for any other deleted authored notes that belong in `Archived/`, restoring everything found.
+- **Agentic Log**:
+  - Restored **12** previously deleted authored files from Git history into `Archived/`:
+    - From `25619a2^`:
+      - `Archived/0.FUNDAMENTALS/System Requirements/System_Requirements_Engineering.md` (`6,587 B`)
+      - `Archived/0.FUNDAMENTALS/Select Technology Stack/Technology_Stack_Selection_Guide.md` (`13,306 B`)
+    - From `4acdb93^`:
+      - `Archived/outline/outline.md` (`42,077 B`)
+      - `Archived/outline/images/01-end-to-end-architectural-curriculum-flow.png` (`329,046 B`) & `.svg` (`25,947 B`)
+    - From `854fcc2^`:
+      - `Archived/0.FUNDAMENTALS/Design System [Front End]/Outline.md` (`2,026 B`)
+      - `Archived/0.FUNDAMENTALS/Science of Language Frameworks [Backend]/Outline.md` (`2,635 B`)
+      - `Archived/0.FUNDAMENTALS/Software Architecture and Modeling/Outline.md` (`2,037 B`)
+      - `Archived/0.FUNDAMENTALS/Software Development Lifecycle/Outline.md` (`1,948 B`)
+      - `Archived/0.FUNDAMENTALS/outline_0.FUNDAMENTALS.md` (`1,169 B`)
+      - `Archived/1.LLD/outline_1.LLD.md` (`1,082 B`)
+      - `Archived/2.HLD/outline_2.HLD.md` (`544 B`)
+  - Excluded empty `template.md` stubs, `.gitkeep` files, `.bak` backups, and relocated duplicates that already exist elsewhere.
+- **Agent Response**: Confirmed all 12 files are restored into `Archived/`, committed, and pushed to `origin/main`.
