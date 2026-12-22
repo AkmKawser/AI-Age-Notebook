@@ -6339,3 +6339,11 @@ This file records the chronological session log of all user requests, architectu
   - Updated Master Outline (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`, tab `t.avot8g27g9t9`): `0.0 Projects - Overview` → `0.0 Case Studies - Overview`, `3. Projects` → `3. Case Studies`, `Project Plan` → `Case Study Plan`, `Project folder` → `Case Studies folder`, `P1 FoodTown` → `Case Study 1: FoodTown`, `P2 to P14` → `Case Studies 2 to 14`, `home project` → `home case study`.
   - Noted that Drive folder renames (`3. Projects` `1XC3IeGRNmlFcJrBvbvqYcysurnk25cOh` and `Project 1–4` subfolders) require `kawserreading@gmail.com` Drive UI/browser access (since `gdrive` CLI is signed into `akmkawserog@gmail.com`).
 - **Agent Response**: Confirmed all Google Docs and Master Outline updates are live, and listed the Drive folder rename note cleanly.
+
+
+### 2026-12-22 — Added 5 `Design System` Sub-Subtopics (`1.10.1`–`1.10.5`) to Master Outline
+- **User Request**: Update the Design System section and add its sub-subcategories.
+- **Agentic Log**:
+  - Pulled all 5 Core Modules from the restored archive `Archived/0.FUNDAMENTALS/Design System [Front End]/Outline.md`.
+  - Created and ran `engine/scripts/gdocs_notes/add_design_system_subtopics.py` to insert `1.10.1`–`1.10.5` (`Design Tokens`, `Component Architecture`, `State Management`, `Accessibility`, `Packaging & Tooling`) directly below `1.10` in Master Outline (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`, tab `t.avot8g27g9t9`), setting `1.10` `Note Type` → **`Overview`**, `1.10.1`–`1.10.4` → **`Concept`**, and `1.10.5` → **`Catalog`**.
+- **Agent Response**: Confirmed all 5 rows are added; waiting on browser subagent to finish renaming Drive folders (`3. Projects` → `3. Case Studies`).
