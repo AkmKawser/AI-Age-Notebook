@@ -73,6 +73,7 @@ for e in tables:
     tb=e['table'];ts=e['startIndex'];ncol=tb['columns'];rows=tb['tableRows'];nr=len(rows)
     hdr=[''.join(x.get('textRun',{}).get('content','') for pp in c['content'] for x in pp['paragraph']['elements']).strip() for c in rows[0]['tableCells']]
     if hdr[0] in ('#','Step'): w=[54]+[(648-54)/(ncol-1)]*(ncol-1)
+    elif hdr[0]=='Item': w=[150,498]
     elif hdr[0]=='Pillar': w=[110,200,70,268]
     elif hdr[0]=='Decision': w=[120,150,278,100]
     else: w=[648/ncol]*ncol
