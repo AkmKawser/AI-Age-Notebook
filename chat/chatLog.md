@@ -6347,3 +6347,17 @@ This file records the chronological session log of all user requests, architectu
   - Pulled all 5 Core Modules from the restored archive `Archived/0.FUNDAMENTALS/Design System [Front End]/Outline.md`.
   - Created and ran `engine/scripts/gdocs_notes/add_design_system_subtopics.py` to insert `1.10.1`–`1.10.5` (`Design Tokens`, `Component Architecture`, `State Management`, `Accessibility`, `Packaging & Tooling`) directly below `1.10` in Master Outline (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`, tab `t.avot8g27g9t9`), setting `1.10` `Note Type` → **`Overview`**, `1.10.1`–`1.10.4` → **`Concept`**, and `1.10.5` → **`Catalog`**.
 - **Agent Response**: Confirmed all 5 rows are added; waiting on browser subagent to finish renaming Drive folders (`3. Projects` → `3. Case Studies`).
+
+
+### 2026-12-22 — Renamed All `Projects` Google Drive Folders → `Case Studies` (`kawserreading@gmail.com`)
+- **User Request**: Rename the `Projects` Drive folders to `Case Studies`.
+- **Agentic Log**:
+  - Verified on screen via browser subagent under `kawserreading@gmail.com`:
+    - `Projects` (`1XC3IeGRNmlFcJrBvbvqYcysurnk25cOh`) → **`3. Case Studies`**
+    - `Project Plan` → **`Case Study Plan`**
+    - Nested `Projects` (`1OxRFrtYzfJ4J7O9b4TxqWpcK0W8OlBQu`) → **`Case Studies`**
+    - `Project 1 - FoodTown` → **`Case Study 1 - FoodTown`**
+    - `Project 2 - TinyLink` → **`Case Study 2 - TinyLink`**
+    - `Project 3 - Social Feed` → **`Case Study 3 - Social Feed`**
+    - `Project 4 - Chat and Messaging` → **`Case Study 4 - Chat and Messaging`**
+- **Agent Response**: Shared complete verified rename list + `Design System` sub-subtopic summary.
