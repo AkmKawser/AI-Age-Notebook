@@ -6470,3 +6470,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Put the whole database management system in the Archived folder of System-Design.
 - **Agentic Log**: Moved all 659 files into `Archived/Database-Management-System/` in the old repository's original folder layout. 651 are identical to the originals; 8 differ only in links to the four renamed readme files. Ran both course search scripts from the new place. Updated the Database section of `README.md` and the folder tree in `universal_rules.md`.
 - **Agent Response**: Everything from the old database repository is now under `Archived/`.
+
+### 2026-12-23 — Project 2 technology stack note (doc 1.5)
+- **User Request**: Say which documents Project 2 has; there should be a detailed technology stack note covering WordPress and each plugin.
+- **Agentic Log**: Checked the five existing documents, verified current plugin facts by web search, wrote doc 1.5 with three diagrams (`build_rwp2_stack.py`), formatted it and checked it visually.
+- **Agent Response**: Listed the documents and linked the new stack note. Build remains on hold.
