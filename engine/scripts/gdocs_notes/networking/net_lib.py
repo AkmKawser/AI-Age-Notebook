@@ -49,16 +49,16 @@ def _text(x, y, s, size, color=INK, weight=400, anchor="middle"):
 
 def _box(x, y, w, h, title, sub="", tint="blue"):
     fill, line = TINT[tint]
-    t, s = _wrap(title, w - 12, 17), _wrap(sub, w - 12, 13) if sub else []
-    total = len(t) * 20 + len(s) * 17
-    cy = y + (h - total) / 2 + 16
+    t, s = _wrap(title, w - 12, 21), _wrap(sub, w - 12, 17) if sub else []
+    total = len(t) * 25 + len(s) * 21
+    cy = y + (h - total) / 2 + 19
     out = f'<rect x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{h:.0f}" rx="12" fill="{fill}" stroke="{line}" stroke-width="2.2"/>'
     for ln in t:
-        out += _text(x + w / 2, cy, ln, 17, INK, 700)
-        cy += 20
+        out += _text(x + w / 2, cy, ln, 21, INK, 700)
+        cy += 25
     for ln in s:
-        out += _text(x + w / 2, cy, ln, 13, MUTED)
-        cy += 17
+        out += _text(x + w / 2, cy, ln, 17, MUTED)
+        cy += 21
     return out
 
 
@@ -69,20 +69,20 @@ def _arrow(x1, y1, x2, y2, label="", color=MUTED, ly=-8):
            f'<polygon points="{x2:.0f},{y2:.0f} {head}" fill="{color}"/>')
     if label:
         vertical = abs(x2 - x1) < 5
-        out += _text((x1 + x2) / 2 + (10 if vertical else 0), (y1 + y2) / 2 + (5 if vertical else ly), label, 13, color, 600,
+        out += _text((x1 + x2) / 2 + (10 if vertical else 0), (y1 + y2) / 2 + (5 if vertical else ly), label, 16, color, 600,
                      "start" if vertical else "middle")
     return out
 
 
 def _svg(body, w, h, title):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
-            f'<rect width="{w}" height="{h}" fill="#FFFFFF"/>{_text(w / 2, 36, title, 22, INK, 700)}{body}</svg>', w, h)
+            f'<rect width="{w}" height="{h}" fill="#FFFFFF"/>{_text(w / 2, 36, title, 25, INK, 700)}{body}</svg>', w, h)
 
 
 def chain(title, items, labels=None, per_row=4):
     """Boxes left to right with arrows, wrapping in a snake. items: (title, sub)."""
     labels = labels or []
-    w, bw, bh, gap = 1000, 0, 92, 60
+    w, bw, bh, gap = 1000, 0, 120, 60
     per_row = min(per_row, len(items))
     bw = (w - 40 - gap * (per_row - 1)) / per_row
     out, pos = "", []
@@ -108,13 +108,13 @@ def stack(title, rows):
     """Labelled layers. rows: (label, [(title, sub), ...])."""
     out, w = "", 1000
     for i, (label, cells) in enumerate(rows):
-        y = 62 + i * 88
-        for k, ln in enumerate(_wrap(label, 170, 15)):
-            out += _text(20, y + 30 + k * 18, ln, 15, MUTED, 700, "start")
+        y = 62 + i * 104
+        for k, ln in enumerate(_wrap(label, 170, 19)):
+            out += _text(20, y + 34 + k * 22, ln, 19, MUTED, 700, "start")
         cw = (780 - 12 * (len(cells) - 1)) / len(cells)
         for j, (t, sub) in enumerate(cells):
-            out += _box(200 + j * (cw + 12), y, cw, 74, t, sub, CYCLE[i % len(CYCLE)])
-    return _svg(out, w, 62 + len(rows) * 88 + 12, title)
+            out += _box(200 + j * (cw + 12), y, cw, 92, t, sub, CYCLE[i % len(CYCLE)])
+    return _svg(out, w, 62 + len(rows) * 104 + 8, title)
 
 
 def seq(title, actors, msgs):
@@ -141,7 +141,7 @@ def star(title, center, leaves):
         out += f'<line x1="{cx}" y1="{cy}" x2="{x:.0f}" y2="{y:.0f}" stroke="#94A3B8" stroke-width="2.4"/>'
     out += _box(cx - 110, cy - 45, 220, 90, center[0], center[1], "amber")
     for i, ((x, y), (t, sub)) in enumerate(zip(pts, leaves)):
-        out += _box(x - 100, y - 38, 200, 76, t, sub, CYCLE[i % len(CYCLE)])
+        out += _box(x - 100, y - 48, 200, 96, t, sub, CYCLE[i % len(CYCLE)])
     return _svg(out, w, h, title)
 
 
@@ -155,8 +155,8 @@ def compare(title, cols):
         x = 20 + i * (cw + 16)
         out += _box(x, 62, cw, 60, head, "", CYCLE[i % len(CYCLE)])
         for j, pt in enumerate(pts):
-            out += _box(x, 134 + j * 72, cw, 62, "", pt, "slate")
-    return _svg(out, w, 134 + rows * 72 + 12, title)
+            out += _box(x, 134 + j * 88, cw, 78, "", pt, "slate")
+    return _svg(out, w, 134 + rows * 88 + 8, title)
 
 
 def fields(title, rows):
@@ -167,9 +167,9 @@ def fields(title, rows):
         x = 20
         for j, (name, size, weight) in enumerate(row):
             fw = 960 * weight / total
-            out += _box(x, 62 + r * 74, fw - 4, 68, name, size, CYCLE[(r + j) % len(CYCLE)])
+            out += _box(x, 62 + r * 94, fw - 4, 88, name, size, CYCLE[(r + j) % len(CYCLE)])
             x += fw
-    return _svg(out, w, 62 + len(rows) * 74 + 12, title)
+    return _svg(out, w, 62 + len(rows) * 94 + 8, title)
 
 
 KINDS = {"chain": chain, "stack": stack, "seq": seq, "star": star, "compare": compare, "fields": fields}
