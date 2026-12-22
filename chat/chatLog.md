@@ -6450,3 +6450,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: The overview (Entry 1, Entry 2 ...) at the start of the skills research doc was not updated after the second search round; update the whole document anew. The user then shared the anthropics/frontend-design link.
 - **Agentic Log**: Listed the doc structure from a saved read-back. Added Entries 11 to 61 to section 1 (each linked, with its section 14.x reference). Updated the "How this was researched" paragraph and the directories sentence. Added second-round notes to section 10 (Comparison), section 11 (Ideas to borrow), section 12 (Caveats) and section 13 (input each skill expects). Read the frontend-design page with a reader agent and added it as 14.51 (marked related, not system design). Applied in two guarded batches. Read back: end index 74436, 14 top-level sections, 61 overview entries all bold and linked, 0 em dashes.
 - **Agent Response**: Doc is current. Not checked: visual rendering in the Docs UI.
+
+### 2026-12-22 — Project 2: getting-started checklist (doc 1.4)
+- **User Request**: What to be aware of before working with WordPress (cache and SEO plugins and what must be settled first), then add it to the Project 2 planning; also asked for one best option rather than several.
+- **Agentic Log**: Built `engine/scripts/gdocs_notes/build_rwp2_start.py` (recommended single choice per decision, decide-first table, plugins, YouTube vs protected video host, what to avoid, pre-build checklist). Uploaded as a Google Doc in the Project 2 folder and applied formatting in guarded batches. YouTube answered as free-video host only; paid lessons need a protected host.
+- **Agent Response**: Doc 1.4 added. Build stays on hold.
