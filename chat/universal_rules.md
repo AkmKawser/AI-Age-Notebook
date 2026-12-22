@@ -38,7 +38,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61, Rule 76, Rule 90 |
-| G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80 |
+| G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80, Rule 110 |
 
 | Rule | Title | Category |
 |---|---|---|
@@ -127,6 +127,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 83 | Inline Bracketed Definitions Styled in Blue (`#1D4ED8`) | C |
 | 84 | Automatic Retroactive Propagation of New Rules Across All Existing Notes | A |
 | 90 | Claude Also Syncs Its Own Project Changes to GitHub (Commit and Push Only Its Own Files) | F |
+| 110 | No Note Without the Rules Gate | G |
 
 ---
 
@@ -996,6 +997,7 @@ _All background file watchers, auto-HITL triggers, and automated post-edit audit
 | **System Design Index Checker** | [`engine/scripts/gdocs_notes/check_index_sync.py`](../engine/scripts/gdocs_notes/check_index_sync.py) | Checks if any newly added Google Docs topics are missing from `System Design — Master Outline & Document Directory.docx` and auto-exports an exact 1:1 `.docx` copy from Google Docs. | Auto-runs at end of `note_engine.py`; CLI: `python engine/scripts/gdocs_notes/check_index_sync.py` | Rule 80, Rule 90 |
 | **GitHub Auto-Push Watcher** | [`engine/scripts/watch_github_autopush.py`](../engine/scripts/watch_github_autopush.py) | Watches the entire repository for any non-ignored file updates, waits for edits to settle (`15s`), auto-commits, pulls with rebase, and pushes to `origin/main`. | Background: `pythonw engine/scripts/watch_github_autopush.py` (or `--once`) | Rule 77 |
 | **Note Quality Gate** | [`engine/scripts/gdocs_notes/note_quality_gate.py`](../engine/scripts/gdocs_notes/note_quality_gate.py) | Pre-flight (`22`-step + `In real life:` Rule 92/93) and post-publish live verifier (PDF `Landscape` `MediaBox`, `<=411x288pt` images, `648pt` tables). | `python engine/scripts/gdocs_notes/note_quality_gate.py --doc DOC_ID --all-tabs` | Rule 94 |
+| **Universal Rules Gate & Watcher** | [`engine/scripts/rules_gate.py`](../engine/scripts/rules_gate.py) | Watches `chat/universal_rules.md`, cancels old passes when it changes, flags rules that have no check yet, and blocks unread or unchecked note uploads through Claude Code hooks. | Background: `pythonw engine/scripts/rules_gate.py --watch`; Note check: `python engine/scripts/rules_gate.py check NOTE.docx --type concept` | Rule 75, Rule 110 |
 
 - **Mandatory Practice**: Whenever a new watcher or auto-checker script is created in `engine/scripts/`, add a row for it here under Category G in the same session.
 - **Enforcement**: Applies together with Rules 2, 36, 61, 75, and 76. Established by the user on 2026-12-16.
@@ -1011,6 +1013,19 @@ _All background file watchers, auto-HITL triggers, and automated post-edit audit
 ### Rule 80: Automated `System_Design_Index.docx` Sync Checker (`check_index_sync.py`)
 - **Directive**: Keep [`System_Design_Index.docx`](../System_Design_Index.docx) automatically synchronized with **all Google Docs tabs/subtabs AND all written topics** (`gdocs_manifest.json`). [`check_index_sync.py`](../engine/scripts/gdocs_notes/check_index_sync.py) runs automatically at the end of `note_engine.py` (`sync_if_needed()`), and **MUST also be run immediately whenever any new tab or subtab is created** (including via the `browser` subagent) so `System_Design_Index.docx` updates right away.
 - **Enforcement**: Applies together with Rules 76, 77, and 79. Established by the user on 2026-12-16.
+
+---
+
+### Rule 110: No Note Without the Rules Gate (Category G)
+
+- **Directive**: No agent (Claude, Antigravity, Gemini or any other) may publish or add a note unless it has (1) read the whole current `chat/universal_rules.md` and (2) passed the note file through [`rules_gate.py`](../engine/scripts/rules_gate.py) against that same version of the rules.
+- **Why**: On 2026-12-23 Claude built 13 Networking notes after reading only the rule headings, and none met the current standard.
+- **Mandatory Practice**:
+  1. Read the whole rules file (no partial read).
+  2. Build the note as `.docx` and run `python engine/scripts/rules_gate.py check NOTE.docx --type concept|catalog|case-study|project|overview|step`.
+  3. Publish only the exact file that passed. Any change to the file or to the rules cancels the pass.
+  4. When a rule numbered above `REVIEWED_UP_TO` appears, the gate blocks all notes until its check is added (or it is confirmed uncheckable) and the number is raised.
+- **Enforcement**: Claude Code hooks block unread and unchecked uploads. Other tools must run the check themselves; the watcher and the hooks cannot stop them. A pass covers only the machine-checkable rules, so the agent still reviews the note against the rest.
 
 ---
 
