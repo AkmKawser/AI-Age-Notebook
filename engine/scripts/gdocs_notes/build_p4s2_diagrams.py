@@ -50,8 +50,8 @@ def fig_01_handshake():
     parts.append(arrow(760, 325, 760, 135, "", PURPLE))
     parts.append(T(262, 232, "token", 12, 700, BLUE)); parts.append(T(262, 250, "+ last seq", 12, 700, BLUE))
     parts.append(T(425, 232, "accepted", 12, 700, GREEN))
-    parts.append(T(600, 232, "send", 12, 700, GREEN)); parts.append(T(600, 250, "deliver", 12, 700, GREEN))
-    parts.append(T(740, 232, "2 bytes", 12, 700, PURPLE)); parts.append(T(740, 250, "each", 12, 700, PURPLE))
+    parts.append(T(668, 232, "send", 12, 700, GREEN)); parts.append(T(668, 250, "deliver", 12, 700, GREEN))
+    parts.append(T(810, 232, "2 bytes", 12, 700, PURPLE)); parts.append(T(810, 250, "each", 12, 700, PURPLE))
     parts += [
         box(80, 395, 380, 70, "Cost paid once per connection", LBL, BLUE, 14, "TLS handshake, token check, about 3 KB"),
         box(480, 395, 340, 70, "Cost per message after that", LGR, GREEN, 14, "a frame header of 2 to 14 bytes"),
