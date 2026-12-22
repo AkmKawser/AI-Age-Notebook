@@ -6485,3 +6485,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Asked about Elementor, then said to add it to the technology stack note.
 - **Agentic Log**: Added a "Considered and not chosen: Elementor" section with a table to doc 1.5 and checked it in the preview.
 - **Agent Response**: Recommended the block editor with GeneratePress; Elementor only for marketing pages if a non-developer designs them.
+
+### 2026-12-23 — Are protocol and IP covered in Networking?
+- **User Request**: Asked whether protocol and IP, the first theory topics of networking, have their own notes.
+- **Agentic Log**: Checked the Master Outline, the Networking overview, notes 0.1 and 0.2, and the ingested course files.
+- **Agent Response**: Neither has a dedicated note; proposed adding "Protocols and Layers" and "IP Addressing" before 0.1.
