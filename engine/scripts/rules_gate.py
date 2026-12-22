@@ -1,6 +1,6 @@
 """Universal Rules gate and watcher (Rule 110).
 
-No note is published unless (1) the agent read the whole current chat/universal_rules.md
+No note is published unless (1) the agent read every line of the current chat/universal_rules.md
 and (2) the note file passed the machine checks against that same version of the rules.
 
     python rules_gate.py --watch                 track the rules file (background watcher)
@@ -202,8 +202,27 @@ def deny(reason: str) -> None:
     sys.exit(2)
 
 
+def record_read(session: str, first: int, last: int) -> None:
+    reads = load(READS)
+    entry = reads.get(session)
+    if not isinstance(entry, dict) or entry.get("rules") != rules_hash():
+        entry = {"rules": rules_hash(), "ranges": []}
+    entry["ranges"].append([first, last])
+    reads[session] = entry
+    save(READS, reads)
+
+
 def has_read(session: str) -> bool:
-    return load(READS).get(session) == rules_hash()
+    """True only when the returned pages together cover every line of the current rules."""
+    entry = load(READS).get(session)
+    if not isinstance(entry, dict) or entry.get("rules") != rules_hash():
+        return False
+    covered = 0
+    for first, last in sorted(entry["ranges"]):
+        if first > covered + 1:
+            break
+        covered = max(covered, last)
+    return covered >= len(rules_text().rstrip("\n").split("\n"))
 
 
 def hook() -> None:
@@ -211,15 +230,15 @@ def hook() -> None:
     name, args = event.get("tool_name", ""), event.get("tool_input") or {}
     session = event.get("session_id", "?")
 
-    if name == "Read":  # PostToolUse: remember a full read of the rules
-        whole = not args.get("offset") and not args.get("limit")
-        if whole and Path(args.get("file_path", "")).resolve() == RULES.resolve():
-            reads = load(READS)
-            reads[session] = rules_hash()
-            save(READS, reads)
+    if name == "Read":  # PostToolUse: count the lines of the rules actually returned
+        if Path(args.get("file_path", "")).resolve() == RULES.resolve():
+            shown = (event.get("tool_response") or {}).get("file") or {}
+            if shown.get("numLines"):
+                first = int(shown.get("startLine", 1))
+                record_read(session, first, first + int(shown["numLines"]) - 1)
         return
 
-    how_to_read = f"First read the whole file with the Read tool (allow_large, no offset or limit): {RULES}"
+    how_to_read = f"First read every line of the file with the Read tool (in pages, using offset and limit): {RULES}"
     if name.endswith("__create_file"):
         mime = args.get("contentMimeType", "")
         if not re.search(r"document|wordprocessingml|text/(html|plain|markdown)", mime):
