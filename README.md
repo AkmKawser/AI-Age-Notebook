@@ -235,17 +235,14 @@ Instead of downloading and parsing `50–90 KB` of raw Google Docs JSON from scr
 
 ## 🗄️ Database Management System
 
-The former `Database-Management-System` repository lives here, with its full commit history.
+The former `Database-Management-System` repository is archived here in its original folder layout, with its full commit history.
 
 | What | Where |
 | :--- | :--- |
-| SQL course (28 sections, transcripts, datasets, scripts, slides) | [`Udemy-SQL Bootcamp`](topics/0.FUNDAMENTALS/Database/Data_Ingestion/Courses/Udemy-SQL%20Bootcamp/curriculum.md) |
-| Database engineering course (18 sections, transcripts, slides, labs) | [`Udemy-Database Engineering`](topics/0.FUNDAMENTALS/Database/Data_Ingestion/Courses/Udemy-Database%20Engineering/curriculum.md) |
-| Templates and the relational database outline | [`Database/Data_Ingestion/Random/`](topics/0.FUNDAMENTALS/Database/Data_Ingestion/Random/) |
-| Query manuals | [`Query Hub`](Archived/0.FUNDAMENTALS/Database/query/Query_Hub.md) |
-| Question bank and solution format | [`DBMSSkill_output/`](Archived/0.FUNDAMENTALS/Database/DBMSSkill_output/) |
-| Original project overview | [`Database_Management_System.md`](Archived/0.FUNDAMENTALS/Database/Database_Management_System.md) |
-| Agent skills and search scripts | [`.agent/skills/`](.agent/skills/) |
+| Project overview | [`Database_Management_System.md`](Archived/Database-Management-System/Database_Management_System.md) |
+| SQL course and database engineering course | [`Skills_Input/udemy/`](Archived/Database-Management-System/Skills_Input/udemy/) |
+| Query manuals, question bank and course outlines | [`Skills_Output/`](Archived/Database-Management-System/Skills_Output/) |
+| Agent skills and search scripts | [`.agent/skills/`](Archived/Database-Management-System/.agent/skills/) |
 
 ---
 

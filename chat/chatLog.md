@@ -6465,3 +6465,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Put the old repository in the archived list.
 - **Agentic Log**: Archived `AkmKawser/Database-Management-System` from its GitHub Settings page and confirmed the read-only archive banner on the repository page.
 - **Agent Response**: Archived, not deleted; it can be unarchived at any time.
+
+### 2026-12-22 — Database system moved into Archived
+- **User Request**: Put the whole database management system in the Archived folder of System-Design.
+- **Agentic Log**: Moved all 659 files into `Archived/Database-Management-System/` in the old repository's original folder layout. 651 are identical to the originals; 8 differ only in links to the four renamed readme files. Ran both course search scripts from the new place. Updated the Database section of `README.md` and the folder tree in `universal_rules.md`.
+- **Agent Response**: Everything from the old database repository is now under `Archived/`.

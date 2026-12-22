@@ -1029,13 +1029,12 @@ System-Design/
 ├── Ingestion/                                # 3-Channel Drop-Off Inbox: Books/, Courses/, Random/ (routed via HITL + route_books.py)
 │
 ├── Archived/                                 # Archived legacy .md output notes moved from topics/**/output/ (Rule 76)
+│   └── Database-Management-System/         # Former database repository, original layout
 │
 ├── architecture/                             # Architectural Specifications Subsystem
 │   ├── architecture.md                       # Comprehensive Project Architecture & Sequence Lifecycles
 │   ├── folderstructure.md                    # Canonical Filesystem Topology Specification
 │   └── diagram_style_guide.md                # Standalone Animated SVG & Diagram Standards
-│
-├── .agent/skills/                            # Database skills (SkillGenerator, withBara, withNasser)
 │
 ├── engine/                                   # Computational & Agentic Engine Subsystem
 │   ├── engine.md                             # Scaffolding logic, Two-Tier ingestion & verification
