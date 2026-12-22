@@ -6300,3 +6300,12 @@ This file records the chronological session log of all user requests, architectu
 - **Agentic Log**:
   - Created and ran `engine/scripts/gdocs_notes/add_arch_styles_subtopics.py` to insert `1.2.1.1`–`1.2.1.7` (`Monolithic Architecture`, `Layered / 3-Tier Architecture`, `Microservices Architecture`, `Event-Driven Architecture (EDA)`, `Space-Based Architecture`, `Service-Based Architecture`, `Modular Monolith`) right below `1.2.1` in Master Outline (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`, tab `t.avot8g27g9t9`), with `Note Type = Concept`, `Status = Planned`, and inherited doc/folder links.
 - **Agent Response**: Confirmed all 7 rows are added and pushed to `origin/main`.
+
+
+### 2026-12-22 — Removed Duplicate `1.17 Tab 14 (Architecture Styles Note)` Row from Master Outline
+- **User Request**: Verify that Architecture Styles lives only under `Software Architecture & Principles` and remove any duplicate entry elsewhere.
+- **Agentic Log**:
+  - Audited all rows in Master Outline (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`, tab `t.avot8g27g9t9`).
+  - Removed duplicate row **`1.17`** (`Tab 14 (Architecture Styles Note)`) — preserved underlying Google Doc `1_eMbYhKOQv-XKpoRPKChH9UYbxMplma6yAUJ4Tzz3o0` (`0.4 Architecture Styles`, 302 words) with zero data loss.
+  - Confirmed `Architecture Styles` now exists solely under `1.2.1` (`Software Architecture and Modeling`) with its 7 sub-subtopics (`1.2.1.1`–`1.2.1.7`).
+- **Agent Response**: Confirmed removal and shared the preserved Google Doc link.
