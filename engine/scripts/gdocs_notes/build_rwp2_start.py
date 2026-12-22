@@ -7,6 +7,23 @@ d = [h1('Project 2 on WordPress: Getting Started Checklist (what to settle befor
 d.append(h2('Why this checklist exists'))
 d.append(p('A WordPress site is easy to start and hard to change once it has content, visitors and search rankings. A few choices, such as the host, the theme, the web address format and the course plugin, are cheap to decide now and expensive to change later. That is, the cost of a wrong choice grows with every page you publish.'))
 d.append(p('Plugins can be added at any time, so they matter less than the choices in the first table. By this I mean: decide the first table before you build anything, and treat the plugin tables as a starting list that can change. The build itself stays on hold until the owner asks for it.'))
+d.append(h2('Recommended choice (the single best option for each decision)'))
+d.append(p('Where earlier tables list several options, this table gives one pick. That is, if the owner has no strong preference, use these. The owner may change any of them, and the course plugin is still confirmed by the one-week trial in doc 1.1.'))
+d.append(table(['Decision', 'Best choice', 'Why'], [
+    ['Hosting', 'A managed LiteSpeed WordPress host with a Singapore server, behind Cloudflare (free plan)', 'Good speed to Bangladesh, and LiteSpeed Cache works fully'],
+    ['Cache', 'LiteSpeed Cache', 'Free, and it matches the server'],
+    ['Theme', 'GeneratePress plus a child theme', 'Lightest and most stable'],
+    ['Images', 'ShortPixel with WebP', 'Simple and reliable'],
+    ['SEO', 'Rank Math', 'The free version covers the needs'],
+    ['Security', 'Wordfence plus two-factor login', 'Free and widely used'],
+    ['Backups', 'UpdraftPlus to Google Drive, plus the host backups', 'A copy stored off the server'],
+    ['Forms and email', 'Fluent Forms with FluentSMTP', 'Free, and emails stay out of spam'],
+    ['Shop', 'WooCommerce', 'Works with the Bangladeshi payment plugins'],
+    ['Course plugin', 'Tutor LMS', 'Free core, works with WooCommerce, popular in Bangladesh'],
+    ['Free videos', 'YouTube embed', 'Free, no bandwidth cost'],
+    ['Paid videos', 'Bunny Stream', 'Cheapest, locks playback to the site domain, signed links'],
+    ['Payments', 'SSLCommerz as main gateway plus bKash direct', 'Cards, banking and wallets'],
+]))
 d.append(h2('1. Decide before you build'))
 d.append(table(['Topic', 'What to decide', 'Why it matters later', 'Status'], [
     ['Hosting and server type', 'Pick a host that runs LiteSpeed to use LiteSpeed Cache. On Apache or Nginx hosting use WP Rocket (paid), W3 Total Cache or WP Super Cache', 'LiteSpeed Cache gives its full speed only on a LiteSpeed server', 'To decide'],
