@@ -8,7 +8,7 @@ from build_p4s2_diagrams import box, LBL, LGR, LRD, LPU, YEL, YST, GRY, RED
 
 def fig_arch():
     w, h = 900, 600
-    p = [T(450, 34, "WordPress architecture: one site, five outside services", 16, 700, SLATE)]
+    p = [T(450, 34, "WordPress architecture: one site, four outside services", 16, 700, SLATE)]
     p += [box(40, 80, 200, 80, "Student browser", LBL, BLUE, 14, "phone or laptop, Bangla or English"),
           box(350, 80, 200, 80, "CDN and firewall", GRY, SLATE, 14, "cache, DDoS, TLS"),
           box(660, 80, 200, 80, "Page cache", GRY, SLATE, 14, "fast pages on mobile data")]
