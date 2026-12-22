@@ -6381,3 +6381,9 @@ This file records the chronological session log of all user requests, architectu
   - Checked the watchers: `watch_universal_rules.py` (pid 15464) and `watch_github_autopush.py` (pid 10008) are running; left untouched.
   - Left unchanged for now: the `1.x` FoodTown docs, diagram PNGs and `build_*diagrams.py` (any "Project" wording inside images), and the remaining Case Study 4 restructure to Rule 107 (pending the user's confirmation of the Step plan).
 - **Agent Response**: Reported the rename and the new direction (finish Case Study 4, then Projects).
+
+
+### 2026-12-22 — Global Rule: Always Show a Progress Bar (Rule 109)
+- **User Request**: Make a global rule for all projects: always show a progress bar by default, whatever is being done, in every future Claude Code project.
+- **Agentic Log**: Created the global `~/.claude/CLAUDE.md` with the rule; added Rule 109 to `chat/universal_rules.md`; saved a memory note `always-show-progress-bar`.
+- **Agent Response**: Confirmed the rule is now global and applied from this reply on.

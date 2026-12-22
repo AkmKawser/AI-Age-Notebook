@@ -1450,3 +1450,8 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
   - **`Catalog`** — Reference data, matrices, service maps & labs (9-Section Catalog, **`Rule 106`**)
   - **`Case Study`** — Real-world HLD interview designs (8-Section Blueprint, **`Rule 107`**)
   - **`Project`** — Full applied multi-step builds (`3.x` / `P2`–`P14`)
+
+
+### Rule 109: Always Show a Progress Bar (Global, Every Project, Category A)
+
+- **Directive**: In every project and every Claude Code session, progress MUST be visible by default, without being asked. Keep the app task list (`update_plan`) current from the first tool call; any script that runs longer than a few seconds (renders, builds, uploads, batch edits) MUST print a progress bar with percent, count and ETA (for example `[##########----------] 50% (5/10) ETA 40s`); multi-step replies show a one-line bar such as `Progress [######----] 6/10 steps`. Also stored as a global rule in `~/.claude/CLAUDE.md`.
