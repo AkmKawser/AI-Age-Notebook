@@ -6431,3 +6431,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: List every system design skill available online, explain in depth what each does, then create a folder "skills research" and a doc "skills research" with the details and links.
 - **Agentic Log**: Searched the web, then had web-fetch subagents read the real SKILL.md, command and reference files for Anthropic, proyecto26, wondelai, sethdford and nickcrew, and listings for satishkc7, jwynia, qodex-ai, ftvision and pluginagentmarketplace. Created Drive folder "skills research" and doc "skills research" (kawserreading account), generated the batch with a script, applied it (errors: []), verified 1 title, 12 H1, 22 H2, 98 bullets, 29 links, 0 em dashes.
 - **Agent Response**: Doc has 12 sections: overview, one section per skill (source link, steps, outputs, distinctive ideas, depth), comparison, ideas to borrow, caveats. Entries 8 to 10 were read from listings only.
+
+### 2026-12-22 — Skills research: section 13 on how the skills work and what input they need
+- **User Request**: Add a note in the skills research doc on how this works and what input the user needs to give.
+- **Agentic Log**: Appended section 13 to the "skills research" doc (batch applied, errors: []): the step-by-step flow of a skill, the input each researched skill expects, the minimum input, a proposed intake template for our own skill (must have, recommended, optional) and a worked example.
+- **Agent Response**: The intake list is a proposal; the skill itself is not built yet.
