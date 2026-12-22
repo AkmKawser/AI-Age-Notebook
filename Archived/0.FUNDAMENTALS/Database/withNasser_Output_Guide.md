@@ -6,5 +6,5 @@ This directory stores the course outline and curriculum navigation for Hussein N
 
 ## ⚡ Navigation
 
-- 🗺️ **[Complete 18-Section Course & Mechanisms Outline](outline/withNasser_Complete_Course_Outline.md)**: Exhaustive hierarchical index of all sections, lectures, database internal topics, slide decks, and companion scripts.
-- 📁 **[Universal Query Manuals Archive](../query/Query_Hub_README.md)**: Master query hub containing topic manuals generated from `withNasser`, `withBara`, and multi-skill combinations.
+- 🗺️ **[Complete 18-Section Course & Mechanisms Outline](../../../topics/0.FUNDAMENTALS/Database/Data_Ingestion/Courses/Udemy-Database%20Engineering/curriculum.md)**: Exhaustive hierarchical index of all sections, lectures, database internal topics, slide decks, and companion scripts.
+- 📁 **[Universal Query Manuals Archive](query/Query_Hub.md)**: Master query hub containing topic manuals generated from `withNasser`, `withBara`, and multi-skill combinations.

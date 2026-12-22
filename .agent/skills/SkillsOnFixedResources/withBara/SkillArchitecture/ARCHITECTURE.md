@@ -28,7 +28,7 @@ This skill connects any agentic AI system (Antigravity, Claude Code, Cursor, Cod
     └── query_withbara.py                <-- Surgical keyword search across transcripts & SQL scripts
 ```
 
-*(Note: Raw course transcripts and companion resources are stored centrally under [`Skills_Input/udemy/withBara/`](../../../../Skills_Input/udemy/withBara/))*
+*(Note: Raw course transcripts and companion resources are stored centrally under [`topics/0.FUNDAMENTALS/Database/Data_Ingestion/Courses/Udemy-SQL Bootcamp/`](../../../../../topics/0.FUNDAMENTALS/Database/Data_Ingestion/Courses/Udemy-SQL%20Bootcamp/))*
 
 ---
 
@@ -40,7 +40,7 @@ flowchart TD
     
     subgraph KnowledgeSources["Tri-Source Knowledge Ingestion"]
         direction TB
-        Transcripts["Course Lecture Transcripts - Skills_Input/udemy/withBara/"]
+        Transcripts["Course Lecture Transcripts - topics/0.FUNDAMENTALS/Database/Data_Ingestion/Courses/Udemy-SQL Bootcamp/"]
         Resources["Companion Resources - Slides (02_docs/) and Scripts (03_scripts/)"]
         Router["Zero-Token Fast Router - table_of_contents.md / toc.json"]
         CLISearch["Surgical CLI Search - python query_withbara.py"]
@@ -66,7 +66,7 @@ flowchart TD
     
     KnowledgeSources --> ExecutionAnalysis
     
-    ExecutionAnalysis --> Output["Standardized Query Output - Skills_Output/query/"]
+    ExecutionAnalysis --> Output["Standardized Query Output - Archived/0.FUNDAMENTALS/Database/query/"]
 ```
 
 ---
@@ -78,7 +78,7 @@ The retrieval engine resolves the context window degradation problem through a t
 ### Phase 1: Zero-Token Routing (Agent Memory / System Prompt)
 Instead of feeding hundreds of lecture markdown files to the LLM, the agent navigates through:
 - [`references/table_of_contents.md`](../references/table_of_contents.md)
-- [`Skills_Output/withBara_output/outline/withBara_Complete_Course_Outline.md`](../../../../Skills_Output/withBara_output/outline/withBara_Complete_Course_Outline.md)
+- [`topics/0.FUNDAMENTALS/Database/Data_Ingestion/Courses/Udemy-SQL Bootcamp/curriculum.md`](../../../../../topics/0.FUNDAMENTALS/Database/Data_Ingestion/Courses/Udemy-SQL%20Bootcamp/curriculum.md)
 
 ### Phase 2: Precision Extraction via CLI
 When a topic is requested, the agent executes `query_withbara.py`:
@@ -93,7 +93,7 @@ The script locates the exact `.md` transcript files, pulls targeted quotes, and 
 
 All generated outputs are archived under:
 ```
-Skills_Output/withBara_output/
+Archived/0.FUNDAMENTALS/Database/withBara_output/
 ├── outline/                 # Exhaustive curriculum/book breakdown with all subtopics
 │   └── withBara_Complete_Course_Outline.md
 ├── query/                   # Generated topic manuals & execution deep-dives

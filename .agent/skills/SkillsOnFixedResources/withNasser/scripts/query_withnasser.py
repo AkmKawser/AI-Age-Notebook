@@ -9,7 +9,7 @@ import argparse
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parents[5]
-COURSE_DIR = BASE_DIR / "Skills_Input" / "udemy" / "withNasser"
+COURSE_DIR = BASE_DIR / "topics/0.FUNDAMENTALS/Database/Data_Ingestion/Courses/Udemy-Database Engineering"
 
 def search_nasser(keyword):
     print(f"\n🔍 Searching withNasser (Database Internals) for: '{keyword}'...\n" + "="*65)

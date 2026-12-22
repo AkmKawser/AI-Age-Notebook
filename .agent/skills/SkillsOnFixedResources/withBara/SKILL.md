@@ -1,6 +1,6 @@
 ---
 name: withBara
-description: Expert database & SQL internals skill grounded in the 30-hour Udemy master course (withBara). Explains how SQL executes internally, how the database engine plans, filters, joins, groups, indexes, and optimizes queries. References transcripts in 'Skills_Input/udemy/withBara/' and companion scripts/docs in 'Skills_Input/udemy/withBara/Resources/'. Outputs comprehensive manuals into 'Skills_Output/withBara_output/query/'.
+description: Expert database & SQL internals skill grounded in the 30-hour Udemy master course (withBara). Explains how SQL executes internally, how the database engine plans, filters, joins, groups, indexes, and optimizes queries. References transcripts in 'topics/0.FUNDAMENTALS/Database/Data_Ingestion/Courses/Udemy-SQL Bootcamp/' and companion scripts/docs in 'topics/0.FUNDAMENTALS/Database/Data_Ingestion/Courses/Udemy-SQL Bootcamp/Resources/'. Outputs comprehensive manuals into 'Archived/0.FUNDAMENTALS/Database/withBara_output/query/'.
 ---
 
 # `withBara`: SQL & Database Engine Internals Skill
@@ -19,14 +19,14 @@ Activate this skill when:
    - How Window functions, Subqueries, CTEs, and Temporary Tables allocate memory and operate.
    - Index mechanics (B-Tree, Clustered vs. Non-clustered, covering indexes) and partitioning.
    - Query optimization and performance tuning tips.
-3. The user requests deep-dive manuals to be saved into `Skills_Output/withBara_output/query/`.
+3. The user requests deep-dive manuals to be saved into `Archived/0.FUNDAMENTALS/Database/withBara_output/query/`.
 
 ---
 
 ## 📂 Source Knowledge Structure
 
 All knowledge assets for this skill reside under:
-`Skills_Input/udemy/withBara/`
+`topics/0.FUNDAMENTALS/Database/Data_Ingestion/Courses/Udemy-SQL Bootcamp/`
 
 1. **Course Modules & Lecture Transcripts**:
    - `01_Introduction to SQL/` → Core components & client-server architecture.
@@ -41,7 +41,7 @@ All knowledge assets for this skill reside under:
    - `20_Stored Procedures/` to `23_Performance Best Practices/` → SARGability, index fragmentation, statistics.
    - `25_SQL Data Warehouse Project/` to `27_SQL Advanced Data Analytics Project/`.
 
-2. **Companion Assets (`Skills_Input/udemy/withBara/Resources/`)**:
+2. **Companion Assets (`topics/0.FUNDAMENTALS/Database/Data_Ingestion/Courses/Udemy-SQL Bootcamp/Resources/`)**:
    > ⚠️ **MANDATORY**: When writing any topic manual or output, you MUST visit and cross-reference the resources:
    - `02_docs/`: Official slide decks and architectural diagrams (e.g., `00_SalesDB_DataModel.png`, `02_Query_Data_SELECT.pdf`, `06_JOINS_and_SET.pdf`, `10_Performance_Optimization.pdf`, `10_SQL_30_Performance_Tips.pdf`).
    - `03_scripts/`: Production reference SQL scripts with clean demonstrations (e.g., `01_Query_Data_SELECT.sql`, `05_JOINs.sql`, `14_Window_Functions_Basics.sql`, `24_Indexes.sql`, `26_Performance_Optimization.sql`).
@@ -62,13 +62,13 @@ Or checks the Table of Contents outline:
 
 ---
 
-## 📝 Output Generation Protocol (`Skills_Output/withBara_output/query/`)
+## 📝 Output Generation Protocol (`Archived/0.FUNDAMENTALS/Database/withBara_output/query/`)
 
 Whenever generating an output manual for a topic, follow this standardized 6-part structure:
 
 ### Output File Convention
 Save all manuals in:
-`Skills_Output/withBara_output/query/<NNN>_<topic_name>.md` (e.g., `001_sql_logical_execution_order_internals.md`).
+`Archived/0.FUNDAMENTALS/Database/withBara_output/query/<NNN>_<topic_name>.md` (e.g., `001_sql_logical_execution_order_internals.md`).
 
 ### Structure of the Output Manual
 1. **Title & Course Context**:

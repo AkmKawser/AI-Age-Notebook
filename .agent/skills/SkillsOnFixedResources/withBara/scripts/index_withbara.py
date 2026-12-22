@@ -9,7 +9,7 @@ import re
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parents[5]
-COURSE_DIR = BASE_DIR / "Skills_Input" / "udemy" / "withBara"
+COURSE_DIR = BASE_DIR / "topics/0.FUNDAMENTALS/Database/Data_Ingestion/Courses/Udemy-SQL Bootcamp"
 REFERENCES_DIR = BASE_DIR / ".agent" / "skills" / "SkillsOnFixedResources" / "withBara" / "references"
 
 def build_index():

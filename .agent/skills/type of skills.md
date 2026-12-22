@@ -12,15 +12,15 @@ Following the engineering standard established in `Science_Of_Coding`, skills ar
 
 ### 1. Concept & Purpose
 A **Database Reference Skill** encapsulates an entire textbook, academic monograph, or educational course (e.g. Udemy course transcripts) into a structured, agent-executable knowledge base. Rather than loading massive PDF text dumps into LLM context (which induces high latency, hallucinations, and context dilution), the skill organizes the literature into:
-1. **Mandatory Deep Outlines (`Skills_Output/<skill>_output/outline/`)**: An exhaustive, hierarchical map listing every section, lecture/chapter, subtopic, and sub-subtopic. This provides an instant search index for the user to discover covered concepts.
+1. **Mandatory Deep Outlines (`Archived/0.FUNDAMENTALS/Database/<skill>_output/outline/`)**: An exhaustive, hierarchical map listing every section, lecture/chapter, subtopic, and sub-subtopic. This provides an instant search index for the user to discover covered concepts.
 2. **Machine-Readable Routing Maps**: Structural indices (`table_of_contents.md`, `toc.json`) enabling zero-token navigation down to chapter, section, and page ranges.
 3. **Surgical Page Extraction CLI**: Dedicated Python scripts (`query_dbms_book.py` / `query_withbara.py`) that extract exact page windows or lecture transcript passages.
 4. **Collaborative Trade-off Protocols**: When designing a database schema, storage tier, or query plan with multiple valid trade-offs (e.g., B+ Tree vs. LSM-Tree; 3NF vs. Denormalized Star Schema; Optimistic vs. Pessimistic Concurrency), the agent **must** present trade-offs to the developer and confirm the path before implementation.
 
 ### 2. Standardized Output Structure for `SkillsOnFixedResources`
-Every fixed resource skill maintains an exhaustive outline for discovering covered topics, while all topic queries and deep-dive manuals are routed to the central `Skills_Output/query/` directory:
+Every fixed resource skill maintains an exhaustive outline for discovering covered topics, while all topic queries and deep-dive manuals are routed to the central `Archived/0.FUNDAMENTALS/Database/query/` directory:
 ```
-Skills_Output/
+Archived/0.FUNDAMENTALS/Database/
 ├── query/                                 <-- Unified destination for all single & multi-skill manuals
 │   ├── Query_Hub_README.md
 │   └── <NNN>_<topic_name>.md
@@ -53,7 +53,7 @@ The skill enforces:
    - Preserves clean problem specifications with formal functional dependencies, volume constraints, read/write ratios, and sample datasets in `question bank.md`.
    - Raw source files and notes are **never deleted** without explicit confirmation.
 4. **Mandatory Template Synthesis & Dialect-Separated Outputs**:
-   - Every solution is synthesized using an authoritative template under `Skills_Input/Templates/`.
+   - Every solution is synthesized using an authoritative template under `topics/0.FUNDAMENTALS/Database/Data_Ingestion/Templates/`.
    - Produces separated dialects (e.g., `<ID>_postgres.sql`, `<ID>_mysql.sql`) and a comprehensive mathematical derivation (`<ID>_derivation.md`) containing relational algebra, ER diagrams, query cost explanations (`EXPLAIN ANALYZE`), and index recommendations.
 
 ### 2. Concrete Implementation: `DBMSSkill`
@@ -70,5 +70,5 @@ The skill enforces:
 | **Target Data Source** | Curated textbooks, academic papers, official engine internal manuals | Dynamic user input, problem sets, business specs, SQL queries, raw CSVs/DDLs |
 | **Extraction Method** | CLI page-range extractor via Table-of-Contents routing | Phased ingestion pipelines and staging doc readers |
 | **Human-in-the-Loop** | Proactive architectural trade-off alignment before coding | Interactive Primary/Subcategory classification confirmation |
-| **Output Destination** | `Skills_Output/<SkillName>_output/query/` (Theory manuals & roadmaps) | `Skills_Output/DBMSSkill_output/Solution Files/<Category>/<Subcategory>/` |
+| **Output Destination** | `Archived/0.FUNDAMENTALS/Database/<SkillName>_output/query/` (Theory manuals & roadmaps) | `Archived/0.FUNDAMENTALS/Database/DBMSSkill_output/Solution Files/<Category>/<Subcategory>/` |
 

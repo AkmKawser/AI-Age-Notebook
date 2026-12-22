@@ -2,7 +2,7 @@
 withNasser Course Indexer & Deep Outline Generator
 Generates:
 1. toc.json & table_of_contents.md under references/
-2. withNasser_Complete_Course_Outline.md under Skills_Output/withNasser_output/outline/
+2. withNasser_Complete_Course_Outline.md under Archived/0.FUNDAMENTALS/Database/withNasser_output/outline/
 """
 
 import os
@@ -11,10 +11,10 @@ import json
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parents[5]
-COURSE_DIR = BASE_DIR / "Skills_Input" / "udemy" / "withNasser"
+COURSE_DIR = BASE_DIR / "topics/0.FUNDAMENTALS/Database/Data_Ingestion/Courses/Udemy-Database Engineering"
 SKILL_DIR = BASE_DIR / ".agent" / "skills" / "SkillsOnFixedResources" / "withNasser"
 REFERENCES_DIR = SKILL_DIR / "references"
-OUTLINE_DIR = BASE_DIR / "Skills_Output" / "withNasser_output" / "outline"
+OUTLINE_DIR = BASE_DIR / "Archived/0.FUNDAMENTALS/Database" / "withNasser_output" / "outline"
 
 def generate_index_and_outline():
     sections = sorted([d for d in COURSE_DIR.iterdir() if d.is_dir()])
@@ -114,7 +114,7 @@ def generate_index_and_outline():
 
     # Write full outline in outline/
     OUTLINE_DIR.mkdir(parents=True, exist_ok=True)
-    with open(OUTLINE_DIR / "withNasser_Complete_Course_Outline.md", "w", encoding="utf-8") as of:
+    with open(COURSE_DIR / "curriculum.md", "w", encoding="utf-8") as of:
         of.writelines(outline_lines)
 
     print(f"✅ Generated outlines and indices for withNasser.")

@@ -14,7 +14,7 @@ flowchart TD
     
     subgraph KnowledgeSources["Tri-Source Knowledge Ingestion"]
         direction TB
-        Transcripts["28 Course Modules Transcripts - Skills_Input/udemy/withBara/"]
+        Transcripts["28 Course Modules Transcripts - topics/0.FUNDAMENTALS/Database/Data_Ingestion/Courses/Udemy-SQL Bootcamp/"]
         CompanionResources["Companion Resources - 16 PDF Slides (02_docs/) and 31 SQL Scripts (03_scripts/)"]
         Router["Zero-Token Fast Router - table_of_contents.md / toc.json"]
         CLISearch["Precision Search CLI - python query_withbara.py"]
@@ -40,7 +40,7 @@ flowchart TD
     
     KnowledgeSources --> ExecutionAnalysis
     
-    ExecutionAnalysis --> Output["Standardized Query Output - Skills_Output/query/"]
+    ExecutionAnalysis --> Output["Standardized Query Output - Archived/0.FUNDAMENTALS/Database/query/"]
 ```
 
 ---
@@ -58,6 +58,6 @@ python .agent/skills/SkillsOnFixedResources/withBara/scripts/query_withbara.py "
 
 ### 3. Output Standardization Protocol
 Every manual generated must follow the 6-phase blueprint in [`SKILL.md`](../SKILL.md) and be saved to:
-`Skills_Output/withBara_output/query/<NNN>_<topic_name>.md`
-And indexed in `Skills_Output/withBara_output/withBara_Output_README.md`.
+`Archived/0.FUNDAMENTALS/Database/withBara_output/query/<NNN>_<topic_name>.md`
+And indexed in `Archived/0.FUNDAMENTALS/Database/withBara_output/withBara_Output_README.md`.
 

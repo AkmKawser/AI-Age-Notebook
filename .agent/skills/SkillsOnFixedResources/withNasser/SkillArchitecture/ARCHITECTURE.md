@@ -4,7 +4,7 @@
 
 The **`withNasser`** skill is a portable, self-contained, agent-agnostic knowledge and retrieval module encapsulating:
 * **Resource Type**: Udemy Course (Database Engineering & Internals by Hussein Nasser)
-* **Source Path**: `Skills_Input/udemy/withNasser`
+* **Source Path**: `topics/0.FUNDAMENTALS/Database/Data_Ingestion/Courses/Udemy-Database Engineering`
 * **Architecture Standard**: SkillsOnFixedResources (Type 1)
 
 ---
@@ -34,7 +34,7 @@ flowchart TD
     
     subgraph KnowledgeSources["Tri-Source Knowledge Ingestion"]
         direction TB
-        SourceData["Source Material - Skills_Input/udemy/withNasser"]
+        SourceData["Source Material - topics/0.FUNDAMENTALS/Database/Data_Ingestion/Courses/Udemy-Database Engineering"]
         Router["Zero-Token Fast Router - table_of_contents.md / toc.json"]
         CLISearch["Precision CLI Search - python query_withnasser.py"]
         
@@ -56,5 +56,5 @@ flowchart TD
     end
     
     KnowledgeSources --> SynthesisLayer
-    SynthesisLayer --> Output["Standardized Query Output - Skills_Output/query/"]
+    SynthesisLayer --> Output["Standardized Query Output - Archived/0.FUNDAMENTALS/Database/query/"]
 ```

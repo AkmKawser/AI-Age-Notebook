@@ -18,7 +18,7 @@ flowchart TD
     FixedBranch --> GenCLI["Run scripts/generate_skill.py"]
     DynamicBranch --> GenCLI
 
-    GenCLI --> Scaffold["Create .agent/skills/, SkillArchitecture/, scripts/, references/, and Skills_Output/"]
+    GenCLI --> Scaffold["Create .agent/skills/, SkillArchitecture/, scripts/, references/, and Archived/0.FUNDAMENTALS/Database/"]
     
     Scaffold --> Sync["Update README.md navigation badges, record session in chat.md, and Git push"]
 
@@ -36,6 +36,6 @@ flowchart TD
 | **`SkillArchitecture/`** | `ARCHITECTURE.md` + `<Name>_Architecture_README.md` | `ARCHITECTURE.md` + `<Name>_Architecture_README.md` |
 | **References / Setup** | `table_of_contents.md` + `toc.json` | `dbms categories.docx` + `problem formatting.md` |
 | **Scripts** | `query_<name>.py` (keyword / page extractor) | `ingest_manager.py` (queue reader & HITL parser) |
-| **`Skills_Output/`** | `<Name>_output/outline/` & `<Name>_output/query/` | `<Name>_output/Problem Files/` & `Solution Files/` |
+| **`Archived/0.FUNDAMENTALS/Database/`** | `<Name>_output/outline/` & `<Name>_output/query/` | `<Name>_output/Problem Files/` & `Solution Files/` |
 | **Master Index** | `<Name>_Output_README.md` | `question bank.md` & `<Name>_Output_README.md` |
 

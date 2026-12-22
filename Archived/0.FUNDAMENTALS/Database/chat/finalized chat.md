@@ -15,7 +15,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 - **Enforcement**: Never complete a turn involving project updates without appending the session details to `chat/chat.md`.
 
 ### Rule 2: Strict Rendering & Formatting Audit (Zero-Failure Policy via Optimized Algorithm)
-- **Directive**: Always run or invoke the **Optimized Single-Pass Rendering Auditor** ([`scripts/audit_rendering.py`](../scripts/audit_rendering.py)) before finalizing any prompt or task.
+- **Directive**: Always run or invoke the **Optimized Single-Pass Rendering Auditor** ([`scripts/audit_rendering.py`](../audit_rendering.py)) before finalizing any prompt or task.
 - **The Optimized Verification Algorithm**:
   Rather than sequentially reading and brute-forcing all 500+ files in the repository (which wastes compute and tokens), the agent uses an **event-driven diff-scoped linear algorithm**:
   1. **Git-Aware Diff Scoping**: Inspects `git status --porcelain` to identify only the subset of files modified, added, or staged in the current conversation (`O(1)` file selection instead of `O(TotalFiles)`).
@@ -122,9 +122,9 @@ Database Management System/
 
 ### Finalized Rule on Query Hub Structure:
 - **Rule**: There is **only ONE centralized query folder** in the repository:
-  [`Skills_Output/query/`](../Skills_Output/query/)
+  [`Skills_Output/query/`](../query/)
 - **Reasoning**: A query may require more than one Udemy course, a blend of textbooks, or a mix of theoretical skills and dynamic problem benchmarks (e.g. `withBara` for SQL syntax + `withNasser` for storage engine internals + `DBMSSkill` for real-world scenarios).
-- **Enforcement**: Never create individual `query/` folders inside individual skill outputs. All deep-dive query manuals must be placed in `Skills_Output/query/<NNN>_<topic>.md` and registered in [`Skills_Output/query/Query_Hub_README.md`](../Skills_Output/query/Query_Hub_README.md).
+- **Enforcement**: Never create individual `query/` folders inside individual skill outputs. All deep-dive query manuals must be placed in `Skills_Output/query/<NNN>_<topic>.md` and registered in [`Skills_Output/query/Query_Hub_README.md`](../query/Query_Hub.md).
 
 ### Finalized Rule on Fixed Resource Outlines:
 - **Rule**: Every Type 1 skill (`SkillsOnFixedResources`) must maintain an exhaustive, hierarchical curriculum outline in:
@@ -132,7 +132,7 @@ Database Management System/
 - **Coverage**: Must list all Sections, Lectures, Headings, Subtopics, Slide Decks, and Companion Scripts to enable zero-token topic discovery.
 
 ### Finalized Rule on README Navigation:
-- **Rule**: The **Skill Outputs Hub** must be the **very first section** at the top of [`README.md`](../README.md) right below the title header, arranged in a **single-column vertical structure** (one badge per line).
+- **Rule**: The **Skill Outputs Hub** must be the **very first section** at the top of [`README.md`](../Database_Management_System.md) right below the title header, arranged in a **single-column vertical structure** (one badge per line).
 - **Badge Nomenclature**: Query badges must use the clean convention **`Query 1`**, **`Query 2`**, **`Query 3`** (without symbols or leading zeroes like `⚡` or `00`).
 - **Direct Links**:
   1. Universal Query Output Hub (`Query_Hub_README.md` and query badges).

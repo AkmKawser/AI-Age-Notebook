@@ -8,8 +8,8 @@ import re
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parents[5]
-COURSE_DIR = BASE_DIR / "Skills_Input" / "udemy" / "withBara"
-OUTLINE_DIR = BASE_DIR / "Skills_Output" / "withBara_output" / "outline"
+COURSE_DIR = BASE_DIR / "topics/0.FUNDAMENTALS/Database/Data_Ingestion/Courses/Udemy-SQL Bootcamp"
+OUTLINE_DIR = BASE_DIR / "Archived/0.FUNDAMENTALS/Database" / "withBara_output" / "outline"
 RESOURCES_DIR = COURSE_DIR / "Resources"
 
 def generate_complete_outline():
@@ -91,7 +91,7 @@ def generate_complete_outline():
         outline_lines.append("\n")
 
     OUTLINE_DIR.mkdir(parents=True, exist_ok=True)
-    outline_file = OUTLINE_DIR / "withBara_Complete_Course_Outline.md"
+    outline_file = COURSE_DIR / "curriculum.md"
     with open(outline_file, "w", encoding="utf-8") as f:
         f.writelines(outline_lines)
     
