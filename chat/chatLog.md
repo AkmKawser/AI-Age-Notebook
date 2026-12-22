@@ -6515,3 +6515,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: All watchers should have "watcher" in the name, like the other watcher files. ("Start writing" the Networking notes was asked just before.)
 - **Agentic Log**: Renamed engine/scripts/rules_gate.py to watch_rules_gate.py, updated every reference and both hook settings, restarted the watcher, added the naming rule to Rule 77. Also fixed the gate so that only a read covering every line of the rules counts.
 - **Agent Response**: Renamed; continuing with Networking note 0.0.1.
+
+### 2026-12-23 — Networking note 0.0.1 rebuilt to the full rules
+- **User Request**: Start writing.
+- **Agentic Log**: Read all of chat/universal_rules.md. Added full_lib.py, note_0_0_1.py and note_0_0_1_text.py in engine/scripts/gdocs_notes/networking. The note passed watch_rules_gate.py (22 steps, 15 diagrams). Published as a new Google Doc (1KXR1jxZLFJMfjCq8I-yX89Ogbc5qLt5FYb7oZgRpAYY), checked the exported PDF (34 landscape pages) and added six yellow highlights.
+- **Agent Response**: Shared the doc for approval before writing the other 29 notes.
