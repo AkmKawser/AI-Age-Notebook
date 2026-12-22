@@ -6460,3 +6460,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Bring the whole `AkmKawser/Database-Management-System` repository into System-Design in my own layout and rules, with nothing missing, so the old repository can be deleted.
 - **Agentic Log**: Merged with `git subtree add` (full history, 40 commits). Moved all 659 files: two courses to `topics/0.FUNDAMENTALS/Database/Data_Ingestion/Courses/`, templates and outline to `Data_Ingestion/Random/`, query manuals, skill outputs, old README, chat and roadmap files to `Archived/0.FUNDAMENTALS/Database/` (readme-style files renamed for the single README rule), skills to `.agent/skills/`. Verified all 659 files byte-identical at their new paths before editing. Then rewrote relative links and skill paths in 25 files, ran both course search scripts, added a Database section to `README.md` and updated the folder tree in `universal_rules.md`.
 - **Agent Response**: Merge complete. 18 links stay unresolved (template placeholders, or targets that did not exist in the old repository). The old repository was not deleted.
+
+### 2026-12-22 — Old database repository archived
+- **User Request**: Put the old repository in the archived list.
+- **Agentic Log**: Archived `AkmKawser/Database-Management-System` from its GitHub Settings page and confirmed the read-only archive banner on the repository page.
+- **Agent Response**: Archived, not deleted; it can be unarchived at any time.
