@@ -6293,3 +6293,10 @@ This file records the chronological session log of all user requests, architectu
   - Published `1.6.7 — 0.7 Technology Stack Selection` (`1324TP0Ddn97tmI4bvRkkXQOVGVI_pyx5VhkEG6lpgR0`) via `publish_techstack_catalog.py` using `Rule 106` (preserving 100% of `Technology_Stack_Selection_Guide.md`).
   - Updated row `1.6.7` status to **`Written`**.
 - **Agent Response**: Shared the `Note Type` breakdown, clickable doc link, verification result, and Git commit.
+
+
+### 2026-12-22 — Added 7 `Architecture Styles` Sub-Subtopics (`1.2.1.1`–`1.2.1.7`) to Master Outline
+- **User Request**: Add the 7 provided `Architecture Styles` sub-subtopics to the Master Outline.
+- **Agentic Log**:
+  - Created and ran `engine/scripts/gdocs_notes/add_arch_styles_subtopics.py` to insert `1.2.1.1`–`1.2.1.7` (`Monolithic Architecture`, `Layered / 3-Tier Architecture`, `Microservices Architecture`, `Event-Driven Architecture (EDA)`, `Space-Based Architecture`, `Service-Based Architecture`, `Modular Monolith`) right below `1.2.1` in Master Outline (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`, tab `t.avot8g27g9t9`), with `Note Type = Concept`, `Status = Planned`, and inherited doc/folder links.
+- **Agent Response**: Confirmed all 7 rows are added and pushed to `origin/main`.
