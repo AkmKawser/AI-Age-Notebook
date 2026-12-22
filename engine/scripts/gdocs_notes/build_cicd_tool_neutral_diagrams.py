@@ -5,18 +5,18 @@ from build_cicd_all_diagrams import (chain3, OUT_DIR, COLORS, arrow, service_box
 
 
 def chooser():
-    w, h = 920, 380
-    parts = [tier_box(24, 52, 872, 310, ""),
-             service_box(190, 200, "Where does your\ncode live?", w=230, h=92)]
+    w, h = 920, 460
+    parts = [tier_box(24, 52, 872, 390, ""),
+             service_box(190, 190, "Where does your\ncode live?", w=230, h=92)]
     rows = [("On GitHub", "GitHub Actions", "arrow_blue"),
             ("On GitLab", "GitLab CI/CD", "arrow_green"),
             ("Self-hosted, full control", "Jenkins", "arrow_purple"),
             ("Deploys to Kubernetes", "Argo CD (the CD half)", "arrow_slate")]
     for i, (why, tool, col) in enumerate(rows):
-        y = 112 + i * 62
-        parts.append(arrow(305, 200, 560, y, why, COLORS[col]))
-        parts.append(service_box(715, y, tool, w=270, h=48))
-    parts.append(tools_box(460, 338, ["Pick the engine that sits next to your code; the pipeline idea is identical."], title="Rule of thumb"))
+        y = 108 + i * 62
+        parts.append(arrow(310, 190, 515, y, "", COLORS[col]))
+        parts.append(service_box(700, y, f"{why}\n{tool}", w=330, h=52))
+    parts.append(tools_box(460, 385, ["Pick the engine that sits next to your code; the pipeline idea is identical."], title="Rule of thumb"))
     return wrap_svg("\n".join(parts), w, h, title="Diagram A2: How to Choose a CI/CD Tool"), w, h
 
 
