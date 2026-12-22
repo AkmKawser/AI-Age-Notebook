@@ -12,21 +12,72 @@ FILE = "0.0.1 What Is a Network.docx"
 
 
 # ---------------- diagram helpers ----------------
+ICONS = {
+    "laptop": '<rect x="-15" y="-13" width="30" height="20" rx="2"/><path d="M-21 13H21"/>',
+    "phone": '<rect x="-9" y="-17" width="18" height="34" rx="3"/><path d="M-3 12H3"/>',
+    "router": '<rect x="-18" y="0" width="36" height="14" rx="3"/><path d="M-10 0L-15 -15M10 0L15 -15M-10 7h1M0 7h1"/>',
+    "switch": '<rect x="-19" y="-10" width="38" height="20" rx="3"/><path d="M-12 2h4M-2 2h4M8 2h4"/>',
+    "server": '<rect x="-13" y="-17" width="26" height="34" rx="3"/><path d="M-13 -5H13M-13 6H13M-7 -11h1M-7 0h1M-7 11h1"/>',
+    "printer": '<path d="M-11 -6V-16H11V-6M-11 8H-18V-6H18V8H11M-11 3H11V16H-11Z"/>',
+    "person": '<circle cx="0" cy="-9" r="7"/><path d="M-14 16Q-14 1 0 1Q14 1 14 16"/>',
+    "cloud": '<path d="M-13 11H13C22 11 22 -3 11 -3C10 -17 -11 -17 -11 -3C-22 -3 -22 11 -13 11Z"/>',
+    "card": '<rect x="-17" y="-11" width="34" height="20" rx="2"/><rect x="-9" y="-5" width="10" height="8"/><path d="M-10 9v6M-3 9v6M4 9v6"/>',
+    "code": '<path d="M-8 -10L-18 0L-8 10M8 -10L18 0L8 10M4 -14L-4 14"/>',
+}
+KEYWORDS = (("Printer", "printer"), ("phone", "phone"), ("Phone", "phone"), ("Laptop", "laptop"), ("laptop", "laptop"),
+            ("Computer", "laptop"), ("Desktop", "laptop"), ("card", "card"), ("Switch", "switch"), ("router", "router"),
+            ("Router", "router"), ("server", "server"), ("Server", "server"), ("person", "person"), ("You", "person"),
+            ("Friend", "person"), ("Users", "person"), ("rovider", "cloud"), ("Program", "code"), (".py", "code"))
+
+
+def _wrap(text, width, size):
+    limit, lines, cur = max(5, int(width / (size * 0.53))), [], ""
+    for word in text.split():
+        if cur and len(cur) + len(word) + 1 > limit:
+            lines.append(cur)
+            cur = word
+        else:
+            cur = f"{cur} {word}".strip()
+    return lines + [cur]
+
+
 def box(cx, cy, text, w=190, h=62, color="#0D9488", fill="#FFFFFF"):
-    return ax.service_box(cx, cy, text, w=w, h=h, stroke=color, fill=fill)
+    h = max(h, 74)
+    icon = next((ICONS[v] for k, v in KEYWORDS if k in text), None)
+    if icon and w < 170:  # narrow box: icon on top, label under it
+        h = max(h, 104)
+    top = icon is not None and h >= 100
+    size = 21
+    lines = _wrap(text, w - (64 if icon and not top else 14), size)
+    out = f'<rect x="{cx - w / 2}" y="{cy - h / 2}" width="{w}" height="{h}" rx="12" fill="{fill}" stroke="{color}" stroke-width="3"/>'
+    tx, ty = cx, cy - (len(lines) - 1) * 12 + 7
+    if icon:
+        ix, iy = (cx, cy - h / 2 + 30) if top else (cx - w / 2 + 29, cy)
+        out += (f'<g transform="translate({ix},{iy})" fill="none" stroke="{color}" stroke-width="2.4" '
+                f'stroke-linecap="round" stroke-linejoin="round">{icon}</g>')
+        if top:
+            ty += 22
+        else:
+            tx = cx + 23
+    for i, line in enumerate(lines):
+        out += note(tx, ty + i * 24, line, size, "#1E293B", 700)
+    return out
 
 
-def note(x, y, text, size=19, color="#475569", weight=400):
+def note(x, y, text, size=20, color="#475569", weight=400):
     return (f'<text x="{x}" y="{y}" text-anchor="middle" font-family="Segoe UI, Arial" font-size="{size}" '
-            f'font-weight="{weight}" fill="{color}">{text}</text>')
+            f'font-weight="{weight}" fill="{color}" paint-order="stroke" stroke="#FFFFFF" stroke-width="3">{text}</text>')
 
 
 def arr(x1, y1, x2, y2, label="", step=None, **kw):
-    return ax.arrow(x1, y1, x2, y2, label=label, step=step, **kw)
-
-
-def mesh_points():
-    return [(180, 180), (330, 290), (270, 450), (90, 450), (40, 290)]
+    dx, dy = kw.pop("label_dx", 0), kw.pop("label_dy", None)
+    out = ax.arrow(x1, y1, x2, y2, step=step, **kw)
+    if label:
+        upright = abs(x2 - x1) < 5
+        x = (x1 + x2) / 2 + dx + (60 if upright else 0)
+        y = (y1 + y2) / 2 + (dy if dy is not None else (6 if upright else (-24 if step else -12)))
+        out += note(x, y, label, 19, kw.get("color", "#334155"), 700)
+    return out
 
 
 RED, GREEN, BLUE, PURPLE = "#DC2626", "#16A34A", "#2563EB", "#7C3AED"
@@ -35,10 +86,11 @@ D = {}
 
 D["d01_home"] = (
     ax.tier_box(30, 90, 640, 420, "Your home") +
-    ax.user_box(130, 200, label="Laptop and phone") +
-    box(130, 420, "Printer", 160) +
+    box(130, 160, "Laptop", 170) + box(130, 270, "Phone", 170) +
+    box(130, 420, "Printer", 170) +
     box(470, 300, "Home router", 200, 90, PURPLE, "#FAF5FF") +
-    arr(230, 210, 365, 280, "Wi-Fi radio", bidirectional=True) +
+    arr(218, 160, 366, 272, "Wi-Fi radio", bidirectional=True, label_dx=30) +
+    arr(218, 270, 366, 298, "Wi-Fi", bidirectional=True, label_dy=24) +
     arr(215, 420, 365, 330, "cable", bidirectional=True, label_dy=28) +
     box(850, 300, "Internet provider", 220, 90, BLUE, "#EFF6FF") +
     arr(575, 300, 735, 300, "fibre or phone line", bidirectional=True),
@@ -53,8 +105,8 @@ D["d01_home"] = (
 D["d02_problem"] = (
     note(250, 100, "Without a network", 24, RED, 700) +
     box(100, 260, "Computer A", 150) + box(400, 260, "Computer B", 150) +
-    box(250, 420, "A person with a USB stick", 290, 62, RED) +
-    arr(100, 295, 200, 388, "copy", 1) + arr(300, 388, 400, 295, "walk and copy", 2, label_dx=30) +
+    box(250, 450, "A person with a USB stick", 290, 62, RED) +
+    arr(100, 318, 185, 408, "copy", 1, label_dx=-45) + arr(315, 408, 400, 318, "walk and copy", 2, label_dx=85) +
     '<line x1="500" y1="90" x2="500" y2="510" stroke="#CBD5E1" stroke-width="3"/>' +
     note(750, 100, "With a network", 24, GREEN, 700) +
     box(600, 260, "Computer A", 150) + box(900, 260, "Computer B", 150) +
@@ -159,8 +211,8 @@ D["d09_realworld"] = (
 
 D["d10_inside"] = (
     "".join(box(500, y, t, 520, 60, c, f) for y, t, c, f in
-            ((120, "Your program: asks to send bytes", BLUE, "#EFF6FF"), (225, "Socket: the program's door into the network", BLUE, "#FFFFFF"),
-             (330, "Operating system: cuts into packets, adds addresses", PURPLE, "#FAF5FF"), (435, "Driver and network card: turns packets into signals", GREEN, "#F0FDF4"))) +
+            ((120, "Program: sends bytes", BLUE, "#EFF6FF"), (225, "Socket: the door to the network", BLUE, "#FFFFFF"),
+             (330, "Operating system: makes packets", PURPLE, "#FAF5FF"), (435, "Driver and card: make signals", GREEN, "#F0FDF4"))) +
     arr(500, 152, 500, 193, "", 1) + arr(500, 257, 500, 298, "", 2) + arr(500, 362, 500, 403, "", 3),
     "What happens inside one computer when it sends",
     "Read from the top box to the bottom box.",
@@ -229,7 +281,7 @@ D["d15_fail"] = (
     box(100, 270, "Users", 140, 72, BLUE) + box(330, 270, "Router A", 160, 72, RED, "#FEF2F2") +
     box(330, 440, "Router B (spare)", 210, 62, GREEN, "#F0FDF4") + box(620, 270, "Switch", 150, 72, PURPLE) + box(880, 270, "Server", 150, 72, GREEN) +
     arr(172, 270, 248, 270, "", error_x=True, color=RED) + arr(412, 270, 543, 270, "dead", color=RED, dashed=True) +
-    arr(150, 308, 248, 420, "new path", 1, color=GREEN, label_dx=-60) + arr(430, 420, 570, 308, "", 2, color=GREEN) + arr(697, 270, 803, 270, "", 3, color=GREEN) +
+    arr(120, 328, 222, 430, "new path", 1, color=GREEN, label_dx=-75) + arr(430, 420, 570, 308, "", 2, color=GREEN) + arr(697, 270, 803, 270, "", 3, color=GREEN) +
     note(330, 180, "Router A fails at 3 AM", 22, RED, 700),
     "A broken router and the spare path around it",
     "First find the red router. Then follow the green numbered arrows, which go around it.",
