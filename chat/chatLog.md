@@ -6387,3 +6387,9 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Make a global rule for all projects: always show a progress bar by default, whatever is being done, in every future Claude Code project.
 - **Agentic Log**: Created the global `~/.claude/CLAUDE.md` with the rule; added Rule 109 to `chat/universal_rules.md`; saved a memory note `always-show-progress-bar`.
 - **Agent Response**: Confirmed the rule is now global and applied from this reply on.
+
+
+### 2026-12-22 — Real-World Project: SquareHealth-VMS Analysis and Mapping
+- **User Request**: Pause Case Study 4. The user gave a finished project (SquareHealth-VMS) and asked for its requirement analysis and statistics breakdown first. Then a new project (a Bangladesh website selling PDF publications, video tutorials and Udemy-style courses, with bank, bKash and other local payments plus an international option) must be mapped onto the full VMS structure, making sure everything VMS has is covered. No new project is to be proposed.
+- **Agentic Log**: Cloned the repository read-only into the scratchpad; read README, specification catalog, Steps 1 to 8 headings, Step 1 spec, status file, technology stack, the full SRS (FR, NFR, capacity, constraints) and counted code and tables. Wrote `real_world_projects/01_SquareHealth-VMS_Analysis_and_Mapping.md` (requirements, statistics, document-versus-code gaps, concept mapping, 8-step mapping, checklist, open decisions). Case Study 4 Step 2 left uploaded but unformatted.
+- **Agent Response**: Reported the analysis, the gaps found, a committed browser profile (security finding) and five open decisions.
