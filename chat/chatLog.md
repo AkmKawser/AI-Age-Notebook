@@ -6436,3 +6436,12 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Add a note in the skills research doc on how this works and what input the user needs to give.
 - **Agentic Log**: Appended section 13 to the "skills research" doc (batch applied, errors: []): the step-by-step flow of a skill, the input each researched skill expects, the minimum input, a proposed intake template for our own skill (must have, recommended, optional) and a worked example.
 - **Agent Response**: The intake list is a proposal; the skill itself is not built yet.
+
+### 2026-12-22 — Skills research: second search round (section 14) and Anthropic skill install
+- **User Request**: The user said only 10 skills were found and asked to search repositories and websites for more. Then asked to find every system design skill and add them all to the skills research doc.
+- **Agentic Log**:
+  - Ran 13 searches across GitHub and the skill directories (skills.sh, SkillsMP, MCP Market, LobeHub, Tessl, Claude Plugin Hub and others).
+  - Sent 7 reader agents to read the pages in parallel. 5 pages could not be read (HTTP 429, 403, 404) and are listed as such.
+  - Appended section 14 to the Google Doc "skills research" in 3 batches, each guarded by the revision id. Read back: 51 new H2 headings (14.0 to 14.50), 252 bullets, 52 links, 0 em dashes, end index 64632.
+  - Earlier in the same session (not logged before): installed the Anthropic system-design skill as `anthropic-system-design` in the user skills folder, and removed the leftover `claude-science` plugin folders from the desktop app plugin store at the user's request.
+- **Agent Response**: Reported about 50 new skills with links, what each does, outputs, license and depth, plus 2 big collections and a list of directories. Closest to the user's idea: pinchen147 (saved design state, evidence chain), the-architect (build-ready blueprint with acceptance checks) and rmsaitam (traceability and validator). Caveat given: not every page could be read in full, and star and install numbers are from listing pages.
