@@ -997,8 +997,9 @@ _All background file watchers, auto-HITL triggers, and automated post-edit audit
 | **System Design Index Checker** | [`engine/scripts/gdocs_notes/check_index_sync.py`](../engine/scripts/gdocs_notes/check_index_sync.py) | Checks if any newly added Google Docs topics are missing from `System Design — Master Outline & Document Directory.docx` and auto-exports an exact 1:1 `.docx` copy from Google Docs. | Auto-runs at end of `note_engine.py`; CLI: `python engine/scripts/gdocs_notes/check_index_sync.py` | Rule 80, Rule 90 |
 | **GitHub Auto-Push Watcher** | [`engine/scripts/watch_github_autopush.py`](../engine/scripts/watch_github_autopush.py) | Watches the entire repository for any non-ignored file updates, waits for edits to settle (`15s`), auto-commits, pulls with rebase, and pushes to `origin/main`. | Background: `pythonw engine/scripts/watch_github_autopush.py` (or `--once`) | Rule 77 |
 | **Note Quality Gate** | [`engine/scripts/gdocs_notes/note_quality_gate.py`](../engine/scripts/gdocs_notes/note_quality_gate.py) | Pre-flight (`22`-step + `In real life:` Rule 92/93) and post-publish live verifier (PDF `Landscape` `MediaBox`, `<=411x288pt` images, `648pt` tables). | `python engine/scripts/gdocs_notes/note_quality_gate.py --doc DOC_ID --all-tabs` | Rule 94 |
-| **Universal Rules Gate & Watcher** | [`engine/scripts/rules_gate.py`](../engine/scripts/rules_gate.py) | Watches `chat/universal_rules.md`, cancels old passes when it changes, flags rules that have no check yet, and blocks unread or unchecked note uploads through Claude Code hooks. | Background: `pythonw engine/scripts/rules_gate.py --watch`; Note check: `python engine/scripts/rules_gate.py check NOTE.docx --type concept` | Rule 75, Rule 110 |
+| **Universal Rules Gate & Watcher** | [`engine/scripts/watch_rules_gate.py`](../engine/scripts/watch_rules_gate.py) | Watches `chat/universal_rules.md`, cancels old passes when it changes, flags rules that have no check yet, and blocks unread or unchecked note uploads through Claude Code hooks. | Background: `pythonw engine/scripts/watch_rules_gate.py --watch`; Note check: `python engine/scripts/watch_rules_gate.py check NOTE.docx --type concept` | Rule 75, Rule 110 |
 
+- **Naming**: Every watcher file is named `watch_<what_it_watches>.py`, so that it can be recognised as a watcher from its name.
 - **Mandatory Practice**: Whenever a new watcher or auto-checker script is created in `engine/scripts/`, add a row for it here under Category G in the same session.
 - **Enforcement**: Applies together with Rules 2, 36, 61, 75, and 76. Established by the user on 2026-12-16.
 
@@ -1018,11 +1019,11 @@ _All background file watchers, auto-HITL triggers, and automated post-edit audit
 
 ### Rule 110: No Note Without the Rules Gate (Category G)
 
-- **Directive**: No agent (Claude, Antigravity, Gemini or any other) may publish or add a note unless it has (1) read the whole current `chat/universal_rules.md` and (2) passed the note file through [`rules_gate.py`](../engine/scripts/rules_gate.py) against that same version of the rules.
+- **Directive**: No agent (Claude, Antigravity, Gemini or any other) may publish or add a note unless it has (1) read the whole current `chat/universal_rules.md` and (2) passed the note file through [`watch_rules_gate.py`](../engine/scripts/watch_rules_gate.py) against that same version of the rules.
 - **Why**: On 2026-12-23 Claude built 13 Networking notes after reading only the rule headings, and none met the current standard.
 - **Mandatory Practice**:
   1. Read the whole rules file (no partial read).
-  2. Build the note as `.docx` and run `python engine/scripts/rules_gate.py check NOTE.docx --type concept|catalog|case-study|project|overview|step`.
+  2. Build the note as `.docx` and run `python engine/scripts/watch_rules_gate.py check NOTE.docx --type concept|catalog|case-study|project|overview|step`.
   3. Publish only the exact file that passed. Any change to the file or to the rules cancels the pass.
   4. When a rule numbered above `REVIEWED_UP_TO` appears, the gate blocks all notes until its check is added (or it is confirmed uncheckable) and the number is raised.
 - **Enforcement**: Claude Code hooks block unread and unchecked uploads. Other tools must run the check themselves; the watcher and the hooks cannot stop them. A pass covers only the machine-checkable rules, so the agent still reviews the note against the rest.

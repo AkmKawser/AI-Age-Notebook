@@ -6510,3 +6510,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Create a watcher that always checks the latest universal rules and updates accordingly, check the watchers, and make sure no agent adds notes unless the universal rules are set and followed. (Asked in Bengali.)
 - **Agentic Log**: Checked the two running watchers. Added engine/scripts/rules_gate.py (watcher, note check, Claude Code hook), hooks in the project .claude/settings.json of System-Design and Claude Code Projects, Rule 110 with its Rule 77 registry row, instructions in CLAUDE.md and AGENTS.md, and the startup line. Started the watcher. Tested: old 0.0.1 fails with 10 problems, unread and unchecked uploads are blocked, a passing file is allowed.
 - **Agent Response**: Reported what is blocked, what cannot be blocked (other tools, browser edits, rules that need human judgement) and that the hooks apply to new sessions.
+
+### 2026-12-23 — Watcher file naming
+- **User Request**: All watchers should have "watcher" in the name, like the other watcher files. ("Start writing" the Networking notes was asked just before.)
+- **Agentic Log**: Renamed engine/scripts/rules_gate.py to watch_rules_gate.py, updated every reference and both hook settings, restarted the watcher, added the naming rule to Rule 77. Also fixed the gate so that only a read covering every line of the rules counts.
+- **Agent Response**: Renamed; continuing with Networking note 0.0.1.

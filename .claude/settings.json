@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"C:/Users/USER/Documents/.MYGITHUB/System-Design/engine/scripts/rules_gate.py\" hook"
+            "command": "python \"C:/Users/USER/Documents/.MYGITHUB/System-Design/engine/scripts/watch_rules_gate.py\" hook"
           }
         ]
       }
@@ -17,7 +17,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"C:/Users/USER/Documents/.MYGITHUB/System-Design/engine/scripts/rules_gate.py\" hook"
+            "command": "python \"C:/Users/USER/Documents/.MYGITHUB/System-Design/engine/scripts/watch_rules_gate.py\" hook"
           }
         ]
       }

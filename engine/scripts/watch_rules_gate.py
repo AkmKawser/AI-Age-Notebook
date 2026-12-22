@@ -3,11 +3,11 @@
 No note is published unless (1) the agent read every line of the current chat/universal_rules.md
 and (2) the note file passed the machine checks against that same version of the rules.
 
-    python rules_gate.py --watch                 track the rules file (background watcher)
-    python rules_gate.py --once                  refresh the watcher state one time
-    python rules_gate.py status                  current rules version and unchecked new rules
-    python rules_gate.py check NOTE.docx --type concept|catalog|case-study|project|overview|step
-    python rules_gate.py hook                    Claude Code hook (reads the event from stdin)
+    python watch_rules_gate.py --watch                 track the rules file (background watcher)
+    python watch_rules_gate.py --once                  refresh the watcher state one time
+    python watch_rules_gate.py status                  current rules version and unchecked new rules
+    python watch_rules_gate.py check NOTE.docx --type concept|catalog|case-study|project|overview|step
+    python watch_rules_gate.py hook                    Claude Code hook (reads the event from stdin)
 
 State lives in ~/.system-design-gate (outside the repository, so it is never pushed).
 """
@@ -172,7 +172,7 @@ def check_docx(path: Path, kind: str) -> list[str]:
 
 def check(path: Path, kind: str) -> list[str]:
     if unreviewed():
-        return [f"Rule 75: rules {unreviewed()} are newer than the checker. Add their checks to rules_gate.py "
+        return [f"Rule 75: rules {unreviewed()} are newer than the checker. Add their checks to watch_rules_gate.py "
                 "(or confirm they cannot be checked) and raise REVIEWED_UP_TO."]
     if path.suffix.lower() != ".docx":
         return ["Only .docx note files can be checked. Build the note as .docx."]
