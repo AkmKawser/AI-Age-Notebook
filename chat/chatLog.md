@@ -6393,3 +6393,9 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Pause Case Study 4. The user gave a finished project (SquareHealth-VMS) and asked for its requirement analysis and statistics breakdown first. Then a new project (a Bangladesh website selling PDF publications, video tutorials and Udemy-style courses, with bank, bKash and other local payments plus an international option) must be mapped onto the full VMS structure, making sure everything VMS has is covered. No new project is to be proposed.
 - **Agentic Log**: Cloned the repository read-only into the scratchpad; read README, specification catalog, Steps 1 to 8 headings, Step 1 spec, status file, technology stack, the full SRS (FR, NFR, capacity, constraints) and counted code and tables. Wrote `real_world_projects/01_SquareHealth-VMS_Analysis_and_Mapping.md` (requirements, statistics, document-versus-code gaps, concept mapping, 8-step mapping, checklist, open decisions). Case Study 4 Step 2 left uploaded but unformatted.
 - **Agent Response**: Reported the analysis, the gaps found, a committed browser profile (security finding) and five open decisions.
+
+
+### 2026-12-22 — Correction: Real-World Projects Live in Google Drive, Not Markdown
+- **User Request**: The VMS analysis must be Google Docs in the `4. Real-World Projects` Drive folder, not a markdown file in the repository. Project 1 is SquareHealth-VMS (all its information first); Project 2 is the new publications, video tutorials and courses website.
+- **Agentic Log**: Removed my own `real_world_projects/01_SquareHealth-VMS_Analysis_and_Mapping.md` from the repository (still in git history, commit `88cba15`). Next: create Project 1 and Project 2 folders and docs in Drive.
+- **Agent Response**: Acknowledged and started the Drive work.
