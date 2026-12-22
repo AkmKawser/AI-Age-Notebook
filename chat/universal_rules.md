@@ -1035,6 +1035,8 @@ System-Design/
 │   ├── folderstructure.md                    # Canonical Filesystem Topology Specification
 │   └── diagram_style_guide.md                # Standalone Animated SVG & Diagram Standards
 │
+├── .agent/skills/                            # Database skills (SkillGenerator, withBara, withNasser)
+│
 ├── engine/                                   # Computational & Agentic Engine Subsystem
 │   ├── engine.md                             # Scaffolding logic, Two-Tier ingestion & verification
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
@@ -1049,6 +1051,7 @@ System-Design/
 └── topics/                                   # Domain Knowledge & Learning Roadmaps Root
     │
     ├── 0.FUNDAMENTALS/                       # Core Software Engineering Foundations
+    │   ├── Database/                         # Data_Ingestion/Courses/ (Udemy-SQL Bootcamp, Udemy-Database Engineering), Random/
     │   ├── System Requirements/
     │   │   └── UML-DIAGRAMMING/              # Terminal Leaf: Data_Ingestion/Books/umlBook/
     │   ├── Software Development Lifecycle/

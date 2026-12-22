@@ -233,6 +233,22 @@ Instead of downloading and parsing `50–90 KB` of raw Google Docs JSON from scr
 
 ---
 
+## 🗄️ Database Management System
+
+The former `Database-Management-System` repository lives here, with its full commit history.
+
+| What | Where |
+| :--- | :--- |
+| SQL course (28 sections, transcripts, datasets, scripts, slides) | [`Udemy-SQL Bootcamp`](topics/0.FUNDAMENTALS/Database/Data_Ingestion/Courses/Udemy-SQL%20Bootcamp/curriculum.md) |
+| Database engineering course (18 sections, transcripts, slides, labs) | [`Udemy-Database Engineering`](topics/0.FUNDAMENTALS/Database/Data_Ingestion/Courses/Udemy-Database%20Engineering/curriculum.md) |
+| Templates and the relational database outline | [`Database/Data_Ingestion/Random/`](topics/0.FUNDAMENTALS/Database/Data_Ingestion/Random/) |
+| Query manuals | [`Query Hub`](Archived/0.FUNDAMENTALS/Database/query/Query_Hub.md) |
+| Question bank and solution format | [`DBMSSkill_output/`](Archived/0.FUNDAMENTALS/Database/DBMSSkill_output/) |
+| Original project overview | [`Database_Management_System.md`](Archived/0.FUNDAMENTALS/Database/Database_Management_System.md) |
+| Agent skills and search scripts | [`.agent/skills/`](.agent/skills/) |
+
+---
+
 ## 🧭 5. Quick Navigation
 
 - **Local Master Outline Mirror**: [`System Design — Master Outline & Document Directory.docx`](System%20Design%20—%20Master%20Outline%20&%20Document%20Directory.docx)
