@@ -6309,3 +6309,11 @@ This file records the chronological session log of all user requests, architectu
   - Removed duplicate row **`1.17`** (`Tab 14 (Architecture Styles Note)`) — preserved underlying Google Doc `1_eMbYhKOQv-XKpoRPKChH9UYbxMplma6yAUJ4Tzz3o0` (`0.4 Architecture Styles`, 302 words) with zero data loss.
   - Confirmed `Architecture Styles` now exists solely under `1.2.1` (`Software Architecture and Modeling`) with its 7 sub-subtopics (`1.2.1.1`–`1.2.1.7`).
 - **Agent Response**: Confirmed removal and shared the preserved Google Doc link.
+
+
+### 2026-12-22 — Permanently Deleted Duplicate `0.4 Architecture Styles` Google Doc
+- **User Request**: Permanently delete duplicate doc `0.4 Architecture Styles` (`1_eMbYhKOQv-XKpoRPKChH9UYbxMplma6yAUJ4Tzz3o0`) after explicit confirmation.
+- **Agentic Log**:
+  - Executed `gdocs mutate delete-doc 1_eMbYhKOQv-XKpoRPKChH9UYbxMplma6yAUJ4Tzz3o0` under `kawserreading@gmail.com`.
+  - Confirmed main `Architecture Styles` entry remains safely under `1.2.1` (`1Iv3bC7F_fAeaFgfPEOX4ZVgyrtI3-2DNI9uq1A6ZtO8`) with all 7 sub-subtopics (`1.2.1.1`–`1.2.1.7`).
+- **Agent Response**: Confirmed permanent deletion.
