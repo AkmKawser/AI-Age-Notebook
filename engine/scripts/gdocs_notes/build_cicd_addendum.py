@@ -125,43 +125,48 @@ def phaseA(P):
         else: R.append({"insertTable": {"rows": len(b[1][2]) + 1, "columns": len(b[1][1]), "location": {"index": s, "tabId": TAB}}})
     return R
 
-def cellstyle(r, hdr, col0, s, widths):
-    bd = {"color": {"color": BRD["color"] if False else rgb(.7961, .8353, .8824)}, "width": {"magnitude": .5, "unit": "PT"}, "dashStyle": "SOLID"}
-    bg = HDR if hdr else (rgb(1, 1, 1) if r % 2 == 1 else ZEB)
-    return {"updateTableCellStyle": {"tableStartLocation": {"index": s, "tabId": TAB}, "tableCellStyle": {"backgroundColor": bg, "borderTop": bd, "borderBottom": bd, "borderLeft": bd, "borderRight": bd, "paddingTop": {"magnitude": 5, "unit": "PT"}, "paddingBottom": {"magnitude": 5, "unit": "PT"}, "paddingLeft": {"magnitude": 8, "unit": "PT"}, "paddingRight": {"magnitude": 8, "unit": "PT"}, "contentAlignment": "MIDDLE"}, "fields": "backgroundColor,borderTop,borderBottom,borderLeft,borderRight,paddingTop,paddingBottom,paddingLeft,paddingRight,contentAlignment"}}
-
 def phaseB(readfile, first_new_index):
     d = json.load(open(readfile, encoding="utf-8"))["content"]
     body = d["tabs"][0]["documentTab"]["body"]["content"]
     tables = [el for el in body if "table" in el and el["startIndex"] >= first_new_index]
     specs = [b[1] for b in BLOCKS if b[0] == "tbl"]
-    assert len(tables) == len(specs), (len(tables), len(specs))
-    pre, ins, sty, shift = [], [], [], 0
-    cells = []
+    assert len(tables) == len(specs)
+    bd = {"color": rgb(.7961, .8353, .8824), "width": {"magnitude": .5, "unit": "PT"}, "dashStyle": "SOLID"}
+    pad = {"magnitude": 5, "unit": "PT"}; padx = {"magnitude": 8, "unit": "PT"}
+    F = "backgroundColor,borderTop,borderBottom,borderLeft,borderRight,paddingTop,paddingBottom,paddingLeft,paddingRight,contentAlignment"
+    pre, ins, sty, cells, tinfo = [], [], [], [], []
     for el, (hdrs, widths, rows) in zip(tables, specs):
-        s = el["startIndex"]
-        pre.append({"updateTableColumnProperties": {"tableStartLocation": {"index": s, "tabId": TAB}, "tableColumnProperties": {"widthType": "FIXED_WIDTH", "width": {"magnitude": 0, "unit": "PT"}}, "fields": "widthType,width"}}) if False else None
+        s = el["startIndex"]; loc = {"index": s, "tabId": TAB}; nc = len(widths); allrows = [hdrs] + rows
         for ci, w in enumerate(widths):
-            pre.append({"updateTableColumnProperties": {"tableStartLocation": {"index": s, "tabId": TAB}, "columnIndices": [ci], "tableColumnProperties": {"widthType": "FIXED_WIDTH", "width": {"magnitude": w, "unit": "PT"}}, "fields": "widthType,width"}})
-        allrows = [hdrs] + rows
+            pre.append({"updateTableColumnProperties": {"tableStartLocation": loc, "columnIndices": [ci], "tableColumnProperties": {"widthType": "FIXED_WIDTH", "width": {"magnitude": w, "unit": "PT"}}, "fields": "widthType,width"}})
+        pre.append({"updateTableCellStyle": {"tableStartLocation": loc, "tableCellStyle": {"backgroundColor": WHITE, "borderTop": bd, "borderBottom": bd, "borderLeft": bd, "borderRight": bd, "paddingTop": pad, "paddingBottom": pad, "paddingLeft": padx, "paddingRight": padx, "contentAlignment": "MIDDLE"}, "fields": F}})
+        for r in range(len(allrows)):
+            if r == 0 or r % 2 == 0:
+                pre.append({"updateTableCellStyle": {"tableRange": {"tableCellLocation": {"tableStartLocation": loc, "rowIndex": r, "columnIndex": 0}, "rowSpan": 1, "columnSpan": nc}, "tableCellStyle": {"backgroundColor": HDR if r == 0 else ZEB}, "fields": "backgroundColor"}})
         for ri, row in enumerate(el["table"]["tableRows"]):
-            pre.append(None) if False else None
             for ci, cell in enumerate(row["tableCells"]):
                 cells.append((cell["content"][0]["startIndex"], allrows[ri][ci], ri, ci))
-        for r in range(len(allrows)): pre.append(cellstyle(r, r == 0, False, s, widths)["updateTableCellStyle"] and {"updateTableCellStyle": {**cellstyle(r, r == 0, False, s, widths)["updateTableCellStyle"], "tableRange": {"tableCellLocation": {"tableStartLocation": {"index": s, "tabId": TAB}, "rowIndex": r, "columnIndex": 0}, "rowSpan": 1, "columnSpan": len(widths)}}})
-    for p in pre:
-        if p and "updateTableCellStyle" in p: p["updateTableCellStyle"].pop("tableStartLocation", None)
+        tinfo.append((s, el["endIndex"], nc, [len(c) for c in []]))
     for idx, t, ri, ci in sorted(cells, reverse=True):
-        clean, hl, df = parse(t)
-        ins.append({"insertText": {"text": clean, "location": {"index": idx, "tabId": TAB}}})
-    for idx, t, ri, ci in sorted(cells):
-        clean, hl, df = parse(t); s = idx + shift; e = s + len(clean)
-        stl = {"bold": ri == 0 or ci == 0, "fontSize": {"magnitude": 9.5, "unit": "PT"}, "foregroundColor": WHITE if ri == 0 else (INDIGO if ci == 0 else BODY)}
-        sty.append({"updateTextStyle": {"range": {"startIndex": s, "endIndex": e, "tabId": TAB}, "textStyle": stl, "fields": "bold,fontSize,foregroundColor"}})
-        sty.append({"updateParagraphStyle": {"range": {"startIndex": s, "endIndex": e, "tabId": TAB}, "paragraphStyle": {"alignment": "START", "spaceAbove": {"magnitude": 0, "unit": "PT"}, "spaceBelow": {"magnitude": 0, "unit": "PT"}}, "fields": "alignment,spaceAbove,spaceBelow"}})
-        for a, z in df: sty.append({"updateTextStyle": {"range": {"startIndex": s + a, "endIndex": s + z, "tabId": TAB}, "textStyle": {"foregroundColor": BLUE}, "fields": "foregroundColor"}})
-        shift += len(clean)
-    return [p for p in pre if p] + ins + sty
+        ins.append({"insertText": {"text": parse(t)[0], "location": {"index": idx, "tabId": TAB}}})
+    shift = 0; ci_iter = sorted(cells); pos = 0; shifted = {}
+    for idx, t, ri, ci in ci_iter:
+        shifted[idx] = (idx + shift, len(parse(t)[0]), t, ri, ci); shift += len(parse(t)[0])
+    tot = 0; tabs_shift = []
+    for (s, e, nc, _), el in zip(tinfo, tables):
+        n = sum(len(parse(t)[0]) for idx, t, ri, ci in cells if s <= idx < e)
+        tabs_shift.append((s + tot, e + tot + n)); tot += n
+    for (ts, te) in tabs_shift:
+        rg = {"startIndex": ts, "endIndex": te, "tabId": TAB}
+        sty.append({"updateTextStyle": {"range": rg, "textStyle": {"bold": False, "fontSize": {"magnitude": 9.5, "unit": "PT"}, "foregroundColor": BODY}, "fields": "bold,fontSize,foregroundColor"}})
+        sty.append({"updateParagraphStyle": {"range": rg, "paragraphStyle": {"alignment": "START", "spaceAbove": {"magnitude": 0, "unit": "PT"}, "spaceBelow": {"magnitude": 0, "unit": "PT"}}, "fields": "alignment,spaceAbove,spaceBelow"}})
+    hdr_done = set()
+    for idx, (s, n, t, ri, ci) in sorted(shifted.items()):
+        if ri == 0 or ci == 0:
+            sty.append({"updateTextStyle": {"range": {"startIndex": s, "endIndex": s + n, "tabId": TAB}, "textStyle": {"bold": True, "foregroundColor": WHITE if ri == 0 else INDIGO}, "fields": "bold,foregroundColor"}})
+        for a, z in parse(t)[2]:
+            sty.append({"updateTextStyle": {"range": {"startIndex": s + a, "endIndex": s + z, "tabId": TAB}, "textStyle": {"foregroundColor": BLUE}, "fields": "foregroundColor"}})
+    return pre + ins + sty
 
 if __name__ == "__main__":
     if sys.argv[1] == "A":
