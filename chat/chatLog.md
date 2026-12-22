@@ -6495,3 +6495,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Recheck the Networking outline and add every concept from absolute beginner to master.
 - **Agentic Log**: Rechecked the outline and the ingested course lectures; added 30 Planned rows to the Master Outline without changing existing rows.
 - **Agent Response**: Reported the new learning order and that the planned 0.7 note now overlaps with the new beginner rows.
+
+### 2026-12-23 — Show the Networking fundamentals
+- **User Request**: Show first which fundamental concepts Networking starts with, the whole list.
+- **Agentic Log**: Listed from the Master Outline rows.
+- **Agent Response**: Showed the foundation concepts in learning order, then the rest of the list.
