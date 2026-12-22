@@ -1,4 +1,4 @@
-"""Builds the HTML of Project 2, Step 4 (Counting clicks).
+"""Builds the HTML of Case Study 2, Step 4 (Counting clicks).
 
 Output: p2_step4.html (path in argv[1]), ready to upload as a Google Doc and format with format_step_doc.py.
 """
@@ -68,7 +68,7 @@ def photo(name, cap, width=420):
 
 
 parts = []
-parts.append('<h1>Project 2, Step 4: Counting Clicks. Write Contention, Queues, Stream Windows, Duplicates, Unique Visitors and an Analytics Store</h1>')
+parts.append('<h1>Case Study 2, Step 4: Counting Clicks. Write Contention, Queues, Stream Windows, Duplicates, Unique Visitors and an Analytics Store</h1>')
 parts.append(p(f'{B("Series:")} Project &nbsp;|&nbsp; {B("Problem:")} TinyLink, a link shortener &nbsp;|&nbsp; {B("Step:")} 4 of 5 &nbsp;|&nbsp; {B("Status:")} Written'))
 
 parts.append(h2('Topics covered in this step'))
@@ -278,7 +278,7 @@ parts.append(p('All numbers are illustrative and follow the estimate of the prob
 parts.append(h2('Check your understanding'))
 parts.append(p('1. A link gets 5,000 clicks a second and the table row can take 1,000 updates a second. Explain, with numbers, what happens to the waiting line, and why a sharded counter helps but does not fully fix the problem.<br>2. The aggregator crashes right after it wrote the totals for the 12:01 window, but before it saved its read position. What is counted twice if the write is "count = count + N", and why is nothing counted twice if the write is "SET count = N"?<br>3. Why must the unique visitor count be approximate while the total clicks stay exact? What is the size of each method for 10 million visitors, and how do two HyperLogLog sketches merge?<br>4. A click arrives four minutes late. What does the watermark decide, and what happens to the number that the owner saw a minute ago?<br>5. Kafka is down for ten minutes. Which parts of TinyLink keep working, what is lost, and how does the system tell the operator about the loss?'))
 
-parts.append(h2('Project 2 roadmap'))
+parts.append(h2('Case Study 2 roadmap'))
 parts.append(table(['Step', 'Title', 'New idea that enters', 'Status'], [
     ['Problem', 'The problem note', 'Requirements, estimate, API, first design', 'Written'],
     ['1', 'The key', 'Base 62, three key methods, collisions, key service with blocks, scramble', 'Written'],
@@ -293,6 +293,6 @@ CSS = ('body,p,td,th,li{font-family:Arial;font-size:11pt}p{line-height:1.35}h1{b
        'h2{background:#F2F5FA;border-left:4.5pt solid #47546B;padding:4pt 8pt;font-size:15pt;color:#1E293B;font-family:Arial}h3{color:#0F766E;border-bottom:1px solid #0F766E;font-size:13pt;font-family:Arial}'
        'table{width:468pt;margin-left:auto;margin-right:auto;border-collapse:collapse}th{background:#47546B;color:#fff;font-weight:bold;padding:4pt;border:1px solid #cbd5e1;font-size:10pt}'
        'td{padding:4pt;border:1px solid #cbd5e1;font-size:10pt;vertical-align:top}td.a{background:#FFFFFF}td.b{background:#F2F5FA}p.c{text-align:center}a{color:#1155CC}')
-doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Project 2 Step 4</title><style>' + CSS + '</style></head><body>' + body + '</body></html>'
+doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Case Study 2 Step 4</title><style>' + CSS + '</style></head><body>' + body + '</body></html>'
 open(OUT, 'w', encoding='utf-8').write(doc)
 print(len(doc))

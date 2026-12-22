@@ -6371,3 +6371,13 @@ This file records the chronological session log of all user requests, architectu
   - Inserted row **`4.0.0`** (`4. Real-World Projects` | `Overview` | **`Written`**) into Master Outline (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`, tab `t.avot8g27g9t9`).
   - Requested browser subagent to move `0.0 Real-World Projects - Overview` into `4. Real-World Projects`.
 - **Agent Response**: Shared the folder/doc links, purpose summary, 6-doc blueprint, and recommendations.
+
+
+### 2026-12-22 — Renamed Case Study 2, 3 and 4 Docs (Project -> Case Study) and Set the Plan After Case Study 4
+- **User Request**: "Rename and restructure" the Project 3 and Project 4 notes to match the Case Studies naming and Rule 107. Mid-task the user added: after Case Study 4 no more Case Study work, we move on to Projects (the `4. Real-World Projects` section). The user also reminded me to keep the watchers in mind (git auto-push and the related watchers), follow the universal rules closely, keep everything updated, and log every part of the chat.
+- **Agentic Log**:
+  - Retitled 19 Drive docs under `kawserreading@gmail.com` and replaced `Project 1/2/3/4` -> `Case Study 1/2/3/4` inside each (no errors): Case Study 2 (problem note, Steps 1-5, lane sheet), Case Study 3 (problem note, Steps 1-8, lane sheet), Case Study 4 (problem note, Step 1).
+  - Updated the 19 matching `build_p2*/p3*/p4*_html.py` builders with the same replacement; all compile.
+  - Checked the watchers: `watch_universal_rules.py` (pid 15464) and `watch_github_autopush.py` (pid 10008) are running; left untouched.
+  - Left unchanged for now: the `1.x` FoodTown docs, diagram PNGs and `build_*diagrams.py` (any "Project" wording inside images), and the remaining Case Study 4 restructure to Rule 107 (pending the user's confirmation of the Step plan).
+- **Agent Response**: Reported the rename and the new direction (finish Case Study 4, then Projects).

@@ -1,4 +1,4 @@
-"""Builds the HTML of Project 3, Step 5 (ranking and pages).
+"""Builds the HTML of Case Study 3, Step 5 (ranking and pages).
 
 Output: p3_step5.html (path in argv[1]), ready to upload as a Google Doc and format with format_step_doc.py.
 """
@@ -67,7 +67,7 @@ def photo(name, cap, width=420):
 
 
 parts = []
-parts.append('<h1>Project 3, Step 5: Ranking and Pages. Best First, and a Cursor That Never Loses Its Place</h1>')
+parts.append('<h1>Case Study 3, Step 5: Ranking and Pages. Best First, and a Cursor That Never Loses Its Place</h1>')
 parts.append(p(f'{B("Series:")} Project &nbsp;|&nbsp; {B("Problem:")} ChirpLine, a social feed &nbsp;|&nbsp; {B("Step:")} 5 of 8 &nbsp;|&nbsp; {B("Status:")} Written'))
 
 parts.append(h2('Topics covered in this step'))
@@ -255,7 +255,7 @@ parts.append(table(['Item', 'Number (illustrative)', 'Note'], [
 parts.append(h2('Check your understanding'))
 parts.append(p('1. Why is "skip 20 rows" safe on a list sorted by id and unsafe on a ranked list? What do we freeze, and where?<br>2. Post A is 2 hours old with affinity 0.4 and weight 1.0. Post B is 30 minutes old with affinity 0.2 and weight 1.3. Which ranks higher, and by how much?<br>3. The ranker call takes 90 ms during an incident. What does the reader see, and what do we measure afterwards?<br>4. Why is the affinity default 0.05 and not 0? Name one thing that would go wrong with 0.'))
 
-parts.append(h2('Project 3 roadmap'))
+parts.append(h2('Case Study 3 roadmap'))
 parts.append(table(['Step', 'Title', 'New idea that enters', 'Status'], [
     ['Problem', 'The problem note', 'Requirements, estimate, API, first design', 'Written'],
     ['1', 'The pull model', 'Fan-out on read, merge, tail latency, the wall', 'Written'],
@@ -273,6 +273,6 @@ CSS = ('body,p,td,th,li{font-family:Arial;font-size:11pt}p{line-height:1.35}h1{b
        'h2{background:#F2F5FA;border-left:4.5pt solid #47546B;padding:4pt 8pt;font-size:15pt;color:#1E293B;font-family:Arial}h3{color:#0F766E;border-bottom:1px solid #0F766E;font-size:13pt;font-family:Arial}'
        'table{width:468pt;margin-left:auto;margin-right:auto;border-collapse:collapse}th{background:#47546B;color:#fff;font-weight:bold;padding:4pt;border:1px solid #cbd5e1;font-size:10pt}'
        'td{padding:4pt;border:1px solid #cbd5e1;font-size:10pt;vertical-align:top}td.a{background:#FFFFFF}td.b{background:#F2F5FA}p.c{text-align:center}a{color:#1155CC}')
-doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Project 3 Step 5</title><style>' + CSS + '</style></head><body>' + body + '</body></html>'
+doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Case Study 3 Step 5</title><style>' + CSS + '</style></head><body>' + body + '</body></html>'
 open(OUT, 'w', encoding='utf-8').write(doc)
 print(len(doc))

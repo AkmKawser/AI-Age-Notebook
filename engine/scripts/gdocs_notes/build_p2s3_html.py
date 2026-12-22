@@ -1,4 +1,4 @@
-"""Builds the HTML of Project 2, Step 3 (Time and abuse).
+"""Builds the HTML of Case Study 2, Step 3 (Time and abuse).
 
 Output: p2_step3.html (path in argv[1]), ready to upload as a Google Doc and format with format_step_doc.py.
 """
@@ -68,7 +68,7 @@ def photo(name, cap, width=420):
 
 
 parts = []
-parts.append('<h1>Project 2, Step 3: Time and Abuse. Expiry, Soft and Hard Delete, Cleanup Jobs, Rate Limiting and Spam Checks</h1>')
+parts.append('<h1>Case Study 2, Step 3: Time and Abuse. Expiry, Soft and Hard Delete, Cleanup Jobs, Rate Limiting and Spam Checks</h1>')
 parts.append(p(f'{B("Series:")} Project &nbsp;|&nbsp; {B("Problem:")} TinyLink, a link shortener &nbsp;|&nbsp; {B("Step:")} 3 of 5 &nbsp;|&nbsp; {B("Status:")} Written'))
 
 parts.append(h2('Topics covered in this step'))
@@ -263,7 +263,7 @@ parts.append(p('All numbers are illustrative and follow the estimate of the prob
 parts.append(h2('Check your understanding'))
 parts.append(p('1. The janitor job crashes and does not run for six hours. Which of the two expiry layers still protects the visitor, and what is the only cost?<br>2. A user presses Delete and, ten seconds later, asks to restore the link. Walk through what the system does for a soft delete, and what it could not do with a hard delete.<br>3. Explain why a fixed window limit of 20 requests a minute can still let 40 requests through in two seconds, and how a token bucket changes that.<br>4. Your scan worker fetches addresses from strangers. Name the attack that this opens, give one example target, and list two defences.<br>5. A customer wants a "secret" short link for a contract. Why is a 7-character key the wrong tool, what do you offer instead, and what do you tell the customer it still does not protect against?'))
 
-parts.append(h2('Project 2 roadmap'))
+parts.append(h2('Case Study 2 roadmap'))
 parts.append(table(['Step', 'Title', 'New idea that enters', 'Status'], [
     ['Problem', 'The problem note', 'Requirements, estimate, API, first design', 'Written'],
     ['1', 'The key', 'Base 62, three key methods, collisions, key service with blocks, scramble', 'Written'],
@@ -278,6 +278,6 @@ CSS = ('body,p,td,th,li{font-family:Arial;font-size:11pt}p{line-height:1.35}h1{b
        'h2{background:#F2F5FA;border-left:4.5pt solid #47546B;padding:4pt 8pt;font-size:15pt;color:#1E293B;font-family:Arial}h3{color:#0F766E;border-bottom:1px solid #0F766E;font-size:13pt;font-family:Arial}'
        'table{width:468pt;margin-left:auto;margin-right:auto;border-collapse:collapse}th{background:#47546B;color:#fff;font-weight:bold;padding:4pt;border:1px solid #cbd5e1;font-size:10pt}'
        'td{padding:4pt;border:1px solid #cbd5e1;font-size:10pt;vertical-align:top}td.a{background:#FFFFFF}td.b{background:#F2F5FA}p.c{text-align:center}a{color:#1155CC}')
-doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Project 2 Step 3</title><style>' + CSS + '</style></head><body>' + body + '</body></html>'
+doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Case Study 2 Step 3</title><style>' + CSS + '</style></head><body>' + body + '</body></html>'
 open(OUT, 'w', encoding='utf-8').write(doc)
 print(len(doc))

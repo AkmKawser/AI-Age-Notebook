@@ -1,4 +1,4 @@
-"""Builds the HTML of the Project 2 problem note (TinyLink, a URL shortener and paste service).
+"""Builds the HTML of the Case Study 2 problem note (TinyLink, a URL shortener and paste service).
 
 Output: p2_problem.html (path in argv[1]), ready to upload as a Google Doc and format with format_step_doc.py.
 """
@@ -68,7 +68,7 @@ def photo(name, cap, width=420):
 
 
 parts = []
-parts.append('<h1>Project 2, Problem Note: TinyLink. A URL Shortener and Paste Service</h1>')
+parts.append('<h1>Case Study 2, Problem Note: TinyLink. A URL Shortener and Paste Service</h1>')
 parts.append(p(f'{B("Series:")} Project &nbsp;|&nbsp; {B("Problem:")} TinyLink, a link shortener &nbsp;|&nbsp; {B("Note:")} Problem note, before Step 1 of 5 &nbsp;|&nbsp; {B("Status:")} Written'))
 
 parts.append(h2('Topics covered in this step'))
@@ -83,7 +83,7 @@ use = [
 parts.append(table(['Pillar', 'Topic', 'Status', 'How it is used here'], [[a, link(c), L[c][2], h] for a, c, h in use]))
 
 parts.append(h2('Where we left off'))
-parts.append(p('FoodTown, Project 1, ended at Step 14 with a complete system: load balancers, replicas, queues, containers, payments, two regions, a pipeline and a cost routine. That story was about a <b>normal product that grows</b>: many different features, many kinds of data, many teams. Project 2 is a different kind of problem. TinyLink does almost nothing. It stores a long web address and gives back a short one. Yet the same tiny service, when it is popular, is one of the hardest designs to do well, because of one imbalance: almost every request is a <i>read</i>.'))
+parts.append(p('FoodTown, Case Study 1, ended at Step 14 with a complete system: load balancers, replicas, queues, containers, payments, two regions, a pipeline and a cost routine. That story was about a <b>normal product that grows</b>: many different features, many kinds of data, many teams. Case Study 2 is a different kind of problem. TinyLink does almost nothing. It stores a long web address and gives back a short one. Yet the same tiny service, when it is popular, is one of the hardest designs to do well, because of one imbalance: almost every request is a <i>read</i>.'))
 parts.append(p(f'{B("Key idea:")} the plan of this series says that a topic is taught <b>in full once</b>, in its home project, and every other project shows only the <b>difference</b>. So this project does not explain load balancers, caches or replicas again. It links to FoodTown and writes only what is new for a link shortener: how to make a short key, how to serve a redirect very fast, how to forget links on time, how to count clicks without slowing the redirect, and how to prove it all with a load test. (That is, if you already read FoodTown, this project is short on purpose.)'))
 
 parts.append(h2('History: why short links exist'))
@@ -152,8 +152,8 @@ parts.append(table(['Symptom', 'Why it happens', 'What fixes it', 'Step'], [
     ['We cannot say whether it holds 12,000 a second', 'Nobody has measured it.', 'A load test, a pipeline and a cost check.', 'Step 5'],
 ]))
 
-parts.append(h2('The roadmap of Project 2'))
-parts.append(img('p2_03_roadmap.png', 'Diagram 3: The five steps of Project 2.', '<b>How to read Diagram 3:</b> First, each box is one step and carries one new question. Second, the arrows show the order: the key comes first because every other part depends on it. Third, the two bars at the bottom repeat the rule of the series: what FoodTown already taught is only linked, and what is new here is written in full.'))
+parts.append(h2('The roadmap of Case Study 2'))
+parts.append(img('p2_03_roadmap.png', 'Diagram 3: The five steps of Case Study 2.', '<b>How to read Diagram 3:</b> First, each box is one step and carries one new question. Second, the arrows show the order: the key comes first because every other part depends on it. Third, the two bars at the bottom repeat the rule of the series: what FoodTown already taught is only linked, and what is new here is written in full.'))
 parts.append(table(['Step', 'Title', 'New idea that enters', 'Status'], [
     ['Problem', 'This note', 'Requirements, estimate, API, first design', 'Written'],
     ['1', 'The key', 'Key generation, base 62, collisions, unique ID generators (home of 8.2 in its simple form)', 'Planned'],
@@ -171,6 +171,6 @@ CSS = ('body,p,td,th,li{font-family:Arial;font-size:11pt}p{line-height:1.35}h1{b
        'h2{background:#F2F5FA;border-left:4.5pt solid #47546B;padding:4pt 8pt;font-size:15pt;color:#1E293B;font-family:Arial}h3{color:#0F766E;border-bottom:1px solid #0F766E;font-size:13pt;font-family:Arial}'
        'table{width:468pt;margin-left:auto;margin-right:auto;border-collapse:collapse}th{background:#47546B;color:#fff;font-weight:bold;padding:4pt;border:1px solid #cbd5e1;font-size:10pt}'
        'td{padding:4pt;border:1px solid #cbd5e1;font-size:10pt;vertical-align:top}td.a{background:#FFFFFF}td.b{background:#F2F5FA}p.c{text-align:center}a{color:#1155CC}')
-doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Project 2 Problem Note</title><style>' + CSS + '</style></head><body>' + body + '</body></html>'
+doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Case Study 2 Problem Note</title><style>' + CSS + '</style></head><body>' + body + '</body></html>'
 open(OUT, 'w', encoding='utf-8').write(doc)
 print(len(doc))

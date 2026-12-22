@@ -1,4 +1,4 @@
-"""Builds the HTML of Project 3, Step 8 (ship and prove).
+"""Builds the HTML of Case Study 3, Step 8 (ship and prove).
 
 Output: p3_step8.html (path in argv[1]), ready to upload as a Google Doc and format with format_step_doc.py.
 """
@@ -67,7 +67,7 @@ def photo(name, cap, width=420):
 
 
 parts = []
-parts.append('<h1>Project 3, Step 8: Ship and Prove. The Skewed Load Test, Safe Rollout, Cost, and the Final Review</h1>')
+parts.append('<h1>Case Study 3, Step 8: Ship and Prove. The Skewed Load Test, Safe Rollout, Cost, and the Final Review</h1>')
 parts.append(p(f'{B("Series:")} Project &nbsp;|&nbsp; {B("Problem:")} ChirpLine, a social feed &nbsp;|&nbsp; {B("Step:")} 8 of 8 &nbsp;|&nbsp; {B("Status:")} Written'))
 
 parts.append(h2('Topics covered in this step'))
@@ -241,8 +241,8 @@ parts.append(table(['Saving (illustrative)', 'What changes', 'Saving a month', '
 ]))
 parts.append(p('See ' + link("1.15.8") + ' for the full method. A last honest note: these are illustrative prices from the author\'s memory of public price lists, so use your own provider\'s calculator before quoting any figure.'))
 
-parts.append(h2('The final review of Project 3'))
-parts.append(img('p3s8_03_final.png', 'Diagram 3: The finished ChirpLine at the end of Project 3, with each box labelled by the step that added it.', '<b>How to read Diagram 3:</b> First, the top row is the request path: phones and web, the CDN and gateway, the post service and the feed service. Second, the green row is the data: the post store, the follow graph, the timeline cache and the media store. Third, the yellow and orange row is the asynchronous work: the fan-out queue, the workers, the ranker and the push queue. Fourth, the red and blue row is what makes it safe to run: the safety nets, the watching, and the shipping process of this step. Fifth, every box says which step added it.'))
+parts.append(h2('The final review of Case Study 3'))
+parts.append(img('p3s8_03_final.png', 'Diagram 3: The finished ChirpLine at the end of Case Study 3, with each box labelled by the step that added it.', '<b>How to read Diagram 3:</b> First, the top row is the request path: phones and web, the CDN and gateway, the post service and the feed service. Second, the green row is the data: the post store, the follow graph, the timeline cache and the media store. Third, the yellow and orange row is the asynchronous work: the fan-out queue, the workers, the ranker and the push queue. Fourth, the red and blue row is what makes it safe to run: the safety nets, the watching, and the shipping process of this step. Fifth, every box says which step added it.'))
 parts.append(table(['Requirement', 'Target', 'Result at the end', 'Where proved'], [
     ['Feed open speed', 'p99 under 300 ms', '280 ms at 7,000 opens a second (illustrative run 2)', 'Load test, phase 4'],
     ['Freshness', 'p99 under 10 s', '8 s in the celebrity burst, 4 to 6 s otherwise', 'Freshness probe'],
@@ -260,7 +260,7 @@ parts.append(table(['Decision', 'The alternative we rejected', 'Why we chose it'
     ['Ranker with a 60 ms timeout and a newest-first fallback (Step 5)', 'Always rank; never rank', 'Ranking brings engagement, and the fallback makes it optional', 'When the ranker becomes a model that needs a GPU'],
     ['Direct upload with signed links, 3 sizes, a CDN (Step 6)', 'Upload through the app servers', 'Large files do not pass through the app, and the CDN carries the reads', 'When video is added'],
     ['At-least-once queue with idempotent writes (Step 7)', 'Exactly-once delivery', 'Exactly-once is expensive; repeating a safe write costs nothing', 'If a write that is not safe to repeat is added'],
-    ['One region with 3 zones (Step 7)', 'Two regions active-active', 'The cost and complexity are large', 'When the business needs to survive a region outage (Project 12)'],
+    ['One region with 3 zones (Step 7)', 'Two regions active-active', 'The cost and complexity are large', 'When the business needs to survive a region outage (Case Study 12)'],
 ]))
 parts.append(table(['If the user count grows 10 times (100 million)', 'What changes', 'Rough effect'], [
     ['Feed opens', '12,000 a second on average, 35,000 at peak', 'About 90 feed servers at peak'],
@@ -268,9 +268,9 @@ parts.append(table(['If the user count grows 10 times (100 million)', 'What chan
     ['Timeline cache', '640 GB of ids instead of 64 GB', '160 shards instead of 16, each with two copies'],
     ['Follow graph', '2.5 billion edges', 'More physical hosts, still 256 or more virtual shards'],
     ['Cost', 'Not 10 times, because tooling and staging do not scale with users', 'Roughly 550,000 dollars a month (about 8 times)'],
-    ['Biggest risk', 'A single region and a single queue', 'Time for Project 12: more regions, partitioned queues'],
+    ['Biggest risk', 'A single region and a single queue', 'Time for Case Study 12: more regions, partitioned queues'],
 ]))
-parts.append(p(f'{B("What we did on purpose not to build.")} Search over posts (a different data shape, in a later project), recommendations of accounts to follow, direct messages (Project 4), live video (Project 5), ads, and a second region. A design note that lists what it left out, and why, is more useful to a reader than one that pretends to cover everything.'))
+parts.append(p(f'{B("What we did on purpose not to build.")} Search over posts (a different data shape, in a later project), recommendations of accounts to follow, direct messages (Case Study 4), live video (Project 5), ads, and a second region. A design note that lists what it left out, and why, is more useful to a reader than one that pretends to cover everything.'))
 
 parts.append(h2('Telling it as an interview answer'))
 parts.append(p('The social feed is one of the most asked system design questions (see ' + link("2.8.4") + '). The table shows how the whole project fits into 45 minutes. Notice that the first 10 minutes are <b>questions and numbers</b>, not boxes.'))
@@ -290,15 +290,15 @@ parts.append(table(['Item', 'State after Step 8', 'Where it is handled'], [
     ['Proof under a skewed load', 'Done: a five-phase test with pass marks, probes and a worked failing run.', 'Step 8'],
     ['Safe release and rollback', 'Done: pipeline gates, canary against the old build, flags, two-step migrations.', 'Step 8'],
     ['Cost and unit cost', 'Done: about 70,000 dollars a month, with a menu that saves about 13,500.', 'Step 8'],
-    ['A second region', 'Not solved on purpose. One region with 3 zones.', 'Project 12'],
-    ['Search over posts', 'Not part of this project.', 'Project 10'],
-    ['Private messages between users', 'Not part of this project; the next project builds it.', 'Project 4'],
+    ['A second region', 'Not solved on purpose. One region with 3 zones.', 'Case Study 12'],
+    ['Search over posts', 'Not part of this project.', 'Case Study 10'],
+    ['Private messages between users', 'Not part of this project; the next project builds it.', 'Case Study 4'],
 ]))
 
 parts.append(h2('Check your understanding'))
-parts.append(p('1. Why does a flat load test miss the failure that the skewed test found in phase 4? Name the part of the design that failed.<br>2. A canary at 1 percent sees 7,200 opens in 10 minutes. How many errors would a bug of 0.1 percent produce, and why is that a reason for the 10 percent step?<br>3. A release adds a new column and the new code reads it at once. Explain why the rollback is unsafe, and write the five migration steps that make it safe.<br>4. The bill is about 70,000 dollars for 3.1 billion feed opens. Compute the cost per 1,000 opens, and name two ways to cut 10 percent.<br>5. Tell the whole of Project 3 in one minute, starting from the number that forces the design to change.'))
+parts.append(p('1. Why does a flat load test miss the failure that the skewed test found in phase 4? Name the part of the design that failed.<br>2. A canary at 1 percent sees 7,200 opens in 10 minutes. How many errors would a bug of 0.1 percent produce, and why is that a reason for the 10 percent step?<br>3. A release adds a new column and the new code reads it at once. Explain why the rollback is unsafe, and write the five migration steps that make it safe.<br>4. The bill is about 70,000 dollars for 3.1 billion feed opens. Compute the cost per 1,000 opens, and name two ways to cut 10 percent.<br>5. Tell the whole of Case Study 3 in one minute, starting from the number that forces the design to change.'))
 
-parts.append(h2('Project 3 roadmap'))
+parts.append(h2('Case Study 3 roadmap'))
 parts.append(table(['Step', 'Title', 'New idea that enters', 'Status'], [
     ['Problem', 'The problem note', 'Requirements, estimate, API, first design', 'Written'],
     ['1', 'The pull model', 'Fan-out on read, merge, tail latency, the wall', 'Written'],
@@ -310,13 +310,13 @@ parts.append(table(['Step', 'Title', 'New idea that enters', 'Status'], [
     ['7', 'When it fails', 'Fan-out lag, retries, idempotence, deletes and unfollows, backpressure', 'Written'],
     ['8', 'Ship and prove', 'Skewed load test, deployment, cost, final review and lane sheet', 'Written'],
 ]))
-parts.append(p('Project 3 is complete. The lane sheet for this project, which shows where each of the ten lanes was taught in full and where it was only touched, is a separate document. The next project is Project 4, chat and messaging.'))
+parts.append(p('Case Study 3 is complete. The lane sheet for this project, which shows where each of the ten lanes was taught in full and where it was only touched, is a separate document. The next project is Case Study 4, chat and messaging.'))
 
 body = ''.join(parts)
 CSS = ('body,p,td,th,li{font-family:Arial;font-size:11pt}p{line-height:1.35}h1{background:#1F3A8A;color:#fff;text-align:center;font-size:20pt;padding:10pt;font-family:Arial}'
        'h2{background:#F2F5FA;border-left:4.5pt solid #47546B;padding:4pt 8pt;font-size:15pt;color:#1E293B;font-family:Arial}h3{color:#0F766E;border-bottom:1px solid #0F766E;font-size:13pt;font-family:Arial}'
        'table{width:468pt;margin-left:auto;margin-right:auto;border-collapse:collapse}th{background:#47546B;color:#fff;font-weight:bold;padding:4pt;border:1px solid #cbd5e1;font-size:10pt}'
        'td{padding:4pt;border:1px solid #cbd5e1;font-size:10pt;vertical-align:top}td.a{background:#FFFFFF}td.b{background:#F2F5FA}p.c{text-align:center}a{color:#1155CC}')
-doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Project 3 Step 8</title><style>' + CSS + '</style></head><body>' + body + '</body></html>'
+doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Case Study 3 Step 8</title><style>' + CSS + '</style></head><body>' + body + '</body></html>'
 open(OUT, 'w', encoding='utf-8').write(doc)
 print(len(doc))

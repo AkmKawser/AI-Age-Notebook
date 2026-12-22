@@ -1,4 +1,4 @@
-"""Builds the HTML of the Project 4, Step 1 (polling).
+"""Builds the HTML of the Case Study 4, Step 1 (polling).
 
 Output: p4_step1.html (path in argv[1]), ready to upload as a Google Doc and format with format_step_doc.py.
 """
@@ -67,7 +67,7 @@ def photo(name, cap, width=420):
 
 
 parts = []
-parts.append('<h1>Project 4, Step 1: Polling. Asking Again and Again, Long Polling and the Cost of Waiting</h1>')
+parts.append('<h1>Case Study 4, Step 1: Polling. Asking Again and Again, Long Polling and the Cost of Waiting</h1>')
 parts.append(p(f'{B("Series:")} Project &nbsp;|&nbsp; {B("Problem:")} PingChat, chat and messaging &nbsp;|&nbsp; {B("Step:")} 1 of 8 &nbsp;|&nbsp; {B("Status:")} Written'))
 
 parts.append(h2('Topics covered in this step'))
@@ -232,7 +232,7 @@ parts.append(table(['Item', 'Number (illustrative)', 'Note'], [
 parts.append(h2('Check your understanding'))
 parts.append(p('1. A product has 5 million connected phones that poll every 10 seconds. How many requests a second do the servers answer, and what is the average delay of a message? If 1 percent of polls carry a message, how many polls are empty?<br>2. Explain in two sentences why a shorter polling interval makes both the delay and the cost move in opposite directions.<br>3. Why must a long-polling server follow the rule "store the message first, then notify the waiting request"? What goes wrong if it notifies first?<br>4. A teammate says "long polling is just like WebSocket, so we are done". Using the numbers in this step, name two things that are still wrong.'))
 
-parts.append(h2('Project 4 roadmap'))
+parts.append(h2('Case Study 4 roadmap'))
 parts.append(table(['Step', 'Title', 'New idea that enters', 'Status'], [
     ['Problem', 'The problem note', 'Requirements, estimate, API, first design', 'Written'],
     ['1', 'Polling', 'Short polling, long polling, the cost of waiting, the wall', 'Written'],
@@ -250,6 +250,6 @@ CSS = ('body,p,td,th,li{font-family:Arial;font-size:11pt}p{line-height:1.35}h1{b
        'h2{background:#F2F5FA;border-left:4.5pt solid #47546B;padding:4pt 8pt;font-size:15pt;color:#1E293B;font-family:Arial}h3{color:#0F766E;border-bottom:1px solid #0F766E;font-size:13pt;font-family:Arial}'
        'table{width:468pt;margin-left:auto;margin-right:auto;border-collapse:collapse}th{background:#47546B;color:#fff;font-weight:bold;padding:4pt;border:1px solid #cbd5e1;font-size:10pt}'
        'td{padding:4pt;border:1px solid #cbd5e1;font-size:10pt;vertical-align:top}td.a{background:#FFFFFF}td.b{background:#F2F5FA}p.c{text-align:center}a{color:#1155CC}')
-doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Project 4 Step 1</title><style>' + CSS + '</style></head><body>' + body + '</body></html>'
+doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Case Study 4 Step 1</title><style>' + CSS + '</style></head><body>' + body + '</body></html>'
 open(OUT, 'w', encoding='utf-8').write(doc)
 print(len(doc))

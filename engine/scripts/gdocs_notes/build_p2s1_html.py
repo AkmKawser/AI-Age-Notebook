@@ -1,4 +1,4 @@
-"""Builds the HTML of Project 2, Step 1 (The key).
+"""Builds the HTML of Case Study 2, Step 1 (The key).
 
 Output: p2_step1.html (path in argv[1]), ready to upload as a Google Doc and format with format_step_doc.py.
 """
@@ -70,7 +70,7 @@ def photo(name, cap, width=420):
 
 
 parts = []
-parts.append('<h1>Project 2, Step 1: The Key. Base 62, Collisions and Unique ID Generation</h1>')
+parts.append('<h1>Case Study 2, Step 1: The Key. Base 62, Collisions and Unique ID Generation</h1>')
 parts.append(p(f'{B("Series:")} Project &nbsp;|&nbsp; {B("Problem:")} TinyLink, a link shortener &nbsp;|&nbsp; {B("Step:")} 1 of 5 &nbsp;|&nbsp; {B("Status:")} Written'))
 
 parts.append(h2('Topics covered in this step'))
@@ -113,7 +113,7 @@ parts.append(table(['Step', 'Calculation', 'Remainder', 'Character'], [
     ['Result', 'Read the characters from the last step to the first', '', '4c92'],
 ]))
 parts.append(p('Check the answer by going back: 4 x 62^3 + 12 x 62^2 + 9 x 62 + 2 = 953,312 + 46,128 + 558 + 2 = 1,000,000. The number with seven digits is written with only four characters. The next picture shows how many keys each length can hold, and why we need 7.'))
-parts.append(img('p2s1_01_base62.png', 'Diagram 1: How many keys fit in 5, 6, 7 and 8 characters.', '<b>How to read Diagram 1:</b> First, each bar is one key length, and a longer bar means more possible keys. Second, the estimate of Project 2 needs 6 billion links in five years, and 6 characters (57 billion) would be only about ten times larger, which is too tight once keys are lost to gaps and reserved words. Third, 7 characters give 3.5 trillion keys, about 580 times the need, so the table stays nearly empty and collisions stay rare.'))
+parts.append(img('p2s1_01_base62.png', 'Diagram 1: How many keys fit in 5, 6, 7 and 8 characters.', '<b>How to read Diagram 1:</b> First, each bar is one key length, and a longer bar means more possible keys. Second, the estimate of Case Study 2 needs 6 billion links in five years, and 6 characters (57 billion) would be only about ten times larger, which is too tight once keys are lost to gaps and reserved words. Third, 7 characters give 3.5 trillion keys, about 580 times the need, so the table stays nearly empty and collisions stay rare.'))
 parts.append(table(['Length', 'Number of keys', 'Compared with 6 billion links', 'Verdict'], [
     ['5', '916 million', 'Smaller than the need', 'Too small'],
     ['6', '57 billion', 'About 10 times the need', 'Possible, but tight and collision-prone late in life'],
@@ -209,7 +209,7 @@ parts.append(p('All numbers are illustrative and use the estimate of the problem
 parts.append(h2('Check your understanding'))
 parts.append(p('1. Write the number 3,844 in base 62 (hint: 3,844 is exactly 62 times 62). Write 125 in base 62 and check it by converting back.<br>2. A teammate proposes: "Generate a random key, look it up, and insert it if the lookup finds nothing." Describe in two sentences the exact sequence of events in which this creates a bug, and what you would change.<br>3. Why does a SHA-256 hash cut to 7 characters collide, even though SHA-256 itself almost never does? Estimate the collision chance for the 6 billionth link.<br>4. The multiplier M must have no common factor with 62^7. Explain, with the factors of 62, why an even M or a multiple of 31 would break uniqueness.<br>5. Which key method would you choose for a private document-sharing link, and why would length matter less there?'))
 
-parts.append(h2('Project 2 roadmap'))
+parts.append(h2('Case Study 2 roadmap'))
 parts.append(table(['Step', 'Title', 'New idea that enters', 'Status'], [
     ['Problem', 'The problem note', 'Requirements, estimate, API, first design', 'Written'],
     ['1', 'The key', 'Base 62, three key methods, collisions, key service with blocks, scramble', 'Written'],
@@ -224,6 +224,6 @@ CSS = ('body,p,td,th,li{font-family:Arial;font-size:11pt}p{line-height:1.35}h1{b
        'h2{background:#F2F5FA;border-left:4.5pt solid #47546B;padding:4pt 8pt;font-size:15pt;color:#1E293B;font-family:Arial}h3{color:#0F766E;border-bottom:1px solid #0F766E;font-size:13pt;font-family:Arial}'
        'table{width:468pt;margin-left:auto;margin-right:auto;border-collapse:collapse}th{background:#47546B;color:#fff;font-weight:bold;padding:4pt;border:1px solid #cbd5e1;font-size:10pt}'
        'td{padding:4pt;border:1px solid #cbd5e1;font-size:10pt;vertical-align:top}td.a{background:#FFFFFF}td.b{background:#F2F5FA}p.c{text-align:center}a{color:#1155CC}')
-doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Project 2 Step 1</title><style>' + CSS + '</style></head><body>' + body + '</body></html>'
+doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Case Study 2 Step 1</title><style>' + CSS + '</style></head><body>' + body + '</body></html>'
 open(OUT, 'w', encoding='utf-8').write(doc)
 print(len(doc))

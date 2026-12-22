@@ -1,4 +1,4 @@
-"""Builds the HTML of the Project 2 problem note (TinyLink, a URL shortener and paste service).
+"""Builds the HTML of the Case Study 2 problem note (TinyLink, a URL shortener and paste service).
 
 Output: p3_problem.html (path in argv[1]), ready to upload as a Google Doc and format with format_step_doc.py.
 """
@@ -67,7 +67,7 @@ def photo(name, cap, width=420):
 
 
 parts = []
-parts.append('<h1>Project 3, Problem Note: ChirpLine. A Social Feed</h1>')
+parts.append('<h1>Case Study 3, Problem Note: ChirpLine. A Social Feed</h1>')
 parts.append(p(f'{B("Series:")} Project &nbsp;|&nbsp; {B("Problem:")} ChirpLine, a social feed &nbsp;|&nbsp; {B("Note:")} Problem note, before Step 1 of 8 &nbsp;|&nbsp; {B("Status:")} Written'))
 
 parts.append(h2('Topics covered in this step'))
@@ -83,7 +83,7 @@ use = [
 parts.append(table(['Pillar', 'Topic', 'Status', 'How it is used here'], [[a, link(c), L[c][2], h] for a, c, h in use]))
 
 parts.append(h2('Where we left off'))
-parts.append(p('FoodTown, Project 1, taught the basics of growth: caches, replicas, queues and load balancers. TinyLink, Project 2, showed a read machine, where one write feeds about a hundred reads of a tiny record. Project 3 is a different kind of problem. The data is small too (a post is a few hundred bytes), but <b>one write has to reach many people</b>. When a user publishes a post, every follower should see it in their feed within seconds. A feed with 200 followers per user is a design problem. A feed where one user has 20 million followers is a famous design problem, and it is the reason this project exists.'))
+parts.append(p('FoodTown, Case Study 1, taught the basics of growth: caches, replicas, queues and load balancers. TinyLink, Case Study 2, showed a read machine, where one write feeds about a hundred reads of a tiny record. Case Study 3 is a different kind of problem. The data is small too (a post is a few hundred bytes), but <b>one write has to reach many people</b>. When a user publishes a post, every follower should see it in their feed within seconds. A feed with 200 followers per user is a design problem. A feed where one user has 20 million followers is a famous design problem, and it is the reason this project exists.'))
 parts.append(p(f'{B("Key idea:")} the series teaches a topic in full once, in its home project, and every other project shows only the difference. So this project does not explain caches, replicas or queues again. It links to FoodTown and TinyLink and writes only what is new for a feed: <b>fan-out on read</b>, <b>fan-out on write</b>, the <b>celebrity problem</b>, the <b>timeline cache</b>, ranking, and a load test that uses skewed users. (That is, if you already read the first two projects, this one adds exactly the ideas that a social product needs.)'))
 
 parts.append(h2('History: why feeds exist'))
@@ -103,7 +103,7 @@ parts.append(table(['Kind', 'Requirement', 'In plain words'], [
     ['Non-functional', 'A new post appears in followers\' feeds within 10 seconds for 99 percent of cases.', 'Freshness: a few seconds late is fine, minutes late is not.'],
     ['Non-functional', 'Availability of 99.9 percent for reading the feed.', 'About 43 minutes of downtime a month is allowed.'],
     ['Non-functional', 'Never lose a published post.', 'Durability: a post stays until its author deletes it.'],
-    ['Out of scope here', 'Comments, likes, direct messages, search, ads.', 'Chat is Project 4 and search is a later project.'],
+    ['Out of scope here', 'Comments, likes, direct messages, search, ads.', 'Chat is Case Study 4 and search is a later project.'],
 ]))
 parts.append(p('Notice the two promises that fight each other. A fast feed wants the work done <i>before</i> the reader arrives. A fresh feed wants the work done <i>after</i> the post is written. The whole project is the search for the right place to do the work.'))
 
@@ -155,8 +155,8 @@ parts.append(table(['Symptom', 'Why it happens', 'What fixes it', 'Step'], [
     ['We cannot say whether it holds 3,500 opens a second with a celebrity', 'Nobody has measured it with realistic, skewed users.', 'A skewed load test, a pipeline and a cost check.', 'Step 8'],
 ]))
 
-parts.append(h2('The roadmap of Project 3'))
-parts.append(img('p3_03_roadmap.png', 'Diagram 3: The eight steps of Project 3.', '<b>How to read Diagram 3:</b> First, each box is one step and carries one new question. Second, the arrows show the order: the pull model comes first because it is the simplest and shows exactly why the next models exist. Third, the two bars at the bottom repeat the rule of the series: what FoodTown and TinyLink already taught is only linked, and what is new here is written in full.'))
+parts.append(h2('The roadmap of Case Study 3'))
+parts.append(img('p3_03_roadmap.png', 'Diagram 3: The eight steps of Case Study 3.', '<b>How to read Diagram 3:</b> First, each box is one step and carries one new question. Second, the arrows show the order: the pull model comes first because it is the simplest and shows exactly why the next models exist. Third, the two bars at the bottom repeat the rule of the series: what FoodTown and TinyLink already taught is only linked, and what is new here is written in full.'))
 parts.append(table(['Step', 'Title', 'New idea that enters', 'Status'], [
     ['Problem', 'This note', 'Requirements, estimate, API, first design', 'Written'],
     ['1', 'The pull model', 'Fan-out on read, merge of many authors, why it hits a wall', 'Planned'],
@@ -177,6 +177,6 @@ CSS = ('body,p,td,th,li{font-family:Arial;font-size:11pt}p{line-height:1.35}h1{b
        'h2{background:#F2F5FA;border-left:4.5pt solid #47546B;padding:4pt 8pt;font-size:15pt;color:#1E293B;font-family:Arial}h3{color:#0F766E;border-bottom:1px solid #0F766E;font-size:13pt;font-family:Arial}'
        'table{width:468pt;margin-left:auto;margin-right:auto;border-collapse:collapse}th{background:#47546B;color:#fff;font-weight:bold;padding:4pt;border:1px solid #cbd5e1;font-size:10pt}'
        'td{padding:4pt;border:1px solid #cbd5e1;font-size:10pt;vertical-align:top}td.a{background:#FFFFFF}td.b{background:#F2F5FA}p.c{text-align:center}a{color:#1155CC}')
-doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Project 3 Problem Note</title><style>' + CSS + '</style></head><body>' + body + '</body></html>'
+doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Case Study 3 Problem Note</title><style>' + CSS + '</style></head><body>' + body + '</body></html>'
 open(OUT, 'w', encoding='utf-8').write(doc)
 print(len(doc))

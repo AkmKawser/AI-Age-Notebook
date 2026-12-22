@@ -1,4 +1,4 @@
-"""Builds the HTML of Project 3, Step 4 (the follow graph).
+"""Builds the HTML of Case Study 3, Step 4 (the follow graph).
 
 Output: p3_step4.html (path in argv[1]), ready to upload as a Google Doc and format with format_step_doc.py.
 """
@@ -67,7 +67,7 @@ def photo(name, cap, width=420):
 
 
 parts = []
-parts.append('<h1>Project 3, Step 4: The Follow Graph. Edges in Both Directions, Sharding by User and Hot Users</h1>')
+parts.append('<h1>Case Study 3, Step 4: The Follow Graph. Edges in Both Directions, Sharding by User and Hot Users</h1>')
 parts.append(p(f'{B("Series:")} Project &nbsp;|&nbsp; {B("Problem:")} ChirpLine, a social feed &nbsp;|&nbsp; {B("Step:")} 4 of 8 &nbsp;|&nbsp; {B("Status:")} Written'))
 
 parts.append(h2('Topics covered in this step'))
@@ -242,7 +242,7 @@ parts.append(table(['Item', 'Number (illustrative)', 'Note'], [
 parts.append(h2('Check your understanding'))
 parts.append(p('1. Why are the edges stored twice, and what would the fan-out worker have to do if they were stored once, sharded by follower id?<br>2. Explain the difference between "hash mod 16 nodes" and "hash mod 256 virtual shards plus a map". What happens to the keys when the 17th node is added in each design?<br>3. A viral account gains 1,000 followers a second. Name two things that go wrong with one counter row and the fix for each.<br>4. A follow is saved in Table 1 but the worker for Table 2 crashes. What does Cai see, what does Dee see, and what repairs it?'))
 
-parts.append(h2('Project 3 roadmap'))
+parts.append(h2('Case Study 3 roadmap'))
 parts.append(table(['Step', 'Title', 'New idea that enters', 'Status'], [
     ['Problem', 'The problem note', 'Requirements, estimate, API, first design', 'Written'],
     ['1', 'The pull model', 'Fan-out on read, merge, tail latency, the wall', 'Written'],
@@ -260,6 +260,6 @@ CSS = ('body,p,td,th,li{font-family:Arial;font-size:11pt}p{line-height:1.35}h1{b
        'h2{background:#F2F5FA;border-left:4.5pt solid #47546B;padding:4pt 8pt;font-size:15pt;color:#1E293B;font-family:Arial}h3{color:#0F766E;border-bottom:1px solid #0F766E;font-size:13pt;font-family:Arial}'
        'table{width:468pt;margin-left:auto;margin-right:auto;border-collapse:collapse}th{background:#47546B;color:#fff;font-weight:bold;padding:4pt;border:1px solid #cbd5e1;font-size:10pt}'
        'td{padding:4pt;border:1px solid #cbd5e1;font-size:10pt;vertical-align:top}td.a{background:#FFFFFF}td.b{background:#F2F5FA}p.c{text-align:center}a{color:#1155CC}')
-doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Project 3 Step 4</title><style>' + CSS + '</style></head><body>' + body + '</body></html>'
+doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Case Study 3 Step 4</title><style>' + CSS + '</style></head><body>' + body + '</body></html>'
 open(OUT, 'w', encoding='utf-8').write(doc)
 print(len(doc))

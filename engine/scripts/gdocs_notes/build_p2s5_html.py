@@ -1,4 +1,4 @@
-"""Builds the HTML of Project 2, Step 5 (Ship and prove).
+"""Builds the HTML of Case Study 2, Step 5 (Ship and prove).
 
 Output: p2_step5.html (path in argv[1]), ready to upload as a Google Doc and format with format_step_doc.py.
 """
@@ -68,7 +68,7 @@ def photo(name, cap, width=420):
 
 
 parts = []
-parts.append('<h1>Project 2, Step 5: Ship and Prove. Load Testing, Capacity and Availability Math, Production Layout, Safe Releases, Failure Drills, Cost and Final Review</h1>')
+parts.append('<h1>Case Study 2, Step 5: Ship and Prove. Load Testing, Capacity and Availability Math, Production Layout, Safe Releases, Failure Drills, Cost and Final Review</h1>')
 parts.append(p(f'{B("Series:")} Project &nbsp;|&nbsp; {B("Problem:")} TinyLink, a link shortener &nbsp;|&nbsp; {B("Step:")} 5 of 5 &nbsp;|&nbsp; {B("Status:")} Written'))
 
 parts.append(h2('Topics covered in this step'))
@@ -339,7 +339,7 @@ parts.append(table(['Fixed now', 'Still not fixed', 'Where it belongs'], [
 parts.append(h2('Check your understanding'))
 parts.append(p('1. The first load test failed at 12,000 requests a second while the CPU was at 38 percent. Using Little\'s law, explain why a pool of 2 connections and a cache call of 1 ms set a ceiling of 2,000 calls a second for each server.<br>2. Why do we set our own SLO at 99.95 percent when the promise is 99.9 percent? Compute the error budget of each in minutes for a 30 day month.<br>3. Why does the load balancer use a shallow probe to remove a server, and a deep probe only for an alert? What could go wrong if it used a deep probe for both?<br>4. A canary at 10 percent shows 5xx errors of 0.4 percent against 0.02 percent for the old version. List, in order, what the system does and what the engineer does. Why must the old version still be running?<br>5. The database primary is stopped, and creates fail for 31 seconds while redirects do not fail at all. Explain both facts, and say what a client must do to retry a create without making two links.'))
 
-parts.append(h2('Project 2 roadmap'))
+parts.append(h2('Case Study 2 roadmap'))
 parts.append(table(['Step', 'Title', 'New idea that enters', 'Status'], [
     ['Problem', 'The problem note', 'Requirements, estimate, API, first design', 'Written'],
     ['1', 'The key', 'Base 62, three key methods, collisions, key service with blocks, scramble', 'Written'],
@@ -354,6 +354,6 @@ CSS = ('body,p,td,th,li{font-family:Arial;font-size:11pt}p{line-height:1.35}h1{b
        'h2{background:#F2F5FA;border-left:4.5pt solid #47546B;padding:4pt 8pt;font-size:15pt;color:#1E293B;font-family:Arial}h3{color:#0F766E;border-bottom:1px solid #0F766E;font-size:13pt;font-family:Arial}'
        'table{width:468pt;margin-left:auto;margin-right:auto;border-collapse:collapse}th{background:#47546B;color:#fff;font-weight:bold;padding:4pt;border:1px solid #cbd5e1;font-size:10pt}'
        'td{padding:4pt;border:1px solid #cbd5e1;font-size:10pt;vertical-align:top}td.a{background:#FFFFFF}td.b{background:#F2F5FA}p.c{text-align:center}a{color:#1155CC}')
-doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Project 2 Step 5</title><style>' + CSS + '</style></head><body>' + body + '</body></html>'
+doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Case Study 2 Step 5</title><style>' + CSS + '</style></head><body>' + body + '</body></html>'
 open(OUT, 'w', encoding='utf-8').write(doc)
 print(len(doc))

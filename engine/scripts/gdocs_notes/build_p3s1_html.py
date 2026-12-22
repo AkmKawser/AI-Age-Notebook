@@ -1,4 +1,4 @@
-"""Builds the HTML of the Project 2 problem note (TinyLink, a URL shortener and paste service).
+"""Builds the HTML of the Case Study 2 problem note (TinyLink, a URL shortener and paste service).
 
 Output: p3_step1.html (path in argv[1]), ready to upload as a Google Doc and format with format_step_doc.py.
 """
@@ -67,7 +67,7 @@ def photo(name, cap, width=420):
 
 
 parts = []
-parts.append('<h1>Project 3, Step 1: The Pull Model. Fan-Out on Read, the Merge, Tail Latency and the Wall</h1>')
+parts.append('<h1>Case Study 3, Step 1: The Pull Model. Fan-Out on Read, the Merge, Tail Latency and the Wall</h1>')
 parts.append(p(f'{B("Series:")} Project &nbsp;|&nbsp; {B("Problem:")} ChirpLine, a social feed &nbsp;|&nbsp; {B("Step:")} 1 of 8 &nbsp;|&nbsp; {B("Status:")} Written'))
 
 parts.append(h2('Topics covered in this step'))
@@ -206,7 +206,7 @@ parts.append(table(['Item', 'Number (illustrative)', 'Note'], [
 parts.append(h2('Check your understanding'))
 parts.append(p('1. A reader follows 400 authors. Using the cheap tricks, how many lookups does one feed open need, and what does the p99 look like if each lookup is fast 99 times in 100?<br>2. Why is a heap merge that stops after 20 items much cheaper than sorting all gathered posts? Why is the merge not the real cost of the pull model?<br>3. Name one kind of reader and one kind of author for whom pull is the better choice, and say why.<br>4. A teammate says "we can solve the 700,000 lookups with more cache nodes". Argue for and against, using the numbers in this step.'))
 
-parts.append(h2('Project 3 roadmap'))
+parts.append(h2('Case Study 3 roadmap'))
 parts.append(table(['Step', 'Title', 'New idea that enters', 'Status'], [
     ['Problem', 'The problem note', 'Requirements, estimate, API, first design', 'Written'],
     ['1', 'The pull model', 'Fan-out on read, merge, tail latency, the wall', 'Written'],
@@ -224,6 +224,6 @@ CSS = ('body,p,td,th,li{font-family:Arial;font-size:11pt}p{line-height:1.35}h1{b
        'h2{background:#F2F5FA;border-left:4.5pt solid #47546B;padding:4pt 8pt;font-size:15pt;color:#1E293B;font-family:Arial}h3{color:#0F766E;border-bottom:1px solid #0F766E;font-size:13pt;font-family:Arial}'
        'table{width:468pt;margin-left:auto;margin-right:auto;border-collapse:collapse}th{background:#47546B;color:#fff;font-weight:bold;padding:4pt;border:1px solid #cbd5e1;font-size:10pt}'
        'td{padding:4pt;border:1px solid #cbd5e1;font-size:10pt;vertical-align:top}td.a{background:#FFFFFF}td.b{background:#F2F5FA}p.c{text-align:center}a{color:#1155CC}')
-doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Project 3 Step 1</title><style>' + CSS + '</style></head><body>' + body + '</body></html>'
+doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Case Study 3 Step 1</title><style>' + CSS + '</style></head><body>' + body + '</body></html>'
 open(OUT, 'w', encoding='utf-8').write(doc)
 print(len(doc))

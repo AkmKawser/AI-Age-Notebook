@@ -1,4 +1,4 @@
-"""Builds the HTML of the Project 4 problem note (PingChat, chat and messaging).
+"""Builds the HTML of the Case Study 4 problem note (PingChat, chat and messaging).
 
 Output: p4_problem.html (path in argv[1]), ready to upload as a Google Doc and format with format_step_doc.py.
 """
@@ -67,7 +67,7 @@ def photo(name, cap, width=420):
 
 
 parts = []
-parts.append('<h1>Project 4, Problem Note: PingChat. Chat and Messaging</h1>')
+parts.append('<h1>Case Study 4, Problem Note: PingChat. Chat and Messaging</h1>')
 parts.append(p(f'{B("Series:")} Project &nbsp;|&nbsp; {B("Problem:")} PingChat, chat and messaging &nbsp;|&nbsp; {B("Note:")} Problem note, before Step 1 of 8 &nbsp;|&nbsp; {B("Status:")} Written'))
 
 parts.append(h2('Topics covered in this step'))
@@ -84,7 +84,7 @@ use = [
 parts.append(table(['Pillar', 'Topic', 'Status', 'How it is used here'], [[a, link(c), L[c][2], h] for a, c, h in use]))
 
 parts.append(h2('Where we left off'))
-parts.append(p('FoodTown, Project 1, taught the basics of growth. TinyLink, Project 2, showed a read machine. ChirpLine, Project 3, showed a feed, where <b>one post must reach many people within seconds</b>, and where a few seconds of delay is fine. Project 4 is a different kind of problem again. A chat is a <b>conversation</b>: two or more people write to each other, and each message must show up on the other phone in a fraction of a second, in the right order, and never twice. A feed asks the server to prepare pages. A chat asks the server to <b>reach into a phone</b>, and a server normally cannot do that.'))
+parts.append(p('FoodTown, Case Study 1, taught the basics of growth. TinyLink, Case Study 2, showed a read machine. ChirpLine, Case Study 3, showed a feed, where <b>one post must reach many people within seconds</b>, and where a few seconds of delay is fine. Case Study 4 is a different kind of problem again. A chat is a <b>conversation</b>: two or more people write to each other, and each message must show up on the other phone in a fraction of a second, in the right order, and never twice. A feed asks the server to prepare pages. A chat asks the server to <b>reach into a phone</b>, and a server normally cannot do that.'))
 parts.append(p(f'{B("Key idea:")} the series teaches a topic in full once, in its home project, and every other project shows only the difference. So this project does not explain caches, queues or sharding again. It links to the earlier projects and writes only what is new for a chat: <b>persistent connections</b>, <b>gateways</b>, <b>per-chat order</b>, <b>delivery receipts</b>, <b>offline sync</b>, <b>presence</b> and <b>end-to-end encryption</b>. (That is, if you read the first three projects, this one adds exactly the ideas that a live conversation needs.)'))
 
 parts.append(h2('History: why chat systems exist'))
@@ -123,7 +123,7 @@ parts.append(table(['Question', 'Working', 'Answer'], [
     ['Cost of polling instead', 'If each phone asked "anything new?" every 5 seconds: 20 million divided by 5', 'About 4 million requests a second, almost all empty'],
     ['Message storage', '2 billion messages a day times 100 bytes (text and ids): 200 GB a day', 'About 73 TB a year, 365 TB in five years, before copies'],
 ]))
-parts.append(p('Four decisions already fall out of this table. <b>Polling</b> costs 4 million requests a second that mostly return nothing, which is far too wasteful. <b>Open lines</b> cost only about 1 GB of memory per gateway, which is cheap, but the heartbeat traffic and the loss of a whole gateway (100,000 phones reconnecting at once) are the real risks. <b>Storage</b> grows by 200 GB a day, so the message table must be sharded. <b>Groups</b> are bounded by 1,000 members, unlike the celebrity in Project 3, so a plain fan-out is enough, but it still needs care. The two numbers to hold on to for the soak test in Step 8 are 20 million open connections and the 100,000 phones that reconnect when one gateway dies.'))
+parts.append(p('Four decisions already fall out of this table. <b>Polling</b> costs 4 million requests a second that mostly return nothing, which is far too wasteful. <b>Open lines</b> cost only about 1 GB of memory per gateway, which is cheap, but the heartbeat traffic and the loss of a whole gateway (100,000 phones reconnecting at once) are the real risks. <b>Storage</b> grows by 200 GB a day, so the message table must be sharded. <b>Groups</b> are bounded by 1,000 members, unlike the celebrity in Case Study 3, so a plain fan-out is enough, but it still needs care. The two numbers to hold on to for the soak test in Step 8 are 20 million open connections and the 100,000 phones that reconnect when one gateway dies.'))
 
 parts.append(h2('The API'))
 parts.append(p('PingChat has two kinds of interface. The first is a <b>persistent connection</b> (that is, one open line per phone, over which both sides can send events at any time) for everything live. The second is an ordinary <b>REST API</b> (a set of web addresses and verbs) for things that are not live: sign-in, creating a group, and loading history. The history call uses a <b>cursor</b> (a marker that says "continue after this message"), the same idea as ChirpLine, here counted in a per-chat sequence number.'))
@@ -158,8 +158,8 @@ parts.append(table(['Symptom', 'Why it happens', 'What fixes it', 'Step'], [
     ['We cannot say whether 20 million lines survive a gateway dying', 'Nobody has held that many connections for hours.', 'A soak test on Kubernetes, failure drills, cost and a final review.', 'Step 8'],
 ]))
 
-parts.append(h2('The roadmap of Project 4'))
-parts.append(img('p4_03_roadmap.png', 'Diagram 3: The eight steps of Project 4.', '<b>How to read Diagram 3:</b> First, each box is one step and carries one new question. Second, the arrows show the order: polling comes first because it is the simplest and shows exactly why the open line exists. Third, the two bars at the bottom repeat the rule of the series: what the earlier projects taught is only linked, and what is new here is written in full.'))
+parts.append(h2('The roadmap of Case Study 4'))
+parts.append(img('p4_03_roadmap.png', 'Diagram 3: The eight steps of Case Study 4.', '<b>How to read Diagram 3:</b> First, each box is one step and carries one new question. Second, the arrows show the order: polling comes first because it is the simplest and shows exactly why the open line exists. Third, the two bars at the bottom repeat the rule of the series: what the earlier projects taught is only linked, and what is new here is written in full.'))
 parts.append(table(['Step', 'Title', 'New idea that enters', 'Status'], [
     ['Problem', 'This note', 'Requirements, estimate, API, first design', 'Written'],
     ['1', 'Polling', 'Short polling, long polling, why asking does not scale', 'Planned'],
@@ -180,6 +180,6 @@ CSS = ('body,p,td,th,li{font-family:Arial;font-size:11pt}p{line-height:1.35}h1{b
        'h2{background:#F2F5FA;border-left:4.5pt solid #47546B;padding:4pt 8pt;font-size:15pt;color:#1E293B;font-family:Arial}h3{color:#0F766E;border-bottom:1px solid #0F766E;font-size:13pt;font-family:Arial}'
        'table{width:468pt;margin-left:auto;margin-right:auto;border-collapse:collapse}th{background:#47546B;color:#fff;font-weight:bold;padding:4pt;border:1px solid #cbd5e1;font-size:10pt}'
        'td{padding:4pt;border:1px solid #cbd5e1;font-size:10pt;vertical-align:top}td.a{background:#FFFFFF}td.b{background:#F2F5FA}p.c{text-align:center}a{color:#1155CC}')
-doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Project 4 Problem Note</title><style>' + CSS + '</style></head><body>' + body + '</body></html>'
+doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Case Study 4 Problem Note</title><style>' + CSS + '</style></head><body>' + body + '</body></html>'
 open(OUT, 'w', encoding='utf-8').write(doc)
 print(len(doc))

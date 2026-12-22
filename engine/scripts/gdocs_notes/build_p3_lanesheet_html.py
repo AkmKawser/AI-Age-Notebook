@@ -1,4 +1,4 @@
-"""Builds the HTML of the Project 3 (ChirpLine) lane sheet.
+"""Builds the HTML of the Case Study 3 (ChirpLine) lane sheet.
 
 Rule A of the Project Plan: a project is Written only when its lane sheet is complete. The sheet has one row per
 outline topic (28 rows) under ten lane headings. Columns: Outline topic | Topics touched | This project's decision |
@@ -221,7 +221,7 @@ def p(t): return f'<p>{t}</p>'
 def B(t): return f'<b>{E(t)}</b>'
 
 
-parts = ['<h1>Project 3 Lane Sheet: ChirpLine, a Social Feed</h1>']
+parts = ['<h1>Case Study 3 Lane Sheet: ChirpLine, a Social Feed</h1>']
 parts.append(p(f'{B("Series:")} Project &nbsp;|&nbsp; {B("Problem:")} <a href="{DOC}{P3[0]}/edit">ChirpLine</a> &nbsp;|&nbsp; '
                f'{B("Purpose:")} show, for every Master Outline topic, what ChirpLine decided and where the note teaches it'))
 parts.append('<h2>Why this sheet exists</h2>')
@@ -253,7 +253,7 @@ CSS = ('body,p,td,th,li{font-family:Arial;font-size:11pt}p{line-height:1.35}h1{b
        'h2{background:#F2F5FA;border-left:4.5pt solid #47546B;padding:4pt 8pt;font-size:14pt;color:#1E293B;font-family:Arial}'
        'table{width:648pt;border-collapse:collapse}th{background:#47546B;color:#fff;font-weight:bold;padding:4pt;border:1px solid #cbd5e1;font-size:10pt}'
        'td{padding:4pt;border:1px solid #cbd5e1;font-size:10pt;vertical-align:top}td.a{background:#FFFFFF}td.b{background:#F2F5FA}a{color:#1155CC}')
-doc = ('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Project 3 Lane Sheet: ChirpLine</title><style>' + CSS +
+doc = ('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Case Study 3 Lane Sheet: ChirpLine</title><style>' + CSS +
        '</style></head><body>' + ''.join(parts) + '</body></html>')
 open(OUT, 'w', encoding='utf-8').write(doc)
 print('rows', total, 'home', n_home, 'delta', n_delta, 'not', n_not, 'bytes', len(doc))
