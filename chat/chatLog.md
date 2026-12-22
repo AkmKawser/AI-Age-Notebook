@@ -6480,3 +6480,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Delete the old database repository completely (confirmed).
 - **Agentic Log**: The user passed GitHub verification; the old repository address now returns "Repository not found".
 - **Agent Response**: Reported the deletion. All files remain in `Archived/Database-Management-System/`.
+
+### 2026-12-23 — Elementor added to the Project 2 stack note
+- **User Request**: Asked about Elementor, then said to add it to the technology stack note.
+- **Agentic Log**: Added a "Considered and not chosen: Elementor" section with a table to doc 1.5 and checked it in the preview.
+- **Agent Response**: Recommended the block editor with GeneratePress; Elementor only for marketing pages if a non-developer designs them.
