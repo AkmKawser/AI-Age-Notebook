@@ -6399,3 +6399,9 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: The VMS analysis must be Google Docs in the `4. Real-World Projects` Drive folder, not a markdown file in the repository. Project 1 is SquareHealth-VMS (all its information first); Project 2 is the new publications, video tutorials and courses website.
 - **Agentic Log**: Removed my own `real_world_projects/01_SquareHealth-VMS_Analysis_and_Mapping.md` from the repository (still in git history, commit `88cba15`). Next: create Project 1 and Project 2 folders and docs in Drive.
 - **Agent Response**: Acknowledged and started the Drive work.
+
+
+### 2026-12-22 — Real-World Projects: Project 1 (SquareHealth-VMS) and Project 2 Docs in Drive
+- **User Request**: Put the VMS information in Google Docs inside the `4. Real-World Projects` Drive folder, not markdown. Project 1 is the VMS (all its information first); Project 2 is the publications, video and courses website.
+- **Agentic Log**: Created Drive folders "Project 1 - SquareHealth VMS" and "Project 2 - Publications, Videos and Courses". Read the remaining VMS specs (folder structure, contracts, schema, state machine, tests, deployment). Rendered 4 diagrams (`build_rwp1_diagrams.py`, viewed each, pushed, raw URLs 200). Built 5 HTML docs with `build_rwp_docs.py` (em dash 0, "back end" 0) and uploaded them as Google Docs: Project 1 overview, requirements, architecture, testing and findings; Project 2 brief and mapping. Case Study 4 stays paused.
+- **Agent Response**: Reported the 5 docs, the findings (committed browser profile, doc-versus-code gaps) and the five open decisions.
