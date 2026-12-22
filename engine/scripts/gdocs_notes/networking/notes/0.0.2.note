@@ -250,6 +250,7 @@ Beginners mix up the speed words, which leads to wasted money. That is, naming t
 |A cable is a cable|They look identical|Categories and damage matter|
 The second row catches many people. For example, a 100 Mbps line downloads at about 12 megabytes per second, not 100.
 In other words, ==divide megabits by eight before you complain to your provider==.
+Test with a wired connection once, too. That is, it tells you whether the radio or the line is at fault.
 ## 18
 These terms sit close together, so keep them apart. That is, each names a different thing.
 |Term|What it measures or is|Do not confuse with|
@@ -260,6 +261,7 @@ These terms sit close together, so keep them apart. That is, each names a differ
 |Baud|Signal changes per second|Bits per second|
 For example, a link may report 90 Mbps of throughput while your file grows at only 85 Mbps of goodput, because headers take the rest.
 In other words, the more small packets you send, the larger the share spent on labels instead of content.
+When a supplier or a colleague quotes a number, ask which of these five terms they mean before you compare it with yours.
 ## 19
 Choosing a medium is choosing what you are willing to give up. That is, no medium wins on every point.
 |Medium|Strength|Cost or weakness|Pick it when|
@@ -270,6 +272,7 @@ Choosing a medium is choosing what you are willing to give up. That is, no mediu
 |Satellite|Reaches empty regions|Weather and cost; high orbit adds large delay|No other option exists|
 Choose the cheapest medium that meets the distance and delay you need. For example, fibre to every desk is rarely worth it.
 When latency matters, shorten the distance before buying capacity. By this I mean: put the server nearer to the user.
+Write down the distance, the delay you can accept and the budget first; that is, decide the needs before the material.
 ## 20
 Interviewers like these questions because weak answers mix up the words. That is, use each term exactly.
 |Question|Answer|
@@ -281,6 +284,7 @@ Interviewers like these questions because weak answers mix up the words. That is
 |What limits a far request?|Propagation delay, set by distance|
 A strong answer shows the arithmetic. For example, say 8 megabits divided by 10 megabits per second, rather than only the result.
 If asked how to speed up a far service, mention moving data closer and making fewer round trips before buying bandwidth.
+Also say which number you would measure first and why, because interviewers want to hear how you would check an idea.
 ## 21
 Answer aloud before reading the answer. That is, you learn more by trying than by rereading.
 |Question|Answer|

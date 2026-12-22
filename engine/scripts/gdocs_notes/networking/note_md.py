@@ -47,12 +47,12 @@ def flow(lines, vertical=False):
             pos.append((500, 108 + i * step))
             out += box(500, 108 + i * step, t, 600, min(74, step - 24), *COL[i % 5])
         for i in range(n - 1):
-            h = min(74, step - 24) if step - 24 > 74 else 74
+            h = min(74, step - 24)
             out += arr(500, pos[i][1] + h / 2, 500, pos[i + 1][1] - h / 2, edges[i] if i < len(edges) else "", label_dx=20)
         return out
-    per = 4 if n > 4 else n
+    per = n if n <= 5 else 4
     rows = (n + per - 1) // per
-    gap = 90 if edges else 46
+    gap = (60 if n > 4 else 90) if edges else 46
     w = min(230, (980 - gap * (per - 1)) // per)
     left = (1000 - (w * per + gap * (per - 1))) / 2 + w / 2
     for i, t in enumerate(names):
@@ -85,6 +85,9 @@ def seq(lines):
     for k, (a, b, label) in enumerate(msgs):
         y, a, b = 185 + k * gap, int(a), int(b)
         color = "#2563EB" if b > a else "#16A34A"
+        if a == b:
+            out += note(xs[a], y - 4, f"{k + 1}. {label}", 18, color, 700)
+            continue
         out += arr(xs[a], y, xs[b], y, color=color)
         out += note((xs[a] + xs[b]) / 2, y - 9, f"{k + 1}. {label}", 18, color, 700)
     return out
