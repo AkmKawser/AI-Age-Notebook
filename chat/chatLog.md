@@ -6329,3 +6329,13 @@ This file records the chronological session log of all user requests, architectu
     - **Statuses**: `58` `Written` · `46` `Doc Created` · `10` `Migrated` · `135` `Planned`
   - Re-exported `System Design — Master Outline & Document Directory.docx` (`52.1 KB`, `Rule 90`).
 - **Agent Response**: Shared the full verified audit summary and clickable doc/`.docx` links.
+
+
+### 2026-12-22 — Renamed `Projects` → `Case Studies`, `Project Plan` → `Case Study Plan` & Synced Master Outline
+- **User Request**: Rename the `Projects` folder and its 4 projects to `Case Studies`, `Project Plan` to `Case Study Plan`, and `Projects` Overview to `Case Studies - Overview`.
+- **Agentic Log**:
+  - Renamed Google Doc `17Y_gEChR1se75zkflVool1hzxDBDVDODMGz7ILEYgc4` → **`0.0 Case Studies - Overview`** and replaced internal references (`Projects - Overview`, `Project Plan`, `3. Projects`, `Project 1–4`).
+  - Renamed Google Doc `1VE7eR9Z57pQ1u7OEiio-O_lOhdTfR_vB7tLvHPCS_v0` → **`Case Study Plan`** and replaced internal references (`Project Plan`, `Project 1–4`).
+  - Updated Master Outline (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`, tab `t.avot8g27g9t9`): `0.0 Projects - Overview` → `0.0 Case Studies - Overview`, `3. Projects` → `3. Case Studies`, `Project Plan` → `Case Study Plan`, `Project folder` → `Case Studies folder`, `P1 FoodTown` → `Case Study 1: FoodTown`, `P2 to P14` → `Case Studies 2 to 14`, `home project` → `home case study`.
+  - Noted that Drive folder renames (`3. Projects` `1XC3IeGRNmlFcJrBvbvqYcysurnk25cOh` and `Project 1–4` subfolders) require `kawserreading@gmail.com` Drive UI/browser access (since `gdrive` CLI is signed into `akmkawserog@gmail.com`).
+- **Agent Response**: Confirmed all Google Docs and Master Outline updates are live, and listed the Drive folder rename note cleanly.
