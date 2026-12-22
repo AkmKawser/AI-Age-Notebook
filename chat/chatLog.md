@@ -6505,3 +6505,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: "You are not following any of the updated rules of universal rules."
 - **Agentic Log**: Stopped publishing. Read chat/universal_rules.md in full. Compared the Networking batch with it: compact self-made format instead of the Rule 105 22-step format, 2 to 4 diagrams instead of 10 or more, no Diagram Description blocks, no Rule 101 banner, no blue definitions, yellow highlights or numbered inline citations, no physical-nature opening or picture, images below the Rule 86 width, quality gate not run. Saved the correction to memory.
 - **Agent Response**: Admitted the failure, listed the gaps and the state of the published documents, and proposed to rebuild 0.0.1 to the rules as a sample for approval before the other notes.
+
+### 2026-12-23 — Universal Rules gate and watcher (Rule 110)
+- **User Request**: Create a watcher that always checks the latest universal rules and updates accordingly, check the watchers, and make sure no agent adds notes unless the universal rules are set and followed. (Asked in Bengali.)
+- **Agentic Log**: Checked the two running watchers. Added engine/scripts/rules_gate.py (watcher, note check, Claude Code hook), hooks in the project .claude/settings.json of System-Design and Claude Code Projects, Rule 110 with its Rule 77 registry row, instructions in CLAUDE.md and AGENTS.md, and the startup line. Started the watcher. Tested: old 0.0.1 fails with 10 problems, unread and unchecked uploads are blocked, a passing file is allowed.
+- **Agent Response**: Reported what is blocked, what cannot be blocked (other tools, browser edits, rules that need human judgement) and that the hooks apply to new sessions.

@@ -2,4 +2,5 @@
 $repo = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 Start-Process pythonw -ArgumentList "`"$repo\engine\scripts\watch_universal_rules.py`"" -WindowStyle Hidden
 Start-Process pythonw -ArgumentList "`"$repo\engine\scripts\watch_github_autopush.py`"" -WindowStyle Hidden
-Write-Output "Started watch_universal_rules.py and watch_github_autopush.py (single-instance locked)."
+Start-Process pythonw -ArgumentList "`"$repo\engine\scripts\rules_gate.py`" --watch" -WindowStyle Hidden
+Write-Output "Started watch_universal_rules.py, watch_github_autopush.py and rules_gate.py --watch (single-instance locked)."

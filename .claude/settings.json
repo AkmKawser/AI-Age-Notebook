@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*__(create_file|update_doc)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/USER/Documents/.MYGITHUB/System-Design/engine/scripts/rules_gate.py\" hook"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/USER/Documents/.MYGITHUB/System-Design/engine/scripts/rules_gate.py\" hook"
+          }
+        ]
+      }
+    ]
+  }
+}
