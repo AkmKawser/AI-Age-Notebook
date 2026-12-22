@@ -1,0 +1,302 @@
+TITLE: 0.0.2 Signals and Media: Bits, Cables, Radio and Speed
+SUB: Networking, Beginner level. How a 0 or 1 really travels.
+## 1
+In real life: this topic is about physical things (hardware). A copper cable is a bundle of thin twisted wires, a fibre cable is a hair-thin strand of glass, and Wi-Fi is radio waves from a chip and an antenna. You can hold the first two in your hand, and your phone contains the third [1].
+@flow d1 | What the three kinds of path look like
+  Copper cable: electric pulses > Glass fibre: flashes of light > Radio antenna: waves in air
+  bottom: Same bits, three physical forms
+  how: Look at the three boxes from left to right. Each names a real object and what moves inside it.
+  desc: The first box is the copper cable you plug into a router, and it carries changes of voltage. The second box is glass fibre, the thin strand used by providers for long distance, and it carries light. The third box is the radio antenna in your phone or router, which sends waves through the air. First, the arrows do not mean that data must pass through all three; they line the three choices up side by side. Without it: with no physical path, the bits stay inside the computer. Takeaway: every network ends in something physical.
+A computer stores everything as bits (a bit is one 0 or one 1). The trouble is that a bit is only an idea until something physical carries it. That is, you cannot push the number 1 down a wire; you can only change something that the other end can notice.
+For example, imagine shouting a secret number to a friend across a noisy street. You must agree how each digit sounds, how fast you speak and how loud. In other words, the two sides need a shared way to turn information into a physical event and back again.
+Without that agreement, the receiver sees only a wiggle of voltage and cannot tell where one bit ends and the next begins. By this I mean that a perfect cable is useless if the timing is not shared.
+A signal solves this. ==A signal is a physical change that stands for bits.== The sender changes voltage, light or radio waves in an agreed pattern, and the receiver reads the pattern back.
+This topic also answers a question you meet every week: why is my connection slow? The answer is rarely one number. That is, a link can be wide but long, or short but crowded, and each problem has a different cure.
+@seq d2 | Turning bits into a signal and back
+  actors: Sender card; The wire; Receiver card
+  0>1 bits 1 0 1 1 become pulses
+  1>2 pulses arrive, a little weaker
+  2>2 rebuild bits 1 0 1 1
+  how: Read from top to bottom. The sender is on the left, the wire in the middle and the receiver on the right.
+  desc: The sender card is the hardware that turns bits into physical changes. The wire is the medium (the material the signal moves through). The receiver card turns the changes back into bits. First, the sender converts the bits. Second, the pulses cross the wire and lose some strength. Third, the receiver decides for each moment whether it saw a 0 or a 1. Without it: the receiver could not make sense of the voltage. Takeaway: bits are sent as physical changes and must be decoded.
+## 2
+Think of a road that carries delivery vans. The vans are your data, and the road is the medium. That is, what the road is made of and how wide it is decide what traffic can do.
+First, the number of lanes is like bandwidth (how much data the path can carry each second). A six-lane road can move many more vans each minute than a single lane.
+Second, the length of the road is like latency (the time one item takes to arrive). Adding lanes does not make the road shorter. In other words, ==a wide road to a far city is still a long drive==.
+Third, a traffic jam is like congestion, when more vans arrive than the road can carry. They wait in a queue, and some delivery slots are missed.
+Fourth, a van that breaks down and never arrives is like packet loss. For example, the shop notices the missing parcel and asks for it again, which costs more time.
+Finally, if vans arrive sometimes early and sometimes late, the warehouse cannot plan. That unevenness is jitter (changes in delay from one item to the next).
+@cols d3 | Road words and network words
+  Road: number of lanes; length of the road; traffic jam; lost van; uneven arrivals
+  Network: bandwidth; latency; congestion; packet loss; jitter
+  how: Read across each row. The left box and the right box in the same row mean the same kind of thing.
+  desc: The left column names things on a road and the right column names the matching network idea. First, lanes match bandwidth. Second, length matches latency. Third, a jam matches congestion, a lost van matches packet loss and uneven arrivals match jitter. Without it: people use the single word speed for five different things and fix the wrong one. Takeaway: ask which of the five is hurting.
+Where the analogy stops: vans are driven one by one, while a cable sends billions of bits each second. A lost van is also a rare disaster, but losing a few packets is normal on the Internet. That is, networks are built to expect loss.
+## 3
+Learn these words first. They appear in every later note about speed, so it pays to fix them now [2]. That is, you will not need to look them up again.
+|Word|Plain meaning|Example|
+|Bit|One 0 or 1|The smallest unit of data|
+|Byte|8 bits|One English letter|
+|Signal|A physical change that stands for bits|A voltage step, a light flash|
+|Medium|The material the signal moves through|Copper, glass, air|
+|Bandwidth|Highest amount of data per second a link can carry|100 Mbps|
+|Throughput|Amount you actually receive per second|72 Mbps on a 100 Mbps link|
+|Latency|Time for data to get from one end to the other|20 ms|
+|Round-trip time|Time to go there and back|40 ms|
+|Jitter|Change in latency between packets|18 ms, then 45 ms|
+|Loss|Share of packets that never arrive|1 in 100|
+Notice the units. Mbps means megabits per second (millions of bits), while MB/s means megabytes per second (millions of bytes). For example, a 100 Mbps link moves at most about 12.5 megabytes each second.
+Notice also that ms means millisecond (one thousandth of a second). In other words, 200 ms is one fifth of a second, which a person can feel.
+## 4
+In real life: the cable and the antenna are hardware, while the rules for turning bits into signals are carried out by a chip on the network card (a small circuit called the PHY, short for physical layer). You can touch the card, but you cannot see the pattern it sends.
+Why this matters so much: every limit in a network starts here. A design that ignores distance or link capacity can be perfect on a whiteboard and unusable in real life [2]. That is, ==physics sets the floor, and software can only work above it==.
+A signal is ==a physical quantity that the sender changes so that the receiver can recover bits==. By this I mean that something measurable, such as voltage, light intensity or a radio wave, is moved in an agreed pattern.
+First, there is encoding. The sender and receiver agree which pattern stands for which bits. A simple scheme uses a high level for 1 and a low level for 0. Real schemes add extra transitions so that the receiver can keep its clock in step, and they often carry several bits in one change. That is, one wiggle of the wave can stand for more than one bit.
+Second, there is the medium. Copper carries electrical changes and is cheap, but it weakens over distance and picks up electrical noise. Fibre carries light inside glass, travels very far with little loss and ignores electrical noise. Radio needs no cable, but walls, distance and other transmitters disturb it. In other words, each medium trades cost, reach and reliability.
+Third, there is noise (unwanted change that gets mixed into the signal). The stronger the noise compared with the signal, the harder it is to tell the bits apart. The signal-to-noise ratio measures this, and Shannon showed that it limits how many bits any channel can carry [5]. Why does that matter? Because no clever hardware can beat that limit.
+Fourth, there are four parts of delay. Transmission delay is the time to push all the bits onto the link. Propagation delay is the time for the signal to cross the distance. Processing delay is the time a device takes to read the address. Queueing delay is the time spent waiting behind other packets. That is, total latency is the sum of four different things.
+Fifth, throughput is what you really get. It is always equal to or lower than the bandwidth of the slowest link on the path, because headers, waiting and resending take their share. In other words, ==the number on the advert is a ceiling, not a promise==.
+What this is NOT: bandwidth is not speed of travel, because a wider link does not make a signal cross the ocean faster. Signal strength is not data rate, although a weak signal often forces a slower rate. And a medium is not a protocol; the medium is the stuff, and the protocol is the agreement.
+@flow d4 | From bits to signal to bits
+  Bits > Encoder > Medium > Decoder > Bits
+  edges: group; send; arrive; read
+  bottom: Noise and distance attack the middle step
+  how: Follow the arrows from left to right.
+  desc: Bits are the data inside the sender. The encoder (the part that maps bits to a pattern) creates the signal. The medium carries it. The decoder turns the signal back into bits, and the final box holds the received data. First, bits are grouped. Second, the pattern is sent. Third, it arrives weaker and noisier. Fourth, it is read. Without it: a missing decoder leaves only meaningless wiggles. Takeaway: every link is encode, carry, decode.
+* Bandwidth is how much per second, latency is how long one trip takes, and neither can replace the other.
+## 5
+We now build a link from nothing and add one improvement each time something hurts. That is, you will see why each part of this note exists.
+Stage 1 is a single wire. The sender raises the voltage for a 1 and lowers it for a 0. It works across a desk.
+@flow d5 | Stage 1, one wire and two voltage levels
+  Sender: high = 1, low = 0 > Short wire > Receiver
+  how: Read left to right across the single wire.
+  desc: The sender sets the voltage, the short wire carries it and the receiver measures it. First, a high level means 1. Second, a low level means 0. Without it: there is no way to move even one bit. Takeaway: a link can start as simply as two levels.
+Stage 2 makes the wire long. The signal fades and noise creeps in, so a 1 may be read as 0. To fix this, copper cables twist the wires in pairs to cancel noise, and receivers add checks that reject damaged data. For example, ordinary Ethernet copper is limited to 100 metres per segment.
+Stage 3 needs a whole city. Copper cannot reach, so we change the medium to glass fibre and send light. In other words, when a medium hits its limit, the design changes the medium rather than pushing harder.
+@cols d6 | What each stage fixes
+  Short wire: cheap and simple; fails over distance
+  Twisted copper: resists noise; reaches about 100 m
+  Glass fibre: reaches many kilometres; ignores electrical noise
+  Radio: needs no cable; shares the air
+  how: Read each column from the top. The first line under each heading is its strength, and the second is the price or reach.
+  desc: Each column is one stage of the buildup. The short wire is the starting point. Twisted copper improves noise resistance. Fibre improves distance. Radio removes the cable. First, each new column solves a weakness of an earlier one. Without it: one medium would have to serve every distance, and none can. Takeaway: choose the medium by distance, cost and movement.
+Stage 4 is a person who walks around. A cable is now impossible, so we use radio and accept that the air is shared with neighbours. That is, mobility is bought with interference and variable speed.
+## 6
+Signals and media sit at the bottom of every design. That is, everything you draw above them inherits their limits.
+|Design level|What you decide|Example question|
+|Requirements|The delay and volume users accept|Must video start within two seconds?|
+|High-level design (current focus)|Where servers and users are, and how far apart|Do we need a second region?|
+|Application architecture|How many round trips each action makes|Can two calls become one?|
+|Low-level design|Buffer sizes, timeouts, compression|How long do we wait for a reply?|
+Your current level is the big picture. For example, placing a server in another continent adds more than 100 milliseconds to each round trip, and no code change can remove it.
+In other words, choosing a location is choosing a latency. A designer who knows this counts round trips before writing any code.
+## 7
+These are the parts of one link from one device to another [1]. That is, when a link misbehaves, the fault lies in one of them.
+|Part|Hardware or software|Its job|If it fails|
+|Network card (PHY)|Hardware|Turns bits into signals and back|No signal at all|
+|Connector or antenna|Hardware|Joins the card to the medium|Intermittent loss|
+|Medium|Copper, glass or air|Carries the signal|Link down or errors|
+|Repeater or amplifier|Hardware|Rebuilds a weak signal for longer reach|Far end unreachable|
+|Driver|Software|Controls the card for the operating system|Card not seen|
+The physical parts wear out. For example, a cable bent sharply or a dusty fibre connector can cause errors that look like a software bug.
+In other words, ==always check the cable first when errors are random==. It takes one minute and saves hours.
+## 8
+Here is the journey of one small message across a link. That is, we watch every part do its work in order.
+Step 1: the operating system hands a block of bytes to the driver. The driver places it where the card can read it.
+Step 2: the card adds a start pattern so that the receiver can lock its clock. For example, a short repeating sequence tells the other side where the data begins.
+Step 3: the card encodes the bits and drives the medium. The time this takes is the transmission delay.
+Step 4: the signal crosses the distance. In other words, this is the propagation delay, and it depends only on length and material.
+Finally, the receiving card decodes the signal, checks the block for damage and passes it upward. A damaged block is thrown away, and a higher layer decides whether to send it again.
+@down d7 | The journey of one block across a link
+  Driver hands over bytes > Card adds a start pattern > Card encodes and sends > Signal crosses the medium > Far card decodes and checks
+  how: Read from the top box to the bottom box.
+  desc: The driver is software that feeds the card. The card adds the start pattern so both clocks agree. Encoding turns bits into the physical pattern. The medium carries it across the distance. The far card decodes and checks. First, software prepares. Second, hardware sends. Third, hardware receives and verifies. Without it: with no start pattern, the receiver cannot find the first bit. Takeaway: each step adds a little delay.
+## 9
+Take a video call with a colleague in another country. That is, one ordinary action depends on every number in this note.
+|Word you need|Meaning in this example|
+|Frame of video|One picture, cut into several packets|
+|Buffer|A small waiting area that evens out arrivals|
+|Codec|Software that shrinks and restores sound and picture|
+Step 1: your camera makes pictures, and the codec shrinks them so that they fit your upload bandwidth. You see your own preview at once.
+Step 2: the packets travel by radio to your router, then by fibre or copper to your provider. Step 3: they cross long fibres, perhaps under the sea, which adds most of the latency.
+Step 4: the other side waits a few tens of milliseconds in a buffer, so that late packets can catch up, then shows the picture. This is a typical simplified design, not one company's internal system.
+Without it: with no buffer, jitter would make the voice stutter. With it: the voice is smooth at the cost of a little extra delay.
+Real products doing these jobs include home Wi-Fi routers, provider fibre and calling apps such as Zoom or Google Meet. Their internal designs differ and are not all public.
+What to notice: First, ==a call cares more about latency and jitter than about huge bandwidth==; that is, a small steady stream matters. Second, a lost packet is often skipped, not resent; in other words, late audio is useless. Third, the buffer trades delay for smoothness; by this I mean there is no free fix.
+@seq d8 | One second of speech in a video call
+  actors: Your laptop; Network; Friend's laptop
+  0>1 packets leave every 20 ms
+  1>2 arrive 40, 70, 45 ms later
+  2>2 buffer evens them out
+  2>2 play smooth audio
+  how: Read from top to bottom and watch the different arrival times.
+  desc: Your laptop makes packets at a steady rate. The network carries them with different delays. Your friend's laptop collects them in a buffer and plays them evenly. First, packets leave on time. Second, they arrive unevenly, which is jitter. Third, the buffer hides it. Without it: the voice would break up. Takeaway: smoothness is created at the receiving end.
+## 10
+You use these ideas whenever something must arrive on time or in volume. That is, almost every performance discussion begins here.
+|Situation|The number that matters most|Why|
+|Video call or game|Latency and jitter|People feel delay and unevenness|
+|Large file backup|Bandwidth and throughput|The total time depends on volume|
+|Loading a web page|Latency|Many small round trips add up|
+|Sensor in a field|Range and power|The radio must reach and save battery|
+|Data centre links|Bandwidth and loss|Huge flows between machines|
+You can recognise the topic by its complaints: the call breaks up, the download is slow, the page hangs. For example, a slow page on a fast line usually means too many round trips.
+It is not the main tool when the delay comes from your own code. In other words, measure first, because a slow database query will not improve with a faster cable.
+## 11
+Operating systems and network cards hide most of the signal work. That is, you see only its effects, through counters and tools.
+First, the two ends of a cable negotiate the best speed both support. This is called auto-negotiation, and it happens in a fraction of a second when you plug in.
+Second, a Wi-Fi radio changes its data rate as the signal gets weaker. For example, walking into the next room can drop the rate sharply although the bars still look fine.
+Third, the card counts errors, such as damaged frames. A growing error counter points to a bad cable, a bad connector or interference.
+Fourth, the operating system reports the link speed. In other words, you can read the ceiling of your first link, but the slowest link along the whole path still decides your throughput.
+On Windows, the command Get-NetAdapter shows each adapter with its link speed. On Linux, the tool ethtool does a similar job. Please verify the options on your own version.
+@flow d9 | What the card and system report
+  Cable plugged in > Speed negotiated > Frames sent > Errors counted > You read the counters
+  how: Follow the arrows in order.
+  desc: The boxes show events inside one computer. Plugging in starts negotiation. The agreed speed limits the link. Frames are then sent, and damaged ones are counted. You read these counters with a tool. First, the hardware decides the speed. Second, it records trouble. Without it: a bad cable would be invisible. Takeaway: counters are the cheapest diagnosis.
+## 12
+You can measure latency from a few lines of Python. That is, you time how long a connection takes to open, which costs one round trip.
+```
+# measure_rtt.py
+import socket, time
+
+def connect_time(host, port=443):
+    start = time.perf_counter()
+    with socket.create_connection((host, port), timeout=3):
+        pass
+    return (time.perf_counter() - start) * 1000
+
+times = [connect_time("example.com") for _ in range(5)]
+print("min", round(min(times)), "ms")
+print("max", round(max(times)), "ms")
+print("jitter", round(max(times) - min(times)), "ms")
+```
+Line 4 to 8: the function starts a clock, opens a TCP connection to port 443 (the web's secure port) and returns the elapsed time in milliseconds. The timeout stops it from hanging.
+Line 10 to 13: the program measures five times. The smallest value is close to the true network round trip, and the spread between smallest and largest gives a rough idea of jitter.
+Using it: run python measure_rtt.py. You should see three numbers. That is, a near server might show about 10 to 30 ms and a far one well over 100 ms, although your own values will differ.
+@seq d10 | What the script times
+  actors: Your script; Server
+  0>1 start clock, ask to connect
+  1>0 server says yes
+  0>0 stop clock
+  0>0 repeat 5 times
+  how: Read from top to bottom. The clock runs between the first and second arrows.
+  desc: Your script is on the left and the server on the right. First, the clock starts and a connection request leaves. Second, the answer returns. Third, the clock stops. Fourth, the steps repeat so that one unlucky result does not mislead. Without it: you would be guessing at the delay. Takeaway: one round trip can be measured from any program.
+## 13
+Links fail in their own ways, and each leaves a clue. That is, the symptom tells you where to look.
+|What fails|What you see|Safe reaction|
+|Cable unplugged|Link down|Check both ends and the lights|
+|Damaged cable or connector|Errors and resends|Swap the cable first|
+|Weak Wi-Fi|Speed drops, jitter rises|Move closer or add an access point|
+|Full link|High delay and loss|Find the heavy flow, add capacity|
+|Far server|Every request slow|Put copies closer to users|
+==Change one thing at a time when you test a link.== Otherwise you cannot know which change helped. For example, replace only the cable, then measure again.
+Test with numbers, not feelings. Record latency, loss and throughput before and after, at the same time of day. In other words, compare like with like.
+```
+ping -n 20 1.1.1.1        (Windows: latency, loss and spread)
+tracert example.com       (the hops on the way)
+Get-NetAdapter            (link speed of your adapters)
+```
+The first command sends twenty small messages and reports the average delay and how many were lost. By this I mean it gives you latency, loss and a hint of jitter at once.
+@flow d11 | Finding the weak link
+  Check lights and cable > Check link speed > Ping your router > Ping far host > Compare numbers
+  how: Start at the left and stop at the first step that looks wrong.
+  desc: Each box is one test, ordered from nearest to farthest. The lights show a physical link. The speed shows negotiation. The router ping tests your local path. The far ping tests the rest. First, move right only when a step passes. Without it: you might blame the provider for a loose cable. Takeaway: go from the closest thing outward.
+## 14
+Two delays are worth calculating by hand. That is, simple arithmetic often explains a slow system.
+Transmission delay is size divided by rate. For example, sending 1 megabyte (8 megabits) over a 100 Mbps link takes 8 ÷ 100 = 0.08 seconds, or 80 milliseconds.
+Propagation delay is distance divided by signal speed. Light in fibre moves about 200 kilometres each millisecond, so 6,000 kilometres takes about 30 milliseconds one way. In other words, the ocean costs more than the file in this case.
+The bandwidth-delay product is bandwidth multiplied by round-trip time. It is the amount of data that can be on its way at once. A 100 Mbps link with 100 ms round trip holds 10 megabits, about 1.25 megabytes. That is, a sender that waits for each small reply leaves a long pipe mostly empty.
+Shannon gave the ceiling of a noisy channel: capacity equals bandwidth in hertz times the logarithm, base 2, of one plus the signal-to-noise ratio [5]. By this I mean that more noise always means fewer bits, whatever the equipment.
+@cols d12 | Two delays for a 1 MB file sent 6,000 km
+  Push the bits (transmission): 8 megabits; at 100 Mbps; = 80 ms
+  Cross the distance (propagation): 6,000 km; at 200 km per ms; = 30 ms
+  bottom: A faster link shrinks only the left column
+  how: Compare the two columns from top to bottom.
+  desc: The left column computes the time to push the file onto the link. The right column computes the time for the signal to travel. First, the left result depends on size and rate. Second, the right result depends only on distance. Without it: you might buy bandwidth when distance is the problem. Takeaway: know which delay dominates.
+## 15
+People have sent signals along wires for nearly two centuries. That is, today's cables are the grandchildren of the telegraph [6].
+|Year|What happened|Who or source|
+|1844|Telegraph message over a long wire|Samuel Morse|
+|1948|A mathematical theory of information and channel limits|Claude Shannon [5]|
+|1966|Glass fibre proposed for communication|Charles Kao and George Hockham|
+|1973 to 1976|Ethernet over a shared cable|Robert Metcalfe and David Boggs [4]|
+|1997|First Wi-Fi standard, IEEE 802.11|IEEE [3]|
+The word signal comes from the Latin word signum, meaning a mark or sign. A signal is something that stands for something else.
+Bandwidth originally meant the width of a band of radio frequencies, measured in hertz. Today people also use it for data rate. In other words, the old radio word moved into computing.
+The word medium means the thing in the middle, which fits the cable or air between two devices. Latency comes from the Latin for lying hidden, and it names the hidden waiting time.
+Caution: speed is the most misleading word here, because it mixes up data rate and travel time. Please verify exact dates in the listed sources.
+## 16
+Physical faults tend to appear at the worst hour, and they often look like software problems. That is, check the bottom layer before you rewrite code.
+|Failure|Blast radius|How you notice|Recovery|
+|Fibre cut by digging|A whole site or region|All links on that route drop|Traffic moves to a second route|
+|Failing cable or port|One server|Error counters climb|Replace the part|
+|Congested link|Everything crossing it|Delay and loss rise together|Limit heavy jobs, add capacity|
+|Radio interference|One area|Random slowness|Change channel or use cable|
+|Overheated equipment|Many links on one device|Ports flap on and off|Cool, then replace|
+First, ask whether the link is down or merely sick, because a sick link is harder to see. Second, move traffic to another path if you have one. Third, repair and then measure to confirm.
+==Two cables in the same trench are not two separate paths.== One digger cuts both. For example, real redundancy uses routes that are physically apart.
+A half-broken link is the dangerous case. In other words, a health check that only asks whether the link is up may miss a link that loses one packet in ten.
+@flow d13 | A cut cable and the second route
+  Users > Route A: cut > Route B: separate trench > Data centre
+  bottom: Redundancy is only real if the paths do not share a weak point
+  how: Follow the arrows and notice that route A is marked as cut.
+  desc: Users want to reach the data centre. Route A is the usual fibre, which has been damaged. Route B is a second fibre laid along a different path. First, the failure is noticed. Second, traffic is moved to route B. Third, service continues while route A is repaired. Without it: one accident stops everything. Takeaway: plan the spare path before you need it.
+## 17
+Beginners mix up the speed words, which leads to wasted money. That is, naming the problem correctly is half the fix.
+|Mistake|Why it happens|What is true|
+|More bandwidth always fixes slowness|Adverts speak only of megabits|Latency is a separate limit|
+|Mbps and MB/s are the same|The names look alike|One byte is 8 bits|
+|Full Wi-Fi bars mean full speed|Bars show signal strength|Sharing and noise also matter|
+|Ping measures speed|It returns a time|It measures latency, not throughput|
+|A cable is a cable|They look identical|Categories and damage matter|
+The second row catches many people. For example, a 100 Mbps line downloads at about 12 megabytes per second, not 100.
+In other words, ==divide megabits by eight before you complain to your provider==.
+## 18
+These terms sit close together, so keep them apart. That is, each names a different thing.
+|Term|What it measures or is|Do not confuse with|
+|Bandwidth|The ceiling of a link|What you actually receive|
+|Throughput|What you actually receive|The advertised ceiling|
+|Goodput|Useful data only, without headers and resends|Throughput|
+|Latency|One-way time|Round-trip time|
+|Baud|Signal changes per second|Bits per second|
+For example, a link may report 90 Mbps of throughput while your file grows at only 85 Mbps of goodput, because headers take the rest.
+In other words, the more small packets you send, the larger the share spent on labels instead of content.
+## 19
+Choosing a medium is choosing what you are willing to give up. That is, no medium wins on every point.
+|Medium|Strength|Cost or weakness|Pick it when|
+|Copper|Cheap, carries power to devices|Short reach, electrical noise|Desks, small offices|
+|Fibre|Long reach, very high capacity|Costlier parts, fragile ends|Between buildings and cities|
+|Wi-Fi|No cables, move freely|Shared air, variable speed|Homes, offices, phones|
+|Mobile network|Works almost anywhere|Data limits, higher latency|Travel and remote places|
+|Satellite|Reaches empty regions|Weather and cost; high orbit adds large delay|No other option exists|
+Choose the cheapest medium that meets the distance and delay you need. For example, fibre to every desk is rarely worth it.
+When latency matters, shorten the distance before buying capacity. By this I mean: put the server nearer to the user.
+## 20
+Interviewers like these questions because weak answers mix up the words. That is, use each term exactly.
+|Question|Answer|
+|What is the difference between bandwidth and latency?|Bandwidth is amount per second; latency is time for one item to arrive|
+|Why is throughput below bandwidth?|Headers, waiting, loss and sharing take part of the capacity|
+|Why is fibre used for long distances?|Low loss over distance and no electrical noise|
+|What is jitter and who cares?|Changing delay; calls and games care most|
+|How long to send 1 MB at 10 Mbps?|8 megabits ÷ 10 = 0.8 seconds, plus travel time|
+|What limits a far request?|Propagation delay, set by distance|
+A strong answer shows the arithmetic. For example, say 8 megabits divided by 10 megabits per second, rather than only the result.
+If asked how to speed up a far service, mention moving data closer and making fewer round trips before buying bandwidth.
+## 21
+Answer aloud before reading the answer. That is, you learn more by trying than by rereading.
+|Question|Answer|
+|How many bits are in a byte?|8|
+|Which medium ignores electrical noise?|Glass fibre|
+|A 40 Mbps link downloads how many MB per second at most?|5|
+|Which number does ping report?|Round-trip time|
+|What is jitter?|Variation in delay|
+|Does more bandwidth shorten the distance delay?|No|
+If any answer surprised you, reread the matching step. In other words, step 4 explains the delays and step 14 shows the arithmetic.
+A good final exercise is to run the script from step 12 against two different sites and explain the difference. That is, connect the number you see to distance.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] A. S. Tanenbaum and D. Wetherall, Computer Networks, 5th edition, Pearson, 2011, chapter 2 (the physical layer).
+- [2] J. Kurose and K. Ross, Computer Networking: A Top-Down Approach, 8th edition, Pearson, chapter 1 (delay, loss, throughput).
+- [3] IEEE 802.11 standard family, Wireless LAN (first published 1997).
+- [4] R. Metcalfe and D. Boggs, Ethernet, Communications of the ACM, 1976.
+- [5] C. E. Shannon, A Mathematical Theory of Communication, Bell System Technical Journal, 1948.
+- [6] T. Standage, The Victorian Internet, 1998 (history of the telegraph).

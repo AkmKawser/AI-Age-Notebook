@@ -1,0 +1,204 @@
+"""Turns a plain-text .note file into a 22-step note (.docx) and runs the rules gate.
+
+Usage: python note_md.py <outdir> notes/0.0.2.note [more.note ...]
+
+Format: "TITLE:", "SUB:", then "## N" step markers. One line = one paragraph.
+  |a|b|c|        table rows (first is the header)
+  - item         list item
+  * text         Key idea box
+  ``` ... ```    code box (python blocks starting "# name.py" are syntax-checked)
+  @kind key | Diagram title        then indented lines:  data lines, "bottom:", "how:", "desc:"
+     flow    nodes "A > B > C"; optional "edges: x; y; z"      (left to right, snakes after 4)
+     down    same as flow, top to bottom
+     seq     "actors: A; B; C" then lines "0>1 label"
+     cols    lines "Heading: point; point"
+     layers  lines "Label: box; box; box"
+     star    "center: X" and "leaves: a; b; c"
+"""
+
+import re
+import sys
+import types
+from pathlib import Path
+
+HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[1]))
+import full_lib  # noqa: E402
+import watch_rules_gate as gate  # noqa: E402
+from note_0_0_1 import arr, box, note  # noqa: E402
+
+HEADS = ["The problem it solves", "Real-life analogy", "Before you start: the basics", "The concept in detail",
+         "Concept Buildup: From Zero to Scale", "Where it fits in system design", "The parts", "How the parts cooperate",
+         "Real-world example", "Where you will use it", "What happens inside the tools", "See it in code",
+         "Error handling and testing", "Going deeper", "Origin and why it has this name", "How it breaks at 3 AM",
+         "Common beginner mistakes", "Close relatives", "When to use it and trade-offs",
+         "Questions an interviewer may ask", "Check yourself", "References"]
+COL = [("#2563EB", "#EFF6FF"), ("#16A34A", "#F0FDF4"), ("#7C3AED", "#FAF5FF"), ("#B45309", "#FFFBEB"), ("#0D9488", "#F0FDFA")]
+
+
+def flow(lines, vertical=False):
+    names = [n.strip() for n in lines[0].split(" > ")]
+    edges = [e.strip() for e in lines[1][6:].split(";")] if len(lines) > 1 and lines[1].startswith("edges:") else []
+    n, out, pos = len(names), "", []
+    if vertical:
+        step = min(100, 440 // n)
+        for i, t in enumerate(names):
+            pos.append((500, 108 + i * step))
+            out += box(500, 108 + i * step, t, 600, min(74, step - 24), *COL[i % 5])
+        for i in range(n - 1):
+            h = min(74, step - 24) if step - 24 > 74 else 74
+            out += arr(500, pos[i][1] + h / 2, 500, pos[i + 1][1] - h / 2, edges[i] if i < len(edges) else "", label_dx=20)
+        return out
+    per = 4 if n > 4 else n
+    rows = (n + per - 1) // per
+    gap = 90 if edges else 46
+    w = min(230, (980 - gap * (per - 1)) // per)
+    left = (1000 - (w * per + gap * (per - 1))) / 2 + w / 2
+    for i, t in enumerate(names):
+        r, c = divmod(i, per)
+        c = per - 1 - c if r % 2 else c
+        x, y = left + c * (w + gap), 300 - (rows - 1) * 95 + r * 190
+        pos.append((x, y))
+        out += box(x, y, t, w, 110, *COL[i % 5])
+    for i in range(n - 1):
+        (x1, y1), (x2, y2) = pos[i], pos[i + 1]
+        label = edges[i] if i < len(edges) else ""
+        if y1 == y2:
+            d = 1 if x2 > x1 else -1
+            out += arr(x1 + d * (w / 2 + 3), y1, x2 - d * (w / 2 + 3), y2, label, label_dy=-68 if label else None)
+        else:
+            out += arr(x1, y1 + 58, x2, y2 - 58, label, label_dx=20)
+    return out
+
+
+def seq(lines):
+    actors = [a.strip() for a in lines[0][7:].split(";")]
+    msgs = [re.match(r"(\d+)>(\d+)\s+(.*)", m).groups() for m in lines[1:]]
+    n = len(actors)
+    xs = [130 + i * 740 / max(1, n - 1) for i in range(n)]
+    gap = min(70, 350 // len(msgs))
+    out = ""
+    for i, a in enumerate(actors):
+        out += f'<line x1="{xs[i]}" y1="140" x2="{xs[i]}" y2="525" stroke="#CBD5E1" stroke-width="3" stroke-dasharray="7 7"/>'
+        out += box(xs[i], 106, a, min(230, 700 // n + 30), 74, *COL[i % 5])
+    for k, (a, b, label) in enumerate(msgs):
+        y, a, b = 185 + k * gap, int(a), int(b)
+        color = "#2563EB" if b > a else "#16A34A"
+        out += arr(xs[a], y, xs[b], y, color=color)
+        out += note((xs[a] + xs[b]) / 2, y - 9, f"{k + 1}. {label}", 18, color, 700)
+    return out
+
+
+def cols(lines):
+    data = [(h.strip(), [p.strip() for p in rest.split(";")]) for h, rest in (ln.split(":", 1) for ln in lines)]
+    n, out = len(data), ""
+    w = (980 - 20 * (n - 1)) / n
+    rows = max(len(p) for _, p in data)
+    step = min(96, 370 // rows)
+    for i, (head, points) in enumerate(data):
+        x = 10 + i * (w + 20) + w / 2
+        out += box(x, 106, head, w, 74, *COL[i % 5])
+        for j, point in enumerate(points):
+            out += box(x, 160 + step / 2 + j * step, point, w, max(74, step - 10), "#94A3B8", "#F8FAFC")
+    return out
+
+
+def layers(lines):
+    data = [(h.strip(), [p.strip() for p in rest.split(";")]) for h, rest in (ln.split(":", 1) for ln in lines)]
+    out, step = "", min(112, 440 // len(data))
+    for i, (label, cells) in enumerate(data):
+        y = 70 + step / 2 + i * step
+        out += box(100, y, label, 180, max(74, step - 14), "#475569", "#F1F5F9")
+        w = (780 - 12 * (len(cells) - 1)) / len(cells)
+        for j, cell in enumerate(cells):
+            out += box(210 + j * (w + 12) + w / 2, y, cell, w, max(74, step - 14), *COL[i % 5])
+    return out
+
+
+def star(lines):
+    center, leaves = lines[0].split(":", 1)[1].strip(), [p.strip() for p in lines[1].split(":", 1)[1].split(";")]
+    spots = {3: [(160, 160), (840, 160), (500, 470)], 4: [(160, 150), (840, 150), (160, 450), (840, 450)],
+             5: [(500, 110), (850, 240), (730, 460), (270, 460), (150, 240)],
+             6: [(160, 130), (840, 130), (880, 300), (840, 470), (160, 470), (120, 300)]}[len(leaves)]
+    out = "".join(f'<line x1="500" y1="300" x2="{x}" y2="{y}" stroke="#94A3B8" stroke-width="3"/>' for x, y in spots)
+    out += box(500, 300, center, 240, 110, "#B45309", "#FFFBEB")
+    for i, ((x, y), t) in enumerate(zip(spots, leaves)):
+        out += box(x, y, t, 220, 96, *COL[i % 5])
+    return out
+
+
+KINDS = {"flow": flow, "down": lambda ls: flow(ls, True), "seq": seq, "cols": cols, "layers": layers, "star": star}
+
+
+def parse(path: Path):
+    lines = path.read_text(encoding="utf-8").split("\n")
+    meta, steps, diagrams, blocks, i = {}, [], {}, None, 0
+    while i < len(lines):
+        ln = lines[i]
+        if ln.startswith(("TITLE:", "SUB:")):
+            k, v = ln.split(":", 1)
+            meta[k] = v.strip()
+        elif ln.startswith("## "):
+            n = int(ln[3:])
+            assert n == len(steps) + 1, f"{path.name}: step {n} out of order"
+            blocks = []
+            steps.append((f"{n}. {HEADS[n - 1]}", blocks))
+        elif ln.startswith("```"):
+            j = lines.index("```", i + 1)
+            code = "\n".join(lines[i + 1:j])
+            if re.match(r"# \w+\.py", code):
+                compile(code, path.name, "exec")
+            blocks.append(("code", code))
+            i = j
+        elif ln.startswith("@"):
+            kind, key, title = re.match(r"@(\w+) (\w+) \| (.*)", ln).groups()
+            data, extra = [], {}
+            while i + 1 < len(lines) and lines[i + 1].startswith("  "):
+                i += 1
+                item = lines[i].strip()
+                m = re.match(r"(bottom|how|desc):\s*(.*)", item)
+                if m:
+                    extra[m[1]] = m[2]
+                else:
+                    data.append(item)
+            body = KINDS[kind](data)
+            if "bottom" in extra:
+                body += note(500, 528, extra["bottom"], 20, "#1E293B", 700)
+            diagrams[key] = (body, title, extra["how"], extra["desc"])
+            blocks.append(("fig", key))
+        elif ln.startswith("|"):
+            rows = []
+            while i < len(lines) and lines[i].startswith("|"):
+                rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
+                i += 1
+            assert len({len(r) for r in rows}) == 1, f"{path.name}: ragged table {rows[0]}"
+            blocks.append(("table", rows[0], rows[1:]))
+            continue
+        elif ln.startswith("- "):
+            blocks.append(("list", [ln[2:]]))
+        elif ln.startswith("* "):
+            blocks.append(("key", ln[2:]))
+        elif ln.strip():
+            blocks.append(ln.strip())
+        i += 1
+    name = re.sub(r'[\\/:*?"<>|]', "", meta["TITLE"].split(":")[0]).strip()
+    return types.SimpleNamespace(TITLE=meta["TITLE"], SUBTITLE=meta["SUB"], FILE=f"{name}.docx", DIAGRAMS=diagrams, STEPS=steps)
+
+
+def main():
+    out = Path(sys.argv[1])
+    files = [Path(f) for f in sys.argv[2:]]
+    for k, f in enumerate(files, 1):
+        mod = parse(f)
+        marks = f.read_text(encoding="utf-8").count("==") // 2
+        assert marks >= 8, f"{f.name}: only {marks} yellow highlights (Rule 58 needs 8 to 12)"
+        path = full_lib.build(mod, out / f.stem)
+        ok = gate.run_check(path, "concept") == 0
+        print(f"[{'#' * (20 * k // len(files)):-<20}] {k}/{len(files)} {path}")
+        if ok:
+            print(f"UPLOAD sha256:{gate.file_hash(path)}:{path.as_posix()}")
+
+
+if __name__ == "__main__":
+    main()

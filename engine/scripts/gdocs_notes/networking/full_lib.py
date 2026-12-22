@@ -160,6 +160,9 @@ class Note:
         tblPr.append(margins)
         for col, w in zip(t._tbl.tblGrid.findall(qn("w:gridCol")), widths):
             col.set(qn("w:w"), str(w))
+        t.rows[0]._tr.get_or_add_trPr().append(el("w:tblHeader"))
+        for row_ in t.rows:
+            row_._tr.get_or_add_trPr().append(el("w:cantSplit"))
         for i, row in enumerate([head] + rows):
             for j, value in enumerate(row):
                 c = t.cell(i, j)
