@@ -1,0 +1,15 @@
+# What a beginner must learn from 0.23 (Rule 118); merge of old 0.4 and 0.4a
+FROM: NGINX documentation, HTTP Load Balancing and ngx_http_proxy_module; HAProxy Configuration Manual; RFC 9110 on intermediaries; RFC 9293 on the receive window
+MAIN: dm
+Reverse proxy | Who does a reverse proxy act for, and what does it do? | both
+Forward proxy | Who does a forward proxy act for? | explain
+Load balancer | What does a load balancer do? | both
+Layer 4 | What can a layer 4 balancer see and what can it not see? | both
+Layer 7 | What can a layer 7 balancer use to choose? | both
+Round robin | How does round robin pick a server? | explain
+Least connections | When is least connections better than taking turns? | explain
+Consistent hashing | What does consistent hashing keep the same? | explain
+Health check | What is a health check and what happens without it? | both
+Sticky session | What does a sticky session do, and what is its price? | explain
+Buffer | What is a proxy buffer and who does it help? | both
+Backpressure | What happens when the buffer is full? | explain

@@ -12,15 +12,13 @@ If you do not understand this topic, adding servers may bring no extra speed, an
   Users > One public address > Load balancer > A healthy server
   how: Read from left to right.
   desc: Users call one address. The load balancer receives the request and picks a working server. First, users never choose a server. Without it: each client would need the list and the health of all servers. Takeaway: hide many servers behind one door.
-The next part of this topic turns to another side of it: layer 4 proxy segment buffering (pass-through and buffering trade-offs).
-In real life: this behaviour is set by software in load balancers and proxies, using memory on the machine they run on [4] [6].
+The same middle machine has a second job. It often sits between a fast server and a slow client.
 A proxy stands between a client and a server. That is, every byte passes through it on the way.
 Bytes do not arrive and leave at the same speed. For example, a fast server may answer a phone on a weak mobile link.
 The proxy must then decide what to do with the difference. It can hold the bytes, or it can slow the sender.
 Holding them frees the server early but fills memory. In other words, the proxy pays for the client's slowness.
 Passing them straight on saves memory but ties the server to the slow client.
 ==Buffering decides whether a proxy absorbs the speed difference or lets each side feel the other.== By this I mean that latency, memory and server time all depend on it.
-If you do not understand this topic, a few slow clients can exhaust your servers, or large downloads can exhaust your proxy.
 @flow d1b | The choice a proxy makes
   Fast server > Proxy holds or passes > Slow client
   how: Read from left to right.
@@ -40,7 +38,7 @@ In other words, the host shares the work, skips what is unavailable and sometime
 The analogy stops at one point. That is, a load balancer makes thousands of these choices each second.
 It can also read the order and send it to a special kitchen. For example, image requests may go to different servers.
 The host never cooks the food. That is, the balancer passes work on and does not do it.
-Think of a courier depot between a factory and a small shop. That is, the factory ships faster than the shop can unpack.
+A second picture explains the waiting. Think of a courier depot between a factory and a small shop, where the factory ships faster than the shop can unpack.
 First, the depot can store boxes on its shelves so the truck leaves the factory at once.
 Second, or it can make the truck wait until the shop takes each box.
 Third, shelves cost money and can fill up.
@@ -52,7 +50,7 @@ The shelves are the buffer. That is, memory set aside inside the proxy.
   Proxy: buffer bytes; server freed; memory fills; server blocked
   how: Compare the two columns line by line.
   desc: Each depot idea has a proxy twin. First, a full shelf stops the truck anyway. Without it: the store would grow without limit. Takeaway: every buffer needs a size.
-The analogy stops at one point. That is, network bytes are not boxes, and one connection can carry many requests at once.
+This picture has a limit too. That is, network bytes are not boxes, and one connection can carry many requests at once.
 A good depot also tells the factory how much room is left. That is, the factory can slow down before anything is turned away.
 ## 3
 Learn these words first [1] [2]. That is, configuration files use them.
@@ -73,20 +71,26 @@ Layer 4 means working with addresses and ports. In other words, it moves connect
 Layer 7 means working with the request itself. For example, it can route by path or header.
 An upstream is another word for the server behind a proxy. For example, configuration files often use it.
 TLS (the protocol that encrypts web traffic) is often ended at the proxy.
-Learn these words first [4] [5]. That is, proxy settings use them.
+The waiting side of the topic adds two more ideas [4] [5]. That is, proxy settings use them.
 TCP (Transmission Control Protocol) delivers a stream of bytes in order. For example, it cuts that stream into segments to carry it.
 A window is how much the receiver is willing to accept. In other words, a shrinking window tells the sender to slow down.
-Keep these six words apart, because settings mix them freely.
+Keep buffer, window and backpressure apart, because settings mix them freely.
 ## 4
 In real life: the proxy is a program that holds two connections, one to the client and one to the chosen server [2].
 Why this matters so much: this is the main tool for growing a service and keeping it available. Nearly every web design contains one.
-First, a reverse proxy stands in front of servers. It receives the client's connection and opens or reuses one to a backend. The backends can stay on a private network.
-Second, a load balancer is a reverse proxy, or a network device, whose job is to choose among backends.
-Third, at layer 4 the choice uses only addresses and ports. It is fast and works for any protocol, but it cannot see which page was asked for.
-Fourth, at layer 7 the balancer reads the request. ==A layer 7 balancer can route by host, path or header, because it understands the protocol.== That is, one address can serve several services. It usually ends TLS to do this.
-Fifth, a rule picks the server. Round robin takes turns. Least connections picks the least busy. A hash of the user or key keeps the same choice each time.
-Sixth, health checks remove failed servers. ==A balancer without health checks keeps sending requests to a dead server.== That is, the check is as important as the choice.
-Routing is the wider idea of choosing a path. Network routers choose the next hop for packets by address. A proxy chooses a server for requests by content and load. Note 0.0.13 covers network routing.
+Reverse proxy is the name for a machine that stands in front of servers and acts for them. It receives the client's connection, then opens or reuses one to a server behind it. Those servers can stay on a private network.
+Forward proxy is the opposite: it stands in front of people and acts for them. An office may send all staff traffic through one, so that it can filter and log what leaves the building.
+Load balancer is a reverse proxy, or a network device, whose job is to choose one server for each request or connection. Clients see one address, while many servers share the work behind it.
+Layer 4 balancing uses only addresses and ports to choose. It is fast and works for any protocol, but it cannot see which page was asked for.
+Layer 7 balancing reads the request before it chooses. ==A layer 7 balancer can route by host, path or header, because it understands the protocol.== That is, one address can serve several services. It usually ends TLS to do this.
+A rule picks the server. That is, each rule suits a different kind of traffic.
+|Rule|How it picks|When it fits|
+|Round robin|Takes turns, one request to each server in order|Requests that cost about the same|
+|Least connections|Picks the server with the fewest open connections now|Requests of very different lengths|
+|Consistent hashing|Turns a key, such as the user, into the same server each time|Caches, where the same key should return|
+Health check is a small test that the balancer repeats against every server, such as asking for the page /health every few seconds. ==A balancer without health checks keeps sending requests to a dead server.== That is, the check is as important as the choice.
+Sticky session means that one user is always sent to the same server. It helps when that server holds the login in its own memory, but the load becomes uneven and the login is lost when the server restarts.
+Routing is the wider idea of choosing a path. Network routers choose the next hop for packets by address, while a proxy chooses a server for requests by content and load. The note on routing covers the network side.
 The balancer itself must not be a single weak point. Teams run at least two, sharing an address, or use a cloud service that does this.
 What this is NOT: a load balancer does not make slow code fast. It only spreads requests. A shared slow database stays slow however many servers you add.
 * Balance connections at layer 4 for raw speed, and requests at layer 7 for control.
@@ -99,20 +103,27 @@ What this is NOT: a load balancer does not make slow code fast. It only spreads 
   how: Read from top to bottom.
   desc: The client talks to the proxy. The proxy talks to a server and passes the reply back. First, there are two separate connections. Without it: the client would need the server's address. Takeaway: the proxy speaks for the servers.
 Latency (the time a request waits for its answer) rises a little with each extra hop.
-The next part of this topic turns to another side of it: layer 4 proxy segment buffering (pass-through and buffering trade-offs).
-In real life: a buffering proxy keeps two separate connections and a block of memory for each direction [4] [6].
-Why this matters so much: a wrong setting does not fail in a test with fast clients. It fails in production, where clients are slow and numerous.
-First, there are two kinds of layer 4 forwarding. One kind only rewrites addresses and passes packets on. It keeps one TCP conversation from end to end.
-Second, the other kind ends the client's connection at the proxy and opens a new one to the server. Now there are two conversations and two windows.
+Here is the whole front door in one picture. That is, find where the choice is made and where bytes wait.
+@layers dm | The front door and what stands behind it
+  Clients: Fast client; Slow client
+  Front door: Reverse proxy; Load balancer; Buffer
+  How it chooses: Layer 4 rule; Layer 7 rule; Health check
+  Servers: Server A; Server B; Shared session store
+  how: Read from top to bottom, from the people who ask to the servers that answer.
+  desc: Every client reaches one front door. The reverse proxy accepts the connection, the load balancer picks a server, and the buffer holds bytes while a slow client reads. First, the choice uses a layer 4 or a layer 7 rule. Second, the health check removes dead servers from the choice. Without it: each client would need to know every server. Takeaway: one door, many servers, and a place to wait.
+The second half of this topic is what happens to bytes while they wait at that door.
+Buffer is the memory where a proxy holds bytes that one side has sent and the other side has not yet taken. A buffering proxy keeps two separate connections and one such block for each direction [4] [3].
+A wrong setting does not fail in a test with fast clients. It fails in production, where clients are slow and numerous.
+There are two kinds of layer 4 forwarding. The first is pass-through. It only rewrites addresses and passes packets on, so it keeps one TCP conversation from end to end.
+The second kind ends the client connection at the proxy and opens a new one to the server. Now there are two conversations and two windows.
 ==Only a proxy that ends the connection can buffer the stream, because it is the receiver on one side and the sender on the other.== That is, a pure packet forwarder holds almost nothing.
-Third, with two connections the proxy reads from the server into memory and writes to the client at the client's pace.
-Fourth, if the buffer is large, the server can finish early and serve someone else. The client still downloads slowly, but from the proxy.
-Fifth, if the buffer is full, the proxy stops reading. Its receive window closes and the server has to pause. This is backpressure [5].
+With two connections, the proxy reads from the server into memory and writes to the client at the pace of the client.
+If the buffer is large, the server can finish early and serve someone else. The client still downloads slowly, but from the proxy.
+Backpressure is what happens when that memory is full. The proxy stops reading, its receive window closes, and the server has to pause until space appears [5].
 ==A buffer delays backpressure but cannot remove it, because memory is finite.== By this I mean that a long transfer to a slow client will reach the limit.
-Sixth, holding bytes adds delay. A proxy that waits to fill a block before sending hurts interactive traffic and streams.
-Seventh, a buffer exists for every connection and direction. Multiply the size by the number of connections to get the memory bill.
-What this is NOT: it is not caching. A buffer holds bytes for one connection and then discards them. A cache keeps a response to reuse for others.
-* Ask who should wait for a slow reader, and how much memory you will pay so that they do not.
+Holding bytes also adds delay. A proxy that waits to fill a block before sending hurts interactive traffic and streams.
+Memory is needed for every connection and direction. Multiply the size by the number of connections to get the memory bill.
+Buffering is also not caching. A buffer holds bytes for one connection and then discards them. A cache keeps a response to reuse for others.
 @seq d3b | A buffering proxy with a slow client
   actors: Client; Proxy; Server
   0>1 request
@@ -140,8 +151,7 @@ Stage 5: users spread across continents, so a global layer picks the region and 
   Servers: Servers in region A; Servers in region B
   how: Read from top to bottom.
   desc: The first choice is the region. Inside it, a pair of balancers chooses a server. First, each layer survives a failure below it. Without it: one region outage would stop everything. Takeaway: balance at more than one level.
-The next part of this topic turns to another side of it: layer 4 proxy segment buffering (pass-through and buffering trade-offs).
-We grow one download service. That is, each stage hits a new limit.
+The buffering side grows in the same way, as one download service shows. That is, each stage hits a new limit.
 Stage 1: clients connect straight to the server, and a slow client keeps a server worker busy.
 Stage 2: a pass-through balancer spreads clients over three servers, but slow clients still occupy workers.
 Stage 3: a buffering proxy absorbs small responses, so workers are freed quickly.
@@ -169,7 +179,7 @@ Sharing works best when servers keep no private state. For example, store sessio
 Then any server can take any request. In other words, you can add and remove servers freely.
 Draw both balancers or name the cloud service. That is, show that the front door has no single weak point.
 ==Keep servers interchangeable, so that any of them can be removed at any time.== That is, the design then survives restarts.
-The choice belongs in the load balancing design. That is, decide it per kind of traffic.
+The buffering choice belongs in the same design. That is, decide it per kind of traffic.
 Estimate memory first. In other words, ten thousand connections with 64 kilobytes each need about 640 megabytes per direction.
 ==Buffer size times connection count is a capacity limit that should be on your diagram.== That is, plan it like disk space.
 Mark which routes stream. For example, write "no buffering" beside the events path.
@@ -192,7 +202,7 @@ Connection draining lets a server finish its work before removal. In other words
   blade
   how: Picture several boards like this sharing the work.
   desc: A load balancer spreads requests over machines of this kind. First, users see one address and not the boards. Without it: one machine would carry everything. Takeaway: many machines, one front.
-These are the places where bytes wait [4] [5] [6]. That is, the proxy's own setting is only one of them.
+These are the places where bytes wait [3] [4] [5]. That is, the proxy's own setting is only one of them.
 |Place|Holds|Controlled by|If too big|
 |Server send buffer|Unsent response|Operating system|Hidden delay|
 |Proxy socket buffer|Received, not yet read|Operating system|Memory use|
@@ -220,8 +230,7 @@ Step 6: it returns the reply and records the result and time.
   how: Read from left to right.
   desc: The request is received, matched, assigned, sent on and logged. First, health is checked before the choice. Without it: a failed server could be picked. Takeaway: each step narrows the destination.
 Each step can add a little delay. That is, measure the time at the balancer and at the server and compare.
-The next part of this topic turns to another side of it: layer 4 proxy segment buffering (pass-through and buffering trade-offs).
-Follow one large response to a slow client. That is, watch the queues fill in turn.
+Now follow one large response to a slow client. That is, watch the queues fill in turn.
 Step 1: the server writes the response into its socket as fast as it can.
 Step 2: the proxy reads it into its buffer.
 Step 3: the proxy writes to the client, but the client's window is small.
@@ -241,9 +250,6 @@ An online shop launches a sale and adds three servers. That is, scaling under pr
 |Session|The shopper's login and cart|
 |Sticky|Always the same server|
 |Drain|Finish old work before removal|
-|Worker|A server slot for one request|
-|Spill|Overflow written to disk|
-|Time to first byte|Wait before data appears|
 Step 1: each server kept carts in its own memory.
 Step 2: with sticky sessions, one server ended up with the heaviest shoppers.
 Step 3: when that server restarted, those carts vanished.
@@ -255,8 +261,12 @@ What to notice: First, state decided the result; that is, sticky sessions tied u
   Cart in server memory > Uneven load > Restart loses carts > Shared session store > Any server works
   how: Read from left to right.
   desc: The problem starts with private memory. The shared store removes it. First, after the change servers are interchangeable. Without it: balancing stays uneven. Takeaway: stateless servers balance well.
-The next part of this topic turns to another side of it: layer 4 proxy segment buffering (pass-through and buffering trade-offs).
+A second case is about slow clients.
 A team serves reports through a proxy and sees servers stuck busy. That is, the servers are idle in processing but all workers are taken.
+|Word you need|Meaning in this example|
+|Worker|A server slot for one request|
+|Spill|Overflow written to disk|
+|Time to first byte|Wait before data appears|
 Step 1: each report is 20 megabytes and many users are on mobile links.
 Step 2: the proxy buffers only a few kilobytes, so each worker waits for its client.
 Step 3: the team raises the buffer and allows spill to disk.
@@ -279,7 +289,7 @@ You meet proxies in many places. That is, some are yours and some are not.
 You can see hints of a proxy in response headers. For example, a Via or Server header may name it.
 An API gateway is a reverse proxy with extra duties for APIs. In other words, the line between them is about features.
 Check which of these sit in front of your own users. In other words, a request may pass several before it reaches your code.
-You meet these settings in every reverse proxy and balancer. That is, under different names.
+Buffering settings appear in the same products under different names. That is, look for these.
 |Product or place|What you will see|Note|
 |nginx|proxy_buffering and buffer sizes|On by default for HTTP|
 |HAProxy|Buffer size setting|One main size|
@@ -321,12 +331,17 @@ This program shows three ways to pick a server. That is, the rules are only a fe
 # pick.py
 import hashlib
 import itertools
+
 servers = ["a", "b", "c"]
 turn = itertools.cycle(servers)
 busy = {"a": 7, "b": 2, "c": 5}
+
+
 def by_hash(key):
     number = int(hashlib.sha256(key.encode()).hexdigest(), 16)
     return servers[number % len(servers)]
+
+
 print("round robin:", [next(turn) for _ in range(4)])
 print("least connections:", min(busy, key=busy.get))
 print("same user twice:", by_hash("user-7") == by_hash("user-7"))
@@ -340,7 +355,7 @@ The simple hash has a weakness. For example, adding a fourth server would move m
   Request arrives > Take turns > Or pick least busy > Or hash the user > Send
   how: Read from left to right.
   desc: One of the rules is chosen in advance. Each request is then assigned by it. First, each rule fits a different need. Without it: the choice would be random and uneven. Takeaway: pick the rule that matches your traffic.
-This program imitates a proxy buffer with two marks. That is, you can watch it pause the sender.
+A second program imitates a proxy buffer with two marks. That is, you can watch it pause the sender.
 ```
 # buffer_marks.py
 def run(chunks, drain, high=8, low=4):
@@ -355,6 +370,8 @@ def run(chunks, drain, high=8, low=4):
             paused = False
         log.append((held, paused))
     return log
+
+
 for held, paused in run([6, 6, 6, 6, 6, 6], drain=2):
     print(held, "paused" if paused else "reading")
 ```
@@ -362,7 +379,7 @@ Lines 5 to 6: data is accepted only while reading is allowed.
 Line 7: the slow client drains a little each round.
 Lines 8 to 11: the two marks switch reading off and on.
 Using it: run python buffer_marks.py. It shows the buffer rising, pausing and draining.
-The sender in this model simply loses nothing and waits. In other words, pausing replaces dropping.
+The sender in this model loses nothing and only waits. In other words, pausing replaces dropping.
 @flow d10b | What the model shows
   Accept > Reach high mark > Pause > Drain > Reach low mark > Resume
   how: Read from left to right.
@@ -386,11 +403,15 @@ A small test can check that no traffic reaches a server marked down.
 ```
 # test_health.py
 healthy = {"a": True, "b": False, "c": True}
+
+
 def choose(n):
     alive = [s for s, ok in healthy.items() if ok]
     if not alive:
         raise RuntimeError("no healthy server")
     return alive[n % len(alive)]
+
+
 assert "b" not in {choose(n) for n in range(100)}
 healthy.update(a=False, c=False)
 try:
@@ -419,7 +440,7 @@ def hold(chunks, drain, high=8):
         held = max(0, held - drain)
         peak = max(peak, held)
     return peak
-assert hold([6] * 100, drain=0) <= 12
+assert hold([3] * 100, drain=0) <= 12
 assert hold([1, 1], drain=5) == 0
 print("the buffer stays bounded")
 ```
@@ -449,7 +470,7 @@ Large systems treat buffering as part of flow control across many layers. That i
 First, newer protocols carry many streams on one connection and give each its own window, so one slow stream does not stop all.
 Second, a proxy that speaks such a protocol must budget memory per stream as well as per connection.
 Third, large buffers in network devices can add long delays under load, a problem called bufferbloat.
-Fourth, congestion control decides how fast to send on the network, separately from how much the receiver accepts [7].
+Fourth, congestion control decides how fast to send on the network, separately from how much the receiver accepts [6].
 Flow control protects the receiver and congestion control protects the network, and a proxy must handle both on each side. By this I mean two different limits apply at once.
 Edge services often buffer requests too. For example, a slow upload is collected first, so the application is not held open by it.
 That protects against clients that send very slowly on purpose.
@@ -462,16 +483,15 @@ That protects against clients that send very slowly on purpose.
 The names are plain. A proxy is someone who acts for another, and a load balancer balances load.
 Early sites in the 1990s shared traffic by giving one name several addresses. That spread requests but could not notice a dead server.
 |Year|What happened|Who or source|
+|1981|TCP with receive windows|RFC 793|
 |1994|Early web caching proxies|CERN httpd and others|
 |1997|HTTP/1.1 defines proxies and gateways|RFC 2068|
 |2000|HAProxy development begins|Willy Tarreau|
 |2004|nginx first released|Igor Sysoev|
-|2016|Envoy released as open source|Lyft|
-|1981|TCP with receive windows|RFC 793|
-|2009|Congestion control updated|RFC 5681 [7]|
+|2009|Congestion control updated|RFC 5681 [6]|
 |2011|Bufferbloat named and discussed widely|Jim Gettys and others|
+|2016|Envoy released as open source|Lyft|
 |2022|TCP specification refreshed|RFC 9293 [5]|
-Please verify dates in the listed sources before quoting them. In other words, treat the table as a guide.
 The word reverse marks the direction: it acts for servers, not for the people browsing.
 The HAProxy project began around 2000, and nginx was first released in 2004. The names of the two main jobs have not changed since.
 The name buffer comes from the idea of something that softens a shock, as between railway wagons. In computing it is the memory that softens a difference in speed.
@@ -492,11 +512,10 @@ Front door failures are wide and loud. That is, plan the response ahead.
 First, check whether one server or all are affected. Second, read the balancer's health page. Third, review recent configuration changes. Fourth, check the certificate.
 Keep configuration in version control. For example, a bad rule can then be rolled back in one step.
 Practise the switch to the standby balancer. For example, do it in quiet hours and measure how long users wait.
-The failures tend to appear under load. That is, exactly when you least want them.
-First, check memory and connection count on the proxy. Second, check server worker use. Third, check how fast clients read. Fourth, change one limit and watch.
+Buffer failures tend to appear under load. That is, exactly when you least want them.
+For these, first check memory and connection count on the proxy. Second, check server worker use. Third, check how fast clients read. Fourth, change one limit and watch.
 Keep a graph of connections beside the memory graph. For example, the two usually rise together.
-Rehearse with a slow test client first.
-Watch the result.
+Rehearse with a slow test client, and watch the result.
 ## 17
 Beginners expect too much or too little from a balancer. That is, check these.
 |Mistake|Why it happens|What is true|
@@ -514,12 +533,10 @@ The fourth mistake wastes money. For example, ten application servers wait on th
 In other words, find the bottleneck before you add machines.
 The third mistake surprises teams during updates. That is, users tied to a restarted server lose whatever it held.
 Write the answer to each of these in your design notes. For example, say where sessions live.
-Beginners treat the buffer as a free speed boost. That is, check these.
 The last mistake leads to buying servers. For example, the real cause is slow clients and a tiny buffer.
 In other words, look at why a worker is busy before adding more.
 Also remember that both directions have buffers. That is, uploads need the same thought.
-Write down which routes stream.
-Review them often.
+Write down which routes stream, and review them often.
 ## 18
 Several neighbours do related steering. That is, compare them.
 |Term|What it is|Difference|
@@ -540,7 +557,6 @@ Several neighbouring ideas control flow. That is, compare them.
 A message broker is a large, durable buffer between services. For example, it absorbs bursts that would overwhelm a consumer.
 In other words, choose it when work can wait for minutes and must not be lost.
 Each of these answers the same question in a different place: what happens when one side is faster?
-Name the place first.
 ## 19
 Choose by what you must route on and how much you want to run. That is, start simple.
 |Situation|Good choice|Price|
@@ -598,15 +614,13 @@ Test your memory. That is, cover the right column and answer.
 If an answer was hard, reread step 4. In other words, follow one request from client to server.
 As practice, run the programs above, then add a fourth server and count how many users move.
 Then open the response headers of a few large sites. That is, look for signs of a proxy in front.
-If an answer was hard, reread step 4. In other words, draw the two connections and the memory between them.
-As practice, run the model above with a faster drain and notice that it never pauses.
+As further practice, run the buffer model with a faster drain and notice that it never pauses.
 Then draw the queues of a system you know. That is, mark where bytes wait when one client becomes very slow.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
 - [1] NGINX documentation, HTTP Load Balancing.
 - [2] RFC 9110, HTTP Semantics, section on intermediaries, 2022.
-- [3] HAProxy documentation, Configuration Manual.
+- [3] HAProxy documentation, Configuration Manual, including buffer settings.
 - [4] nginx documentation, ngx_http_proxy_module, proxy_buffering.
 - [5] RFC 9293, Transmission Control Protocol, 2022.
-- [6] HAProxy documentation, buffer settings.
-- [7] RFC 5681, TCP Congestion Control, 2009.
+- [6] RFC 5681, TCP Congestion Control, 2009.

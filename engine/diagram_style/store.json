@@ -3800,6 +3800,18 @@
   },
   {
    "note": "0.23",
+   "key": "dm",
+   "kind": "layers",
+   "title": "The front door and what stands behind it",
+   "data": [
+    "Clients: Fast client; Slow client",
+    "Front door: Reverse proxy; Load balancer; Buffer",
+    "How it chooses: Layer 4 rule; Layer 7 rule; Health check",
+    "Servers: Server A; Server B; Shared session store"
+   ]
+  },
+  {
+   "note": "0.23",
    "key": "d3b",
    "kind": "seq",
    "title": "A buffering proxy with a slow client",
