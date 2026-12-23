@@ -1,0 +1,344 @@
+TITLE: 0.2.2 TCP Reliability: Retransmission, Flow Control and Congestion Control
+SUB: Networking, Intermediate. How TCP repairs loss, protects the receiver and shares a crowded network.
+## 1
+In real life: these mechanisms are software in the operating system of the two machines. Routers on the path mostly just forward, and sometimes drop, packets [1].
+A sender does not know what happens to a packet after it leaves. That is, silence could mean a loss, a slow path or a busy receiver.
+The first problem is loss. For example, a full queue (a waiting line in memory) in a router throws packets away without telling anyone.
+The second problem is a slow receiver. A fast server can send far quicker than a small phone can process, and the extra data has nowhere to go.
+The third problem is the shared network. In other words, if every sender pushed as hard as possible, queues would overflow, everyone would resend, and useful traffic would fall toward zero. This happened on the early Internet and was called congestion collapse [2].
+TCP answers with three tools. By this I mean retransmission for loss, flow control for the receiver and congestion control for the network.
+==TCP sends no faster than both the receiver and the network can bear.== That is, two separate limits apply at every moment.
+If you do not understand it, you cannot explain why a transfer over a long link is slow although the line is fast, or why one lost packet stalls a page.
+@cols d1 | Two different limits
+  Receiver limit: told by the receiver; protects one machine; called flow control; shown as the window
+  Network limit: guessed by the sender; protects the path; called congestion control; changes with loss
+  how: Read each row across the two columns.
+  desc: The left column is what the other end can take. The right column is what the path can carry. First, the sender obeys the smaller one. Without it: a fast sender would overrun the weaker side. Takeaway: two limits, the smaller wins.
+## 2
+Think of moving boxes from a warehouse to a small shop by van. That is, the warehouse must not bury the shop or jam the road.
+First, each delivery note is signed. If no signature returns, the warehouse sends that box again.
+Second, the shop says how many boxes its storeroom can still hold. This is flow control.
+Third, the warehouse does not know how busy the road is, so it starts with a few vans and adds more while they arrive on time. This is slow start.
+Fourth, when vans start to go missing or arrive late, it cuts back sharply and grows again carefully. For example, one jam halves the fleet.
+In other words, the shop sets one limit and the road sets another, and the warehouse obeys both.
+@seq d2 | Deliveries with signatures
+  actors: Warehouse; Road; Shop
+  0>2 boxes 1 to 3
+  2>0 signed for 1, room for 5
+  0>2 boxes 4 to 7
+  2>0 signed up to 3, box 4 missing
+  0>2 box 4 again
+  how: Read from top to bottom.
+  desc: The warehouse sends a batch. The shop signs and states its room. A missing box is noticed and resent. First, signatures reveal loss. Without it: the warehouse would never know box 4 was lost. Takeaway: confirm, then resend what is missing.
+The analogy stops at one point. That is, a real van driver can report a jam, while TCP usually learns of congestion only from loss, delay or marks.
+## 3
+Learn these words first, because every performance guide uses them [3]. That is, they are the vocabulary of speed.
+|Word|Plain meaning|Example|
+|RTT|Time for a round trip|80 ms|
+|RTO|Wait before resending|Set from measured RTT|
+|Duplicate ACK|Same number repeated|A gap exists|
+|Receive window|Room the receiver offers|64 KB|
+|Congestion window|Room the sender allows itself|10 segments|
+|Slow start|Fast growth from a small start|Doubles each round trip|
+|Congestion avoidance|Slow, careful growth|One segment per round trip|
+|Throughput|Useful data per second|20 Mbit/s|
+|Bandwidth-delay product|Data that fills the path|Speed times RTT|
+The window means data sent but not yet confirmed. For example, with a window of 64 KB the sender may have that much in flight before it must wait.
+The name slow start is misleading. In other words, it starts small and then grows very fast.
+## 4
+In real life: your computer's kernel tracks every unconfirmed byte and resends it on its own, without your program knowing [1].
+Why this matters so much: it decides how fast your downloads, database calls and backups really are. A design that ignores it may buy a fast link and see a slow transfer. That is, distance and loss often matter more than bandwidth.
+The sender keeps a copy of data until it is acknowledged. It starts a timer, the retransmission timeout (how long to wait before sending again), based on measured round trip times and their variation [4]. If the timer expires, the data is sent again and the wait is doubled, called exponential backoff.
+There is a quicker signal. If a later segment arrives while an earlier one is missing, the receiver repeats the same acknowledgement number. ==Three duplicate acknowledgements trigger a fast retransmit without waiting for the timer.== [5]
+With selective acknowledgement, the receiver also reports which later blocks it holds, so only the gaps are resent [6].
+Flow control uses the window field. The receiver states how much more it can store, and the sender never has more than that unconfirmed. If the window is zero, the sender stops and probes from time to time.
+Congestion control keeps a second window at the sender. In slow start it grows quickly, about doubling each round trip. Past a threshold it grows by about one segment per round trip. On loss it shrinks [2].
+==The amount in flight is limited by the smaller of the receive window and the congestion window.==
+Throughput (useful data delivered per second) is then roughly the window divided by the round trip time. For example, 64 KB per 100 ms is about 5 Mbit/s, however fast the line is.
+The field in the header is only 16 bits, so the window scale option, agreed in the handshake, allows much larger windows [7].
+What this is NOT: TCP does not guarantee a speed or a delivery time. It guarantees order and completeness while the connection lasts.
+@seq d3 | Loss repaired by duplicate acknowledgements
+  actors: Sender; Receiver
+  0>1 segment 1
+  0>1 segment 2, which is lost
+  0>1 segment 3
+  1>0 still waiting for 2
+  0>1 segment 4
+  1>0 still waiting for 2
+  0>1 segment 5
+  1>0 still waiting for 2
+  0>1 segment 2 again
+  how: Read from top to bottom.
+  desc: Segment 2 is lost. Later segments arrive and each draws a repeat of the same number. After three repeats the sender resends without waiting. First, the repeats are a fast hint. Without it: the sender would sit until the timer fired. Takeaway: repeats reveal the gap early.
+@flow d4 | The growth of the congestion window
+  Small start > Double each round > Reach threshold > Add one each round > Loss cuts it
+  how: Read from left to right.
+  desc: The window begins small. It grows fast. At the threshold growth slows. A loss makes it shrink. First, the sender is probing for the limit. Without it: it would either crawl or flood the path. Takeaway: grow until the path complains.
+* Resend what is missing, obey the receiver's window, and back off when the network shows strain.
+## 5
+We now follow one large file over a long path as TCP adapts. That is, each stage is a moment in the transfer.
+Stage 1: the sender starts with a small congestion window and sends a few segments.
+Stage 2: acknowledgements return, so the window doubles each round trip.
+Stage 3: the window reaches the threshold and grows slowly.
+@flow d5 | Stages 1 to 3, warming up
+  Few segments > Acknowledged > Window doubles > Threshold > Slow growth
+  how: Follow from left to right.
+  desc: The first burst is small. Replies allow more. The growth is quick at first. Then it slows. First, each round trip is one step. Without it: a long path would ramp up in seconds, not moments. Takeaway: distance slows the warm up.
+Stage 4: a router queue overflows and one segment is dropped.
+Stage 5: duplicate acknowledgements arrive, the segment is resent and the window is reduced.
+@flow d6 | Stages 4 and 5, loss and recovery
+  Queue overflows > Segment dropped > Duplicates arrive > Resend and shrink > Grow again
+  how: Read left to right.
+  desc: The path fills. One piece is lost. The receiver signals it. The sender repairs and slows. Growth resumes. First, the cut protects the network. Without it: the queue would stay full. Takeaway: loss is a message to slow down.
+In other words, the speed you measure is the result of this constant probing.
+## 6
+These mechanisms sit low in the stack, yet they shape design decisions. That is, plan for distance and loss.
+|Design level|What matters|Example question|
+|Requirements|Latency and transfer size|How big, how far?|
+|High-level design|Regions and edges|Can we serve from nearby?|
+|Application architecture|Connection reuse|Do we warm up again and again?|
+|Low-level design (current focus)|Buffers and algorithm|Is the window large enough?|
+A content delivery network shortens the round trip, so the window grows sooner and throughput rises. For example, this is why nearby edges feel fast.
+Reusing a connection keeps the learned window, while a new one starts small again. In other words, many short connections spend their life warming up.
+Initial window size matters for small web pages, and a common value is ten segments [8].
+## 7
+These are the parts of the reliability machinery [3]. That is, each protects against one risk.
+|Part|What it is|Protects against|If it is wrong|
+|Retransmission timer|Wait then resend|Total loss|Long stalls or needless copies|
+|Duplicate ACK rule|Early loss signal|Slow recovery|Extra delay|
+|Selective ACK|Lists held blocks|Resending good data|Wasted bandwidth|
+|Receive window|Receiver's room|Overflowing the receiver|Data dropped at the end|
+|Congestion window|Sender's own limit|Overflowing the path|Loss for everyone|
+|Checksum|Error check on a segment|Damaged bytes|Silent corruption|
+The checksum is modest and catches many errors, not all. That is, important files are also checked with a stronger digest by the application.
+Each part is small, and together they make a stream that keeps its promise.
+@star d7 | What shapes the sending speed
+  center: Speed
+  leaves: Round trip time; Loss rate; Receive window; Congestion window; Link bandwidth
+  how: Start in the middle and read each spoke.
+  desc: Time, loss and the two windows all limit throughput, as does the line itself. The slowest of them sets the pace. First, check which one is the limit before spending money. Without it: a bigger line may change nothing. Takeaway: find the bottleneck.
+@photo p1 | A real switch, where full queues can drop packets
+  switch
+  how: Look at the many ports that feed one device.
+  desc: When many ports send toward one, packets wait in memory inside the box. If that memory fills, packets are dropped and TCP notices. First, loss often comes from queues, not broken cables. Without it: you might search for a fault that is only crowding. Takeaway: congestion is a queue overflow.
+## 8
+Follow a transfer with real numbers. That is, watch the limit appear.
+|Word you need|Meaning in this example|
+|RTT|100 ms|
+|Window|64 KB|
+Step 1: the sender may have 64 KB unconfirmed.
+Step 2: it sends those bytes and must then wait.
+Step 3: after 100 ms the first confirmations return and more may be sent.
+Step 4: in one second this happens ten times, so about 640 KB is moved.
+Step 5: that is about 5 Mbit/s, even on a 1 Gbit/s line. ==To fill a fast long path, the window must be at least the bandwidth times the round trip time.== That is, 1 Gbit/s with 100 ms needs about 12.5 MB in flight.
+For example, this is why a backup across continents can crawl on a fast circuit.
+@cols d8 | A small window against a large one
+  64 KB window: waits often; about 5 Mbit/s; line mostly idle; any speed of line
+  12.5 MB window: keeps sending; near 1 Gbit/s; line full; needs window scaling
+  how: Compare the two columns at the same 100 ms delay.
+  desc: With a small window the sender spends its time waiting. With a large one it fills the path. First, the delay is the same in both. Without it: you would blame the line. Takeaway: window size decides use of long links.
+## 9
+A team reports that copying files to a distant region is far slower than the link speed. That is, a classic case.
+|Word you need|Meaning in this example|
+|Retransmit|A segment sent again|
+|ss -ti|Linux command showing window and RTT|
+Step 1: they measure the round trip and find 200 ms.
+Step 2: they check the connection statistics and see the window capped and some retransmits.
+Step 3: they compute the bandwidth-delay product and find it far above the current window.
+Step 4: they raise buffer limits, check window scaling and test again.
+Step 5: they also run several transfers in parallel and compare.
+Without it: they would buy more bandwidth that they cannot use. With it: they fix the actual limit.
+What to notice: First, measure before tuning; that is, the numbers name the cause. Second, loss matters too; in other words, a small loss rate on a long path lowers speed sharply. Third, change one thing at a time; by this I mean that otherwise you will not know which change worked.
+Some tools split a file into many streams, which helps when one stream is limited.
+@flow d9 | Diagnosing a slow long transfer
+  Measure RTT > Check window > Check retransmits > Compute product > Tune and retest
+  how: Read from left to right.
+  desc: Each step collects one fact. The product shows the needed window. The last step proves the fix. First, facts come before settings. Without it: tuning is guesswork. Takeaway: measure, compute, change, verify.
+## 10
+You meet these effects whenever data travels far or networks are busy. That is, recognise the signs.
+|Symptom|Likely cause|First check|
+|Slow start of every request|New connection each time|Reuse connections|
+|Fast line, slow copy|Window too small for the delay|Buffers and scaling|
+|Stalls of seconds|Timer based retransmission|Packet loss|
+|Sender stops|Receiver window zero|Slow reader program|
+|Slow under load|Congestion in a queue|Path statistics|
+A zero window means the program on the other side reads too slowly. For example, a busy consumer can stall a whole pipeline.
+In other words, not every slow network problem is in the network.
+Look at both ends before blaming the path. For example, a program that pauses to write each record to disk can make a healthy connection look slow.
+## 11
+Inside the kernel, buffers and counters run the machinery. That is, several numbers change for each connection.
+First, the send buffer holds bytes until they are acknowledged.
+Second, the receive buffer holds bytes until the program reads them, and its free space becomes the advertised window.
+Third, the kernel updates its estimate of the round trip time and its variation to set the timer [4].
+Fourth, the congestion algorithm, such as CUBIC on many Linux systems, decides how the window grows [9].
+Fifth, newer algorithms such as BBR estimate the path's bandwidth and delay instead of waiting for loss [10].
+==Loss-based algorithms treat a dropped packet as a sign of congestion, even when the cause is a noisy radio link.== That is, they may slow down on wireless although the path is not full.
+For example, this is one reason different algorithms behave differently on mobile networks.
+Explicit Congestion Notification lets routers mark packets instead of dropping them, when both ends support it [11].
+@flow d10 | One acknowledgement, several updates
+  ACK arrives > Free send buffer > Update RTT > Grow window > Send more
+  how: Read from left to right.
+  desc: A confirmation frees space. It gives a new time sample. It may enlarge the window. More data goes out. First, the flow of confirmations paces the sender. Without it: there would be no clock to push new data. Takeaway: ACKs keep the engine running.
+@cols d11 | Loss based and model based control
+  Loss based: grows until loss; cuts on loss; simple; poor on noisy links
+  Model based: measures bandwidth and delay; paces sending; keeps queues short; newer and debated
+  how: Compare the two columns.
+  desc: The left column reacts to drops. The right column builds an estimate. First, neither is best everywhere. Without it: you might assume all TCP behaves the same. Takeaway: the algorithm is a choice.
+## 12
+A short Python model shows the window growing and shrinking. That is, it is a simplified picture, not a real kernel.
+```
+# congestion_demo.py
+def simulate(rounds, threshold, loss_at):
+    window, history = 1, []
+    for r in range(1, rounds + 1):
+        history.append(window)
+        if r in loss_at:
+            threshold = max(window // 2, 2)
+            window = threshold
+        elif window < threshold:
+            window = min(window * 2, threshold)
+        else:
+            window += 1
+    return history
+
+print(simulate(10, 16, {7}))
+
+def throughput_mbps(window_bytes, rtt_s):
+    return window_bytes * 8 / rtt_s / 1_000_000
+
+print(round(throughput_mbps(64 * 1024, 0.1), 1))
+```
+Lines 2 to 13: a model of slow start, additive growth and halving on loss.
+Line 15: ten round trips with one loss in the seventh.
+Lines 17 to 20: throughput from window and round trip time.
+Using it: run python congestion_demo.py. It prints the window of each round and then 5.2.
+Change the loss round and predict the new list before you run it.
+@flow d12 | The rule inside the model
+  Below threshold double > At threshold add one > Loss halves > Continue
+  how: Read from left to right.
+  desc: The window doubles while small. It then adds one. A loss halves it. The process goes on. First, this sawtooth is typical of loss based control. Without it: you could not picture why speed rises and falls. Takeaway: climb, cut, climb.
+## 13
+Reliability tools can also cause trouble when misused. That is, know the failure patterns.
+|What goes wrong|What you see|Safe reaction|
+|Random loss on a path|Low speed, retransmits|Fix the link or change the path|
+|Huge buffers in routers|High delay under load|Active queue management|
+|Receiver reads slowly|Zero window|Speed up the consumer|
+|Timer set too short by app|Early failures|Allow for real round trips|
+|Retries layered on retries|Traffic multiplies|Retry in one place only|
+==Very large buffers can hide congestion and add seconds of delay, a problem called bufferbloat.== That is, packets wait in a long queue instead of being dropped, so the sender never gets the signal to slow down [12].
+Application retries on top of TCP can multiply load during an outage, so use backoff with random spread and limit the number of attempts. For example, three layers that each retry three times can create many times the original traffic.
+You can test the backoff logic without any network.
+```
+# test_backoff.py
+def delays(base, cap, attempts):
+    return [min(base * 2 ** n, cap) for n in range(attempts)]
+
+assert delays(1, 10, 5) == [1, 2, 4, 8, 10]
+assert delays(1, 10, 0) == []
+assert max(delays(1, 10, 20)) == 10
+print("backoff is capped")
+```
+The last two assertions are the edge cases: no attempts, and a very long series that must stay under the cap.
+Decide the limit before an outage happens. For example, allow three attempts, double the wait each time and add a random spread. In other words, many clients will not all return at the same moment.
+## 14
+Several finer points appear when you tune real systems. That is, the same mechanisms under closer control.
+A connection that has been idle may have its congestion window reduced before the next burst, since the path may have changed. In other words, reused connections are not always fully warm.
+Delayed acknowledgement lets a receiver wait briefly before answering, and together with Nagle's algorithm it can add pauses to small request and reply patterns.
+Pacing spreads packets over the round trip instead of sending them in bursts, which is kinder to small buffers.
+Parallel connections can raise speed by taking a larger share of a queue. That is not always fair to others.
+==Tuning buffers helps only when the buffer is the limit.== That is, a lossy path will not be fixed by more memory.
+QUIC runs congestion control in the application's own library, which allows faster change than waiting for operating system updates [13].
+Whatever you change, record the measurement before and after, under the same load. For example, note the round trip time, the loss rate and the throughput.
+## 15
+The names describe the jobs: flow control manages the flow to the receiver, and congestion control manages crowding in the network. Slow start is named after its small beginning.
+|Year|What happened|Who or source|
+|1986|Congestion collapse observed|Early Internet|
+|1988|Congestion avoidance published|V. Jacobson [2]|
+|1996|Selective acknowledgement|RFC 2018 [6]|
+|2001|ECN standardised|RFC 3168 [11]|
+|2016|BBR published|Google researchers [10]|
+|2018|CUBIC documented|RFC 8312 [9]|
+Before these changes, senders could keep pushing into a full network. In other words, politeness had to be built into the protocol. Please verify dates in the sources before quoting them. For example, read the 1988 paper to see the reasoning in the author's own words.
+## 16
+Problems with reliability machinery usually look like slowness, not errors. That is, measure to see them.
+|Failure|Blast radius|How you notice|Recovery|
+|Lossy link|Flows crossing it|Retransmit counters rise|Repair or reroute|
+|Bufferbloat|Users of that queue|Delay rises with load|Smarter queues|
+|Stuck reader|One connection or pipeline|Zero window|Fix the consumer|
+|Retry storm|Whole service|Traffic surges after failure|Backoff, limits, shed load|
+|Tiny buffers on long path|Bulk transfers|Low speed, no loss|Raise limits|
+First, compare the speed with the bandwidth-delay product. Second, count retransmissions. Third, check delay under load. Fourth, check whether the receiver is reading.
+A healthy connection has few retransmissions and a window that matches the path.
+Keep these numbers in your monitoring, so that a change is visible before users complain.
+## 17
+Beginners often mix up these two controls. That is, separate them.
+|Mistake|Why it happens|What is true|
+|More bandwidth always helps|It sounds logical|Delay or window may be the limit|
+|Flow and congestion control are the same|Both slow the sender|One protects the receiver, one the network|
+|Loss means a broken cable|Cables are visible|Crowded queues drop packets|
+|Retries are always safe|They fix brief errors|Many layers amplify load|
+|TCP guarantees timing|It guarantees order|It can pause for seconds|
+The fifth mistake affects live voice and video. For example, waiting for a resent packet may be worse than skipping it.
+In other words, choose a transport that matches the need.
+State which limit you mean when you say that a connection is slow. For example, say that the window is the limit, or that the path is losing packets.
+## 18
+Some terms sit close to these ideas and are easy to confuse. That is, compare them.
+|Term|What it is|Difference|
+|QoS|Priorities inside a network|Set by operators, not by TCP|
+|Rate limiting|A rule on request numbers|An application decision|
+|Backpressure|Slowing a producer|The same idea at application level|
+|Load shedding|Dropping work on purpose|Protects a server from overload|
+|QUIC|Transport over UDP|Similar control, different place|
+Backpressure in an application is like flow control. That is, a slow consumer tells the producer to wait instead of letting a queue grow without limit.
+For example, message systems use this to avoid running out of memory. In other words, the lesson of TCP applies far beyond networks.
+Rate limiting protects a service even when the network is healthy.
+## 19
+Choose your approach by distance, loss and message size. That is, match the tool to the path.
+|Situation|Good choice|Price|
+|Many small requests|Reuse connections|Keep a pool|
+|Bulk copy over long path|Large windows or parallel streams|More memory|
+|Lossy mobile links|Newer algorithm or QUIC|Newer tooling|
+|Live media|UDP based transport|Handle loss yourself|
+|Global users|Serve from nearer locations|Infrastructure cost|
+The cheapest improvement is often shorter distance. In other words, moving content near users beats tuning a distant server.
+Most services can keep the operating system's defaults and measure before changing anything.
+If you do tune, keep the old values so that you can return to them.
+Write down the measured round trip and throughput, so that the next change can be judged against them.
+## 20
+Interviewers like these questions because they test reasoning. That is, give cause and effect.
+|Question|Answer|
+|What is the difference between flow and congestion control?|Receiver protection versus network protection|
+|What is slow start?|A small window that grows fast until a threshold|
+|What triggers fast retransmit?|Three duplicate acknowledgements|
+|Why is a long fast link slow with a small window?|The sender waits a round trip for each window|
+|What is bufferbloat?|Delay from oversized queues|
+A strong answer to a slow transfer question computes the bandwidth-delay product aloud and then asks about loss.
+For example, say that 1 Gbit/s at 100 ms needs about 12.5 MB in flight.
+Then state how you would confirm the cause, using connection statistics, before changing any setting. Mention retransmissions too.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|Which two windows limit sending?|Receive and congestion|
+|What does a zero window mean?|The receiver has no room|
+|Throughput equals roughly what?|Window divided by round trip time|
+|What happens on repeated timeouts?|The wait doubles|
+|Which option allows large windows?|Window scaling|
+|What does ECN do?|Marks packets instead of dropping them|
+If one answer was hard, reread step 4. In other words, draw the sawtooth of the window from memory.
+As a practice task, run the model with two losses and draw the result on paper.
+Then compute the window needed for your own connection, using a measured ping time and your line speed. Compare it with the window you see.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] W. R. Stevens and K. Fall, TCP/IP Illustrated, Volume 1, 2nd edition, Addison-Wesley, 2011.
+- [2] V. Jacobson, Congestion Avoidance and Control, ACM SIGCOMM, 1988.
+- [3] RFC 9293, Transmission Control Protocol, 2022.
+- [4] RFC 6298, Computing TCP's Retransmission Timer, 2011.
+- [5] RFC 5681, TCP Congestion Control, 2009.
+- [6] RFC 2018, TCP Selective Acknowledgment Options, 1996.
+- [7] RFC 7323, TCP Extensions for High Performance, 2014.
+- [8] RFC 6928, Increasing TCP's Initial Window, 2013.
+- [9] RFC 8312, CUBIC for Fast Long-Distance Networks, 2018.
+- [10] N. Cardwell and others, BBR: Congestion-Based Congestion Control, ACM Queue, 2016.
+- [11] RFC 3168, The Addition of Explicit Congestion Notification to IP, 2001.
+- [12] J. Gettys and K. Nichols, Bufferbloat: Dark Buffers in the Internet, ACM Queue, 2011.
+- [13] RFC 9002, QUIC Loss Detection and Congestion Control, 2021.
