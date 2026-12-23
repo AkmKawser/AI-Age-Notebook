@@ -176,7 +176,7 @@ For security, WPA2 and WPA3 encrypt each frame with keys created for that device
 In mobile handover, the phone measures neighbouring cells and reports them. The network chooses the moment, prepares the new cell and tells the phone to move.
 The interruption is normally very short. ==The network, not the user, decides when a connected phone moves to another cell.==
 @flow d9 | How a mobile handover happens
-  Phone measures cells > Reports to network > Network prepares new cell > Phone switches > Old cell released
+  Measure nearby cells > Report to network > Prepare new cell > Switch over > Release old cell
   how: Read from left to right.
   desc: The phone listens to nearby cells. It reports their strength. The network reserves room in the better one. The phone moves. The old resources are freed. First, preparation happens before the move. Without it: the call would break while the new cell was being set up. Takeaway: measure, prepare, switch.
 @cols d10 | Wi-Fi and mobile radio compared
