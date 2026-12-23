@@ -213,7 +213,7 @@ First, when your program writes to a socket, the kernel (the core of the operati
 Second, the kernel's TCP code cuts them into segments no bigger than the MSS (maximum segment size, the most data one segment carries) [4].
 Third, the IP code chooses the next hop from the routing table (a list saying which way to send each address range).
 Fourth, the network card adds the link check value and sends the frame. Many cards also compute checksums or cut large blocks into segments in hardware, which is called offloading. A capture on the sender may then show a wrong checksum on a good packet.
-On arrival the headers are read in a fixed order. The type field of the frame says IPv4 or IPv6, the protocol field of the IP header says 6 for TCP or 17 for UDP, and the destination port picks the socket.
+On arrival the headers are read in a fixed order. The type field of the frame says IPv4 or IPv6. The protocol field of the IP header says 6 for TCP or 17 for UDP, and the destination port picks the socket.
 ==A server can hold thousands of connections on one port because each has a different set of four values.== The four values are source address, source port, destination address and destination port.
 @flow d11 | How the receiver dispatches
   Frame type > IP protocol field > Destination port > Socket > Program
@@ -379,7 +379,7 @@ These ideas are close to layering and easy to mix up. That is, keep each one's m
 |Multiplexing|Many conversations share one path|One job done by several layers|
 |Middleware|Software between programs|Lives above the transport|
 |Abstraction|Hiding details behind a simple face|The general idea behind layers|
-The unit names are also easy to confuse. A segment is the TCP unit and part of a stream; a datagram is one self-contained UDP or IP message; a packet is the IP unit; a frame lives on one link only.
+The unit names are also easy to confuse. A segment is the TCP unit and part of a stream. A datagram is one self-contained UDP or IP message. A packet is the IP unit, and a frame lives on one link only.
 One message can become many segments, and one segment can carry parts of two messages. A datagram keeps its boundary: one send gives one receive, or nothing.
 ## 19
 Layering itself is a trade, and so is the layer you choose to work at. That is, every gain has a price.
