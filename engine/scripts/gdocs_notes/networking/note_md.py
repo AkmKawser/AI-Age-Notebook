@@ -30,6 +30,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1]))
 import full_lib  # noqa: E402
 import watch_rules_gate as gate  # noqa: E402
+from alex_nodes import badge, tier, tools  # noqa: E402
 from note_0_0_1 import arr, box, note  # noqa: E402
 
 HEADS = ["The problem it solves", "Real-life analogy", "Before you start: the basics", "The concept in detail",
@@ -52,7 +53,7 @@ def flow(lines, vertical=False):
             out += box(500, 108 + i * step, t, 600, min(74, step - 24), *COL[i % 5])
         for i in range(n - 1):
             h = min(74, step - 24)
-            out += arr(500, pos[i][1] + h / 2, 500, pos[i + 1][1] - h / 2, edges[i] if i < len(edges) else "", label_dx=20)
+            out += arr(500, pos[i][1] + h / 2, 500, pos[i + 1][1] - h / 2, edges[i] if i < len(edges) else "", i + 1, label_dx=20, color="#2563EB")
         return out
     per = n if n <= 5 else 4
     rows = (n + per - 1) // per
@@ -70,9 +71,9 @@ def flow(lines, vertical=False):
         label = edges[i] if i < len(edges) else ""
         if y1 == y2:
             d = 1 if x2 > x1 else -1
-            out += arr(x1 + d * (w / 2 + 3), y1, x2 - d * (w / 2 + 3), y2, label, label_dy=-68 if label else None)
+            out += arr(x1 + d * (w / 2 + 3), y1, x2 - d * (w / 2 + 3), y2, label, i + 1, label_dy=-68 if label else None, color="#2563EB")
         else:
-            out += arr(x1, y1 + 58, x2, y2 - 58, label, label_dx=20)
+            out += arr(x1, y1 + 58, x2, y2 - 58, label, i + 1, label_dx=20, color="#2563EB")
     return out
 
 
@@ -84,31 +85,25 @@ def seq(lines):
     gap = min(70, 350 // len(msgs))
     out = ""
     for i, a in enumerate(actors):
-        out += f'<line x1="{xs[i]}" y1="140" x2="{xs[i]}" y2="525" stroke="#CBD5E1" stroke-width="3" stroke-dasharray="7 7"/>'
+        out += f'<line x1="{xs[i]}" y1="140" x2="{xs[i]}" y2="525" stroke="#3B82F6" stroke-width="2.4"/>'
         out += box(xs[i], 106, a, min(230, 700 // n + 30), 74, *COL[i % 5])
     for k, (a, b, label) in enumerate(msgs):
         y, a, b = 185 + k * gap, int(a), int(b)
         color = "#2563EB" if b > a else "#16A34A"
         if a == b:
-            out += note(xs[a], y - 4, f"{k + 1}. {label}", 18, color, 700)
+            out += note(xs[a], y - 4, label, 18, color, 700) + badge(xs[a] - len(label) * 4.6 - 18, y - 10, k + 1, color)
             continue
         out += arr(xs[a], y, xs[b], y, color=color)
-        out += note((xs[a] + xs[b]) / 2, y - 9, f"{k + 1}. {label}", 18, color, 700)
+        mid = (xs[a] + xs[b]) / 2
+        out += note(mid, y - 9, label, 18, color, 700) + badge(mid - len(label) * 4.6 - 18, y - 15, k + 1, color)
     return out
 
 
 def cols(lines):
     data = [(h.strip(), [p.strip() for p in rest.split(";")]) for h, rest in (ln.split(":", 1) for ln in lines)]
-    n, out = len(data), ""
+    n = len(data)
     w = (980 - 20 * (n - 1)) / n
-    rows = max(len(p) for _, p in data)
-    step = min(96, 370 // rows)
-    for i, (head, points) in enumerate(data):
-        x = 10 + i * (w + 20) + w / 2
-        out += box(x, 106, head, w, 74, *COL[i % 5])
-        for j, point in enumerate(points):
-            out += box(x, 160 + step / 2 + j * step, point, w, max(74, step - 10), "#94A3B8", "#F8FAFC")
-    return out
+    return "".join(tools(10 + i * (w + 20) + w / 2, 84, head, points, w) for i, (head, points) in enumerate(data))
 
 
 def layers(lines):
@@ -116,7 +111,7 @@ def layers(lines):
     out, step = "", min(112, 440 // len(data))
     for i, (label, cells) in enumerate(data):
         y = 70 + step / 2 + i * step
-        out += box(100, y, label, 180, max(74, step - 14), "#475569", "#F1F5F9")
+        out += tier(8, y - step / 2 + 5, 984, step - 10) + note(105, y + 6, label, 20, "#475569", 700)
         w = (780 - 12 * (len(cells) - 1)) / len(cells)
         for j, cell in enumerate(cells):
             out += box(210 + j * (w + 12) + w / 2, y, cell, w, max(74, step - 14), *COL[i % 5])

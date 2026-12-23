@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import alex_xu_diagrams as ax  # noqa: E402
+from alex_nodes import node as box  # noqa: E402
 
 TITLE = "0.0.1 What Is a Network?"
 SUBTITLE = "Networking, Beginner level. Devices, paths and rules, from zero."
@@ -12,58 +13,6 @@ FILE = "0.0.1 What Is a Network.docx"
 
 
 # ---------------- diagram helpers ----------------
-ICONS = {
-    "laptop": '<rect x="-15" y="-13" width="30" height="20" rx="2"/><path d="M-21 13H21"/>',
-    "phone": '<rect x="-9" y="-17" width="18" height="34" rx="3"/><path d="M-3 12H3"/>',
-    "router": '<rect x="-18" y="0" width="36" height="14" rx="3"/><path d="M-10 0L-15 -15M10 0L15 -15M-10 7h1M0 7h1"/>',
-    "switch": '<rect x="-19" y="-10" width="38" height="20" rx="3"/><path d="M-12 2h4M-2 2h4M8 2h4"/>',
-    "server": '<rect x="-13" y="-17" width="26" height="34" rx="3"/><path d="M-13 -5H13M-13 6H13M-7 -11h1M-7 0h1M-7 11h1"/>',
-    "printer": '<path d="M-11 -6V-16H11V-6M-11 8H-18V-6H18V8H11M-11 3H11V16H-11Z"/>',
-    "person": '<circle cx="0" cy="-9" r="7"/><path d="M-14 16Q-14 1 0 1Q14 1 14 16"/>',
-    "cloud": '<path d="M-13 11H13C22 11 22 -3 11 -3C10 -17 -11 -17 -11 -3C-22 -3 -22 11 -13 11Z"/>',
-    "card": '<rect x="-17" y="-11" width="34" height="20" rx="2"/><rect x="-9" y="-5" width="10" height="8"/><path d="M-10 9v6M-3 9v6M4 9v6"/>',
-    "code": '<path d="M-8 -10L-18 0L-8 10M8 -10L18 0L8 10M4 -14L-4 14"/>',
-}
-KEYWORDS = (("Printer", "printer"), ("phone", "phone"), ("Phone", "phone"), ("Laptop", "laptop"), ("laptop", "laptop"),
-            ("Computer", "laptop"), ("Desktop", "laptop"), ("card", "card"), ("Switch", "switch"), ("router", "router"),
-            ("Router", "router"), ("server", "server"), ("Server", "server"), ("person", "person"), ("You", "person"),
-            ("Friend", "person"), ("Users", "person"), ("rovider", "cloud"), ("Program", "code"), (".py", "code"))
-
-
-def _wrap(text, width, size):
-    limit, lines, cur = max(5, int(width / (size * 0.53))), [], ""
-    for word in text.split():
-        if cur and len(cur) + len(word) + 1 > limit:
-            lines.append(cur)
-            cur = word
-        else:
-            cur = f"{cur} {word}".strip()
-    return lines + [cur]
-
-
-def box(cx, cy, text, w=190, h=62, color="#0D9488", fill="#FFFFFF"):
-    h = max(h, 74)
-    icon = next((ICONS[v] for k, v in KEYWORDS if k in text), None)
-    if icon and w < 170:  # narrow box: icon on top, label under it
-        h = max(h, 104)
-    top = icon is not None and h >= 100
-    size = 21
-    lines = _wrap(text, w - (64 if icon and not top else 14), size)
-    out = f'<rect x="{cx - w / 2}" y="{cy - h / 2}" width="{w}" height="{h}" rx="12" fill="{fill}" stroke="{color}" stroke-width="3"/>'
-    tx, ty = cx, cy - (len(lines) - 1) * 12 + 7
-    if icon:
-        ix, iy = (cx, cy - h / 2 + 30) if top else (cx - w / 2 + 29, cy)
-        out += (f'<g transform="translate({ix},{iy})" fill="none" stroke="{color}" stroke-width="2.4" '
-                f'stroke-linecap="round" stroke-linejoin="round">{icon}</g>')
-        if top:
-            ty += 22
-        else:
-            tx = cx + 23
-    for i, line in enumerate(lines):
-        out += note(tx, ty + i * 24, line, size, "#1E293B", 700)
-    return out
-
-
 def note(x, y, text, size=20, color="#475569", weight=400):
     return (f'<text x="{x}" y="{y}" text-anchor="middle" font-family="Segoe UI, Arial" font-size="{size}" '
             f'font-weight="{weight}" fill="{color}" paint-order="stroke" stroke="#FFFFFF" stroke-width="3">{text}</text>')
