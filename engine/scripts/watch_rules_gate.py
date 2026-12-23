@@ -29,7 +29,7 @@ STATE, RECEIPTS, READS, LOG = (HOME / n for n in ("state.json", "receipts.json",
 
 # Highest rule number whose effect on this checker has been reviewed (Rule 75).
 # A newer rule blocks every note until a check is added (or judged uncheckable) and this is raised.
-REVIEWED_UP_TO = 114
+REVIEWED_UP_TO = 115
 
 STEPS_105 = ["problem", "analogy", "basics", "concept in detail", "buildup", "fits", "parts", "cooperate",
              "real-world", "use it", "inside the tools", "code", "testing", "deeper", "name", "3 am",
@@ -189,9 +189,11 @@ def check(path: Path, kind: str) -> list[str]:
     if path.suffix.lower() != ".docx":
         return ["Only .docx note files can be checked. Build the note as .docx."]
     import rules_checklist
+    import watch_diagram_overlap
     import watch_diagram_store
     errors = [f"Rule {k}: no entry in rules_checklist.py" for k in rules_checklist.missing()]
     errors += watch_diagram_store.problems()
+    errors += watch_diagram_overlap.verify_docx(path)
     errors += check_docx(path, kind)
     if kind == "concept":
         errors += rules_checklist.deep_checks(path)
