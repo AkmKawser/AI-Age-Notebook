@@ -1,0 +1,312 @@
+TITLE: 0.12 Internet Scale: BGP Policy and Incidents, Global Load Balancing, RDMA and TCP Alternatives
+SUB: Networking, Master. How routes between networks are chosen, how they break and how traffic is steered worldwide.
+## 1
+In real life: a single wrong announcement by one network has made large services unreachable for people far away [1].
+The Internet is many independent networks that agree to exchange traffic. That is, nobody is in charge of the whole of it.
+The first problem is choosing paths between companies that have their own interests. For example, the shortest path may also be the most expensive one.
+The second problem is trust. In other words, routing was designed when the participants knew each other, so a mistaken or false announcement can be believed.
+The third problem is serving users worldwide, where distance adds delay no machine can remove.
+The answers are the border gateway protocol and its policies, route security, traffic steering across many sites and, inside data centres, transports that avoid the usual stack. By this I mean the tools of operating at the largest scale.
+==At Internet scale, a route is a promise made by another network.== That is, you can check some promises but not all of them.
+Without policy a network could not control what it pays for or who uses it. With policy it can, but a mistake in the policy can spread far beyond its owner.
+Learning from past incidents is therefore part of the subject.
+@cols d1 | A small network and the Internet
+  One organisation: one owner; full trust; change at will; faults stay local
+  The Internet: many owners; limited trust; changes spread; faults can travel far
+  how: Read each row across the two columns.
+  desc: The left side is under one control. The right side depends on others. First, trust is the difference. Without it: you would treat every announcement as true. Takeaway: verify what you can.
+## 2
+Think of countries agreeing to carry each other's post. That is, each decides which letters it will carry and at what price.
+First, a country tells its neighbours which addresses it can deliver to. This is a route announcement.
+Second, a neighbour passes that news on if its rules allow. This is transit.
+Third, some countries swap post directly without payment. This is peering.
+Fourth, if one claims addresses that are not its own, letters can be sent the wrong way. This is a route hijack.
+For example, a false claim of a more exact address is preferred, so the post follows it.
+In other words, the system works because most members tell the truth and check each other.
+@seq d2 | How news of an address travels
+  actors: Origin network; Neighbour; Far network
+  0>1 I can reach these addresses
+  1>2 I can reach them through origin
+  2>1 traffic for those addresses
+  1>0 delivered
+  how: Read from top to bottom.
+  desc: Announcements travel one way and traffic the other. Each hop adds itself to the path. First, the path records who passed it on. Without it: loops could not be noticed. Takeaway: routes flow back, data flows forward.
+The analogy stops at one point. That is, routes change automatically in seconds across the world, much faster than any treaty.
+## 3
+Learn the words of routing policy. That is, they appear in every incident report.
+|Term|Plain meaning|
+|Autonomous system|A network under one routing policy|
+|AS number|Its identifier|
+|Prefix|A block of addresses|
+|AS path|The list of networks a route passed|
+|Transit|Paying for reach to everywhere|
+|Peering|Exchanging own customers' traffic|
+|Hijack|Announcing addresses without the right|
+|Route leak|Passing routes on where policy forbids|
+BGP (border gateway protocol) is how autonomous systems exchange these announcements. For example, a company with two providers can use BGP to stay reachable if one fails.
+RPKI (resource public key infrastructure) lets an address holder sign which AS may originate a prefix. In other words, others can reject an origin that does not match.
+## 4
+In real life: engineers read public route collectors to see how the world sees their addresses during an incident [2].
+Why this matters so much: a routing mistake can take a service off the Internet although every server is healthy. That is, availability depends on routes you do not fully control.
+A network learns many routes to the same prefix and picks one by policy. In common implementations, the local preference set by the operator is compared first, then the length of the AS path, then other tie breaks. ==Policy comes before path length.== A network usually prefers routes from customers, who pay it, over peers, and peers over providers, whom it pays. When forwarding, the most specific prefix wins whatever the preference, so a /24 beats a /23 that covers it.
+That rule explains a classic hijack: announcing a more specific piece of someone's block attracts the traffic. In 2008 a network in Pakistan announced a more specific route for YouTube, and it spread beyond the country [1].
+The defences are filters on what neighbours may announce, maximum prefix limits, and RPKI origin validation. Origin validation checks who may start a route, not the whole path. ==No single defence covers hijacks and leaks alike.==
+What this is NOT: RPKI does not encrypt traffic and does not stop every leak. It answers one narrow question about the origin. A valid origin can still sit on a path that should never have carried the route, so neighbour filters remain necessary even where every origin is signed correctly. Keep both controls.
+In 2021 a configuration change at Facebook withdrew the routes to its name servers, so the names stopped resolving and services became unreachable for hours [3].
+@layers d3 | Layers of route safety
+  Neighbour filters: allow only expected prefixes
+  Limits: maximum prefix count
+  Origin check: RPKI validation
+  Watching: external route monitors
+  how: Read from top to bottom.
+  desc: Each layer catches a different mistake. The last one tells you when the others fail. First, overlap is deliberate. Without it: one missed case goes unnoticed. Takeaway: stack the defences.
+@flow d4 | How a route is chosen
+  Many routes > Highest local preference > Shortest AS path > Tie breaks > Installed
+  how: Read from left to right.
+  desc: Operator policy comes first. Path length decides among equals. First, a shorter path is not always chosen. Without it: you would predict the wrong route. Takeaway: ask the policy first.
+* BGP picks by policy, forwarding picks the most specific prefix, and trust needs checking.
+## 5
+Follow a mistaken announcement. That is, see how it grows and how it is stopped.
+Stage 1: a small network announces prefixes it should not.
+Stage 2: its provider accepts them because it has no filter.
+Stage 3: the provider passes them to others, and traffic turns towards the small network.
+@flow d5 | Stages 1 to 3, spreading a leak
+  Wrong announcement > Accepted without filter > Propagated widely
+  how: Follow from left to right.
+  desc: Each missing check lets it travel further. The first filter is the best place to stop it. First, the provider is the nearest guard. Without it: the mistake reaches the world. Takeaway: filter at the edge.
+Stage 4: the owner of the addresses sees traffic fall and finds the wrong route in public collectors.
+Stage 5: they contact the network or its provider, which withdraws the route, and may announce more specific prefixes as a temporary measure.
+Recovery takes minutes to hours because people must be reached. For example, contact details kept up to date can save a long search.
+In other words, preparation before the incident sets how long it lasts.
+@flow d6 | Stages 4 and 5, detect and repair
+  Traffic drops > Check route monitors > Contact network > Route withdrawn > Confirm recovery
+  how: Read left to right.
+  desc: Detection comes from outside views. Repair needs a human contact. First, confirm from several places. Without it: you might close the incident too early. Takeaway: monitor and know whom to call.
+## 6
+Global traffic decisions sit at several levels. That is, pick the right tool for the distance.
+|Design level|What matters|Example question|
+|Requirements|Latency and availability|Where are the users?|
+|High-level design|Regions and replicas|Can two regions both serve?|
+|Traffic steering (current focus)|DNS, anycast, balancers|How is a user sent to a site?|
+|Operations|Failover drills|Has a region loss been tested?|
+Steering cannot help if the data exists in one place only. For example, a second region that cannot write is a read copy, not a full replacement.
+Set the recovery goals first. In other words, say how long you may be down and how much data you may lose.
+==Decide what happens when a region fails before it does.== That is, test it.
+## 7
+These are the ways to send users to a site. That is, each acts at a different moment.
+|Method|How it chooses|Speed to change|Limit|
+|GeoDNS|Answer by location of resolver|Bound by caching|Resolver may be far from user|
+|Latency based DNS|Answer by measured delay|Bound by caching|Same caching limit|
+|Anycast|Same address from many sites|Route change|Path may shift mid session|
+|Global load balancer|Provider directs at the edge|Fast|Provider dependence|
+|Client choice|Application picks a server|Immediate|Needs client logic|
+Anycast means announcing one address from many places so that routing takes each user to a near one. That is, BGP does the steering.
+DNS steering is limited by caching. In other words, a short time to live helps, but some clients keep old answers longer.
+@layers d7 | Steering from name to server
+  Name lookup: DNS answer by location or health
+  Network path: anycast to a near site
+  Site entry: load balancer
+  Service: healthy server
+  how: Read from top to bottom.
+  desc: Each row narrows the choice. Health checks drive the decisions. First, combine rows for resilience. Without it: one mechanism's limit would be your limit. Takeaway: steer in layers.
+@photo p1 | A real data centre rack, one of many sites a global service runs
+  server
+  how: Imagine one of these rooms in each region.
+  desc: A worldwide service places hardware like this in several regions and sends each user to a suitable one. First, the second site must really be able to take the load. Without it: failover would only move the outage. Takeaway: capacity must exist before the failure.
+## 8
+Work a failover sum. That is, does the surviving capacity cope.
+|Word you need|Meaning in this example|
+|Peak load|Highest expected traffic|
+|Headroom|Unused capacity|
+Step 1: peak load is 30,000 requests per second.
+Step 2: three regions share it equally, 10,000 each.
+Step 3: each region can serve 15,000.
+Step 4: when one region fails, the two left receive 15,000 each.
+Step 5: they can just serve it, with no headroom left. ==With three equal regions each needs at least half of the peak.== That is, plan the failure load, not the normal load.
+For example, if each could serve only 12,000, a failure would overload both and could take everything down.
+Also allow for growth and for retries, which raise load exactly when capacity falls. Revisit the sum every quarter with fresh numbers. Write the sum down.
+@seq d8 | Load before and after a region fails
+  actors: Users; Region A; Region B
+  0>1 10,000 per second
+  0>2 10,000 per second
+  0>2 plus 5,000 after a failure
+  how: Read from top to bottom.
+  desc: The third region's traffic is split between the others. Each rises from 10,000 to 15,000. First, the survivors must be sized for it. Without it: failover causes a second outage. Takeaway: size for loss.
+## 9
+A team runs a service that moves large data between machines in one hall. That is, the ordinary network stack costs too much.
+|Word you need|Meaning in this example|
+|RDMA|Remote direct memory access|
+|RoCE|RDMA carried over Ethernet|
+Step 1: the program registers a block of memory with the network card.
+Step 2: the card on one machine writes into the memory of the other.
+Step 3: the remote processor is not involved in each transfer.
+Step 4: delay and processor use fall sharply.
+Step 5: the network must be set up to lose very little, or performance suffers.
+What to notice: First, RDMA skips the usual kernel path, which saves time; that is, less work per byte. Second, it expects a well controlled network, so it stays inside data centres; in other words, it is not for the open Internet. Third, it needs special cards and careful tuning, so it suits storage and machine learning clusters more than web pages.
+Without it: copying and processing would limit the transfer. With it: the cards move data directly, and the processors stay free for other work.
+@flow d9 | A direct memory write
+  Register memory > Card sends > Remote card writes memory > Completion signalled
+  how: Read from left to right.
+  desc: The two cards do the transfer. The processors only set it up. First, memory must be registered in advance. Without it: the card could not write safely. Takeaway: set up once, transfer often.
+## 10
+You meet these patterns again and again. That is, know the symptoms.
+|Symptom|Likely cause|Test|
+|Unreachable from some countries|Route leak or hijack|Check route collectors|
+|Name fails everywhere|Name servers unreachable|Query from outside|
+|Slow only for far users|Served from one region|Measure by location|
+|Failover did not move users|Cached DNS answers|Check time to live|
+|One region overloads after failover|Too little headroom|Do the failure sum|
+Test from several places, because a problem that you cannot see from your office may be real for many users. For example, a route fault can affect one provider only.
+In other words, one viewpoint is not enough to declare that all is well.
+Keep a list of outside probes. Check that they still work.
+## 11
+Inside the alternatives to TCP, the choices are about where work is done. That is, compare by cost.
+First, TCP runs in the kernel and works everywhere, which makes it slow to change.
+Second, QUIC runs in the application over UDP, so it can evolve with a software release.
+Third, QUIC combines the handshake with encryption and avoids one lost packet blocking other streams.
+Fourth, RDMA puts the transport in the card.
+Fifth, data centre variants of congestion control react to early marks in switches rather than waiting for loss.
+==Each alternative moves work to a place that can be changed or accelerated.== That is, the trade is always control against effort.
+For example, a service may use TCP inside, QUIC to phones and RDMA between storage nodes.
+@flow d10 | Why QUIC was built
+  Slow to change kernel > Move transport to software > Run over UDP > Built in encryption
+  how: Read from left to right.
+  desc: Each step answers a limit of the old design. Software moves faster than kernels. First, UDP passes through existing devices. Without it: a new protocol would be blocked. Takeaway: reuse what the network allows.
+@cols d11 | TCP, QUIC and RDMA
+  TCP: in the kernel; universal; mature tools; one stream blocks on loss
+  QUIC: in the application; encrypted by default; independent streams; more processor work
+  RDMA: in the card; very low delay; special hardware; controlled networks only
+  how: Compare the three columns.
+  desc: No one wins everywhere. The setting decides. First, start with the common choice. Without it: you would pay complexity for little. Takeaway: move off TCP only with a reason.
+## 12
+A small program applies the route choice rules to a few candidate routes. That is, it shows the order of the tests only.
+```
+# bgp_choice.py
+def best(routes):
+    return max(routes, key=lambda r: (r["pref"], -len(r["path"])))
+
+routes = [
+    {"via": "provider", "pref": 100, "path": [64500, 64510]},
+    {"via": "customer", "pref": 200, "path": [64501, 64502, 64510]},
+    {"via": "peer", "pref": 150, "path": [64503, 64510]},
+]
+print(best(routes)["via"])
+```
+Lines 2 to 3: prefer higher local preference, then the shorter path.
+Lines 5 to 9: three routes to the same prefix.
+Using it: run python bgp_choice.py. It prints customer, although its path is the longest. The numbers come from the range reserved for documentation, and real routers apply more tie breaks than these two.
+@flow d12 | What the program compares
+  Collect routes > Compare preference > Compare path length > Pick one
+  how: Read from left to right.
+  desc: Preference is checked first. Length only breaks a tie. First, policy wins over distance. Without it: the result would look odd. Takeaway: order of comparison matters.
+## 13
+Large scale failures have patterns. That is, prepare for each.
+|What goes wrong|What you see|Safe reaction|
+|Bad config pushed everywhere|Global outage|Stage and verify changes|
+|Management network shares the failed path|Cannot reach your own gear|Keep separate access|
+|Retry storm|Recovery fails repeatedly|Back off with random delay|
+|Single DNS provider|All names fail|Add a second|
+|Failover never tested|It does not work|Drill regularly|
+==Your way to fix an outage must not depend on the thing that is broken.== That is, keep an independent path to your equipment and tools.
+The 2021 Facebook outage showed this: the same withdrawal that cut users also hampered the engineers' access [3]. In other words, plan the recovery path as carefully as the service.
+A check can guard an announcement plan before it is applied.
+```
+# test_announce.py
+ALLOWED = {"203.0.113.0/24"}
+
+def safe(announced):
+    return set(announced) <= ALLOWED
+
+assert safe(["203.0.113.0/24"])
+assert not safe(["203.0.113.0/24", "198.51.100.0/24"])
+assert not safe(["0.0.0.0/0"])
+print("only owned prefixes are announced")
+```
+The last two assertions are the negative cases: an extra block and a default route are both refused. Both sample blocks are reserved for documentation. Run the check as part of every routing change, next to a review by a second person, so that a typing mistake is caught before any neighbour hears it. Keep the allowed list short, owned by named people and updated when addresses are added or returned, because an old list either blocks good changes or lets bad ones through without anyone noticing for a long time.
+## 14
+Operating at global scale needs habits as well as tools. That is, routine care.
+Register your route origins with RPKI and keep the records current, so that others can reject false ones. Publish filters and contact details where operators look for them.
+Watch your prefixes from outside with a route monitoring service, and alert on a new origin or a more specific announcement.
+Change routing in small steps, with a way to revert that does not depend on the network you are changing. For example, a timed automatic rollback cancels a change unless someone confirms it.
+==Practise losing a whole region while everyone is awake.== That is, find the missing pieces in a drill rather than in a crisis.
+After an incident, write what happened, what was seen first and what would have shortened it.
+Share the lessons with your neighbours and provider, because routing problems rarely belong to one party, and keep the contact list tested. A phone number that nobody answers at night is not a contact, so try it now and then and update it when people move on.
+## 15
+BGP has carried routes between networks since 1989, with version 4 adding support for classless blocks in the 1990s. That is, the core of Internet routing is old and still in service.
+|Year|What happened|Who or source|
+|1989|BGP first specified|RFC 1105|
+|1995|BGP version 4 with CIDR|RFC 1771|
+|2008|YouTube prefix hijack|Incident reports|
+|2021|QUIC standardised|RFC 9000|
+Security was added later, as origin validation with RPKI in the 2010s. In other words, trust checks were fitted to a running system.
+Please verify dates in the listed sources before quoting them, and check incident details against the operator's own report.
+## 16
+Some risks are specific to this scale. That is, keep them on a list.
+|Failure|Why it happens|How you notice|What helps|
+|Regional submarine cable cut|Physical damage|Latency rises|Diverse routes|
+|Route flapping|Unstable link|Updates repeat|Damping and fixing the link|
+|Certificate expiry everywhere|Forgotten renewal|All sites fail at once|Automate and alert|
+|Global dependency outage|Shared provider|Many services fail|Know your dependencies|
+|Capacity gone after failover|Poor planning|Second outage|Headroom and shedding|
+Load shedding means refusing some work to keep the rest alive. First, rank what matters. Second, drop the least important. Third, tell clients to wait. Fourth, restore in steps. Decide these rules in calm times, write them down and test that the service really does refuse the low priority work when told to.
+## 17
+Beginners believe some comforting things. That is, check yourself.
+|Mistake|Why it happens|What is true|
+|The Internet routes around everything|A popular saying|Policy and mistakes can block it|
+|The shortest path wins|Sounds sensible|Policy is compared first|
+|RPKI stops all hijacks|It is security|It checks only the origin|
+|DNS failover is instant|A record changed|Caches delay it|
+|Two regions are enough|It looks redundant|Only with capacity and data|
+The last mistake is costly. For example, a standby region that was never loaded may fail the moment real traffic arrives.
+In other words, send some real traffic to it all the time. A small steady share is enough to show that it still works and to keep its caches and connections ready. Watch it closely.
+## 18
+Related terms are often confused. That is, compare them.
+|Term|What it is|Difference|
+|Hijack|False claim of addresses|Often the wrong origin|
+|Leak|Valid route passed wrongly|Policy broken|
+|Anycast|One address, many sites|Routing chooses|
+|Unicast|One address, one place|The normal case|
+|GeoDNS|Different answers by place|Acts at lookup|
+A leak can happen with a correct origin, so origin validation alone will not catch it. That is, filters on neighbours are still needed.
+Name the kind of fault precisely in reports, because the fix differs. A hijack needs the announcement removed, while a leak needs the policy of a neighbour corrected. Say both clearly. Then act.
+## 19
+Choose by how much downtime you can accept. That is, pay for the level you need.
+|Need|Choice|Price|
+|One region is fine|Backups and a plan|Longer outage|
+|Survive a region loss|Active and standby regions|Idle capacity|
+|Low delay worldwide|Several active regions|Data consistency work|
+|Fast steering of users|Anycast or global balancer|Provider or network skill|
+|Own routing independence|Your own AS with two providers|Ongoing operations|
+The sensible default for most teams is a managed provider with several zones, then a second region when the need is proved. In other words, do not run your own BGP without a clear reason.
+Test what you buy.
+Write down the accepted risk. Review it each year. Share it.
+## 20
+Interviewers test judgement about scale and failure. That is, reason aloud.
+|Question|Answer|
+|What does BGP do?|Exchanges routes between autonomous systems|
+|Why did a more specific route win?|Longest prefix match|
+|What does RPKI check?|Whether an AS may originate a prefix|
+|Anycast or GeoDNS?|Routing versus lookup steering|
+|How to survive a region loss?|Data copies, capacity and tested failover|
+A strong answer includes the failure load, the recovery goals and what you would test.
+Also mention an incident you have read about and the lesson from it, being careful to say what you know and what you do not.
+Say which parts a provider handles and which remain your responsibility. Be specific. Stop there.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|What is compared before path length?|Local preference|
+|Which prefix wins when forwarding?|The most specific|
+|Does RPKI stop route leaks?|Not by itself|
+|What limits DNS failover?|Caching|
+|How much must each of three regions carry?|At least half the peak|
+|Where does QUIC run?|Over UDP in the application|
+If one answer was hard, reread step 4. In other words, explain the 2008 and 2021 incidents in your own words.
+As a practice task, change the preferences in the program and predict the winner before running it. Then add a fourth route with a shorter path and the lowest preference, and say why it still loses.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] RIPE NCC, YouTube Hijacking: a RIPE NCC RIS case study, 2008.
+- [2] RIPE NCC, Routing Information Service documentation.
+- [3] Meta Engineering, More details about the October 4 outage, 2021.
+- [4] Y. Rekhter, T. Li and S. Hares, RFC 4271, A Border Gateway Protocol 4, 2006.
+- [5] M. Lepinski and S. Kent, RFC 6480, An Infrastructure to Support Secure Internet Routing, 2012.
+- [6] J. Iyengar and M. Thomson, RFC 9000, QUIC, 2021.
