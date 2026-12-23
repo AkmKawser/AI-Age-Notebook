@@ -263,6 +263,7 @@ When streams fail, many users notice together. That is, the screens stop updatin
 First, check whether connections are open. Second, check whether heartbeats arrive. Third, check whether events arrive. Fourth, compare times at both ends.
 A quiet stream is not proof of health. For example, send a heartbeat so that silence means something.
 Practise a server restart and watch what the clients do.
+Note how long they stay silent.
 ## 17
 Beginners expect a stream to behave like a normal request. That is, check these.
 |Mistake|Why it happens|What is true|
