@@ -292,3 +292,33 @@ D["d15_fail"] = (
 DIAGRAMS = {k: D[k] for k in D}
 
 from note_0_0_1_text import STEPS  # noqa: E402,F401
+
+
+# Real photos (Rule 111), placed right after the matching drawing.
+import json as _json  # noqa: E402
+from note_md import PHOTOS, photo as _photo  # noqa: E402
+
+_CREDITS = _json.loads((PHOTOS / "credits.json").read_text(encoding="utf-8"))
+
+
+def _add(after, key, name, title, how, desc):
+    DIAGRAMS[key] = (_photo([name]), title, how, desc, _CREDITS[name])
+    for _, blocks in STEPS:
+        for i, b in enumerate(blocks):
+            if not isinstance(b, str) and b[0] in ("fig", "graph") and b[1].startswith(after):
+                blocks.insert(i + 1, ("fig", key))
+                return
+    raise KeyError(after)
+
+
+_add("d01", "p_router", "router", "A real home router",
+     "Look at the two antennas, then at the row of small lights on the front.",
+     "This is the home router from the drawing. The antennas send and receive Wi-Fi (radio networking), and the lights show which "
+     "links are active. First, your phone talks to it through the antennas. Second, it passes the data to your provider through a "
+     "cable at the back. Without it: the devices in the house could not share one Internet line. Takeaway: the router is a real box "
+     "you can find on a shelf.")
+_add("d06", "p_switch", "switch", "A real five-port network switch",
+     "Count the sockets on the front and notice the cables plugged into two of them.",
+     "This is a switch, the box in the middle of Stage 2. Each socket takes one cable from one device. First, a device sends data up "
+     "its cable. Second, the switch passes it only to the socket where the receiver is. Without it: every pair of devices would need "
+     "its own cable. Takeaway: a local network is often just this box and some cables.")
