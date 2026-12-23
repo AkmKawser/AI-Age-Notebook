@@ -6592,3 +6592,13 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Proofread and fact-check the networking notes, fix the repeated photo, text-only diagram boxes and long credit links, update the local Word copy and run the index check, and delete the six old 0.1–0.6 documents.
 - **Agentic Log**: Proofread all 51 notes (checked from the model's own knowledge; sources were not re-fetched and code samples were not run). Added diagram icons and nine Wikimedia Commons photos, shortened 22 credit links, and rebuilt; 51 of 51 passed the rules gate. Republished all 51, relinked the Master Outline and the overview (all 51 new links verified, no old ids left), and trashed the 51 superseded copies through `.trash`. Replaced the local Master Outline Word copy with a fresh cloud export (51 of 51 new links, no old ones). `check_index_sync.py` could not finish: it calls a `gdocs` command that is not installed here, and it compares against a table layout the current outline no longer has. Moved the six old 0.1–0.6 documents to `.trash` and then to Drive Trash. In the old 0.1 document an accidental keystroke added one letter to its title while opening version history; it was removed before the document was trashed.
 - **Agent Response**: Reported the results and the limits above.
+
+---
+
+## 2026-12-24 — Master Outline index check fixed
+
+**User instruction:** "Fix the script"; then, mid-task, whether socket programming is in the networking topics.
+
+**Agentic log:** `check_index_sync.py` failed because it called a `gdocs` command that is not installed and compared an old outline layout. Rewrote it to check every written networking note (51) against the current outline table and to refresh the local Word copy from an export (`--export FILE`). Tests passed; 0 problems on the local copy; the cloud comparison needs an export. A background watcher pushed the first version as `5b25901`; the rest is in `874b976`.
+
+**Agent response:** Script fixed and pushed. Socket programming is topic 0.2.3, marked Written.
