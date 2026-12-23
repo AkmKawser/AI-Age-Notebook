@@ -121,7 +121,7 @@ Step 3: give each a /24, for example 10.20.0.0/24 and 10.20.1.0/24 for public.
 Step 4: six subnets use six of the 256 available /24 blocks, so there is plenty of room.
 Step 5: each /24 gives 251 usable addresses in AWS. ==Leave room, because a range in use is very hard to change.== That is, spare blocks cost nothing now.
 For example, containers can consume many addresses per machine, so application subnets are often made larger than the rest.
-Check that no office or partner network already uses 10.20.0.0/16. Write the answer in the address plan with the date.
+Check that no office or partner network already uses 10.20.0.0/16. Write the answer in the address plan with the date. Ask the network owners too.
 @seq d8 | Planning order
   actors: You; Address plan; Cloud
   0>1 pick a range and check overlaps
@@ -221,21 +221,21 @@ assert not too_open({"source": "0.0.0.0/0", "port": 443})
 assert not too_open({"source": "10.20.1.0/24", "port": 5432})
 print("rule guard holds")
 ```
-The last two assertions are the negative cases: public HTTPS and a private database rule are allowed through. Extend the port list to match your own systems. Run the guard in the pipeline so that a risky rule fails the build instead of reaching production, and review any exception with a second person before it is merged.
+The last two assertions are the negative cases: public HTTPS and a private database rule are allowed through. Extend the port list to match your own systems. Run the guard in the pipeline so that a risky rule fails the build instead of reaching production, and review any exception with a second person before it is merged. Keep the exceptions few.
 ## 14
 Production networks add practices around the parts. That is, repeatable and observable.
 Define the network as code so that every change is reviewed and can be undone. For example, a reviewer can spot an open port before it exists.
 Turn on flow logs and keep them long enough to investigate incidents. Alert when a public address appears on something that should not have one.
 Use one NAT gateway per zone for resilience, and private endpoints for heavy traffic to provider services. Review the routes and rules on a schedule, because old rules linger after the service they served is gone.
 ==Most cloud breaches start with a mistake in configuration, not a broken provider.== That is, under the shared responsibility model the provider secures the platform and you secure what you configure [6].
-Restrict who may change the network, require a second person for risky changes and record every change, so that you can answer who opened a door and when. Test the rules from outside now and then, to see what a stranger would see. Keep the notes short.
+Restrict who may change the network, require a second person for risky changes and record every change, so that you can answer who opened a door and when. Test the rules from outside now and then, to see what a stranger would see. Keep the notes short. Practise a rollback.
 ## 15
 Amazon introduced the virtual private cloud in 2009, giving customers private address space inside a public cloud. That is, before it, machines lived on a shared network.
 |Year|What happened|Who or source|
 |1996|Private address ranges standardised|RFC 1918|
 |2006|Amazon EC2 launched|Amazon|
 |2009|Amazon VPC announced|Amazon|
-|2017|PrivateLink services expanded|Amazon|
+|2017|AWS PrivateLink announced|Amazon|
 Other providers offer the same idea under similar names, such as virtual networks on Azure. In other words, the concepts carry over even when the words differ.
 Please verify dates in the listed sources before quoting them. Check the announcement itself.
 ## 16
@@ -247,7 +247,7 @@ Some faults only appear at scale. That is, plan for them.
 |Zone outage|All resources in one zone|Full outage|Spread across zones|
 |Rule limits reached|Too many entries|New rules refused|Group and tidy rules|
 First, read the limits for your provider. Second, measure connection counts. Third, spread across zones. Fourth, test a zone loss.
-Record the current limits, because providers change them and raising some takes time, so ask early and keep a note of what was granted. Review them before a large launch.
+Record the current limits, because providers change them and raising some takes time, so ask early and keep a note of what was granted. Review them before a large launch. Share them with the whole team.
 ## 17
 Beginners repeat a few mistakes. That is, check yourself.
 |Mistake|Why it happens|What is true|
@@ -257,7 +257,7 @@ Beginners repeat a few mistakes. That is, check yourself.
 |Open wide to debug|It is quick|It is often forgotten|
 |One zone is enough|It works in testing|Zones fail|
 The fourth mistake is the dangerous one. For example, a rule added for a test that allows every address can remain for years.
-In other words, give temporary rules an owner and a removal date, and check them. An alert on any rule open to every address helps to catch the ones that were forgotten.
+In other words, give temporary rules an owner and a removal date, and check them. An alert on any rule open to every address helps to catch the ones that were forgotten. Act on it.
 ## 18
 Related terms are often confused. That is, compare them.
 |Term|What it is|Difference|
@@ -278,7 +278,7 @@ Choose by what must be reachable, and from where. That is, start closed.
 |Connect many networks|Transit hub|Extra cost and design|
 The sensible default is a private network with a single public entry, two zones and rules by group. In other words, add doors only when a need appears.
 Estimate the data cost before choosing a path.
-Write down each exception. Note who approved it and when it should be removed.
+Write down each exception. Note who approved it and when it should be removed. Close it on time.
 ## 20
 Interviewers often ask you to design a cloud network. That is, show your layout and reasons.
 |Question|Answer|
@@ -301,7 +301,7 @@ Test your memory. That is, cover the right column and answer.
 |Who secures your rules?|You|
 If one answer was hard, reread step 4. In other words, draw a three-tier network from memory and label the routes.
 As a practice task, write an address plan for two environments and run the overlap check on it.
-Then list which single path reaches your database. Explain it aloud.
+Then list which single path reaches your database. Explain it aloud. Then draw it again.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
 - [1] Amazon Web Services, Amazon VPC User Guide.
