@@ -1,0 +1,92 @@
+"""Tests for note_learning.py. Usage: python -X utf8 test_note_learning.py"""
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+from docx import Document
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import note_learning as L
+
+LONG = ("The session layer keeps a conversation between two programs open and in order. "
+        "It decides who speaks next, and where to restart after the line drops during a long transfer.")
+LIST = "FROM: a textbook chapter\nMAIN: d1\nSession layer/session | What does it do? | both\n"
+SOURCE = "@layers d1 | Seven layers\n  Layer 5: Session\n  how: x\n  desc: y\n"
+
+
+def docx(path, paragraphs, rows=(), heading="4. The concept in detail"):
+    d = Document()
+    d.add_heading(heading, 2)
+    for p in paragraphs:
+        d.add_paragraph(p)
+    if rows:
+        t = d.add_table(rows=0, cols=len(rows[0]))
+        for row in rows:
+            for cell, text in zip(t.add_row().cells, row):
+                cell.text = text
+    d.save(path)
+    return path
+
+
+def setup(paragraphs, must=LIST, source=SOURCE, review=True, **kw):
+    root = Path(tempfile.mkdtemp())
+    (root / "learning").mkdir()
+    (root / "notes").mkdir()
+    if must:
+        (root / "learning" / "9.9.must").write_text(must, encoding="utf-8")
+    (root / "notes" / "9.9.note").write_text(source, encoding="utf-8")
+    f = docx(root / "9.9 Test.docx", paragraphs, **kw)
+    if review and must:
+        answers = root / "answers.json"
+        answers.write_text(json.dumps({"reviewer": "second AI", "answers": [
+            {"term": "Session layer", "ok": True, "answer": "keeps it open"}]}), encoding="utf-8")
+        L.record(f, answers, root)
+    return f, root
+
+
+def run(*a, **kw):
+    return L.problems(*setup(*a, **kw))
+
+
+assert run([LONG]) == [], run([LONG])
+assert run([], rows=[("Session layer", "Opens, keeps and closes a conversation between two programs")]) == []
+
+p = run([LONG], must=None)
+assert len(p) == 1 and "no learning list" in p[0], p
+p = run([LONG], must="MAIN: d1\nSession layer/session | q | both\n")
+assert any("FROM" in x for x in p), p
+
+# only named inside a list of layers: not an explanation
+named = "The model has seven layers. It splits the top into application, presentation and session layer."
+p = run([named])
+assert len(p) == 1 and "not explained" in p[0], p
+# explained only in the quiz section does not count
+p = run([LONG], heading="21. Check yourself")
+assert any("not explained" in x for x in p), p
+
+p = run([LONG], source=SOURCE.replace("Session", "Application side"))
+assert len(p) == 1 and "main picture" in p[0], p
+# a word in the description is not in the picture
+p = run([LONG], source=SOURCE.replace("Session", "Top").replace("desc: y", "desc: the session layer"))
+assert any("main picture" in x for x in p), p
+p = run([LONG], must=LIST.replace("MAIN: d1", "MAIN: d9"))
+assert any("d9" in x for x in p), p
+
+p = run([LONG], review=False)
+assert len(p) == 1 and "review" in p[0], p
+# the review expires when the note changes
+f, root = setup([LONG])
+docx(f, [LONG, "A new paragraph was added later."])
+p = L.problems(f, root)
+assert len(p) == 1 and "changed since" in p[0], p
+# a failed answer blocks
+f, root = setup([LONG])
+bad = root / "answers.json"
+bad.write_text(json.dumps({"reviewer": "second AI", "answers": [
+    {"term": "Session layer", "ok": False, "answer": "cannot tell from the note"}]}), encoding="utf-8")
+L.record(f, bad, root)
+p = L.problems(f, root)
+assert len(p) == 1 and "reviewer could not" in p[0], p
+
+print("ALL TESTS PASS")
