@@ -5698,6 +5698,126 @@
    ]
   },
   {
+   "note": "0.6.1b",
+   "key": "d1",
+   "kind": "flow",
+   "title": "What one line of code becomes",
+   "data": [
+    "Your query > Driver message > Network > Database > Reply batches"
+   ]
+  },
+  {
+   "note": "0.6.1b",
+   "key": "d2",
+   "kind": "cols",
+   "title": "A phone order and a database query",
+   "data": [
+    "Warehouse: ask what they offer; prove who you are; first page; next page",
+    "Database: handshake; authentication; first batch; get more"
+   ]
+  },
+  {
+   "note": "0.6.1b",
+   "key": "d3",
+   "kind": "seq",
+   "title": "A first query on a new connection",
+   "data": [
+    "actors: Driver; Database",
+    "0>1 greeting",
+    "1>0 server description",
+    "0>1 authentication exchange",
+    "1>0 authenticated",
+    "0>1 find command",
+    "1>0 first batch and cursor",
+    "0>1 get more"
+   ]
+  },
+  {
+   "note": "0.6.1b",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Stages 1 to 3, removing repeated setup",
+   "data": [
+    "New client each request > Setup seen in capture > One shared client"
+   ]
+  },
+  {
+   "note": "0.6.1b",
+   "key": "d5",
+   "kind": "layers",
+   "title": "Stages 4 and 5, fewer messages and smaller replies",
+   "data": [
+    "Before: Query 1; Query 2; Query 20",
+    "After: One query with a list of ids",
+    "Reply: Only name and picture",
+    "Result: Two messages instead of forty"
+   ]
+  },
+  {
+   "note": "0.6.1b",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A machine of the kind that answers the queries",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.6.1b",
+   "key": "d7",
+   "kind": "flow",
+   "title": "Fetching a large result",
+   "data": [
+    "Find > First batch > Program reads > Get more > Cursor finished"
+   ]
+  },
+  {
+   "note": "0.6.1b",
+   "key": "d8",
+   "kind": "flow",
+   "title": "Finding the hidden cost",
+   "data": [
+    "Capture > Many small fetches > Multiply by distance > Bigger batches > Move closer"
+   ]
+  },
+  {
+   "note": "0.6.1b",
+   "key": "d9",
+   "kind": "flow",
+   "title": "How the receiver splits the stream",
+   "data": [
+    "Read length > Collect that many bytes > Parse header > Parse sections > Next message"
+   ]
+  },
+  {
+   "note": "0.6.1b",
+   "key": "d10",
+   "kind": "flow",
+   "title": "What the program shows",
+   "data": [
+    "Pack four numbers > Sixteen bytes > Unpack > Read fields"
+   ]
+  },
+  {
+   "note": "0.6.1b",
+   "key": "d11",
+   "kind": "flow",
+   "title": "Reading a slow database call",
+   "data": [
+    "Count connections opened > Count commands > Check reply sizes > Check round trip time"
+   ]
+  },
+  {
+   "note": "0.6.1b",
+   "key": "d12",
+   "kind": "cols",
+   "title": "Direct connection and a sharded cluster",
+   "data": [
+    "Direct: one server answers; simple; limited size",
+    "Sharded: a router forwards; many servers; key decides the fan out"
+   ]
+  },
+  {
    "note": "0.6.2",
    "key": "d1",
    "kind": "cols",

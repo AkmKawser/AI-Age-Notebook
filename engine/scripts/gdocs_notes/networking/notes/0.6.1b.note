@@ -1,0 +1,314 @@
+TITLE: 0.6.1b Inspecting Database Wire Protocols (MongoDB on the Wire)
+SUB: Networking, Advanced. What your database driver really sends, and what a packet capture teaches about it.
+## 1
+In real life: the database driver is software in your program, and its messages travel as packets over network cards and cables [1] [2].
+You write one line of code to find a user. That is, the driver turns it into bytes and sends them to the database.
+You do not see those bytes. For example, you cannot tell how many messages were sent or how large the reply was.
+A query may feel slow even though the database reports that it ran quickly. In other words, the time went somewhere between you and it.
+It may be connection setup, a large result, or many small round trips. Guessing which one wastes days.
+A packet capture shows the conversation itself. That is, every message, its size and its time.
+==A wire protocol is the exact set of messages that a client and a database exchange.== By this I mean the real conversation behind your query.
+If you do not understand this topic, you may tune queries for hours when the real cost is in the connections and round trips.
+Only capture traffic from systems you are allowed to inspect. That is, database traffic often contains personal data.
+@flow d1 | What one line of code becomes
+  Your query > Driver message > Network > Database > Reply batches
+  how: Read from left to right.
+  desc: The single call is turned into messages with sizes and timing. First, the driver does work you never see. Without it: the database would not understand you. Takeaway: look at the messages, not only the code.
+## 2
+Think of ordering from a warehouse by telephone. That is, you say one sentence and many steps follow.
+First, you ring and are asked which warehouse this is and what it can do.
+Second, you prove who you are before any order.
+Third, you ask for all red items, and they read you the first page only.
+Fourth, you ask for the next page until the list ends.
+In other words, one request from you can be many exchanges on the line.
+The pages are batches. That is, a database sends a large result in pieces.
+The open order number that you quote to get the next page is called a cursor. For example, the database keeps your place with it.
+@cols d2 | A phone order and a database query
+  Warehouse: ask what they offer; prove who you are; first page; next page
+  Database: handshake; authentication; first batch; get more
+  how: Compare the two columns line by line.
+  desc: Each call step has a protocol twin. First, a long list comes in pieces. Without it: one huge reply would fill the memory. Takeaway: large results mean several round trips.
+The analogy stops at one point. That is, a driver can keep several phone lines open and use whichever is free.
+## 3
+Learn these words first [1] [2]. That is, the capture uses them.
+|Word|Plain meaning|Small example|
+|Wire protocol|The messages on the network|MongoDB messages|
+|Driver|The library that speaks it|The Node.js driver|
+|Document|A record made of named fields|One user|
+|BSON|A binary form of documents|Compact and typed|
+|Cursor|A marker for the rest of a result|An identifier number|
+|Batch|One piece of a result|First 101 documents|
+BSON (a binary form of JSON) stores each field with its type and length [3]. In other words, it can be read without guessing.
+A round trip is a message out and its reply back. For example, five small queries in a row cost five of them.
+## 4
+In real life: the driver keeps a pool of open connections in your program's memory, plus extra ones to watch the servers [2].
+Why this matters so much: the database's own timing does not include everything you wait for. The wire shows the rest.
+First, when the driver connects, it greets each server and learns its role. In a replica set it finds which member accepts writes.
+Second, it encrypts the connection with TLS when configured, as hosted services require. A capture then shows only encrypted data unless the session secrets are logged.
+Third, it proves identity with a challenge and response exchange, so the password itself is not sent [4].
+==Opening a new database connection costs several round trips before the first query.== That is, reuse the client object.
+Fourth, a command is sent as a binary message. Modern MongoDB uses one message type, called OP_MSG, for commands and replies [1].
+Fifth, a find returns a first batch and a cursor identifier. The default first batch is 101 documents or a size limit [5].
+Sixth, more batches are fetched with a further command until the cursor is finished.
+==A query that returns many documents costs extra round trips, so ask only for what you need.== By this I mean use a limit and select fields.
+Seventh, the driver also checks server health in the background. Those messages appear in the capture even when your program is idle.
+What this is NOT: reading the wire is not a replacement for database profiling. The profiler explains the work inside the server, and the capture explains the journey.
+* One line of code is a conversation, so count its connections, messages and batches.
+@seq d3 | A first query on a new connection
+  actors: Driver; Database
+  0>1 greeting
+  1>0 server description
+  0>1 authentication exchange
+  1>0 authenticated
+  0>1 find command
+  1>0 first batch and cursor
+  0>1 get more
+  how: Read from top to bottom.
+  desc: Setup comes first, then the query and its follow ups. First, the query is the fifth message and not the first. Without it: nobody would know who is asking. Takeaway: setup is paid before any data.
+## 5
+We grow one profile page from slow to fast. That is, each stage is found by looking at the messages.
+Stage 1: the page creates a new database client for every request.
+Stage 2: a capture shows greetings and authentication on every page view.
+Stage 3: the team creates the client once and the setup messages vanish.
+@flow d4 | Stages 1 to 3, removing repeated setup
+  New client each request > Setup seen in capture > One shared client
+  how: Read from left to right.
+  desc: The capture shows the repeated setup. One change removes it. First, the code looked harmless. Without it: the cost stays hidden. Takeaway: share the client.
+Stage 4: the capture now shows twenty separate queries for twenty friends, so they are combined into one.
+Stage 5: the reply is still large, so only the needed fields are requested.
+@layers d5 | Stages 4 and 5, fewer messages and smaller replies
+  Before: Query 1; Query 2; Query 20
+  After: One query with a list of ids
+  Reply: Only name and picture
+  Result: Two messages instead of forty
+  how: Read from top to bottom.
+  desc: Many small exchanges become one. Then the reply is trimmed. First, round trips fall before bytes do. Without it: distance would multiply the delay. Takeaway: batch and select.
+Measure again after each change. For example, count the messages per page view.
+## 6
+The protocol shapes data access design. That is, think in round trips and reply sizes.
+|Design level|What matters|Example question|
+|Requirements|Response time|How fast must the page be?|
+|High-level design (current focus)|Where the database sits|Same region as the app?|
+|Application architecture|Client reuse and query shape|How many queries per page?|
+|Low-level design|Batch size and fields|What is returned?|
+Placing the application far from the database multiplies every round trip. In other words, keep them close.
+==Count database round trips per user action, and treat a growing count as a design fault.== That is, it rarely shows in small tests.
+Write the number on the diagram. For example, "3 queries, 2 round trips each".
+## 7
+These are the pieces seen in a capture [1] [2] [3]. That is, each has a role.
+|Piece|What it carries|What to notice|Typical problem|
+|TCP handshake|Opening the connection|How often it happens|No pooling|
+|TLS handshake|Keys|Extra round trip|Short lived clients|
+|Greeting|Server roles and limits|Repeats in background|Seen as noise|
+|Authentication|Proof of identity|Several messages|Repeated setup|
+|Command message|The query|Its size|Huge filters|
+|Reply|Documents and cursor|Number of batches|Returning too much|
+Compression may be turned on between driver and server. That is, the bytes then look different from the documents.
+The message header gives length, request identifier, reply identifier and type [1]. For example, this pairs each reply with its request.
+@photo p1 | A machine of the kind that answers the queries
+  server
+  how: Look at the stacked machines.
+  desc: A database server is a program on hardware like this. First, it sees only messages, not your code. Second, it keeps a cursor while you fetch. Without it: there would be nobody to reply. Takeaway: what you send is what it works with.
+## 8
+Follow one find that returns many documents. That is, watch the batches.
+Step 1: the driver takes a connection from its pool.
+Step 2: it sends a find command with the filter.
+Step 3: the database runs the query and returns the first batch with a cursor identifier.
+Step 4: your program reads the documents one by one.
+Step 5: when the batch is used up, the driver sends a command for more.
+Step 6: the last reply returns a cursor identifier of zero, so the work is finished.
+==The driver fetches the next batch only when your code needs it, so a slow loop keeps the cursor open.== By this I mean that processing speed affects the database.
+An idle cursor is closed by the server after a time limit. For example, a very slow loop can then fail part way.
+The connection is returned to the pool between these commands. That is, a different connection may carry the next batch.
+@flow d7 | Fetching a large result
+  Find > First batch > Program reads > Get more > Cursor finished
+  how: Read from left to right.
+  desc: Data arrives as the program consumes it. First, memory use stays bounded. Without it: the whole result would arrive at once. Takeaway: batches trade memory for round trips.
+## 9
+A reporting job takes ten minutes in one region and two in another. That is, the code is the same.
+|Word you need|Meaning in this example|
+|Latency|Time for one round trip|
+|Batch size|Documents per reply|
+|Projection|Choosing which fields return|
+Step 1: the team captures a short run in a test setup.
+Step 2: they see thousands of small get more exchanges.
+Step 3: each exchange pays the longer distance in the slow region.
+Step 4: they raise the batch size and request only three fields.
+Step 5: the job is moved to the same region as the data.
+Without it: they would have added indexes that do nothing for distance. With it: the number of round trips drops sharply.
+What to notice: First, the database was never the slow part; that is, its own timing was fine. Second, batch size mattered; in other words, defaults suit small results. Third, placement mattered most; by this I mean distance multiplies every message.
+@flow d8 | Finding the hidden cost
+  Capture > Many small fetches > Multiply by distance > Bigger batches > Move closer
+  how: Read from left to right.
+  desc: Counting messages reveals the cause. First, the fix follows from the count. Without it: the team would guess. Takeaway: multiply round trips by latency.
+## 10
+Every database has its own wire protocol. That is, the same method of inspection works for each.
+|Database|Protocol note|Wireshark support|
+|MongoDB|Binary messages with BSON|Dissector for MongoDB|
+|PostgreSQL|Messages with a one letter type|Dissector for PostgreSQL|
+|MySQL|Packets with a short header|Dissector for MySQL|
+|Redis|Simple text based protocol|Dissector for Redis|
+|HTTP based stores|Ordinary HTTP|Dissector for HTTP|
+A dissector is the part of the tool that understands one protocol. For example, it names the fields for you.
+Redis commands can be read by eye when not encrypted. In other words, they are mostly plain text [6].
+Hosted databases force TLS. That is, you need the key log method from note 0.6.1a to see inside.
+## 11
+Inside one message there are a header and sections. That is, the layout is defined precisely.
+First, the header has four numbers: total length, request identifier, response identifier and operation code [1].
+Second, the message body begins with flags.
+Third, a main section holds the command document, such as the name of the collection and the filter.
+Fourth, further sections can carry many documents for bulk writes.
+Fifth, the reply uses the same layout and names the request it answers.
+==The length field lets the receiver find where one message ends inside a continuous TCP stream.== By this I mean that TCP itself has no message boundaries.
+One message can span many packets. For example, the tool reassembles them before showing the fields.
+@flow d9 | How the receiver splits the stream
+  Read length > Collect that many bytes > Parse header > Parse sections > Next message
+  how: Read from left to right.
+  desc: The first field says how much to read. First, framing is added by the protocol and not by TCP. Without it: two messages would run together. Takeaway: every binary protocol needs framing.
+## 12
+This program builds and reads a message header of this shape. That is, four small numbers.
+```
+# header.py
+import struct
+
+header = struct.pack("<iiii", 100, 7, 0, 2013)
+length, request_id, response_to, op_code = struct.unpack("<iiii", header)
+
+print("length", length)
+print("request", request_id, "answers", response_to)
+print("operation", op_code)
+```
+Line 4: four 32 bit numbers are packed with the least significant byte first.
+Line 5: they are read back in the same order.
+Lines 7 to 9: the values are printed.
+Using it: run python header.py. It prints length 100, request 7 answering 0, and operation 2013.
+The number 2013 is the operation code of OP_MSG [1]. In other words, a capture showing it carries a command or a reply.
+The program does not connect to any database. That is, it only shows the layout.
+@flow d10 | What the program shows
+  Pack four numbers > Sixteen bytes > Unpack > Read fields
+  how: Read from left to right.
+  desc: The header is just fixed size numbers. First, both sides must agree on byte order. Without it: the numbers would be read wrongly. Takeaway: a protocol is an agreement about bytes.
+## 13
+Wire level problems have clear signs. That is, look for these.
+|What goes wrong|What you see|Safe reaction|
+|Client created per request|Repeated handshakes|Share one client|
+|Returning whole documents|Very large replies|Select fields|
+|Query in a loop|Many small commands|Query once with a list|
+|Cursor timeout|Error part way through|Smaller work per batch|
+|Unencrypted traffic|Readable data in capture|Require TLS|
+==If you can read your database queries in a capture without keys, so can anyone on the path.== That is, turn encryption on.
+Set a maximum time for queries. For example, a runaway query then stops by itself.
+A connection that drops during a write leaves doubt about the result. In other words, the write may or may not have happened.
+A small test can guard the query count.
+```
+# test_queries.py
+sent = []
+
+
+def find_many(ids):
+    sent.append(("find", list(ids)))
+
+
+find_many([1, 2, 3])
+assert len(sent) == 1
+assert sent[0][1] == [1, 2, 3]
+print("one command for three ids")
+```
+The first assert is the important one: three ids must not become three commands.
+@flow d11 | Reading a slow database call
+  Count connections opened > Count commands > Check reply sizes > Check round trip time
+  how: Read from left to right.
+  desc: Each count points to its own fix. First, this avoids blaming the database blindly. Without it: you would add indexes for a network problem. Takeaway: count before tuning.
+## 14
+Large systems hide and manage these messages with extra layers. That is, the protocol becomes infrastructure.
+First, proxies that understand the protocol can pool connections from many application copies.
+Second, service meshes can report timing for some database protocols.
+Third, sharded clusters add a router, so one query may fan out to many servers.
+Fourth, replicas allow reads from nearer members, with the risk of slightly old data.
+==A router that fans a query out to every shard turns one message into many, so include the shard key in queries.== By this I mean that the key lets the router ask one shard.
+Protocol changes are versioned, and drivers negotiate them in the greeting. For example, an old driver may not work with a new server.
+Keep drivers current. That is, they fix protocol faults.
+@cols d12 | Direct connection and a sharded cluster
+  Direct: one server answers; simple; limited size
+  Sharded: a router forwards; many servers; key decides the fan out
+  how: Compare the two columns.
+  desc: The right column scales further and adds a hop. First, the query shape decides the cost. Without it: every query would visit every shard. Takeaway: give the router what it needs.
+## 15
+The name wire protocol comes from the days when the message format was described as what goes on the wire. MongoDB takes its name from the word humongous.
+BSON is short for binary JSON, so the name tells you the idea [3].
+|Year|What happened|Who or source|
+|2009|MongoDB released publicly|10gen, now MongoDB|
+|2017|OP_MSG introduced in version 3.6|MongoDB [1]|
+|2021|Older message types deprecated or removed|MongoDB releases|
+|2024|Current driver specifications maintained openly|MongoDB|
+The word cursor comes from the Latin for runner: it marks where you are in a list. For example, a text cursor does the same on your screen.
+Please verify dates and defaults in the listed sources before quoting them. That is, versions change behaviour.
+## 16
+Failures at this layer affect every query. That is, the path to the data is shared.
+|Failure|Blast radius|How you notice|Recovery|
+|Primary changes|Writes pause briefly|Errors then recovery|Retry safely|
+|Pool exhausted|One application|Requests queue|Fix slow use|
+|Connection storm|The database|Processor spike|Backoff and limits|
+|Certificate expiry|All encrypted clients|Handshake errors|Renew|
+First, check whether connections open at all. Second, check authentication. Third, check command timing. Fourth, check reply sizes.
+Keep the driver's own event logging ready. For example, it reports when connections open and close.
+## 17
+Beginners assume the driver is free. That is, check these.
+|Mistake|Why it happens|What is true|
+|A new client is cheap|One line of code|It costs a full setup|
+|One query means one message|Simple view|Batches add more|
+|The database is slow|The page is slow|The distance may be|
+|Plain traffic is fine inside|Private network|A broken host can read it|
+|Capture shows everything|It is detailed|Encrypted data needs keys|
+The second mistake hides in reports. For example, a large result can need hundreds of fetches.
+In other words, watch the number of exchanges and not only the query time.
+Also never share a capture without checking it. That is, documents inside may hold personal data.
+## 18
+Several tools look at database behaviour. That is, compare them.
+|Term|What it shows|Difference|
+|Database profiler|Slow operations inside the server|No network view|
+|Explain plan|How a query runs|One query only|
+|Driver monitoring|Commands and timing in your program|No packets|
+|Packet capture|Messages and sizes|Needs care and keys|
+|Tracing|The call within a request|Links services|
+Start with the driver's monitoring, because it needs no special rights. For example, it can print each command and its duration.
+In other words, capture packets when the program's own view is not enough.
+Use the explain plan when the server itself is slow. That is, it shows whether an index was used.
+## 19
+Choose the tool by where you think the time goes. That is, start with a guess and test it.
+|Suspicion|Good choice|Price|
+|Slow query inside the server|Profiler and explain|Some overhead|
+|Too many queries|Driver monitoring|Code change|
+|Connection setup|Capture or driver events|Care with data|
+|Large replies|Capture or logging sizes|Privacy|
+|Distance|Ping and round trip count|Very little|
+A sensible default is to log command durations in the application. In other words, you see trouble without capturing anything.
+Delete captures when the question is answered. That is, do not build a second copy of your data.
+## 20
+Interviewers use this to test what happens below the library. That is, describe the messages.
+|Question|Answer|
+|What happens on the first query?|Handshake, login, then the command|
+|What is a cursor?|A marker for fetching the next batch|
+|Why reuse the client?|To avoid repeated setup|
+|Why can a fast query feel slow?|Round trips and large replies|
+|How do you read encrypted traffic?|With a session key log|
+A strong answer counts round trips. For example, a hundred small queries at five milliseconds each cost half a second.
+Then offer the fix. That is, one query for many ids.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|What format are MongoDB documents on the wire?|BSON|
+|What is the usual first batch size?|101 documents|
+|Which message type carries commands?|OP_MSG|
+|What does a zero cursor identifier mean?|No more data|
+|What should be shared in a program?|The client object|
+If an answer was hard, reread step 4. In other words, draw the messages of one first query.
+As practice, turn on your driver's command logging and load one page. Then count the commands.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] MongoDB Manual, Wire Protocol.
+- [2] MongoDB driver specifications, connection monitoring and pooling.
+- [3] BSON specification, bsonspec.org.
+- [4] RFC 7677, SCRAM-SHA-256 authentication, 2015.
+- [5] MongoDB Manual, Cursors and batches.
+- [6] Redis documentation, Redis serialization protocol.
