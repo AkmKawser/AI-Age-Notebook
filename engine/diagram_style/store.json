@@ -4550,6 +4550,124 @@
    ]
   },
   {
+   "note": "0.4.3",
+   "key": "d1",
+   "kind": "flow",
+   "title": "Walls before the data",
+   "data": [
+    "Network filter > Listening address > Login rule > Encrypted channel > Data"
+   ]
+  },
+  {
+   "note": "0.4.3",
+   "key": "d2",
+   "kind": "cols",
+   "title": "A vault and a database",
+   "data": [
+    "Vault: private road; gate list; key and register; sealed bag",
+    "Database: private network; firewall rule; login rule and audit; TLS encryption"
+   ]
+  },
+  {
+   "note": "0.4.3",
+   "key": "d3",
+   "kind": "seq",
+   "title": "A connection passing the checks",
+   "data": [
+    "actors: Application; Firewall; Database",
+    "0>1 open port 5432",
+    "1>2 source allowed, pass on",
+    "2>0 offer TLS and certificate",
+    "0>2 login with its own account",
+    "2>0 access granted for this database"
+   ]
+  },
+  {
+   "note": "0.4.3",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Stages 1 to 3, from open to filtered",
+   "data": [
+    "Loopback only > Open to everyone > Firewall to the app"
+   ]
+  },
+  {
+   "note": "0.4.3",
+   "key": "d5",
+   "kind": "layers",
+   "title": "Stages 4 and 5, the production shape",
+   "data": [
+    "Internet: Users; Attackers",
+    "Public tier: Load balancer; Bastion for staff",
+    "App tier: App server; App server",
+    "Data tier: Primary database; Replica"
+   ]
+  },
+  {
+   "note": "0.4.3",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A machine of the kind that holds a database",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.4.3",
+   "key": "d7",
+   "kind": "flow",
+   "title": "The order of checks",
+   "data": [
+    "Name lookup > Firewall > Listening address > TLS > Access rule > Password"
+   ]
+  },
+  {
+   "note": "0.4.3",
+   "key": "d8",
+   "kind": "flow",
+   "title": "Closing an exposed database",
+   "data": [
+    "List callers > Move to private subnet > Allow only callers > Separate accounts > Require TLS"
+   ]
+  },
+  {
+   "note": "0.4.3",
+   "key": "d9",
+   "kind": "flow",
+   "title": "From packet to session",
+   "data": [
+    "Cloud filter > Host filter > Listening socket > Accept > Access rule > Session"
+   ]
+  },
+  {
+   "note": "0.4.3",
+   "key": "d10",
+   "kind": "flow",
+   "title": "How a rule list is read",
+   "data": [
+    "Take first line > Match database and user > Match address > Return verdict > Else next line"
+   ]
+  },
+  {
+   "note": "0.4.3",
+   "key": "d11",
+   "kind": "flow",
+   "title": "Diagnosing a refused connection",
+   "data": [
+    "Timeout or refused > Check firewall > Check bind address > Check access file > Check password"
+   ]
+  },
+  {
+   "note": "0.4.3",
+   "key": "d12",
+   "kind": "cols",
+   "title": "Shared password and identity based access",
+   "data": [
+    "Shared password: long lived; copied around; hard to trace",
+    "Identity based: short lived; issued per service; every use traceable"
+   ]
+  },
+  {
    "note": "0.4.4",
    "key": "d1",
    "kind": "flow",

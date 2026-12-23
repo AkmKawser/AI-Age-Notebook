@@ -1,0 +1,318 @@
+TITLE: 0.4.3 Network Access Control for Database Servers (Bind Address, ACLs, Security Groups and TLS)
+SUB: Networking, Intermediate. Keeping a database reachable for your application and for nobody else.
+## 1
+In real life: these controls are settings in the database program, firewall software on the machine and filters in the cloud network [1] [3].
+A database holds the most valuable thing a system has. That is, customer records, payments and passwords.
+It listens on a network port and waits for connections. For example, PostgreSQL uses port 5432 by default.
+If that port is reachable from the Internet, automated programs find it within hours. In other words, somebody starts guessing passwords at once.
+A strong password alone is a thin wall. One leaked credential then opens everything from anywhere.
+The safer idea is several walls, so that a mistake in one does not expose the data.
+==Network access control for a database means only known machines can even open a connection, and the connection is encrypted and authenticated.== That is, reach, identity and privacy are all checked.
+If you do not understand this topic, a test database left open with a simple password can leak every customer record.
+@flow d1 | Walls before the data
+  Network filter > Listening address > Login rule > Encrypted channel > Data
+  how: Read from left to right.
+  desc: A request must pass each wall in turn. First, each wall stops a different mistake. Without it: one wrong setting would expose the data. Takeaway: layer the controls.
+## 2
+Think of a bank vault inside a building. That is, a thief has to pass several doors.
+First, the building stands on a private road, so passers-by never reach the door.
+Second, the guard at the gate lets in only staff vehicles on a list.
+Third, the vault door has its own key and its own register of who opened it.
+Fourth, documents travel between floors in sealed bags.
+In other words, the road, the gate, the key and the bag each protect something different.
+The private road is the private network. That is, the database has no public address at all.
+The guard's list is the access rule. For example, only the application servers are written on it.
+@cols d2 | A vault and a database
+  Vault: private road; gate list; key and register; sealed bag
+  Database: private network; firewall rule; login rule and audit; TLS encryption
+  how: Compare the two columns line by line.
+  desc: Each vault idea has a database twin. First, no single door is trusted alone. Without it: one stolen key would be enough. Takeaway: defend in layers.
+The analogy stops at one point. That is, a vault has one door, while a database can be copied silently through a connection that looks normal.
+## 3
+Learn these words first [1] [3]. That is, settings files use them.
+|Word|Plain meaning|Small example|
+|Bind address|Which local address the program listens on|127.0.0.1 or 10.0.2.5|
+|ACL|A list saying who is allowed|Allow 10.0.1.0/24|
+|Security group|A cloud firewall around a machine|Port 5432 from app group|
+|Private subnet|A network with no direct Internet entry|Database tier|
+|TLS|Encryption for the connection|sslmode verify-full|
+|Least privilege|Only the rights that are needed|Read only account|
+An ACL is read from top to bottom in many products, and the first match decides. In other words, order matters.
+The mask after the slash says how many leading bits are fixed. For example, /24 covers 256 addresses.
+## 4
+In real life: the operating system refuses a connection to an address the program never asked to listen on [2].
+Why this matters so much: database breaches often need no clever attack. The port was simply open and the password was weak or missing.
+First, the bind address. A database can listen only on the loopback address, on one private address or on every address. Listening on every address includes any public one the machine has.
+Second, the machine or cloud firewall. A security group allows named sources to reach a port and drops the rest [3].
+==Point the database rule at the application's security group or subnet, never at the whole Internet.== That is, the source 0.0.0.0/0 means everybody.
+Third, the database's own access file. PostgreSQL uses a file called pg_hba.conf, where each line says which user may connect to which database, from where and how it must prove identity [1].
+Fourth, encryption with TLS (Transport Layer Security) protects data in transit. A client should also check the server's certificate, so that it knows it reached the real database.
+==Encryption without checking the certificate stops eavesdropping but not an impostor in the middle.== By this I mean that the client must verify the name.
+Fifth, people need access too. Give them a path through a bastion host, a VPN or a cloud session tool, never a public port.
+Sixth, inside the database, give each application its own account with only the rights it uses.
+What this is NOT: network rules do not stop a flaw in your application from misusing its allowed connection. Input checking and limited rights still matter.
+* Make the database unreachable by default, then open one narrow path for each caller that needs it.
+@seq d3 | A connection passing the checks
+  actors: Application; Firewall; Database
+  0>1 open port 5432
+  1>2 source allowed, pass on
+  2>0 offer TLS and certificate
+  0>2 login with its own account
+  2>0 access granted for this database
+  how: Read from top to bottom.
+  desc: The firewall checks the source first. The database then proves itself and checks the login. First, a stranger is stopped before reaching the login. Without it: passwords could be guessed freely. Takeaway: filter before you authenticate.
+## 5
+We grow one product's database from a laptop to production. That is, each stage closes a gap.
+Stage 1: the database runs on a developer's laptop and listens only on loopback.
+Stage 2: it moves to a server, and someone opens it to every address so the application can connect.
+Stage 3: scanners find it, so the team limits the firewall to the application server.
+@flow d4 | Stages 1 to 3, from open to filtered
+  Loopback only > Open to everyone > Firewall to the app
+  how: Read from left to right.
+  desc: The quick fix at stage 2 creates the risk. Stage 3 narrows it. First, convenience often opens too much. Without it: the database stays exposed. Takeaway: open to a source, not to the world.
+Stage 4: the database moves to a private subnet with no public address at all.
+Stage 5: TLS with certificate checks, per service accounts, audit logs and a tool for staff access complete the picture.
+@layers d5 | Stages 4 and 5, the production shape
+  Internet: Users; Attackers
+  Public tier: Load balancer; Bastion for staff
+  App tier: App server; App server
+  Data tier: Primary database; Replica
+  how: Read from top to bottom.
+  desc: Each tier accepts traffic only from the one above. First, the database has no route from the Internet. Without it: one rule mistake would expose it. Takeaway: keep data deepest.
+Review the rules after each change. For example, temporary access often stays forever.
+## 6
+Database access belongs on the architecture diagram. That is, show who may talk to the data.
+|Design level|What matters|Example question|
+|Requirements|Who needs the data|Which services and people?|
+|High-level design (current focus)|Tiers and subnets|Is the database private?|
+|Application architecture|Accounts and pools|One account per service?|
+|Low-level design|Rules and certificates|Which source and port?|
+Draw an arrow only for allowed paths. In other words, a missing arrow means the connection is refused.
+==If you cannot list every caller of your database, you cannot secure it.== That is, the list is the first task.
+Managed database services handle some of this for you. For example, you still choose public access, rules and TLS settings.
+## 7
+These are the controls, from the outside in [1] [2] [3]. That is, each has a typical failure.
+|Control|Where it lives|Blocks|Common mistake|
+|Private subnet|Cloud network|Direct Internet traffic|Public address left on|
+|Security group or firewall|Network or host|Unknown sources|Allow all|
+|Bind address|Database setting|Unwanted interfaces|Listen on everything|
+|Access file|Database|Wrong user or source|Trust method|
+|TLS|Connection|Reading and faking|No certificate check|
+|Account rights|Database|Misuse after login|Shared admin account|
+The trust method in PostgreSQL accepts a user without a password. That is, it must never be used for network connections [1].
+Keep secrets in a secret store. For example, a password inside the code is copied wherever the code goes.
+@photo p1 | A machine of the kind that holds a database
+  server
+  how: Look at the stacked machines.
+  desc: A database server is a program on hardware like this. First, it should have no path from the public Internet. Second, only named callers reach it. Without it: the data is one guess away. Takeaway: put it behind walls.
+## 8
+Follow one connection from an application to the database. That is, watch every check.
+Step 1: the application looks up the database name and gets a private address.
+Step 2: it sends a connection request to port 5432.
+Step 3: the security group checks the source and allows the application group.
+Step 4: the database accepts the connection on its private address.
+Step 5: both sides set up TLS and the client verifies the certificate name.
+Step 6: the access file picks the rule for this user, database and source.
+Step 7: the password or certificate is checked and the session begins.
+==A connection that times out usually hit a firewall, while an instant refusal usually means nothing is listening there.== By this I mean the two symptoms point to different walls.
+An authentication error means you passed the network. In other words, look at the access file and the account.
+@flow d7 | The order of checks
+  Name lookup > Firewall > Listening address > TLS > Access rule > Password
+  how: Read from left to right.
+  desc: Each check happens only after the one before. First, the error tells you which wall stopped you. Without it: debugging would be guessing. Takeaway: read errors by layer.
+## 9
+An online shop moves its database out of public view. That is, it was reachable from anywhere during early development.
+|Word you need|Meaning in this example|
+|Caller|A service that needs data|
+|Bastion|A guarded jump machine|
+|Rotate|Replace a secret with a new one|
+Step 1: the team lists callers: the web service, the report job and two engineers.
+Step 2: they create a private subnet and move the database there.
+Step 3: the security group allows port 5432 only from the web and report groups.
+Step 4: engineers reach it through a session tool with their own accounts.
+Step 5: each service gets its own database account and the old shared password is rotated.
+Step 6: TLS with certificate checking is required.
+Without it: a scanner and one weak password would be enough. With it: an attacker must first get inside the network.
+What to notice: First, nothing changed in the application code except the settings; that is, this is cheap. Second, every caller is named; in other words, the list is now a document. Third, people and services use different accounts; by this I mean actions can be traced.
+@flow d8 | Closing an exposed database
+  List callers > Move to private subnet > Allow only callers > Separate accounts > Require TLS
+  how: Read from left to right.
+  desc: Each step removes one way in. First, start by knowing who must connect. Without it: you would block a real caller. Takeaway: list, then lock.
+## 10
+You meet these settings in every database and cloud. That is, under slightly different names.
+|System|Where the control is|Note|
+|PostgreSQL|listen_addresses and pg_hba.conf|Reload after changes|
+|MySQL|bind-address and user host parts|The account names a source|
+|MongoDB|bindIp and authorization|Turn authorization on|
+|Redis|bind and access lists|Never expose it openly|
+|Cloud managed database|Public access flag and security group|Keep public access off|
+Redis was designed for trusted networks. In other words, its own documentation warns against exposing it directly [4].
+The same thinking applies to caches, queues and search engines. For example, open search clusters have leaked large data sets.
+Check what your product does by default. That is, older versions were often more open than current ones.
+## 11
+Inside the machine, a packet meets several filters before the database sees it. That is, each layer can drop it.
+First, the cloud network checks the security group and any subnet rules.
+Second, the host firewall checks its own table.
+Third, the kernel looks for a socket listening on that address and port.
+Fourth, the kernel completes the handshake and places the connection in a queue.
+Fifth, the database accepts it and reads its access file.
+A security group is stateful, which means replies to an allowed request are allowed automatically [3]. A plain subnet rule list may need both directions written.
+==The first matching line in the access file decides, so a broad line placed early defeats a strict line below it.== By this I mean that order is part of the rule.
+Changes to the file need a reload. For example, the old rules stay active until then.
+@flow d9 | From packet to session
+  Cloud filter > Host filter > Listening socket > Accept > Access rule > Session
+  how: Read from left to right.
+  desc: Network layers act before the database program. First, most strangers are stopped early. Without it: the database would handle every guess. Takeaway: block as early as you can.
+## 12
+This program imitates an access rule list. That is, the first match wins.
+```
+# access.py
+import ipaddress
+
+RULES = [("shop", "web", "10.0.1.0/24", True),
+         ("shop", "report", "10.0.3.7/32", True),
+         ("shop", "all", "0.0.0.0/0", False)]
+
+
+def allowed(database, user, address):
+    for db, name, network, verdict in RULES:
+        if db == database and name in (user, "all"):
+            if ipaddress.ip_address(address) in ipaddress.ip_network(network):
+                return verdict
+    return False
+
+
+print(allowed("shop", "web", "10.0.1.20"))
+print(allowed("shop", "web", "203.0.113.9"))
+```
+Lines 4 to 6: narrow allows first, then a final refusal.
+Lines 9 to 13: the first matching line returns its answer.
+Line 14: anything unmatched is refused.
+Using it: run python access.py. It prints True, then False.
+Real databases also check the authentication method on the matching line. In other words, matching the address is only the first half.
+@flow d10 | How a rule list is read
+  Take first line > Match database and user > Match address > Return verdict > Else next line
+  how: Read from left to right.
+  desc: The program stops at the first full match. First, no match means refusal. Without it: unknown callers would slip through. Takeaway: end closed.
+## 13
+Access problems are either too open or too closed. That is, both need a test.
+|What goes wrong|What you see|Safe reaction|
+|Public and weak password|Unknown logins|Close, rotate, investigate|
+|Rule too narrow|Application times out|Check the source address|
+|Certificate expired|All TLS connections fail|Monitor expiry dates|
+|New subnet for the app|Sudden refusals|Update rules with the change|
+|Shared admin account|Cannot tell who did it|One account each|
+==Test that the database is refused from outside, not only that it works from inside.== That is, a passing application proves nothing about strangers.
+Log failed logins and alert on bursts. For example, many failures from one source show guessing.
+Keep an emergency path. That is, a way in if the access file locks everyone out.
+A test can guard the rule list.
+```
+# test_access.py
+import ipaddress
+
+
+def inside(address, network):
+    return ipaddress.ip_address(address) in ipaddress.ip_network(network)
+
+
+assert inside("10.0.1.20", "10.0.1.0/24")
+assert not inside("10.0.2.20", "10.0.1.0/24")
+assert not inside("203.0.113.9", "10.0.1.0/24")
+print("only the application subnet matches")
+```
+The last two asserts are negative cases: the next subnet and a public address must not match.
+@flow d11 | Diagnosing a refused connection
+  Timeout or refused > Check firewall > Check bind address > Check access file > Check password
+  how: Read from left to right.
+  desc: The symptom chooses the layer to inspect first. First, fix one layer at a time. Without it: you might open everything in frustration. Takeaway: never fix by allowing all.
+## 14
+Large organisations replace shared passwords with identities. That is, access follows the service and expires.
+First, services receive short lived credentials from the cloud identity system.
+Second, mutual TLS lets the database verify the client's certificate too.
+Third, a proxy in front of the database pools connections and applies one policy.
+Fourth, audit logs record who read what, and are stored where the database administrator cannot erase them.
+==Short lived credentials limit the damage of a leak, because a stolen secret soon stops working.== That is, rotation becomes automatic.
+Data is also encrypted on disk. For example, that protects a stolen drive but not a logged in query.
+Rules are written as code and reviewed. In other words, a wide opening is caught before it is applied.
+@cols d12 | Shared password and identity based access
+  Shared password: long lived; copied around; hard to trace
+  Identity based: short lived; issued per service; every use traceable
+  how: Compare the two columns.
+  desc: The right column costs more setup and pays back after an incident. First, you can revoke one caller alone. Without it: you must change everyone. Takeaway: give each caller an identity.
+## 15
+The name access control list says what it is: a list that controls access. The word bastion comes from fortification, a strong point that takes the attack.
+The name pg_hba means host based authentication for PostgreSQL: the rule depends on the host that connects [1].
+|Year|What happened|Who or source|
+|1994|Early web firewalls become common|Vendors and research|
+|1999|TLS 1.0 published|RFC 2246|
+|2009|Cloud security groups widely used|Cloud providers|
+|2018|TLS 1.3 published|RFC 8446|
+The idea of least privilege is much older than these products. It was stated in research on protection in 1975.
+Please verify dates in the listed sources before quoting them. That is, product defaults change with versions.
+## 16
+A database incident is one of the most serious. That is, data cannot be taken back.
+|Failure|Blast radius|How you notice|Recovery|
+|Exposed database|All stored data|Odd logins, ransom note|Isolate, rotate, restore|
+|Leaked password|That account's rights|Unusual queries|Rotate, review logs|
+|Over strict rule|The whole application|Connection timeouts|Roll back the rule|
+|Expired certificate|All encrypted clients|Sudden errors|Renew and reload|
+First, cut the access if data may be leaving. Second, keep the logs. Third, rotate every secret the attacker could see. Fourth, tell the people responsible, because law may require it.
+Backups must sit where the same attacker cannot reach them. For example, a separate account with its own access.
+## 17
+Beginners open the door to make things work. That is, check these.
+|Mistake|Why it happens|What is true|
+|Allow 0.0.0.0/0 for a while|To unblock a colleague|It is scanned within hours|
+|Password is enough|It is long|Leaks happen|
+|TLS means verified|It is encrypted|The name may be unchecked|
+|Private network is safe|No public address|A hacked server is inside|
+|Admin account in the app|Fewer errors|A bug can drop tables|
+The last mistake turns a small flaw into a disaster. For example, an injected query can then delete everything.
+In other words, give the application only the tables and actions it really needs.
+Also remove accounts when people leave. That is, old access is forgotten access.
+## 18
+Several related controls protect other things. That is, compare them.
+|Term|Protects|Difference|
+|Network rule|Who can connect|Knows nothing about queries|
+|Database role|What a user may do|Applies after login|
+|Encryption at rest|Stored files|Not live access|
+|Web application firewall|The web front|Sits far from the database|
+|Audit log|Evidence|Records, does not block|
+These work together. For example, the network rule keeps strangers out and the role limits a caller who is inside.
+In other words, no single control answers both questions of who and what.
+Ask of each control what still gets through. That is how gaps are found.
+## 19
+Choose the access path by who is calling. That is, services and people differ.
+|Caller|Good choice|Price|
+|Application service|Private network and group rule|Design work|
+|Engineer|Session tool or VPN|Login setup|
+|Outside analytics tool|Replica with fixed source and TLS|An extra copy|
+|Another cloud|Private link or VPN|Network cost|
+|Serverless function|Managed proxy|Extra service|
+==A sensible default is no public access at all.== In other words, make exceptions rare, written and temporary.
+Give analysts a replica when you can. That is, heavy queries and extra access stay away from the primary.
+## 20
+Interviewers expect layered answers. That is, name the walls from outside to inside.
+|Question|Answer|
+|How do you stop public access?|Private subnet and narrow rules|
+|What does bind address do?|Chooses where the database listens|
+|Timeout or refused?|Firewall or nothing listening|
+|Why verify certificates?|To avoid an impostor|
+|What is least privilege?|Only the rights needed|
+A strong answer also covers people. For example, how an engineer reaches the database during an incident.
+Then mention secrets and rotation. That is, where the password lives and how it changes.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|Which source means everybody?|0.0.0.0/0|
+|Which file holds PostgreSQL's login rules?|pg_hba.conf|
+|Which line wins in it?|The first match|
+|Does TLS alone prove the server?|No, verify the certificate|
+|Where should the database sit?|In a private subnet|
+If an answer was hard, reread step 4. In other words, draw the walls around the data.
+As practice, find out which address your local database listens on. Then explain who could reach it and why.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] PostgreSQL documentation, Client Authentication and pg_hba.conf.
+- [2] Linux manual, bind(2).
+- [3] Cloud provider documentation, VPC security groups.
+- [4] Redis documentation, Security.
