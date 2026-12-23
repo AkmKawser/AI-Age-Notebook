@@ -1,0 +1,345 @@
+TITLE: 0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection
+SUB: Networking, Intermediate. Serving people from nearby and staying up when someone tries to overwhelm you.
+## 1
+In real life: a content delivery network is a company service with many servers in many cities. Anycast is a routing method used by those providers [1].
+A server in one country is far from most of the world. That is, every request crosses long distances, and light in fibre takes real time.
+The first problem is delay. For example, a user on the other side of the world pays a long round trip for each step of opening a page.
+The second problem is load. If everyone fetches the same image from one place, that place does the same work again and again.
+The third problem is attack. In other words, someone can send so much traffic that real users cannot get through, which is called a denial of service attack.
+A content delivery network (CDN) keeps copies of content in many places close to users and absorbs traffic there. By this I mean that most requests never reach your own server.
+==A CDN serves copies of your content from places near the user.== That is, shorter paths, less load on the origin and more room to absorb floods.
+If you do not understand it, you cannot explain why one region is slow, why an old version of a file keeps appearing or why your origin still fell during an attack.
+@cols d1 | Without a CDN and with one
+  Without: one place serves all; long paths; origin does all work; floods hit directly
+  With: many places serve; short paths; origin does less; floods are spread
+  how: Read each row across the two columns.
+  desc: The left column is a single shop. The right column is many branches. First, distance and load both fall. Without it: every user would queue at one door. Takeaway: move copies closer.
+## 2
+Think of a popular newspaper and its distribution. That is, nobody drives to the printing house to read it.
+First, the printing house is the origin, where the real copy is made.
+Second, depots in each city keep stacks of today's edition. This is the edge.
+Third, a reader walks to the nearest depot. This is how anycast and naming send people to a nearby place.
+Fourth, when a new edition appears, old stacks must be replaced. This is purging or expiry.
+For example, if a crowd mobs one depot, others still serve the city. In other words, spreading the copies also spreads the pressure.
+@seq d2 | Reader, depot and printing house
+  actors: Reader; City depot; Printing house
+  0>1 today's paper?
+  1>2 we have none yet, send stacks
+  2>1 stacks delivered
+  1>0 here is your copy
+  0>1 another reader asks
+  how: Read from top to bottom.
+  desc: The first reader causes a trip to the printer. The depot keeps stacks. Later readers are served locally. First, only the first request is slow. Without it: every reader would travel to the printer. Takeaway: cache near the reader.
+The analogy stops at one point. That is, a CDN can generate or change content at the edge, not only hand out copies.
+## 3
+Learn these words first, since every CDN dashboard uses them [2]. That is, they name the parts.
+|Word|Plain meaning|Example|
+|Origin|Your own server|The source of truth|
+|Edge|A location near users|A city point of presence|
+|PoP|Point of presence|An edge site|
+|Cache hit|Served from the edge|Fast|
+|Cache miss|Fetched from origin|Slower|
+|TTL|How long a copy is kept|One hour|
+|Purge|Remove a copy early|After a release|
+|Anycast|One address, many sites|Nearest answers|
+|DDoS|Flood from many sources|Overwhelm|
+A hit ratio is the share of requests answered at the edge. For example, a ratio of 90 percent means only one request in ten reaches the origin.
+A WAF is a filter that inspects web requests. In other words, it can block known bad patterns before they reach your application.
+## 4
+In real life: a user opens a picture on a popular site, and it comes from a server in a nearby city, not from the company's main data centre [1].
+Why this matters so much: latency, cost and availability all change. A design without a plan for caching and attacks may fall on the day it becomes popular. That is, the edge is part of the system.
+A CDN sits in front of your origin. A user reaches a nearby edge, which answers from its cache when it can and fetches from the origin when it cannot [2].
+Users are steered in two common ways. With DNS, the name is answered with an address chosen for the user's location. With anycast, many sites announce the same address, and routing carries each user to a nearby one [3]. ==Anycast uses one address in many places and lets routing pick the closest.==
+What is cached depends on headers. The origin can say how long to keep a response and whether a shared cache may store it, using Cache-Control [4]. ==Never let a shared cache store personal responses.==
+==A cache key decides which requests share a copy.== It usually includes the address path and may include the query string or some headers. A careless key can serve one user's page to another.
+A distributed denial of service (DDoS) attack sends traffic from many machines to use up bandwidth, connections or processing. Large providers absorb it by spreading it over many sites, filtering bad traffic and limiting rates [5].
+Attacks can target different layers: raw network floods, connection floods such as SYN floods, or many expensive web requests that look normal.
+What this is NOT: a CDN is not a backup. It holds copies that expire and can be purged, and the origin still holds the real data.
+@seq d3 | A request through an edge
+  actors: User; Edge; Origin
+  0>1 GET logo.png
+  1>2 miss, fetch it
+  2>1 file with cache rules
+  1>0 file
+  0>1 same again
+  1>0 hit, from edge
+  how: Read from top to bottom.
+  desc: The first request misses and reaches the origin. The edge keeps the file. The next request is answered at once. First, rules from the origin decide how long. Without it: the edge could not know when to refresh. Takeaway: miss once, hit often.
+@layers d4 | The layers in front of an application
+  Users: phones; laptops
+  Edge: cache; filter; rate limit
+  Load balancer: spreads requests
+  Origin: your application and data
+  how: Read from top to bottom.
+  desc: Requests arrive at the edge, which caches and filters. What passes reaches the balancer and the origin. First, each layer removes some load. Without it: every attack and request would hit the application. Takeaway: defend in layers.
+* Copies near users, one address in many places, and filtering before the origin.
+## 5
+We now grow a site from one server to a protected global one. That is, each step removes a weakness.
+Stage 1: one server answers everyone, far users are slow.
+Stage 2: static files are put behind a CDN.
+Stage 3: cache rules and versioned file names are added.
+@flow d5 | Stages 1 to 3, from one server to a cached site
+  One server > CDN for files > Cache rules > Versioned names
+  how: Follow from left to right.
+  desc: First one server does all. Files move to the edge. Rules control freshness. Names change on release. First, a new name avoids stale copies. Without it: users would see old files. Takeaway: version your assets.
+Stage 4: a sale draws a flood of requests, some malicious, so rate limits and filtering are added.
+Stage 5: the origin is hidden so that attackers cannot go around the edge.
+@flow d6 | Stages 4 and 5, protection
+  Traffic spike > Rate limits > Filter bad requests > Hide origin address > Test failover
+  how: Read left to right.
+  desc: A surge arrives. Limits slow abusers. Filters drop bad traffic. The origin is reachable only through the edge. First, a known origin address defeats the edge. Without it: attackers would bypass the shield. Takeaway: close the back door.
+In other words, the edge grows from a cache into a shield.
+## 6
+Edge design belongs to the architecture of the whole service. That is, decide what may be cached and what must be fresh.
+|Design level|What matters|Example question|
+|Requirements|Latency and regions|Where are the users?|
+|High-level design (current focus)|Edge, origin, failover|What happens if the CDN fails?|
+|Application architecture|Cache headers|Is this response personal?|
+|Low-level design|Keys and purge|Which headers vary the key?|
+Dynamic pages can still use an edge to terminate connections and TLS close to the user. For example, the distance to the origin then travels over a warm connection.
+An application should behave sensibly if the edge is unavailable. In other words, plan a way to reach the origin safely.
+Set cache rules deliberately, not by the default of each framework.
+## 7
+These are the parts of an edge system [2]. That is, each has a role.
+|Part|What it is|Its job|If it is wrong|
+|Edge cache|Stored copies|Answer nearby|Stale or wrong content|
+|Cache key|Identity of a copy|Decide sharing|Data leaks between users|
+|Origin|Your server|Provide truth|Overload|
+|Steering|DNS or anycast|Pick a site|Users sent far|
+|Filter|WAF and limits|Block abuse|Real users blocked|
+|Logs|Record of requests|Show what happens|Blind to attacks|
+A shield layer can sit between many edges and the origin. That is, edges ask the shield, and only the shield asks you, which reduces origin load.
+Purging takes time to reach all sites. In other words, do not rely on an instant change everywhere.
+@star d7 | What shapes a CDN response
+  center: Edge response
+  leaves: Cache key; TTL; Origin headers; Location; Filter rules; Version of file
+  how: Start in the middle and read each spoke.
+  desc: The key decides which copy, the TTL how long, the headers what is allowed, the location which site, rules what is blocked and the version which file. First, one wrong spoke gives a wrong answer. Without it: you could not debug stale content. Takeaway: check the key and the headers.
+@photo p1 | Real servers, the kind that sit in edge sites
+  server
+  how: Look at the stacked machines.
+  desc: An edge location is filled with servers like these, holding cached copies. First, many such sites serve one address. Second, each holds only what was requested there. Without it: there would be no nearby copy. Takeaway: the edge is real hardware close to users.
+## 8
+Follow a picture from a first request to a purge. That is, watch the copy live.
+|Word you need|Meaning in this example|
+|Miss|The edge lacks a copy|
+|Hit|The edge has it|
+|Age header|Seconds the copy has been stored|
+Step 1: a user asks for the picture and the edge has no copy.
+Step 2: the edge fetches it from the origin with a rule that says keep for one hour.
+Step 3: the edge stores it and answers.
+Step 4: the next user nearby gets the stored copy.
+Step 5: you replace the picture, but the old copy remains until it expires or you purge it. ==A new file name is the surest way to show a new version.== That is, the old name can keep its old copy without harm.
+For example, a name such as logo.3f2a.png changes whenever the content changes.
+@seq d8 | A release that shows the old file
+  actors: Developer; Edge; User
+  0>1 publishes new picture at same name
+  2>1 asks for picture
+  1>2 old copy still valid
+  0>1 purge
+  2>1 asks again
+  how: Read from top to bottom.
+  desc: The new file is on the origin, yet the edge still has the old one. A purge removes it. The next request fetches the new one. First, the edge does not watch your files. Without it: you would wait for expiry. Takeaway: purge or rename.
+## 9
+A team sees that one user can see another's account page. That is, a serious caching fault.
+|Word you need|Meaning in this example|
+|Cache key|What identifies a copy|
+|Private|Only the user's browser may keep it|
+Step 1: a personal page was marked cacheable by a general rule.
+Step 2: the edge stored the first user's version under the page address.
+Step 3: the next visitor received it.
+Step 4: the team marks personal responses as private and no-store, then purges the cache.
+Step 5: they add a test that checks the headers of logged in pages.
+Without it: the leak would continue. With it: each user gets only their own page.
+What to notice: First, this is a security incident, not a performance bug; that is, follow your incident process. Second, decide by page what may be shared; in other words, a default of not caching is safer. Third, test with two accounts; by this I mean that one account cannot reveal it.
+A response that sets a cookie is another warning sign that it may be personal.
+@flow d9 | Handling a cached private page
+  Stop caching > Purge > Set private headers > Test with two users > Review rules
+  how: Read from left to right.
+  desc: You end the harm first, clear copies, fix the headers, verify and review. First, stopping comes before studying. Without it: more users would be exposed. Takeaway: stop, clear, fix, prove.
+## 10
+You meet these ideas on many busy sites. That is, the same parts appear.
+|Situation|What helps|Watch for|
+|Images and scripts|Long cache and versioned names|Stale names|
+|Public pages|Short cache|Freshness|
+|Logged in pages|No shared cache|Leaks|
+|Video|Segmented files at the edge|Cost|
+|Attack traffic|Filtering and limits|False blocking|
+Video is delivered as small segments, which caches well. For example, popular segments stay on the edge and are reused by many viewers.
+You can see hit or miss in response headers from most providers. In other words, check the header before blaming the server.
+Test from several regions, since behaviour differs by site.
+## 11
+Inside an edge node, a request passes through several checks. That is, order matters for cost.
+First, the node accepts the connection and finishes TLS near the user.
+Second, filters and rate limits reject obvious abuse cheaply.
+Third, it looks up the cache key in memory or on disk.
+Fourth, on a miss it may ask a shield or the origin, and several simultaneous misses for one item can be merged into one fetch [6].
+Fifth, it stores the response according to the rules and returns it.
+==Merging simultaneous misses protects the origin from a stampede.== That is, one fetch serves many waiting users.
+For example, when a popular item expires, thousands of requests can otherwise hit the origin together.
+@flow d10 | Inside an edge node
+  Accept and decrypt > Filter > Look up > Fetch if missing > Store and send
+  how: Read from left to right.
+  desc: The request is received, checked, searched, fetched when needed and returned. First, cheap checks happen first. Without it: costly work would be spent on abuse. Takeaway: reject early.
+@cols d11 | DNS steering or anycast
+  DNS steering: answer differs by location; depends on the resolver; caches delay change; easy to control
+  Anycast: same address everywhere; routing picks the site; fast failover; needs routing expertise
+  how: Compare the two columns.
+  desc: The left column chooses by name. The right column chooses by routing. First, many providers use both. Without it: you might think one method does it all. Takeaway: names and routes can both steer.
+## 12
+A tiny model shows a cache with a time limit and merging of requests. That is, it is a teaching model, not a real CDN.
+```
+# edge_demo.py
+cache = {}
+origin_calls = []
+
+def origin(path):
+    origin_calls.append(path)
+    return f"content of {path}"
+
+def edge(path, now, ttl=60):
+    item = cache.get(path)
+    if item and item[1] > now:
+        return item[0], "hit"
+    body = origin(path)
+    cache[path] = (body, now + ttl)
+    return body, "miss"
+
+print(edge("/logo", 0)[1])
+print(edge("/logo", 30)[1])
+print(edge("/logo", 61)[1])
+print(len(origin_calls))
+```
+Lines 5 to 7: the origin records each time it is asked.
+Lines 9 to 15: a hit while the copy is fresh, otherwise a fetch and store.
+Lines 17 to 20: three requests, one of them after expiry.
+Using it: run python edge_demo.py. It prints miss, hit, miss and then 2.
+Change the time limit and predict the number of origin calls before running.
+@flow d12 | What the model does
+  First request misses > Second hits > Time passes > Expired copy misses
+  how: Read from left to right.
+  desc: The first request fills the cache. The next is served from it. After the time limit a new fetch happens. First, the number of origin calls falls. Without it: each request would reach the origin. Takeaway: the limit sets the load.
+## 13
+Edge systems can fail or mislead. That is, plan for these.
+|What goes wrong|What you see|Safe reaction|
+|Private data cached|Users see others' data|Mark private, purge, review|
+|Stale content|Old version shown|Version names, purge|
+|Origin exposed|Attacks bypass the edge|Allow only the edge|
+|Provider outage|Site unreachable|Have a fallback plan|
+|Too strict filtering|Real users blocked|Watch and tune rules|
+==An edge provider can itself fail, so know how you would route around it.== That is, a single provider is a single point of failure for many sites.
+A rate limit should be set per meaningful key, such as account or address, and should return a clear response so that good clients can back off. For example, status 429 says too many requests.
+You can test the rule that a private page is never stored.
+```
+# test_cache_rules.py
+def may_store(headers):
+    value = headers.get("Cache-Control", "").lower()
+    if "no-store" in value or "private" in value:
+        return False
+    return "public" in value or "max-age" in value
+
+assert may_store({"Cache-Control": "public, max-age=3600"})
+assert not may_store({"Cache-Control": "private, max-age=600"})
+assert not may_store({"Cache-Control": "no-store"})
+assert not may_store({})
+print("personal pages are not stored")
+```
+The last three assertions are the negative cases, including a response with no rule at all, which this policy refuses to share.
+Run this check against real responses as well. For example, request a logged in page from a test account and confirm that the headers refuse shared storage before every release.
+## 14
+Larger deployments add features. That is, the same edge doing more.
+Edge functions run small pieces of code near the user, which suits redirects, simple checks and personalisation from non-secret data.
+Origin shields and tiered caching reduce requests to the origin by letting edges ask each other through a few middle sites.
+Stale-while-revalidate lets the edge serve an old copy while it fetches a fresh one, which hides refresh delay [7].
+Signed URLs and signed cookies restrict private files to people who were given access.
+==Protection works best in layers: network filtering, rate limits, application rules and capacity.== That is, no single filter stops everything.
+For very large attacks, providers use their wide network capacity and may announce your addresses from their sites to clean the traffic.
+Prepare a plan before an attack, with contacts, steps and a list of what may be switched off. For example, a heavy search page could be disabled while the rest stays up.
+Practise it, so that the steps are not read for the first time during an outage. Note how long each step takes.
+## 15
+The words describe the idea. A content delivery network delivers content, and anycast means sending to any one of the sites that share an address, usually the nearest by routing.
+|Year|What happened|Who or source|
+|1993|Anycast described for services|RFC 1546|
+|1998|Akamai founded to cache web content|T. Leighton and D. Lewin|
+|1999|HTTP caching in HTTP/1.1 settled|RFC 2616|
+|2016|Very large DDoS from insecure devices|Mirai|
+|2022|HTTP caching specification refreshed|RFC 9111 [4]|
+The earliest web caches were single proxies used by universities and providers. In other words, the idea of keeping a nearby copy is old, and the scale is new. Please verify years in the listed sources before quoting them.
+## 16
+Failures at the edge are wide. That is, watch both the edge and the origin.
+|Failure|Blast radius|How you notice|Recovery|
+|Edge site down|Nearby users|Routing moves traffic|Automatic in anycast|
+|Bad purge or rule|All users|Errors or stale pages|Roll back rules|
+|Cache miss storm|Origin|Load spikes|Shield and merging|
+|Large flood|Everyone|Traffic surge|Provider filtering|
+|Certificate expiry at edge|All users|Warnings|Renew|
+First, check whether errors come from the edge or the origin. Second, look at hit ratio and origin load. Third, review the last rule change. Fourth, contact the provider with timestamps and request identifiers.
+Keep a status page hosted elsewhere.
+Record which address is the origin and who can reach it.
+## 17
+Beginners expect the CDN to solve more than it does. That is, check these.
+|Mistake|Why it happens|What is true|
+|A CDN makes everything fast|Static files speed up|Dynamic work still needs the origin|
+|Purge is instant|The button says purge|It takes time to spread|
+|Cached means safe to share|It worked in testing|Personal data must be excluded|
+|A CDN stops all attacks|It absorbs floods|Expensive valid requests pass|
+|The origin can stay public|Nobody knows it|Attackers can find it|
+The fourth mistake hurts search and report pages. For example, a few thousand heavy searches can overload a database while every request looks normal.
+In other words, limit by cost, not only by count.
+Write down which pages must never be cached and test that list. For example, include the account, checkout and search result pages.
+## 18
+Some neighbours of CDNs are easy to confuse. That is, compare them.
+|Term|What it is|Difference|
+|Load balancer|Spreads requests to servers|Usually in one region|
+|Reverse proxy|Server in front of others|The same shape, one site|
+|Browser cache|Copy on the user's device|Serves only that user|
+|Object storage|Stores files|Often the origin of a CDN|
+|WAF|Filters web requests|Security, not caching|
+A reverse proxy is the single site version of the same idea. That is, it can cache, filter and end TLS, but it does not put copies near users.
+For example, you can start with a proxy and add a CDN later. In other words, the skills carry over.
+A browser cache is the closest copy of all, and headers control it too.
+## 19
+Choose edge features by where users are and what they fetch. That is, do not buy what you do not need.
+|Situation|Choice|Price|
+|Users in one city|A nearby server may be enough|Simplicity|
+|Global static files|CDN with long caching|Purge discipline|
+|Public pages that change often|Short cache and revalidate|More origin checks|
+|Targeted by attacks|Edge protection and limits|Cost and tuning|
+|Sensitive private files|Signed access|Key handling|
+The sensible default for a public site is a CDN for static files with versioned names. In other words, add rules for pages only after you know which are public.
+A small internal tool usually needs none of this.
+Measure the hit ratio and latency before and after, so that the benefit is visible.
+Review the cost monthly, because traffic charges grow with popularity.
+## 20
+Interviewers ask how you would serve a global audience or survive a flood. That is, show the layers.
+|Question|Answer|
+|What is a CDN for?|Serving copies near users and protecting the origin|
+|What is anycast?|One address announced from many places|
+|How do you invalidate a cache?|Purge or change the file name|
+|What must never be cached?|Personal or secret responses|
+|How do you handle a DDoS?|Absorb, filter, rate limit and hide the origin|
+|What is a cache stampede?|Many misses hitting the origin at once|
+A strong answer states the cache rules per content type and names one risk of each choice.
+For example, say that you would version static files, keep private pages out of shared caches and protect the origin.
+Then mention what you would watch: hit ratio, origin load and error rate.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|Where does a miss go?|To the origin or a shield|
+|What does anycast do?|Lets routing choose the nearest site|
+|Which header controls caching?|Cache-Control|
+|What status means too many requests?|429|
+|What is the safest way to release a new file?|A new name|
+|Is a CDN a backup?|No|
+If one answer was hard, reread step 4. In other words, draw user, edge and origin and mark each decision.
+As a practice task, run the model, then add a purge function and check that the next request misses.
+Also look at the response headers of a popular site and find the cache rules.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] J. Kurose and K. Ross, Computer Networking: A Top-Down Approach, 8th edition, Pearson, chapter 2.
+- [2] I. Grigorik, High Performance Browser Networking, O'Reilly, 2013.
+- [3] RFC 4786, Operation of Anycast Services, 2006.
+- [4] RFC 9111, HTTP Caching, 2022.
+- [5] NIST and CISA guidance on understanding and responding to denial of service attacks.
+- [6] NGINX documentation, proxy_cache_lock and related cache settings.
+- [7] RFC 5861, HTTP Cache-Control Extensions for Stale Content, 2010.
