@@ -59,6 +59,7 @@ What this is NOT: multicast is not broadcast, and it does not work across the pu
   0>1 leave the group
   how: Read from top to bottom.
   desc: The host asks to join. The sender's data arrives at the router and is passed on. The router later checks for members. First, the sender never learns who joined. Without it: the sender would track every viewer. Takeaway: membership is between host and router.
+It also helps to see the cost. Each router on the tree keeps an entry for each active group. That is, thousands of groups use real memory and need planning.
 ## 5
 We grow one company's live video. That is, each stage solves the problem the last one created.
 Stage 1: the presenter's computer sends one stream to each of ten viewers. It works.
@@ -145,6 +146,7 @@ You meet multicast mostly inside controlled networks. That is, companies, campus
 |Mass imaging of computers|One image, many machines|Saves hours|
 You can see group memberships on Linux with the command ip maddr. For example, it lists the groups each interface has joined.
 It is not the main choice for websites or mobile apps. In other words, those use unicast and caching.
+Each of these runs on a network that one organisation controls. That is, its owners can turn on the group features on every switch and router along the way.
 ## 11
 Inside a router a multicast entry records a source, a group and the outgoing interfaces. That is, the reverse of a normal route.
 First, the router checks that the packet arrived on the interface it would use to reach the source.
@@ -229,6 +231,7 @@ Some feeds are sent on two separate paths at once. For example, the receiver tak
   Source-specific: join a group and a source; other senders ignored; no rendezvous point
   how: Compare the two columns.
   desc: The left column is flexible. The right column is safer and simpler. First, most one-way feeds know their source. Without it: a stray sender could inject data. Takeaway: name the source when you can.
+Monitoring is the last addition. Operators record the groups on each router and alert when one disappears or appears without a known owner. That is, surprises are caught early.
 ## 15
 The name joins multi, meaning many, and cast, meaning to throw. That is, sending to many at once.
 Steve Deering's work in the late 1980s set out how hosts would support it on IP.
@@ -248,6 +251,7 @@ Failures show up as silence or as flooding. That is, the two opposite symptoms.
 |Route mismatch|One branch|One site gets nothing|Fix the unicast route|
 First, find which receivers are affected. Second, check the join at the first switch. Third, check the router's group entry. Fourth, check recent routing changes.
 Keep a test receiver running in each site. For example, it gives the alarm before users complain.
+Write down the normal message rate of each feed. For example, a sudden drop to zero then stands out at once, even during a quiet hour.
 ## 17
 Beginners carry ideas over from unicast. That is, check these.
 |Mistake|Why it happens|What is true|
@@ -258,6 +262,7 @@ Beginners carry ideas over from unicast. That is, check these.
 |Any group address is fine|They look alike|Some ranges are reserved|
 The third mistake floods networks. For example, a video source on a basic switch reaches every desk.
 In other words, check the switch settings before the first large test.
+The last mistake can clash with other services. For example, addresses that begin with 224.0.0 are reserved for protocols on the local network, so choose from the private range.
 ## 18
 Several neighbours reach many receivers too. That is, compare them.
 |Term|What it is|Difference|
@@ -267,6 +272,7 @@ Several neighbours reach many receivers too. That is, compare them.
 |Content delivery network|Caches near users|Each viewer gets unicast|
 These are chosen by where the copying happens. For example, a broker copies in software and multicast copies in the network.
 In other words, choose multicast only when you control the network that must copy.
+Publish-subscribe brokers also store messages and track each subscriber. In other words, they add reliability that multicast leaves to you, at the price of another server.
 ## 19
 Choose the delivery method by audience and network. That is, start with what you control.
 |Situation|Good choice|Price|
@@ -277,6 +283,7 @@ Choose the delivery method by audience and network. That is, start with what you
 |Local device discovery|mDNS|Local link only|
 A sensible default is unicast until the copies become a measured problem. In other words, add multicast for a clear reason.
 Record who may send to each group. That is, control is part of the design.
+Check the whole path before you commit to multicast. That is, one router or cloud link without group support is enough to break the design.
 ## 20
 Interviewers ask this to test your picture of the network. That is, explain who copies the data.
 |Question|Answer|
@@ -287,6 +294,7 @@ Interviewers ask this to test your picture of the network. That is, explain who 
 |Why not use it on the Internet?|Providers generally do not route it|
 A strong answer mentions gap recovery. For example, sequence numbers plus a unicast repair service.
 Then say what you would use for public viewers. That is, a content delivery network.
+If asked how to make it reliable, describe numbering and repair. In other words, detect the gap at the receiver and fetch the missing message by unicast.
 ## 21
 Test your memory. That is, cover the right column and answer.
 |Question|Answer|
@@ -297,6 +305,7 @@ Test your memory. That is, cover the right column and answer.
 |What stops loops?|The reverse path check|
 If an answer was hard, reread step 4. In other words, draw the join from host to router.
 As practice, run the demo above, then comment out the join and see what changes on your system.
+Then list the groups on your own computer with the tool for your system. That is, notice which programs have already joined a group without you knowing.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
 - [1] RFC 3376, Internet Group Management Protocol, Version 3, 2002.
