@@ -6,7 +6,7 @@ People say a network is slow, but the word hides several different problems. Tha
 The first problem is distance. For example, a request across an ocean takes far longer than one across a room, however fast the line.
 The second problem is volume. A large file needs a wide pipe, and a narrow one takes long.
 The third problem is loss. In other words, a few missing packets can cut the speed of a long transfer sharply.
-Without a method, teams guess: they buy bandwidth when delay is the issue, or add servers when a lost packet rate is the cause. By this I mean that each kind of slowness needs its own remedy.
+==Without a method, teams guess: they buy bandwidth when delay is the issue, or add servers when lost packets are the cause.== By this I mean that each kind of slowness needs its own remedy.
 ==Measure first, find the limiting factor, then change one thing.== That is, performance work is a method, not a list of tricks.
 If you do not understand it, you will spend money where it cannot help.
 @cols d1 | Two questions about speed
@@ -42,7 +42,7 @@ Learn these words first, since every measurement tool reports them [2]. That is,
 |BDP|Bandwidth times RTT|Data in flight|
 |p99|The slowest one percent|Tail latency|
 Percentiles describe the slow cases. For example, a p99 of two seconds means one request in a hundred takes at least that long.
-An average hides the slow ones. In other words, two services with the same average can feel very different.
+An average hides the slow ones. In other words, two services with the same average can feel very different. So report both the typical and the slow cases.
 ## 4
 In real life: a page that takes three seconds may spend most of that on many round trips rather than on downloading [3].
 Why this matters so much: users notice delay, and costs follow bandwidth. A design that ignores distance and round trips cannot be fixed later by buying more. That is, performance begins in architecture.
@@ -50,7 +50,7 @@ Latency has parts: propagation over distance, transmission of the bits onto the 
 Bandwidth limits how fast bytes can be put on the link. Throughput is what you actually achieve, and it is often less because of protocol overhead, windows and loss.
 The bandwidth-delay product is bandwidth multiplied by round trip time. ==A sender must keep about that much unconfirmed data to fill the path.== A window smaller than that wastes capacity [5].
 Loss matters greatly for loss-based congestion control. A common approximation says throughput falls with the round trip time and with the square root of the loss rate [6]. ==The same loss rate hurts a long path much more than a short one.==
-Every extra round trip costs a full round trip time: a name lookup, a TCP handshake, a TLS handshake and then the request. So reusing connections and reducing round trips helps more than raising bandwidth for small requests.
+Every extra round trip costs a full round trip time: a name lookup, a TCP handshake, a TLS handshake and then the request. So reusing connections and reducing round trips helps more than raising bandwidth for small requests. Count them before you optimise anything else. Then measure.
 What this is NOT: a speed test number is not your application's speed. It measures a particular server with many parallel streams.
 @flow d3 | The round trips before the first byte
   DNS lookup > TCP handshake > TLS handshake > Request > First byte
@@ -122,7 +122,7 @@ For example, a backup over this path would finish in minutes instead of hours.
 @seq d8 | A sender with too small a window
   actors: Sender; Network; Receiver
   0>2 send 64 KB
-  0>0 wait for confirmation
+  1>1 sender waits for confirmation
   2>0 confirmed after 100 ms
   0>2 send next 64 KB
   how: Read from top to bottom.
@@ -226,6 +226,7 @@ assert not within_budget({"p95": 400, "p99": 700})
 print("budget check works")
 ```
 The last two assertions are the failing cases, one for each limit, so a slow tail stops the release.
+Decide the budget with the people who use the system. For example, ask what delay makes them give up, then set the p95 and p99 limits below it. In other words, the number should come from a need and not from what the system happens to do today. Run the check on measurements from a realistic environment, and keep the history, so that a slow drift is visible long before the limit is crossed.
 ## 14
 Advanced tuning has sharper tools. That is, use them only after the basics.
 Different congestion control algorithms can help on long or lossy paths, and they behave differently with competing traffic.
@@ -235,15 +236,15 @@ Compression trades processor time for bytes, which helps on slow links and may h
 ==Prefetching and keeping connections warm spend resources to save waiting.== That is, measure whether the saving is worth the cost.
 Placing data near users, by replication or caching, is often the largest gain, but it brings consistency questions.
 Packet captures show exactly where time goes, although they can contain private data, so handle them carefully.
-Set a goal before tuning. For example, say which percentile, from which place, should improve by how much.
+Set a goal before tuning. For example, say which percentile, from which place, should improve by how much. Stop when the goal is met, because further tuning adds complexity that someone must understand and maintain later, often during an incident. Write it down beside the result.
 ## 15
 Performance words come from engineering: latency means delay that is hidden until you wait, and bandwidth came from the width of a radio band.
 |Year|What happened|Who or source|
 |1961|Queueing theory for networks studied|L. Kleinrock|
 |1997|Loss and throughput model published|M. Mathis and others [6]|
-|2012|HighPerformance browser ideas collected|I. Grigorik [3]|
+|2013|High Performance Browser Networking published|I. Grigorik [3]|
 |2018|Controlled delay queueing standardised|RFC 8289|
-The formulas are approximations that show the direction of effects. In other words, use them to reason and then measure. Please verify dates in the listed sources before quoting them.
+The formulas are approximations that show the direction of effects. In other words, use them to reason and then measure. Please verify dates in the listed sources before quoting them. For example, the loss formula predicts a trend, not the exact speed of one transfer.
 ## 16
 Performance failures creep in slowly. That is, watch trends.
 |Failure|Blast radius|How you notice|Recovery|
@@ -254,7 +255,7 @@ Performance failures creep in slowly. That is, watch trends.
 |Buffer bloat|Busy link|Delay under load|Queue management|
 First, compare with the baseline. Second, find which percentile and region changed. Third, look at recent releases and routes. Fourth, confirm with a second measurement.
 A gradual rise is easy to miss without history.
-Keep dashboards that show percentiles over weeks.
+Keep dashboards that show percentiles over weeks. For example, a line that climbs a few milliseconds each week is a warning long before users complain about it.
 ## 17
 Beginners repeat the same errors. That is, check these.
 |Mistake|Why it happens|What is true|
@@ -265,7 +266,7 @@ Beginners repeat the same errors. That is, check these.
 |Local speed equals user speed|Tests are local|Users are far and lossy|
 The fourth mistake leads to false confidence. For example, a quiet evening test says little about a busy morning.
 In other words, repeat at different times and places.
-State the conditions with every number.
+State the conditions with every number. For example, give the place, the time of day, the tool used, the size of the data and whether caches were warm, so that another person can repeat the test.
 ## 18
 Related terms are often mixed. That is, compare them.
 |Term|What it is|Difference|
@@ -288,7 +289,7 @@ Choose the improvement by where the time goes. That is, spend where the gain is 
 The sensible default is to measure, cut round trips and cache before changing kernel settings. In other words, the cheap wins come from design.
 Tune low level options only with a measured reason.
 Write down the baseline and the result.
-Review targets when users or features change.
+Review targets when users or features change. Delete stale ones.
 ## 20
 Interviewers ask you to diagnose slowness. That is, give a method.
 |Question|Answer|
@@ -299,7 +300,7 @@ Interviewers ask you to diagnose slowness. That is, give a method.
 |Why does loss hurt long paths?|Recovery takes a round trip and windows shrink|
 A strong answer starts with measurement, then isolates whether delay, loss, bandwidth or the application is the limit.
 For example, say which tool you would use for each and what result would confirm it.
-Then propose one change and how you would verify that it worked, including what you would roll back.
+Then propose one change and how you would verify that it worked, including what you would roll back. Name the metric you expect to move.
 ## 21
 Test your memory. That is, cover the right column and answer.
 |Question|Answer|
