@@ -4794,6 +4794,123 @@
    ]
   },
   {
+   "note": "0.4a",
+   "key": "d1",
+   "kind": "flow",
+   "title": "The choice a proxy makes",
+   "data": [
+    "Fast server > Proxy holds or passes > Slow client"
+   ]
+  },
+  {
+   "note": "0.4a",
+   "key": "d2",
+   "kind": "cols",
+   "title": "A depot and a proxy",
+   "data": [
+    "Depot: store boxes; truck leaves; shelves fill; truck waits",
+    "Proxy: buffer bytes; server freed; memory fills; server blocked"
+   ]
+  },
+  {
+   "note": "0.4a",
+   "key": "d3",
+   "kind": "seq",
+   "title": "A buffering proxy with a slow client",
+   "data": [
+    "actors: Client; Proxy; Server",
+    "0>1 request",
+    "1>2 request on a second connection",
+    "2>1 response arrives quickly",
+    "1>0 client receives slowly",
+    "1>2 buffer full, window closes"
+   ]
+  },
+  {
+   "note": "0.4a",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Stages 1 to 3, freeing the workers",
+   "data": [
+    "Direct > Pass-through balancer > Buffering proxy"
+   ]
+  },
+  {
+   "note": "0.4a",
+   "key": "d5",
+   "kind": "layers",
+   "title": "Stages 4 and 5, different rules for different traffic",
+   "data": [
+    "Traffic: Small pages; Large files; Live events",
+    "Proxy: Buffer fully; Capped buffer; No buffering",
+    "Result: Server freed; Memory safe; Low delay"
+   ]
+  },
+  {
+   "note": "0.4a",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A machine of the kind that runs a proxy",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.4a",
+   "key": "d7",
+   "kind": "flow",
+   "title": "Queues filling from the client backwards",
+   "data": [
+    "Client slow > Proxy buffer full > Proxy stops reading > Window zero > Server blocks"
+   ]
+  },
+  {
+   "note": "0.4a",
+   "key": "d8",
+   "kind": "flow",
+   "title": "Moving the wait off the server",
+   "data": [
+    "Workers stuck > Raise proxy buffer > Server finishes > Proxy waits for client > Cap the spill"
+   ]
+  },
+  {
+   "note": "0.4a",
+   "key": "d9",
+   "kind": "flow",
+   "title": "The proxy's read and write loop",
+   "data": [
+    "Data from server > Room in buffer > Read > Client ready > Write > Below low mark"
+   ]
+  },
+  {
+   "note": "0.4a",
+   "key": "d10",
+   "kind": "flow",
+   "title": "What the model shows",
+   "data": [
+    "Accept > Reach high mark > Pause > Drain > Reach low mark > Resume"
+   ]
+  },
+  {
+   "note": "0.4a",
+   "key": "d11",
+   "kind": "flow",
+   "title": "Diagnosing a slow response",
+   "data": [
+    "Check client speed > Check proxy queues > Check server writes > Adjust one buffer"
+   ]
+  },
+  {
+   "note": "0.4a",
+   "key": "d12",
+   "kind": "cols",
+   "title": "Pass-through and buffering",
+   "data": [
+    "Pass-through: little memory; low added delay; server feels the client",
+    "Buffering: more memory; possible delay; server freed early"
+   ]
+  },
+  {
    "note": "0.5.1",
    "key": "d1",
    "kind": "cols",

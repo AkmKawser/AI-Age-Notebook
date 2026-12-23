@@ -1,0 +1,315 @@
+TITLE: 0.4a Layer 4 Proxy Segment Buffering (Pass-Through and Buffering Trade-Offs)
+SUB: Networking, Advanced. What a proxy does with bytes while they cross it, and what that costs.
+## 1
+In real life: this behaviour is set by software in load balancers and proxies, using memory on the machine they run on [1] [3].
+A proxy stands between a client and a server. That is, every byte passes through it on the way.
+Bytes do not arrive and leave at the same speed. For example, a fast server may answer a phone on a weak mobile link.
+The proxy must then decide what to do with the difference. It can hold the bytes, or it can slow the sender.
+Holding them frees the server early but fills memory. In other words, the proxy pays for the client's slowness.
+Passing them straight on saves memory but ties the server to the slow client.
+==Buffering decides whether a proxy absorbs the speed difference or lets each side feel the other.== By this I mean that latency, memory and server time all depend on it.
+If you do not understand this topic, a few slow clients can exhaust your servers, or large downloads can exhaust your proxy.
+@flow d1 | The choice a proxy makes
+  Fast server > Proxy holds or passes > Slow client
+  how: Read from left to right.
+  desc: The middle box either stores bytes or pushes them on as they come. First, the choice moves the cost from one place to another. Without it: you cannot predict memory or latency. Takeaway: someone must wait.
+## 2
+Think of a courier depot between a factory and a small shop. That is, the factory ships faster than the shop can unpack.
+First, the depot can store boxes on its shelves so the truck leaves the factory at once.
+Second, or it can make the truck wait until the shop takes each box.
+Third, shelves cost money and can fill up.
+Fourth, a waiting truck costs the factory its time.
+In other words, the delay does not disappear. It moves to whoever has to wait.
+The shelves are the buffer. That is, memory set aside inside the proxy.
+@cols d2 | A depot and a proxy
+  Depot: store boxes; truck leaves; shelves fill; truck waits
+  Proxy: buffer bytes; server freed; memory fills; server blocked
+  how: Compare the two columns line by line.
+  desc: Each depot idea has a proxy twin. First, a full shelf stops the truck anyway. Without it: the store would grow without limit. Takeaway: every buffer needs a size.
+The analogy stops at one point. That is, network bytes are not boxes, and one connection can carry many requests at once.
+## 3
+Learn these words first [1] [2]. That is, proxy settings use them.
+|Word|Plain meaning|Small example|
+|Segment|One piece of a TCP stream|About 1460 bytes|
+|Buffer|Memory that holds bytes waiting|16 kilobytes|
+|Layer 4|Deals with connections and bytes|Forwards a TCP stream|
+|Layer 7|Understands the request|Reads an HTTP path|
+|Backpressure|Slowing the sender when full|Window shrinks|
+|Pass-through|Forward with little holding|Network address translation|
+TCP (Transmission Control Protocol) delivers a stream of bytes in order. For example, it cuts that stream into segments to carry it.
+A window is how much the receiver is willing to accept. In other words, a shrinking window tells the sender to slow down.
+## 4
+In real life: a buffering proxy keeps two separate connections and a block of memory for each direction [1] [3].
+Why this matters so much: a wrong setting does not fail in a test with fast clients. It fails in production, where clients are slow and numerous.
+First, there are two kinds of layer 4 forwarding. One kind only rewrites addresses and passes packets on. It keeps one TCP conversation from end to end.
+Second, the other kind ends the client's connection at the proxy and opens a new one to the server. Now there are two conversations and two windows.
+==Only a proxy that ends the connection can buffer the stream, because it is the receiver on one side and the sender on the other.== That is, a pure packet forwarder holds almost nothing.
+Third, with two connections the proxy reads from the server into memory and writes to the client at the client's pace.
+Fourth, if the buffer is large, the server can finish early and serve someone else. The client still downloads slowly, but from the proxy.
+Fifth, if the buffer is full, the proxy stops reading. Its receive window closes and the server has to pause. This is backpressure [2].
+==A buffer delays backpressure but cannot remove it, because memory is finite.== By this I mean that a long transfer to a slow client will reach the limit.
+Sixth, holding bytes adds delay. A proxy that waits to fill a block before sending hurts interactive traffic and streams.
+Seventh, a buffer exists for every connection and direction. Multiply the size by the number of connections to get the memory bill.
+What this is NOT: it is not caching. A buffer holds bytes for one connection and then discards them. A cache keeps a response to reuse for others.
+* Ask who should wait for a slow reader, and how much memory you will pay so that they do not.
+@seq d3 | A buffering proxy with a slow client
+  actors: Client; Proxy; Server
+  0>1 request
+  1>2 request on a second connection
+  2>1 response arrives quickly
+  1>0 client receives slowly
+  1>2 buffer full, window closes
+  how: Read from top to bottom.
+  desc: The server sends fast until the proxy's buffer fills. Then the server waits. First, the two connections move at different speeds. Without it: the server would follow the client from the first byte. Takeaway: the buffer buys time, not speed.
+## 5
+We grow one download service. That is, each stage hits a new limit.
+Stage 1: clients connect straight to the server, and a slow client keeps a server worker busy.
+Stage 2: a pass-through balancer spreads clients over three servers, but slow clients still occupy workers.
+Stage 3: a buffering proxy absorbs small responses, so workers are freed quickly.
+@flow d4 | Stages 1 to 3, freeing the workers
+  Direct > Pass-through balancer > Buffering proxy
+  how: Read from left to right.
+  desc: Only the third stage separates the server from the client's speed. First, balancing alone does not fix slow readers. Without it: more servers would fill with waiting workers. Takeaway: know which problem you are solving.
+Stage 4: large files now exhaust the proxy's memory, so buffers are capped and large files stream through.
+Stage 5: live event streams appear, so buffering is turned off on those paths only.
+@layers d5 | Stages 4 and 5, different rules for different traffic
+  Traffic: Small pages; Large files; Live events
+  Proxy: Buffer fully; Capped buffer; No buffering
+  Result: Server freed; Memory safe; Low delay
+  how: Read each column from top to bottom.
+  desc: Each kind of traffic gets the behaviour that suits it. First, one setting for all would hurt some. Without it: events would arrive in bursts. Takeaway: tune per route.
+Measure before and after. For example, count busy server workers and proxy memory.
+## 6
+The choice belongs in the load balancing design. That is, decide it per kind of traffic.
+|Design level|What matters|Example question|
+|Requirements|Latency and transfer size|Live or bulk?|
+|High-level design (current focus)|Where bytes may wait|Proxy, server or client?|
+|Application architecture|Streaming and timeouts|Does it flush early?|
+|Low-level design|Buffer sizes|How many bytes per connection?|
+Estimate memory first. In other words, ten thousand connections with 64 kilobytes each need about 640 megabytes per direction.
+==Buffer size times connection count is a capacity limit that should be on your diagram.== That is, plan it like disk space.
+Mark which routes stream. For example, write "no buffering" beside the events path.
+## 7
+These are the places where bytes wait [1] [2] [3]. That is, the proxy's own setting is only one of them.
+|Place|Holds|Controlled by|If too big|
+|Server send buffer|Unsent response|Operating system|Hidden delay|
+|Proxy socket buffer|Received, not yet read|Operating system|Memory use|
+|Proxy application buffer|Read, not yet written|Proxy setting|Memory use|
+|Client receive buffer|Arrived, not consumed|Client system|Slow reading hidden|
+|Disk spill file|Overflow|Proxy setting|Disk use and delay|
+Some proxies write overflow to disk when memory is full. For example, this saves memory but adds slow disk work.
+Very large buffers hide problems. That is, data sits waiting while everything looks healthy.
+The queues are linked. When one fills, the one before it starts to fill.
+@photo p1 | A machine of the kind that runs a proxy
+  server
+  how: Look at the stacked machines.
+  desc: A proxy is a program on hardware like this, and its buffers are this machine's memory. First, every connection uses some of it. Second, the total is fixed. Without it: there would be nowhere to hold the bytes. Takeaway: count connections against memory.
+## 8
+Follow one large response to a slow client. That is, watch the queues fill in turn.
+Step 1: the server writes the response into its socket as fast as it can.
+Step 2: the proxy reads it into its buffer.
+Step 3: the proxy writes to the client, but the client's window is small.
+Step 4: the proxy's buffer reaches its limit and it stops reading from the server.
+Step 5: the proxy's receive buffer fills and its advertised window shrinks to zero.
+Step 6: the server's writes block until the client drains some data.
+==Backpressure travels backwards one queue at a time, from the slowest reader to the original writer.== By this I mean the server learns of slowness last.
+When the client reads again, space opens in the same order. For example, the proxy resumes reading only after its buffer has drained enough.
+Timeouts matter here. A connection stuck at step 6 holds memory until something gives up.
+@flow d7 | Queues filling from the client backwards
+  Client slow > Proxy buffer full > Proxy stops reading > Window zero > Server blocks
+  how: Read from left to right.
+  desc: Each full queue causes the next. First, nothing is lost, only delayed. Without it: bytes would pile up until memory ran out. Takeaway: a blocked server may only be a slow reader.
+## 9
+A team serves reports through a proxy and sees servers stuck busy. That is, the servers are idle in processing but all workers are taken.
+|Word you need|Meaning in this example|
+|Worker|A server slot for one request|
+|Spill|Overflow written to disk|
+|Time to first byte|Wait before data appears|
+Step 1: each report is 20 megabytes and many users are on mobile links.
+Step 2: the proxy buffers only a few kilobytes, so each worker waits for its client.
+Step 3: the team raises the buffer and allows spill to disk.
+Step 4: workers are now freed in moments, while the proxy sends at the client's pace.
+Step 5: the team watches proxy disk and memory and caps the spill size.
+Without it: slow phones decide how many users the servers can serve. With it: servers work at their own speed.
+What to notice: First, the servers did not get faster; that is, the waiting moved. Second, the proxy now needs disk; in other words, the cost did not vanish. Third, a cap protects the proxy; by this I mean that very large files still stream.
+@flow d8 | Moving the wait off the server
+  Workers stuck > Raise proxy buffer > Server finishes > Proxy waits for client > Cap the spill
+  how: Read from left to right.
+  desc: The fix shifts waiting to a machine built for it. First, the proxy handles idle connections cheaply. Without it: adding servers would be the only answer. Takeaway: put the waiting where it is cheapest.
+## 10
+You meet these settings in every reverse proxy and balancer. That is, under different names.
+|Product or place|What you will see|Note|
+|nginx|proxy_buffering and buffer sizes|On by default for HTTP|
+|HAProxy|Buffer size setting|One main size|
+|Cloud network balancer|Mostly pass-through|Little to tune|
+|Service mesh sidecar|Connection buffer limits|Per connection|
+|Event streaming route|Buffering switched off|Needed for live data|
+In nginx the response buffering for HTTP can be turned off per location [1].
+A network balancer in a cloud often forwards without ending the connection. In other words, your server still feels the client's speed.
+Check the defaults of your own product. For example, they differ between versions.
+## 11
+Inside a buffering proxy the loop is simple. That is, read when there is room and write when the other side accepts.
+First, the proxy waits for events on both sockets.
+Second, when the server socket has data and the buffer has room, it reads.
+Third, when the client socket can accept data, it writes and removes it from the buffer.
+Fourth, when the buffer passes a high mark, it stops watching the server socket for reading.
+Fifth, when the buffer drops below a low mark, it starts again.
+==Two marks, a high one and a low one, stop the proxy from switching reading on and off for every few bytes.== By this I mean the gap between them gives the loop room.
+Some systems can move bytes between sockets inside the kernel without copying them to the program. For example, this saves processor time on pass-through work.
+@flow d9 | The proxy's read and write loop
+  Data from server > Room in buffer > Read > Client ready > Write > Below low mark
+  how: Read from left to right.
+  desc: Reading is allowed only while there is space. First, the loop enforces the memory limit. Without it: a fast server could fill all memory. Takeaway: stop reading to push back.
+## 12
+This program imitates a proxy buffer with two marks. That is, you can watch it pause the sender.
+```
+# buffer_marks.py
+def run(chunks, drain, high=8, low=4):
+    held, paused, log = 0, False, []
+    for size in chunks:
+        if not paused:
+            held += size
+        held = max(0, held - drain)
+        if held >= high:
+            paused = True
+        elif held <= low:
+            paused = False
+        log.append((held, paused))
+    return log
+
+
+for held, paused in run([6, 6, 6, 6, 6, 6], drain=2):
+    print(held, "paused" if paused else "reading")
+```
+Lines 5 and 6: data is accepted only while reading is allowed.
+Line 7: the slow client drains a little each round.
+Lines 8 to 11: the two marks switch reading off and on.
+Using it: run python buffer_marks.py. It shows the buffer rising, pausing and draining.
+The sender in this model simply loses nothing and waits. In other words, pausing replaces dropping.
+@flow d10 | What the model shows
+  Accept > Reach high mark > Pause > Drain > Reach low mark > Resume
+  how: Read from left to right.
+  desc: The buffer moves between the two marks. First, the size is bounded. Without it: memory would grow with the difference in speed. Takeaway: bounded buffers push back.
+## 13
+Buffer faults look like slowness or memory trouble. That is, seldom like errors.
+|What goes wrong|What you see|Safe reaction|
+|Buffering on an event stream|Events arrive late in bursts|Turn it off for that path|
+|Tiny buffers|Server workers stay busy|Raise for small responses|
+|Huge buffers|Proxy memory exhausted|Cap and count connections|
+|Disk spill|Disk fills or is slow|Limit and monitor|
+|No idle timeout|Stuck connections pile up|Set sensible timeouts|
+==A memory limit on the proxy process turns a buffering mistake into a sudden restart.== That is, watch memory against the connection count.
+Test with a deliberately slow client. For example, limit its download speed and watch the server side.
+A test can prove that the buffer stays bounded.
+```
+# test_marks.py
+def hold(chunks, drain, high=8):
+    held, peak = 0, 0
+    for size in chunks:
+        if held < high:
+            held += size
+        held = max(0, held - drain)
+        peak = max(peak, held)
+    return peak
+
+
+assert hold([6] * 100, drain=0) <= 12
+assert hold([1, 1], drain=5) == 0
+print("the buffer stays bounded")
+```
+The first assert is the hard case: a client that reads nothing at all.
+@flow d11 | Diagnosing a slow response
+  Check client speed > Check proxy queues > Check server writes > Adjust one buffer
+  how: Read from left to right.
+  desc: Find where bytes are waiting before changing anything. First, the fullest queue points at the slow side. Without it: you would tune the wrong layer. Takeaway: follow the queue.
+## 14
+Large systems treat buffering as part of flow control across many layers. That is, one setting is never the whole story.
+First, newer protocols carry many streams on one connection and give each its own window, so one slow stream does not stop all.
+Second, a proxy that speaks such a protocol must budget memory per stream as well as per connection.
+Third, large buffers in network devices can add long delays under load, a problem called bufferbloat.
+Fourth, congestion control decides how fast to send on the network, separately from how much the receiver accepts [4].
+==Flow control protects the receiver and congestion control protects the network, and a proxy must handle both on each side.== By this I mean two different limits apply at once.
+Edge services often buffer requests too. For example, a slow upload is collected first, so the application is not held open by it.
+That protects against clients that send very slowly on purpose.
+@cols d12 | Pass-through and buffering
+  Pass-through: little memory; low added delay; server feels the client
+  Buffering: more memory; possible delay; server freed early
+  how: Compare the two columns.
+  desc: Each column is right for some traffic. First, choose by what is scarce. Without it: you would copy a default blindly. Takeaway: memory or server time, pick which to spend.
+## 15
+The name buffer comes from the idea of something that softens a shock, as between railway wagons. In computing it is the memory that softens a difference in speed.
+The idea is as old as TCP flow control, described in 1981 and updated in 2022 [2].
+|Year|What happened|Who or source|
+|1981|TCP with receive windows|RFC 793|
+|2009|Congestion control updated|RFC 5681 [4]|
+|2011|Bufferbloat named and discussed widely|Jim Gettys and others|
+|2022|TCP specification refreshed|RFC 9293 [2]|
+The word backpressure comes from pipes and fluids: pressure that pushes back against the flow.
+Please verify dates in the listed sources before quoting them. That is, product defaults change more often than the standards.
+## 16
+The failures tend to appear under load. That is, exactly when you least want them.
+|Failure|Blast radius|How you notice|Recovery|
+|Proxy out of memory|All traffic through it|Process restarts|Lower buffers, add capacity|
+|Workers all waiting|Every user|Requests queue|Buffer small responses|
+|Spill disk full|Large transfers|Write errors|Cap size, clear disk|
+|Stuck connections|Slowly growing|Connection count climbs|Timeouts|
+First, check memory and connection count on the proxy. Second, check server worker use. Third, check how fast clients read. Fourth, change one limit and watch.
+Keep a graph of connections beside the memory graph. For example, the two usually rise together.
+## 17
+Beginners treat the buffer as a free speed boost. That is, check these.
+|Mistake|Why it happens|What is true|
+|Bigger is faster|More room sounds good|It adds memory and can add delay|
+|Layer 4 always buffers|It is a proxy|Pure forwarding holds little|
+|Buffering is caching|Both store bytes|A buffer is not reused|
+|One setting fits all|Simple to manage|Streams need it off|
+|The server is slow|Its workers are busy|It may be waiting for readers|
+The last mistake leads to buying servers. For example, the real cause is slow clients and a tiny buffer.
+In other words, look at why a worker is busy before adding more.
+Also remember that both directions have buffers. That is, uploads need the same thought.
+## 18
+Several neighbouring ideas control flow. That is, compare them.
+|Term|What it controls|Difference|
+|Receive window|What a receiver accepts|Set by TCP|
+|Congestion window|What the network can take|Set by the sender|
+|Queue in a broker|Messages between services|Can be durable|
+|Cache|Reusable responses|Kept for others|
+|Rate limit|Requests per time|Refuses instead of holding|
+A message broker is a large, durable buffer between services. For example, it absorbs bursts that would overwhelm a consumer.
+In other words, choose it when work can wait for minutes and must not be lost.
+Each of these answers the same question in a different place: what happens when one side is faster?
+## 19
+Choose the behaviour per route. That is, start with the traffic.
+|Situation|Good choice|Price|
+|Small web responses|Buffer at the proxy|Some memory|
+|Large downloads|Capped buffer or stream|Server stays involved|
+|Live events|No buffering|Server per client|
+|Raw TCP with fast clients|Pass-through|No protection from slow ones|
+|Slow uploads|Buffer the request|Memory or disk|
+==A sensible default for web pages is modest buffering with a cap.== In other words, protect the servers without giving away all the memory.
+Write the sizes down with the reason. That is, the next engineer should know why.
+## 20
+Interviewers use this to test your sense of queues. That is, say where the bytes wait.
+|Question|Answer|
+|When can a proxy buffer a stream?|When it ends the connection itself|
+|What happens when the buffer fills?|It stops reading and the sender slows|
+|Why turn buffering off?|For live or streaming responses|
+|What limits total memory?|Buffer size times connections|
+|How do slow clients hurt servers?|They keep workers waiting|
+A strong answer does the sum. For example, connections multiplied by bytes per connection.
+Then say what you would measure. That is, memory, busy workers and time to first byte.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|What is backpressure?|Slowing the sender when buffers fill|
+|Which proxy has two connections?|One that ends the client's connection|
+|Is a buffer a cache?|No|
+|What does a zero window mean?|Stop sending for now|
+|Which traffic should not be buffered?|Live events|
+If an answer was hard, reread step 4. In other words, draw the two connections and the memory between them.
+As practice, run the model above with a faster drain and notice that it never pauses.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] nginx documentation, ngx_http_proxy_module, proxy_buffering.
+- [2] RFC 9293, Transmission Control Protocol, 2022.
+- [3] HAProxy documentation, buffer settings.
+- [4] RFC 5681, TCP Congestion Control, 2009.
