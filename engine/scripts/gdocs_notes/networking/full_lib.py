@@ -27,7 +27,7 @@ from alex_xu_diagrams import wrap_svg  # noqa: E402
 
 INK, INDIGO, BLUE = "1E293B", "302E82", "1D4ED8"
 LEADS = (r"In real life:|Why this matters so much:|What this is NOT:|Without it:|With it:|Takeaway:|Caution:|"
-         r"Please verify:|Line \d+(?: to \d+)?:|Using it:|Answer:|Firstly,|Secondly,|Thirdly,|First,|Second,|Third,|Fourth,|Fifth,|Next,|Finally,|Step \d+:")
+         r"Please verify:|Line \d+(?: to \d+)?:|Using it:|Answer:|Firstly,|Secondly,|Thirdly,|First,|Second,|Third,|Fourth,|Fifth,|Next,|Finally,|Step \d+:|Stage \d+:")
 TOKEN = re.compile(rf"(==.+?==|\([^()]*\)|{LEADS})")
 
 
@@ -222,7 +222,7 @@ def build(mod, out: Path) -> Path:
             if '<image ' in mod.DIAGRAMS[key][0]:  # photos as JPEG keep the upload small
                 from PIL import Image
                 jpg = out / f'{key}.jpg'
-                Image.open(pngs[key][0]).convert('RGB').resize((1300, round(1300 * h / w))).save(jpg, quality=82)
+                Image.open(pngs[key][0]).convert('RGB').save(jpg, quality=88)
                 pngs[key] = (jpg, w, h)
             bar = "#" * (20 * i // total)
             print(f"[{bar:-<20}] {i}/{total} {key}")

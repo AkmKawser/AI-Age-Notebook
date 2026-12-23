@@ -188,7 +188,12 @@ def check(path: Path, kind: str) -> list[str]:
                 "(or confirm they cannot be checked) and raise REVIEWED_UP_TO."]
     if path.suffix.lower() != ".docx":
         return ["Only .docx note files can be checked. Build the note as .docx."]
-    return check_docx(path, kind)
+    import rules_checklist
+    errors = [f"Rule {k}: no entry in rules_checklist.py" for k in rules_checklist.missing()]
+    errors += check_docx(path, kind)
+    if kind == "concept":
+        errors += rules_checklist.deep_checks(path)
+    return errors
 
 
 def run_check(path: Path, kind: str) -> int:
