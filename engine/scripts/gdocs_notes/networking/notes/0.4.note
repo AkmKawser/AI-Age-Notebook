@@ -39,6 +39,7 @@ Learn these words first [1] [2]. That is, configuration files use them.
 Layer 4 means working with addresses and ports. In other words, it moves connections without reading them.
 Layer 7 means working with the request itself. For example, it can route by path or header.
 An upstream is another word for the server behind a proxy. For example, configuration files often use it.
+TLS (the protocol that encrypts web traffic) is often ended at the proxy.
 ## 4
 In real life: the proxy is a program that holds two connections, one to the client and one to the chosen server [2].
 Why this matters so much: this is the main tool for growing a service and keeping it available. Nearly every web design contains one.
@@ -60,6 +61,7 @@ What this is NOT: a load balancer does not make slow code fast. It only spreads 
   1>0 200 and data
   how: Read from top to bottom.
   desc: The client talks to the proxy. The proxy talks to a server and passes the reply back. First, there are two separate connections. Without it: the client would need the server's address. Takeaway: the proxy speaks for the servers.
+Latency (the time a request waits for its answer) rises a little with each extra hop.
 ## 5
 We grow one application's front door. That is, each stage follows a new pain.
 Stage 1: one server faces the Internet. It is simple, and any restart is an outage.
@@ -277,6 +279,7 @@ Beginners expect too much or too little from a balancer. That is, check these.
 The fourth mistake wastes money. For example, ten application servers wait on the same slow query.
 In other words, find the bottleneck before you add machines.
 The third mistake surprises teams during updates. That is, users tied to a restarted server lose whatever it held.
+Write the answer to each of these in your design notes. For example, say where sessions live.
 ## 18
 Several neighbours do related steering. That is, compare them.
 |Term|What it is|Difference|
@@ -309,6 +312,7 @@ Almost every design interview includes this box. That is, say more than its name
 A strong answer names the algorithm and why. For example, least connections for requests of very different lengths.
 Then say how servers stay stateless. That is, show where the session lives.
 If asked how to grow further, add layers. In other words, a global choice first, then a local one.
+Finish with one failure you would test, such as stopping a server.
 ## 21
 Test your memory. That is, cover the right column and answer.
 |Question|Answer|

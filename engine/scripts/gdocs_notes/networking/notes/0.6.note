@@ -276,7 +276,7 @@ Several neighbouring tools also carry updates. That is, choose by who the receiv
 |WebRTC data channel|Data between two browsers|Peer to peer after setup|
 |Mobile push service|Messages through the phone maker|Works when the app is closed|
 A mobile push service is the right tool when the app is not running. In other words, an open socket cannot wake a closed app.
-Note 0.6.3 covers WebRTC and calls. For example, voice and video need different trade-offs from chat.
+Note 0.6.4 covers WebRTC and calls. For example, voice and video need different trade-offs from chat.
 These tools often work together in one product. That is, an app may use a socket while open and a push message while closed.
 ## 19
 Choose by direction, freshness and the receiver. That is, start with the lightest choice that works.
