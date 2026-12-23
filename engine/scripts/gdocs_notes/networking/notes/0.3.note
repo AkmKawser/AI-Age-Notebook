@@ -26,6 +26,7 @@ In other words, the lock gives secrecy, the seal gives integrity (no hidden chan
   desc: First you check who receives. Then you agree on a key, lock, seal and send. First, identity comes before secrets. Without it: you might lock a box for a thief. Takeaway: verify, then encrypt.
 The analogy stops at one point. That is, a computer makes a fresh lock for every visit and does all this in milliseconds.
 The couriers can still see the outside of the box. For example, they know the destination and the size.
+One more point matters. That is, the card is only useful if you check it before you hand over the box.
 ## 3
 Learn these words first [1] [2]. That is, certificate errors use them.
 |Word|Plain meaning|Small example|
@@ -37,6 +38,7 @@ Learn these words first [1] [2]. That is, certificate errors use them.
 |Handshake|The opening talk that sets up security|The first messages|
 A signature is a mark made with a private key that anyone can check with the public key. In other words, it proves who made it.
 A trust store is the list of authorities your system already trusts. For example, it arrives with the operating system or browser.
+A chain of trust is that list of signatures. For example, your certificate, then an intermediate, then a root.
 ## 4
 In real life: the server keeps its private key in a protected file or in special hardware, and never sends it [2].
 Why this matters so much: logins, payments and private messages all rest on this step. A mistake here undoes every other defence.
@@ -116,6 +118,7 @@ Step 6: the request and reply now travel encrypted.
   Name matches > Dates valid > Chain trusted > Signature proves key > Start data
   how: Read from left to right.
   desc: The browser checks the name, then the dates, then the chain and the proof of the key. Only then does it send data. First, one failed check stops everything. Without it: encryption could be with an attacker. Takeaway: identity is checked before trust.
+The first visit does the most work. That is, later visits can resume and skip some steps.
 ## 9
 A shop's payment page shows a warning on Monday morning. That is, the certificate expired at the weekend.
 |Word you need|Meaning in this example|
@@ -143,6 +146,7 @@ You use TLS in far more places than web pages. That is, many protocols carry it.
 |Service to service|Internal calls|Mutual TLS|
 You can read a site's certificate in the browser's security panel. For example, look at the names, the dates and the issuer.
 A library that skips verification still encrypts. In other words, it protects against listening but not against an impostor.
+Each of these needs its own setting. In other words, turning TLS on for the website does not protect the database link.
 ## 11
 Inside the handshake both sides keep a running record of every message. That is, they can prove nothing was altered.
 First, each side makes a temporary key pair for this connection only.
@@ -233,6 +237,7 @@ The name TLS means Transport Layer Security. It replaced SSL, the Secure Sockets
 |2018|TLS 1.3 published|RFC 8446 [1]|
 The S in HTTPS is commonly read as Secure. For example, it marks HTTP carried inside TLS.
 Please verify dates in the listed sources before quoting them. In other words, use the table as a guide.
+The first widely used version, SSL 2.0, appeared in 1995, and the name TLS arrived in 1999.
 ## 16
 Certificate failures arrive suddenly and hit everyone at once. That is, they are dated failures.
 |Failure|Blast radius|How you notice|Recovery|
@@ -242,6 +247,7 @@ Certificate failures arrive suddenly and hit everyone at once. That is, they are
 |Bad protocol change|Old clients|Some cannot connect|Restore, then plan|
 First, confirm what the server is really sending. Second, check the dates and names. Third, check what changed. Fourth, test from another network.
 Keep a written renewal procedure for the day automation breaks. For example, include where the key is and how to reload the server.
+Tell users the truth quickly. For example, say that the certificate expired and when it will be fixed.
 ## 17
 Beginners often misread the padlock and its errors. That is, check these.
 |Mistake|Why it happens|What is true|
@@ -252,6 +258,7 @@ Beginners often misread the padlock and its errors. That is, check these.
 |Encryption at the edge covers all|HTTPS in the browser|Inside links may be plain|
 The third mistake is the costliest. For example, a test option is copied into the live configuration and nobody sees it.
 In other words, give test systems real certificates from a private authority instead.
+The second mistake matters for privacy. That is, a watcher can still see which server you contact and how much you send.
 ## 18
 Several tools protect data in other ways. That is, compare what each covers.
 |Term|What it protects|Difference|
@@ -261,6 +268,7 @@ Several tools protect data in other ways. That is, compare what each covers.
 |Signed tokens|Claims inside a request|Do not hide the content|
 These are layers that work together. For example, a chat app uses TLS to its server and end-to-end encryption between people.
 In other words, TLS protects the road, and not necessarily the places at either end.
+Signed tokens are often mistaken for secrets. For example, anyone who holds one can read its contents.
 ## 19
 Choose certificates by who must trust them. That is, match the audience.
 |Situation|Good choice|Price|
@@ -271,6 +279,7 @@ Choose certificates by who must trust them. That is, match the audience.
 |Local development|Local test authority|Install it on your machine|
 The sensible default is TLS 1.3, with 1.2 kept only for older clients. In other words, turn off the old versions.
 Record who owns each certificate. That is, an alert needs someone to receive it.
+Check the certificate plan when you add a domain. That is, a new name needs cover before users reach it.
 ## 20
 Interviewers ask about TLS to check that you know what it proves. That is, answer precisely.
 |Question|Answer|
@@ -281,6 +290,7 @@ Interviewers ask about TLS to check that you know what it proves. That is, answe
 |What is mutual TLS?|Both sides show certificates|
 A strong answer walks the handshake briefly. For example, offer, certificate, check, shared secret, data.
 Then say where you would end TLS and why. That is, show the trade between simplicity and privacy.
+If asked about an outage, mention expiry first. In other words, check the dates before you suspect anything clever.
 ## 21
 Test your memory. That is, cover the right column and answer.
 |Question|Answer|
@@ -291,6 +301,7 @@ Test your memory. That is, cover the right column and answer.
 |What header enforces HTTPS?|HSTS|
 If an answer was hard, reread step 4. In other words, say the handshake aloud from the start.
 As practice, run the programs above, then open a site's certificate and follow its chain to the root.
+Then turn the computer clock forward in a test machine. That is, watch a good certificate become invalid.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
 - [1] RFC 8446, The Transport Layer Security Protocol Version 1.3, 2018.

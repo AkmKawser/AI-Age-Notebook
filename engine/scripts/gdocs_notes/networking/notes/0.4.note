@@ -26,6 +26,7 @@ In other words, the host shares the work, skips what is unavailable and sometime
   desc: Each duty of the host has a matching duty of the load balancer. First, both decide at the door. Without it: some tables would be crowded and others empty. Takeaway: one chooser spreads the work.
 The analogy stops at one point. That is, a load balancer makes thousands of these choices each second.
 It can also read the order and send it to a special kitchen. For example, image requests may go to different servers.
+The host never cooks the food. That is, the balancer passes work on and does not do it.
 ## 3
 Learn these words first [1] [2]. That is, configuration files use them.
 |Word|Plain meaning|Small example|
@@ -37,6 +38,7 @@ Learn these words first [1] [2]. That is, configuration files use them.
 |Sticky session|Keeping a user on one server|Same cart server|
 Layer 4 means working with addresses and ports. In other words, it moves connections without reading them.
 Layer 7 means working with the request itself. For example, it can route by path or header.
+An upstream is another word for the server behind a proxy. For example, configuration files often use it.
 ## 4
 In real life: the proxy is a program that holds two connections, one to the client and one to the chosen server [2].
 Why this matters so much: this is the main tool for growing a service and keeping it available. Nearly every web design contains one.
@@ -85,6 +87,7 @@ Traffic steering is a central part of high-level design. That is, it appears on 
 Sharing works best when servers keep no private state. For example, store sessions in a shared store, not in one server's memory.
 Then any server can take any request. In other words, you can add and remove servers freely.
 Draw both balancers or name the cloud service. That is, show that the front door has no single weak point.
+==Keep servers interchangeable, so that any of them can be removed at any time.== That is, the design then survives restarts.
 ## 7
 These are the parts of a balanced service [1] [3]. That is, each has a clear duty.
 |Part|What it does|Example|If it fails|
@@ -117,6 +120,7 @@ Step 6: it returns the reply and records the result and time.
   Accept and decrypt > Match a rule > Pick healthy server > Forward > Record
   how: Read from left to right.
   desc: The request is received, matched, assigned, sent on and logged. First, health is checked before the choice. Without it: a failed server could be picked. Takeaway: each step narrows the destination.
+Each step can add a little delay. That is, measure the time at the balancer and at the server and compare.
 ## 9
 An online shop launches a sale and adds three servers. That is, scaling under pressure.
 |Word you need|Meaning in this example|
@@ -144,6 +148,7 @@ You meet proxies in many places. That is, some are yours and some are not.
 |Service mesh sidecar|One service|Secure internal calls|
 You can see hints of a proxy in response headers. For example, a Via or Server header may name it.
 An API gateway is a reverse proxy with extra duties for APIs. In other words, the line between them is about features.
+Check which of these sit in front of your own users. In other words, a request may pass several before it reaches your code.
 ## 11
 Inside the balancer is a table of connections and a list of healthy servers. That is, two pieces of state.
 First, for each connection it remembers which backend was chosen.
@@ -250,6 +255,7 @@ Early sites in the 1990s shared traffic by giving one name several addresses. Th
 |2016|Envoy released as open source|Lyft|
 Please verify dates in the listed sources before quoting them. In other words, treat the table as a guide.
 The word reverse marks the direction: it acts for servers, not for the people browsing.
+The HAProxy project began around 2000, and nginx was first released in 2004. The names of the two main jobs have not changed since.
 ## 16
 Front door failures are wide and loud. That is, plan the response ahead.
 |Failure|Blast radius|How you notice|Recovery|
@@ -259,6 +265,7 @@ Front door failures are wide and loud. That is, plan the response ahead.
 |Certificate expired at the edge|All HTTPS|Browser warnings|Renew|
 First, check whether one server or all are affected. Second, read the balancer's health page. Third, review recent configuration changes. Fourth, check the certificate.
 Keep configuration in version control. For example, a bad rule can then be rolled back in one step.
+Practise the switch to the standby balancer. For example, do it in quiet hours and measure how long users wait.
 ## 17
 Beginners expect too much or too little from a balancer. That is, check these.
 |Mistake|Why it happens|What is true|
@@ -269,6 +276,7 @@ Beginners expect too much or too little from a balancer. That is, check these.
 |Health means the process runs|Simple check|It may not be able to serve|
 The fourth mistake wastes money. For example, ten application servers wait on the same slow query.
 In other words, find the bottleneck before you add machines.
+The third mistake surprises teams during updates. That is, users tied to a restarted server lose whatever it held.
 ## 18
 Several neighbours do related steering. That is, compare them.
 |Term|What it is|Difference|
@@ -278,6 +286,7 @@ Several neighbours do related steering. That is, compare them.
 |Content delivery network|Cached copies near users|Answers without the origin|
 A queue is often the better tool for slow jobs. For example, video conversion should wait in a queue, not behind a balancer.
 In other words, balance quick requests and queue long work.
+A router and a balancer often appear side by side. For example, the router brings packets to the site and the balancer picks the server.
 ## 19
 Choose by what you must route on and how much you want to run. That is, start simple.
 |Situation|Good choice|Price|
@@ -288,6 +297,7 @@ Choose by what you must route on and how much you want to run. That is, start si
 |Many regions|Global plus local|Complexity and data copies|
 A sensible default is a managed layer 7 balancer with health checks. In other words, avoid running your own until you have a reason.
 Write down the timeouts at each layer. That is, mismatched values cause puzzling errors.
+Look at the choice again when traffic grows tenfold. That is, one balancer may then need to become several.
 ## 20
 Almost every design interview includes this box. That is, say more than its name.
 |Question|Answer|
@@ -298,6 +308,7 @@ Almost every design interview includes this box. That is, say more than its name
 |Why consistent hashing?|Few keys move when servers change|
 A strong answer names the algorithm and why. For example, least connections for requests of very different lengths.
 Then say how servers stay stateless. That is, show where the session lives.
+If asked how to grow further, add layers. In other words, a global choice first, then a local one.
 ## 21
 Test your memory. That is, cover the right column and answer.
 |Question|Answer|
@@ -308,6 +319,7 @@ Test your memory. That is, cover the right column and answer.
 |Where should sessions live?|In a shared store|
 If an answer was hard, reread step 4. In other words, follow one request from client to server.
 As practice, run the programs above, then add a fourth server and count how many users move.
+Then open the response headers of a few large sites. That is, look for signs of a proxy in front.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
 - [1] NGINX documentation, HTTP Load Balancing.
