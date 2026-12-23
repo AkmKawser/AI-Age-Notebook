@@ -5263,6 +5263,124 @@
    ]
   },
   {
+   "note": "0.6.4",
+   "key": "d1",
+   "kind": "flow",
+   "title": "Two problems in a live call",
+   "data": [
+    "Find each other > Find a path > Send media fast > Survive loss"
+   ]
+  },
+  {
+   "note": "0.6.4",
+   "key": "d2",
+   "kind": "cols",
+   "title": "Meeting a friend and starting a call",
+   "data": [
+    "Meeting: a mutual friend introduces; list ways to reach you; try them; talk directly",
+    "Call: a signalling server; candidate addresses; connectivity checks; media flows directly"
+   ]
+  },
+  {
+   "note": "0.6.4",
+   "key": "d3",
+   "kind": "seq",
+   "title": "Setting up a call",
+   "data": [
+    "actors: Caller; Signalling server; Callee",
+    "0>1 offer with candidates",
+    "1>2 pass the offer on",
+    "2>1 answer with candidates",
+    "1>0 pass the answer back",
+    "0>2 checks, then media flows"
+   ]
+  },
+  {
+   "note": "0.6.4",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Stages 1 to 3, getting through the routers",
+   "data": [
+    "Local addresses > Ask public address > Relay as a last resort"
+   ]
+  },
+  {
+   "note": "0.6.4",
+   "key": "d5",
+   "kind": "layers",
+   "title": "Stages 4 and 5, group calls and telephones",
+   "data": [
+    "People: Browser; Browser; Telephone",
+    "Edge: Signalling server; Phone gateway",
+    "Media: Forwarding server; Relay server"
+   ]
+  },
+  {
+   "note": "0.6.4",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A machine of the kind that relays calls",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.6.4",
+   "key": "d7",
+   "kind": "flow",
+   "title": "From click to voice",
+   "data": [
+    "Permission > Offer > Answer > Candidate checks > Keys > Media"
+   ]
+  },
+  {
+   "note": "0.6.4",
+   "key": "d8",
+   "kind": "flow",
+   "title": "Adapting to a weak signal",
+   "data": [
+    "Loss rises > Receiver reports > Sender lowers bitrate > Picture softens > Voice stays"
+   ]
+  },
+  {
+   "note": "0.6.4",
+   "key": "d9",
+   "kind": "flow",
+   "title": "The receiver's work on each packet",
+   "data": [
+    "Packet arrives > Read number and time > Wait in buffer > Fill gaps > Play"
+   ]
+  },
+  {
+   "note": "0.6.4",
+   "key": "d10",
+   "kind": "flow",
+   "title": "What the program does",
+   "data": [
+    "Collect by number > Walk in order > Found: play > Missing: conceal"
+   ]
+  },
+  {
+   "note": "0.6.4",
+   "key": "d11",
+   "kind": "flow",
+   "title": "Finding where a call fails",
+   "data": [
+    "Signalling works > Candidates gathered > A pair selected > Keys agreed > Media arrives"
+   ]
+  },
+  {
+   "note": "0.6.4",
+   "key": "d12",
+   "kind": "cols",
+   "title": "Three shapes for group calls",
+   "data": [
+    "Mesh: everyone to everyone; no media server; small groups only",
+    "Forwarding: one upload each; server copies; common choice",
+    "Mixing: one stream each way; server blends; costly for the server"
+   ]
+  },
+  {
    "note": "0.6",
    "key": "d1",
    "kind": "cols",

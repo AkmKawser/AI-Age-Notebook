@@ -1,0 +1,310 @@
+TITLE: 0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN)
+SUB: Networking, Intermediate. How voice and video travel live between two people.
+## 1
+In real life: calls are handled by software in browsers and phone apps, helped by small servers that introduce and relay [1] [4].
+A web page can wait a second and nobody minds. A conversation cannot. That is, a voice that arrives late is as bad as a voice that never arrives.
+Ordinary web delivery resends every lost piece and keeps the order. For example, one lost packet makes all later ones wait.
+In a call, that wait sounds like a freeze followed by a rush of old words. In other words, the cure is worse than the loss.
+There is a second problem. Most people sit behind a home router that hides their address, so the caller cannot simply dial the other computer.
+==A live call needs media that prefers speed over completeness, and a way to find a path between two hidden machines.== That is, two separate problems with separate tools.
+If you do not understand this topic, a video feature may work in your office and fail for customers at home or in hotels.
+@flow d1 | Two problems in a live call
+  Find each other > Find a path > Send media fast > Survive loss
+  how: Read from left to right.
+  desc: First the two sides are introduced. Then a route through their routers is found. Then sound and picture flow. First, each step has its own protocol. Without it: the call fails at that step. Takeaway: separate setting up from talking.
+## 2
+Think of arranging to meet a friend in a large city. That is, you talk first and travel second.
+First, a mutual friend passes a message: "Sam wants to meet, here is how to reach Sam."
+Second, each of you lists the ways to get to you, such as your flat, a nearby cafe or a post box.
+Third, you try the ways one by one until one works.
+Fourth, you then talk directly and the mutual friend steps away.
+In other words, the introducer carries only the arrangements and not the conversation.
+The mutual friend is the signalling server. That is, it swaps the details that let two sides connect.
+If neither of you can reach the other, a go-between carries every sentence. For example, that costs the go-between time and effort.
+@cols d2 | Meeting a friend and starting a call
+  Meeting: a mutual friend introduces; list ways to reach you; try them; talk directly
+  Call: a signalling server; candidate addresses; connectivity checks; media flows directly
+  how: Compare the two columns line by line.
+  desc: Each meeting idea has a call twin. First, the introducer is not in the conversation. Without it: the two sides would never learn each other's details. Takeaway: introduce first, then connect.
+The analogy stops at one point. That is, a call checks many paths within a second, far faster than people would.
+## 3
+Learn these words first [1] [2] [3]. That is, the standards are full of short names.
+|Word|Plain meaning|Small example|
+|Signalling|Messages that set up the call|"Ringing" and "answered"|
+|SDP|A text list of what each side offers|Codecs and addresses|
+|Codec|A way to shrink sound or picture|Opus for voice|
+|RTP|The format that carries live media|Numbered, timed packets|
+|STUN|Tells you your public address|A quick question|
+|TURN|A relay when direct fails|A go-between server|
+|ICE|The method that tries all paths|Picks the best one|
+A candidate is one possible address where a side might be reached. For example, each device usually has several.
+SIP (Session Initiation Protocol) is a signalling language used by telephone systems [2]. In other words, it rings, answers and hangs up.
+## 4
+In real life: the browser does the media work itself, in software, while your server only helps the two sides meet [4].
+Why this matters so much: live media breaks the habits you learned from web requests. It also has real server costs that appear only when direct connections fail.
+First, the two sides exchange descriptions through a signalling server. Each description lists codecs, security details and possible addresses. WebRTC does not fix how this exchange happens, so you choose, often a WebSocket.
+Second, each side gathers candidates. It reads its local addresses, asks a STUN server for its public address, and asks a TURN server for a relay address.
+Third, ICE (Interactive Connectivity Establishment) tries pairs of candidates and keeps the best one that answers [3].
+==Most calls connect directly, but some need a relay because strict networks block direct traffic.== That is, a TURN server is required for reliable service.
+Fourth, the media is encrypted. A handshake based on TLS for datagrams creates the keys, and the packets use a secure form of RTP.
+Fifth, sound and picture travel as RTP (Real-time Transport Protocol) packets over UDP. Each packet carries a sequence number and a timestamp [1].
+Sixth, a small buffer at the receiver reorders packets and smooths uneven arrival. It is called a jitter buffer.
+==A lost media packet is often hidden rather than resent, because a late copy is useless.== By this I mean that the player fills the gap and carries on.
+Seventh, the receiver reports loss and delay back. The sender then lowers or raises the quality to fit the path.
+What this is NOT: WebRTC is not a server that hosts meetings, and it is not a signalling protocol. Large meetings need extra servers, and you must build the introduction yourself.
+* Signal through your server, let the media take the shortest path, and keep a relay for the hard cases.
+@seq d3 | Setting up a call
+  actors: Caller; Signalling server; Callee
+  0>1 offer with candidates
+  1>2 pass the offer on
+  2>1 answer with candidates
+  1>0 pass the answer back
+  0>2 checks, then media flows
+  how: Read from top to bottom.
+  desc: The server carries the offer and the answer. The last step goes straight between the two people. First, the server never needs to carry the media. Without it: every call would cost server bandwidth. Takeaway: the introducer steps away.
+## 5
+We grow one company's help-desk calling feature. That is, each stage meets a real obstacle.
+Stage 1: two laptops on the same office network connect using their local addresses. It works at once.
+Stage 2: a customer at home cannot be reached, because their router hides the address, so a STUN server is added.
+Stage 3: a customer in a locked down hotel still fails, so a TURN relay is added.
+@flow d4 | Stages 1 to 3, getting through the routers
+  Local addresses > Ask public address > Relay as a last resort
+  how: Read from left to right.
+  desc: Each stage handles a harder network. The relay costs the most and works almost everywhere. First, the cheaper paths are tried first. Without it: many calls would never connect. Takeaway: always keep a fallback.
+Stage 4: group calls of eight people make each laptop upload seven streams, so a forwarding server is added.
+Stage 5: customers ring from ordinary telephones, so a gateway joins the telephone network with SIP.
+@layers d5 | Stages 4 and 5, group calls and telephones
+  People: Browser; Browser; Telephone
+  Edge: Signalling server; Phone gateway
+  Media: Forwarding server; Relay server
+  how: Read from top to bottom.
+  desc: Browsers send one stream to the forwarding server, which passes it to the others. The gateway translates for telephones. First, each new need added one server. Without it: the laptops would choke on uploads. Takeaway: add servers only for what the peers cannot do.
+A forwarding server of this kind is often called a selective forwarding unit. For example, it sends each viewer the quality their link can take.
+## 6
+Calls are designed around delay. That is, set a delay budget before choosing tools.
+|Design level|What matters|Example question|
+|Requirements|Delay and group size|Two people or two hundred?|
+|High-level design (current focus)|Servers needed|Relay, forwarder, gateway?|
+|Application architecture|Signalling and state|Who is in the room?|
+|Low-level design|Codecs and buffers|How much buffering?|
+A common target keeps one-way delay under about 150 milliseconds for natural speech [5]. In other words, distance alone can use much of the budget.
+Place relay and forwarding servers close to users. ==Every relayed call costs you bandwidth, so relay capacity is a budget line.== That is, estimate it early.
+For broadcast to thousands, live streaming over HTTP is often cheaper. For example, viewers who do not speak can accept a few seconds of delay.
+## 7
+These are the parts of a calling system [1] [2] [3]. That is, each has one job.
+|Part|What it does|Example|If it fails|
+|Signalling server|Introduces the two sides|WebSocket service|No new calls|
+|STUN server|Reports your public address|Small public server|Fewer direct calls|
+|TURN server|Relays media|Relay with login|Hard networks fail|
+|Forwarding server|Copies streams to a group|Meeting server|Group call drops|
+|Gateway|Joins the phone network|SIP trunk|No phone calls|
+|Client|Captures and plays media|Browser|One person cannot talk|
+The TURN server must require credentials. That is, an open relay will be used by strangers and billed to you.
+Give each credential a short life. For example, issue a new one per call.
+Watch the relay bandwidth every day. In other words, a sudden rise is a bill in the making.
+@photo p1 | A machine of the kind that relays calls
+  server
+  how: Look at the stacked machines.
+  desc: A relay or forwarding server is a program on hardware like this. First, it spends most of its effort moving bytes. Second, location near users matters. Without it: distant users would hear long delays. Takeaway: put media servers near people.
+## 8
+Follow one call from click to voice. That is, watch each stage.
+Step 1: the caller clicks and the browser asks permission for the microphone.
+Step 2: the browser creates an offer that lists codecs and security details.
+Step 3: the signalling server passes the offer to the other person.
+Step 4: the other side answers, and both gather candidates from their interfaces, STUN and TURN.
+Step 5: ICE tests candidate pairs and selects one.
+Step 6: keys are agreed and encrypted media starts to flow.
+==Candidates can be sent as they are found, which starts the call sooner than waiting for all of them.== This is called trickle ICE.
+During the call the network may change, such as moving from Wi-Fi to mobile data. ICE can then restart and find a new path without ending the call.
+When someone hangs up, a signalling message tells the other side. For example, the browser then releases the camera and the microphone.
+@flow d7 | From click to voice
+  Permission > Offer > Answer > Candidate checks > Keys > Media
+  how: Read from left to right.
+  desc: Each stage must finish before the media flows. First, the longest wait is often the candidate checks. Without it: you cannot tell where a failed call stopped. Takeaway: log each stage.
+## 9
+A doctor and a patient hold a video visit. That is, the patient uses a phone on mobile data.
+|Word you need|Meaning in this example|
+|Room|The meeting both join|
+|Relay|The fallback path|
+|Bitrate|Bits sent each second|
+Step 1: both open the clinic's page and join the same room through the signalling server.
+Step 2: the offer and answer pass through that server.
+Step 3: the mobile network hides the patient's address, so a direct check fails.
+Step 4: ICE selects the relay and the call connects.
+Step 5: the signal weakens, the receiver reports loss, and the sender lowers the picture quality.
+Without it: the visit would freeze or never start. With it: the picture gets softer but the voices continue.
+What to notice: First, voice is protected before video; that is, words matter most. Second, the relay made the call possible; in other words, it is not optional. Third, quality changed by itself; by this I mean the path reported back.
+@flow d8 | Adapting to a weak signal
+  Loss rises > Receiver reports > Sender lowers bitrate > Picture softens > Voice stays
+  how: Read from left to right.
+  desc: Feedback from the receiver steers the sender. First, this repeats several times a second. Without it: the sender would keep flooding a weak link. Takeaway: quality must follow the path.
+## 10
+You meet these protocols in any product with live voice or video. That is, far beyond meeting apps.
+|Use|Typical tools|Note|
+|Video meetings|WebRTC plus forwarding server|Group size drives design|
+|Support calls in a web page|WebRTC and TURN|Permissions matter|
+|Office telephones|SIP and RTP|Carrier links|
+|Remote control of devices|WebRTC data channel|Low delay|
+|Cloud gaming|Low delay media over UDP|Very tight budget|
+The data channel of WebRTC sends ordinary data between peers. For example, a game can send moves with or without resending lost ones.
+In Chrome you can inspect a live call on the internal WebRTC page. In other words, you can see which candidate pair won.
+## 11
+Inside the call, a few mechanisms fight the network. That is, they cope with loss and uneven delay.
+First, the jitter buffer holds packets briefly and plays them in order.
+Second, a larger buffer hides more variation but adds delay.
+Third, the voice codec can add a small spare copy of the previous sound inside the next packet.
+Fourth, a missing video frame can be asked for again if there is still time, or a fresh full frame requested.
+Fifth, the sender estimates available bandwidth from arrival times and loss reports.
+==RTP numbers and timestamps let the receiver rebuild order and timing without any help from the network.== By this I mean that UDP gives no such promise.
+A companion protocol, RTCP, carries the reports [1]. For example, it says how many packets were lost since the last report.
+@flow d9 | The receiver's work on each packet
+  Packet arrives > Read number and time > Wait in buffer > Fill gaps > Play
+  how: Read from left to right.
+  desc: The number restores order and the timestamp restores rhythm. First, the buffer trades delay for smoothness. Without it: speech would stutter. Takeaway: tune the buffer to the network.
+## 12
+This program is a tiny jitter buffer. That is, it shows reordering and gap filling.
+```
+# jitter.py
+def play(packets):
+    have = dict(packets)
+    out = []
+    for number in range(min(have), max(have) + 1):
+        out.append(have.get(number, "(concealed)"))
+    return out
+
+
+arrived = [(1, "hel"), (3, "o th"), (2, "l"), (5, "ere")]
+print(play(arrived))
+```
+Line 2: each packet is stored under its sequence number.
+Lines 4 and 5: the player walks the numbers in order.
+Line 5: a missing number is filled instead of awaited.
+Using it: run python jitter.py. It prints the pieces in order with one concealed gap.
+A real buffer plays by the clock, so it cannot wait for the whole stream. In other words, the program shows the ordering idea only.
+The real player hides a gap by stretching or repeating sound. That is, the listener rarely notices a single loss.
+@flow d10 | What the program does
+  Collect by number > Walk in order > Found: play > Missing: conceal
+  how: Read from left to right.
+  desc: Order comes from the numbers. First, arrival order does not matter. Without it: words would be scrambled. Takeaway: number every media packet.
+## 13
+Calls fail in a few familiar places. That is, check them in order.
+|What goes wrong|What you see|Safe reaction|
+|Signalling down|Nobody can start|Reconnect with backoff|
+|No relay available|Some users never connect|Run TURN on several ports|
+|Heavy loss|Robotic voice|Lower bitrate, keep audio|
+|Permission denied|No picture or sound|Explain and retry|
+|Network change|Sudden silence|Restart ICE|
+==Test from a mobile network and a strict office network, not only from your own desk.== That is, the hard paths appear only there.
+Offer a way to continue with voice alone. For example, turning video off often saves a failing call.
+A test can guard the gap filling.
+```
+# test_jitter.py
+def play(packets):
+    have = dict(packets)
+    return [have.get(n, "-") for n in range(min(have), max(have) + 1)]
+
+
+assert play([(2, "b"), (1, "a")]) == ["a", "b"]
+assert play([(1, "a"), (3, "c")]) == ["a", "-", "c"]
+assert play([(7, "z")]) == ["z"]
+print("ordering and gaps behave")
+```
+The last assert is the edge case of a single packet. In other words, one packet must still play.
+Record how each failed call ended. That is, count which stage it reached.
+@flow d11 | Finding where a call fails
+  Signalling works > Candidates gathered > A pair selected > Keys agreed > Media arrives
+  how: Read from left to right.
+  desc: Walk the stages and find the first that did not happen. First, this narrows the fault quickly. Without it: you would blame the network blindly. Takeaway: log every stage.
+## 14
+Large services add clever copying and many locations. That is, they cannot rely on direct connections.
+First, a sender can encode the same picture in several qualities, and the forwarding server picks one for each viewer.
+Second, meetings in several regions join their forwarding servers, so each person connects nearby.
+Third, newer work carries media over QUIC to get its connection handling.
+Fourth, end to end encryption can hide media even from the forwarding server, at the price of server side features.
+==In a mesh each person uploads a copy to every other person, so it stops working beyond a few people.== That is, groups need a server.
+There is also a mixing design. For example, a server blends all sound into one stream, which saves the listener's bandwidth but costs the server effort.
+Telephone systems add rules for emergency calls and caller identity. In other words, joining the phone network brings legal duties too.
+@cols d12 | Three shapes for group calls
+  Mesh: everyone to everyone; no media server; small groups only
+  Forwarding: one upload each; server copies; common choice
+  Mixing: one stream each way; server blends; costly for the server
+  how: Compare the three columns.
+  desc: The shapes move work between the people and the server. First, the middle one balances both. Without it: you might pick mesh and fail at ten people. Takeaway: group size chooses the shape.
+## 15
+The name WebRTC means web real-time communication: talking in real time from a web page. VoIP means voice over Internet Protocol. The word signalling comes from telephone engineering.
+The work on calls over packet networks began long before the web. Google released the WebRTC code openly in 2011, and it became a formal standard in 2021 [4].
+|Year|What happened|Who or source|
+|1996|RTP first published|IETF|
+|2002|SIP revised|RFC 3261 [2]|
+|2003|RTP revised|RFC 3550 [1]|
+|2011|WebRTC released openly|Google|
+|2018|ICE revised|RFC 8445 [3]|
+|2021|WebRTC becomes a recommendation|W3C and IETF [4]|
+Please verify dates in the listed sources before quoting them. That is, standards are often revised.
+## 16
+Outages here are felt at once, because people are speaking. That is, watch call success closely.
+|Failure|Blast radius|How you notice|Recovery|
+|Relay region down|Hard network users nearby|Connect failures rise|Shift to another region|
+|Signalling overload|New calls|Joins time out|Add capacity|
+|Expired relay credentials|All relayed calls|Sudden failures|Issue fresh ones|
+|Forwarding server crash|Its meetings|Everyone reconnects|Move rooms to another|
+First, see whether calls fail to start or drop midway. Second, check the signalling service. Third, check relay health and credentials. Fourth, compare by region and network type.
+Keep a simple measure of success: the share of attempts where media actually flowed. For example, alert when it falls below the usual level.
+## 17
+Beginners expect calls to behave like web pages. That is, check these.
+|Mistake|Why it happens|What is true|
+|STUN is enough|It worked at home|Some networks need TURN|
+|WebRTC includes signalling|It does so much|You build signalling|
+|TCP would be more reliable|Loss sounds bad|Waiting sounds worse|
+|Peer to peer means no servers|The name suggests it|Signalling and relay remain|
+|Mesh scales|Demo had three people|Uploads explode|
+The first mistake shows up only with real customers. For example, the feature passes every office test and fails in a hotel.
+In other words, budget for a relay from the first day.
+Also remember that the browser asks before it uses the microphone. That is, design the screen for a refusal too.
+## 18
+Several technologies also move live or near live data. That is, compare their delay.
+|Term|Delay|Difference|
+|WebRTC|Under a second|Two way, peer capable|
+|HLS or DASH streaming|Several seconds|One way, cached, huge audiences|
+|WebSocket|Low|Two way data over TCP|
+|RTMP|A few seconds|Common for sending a live show|
+|Phone network|Low|Dedicated telephone rules|
+They are often combined. For example, speakers join by WebRTC and the audience watches a streamed copy.
+In other words, choose by who needs to talk back. A listener does not need a two way channel.
+## 19
+Choose the design by group size and delay. That is, start with the users.
+|Situation|Good choice|Price|
+|Two people|Direct with TURN fallback|Relay cost for some|
+|Small meetings|Forwarding server|Server bandwidth|
+|Huge audience, few speakers|WebRTC in, streaming out|Delay for viewers|
+|Ordinary telephones|SIP gateway|Carrier fees|
+|Chat or presence only|WebSocket|No media|
+A sensible first step is a managed calling service. In other words, run your own media servers only when cost or control requires it.
+State what you record and who may see it. That is, calls carry personal data.
+## 20
+Interviewers ask this to test your grasp of real time. That is, explain why speed beats completeness.
+|Question|Answer|
+|Why UDP for media?|Late data is useless|
+|What does STUN do?|Reports your public address|
+|When is TURN needed?|When no direct path works|
+|What does ICE do?|Tests candidate paths and picks one|
+|How do group calls scale?|With a forwarding server|
+A strong answer separates signalling from media. For example, your server handles the first and may never see the second.
+Then estimate relay bandwidth. That is, show the calls, the bitrate and the share that relays.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|Which protocol carries the media?|RTP|
+|Which one sets up telephone calls?|SIP|
+|What absorbs uneven arrival?|The jitter buffer|
+|What does WebRTC leave to you?|Signalling|
+|Why does mesh fail for large groups?|Each person uploads too many copies|
+If an answer was hard, reread step 4. In other words, draw the two people, the server between them and the two paths.
+As practice, run the jitter program and add a duplicated packet. Then explain what should happen to it.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] RFC 3550, RTP: A Transport Protocol for Real-Time Applications, 2003.
+- [2] RFC 3261, SIP: Session Initiation Protocol, 2002.
+- [3] RFC 8445, Interactive Connectivity Establishment, 2018.
+- [4] W3C, WebRTC: Real-Time Communication in Browsers, 2021.
+- [5] ITU-T Recommendation G.114, One-way transmission time.
