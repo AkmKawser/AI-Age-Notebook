@@ -43,7 +43,7 @@ Learn these words first, since rule screens use them [2]. That is, they name the
 |NAT|Address rewriting|Not a security rule|
 |Zero Trust|Verify every request|Identity based|
 An inbound rule controls traffic coming toward a machine, and an outbound rule controls traffic leaving it.
-Default deny means that anything not explicitly allowed is refused. In other words, forgotten paths stay closed.
+Default deny means that anything not explicitly allowed is refused. In other words, forgotten paths stay closed. Least privilege means giving each user or program only the access that its job needs, and nothing more.
 ## 4
 In real life: your home router blocks unsolicited incoming connections, your laptop has its own firewall and a cloud server has security rules [1].
 Why this matters so much: most intrusions start through something that was reachable and should not have been. A design that skips segmentation makes one mistake into a full breach. That is, network rules limit the blast radius.
@@ -59,7 +59,7 @@ What this is NOT: NAT is not a firewall. It rewrites addresses, and a real rule 
   0>2 request to port 443
   1>1 record the connection
   2>0 reply passes, matches record
-  2>0 new inbound attempt blocked
+  2>1 new inbound attempt, blocked here
   how: Read from top to bottom.
   desc: The firewall notes the outgoing request. The reply is allowed. A new connection from outside is refused. First, state separates replies from attacks. Without it: you would need broad inbound rules. Takeaway: allow out, remember, block strangers.
 @layers d4 | Zones in a simple design
@@ -126,7 +126,7 @@ Step 2: the developer connects the VPN, which proves identity.
 Step 3: the VPN places the developer in a zone that may reach only the bastion, the controlled entry machine.
 Step 4: from there the developer connects to the database with its own login.
 Step 5: every step is logged. ==No single credential opens the whole path.== That is, the VPN, the host and the database each check.
-For example, a stolen VPN key alone still cannot read the data.
+For example, a stolen VPN key alone still cannot read the data. The logs also show who tried. That is, an investigation has something to start from, and each layer can be revoked on its own.
 @seq d8 | Reaching a private database
   actors: Developer; VPN and jump host; Database
   0>1 connect with identity
@@ -240,6 +240,7 @@ assert not is_dangerous(("allow", "0.0.0.0/0", 443))
 print("data ports stay private")
 ```
 The first assertion is the case that must be caught, and the others confirm that safe rules pass.
+Run it in the pipeline before any rule is applied. For example, feed it the list of planned rules and stop the release if one is dangerous. In other words, a machine checks what a tired person might miss. Extend the list of data ports when you add a new kind of store, and review the list once a year.
 ## 14
 Larger organisations add layers of policy and identity. That is, the same principles at scale.
 Identity aware proxies put each internal application behind sign in, so no VPN is needed for that application [7].
@@ -249,7 +250,7 @@ Short lived credentials replace long lived keys, so a leak expires by itself.
 ==Zero Trust is a direction, not a product you can buy and switch on.== That is, it is built step by step, starting with the most sensitive systems.
 Intrusion detection watches traffic for suspicious patterns, while prevention systems can also block, at the risk of blocking good traffic.
 Plan how to get in if the identity system itself fails. For example, keep a sealed emergency account, watch its use and test it.
-Document the exceptions, because an exception nobody remembers becomes a hole.
+Document the exceptions, because an exception nobody remembers becomes a hole. Give each one an owner and an end date. Review them at the same time as the rules, and remove the ones that have expired.
 ## 15
 A firewall is named after the wall that stops a fire from spreading between parts of a building. VPN means virtual private network: private without private cables.
 |Year|What happened|Who or source|
@@ -258,7 +259,7 @@ A firewall is named after the wall that stops a fire from spreading between part
 |2010|Zero Trust term popularised|J. Kindervag, Forrester|
 |2015|WireGuard first described|J. Donenfeld [6]|
 |2020|Zero Trust architecture guidance|NIST SP 800-207 [7]|
-Early firewalls only filtered by address and port. In other words, identity came into the decision later. Please verify years in the listed sources before quoting them.
+Early firewalls only filtered by address and port. In other words, identity came into the decision later. Please verify years in the listed sources before quoting them. For example, a rule could not say which person was connecting.
 ## 16
 Security failures can be silent for a long time. That is, watch and review.
 |Failure|Blast radius|How you notice|Recovery|
@@ -269,7 +270,7 @@ Security failures can be silent for a long time. That is, watch and review.
 |Full connection table|New users|Errors under load|Tune limits, filter floods|
 First, learn whether a failed firewall blocks or allows everything. Second, check what changed. Third, read allow and deny logs. Fourth, revoke doubtful access and keys.
 Alert on a new public rule.
-Keep a way to manage devices that does not depend on the path you are changing.
+Keep a way to manage devices that does not depend on the path you are changing. For example, use a console port or a separate management network.
 ## 17
 Beginners often trust the wrong things. That is, check these.
 |Mistake|Why it happens|What is true|
@@ -280,7 +281,7 @@ Beginners often trust the wrong things. That is, check these.
 |Changing the port hides it|Fewer guesses|Scanners try all ports|
 The second mistake lets malware into the company through a trusted tunnel. For example, the tunnel protects the traffic but not the sender.
 In other words, check the device as well as the path.
-Write down what each control protects against and what it does not.
+Write down what each control protects against and what it does not. For example, a firewall stops unwanted connections but not a stolen password.
 ## 18
 Several neighbouring ideas are often confused. That is, compare them.
 |Term|What it is|Difference|
@@ -303,7 +304,7 @@ Choose controls by the sensitivity of what you protect. That is, more for more v
 The sensible default is deny, then allow each needed path with a narrow source. In other words, write the reason next to every rule.
 A rule without a reason is a candidate for removal.
 Review access when people change roles.
-Test the recovery path for a locked-out administrator.
+Test the recovery path for a locked-out administrator. Record who holds it.
 ## 20
 Interviewers ask how you would secure a system. That is, speak in layers.
 |Question|Answer|
