@@ -1,0 +1,347 @@
+TITLE: 0.2.1 TCP: Ports, Handshake, Sequence Numbers, States and Closing
+SUB: Networking, Intermediate. How two programs open a reliable conversation and end it cleanly.
+## 1
+In real life: TCP is software inside the operating system of each machine. Your program asks the system for a connection, and the system does the talking [1].
+The network below TCP only tries its best. That is, a packet may be lost, arrive twice or arrive after a later one.
+An application such as a bank transfer cannot accept this. For example, if the middle part of a message vanished, the amount or the account number might be wrong.
+A second problem is that one machine runs many programs. A browser, a mail client and a game all receive data at once. In other words, the address of the machine is not enough to say which program gets the bytes.
+A third problem is agreement. By this I mean that both sides must know that a conversation has started, where each is in the data, and when it is over.
+TCP, the Transmission Control Protocol, solves these. It identifies programs with port numbers, numbers every byte, confirms what arrived and follows fixed rules for opening and closing.
+==TCP turns an unreliable packet network into an ordered, reliable stream of bytes between two programs.== That is, what you write on one side comes out in the same order on the other, or the connection reports an error.
+If you do not understand it, you will be puzzled by "connection refused", by time-outs and by thousands of connections stuck in a waiting state.
+@cols d1 | What the network offers and what TCP adds
+  Network: may lose; may reorder; may duplicate; delivers to a machine
+  TCP: resends lost data; restores order; drops copies; delivers to a program
+  how: Read each row across the two columns.
+  desc: The left column is what IP gives. The right column is what TCP builds on top. First, every weakness on the left has an answer on the right. Without it: each application would have to repair these itself. Takeaway: TCP does the repairs once for everyone.
+## 2
+Think of a phone call between two offices that must pass a long list of figures. That is, both want to be sure that nothing is missed.
+First, one office calls. The other answers, and the caller says it can hear. This opening takes three short sentences.
+Second, the caller reads the figures in numbered lines. The listener repeats back the number of the last line received.
+Third, if a number is not confirmed, the caller reads that line again. For example, a cough on the line costs one repeat, not the whole call.
+Fourth, each side says goodbye separately, since one may finish speaking while the other still has items to read. In other words, closing has two halves.
+@seq d2 | A careful phone call between offices
+  actors: Caller; Line; Listener
+  0>2 hello, can you hear me?
+  2>0 yes, can you hear me?
+  0>2 yes, line 1 follows
+  2>0 received up to line 1
+  how: Read from top to bottom.
+  desc: The first three sentences open the call. The fourth confirms data. First, both directions are proven before figures are read. Without it: one side might talk into a dead line. Takeaway: confirm both ways before you start.
+The analogy stops at one point. That is, TCP counts bytes and not lines, so the other side does not learn where one message ends.
+## 3
+Learn these words first, because connection tools print them [2]. That is, you will see them in every listing.
+|Word|Plain meaning|Example|
+|Port|Number that picks a program|443|
+|Socket|Endpoint a program reads and writes|IP plus port|
+|Segment|A piece of TCP data with its header|1460 bytes of data|
+|Sequence number|Position of a byte in the stream|1001|
+|Acknowledgement|The next byte expected|2461|
+|SYN|Flag that starts a connection|First message|
+|FIN|Flag that ends one direction|Goodbye|
+|RST|Flag that aborts|Connection refused|
+|State|Where a connection is in its life|ESTABLISHED|
+A connection is named by four values: source address, source port, destination address and destination port. For example, one server port 443 can serve many clients at once because their addresses or ports differ.
+A stream means a sequence of bytes with no built-in message boundaries. In other words, the application must mark where a message ends.
+## 4
+In real life: your browser asks the operating system to connect, and the kernel sends the opening packets before your program sends a single byte [1].
+Why this matters so much: most web traffic, databases and APIs run over TCP. The cost of opening connections and the limits on them shape performance. That is, a design that opens a new connection for every request pays for it again and again.
+A port number is 16 bits. Well known services use numbers below 1024, and a client usually gets a temporary port from a higher range [3].
+To open a connection, the client sends a SYN with a starting sequence number. The server replies with its own SYN and an acknowledgement of the client's. The client acknowledges the server's. ==The three-way handshake is SYN, SYN-ACK and ACK.== It takes one round trip before data can flow, which is why distance is felt at the start [4].
+The starting sequence numbers are chosen so that they are hard to guess, to resist injection of forged data [5]. A SYN and a FIN each use up one sequence number.
+Each byte has a number. The receiver sends back the number of the next byte it expects. ==The acknowledgement number means "I have everything before this".== If bytes 1001 to 2460 arrive, the answer is 2461.
+If the sender hears nothing in time, it sends again. Duplicate data is thrown away using the numbers, and out of order data is held until the gap is filled.
+To close, one side sends FIN, meaning it has no more data. The other acknowledges it and later sends its own FIN, which is acknowledged in turn. A reset (RST) ends a connection at once, for example when nothing listens on the port.
+The side that closes first waits in the TIME-WAIT state for a while, so that late packets of the old conversation cannot confuse a new one. ==TIME-WAIT is a safety pause, not a leak.==
+What this is NOT: TCP does not encrypt. Anyone on the path can read plain data unless a layer such as TLS protects it.
+@seq d3 | The three-way handshake
+  actors: Client; Server
+  0>1 SYN, my start is 1000
+  1>0 SYN-ACK, my start is 5000, expect 1001
+  0>1 ACK, expect 5001
+  0>1 first data
+  how: Read from top to bottom and watch the numbers.
+  desc: The client proposes a starting number. The server answers with its own and confirms. The client confirms. Data then flows. First, both directions are now agreed. Without it: a delayed old packet could look like a new connection. Takeaway: three messages make both sides sure.
+@flow d4 | The life of a connection
+  Closed > Listening or connecting > Established > Closing > Time wait > Closed
+  how: Read from left to right.
+  desc: A connection starts closed. It waits or calls. It becomes established. Then it is closed step by step and pauses. First, data moves only in the established state. Without it: you could not read the output of a connection listing. Takeaway: every connection has a lifecycle.
+* Three messages open, byte numbers keep order, two FINs close, and TIME-WAIT protects the next connection.
+## 5
+We now follow one web client as its use of TCP grows. That is, each stage exposes a cost.
+Stage 1: a client opens one connection, sends a request and closes.
+Stage 2: it loads fifty files, opening fifty connections, and pays fifty handshakes.
+Stage 3: it keeps connections open and reuses them.
+@flow d5 | Stages 1 to 3, from one to many and back
+  One request > Many connections > Many handshakes > Reuse connections
+  how: Follow from left to right.
+  desc: One connection is cheap enough. Opening many repeats the setup. Reuse removes most of it. First, each handshake costs a round trip. Without it: distant users would wait for setup on every file. Takeaway: reuse beats reopening.
+Stage 4: a busy service keeps a pool of open connections to its database.
+Stage 5: traffic spikes, and the server must limit waiting connections and time out silent ones.
+@flow d6 | Stages 4 and 5, pools and protection
+  Keep a pool > Limit pool size > Queue requests > Time out idle > Protect server
+  how: Read left to right.
+  desc: The pool holds ready connections. Its size is limited. Extra work waits. Silent links are closed. First, a limit protects the server. Without it: a spike could exhaust memory and file handles. Takeaway: every pool needs a size and a timeout.
+In other words, the handshake that looks tiny becomes a design factor at scale.
+## 6
+TCP choices appear in application architecture and tuning. That is, they are usually made through libraries.
+|Design level|What matters|Example question|
+|Requirements|Latency and concurrency|How many connections at once?|
+|High-level design|Proxies and load balancers|Where do connections end?|
+|Application architecture (current focus)|Reuse and timeouts|What is the pool size?|
+|Low-level design|Socket options|Do we disable delayed sends?|
+A load balancer or proxy often ends the client's connection and opens another to the server. For example, this lets it keep warm connections on the inside.
+Every outbound call needs a connect timeout and a read timeout. In other words, without them a silent server can hold your request for ever.
+The newer protocol QUIC runs over UDP and builds similar reliability itself, so some web traffic no longer uses TCP.
+## 7
+These are the parts of a TCP connection [3]. That is, each has a job.
+|Part|What it is|Its job|If it is wrong|
+|Ports|Numbers at both ends|Pick the programs|Refused or wrong service|
+|Sequence numbers|Position of bytes|Order and detect loss|Data corrupted or rejected|
+|Acknowledgements|Confirmations|Tell what arrived|Needless resends|
+|Flags|SYN, ACK, FIN, RST|Control the life|Stuck or broken connection|
+|Window|Space the receiver has|Slows a fast sender|Stalls|
+|Buffers|Memory on each side|Hold data in transit|Memory pressure|
+The header is at least 20 bytes long. That is, it sits inside the IP packet and costs a little on every segment.
+The window is covered in the next note. For example, it lets a slow receiver tell a fast sender to wait.
+@star d7 | What one segment header carries
+  center: Segment
+  leaves: Source port; Destination port; Sequence number; Acknowledgement number; Flags; Window
+  how: Start in the middle and read each spoke.
+  desc: Two ports name the programs. Two numbers keep order and confirm. Flags control the life. The window limits the sender. First, these travel with every piece. Without it: the other side could not place or confirm data. Takeaway: a few fields do all the work.
+@photo p1 | Real servers, where listening programs wait for connections
+  server
+  how: Look at the stacked machines in the rack.
+  desc: Programs on machines like these wait on ports for callers. First, each machine can hold many thousands of connections. Second, each connection uses memory. Without it: there would be nothing to connect to. Takeaway: a port is a doorway on a real machine.
+## 8
+Follow one short request and reply with numbers. That is, watch the counting.
+|Word you need|Meaning in this example|
+|MSS|1460 bytes of data per segment|
+|ISN|The first sequence number|
+Step 1: the client sends SYN with number 1000, and the server answers SYN-ACK with 5000 and acknowledgement 1001.
+Step 2: the client sends ACK 5001.
+Step 3: it sends a request of 100 bytes starting at 1001.
+Step 4: the server answers with acknowledgement 1101 and sends 500 bytes starting at 5001.
+Step 5: the client answers acknowledgement 5501. ==Each side counts its own bytes and confirms the other's.== That is, there are two independent sequences in one connection.
+For example, if the 500 bytes were lost, the client would keep asking for 5001 until it arrived.
+@seq d8 | A request and reply with numbers
+  actors: Client; Server
+  0>1 seq 1001, 100 bytes
+  1>0 ack 1101
+  1>0 seq 5001, 500 bytes
+  0>1 ack 5501
+  how: Read from top to bottom and add the sizes to the numbers.
+  desc: The request starts at 1001. The server confirms up to 1101. The reply starts at 5001. The client confirms up to 5501. First, the numbers prove what arrived. Without it: neither side could tell that data was missing. Takeaway: number plus length gives the next expected byte.
+## 9
+A team sees thousands of connections in TIME-WAIT on a busy client. That is, a common worry.
+|Word you need|Meaning in this example|
+|Ephemeral port|Temporary client port|
+|Active close|The side that closes first|
+|Reuse|Sending another request on the same connection|
+Step 1: the service opens a new connection to an API for each request and closes it after the reply.
+Step 2: every closed connection stays in TIME-WAIT for a short while.
+Step 3: under load, the temporary ports to that one destination run short.
+Step 4: new connections fail with an address error.
+Step 5: the team turns on connection reuse, and the waiting count falls.
+Without it: they might force-kill the wait with risky settings. With it: they remove the cause.
+What to notice: First, TIME-WAIT is normal; that is, it protects data. Second, the number depends on how often you close; in other words, reuse is the cure. Third, check who closes first; by this I mean that the waiting side is the one that closed.
+On a Linux machine, ss -tan lists connections and their states, and on Windows netstat -ano does a similar job.
+@flow d9 | Why waiting connections pile up
+  New connection per request > Close after reply > Waiting state > Ports run short > Reuse fixes it
+  how: Read from left to right.
+  desc: Each request opens its own connection. Closing leaves a waiting entry. Many entries consume ports. Reusing connections stops the build-up. First, the problem is a habit, not a fault. Without it: the service fails under load. Takeaway: keep connections and reuse them.
+## 10
+You meet TCP behaviour in many daily situations. That is, know what the message means.
+|Message|Likely meaning|First check|
+|Connection refused|Nothing listens on the port|Is the service running?|
+|Connection timed out|No reply at all|Firewall or wrong address|
+|Connection reset|Other side aborted|Server logs and proxies|
+|Address already in use|Port taken or waiting|Running process|
+|Too many open files|Connection limit reached|Raise limits, fix leaks|
+A refused connection is a quick answer: the machine is there, but no program waits on that port. For example, a service that has not started yet gives this error.
+A timeout is silence. In other words, something dropped the packets or the host is off.
+Test a port with a small tool rather than ping, since ping does not use TCP.
+## 11
+Inside the kernel, a listening socket keeps queues. That is, it holds callers until the program accepts them.
+First, half-open connections wait in a list after the SYN arrives.
+Second, completed ones wait in an accept queue with a limit called the backlog.
+Third, if the program is too slow to accept, the queue fills and new callers are dropped or delayed.
+Fourth, a flood of SYNs can try to fill the half-open list, so systems can use SYN cookies, which store the state in the sequence number instead [6].
+Fifth, each connection has send and receive buffers and several timers, including one for retransmission.
+==A slow program makes the accept queue fill, and clients see delays although the network is fine.== That is, look at the server before blaming the path.
+For example, a server blocked on a database call may stop accepting new connections.
+@flow d10 | How a server accepts a caller
+  SYN arrives > Half-open list > Handshake done > Accept queue > Program accepts
+  how: Read from left to right.
+  desc: The first packet creates a half-open entry. The third packet completes it. It waits in a queue. The program takes it. First, two different queues can fill. Without it: you could not explain dropped connections under load. Takeaway: watch the queue as well as the CPU.
+@cols d11 | TCP and UDP side by side
+  TCP: connection first; ordered; resends loss; stream of bytes
+  UDP: no connection; no order; no resend; separate messages
+  how: Compare the two columns.
+  desc: The left column gives safety at the cost of setup. The right column sends at once and promises nothing. First, choose by what your application can repair. Without it: you might add reliability by hand or accept loss by accident. Takeaway: reliable or quick, choose knowingly.
+## 12
+Python can open a real connection on your own machine. That is, the server and client run in one program on the loopback address.
+```
+# tcp_echo.py
+import socket
+import threading
+
+server = socket.socket()
+server.bind(("127.0.0.1", 0))
+server.listen()
+port = server.getsockname()[1]
+
+def serve():
+    conn, addr = server.accept()
+    with conn:
+        while data := conn.recv(1024):
+            conn.sendall(data.upper())
+
+worker = threading.Thread(target=serve)
+worker.start()
+
+with socket.create_connection(("127.0.0.1", port), timeout=5) as client:
+    client.sendall(b"hello tcp")
+    print(client.recv(1024).decode())
+worker.join()
+server.close()
+```
+Lines 5 to 8: create a listening socket on a free port of the loopback address.
+Lines 10 to 14: accept one caller and echo its bytes in capitals until the caller closes.
+Lines 19 to 21: connect with a timeout, send, and read the answer.
+Using it: run python tcp_echo.py. It prints HELLO TCP.
+One recv call may return only part of a message in a larger program, so real code loops until it has the full length.
+@flow d12 | The order of the echo program
+  Listen > Connect > Accept > Send and echo > Close
+  how: Read from left to right.
+  desc: The server listens. The client connects. The server accepts. Bytes go out and come back. Both close. First, the handshake happens during connect. Without it: nothing could be sent. Takeaway: listen, connect, accept, talk, close.
+## 13
+Connection code fails in predictable ways. That is, handle them on purpose.
+|What goes wrong|What you see|Safe reaction|
+|Server down|Connection refused|Retry with backoff|
+|Silent network|Timeout|Set and respect timeouts|
+|Peer closed early|Empty read|Treat as end, not as data|
+|Partial read|Half a message|Read until the length is met|
+|Leak of sockets|Too many open files|Always close, use with blocks|
+==A read that returns nothing means the other side closed the connection.== That is, do not loop on it as if more might come.
+Retries need care, because a request may have reached the server before the connection broke. In other words, make writes safe to repeat, for example with a unique request key.
+Test the framing of messages as well, since TCP does not keep boundaries.
+```
+# test_framing.py
+def frame(msg):
+    return len(msg).to_bytes(4, "big") + msg
+
+def unframe(buf):
+    out = []
+    while len(buf) >= 4:
+        size = int.from_bytes(buf[:4], "big")
+        if len(buf) < 4 + size:
+            break
+        out.append(buf[4:4 + size])
+        buf = buf[4 + size:]
+    return out, buf
+
+data = frame(b"one") + frame(b"two")
+assert unframe(data) == ([b"one", b"two"], b"")
+assert unframe(data[:9])[0] == [b"one"]
+assert unframe(b"\x00\x00")[0] == []
+print("framing works")
+```
+The last two assertions are negative cases, with a cut message and a cut length.
+Run this test before wiring the framing into a socket. For example, feed the function one byte at a time and check that nothing comes out until a whole message has arrived. In other words, prove the rule on plain bytes first.
+## 14
+Several refinements matter in busy systems. That is, the same protocol with careful settings.
+TCP can wait briefly to group small writes, a behaviour linked to Nagle's algorithm. Interactive programs may turn it off with the TCP_NODELAY option [7]. In other words, choose speed of small messages over efficiency when delay matters.
+Keepalive probes check that a quiet peer is still there. The default waiting time on many systems is measured in hours, so applications often set their own.
+TCP Fast Open can carry data in the opening exchange for repeat visits, though support varies [8].
+A half-close lets one side stop sending while still receiving.
+==Idle connections can be silently removed by a translator or firewall in the middle.== That is, send keepalives more often than the shortest idle limit on the path.
+Head-of-line blocking happens because bytes must be delivered in order: one lost segment delays everything behind it, even unrelated data sharing the connection. QUIC avoids this between its separate streams.
+When you tune, change one setting at a time and measure. For example, a bigger buffer may help a long path and do nothing on a short one.
+## 15
+The name says it: a protocol that controls transmission. Its job was once part of a larger protocol and was later split from IP.
+|Year|What happened|Who or source|
+|1974|Design of TCP described|V. Cerf and R. Kahn|
+|1981|TCP standardised|RFC 793|
+|1983|ARPANET moves to TCP/IP|1 January 1983|
+|1984|Small packet problem described|RFC 896 [7]|
+|2022|Core specification refreshed|RFC 9293 [3]|
+The newer document gathers decades of corrections into one place. In other words, read RFC 9293 rather than the old one.
+Please verify dates in the listed sources before quoting them. For example, older books may still cite the 1981 document.
+## 16
+Connection failures often appear under load. That is, watch counts and queues.
+|Failure|Blast radius|How you notice|Recovery|
+|Port exhaustion|Outbound calls|Address errors|Reuse, pool|
+|Backlog full|New users|Connect delays|Accept faster, scale out|
+|Pool exhausted|One service|Requests wait|Fix leaks, size the pool|
+|Dead peer not noticed|Stuck requests|Threads pile up|Timeouts, keepalives|
+|SYN flood|Public endpoint|Many half-open|SYN cookies, filtering|
+First, count connections by state. Second, find which side closes first. Third, check timeouts on both ends. Fourth, look for slow code holding connections.
+A pool that is too small makes requests queue, and a pool that is too large can overwhelm the database.
+Always include timeouts on connect, read and pool wait.
+## 17
+Beginners often assume TCP does more than it does. That is, check these.
+|Mistake|Why it happens|What is true|
+|One send equals one receive|Small tests work|TCP is a stream|
+|TIME-WAIT is a bug|Many entries look bad|It is normal protection|
+|TCP encrypts|It is "reliable"|Add TLS for secrecy|
+|No error means delivered to the app|The send returned|Data may still be in a buffer|
+|Ping tests the port|Ping is familiar|Ping uses ICMP, not TCP|
+The first mistake causes rare and confusing bugs. For example, a message arrives in two pieces under load and the program reads only half.
+The fourth matters for payments. In other words, only a reply from the application proves that the work was done.
+Write your protocol so that each message states its length or ends with a clear marker.
+## 18
+Some protocols and terms sit beside TCP. That is, compare them.
+|Term|What it is|Difference|
+|UDP|Simple datagrams|No reliability or order|
+|QUIC|Reliable streams over UDP|Encrypted, avoids cross-stream blocking|
+|TLS|Encryption layer|Runs over TCP|
+|HTTP keep-alive|Reusing a connection for requests|Application habit on top|
+|Socket|Programming interface|The way to use TCP|
+HTTP/2 sends many requests over one TCP connection. That is, it reduces handshakes, yet one lost packet can still delay all of them.
+For example, this is one reason HTTP/3 moved to QUIC. In other words, the improvement came from changing the transport.
+TLS adds its own handshake after TCP's, so reuse saves even more.
+## 19
+Choose transport behaviour by what your data needs. That is, weigh safety against delay.
+|Choice|Gain|Price|Pick it when|
+|TCP with reuse|Reliable and efficient|Pool management|Most APIs and databases|
+|New connection each time|Simple|Handshake and port cost|Rare calls|
+|UDP|Low delay|You handle loss|Live voice, games, DNS|
+|QUIC|Fast setup, streams|Newer tooling|Web traffic on lossy links|
+The sensible default for a service is TCP with pooled connections and explicit timeouts. In other words, change it only after you have measured a real problem.
+For live video calls, a late packet is useless, so resending may hurt.
+Write down your timeouts so that others can reason about them.
+## 20
+TCP is a favourite interview subject. That is, practise short answers.
+|Question|Answer|
+|What are the handshake steps?|SYN, SYN-ACK, ACK|
+|Why three steps and not two?|Both sides must confirm their starting numbers|
+|What is TIME-WAIT for?|To absorb late packets and finish safely|
+|What does a reset mean?|The connection is aborted at once|
+|How does TCP know data was lost?|Missing acknowledgements or gaps|
+|Is TCP message based?|No, it is a byte stream|
+A strong answer to the handshake question mentions that each side chooses its own initial number and the other confirms it.
+For example, draw the three arrows with numbers as you speak.
+Then say what connection reuse saves and why that matters for distant users. For example, each new connection to a far server waits a full round trip before any data.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|What does ACK 2461 mean?|All bytes before 2461 arrived|
+|Which flag starts a connection?|SYN|
+|Which state follows the active close?|TIME-WAIT near the end|
+|What does connection refused mean?|Nothing listens on the port|
+|How many values name a connection?|Four, plus the protocol|
+|What does an empty read mean?|The peer closed|
+If one answer was hard, reread step 4. In other words, redraw the handshake and the closing arrows from memory.
+As a practice task, run the echo program, then list connections with netstat while it waits.
+Then add a second client and watch how the server, which accepts only one caller, behaves. Note which state each entry shows.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] J. Kurose and K. Ross, Computer Networking: A Top-Down Approach, 8th edition, Pearson, chapter 3.
+- [2] W. R. Stevens and K. Fall, TCP/IP Illustrated, Volume 1, 2nd edition, Addison-Wesley, 2011.
+- [3] RFC 9293, Transmission Control Protocol, 2022.
+- [4] I. Grigorik, High Performance Browser Networking, O'Reilly, 2013.
+- [5] RFC 6528, Defending against Sequence Number Attacks, 2012.
+- [6] RFC 4987, TCP SYN Flooding Attacks and Common Mitigations, 2007.
+- [7] RFC 896, Congestion Control in IP/TCP Internetworks, 1984.
+- [8] RFC 7413, TCP Fast Open, 2014.
