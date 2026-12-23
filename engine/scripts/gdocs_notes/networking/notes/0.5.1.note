@@ -1,0 +1,324 @@
+TITLE: 0.5.1 Network Performance: Latency, Bandwidth, Loss, BDP and Tuning
+SUB: Networking, Intermediate. Measuring why something is slow and changing the right thing.
+## 1
+In real life: performance is measured with tools and tuned in software settings, protocol choices and the placement of servers [1].
+People say a network is slow, but the word hides several different problems. That is, speed of delivery, delay before a reply and reliability are not the same.
+The first problem is distance. For example, a request across an ocean takes far longer than one across a room, however fast the line.
+The second problem is volume. A large file needs a wide pipe, and a narrow one takes long.
+The third problem is loss. In other words, a few missing packets can cut the speed of a long transfer sharply.
+Without a method, teams guess: they buy bandwidth when delay is the issue, or add servers when a lost packet rate is the cause. By this I mean that each kind of slowness needs its own remedy.
+==Measure first, find the limiting factor, then change one thing.== That is, performance work is a method, not a list of tricks.
+If you do not understand it, you will spend money where it cannot help.
+@cols d1 | Two questions about speed
+  Latency: how long one trip takes; set by distance and queues; matters for small requests; hard to buy
+  Bandwidth: how much per second; set by the link; matters for big transfers; can be bought
+  how: Read each row across the two columns.
+  desc: The left column is delay. The right column is volume. First, they need different fixes. Without it: a faster line may not speed up a chatty application. Takeaway: know which one you lack.
+## 2
+Think of water supplied through a long pipe. That is, the pipe's width and its length matter in different ways.
+First, the width decides how much water flows each second. This is bandwidth.
+Second, the length decides how long the first drop takes to arrive. This is latency.
+Third, a leak loses water and forces refilling. This is packet loss.
+Fourth, the water inside the pipe at any moment is the amount you must keep feeding to use it fully. This is the bandwidth-delay product.
+For example, a very wide and very long pipe holds a lot of water, and filling it takes many buckets. In other words, a long fast link needs much data in flight.
+@seq d2 | Filling a long pipe
+  actors: Tap; Pipe; Tank
+  0>1 open the tap
+  1>2 first drops arrive later
+  0>1 keep feeding while waiting
+  1>2 steady flow
+  how: Read from top to bottom.
+  desc: Water enters at once but arrives after the pipe length. The flow becomes steady once the pipe is full. First, the delay is the length, not the width. Without it: you would think a wider pipe delivers the first drop sooner. Takeaway: width and length are different.
+The analogy stops at one point. That is, networks also resend lost data and slow down on their own.
+## 3
+Learn these words first, since every measurement tool reports them [2]. That is, they are the units of speed.
+|Word|Plain meaning|Example|
+|Latency|Time for data to travel one way|40 ms|
+|RTT|There and back|80 ms|
+|Bandwidth|Capacity per second|100 Mbit/s|
+|Throughput|Useful data actually moved|70 Mbit/s|
+|Jitter|Variation in delay|5 to 50 ms|
+|Loss|Share of packets lost|0.5 percent|
+|BDP|Bandwidth times RTT|Data in flight|
+|p99|The slowest one percent|Tail latency|
+Percentiles describe the slow cases. For example, a p99 of two seconds means one request in a hundred takes at least that long.
+An average hides the slow ones. In other words, two services with the same average can feel very different.
+## 4
+In real life: a page that takes three seconds may spend most of that on many round trips rather than on downloading [3].
+Why this matters so much: users notice delay, and costs follow bandwidth. A design that ignores distance and round trips cannot be fixed later by buying more. That is, performance begins in architecture.
+Latency has parts: propagation over distance, transmission of the bits onto the link, processing at each device and queueing when busy. Light in fibre travels at about two thirds of its speed in vacuum, roughly 200 kilometres per millisecond [4].
+Bandwidth limits how fast bytes can be put on the link. Throughput is what you actually achieve, and it is often less because of protocol overhead, windows and loss.
+The bandwidth-delay product is bandwidth multiplied by round trip time. ==A sender must keep about that much unconfirmed data to fill the path.== A window smaller than that wastes capacity [5].
+Loss matters greatly for loss-based congestion control. A common approximation says throughput falls with the round trip time and with the square root of the loss rate [6]. ==The same loss rate hurts a long path much more than a short one.==
+Every extra round trip costs a full round trip time: a name lookup, a TCP handshake, a TLS handshake and then the request. So reusing connections and reducing round trips helps more than raising bandwidth for small requests.
+What this is NOT: a speed test number is not your application's speed. It measures a particular server with many parallel streams.
+@flow d3 | The round trips before the first byte
+  DNS lookup > TCP handshake > TLS handshake > Request > First byte
+  how: Read from left to right.
+  desc: Each step may cost a round trip. Reuse removes several of them. First, distance multiplies all of these. Without it: you might blame the server for delay that happens before it is reached. Takeaway: count the trips.
+@cols d4 | What helps small and large requests
+  Small requests: fewer round trips; reuse connections; nearer servers; less waiting
+  Large transfers: enough window; low loss; more bandwidth; parallel streams
+  how: Compare the two columns.
+  desc: Small requests are limited by delay. Large transfers are limited by volume and window. First, the right fix differs. Without it: you might apply the wrong one. Takeaway: match the fix to the size.
+* Latency, throughput and loss are different limits, and the bandwidth-delay product tells how much must be in flight.
+## 5
+We now follow one web page as it is made faster. That is, each step removes a different cost.
+Stage 1: a page loads many files from a far server over new connections.
+Stage 2: connections are reused and HTTP/2 is enabled.
+Stage 3: static files move to a nearby edge.
+@flow d5 | Stages 1 to 3, fewer trips and shorter paths
+  New connection each > Reuse and HTTP/2 > Edge for files > Fewer and shorter trips
+  how: Follow from left to right.
+  desc: Each change removes a cost. First reuse, then sharing one connection, then moving content near. First, the gain is larger for far users. Without it: you would test only from the office. Takeaway: measure from where users are.
+Stage 4: images are compressed and sizes reduced.
+Stage 5: the team sets a budget for response time and watches the slowest requests.
+@flow d6 | Stages 4 and 5, smaller and watched
+  Smaller files > Set latency budget > Watch p95 and p99 > Alert on change > Repeat
+  how: Read left to right.
+  desc: Bytes are cut, a target is set, slow cases are watched and changes are noticed. First, what is measured stays fast. Without it: speed would erode slowly. Takeaway: budget and monitor.
+In other words, speed improves by trips, distance, bytes and attention.
+## 6
+Performance belongs in design from the start. That is, set targets and budgets early.
+|Design level|What matters|Example question|
+|Requirements|Latency targets and regions|What is fast enough?|
+|High-level design|Placement and caching|How far is the data?|
+|Application architecture|Round trips and payloads|How many calls per page?|
+|Low-level design (current focus)|Windows, buffers, timeouts|Is anything waiting?|
+A latency budget splits the total allowed time among steps. For example, if the page may take 500 ms and network takes 200 ms, the servers have the rest.
+Chatty designs multiply delay. In other words, ten sequential calls of 80 ms cost almost a second before any work is done.
+Make calls in parallel when they do not depend on each other.
+## 7
+These are the parts that decide performance [2]. That is, each can be the limit.
+|Part|What it is|Limits|Check with|
+|Distance|Path length|Latency|ping, traceroute|
+|Link speed|Capacity|Throughput|Interface statistics|
+|Loss|Dropped packets|Throughput|Retransmit counters|
+|Queues|Buffered data|Delay and jitter|Delay under load|
+|Protocol|Handshakes and windows|Round trips|Packet capture|
+|Application|Calls and size|Everything|Tracing|
+The weakest of these sets the pace. That is, improving a part that is not the limit changes little.
+A measurement should say where it was taken. In other words, numbers from the server room may not describe the user's experience.
+@star d7 | What makes up delay
+  center: Total delay
+  leaves: Distance; Transmission; Queueing; Processing; Round trips; Server work
+  how: Start in the middle and read each spoke.
+  desc: Each part adds time. Distance and round trips are set by design, queueing by load, processing and server work by code. First, find the largest share. Without it: you would tune a small one. Takeaway: attack the biggest first.
+@photo p1 | A real switch, one of the places queues form
+  switch
+  how: Look at the ports that feed one device.
+  desc: Traffic from several ports may leave by one, so packets wait in a queue. First, that wait adds delay and can cause loss. Without it: you might not expect delay inside a building. Takeaway: queues are part of the path.
+## 8
+Follow one calculation for a long link. That is, see the numbers.
+|Word you need|Meaning in this example|
+|Bandwidth|1 Gbit/s|
+|RTT|100 ms|
+Step 1: multiply bandwidth by round trip time: one billion bits per second times a tenth of a second is one hundred million bits.
+Step 2: divide by eight, giving 12.5 million bytes, about 12.5 MB.
+Step 3: with a 64 KB window the sender moves about 64 KB each 100 ms.
+Step 4: that is about 5 Mbit/s, half a percent of the line.
+Step 5: enlarging the window to the product fills the line, if loss is small. ==The window must match the product, or the line sits idle.== That is, a faster line alone would not help.
+For example, a backup over this path would finish in minutes instead of hours.
+@seq d8 | A sender with too small a window
+  actors: Sender; Network; Receiver
+  0>2 send 64 KB
+  0>0 wait for confirmation
+  2>0 confirmed after 100 ms
+  0>2 send next 64 KB
+  how: Read from top to bottom.
+  desc: The sender ships a window, then waits a full round trip. The line is idle while it waits. First, the wait is the cost. Without it: you would expect a fast line to be full. Takeaway: keep the pipe filled.
+## 9
+A team reports that an internal dashboard takes eight seconds to load. That is, a typical investigation.
+|Word you need|Meaning in this example|
+|Waterfall|Timeline of each request|
+|Sequential|One after another|
+Step 1: the browser's waterfall shows forty requests in a chain.
+Step 2: each takes 150 ms because the service is in another region.
+Step 3: the server work for each is small.
+Step 4: the team combines requests, runs independent ones in parallel and adds caching.
+Step 5: the page drops to under two seconds.
+Without it: they would have added servers, with no effect. With it: they remove the waiting.
+What to notice: First, look at the pattern, not one request; that is, a chain of fast calls is slow. Second, distance matters; in other words, move services near each other or call once. Third, measure again after each change; by this I mean that guesses often miss.
+A trace across services shows where the time goes.
+@flow d9 | Investigating a slow page
+  See waterfall > Find the chain > Parallel or combine > Cache > Measure again
+  how: Read from left to right.
+  desc: Look first, find the sequence, change it, add caching and check. First, measurement guides each step. Without it: effort goes to the wrong place. Takeaway: see, change, verify.
+## 10
+You meet these effects in many systems. That is, the same method applies.
+|Symptom|Likely limit|First check|
+|Far users slow|Latency|Region and round trips|
+|Big copies slow|Window or loss|BDP and retransmits|
+|Slow only when busy|Queues or capacity|Delay under load|
+|Random pauses|Loss or timeouts|Retransmission counters|
+|Slow first load|Handshakes|Reuse and caching|
+Audio and video care about jitter as much as delay. For example, packets arriving unevenly make speech break up, so players keep a small buffer.
+A game cares about low latency more than bandwidth. In other words, a thin, near connection beats a wide, far one.
+Write the user's location next to every complaint.
+## 11
+Inside the machine, several queues and settings shape speed. That is, they can be inspected.
+First, the socket buffers decide how much can be in flight.
+Second, the kernel's congestion algorithm decides how the window grows.
+Third, the network card queues and offload features affect processing cost.
+Fourth, the queueing discipline decides which packets leave first and how long they wait.
+Fifth, application threads decide how quickly data is read from the socket [7].
+==A tuned system with a slow reader is still slow.== That is, the network can deliver only as fast as the program takes.
+For example, a single slow consumer can make a healthy path look broken.
+@flow d10 | Where data waits
+  App buffer > Socket buffer > Card queue > Network queues > Receiver buffer
+  how: Read from left to right.
+  desc: Data passes through several waiting places. Any one can fill. First, find which one is full. Without it: you would tune the wrong layer. Takeaway: locate the queue.
+@cols d11 | Average and percentiles
+  Average: easy to compute; hides slow cases; can look fine; misleads
+  Percentiles: show tails; p50, p95 and p99; match user pain; need enough samples
+  how: Compare the two columns.
+  desc: The left column blends all requests. The right column shows the slow group. First, the tail is what users complain about. Without it: you could celebrate a good average while some wait long. Takeaway: watch the tail.
+## 12
+A small calculator turns the rules into numbers. That is, you can try your own link.
+```
+# perf_calc.py
+def bdp_bytes(mbps, rtt_ms):
+    return mbps * 1_000_000 / 8 * rtt_ms / 1000
+
+def window_limited_mbps(window_bytes, rtt_ms):
+    return window_bytes * 8 / (rtt_ms / 1000) / 1_000_000
+
+def percentile(values, p):
+    ordered = sorted(values)
+    index = max(0, int(round(p / 100 * len(ordered))) - 1)
+    return ordered[index]
+
+print(int(bdp_bytes(1000, 100)))
+print(round(window_limited_mbps(65536, 100), 1))
+times = [20] * 98 + [900, 1200]
+print(sum(times) / len(times), percentile(times, 99))
+```
+Lines 2 to 6: the product and the throughput allowed by a window.
+Lines 8 to 11: a simple percentile by position.
+Lines 13 to 16: the earlier example and a sample with a few slow requests.
+Using it: run python perf_calc.py. It prints 12500000, 5.2 and then 40.6 900.
+The average looks small while the p99 is far slower, which shows why the average misleads.
+@flow d12 | What the numbers say
+  Compute product > Compare window > See percentiles > Choose the fix
+  how: Read from left to right.
+  desc: You calculate what is needed, compare it with what you have, look at the tail and decide. First, numbers come before changes. Without it: you would tune by feel. Takeaway: calculate, then act.
+## 13
+Performance work can mislead if done carelessly. That is, avoid these traps.
+|What goes wrong|What you see|Safe reaction|
+|Testing from one place|Good results, unhappy users|Test from user regions|
+|Trusting averages|Hidden slow group|Track percentiles|
+|Many changes at once|Unknown cause|Change one thing|
+|Load test on production|Outage|Use a test environment|
+|Tuning without a baseline|No way to compare|Record before|
+==A test that generates load can harm a shared system.== That is, load tests need permission, an agreed window and a way to stop.
+Caching can hide a slow origin until the cache is empty, so test cold as well. For example, a restart can reveal problems that a warm cache masked.
+A small check can guard a latency budget in the pipeline.
+```
+# test_budget.py
+BUDGET_MS = {"p95": 300, "p99": 800}
+
+def within_budget(results):
+    return all(results[name] <= limit for name, limit in BUDGET_MS.items())
+
+assert within_budget({"p95": 250, "p99": 600})
+assert not within_budget({"p95": 250, "p99": 900})
+assert not within_budget({"p95": 400, "p99": 700})
+print("budget check works")
+```
+The last two assertions are the failing cases, one for each limit, so a slow tail stops the release.
+## 14
+Advanced tuning has sharper tools. That is, use them only after the basics.
+Different congestion control algorithms can help on long or lossy paths, and they behave differently with competing traffic.
+QUIC and HTTP/3 can reduce setup delay and avoid one stream blocking another.
+Traffic shaping and queue management keep delay low under load, such as fair queueing with controlled delay [8].
+Compression trades processor time for bytes, which helps on slow links and may hurt on fast ones.
+==Prefetching and keeping connections warm spend resources to save waiting.== That is, measure whether the saving is worth the cost.
+Placing data near users, by replication or caching, is often the largest gain, but it brings consistency questions.
+Packet captures show exactly where time goes, although they can contain private data, so handle them carefully.
+Set a goal before tuning. For example, say which percentile, from which place, should improve by how much.
+## 15
+Performance words come from engineering: latency means delay that is hidden until you wait, and bandwidth came from the width of a radio band.
+|Year|What happened|Who or source|
+|1961|Queueing theory for networks studied|L. Kleinrock|
+|1997|Loss and throughput model published|M. Mathis and others [6]|
+|2012|HighPerformance browser ideas collected|I. Grigorik [3]|
+|2018|Controlled delay queueing standardised|RFC 8289|
+The formulas are approximations that show the direction of effects. In other words, use them to reason and then measure. Please verify dates in the listed sources before quoting them.
+## 16
+Performance failures creep in slowly. That is, watch trends.
+|Failure|Blast radius|How you notice|Recovery|
+|Capacity reached|All users|Delay and loss rise|Add capacity, shed load|
+|New chatty feature|One page|Longer waterfalls|Redesign calls|
+|Route change|One region|Higher round trip|Contact provider|
+|Cache lost|Origin and users|Sudden slowness|Warm and protect|
+|Buffer bloat|Busy link|Delay under load|Queue management|
+First, compare with the baseline. Second, find which percentile and region changed. Third, look at recent releases and routes. Fourth, confirm with a second measurement.
+A gradual rise is easy to miss without history.
+Keep dashboards that show percentiles over weeks.
+## 17
+Beginners repeat the same errors. That is, check these.
+|Mistake|Why it happens|What is true|
+|More bandwidth fixes slowness|It sounds obvious|Latency may be the limit|
+|Ping shows application speed|It is quick|It tests only reachability and delay|
+|Average is enough|Simple number|The tail matters|
+|One test is proof|It passed once|Conditions vary|
+|Local speed equals user speed|Tests are local|Users are far and lossy|
+The fourth mistake leads to false confidence. For example, a quiet evening test says little about a busy morning.
+In other words, repeat at different times and places.
+State the conditions with every number.
+## 18
+Related terms are often mixed. That is, compare them.
+|Term|What it is|Difference|
+|Throughput|Achieved data rate|Lower than bandwidth|
+|Goodput|Application data only|Excludes overhead and resends|
+|Response time|Whole request time|Includes server work|
+|Jitter|Change in delay|Not the delay itself|
+|Availability|Time a service works|Not speed|
+A fast service that is often down is not useful, and a reliable service that is too slow is also a problem. That is, availability and speed are separate goals.
+For example, a user cares that the page loads and loads quickly. In other words, measure both.
+Say which term you mean when you set a target.
+## 19
+Choose the improvement by where the time goes. That is, spend where the gain is largest.
+|Situation|Choice|Price|
+|Many round trips|Reuse, combine, parallelise|Design effort|
+|Far users|Edge or regional servers|Cost and consistency|
+|Large transfers|Bigger windows, parallel streams|Memory|
+|Big payloads|Compression, smaller formats|Processor time|
+|Busy links|Queue management, capacity|Operations|
+The sensible default is to measure, cut round trips and cache before changing kernel settings. In other words, the cheap wins come from design.
+Tune low level options only with a measured reason.
+Write down the baseline and the result.
+Review targets when users or features change.
+## 20
+Interviewers ask you to diagnose slowness. That is, give a method.
+|Question|Answer|
+|Latency versus bandwidth?|Delay versus capacity|
+|What is the BDP?|Bandwidth times round trip time|
+|Why is p99 important?|It shows the slow users|
+|How do you speed a far site?|Fewer trips and nearer servers|
+|Why does loss hurt long paths?|Recovery takes a round trip and windows shrink|
+A strong answer starts with measurement, then isolates whether delay, loss, bandwidth or the application is the limit.
+For example, say which tool you would use for each and what result would confirm it.
+Then propose one change and how you would verify that it worked, including what you would roll back.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|What does RTT stand for?|Round trip time|
+|What is 100 Mbit/s times 100 ms in bytes?|1.25 MB|
+|Which percentile shows the slowest one percent?|p99|
+|What helps small requests most?|Fewer round trips|
+|What is jitter?|Variation in delay|
+|Is a speed test your application's speed?|No|
+If one answer was hard, reread step 4. In other words, redo the product calculation with another link.
+As a practice task, run ping to a near and a far site and compare the round trip times.
+Then open a web page, look at the request timeline in the browser's developer tools and find the longest chain.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] B. Gregg, Systems Performance, 2nd edition, Pearson, 2020.
+- [2] J. Kurose and K. Ross, Computer Networking: A Top-Down Approach, 8th edition, Pearson.
+- [3] I. Grigorik, High Performance Browser Networking, O'Reilly, 2013.
+- [4] S. Cheshire, It's the Latency, Stupid, 1996.
+- [5] RFC 7323, TCP Extensions for High Performance, 2014.
+- [6] M. Mathis, J. Semke, J. Mahdavi and T. Ott, The Macroscopic Behavior of the TCP Congestion Avoidance Algorithm, ACM CCR, 1997.
+- [7] Linux manual pages tcp(7) and socket(7).
+- [8] RFC 8290, The Flow Queue CoDel Packet Scheduler, 2018.
