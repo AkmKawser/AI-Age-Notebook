@@ -3019,6 +3019,291 @@
    ]
   },
   {
+   "note": "0.17",
+   "key": "d1",
+   "kind": "cols",
+   "title": "Without sockets and with them",
+   "data": [
+    "Without: each program drives the card; repeats delivery logic; clashes with others; hard to port",
+    "With: the system drives the card; shares reliability; separates programs by port; same calls everywhere"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d1b",
+   "kind": "flow",
+   "title": "From the wire to your code",
+   "data": [
+    "Packet arrives > Network card > Kernel buffer > Socket > Your program"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d2",
+   "kind": "seq",
+   "title": "A hotel switchboard handling a call",
+   "data": [
+    "actors: Caller; Switchboard; Room",
+    "0>1 dial the hotel number",
+    "1>2 open a private line",
+    "0>2 talk on that line",
+    "2>0 answer"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d2b",
+   "kind": "layers",
+   "title": "The office block and the machine",
+   "data": [
+    "Address: Building; IP address",
+    "Door: Office number; Port",
+    "Waiting: Pigeonhole and bench; Buffer and accept queue"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d3",
+   "kind": "seq",
+   "title": "An event loop serving two clients",
+   "data": [
+    "actors: Client A; Event loop; Client B",
+    "0>1 sends data",
+    "1>0 handled, reply",
+    "2>1 sends data",
+    "1>2 handled, reply",
+    "0>1 sends more"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d4",
+   "kind": "flow",
+   "title": "The life of a server socket",
+   "data": [
+    "Create > Bind > Listen > Accept > Read and write > Close"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d3b",
+   "kind": "seq",
+   "title": "The server side of a new connection",
+   "data": [
+    "actors: Client; Kernel; Program",
+    "2>1 listen on port 443",
+    "0>1 SYN, please connect",
+    "1>0 SYN-ACK",
+    "0>1 ACK",
+    "2>1 accept",
+    "1>2 here is the socket"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, waiting then threading",
+   "data": [
+    "One at a time > A thread each > Many threads > Memory and switching cost"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, event loop and workers",
+   "data": [
+    "Non-blocking sockets > Event loop > Heavy work to workers > Limit connections > Scale out"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d4b",
+   "kind": "flow",
+   "title": "Stages 1 to 3, one caller to a worker pool",
+   "data": [
+    "One at a time > A thread per caller > A fixed pool"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d5b",
+   "kind": "layers",
+   "title": "Stages 4 and 5, event loops on many cores",
+   "data": [
+    "Callers: Thousands of connections; Mostly idle",
+    "Kernel: Accept queue; Socket buffers",
+    "Program: Loop on core 1; Loop on core 2; Loop on core 3"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d7",
+   "kind": "star",
+   "title": "What a server does with a connection",
+   "data": [
+    "center: Connection",
+    "leaves: Accept; Read; Frame messages; Process; Write; Close"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real blade server, where many listening programs run",
+   "data": [
+    "blade"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d6b",
+   "kind": "star",
+   "title": "What surrounds one socket",
+   "data": [
+    "center: One socket",
+    "leaves: File descriptor; Receive buffer; Send buffer; Port; Peer address"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "p1b",
+   "kind": "photo",
+   "title": "A real network socket on a computer",
+   "data": [
+    "ethport"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d8",
+   "kind": "seq",
+   "title": "One slow client holds the line",
+   "data": [
+    "actors: Client A; Server; Client B",
+    "0>1 connect",
+    "2>1 connect, waits in the queue",
+    "2>1 message, not yet read",
+    "0>1 slow message at last",
+    "1>2 now reads B"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d7b",
+   "kind": "flow",
+   "title": "One request and its reply",
+   "data": [
+    "Card receives > Stack matches socket > Buffer fills > Program reads > Program replies"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Fixing a blocked event loop",
+   "data": [
+    "Stall seen > Find the blocking call > Move to worker > Add timeout > Measure loop lag"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d8b",
+   "kind": "flow",
+   "title": "A burst at the accept queue",
+   "data": [
+    "Many callers > Queue fills > Attempts ignored > Callers retry > Even more load"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d10",
+   "kind": "flow",
+   "title": "How an event loop turns",
+   "data": [
+    "Register interest > Wait for ready > Handle one event > Return to wait"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d11",
+   "kind": "cols",
+   "title": "Threads and event loop side by side",
+   "data": [
+    "Threads: one per client; simple code; memory per thread; fine for moderate numbers",
+    "Event loop: one thread, many clients; callbacks or async; little memory; blocking hurts all"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d9b",
+   "kind": "flow",
+   "title": "How a slow reader slows the sender",
+   "data": [
+    "Program reads slowly > Receive buffer fills > Window shrinks > Sender pauses"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d12",
+   "kind": "flow",
+   "title": "What the demo proves",
+   "data": [
+    "A connects first > B speaks first > Loop serves B > Then serves A > Both close"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d10b",
+   "kind": "flow",
+   "title": "The order inside the demo",
+   "data": [
+    "Listen > Client connects > Client sends > Accept > Read"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Forgetting to close: Too many open files; Use with blocks",
+    "One recv assumed to be one message: Cut messages; Frame and loop",
+    "No timeout: Stuck threads; Set timeouts",
+    "Unbounded buffers: Memory climbs; Limit and apply backpressure",
+    "Ignoring partial send: Lost data; sendall or write queue"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d12b",
+   "kind": "flow",
+   "title": "Finding which queue overflowed",
+   "data": [
+    "Users time out > Check listen queue > Check drop counters > Check open files > Fix that limit"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d14f",
+   "kind": "flow",
+   "title": "A graceful shutdown",
+   "data": [
+    "Stop accepting > Finish current requests > Drain send queues > Close sockets > Exit"
+   ]
+  },
+  {
+   "note": "0.17",
+   "key": "d11b",
+   "kind": "cols",
+   "title": "A thread for each caller or an event loop",
+   "data": [
+    "Thread per caller: simple code; memory per thread; many context switches",
+    "Event loop: one worker watches many sockets; low memory per connection; long tasks block the loop"
+   ]
+  },
+  {
    "note": "0.2.1",
    "key": "d1",
    "kind": "cols",
@@ -3329,291 +3614,6 @@
    "title": "Checking whether a buffer is the limit",
    "data": [
     "Record round trip and loss > Compute bandwidth times delay > Compare with the window > Tune or look elsewhere"
-   ]
-  },
-  {
-   "note": "0.2.3",
-   "key": "d1",
-   "kind": "cols",
-   "title": "Without sockets and with them",
-   "data": [
-    "Without: each program drives the card; repeats delivery logic; clashes with others; hard to port",
-    "With: the system drives the card; shares reliability; separates programs by port; same calls everywhere"
-   ]
-  },
-  {
-   "note": "0.2.3",
-   "key": "d2",
-   "kind": "seq",
-   "title": "A hotel switchboard handling a call",
-   "data": [
-    "actors: Caller; Switchboard; Room",
-    "0>1 dial the hotel number",
-    "1>2 open a private line",
-    "0>2 talk on that line",
-    "2>0 answer"
-   ]
-  },
-  {
-   "note": "0.2.3",
-   "key": "d3",
-   "kind": "seq",
-   "title": "An event loop serving two clients",
-   "data": [
-    "actors: Client A; Event loop; Client B",
-    "0>1 sends data",
-    "1>0 handled, reply",
-    "2>1 sends data",
-    "1>2 handled, reply",
-    "0>1 sends more"
-   ]
-  },
-  {
-   "note": "0.2.3",
-   "key": "d4",
-   "kind": "flow",
-   "title": "The life of a server socket",
-   "data": [
-    "Create > Bind > Listen > Accept > Read and write > Close"
-   ]
-  },
-  {
-   "note": "0.2.3",
-   "key": "d5",
-   "kind": "flow",
-   "title": "Stages 1 to 3, waiting then threading",
-   "data": [
-    "One at a time > A thread each > Many threads > Memory and switching cost"
-   ]
-  },
-  {
-   "note": "0.2.3",
-   "key": "d6",
-   "kind": "flow",
-   "title": "Stages 4 and 5, event loop and workers",
-   "data": [
-    "Non-blocking sockets > Event loop > Heavy work to workers > Limit connections > Scale out"
-   ]
-  },
-  {
-   "note": "0.2.3",
-   "key": "d7",
-   "kind": "star",
-   "title": "What a server does with a connection",
-   "data": [
-    "center: Connection",
-    "leaves: Accept; Read; Frame messages; Process; Write; Close"
-   ]
-  },
-  {
-   "note": "0.2.3",
-   "key": "p1",
-   "kind": "photo",
-   "title": "A real blade server, where many listening programs run",
-   "data": [
-    "blade"
-   ]
-  },
-  {
-   "note": "0.2.3",
-   "key": "d8",
-   "kind": "seq",
-   "title": "One slow client holds the line",
-   "data": [
-    "actors: Client A; Server; Client B",
-    "0>1 connect",
-    "2>1 connect, waits in the queue",
-    "2>1 message, not yet read",
-    "0>1 slow message at last",
-    "1>2 now reads B"
-   ]
-  },
-  {
-   "note": "0.2.3",
-   "key": "d9",
-   "kind": "flow",
-   "title": "Fixing a blocked event loop",
-   "data": [
-    "Stall seen > Find the blocking call > Move to worker > Add timeout > Measure loop lag"
-   ]
-  },
-  {
-   "note": "0.2.3",
-   "key": "d10",
-   "kind": "flow",
-   "title": "How an event loop turns",
-   "data": [
-    "Register interest > Wait for ready > Handle one event > Return to wait"
-   ]
-  },
-  {
-   "note": "0.2.3",
-   "key": "d11",
-   "kind": "cols",
-   "title": "Threads and event loop side by side",
-   "data": [
-    "Threads: one per client; simple code; memory per thread; fine for moderate numbers",
-    "Event loop: one thread, many clients; callbacks or async; little memory; blocking hurts all"
-   ]
-  },
-  {
-   "note": "0.2.3",
-   "key": "d12",
-   "kind": "flow",
-   "title": "What the demo proves",
-   "data": [
-    "A connects first > B speaks first > Loop serves B > Then serves A > Both close"
-   ]
-  },
-  {
-   "note": "0.2.3",
-   "key": "d13f",
-   "kind": "layers",
-   "title": "How each failure shows up and what to do",
-   "data": [
-    "Forgetting to close: Too many open files; Use with blocks",
-    "One recv assumed to be one message: Cut messages; Frame and loop",
-    "No timeout: Stuck threads; Set timeouts",
-    "Unbounded buffers: Memory climbs; Limit and apply backpressure",
-    "Ignoring partial send: Lost data; sendall or write queue"
-   ]
-  },
-  {
-   "note": "0.2.3",
-   "key": "d14f",
-   "kind": "flow",
-   "title": "A graceful shutdown",
-   "data": [
-    "Stop accepting > Finish current requests > Drain send queues > Close sockets > Exit"
-   ]
-  },
-  {
-   "note": "0.2",
-   "key": "d1",
-   "kind": "flow",
-   "title": "From the wire to your code",
-   "data": [
-    "Packet arrives > Network card > Kernel buffer > Socket > Your program"
-   ]
-  },
-  {
-   "note": "0.2",
-   "key": "d2",
-   "kind": "layers",
-   "title": "The office block and the machine",
-   "data": [
-    "Address: Building; IP address",
-    "Door: Office number; Port",
-    "Waiting: Pigeonhole and bench; Buffer and accept queue"
-   ]
-  },
-  {
-   "note": "0.2",
-   "key": "d3",
-   "kind": "seq",
-   "title": "The server side of a new connection",
-   "data": [
-    "actors: Client; Kernel; Program",
-    "2>1 listen on port 443",
-    "0>1 SYN, please connect",
-    "1>0 SYN-ACK",
-    "0>1 ACK",
-    "2>1 accept",
-    "1>2 here is the socket"
-   ]
-  },
-  {
-   "note": "0.2",
-   "key": "d4",
-   "kind": "flow",
-   "title": "Stages 1 to 3, one caller to a worker pool",
-   "data": [
-    "One at a time > A thread per caller > A fixed pool"
-   ]
-  },
-  {
-   "note": "0.2",
-   "key": "d5",
-   "kind": "layers",
-   "title": "Stages 4 and 5, event loops on many cores",
-   "data": [
-    "Callers: Thousands of connections; Mostly idle",
-    "Kernel: Accept queue; Socket buffers",
-    "Program: Loop on core 1; Loop on core 2; Loop on core 3"
-   ]
-  },
-  {
-   "note": "0.2",
-   "key": "d6",
-   "kind": "star",
-   "title": "What surrounds one socket",
-   "data": [
-    "center: One socket",
-    "leaves: File descriptor; Receive buffer; Send buffer; Port; Peer address"
-   ]
-  },
-  {
-   "note": "0.2",
-   "key": "p1",
-   "kind": "photo",
-   "title": "A real network socket on a computer",
-   "data": [
-    "ethport"
-   ]
-  },
-  {
-   "note": "0.2",
-   "key": "d7",
-   "kind": "flow",
-   "title": "One request and its reply",
-   "data": [
-    "Card receives > Stack matches socket > Buffer fills > Program reads > Program replies"
-   ]
-  },
-  {
-   "note": "0.2",
-   "key": "d8",
-   "kind": "flow",
-   "title": "A burst at the accept queue",
-   "data": [
-    "Many callers > Queue fills > Attempts ignored > Callers retry > Even more load"
-   ]
-  },
-  {
-   "note": "0.2",
-   "key": "d9",
-   "kind": "flow",
-   "title": "How a slow reader slows the sender",
-   "data": [
-    "Program reads slowly > Receive buffer fills > Window shrinks > Sender pauses"
-   ]
-  },
-  {
-   "note": "0.2",
-   "key": "d10",
-   "kind": "flow",
-   "title": "The order inside the demo",
-   "data": [
-    "Listen > Client connects > Client sends > Accept > Read"
-   ]
-  },
-  {
-   "note": "0.2",
-   "key": "d12",
-   "kind": "flow",
-   "title": "Finding which queue overflowed",
-   "data": [
-    "Users time out > Check listen queue > Check drop counters > Check open files > Fix that limit"
-   ]
-  },
-  {
-   "note": "0.2",
-   "key": "d11",
-   "kind": "cols",
-   "title": "A thread for each caller or an event loop",
-   "data": [
-    "Thread per caller: simple code; memory per thread; many context switches",
-    "Event loop: one worker watches many sockets; low memory per connection; long tasks block the loop"
    ]
   },
   {
