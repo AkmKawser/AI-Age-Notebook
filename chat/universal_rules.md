@@ -35,7 +35,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55, Rule 70, Rule 72, Rule 81, Rule 84, Rule 112 |
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 74, Rule 75, Rule 83 |
-| D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71, Rule 111, Rule 113 |
+| D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71, Rule 111, Rule 113, Rule 116 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61, Rule 76, Rule 90 |
 | G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80, Rule 110, Rule 114, Rule 115 |
@@ -133,6 +133,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 113 | Every diagram follows the Alex Xu book pattern | D |
 | 114 | Everything newly drawn is stored and reused | G |
 | 115 | Every diagram is checked after drawing and before publishing | G |
+| 116 | A picture is exactly as big as its content | D |
 
 ---
 
@@ -1064,7 +1065,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 115 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 116 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
@@ -1541,3 +1542,14 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 - **A picture placed by another route** (for example `insertInlineImage` in a live Google Doc) is measured with the same checker before it is inserted. The hook cannot see this route, so the agent is responsible.
 - **Still checked by eye**: The machine does not judge a line that crosses a label, or whether the picture teaches the idea. Look at every rendered image as well (Rule 2).
 - **A new kind of defect**: When a defect is found that the check missed, add it to the checker in the same change (Rule 103).
+
+---
+
+### Rule 116: A picture is exactly as big as its content (added 2026-12-23)
+
+- **Directive (set by the user)**: An image is only as large as what is drawn in it. No empty band above, below or beside the content. This problem must not appear again.
+- **How**: Draw on the working canvas, then crop to the inked area with a very small margin (`crop()` in `engine/scripts/watch_diagram_overlap.py`). Never publish the fixed working canvas as it is.
+- **Sizes**: This replaces the minimum width of Rules 49 and 86 for note pictures. A picture is at most 525 pt wide and 285 pt high and keeps its own shape. It is never padded to reach a width, and a small drawing is not blown up.
+- **Gate**: `watch_rules_gate.py check` fails a `.docx` holding a picture whose blank border is wider than 2.5 per cent of its width.
+- **Applies to**: every diagram, photo and graph, in every note, document and README, by any builder.
+
