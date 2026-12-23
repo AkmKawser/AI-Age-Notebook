@@ -1,0 +1,285 @@
+TITLE: 0.1 Networking and DNS: From a Typed Name to a Server at the Edge
+SUB: Networking, Beginner. How a name such as example.com turns into a connection to a nearby machine.
+## 1
+In real life: DNS is software, server programs around the world that answer questions about names [1].
+Machines find each other by numbers called IP addresses. That is, every server has a numeric address, much like a street address.
+People cannot remember long numbers. For example, you type a shop's name, not a row of digits.
+Numbers also change. A company may move its website to a new machine on any day.
+==DNS lets the name stay the same while the address behind it changes.== That is, users never notice a move.
+A second problem is distance. A user in Dhaka should not wait for a server on the other side of the world if a closer copy exists.
+If you do not understand this topic, a small record mistake can take your whole site offline, and you will not know where to look.
+@flow d1 | From a name to a page
+  You type a name > Find the address > Connect to that address > Receive the page
+  how: Read from left to right.
+  desc: You type a name. Your device finds the number behind it. It connects to that number. The server sends the page. First, the lookup always comes before the connection. Without it: your device would not know where to connect. Takeaway: name first, then number.
+## 2
+Think of the contact list on your phone. That is, you tap a name and the phone dials a number.
+First, you know your friend by name, not by number.
+Second, the phone looks up the number for that name.
+Third, if your friend changes number, you update the contact and keep using the same name.
+In other words, the name is for people and the number is for machines.
+@cols d2 | Phone contacts and DNS side by side
+  Phone contacts: you know a name; the list holds a number; the phone dials it
+  DNS: you know a domain name; servers hold an address; your device connects to it
+  how: Compare the two columns line by line.
+  desc: The left column is your phone. The right column is the Internet. First, both separate the name from the number. Without it: every change of number would break every user. Takeaway: DNS is a shared contact list.
+The analogy stops at one point. That is, no single phone holds the Internet's list; it is split across many servers.
+## 3
+Learn these words first [1] [2]. That is, every later step uses them.
+|Word|Plain meaning|Small example|
+|IP address|The number of a machine on a network|93.184.216.34|
+|Domain name|The readable name|example.com|
+|Resolver|The helper that hunts for the answer|Your provider's DNS service|
+|Record|One line of data about a name|Name to address|
+|TTL|How long an answer may be kept|300 seconds|
+|Edge server|A server close to users|A copy in your region|
+A cache is a short-term memory of past answers. In other words, it saves asking the same question again.
+TTL means time to live. For example, a TTL of 300 lets others keep the answer for five minutes.
+## 4
+In real life: a resolver is a program on a server, and it keeps recent answers in the server's memory [1].
+Why this matters so much: every web request, email and app call begins with a name. If names fail, healthy servers look dead.
+First, DNS is a tree. The top is called the root. Below it are endings such as .com. Below those are names that people register [2].
+Second, no server knows everything. Each level knows only who is responsible for the level below. This is called delegation.
+Third, the resolver does the walking. It asks the root, then the server for .com, then the server that owns the name. It returns the final answer to you.
+Fourth, answers are cached at many places: your browser, your operating system and the resolver. ==Most lookups never reach the servers that own the name, because a cached copy answers first.== That is, caching keeps the system fast.
+Fifth, the answer can differ by place. A company may return the address of a nearby server, or announce one address from many places. The second method is called anycast [3].
+==With anycast, one address leads each user to a nearby location chosen by Internet routing.== By this I mean the same number is served in many cities.
+What this is NOT: DNS does not carry your web page. It only says where to go. The page travels over a separate connection.
+* A name lookup answers where to go; a connection then does the work.
+@seq d3 | The resolver walks the tree
+  actors: You; Resolver; Root and .com; Owner
+  0>1 address of example.com?
+  1>2 who handles example.com?
+  2>1 ask the owner
+  1>3 address of example.com?
+  3>1 here it is
+  1>0 here it is
+  how: Read from top to bottom.
+  desc: You ask the resolver once. The resolver asks higher levels who is responsible. It then asks the owner and returns the answer. First, you do one question while the resolver does several. Without it: every device would have to walk the tree itself. Takeaway: the resolver is your errand runner.
+## 5
+We grow one website from a single machine to many places. That is, each stage solves a new pain.
+Stage 1: one server with one address. People type the number, which is hard to remember.
+Stage 2: a domain name points to that address with one record.
+Stage 3: the site moves to a new host. Only the record changes.
+@flow d4 | Stages 1 to 3, naming one server
+  Raw address > Name record > Move the server > Update the record
+  how: Read from left to right.
+  desc: First users need the number. Then a name hides it. When the server moves, only the record changes. First, the name is the stable part. Without it: a move would break every user. Takeaway: point names, not people, at numbers.
+Stage 4: traffic grows, so the name points to a load balancer (a front server that shares out requests) with several servers behind it.
+Stage 5: users are worldwide, so copies of content are placed near them, reached through anycast or location-aware answers [3].
+@layers d5 | Stages 4 and 5, sharing load and moving closer
+  Users: Asia; Europe; America
+  Edge: Nearby copy; Nearby copy; Nearby copy
+  Origin: Load balancer; Server; Server
+  how: Read from top to bottom.
+  desc: Users on the top row reach a nearby edge copy. The edge asks the origin, your own servers, only when it must. First, most requests stay close. Without it: every user would cross the world. Takeaway: move answers toward users.
+## 6
+DNS sits at the very front of a design. That is, it is used before your code runs at all.
+|Design level|What matters|Example question|
+|Requirements|Where users are and how much downtime is allowed|Which regions?|
+|High-level design (current focus)|Names, edge and load balancer|What does the name point to?|
+|Application architecture|Internal service names|How do services find each other?|
+|Low-level design|TTL and retries|How long may an answer be cached?|
+Draw the name and the edge at the left of every architecture picture. For example, an interviewer expects the request to start there.
+Decide who may change the records. In other words, treat the DNS account as a key to the whole company.
+## 7
+These are the parts of a lookup [1] [2]. That is, each has one job.
+|Part|What it does|Example|If it fails|
+|Stub resolver|Asks on behalf of your apps|Part of your system|Apps cannot look up names|
+|Recursive resolver|Hunts down the answer|Provider or public service|Lookups stall|
+|Root servers|Point to the ending|Servers for the top level|Rarely, since there are many copies|
+|Ending servers|Point to the owner|Servers for .com|Names under it cannot be found|
+|Authoritative server|Holds the real records|Your DNS host|Your name disappears|
+The record types most often seen are A, AAAA, CNAME and MX [2]. That is, IPv4 address, IPv6 address, alias and mail server.
+Note 0.1.1 covers record types and zones in depth. For example, it also explains signed answers.
+@star d6 | Records that one name can hold
+  center: example.com
+  leaves: A address; AAAA address; CNAME alias; MX mail; TXT notes; NS owners
+  how: Start in the middle and read each spoke.
+  desc: One name can carry an IPv4 address, an IPv6 address, an alias, a mail target, free text and the servers responsible for it. First, each question asks for one type. Without it: mail and web could not use one name. Takeaway: a name is a small folder of records.
+## 8
+Follow one visit from typing to page. That is, watch the order.
+Step 1: the browser checks its own cache for the name.
+Step 2: if missing, the operating system asks the recursive resolver [1].
+Step 3: the resolver answers from its cache, or walks the tree.
+Step 4: the browser opens a TCP or QUIC connection to the address it received.
+Step 5: it sets up encryption and checks that the certificate matches the name.
+Step 6: it sends the request, and the edge or your server replies.
+==The certificate check ties the connection back to the name you typed.== That is, a wrong address alone is not enough to impersonate a protected site.
+@flow d7 | The whole visit in order
+  Check cache > Ask resolver > Connect > Encrypt > Request and reply
+  how: Read from left to right.
+  desc: The browser checks memory, asks for the address, connects, secures the line and then asks for the page. First, each step depends on the one before. Without it: no later step can begin. Takeaway: a slow lookup delays everything after it.
+## 9
+A small shop moves its website to a new host on a busy day. That is, a very common change.
+|Word you need|Meaning in this example|
+|Old address|The server being left|
+|New address|The server being moved to|
+|Propagation|Waiting for old cached answers to expire|
+Step 1: a day before, the team lowers the TTL from one day to five minutes.
+Step 2: they wait until the old long-lived copies have expired.
+Step 3: they start the new server and test it by its address.
+Step 4: they change the record to the new address.
+Step 5: they keep the old server running while traffic drains away.
+Step 6: when the old server is quiet, they switch it off and raise the TTL again.
+Without it: some customers would reach a dead server for up to a day. With it: the switch takes minutes and nobody notices.
+What to notice: First, the change starts before the move; that is, TTL must be lowered early. Second, two servers run together; in other words, there is no gap. Third, caches are not under your control; by this I mean you can only wait for them.
+@flow d8 | Moving a website without downtime
+  Lower the TTL > Wait > Start new server > Change record > Drain old server
+  how: Read from left to right.
+  desc: The team shortens the cache time first. After the wait, it starts the new server and changes the record. The old one stays until quiet. First, patience prevents an outage. Without it: cached answers would point at a removed machine. Takeaway: plan DNS changes a day ahead.
+## 10
+You meet DNS in many jobs. That is, not only when building websites.
+|Job|How DNS is used|Watch out for|
+|Launch a site|Point the name at your host|Typing the wrong address|
+|Set up email|MX and TXT records|Mail rejected|
+|Use a content delivery network|CNAME to the provider|Alias rules at the top name|
+|Internal services|Private names|Names leaking outside|
+|Failover|Change or health-check answers|Cached old answers|
+You can ask a question yourself with the dig or nslookup tools. For example, run nslookup example.com and read the address.
+DNS is not a fast load balancer. In other words, cached answers make quick shifting of traffic unreliable.
+## 11
+Inside the resolver sits a cache with a timer on every entry. That is, each answer expires on its own schedule.
+First, a lookup key is the name and the record type together.
+Second, the entry keeps the answer and the time it may still be used.
+Third, a name that does not exist is remembered too, for a shorter time set by the owner [2].
+Fourth, questions usually travel over UDP, and switch to TCP when the answer is too large [1].
+Fifth, newer options send questions inside encrypted connections, known as DoT and DoH.
+==A missing name can also be cached, so a new record may seem absent for a while.== That is, do not query a name before you create it.
+The resolver also checks that a reply matches its question. For example, it compares an identifier and the port before accepting it.
+@flow d9 | What the resolver does with a question
+  Question arrives > Look in cache > Fresh copy found > Answer at once
+  how: Read from left to right.
+  desc: The resolver looks in memory first. A fresh copy is returned immediately. Only an expired or missing one causes a walk of the tree. First, the timer decides freshness. Without it: every question would cross the Internet. Takeaway: caching does most of the work.
+## 12
+This program asks your computer for the addresses of a name. That is, it uses the same lookup your apps use.
+```
+# resolve.py
+import socket
+
+
+def addresses(name):
+    found = socket.getaddrinfo(name, 443, proto=socket.IPPROTO_TCP)
+    return sorted({item[4][0] for item in found})
+
+
+print(addresses("localhost"))
+try:
+    addresses("name.invalid")
+except socket.gaierror:
+    print("that name does not exist")
+```
+Lines 5 to 7: the function asks for every address of a name, ready for a connection on port 443.
+Line 10: localhost is your own machine, so it works without the Internet.
+Lines 11 to 14: the ending .invalid is reserved and never exists, so the error path runs.
+Using it: run python resolve.py. It prints your local addresses, then the message about the missing name.
+Then try a real name. For example, a large site may return several addresses, and they may differ between countries.
+@flow d10 | The two paths of the program
+  Call lookup > Name exists > Print addresses > Call bad name > Catch the error
+  how: Read from left to right.
+  desc: The first call succeeds and prints. The second call fails and the error is caught. First, both outcomes are normal. Without it: an app would crash on a typing mistake. Takeaway: always handle a failed lookup.
+## 13
+Name failures look like total failures. That is, check them early.
+|What goes wrong|What you see|Safe reaction|
+|Record points to the wrong address|Wrong or dead site|Fix the record, wait for TTL|
+|Domain registration expires|Site and mail vanish|Turn on auto-renew|
+|DNS provider outage|Names stop resolving|Use a provider with many locations|
+|Account is stolen|Visitors sent elsewhere|Strong login and change alerts|
+|Stale cache after a change|Some users see the old site|Lower TTL in advance|
+==An expired domain can take down a company even when every server is healthy.== That is, renewal is part of operations.
+First, check the name from more than one resolver. Second, compare the answer with what the owner server says.
+A test can guard an important record. For example, a scheduled check can compare the live answer with the expected address.
+Alert when the answer changes unexpectedly. In other words, treat a surprise change as a possible attack.
+Also watch the certificate, because a new address needs a matching one. That is, test the whole visit, not only the lookup.
+## 14
+Large systems use names in more ways. That is, the same records with more care.
+First, many providers answer differently based on the asker's location, which is often guessed from the resolver.
+Second, health checks can remove a failed address from the answers, although caches delay the effect.
+Third, DNSSEC adds signatures so a resolver can detect a forged answer [4].
+Fourth, anycast moves failover into routing: a location withdraws its announcement and traffic flows elsewhere [3].
+==DNS-based failover is only as fast as caches allow, while anycast failover follows routing.== By this I mean that they suit different needs.
+Inside clusters, services often find each other by names that change as containers move. For example, a platform updates these records automatically.
+@cols d11 | Two ways to reach the nearest location
+  Location-aware DNS: different answers for different askers; limited by cache time; easy to steer by hand
+  Anycast: one address announced in many places; routing picks the path; fails over without new answers
+  how: Compare the columns.
+  desc: The left column steers by changing the answer. The right column steers by routing. First, large services often use both. Without it: distant users would pay for every mile. Takeaway: choose by how fast you must move traffic.
+## 15
+The name says what it is: the Domain Name System, a system that keeps names arranged in domains.
+Before 1983, a single file called HOSTS.TXT listed the machines, and everyone copied it. That stopped working as the network grew.
+|Year|What happened|Who or source|
+|1983|DNS first described|Paul Mockapetris, RFC 882 and 883|
+|1987|The core specification revised|RFC 1034 and 1035 [1] [2]|
+|2005|DNSSEC revised|RFC 4033 [4]|
+|2016|DNS over TLS|RFC 7858|
+|2018|DNS over HTTPS|RFC 8484|
+The word domain means an area of control. For example, the owner of a domain decides the names inside it.
+Please verify dates in the listed sources before quoting them. In other words, use the table as a guide.
+## 16
+DNS failures spread widely and fade slowly. That is, caches hide the start and delay the recovery.
+|Failure|Blast radius|How you notice|Recovery|
+|Bad record pushed|All new lookups|Errors grow over minutes|Revert, then wait out TTL|
+|Provider down|Every name it hosts|Lookup failures|Second provider if prepared|
+|Domain expired|Web and email|Everything stops|Renew at once|
+|Resolver down|Users of that resolver|Only some users complain|They switch resolver|
+First, ask which users are affected. Second, query the owner server directly. Third, check recent changes. Fourth, check the registration date.
+Keep a written copy of your records. For example, after a bad edit you can restore them in minutes.
+## 17
+Beginners often misread how names behave. That is, check these.
+|Mistake|Why it happens|What is true|
+|DNS changes are instant|You saw it at once|Others keep cached answers|
+|One name means one server|It looks that way|It may be many places|
+|The domain and hosting are one thing|Bought together|They are separate services|
+|A failed page means the server is down|It is the obvious guess|The name may not resolve|
+|TTL can always be tiny|Faster changes|It adds lookups and load|
+The first mistake causes late-night panic. For example, one person sees the new site while a colleague still sees the old one.
+In other words, both are correct for a while, until the cached copy expires.
+## 18
+Several related tools also find things. That is, compare them.
+|Term|What it is|Difference|
+|Hosts file|A local list of names|Only affects your machine|
+|Service discovery|A registry inside a system|Updates within seconds|
+|Content delivery network|Copies of content near users|Uses DNS or anycast to reach them|
+|Load balancer|Shares requests across servers|Works per connection, not per cache|
+These tools are often used together. For example, a name leads to a content network, which forwards to a load balancer.
+In other words, DNS picks a front door, and the next tool picks the room.
+## 19
+Choose the steering method by how fast you must react. That is, match the need.
+|Need|Good choice|Price|
+|One small site|A single address record|No failover|
+|Rare moves|Low TTL before the change|Planning|
+|Users worldwide|Content network or anycast|Provider cost|
+|Fast failover|Load balancer or anycast|More parts|
+|Verified answers|DNSSEC|Careful key management|
+A sensible start is one reliable provider, clear records and automatic renewal. In other words, avoid clever setups until you need them.
+Write down what each record is for. That is, remove the ones nobody can explain.
+## 20
+This topic opens many design interviews. That is, be ready to narrate a visit.
+|Question|Answer|
+|What happens when you type a name?|Lookup, connect, encrypt, request|
+|Why do DNS changes take time?|Caches keep answers for the TTL|
+|What is anycast?|One address announced from many places|
+|A record or CNAME?|Address versus alias to another name|
+|How do you survive a region failure?|Health checks, routing and spare capacity|
+A strong answer mentions caching at several layers. For example, name the browser, the operating system and the resolver.
+Then state one limit, such as that DNS cannot move users instantly. That is, say what the design cannot do.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|What does DNS turn a name into?|An address|
+|Who walks the tree for you?|The recursive resolver|
+|What does TTL control?|How long an answer is kept|
+|Which record names a mail server?|MX|
+|What lets one address live in many cities?|Anycast|
+If an answer was hard, reread step 4. In other words, draw the walk from you to the owner server.
+As practice, run the program above with three names you use, and write down the addresses.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] RFC 1035, Domain Names: Implementation and Specification, 1987.
+- [2] RFC 1034, Domain Names: Concepts and Facilities, 1987.
+- [3] RFC 4786, Operation of Anycast Services, 2006.
+- [4] RFC 4033, DNS Security Introduction and Requirements, 2005.
+@photo p1 | A server rack of the kind that answers name questions
+  server
+  how: Look at the stacked machines.
+  desc: Resolvers and name servers are programs that run on machines like these. First, many copies run in many places. Second, each keeps answers in memory. Without it: there would be nobody to ask. Takeaway: even names depend on real machines.
