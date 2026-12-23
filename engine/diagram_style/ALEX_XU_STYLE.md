@@ -3,6 +3,18 @@
 Source: System Design Interview, Volume 1, 2nd edition (the user's own copy).
 This file records the drawing patterns seen page by page. Figures are never copied, only the style.
 
+## How to draw in this style (read this first)
+
+1. Draw with `engine/scripts/alex_xu_diagrams.py` (single shapes) and `engine/scripts/alex_xu_patterns.py` (composite patterns). Never hand-draw a different look.
+2. `gallery.png` beside this file shows every shape. Redraw it with `python alex_xu_patterns.py`.
+3. White canvas, no title inside the picture; the caption goes under it.
+4. Components are icons. A plain thin cyan box is used only for a named service or step that has no icon.
+5. Arrows are thin with small solid heads. Labels are plain black. Order is shown with circled numbers.
+6. Dashed cyan outlines group things (tier, region, group of servers). The group name sits outside or in the top corner.
+7. Colour carries meaning: blue for data stores, green for servers, another server colour only for a different server role, red for failure or rejection, green for success, solid blue box for the stage being explained.
+8. A system grows figure by figure: repeat the previous picture and add one new part.
+9. A comparison is two panels side by side. An algorithm is a small grid of states, one per step.
+
 ## Catalogue by chapter
 
 ### Chapter 1: Scale from zero to millions (pages 13 to 29)
@@ -39,3 +51,47 @@ This file records the drawing patterns seen page by page. Figures are never copi
 
 ### Chapter 5: Consistent hashing (from page 83)
 - Modulo table drawn under a formula line (serif): server boxes in different outline colours, a removed server filled grey, moved keys in bold red.
+
+### Chapter 6: Key-value store (pages 96 to 118)
+- Ring of nodes: large grey circle, nodes as circles on it (filled cyan for replicas), coordinator as a plain rectangle; solid arrow with the call, dashed arrow back with "ACK", text rotated along the line.
+- Failed node: red cross on the node or on the arrow. Gossip: every node joined to every other, plus a small membership table with the stale row in red.
+- Version history: vertical tree of states joined by arrows with circled steps.
+- Server internals: one large box split into a grey "memory" half and a pale yellow "disk" half, flow numbered in circles.
+- Buckets for comparison: two identical grids side by side with the differing cell filled red.
+
+### Chapter 7: Unique ID generator (pages 119 to 126)
+- Identical server boxes split into two halves inside one dashed holder; a central server with lines to each.
+- Bit layout: digits coloured by field with brackets; conversion shown as a vertical chain of values with the operation beside each arrow.
+
+### Chapter 8: URL shortener (pages 127 to 139)
+- Flow of numbered rectangles with a diamond decision; table card with a grey header and a PK column; real browser header screenshots with red outlines.
+
+### Chapter 9: Web crawler (pages 140 to 157)
+- Large flow of small plain boxes and outline cylinders, every hop numbered in circles.
+- Tree of pages: rectangles fanning left to right with dots for "and so on".
+- Queues: tall stacks of empty slots labelled f1, f2 ... fn, fed by a router box and drained by a selector box, then worker servers.
+
+### Chapter 10: Notification system (pages 158 to 171)
+- Left to right columns: services, notification servers, one queue per channel, workers, third-party services in a dashed column, devices.
+
+### Chapters 11 and 12: News feed and chat (pages 173 to 207)
+- Fan-out: service box, circled steps, graph DB, cache group, message queue, worker group.
+- Sequence with two actors: boxed names, blue lifelines, slanted arrows, green for the acknowledgement, dashed double arrow for two-way traffic.
+- Chat uses purple servers for chat and presence, green for ordinary services; dashed rounded boxes hold each group.
+
+### Chapter 13: Search autocomplete (pages 208 to 227)
+- Trie: small rounded rectangles; the searched path in thick blue with circled steps; candidate nodes outlined green inside a dashed holder; cached top results as text in dashed boxes beside each node.
+- Data pipeline: log file icon, worker groups and DB groups in one horizontal row.
+
+### Chapter 14: YouTube (pages 228 to 255)
+- One pipeline figure repeated, with the stage being explained filled solid blue.
+- Object storage is a green bucket; CDN is the cloud; video pieces are small boxes labelled GOP1, GOP2.
+- World map with coloured countries and labelled pins for upload centres.
+
+### Chapter 15: Google Drive (pages 256 to 275)
+- Same-region and cross-region replication: two dashed region boxes with bucket icons and "replication" arrows.
+- Sync conflict: stick figures with file icons in three small states, green "synced" and red "conflict" arrows.
+- Upload and download: sequence diagram with boxed actors, dashed lifelines, thin activation bars, numbered messages, dashed replies.
+
+## Coverage
+Figures were read in the Drive viewer across all fifteen design chapters. Not every page was opened one by one; open the book again if a figure you need is not described here.

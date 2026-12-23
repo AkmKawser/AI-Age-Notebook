@@ -6525,3 +6525,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Asked whether the Alex Xu diagram pattern was followed and why the gate missed it; said every rule must be checked; asked to study the book and take over the diagram script.
 - **Agentic Log**: Viewed figure pages of the book in Drive. Restyled `engine/scripts/alex_xu_diagrams.py` to match and added missing shapes (slot queue, token stack, table card, plain box, tree node, annotation). Added `engine/scripts/rules_checklist.py` (one entry per rule plus deep content checks) and wired it into `watch_rules_gate.py`. Ran the deep checks on 31 built notes.
 - **Agent Response**: Sample sheet of note 0.9 sent for approval. The new checks fail on the built notes (diagrams in steps 13 and 14, citations, step 15 name, long sentences, software/hardware opening); fixes, rebuild and republish are still to do.
+
+### 2026-12-23 — The Alex Xu pattern stored for every future diagram
+- **User Request**: Study every kind of diagram in the book in detail, store the pattern so later diagrams look exactly the same, and attach it to the universal rules.
+- **Agentic Log**: Read figures across the fifteen design chapters in the Drive viewer. Wrote `engine/diagram_style/ALEX_XU_STYLE.md`, `engine/scripts/alex_xu_patterns.py` and `engine/diagram_style/gallery.png`; added Rule 113.
+- **Agent Response**: Gallery sent for review. Notes not yet rebuilt or republished.

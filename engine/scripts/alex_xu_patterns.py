@@ -108,7 +108,7 @@ def gallery(path: Path) -> None:
     from playwright.sync_api import sync_playwright
 
     cells = [
-        ("user box", ax.user_box(20, 40, 210, 100)), ("DNS", ax.dns_icon(130, 90)), ("CDN", ax.cdn_icon(130, 90)),
+        ("user box", ax.user_box(130, 100)), ("DNS", ax.dns_icon(130, 90)), ("CDN", ax.cdn_icon(130, 90)),
         ("load balancer", ax.load_balancer_icon(110, 90)), ("server", ax.server_icon(130, 90)),
         ("server group", ax.server_cluster_icon(130, 90)), ("tinted server", tinted(ax.server_icon(130, 90, "Chat server"), PURPLE)),
         ("database", ax.db_icon(130, 90)), ("NoSQL", ax.nosql_icon(130, 90)), ("DB group", ax.db_cluster_icon(130, 90)),
