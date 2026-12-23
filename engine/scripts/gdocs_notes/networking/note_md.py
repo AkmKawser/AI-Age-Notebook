@@ -97,6 +97,8 @@ def seq(lines):
         if a != b:
             out += arr(xs[a], y, xs[b], y, color=color)
         ty = y - 4 if a == b else y - 9
+        # a plate behind the label, so that no lifeline runs through the words
+        out += f'<rect x="{mid - half - 4}" y="{ty - 18}" width="{2 * half + 8}" height="23" fill="#FFFFFF"/>'
         out += note(mid, ty, label, 18, color, 700) + badge(mid - half - 17, ty - 6, k + 1, color)
     return out
 
