@@ -28,6 +28,10 @@ Finally, at the other end each wrapping is removed in the reverse order, until y
 |Post office|Add a sack with the city address|The sorting offices|
 |Driver|Add a tag for the next depot only|The next depot|
 |Arrival|Remove tag, sack and box in that order|Your friend reads the card|
+@down d2 | A letter gains one envelope at each level
+  Your letter > Envelope with a desk number > Envelope with a city address > Envelope for the next depot > Letter read by your friend
+  how: Read from left to right. The first three arrows add envelopes, and the last one removes them all.
+  desc: The letter goes in an envelope, that goes in another, and the outer one is meant for the next depot only. At the far end the envelopes come off in reverse order. First, each handler reads only its own envelope. Second, nobody needs to know the whole route. Without it: you would have to carry the letter yourself. Takeaway: each level trusts the level below.
 Where the analogy stops: a parcel travels as one object, while network data is often cut into many small pieces that may take different paths. Also, a router changes a hop counter inside the box, and address translation can rewrite addresses, so the inner box is not completely untouched.
 ## 3
 Learn these words first, because the rest of the topic is built from them [2]. That is, a few small ideas unlock the whole picture.

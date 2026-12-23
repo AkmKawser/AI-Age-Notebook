@@ -5764,6 +5764,15 @@
   },
   {
    "note": "0.4",
+   "key": "d2",
+   "kind": "down",
+   "title": "A letter gains one envelope at each level",
+   "data": [
+    "Your letter > Envelope with a desk number > Envelope with a city address > Envelope for the next depot > Letter read by your friend"
+   ]
+  },
+  {
+   "note": "0.4",
    "key": "d3",
    "kind": "layers",
    "title": "The seven OSI layers, with data names, protocols, TCP/IP and devices",

@@ -308,7 +308,7 @@ Second, the router finds the rule and replaces the destination with the private 
 Third, it records the exchange, so the reply is rewritten the other way.
 Fourth, the server sees the visitor's address, unless the router also rewrites the source.
 Inside a tunnel the relay behaves like a proxy. It accepts the visitor's connection and copies the bytes into a second connection that the agent opened.
-Through a tunnel your server sees the agent as the caller, so with a web-aware relay the real visitor address arrives in a header, while a plain byte relay loses it. By this I mean that logs and limits must read that header.
+Through a tunnel your server sees the agent as the caller, so with a web-aware relay the real visitor address arrives in a header. A plain byte relay loses that address. By this I mean that logs and limits must read that header.
 One tunnel connection often carries many visitors at once, using numbered streams.
 @flow d9b | What a forwarding rule does
   Packet to public port > Match rule > Rewrite destination > Deliver > Rewrite reply
