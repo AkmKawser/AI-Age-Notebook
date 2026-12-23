@@ -67,7 +67,7 @@ D["d02_problem"] = (
     note(250, 100, "Without a network", 24, RED, 700) +
     box(100, 260, "Computer A", 150) + box(400, 260, "Computer B", 150) +
     box(250, 450, "A person with a USB stick", 290, 62, RED) +
-    arr(100, 318, 185, 408, "copy", 1, label_dx=-45) + arr(315, 408, 400, 318, "walk and copy", 2, label_dx=85) +
+    arr(100, 318, 185, 408, "copy", 1, label_dx=-60) + arr(315, 408, 400, 318, "walk and copy", 2, label_dx=75, label_dy=28) +
     '<line x1="500" y1="90" x2="500" y2="510" stroke="#CBD5E1" stroke-width="3"/>' +
     note(750, 100, "With a network", 24, GREEN, 700) +
     box(600, 260, "Computer A", 150) + box(900, 260, "Computer B", 150) +
@@ -198,7 +198,7 @@ D["d12_test"] = (
     "".join(box(x, 300, t, 200, 80, c) for x, t, c in
             ((130, "1. Is my link up?", BLUE), (380, "2. Can I reach my router?", PURPLE), (630, "3. Can I reach the Internet?", "#B45309"), (875, "4. Does the program answer?", GREEN))) +
     arr(232, 300, 278, 300) + arr(482, 300, 528, 300) + arr(732, 300, 773, 300) +
-    arr(500, 142, 150, 256, "start here") +
+    arr(500, 142, 150, 256, "start here", label_dx=-60) +
     note(130, 390, "ipconfig") + note(380, 390, "ping the router") + note(630, 390, "ping 1.1.1.1") + note(875, 390, "Test-NetConnection") +
     note(500, 470, "The first step that fails tells you where the fault is", 21, "#1E293B", 700),
     "Testing a network from the nearest point outward",
