@@ -27,6 +27,7 @@ The shelves are the buffer. That is, memory set aside inside the proxy.
   how: Compare the two columns line by line.
   desc: Each depot idea has a proxy twin. First, a full shelf stops the truck anyway. Without it: the store would grow without limit. Takeaway: every buffer needs a size.
 The analogy stops at one point. That is, network bytes are not boxes, and one connection can carry many requests at once.
+A good depot also tells the factory how much room is left. That is, the factory can slow down before anything is turned away.
 ## 3
 Learn these words first [1] [2]. That is, proxy settings use them.
 |Word|Plain meaning|Small example|
@@ -38,6 +39,7 @@ Learn these words first [1] [2]. That is, proxy settings use them.
 |Pass-through|Forward with little holding|Network address translation|
 TCP (Transmission Control Protocol) delivers a stream of bytes in order. For example, it cuts that stream into segments to carry it.
 A window is how much the receiver is willing to accept. In other words, a shrinking window tells the sender to slow down.
+Keep these six words apart, because settings mix them freely.
 ## 4
 In real life: a buffering proxy keeps two separate connections and a block of memory for each direction [1] [3].
 Why this matters so much: a wrong setting does not fail in a test with fast clients. It fails in production, where clients are slow and numerous.
@@ -61,6 +63,7 @@ What this is NOT: it is not caching. A buffer holds bytes for one connection and
   1>2 buffer full, window closes
   how: Read from top to bottom.
   desc: The server sends fast until the proxy's buffer fills. Then the server waits. First, the two connections move at different speeds. Without it: the server would follow the client from the first byte. Takeaway: the buffer buys time, not speed.
+Keep the two connections apart when you read graphs, because each has its own speed and its own errors.
 ## 5
 We grow one download service. That is, each stage hits a new limit.
 Stage 1: clients connect straight to the server, and a slow client keeps a server worker busy.
@@ -147,6 +150,7 @@ You meet these settings in every reverse proxy and balancer. That is, under diff
 In nginx the response buffering for HTTP can be turned off per location [1].
 A network balancer in a cloud often forwards without ending the connection. In other words, your server still feels the client's speed.
 Check the defaults of your own product. For example, they differ between versions.
+Read the value your version really uses.
 ## 11
 Inside a buffering proxy the loop is simple. That is, read when there is room and write when the other side accepts.
 First, the proxy waits for events on both sockets.
@@ -222,6 +226,8 @@ The first assert is the hard case: a client that reads nothing at all.
   Check client speed > Check proxy queues > Check server writes > Adjust one buffer
   how: Read from left to right.
   desc: Find where bytes are waiting before changing anything. First, the fullest queue points at the slow side. Without it: you would tune the wrong layer. Takeaway: follow the queue.
+Read the proxy's error log next to the graphs. For example, it often records that a response was written to a temporary file.
+That line is an early warning. In other words, the memory buffer is already too small for this traffic.
 ## 14
 Large systems treat buffering as part of flow control across many layers. That is, one setting is never the whole story.
 First, newer protocols carry many streams on one connection and give each its own window, so one slow stream does not stop all.
@@ -255,6 +261,7 @@ The failures tend to appear under load. That is, exactly when you least want the
 |Stuck connections|Slowly growing|Connection count climbs|Timeouts|
 First, check memory and connection count on the proxy. Second, check server worker use. Third, check how fast clients read. Fourth, change one limit and watch.
 Keep a graph of connections beside the memory graph. For example, the two usually rise together.
+Rehearse with a slow test client first.
 ## 17
 Beginners treat the buffer as a free speed boost. That is, check these.
 |Mistake|Why it happens|What is true|
@@ -266,6 +273,7 @@ Beginners treat the buffer as a free speed boost. That is, check these.
 The last mistake leads to buying servers. For example, the real cause is slow clients and a tiny buffer.
 In other words, look at why a worker is busy before adding more.
 Also remember that both directions have buffers. That is, uploads need the same thought.
+Write down which routes stream.
 ## 18
 Several neighbouring ideas control flow. That is, compare them.
 |Term|What it controls|Difference|
@@ -277,6 +285,7 @@ Several neighbouring ideas control flow. That is, compare them.
 A message broker is a large, durable buffer between services. For example, it absorbs bursts that would overwhelm a consumer.
 In other words, choose it when work can wait for minutes and must not be lost.
 Each of these answers the same question in a different place: what happens when one side is faster?
+Name the place first.
 ## 19
 Choose the behaviour per route. That is, start with the traffic.
 |Situation|Good choice|Price|
@@ -287,6 +296,7 @@ Choose the behaviour per route. That is, start with the traffic.
 |Slow uploads|Buffer the request|Memory or disk|
 ==A sensible default for web pages is modest buffering with a cap.== In other words, protect the servers without giving away all the memory.
 Write the sizes down with the reason. That is, the next engineer should know why.
+Then check it with a slow client. For example, confirm that the server worker is released as early as you expected.
 ## 20
 Interviewers use this to test your sense of queues. That is, say where the bytes wait.
 |Question|Answer|
@@ -297,6 +307,7 @@ Interviewers use this to test your sense of queues. That is, say where the bytes
 |How do slow clients hurt servers?|They keep workers waiting|
 A strong answer does the sum. For example, connections multiplied by bytes per connection.
 Then say what you would measure. That is, memory, busy workers and time to first byte.
+If asked about live data, say that buffering delays each event. In other words, the proxy must pass it on as it arrives.
 ## 21
 Test your memory. That is, cover the right column and answer.
 |Question|Answer|
@@ -307,6 +318,7 @@ Test your memory. That is, cover the right column and answer.
 |Which traffic should not be buffered?|Live events|
 If an answer was hard, reread step 4. In other words, draw the two connections and the memory between them.
 As practice, run the model above with a faster drain and notice that it never pauses.
+Then draw the queues of a system you know. That is, mark where bytes wait when one client becomes very slow.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
 - [1] nginx documentation, ngx_http_proxy_module, proxy_buffering.
