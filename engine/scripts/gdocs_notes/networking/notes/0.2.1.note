@@ -1,4 +1,4 @@
-TITLE: 0.2.1 TCP: Ports, Handshake, Sequence Numbers, States and Closing
+TITLE: 0.2.1 TCP in Depth: Ports, Handshake, Sequence Numbers, States and Closing
 SUB: Networking, Intermediate. How two programs open a reliable conversation and end it cleanly.
 ## 1
 In real life: TCP is software inside the operating system of each machine. Your program asks the system for a connection, and the system does the talking [1].

@@ -1,4 +1,4 @@
-TITLE: 0.10 The Kernel Packet Path: Interrupts, NIC Queues, Zero-Copy, io_uring, eBPF and XDP
+TITLE: 0.10 Kernel Packet Path: Interrupts, NIC Queues, Zero-Copy, io_uring, eBPF and XDP
 SUB: Networking, Master. What happens between the network card and your program, and how to make it fast.
 ## 1
 In real life: servers that handle very high traffic are tuned at this level, and most ordinary applications never need it [1]. This is mostly software, running on physical machines.

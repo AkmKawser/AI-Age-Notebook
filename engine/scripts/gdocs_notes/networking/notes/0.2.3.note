@@ -1,4 +1,4 @@
-TITLE: 0.2.3 Sockets: Socket Programming, Blocking and Non-blocking Servers
+TITLE: 0.2.3 Socket Programming: Socket Programming, Blocking and Non-blocking Servers
 SUB: Networking, Intermediate. The interface your programs use to talk over the network.
 ## 1
 In real life: a socket is a software object that the operating system gives to your program. Every web server and client uses one [1].

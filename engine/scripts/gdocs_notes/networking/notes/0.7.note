@@ -1,4 +1,4 @@
-TITLE: 0.7 OSI Layers, the TCP Segment and the UDP Datagram, Byte by Byte
+TITLE: 0.7 The 7-Layer OSI Model, TCP Packet & UDP Datagram Structure
 SUB: Networking, Intermediate. Read a header field by field and know which layer every byte belongs to.
 ## 1
 In real life: engineers name a layer when they report a fault, and they read header fields in packet captures [1]. A header is made and read by software, although it travels through hardware.

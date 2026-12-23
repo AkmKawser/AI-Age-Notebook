@@ -1,4 +1,4 @@
-TITLE: 0.3.1 TLS and PKI: Certificates, the Handshake, mTLS, SNI and 0-RTT
+TITLE: 0.3.1 Keys and Trust: Certificates, the Handshake, mTLS, SNI and 0-RTT
 SUB: Networking, Intermediate. How two machines agree on secrets over a public network and know whom they are talking to.
 ## 1
 In real life: TLS is software inside browsers, servers and libraries such as OpenSSL. Certificates are files issued by companies and tools called certificate authorities [1].

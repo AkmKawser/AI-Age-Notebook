@@ -1,4 +1,4 @@
-TITLE: 0.5.1 Network Performance: Latency, Bandwidth, Loss, BDP and Tuning
+TITLE: 0.5.1 Performance Tuning: Latency, Bandwidth, Loss, BDP and Tuning
 SUB: Networking, Intermediate. Measuring why something is slow and changing the right thing.
 ## 1
 In real life: performance is measured with tools and tuned in software settings, protocol choices and the placement of servers [1].

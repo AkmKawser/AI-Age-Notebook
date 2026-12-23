@@ -24,6 +24,7 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from alex_xu_diagrams import wrap_svg  # noqa: E402
+from diagram_overlap import check as overlaps  # noqa: E402
 
 INK, INDIGO, BLUE = "1E293B", "302E82", "1D4ED8"
 LEADS = (r"In real life:|Why this matters so much:|What this is NOT:|Without it:|With it:|Takeaway:|Caution:|"
@@ -214,6 +215,8 @@ def build(mod, out: Path) -> Path:
             w, h = 1000, 540
             page.set_viewport_size({"width": w, "height": h})
             page.set_content(f"<body style='margin:0'>{wrap_svg(body, w, h)}</body>")
+            found = overlaps(page)  # Rule 34: no label under a circle or icon, nothing cut off
+            assert not found, f"{mod.FILE} diagram {key}: {found}"
             pngs[key] = (out / f"{key}.png", w, h)
             page.screenshot(path=str(pngs[key][0]))
             if '<image ' not in body:  # flat drawings: a palette PNG stays sharp and small

@@ -40,7 +40,7 @@ ICON_RULES = tuple((re.compile(p, re.I), k) for p, k in (
     (r"\b(nat|gateway|front door|lobby|ingress|modem|terminal|endpoint|junction)\b", "gateway"),
     (r"\b(routers?|routing|route[sd]?|bgp|ospf|next hop|post office|anycast|peering|transit|mpls|sd-wan|"
      r"prefix(es)?)\b", "router"),
-    (r"\b(internet|cloud|vpc|network[s]?|exchange point|fabric|mesh|organisation)\b", "cloud"),
+    (r"\b(internet|cloud|vpc|network[s]?(?! card)|exchange point|fabric|mesh|organisation)\b", "cloud"),
     (r"\b(tls|mtls|https|encrypt\w*|decrypt|vpn|wireguard|ipsec|private|secure)\b", "lock"),
     (r"\b(key|keys|secret|passwords?|derive|shared value)\b", "key"),
     (r"\b(certificate\w*|signed|signature|issuer|authority|government|validity)\b", "certificate"),
@@ -127,11 +127,11 @@ def node(cx, cy, text, w=190, h=62, color="#3FB0CE", fill="#FFFFFF"):
         return draw(kind, cx, top + 28 * scale, scale) + label(cx, top + 56 * scale + 18, lines)
     if kind:  # low cell: icon on the left, name beside it
         scale = min(1.0, max(0.7, h / 66))
-        lines = wrap(text, max(9, int((w - 60 * scale - 8) / 9.4)))[:3]
-        width = 60 * scale + max(len(s) for s in lines) * 9.4
+        lines = wrap(text, max(9, int((w - 72 * scale - 8) / 9.4)))[:3]
+        width = 72 * scale + max(len(s) for s in lines) * 9.4
         x = cx - width / 2
-        return (draw(kind, x + 28 * scale, cy, scale)
-                + label(x + 60 * scale, cy + 7 - (len(lines) - 1) * 11, lines, anchor="start"))
+        return (draw(kind, x + 34 * scale, cy, scale)
+                + label(x + 72 * scale, cy + 7 - (len(lines) - 1) * 11, lines, anchor="start"))
     lines = wrap(text, max(8, int((w / S - 12) / 7.6)))
     body = ax.service_box(0, 0, "\n".join(lines), w / S, max(min(h, 84) / S, 17 * len(lines) + 18), fill, color)
     return f'<g transform="translate({cx},{cy}) scale({S})">{body}</g>'

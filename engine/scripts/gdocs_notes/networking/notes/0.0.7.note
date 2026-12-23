@@ -1,4 +1,4 @@
-TITLE: 0.0.7 Wireless and Mobile Networks: Wi-Fi, WPA3, 4G and 5G
+TITLE: 0.0.7 Wireless and Mobile Networking: Wi-Fi, WPA3, 4G and 5G
 SUB: Networking, Beginner to intermediate. How devices connect without a cable, stay secure and keep connected while moving.
 ## 1
 In real life: wireless networking is carried out by radio chips in your phone and laptop, by access points on ceilings and by antennas on masts. Its rules live in the IEEE 802.11 standards and in the 3GPP mobile specifications [1]. So this topic is partly hardware and partly software.

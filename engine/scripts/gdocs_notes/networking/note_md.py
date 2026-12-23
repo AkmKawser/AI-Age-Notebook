@@ -30,8 +30,8 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1]))
 import full_lib  # noqa: E402
 import watch_rules_gate as gate  # noqa: E402
-from alex_nodes import badge, column, spokes, tier, wrap  # noqa: E402
-from note_0_0_1 import arr, box, note  # noqa: E402
+from alex_nodes import badge, column, tier, wrap  # noqa: E402
+from note_0_0_1 import arr, box, note, text_width  # noqa: E402
 
 HEADS = ["The problem it solves", "Real-life analogy", "Before you start: the basics", "The concept in detail",
          "Concept Buildup: From Zero to Scale", "Where it fits in system design", "The parts", "How the parts cooperate",
@@ -90,12 +90,13 @@ def seq(lines):
     for k, (a, b, label) in enumerate(msgs):
         y, a, b = 185 + k * gap, int(a), int(b)
         color = "#2F6690" if b > a else "#16A34A"
-        if a == b:
-            out += note(xs[a], y - 4, label, 18, color, 700) + badge(xs[a] - len(label) * 4.6 - 18, y - 10, k + 1, color)
-            continue
-        out += arr(xs[a], y, xs[b], y, color=color)
-        mid = (xs[a] + xs[b]) / 2
-        out += note(mid, y - 9, label, 18, color, 700) + badge(mid - len(label) * 4.6 - 18, y - 15, k + 1, color)
+        half = text_width(label, 18) / 2
+        mid = xs[a] if a == b else (xs[a] + xs[b]) / 2
+        mid = min(max(mid, half + 40), 990 - half)  # keep the label and its step circle inside the canvas
+        if a != b:
+            out += arr(xs[a], y, xs[b], y, color=color)
+        ty = y - 4 if a == b else y - 9
+        out += note(mid, ty, label, 18, color, 700) + badge(mid - half - 17, ty - 6, k + 1, color)
     return out
 
 
@@ -123,12 +124,29 @@ def layers(lines):
     return out
 
 
+def reach(text, w, h):
+    """Half width and half height of what a star cell really shows (icon plus name)."""
+    wide = max(text_width(line, 19) for line in wrap(text, max(9, int(w / 9.4)))[:3])
+    return min(w, max(wide, 70)) / 2 + 10, h / 2 + 6
+
+
+def spoke(a, b, half_a, half_b):
+    """A line from a to b that starts and ends outside both cells."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    cut = lambda half: min(half[0] / abs(dx) if dx else 9, half[1] / abs(dy) if dy else 9)
+    start, end = cut(half_a), 1 - cut(half_b)
+    if end - start < 0.08:
+        return ""
+    return (f'<line x1="{a[0] + dx * start:.0f}" y1="{a[1] + dy * start:.0f}" x2="{a[0] + dx * end:.0f}" '
+            f'y2="{a[1] + dy * end:.0f}" stroke="#2F6690" stroke-width="1.8"/>')
+
+
 def star(lines):
     center, leaves = lines[0].split(":", 1)[1].strip(), [p.strip() for p in lines[1].split(":", 1)[1].split(";")]
     spots = {3: [(160, 150), (840, 150), (500, 465)], 4: [(160, 150), (840, 150), (160, 445), (840, 445)],
              5: [(500, 108), (850, 235), (730, 455), (270, 455), (150, 235)],
              6: [(170, 130), (830, 130), (860, 305), (830, 465), (170, 465), (140, 305)]}[len(leaves)]
-    out = spokes((500, 300), spots)
+    out = "".join(spoke((500, 300), (x, y), reach(center, 240, 124), reach(t, 220, 108)) for (x, y), t in zip(spots, leaves))
     out += box(500, 300, center, 240, 124)
     for (x, y), t in zip(spots, leaves):
         out += box(x, y, t, 220, 108)

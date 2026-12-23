@@ -1,4 +1,4 @@
-TITLE: 0.2.2 TCP Reliability: Retransmission, Flow Control and Congestion Control
+TITLE: 0.2.2 TCP Reliability and Speed Control: Retransmission, Flow Control and Congestion Control
 SUB: Networking, Intermediate. How TCP repairs loss, protects the receiver and shares a crowded network.
 ## 1
 In real life: these mechanisms are software in the operating system of the two machines. Routers on the path mostly just forward, and sometimes drop, packets [1].

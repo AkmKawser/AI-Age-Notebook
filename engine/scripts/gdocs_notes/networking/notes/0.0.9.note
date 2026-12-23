@@ -1,4 +1,4 @@
-TITLE: 0.0.9 Joining and Testing a Network: DHCP, Gateway, ARP, ICMP, ping and traceroute
+TITLE: 0.0.9 IP Support Protocols: DHCP, Gateway, ARP, ICMP, ping and traceroute
 SUB: Networking, Beginner to intermediate. How a machine gets its settings, finds its neighbours and reports problems.
 ## 1
 In real life: these are programs and tables inside your devices and your router, not separate boxes. A home router usually runs the DHCP service that gives your phone its address [1].

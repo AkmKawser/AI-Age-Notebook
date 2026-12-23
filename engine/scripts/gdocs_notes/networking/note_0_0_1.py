@@ -3,9 +3,11 @@
 import sys
 from pathlib import Path
 
+from PIL import ImageFont
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import alex_xu_diagrams as ax  # noqa: E402
-from alex_nodes import node as box  # noqa: E402
+from alex_nodes import badge, node as box  # noqa: E402
 
 TITLE = "0.0.1 What Is a Network?"
 SUBTITLE = "Networking, Beginner level. Devices, paths and rules, from zero."
@@ -18,14 +20,24 @@ def note(x, y, text, size=20, color="#475569", weight=400):
             f'font-weight="{weight}" fill="{color}" paint-order="stroke" stroke="#FFFFFF" stroke-width="3">{text}</text>')
 
 
+def text_width(text, size):
+    """Width of a bold label as the browser draws it, so a step circle can sit beside it and never on it."""
+    try:
+        return ImageFont.truetype("segoeuib.ttf", size).getlength(text)
+    except OSError:
+        return len(text) * size * 0.62
+
+
 def arr(x1, y1, x2, y2, label="", step=None, **kw):
     dx, dy = kw.pop("label_dx", 0), kw.pop("label_dy", None)
-    out = ax.arrow(x1, y1, x2, y2, step=step, **kw)
+    out = ax.arrow(x1, y1, x2, y2, step=None if label else step, **kw)
     if label:
         upright = abs(x2 - x1) < 5
         x = (x1 + x2) / 2 + dx + (60 if upright else 0)
         y = (y1 + y2) / 2 + (dy if dy is not None else (6 if upright else (-24 if step else -12)))
         out += note(x, y, label, 19, kw.get("color", "#334155"), 700)
+        if step is not None:
+            out += badge(x - text_width(label, 19) / 2 - 17, y - 6, step, "")
     return out
 
 

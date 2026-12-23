@@ -1,4 +1,4 @@
-TITLE: 0.6.1 Network Tools and Packet Analysis: ping, traceroute, DNS, ss, curl, tcpdump and Wireshark
+TITLE: 0.6.1 Tools and Packet Analysis: ping, traceroute, DNS, ss, curl, tcpdump and Wireshark
 SUB: Networking, Intermediate. Seeing what the network actually does.
 ## 1
 In real life: these tools are programs on your computer and on servers. Wireshark and tcpdump read packets through the network card [1].

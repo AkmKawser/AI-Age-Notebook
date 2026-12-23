@@ -1,4 +1,4 @@
-TITLE: 0.6.2 Network Troubleshooting: A Method from Symptom to Root Cause
+TITLE: 0.6.2 Troubleshooting: A Method from Symptom to Root Cause
 SUB: Networking, Intermediate. A repeatable way to find the fault, fix it and stop it returning.
 ## 1
 In real life: troubleshooting is done by people with tools, logs and a checklist, often while users are waiting [1]. The method is not hardware or software, but it works on both.
