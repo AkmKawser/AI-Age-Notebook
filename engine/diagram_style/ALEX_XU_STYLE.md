@@ -34,6 +34,20 @@ Then:
 2. Add a cell for it in `gallery()`, redraw the gallery and look at it beside the other shapes.
 3. Record it here with one line saying what it stands for.
 
+## Flat icons added for networking
+
+`alex_xu_patterns.icon(kind, cx, cy, scale)` draws them. They follow the values above and are not book figures.
+
+| Kind | Stands for |
+|---|---|
+| router, switch, hub, firewall, gateway, cloud | network equipment, a filter, a way in or out, the Internet or a network |
+| laptop, phone, desktop, person, building | the people, their devices and places |
+| wifi, wave, cable, card, chip, disk | radio, signals, wires, the network card, processor or kernel, storage |
+| lock, key, certificate | encryption, secrets and proof of identity |
+| document, table, packet, bits, layers | records and rules, lookup tables, messages, binary data, a protocol stack |
+| clock, port, app, code, gear, search | waiting, a port or socket, a program, code, processing, checking |
+| warning, ok, question, retry, chart | failure, success, a decision or doubt, repeating, measurements |
+
 ## Catalogue by chapter
 
 ### Chapter 1: Scale from zero to millions (pages 13 to 29)

@@ -103,6 +103,94 @@ def versus(x, y, w, h, left_title, right_title):
             f'{ax._text(x + w * .47, y + h / 2, "vs", 16, weight=700)}')
 
 
+# ---------------------------------------------------------------- flat icons (same style as the book's)
+# Every icon is centred on (0, 0), about 56 wide and 52 high, one solid colour with white details.
+# The caller writes the name below or beside it.
+_B, _G, _INK, _CY = "#2E6DA4", "#7BB33A", "#111111", "#3FB0CE"
+
+
+def _w(d, sw=2.6, color="#FFFFFF"):
+    return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round"/>'
+
+
+def _r(x, y, w, h, fill=_B, rx=4, stroke="none", sw=0):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
+
+
+def _c(cx, cy, r, fill="#FFFFFF", stroke="none", sw=0):
+    return f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
+
+
+def _cloud(fill):
+    return f'<path d="M-20,18 a13,13 0 0 1 -2,-26 a17,17 0 0 1 31,-8 a13,13 0 0 1 18,10 a12,12 0 0 1 -4,24 Z" fill="{fill}"/>'
+
+
+def _page():
+    return f'<path d="M-18,-26 H8 L20,-14 V26 H-18 Z" fill="{_B}"/><path d="M8,-26 V-14 H20 Z" fill="#A9C4E8"/>'
+
+
+def _lock():
+    return (_w("M-12,-4 V-13 a12,12 0 0 1 24,0 V-4", 5.5, _B) + _r(-20, -5, 40, 31)
+            + _c(0, 8, 4.5) + _w("M0,9 V17", 3))
+
+
+ICONS = {
+    "router": _c(0, 0, 27, _B) + _w("M-15,0 H-4 M-9,-5 L-4,0 L-9,5 M15,0 H4 M9,-5 L4,0 L9,5 "
+                                    "M0,-4 V-16 M-5,-11 L0,-16 L5,-11 M0,4 V16 M-5,11 L0,16 L5,11"),
+    "switch": _r(-28, -18, 56, 36) + _w("M-17,-7 H16 M9,-13 L16,-7 L9,-1 M17,8 H-16 M-9,2 L-16,8 L-9,14"),
+    "hub": _r(-28, -14, 56, 28) + "".join(_r(-21 + i * 12, -4, 7, 8, "#FFFFFF", 1) for i in range(4)),
+    "firewall": _r(-27, -23, 54, 46) + _w("M-27,-8 H27 M-27,8 H27 M-9,-23 V-8 M11,-23 V-8 M0,-8 V8 M-18,-8 V8 "
+                                          "M18,-8 V8 M-9,8 V23 M11,8 V23", 2),
+    "cloud": _cloud("#7FD3F7"),
+    "gateway": _r(-24, -24, 48, 50) + _w("M-11,26 V-4 a11,11 0 0 1 22,0 V26", 3) + _c(5, 9, 2.6),
+    "laptop": _r(-22, -19, 44, 29, "none", 2, _INK, 2.6) + _w("M-30,17 H30", 4, _INK),
+    "phone": _r(-14, -26, 28, 52, "none", 5, _INK, 2.6) + _w("M-5,-19 H5 M-2,19 H2", 2.4, _INK),
+    "desktop": _r(-26, -23, 52, 34, "none", 3, _INK, 2.6) + _w("M0,11 V22 M-13,23 H13", 3, _INK),
+    "person": _c(0, -16, 9, _B) + f'<path d="M-19,25 v-8 a19,19 0 0 1 38,0 v8 Z" fill="{_B}"/>',
+    "wifi": _c(0, 16, 5, _B) + _w("M-10,5 Q0,-4 10,5 M-18,-5 Q0,-21 18,-5 M-26,-15 Q0,-38 26,-15", 4, _B),
+    "cable": _w("M-14,0 C-4,-20 4,20 14,0", 4, _B) + _r(-29, -8, 15, 16) + _r(14, -8, 15, 16),
+    "card": _r(-28, -17, 52, 32, _G, 3) + _r(-18, -9, 17, 15, "#FFFFFF", 1) + _w("M6,-8 H17 M6,0 H17", 2.4)
+            + _w("M27,-22 V22", 4, _INK) + _w("M-20,19 V23 M-12,19 V23 M-4,19 V23 M4,19 V23", 3, _G),
+    "chip": _r(-19, -19, 38, 38) + _r(-8, -8, 16, 16, "#FFFFFF", 2)
+            + _w("".join(f"M{d},-26 V-20 M{d},20 V26 M-26,{d} H-20 M20,{d} H26 " for d in (-10, 0, 10)), 3, _B),
+    "lock": _lock(),
+    "key": _c(-13, 0, 13, "none", _B, 7) + _w("M0,0 H27 M18,0 V11 M27,0 V9", 6, _B),
+    "certificate": _page() + _w("M-11,-13 H3 M-11,-4 H13 M-11,4 H1", 2.4) + _c(7, 14, 8, "#FFFFFF") + _c(7, 14, 4, _B),
+    "document": _page() + _w("M-10,-12 H2 M-10,-2 H12 M-10,8 H12 M-10,17 H6", 2.6),
+    "table": _r(-27, -22, 54, 44) + _w("M-27,-8 H27 M-27,7 H27 M-9,-8 V22 M9,-8 V22", 2),
+    "packet": _r(-27, -18, 54, 36) + _w("M-25,-15 L0,4 L25,-15", 3),
+    "clock": _c(0, 0, 26, _B) + _w("M0,-15 V0 L11,8", 3.6) + _c(0, 0, 3),
+    "port": _r(-24, -24, 48, 48) + _c(-9, -3, 4.5) + _c(9, -3, 4.5) + _r(-5, 8, 10, 9, "#FFFFFF", 1),
+    "app": _r(-28, -22, 56, 44, "#FFFFFF", 5, _B, 3) + _r(-28, -22, 56, 11, _B, 3)
+           + _r(-20, -3, 17, 17, _B, 2) + _w("M3,0 H19 M3,7 H19 M3,13 H13", 2.4, _B),
+    "code": _r(-28, -22, 56, 44) + _w("M-9,-9 L-18,0 L-9,9 M9,-9 L18,0 L9,9 M4,-12 L-4,12", 3),
+    "gear": _w("".join(f"M0,0 L{x},{y} " for x, y in ((0, -26), (18, -18), (26, 0), (18, 18), (0, 26), (-18, 18),
+                                                      (-26, 0), (-18, -18))), 8, _B) + _c(0, 0, 19, _B) + _c(0, 0, 7),
+    "search": _c(-6, -6, 17, "#FFFFFF", _B, 6) + _w("M7,7 L23,23", 8, _B),
+    "warning": '<path d="M0,-26 L28,23 H-28 Z" fill="#C62828"/>' + _w("M0,-8 V7", 4.6) + _c(0, 16, 3),
+    "ok": _c(0, 0, 25, "#1E7B1E") + _w("M-12,1 L-4,9 L12,-8", 5),
+    "chart": _r(-23, 2, 12, 22, _B, 1) + _r(-6, -10, 12, 34, _B, 1) + _r(11, -24, 12, 48, _B, 1)
+             + _w("M-28,25 H28", 3, _INK),
+    "building": _r(-19, -26, 38, 52, _B, 2) + "".join(_r(x, y, 8, 7, "#FFFFFF", 1) for x in (-12, 4)
+                                                      for y in (-19, -7, 5)) + _r(-5, 16, 10, 10, "#FFFFFF", 1),
+    "question": _c(0, 0, 25, _B) + _w("M-8,-8 a8,8 0 1 1 11,8 q-3,1.5 -3,6", 4.4) + _c(0, 15, 3),
+    "retry": _w("M20,-6 A21,21 0 0 0 -18,-11 M-20,6 A21,21 0 0 0 18,11", 5.5, _B)
+             + f'<path d="M-25,-17 L-22,0 L-6,-9 Z M25,17 L22,0 L6,9 Z" fill="{_B}"/>',
+    "bits": _r(-28, -16, 56, 32)
+            + '<text x="0" y="6" text-anchor="middle" font-family="Consolas, monospace" font-size="17" '
+              'font-weight="700" fill="#FFFFFF">0110</text>',
+    "layers": "".join(f'<path d="M0,{y - 10} L27,{y} L0,{y + 10} L-27,{y} Z" fill="{c}" stroke="#FFFFFF" '
+                      f'stroke-width="1.5"/>' for y, c in ((12, "#1F4E79"), (0, _B), (-12, "#7FA8D9"))),
+    "wave": _w("M-28,0 q7,-24 14,0 t14,0 t14,0 t14,0", 4, _B),
+    "disk": _r(-25, -24, 50, 48) + _r(-13, -24, 26, 16, "#FFFFFF", 1) + _c(0, 10, 9),
+}
+
+
+def icon(kind, cx, cy, scale=1.0):
+    """One flat icon from ICONS, centred on (cx, cy)."""
+    return f'<g transform="translate({cx},{cy}) scale({scale})">{ICONS[kind]}</g>'
+
+
 def gallery(path: Path) -> None:
     """Draw one sample of every shape so the style can be checked by eye."""
     from playwright.sync_api import sync_playwright
@@ -121,7 +209,7 @@ def gallery(path: Path) -> None:
         ("tree node", ax.tree_node(130, 90, "be", filled=True)), ("tick and cross", mark(100, 90) + mark(160, 90, False)),
         ("users", actor(90, 80, "User 1") + actor(170, 80, "User 2")),
         ("dead region", area(20, 45, 100, 110, "DC1") + area(140, 45, 100, 110, "DC2", dead=True)),
-    ]
+    ] + [(f"icon: {k}", icon(k, 130, 95, 1.3)) for k in ICONS]
     wide = [
         ("pipeline with current stage", pipeline(90, 80, ["Preprocessor", "DAG scheduler", "Resource\nmanager", "Task workers"], 1)),
         ("activation sequence", activation_sequence(90, 55, ["Client", "API servers", "Metadata DB"],
