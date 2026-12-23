@@ -50,6 +50,7 @@ add("code", "22 steps in the Brain-First order", 105)
 add("code", "Gate run and rules hash recorded", 75, 110)
 add("code", "Real photo with credit line, or 'No real-world object'", 111)
 add("code", "Alex Xu pattern only (ALEX_XU_STYLE.md); shape choice is also checked by eye", "3.4", 113)
+add("code", "watch_icons.problems(): every icon is saved and no builder draws its own shape", 114)
 
 # --- needs judgement
 add("hand", "Plain mentor English and each unclear line unpacked", 6, 24, 27)

@@ -48,6 +48,10 @@ Then:
 | clock, port, app, code, gear, search | waiting, a port or socket, a program, code, processing, checking |
 | warning, ok, question, retry, chart | failure, success, a decision or doubt, repeating, measurements |
 
+<!-- icon-store:start -->
+Stored icons (36), each also a file in `engine/diagram_style/icons/`: app, bits, building, cable, card, certificate, chart, chip, clock, cloud, code, desktop, disk, document, firewall, gateway, gear, hub, key, laptop, layers, lock, ok, packet, person, phone, port, question, retry, router, search, switch, table, warning, wave, wifi.
+<!-- icon-store:end -->
+
 ## Catalogue by chapter
 
 ### Chapter 1: Scale from zero to millions (pages 13 to 29)

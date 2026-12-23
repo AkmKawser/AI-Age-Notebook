@@ -186,6 +186,11 @@ ICONS = {
 }
 
 
+# every icon ever saved is loaded back, so it can be reused even if its code above is removed (Rule 114)
+for _f in sorted((Path(__file__).resolve().parents[1] / "diagram_style" / "icons").glob("*.svg")):
+    ICONS.setdefault(_f.stem, _f.read_text(encoding="utf-8").split(">", 1)[1].rsplit("</svg>", 1)[0])
+
+
 def icon(kind, cx, cy, scale=1.0):
     """One flat icon from ICONS, centred on (cx, cy)."""
     return f'<g transform="translate({cx},{cy}) scale({scale})">{ICONS[kind]}</g>'
