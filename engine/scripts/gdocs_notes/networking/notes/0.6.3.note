@@ -1,0 +1,331 @@
+TITLE: 0.6.3 What Happens When You Click a Link (Networking Capstone)
+SUB: Networking, Capstone. Every step from one click to a painted page, and how each topic fits.
+## 1
+In real life: the steps are carried out by software in your browser, operating system and many servers, over physical cables and radio links [1] [2].
+You click a link and a page appears in under a second. That is, it feels like a single action.
+Behind it are many separate steps. For example, a name is looked up, a connection is opened, keys are agreed and files are fetched.
+When the page is slow or broken, a single word like "network" explains nothing. In other words, you must know which step failed.
+You have studied the steps one at a time in this series. This note puts them in order.
+==Following one click from start to finish shows where the time goes and where things can fail.== By this I mean a map for every later problem.
+If you do not understand the whole path, you may fix the server when the fault is in the name lookup, or blame the network for a slow script.
+The same path is a common interview question. That is, it tests whether you can connect the ideas.
+@flow d1 | The click in one line
+  Read the URL > Find the address > Connect > Secure > Ask > Receive > Draw
+  how: Read from left to right.
+  desc: Each stage needs the one before it. First, a failure stops everything after it. Without it: you cannot say where the problem lies. Takeaway: learn the order.
+## 2
+Think of ordering a book from a shop in another town. That is, one wish starts a chain of jobs.
+First, you read the order form to see which shop and which book.
+Second, you look up the shop's address.
+Third, you call and agree how to talk, and check that it is the real shop.
+Fourth, you ask for the book, and it arrives in several parcels.
+In other words, you then put the parcels together and read.
+If the address book is wrong, nothing after it matters. For example, the parcels go to the wrong place.
+@cols d2 | An order and a page load
+  Order: read the form; find the address; call and check; receive parcels; assemble
+  Page: parse the URL; DNS lookup; connect and verify; receive data; render
+  how: Compare the two columns line by line.
+  desc: Each shop step has a web twin. First, the order matters. Without it: you might blame the parcels for a wrong address. Takeaway: follow the chain.
+The analogy stops at one point. That is, a browser does many of these jobs for many files at the same time.
+## 3
+Learn these words first [1] [2] [3]. That is, each was taught in an earlier note.
+|Word|Plain meaning|Small example|
+|URL|The address of a resource|https://example.com/page|
+|DNS|Turns names into addresses|A name to 93.184.216.34|
+|TCP|Reliable ordered bytes|The connection|
+|TLS|Encryption and identity|The padlock|
+|HTTP|Requests and responses|GET and 200|
+|Render|Turn files into pixels|The visible page|
+A URL (Uniform Resource Locator) has a scheme, a host, an optional port and a path. In other words, it says how, where and what.
+The scheme https implies port 443. For example, you rarely type it.
+## 4
+In real life: most of these steps are cached somewhere in memory, so the second visit skips many of them [4].
+Why this matters so much: performance work and fault finding both start by naming the slow or broken step. Without the list you are guessing.
+First, the browser reads the URL and checks its own cache. A fresh stored copy may need no network at all.
+Second, it needs the server's address. It asks its own cache, then the operating system, then a resolver, which may ask root, top level and authoritative servers [3].
+Third, the computer decides where to send the packet. A local address is reached directly; anything else goes to the default gateway, and ARP finds its hardware address.
+Fourth, TCP or QUIC opens a connection to the address and port.
+Fifth, TLS agrees keys and the browser checks the certificate against the name. The client also sends the server name, so that one address can serve many sites.
+==The certificate check proves that the machine answering is allowed to serve that name.== That is, encryption alone is not enough.
+Sixth, the browser sends an HTTP request with headers such as the host, the accepted types and cookies.
+Seventh, the request may pass a content delivery network, a load balancer and a proxy before it reaches the application [5].
+Eighth, the application builds a response, often using a cache and a database.
+Ninth, the response returns with a status code and headers. It may be a redirect, which starts the process again at a new address.
+==The browser then finds more files in the page and fetches them, often reusing the same connection.== By this I mean that one click causes many requests.
+Tenth, the browser builds the page from HTML and CSS, runs scripts and paints.
+What this is NOT: it is not one fixed path. Caches, HTTP/3, redirects and proxies change the steps, so check what your own browser did.
+* One click is a chain: name, route, connect, secure, ask, answer, draw.
+@seq d3 | The main exchanges of a first visit
+  actors: Browser; DNS resolver; Server
+  0>1 what is the address
+  1>0 the address
+  0>2 open connection and TLS
+  2>0 certificate and keys
+  0>2 GET the page
+  2>0 200 and HTML
+  how: Read from top to bottom.
+  desc: The name is resolved first. The connection is secured before any request. First, three parties are involved. Without it: the browser would not know where to go. Takeaway: DNS, then connection, then request.
+## 5
+We grow one site from a single server to a global one. That is, the click takes a different path at each stage.
+Stage 1: the name points at one server that runs everything.
+Stage 2: the database moves to its own machine, adding an internal hop.
+Stage 3: a load balancer is placed in front of several application servers.
+@flow d4 | Stages 1 to 3, the path gets longer inside
+  One server > Separate database > Load balancer and many servers
+  how: Read from left to right.
+  desc: The user sees the same link while the inside path changes. First, more hops bring more capacity and more places to fail. Without it: one machine would limit everything. Takeaway: grow behind a stable name.
+Stage 4: users far away wait too long, so a content delivery network serves static files from nearby.
+Stage 5: several regions are added, and the name lookup sends each user to a nearby one.
+@layers d5 | Stages 4 and 5, the global path
+  User: Browser with cache
+  Edge: CDN near the user; CDN near the user
+  Region: Load balancer; App servers
+  Data: Cache; Database
+  how: Read from top to bottom.
+  desc: Many requests end at the edge. Only the rest travel to the region. First, distance is cut for most bytes. Without it: every file would cross the ocean. Takeaway: answer as close to the user as you can.
+Each stage keeps the same link for the user. For example, only the answers behind the name change.
+## 6
+The click is the thread that ties a design together. That is, walk it when you review an architecture.
+|Design level|What matters|Example question|
+|Requirements|Page speed and availability|What is acceptable?|
+|High-level design (current focus)|Every hop on the path|What sits between user and data?|
+|Application architecture|Caching and reuse|What need not be asked again?|
+|Low-level design|Headers and timeouts|What is cached and for how long?|
+Draw the path first and then add numbers. In other words, write the expected time on each arrow.
+==An architecture review can begin with one question: what happens when the user clicks?== That is, gaps show quickly.
+Mark each place where a failure has a fallback. For example, a second address or a stale cached page.
+## 7
+These are the stages with their protocols and earlier notes [1] [2] [3]. That is, use it as an index.
+|Stage|Protocol or tool|Time depends on|Typical fault|
+|Name lookup|DNS|Caches and distance|Wrong or old record|
+|Local delivery|ARP and switching|Local network|Wrong gateway|
+|Routing|IP and BGP|Path length|Unreachable network|
+|Connection|TCP or QUIC|Round trips|Refused or timeout|
+|Security|TLS|Round trips and keys|Certificate error|
+|Request|HTTP|Server work|Error status|
+|Rendering|Browser engine|File size and scripts|Slow or blank page|
+A status code tells you which side answered. For example, a 502 or 504 usually comes from a proxy that could not get a good reply.
+The browser's network panel shows a timing bar for each request. In other words, you can see the stages yourself.
+@photo p1 | A machine of the kind that answers the click
+  server
+  how: Look at the stacked machines.
+  desc: At the far end of the path is a server program on hardware like this. First, it sees only the request. Second, many steps happened before it. Without it: there would be nothing to fetch. Takeaway: the server is one stage of many.
+## 8
+Follow one first visit to a page, in order. That is, say what would break at each step.
+Step 1: the browser parses the URL and finds no cached copy.
+Step 2: it resolves the name; a failure here shows an unknown host error.
+Step 3: the computer sends packets through its gateway toward the address.
+Step 4: the handshake completes; a silent drop shows as a timeout.
+Step 5: the certificate is checked; a mismatch shows a warning page.
+Step 6: the request is sent and the server answers.
+Step 7: the browser reads the HTML and asks for styles, scripts and images.
+Step 8: the page is laid out and painted.
+==The error message usually names the stage, so read it before changing anything.== By this I mean that each stage fails in its own way.
+A redirect from a short address repeats steps 2 to 6 for the new host. For example, each extra redirect adds delay.
+Cookies travel with the request so the site can recognise you. That is, the protocol itself remembers nothing between requests.
+@flow d7 | Where each error comes from
+  Unknown host > Timeout > Certificate warning > Error status > Blank page
+  how: Read from left to right.
+  desc: The errors follow the order of the stages. First, the earlier the error, the less of the path was used. Without it: you would search everywhere. Takeaway: match the error to the stage.
+## 9
+A user reports that the shop's page will not load on a hotel network. That is, it works from home.
+|Word you need|Meaning in this example|
+|Captive portal|A login page a network forces on you|
+|Resolver|The DNS server that answers|
+|Intercept|Change traffic in the middle|
+Step 1: the team asks for the exact message, which is a certificate warning.
+Step 2: a certificate warning means the connection reached something that is not the real site.
+Step 3: the hotel network is redirecting visitors to its own login page.
+Step 4: the user completes the hotel login.
+Step 5: the shop then loads with a valid certificate.
+Without it: the team would have restarted servers that were healthy. With it: the message pointed to the path near the user.
+What to notice: First, the same link behaved differently by network; that is, the path matters. Second, the browser protected the user; in other words, the check worked. Third, nothing needed fixing on the server; by this I mean that knowing the stages saved hours.
+@flow d8 | Reading the warning
+  Certificate warning > Not the real server > Hotel portal > Log in > Page loads
+  how: Read from left to right.
+  desc: The message leads to the cause. First, the warning comes from the security stage. Without it: the user might click through into danger. Takeaway: never ignore certificate warnings.
+## 10
+You use this walk in daily work. That is, far beyond interviews.
+|Task|How the walk helps|Tool|
+|Page is slow|Find the longest stage|Browser network panel|
+|Site is down|Find the first failing stage|curl -v and dig|
+|Planning a launch|Check each hop's capacity|Architecture diagram|
+|Security review|See where data is readable|Path with TLS ends|
+|Cost review|See what travels far|CDN reports|
+The command curl -v prints the address, the connection, the handshake and the headers. For example, one run covers most of the path.
+The command dig shows the answer to a name lookup and how long it may be kept.
+Private browsing or an empty cache shows the first visit cost. In other words, returning users see a faster path.
+## 11
+Inside the browser the work is split among several parts. That is, they run side by side.
+First, a network service holds caches and connections.
+Second, a parser reads HTML as it arrives and finds more files early.
+Third, style rules are combined with the structure of the page.
+Fourth, the layout step computes where each box goes.
+Fifth, the paint step draws the pixels, while scripts may change the page and repeat the work.
+==The page can start to appear before all files have arrived, so order and size of files decide what the user sees first.== By this I mean that the first paint matters.
+A script that blocks parsing delays everything after it. For example, loading it later often helps.
+Connections are reused for the same site. That is, only the first file pays the setup.
+@flow d9 | From bytes to pixels
+  HTML arrives > Structure built > Styles applied > Layout > Paint > Scripts update
+  how: Read from left to right.
+  desc: The browser turns text into a picture in steps. First, a blocking file can stall the line. Without it: there would be nothing on screen. Takeaway: send important content first.
+## 12
+This program walks the first stages and times each one. That is, you can run the path yourself.
+```
+# walk.py
+import socket
+import ssl
+import time
+
+host = "example.com"
+
+
+def timed(label, work):
+    start = time.perf_counter()
+    result = work()
+    print(label, round((time.perf_counter() - start) * 1000), "ms")
+    return result
+
+
+address = timed("lookup", lambda: socket.gethostbyname(host))
+raw = timed("connect", lambda: socket.create_connection((address, 443), 5))
+secure = timed("tls", lambda: ssl.create_default_context().wrap_socket(raw, server_hostname=host))
+secure.sendall(f"GET / HTTP/1.1\r\nHost: {host}\r\nConnection: close\r\n\r\n".encode())
+print(timed("first bytes", lambda: secure.recv(100)).split(b"\r\n")[0])
+```
+Line 16: the name becomes an address.
+Line 17: the TCP connection is opened with a time limit.
+Line 18: TLS checks the certificate against the name.
+Lines 19 and 20: the request is sent and the status line is read.
+Using it: run python walk.py. It prints four timings and the status line.
+The numbers change from run to run. In other words, caches and distance affect them.
+@flow d10 | What the program measures
+  Lookup time > Connect time > TLS time > First byte time
+  how: Read from left to right.
+  desc: Each stage is timed alone. First, the largest number is where to look. Without it: you would know only the total. Takeaway: measure by stage.
+## 13
+Faults can be tested in order. That is, stop at the first stage that fails.
+|What goes wrong|What you see|Safe reaction|
+|Name not found|Unknown host|Check the record and resolver|
+|No route or blocked|Timeout|Check path and firewall|
+|Nothing listening|Connection refused|Check the service|
+|Bad certificate|Warning page|Check name and expiry|
+|Server error|5xx status|Read server logs|
+|Script error|Blank or broken page|Open the console|
+==Change nothing until you have located the stage, because random changes add new faults.== That is, diagnose first.
+Compare with a second network. For example, a phone connection shows whether the fault is local.
+A test can keep the order of your checks.
+```
+# test_stages.py
+stages = ["name", "connect", "tls", "http", "render"]
+
+
+def first_failure(results):
+    return next((s for s in stages if not results.get(s, False)), None)
+
+
+assert first_failure({"name": True, "connect": False}) == "connect"
+assert first_failure({s: True for s in stages}) is None
+assert first_failure({}) == "name"
+print("the first failing stage is reported")
+```
+The second assert is the negative case: a healthy path reports no failure.
+@flow d11 | The order of checks
+  Name > Connect > Certificate > Status > Page
+  how: Read from left to right.
+  desc: Check the earliest stage first. First, later stages cannot work if earlier ones fail. Without it: time is wasted on the wrong layer. Takeaway: go in order.
+## 14
+Large sites shorten and protect the path with many techniques. That is, the same stages, handled closer and earlier.
+First, names are answered differently by location, or one address is announced from many places.
+Second, edge servers end connections near users and cache content.
+Third, HTTP/3 reduces the round trips needed to start.
+Fourth, the server can suggest early which files the page will need.
+==Most large speed gains come from skipping a stage or moving it closer to the user.== By this I mean cache, reuse and distance.
+Protection sits on the path too. For example, filters at the edge stop attacks before they reach the application.
+Teams measure real users, because laboratory timings hide slow networks.
+@cols d12 | A first visit and a return visit
+  First visit: lookup; connect; TLS; download everything
+  Return visit: cached name; reused or resumed connection; cached files
+  how: Compare the two columns.
+  desc: The second visit skips much of the path. First, caching is the reason. Without it: every visit would pay the full cost. Takeaway: test both.
+## 15
+The name capstone comes from building: the last stone that holds an arch together. This note does that for the series. The word link means a connection from one document to another.
+Tim Berners-Lee proposed the web of linked documents at CERN in 1989 [6].
+|Year|What happened|Who or source|
+|1983|DNS design published|RFC 882 and 883|
+|1989|The web proposed|Tim Berners-Lee [6]|
+|1994|HTTPS introduced by Netscape|Netscape|
+|2015|HTTP/2 published|RFC 7540|
+|2022|HTTP/3 published|RFC 9114|
+The word browser comes from browsing, looking around freely. For example, the early programs let people wander between pages.
+Please verify dates in the listed sources before quoting them.
+## 16
+The same page can fail at many places. That is, the blast radius depends on the stage.
+|Failure|Blast radius|How you notice|Recovery|
+|DNS record wrong|Every visitor|Unknown host or wrong site|Fix and wait for caches|
+|Certificate expired|Every visitor|Warnings|Renew|
+|Edge location down|One region|Regional errors|Route elsewhere|
+|Application bug|Some pages|5xx or broken page|Roll back|
+|Database slow|Pages that need data|Long waits|Cache, fix query|
+First, ask who is affected. Second, find the earliest failing stage. Third, check what changed. Fourth, restore and then investigate.
+Keep short notes of normal timings. For example, you then see at once which stage grew.
+## 17
+Beginners compress the path into one word. That is, check these.
+|Mistake|Why it happens|What is true|
+|The internet is down|The page failed|One stage failed|
+|DNS changes apply at once|You saved the record|Caches keep old answers|
+|HTTPS means the site is honest|The padlock shows|It proves the name only|
+|One page is one request|It looks like one|There are many|
+|Fast for me is fast|Caches help you|New and far users differ|
+The third mistake matters for safety. For example, a fake shop can have a valid certificate for its own name.
+In other words, check the name in the address bar and not only the padlock.
+Also avoid testing only with a warm cache. That is, clear it now and then.
+## 18
+Several related walks follow other paths. That is, compare them.
+|Term|Starts with|Difference|
+|API call|A program request|No rendering|
+|Email sending|A message to a server|Different protocols|
+|Video playback|A manifest file|Many small segments|
+|Mobile app request|A tap|No browser cache rules|
+|Internal service call|Another service|Service discovery instead of public DNS|
+The first stages repeat in all of them. For example, each needs a name, a route and a connection.
+In other words, learn the click once and reuse the method.
+Then add what is special about the new path, such as retries or offline storage.
+## 19
+Choose what to improve by where the time goes. That is, measure first.
+|Slow stage|Good choice|Price|
+|Name lookup|Longer caching time|Slower changes|
+|Connect and TLS|Edge servers and reuse|Provider cost|
+|Server work|Caching and query tuning|Freshness|
+|Download|Compression and smaller files|Build effort|
+|Rendering|Less blocking script|Development time|
+A sensible default is to fix the largest stage and measure again. In other words, avoid tuning what is already small.
+Set a time budget for the whole click. That is, each stage gets a share.
+## 20
+This is a favourite interview question. That is, structure the answer by stages.
+|Question|Answer|
+|What happens first?|URL parsing and cache check|
+|How is the name resolved?|Caches, then resolver and servers|
+|What secures the connection?|TLS with a certificate check|
+|Where can a redirect occur?|In the server response|
+|Why is the second visit faster?|Caches and reused connections|
+A strong answer gives the outline first and then goes deeper where asked. For example, name seven stages in one breath.
+Then say what could fail at each. That is, show you can debug it.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|Which protocol finds the address?|DNS|
+|Which finds the gateway's hardware address?|ARP|
+|What does TLS check besides encrypting?|The certificate and name|
+|What does a 504 suggest?|A proxy did not get a timely reply|
+|Name the last stage|Rendering|
+If an answer was hard, reread step 4. In other words, say the whole chain aloud from memory.
+As practice, run the program above on two sites and compare the four timings. Then explain the largest difference.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] RFC 9110, HTTP Semantics, 2022.
+- [2] RFC 8446, TLS 1.3, 2018.
+- [3] RFC 1034, Domain Names, Concepts and Facilities, 1987.
+- [4] RFC 9111, HTTP Caching, 2022.
+- [5] Hussein Nasser, Fundamentals of Network Engineering, lecture on clicking a link.
+- [6] CERN, A short history of the Web, home.cern.

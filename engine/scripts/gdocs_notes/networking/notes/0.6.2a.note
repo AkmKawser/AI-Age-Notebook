@@ -1,4 +1,4 @@
-TITLE: 0.6.2a Case Study: A Database Connection Killed by a Router's Idle Timeout
+TITLE: 0.6.2a Case Study - A Database Connection Killed by a Router's Idle Timeout
 SUB: Networking, Advanced. Why a long local calculation can leave a PostgreSQL client holding a dead connection.
 TYPE: case-study
 ## 1
