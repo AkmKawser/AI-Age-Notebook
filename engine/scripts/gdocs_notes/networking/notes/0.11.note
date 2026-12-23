@@ -222,7 +222,7 @@ Step 3: you give that name to the payment service as the callback address.
 Step 4: the service sends a request to the public name over HTTPS.
 Step 5: the relay finds your connection and sends the request down it.
 Step 6: the agent passes it to port 3000 and returns the answer.
-==The relay may decrypt the traffic in order to route it, so read how your tunnel service handles encryption.== By this I mean that it can be able to see your data.
+==The relay may decrypt the traffic in order to route it, so read how your tunnel service handles encryption.== By this I mean that the relay may be able to see your data.
 Check the signature on each webhook too. For example, anyone who learns the address can send a fake message.
 @flow d7b | One webhook through a tunnel
   Payment service > Relay > Open tunnel > Agent > Local server
