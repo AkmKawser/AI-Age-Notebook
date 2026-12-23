@@ -218,7 +218,7 @@ D["d13_graph"] = (
     "".join(f'<line x1="120" y1="{450 - v * 7.5}" x2="920" y2="{450 - v * 7.5}" stroke="#E2E8F0"/>' + note(92, 456 - v * 7.5, str(v), 18) for v in (10, 20, 30, 40)) +
     f'<polyline points="{_pts}" fill="none" stroke="{RED}" stroke-width="5"/>'
     f'<polyline points="{_star}" fill="none" stroke="{GREEN}" stroke-width="5"/>' +
-    note(700, 130, "Every pair wired: 45 cables at 10", 21, RED, 700) + note(770, 355, "One switch: 10 cables", 21, GREEN, 700) +
+    note(430, 130, "Every pair wired: 45 cables at 10", 21, RED, 700) + note(770, 355, "One switch: 10 cables", 21, GREEN, 700) +
     note(520, 515, "Number of devices", 19) + note(60, 70, "Cables", 19),
     "Cables needed as devices are added",
     "The bottom line counts devices and the left line counts cables. Compare how fast the red line and the green line climb.",
