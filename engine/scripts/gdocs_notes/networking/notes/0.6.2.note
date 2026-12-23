@@ -1,0 +1,328 @@
+TITLE: 0.6.2 Network Troubleshooting: A Method from Symptom to Root Cause
+SUB: Networking, Intermediate. A repeatable way to find the fault, fix it and stop it returning.
+## 1
+In real life: troubleshooting is done by people with tools, logs and a checklist, often while users are waiting [1].
+A failure report is usually vague. That is, "the Internet is down" may mean one page, one laptop or a whole office.
+The first problem is scope. For example, you must learn who is affected before you choose where to look.
+The second problem is noise. Many things look wrong at once, and most of them are not the cause.
+The third problem is pressure. In other words, people change several things at once, and then nobody knows which change helped or harmed.
+==A troubleshooting method turns this into a sequence.== The steps are: describe the symptom, find the scope, test layer by layer, form one idea, test it and record the result. By this I mean a disciplined search.
+==Change one thing at a time and keep what you learn.== That is, the method protects you from your own hurry.
+If you do not understand it, you will restart things until the fault hides and returns later at a worse moment.
+@cols d1 | Random action and a method
+  Random action: restart many things; change several at once; no notes; fault returns
+  Method: define the symptom; isolate the layer; one change at a time; record and prevent
+  how: Read each row across the two columns.
+  desc: The left column hopes for luck. The right column narrows the search. First, scope comes before action. Without it: you would fix the wrong thing. Takeaway: find where before you fix what.
+## 2
+Think of finding why a lamp does not light. That is, you do not replace the whole house wiring first.
+First, you check whether other lamps work. This tells you the scope.
+Second, you check the switch and the bulb, the nearest and cheapest parts. This is starting at your own end.
+Third, you follow the wire back to the fuse box, step by step. This is moving layer by layer.
+Fourth, you change one thing, such as the bulb, and watch. For example, if you change bulb and switch together, you learn nothing about which was broken.
+In other words, a good search rules things out until only one remains.
+@seq d2 | Finding the broken part
+  actors: Person; Lamp; Fuse box
+  0>1 is it only this lamp?
+  1>0 others work
+  0>1 try a new bulb
+  1>0 still dark
+  0>2 check the fuse
+  how: Read from top to bottom.
+  desc: The scope is checked first. Then the cheapest part. Then the next. First, each answer removes suspects. Without it: you would buy a new lamp for a blown fuse. Takeaway: rule out in order.
+The analogy stops at one point. That is, network faults can be intermittent, so a fault may hide while you test.
+## 3
+Learn these words first, since incident reports use them [2]. That is, they structure the story.
+|Word|Plain meaning|Example|
+|Symptom|What is seen|Page does not load|
+|Scope|Who and what is affected|One office|
+|Hypothesis|A testable idea|The gateway is wrong|
+|Isolation|Narrowing to one part|Only Wi-Fi fails|
+|Root cause|The underlying reason|Expired certificate|
+|Workaround|A temporary relief|Use another server|
+|Rollback|Undo a change|Restore the old rule|
+A hypothesis should be something a test can disprove. For example, "DNS is broken" becomes "this name returns no address from our resolver".
+A workaround eases the pain but does not remove the cause. In other words, record that the root cause is still open. A runbook (a written list of steps) guides the first response.
+## 4
+In real life: an engineer on call follows a written sequence so that nothing obvious is missed at three in the morning [1].
+Why this matters so much: downtime costs money and trust. A team without a method repeats the same mistakes. That is, the method is as important as the tools.
+Start by writing the symptom in the user's words and then in facts: what, where, since when and what changed. Recent changes are the most common source of faults [3]. ==Ask what changed first.==
+Next, decide the scope (who and what is affected). One user, one site or everyone points to different places.
+Then test layer by layer, from the bottom up or from the top down. Bottom up means checking the link, then the address, then the route, then the name, then the port, then the application. A faster option is to divide the path in half, test the middle and keep the half that still fails [4]. ==Halving the path finds a fault in few steps.==
+Form one hypothesis, predict what you would see if it were true and test it. If the prediction fails, drop the idea. Keep the failed ideas in your notes too, so that nobody tests them again during the same incident. Also record the time of each test, because a result only means something when you know what else was happening at that moment on the network.
+
+Stay calm and say what you know and what you do not. A short honest update is better than a confident guess that sends other people in the wrong direction.
+Fix with a change you can undo, verify from the user's side and then write down what happened, so that the same fault can be caught sooner.
+What this is NOT: a restart is not a diagnosis. It may hide the cause and lose the evidence.
+@flow d3 | The troubleshooting loop
+  Symptom > Scope > Recent change > Test layers > Hypothesis > Fix and verify
+  how: Read from left to right.
+  desc: Each step narrows the search. The last one confirms the fix. First, verification closes the loop. Without it: you might declare success too early. Takeaway: verify from the user's side.
+@layers d4 | Layers to check from the bottom
+  Link: cable; Wi-Fi; interface up
+  Address: IP; mask; gateway
+  Path: routes; firewall
+  Name: DNS answer
+  Service: port; certificate; application
+  how: Read from top to bottom.
+  desc: Each row depends on the row above it. A failure low down explains failures higher up. First, check the lowest broken layer. Without it: you would debug an application while the cable is out. Takeaway: foundations first.
+* Define, scope, ask what changed, test by layer, try one idea, verify and write it down.
+## 5
+We now follow one incident from report to prevention. That is, each step produces a fact.
+Stage 1: a report says the shop is slow and sometimes fails.
+Stage 2: the team learns that only users in one region are affected.
+Stage 3: they find a routing change at a provider that morning.
+@flow d5 | Stages 1 to 3, from report to suspect
+  Vague report > One region only > Recent routing change > Suspect provider path
+  how: Follow from left to right.
+  desc: The complaint is narrowed to a region. A change that day is found. The path becomes the suspect. First, scope guides the search. Without it: the team would test servers in vain. Takeaway: narrow, then suspect.
+Stage 4: they confirm with traceroute from that region and ask the provider.
+Stage 5: traffic is moved, the provider fixes the route and the team adds an alert.
+@flow d6 | Stages 4 and 5, confirm, fix and prevent
+  Test from region > Contact provider > Move traffic > Verify users > Add alert
+  how: Read left to right.
+  desc: The idea is tested where the users are. A workaround is applied. The fix is confirmed. Monitoring is improved. First, prevention is part of the fix. Without it: the next time would be found by users again. Takeaway: end with an alert.
+In other words, the incident ends when it is understood and watched, not when it quiets down.
+## 6
+Troubleshooting depends on what the system lets you see. That is, design for diagnosis.
+|Design level|What matters|Example question|
+|Requirements|Recovery time|How fast must we restore?|
+|High-level design|Monitoring points|Where can we see traffic?|
+|Application architecture|Logs and identifiers|Can one request be traced?|
+|Operations (current focus)|Runbooks and access|Who can change what?|
+A request identifier that travels through every service turns a mystery into a list. For example, you can find where a request spent its time.
+Keep a change log with dates, so that "what changed" has a quick answer.
+Practise recovery before you need it. In other words, a rollback that was never tried may fail.
+## 7
+These are the parts of an incident [2]. That is, each has a purpose.
+|Part|What it is|Its job|If missing|
+|Symptom statement|Facts of the fault|Focus the search|Chasing rumours|
+|Timeline|Events with times|Show cause and effect|Confusion|
+|Owner|Person leading|Coordinate|Everyone waits|
+|Communication|Updates to users|Reduce noise|Repeated questions|
+|Evidence|Logs and captures|Prove the cause|Guessing|
+|Review|What we learned|Prevent repeat|Same fault again|
+An incident lead need not fix the fault. That is, the lead keeps order while others test.
+A short, regular update stops people from starting their own tests. In other words, communication protects the investigation.
+@star d7 | What to write down first
+  center: Incident note
+  leaves: Symptom; Scope; Start time; Recent changes; Actions taken; Result
+  how: Start in the middle and read each spoke.
+  desc: A few facts written early save confusion. Actions and results form the story. First, times let you match events. Without it: you would guess the order later. Takeaway: write as you go.
+@photo p1 | A real router, the first device to check at home
+  router
+  how: Look at the lights and sockets.
+  desc: The lights on a device like this show power and links, which is a quick physical check. First, a dark light often explains everything. Without it: you might debug software while a plug is loose. Takeaway: look at the hardware first.
+## 8
+Follow a home case with the halving method. That is, a laptop cannot open a site.
+|Word you need|Meaning in this example|
+|Gateway|The router's address|
+|Public address|An address outside the home|
+Step 1: the laptop has an IP address, so the basic setup exists.
+Step 2: ping to the router works, so the home link works.
+Step 3: ping to a public address works, so the path to the Internet works.
+Step 4: looking up the site's name fails, so the fault is in DNS.
+Step 5: you set a different resolver and the site opens. ==Four tests moved the fault from "the Internet" to one service.== That is, each test cut the search.
+For example, without the name test you might have replaced the router. Note the fix as well. Then check again later. Keep notes.
+@seq d8 | Four tests that narrow the fault
+  actors: Laptop; Router; Internet
+  0>1 ping router: ok
+  0>2 ping public address: ok
+  0>2 look up name: fails
+  0>2 use other resolver: ok
+  how: Read from top to bottom.
+  desc: The first two tests clear the link and the path. The third points at names. The fourth confirms it. First, each test has one meaning. Without it: you would change everything at once. Takeaway: one test, one conclusion.
+## 9
+A team sees errors only for some requests after a release. That is, a partial failure.
+|Word you need|Meaning in this example|
+|Canary|A small first release group|
+|Error rate|Share of failed requests|
+Step 1: the error rate rose right after a deployment.
+Step 2: only requests served by two new machines fail.
+Step 3: those machines cannot reach the database because a security rule lists only old addresses.
+Step 4: the team removes the new machines, adds the rule and returns them.
+Step 5: they add a health check that tests the database path.
+Without it: they would search the code for hours. With it: the path is checked before traffic arrives.
+What to notice: First, partial failure points to a difference between groups; that is, compare good and bad. Second, a release is a change; in other words, look there first. Third, fix the check as well as the fault; by this I mean that the same mistake should be caught earlier.
+Rolling back first and investigating later is often the right order when users suffer.
+@flow d9 | Handling errors after a release
+  Errors rise > Compare good and bad > Remove bad > Find missing rule > Add check
+  how: Read from left to right.
+  desc: Notice, compare, protect users, find the cause and add a guard. First, protect users before finishing the study. Without it: the fault would keep hurting while you read logs. Takeaway: relieve, then explain.
+## 10
+You meet these patterns again and again. That is, recognise the family of fault.
+|Pattern|Likely cause|Test|
+|Works by address, not name|DNS|Look up the name|
+|Works locally, not remotely|Firewall or bind address|Check listening address|
+|Fails for large data only|MTU or size limit|Send smaller data|
+|Fails at certain hours|Load or scheduled job|Compare timeline|
+|Fails after a while|Idle timeout|Keepalive settings|
+A service that listens only on the loopback address is reachable from the same machine but not from others. For example, check whether it listens on 127.0.0.1 or on all addresses.
+In other words, the same symptom can come from a setting that looks unrelated.
+Keep a list of your past faults and their tests.
+## 11
+Inside a diagnosis, you are testing a chain of dependencies. That is, each link needs the one before.
+First, a request needs a link, then an address and then a route.
+Second, the name must resolve and the port must accept.
+Third, the protocol handshake and certificate must succeed.
+Fourth, the application and its own dependencies must answer.
+Fifth, any of these can be slow instead of broken, which looks like a fault to users [5].
+==A slow dependency often appears as a failure higher up.== That is, timeouts turn slowness into errors.
+For example, a database query that takes too long can produce a gateway error at the front.
+@flow d10 | The chain behind one request
+  Link > Address and route > Name > Port and handshake > Application > Its dependencies
+  how: Read from left to right.
+  desc: A request passes each of these in turn. A break or delay anywhere shows at the end. First, find the earliest failing link. Without it: you would blame the last one. Takeaway: follow the chain back.
+@cols d11 | Bottom up and top down
+  Bottom up: start at cable and address; thorough; slower; good when unsure
+  Top down: start at the application error; fast when logs are clear; may miss low faults
+  how: Compare the two columns.
+  desc: Both are valid. The left checks foundations. The right follows the error. First, halving combines them. Without it: you might always start at the same end. Takeaway: choose by the evidence.
+## 12
+A small model shows the halving method on a chain of checks. That is, it teaches the search, not a real network.
+```
+# halve_demo.py
+def first_broken(checks):
+    low, high, tries = 0, len(checks) - 1, 0
+    while low < high:
+        mid = (low + high) // 2
+        tries += 1
+        if checks[mid]:
+            low = mid + 1
+        else:
+            high = mid
+    return low, tries
+
+LAYERS = ["link", "address", "route", "name", "port", "tls", "app", "database"]
+state = [True, True, True, False, False, False, False, False]
+
+index, tries = first_broken(state)
+print(LAYERS[index], tries)
+```
+Lines 2 to 11: a binary search for the first failing check.
+Lines 13 to 14: the layers in order, with a fault from the name layer upward.
+Lines 16 to 17: the search reports the first broken layer and the number of tests.
+Using it: run python halve_demo.py. It prints name 3.
+The method assumes that everything above the first fault also fails, as in a chain. Real networks can have two faults, so verify after fixing.
+@flow d12 | What the search does
+  Test the middle > Keep the failing half > Repeat > Find first break
+  how: Read from left to right.
+  desc: Each test discards half the suspects. A few tests are enough. First, eight layers need only three tests. Without it: you might try all eight. Takeaway: halve the problem.
+## 13
+The method itself can go wrong under pressure. That is, watch for these traps.
+|What goes wrong|What you see|Safe reaction|
+|Many changes at once|Nobody knows what helped|One change, note it|
+|Fixing without evidence|Fault returns|Prove the cause first|
+|Losing logs by restart|No evidence|Save logs first|
+|No rollback plan|Change makes it worse|Plan undo before change|
+|Everyone testing|Noise and load|One lead, clear tasks|
+==Before a risky change, know how you will undo it.== That is, an untested fix can be worse than the fault.
+Save the evidence before you restart anything, because a restart clears memory, connection tables and sometimes logs. For example, copy the error output, the open connections and the time.
+A test can guard your rule that every change has a rollback.
+```
+# test_change.py
+def ready(change):
+    return bool(change.get("action")) and bool(change.get("rollback"))
+
+assert ready({"action": "add rule", "rollback": "remove rule"})
+assert not ready({"action": "add rule"})
+assert not ready({})
+print("changes need a rollback")
+```
+The last two assertions are the negative cases, so a change without a way back is refused.
+Keep the rule light so that people follow it during an incident. In other words, one sentence that says how to undo is enough, and it is far better than a long form that nobody fills in while users are waiting for the service to return. Review it after each incident too. Improve the wording when people skip it. Then test it.
+## 14
+Larger systems add practices around the method. That is, the same steps shared across teams.
+Runbooks describe the first checks for known alerts, so that a new person can act.
+Synthetic checks test key paths from several places, so that you learn of a fault before users report it.
+Dashboards show error rate, latency and traffic together, which makes the start of a fault visible.
+Game days practise a failure on purpose in a safe setting.
+A blameless review asks what in the system allowed the mistake, not who made it [6].
+==A review without an action changes nothing.== That is, give each action an owner and a date.
+For example, "add a check for the database path to the health probe" is an action, while "be more careful" is not.
+Share the lessons with other teams, because the same pattern tends to appear elsewhere. In other words, a fault found once should protect many services.
+Track whether the actions were done, and look at repeat incidents as a sign that the learning did not take hold. Over time this gives a picture of which parts of the system break most and where investment would help, and it gives the next person on call a calmer night.
+## 15
+The word joins trouble and shoot, and it is commonly linked to people who repaired telegraph and telephone lines. That is, please verify its origin before quoting it.
+|Year|What happened|Who or source|
+|1983|ping offers a first reachability test|M. Muuss|
+|1987|traceroute shows the path|V. Jacobson|
+|2012|Blameless post-mortems popularised|J. Allspaw, Etsy|
+|2016|Site reliability practices published|Google|
+The method is older than computers: observe, guess, test, conclude. In other words, it is the scientific method applied to a fault. Networks only give it more layers and faster tools.
+Please verify dates in the listed sources before quoting them. For example, check the original talk or book for the year.
+## 16
+Some faults are hard to diagnose by their nature. That is, expect them and prepare.
+|Failure|Why hard|How you notice|What helps|
+|Intermittent loss|Gone when you look|Occasional errors|Long monitoring|
+|Two faults at once|Fixing one is not enough|Partial improvement|Verify after each fix|
+|Fault outside your control|No access|Path tests fail|Provider contact with evidence|
+|Time based|Appears on schedule|Timeline pattern|Compare with jobs|
+|Caching|Old answers hide it|Some users only|Purge or wait expiry|
+First, gather times and examples. Second, compare affected and unaffected cases. Third, record the path for both. Fourth, keep watching after the fix.
+When the fault is outside your control, a clear report with evidence is what moves it forward. For example, send the addresses, the times with time zone and the traceroute output.
+## 17
+Beginners fall into habits that slow the search. That is, check yourself.
+|Mistake|Why it happens|What is true|
+|Restart first|It sometimes works|It hides the cause|
+|Assume the network|It is invisible|The application may be at fault|
+|Trust one test|It passed|Conditions change|
+|Skip the simple check|It feels too basic|Cables and typos are common|
+|Stop when it works|Relief|Find why, or it returns|
+The last mistake is the most costly. For example, a fault that disappears after a restart often returns at the busiest hour.
+In other words, a service that works again is not yet explained.
+Write down what you did not check, so that others can, and say plainly when you do not know the cause yet. That honesty helps the next person more than a confident guess.
+## 18
+Related practices are easy to mix up. That is, compare them.
+|Term|What it is|Difference|
+|Monitoring|Watching signals|Tells you something is wrong|
+|Troubleshooting|Finding the cause|Explains why|
+|Incident management|Organising the response|Coordinates people|
+|Post-mortem|Learning after|Prevents repeats|
+|Debugging|Finding code faults|One layer of the search|
+Monitoring says that the error rate is high, and troubleshooting finds why. That is, you need both, and neither replaces the other.
+For example, an alert can start the search but cannot tell you which change caused it. In other words, the alert is the beginning.
+Debugging the code is one branch of the wider search, taken after the lower layers are cleared.
+## 19
+Choose how deep to go by the impact. That is, match effort to harm.
+|Situation|Approach|Price|
+|Users cannot work|Roll back first, study later|Lose some evidence|
+|Minor annoyance|Study calmly|Slower fix|
+|Repeating fault|Deep capture and review|Time|
+|Unknown scope|Gather facts first|Delay before action|
+|Security suspicion|Preserve evidence, follow incident plan|Slower restoration|
+The sensible default is to protect users quickly while saving what you can of the evidence. In other words, both goals matter and a short save before a restart serves both.
+If a security breach is possible, involve the right people early and do not destroy logs.
+Agree in advance who may decide to roll back.
+Write the decision down.
+## 20
+Interviewers ask how you handle a failing system. That is, show your order of work.
+|Question|Answer|
+|First thing you do?|Define the symptom and scope|
+|Then?|Ask what changed|
+|How do you narrow?|Test layers or halve the path|
+|When do you restart?|After saving evidence, or to protect users|
+|After the fix?|Verify, record and prevent|
+A strong answer names the facts you would collect, the order of tests and how you would communicate.
+For example, say that you would confirm the scope, look at recent changes, test from the user's side, apply a reversible fix and then write a short review with an owner for each action.
+Also say when you would escalate and to whom, because knowing the limit of your own access is part of the skill.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|What should you ask first after the symptom?|What changed|
+|What does halving do?|Cuts the search in two each time|
+|Why change one thing?|To learn which change mattered|
+|What must a change have?|A way to undo it|
+|What follows the fix?|Verification and a review|
+|Is a restart a diagnosis?|No|
+If one answer was hard, reread step 4. In other words, tell the story of one past fault in the six steps.
+As a practice task, run the search model, move the first fault and predict the number of tests before running it.
+Then write a short checklist for your own home network and try it the next time something fails.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] B. Beyer and others, Site Reliability Engineering, O'Reilly, 2016.
+- [2] J. Kurose and K. Ross, Computer Networking: A Top-Down Approach, 8th edition, Pearson.
+- [3] B. Beyer and others, Site Reliability Engineering, chapter on effective troubleshooting.
+- [4] T. Limoncelli, C. Hogan and S. Chalup, The Practice of System and Network Administration, 3rd edition, Addison-Wesley, 2016.
+- [5] J. Dean and L. A. Barroso, The Tail at Scale, Communications of the ACM, 2013.
+- [6] J. Allspaw, Blameless PostMortems and a Just Culture, Etsy, 2012.
