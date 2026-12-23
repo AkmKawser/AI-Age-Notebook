@@ -1492,6 +1492,7 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 
 - **Directive (added 2026-12-23, set by the user)**: Always delete duplicate files. The user has approved this in advance, so do not ask each time.
 - **What counts**: An older copy of a note or file made by an agent that a newer version has replaced (same topic, same number).
-- **Order**: Upload and check the new version first, then move the old copy to the trash. Never delete the only copy.
+- **Order**: Upload and check the new version first, then delete the old copy. Never delete the only copy.
+- **Delete through `.trash` (added 2026-12-23, set by the user)**: For any Drive file, first move it into the `.trash` folder at the root of My Drive (id `1GmS_PTv9_7HL0xYuA7ixZzkXg3-DLcbj`), then delete it (move to Drive trash) from there. Why: if the file is restored later, it returns to `.trash`, not to the working folder.
 - **Protected files**: Files the user created or edited stay under Rules 21 and 32; if one looks like a duplicate, ask first.
 - **Report**: Say which files went to the trash.
