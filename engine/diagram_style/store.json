@@ -3041,6 +3041,123 @@
    ]
   },
   {
+   "note": "0.12a",
+   "key": "d1",
+   "kind": "flow",
+   "title": "Why the slowest reply matters",
+   "data": [
+    "One request > Hundred servers > Wait for all > Slowest sets the time"
+   ]
+  },
+  {
+   "note": "0.12a",
+   "key": "d2",
+   "kind": "cols",
+   "title": "A city road and a warehouse",
+   "data": [
+    "City: unknown road; slow start; brake on trouble; first come first served",
+    "Warehouse: known layout; early warning; small errands first; one manager"
+   ]
+  },
+  {
+   "note": "0.12a",
+   "key": "d3",
+   "kind": "seq",
+   "title": "How a marked packet slows a sender gently",
+   "data": [
+    "actors: Sender; Switch; Receiver",
+    "0>1 data packets",
+    "1>2 queue growing, packet marked",
+    "2>0 reply echoes the mark",
+    "0>0 reduce by the marked share",
+    "0>1 slightly slower flow"
+   ]
+  },
+  {
+   "note": "0.12a",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Stages 1 to 3, fan out creates bursts",
+   "data": [
+    "Five replies > Two hundred replies > Queue overflows"
+   ]
+  },
+  {
+   "note": "0.12a",
+   "key": "d5",
+   "kind": "layers",
+   "title": "Stages 4 and 5, two levels of change",
+   "data": [
+    "Cheap: Shorter timers; Stagger requests; Fewer servers per query",
+    "Moderate: ECN in switches; DCTCP on hosts",
+    "Costly: RDMA network; New software"
+   ]
+  },
+  {
+   "note": "0.12a",
+   "key": "p1",
+   "kind": "photo",
+   "title": "Machines of the kind found in a data centre",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.12a",
+   "key": "d7",
+   "kind": "flow",
+   "title": "Taming the burst",
+   "data": [
+    "Many replies > Queue rises > Marks > Senders slow > Queue drains"
+   ]
+  },
+  {
+   "note": "0.12a",
+   "key": "d8",
+   "kind": "flow",
+   "title": "From symptom to fix",
+   "data": [
+    "Slow tail > 200 ms pattern > Lost last packet > Less fan out > Marking"
+   ]
+  },
+  {
+   "note": "0.12a",
+   "key": "d9",
+   "kind": "flow",
+   "title": "The sender's calculation",
+   "data": [
+    "Count marks > Find fraction > Smooth it > Reduce window by half of it"
+   ]
+  },
+  {
+   "note": "0.12a",
+   "key": "d10",
+   "kind": "flow",
+   "title": "What the program shows",
+   "data": [
+    "No marks: grow > Few marks: trim > All marked: halve"
+   ]
+  },
+  {
+   "note": "0.12a",
+   "key": "d11",
+   "kind": "flow",
+   "title": "A careful rollout",
+   "data": [
+    "Measure tail > One cluster > Compare > Widen > Keep fallback"
+   ]
+  },
+  {
+   "note": "0.12a",
+   "key": "d12",
+   "kind": "cols",
+   "title": "Fix it in the network or in the application",
+   "data": [
+    "Network: marking; new transport; priority queues; needs platform team",
+    "Application: less fan out; deadlines; hedged reads; in your own code"
+   ]
+  },
+  {
    "note": "0.13",
    "key": "d1",
    "kind": "cols",

@@ -1,0 +1,312 @@
+TITLE: 0.12a Replacing TCP Inside Data Centres (DCTCP, Homa and RDMA)
+SUB: Networking, Advanced. Why some teams outgrow ordinary TCP between their own servers, and what they use instead.
+## 1
+In real life: these methods live in operating system software, network card hardware and switch settings inside data centres [1] [2] [4].
+Inside a data centre, one user request can touch hundreds of servers. That is, one page needs many tiny answers.
+The page is only ready when the slowest answer arrives. For example, one delayed reply in a hundred delays the whole page.
+TCP was designed for the wide Internet, with long distances and unknown paths. In other words, it is cautious by nature.
+Between racks the distance is tiny and one owner controls every device. The old assumptions no longer fit.
+Queues fill, packets are lost and timers meant for long paths cause long stalls.
+==Data centre transports aim for very low delay, even for the slowest requests, on a network that one owner controls.== By this I mean the tail matters more than the average.
+If you do not understand this topic, you may tune application code while the delay is hiding in network queues.
+Most systems do not need these replacements. That is, know what they solve before adopting one.
+@flow d1 | Why the slowest reply matters
+  One request > Hundred servers > Wait for all > Slowest sets the time
+  how: Read from left to right.
+  desc: The answer waits for the last reply. First, rare delays become common when many servers are involved. Without it: the average would hide the problem. Takeaway: watch the tail.
+## 2
+Think of road traffic in a city and in a warehouse. That is, both move things, under different rules.
+First, city drivers cannot see the whole road, so they speed up slowly and brake hard at trouble.
+Second, inside one warehouse the manager sees every aisle.
+Third, the manager can warn a driver before an aisle is blocked.
+Fourth, the manager can also let short errands go before long hauls.
+In other words, more knowledge and control allow better rules than caution alone.
+TCP is the city driver. That is, it guesses from what happens to its own packets.
+@cols d2 | A city road and a warehouse
+  City: unknown road; slow start; brake on trouble; first come first served
+  Warehouse: known layout; early warning; small errands first; one manager
+  how: Compare the two columns line by line.
+  desc: Each road idea has a network twin. First, control of the whole path is what makes new rules possible. Without it: nobody could trust the warnings. Takeaway: these methods fit private networks.
+The analogy stops at one point. That is, packets cannot steer around each other, so queues form in switches.
+## 3
+Learn these words first [1] [2] [4]. That is, the papers use them.
+|Word|Plain meaning|Small example|
+|Tail latency|Time of the slowest requests|The 99th percentile|
+|Incast|Many senders reply to one at once|Fan out results|
+|ECN|A switch marks packets to warn of queues|A warning flag|
+|DCTCP|TCP that reacts in proportion to marks|Gentle slowing|
+|RDMA|One machine writes another's memory directly|Very low delay|
+|RoCE|RDMA over Ethernet|Needs careful setup|
+The 99th percentile is the time that 99 of 100 requests beat. In other words, it describes the unlucky one.
+ECN (Explicit Congestion Notification) lets a switch mark a packet instead of dropping it [3].
+## 4
+In real life: the switch keeps a shared queue memory, and when many replies arrive together it overflows [1].
+Why this matters so much: large services are limited by their slowest paths. A transport that causes rare long stalls limits how far a request can fan out.
+First, TCP treats a lost packet as a sign of congestion and slows down sharply. If the lost packet is the last of a small reply, it may wait for a timer.
+Second, default minimum timers are long compared with data centre round trips. For example, a 200 millisecond wait is huge next to a fraction of a millisecond.
+==In a fan out, one timer expiry on one reply can dominate the whole request time.== That is, loss is far more costly than bandwidth.
+Third, DCTCP keeps standard TCP but uses ECN marks. The sender measures what fraction of packets were marked and slows in proportion [1].
+Queues then stay short, so there is room for bursts and fewer drops.
+Fourth, Homa, a research protocol, drops the idea of an ordered byte stream. It sends messages, lets the receiver schedule who may send and favours short messages [2].
+Fifth, Homa needs no connection setup, so a short request can leave at once.
+Sixth, RDMA lets a network card move data directly between the memory of two machines, with little work by either processor [4].
+==RDMA over Ethernet performs best when the network rarely drops packets, so it needs careful configuration.== By this I mean that the switches are part of the protocol.
+Seventh, cloud providers also built their own transports that spread packets over many paths.
+What this is NOT: none of these is a general replacement for TCP on the Internet. Unknown networks, firewalls and existing software still rely on TCP and QUIC.
+* Shorten queues, react early, and give small messages a fast lane.
+@seq d3 | How a marked packet slows a sender gently
+  actors: Sender; Switch; Receiver
+  0>1 data packets
+  1>2 queue growing, packet marked
+  2>0 reply echoes the mark
+  0>0 reduce by the marked share
+  0>1 slightly slower flow
+  how: Read from top to bottom.
+  desc: The switch warns before the queue is full. The sender slows a little. First, no packet had to be lost. Without it: the first sign would be a drop. Takeaway: warn early and react gently.
+## 5
+We grow one search service. That is, each stage exposes a new network limit.
+Stage 1: a query goes to five servers and ordinary TCP is fine.
+Stage 2: the index grows and each query fans out to two hundred servers.
+Stage 3: replies arrive together, the switch queue overflows and some requests take far longer.
+@flow d4 | Stages 1 to 3, fan out creates bursts
+  Five replies > Two hundred replies > Queue overflows
+  how: Read from left to right.
+  desc: More servers mean more simultaneous replies. First, the trouble appears only at scale. Without it: small tests would never show it. Takeaway: test with the real fan out.
+Stage 4: the team lowers timers, staggers requests and enables marking with DCTCP.
+Stage 5: the few services that need the lowest delay try RDMA on a dedicated, carefully tuned network.
+@layers d5 | Stages 4 and 5, two levels of change
+  Cheap: Shorter timers; Stagger requests; Fewer servers per query
+  Moderate: ECN in switches; DCTCP on hosts
+  Costly: RDMA network; New software
+  how: Read from top to bottom.
+  desc: Try the cheap changes first. Each row costs more. First, application changes often solve most of it. Without it: you would rebuild the network too early. Takeaway: climb only as far as needed.
+Measure the 99th percentile at each stage. For example, the average may hardly move.
+## 6
+This choice affects hardware, operating systems and teams. That is, it is a large commitment.
+|Design level|What matters|Example question|
+|Requirements|Tail latency target|What must the 99th percentile be?|
+|High-level design (current focus)|Fan out and placement|How many servers per request?|
+|Application architecture|Hedging and limits|Can a slow reply be skipped?|
+|Low-level design|Transport and switch settings|Are marks enabled?|
+Reducing fan out is often easier than changing transport. In other words, redesign the request before the network.
+==Only consider a new transport after measuring that the network is what limits the tail.== That is, prove it first.
+Cloud users may have no access to switch settings. For example, they then rely on what the provider offers.
+## 7
+These are the approaches side by side [1] [2] [4]. That is, they change different things.
+|Approach|Changes|Needs|Main cost|
+|Tuned TCP|Timers and settings|Host access|Little|
+|DCTCP|Congestion reaction|ECN in switches|Network configuration|
+|Homa|Whole transport|New software support|Not standard|
+|RDMA with RoCE|How data is moved|Special cards and tuning|Complexity|
+|Provider transport|Lower layers|A particular cloud|Lock in|
+|QUIC|Streams over UDP|Application libraries|Processor use|
+QUIC solves problems of the wide Internet. That is, it is not chiefly a data centre design.
+Kernel bypass libraries also reduce delay by skipping parts of the operating system. For example, they suit very specialised services.
+@photo p1 | Machines of the kind found in a data centre
+  server
+  how: Look at the stacked machines.
+  desc: A data centre holds many machines like these, close together. First, one request may use dozens of them. Second, their shared switches hold the queues. Without it: there would be no burst to manage. Takeaway: the racks are one system.
+## 8
+Follow one incast burst with marking enabled. That is, watch the queue.
+Step 1: a front server sends a question to two hundred workers.
+Step 2: the workers answer at almost the same moment.
+Step 3: packets gather in the switch queue for the front server.
+Step 4: once the queue passes a threshold, the switch marks packets.
+Step 5: the receiver reports the marks to the senders.
+Step 6: the senders reduce their rate in proportion.
+Step 7: the queue drains without overflowing.
+==Marking works over several round trips, so it cannot stop a burst that overflows the queue in the very first one.== By this I mean that limiting the fan out still matters.
+Staggering the requests by a few milliseconds helps with that first burst. For example, the replies no longer arrive together.
+@flow d7 | Taming the burst
+  Many replies > Queue rises > Marks > Senders slow > Queue drains
+  how: Read from left to right.
+  desc: The feedback loop keeps the queue short. First, it needs switches and hosts to cooperate. Without it: the queue would overflow. Takeaway: both sides must support it.
+## 9
+A store's recommendation page is slow for a few users in every hundred. That is, the average looks fine.
+|Word you need|Meaning in this example|
+|Fan out|One request sent to many|
+|Hedged request|A second copy sent if slow|
+|Deadline|Latest time to answer|
+Step 1: the team measures and finds the slow cases waited about 200 milliseconds extra.
+Step 2: that matches a retransmission timer after a lost last packet.
+Step 3: they reduce the number of servers asked per page.
+Step 4: they add a deadline and show the page without the late item.
+Step 5: they ask the network team to enable marking and use DCTCP inside the cluster.
+Without it: they would have added servers and made the fan out worse. With it: the slow tail shrinks.
+What to notice: First, the clue was a repeated round number; that is, timers leave fingerprints. Second, application changes came first; in other words, they were cheap. Third, the transport change needed another team; by this I mean it is a shared project.
+@flow d8 | From symptom to fix
+  Slow tail > 200 ms pattern > Lost last packet > Less fan out > Marking
+  how: Read from left to right.
+  desc: The pattern in the timings pointed to the cause. First, look at distributions and not averages. Without it: the clue would be invisible. Takeaway: the shape of latency tells a story.
+## 10
+You meet these transports in specialised places. That is, inside large operators and clusters.
+|Place|Common choice|Reason|
+|Large web clusters|DCTCP or a similar method|Short queues|
+|Storage networks|RDMA|Fast block transfer|
+|Training clusters for machine learning|RDMA|Huge synchronised transfers|
+|Research systems|Homa|Short messages|
+|Ordinary company services|Plain TCP|Good enough|
+Linux includes DCTCP as a selectable congestion control [5]. For example, an administrator can choose it for private paths.
+It should not be used across the public Internet. In other words, it expects every switch to mark fairly.
+Most application developers never set these. That is, they benefit from what the platform team configured.
+## 11
+Inside DCTCP the change is small and clever. That is, the sender estimates how congested the path is.
+First, the switch marks arriving packets once the queue is longer than a set threshold.
+Second, the receiver echoes the marks accurately back to the sender.
+Third, once per round trip the sender computes the marked fraction and smooths it.
+Fourth, it reduces its window by half that fraction.
+Fifth, with few marks it barely slows, and with all marked it halves like ordinary TCP [1].
+==Reacting to how much congestion exists, not only to whether it exists, keeps throughput high and queues short.== By this I mean a proportional response.
+Homa takes a different route: the receiver grants permission to send, so it can order senders by how little they have left [2].
+RDMA takes a third: the card handles delivery and the program posts requests to queues.
+@flow d9 | The sender's calculation
+  Count marks > Find fraction > Smooth it > Reduce window by half of it
+  how: Read from left to right.
+  desc: A few marks give a small cut. First, the response fits the problem. Without it: every mark would halve the speed. Takeaway: proportion beats panic.
+## 12
+This program compares the two reactions to congestion. That is, it applies each rule to one window.
+```
+# react.py
+def tcp(window, marked):
+    return window / 2 if marked > 0 else window + 1
+
+
+def dctcp(window, marked):
+    return window * (1 - marked / 2) if marked > 0 else window + 1
+
+
+for share in (0.0, 0.1, 0.5, 1.0):
+    print(share, tcp(100, share), dctcp(100, share))
+```
+Line 2: the ordinary rule halves on any sign of congestion.
+Line 6: the proportional rule cuts by half the marked share.
+Lines 9 and 10: four levels of congestion are compared.
+Using it: run python react.py. With a tenth marked, the first gives 50 and the second 95.
+The real protocol smooths the share over time. In other words, this shows the idea and not the full method.
+With everything marked, both rules halve. That is, they agree in the worst case.
+@flow d10 | What the program shows
+  No marks: grow > Few marks: trim > All marked: halve
+  how: Read from left to right.
+  desc: The reaction scales with the evidence. First, mild congestion costs little speed. Without it: throughput would swing widely. Takeaway: measure before reacting.
+## 13
+New transports fail in new ways. That is, the whole network must be consistent.
+|What goes wrong|What you see|Safe reaction|
+|Marking not enabled on one switch|That path still drops|Configure all of them|
+|DCTCP mixed with ordinary TCP|Unfair sharing|Separate queues|
+|RoCE pause storms|Large parts stall|Watch and limit pauses|
+|New software bug|Lost or stuck messages|Keep a TCP fallback|
+|No tail metrics|Gain cannot be shown|Measure percentiles|
+==A lossless Ethernet setup can spread a stall from one slow device to many, so monitor it closely.== That is, pauses can cascade.
+Roll out to one cluster first. For example, compare it with another that was left alone.
+Keep the old path available. In other words, a fallback to ordinary TCP limits the damage.
+A small test can keep the reaction rule honest.
+```
+# test_react.py
+def dctcp(window, marked):
+    return window * (1 - marked / 2)
+
+
+assert dctcp(100, 0.0) == 100
+assert dctcp(100, 1.0) == 50
+assert dctcp(100, 0.1) > 90
+print("the cut follows the marked share")
+```
+The first assert is the negative case: with no marks there must be no cut.
+@flow d11 | A careful rollout
+  Measure tail > One cluster > Compare > Widen > Keep fallback
+  how: Read from left to right.
+  desc: Each step is checked against the old behaviour. First, a comparison shows real gain. Without it: success would be assumed. Takeaway: change the network slowly.
+## 14
+The largest operators co-design applications, hosts and switches. That is, they treat the network as part of the computer.
+First, they spread one flow over many paths and handle reordering at the receiver.
+Second, they give short requests a higher priority queue.
+Third, they move transport work into network cards to save processor time.
+Fourth, they send hedged requests to a second server when the first is late [6].
+==Sending a duplicate request after a short wait can cut the slowest times at a small extra load.== By this I mean that the application itself fights the tail.
+Hedging is safe only for reads or deduplicated work. For example, do not send a payment twice.
+These methods are combined rather than chosen one by one. That is, each removes part of the delay.
+@cols d12 | Fix it in the network or in the application
+  Network: marking; new transport; priority queues; needs platform team
+  Application: less fan out; deadlines; hedged reads; in your own code
+  how: Compare the two columns.
+  desc: Both reduce the tail. The right column is within reach of most teams. First, start where you have control. Without it: you would wait for a network project. Takeaway: your own code first.
+## 15
+The name DCTCP means Data Center TCP, and Homa takes its name from a bird of Persian legend. RDMA spells out remote direct memory access. The word incast is the opposite of broadcast.
+DCTCP was described by researchers in 2010, and Homa in 2018 [1] [2].
+|Year|What happened|Who or source|
+|2001|ECN standardised for IP|RFC 3168 [3]|
+|2010|DCTCP published at a research conference|Alizadeh and others [1]|
+|2014|RoCE version 2 allows routing|InfiniBand Trade Association|
+|2017|DCTCP described in an RFC|RFC 8257 [5]|
+|2018|Homa published|Montazeri and others [2]|
+The word transport names the layer that carries data between programs. For example, TCP and UDP are transports.
+Please verify dates in the listed sources before quoting them.
+## 16
+Failures in a shared transport reach many services. That is, the network is common ground.
+|Failure|Blast radius|How you notice|Recovery|
+|Pause storm|A whole fabric|Throughput collapses|Stop the faulty port|
+|Wrong marking threshold|One cluster|Low speed or drops|Retune|
+|Transport software bug|Services using it|Errors or hangs|Fall back to TCP|
+|Card firmware fault|Affected hosts|Errors on those hosts|Update or remove|
+First, check whether the problem follows the transport. Second, compare with a service on ordinary TCP. Third, check switch counters. Fourth, fall back if in doubt.
+Keep drop, mark and pause counters on a dashboard. For example, they warn before users notice.
+## 17
+Beginners reach for the exotic answer too soon. That is, check these.
+|Mistake|Why it happens|What is true|
+|TCP is slow, replace it|A benchmark said so|Measure your own tail|
+|The average is fine|It is easy to read|The slowest sets the page|
+|DCTCP works on the Internet|It is in Linux|It needs controlled switches|
+|RDMA is just faster TCP|Marketing|It is a different programming model|
+|More servers cut latency|More capacity|More fan out worsens the tail|
+The last mistake is common. For example, splitting data over twice as many servers can raise the slowest reply.
+In other words, count the fan out in your design.
+Also remember that the cloud may hide all of this. That is, ask the provider what it offers.
+## 18
+Several ideas fight delay at different places. That is, compare them.
+|Term|Place|Difference|
+|BBR|Sender on wide networks|Models bandwidth and delay|
+|QUIC|Internet applications|Streams without blocking each other|
+|Kernel bypass|Inside the host|Skips the operating system|
+|Load balancing|Before the server|Spreads work|
+|Caching|Before the network|Removes the request|
+They do not replace one another. For example, caching removes requests that no transport could make free.
+In other words, first ask whether the request must travel at all.
+Then ask how long its queues are.
+## 19
+Choose by measured need and control. That is, start with what you can change.
+|Situation|Good choice|Price|
+|Ordinary services|Tuned TCP and reuse|Little|
+|High fan out, own switches|DCTCP|Configuration|
+|Storage or training cluster|RDMA|Hardware and skill|
+|Cloud only|Provider options|Lock in|
+|Research|Homa|Not production standard|
+A sensible default is ordinary TCP with good timeouts and small fan out. In other words, earn the complexity before adding it.
+Set a tail target and check it. That is, without a target you cannot tell success.
+## 20
+Interviewers use this to test depth beyond defaults. That is, explain why the old design struggles.
+|Question|Answer|
+|What is incast?|Many replies hitting one port at once|
+|What does DCTCP change?|It slows in proportion to marks|
+|Why does the tail matter?|A request waits for its slowest part|
+|When is RDMA used?|For very low delay storage or training|
+|Would you replace TCP?|Only after measuring the need|
+A strong answer offers application fixes first. For example, reduce fan out and add deadlines.
+Then name one transport and its cost. That is, show both sides.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|What does ECN do?|Marks packets instead of dropping|
+|What is the 99th percentile?|The time 99 of 100 requests beat|
+|Which protocol favours short messages?|Homa|
+|Who moves the data in RDMA?|The network card|
+|Is DCTCP for the Internet?|No|
+If an answer was hard, reread step 4. In other words, draw the queue and the warning.
+As practice, run the program above with a share of one quarter. Then explain why the two results differ.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] Alizadeh and others, Data Center TCP (DCTCP), SIGCOMM 2010.
+- [2] Montazeri and others, Homa, SIGCOMM 2018.
+- [3] RFC 3168, Explicit Congestion Notification, 2001.
+- [4] InfiniBand Trade Association, RoCE specification.
+- [5] RFC 8257, Data Center TCP, 2017.
+- [6] Dean and Barroso, The Tail at Scale, Communications of the ACM, 2013.
