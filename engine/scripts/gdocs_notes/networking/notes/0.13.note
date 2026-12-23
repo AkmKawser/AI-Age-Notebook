@@ -1,0 +1,311 @@
+TITLE: 0.13 Network Automation, Observability and Capacity Planning
+SUB: Networking, Master. Run a network by code, see what it is doing and grow it before it is full.
+## 1
+In real life: a team that changes devices by hand will sooner or later type the right command on the wrong machine [1].
+Running a network is a long job, far longer than building it. That is, most of the risk comes from daily changes and slow growth.
+The first problem is manual work. For example, changing two hundred devices one at a time is slow and each one is a chance for a mistake.
+The second problem is blindness. In other words, without measurements the first sign of trouble is a user complaining.
+The third problem is surprise growth, where a link that was comfortable last year is full today and new capacity takes months to arrive.
+The answers are automation, observability and capacity planning. By this I mean describing the network in code, collecting signals from it and forecasting what it will need.
+==You cannot run well what you cannot reproduce, see or predict.== That is, the three practices support one another.
+Without them a network depends on the memory of a few people and on luck. With them a change can be reviewed, a fault can be found and a purchase can be made in time.
+The cost is effort up front, which pays back every time something changes, and it frees people for design work.
+@cols d1 | Running by hand and running by code
+  By hand: type on each device; memory holds the design; faults found by users; buy when full
+  By code: change a file and review it; repository holds the design; alerts find faults; buy by forecast
+  how: Read each row across the two columns.
+  desc: The left side relies on people remembering. The right side relies on records and signals. First, the record is the source of truth. Without it: no two people agree on the design. Takeaway: write it, check it, watch it.
+## 2
+Think of running a water supply for a town. That is, pipes that must not fail or run dry.
+First, a map of every pipe is kept and updated. This is configuration in code.
+Second, meters report pressure and flow all day. This is monitoring.
+Third, an alarm rings when pressure drops. This is alerting.
+Fourth, planners look at population growth and lay bigger pipes before summer. This is capacity planning.
+For example, a town that waits for dry taps before acting will be without water for months.
+In other words, map it, measure it and plan ahead.
+@star d2 | The town water supply
+  center: Operations
+  leaves: Pipe map; Meters; Alarm; Growth plan
+  how: Start in the middle and read each spoke.
+  desc: Each spoke is one habit. Together they keep water flowing. First, the map makes the rest possible. Without it: nobody knows which pipe failed. Takeaway: know, measure, warn and plan.
+The analogy stops at one point. That is, network traffic can multiply within minutes after an event, far faster than a town can grow.
+## 3
+Learn the words first. That is, they separate three activities.
+|Term|Plain meaning|Example|
+|Automation|Tasks done by programs|Apply a setting everywhere|
+|Infrastructure as code|Design kept in files|A file lists the subnets|
+|Metric|A number over time|Link use in percent|
+|Log|A record of an event|Interface went down|
+|Flow record|Who talked to whom|Source, destination, bytes|
+|Trace|A request's journey|Time spent per step|
+|Capacity|The most a part can carry|10 gigabits per second|
+|SLO|Target level of service|99.9 percent success|
+An SLO (service level objective) is the target that a team agrees to meet. For example, "99.9 percent of requests succeed over a month".
+Telemetry (measurements sent from a system) is the raw material. In other words, everything later depends on collecting the right signals.
+## 4
+In real life: most mature teams keep network configuration in version control and apply it with tools such as Ansible or Terraform [2].
+Why this matters so much: manual changes are a leading source of outages and they leave no reliable history. That is, the practice protects availability and saves time.
+Automation begins with a source of truth, a place that says what should exist: addresses, devices, links and rules. A program renders each device's configuration from that source, so nobody types it. Changes are made to the source, reviewed by a second person, tested and then applied in stages. ==The same input must always give the same configuration.== Good tools are idempotent (running twice has the same effect as once), so a repeated run is safe. A scheduled comparison between the intended and the real configuration finds drift, which is a hand change that was never recorded.
+Observability rests on several signals. Metrics show how much and how often, using counters from devices through SNMP or streaming telemetry. Flow records such as NetFlow show who talks to whom. Logs record events, and traces follow one request. Synthetic probes send test traffic and notice faults that no counter reports.
+==Alert on what users feel, and keep causes on dashboards.== That is, an alert should need action now.
+Capacity planning takes the history of peak use, projects it forward and adds headroom for failure and for surprise.
+What this is NOT: a dashboard full of green graphs is not proof that users are well served. It shows only what somebody chose to measure.
+@flow d3 | The change pipeline
+  Edit source > Review > Test > Apply in stages > Verify > Record
+  how: Read from left to right.
+  desc: Each step catches a different mistake. Verification closes the loop. First, review happens before any device is touched. Without it: a typing mistake reaches the network. Takeaway: change the source, not the device.
+@layers d4 | Signals and what they answer
+  Probes: can users reach it
+  Metrics: how much and how often
+  Flows: who talks to whom
+  Logs: what happened
+  how: Read from top to bottom.
+  desc: Each signal answers its own question. None replaces the others. First, start from the user's view. Without it: you would watch parts and miss the whole. Takeaway: pick the signal by the question.
+* Describe in code, measure what users feel, forecast before it is full.
+## 5
+Follow one change from request to record. That is, see where mistakes are caught.
+Stage 1: a team asks for a new subnet for a service.
+Stage 2: an engineer adds it to the source file and opens a review.
+Stage 3: automatic checks look for overlaps and open rules.
+@flow d5 | Stages 1 to 3, request to checked change
+  Request > Edit source > Automatic checks
+  how: Follow from left to right.
+  desc: The change exists only as a file at first. Checks run before people spend time. First, machines catch the simple mistakes. Without it: a reviewer must spot every overlap by eye. Takeaway: check early.
+Stage 4: a colleague approves and the tool applies it to test, then to live.
+Stage 5: probes confirm reachability and the change is recorded with who and why.
+If a probe fails, the pipeline restores the previous version. For example, a rule that blocked name lookups is rolled back within minutes.
+In other words, undo is designed before it is needed.
+@flow d6 | Stages 4 and 5, apply and confirm
+  Approval > Apply to test > Apply to live > Probe > Record or roll back
+  how: Read left to right.
+  desc: The change reaches a safe place first. A probe decides whether it stays. First, live comes after test. Without it: the first trial would be on users. Takeaway: prove it in stages.
+## 6
+These practices belong at more than one design level. That is, plan them with the system.
+|Design level|What matters|Example question|
+|Requirements|Targets|What availability is promised?|
+|High-level design|Headroom and failover|What happens with one link lost?|
+|Operations design (current focus)|Signals and pipeline|How is a change reviewed?|
+|Daily work|Runbooks and on-call|Who answers an alert?|
+A system that cannot be observed cannot meet a promise it cannot measure. For example, an availability target needs a probe from outside.
+==Design the signals when you design the system.== That is, adding them after an incident is late.
+Name an owner for every alert.
+## 7
+These are the parts of an operating setup. That is, each has one job.
+|Part|Job|If missing|
+|Source of truth|Say what should exist|Guesswork|
+|Renderer|Make device settings|Hand typing|
+|Pipeline|Review, test, apply|Unchecked change|
+|Collector|Gather signals|No history|
+|Alerting|Call a person|Silent failure|
+|Forecast|Predict need|Surprise shortage|
+A collector should keep enough history to compare this week with the same week last year. That is, seasonal patterns appear only with long records.
+Too much detail costs money, so keep fine detail for a short time and summaries for longer. In other words, decide retention on purpose.
+@layers d7 | From intention to evidence
+  Intent: source of truth
+  Action: pipeline; renderer
+  Evidence: collector; alerting
+  Future: forecast
+  how: Read from top to bottom.
+  desc: Intention becomes action, action produces evidence, and evidence informs the future. First, compare evidence with intent. Without it: drift goes unnoticed. Takeaway: close the loop.
+@photo p1 | A real data centre rack, one place that capacity is counted
+  server
+  how: Think of power, space and ports as limits too.
+  desc: Capacity is not only bandwidth. A rack like this has limited space, power and switch ports. First, any one of them can be the limit. Without it: you would order servers that have nowhere to plug in. Takeaway: count every limit.
+## 8
+Forecast when a link fills. That is, a simple capacity sum.
+|Word you need|Meaning in this example|
+|Peak|Highest use in the period|
+|Threshold|Level at which to act|
+Step 1: a 10 gigabit link has a monthly peak of 4 gigabits.
+Step 2: the peak has grown by about 5 percent each month.
+Step 3: the team decides to act at 7 gigabits, leaving room for bursts and failures.
+Step 4: 4 multiplied by 1.05 again and again passes 7 in about 12 months.
+Step 5: a new circuit takes 4 months to deliver, so the order must be placed by month 8. ==Order by the lead time, not by the day it fills.== That is, work backwards from the threshold.
+For example, if growth rises to 10 percent a month, the same threshold arrives in about 6 months, so recheck the trend often.
+Use the peak, since an average hides the busy hour.
+@seq d8 | Working backwards from the limit
+  actors: Planner; History; Supplier
+  0>1 read the peaks and growth
+  0>1 find the month it crosses the limit
+  0>2 order one lead time earlier
+  how: Read from top to bottom.
+  desc: History gives the trend. The lead time sets the order date. First, the threshold sits below the true limit. Without it: there is no room for surprises. Takeaway: plan from the date you must act.
+## 9
+A team is woken by an alert that a service is slow. That is, a test of what they can see.
+|Word you need|Meaning in this example|
+|Golden signals|Latency, traffic, errors, saturation|
+|Saturation|How full a resource is|
+Step 1: the alert says that slow requests passed the target.
+Step 2: metrics show one link near its limit while traffic elsewhere is normal.
+Step 3: flow records show a backup job sending large amounts across that link.
+Step 4: the team moves the job to a quieter hour and limits its rate.
+Step 5: they add an alert on that link's use and note the job's schedule in the source file.
+What to notice: First, the user-facing alert started the search, and the cause was found in deeper signals; that is, each signal had a role. Second, the flow record named who was sending, which the counter could not. Third, the fix included prevention; in other words, the same surprise should not repeat.
+Without it: they would restart servers and hope. With it: the cause is visible in minutes.
+@flow d9 | From alert to cause
+  User alert > Check golden signals > Find full link > Read flows > Limit the sender
+  how: Read from left to right.
+  desc: The search goes from symptom to source. Each signal narrows it. First, start with what users feel. Without it: you might chase an unrelated graph. Takeaway: follow the signals inward.
+## 10
+You meet these patterns again and again. That is, know the symptoms.
+|Symptom|Likely cause|Test|
+|Alerts ignored|Too many, not actionable|Review each alert|
+|Device differs from file|Hand change|Run a drift check|
+|No data during outage|Monitoring shared the failed path|Probe from outside|
+|Graph flat at the top|Link saturated|Compare with capacity|
+|Surprise shortage|Average used, not peak|Look at peaks|
+A flat top on a traffic graph usually means the link is full and demand is higher than shown. For example, retries and slow pages appear at the same time.
+In other words, what you measure under saturation understates what was wanted.
+Keep monitoring running somewhere that does not depend on the network it watches.
+## 11
+Under the hood, collection has costs and limits. That is, choose how to measure.
+First, polling asks each device at intervals, which is simple and misses short bursts.
+Second, streaming telemetry has devices push values often, which shows more and costs more storage.
+Third, flow records are often sampled, so small flows may not appear.
+Fourth, each extra label on a metric multiplies the number of series to store.
+Fifth, clocks must agree, or events cannot be put in order.
+==A five minute average can hide a burst that drops packets.== That is, the interval decides what you can see.
+For example, synchronise clocks with NTP (network time protocol) so that logs from different devices line up.
+@flow d10 | From device to alert
+  Device counters > Collector > Stored series > Rule check > Alert
+  how: Read from left to right.
+  desc: Each stage adds a delay. The rule decides when to call someone. First, the interval sets the detail. Without it: bursts would vanish into an average. Takeaway: know your sampling.
+@cols d11 | Polling and streaming
+  Polling: collector asks; simple and common; coarse intervals; misses short bursts
+  Streaming: device pushes; finer detail; more storage; newer equipment
+  how: Compare the two columns.
+  desc: One pulls and one pushes. Detail costs storage. First, measure what you will act on. Without it: you would pay for data nobody reads. Takeaway: match detail to decisions.
+## 12
+A small program forecasts when a threshold is reached. That is, the sum from step 8 as code.
+```
+# forecast.py
+def months_until(peak, growth, limit):
+    if peak >= limit:
+        return 0
+    if growth <= 0:
+        return None
+    months = 0
+    while peak < limit:
+        peak *= 1 + growth
+        months += 1
+    return months
+
+print(months_until(4, 0.05, 7))
+print(months_until(4, 0.10, 7))
+```
+Lines 2 to 6: the two easy cases are handled first.
+Lines 7 to 11: the peak grows month by month until it reaches the limit.
+Using it: run python forecast.py. It prints 12 and 6. Real traffic has seasons and jumps, so treat the result as a prompt to look, not as a promise.
+@flow d12 | What the forecast does
+  Current peak > Apply growth > Compare with limit > Count months
+  how: Read from left to right.
+  desc: The loop repeats until the limit is reached. The count is the warning time. First, a negative trend gives no date. Without it: the loop would never end. Takeaway: handle the edge cases.
+## 13
+Automation and monitoring can cause harm of their own. That is, guard against it.
+|What goes wrong|What you see|Safe reaction|
+|Bad template applied everywhere|Mass outage|Stages and automatic rollback|
+|Secrets stored in the repository|Credential leak|Use a secret store|
+|Alert storm|Real alert buried|Group and suppress|
+|Monitoring fails quietly|No alerts at all|Alert on missing data|
+|Forecast from one odd month|Wrong purchase|Use a longer history|
+==Automation makes a mistake as fast as it makes a success.== That is, limit how much one run may change.
+Never keep passwords or keys in configuration files that are shared. In other words, the tool should fetch them from a protected store when it runs.
+A guard can stop a change that is too large.
+```
+# test_change_limit.py
+def allowed(changed, total, limit=0.2):
+    return total > 0 and changed / total <= limit
+
+assert allowed(5, 100)
+assert not allowed(60, 100)
+assert not allowed(1, 0)
+print("large changes are stopped")
+```
+The last two assertions are the negative cases: a change that touches too much and an empty device list are both refused. A person can still approve a large change on purpose, but it should never happen by accident.
+## 14
+Mature operations add habits around the tools. That is, the tools alone are not enough.
+Review every alert that woke someone and ask whether it needed action. Remove or retune the ones that did not.
+Keep runbooks next to the alerts so that the first steps are one click away. For example, the alert for a full link names the flow query to run.
+Test restores and rollbacks, because a backup that was never restored is a hope.
+==Spend an error budget on purpose.== That is, if the service is well within its target, you can take more change risk, and if not, slow down.
+Plan capacity with the business, since a launch or a sale changes the curve more than any trend line.
+Give new people a safe way to practise changes in a lab before they touch production. A small virtual network that mirrors the real design is enough to learn the pipeline, to make mistakes and to see the rollback work, and it costs far less than one outage caused by a first attempt on live equipment.
+## 15
+Network management began with tools that asked devices for numbers, and SNMP became the common protocol around 1990. That is, measuring came before automating.
+|Year|What happened|Who or source|
+|1990|SNMP standardised|RFC 1157|
+|2004|NetFlow version 9 described|RFC 3954|
+|2006|NETCONF published|RFC 4741|
+|2016|Site reliability practices published|Google|
+Infrastructure as code spread with cloud platforms, where everything has an interface for programs. In other words, what could be called could be scripted.
+Please verify dates in the listed sources before quoting them, and check the current version of each standard.
+## 16
+Some failures come from the operating system around the network. That is, watch for them.
+|Failure|Why it happens|How you notice|What helps|
+|Drift|Emergency hand fixes|Next run reverts them|Record and merge the fix|
+|Stale source of truth|Skipped updates|Wrong rendering|Check against reality|
+|Metric explosion|Too many labels|Collector slows|Limit labels|
+|Alert fatigue|Noisy rules|Slow response|Prune often|
+|Lead time grows|Supply delays|Orders arrive late|Order earlier|
+An emergency hand fix is sometimes right. First, make it. Second, write it down at once. Third, put it in the source file. Fourth, run the drift check to confirm they match.
+## 17
+Beginners expect tools to solve problems by themselves. That is, check yourself.
+|Mistake|Why it happens|What is true|
+|Automate everything at once|Enthusiasm|Start with one safe task|
+|More graphs means better|They look useful|Act on few signals|
+|Average is enough|It is simple|Peaks cause pain|
+|Alert on every change|Fear of missing|Alerts become noise|
+|Capacity is bandwidth|Most visible|Ports, power and tables too|
+The first mistake is common. For example, a large automation project that changes everything may never be trusted enough to run.
+In other words, automate a read-only check first and earn trust.
+## 18
+Related terms are often mixed up. That is, compare them.
+|Term|What it is|Difference|
+|Monitoring|Watching known signals|Answers known questions|
+|Observability|Asking new questions of data|Explains unknown faults|
+|Automation|Programs doing tasks|Removes hand work|
+|Orchestration|Coordinating many tasks|Ordering across systems|
+|Capacity planning|Forecasting need|Looks ahead|
+Monitoring says that something you expected has happened, while observability helps you explain something you did not expect. That is, both use the same data.
+Use whichever word helps your team agree on what to build.
+## 19
+Choose by the size of the network and the cost of a mistake. That is, grow the practice with need.
+|Need|Choice|Price|
+|A few devices|Saved configurations and alerts|Some hand work|
+|Many similar devices|Templates and a pipeline|Setup effort|
+|Cloud networks|Infrastructure as code|Learning the tool|
+|Strict availability|Probes, SLOs and rollback|More infrastructure|
+|Fast growth|Regular capacity reviews|Planning time|
+The sensible default is version control, a few meaningful alerts and a monthly look at peaks. In other words, start small and add where it hurts.
+Do not buy a large platform before you know the questions it must answer.
+Revisit the choice each year.
+## 20
+Interviewers ask how you would run what you design. That is, show the operating side.
+|Question|Answer|
+|What are the golden signals?|Latency, traffic, errors, saturation|
+|What is drift?|Real setup differs from intended|
+|Why idempotent tools?|Safe to run again|
+|Why plan with peaks?|Averages hide the busy hour|
+|What makes a good alert?|It needs action now|
+A strong answer names the signal, the alert, the owner and the first step of the runbook.
+Also give a capacity example with numbers, including the lead time, and say what would make you revise the forecast.
+Explain how a change is reviewed, staged and rolled back, because that is where experienced people look.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|What is a source of truth?|The record of what should exist|
+|What does idempotent mean?|Running twice equals once|
+|Which signal shows who talks to whom?|Flow records|
+|What should alerts follow?|What users feel|
+|When must you order capacity?|One lead time before the limit|
+|What finds hand changes?|A drift check|
+If one answer was hard, reread step 4. In other words, explain the change pipeline to someone without using jargon.
+As a practice task, run the forecast with your own numbers and state the date you would order.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] B. Beyer and others, Site Reliability Engineering, O'Reilly, 2016.
+- [2] J. Edelman, S. Lowe and M. Oswalt, Network Programmability and Automation, O'Reilly.
+- [3] K. Morris, Infrastructure as Code, 2nd edition, O'Reilly, 2020.
+- [4] C. Majors, L. Fong-Jones and G. Miranda, Observability Engineering, O'Reilly, 2022.
+- [5] J. Case and others, RFC 1157, A Simple Network Management Protocol, 1990.
+- [6] B. Claise, editor, RFC 3954, Cisco Systems NetFlow Services Export Version 9, 2004.
