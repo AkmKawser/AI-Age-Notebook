@@ -278,6 +278,7 @@ Several related controls protect other places. That is, compare them.
 These are used together. For example, 802.1X admits the laptop, a firewall limits its segment and the application checks the user.
 In other words, no single control is the whole answer.
 A network access control product often uses 802.1X underneath. That is, it adds health checks and reporting on top of the same login.
+Pick by what you need to stop.
 ## 19
 Choose the controls by who can reach your sockets. That is, start with the risk.
 |Situation|Good choice|Price|

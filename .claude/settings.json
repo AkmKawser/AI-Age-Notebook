@@ -20,6 +20,38 @@
             "command": "python \"C:/Users/USER/Documents/.MYGITHUB/System-Design/engine/scripts/watch_rules_gate.py\" hook"
           }
         ]
+      },
+      {
+        "matcher": "Edit|Write|NotebookEdit|Bash|PowerShell|Read|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 15,
+            "command": "python \"C:/Users/USER/Documents/.MYGITHUB/System-Design/engine/scripts/watch_agent_activity.py\" hook --agent claude"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 15,
+            "command": "python \"C:/Users/USER/Documents/.MYGITHUB/System-Design/engine/scripts/watch_agent_activity.py\" hook --agent claude"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 15,
+            "command": "python \"C:/Users/USER/Documents/.MYGITHUB/System-Design/engine/scripts/watch_agent_activity.py\" hook --agent claude"
+          }
+        ]
       }
     ]
   }

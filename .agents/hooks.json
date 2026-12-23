@@ -1,0 +1,23 @@
+{
+  "agent-activity": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "timeout": 15,
+        "command": "python ../engine/scripts/watch_agent_activity.py hook --agent antigravity"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 15,
+            "command": "python ../engine/scripts/watch_agent_activity.py hook --agent antigravity"
+          }
+        ]
+      }
+    ]
+  }
+}
