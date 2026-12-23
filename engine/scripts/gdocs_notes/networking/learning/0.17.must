@@ -1,0 +1,16 @@
+# What a beginner must learn from 0.17 (Rule 118); merge of old 0.2.3 and 0.2
+FROM: Stevens, Fenner and Rudoff, UNIX Network Programming, volume 1; Linux manual pages listen(2), accept(2), socket(7), epoll(7); RFC 9293
+MAIN: dm
+Socket | What is a socket, and what is it not? | explain
+Listening socket | What is the difference between the listening socket and a connection socket? | both
+Connection socket | What does the program get from accept? | picture
+Blocking call | What does a blocking call do to your program? | explain
+Non-blocking call | What does a non-blocking call do when there is no data? | explain
+Event loop | How can one thread serve thousands of connections? | both
+SYN queue | Which connections wait in the SYN queue? | both
+Accept queue | Which connections wait in the accept queue, and who empties it? | both
+Receive buffer | What happens when a receive buffer is full, for TCP and for UDP? | both
+Send buffer | What does a successful send really mean? | both
+Backlog | What does the backlog limit? | explain
+File descriptor | What is a file descriptor and why can they run out? | explain
+UDP server | How does a UDP server differ from a TCP server in code? | explain

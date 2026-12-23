@@ -319,18 +319,22 @@ A small simulation shows the table at work. That is, this is a model, not real p
 ```
 # nat_demo.py
 import itertools
+
 PUBLIC = "203.0.113.7"
 ports = itertools.count(40001)
 table = {}
 back = {}
+
 def outbound(private_ip, private_port):
     key = (private_ip, private_port)
     if key not in table:
         table[key] = next(ports)
         back[table[key]] = key
     return PUBLIC, table[key]
+
 def inbound(public_port):
     return back.get(public_port, "dropped")
+
 print(outbound("192.168.1.10", 50000))
 print(outbound("192.168.1.11", 50000))
 print(outbound("192.168.1.10", 50000))
@@ -351,10 +355,14 @@ This program is a tiny forwarder. That is, it copies bytes between two connectio
 # forward.py
 import socket
 import threading
+
+
 def copy(source, target):
     while data := source.recv(4096):
         target.sendall(data)
     target.shutdown(socket.SHUT_WR)
+
+
 def relay(client, port):
     server = socket.create_connection(("127.0.0.1", port))
     threading.Thread(target=copy, args=(client, server), daemon=True).start()
@@ -395,12 +403,14 @@ def send_with_retry(send, attempts=3):
         except ConnectionError:
             if n == attempts:
                 raise
+
 calls = []
 def flaky():
     calls.append(1)
     if len(calls) < 2:
         raise ConnectionError("entry expired")
     return "ok"
+
 assert send_with_retry(flaky) == "ok"
 assert len(calls) == 2
 print("reconnect works")
@@ -421,6 +431,7 @@ This short script shows the difference between listening on this machine only an
 ```
 # test_bind.py
 import socket
+
 s = socket.socket()
 s.bind(("127.0.0.1", 0))
 assert s.getsockname()[0] == "127.0.0.1"

@@ -2788,6 +2788,18 @@
   },
   {
    "note": "0.17",
+   "key": "dm",
+   "kind": "layers",
+   "title": "Where callers and bytes wait",
+   "data": [
+    "Client: Caller",
+    "Kernel, new callers: SYN queue; Accept queue",
+    "Kernel, each connection: Receive buffer; Send buffer",
+    "Program: Listening socket; Connection socket; Event loop"
+   ]
+  },
+  {
+   "note": "0.17",
    "key": "d3b",
    "kind": "seq",
    "title": "The server side of a new connection",
@@ -2821,18 +2833,9 @@
   },
   {
    "note": "0.17",
-   "key": "d4b",
-   "kind": "flow",
-   "title": "Stages 1 to 3, one caller to a worker pool",
-   "data": [
-    "One at a time > A thread per caller > A fixed pool"
-   ]
-  },
-  {
-   "note": "0.17",
    "key": "d5b",
    "kind": "layers",
-   "title": "Stages 4 and 5, event loops on many cores",
+   "title": "Several event loops on many cores",
    "data": [
     "Callers: Thousands of connections; Mostly idle",
     "Kernel: Accept queue; Socket buffers",
@@ -2993,16 +2996,6 @@
    "title": "A graceful shutdown",
    "data": [
     "Stop accepting > Finish current requests > Drain send queues > Close sockets > Exit"
-   ]
-  },
-  {
-   "note": "0.17",
-   "key": "d11b",
-   "kind": "cols",
-   "title": "A thread for each caller or an event loop",
-   "data": [
-    "Thread per caller: simple code; memory per thread; many context switches",
-    "Event loop: one worker watches many sockets; low memory per connection; long tasks block the loop"
    ]
   },
   {
