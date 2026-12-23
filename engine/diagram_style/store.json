@@ -4321,6 +4321,15 @@
   },
   {
    "note": "0.6",
+   "key": "p1",
+   "kind": "photo",
+   "title": "Real servers, where open connections live",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.6",
    "key": "d6",
    "kind": "star",
    "title": "The parts around one connection server",

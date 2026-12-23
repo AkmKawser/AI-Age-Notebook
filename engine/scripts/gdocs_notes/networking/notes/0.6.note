@@ -83,6 +83,7 @@ Transport choice sits in the architecture layer. That is, it shapes load balance
 |Low-level design|Timeouts, queues, heartbeats|How large may one queue grow?|
 A load balancer must be told to keep these connections. For example, many proxies close a silent connection after about one minute by default.
 It must also pass the upgrade headers through. Without that step, the WebSocket handshake fails at the front door.
+Decide these points before writing code. For example, a chat that must reach offline users needs storage from the first day.
 ## 7
 These are the building blocks of a real-time system [1] [4]. That is, you can find them in almost any chat or live feed.
 |Part|What it does|Example|If it fails|
@@ -93,6 +94,10 @@ These are the building blocks of a real-time system [1] [4]. That is, you can fi
 |Message store|Keeps history|A database|Offline users lose messages|
 Each connection costs memory even when quiet. For example, a hundred thousand open lines need planning for both memory and the operating system limit on open files.
 The registry may be a simple table or may be implied by subscriptions. In other words, each server subscribes only for the users it holds.
+@photo p1 | Real servers, where open connections live
+  server
+  how: Look at the stacked machines.
+  desc: A connection server is a program running on a machine like one of these. First, every open line uses a little of its memory. Second, many machines share the users. Without it: there would be nowhere to hold the lines. Takeaway: connections are held by real machines.
 @star d6 | The parts around one connection server
   center: Connection server
   leaves: Load balancer; User sockets; Shared channel; Message store; Heartbeat timer
@@ -214,6 +219,7 @@ print("retries are spread out")
 ```
 The first check is the negative case: the wait never exceeds 30 seconds. The second shows that clients spread across many different moments.
 Also test by cutting the network during a conversation. In other words, confirm that no message is lost after the client returns.
+Run these tests again after every change to proxies or timeouts. That is, a setting outside your code can break delivery.
 @flow d11 | Reconnecting without a stampede
   Line drops > Wait a random time > Reconnect > Send last message number > Receive missed messages
   how: Read from left to right.
@@ -239,6 +245,7 @@ Each name describes how data moves. Long polling is a poll that is held for a lo
 |2015|HTTP/2 published|RFC 7540|
 |2015|gRPC released as open source|Google [3]|
 The name Server-Sent Events says exactly what it does: events that the server sends. The specification now lives in the HTML standard [2].
+The WebSocket protocol was published in 2011, and HTTP/2, which gRPC uses, followed in 2015.
 Please verify dates in the listed sources before quoting them. In other words, treat the table as a guide.
 The word real-time here means soon enough that a person feels it is immediate. For example, it does not promise a fixed deadline as factory control systems do.
 ## 16
@@ -260,6 +267,7 @@ Beginners repeat a few mistakes with open connections. That is, check your desig
 |No queue limit|Tests use fast clients|Slow phones fill memory|
 The third mistake often appears during a deploy. For example, thousands of clients return together and overload the login service.
 ==Test with the clients you will really have, on poor networks and old phones.== In other words, a fast desk connection hides most faults.
+Write down the timeouts of every proxy on the path. For example, the shortest one decides how often your heartbeat must run.
 ## 18
 Several neighbouring tools also carry updates. That is, choose by who the receiver is.
 |Term|What it is|Difference|
@@ -269,6 +277,7 @@ Several neighbouring tools also carry updates. That is, choose by who the receiv
 |Mobile push service|Messages through the phone maker|Works when the app is closed|
 A mobile push service is the right tool when the app is not running. In other words, an open socket cannot wake a closed app.
 Note 0.6.3 covers WebRTC and calls. For example, voice and video need different trade-offs from chat.
+These tools often work together in one product. That is, an app may use a socket while open and a push message while closed.
 ## 19
 Choose by direction, freshness and the receiver. That is, start with the lightest choice that works.
 |Situation|Good choice|Price|
@@ -279,6 +288,7 @@ Choose by direction, freshness and the receiver. That is, start with the lightes
 |Blocked upgrades|Long polling|Repeated headers|
 A sensible default for one-way updates is Server-Sent Events. In other words, take on WebSocket state only when the client must speak often.
 Over HTTP/1.1 a browser limits how many event streams one site may open. HTTP/2 removes that practical problem, since streams share one connection.
+Write down why you chose a transport. For example, a later engineer can then see whether the reason still holds.
 ## 20
 Interviewers use chat and notification questions to test this topic. That is, answer with the trade-off.
 |Question|Answer|
@@ -289,6 +299,7 @@ Interviewers use chat and notification questions to test this topic. That is, an
 |What happens in a restart?|Drain slowly and add random retry delay|
 A strong answer names the state. For example, say which server holds the socket and how others find it.
 Close by saying what you would measure first, such as delivery delay and reconnect rate.
+Admit what your design does not promise. For example, say that order holds within one conversation only, and explain how copies are ignored.
 ## 21
 Test your memory. That is, cover the right column and answer.
 |Question|Answer|
@@ -299,6 +310,7 @@ Test your memory. That is, cover the right column and answer.
 |What limits a slow reader?|A bounded queue|
 If an answer was hard, reread step 4. In other words, sort the transports by who can speak.
 As practice, run both programs above, then change the queue size and watch which messages are dropped.
+Then open any chat site with the developer tools. In other words, find the upgraded connection and read a few of its frames.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
 - [1] RFC 6455, The WebSocket Protocol, 2011.
