@@ -5818,6 +5818,124 @@
    ]
   },
   {
+   "note": "0.6.1c",
+   "key": "d1",
+   "kind": "flow",
+   "title": "Where an event can be delayed",
+   "data": [
+    "Server writes > Proxy passes > Network carries > Browser reads"
+   ]
+  },
+  {
+   "note": "0.6.1c",
+   "key": "d2",
+   "kind": "cols",
+   "title": "A commentary line and an event stream",
+   "data": [
+    "Radio line: one call; speaks when it happens; \"still here\"; ring again with last moment",
+    "Event stream: one response; sends events; comment lines; reconnect with last id"
+   ]
+  },
+  {
+   "note": "0.6.1c",
+   "key": "d3",
+   "kind": "seq",
+   "title": "A stream with a reconnect",
+   "data": [
+    "actors: Browser; Proxy; Server",
+    "0>2 GET accepting event stream",
+    "2>0 headers, then events",
+    "2>0 comment line to keep alive",
+    "1>0 idle timeout closes the connection",
+    "0>2 GET with Last-Event-ID",
+    "2>0 missed events, then new ones"
+   ]
+  },
+  {
+   "note": "0.6.1c",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Stages 1 to 3, finding the buffer",
+   "data": [
+    "Works locally > Bursts behind proxy > Capture shows proxy holds"
+   ]
+  },
+  {
+   "note": "0.6.1c",
+   "key": "d5",
+   "kind": "layers",
+   "title": "Stages 4 and 5, keeping the stream alive",
+   "data": [
+    "Problem: Buffering; Idle timeout; Lost events",
+    "Fix: Turn off per path; Comment lines; Event ids",
+    "Check: Capture times; Capture gaps; Reconnect header"
+   ]
+  },
+  {
+   "note": "0.6.1c",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A machine of the kind that sends the stream",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.6.1c",
+   "key": "d7",
+   "kind": "flow",
+   "title": "The hand-offs of one event",
+   "data": [
+    "Write > Flush > Chunk > Packet > Proxy > Browser event"
+   ]
+  },
+  {
+   "note": "0.6.1c",
+   "key": "d8",
+   "kind": "flow",
+   "title": "Comparing both ends",
+   "data": [
+    "Capture at server > Capture at client > Times differ > Inspect the middle > Fix and verify"
+   ]
+  },
+  {
+   "note": "0.6.1c",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Reading a chunked stream",
+   "data": [
+    "Read size line > Read that many bytes > Append to text > Look for empty line > Emit event"
+   ]
+  },
+  {
+   "note": "0.6.1c",
+   "key": "d10",
+   "kind": "flow",
+   "title": "What the parser does",
+   "data": [
+    "Read line > Data: collect > Empty: emit > Comment: ignore"
+   ]
+  },
+  {
+   "note": "0.6.1c",
+   "key": "d11",
+   "kind": "flow",
+   "title": "Locating a delay",
+   "data": [
+    "Check server flush > Check server capture > Check client capture > Check the middle"
+   ]
+  },
+  {
+   "note": "0.6.1c",
+   "key": "d12",
+   "kind": "cols",
+   "title": "Server-sent events and WebSocket",
+   "data": [
+    "Events: one way; plain HTTP; reconnect built in; text only",
+    "WebSocket: two way; upgraded connection; you handle reconnect; text or binary"
+   ]
+  },
+  {
    "note": "0.6.2",
    "key": "d1",
    "kind": "cols",

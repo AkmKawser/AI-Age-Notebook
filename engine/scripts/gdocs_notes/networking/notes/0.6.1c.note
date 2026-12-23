@@ -1,0 +1,316 @@
+TITLE: 0.6.1c Inspecting Streaming Protocols on the Wire (Server-Sent Events)
+SUB: Networking, Advanced. What a one way event stream looks like in a packet capture, and how to debug it.
+## 1
+In real life: the stream is produced by server software and read by the browser, travelling as ordinary packets over network cards and cables [1] [2].
+A page wants to show new messages as they happen. That is, the server must speak without being asked each time.
+Server-sent events solve this with one long HTTP response. For example, the server keeps writing small pieces of text into it.
+It works on your laptop and then stalls in production. Events arrive late, in bursts, or stop after a minute.
+The code is the same in both places. In other words, something between the two ends changes the behaviour.
+Only the wire shows what was really sent and when. That is, a packet capture puts a time on every piece.
+==Inspecting a stream on the wire tells you whether events leave late, travel late or arrive late.== By this I mean that each has a different cause.
+If you do not understand this topic, you may rewrite working server code when a proxy in the middle was holding the data.
+Capture only your own traffic or traffic you have permission to inspect. That is, streams can carry private messages.
+@flow d1 | Where an event can be delayed
+  Server writes > Proxy passes > Network carries > Browser reads
+  how: Read from left to right.
+  desc: An event passes four places. Any one of them can hold it. First, the symptom looks the same for all. Without it: you would blame the server every time. Takeaway: find where the delay starts.
+## 2
+Think of a radio commentator reading a match over a long phone line. That is, the line stays open and the words keep coming.
+First, you ring once and do not hang up.
+Second, the commentator speaks whenever something happens.
+Third, between events they may say "still here" so you know the line is alive.
+Fourth, if the line drops, you ring again and say which moment you last heard.
+In other words, one call carries many short announcements in one direction.
+An operator who writes down each sentence and passes it on every five minutes would ruin it. For example, that is what a buffering proxy does.
+@cols d2 | A commentary line and an event stream
+  Radio line: one call; speaks when it happens; "still here"; ring again with last moment
+  Event stream: one response; sends events; comment lines; reconnect with last id
+  how: Compare the two columns line by line.
+  desc: Each phone idea has a stream twin. First, the listener never speaks back on this line. Without it: the server would have to be asked again and again. Takeaway: one open response, many messages.
+The analogy stops at one point. That is, the listener cannot interrupt, so requests from the browser travel separately.
+## 3
+Learn these words first [1] [2] [3]. That is, the capture shows them.
+|Word|Plain meaning|Small example|
+|Event stream|A response that never ends soon|text/event-stream|
+|Event|A few lines of text ended by a blank line|data: hello|
+|Chunked encoding|Sending a body in pieces|Size then data|
+|Flush|Push buffered bytes out now|After each event|
+|Last-Event-ID|Where to continue after a break|A header|
+|Keep-alive comment|A line that only keeps the path open|A line starting with a colon|
+Chunked encoding is used by HTTP/1.1 when the length is not known in advance. In other words, each piece states its own size [3].
+HTTP/2 does not use chunks. For example, it sends the body in DATA frames instead.
+## 4
+In real life: the program on the server writes text into a buffer, and nothing leaves the machine until that buffer is sent [2].
+Why this matters so much: streaming bugs are almost always about timing. A capture is the only view that records when each byte moved.
+First, the browser sends an ordinary GET request that accepts the type text/event-stream. It usually does this through the built-in EventSource object [1].
+Second, the server answers with status 200, that content type, and headers that discourage caching. It does not give a total length.
+Third, the body is plain text. Each event is one or more lines such as data, event, id and retry, followed by one empty line [1].
+==An event is delivered to the page only when the empty line arrives.== That is, forgetting it looks like a silent stream.
+Fourth, in HTTP/1.1 the body is chunked: each piece starts with its length in hexadecimal [3].
+Fifth, a capture therefore shows the request, one response header block and then many small packets over a long time.
+Sixth, if the stream is encrypted, you need the session key log from note 0.6.1a to read the text.
+==Packet times tell the story: regular times mean the path is healthy, and long gaps followed by bursts mean something is buffering.== By this I mean compare send time with arrival time.
+Seventh, when the connection drops, the browser reconnects by itself and can send the Last-Event-ID header. The server must use it to resend what was missed.
+What this is NOT: it is not two way, unlike a WebSocket. It also does not guarantee delivery unless your server keeps events and replays them.
+* Capture at both ends, compare the times and look for whoever holds the bytes.
+@seq d3 | A stream with a reconnect
+  actors: Browser; Proxy; Server
+  0>2 GET accepting event stream
+  2>0 headers, then events
+  2>0 comment line to keep alive
+  1>0 idle timeout closes the connection
+  0>2 GET with Last-Event-ID
+  2>0 missed events, then new ones
+  how: Read from top to bottom.
+  desc: The response stays open while events flow. A break leads to a new request that names the last event. First, recovery needs an identifier. Without it: events in the gap are lost. Takeaway: number your events.
+## 5
+We grow one live order tracker. That is, each stage exposes a new timing fault.
+Stage 1: the server sends events on a developer's laptop and they appear instantly.
+Stage 2: behind a reverse proxy, events arrive in bursts of ten.
+Stage 3: a capture at the server shows each event leaving on time, so the proxy is holding them.
+@flow d4 | Stages 1 to 3, finding the buffer
+  Works locally > Bursts behind proxy > Capture shows proxy holds
+  how: Read from left to right.
+  desc: Comparing captures moves the suspicion to the middle. First, the server was innocent. Without it: the team would have changed the wrong code. Takeaway: capture on both sides.
+Stage 4: they turn buffering off for this path, and then streams die after sixty quiet seconds.
+Stage 5: they send a comment line every fifteen seconds and add event identifiers for recovery.
+@layers d5 | Stages 4 and 5, keeping the stream alive
+  Problem: Buffering; Idle timeout; Lost events
+  Fix: Turn off per path; Comment lines; Event ids
+  Check: Capture times; Capture gaps; Reconnect header
+  how: Read each column from top to bottom.
+  desc: Each problem has one fix and one way to confirm it. First, every fix is checked on the wire. Without it: you would trust a change blindly. Takeaway: fix then verify.
+Compression can also hold data. For example, a compressor may wait to collect more bytes before sending.
+## 6
+Streaming changes what the components in front of you must do. That is, plan the path.
+|Design level|What matters|Example question|
+|Requirements|Delay and direction|One way or two?|
+|High-level design (current focus)|Proxies and timeouts|Who can hold bytes?|
+|Application architecture|Replay|Where are events kept?|
+|Low-level design|Flush and heartbeat|How often?|
+Each open stream holds a connection. In other words, ten thousand viewers mean ten thousand open connections.
+==Every hop on the path must allow streaming, because one buffering hop spoils it.== That is, list the hops.
+Under HTTP/1.1 browsers limit connections per site. For example, several tabs with streams can use them all up.
+## 7
+These are the parts of a stream and what each shows in a capture [1] [3]. That is, know where to look.
+|Part|Seen as|Healthy sign|Bad sign|
+|Request|GET with accept header|Sent once|Repeats often|
+|Response headers|200 and content type|Arrive at once|Delayed until data|
+|Body pieces|Chunks or DATA frames|Steady times|Bursts|
+|Heartbeat|Short comment|Regular|Missing|
+|Close|FIN or RST|Rare|Every minute|
+|Reconnect|New GET with last id|Id present|Id absent|
+A FIN is a polite end of a TCP connection, and an RST is an abrupt one. That is, the first shows a planned close.
+Look at which side sent the first one. For example, it often names the component with the timeout.
+@photo p1 | A machine of the kind that sends the stream
+  server
+  how: Look at the stacked machines.
+  desc: An event stream comes from a program on hardware like this. First, it keeps one connection per listener. Second, it must flush each event. Without it: nothing would arrive on time. Takeaway: count open streams as a resource.
+## 8
+Follow one event from the program to the screen. That is, watch each hand-off.
+Step 1: the program builds the lines, ending with an empty line.
+Step 2: it writes them into its response buffer.
+Step 3: it flushes, so the web server sends them.
+Step 4: with HTTP/1.1 the server wraps them in a chunk.
+Step 5: TCP puts them in one or more packets.
+Step 6: any proxy receives them and should pass them on at once.
+Step 7: the browser finds the empty line and raises the event.
+==Each step can hold the bytes, so measure the time at more than one of them.== By this I mean that one measurement cannot locate a delay.
+A very small write may also be held briefly by TCP. For example, the sender may wait for an acknowledgement before sending more.
+The browser shows events in its network panel. That is, you can compare it with the capture.
+@flow d7 | The hand-offs of one event
+  Write > Flush > Chunk > Packet > Proxy > Browser event
+  how: Read from left to right.
+  desc: The text passes each layer in turn. First, a missing flush stops it at the start. Without it: the other layers see nothing. Takeaway: flush after every event.
+## 9
+A support team sees new tickets only every half minute. That is, the server claims to send them at once.
+|Word you need|Meaning in this example|
+|Gap|Time with no bytes|
+|Burst|Many events at one moment|
+|Hop|One component on the path|
+Step 1: they capture on the server and see one small piece per ticket, immediately.
+Step 2: they capture on a client machine and see nothing for thirty seconds, then everything.
+Step 3: between the two is a proxy, so they check its settings.
+Step 4: response buffering is on, so they turn it off for the stream path.
+Step 5: the client capture now matches the server capture.
+Without it: they would keep optimising ticket queries. With it: one setting solves it.
+What to notice: First, two captures located the fault; that is, one alone could not. Second, the server code was correct; in other words, look at the path. Third, the fix was verified; by this I mean the times were compared again.
+@flow d8 | Comparing both ends
+  Capture at server > Capture at client > Times differ > Inspect the middle > Fix and verify
+  how: Read from left to right.
+  desc: The difference in times points to the middle. First, both captures use the same event numbers. Without it: you could not match them. Takeaway: identifiers make comparison easy.
+## 10
+You meet event streams in many products. That is, wherever the server has news.
+|Use|Why one way is enough|Watch out for|
+|Live dashboards|Only the server updates|Many open connections|
+|Notifications|Server pushes|Reconnect storms|
+|Progress of a job|Percent updates|Proxy timeouts|
+|Token by token text answers|Words appear as produced|Buffering|
+|Price ticks|Server publishes|Missed events|
+Many chat style answer interfaces stream their text this way. In other words, the words appear as they are produced.
+The curl tool can read a stream with buffering switched off. For example, curl -N prints each piece as it arrives [4].
+If you need the client to send often, use a WebSocket instead. That is, choose by direction.
+## 11
+Inside HTTP/1.1 the chunk format is very small. That is, you can read it by eye in a capture.
+First, a line gives the number of bytes in the chunk, written in hexadecimal.
+Second, a line break follows.
+Third, the data follows, then another line break.
+Fourth, a chunk of size zero ends the body.
+Fifth, in a long stream that last chunk may never appear until the server closes.
+==The chunk size is not part of your event, and the receiver removes it before your code sees the text.== By this I mean that framing is handled by HTTP.
+Chunks and events need not match. For example, one chunk can hold several events, or one event can cross two chunks.
+The browser therefore reads lines and waits for the empty one. That is, the event boundary is in the text.
+@flow d9 | Reading a chunked stream
+  Read size line > Read that many bytes > Append to text > Look for empty line > Emit event
+  how: Read from left to right.
+  desc: HTTP framing is removed first and event framing second. First, two levels of framing exist. Without it: partial events would be delivered. Takeaway: know which layer splits where.
+## 12
+This program parses event stream text. That is, it does what the browser does, in a smaller way.
+```
+# sse_parse.py
+def parse(text):
+    events, data = [], []
+    for line in text.split("\n"):
+        if line == "":
+            if data:
+                events.append("\n".join(data))
+                data = []
+        elif line.startswith("data:"):
+            data.append(line[5:].lstrip(" "))
+    return events
+
+
+print(parse("data: one\n\n: keep-alive\ndata: two\n\ndata: unfinished"))
+```
+Lines 5 to 8: an empty line completes an event.
+Lines 9 and 10: data lines are collected.
+Line 14: a comment and an unfinished event are included in the input.
+Using it: run python sse_parse.py. It prints ['one', 'two'].
+The unfinished event is not delivered. In other words, the blank line is required.
+The real browser also handles event names, ids and other line endings. That is, this shows the core rule only.
+@flow d10 | What the parser does
+  Read line > Data: collect > Empty: emit > Comment: ignore
+  how: Read from left to right.
+  desc: Lines build up until the blank one. First, comments keep the path alive without creating events. Without it: heartbeats would appear as messages. Takeaway: the protocol is plain lines.
+## 13
+Stream faults are timing faults. That is, record times with every observation.
+|What goes wrong|What you see|Safe reaction|
+|Proxy buffering|Bursts|Turn off for the path|
+|Compression buffering|Delayed pieces|Disable or flush compressor|
+|Idle timeout|Close every N seconds|Heartbeat comments|
+|No event ids|Gaps after reconnect|Add ids and replay|
+|Too many tabs|New streams hang|Use HTTP/2 or share one|
+==A close that repeats at a fixed interval is almost always a timeout in some component.== That is, find the component with that number.
+A reconnect storm follows a server restart. For example, set a retry delay and add some randomness.
+Keep events in a bounded store for replay. In other words, decide how far back a client may ask.
+A test can guard the recovery rule.
+```
+# test_replay.py
+log = [(1, "a"), (2, "b"), (3, "c")]
+
+
+def after(last_id):
+    return [text for number, text in log if number > last_id]
+
+
+assert after(1) == ["b", "c"]
+assert after(3) == []
+assert after(0) == ["a", "b", "c"]
+print("replay returns only what was missed")
+```
+The second assert is the edge case: a client that is up to date receives nothing.
+@flow d11 | Locating a delay
+  Check server flush > Check server capture > Check client capture > Check the middle
+  how: Read from left to right.
+  desc: Move from the source toward the reader. First, stop at the first place where times go wrong. Without it: you would inspect everything. Takeaway: follow the bytes.
+## 14
+Large systems put a fan out layer in front of the streams. That is, application servers do not hold every connection.
+First, a gateway keeps the client connections and subscribes to a message broker.
+Second, the broker delivers each event to the gateways that need it.
+Third, HTTP/2 or HTTP/3 lets many streams share one connection.
+Fourth, a replay store lets any gateway resume any client.
+==Separating connection holding from business logic lets each scale on its own.== By this I mean that idle connections are cheap on a gateway built for them.
+Deployments must drain streams gently. For example, close a few at a time so clients do not return together.
+Metrics replace captures for daily work. That is, count open streams, send lag and reconnects.
+@cols d12 | Server-sent events and WebSocket
+  Events: one way; plain HTTP; reconnect built in; text only
+  WebSocket: two way; upgraded connection; you handle reconnect; text or binary
+  how: Compare the two columns.
+  desc: Both keep a connection open. The left is simpler for one way news. First, choose by who needs to speak. Without it: you would build two way machinery for one way data. Takeaway: take the simpler tool.
+## 15
+The name server-sent events says exactly what happens: the server sends events. The word chunk is ordinary English for a piece.
+The idea was specified as part of HTML, and the feature is used through the EventSource object [1].
+|Year|What happened|Who or source|
+|1999|HTTP/1.1 chunked encoding standardised|RFC 2616|
+|2006|Early browser experiment with server events|Opera|
+|2015|Server-sent events published as a W3C recommendation|W3C|
+|2022|HTTP/1.1 refreshed|RFC 9112 [3]|
+The word stream is borrowed from flowing water. That is, the data arrives continuously and not all at once.
+Please verify dates in the listed sources before quoting them. For example, the living HTML standard changes over time.
+## 16
+When streams fail, many users notice together. That is, the screens stop updating.
+|Failure|Blast radius|How you notice|Recovery|
+|Server restart|All its streams|Reconnect spike|Staggered retries|
+|Proxy setting change|Every stream through it|Sudden bursts|Restore the setting|
+|Broker stops|No new events|Streams stay open but quiet|Restart, replay|
+|Connection limit hit|New viewers|Cannot connect|Add capacity|
+First, check whether connections are open. Second, check whether heartbeats arrive. Third, check whether events arrive. Fourth, compare times at both ends.
+A quiet stream is not proof of health. For example, send a heartbeat so that silence means something.
+## 17
+Beginners expect a stream to behave like a normal request. That is, check these.
+|Mistake|Why it happens|What is true|
+|Writing is sending|The call returned|It may sit in a buffer|
+|It works locally, so it works|No proxy at home|Proxies change timing|
+|Reconnect recovers events|The browser retries|You must replay them|
+|Newline ends an event|Looks like a line|A blank line ends it|
+|One stream per feature|Easy to add|Connections add up|
+The third mistake loses data silently. For example, the page looks alive but has missed an update.
+In other words, give each event an id and honour the header.
+Also set headers that stop caching of the stream. That is, a cached stream makes no sense.
+## 18
+Several ways deliver updates to a browser. That is, compare them.
+|Term|How it works|Difference|
+|Polling|Ask again every few seconds|Simple, wasteful|
+|Long polling|Server holds the request until news|One message per request|
+|Server-sent events|One response, many events|One way|
+|WebSocket|Two way channel|More to manage|
+|Web push|Delivered by a push service|Works when the page is closed|
+They suit different needs. For example, a slow changing figure is fine with polling.
+In other words, do not choose a stream when a refresh every minute is enough.
+The capture method in this note applies to all of them. That is, look at times and sizes.
+## 19
+Choose by direction, rate and reach. That is, start with the message flow.
+|Situation|Good choice|Price|
+|Server news to a page|Server-sent events|Open connections|
+|Two way chat|WebSocket|Reconnect logic|
+|Rare changes|Polling|Wasted requests|
+|Closed browser alerts|Web push|Push service rules|
+|Huge audience|Gateway plus broker|More parts|
+A sensible default for one way updates is server-sent events with heartbeats and ids. In other words, small effort covers the common case.
+Test it through the same proxies as production. That is, a laptop test is not enough.
+## 20
+Interviewers use this to test your sense of long connections. That is, explain what keeps them working.
+|Question|Answer|
+|How are events separated?|By a blank line|
+|What breaks streaming behind a proxy?|Response buffering|
+|Why send comments?|To keep idle connections open|
+|How are missed events recovered?|Last-Event-ID and replay|
+|One way or two way?|One way|
+A strong answer mentions measuring at both ends. For example, compare send and arrival times.
+Then say how you would scale. That is, a gateway tier with a broker behind it.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|Which content type marks the stream?|text/event-stream|
+|What ends one event?|An empty line|
+|What does HTTP/1.1 use for unknown length?|Chunked encoding|
+|Which header resumes a stream?|Last-Event-ID|
+|What does a burst suggest?|Something is buffering|
+If an answer was hard, reread step 4. In other words, draw the path and mark each place that can hold bytes.
+As practice, run the parser and remove one blank line from the input. Then explain the result.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] WHATWG HTML Living Standard, Server-sent events.
+- [2] MDN Web Docs, Using server-sent events.
+- [3] RFC 9112, HTTP/1.1, 2022.
+- [4] curl documentation, the no-buffer option.
