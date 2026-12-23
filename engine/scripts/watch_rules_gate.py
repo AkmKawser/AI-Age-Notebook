@@ -160,8 +160,9 @@ def check_docx(path: Path, kind: str) -> list[str]:
                 words = len(" ".join(body).split())
                 if words < need:
                     err(f"Rule 68/65: step {i} has {words} words, needs {need}")
-        if n < 10:
-            err(f"Rule 93: {n} diagrams, needs at least 10")
+        drawn = n - sum(t.startswith("Image credit:") for t in texts)
+        if drawn < 10:
+            err(f"Rule 93/111: {drawn} conceptual diagrams (photos do not count), needs at least 10")
         if len(doc.tables) < 5:
             err(f"Rule 93: {len(doc.tables)} tables, needs at least 5")
         if not any(t.startswith("In real life:") for t in texts):
