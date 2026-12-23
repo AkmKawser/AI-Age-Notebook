@@ -141,10 +141,11 @@ Step 4: a firmware update to the same device must arrive complete, so it uses TC
 Step 5: the server listens on one port for each service.
 What to notice: First, the same device uses both, because the needs differ. Second, with TCP a lost segment holds back later data until it is resent; that is, old data can delay new data. Third, with UDP the application must add its own numbering if order matters; in other words, you rebuild only what you need.
 Without it: forcing readings through TCP on a weak radio link can deliver a queue of stale values. With it: the newest value arrives as soon as the link allows.
-@flow d9 | Choosing a transport
-  Ask: must all arrive > Yes: use TCP > No: newest matters > Use UDP
+@cols d9 | Choosing a transport
+  All of it must arrive: firmware update; file; payment record; use TCP
+  Only the newest matters: sensor reading; live position; voice; use UDP
   how: Read from left to right.
-  desc: One question decides most cases. Completeness leads to TCP. Freshness leads to UDP. First, ask about loss before speed. Without it: you might pick by habit. Takeaway: the need picks the protocol.
+  desc: One question decides most cases. The left column needs completeness. The right column needs freshness. First, ask about loss before speed. Without it: you might pick by habit. Takeaway: the need picks the protocol.
 ## 10
 You meet these patterns in captures. That is, the flags tell a story.
 |What you see|Likely meaning|
