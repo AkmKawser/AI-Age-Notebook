@@ -28,6 +28,7 @@ TCP is the city driver. That is, it guesses from what happens to its own packets
   how: Compare the two columns line by line.
   desc: Each road idea has a network twin. First, control of the whole path is what makes new rules possible. Without it: nobody could trust the warnings. Takeaway: these methods fit private networks.
 The analogy stops at one point. That is, packets cannot steer around each other, so queues form in switches.
+The manager can also see which aisles are busy right now. That is, decisions use fresh facts.
 ## 3
 Learn these words first [1] [2] [4]. That is, the papers use them.
 |Word|Plain meaning|Small example|
@@ -39,6 +40,7 @@ Learn these words first [1] [2] [4]. That is, the papers use them.
 |RoCE|RDMA over Ethernet|Needs careful setup|
 The 99th percentile is the time that 99 of 100 requests beat. In other words, it describes the unlucky one.
 ECN (Explicit Congestion Notification) lets a switch mark a packet instead of dropping it [3].
+Incast means many replies converging on one port. Each of these words describes a queue, a delay or a way to avoid them.
 ## 4
 In real life: the switch keeps a shared queue memory, and when many replies arrive together it overflows [1].
 Why this matters so much: large services are limited by their slowest paths. A transport that causes rare long stalls limits how far a request can fan out.
@@ -63,6 +65,8 @@ What this is NOT: none of these is a general replacement for TCP on the Internet
   0>1 slightly slower flow
   how: Read from top to bottom.
   desc: The switch warns before the queue is full. The sender slows a little. First, no packet had to be lost. Without it: the first sign would be a drop. Takeaway: warn early and react gently.
+It helps to compare the times involved. That is, a reply that normally takes under a millisecond can wait hundreds of times longer after one loss.
+The network is fast, and the waiting is the problem. For example, more bandwidth alone does not shorten a timer.
 ## 5
 We grow one search service. That is, each stage exposes a new network limit.
 Stage 1: a query goes to five servers and ordinary TCP is fine.
@@ -216,6 +220,7 @@ The first assert is the negative case: with no marks there must be no cut.
   Measure tail > One cluster > Compare > Widen > Keep fallback
   how: Read from left to right.
   desc: Each step is checked against the old behaviour. First, a comparison shows real gain. Without it: success would be assumed. Takeaway: change the network slowly.
+Write down the settings on every device before you start, so that differences can be found.
 ## 14
 The largest operators co-design applications, hosts and switches. That is, they treat the network as part of the computer.
 First, they spread one flow over many paths and handle reordering at the receiver.
@@ -250,6 +255,7 @@ Failures in a shared transport reach many services. That is, the network is comm
 |Card firmware fault|Affected hosts|Errors on those hosts|Update or remove|
 First, check whether the problem follows the transport. Second, compare with a service on ordinary TCP. Third, check switch counters. Fourth, fall back if in doubt.
 Keep drop, mark and pause counters on a dashboard. For example, they warn before users notice.
+Practise the fallback before the rollout, not during a failure.
 ## 17
 Beginners reach for the exotic answer too soon. That is, check these.
 |Mistake|Why it happens|What is true|
@@ -261,6 +267,7 @@ Beginners reach for the exotic answer too soon. That is, check these.
 The last mistake is common. For example, splitting data over twice as many servers can raise the slowest reply.
 In other words, count the fan out in your design.
 Also remember that the cloud may hide all of this. That is, ask the provider what it offers.
+Each of these mistakes costs weeks, so check the measurement first.
 ## 18
 Several ideas fight delay at different places. That is, compare them.
 |Term|Place|Difference|
@@ -272,6 +279,7 @@ Several ideas fight delay at different places. That is, compare them.
 They do not replace one another. For example, caching removes requests that no transport could make free.
 In other words, first ask whether the request must travel at all.
 Then ask how long its queues are.
+Put them in the order of cost. For example, a cache is usually far cheaper than new network hardware, and it helps at once.
 ## 19
 Choose by measured need and control. That is, start with what you can change.
 |Situation|Good choice|Price|
@@ -282,6 +290,7 @@ Choose by measured need and control. That is, start with what you can change.
 |Research|Homa|Not production standard|
 A sensible default is ordinary TCP with good timeouts and small fan out. In other words, earn the complexity before adding it.
 Set a tail target and check it. That is, without a target you cannot tell success.
+Then review the choice after traffic grows. In other words, the right answer can change with scale.
 ## 20
 Interviewers use this to test depth beyond defaults. That is, explain why the old design struggles.
 |Question|Answer|
@@ -292,6 +301,7 @@ Interviewers use this to test depth beyond defaults. That is, explain why the ol
 |Would you replace TCP?|Only after measuring the need|
 A strong answer offers application fixes first. For example, reduce fan out and add deadlines.
 Then name one transport and its cost. That is, show both sides.
+If asked about the cloud, say which settings you can reach. In other words, be honest about what the provider controls.
 ## 21
 Test your memory. That is, cover the right column and answer.
 |Question|Answer|
@@ -302,6 +312,7 @@ Test your memory. That is, cover the right column and answer.
 |Is DCTCP for the Internet?|No|
 If an answer was hard, reread step 4. In other words, draw the queue and the warning.
 As practice, run the program above with a share of one quarter. Then explain why the two results differ.
+Then find the slowest one percent of requests in a system you know. That is, look at what they have in common.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
 - [1] Alizadeh and others, Data Center TCP (DCTCP), SIGCOMM 2010.
