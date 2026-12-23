@@ -272,7 +272,7 @@ The fourth mistake has stopped many offices. For example, a patch cable plugged 
 In other words, redundancy must be planned, not improvised.
 Keep a drawing of which ports are trunks and which are access ports. That is, most VLAN faults are one wrong port.
 ## 18
-These ideas sit beside the link layer. That is, do not let the similar names merge them.
+These ideas sit beside the link layer. That is, do not let the similar names merge them. Write one line for each pair that you have mixed up before.
 |Term|What it is|Difference|
 |Subnet|A range of IP addresses|Layer 3 idea, often one per VLAN|
 |VLAN|A layer 2 separation|Needs a router to cross|
@@ -289,7 +289,7 @@ Design choices here trade safety, simplicity and speed. That is, a flat network 
 |Spanning Tree|Loop safety|Idle links|Ordinary switched sites|
 |Jumbo frames|Less overhead|Every hop must match|Controlled storage networks|
 Start with a few clear VLANs, one for each trust level. For example, staff, guests and devices is enough for many small offices.
-Add more only when a rule needs it, because each VLAN is one more thing to maintain.
+Add more only when a rule needs it, because each VLAN is one more thing to maintain. Write down why each VLAN exists.
 ## 20
 Interviewers like ARP and switching because they show real understanding. That is, explain the steps, not only the names.
 |Question|Answer|
@@ -301,9 +301,9 @@ Interviewers like ARP and switching because they show real understanding. That i
 |What happens to a corrupted frame?|It is dropped|
 A strong answer follows one frame: ask ARP, build the frame, learn at the switch and strip at the router.
 If asked about security, mention ARP spoofing and encryption above the link.
-Practise saying the frame fields in order.
+Practise saying the frame fields in order. Then explain what each field would let a switch or a receiver do.
 ## 21
-Answer aloud first. That is, say each answer before you look.
+Answer aloud first. That is, say each answer before you look. Mark the ones you got wrong and try them again tomorrow.
 |Question|Answer|
 |How long is a MAC address?|48 bits|
 |What is the standard Ethernet payload limit?|1500 bytes|
@@ -312,7 +312,7 @@ Answer aloud first. That is, say each answer before you look.
 |Does a router forward broadcasts by default?|No|
 |What protects against loops?|Spanning Tree|
 If one answer was hard, reread step 4 and step 8. In other words, follow the frame once more.
-As a final exercise, run the ARP cache command on your computer and find your router's MAC address. That is, you will see this layer on your own machine.
+As a final exercise, run the ARP cache command on your computer and find your router's MAC address. That is, you will see this layer on your own machine. Compare it with the label on the router if it has one.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
 - [1] A. S. Tanenbaum and D. Wetherall, Computer Networks, 5th edition, Pearson, 2011, chapter 3.
