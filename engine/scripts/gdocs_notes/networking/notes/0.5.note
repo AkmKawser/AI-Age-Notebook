@@ -62,6 +62,7 @@ What this is NOT: HTTP/3 does not shorten the distance to your server. It remove
   how: Read from top to bottom.
   desc: The first four arrows are the older way, two exchanges one after the other. The last two are QUIC, one exchange. First, one trip is saved. Without it: each new connection waits twice. Takeaway: fewer handshakes means faster starts.
 A packet is a small piece of data with its own address label (the header).
+Both sides must support the new version before it is used.
 ## 5
 We grow one slow site into a fast one. That is, each stage attacks a different wait.
 Stage 1: one server far from users, one connection per file, no compression.
@@ -286,6 +287,7 @@ Choose the fix by the largest wait. That is, let measurement lead.
 A sensible default is connection reuse, compression and caching. In other words, do these before anything more advanced.
 Recheck after each release. That is, a new script or image can undo months of work.
 Look again when your users move to new countries. That is, distance may then become the largest wait.
+Write the reason beside each change you keep.
 ## 20
 Interviewers often ask why something is slow. That is, answer in parts.
 |Question|Answer|
