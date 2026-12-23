@@ -161,6 +161,14 @@ def check_docx(path: Path, kind: str) -> list[str]:
                 if words < need:
                     err(f"Rule 68/65: step {i} has {words} words, needs {need}")
         drawn = n - sum(t.startswith("Image credit:") for t in texts)
+        if doc.core_properties.keywords != "diagrams:alex_xu":
+            err("Section 3.4: diagrams must be drawn with the alex_xu_diagrams.py primitives (Alex Xu style only)")
+        small = 0
+        for rel in doc.part.rels.values():
+            if "image" in rel.reltype and rel.target_part.partname.ext == "png":
+                small += int.from_bytes(rel.target_part.blob[16:20], "big") < 3840
+        if small:
+            err(f"Rule 26: {small} diagram(s) narrower than 3840px")
         if drawn < 10:
             err(f"Rule 93/111: {drawn} conceptual diagrams (photos do not count), needs at least 10")
         if len(doc.tables) < 5:

@@ -30,7 +30,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1]))
 import full_lib  # noqa: E402
 import watch_rules_gate as gate  # noqa: E402
-from alex_nodes import badge, tier, tools  # noqa: E402
+from alex_nodes import badge, icon_kind, tier, tools  # noqa: E402
 from note_0_0_1 import arr, box, note  # noqa: E402
 
 HEADS = ["The problem it solves", "Real-life analogy", "Before you start: the basics", "The concept in detail",
@@ -103,7 +103,8 @@ def cols(lines):
     data = [(h.strip(), [p.strip() for p in rest.split(";")]) for h, rest in (ln.split(":", 1) for ln in lines)]
     n = len(data)
     w = (980 - 20 * (n - 1)) / n
-    return "".join(tools(10 + i * (w + 20) + w / 2, 84, head, points, w) for i, (head, points) in enumerate(data))
+    top = max(84, 270 - (36 + max(len(p) for _, p in data) * 24) * 0.7)
+    return "".join(tools(10 + i * (w + 20) + w / 2, top, head, points, w) for i, (head, points) in enumerate(data))
 
 
 def layers(lines):
@@ -111,10 +112,10 @@ def layers(lines):
     out, step = "", min(112, 440 // len(data))
     for i, (label, cells) in enumerate(data):
         y = 70 + step / 2 + i * step
-        out += tier(8, y - step / 2 + 5, 984, step - 10) + note(105, y + 6, label, 20, "#475569", 700)
+        out += tier(8, y - step / 2 + 4, 984, step - 8) + note(105, y + 6, label, 20, "#475569", 700)
         w = (780 - 12 * (len(cells) - 1)) / len(cells)
         for j, cell in enumerate(cells):
-            out += box(210 + j * (w + 12) + w / 2, y, cell, w, max(74, step - 14), *COL[i % 5])
+            out += box(210 + j * (w + 12) + w / 2, y, cell, w, max(74, step - (16 if icon_kind(cell) else 30)), *COL[i % 5])
     return out
 
 
