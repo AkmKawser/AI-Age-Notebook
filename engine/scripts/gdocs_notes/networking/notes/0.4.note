@@ -32,7 +32,7 @@ Finally, at the other end each wrapping is removed in the reverse order, until y
   Your letter > Envelope with a desk number > Envelope with a city address > Envelope for the next depot > Letter read by your friend
   how: Read from left to right. The first three arrows add envelopes, and the last one removes them all.
   desc: The letter goes in an envelope, that goes in another, and the outer one is meant for the next depot only. At the far end the envelopes come off in reverse order. First, each handler reads only its own envelope. Second, nobody needs to know the whole route. Without it: you would have to carry the letter yourself. Takeaway: each level trusts the level below.
-Where the analogy stops: a parcel travels as one object, while network data is often cut into many small pieces that may take different paths. Also, a router changes a hop counter inside the box, and address translation can rewrite addresses, so the inner box is not completely untouched.
+Where the analogy stops: a parcel travels as one object, while network data is often cut into many small pieces that may take different paths. Also, a router changes a hop counter on the IP label at every stop, and address translation can rewrite the addresses on it, so that label is not left completely untouched.
 ## 3
 Learn these words first, because the rest of the topic is built from them [2]. That is, a few small ideas unlock the whole picture.
 |Word|Plain meaning|Example|
@@ -68,15 +68,15 @@ Network layer (3) connects one machine to another across many networks. IP gives
 Data link layer (2) moves a frame across one single hop, for example from your laptop to your home router. It uses a MAC address (the hardware number of a network card) and adds a check value at the end.
 Physical layer (1) turns bits into signals: electricity, light or radio. In other words, it is the only layer that leaves your machine as something you could measure.
 A few device names appear in the picture. A repeater copies a weak signal so that it travels further, and a hub is a repeater with many sockets that copies every bit to all of them. A firewall is a guard that allows or blocks traffic by rules. DNS (the Domain Name System) turns a name such as a web address into an IP address. The urgent pointer in the TCP header marks where urgent data ends, and it is rarely used.
-TCP/IP model is the one the Internet really uses, and it is often shown with five levels [3]. The four-level version joins Link and Physical into one. Its Application level does the work of OSI layers 5, 6 and 7. Its Transport, Internet (network), Link and Physical levels match OSI layers 4, 3, 2 and 1.
-Encapsulation means that each layer adds its own header around the data from above and does not change that data. As data goes down, HTTP text gains a TCP header, then an IP header, then a frame header and a trailer. ==Each layer adds its own information and treats everything from above as a sealed package.==
+TCP/IP model is the one the Internet really uses, and textbooks often show it with five levels [2]. The Internet standards join Link and Physical and count four [3]. Its Application level does the work of OSI layers 5, 6 and 7. Its Transport, Internet (network), Link and Physical levels match OSI layers 4, 3, 2 and 1.
+Encapsulation means that each layer adds its own header around the data from above and does not change that data. As data goes down, HTTP text gains a TCP header, then an IP header, then a frame header and a trailer. ==A layer never needs to understand the package it carries.==
 The receiver does the reverse, which is called decapsulation. It removes the frame, then the IP header, then the TCP header, and hands the bytes to the program that owns the port.
 A port is a number from 0 to 65535 that names one program on a machine. For example, a web server usually listens on port 443, and your browser picks a temporary port of its own for each connection.
 The two transport headers are worth reading field by field. Start with UDP, the user datagram protocol, because it is small.
 |Header|What is inside|
 |UDP header|Source port, destination port, length and checksum, 2 bytes each, so 8 bytes in total|
-|TCP header|Ports, sequence number, acknowledgment number, header length, flags, window, checksum and urgent pointer, 20 to 60 bytes|
-==UDP adds ports and a damage check, and nothing else.== There is no order, no resend and no connection.
+|TCP header|Ports, sequence number, acknowledgment number, header length (also called the data offset), flags, window, checksum and urgent pointer, 20 to 60 bytes|
+==UDP adds ports, a length and a damage check, and nothing else.== There is no order, no resend and no connection.
 ==TCP spends its extra bytes to give order, delivery and pacing.== The window field says how many more bytes the receiver can take.
 @layers d13 | The TCP header in rows of four bytes
   Bytes 0 to 3: source port; destination port
@@ -297,7 +297,7 @@ Use two checks before you blame a layer. For example, pair a ping with a test co
 Code that parses headers must never trust the input. A header field is only a claim made by the sender, so compare every claim with the bytes you really have.
 |What goes wrong|What you see|Safe reaction|
 |Data shorter than the header|Unpack error|Check length first|
-|Offset below five|Impossible header|Reject the segment|
+|Data offset below five words, so under 20 bytes|Impossible header|Reject the segment|
 |Length field larger than data|Truncated datagram|Reject it|
 |Unexpected options|Wrong data start|Use the offset, not a fixed 20|
 |Bad checksum|Damaged bytes|Drop it|
@@ -340,7 +340,7 @@ The word encapsulation means putting something into a capsule (a small closed co
 |Year|What happened|Who or source|
 |1974|Design for connecting packet networks|Vint Cerf and Bob Kahn [8]|
 |1980|UDP specified|J. Postel, RFC 768 [9]|
-|1981|IP and TCP published|RFC 791 and RFC 793 [5]|
+|1981|IP and TCP published|RFC 791 [5], and RFC 793, now replaced by [4]|
 |1983|ARPANET moves to TCP/IP|RFC 801, the 1981 transition plan|
 |1984|OSI reference model published|ISO 7498 [6]|
 |1989|Internet host requirements describe the layers|RFC 1122 [3]|

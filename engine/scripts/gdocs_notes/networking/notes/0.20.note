@@ -443,7 +443,7 @@ Test your memory. That is, cover the right column and answer.
 |Which field must match the address typed?|The certificate's subject alternative names|
 |How many round trips does TLS 1.3 need for a new visit?|One|
 |Should you disable verification to fix an error?|No|
-If an answer was hard, reread step 4. In other words, say the handshake aloud from the start.
+If an answer was hard, reread section 4. In other words, say the handshake aloud from the start.
 As practice, run the programs above, then open a site's certificate and follow its chain to the root.
 Then turn the computer clock forward in a test machine. That is, watch a good certificate become invalid.
 As a practice task, open a site, click the padlock and read the certificate's names, issuer and dates.

@@ -1,0 +1,16 @@
+# What a beginner must learn from 0.27 (Rule 118); merge of old 0.4.2 and 0.4.3
+FROM: NIST SP 800-41 (firewalls); NIST SP 800-207 (Zero Trust); RFC 4301 (IPsec); PostgreSQL documentation, Client Authentication; Stallings, Network Security Essentials
+MAIN: dm
+Firewall | What does a firewall compare, and what does it do with the result? | both
+Stateful filtering | Why can a reply come back without its own rule? | explain
+ACL | What is an ACL, and why does the order matter? | explain
+Default deny | What does default deny mean? | explain
+Least privilege | What is least privilege? | explain
+Segmentation | What does cutting a network into zones achieve? | explain
+VPN | What does a VPN protect, and what does it not protect? | both
+Zero Trust | What is the main idea of Zero Trust? | explain
+Web application firewall | What can a WAF see that an ordinary firewall cannot? | explain
+Bastion | What is a bastion for? | both
+Security group | What is a security group? | both
+Bind address | What does the bind address of a database decide? | both
+Database | In which zone does the database belong? | picture

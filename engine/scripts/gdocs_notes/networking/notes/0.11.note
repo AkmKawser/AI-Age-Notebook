@@ -65,7 +65,7 @@ CGNAT (carrier-grade NAT) means your provider translates a second time and share
 ## 4
 In real life: the router under your desk does this thousands of times a day. A cloud NAT gateway does the same job for servers in a private subnet [4].
 Why this matters so much: it decides who can start a conversation with whom. A design that forgets translation may fail only in production, where servers sit behind gateways. That is, the same code behaves differently on each side of a border.
-The private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 [2]. Routers on the public Internet do not carry them. ==Private addresses may be reused everywhere because the public Internet never routes them.== This is why your laptop and a stranger's laptop can both be 192.168.1.10.
+The private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 [2]. ==Private addresses may be reused everywhere because the public Internet never routes them.== This is why your laptop and a stranger's laptop can both be 192.168.1.10.
 Basic NAT maps one private address to one public address. This saves no addresses, but it hides and renumbers machines. The common form is port address translation, also called PAT or NAPT, where many private machines share one public address and are told apart by port numbers [5].
 When a packet leaves, the device replaces the private source address and port with its public address and a free port. It writes the pair into its table. When the reply arrives for that public port, it looks up the line and restores the private address and port. ==The reply can return only because the table remembers the outgoing connection.==
 A table entry lives while the connection is active and is removed after a quiet period. That is, a silent connection can be forgotten even though both ends think it is open.
@@ -181,8 +181,8 @@ In other words, a translating device is not a simple wire: it has memory, and me
   desc: Each entry ties the private end to the public end for one remote party. A timer removes it when quiet. First, the protocol keeps TCP and UDP apart. Second, because the remote address is stored too, one public port can serve different destinations at once. Without it: the device could not tell flows apart. Takeaway: one line per conversation.
 @photo p1 | A real home router, where translation usually happens
   router
-  how: Look at the antennas and the shape of the box.
-  desc: This box holds the translation table for a home. First, one socket faces the provider and carries the public side. Second, the other sockets and the radio face the private side. Without it: each device would need its own public address. Takeaway: the translator is a real box on a shelf.
+  how: Look at the box and its antennas.
+  desc: This box holds the translation table for a home. First, one side of the box faces the provider and carries the public address. Second, the radio and the cables to your devices are the private side. Without it: each device would need its own public address. Takeaway: the translator is a real box on a shelf.
 These are the parts of the path [5] [12] [13]. That is, each can be the reason it fails.
 |Part|What it does|Check|If wrong|
 |Local server|Answers requests|Is it running?|Refused locally|
@@ -432,12 +432,15 @@ This short script shows the difference between listening on this machine only an
 # test_bind.py
 import socket
 
-s = socket.socket()
-s.bind(("127.0.0.1", 0))
-assert s.getsockname()[0] == "127.0.0.1"
-assert s.getsockname()[0] != "0.0.0.0"
-s.close()
-print("the test server is not listening on every interface")
+def bound_to(address):
+    with socket.socket() as s:
+        s.bind((address, 0))
+        return s.getsockname()[0]
+
+assert bound_to("127.0.0.1") == "127.0.0.1"
+assert bound_to("0.0.0.0") == "0.0.0.0"
+print("127.0.0.1: this machine only")
+print("0.0.0.0: every interface")
 ```
 The address 127.0.0.1 keeps a socket private, while 0.0.0.0 opens it to every interface. Check which one your own server uses with ss or netstat.
 @flow d11b | Testing the path from inside to outside
@@ -448,7 +451,7 @@ Read the agent's own output as well. For example, it often says plainly that the
 Restarting is the last resort. That is, note what you saw first, so that the cause is not lost with the restart.
 ## 14
 Some advanced points appear in larger systems. That is, the same table with more care.
-Carrier-grade NAT places a second translation in the provider's network, using addresses from 100.64.0.0/10 [9]. A customer behind it cannot accept inbound connections even with a forwarding rule on their router.
+Carrier-grade NAT places a second translation in the provider's network, using addresses from 100.64.0.0/10 [9].
 Hairpinning means an inside host reaching an inside server by its public address. The router must translate twice. Some devices do not support it, so internal names should resolve to private addresses.
 Behaviour differs between translators. Some keep the same public port for all destinations, while others choose a new port for each destination. That is why direct peer connections sometimes work on one network and not on another [10].
 ==Peer to peer connections need a relay fallback.== Not every translator allows a direct path. In other words, plan for TURN in a calling product and budget for its bandwidth.

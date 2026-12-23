@@ -3195,7 +3195,8 @@
     "Expired domain: Everything fails at once; Auto-renew and monitor",
     "Authoritative outage: New lookups fail; Use independent servers",
     "Resolver attack or fault: Users cannot resolve; Offer fallback resolvers",
-    "Stale client cache: Old address used; Re-resolve on reconnect"
+    "Stale client cache: Old address used; Re-resolve on reconnect",
+    "Stolen DNS account: Visitors sent elsewhere; Strong login and change alerts"
    ]
   },
   {
@@ -4059,14 +4060,15 @@
   },
   {
    "note": "0.27",
-   "key": "d4",
+   "key": "dm",
    "kind": "layers",
-   "title": "Zones in a simple design",
+   "title": "Zones, and the control at each border",
    "data": [
-    "Internet: anyone",
-    "Public zone: load balancer; web servers",
-    "Private zone: application servers",
-    "Data zone: database; backups"
+    "Internet: User; Attacker",
+    "Border: Firewall; VPN gateway",
+    "Public zone: Load balancer; Bastion",
+    "Private zone: Application server; Security group",
+    "Data zone: Database; Bind address"
    ]
   },
   {
@@ -4108,18 +4110,6 @@
    "title": "Stages 1 to 3, from open to filtered",
    "data": [
     "Loopback only > Open to everyone > Firewall to the app"
-   ]
-  },
-  {
-   "note": "0.27",
-   "key": "d5b",
-   "kind": "layers",
-   "title": "Stages 4 and 5, the production shape",
-   "data": [
-    "Internet: Users; Attackers",
-    "Public tier: Load balancer; Bastion for staff",
-    "App tier: App server; App server",
-    "Data tier: Primary database; Replica"
    ]
   },
   {
@@ -4225,15 +4215,6 @@
    "title": "How a request meets the list",
    "data": [
     "Try rule one > Try rule two > Reach deny > Stop at first match"
-   ]
-  },
-  {
-   "note": "0.27",
-   "key": "d10b",
-   "kind": "flow",
-   "title": "How a rule list is read",
-   "data": [
-    "Take first line > Match database and user > Match address > Return verdict > Else next line"
    ]
   },
   {

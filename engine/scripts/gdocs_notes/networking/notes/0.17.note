@@ -78,7 +78,7 @@ An interrupt is a signal from hardware that asks the processor for attention. Fo
 In real life: a web server creates one listening socket, and the operating system hands it a new socket for every client that connects [1].
 Why this matters so much: the way a server waits decides how many users it can serve with the same machine. A design with one thread per connection behaves very differently from an event loop. That is, the waiting model is an architecture decision.
 Listening socket is the name for the one that only takes new callers. It never carries messages. Each time your program calls accept, the system returns a different one, the connection socket, which belongs to that single client.
-The server's steps are socket, bind, listen and accept. The client's steps are socket and connect. ==The listening socket only receives new callers; each accepted connection gets its own socket.==
+The server's steps are socket, bind, listen and accept. The client's steps are socket and connect. ==One listening socket can serve thousands of clients, because each client gets a socket of its own.==
 A TCP socket is a stream, so one send may arrive as several reads, or several sends as one read. A UDP socket sends separate datagrams, and each read gets one [3].
 With blocking calls, the simplest server handles one client at a time. A server can start a thread or process for each client, which is easy to write but costs memory and switching time for thousands of clients.
 The other approach is non-blocking sockets with an event loop. The program asks the system which sockets are ready, using select, poll, epoll on Linux, kqueue on BSD and macOS, or completion ports on Windows [4]. ==An event loop lets one thread serve many connections because it never waits on just one.==
@@ -110,7 +110,7 @@ Underneath these calls, the kernel keeps several waiting lines, and this picture
 Many outages are a full queue, not a slow processor. That is, knowing the queues tells you where to look.
 First, a server creates a socket, binds it to a port and listens. From then on, the kernel accepts new callers on its behalf.
 Second, a TCP caller starts a three step handshake. While it is incomplete, the request waits in a queue of half-open connections, often called the SYN queue.
-Third, once complete, the connection moves to the accept queue. ==A connection waits in the accept queue until your program calls accept.== That is, a busy program lets the line grow [8].
+Third, once complete, the connection moves to the accept queue. ==A connection waits in the accept queue until your program calls accept.== That is, a busy program lets the line grow [6].
 Fourth, each established connection has a receive buffer and a send buffer. TCP tells the sender how much room is left, which slows a fast sender.
 Fifth, UDP has a receive buffer but no accept queue. ==When a UDP buffer is full, new datagrams are dropped silently.== That is, nobody is told.
 Sixth, one program can watch many sockets at once with a tool such as epoll, and act only on the ready ones.
@@ -288,7 +288,7 @@ Connection pools reuse open TCP connections. For example, a web server keeps a f
 ## 11
 Inside the system, a socket has buffers and a state, and readiness is tracked for you. That is, your program asks, the kernel answers.
 First, incoming data waits in the receive buffer until you read it.
-Second, outgoing data waits in the send buffer until the network takes it. A full buffer makes a non-blocking send accept only part of your data.
+Second, outgoing data waits in the send buffer until the other side has acknowledged it. A full buffer makes a non-blocking send accept only part of your data.
 Third, select and poll scan the whole list of descriptors each time, which grows costly with thousands.
 Fourth, epoll and kqueue keep the interest list in the kernel and report only the ready ones [4].
 Fifth, Windows completion ports report that an operation has finished, rather than that it is ready.
@@ -363,7 +363,7 @@ worker.join()
 ```
 Lines 6 to 11: a non-blocking listening socket registered with a selector.
 Lines 13 to 29: the loop accepts new callers, echoes data and closes finished ones.
-Lines 31 to 41: two clients; the second is served first although it connected later.
+Lines 31 to 42: two clients; the second is served first although it connected later.
 Using it: run python echo_select.py. It prints SECOND and then FIRST.
 The sendall on a non-blocking socket is fine for tiny messages only. Real servers buffer unsent bytes and wait for writable events.
 @flow d12 | What the demo proves
@@ -525,8 +525,7 @@ Socket servers fail under load in predictable ways. That is, watch counts and de
 |Stuck workers|All requests|Queue grows, processor idle|Add timeouts|
 First, count open connections and threads. Second, measure how long the loop takes to come round. Third, look for calls that block. Fourth, check limits on files and memory.
 Put these numbers on a dashboard, so that the warning comes before the failure.
-A load test with slow clients finds problems that fast tests hide.
-For queue problems, check the listen queue with ss first, then the drop counters, then calls without timeouts.
+For queue problems, check the listen queue with ss first, then the drop counters, then the number of open files.
 A restart may hide a leak for a few hours. For example, plot open descriptors over days to see a steady rise.
 Raise alerts on the counters, not only on errors. For example, any steady rise in listen drops deserves a look.
 ## 17
@@ -614,7 +613,7 @@ Test your memory. That is, cover the right column and answer.
 |Which protocol keeps message boundaries?|UDP|
 |What slows a fast TCP sender?|The receive window|
 |Which tool lists sockets on Linux?|ss|
-If one answer was hard, reread step 4. In other words, redraw the server steps from memory.
+If one answer was hard, reread section 4. In other words, redraw the server steps from memory.
 As a practice task, run the selector demo and then add a third client that connects and stays silent. Watch that the others still work.
 Then change the demo so that it prints each new connection address.
 As further practice, send a longer message through these programs and read it in small pieces.

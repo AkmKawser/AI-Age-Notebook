@@ -35,7 +35,7 @@ In other words, each level knows only the next level down, and the desk remember
   1>0 here is the number
   how: Read from top to bottom.
   desc: The caller asks the desk. The desk asks the office. The office answers with a validity period. The desk passes it on and keeps it. First, the next caller is served from the notebook. Without it: every call would travel to the company. Takeaway: remember answers for a set time.
-The analogy stops at one point. That is, a DNS answer expires on a timer set by its owner, so a desk must ask again even if nothing changed.
+The analogy stops at one point. That is, the desk is one person with one notebook, while a DNS answer may be kept in millions of caches at once, and nobody can call those copies back.
 ## 3
 Learn these words first, since DNS tools print them [2]. That is, they are on every lookup result.
 |Word|Plain meaning|Example|
@@ -181,12 +181,10 @@ For example, a popular name is almost always cached, so its lookup takes only a 
   how: Read from top to bottom.
   desc: The first user causes the search. The resolver keeps the result. The second user gets the stored copy. First, the second answer is much faster. Without it: authoritative servers would face every question. Takeaway: caching shares the work.
 Now follow a whole visit, from typing to page. That is, see where the lookup fits.
-Step 1: the browser checks its own cache for the name.
-Step 2: if missing, the operating system asks the recursive resolver [4].
-Step 3: the resolver answers from its cache, or walks the tree.
-Step 4: the browser opens a TCP or QUIC connection to the address it received.
-Step 5: it sets up encryption and checks that the certificate matches the name.
-Step 6: it sends the request, and the edge or your server replies.
+Step 1: the browser gets the address, from a cache or by the full search above [4].
+Step 2: the browser opens a TCP or QUIC connection to the address it received.
+Step 3: it sets up encryption and checks that the certificate matches the name.
+Step 4: it sends the request, and the edge or your server replies.
 ==The certificate check ties the connection back to the name you typed.== That is, a wrong address alone is not enough to impersonate a protected site.
 @flow d7b | The whole visit in order
   Check cache > Ask resolver > Connect > Encrypt > Request and reply
@@ -222,7 +220,6 @@ You use DNS in every deployment. That is, it shapes how users reach you.
 |Domain ownership proof|TXT record|Exact value|
 Mail policy records, SPF, DKIM and DMARC, live in TXT records and help receivers judge whether mail is genuine [8]. For example, a missing record can send your messages to the spam folder.
 You can recognise a DNS problem when an address works but the name does not.
-Tools such as nslookup and dig show the answer and the TTL directly.
 You can ask a question yourself with the dig or nslookup tools. For example, run nslookup example.com and read the address.
 ==DNS is not a fast load balancer.== In other words, cached answers make quick shifting of traffic unreliable.
 Each of these jobs changes a public record. In other words, plan it and check it from outside.
@@ -307,9 +304,9 @@ DNS failures can take a whole service offline. That is, treat names as critical.
 |Authoritative outage|New lookups fail|Use independent servers|
 |Resolver attack or fault|Users cannot resolve|Offer fallback resolvers|
 |Stale client cache|Old address used|Re-resolve on reconnect|
-|Account is stolen|Visitors sent elsewhere|Strong login and change alerts|
-Attackers may try to insert false answers into a cache, called cache poisoning. Source port randomisation made it much harder [9]. DNSSEC adds signatures so that a resolver can check that data came from the zone owner and was not changed [11].
-==DNSSEC proves where an answer came from; it does not hide the question.== It adds signatures that a resolver can check. That is, it gives authenticity, not privacy.
+|Stolen DNS account|Visitors sent elsewhere|Strong login and change alerts|
+Attackers may try to insert false answers into a cache, called cache poisoning. Source port randomisation made it much harder [9].
+==DNSSEC proves where an answer came from; it does not hide the question.== It adds signatures, so that a resolver can check that the data came from the zone owner and was not changed [11]. That is, it gives authenticity, not privacy.
 DoH (DNS over HTTPS) and DoT (DNS over TLS) encrypt the path between your device and the resolver [12] [13]. Others on your network cannot read the question, but the resolver itself still sees what you ask.
 In 2016 a very large attack on a DNS provider made many popular sites unreachable for hours, which showed the risk of one provider [14].
 You can test your own lookup code.
@@ -330,6 +327,7 @@ The last assertion is the negative case: asking for a missing type must return n
   Authoritative outage: New lookups fail; Use independent servers
   Resolver attack or fault: Users cannot resolve; Offer fallback resolvers
   Stale client cache: Old address used; Re-resolve on reconnect
+  Stolen DNS account: Visitors sent elsewhere; Strong login and change alerts
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
   desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, wrong record shows as "users reach the wrong server", so the safe reaction is "fix and lower TTL early next time". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 An expired domain can take down a company even when every server is healthy. That is, renewal is part of operations.
@@ -435,7 +433,6 @@ Choose DNS settings by how often things change. That is, balance speed and load.
 |Two providers|Survives an outage|Sync work|High availability|
 |DNSSEC|Protects integrity|Key management risk|Sensitive domains|
 A practical default is a moderate TTL, two or more authoritative servers from a reliable provider, and automated zone changes. In other words, add complexity only when a requirement asks for it.
-If failover must take seconds, do not rely on DNS alone.
 Write down who owns the domain and its renewal.
 Write down what each record is for. That is, remove the ones nobody can explain.
 Review this choice when users spread to new regions. That is, what suits one country may feel slow elsewhere.
@@ -446,7 +443,7 @@ Interviewers often begin here: what happens when you type a web address? That is
 |What is a TTL?|How long an answer may be cached|
 |What is the difference between A and CNAME?|Address versus alias|
 |What does DNSSEC protect?|Authenticity and integrity of answers|
-|What does DoH protect?|Privacy of the question to the resolver|
+|What does DoH protect?|Privacy of the question on its way to the resolver|
 |Why might a change take hours?|Caches hold the old answer|
 |What happens when you type a name?|Lookup, connect, encrypt, request|
 |What is anycast?|One address announced from many places|
@@ -469,7 +466,7 @@ Check what you remember. That is, cover the right column and answer.
 |Who walks the tree for you?|The recursive resolver|
 |What does TTL control?|How long an answer is kept|
 |What lets one address live in many cities?|Anycast|
-If one answer was hard, reread step 4. In other words, draw the walk from resolver to authoritative server.
+If one answer was hard, reread section 4. In other words, draw the walk from resolver to authoritative server.
 As a practice task, run nslookup for a site you use and note the addresses it returns.
 Then use dig with the trace option, if available, and watch each level answer. Note the TTL of each step.
 As practice, run the program above with three names you use, and write down the addresses.

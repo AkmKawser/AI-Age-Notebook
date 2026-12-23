@@ -611,7 +611,7 @@ Test your memory. That is, cover the right column and answer.
 |Is a buffer a cache?|No|
 |What does a zero window mean?|Stop sending for now|
 |Which traffic should not be buffered?|Live events|
-If an answer was hard, reread step 4. In other words, follow one request from client to server.
+If an answer was hard, reread section 4. In other words, follow one request from client to server.
 As practice, run the programs above, then add a fourth server and count how many users move.
 Then open the response headers of a few large sites. That is, look for signs of a proxy in front.
 As further practice, run the buffer model with a faster drain and notice that it never pauses.

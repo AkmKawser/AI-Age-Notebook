@@ -14,15 +14,13 @@ If you do not understand it, you will open ports to everyone to make something w
   Controlled: only needed paths; breaches stay small; every request checked; needs care
   how: Read each row across the two columns.
   desc: The left column is convenient and risky. The right column takes work and limits damage. First, limits reduce what an intruder can do. Without it: one password could open everything. Takeaway: least access by default.
-The next part of this topic turns to another side of it: network access control for database servers (bind address, acls, security groups and tls).
-In real life: these controls are settings in the database program, firewall software on the machine and filters in the cloud network [8] [10].
-A database holds the most valuable thing a system has. That is, customer records, payments and passwords.
+The database is the part that needs this protection most. That is, it holds what an attacker really wants.
+A database keeps customer records, payments and passwords in one place. In other words, one open door there costs more than any other.
 It listens on a network port and waits for connections. For example, PostgreSQL uses port 5432 by default.
 If that port is reachable from the Internet, automated programs find it within hours. In other words, somebody starts guessing passwords at once.
 A strong password alone is a thin wall. One leaked credential then opens everything from anywhere.
 The safer idea is several walls, so that a mistake in one does not expose the data.
 ==Network access control for a database means only known machines can even open a connection, and the connection is encrypted and authenticated.== That is, reach, identity and privacy are all checked.
-If you do not understand this topic, a test database left open with a simple password can leak every customer record.
 @flow d1b | Walls before the data
   Network filter > Listening address > Login rule > Encrypted channel > Data
   how: Read from left to right.
@@ -43,7 +41,7 @@ In other words, one locked front door is not enough.
   how: Read from top to bottom.
   desc: The guard admits the visitor. The records door checks again and refuses. First, admission is not permission for everything. Without it: the lobby pass would open all rooms. Takeaway: check at every important door.
 The analogy stops at one point. That is, network rules act on packets and identities at machine speed, not on faces.
-Think of a bank vault inside a building. That is, a thief has to pass several doors.
+A second picture looks at the database alone. Think of a bank vault inside a building, where a thief has to pass several doors.
 First, the building stands on a private road, so passers-by never reach the door.
 Second, the guard at the gate lets in only staff vehicles on a list.
 Third, the vault door has its own key and its own register of who opened it.
@@ -56,7 +54,7 @@ The guard's list is the access rule. For example, only the application servers a
   Database: private network; firewall rule; login rule and audit; TLS encryption
   how: Compare the two columns line by line.
   desc: Each vault idea has a database twin. First, no single door is trusted alone. Without it: one stolen key would be enough. Takeaway: defend in layers.
-The analogy stops at one point. That is, a vault has one door, while a database can be copied silently through a connection that looks normal.
+This picture has a limit too. That is, a vault has one door, while a database can be copied silently through a connection that looks normal.
 ## 3
 Learn these words first, since rule screens use them [2]. That is, they name the controls.
 |Word|Plain meaning|Example|
@@ -70,27 +68,28 @@ Learn these words first, since rule screens use them [2]. That is, they name the
 |NAT|Address rewriting|Not a security rule|
 |Zero Trust|Verify every request|Identity based|
 An inbound rule controls traffic coming toward a machine, and an outbound rule controls traffic leaving it.
-Default deny means that anything not explicitly allowed is refused. In other words, forgotten paths stay closed. Least privilege means giving each user or program only the access that its job needs, and nothing more.
-Learn these words first [8] [10]. That is, settings files use them.
+Default deny means that anything not explicitly allowed is refused. In other words, forgotten paths stay closed, and every open path is one that somebody chose on purpose and can explain.
+Least privilege means giving each user or program only the access that its job needs, and nothing more. For example, a report program may read orders but can never delete them.
+The database side adds a few more words [8] [10]. That is, settings files use them.
 |Word|Plain meaning|Small example|
 |Bind address|Which local address the program listens on|127.0.0.1 or 10.0.2.5|
-|ACL|A list saying who is allowed|Allow 10.0.1.0/24|
 |Security group|A cloud firewall around a machine|Port 5432 from app group|
 |Private subnet|A network with no direct Internet entry|Database tier|
 |TLS|Encryption for the connection|sslmode verify-full|
-|Least privilege|Only the rights that are needed|Read only account|
-An ACL is read from top to bottom in many products, and the first match decides. In other words, order matters.
 The mask after the slash says how many leading bits are fixed. For example, /24 covers 256 addresses.
 Read these lists as answers to one question: who may knock on this door, and from where?
 ## 4
 In real life: your home router blocks unsolicited incoming connections, your laptop has its own firewall and a cloud server has security rules [1].
 Why this matters so much: most intrusions start through something that was reachable and should not have been. A design that skips segmentation makes one mistake into a full breach. That is, network rules limit the blast radius.
-A packet filter looks at addresses, ports and protocol. A stateful firewall also tracks connections, so replies to an allowed request pass without a separate rule [3]. ==A stateful firewall allows the reply because it remembers the request.==
-Rules are read in order in many products, and the first match wins, so order matters. A final deny rule catches the rest.
-An application firewall looks inside web requests, while a network firewall works on addresses and ports.
-A VPN creates an encrypted tunnel. The original packet is wrapped in another packet for the trip and unwrapped at the other end. IPsec provides this at the IP layer, using a key exchange protocol (IKEv2) and encryption headers [4] [5]. WireGuard is a newer protocol with a small design, using public keys and UDP [6]. ==A VPN protects the path between two points, not the machines at either end.==
+Firewall is the name for a filter between two networks, or in front of one machine. It compares every packet with a list of rules about addresses, ports and protocol, and then lets it pass or drops it.
+Stateful filtering means that the filter also remembers connections, so replies to an allowed request pass without a separate rule [3]. ==A stateful firewall allows the reply because it remembers the request.==
+ACL means access control list, an ordered list of allow and deny lines. In many products the first line that matches decides, so order matters, and a final deny line catches the rest.
+Web application firewall, or WAF, is a filter that looks inside web requests. An ordinary network filter works only on addresses and ports, so it cannot see an attack that is hidden in a form field.
+VPN means virtual private network, an encrypted tunnel across a network that you do not trust. The original packet is wrapped in another packet for the trip and unwrapped at the other end.
+IPsec provides this at the IP layer, using a key exchange protocol (IKEv2) and encryption headers [4] [5]. WireGuard is a newer protocol with a small design, using public keys and UDP [6]. ==A VPN protects the path between two points, not the machines at either end.==
 TLS also encrypts, but it protects one application's connection, while a VPN carries all traffic between two points.
-Zero Trust drops the assumption that the inside is safe. Each access is checked against identity, device health and policy, and granted with the least privilege [7].
+Zero Trust means that being inside the network proves nothing. Each access is checked against identity, device health and policy, and only the rights that are needed are granted [7].
+Segmentation means cutting a network into zones with a filter between them. If one machine is taken over, the intruder reaches only that zone, so the damage stays small. The picture shows a common set of zones.
 What this is NOT: NAT is not a firewall. It rewrites addresses, and a real rule is still needed.
 @seq d3 | A stateful firewall allowing a reply
   actors: Laptop; Firewall; Web server
@@ -100,27 +99,26 @@ What this is NOT: NAT is not a firewall. It rewrites addresses, and a real rule 
   2>1 new inbound attempt, blocked here
   how: Read from top to bottom.
   desc: The firewall notes the outgoing request. The reply is allowed. A new connection from outside is refused. First, state separates replies from attacks. Without it: you would need broad inbound rules. Takeaway: allow out, remember, block strangers.
-@layers d4 | Zones in a simple design
-  Internet: anyone
-  Public zone: load balancer; web servers
-  Private zone: application servers
-  Data zone: database; backups
+@layers dm | Zones, and the control at each border
+  Internet: User; Attacker
+  Border: Firewall; VPN gateway
+  Public zone: Load balancer; Bastion
+  Private zone: Application server; Security group
+  Data zone: Database; Bind address
   how: Read from top to bottom.
-  desc: Each zone accepts traffic only from the zone above on chosen ports. First, the data zone never talks to the Internet. Without it: a web flaw could reach the database directly. Takeaway: segment by sensitivity.
+  desc: Traffic starts at the top and must pass one control before each lower zone. The firewall and the VPN gateway stand at the border. The load balancer serves users, and the bastion serves staff. The security group lets only the application server reach the database, and the bind address decides where the database listens. First, the data zone never talks to the Internet. Second, no single control is trusted alone. Without it: a flaw in the web server could reach the database directly. Takeaway: segment by sensitivity.
 * Deny by default, segment, tunnel what crosses untrusted paths and verify each request.
-The next part of this topic turns to another side of it: network access control for database servers (bind address, acls, security groups and tls).
-In real life: the operating system refuses a connection to an address the program never asked to listen on [9].
-Why this matters so much: database breaches often need no clever attack. The port was simply open and the password was weak or missing.
-First, the bind address. A database can listen only on the loopback address, on one private address or on every address. Listening on every address includes any public one the machine has.
-Second, the machine or cloud firewall. A security group allows named sources to reach a port and drops the rest [10].
+Now apply the same ideas to the database. That is, count the walls in front of the data.
+Database breaches often need no clever attack. The port was simply open and the password was weak or missing.
+Bind address is the local address on which a program listens. A database can listen only on the loopback address (this machine alone), on one private address or on every address. Listening on every address includes any public one the machine has [9].
+Security group is the cloud name for a firewall around a machine. It allows named sources to reach a port and drops the rest [10].
 ==Point the database rule at the application's security group or subnet, never at the whole Internet.== That is, the source 0.0.0.0/0 means everybody.
-Third, the database's own access file. PostgreSQL uses a file called pg_hba.conf, where each line says which user may connect to which database, from where and how it must prove identity [8].
-Fourth, encryption with TLS (Transport Layer Security) protects data in transit. A client should also check the server's certificate, so that it knows it reached the real database.
+The database also has its own access file. PostgreSQL uses a file called pg_hba.conf, where each line says which user may connect to which database, from where and how it must prove identity [8].
+Encryption with TLS (Transport Layer Security) protects data in transit. A client should also check the server's certificate, so that it knows it reached the real database.
 ==Encryption without checking the certificate stops eavesdropping but not an impostor in the middle.== By this I mean that the client must verify the name.
-Fifth, people need access too. Give them a path through a bastion host, a VPN or a cloud session tool, never a public port.
-Sixth, inside the database, give each application its own account with only the rights it uses.
-What this is NOT: network rules do not stop a flaw in your application from misusing its allowed connection. Input checking and limited rights still matter.
-* Make the database unreachable by default, then open one narrow path for each caller that needs it.
+Bastion is a guarded machine that staff must pass through to reach private systems. People need access too, so give them this, a VPN or a cloud session tool, and never a public port.
+Inside the database, give each application its own account with only the rights it uses.
+Network rules also do not stop a flaw in your application from misusing its allowed connection. Input checking and limited rights still matter.
 @seq d3b | A connection passing the checks
   actors: Application; Firewall; Database
   0>1 open port 5432
@@ -149,8 +147,8 @@ Stage 5: access to each application is checked by identity and device, instead o
   how: Read left to right.
   desc: A VPN joins staff to the network. That can give too much. Access moves to individual applications. Devices are checked. Rights are narrow. First, joining a network should not open everything. Without it: one stolen laptop would reach all systems. Takeaway: grant per application.
 In other words, control moves from the edge of the network to each request.
-The next part of this topic turns to another side of it: network access control for database servers (bind address, acls, security groups and tls).
-We grow one product's database from a laptop to production. That is, each stage closes a gap.
+The database takes its own path from a laptop to production. That is, each stage closes a gap.
+Watch where the listening address changes. For example, the risk appears at stage 2.
 Stage 1: the database runs on a developer's laptop and listens only on loopback.
 Stage 2: it moves to a server, and someone opens it to every address so the application can connect.
 Stage 3: scanners find it, so the team limits the firewall to the application server.
@@ -160,13 +158,6 @@ Stage 3: scanners find it, so the team limits the firewall to the application se
   desc: The quick fix at stage 2 creates the risk. Stage 3 narrows it. First, convenience often opens too much. Without it: the database stays exposed. Takeaway: open to a source, not to the world.
 Stage 4: the database moves to a private subnet with no public address at all.
 Stage 5: TLS with certificate checks, per service accounts, audit logs and a tool for staff access complete the picture.
-@layers d5b | Stages 4 and 5, the production shape
-  Internet: Users; Attackers
-  Public tier: Load balancer; Bastion for staff
-  App tier: App server; App server
-  Data tier: Primary database; Replica
-  how: Read from top to bottom.
-  desc: Each tier accepts traffic only from the one above. First, the database has no route from the Internet. Without it: one rule mistake would expose it. Takeaway: keep data deepest.
 Review the rules after each change. For example, temporary access often stays forever.
 ## 6
 Network security is part of infrastructure and identity design. That is, draw it before building.
@@ -215,7 +206,7 @@ Keep secrets in a secret store. For example, a password inside the code is copie
 @photo p1b | A real server opened up, the kind that holds a database
   rack1u
   how: Look at the memory and the storage inside.
-  desc: A database server accepts only a limited number of connections, however many apps ask. First, each connection uses memory. Without it: a pool would not be needed. Takeaway: share connections and keep the number small.
+  desc: A database runs on a machine like this one, with its data on the disks inside. First, the network rules decide who may even reach it. Second, the login rules decide what a caller may do. Without it: the most valuable data would stand on an open machine. Takeaway: guard the machine that holds the data.
 ## 8
 Follow a developer connecting to a private database. That is, see the path.
 |Word you need|Meaning in this example|
@@ -235,8 +226,8 @@ For example, a stolen VPN key alone still cannot read the data. The logs also sh
   0>2 log in, query
   how: Read from top to bottom.
   desc: The developer proves identity to the gateway. The gateway permits a narrow path. The database asks for its own login. First, layers add up. Without it: the database would rely on one secret. Takeaway: defend in depth.
-The next part of this topic turns to another side of it: network access control for database servers (bind address, acls, security groups and tls).
-Follow one connection from an application to the database. That is, watch every check.
+Now follow one connection from an application to the database. That is, watch every check.
+The caller is a web service in the private zone. For example, it wants to read one order.
 Step 1: the application looks up the database name and gets a private address.
 Step 2: it sends a connection request to port 5432.
 Step 3: the security group checks the source and allows the application group.
@@ -255,8 +246,6 @@ A team opens a database to the Internet to fix a connection problem and is scann
 |Word you need|Meaning in this example|
 |Source range|Which addresses may connect|
 |0.0.0.0/0|Everyone|
-|Caller|A service that needs data|
-|Bastion|A guarded jump machine|
 |Rotate|Replace a secret with a new one|
 Step 1: an application could not reach the database.
 Step 2: someone added a rule allowing port 5432 from anywhere.
@@ -270,7 +259,7 @@ A short deadline is the usual reason for such a rule.
   Close the rule > Allow only the app > Rotate passwords > Read logs > Add a check
   how: Read from left to right.
   desc: Stop access first. Restore only what is needed. Change secrets. Look for harm. Prevent a repeat. First, closing comes before investigating. Without it: the attack goes on while you read. Takeaway: close, restore, rotate, verify.
-The next part of this topic turns to another side of it: network access control for database servers (bind address, acls, security groups and tls).
+A second case closes the door before anyone gets in.
 An online shop moves its database out of public view. That is, it was reachable from anywhere during early development.
 Step 1: the team lists callers: the web service, the report job and two engineers.
 Step 2: they create a private subnet and move the database there.
@@ -295,7 +284,7 @@ You meet these controls in homes, offices and clouds. That is, the same ideas re
 Site to site tunnels need both ends to agree on algorithms and address ranges. For example, overlapping ranges cause silent routing trouble.
 A VPN that routes all traffic through the company affects speed. In other words, split tunnelling sends only company traffic through it, which is faster but less watched.
 Review rules on a schedule and delete those no one uses.
-You meet these settings in every database and cloud. That is, under slightly different names.
+The database settings have slightly different names in each product. That is, look for these.
 |System|Where the control is|Note|
 |PostgreSQL|listen_addresses and pg_hba.conf|Reload after changes|
 |MySQL|bind-address and user host parts|The account names a source|
@@ -341,17 +330,20 @@ A small model of an ordered access list shows first match and default deny. That
 ```
 # acl_demo.py
 import ipaddress
+
 RULES = [
     ("allow", "203.0.113.0/24", 22),
     ("allow", "0.0.0.0/0", 443),
     ("deny", "0.0.0.0/0", None),
 ]
+
 def decide(source, port):
     ip = ipaddress.ip_address(source)
     for action, block, rule_port in RULES:
         if ip in ipaddress.ip_network(block) and rule_port in (None, port):
             return action
     return "deny"
+
 print(decide("203.0.113.9", 22))
 print(decide("198.51.100.7", 22))
 print(decide("198.51.100.7", 443))
@@ -366,31 +358,6 @@ Move the final deny to the top and watch every request be refused, which shows w
   Try rule one > Try rule two > Reach deny > Stop at first match
   how: Read from left to right.
   desc: Rules are tried in order. The first that fits ends the search. The final rule refuses the rest. First, order changes the meaning. Without it: a broad rule above could override a careful one. Takeaway: specific rules first.
-This program imitates an access rule list. That is, the first match wins.
-```
-# access.py
-import ipaddress
-RULES = [("shop", "web", "10.0.1.0/24", True),
-         ("shop", "report", "10.0.3.7/32", True),
-         ("shop", "all", "0.0.0.0/0", False)]
-def allowed(database, user, address):
-    for db, name, network, verdict in RULES:
-        if db == database and name in (user, "all"):
-            if ipaddress.ip_address(address) in ipaddress.ip_network(network):
-                return verdict
-    return False
-print(allowed("shop", "web", "10.0.1.20"))
-print(allowed("shop", "web", "203.0.113.9"))
-```
-Lines 4 to 6: narrow allows first, then a final refusal.
-Lines 9 to 13: the first matching line returns its answer.
-Line 14: anything unmatched is refused.
-Using it: run python access.py. It prints True, then False.
-Real databases also check the authentication method on the matching line. In other words, matching the address is only the first half.
-@flow d10b | How a rule list is read
-  Take first line > Match database and user > Match address > Return verdict > Else next line
-  how: Read from left to right.
-  desc: The program stops at the first full match. First, no match means refusal. Without it: unknown callers would slip through. Takeaway: end closed.
 ## 13
 Security controls fail quietly. That is, test them on purpose.
 |What goes wrong|What you see|Safe reaction|
@@ -409,9 +376,11 @@ A test in your build can stop a dangerous rule before it is applied.
 ```
 # test_rules.py
 DATA_PORTS = {3306, 5432, 6379, 27017}
+
 def is_dangerous(rule):
     action, source, port = rule
     return action == "allow" and source == "0.0.0.0/0" and port in DATA_PORTS
+
 assert is_dangerous(("allow", "0.0.0.0/0", 5432))
 assert not is_dangerous(("allow", "10.0.0.0/16", 5432))
 assert not is_dangerous(("deny", "0.0.0.0/0", 6379))
@@ -445,8 +414,12 @@ A test can guard the rule list.
 ```
 # test_access.py
 import ipaddress
+
+
 def inside(address, network):
     return ipaddress.ip_address(address) in ipaddress.ip_network(network)
+
+
 assert inside("10.0.1.20", "10.0.1.0/24")
 assert not inside("10.0.2.20", "10.0.1.0/24")
 assert not inside("203.0.113.9", "10.0.1.0/24")
@@ -477,7 +450,6 @@ First, services receive short lived credentials from the cloud identity system.
 Second, mutual TLS lets the database verify the client's certificate too.
 Third, a proxy in front of the database pools connections and applies one policy.
 Fourth, audit logs record who read what, and are stored where the database administrator cannot erase them.
-Short lived credentials limit the damage of a leak, because a stolen secret soon stops working. That is, rotation becomes automatic.
 Data is also encrypted on disk. For example, that protects a stolen drive but not a logged in query.
 Rules are written as code and reviewed. In other words, a wide opening is caught before it is applied.
 @cols d12b | Shared password and identity based access
@@ -490,19 +462,18 @@ Start with one of these steps.
 A firewall is named after the wall that stops a fire from spreading between parts of a building. VPN means virtual private network: private without private cables. The word firewall spread with a 1994 book by Cheswick and Bellovin.
 |Year|What happened|Who or source|
 |1988|The Morris worm shows how fast trouble spreads|Internet|
-|1998|IPsec architecture documented|RFC 2401|
-|2010|Zero Trust term popularised|J. Kindervag, Forrester|
-|2015|WireGuard first described|J. Donenfeld [6]|
-|2020|Zero Trust architecture guidance|NIST SP 800-207 [7]|
 |1994|Early web firewalls become common|Vendors and research|
+|1998|IPsec architecture documented|RFC 2401|
 |1999|TLS 1.0 published|RFC 2246|
 |2009|Cloud security groups widely used|Cloud providers|
+|2010|Zero Trust term popularised|J. Kindervag, Forrester|
+|2015|WireGuard first described|J. Donenfeld [6]|
 |2018|TLS 1.3 published|RFC 8446|
+|2020|Zero Trust architecture guidance|NIST SP 800-207 [7]|
 Early firewalls only filtered by address and port. In other words, identity came into the decision later. Please verify years in the listed sources before quoting them. For example, a rule could not say which person was connecting.
 The name access control list says what it is: a list that controls access. The word bastion comes from fortification, a strong point that takes the attack.
 The name pg_hba means host based authentication for PostgreSQL: the rule depends on the host that connects [8].
 The idea of least privilege is much older than these products. It was stated in research on protection in 1975.
-Please verify dates in the listed sources before quoting them. That is, product defaults change with versions.
 ## 16
 Security failures can be silent for a long time. That is, watch and review.
 |Failure|Blast radius|How you notice|Recovery|
@@ -537,7 +508,6 @@ Beginners often trust the wrong things. That is, check these.
 The second mistake lets malware into the company through a trusted tunnel. For example, the tunnel protects the traffic but not the sender.
 In other words, check the device as well as the path.
 Write down what each control protects against and what it does not. For example, a firewall stops unwanted connections but not a stolen password.
-Beginners open the door to make things work. That is, check these.
 The last mistake turns a small flaw into a disaster. For example, an injected query can then delete everything.
 In other words, give the application only the tables and actions it really needs.
 Also remove accounts when people leave. That is, old access is forgotten access.
@@ -558,13 +528,10 @@ Several related controls protect other things. That is, compare them.
 |Network rule|Who can connect|Knows nothing about queries|
 |Database role|What a user may do|Applies after login|
 |Encryption at rest|Stored files|Not live access|
-|Web application firewall|The web front|Sits far from the database|
 |Audit log|Evidence|Records, does not block|
 These work together. For example, the network rule keeps strangers out and the role limits a caller who is inside.
 In other words, no single control answers both questions of who and what.
-Ask of each control what still gets through. That is how gaps are found.
-Write them down per caller.
-Then review the list.
+Ask of each control what still gets through, and write the answer down. That is how gaps are found.
 ## 19
 Choose controls by the sensitivity of what you protect. That is, more for more valuable assets.
 |Situation|Choice|Price|
@@ -604,7 +571,6 @@ Interviewers ask how you would secure a system. That is, speak in layers.
 A strong answer starts from what is exposed, then the zones, then identity and logging.
 For example, list the public entry points first, explain the path to the data and say who may use it.
 Then state what you would monitor and how you would respond to a leaked key or a new open port.
-Interviewers expect layered answers. That is, name the walls from outside to inside.
 A strong answer also covers people. For example, how an engineer reaches the database during an incident.
 Then mention secrets and rotation. That is, where the password lives and how it changes.
 If asked about a leak, describe the first hour. In other words, close the path, rotate the secrets and keep the logs.
@@ -621,12 +587,10 @@ Test your memory. That is, cover the right column and answer.
 |Which file holds PostgreSQL's login rules?|pg_hba.conf|
 |Which line wins in it?|The first match|
 |Does TLS alone prove the server?|No, verify the certificate|
-|Where should the database sit?|In a private subnet|
-If one answer was hard, reread step 4. In other words, draw the zones and write one rule for each arrow.
+If one answer was hard, reread section 4. In other words, draw the zones and write one rule for each arrow.
 As a practice task, run the list model and then add a rule that allows the database port from one block only. Predict the result for two addresses.
 Also run the rule test with a new dangerous example.
-If an answer was hard, reread step 4. In other words, draw the walls around the data.
-As practice, find out which address your local database listens on. Then explain who could reach it and why.
+As further practice, find out which address your local database listens on. Then explain who could reach it and why.
 Then check your cloud console for a public access setting. That is, confirm it is off for every database you own.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
