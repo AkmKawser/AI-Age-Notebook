@@ -73,6 +73,7 @@ Learn these words first, because every cloud network page uses them [3]. That is
 A port is a 16-bit number, so it runs from 0 to 65535. For example, a web server usually listens on port 443, and your browser picks a high number for its own end.
 A connection is identified by five things: protocol, source address, source port, destination address and destination port. In other words, changing the source port is enough to tell two connections apart.
 The source is who sent a packet and the destination is who it is for. That is, translation changes one or both.
+CGNAT (carrier-grade NAT) means your provider translates a second time and shares one public address among many customers. It stops you from receiving connections from outside, even if your own router has a forwarding rule.
 ## 4
 In real life: the router under your desk does this thousands of times a day. A cloud NAT gateway does the same job for servers in a private subnet [4].
 Why this matters so much: it decides who can start a conversation with whom. A design that forgets translation may fail only in production, where servers sit behind gateways. That is, the same code behaves differently on each side of a border.
@@ -474,7 +475,7 @@ Logs at the relay record who opened what. For example, that helps after an incid
   how: Compare the two columns.
   desc: The left column is direct. The right column is easier to protect but involves a third party. First, choose by who you trust and what you can change. Without it: you would pick by habit. Takeaway: both are trade-offs.
 ## 15
-NAT stands for Network Address Translation, because it translates addresses between networks. PAT adds Port Address Translation, since ports are translated too. The name describes the job.
+NAT stands for Network Address Translation, because it translates addresses between networks. PAT adds Port Address Translation, since ports are translated too. The name describes the job, and it was written down in 1994, in RFC 1631 [11].
 The design was proposed as a short term answer to the shortage of addresses, and it became permanent.
 |Year|What happened|Who or source|
 |1994|NAT described|RFC 1631, Egevang and Francis [11]|
