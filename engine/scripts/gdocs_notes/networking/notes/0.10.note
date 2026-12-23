@@ -77,9 +77,10 @@ Stage 4: for TCP, the receive window shrinks and the sender slows down.
 Stage 5: for UDP there is no such brake, so datagrams are dropped and counted.
 The difference matters. For example, a slow TCP consumer creates back-pressure, while a slow UDP consumer silently loses data.
 In other words, decide what you want when the reader is slow: wait or drop.
-@flow d6 | Stages 4 and 5, two ways to overflow
-  Buffer full > TCP: window closes > Sender waits > UDP: datagrams dropped
-  how: Read left to right.
+@cols d6 | Stages 4 and 5, two ways to overflow
+  TCP: buffer fills; window closes; sender slows; nothing is lost
+  UDP: buffer fills; no signal to sender; datagrams dropped; counter rises
+  how: Compare the two columns from the top.
   desc: TCP pushes back to the sender. UDP discards and counts. First, check the drop counters for UDP. Without it: loss stays invisible. Takeaway: the protocol decides the failure.
 ## 6
 Performance work belongs at several levels. That is, change the highest one that helps.
