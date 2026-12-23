@@ -127,7 +127,7 @@ Step 4: your friend's app reads it using IMAP. This is a typical simplified desi
 Without it: with no shared protocol, mail would move only inside one company. With it: any provider can write to any other.
 Real products speaking these protocols include many mail apps and mail servers from different vendors. Their internal designs differ and are not all public.
 What to notice: First, sending and reading use different protocols; that is, one job, one protocol. Second, DNS is used along the way; in other words, protocols build on each other. Third, the two providers never needed a private agreement; by this I mean that the published standard was enough.
-@down d7 | One email, four protocols jobs
+@down d7 | One email, several protocol jobs
   Your mail app > Your provider (SMTP) > DNS: where is their server? > Their server (SMTP) > Friend reads (IMAP)
   how: Read from top to bottom.
   desc: Your app hands the message to your provider. The provider looks up the receiving server through DNS. It then delivers the message there. Your friend's app fetches it. First, each hop uses a published protocol. Without it: the chain would break between companies. Takeaway: standards let strangers cooperate.
@@ -231,7 +231,7 @@ The word protocol comes from the Greek protokollon, the first sheet glued to a r
 |1964|Paper on distributed packet networks|Paul Baran, RAND [3]|
 |1969|First Request for Comments, RFC 1|Steve Crocker [4]|
 |1974|Design for connecting packet networks|Vint Cerf and Bob Kahn [7]|
-|1983|ARPANET switches to TCP/IP|RFC 801|
+|1983|ARPANET switches to TCP/IP|RFC 801 (the 1981 transition plan)|
 |1986|First IETF meeting|IETF|
 @photo p1 | A real early packet router, the IMP of 1969
   imp

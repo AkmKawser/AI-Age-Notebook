@@ -97,7 +97,7 @@ Signals and media sit at the bottom of every design. That is, everything you dra
 |High-level design (current focus)|Where servers and users are, and how far apart|Do we need a second region?|
 |Application architecture|How many round trips each action makes|Can two calls become one?|
 |Low-level design|Buffer sizes, timeouts, compression|How long do we wait for a reply?|
-Your current level is the big picture. For example, placing a server in another continent adds more than 100 milliseconds to each round trip, and no code change can remove it.
+Your current level is the big picture. For example, placing a server on another continent often adds 100 milliseconds or more to each round trip, and no code change can remove it.
 In other words, choosing a location is choosing a latency. A designer who knows this counts round trips before writing any code.
 ## 7
 These are the parts of one link from one device to another [1]. That is, when a link misbehaves, the fault lies in one of them.

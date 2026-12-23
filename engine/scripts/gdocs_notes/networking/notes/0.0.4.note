@@ -248,7 +248,7 @@ The word encapsulation means putting something into a capsule (a small closed co
 |Year|What happened|Who or source|
 |1974|Design for connecting packet networks|Vint Cerf and Bob Kahn [8]|
 |1981|IP and TCP published|RFC 791 and RFC 793 [5]|
-|1983|ARPANET moves to TCP/IP|RFC 801|
+|1983|ARPANET moves to TCP/IP|RFC 801 (the 1981 transition plan)|
 |1984|OSI reference model published|ISO 7498 [6]|
 |1989|Internet host requirements describe the layers|RFC 1122 [3]|
 OSI stands for Open Systems Interconnection, meaning a way to connect systems from different makers. TCP/IP is named after its two central protocols.
