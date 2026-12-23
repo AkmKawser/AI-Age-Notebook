@@ -1,0 +1,346 @@
+TITLE: 0.1.1 DNS in Depth: Resolution, Records, TTL, GeoDNS, DNSSEC and DoH
+SUB: Networking, Intermediate. How a name becomes an address, and how that answer is cached, steered and protected.
+## 1
+In real life: DNS is software running on many servers around the world. Your computer also has a small resolver program that asks them [1].
+People remember names, and machines use numbers. That is, you type a name such as example.com, but a packet needs an IP address.
+The first networks kept one file that listed every name and address, and every computer copied it. For example, adding one machine meant editing the file and sending it to everyone. In other words, the list could not keep up with growth.
+The second problem is change. A service moves to a new server, and every user must learn the new address without doing anything.
+The third problem is scale. By this I mean that billions of lookups happen each day, so no single server can answer them all.
+DNS, the Domain Name System, solves this with a shared, layered and cached directory. Each owner keeps the records for its own names, and others remember answers for a while.
+==DNS is a distributed, cached directory that turns names into records.== That is, many servers each hold a part, and copies of answers are kept near the asker.
+If you do not understand it, you will be surprised when a change takes hours to appear, when email fails or when one outage makes a healthy service look dead.
+@cols d1 | One shared file or a distributed directory
+  One file: one place to edit; copied by everyone; grows without limit; slow to change
+  DNS: owners edit their own part; answers cached; scales by delegation; changes spread by expiry
+  how: Read each row across the two columns.
+  desc: The left column is the old single list. The right column is DNS. First, responsibility is split. Second, caching removes most repeated work. Without it: every change would need to reach every computer. Takeaway: delegate and cache.
+## 2
+Think of asking for a phone number in a very large country. That is, no single person knows every number.
+First, you ask your local information desk. It checks its notebook, and if someone asked recently it answers at once.
+Second, if not, the desk asks a national index which region handles that name. This is like the root of DNS.
+Third, the region points to the office for that company. This is like the top-level domain.
+Fourth, the company's own office gives the exact number. For example, it says which desk to call for sales and which for support.
+In other words, each level knows only the next level down, and the desk remembers the result for later callers.
+@seq d2 | An information desk asking for a number
+  actors: Caller; Local desk; Company office
+  0>1 what is the number for Acme?
+  1>2 asking the company office
+  2>1 it is 555 0100, valid one hour
+  1>0 here is the number
+  how: Read from top to bottom.
+  desc: The caller asks the desk. The desk asks the office. The office answers with a validity period. The desk passes it on and keeps it. First, the next caller is served from the notebook. Without it: every call would travel to the company. Takeaway: remember answers for a set time.
+The analogy stops at one point. That is, a DNS answer expires on a timer set by its owner, so a desk must ask again even if nothing changed.
+## 3
+Learn these words first, since DNS tools print them [2]. That is, they are on every lookup result.
+|Word|Plain meaning|Example|
+|Domain name|A name in the tree|shop.example.com|
+|Zone|Part of the tree one owner controls|example.com|
+|Record|One piece of information|A record|
+|Resolver|Program that finds answers|Your provider's resolver|
+|Authoritative server|Holds the real records|Your DNS host|
+|Root server|Starting point of the tree|Thirteen named letters|
+|TLD|Top-level domain|.com, .org|
+|TTL|Seconds an answer may be cached|300|
+|Delegation|Pointing to the next owner|NS records|
+A domain name is read from right to left in the tree. For example, in shop.example.com, the tree goes from the root to com, then example, then shop.
+Caching means keeping a copy to reuse. In other words, it saves time but can show an old answer until it expires.
+## 4
+In real life: every time you open an app, a small program in your device asks a resolver for addresses, usually without you seeing it [1].
+Why this matters so much: almost every request begins with a name. If names fail, a healthy service looks broken. That is, DNS is on the critical path of your availability.
+The names form a tree. The root is at the top, then top-level domains such as com, then the names that organisations register [3]. Each zone is served by authoritative servers, and a parent zone points to them with NS records, which is called delegation.
+Your device first asks a recursive resolver, which does the whole search for you. The resolver asks a root server, then a top-level domain server, then the authoritative server. ==The recursive resolver does the searching; the authoritative server owns the answer.== Each step is called iterative, because the server replies with the next place to ask rather than searching itself [3].
+The resolver caches each answer for the time given by its TTL. ==A TTL tells caches how long they may reuse an answer.== A long TTL reduces load and delay. A short TTL makes changes visible sooner.
+A record has a name, a type, a TTL and data. The type A holds an IPv4 address and AAAA an IPv6 address. CNAME makes one name an alias of another. MX names mail servers, NS names the servers of a zone, TXT holds free text used for verification and mail policies, and SOA describes the zone itself [4].
+A CNAME cannot sit beside other records at the same name, so it is not allowed at the top of a zone, the apex. Some providers offer special alias features instead. In other words, check this before you plan your records.
+DNS usually uses UDP on port 53, and uses TCP on the same port for large answers and zone transfers [5].
+Even a "no such name" answer is cached. That is, a record you create right after a failed lookup may stay invisible for a while [6].
+What this is NOT: DNS is not a load balancer in the full sense. It gives an address, and caches mean you cannot move users instantly.
+@seq d3 | The full lookup of a new name
+  actors: Your device; Resolver; Authoritative servers
+  0>1 where is www.example.com?
+  1>2 ask root, then .com
+  2>1 the name servers are here
+  1>2 ask the authoritative server
+  2>1 address 203.0.113.10, TTL 300
+  1>0 address
+  how: Read from top to bottom.
+  desc: The device asks once. The resolver walks down the tree. The authoritative server gives the address with a TTL. The resolver returns it. First, the device does one step while the resolver does several. Without it: each device would have to walk the tree itself. Takeaway: ask once, the resolver walks.
+@layers d4 | The DNS tree
+  Root: the starting point
+  Top-level: com; org; bd
+  Your domain: example.com
+  Your names: www; api; mail
+  how: Read from top to bottom.
+  desc: The top row is the start of every search. The next holds the endings. The third is what you register. The last is what you create yourself. First, each level delegates to the next. Without it: one server would hold every name. Takeaway: authority flows down.
+* The resolver searches, the authoritative server owns the answer, and the TTL says how long to remember it.
+## 5
+We now follow one company's names as the service grows. That is, each stage adds a need.
+Stage 1: one server has one A record pointing to its address.
+Stage 2: the server is replaced, so the owner lowers the TTL first, then changes the record.
+Stage 3: more services appear, with separate names for the website, the API and email.
+@flow d5 | Stages 1 to 3, from one record to many
+  One A record > Lower TTL before moving > Separate names per service > Mail and verification records
+  how: Follow from left to right.
+  desc: One record starts. A planned move uses a short TTL. Services gain their own names. Mail needs extra records. First, preparing the TTL avoids long stale answers. Without it: users would hit the old server for hours. Takeaway: plan changes around caching.
+Stage 4: users are worldwide, so the DNS answer depends on where the question comes from. This is GeoDNS.
+Stage 5: an outage in one region leads to health-checked failover, where DNS stops returning the broken address.
+@flow d6 | Stages 4 and 5, steering users
+  Users everywhere > Answer by location > Health checks > Remove broken region
+  how: Read left to right.
+  desc: Answers differ by place. Servers are probed. A failing region is withdrawn from answers. First, caches delay the effect. Without it: failover could not be expressed in names. Takeaway: DNS steers, but slowly.
+In other words, the same directory grows from a lookup into a traffic control tool.
+## 6
+DNS is part of availability and release design. That is, plan names before services.
+|Design level|What matters|Example question|
+|Requirements|Uptime, regions, latency|How fast must failover be?|
+|High-level design (current focus)|Names, records, providers|One or two DNS providers?|
+|Application architecture|Resolver behaviour|How long do clients cache?|
+|Low-level design|TTL values and timeouts|What TTL before a move?|
+Some programs cache addresses for longer than the TTL. For example, a long-running process may resolve a name once at start and never again. In other words, check your runtime and connection pools.
+A common design uses a content delivery network in front, with a name that points to it.
+Keep the zone configuration in version control so that changes are reviewed.
+## 7
+These are the parts of the system [3]. That is, each has a distinct role.
+|Part|What it is|Its job|If it fails|
+|Stub resolver|Small client in your device|Asks the recursive resolver|No names|
+|Recursive resolver|Server that searches|Walks the tree and caches|Users cannot resolve|
+|Root servers|Top of the tree|Point to TLD servers|Cached data still works|
+|TLD servers|Endings such as com|Point to your servers|New lookups fail|
+|Authoritative server|Holds your records|Gives the answer|Your names vanish|
+|Cache|Stored answers|Saves repeated work|Slower, more load|
+The root is served by many machines sharing a few addresses through anycast. That is, the thirteen letters are not thirteen computers [7].
+Use at least two authoritative servers in different places. In other words, one machine should never be your only source of names.
+@star d7 | Common record types
+  center: Records
+  leaves: A and AAAA; CNAME; MX; NS; TXT
+  how: Start in the middle and read each spoke.
+  desc: Address records hold IP addresses. CNAME is an alias. MX names mail servers. NS delegates. TXT carries verification text and mail policy. First, choose the record by what you need to say. Without it: services could not describe themselves. Takeaway: each type answers one kind of question.
+@photo p1 | Real servers in a rack, where authoritative and resolver software runs
+  server
+  how: Look at the stacked units in the rack.
+  desc: DNS is software, and it runs on machines like these in data centres. First, many copies sit in different places. Second, a single address can lead to the nearest copy. Without it: the directory would be one fragile computer. Takeaway: names are served by real machines.
+## 8
+Follow one lookup from a browser. That is, see where time is saved.
+|Word you need|Meaning in this example|
+|Cache hit|The answer is already stored|
+|Cache miss|The resolver must ask further|
+|TTL 300|Keep for five minutes|
+Step 1: the browser checks its own cache, then the operating system's cache.
+Step 2: if neither has it, the device asks the recursive resolver.
+Step 3: the resolver has no copy, so it asks a root server and receives the servers for com.
+Step 4: it asks a com server and receives the name servers for example.com.
+Step 5: it asks them, gets the address with a TTL of 300 and returns it. ==A second user in the next five minutes is answered from the resolver's cache.== That is, only the first pays the full cost.
+For example, a popular name is almost always cached, so its lookup takes only a few milliseconds.
+@seq d8 | A second lookup served from cache
+  actors: User A; Resolver; User B
+  0>1 where is shop.example.com?
+  1>0 address, after searching
+  2>1 where is shop.example.com?
+  1>2 address, from cache
+  how: Read from top to bottom.
+  desc: The first user causes the search. The resolver keeps the result. The second user gets the stored copy. First, the second answer is much faster. Without it: authoritative servers would face every question. Takeaway: caching shares the work.
+## 9
+A team moves a service to a new server and some users still reach the old one. That is, a very common puzzle.
+|Word you need|Meaning in this example|
+|Old TTL|86400 seconds, one day|
+|Propagation|Waiting for caches to expire|
+|Overlap|Keeping both servers running|
+Step 1: the record had a TTL of one day.
+Step 2: the team changed the address without lowering it first.
+Step 3: resolvers that cached yesterday's answer keep it until it expires.
+Step 4: the team keeps the old server running for a full day.
+Step 5: next time, they lower the TTL to 300 a day before the move, then raise it again after.
+Without it: they would switch off the old server and cause errors. With it: every user moves safely.
+What to notice: First, changes are not instant; that is, the old TTL decides how long the old answer lives. Second, prepare in advance; in other words, a shorter TTL helps only after the old one has expired. Third, watch traffic on the old address; by this I mean that real use tells you when to switch off.
+@flow d9 | A safe move of a service
+  Lower TTL > Wait the old TTL > Change record > Keep both > Remove old server
+  how: Read from left to right.
+  desc: You shorten the time first. You wait for old copies to expire. You change the address. Both servers run. The old one is removed when quiet. First, the order matters. Without it: some users would hit a dead server. Takeaway: lower, wait, switch, overlap.
+## 10
+You use DNS in every deployment. That is, it shapes how users reach you.
+|Situation|DNS use|What to check|
+|New website|A or CNAME record|Correct target and TTL|
+|Email|MX and TXT records|SPF, DKIM and DMARC|
+|Cloud load balancer|Alias to its name|Apex support|
+|Global service|Geo or latency answers|Behaviour of public resolvers|
+|Domain ownership proof|TXT record|Exact value|
+Mail policy records, SPF, DKIM and DMARC, live in TXT records and help receivers judge whether mail is genuine [8]. For example, a missing record can send your messages to the spam folder.
+You can recognise a DNS problem when an address works but the name does not.
+Tools such as nslookup and dig show the answer and the TTL directly.
+## 11
+Inside resolvers and servers, the work is cache management and careful checking. That is, each answer is stored with a timer.
+First, the resolver keeps a cache keyed by name and type, and counts the TTL down.
+Second, it randomises the query identifier and source port, so that a forged answer is hard to fit [9].
+Third, it may refresh popular names before they expire.
+Fourth, it stores negative answers, using the value in the SOA record [6].
+Fifth, authoritative servers can hand out different addresses to different askers. A resolver may pass part of the user's address so that the answer suits the user's location [10].
+==GeoDNS usually sees the resolver's location, not the user's, unless the resolver shares it.== That is, a user of a distant public resolver may be sent to a far region.
+For example, this explains why two users in one office can receive different answers.
+@flow d10 | Inside the resolver
+  Question arrives > Cache check > Ask servers > Verify reply > Store with TTL
+  how: Read from left to right.
+  desc: The resolver looks in its cache first. If nothing is there, it asks the servers. It checks that the reply matches the question. It saves the result with a timer. First, verification protects against forged answers. Without it: a fake reply could be cached for everyone. Takeaway: check before you keep.
+@cols d11 | A long TTL or a short one
+  Long TTL: fewer queries; faster for users; slow changes; old answers linger
+  Short TTL: more queries; more load; quick changes; useful before a move
+  how: Compare the two columns.
+  desc: The left column favours stability. The right column favours change. First, neither is right everywhere. Second, lower it only when you need change. Without it: you would pick one value by habit. Takeaway: TTL is a trade.
+## 12
+You can model a caching resolver in a few lines. That is, the point is the timer.
+```
+# dns_cache_demo.py
+ZONE = {"shop.example.com": ("203.0.113.10", 300)}
+cache = {}
+
+def resolve(name, now):
+    if name in cache and cache[name][1] > now:
+        return cache[name][0], "cache"
+    address, ttl = ZONE[name]
+    cache[name] = (address, now + ttl)
+    return address, "authoritative"
+
+print(resolve("shop.example.com", 0))
+print(resolve("shop.example.com", 100))
+ZONE["shop.example.com"] = ("203.0.113.20", 300)
+print(resolve("shop.example.com", 200))
+print(resolve("shop.example.com", 301))
+```
+Lines 2 to 3: the owner's record with its TTL, and the resolver's cache.
+Lines 5 to 10: answer from the cache while the timer is running, otherwise ask the owner.
+Lines 12 to 16: the record changes, but the old address is still served until the timer ends.
+Using it: run python dns_cache_demo.py. The third line still shows the old address, and the fourth shows the new one.
+This is exactly why a TTL must be lowered before a move.
+@flow d12 | What the model does with time
+  First ask > Stored 300 s > Record changes > Old answer served > Expiry brings new
+  how: Read from left to right.
+  desc: The first question fills the cache. The owner changes the record. The cache keeps serving the old value. When time runs out, the new value appears. First, the owner cannot force the change sooner. Without it: you might think the change failed. Takeaway: wait for the timer.
+## 13
+DNS failures can take a whole service offline. That is, treat names as critical.
+|What goes wrong|What you see|Safe reaction|
+|Wrong record|Users reach the wrong server|Fix and lower TTL early next time|
+|Expired domain|Everything fails at once|Auto-renew and monitor|
+|Authoritative outage|New lookups fail|Use independent servers|
+|Resolver attack or fault|Users cannot resolve|Offer fallback resolvers|
+|Stale client cache|Old address used|Re-resolve on reconnect|
+Attackers may try to insert false answers into a cache, called cache poisoning. Source port randomisation made it much harder [9]. DNSSEC adds signatures so that a resolver can check that data came from the zone owner and was not changed [11].
+==DNSSEC proves where an answer came from; it does not hide the question.== That is, it gives authenticity, not privacy.
+DNS over TLS and DNS over HTTPS encrypt the path between your device and the resolver [12] [13]. The resolver still sees what you ask.
+In 2016 a very large attack on a DNS provider made many popular sites unreachable for hours, which showed the risk of one provider [14].
+You can test your own lookup code.
+```
+# test_dns.py
+def pick(records, wanted):
+    return [value for kind, value in records if kind == wanted]
+
+records = [("A", "203.0.113.10"), ("AAAA", "2001:db8::10")]
+assert pick(records, "A") == ["203.0.113.10"]
+assert pick(records, "MX") == []
+print("record selection works")
+```
+The last assertion is the negative case: asking for a missing type must return nothing.
+## 14
+Some advanced points appear at scale. That is, the same directory used cleverly.
+Anycast lets the same resolver address exist in many places, so users reach a nearby copy.
+Split-horizon DNS returns internal addresses to inside users and public ones to outside users. For example, a company can keep private servers out of public view.
+Newer SVCB and HTTPS records can tell a browser how to connect to a service, including which protocols it supports [15].
+Service discovery inside a cluster often uses DNS names that change as instances come and go, so keep TTLs short and re-resolve.
+==A DNS answer can be changed, but only as fast as caches allow.== That is, do not rely on DNS alone for failover that must take seconds; put a load balancer or anycast in front.
+Using two DNS providers improves resilience, but the records must be kept identical, which needs automation.
+In other words, redundancy adds a new job: keeping the copies the same.
+Test the pair on purpose. For example, ask each provider the same questions every few minutes and alert when the answers differ.
+## 15
+The name says what it does: a system for domain names. Domain means a region of responsibility in the naming tree.
+|Year|What happened|Who or source|
+|1983|DNS first described|P. Mockapetris, RFC 882 and 883|
+|1987|Current core specification|RFC 1034 and 1035 [3] [4]|
+|1998|Negative caching defined|RFC 2308 [6]|
+|2005|DNSSEC revised|RFC 4033 to 4035 [11]|
+|2016|DNS over TLS|RFC 7858 [12]|
+|2018|DNS over HTTPS|RFC 8484 [13]|
+Before DNS, a single file of names was kept and distributed to machines. In other words, DNS replaced central copying with delegation.
+Please verify dates in the documents before quoting. In other words, use the table to find the right specification, and then read it for the exact wording.
+## 16
+DNS failures at night are stressful because everything seems broken. That is, check names first.
+|Failure|Blast radius|How you notice|Recovery|
+|Domain expired|Everything|All lookups fail|Renew, then wait caches|
+|Provider outage|All your names|Timeouts for new users|Switch to second provider|
+|Bad zone push|Whole zone|Wrong or missing records|Roll back zone file|
+|DNSSEC key mistake|Validating users|Failures for some only|Fix signatures|
+|Stale pool in an app|One service|Calls to old address|Restart, re-resolve|
+First, query the authoritative server directly to see the true answer. Second, query several public resolvers to see cached answers. Third, check the domain's expiry and delegation. Fourth, look at the last change to the zone.
+A DNSSEC error affects only resolvers that check signatures, so results differ between users.
+Put an alert on domain expiry and certificate expiry together.
+## 17
+Beginners expect DNS to act instantly. That is, check these assumptions.
+|Mistake|Why it happens|What is true|
+|Changes are immediate|You see your own update|Caches keep old answers|
+|CNAME can go at the apex|It looks simple|It cannot sit with other records|
+|DNS over HTTPS hides your browsing|It encrypts|The resolver and addresses still show|
+|One DNS server is enough|It works today|It is a single point of failure|
+|Clients always respect TTL|It is the rule|Some cache longer|
+The first mistake causes most support calls after a move. For example, one user sees the new site while a colleague still sees the old one.
+The second is found only when a record is refused. In other words, learn the rule before you design names.
+Always check the TTL before blaming the change.
+## 18
+Related ideas work beside DNS. That is, each has a different job.
+|Term|What it is|Difference|
+|Hosts file|Local name list|Overrides DNS on one machine|
+|mDNS|Local names without a server|Works only on one link|
+|Load balancer|Spreads requests|Works after the address is known|
+|CDN|Content near users|Often reached through DNS names|
+|Service discovery|Finding service instances|May use DNS or a registry|
+The hosts file is checked before DNS on most systems. That is, a forgotten line there can explain why only one machine behaves strangely.
+For example, a developer may point a name to a test server and forget it. In other words, check this file when one computer disagrees with the rest.
+A registry such as a service mesh can answer faster than DNS caching allows.
+## 19
+Choose DNS settings by how often things change. That is, balance speed and load.
+|Choice|Gain|Price|Pick it when|
+|TTL one day|Low load|Slow changes|Stable records|
+|TTL one to five minutes|Quick changes|More queries|Before moves, failover|
+|GeoDNS|Users sent nearby|Depends on resolver location|Global audiences|
+|Two providers|Survives an outage|Sync work|High availability|
+|DNSSEC|Protects integrity|Key management risk|Sensitive domains|
+A practical default is a moderate TTL, two or more authoritative servers from a reliable provider, and automated zone changes. In other words, add complexity only when a requirement asks for it.
+If failover must take seconds, do not rely on DNS alone.
+Write down who owns the domain and its renewal.
+## 20
+Interviewers often begin here: what happens when you type a web address? That is, start with names.
+|Question|Answer|
+|What does a recursive resolver do?|Finds the answer by asking servers in turn|
+|What is a TTL?|How long an answer may be cached|
+|What is the difference between A and CNAME?|Address versus alias|
+|What does DNSSEC protect?|Authenticity and integrity of answers|
+|What does DoH protect?|Privacy of the question to the resolver|
+|Why might a change take hours?|Caches hold the old answer|
+A strong answer describes the walk from root to authoritative server and mentions caching at several levels.
+For example, say browser, operating system and resolver caches, in that order.
+Finish with what you would check if a name failed. For example, query the authoritative server first, then compare the answer with the one your resolver returns.
+## 21
+Check what you remember. That is, cover the right column and answer.
+|Question|Answer|
+|Which record holds an IPv6 address?|AAAA|
+|Which record names mail servers?|MX|
+|Which port does DNS use?|53|
+|Who answers with the real record?|The authoritative server|
+|Can a CNAME sit at the zone apex?|No|
+|What is cached after a missing name?|The negative answer|
+If one answer was hard, reread step 4. In other words, draw the walk from resolver to authoritative server.
+As a practice task, run nslookup for a site you use and note the addresses it returns.
+Then use dig with the trace option, if available, and watch each level answer. Note the TTL of each step.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] J. Kurose and K. Ross, Computer Networking: A Top-Down Approach, 8th edition, Pearson, chapter 2.
+- [2] C. Liu and P. Albitz, DNS and BIND, 5th edition, O'Reilly, 2006.
+- [3] RFC 1034, Domain Names: Concepts and Facilities, 1987.
+- [4] RFC 1035, Domain Names: Implementation and Specification, 1987.
+- [5] RFC 7766, DNS Transport over TCP, 2016.
+- [6] RFC 2308, Negative Caching of DNS Queries, 1998.
+- [7] root-servers.org, information on the root server system.
+- [8] RFC 7208 (SPF), RFC 6376 (DKIM) and RFC 7489 (DMARC).
+- [9] RFC 5452, Measures for Making DNS More Resilient against Forged Answers, 2009.
+- [10] RFC 7871, Client Subnet in DNS Queries, 2016.
+- [11] RFC 4033, DNS Security Introduction and Requirements, 2005.
+- [12] RFC 7858, Specification for DNS over TLS, 2016.
+- [13] RFC 8484, DNS Queries over HTTPS, 2018.
+- [14] Dyn, analysis of the October 2016 attack.
+- [15] RFC 9460, Service Binding and Parameter Specification via DNS, 2023.
