@@ -1,331 +1,423 @@
-TITLE: 0.4 Proxies, Load Balancing and Routing: Choosing Where Each Request Goes
-SUB: Networking, Intermediate. The middle machines that share work, hide servers and steer traffic.
+TITLE: 0.4 Layered Models: OSI, TCP/IP, Encapsulation and Headers
+SUB: Networking, Beginner to Intermediate. Why the network is built in layers, how data is wrapped, and how to read the TCP and UDP headers.
 ## 1
-In real life: a load balancer is usually software on a server, and sometimes a dedicated hardware appliance [1].
-One server can only do so much work. That is, at some point requests arrive faster than it can answer them.
-Adding a second server creates a new question. For example, which one should a user's browser contact?
-Servers also fail and are restarted for updates. Users must not notice either event.
-==A middle machine that receives every request and picks a healthy server solves both problems.== That is, clients see one address while many servers do the work.
-That middle machine can also check identity, encrypt, cache and record requests.
-If you do not understand this topic, adding servers may bring no extra speed, and one bad server may spoil one request in every few.
-@flow d1 | One front door and several servers
-  Users > One public address > Load balancer > A healthy server
-  how: Read from left to right.
-  desc: Users call one address. The load balancer receives the request and picks a working server. First, users never choose a server. Without it: each client would need the list and the health of all servers. Takeaway: hide many servers behind one door.
+In real life: a layer cannot be touched, because it is a way of dividing work, written in documents. What you can touch are the parts that do each layer's work. Examples are a cable, a network card, a switch, a router and your programs [1].
+Sending a web page needs many jobs at once. That is, the text must be written, split into pieces, addressed, carried across many networks and turned into signals on a wire.
+If one giant program did all of this, any small change would break everything. For example, replacing a cable with Wi-Fi would mean rewriting the browser. In other words, mixed jobs make every change dangerous.
+A second problem is delivery between programs. For example, one computer runs a browser, a mail client and a game at once, and arriving bytes must reach the right one.
+A third problem is damage and faults. Bytes can change on the way, and when a page does not load you need to know which job failed. By this I mean that "the network is broken" is not a diagnosis, while "the name lookup fails" is one you can act on.
+A fourth problem is many makers. The company that builds a network card should not need to know anything about email. Each maker wants to build one piece that fits with the pieces of others.
+The answer is to cut the work into levels. ==A layered model splits networking into levels that each do one job.== Each level adds its own header (a small block of control information) in front of the data from the level above. That is, each level wraps the one above, and the receiver unwraps in reverse order.
+==Every header answers a question that its layer alone cares about.== The link layer asks which neighbour, the network layer asks which machine, and transport asks which program.
+@cols d1 | One big program or separate layers
+  One big program: every change touches all; faults hide anywhere; one maker does everything
+  Layers: change one level only; test level by level; many makers cooperate
+  how: Compare the two columns one row at a time.
+  desc: The left column shows networking written as one block. The right column shows the same work cut into levels. First, a change stays inside one level. Second, a fault can be narrowed down. Third, different makers can build different levels. Without it: every new cable or radio would force new application programs. Takeaway: layers keep change small.
+The two models you will hear about are the OSI model with seven layers and the TCP/IP model with four or five [2]. In other words, they are two maps of the same land.
 ## 2
-Think of the host at a busy restaurant. That is, guests arrive at one door and are led to tables.
-First, guests do not wander in search of a free table.
-Second, the host knows which waiters are busy.
-Third, if a waiter goes home, the host stops sending guests to that section.
-Fourth, a group that returns for dessert is taken to its own table.
-In other words, the host shares the work, skips what is unavailable and sometimes remembers you.
-@cols d2 | The restaurant host and the load balancer
-  Host: greets at one door; knows busy waiters; skips closed tables; seats returners together
-  Load balancer: listens on one address; tracks load; skips unhealthy servers; can keep a user on one server
-  how: Compare the two columns line by line.
-  desc: Each duty of the host has a matching duty of the load balancer. First, both decide at the door. Without it: some tables would be crowded and others empty. Takeaway: one chooser spreads the work.
-The analogy stops at one point. That is, a load balancer makes thousands of these choices each second.
-It can also read the order and send it to a special kitchen. For example, image requests may go to different servers.
-The host never cooks the food. That is, the balancer passes work on and does not do it.
+Think of sending a birthday gift to a friend in another city. That is, you do one job and trust others to do theirs.
+First, you write a card and wrap the gift. You care about the message, not about trucks. This is the application data.
+Second, you put the parcel in a box and write a name and a desk number on it. This is like the transport header with its port.
+Third, the post office puts the box in a larger sack marked with the city address. This is like the IP header.
+Fourth, the driver puts a tag on the sack for the next depot only. This is like the link header, and it is replaced at every depot.
+Finally, at the other end each wrapping is removed in the reverse order, until your friend reads the card. That is, the last wrapping added is the first one removed.
+@seq d2 | A parcel passes through levels of handling
+  actors: You; Post office; Truck; Friend
+  0>1 boxed gift with address
+  1>2 sack of parcels for one city
+  2>1 sack unloaded at the far office
+  1>3 parcel delivered
+  3>3 opens box, then wrapping
+  how: Read from top to bottom and watch the wrapping grow, then shrink.
+  desc: You hand a boxed gift to the post office. The office groups it with others and gives the sack to the truck. The truck delivers the sack to the far office. That office delivers the parcel, and your friend unwraps it. First, each actor reads only its own label. Second, nobody needs to know the whole route. Without it: you would have to drive the gift yourself. Takeaway: each level trusts the level below.
+Where the analogy stops: a parcel travels as one object, while network data is often cut into many small pieces that may take different paths. Also, a router changes a hop counter inside the box, and address translation can rewrite addresses, so the inner box is not completely untouched.
 ## 3
-Learn these words first [1] [2]. That is, configuration files use them.
-|Word|Plain meaning|Small example|
-|Proxy|A middle machine that acts for someone|Forwards your request|
-|Forward proxy|Acts for clients|An office web filter|
-|Reverse proxy|Acts for servers|A site's front server|
-|Backend|A server behind the proxy|An application server|
-|Health check|A test that a backend works|Ask for /health|
-|Sticky session|Keeping a user on one server|Same cart server|
-Layer 4 means working with addresses and ports. In other words, it moves connections without reading them.
-Layer 7 means working with the request itself. For example, it can route by path or header.
-An upstream is another word for the server behind a proxy. For example, configuration files often use it.
-TLS (the protocol that encrypts web traffic) is often ended at the proxy.
+Learn these words first, because the rest of the topic is built from them [2]. That is, a few small ideas unlock the whole picture.
+|Word|Plain meaning|Example|
+|Layer|One level with one job|The addressing level|
+|Service|What a layer offers upward|Carry these bytes to that machine|
+|Interface|How the upper layer asks|A socket in your program|
+|Protocol|Rules between equal layers on two machines|IP to IP|
+|Header|A label added before the data|Destination address|
+|Trailer|A check added after the data|Frame check value|
+|Decapsulation|Removing the wrappers on arrival|Opening sack, then box|
+|Byte|A group of 8 bits|One letter of plain English text|
+A service and a protocol are easy to confuse. A service is what a layer does for the layer above; a protocol is how two machines talk at the same level. For example, TCP offers the service of an ordered byte stream, and the TCP protocol is the set of messages that achieve it.
+A socket is the doorway your program uses. In other words, you write to the socket and the layers below do the rest.
 ## 4
-In real life: the proxy is a program that holds two connections, one to the client and one to the chosen server [2].
-Why this matters so much: this is the main tool for growing a service and keeping it available. Nearly every web design contains one.
-First, a reverse proxy stands in front of servers. It receives the client's connection and opens or reuses one to a backend. The backends can stay on a private network.
-Second, a load balancer is a reverse proxy, or a network device, whose job is to choose among backends.
-Third, at layer 4 the choice uses only addresses and ports. It is fast and works for any protocol, but it cannot see which page was asked for.
-Fourth, at layer 7 the balancer reads the request. ==A layer 7 balancer can route by host, path or header, because it understands the protocol.== That is, one address can serve several services. It usually ends TLS to do this.
-Fifth, a rule picks the server. Round robin takes turns. Least connections picks the least busy. A hash of the user or key keeps the same choice each time.
-Sixth, health checks remove failed servers. ==A balancer without health checks keeps sending requests to a dead server.== That is, the check is as important as the choice.
-Routing is the wider idea of choosing a path. Network routers choose the next hop for packets by address. A proxy chooses a server for requests by content and load. Note 0.0.13 covers network routing.
-The balancer itself must not be a single weak point. Teams run at least two, sharing an address, or use a cloud service that does this.
-What this is NOT: a load balancer does not make slow code fast. It only spreads requests. A shared slow database stays slow however many servers you add.
-* Balance connections at layer 4 for raw speed, and requests at layer 7 for control.
-@seq d3 | A request passing through a reverse proxy
-  actors: Client; Proxy; Server
-  0>1 GET /orders
-  1>2 GET /orders
-  2>1 200 and data
-  1>0 200 and data
+In real life: the layers are carried out by real things. Your browser does the top job. The operating system (the software that runs the computer) does the middle jobs, and the network card with its cable or radio does the bottom ones [3].
+Why this matters so much: every design diagram hides layers inside its arrows. If you know which layer a part works at, you know what it can see and what it cannot. That is, ==a part that reads only addresses can never choose a server by the page you asked for==.
+The picture below is the one to remember. It shows the seven OSI layers from top to bottom, with the name of the data, the protocols, the TCP/IP level and the devices beside each.
+@layers d3 | The seven OSI layers, with data names, protocols, TCP/IP and devices
+  7 Application: Data (Message); HTTP, DNS; Application; Layer 7 firewall
+  6 Presentation: Data (Message); TLS, encoding; Application; End hosts
+  5 Session: Data (Message); Dialogue control; Application; End hosts
+  4 Transport: Segment; TCP, UDP; Transport; Firewall
+  3 Network: Packet; IP; Internet; Router, Firewall
+  2 Data link: Frame; Ethernet, Wi-Fi; Link; Switch
+  1 Physical: Bits; Cable, radio; Physical; Hub, Repeater
+  how: Read one row at a time from left to right, starting at the top row, number 7.
+  desc: Each row is one layer. The boxes give the name of the data, the protocols, the TCP/IP level and the devices that work there. Sending goes from row 7 down to row 1, and receiving goes from row 1 up. First, the top three rows are one Application level in TCP/IP. Second, a switch works at layer 2 and a router at layer 3. Third, a firewall filters at layers 3 and 4, and some also read layer 7. Without it: engineers would not share the short names layer 4 and layer 7. Takeaway: speak in OSI numbers, build with TCP/IP.
+Application layer (7) is where programs speak meaning. It says things such as "give me this page" using a protocol such as HTTP or DNS. It does not know which cable will be used.
+Presentation layer (6) decides how the meaning is written as bytes. It covers the text encoding (which numbers stand for which letters), compression (making data smaller) and encryption (hiding it). For example, both sides must agree that a page is UTF-8 text, or the letters turn into nonsense.
+Session layer (5) keeps a conversation organised over time. It covers opening a dialogue, taking turns, remembering where you were, and closing it. For example, a long file transfer that resumes from a saved point after a break is doing session work.
+Transport layer (4) connects one program to another program. It uses a port to pick the program. TCP gives order and resending; UDP gives speed with no promises [4].
+Network layer (3) connects one machine to another across many networks. IP gives each machine an address, and routers read it to choose the next step [5].
+Data link layer (2) moves a frame across one single hop, for example from your laptop to your home router. It uses a MAC address (the hardware number of a network card) and adds a check value at the end.
+Physical layer (1) turns bits into signals: electricity, light or radio. In other words, it is the only layer that leaves your machine as something you could measure.
+TCP/IP model is the one the Internet really uses, and it is often shown with five levels [3]. Its Application level does the work of OSI layers 5, 6 and 7. Its Transport, Internet (network), Link and Physical levels match OSI layers 4, 3, 2 and 1.
+Encapsulation means that each layer adds its own header around the data from above and does not change that data. As data goes down, HTTP text gains a TCP header, then an IP header, then a frame header and a trailer. ==Each layer adds its own information and treats everything from above as a sealed package.==
+The receiver does the reverse, which is called decapsulation. It removes the frame, then the IP header, then the TCP header, and hands the bytes to the program that owns the port.
+A port is a number from 0 to 65535 that names one program on a machine. For example, a web server usually listens on port 443, and your browser picks a temporary port of its own for each connection.
+The two transport headers are worth reading field by field. Start with UDP, the user datagram protocol, because it is small.
+|Header|What is inside|
+|UDP header|Source port, destination port, length and checksum, 2 bytes each, so 8 bytes in total|
+|TCP header|Ports, sequence number, acknowledgment number, header length, flags, window, checksum and urgent pointer, 20 to 60 bytes|
+==UDP adds ports and a damage check, and nothing else.== There is no order, no resend and no connection.
+==TCP spends its extra bytes to give order, delivery and pacing.== The window field says how many more bytes the receiver can take.
+@layers d13 | The TCP header in rows of four bytes
+  Bytes 0 to 3: source port; destination port
+  Bytes 4 to 7: sequence number
+  Bytes 8 to 11: acknowledgment number
+  Bytes 12 to 15: offset and flags; window
+  Bytes 16 to 19: checksum; urgent pointer
   how: Read from top to bottom.
-  desc: The client talks to the proxy. The proxy talks to a server and passes the reply back. First, there are two separate connections. Without it: the client would need the server's address. Takeaway: the proxy speaks for the servers.
-Latency (the time a request waits for its answer) rises a little with each extra hop.
+  desc: Each row is four bytes. The first row names the programs. The next two count the bytes. First, sequence and acknowledgment work as a pair. Without it: lost data would go unnoticed. Takeaway: twenty bytes carry the whole bargain.
+@layers d14 | The UDP header
+  Bytes 0 to 3: source port; destination port
+  Bytes 4 to 7: length; checksum
+  how: Read from top to bottom.
+  desc: Two rows are the whole header. Ports, size and check. First, small means cheap. Without it: tiny messages would carry more header than data. Takeaway: UDP leaves the rest to the application.
+The flags are single bits that change the meaning of a TCP segment. SYN starts a connection, ACK says the acknowledgment number is valid, FIN closes one direction, RST aborts, PSH asks for prompt delivery and URG marks urgent data.
+Sequence number is the position of the first data byte of this segment in the stream. The acknowledgment number is the next byte the sender of the segment expects to receive. That is, ack 1100 means "I have everything up to byte 1099, send 1100 next".
+Checksum is a small sum computed over the header and data, so the receiver can notice bytes damaged by accident. It also covers a few fields of the IP header, so a segment sent to the wrong address is noticed. It is not security, because an attacker can change the bytes and compute a new checksum.
+What this is NOT: layers are not separate boxes of hardware, and they are not strictly obeyed by every product. Some devices look into several layers at once. The model is a way to think, not a law of physics.
+* Each layer does one job, uses the layer below and wraps the data from above without changing it.
 ## 5
-We grow one application's front door. That is, each stage follows a new pain.
-Stage 1: one server faces the Internet. It is simple, and any restart is an outage.
-Stage 2: a reverse proxy is added to end TLS and serve static files.
-Stage 3: a second server is added, and the proxy shares requests between them.
-@flow d4 | Stages 1 to 3, adding a front door and a twin
-  One server > Add a reverse proxy > Add a second server
-  how: Read from left to right.
-  desc: First one server does everything. Then a proxy takes the edge work. Then a second server shares the load. First, the proxy made the third step easy. Without it: clients would need two addresses. Takeaway: put a door in front before you add rooms.
-Stage 4: the proxy becomes the weak point, so a second balancer is added that can take over the address.
-Stage 5: users spread across continents, so a global layer picks the region and a local balancer picks the server.
-@layers d5 | Stages 4 and 5, two balancers and two regions
-  Global: Choose a region by name or anycast
-  Region: Balancer pair; Balancer pair
-  Servers: Servers in region A; Servers in region B
-  how: Read from top to bottom.
-  desc: The first choice is the region. Inside it, a pair of balancers chooses a server. First, each layer survives a failure below it. Without it: one region outage would stop everything. Takeaway: balance at more than one level.
+We now send one message, adding one layer each time something is missing. That is, you will see why each level exists.
+Stage 1: two programs on two machines joined by one wire. The sender puts bits on the wire. This needs only the physical layer, and it works for one pair.
+Stage 2: a third machine joins the same wire. Now a message needs to say who it is for, so we add a frame with a hardware address and a check value.
+@flow d4 | Stages 1 and 2, signals then frames
+  Stage 1: bits on a wire > Stage 2: add MAC addresses > Frame: address, data, check
+  how: Read left to right; each box adds something that was missing.
+  desc: The first box is only signals. The second adds hardware addresses. The third shows the frame that results. First, a shared wire forces an address. Second, the check value catches damage. Without it: every machine would have to read every message. Takeaway: the link layer answers who on this wire.
+Stage 3: the friend is in another city, on another network. Hardware addresses only work on one local network, so we add an IP address that works everywhere, and routers forward by it.
+Stage 4: the machine runs a browser, a mail app and a game. A port number says which program gets the data, and TCP adds order and resending.
+@flow d5 | Stages 3 and 4, across networks and to the right program
+  Add IP address: which machine > Routers forward by IP > Add port: which program > TCP: order and resend
+  how: Follow from left to right and ask which question each box answers.
+  desc: The IP address answers which machine. Routers use it to move the packet across networks. The port answers which program. TCP puts the bytes in order and resends lost ones. First, each question needs its own header. Without it: data would reach the wrong place or arrive broken. Takeaway: one header answers one question.
+Stage 5: the two programs still need to agree on meaning. An application protocol such as HTTP says what is being asked and how to reply. In other words, we have rebuilt the whole stack from a real need at each step.
+A size example shows the cutting. A 3000-byte reply on an ordinary Ethernet link becomes three segments, because one frame carries about 1460 bytes of TCP data.
 ## 6
-Traffic steering is a central part of high-level design. That is, it appears on almost every architecture picture.
-|Design level|What matters|Example question|
-|Requirements|Traffic and availability|How much downtime is allowed?|
-|High-level design (current focus)|Balancers and regions|How is traffic shared?|
-|Application architecture|Sessions and state|Can any server answer?|
-|Low-level design|Timeouts and retries|How long before giving up?|
-Sharing works best when servers keep no private state. For example, store sessions in a shared store, not in one server's memory.
-Then any server can take any request. In other words, you can add and remove servers freely.
-Draw both balancers or name the cloud service. That is, show that the front door has no single weak point.
-==Keep servers interchangeable, so that any of them can be removed at any time.== That is, the design then survives restarts.
+Layers appear at every level of system design. That is, the layer you work at decides what you can control.
+|Design level|What you decide|Example question|
+|Requirements|What users must be able to do|Must every byte arrive?|
+|High-level design (current focus)|Which layer and transport each part uses|Is the balancer layer 4 or layer 7?|
+|Application architecture|Application protocol and data shape|HTTP or WebSocket?|
+|Low-level design|Sockets, timeouts, buffer sizes|What if a header is short?|
+A layer 4 load balancer (a part that spreads connections using only address and port) is fast and simple. A layer 7 load balancer can read the request and send /images to one group and /api to another.
+In other words, ==the higher a part looks, the more it can decide, and the more work it must do for each request==.
+Note that encryption hides upper layers from devices in the middle, so a middle device cannot route on what it cannot read.
 ## 7
-These are the parts of a balanced service [1] [3]. That is, each has a clear duty.
-|Part|What it does|Example|If it fails|
-|Listener|Accepts connections|Port 443|Nobody can connect|
-|Routing rules|Match requests to groups|/api to one group|Wrong service answers|
-|Backend pool|The set of servers|Three app servers|Less capacity|
-|Algorithm|Picks within the pool|Least connections|Uneven load|
-|Health checker|Tests each server|Every five seconds|Errors reach users|
-A pool can have weights. For example, a larger server may receive twice as many requests.
-Connection draining lets a server finish its work before removal. In other words, updates happen without cut requests.
-@star d6 | What a load balancer does besides choosing
-  center: Load balancer
-  leaves: Ends TLS; Checks health; Limits rates; Keeps logs; Caches; Routes by path
-  how: Start in the middle and read each spoke.
-  desc: Because every request passes through it, the balancer is a handy place for shared duties. First, each duty saves work in the servers. Without it: every service would repeat them. Takeaway: put shared edge work at the door.
-@photo p1 | A real blade server, one of the machines behind one address
-  blade
-  how: Picture several boards like this sharing the work.
-  desc: A load balancer spreads requests over machines of this kind. First, users see one address and not the boards. Without it: one machine would carry everything. Takeaway: many machines, one front.
+A layered system has a few repeating parts [2]. That is, the same pattern occurs at every level.
+|Part|What it is|Its job|If it is missing|
+|Layer|One level of work|Do one job well|Jobs mix together|
+|Header|Labels added by a layer|Tell the peer what to do|Peer cannot act|
+|Payload|Everything from above|Be carried unchanged|Nothing to deliver|
+|Interface|The door to the layer|Hide the details below|Upper code depends on hardware|
+|Peer|The same layer on the other machine|Read the header|Headers are never used|
+A frame that carries TCP shows these parts with real sizes.
+|Piece of the frame|Size|Job|If missing|
+|Ethernet header|14 bytes|Reach the neighbour|No local delivery|
+|IP header|20 bytes or more|Reach the machine|No routing|
+|TCP header|20 bytes or more|Reach the program in order|No reliability|
+|Data|Up to about 1460 bytes|The useful content|Nothing to say|
+|Frame check|4 bytes|Detect damage on the link|Silent corruption|
+The largest packet a link carries is its maximum transmission unit (MTU), commonly 1500 bytes on Ethernet. That is, the IP and TCP headers must fit inside it along with the data.
+The peer idea is the key one. For example, your TCP header is meant only for the TCP software on the other machine, and routers on the way are not supposed to need it.
+@star d6 | What one layer is made of
+  center: One layer
+  leaves: Header it adds; Service it offers; Protocol with its peer; Interface below it
+  how: Start in the middle and read each neighbour.
+  desc: The centre is a single layer. It adds a header. It offers a service to the level above. It follows a protocol with the same layer on the other machine. It uses the interface of the level below. First, all layers share this shape. Without it: you could not swap one layer for another. Takeaway: learn the shape once and reuse it.
+@photo p1 | A real network card, where the lowest layers leave software
+  nic
+  how: Find the metal bracket with the socket, then the chips on the board.
+  desc: This is an Ethernet network card. The socket takes the cable, and the chips build and check frames. First, the operating system hands it packets. Second, the card adds the frame check and turns bits into signals. Third, on arrival it checks the frame before passing it up. Without it: the computer would have a network stack and no way to reach a wire. Takeaway: the bottom layers are real hardware.
 ## 8
-Follow one request through a layer 7 balancer. That is, watch each decision.
-Step 1: DNS gives the client the balancer's address.
-Step 2: the client connects and the balancer ends TLS.
-Step 3: it reads the host and path and picks a backend pool.
-Step 4: it picks a healthy server with the chosen rule.
-Step 5: it forwards the request, adding the client's address in a header.
-Step 6: it returns the reply and records the result and time.
-==The server sees the balancer's address unless the client address is passed along.== That is, logs and rate limits need that header, and it must be trusted only from your own proxy.
-@flow d7 | The decisions inside the balancer
-  Accept and decrypt > Match a rule > Pick healthy server > Forward > Record
-  how: Read from left to right.
-  desc: The request is received, matched, assigned, sent on and logged. First, health is checked before the choice. Without it: a failed server could be picked. Takeaway: each step narrows the destination.
-Each step can add a little delay. That is, measure the time at the balancer and at the server and compare.
+Here is one web request travelling down and up, step by step. That is, we watch the wrappers being added and removed.
+Step 1: the browser builds an HTTP request, which is plain meaning with no addresses.
+Step 2: TCP puts a header in front with source and destination ports and a sequence number. The result is a segment.
+Step 3: IP adds a header with source and destination IP addresses and a TTL (a hop limit). The result is a packet.
+Step 4: the link layer adds a header with MAC addresses and a trailer with a check value. The result is a frame, which the card turns into signals.
+Step 5: a router receives the frame, removes the link wrapper, reads the IP address, lowers the TTL and builds a new frame for the next hop. ==The IP addresses normally stay the same along the path, while the MAC addresses change at every hop.== Address translation in home routers is a common exception.
+Finally, the server removes each wrapper from the outside in, checks it and hands the request to the web program.
+@seq d7 | Down one stack, through a router, up another
+  actors: Your laptop; Home router; Web server
+  0>0 wrap: HTTP, TCP, IP, frame
+  0>1 frame to the router
+  1>1 unwrap frame, read IP
+  1>2 new frame, same IP packet
+  2>2 unwrap all, read HTTP
+  how: Read from top to bottom and notice where wrappers are removed.
+  desc: The laptop wraps the request and sends a frame. The router removes only the frame, reads the IP address and makes a new frame. The server removes every wrapper and reads the request. First, a router works at layer 3. Second, only the end machines open the upper wrappers. Without it: every router would need to understand the web. Takeaway: the middle reads little, the ends read all.
+Now count the bytes of one short exchange by hand. A client starts with sequence 1000 after the connection is set up and sends 100 bytes. The server replies with ack 1100. The server then sends 500 bytes starting at its own sequence 7000, and the client replies with ack 7500.
+If those 500 bytes are lost, the client keeps sending ack 7000 and the server sends them again. ==An acknowledgment number names the next byte wanted, not the last byte received.== Each side counts its own stream, and real starting numbers are chosen unpredictably.
+@seq d8 | Sequence and acknowledgment numbers
+  actors: Client; Server
+  0>1 seq 1000, 100 bytes
+  1>0 ack 1100
+  1>0 seq 7000, 500 bytes
+  0>1 ack 7500
+  how: Read from top to bottom.
+  desc: Each side numbers its own bytes. Each acknowledgment points at the next byte wanted. First, ack equals seq plus length. Without it: neither side could tell what arrived. Takeaway: add the length to get the ack.
 ## 9
-An online shop launches a sale and adds three servers. That is, scaling under pressure.
+Take opening a news site on your phone. That is, one tap uses all the layers at once.
 |Word you need|Meaning in this example|
-|Session|The shopper's login and cart|
-|Sticky|Always the same server|
-|Drain|Finish old work before removal|
-Step 1: each server kept carts in its own memory.
-Step 2: with sticky sessions, one server ended up with the heaviest shoppers.
-Step 3: when that server restarted, those carts vanished.
-Step 4: the team moved sessions into a shared store.
-Step 5: they switched to least connections and added health checks.
-Without it: extra servers sat idle while one struggled. With it: load spread evenly and restarts lost nothing.
-What to notice: First, state decided the result; that is, sticky sessions tied users to machines. Second, the algorithm matters; in other words, taking turns is not the same as equal load. Third, restarts are normal; by this I mean the design must expect them.
-@flow d8 | Moving state out of the servers
-  Cart in server memory > Uneven load > Restart loses carts > Shared session store > Any server works
-  how: Read from left to right.
-  desc: The problem starts with private memory. The shared store removes it. First, after the change servers are interchangeable. Without it: balancing stays uneven. Takeaway: stateless servers balance well.
+|HTTP|The request for the page|
+|TLS|The protection that encrypts it|
+|TCP|Ordered delivery between the two programs|
+|IP|Addressing across the Internet|
+|Wi-Fi|The radio hop to your router|
+Step 1: the app asks for the front page with HTTP. You see a loading circle.
+Step 2: TLS encrypts the request, so others on the radio cannot read it. Step 3: TCP cuts it into segments and numbers them.
+Step 4: IP addresses each segment to the news server. Step 5: Wi-Fi sends frames to the home router, which forwards the packets towards the Internet.
+Without it: with no layers, the news app would need different code for Wi-Fi, mobile data and cable. With it: the same app works on all three.
+Real products at these levels include browsers, operating system network stacks, home routers and cloud load balancers. The exact design inside one company's service is not public, so this is a typical simplified walk.
+What to notice: First, the app never chooses the radio; that is, lower layers are hidden. Second, encryption sits above TCP, so routers still read addresses but not content. Third, moving from Wi-Fi to mobile data changes the bottom layers only.
+@down d9 | A page request going down the phone
+  App: HTTP request > TLS: encrypt > TCP: number the segments > IP: add addresses > Wi-Fi: send radio frames
+  how: Read from top to bottom, from your tap to the air.
+  desc: The app writes the request. TLS protects it. TCP numbers the pieces. IP addresses them. Wi-Fi sends them as radio. First, each box receives the output of the box above. Without it: the app would have to manage radio signals itself. Takeaway: the stack turns a tap into signals.
 ## 10
-You meet proxies in many places. That is, some are yours and some are not.
-|Proxy|Acts for|Typical job|
-|Office web proxy|Staff|Filtering and logging|
-|Reverse proxy|Your servers|TLS and routing|
-|Content delivery edge|Your site|Caching near users|
-|API gateway|Your services|Keys and rate limits|
-|Service mesh sidecar|One service|Secure internal calls|
-You can see hints of a proxy in response headers. For example, a Via or Server header may name it.
-An API gateway is a reverse proxy with extra duties for APIs. In other words, the line between them is about features.
-Check which of these sit in front of your own users. In other words, a request may pass several before it reaches your code.
+You use layers whenever you design, debug or talk about a network. That is, the numbers become everyday words.
+|Situation|Layer language you will hear|What it helps you decide|
+|Choosing a load balancer|Layer 4 or layer 7|What it can route on|
+|Writing firewall rules|Layer 3 and 4 filters|Allow by address and port|
+|Debugging an outage|Check from layer 1 upward|Where to look first|
+|Designing a service mesh|Layer 7 controls|Retries by request type|
+|Choosing a transport|TCP or UDP|Completeness or freshness|
+You can recognise a layer problem by the error. No link light is layer 1; no route to host is layer 3; connection refused is layer 4; an error page is layer 7.
+The choice of transport is the most common one. A firmware update must arrive complete, so it uses TCP. A temperature reading sent every second can use UDP, because a lost one is replaced by the next.
+@cols d10 | Choosing a transport
+  All of it must arrive: firmware update; file; payment record; use TCP
+  Only the newest matters: sensor reading; live position; voice; use UDP
+  how: Read from left to right.
+  desc: One question decides most cases. The left column needs completeness. The right column needs freshness. First, ask about loss before speed. Without it: you might pick by habit. Takeaway: the need picks the protocol.
+The models are not the main tool for writing application code. A web developer mostly works at the top and only dives down when something breaks. The habit to build is to ==name the layer before you name the fix==.
 ## 11
-Inside the balancer is a table of connections and a list of healthy servers. That is, two pieces of state.
-First, for each connection it remembers which backend was chosen.
-Second, a health checker marks a server down after several failures and up again after several successes.
-Third, consistent hashing maps keys to servers so that adding one moves only a small share of keys.
-Fourth, connections to backends are reused to avoid new handshakes.
-Fifth, network level balancers can answer the client directly from the backend, keeping the balancer light.
-==Requiring several failures before removal stops a server from flapping in and out.== By this I mean one slow reply should not eject it.
-Retries need care. For example, repeating a payment request without a key could charge twice.
-@flow d9 | How a failed server leaves and returns
-  Check fails > Fails again > Marked down > Checks succeed > Marked up
+The lower layers live mostly inside your operating system and hardware. That is, a few lines of your code cause a lot of hidden work.
+First, when your program writes to a socket, the kernel (the core of the operating system) copies the bytes into a send buffer.
+Second, the kernel's TCP code cuts them into segments no bigger than the MSS (maximum segment size, the most data one segment carries) [4].
+Third, the IP code chooses the next hop from the routing table (a list saying which way to send each address range).
+Fourth, the network card adds the link check value and sends the frame. Many cards also compute checksums or cut large blocks into segments in hardware, which is called offloading. A capture on the sender may then show a wrong checksum on a good packet.
+On arrival the headers are read in a fixed order. The type field of the frame says IPv4 or IPv6, the protocol field of the IP header says 6 for TCP or 17 for UDP, and the destination port picks the socket.
+==A server can hold thousands of connections on one port because each has a different set of four values.== The four values are source address, source port, destination address and destination port.
+@flow d11 | How the receiver dispatches
+  Frame type > IP protocol field > Destination port > Socket > Program
   how: Read from left to right.
-  desc: One failure is not enough. After several, the server is removed. After several successes, it returns. First, this avoids quick switching. Without it: traffic would jump back and forth. Takeaway: decide health over several checks.
+  desc: Each field selects the next handler. Type, protocol and port are the three switches. First, the chain ends at one socket. Without it: data would reach no program. Takeaway: each header points inward.
+@layers d12 | Where each layer usually runs
+  Your program: application
+  Operating system: transport; network
+  Network card: link; physical
+  how: Read from top to bottom, from your code to the hardware.
+  desc: The application layer runs inside your program or its libraries. Transport and network run inside the operating system. Link and physical run on the network card. First, you write only the top row. Second, settings for the lower rows are changed in the system, not in your app. Without it: you would look for a TCP setting in your source code. Takeaway: know where each layer lives before you tune it.
+Tools such as ss, ip and Wireshark show each layer's state. Capture only traffic you are allowed to inspect.
 ## 12
-This program shows three ways to pick a server. That is, the rules are only a few lines each.
+The best way to feel encapsulation is to do it with code. First we wrap a message three times and unwrap it, and then we read two real header layouts from bytes.
 ```
-# pick.py
-import hashlib
-import itertools
+# layers_demo.py
+def wrap(payload, name, fields):
+    header = f"{name}[{fields}]|"
+    return header + payload
 
-servers = ["a", "b", "c"]
-turn = itertools.cycle(servers)
-busy = {"a": 7, "b": 2, "c": 5}
+def unwrap(data, name):
+    header, payload = data.split("|", 1)
+    if not header.startswith(name + "["):
+        raise ValueError("expected " + name + " header")
+    return payload
 
+message = "GET /news"
+segment = wrap(message, "TCP", "dst=443")
+packet = wrap(segment, "IP", "dst=203.0.113.9")
+frame = wrap(packet, "ETH", "dst=router")
+print(frame)
 
-def by_hash(key):
-    number = int(hashlib.sha256(key.encode()).hexdigest(), 16)
-    return servers[number % len(servers)]
-
-
-print("round robin:", [next(turn) for _ in range(4)])
-print("least connections:", min(busy, key=busy.get))
-print("same user twice:", by_hash("user-7") == by_hash("user-7"))
+inner = unwrap(frame, "ETH")
+inner = unwrap(inner, "IP")
+print(unwrap(inner, "TCP"))
 ```
-Lines 6 and 15: round robin walks the list and starts again.
-Line 16: least connections picks the server with the smallest count.
-Lines 10 to 12 and 17: hashing gives the same key the same server.
-Using it: run python pick.py. It prints a, b, c, a, then b, then True.
-The simple hash has a weakness. For example, adding a fourth server would move most users, which consistent hashing avoids.
-@flow d10 | Three rules for the next request
-  Request arrives > Take turns > Or pick least busy > Or hash the user > Send
-  how: Read from left to right.
-  desc: One of the rules is chosen in advance. Each request is then assigned by it. First, each rule fits a different need. Without it: the choice would be random and uneven. Takeaway: pick the rule that matches your traffic.
+Lines 2 to 4: wrap puts a label in front and leaves the payload exactly as it was.
+Lines 6 to 10: unwrap checks that the outer label is the expected one and returns what is inside.
+Using it: run python layers_demo.py. The first line shows ETH, then IP, then TCP, then the request. The second shows only GET /news, the same text the sender started with.
+Real headers are binary numbers and not text, but the order of wrapping and unwrapping is the same. The next program reads real layouts.
+```
+# headers.py
+import struct
+
+def parse_udp(data):
+    src, dst, length, check = struct.unpack("!HHHH", data[:8])
+    return {"src": src, "dst": dst, "length": length}
+
+def parse_tcp(data):
+    src, dst, seq, ack, off, flags = struct.unpack("!HHIIBB", data[:14])
+    names = ["FIN", "SYN", "RST", "PSH", "ACK", "URG"]
+    on = [n for i, n in enumerate(names) if flags & (1 << i)]
+    return {"src": src, "dst": dst, "seq": seq, "ack": ack,
+            "header": (off >> 4) * 4, "flags": on}
+
+udp = struct.pack("!HHHH", 50000, 53, 8, 0)
+tcp = struct.pack("!HHIIBBHHH", 50001, 443, 1000, 7000, 5 << 4, 0x12, 65535, 0, 0)
+print(parse_udp(udp))
+print(parse_tcp(tcp))
+```
+The first function reads the UDP header as four 2-byte numbers. The second reads ports, numbers, header length and flags from the TCP header.
+Using it: run python headers.py. The TCP line shows a header of 20 bytes with SYN and ACK set. The exclamation mark means network byte order, where the most significant byte comes first.
 ## 13
-Balancer faults affect many users at once. That is, test them on purpose.
+Layer faults are easiest to find from the bottom up. That is, a higher layer cannot work if a lower one is broken.
+|Check|Question|Tool|Typical fault|
+|Layer 1|Is there a link?|Look at the port light|Unplugged or damaged cable|
+|Layer 2|Can I reach the local router?|ip neigh, arp -a|Wrong local network|
+|Layer 3|Can I reach the far address?|ping, traceroute|Missing route or filter|
+|Layer 4|Is the port open?|ss, a test connection|Service not listening|
+|Layer 7|Is the answer correct?|curl, browser tools|Application error|
+==Test from the bottom up, and stop at the first layer that fails.== For example, there is no point reading application logs while the cable is unplugged.
+Ping is useful but not final. Some networks block it, so a silent ping does not prove that a server is down.
+Code that parses headers must never trust the input. A header field is only a claim made by the sender, so compare every claim with the bytes you really have.
 |What goes wrong|What you see|Safe reaction|
-|No health check|One in three requests fails|Add checks|
-|Check too shallow|Broken server marked healthy|Test a real dependency carefully|
-|Check too deep|All servers removed together|Keep checks light|
-|Timeouts too long|Requests pile up|Set sensible limits|
-|Retry storm|Load multiplies|Limit retries, add delay|
-==If the health check depends on a shared database, one database fault can remove every server.== That is, a partial failure becomes a total one.
-Stop one server during a load test. For example, users should see no errors or only a very brief blip.
-A small test can check that no traffic reaches a server marked down.
+|Data shorter than the header|Unpack error|Check length first|
+|Offset below five|Impossible header|Reject the segment|
+|Length field larger than data|Truncated datagram|Reject it|
+|Unexpected options|Wrong data start|Use the offset, not a fixed 20|
+|Bad checksum|Damaged bytes|Drop it|
 ```
-# test_health.py
-healthy = {"a": True, "b": False, "c": True}
+# test_headers.py
+def udp_ok(data):
+    if len(data) < 8:
+        return False
+    length = int.from_bytes(data[4:6], "big")
+    return 8 <= length <= len(data)
 
-
-def choose(n):
-    alive = [s for s, ok in healthy.items() if ok]
-    if not alive:
-        raise RuntimeError("no healthy server")
-    return alive[n % len(alive)]
-
-
-assert "b" not in {choose(n) for n in range(100)}
-healthy.update(a=False, c=False)
-try:
-    choose(0)
-except RuntimeError as error:
-    print("handled:", error)
+good = bytes([0, 1, 0, 2, 0, 8, 0, 0])
+assert udp_ok(good)
+assert not udp_ok(good[:5])
+assert not udp_ok(bytes([0, 1, 0, 2, 0, 9, 0, 0]))
+print("length checks hold")
 ```
-The last lines are the negative case: with no healthy server, the code must say so clearly.
-Also test the failure of one balancer. In other words, confirm that the second one takes over the address.
-Watch error rate and response time per server. That is, one bad server hides inside a good average.
-@flow d11 | Testing that a failed server is skipped
-  Send steady traffic > Stop one server > Checks fail > Server removed > Errors stop
-  how: Read from left to right.
-  desc: Traffic runs while one server is stopped. The checks notice and remove it. First, the gap between stop and removal is what users feel. Without it: you learn this during a real failure. Takeaway: rehearse the failure.
+The last two assertions are the negative cases: a cut header and a false length are both refused. Add a new case each time a strange input causes a fault.
+@flow d15 | Bottom-up troubleshooting
+  Link up? > Router reachable? > Far address reachable? > Port open? > Correct reply?
+  how: Move right only when the answer is yes.
+  desc: Each box is one layer's question. The first fault you meet is where to work. First, check the link. Second, the local router. Third, the far address. Fourth, the port. Fifth, the reply. Without it: you may spend an hour in application logs while the problem is a cable. Takeaway: go bottom-up.
 ## 14
-Large services balance in several layers. That is, each layer solves a different size of problem.
-First, DNS or anycast picks a region or a site.
-Second, a network layer balancer spreads connections across many proxies.
-Third, application layer proxies route each request to a service.
-Fourth, inside a cluster, sidecar proxies or libraries balance calls between services.
-Fifth, some systems pick two servers at random and use the less busy one, which works well with little shared state.
-==Choosing the better of two random servers avoids the pile-up that picking the best known one can cause.== That is, many balancers do not all rush the same target.
-Slow start gives a new server traffic gradually. For example, its caches can warm before it takes a full share.
-Overload protection may reject some requests early. In other words, serving most users well beats failing all of them.
-@cols d12 | Layer 4 and layer 7 balancing
-  Layer 4: sees addresses and ports; very fast; any protocol; no content rules
-  Layer 7: sees the request; routes by path; ends TLS; more processing
-  how: Compare the two columns.
-  desc: The left column moves connections. The right column understands requests. First, large systems often use both, one after the other. Without it: you would give up either speed or control. Takeaway: choose the layer by what the rule must read.
+Real networks bend the model in useful ways. That is, the neat stack is a starting point.
+Tunnels put one network inside another. For example, a VPN (virtual private network) wraps a whole IP packet inside another encrypted packet, so a layer 3 packet travels as data.
+Each wrapper takes space inside the MTU, so every extra header leaves less room for data [5]. ==More wrapping means less payload per packet and more risk of packets that are too big.== If large transfers stall while small requests work, suspect this.
+TLS does not fit one OSI layer neatly. It sits between the application and TCP, and it is often listed at layer 6. In other words, arguing about its number is less useful than knowing what it protects.
+QUIC, used by HTTP/3, runs over UDP and builds reliability, encryption and streams itself [7]. It keeps its numbering inside the encrypted part, so middle devices see little more than ports.
+Operations teams record which layer each tool can see. A flow log gives addresses and ports. A proxy log gives paths and status codes. A capture gives everything that is not encrypted.
+Keep captures private, because unencrypted data and addresses may identify people, and delete them when the investigation ends.
+@cols d16 | A plain packet and a tunnelled packet
+  Plain: IP header; TCP header; data
+  Tunnelled: outer IP header; tunnel header; inner IP, TCP and data
+  how: Compare the number of rows in each column.
+  desc: The left column is an ordinary packet. The right column carries a whole packet inside another. First, the outer header gets it across the public network. Second, the inner header is read only at the far end. Third, the extra header costs space. Without it: two private networks could not share one public path safely. Takeaway: tunnels add layers and cost bytes.
 ## 15
-The names are plain. A proxy is someone who acts for another, and a load balancer balances load.
-Early sites in the 1990s shared traffic by giving one name several addresses. That spread requests but could not notice a dead server.
+The word layer is old English for something laid down, like a course of bricks. That is, each level rests on the one below, which is exactly the meaning here.
+The word encapsulation means putting something into a capsule (a small closed container). The word header means the part at the head, or front, of the data.
 |Year|What happened|Who or source|
-|1994|Early web caching proxies|CERN httpd and others|
-|1997|HTTP/1.1 defines proxies and gateways|RFC 2068|
-|2000|HAProxy development begins|Willy Tarreau|
-|2004|nginx first released|Igor Sysoev|
-|2016|Envoy released as open source|Lyft|
-Please verify dates in the listed sources before quoting them. In other words, treat the table as a guide.
-The word reverse marks the direction: it acts for servers, not for the people browsing.
-The HAProxy project began around 2000, and nginx was first released in 2004. The names of the two main jobs have not changed since.
+|1974|Design for connecting packet networks|Vint Cerf and Bob Kahn [8]|
+|1980|UDP specified|J. Postel, RFC 768 [9]|
+|1981|IP and TCP published|RFC 791 and RFC 793 [5]|
+|1983|ARPANET moves to TCP/IP|RFC 801, the 1981 transition plan|
+|1984|OSI reference model published|ISO 7498 [6]|
+|1989|Internet host requirements describe the layers|RFC 1122 [3]|
+|2022|TCP specification consolidated|RFC 9293 [4]|
+OSI stands for Open Systems Interconnection, meaning a way to connect systems from different makers. TCP/IP is named after its two central protocols.
+The OSI protocols themselves were mostly not adopted, but the seven-layer vocabulary survived. Please verify exact dates in the listed sources.
 ## 16
-Front door failures are wide and loud. That is, plan the response ahead.
-|Failure|Blast radius|How you notice|Recovery|
-|Balancer down|Everything behind it|All requests fail|Standby takes over|
-|All checks failing|Whole pool|Sudden total errors|Review the check|
-|Bad routing rule|One path|Errors on that path|Roll back|
-|Certificate expired at the edge|All HTTPS|Browser warnings|Renew|
-First, check whether one server or all are affected. Second, read the balancer's health page. Third, review recent configuration changes. Fourth, check the certificate.
-Keep configuration in version control. For example, a bad rule can then be rolled back in one step.
-Practise the switch to the standby balancer. For example, do it in quiet hours and measure how long users wait.
+Layer problems at night are often confusing because the symptom appears far above the cause. That is, a slow page may start with one bad cable.
+|Failure|Layer|How you notice|Recovery|
+|Damaged cable or port|1|Errors rise on one link|Replace cable or port|
+|Loop between switches|2|Network floods and stalls|Disable a port, enable loop protection|
+|Wrong route announced|3|Some addresses unreachable|Withdraw the route|
+|MTU black hole|3|Large transfers hang|Lower the MSS|
+|Port exhaustion|4|New connections fail|Reuse connections|
+|Window too small|4|Slow transfer|Read faster, allow window scaling|
+|Expired certificate|Above 4|Handshake errors|Renew and automate|
+First, ask what changed. Second, find the lowest layer that shows an error. Third, fix that one before touching anything above it.
+==A fault in a low layer shows up as many different symptoms higher up.== For example, one lossy link can look like a slow database and a stuck upload.
+The flags in a capture help too. SYN with no reply suggests a filtered or dead host, while SYN answered by RST means nothing listens on that port.
 ## 17
-Beginners expect too much or too little from a balancer. That is, check these.
+Beginners usually learn the model as a list and stop there. That is, the list is useful only when tied to real faults.
 |Mistake|Why it happens|What is true|
-|Two servers mean no downtime|Looks redundant|The balancer must be redundant too|
-|Round robin gives equal load|Equal counts|Requests differ in cost|
-|Sticky sessions are free|Easy to switch on|They unbalance and lose state|
-|A balancer fixes a slow database|More servers|The database is shared|
-|Health means the process runs|Simple check|It may not be able to serve|
-The fourth mistake wastes money. For example, ten application servers wait on the same slow query.
-In other words, find the bottleneck before you add machines.
-The third mistake surprises teams during updates. That is, users tied to a restarted server lose whatever it held.
-Write the answer to each of these in your design notes. For example, say where sessions live.
+|OSI is what the Internet runs|It is taught first|The Internet uses TCP/IP|
+|A router reads the web address|The arrow looks direct|It normally reads IP headers|
+|MAC address travels end to end|It looks like an identity|It changes at each hop|
+|Encryption hides everything|The lock icon|IP addresses stay visible|
+|UDP has no checksum|It is called simple|It has one; optional only over IPv4|
+|A port is a physical socket|Same word|It is just a number|
+|TCP sends messages|Programs send messages|It sends a byte stream|
+|Checksum means secure|It detects change|It detects accidents only|
+The message mistake causes real bugs. A program that expects one receive call to return one whole message will fail when TCP splits or joins the data. Add your own length or separator to mark where each message ends.
 ## 18
-Several neighbours do related steering. That is, compare them.
-|Term|What it is|Difference|
-|DNS round robin|Several addresses for a name|No real health awareness|
-|Router|Forwards packets by address|Does not pick application servers|
-|Message queue|Holds work for workers|Workers pull when ready|
-|Content delivery network|Cached copies near users|Answers without the origin|
-A queue is often the better tool for slow jobs. For example, video conversion should wait in a queue, not behind a balancer.
-In other words, balance quick requests and queue long work.
-A router and a balancer often appear side by side. For example, the router brings packets to the site and the balancer picks the server.
+These ideas are close to layering and easy to mix up. That is, keep each one's meaning clear.
+|Term|What it is|Difference from a layered model|
+|Protocol stack|The running software for the layers|The code, not the diagram|
+|Tunnelling|A packet carried inside another|Adds layers on purpose|
+|Multiplexing|Many conversations share one path|One job done by several layers|
+|Middleware|Software between programs|Lives above the transport|
+|Abstraction|Hiding details behind a simple face|The general idea behind layers|
+The unit names are also easy to confuse. A segment is the TCP unit and part of a stream; a datagram is one self-contained UDP or IP message; a packet is the IP unit; a frame lives on one link only.
+One message can become many segments, and one segment can carry parts of two messages. A datagram keeps its boundary: one send gives one receive, or nothing.
 ## 19
-Choose by what you must route on and how much you want to run. That is, start simple.
-|Situation|Good choice|Price|
-|One small site|A reverse proxy|One more part|
-|Several servers|Managed load balancer|Cloud cost|
-|Route by path|Layer 7|More processing|
-|Raw TCP or UDP|Layer 4|No content rules|
-|Many regions|Global plus local|Complexity and data copies|
-A sensible default is a managed layer 7 balancer with health checks. In other words, avoid running your own until you have a reason.
-Write down the timeouts at each layer. That is, mismatched values cause puzzling errors.
-Look at the choice again when traffic grows tenfold. That is, one balancer may then need to become several.
+Layering itself is a trade, and so is the layer you choose to work at. That is, every gain has a price.
+|Choice|Gain|Price|Pick it when|
+|Strict layers|Easy to change and test|Extra headers and copies|General systems|
+|Cross-layer shortcuts|More speed|Harder to change|Proven hot paths|
+|Layer 4 balancing|Fast, any protocol|Cannot read requests|Raw throughput matters|
+|Layer 7 balancing|Smart routing|More work, ends encryption|Route by path or user|
+|TCP|Every byte, in order|Delay when loss occurs|Data must be complete|
+|UDP|Newest value quickly|You handle loss|Freshness matters|
+|QUIC|Streams do not block each other|More processing|Many streams on one connection|
+Start with the simplest layer that can make the decision you need. For example, if you only need to spread connections, layer 4 is enough.
+The sensible default transport is TCP or a protocol built on it, unless you can say exactly why its guarantees hurt you. Write the reason down and measure before you switch.
 ## 20
-Almost every design interview includes this box. That is, say more than its name.
+Interviewers use layers to test whether you can place a component. That is, answer with what the part can see.
 |Question|Answer|
-|Layer 4 or layer 7?|Speed against content routing|
-|How is a dead server removed?|Repeated health checks|
-|Is the balancer a single point of failure?|Run a pair or a managed service|
-|What breaks with sticky sessions?|Even load and restarts|
-|Why consistent hashing?|Few keys move when servers change|
-A strong answer names the algorithm and why. For example, least connections for requests of very different lengths.
-Then say how servers stay stateless. That is, show where the session lives.
-If asked how to grow further, add layers. In other words, a global choice first, then a local one.
-Finish with one failure you would test, such as stopping a server.
+|What is encapsulation?|Each layer adds a header around the data from above|
+|At which layer is a router?|Layer 3, network|
+|At which layer is a switch?|Layer 2 usually; some also route|
+|What changes at each hop?|The frame and its MAC addresses|
+|TCP header size?|20 to 60 bytes|
+|UDP header size?|8 bytes|
+|How is a TCP connection identified?|Two addresses and two ports|
+A strong answer adds a consequence. For instance, say that because TCP is a byte stream the application must mark where its own messages end.
+If asked about OSI, say that it is a reference model and that the Internet runs TCP/IP.
+Practise drawing the seven rows from memory, top to bottom, with one protocol or device beside each.
 ## 21
-Test your memory. That is, cover the right column and answer.
+Answer aloud first. That is, speaking shows which level is still unclear.
 |Question|Answer|
-|Who does a reverse proxy act for?|The servers|
-|Which layer reads the path?|Layer 7|
-|What removes a failed server?|A health check|
-|Which rule suits long requests?|Least connections|
-|Where should sessions live?|In a shared store|
-If an answer was hard, reread step 4. In other words, follow one request from client to server.
-As practice, run the programs above, then add a fourth server and count how many users move.
-Then open the response headers of a few large sites. That is, look for signs of a proxy in front.
+|What is the name of data at the network layer?|Packet|
+|What is the name of data at the data link layer?|Frame|
+|Which layer encrypts and encodes in the OSI model?|Presentation, layer 6|
+|Which layer manages the dialogue?|Session, layer 5|
+|What does ack 1100 mean?|Byte 1100 is wanted next|
+|Which protocol number is UDP?|17|
+|Does a checksum stop attackers?|No|
+If one answer was hard, reread step 4 and step 8. In other words, follow one packet again.
+As a final exercise, change the flags value in headers.py to 0x02 and to 0x11 and predict the names before you run it.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
-- [1] NGINX documentation, HTTP Load Balancing.
-- [2] RFC 9110, HTTP Semantics, section on intermediaries, 2022.
-- [3] HAProxy documentation, Configuration Manual.
+- [1] A. S. Tanenbaum and D. Wetherall, Computer Networks, 5th edition, Pearson, 2011, chapter 1.
+- [2] J. Kurose and K. Ross, Computer Networking: A Top-Down Approach, 8th edition, Pearson.
+- [3] RFC 1122, Requirements for Internet Hosts: Communication Layers, 1989.
+- [4] W. Eddy, editor, RFC 9293, Transmission Control Protocol, 2022.
+- [5] RFC 791, Internet Protocol, 1981.
+- [6] ISO/IEC 7498-1, Open Systems Interconnection: Basic Reference Model.
+- [7] J. Iyengar and M. Thomson, RFC 9000, QUIC, 2021.
+- [8] V. Cerf and R. Kahn, A Protocol for Packet Network Intercommunication, IEEE Transactions on Communications, 1974.
+- [9] J. Postel, RFC 768, User Datagram Protocol, 1980.

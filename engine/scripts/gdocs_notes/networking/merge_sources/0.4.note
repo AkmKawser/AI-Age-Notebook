@@ -1,0 +1,331 @@
+TITLE: 0.4 Proxies, Load Balancing and Routing: Choosing Where Each Request Goes
+SUB: Networking, Intermediate. The middle machines that share work, hide servers and steer traffic.
+## 1
+In real life: a load balancer is usually software on a server, and sometimes a dedicated hardware appliance [1].
+One server can only do so much work. That is, at some point requests arrive faster than it can answer them.
+Adding a second server creates a new question. For example, which one should a user's browser contact?
+Servers also fail and are restarted for updates. Users must not notice either event.
+==A middle machine that receives every request and picks a healthy server solves both problems.== That is, clients see one address while many servers do the work.
+That middle machine can also check identity, encrypt, cache and record requests.
+If you do not understand this topic, adding servers may bring no extra speed, and one bad server may spoil one request in every few.
+@flow d1 | One front door and several servers
+  Users > One public address > Load balancer > A healthy server
+  how: Read from left to right.
+  desc: Users call one address. The load balancer receives the request and picks a working server. First, users never choose a server. Without it: each client would need the list and the health of all servers. Takeaway: hide many servers behind one door.
+## 2
+Think of the host at a busy restaurant. That is, guests arrive at one door and are led to tables.
+First, guests do not wander in search of a free table.
+Second, the host knows which waiters are busy.
+Third, if a waiter goes home, the host stops sending guests to that section.
+Fourth, a group that returns for dessert is taken to its own table.
+In other words, the host shares the work, skips what is unavailable and sometimes remembers you.
+@cols d2 | The restaurant host and the load balancer
+  Host: greets at one door; knows busy waiters; skips closed tables; seats returners together
+  Load balancer: listens on one address; tracks load; skips unhealthy servers; can keep a user on one server
+  how: Compare the two columns line by line.
+  desc: Each duty of the host has a matching duty of the load balancer. First, both decide at the door. Without it: some tables would be crowded and others empty. Takeaway: one chooser spreads the work.
+The analogy stops at one point. That is, a load balancer makes thousands of these choices each second.
+It can also read the order and send it to a special kitchen. For example, image requests may go to different servers.
+The host never cooks the food. That is, the balancer passes work on and does not do it.
+## 3
+Learn these words first [1] [2]. That is, configuration files use them.
+|Word|Plain meaning|Small example|
+|Proxy|A middle machine that acts for someone|Forwards your request|
+|Forward proxy|Acts for clients|An office web filter|
+|Reverse proxy|Acts for servers|A site's front server|
+|Backend|A server behind the proxy|An application server|
+|Health check|A test that a backend works|Ask for /health|
+|Sticky session|Keeping a user on one server|Same cart server|
+Layer 4 means working with addresses and ports. In other words, it moves connections without reading them.
+Layer 7 means working with the request itself. For example, it can route by path or header.
+An upstream is another word for the server behind a proxy. For example, configuration files often use it.
+TLS (the protocol that encrypts web traffic) is often ended at the proxy.
+## 4
+In real life: the proxy is a program that holds two connections, one to the client and one to the chosen server [2].
+Why this matters so much: this is the main tool for growing a service and keeping it available. Nearly every web design contains one.
+First, a reverse proxy stands in front of servers. It receives the client's connection and opens or reuses one to a backend. The backends can stay on a private network.
+Second, a load balancer is a reverse proxy, or a network device, whose job is to choose among backends.
+Third, at layer 4 the choice uses only addresses and ports. It is fast and works for any protocol, but it cannot see which page was asked for.
+Fourth, at layer 7 the balancer reads the request. ==A layer 7 balancer can route by host, path or header, because it understands the protocol.== That is, one address can serve several services. It usually ends TLS to do this.
+Fifth, a rule picks the server. Round robin takes turns. Least connections picks the least busy. A hash of the user or key keeps the same choice each time.
+Sixth, health checks remove failed servers. ==A balancer without health checks keeps sending requests to a dead server.== That is, the check is as important as the choice.
+Routing is the wider idea of choosing a path. Network routers choose the next hop for packets by address. A proxy chooses a server for requests by content and load. Note 0.0.13 covers network routing.
+The balancer itself must not be a single weak point. Teams run at least two, sharing an address, or use a cloud service that does this.
+What this is NOT: a load balancer does not make slow code fast. It only spreads requests. A shared slow database stays slow however many servers you add.
+* Balance connections at layer 4 for raw speed, and requests at layer 7 for control.
+@seq d3 | A request passing through a reverse proxy
+  actors: Client; Proxy; Server
+  0>1 GET /orders
+  1>2 GET /orders
+  2>1 200 and data
+  1>0 200 and data
+  how: Read from top to bottom.
+  desc: The client talks to the proxy. The proxy talks to a server and passes the reply back. First, there are two separate connections. Without it: the client would need the server's address. Takeaway: the proxy speaks for the servers.
+Latency (the time a request waits for its answer) rises a little with each extra hop.
+## 5
+We grow one application's front door. That is, each stage follows a new pain.
+Stage 1: one server faces the Internet. It is simple, and any restart is an outage.
+Stage 2: a reverse proxy is added to end TLS and serve static files.
+Stage 3: a second server is added, and the proxy shares requests between them.
+@flow d4 | Stages 1 to 3, adding a front door and a twin
+  One server > Add a reverse proxy > Add a second server
+  how: Read from left to right.
+  desc: First one server does everything. Then a proxy takes the edge work. Then a second server shares the load. First, the proxy made the third step easy. Without it: clients would need two addresses. Takeaway: put a door in front before you add rooms.
+Stage 4: the proxy becomes the weak point, so a second balancer is added that can take over the address.
+Stage 5: users spread across continents, so a global layer picks the region and a local balancer picks the server.
+@layers d5 | Stages 4 and 5, two balancers and two regions
+  Global: Choose a region by name or anycast
+  Region: Balancer pair; Balancer pair
+  Servers: Servers in region A; Servers in region B
+  how: Read from top to bottom.
+  desc: The first choice is the region. Inside it, a pair of balancers chooses a server. First, each layer survives a failure below it. Without it: one region outage would stop everything. Takeaway: balance at more than one level.
+## 6
+Traffic steering is a central part of high-level design. That is, it appears on almost every architecture picture.
+|Design level|What matters|Example question|
+|Requirements|Traffic and availability|How much downtime is allowed?|
+|High-level design (current focus)|Balancers and regions|How is traffic shared?|
+|Application architecture|Sessions and state|Can any server answer?|
+|Low-level design|Timeouts and retries|How long before giving up?|
+Sharing works best when servers keep no private state. For example, store sessions in a shared store, not in one server's memory.
+Then any server can take any request. In other words, you can add and remove servers freely.
+Draw both balancers or name the cloud service. That is, show that the front door has no single weak point.
+==Keep servers interchangeable, so that any of them can be removed at any time.== That is, the design then survives restarts.
+## 7
+These are the parts of a balanced service [1] [3]. That is, each has a clear duty.
+|Part|What it does|Example|If it fails|
+|Listener|Accepts connections|Port 443|Nobody can connect|
+|Routing rules|Match requests to groups|/api to one group|Wrong service answers|
+|Backend pool|The set of servers|Three app servers|Less capacity|
+|Algorithm|Picks within the pool|Least connections|Uneven load|
+|Health checker|Tests each server|Every five seconds|Errors reach users|
+A pool can have weights. For example, a larger server may receive twice as many requests.
+Connection draining lets a server finish its work before removal. In other words, updates happen without cut requests.
+@star d6 | What a load balancer does besides choosing
+  center: Load balancer
+  leaves: Ends TLS; Checks health; Limits rates; Keeps logs; Caches; Routes by path
+  how: Start in the middle and read each spoke.
+  desc: Because every request passes through it, the balancer is a handy place for shared duties. First, each duty saves work in the servers. Without it: every service would repeat them. Takeaway: put shared edge work at the door.
+@photo p1 | A real blade server, one of the machines behind one address
+  blade
+  how: Picture several boards like this sharing the work.
+  desc: A load balancer spreads requests over machines of this kind. First, users see one address and not the boards. Without it: one machine would carry everything. Takeaway: many machines, one front.
+## 8
+Follow one request through a layer 7 balancer. That is, watch each decision.
+Step 1: DNS gives the client the balancer's address.
+Step 2: the client connects and the balancer ends TLS.
+Step 3: it reads the host and path and picks a backend pool.
+Step 4: it picks a healthy server with the chosen rule.
+Step 5: it forwards the request, adding the client's address in a header.
+Step 6: it returns the reply and records the result and time.
+==The server sees the balancer's address unless the client address is passed along.== That is, logs and rate limits need that header, and it must be trusted only from your own proxy.
+@flow d7 | The decisions inside the balancer
+  Accept and decrypt > Match a rule > Pick healthy server > Forward > Record
+  how: Read from left to right.
+  desc: The request is received, matched, assigned, sent on and logged. First, health is checked before the choice. Without it: a failed server could be picked. Takeaway: each step narrows the destination.
+Each step can add a little delay. That is, measure the time at the balancer and at the server and compare.
+## 9
+An online shop launches a sale and adds three servers. That is, scaling under pressure.
+|Word you need|Meaning in this example|
+|Session|The shopper's login and cart|
+|Sticky|Always the same server|
+|Drain|Finish old work before removal|
+Step 1: each server kept carts in its own memory.
+Step 2: with sticky sessions, one server ended up with the heaviest shoppers.
+Step 3: when that server restarted, those carts vanished.
+Step 4: the team moved sessions into a shared store.
+Step 5: they switched to least connections and added health checks.
+Without it: extra servers sat idle while one struggled. With it: load spread evenly and restarts lost nothing.
+What to notice: First, state decided the result; that is, sticky sessions tied users to machines. Second, the algorithm matters; in other words, taking turns is not the same as equal load. Third, restarts are normal; by this I mean the design must expect them.
+@flow d8 | Moving state out of the servers
+  Cart in server memory > Uneven load > Restart loses carts > Shared session store > Any server works
+  how: Read from left to right.
+  desc: The problem starts with private memory. The shared store removes it. First, after the change servers are interchangeable. Without it: balancing stays uneven. Takeaway: stateless servers balance well.
+## 10
+You meet proxies in many places. That is, some are yours and some are not.
+|Proxy|Acts for|Typical job|
+|Office web proxy|Staff|Filtering and logging|
+|Reverse proxy|Your servers|TLS and routing|
+|Content delivery edge|Your site|Caching near users|
+|API gateway|Your services|Keys and rate limits|
+|Service mesh sidecar|One service|Secure internal calls|
+You can see hints of a proxy in response headers. For example, a Via or Server header may name it.
+An API gateway is a reverse proxy with extra duties for APIs. In other words, the line between them is about features.
+Check which of these sit in front of your own users. In other words, a request may pass several before it reaches your code.
+## 11
+Inside the balancer is a table of connections and a list of healthy servers. That is, two pieces of state.
+First, for each connection it remembers which backend was chosen.
+Second, a health checker marks a server down after several failures and up again after several successes.
+Third, consistent hashing maps keys to servers so that adding one moves only a small share of keys.
+Fourth, connections to backends are reused to avoid new handshakes.
+Fifth, network level balancers can answer the client directly from the backend, keeping the balancer light.
+==Requiring several failures before removal stops a server from flapping in and out.== By this I mean one slow reply should not eject it.
+Retries need care. For example, repeating a payment request without a key could charge twice.
+@flow d9 | How a failed server leaves and returns
+  Check fails > Fails again > Marked down > Checks succeed > Marked up
+  how: Read from left to right.
+  desc: One failure is not enough. After several, the server is removed. After several successes, it returns. First, this avoids quick switching. Without it: traffic would jump back and forth. Takeaway: decide health over several checks.
+## 12
+This program shows three ways to pick a server. That is, the rules are only a few lines each.
+```
+# pick.py
+import hashlib
+import itertools
+
+servers = ["a", "b", "c"]
+turn = itertools.cycle(servers)
+busy = {"a": 7, "b": 2, "c": 5}
+
+
+def by_hash(key):
+    number = int(hashlib.sha256(key.encode()).hexdigest(), 16)
+    return servers[number % len(servers)]
+
+
+print("round robin:", [next(turn) for _ in range(4)])
+print("least connections:", min(busy, key=busy.get))
+print("same user twice:", by_hash("user-7") == by_hash("user-7"))
+```
+Lines 6 and 15: round robin walks the list and starts again.
+Line 16: least connections picks the server with the smallest count.
+Lines 10 to 12 and 17: hashing gives the same key the same server.
+Using it: run python pick.py. It prints a, b, c, a, then b, then True.
+The simple hash has a weakness. For example, adding a fourth server would move most users, which consistent hashing avoids.
+@flow d10 | Three rules for the next request
+  Request arrives > Take turns > Or pick least busy > Or hash the user > Send
+  how: Read from left to right.
+  desc: One of the rules is chosen in advance. Each request is then assigned by it. First, each rule fits a different need. Without it: the choice would be random and uneven. Takeaway: pick the rule that matches your traffic.
+## 13
+Balancer faults affect many users at once. That is, test them on purpose.
+|What goes wrong|What you see|Safe reaction|
+|No health check|One in three requests fails|Add checks|
+|Check too shallow|Broken server marked healthy|Test a real dependency carefully|
+|Check too deep|All servers removed together|Keep checks light|
+|Timeouts too long|Requests pile up|Set sensible limits|
+|Retry storm|Load multiplies|Limit retries, add delay|
+==If the health check depends on a shared database, one database fault can remove every server.== That is, a partial failure becomes a total one.
+Stop one server during a load test. For example, users should see no errors or only a very brief blip.
+A small test can check that no traffic reaches a server marked down.
+```
+# test_health.py
+healthy = {"a": True, "b": False, "c": True}
+
+
+def choose(n):
+    alive = [s for s, ok in healthy.items() if ok]
+    if not alive:
+        raise RuntimeError("no healthy server")
+    return alive[n % len(alive)]
+
+
+assert "b" not in {choose(n) for n in range(100)}
+healthy.update(a=False, c=False)
+try:
+    choose(0)
+except RuntimeError as error:
+    print("handled:", error)
+```
+The last lines are the negative case: with no healthy server, the code must say so clearly.
+Also test the failure of one balancer. In other words, confirm that the second one takes over the address.
+Watch error rate and response time per server. That is, one bad server hides inside a good average.
+@flow d11 | Testing that a failed server is skipped
+  Send steady traffic > Stop one server > Checks fail > Server removed > Errors stop
+  how: Read from left to right.
+  desc: Traffic runs while one server is stopped. The checks notice and remove it. First, the gap between stop and removal is what users feel. Without it: you learn this during a real failure. Takeaway: rehearse the failure.
+## 14
+Large services balance in several layers. That is, each layer solves a different size of problem.
+First, DNS or anycast picks a region or a site.
+Second, a network layer balancer spreads connections across many proxies.
+Third, application layer proxies route each request to a service.
+Fourth, inside a cluster, sidecar proxies or libraries balance calls between services.
+Fifth, some systems pick two servers at random and use the less busy one, which works well with little shared state.
+==Choosing the better of two random servers avoids the pile-up that picking the best known one can cause.== That is, many balancers do not all rush the same target.
+Slow start gives a new server traffic gradually. For example, its caches can warm before it takes a full share.
+Overload protection may reject some requests early. In other words, serving most users well beats failing all of them.
+@cols d12 | Layer 4 and layer 7 balancing
+  Layer 4: sees addresses and ports; very fast; any protocol; no content rules
+  Layer 7: sees the request; routes by path; ends TLS; more processing
+  how: Compare the two columns.
+  desc: The left column moves connections. The right column understands requests. First, large systems often use both, one after the other. Without it: you would give up either speed or control. Takeaway: choose the layer by what the rule must read.
+## 15
+The names are plain. A proxy is someone who acts for another, and a load balancer balances load.
+Early sites in the 1990s shared traffic by giving one name several addresses. That spread requests but could not notice a dead server.
+|Year|What happened|Who or source|
+|1994|Early web caching proxies|CERN httpd and others|
+|1997|HTTP/1.1 defines proxies and gateways|RFC 2068|
+|2000|HAProxy development begins|Willy Tarreau|
+|2004|nginx first released|Igor Sysoev|
+|2016|Envoy released as open source|Lyft|
+Please verify dates in the listed sources before quoting them. In other words, treat the table as a guide.
+The word reverse marks the direction: it acts for servers, not for the people browsing.
+The HAProxy project began around 2000, and nginx was first released in 2004. The names of the two main jobs have not changed since.
+## 16
+Front door failures are wide and loud. That is, plan the response ahead.
+|Failure|Blast radius|How you notice|Recovery|
+|Balancer down|Everything behind it|All requests fail|Standby takes over|
+|All checks failing|Whole pool|Sudden total errors|Review the check|
+|Bad routing rule|One path|Errors on that path|Roll back|
+|Certificate expired at the edge|All HTTPS|Browser warnings|Renew|
+First, check whether one server or all are affected. Second, read the balancer's health page. Third, review recent configuration changes. Fourth, check the certificate.
+Keep configuration in version control. For example, a bad rule can then be rolled back in one step.
+Practise the switch to the standby balancer. For example, do it in quiet hours and measure how long users wait.
+## 17
+Beginners expect too much or too little from a balancer. That is, check these.
+|Mistake|Why it happens|What is true|
+|Two servers mean no downtime|Looks redundant|The balancer must be redundant too|
+|Round robin gives equal load|Equal counts|Requests differ in cost|
+|Sticky sessions are free|Easy to switch on|They unbalance and lose state|
+|A balancer fixes a slow database|More servers|The database is shared|
+|Health means the process runs|Simple check|It may not be able to serve|
+The fourth mistake wastes money. For example, ten application servers wait on the same slow query.
+In other words, find the bottleneck before you add machines.
+The third mistake surprises teams during updates. That is, users tied to a restarted server lose whatever it held.
+Write the answer to each of these in your design notes. For example, say where sessions live.
+## 18
+Several neighbours do related steering. That is, compare them.
+|Term|What it is|Difference|
+|DNS round robin|Several addresses for a name|No real health awareness|
+|Router|Forwards packets by address|Does not pick application servers|
+|Message queue|Holds work for workers|Workers pull when ready|
+|Content delivery network|Cached copies near users|Answers without the origin|
+A queue is often the better tool for slow jobs. For example, video conversion should wait in a queue, not behind a balancer.
+In other words, balance quick requests and queue long work.
+A router and a balancer often appear side by side. For example, the router brings packets to the site and the balancer picks the server.
+## 19
+Choose by what you must route on and how much you want to run. That is, start simple.
+|Situation|Good choice|Price|
+|One small site|A reverse proxy|One more part|
+|Several servers|Managed load balancer|Cloud cost|
+|Route by path|Layer 7|More processing|
+|Raw TCP or UDP|Layer 4|No content rules|
+|Many regions|Global plus local|Complexity and data copies|
+A sensible default is a managed layer 7 balancer with health checks. In other words, avoid running your own until you have a reason.
+Write down the timeouts at each layer. That is, mismatched values cause puzzling errors.
+Look at the choice again when traffic grows tenfold. That is, one balancer may then need to become several.
+## 20
+Almost every design interview includes this box. That is, say more than its name.
+|Question|Answer|
+|Layer 4 or layer 7?|Speed against content routing|
+|How is a dead server removed?|Repeated health checks|
+|Is the balancer a single point of failure?|Run a pair or a managed service|
+|What breaks with sticky sessions?|Even load and restarts|
+|Why consistent hashing?|Few keys move when servers change|
+A strong answer names the algorithm and why. For example, least connections for requests of very different lengths.
+Then say how servers stay stateless. That is, show where the session lives.
+If asked how to grow further, add layers. In other words, a global choice first, then a local one.
+Finish with one failure you would test, such as stopping a server.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|Who does a reverse proxy act for?|The servers|
+|Which layer reads the path?|Layer 7|
+|What removes a failed server?|A health check|
+|Which rule suits long requests?|Least connections|
+|Where should sessions live?|In a shared store|
+If an answer was hard, reread step 4. In other words, follow one request from client to server.
+As practice, run the programs above, then add a fourth server and count how many users move.
+Then open the response headers of a few large sites. That is, look for signs of a proxy in front.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] NGINX documentation, HTTP Load Balancing.
+- [2] RFC 9110, HTTP Semantics, section on intermediaries, 2022.
+- [3] HAProxy documentation, Configuration Manual.

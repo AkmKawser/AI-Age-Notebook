@@ -39,7 +39,8 @@ MASTER_OUTLINE_DOC_ID = "1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY"
 
 def networking_note_codes(folder: Path = NOTES_DIR) -> list[str]:
     """Codes of every written note: notes/*.note, plus notes built from note_<code>.py."""
-    codes = {p.stem for p in folder.glob("*.note")}
+    # merge_sources/ holds old notes that are still published until their merge is done
+    codes = {p.stem for p in [*folder.glob("*.note"), *folder.parent.glob("merge_sources/*.note")]}
     for p in folder.parent.glob("note_*.py"):
         match = re.fullmatch(r"note_(\d+(?:_\d+)+)", p.stem)
         if match:

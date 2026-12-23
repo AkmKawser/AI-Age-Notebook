@@ -1362,142 +1362,6 @@
    ]
   },
   {
-   "note": "0.0.4",
-   "key": "d1",
-   "kind": "cols",
-   "title": "One big program or separate layers",
-   "data": [
-    "One big program: every change touches all; faults hide anywhere; one maker does everything",
-    "Layers: change one level only; test level by level; many makers cooperate"
-   ]
-  },
-  {
-   "note": "0.0.4",
-   "key": "d2",
-   "kind": "seq",
-   "title": "A parcel passes through levels of handling",
-   "data": [
-    "actors: You; Post office; Truck; Friend",
-    "0>1 boxed gift with address",
-    "1>2 sack of parcels for one city",
-    "2>1 sack unloaded at the far office",
-    "1>3 parcel delivered",
-    "3>3 opens box, then wrapping"
-   ]
-  },
-  {
-   "note": "0.0.4",
-   "key": "d3",
-   "kind": "layers",
-   "title": "OSI seven layers beside TCP/IP",
-   "data": [
-    "Application side: OSI 7 6 5; TCP/IP Application",
-    "Transport: OSI 4; TCP, UDP",
-    "Network: OSI 3; IP",
-    "Link: OSI 2; Ethernet, Wi-Fi",
-    "Physical: OSI 1; signals"
-   ]
-  },
-  {
-   "note": "0.0.4",
-   "key": "d4",
-   "kind": "flow",
-   "title": "Stages 1 and 2, signals then frames",
-   "data": [
-    "Stage 1: bits on a wire > Stage 2: add MAC addresses > Frame: address, data, check"
-   ]
-  },
-  {
-   "note": "0.0.4",
-   "key": "d5",
-   "kind": "flow",
-   "title": "Stages 3 and 4, across networks and to the right program",
-   "data": [
-    "Add IP address: which machine > Routers forward by IP > Add port: which program > TCP: order and resend"
-   ]
-  },
-  {
-   "note": "0.0.4",
-   "key": "d6",
-   "kind": "star",
-   "title": "What one layer is made of",
-   "data": [
-    "center: One layer",
-    "leaves: Header it adds; Service it offers; Protocol with its peer; Interface below it"
-   ]
-  },
-  {
-   "note": "0.0.4",
-   "key": "d7",
-   "kind": "seq",
-   "title": "Down one stack, through a router, up another",
-   "data": [
-    "actors: Your laptop; Home router; Web server",
-    "0>0 wrap: HTTP, TCP, IP, frame",
-    "0>1 frame to the router",
-    "1>1 unwrap frame, read IP",
-    "1>2 new frame, same IP packet",
-    "2>2 unwrap all, read HTTP"
-   ]
-  },
-  {
-   "note": "0.0.4",
-   "key": "d8",
-   "kind": "down",
-   "title": "A page request going down the phone",
-   "data": [
-    "App: HTTP request > TLS: encrypt > TCP: number the segments > IP: add addresses > Wi-Fi: send radio frames"
-   ]
-  },
-  {
-   "note": "0.0.4",
-   "key": "p1",
-   "kind": "photo",
-   "title": "A real network card, where the lowest layers leave software",
-   "data": [
-    "nic"
-   ]
-  },
-  {
-   "note": "0.0.4",
-   "key": "d9",
-   "kind": "layers",
-   "title": "Where each layer usually runs",
-   "data": [
-    "Your program: application",
-    "Operating system: transport; network",
-    "Network card: link; physical"
-   ]
-  },
-  {
-   "note": "0.0.4",
-   "key": "d10",
-   "kind": "flow",
-   "title": "Order of wrapping and unwrapping",
-   "data": [
-    "Add TCP > Add IP > Add ETH > Remove ETH > Remove IP > Remove TCP"
-   ]
-  },
-  {
-   "note": "0.0.4",
-   "key": "d11",
-   "kind": "flow",
-   "title": "Bottom-up troubleshooting",
-   "data": [
-    "Link up? > Router reachable? > Far address reachable? > Port open? > Correct reply?"
-   ]
-  },
-  {
-   "note": "0.0.4",
-   "key": "d12",
-   "kind": "cols",
-   "title": "A plain packet and a tunnelled packet",
-   "data": [
-    "Plain: IP header; TCP header; data",
-    "Tunnelled: outer IP header; tunnel header; inner IP, TCP and data"
-   ]
-  },
-  {
    "note": "0.0.5",
    "key": "d1",
    "kind": "cols",
@@ -4905,127 +4769,185 @@
   {
    "note": "0.4",
    "key": "d1",
-   "kind": "flow",
-   "title": "One front door and several servers",
+   "kind": "cols",
+   "title": "One big program or separate layers",
    "data": [
-    "Users > One public address > Load balancer > A healthy server"
+    "One big program: every change touches all; faults hide anywhere; one maker does everything",
+    "Layers: change one level only; test level by level; many makers cooperate"
    ]
   },
   {
    "note": "0.4",
    "key": "d2",
-   "kind": "cols",
-   "title": "The restaurant host and the load balancer",
+   "kind": "seq",
+   "title": "A parcel passes through levels of handling",
    "data": [
-    "Host: greets at one door; knows busy waiters; skips closed tables; seats returners together",
-    "Load balancer: listens on one address; tracks load; skips unhealthy servers; can keep a user on one server"
+    "actors: You; Post office; Truck; Friend",
+    "0>1 boxed gift with address",
+    "1>2 sack of parcels for one city",
+    "2>1 sack unloaded at the far office",
+    "1>3 parcel delivered",
+    "3>3 opens box, then wrapping"
    ]
   },
   {
    "note": "0.4",
    "key": "d3",
-   "kind": "seq",
-   "title": "A request passing through a reverse proxy",
+   "kind": "layers",
+   "title": "The seven OSI layers, with data names, protocols, TCP/IP and devices",
    "data": [
-    "actors: Client; Proxy; Server",
-    "0>1 GET /orders",
-    "1>2 GET /orders",
-    "2>1 200 and data",
-    "1>0 200 and data"
+    "7 Application: Data (Message); HTTP, DNS; Application; Layer 7 firewall",
+    "6 Presentation: Data (Message); TLS, encoding; Application; End hosts",
+    "5 Session: Data (Message); Dialogue control; Application; End hosts",
+    "4 Transport: Segment; TCP, UDP; Transport; Firewall",
+    "3 Network: Packet; IP; Internet; Router, Firewall",
+    "2 Data link: Frame; Ethernet, Wi-Fi; Link; Switch",
+    "1 Physical: Bits; Cable, radio; Physical; Hub, Repeater"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "d13",
+   "kind": "layers",
+   "title": "The TCP header in rows of four bytes",
+   "data": [
+    "Bytes 0 to 3: source port; destination port",
+    "Bytes 4 to 7: sequence number",
+    "Bytes 8 to 11: acknowledgment number",
+    "Bytes 12 to 15: offset and flags; window",
+    "Bytes 16 to 19: checksum; urgent pointer"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "d14",
+   "kind": "layers",
+   "title": "The UDP header",
+   "data": [
+    "Bytes 0 to 3: source port; destination port",
+    "Bytes 4 to 7: length; checksum"
    ]
   },
   {
    "note": "0.4",
    "key": "d4",
    "kind": "flow",
-   "title": "Stages 1 to 3, adding a front door and a twin",
+   "title": "Stages 1 and 2, signals then frames",
    "data": [
-    "One server > Add a reverse proxy > Add a second server"
+    "Stage 1: bits on a wire > Stage 2: add MAC addresses > Frame: address, data, check"
    ]
   },
   {
    "note": "0.4",
    "key": "d5",
-   "kind": "layers",
-   "title": "Stages 4 and 5, two balancers and two regions",
+   "kind": "flow",
+   "title": "Stages 3 and 4, across networks and to the right program",
    "data": [
-    "Global: Choose a region by name or anycast",
-    "Region: Balancer pair; Balancer pair",
-    "Servers: Servers in region A; Servers in region B"
+    "Add IP address: which machine > Routers forward by IP > Add port: which program > TCP: order and resend"
    ]
   },
   {
    "note": "0.4",
    "key": "d6",
    "kind": "star",
-   "title": "What a load balancer does besides choosing",
+   "title": "What one layer is made of",
    "data": [
-    "center: Load balancer",
-    "leaves: Ends TLS; Checks health; Limits rates; Keeps logs; Caches; Routes by path"
+    "center: One layer",
+    "leaves: Header it adds; Service it offers; Protocol with its peer; Interface below it"
    ]
   },
   {
    "note": "0.4",
    "key": "p1",
    "kind": "photo",
-   "title": "A real blade server, one of the machines behind one address",
+   "title": "A real network card, where the lowest layers leave software",
    "data": [
-    "blade"
+    "nic"
    ]
   },
   {
    "note": "0.4",
    "key": "d7",
-   "kind": "flow",
-   "title": "The decisions inside the balancer",
+   "kind": "seq",
+   "title": "Down one stack, through a router, up another",
    "data": [
-    "Accept and decrypt > Match a rule > Pick healthy server > Forward > Record"
+    "actors: Your laptop; Home router; Web server",
+    "0>0 wrap: HTTP, TCP, IP, frame",
+    "0>1 frame to the router",
+    "1>1 unwrap frame, read IP",
+    "1>2 new frame, same IP packet",
+    "2>2 unwrap all, read HTTP"
    ]
   },
   {
    "note": "0.4",
    "key": "d8",
-   "kind": "flow",
-   "title": "Moving state out of the servers",
+   "kind": "seq",
+   "title": "Sequence and acknowledgment numbers",
    "data": [
-    "Cart in server memory > Uneven load > Restart loses carts > Shared session store > Any server works"
+    "actors: Client; Server",
+    "0>1 seq 1000, 100 bytes",
+    "1>0 ack 1100",
+    "1>0 seq 7000, 500 bytes",
+    "0>1 ack 7500"
    ]
   },
   {
    "note": "0.4",
    "key": "d9",
-   "kind": "flow",
-   "title": "How a failed server leaves and returns",
+   "kind": "down",
+   "title": "A page request going down the phone",
    "data": [
-    "Check fails > Fails again > Marked down > Checks succeed > Marked up"
+    "App: HTTP request > TLS: encrypt > TCP: number the segments > IP: add addresses > Wi-Fi: send radio frames"
    ]
   },
   {
    "note": "0.4",
    "key": "d10",
-   "kind": "flow",
-   "title": "Three rules for the next request",
+   "kind": "cols",
+   "title": "Choosing a transport",
    "data": [
-    "Request arrives > Take turns > Or pick least busy > Or hash the user > Send"
+    "All of it must arrive: firmware update; file; payment record; use TCP",
+    "Only the newest matters: sensor reading; live position; voice; use UDP"
    ]
   },
   {
    "note": "0.4",
    "key": "d11",
    "kind": "flow",
-   "title": "Testing that a failed server is skipped",
+   "title": "How the receiver dispatches",
    "data": [
-    "Send steady traffic > Stop one server > Checks fail > Server removed > Errors stop"
+    "Frame type > IP protocol field > Destination port > Socket > Program"
    ]
   },
   {
    "note": "0.4",
    "key": "d12",
-   "kind": "cols",
-   "title": "Layer 4 and layer 7 balancing",
+   "kind": "layers",
+   "title": "Where each layer usually runs",
    "data": [
-    "Layer 4: sees addresses and ports; very fast; any protocol; no content rules",
-    "Layer 7: sees the request; routes by path; ends TLS; more processing"
+    "Your program: application",
+    "Operating system: transport; network",
+    "Network card: link; physical"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "d15",
+   "kind": "flow",
+   "title": "Bottom-up troubleshooting",
+   "data": [
+    "Link up? > Router reachable? > Far address reachable? > Port open? > Correct reply?"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "d16",
+   "kind": "cols",
+   "title": "A plain packet and a tunnelled packet",
+   "data": [
+    "Plain: IP header; TCP header; data",
+    "Tunnelled: outer IP header; tunnel header; inner IP, TCP and data"
    ]
   },
   {
@@ -6623,164 +6545,6 @@
    "title": "Duplicate messages made harmless",
    "data": [
     "Message 41 arrives > Stored > Message 41 arrives again > Number already seen > Ignored"
-   ]
-  },
-  {
-   "note": "0.7",
-   "key": "d1",
-   "kind": "cols",
-   "title": "Raw bytes and layered bytes",
-   "data": [
-    "Raw bytes: no owner program; no order; no damage check; one design for everything",
-    "Layered bytes: ports name programs; sequence numbers give order; checksums find damage; each layer changes alone"
-   ]
-  },
-  {
-   "note": "0.7",
-   "key": "d2",
-   "kind": "seq",
-   "title": "Wrapping and unwrapping",
-   "data": [
-    "actors: Sender; Depot; Receiver",
-    "0>1 box with city address and depot tag",
-    "1>1 remove tag, add next tag",
-    "1>2 same box, new tag",
-    "2>2 open box, then envelope"
-   ]
-  },
-  {
-   "note": "0.7",
-   "key": "d3",
-   "kind": "layers",
-   "title": "The TCP header in rows of four bytes",
-   "data": [
-    "Bytes 0 to 3: source port; destination port",
-    "Bytes 4 to 7: sequence number",
-    "Bytes 8 to 11: acknowledgment number",
-    "Bytes 12 to 15: offset and flags; window",
-    "Bytes 16 to 19: checksum; urgent pointer"
-   ]
-  },
-  {
-   "note": "0.7",
-   "key": "d4",
-   "kind": "layers",
-   "title": "The UDP header",
-   "data": [
-    "Bytes 0 to 3: source port; destination port",
-    "Bytes 4 to 7: length; checksum"
-   ]
-  },
-  {
-   "note": "0.7",
-   "key": "d5",
-   "kind": "flow",
-   "title": "Stages 1 to 3, going down at the sender",
-   "data": [
-    "HTTP message > TCP header added > IP header added"
-   ]
-  },
-  {
-   "note": "0.7",
-   "key": "d6",
-   "kind": "flow",
-   "title": "Stages 4 and 5, across the network and up again",
-   "data": [
-    "Frame added > Router swaps frame > Receiver strips headers > Port selects program"
-   ]
-  },
-  {
-   "note": "0.7",
-   "key": "d7",
-   "kind": "star",
-   "title": "What a capture shows for one segment",
-   "data": [
-    "center: Captured frame",
-    "leaves: MAC addresses; IP addresses; Ports; Sequence numbers; Flags; Data length"
-   ]
-  },
-  {
-   "note": "0.7",
-   "key": "p1",
-   "kind": "photo",
-   "title": "A real network interface card, where frames enter and leave",
-   "data": [
-    "nic"
-   ]
-  },
-  {
-   "note": "0.7",
-   "key": "d8",
-   "kind": "seq",
-   "title": "Sequence and acknowledgment numbers",
-   "data": [
-    "actors: Client; Server",
-    "0>1 seq 1000, 100 bytes",
-    "1>0 ack 1100",
-    "1>0 seq 7000, 500 bytes",
-    "0>1 ack 7500"
-   ]
-  },
-  {
-   "note": "0.7",
-   "key": "d9",
-   "kind": "cols",
-   "title": "Choosing a transport",
-   "data": [
-    "All of it must arrive: firmware update; file; payment record; use TCP",
-    "Only the newest matters: sensor reading; live position; voice; use UDP"
-   ]
-  },
-  {
-   "note": "0.7",
-   "key": "d10",
-   "kind": "flow",
-   "title": "How the receiver dispatches",
-   "data": [
-    "Frame type > IP protocol field > Destination port > Socket > Program"
-   ]
-  },
-  {
-   "note": "0.7",
-   "key": "d11",
-   "kind": "cols",
-   "title": "Layer 4 and layer 7 devices",
-   "data": [
-    "Layer 4: reads addresses and ports; fast; cannot see the web path; one choice per connection",
-    "Layer 7: reads the request; slower; can route by path or header; needs decryption for HTTPS"
-   ]
-  },
-  {
-   "note": "0.7",
-   "key": "d12",
-   "kind": "flow",
-   "title": "What the parser does",
-   "data": [
-    "Read fixed bytes > Unpack numbers > Decode flag bits > Report fields"
-   ]
-  },
-  {
-   "note": "0.7",
-   "key": "d13f",
-   "kind": "layers",
-   "title": "How each failure shows up and what to do",
-   "data": [
-    "Data shorter than the header: Unpack error; Check length first",
-    "Offset below five: Impossible header; Reject the segment",
-    "Length field larger than data: Truncated datagram; Reject it",
-    "Unexpected options: Wrong data start; Use the offset, not a fixed 20",
-    "Bad checksum: Damaged bytes; Drop it"
-   ]
-  },
-  {
-   "note": "0.7",
-   "key": "d14f",
-   "kind": "layers",
-   "title": "Which record answers which question",
-   "data": [
-    "Flow log: addresses; ports",
-    "Proxy log: paths; status codes",
-    "Capture: headers; unencrypted data"
    ]
   },
   {
