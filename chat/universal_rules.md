@@ -35,7 +35,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55, Rule 70, Rule 72, Rule 81, Rule 84 |
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 74, Rule 75, Rule 83 |
-| D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71 |
+| D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71, Rule 111 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61, Rule 76, Rule 90 |
 | G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80, Rule 110 |
@@ -128,6 +128,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 84 | Automatic Retroactive Propagation of New Rules Across All Existing Notes | A |
 | 90 | Claude Also Syncs Its Own Project Changes to GitHub (Commit and Push Only Its Own Files) | F |
 | 110 | No Note Without the Rules Gate | G |
+| 111 | Real-World Photos Are Mandatory When They Exist | D |
 
 ---
 
@@ -1262,7 +1263,7 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 - **Directive**: Across **every type of study note written under System Design** (`0.FUNDAMENTALS`, `1.LLD`, `2.HLD`, architecture patterns, networking, OS, databases, APIs, SDLC, testing, or any other category—regardless of note format or length), right at the **very beginning** of the note (at the start of `1. Concept Buildup: From Zero to Scale` and `2. The concept in detail`, or the opening overview), whenever any system design element or concept is introduced, you MUST explicitly state:
   1. **What It Actually Is (Software vs. Hardware Identity)**: Clarify whether the element is **software** (a running program/process), **physical hardware / memory** (RAM, disk, NIC), or a **server/infrastructure node**—never leave beginners guessing whether a diagram box is a physical machine or a piece of code.
   2. **What It Is Physically Like in Real Life**: Describe its actual physical reality and how an engineer sees, runs, or touches it in production (e.g., a running Linux process listening on a TCP port, RAM chips inside a VM, a file on SSD, a Docker container, or a rack of servers in a cloud data center).
-  3. **Picture of It (added 2026-12-19)**: Every such description MUST come with an image placed right after it, with a centered italic caption (Rule 49, landscape size per item 6). Choose the source in this order: (a) **Hardware** (server, rack, RAM stick, SSD or disk, network cable, data center): find a real-life photo with a free licence (for example Wikimedia Commons or another source that allows reuse), keep the source and licence in the caption or the chat log, and insert it. If a real photo cannot be found or used, draw it yourself. (b) **Software** (program, process, VM, firewall rules, token, certificate file, index): a photo is impossible, so draw the picture yourself in the Alex Xu style with `alex_xu_diagrams.py` (Rules 34 and 47), showing the program inside the machine that runs it. Never insert an image whose licence does not allow reuse, and view every image before inserting it.
+  3. **Picture of It (added 2026-12-19)**: Every such description MUST come with an image placed right after it, with a centered italic caption (Rule 49, landscape size per item 6). Choose the source in this order: (a) **Hardware** (server, rack, RAM stick, SSD or disk, network cable, data center): add a real photo as **Rule 111** describes, with its credit. (b) **Software** (program, process, VM, firewall rules, token, certificate file, index): a photo is impossible, so draw the picture yourself in the Alex Xu style with `alex_xu_diagrams.py` (Rules 34 and 47), showing the program inside the machine that runs it. View every image before inserting it.
 - **Mandatory Examples to Follow**:
   - **Cache (Caching)**: Explicitly state upfront that a cache is **fast RAM memory** (data stored inside RAM chips via a server process like Redis or Memcached, rather than slow SSD/HDD disk)—and describe what it looks like in real life (a running in-memory key-value server process using the machine's RAM sticks).
   - **API Server**: Explicitly state upfront that an API Server is **software** (a backend program written in Go, Node.js, Python, Java, etc., listening on a port)—**not** a separate piece of physical hardware.
@@ -1473,3 +1474,13 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 ### Rule 109: Always Show a Progress Bar (Global, Every Project, Category A)
 
 - **Directive**: In every project and every Claude Code session, progress MUST be visible by default, without being asked. Keep the app task list (`update_plan`) current from the first tool call; any script that runs longer than a few seconds (renders, builds, uploads, batch edits) MUST print a progress bar with percent, count and ETA (for example `[##########----------] 50% (5/10) ETA 40s`); multi-step replies show a one-line bar such as `Progress [######----] 6/10 steps`. Also stored as a global rule in `~/.claude/CLAUDE.md`.
+
+
+### Rule 111: Real-World Photos Are Mandatory When They Exist (Category D)
+
+- **Directive (added 2026-12-23, set by the user)**: If a component, a product or anything else in a note has a real-world image, search Google for it and add the **real photo** to the note. Do this even when the image is copyrighted, and write the copyright credit with it. This replaces the free-licence-only photo condition that Rule 92 item 3 had.
+- **Credit line**: Right under the photo, write `Image credit: <owner or author>, <licence or "copyrighted">, <source page address>`.
+- **Format**: A photo follows the same size, caption, `How to read Diagram N:` and `Diagram N Description:` rules as a diagram (Rules 49, 88, 100).
+- **When nothing real exists** (a purely abstract idea or a piece of software): write one line starting `No real-world object:` and draw it instead.
+- **Gate**: `watch_rules_gate.py` blocks a note that has neither an `Image credit:` line nor a `No real-world object:` line.
+- **Scope**: Every new note, and existing notes whenever they are touched.
