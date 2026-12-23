@@ -197,8 +197,8 @@ print(parse_udp(udp))
 print(parse_tcp(tcp))
 ```
 Lines 4 to 6: the UDP header is four 2-byte numbers.
-Lines 8 to 14: the TCP header gives ports, numbers, header length and flags.
-Lines 16 to 19: two sample headers are built and parsed.
+Lines 8 to 13: the TCP header gives ports, numbers, header length and flags.
+Lines 15 to 18: two sample headers are built and parsed.
 Using it: run python headers.py. The TCP line shows a header of 20 bytes with SYN and ACK set. The exclamation mark means network byte order, where the most significant byte comes first.
 @flow d12 | What the parser does
   Read fixed bytes > Unpack numbers > Decode flag bits > Report fields

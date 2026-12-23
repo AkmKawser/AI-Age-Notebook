@@ -32,7 +32,7 @@ A careful buyer also keeps the address written down for next time. That is, a br
 Learn these words first [1] [2] [3]. That is, each was taught in an earlier note.
 |Word|Plain meaning|Small example|
 |URL|The address of a resource|https://example.com/page|
-|DNS|Turns names into addresses|A name to 93.184.216.34|
+|DNS|Turns names into addresses|A name to 203.0.113.7|
 |TCP|Reliable ordered bytes|The connection|
 |TLS|Encryption and identity|The padlock|
 |HTTP|Requests and responses|GET and 200|

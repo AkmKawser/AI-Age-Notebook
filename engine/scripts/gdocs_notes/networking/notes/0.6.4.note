@@ -179,9 +179,9 @@ def play(packets):
 arrived = [(1, "hel"), (3, "o th"), (2, "l"), (5, "ere")]
 print(play(arrived))
 ```
-Line 2: each packet is stored under its sequence number.
-Lines 4 and 5: the player walks the numbers in order.
-Line 5: a missing number is filled instead of awaited.
+Line 3: each packet is stored under its sequence number.
+Lines 5 and 6: the player walks the numbers in order.
+Line 6: a missing number is filled instead of awaited.
 Using it: run python jitter.py. It prints the pieces in order with one concealed gap.
 A real buffer plays by the clock, so it cannot wait for the whole stream. In other words, the program shows the ordering idea only.
 The real player hides a gap by stretching or repeating sound. That is, the listener rarely notices a single loss.

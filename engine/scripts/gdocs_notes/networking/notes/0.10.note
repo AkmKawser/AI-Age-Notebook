@@ -247,7 +247,7 @@ Keep a rollback ready that restores the old values with one command. In other wo
 ## 15
 NAPI entered Linux in the early 2000s, and eBPF grew from the older Berkeley Packet Filter. That is, the fast path evolved in steps. The packet filter name BPF comes from a 1993 paper [3]. Later came a 2005 book on Linux internals [6], the XDP paper of 2018 [5] and io_uring in 2019 [4].
 |Year|What happened|Who or source|
-|1992|BSD packet filter described|McCanne and Jacobson|
+|1993|BSD packet filter paper published|McCanne and Jacobson|
 |2002|epoll added to Linux|Kernel developers|
 |2014|Extended BPF merged|A. Starovoitov and others|
 |2019|io_uring released|J. Axboe|

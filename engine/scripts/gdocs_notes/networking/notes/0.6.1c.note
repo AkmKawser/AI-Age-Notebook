@@ -246,7 +246,7 @@ Metrics replace captures for daily work. That is, count open streams, send lag a
 The name server-sent events says exactly what happens: the server sends events. The word chunk is ordinary English for a piece.
 The idea was specified as part of HTML, and the feature is used through the EventSource object [1].
 |Year|What happened|Who or source|
-|1999|HTTP/1.1 chunked encoding standardised|RFC 2616|
+|1997|HTTP/1.1 chunked encoding standardised|RFC 2068|
 |2006|Early browser experiment with server events|Opera|
 |2015|Server-sent events published as a W3C recommendation|W3C|
 |2022|HTTP/1.1 refreshed|RFC 9112 [3]|
