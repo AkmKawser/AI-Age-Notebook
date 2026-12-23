@@ -14,7 +14,7 @@ If you do not understand this topic, a video feature may work in your office and
   desc: First the two sides are introduced. Then a route through their routers is found. Then sound and picture flow. First, each step has its own protocol. Without it: the call fails at that step. Takeaway: separate setting up from talking.
 ## 2
 Think of arranging to meet a friend in a large city. That is, you talk first and travel second.
-First, a mutual friend passes a message: "Sam wants to meet, here is how to reach Sam."
+First, a mutual friend passes on the news that Sam wants to meet, and how to reach Sam.
 Second, each of you lists the ways to get to you, such as your flat, a nearby cafe or a post box.
 Third, you try the ways one by one until one works.
 Fourth, you then talk directly and the mutual friend steps away.
@@ -39,6 +39,7 @@ Learn these words first [1] [2] [3]. That is, the standards are full of short na
 |ICE|The method that tries all paths|Picks the best one|
 A candidate is one possible address where a side might be reached. For example, each device usually has several.
 SIP (Session Initiation Protocol) is a signalling language used by telephone systems [2]. In other words, it rings, answers and hangs up.
+Learn which of these your own code must handle.
 ## 4
 In real life: the browser does the media work itself, in software, while your server only helps the two sides meet [4].
 Why this matters so much: live media breaks the habits you learned from web requests. It also has real server costs that appear only when direct connections fail.
@@ -62,6 +63,7 @@ What this is NOT: WebRTC is not a server that hosts meetings, and it is not a si
   0>2 checks, then media flows
   how: Read from top to bottom.
   desc: The server carries the offer and the answer. The last step goes straight between the two people. First, the server never needs to carry the media. Without it: every call would cost server bandwidth. Takeaway: the introducer steps away.
+It helps to keep the two kinds of traffic apart in your mind. Signalling messages are few, small and must all arrive. That is, they suit TCP. Media packets are many, steady and time bound.
 ## 5
 We grow one company's help-desk calling feature. That is, each stage meets a real obstacle.
 Stage 1: two laptops on the same office network connect using their local addresses. It works at once.
@@ -148,6 +150,7 @@ You meet these protocols in any product with live voice or video. That is, far b
 |Cloud gaming|Low delay media over UDP|Very tight budget|
 The data channel of WebRTC sends ordinary data between peers. For example, a game can send moves with or without resending lost ones.
 In Chrome you can inspect a live call on the internal WebRTC page. In other words, you can see which candidate pair won.
+Each row has a different delay budget.
 ## 11
 Inside the call, a few mechanisms fight the network. That is, they cope with loss and uneven delay.
 First, the jitter buffer holds packets briefly and plays them in order.
@@ -271,6 +274,7 @@ Several technologies also move live or near live data. That is, compare their de
 |Phone network|Low|Dedicated telephone rules|
 They are often combined. For example, speakers join by WebRTC and the audience watches a streamed copy.
 In other words, choose by who needs to talk back. A listener does not need a two way channel.
+Ask how late a viewer may be. That is, the answer usually picks the technology before anything else does.
 ## 19
 Choose the design by group size and delay. That is, start with the users.
 |Situation|Good choice|Price|
@@ -281,6 +285,7 @@ Choose the design by group size and delay. That is, start with the users.
 |Chat or presence only|WebSocket|No media|
 A sensible first step is a managed calling service. In other words, run your own media servers only when cost or control requires it.
 State what you record and who may see it. That is, calls carry personal data.
+Then plan the fallback. For example, when video cannot be sustained, keep the voice and show a clear message.
 ## 20
 Interviewers ask this to test your grasp of real time. That is, explain why speed beats completeness.
 |Question|Answer|
@@ -291,6 +296,7 @@ Interviewers ask this to test your grasp of real time. That is, explain why spee
 |How do group calls scale?|With a forwarding server|
 A strong answer separates signalling from media. For example, your server handles the first and may never see the second.
 Then estimate relay bandwidth. That is, show the calls, the bitrate and the share that relays.
+If asked why not TCP, describe the wait after a loss. In other words, show that one late packet would hold back the newer ones.
 ## 21
 Test your memory. That is, cover the right column and answer.
 |Question|Answer|
@@ -301,6 +307,7 @@ Test your memory. That is, cover the right column and answer.
 |Why does mesh fail for large groups?|Each person uploads too many copies|
 If an answer was hard, reread step 4. In other words, draw the two people, the server between them and the two paths.
 As practice, run the jitter program and add a duplicated packet. Then explain what should happen to it.
+Then try a call between your phone on mobile data and your computer at home. That is, see for yourself whether it connects.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
 - [1] RFC 3550, RTP: A Transport Protocol for Real-Time Applications, 2003.
