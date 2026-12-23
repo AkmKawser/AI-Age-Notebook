@@ -30,7 +30,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1]))
 import full_lib  # noqa: E402
 import watch_rules_gate as gate  # noqa: E402
-from alex_nodes import badge, column, tier, wrap  # noqa: E402
+from alex_nodes import badge, column, spokes, tier, wrap  # noqa: E402
 from note_0_0_1 import arr, box, note  # noqa: E402
 
 HEADS = ["The problem it solves", "Real-life analogy", "Before you start: the basics", "The concept in detail",
@@ -128,12 +128,7 @@ def star(lines):
     spots = {3: [(160, 150), (840, 150), (500, 465)], 4: [(160, 150), (840, 150), (160, 445), (840, 445)],
              5: [(500, 108), (850, 235), (730, 455), (270, 455), (150, 235)],
              6: [(170, 130), (830, 130), (860, 305), (830, 465), (170, 465), (140, 305)]}[len(leaves)]
-    out = ""
-    for x, y in spots:  # the spoke stops short of both icons
-        dx, dy = x - 500, y - 300
-        cut = 82 / max(1.0, (dx * dx + dy * dy) ** 0.5)
-        out += (f'<line x1="{500 + dx * cut:.0f}" y1="{300 + dy * cut:.0f}" x2="{x - dx * cut:.0f}" y2="{y - dy * cut:.0f}" '
-                f'stroke="#2F6690" stroke-width="1.8"/>')
+    out = spokes((500, 300), spots)
     out += box(500, 300, center, 240, 124)
     for (x, y), t in zip(spots, leaves):
         out += box(x, y, t, 220, 108)

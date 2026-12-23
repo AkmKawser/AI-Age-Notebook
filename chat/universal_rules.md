@@ -131,7 +131,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 111 | Real-World Photos Are Mandatory When They Exist | D |
 | 112 | Always Delete Duplicate Files | A |
 | 113 | Every diagram follows the Alex Xu book pattern | D |
-| 114 | Every new icon is stored and reused | G |
+| 114 | Everything newly drawn is stored and reused | G |
 
 ---
 
@@ -1002,7 +1002,7 @@ _All background file watchers, auto-HITL triggers, and automated post-edit audit
 | **GitHub Auto-Push Watcher** | [`engine/scripts/watch_github_autopush.py`](../engine/scripts/watch_github_autopush.py) | Watches the entire repository for any non-ignored file updates, waits for edits to settle (`15s`), auto-commits, pulls with rebase, and pushes to `origin/main`. | Background: `pythonw engine/scripts/watch_github_autopush.py` (or `--once`) | Rule 77 |
 | **Note Quality Gate** | [`engine/scripts/gdocs_notes/note_quality_gate.py`](../engine/scripts/gdocs_notes/note_quality_gate.py) | Pre-flight (`22`-step + `In real life:` Rule 92/93) and post-publish live verifier (PDF `Landscape` `MediaBox`, `<=411x288pt` images, `648pt` tables). | `python engine/scripts/gdocs_notes/note_quality_gate.py --doc DOC_ID --all-tabs` | Rule 94 |
 | **Universal Rules Gate & Watcher** | [`engine/scripts/watch_rules_gate.py`](../engine/scripts/watch_rules_gate.py) | Watches `chat/universal_rules.md`, cancels old passes when it changes, flags rules that have no check yet, and blocks unread or unchecked note uploads through Claude Code hooks. | Background: `pythonw engine/scripts/watch_rules_gate.py --watch`; Note check: `python engine/scripts/watch_rules_gate.py check NOTE.docx --type concept` | Rule 75, Rule 110 |
-| **Icon Store Watcher** | [`engine/scripts/watch_icons.py`](../engine/scripts/watch_icons.py) | Watches the diagram library and `engine/diagram_style/icons/`; saves every new icon, updates the style guide and gallery, and reports shapes drawn outside the library. | Background: `pythonw engine/scripts/watch_icons.py --watch`; Check: `python engine/scripts/watch_icons.py check` | Rule 113, Rule 114 |
+| **Diagram Store Watcher** | [`engine/scripts/watch_diagram_store.py`](../engine/scripts/watch_diagram_store.py) | Watches the diagram libraries, the icon folder and the note sources; stores every new icon, shape and diagram, updates the style guide, gallery and `store.json`, and reports shapes drawn outside the library. | Background: `pythonw engine/scripts/watch_diagram_store.py --watch`; Search: `python engine/scripts/watch_diagram_store.py find WORD` | Rule 113, Rule 114 |
 
 - **Naming**: Every watcher file is named `watch_<what_it_watches>.py`, so that it can be recognised as a watcher from its name.
 - **Mandatory Practice**: Whenever a new watcher or auto-checker script is created in `engine/scripts/`, add a row for it here under Category G in the same session.
@@ -1519,11 +1519,10 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 
 ---
 
-### Rule 114: Every new icon is stored and reused (added 2026-12-23)
+### Rule 114: Everything newly drawn is stored and reused (added 2026-12-23)
 
-- **Directive (set by the user)**: When a diagram needs an icon that does not exist yet and one is drawn, it is saved permanently. The next time the same thing appears, that saved icon is used again.
-- **Where**: draw it in `ICONS` in `engine/scripts/alex_xu_patterns.py`, in the Rule 113 style. Never draw a shape inside a note builder.
-- **Store**: `engine/diagram_style/icons/<name>.svg`, one file per icon. The library loads every file in that folder.
-- **Automation**: the watcher `engine/scripts/watch_icons.py` saves each new icon to the store, lists it in `ALEX_XU_STYLE.md` and redraws `gallery.png`. The rules gate fails a note while an icon is unsaved or a builder draws its own shape.
-- **Before drawing**: look in the store and the gallery first, and reuse what is there.
-
+- **Directive (set by the user)**: The book does not have every icon or diagram we need. Whatever the agent draws itself (an icon, a shape, a layout or a whole diagram) is saved in the diagram store, and the next time something of that type is needed it is taken from the store.
+- **Search first**: run `python engine/scripts/watch_diagram_store.py find WORD` before drawing anything new, and reuse what it returns.
+- **Where to draw a new thing**: in `engine/scripts/alex_xu_patterns.py` (icons in `ICONS`, shapes and layouts as functions with a one-line meaning), in the Rule 113 style. Never draw a shape inside a note builder.
+- **The store**: `engine/diagram_style/icons/<name>.svg` (one file per icon, loaded back by the library), and `engine/diagram_style/store.json` (the index of every icon, shape and diagram, with each diagram's source text).
+- **Automation**: the watcher `engine/scripts/watch_diagram_store.py` saves what is new, updates `ALEX_XU_STYLE.md`, `gallery.png` and `store.json`. The rules gate fails a note while anything is unstored or a builder draws its own shape.

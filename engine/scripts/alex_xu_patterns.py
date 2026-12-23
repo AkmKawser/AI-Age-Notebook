@@ -196,6 +196,34 @@ def icon(kind, cx, cy, scale=1.0):
     return f'<g transform="translate({cx},{cy}) scale({scale})">{ICONS[kind]}</g>'
 
 
+def comparison_column(cx, top, width, height, icon_svg, heading, points):
+    """One side of a comparison: dashed cyan group, icon, bold heading lines, then short point lines.
+
+    heading is a list of lines; points is a list of lists of lines. icon_svg is centred at (cx, top + 44).
+    """
+    out = (f'<rect x="{cx - width / 2}" y="{top}" width="{width}" height="{height}" rx="22" fill="none" '
+           f'stroke="{CYAN}" stroke-width="1.6" stroke-dasharray="7 5"/>') + icon_svg
+    out += "".join(ax._text(cx, top + 94 + i * 23, s, 20, weight=700) for i, s in enumerate(heading))
+    y = top + 102 + 23 * len(heading)
+    for lines in points:
+        for line in lines:
+            out += ax._text(cx, y, line, 17)
+            y += 22
+        y += 8
+    return out
+
+
+def spokes(centre, spots, cut=82):
+    """Thin lines of a centre-and-parts figure; each line stops short of both icons."""
+    out = ""
+    for x, y in spots:
+        dx, dy = x - centre[0], y - centre[1]
+        k = cut / max(1.0, (dx * dx + dy * dy) ** 0.5)
+        out += (f'<line x1="{centre[0] + dx * k:.0f}" y1="{centre[1] + dy * k:.0f}" x2="{x - dx * k:.0f}" '
+                f'y2="{y - dy * k:.0f}" stroke="{BLUE}" stroke-width="1.8"/>')
+    return out
+
+
 def gallery(path: Path) -> None:
     """Draw one sample of every shape so the style can be checked by eye."""
     from playwright.sync_api import sync_playwright

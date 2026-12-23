@@ -1,0 +1,4172 @@
+{
+ "icons": [
+  "app",
+  "bits",
+  "building",
+  "cable",
+  "card",
+  "certificate",
+  "chart",
+  "chip",
+  "clock",
+  "cloud",
+  "code",
+  "desktop",
+  "disk",
+  "document",
+  "firewall",
+  "gateway",
+  "gear",
+  "hub",
+  "key",
+  "laptop",
+  "layers",
+  "lock",
+  "ok",
+  "packet",
+  "person",
+  "phone",
+  "port",
+  "question",
+  "retry",
+  "router",
+  "search",
+  "switch",
+  "table",
+  "warning",
+  "wave",
+  "wifi"
+ ],
+ "shapes": {
+  "alex_xu_diagrams.wrap_svg(body_svg: 'str', w: 'int' = 1024, h: 'int' = 620, title: 'str' = '') -> 'str'": "Wrap SVG elements on a crisp #FFFFFF canvas with optional title.",
+  "alex_xu_diagrams.tier_box(x: 'float', y: 'float', w: 'float', h: 'float', label: 'str' = '', stroke: 'str' = '#55B7D9', fill: 'str' = 'none', dashed: 'bool' = True, label_pos: 'str' = 'bottom') -> 'str'": "Thin dashed rounded tier (Web tier, Data tier). label_pos: bottom, top or right (outside, as in Fig 1-11).",
+  "alex_xu_diagrams.user_box(cx: 'float', cy: 'float', show_browser: 'bool' = True, show_mobile: 'bool' = True, show_tv: 'bool' = False, label: 'str' = 'User') -> 'str'": "Thin cyan User box, name at top left, laptop and phone drawn as black outlines.",
+  "alex_xu_diagrams.dns_icon(cx: 'float', cy: 'float', label: 'str' = 'DNS', sublabel: 'str' = '') -> 'str'": "Open line globe with a large DNS word across it.",
+  "alex_xu_diagrams.server_icon(cx: 'float', cy: 'float', label: 'str' = 'Web server', sublabel: 'str' = '') -> 'str'": "Flat green server tower with white slots.",
+  "alex_xu_diagrams.server_cluster_icon(cx: 'float', cy: 'float', label: 'str' = 'API servers') -> 'str'": "Three server towers in a small dashed box.",
+  "alex_xu_diagrams.load_balancer_icon(cx: 'float', cy: 'float', label: 'str' = 'Load balancer') -> 'str'": "Blue tapered block with one arrow splitting into three.",
+  "alex_xu_diagrams.db_icon(cx: 'float', cy: 'float', label: 'str' = 'Database', sublabel: 'str' = '') -> 'str'": "Royal-blue 3D cylinder database icon.",
+  "alex_xu_diagrams.nosql_icon(cx: 'float', cy: 'float', label: 'str' = 'NoSQL', sublabel: 'str' = '') -> 'str'": "Indigo 3D cylinder with { } badge for NoSQL stores.",
+  "alex_xu_diagrams.cache_icon(cx: 'float', cy: 'float', label: 'str' = 'Cache', sublabel: 'str' = '') -> 'str'": "Blue rounded square with the word CACHE at the top.",
+  "alex_xu_diagrams.cache_cluster_icon(cx: 'float', cy: 'float', label: 'str' = 'Metadata Cache') -> 'str'": "Three overlapping CACHE squares inside a thin box.",
+  "alex_xu_diagrams.db_cluster_icon(cx: 'float', cy: 'float', label: 'str' = 'Metadata DB') -> 'str'": "Stacked 3-cylinder DB cluster inside rounded container (Fig 11-4, 14-5, 15-7).",
+  "alex_xu_diagrams.graph_db_icon(cx: 'float', cy: 'float', label: 'str' = 'Graph DB') -> 'str'": "White cylinder with a 3-node graph emblem inside (Fig 11-4).",
+  "alex_xu_diagrams.bucket_icon(cx: 'float', cy: 'float', label: 'str' = 'Cloud storage') -> 'str'": "Green S3 / Object / Blob storage bucket with geometric shapes (Fig 14-5, 15-7, 15-11).",
+  "alex_xu_diagrams.cdn_icon(cx: 'float', cy: 'float', label: 'str' = 'CDN') -> 'str'": "Pale cyan cloud with a white lightning bolt.",
+  "alex_xu_diagrams.mq_icon(cx: 'float', cy: 'float', label: 'str' = 'Message Queue') -> 'str'": "Teal-bordered Message Queue box containing 3 envelope icons.",
+  "alex_xu_diagrams.service_box(cx: 'float', cy: 'float', label: 'str', w: 'float' = 136, h: 'float' = 52, fill: 'str' = '#FFFFFF', stroke: 'str' = '#3FB0CE', text_color: 'str' = '#111111') -> 'str'": "Clean rounded service node (Post Service, Fanout Service, Preprocessor, etc.).",
+  "alex_xu_diagrams.barrier_box(cx: 'float', cy: 'float', h: 'float' = 170, label: 'str' = 'Rate limiter') -> 'str'": "Tall vertical middleware barrier bar (Fig 4-2, 4-3).",
+  "alex_xu_diagrams.hex_node(cx: 'float', cy: 'float', label: 'str', r: 'float' = 42) -> 'str'": "Teal-outlined hexagon service node (Fig 4-15).",
+  "alex_xu_diagrams.flowchart_diamond(cx: 'float', cy: 'float', label: 'str', rx: 'float' = 58, ry: 'float' = 34) -> 'str'": "Teal-outlined decision diamond (Fig 8-5).",
+  "alex_xu_diagrams.flowchart_terminal(cx: 'float', cy: 'float', label: 'str', r: 'float' = 28) -> 'str'": "Green-outlined start/end terminal circle (Fig 8-5).",
+  "alex_xu_diagrams.tools_box(cx: 'float', cy: 'float', items: 'str | Sequence[str]' = ('Logging', 'Metrics', 'Monitoring', 'Automation'), title: 'str' = 'Tools') -> 'str'": "Purple-bordered Tools box listing observability and automation items.",
+  "alex_xu_diagrams.hash_ring(cx: 'float', cy: 'float', radius: 'float' = 150, servers: 'Sequence[Tuple[float, str, str]]' = ((35, 's0', '#A78BFA'), (135, 's1', '#2DD4BF'), (225, 's2', '#F472B6'), (315, 's3', '#FBBF24')), keys: 'Sequence[Tuple[float, str]]' = ((0, 'k0'), (95, 'k1'), (185, 'k2'), (270, 'k3'))) -> 'str'": "Consistent Hashing Ring matching Chapter 5 (Figures 5-6 through 5-12).",
+  "alex_xu_diagrams.sequence_diagram(actors: 'Sequence[str]', messages: 'Sequence[Tuple[int, int, str, str]]', w: 'int' = 920, h: 'int' = 520, title: 'str' = '') -> 'Tuple[str, int, int]'": "Sequence diagram matching Chapter 12 (Client <-> Server lifelines).",
+  "alex_xu_diagrams.slot_queue(cx: 'float', cy: 'float', slots: 'int' = 6, filled: 'int' = 0, label: 'str' = '', vertical: 'bool' = False) -> 'str'": "Queue drawn as joined slots, filled ones in pale blue (Fig 4-7, Fig 9-7).",
+  "alex_xu_diagrams.token_stack(cx: 'float', cy: 'float', count: 'int' = 3, label: 'str' = '', color: 'str' = '#A9C4E8') -> 'str'": "Small request or token squares inside a dashed holder (Fig 4-7).",
+  "alex_xu_diagrams.table_card(cx: 'float', top: 'float', title: 'str', rows: 'Sequence[Tuple[str, str]]', w: 'float' = 250) -> 'str'": "Schema card: blue title bar, then field name on the left and type on the right (Fig 12-9).",
+  "alex_xu_diagrams.plain_box(cx: 'float', cy: 'float', label: 'str', w: 'float' = 130, h: 'float' = 34, color: 'str' = '#111111') -> 'str'": "Thin rounded box for algorithm steps and flow walkthroughs (Fig 4-14); \"\\n\" splits lines.",
+  "alex_xu_diagrams.tree_node(cx: 'float', cy: 'float', label: 'str', r: 'float' = 20, filled: 'bool' = False) -> 'str'": "Round node for tries and trees (Chapter 13).",
+  "alex_xu_diagrams.note_text(x: 'float', y: 'float', text: 'str', color: 'str' = '#111111', size: 'float' = 14, anchor: 'str' = 'middle') -> 'str'": "Free annotation, for example the red \"Counter should be: 5\" of Fig 4-14, or \"...\" between repeats.",
+  "alex_xu_diagrams.step_badge(cx: 'float', cy: 'float', num: 'int', color: 'str' = '#2F6690') -> 'str'": "Thin outline circle with a black number, as the book prints its steps. color is ignored.",
+  "alex_xu_diagrams.arrow(x1: 'float', y1: 'float', x2: 'float', y2: 'float', label: 'str' = '', color: 'str' = '#2F6690', dashed: 'bool' = False, bidirectional: 'bool' = False, step: 'int | None' = None, error_x: 'bool' = False, label_dx: 'float' = 0, label_dy: 'float' = -12) -> 'str'": "Thin straight arrow, plain black label, outline step circle, optional red rejection X.",
+  "alex_xu_diagrams.elbow_arrow(points: 'Sequence[Tuple[float, float]]', label: 'str' = '', color: 'str' = '#2F6690', dashed: 'bool' = False, label_pos: 'Tuple[float, float] | None' = None) -> 'str'": "Orthogonal multi-segment elbow polyline arrow (used in Fig 11-4, 14-5, 15-11).",
+  "alex_xu_diagrams.bridge_badge(cx: 'float', cy: 'float', direction: 'str', folder_label: 'str', detail: 'str' = '', w: 'float' = 152, h: 'float' = 54) -> 'str'": "Dashed external Cross-Topic Bridge badge (Rule 97 Tier 1: 'in' / 'out').",
+  "alex_xu_diagrams.render_alex_xu_specs(specs: 'Iterable[Tuple[str, Tuple[str, int, int]]]', out_dir: 'Path') -> 'None'": "Render (filename, (svg_str, width, height)) pairs to Retina PNGs (Rule 49).",
+  "alex_xu_patterns.box(cx, cy, label, w=130, h=40, current=False, color='#3FB0CE')": "The book's ordinary component: white, thin cyan edge. current=True is the highlighted stage (solid blue).",
+  "alex_xu_patterns.pipeline(x, cy, stages, current=None, gap=160)": "A row of stages; the same figure is repeated with one stage highlighted each time it is explained.",
+  "alex_xu_patterns.tinted(svg, color)": "Recolour a server icon: the book uses purple for chat servers and orange for upload modules.",
+  "alex_xu_patterns.area(x, y, w, h, label='', dead=False)": "Data centre or region: pale grey, dashed cyan edge. dead=True fades it (outage).",
+  "alex_xu_patterns.mark(cx, cy, ok=True, r=8)": "Green tick or red cross beside an allowed or rejected step.",
+  "alex_xu_patterns.actor(cx, cy, label)": "Stick figure, used for two users changing the same thing.",
+  "alex_xu_patterns.bit_fields(x, y, fields)": "Binary layout with one colour per field, a bracket and the field name under it.",
+  "alex_xu_patterns.activation_sequence(x, y, actors, messages, gap=170, step_h=38)": "Sequence diagram: boxed actors, dashed lifelines, thin activation bars, numbered messages.",
+  "alex_xu_patterns.versus(x, y, w, h, left_title, right_title)": "Frame of a side-by-side comparison; draw the two pictures inside each half.",
+  "alex_xu_patterns.icon(kind, cx, cy, scale=1.0)": "One flat icon from ICONS, centred on (cx, cy).",
+  "alex_xu_patterns.comparison_column(cx, top, width, height, icon_svg, heading, points)": "One side of a comparison: dashed cyan group, icon, bold heading lines, then short point lines.",
+  "alex_xu_patterns.spokes(centre, spots, cut=82)": "Thin lines of a centre-and-parts figure; each line stops short of both icons.",
+  "alex_xu_patterns.gallery(path: pathlib.Path) -> None": "Draw one sample of every shape so the style can be checked by eye."
+ },
+ "diagrams": [
+  {
+   "note": "0.0.10",
+   "key": "d1",
+   "kind": "cols",
+   "title": "Without translation and with it",
+   "data": [
+    "Without: one public address per device; addresses run out; devices directly reachable; no table needed",
+    "With: one public address shared; private ranges reused; inbound blocked by default; a translation table"
+   ]
+  },
+  {
+   "note": "0.0.10",
+   "key": "d2",
+   "kind": "seq",
+   "title": "A company switchboard as a translator",
+   "data": [
+    "actors: Extension 204; Switchboard; Supplier",
+    "0>1 call the supplier",
+    "1>2 caller shown: company number",
+    "2>1 answer on the same line",
+    "1>0 routed to extension 204"
+   ]
+  },
+  {
+   "note": "0.0.10",
+   "key": "d3",
+   "kind": "seq",
+   "title": "One request through a translating router",
+   "data": [
+    "actors: Laptop; Router; Web server",
+    "0>1 from 192.168.1.23 port 51000",
+    "1>2 from 203.0.113.7 port 40001",
+    "2>1 reply to 203.0.113.7 port 40001",
+    "1>0 to 192.168.1.23 port 51000"
+   ]
+  },
+  {
+   "note": "0.0.10",
+   "key": "d4",
+   "kind": "layers",
+   "title": "Who sees which address",
+   "data": [
+    "Inside the home: 192.168.1.23; private; only local",
+    "At the router: both addresses; keeps the table",
+    "On the Internet: 203.0.113.7; public; shared by the house"
+   ]
+  },
+  {
+   "note": "0.0.10",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, sharing and publishing",
+   "data": [
+    "One device > Share by ports > Forward one port > Reach a chosen machine"
+   ]
+  },
+  {
+   "note": "0.0.10",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, translation in the cloud",
+   "data": [
+    "Private servers > NAT gateway for outbound > Ports run short > Add addresses or gateways"
+   ]
+  },
+  {
+   "note": "0.0.10",
+   "key": "d7",
+   "kind": "star",
+   "title": "What one table entry records",
+   "data": [
+    "center: Table entry",
+    "leaves: Protocol; Private address and port; Public address and port; Remote address and port; Expiry timer"
+   ]
+  },
+  {
+   "note": "0.0.10",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real home router, where translation usually happens",
+   "data": [
+    "router"
+   ]
+  },
+  {
+   "note": "0.0.10",
+   "key": "d8",
+   "kind": "seq",
+   "title": "Two laptops share one address",
+   "data": [
+    "actors: Laptop A; Laptop B; Router",
+    "0>2 from A port 50000",
+    "1>2 from B port 50000",
+    "2>0 reply for public 40001",
+    "2>1 reply for public 40002"
+   ]
+  },
+  {
+   "note": "0.0.10",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Why a quiet connection dies",
+   "data": [
+    "Open connection > Long quiet > Entry removed > Next send fails > Keepalive prevents it"
+   ]
+  },
+  {
+   "note": "0.0.10",
+   "key": "d10",
+   "kind": "flow",
+   "title": "The path of an outbound packet",
+   "data": [
+    "Packet arrives > Look up table > New entry and port > Rewrite header > Send out"
+   ]
+  },
+  {
+   "note": "0.0.10",
+   "key": "d11",
+   "kind": "cols",
+   "title": "Source and destination translation",
+   "data": [
+    "SNAT: changes the sender; used for going out; chosen automatically; hides private hosts",
+    "DNAT: changes the receiver; used for coming in; configured as a rule; publishes a service"
+   ]
+  },
+  {
+   "note": "0.0.10",
+   "key": "d12",
+   "kind": "flow",
+   "title": "What the simulation does on each packet",
+   "data": [
+    "Outbound flow > Already mapped > Reuse port > Inbound port > Look up or drop"
+   ]
+  },
+  {
+   "note": "0.0.11",
+   "key": "d1",
+   "kind": "cols",
+   "title": "What a router needs and what a link allows",
+   "data": [
+    "Header: destination; source; hop limit; protocol inside",
+    "Link: largest frame; set per network type; cannot be exceeded; may differ along the path"
+   ]
+  },
+  {
+   "note": "0.0.11",
+   "key": "d2",
+   "kind": "seq",
+   "title": "A narrow doorway and a note back",
+   "data": [
+    "actors: Sender; Depot; Receiver",
+    "0>1 large parcel, do not split",
+    "1>0 too wide, door is 1400",
+    "0>1 smaller parcels",
+    "1>2 parcels delivered"
+   ]
+  },
+  {
+   "note": "0.0.11",
+   "key": "d3",
+   "kind": "layers",
+   "title": "The main fields of an IPv4 header",
+   "data": [
+    "About the packet: version; header length; total length; class",
+    "For splitting: identification; flags; fragment offset",
+    "For the journey: TTL; protocol; checksum",
+    "Addresses: source address; destination address"
+   ]
+  },
+  {
+   "note": "0.0.11",
+   "key": "d4",
+   "kind": "flow",
+   "title": "What a router does with one packet",
+   "data": [
+    "Receive > Check TTL > Find the route > Compare size with MTU > Forward or report"
+   ]
+  },
+  {
+   "note": "0.0.11",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, meeting a smaller link",
+   "data": [
+    "Full size packets > Smaller link appears > Router reports limit > Sender shrinks"
+   ]
+  },
+  {
+   "note": "0.0.11",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, tunnels and the black hole",
+   "data": [
+    "Tunnel adds headers > Less room for data > Report blocked > Large transfers hang"
+   ]
+  },
+  {
+   "note": "0.0.11",
+   "key": "d7",
+   "kind": "star",
+   "title": "What the MTU affects",
+   "data": [
+    "center: MTU",
+    "leaves: TCP segment size; UDP message size; Tunnel overhead; Fragmentation; Throughput"
+   ]
+  },
+  {
+   "note": "0.0.11",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real router, which lowers the TTL on every hop",
+   "data": [
+    "router"
+   ]
+  },
+  {
+   "note": "0.0.11",
+   "key": "d8",
+   "kind": "layers",
+   "title": "One packet becomes three fragments",
+   "data": [
+    "Original: 20 header; 3980 data",
+    "Fragment 1: 20 header; 1480 data; offset 0",
+    "Fragment 2: 20 header; 1480 data; offset 185",
+    "Fragment 3: 20 header; 1020 data; offset 370"
+   ]
+  },
+  {
+   "note": "0.0.11",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Finding the largest size that passes",
+   "data": [
+    "Ping 1472 > Fails > Try smaller > Passes > Add 28 bytes"
+   ]
+  },
+  {
+   "note": "0.0.11",
+   "key": "d10",
+   "kind": "flow",
+   "title": "How a sender settles on a size",
+   "data": [
+    "Start with link MTU > Send with DF > Warning or silence > Lower or probe > Keep the value"
+   ]
+  },
+  {
+   "note": "0.0.11",
+   "key": "d11",
+   "kind": "cols",
+   "title": "Fragmentation and segmentation",
+   "data": [
+    "Fragmentation: done by IP; splits a packet; rebuilt at destination; loses everything if one is lost",
+    "Segmentation: done by TCP; splits a stream; each part acknowledged; resends only the lost part"
+   ]
+  },
+  {
+   "note": "0.0.11",
+   "key": "d12",
+   "kind": "flow",
+   "title": "The loop inside the function",
+   "data": [
+    "Data left > Take up to the room > Record offset > More left > Stop when none"
+   ]
+  },
+  {
+   "note": "0.0.12",
+   "key": "d1",
+   "kind": "cols",
+   "title": "What changes from IPv4 to IPv6",
+   "data": [
+    "IPv4: 32-bit address; broadcast; ARP; translation common",
+    "IPv6: 128-bit address; multicast; neighbor discovery; translation rarely needed"
+   ]
+  },
+  {
+   "note": "0.0.12",
+   "key": "d2",
+   "kind": "seq",
+   "title": "A new office taking a district prefix",
+   "data": [
+    "actors: New office; District post; Neighbour",
+    "0>1 is there a district office?",
+    "1>0 prefix is 2001:db8:1:1",
+    "0>2 does anyone use this number?",
+    "2>0 silence, so it is free"
+   ]
+  },
+  {
+   "note": "0.0.12",
+   "key": "d3",
+   "kind": "flow",
+   "title": "How a long address is shortened",
+   "data": [
+    "Full eight groups > Drop leading zeros > Replace one zero run > Short form"
+   ]
+  },
+  {
+   "note": "0.0.12",
+   "key": "d4",
+   "kind": "layers",
+   "title": "Kinds of address by reach",
+   "data": [
+    "One machine: loopback ::1",
+    "One link: link-local fe80",
+    "One organisation: unique local fd",
+    "The whole Internet: global unicast 2001"
+   ]
+  },
+  {
+   "note": "0.0.12",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, self-configuration",
+   "data": [
+    "Link-local created > Router advertisement > Build global address > Check for duplicates"
+   ]
+  },
+  {
+   "note": "0.0.12",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, living with both versions",
+   "data": [
+    "Dual stack > Try both, fastest wins > IPv6-only network > Translate for old sites"
+   ]
+  },
+  {
+   "note": "0.0.12",
+   "key": "d7",
+   "kind": "star",
+   "title": "What a router advertisement carries",
+   "data": [
+    "center: Advertisement",
+    "leaves: Prefix; Default router; Lifetime; Address method flags; MTU"
+   ]
+  },
+  {
+   "note": "0.0.12",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real router that would send these advertisements",
+   "data": [
+    "router"
+   ]
+  },
+  {
+   "note": "0.0.12",
+   "key": "d8",
+   "kind": "seq",
+   "title": "Joining an IPv6 link",
+   "data": [
+    "actors: Laptop; Router; Other hosts",
+    "0>2 is my link-local address used?",
+    "0>1 router solicitation",
+    "1>0 advertisement with prefix",
+    "0>2 is my new address used?"
+   ]
+  },
+  {
+   "note": "0.0.12",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Why a broken IPv6 path feels slow",
+   "data": [
+    "Look up both records > Try IPv6 > No answer > Fall back > Load on IPv4"
+   ]
+  },
+  {
+   "note": "0.0.12",
+   "key": "d10",
+   "kind": "flow",
+   "title": "The life of an IPv6 address",
+   "data": [
+    "Tentative > Check duplicates > Preferred > Deprecated > Removed"
+   ]
+  },
+  {
+   "note": "0.0.12",
+   "key": "d11",
+   "kind": "cols",
+   "title": "Two ways to get an IPv6 address",
+   "data": [
+    "SLAAC: router announces prefix; host builds the rest; no server list; simple",
+    "DHCPv6: server assigns address; central record; more control; more setup"
+   ]
+  },
+  {
+   "note": "0.0.12",
+   "key": "d12",
+   "kind": "flow",
+   "title": "Cutting a site prefix into subnets",
+   "data": [
+    "Provider gives /48 > Count the free bits > 16 bits for subnets > Each subnet a /64"
+   ]
+  },
+  {
+   "note": "0.0.13",
+   "key": "d1",
+   "kind": "cols",
+   "title": "Typed routes and learned routes",
+   "data": [
+    "Static: typed by a person; does not change itself; simple to read; fine for small networks",
+    "Dynamic: learned from neighbours; reacts to failure; needs a protocol; fits large networks"
+   ]
+  },
+  {
+   "note": "0.0.13",
+   "key": "d2",
+   "kind": "seq",
+   "title": "A bridge closes and signs change",
+   "data": [
+    "actors: Inspector A; Junction; Inspector B",
+    "0>2 the bridge is closed",
+    "2>1 change the sign",
+    "0>1 new road is longer but open"
+   ]
+  },
+  {
+   "note": "0.0.13",
+   "key": "d3",
+   "kind": "flow",
+   "title": "How a router chooses a route",
+   "data": [
+    "All matching blocks > Longest prefix > Preferred source > Lowest metric > Install the route"
+   ]
+  },
+  {
+   "note": "0.0.13",
+   "key": "d4",
+   "kind": "cols",
+   "title": "Link state and distance vector",
+   "data": [
+    "Link state: floods link information; every router maps the area; computes paths; fast to react",
+    "Distance vector: tells neighbours distances; no full map; learns by rumour; slower"
+   ]
+  },
+  {
+   "note": "0.0.13",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, from one default to many static",
+   "data": [
+    "One default route > Two sites static > Many sites static > Errors and slow repair"
+   ]
+  },
+  {
+   "note": "0.0.13",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, self-repair and two providers",
+   "data": [
+    "Run OSPF inside > Reroute on failure > Add second provider > Announce with BGP"
+   ]
+  },
+  {
+   "note": "0.0.13",
+   "key": "d7",
+   "kind": "star",
+   "title": "What a BGP announcement carries",
+   "data": [
+    "center: Announcement",
+    "leaves: Prefix; Next hop; AS path; Preference values; Communities"
+   ]
+  },
+  {
+   "note": "0.0.13",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real router, where routes are stored",
+   "data": [
+    "router"
+   ]
+  },
+  {
+   "note": "0.0.13",
+   "key": "d8",
+   "kind": "seq",
+   "title": "A packet crossing three networks",
+   "data": [
+    "actors: Your provider; Exchange point; Server network",
+    "0>1 packet toward server",
+    "1>2 handed to next system",
+    "2>0 reply by its own route"
+   ]
+  },
+  {
+   "note": "0.0.13",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Finding why a path is long",
+   "data": [
+    "Measure delay > Run traceroute > Find the networks > Check peering > Move closer"
+   ]
+  },
+  {
+   "note": "0.0.13",
+   "key": "d10",
+   "kind": "flow",
+   "title": "After a link fails",
+   "data": [
+    "Neighbour silent > Tell the others > Recalculate > Update forwarding > Traffic returns"
+   ]
+  },
+  {
+   "note": "0.0.13",
+   "key": "d11",
+   "kind": "cols",
+   "title": "Control plane and forwarding plane",
+   "data": [
+    "Control: runs protocols; builds the table; slow path; software",
+    "Forwarding: moves packets; uses the chosen table; fast path; often hardware"
+   ]
+  },
+  {
+   "note": "0.0.13",
+   "key": "d12",
+   "kind": "flow",
+   "title": "The steps of the shortest path code",
+   "data": [
+    "Start at A > Take nearest node > Try its neighbours > Keep cheaper paths > Repeat"
+   ]
+  },
+  {
+   "note": "0.0.2",
+   "key": "d1",
+   "kind": "flow",
+   "title": "What the three kinds of path look like",
+   "data": [
+    "Copper cable: electric pulses > Glass fibre: flashes of light > Radio antenna: waves in air",
+    "bottom: Same bits, three physical forms"
+   ]
+  },
+  {
+   "note": "0.0.2",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real Ethernet cable and plug",
+   "data": [
+    "rj45"
+   ]
+  },
+  {
+   "note": "0.0.2",
+   "key": "p2",
+   "kind": "photo",
+   "title": "A real reel of optical fibre cable",
+   "data": [
+    "fibre"
+   ]
+  },
+  {
+   "note": "0.0.2",
+   "key": "d2",
+   "kind": "seq",
+   "title": "Turning bits into a signal and back",
+   "data": [
+    "actors: Sender card; The wire; Receiver card",
+    "0>1 bits 1 0 1 1 become pulses",
+    "1>2 pulses arrive, a little weaker",
+    "2>2 rebuild bits 1 0 1 1"
+   ]
+  },
+  {
+   "note": "0.0.2",
+   "key": "d3",
+   "kind": "cols",
+   "title": "Road words and network words",
+   "data": [
+    "Road: number of lanes; length of the road; traffic jam; lost van; uneven arrivals",
+    "Network: bandwidth; latency; congestion; packet loss; jitter"
+   ]
+  },
+  {
+   "note": "0.0.2",
+   "key": "d4",
+   "kind": "flow",
+   "title": "From bits to signal to bits",
+   "data": [
+    "Bits > Encoder > Medium > Decoder > Bits",
+    "edges: group; send; arrive; read",
+    "bottom: Noise and distance attack the middle step"
+   ]
+  },
+  {
+   "note": "0.0.2",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stage 1, one wire and two voltage levels",
+   "data": [
+    "Sender: high = 1, low = 0 > Short wire > Receiver"
+   ]
+  },
+  {
+   "note": "0.0.2",
+   "key": "d6",
+   "kind": "cols",
+   "title": "What each stage fixes",
+   "data": [
+    "Short wire: cheap and simple; fails over distance",
+    "Twisted copper: resists noise; reaches about 100 m",
+    "Glass fibre: reaches many kilometres; ignores electrical noise",
+    "Radio: needs no cable; shares the air"
+   ]
+  },
+  {
+   "note": "0.0.2",
+   "key": "p3",
+   "kind": "photo",
+   "title": "A real network card",
+   "data": [
+    "nic"
+   ]
+  },
+  {
+   "note": "0.0.2",
+   "key": "d7",
+   "kind": "down",
+   "title": "The journey of one block across a link",
+   "data": [
+    "Driver hands over bytes > Card adds a start pattern > Card encodes and sends > Signal crosses the medium > Far card decodes and checks"
+   ]
+  },
+  {
+   "note": "0.0.2",
+   "key": "d8",
+   "kind": "seq",
+   "title": "One second of speech in a video call",
+   "data": [
+    "actors: Your laptop; Network; Friend's laptop",
+    "0>1 packets leave every 20 ms",
+    "1>2 arrive 40, 70, 45 ms later",
+    "2>2 buffer evens them out",
+    "2>2 play smooth audio"
+   ]
+  },
+  {
+   "note": "0.0.2",
+   "key": "d9",
+   "kind": "flow",
+   "title": "What the card and system report",
+   "data": [
+    "Cable plugged in > Speed negotiated > Frames sent > Errors counted > You read the counters"
+   ]
+  },
+  {
+   "note": "0.0.2",
+   "key": "d10",
+   "kind": "seq",
+   "title": "What the script times",
+   "data": [
+    "actors: Your script; Server",
+    "0>1 start clock, ask to connect",
+    "1>0 server says yes",
+    "0>0 stop clock",
+    "0>0 repeat 5 times"
+   ]
+  },
+  {
+   "note": "0.0.2",
+   "key": "d11",
+   "kind": "flow",
+   "title": "Finding the weak link",
+   "data": [
+    "Check lights and cable > Check link speed > Ping your router > Ping far host > Compare numbers"
+   ]
+  },
+  {
+   "note": "0.0.2",
+   "key": "d12",
+   "kind": "cols",
+   "title": "Two delays for a 1 MB file sent 6,000 km",
+   "data": [
+    "Push the bits (transmission): 8 megabits; at 100 Mbps; = 80 ms",
+    "Cross the distance (propagation): 6,000 km; at 200 km per ms; = 30 ms",
+    "bottom: A faster link shrinks only the left column"
+   ]
+  },
+  {
+   "note": "0.0.2",
+   "key": "d13",
+   "kind": "flow",
+   "title": "A cut cable and the second route",
+   "data": [
+    "Users > Route A: cut > Route B: separate trench > Data centre",
+    "bottom: Redundancy is only real if the paths do not share a weak point"
+   ]
+  },
+  {
+   "note": "0.0.3",
+   "key": "d1",
+   "kind": "cols",
+   "title": "A working cable is not yet a conversation",
+   "data": [
+    "Without rules: no start or end; both talk at once; errors go unnoticed",
+    "With a protocol: clear message borders; take turns; errors are detected"
+   ]
+  },
+  {
+   "note": "0.0.3",
+   "key": "d2",
+   "kind": "seq",
+   "title": "A booking call is a protocol",
+   "data": [
+    "actors: You; Restaurant",
+    "0>1 Hello, I want a table",
+    "1>0 Sure, which day and how many?",
+    "0>1 Friday, four people",
+    "1>0 Confirmed, Friday, four",
+    "0>1 Thank you, goodbye"
+   ]
+  },
+  {
+   "note": "0.0.3",
+   "key": "d3",
+   "kind": "layers",
+   "title": "Who writes which rules",
+   "data": [
+    "Web pages: W3C; HTML, CSS",
+    "Internet: IETF; IP, TCP, HTTP",
+    "Local network: IEEE; Ethernet, Wi-Fi",
+    "Reference model: ISO; OSI layers"
+   ]
+  },
+  {
+   "note": "0.0.3",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Stage 1, raw bytes with no rules",
+   "data": [
+    "Sender writes HELLOBYE > Network > Receiver: one word or two?"
+   ]
+  },
+  {
+   "note": "0.0.3",
+   "key": "d5",
+   "kind": "flow",
+   "title": "What each new rule repairs",
+   "data": [
+    "Borders: add length > Damage: add checksum > Loss: add reply and retry > Versions: add version number"
+   ]
+  },
+  {
+   "note": "0.0.3",
+   "key": "d6",
+   "kind": "seq",
+   "title": "A request and a reply with a lost message",
+   "data": [
+    "actors: Client; Server",
+    "0>1 request: give me page 7",
+    "1>0 reply is lost",
+    "0>0 timer expires",
+    "0>1 request again",
+    "1>0 reply arrives"
+   ]
+  },
+  {
+   "note": "0.0.3",
+   "key": "d7",
+   "kind": "down",
+   "title": "One email, four protocols jobs",
+   "data": [
+    "Your mail app > Your provider (SMTP) > DNS: where is their server? > Their server (SMTP) > Friend reads (IMAP)"
+   ]
+  },
+  {
+   "note": "0.0.3",
+   "key": "d8",
+   "kind": "layers",
+   "title": "What one web request really sends",
+   "data": [
+    "Your code: get the page",
+    "Library: HTTP request",
+    "Security: TLS handshake; encryption",
+    "Kernel: TCP handshake; resends",
+    "Network card: frames; signals"
+   ]
+  },
+  {
+   "note": "0.0.3",
+   "key": "d9",
+   "kind": "flow",
+   "title": "How a framed message is read",
+   "data": [
+    "Read 4 bytes: the length > Wait until that many arrive > Take the message > Keep the leftover"
+   ]
+  },
+  {
+   "note": "0.0.3",
+   "key": "d10",
+   "kind": "flow",
+   "title": "Handling an incoming message safely",
+   "data": [
+    "Read header > Size allowed? > All bytes here? > Valid content? > Act once"
+   ]
+  },
+  {
+   "note": "0.0.3",
+   "key": "d11",
+   "kind": "cols",
+   "title": "Text and binary protocols",
+   "data": [
+    "Text protocol: readable by people; easy to debug; larger on the wire",
+    "Binary protocol: compact; fast to parse; needs a tool to read"
+   ]
+  },
+  {
+   "note": "0.0.3",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real early packet router, the IMP of 1969",
+   "data": [
+    "imp"
+   ]
+  },
+  {
+   "note": "0.0.3",
+   "key": "d12",
+   "kind": "flow",
+   "title": "A retry storm and its cure",
+   "data": [
+    "Server slows > Clients retry at once > Load doubles > Cure: wait longer each time > Server recovers"
+   ]
+  },
+  {
+   "note": "0.0.4",
+   "key": "d1",
+   "kind": "cols",
+   "title": "One big program or separate layers",
+   "data": [
+    "One big program: every change touches all; faults hide anywhere; one maker does everything",
+    "Layers: change one level only; test level by level; many makers cooperate"
+   ]
+  },
+  {
+   "note": "0.0.4",
+   "key": "d2",
+   "kind": "seq",
+   "title": "A parcel passes through levels of handling",
+   "data": [
+    "actors: You; Post office; Truck; Friend",
+    "0>1 boxed gift with address",
+    "1>2 sack of parcels for one city",
+    "2>1 sack unloaded at the far office",
+    "1>3 parcel delivered",
+    "3>3 opens box, then wrapping"
+   ]
+  },
+  {
+   "note": "0.0.4",
+   "key": "d3",
+   "kind": "layers",
+   "title": "OSI seven layers beside TCP/IP",
+   "data": [
+    "Application side: OSI 7 6 5; TCP/IP Application",
+    "Transport: OSI 4; TCP, UDP",
+    "Network: OSI 3; IP",
+    "Link: OSI 2; Ethernet, Wi-Fi",
+    "Physical: OSI 1; signals"
+   ]
+  },
+  {
+   "note": "0.0.4",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Stages 1 and 2, signals then frames",
+   "data": [
+    "Stage 1: bits on a wire > Stage 2: add MAC addresses > Frame: address, data, check"
+   ]
+  },
+  {
+   "note": "0.0.4",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 3 and 4, across networks and to the right program",
+   "data": [
+    "Add IP address: which machine > Routers forward by IP > Add port: which program > TCP: order and resend"
+   ]
+  },
+  {
+   "note": "0.0.4",
+   "key": "d6",
+   "kind": "star",
+   "title": "What one layer is made of",
+   "data": [
+    "center: One layer",
+    "leaves: Header it adds; Service it offers; Protocol with its peer; Interface below it"
+   ]
+  },
+  {
+   "note": "0.0.4",
+   "key": "d7",
+   "kind": "seq",
+   "title": "Down one stack, through a router, up another",
+   "data": [
+    "actors: Your laptop; Home router; Web server",
+    "0>0 wrap: HTTP, TCP, IP, frame",
+    "0>1 frame to the router",
+    "1>1 unwrap frame, read IP",
+    "1>2 new frame, same IP packet",
+    "2>2 unwrap all, read HTTP"
+   ]
+  },
+  {
+   "note": "0.0.4",
+   "key": "d8",
+   "kind": "down",
+   "title": "A page request going down the phone",
+   "data": [
+    "App: HTTP request > TLS: encrypt > TCP: number the segments > IP: add addresses > Wi-Fi: send radio frames"
+   ]
+  },
+  {
+   "note": "0.0.4",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real network card, where the lowest layers leave software",
+   "data": [
+    "nic"
+   ]
+  },
+  {
+   "note": "0.0.4",
+   "key": "d9",
+   "kind": "layers",
+   "title": "Where each layer usually runs",
+   "data": [
+    "Your program: application",
+    "Operating system: transport; network",
+    "Network card: link; physical"
+   ]
+  },
+  {
+   "note": "0.0.4",
+   "key": "d10",
+   "kind": "flow",
+   "title": "Order of wrapping and unwrapping",
+   "data": [
+    "Add TCP > Add IP > Add ETH > Remove ETH > Remove IP > Remove TCP"
+   ]
+  },
+  {
+   "note": "0.0.4",
+   "key": "d11",
+   "kind": "flow",
+   "title": "Bottom-up troubleshooting",
+   "data": [
+    "Link up? > Router reachable? > Far address reachable? > Port open? > Correct reply?"
+   ]
+  },
+  {
+   "note": "0.0.4",
+   "key": "d12",
+   "kind": "cols",
+   "title": "A plain packet and a tunnelled packet",
+   "data": [
+    "Plain: IP header; TCP header; data",
+    "Tunnelled: outer IP header; tunnel header; inner IP, TCP and data"
+   ]
+  },
+  {
+   "note": "0.0.5",
+   "key": "d1",
+   "kind": "cols",
+   "title": "Direct wires or a central box",
+   "data": [
+    "Direct wires: 10 machines need 45 cables; adding one means many new cables; faults are hard to trace",
+    "Central box: 10 machines need 10 cables; adding one needs one cable; one port shows the fault"
+   ]
+  },
+  {
+   "note": "0.0.5",
+   "key": "d2",
+   "kind": "star",
+   "title": "A post system as network devices",
+   "data": [
+    "center: Your message",
+    "leaves: Letter slot: network card; Noticeboard: hub; Porter: switch; Post office: router; Gate guard: firewall"
+   ]
+  },
+  {
+   "note": "0.0.5",
+   "key": "d3",
+   "kind": "layers",
+   "title": "What each device reads",
+   "data": [
+    "Signals only: hub",
+    "MAC address: switch; access point",
+    "IP address: router",
+    "Rules: firewall"
+   ]
+  },
+  {
+   "note": "0.0.5",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Stages 1 to 3, from a cable to a switch",
+   "data": [
+    "Two machines, one cable > Hub: everyone hears all > Switch: only the target hears"
+   ]
+  },
+  {
+   "note": "0.0.5",
+   "key": "d5",
+   "kind": "down",
+   "title": "Stages 4 and 5, the finished small office",
+   "data": [
+    "Provider line > Modem > Firewall > Router > Switch > Access point and computers"
+   ]
+  },
+  {
+   "note": "0.0.5",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real network card",
+   "data": [
+    "nic"
+   ]
+  },
+  {
+   "note": "0.0.5",
+   "key": "p2",
+   "kind": "photo",
+   "title": "A real network hub",
+   "data": [
+    "hub"
+   ]
+  },
+  {
+   "note": "0.0.5",
+   "key": "p3",
+   "kind": "photo",
+   "title": "A real network switch",
+   "data": [
+    "switch"
+   ]
+  },
+  {
+   "note": "0.0.5",
+   "key": "p4",
+   "kind": "photo",
+   "title": "A real home router",
+   "data": [
+    "router"
+   ]
+  },
+  {
+   "note": "0.0.5",
+   "key": "p5",
+   "kind": "photo",
+   "title": "The circuit board of a real DSL modem",
+   "data": [
+    "modem"
+   ]
+  },
+  {
+   "note": "0.0.5",
+   "key": "p6",
+   "kind": "photo",
+   "title": "A real wireless access point",
+   "data": [
+    "ap"
+   ]
+  },
+  {
+   "note": "0.0.5",
+   "key": "p7",
+   "kind": "photo",
+   "title": "The back of a real hardware firewall",
+   "data": [
+    "firewall"
+   ]
+  },
+  {
+   "note": "0.0.5",
+   "key": "d6",
+   "kind": "seq",
+   "title": "One request through the boxes",
+   "data": [
+    "actors: Laptop; Switch; Router; Internet",
+    "0>1 frame for the router",
+    "1>2 forward to one port",
+    "2>2 NAT and rule check",
+    "2>3 packet to the server",
+    "3>2 reply comes back",
+    "2>0 delivered to the laptop"
+   ]
+  },
+  {
+   "note": "0.0.5",
+   "key": "d7",
+   "kind": "down",
+   "title": "A shop video call",
+   "data": [
+    "Tablet (radio) > Access point > Switch (power and data) > Router (priority) > Firewall (allow) > Fibre terminal"
+   ]
+  },
+  {
+   "note": "0.0.5",
+   "key": "d8",
+   "kind": "flow",
+   "title": "How a switch handles a frame",
+   "data": [
+    "Frame arrives > Learn source address > Look up destination > Known: one port > Unknown: flood all ports"
+   ]
+  },
+  {
+   "note": "0.0.5",
+   "key": "d9",
+   "kind": "seq",
+   "title": "The switch learns two addresses",
+   "data": [
+    "actors: Machine A; Switch; Machine B",
+    "0>1 frame for B",
+    "1>2 flooded: B unknown",
+    "2>1 reply for A",
+    "1>0 sent to A only"
+   ]
+  },
+  {
+   "note": "0.0.5",
+   "key": "d10",
+   "kind": "flow",
+   "title": "Which box failed",
+   "data": [
+    "Port light on? > Reach the printer? > Reach the router? > Reach a public address? > Names resolve?"
+   ]
+  },
+  {
+   "note": "0.0.5",
+   "key": "d11",
+   "kind": "star",
+   "title": "A star topology",
+   "data": [
+    "center: Switch",
+    "leaves: PC; Laptop; Printer; Server; Access point; Camera"
+   ]
+  },
+  {
+   "note": "0.0.5",
+   "key": "d12",
+   "kind": "cols",
+   "title": "A full mesh or a spine and leaf",
+   "data": [
+    "Full mesh: every switch to every switch; cables grow very fast; fine for a handful",
+    "Spine and leaf: every leaf to every spine; grows by adding boxes; equal hop count between servers"
+   ]
+  },
+  {
+   "note": "0.0.6",
+   "key": "d1",
+   "kind": "cols",
+   "title": "Raw bits or framed delivery",
+   "data": [
+    "Raw bits: no start or end; no owner; damage goes unseen",
+    "Frames: clear start and length; destination address; check value"
+   ]
+  },
+  {
+   "note": "0.0.6",
+   "key": "d2",
+   "kind": "seq",
+   "title": "An office clerk learns where desks are",
+   "data": [
+    "actors: Desk A; Clerk; Desk B",
+    "0>1 letter for desk B",
+    "1>2 clerk shows it to all desks",
+    "2>1 reply from desk B",
+    "1>0 reply taken only to desk A"
+   ]
+  },
+  {
+   "note": "0.0.6",
+   "key": "d3",
+   "kind": "layers",
+   "title": "Parts of an Ethernet frame",
+   "data": [
+    "Header: preamble; destination MAC; source MAC; type",
+    "Body: payload 46 to 1500 bytes",
+    "Trailer: frame check sequence"
+   ]
+  },
+  {
+   "note": "0.0.6",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Stages 1 and 2, from a cable to a learning switch",
+   "data": [
+    "Two machines: frame and check > Add a switch > Switch learns addresses > Frames go to one port"
+   ]
+  },
+  {
+   "note": "0.0.6",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 3 to 5, splitting, trunking and loop protection",
+   "data": [
+    "Too much broadcast: add VLANs > Two switches: add trunk tag > Second cable: loop > STP blocks one path"
+   ]
+  },
+  {
+   "note": "0.0.6",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real network switch doing the link layer's work",
+   "data": [
+    "switch"
+   ]
+  },
+  {
+   "note": "0.0.6",
+   "key": "p2",
+   "kind": "photo",
+   "title": "A real network card, where a MAC address is stored",
+   "data": [
+    "nic"
+   ]
+  },
+  {
+   "note": "0.0.6",
+   "key": "d6",
+   "kind": "seq",
+   "title": "ARP, then delivery",
+   "data": [
+    "actors: Laptop; Switch; Router",
+    "0>1 who has 192.168.1.1?",
+    "1>2 broadcast to all",
+    "2>1 I have it, here is my MAC",
+    "1>0 ARP reply",
+    "0>1 frame with router MAC",
+    "1>2 frame forwarded to one port"
+   ]
+  },
+  {
+   "note": "0.0.6",
+   "key": "d7",
+   "kind": "layers",
+   "title": "Three VLANs on shared equipment",
+   "data": [
+    "VLAN 10 staff: laptops; printer",
+    "VLAN 20 guests: phones; visitors",
+    "VLAN 30 cameras: cameras; recorder"
+   ]
+  },
+  {
+   "note": "0.0.6",
+   "key": "d8",
+   "kind": "flow",
+   "title": "What a switch does with each frame",
+   "data": [
+    "Check frame > Learn source > Find destination in same VLAN > Forward or flood"
+   ]
+  },
+  {
+   "note": "0.0.6",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Building and checking a frame",
+   "data": [
+    "Addresses and type > Pad payload to 46 > Compute CRC > Send > Receiver recomputes"
+   ]
+  },
+  {
+   "note": "0.0.6",
+   "key": "d10",
+   "kind": "flow",
+   "title": "Testing the link layer in order",
+   "data": [
+    "Light on? > Correct VLAN? > ARP entry present? > Errors on port? > Large packets pass?"
+   ]
+  },
+  {
+   "note": "0.0.6",
+   "key": "d11",
+   "kind": "cols",
+   "title": "Spanning Tree or a routed fabric",
+   "data": [
+    "Spanning Tree: blocks spare links; simple and common; failover needs re-computation",
+    "Routed fabric: uses all links; scales in data centres; needs routing knowledge"
+   ]
+  },
+  {
+   "note": "0.0.7",
+   "key": "d1",
+   "kind": "cols",
+   "title": "A cable and the air behave differently",
+   "data": [
+    "Cable: private path; steady signal; hard to listen in; device stays put",
+    "Radio: shared by all; fades and collides; easy to listen in; device moves"
+   ]
+  },
+  {
+   "note": "0.0.7",
+   "key": "d2",
+   "kind": "seq",
+   "title": "A polite guest in a crowded room",
+   "data": [
+    "actors: Guest A; Host; Guest B",
+    "0>1 listens, hears silence, speaks",
+    "2>1 wants to speak, hears A, waits",
+    "1>0 I heard you",
+    "2>1 speaks after a random wait",
+    "1>2 I heard you"
+   ]
+  },
+  {
+   "note": "0.0.7",
+   "key": "d3",
+   "kind": "layers",
+   "title": "The path from a device to the Internet",
+   "data": [
+    "Wi-Fi: phone; access point; router",
+    "Mobile: phone; base station; core network",
+    "Shared: Internet; server"
+   ]
+  },
+  {
+   "note": "0.0.7",
+   "key": "d4",
+   "kind": "star",
+   "title": "What an access point does",
+   "data": [
+    "center: Access point",
+    "leaves: Announces the name; Checks security; Shares the air; Bridges to Ethernet; Sets the speed"
+   ]
+  },
+  {
+   "note": "0.0.7",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, from one room to a whole building",
+   "data": [
+    "One access point > Weak corners: add access points > Neighbours clash: plan channels > Many users: central control"
+   ]
+  },
+  {
+   "note": "0.0.7",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, leaving the building and moving",
+   "data": [
+    "Leave Wi-Fi > Join mobile network > Address changes > Move between cells > App retries safely"
+   ]
+  },
+  {
+   "note": "0.0.7",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real mobile mast with panel antennas",
+   "data": [
+    "tower"
+   ]
+  },
+  {
+   "note": "0.0.7",
+   "key": "p2",
+   "kind": "photo",
+   "title": "Real SIM cards in two sizes with their trays",
+   "data": [
+    "sim"
+   ]
+  },
+  {
+   "note": "0.0.7",
+   "key": "d7",
+   "kind": "seq",
+   "title": "Joining a WPA3 network and loading a page",
+   "data": [
+    "actors: Phone; Access point; Server",
+    "1>0 beacon with network name",
+    "0>1 SAE: prove the password",
+    "1>0 SAE: proof returned",
+    "0>1 four-way handshake",
+    "0>1 encrypted request",
+    "1>2 request sent on by the router"
+   ]
+  },
+  {
+   "note": "0.0.7",
+   "key": "d8",
+   "kind": "flow",
+   "title": "A delivery app surviving a lost signal",
+   "data": [
+    "Accept order > Signal lost > Save locally > Signal returns > Send queue once"
+   ]
+  },
+  {
+   "note": "0.0.7",
+   "key": "d9",
+   "kind": "flow",
+   "title": "How a mobile handover happens",
+   "data": [
+    "Measure nearby cells > Report to network > Prepare new cell > Switch over > Release old cell"
+   ]
+  },
+  {
+   "note": "0.0.7",
+   "key": "d10",
+   "kind": "cols",
+   "title": "Wi-Fi and mobile radio compared",
+   "data": [
+    "Wi-Fi: unlicensed spectrum; devices compete; short range; owner runs it",
+    "Mobile: licensed spectrum; network schedules; wide area; operator runs it"
+   ]
+  },
+  {
+   "note": "0.0.7",
+   "key": "d11",
+   "kind": "flow",
+   "title": "A retry that does not repeat the action",
+   "data": [
+    "Make one key > Send request > Reply lost > Wait with backoff > Send same key > Server counts once"
+   ]
+  },
+  {
+   "note": "0.0.8",
+   "key": "d1",
+   "kind": "cols",
+   "title": "A flat address and a structured address",
+   "data": [
+    "MAC address: says who made the card; no location; cannot be summarised; used on one link",
+    "IP address: says which network; grouped by location; can be summarised; used across networks"
+   ]
+  },
+  {
+   "note": "0.0.8",
+   "key": "d2",
+   "kind": "layers",
+   "title": "A hotel number as an address",
+   "data": [
+    "Network part: floor 4; chooses the direction",
+    "Host part: room 17; chooses the door",
+    "Reserved: floor sign; call every room"
+   ]
+  },
+  {
+   "note": "0.0.8",
+   "key": "d3",
+   "kind": "flow",
+   "title": "Finding the network address",
+   "data": [
+    "Address 77 = 01001101 > Mask 192 = 11000000 > AND gives 01000000 > Network is .64"
+   ]
+  },
+  {
+   "note": "0.0.8",
+   "key": "d4",
+   "kind": "cols",
+   "title": "What each extra prefix bit does",
+   "data": [
+    "/24: 256 addresses; 254 usable; one block",
+    "/25: 128 addresses; 126 usable; two blocks",
+    "/26: 64 addresses; 62 usable; four blocks"
+   ]
+  },
+  {
+   "note": "0.0.8",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, one block becomes several",
+   "data": [
+    "One flat /24 > Four equal /26 blocks > Blocks sized to each group > Room left for growth"
+   ]
+  },
+  {
+   "note": "0.0.8",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, planning for connection",
+   "data": [
+    "Cloud range chosen > No overlap with office > One block per site > One route per site"
+   ]
+  },
+  {
+   "note": "0.0.8",
+   "key": "d7",
+   "kind": "star",
+   "title": "What a host needs to communicate",
+   "data": [
+    "center: Host",
+    "leaves: Own address; Prefix length; Gateway; DNS server"
+   ]
+  },
+  {
+   "note": "0.0.8",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real home router, usually the default gateway",
+   "data": [
+    "router"
+   ]
+  },
+  {
+   "note": "0.0.8",
+   "key": "d8",
+   "kind": "seq",
+   "title": "Local or remote, decided by the mask",
+   "data": [
+    "actors: Laptop; Printer; Gateway",
+    "0>1 same block: send directly",
+    "1>0 reply",
+    "0>2 other block: send to gateway",
+    "2>0 reply from outside"
+   ]
+  },
+  {
+   "note": "0.0.8",
+   "key": "d9",
+   "kind": "layers",
+   "title": "One /24 cut to fit four groups",
+   "data": [
+    "0 to 127: staff /25",
+    "128 to 191: guests /26",
+    "192 to 239: servers /27; printers /28",
+    "240 to 255: spare"
+   ]
+  },
+  {
+   "note": "0.0.8",
+   "key": "d10",
+   "kind": "flow",
+   "title": "A router choosing a route",
+   "data": [
+    "Destination arrives > Compare with all prefixes > Keep the matches > Pick the longest > Send to next hop"
+   ]
+  },
+  {
+   "note": "0.0.8",
+   "key": "d11",
+   "kind": "cols",
+   "title": "Four routes become one",
+   "data": [
+    "Before: 10.1.0.0/24; 10.1.1.0/24; 10.1.2.0/24; 10.1.3.0/24",
+    "After: 10.1.0.0/22"
+   ]
+  },
+  {
+   "note": "0.0.8",
+   "key": "d12",
+   "kind": "flow",
+   "title": "Checking a subnet answer",
+   "data": [
+    "Work it out by hand > Run the script > Compare > Explain any difference"
+   ]
+  },
+  {
+   "note": "0.0.9",
+   "key": "d1",
+   "kind": "cols",
+   "title": "Four questions and four helpers",
+   "data": [
+    "Question: who am I?; who has this address?; how do I leave?; what went wrong?",
+    "Helper: DHCP; ARP; default gateway; ICMP"
+   ]
+  },
+  {
+   "note": "0.0.9",
+   "key": "d2",
+   "kind": "seq",
+   "title": "A first day at the office",
+   "data": [
+    "actors: New worker; Reception; Colleague",
+    "0>1 I am new, what is my desk?",
+    "1>0 desk 14, exit is east",
+    "0>2 who sits at desk 12?",
+    "2>0 that is me"
+   ]
+  },
+  {
+   "note": "0.0.9",
+   "key": "d3",
+   "kind": "seq",
+   "title": "The four DHCP messages",
+   "data": [
+    "actors: Client; DHCP server",
+    "0>1 Discover (broadcast)",
+    "1>0 Offer: 192.168.1.23",
+    "0>1 Request that offer (broadcast)",
+    "1>0 Acknowledge with lease"
+   ]
+  },
+  {
+   "note": "0.0.9",
+   "key": "d4",
+   "kind": "seq",
+   "title": "ARP finding a neighbour",
+   "data": [
+    "actors: Laptop; Printer; Gateway",
+    "0>1 who has 192.168.1.1? (broadcast)",
+    "0>2 who has 192.168.1.1? (broadcast)",
+    "2>0 I do, my MAC is aa:bb"
+   ]
+  },
+  {
+   "note": "0.0.9",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 4, from cable to first packet",
+   "data": [
+    "Link up > DHCP settings > ARP for gateway > Send through routers"
+   ]
+  },
+  {
+   "note": "0.0.9",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 5 and 6, making it grow and survive",
+   "data": [
+    "Many subnets > Relay requests to server > Two routers > Shared virtual gateway"
+   ]
+  },
+  {
+   "note": "0.0.9",
+   "key": "d7",
+   "kind": "star",
+   "title": "What one DHCP answer contains",
+   "data": [
+    "center: DHCP answer",
+    "leaves: IP address; Subnet mask; Default gateway; DNS servers; Lease time"
+   ]
+  },
+  {
+   "note": "0.0.9",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real network switch, where local broadcasts travel",
+   "data": [
+    "switch"
+   ]
+  },
+  {
+   "note": "0.0.9",
+   "key": "d8",
+   "kind": "seq",
+   "title": "Joining and then sending",
+   "data": [
+    "actors: Laptop; Router; Website",
+    "0>1 DHCP discover and request",
+    "1>0 address and gateway",
+    "0>1 ARP for gateway",
+    "1>0 router MAC address",
+    "0>2 first request through router"
+   ]
+  },
+  {
+   "note": "0.0.9",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Testing from near to far",
+   "data": [
+    "Own address > Ping gateway > Ping outside > Test a name"
+   ]
+  },
+  {
+   "note": "0.0.9",
+   "key": "d10",
+   "kind": "flow",
+   "title": "The life of a DHCP lease",
+   "data": [
+    "Discover > Bound > Renew at half time > Rebind near the end > Release or expire"
+   ]
+  },
+  {
+   "note": "0.0.9",
+   "key": "d11",
+   "kind": "cols",
+   "title": "What ping and traceroute each tell you",
+   "data": [
+    "ping: one destination; reply or not; round trip time; packet loss",
+    "traceroute: every hop; where it stops; delay per hop; path changes"
+   ]
+  },
+  {
+   "note": "0.0.9",
+   "key": "d12",
+   "kind": "flow",
+   "title": "Cache first, broadcast second",
+   "data": [
+    "Need a MAC > Check the cache > Broadcast only if missing > Store the answer > Send the frame"
+   ]
+  },
+  {
+   "note": "0.1.1",
+   "key": "d1",
+   "kind": "cols",
+   "title": "One shared file or a distributed directory",
+   "data": [
+    "One file: one place to edit; copied by everyone; grows without limit; slow to change",
+    "DNS: owners edit their own part; answers cached; scales by delegation; changes spread by expiry"
+   ]
+  },
+  {
+   "note": "0.1.1",
+   "key": "d2",
+   "kind": "seq",
+   "title": "An information desk asking for a number",
+   "data": [
+    "actors: Caller; Local desk; Company office",
+    "0>1 what is the number for Acme?",
+    "1>2 asking the company office",
+    "2>1 it is 555 0100, valid one hour",
+    "1>0 here is the number"
+   ]
+  },
+  {
+   "note": "0.1.1",
+   "key": "d3",
+   "kind": "seq",
+   "title": "The full lookup of a new name",
+   "data": [
+    "actors: Your device; Resolver; Authoritative servers",
+    "0>1 where is www.example.com?",
+    "1>2 ask root, then .com",
+    "2>1 the name servers are here",
+    "1>2 ask the authoritative server",
+    "2>1 address 203.0.113.10, TTL 300",
+    "1>0 address"
+   ]
+  },
+  {
+   "note": "0.1.1",
+   "key": "d4",
+   "kind": "layers",
+   "title": "The DNS tree",
+   "data": [
+    "Root: the starting point",
+    "Top-level: com; org; bd",
+    "Your domain: example.com",
+    "Your names: www; api; mail"
+   ]
+  },
+  {
+   "note": "0.1.1",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, from one record to many",
+   "data": [
+    "One A record > Lower TTL before moving > Separate names per service > Mail and verification records"
+   ]
+  },
+  {
+   "note": "0.1.1",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, steering users",
+   "data": [
+    "Users everywhere > Answer by location > Health checks > Remove broken region"
+   ]
+  },
+  {
+   "note": "0.1.1",
+   "key": "d7",
+   "kind": "star",
+   "title": "Common record types",
+   "data": [
+    "center: Records",
+    "leaves: A and AAAA; CNAME; MX; NS; TXT"
+   ]
+  },
+  {
+   "note": "0.1.1",
+   "key": "p1",
+   "kind": "photo",
+   "title": "Real servers in a rack, where authoritative and resolver software runs",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.1.1",
+   "key": "d8",
+   "kind": "seq",
+   "title": "A second lookup served from cache",
+   "data": [
+    "actors: User A; Resolver; User B",
+    "0>1 where is shop.example.com?",
+    "1>0 address, after searching",
+    "2>1 where is shop.example.com?",
+    "1>2 address, from cache"
+   ]
+  },
+  {
+   "note": "0.1.1",
+   "key": "d9",
+   "kind": "flow",
+   "title": "A safe move of a service",
+   "data": [
+    "Lower TTL > Wait the old TTL > Change record > Keep both > Remove old server"
+   ]
+  },
+  {
+   "note": "0.1.1",
+   "key": "d10",
+   "kind": "flow",
+   "title": "Inside the resolver",
+   "data": [
+    "Question arrives > Cache check > Ask servers > Verify reply > Store with TTL"
+   ]
+  },
+  {
+   "note": "0.1.1",
+   "key": "d11",
+   "kind": "cols",
+   "title": "A long TTL or a short one",
+   "data": [
+    "Long TTL: fewer queries; faster for users; slow changes; old answers linger",
+    "Short TTL: more queries; more load; quick changes; useful before a move"
+   ]
+  },
+  {
+   "note": "0.1.1",
+   "key": "d12",
+   "kind": "flow",
+   "title": "What the model does with time",
+   "data": [
+    "First ask > Stored 300 s > Record changes > Old answer served > Expiry brings new"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "d1",
+   "kind": "cols",
+   "title": "A simple path and a tuned path",
+   "data": [
+    "Simple path: one interrupt per packet; several copies; a system call each time; one processor busy",
+    "Tuned path: interrupts grouped; fewer copies; calls batched; work spread across processors"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "d2",
+   "kind": "seq",
+   "title": "From ringing to checking the tray",
+   "data": [
+    "actors: Card; Kernel; Program",
+    "0>1 first packet rings",
+    "1>1 stop ringing, poll the queue",
+    "1>2 deliver a batch",
+    "2>1 read the data"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "d3",
+   "kind": "layers",
+   "title": "The receive path from hardware to program",
+   "data": [
+    "Hardware: card; receive ring; DMA",
+    "Driver: interrupt; NAPI poll",
+    "Kernel stack: IP; TCP or UDP; filtering",
+    "Program: socket buffer; read call"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "d4",
+   "kind": "flow",
+   "title": "What one packet goes through",
+   "data": [
+    "Card receives > DMA to ring > Poll > Stack > Socket > Application"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, from light load to a full socket",
+   "data": [
+    "Light load > Heavy load polls > Socket buffer fills"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "d6",
+   "kind": "cols",
+   "title": "Stages 4 and 5, two ways to overflow",
+   "data": [
+    "TCP: buffer fills; window closes; sender slows; nothing is lost",
+    "UDP: buffer fills; no signal to sender; datagrams dropped; counter rises"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "d7",
+   "kind": "layers",
+   "title": "Where each method acts",
+   "data": [
+    "Application: batching; async code",
+    "System interface: epoll; io_uring; sendfile",
+    "Kernel: stack; eBPF; XDP",
+    "Hardware: offloads; multiple queues"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real network interface card, where the packet path begins",
+   "data": [
+    "nic"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "d8",
+   "kind": "seq",
+   "title": "Spreading packets over processors",
+   "data": [
+    "actors: Card; Core A; Core B",
+    "0>1 flow 1 packets",
+    "0>2 flow 2 packets",
+    "0>1 flow 1 again"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Early drop with XDP",
+   "data": [
+    "Packet at driver > XDP program > Drop or pass > Stack for passed packets"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "d10",
+   "kind": "flow",
+   "title": "What keeps a path fast",
+   "data": [
+    "Same flow > Same core > Warm cache > Fewer waits"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "d11",
+   "kind": "cols",
+   "title": "Readiness and completion",
+   "data": [
+    "epoll: tells which sockets are ready; you then call read; one call per operation; mature",
+    "io_uring: you submit requests; results appear in a queue; batches calls; newer"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "d12",
+   "kind": "flow",
+   "title": "What the model shows",
+   "data": [
+    "Fixed cost per call > Shared by the batch > Lower cost per packet > More waiting"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d1",
+   "kind": "cols",
+   "title": "A tree and a fabric",
+   "data": [
+    "Old tree: few big switches at the top; one path; upward scaling; failure hurts much",
+    "Spine-leaf fabric: many equal switches; many paths; add more; failure hurts a little"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d2",
+   "kind": "seq",
+   "title": "Traffic choosing one of several paths",
+   "data": [
+    "actors: Server; Leaf; Spines",
+    "0>1 send flow A",
+    "1>2 hash picks spine one",
+    "0>1 send flow B",
+    "1>2 hash picks spine two"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d3",
+   "kind": "layers",
+   "title": "The layers of a data centre network",
+   "data": [
+    "Overlay: tenant networks; VXLAN",
+    "Control: routing; EVPN; controller",
+    "Underlay: spines; leaves",
+    "Physical: servers; cables"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Server to server across the fabric",
+   "data": [
+    "Server > Leaf > Spine > Leaf > Server"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, detecting and withdrawing",
+   "data": [
+    "Four paths > One link fails > Path withdrawn"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, rebalance and repair",
+   "data": [
+    "Flows rehashed > Three paths carry all > Alert raised > Repair later"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d7",
+   "kind": "layers",
+   "title": "Ways to join sites",
+   "data": [
+    "Carrier service: MPLS",
+    "Internet: encrypted VPN",
+    "Both together: SD-WAN",
+    "Own lines: dedicated fibre"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real data centre rack with servers and cabling",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d8",
+   "kind": "seq",
+   "title": "Working the ratio",
+   "data": [
+    "actors: Engineer; Leaf; Spines",
+    "0>1 add up server ports",
+    "0>2 add up uplinks",
+    "0>2 remove one spine and recalculate"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Path selection at a branch",
+   "data": [
+    "Measure links > Classify traffic > Choose link > Fail over if needed"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d10",
+   "kind": "flow",
+   "title": "Control and forwarding in a switch",
+   "data": [
+    "Protocols learn routes > Tables written to chip > Packets forwarded in hardware"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d11",
+   "kind": "cols",
+   "title": "Controller based and distributed",
+   "data": [
+    "Distributed routing: each switch decides; very resilient; known skills; harder to set global policy",
+    "Central controller: one view; easy policy; must be highly available; new failure mode"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d12",
+   "kind": "flow",
+   "title": "What the hash does",
+   "data": [
+    "Five flow values > Hash > Number modulo paths > Chosen path"
+   ]
+  },
+  {
+   "note": "0.12",
+   "key": "d1",
+   "kind": "cols",
+   "title": "A small network and the Internet",
+   "data": [
+    "One organisation: one owner; full trust; change at will; faults stay local",
+    "The Internet: many owners; limited trust; changes spread; faults can travel far"
+   ]
+  },
+  {
+   "note": "0.12",
+   "key": "d2",
+   "kind": "seq",
+   "title": "How news of an address travels",
+   "data": [
+    "actors: Origin network; Neighbour; Far network",
+    "0>1 I can reach these addresses",
+    "1>2 I can reach them through origin",
+    "2>1 traffic for those addresses",
+    "1>0 delivered"
+   ]
+  },
+  {
+   "note": "0.12",
+   "key": "d3",
+   "kind": "layers",
+   "title": "Layers of route safety",
+   "data": [
+    "Neighbour filters: allow only expected prefixes",
+    "Limits: maximum prefix count",
+    "Origin check: RPKI validation",
+    "Watching: external route monitors"
+   ]
+  },
+  {
+   "note": "0.12",
+   "key": "d4",
+   "kind": "flow",
+   "title": "How a route is chosen",
+   "data": [
+    "Many routes > Highest local preference > Shortest AS path > Tie breaks > Installed"
+   ]
+  },
+  {
+   "note": "0.12",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, spreading a leak",
+   "data": [
+    "Wrong announcement > Accepted without filter > Propagated widely"
+   ]
+  },
+  {
+   "note": "0.12",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, detect and repair",
+   "data": [
+    "Traffic drops > Check route monitors > Contact network > Route withdrawn > Confirm recovery"
+   ]
+  },
+  {
+   "note": "0.12",
+   "key": "d7",
+   "kind": "layers",
+   "title": "Steering from name to server",
+   "data": [
+    "Name lookup: DNS answer by location or health",
+    "Network path: anycast to a near site",
+    "Site entry: load balancer",
+    "Service: healthy server"
+   ]
+  },
+  {
+   "note": "0.12",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real data centre rack, one of many sites a global service runs",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.12",
+   "key": "d8",
+   "kind": "seq",
+   "title": "Load before and after a region fails",
+   "data": [
+    "actors: Users; Region A; Region B",
+    "0>1 10,000 per second",
+    "0>2 10,000 per second",
+    "0>2 plus 5,000 after a failure"
+   ]
+  },
+  {
+   "note": "0.12",
+   "key": "d9",
+   "kind": "flow",
+   "title": "A direct memory write",
+   "data": [
+    "Register memory > Card sends > Remote card writes memory > Completion signalled"
+   ]
+  },
+  {
+   "note": "0.12",
+   "key": "d10",
+   "kind": "flow",
+   "title": "Why QUIC was built",
+   "data": [
+    "Slow to change kernel > Move transport to software > Run over UDP > Built in encryption"
+   ]
+  },
+  {
+   "note": "0.12",
+   "key": "d11",
+   "kind": "cols",
+   "title": "TCP, QUIC and RDMA",
+   "data": [
+    "TCP: in the kernel; universal; mature tools; one stream blocks on loss",
+    "QUIC: in the application; encrypted by default; independent streams; more processor work",
+    "RDMA: in the card; very low delay; special hardware; controlled networks only"
+   ]
+  },
+  {
+   "note": "0.12",
+   "key": "d12",
+   "kind": "flow",
+   "title": "What the program compares",
+   "data": [
+    "Collect routes > Compare preference > Compare path length > Pick one"
+   ]
+  },
+  {
+   "note": "0.13",
+   "key": "d1",
+   "kind": "cols",
+   "title": "Running by hand and running by code",
+   "data": [
+    "By hand: type on each device; memory holds the design; faults found by users; buy when full",
+    "By code: change a file and review it; repository holds the design; alerts find faults; buy by forecast"
+   ]
+  },
+  {
+   "note": "0.13",
+   "key": "d2",
+   "kind": "star",
+   "title": "The town water supply",
+   "data": [
+    "center: Operations",
+    "leaves: Pipe map; Meters; Alarm; Growth plan"
+   ]
+  },
+  {
+   "note": "0.13",
+   "key": "d3",
+   "kind": "flow",
+   "title": "The change pipeline",
+   "data": [
+    "Edit source > Review > Test > Apply in stages > Verify > Record"
+   ]
+  },
+  {
+   "note": "0.13",
+   "key": "d4",
+   "kind": "layers",
+   "title": "Signals and what they answer",
+   "data": [
+    "Probes: can users reach it",
+    "Metrics: how much and how often",
+    "Flows: who talks to whom",
+    "Logs: what happened"
+   ]
+  },
+  {
+   "note": "0.13",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, request to checked change",
+   "data": [
+    "Request > Edit source > Automatic checks"
+   ]
+  },
+  {
+   "note": "0.13",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, apply and confirm",
+   "data": [
+    "Approval > Apply to test > Apply to live > Probe > Record or roll back"
+   ]
+  },
+  {
+   "note": "0.13",
+   "key": "d7",
+   "kind": "layers",
+   "title": "From intention to evidence",
+   "data": [
+    "Intent: source of truth",
+    "Action: pipeline; renderer",
+    "Evidence: collector; alerting",
+    "Future: forecast"
+   ]
+  },
+  {
+   "note": "0.13",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real data centre rack, one place that capacity is counted",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.13",
+   "key": "d8",
+   "kind": "seq",
+   "title": "Working backwards from the limit",
+   "data": [
+    "actors: Planner; History; Supplier",
+    "0>1 read the peaks and growth",
+    "0>1 find the month it crosses the limit",
+    "0>2 order one lead time earlier"
+   ]
+  },
+  {
+   "note": "0.13",
+   "key": "d9",
+   "kind": "flow",
+   "title": "From alert to cause",
+   "data": [
+    "User alert > Check golden signals > Find full link > Read flows > Limit the sender"
+   ]
+  },
+  {
+   "note": "0.13",
+   "key": "d10",
+   "kind": "flow",
+   "title": "From device to alert",
+   "data": [
+    "Device counters > Collector > Stored series > Rule check > Alert"
+   ]
+  },
+  {
+   "note": "0.13",
+   "key": "d11",
+   "kind": "cols",
+   "title": "Polling and streaming",
+   "data": [
+    "Polling: collector asks; simple and common; coarse intervals; misses short bursts",
+    "Streaming: device pushes; finer detail; more storage; newer equipment"
+   ]
+  },
+  {
+   "note": "0.13",
+   "key": "d12",
+   "kind": "flow",
+   "title": "What the forecast does",
+   "data": [
+    "Current peak > Apply growth > Compare with limit > Count months"
+   ]
+  },
+  {
+   "note": "0.2.1",
+   "key": "d1",
+   "kind": "cols",
+   "title": "What the network offers and what TCP adds",
+   "data": [
+    "Network: may lose; may reorder; may duplicate; delivers to a machine",
+    "TCP: resends lost data; restores order; drops copies; delivers to a program"
+   ]
+  },
+  {
+   "note": "0.2.1",
+   "key": "d2",
+   "kind": "seq",
+   "title": "A careful phone call between offices",
+   "data": [
+    "actors: Caller; Line; Listener",
+    "0>2 hello, can you hear me?",
+    "2>0 yes, can you hear me?",
+    "0>2 yes, line 1 follows",
+    "2>0 received up to line 1"
+   ]
+  },
+  {
+   "note": "0.2.1",
+   "key": "d3",
+   "kind": "seq",
+   "title": "The three-way handshake",
+   "data": [
+    "actors: Client; Server",
+    "0>1 SYN, my start is 1000",
+    "1>0 SYN-ACK, my start is 5000, expect 1001",
+    "0>1 ACK, expect 5001",
+    "0>1 first data"
+   ]
+  },
+  {
+   "note": "0.2.1",
+   "key": "d4",
+   "kind": "flow",
+   "title": "The life of a connection",
+   "data": [
+    "Closed > Listening or connecting > Established > Closing > Time wait > Closed"
+   ]
+  },
+  {
+   "note": "0.2.1",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, from one to many and back",
+   "data": [
+    "One request > Many connections > Many handshakes > Reuse connections"
+   ]
+  },
+  {
+   "note": "0.2.1",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, pools and protection",
+   "data": [
+    "Keep a pool > Limit pool size > Queue requests > Time out idle > Protect server"
+   ]
+  },
+  {
+   "note": "0.2.1",
+   "key": "d7",
+   "kind": "star",
+   "title": "What one segment header carries",
+   "data": [
+    "center: Segment",
+    "leaves: Source port; Destination port; Sequence number; Acknowledgement number; Flags; Window"
+   ]
+  },
+  {
+   "note": "0.2.1",
+   "key": "p1",
+   "kind": "photo",
+   "title": "Real servers, where listening programs wait for connections",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.2.1",
+   "key": "d8",
+   "kind": "seq",
+   "title": "A request and reply with numbers",
+   "data": [
+    "actors: Client; Server",
+    "0>1 seq 1001, 100 bytes",
+    "1>0 ack 1101",
+    "1>0 seq 5001, 500 bytes",
+    "0>1 ack 5501"
+   ]
+  },
+  {
+   "note": "0.2.1",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Why waiting connections pile up",
+   "data": [
+    "New connection per request > Close after reply > Waiting state > Ports run short > Reuse fixes it"
+   ]
+  },
+  {
+   "note": "0.2.1",
+   "key": "d10",
+   "kind": "flow",
+   "title": "How a server accepts a caller",
+   "data": [
+    "SYN arrives > Half-open list > Handshake done > Accept queue > Program accepts"
+   ]
+  },
+  {
+   "note": "0.2.1",
+   "key": "d11",
+   "kind": "cols",
+   "title": "TCP and UDP side by side",
+   "data": [
+    "TCP: connection first; ordered; resends loss; stream of bytes",
+    "UDP: no connection; no order; no resend; separate messages"
+   ]
+  },
+  {
+   "note": "0.2.1",
+   "key": "d12",
+   "kind": "flow",
+   "title": "The order of the echo program",
+   "data": [
+    "Listen > Connect > Accept > Send and echo > Close"
+   ]
+  },
+  {
+   "note": "0.2.2",
+   "key": "d1",
+   "kind": "cols",
+   "title": "Two different limits",
+   "data": [
+    "Receiver limit: told by the receiver; protects one machine; called flow control; shown as the window",
+    "Network limit: guessed by the sender; protects the path; called congestion control; changes with loss"
+   ]
+  },
+  {
+   "note": "0.2.2",
+   "key": "d2",
+   "kind": "seq",
+   "title": "Deliveries with signatures",
+   "data": [
+    "actors: Warehouse; Road; Shop",
+    "0>2 boxes 1 to 3",
+    "2>0 signed for 1, room for 5",
+    "0>2 boxes 4 to 7",
+    "2>0 signed up to 3, box 4 missing",
+    "0>2 box 4 again"
+   ]
+  },
+  {
+   "note": "0.2.2",
+   "key": "d3",
+   "kind": "seq",
+   "title": "Loss repaired by duplicate acknowledgements",
+   "data": [
+    "actors: Sender; Receiver",
+    "0>1 segment 1",
+    "0>1 segment 2, which is lost",
+    "0>1 segment 3",
+    "1>0 still waiting for 2",
+    "0>1 segment 4",
+    "1>0 still waiting for 2",
+    "0>1 segment 5",
+    "1>0 still waiting for 2",
+    "0>1 segment 2 again"
+   ]
+  },
+  {
+   "note": "0.2.2",
+   "key": "d4",
+   "kind": "flow",
+   "title": "The growth of the congestion window",
+   "data": [
+    "Small start > Double each round > Reach threshold > Add one each round > Loss cuts it"
+   ]
+  },
+  {
+   "note": "0.2.2",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, warming up",
+   "data": [
+    "Few segments > Acknowledged > Window doubles > Threshold > Slow growth"
+   ]
+  },
+  {
+   "note": "0.2.2",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, loss and recovery",
+   "data": [
+    "Queue overflows > Segment dropped > Duplicates arrive > Resend and shrink > Grow again"
+   ]
+  },
+  {
+   "note": "0.2.2",
+   "key": "d7",
+   "kind": "star",
+   "title": "What shapes the sending speed",
+   "data": [
+    "center: Speed",
+    "leaves: Round trip time; Loss rate; Receive window; Congestion window; Link bandwidth"
+   ]
+  },
+  {
+   "note": "0.2.2",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real switch, where full queues can drop packets",
+   "data": [
+    "switch"
+   ]
+  },
+  {
+   "note": "0.2.2",
+   "key": "d8",
+   "kind": "cols",
+   "title": "A small window against a large one",
+   "data": [
+    "64 KB window: waits often; about 5 Mbit/s; line mostly idle; any speed of line",
+    "12.5 MB window: keeps sending; near 1 Gbit/s; line full; needs window scaling"
+   ]
+  },
+  {
+   "note": "0.2.2",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Diagnosing a slow long transfer",
+   "data": [
+    "Measure RTT > Check window > Check retransmits > Compute product > Tune and retest"
+   ]
+  },
+  {
+   "note": "0.2.2",
+   "key": "d10",
+   "kind": "flow",
+   "title": "One acknowledgement, several updates",
+   "data": [
+    "ACK arrives > Free send buffer > Update RTT > Grow window > Send more"
+   ]
+  },
+  {
+   "note": "0.2.2",
+   "key": "d11",
+   "kind": "cols",
+   "title": "Loss based and model based control",
+   "data": [
+    "Loss based: grows until loss; cuts on loss; simple; poor on noisy links",
+    "Model based: measures bandwidth and delay; paces sending; keeps queues short; newer and debated"
+   ]
+  },
+  {
+   "note": "0.2.2",
+   "key": "d12",
+   "kind": "flow",
+   "title": "The rule inside the model",
+   "data": [
+    "Below threshold double > At threshold add one > Loss halves > Continue"
+   ]
+  },
+  {
+   "note": "0.2.3",
+   "key": "d1",
+   "kind": "cols",
+   "title": "Without sockets and with them",
+   "data": [
+    "Without: each program drives the card; repeats delivery logic; clashes with others; hard to port",
+    "With: the system drives the card; shares reliability; separates programs by port; same calls everywhere"
+   ]
+  },
+  {
+   "note": "0.2.3",
+   "key": "d2",
+   "kind": "seq",
+   "title": "A hotel switchboard handling a call",
+   "data": [
+    "actors: Caller; Switchboard; Room",
+    "0>1 dial the hotel number",
+    "1>2 open a private line",
+    "0>2 talk on that line",
+    "2>0 answer"
+   ]
+  },
+  {
+   "note": "0.2.3",
+   "key": "d3",
+   "kind": "seq",
+   "title": "An event loop serving two clients",
+   "data": [
+    "actors: Client A; Event loop; Client B",
+    "0>1 sends data",
+    "1>0 handled, reply",
+    "2>1 sends data",
+    "1>2 handled, reply",
+    "0>1 sends more"
+   ]
+  },
+  {
+   "note": "0.2.3",
+   "key": "d4",
+   "kind": "flow",
+   "title": "The life of a server socket",
+   "data": [
+    "Create > Bind > Listen > Accept > Read and write > Close"
+   ]
+  },
+  {
+   "note": "0.2.3",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, waiting then threading",
+   "data": [
+    "One at a time > A thread each > Many threads > Memory and switching cost"
+   ]
+  },
+  {
+   "note": "0.2.3",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, event loop and workers",
+   "data": [
+    "Non-blocking sockets > Event loop > Heavy work to workers > Limit connections > Scale out"
+   ]
+  },
+  {
+   "note": "0.2.3",
+   "key": "d7",
+   "kind": "star",
+   "title": "What a server does with a connection",
+   "data": [
+    "center: Connection",
+    "leaves: Accept; Read; Frame messages; Process; Write; Close"
+   ]
+  },
+  {
+   "note": "0.2.3",
+   "key": "p1",
+   "kind": "photo",
+   "title": "Real servers, where listening sockets wait",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.2.3",
+   "key": "d8",
+   "kind": "seq",
+   "title": "One slow client holds the line",
+   "data": [
+    "actors: Client A; Server; Client B",
+    "0>1 connect",
+    "2>1 connect, waits in the queue",
+    "2>1 message, not yet read",
+    "0>1 slow message at last",
+    "1>2 now reads B"
+   ]
+  },
+  {
+   "note": "0.2.3",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Fixing a blocked event loop",
+   "data": [
+    "Stall seen > Find the blocking call > Move to worker > Add timeout > Measure loop lag"
+   ]
+  },
+  {
+   "note": "0.2.3",
+   "key": "d10",
+   "kind": "flow",
+   "title": "How an event loop turns",
+   "data": [
+    "Register interest > Wait for ready > Handle one event > Return to wait"
+   ]
+  },
+  {
+   "note": "0.2.3",
+   "key": "d11",
+   "kind": "cols",
+   "title": "Threads and event loop side by side",
+   "data": [
+    "Threads: one per client; simple code; memory per thread; fine for moderate numbers",
+    "Event loop: one thread, many clients; callbacks or async; little memory; blocking hurts all"
+   ]
+  },
+  {
+   "note": "0.2.3",
+   "key": "d12",
+   "kind": "flow",
+   "title": "What the demo proves",
+   "data": [
+    "A connects first > B speaks first > Loop serves B > Then serves A > Both close"
+   ]
+  },
+  {
+   "note": "0.3.1",
+   "key": "d1",
+   "kind": "cols",
+   "title": "Plain connection and TLS connection",
+   "data": [
+    "Plain: anyone can read; anyone can change; no proof of identity; simple",
+    "TLS: unreadable to others; changes detected; identity checked by certificate; needs setup and renewal"
+   ]
+  },
+  {
+   "note": "0.3.1",
+   "key": "d2",
+   "kind": "seq",
+   "title": "Checking a visitor before talking",
+   "data": [
+    "actors: Visitor; Guard; Government",
+    "0>1 here is my passport",
+    "1>2 is this seal genuine?",
+    "2>1 yes, it chains to us",
+    "1>0 prove you hold it",
+    "0>1 answer only I can give"
+   ]
+  },
+  {
+   "note": "0.3.1",
+   "key": "d3",
+   "kind": "seq",
+   "title": "The TLS 1.3 handshake",
+   "data": [
+    "actors: Client; Server",
+    "0>1 hello, options, key share, server name",
+    "1>0 choice, key share, certificate, signature",
+    "1>0 finished",
+    "0>1 finished",
+    "0>1 encrypted request"
+   ]
+  },
+  {
+   "note": "0.3.1",
+   "key": "d4",
+   "kind": "layers",
+   "title": "The chain of trust",
+   "data": [
+    "Trusted root: already on your device",
+    "Intermediate: signed by the root",
+    "Server certificate: signed by the intermediate",
+    "Name and key: example.com and its public key"
+   ]
+  },
+  {
+   "note": "0.3.1",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, from plain to renewed",
+   "data": [
+    "No encryption > Get a certificate > Turn on HTTPS > Automate renewal"
+   ]
+  },
+  {
+   "note": "0.3.1",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, services and scale",
+   "data": [
+    "Internal authority > Certificates for services > Mutual TLS > Rotate often > Monitor expiry"
+   ]
+  },
+  {
+   "note": "0.3.1",
+   "key": "d7",
+   "kind": "star",
+   "title": "What a certificate states",
+   "data": [
+    "center: Certificate",
+    "leaves: Names; Public key; Issuer; Validity dates; Signature; Allowed uses"
+   ]
+  },
+  {
+   "note": "0.3.1",
+   "key": "p1",
+   "kind": "photo",
+   "title": "Real servers, where private keys and certificates are kept",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.3.1",
+   "key": "d8",
+   "kind": "seq",
+   "title": "Checks on a certificate",
+   "data": [
+    "actors: Browser; Server",
+    "0>1 hello with server name",
+    "1>0 certificate chain and signature",
+    "1>0 waiting while the browser checks chain, dates, name",
+    "0>1 finished, then request"
+   ]
+  },
+  {
+   "note": "0.3.1",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Finding a chain problem",
+   "data": [
+    "One client fails > Show the chain > See missing link > Send full chain > Retest"
+   ]
+  },
+  {
+   "note": "0.3.1",
+   "key": "d10",
+   "kind": "flow",
+   "title": "Making the session keys",
+   "data": [
+    "Temporary keys > Swap public halves > Compute shared value > Derive keys > Encrypt"
+   ]
+  },
+  {
+   "note": "0.3.1",
+   "key": "d11",
+   "kind": "cols",
+   "title": "TLS and mutual TLS",
+   "data": [
+    "TLS: server shows certificate; client is anonymous at this layer; common on the web; login comes later",
+    "mTLS: both show certificates; strong machine identity; used between services; needs certificate management"
+   ]
+  },
+  {
+   "note": "0.3.1",
+   "key": "d12",
+   "kind": "flow",
+   "title": "What the client does in the sketch",
+   "data": [
+    "Open TCP > Wrap with TLS > Send server name > Verify > Read version"
+   ]
+  },
+  {
+   "note": "0.3.2",
+   "key": "d1",
+   "kind": "cols",
+   "title": "Transport and application protocol",
+   "data": [
+    "Transport: moves bytes; knows ports; repairs loss; knows nothing of meaning",
+    "Application: defines messages; defines errors; defines order; gives meaning"
+   ]
+  },
+  {
+   "note": "0.3.2",
+   "key": "d2",
+   "kind": "seq",
+   "title": "Sending a letter and fetching it",
+   "data": [
+    "actors: Sender; Post office; Reader",
+    "0>1 here is my letter",
+    "1>2 delivered to your box",
+    "2>1 show me what is new",
+    "1>2 here are the new letters"
+   ]
+  },
+  {
+   "note": "0.3.2",
+   "key": "d3",
+   "kind": "seq",
+   "title": "One HTTP request and response",
+   "data": [
+    "actors: Client; Server",
+    "0>1 GET /books, host, accept",
+    "1>0 200 OK, type json, body",
+    "0>1 POST /books, body",
+    "1>0 201 Created"
+   ]
+  },
+  {
+   "note": "0.3.2",
+   "key": "d4",
+   "kind": "flow",
+   "title": "How a mail message travels",
+   "data": [
+    "Mail app > Sending server > Receiving server > Mailbox > Reader app"
+   ]
+  },
+  {
+   "note": "0.3.2",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, web, mail and files",
+   "data": [
+    "Web with HTTPS > Add email > Add file exchange > More systems to secure"
+   ]
+  },
+  {
+   "note": "0.3.2",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, time and devices",
+   "data": [
+    "Sync clocks > Trustworthy logs > Many sensors > Publish to broker > Consumers subscribe"
+   ]
+  },
+  {
+   "note": "0.3.2",
+   "key": "d7",
+   "kind": "star",
+   "title": "What an HTTP request carries",
+   "data": [
+    "center: Request",
+    "leaves: Method; Path; Host; Headers; Body; Version"
+   ]
+  },
+  {
+   "note": "0.3.2",
+   "key": "p1",
+   "kind": "photo",
+   "title": "Real servers, where these services listen",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.3.2",
+   "key": "d8",
+   "kind": "seq",
+   "title": "Frames interleaved on one connection",
+   "data": [
+    "actors: Browser; Server",
+    "0>1 request A and B and C",
+    "1>0 part of B",
+    "1>0 part of A",
+    "1>0 rest of B",
+    "1>0 C complete"
+   ]
+  },
+  {
+   "note": "0.3.2",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Getting mail accepted",
+   "data": [
+    "Publish records > Sign messages > Use good sender > Watch reports > Adjust"
+   ]
+  },
+  {
+   "note": "0.3.2",
+   "key": "d10",
+   "kind": "flow",
+   "title": "A mail conversation in order",
+   "data": [
+    "Greet > Sender > Recipient > Data > End"
+   ]
+  },
+  {
+   "note": "0.3.2",
+   "key": "d11",
+   "kind": "cols",
+   "title": "Request and response or publish and subscribe",
+   "data": [
+    "Request and response: client asks; server answers; simple to reason about; client must ask again for news",
+    "Publish and subscribe: publisher sends to a topic; broker delivers; receivers choose topics; good for many events"
+   ]
+  },
+  {
+   "note": "0.3.2",
+   "key": "d12",
+   "kind": "flow",
+   "title": "What the demo exchanges",
+   "data": [
+    "Start server > Client GET > Server replies > Client reads > Stop"
+   ]
+  },
+  {
+   "note": "0.4.1",
+   "key": "d1",
+   "kind": "cols",
+   "title": "Without a CDN and with one",
+   "data": [
+    "Without: one place serves all; long paths; origin does all work; floods hit directly",
+    "With: many places serve; short paths; origin does less; floods are spread"
+   ]
+  },
+  {
+   "note": "0.4.1",
+   "key": "d2",
+   "kind": "seq",
+   "title": "Reader, depot and printing house",
+   "data": [
+    "actors: Reader; City depot; Printing house",
+    "0>1 today's paper?",
+    "1>2 we have none yet, send stacks",
+    "2>1 stacks delivered",
+    "1>0 here is your copy",
+    "0>1 another reader asks"
+   ]
+  },
+  {
+   "note": "0.4.1",
+   "key": "d3",
+   "kind": "seq",
+   "title": "A request through an edge",
+   "data": [
+    "actors: User; Edge; Origin",
+    "0>1 GET logo.png",
+    "1>2 miss, fetch it",
+    "2>1 file with cache rules",
+    "1>0 file",
+    "0>1 same again",
+    "1>0 hit, from edge"
+   ]
+  },
+  {
+   "note": "0.4.1",
+   "key": "d4",
+   "kind": "layers",
+   "title": "The layers in front of an application",
+   "data": [
+    "Users: phones; laptops",
+    "Edge: cache; filter; rate limit",
+    "Load balancer: spreads requests",
+    "Origin: your application and data"
+   ]
+  },
+  {
+   "note": "0.4.1",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, from one server to a cached site",
+   "data": [
+    "One server > CDN for files > Cache rules > Versioned names"
+   ]
+  },
+  {
+   "note": "0.4.1",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, protection",
+   "data": [
+    "Traffic spike > Rate limits > Filter bad requests > Hide origin address > Test failover"
+   ]
+  },
+  {
+   "note": "0.4.1",
+   "key": "d7",
+   "kind": "star",
+   "title": "What shapes a CDN response",
+   "data": [
+    "center: Edge response",
+    "leaves: Cache key; TTL; Origin headers; Location; Filter rules; Version of file"
+   ]
+  },
+  {
+   "note": "0.4.1",
+   "key": "p1",
+   "kind": "photo",
+   "title": "Real servers, the kind that sit in edge sites",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.4.1",
+   "key": "d8",
+   "kind": "seq",
+   "title": "A release that shows the old file",
+   "data": [
+    "actors: Developer; Edge; User",
+    "0>1 publishes new picture at same name",
+    "2>1 asks for picture",
+    "1>2 old copy still valid",
+    "0>1 purge",
+    "2>1 asks again"
+   ]
+  },
+  {
+   "note": "0.4.1",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Handling a cached private page",
+   "data": [
+    "Stop caching > Purge > Set private headers > Test with two users > Review rules"
+   ]
+  },
+  {
+   "note": "0.4.1",
+   "key": "d10",
+   "kind": "flow",
+   "title": "Inside an edge node",
+   "data": [
+    "Accept and decrypt > Filter > Look up > Fetch if missing > Store and send"
+   ]
+  },
+  {
+   "note": "0.4.1",
+   "key": "d11",
+   "kind": "cols",
+   "title": "DNS steering or anycast",
+   "data": [
+    "DNS steering: answer differs by location; depends on the resolver; caches delay change; easy to control",
+    "Anycast: same address everywhere; routing picks the site; fast failover; needs routing expertise"
+   ]
+  },
+  {
+   "note": "0.4.1",
+   "key": "d12",
+   "kind": "flow",
+   "title": "What the model does",
+   "data": [
+    "First request misses > Second hits > Time passes > Expired copy misses"
+   ]
+  },
+  {
+   "note": "0.4.2",
+   "key": "d1",
+   "kind": "cols",
+   "title": "Flat network and a controlled one",
+   "data": [
+    "Flat: everything reaches everything; one breach spreads; inside is trusted; simple to set up",
+    "Controlled: only needed paths; breaches stay small; every request checked; needs care"
+   ]
+  },
+  {
+   "note": "0.4.2",
+   "key": "d2",
+   "kind": "seq",
+   "title": "A visitor moving through the building",
+   "data": [
+    "actors: Visitor; Gate guard; Records door",
+    "0>1 may I enter?",
+    "1>0 yes, lobby only",
+    "0>2 try records",
+    "2>0 refused, no right"
+   ]
+  },
+  {
+   "note": "0.4.2",
+   "key": "d3",
+   "kind": "seq",
+   "title": "A stateful firewall allowing a reply",
+   "data": [
+    "actors: Laptop; Firewall; Web server",
+    "0>2 request to port 443",
+    "1>1 record the connection",
+    "2>0 reply passes, matches record",
+    "2>1 new inbound attempt, blocked here"
+   ]
+  },
+  {
+   "note": "0.4.2",
+   "key": "d4",
+   "kind": "layers",
+   "title": "Zones in a simple design",
+   "data": [
+    "Internet: anyone",
+    "Public zone: load balancer; web servers",
+    "Private zone: application servers",
+    "Data zone: database; backups"
+   ]
+  },
+  {
+   "note": "0.4.2",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, from one router to zones",
+   "data": [
+    "Block inbound > Cloud rules > Private database > Fewer exposed ports"
+   ]
+  },
+  {
+   "note": "0.4.2",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, remote work and Zero Trust",
+   "data": [
+    "VPN for staff > Broad network access > Identity per app > Device checks > Least privilege"
+   ]
+  },
+  {
+   "note": "0.4.2",
+   "key": "d7",
+   "kind": "star",
+   "title": "What a firewall rule names",
+   "data": [
+    "center: Rule",
+    "leaves: Direction; Source; Destination; Port; Protocol; Action"
+   ]
+  },
+  {
+   "note": "0.4.2",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real firewall appliance",
+   "data": [
+    "firewall"
+   ]
+  },
+  {
+   "note": "0.4.2",
+   "key": "d8",
+   "kind": "seq",
+   "title": "Reaching a private database",
+   "data": [
+    "actors: Developer; VPN and jump host; Database",
+    "0>1 connect with identity",
+    "1>2 allowed only to database port",
+    "2>1 ask for database login",
+    "0>2 log in, query"
+   ]
+  },
+  {
+   "note": "0.4.2",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Repairing an exposed database",
+   "data": [
+    "Close the rule > Allow only the app > Rotate passwords > Read logs > Add a check"
+   ]
+  },
+  {
+   "note": "0.4.2",
+   "key": "d10",
+   "kind": "flow",
+   "title": "Inside a stateful firewall",
+   "data": [
+    "Packet arrives > Known connection? > Match rules > Record it > Allow or drop"
+   ]
+  },
+  {
+   "note": "0.4.2",
+   "key": "d11",
+   "kind": "cols",
+   "title": "IPsec and WireGuard side by side",
+   "data": [
+    "IPsec: long established; many options; common in appliances; setup can be involved",
+    "WireGuard: newer; small design; public key based; simple configuration"
+   ]
+  },
+  {
+   "note": "0.4.2",
+   "key": "d12",
+   "kind": "flow",
+   "title": "How a request meets the list",
+   "data": [
+    "Try rule one > Try rule two > Reach deny > Stop at first match"
+   ]
+  },
+  {
+   "note": "0.5.1",
+   "key": "d1",
+   "kind": "cols",
+   "title": "Two questions about speed",
+   "data": [
+    "Latency: how long one trip takes; set by distance and queues; matters for small requests; hard to buy",
+    "Bandwidth: how much per second; set by the link; matters for big transfers; can be bought"
+   ]
+  },
+  {
+   "note": "0.5.1",
+   "key": "d2",
+   "kind": "seq",
+   "title": "Filling a long pipe",
+   "data": [
+    "actors: Tap; Pipe; Tank",
+    "0>1 open the tap",
+    "1>2 first drops arrive later",
+    "0>1 keep feeding while waiting",
+    "1>2 steady flow"
+   ]
+  },
+  {
+   "note": "0.5.1",
+   "key": "d3",
+   "kind": "flow",
+   "title": "The round trips before the first byte",
+   "data": [
+    "DNS lookup > TCP handshake > TLS handshake > Request > First byte"
+   ]
+  },
+  {
+   "note": "0.5.1",
+   "key": "d4",
+   "kind": "cols",
+   "title": "What helps small and large requests",
+   "data": [
+    "Small requests: fewer round trips; reuse connections; nearer servers; less waiting",
+    "Large transfers: enough window; low loss; more bandwidth; parallel streams"
+   ]
+  },
+  {
+   "note": "0.5.1",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, fewer trips and shorter paths",
+   "data": [
+    "New connection each > Reuse and HTTP/2 > Edge for files > Fewer and shorter trips"
+   ]
+  },
+  {
+   "note": "0.5.1",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, smaller and watched",
+   "data": [
+    "Smaller files > Set latency budget > Watch p95 and p99 > Alert on change > Repeat"
+   ]
+  },
+  {
+   "note": "0.5.1",
+   "key": "d7",
+   "kind": "star",
+   "title": "What makes up delay",
+   "data": [
+    "center: Total delay",
+    "leaves: Distance; Transmission; Queueing; Processing; Round trips; Server work"
+   ]
+  },
+  {
+   "note": "0.5.1",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real switch, one of the places queues form",
+   "data": [
+    "switch"
+   ]
+  },
+  {
+   "note": "0.5.1",
+   "key": "d8",
+   "kind": "seq",
+   "title": "A sender with too small a window",
+   "data": [
+    "actors: Sender; Network; Receiver",
+    "0>2 send 64 KB",
+    "1>1 sender waits for confirmation",
+    "2>0 confirmed after 100 ms",
+    "0>2 send next 64 KB"
+   ]
+  },
+  {
+   "note": "0.5.1",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Investigating a slow page",
+   "data": [
+    "See waterfall > Find the chain > Parallel or combine > Cache > Measure again"
+   ]
+  },
+  {
+   "note": "0.5.1",
+   "key": "d10",
+   "kind": "flow",
+   "title": "Where data waits",
+   "data": [
+    "App buffer > Socket buffer > Card queue > Network queues > Receiver buffer"
+   ]
+  },
+  {
+   "note": "0.5.1",
+   "key": "d11",
+   "kind": "cols",
+   "title": "Average and percentiles",
+   "data": [
+    "Average: easy to compute; hides slow cases; can look fine; misleads",
+    "Percentiles: show tails; p50, p95 and p99; match user pain; need enough samples"
+   ]
+  },
+  {
+   "note": "0.5.1",
+   "key": "d12",
+   "kind": "flow",
+   "title": "What the numbers say",
+   "data": [
+    "Compute product > Compare window > See percentiles > Choose the fix"
+   ]
+  },
+  {
+   "note": "0.6.1",
+   "key": "d1",
+   "kind": "cols",
+   "title": "Guessing and measuring",
+   "data": [
+    "Guessing: restart and hope; blame others; no evidence; problem returns",
+    "Measuring: test each layer; show the packets; record facts; fix the cause"
+   ]
+  },
+  {
+   "note": "0.6.1",
+   "key": "d2",
+   "kind": "seq",
+   "title": "A doctor narrowing a problem",
+   "data": [
+    "actors: Patient; Nurse; Specialist",
+    "0>1 something hurts",
+    "1>0 first, simple checks",
+    "1>2 the simple checks are not enough",
+    "2>0 detailed scan"
+   ]
+  },
+  {
+   "note": "0.6.1",
+   "key": "d3",
+   "kind": "flow",
+   "title": "The order of checks",
+   "data": [
+    "Name resolves? > Host reachable? > Port open? > Protocol reply? > Capture packets"
+   ]
+  },
+  {
+   "note": "0.6.1",
+   "key": "d4",
+   "kind": "cols",
+   "title": "Active and passive tools",
+   "data": [
+    "Active: sends test traffic; easy to run; may be filtered; can add load",
+    "Passive: watches real traffic; shows truth; needs access; may expose data"
+   ]
+  },
+  {
+   "note": "0.6.1",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, ruling out name and path",
+   "data": [
+    "Complaint > Name resolves > Path reaches > Suspect the service"
+   ]
+  },
+  {
+   "note": "0.6.1",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, inside the service",
+   "data": [
+    "Port open > Error status > Read logs > Capture call > Fix the backend"
+   ]
+  },
+  {
+   "note": "0.6.1",
+   "key": "d7",
+   "kind": "star",
+   "title": "What one captured packet shows",
+   "data": [
+    "center: Packet",
+    "leaves: Time; Addresses; Ports; Flags; Length; Payload"
+   ]
+  },
+  {
+   "note": "0.6.1",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real switch, where a mirrored port can feed a capture",
+   "data": [
+    "switch"
+   ]
+  },
+  {
+   "note": "0.6.1",
+   "key": "d8",
+   "kind": "seq",
+   "title": "Silence compared with refusal",
+   "data": [
+    "actors: Client; Network; Server",
+    "0>2 SYN to closed port",
+    "2>0 RST at once",
+    "0>1 SYN to filtered port",
+    "0>1 SYN again, no answer"
+   ]
+  },
+  {
+   "note": "0.6.1",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Finding an intermittent delay",
+   "data": [
+    "Time many calls > Split the timing > Capture slow ones > Check queues > Fix and compare"
+   ]
+  },
+  {
+   "note": "0.6.1",
+   "key": "d10",
+   "kind": "flow",
+   "title": "From wire to screen",
+   "data": [
+    "Packets on card > Kernel filter > Saved to file > Decoded > Followed as stream"
+   ]
+  },
+  {
+   "note": "0.6.1",
+   "key": "d11",
+   "kind": "cols",
+   "title": "Capture filter and display filter",
+   "data": [
+    "Capture filter: applied while recording; saves space; cannot be undone; uses BPF syntax",
+    "Display filter: applied after; hides only; change any time; uses Wireshark syntax"
+   ]
+  },
+  {
+   "note": "0.6.1",
+   "key": "d12",
+   "kind": "flow",
+   "title": "What the timing shows",
+   "data": [
+    "Start > Connected > Send > Reply received > Split the total"
+   ]
+  },
+  {
+   "note": "0.6.2",
+   "key": "d1",
+   "kind": "cols",
+   "title": "Random action and a method",
+   "data": [
+    "Random action: restart many things; change several at once; no notes; fault returns",
+    "Method: define the symptom; isolate the layer; one change at a time; record and prevent"
+   ]
+  },
+  {
+   "note": "0.6.2",
+   "key": "d2",
+   "kind": "seq",
+   "title": "Finding the broken part",
+   "data": [
+    "actors: Person; Lamp; Fuse box",
+    "0>1 is it only this lamp?",
+    "1>0 others work",
+    "0>1 try a new bulb",
+    "1>0 still dark",
+    "0>2 check the fuse"
+   ]
+  },
+  {
+   "note": "0.6.2",
+   "key": "d3",
+   "kind": "flow",
+   "title": "The troubleshooting loop",
+   "data": [
+    "Symptom > Scope > Recent change > Test layers > Hypothesis > Fix and verify"
+   ]
+  },
+  {
+   "note": "0.6.2",
+   "key": "d4",
+   "kind": "layers",
+   "title": "Layers to check from the bottom",
+   "data": [
+    "Link: cable; Wi-Fi; interface up",
+    "Address: IP; mask; gateway",
+    "Path: routes; firewall",
+    "Name: DNS answer",
+    "Service: port; certificate; application"
+   ]
+  },
+  {
+   "note": "0.6.2",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, from report to suspect",
+   "data": [
+    "Vague report > One region only > Recent routing change > Suspect provider path"
+   ]
+  },
+  {
+   "note": "0.6.2",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, confirm, fix and prevent",
+   "data": [
+    "Test from region > Contact provider > Move traffic > Verify users > Add alert"
+   ]
+  },
+  {
+   "note": "0.6.2",
+   "key": "d7",
+   "kind": "star",
+   "title": "What to write down first",
+   "data": [
+    "center: Incident note",
+    "leaves: Symptom; Scope; Start time; Recent changes; Actions taken; Result"
+   ]
+  },
+  {
+   "note": "0.6.2",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real router, the first device to check at home",
+   "data": [
+    "router"
+   ]
+  },
+  {
+   "note": "0.6.2",
+   "key": "d8",
+   "kind": "seq",
+   "title": "Four tests that narrow the fault",
+   "data": [
+    "actors: Laptop; Router; Internet",
+    "0>1 ping router: ok",
+    "0>2 ping public address: ok",
+    "0>2 look up name: fails",
+    "0>2 use other resolver: ok"
+   ]
+  },
+  {
+   "note": "0.6.2",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Handling errors after a release",
+   "data": [
+    "Errors rise > Compare good and bad > Remove bad > Find missing rule > Add check"
+   ]
+  },
+  {
+   "note": "0.6.2",
+   "key": "d10",
+   "kind": "flow",
+   "title": "The chain behind one request",
+   "data": [
+    "Link > Address and route > Name > Port and handshake > Application > Its dependencies"
+   ]
+  },
+  {
+   "note": "0.6.2",
+   "key": "d11",
+   "kind": "cols",
+   "title": "Bottom up and top down",
+   "data": [
+    "Bottom up: start at cable and address; thorough; slower; good when unsure",
+    "Top down: start at the application error; fast when logs are clear; may miss low faults"
+   ]
+  },
+  {
+   "note": "0.6.2",
+   "key": "d12",
+   "kind": "flow",
+   "title": "What the search does",
+   "data": [
+    "Test the middle > Keep the failing half > Repeat > Find first break"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d1",
+   "kind": "cols",
+   "title": "Raw bytes and layered bytes",
+   "data": [
+    "Raw bytes: no owner program; no order; no damage check; one design for everything",
+    "Layered bytes: ports name programs; sequence numbers give order; checksums find damage; each layer changes alone"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d2",
+   "kind": "seq",
+   "title": "Wrapping and unwrapping",
+   "data": [
+    "actors: Sender; Depot; Receiver",
+    "0>1 box with city address and depot tag",
+    "1>1 remove tag, add next tag",
+    "1>2 same box, new tag",
+    "2>2 open box, then envelope"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d3",
+   "kind": "layers",
+   "title": "The TCP header in rows of four bytes",
+   "data": [
+    "Bytes 0 to 3: source port; destination port",
+    "Bytes 4 to 7: sequence number",
+    "Bytes 8 to 11: acknowledgment number",
+    "Bytes 12 to 15: offset and flags; window",
+    "Bytes 16 to 19: checksum; urgent pointer"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d4",
+   "kind": "layers",
+   "title": "The UDP header",
+   "data": [
+    "Bytes 0 to 3: source port; destination port",
+    "Bytes 4 to 7: length; checksum"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, going down at the sender",
+   "data": [
+    "HTTP message > TCP header added > IP header added"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, across the network and up again",
+   "data": [
+    "Frame added > Router swaps frame > Receiver strips headers > Port selects program"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d7",
+   "kind": "star",
+   "title": "What a capture shows for one segment",
+   "data": [
+    "center: Captured frame",
+    "leaves: MAC addresses; IP addresses; Ports; Sequence numbers; Flags; Data length"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real network interface card, where frames enter and leave",
+   "data": [
+    "nic"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d8",
+   "kind": "seq",
+   "title": "Sequence and acknowledgment numbers",
+   "data": [
+    "actors: Client; Server",
+    "0>1 seq 1000, 100 bytes",
+    "1>0 ack 1100",
+    "1>0 seq 7000, 500 bytes",
+    "0>1 ack 7500"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d9",
+   "kind": "cols",
+   "title": "Choosing a transport",
+   "data": [
+    "All of it must arrive: firmware update; file; payment record; use TCP",
+    "Only the newest matters: sensor reading; live position; voice; use UDP"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d10",
+   "kind": "flow",
+   "title": "How the receiver dispatches",
+   "data": [
+    "Frame type > IP protocol field > Destination port > Socket > Program"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d11",
+   "kind": "cols",
+   "title": "Layer 4 and layer 7 devices",
+   "data": [
+    "Layer 4: reads addresses and ports; fast; cannot see the web path; one choice per connection",
+    "Layer 7: reads the request; slower; can route by path or header; needs decryption for HTTPS"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d12",
+   "kind": "flow",
+   "title": "What the parser does",
+   "data": [
+    "Read fixed bytes > Unpack numbers > Decode flag bits > Report fields"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "d1",
+   "kind": "cols",
+   "title": "Shared and separate networking",
+   "data": [
+    "One shared network: one port 80; services see each other; one address; easy but crowded",
+    "Separate networks: each has port 80; isolated by default; own address; needs wiring"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "d2",
+   "kind": "star",
+   "title": "The house and its rooms",
+   "data": [
+    "center: Hallway",
+    "leaves: Room A; Room B; Room C; Front door"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "d3",
+   "kind": "layers",
+   "title": "The parts from inside to outside",
+   "data": [
+    "Container: eth0; private address; routes",
+    "Link: veth pair",
+    "Host: bridge; NAT rules; firewall",
+    "Outside: host card; physical network"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Outbound traffic from a container",
+   "data": [
+    "App > eth0 > veth pair > Bridge > NAT rule > Physical card"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "d5",
+   "kind": "seq",
+   "title": "Name lookup and connection",
+   "data": [
+    "actors: Web; Name server; Database",
+    "0>1 where is db?",
+    "1>0 172.18.0.3",
+    "0>2 connect to port 5432",
+    "2>0 reply"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5 across the bridge",
+   "data": [
+    "Web veth > Bridge > Database veth > Reply returns"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "d7",
+   "kind": "layers",
+   "title": "From outside to a pod",
+   "data": [
+    "Entry: ingress or gateway",
+    "Stable address: service",
+    "Workers: pod; pod; pod",
+    "Wiring: CNI plugin on each node"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real data centre rack, where the machines that host containers live",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "d8",
+   "kind": "seq",
+   "title": "Port publishing",
+   "data": [
+    "actors: Browser; Host; Container",
+    "0>1 request to host port 8080",
+    "1>2 rewritten to port 80",
+    "2>1 reply",
+    "1>0 reply from port 8080"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Overlay between two nodes",
+   "data": [
+    "Pod A > Node 1 wraps > Physical network > Node 2 unwraps > Pod B"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "d10",
+   "kind": "flow",
+   "title": "How the kernel handles a translated packet",
+   "data": [
+    "Packet arrives > Netfilter hook > NAT rule > Connection tracked > Forwarded"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "d11",
+   "kind": "cols",
+   "title": "Sidecar proxy and no proxy",
+   "data": [
+    "Without mesh: application handles retries and encryption; simple; uneven between teams",
+    "With mesh: a proxy beside each service handles them; consistent; extra latency and resources"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "d12",
+   "kind": "flow",
+   "title": "What the service does",
+   "data": [
+    "List pods > Keep ready ones > Pick one > Send request"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "d1",
+   "kind": "cols",
+   "title": "One flat network and a designed one",
+   "data": [
+    "Flat public network: every machine has a public address; any can be probed; changes are risky; no separation",
+    "Designed VPC: only entry points are public; data is private; small blast radius; clear paths"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "d2",
+   "kind": "star",
+   "title": "The building and its parts",
+   "data": [
+    "center: Building",
+    "leaves: Lobby; Office floor; Records room; Mail room; Lift signs"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "d3",
+   "kind": "layers",
+   "title": "A three-tier layout in two zones",
+   "data": [
+    "Public subnets: load balancer; NAT gateway",
+    "Application subnets: app servers; app servers",
+    "Data subnets: database; replica"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Inbound and outbound paths",
+   "data": [
+    "User > Internet gateway > Load balancer > App server > Database"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "d5",
+   "kind": "seq",
+   "title": "Outbound through a NAT gateway",
+   "data": [
+    "actors: Private server; NAT gateway; Update site",
+    "0>1 request",
+    "1>2 request from public address",
+    "2>1 reply",
+    "1>0 reply delivered"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, out and back",
+   "data": [
+    "NAT gateway > Internet gateway > Internet > Reply > Private server"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "d7",
+   "kind": "layers",
+   "title": "Ways to connect",
+   "data": [
+    "Between VPCs: peering; transit hub",
+    "To services: private endpoint",
+    "To offices: VPN; dedicated link"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real data centre rack, the hardware behind a virtual network",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "d8",
+   "kind": "seq",
+   "title": "Planning order",
+   "data": [
+    "actors: You; Address plan; Cloud",
+    "0>1 pick a range and check overlaps",
+    "0>1 split by zone and purpose",
+    "0>2 create VPC and subnets",
+    "0>2 add routes and rules"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Finding a blocked connection",
+   "data": [
+    "Timeout > Check route > Check security group > Check subnet ACL > Confirm in logs"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "d10",
+   "kind": "flow",
+   "title": "How a packet is decided",
+   "data": [
+    "Packet leaves > Security group check > Route lookup > Subnet ACL > Delivered"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "d11",
+   "kind": "cols",
+   "title": "Security group and network ACL",
+   "data": [
+    "Security group: on the interface; allow only; stateful; evaluated as a whole",
+    "Network ACL: on the subnet; allow and deny; stateless; numbered order"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "d12",
+   "kind": "flow",
+   "title": "What the check does",
+   "data": [
+    "List ranges > Compare pairs > Report overlaps > Fix before creating"
+   ]
+  }
+ ]
+}

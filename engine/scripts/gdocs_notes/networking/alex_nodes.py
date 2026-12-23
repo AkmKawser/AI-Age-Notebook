@@ -142,19 +142,14 @@ def badge(x, y, number, color):
 
 
 def column(cx, top, title, points, width, height):
-    """One side of a comparison: dashed cyan group, icon and name on top, short lines under it."""
-    kind = icon_kind(title) or "document"
-    out = (f'<rect x="{cx - width / 2}" y="{top}" width="{width}" height="{height}" rx="22" fill="none" '
-           f'stroke="#3FB0CE" stroke-width="1.6" stroke-dasharray="7 5"/>') + draw(kind, cx, top + 44, 1.05)
-    heads = wrap(title, max(9, int(width / 10.5)))
-    out += label(cx, top + 94, heads, 20, weight=700)
-    y = top + 102 + 23 * len(heads)
-    for point in points:
-        for line in wrap(point, max(10, int((width - 20) / 8.6))):
-            out += label(cx, y, [line], 17)
-            y += 22
-        y += 8
-    return out
+    """One side of a comparison, with the icon that matches its title."""
+    return pat.comparison_column(cx, top, width, height, draw(icon_kind(title) or "document", cx, top + 44, 1.05),
+                                 wrap(title, max(9, int(width / 10.5))),
+                                 [wrap(p, max(10, int((width - 20) / 8.6))) for p in points])
+
+
+def spokes(centre, spots):
+    return pat.spokes(centre, spots)
 
 
 def tier(x, y, w, h):

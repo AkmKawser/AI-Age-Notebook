@@ -189,9 +189,9 @@ def check(path: Path, kind: str) -> list[str]:
     if path.suffix.lower() != ".docx":
         return ["Only .docx note files can be checked. Build the note as .docx."]
     import rules_checklist
-    import watch_icons
+    import watch_diagram_store
     errors = [f"Rule {k}: no entry in rules_checklist.py" for k in rules_checklist.missing()]
-    errors += watch_icons.problems()
+    errors += watch_diagram_store.problems()
     errors += check_docx(path, kind)
     if kind == "concept":
         errors += rules_checklist.deep_checks(path)
