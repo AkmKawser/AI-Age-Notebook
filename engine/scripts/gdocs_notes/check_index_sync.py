@@ -6,8 +6,8 @@ from a cloud export.
 
 Checks (offline):
   * the outline table is present (columns '#' ... 'Status');
-  * every networking note in networking/notes/*.note has exactly one outline row,
-    marked Written, with a Google Docs link.
+  * every written networking note has exactly one outline row, marked Written,
+    with a Google Docs link.
 
 The local copy can only be compared with the cloud through an export of the
 Google Doc. With a `gdocs` command on PATH the export is automatic; without it,
@@ -31,6 +31,16 @@ ROOT = HERE.parents[2]
 DOCX_PATH = ROOT / "System Design — Master Outline & Document Directory.docx"
 NOTES_DIR = HERE / "networking" / "notes"
 MASTER_OUTLINE_DOC_ID = "1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY"
+
+
+def networking_note_codes(folder: Path = NOTES_DIR) -> list[str]:
+    """Codes of every written note: notes/*.note, plus notes built from note_<code>.py."""
+    codes = {p.stem for p in folder.glob("*.note")}
+    for p in folder.parent.glob("note_*.py"):
+        match = re.fullmatch(r"note_(\d+(?:_\d+)+)", p.stem)
+        if match:
+            codes.add(match.group(1).replace("_", "."))
+    return sorted(codes)
 
 
 def read_rows(path: Path) -> list[dict] | None:
@@ -80,8 +90,9 @@ def install_export(export: Path, target: Path = DOCX_PATH) -> bool:
     old = read_rows(target) or []
     old_set = {(tuple(r["cells"]), tuple(r["links"])) for r in old}
     new_set = {(tuple(r["cells"]), tuple(r["links"])) for r in new}
-    shutil.copyfile(export, target)
-    print(f"[IndexChecker] Local copy refreshed: {len(new - set() if False else new_set - old_set)} rows new or changed, "
+    if not (target.exists() and target.samefile(export)):
+        shutil.copyfile(export, target)
+    print(f"[IndexChecker] Local copy refreshed: {len(new_set - old_set)} rows new or changed, "
           f"{len(old_set - new_set)} old rows gone, {len(new)} rows now.")
     return True
 
@@ -112,7 +123,7 @@ def sync_if_needed(refresh: bool = False, export: Path | None = None) -> bool:
         print("[IndexChecker] Not compared with the cloud (no export available). "
               "Download the Master Outline as .docx and run with --export FILE.")
 
-    codes = sorted(p.stem for p in NOTES_DIR.glob("*.note"))
+    codes = networking_note_codes()
     problems = find_problems(DOCX_PATH, codes)
     for line in problems:
         print(f"[IndexChecker] PROBLEM {line}")
