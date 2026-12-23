@@ -277,6 +277,7 @@ The same page can fail at many places. That is, the blast radius depends on the 
 First, ask who is affected. Second, find the earliest failing stage. Third, check what changed. Fourth, restore and then investigate.
 Keep short notes of normal timings. For example, you then see at once which stage grew.
 Practise one of these failures in a test system.
+See how long you take to find it.
 ## 17
 Beginners compress the path into one word. That is, check these.
 |Mistake|Why it happens|What is true|
