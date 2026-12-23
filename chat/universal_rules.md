@@ -1496,3 +1496,18 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 - **Delete through `.trash` (added 2026-12-23, set by the user)**: For any Drive file, first move it into the `.trash` folder at the root of My Drive (id `1GmS_PTv9_7HL0xYuA7ixZzkXg3-DLcbj`), then delete it (move to Drive trash) from there. Why: if the file is restored later, it returns to `.trash`, not to the working folder.
 - **Protected files**: Files the user created or edited stay under Rules 21 and 32; if one looks like a duplicate, ask first.
 - **Report**: Say which files went to the trash.
+
+---
+
+### Rule 113: Every diagram follows the Alex Xu book pattern (added 2026-12-23)
+
+All diagrams in every note, document and README must use the drawing pattern of Alex Xu's System Design Interview book.
+That is, the same icons, boxes, arrows, step circles, colours and layouts.
+
+- The pattern is stored in `engine/diagram_style/ALEX_XU_STYLE.md`. Read it before drawing.
+- `engine/diagram_style/gallery.png` shows every shape.
+- Draw only with `engine/scripts/alex_xu_diagrams.py` and `engine/scripts/alex_xu_patterns.py`.
+- Use an icon wherever one exists. A plain box is only for a named service or step with no icon.
+- If a needed shape is missing, look at the book again, add the shape to the library and record it in the guide.
+- Figures from the book are never copied into a note. Only the drawing style is followed.
+
