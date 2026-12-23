@@ -191,12 +191,12 @@ def load_balancer_icon(cx: float, cy: float, label: str = "Load balancer") -> st
 def _cylinder_svg(
     cx: float,
     cy: float,
-    label: str,
-    sublabel: str,
-    text: str,
     fill: str,
     top: str,
     stroke: str,
+    text: str,
+    label: str,
+    sublabel: str = "",
 ) -> str:
     """Solid book cylinder with a white rim line and a large white word on the body."""
     word = _text(0, 14, text, 20 if len(text) <= 3 else 12, "#FFFFFF") if text else ""
@@ -238,21 +238,15 @@ def cache_icon(cx: float, cy: float, label: str = "Cache", sublabel: str = "") -
 
 
 def cache_cluster_icon(cx: float, cy: float, label: str = "Metadata Cache") -> str:
-    """Stacked 3-cylinder CACHE cluster inside rounded container (Fig 11-4, 14-5)."""
-    cyls = []
-    for ox, oy in ((-18, -14), (0, -4), (18, 6)):
-        cyls.append(
-            f'<g transform="translate({ox},{oy})">'
-            f'<path d="M-16,-11 V11 C-16,16 16,16 16,11 V-11 Z" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.6"/>'
-            f'<ellipse cx="0" cy="-11" rx="16" ry="5.5" fill="#3B82F6" stroke="#FFFFFF" stroke-width="1.6"/>'
-            f'<text x="0" y="5" text-anchor="middle" font-family=\'{FONT}\' font-size="8.5" font-weight="800" fill="#FFFFFF">CACHE</text>'
-            f'</g>'
-        )
-    return f'''<g transform="translate({cx},{cy})">
-      <rect x="-52" y="-42" width="104" height="78" rx="14" fill="#FFFFFF" stroke="{COLORS["user_stroke"]}" stroke-width="2"/>
-      {"".join(cyls)}
-      <text x="0" y="54" text-anchor="middle" font-family='{FONT}' font-size="13.5" font-weight="700" fill="{COLORS["ink"]}">{label}</text>
-    </g>'''
+    """Three overlapping CACHE squares inside a thin box."""
+    tiles = "".join(
+        f'<g transform="translate({cx - 34 + i * 17},{cy - 30 + i * 9})"><rect width="38" height="36" rx="5" '
+        f'fill="{COLORS["cache_fill"]}" stroke="#FFFFFF" stroke-width="1.5"/>'
+        + (_text(19, 14, "CACHE", 9, "#FFFFFF", weight=700) if i == 2 else "") + "</g>"
+        for i in range(3))
+    box = (f'<rect x="{cx - 52}" y="{cy - 40}" width="104" height="72" rx="12" fill="none" '
+           f'stroke="{COLORS["service_stroke"]}" stroke-width="1.6"/>')
+    return f'<g>{box}{tiles}{_text(cx, cy + 50, label, 14)}</g>'
 
 
 def db_cluster_icon(cx: float, cy: float, label: str = "Metadata DB") -> str:
@@ -612,7 +606,7 @@ def arrow(
     step_svg = ""
     if step is not None:
         sx = (x1 + x2) / 2 - 20 if beside else (x1 + x2) / 2 - (len(label) * 3.6 + 16 if label else 0) + label_dx
-        step_svg = step_badge(sx, my, step)
+        step_svg = step_badge(sx, my if (label or beside) else my - 15, step)
     err_svg = ""
     if error_x:
         ex, ey = (x1 + x2) / 2, (y1 + y2) / 2

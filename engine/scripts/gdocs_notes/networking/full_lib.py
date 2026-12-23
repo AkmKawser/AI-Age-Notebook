@@ -213,7 +213,7 @@ def build(mod, out: Path) -> Path:
             body, title = spec[0], spec[1]
             w, h = 1000, 540
             page.set_viewport_size({"width": w, "height": h})
-            page.set_content(f"<body style='margin:0'>{wrap_svg(body, w, h, title)}</body>")
+            page.set_content(f"<body style='margin:0'>{wrap_svg(body, w, h)}</body>")
             pngs[key] = (out / f"{key}.png", w, h)
             page.screenshot(path=str(pngs[key][0]))
             if '<image ' not in body:  # flat drawings: a palette PNG stays sharp and small

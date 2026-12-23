@@ -39,8 +39,8 @@ HEADS = ["The problem it solves", "Real-life analogy", "Before you start: the ba
          "Error handling and testing", "Going deeper", "Origin and why it has this name", "How it breaks at 3 AM",
          "Common beginner mistakes", "Close relatives", "When to use it and trade-offs",
          "Questions an interviewer may ask", "Check yourself", "References"]
-COL = [("#2563EB", "#EFF6FF"), ("#16A34A", "#F0FDF4"), ("#7C3AED", "#FAF5FF"), ("#B45309", "#FFFBEB"), ("#0D9488", "#F0FDFA")]
-
+# the book draws every box the same way: thin cyan outline on white
+COL = [("#3FB0CE", "#FFFFFF")] * 5
 
 def flow(lines, vertical=False):
     names = [n.strip() for n in lines[0].split(" > ")]
@@ -53,7 +53,7 @@ def flow(lines, vertical=False):
             out += box(500, 108 + i * step, t, 600, min(74, step - 24), *COL[i % 5])
         for i in range(n - 1):
             h = min(74, step - 24)
-            out += arr(500, pos[i][1] + h / 2, 500, pos[i + 1][1] - h / 2, edges[i] if i < len(edges) else "", i + 1, label_dx=20, color="#2563EB")
+            out += arr(500, pos[i][1] + h / 2, 500, pos[i + 1][1] - h / 2, edges[i] if i < len(edges) else "", i + 1, label_dx=20, color="#2F6690")
         return out
     per = n if n <= 5 else 4
     rows = (n + per - 1) // per
@@ -71,9 +71,9 @@ def flow(lines, vertical=False):
         label = edges[i] if i < len(edges) else ""
         if y1 == y2:
             d = 1 if x2 > x1 else -1
-            out += arr(x1 + d * (w / 2 + 3), y1, x2 - d * (w / 2 + 3), y2, label, i + 1, label_dy=-68 if label else None, color="#2563EB")
+            out += arr(x1 + d * (w / 2 + 3), y1, x2 - d * (w / 2 + 3), y2, label, i + 1, label_dy=-68 if label else None, color="#2F6690")
         else:
-            out += arr(x1, y1 + 58, x2, y2 - 58, label, i + 1, label_dx=20, color="#2563EB")
+            out += arr(x1, y1 + 58, x2, y2 - 58, label, i + 1, label_dx=20, color="#2F6690")
     return out
 
 
@@ -85,11 +85,11 @@ def seq(lines):
     gap = min(70, 350 // len(msgs))
     out = ""
     for i, a in enumerate(actors):
-        out += f'<line x1="{xs[i]}" y1="140" x2="{xs[i]}" y2="525" stroke="#3B82F6" stroke-width="2.4"/>'
+        out += f'<line x1="{xs[i]}" y1="140" x2="{xs[i]}" y2="525" stroke="#2F6690" stroke-width="1.6"/>'
         out += box(xs[i], 106, a, min(230, 700 // n + 30), 74, *COL[i % 5])
     for k, (a, b, label) in enumerate(msgs):
         y, a, b = 185 + k * gap, int(a), int(b)
-        color = "#2563EB" if b > a else "#16A34A"
+        color = "#2F6690" if b > a else "#16A34A"
         if a == b:
             out += note(xs[a], y - 4, label, 18, color, 700) + badge(xs[a] - len(label) * 4.6 - 18, y - 10, k + 1, color)
             continue
