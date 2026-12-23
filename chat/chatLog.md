@@ -6580,3 +6580,9 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Publish all the networking notes (new and rebuilt), relink the Master Outline and the overview, remove the old copies, review the published documents page by page, and fix pictures in documents made by the older screenshot scripts.
 - **Agentic Log**: Published 51 networking documents (all passed the rules gate). Repointed 74 links in the overview and 37 in the Master Outline, added 14 overview rows and marked 14 outline rows Written. Moved 31 superseded agent-made copies to `.trash`. Reviewed all 51 documents (1,241 pages). Trimmed blank borders from 68 older PNGs (`5338423`) and replaced 55 of those pictures in the Step, Case Study, Real-World Project, overview, data and server documents, checking captions against each picture. 13 trimmed files were not replaced: `sbs_01` to `sbs_05` (not referenced by the documents read) and the `book_showcase_*`, `fig_1_*` and `vid_*` pictures (containing documents not located). Six old 0.1 to 0.6 networking documents cannot be removed through the connector.
 - **Agent Response**: Reported the results, the old documents left for the user to delete, and the pictures not replaced.
+
+### 2026-12-23 — Oversized pictures in the FoodTown Step documents resized
+
+- Request: resize the oversized pictures in the Step documents to fit 525×285 pt (Rule 116).
+- Done: 32 pictures resized in Steps 1–14 (display size only; same repo picture files, reinserted at the same position).
+- Checked by re-reading all 14 documents: 73 pictures, none larger than 525×285 pt.
