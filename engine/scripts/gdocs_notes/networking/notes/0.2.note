@@ -26,6 +26,7 @@ In other words, a letter can arrive while the worker is busy, but the pigeonhole
   how: Read each row from left to right.
   desc: Each row pairs an office idea with a network idea. First, the address finds the building. Second, the number finds the office. Third, waiting places hold what cannot be handled yet. Without it: visitors and letters would be lost. Takeaway: find the machine, then the program, then wait in line.
 The analogy stops at one point. That is, a computer handles thousands of offices and millions of letters each second.
+The worker does not stand at the door waiting. That is, the mail room holds things until the worker comes.
 ## 3
 Learn these words first [1] [2]. That is, server logs use them.
 |Word|Plain meaning|Small example|
@@ -37,6 +38,7 @@ Learn these words first [1] [2]. That is, server logs use them.
 |File descriptor|A number naming an open item|The socket is number 5|
 TCP is a protocol that delivers bytes in order and repairs loss. In other words, it feels like a pipe.
 UDP sends single messages with no promise of delivery. For example, a lost video packet is simply skipped.
+An interrupt is a signal from hardware that asks the processor for attention. For example, the card raises one when packets arrive.
 ## 4
 In real life: these queues are areas of the server's memory managed by the operating system [2].
 Why this matters so much: many outages are a full queue, not a slow processor. Knowing the queues tells you where to look.
@@ -58,6 +60,9 @@ What this is NOT: a socket is not a cable or a physical port. It is a record in 
   1>2 here is the socket
   how: Read from top to bottom.
   desc: The program listens. The kernel completes the handshake with the client. The program then takes the ready connection with accept. First, the kernel does the handshake alone. Without it: each program would handle raw packets. Takeaway: accept only collects what the kernel prepared.
+It helps to see who does what. The kernel handles handshakes, ordering, loss and buffering. Your program decides what the bytes mean and when to read them. That is, the work is split in two.
+It also helps to see what grows with load. More callers mean more sockets, more buffer memory and longer queues. For example, ten thousand idle connections still hold memory, although they send nothing.
+A full queue rarely raises an error in your own code. In other words, you must read the counters of the operating system to notice it.
 ## 5
 We grow one server from a single caller to many thousands. That is, each limit appears in turn.
 Stage 1: a program serves one caller and the others wait.
@@ -84,6 +89,7 @@ Socket behaviour belongs to the low levels of a design. That is, it decides how 
 |Low-level design (current focus)|Ports, buffers, backlog|How large is each queue?|
 A capacity estimate should count connections, not only requests. For example, long-lived chat lines fill memory while sending little.
 ==Each connection also uses a file descriptor.== In other words, the operating system limit must be raised for large servers.
+State these limits in the design. For example, write the expected number of open connections beside each server box.
 ## 7
 These are the parts between wire and program [2]. That is, each can become the bottleneck.
 |Part|What it does|Example|If it is full|
@@ -116,6 +122,7 @@ Step 6: the reply waits in the send buffer until TCP may send it.
   Card receives > Stack matches socket > Buffer fills > Program reads > Program replies
   how: Read from left to right.
   desc: The packet is received, matched, buffered, read and answered. First, your code appears only near the end. Without it: there would be no order to the work. Takeaway: most of the path is inside the kernel.
+Each hand-over adds a little delay. That is, a busy program that reads late adds the largest part.
 ## 9
 A ticket site opens sales and thousands click at once. That is, a sudden burst of new connections.
 |Word you need|Meaning in this example|
@@ -143,6 +150,7 @@ You meet sockets in almost every server program. That is, libraries usually hide
 |Local services|Unix socket|File permissions|
 You can list the sockets on a Linux machine with ss. For example, ss -ltn shows listening TCP ports and their queue sizes.
 A Unix domain socket connects programs on the same machine. In other words, it skips the network and uses a file path as the name.
+Connection pools reuse open TCP connections. For example, a web server keeps a few dozen to its database instead of opening one per request.
 ## 11
 Inside the kernel, the socket carries a state and several counters. That is, it is a small record that changes with events.
 First, TCP keeps sequence numbers to order bytes and detect loss.
@@ -155,6 +163,7 @@ Fifth, the listen backlog is also capped by a system setting on Linux, called so
   Program reads slowly > Receive buffer fills > Window shrinks > Sender pauses
   how: Read from left to right.
   desc: Unread data fills the buffer. TCP advertises less room. The sender stops until room appears. First, the pressure travels back by itself. Without it: data would be lost or memory would explode. Takeaway: TCP has built-in flow control.
+These values change many times each second. In other words, a connection is a living record, not a fixed setting.
 ## 12
 This program sends one message between two sockets on your own machine. That is, you can see the queue work.
 ```
@@ -210,6 +219,13 @@ except OSError:
 ```
 The port was free a moment ago, so the connection should fail and be handled.
 On Linux, counters for listen overflows are shown by netstat -s or nstat. In other words, you can prove a queue overflowed.
+Close every socket on every path, including errors. That is, use a with block or a finally block.
+Set keep-alive for long idle connections. For example, it helps find a peer that vanished without saying goodbye.
+Load-test with slow clients as well as fast ones. In other words, a slow reader reveals buffer problems that a fast test hides.
+@flow d12 | Finding which queue overflowed
+  Users time out > Check listen queue > Check drop counters > Check open files > Fix that limit
+  how: Read from left to right.
+  desc: Start from the symptom, then read each counter in turn. First, the counter that grows points to the cause. Without it: you would change settings at random. Takeaway: measure the queue before changing it.
 ## 14
 At high rates, the hand-overs themselves become the cost. That is, engineers reduce copies and wake-ups.
 First, the card can spread packets over several queues, one per processor core.
@@ -223,6 +239,7 @@ Note 0.10 follows the packet path in much more detail. For example, it covers eB
   Event loop: one worker watches many sockets; low memory per connection; long tasks block the loop
   how: Compare the columns.
   desc: The left column is easy to write. The right column carries more connections. First, neither is always better. Without it: you might pick a model that fails at your scale. Takeaway: choose by the number of idle connections.
+These methods trade simplicity for speed. For example, zero-copy sending needs care about when a buffer may be reused.
 ## 15
 The name socket suggests a place to plug into, and it came into wide use with the Berkeley interface.
 The kernel is called so because it is the core, like the kernel inside a nut.
@@ -234,6 +251,7 @@ The kernel is called so because it is the core, like the kernel inside a nut.
 |2022|TCP specification revised|RFC 9293 [1]|
 Please verify dates in the listed sources before quoting them. In other words, treat the table as a guide.
 The words transmission control in TCP say its job: it controls how data is transmitted.
+TCP was published as RFC 793 in 1981, and the Berkeley socket interface appeared in 1983. The names have stayed, although the code changed many times.
 ## 16
 Queue failures look strange because nothing has crashed. That is, look at the counters.
 |Failure|Blast radius|How you notice|Recovery|
@@ -243,6 +261,7 @@ Queue failures look strange because nothing has crashed. That is, look at the co
 |Stuck workers|All requests|Queue grows, processor idle|Add timeouts|
 First, check how many connections are open. Second, check the listen queue with ss. Third, check the drop counters. Fourth, check for calls without timeouts.
 ==A restart may hide a leak for a few hours.== For example, plot open descriptors over days to see a steady rise.
+Raise alerts on the counters, not only on errors. For example, any steady rise in listen drops deserves a look.
 ## 17
 Beginners carry a few wrong pictures of sockets. That is, check them.
 |Mistake|Why it happens|What is true|
@@ -253,6 +272,7 @@ Beginners carry a few wrong pictures of sockets. That is, check them.
 |UDP is always faster|Fewer steps|The application must handle loss|
 The third mistake breaks programs under real traffic. For example, a message may arrive in two pieces.
 In other words, mark where each message ends, with a length or a separator.
+The fourth mistake comes from a good intention. That is, a large buffer hides a slow reader for longer while delay keeps growing.
 ## 18
 Several related ways move data between programs. That is, compare them.
 |Term|What it is|Difference|
@@ -262,6 +282,7 @@ Several related ways move data between programs. That is, compare them.
 |QUIC|Transport over UDP|Streams and encryption built in|
 QUIC is handled mostly inside the program's library. That is, it uses one UDP socket for many logical streams.
 For example, a browser can keep several requests moving even when one stream loses a packet.
+Shared memory needs rules about who may write. For example, a lock or a ring of slots keeps two writers apart.
 ## 19
 Choose the transport and the serving model together. That is, match the traffic.
 |Need|Good choice|Price|
@@ -272,6 +293,7 @@ Choose the transport and the serving model together. That is, match the traffic.
 |Same machine only|Unix socket|No remote access|
 A sensible start is TCP with your framework's default server. In other words, change the model only when measurement shows a limit.
 Record the limits you set. That is, a later engineer should know why the numbers are there.
+Check the limits again after each large growth. That is, a value chosen for one thousand users may fail at fifty thousand.
 ## 20
 Interviewers use sockets to check depth. That is, name the queue and the limit.
 |Question|Answer|
@@ -282,6 +304,7 @@ Interviewers use sockets to check depth. That is, name the queue and the limit.
 |What happens when a UDP buffer fills?|Datagrams are dropped|
 A strong answer names what to measure. For example, say you would check the listen queue and drop counters.
 Then state the fix in order: read faster first, and only then enlarge the queue.
+If asked about one million connections, count memory per socket first. In other words, give a number and then the design.
 ## 21
 Test your memory. That is, cover the right column and answer.
 |Question|Answer|
@@ -292,6 +315,7 @@ Test your memory. That is, cover the right column and answer.
 |Which tool lists sockets on Linux?|ss|
 If an answer was hard, reread step 4. In other words, draw the two queues and two buffers.
 As practice, run the programs above, then send a longer message and read it in small pieces.
+Then run ss on a busy machine. That is, find the listening ports and read the queue columns beside them.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
 - [1] RFC 9293, Transmission Control Protocol, 2022.

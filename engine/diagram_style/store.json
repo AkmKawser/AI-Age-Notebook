@@ -2198,6 +2198,15 @@
   },
   {
    "note": "0.1",
+   "key": "d12",
+   "kind": "flow",
+   "title": "Checking a record change from outside",
+   "data": [
+    "Change the record > Ask the owner server > Ask public resolvers > Open the site > Watch errors"
+   ]
+  },
+  {
+   "note": "0.1",
    "key": "d11",
    "kind": "cols",
    "title": "Two ways to reach the nearest location",
@@ -3398,6 +3407,15 @@
    "title": "The order inside the demo",
    "data": [
     "Listen > Client connects > Client sends > Accept > Read"
+   ]
+  },
+  {
+   "note": "0.2",
+   "key": "d12",
+   "kind": "flow",
+   "title": "Finding which queue overflowed",
+   "data": [
+    "Users time out > Check listen queue > Check drop counters > Check open files > Fix that limit"
    ]
   },
   {
