@@ -1535,12 +1535,12 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 ### Rule 115: Every diagram is checked after drawing and before publishing (added 2026-12-23)
 
 - **Directive (set by the user)**: After any diagram is drawn, it is checked again to confirm that everything is right. The check runs before publishing, every time, and nothing is published without it.
-- **What the check measures**: No label under a step circle or an icon, no label on top of another label, and nothing cut off at the edge of the picture.
+- **What the check measures**: No label under a step circle or an icon, no label on top of another label, no line, arrow or box border running through a label, and nothing cut off at the edge of the picture. A label that must sit on a line gets a white plate behind it.
 - **When it runs**: The note builder measures each diagram right after drawing it and stops the build on any defect. The watcher `engine/scripts/watch_diagram_overlap.py` measures all diagrams again whenever a drawing source changes.
 - **Publish gate**: `watch_rules_gate.py check` fails a `.docx` that holds any drawing without a pass from the current checker. The Claude Code hook then blocks the upload (Rule 110).
 - **A new builder**: Any new script that draws diagrams calls `approve()` from the checker after it saves each picture.
 - **A picture placed by another route** (for example `insertInlineImage` in a live Google Doc) is measured with the same checker before it is inserted. The hook cannot see this route, so the agent is responsible.
-- **Still checked by eye**: The machine does not judge a line that crosses a label, or whether the picture teaches the idea. Look at every rendered image as well (Rule 2).
+- **Still checked by eye**: The machine does not judge whether the picture teaches the idea. Look at every rendered image as well (Rule 2).
 - **A new kind of defect**: When a defect is found that the check missed, add it to the checker in the same change (Rule 103).
 
 ---
