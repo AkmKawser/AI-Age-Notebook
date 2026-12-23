@@ -6602,3 +6602,13 @@ This file records the chronological session log of all user requests, architectu
 **Agentic log:** `check_index_sync.py` failed because it called a `gdocs` command that is not installed and compared an old outline layout. Rewrote it to check every written networking note (51) against the current outline table and to refresh the local Word copy from an export (`--export FILE`). Tests passed; 0 problems on the local copy; the cloud comparison needs an export. A background watcher pushed the first version as `5b25901`; the rest is in `874b976`.
 
 **Agent response:** Script fixed and pushed. Socket programming is topic 0.2.3, marked Written.
+
+---
+
+## 2026-12-24 — Rule 118: learning list, checker and beginner review
+
+**User instruction:** "Yes, build it" (a generic check so future notes do not leave out their own topic).
+
+**Agentic log:** Added `engine/scripts/note_learning.py` with tests, hooked it into `watch_rules_gate.py`, added Rule 118, wrote the learning list for note 0.0.4 and ran a second AI as beginner reviewer. 0.0.4 passed the old gate and fails the new one: Presentation and Session not explained, main picture incomplete, 19 of 24 review answers passed.
+
+**Agent response:** Built and pushed. Note 0.0.4 is not rewritten yet.

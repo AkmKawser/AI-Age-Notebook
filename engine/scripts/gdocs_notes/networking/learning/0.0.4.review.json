@@ -1,0 +1,127 @@
+{
+ "note": "77310c79e19480ca366b8c23fe81164d639d40172d00ae5537b572d693cbbca3",
+ "date": "2026-12-24",
+ "reviewer": "Claude (beginner reviewer agent)",
+ "answers": [
+  {
+   "term": "Application layer",
+   "ok": true,
+   "answer": "It is where programs speak meaning, saying things such as 'give me this page', without knowing which cable is used."
+  },
+  {
+   "term": "Presentation layer",
+   "ok": false,
+   "answer": "Missing: the note only names it as one of the three OSI layers the application level is split into; its job is never explained."
+  },
+  {
+   "term": "Session layer",
+   "ok": false,
+   "answer": "Missing: the note only names it as one of the three OSI layers the application level is split into; its job is never explained."
+  },
+  {
+   "term": "Transport layer",
+   "ok": true,
+   "answer": "It connects one program to another using a port number. TCP gives order and resending; UDP gives speed with no promises."
+  },
+  {
+   "term": "Network layer",
+   "ok": true,
+   "answer": "It connects one machine to another across many networks using IP addresses; routers read them to choose the next step."
+  },
+  {
+   "term": "Data link layer",
+   "ok": true,
+   "answer": "It moves a frame across one single hop, such as laptop to home router, using MAC addresses, with a check value to catch damage."
+  },
+  {
+   "term": "Physical layer",
+   "ok": true,
+   "answer": "It turns bits into signals: electricity, light or radio."
+  },
+  {
+   "term": "TCP",
+   "ok": true,
+   "answer": "OSI 7, 6 and 5 form the TCP/IP application layer; transport is OSI 4, network OSI 3, link OSI 2 and physical OSI 1."
+  },
+  {
+   "term": "Encapsulation",
+   "ok": true,
+   "answer": "Each layer adds its own header (link also a trailer) around the data from above and leaves that data unchanged."
+  },
+  {
+   "term": "Data",
+   "ok": false,
+   "answer": "Missing: the note never says what the data is called at layers 5 to 7."
+  },
+  {
+   "term": "Segment",
+   "ok": true,
+   "answer": "At the transport layer it is a segment for TCP (a datagram for UDP)."
+  },
+  {
+   "term": "Packet",
+   "ok": true,
+   "answer": "At the network layer it is a packet."
+  },
+  {
+   "term": "Frame",
+   "ok": true,
+   "answer": "At the link layer it is a frame."
+  },
+  {
+   "term": "Bits",
+   "ok": false,
+   "answer": "Missing: the note says the physical layer turns bits into signals but never states that the data at this layer is called bits."
+  },
+  {
+   "term": "HTTP",
+   "ok": true,
+   "answer": "The application layer."
+  },
+  {
+   "term": "TLS",
+   "ok": true,
+   "answer": "Between the application and TCP; it does not fit one OSI layer neatly."
+  },
+  {
+   "term": "TCP",
+   "ok": true,
+   "answer": "The transport layer (OSI 4)."
+  },
+  {
+   "term": "UDP",
+   "ok": true,
+   "answer": "The transport layer (OSI 4)."
+  },
+  {
+   "term": "IP",
+   "ok": true,
+   "answer": "The network layer (OSI 3)."
+  },
+  {
+   "term": "Ethernet",
+   "ok": true,
+   "answer": "The link layer (OSI 2)."
+  },
+  {
+   "term": "Firewall",
+   "ok": true,
+   "answer": "Layers 3 and 4, allowing by address and port."
+  },
+  {
+   "term": "Router",
+   "ok": true,
+   "answer": "Layer 3, the network layer."
+  },
+  {
+   "term": "Switch",
+   "ok": true,
+   "answer": "Layer 2 usually; some also route."
+  },
+  {
+   "term": "Hub",
+   "ok": false,
+   "answer": "Missing: hubs and repeaters are never mentioned."
+  }
+ ]
+}
