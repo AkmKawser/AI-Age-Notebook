@@ -25,6 +25,7 @@ The receptionist does not keep the staff list. That is, the desk only passes que
   how: Read from left to right.
   desc: The desk is the switch port. The staff office is the login server. The badge is the network segment given. First, the decision is made centrally. Without it: each door would need its own list. Takeaway: ask one trusted office.
 The analogy stops at one point. That is, a network cannot see faces, so it relies on passwords, certificates and device addresses.
+The desk also writes down who came in. That is, the login server keeps a log of each accept and reject.
 ## 3
 Learn these words first [1] [2]. That is, switch settings use them.
 |Word|Plain meaning|Small example|
@@ -36,6 +37,7 @@ Learn these words first [1] [2]. That is, switch settings use them.
 |VLAN|A separate logical network|Guests on VLAN 30|
 A MAC address can be changed by software. In other words, it names a card but does not prove who is using it.
 An EAP, or extensible authentication protocol, carries the login conversation. For example, it can carry a certificate check.
+A trusted port is one the administrator has marked as safe, such as the link to the real address server.
 ## 4
 In real life: the switch keeps tables in memory that record which address and port belong together [3].
 Why this matters so much: most internal protocols were designed for trusted neighbours. Attackers who reach the local network exploit exactly that trust.
@@ -58,6 +60,8 @@ What this is NOT: it does not encrypt your traffic from end to end. Use TLS for 
   1>0 port is open
   how: Read from top to bottom.
   desc: The switch asks, the laptop answers and the switch passes the question to the server. The answer opens the port. First, the switch never judges the password. Without it: every switch would need the user list. Takeaway: the port waits for the server's word.
+The order of work also matters for the team. Operators first collect a list of devices, then watch, then enforce. That is, they learn what is on the network before they block anything.
+It also helps to know the limit of each layer. A logged in laptop can still carry malware, so firewalls and patching remain necessary.
 ## 5
 We grow one office network from open to controlled. That is, each stage follows an incident.
 Stage 1: every socket is open, and anyone can plug in.
@@ -146,6 +150,7 @@ You meet these features in offices, campuses, hospitals and hotels. That is, any
 |Server room|Strict port security|Lockout during changes|
 You can ask your network team which of these are on. For example, plug in an unknown device and see what it can reach.
 Home routers rarely offer them. In other words, these are business network features.
+Each place mixes these choices differently. That is, the cost of locking someone out is weighed against the cost of letting a stranger in.
 ## 11
 Inside the switch these features share one binding table. That is, a list of card address, IP address, VLAN and port.
 First, DHCP snooping writes an entry when it sees a successful address offer.
@@ -159,6 +164,7 @@ Rate limits protect the switch itself. For example, a flood of address requests 
   DHCP offer seen > Entry stored > ARP arrives > Compare > Allow or drop
   how: Read from left to right.
   desc: Snooping fills the table and inspection reads it. First, one table serves two protections. Without it: the switch could not know what is true. Takeaway: record the truth, then compare.
+These records are kept per VLAN, so each network segment has its own set of truths.
 ## 12
 This program imitates the decision the switch makes. That is, the logic is only a lookup.
 ```
@@ -216,6 +222,7 @@ Also test with a real unknown device. In other words, confirm that it gets nothi
   Inventory devices > Monitor only > Trust uplinks > Enforce on a pilot > Enforce widely
   how: Read from left to right.
   desc: Each stage finds problems before they spread. First, the inventory finds the awkward devices. Without it: they fail on the day. Takeaway: enforce gradually.
+Keep a way in that does not depend on the login server, such as console access. That is, you can still repair the switch when logins fail.
 ## 14
 Large organisations connect these checks to device health and identity. That is, the decision uses more than a password.
 First, certificates on managed laptops replace typed passwords, so a stolen password alone is not enough.
@@ -229,6 +236,7 @@ Logs from these systems feed security monitoring. For example, repeated failed l
   MAC list: works for any device; easy to copy; needs upkeep
   how: Compare the two columns.
   desc: The left column is strong proof. The right column is a fallback. First, use the fallback only with limited access. Without it: a copied address would open the staff network. Takeaway: match access to proof.
+Automation helps here too, because thousands of ports cannot be configured by hand without mistakes.
 ## 15
 The name 802.1X comes from the IEEE numbering: the 802 family covers local networks. The name RADIUS spells out remote authentication dial in user service, from the days of telephone modems.
 |Year|What happened|Who or source|
@@ -248,6 +256,7 @@ Failures here stop work immediately. That is, plan the fallback.
 |Binding table lost after reboot|Devices on that switch|Traffic dropped|Keep the table saved|
 First, find how many users are affected. Second, check the login server. Third, check the switch logs for drops. Fourth, roll back the last change.
 Decide beforehand whether ports open or stay closed when the server is down. For example, a hospital may choose limited access over none.
+Practise this with the second server switched off on purpose. For example, confirm that a new laptop can still log in.
 ## 17
 Beginners trust the wrong things on a local network. That is, check these.
 |Mistake|Why it happens|What is true|
@@ -258,6 +267,7 @@ Beginners trust the wrong things on a local network. That is, check these.
 |VLANs alone secure it|Groups are separate|Routing rules still decide|
 The third mistake is common in small firms. For example, a former employee still knows the single password.
 In other words, give each person their own login so that one account can be closed.
+The last mistake comes from thinking a VLAN is a wall. In other words, a router may still pass traffic between groups unless a rule forbids it.
 ## 18
 Several related controls protect other places. That is, compare them.
 |Term|Where it works|Difference|
@@ -267,6 +277,7 @@ Several related controls protect other places. That is, compare them.
 |Zero trust access|Per application|Does not depend on location|
 These are used together. For example, 802.1X admits the laptop, a firewall limits its segment and the application checks the user.
 In other words, no single control is the whole answer.
+A network access control product often uses 802.1X underneath. That is, it adds health checks and reporting on top of the same login.
 ## 19
 Choose the controls by who can reach your sockets. That is, start with the risk.
 |Situation|Good choice|Price|
@@ -277,6 +288,7 @@ Choose the controls by who can reach your sockets. That is, start with the risk.
 |Old devices|MAC list in a tight VLAN|Upkeep|
 ==A sensible first step is separate guest access and DHCP snooping.== In other words, take the cheap protections before the complex ones.
 Review the port settings after every office move. That is, old trust settings linger.
+Tell users before you enforce a new login. For example, a short notice and a test day prevent a queue at the help desk.
 ## 20
 Interviewers use this topic to test layered thinking. That is, name what each layer stops.
 |Question|Answer|
@@ -287,6 +299,7 @@ Interviewers use this topic to test layered thinking. That is, name what each la
 |Is a MAC list strong?|No, addresses can be copied|
 ==A strong answer explains the dependency.== For example, inspection needs the records made by snooping.
 Then say you would still encrypt traffic. That is, never rely on the local network alone.
+If asked about printers, admit the weakness openly. In other words, put them in a narrow network that reaches only what they need.
 ## 21
 Test your memory. That is, cover the right column and answer.
 |Question|Answer|
@@ -297,6 +310,7 @@ Test your memory. That is, cover the right column and answer.
 |What should guests get?|A separate network|
 If an answer was hard, reread step 4. In other words, follow one laptop from cable to checked traffic.
 As practice, run the program above and add a second honest host to the table.
+Then look at the settings of your own Wi-Fi. That is, check whether guests are kept apart from your personal devices.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
 - [1] IEEE 802.1X-2010, Port-Based Network Access Control.
