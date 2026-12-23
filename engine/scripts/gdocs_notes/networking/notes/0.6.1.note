@@ -1,0 +1,338 @@
+TITLE: 0.6.1 Network Tools and Packet Analysis: ping, traceroute, DNS, ss, curl, tcpdump and Wireshark
+SUB: Networking, Intermediate. Seeing what the network actually does.
+## 1
+In real life: these tools are programs on your computer and on servers. Wireshark and tcpdump read packets through the network card [1].
+A network problem is invisible. That is, you see only that something failed, not where or why.
+The first problem is location. For example, the fault may be in your laptop, the home router, the provider or the server.
+The second problem is layer. A name may not resolve, a port may be closed or the application may return an error, and each looks like "it does not work".
+The third problem is proof. In other words, two teams may blame each other until someone shows what was actually sent and received.
+Network tools answer small questions one at a time. By this I mean: can I reach the host, what address does the name give, is the port open, what did the server reply and which packets crossed the wire.
+==Ask one question with one tool, then move to the next layer.== That is, narrow the problem step by step.
+If you do not understand these tools, you will guess and restart things hoping the fault goes away.
+@cols d1 | Guessing and measuring
+  Guessing: restart and hope; blame others; no evidence; problem returns
+  Measuring: test each layer; show the packets; record facts; fix the cause
+  how: Read each row across the two columns.
+  desc: The left column wastes time. The right column finds the fault. First, evidence ends arguments. Without it: the same fault would appear again next week. Takeaway: measure before you change.
+## 2
+Think of a doctor examining a patient. That is, simple checks come first and detailed ones later.
+First, the doctor asks whether the patient can hear and speak. This is ping: is anyone there?
+Second, the doctor checks the path of the blood. This is traceroute: which stops are on the way?
+Third, the doctor checks the patient's records for the right name. This is a DNS lookup.
+Fourth, a scan shows what is happening inside. This is a packet capture.
+For example, no doctor starts with the most expensive scan for a small complaint. In other words, start cheap and go deeper only when needed.
+@seq d2 | A doctor narrowing a problem
+  actors: Patient; Nurse; Specialist
+  0>1 something hurts
+  1>0 first, simple checks
+  1>2 the simple checks are not enough
+  2>0 detailed scan
+  how: Read from top to bottom.
+  desc: Cheap checks come first. Harder ones follow only if needed. First, order saves time and cost. Without it: you would capture packets for a simple typo in a name. Takeaway: go from cheap to detailed.
+The analogy stops at one point. That is, network tools can also disturb the thing they measure, for example by flooding it.
+## 3
+Learn these tools first, since every guide uses them [2]. That is, they are the basic kit.
+|Tool|Question it answers|Windows form|
+|ping|Is the host reachable?|ping|
+|traceroute|Which path is taken?|tracert|
+|nslookup or dig|What address does the name give?|nslookup|
+|ss or netstat|Which ports are open or connected?|netstat|
+|curl|What does the server reply?|curl|
+|tcpdump|Which packets are on the wire?|pktmon or Wireshark|
+|Wireshark|Decode and inspect packets|Wireshark|
+|iperf3|How much can the link carry?|iperf3|
+ICMP is the protocol that ping uses. For example, a host may answer HTTP yet ignore ping, because a firewall blocks ICMP.
+A capture file records packets for later study. In other words, it is the evidence you can share, carefully. A filter is a rule that selects which packets to keep or show.
+## 4
+In real life: every developer and operator uses these tools when something cannot connect [1].
+Why this matters so much: a clear diagnosis takes minutes instead of hours. A team that cannot read a capture depends on luck. That is, these skills decide how long an outage lasts. Practise on a healthy system first.
+ping sends echo requests and reports whether replies come back and how long they took. A lack of reply may mean the host is down or that ICMP is filtered.
+traceroute lists the routers on the path. It sends packets with a small time to live, so each router that discards one reports back, one hop at a time [3]. ==A star in traceroute means no reply, not necessarily a broken link.==
+nslookup and dig show what a name resolves to and which server answered.
+ss and netstat show sockets: which ports listen, which connections exist and their states [4].
+curl makes a request and can show status, headers, timing and the TLS details.
+A packet capture records the bytes of each packet. tcpdump captures on servers, and Wireshark decodes them with a graphical view [5] [6]. ==A capture shows what really crossed the wire, whatever the logs say.==
+Captures taken on an encrypted connection show addresses, ports, sizes and timing, but not the content.
+What this is NOT: a successful ping does not mean the service works. It tests one protocol, not your application. Also, a failed ping does not prove that the service is down. Confirm with the tool that speaks the same protocol as the service, such as curl for a web address, and compare the two results before you conclude anything.
+@flow d3 | The order of checks
+  Name resolves? > Host reachable? > Port open? > Protocol reply? > Capture packets
+  how: Read from left to right.
+  desc: First check the name, then the path, the port, the reply and only then the packets. First, each step rules out a layer. Without it: you would inspect packets for a name that never resolved. Takeaway: go up the layers.
+@cols d4 | Active and passive tools
+  Active: sends test traffic; easy to run; may be filtered; can add load
+  Passive: watches real traffic; shows truth; needs access; may expose data
+  how: Compare the two columns.
+  desc: The left column asks a question. The right column listens. First, they complement each other. Without it: you might test a path that real traffic does not use. Takeaway: probe and observe.
+* Resolve, reach, connect, ask, then capture: one question per tool.
+## 5
+We now follow one failing request step by step. That is, each tool removes a suspect.
+Stage 1: a user says the site does not load.
+Stage 2: nslookup shows the name resolves to the expected address.
+Stage 3: ping and traceroute show the path reaches the provider.
+@flow d5 | Stages 1 to 3, ruling out name and path
+  Complaint > Name resolves > Path reaches > Suspect the service
+  how: Follow from left to right.
+  desc: The name is checked. Then the path. Both look fine. Attention moves to the service. First, two suspects are gone quickly. Without it: the team would argue about the network. Takeaway: rule out early.
+Stage 4: curl shows the port answers but returns an error status.
+Stage 5: a capture and the server logs show a failing backend call.
+@flow d6 | Stages 4 and 5, inside the service
+  Port open > Error status > Read logs > Capture call > Fix the backend
+  how: Read left to right.
+  desc: The port is open and the reply is an error. Logs and packets show which internal call fails. First, the network was never the problem. Without it: a restart would hide the fault briefly. Takeaway: follow the failure inward.
+In other words, the tools walked from the user's machine to the real cause.
+## 6
+These tools belong to operations and support, yet design affects what they can show. That is, plan for visibility.
+|Design level|What matters|Example question|
+|Requirements|How fast must faults be found?|Who is on call?|
+|High-level design|Where to observe|Can we capture at key points?|
+|Application architecture|Logs and request identifiers|Can one request be traced?|
+|Operations (current focus)|Tools and permission|Who may capture traffic?|
+Capturing traffic can expose passwords and personal data, so rules about who may do it and how files are stored matter. For example, keep captures short, restrict access and delete them when done.
+In containers or cloud, the tools may be missing or blocked. In other words, plan how you will observe before an incident.
+Record the exact command and time with each result.
+## 7
+These are the parts of an analysis [2]. That is, each has a role.
+|Part|What it is|Its job|If it is wrong|
+|Interface|Where you capture|Choose the right traffic|Empty or irrelevant capture|
+|Filter|Which packets to keep|Reduce noise|Missing the important ones|
+|Timestamp|When each was seen|Order events|Wrong conclusions|
+|Headers|Addresses, ports, flags|Explain behaviour|Misread flow|
+|Payload|Data carried|Confirm content|Sensitive exposure|
+|Decoder|Tool that names fields|Make it readable|Wrong protocol guess|
+A capture filter limits what is saved, and a display filter only changes what is shown. That is, a narrow capture filter can lose data you later need.
+For example, filter by host and port to keep files small. In other words, decide the question first.
+@star d7 | What one captured packet shows
+  center: Packet
+  leaves: Time; Addresses; Ports; Flags; Length; Payload
+  how: Start in the middle and read each spoke.
+  desc: Each record has a time, endpoints, flags, size and data. First, flags tell the story of a connection. Without it: you could not tell a refused one from a silent one. Takeaway: read the flags.
+@photo p1 | A real switch, where a mirrored port can feed a capture
+  switch
+  how: Look at the many ports.
+  desc: Many switches can copy the traffic of one port to another, so an analyser can watch without sitting in the path. First, this needs configuration and permission. Without it: you might capture only your own traffic. Takeaway: decide where to listen.
+## 8
+Follow a capture of a refused connection and a silent one. That is, see the difference in packets.
+|Word you need|Meaning in this example|
+|SYN|Request to connect|
+|RST|Refusal or abort|
+Step 1: you try to connect to a port and start a capture.
+Step 2: you see your SYN leave.
+Step 3: if a RST comes back at once, the host is up but nothing listens, or a device actively refuses.
+Step 4: if no reply comes and your SYN is sent again, the packet is being dropped or lost.
+Step 5: a SYN-ACK means the port is open and the problem is higher up. ==A reset and a silence point to different faults.== That is, check the service for a reset and the path or firewall for silence.
+For example, a firewall rule often causes silence. Note which you saw.
+@seq d8 | Silence compared with refusal
+  actors: Client; Network; Server
+  0>2 SYN to closed port
+  2>0 RST at once
+  0>1 SYN to filtered port
+  0>1 SYN again, no answer
+  how: Read from top to bottom.
+  desc: The first attempt is refused immediately. The second is dropped and retried. First, the answer tells you who spoke. Without it: both would look like failure. Takeaway: reset means heard, silence means lost.
+## 9
+A team finds that an API call takes thirty seconds only sometimes. That is, an intermittent fault.
+|Word you need|Meaning in this example|
+|Retransmission|A repeated segment|
+|Timing|curl's breakdown of a request|
+Step 1: they time many calls with curl and see that slow ones spend long at connect.
+Step 2: a capture shows the SYN sent twice or three times before a reply.
+Step 3: they check the server's accept queue and find it overflowing at peak.
+Step 4: they raise the backlog and fix the slow handler.
+Step 5: the retries vanish.
+Without it: they would tune the client timeout and hide the problem. With it: they fix the server.
+What to notice: First, timing breakdowns locate delay; that is, DNS, connect, TLS and server time are separate. Second, repeated packets are a clue; in other words, they show what was lost. Third, confirm with a second source; by this I mean that a queue counter supports the capture.
+curl can print these times with its write-out option.
+@flow d9 | Finding an intermittent delay
+  Time many calls > Split the timing > Capture slow ones > Check queues > Fix and compare
+  how: Read from left to right.
+  desc: Measure often, split the time, capture the slow cases, check counters and confirm. First, rare faults need repetition. Without it: one test would miss them. Takeaway: sample many times.
+## 10
+You use these tools in many ordinary situations. That is, pick by the question.
+|Question|Tool|Note|
+|Is my DNS broken?|nslookup|Try another server|
+|Which program uses port 80?|netstat or ss|Include process|
+|Is the certificate right?|curl -v or openssl|Read names and dates|
+|How fast is this link?|iperf3|Needs permission on both ends|
+|What is sent exactly?|Wireshark|Protect the file|
+On Windows, netstat with the -ano option shows the process identifier, which you can look up in the task manager. For example, this finds the program holding a port.
+The command names differ between systems. In other words, tracert on Windows is traceroute elsewhere.
+Only test systems that you own or have permission to test.
+## 11
+Inside a capture tool, the card hands copies of packets to the software. That is, several details affect what you see.
+First, the card may offload work, so a capture on the sending host can show unusual large packets or missing checksums.
+Second, promiscuous mode lets a card accept frames not addressed to it, but a switch still sends only what reaches that port.
+Third, filters are compiled and applied in the kernel to drop unwanted packets early [6].
+Fourth, under heavy load the tool may drop packets and reports how many.
+Fifth, Wireshark reassembles streams so that you can follow a whole conversation.
+==A capture at one point shows only that point.== That is, to know where a packet was lost, capture at both ends.
+For example, a packet leaving the client but not arriving at the server was lost between.
+@flow d10 | From wire to screen
+  Packets on card > Kernel filter > Saved to file > Decoded > Followed as stream
+  how: Read from left to right.
+  desc: The card delivers, the filter selects, the file stores, the decoder names and the stream view joins. First, each stage can hide something. Without it: you might trust an incomplete picture. Takeaway: know your capture point.
+@cols d11 | Capture filter and display filter
+  Capture filter: applied while recording; saves space; cannot be undone; uses BPF syntax
+  Display filter: applied after; hides only; change any time; uses Wireshark syntax
+  how: Compare the two columns.
+  desc: The left column removes forever. The right column just hides. First, when unsure, capture more and filter the view. Without it: you could lose the evidence. Takeaway: filter the view, not the record.
+## 12
+A small script times the parts of a request, like curl does. That is, it measures against a local server.
+```
+# timing_demo.py
+import socket
+import threading
+import time
+
+server = socket.socket()
+server.bind(("127.0.0.1", 0))
+server.listen()
+
+def serve():
+    conn, _ = server.accept()
+    with conn:
+        conn.recv(100)
+        time.sleep(0.2)
+        conn.sendall(b"done")
+
+threading.Thread(target=serve, daemon=True).start()
+start = time.perf_counter()
+client = socket.create_connection(server.getsockname(), timeout=5)
+connected = time.perf_counter()
+client.sendall(b"go")
+client.recv(100)
+replied = time.perf_counter()
+client.close()
+server.close()
+print("connect fast:", connected - start < 0.1)
+print("server slow:", replied - connected >= 0.2)
+```
+Lines 5 to 14: a local server that waits before replying.
+Lines 17 to 23: the client records times at connect and at reply.
+Lines 24 to 27: the two checks show where the time goes.
+Using it: run python timing_demo.py. It prints True twice.
+Change the sleep and see that only the second number moves, which is how timing separates network from server.
+@flow d12 | What the timing shows
+  Start > Connected > Send > Reply received > Split the total
+  how: Read from left to right.
+  desc: Marks are taken at connect and at reply. The difference shows the server's share. First, two marks give two answers. Without it: a single total would not say where to look. Takeaway: time the stages.
+## 13
+Tools can mislead or do harm. That is, use them with care.
+|What goes wrong|What you see|Safe reaction|
+|Ping blocked|Host seems down|Try the real port|
+|Capture too large|Disk fills|Filter and limit size|
+|Sensitive data saved|Exposure risk|Restrict and delete|
+|Test floods service|Outage|Get permission, rate limit|
+|Wrong clock|Confusing order|Sync time first|
+==Capturing other people's traffic without permission can break the law.== That is, capture only on systems and networks where you are authorised.
+A capture may hold session cookies and passwords from plain protocols, so treat it like a secret. For example, never attach one to a public issue.
+A test can guard a simple rule about what may be shared.
+```
+# test_redact.py
+def redact(line):
+    for key in ("Authorization:", "Cookie:"):
+        if line.lower().startswith(key.lower()):
+            return key + " [removed]"
+    return line
+
+assert redact("Cookie: session=abc") == "Cookie: [removed]"
+assert redact("authorization: Bearer xyz") == "Authorization: [removed]"
+assert redact("Host: example.com") == "Host: example.com"
+print("secrets removed")
+```
+The last assertion is the normal case that must stay unchanged, while the first two must never leak.
+Remove secrets before sharing anything from a capture or a log. For example, run the file through such a filter, then read it yourself, because a filter only finds the patterns it knows. In other words, a person must still check for tokens in unusual places such as query strings, request bodies and error messages that echo the input.
+## 14
+Advanced analysis goes further. That is, the same ideas with more reach.
+Flow records summarise conversations by endpoints and volume, which suits large networks where full capture is too big [7].
+eBPF tools on Linux observe connections, retransmissions and delays inside the kernel with low overhead [8].
+Distributed tracing follows one request across services, giving the view that a packet capture cannot.
+Synthetic monitoring runs the same test from several places at regular times.
+Network taps copy traffic in hardware for security or analysis.
+==No single tool sees everything: combine logs, metrics, traces and captures.== That is, each shows a different part of the truth.
+Decrypting TLS for analysis needs session keys or an inspecting proxy, so do it only with authority and in test environments where possible. For example, browsers can export keys for their own traffic.
+Record your findings so that the next person does not start from zero. Include the commands, the times, the places you measured from, what you expected and what you actually saw, because a short honest record saves hours during the next incident.
+## 15
+ping is named after the sound of a sonar echo, and Wireshark was once called Ethereal. A packet is a small bundle of data, and capture means to catch it.
+|Year|What happened|Who or source|
+|1983|ping written|M. Muuss|
+|1988|tcpdump begins at a laboratory|V. Jacobson and others|
+|1998|Ethereal released|G. Combs|
+|2006|Renamed to Wireshark|Project [5]|
+These tools are old and still central. In other words, learning them lasts for a career. Please verify dates in the tool histories before quoting them. For example, the same three commands appear in guides written decades apart.
+## 16
+Diagnosis itself can fail. That is, check your own method.
+|Failure|Blast radius|How you notice|Recovery|
+|No tool available on host|One server|Command not found|Use a debug container or host|
+|Capture permission denied|Diagnosis stalls|Error on start|Ask an authorised person|
+|Wrong interface|Misleading data|Empty capture|Choose again|
+|Change made mid test|Confusion|Results differ|Freeze changes|
+|Data too old|False lead|Times do not match|Capture again|
+First, write the question you are answering. Second, note where and when you measured. Third, keep one variable changing. Fourth, store the evidence safely.
+A clear note of commands and results lets others check your work. For example, paste the command, its output and the time into the incident record, so that a colleague can repeat the step and see whether the result has changed since.
+## 17
+Beginners draw wrong conclusions from tools. That is, check these.
+|Mistake|Why it happens|What is true|
+|No ping reply means down|It looks dead|ICMP may be blocked|
+|Stars in traceroute mean broken|They look like failures|Routers may not reply|
+|A capture shows everything|It looks complete|Only that point, maybe with drops|
+|Port open means working|A SYN-ACK arrived|The application may be failing|
+|Latency from one test is enough|It is quick|Repeat and use percentiles|
+The fourth mistake wastes hours. For example, a health check that only connects to the port reports success while every request returns an error.
+In other words, check the reply, not only the connection.
+Say what you tested and what you did not. For example, state that the port answered from your desk, but that nobody has tried it from the customer network yet.
+## 18
+Related tools and terms are easy to confuse. That is, compare them.
+|Term|What it is|Difference|
+|Monitoring|Continuous watching|Tools here are on demand|
+|Port scanner|Probes many ports|Needs authorisation|
+|Load tester|Creates traffic|Measures capacity|
+|Log viewer|Reads application records|Not packets|
+|Tracing|Follows a request|Needs instrumentation|
+A port scanner can find open ports quickly, yet scanning systems without permission is not acceptable. That is, keep it to your own lab or an agreed test.
+For example, a team may scan its own staging network before a release. In other words, permission turns the same tool into a defence.
+Logs often tell what happened before you think of capturing.
+## 19
+Choose the tool by the question and the cost. That is, start small.
+|Situation|Choice|Price|
+|Basic reachability|ping and traceroute|Tiny|
+|Name trouble|nslookup or dig|Tiny|
+|Port and process|ss or netstat|Tiny|
+|Request behaviour|curl -v|Small|
+|Unexplained behaviour|Capture|Storage and privacy care|
+The sensible default is to use the light tools first and capture last. In other words, a capture answers hard questions but costs the most to handle.
+If an incident is urgent, capture early enough that the fault is still there.
+Delete captures when the case is closed.
+Write the procedure down for your team.
+## 20
+Interviewers ask how you debug a failing connection. That is, give a sequence.
+|Question|Answer|
+|Where do you start?|Name resolution|
+|What does RST mean?|Heard but refused|
+|What does a repeated SYN mean?|No reply, drop or loss|
+|How do you find a port's owner?|netstat or ss with the process|
+|What can a capture not show of TLS?|The content, without keys|
+A strong answer states the order, says what each result would mean and mentions permission for captures.
+For example, explain how you would separate a DNS fault, a firewall drop, a closed port and an application error with four commands.
+Then describe how you would record the evidence and check the fix afterwards.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|Which tool lists the path?|traceroute or tracert|
+|Which shows listening ports?|ss or netstat|
+|What does curl -v add?|Headers and connection detail|
+|What does a capture filter do?|Limits what is recorded|
+|Why sync clocks?|To order events correctly|
+|Who may capture traffic?|Only authorised people|
+If one answer was hard, reread step 4. In other words, run each tool once on your own machine.
+As a practice task, look up a name, ping the address and then fetch the page with curl, noting each output.
+Then run the timing script and explain what the two checks prove. Write your answer down.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] C. Sanders, Practical Packet Analysis, 3rd edition, No Starch Press, 2017.
+- [2] W. R. Stevens and K. Fall, TCP/IP Illustrated, Volume 1, 2nd edition, Addison-Wesley, 2011.
+- [3] Linux manual page traceroute(8), and RFC 1393 on traceroute using an IP option.
+- [4] Linux manual page ss(8).
+- [5] Wireshark User's Guide, wireshark.org.
+- [6] tcpdump and libpcap documentation, tcpdump.org.
+- [7] RFC 7011, IPFIX protocol for flow information, 2013.
+- [8] B. Gregg, BPF Performance Tools, Addison-Wesley, 2019.
