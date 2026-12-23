@@ -1479,6 +1479,7 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 ### Rule 111: Real-World Photos Are Mandatory When They Exist (Category D)
 
 - **Directive (added 2026-12-23, set by the user)**: If a component, a product or anything else in a note has a real-world image, search Google for it and add the **real photo** to the note. Do this even when the image is copyrighted, and write the copyright credit with it. This replaces the free-licence-only photo condition that Rule 92 item 3 had.
+- **Both, never one instead of the other (added 2026-12-23, set by the user)**: Keep every conceptual diagram. Add the real photo **alongside** it, side by side, showing the same thing. A photo never replaces a conceptual diagram and does not count toward the `10+` diagrams of Rule 93. Where one row would make the labels too small to read, the photo goes directly after its diagram.
 - **Credit line**: Right under the photo, write `Image credit: <owner or author>, <licence or "copyrighted">, <source page address>`.
 - **Format**: A photo follows the same size, caption, `How to read Diagram N:` and `Diagram N Description:` rules as a diagram (Rules 49, 88, 100).
 - **When nothing real exists** (a purely abstract idea or a piece of software): write one line starting `No real-world object:` and draw it instead.
