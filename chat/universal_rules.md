@@ -35,10 +35,10 @@ These rules are permanent operational constraints. The agent must enforce them p
 | A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55, Rule 70, Rule 72, Rule 81, Rule 84, Rule 112 |
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 74, Rule 75, Rule 83 |
-| D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71, Rule 111 |
+| D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71, Rule 111, Rule 113 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61, Rule 76, Rule 90 |
-| G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80, Rule 110 |
+| G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80, Rule 110, Rule 114 |
 
 | Rule | Title | Category |
 |---|---|---|
@@ -130,6 +130,8 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 110 | No Note Without the Rules Gate | G |
 | 111 | Real-World Photos Are Mandatory When They Exist | D |
 | 112 | Always Delete Duplicate Files | A |
+| 113 | Every diagram follows the Alex Xu book pattern | D |
+| 114 | Every new icon is stored and reused | G |
 
 ---
 
@@ -1000,6 +1002,7 @@ _All background file watchers, auto-HITL triggers, and automated post-edit audit
 | **GitHub Auto-Push Watcher** | [`engine/scripts/watch_github_autopush.py`](../engine/scripts/watch_github_autopush.py) | Watches the entire repository for any non-ignored file updates, waits for edits to settle (`15s`), auto-commits, pulls with rebase, and pushes to `origin/main`. | Background: `pythonw engine/scripts/watch_github_autopush.py` (or `--once`) | Rule 77 |
 | **Note Quality Gate** | [`engine/scripts/gdocs_notes/note_quality_gate.py`](../engine/scripts/gdocs_notes/note_quality_gate.py) | Pre-flight (`22`-step + `In real life:` Rule 92/93) and post-publish live verifier (PDF `Landscape` `MediaBox`, `<=411x288pt` images, `648pt` tables). | `python engine/scripts/gdocs_notes/note_quality_gate.py --doc DOC_ID --all-tabs` | Rule 94 |
 | **Universal Rules Gate & Watcher** | [`engine/scripts/watch_rules_gate.py`](../engine/scripts/watch_rules_gate.py) | Watches `chat/universal_rules.md`, cancels old passes when it changes, flags rules that have no check yet, and blocks unread or unchecked note uploads through Claude Code hooks. | Background: `pythonw engine/scripts/watch_rules_gate.py --watch`; Note check: `python engine/scripts/watch_rules_gate.py check NOTE.docx --type concept` | Rule 75, Rule 110 |
+| **Icon Store Watcher** | [`engine/scripts/watch_icons.py`](../engine/scripts/watch_icons.py) | Watches the diagram library and `engine/diagram_style/icons/`; saves every new icon, updates the style guide and gallery, and reports shapes drawn outside the library. | Background: `pythonw engine/scripts/watch_icons.py --watch`; Check: `python engine/scripts/watch_icons.py check` | Rule 113, Rule 114 |
 
 - **Naming**: Every watcher file is named `watch_<what_it_watches>.py`, so that it can be recognised as a watcher from its name.
 - **Mandatory Practice**: Whenever a new watcher or auto-checker script is created in `engine/scripts/`, add a row for it here under Category G in the same session.
@@ -1059,7 +1062,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 90 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 114 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
@@ -1513,4 +1516,14 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 - A new shape never introduces a second style, such as shadows, gradients, 3D effects or new colour meanings.
 - Every new shape is added to the library, the gallery and the guide, so it is reused and not redrawn differently.
 - Figures from the book are never copied into a note. Only the drawing style is followed.
+
+---
+
+### Rule 114: Every new icon is stored and reused (added 2026-12-23)
+
+- **Directive (set by the user)**: When a diagram needs an icon that does not exist yet and one is drawn, it is saved permanently. The next time the same thing appears, that saved icon is used again.
+- **Where**: draw it in `ICONS` in `engine/scripts/alex_xu_patterns.py`, in the Rule 113 style. Never draw a shape inside a note builder.
+- **Store**: `engine/diagram_style/icons/<name>.svg`, one file per icon. The library loads every file in that folder.
+- **Automation**: the watcher `engine/scripts/watch_icons.py` saves each new icon to the store, lists it in `ALEX_XU_STYLE.md` and redraws `gallery.png`. The rules gate fails a note while an icon is unsaved or a builder draws its own shape.
+- **Before drawing**: look in the store and the gallery first, and reuse what is there.
 
