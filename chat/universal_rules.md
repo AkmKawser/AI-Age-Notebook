@@ -38,7 +38,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71, Rule 111, Rule 113 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61, Rule 76, Rule 90 |
-| G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80, Rule 110, Rule 114 |
+| G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80, Rule 110, Rule 114, Rule 115 |
 
 | Rule | Title | Category |
 |---|---|---|
@@ -132,6 +132,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 112 | Always Delete Duplicate Files | A |
 | 113 | Every diagram follows the Alex Xu book pattern | D |
 | 114 | Everything newly drawn is stored and reused | G |
+| 115 | Every diagram is checked after drawing and before publishing | G |
 
 ---
 
@@ -1003,6 +1004,7 @@ _All background file watchers, auto-HITL triggers, and automated post-edit audit
 | **Note Quality Gate** | [`engine/scripts/gdocs_notes/note_quality_gate.py`](../engine/scripts/gdocs_notes/note_quality_gate.py) | Pre-flight (`22`-step + `In real life:` Rule 92/93) and post-publish live verifier (PDF `Landscape` `MediaBox`, `<=411x288pt` images, `648pt` tables). | `python engine/scripts/gdocs_notes/note_quality_gate.py --doc DOC_ID --all-tabs` | Rule 94 |
 | **Universal Rules Gate & Watcher** | [`engine/scripts/watch_rules_gate.py`](../engine/scripts/watch_rules_gate.py) | Watches `chat/universal_rules.md`, cancels old passes when it changes, flags rules that have no check yet, and blocks unread or unchecked note uploads through Claude Code hooks. | Background: `pythonw engine/scripts/watch_rules_gate.py --watch`; Note check: `python engine/scripts/watch_rules_gate.py check NOTE.docx --type concept` | Rule 75, Rule 110 |
 | **Diagram Store Watcher** | [`engine/scripts/watch_diagram_store.py`](../engine/scripts/watch_diagram_store.py) | Watches the diagram libraries, the icon folder and the note sources; stores every new icon, shape and diagram, updates the style guide, gallery and `store.json`, and reports shapes drawn outside the library. | Background: `pythonw engine/scripts/watch_diagram_store.py --watch`; Search: `python engine/scripts/watch_diagram_store.py find WORD` | Rule 113, Rule 114 |
+| **Diagram Check Watcher** | [`engine/scripts/watch_diagram_overlap.py`](../engine/scripts/watch_diagram_overlap.py) | Measures every drawn diagram for labels covered by circles, icons or other labels and for anything cut at the edge; records what passed, so the rules gate can refuse an unchecked picture. | Background: `pythonw engine/scripts/watch_diagram_overlap.py --watch`; Manual: `python engine/scripts/watch_diagram_overlap.py --once` | Rule 34, Rule 115 |
 
 - **Naming**: Every watcher file is named `watch_<what_it_watches>.py`, so that it can be recognised as a watcher from its name.
 - **Mandatory Practice**: Whenever a new watcher or auto-checker script is created in `engine/scripts/`, add a row for it here under Category G in the same session.
@@ -1062,7 +1064,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 114 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 115 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
@@ -1526,3 +1528,16 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 - **Where to draw a new thing**: in `engine/scripts/alex_xu_patterns.py` (icons in `ICONS`, shapes and layouts as functions with a one-line meaning), in the Rule 113 style. Never draw a shape inside a note builder.
 - **The store**: `engine/diagram_style/icons/<name>.svg` (one file per icon, loaded back by the library), and `engine/diagram_style/store.json` (the index of every icon, shape and diagram, with each diagram's source text).
 - **Automation**: the watcher `engine/scripts/watch_diagram_store.py` saves what is new, updates `ALEX_XU_STYLE.md`, `gallery.png` and `store.json`. The rules gate fails a note while anything is unstored or a builder draws its own shape.
+
+---
+
+### Rule 115: Every diagram is checked after drawing and before publishing (added 2026-12-23)
+
+- **Directive (set by the user)**: After any diagram is drawn, it is checked again to confirm that everything is right. The check runs before publishing, every time, and nothing is published without it.
+- **What the check measures**: No label under a step circle or an icon, no label on top of another label, and nothing cut off at the edge of the picture.
+- **When it runs**: The note builder measures each diagram right after drawing it and stops the build on any defect. The watcher `engine/scripts/watch_diagram_overlap.py` measures all diagrams again whenever a drawing source changes.
+- **Publish gate**: `watch_rules_gate.py check` fails a `.docx` that holds any drawing without a pass from the current checker. The Claude Code hook then blocks the upload (Rule 110).
+- **A new builder**: Any new script that draws diagrams calls `approve()` from the checker after it saves each picture.
+- **A picture placed by another route** (for example `insertInlineImage` in a live Google Doc) is measured with the same checker before it is inserted. The hook cannot see this route, so the agent is responsible.
+- **Still checked by eye**: The machine does not judge a line that crosses a label, or whether the picture teaches the idea. Look at every rendered image as well (Rule 2).
+- **A new kind of defect**: When a defect is found that the check missed, add it to the checker in the same change (Rule 103).
