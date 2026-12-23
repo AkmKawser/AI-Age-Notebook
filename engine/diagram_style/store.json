@@ -6091,6 +6091,56 @@
    ]
   },
   {
+   "note": "0.6.2a",
+   "key": "d1",
+   "kind": "flow",
+   "title": "The path from the application to the database",
+   "data": [
+    "Desktop application > Office router > Gateway with state table > Database server"
+   ]
+  },
+  {
+   "note": "0.6.2a",
+   "key": "d2",
+   "kind": "seq",
+   "title": "The failure, step by step",
+   "data": [
+    "actors: Application; Gateway; Database",
+    "0>2 queries and replies",
+    "0>0 processes data for 90 minutes",
+    "1>1 removes entry after 60 quiet minutes",
+    "0>1 next query",
+    "1>0 no entry, dropped or reset"
+   ]
+  },
+  {
+   "note": "0.6.2a",
+   "key": "d3",
+   "kind": "flow",
+   "title": "The repaired design",
+   "data": [
+    "Keep-alive probes > Entry stays fresh > Pool checks on borrow > Safe retry"
+   ]
+  },
+  {
+   "note": "0.6.2a",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A machine of the kind that holds the database",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.6.2a",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Growing beyond held connections",
+   "data": [
+    "Settings only > Shared pooler > Queue of short jobs"
+   ]
+  },
+  {
    "note": "0.6.4",
    "key": "d1",
    "kind": "flow",
