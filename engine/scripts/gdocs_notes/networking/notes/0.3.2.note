@@ -279,7 +279,7 @@ Each name says its job. HTTP means Hypertext Transfer Protocol, SMTP Simple Mail
 |1985|FTP standardised|RFC 959|
 |1997|HTTP/1.1 first standard|RFC 2068|
 |1999|MQTT created|A. Stanford-Clark and A. Nipper|
-|2015|HTTP/2 standardised|RFC 7540 [4]|
+|2015|HTTP/2 standardised|RFC 7540, replaced by RFC 9113 [4]|
 Most of these have been revised since. In other words, check the current documents. Please verify dates in the listed sources before quoting them. For example, the HTTP specifications were reorganised in 2022, so older numbers point to replaced texts. Cite the newest one.
 ## 16
 Failures of these services differ in how quickly users notice. That is, watch each service separately.
