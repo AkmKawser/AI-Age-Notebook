@@ -1,0 +1,326 @@
+TITLE: 0.5.2 The Cost of Opening a Connection (TCP and TLS Round Trips, Keep-Alive and Pooling)
+SUB: Networking, Intermediate. Why the first request is slow, and how reusing connections removes that cost.
+## 1
+In real life: connections are set up by software in the operating system and in your application libraries, across physical cables and radio links [1] [2].
+A program wants to ask a server one small question. That is, a request of a few hundred bytes.
+Before it can ask, it must open a conversation. The two machines exchange messages to agree that both are ready.
+If the conversation is encrypted, they must also agree on keys. For example, that needs at least one more exchange.
+Each exchange takes a full trip there and back. Across an ocean, one trip can take more than a tenth of a second.
+So a tiny request can spend most of its time waiting to start. In other words, the setup costs far more than the question.
+==A new connection costs several round trips before the first useful byte arrives.== By this I mean that reusing connections is one of the cheapest speed gains.
+If you do not understand this topic, your service may open thousands of new connections a second and blame the slowness on the database.
+@flow d1 | What happens before your request
+  TCP handshake > TLS handshake > Request > Response
+  how: Read from left to right.
+  desc: Two setup exchanges come before the real work. First, each one waits for the other side. Without it: the two sides could not agree or encrypt. Takeaway: pay the setup once and use it many times.
+## 2
+Think of phoning a shop to ask one question. That is, you do not start with the question.
+First, you dial and wait until someone answers.
+Second, you check that you reached the right shop and can hear each other.
+Third, you confirm who you are before discussing your order.
+Fourth, only then you ask your question and get the answer.
+In other words, a ten second question has thirty seconds of ceremony around it.
+If you have five questions, you keep the line open and ask them all. That is, hanging up after each one would be silly.
+Keeping the line open is keep-alive. For example, a support desk that keeps several lines open for staff is a connection pool.
+@cols d2 | A phone call and a connection
+  Phone: dial; confirm the shop; identify yourself; ask; keep the line open
+  Connection: TCP handshake; certificate check; keys; request; keep-alive
+  how: Compare the two columns line by line.
+  desc: Each phone step has a network twin. First, the ceremony is the same for one question or many. Without it: you would not know who you speak to. Takeaway: ask many questions per call.
+The analogy stops at one point. That is, an open connection also costs memory on both sides, even while silent.
+## 3
+Learn these words first [1] [2]. That is, performance tools use them.
+|Word|Plain meaning|Small example|
+|RTT|Time for one trip there and back|80 milliseconds|
+|Handshake|Messages that set up a conversation|Three for TCP|
+|TLS|Encryption for the connection|Used by HTTPS|
+|Keep-alive|Leave the connection open for reuse|Next request is faster|
+|Pool|A set of open connections ready to borrow|20 database connections|
+|TIME_WAIT|A closed connection still held briefly|Uses a port|
+A round trip time depends mostly on distance. In other words, faster hardware does not shorten the path.
+Light in fibre covers about 200 kilometres in a millisecond. For example, 4000 kilometres needs at least 40 milliseconds there and back.
+## 4
+In real life: each open connection is a small record and two buffers held in the memory of both machines [3].
+Why this matters so much: setup cost is invisible on a developer's machine, where a round trip takes almost no time. It appears when users are far away or traffic is high.
+First, TCP opens with three messages: the client asks, the server agrees and the client confirms. The client can send data after one round trip [1].
+Second, TLS 1.3 adds one round trip for a new session [2]. Older TLS 1.2 usually needed two.
+Third, so a new secure connection costs about two round trips before the request is sent, and a third passes before the answer arrives.
+==With a 100 millisecond round trip, a new HTTPS request takes about 300 milliseconds, while a reused one takes about 100.== That is, two thirds of the time was setup.
+Fourth, name lookup comes even earlier if the address is not cached.
+Fifth, a new TCP connection also starts slowly. It sends only a little at first and grows as replies arrive, so a warm connection moves data faster [4].
+Sixth, servers pay too. Creating keys uses processor time, and some databases start a new process or thread for every connection.
+==Keep-alive and pooling remove the repeated cost by leaving connections open.== By this I mean that only the first request pays for setup.
+Seventh, TLS can resume an earlier session and HTTP/3 combines transport and encryption setup, which saves round trips. Early data can save more, but it can be replayed by an attacker.
+What this is NOT: a pool does not make a slow query fast. It removes only the cost of opening and closing.
+* Open a few connections, keep them warm and share them.
+@seq d3 | A new secure connection
+  actors: Client; Server
+  0>1 SYN
+  1>0 SYN and ACK
+  0>1 ACK and TLS hello
+  1>0 TLS reply and certificate
+  0>1 request
+  1>0 response
+  how: Read from top to bottom.
+  desc: One exchange opens TCP and another sets up encryption. Only then does the request travel. First, each arrow takes half a round trip. Without it: the two sides could not trust or encrypt. Takeaway: count the arrows.
+## 5
+We grow one checkout service that calls a payment service. That is, each stage exposes a new cost.
+Stage 1: every call opens a new connection. With little traffic nobody notices.
+Stage 2: the payment service moves to another region and each call now waits much longer.
+Stage 3: the team reuses connections with keep-alive, and the wait drops.
+@flow d4 | Stages 1 to 3, removing repeated setup
+  New connection per call > Distance grows > Keep connections open
+  how: Read from left to right.
+  desc: Distance makes the hidden cost visible, and reuse removes most of it. First, the code change is small. Without it: every call would pay the full price. Takeaway: reuse before you optimise anything else.
+Stage 4: traffic rises and many threads compete, so a pool with a fixed size is added.
+Stage 5: hundreds of service copies open too many database connections, so a shared pooling proxy sits in front of the database.
+@layers d5 | Stages 4 and 5, pooling in two places
+  Callers: Copy 1; Copy 2; Copy 3
+  Local pool: Pool; Pool; Pool
+  Shared pool: Pooling proxy
+  Server: Database
+  how: Read from top to bottom.
+  desc: Each copy keeps a small pool and the proxy shares far fewer connections to the database. First, the database sees a steady small number. Without it: it would run out of memory or slots. Takeaway: pool near the caller and protect the server.
+Measure before changing. For example, record how many new connections open each second.
+## 6
+Connection cost belongs in your latency budget. That is, count round trips for each hop.
+|Design level|What matters|Example question|
+|Requirements|Response time target|What is the budget?|
+|High-level design (current focus)|Distance and hops|Which calls cross regions?|
+|Application architecture|Reuse|Is there a pool?|
+|Low-level design|Timeouts and sizes|How long may an idle one live?|
+A request that passes through five services pays setup at every hop that does not reuse. In other words, small costs add up.
+==Count round trips on the diagram before choosing where services live.== That is, moving a caller closer can beat any code change.
+Terminate the user's connection near the user. For example, an edge server does the long handshakes over a short distance.
+## 7
+These are the parts of the cost [1] [2] [5]. That is, each can be reduced differently.
+|Cost|Round trips|Paid again when reused|Reduce with|
+|Name lookup|Up to one or more|No|Caching|
+|TCP handshake|One|No|Keep-alive|
+|TLS 1.3 handshake|One|No|Resumption|
+|TLS 1.2 handshake|Two|No|Upgrade|
+|Slow start|Several for large data|Partly|Warm connections|
+|Database login|One or more|No|Pooling|
+The request and its answer always cost at least one round trip. That is, reuse cannot remove distance.
+A certificate chain that is very long can need extra packets. For example, keep the chain short.
+@photo p1 | A machine of the kind that accepts connections
+  server
+  how: Look at the stacked machines.
+  desc: A server is a program on hardware like this, and each open connection uses some of its memory. First, too many connections exhaust it. Second, too few make callers wait. Without it: there would be nothing to connect to. Takeaway: size the pool for the server.
+## 8
+Follow two requests from the same program. That is, watch the second one.
+Step 1: the program looks up the server's address.
+Step 2: it completes the TCP handshake.
+Step 3: it completes the TLS handshake and checks the certificate.
+Step 4: it sends the first request and reads the answer.
+Step 5: it keeps the connection in its pool.
+Step 6: the second request borrows the same connection and is sent at once.
+==The second request skips the first three steps, which is the whole point of reuse.== By this I mean that it costs only one round trip.
+A connection that was idle too long may have been closed by the other side. For example, a router or balancer may have forgotten it.
+The pool should check or retire old connections. In other words, a stale connection must not surprise the caller.
+@flow d7 | The first and second request
+  Look up > Handshakes > Request one > Return to pool > Request two at once
+  how: Read from left to right.
+  desc: Setup happens once and then the connection is reused. First, the pool is the memory between requests. Without it: every request would start again. Takeaway: give connections back.
+## 9
+A mobile banking app feels slow to open its balance page. That is, the server answers quickly but users wait.
+|Word you need|Meaning in this example|
+|Cold start|The first request with nothing open|
+|Waterfall|Requests that wait for each other|
+|Resumption|A shorter second handshake|
+Step 1: the team measures and finds five separate connections to five host names.
+Step 2: each connection pays lookup, TCP and TLS on a slow mobile link.
+Step 3: they serve the calls through one host name and use HTTP/2, which shares one connection.
+Step 4: they enable session resumption for returning users.
+Step 5: the page is measured again on the same network.
+Without it: most of the wait is setup that users cannot see. With it: one setup serves every call.
+What to notice: First, the server code did not get faster; that is, the path got shorter. Second, fewer host names helped; in other words, sharing needs a common destination. Third, they measured on a real mobile link; by this I mean that office tests would have hidden the problem.
+@flow d8 | Cutting the setup work
+  Five connections > Five handshakes > One host name > One shared connection > Faster page
+  how: Read from left to right.
+  desc: Fewer connections mean fewer handshakes. First, the improvement comes from removing waits. Without it: the app would keep paying five times. Takeaway: merge before you tune.
+## 10
+You meet this cost in every client and server. That is, the settings differ only in name.
+|Place|Setting you will see|Note|
+|HTTP client|Keep-alive and pool size|Reuse the client object|
+|Database driver|Minimum and maximum pool|Do not open per request|
+|PostgreSQL|A separate process per connection|Pooling proxy helps|
+|Reverse proxy|Upstream keep-alive|Often off by default|
+|Browser|Connection reuse|HTTP/2 shares one|
+In many libraries a new client object means a new pool. In other words, create it once and share it.
+PostgreSQL starts a process for each connection, so thousands of them are expensive [5].
+Command line tools can show the timing. For example, curl can report connect time and TLS time separately.
+## 11
+Inside a pool there is a queue and a few rules. That is, borrow, use and return.
+First, a caller asks for a connection.
+Second, if an idle one exists, it is lent at once.
+Third, if none is idle and the limit allows, a new one is opened.
+Fourth, if the limit is reached, the caller waits in a queue with a timeout.
+Fifth, after use the connection is reset and returned, or thrown away if it failed.
+==A pool that is too small makes callers queue, while one that is too large overloads the server.== By this I mean that the right size is found by measuring.
+Closing a connection leaves the closing side holding it in TIME_WAIT for a while. For example, opening very many short connections can use up local ports.
+Idle connections are also retired after a set time. That is, this keeps the pool from holding dead ones.
+@flow d9 | The life of a pooled connection
+  Borrow > Use > Reset > Return > Retire when old
+  how: Read from left to right.
+  desc: The connection cycles between being idle and being used. First, a failed one is discarded and not returned. Without it: the next caller would inherit the error. Takeaway: always return or discard.
+## 12
+This program counts the round trips with and without reuse. That is, it is simple arithmetic.
+```
+# cost.py
+def total_ms(requests, rtt, reuse):
+    setup = 2 * rtt
+    if reuse:
+        return setup + requests * rtt
+    return requests * (setup + rtt)
+
+
+for rtt in (1, 100):
+    print(rtt, total_ms(10, rtt, False), total_ms(10, rtt, True))
+```
+Line 2: TCP and TLS 1.3 cost two round trips.
+Lines 3 and 4: with reuse the setup is paid once.
+Line 5: without reuse it is paid every time.
+Using it: run python cost.py. It prints 1 30 12, then 100 3000 1200.
+With a short round trip the difference hardly matters. In other words, the same code behaves very differently over distance.
+The model ignores lookup, processing and slow start. That is, real numbers will be somewhat higher.
+@flow d10 | What the program adds up
+  Setup cost > Times connections opened > Plus one trip per request > Total
+  how: Read from left to right.
+  desc: Reuse changes how many times setup is counted. First, the request trips stay the same. Without it: you could not compare the two plans. Takeaway: reuse cuts the multiplier.
+## 13
+Connection problems look like random slowness. That is, watch for them by name.
+|What goes wrong|What you see|Safe reaction|
+|Pool exhausted|Requests wait then time out|Fix slow use, then resize|
+|Connection leak|Pool slowly empties|Always return in a finally block|
+|Stale connection|First call after idle fails|Check or retire, retry once|
+|Too many connections|Server refuses|Pooling proxy, lower limits|
+|Ports used up|Cannot connect out|Reuse instead of reopening|
+==Retrying a request is safe only when doing it twice does no harm.== That is, a payment needs an idempotency key.
+Set a timeout on borrowing, on connecting and on the request. For example, without them one slow server can freeze every caller.
+Log how long callers wait for the pool. In other words, that number shows trouble early.
+A test can catch a leak.
+```
+# test_pool.py
+pool = ["a", "b"]
+
+
+def use(work):
+    connection = pool.pop()
+    try:
+        return work(connection)
+    finally:
+        pool.append(connection)
+
+
+def fail(connection):
+    raise ValueError("query failed")
+
+
+try:
+    use(fail)
+except ValueError:
+    pass
+assert len(pool) == 2
+print("the connection came back after an error")
+```
+The assert is the important negative case: a failed query must not lose the connection.
+@flow d11 | Finding a connection problem
+  Slow requests > Check pool wait > Check new connections per second > Check server limit
+  how: Read from left to right.
+  desc: Look at waiting first, then churn, then the server. First, each points to a different fix. Without it: you would add servers blindly. Takeaway: measure the pool.
+## 14
+Large systems remove round trips at every layer. That is, distance cannot be beaten, only paid less often.
+First, edge locations end user connections nearby and keep warm connections back to the origin.
+Second, HTTP/2 sends many requests over one connection at once [6].
+Third, HTTP/3 builds encryption into its transport and needs fewer round trips to start.
+Fourth, services inside a data centre keep long lived connections managed by a sidecar proxy.
+==Long lived connections can unbalance servers, because new ones are needed before load can move.== By this I mean that connections should be retired now and then.
+Early data lets a returning client send a request with the first message. For example, use it only for requests that are safe to repeat.
+Capacity planning counts connections as well as requests. That is, both have limits.
+@cols d12 | New, reused and resumed
+  New: full handshakes; slowest; always works
+  Reused: no handshake; fastest; needs an open connection
+  Resumed: shorter TLS setup; after a break; needs saved ticket
+  how: Compare the three columns.
+  desc: The three differ in how much setup is repeated. First, aim for reuse and fall back to resumption. Without it: returning users pay as much as new ones. Takeaway: keep what you already set up.
+## 15
+The name handshake comes from the gesture people use to agree. Keep-alive says what it does: the connection is kept alive. The word pool means a shared supply.
+TCP's three way opening was set out in 1981, and persistent connections became the default in HTTP/1.1 [1] [5].
+|Year|What happened|Who or source|
+|1981|TCP specified with its handshake|RFC 793|
+|1997|HTTP/1.1 keeps connections open by default|RFC 2068|
+|2015|HTTP/2 shares one connection|RFC 7540|
+|2018|TLS 1.3 removes a round trip|RFC 8446 [2]|
+|2021|QUIC standardised|RFC 9000|
+The phrase round trip is borrowed from travel. Please verify dates in the listed sources before quoting them.
+The newer designs exist largely to remove waiting. That is, each one cuts setup.
+## 16
+Failures spread quickly when connections run out. That is, every caller shares the limit.
+|Failure|Blast radius|How you notice|Recovery|
+|Database connection limit hit|All services using it|Refused connections|Pooling proxy, restart leakers|
+|Reconnect storm|The server just restarted|Processor spike|Backoff with random delay|
+|Pool exhaustion|One service|Timeouts|Find slow queries|
+|Certificate expiry|All new connections|Handshake errors|Renew|
+First, count open connections per caller. Second, find who opened the most. Third, stop the growth. Fourth, fix the slow or leaking path.
+A restart can make things worse if all clients reconnect at once. For example, add a random delay before retrying.
+## 17
+Beginners pay the setup cost without seeing it. That is, check these.
+|Mistake|Why it happens|What is true|
+|New client per request|Simple to write|It discards the pool|
+|Bigger pool is faster|More sounds better|The server has limits|
+|Local tests prove speed|They were quick|No distance locally|
+|TLS is the slow part|It is visible|The round trips are|
+|Never close anything|Reuse is good|Stale ones must retire|
+The first mistake is very common in scripts and serverless code. For example, a new client inside the handler repeats every handshake.
+In other words, create the client outside the handler so it can be reused.
+Also give idle connections a limit that is shorter than the server's. That is, the caller closes first.
+## 18
+Several related ideas also reduce waiting. That is, compare them.
+|Term|Removes|Difference|
+|Caching|The request itself|No connection needed|
+|Edge network|Distance|Ends connections nearby|
+|Multiplexing|Extra connections|Many requests on one|
+|Batching|Extra round trips|Many items in one request|
+|Compression|Transfer time|Not setup time|
+These can be combined. For example, a cached answer at a nearby edge avoids both the distance and the work.
+In other words, first ask whether the request is needed at all.
+Then ask how few trips it can use.
+## 19
+Choose by how often and how far you call. That is, start with the traffic.
+|Situation|Good choice|Price|
+|Frequent calls to one service|Keep-alive pool|Memory and care|
+|Many copies to one database|Pooling proxy|Extra hop|
+|Users far away|Edge termination|Provider cost|
+|Rare calls|New connection is fine|Setup each time|
+|Many parallel requests|HTTP/2|Shared fate on loss|
+==A sensible default is to reuse connections and set clear timeouts.== In other words, do the cheap thing first.
+Revisit the pool size after traffic changes. That is, yesterday's number may be wrong.
+## 20
+Interviewers use this to see if you count round trips. That is, add them aloud.
+|Question|Answer|
+|Round trips for a new HTTPS request?|About three including the answer|
+|Why is a second request faster?|No handshakes|
+|Why pool database connections?|Setup is costly and limits exist|
+|What is TIME_WAIT?|A closed connection held briefly|
+|How does distance matter?|Each round trip is longer|
+A strong answer includes numbers. For example, state the round trip time you assume.
+Then say what you would do first. That is, reuse connections and move the caller closer.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|Messages in the TCP handshake?|Three|
+|Round trips added by TLS 1.3?|One|
+|What does a pool hold?|Open connections ready to use|
+|What must a caller do after use?|Return the connection|
+|What cannot reuse remove?|The distance itself|
+If an answer was hard, reread step 4. In other words, draw every message of a new connection.
+As practice, time one address with curl twice and compare the connect times. Then explain the difference in your own words.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] RFC 9293, Transmission Control Protocol, 2022.
+- [2] RFC 8446, TLS 1.3, 2018.
+- [3] Linux manual, tcp(7).
+- [4] RFC 5681, TCP Congestion Control, 2009.
+- [5] PostgreSQL documentation, how connections are established.
+- [6] RFC 9113, HTTP/2, 2022.
