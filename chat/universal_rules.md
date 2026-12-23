@@ -1552,4 +1552,5 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 - **Sizes**: This replaces the minimum width of Rules 49 and 86 for note pictures. A picture is at most 525 pt wide and 285 pt high and keeps its own shape. It is never padded to reach a width, and a small drawing is not blown up.
 - **Gate**: `watch_rules_gate.py check` fails a `.docx` holding a picture whose blank border is wider than 2.5 per cent of its width.
 - **Applies to**: every diagram, photo and graph, in every note, document and README, by any builder.
+- **Every image script**: A script that takes a screenshot calls `trim()` on the saved picture (or `crop()` on the page) before anything else uses it. The rules gate fails while any script in `engine/scripts` does not.
 
