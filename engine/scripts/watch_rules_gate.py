@@ -283,7 +283,7 @@ def hook() -> None:
 def refresh(log: bool = True) -> dict:
     old = load(STATE)
     new = {"rules_hash": rules_hash(), "rules": rule_numbers(), "unreviewed": unreviewed()}
-    if new["rules_hash"] != old.get("rules_hash"):
+    if (new["rules_hash"], new["unreviewed"]) != (old.get("rules_hash"), old.get("unreviewed")):  # checker may change too
         added = sorted(set(new["rules"]) - set(old.get("rules", new["rules"])))
         new["changed_at"] = datetime.now().isoformat(timespec="seconds")
         new["added_last_change"] = added
