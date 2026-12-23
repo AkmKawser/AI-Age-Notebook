@@ -22,10 +22,12 @@ Second, you put the parcel in a box and write a name and a desk number on it. Th
 Third, the post office puts the box in a larger sack marked with the city address. This is like the IP header.
 Fourth, the driver puts a tag on the sack for the next depot only. This is like the link header, and it is replaced at every depot.
 Finally, at the other end each wrapping is removed in the reverse order, until your friend reads the card. That is, the last wrapping added is the first one removed.
-@down d2 | A parcel is wrapped step by step
-  Gift and card > Box with name and desk number > Sack with the city address > Tag for the next depot > Friend unwraps it all
-  how: Read from left to right and watch one wrapping being added at each step.
-  desc: The gift goes in a box, the box in a sack, and the sack gets a tag for the next depot only. At the far end the wrappings come off in reverse order. First, each handler reads only its own label. Second, nobody needs to know the whole route. Without it: you would have to drive the gift yourself. Takeaway: each level trusts the level below.
+|Step|What is added or removed|Who reads it|
+|You|Add the gift and a card|Your friend, at the end|
+|Box|Add a box with a name and desk number|The receiving building|
+|Post office|Add a sack with the city address|The sorting offices|
+|Driver|Add a tag for the next depot only|The next depot|
+|Arrival|Remove tag, sack and box in that order|Your friend reads the card|
 Where the analogy stops: a parcel travels as one object, while network data is often cut into many small pieces that may take different paths. Also, a router changes a hop counter inside the box, and address translation can rewrite addresses, so the inner box is not completely untouched.
 ## 3
 Learn these words first, because the rest of the topic is built from them [2]. That is, a few small ideas unlock the whole picture.
@@ -328,7 +330,7 @@ Keep captures private, because unencrypted data and addresses may identify peopl
   how: Compare the boxes in the two columns.
   desc: The left column is an ordinary packet. The right column carries a whole packet inside another. First, the outer header gets it across the public network. Second, the inner header is read only at the far end. Third, the extra header costs space. Without it: two private networks could not share one public path safely. Takeaway: tunnels add layers and cost bytes.
 ## 15
-The word layer is old English for something laid down, like a course of bricks. That is, each level rests on the one below, which is exactly the meaning here.
+The word layer comes from the verb lay, and means something laid down, like a course of bricks. That is, each level rests on the one below, which is exactly the meaning here.
 These names spread after ISO published the OSI model in 1984 [6]. Cerf and Kahn had described a way to join packet networks in 1974 [8], and UDP was specified in 1980 [9].
 The word encapsulation means putting something into a capsule (a small closed container). The word header means the part at the head, or front, of the data.
 |Year|What happened|Who or source|

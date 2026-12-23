@@ -2067,16 +2067,6 @@
   },
   {
    "note": "0.11",
-   "key": "d2b",
-   "kind": "cols",
-   "title": "A switchboard and a router",
-   "data": [
-    "Office: one public number; extensions hidden; standing instruction; outside answering service",
-    "Network: one public address; private addresses; port forwarding rule; tunnel service"
-   ]
-  },
-  {
-   "note": "0.11",
    "key": "d3",
    "kind": "seq",
    "title": "One request through a translating router",
@@ -4817,6 +4807,514 @@
    ]
   },
   {
+   "note": "0.29",
+   "key": "d1",
+   "kind": "cols",
+   "title": "Guessing and measuring",
+   "data": [
+    "Guessing: restart and hope; blame others; no evidence; problem returns",
+    "Measuring: test each layer; show the packets; record facts; fix the cause"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d1b",
+   "kind": "flow",
+   "title": "From unreadable to readable",
+   "data": [
+    "Capture packets > Encrypted data > Add key log > Readable HTTP/2"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d1bb",
+   "kind": "flow",
+   "title": "What one line of code becomes",
+   "data": [
+    "Your query > Driver message > Network > Database > Reply batches"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d1bbb",
+   "kind": "flow",
+   "title": "Where an event can be delayed",
+   "data": [
+    "Server writes > Proxy passes > Network carries > Browser reads"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d2",
+   "kind": "seq",
+   "title": "A doctor narrowing a problem",
+   "data": [
+    "actors: Patient; Nurse; Specialist",
+    "0>1 something hurts",
+    "1>0 first, simple checks",
+    "1>2 the simple checks are not enough",
+    "2>0 detailed scan"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d2b",
+   "kind": "cols",
+   "title": "Locked boxes and encrypted packets",
+   "data": [
+    "Post: photograph of a box; key per correspondence; writer keeps a copy",
+    "Network: captured packets; keys per session; program writes a key log"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d2bb",
+   "kind": "cols",
+   "title": "A phone order and a database query",
+   "data": [
+    "Warehouse: ask what they offer; prove who you are; first page; next page",
+    "Database: handshake; authentication; first batch; get more"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d2bbb",
+   "kind": "cols",
+   "title": "A commentary line and an event stream",
+   "data": [
+    "Radio line: one call; speaks when it happens; \"still here\"; ring again with last moment",
+    "Event stream: one response; sends events; comment lines; reconnect with last id"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d3",
+   "kind": "flow",
+   "title": "The order of checks",
+   "data": [
+    "Name resolves? > Host reachable? > Port open? > Protocol reply? > Capture packets"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d4",
+   "kind": "cols",
+   "title": "Active and passive tools",
+   "data": [
+    "Active: sends test traffic; easy to run; may be filtered; can add load",
+    "Passive: watches real traffic; shows truth; needs access; may expose data"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d3b",
+   "kind": "seq",
+   "title": "How the pieces come together",
+   "data": [
+    "actors: Your program; Server; Wireshark",
+    "0>2 writes session secrets to a file",
+    "0>1 encrypted requests",
+    "1>0 encrypted responses",
+    "2>2 decrypts the copy with the file"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d3bb",
+   "kind": "seq",
+   "title": "A first query on a new connection",
+   "data": [
+    "actors: Driver; Database",
+    "0>1 greeting",
+    "1>0 server description",
+    "0>1 authentication exchange",
+    "1>0 authenticated",
+    "0>1 find command",
+    "1>0 first batch and cursor",
+    "0>1 get more"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d3bbb",
+   "kind": "seq",
+   "title": "A stream with a reconnect",
+   "data": [
+    "actors: Browser; Proxy; Server",
+    "0>2 GET accepting event stream",
+    "2>0 headers, then events",
+    "2>0 comment line to keep alive",
+    "1>0 idle timeout closes the connection",
+    "0>2 GET with Last-Event-ID",
+    "2>0 missed events, then new ones"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, ruling out name and path",
+   "data": [
+    "Complaint > Name resolves > Path reaches > Suspect the service"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, inside the service",
+   "data": [
+    "Port open > Error status > Read logs > Capture call > Fix the backend"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d4b",
+   "kind": "flow",
+   "title": "Stages 1 to 3, from error to readable traffic",
+   "data": [
+    "Unknown error > Encrypted capture > Capture with key log"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d5b",
+   "kind": "layers",
+   "title": "Stages 4 and 5, reading and comparing",
+   "data": [
+    "Connection: TCP; TLS",
+    "Streams: Good request; Bad request",
+    "Frames: HEADERS; DATA; RST",
+    "Answer: Missing header found"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d4bb",
+   "kind": "flow",
+   "title": "Stages 1 to 3, removing repeated setup",
+   "data": [
+    "New client each request > Setup seen in capture > One shared client"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d5bb",
+   "kind": "layers",
+   "title": "Stages 4 and 5, fewer messages and smaller replies",
+   "data": [
+    "Before: Query 1; Query 2; Query 20",
+    "After: One query with a list of ids",
+    "Reply: Only name and picture",
+    "Result: Two messages instead of forty"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d4bbb",
+   "kind": "flow",
+   "title": "Stages 1 to 3, finding the buffer",
+   "data": [
+    "Works locally > Bursts behind proxy > Capture shows proxy holds"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d5bbb",
+   "kind": "layers",
+   "title": "Stages 4 and 5, keeping the stream alive",
+   "data": [
+    "Problem: Buffering; Idle timeout; Lost events",
+    "Fix: Turn off per path; Comment lines; Event ids",
+    "Check: Capture times; Capture gaps; Reconnect header"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d7",
+   "kind": "star",
+   "title": "What one captured packet shows",
+   "data": [
+    "center: Packet",
+    "leaves: Time; Addresses; Ports; Flags; Length; Payload"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real switch, where a mirrored port can feed a capture",
+   "data": [
+    "switch"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "p1b",
+   "kind": "photo",
+   "title": "A phone in a hand, the usual far end of a live connection",
+   "data": [
+    "phone"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "p1bb",
+   "kind": "photo",
+   "title": "A machine of the kind that answers the queries",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "p1bbb",
+   "kind": "photo",
+   "title": "An old stock ticker, an early machine for a one way stream",
+   "data": [
+    "ticker"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d8",
+   "kind": "seq",
+   "title": "Silence compared with refusal",
+   "data": [
+    "actors: Client; Network; Server",
+    "0>2 SYN to closed port",
+    "2>0 RST at once",
+    "0>1 SYN to filtered port",
+    "0>1 SYN again, no answer"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d7b",
+   "kind": "flow",
+   "title": "The order of the capture",
+   "data": [
+    "Set variable > Start capture > Start program > Make request > Decrypt > Delete files"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d7bb",
+   "kind": "flow",
+   "title": "Fetching a large result",
+   "data": [
+    "Find > First batch > Program reads > Get more > Cursor finished"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d7bbb",
+   "kind": "flow",
+   "title": "The hand-offs of one event",
+   "data": [
+    "Write > Flush > Chunk > Packet > Proxy > Browser event"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Finding an intermittent delay",
+   "data": [
+    "Time many calls > Split the timing > Capture slow ones > Check queues > Fix and compare"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d8b",
+   "kind": "flow",
+   "title": "Finding a stalled upload",
+   "data": [
+    "Capture > Find stream > Data stops > No window update > Stream reset"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d8bb",
+   "kind": "flow",
+   "title": "Finding the hidden cost",
+   "data": [
+    "Capture > Many small fetches > Multiply by distance > Bigger batches > Move closer"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d8bbb",
+   "kind": "flow",
+   "title": "Comparing both ends",
+   "data": [
+    "Capture at server > Capture at client > Times differ > Inspect the middle > Fix and verify"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d10",
+   "kind": "flow",
+   "title": "From wire to screen",
+   "data": [
+    "Packets on card > Kernel filter > Saved to file > Decoded > Followed as stream"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d11",
+   "kind": "cols",
+   "title": "Capture filter and display filter",
+   "data": [
+    "Capture filter: applied while recording; saves space; cannot be undone; uses BPF syntax",
+    "Display filter: applied after; hides only; change any time; uses Wireshark syntax"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d9b",
+   "kind": "flow",
+   "title": "How a line is matched to a connection",
+   "data": [
+    "Read client hello > Take random value > Find line in file > Derive keys > Decrypt"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d9bb",
+   "kind": "flow",
+   "title": "How the receiver splits the stream",
+   "data": [
+    "Read length > Collect that many bytes > Parse header > Parse sections > Next message"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d9bbb",
+   "kind": "flow",
+   "title": "Reading a chunked stream",
+   "data": [
+    "Read size line > Read that many bytes > Append to text > Look for empty line > Emit event"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d12",
+   "kind": "flow",
+   "title": "What the timing shows",
+   "data": [
+    "Start > Connected > Send > Reply received > Split the total"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d10b",
+   "kind": "flow",
+   "title": "What the program adds",
+   "data": [
+    "Create context > Name the key file > Request > Secrets written"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d10bb",
+   "kind": "flow",
+   "title": "What the program shows",
+   "data": [
+    "Pack four numbers > Sixteen bytes > Unpack > Read fields"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d10bbb",
+   "kind": "flow",
+   "title": "What the parser does",
+   "data": [
+    "Read line > Data: collect > Empty: emit > Comment: ignore"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Ping blocked: Host seems down; Try the real port",
+    "Capture too large: Disk fills; Filter and limit size",
+    "Sensitive data saved: Exposure risk; Restrict and delete",
+    "Test floods service: Outage; Get permission, rate limit",
+    "Wrong clock: Confusing order; Sync time first"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d11b",
+   "kind": "flow",
+   "title": "When nothing decrypts",
+   "data": [
+    "File has lines > Handshake captured > Setting points to file > Protocol is TLS over TCP"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d11bb",
+   "kind": "flow",
+   "title": "Reading a slow database call",
+   "data": [
+    "Count connections opened > Count commands > Check reply sizes > Check round trip time"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d11bbb",
+   "kind": "flow",
+   "title": "Locating a delay",
+   "data": [
+    "Check server flush > Check server capture > Check client capture > Check the middle"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d14f",
+   "kind": "star",
+   "title": "No single tool sees everything",
+   "data": [
+    "center: The truth",
+    "leaves: Logs; Metrics; Traces; Packet captures; Flow records"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d12b",
+   "kind": "cols",
+   "title": "Three ways to see traffic",
+   "data": [
+    "Capture with keys: full detail; your own session; manual",
+    "Proxy logs: summaries; always on; no bodies",
+    "Kernel hooks: before encryption; powerful; needs high rights"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d12bb",
+   "kind": "cols",
+   "title": "Direct connection and a sharded cluster",
+   "data": [
+    "Direct: one server answers; simple; limited size",
+    "Sharded: a router forwards; many servers; key decides the fan out"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "d12bbb",
+   "kind": "cols",
+   "title": "Server-sent events and WebSocket",
+   "data": [
+    "Events: one way; plain HTTP; reconnect built in; text only",
+    "WebSocket: two way; upgraded connection; you handle reconnect; text or binary"
+   ]
+  },
+  {
    "note": "0.3.2",
    "key": "d1",
    "kind": "cols",
@@ -5266,15 +5764,6 @@
   },
   {
    "note": "0.4",
-   "key": "d2",
-   "kind": "down",
-   "title": "A parcel is wrapped step by step",
-   "data": [
-    "Gift and card > Box with name and desk number > Sack with the city address > Tag for the next depot > Friend unwraps it all"
-   ]
-  },
-  {
-   "note": "0.4",
    "key": "d3",
    "kind": "layers",
    "title": "The seven OSI layers, with data names, protocols, TCP/IP and devices",
@@ -5440,514 +5929,6 @@
    "data": [
     "Plain: IP header; TCP header; data",
     "Tunnelled: outer IP header; tunnel header; inner IP, TCP and data"
-   ]
-  },
-  {
-   "note": "0.6.1",
-   "key": "d1",
-   "kind": "cols",
-   "title": "Guessing and measuring",
-   "data": [
-    "Guessing: restart and hope; blame others; no evidence; problem returns",
-    "Measuring: test each layer; show the packets; record facts; fix the cause"
-   ]
-  },
-  {
-   "note": "0.6.1",
-   "key": "d2",
-   "kind": "seq",
-   "title": "A doctor narrowing a problem",
-   "data": [
-    "actors: Patient; Nurse; Specialist",
-    "0>1 something hurts",
-    "1>0 first, simple checks",
-    "1>2 the simple checks are not enough",
-    "2>0 detailed scan"
-   ]
-  },
-  {
-   "note": "0.6.1",
-   "key": "d3",
-   "kind": "flow",
-   "title": "The order of checks",
-   "data": [
-    "Name resolves? > Host reachable? > Port open? > Protocol reply? > Capture packets"
-   ]
-  },
-  {
-   "note": "0.6.1",
-   "key": "d4",
-   "kind": "cols",
-   "title": "Active and passive tools",
-   "data": [
-    "Active: sends test traffic; easy to run; may be filtered; can add load",
-    "Passive: watches real traffic; shows truth; needs access; may expose data"
-   ]
-  },
-  {
-   "note": "0.6.1",
-   "key": "d5",
-   "kind": "flow",
-   "title": "Stages 1 to 3, ruling out name and path",
-   "data": [
-    "Complaint > Name resolves > Path reaches > Suspect the service"
-   ]
-  },
-  {
-   "note": "0.6.1",
-   "key": "d6",
-   "kind": "flow",
-   "title": "Stages 4 and 5, inside the service",
-   "data": [
-    "Port open > Error status > Read logs > Capture call > Fix the backend"
-   ]
-  },
-  {
-   "note": "0.6.1",
-   "key": "d7",
-   "kind": "star",
-   "title": "What one captured packet shows",
-   "data": [
-    "center: Packet",
-    "leaves: Time; Addresses; Ports; Flags; Length; Payload"
-   ]
-  },
-  {
-   "note": "0.6.1",
-   "key": "p1",
-   "kind": "photo",
-   "title": "A real switch, where a mirrored port can feed a capture",
-   "data": [
-    "switch"
-   ]
-  },
-  {
-   "note": "0.6.1",
-   "key": "d8",
-   "kind": "seq",
-   "title": "Silence compared with refusal",
-   "data": [
-    "actors: Client; Network; Server",
-    "0>2 SYN to closed port",
-    "2>0 RST at once",
-    "0>1 SYN to filtered port",
-    "0>1 SYN again, no answer"
-   ]
-  },
-  {
-   "note": "0.6.1",
-   "key": "d9",
-   "kind": "flow",
-   "title": "Finding an intermittent delay",
-   "data": [
-    "Time many calls > Split the timing > Capture slow ones > Check queues > Fix and compare"
-   ]
-  },
-  {
-   "note": "0.6.1",
-   "key": "d10",
-   "kind": "flow",
-   "title": "From wire to screen",
-   "data": [
-    "Packets on card > Kernel filter > Saved to file > Decoded > Followed as stream"
-   ]
-  },
-  {
-   "note": "0.6.1",
-   "key": "d11",
-   "kind": "cols",
-   "title": "Capture filter and display filter",
-   "data": [
-    "Capture filter: applied while recording; saves space; cannot be undone; uses BPF syntax",
-    "Display filter: applied after; hides only; change any time; uses Wireshark syntax"
-   ]
-  },
-  {
-   "note": "0.6.1",
-   "key": "d12",
-   "kind": "flow",
-   "title": "What the timing shows",
-   "data": [
-    "Start > Connected > Send > Reply received > Split the total"
-   ]
-  },
-  {
-   "note": "0.6.1",
-   "key": "d13f",
-   "kind": "layers",
-   "title": "How each failure shows up and what to do",
-   "data": [
-    "Ping blocked: Host seems down; Try the real port",
-    "Capture too large: Disk fills; Filter and limit size",
-    "Sensitive data saved: Exposure risk; Restrict and delete",
-    "Test floods service: Outage; Get permission, rate limit",
-    "Wrong clock: Confusing order; Sync time first"
-   ]
-  },
-  {
-   "note": "0.6.1",
-   "key": "d14f",
-   "kind": "star",
-   "title": "No single tool sees everything",
-   "data": [
-    "center: The truth",
-    "leaves: Logs; Metrics; Traces; Packet captures; Flow records"
-   ]
-  },
-  {
-   "note": "0.6.1a",
-   "key": "d1",
-   "kind": "flow",
-   "title": "From unreadable to readable",
-   "data": [
-    "Capture packets > Encrypted data > Add key log > Readable HTTP/2"
-   ]
-  },
-  {
-   "note": "0.6.1a",
-   "key": "d2",
-   "kind": "cols",
-   "title": "Locked boxes and encrypted packets",
-   "data": [
-    "Post: photograph of a box; key per correspondence; writer keeps a copy",
-    "Network: captured packets; keys per session; program writes a key log"
-   ]
-  },
-  {
-   "note": "0.6.1a",
-   "key": "d3",
-   "kind": "seq",
-   "title": "How the pieces come together",
-   "data": [
-    "actors: Your program; Server; Wireshark",
-    "0>2 writes session secrets to a file",
-    "0>1 encrypted requests",
-    "1>0 encrypted responses",
-    "2>2 decrypts the copy with the file"
-   ]
-  },
-  {
-   "note": "0.6.1a",
-   "key": "d4",
-   "kind": "flow",
-   "title": "Stages 1 to 3, from error to readable traffic",
-   "data": [
-    "Unknown error > Encrypted capture > Capture with key log"
-   ]
-  },
-  {
-   "note": "0.6.1a",
-   "key": "d5",
-   "kind": "layers",
-   "title": "Stages 4 and 5, reading and comparing",
-   "data": [
-    "Connection: TCP; TLS",
-    "Streams: Good request; Bad request",
-    "Frames: HEADERS; DATA; RST",
-    "Answer: Missing header found"
-   ]
-  },
-  {
-   "note": "0.6.1a",
-   "key": "p1",
-   "kind": "photo",
-   "title": "A phone in a hand, the usual far end of a live connection",
-   "data": [
-    "phone"
-   ]
-  },
-  {
-   "note": "0.6.1a",
-   "key": "d7",
-   "kind": "flow",
-   "title": "The order of the capture",
-   "data": [
-    "Set variable > Start capture > Start program > Make request > Decrypt > Delete files"
-   ]
-  },
-  {
-   "note": "0.6.1a",
-   "key": "d8",
-   "kind": "flow",
-   "title": "Finding a stalled upload",
-   "data": [
-    "Capture > Find stream > Data stops > No window update > Stream reset"
-   ]
-  },
-  {
-   "note": "0.6.1a",
-   "key": "d9",
-   "kind": "flow",
-   "title": "How a line is matched to a connection",
-   "data": [
-    "Read client hello > Take random value > Find line in file > Derive keys > Decrypt"
-   ]
-  },
-  {
-   "note": "0.6.1a",
-   "key": "d10",
-   "kind": "flow",
-   "title": "What the program adds",
-   "data": [
-    "Create context > Name the key file > Request > Secrets written"
-   ]
-  },
-  {
-   "note": "0.6.1a",
-   "key": "d11",
-   "kind": "flow",
-   "title": "When nothing decrypts",
-   "data": [
-    "File has lines > Handshake captured > Setting points to file > Protocol is TLS over TCP"
-   ]
-  },
-  {
-   "note": "0.6.1a",
-   "key": "d12",
-   "kind": "cols",
-   "title": "Three ways to see traffic",
-   "data": [
-    "Capture with keys: full detail; your own session; manual",
-    "Proxy logs: summaries; always on; no bodies",
-    "Kernel hooks: before encryption; powerful; needs high rights"
-   ]
-  },
-  {
-   "note": "0.6.1b",
-   "key": "d1",
-   "kind": "flow",
-   "title": "What one line of code becomes",
-   "data": [
-    "Your query > Driver message > Network > Database > Reply batches"
-   ]
-  },
-  {
-   "note": "0.6.1b",
-   "key": "d2",
-   "kind": "cols",
-   "title": "A phone order and a database query",
-   "data": [
-    "Warehouse: ask what they offer; prove who you are; first page; next page",
-    "Database: handshake; authentication; first batch; get more"
-   ]
-  },
-  {
-   "note": "0.6.1b",
-   "key": "d3",
-   "kind": "seq",
-   "title": "A first query on a new connection",
-   "data": [
-    "actors: Driver; Database",
-    "0>1 greeting",
-    "1>0 server description",
-    "0>1 authentication exchange",
-    "1>0 authenticated",
-    "0>1 find command",
-    "1>0 first batch and cursor",
-    "0>1 get more"
-   ]
-  },
-  {
-   "note": "0.6.1b",
-   "key": "d4",
-   "kind": "flow",
-   "title": "Stages 1 to 3, removing repeated setup",
-   "data": [
-    "New client each request > Setup seen in capture > One shared client"
-   ]
-  },
-  {
-   "note": "0.6.1b",
-   "key": "d5",
-   "kind": "layers",
-   "title": "Stages 4 and 5, fewer messages and smaller replies",
-   "data": [
-    "Before: Query 1; Query 2; Query 20",
-    "After: One query with a list of ids",
-    "Reply: Only name and picture",
-    "Result: Two messages instead of forty"
-   ]
-  },
-  {
-   "note": "0.6.1b",
-   "key": "p1",
-   "kind": "photo",
-   "title": "A machine of the kind that answers the queries",
-   "data": [
-    "server"
-   ]
-  },
-  {
-   "note": "0.6.1b",
-   "key": "d7",
-   "kind": "flow",
-   "title": "Fetching a large result",
-   "data": [
-    "Find > First batch > Program reads > Get more > Cursor finished"
-   ]
-  },
-  {
-   "note": "0.6.1b",
-   "key": "d8",
-   "kind": "flow",
-   "title": "Finding the hidden cost",
-   "data": [
-    "Capture > Many small fetches > Multiply by distance > Bigger batches > Move closer"
-   ]
-  },
-  {
-   "note": "0.6.1b",
-   "key": "d9",
-   "kind": "flow",
-   "title": "How the receiver splits the stream",
-   "data": [
-    "Read length > Collect that many bytes > Parse header > Parse sections > Next message"
-   ]
-  },
-  {
-   "note": "0.6.1b",
-   "key": "d10",
-   "kind": "flow",
-   "title": "What the program shows",
-   "data": [
-    "Pack four numbers > Sixteen bytes > Unpack > Read fields"
-   ]
-  },
-  {
-   "note": "0.6.1b",
-   "key": "d11",
-   "kind": "flow",
-   "title": "Reading a slow database call",
-   "data": [
-    "Count connections opened > Count commands > Check reply sizes > Check round trip time"
-   ]
-  },
-  {
-   "note": "0.6.1b",
-   "key": "d12",
-   "kind": "cols",
-   "title": "Direct connection and a sharded cluster",
-   "data": [
-    "Direct: one server answers; simple; limited size",
-    "Sharded: a router forwards; many servers; key decides the fan out"
-   ]
-  },
-  {
-   "note": "0.6.1c",
-   "key": "d1",
-   "kind": "flow",
-   "title": "Where an event can be delayed",
-   "data": [
-    "Server writes > Proxy passes > Network carries > Browser reads"
-   ]
-  },
-  {
-   "note": "0.6.1c",
-   "key": "d2",
-   "kind": "cols",
-   "title": "A commentary line and an event stream",
-   "data": [
-    "Radio line: one call; speaks when it happens; \"still here\"; ring again with last moment",
-    "Event stream: one response; sends events; comment lines; reconnect with last id"
-   ]
-  },
-  {
-   "note": "0.6.1c",
-   "key": "d3",
-   "kind": "seq",
-   "title": "A stream with a reconnect",
-   "data": [
-    "actors: Browser; Proxy; Server",
-    "0>2 GET accepting event stream",
-    "2>0 headers, then events",
-    "2>0 comment line to keep alive",
-    "1>0 idle timeout closes the connection",
-    "0>2 GET with Last-Event-ID",
-    "2>0 missed events, then new ones"
-   ]
-  },
-  {
-   "note": "0.6.1c",
-   "key": "d4",
-   "kind": "flow",
-   "title": "Stages 1 to 3, finding the buffer",
-   "data": [
-    "Works locally > Bursts behind proxy > Capture shows proxy holds"
-   ]
-  },
-  {
-   "note": "0.6.1c",
-   "key": "d5",
-   "kind": "layers",
-   "title": "Stages 4 and 5, keeping the stream alive",
-   "data": [
-    "Problem: Buffering; Idle timeout; Lost events",
-    "Fix: Turn off per path; Comment lines; Event ids",
-    "Check: Capture times; Capture gaps; Reconnect header"
-   ]
-  },
-  {
-   "note": "0.6.1c",
-   "key": "p1",
-   "kind": "photo",
-   "title": "An old stock ticker, an early machine for a one way stream",
-   "data": [
-    "ticker"
-   ]
-  },
-  {
-   "note": "0.6.1c",
-   "key": "d7",
-   "kind": "flow",
-   "title": "The hand-offs of one event",
-   "data": [
-    "Write > Flush > Chunk > Packet > Proxy > Browser event"
-   ]
-  },
-  {
-   "note": "0.6.1c",
-   "key": "d8",
-   "kind": "flow",
-   "title": "Comparing both ends",
-   "data": [
-    "Capture at server > Capture at client > Times differ > Inspect the middle > Fix and verify"
-   ]
-  },
-  {
-   "note": "0.6.1c",
-   "key": "d9",
-   "kind": "flow",
-   "title": "Reading a chunked stream",
-   "data": [
-    "Read size line > Read that many bytes > Append to text > Look for empty line > Emit event"
-   ]
-  },
-  {
-   "note": "0.6.1c",
-   "key": "d10",
-   "kind": "flow",
-   "title": "What the parser does",
-   "data": [
-    "Read line > Data: collect > Empty: emit > Comment: ignore"
-   ]
-  },
-  {
-   "note": "0.6.1c",
-   "key": "d11",
-   "kind": "flow",
-   "title": "Locating a delay",
-   "data": [
-    "Check server flush > Check server capture > Check client capture > Check the middle"
-   ]
-  },
-  {
-   "note": "0.6.1c",
-   "key": "d12",
-   "kind": "cols",
-   "title": "Server-sent events and WebSocket",
-   "data": [
-    "Events: one way; plain HTTP; reconnect built in; text only",
-    "WebSocket: two way; upgraded connection; you handle reconnect; text or binary"
    ]
   },
   {
