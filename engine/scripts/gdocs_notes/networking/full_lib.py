@@ -195,7 +195,7 @@ class Note:
             line = self.doc.add_paragraph()
             line.alignment = WD_ALIGN_PARAGRAPH.CENTER
             line.paragraph_format.keep_with_next = True
-            run(line, credit, color="596678", size=8)
+            run(line, credit, color="596678", size=9)
         c = self.doc.add_paragraph()
         c.alignment = WD_ALIGN_PARAGRAPH.CENTER
         run(c, f"Diagram {n}: {caption}", color="596678", italic=True, size=10)

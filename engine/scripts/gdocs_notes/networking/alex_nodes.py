@@ -91,6 +91,61 @@ ICON_RULES += tuple((re.compile(p, re.I), k) for p, k in (
     (r"\b(collector|source of truth|actions taken|recent changes)\b", "table"),
 ))
 
+# lowest priority: plain words that name an action, a state or a thing, so that no box is left as words only
+ICON_RULES += tuple((re.compile(p, re.I), k) for p, k in (
+    (r"\b(outage|unreachable|exposure|exposed|leak\w*|risk|attack\w*|abused|impersonat\w*|incident|complaint|fault|"
+     r"confus\w*|duplicate\w*|unexpected|unknown cause|errors?|failures|breaks?|inbound never|nobody knows|"
+     r"cannot|silent|no alerts|no changes|no gain|no entry|no evidence|no account\w*|no beat|clash\w*|stuck|"
+     r"high bill|spike|hidden slow|softens|ignored|refuse\w*|reject\w*|deny|storm|restart loses)\b|^(rst|tank)$", "warning"),
+    (r"\b(checks? succeed|trusted|valid|stays fresh|works|faster|returns|resumes?|resumed|spare takes over|"
+     r"reuse fixes|stays|others stay|results?|ready)\b|^(exactly once|preferred|master|active|installed|logged)$", "ok"),
+    (r"\b(retries|reconnect\w*|re-resolve|redo|recalculat\w*|roll back|undo|flush|purge|return|frequent|repeated|"
+     r"keepalives|countdown|rehash\w*|release\w*|retire|again|at least once)\b", "retry"),
+    (r"\b(vault|seal|lock the|permission|least privilege|identity|identit\w*|log ?in|hotel portal|prove|claims|"
+     r"restrict|trust\w*|enforce\w*|allow only|no account|login|short-lived|access|rpki|sftp)\b", "lock"),
+    (r"\b(sign|dates|chain|show the chain|pigeonhole)\b", "certificate"),
+    (r"\b(clamp|limits?|cap|limits rates|set limits|threshold|water|watermark|mark\b|low mark|high mark|"
+     r"marking|marks|preference|priority|target|double|below|capacity|total|more left|few marks|all marked|no marks|"
+     r"count\w*|how much|status codes|status|drain)\b", "chart"),
+    (r"\b(timeouts?|shorter timers|pause|passive|closing|expires?|notice gap|short form|first visit|return visit|"
+     r"early|later|idle|preconnect|always|at once|buffering|slow\w*|lag)\b", "clock"),
+    (r"\b(copy|copies|multicast|broadcast\w*|publish\w*|emit|events?|event|stream\w*|deliver\w*|relay\w*|"
+     r"flows?|traffic|replies|requests|sends?|arrives?|chunk\w*|transfer\w*|media|voice|video|fill gaps|order|"
+     r"one direction|one-way|direct|at most once|sequence|acknowledg\w*|ack|echo|offer\w*|greet|answer\w*|"
+     r"ask|asking|question\w*|query\w*|call\w*|complaint|announc\w*|communities|meeting|join group|group|"
+     r"mixing|compress|writes?|fetch\w*|get|invalidat\w*|urgent pointer|channel|signal\w*)\b", "packet"),
+    (r"\b(sites?|america|europe|asia|zone|region|cell|location|map|local desk|desk|van|truck|hallway|lamp|fuse|"
+     r"lift signs|own\w*|accounts?|provider|company|telephone|local)\b", "building"),
+    (r"\b(pool\w*|borrow|shared|sharded|keep ready|connection)\b", "port"),
+    (r"\b(proxy|proxying|pass-through|translat\w*|handshakes?|keep a websocket|websocket|bridges)\b", "gateway"),
+    (r"\b(spanning tree|cheaper paths|tie breaks|pick|longest|highest|fall back|fallback|move|redirect|neighbou?rs?|"
+     r"two bonded|flat|tree|direction|topolog\w*|flows|walk)\b", "router"),
+    (r"\b(subnets?|block\b|blocks|range|/48|/64|octets?|pack four|sized|and gives|group\b|static|dynamic|"
+     r"deprecated|tentative|mapped|mapping|entry|variable|value|matches|half|leftover|threshold)\b", "bits"),
+    (r"\b(people|one lead|team\w*|owner\w*|alice|bob|callee|attackers|agent|helper|speaker|speaks|share with|"
+     r"by hand|learn|practice|meet\w*)\b", "person"),
+    (r"\b(page\w*|demo|draw|paint|styles|layout|structure|marked up|blank|decoded|play\w*|tap|picture|"
+     r"pages)\b", "app"),
+    (r"\b(logs?|evidence|written|plan|scope|runbook|comment|notes|state|files?|wrote|inventory|reason|keeps)\b", "document"),
+    (r"\b(sockets?|driver|device\w*|new software|software|install\w*|reload)\b", "chip"),
+    (r"\b(explain|prove the cause|wireshark|learn support|choose|chooses|decide|behaviour|checks?|discover|"
+     r"difference|truth|method|model|candidate\w*)\b", "search"),
+    (r"\b(set|fix|keep|scale|finish|try|use|take|continue|handle|reuse|delete|clean|refresh|prepare|widen|exit|"
+     r"end|flush|register|turn\w*|tell|group and|spread|stagger|pack|heavy work|workers|combine|parallel|"
+     r"active|standby|backup|balancer|cluster|one per|one copy|single|pair|redundan\w*|removed|restore)\b", "gear"),
+))
+ICON_RULES += tuple((re.compile(p, re.I), k) for p, k in (
+    (r"\b(warning|does not work|closed|missing|random|quiet peer|times differ)\b", "warning"),
+    (r"\b(200 ms|setup cost|session|shorter trips|smooth)\b", "clock"),
+    (r"\b(paths|cables|air|medium)\b", "cable"),
+    (r"\b(append|cname|octets|eight groups|full size|messages|mac|alias)\b", "document"),
+    (r"\b(caches)\b", "cache"),
+    (r"\b(edge|cameras)\b", "cloud"),
+    (r"\b(peak|fan out|batches|alerting|current)\b", "chart"),
+    (r"\b(what happened|who talks|starting point|dependencies|cursor)\b", "search"),
+    (r".", "gear"),  # an action or a state with no closer picture
+))
+
 def wrap(text, chars):
     lines, cur = [], ""
     for word in text.split():
