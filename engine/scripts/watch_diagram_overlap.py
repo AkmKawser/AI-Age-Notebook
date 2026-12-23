@@ -1,7 +1,7 @@
 """Diagram checker and watcher (Rule 115). No diagram is published before it has been measured.
 
 After a diagram is drawn, the browser measures it again: no label under a step circle or an icon,
-no label on another label, nothing cut by the canvas edge. A picture that passes is written into a
+no label on another label, no line or border through a label, nothing cut by the canvas edge. A picture that passes is written into a
 ledger, and the rules gate (watch_rules_gate.py) refuses any note holding a drawing that is not there.
 
     python watch_diagram_overlap.py --once            check the diagrams of every networking note
@@ -51,8 +51,46 @@ JS = """() => {
 }"""
 
 
+# the inked area of every label, shaved so that a box edge the letters merely touch is not counted
+LABELS_JS = """() => [...document.querySelectorAll('svg text')]
+  .filter(t => !t.closest('.ic, .badge') && t.textContent.trim())
+  .map(t => { const r = t.getBoundingClientRect(), c = r.height * 0.24;
+    return [r.left + 1, r.top + c, r.right - 1, r.bottom - c, t.textContent]; })"""
+
+
+def crossed(page) -> list[str]:
+    """Labels with a line, arrow or box border running through them.
+
+    The text is hidden and the picture taken again: whatever is still visible where a label was,
+    apart from its flat background, is drawn across that label. A line hidden behind a label's own
+    background plate is not visible, so it is not reported.
+    """
+    import io
+    from collections import Counter
+
+    from PIL import Image
+
+    labels = page.evaluate(LABELS_JS)
+    hide = page.add_style_tag(content="svg text, svg text * { visibility: hidden !important }")
+    shot = Image.open(io.BytesIO(page.screenshot())).convert("RGB")
+    hide.evaluate("e => e.remove()")
+    scale = shot.width / page.viewport_size["width"]
+    out = []
+    for left, top, right, bottom, text in labels:
+        box = (max(0, round(left * scale)), max(0, round(top * scale)),
+               min(shot.width, round(right * scale)), min(shot.height, round(bottom * scale)))
+        if box[2] - box[0] < 2 or box[3] - box[1] < 2:
+            continue
+        pixels = list(shot.crop(box).getdata())
+        base = Counter(pixels).most_common(1)[0][0]
+        odd = sum(max(abs(a - b) for a, b in zip(px, base)) > 48 for px in pixels)
+        if odd >= 0.6 * (box[3] - box[1]):  # at least a thin stroke from one side to the other
+            out.append(f'line or border crosses "{text}"')
+    return out
+
+
 def check(page):
-    return page.evaluate(JS)
+    return page.evaluate(JS) + crossed(page)
 
 
 BLANK_LIMIT = 0.025  # widest white border allowed on any side, as a share of the picture width
