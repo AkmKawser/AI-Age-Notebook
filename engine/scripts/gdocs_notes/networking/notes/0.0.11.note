@@ -1,0 +1,334 @@
+TITLE: 0.0.11 The IP Packet: Header, TTL, Fragmentation and MTU
+SUB: Networking, Intermediate. What travels in every packet and why size limits cause strange failures.
+## 1
+In real life: a packet is a short run of bytes held in the memory of a device and sent as signals on a link. You can see its fields with a capture tool such as Wireshark [1].
+You send a photo, and the network does not carry it as one lump. That is, it is cut into packets, and each packet needs a label that routers can read.
+The label must answer several questions. For example, where is this going, where did it come from, what is inside, and how long may it wander before it is thrown away?
+There is also a size problem. Each kind of link can carry only so much in one frame. In other words, a large packet may not fit through a narrow part of the path.
+If a router cannot forward a packet as it is, it must either cut it into pieces or refuse it and say why. By this I mean that size limits create both extra work and hidden failures.
+==The IP header is the label that routers read, and the MTU is the largest packet a link will carry.== That is, one describes a packet and the other limits it.
+If you do not understand this, you may meet a famous puzzle: small requests work, large ones hang, and nothing in your code is wrong. This happens most often across tunnels and VPNs.
+@cols d1 | What a router needs and what a link allows
+  Header: destination; source; hop limit; protocol inside
+  Link: largest frame; set per network type; cannot be exceeded; may differ along the path
+  how: Read each column downward.
+  desc: The left column lists questions the label answers. The right column lists facts about size limits. First, the header travels with the packet. Second, the limit belongs to the link, not to the packet. Without it: routers could not forward and large data would be lost. Takeaway: the label and the limit work together.
+## 2
+Think of sending furniture through a courier network. That is, each parcel carries a label and each doorway has a size.
+First, the label shows the destination and the sender. Every depot reads it to decide the next leg.
+Second, the label has a counter of depots it may pass. If a parcel goes round in circles, the counter reaches zero and someone throws it out, then tells the sender.
+Third, one doorway on the route is narrow. A large wardrobe cannot pass. For example, the courier can take it apart into boxes with numbers, so that the far end can rebuild it.
+Fourth, or the courier can refuse and send a note saying how wide the doorway is. In other words, the sender packs smaller boxes next time.
+The second choice is what modern networks prefer.
+@seq d2 | A narrow doorway and a note back
+  actors: Sender; Depot; Receiver
+  0>1 large parcel, do not split
+  1>0 too wide, door is 1400
+  0>1 smaller parcels
+  1>2 parcels delivered
+  how: Read from top to bottom.
+  desc: The sender tries a big parcel. The depot refuses it and states the limit. The sender repacks. The parcels then arrive. First, the note carries the limit. Without it: the sender would keep sending parcels that never arrive. Takeaway: the narrow point must be able to speak.
+The analogy stops at one point. That is, a lost network packet leaves no trace unless a message comes back, and that message can be blocked.
+## 3
+Learn these words first, because capture tools use them [2]. That is, they are printed on every captured packet.
+|Word|Plain meaning|Example|
+|Packet|Header plus data at the IP level|1500 bytes|
+|Header|Control fields before the data|20 bytes|
+|Payload|The data carried|A TCP segment|
+|TTL|Hops the packet may still make|64|
+|Protocol field|What is inside|6 means TCP|
+|MTU|Largest packet a link carries|1500 on Ethernet|
+|Fragment|A piece of a split packet|Part 2 of 3|
+|DF flag|Do not fragment|Set by most senders|
+|MSS|Largest TCP data per segment|1460|
+|PMTUD|Finding the smallest MTU on a path|Path MTU discovery|
+MTU means maximum transmission unit. It counts the whole IP packet, including its header, but not the Ethernet header around it.
+MSS means maximum segment size. In other words, it is the data part TCP sends, which leaves room for the IP and TCP headers.
+A flag is a single bit that switches a behaviour on or off. For example, the DF bit tells routers not to cut the packet.
+## 4
+In real life: every packet your browser sends carries these fields, and the operating system fills them in without asking you [1].
+Why this matters so much: a tunnel adds bytes, so the usable size shrinks. If the sender does not learn of it, large transfers stall while small messages work. That is, the fault depends on size, which is why it is so confusing.
+The IPv4 header is usually 20 bytes and can grow to 60 with options [3]. ==The smallest IPv4 header is 20 bytes.== It contains the version, the header length, a traffic class byte, the total length, an identification number, flags and a fragment offset, the TTL, the protocol number, a checksum, and the source and destination addresses.
+The total length field is 16 bits, so a packet can be at most 65,535 bytes. In practice the link limits it far sooner. Ethernet's usual MTU is 1500 bytes.
+The TTL starts at a value such as 64 or 128. Each router lowers it by one. When it reaches zero the router drops the packet and may send an ICMP time exceeded message. ==TTL exists so that a routing loop cannot keep a packet alive for ever.==
+The protocol field says what follows: 1 for ICMP, 6 for TCP and 17 for UDP. In other words, it tells the receiver which program should handle the data.
+The header checksum detects damage to the header only. TCP and UDP check their own data. The checksum must be recalculated at each hop because the TTL changes.
+If a packet is larger than the next link allows, an IPv4 router may split it into fragments unless the DF flag is set. Each fragment carries the same identification number and an offset that says where it belongs. ==Only the final destination puts fragments back together.==
+If the DF flag is set, the router drops the packet and returns an ICMP message saying that fragmentation is needed, along with the next MTU. Path MTU discovery uses this to choose a smaller size [4].
+What this is NOT: the header is not encryption or proof of origin. A sender can write any source address, so never trust it alone.
+@layers d3 | The main fields of an IPv4 header
+  About the packet: version; header length; total length; class
+  For splitting: identification; flags; fragment offset
+  For the journey: TTL; protocol; checksum
+  Addresses: source address; destination address
+  how: Read the rows from top to bottom in the order they travel.
+  desc: The first row describes the packet itself. The second serves splitting. The third serves the journey. The last says who and where. First, routers mostly read the destination and TTL. Without it: they could not forward or stop loops. Takeaway: the header is grouped by purpose.
+@flow d4 | What a router does with one packet
+  Receive > Check TTL > Find the route > Compare size with MTU > Forward or report
+  how: Read from left to right.
+  desc: The router takes the packet. It lowers the TTL. It chooses the next hop. It compares the size. It forwards, fragments or reports back. First, a zero TTL ends the journey. Without it: looping packets would pile up. Takeaway: each hop makes a few quick decisions.
+* The header is read at every hop, the MTU limits each link, and fragments are rebuilt only at the destination.
+## 5
+We now follow a file transfer as the network grows more complex. That is, each stage adds one size problem.
+Stage 1: two machines on one Ethernet send packets of 1500 bytes, and everything fits.
+Stage 2: a router connects to a link with a smaller MTU, such as a PPPoE line with 1492 bytes [5].
+Stage 3: the sender sets DF, so the router drops the large packet and replies with the limit.
+@flow d5 | Stages 1 to 3, meeting a smaller link
+  Full size packets > Smaller link appears > Router reports limit > Sender shrinks
+  how: Follow from left to right.
+  desc: Packets fit at first. A narrow link arrives. The router answers with the number. The sender adapts. First, the adaptation is automatic when the report arrives. Without it: large packets would be lost for ever. Takeaway: the report is essential.
+Stage 4: a VPN tunnel wraps each packet in a new one, so the room for data becomes smaller still.
+Stage 5: a firewall blocks all ICMP. The report never arrives and transfers hang. This is called a black hole.
+@flow d6 | Stages 4 and 5, tunnels and the black hole
+  Tunnel adds headers > Less room for data > Report blocked > Large transfers hang
+  how: Read left to right.
+  desc: Encapsulation takes space. The sender does not know. The warning is filtered out. The transfer stalls. First, small messages still pass, which misleads people. Without it: the fix of lowering the size would not be found. Takeaway: do not block the warning.
+In other words, the same rule that works on a simple network fails when something hides the warning.
+## 6
+Packet size is a network design fact that reaches into applications. That is, know it before you build tunnels.
+|Design level|What matters|Example question|
+|Requirements|Large transfers or small messages?|How big are the responses?|
+|High-level design (current focus)|Tunnels, VPNs, overlays|How much overhead do they add?|
+|Application architecture|Message and datagram size|Do we send large UDP messages?|
+|Low-level design|Socket and MTU settings|What MTU does this interface use?|
+UDP applications must choose their own sizes, because nothing splits their messages for them except IP fragmentation. For example, many protocols keep datagrams near 1200 bytes to be safe [6].
+Container networks and overlays often add headers. In other words, the MTU inside a container may need to be lower than on the host.
+Write the MTU of each link in your network diagram where it differs from 1500.
+## 7
+These are the header parts a troubleshooter reads most [3]. That is, a few fields answer most questions.
+|Field|What it tells|Useful when|
+|Source address|Who sent it|Finding the origin|
+|Destination address|Where it goes|Checking routing|
+|TTL|Hops left|Estimating distance or loops|
+|Protocol|TCP, UDP or ICMP|Writing filter rules|
+|Total length|Packet size|Spotting MTU problems|
+|Flags and offset|Splitting state|Seeing fragments|
+|DSCP and ECN|Priority and congestion marks|Quality of service|
+DSCP marks ask for a certain treatment, such as priority for voice. That is, the mark is a request, and networks may ignore it [7].
+ECN lets a router say that it is getting busy without dropping the packet [8].
+@star d7 | What the MTU affects
+  center: MTU
+  leaves: TCP segment size; UDP message size; Tunnel overhead; Fragmentation; Throughput
+  how: Start in the middle and read each spoke.
+  desc: The limit sets how much data each segment carries, how large a datagram can be, how much a tunnel leaves, whether splitting occurs and how efficient transfers are. First, smaller sizes mean more headers for the same data. Without it: you cannot explain why a tunnel slows things. Takeaway: one number with many effects.
+@photo p1 | A real router, which lowers the TTL on every hop
+  router
+  how: Look at the sockets where packets enter and leave.
+  desc: Every packet that crosses a box like this has its TTL reduced by one. First, packets arrive on one side. Second, they leave on another with a new frame around them. Without it: a loop could not be stopped. Takeaway: the router acts on the header you have just learned.
+## 8
+Follow a 4000-byte packet meeting a link with an MTU of 1500, with fragmentation allowed. That is, do the arithmetic once.
+|Word you need|Meaning in this example|
+|Header|20 bytes on each fragment|
+|Data|3980 bytes in the original|
+|Offset|Position of the data, counted in units of 8 bytes|
+|MF flag|More fragments follow|
+Step 1: each fragment may be 1500 bytes, so it can carry 1480 bytes of data. That number divides evenly by 8.
+Step 2: fragment 1 carries bytes 0 to 1479 with offset 0 and MF set.
+Step 3: fragment 2 carries bytes 1480 to 2959 with offset 185 and MF set.
+Step 4: fragment 3 carries the remaining 1020 bytes with offset 370 and MF clear.
+Step 5: the destination collects all three, checks that no piece is missing and rebuilds the data.
+==If any one fragment is lost, the whole original packet is lost.== That is, fragmentation multiplies the chance of loss. For example, with three pieces you have three chances to lose one, and the upper layer must send all of them again.
+Without it: the link would simply refuse the packet. With it: it gets through, at a cost. In other words, fragmentation saves delivery and spends reliability.
+@layers d8 | One packet becomes three fragments
+  Original: 20 header; 3980 data
+  Fragment 1: 20 header; 1480 data; offset 0
+  Fragment 2: 20 header; 1480 data; offset 185
+  Fragment 3: 20 header; 1020 data; offset 370
+  how: Read from top to bottom and add up the data.
+  desc: The top row is the original packet. The three rows below are the pieces. Each has its own header. First, the data parts add up to 3980. Second, the offsets show the order. Without it: the receiver could not rebuild the data. Takeaway: each piece is a packet with its place written on it.
+## 9
+A team finds that a VPN user can log in but cannot download a report. That is, a textbook size problem.
+|Word you need|Meaning in this example|
+|Tunnel|A packet carried inside another|
+|Overhead|The extra header bytes of the tunnel|
+|MSS clamping|Lowering the TCP size at the gateway|
+Step 1: the login is a few hundred bytes and passes.
+Step 2: the download uses full-size packets of 1500 bytes.
+Step 3: the tunnel adds its headers, so the packet no longer fits the path.
+Step 4: the warning message is dropped by a firewall, so the sender never learns.
+Step 5: the team lowers the tunnel MTU or enables MSS clamping, and the download works.
+Without it: they might blame the report service. With it: they find the true cause in the path.
+What to notice: First, test with different sizes; that is, a ping with a large size and the do-not-fragment option shows the limit. Second, the failure depends on size; in other words, small requests prove nothing. Third, fix the cause at the edge; by this I mean that one gateway setting can help every user.
+On Windows the command ping -f -l 1472 sends the largest packet that fits 1500, since 28 bytes go to the IP and ICMP headers.
+@flow d9 | Finding the largest size that passes
+  Ping 1472 > Fails > Try smaller > Passes > Add 28 bytes
+  how: Read from left to right.
+  desc: You start with the full size. A failure means too big. You reduce until replies return. The working size plus 28 is the path MTU. First, the headers must be added back. Without it: you would report a number that is too small. Takeaway: measure, then set.
+## 10
+You meet these ideas whenever traffic is wrapped or a link is unusual. That is, in VPNs, clouds and data centres.
+|Situation|Size concern|Action|
+|Site-to-site VPN|Tunnel overhead|Lower MTU or clamp MSS|
+|Overlay networks|Extra headers|Set container MTU|
+|Jumbo frames in a data centre|9000 bytes on some links|Use only where all devices support it|
+|Large UDP messages|Fragmentation risk|Keep messages small|
+|Unknown path|Black hole|Allow the ICMP warning|
+Jumbo frames reduce overhead for bulk transfer inside one controlled network. For example, storage traffic between servers may use them. In other words, never assume they work across the Internet.
+If one device on a jumbo path still uses 1500, the trouble looks like random loss of large packets.
+## 11
+Inside the operating system and routers, size handling follows clear steps. That is, each side does a small job.
+First, TCP learns an MSS during its opening handshake, where each side states what it can receive [9]. For an Ethernet MTU of 1500 it is commonly 1460.
+Second, the sender remembers a path MTU per destination and lowers it when a warning arrives.
+Third, because warnings can be lost, a newer method sends probe packets of growing size and watches which are acknowledged [10].
+Fourth, the receiving system keeps the fragments of a packet in memory for a short time and gives up if a piece never arrives. That buffer can be attacked with many partial packets, so systems limit it.
+Fifth, network cards can cut large blocks into segments themselves, called segmentation offload. That is why a capture on the sending machine may show giant packets that never go on the wire.
+==A capture on the sender may show oversized packets because the card splits them later.== For example, check at the receiver before you blame the MTU.
+@flow d10 | How a sender settles on a size
+  Start with link MTU > Send with DF > Warning or silence > Lower or probe > Keep the value
+  how: Read from left to right.
+  desc: The sender begins with its own limit. It forbids splitting. A warning lowers the value. Silence triggers probing. The result is remembered. First, probing covers the black hole case. Without it: a blocked warning would stall the connection. Takeaway: a good sender has two ways to learn.
+@cols d11 | Fragmentation and segmentation
+  Fragmentation: done by IP; splits a packet; rebuilt at destination; loses everything if one is lost
+  Segmentation: done by TCP; splits a stream; each part acknowledged; resends only the lost part
+  how: Compare the two columns.
+  desc: The left column is the IP method. The right column is the TCP method. First, both split data. Second, only the second recovers one lost part. Without it: you might think they are the same. Takeaway: let the transport layer do the cutting.
+## 12
+A short function shows the fragment arithmetic. That is, you can check the numbers from step 8.
+```
+# fragment_demo.py
+def fragments(total_len, mtu, header=20):
+    data = total_len - header
+    room = (mtu - header) // 8 * 8
+    out = []
+    offset = 0
+    while data > 0:
+        take = min(room, data)
+        data -= take
+        out.append((take + header, offset // 8, data > 0))
+        offset += take
+    return out
+
+for length, off, more in fragments(4000, 1500):
+    print(length, off, "MF" if more else "-")
+```
+Lines 3 to 4: the data part and the room per fragment, rounded down to a multiple of 8.
+Lines 7 to 11: take one piece at a time, record its size, offset and whether more follow.
+Using it: run python fragment_demo.py. It prints 1500 0 MF, then 1500 185 MF, then 1040 370 -.
+Change the MTU to 1400 and predict the result before you run it.
+@flow d12 | The loop inside the function
+  Data left > Take up to the room > Record offset > More left > Stop when none
+  how: Read from left to right and then repeat.
+  desc: The function checks what remains. It takes one piece. It writes the position. It repeats while data remains. First, the offset counts in eights. Without it: the receiver could not place the pieces. Takeaway: the arithmetic is small and exact.
+## 13
+Size failures are odd and easy to misread. That is, learn the pattern.
+|What goes wrong|What you see|Safe reaction|
+|Warning filtered|Large transfers hang|Allow the ICMP type, clamp MSS|
+|Tunnel MTU too high|Some sites load partly|Lower the tunnel MTU|
+|Fragments dropped by firewall|Big UDP replies lost|Use smaller messages or TCP|
+|TTL too low|Far hosts unreachable|Check the setting|
+|Routing loop|TTL exceeded messages|Fix the routes|
+Many firewalls drop fragments, because later pieces carry no port numbers to check. That is why fragmentation is considered fragile [11].
+A simple test confirms the diagnosis: if a small ping passes and a large one with do-not-fragment fails, suspect the MTU. For example, this takes less than a minute and rules out many guesses.
+==A problem that depends on message size points to the MTU before it points to your code.==
+You can also guard your own UDP code.
+```
+# test_size.py
+def fits(payload, mtu=1500, ip=20, udp=8):
+    return payload + ip + udp <= mtu
+
+assert fits(1200)
+assert fits(1472)
+assert not fits(1473)
+print("size limit is respected")
+```
+The last assertion is the negative case: one byte more than the limit must be rejected.
+Report the fault with its sizes. For example, write that 1372 bytes passed and 1373 bytes failed with do-not-fragment set. In other words, give the next person a number they can repeat, so that the fix can be checked in the same way after the change.
+## 14
+Some advanced points appear in larger designs. That is, the same limits with new wrappers.
+Every encapsulation method costs bytes. For example, VXLAN, used in many overlay networks, adds about 50 bytes over IPv4 [12]. A network that carries it either raises the underlay MTU or lowers the inner one.
+IPv6 routers never fragment. The sender must find the right size, and every IPv6 link must carry at least 1280 bytes [13]. In other words, blocking ICMPv6 breaks size discovery completely.
+Priority marks can help voice and video inside a managed network, but the public Internet often ignores or resets them.
+Congestion marking with ECN allows senders to slow down before packets are lost, which helps delay-sensitive services.
+==Raising the MTU of the network that carries a tunnel is cleaner than lowering it for every user.== That is, fix it in one place when you control the whole path.
+A debugging habit is to note the MTU of every interface on the path before changing anything.
+For example, a team that runs a VPN over PPPoE has two layers of overhead. That is, the usable size is 1492 bytes less the tunnel headers, and the gateway should clamp to match it.
+## 15
+The name header means information placed at the head of the data. TTL means time to live, although today it counts hops. MTU means maximum transmission unit.
+|Year|What happened|Who or source|
+|1981|IPv4 header defined|RFC 791 [3]|
+|1990|Path MTU discovery|RFC 1191, Mogul and Deering [4]|
+|2001|ECN standardised|RFC 3168 [8]|
+|2007|Probing without ICMP|RFC 4821 [10]|
+|2020|Fragmentation called fragile|RFC 8900 [11]|
+The TTL field was first described in seconds, and routers treated it as a hop count in practice. In other words, the name stayed while the meaning settled.
+The history shows a shift: splitting inside the network was once normal, and now senders are expected to choose a size that fits.
+## 16
+These failures often follow a change in the path. That is, look for new tunnels, firewalls or providers.
+|Failure|Blast radius|How you notice|Recovery|
+|Black hole after firewall change|All large transfers|Uploads hang|Restore ICMP, clamp|
+|New VPN overhead|VPN users|Partial page loads|Lower MTU|
+|Overlay misconfigured|Cluster traffic|Some calls time out|Align MTU values|
+|Routing loop|Affected destinations|Time exceeded replies|Correct routing|
+|Fragment flood|One server|Memory pressure|Rate limit, filter|
+First, test small and large requests to the same destination. Second, measure the path MTU with do-not-fragment pings. Third, check what changed on the path. Fourth, capture on the receiving side to see what arrives.
+Roll back the last network change when you cannot find the cause quickly, then study it safely.
+Add a large-response check to your monitoring, since a tiny health check will not notice this fault.
+## 17
+Beginners often slip on these. That is, check yourself.
+|Mistake|Why it happens|What is true|
+|MTU includes the Ethernet header|It is all one frame|MTU counts the IP packet|
+|Routers reassemble fragments|They split them|Only the destination does|
+|TTL is measured in seconds|The name says time|It counts hops in practice|
+|Blocking ICMP is harmless|It seems like noise|It can break size discovery|
+|Bigger packets are always better|Less overhead|Loss and delay cost more|
+The fourth mistake is the most expensive. For example, a security rule that drops all ICMP causes hangs that only appear on some paths.
+The first mistake causes off-by-small-number errors when you design a tunnel. In other words, always state which headers you counted.
+Say sizes with their layer, such as "1500-byte IP packet"., so that nobody has to guess.
+## 18
+Related ideas use similar words. That is, keep them apart.
+|Term|What it is|Difference|
+|MSS|TCP data per segment|MTU is the whole IP packet|
+|Frame size|Ethernet with its header|Larger than the MTU|
+|Fragmentation|IP splitting a packet|Segmentation is TCP splitting a stream|
+|Jumbo frame|An MTU above 1500|Only on controlled networks|
+|Window size|Unacknowledged data allowed|About flow, not packet size|
+The window belongs to TCP and controls how much data may be in flight. That is, it has nothing to do with the size of one packet.
+For example, a large window with a 1500 MTU still sends many ordinary packets. In other words, speed and packet size are separate settings.
+You will meet the window again in the TCP notes.
+## 19
+Choosing sizes is a trade between efficiency and safety. That is, each choice has a cost.
+|Choice|Gain|Price|Pick it when|
+|1500 everywhere|Works almost anywhere|Some overhead|Internet traffic|
+|Jumbo frames|Less processing|Must match on every device|Storage in one data centre|
+|Small UDP messages|No fragmentation|More messages|Unknown paths|
+|MSS clamping|Fixes TCP quickly|Does nothing for UDP|At tunnel gateways|
+A common safe design is to keep UDP messages under about 1200 bytes on the public Internet and to clamp TCP sizes at every tunnel gateway. In other words, choose safety first and tune later.
+Measure before you raise any size, because one old device can spoil the gain.
+## 20
+Interviewers use this topic to check depth. That is, mention both the header and the limit.
+|Question|Answer|
+|What is TTL for?|To stop packets looping for ever|
+|What is the usual Ethernet MTU?|1500 bytes|
+|Who reassembles fragments?|The destination host|
+|What does the DF flag do?|Forbids splitting|
+|Why can a VPN break large downloads?|Extra headers exceed the path MTU|
+|What does path MTU discovery use?|ICMP fragmentation needed messages|
+A strong answer to the VPN question also names the fix, such as lowering the tunnel MTU or clamping the MSS.
+For example, say that small pings work and large ones with do-not-fragment fail, which shows you know how to prove it.
+Finish by saying why blocking ICMP is risky.
+## 21
+Check what you remember. That is, cover the right column.
+|Question|Answer|
+|Minimum IPv4 header size?|20 bytes|
+|Protocol number of TCP?|6|
+|Protocol number of UDP?|17|
+|Data per fragment on a 1500 MTU?|1480 bytes|
+|Offset of the second fragment in the example?|185|
+|Largest ping payload for a 1500 MTU?|1472 bytes|
+If any answer was hard, reread steps 4 and 8. In other words, redo the fragment arithmetic on paper.
+As a practice task, ping your gateway with do-not-fragment and growing sizes, and find the largest that works.
+Then compare the number with the MTU shown by your network settings, and explain the 28-byte difference. Write down both values.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] J. Kurose and K. Ross, Computer Networking: A Top-Down Approach, 8th edition, Pearson, chapter 4.
+- [2] W. R. Stevens and K. Fall, TCP/IP Illustrated, Volume 1, 2nd edition, Addison-Wesley, 2011.
+- [3] RFC 791, Internet Protocol, 1981.
+- [4] RFC 1191, Path MTU Discovery, 1990.
+- [5] RFC 2516, A Method for Transmitting PPP Over Ethernet (PPPoE), 1999.
+- [6] RFC 9000, QUIC: A UDP-Based Multiplexed and Secure Transport, 2021.
+- [7] RFC 2474, Definition of the Differentiated Services Field, 1998.
+- [8] RFC 3168, The Addition of Explicit Congestion Notification to IP, 2001.
+- [9] RFC 9293, Transmission Control Protocol, 2022.
+- [10] RFC 4821, Packetization Layer Path MTU Discovery, 2007.
+- [11] RFC 8900, IP Fragmentation Considered Fragile, 2020.
+- [12] RFC 7348, Virtual eXtensible Local Area Network (VXLAN), 2014.
+- [13] RFC 8200, Internet Protocol, Version 6 Specification, 2017.
