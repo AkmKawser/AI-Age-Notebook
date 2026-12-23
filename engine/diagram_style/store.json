@@ -3745,6 +3745,130 @@
    ]
   },
   {
+   "note": "0.3",
+   "key": "d1",
+   "kind": "cols",
+   "title": "A plain connection and a protected one",
+   "data": [
+    "Plain HTTP: readable on the way; can be changed; no proof of the server",
+    "HTTPS: unreadable on the way; changes are detected; the server proves its name"
+   ]
+  },
+  {
+   "note": "0.3",
+   "key": "d2",
+   "kind": "flow",
+   "title": "The locked box and the identity card",
+   "data": [
+    "Check the identity card > Agree on a key > Lock the box > Seal it > Send"
+   ]
+  },
+  {
+   "note": "0.3",
+   "key": "d3",
+   "kind": "seq",
+   "title": "The TLS 1.3 handshake",
+   "data": [
+    "actors: Browser; Server",
+    "0>1 hello, key share, site name",
+    "1>0 hello, key share",
+    "1>0 certificate and signature",
+    "0>1 finished, then data"
+   ]
+  },
+  {
+   "note": "0.3",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Stages 1 to 3, from plain to enforced HTTPS",
+   "data": [
+    "Plain HTTP > Add a certificate > Redirect and enforce"
+   ]
+  },
+  {
+   "note": "0.3",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 4 and 5, automation and service identity",
+   "data": [
+    "Automatic renewal > Expiry alerts > Certificates for services > Both sides verify"
+   ]
+  },
+  {
+   "note": "0.3",
+   "key": "d6",
+   "kind": "star",
+   "title": "What a certificate states",
+   "data": [
+    "center: Certificate",
+    "leaves: Domain names; Public key; Valid dates; Issuer; Signature; Allowed uses"
+   ]
+  },
+  {
+   "note": "0.3",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A server, where the private key must be kept safe",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.3",
+   "key": "d7",
+   "kind": "flow",
+   "title": "The checks a browser makes",
+   "data": [
+    "Name matches > Dates valid > Chain trusted > Signature proves key > Start data"
+   ]
+  },
+  {
+   "note": "0.3",
+   "key": "d8",
+   "kind": "flow",
+   "title": "From expired certificate to lasting fix",
+   "data": [
+    "Warning appears > Check dates > Issue new one > Install and reload > Automate and alert"
+   ]
+  },
+  {
+   "note": "0.3",
+   "key": "d9",
+   "kind": "flow",
+   "title": "How both sides reach the same keys",
+   "data": [
+    "Each makes a key pair > Swap public halves > Compute shared secret > Derive keys > Confirm"
+   ]
+  },
+  {
+   "note": "0.3",
+   "key": "d10",
+   "kind": "flow",
+   "title": "What the context does for a connection",
+   "data": [
+    "Load trusted roots > Require a certificate > Check the name > Refuse old versions"
+   ]
+  },
+  {
+   "note": "0.3",
+   "key": "d11",
+   "kind": "flow",
+   "title": "Diagnosing a certificate warning",
+   "data": [
+    "Read the message > Check dates > Check the name > Check the chain > Check the clock"
+   ]
+  },
+  {
+   "note": "0.3",
+   "key": "d12",
+   "kind": "cols",
+   "title": "Where TLS can end",
+   "data": [
+    "At the edge: certificates in one place; edge sees data; inside must be trusted or re-encrypted",
+    "At each service: end to end privacy; many certificates; needs automation"
+   ]
+  },
+  {
    "note": "0.4.1",
    "key": "d1",
    "kind": "cols",
@@ -4062,6 +4186,132 @@
    "title": "A Zero Trust access decision",
    "data": [
     "User signs in > Device is checked > Policy for this app > Short-lived access > Logged"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "d1",
+   "kind": "flow",
+   "title": "One front door and several servers",
+   "data": [
+    "Users > One public address > Load balancer > A healthy server"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "d2",
+   "kind": "cols",
+   "title": "The restaurant host and the load balancer",
+   "data": [
+    "Host: greets at one door; knows busy waiters; skips closed tables; seats returners together",
+    "Load balancer: listens on one address; tracks load; skips unhealthy servers; can keep a user on one server"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "d3",
+   "kind": "seq",
+   "title": "A request passing through a reverse proxy",
+   "data": [
+    "actors: Client; Proxy; Server",
+    "0>1 GET /orders",
+    "1>2 GET /orders",
+    "2>1 200 and data",
+    "1>0 200 and data"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Stages 1 to 3, adding a front door and a twin",
+   "data": [
+    "One server > Add a reverse proxy > Add a second server"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "d5",
+   "kind": "layers",
+   "title": "Stages 4 and 5, two balancers and two regions",
+   "data": [
+    "Global: Choose a region by name or anycast",
+    "Region: Balancer pair; Balancer pair",
+    "Servers: Servers in region A; Servers in region B"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "d6",
+   "kind": "star",
+   "title": "What a load balancer does besides choosing",
+   "data": [
+    "center: Load balancer",
+    "leaves: Ends TLS; Checks health; Limits rates; Keeps logs; Caches; Routes by path"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "p1",
+   "kind": "photo",
+   "title": "Real servers that sit behind one address",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "d7",
+   "kind": "flow",
+   "title": "The decisions inside the balancer",
+   "data": [
+    "Accept and decrypt > Match a rule > Pick healthy server > Forward > Record"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "d8",
+   "kind": "flow",
+   "title": "Moving state out of the servers",
+   "data": [
+    "Cart in server memory > Uneven load > Restart loses carts > Shared session store > Any server works"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "d9",
+   "kind": "flow",
+   "title": "How a failed server leaves and returns",
+   "data": [
+    "Check fails > Fails again > Marked down > Checks succeed > Marked up"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "d10",
+   "kind": "flow",
+   "title": "Three rules for the next request",
+   "data": [
+    "Request arrives > Take turns > Or pick least busy > Or hash the user > Send"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "d11",
+   "kind": "flow",
+   "title": "Testing that a failed server is skipped",
+   "data": [
+    "Send steady traffic > Stop one server > Checks fail > Server removed > Errors stop"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "d12",
+   "kind": "cols",
+   "title": "Layer 4 and layer 7 balancing",
+   "data": [
+    "Layer 4: sees addresses and ports; very fast; any protocol; no content rules",
+    "Layer 7: sees the request; routes by path; ends TLS; more processing"
    ]
   },
   {
