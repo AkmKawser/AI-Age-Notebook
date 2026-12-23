@@ -90,7 +90,7 @@ The two transport headers are worth reading field by field. Start with UDP, the 
   how: Read from top to bottom.
   desc: Two rows are the whole header. Ports, size and check. First, small means cheap. Without it: tiny messages would carry more header than data. Takeaway: UDP leaves the rest to the application.
 The flags are single bits that change the meaning of a TCP segment. SYN starts a connection, ACK says the acknowledgment number is valid, FIN closes one direction, RST aborts, PSH asks for prompt delivery and URG marks urgent data.
-Sequence number is the position of the first data byte of this segment in the stream. The acknowledgment number is the next byte the sender of the segment expects to receive. That is, ack 1100 means "I have everything up to byte 1099, send 1100 next".
+Sequence number is the position, in the stream, of the first byte being carried. The acknowledgment number is the next byte that this side expects to receive. That is, ack 1100 means "I have everything up to byte 1099, send 1100 next".
 Checksum is a small sum computed over the header and data, so the receiver can notice bytes damaged by accident. It also covers a few fields of the IP header, so a segment sent to the wrong address is noticed. It is not security, because an attacker can change the bytes and compute a new checksum.
 What this is NOT: layers are not separate boxes of hardware, and they are not strictly obeyed by every product. Some devices look into several layers at once. The model is a way to think, not a law of physics.
 * Each layer does one job, uses the layer below and wraps the data from above without changing it.
@@ -274,6 +274,10 @@ tcp = struct.pack("!HHIIBBHHH", 50001, 443, 1000, 7000, 5 << 4, 0x12, 65535, 0, 
 print(parse_udp(udp))
 print(parse_tcp(tcp))
 ```
+@flow d10 | Order of wrapping and unwrapping
+  Add TCP > Add IP > Add frame > Remove frame > Remove IP > Remove TCP
+  how: Read left to right, then continue on the second row.
+  desc: Three wrappers are added in order. They are removed in the reverse order. First, the last one added is outermost. Second, so it is removed first. Without it: the receiver would read the wrong label as an address. Takeaway: wrap inward to outward, unwrap outward to inward.
 The first function reads the UDP header as four 2-byte numbers. The second reads ports, numbers, header length and flags from the TCP header.
 Using it: run python headers.py. The TCP line shows a header of 20 bytes with SYN and ACK set. The exclamation mark means network byte order, where the most significant byte comes first.
 ## 13
@@ -286,6 +290,8 @@ Layer faults are easiest to find from the bottom up. That is, a higher layer can
 |Layer 7|Is the answer correct?|curl, browser tools|Application error|
 ==Test from the bottom up, and stop at the first layer that fails.== For example, there is no point reading application logs while the cable is unplugged.
 Ping is useful but not final. Some networks block it, so a silent ping does not prove that a server is down.
+Test your own code too: send half a message, close the connection early and point it at a closed port. In other words, try the faults before a user meets them.
+Use two checks before you blame a layer. For example, pair a ping with a test connection to the port.
 Code that parses headers must never trust the input. A header field is only a claim made by the sender, so compare every claim with the bytes you really have.
 |What goes wrong|What you see|Safe reaction|
 |Data shorter than the header|Unpack error|Check length first|
@@ -327,6 +333,7 @@ Keep captures private, because unencrypted data and addresses may identify peopl
   desc: The left column is an ordinary packet. The right column carries a whole packet inside another. First, the outer header gets it across the public network. Second, the inner header is read only at the far end. Third, the extra header costs space. Without it: two private networks could not share one public path safely. Takeaway: tunnels add layers and cost bytes.
 ## 15
 The word layer is old English for something laid down, like a course of bricks. That is, each level rests on the one below, which is exactly the meaning here.
+These names spread after ISO published the OSI model in 1984 [6]. Cerf and Kahn had described a way to join packet networks in 1974 [8], and UDP was specified in 1980 [9].
 The word encapsulation means putting something into a capsule (a small closed container). The word header means the part at the head, or front, of the data.
 |Year|What happened|Who or source|
 |1974|Design for connecting packet networks|Vint Cerf and Bob Kahn [8]|
@@ -362,7 +369,8 @@ Beginners usually learn the model as a list and stop there. That is, the list is
 |A port is a physical socket|Same word|It is just a number|
 |TCP sends messages|Programs send messages|It sends a byte stream|
 |Checksum means secure|It detects change|It detects accidents only|
-The message mistake causes real bugs. A program that expects one receive call to return one whole message will fail when TCP splits or joins the data. Add your own length or separator to mark where each message ends.
+The message mistake causes real bugs. A program that expects one receive call to return one whole message will fail when TCP splits or joins the data. Add your own length or separator to mark where each message ends, and keep reading until you have it all. Test this with very small reads.
+The second mistake matters in design. To route by web path you need a layer 7 device, not an ordinary router. In other words, ask which header a part must read before you choose it, and write the layer beside every box in your own diagrams.
 ## 18
 These ideas are close to layering and easy to mix up. That is, keep each one's meaning clear.
 |Term|What it is|Difference from a layered model|
@@ -410,6 +418,7 @@ Answer aloud first. That is, speaking shows which level is still unclear.
 |Does a checksum stop attackers?|No|
 If one answer was hard, reread step 4 and step 8. In other words, follow one packet again.
 As a final exercise, change the flags value in headers.py to 0x02 and to 0x11 and predict the names before you run it.
+Then capture one of your own web requests and find each field. That is, point at the frame, the IP header, the transport header and the data, and say which question each one answers.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
 - [1] A. S. Tanenbaum and D. Wetherall, Computer Networks, 5th edition, Pearson, 2011, chapter 1.

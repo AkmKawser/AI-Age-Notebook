@@ -4933,6 +4933,15 @@
   },
   {
    "note": "0.4",
+   "key": "d10",
+   "kind": "flow",
+   "title": "Order of wrapping and unwrapping",
+   "data": [
+    "Add TCP > Add IP > Add frame > Remove frame > Remove IP > Remove TCP"
+   ]
+  },
+  {
+   "note": "0.4",
    "key": "d15",
    "kind": "flow",
    "title": "Bottom-up troubleshooting",
