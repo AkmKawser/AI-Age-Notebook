@@ -1,0 +1,349 @@
+TITLE: 0.0.10 Private Addresses, NAT and PAT
+SUB: Networking, Beginner to intermediate. How many devices share one public address, and what that breaks.
+## 1
+In real life: network address translation is a program that runs inside a router, a firewall or a cloud gateway. It keeps a table in that device's memory [1].
+IPv4 has about 4.3 billion addresses, and many of them are reserved. That is, there are far fewer usable addresses than phones, laptops and sensors in the world.
+Your home has perhaps fifteen devices, but your provider gives you one public address, or sometimes not even a whole one. For example, a phone, a television and two laptops all want to load pages at the same moment.
+The first part of the answer is to reuse addresses inside each building. Certain ranges are private, so every home may use the same numbers [2]. In other words, 192.168.1.10 exists in millions of places at once.
+That creates the second problem. A private address cannot be reached from the public Internet, and a reply sent to it would have nowhere to go. By this I mean that something at the border must rewrite the address on the way out and remember how to undo it.
+==Network address translation rewrites addresses at a border so that private machines can use a public one.== That is, the Internet only ever sees the border's address.
+If you do not understand it, you will be puzzled when a server cannot be reached, when logs show the wrong client address, or when a connection dies after a quiet period.
+@cols d1 | Without translation and with it
+  Without: one public address per device; addresses run out; devices directly reachable; no table needed
+  With: one public address shared; private ranges reused; inbound blocked by default; a translation table
+  how: Read each row across both columns.
+  desc: The left column gives each device its own public address. The right column shares one. First, sharing saves addresses. Second, it needs a table to sort the replies. Without it: the home could run only one online device. Takeaway: translation trades a table for addresses.
+## 2
+Think of a company with one public telephone number and many desks inside. That is, outsiders dial one number while each desk has an internal extension.
+First, a worker at extension 204 calls a supplier. The supplier's screen shows the company's number, not the extension.
+Second, the switchboard writes down that this outside line belongs to extension 204. In other words, it keeps a note so that the answer can find its way back.
+Third, when the supplier calls back on that line, the switchboard looks at its note and connects extension 204.
+Fourth, a stranger who dials the main number without a note reaches no particular desk. For example, the switchboard cannot guess whom they want.
+If the company wants callers to reach the sales desk directly, it sets a fixed rule. This is like port forwarding.
+@seq d2 | A company switchboard as a translator
+  actors: Extension 204; Switchboard; Supplier
+  0>1 call the supplier
+  1>2 caller shown: company number
+  2>1 answer on the same line
+  1>0 routed to extension 204
+  how: Read from top to bottom.
+  desc: The desk calls through the switchboard. The supplier sees only the company. The answer returns on the same line. The switchboard uses its note to find the desk. First, the outsider never learns the extension. Without it: the answer would arrive with nowhere to go. Takeaway: the note in the middle makes return traffic work.
+The analogy stops at one point. That is, a phone line is used by one call at a time, while one public address can carry tens of thousands of connections by using port numbers.
+## 3
+Learn these words first, because every cloud network page uses them [3]. That is, they are the vocabulary of translation.
+|Word|Plain meaning|Example|
+|Private address|Usable only inside a network|10.0.0.5|
+|Public address|Reachable across the Internet|203.0.113.7|
+|Port|Number that picks a conversation|443|
+|NAT|Rewriting addresses at a border|Home router|
+|PAT|Rewriting ports too, so many share one|Also called NAPT|
+|SNAT|Changing the source address|Outbound traffic|
+|DNAT|Changing the destination address|Port forwarding|
+|Translation table|Memory of who is who|One line per connection|
+|CGNAT|Translation run by the provider|Mobile networks|
+A port is a 16-bit number, so it runs from 0 to 65535. For example, a web server usually listens on port 443, and your browser picks a high number for its own end.
+A connection is identified by five things: protocol, source address, source port, destination address and destination port. In other words, changing the source port is enough to tell two connections apart.
+The source is who sent a packet and the destination is who it is for. That is, translation changes one or both.
+## 4
+In real life: the router under your desk does this thousands of times a day, and a cloud NAT gateway does the same job for servers in a private subnet [4].
+Why this matters so much: it decides who can start a conversation with whom. A design that forgets translation may fail only in production, where servers sit behind gateways. That is, the same code behaves differently on each side of a border.
+The private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 [2]. Routers on the public Internet do not carry them. ==Private addresses may be reused everywhere because the public Internet never routes them.== This is why your laptop and a stranger's laptop can both be 192.168.1.10.
+Basic NAT maps one private address to one public address. This saves no addresses, but it hides and renumbers machines. The common form is port address translation, also called PAT or NAPT, where many private machines share one public address and are told apart by port numbers [5].
+When a packet leaves, the device replaces the private source address and port with its public address and a free port. It writes the pair into its table. When the reply arrives for that public port, it looks up the line and restores the private address and port. ==The reply can return only because the table remembers the outgoing connection.==
+A table entry lives while the connection is active and is removed after a quiet period. That is, a silent connection can be forgotten even though both ends think it is open.
+Inbound traffic with no entry is dropped, because the device does not know which machine should receive it. In other words, private machines can call out but cannot normally be called. To publish a service, you add a port forwarding rule, which is destination translation.
+Translation also changes checksums, and some older protocols write addresses inside their data, which breaks them. That is one reason why the design is called a workaround.
+What this is NOT: NAT is not a firewall. It happens to block unsolicited inbound traffic, but it does not inspect or filter what you send out. Keep a real firewall and encryption.
+@seq d3 | One request through a translating router
+  actors: Laptop; Router; Web server
+  0>1 from 192.168.1.23 port 51000
+  1>2 from 203.0.113.7 port 40001
+  2>1 reply to 203.0.113.7 port 40001
+  1>0 to 192.168.1.23 port 51000
+  how: Read from top to bottom and compare the addresses.
+  desc: The laptop sends with its private address. The router swaps in the public one and a new port. The server answers to what it saw. The router swaps back. First, the server never sees the private address. Without it: the reply could not find the laptop. Takeaway: translate out, remember, translate back.
+@layers d4 | Who sees which address
+  Inside the home: 192.168.1.23; private; only local
+  At the router: both addresses; keeps the table
+  On the Internet: 203.0.113.7; public; shared by the house
+  how: Read the rows from inside to outside.
+  desc: The top row is the private view. The middle row knows both. The bottom row sees only the public address. First, the router is the only place that knows the mapping. Without it: the Internet would see addresses it cannot reach. Takeaway: each side sees a different address.
+* NAT rewrites addresses at a border; PAT adds port numbers so that many machines share one public address.
+## 5
+We now grow a small service and watch translation appear at each step. That is, each stage solves one problem and adds one limit.
+Stage 1: one home computer connects with one public address. No translation is needed.
+Stage 2: a second device appears, and the router starts sharing the address using ports.
+Stage 3: the owner wants to reach a camera from outside, so a port forwarding rule is added.
+@flow d5 | Stages 1 to 3, sharing and publishing
+  One device > Share by ports > Forward one port > Reach a chosen machine
+  how: Follow from left to right.
+  desc: The first box needs nothing. The second adds sharing. The third publishes one service. The fourth shows the result. First, forwarding is explicit and narrow. Without it: nobody outside could reach the camera. Takeaway: outbound is easy, inbound needs a rule.
+Stage 4: the service moves to a cloud. Application servers get private addresses, and a NAT gateway lets them download updates without being reachable.
+Stage 5: traffic grows. The gateway runs short of ports to one busy destination, so more public addresses or gateways are added.
+@flow d6 | Stages 4 and 5, translation in the cloud
+  Private servers > NAT gateway for outbound > Ports run short > Add addresses or gateways
+  how: Read left to right.
+  desc: Servers are hidden in a private subnet. They reach out through a gateway. Heavy use consumes ports. Capacity is then added. First, inbound traffic still arrives through a load balancer, not the gateway. Without it: servers would need public addresses. Takeaway: watch port use as a capacity limit.
+In other words, translation is invisible when small and becomes a design limit when large.
+## 6
+Translation belongs to the network design, and it affects application behaviour too. That is, both teams should know where it happens.
+|Design level|What you decide|Example question|
+|Requirements|Which parts must be reachable?|Do users connect in, or only servers out?|
+|High-level design (current focus)|Public and private zones|Where are the translation points?|
+|Application architecture|Client identity and idle timeouts|How do we learn the real client address?|
+|Low-level design|Keepalive intervals and pool sizes|How often should a connection send a signal?|
+A load balancer or proxy also hides the client. For example, your server sees the balancer's address unless the original one is passed along in a header such as X-Forwarded-For or Forwarded [6], or through the PROXY protocol.
+In other words, never trust such a header from an unknown sender, because anyone can write it. Accept it only from your own proxies.
+Protocols for peer to peer calls, such as video calls, need helpers to get through translation. STUN tells a device its public address, TURN relays traffic when direct contact fails, and ICE chooses the best path [7].
+## 7
+These are the parts of a translating device [3]. That is, each has one job.
+|Part|What it is|Its job|If it is wrong|
+|Inside interface|Side facing private hosts|Receives outbound traffic|Nothing leaves|
+|Outside interface|Side facing the Internet|Holds the public address|No replies|
+|Translation table|Memory of connections|Matches replies to hosts|Replies lost|
+|Port pool|Free public ports|Gives each flow a number|New connections fail|
+|Timeout|Expiry for quiet entries|Frees memory and ports|Idle links break|
+|Forwarding rule|Fixed destination mapping|Publishes a service|Service unreachable or exposed|
+The table is state, which means information kept between packets. For example, if the device restarts, the table is lost and active connections break.
+In other words, a translating device is not a simple wire: it has memory, and memory can fill up.
+@star d7 | What one table entry records
+  center: Table entry
+  leaves: Protocol; Private address and port; Public address and port; Remote address and port; Expiry timer
+  how: Start in the middle and read each spoke.
+  desc: Each entry ties the private end to the public end for one remote party. A timer removes it when quiet. First, the protocol keeps TCP and UDP apart. Second, the remote party lets one public port serve different destinations on many devices. Without it: the device could not tell flows apart. Takeaway: one line per conversation.
+@photo p1 | A real home router, where translation usually happens
+  router
+  how: Look at the antennas and the sockets on the back.
+  desc: This box holds the translation table for a home. First, one socket faces the provider and carries the public side. Second, the other sockets and the radio face the private side. Without it: each device would need its own public address. Takeaway: the translator is a real box on a shelf.
+## 8
+Follow two laptops in one home visiting the same site. That is, notice how ports keep them apart.
+Step 1: laptop A sends from 192.168.1.10 port 50000, and laptop B sends from 192.168.1.11 port 50000.
+Step 2: the router maps A to public port 40001 and B to public port 40002.
+Step 3: the site receives two connections from the same address with different ports.
+Step 4: the site replies to each port.
+Step 5: the router looks up 40001 and sends to A, and looks up 40002 and sends to B. ==Two hosts may use the same private port because the router gives each a different public port.==
+Neither laptop needs to know that the other exists. For example, both can open the same page at the same second and each still receives its own copy.
+@seq d8 | Two laptops share one address
+  actors: Laptop A; Laptop B; Router
+  0>2 from A port 50000
+  1>2 from B port 50000
+  2>0 reply for public 40001
+  2>1 reply for public 40002
+  how: Read from top to bottom.
+  desc: Both laptops send with the same private port. The router assigns two different public ports. Replies return to the right laptop. First, the clash is solved inside the router. Without it: the replies could be delivered to the wrong laptop. Takeaway: ports are the labels that keep sharing safe.
+## 9
+A team reports that a nightly job in a private subnet fails after a few minutes of quiet. That is, a classic translation problem.
+|Word you need|Meaning in this example|
+|Idle timeout|Time after which a quiet entry is removed|
+|Keepalive|A small periodic message that keeps an entry alive|
+|NAT gateway|The managed translator for the subnet|
+|Reset|A message that ends a connection|
+Step 1: the job opens a database connection that goes out through the gateway.
+Step 2: it computes for several minutes without sending anything.
+Step 3: the gateway removes the quiet entry. The exact limit depends on the product (verify yours).
+Step 4: when the job sends again, the reply path is gone and the connection fails.
+Step 5: the team enables TCP keepalive with an interval shorter than the timeout, or reconnects before each use.
+Without it: the failure looks random. With it: the cause is clear and the fix is small.
+What to notice: First, quiet connections are at risk; that is, long computations between requests need keepalives. Second, the error appears late; in other words, the failing line is not where the problem began. Third, retries must be safe; by this I mean that a repeated write should not happen twice.
+@flow d9 | Why a quiet connection dies
+  Open connection > Long quiet > Entry removed > Next send fails > Keepalive prevents it
+  how: Read from left to right.
+  desc: The connection opens and works. Silence follows. The gateway forgets it. The next message fails. A periodic signal would have kept the entry alive. First, the application did nothing wrong in its logic. Without it: the team would search the database for a fault it does not have. Takeaway: know your idle timeouts.
+## 10
+You meet translation wherever private networks touch public ones. That is, in homes, offices, mobile networks and clouds.
+|Situation|Translation used|What to watch|
+|Home Wi-Fi|Source translation with ports|Port forwarding rules|
+|Mobile data|Carrier-grade translation|Shared public address|
+|Private cloud subnet|NAT gateway|Port use and cost|
+|Container host|Translation to host address|Published ports|
+|Office VPN|Often none across the tunnel|Overlapping ranges|
+Container tools commonly translate container ports to host ports. For example, publishing port 8080 of the host to port 80 of a container is destination translation.
+Many users behind carrier-grade translation share one public address. That is, blocking or limiting by address can punish innocent people together. Rate limits should also use accounts or tokens.
+In other words, an address is a weak way to identify a person.
+## 11
+Translators keep a connection table and rewrite headers quickly. That is, they do the work for every packet.
+First, the device looks up the packet's five values in its table.
+Second, if there is no entry and the direction is outbound, it creates one and picks a free port.
+Third, it rewrites the address and port, and adjusts the checksums, which are small error checks.
+Fourth, it watches TCP flags so it can remove entries when a connection closes, and it uses timers for UDP, which has no closing message.
+Linux does this with the netfilter framework and its connection tracking table, configured through iptables or nftables rules [8]. ==The connection table has a fixed size, and when it fills, new connections fail.==
+Large translators share the table across devices so that a failure does not drop all connections. For example, a pair of firewalls can copy entries to the standby.
+@flow d10 | The path of an outbound packet
+  Packet arrives > Look up table > New entry and port > Rewrite header > Send out
+  how: Read from left to right.
+  desc: The device checks whether it knows this flow. If not, it creates an entry with a free port. It rewrites the address and port. Then it forwards. First, later packets of the same flow skip the creation step. Without it: each packet might get a new port. Takeaway: one flow keeps one mapping.
+@cols d11 | Source and destination translation
+  SNAT: changes the sender; used for going out; chosen automatically; hides private hosts
+  DNAT: changes the receiver; used for coming in; configured as a rule; publishes a service
+  how: Compare the two columns row by row.
+  desc: The left column rewrites the source on the way out. The right column rewrites the destination on the way in. First, the first one happens by itself. Second, the second one needs a decision. Without it: you cannot explain how outside users reach an inside server. Takeaway: source for leaving, destination for entering.
+## 12
+A small simulation shows the table at work. That is, this is a model, not real packet code.
+```
+# nat_demo.py
+import itertools
+
+PUBLIC = "203.0.113.7"
+ports = itertools.count(40001)
+table = {}
+back = {}
+
+def outbound(private_ip, private_port):
+    key = (private_ip, private_port)
+    if key not in table:
+        table[key] = next(ports)
+        back[table[key]] = key
+    return PUBLIC, table[key]
+
+def inbound(public_port):
+    return back.get(public_port, "dropped")
+
+print(outbound("192.168.1.10", 50000))
+print(outbound("192.168.1.11", 50000))
+print(outbound("192.168.1.10", 50000))
+print(inbound(40002))
+print(inbound(49999))
+```
+Lines 4 to 7: the public address, a source of free ports and two views of the table.
+Lines 9 to 14: an outbound flow gets a port once and keeps it.
+Lines 16 to 17: inbound traffic without an entry is dropped.
+Using it: run python nat_demo.py. The two laptops receive ports 40001 and 40002, the repeat keeps 40001, port 40002 leads back to the second laptop and the unknown port is dropped.
+A real device also records the remote end and removes old entries, which this model leaves out.
+@flow d12 | What the simulation does on each packet
+  Outbound flow > Already mapped > Reuse port > Inbound port > Look up or drop
+  how: Read from left to right.
+  desc: An outbound flow is looked up. A known flow keeps its port. An inbound packet is matched by port and is dropped when nothing matches. First, the default for unknown inbound traffic is refusal. Without it: any outsider could reach any inside host. Takeaway: no entry, no entry allowed.
+## 13
+Translation failures can be hard to see. That is, the packet often just disappears.
+|What goes wrong|What you see|Safe reaction|
+|Idle entry removed|Errors after quiet periods|Keepalives or reconnect|
+|Ports exhausted|New connections fail, old work|Pool connections, add addresses|
+|Missing forwarding rule|Outside cannot connect|Add a narrow rule|
+|Too wide forwarding|Unexpected exposure|Remove or restrict it|
+|Two layers of translation|Inbound never works|Use a relay or public address|
+==Port exhaustion happens when many connections go to the same destination from one public address.== That is, thousands of short connections to one database or API can use up the port numbers.
+A connection pool keeps a small number of open connections and reuses them. In other words, it saves ports and time.
+Look for the fault at the border before blaming the server. For example, if a partner reports failures only at busy hours, count the connections from your public address to theirs. In other words, a limit that is never reached in testing can be reached in production.
+Test your retry logic as well, so that a broken connection does not create duplicate work.
+```
+# test_retry.py
+def send_with_retry(send, attempts=3):
+    for n in range(1, attempts + 1):
+        try:
+            return send()
+        except ConnectionError:
+            if n == attempts:
+                raise
+
+calls = []
+def flaky():
+    calls.append(1)
+    if len(calls) < 2:
+        raise ConnectionError("entry expired")
+    return "ok"
+
+assert send_with_retry(flaky) == "ok"
+assert len(calls) == 2
+print("reconnect works")
+```
+A negative test should use a sender that always fails and confirm that the error is raised after three attempts.
+## 14
+Some advanced points appear in larger systems. That is, the same table with more care.
+Carrier-grade NAT places a second translation in the provider's network, using addresses from 100.64.0.0/10 [9]. A customer behind it cannot accept inbound connections even with a forwarding rule on their router.
+Hairpinning means an inside host reaching an inside server by its public address. The router must translate twice. Some devices do not support it, so internal names should resolve to private addresses.
+Behaviour differs between translators. Some keep the same public port for all destinations, while others choose a new port for each destination. That is why direct peer connections sometimes work on one network and not on another [10].
+==Peer to peer connections need a relay fallback, because not every translator allows a direct path.== In other words, plan for TURN in a calling product and budget for its bandwidth.
+IPv6 has enough addresses for every device, so it usually does not need translation. That does not make devices safe, and a firewall is still required.
+In cloud design, private endpoints let you reach provider services without passing through a NAT gateway, which can lower cost and exposure.
+## 15
+NAT stands for Network Address Translation, because it translates addresses between networks. PAT adds Port Address Translation, since ports are translated too.
+The design was proposed as a short term answer to the shortage of addresses, and it became permanent.
+|Year|What happened|Who or source|
+|1994|NAT described|RFC 1631, Egevang and Francis [11]|
+|1996|Private ranges fixed|RFC 1918 [2]|
+|2001|Traditional NAT defined|RFC 3022 [5]|
+|2007|UDP behaviour requirements|RFC 4787 [10]|
+|2012|Range for carrier-grade NAT|RFC 6598 [9]|
+The first description expected NAT to be temporary until a larger address space arrived. In other words, the workaround outlived its plan.
+This history explains why so many protocols have extra steps to get through translation.
+## 16
+These failures often appear under load or after a restart. That is, ask what changed in traffic or equipment.
+|Failure|Blast radius|How you notice|Recovery|
+|Gateway restarts|All outbound connections|Sudden resets|Reconnect with backoff|
+|Ports exhausted|New outbound calls|Timeouts to one service|Add addresses, pool|
+|Table full|All new flows|Random failures|Raise limit, shorten timeouts|
+|Wrong forwarding rule|One service|Unreachable or exposed|Correct and review|
+|Zone failure of gateway|Subnets using it|Outbound stops|Use a gateway per zone|
+First, check whether existing connections work and only new ones fail. Second, read the gateway's port and error counters. Third, look for one destination that receives most connections. Fourth, check recent rule changes.
+A single gateway in one availability zone is a hidden single point of failure. That is, place one per zone if outbound access matters.
+Charge is also a kind of failure: large data through a managed gateway can be costly, so review traffic.
+## 17
+Beginners often get these wrong. That is, check yourself against the table.
+|Mistake|Why it happens|What is true|
+|NAT is a firewall|It blocks unsolicited traffic|It does not filter or inspect|
+|Server logs show the user's address|Addresses seem fixed|A proxy or gateway may hide it|
+|One address means one user|Looks reasonable|Thousands may share it|
+|Open connections stay open|No error yet|Quiet entries expire|
+|Port forwarding works anywhere|It worked at home|Carrier translation can block it|
+The second mistake affects security and analytics. For example, a rate limit on the balancer's address would limit everyone at once.
+The fourth mistake appears as random errors in background jobs. In other words, set keepalives where long quiet periods are normal.
+Write down every translation point in your design, so that you can reason about each one.
+## 18
+Some related tools also sit at a border. That is, they solve different problems.
+|Term|What it is|Difference|
+|Firewall|Allows or blocks traffic|Decides, does not renumber|
+|Load balancer|Spreads requests over servers|Chooses a target, may also translate|
+|Forward proxy|Calls out on behalf of clients|Works at the application level|
+|Reverse proxy|Receives for servers|Often handles encryption|
+|VPN|Encrypted tunnel between networks|Joins networks rather than hiding them|
+A proxy terminates one connection and opens another. NAT only rewrites headers. That is, a proxy can read and change requests, while NAT cannot.
+For example, a NAT gateway will not cache a download for you, but a proxy can. In other words, choose by what you need to do with the traffic.
+If you need to filter by web address, you need a proxy or firewall, not translation.
+## 19
+Choose the translation arrangement by who must start connections. That is, inbound and outbound needs differ.
+|Choice|Gain|Price|Pick it when|
+|No public address, NAT out|Servers hidden|Gateway cost and limits|Application tiers|
+|Public address per server|Direct and simple|Larger exposure|Rare, edge only|
+|Port forwarding|Cheap publishing|Manual and narrow|Home or lab|
+|Private endpoint|No Internet path|Setup per service|Cloud provider services|
+|IPv6 end to end|No translation|Needs IPv6 everywhere|New networks|
+A typical web design has a load balancer in a public subnet, application servers without public addresses and a NAT gateway for their updates. In other words, only the front door is visible.
+Check the gateway's idle timeout and port limits for your provider before launch.
+Keep the outbound destinations small where you can, which also helps security.
+## 20
+Interviewers ask about translation when they discuss how a private server reaches the Internet. That is, show the path.
+|Question|Answer|
+|Why do we use private addresses?|To reuse addresses and hide hosts|
+|What makes many hosts share one address?|Port numbers in the translation table|
+|Can outsiders reach a host behind NAT?|Only with a rule or an earlier outbound contact|
+|Why might a quiet connection fail?|The entry expired|
+|What is port exhaustion?|No free public ports for new flows|
+|Is NAT a security control?|Not by itself|
+A good answer mentions the five values that identify a connection. For example, the same public port can serve two different destinations because the remote address differs.
+That detail shows you understand why the limit is per destination.
+Practise explaining it with numbers. For example, say that laptop A and laptop B both use port 50000, and the router gives them ports 40001 and 40002.
+## 21
+Test yourself before moving on. That is, cover the right column and answer.
+|Question|Answer|
+|Name the three private ranges|10/8, 172.16/12, 192.168/16|
+|What does PAT change besides the address?|The port|
+|Which direction needs no rule?|Outbound|
+|What helps quiet connections survive?|Keepalives|
+|What range does carrier-grade NAT use?|100.64.0.0/10|
+|Which helper relays calls that cannot connect directly?|TURN|
+If one answer was hard, reread step 4. In other words, draw the four arrows of one translated request with the addresses written on them.
+As a practice task, compare your computer's address with the one shown by a site that reports your public address. Explain why they differ.
+Then list every translation point between your computer and that site, as far as you can tell.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] J. Kurose and K. Ross, Computer Networking: A Top-Down Approach, 8th edition, Pearson, chapter 4.
+- [2] RFC 1918, Address Allocation for Private Internets, 1996.
+- [3] A. S. Tanenbaum and D. Wetherall, Computer Networks, 5th edition, Pearson, 2011, chapter 5.
+- [4] Amazon Web Services, VPC User Guide, NAT gateways.
+- [5] RFC 3022, Traditional IP Network Address Translator, 2001.
+- [6] RFC 7239, Forwarded HTTP Extension, 2014.
+- [7] RFC 8445, Interactive Connectivity Establishment (ICE), 2018.
+- [8] Netfilter project documentation, connection tracking.
+- [9] RFC 6598, IANA-Reserved IPv4 Prefix for Shared Address Space, 2012.
+- [10] RFC 4787, NAT Behavioral Requirements for Unicast UDP, 2007.
+- [11] RFC 1631, The IP Network Address Translator (NAT), 1994.
