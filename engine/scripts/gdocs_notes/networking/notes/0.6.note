@@ -1,0 +1,308 @@
+TITLE: 0.6 Real-Time and Streaming Networking: Polling, Server-Sent Events, WebSockets and gRPC
+SUB: Networking, Intermediate. How a server tells a client something new the moment it happens.
+## 1
+In real life: real-time transport is software, a program on a server that keeps connections open to programs on phones and laptops [1].
+Ordinary web traffic works like a shop counter. The customer asks, the clerk answers, and the clerk never speaks first.
+That is the problem for a chat app. When your friend sends a message, the server has it, but your phone has not asked yet.
+The easy fix is to ask again and again. For example, a page may request new messages every two seconds.
+==Most of those requests find nothing, yet each one still costs headers, processing and a database read.== That is, you pay for silence.
+If you do not understand this topic, your chat feels slow, your servers burn money on empty replies, and one restart can knock the whole system over.
+@cols d1 | Asking again and again, or keeping a line open
+  Repeated asking: client sends a request every few seconds; most replies are empty; news waits for the next request
+  Open line: client connects once; server sends when there is news; news arrives at once
+  how: Compare the left column with the right column.
+  desc: The left column is the client that keeps asking. The right column is the client that stays connected. First, repeated asking wastes work when nothing changed. Second, an open line delivers news at the moment it exists. Without it: the delay of news equals the gap between two requests. Takeaway: let the server speak when it has something to say.
+## 2
+Think about waiting for a parcel at home. That is, there are several ways to learn that it arrived.
+First, you can walk to the gate every five minutes and look. This is short polling, asking on a timer.
+Second, you can stand at the gate until the courier comes, then go back and stand again. This is long polling.
+Third, the courier can ring your bell whenever something arrives, while you never talk back through it. This is Server-Sent Events.
+Fourth, you can keep a phone call open with the courier, where both of you speak at any moment. This is a WebSocket.
+In other words, the four methods differ in who speaks and how long the line stays open.
+@flow d2 | Four ways to wait for a parcel
+  Look every few minutes > Wait at the gate > Ring the bell > Keep a call open
+  how: Read from left to right, from most walking to least.
+  desc: Looking again and again is short polling. Waiting at the gate is long polling. The bell is Server-Sent Events. The open call is a WebSocket. First, each step wastes less effort than the one before. Without it: you would choose a heavy tool for a light job. Takeaway: match the method to who needs to speak.
+The analogy stops at one point. That is, a server may hold hundreds of thousands of these lines at once, which no courier could do.
+## 3
+Learn these words first, since every later step uses them [1] [2]. That is, they are the vocabulary of open connections.
+|Word|Plain meaning|Small example|
+|Push|The server sends without being asked again|A new chat message appears|
+|Polling|The client asks on a timer|Asking every two seconds|
+|Full duplex|Both sides can send at the same time|A phone call|
+|Frame|A small labelled packet of data on an open line|One chat message|
+|Heartbeat|A tiny message that proves the line is alive|A ping every 30 seconds|
+|Backpressure|Slowing a sender because the receiver is slow|A full queue refuses more|
+A stateless server keeps nothing about you between requests. In other words, any copy of the server can answer the next one.
+A stateful server remembers something, here your open connection. For example, only the server that holds your socket (the open end of your connection) can write to it.
+## 4
+In real life: the open connection is a small block of memory and an open network socket inside a server program [1].
+Why this matters so much: the choice of transport decides how many users one server can hold, and how you scale beyond one server.
+First, long polling uses ordinary HTTP. The client asks, and the server holds the question until it has an answer or a time limit passes. Then the client asks again. It works almost everywhere, but every message pays for a new request.
+Second, Server-Sent Events, or SSE, keeps one HTTP response open and writes text events into it. It flows one way, from server to client. The browser reconnects by itself and can say which event it saw last [2].
+Third, a WebSocket begins as an HTTP request that asks to upgrade. The server answers with status 101, and the same connection then carries small frames in both directions. ==A WebSocket lets both sides send at any time with very little extra data per message.== That is, the long HTTP headers are sent only once [1].
+Fourth, gRPC streaming runs over HTTP/2. Programs exchange compact binary messages on one stream inside a shared connection. It suits service-to-service traffic. A browser cannot use it directly and needs a translating proxy [3].
+The deeper change is about state. A normal web server can forget you after each reply. A real-time server must remember every open line until it closes. That memory is why adding servers is harder here.
+It also means that the network in between matters. Home routers and load balancers close lines that stay silent. ==An idle connection needs a heartbeat, or some device on the path will quietly drop it.== That is, silence looks like death to the network.
+What this is NOT: a WebSocket is not a message store. If your phone is offline, nothing is kept for you. A database or queue must hold missed messages until you return.
+* Use Server-Sent Events for one-way news, WebSockets for two-way talk, and gRPC streams between your own services.
+@seq d3 | From an HTTP request to an open WebSocket
+  actors: Browser; Server
+  0>1 GET with Upgrade: websocket
+  1>0 101 Switching Protocols
+  0>1 message frame
+  1>0 message frame
+  how: Read from top to bottom.
+  desc: The browser asks to change protocols. The server agrees with status 101. After that, both send frames. First, the upgrade happens only once. Without it: the connection would stay plain request and reply. Takeaway: a WebSocket starts life as HTTP.
+## 5
+We grow one chat service from a single machine to many. That is, each stage appears because the one before it broke.
+Stage 1: ten users, one server, and the page asks for new messages every few seconds. It is simple and good enough.
+Stage 2: a few thousand users. Empty replies now dominate the load, so the service switches to long polling.
+Stage 3: people type constantly, so each message would need a new request. The service moves to WebSockets.
+@flow d4 | Stages 1 to 3 on one server
+  Poll on a timer > Hold the request > Keep a WebSocket
+  how: Read from left to right.
+  desc: First the client asks on a timer. Then the server holds the question. Finally one line stays open. First, each stage removes some waste. Without it: the server spends most of its time saying nothing. Takeaway: change the transport when the waste hurts.
+Stage 4: one server is full, so a second one joins behind a load balancer (the front server that shares out connections).
+Now a new problem appears. Alice is connected to server 1 and Bob to server 2. Server 1 has no way to write into Bob's socket.
+Stage 5: the servers share a publish and subscribe channel, for example Redis [4]. One server publishes, and the server holding Bob's line delivers.
+@seq d5 | Stages 4 and 5, two servers joined by a channel
+  actors: Alice; Server 1; Channel; Server 2; Bob
+  0>1 hello Bob
+  1>2 publish for Bob
+  2>3 deliver event
+  3>4 hello Bob
+  how: Read from top to bottom, following the message to the right.
+  desc: Alice sends to her own server. That server publishes to the shared channel. Bob's server receives it and writes to Bob. First, the servers never need each other's sockets. Without it: users on different servers could not talk. Takeaway: a shared channel joins stateful servers.
+## 6
+Transport choice sits in the architecture layer. That is, it shapes load balancers, server code and message storage.
+|Design level|What matters|Example question|
+|Requirements|How fresh and how many|Must news arrive within one second?|
+|High-level design|Gateway and shared channel|How do two servers reach each other?|
+|Application architecture (current focus)|Transport and message format|One way or two way?|
+|Low-level design|Timeouts, queues, heartbeats|How large may one queue grow?|
+A load balancer must be told to keep these connections. For example, many proxies close a silent connection after about one minute by default.
+It must also pass the upgrade headers through. Without that step, the WebSocket handshake fails at the front door.
+## 7
+These are the building blocks of a real-time system [1] [4]. That is, you can find them in almost any chat or live feed.
+|Part|What it does|Example|If it fails|
+|Gateway or load balancer|Accepts and keeps connections|A reverse proxy|No one can connect|
+|Connection server|Holds the open sockets|A chat server|Its users disconnect|
+|Registry|Records who is where|User to server table|Messages go astray|
+|Shared channel|Passes events between servers|Publish and subscribe|Cross-server delivery stops|
+|Message store|Keeps history|A database|Offline users lose messages|
+Each connection costs memory even when quiet. For example, a hundred thousand open lines need planning for both memory and the operating system limit on open files.
+The registry may be a simple table or may be implied by subscriptions. In other words, each server subscribes only for the users it holds.
+@star d6 | The parts around one connection server
+  center: Connection server
+  leaves: Load balancer; User sockets; Shared channel; Message store; Heartbeat timer
+  how: Start in the middle and read each neighbour.
+  desc: The server takes connections from the load balancer and holds user sockets. It talks to the shared channel and the store, and runs a heartbeat timer. First, only the sockets are tied to this machine. Without it: users could not be reached. Takeaway: keep the lasting data outside the connection server.
+## 8
+Follow one message across the whole system. That is, watch who does what, in order.
+Step 1: Alice and Bob each open a secure WebSocket through the load balancer, landing on different servers [1].
+Step 2: each server subscribes to the channel for its own users.
+Step 3: Alice sends a message, and her server saves it first.
+Step 4: the server publishes the message on Bob's channel.
+Step 5: Bob's server receives it and writes it to Bob's socket. Bob's app confirms receipt.
+==Save the message before you send it on.== By this I mean that a crash after sending can then never erase history.
+If Bob is offline, step 5 finds no socket. When he returns, his app asks for everything after the last message number it saw.
+@seq d7 | Save, publish, deliver and confirm
+  actors: Alice; Server 1; Store; Bob
+  0>1 send message
+  1>2 save message
+  1>3 deliver through channel
+  3>1 confirm received
+  how: Read from top to bottom.
+  desc: The message is saved before it travels on. It then reaches Bob through his own server, which is left out to keep the picture small. Bob confirms. First, saving comes first. Without it: a crash would lose the message for good. Takeaway: store, then send.
+## 9
+Think of a food delivery app showing the rider on a map. That is, a case most people have watched.
+|Word you need|Meaning in this example|
+|Order channel|A topic for one order|
+|Location event|One new position of the rider|
+|Reconnect|Opening the line again after a drop|
+Step 1: the rider's phone sends its position every few seconds.
+Step 2: the server publishes each position on the channel for that order.
+Step 3: the customer's screen holds an open event stream for that order.
+Step 4: each new position moves the marker on the map.
+Step 5: the customer enters a lift, loses signal, and reconnects. The app asks for the latest position.
+The customer only watches, so a one-way stream is enough. For example, Server-Sent Events fits well here.
+Without it: the screen would ask every few seconds, and most answers would repeat the same position. With it: updates arrive as they happen.
+What to notice: First, direction decides the tool; that is, a watcher needs only one-way flow. Second, old positions have no value; in other words, you may drop them. Third, reconnection is normal; by this I mean that phones lose signal all day.
+@flow d8 | A rider position reaching the customer
+  Rider phone > Server > Order channel > Customer stream > Map marker
+  how: Read from left to right.
+  desc: The rider sends a position. The server publishes it. The customer's open stream receives it. The map moves. First, only the last position matters. Without it: the screen would lag or ask repeatedly. Takeaway: stream what changes, drop what is stale.
+## 10
+You meet these transports every day. That is, each app picks the lightest one that does its job.
+|Product feature|Good transport|Why|
+|AI answer appearing word by word|Server-Sent Events|One way, plain HTTP|
+|Chat and typing indicators|WebSocket|Both sides speak often|
+|Shared document cursors|WebSocket|Many tiny two-way updates|
+|Calls between backend services|gRPC stream|Compact and typed|
+|Old or strict office networks|Long polling|Ordinary HTTP passes|
+You can see which one a site uses in the browser's developer tools. For example, the network tab shows a WebSocket with status 101.
+If news may wait several minutes, do not keep a line open at all. In other words, a normal request on a timer is then the cheaper choice.
+## 11
+Under the surface, each open connection is bookkeeping in two places. That is, the operating system and your program both keep a record.
+First, the operating system holds a socket with buffers for data waiting to be sent or read.
+Second, your program uses an event loop, one worker that watches many sockets and acts only on those with news.
+Third, a WebSocket frame carries a short header with its type and length, and browser frames are masked with a random key [1].
+Fourth, an event stream is plain text, with lines such as data and id, and a blank line that ends each event [2].
+Fifth, ping and pong frames check that the other side still answers. A missing pong closes the line.
+==A slow reader makes data pile up inside your server.== That is, without a limit on each queue, a few slow phones can use all the memory.
+The usual answer is a bounded queue per user. When it is full, the server drops old items or closes that one connection.
+@flow d9 | What happens when a reader is slow
+  Event arrives > Queue for that user > Queue is full > Drop or disconnect > Others stay fast
+  how: Read from left to right.
+  desc: Events wait in a queue for one user. If the user reads too slowly, the queue fills. The server then drops items or closes that line. First, one user's slowness stays with that user. Without it: memory would grow until the server died. Takeaway: every queue needs a limit.
+## 12
+This small program shows backpressure with a bounded queue. That is, it uses only the standard library.
+```
+# bounded_stream.py
+import asyncio
+
+
+async def main():
+    queue = asyncio.Queue(maxsize=2)
+    dropped = []
+    for text in ["one", "two", "three"]:
+        if queue.full():
+            dropped.append(queue.get_nowait())
+        queue.put_nowait(text)
+    while not queue.empty():
+        item = queue.get_nowait()
+        print(f"data: {item}")
+        print()
+    print("dropped:", dropped)
+
+
+asyncio.run(main())
+```
+Line 6: the queue may hold only two messages for this user.
+Lines 8 to 11: when it is full, the oldest message is removed to make room for the newest.
+Lines 12 to 15: each message is printed in the event stream format, followed by a blank line.
+Using it: run python bounded_stream.py. It prints two and three as events, then reports that one was dropped.
+Dropping the oldest item suits positions or prices. For chat you would instead close the connection and let the client fetch what it missed.
+@flow d10 | What the program does with three messages
+  Add one > Add two > Queue full > Remove one > Add three
+  how: Read from left to right.
+  desc: Two messages fit. The third finds the queue full. The oldest is removed and the newest is added. First, the limit is never passed. Without it: the queue would grow with no end. Takeaway: decide in advance what to throw away.
+## 13
+Real-time systems fail in their own ways. That is, plan for them before launch.
+|What goes wrong|What you see|Safe reaction|
+|All clients reconnect together|A sudden load spike|Wait a random time before retrying|
+|Silent dead connection|Messages vanish|Heartbeat with a time limit|
+|Slow reader|Memory keeps rising|Bounded queue per user|
+|Proxy closes idle line|Drops every minute|Raise the timeout, send pings|
+|Shared channel down|No cross-server delivery|Retry, then fetch from the store|
+==After a restart, clients must not all return in the same second.== That is, add a random delay, which engineers call jitter.
+A test should try the unhappy path. For example, fill a queue on purpose and check that the limit holds.
+```
+# test_backoff.py
+import random
+
+
+def delay(attempt):
+    return random.uniform(0, min(30, 2 ** attempt))
+
+
+values = [delay(10) for _ in range(1000)]
+assert max(values) <= 30
+assert len({round(v) for v in values}) > 10
+print("retries are spread out")
+```
+The first check is the negative case: the wait never exceeds 30 seconds. The second shows that clients spread across many different moments.
+Also test by cutting the network during a conversation. In other words, confirm that no message is lost after the client returns.
+@flow d11 | Reconnecting without a stampede
+  Line drops > Wait a random time > Reconnect > Send last message number > Receive missed messages
+  how: Read from left to right.
+  desc: The line drops. The client waits a random moment, reconnects and states what it last saw. The server sends the rest. First, the random wait spreads the load. Without it: every client would hit the server at once. Takeaway: retry gently and resume from a number.
+## 14
+At large scale, small per-connection costs become large bills. That is, multiply everything by the number of users.
+First, compression state for each connection can take a noticeable amount of memory, so some services turn it off.
+Second, TLS encryption also keeps buffers per connection, which adds to the memory budget.
+Third, order is promised only within one connection. A reconnect may repeat messages, so give each one a number.
+Fourth, presence (showing who is online) creates far more events than chat itself, and is often sent less often.
+==Number every message, and let the receiver ignore copies.== By this I mean that a repeat then does no harm.
+Fifth, WebTransport over HTTP/3 offers several independent streams and also unreliable messages, though support still varies [5].
+The difference from a WebSocket matters on lossy networks. For example, one lost packet no longer stalls unrelated streams.
+@flow d12 | Duplicate messages made harmless
+  Message 41 arrives > Stored > Message 41 arrives again > Number already seen > Ignored
+  how: Read from left to right.
+  desc: The receiver records each number. When the same number returns, it is skipped. First, resending becomes safe. Without it: the user would see the same text twice. Takeaway: identifiers make retries harmless.
+## 15
+Each name describes how data moves. Long polling is a poll that is held for a long time. A WebSocket is named for giving web pages something like a network socket.
+|Year|What happened|Who or source|
+|2006|The word Comet is used for server push over HTTP|Alex Russell|
+|2011|WebSocket protocol published|RFC 6455 [1]|
+|2015|HTTP/2 published|RFC 7540|
+|2015|gRPC released as open source|Google [3]|
+The name Server-Sent Events says exactly what it does: events that the server sends. The specification now lives in the HTML standard [2].
+Please verify dates in the listed sources before quoting them. In other words, treat the table as a guide.
+The word real-time here means soon enough that a person feels it is immediate. For example, it does not promise a fixed deadline as factory control systems do.
+## 16
+Failures here are noticed quickly, because users are watching the screen. That is, measure what they feel.
+|Failure|Blast radius|How you notice|Recovery|
+|One connection server dies|Its users only|Connections fall sharply|Clients reconnect elsewhere|
+|Shared channel dies|All cross-server messages|Delivery delay rises|Fail over, replay from store|
+|Deploy drops everyone|All users|Reconnect spike|Drain servers one at a time|
+|Proxy timeout too short|Quiet users|Regular disconnects|Fix timeout and heartbeat|
+First, watch the number of open connections. Second, watch the time from send to receive. Third, watch queue sizes. Fourth, watch the reconnect rate.
+A drain means a server stops taking new connections and closes old ones slowly. For example, this turns one large spike into a gentle stream.
+## 17
+Beginners repeat a few mistakes with open connections. That is, check your design against each.
+|Mistake|Why it happens|What is true|
+|WebSocket for everything|It sounds modern|One-way news fits an event stream|
+|No heartbeat|It works on a desk|Real networks drop silent lines|
+|Retry at once|Simple code|It causes a stampede|
+|Messages kept only in memory|Delivery looks fine|Offline users lose them|
+|No queue limit|Tests use fast clients|Slow phones fill memory|
+The third mistake often appears during a deploy. For example, thousands of clients return together and overload the login service.
+==Test with the clients you will really have, on poor networks and old phones.== In other words, a fast desk connection hides most faults.
+## 18
+Several neighbouring tools also carry updates. That is, choose by who the receiver is.
+|Term|What it is|Difference|
+|Webhook|An HTTP call from one server to another|No open line; the receiver needs an address|
+|MQTT|Light publish and subscribe for devices|Uses a broker, suits weak links|
+|WebRTC data channel|Data between two browsers|Peer to peer after setup|
+|Mobile push service|Messages through the phone maker|Works when the app is closed|
+A mobile push service is the right tool when the app is not running. In other words, an open socket cannot wake a closed app.
+Note 0.6.3 covers WebRTC and calls. For example, voice and video need different trade-offs from chat.
+## 19
+Choose by direction, freshness and the receiver. That is, start with the lightest choice that works.
+|Situation|Good choice|Price|
+|News every few minutes|Plain request on a timer|Some delay|
+|Server to browser only|Server-Sent Events|Text only, one way|
+|Fast two-way talk|WebSocket|State and scaling work|
+|Service to service|gRPC stream|Needs HTTP/2 and tooling|
+|Blocked upgrades|Long polling|Repeated headers|
+A sensible default for one-way updates is Server-Sent Events. In other words, take on WebSocket state only when the client must speak often.
+Over HTTP/1.1 a browser limits how many event streams one site may open. HTTP/2 removes that practical problem, since streams share one connection.
+## 20
+Interviewers use chat and notification questions to test this topic. That is, answer with the trade-off.
+|Question|Answer|
+|How do users on two servers chat?|Through a shared publish and subscribe channel|
+|Why Server-Sent Events for AI answers?|Output is one way and runs over plain HTTP|
+|What keeps an idle line alive?|A heartbeat shorter than the shortest timeout|
+|How do you handle offline users?|Store messages and resume by number|
+|What happens in a restart?|Drain slowly and add random retry delay|
+A strong answer names the state. For example, say which server holds the socket and how others find it.
+Close by saying what you would measure first, such as delivery delay and reconnect rate.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|Which status starts a WebSocket?|101|
+|Which transport is one way?|Server-Sent Events|
+|Why use jitter?|To avoid everyone retrying together|
+|Who stores missed messages?|A database or queue|
+|What limits a slow reader?|A bounded queue|
+If an answer was hard, reread step 4. In other words, sort the transports by who can speak.
+As practice, run both programs above, then change the queue size and watch which messages are dropped.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] RFC 6455, The WebSocket Protocol, 2011.
+- [2] WHATWG, HTML Living Standard, section Server-sent events.
+- [3] gRPC documentation, gRPC over HTTP/2.
+- [4] Redis documentation, Pub/Sub.
+- [5] W3C, WebTransport specification.

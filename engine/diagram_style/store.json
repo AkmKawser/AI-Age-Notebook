@@ -4266,6 +4266,128 @@
    ]
   },
   {
+   "note": "0.6",
+   "key": "d1",
+   "kind": "cols",
+   "title": "Asking again and again, or keeping a line open",
+   "data": [
+    "Repeated asking: client sends a request every few seconds; most replies are empty; news waits for the next request",
+    "Open line: client connects once; server sends when there is news; news arrives at once"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "d2",
+   "kind": "flow",
+   "title": "Four ways to wait for a parcel",
+   "data": [
+    "Look every few minutes > Wait at the gate > Ring the bell > Keep a call open"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "d3",
+   "kind": "seq",
+   "title": "From an HTTP request to an open WebSocket",
+   "data": [
+    "actors: Browser; Server",
+    "0>1 GET with Upgrade: websocket",
+    "1>0 101 Switching Protocols",
+    "0>1 message frame",
+    "1>0 message frame"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Stages 1 to 3 on one server",
+   "data": [
+    "Poll on a timer > Hold the request > Keep a WebSocket"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "d5",
+   "kind": "seq",
+   "title": "Stages 4 and 5, two servers joined by a channel",
+   "data": [
+    "actors: Alice; Server 1; Channel; Server 2; Bob",
+    "0>1 hello Bob",
+    "1>2 publish for Bob",
+    "2>3 deliver event",
+    "3>4 hello Bob"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "d6",
+   "kind": "star",
+   "title": "The parts around one connection server",
+   "data": [
+    "center: Connection server",
+    "leaves: Load balancer; User sockets; Shared channel; Message store; Heartbeat timer"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "d7",
+   "kind": "seq",
+   "title": "Save, publish, deliver and confirm",
+   "data": [
+    "actors: Alice; Server 1; Store; Bob",
+    "0>1 send message",
+    "1>2 save message",
+    "1>3 deliver through channel",
+    "3>1 confirm received"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "d8",
+   "kind": "flow",
+   "title": "A rider position reaching the customer",
+   "data": [
+    "Rider phone > Server > Order channel > Customer stream > Map marker"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "d9",
+   "kind": "flow",
+   "title": "What happens when a reader is slow",
+   "data": [
+    "Event arrives > Queue for that user > Queue is full > Drop or disconnect > Others stay fast"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "d10",
+   "kind": "flow",
+   "title": "What the program does with three messages",
+   "data": [
+    "Add one > Add two > Queue full > Remove one > Add three"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "d11",
+   "kind": "flow",
+   "title": "Reconnecting without a stampede",
+   "data": [
+    "Line drops > Wait a random time > Reconnect > Send last message number > Receive missed messages"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "d12",
+   "kind": "flow",
+   "title": "Duplicate messages made harmless",
+   "data": [
+    "Message 41 arrives > Stored > Message 41 arrives again > Number already seen > Ignored"
+   ]
+  },
+  {
    "note": "0.7",
    "key": "d1",
    "kind": "cols",
