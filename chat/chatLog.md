@@ -6546,3 +6546,22 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: A picture in a note had large empty bands above and below. An image must be only as big as its content; add this to the universal rules and the Alex Xu style note, and apply it to every image script.
 - **Agentic Log**: Added Rule 116 and the style-guide section; added `trim()` to `watch_diagram_overlap.py` and called it in every script that takes a screenshot (the GIF converter crops all frames to one shared box); the rules gate now fails if a screenshot script does not crop; photo pictures are saved at up to 2000 px after a 413 upload error on 0.0.5; rebuilt the Networking notes (31 pass, 0 fail), uploaded them as new docs, repointed the 31 links in the Master Outline and the Overview document, moved the 31 old docs to `.trash` and trashed them.
 - **Agent Response**: Done. Scripts that only insert already published images at a fixed size were not changed, and the older screenshot scripts were not run end to end.
+
+
+### 2026-12-23 — Added 10 Missing Udemy Networking Topics to Master Outline
+- **User Request**: Audit the `Udemy — Fundamentals of Network Engineering` course against the Networking Master Index and add all missing topics.
+- **Agentic Log**:
+  - Compared all 12 sections (`01_Introduction`–`12_Extras`) of the local Udemy course copy against all 38 Networking rows in `System Design — Master Outline & Document Directory` (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`, tab `t.avot8g27g9t9`).
+  - Created and ran `engine/scripts/gdocs_notes/add_missing_udemy_networking.py` to insert **10** missing rows directly beneath their parent rows (`9` `Concept` + `1` `Case Study`, all `Planned` with inherited folder links):
+    - `1.0.0.10a` Exposing Local Servers Publicly (`Port Forwarding, NAT Traversal, ngrok & Cloudflare Tunnel`)
+    - `1.0.4a` Layer 4 Proxy Segment Buffering (`Pass-Through vs. Buffering Trade-Offs`)
+    - `1.0.4.3` Network Access Control for Database Servers (`Bind Address, ACLs, Security Groups & TLS`)
+    - `1.0.5.2` Cost of Connection Establishment (`TCP + TLS RTT Overhead, Keep-Alive & Pooling`)
+    - `1.0.6.1a` Decrypting TLS in Wireshark (`SSLKEYLOGFILE`) & HTTP/2 Frame Inspection
+    - `1.0.6.1b` Inspecting Binary DB Wire Protocols on the Wire (`MongoDB`)
+    - `1.0.6.1c` Inspecting Streaming Protocols on the Wire (`Server-Sent Events / SSE`)
+    - `1.0.6.2a` Real-World Case: Postgres Failure Caused by a Cisco Router (`TCP Issue`) [`Case Study`]
+    - `1.0.6.3` End-to-End Walkthrough: What Happens When You Click a Link (`Capstone`)
+    - `1.0.12a` Replacing TCP for Data Centers (`DCTCP, Homa, RDMA/RoCE Alternatives`)
+  - Re-exported `System Design — Master Outline & Document Directory.docx` (`Rule 90`).
+- **Agent Response**: Listed all 10 added rows, verified Master Outline sync, and pushed to `origin/main`.
