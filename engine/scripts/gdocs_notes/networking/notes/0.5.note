@@ -180,7 +180,7 @@ print("base:", round(seconds(100, 10, 200, 20), 2))
 print("10x bandwidth:", round(seconds(100, 10, 200, 200), 2))
 print("half the trips:", round(seconds(100, 5, 200, 20), 2))
 ```
-Lines 2 to 5: the time is the waiting for trips plus the time to send the bytes.
+Lines 2 to 5: the time is the waiting for trips plus the time to send the bytes. The size is in kilobytes, so it is turned into megabits.
 Line 8: the base case is a small page on a far connection.
 Lines 9 and 10: the two improvements are compared.
 Using it: run python page_time.py. It prints 2.04, then 2.0, then 1.04.

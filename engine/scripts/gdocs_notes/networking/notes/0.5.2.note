@@ -181,9 +181,9 @@ def total_ms(requests, rtt, reuse):
 for rtt in (1, 100):
     print(rtt, total_ms(10, rtt, False), total_ms(10, rtt, True))
 ```
-Line 2: TCP and TLS 1.3 cost two round trips.
-Lines 3 and 4: with reuse the setup is paid once.
-Line 5: without reuse it is paid every time.
+Line 3: TCP and TLS 1.3 cost two round trips.
+Lines 4 and 5: with reuse the setup is paid once.
+Line 6: without reuse it is paid every time.
 Using it: run python cost.py. It prints 1 30 12, then 100 3000 1200.
 With a short round trip the difference hardly matters. In other words, the same code behaves very differently over distance.
 The model ignores lookup, processing and slow start. That is, real numbers will be somewhat higher.
@@ -250,7 +250,7 @@ Capacity planning counts connections as well as requests. That is, both have lim
   desc: The three differ in how much setup is repeated. First, aim for reuse and fall back to resumption. Without it: returning users pay as much as new ones. Takeaway: keep what you already set up.
 ## 15
 The name handshake comes from the gesture people use to agree. Keep-alive says what it does: the connection is kept alive. The word pool means a shared supply.
-TCP's three way opening was set out in 1981, and persistent connections became the default in HTTP/1.1 [1] [5].
+TCP's three way opening was set out in 1981, and persistent connections became the default in HTTP/1.1 (RFC 2068, 1997) [1].
 |Year|What happened|Who or source|
 |1981|TCP specified with its handshake|RFC 793|
 |1997|HTTP/1.1 keeps connections open by default|RFC 2068|

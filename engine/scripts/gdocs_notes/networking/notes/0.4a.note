@@ -185,7 +185,7 @@ def run(chunks, drain, high=8, low=4):
 for held, paused in run([6, 6, 6, 6, 6, 6], drain=2):
     print(held, "paused" if paused else "reading")
 ```
-Lines 5 and 6: data is accepted only while reading is allowed.
+Lines 5 to 6: data is accepted only while reading is allowed.
 Line 7: the slow client drains a little each round.
 Lines 8 to 11: the two marks switch reading off and on.
 Using it: run python buffer_marks.py. It shows the buffer rising, pausing and draining.

@@ -207,9 +207,9 @@ server.close()
 print("connect fast:", connected - start < 0.1)
 print("server slow:", replied - connected >= 0.2)
 ```
-Lines 5 to 14: a local server that waits before replying.
+Lines 6 to 15: a local server that waits before replying.
 Lines 17 to 23: the client records times at connect and at reply.
-Lines 24 to 27: the two checks show where the time goes.
+Lines 26 and 27: the two checks show where the time goes.
 Using it: run python timing_demo.py. It prints True twice.
 Change the sleep and see that only the second number moves, which is how timing separates network from server.
 @flow d12 | What the timing shows

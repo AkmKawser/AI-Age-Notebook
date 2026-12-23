@@ -186,7 +186,7 @@ print(takeover_time(dies_at_five))
 print(takeover_time([1, 2, 4.5, 5]))
 print(takeover_time([0.2, 0.4, 0.6], interval=0.2))
 ```
-Line 2: the backup allows a number of missed beats.
+Line 2: the backup allows a number of missed beats, set by the missed value.
 Lines 4 to 7: each beat restarts the wait, unless the gap was already too long.
 Line 8: takeover happens after the last good beat plus the allowance.
 Using it: run python failover.py. It prints 8.0, then 8.0 and about 1.2.

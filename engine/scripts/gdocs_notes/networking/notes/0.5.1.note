@@ -260,7 +260,7 @@ Set a goal before tuning. For example, say which percentile, from which place, s
   how: Follow the numbered arrows.
   desc: This keeps tuning finite. First, pick which percentile matters. Second, pick where to measure from. Third, set a number. Fourth, change one thing at a time. Fifth, stop when it is met. Without it: tuning never ends and complexity grows. Takeaway: a goal tells you when to stop.
 ## 15
-Performance words come from engineering: latency means delay that is hidden until you wait, and bandwidth came from the width of a radio band. The words latency and bandwidth still drive design, as QUIC showed when Google announced it in 2013.
+Performance words come from engineering: latency comes from the Latin word for hidden, and bandwidth came from the width of a radio band. The words latency and bandwidth still drive design, as QUIC showed when Google announced it in 2013.
 |Year|What happened|Who or source|
 |1961|Queueing theory for networks studied|L. Kleinrock|
 |1997|Loss and throughput model published|M. Mathis and others [6]|
