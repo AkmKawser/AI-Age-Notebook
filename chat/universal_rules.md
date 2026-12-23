@@ -134,6 +134,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 114 | Everything newly drawn is stored and reused | G |
 | 115 | Every diagram is checked after drawing and before publishing | G |
 | 116 | A picture is exactly as big as its content | D |
+| 118 | A note must teach everything on its learning list | G |
 
 ---
 
@@ -1562,3 +1563,12 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 - **Applies to**: every diagram, photo and graph, in every note, document and README, by any builder.
 - **Every image script**: A script that takes a screenshot calls `trim()` on the saved picture (or `crop()` on the page) before anything else uses it. The rules gate fails while any script in `engine/scripts` does not.
 
+### Rule 118: A note must teach everything on its learning list (added 2026-12-24)
+
+- **Why**: Note 0.0.4 is about the OSI model, passed every gate, and never explained the Presentation or Session layer or pictured the seven layers. The gate counted diagrams; nothing asked whether a beginner could learn the topic.
+- **List first**: Before writing a note, write `gdocs_notes/<series>/learning/<code>.must`: a `FROM:` line naming an outside source (textbook chapter, standard, chart), a `MAIN:` line naming the main picture, and one `name/alias | question | explain, picture or both` line per thing a beginner must learn. Never build the list from the note itself. Show the list to the user.
+- **Main picture**: Step 4 carries the picture a good textbook would show for the topic, with every `picture` item written inside it.
+- **Explain**: Every `explain` item has its own paragraph (2+ sentences) or table row in steps 1 to 19. A mention in a list does not count.
+- **Beginner review**: A second AI that did not write the note reads only the note and its pictures and answers every question (`note_learning.py packet`, then `record`). A changed note needs a new review.
+- **Gate**: `watch_rules_gate.py check --type concept` runs `engine/scripts/note_learning.py` and fails on a missing list, a missing or thin item, or a missing, stale or failed review.
+- **Limit**: The script cannot judge teaching quality or whether the list is complete. The reviewer judges the first; the user, reading the list, judges the second.
