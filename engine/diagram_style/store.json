@@ -3617,8 +3617,18 @@
    ]
   },
   {
-   "note": "0.3.1",
+   "note": "0.20",
    "key": "d1",
+   "kind": "cols",
+   "title": "A plain connection and a protected one",
+   "data": [
+    "Plain HTTP: readable on the way; can be changed; no proof of the server",
+    "HTTPS: unreadable on the way; changes are detected; the server proves its name"
+   ]
+  },
+  {
+   "note": "0.20",
+   "key": "d1b",
    "kind": "cols",
    "title": "Plain connection and TLS connection",
    "data": [
@@ -3627,8 +3637,17 @@
    ]
   },
   {
-   "note": "0.3.1",
+   "note": "0.20",
    "key": "d2",
+   "kind": "flow",
+   "title": "The locked box and the identity card",
+   "data": [
+    "Check the identity card > Agree on a key > Lock the box > Seal it > Send"
+   ]
+  },
+  {
+   "note": "0.20",
+   "key": "d2b",
    "kind": "seq",
    "title": "Checking a visitor before talking",
    "data": [
@@ -3641,8 +3660,21 @@
    ]
   },
   {
-   "note": "0.3.1",
+   "note": "0.20",
    "key": "d3",
+   "kind": "seq",
+   "title": "The TLS 1.3 handshake",
+   "data": [
+    "actors: Browser; Server",
+    "0>1 hello, key share, site name",
+    "1>0 hello, key share",
+    "1>0 certificate and signature",
+    "0>1 finished, then data"
+   ]
+  },
+  {
+   "note": "0.20",
+   "key": "d3b",
    "kind": "seq",
    "title": "The TLS 1.3 handshake",
    "data": [
@@ -3655,8 +3687,8 @@
    ]
   },
   {
-   "note": "0.3.1",
-   "key": "d4",
+   "note": "0.20",
+   "key": "d4b",
    "kind": "layers",
    "title": "The chain of trust",
    "data": [
@@ -3667,8 +3699,26 @@
    ]
   },
   {
-   "note": "0.3.1",
+   "note": "0.20",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Stages 1 to 3, from plain to enforced HTTPS",
+   "data": [
+    "Plain HTTP > Add a certificate > Redirect and enforce"
+   ]
+  },
+  {
+   "note": "0.20",
    "key": "d5",
+   "kind": "flow",
+   "title": "Stages 4 and 5, automation and service identity",
+   "data": [
+    "Automatic renewal > Expiry alerts > Certificates for services > Both sides verify"
+   ]
+  },
+  {
+   "note": "0.20",
+   "key": "d5b",
    "kind": "flow",
    "title": "Stages 1 to 3, from plain to renewed",
    "data": [
@@ -3676,8 +3726,8 @@
    ]
   },
   {
-   "note": "0.3.1",
-   "key": "d6",
+   "note": "0.20",
+   "key": "d6b",
    "kind": "flow",
    "title": "Stages 4 and 5, services and scale",
    "data": [
@@ -3685,8 +3735,27 @@
    ]
   },
   {
-   "note": "0.3.1",
-   "key": "d7",
+   "note": "0.20",
+   "key": "d6",
+   "kind": "star",
+   "title": "What a certificate states",
+   "data": [
+    "center: Certificate",
+    "leaves: Domain names; Public key; Valid dates; Issuer; Signature; Allowed uses"
+   ]
+  },
+  {
+   "note": "0.20",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A hardware security module, a box built to guard private keys",
+   "data": [
+    "hsm"
+   ]
+  },
+  {
+   "note": "0.20",
+   "key": "d7b",
    "kind": "star",
    "title": "What a certificate states",
    "data": [
@@ -3695,8 +3764,8 @@
    ]
   },
   {
-   "note": "0.3.1",
-   "key": "p1",
+   "note": "0.20",
+   "key": "p1b",
    "kind": "photo",
    "title": "A smart card holding a certificate and its private key",
    "data": [
@@ -3704,8 +3773,17 @@
    ]
   },
   {
-   "note": "0.3.1",
-   "key": "d8",
+   "note": "0.20",
+   "key": "d7",
+   "kind": "flow",
+   "title": "The checks a browser makes",
+   "data": [
+    "Name matches > Dates valid > Chain trusted > Signature proves key > Start data"
+   ]
+  },
+  {
+   "note": "0.20",
+   "key": "d8b",
    "kind": "seq",
    "title": "Checks on a certificate",
    "data": [
@@ -3717,8 +3795,17 @@
    ]
   },
   {
-   "note": "0.3.1",
-   "key": "d9",
+   "note": "0.20",
+   "key": "d8",
+   "kind": "flow",
+   "title": "From expired certificate to lasting fix",
+   "data": [
+    "Warning appears > Check dates > Issue new one > Install and reload > Automate and alert"
+   ]
+  },
+  {
+   "note": "0.20",
+   "key": "d9b",
    "kind": "flow",
    "title": "Finding a chain problem",
    "data": [
@@ -3726,8 +3813,17 @@
    ]
   },
   {
-   "note": "0.3.1",
-   "key": "d10",
+   "note": "0.20",
+   "key": "d9",
+   "kind": "flow",
+   "title": "How both sides reach the same keys",
+   "data": [
+    "Each makes a key pair > Swap public halves > Compute shared secret > Derive keys > Confirm"
+   ]
+  },
+  {
+   "note": "0.20",
+   "key": "d10b",
    "kind": "flow",
    "title": "Making the session keys",
    "data": [
@@ -3735,8 +3831,8 @@
    ]
   },
   {
-   "note": "0.3.1",
-   "key": "d11",
+   "note": "0.20",
+   "key": "d11b",
    "kind": "cols",
    "title": "TLS and mutual TLS",
    "data": [
@@ -3745,8 +3841,17 @@
    ]
   },
   {
-   "note": "0.3.1",
-   "key": "d12",
+   "note": "0.20",
+   "key": "d10",
+   "kind": "flow",
+   "title": "What the context does for a connection",
+   "data": [
+    "Load trusted roots > Require a certificate > Check the name > Refuse old versions"
+   ]
+  },
+  {
+   "note": "0.20",
+   "key": "d12b",
    "kind": "flow",
    "title": "What the client does in the sketch",
    "data": [
@@ -3754,7 +3859,16 @@
    ]
   },
   {
-   "note": "0.3.1",
+   "note": "0.20",
+   "key": "d11",
+   "kind": "flow",
+   "title": "Diagnosing a certificate warning",
+   "data": [
+    "Read the message > Check dates > Check the name > Check the chain > Check the clock"
+   ]
+  },
+  {
+   "note": "0.20",
    "key": "d13f",
    "kind": "layers",
    "title": "How each failure shows up and what to do",
@@ -3767,7 +3881,17 @@
    ]
   },
   {
-   "note": "0.3.1",
+   "note": "0.20",
+   "key": "d12",
+   "kind": "cols",
+   "title": "Where TLS can end",
+   "data": [
+    "At the edge: certificates in one place; edge sees data; inside must be trusted or re-encrypted",
+    "At each service: end to end privacy; many certificates; needs automation"
+   ]
+  },
+  {
+   "note": "0.20",
    "key": "d14f",
    "kind": "flow",
    "title": "Automated certificate issue with ACME",
@@ -3930,130 +4054,6 @@
     "At most once: sent one time; may be lost; lowest cost",
     "At least once: confirmed; may repeat; receiver tolerates copies",
     "Exactly once: extra exchange; no repeat on that link; highest cost"
-   ]
-  },
-  {
-   "note": "0.3",
-   "key": "d1",
-   "kind": "cols",
-   "title": "A plain connection and a protected one",
-   "data": [
-    "Plain HTTP: readable on the way; can be changed; no proof of the server",
-    "HTTPS: unreadable on the way; changes are detected; the server proves its name"
-   ]
-  },
-  {
-   "note": "0.3",
-   "key": "d2",
-   "kind": "flow",
-   "title": "The locked box and the identity card",
-   "data": [
-    "Check the identity card > Agree on a key > Lock the box > Seal it > Send"
-   ]
-  },
-  {
-   "note": "0.3",
-   "key": "d3",
-   "kind": "seq",
-   "title": "The TLS 1.3 handshake",
-   "data": [
-    "actors: Browser; Server",
-    "0>1 hello, key share, site name",
-    "1>0 hello, key share",
-    "1>0 certificate and signature",
-    "0>1 finished, then data"
-   ]
-  },
-  {
-   "note": "0.3",
-   "key": "d4",
-   "kind": "flow",
-   "title": "Stages 1 to 3, from plain to enforced HTTPS",
-   "data": [
-    "Plain HTTP > Add a certificate > Redirect and enforce"
-   ]
-  },
-  {
-   "note": "0.3",
-   "key": "d5",
-   "kind": "flow",
-   "title": "Stages 4 and 5, automation and service identity",
-   "data": [
-    "Automatic renewal > Expiry alerts > Certificates for services > Both sides verify"
-   ]
-  },
-  {
-   "note": "0.3",
-   "key": "d6",
-   "kind": "star",
-   "title": "What a certificate states",
-   "data": [
-    "center: Certificate",
-    "leaves: Domain names; Public key; Valid dates; Issuer; Signature; Allowed uses"
-   ]
-  },
-  {
-   "note": "0.3",
-   "key": "p1",
-   "kind": "photo",
-   "title": "A hardware security module, a box built to guard private keys",
-   "data": [
-    "hsm"
-   ]
-  },
-  {
-   "note": "0.3",
-   "key": "d7",
-   "kind": "flow",
-   "title": "The checks a browser makes",
-   "data": [
-    "Name matches > Dates valid > Chain trusted > Signature proves key > Start data"
-   ]
-  },
-  {
-   "note": "0.3",
-   "key": "d8",
-   "kind": "flow",
-   "title": "From expired certificate to lasting fix",
-   "data": [
-    "Warning appears > Check dates > Issue new one > Install and reload > Automate and alert"
-   ]
-  },
-  {
-   "note": "0.3",
-   "key": "d9",
-   "kind": "flow",
-   "title": "How both sides reach the same keys",
-   "data": [
-    "Each makes a key pair > Swap public halves > Compute shared secret > Derive keys > Confirm"
-   ]
-  },
-  {
-   "note": "0.3",
-   "key": "d10",
-   "kind": "flow",
-   "title": "What the context does for a connection",
-   "data": [
-    "Load trusted roots > Require a certificate > Check the name > Refuse old versions"
-   ]
-  },
-  {
-   "note": "0.3",
-   "key": "d11",
-   "kind": "flow",
-   "title": "Diagnosing a certificate warning",
-   "data": [
-    "Read the message > Check dates > Check the name > Check the chain > Check the clock"
-   ]
-  },
-  {
-   "note": "0.3",
-   "key": "d12",
-   "kind": "cols",
-   "title": "Where TLS can end",
-   "data": [
-    "At the edge: certificates in one place; edge sees data; inside must be trusted or re-encrypted",
-    "At each service: end to end privacy; many certificates; needs automation"
    ]
   },
   {
