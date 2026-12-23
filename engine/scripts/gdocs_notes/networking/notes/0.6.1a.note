@@ -104,10 +104,10 @@ These are the parts of a decrypting session [1] [2] [3]. That is, each must be p
 |Clean up|Deletes secrets and capture|After use|Data left exposed|
 Capture filters and display filters are different. That is, one limits what is recorded and the other what is shown.
 A filter on the server address keeps the file small. For example, other programs stay out of the recording.
-@photo p1 | A machine of the kind at the other end
-  server
-  how: Look at the stacked machines.
-  desc: The server is a program on hardware like this. First, you see only your conversation with it. Second, its private key is not needed. Without it: there would be no traffic to read. Takeaway: you inspect your own side.
+@photo p1 | A phone in a hand, the usual far end of a live connection
+  phone
+  how: Think of the screen updating without a reload.
+  desc: A chat app on a phone like this keeps a connection open to receive messages. First, the network may change as the user moves. Without it: the app would have to keep asking. Takeaway: plan for reconnection.
 ## 8
 Follow one capture from start to readable request. That is, keep the order.
 Step 1: set the key log variable to a file in a private folder.

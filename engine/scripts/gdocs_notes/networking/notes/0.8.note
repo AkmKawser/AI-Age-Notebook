@@ -109,10 +109,10 @@ By default, if no network policy selects a pod, all traffic is allowed. In other
   Wiring: CNI plugin on each node
   how: Read from top to bottom.
   desc: Outside requests enter at the top. The service picks a pod. The plugin carries packets between nodes. First, clients use the stable layer. Without it: every restart would break clients. Takeaway: address the service, not the pod.
-@photo p1 | A real data centre rack, where the machines that host containers live
-  server
-  how: Notice the stacked servers and cables.
-  desc: Each box in a rack like this can run many containers, each with virtual networking inside. First, the physical network still carries the traffic between boxes. Without it: the virtual network would stop at one machine. Takeaway: software networks ride on real cables.
+@photo p1 | A real blade server, the kind that hosts containers
+  blade
+  how: Imagine many small containers sharing one board.
+  desc: Containers are software, and they all run on physical machines like this one. First, they share its network card. Without it: there would be no host to run on. Takeaway: virtual networks still use real wires.
 ## 8
 Walk through publishing a port. That is, make a service reachable.
 |Word you need|Meaning in this example|

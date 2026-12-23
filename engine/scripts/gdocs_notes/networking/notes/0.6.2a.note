@@ -71,10 +71,10 @@ The picture shows what sits between the two ends. That is, one device keeps stat
   how: Read from left to right.
   desc: Probes prevent the failure and the check and retry recover from it. First, two layers cover different causes. Without it: a restart or cable fault would still break the job. Takeaway: prevent and also recover.
 The design changes settings and a few lines of client code. For example, the database and the router stay as they are.
-@photo p1 | A machine of the kind that holds the database
+@photo p1 | A server rack of the kind that holds the database
   server
-  how: Look at the stacked machines.
-  desc: The database runs on hardware like this, at the far end of the path. First, it keeps the session and its memory. Second, it may not learn that the path is gone. Without it: there would be no session to protect. Takeaway: both ends need a way to notice.
+  how: Picture the data living on machines like these.
+  desc: The database that stores messages or events runs on real machines with limits. First, every listener adds work. Without it: nothing would be kept. Takeaway: count what each connection costs the store.
 ## 6
 The first deep dive is why a device forgets at all. A firewall or translator keeps an entry for each connection, and its memory is limited.
 If an end disappears without closing, the entry would stay for ever. That is, an idle timer is needed to clean up.

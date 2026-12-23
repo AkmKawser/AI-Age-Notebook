@@ -115,10 +115,10 @@ Use at least two authoritative servers in different places. In other words, one 
   leaves: A and AAAA; CNAME; MX; NS; TXT
   how: Start in the middle and read each spoke.
   desc: Address records hold IP addresses. CNAME is an alias. MX names mail servers. NS delegates. TXT carries verification text and mail policy. First, choose the record by what you need to say. Without it: services could not describe themselves. Takeaway: each type answers one kind of question.
-@photo p1 | Real servers in a rack, where authoritative and resolver software runs
-  server
-  how: Look at the stacked units in the rack.
-  desc: DNS is software, and it runs on machines like these in data centres. First, many copies sit in different places. Second, a single address can lead to the nearest copy. Without it: the directory would be one fragile computer. Takeaway: names are served by real machines.
+@photo p1 | A real server opened up, the kind that runs name server software
+  rack1u
+  how: Look at the boards, memory and fans inside the case.
+  desc: Authoritative and resolver programs run on machines like this one. First, a name server is software on ordinary hardware. Without it: there would be nothing to answer the question. Takeaway: DNS is a program, running on a real machine.
 ## 8
 Follow one lookup from a browser. That is, see where time is saved.
 |Word you need|Meaning in this example|

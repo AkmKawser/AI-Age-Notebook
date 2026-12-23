@@ -106,10 +106,10 @@ These are the approaches side by side [1] [2] [4]. That is, they change differen
 |QUIC|Streams over UDP|Application libraries|Processor use|
 QUIC solves problems of the wide Internet. That is, it is not chiefly a data centre design.
 Kernel bypass libraries also reduce delay by skipping parts of the operating system. For example, they suit very specialised services.
-@photo p1 | Machines of the kind found in a data centre
-  server
-  how: Look at the stacked machines.
-  desc: A data centre holds many machines like these, close together. First, one request may use dozens of them. Second, their shared switches hold the queues. Without it: there would be no burst to manage. Takeaway: the racks are one system.
+@photo p1 | A real network card, the part that does the direct memory work
+  nic
+  how: Look at the connector and the chips.
+  desc: In a data centre, cards like this can move data with little help from the processor. First, its queues are where bursts collect. Without it: the faster methods would have nowhere to run. Takeaway: the card is part of the transport.
 ## 8
 Follow one incast burst with marking enabled. That is, watch the queue.
 Step 1: a front server sends a question to two hundred workers.

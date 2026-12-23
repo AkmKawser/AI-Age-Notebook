@@ -106,10 +106,10 @@ Note 0.2.1 covers the handshake and connection states in depth. In other words, 
   leaves: File descriptor; Receive buffer; Send buffer; Port; Peer address
   how: Start in the middle and read each neighbour.
   desc: A socket has a number your program uses, two buffers, a local port and the address of the other side. First, these together make one conversation. Without it: replies could not find their way. Takeaway: a socket is state held in memory.
-@photo p1 | A server, where sockets and queues live
-  server
-  how: Look at the stacked machines.
-  desc: The queues are areas of memory inside machines like these. First, the card receives the packet. Second, the kernel holds it for a program. Without it: there would be nowhere to wait. Takeaway: every queue costs real memory.
+@photo p1 | A real network socket on a computer
+  ethport
+  how: Look at the opening where the cable plugs in.
+  desc: This is the physical port where bytes enter the machine; a software socket is a different thing that lives in the operating system. First, one physical port serves many software sockets. Without it: no data would reach them. Takeaway: do not confuse the hole with the socket.
 ## 8
 Follow one request from the wire to a reply. That is, watch each hand-over.
 Step 1: the card receives packets and places them in memory.

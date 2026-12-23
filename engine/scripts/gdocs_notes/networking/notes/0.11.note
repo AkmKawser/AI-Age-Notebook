@@ -107,10 +107,10 @@ SD-WAN means software-defined wide area network. In other words, a controller st
   Own lines: dedicated fibre
   how: Read from top to bottom.
   desc: Each row trades cost for control. Many firms mix rows. First, mixing gives resilience. Without it: one carrier fault could isolate a site. Takeaway: use two different paths.
-@photo p1 | A real data centre rack with servers and cabling
-  server
-  how: Follow the cables from each server upward.
-  desc: In a fabric, cables like these run from servers to leaf switches and on to the spines. First, tidy labelled cabling speeds repairs. Without it: finding a failed link would take hours. Takeaway: the physical layer still matters.
+@photo p1 | A real network switch with its cables
+  switch
+  how: Follow each cable from a port.
+  desc: In a fabric, switches like this connect servers to leaf switches and on to the spines. First, tidy labelled cabling speeds repairs. Without it: finding a failed link would take hours. Takeaway: the physical layer still matters.
 ## 8
 Calculate an oversubscription ratio. That is, a common design sum.
 |Word you need|Meaning in this example|

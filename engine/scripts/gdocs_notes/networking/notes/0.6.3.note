@@ -109,10 +109,10 @@ These are the stages with their protocols and earlier notes [1] [2] [3]. That is
 |Rendering|Browser engine|File size and scripts|Slow or blank page|
 A status code tells you which side answered. For example, a 502 or 504 usually comes from a proxy that could not get a good reply.
 The browser's network panel shows a timing bar for each request. In other words, you can see the stages yourself.
-@photo p1 | A machine of the kind that answers the click
-  server
-  how: Look at the stacked machines.
-  desc: At the far end of the path is a server program on hardware like this. First, it sees only the request. Second, many steps happened before it. Without it: there would be nothing to fetch. Takeaway: the server is one stage of many.
+@photo p1 | A phone in a hand, where the click begins
+  phone
+  how: Start at the screen and follow the request outward.
+  desc: One tap on a device like this sets off name lookup, connection, encryption and reply. First, the user sees only the wait. Without it: there would be no journey to trace. Takeaway: every step adds to that wait.
 ## 8
 Follow one first visit to a page, in order. That is, say what would break at each step.
 Step 1: the browser parses the URL and finds no cached copy.

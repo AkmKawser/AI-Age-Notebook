@@ -106,10 +106,10 @@ These are the parts of the cost [1] [2] [5]. That is, each can be reduced differ
 |Database login|One or more|No|Pooling|
 The request and its answer always cost at least one round trip. That is, reuse cannot remove distance.
 A certificate chain that is very long can need extra packets. For example, keep the chain short.
-@photo p1 | A machine of the kind that accepts connections
-  server
-  how: Look at the stacked machines.
-  desc: A server is a program on hardware like this, and each open connection uses some of its memory. First, too many connections exhaust it. Second, too few make callers wait. Without it: there would be nothing to connect to. Takeaway: size the pool for the server.
+@photo p1 | A real network socket, where each new connection arrives
+  ethport
+  how: Look at the opening where the cable plugs in.
+  desc: Every new connection starts with packets passing through a port like this one before any request is sent. First, setting up takes round trips. Without it: reuse would save nothing. Takeaway: keep a good connection open.
 ## 8
 Follow two requests from the same program. That is, watch the second one.
 Step 1: the program looks up the server's address.

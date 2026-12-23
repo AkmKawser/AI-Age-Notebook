@@ -109,10 +109,10 @@ DNS steering is limited by caching. In other words, a short time to live helps, 
   Service: healthy server
   how: Read from top to bottom.
   desc: Each row narrows the choice. Health checks drive the decisions. First, combine rows for resilience. Without it: one mechanism's limit would be your limit. Takeaway: steer in layers.
-@photo p1 | A real data centre rack, one of many sites a global service runs
-  server
-  how: Imagine one of these rooms in each region.
-  desc: A worldwide service places hardware like this in several regions and sends each user to a suitable one. First, the second site must really be able to take the load. Without it: failover would only move the outage. Takeaway: capacity must exist before the failure.
+@photo p1 | Real optical fibre, which carries traffic between distant regions
+  fibre
+  how: Follow the thin glass strands that carry light.
+  desc: Long routes between networks and regions run over fibre, much of it under the sea. First, a cut moves traffic to other paths. Without it: regions could not reach each other. Takeaway: have more than one road.
 ## 8
 Work a failover sum. That is, does the surviving capacity cope.
 |Word you need|Meaning in this example|

@@ -109,10 +109,10 @@ The window is covered in the next note. For example, it lets a slow receiver tel
   leaves: Source port; Destination port; Sequence number; Acknowledgement number; Flags; Window
   how: Start in the middle and read each spoke.
   desc: Two ports name the programs. Two numbers keep order and confirm. Flags control the life. The window limits the sender. First, these travel with every piece. Without it: the other side could not place or confirm data. Takeaway: a few fields do all the work.
-@photo p1 | Real servers, where listening programs wait for connections
-  server
-  how: Look at the stacked machines in the rack.
-  desc: Programs on machines like these wait on ports for callers. First, each machine can hold many thousands of connections. Second, each connection uses memory. Without it: there would be nothing to connect to. Takeaway: a port is a doorway on a real machine.
+@photo p1 | A real network card, where bytes arrive for a listening program
+  nic
+  how: Look at the connector and the chips.
+  desc: A card like this takes packets off the cable, and the operating system hands them to the program that is listening. First, the card does not know your program. Without it: nothing would arrive to accept. Takeaway: hardware delivers, software listens.
 ## 8
 Follow one short request and reply with numbers. That is, watch the counting.
 |Word you need|Meaning in this example|

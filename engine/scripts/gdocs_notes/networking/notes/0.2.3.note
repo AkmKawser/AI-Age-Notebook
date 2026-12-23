@@ -109,10 +109,10 @@ For example, a server restart may need the reuse address option, whose exact mea
   leaves: Accept; Read; Frame messages; Process; Write; Close
   how: Start in the middle and read each spoke.
   desc: The server takes the caller, reads bytes, cuts them into messages, handles them, replies and closes. First, framing is the step beginners forget. Without it: two messages could run together. Takeaway: the stream has no boundaries, so make your own.
-@photo p1 | Real servers, where listening sockets wait
-  server
-  how: Look at the stacked machines.
-  desc: A process on machines like these owns a listening socket for each service. First, each connection is also a socket in memory. Second, the machine's limit on open descriptors caps them. Without it: there is no place for clients to reach. Takeaway: sockets live on real machines with real limits.
+@photo p1 | A real blade server, where many listening programs run
+  blade
+  how: See how much computing sits on one thin board.
+  desc: Servers like this hold thousands of open sockets at once. First, waiting on one socket must not stop the others. Without it: one slow client would freeze the rest. Takeaway: design how you wait.
 ## 8
 Follow two clients on a blocking server. That is, see the queue form.
 |Word you need|Meaning in this example|

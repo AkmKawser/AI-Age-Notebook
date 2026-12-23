@@ -115,10 +115,10 @@ Purging takes time to reach all sites. In other words, do not rely on an instant
   leaves: Cache key; TTL; Origin headers; Location; Filter rules; Version of file
   how: Start in the middle and read each spoke.
   desc: The key decides which copy, the TTL how long, the headers what is allowed, the location which site, rules what is blocked and the version which file. First, one wrong spoke gives a wrong answer. Without it: you could not debug stale content. Takeaway: check the key and the headers.
-@photo p1 | Real servers, the kind that sit in edge sites
-  server
-  how: Look at the stacked machines.
-  desc: An edge location is filled with servers like these, holding cached copies. First, many such sites serve one address. Second, each holds only what was requested there. Without it: there would be no nearby copy. Takeaway: the edge is real hardware close to users.
+@photo p1 | Real optical fibre, the road that edge sites shorten
+  fibre
+  how: Follow the thin glass strands that carry light.
+  desc: Signals in fibre are fast but not instant, so distance still costs time. First, an edge site sits nearer the user. Without it: every request would travel the whole way. Takeaway: shorten the road.
 ## 8
 Follow a picture from a first request to a purge. That is, watch the copy live.
 |Word you need|Meaning in this example|

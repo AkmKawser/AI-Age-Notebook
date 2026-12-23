@@ -104,10 +104,10 @@ These are the parts of a calling system [1] [2] [3]. That is, each has one job.
 The TURN server must require credentials. That is, an open relay will be used by strangers and billed to you.
 Give each credential a short life. For example, issue a new one per call.
 Watch the relay bandwidth every day. In other words, a sudden rise is a bill in the making.
-@photo p1 | A machine of the kind that relays calls
-  server
-  how: Look at the stacked machines.
-  desc: A relay or forwarding server is a program on hardware like this. First, it spends most of its effort moving bytes. Second, location near users matters. Without it: distant users would hear long delays. Takeaway: put media servers near people.
+@photo p1 | A real mobile tower, one link a live call may cross
+  tower
+  how: Picture voice leaving a phone through this mast.
+  desc: A call crosses radio links, cables and sometimes a relay. First, delay and loss are felt at once. Without it: there would be no need to hide gaps. Takeaway: live media prefers on time over complete.
 ## 8
 Follow one call from click to voice. That is, watch each stage.
 Step 1: the caller clicks and the browser asks permission for the microphone.

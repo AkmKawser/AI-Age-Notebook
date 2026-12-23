@@ -107,10 +107,10 @@ These are the parts of a stream and what each shows in a capture [1] [3]. That i
 |Reconnect|New GET with last id|Id present|Id absent|
 A FIN is a polite end of a TCP connection, and an RST is an abrupt one. That is, the first shows a planned close.
 Look at which side sent the first one. For example, it often names the component with the timeout.
-@photo p1 | A machine of the kind that sends the stream
-  server
-  how: Look at the stacked machines.
-  desc: An event stream comes from a program on hardware like this. First, it keeps one connection per listener. Second, it must flush each event. Without it: nothing would arrive on time. Takeaway: count open streams as a resource.
+@photo p1 | An old stock ticker, an early machine for a one way stream
+  ticker
+  how: Notice that news flows out and nothing flows back.
+  desc: A ticker printed prices as they were sent, which is the same shape as a server sending events. First, the flow is one way. Without it: readers would have to ask again and again. Takeaway: use a stream when only the server talks.
 ## 8
 Follow one event from the program to the screen. That is, watch each hand-off.
 Step 1: the program builds the lines, ending with an empty line.

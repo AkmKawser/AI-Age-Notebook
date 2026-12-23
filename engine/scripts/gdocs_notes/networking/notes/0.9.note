@@ -107,9 +107,9 @@ A private endpoint service such as AWS PrivateLink exposes one service to anothe
   To offices: VPN; dedicated link
   how: Read from top to bottom.
   desc: Each row solves a different distance. Choose by what must be reached. First, narrow connections are safer. Without it: you might join whole networks to share one service. Takeaway: connect the smallest thing that works.
-@photo p1 | A real data centre rack, the hardware behind a virtual network
-  server
-  how: Remember that cloud networks run on machines like these.
+@photo p1 | A real network switch, the hardware behind a virtual network
+  switch
+  how: Remember that cloud networks run on machines like this.
   desc: Your virtual subnets and gateways are software that runs across many physical servers and switches owned by the provider. First, you never touch the hardware. Without it: there would be nothing to carry the packets. Takeaway: virtual rules, physical wires.
 ## 8
 Work the address plan by hand. That is, size before you build.

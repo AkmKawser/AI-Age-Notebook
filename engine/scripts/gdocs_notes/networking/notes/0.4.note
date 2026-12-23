@@ -105,10 +105,10 @@ Connection draining lets a server finish its work before removal. In other words
   leaves: Ends TLS; Checks health; Limits rates; Keeps logs; Caches; Routes by path
   how: Start in the middle and read each spoke.
   desc: Because every request passes through it, the balancer is a handy place for shared duties. First, each duty saves work in the servers. Without it: every service would repeat them. Takeaway: put shared edge work at the door.
-@photo p1 | Real servers that sit behind one address
-  server
-  how: Look at the stacked machines.
-  desc: A backend pool is a set of machines like these. First, each runs the same program. Second, the balancer picks one for each request. Without it: all requests would hit one machine. Takeaway: many machines, one address.
+@photo p1 | A real blade server, one of the machines behind one address
+  blade
+  how: Picture several boards like this sharing the work.
+  desc: A load balancer spreads requests over machines of this kind. First, users see one address and not the boards. Without it: one machine would carry everything. Takeaway: many machines, one front.
 ## 8
 Follow one request through a layer 7 balancer. That is, watch each decision.
 Step 1: DNS gives the client the balancer's address.

@@ -107,10 +107,10 @@ A change to the protocol will not help if the server takes two seconds to answer
   leaves: Name lookup; Handshake; Distance; Queues; Server work; Transfer
   how: Start in the middle and read each spoke.
   desc: Each spoke adds time to the page. First, the sizes differ from site to site. Without it: you might optimise a tiny part. Takeaway: measure all of them.
-@photo p1 | Servers placed close to users shorten the road
-  server
-  how: Look at the stacked machines.
-  desc: A content delivery network puts machines like these in many cities. First, a nearby copy answers quickly. Second, the far origin is asked less often. Without it: every byte would cross the distance. Takeaway: location is a performance tool.
+@photo p1 | Real optical fibre, which limits how fast a signal can travel
+  fibre
+  how: Follow the thin glass strands that carry light.
+  desc: Light in glass covers about 200 kilometres each millisecond, so distance sets a floor on delay. First, a shorter road means a quicker reply. Without it: speed would be blamed on the server alone. Takeaway: distance is part of performance.
 ## 8
 Follow a page load over HTTP/3. That is, watch the trips.
 Step 1: the browser learns that the site offers HTTP/3, from an earlier reply header or a DNS record.

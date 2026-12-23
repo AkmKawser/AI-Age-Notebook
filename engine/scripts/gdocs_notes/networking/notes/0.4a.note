@@ -103,10 +103,10 @@ These are the places where bytes wait [1] [2] [3]. That is, the proxy's own sett
 Some proxies write overflow to disk when memory is full. For example, this saves memory but adds slow disk work.
 Very large buffers hide problems. That is, data sits waiting while everything looks healthy.
 The queues are linked. When one fills, the one before it starts to fill.
-@photo p1 | A machine of the kind that runs a proxy
-  server
-  how: Look at the stacked machines.
-  desc: A proxy is a program on hardware like this, and its buffers are this machine's memory. First, every connection uses some of it. Second, the total is fixed. Without it: there would be nowhere to hold the bytes. Takeaway: count connections against memory.
+@photo p1 | A network appliance of the kind that runs a proxy
+  fwapp
+  how: Look at the ports on one side and imagine traffic passing through.
+  desc: A box like this can receive a request, check it and send it on. First, the client may only see the proxy. Without it: clients would reach the servers directly. Takeaway: the middle machine can protect and hide.
 ## 8
 Follow one large response to a slow client. That is, watch the queues fill in turn.
 Step 1: the server writes the response into its socket as fast as it can.

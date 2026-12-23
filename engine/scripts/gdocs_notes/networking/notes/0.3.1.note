@@ -118,10 +118,10 @@ Keep private keys out of source code and logs. In other words, treat them like t
   leaves: Names; Public key; Issuer; Validity dates; Signature; Allowed uses
   how: Start in the middle and read each spoke.
   desc: The certificate lists who it names, the key, who signed it, when it is valid, the signature and what it may be used for. First, all of these are checked. Without it: a client could accept the wrong one. Takeaway: a certificate is a signed set of claims.
-@photo p1 | Real servers, where private keys and certificates are kept
-  server
-  how: Look at the stacked machines.
-  desc: The private key for a service lives on machines like these, or in a protected key module. First, access to them must be limited. Second, a copy of the key is as good as the identity. Without it: trust would rest on nothing you control. Takeaway: protect the machine that holds the key.
+@photo p1 | A smart card holding a certificate and its private key
+  smartcard
+  how: Look at the card, the chip and the reader.
+  desc: A card like this carries a certificate that others can check and a private key that stays on the chip. First, the public part may be shown to anyone. Without it: there would be no way to prove identity. Takeaway: share the certificate, guard the key.
 ## 8
 Follow a browser opening a secure page. That is, see each check.
 |Word you need|Meaning in this example|

@@ -110,10 +110,10 @@ A retry is safe only for requests that do not change state twice. In other words
   leaves: Method; Path; Host; Headers; Body; Version
   how: Start in the middle and read each spoke.
   desc: The request says what to do, where, for which site, with which facts, what data and which version. First, the Host header lets one server serve many names. Without it: the server could not tell which site you meant. Takeaway: a request is small and structured.
-@photo p1 | Real servers, where these services listen
-  server
-  how: Look at the stacked machines.
-  desc: Web, mail and file services are programs running on machines like these. First, each listens on its own port. Second, one machine can run several. Without it: there would be nothing to answer. Takeaway: each protocol is a program listening somewhere.
+@photo p1 | A real server opened up, where these services listen
+  rack1u
+  how: Imagine one program waiting on each port.
+  desc: Mail, file transfer and remote login are programs running on machines like this. First, each listens on its own port. Without it: a client would have nobody to talk to. Takeaway: a protocol needs a running program behind it.
 ## 8
 Follow one page load with HTTP/1.1 and HTTP/2. That is, see the difference.
 |Word you need|Meaning in this example|

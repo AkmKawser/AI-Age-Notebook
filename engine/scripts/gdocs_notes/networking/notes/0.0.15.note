@@ -105,10 +105,10 @@ On Wi-Fi the access point plays the role of the switch port. In other words, ent
   leaves: Login required; Address limit; DHCP untrusted; ARP checked; Assigned VLAN
   how: Start in the middle and read each spoke.
   desc: One port applies several rules at once. First, each rule covers a different trick. Without it: one gap would be enough. Takeaway: configure the port as a set.
-@photo p1 | A server of the kind that runs the login service
-  server
-  how: Look at the stacked machines.
-  desc: The login server is a program on a machine like this. First, switches ask it about every new device. Second, it must be highly available. Without it: no new device could join. Takeaway: protect and duplicate the login server.
+@photo p1 | A smart card and reader, a real way to prove who is joining
+  smartcard
+  how: Watch for the card, the reader and the chip.
+  desc: A card like this holds a secret that the login service can check before the network lets the device in. First, the proof is something you carry. Without it: a copied password would be enough. Takeaway: check identity before access.
 ## 8
 Follow a staff laptop from cable to working network. That is, watch each gate.
 Step 1: the laptop is plugged in and the port is closed to normal traffic.

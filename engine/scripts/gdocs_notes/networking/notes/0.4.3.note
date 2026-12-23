@@ -105,10 +105,10 @@ These are the controls, from the outside in [1] [2] [3]. That is, each has a typ
 |Account rights|Database|Misuse after login|Shared admin account|
 The trust method in PostgreSQL accepts a user without a password. That is, it must never be used for network connections [1].
 Keep secrets in a secret store. For example, a password inside the code is copied wherever the code goes.
-@photo p1 | A machine of the kind that holds a database
-  server
-  how: Look at the stacked machines.
-  desc: A database server is a program on hardware like this. First, it should have no path from the public Internet. Second, only named callers reach it. Without it: the data is one guess away. Takeaway: put it behind walls.
+@photo p1 | A real server opened up, the kind that holds a database
+  rack1u
+  how: Look at the memory and the storage inside.
+  desc: A database server accepts only a limited number of connections, however many apps ask. First, each connection uses memory. Without it: a pool would not be needed. Takeaway: share connections and keep the number small.
 ## 8
 Follow one connection from an application to the database. That is, watch every check.
 Step 1: the application looks up the database name and gets a private address.

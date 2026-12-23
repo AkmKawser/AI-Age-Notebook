@@ -106,10 +106,10 @@ These are the parts of a redundant network path [1] [2] [3]. That is, each cover
 |Health check|A dead application|Load balancer probe|Traffic to a dead server|
 A health check belongs in the same picture. That is, a path to a broken program is not useful.
 Also name who watches each pair. For example, an alert should fire when the spare is already in use.
-@photo p1 | Machines of the kind that run the pair
-  server
-  how: Look at the stacked machines.
-  desc: A redundant pair is two boxes like these running the same role. First, one serves and one waits. Second, both need their own power and cables. Without it: one failure could take both. Takeaway: separate what you duplicate.
+@photo p1 | A network appliance of the kind often deployed in pairs
+  fwapp
+  how: Imagine a second identical box beside it.
+  desc: Balancers are commonly run as a pair so that one can take over from the other. First, the spare must notice the failure. Without it: the single box would be the weak point. Takeaway: never leave one front door.
 ## 8
 Follow one failover of the gateway. That is, watch the order and the time.
 Step 1: the master sends an advertisement each second and answers all traffic for the shared address.

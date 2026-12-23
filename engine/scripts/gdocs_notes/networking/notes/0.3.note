@@ -101,10 +101,10 @@ Revocation is the way to cancel a certificate early. In other words, it is neede
   leaves: Domain names; Public key; Valid dates; Issuer; Signature; Allowed uses
   how: Start in the middle and read each spoke.
   desc: A certificate names the domains, carries the public key, gives its dates and issuer, is signed and states what it may be used for. First, the signature protects all the other lines. Without it: anyone could write their own. Takeaway: a certificate is a signed claim.
-@photo p1 | A server, where the private key must be kept safe
-  server
-  how: Look at the stacked machines.
-  desc: The server program holds the private key on a machine like one of these. First, only that program should read it. Second, a copied key lets another machine pose as yours. Without it: the server could not prove its name. Takeaway: protect the key file.
+@photo p1 | A hardware security module, a box built to guard private keys
+  hsm
+  how: Note that it is a separate, sealed device.
+  desc: A device like this keeps the private key inside and does the signing itself. First, the key never has to be copied out. Without it: a stolen disk could give away the key. Takeaway: protect the key above all.
 ## 8
 Follow one secure page load. That is, watch the checks in order.
 Step 1: the browser finds the address with DNS and opens a TCP connection.

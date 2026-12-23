@@ -102,10 +102,10 @@ These are the parts of a multicast delivery [1] [2] [3]. That is, each has one d
 IPv6 does the same job with a protocol called MLD (Multicast Listener Discovery). In other words, the idea is identical with different messages.
 A group address maps onto a layer 2 address. For example, several IP groups can share one MAC address, so hosts still filter by IP.
 Keep the list of groups and their owners. That is, an unused group should be removed.
-@photo p1 | A machine of the kind that sends a feed
-  server
-  how: Look at the stacked machines.
-  desc: A feed server is a program running on hardware like this. First, it sends each update once. Second, the network makes the copies. Without it: the server would need a link large enough for every receiver. Takeaway: let the network copy.
+@photo p1 | A satellite dish, one real way to send a single feed to many receivers
+  satdish
+  how: Picture one signal leaving and many dishes picking it up.
+  desc: A broadcaster sends one feed and every receiver that listens gets it. First, the sender does the work once. Without it: a separate copy would be sent to each viewer. Takeaway: send once when many want the same thing.
 ## 8
 Follow one viewer joining a live feed. That is, watch the order.
 Step 1: the application opens a UDP socket and asks to join the group.

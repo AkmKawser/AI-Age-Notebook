@@ -94,10 +94,10 @@ These are the building blocks of a real-time system [1] [4]. That is, you can fi
 |Message store|Keeps history|A database|Offline users lose messages|
 Each connection costs memory even when quiet. For example, a hundred thousand open lines need planning for both memory and the operating system limit on open files.
 The registry may be a simple table or may be implied by subscriptions. In other words, each server subscribes only for the users it holds.
-@photo p1 | Real servers, where open connections live
-  server
-  how: Look at the stacked machines.
-  desc: A connection server is a program running on a machine like one of these. First, every open line uses a little of its memory. Second, many machines share the users. Without it: there would be nowhere to hold the lines. Takeaway: connections are held by real machines.
+@photo p1 | A real network switch, one stop that open connections pass through
+  switch
+  how: Count the cables and imagine each carrying long lived traffic.
+  desc: A live connection stays open across boxes like this for minutes or hours. First, every device on the way must keep allowing it. Without it: the server could not push new data. Takeaway: long connections need the whole path to agree.
 @star d6 | The parts around one connection server
   center: Connection server
   leaves: Load balancer; User sockets; Shared channel; Message store; Heartbeat timer
