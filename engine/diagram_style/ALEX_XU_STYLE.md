@@ -15,6 +15,25 @@ This file records the drawing patterns seen page by page. Figures are never copi
 8. A system grows figure by figure: repeat the previous picture and add one new part.
 9. A comparison is two panels side by side. An algorithm is a small grid of states, one per step.
 
+## Making a shape that is not here
+
+Check the book first. If it has no such shape, design a new one that looks like it belongs to the same set.
+
+| Property | Value |
+|---|---|
+| Icon look | flat, one solid colour with white details, about 50 to 80 units tall, name below |
+| Colours | blue `#2E6DA4` for data, green `#7BB33A` for servers, cyan `#3FB0CE` for box and group outlines, red `#C62828` for failure, green `#1E7B1E` for success |
+| Lines | boxes 1.6 wide, arrows 1.7 wide, groups dashed and thin |
+| Corners | rounded, radius 8 for small boxes and about 14 for larger ones |
+| Text | normal weight, near black `#111111`, 12 to 15 units, same font as the library |
+| Never | shadows, gradients, 3D effects, emoji, clip art, a new colour meaning |
+
+Then:
+
+1. Add the function to `alex_xu_patterns.py` (or `alex_xu_diagrams.py` for a single icon).
+2. Add a cell for it in `gallery()`, redraw the gallery and look at it beside the other shapes.
+3. Record it here with one line saying what it stands for.
+
 ## Catalogue by chapter
 
 ### Chapter 1: Scale from zero to millions (pages 13 to 29)

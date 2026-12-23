@@ -1508,6 +1508,9 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 - `engine/diagram_style/gallery.png` shows every shape.
 - Draw only with `engine/scripts/alex_xu_diagrams.py` and `engine/scripts/alex_xu_patterns.py`.
 - Use an icon wherever one exists. A plain box is only for a named service or step with no icon.
-- If a needed shape is missing, look at the book again, add the shape to the library and record it in the guide.
+- If a needed shape is missing, look at the book again first.
+- If the book has no such shape, create a new one that matches the existing pattern exactly: the same line weights, colours, flat icon look, corner rounding, font and label placement (added 2026-12-23).
+- A new shape never introduces a second style, such as shadows, gradients, 3D effects or new colour meanings.
+- Every new shape is added to the library, the gallery and the guide, so it is reused and not redrawn differently.
 - Figures from the book are never copied into a note. Only the drawing style is followed.
 
