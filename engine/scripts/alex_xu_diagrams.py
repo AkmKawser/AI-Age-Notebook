@@ -29,41 +29,41 @@ from typing import Iterable, List, Sequence, Tuple
 from PIL import Image
 from playwright.async_api import async_playwright
 
-FONT = '-apple-system, "Segoe UI", Helvetica, Arial, sans-serif'
+FONT = '-apple-system, Helvetica, Arial, "Segoe UI", sans-serif'
 
 COLORS = {
     "bg": "#FFFFFF",
-    "ink": "#1E293B",
-    "muted": "#475569",
-    "tier_stroke": "#64748B",
-    "tier_fill": "#F8FAFC",
-    "user_stroke": "#0D9488",
-    "user_fill": "#F0FDFA",
-    "server_fill": "#4ADE80",
-    "server_stroke": "#15803D",
-    "lb_fill": "#3B82F6",
-    "lb_stroke": "#1D4ED8",
-    "db_fill": "#3B82F6",
-    "db_top": "#60A5FA",
-    "db_stroke": "#1D4ED8",
-    "nosql_fill": "#6366F1",
-    "nosql_top": "#818CF8",
-    "nosql_stroke": "#4338CA",
-    "cache_fill": "#10B981",
-    "cache_top": "#34D399",
-    "cache_stroke": "#047857",
-    "cdn_fill": "#38BDF8",
-    "cdn_stroke": "#0284C7",
-    "mq_stroke": "#0D9488",
-    "mq_fill": "#F0FDFA",
+    "ink": "#111111",
+    "muted": "#222222",
+    "tier_stroke": "#55B7D9",
+    "tier_fill": "none",
+    "user_stroke": "#3FB0CE",
+    "user_fill": "none",
+    "server_fill": "#7BB33A",
+    "server_stroke": "#7BB33A",
+    "lb_fill": "#2E6DA4",
+    "lb_stroke": "#2E6DA4",
+    "db_fill": "#2E6DA4",
+    "db_top": "#2E6DA4",
+    "db_stroke": "#2E6DA4",
+    "nosql_fill": "#2E6DA4",
+    "nosql_top": "#2E6DA4",
+    "nosql_stroke": "#2E6DA4",
+    "cache_fill": "#2E6DA4",
+    "cache_top": "#2E6DA4",
+    "cache_stroke": "#1F4E79",
+    "cdn_fill": "#7FD3F7",
+    "cdn_stroke": "#7FD3F7",
+    "mq_stroke": "#2E6DA4",
+    "mq_fill": "none",
     "tools_stroke": "#7C3AED",
     "tools_fill": "#FAF5FF",
     "bucket_stroke": "#16A34A",
-    "service_stroke": "#0D9488",
-    "arrow_blue": "#2563EB",
-    "arrow_green": "#16A34A",
+    "service_stroke": "#3FB0CE",
+    "arrow_blue": "#2F6690",
+    "arrow_green": "#1E7B1E",
     "arrow_purple": "#7C3AED",
-    "arrow_slate": "#475569",
+    "arrow_slate": "#2F6690",
     "arrow_red": "#DC2626",
 }
 
@@ -97,23 +97,19 @@ def tier_box(
     dashed: bool = True,
     label_pos: str = "bottom",
 ) -> str:
-    """Dashed rounded container for Web tier, Data tier, DC1 US-East, etc."""
-    dash = 'stroke-dasharray="8 6"' if dashed else ""
-    ly = y + 26 if label_pos == "top" else y + h - 14
-    lbl = (
-        f'<text x="{x + w / 2}" y="{ly}" text-anchor="middle" '
-        f'font-family=\'{FONT}\' font-size="15.5" font-weight="600" '
-        f'fill="{COLORS["muted"]}">{label}</text>'
-        if label
-        else ""
-    )
-    return (
-        f'<g>\n'
-        f'  <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16" '
-        f'fill="{fill}" stroke="{stroke}" stroke-width="2.2" {dash}/>\n'
-        f'  {lbl}\n'
-        f'</g>'
-    )
+    """Thin dashed rounded tier (Web tier, Data tier). label_pos: bottom, top or right (outside, as in Fig 1-11)."""
+    dash = 'stroke-dasharray="7 5"' if dashed else ""
+    lx, ly, anchor = x + w / 2, (y + 22 if label_pos == "top" else y + h - 10), "middle"
+    if label_pos == "right":
+        lx, ly, anchor = x + w + 14, y + h / 2 + 5, "start"
+    lbl = _text(lx, ly, label, 14.5, anchor=anchor) if label else ""
+    return (f'<g><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16" fill="{fill}" '
+            f'stroke="{stroke}" stroke-width="1.6" {dash}/>{lbl}</g>')
+
+
+def _text(x: float, y: float, s: str, size: float = 14, color: str = "#111111", anchor: str = "middle", weight: int = 400) -> str:
+    return (f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-family=\'{FONT}\' font-size="{size}" '
+            f'font-weight="{weight}" fill="{color}">{s}</text>')
 
 
 def user_box(
@@ -124,153 +120,93 @@ def user_box(
     show_tv: bool = False,
     label: str = "User",
 ) -> str:
-    """Teal-bordered User container with TV, Web browser, and Mobile app icons."""
-    count = int(show_browser) + int(show_mobile) + int(show_tv)
-    base_w = 210 if count == 3 else (156 if count == 2 else 112)
-    w = max(base_w, len(label) * 9.6 + 32)
-    h = 128
+    """Thin cyan User box, name at top left, laptop and phone drawn as black outlines."""
+    slots = [k for k, on in (("tv", show_tv), ("browser", show_browser), ("mobile", show_mobile)) if on]
+    w = max({3: 210, 2: 164}.get(len(slots), 112), len(label) * 8.4 + 32)
+    h = 122
     x, y = cx - w / 2, cy - h / 2
-    parts = [
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" '
-        f'fill="{COLORS["user_fill"]}" stroke="{COLORS["user_stroke"]}" stroke-width="2.4"/>',
-        f'<text x="{cx}" y="{y + 24}" text-anchor="middle" font-family=\'{FONT}\' '
-        f'font-size="16" font-weight="700" fill="{COLORS["ink"]}">{label}</text>',
-    ]
-    slots: List[str] = []
-    if show_tv:
-        slots.append("tv")
-    if show_browser:
-        slots.append("browser")
-    if show_mobile:
-        slots.append("mobile")
-
-    xs = (
-        [cx - 62, cx, cx + 64]
-        if len(slots) == 3
-        else ([cx - 34, cx + 36] if len(slots) == 2 else [cx])
-    )
+    ink = COLORS["ink"]
+    parts = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="{COLORS["user_fill"]}" '
+             f'stroke="{COLORS["user_stroke"]}" stroke-width="1.8"/>', _text(x + 14, y + 22, label, 15, anchor="start")]
+    xs = [cx - 64, cx, cx + 64] if len(slots) == 3 else ([cx - 36, cx + 38] if len(slots) == 2 else [cx])
+    art = {
+        "browser": f'<rect x="-20" y="-15" width="40" height="26" rx="2" fill="none" stroke="{ink}" stroke-width="2.4"/>'
+                   f'<path d="M-27,15 H27" stroke="{ink}" stroke-width="3.4" stroke-linecap="round"/>',
+        "mobile": f'<rect x="-13" y="-21" width="26" height="41" rx="4" fill="none" stroke="{ink}" stroke-width="2.2"/>'
+                  f'<path d="M-5,-16 H5 M-2,15 H2" stroke="{ink}" stroke-width="2" stroke-linecap="round"/>',
+        "tv": f'<rect x="-22" y="-16" width="44" height="28" rx="3" fill="none" stroke="{ink}" stroke-width="2.4"/>'
+              f'<path d="M-10,17 H10" stroke="{ink}" stroke-width="2.6"/>',
+    }
+    names = {"browser": "Web browser", "mobile": "Mobile app", "tv": "Smart TV"}
     for kind, sx in zip(slots, xs):
-        if kind == "tv":
-            parts.append(f'''<g transform="translate({sx},{cy + 6})">
-              <rect x="-22" y="-17" width="44" height="29" rx="4" fill="#FFFFFF" stroke="{COLORS["ink"]}" stroke-width="2.4"/>
-              <text x="0" y="2" text-anchor="middle" font-family='{FONT}' font-size="13" font-weight="800" fill="{COLORS["ink"]}">TV</text>
-              <line x1="-10" y1="16" x2="10" y2="16" stroke="{COLORS["ink"]}" stroke-width="2.6" stroke-linecap="round"/>
-              <text x="0" y="34" text-anchor="middle" font-family='{FONT}' font-size="11" font-weight="600" fill="{COLORS["muted"]}">Smart TV</text>
-            </g>''')
-        elif kind == "browser":
-            parts.append(f'''<g transform="translate({sx},{cy + 6})">
-              <rect x="-22" y="-16" width="44" height="28" rx="3" fill="#FFFFFF" stroke="{COLORS["ink"]}" stroke-width="2.4"/>
-              <line x1="-26" y1="15" x2="26" y2="15" stroke="{COLORS["ink"]}" stroke-width="3" stroke-linecap="round"/>
-              <text x="0" y="34" text-anchor="middle" font-family='{FONT}' font-size="11" font-weight="600" fill="{COLORS["muted"]}">Web browser</text>
-            </g>''')
-        elif kind == "mobile":
-            parts.append(f'''<g transform="translate({sx},{cy + 6})">
-              <rect x="-13" y="-20" width="26" height="40" rx="4" fill="#FFFFFF" stroke="{COLORS["ink"]}" stroke-width="2.4"/>
-              <circle cx="0" cy="14" r="2" fill="{COLORS["ink"]}"/>
-              <line x1="-5" y1="-15" x2="5" y2="-15" stroke="{COLORS["ink"]}" stroke-width="1.8" stroke-linecap="round"/>
-              <text x="0" y="34" text-anchor="middle" font-family='{FONT}' font-size="11" font-weight="600" fill="{COLORS["muted"]}">Mobile app</text>
-            </g>''')
-    return "\n".join(parts)
+        parts.append(f'<g transform="translate({sx},{cy + 4})">{art[kind]}{_text(0, 40, names[kind], 12)}</g>')
+    return "".join(parts)
 
 
 def dns_icon(cx: float, cy: float, label: str = "DNS", sublabel: str = "") -> str:
-    """Dark-gray globe icon with horizontal DNS band and optional sublabel."""
-    sub = (
-        f'<text x="0" y="48" text-anchor="middle" font-family=\'{FONT}\' '
-        f'font-size="13.5" font-weight="700" fill="{COLORS["ink"]}">{sublabel}</text>'
-        if sublabel
-        else ""
-    )
+    """Open line globe with a large DNS word across it."""
+    c = "#555555"
+    sub = _text(0, 48, sublabel, 13) if sublabel else ""
     return f'''<g transform="translate({cx},{cy})">
-      <circle cx="0" cy="0" r="30" fill="#475569" stroke="#1E293B" stroke-width="2.2"/>
-      <ellipse cx="0" cy="0" rx="14" ry="30" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
-      <line x1="-29" y1="-11" x2="29" y2="-11" stroke="#94A3B8" stroke-width="1.5"/>
-      <line x1="-29" y1="11" x2="29" y2="11" stroke="#94A3B8" stroke-width="1.5"/>
-      <rect x="-26" y="-10" width="52" height="20" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
-      <text x="0" y="5" text-anchor="middle" font-family='{FONT}' font-size="13" font-weight="800" fill="#1E293B">{label}</text>
+      <circle r="29" fill="#FFFFFF" stroke="{c}" stroke-width="3.4"/>
+      <ellipse rx="13" ry="29" fill="none" stroke="{c}" stroke-width="2.4"/>
+      <path d="M0,-29 V29 M-24,-16 H24 M-24,16 H24" stroke="{c}" stroke-width="2.4" fill="none"/>
+      <rect x="-30" y="-10" width="60" height="20" fill="#FFFFFF"/>
+      {_text(0, 7, label, 19, c, weight=700)}
       {sub}
     </g>'''
+
+
+def _rack(x: float, y: float, w: float, h: float) -> str:
+    bar = lambda dy: f'<rect x="{x + w * 0.2}" y="{y + dy}" width="{w * 0.6}" height="{max(2, h * 0.045)}" fill="#FFFFFF"/>'
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="{COLORS["server_fill"]}"/>'
+            + bar(h * 0.11) + bar(h * 0.74) + bar(h * 0.85))
 
 
 def server_icon(cx: float, cy: float, label: str = "Web server", sublabel: str = "") -> str:
-    """Bright-green vertical server rack icon with horizontal white LED bars."""
-    sub = (
-        f'<text x="0" y="66" text-anchor="middle" font-family=\'{FONT}\' '
-        f'font-size="12" font-weight="500" fill="{COLORS["muted"]}">{sublabel}</text>'
-        if sublabel
-        else ""
-    )
-    return f'''<g transform="translate({cx},{cy})">
-      <rect x="-24" y="-34" width="48" height="68" rx="6" fill="{COLORS["server_fill"]}" stroke="{COLORS["server_stroke"]}" stroke-width="2.4"/>
-      <rect x="-16" y="-24" width="32" height="7" rx="2" fill="#FFFFFF"/>
-      <rect x="-16" y="-10" width="32" height="7" rx="2" fill="#FFFFFF"/>
-      <rect x="-16" y="4" width="32" height="7" rx="2" fill="#FFFFFF"/>
-      <circle cx="0" cy="22" r="3.5" fill="#FFFFFF"/>
-      <text x="0" y="50" text-anchor="middle" font-family='{FONT}' font-size="14" font-weight="700" fill="{COLORS["ink"]}">{label}</text>
-      {sub}
-    </g>'''
+    """Flat green server tower with white slots."""
+    sub = _text(cx, cy + 66, sublabel, 12) if sublabel else ""
+    return f'<g>{_rack(cx - 20, cy - 34, 40, 68)}{_text(cx, cy + 50, label, 14)}{sub}</g>'
 
 
 def server_cluster_icon(cx: float, cy: float, label: str = "API servers") -> str:
-    """Three overlapping green server racks inside a dashed rounded box (Fig 4-2, 14-5, 15-7)."""
-    racks = []
-    for ox, oy in ((-18, -8), (18, -8), (0, 2)):
-        racks.append(
-            f'<g transform="translate({ox},{oy})">'
-            f'<rect x="-13" y="-22" width="26" height="44" rx="4" fill="{COLORS["server_fill"]}" stroke="#FFFFFF" stroke-width="2"/>'
-            f'<rect x="-8" y="-15" width="16" height="4.5" rx="1.5" fill="#FFFFFF"/>'
-            f'<rect x="-8" y="-6" width="16" height="4.5" rx="1.5" fill="#FFFFFF"/>'
-            f'<rect x="-8" y="3" width="16" height="4.5" rx="1.5" fill="#FFFFFF"/>'
-            f'</g>'
-        )
-    return f'''<g transform="translate({cx},{cy})">
-      <rect x="-48" y="-42" width="96" height="78" rx="14" fill="#FFFFFF" stroke="{COLORS["user_stroke"]}" stroke-width="2" stroke-dasharray="6 5"/>
-      {"".join(racks)}
-      <text x="0" y="54" text-anchor="middle" font-family='{FONT}' font-size="14" font-weight="700" fill="{COLORS["ink"]}">{label}</text>
-    </g>'''
+    """Three server towers in a small dashed box."""
+    box = (f'<rect x="{cx - 46}" y="{cy - 36}" width="92" height="68" rx="10" fill="none" '
+           f'stroke="{COLORS["tier_stroke"]}" stroke-width="1.6" stroke-dasharray="6 4"/>')
+    racks = "".join(_rack(cx - 37 + i * 26, cy - 27, 22, 50) for i in range(3))
+    return f'<g>{box}{racks}{_text(cx, cy + 50, label, 14)}</g>'
 
 
 def load_balancer_icon(cx: float, cy: float, label: str = "Load balancer") -> str:
-    """Solid royal-blue rounded square with diverging white arrows."""
+    """Blue tapered block with one arrow splitting into three."""
     return f'''<g transform="translate({cx},{cy})">
-      <rect x="-28" y="-28" width="56" height="56" rx="10" fill="{COLORS["lb_fill"]}" stroke="{COLORS["lb_stroke"]}" stroke-width="2.4"/>
-      <line x1="-18" y1="0" x2="2" y2="0" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
-      <path d="M2,0 L16,-13 M16,-13 L9,-13 M16,-13 L16,-6" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M2,0 L16,0 M16,0 L11,-4 M16,0 L11,4" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M2,0 L16,13 M16,13 L9,13 M16,13 L16,6" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="0" y="46" text-anchor="middle" font-family='{FONT}' font-size="14" font-weight="700" fill="{COLORS["ink"]}">{label}</text>
+      <path d="M-20,-26 H20 L27,26 H-27 Z" fill="{COLORS["lb_fill"]}"/>
+      <circle cy="-17" r="4" fill="#FFFFFF"/>
+      <path d="M0,-15 V16 M0,0 C0,8 -13,5 -13,15 M0,0 C0,8 13,5 13,15" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+      <path d="M-4,11 L0,18 L4,11 M-17,11 L-13,18 L-9,11 M9,11 L13,18 L17,11" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+      {_text(0, 45, label, 14)}
     </g>'''
 
 
 def _cylinder_svg(
     cx: float,
     cy: float,
+    label: str,
+    sublabel: str,
+    text: str,
     fill: str,
-    top_fill: str,
+    top: str,
     stroke: str,
-    badge: str = "",
-    label: str = "",
-    sublabel: str = "",
 ) -> str:
-    badge_el = (
-        f'<text x="0" y="10" text-anchor="middle" font-family=\'{FONT}\' '
-        f'font-size="13.5" font-weight="800" fill="#FFFFFF">{badge}</text>'
-        if badge
-        else ""
-    )
-    sub = (
-        f'<text x="0" y="64" text-anchor="middle" font-family=\'{FONT}\' '
-        f'font-size="12" font-weight="500" fill="{COLORS["muted"]}">{sublabel}</text>'
-        if sublabel
-        else ""
-    )
+    """Solid book cylinder with a white rim line and a large white word on the body."""
+    word = _text(0, 14, text, 20 if len(text) <= 3 else 12, "#FFFFFF") if text else ""
+    sub = _text(0, 66, sublabel, 12) if sublabel else ""
     return f'''<g transform="translate({cx},{cy})">
-      <path d="M-28,-22 V22 C-28,31 28,31 28,22 V-22 Z" fill="{fill}" stroke="{stroke}" stroke-width="2.4"/>
-      <ellipse cx="0" cy="-22" rx="28" ry="10" fill="{top_fill}" stroke="{stroke}" stroke-width="2.4"/>
-      <path d="M-28,-6 C-28,3 28,3 28,-6" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2"/>
-      <path d="M-28,9 C-28,18 28,18 28,9" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2"/>
-      {badge_el}
-      <text x="0" y="48" text-anchor="middle" font-family='{FONT}' font-size="14" font-weight="700" fill="{COLORS["ink"]}">{label}</text>
+      <path d="M-25,-24 V24 C-25,34 25,34 25,24 V-24 Z" fill="{fill}"/>
+      <ellipse cy="-24" rx="25" ry="9" fill="{top}"/>
+      <path d="M-25,-23 C-25,-11 25,-11 25,-23" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>
+      {word}
+      {_text(0, 50, label, 14)}
       {sub}
     </g>'''
 
@@ -290,10 +226,15 @@ def nosql_icon(cx: float, cy: float, label: str = "NoSQL", sublabel: str = "") -
 
 
 def cache_icon(cx: float, cy: float, label: str = "Cache", sublabel: str = "") -> str:
-    """Emerald 3D cylinder with CACHE badge."""
-    return _cylinder_svg(
-        cx, cy, COLORS["cache_fill"], COLORS["cache_top"], COLORS["cache_stroke"], "CACHE", label, sublabel
-    )
+    """Blue rounded square with the word CACHE at the top."""
+    sub = _text(0, 66, sublabel, 12) if sublabel else ""
+    return f'''<g transform="translate({cx},{cy})">
+      <rect x="-28" y="-28" width="56" height="58" rx="6" fill="{COLORS["cache_stroke"]}"/>
+      <rect x="-28" y="-28" width="56" height="54" rx="6" fill="{COLORS["cache_fill"]}"/>
+      {_text(0, -10, "CACHE", 13, "#FFFFFF", weight=700)}
+      {_text(0, 48, label, 14)}
+      {sub}
+    </g>'''
 
 
 def cache_cluster_icon(cx: float, cy: float, label: str = "Metadata Cache") -> str:
@@ -360,12 +301,11 @@ def bucket_icon(cx: float, cy: float, label: str = "Cloud storage") -> str:
 
 
 def cdn_icon(cx: float, cy: float, label: str = "CDN") -> str:
-    """Sky-blue cloud icon with white lightning bolt."""
+    """Pale cyan cloud with a white lightning bolt."""
     return f'''<g transform="translate({cx},{cy})">
-      <path d="M-26,14 H28 C37,14 42,7 42,0 C42,-8 35,-14 27,-14 C25,-26 14,-34 1,-34 C-12,-34 -22,-25 -24,-13 C-33,-12 -40,-5 -40,3 C-40,10 -34,14 -26,14 Z"
-            fill="{COLORS["cdn_fill"]}" stroke="{COLORS["cdn_stroke"]}" stroke-width="2.4"/>
-      <polygon points="2,-20 -9,-1 0,-1 -4,11 10,-6 1,-6" fill="#FFFFFF"/>
-      <text x="0" y="34" text-anchor="middle" font-family='{FONT}' font-size="14" font-weight="700" fill="{COLORS["ink"]}">{label}</text>
+      <path d="M-30,20 C-48,20 -48,-6 -29,-7 C-30,-26 -4,-34 6,-18 C20,-30 40,-18 34,-4 C50,-2 48,20 30,20 Z" fill="{COLORS["cdn_fill"]}"/>
+      <path d="M7,-17 L-9,4 H1 L-6,18 L13,-3 H3 L11,-17 Z" fill="#FFFFFF"/>
+      {_text(0, 40, label, 14)}
     </g>'''
 
 
@@ -573,15 +513,72 @@ def sequence_diagram(
     return wrap_svg("\n".join(parts), w, h, title=title), w, h
 
 
+
+def slot_queue(cx: float, cy: float, slots: int = 6, filled: int = 0, label: str = "", vertical: bool = False) -> str:
+    """Queue drawn as joined slots, filled ones in pale blue (Fig 4-7, Fig 9-7)."""
+    cw, ch = (40, 13) if vertical else (15, 40)
+    w, h = (cw, ch * slots) if vertical else (cw * slots, ch)
+    parts = []
+    for i in range(slots):
+        x = cx - w / 2 + (0 if vertical else i * cw)
+        y = cy - h / 2 + (i * ch if vertical else 0)
+        fill = "#A9C4E8" if i >= slots - filled else "#FFFFFF"
+        parts.append(f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" fill="{fill}" stroke="#111111" stroke-width="1.3"/>')
+    return "".join(parts) + (_text(cx, cy + h / 2 + 20, label, 13) if label else "")
+
+
+def token_stack(cx: float, cy: float, count: int = 3, label: str = "", color: str = "#A9C4E8") -> str:
+    """Small request or token squares inside a dashed holder (Fig 4-7)."""
+    h = count * 22 + 14
+    holder = (f'<rect x="{cx - 24}" y="{cy - h / 2}" width="48" height="{h}" rx="8" fill="none" '
+              f'stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4"/>')
+    items = "".join(f'<rect x="{cx - 15}" y="{cy - h / 2 + 11 + i * 22}" width="30" height="16" fill="{color}"/>'
+                    for i in range(count))
+    return holder + items + (_text(cx, cy + h / 2 + 20, label, 13) if label else "")
+
+
+def table_card(cx: float, top: float, title: str, rows: Sequence[Tuple[str, str]], w: float = 250) -> str:
+    """Schema card: blue title bar, then field name on the left and type on the right (Fig 12-9)."""
+    x = cx - w / 2
+    parts = [f'<rect x="{x}" y="{top}" width="{w}" height="34" fill="#3B6A99"/>',
+             _text(x + 14, top + 23, title, 15, "#FFFFFF", "start", 700),
+             f'<rect x="{x}" y="{top + 34}" width="{w}" height="{len(rows) * 30 + 6}" fill="#F7F7F7" stroke="#DDDDDD"/>']
+    for i, (name, kind) in enumerate(rows):
+        y = top + 58 + i * 30
+        parts.append(_text(x + 14, y, name, 14, anchor="start", weight=700 if i == 0 else 400))
+        parts.append(_text(x + w - 14, y, kind, 13.5, "#666666", "end"))
+    return "".join(parts)
+
+
+def plain_box(cx: float, cy: float, label: str, w: float = 130, h: float = 34, color: str = "#111111") -> str:
+    """Thin rounded box for algorithm steps and flow walkthroughs (Fig 4-14); "\\n" splits lines."""
+    lines = label.split("\n")
+    words = "".join(_text(cx, cy + 5 + (i - (len(lines) - 1) / 2) * 17, s, 13.5) for i, s in enumerate(lines))
+    return (f'<rect x="{cx - w / 2}" y="{cy - h / 2}" width="{w}" height="{h}" rx="7" fill="#FFFFFF" '
+            f'stroke="{color}" stroke-width="1.3"/>{words}')
+
+
+def tree_node(cx: float, cy: float, label: str, r: float = 20, filled: bool = False) -> str:
+    """Round node for tries and trees (Chapter 13)."""
+    return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{"#A9C4E8" if filled else "#FFFFFF"}" '
+            f'stroke="#2F6690" stroke-width="1.6"/>' + _text(cx, cy + 5, label, 13.5))
+
+
+def note_text(x: float, y: float, text: str, color: str = "#111111", size: float = 14, anchor: str = "middle") -> str:
+    """Free annotation, for example the red "Counter should be: 5" of Fig 4-14, or "..." between repeats."""
+    return _text(x, y, text, size, color, anchor)
+
+
 def step_badge(cx: float, cy: float, num: int, color: str = COLORS["arrow_blue"]) -> str:
-    """Circled step number matching Alex Xu's ① ② ③ ④ callouts."""
-    return (
-        f'<g transform="translate({cx},{cy})">'
-        f'<circle cx="0" cy="0" r="12" fill="{color}"/>'
-        f'<text x="0" y="4.5" text-anchor="middle" font-family=\'{FONT}\' '
-        f'font-size="13" font-weight="800" fill="#FFFFFF">{num}</text>'
-        f'</g>'
-    )
+    """Thin outline circle with a black number, as the book prints its steps. color is ignored."""
+    return (f'<g transform="translate({cx},{cy})"><circle r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>'
+            f'{_text(0, 4.5, str(num), 12.5)}</g>')
+
+
+def _marker(color: str) -> str:
+    head = lambda i, d, ref: (f'<marker id="{i}" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" '
+                              f'refX="{ref}" refY="5" orient="auto"><path d="{d}" fill="{color}"/></marker>')
+    return f'<defs>{head("ax_end_" + color[1:], "M0,1 L10,5 L0,9 Z", 9)}{head("ax_start_" + color[1:], "M10,1 L0,5 L10,9 Z", 1)}</defs>'
 
 
 def arrow(
@@ -598,56 +595,31 @@ def arrow(
     label_dx: float = 0,
     label_dy: float = -12,
 ) -> str:
-    """Color-coded straight arrow with label pill, step badge, or red rejection X."""
+    """Thin straight arrow, plain black label, outline step circle, optional red rejection X."""
     da = 'stroke-dasharray="7 5"' if dashed else ""
-    mid = f"ax_end_{color[1:]}"
-    mstart = f"ax_start_{color[1:]}"
-    markers = f'marker-end="url(#{mid})"'
+    markers = f'marker-end="url(#ax_end_{color[1:]})"'
     if bidirectional:
-        markers += f' marker-start="url(#{mstart})"'
+        markers += f' marker-start="url(#ax_start_{color[1:]})"'
     is_vertical = abs(x2 - x1) < 12
-    mx = (x1 + x2) / 2 + (14 if (is_vertical and label_dx == 0) else label_dx)
+    beside = is_vertical and label_dx == 0
+    mx = (x1 + x2) / 2 + (14 if beside else label_dx)
     my = (y1 + y2) / 2 + (0 if (is_vertical and label_dy == -12) else label_dy)
-    anchor = "start" if (is_vertical and label_dx == 0) else "middle"
-
+    ink = COLORS["arrow_red"] if color == COLORS["arrow_red"] else COLORS["ink"]
     lbl_svg = ""
     if label:
-        lbl_svg = (
-            f'<text x="{mx}" y="{my + 3.5}" text-anchor="{anchor}" '
-            f'font-family=\'{FONT}\' font-size="13" font-weight="600" fill="{color}" '
-            f'paint-order="stroke" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round">{label}</text>'
-        )
-
+        lbl_svg = (f'<text x="{mx}" y="{my + 4.5}" text-anchor="{"start" if beside else "middle"}" font-family=\'{FONT}\' '
+                   f'font-size="13.5" fill="{ink}" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">{label}</text>')
     step_svg = ""
     if step is not None:
-        if is_vertical and label_dx == 0:
-            sx = (x1 + x2) / 2 - 22
-        else:
-            sx = (x1 + x2) / 2 - (len(label) * 3.8 + 20 if label else 0) + label_dx
-        step_svg = step_badge(sx, my - 1, step, color=color)
-
+        sx = (x1 + x2) / 2 - 20 if beside else (x1 + x2) / 2 - (len(label) * 3.6 + 16 if label else 0) + label_dx
+        step_svg = step_badge(sx, my, step)
     err_svg = ""
     if error_x:
         ex, ey = (x1 + x2) / 2, (y1 + y2) / 2
-        err_svg = (
-            f'<path d="M{ex - 7},{ey - 7} L{ex + 7},{ey + 7} M{ex + 7},{ey - 7} L{ex - 7},{ey + 7}" '
-            f'stroke="{COLORS["arrow_red"]}" stroke-width="3.5" stroke-linecap="round"/>'
-        )
-
-    return f'''<g>
-      <defs>
-        <marker id="{mid}" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-          <path d="M0,1 L9,5 L0,9 Z" fill="{color}"/>
-        </marker>
-        <marker id="{mstart}" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto">
-          <path d="M9,1 L0,5 L9,9 Z" fill="{color}"/>
-        </marker>
-      </defs>
-      <line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{color}" stroke-width="2.5" {da} {markers}/>
-      {lbl_svg}
-      {step_svg}
-      {err_svg}
-    </g>'''
+        err_svg = (f'<path d="M{ex - 7},{ey - 7} L{ex + 7},{ey + 7} M{ex + 7},{ey - 7} L{ex - 7},{ey + 7}" '
+                   f'stroke="{COLORS["arrow_red"]}" stroke-width="3" stroke-linecap="round"/>')
+    return (f'<g>{_marker(color)}<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{color}" stroke-width="1.7" '
+            f'{da} {markers}/>{lbl_svg}{step_svg}{err_svg}</g>')
 
 
 def elbow_arrow(
@@ -678,7 +650,7 @@ def elbow_arrow(
           <path d="M0,1 L9,5 L0,9 Z" fill="{color}"/>
         </marker>
       </defs>
-      <polyline points="{pts_str}" fill="none" stroke="{color}" stroke-width="2.5" stroke-linejoin="round" {da} marker-end="url(#{mid})"/>
+      <polyline points="{pts_str}" fill="none" stroke="{color}" stroke-width="1.7" stroke-linejoin="round" {da} marker-end="url(#{mid})"/>
       {lbl_svg}
     </g>'''
 
