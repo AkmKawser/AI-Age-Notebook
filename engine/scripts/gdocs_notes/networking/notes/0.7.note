@@ -1,13 +1,13 @@
 TITLE: 0.7 OSI Layers, the TCP Segment and the UDP Datagram, Byte by Byte
 SUB: Networking, Intermediate. Read a header field by field and know which layer every byte belongs to.
 ## 1
-In real life: engineers name a layer when they report a fault, and they read header fields in packet captures [1].
+In real life: engineers name a layer when they report a fault, and they read header fields in packet captures [1]. A header is made and read by software, although it travels through hardware.
 A network moves only bytes. That is, the wire has no idea where a web page begins or who should receive it.
 The first problem is delivery between programs. For example, one computer runs a browser, a mail client and a game at once, and arriving bytes must reach the right one.
 The second problem is division of work. In other words, the people who design radio signals should not also have to design web pages.
 The third problem is detecting damage, since bytes can change on the way.
 The answer is a stack of layers, each adding its own header (a small block of control information) in front of the data it receives from above. By this I mean that each layer wraps the one above, and the receiver unwraps in reverse order.
-==Every header answers a question that its layer alone cares about.== That is, the link layer asks which neighbour, the network layer asks which machine and the transport layer asks which program.
+==Every header answers a question that its layer alone cares about.== That is, the link layer asks which neighbour. The network layer asks which machine, and transport asks which program.
 Without the headers a receiver would see one long stream with no way to sort it. With them, each part of the system reads only what it needs and passes the rest on.
 @cols d1 | Raw bytes and layered bytes
   Raw bytes: no owner program; no order; no damage check; one design for everything
@@ -47,7 +47,7 @@ Real Internet software follows the four-layer TCP/IP model, which folds layers 5
 In real life: a capture tool shows these layers as nested boxes, and reading them is daily work [2].
 Why this matters so much: when you know which bytes belong to which layer, you know where to look when something fails. That is, a wrong MAC address, a wrong IP address and a wrong port are three different faults.
 Start with the UDP datagram, because it is small. The user datagram protocol (UDP) header is 8 bytes: source port, destination port, length and checksum, each 2 bytes. A port is a number from 0 to 65535 that names a program on a machine. The length counts the header and the data together. The checksum is a small sum that lets the receiver notice damaged bytes. ==UDP adds ports and a damage check, and nothing else.== There is no order, no resend and no connection.
-Now the TCP segment. The transmission control protocol (TCP) header is at least 20 bytes. It begins with the same two ports. Then comes a 4-byte sequence number (the position of the first data byte in the stream) and a 4-byte acknowledgment number (the next byte the sender of this segment expects). Then 4 bits of data offset give the header length, followed by flag bits, a 2-byte window (how many more bytes the receiver can take), a 2-byte checksum and a 2-byte urgent pointer. Options may follow, up to a header of 60 bytes. ==TCP spends its extra bytes to give order, delivery and pacing.==
+Now the TCP segment. The transmission control protocol (TCP) header is at least 20 bytes. It begins with the same two ports. Then comes a 4-byte sequence number (the position of the first data byte in the stream) and a 4-byte acknowledgment number (the next byte the sender of this segment expects). Then 4 bits of data offset give the header length, followed by flag bits. Next come a 2-byte window (how many more bytes the receiver can take), a checksum and an urgent pointer. Options may follow, up to a header of 60 bytes. ==TCP spends its extra bytes to give order, delivery and pacing.==
 The flags are single bits that change the meaning of a segment. SYN starts a connection, ACK says the acknowledgment number is valid, FIN closes one direction, RST aborts, PSH asks for prompt delivery and URG marks urgent data.
 The checksum of both protocols also covers a few fields of the IP header, called the pseudo-header, so that a segment delivered to the wrong address is noticed. A checksum finds accidental damage only. What this is NOT: it is not security, because an attacker can change the bytes and recompute it.
 @layers d3 | The TCP header in rows of four bytes
@@ -213,7 +213,7 @@ Parsing data from a network can fail in several ways. That is, never trust the i
 |Unexpected options|Wrong data start|Use the offset, not a fixed 20|
 |Bad checksum|Damaged bytes|Drop it|
 ==A header field is a claim made by the sender.== That is, compare every claim with the bytes you really have.
-Offloading adds one trap: the network card often computes checksums after the capture point, so a capture on the sending machine may show a wrong checksum although the packet is fine on the wire. In other words, do not report that as a fault until you capture on the receiving side.
+Offloading adds one trap: the network card often computes checksums after the capture point. A capture on the sending machine may then show a wrong checksum on a good packet. In other words, do not report that as a fault until you capture on the receiving side.
 A test can guard the length check.
 ```
 # test_headers.py
@@ -230,6 +230,14 @@ assert not udp_ok(bytes([0, 1, 0, 2, 0, 9, 0, 0]))
 print("length checks hold")
 ```
 The last two assertions are the negative cases: a cut header and a false length are both refused. Add a new case each time a strange input causes a fault, so that the same mistake cannot return without the test failing first. Keep the sample bytes small and written out by hand, so that a reader can see why each one is wrong.
+@layers d13f | How each failure shows up and what to do
+  Data shorter than the header: Unpack error; Check length first
+  Offset below five: Impossible header; Reject the segment
+  Length field larger than data: Truncated datagram; Reject it
+  Unexpected options: Wrong data start; Use the offset, not a fixed 20
+  Bad checksum: Damaged bytes; Drop it
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, data shorter than the header shows as "unpack error", and the answer is to check length first. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Real systems stack more headers than the textbook. That is, expect wrappers inside wrappers.
 A virtual private network puts a whole packet inside another one, which adds bytes and lowers the room left for data. A cloud overlay network does the same between virtual machines. For example, if large transfers stall while small requests work, the extra headers may have pushed packets over the maximum size.
@@ -237,8 +245,14 @@ QUIC (a transport that runs over UDP and builds reliability and encryption itsel
 Operations teams therefore record which layer each tool can see. A flow log gives addresses and ports. A proxy log gives paths and status codes. A capture gives everything that is not encrypted.
 ==Choose the tool by the layer that holds your question.== That is, a flow log cannot tell you why one web page returned an error.
 Keep captures private, because unencrypted data and addresses may identify people, and delete them when the investigation ends. Ask for permission before capturing on a network that is not yours. Store only what the question needs, for as short a time as you can, and say who may open the file.
+@layers d14f | Which record answers which question
+  Flow log: addresses; ports
+  Proxy log: paths; status codes
+  Capture: headers; unencrypted data
+  how: Read each row: the tool, then what it can see.
+  desc: The left label names a record. First, a flow log knows addresses and ports. Second, a proxy log knows paths and codes. Third, a capture sees everything not encrypted. Without it: you would search the wrong record. Takeaway: choose the tool by the layer of your question.
 ## 15
-The OSI model was published by ISO in 1984, while TCP/IP was already in use. That is, the map came partly after the roads.
+The OSI model was published by ISO in 1984, while TCP/IP was already in use. That is, the map came partly after the roads. The name header runs through the documents: UDP in 1980 [3], the OSI model in ISO 7498, revised in 1994 [5], QUIC in 2021 [6] and the current TCP text in 2022 [4].
 |Year|What happened|Who or source|
 |1980|UDP specified|J. Postel, RFC 768|
 |1981|TCP specified|J. Postel, RFC 793|

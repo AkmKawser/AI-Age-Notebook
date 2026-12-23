@@ -1,12 +1,12 @@
 TITLE: 0.0.7 Wireless and Mobile Networks: Wi-Fi, WPA3, 4G and 5G
 SUB: Networking, Beginner to intermediate. How devices connect without a cable, stay secure and keep connected while moving.
 ## 1
-In real life: wireless networking is carried out by radio chips in your phone and laptop, by access points on ceilings and by antennas on masts. Its rules live in the IEEE 802.11 standards and in the 3GPP mobile specifications [1].
+In real life: wireless networking is carried out by radio chips in your phone and laptop, by access points on ceilings and by antennas on masts. Its rules live in the IEEE 802.11 standards and in the 3GPP mobile specifications [1]. So this topic is partly hardware and partly software.
 A cable gives each device its own private path. A radio does not. That is, everything you transmit spreads into the air, and every receiver within reach can pick it up.
 This creates four problems that a wired network hardly has. First, many devices must share the same air without talking over each other. Second, strangers can listen, so the data needs protection. Third, the signal gets weaker with distance and walls. Fourth, people move, and the connection has to follow them.
 Think about a phone on a train. That is, within an hour it may pass dozens of antennas, and your call or download should continue without you noticing.
 Two families of technology answer these problems. Wi-Fi covers a home, an office or a café. Mobile (cellular) networks cover whole countries.
-==Wireless networking replaces the private cable with a shared radio channel that must be scheduled, secured and followed.== In other words, every design choice in this note answers one of those three needs, or the weakness of the signal itself.
+==Wireless networking replaces the private cable with a shared radio channel.== That channel must be scheduled, secured and followed. In other words, every design choice in this note answers one of those three needs, or the weakness of the signal itself.
 If you skip this topic, you will blame servers for faults that live in the air. For example, a slow app in one corner of an office is often a radio problem, not a backend problem.
 @cols d1 | A cable and the air behave differently
   Cable: private path; steady signal; hard to listen in; device stays put
@@ -54,7 +54,7 @@ Second, the device authenticates and associates. That is, it proves what the sec
 Third, the devices share the channel. Wi-Fi uses CSMA/CA (carrier sense multiple access with collision avoidance). A station listens first. If the air is busy, it waits, then chooses a random delay before trying. ==A Wi-Fi receiver confirms each unicast frame with an acknowledgement, and the sender retries if none arrives.== Ethernet does not need this, but radio does, because frames are often damaged.
 Fourth, the speed adapts. When the signal is strong, the radios pack more bits into each symbol. When it is weak, they choose a slower and sturdier method. That is why speed falls gradually as you walk away.
 Now mobile networks, defined by a partnership of standards bodies called 3GPP [4]. The land is divided into cells. Each cell is served by an antenna on a base station. Neighbouring cells can reuse radio resources with careful coordination, which is how a limited amount of spectrum serves millions of people.
-Unlike Wi-Fi, the mobile network schedules the air. The base station decides which phone may transmit at which time and on which slice of frequency. ==In a mobile network the base station schedules the radio, while in Wi-Fi the devices compete for it.== That is one reason mobile networks behave better in large crowds, although they also slow down when a cell is full.
+Unlike Wi-Fi, the mobile network schedules the air. The base station decides which phone may transmit at which time and on which slice of frequency. ==In a mobile network the base station schedules the radio.== ==In Wi-Fi the devices compete for it.== That is one reason mobile networks behave better in large crowds, although they also slow down when a cell is full.
 Behind the base stations sits the core network. It checks the subscriber's identity, gives the phone an IP address, tracks roughly where it is and passes traffic to the Internet. In 4G this core is called the EPC. In 5G it is split into functions such as the AMF for access and mobility and the UPF for moving user data [5].
 Identity comes from the SIM. The SIM holds a secret key that is also known to the operator, and each side proves it knows the key without sending it.
 What this is NOT: Wi-Fi is not the Internet; it is only the first hop. A 5G icon is not a promise of a certain speed. A hidden network name is not security. Encryption on the radio protects only the radio part; it does not protect data for the rest of the journey.
@@ -252,6 +252,14 @@ print("retry checks passed")
 ```
 The test fails two tries and then succeeds, and it confirms that all three used one key.
 Test the situations a real user meets. First, lose the reply after the server has done the work. Second, lose the request before it arrives. Third, switch from Wi-Fi to mobile data in the middle of an upload. In other words, each test asks whether the action happened once, not merely whether the screen looked right.
+@layers d13f | How each failure shows up and what to do
+  Channel crowded: Speed drops at busy hours; Change channel or band
+  Weak signal: Frequent retries; Move or add an access point
+  Network switch: Requests hang or fail; Short timeouts and safe retry
+  Captive portal: App gets a login page instead of data; Detect and tell the user
+  Old security setting: Network easy to attack; Move to WPA3 or WPA2 with a strong password
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, channel crowded shows as "speed drops at busy hours", and the answer is to change channel or band. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 The generations show how much has changed. That is, each one added capacity and new uses.
 The pattern is worth noticing. That is, raw speed grows with each step, but much of the newer work is about serving many devices at once and using the air more carefully. For example, a crowded stadium needs fair sharing far more than one very fast connection. When you read a product box, check which bands it supports, since the headline speed assumes ideal conditions that homes rarely provide.
@@ -265,8 +273,14 @@ In the 2.4 GHz band, channels overlap. In many countries only channels 1, 6 and 
 5G can use frequencies below 6 GHz for coverage and much higher millimetre waves for speed over short distances.
 A 5G core can also create network slices, which are separate logical networks with their own rules on shared equipment.
 ==5G also hides the permanent subscriber identity by sending it encrypted as a concealed identifier.== Earlier generations could expose it at times.
+@layers d14f | What 5G is meant for
+  More data: faster phones; video
+  Short delay: control systems; quick reply
+  Many devices: sensors; meters
+  how: Read each row from left to right.
+  desc: The left label names a goal and the boxes give examples. First, more data serves phones. Second, short delay serves machines that must react. Third, many devices serves small sensors. Without it: people expect one network to give all three at once. Takeaway: ask which goal your network offers.
 ## 15
-Wi-Fi is a brand name chosen for marketing by the group now called the Wi-Fi Alliance. That is, it is not a true abbreviation of wireless fidelity, although people often say so.
+Wi-Fi is a brand name chosen for marketing by the group now called the Wi-Fi Alliance. That is, it is not a true abbreviation of wireless fidelity, although people often say so. The brand name Wi-Fi was adopted in 1999.
 Cellular comes from the cells into which coverage is divided. G stands for generation.
 |Year|What happened|Who or source|
 |1979|First commercial automated cellular network, in Tokyo|NTT|

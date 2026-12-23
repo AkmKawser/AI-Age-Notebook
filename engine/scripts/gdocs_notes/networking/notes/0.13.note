@@ -222,6 +222,14 @@ assert not allowed(1, 0)
 print("large changes are stopped")
 ```
 The last two assertions are the negative cases: a change that touches too much and an empty device list are both refused. A person can still approve a large change on purpose, but it should never happen by accident.
+@layers d13f | How each failure shows up and what to do
+  Bad template applied everywhere: Mass outage; Stages and automatic rollback
+  Secrets stored in the repository: Credential leak; Use a secret store
+  Alert storm: Real alert buried; Group and suppress
+  Monitoring fails quietly: No alerts at all; Alert on missing data
+  Forecast from one odd month: Wrong purchase; Use a longer history
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, bad template applied everywhere shows as "mass outage", and the answer is to stages and automatic rollback. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Mature operations add habits around the tools. That is, the tools alone are not enough.
 Review every alert that woke someone and ask whether it needed action. Remove or retune the ones that did not.
@@ -229,9 +237,13 @@ Keep runbooks next to the alerts so that the first steps are one click away. For
 Test restores and rollbacks, because a backup that was never restored is a hope.
 ==Spend an error budget on purpose.== That is, if the service is well within its target, you can take more change risk, and if not, slow down.
 Plan capacity with the business, since a launch or a sale changes the curve more than any trend line.
-Give new people a safe way to practise changes in a lab before they touch production. A small virtual network that mirrors the real design is enough to learn the pipeline, to make mistakes and to see the rollback work, and it costs far less than one outage caused by a first attempt on live equipment.
+Give new people a safe way to practise changes in a lab before they touch production. A small virtual network that mirrors the real design is enough to learn the pipeline and see the rollback work. It costs far less than one outage on live equipment.
+@flow d14f | The operations improvement loop
+  Alert fires > Runbook step > Fix > Review the alert > Tune or remove
+  how: Follow the arrows, then think of the last box feeding the first.
+  desc: This is how alerts stay useful. First, an alert fires. Second, the runbook gives the first step. Third, someone fixes the fault. Fourth, the team asks whether the alert was needed. Fifth, they tune or remove it. Without it: people learn to ignore alarms. Takeaway: every alert must earn its place.
 ## 15
-Network management began with tools that asked devices for numbers, and SNMP became the common protocol around 1990. That is, measuring came before automating.
+Network management began with tools that asked devices for numbers, and SNMP became the common protocol around 1990. That is, measuring came before automating. The name SNMP means Simple Network Management Protocol, described in 1990 [5]. NetFlow version 9 was documented in 2004 [6]. The phrase infrastructure as code is treated at length by Morris in 2020 [3], and observability by Majors and others in 2022 [4].
 |Year|What happened|Who or source|
 |1990|SNMP standardised|RFC 1157|
 |2004|NetFlow version 9 described|RFC 3954|

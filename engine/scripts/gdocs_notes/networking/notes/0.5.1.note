@@ -6,7 +6,7 @@ People say a network is slow, but the word hides several different problems. Tha
 The first problem is distance. For example, a request across an ocean takes far longer than one across a room, however fast the line.
 The second problem is volume. A large file needs a wide pipe, and a narrow one takes long.
 The third problem is loss. In other words, a few missing packets can cut the speed of a long transfer sharply.
-==Without a method, teams guess: they buy bandwidth when delay is the issue, or add servers when lost packets are the cause.== By this I mean that each kind of slowness needs its own remedy.
+==Without a method, teams guess.== They buy bandwidth when delay is the issue, or add servers when lost packets are the cause. By this I mean that each kind of slowness needs its own remedy.
 ==Measure first, find the limiting factor, then change one thing.== That is, performance work is a method, not a list of tricks.
 If you do not understand it, you will spend money where it cannot help.
 @cols d1 | Two questions about speed
@@ -237,6 +237,14 @@ print("budget check works")
 ```
 The last two assertions are the failing cases, one for each limit, so a slow tail stops the release.
 Decide the budget with the people who use the system. For example, ask what delay makes them give up, then set the p95 and p99 limits below it. In other words, the number should come from a need and not from what the system happens to do today. Run the check on measurements from a realistic environment, and keep the history, so that a slow drift is visible long before the limit is crossed.
+@layers d13f | How each failure shows up and what to do
+  Testing from one place: Good results, unhappy users; Test from user regions
+  Trusting averages: Hidden slow group; Track percentiles
+  Many changes at once: Unknown cause; Change one thing
+  Load test on production: Outage; Use a test environment
+  Tuning without a baseline: No way to compare; Record before
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, testing from one place shows as "good results, unhappy users", and the answer is to test from user regions. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Advanced tuning has sharper tools. That is, use them only after the basics.
 Different congestion control algorithms can help on long or lossy paths, and they behave differently with competing traffic.
@@ -247,8 +255,12 @@ Compression trades processor time for bytes, which helps on slow links and may h
 Placing data near users, by replication or caching, is often the largest gain, but it brings consistency questions.
 Packet captures show exactly where time goes, although they can contain private data, so handle them carefully.
 Set a goal before tuning. For example, say which percentile, from which place, should improve by how much. Stop when the goal is met, because further tuning adds complexity that someone must understand and maintain later, often during an incident. Write it down beside the result.
+@flow d14f | Setting a goal before tuning
+  Choose the percentile > Choose the place > Set the target > Change one thing > Stop at the goal
+  how: Follow the numbered arrows.
+  desc: This keeps tuning finite. First, pick which percentile matters. Second, pick where to measure from. Third, set a number. Fourth, change one thing at a time. Fifth, stop when it is met. Without it: tuning never ends and complexity grows. Takeaway: a goal tells you when to stop.
 ## 15
-Performance words come from engineering: latency means delay that is hidden until you wait, and bandwidth came from the width of a radio band.
+Performance words come from engineering: latency means delay that is hidden until you wait, and bandwidth came from the width of a radio band. The words latency and bandwidth still drive design, as QUIC showed when Google announced it in 2013.
 |Year|What happened|Who or source|
 |1961|Queueing theory for networks studied|L. Kleinrock|
 |1997|Loss and throughput model published|M. Mathis and others [6]|

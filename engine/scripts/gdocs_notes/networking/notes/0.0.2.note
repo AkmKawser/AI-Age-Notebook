@@ -56,7 +56,7 @@ Learn these words first. They appear in every later note about speed, so it pays
 Notice the units. Mbps means megabits per second (millions of bits), while MB/s means megabytes per second (millions of bytes). For example, a 100 Mbps link moves at most about 12.5 megabytes each second.
 Notice also that ms means millisecond (one thousandth of a second). In other words, 200 ms is one fifth of a second, which a person can feel.
 ## 4
-In real life: the cable and the antenna are hardware, while the rules for turning bits into signals are carried out by a chip on the network card (a small circuit called the PHY, short for physical layer). You can touch the card, but you cannot see the pattern it sends.
+In real life: the cable and the antenna are hardware. The rules for turning bits into signals are carried out by a chip on the network card (a small circuit called the PHY, short for physical layer). You can touch the card, but you cannot see the pattern it sends.
 Why this matters so much: every limit in a network starts here. A design that ignores distance or link capacity can be perfect on a whiteboard and unusable in real life [2]. That is, ==physics sets the floor, and software can only work above it==.
 A signal is ==a physical quantity that the sender changes so that the receiver can recover bits==. By this I mean that something measurable, such as voltage, light intensity or a radio wave, is moved in an agreed pattern.
 First, there is encoding. The sender and receiver agree which pattern stands for which bits. A simple scheme uses a high level for 1 and a low level for 0. Real schemes add extra transitions so that the receiver can keep its clock in step, and they often carry several bits in one change. That is, one wiggle of the wave can stand for more than one bit.
@@ -225,7 +225,7 @@ Shannon gave the ceiling of a noisy channel: capacity equals bandwidth in hertz 
   how: Compare the two columns from top to bottom.
   desc: The left column computes the time to push the file onto the link. The right column computes the time for the signal to travel. First, the left result depends on size and rate. Second, the right result depends only on distance. Without it: you might buy bandwidth when distance is the problem. Takeaway: know which delay dominates.
 ## 15
-People have sent signals along wires for nearly two centuries. That is, today's cables are the grandchildren of the telegraph [6].
+People have sent signals along wires for nearly two centuries. That is, today's cables are the grandchildren of the telegraph [6]. The name Ethernet, used for most network cables today, dates from 1973.
 |Year|What happened|Who or source|
 |1844|Telegraph message over a long wire|Samuel Morse|
 |1948|A mathematical theory of information and channel limits|Claude Shannon [5]|

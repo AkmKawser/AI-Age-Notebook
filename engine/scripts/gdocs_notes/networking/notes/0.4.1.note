@@ -1,14 +1,14 @@
 TITLE: 0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection
 SUB: Networking, Intermediate. Serving people from nearby and staying up when someone tries to overwhelm you.
 ## 1
-In real life: a content delivery network is a company service with many servers in many cities. Anycast is a routing method used by those providers [1].
+In real life: a content delivery network is a company service with many servers in many cities. Anycast is a routing method used by those providers [1]. In other words, it is software running on physical machines.
 A server in one country is far from most of the world. That is, every request crosses long distances, and light in fibre takes real time.
 The first problem is delay. For example, a user on the other side of the world pays a long round trip for each step of opening a page.
 The second problem is load. If everyone fetches the same image from one place, that place does the same work again and again.
 The third problem is attack. In other words, someone can send so much traffic that real users cannot get through, which is called a denial of service attack.
 A content delivery network (CDN) keeps copies of content in many places close to users and absorbs traffic there. By this I mean that most requests never reach your own server.
 ==A CDN serves copies of your content from places near the user.== That is, shorter paths, less load on the origin and more room to absorb floods.
-If you do not understand it, you cannot explain why one region is slow, why an old version of a file keeps appearing or why your origin still fell during an attack.
+If you do not understand it, you cannot explain why one region is slow or an old file keeps appearing. You also cannot explain why your origin fell during an attack.
 @cols d1 | Without a CDN and with one
   Without: one place serves all; long paths; origin does all work; floods hit directly
   With: many places serve; short paths; origin does less; floods are spread
@@ -246,6 +246,14 @@ print("personal pages are not stored")
 ```
 The last three assertions are the negative cases, including a response with no rule at all, which this policy refuses to share.
 Run this check against real responses as well. For example, request a logged in page from a test account and confirm that the headers refuse shared storage before every release.
+@layers d13f | How each failure shows up and what to do
+  Private data cached: Users see others' data; Mark private, purge, review
+  Stale content: Old version shown; Version names, purge
+  Origin exposed: Attacks bypass the edge; Allow only the edge
+  Provider outage: Site unreachable; Have a fallback plan
+  Too strict filtering: Real users blocked; Watch and tune rules
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, private data cached shows as "users see others' data", and the answer is to mark private, purge, review. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Larger deployments add features. That is, the same edge doing more.
 Edge functions run small pieces of code near the user, which suits redirects, simple checks and personalisation from non-secret data.
@@ -256,8 +264,14 @@ Signed URLs and signed cookies restrict private files to people who were given a
 For very large attacks, providers use their wide network capacity and may announce your addresses from their sites to clean the traffic.
 Prepare a plan before an attack, with contacts, steps and a list of what may be switched off. For example, a heavy search page could be disabled while the rest stays up.
 Practise it, so that the steps are not read for the first time during an outage. Note how long each step takes.
+@layers d14f | Defence in layers at the edge
+  Network: filtering; capacity
+  Requests: rate limits; application rules
+  Readiness: written plan; practice
+  how: Read the rows from top to bottom.
+  desc: The left label names a layer and the boxes give its tools. First, the network layer soaks up volume. Second, the request layer refuses abuse. Third, readiness makes people quick. Without it: one filter is trusted to stop everything. Takeaway: no single layer is enough.
 ## 15
-The words describe the idea. A content delivery network delivers content, and anycast means sending to any one of the sites that share an address, usually the nearest by routing.
+The words describe the idea. A content delivery network delivers content, and anycast means sending to any one of the sites that share an address, usually the nearest by routing. Commercial services began to use the name content delivery network in the late 1990s; Akamai was founded in 1998.
 |Year|What happened|Who or source|
 |1993|Anycast described for services|RFC 1546|
 |1998|Akamai founded to cache web content|T. Leighton and D. Lewin|

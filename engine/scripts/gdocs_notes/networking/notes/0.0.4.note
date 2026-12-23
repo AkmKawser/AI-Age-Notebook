@@ -1,12 +1,12 @@
 TITLE: 0.0.4 Layered Models: OSI, TCP/IP and Encapsulation
 SUB: Networking, Beginner level. Why the network is built in layers and how data is wrapped.
 ## 1
-In real life: a layer cannot be touched, because it is a way of dividing work, written in documents. What you can touch are the parts that do the work of each layer: a cable, a network card inside a computer, a switch, a router and the programs on your screen [1].
+In real life: a layer cannot be touched, because it is a way of dividing work, written in documents. What you can touch are the parts that do each layer's work. Examples are a cable, a network card, a switch, a router and your programs [1].
 Sending a web page needs many jobs at once. That is, the text must be written, split into pieces, addressed, carried across many networks and turned into signals on a wire.
 If one giant program did all of this, any small change would break everything. For example, replacing a cable with Wi-Fi would mean rewriting the browser. In other words, mixed jobs make every change dangerous.
 A second problem is finding faults. When a page does not load, you need to know which job failed. By this I mean that "the network is broken" is not a diagnosis, while "the name lookup fails" is one you can act on.
 A third problem is many makers. The company that builds a network card should not need to know anything about email. Each maker wants to build one piece that fits with the pieces of others.
-The answer is to cut the work into levels. ==A layered model splits networking into levels, where each level does one job and uses only the service of the level below it.== That is, you can change one level without rewriting the others.
+The answer is to cut the work into levels. ==A layered model splits networking into levels that each do one job.== Each level uses only the service of the level below it. That is, you can change one level without rewriting the others.
 @cols d1 | One big program or separate layers
   One big program: every change touches all; faults hide anywhere; one maker does everything
   Layers: change one level only; test level by level; many makers cooperate
@@ -44,9 +44,9 @@ Learn these words first, because the rest of the topic is built from them [2]. T
 A service and a protocol are easy to confuse. A service is what a layer does for the layer above; a protocol is how two machines talk at the same level. For example, TCP offers the service of an ordered byte stream, and the TCP protocol is the set of messages that achieve it.
 A socket is the doorway your program uses. In other words, you write to the socket and the layers below do the rest.
 ## 4
-In real life: the layers are carried out by real things. Your browser does the top job, the operating system (the software that runs the computer) does the middle jobs and the network card with its cable or radio does the bottom ones [3].
+In real life: the layers are carried out by real things. Your browser does the top job. The operating system (the software that runs the computer) does the middle jobs, and the network card with its cable or radio does the bottom ones [3].
 Why this matters so much: every design diagram hides layers inside its arrows. If you know which layer a part works at, you know what it can see and what it cannot. That is, ==a part that reads only addresses can never choose a server by the page you asked for==.
-==The big idea is that each layer adds its own information and leaves the data from above untouched.== In other words, a lower layer treats everything from above as a sealed package.
+==Each layer adds its own information and leaves the data from above untouched.== In other words, a lower layer treats everything from above as a sealed package.
 The TCP/IP model is the one the Internet uses [3]. It is often shown with five levels: application, transport, network, link and physical. For example, a web request uses HTTP at the application level, TCP at transport, IP at network, Ethernet or Wi-Fi at link, and signals at the physical level.
 First, the application layer is where programs speak meaning. It says things such as "give me this page". It does not know which cable will be used.
 Second, the transport layer connects one program to another program. It uses a port (a number that picks the program on a machine). TCP gives order and resending; UDP gives speed with no promises [4].
@@ -243,7 +243,7 @@ QUIC, used by HTTP/3, runs over UDP and includes reliability, encryption and str
   how: Compare the number of rows in each column.
   desc: The left column is an ordinary packet. The right column carries a whole packet inside another. First, the outer header gets it across the public network. Second, the inner header is read only at the far end. Third, the extra header costs space. Without it: two private networks could not share one public path safely. Takeaway: tunnels add layers and cost bytes.
 ## 15
-The word layer is old English for something laid down, like a course of bricks. That is, each level rests on the one below, which is exactly the meaning here.
+The word layer is old English for something laid down, like a course of bricks. That is, each level rests on the one below, which is exactly the meaning here. The layer names became widely known after ISO published the OSI model in 1984.
 The word encapsulation means putting something into a capsule (a small closed container). The name fits because the inner data is closed up and not changed.
 |Year|What happened|Who or source|
 |1974|Design for connecting packet networks|Vint Cerf and Bob Kahn [8]|
@@ -262,7 +262,7 @@ Layer problems at night are often confusing because the symptom appears far abov
 |Port exhaustion|4|New connections fail|Reuse connections|
 |Expired certificate|Above 4|Handshake errors|Renew and automate|
 First, ask what changed. Second, find the lowest layer that shows an error. Third, fix that one before touching anything above it.
-==A fault in a low layer shows up as many different symptoms higher up.== For example, a lossy link can look like a slow database, a broken API and a stuck upload at once.
+==A fault in a low layer shows up as many different symptoms higher up.== For example, one lossy link can look like a slow database and a stuck upload.
 In other words, several alarms at the same moment often share one cause lower down.
 ## 17
 Beginners usually learn the model as a list and stop there. That is, the list is useful only when tied to real faults.

@@ -1,11 +1,11 @@
 TITLE: 0.0.8 IPv4 Addressing: Binary, Subnet Masks, CIDR and Subnetting
 SUB: Networking, Beginner to intermediate. How an address says which network a machine is in, and how to divide a network.
 ## 1
-In real life: an IPv4 address is a setting stored by the operating system for each network interface, and routers hold tables of address blocks in their memory [1].
+In real life: an IPv4 address is a setting stored by the operating system for each network interface, and routers hold tables of address blocks in their memory [1]. In short, it is a setting used by software.
 A network card has a MAC address, but that address says nothing about where the card is. That is, a list of MAC addresses cannot be summarised. Every device would need its own line in every router on Earth.
 We need an address that has structure. By this I mean that part of the address should name the group, and the rest should name the member of the group.
 A postal address works like this. For example, the city comes first in the sorting, and the house number matters only when the letter has arrived in the right city.
-IPv4 gives each interface a 32-bit number. A subnet mask, or a prefix length, says how many of those bits name the network. ==An IPv4 address has a network part and a host part, and the prefix length marks the border.== In other words, two numbers together tell you who you are and where you belong.
+IPv4 gives each interface a 32-bit number. A subnet mask, or a prefix length, says how many of those bits name the network. ==An IPv4 address has a network part and a host part.== ==The prefix length marks the border.== In other words, two numbers together tell you who you are and where you belong.
 If you do not know this, you cannot design a cloud network. You may choose ranges that overlap with your office, leave too little room to grow, or open a database to the wrong group.
 Subnetting is the craft of cutting one block into smaller blocks. That is, you decide how many groups you need and how large each one must be.
 @cols d1 | A flat address and a structured address
@@ -42,13 +42,13 @@ Binary is counting with only two digits. Each place is worth twice the place to 
 For example, 192 is 128 plus 64, so it is written 11000000. That is, adding the values of the places with a 1 gives the number.
 An octet can therefore hold 0 to 255. In other words, a number such as 300 can never appear in an IPv4 address.
 ## 4
-In real life: your laptop normally receives its address, mask and gateway automatically from the router, and you can see them in the network settings or with a command such as ipconfig or ip addr [1].
+In real life: your laptop normally receives its address, mask and gateway automatically from the router. You can see them in the network settings or with a command such as ipconfig or ip addr [1].
 Why this matters so much: every virtual network, firewall rule and route in your system is written as address blocks. A wrong prefix can expose a service or cut two parts of the system off from each other. That is, a single digit after the slash has large effects.
 An IPv4 address is 32 bits long, so there are about 4.3 billion possible addresses [3]. People write it as four decimal numbers separated by dots, one for each octet.
 The prefix length is written after a slash. It counts the bits, starting from the left, that belong to the network. ==All addresses with the same prefix bits belong to the same block.== The remaining bits number the members inside it.
 The subnet mask shows the same thing in another form. It has ones for the network bits and zeros for the host bits. A /24 mask is 255.255.255.0, and a /26 mask is 255.255.255.192.
 To find the network address, the machine performs a bitwise AND of the address and the mask. By this I mean that a result bit is 1 only when both input bits are 1. For 192.168.10.77 with /26, the last octet is 77, which is 01001101. The mask octet is 192, which is 11000000. The AND gives 01000000, which is 64. So the network is 192.168.10.64/26.
-The size of a block is 2 to the power of the host bits. A /26 has 6 host bits, so it holds 64 addresses. ==In an ordinary subnet the first address names the network and the last is the broadcast, so usable hosts are the size minus two.== A /26 therefore has 62 usable addresses.
+The size of a block is 2 to the power of the host bits. A /26 has 6 host bits, so it holds 64 addresses. ==In an ordinary subnet the first address names the network and the last is the broadcast.== Usable hosts are therefore the size minus two. A /26 therefore has 62 usable addresses.
 A machine uses this to decide where to send a packet. If the destination is inside its own block, it delivers directly on the local link. If not, it sends the packet to its default gateway. ==The mask is how a host decides between local delivery and the gateway.== A wrong mask therefore causes strange faults, where some addresses work and others do not.
 Some ranges have special meanings [4]. The private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. They may be reused inside any organisation and are not routed on the public Internet. The block 127.0.0.0/8 is loopback, which means the machine itself. The block 169.254.0.0/16 is link-local, often seen when a device failed to get an address.
 In the early Internet, addresses were divided into fixed classes of size /8, /16 and /24. This wasted huge numbers of addresses. CIDR replaced it, allowing any prefix length [5].
@@ -238,6 +238,14 @@ for net, need in nets.items():
 print("plan is valid")
 ```
 A negative test is useful too. Add an overlapping block such as 10.0.0.64/26 and confirm that the first assertion fails.
+@layers d13f | How each failure shows up and what to do
+  Wrong mask on one host: Some neighbours unreachable; Match mask to the subnet plan
+  Duplicate address: Connection drops at random; Find both owners and change one
+  Overlapping networks: VPN up but traffic fails; Renumber or translate addresses
+  Subnet full: New machines get no address; Add a subnet or enlarge the plan
+  Missing route: One direction works; Add the route on both sides
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, wrong mask on one host shows as "some neighbours unreachable", and the answer is to match mask to the subnet plan. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Several refinements appear once you manage larger networks. That is, the same rules with more care.
 A /31 block has two addresses and may be used on a link between two routers, with no network or broadcast address. This saves space on many links [7].
@@ -248,8 +256,14 @@ For large estates, teams use IP address management (IPAM) tools that record who 
 Planning hierarchically helps summarisation. For example, give each region a /12 or /16 and cut environments inside it in the same pattern everywhere.
 ==A predictable numbering scheme is documentation that never goes out of date.== That is, an engineer can read an address and know the region and environment.
 The long term answer to scarcity is IPv6, whose addresses are 128 bits long. It is covered in its own note.
+@cols d14f | Special address blocks
+  /31 link: two addresses; router to router; saves space
+  /32 single host: one address; loopbacks; exact rules
+  Anycast: one address in many places; users reach a near copy
+  how: Read each column on its own, then compare them.
+  desc: The three columns are three uses of addressing. First, a /31 joins two routers. Second, a /32 names exactly one address. Third, anycast shares one address between sites. Without it: you would waste space or write vague rules. Takeaway: the block size follows the job.
 ## 15
-IP stands for Internet Protocol, and v4 is its fourth version. That is, it is the version that carried the Internet to the whole world.
+IP stands for Internet Protocol, and v4 is its fourth version. That is, it is the version that carried the Internet to the whole world. The name IPv4 refers to the protocol specified in RFC 791 in 1981.
 CIDR means Classless Inter-Domain Routing, because it dropped the old classes. A mask is so called because it hides the host bits and lets the network bits show through.
 |Year|What happened|Who or source|
 |1981|IPv4 published|RFC 791, J. Postel [3]|

@@ -223,6 +223,29 @@
    ]
   },
   {
+   "note": "0.0.10",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Idle entry removed: Errors after quiet periods; Keepalives or reconnect",
+    "Ports exhausted: New connections fail, old work; Pool connections, add addresses",
+    "Missing forwarding rule: Outside cannot connect; Add a narrow rule",
+    "Too wide forwarding: Unexpected exposure; Remove or restrict it",
+    "Two layers of translation: Inbound never works; Use a relay or public address"
+   ]
+  },
+  {
+   "note": "0.0.10",
+   "key": "d14f",
+   "kind": "cols",
+   "title": "When a direct path works and when it needs help",
+   "data": [
+    "Direct path: both translators keep one public port; peers learn it from a helper; traffic flows peer to peer",
+    "Relay path: a translator picks a new port each time; the direct try fails; a TURN relay carries the traffic"
+   ]
+  },
+  {
    "note": "0.0.11",
    "key": "d1",
    "kind": "cols",
@@ -350,6 +373,28 @@
    "title": "The loop inside the function",
    "data": [
     "Data left > Take up to the room > Record offset > More left > Stop when none"
+   ]
+  },
+  {
+   "note": "0.0.11",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Warning filtered: Large transfers hang; Allow the ICMP type, clamp MSS",
+    "Tunnel MTU too high: Some sites load partly; Lower the tunnel MTU",
+    "Fragments dropped by firewall: Big UDP replies lost; Use smaller messages or TCP",
+    "TTL too low: Far hosts unreachable; Check the setting",
+    "Routing loop: TTL exceeded messages; Fix the routes"
+   ]
+  },
+  {
+   "note": "0.0.11",
+   "key": "d14f",
+   "kind": "flow",
+   "title": "Fixing a tunnel that carries packets too large",
+   "data": [
+    "Note every MTU > Subtract tunnel headers > Raise the underlay or lower the inner > Clamp the MSS > Test a large transfer"
    ]
   },
   {
@@ -484,6 +529,28 @@
    ]
   },
   {
+   "note": "0.0.12",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "ICMPv6 blocked: No addresses or hanging transfers; Allow the required types",
+    "Firewall only for IPv4: Service open on IPv6; Add matching rules",
+    "No route to the prefix: Public address but no reach; Check provider and routes",
+    "Rogue router advertisement: Wrong gateway; Router advertisement guard",
+    "Short database column: Addresses cut off; Store the full length"
+   ]
+  },
+  {
+   "note": "0.0.12",
+   "key": "d14f",
+   "kind": "flow",
+   "title": "An IPv6-only client reaching an IPv4-only server",
+   "data": [
+    "IPv6 client > DNS64 resolver > NAT64 gateway > IPv4 server"
+   ]
+  },
+  {
    "note": "0.0.13",
    "key": "d1",
    "kind": "cols",
@@ -608,6 +675,28 @@
    "title": "The steps of the shortest path code",
    "data": [
     "Start at A > Take nearest node > Try its neighbours > Keep cheaper paths > Repeat"
+   ]
+  },
+  {
+   "note": "0.0.13",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Missing return route: One-way traffic; Add route on the far side",
+    "Wrong filter: Routes leaked or blocked; Correct the policy, review",
+    "Route hijack: Traffic goes elsewhere; Report, use origin validation",
+    "Routing loop: TTL exceeded replies; Fix conflicting routes",
+    "Flapping link: Repeated recalculation; Damp or repair the link"
+   ]
+  },
+  {
+   "note": "0.0.13",
+   "key": "d14f",
+   "kind": "flow",
+   "title": "Changing routing safely",
+   "data": [
+    "Sign your blocks > Change one small step > Watch how others see you > Keep a separate way in"
    ]
   },
   {
@@ -1502,6 +1591,30 @@
    ]
   },
   {
+   "note": "0.0.7",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Channel crowded: Speed drops at busy hours; Change channel or band",
+    "Weak signal: Frequent retries; Move or add an access point",
+    "Network switch: Requests hang or fail; Short timeouts and safe retry",
+    "Captive portal: App gets a login page instead of data; Detect and tell the user",
+    "Old security setting: Network easy to attack; Move to WPA3 or WPA2 with a strong password"
+   ]
+  },
+  {
+   "note": "0.0.7",
+   "key": "d14f",
+   "kind": "layers",
+   "title": "What 5G is meant for",
+   "data": [
+    "More data: faster phones; video",
+    "Short delay: control systems; quick reply",
+    "Many devices: sensors; meters"
+   ]
+  },
+  {
    "note": "0.0.8",
    "key": "d1",
    "kind": "cols",
@@ -1630,6 +1743,30 @@
    "title": "Checking a subnet answer",
    "data": [
     "Work it out by hand > Run the script > Compare > Explain any difference"
+   ]
+  },
+  {
+   "note": "0.0.8",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Wrong mask on one host: Some neighbours unreachable; Match mask to the subnet plan",
+    "Duplicate address: Connection drops at random; Find both owners and change one",
+    "Overlapping networks: VPN up but traffic fails; Renumber or translate addresses",
+    "Subnet full: New machines get no address; Add a subnet or enlarge the plan",
+    "Missing route: One direction works; Add the route on both sides"
+   ]
+  },
+  {
+   "note": "0.0.8",
+   "key": "d14f",
+   "kind": "cols",
+   "title": "Special address blocks",
+   "data": [
+    "/31 link: two addresses; router to router; saves space",
+    "/32 single host: one address; loopbacks; exact rules",
+    "Anycast: one address in many places; users reach a near copy"
    ]
   },
   {
@@ -1766,6 +1903,28 @@
    "title": "Cache first, broadcast second",
    "data": [
     "Need a MAC > Check the cache > Broadcast only if missing > Store the answer > Send the frame"
+   ]
+  },
+  {
+   "note": "0.0.9",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "DHCP server down: 169.254 address; Restart service, check relay",
+    "Address pool full: New devices fail, old ones work; Enlarge pool or shorten lease",
+    "Two DHCP servers: Random wrong settings; Find and remove the rogue one",
+    "Wrong gateway: Local works, outside fails; Correct the setting",
+    "Duplicate address: Connection flaps; Find both and change one"
+   ]
+  },
+  {
+   "note": "0.0.9",
+   "key": "d14f",
+   "kind": "flow",
+   "title": "How a relay serves a second network",
+   "data": [
+    "Client broadcasts > Relay marks the subnet > Server picks the pool > Offer returns"
    ]
   },
   {
@@ -1906,6 +2065,29 @@
    ]
   },
   {
+   "note": "0.1.1",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Wrong record: Users reach the wrong server; Fix and lower TTL early next time",
+    "Expired domain: Everything fails at once; Auto-renew and monitor",
+    "Authoritative outage: New lookups fail; Use independent servers",
+    "Resolver attack or fault: Users cannot resolve; Offer fallback resolvers",
+    "Stale client cache: Old address used; Re-resolve on reconnect"
+   ]
+  },
+  {
+   "note": "0.1.1",
+   "key": "d14f",
+   "kind": "star",
+   "title": "Ways DNS is used at scale",
+   "data": [
+    "center: DNS answer",
+    "leaves: Anycast resolver; Split-horizon view; HTTPS record; Service discovery"
+   ]
+  },
+  {
    "note": "0.10",
    "key": "d1",
    "kind": "cols",
@@ -2039,6 +2221,28 @@
    ]
   },
   {
+   "note": "0.10",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Huge buffers added: Delay grows under load; Measure latency, shrink",
+    "Offloads turned off blindly: Processor load rises; Change one, compare",
+    "Settings copied from a blog: No gain or harm; Test on your own load",
+    "All interrupts on one core: One hot core; Spread queues",
+    "No baseline: Cannot tell if better; Measure first"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "d14f",
+   "kind": "flow",
+   "title": "The order of production tuning",
+   "data": [
+    "Fix the application > Read drop counters > Change one setting > Measure again > Keep or roll back"
+   ]
+  },
+  {
    "note": "0.11",
    "key": "d1",
    "kind": "cols",
@@ -2168,6 +2372,28 @@
    "title": "What the hash does",
    "data": [
     "Five flow values > Hash > Number modulo paths > Chosen path"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Wrong change pushed to all switches: Wide outage; Stage changes, roll back",
+    "Large flow pinned to one path: Hot link; Spread or reschedule",
+    "Silent packet loss on one link: Random errors; Test each path actively",
+    "Controller unavailable: No changes possible; Keep forwarding independent",
+    "Shared duct for two links: Both fail together; Verify physical diversity"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d14f",
+   "kind": "flow",
+   "title": "Operating a fabric from intended state",
+   "data": [
+    "State the intent > Generate device settings > Apply by tool > Measure the switches > Alert on change"
    ]
   },
   {
@@ -2304,6 +2530,28 @@
    ]
   },
   {
+   "note": "0.12",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Bad config pushed everywhere: Global outage; Stage and verify changes",
+    "Management network shares the failed path: Cannot reach your own gear; Keep separate access",
+    "Retry storm: Recovery fails repeatedly; Back off with random delay",
+    "Single DNS provider: All names fail; Add a second",
+    "Failover never tested: It does not work; Drill regularly"
+   ]
+  },
+  {
+   "note": "0.12",
+   "key": "d14f",
+   "kind": "flow",
+   "title": "Habits that limit a wide outage",
+   "data": [
+    "Register route origins > Watch from outside > Change in small steps > Drill a region loss > Review and share"
+   ]
+  },
+  {
    "note": "0.13",
    "key": "d1",
    "kind": "cols",
@@ -2430,6 +2678,28 @@
    "title": "What the forecast does",
    "data": [
     "Current peak > Apply growth > Compare with limit > Count months"
+   ]
+  },
+  {
+   "note": "0.13",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Bad template applied everywhere: Mass outage; Stages and automatic rollback",
+    "Secrets stored in the repository: Credential leak; Use a secret store",
+    "Alert storm: Real alert buried; Group and suppress",
+    "Monitoring fails quietly: No alerts at all; Alert on missing data",
+    "Forecast from one odd month: Wrong purchase; Use a longer history"
+   ]
+  },
+  {
+   "note": "0.13",
+   "key": "d14f",
+   "kind": "flow",
+   "title": "The operations improvement loop",
+   "data": [
+    "Alert fires > Runbook step > Fix > Review the alert > Tune or remove"
    ]
   },
   {
@@ -2562,6 +2832,30 @@
    "title": "The order of the echo program",
    "data": [
     "Listen > Connect > Accept > Send and echo > Close"
+   ]
+  },
+  {
+   "note": "0.2.1",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Server down: Connection refused; Retry with backoff",
+    "Silent network: Timeout; Set and respect timeouts",
+    "Peer closed early: Empty read; Treat as end, not as data",
+    "Partial read: Half a message; Read until the length is met",
+    "Leak of sockets: Too many open files; Always close, use with blocks"
+   ]
+  },
+  {
+   "note": "0.2.1",
+   "key": "d14f",
+   "kind": "cols",
+   "title": "Settings that change how a connection behaves",
+   "data": [
+    "Small writes: Nagle groups them; TCP_NODELAY sends at once",
+    "Quiet peer: keepalive probes; set your own interval",
+    "Lost segment: later bytes wait; QUIC separates streams"
    ]
   },
   {
@@ -2700,6 +2994,28 @@
    ]
   },
   {
+   "note": "0.2.2",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Random loss on a path: Low speed, retransmits; Fix the link or change the path",
+    "Huge buffers in routers: High delay under load; Active queue management",
+    "Receiver reads slowly: Zero window; Speed up the consumer",
+    "Timer set too short by app: Early failures; Allow for real round trips",
+    "Retries layered on retries: Traffic multiplies; Retry in one place only"
+   ]
+  },
+  {
+   "note": "0.2.2",
+   "key": "d14f",
+   "kind": "flow",
+   "title": "Checking whether a buffer is the limit",
+   "data": [
+    "Record round trip and loss > Compute bandwidth times delay > Compare with the window > Tune or look elsewhere"
+   ]
+  },
+  {
    "note": "0.2.3",
    "key": "d1",
    "kind": "cols",
@@ -2831,6 +3147,28 @@
    "title": "What the demo proves",
    "data": [
     "A connects first > B speaks first > Loop serves B > Then serves A > Both close"
+   ]
+  },
+  {
+   "note": "0.2.3",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Forgetting to close: Too many open files; Use with blocks",
+    "One recv assumed to be one message: Cut messages; Frame and loop",
+    "No timeout: Stuck threads; Set timeouts",
+    "Unbounded buffers: Memory climbs; Limit and apply backpressure",
+    "Ignoring partial send: Lost data; sendall or write queue"
+   ]
+  },
+  {
+   "note": "0.2.3",
+   "key": "d14f",
+   "kind": "flow",
+   "title": "A graceful shutdown",
+   "data": [
+    "Stop accepting > Finish current requests > Drain send queues > Close sockets > Exit"
    ]
   },
   {
@@ -2971,6 +3309,28 @@
    ]
   },
   {
+   "note": "0.3.1",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Certificate expired: Every client fails; Automate renewal and alert",
+    "Name mismatch: Warning for that name; Issue for the right names",
+    "Missing intermediate: Some clients fail; Send the full chain",
+    "Key leaked: Impersonation risk; Revoke, reissue, rotate",
+    "Checks disabled in code: Silent exposure; Turn them back on"
+   ]
+  },
+  {
+   "note": "0.3.1",
+   "key": "d14f",
+   "kind": "flow",
+   "title": "Automated certificate issue with ACME",
+   "data": [
+    "Server asks for a certificate > Authority sends a challenge > Server proves control > Certificate issued > Renew before expiry"
+   ]
+  },
+  {
    "note": "0.3.2",
    "key": "d1",
    "kind": "cols",
@@ -3101,6 +3461,30 @@
    "title": "What the demo exchanges",
    "data": [
     "Start server > Client GET > Server replies > Client reads > Stop"
+   ]
+  },
+  {
+   "note": "0.3.2",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Plain protocol with passwords: Credentials exposed; Use TLS or SSH",
+    "Blind retry of a POST: Duplicate orders; Use an idempotency key",
+    "FTP behind translation: Data channel fails; Use SFTP or passive mode",
+    "Clock drift: Certificates seem wrong; Run NTP",
+    "Unlimited message size: Memory pressure; Set limits"
+   ]
+  },
+  {
+   "note": "0.3.2",
+   "key": "d14f",
+   "kind": "cols",
+   "title": "Three MQTT delivery levels",
+   "data": [
+    "At most once: sent one time; may be lost; lowest cost",
+    "At least once: confirmed; may repeat; receiver tolerates copies",
+    "Exactly once: extra exchange; no repeat on that link; highest cost"
    ]
   },
   {
@@ -3243,6 +3627,30 @@
    ]
   },
   {
+   "note": "0.4.1",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Private data cached: Users see others' data; Mark private, purge, review",
+    "Stale content: Old version shown; Version names, purge",
+    "Origin exposed: Attacks bypass the edge; Allow only the edge",
+    "Provider outage: Site unreachable; Have a fallback plan",
+    "Too strict filtering: Real users blocked; Watch and tune rules"
+   ]
+  },
+  {
+   "note": "0.4.1",
+   "key": "d14f",
+   "kind": "layers",
+   "title": "Defence in layers at the edge",
+   "data": [
+    "Network: filtering; capacity",
+    "Requests: rate limits; application rules",
+    "Readiness: written plan; practice"
+   ]
+  },
+  {
    "note": "0.4.2",
    "key": "d1",
    "kind": "cols",
@@ -3378,6 +3786,28 @@
    ]
   },
   {
+   "note": "0.4.2",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Rule too wide: Nothing, until abused; Narrow the source",
+    "Rule too narrow: Broken service; Add the exact path",
+    "Stale access: Former staff still connect; Remove accounts and keys",
+    "Shared VPN account: No accountability; One identity per person",
+    "Trust in NAT: Unexpected exposure; Add real rules"
+   ]
+  },
+  {
+   "note": "0.4.2",
+   "key": "d14f",
+   "kind": "flow",
+   "title": "A Zero Trust access decision",
+   "data": [
+    "User signs in > Device is checked > Policy for this app > Short-lived access > Logged"
+   ]
+  },
+  {
    "note": "0.5.1",
    "key": "d1",
    "kind": "cols",
@@ -3507,6 +3937,28 @@
    ]
   },
   {
+   "note": "0.5.1",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Testing from one place: Good results, unhappy users; Test from user regions",
+    "Trusting averages: Hidden slow group; Track percentiles",
+    "Many changes at once: Unknown cause; Change one thing",
+    "Load test on production: Outage; Use a test environment",
+    "Tuning without a baseline: No way to compare; Record before"
+   ]
+  },
+  {
+   "note": "0.5.1",
+   "key": "d14f",
+   "kind": "flow",
+   "title": "Setting a goal before tuning",
+   "data": [
+    "Choose the percentile > Choose the place > Set the target > Change one thing > Stop at the goal"
+   ]
+  },
+  {
    "note": "0.6.1",
    "key": "d1",
    "kind": "cols",
@@ -3633,6 +4085,29 @@
    "title": "What the timing shows",
    "data": [
     "Start > Connected > Send > Reply received > Split the total"
+   ]
+  },
+  {
+   "note": "0.6.1",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Ping blocked: Host seems down; Try the real port",
+    "Capture too large: Disk fills; Filter and limit size",
+    "Sensitive data saved: Exposure risk; Restrict and delete",
+    "Test floods service: Outage; Get permission, rate limit",
+    "Wrong clock: Confusing order; Sync time first"
+   ]
+  },
+  {
+   "note": "0.6.1",
+   "key": "d14f",
+   "kind": "star",
+   "title": "No single tool sees everything",
+   "data": [
+    "center: The truth",
+    "leaves: Logs; Metrics; Traces; Packet captures; Flow records"
    ]
   },
   {
@@ -3766,6 +4241,28 @@
    "title": "What the search does",
    "data": [
     "Test the middle > Keep the failing half > Repeat > Find first break"
+   ]
+  },
+  {
+   "note": "0.6.2",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Many changes at once: Nobody knows what helped; One change, note it",
+    "Fixing without evidence: Fault returns; Prove the cause first",
+    "Losing logs by restart: No evidence; Save logs first",
+    "No rollback plan: Change makes it worse; Plan undo before change",
+    "Everyone testing: Noise and load; One lead, clear tasks"
+   ]
+  },
+  {
+   "note": "0.6.2",
+   "key": "d14f",
+   "kind": "flow",
+   "title": "From incident to lasting change",
+   "data": [
+    "Incident > Blameless review > Action with owner and date > Share with teams > Check for repeats"
    ]
   },
   {
@@ -3903,6 +4400,30 @@
    ]
   },
   {
+   "note": "0.7",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Data shorter than the header: Unpack error; Check length first",
+    "Offset below five: Impossible header; Reject the segment",
+    "Length field larger than data: Truncated datagram; Reject it",
+    "Unexpected options: Wrong data start; Use the offset, not a fixed 20",
+    "Bad checksum: Damaged bytes; Drop it"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d14f",
+   "kind": "layers",
+   "title": "Which record answers which question",
+   "data": [
+    "Flow log: addresses; ports",
+    "Proxy log: paths; status codes",
+    "Capture: headers; unencrypted data"
+   ]
+  },
+  {
    "note": "0.8",
    "key": "d1",
    "kind": "cols",
@@ -4037,6 +4558,28 @@
    ]
   },
   {
+   "note": "0.8",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Database port published to the world: Unexpected logins; Remove the mapping",
+    "No network policy: Any pod reaches any pod; Start with default deny",
+    "Address ranges overlap the office network: Some hosts unreachable; Pick a different range",
+    "Name server overloaded: Slow or failed lookups; Cache and scale it",
+    "Old addresses hard coded: Breaks after restart; Use service names"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "d14f",
+   "kind": "flow",
+   "title": "Tightening a cluster network",
+   "data": [
+    "Deny all by default > Allow the drawn paths > Allow name lookups > Try a forbidden connection"
+   ]
+  },
+  {
    "note": "0.9",
    "key": "d1",
    "kind": "cols",
@@ -4166,6 +4709,28 @@
    "title": "What the check does",
    "data": [
     "List ranges > Compare pairs > Report overlaps > Fix before creating"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Port open to 0.0.0.0/0: Constant login attempts; Narrow the source",
+    "One NAT gateway for all zones: Outage with that zone; One per zone",
+    "Overlapping ranges: Peering refused; Renumber or use private endpoints",
+    "Public database: Data exposed; Remove public access",
+    "Traffic through NAT to storage: High bill; Use a private endpoint"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "d14f",
+   "kind": "flow",
+   "title": "A reviewed network change",
+   "data": [
+    "Edit the code > Second person reviews > Apply by pipeline > Record it > Test from outside"
    ]
   }
  ]

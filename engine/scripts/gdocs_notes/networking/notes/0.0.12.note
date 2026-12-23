@@ -226,6 +226,14 @@ print("compare addresses as values, not text")
 The second assertion is the negative case. For example, a text comparison would wrongly treat the first pair as different.
 Start the diagnosis from a machine that has working IPv6. For example, a laptop on a mobile hotspot often has it while the office network does not. In other words, a test from an IPv4-only desk can never prove that the IPv6 path works, so choose the test point before you trust the result.
 Keep monitoring on both versions, and alert on each separately, so that fallback cannot hide an outage.
+@layers d13f | How each failure shows up and what to do
+  ICMPv6 blocked: No addresses or hanging transfers; Allow the required types
+  Firewall only for IPv4: Service open on IPv6; Add matching rules
+  No route to the prefix: Public address but no reach; Check provider and routes
+  Rogue router advertisement: Wrong gateway; Router advertisement guard
+  Short database column: Addresses cut off; Store the full length
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, icmpv6 blocked shows as "no addresses or hanging transfers", and the answer is to allow the required types. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Larger deployments add several techniques. That is, more ways to live with both versions.
 NAT64 with DNS64 lets an IPv6-only client reach an IPv4-only server. The resolver invents an IPv6 address for the server, and a gateway translates [15]. In other words, the old site is wrapped to look new.
@@ -234,8 +242,12 @@ Address planning still matters. A provider commonly gives a home a /56 or /64 an
 Because there are so many addresses in a /64, scanning a whole subnet by trying every address is not practical. That does not replace a firewall.
 ==Hard-to-guess addresses are not a security control.== That is, a leaked address in a log or a DNS record can be attacked like any other.
 For privacy, temporary addresses reduce tracking, but they make logs harder to correlate. In other words, decide what your logs need and record more than the address, such as a user or session identifier.
+@flow d14f | An IPv6-only client reaching an IPv4-only server
+  IPv6 client > DNS64 resolver > NAT64 gateway > IPv4 server
+  how: Follow the arrows from the client to the server.
+  desc: The client has no IPv4 address. First, it asks the resolver for the server name. Second, the resolver builds an IPv6 address that stands for the server. Third, the gateway translates the packets. Without it: the old server would be unreachable. Takeaway: translation buys time while the old protocol remains.
 ## 15
-IPv6 means Internet Protocol version 6. Version 5 was used for an experimental protocol, so the next number was six.
+IPv6 means Internet Protocol version 6. Version 5 was used for an experimental protocol, so the next number was six. The name IPv6 was settled in the 1990s, and RFC 2460 specified it in 1998.
 |Year|What happened|Who or source|
 |1995|First IPv6 specification|RFC 1883|
 |1998|Revised specification|RFC 2460|

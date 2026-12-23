@@ -250,6 +250,14 @@ print("policy holds")
 If someone later switches checking off, this test fails and tells the team before users are exposed. Run it on every change, together with a check of expiry dates.
 Think of the whole life of a certificate, not only the day you install it. For example, someone must request it, deploy it, watch its date, renew it and remove the old key. In other words, each of these steps needs a named owner and an alert, because a forgotten step is the usual cause of an outage.
 A short written runbook helps the person on call. That is, it should say where each certificate lives and how to replace it quickly.
+@layers d13f | How each failure shows up and what to do
+  Certificate expired: Every client fails; Automate renewal and alert
+  Name mismatch: Warning for that name; Issue for the right names
+  Missing intermediate: Some clients fail; Send the full chain
+  Key leaked: Impersonation risk; Revoke, reissue, rotate
+  Checks disabled in code: Silent exposure; Turn them back on
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, certificate expired shows as "every client fails", and the answer is to automate renewal and alert. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Larger systems add more tools. That is, the same ideas managed at scale.
 Certificate Transparency logs record issued certificates publicly, so a domain owner can notice one they did not request [8].
@@ -260,8 +268,12 @@ Hardware security modules and cloud key services hold private keys so that they 
 ==Encryption in transit does not protect data once it reaches the server.== That is, access control and encryption at rest are still needed.
 Some organisations inspect TLS traffic with a proxy that installs its own root on company machines. In other words, trust on such a machine includes the company, and applications that pin certificates may fail there.
 Newer work adds key exchange methods designed to resist future quantum computers, and several libraries already offer them.
+@flow d14f | Automated certificate issue with ACME
+  Server asks for a certificate > Authority sends a challenge > Server proves control > Certificate issued > Renew before expiry
+  how: Read the five steps in order.
+  desc: A server and an authority talk. First, the server asks. Second, the authority sets a test. Third, the server passes it. Fourth, the certificate arrives. Fifth, the cycle repeats before the end date. Without it: certificates expire when people forget. Takeaway: automate renewal.
 ## 15
-TLS is the standard successor of SSL, the Secure Sockets Layer from Netscape. The word transport says that it protects data carried by a transport such as TCP.
+TLS is the standard successor of SSL, the Secure Sockets Layer from Netscape. The word transport says that it protects data carried by a transport such as TCP. The name TLS first appeared in 1999, in RFC 2246.
 |Year|What happened|Who or source|
 |1976|Public key idea published|W. Diffie and M. Hellman|
 |1995|SSL used on the web|Netscape|

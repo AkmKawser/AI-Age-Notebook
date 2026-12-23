@@ -8,7 +8,7 @@ The second problem is a slow receiver. A fast server can send far quicker than a
 The third problem is the shared network. In other words, if every sender pushed as hard as possible, queues would overflow, everyone would resend, and useful traffic would fall toward zero. This happened on the early Internet and was called congestion collapse [2].
 TCP answers with three tools. By this I mean retransmission for loss, flow control for the receiver and congestion control for the network.
 ==TCP sends no faster than both the receiver and the network can bear.== That is, two separate limits apply at every moment.
-If you do not understand it, you cannot explain why a transfer over a long link is slow although the line is fast, or why one lost packet stalls a page.
+If you do not understand it, you cannot explain why a fast long link gives a slow transfer. Nor can you explain why one lost packet stalls a page.
 @cols d1 | Two different limits
   Receiver limit: told by the receiver; protects one machine; called flow control; shown as the window
   Network limit: guessed by the sender; protects the path; called congestion control; changes with loss
@@ -130,7 +130,7 @@ Step 1: the sender may have 64 KB unconfirmed.
 Step 2: it sends those bytes and must then wait.
 Step 3: after 100 ms the first confirmations return and more may be sent.
 Step 4: in one second this happens ten times, so about 640 KB is moved.
-Step 5: that is about 5 Mbit/s, even on a 1 Gbit/s line. ==To fill a fast long path, the window must be at least the bandwidth times the round trip time.== That is, 1 Gbit/s with 100 ms needs about 12.5 MB in flight.
+Step 5: that is about 5 Mbit/s, even on a 1 Gbit/s line. ==To fill a fast long path, the window must be at least bandwidth times round trip time.== That is, 1 Gbit/s with 100 ms needs about 12.5 MB in flight.
 For example, this is why a backup across continents can crawl on a fast circuit.
 @cols d8 | A small window against a large one
   64 KB window: waits often; about 5 Mbit/s; line mostly idle; any speed of line
@@ -172,7 +172,7 @@ Second, the receive buffer holds bytes until the program reads them, and its fre
 Third, the kernel updates its estimate of the round trip time and its variation to set the timer [4].
 Fourth, the congestion algorithm, such as CUBIC on many Linux systems, decides how the window grows [9].
 Fifth, newer algorithms such as BBR estimate the path's bandwidth and delay instead of waiting for loss [10].
-==Loss-based algorithms treat a dropped packet as a sign of congestion, even when the cause is a noisy radio link.== That is, they may slow down on wireless although the path is not full.
+==Loss-based algorithms treat a dropped packet as a sign of congestion.== They do so even when the cause is a noisy radio link. That is, they may slow down on wireless although the path is not full.
 For example, this is one reason different algorithms behave differently on mobile networks.
 Explicit Congestion Notification lets routers mark packets instead of dropping them, when both ends support it [11].
 @flow d10 | One acknowledgement, several updates
@@ -225,7 +225,7 @@ Reliability tools can also cause trouble when misused. That is, know the failure
 |Receiver reads slowly|Zero window|Speed up the consumer|
 |Timer set too short by app|Early failures|Allow for real round trips|
 |Retries layered on retries|Traffic multiplies|Retry in one place only|
-==Very large buffers can hide congestion and add seconds of delay, a problem called bufferbloat.== That is, packets wait in a long queue instead of being dropped, so the sender never gets the signal to slow down [12].
+==Very large buffers can hide congestion and add seconds of delay, a problem called bufferbloat.== That is, packets wait in a long queue instead of being dropped. The sender never gets the signal to slow down [12].
 Application retries on top of TCP can multiply load during an outage, so use backoff with random spread and limit the number of attempts. For example, three layers that each retry three times can create many times the original traffic.
 You can test the backoff logic without any network.
 ```
@@ -240,6 +240,14 @@ print("backoff is capped")
 ```
 The last two assertions are the edge cases: no attempts, and a very long series that must stay under the cap.
 Decide the limit before an outage happens. For example, allow three attempts, double the wait each time and add a random spread. In other words, many clients will not all return at the same moment.
+@layers d13f | How each failure shows up and what to do
+  Random loss on a path: Low speed, retransmits; Fix the link or change the path
+  Huge buffers in routers: High delay under load; Active queue management
+  Receiver reads slowly: Zero window; Speed up the consumer
+  Timer set too short by app: Early failures; Allow for real round trips
+  Retries layered on retries: Traffic multiplies; Retry in one place only
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, random loss on a path shows as "low speed, retransmits", and the answer is to fix the link or change the path. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Several finer points appear when you tune real systems. That is, the same mechanisms under closer control.
 A connection that has been idle may have its congestion window reduced before the next burst, since the path may have changed. In other words, reused connections are not always fully warm.
@@ -249,6 +257,10 @@ Parallel connections can raise speed by taking a larger share of a queue. That i
 ==Tuning buffers helps only when the buffer is the limit.== That is, a lossy path will not be fixed by more memory.
 QUIC runs congestion control in the application's own library, which allows faster change than waiting for operating system updates [13].
 Whatever you change, record the measurement before and after, under the same load. For example, note the round trip time, the loss rate and the throughput.
+@flow d14f | Checking whether a buffer is the limit
+  Record round trip and loss > Compute bandwidth times delay > Compare with the window > Tune or look elsewhere
+  how: Follow the numbered arrows.
+  desc: This is the check before tuning. First, measure delay and loss. Second, work out how much data the path can hold. Third, compare that with the window. Fourth, tune only if the window is smaller. Without it: memory is added to a lossy path for nothing. Takeaway: find the limit first.
 ## 15
 The names describe the jobs: flow control manages the flow to the receiver, and congestion control manages crowding in the network. Slow start is named after its small beginning.
 |Year|What happened|Who or source|

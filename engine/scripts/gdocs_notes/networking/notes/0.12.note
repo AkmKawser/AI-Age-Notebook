@@ -1,7 +1,7 @@
 TITLE: 0.12 Internet Scale: BGP Policy and Incidents, Global Load Balancing, RDMA and TCP Alternatives
 SUB: Networking, Master. How routes between networks are chosen, how they break and how traffic is steered worldwide.
 ## 1
-In real life: a single wrong announcement by one network has made large services unreachable for people far away [1].
+In real life: a single wrong announcement by one network has made large services unreachable for people far away [1]. The cause and the fix are in software on routers.
 The Internet is many independent networks that agree to exchange traffic. That is, nobody is in charge of the whole of it.
 The first problem is choosing paths between companies that have their own interests. For example, the shortest path may also be the most expensive one.
 The second problem is trust. In other words, routing was designed when the participants knew each other, so a mistaken or false announcement can be believed.
@@ -222,7 +222,15 @@ assert not safe(["203.0.113.0/24", "198.51.100.0/24"])
 assert not safe(["0.0.0.0/0"])
 print("only owned prefixes are announced")
 ```
-The last two assertions are the negative cases: an extra block and a default route are both refused. Both sample blocks are reserved for documentation. Run the check as part of every routing change, next to a review by a second person, so that a typing mistake is caught before any neighbour hears it. Keep the allowed list short, owned by named people and updated when addresses are added or returned, because an old list either blocks good changes or lets bad ones through without anyone noticing for a long time.
+The last two assertions are the negative cases: an extra block and a default route are both refused. Both sample blocks are reserved for documentation. Run the check as part of every routing change, next to a review by a second person, so that a typing mistake is caught before any neighbour hears it. Keep the allowed list short, owned by named people and updated when addresses change. An old list blocks good changes or lets bad ones through unnoticed.
+@layers d13f | How each failure shows up and what to do
+  Bad config pushed everywhere: Global outage; Stage and verify changes
+  Management network shares the failed path: Cannot reach your own gear; Keep separate access
+  Retry storm: Recovery fails repeatedly; Back off with random delay
+  Single DNS provider: All names fail; Add a second
+  Failover never tested: It does not work; Drill regularly
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, bad config pushed everywhere shows as "global outage", and the answer is to stage and verify changes. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Operating at global scale needs habits as well as tools. That is, routine care.
 Register your route origins with RPKI and keep the records current, so that others can reject false ones. Publish filters and contact details where operators look for them.
@@ -231,8 +239,12 @@ Change routing in small steps, with a way to revert that does not depend on the 
 ==Practise losing a whole region while everyone is awake.== That is, find the missing pieces in a drill rather than in a crisis.
 After an incident, write what happened, what was seen first and what would have shortened it.
 Share the lessons with your neighbours and provider, because routing problems rarely belong to one party, and keep the contact list tested. A phone number that nobody answers at night is not a contact, so try it now and then and update it when people move on.
+@flow d14f | Habits that limit a wide outage
+  Register route origins > Watch from outside > Change in small steps > Drill a region loss > Review and share
+  how: Read the boxes in numbered order.
+  desc: These are routine habits. First, record who may announce your blocks. Second, watch your routes from outside. Third, change little by little. Fourth, practise losing a region. Fifth, write down what you learned. Without it: the missing piece is found during a crisis. Takeaway: rehearse while everyone is awake.
 ## 15
-BGP has carried routes between networks since 1989, with version 4 adding support for classless blocks in the 1990s. That is, the core of Internet routing is old and still in service.
+BGP has carried routes between networks since 1989, with version 4 adding support for classless blocks in the 1990s. That is, the core of Internet routing is old and still in service. The name BGP means Border Gateway Protocol, and its current text dates from 2006 [4]. The route security infrastructure was described in 2012 [5], and QUIC in 2021 [6].
 |Year|What happened|Who or source|
 |1989|BGP first specified|RFC 1105|
 |1995|BGP version 4 with CIDR|RFC 1771|

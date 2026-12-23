@@ -7,7 +7,7 @@ Your home has perhaps fifteen devices, but your provider gives you one public ad
 The first part of the answer is to reuse addresses inside each building. Certain ranges are private, so every home may use the same numbers [2]. In other words, 192.168.1.10 exists in millions of places at once.
 That creates the second problem. A private address cannot be reached from the public Internet, and a reply sent to it would have nowhere to go. By this I mean that something at the border must rewrite the address on the way out and remember how to undo it.
 ==Network address translation rewrites addresses at a border so that private machines can use a public one.== That is, the Internet only ever sees the border's address.
-If you do not understand it, you will be puzzled when a server cannot be reached, when logs show the wrong client address, or when a connection dies after a quiet period.
+If you do not understand it, you will be puzzled when a server cannot be reached. The same is true when logs show the wrong client address or a quiet connection dies.
 @cols d1 | Without translation and with it
   Without: one public address per device; addresses run out; devices directly reachable; no table needed
   With: one public address shared; private ranges reused; inbound blocked by default; a translation table
@@ -45,7 +45,7 @@ A port is a 16-bit number, so it runs from 0 to 65535. For example, a web server
 A connection is identified by five things: protocol, source address, source port, destination address and destination port. In other words, changing the source port is enough to tell two connections apart.
 The source is who sent a packet and the destination is who it is for. That is, translation changes one or both.
 ## 4
-In real life: the router under your desk does this thousands of times a day, and a cloud NAT gateway does the same job for servers in a private subnet [4].
+In real life: the router under your desk does this thousands of times a day. A cloud NAT gateway does the same job for servers in a private subnet [4].
 Why this matters so much: it decides who can start a conversation with whom. A design that forgets translation may fail only in production, where servers sit behind gateways. That is, the same code behaves differently on each side of a border.
 The private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 [2]. Routers on the public Internet do not carry them. ==Private addresses may be reused everywhere because the public Internet never routes them.== This is why your laptop and a stranger's laptop can both be 192.168.1.10.
 Basic NAT maps one private address to one public address. This saves no addresses, but it hides and renumbers machines. The common form is port address translation, also called PAT or NAPT, where many private machines share one public address and are told apart by port numbers [5].
@@ -221,7 +221,7 @@ Translation failures can be hard to see. That is, the packet often just disappea
 |Missing forwarding rule|Outside cannot connect|Add a narrow rule|
 |Too wide forwarding|Unexpected exposure|Remove or restrict it|
 |Two layers of translation|Inbound never works|Use a relay or public address|
-==Port exhaustion happens when many connections go to the same destination from one public address.== That is, thousands of short connections to one database or API can use up the port numbers.
+==Port exhaustion happens when many connections go from one public address to one destination.== That is, thousands of short connections to one database or API can use up the port numbers.
 A connection pool keeps a small number of open connections and reuses them. In other words, it saves ports and time.
 Look for the fault at the border before blaming the server. For example, if a partner reports failures only at busy hours, count the connections from your public address to theirs. In other words, a limit that is never reached in testing can be reached in production.
 Test your retry logic as well, so that a broken connection does not create duplicate work.
@@ -247,16 +247,29 @@ assert len(calls) == 2
 print("reconnect works")
 ```
 A negative test should use a sender that always fails and confirm that the error is raised after three attempts.
+@layers d13f | How each failure shows up and what to do
+  Idle entry removed: Errors after quiet periods; Keepalives or reconnect
+  Ports exhausted: New connections fail, old work; Pool connections, add addresses
+  Missing forwarding rule: Outside cannot connect; Add a narrow rule
+  Too wide forwarding: Unexpected exposure; Remove or restrict it
+  Two layers of translation: Inbound never works; Use a relay or public address
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, idle entry removed shows as "errors after quiet periods", and the answer is to keepalives or reconnect. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Some advanced points appear in larger systems. That is, the same table with more care.
 Carrier-grade NAT places a second translation in the provider's network, using addresses from 100.64.0.0/10 [9]. A customer behind it cannot accept inbound connections even with a forwarding rule on their router.
 Hairpinning means an inside host reaching an inside server by its public address. The router must translate twice. Some devices do not support it, so internal names should resolve to private addresses.
 Behaviour differs between translators. Some keep the same public port for all destinations, while others choose a new port for each destination. That is why direct peer connections sometimes work on one network and not on another [10].
-==Peer to peer connections need a relay fallback, because not every translator allows a direct path.== In other words, plan for TURN in a calling product and budget for its bandwidth.
+==Peer to peer connections need a relay fallback.== Not every translator allows a direct path. In other words, plan for TURN in a calling product and budget for its bandwidth.
 IPv6 has enough addresses for every device, so it usually does not need translation. That does not make devices safe, and a firewall is still required.
 In cloud design, private endpoints let you reach provider services without passing through a NAT gateway, which can lower cost and exposure.
+@cols d14f | When a direct path works and when it needs help
+  Direct path: both translators keep one public port; peers learn it from a helper; traffic flows peer to peer
+  Relay path: a translator picks a new port each time; the direct try fails; a TURN relay carries the traffic
+  how: Read the left column, then the right column.
+  desc: Both columns start with two people behind translators. First, the left one succeeds because the public port stays the same. Second, the right one fails because the port changes. Third, a relay then carries the data. Without it: calls fail for some users only. Takeaway: always plan the relay.
 ## 15
-NAT stands for Network Address Translation, because it translates addresses between networks. PAT adds Port Address Translation, since ports are translated too.
+NAT stands for Network Address Translation, because it translates addresses between networks. PAT adds Port Address Translation, since ports are translated too. The name NAT was written down in 1994, in RFC 1631.
 The design was proposed as a short term answer to the shortage of addresses, and it became permanent.
 |Year|What happened|Who or source|
 |1994|NAT described|RFC 1631, Egevang and Francis [11]|

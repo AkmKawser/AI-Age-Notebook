@@ -1,7 +1,7 @@
 TITLE: 0.9 Cloud Networking: VPC, Subnets, Route Tables, Gateways, Peering and Private Link
 SUB: Networking, Advanced. Your own private network inside a provider, and the few doors you open in it.
 ## 1
-In real life: every cloud application lives in a virtual network that somebody designed, well or badly [1].
+In real life: every cloud application lives in a virtual network that somebody designed, well or badly [1]. A virtual network is software running on the provider's hardware.
 A virtual private cloud (VPC) is a private network that you define inside a cloud provider. That is, you choose its address range and its rules, and the provider runs the hardware.
 The first problem is exposure. For example, a database with a public address can be tried by anyone on the Internet.
 The second problem is separation. In other words, test systems, live systems and different teams should not be able to reach each other by accident.
@@ -44,7 +44,7 @@ An availability zone is one or more separate data centres in a region. In other 
 In real life: a standard three-tier layout with public, application and data subnets appears in most production designs [2].
 Why this matters so much: network choices are hard to change after data and services are running. That is, a small range chosen today can block growth next year.
 Choose a private address range from the reserved blocks and keep it from overlapping the ranges of offices and other networks you may connect. Divide it into subnets per zone and per purpose. In AWS, five addresses in each subnet are reserved, so a /24 gives 251 usable ones [3].
-==A subnet is public when its route table sends Internet traffic to an Internet gateway.== The name alone makes nothing public, and a machine there also needs a public address to be reached. A private subnet has no such route. If its machines need to fetch updates, their default route points to a NAT gateway that sits in a public subnet. The NAT gateway lets connections start from inside and refuses new ones from outside.
+==A subnet is public when its route table sends Internet traffic to an Internet gateway.==  The name alone makes nothing public, and a machine there also needs a public address to be reached. A private subnet has no such route. If its machines need to fetch updates, their default route points to a NAT gateway that sits in a public subnet. The NAT gateway lets connections start from inside and refuses new ones from outside.
 Two filters protect traffic. A security group is attached to a machine or interface, has allow rules only and is stateful (replies are allowed automatically). A network ACL works on a whole subnet, has allow and deny rules in numbered order and is stateless, so you must allow the replies too.
 ==Security groups can name other groups as their source.== That is, you can allow the database from the application group without listing any address.
 To reach a provider service privately, use an endpoint, which keeps the traffic off the public Internet. To join networks, use peering, a transit hub or a private connection.
@@ -222,13 +222,25 @@ assert not too_open({"source": "10.20.1.0/24", "port": 5432})
 print("rule guard holds")
 ```
 The last two assertions are the negative cases: public HTTPS and a private database rule are allowed through. Extend the port list to match your own systems. Run the guard in the pipeline so that a risky rule fails the build instead of reaching production, and review any exception with a second person before it is merged. Keep the exceptions few.
+@layers d13f | How each failure shows up and what to do
+  Port open to 0.0.0.0/0: Constant login attempts; Narrow the source
+  One NAT gateway for all zones: Outage with that zone; One per zone
+  Overlapping ranges: Peering refused; Renumber or use private endpoints
+  Public database: Data exposed; Remove public access
+  Traffic through NAT to storage: High bill; Use a private endpoint
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, port open to 0.0.0.0/0 shows as "constant login attempts", and the answer is to narrow the source. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Production networks add practices around the parts. That is, repeatable and observable.
 Define the network as code so that every change is reviewed and can be undone. For example, a reviewer can spot an open port before it exists.
 Turn on flow logs and keep them long enough to investigate incidents. Alert when a public address appears on something that should not have one.
 Use one NAT gateway per zone for resilience, and private endpoints for heavy traffic to provider services. Review the routes and rules on a schedule, because old rules linger after the service they served is gone.
-==Most cloud breaches start with a mistake in configuration, not a broken provider.== That is, under the shared responsibility model the provider secures the platform and you secure what you configure [6].
+==Most cloud breaches start with a configuration mistake, not a broken provider.== That is, the provider secures the platform and you secure what you configure [6].
 Restrict who may change the network, require a second person for risky changes and record every change, so that you can answer who opened a door and when. Test the rules from outside now and then, to see what a stranger would see. Keep the notes short. Practise a rollback.
+@flow d14f | A reviewed network change
+  Edit the code > Second person reviews > Apply by pipeline > Record it > Test from outside
+  how: Follow the numbered arrows.
+  desc: This is one safe change. First, the change is written as code. Second, another person reads it. Third, a pipeline applies it. Fourth, it is recorded. Fifth, someone checks what a stranger sees. Without it: an open port goes unnoticed. Takeaway: every door needs a record.
 ## 15
 Amazon introduced the virtual private cloud in 2009, giving customers private address space inside a public cloud. That is, before it, machines lived on a shared network.
 |Year|What happened|Who or source|

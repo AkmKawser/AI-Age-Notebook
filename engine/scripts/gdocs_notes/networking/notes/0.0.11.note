@@ -6,7 +6,7 @@ You send a photo, and the network does not carry it as one lump. That is, it is 
 The label must answer several questions. For example, where is this going, where did it come from, what is inside, and how long may it wander before it is thrown away?
 There is also a size problem. Each kind of link can carry only so much in one frame. In other words, a large packet may not fit through a narrow part of the path.
 If a router cannot forward a packet as it is, it must either cut it into pieces or refuse it and say why. By this I mean that size limits create both extra work and hidden failures.
-==The IP header is the label that routers read, and the MTU is the largest packet a link will carry.== That is, one describes a packet and the other limits it.
+==The IP header is the label routers read.== ==The MTU is the largest packet a link will carry.== That is, one describes a packet and the other limits it.
 If you do not understand this, you may meet a famous puzzle: small requests work, large ones hang, and nothing in your code is wrong. This happens most often across tunnels and VPNs.
 @cols d1 | What a router needs and what a link allows
   Header: destination; source; hop limit; protocol inside
@@ -232,17 +232,29 @@ print("size limit is respected")
 ```
 The last assertion is the negative case: one byte more than the limit must be rejected.
 Report the fault with its sizes. For example, write that 1372 bytes passed and 1373 bytes failed with do-not-fragment set. In other words, give the next person a number they can repeat, so that the fix can be checked in the same way after the change.
+@layers d13f | How each failure shows up and what to do
+  Warning filtered: Large transfers hang; Allow the ICMP type, clamp MSS
+  Tunnel MTU too high: Some sites load partly; Lower the tunnel MTU
+  Fragments dropped by firewall: Big UDP replies lost; Use smaller messages or TCP
+  TTL too low: Far hosts unreachable; Check the setting
+  Routing loop: TTL exceeded messages; Fix the routes
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, warning filtered shows as "large transfers hang", and the answer is to allow the ICMP type, clamp MSS. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Some advanced points appear in larger designs. That is, the same limits with new wrappers.
 Every encapsulation method costs bytes. For example, VXLAN, used in many overlay networks, adds about 50 bytes over IPv4 [12]. A network that carries it either raises the underlay MTU or lowers the inner one.
 IPv6 routers never fragment. The sender must find the right size, and every IPv6 link must carry at least 1280 bytes [13]. In other words, blocking ICMPv6 breaks size discovery completely.
 Priority marks can help voice and video inside a managed network, but the public Internet often ignores or resets them.
 Congestion marking with ECN allows senders to slow down before packets are lost, which helps delay-sensitive services.
-==Raising the MTU of the network that carries a tunnel is cleaner than lowering it for every user.== That is, fix it in one place when you control the whole path.
+==Raising the MTU under a tunnel is cleaner than lowering it for every user.== That is, fix it in one place when you control the whole path.
 A debugging habit is to note the MTU of every interface on the path before changing anything.
 For example, a team that runs a VPN over PPPoE has two layers of overhead. That is, the usable size is 1492 bytes less the tunnel headers, and the gateway should clamp to match it.
+@flow d14f | Fixing a tunnel that carries packets too large
+  Note every MTU > Subtract tunnel headers > Raise the underlay or lower the inner > Clamp the MSS > Test a large transfer
+  how: Follow the numbered arrows from the first box to the last.
+  desc: This is the order of work. First, write down the MTU of each interface. Second, subtract the bytes the tunnel adds. Third, change one side. Fourth, clamp the TCP segment size. Fifth, send something large. Without it: small requests work and large ones hang. Takeaway: measure before you change.
 ## 15
-The name header means information placed at the head of the data. TTL means time to live, although today it counts hops. MTU means maximum transmission unit.
+The name header means information placed at the head of the data. TTL means time to live, although today it counts hops. MTU means maximum transmission unit. These names were fixed in 1981, when RFC 791 described the IPv4 header.
 |Year|What happened|Who or source|
 |1981|IPv4 header defined|RFC 791 [3]|
 |1990|Path MTU discovery|RFC 1191, Mogul and Deering [4]|

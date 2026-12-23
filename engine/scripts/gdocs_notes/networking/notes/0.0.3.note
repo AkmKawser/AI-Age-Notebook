@@ -5,7 +5,7 @@ In real life: a protocol itself cannot be touched, because it is an agreement wr
 Two computers joined by a perfect cable still cannot talk if they do not agree on how. That is, one machine sends a stream of signals and the other has no idea where a message starts, what it means or whether it should answer.
 For example, imagine two people on a phone who speak different languages and both talk at once. The line is clear, yet nothing is understood. In other words, a working path is not the same as a working conversation.
 The second problem is that equipment comes from thousands of makers. A phone from one company must talk to a router from another and a server from a third. By this I mean that private agreements between two vendors would never add up to an Internet.
-A protocol solves the first problem. ==A protocol is a set of agreed rules for how messages are formed, sent, answered and handled when things go wrong.== A standard solves the second, because it writes those rules down in public so that anyone can build to them.
+A protocol solves the first problem. ==A protocol is a set of agreed rules for forming, sending, answering and handling messages.== It also says what to do when things go wrong. A standard solves the second, because it writes those rules down in public so that anyone can build to them.
 @cols d1 | A working cable is not yet a conversation
   Without rules: no start or end; both talk at once; errors go unnoticed
   With a protocol: clear message borders; take turns; errors are detected

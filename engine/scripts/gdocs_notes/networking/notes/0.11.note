@@ -1,7 +1,7 @@
 TITLE: 0.11 Data Centre and Carrier Networks: Spine-Leaf, ECMP, SDN, VXLAN, MPLS and SD-WAN
 SUB: Networking, Master. How very large networks are wired, scaled and joined across distance.
 ## 1
-In real life: the services you use run in buildings holding thousands of servers, wired in regular patterns [1].
+In real life: the services you use run in buildings holding thousands of servers, wired in regular patterns [1]. So it is hardware, run by software.
 A data centre network connects many machines inside a building. That is, it must carry huge traffic between servers, not only to and from the outside.
 The first problem is scale. For example, a tree of switches with one busy top device becomes a bottleneck when servers mostly talk to each other.
 The second problem is failure. In other words, with thousands of links some are always broken, and the network must not notice much.
@@ -47,7 +47,7 @@ Oversubscription is the ratio of server capacity to upward capacity. In other wo
 ## 4
 In real life: a standard new data centre uses a spine-leaf design with routing all the way to the rack [2].
 Why this matters so much: applications made of many services send far more traffic between servers than to users. That is, the fabric decides their speed and reliability.
-In a spine-leaf fabric every leaf switch connects to every spine switch. Any server reaches any other server in another rack through leaf, spine and leaf, so the distance is the same for everyone. Capacity grows by adding spines, and the number of racks grows with the number of ports on the spines. ==Every leaf to every spine gives many equal paths of the same length.== Equal cost multipath (ECMP) lets the switches use all of these paths at once by hashing each flow's addresses and ports to choose one. Large operators often run a routing protocol, commonly BGP, on these switches, so that a failed link simply removes paths.
+In a spine-leaf fabric every leaf switch connects to every spine switch. Any server reaches any other server in another rack through leaf, spine and leaf, so the distance is the same for everyone. Capacity grows by adding spines, and the number of racks grows with the number of ports on the spines. ==Every leaf to every spine gives many equal paths of the same length.== Equal cost multipath (ECMP) lets the switches use all these paths. It hashes each flow's addresses and ports to choose one. Large operators often run a routing protocol, commonly BGP, on these switches, so that a failed link simply removes paths.
 On top of this underlay, VXLAN builds virtual networks. It wraps an Ethernet frame inside UDP, with a 24-bit identifier that allows about 16 million segments. ==The overlay moves tenants around without touching the physical wiring.== A control method such as EVPN can tell the switches which addresses live where.
 Software-defined networking (SDN) separates the decisions from the forwarding: a controller computes the rules and the switches apply them. This lets one policy be written once and applied to many devices, which is the main reason large operators adopt it. It also makes mistakes spread faster.
 What this is NOT: a controller does not forward every packet itself. It sets up the rules and the switches do the work at speed.
@@ -221,6 +221,14 @@ assert waves([], 2) == []
 print("changes go in small waves")
 ```
 The last assertion is an edge case: no devices means no waves. In a real tool you would also stop the rollout when a check fails after a wave, and never put all devices of one role in the same wave. Keep the plan visible to everyone on call.
+@layers d13f | How each failure shows up and what to do
+  Wrong change pushed to all switches: Wide outage; Stage changes, roll back
+  Large flow pinned to one path: Hot link; Spread or reschedule
+  Silent packet loss on one link: Random errors; Test each path actively
+  Controller unavailable: No changes possible; Keep forwarding independent
+  Shared duct for two links: Both fail together; Verify physical diversity
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, wrong change pushed to all switches shows as "wide outage", and the answer is to stage changes, roll back. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Operating at this scale depends on automation and measurement. That is, no one can configure thousands of devices by hand.
 Keep the intended configuration in version control and generate each device's settings from it. For example, a leaf's addresses come from its rack number, not from someone's memory.
@@ -229,8 +237,12 @@ Test the design under failure: remove a spine on purpose in a controlled window 
 ==Intent, automation and telemetry belong together.== That is, state what should be true, apply it by tool and check that it is true.
 Document the physical layout with labels, so that a person on site can find the right port at once.
 Plan growth before the fabric is full, because adding a rack is easy while adding a spine layer later needs more care. Keep spare ports and address space for it, and review the plan each year. A fabric that runs out of ports forces a hurried redesign at the worst time, when demand is high and nobody has room to experiment.
+@flow d14f | Operating a fabric from intended state
+  State the intent > Generate device settings > Apply by tool > Measure the switches > Alert on change
+  how: Follow the arrows from intent to alert.
+  desc: This is the operating loop. First, write what should be true. Second, generate each device's settings. Third, apply them by tool. Fourth, collect counters. Fifth, alert when something changes. Without it: thousands of devices drift apart. Takeaway: state, apply and check.
 ## 15
-The fabric design follows a 1953 idea by Charles Clos for telephone switching. That is, many small switches can act as one large one.
+The fabric design follows a 1953 idea by Charles Clos for telephone switching. That is, many small switches can act as one large one. The name Clos network honours Charles Clos, who described the design in 1953 [3]. A 2008 paper brought it to data centres [4]. MPLS followed a different path in 2001 [6], and VXLAN was published in 2014 [5].
 |Year|What happened|Who or source|
 |1953|Clos network described|C. Clos, Bell Labs|
 |2001|MPLS architecture standardised|RFC 3031|

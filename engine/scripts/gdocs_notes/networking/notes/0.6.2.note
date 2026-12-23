@@ -1,7 +1,7 @@
 TITLE: 0.6.2 Network Troubleshooting: A Method from Symptom to Root Cause
 SUB: Networking, Intermediate. A repeatable way to find the fault, fix it and stop it returning.
 ## 1
-In real life: troubleshooting is done by people with tools, logs and a checklist, often while users are waiting [1].
+In real life: troubleshooting is done by people with tools, logs and a checklist, often while users are waiting [1]. The method is not hardware or software, but it works on both.
 A failure report is usually vague. That is, "the Internet is down" may mean one page, one laptop or a whole office.
 The first problem is scope. For example, you must learn who is affected before you choose where to look.
 The second problem is noise. Many things look wrong at once, and most of them are not the cause.
@@ -230,7 +230,15 @@ assert not ready({})
 print("changes need a rollback")
 ```
 The last two assertions are the negative cases, so a change without a way back is refused.
-Keep the rule light so that people follow it during an incident. In other words, one sentence that says how to undo is enough, and it is far better than a long form that nobody fills in while users are waiting for the service to return. Review it after each incident too. Improve the wording when people skip it. Then test it.
+Keep the rule light so that people follow it during an incident. In other words, one sentence that says how to undo is enough. It beats a long form that nobody fills in while users wait. Review it after each incident too. Improve the wording when people skip it. Then test it.
+@layers d13f | How each failure shows up and what to do
+  Many changes at once: Nobody knows what helped; One change, note it
+  Fixing without evidence: Fault returns; Prove the cause first
+  Losing logs by restart: No evidence; Save logs first
+  No rollback plan: Change makes it worse; Plan undo before change
+  Everyone testing: Noise and load; One lead, clear tasks
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, many changes at once shows as "nobody knows what helped", and the answer is to one change, note it. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Larger systems add practices around the method. That is, the same steps shared across teams.
 Runbooks describe the first checks for known alerts, so that a new person can act.
@@ -242,8 +250,12 @@ A blameless review asks what in the system allowed the mistake, not who made it 
 For example, "add a check for the database path to the health probe" is an action, while "be more careful" is not.
 Share the lessons with other teams, because the same pattern tends to appear elsewhere. In other words, a fault found once should protect many services.
 Track whether the actions were done, and look at repeat incidents as a sign that the learning did not take hold. Over time this gives a picture of which parts of the system break most and where investment would help, and it gives the next person on call a calmer night.
+@flow d14f | From incident to lasting change
+  Incident > Blameless review > Action with owner and date > Share with teams > Check for repeats
+  how: Follow the arrows to the end.
+  desc: This is how a team learns. First, something breaks. Second, the review asks what allowed it. Third, each action gets an owner. Fourth, others hear the lesson. Fifth, repeat faults are watched. Without it: the same outage returns. Takeaway: a review without an action changes nothing.
 ## 15
-The word joins trouble and shoot, and it is commonly linked to people who repaired telegraph and telephone lines. That is, please verify its origin before quoting it.
+The word joins trouble and shoot, and it is commonly linked to people who repaired telegraph and telephone lines. That is, please verify its origin before quoting it. The word was borrowed by computing well before 2000.
 |Year|What happened|Who or source|
 |1983|ping offers a first reachability test|M. Muuss|
 |1987|traceroute shows the path|V. Jacobson|
@@ -304,7 +316,7 @@ Interviewers ask how you handle a failing system. That is, show your order of wo
 |When do you restart?|After saving evidence, or to protect users|
 |After the fix?|Verify, record and prevent|
 A strong answer names the facts you would collect, the order of tests and how you would communicate.
-For example, say that you would confirm the scope, look at recent changes, test from the user's side, apply a reversible fix and then write a short review with an owner for each action.
+For example, say that you would confirm the scope, check recent changes and test from the user's side. Then you would apply a reversible fix and write a short review with owners.
 Also say when you would escalate and to whom, because knowing the limit of your own access is part of the skill.
 ## 21
 Test your memory. That is, cover the right column and answer.

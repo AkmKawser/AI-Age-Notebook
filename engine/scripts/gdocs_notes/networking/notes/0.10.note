@@ -1,7 +1,7 @@
 TITLE: 0.10 The Kernel Packet Path: Interrupts, NIC Queues, Zero-Copy, io_uring, eBPF and XDP
 SUB: Networking, Master. What happens between the network card and your program, and how to make it fast.
 ## 1
-In real life: servers that handle very high traffic are tuned at this level, and most ordinary applications never need it [1].
+In real life: servers that handle very high traffic are tuned at this level, and most ordinary applications never need it [1]. This is mostly software, running on physical machines.
 A packet that arrives at a machine must travel from the network card to your program. That is, hardware, the kernel and your code each do part of the work.
 The first problem is the cost of being interrupted. For example, at a million packets a second, one interrupt per packet would leave the processor no time to do anything else.
 The second problem is copying. In other words, moving the same bytes several times wastes memory bandwidth and processor time.
@@ -47,7 +47,7 @@ A ring buffer has a fixed size. In other words, if the software is too slow, the
 ## 4
 In real life: a performance engineer looks for drops at each queue before touching any setting [2].
 Why this matters so much: latency and throughput limits on a busy server often come from this path rather than the network. That is, you cannot fix what you cannot locate.
-The receive path goes like this. The card writes the packet into a slot of its receive ring using direct memory access and raises an interrupt. The driver's handler does little except schedule the polling routine, called NAPI (the Linux method that switches from interrupts to polling), which then turns further interrupts off and reads packets in batches. ==An interrupt starts the work and polling does the bulk of it.== Each packet becomes a kernel structure and climbs the stack through IP and TCP or UDP, where filtering and connection tracking may apply. The data is queued on the socket, and when your program calls read, the kernel copies it into your memory.
+The receive path goes like this. The card writes the packet into a slot of its receive ring using direct memory access and raises an interrupt. The driver's handler does little except schedule the polling routine, called NAPI. NAPI is the Linux method that switches from interrupts to polling. It turns further interrupts off and reads packets in batches. ==An interrupt starts the work and polling does the bulk of it.== Each packet becomes a kernel structure and climbs the stack through IP and TCP or UDP. Filtering and connection tracking may apply there. The data is queued on the socket, and when your program calls read, the kernel copies it into your memory.
 Sending works in reverse: your data is copied into the kernel, headers are added, the packet is queued and the card fetches it from memory.
 Modern cards have several queues, and receive side scaling spreads flows across them by hashing the addresses and ports, so that one connection stays on one processor. ==Keeping a flow on one processor keeps its data warm in the cache.==
 Offloads let the card do work such as checksums and splitting large sends into packet sizes. Receive offload merges packets going up. These settings differ between cards and drivers, so read what yours supports before you rely on any of them.
@@ -222,7 +222,15 @@ assert not accept({"after_p99": 9.0})
 assert not accept({"before_p99": 9.0, "after_p99": 12.0})
 print("changes need proof")
 ```
-The last two assertions are the negative cases: a missing baseline and a worse result are both refused. The name p99 means the value that ninety nine of every hundred requests stay under, which shows the slow tail better than an average does. Use the same load for both runs, repeat each run a few times and write down the spread, because one lucky run can make a useless change look like a success to everyone who reads it.
+The last two assertions are the negative cases: a missing baseline and a worse result are both refused. The name p99 means the value that ninety nine of every hundred requests stay under, which shows the slow tail better than an average does. Use the same load for both runs, repeat each run a few times and write down the spread. One lucky run can make a useless change look like a success.
+@layers d13f | How each failure shows up and what to do
+  Huge buffers added: Delay grows under load; Measure latency, shrink
+  Offloads turned off blindly: Processor load rises; Change one, compare
+  Settings copied from a blog: No gain or harm; Test on your own load
+  All interrupts on one core: One hot core; Spread queues
+  No baseline: Cannot tell if better; Measure first
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, huge buffers added shows as "delay grows under load", and the answer is to measure latency, shrink. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Production tuning follows a careful routine. That is, small steps with a way back.
 Start with the application: fewer small writes, reused connections and sensible timeouts. Then look at counters for drops and at which core does the work. Only then adjust queues, affinity or offloads, one at a time.
@@ -231,8 +239,12 @@ Test at the packet sizes and connection counts you really serve. A test with one
 ==Keep every tuning setting in version control with the reason and the measurement.== That is, nobody should meet a mystery value on a server.
 After a kernel upgrade, measure again, because defaults and drivers change and an old setting can become harmful.
 Keep a rollback ready that restores the old values with one command. In other words, the safest change is one you can undo while users are waiting. Try it once. Then record the result.
+@flow d14f | The order of production tuning
+  Fix the application > Read drop counters > Change one setting > Measure again > Keep or roll back
+  how: Follow the numbered arrows in order.
+  desc: This is a careful routine. First, remove waste in the application. Second, find where packets are lost. Third, change one setting. Fourth, measure under the same load. Fifth, keep it only if it helped. Without it: mystery values pile up on servers. Takeaway: every change needs a way back.
 ## 15
-NAPI entered Linux in the early 2000s, and eBPF grew from the older Berkeley Packet Filter. That is, the fast path evolved in steps.
+NAPI entered Linux in the early 2000s, and eBPF grew from the older Berkeley Packet Filter. That is, the fast path evolved in steps. The packet filter name BPF comes from a 1993 paper [3]. Later came a 2005 book on Linux internals [6], the XDP paper of 2018 [5] and io_uring in 2019 [4].
 |Year|What happened|Who or source|
 |1992|BSD packet filter described|McCanne and Jacobson|
 |2002|epoll added to Linux|Kernel developers|

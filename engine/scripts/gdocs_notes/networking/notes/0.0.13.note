@@ -7,7 +7,7 @@ Each router needs only to choose the next step. For example, "send this toward t
 Someone must fill in those choices. A person could type every route by hand, but a large network changes all the time. In other words, a cable is cut at night and nobody is awake to edit the tables.
 So routers need a way to learn routes from each other and to react when something fails. By this I mean that the network must repair its own map.
 ==Routing is the work of choosing the next hop for each packet and keeping those choices current.== That is, forwarding uses the table, and routing builds it.
-If you do not understand it, you cannot explain why a region becomes unreachable, why traffic takes a strange path or how one wrong announcement can disturb a large part of the Internet.
+If you do not understand it, you cannot explain why a region becomes unreachable or traffic takes a strange path. You also cannot explain how one wrong announcement disturbs the Internet.
 @cols d1 | Typed routes and learned routes
   Static: typed by a person; does not change itself; simple to read; fine for small networks
   Dynamic: learned from neighbours; reacts to failure; needs a protocol; fits large networks
@@ -45,12 +45,12 @@ Learn these words first, since router screens use them [2]. That is, they are th
 A metric is a number that lets a router prefer one path. For example, a fast link may get a lower cost than a slow one. In the same way, a hop count treats every link as equal.
 An autonomous system has a number, written like AS64500. In other words, it is the unit that BGP talks about.
 ## 4
-In real life: your computer has a small routing table, your home router has a slightly larger one, and backbone routers hold around a million IPv4 routes [3] (the figure grows, so verify it).
+In real life: your computer has a small routing table and your home router a slightly larger one. Backbone routers hold around a million IPv4 routes [3] (the figure grows, so verify it).
 Why this matters so much: routing decides whether your service is reachable and how long the trip takes. A design that ignores it may place users far from servers or depend on a single provider. That is, availability begins below your code.
 A router looks at the destination address of a packet and finds every route whose block contains it. It chooses the one with the longest prefix [4]. ==The longest matching prefix wins, whatever the metric says.== Only among routes for the same block does it compare the source of the route and then the metric.
 When several sources offer the same block, vendors rank them. For example, a directly connected network is preferred, then static routes, then some dynamic protocols. The exact ranking differs between products.
 Static routes are typed by a person. Dynamic protocols exchange information between routers. Two families matter. Link state protocols, such as OSPF, flood each router's view of its links, so every router builds the same map and computes the shortest paths using Dijkstra's method [5]. Distance vector protocols, such as RIP, tell neighbours how far each destination is, and learn slowly from each other [6].
-The Internet is divided into autonomous systems, each run by one organisation with its own policy. Between them runs BGP, the Border Gateway Protocol [7]. ==BGP chooses paths mainly by business policy, not by the shortest distance.== It carries, for each block, the list of systems the route passes through, and a router rejects a route containing its own number to avoid loops.
+The Internet is divided into autonomous systems, each run by one organisation with its own policy. Between them runs BGP, the Border Gateway Protocol [7]. ==BGP chooses paths mainly by business policy, not by the shortest distance.== It carries, for each block, the list of systems the route passes through. A router rejects a route containing its own number to avoid loops.
 BGP runs over TCP port 179, so a session is a long-lived connection between two routers. External BGP connects different systems, and internal BGP shares external routes inside one system.
 Networks connect in two ways. With transit, one pays another to reach the rest of the Internet. With peering, two networks exchange traffic for their own customers, often at an Internet exchange point.
 What this is NOT: BGP does not verify that an announcement is true by itself. ==A network can announce a block it does not own, which is called a hijack.== Protections such as RPKI reduce the risk [8].
@@ -243,6 +243,14 @@ print("only our own block is announced")
 ```
 The last two assertions are the negative cases: another organisation's block and the default route must be refused.
 Before any change, write down the routes you expect to see and how you will undo the change. For example, record the current table, apply one filter, then compare the two tables. In other words, a difference you did not expect is your signal to stop and roll back.
+@layers d13f | How each failure shows up and what to do
+  Missing return route: One-way traffic; Add route on the far side
+  Wrong filter: Routes leaked or blocked; Correct the policy, review
+  Route hijack: Traffic goes elsewhere; Report, use origin validation
+  Routing loop: TTL exceeded replies; Fix conflicting routes
+  Flapping link: Repeated recalculation; Damp or repair the link
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, missing return route shows as "one-way traffic", and the answer is to add route on the far side. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Some advanced points appear in large networks. That is, the same ideas with more control.
 OSPF divides a large network into areas around a backbone area numbered zero, which limits how far link changes spread [5]. In other words, a flap in one corner need not disturb the whole company.
@@ -252,8 +260,12 @@ Inside one data centre, many designs use BGP too, because it scales and is well 
 ==Protection against hijacks depends on other networks too, not only on your own settings.== That is, sign your blocks and also watch how the world sees them.
 Segment routing and similar methods let the sender choose a path through the network, which is used in large carrier networks.
 When you plan changes, apply them in small steps and keep a way to reach the router that does not depend on the routes you are changing. For example, a separate management link can save a long journey to a data centre.
+@flow d14f | Changing routing safely
+  Sign your blocks > Change one small step > Watch how others see you > Keep a separate way in
+  how: Read the four boxes in order.
+  desc: This is a safe routine for route changes. First, register who may announce your blocks. Second, make one small change. Third, check outside views of your routes. Fourth, keep a management path that does not depend on them. Without it: one mistake can lock you out. Takeaway: always keep a way back in.
 ## 15
-Routing means choosing a route. OSPF is Open Shortest Path First: open because its specification is public, and shortest path first because of the method it uses. BGP is the Border Gateway Protocol, because it speaks across borders between networks.
+Routing means choosing a route. OSPF is Open Shortest Path First: open because its specification is public, and shortest path first because of the method it uses. BGP is the Border Gateway Protocol, because it speaks across borders between networks. The first BGP and OSPF documents under these names appeared in 1989.
 |Year|What happened|Who or source|
 |1956|Shortest path method devised, published 1959|E. W. Dijkstra|
 |1988|RIP documented|RFC 1058|

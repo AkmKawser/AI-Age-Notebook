@@ -242,6 +242,14 @@ print("secrets removed")
 ```
 The last assertion is the normal case that must stay unchanged, while the first two must never leak.
 Remove secrets before sharing anything from a capture or a log. For example, run the file through such a filter, then read it yourself, because a filter only finds the patterns it knows. In other words, a person must still check for tokens in unusual places such as query strings, request bodies and error messages that echo the input.
+@layers d13f | How each failure shows up and what to do
+  Ping blocked: Host seems down; Try the real port
+  Capture too large: Disk fills; Filter and limit size
+  Sensitive data saved: Exposure risk; Restrict and delete
+  Test floods service: Outage; Get permission, rate limit
+  Wrong clock: Confusing order; Sync time first
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, ping blocked shows as "host seems down", and the answer is to try the real port. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Advanced analysis goes further. That is, the same ideas with more reach.
 Flow records summarise conversations by endpoints and volume, which suits large networks where full capture is too big [7].
@@ -252,8 +260,13 @@ Network taps copy traffic in hardware for security or analysis.
 ==No single tool sees everything: combine logs, metrics, traces and captures.== That is, each shows a different part of the truth.
 Decrypting TLS for analysis needs session keys or an inspecting proxy, so do it only with authority and in test environments where possible. For example, browsers can export keys for their own traffic.
 Record your findings so that the next person does not start from zero. Include the commands, the times, the places you measured from, what you expected and what you actually saw, because a short honest record saves hours during the next incident.
+@star d14f | No single tool sees everything
+  center: The truth
+  leaves: Logs; Metrics; Traces; Packet captures; Flow records
+  how: Start in the middle and read the tools around it.
+  desc: The middle is what really happened. First, logs tell events. Second, metrics tell amounts. Third, traces follow one request. Fourth, captures show bytes. Fifth, flow records show who talked. Without it: one view is taken for the whole. Takeaway: combine them.
 ## 15
-ping is named after the sound of a sonar echo, and Wireshark was once called Ethereal. A packet is a small bundle of data, and capture means to catch it.
+ping is named after the sound of a sonar echo, and Wireshark was once called Ethereal. A packet is a small bundle of data, and capture means to catch it. The name ping dates from 1983, and Ethereal took the name Wireshark in 2006.
 |Year|What happened|Who or source|
 |1983|ping written|M. Muuss|
 |1988|tcpdump begins at a laboratory|V. Jacobson and others|

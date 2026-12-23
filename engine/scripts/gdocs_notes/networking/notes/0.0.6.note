@@ -1,12 +1,12 @@
 TITLE: 0.0.6 Data Link Layer: Ethernet, MAC Addresses, VLANs and Loops
 SUB: Networking, Beginner to intermediate. How machines on one local network deliver frames.
 ## 1
-In real life: the data link layer is carried out by network cards and switches that you can touch. Its rules live in the IEEE standards, and its tables live in the memory of each switch [1].
+In real life: the data link layer is carried out by network cards and switches that you can touch. Its rules live in the IEEE standards, and its tables live in the memory of each switch [1]. This is both hardware and software.
 A cable or a radio only carries signals. That is, a long row of bits arrives, and the receiver has to work out where a message starts and who it is for.
 On a shared network many machines receive the same signals. For example, without an address every machine would have to treat every message as its own. In other words, delivery needs a name on each message.
 Signals can also be damaged. A burst of electrical noise can flip a bit. By this I mean that the receiver needs a way to notice damage before it trusts the data.
 A larger office brings two more problems. Everyone hears every announcement, and a second cable added for safety can make messages circle for ever.
-The data link layer solves these problems for one local network. ==The data link layer moves a frame from one device to the next on the same local network.== That is, it handles one hop, and higher layers handle the whole journey.
+The data link layer solves these problems for one local network. ==The data link layer moves a frame to the next device on the same local network.== That is, it handles one hop, and higher layers handle the whole journey.
 @cols d1 | Raw bits or framed delivery
   Raw bits: no start or end; no owner; damage goes unseen
   Frames: clear start and length; destination address; check value
@@ -46,7 +46,7 @@ Hexadecimal is a way of writing numbers with 16 symbols, 0 to 9 and a to f. For 
 ## 4
 In real life: a MAC address is stored in the network card and can often be overridden by software. A frame exists only briefly, as signals on a cable or radio, and in the buffers of cards and switches [3].
 Why this matters so much: every request in your system crosses at least one local network. Inside a data centre, servers talk to each other over switches, so a loop or a full table can stop a whole service. That is, a fault at this level looks like everything failing together.
-==A switch forwards by destination MAC address and learns by source MAC address.== In other words, it reads who the frame is from to update its table, and who it is for to choose a port.
+==A switch forwards by destination MAC address.== ==It learns by source MAC address.== In other words, it reads who the frame is from to update its table, and who it is for to choose a port.
 An Ethernet frame has a fixed layout [3]. First comes a preamble, a repeating pattern that lets the receiver get in step. Then the destination MAC address, the source MAC address, a type field, the payload and a frame check sequence.
 First, the destination address comes early so that a device can decide quickly whether it cares.
 Second, the type field says what the payload is. For example, one value means IPv4, another means ARP and another means IPv6.
@@ -239,7 +239,7 @@ Data centres often avoid large Spanning Tree designs. By this I mean that they r
   how: Compare the two columns.
   desc: The left column keeps spare links idle. The right column routes across all of them. First, idle links waste capacity. Second, routing shares the load. Third, it needs more planning. Without it: large sites could not grow their bandwidth. Takeaway: small sites use STP, large ones route.
 ## 15
-Ether was the substance once imagined to fill space and carry light. That is, Metcalfe's group borrowed the word for a medium that carries signals everywhere.
+Ether was the substance once imagined to fill space and carry light. That is, Metcalfe's group borrowed the word for a medium that carries signals everywhere. Robert Metcalfe used the name Ethernet in a 1973 memo.
 MAC stands for Media Access Control, the part that decides how devices use a shared medium. VLAN means virtual local area network.
 |Year|What happened|Who or source|
 |1973|Ethernet invented at Xerox PARC|Robert Metcalfe and David Boggs [7]|

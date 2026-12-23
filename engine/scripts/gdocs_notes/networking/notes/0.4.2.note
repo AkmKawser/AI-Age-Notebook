@@ -250,6 +250,14 @@ These are the common attacks that the controls above answer. That is, know what 
 |Password guessing|Many login attempts|Rate limits, strong sign in|
 |DDoS flood|Traffic from many machines|Provider capacity and filtering|
 No single row protects against all of them. In other words, layers are needed.
+@layers d13f | How each failure shows up and what to do
+  Rule too wide: Nothing, until abused; Narrow the source
+  Rule too narrow: Broken service; Add the exact path
+  Stale access: Former staff still connect; Remove accounts and keys
+  Shared VPN account: No accountability; One identity per person
+  Trust in NAT: Unexpected exposure; Add real rules
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, rule too wide shows as "nothing, until abused", and the answer is to narrow the source. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Larger organisations add layers of policy and identity. That is, the same principles at scale.
 Identity aware proxies put each internal application behind sign in, so no VPN is needed for that application [7].
@@ -260,8 +268,12 @@ Short lived credentials replace long lived keys, so a leak expires by itself.
 Intrusion detection watches traffic for suspicious patterns, while prevention systems can also block, at the risk of blocking good traffic.
 Plan how to get in if the identity system itself fails. For example, keep a sealed emergency account, watch its use and test it.
 Document the exceptions, because an exception nobody remembers becomes a hole. Give each one an owner and an end date. Review them at the same time as the rules, and remove the ones that have expired.
+@flow d14f | A Zero Trust access decision
+  User signs in > Device is checked > Policy for this app > Short-lived access > Logged
+  how: Follow the arrows for one request.
+  desc: Each request is judged on its own. First, the person proves who they are. Second, the laptop is checked. Third, the rule for that application is applied. Fourth, access lasts a short time. Fifth, it is recorded. Without it: being inside the network is enough. Takeaway: trust is earned per request.
 ## 15
-A firewall is named after the wall that stops a fire from spreading between parts of a building. VPN means virtual private network: private without private cables.
+A firewall is named after the wall that stops a fire from spreading between parts of a building. VPN means virtual private network: private without private cables. The word firewall spread with a 1994 book by Cheswick and Bellovin.
 |Year|What happened|Who or source|
 |1988|The Morris worm shows how fast trouble spreads|Internet|
 |1998|IPsec architecture documented|RFC 2401|

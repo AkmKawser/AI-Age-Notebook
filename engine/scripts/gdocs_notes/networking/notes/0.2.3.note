@@ -6,7 +6,7 @@ A program cannot touch the network card directly. That is, it must ask the opera
 The system needs a simple way to offer this. For example, a program should be able to say "connect me to that address" and then read and write like a file.
 The socket interface was made for this. In other words, it hides packets, retransmission and routing behind a handful of calls.
 The second problem is waiting. By this I mean that a network call can take a long time, and a server with many users cannot stand still waiting for one of them.
-==A socket is an endpoint of communication that the operating system manages for a program.== An address and a port name it, and your code calls functions such as connect, send and receive on it.
+==A socket is a communication endpoint that the operating system manages for a program.== An address and a port name it, and your code calls functions such as connect, send and receive on it.
 ==A socket is the doorway between your program and the network.== That is, everything your program sends or receives passes through one.
 If you do not understand it, you cannot explain why a server freezes with a single slow client, or why a port is "already in use".
 @cols d1 | Without sockets and with them
@@ -283,17 +283,29 @@ except ValueError:
 ```
 The second check is the negative case: a claim of a billion bytes must be refused before any memory is set aside.
 Think about each of these limits before the first release. For example, decide the largest message, the longest silence and the most connections you will accept. Then write a test for each one, so that a later change cannot remove the protection without anyone noticing. In other words, a limit that is not tested is a limit you only hope you have.
+@layers d13f | How each failure shows up and what to do
+  Forgetting to close: Too many open files; Use with blocks
+  One recv assumed to be one message: Cut messages; Frame and loop
+  No timeout: Stuck threads; Set timeouts
+  Unbounded buffers: Memory climbs; Limit and apply backpressure
+  Ignoring partial send: Lost data; sendall or write queue
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, forgetting to close shows as "too many open files", and the answer is to use with blocks. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Advanced servers combine several techniques. That is, the same calls used with care.
 Some run one event loop per processor core and share the port using an option such as SO_REUSEPORT on systems that support it [6].
 Zero-copy calls such as sendfile let the kernel send a file without copying it through your program.
 io_uring on newer Linux systems offers asynchronous operations with fewer system calls [7].
 Socket options control buffer sizes and delayed sending, and the right values depend on measurement.
-==Most programs should use a well tested server library rather than write this by hand.== That is, the edge cases of partial reads, timeouts and shutdown are easy to get wrong.
+==Most programs should use a well tested server library, not hand-written code.== That is, the edge cases of partial reads, timeouts and shutdown are easy to get wrong.
 A graceful shutdown stops accepting, lets current requests finish and then closes. In other words, a restart need not cut users off.
 Also plan for backpressure. For example, if a client reads slowly, stop reading new input from it until the send queue drains. Test the shutdown path as often as the start path, because it is the one that runs during every release. Log how long it takes.
+@flow d14f | A graceful shutdown
+  Stop accepting > Finish current requests > Drain send queues > Close sockets > Exit
+  how: Follow the arrows from left to right.
+  desc: This is how a server leaves politely. First, it takes no new connections. Second, it finishes work in hand. Third, it sends what is queued. Fourth, it closes. Without it: a restart cuts users off in the middle. Takeaway: test shutdown as often as startup.
 ## 15
-The socket interface came from the University of California at Berkeley, in the BSD version of Unix. A socket is named like an electrical socket, a place where a connection plugs in.
+The socket interface came from the University of California at Berkeley, in the BSD version of Unix. A socket is named like an electrical socket, a place where a connection plugs in. The name socket became common with the Berkeley releases of 1983.
 |Year|What happened|Who or source|
 |1983|Sockets released with 4.2BSD|Berkeley Unix|
 |1993|Windows Sockets specification|Vendors|

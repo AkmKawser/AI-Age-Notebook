@@ -8,7 +8,7 @@ The second problem is that different jobs need different habits. A web page is a
 The third problem is interoperability. In other words, a client from one company must work with a server from another.
 ==An application protocol is a published agreement about messages, their order and their errors.== By this I mean the grammar of a conversation.
 ==A protocol fixes what is said, in what order and what each reply means.== That is, anyone who follows the written rules can join.
-If you do not understand it, you will not know why mail is delayed, why a file transfer fails behind a firewall or why a thousand small requests make a slow page.
+If you do not understand it, you will not know why mail is delayed or a file transfer fails behind a firewall. You will not know why many small requests make a slow page.
 @cols d1 | Transport and application protocol
   Transport: moves bytes; knows ports; repairs loss; knows nothing of meaning
   Application: defines messages; defines errors; defines order; gives meaning
@@ -247,6 +247,14 @@ print("retries are safe")
 ```
 The second call with the same key is the negative case: it must not create another order.
 Decide where that record of keys lives before you rely on it. For example, a memory table is lost on restart, so a real service stores the key in its database with a unique constraint. In other words, the protection must survive the same failures that cause the retries. Also decide how long to keep each key, long enough to cover the slowest retry.
+@layers d13f | How each failure shows up and what to do
+  Plain protocol with passwords: Credentials exposed; Use TLS or SSH
+  Blind retry of a POST: Duplicate orders; Use an idempotency key
+  FTP behind translation: Data channel fails; Use SFTP or passive mode
+  Clock drift: Certificates seem wrong; Run NTP
+  Unlimited message size: Memory pressure; Set limits
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, plain protocol with passwords shows as "credentials exposed", and the answer is to use TLS or SSH. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Some advanced features appear in larger systems. That is, the same protocols used more carefully.
 HTTP caching headers let browsers and caches reuse responses, which saves work [12].
@@ -257,6 +265,12 @@ MQTT offers three delivery levels, at most once, at least once and exactly once,
 SSH certificates can replace long lists of keys in large fleets, and a jump host can limit direct access.
 NTP sources can be layered, with a few trusted upstream servers and internal ones for the rest. For example, this avoids every machine asking public servers.
 Choose a format for bodies too, such as JSON or a binary format, and version it, so that old clients keep working. Test old clients against every change before you release it. In other words, plan for two versions to run side by side.
+@cols d14f | Three MQTT delivery levels
+  At most once: sent one time; may be lost; lowest cost
+  At least once: confirmed; may repeat; receiver tolerates copies
+  Exactly once: extra exchange; no repeat on that link; highest cost
+  how: Compare the columns from cheapest to dearest.
+  desc: Each column is one delivery promise. First, at most once may lose a message. Second, at least once may repeat it. Third, exactly once costs more messages. Without it: you would pay for a promise you do not need. Takeaway: the whole workflow must still tolerate repeats.
 ## 15
 Each name says its job. HTTP means Hypertext Transfer Protocol, SMTP Simple Mail Transfer Protocol and MQTT began as a telemetry transport from IBM.
 |Year|What happened|Who or source|

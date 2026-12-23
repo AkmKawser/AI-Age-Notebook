@@ -48,7 +48,7 @@ Caching means keeping a copy to reuse. In other words, it saves time but can sho
 In real life: every time you open an app, a small program in your device asks a resolver for addresses, usually without you seeing it [1].
 Why this matters so much: almost every request begins with a name. If names fail, a healthy service looks broken. That is, DNS is on the critical path of your availability.
 The names form a tree. The root is at the top, then top-level domains such as com, then the names that organisations register [3]. Each zone is served by authoritative servers, and a parent zone points to them with NS records, which is called delegation.
-Your device first asks a recursive resolver, which does the whole search for you. The resolver asks a root server, then a top-level domain server, then the authoritative server. ==The recursive resolver does the searching; the authoritative server owns the answer.== Each step is called iterative, because the server replies with the next place to ask rather than searching itself [3].
+Your device first asks a recursive resolver, which does the whole search for you. The resolver asks a root server, then a top-level domain server, then the authoritative server. ==The recursive resolver does the searching; the authoritative server owns the answer.== Each step is called iterative. The server replies with the next place to ask and does not search [3].
 The resolver caches each answer for the time given by its TTL. ==A TTL tells caches how long they may reuse an answer.== A long TTL reduces load and delay. A short TTL makes changes visible sooner.
 A record has a name, a type, a TTL and data. The type A holds an IPv4 address and AAAA an IPv6 address. CNAME makes one name an alias of another. MX names mail servers, NS names the servers of a zone, TXT holds free text used for verification and mail policies, and SOA describes the zone itself [4].
 A CNAME cannot sit beside other records at the same name, so it is not allowed at the top of a zone, the apex. Some providers offer special alias features instead. In other words, check this before you plan your records.
@@ -238,18 +238,31 @@ assert pick(records, "MX") == []
 print("record selection works")
 ```
 The last assertion is the negative case: asking for a missing type must return nothing.
+@layers d13f | How each failure shows up and what to do
+  Wrong record: Users reach the wrong server; Fix and lower TTL early next time
+  Expired domain: Everything fails at once; Auto-renew and monitor
+  Authoritative outage: New lookups fail; Use independent servers
+  Resolver attack or fault: Users cannot resolve; Offer fallback resolvers
+  Stale client cache: Old address used; Re-resolve on reconnect
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, wrong record shows as "users reach the wrong server", and the answer is to fix and lower TTL early next time. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Some advanced points appear at scale. That is, the same directory used cleverly.
 Anycast lets the same resolver address exist in many places, so users reach a nearby copy.
 Split-horizon DNS returns internal addresses to inside users and public ones to outside users. For example, a company can keep private servers out of public view.
 Newer SVCB and HTTPS records can tell a browser how to connect to a service, including which protocols it supports [15].
 Service discovery inside a cluster often uses DNS names that change as instances come and go, so keep TTLs short and re-resolve.
-==A DNS answer can be changed, but only as fast as caches allow.== That is, do not rely on DNS alone for failover that must take seconds; put a load balancer or anycast in front.
+==A DNS answer can be changed, but only as fast as caches allow.== That is, do not rely on DNS alone for failover in seconds. Put a load balancer or anycast in front.
 Using two DNS providers improves resilience, but the records must be kept identical, which needs automation.
 In other words, redundancy adds a new job: keeping the copies the same.
 Test the pair on purpose. For example, ask each provider the same questions every few minutes and alert when the answers differ.
+@star d14f | Ways DNS is used at scale
+  center: DNS answer
+  leaves: Anycast resolver; Split-horizon view; HTTPS record; Service discovery
+  how: Start in the middle and read each part around it.
+  desc: The middle is the answer DNS gives. First, anycast brings it closer. Second, split-horizon changes it by who asks. Third, newer records say how to connect. Fourth, clusters use names to find services. Without it: you would miss tools you already own. Takeaway: caches limit how fast any of them can change.
 ## 15
-The name says what it does: a system for domain names. Domain means a region of responsibility in the naming tree.
+The name says what it does: a system for domain names. Domain means a region of responsibility in the naming tree. The Domain Name System was described under that name in 1983, in RFC 882.
 |Year|What happened|Who or source|
 |1983|DNS first described|P. Mockapetris, RFC 882 and 883|
 |1987|Current core specification|RFC 1034 and 1035 [3] [4]|

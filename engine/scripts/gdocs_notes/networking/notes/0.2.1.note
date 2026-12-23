@@ -7,7 +7,7 @@ An application such as a bank transfer cannot accept this. For example, if the m
 A second problem is that one machine runs many programs. A browser, a mail client and a game all receive data at once. In other words, the address of the machine is not enough to say which program gets the bytes.
 A third problem is agreement. By this I mean that both sides must know that a conversation has started, where each is in the data, and when it is over.
 TCP, the Transmission Control Protocol, solves these. It identifies programs with port numbers, numbers every byte, confirms what arrived and follows fixed rules for opening and closing.
-==TCP turns an unreliable packet network into an ordered, reliable stream of bytes between two programs.== That is, what you write on one side comes out in the same order on the other, or the connection reports an error.
+==TCP turns an unreliable packet network into a reliable, ordered stream of bytes.== That is, what you write on one side comes out in order on the other. Otherwise the connection reports an error.
 If you do not understand it, you will be puzzled by "connection refused", by time-outs and by thousands of connections stuck in a waiting state.
 @cols d1 | What the network offers and what TCP adds
   Network: may lose; may reorder; may duplicate; delivers to a machine
@@ -249,6 +249,14 @@ print("framing works")
 ```
 The last two assertions are negative cases, with a cut message and a cut length.
 Run this test before wiring the framing into a socket. For example, feed the function one byte at a time and check that nothing comes out until a whole message has arrived. In other words, prove the rule on plain bytes first.
+@layers d13f | How each failure shows up and what to do
+  Server down: Connection refused; Retry with backoff
+  Silent network: Timeout; Set and respect timeouts
+  Peer closed early: Empty read; Treat as end, not as data
+  Partial read: Half a message; Read until the length is met
+  Leak of sockets: Too many open files; Always close, use with blocks
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, server down shows as "connection refused", and the answer is to retry with backoff. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Several refinements matter in busy systems. That is, the same protocol with careful settings.
 TCP can wait briefly to group small writes, a behaviour linked to Nagle's algorithm. Interactive programs may turn it off with the TCP_NODELAY option [7]. In other words, choose speed of small messages over efficiency when delay matters.
@@ -258,6 +266,12 @@ A half-close lets one side stop sending while still receiving.
 ==Idle connections can be silently removed by a translator or firewall in the middle.== That is, send keepalives more often than the shortest idle limit on the path.
 Head-of-line blocking happens because bytes must be delivered in order: one lost segment delays everything behind it, even unrelated data sharing the connection. QUIC avoids this between its separate streams.
 When you tune, change one setting at a time and measure. For example, a bigger buffer may help a long path and do nothing on a short one.
+@cols d14f | Settings that change how a connection behaves
+  Small writes: Nagle groups them; TCP_NODELAY sends at once
+  Quiet peer: keepalive probes; set your own interval
+  Lost segment: later bytes wait; QUIC separates streams
+  how: Read each column as one problem and its answer.
+  desc: The three columns are three situations. First, small writes can be grouped or sent at once. Second, a quiet peer is checked with probes. Third, one lost segment holds back the rest. Without it: you would tune blindly. Takeaway: change one setting and measure.
 ## 15
 The name says it: a protocol that controls transmission. Its job was once part of a larger protocol and was later split from IP.
 |Year|What happened|Who or source|

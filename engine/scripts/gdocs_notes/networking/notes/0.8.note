@@ -1,7 +1,7 @@
 TITLE: 0.8 Virtual and Container Networking: Namespaces, Bridges, Docker, Kubernetes and Service Mesh
 SUB: Networking, Advanced. How programs on one machine get their own networks and still reach each other.
 ## 1
-In real life: a single server may run dozens of containers, each with what looks like its own network card [1].
+In real life: a single server may run dozens of containers, each with what looks like its own network card [1]. Container networking is software, not a physical cable.
 A container is a group of processes that is isolated from others while sharing the same operating system kernel. That is, it is not a separate computer.
 The first problem is collision. For example, two web applications on one machine both want port 80, and only one can have it.
 The second problem is reach. In other words, containers must talk to each other and to the outside world although none has a physical cable.
@@ -43,7 +43,7 @@ CNI stands for Container Network Interface (a standard for plugins that connect 
 ## 4
 In real life: engineers inspect these parts with ip and nsenter when a container cannot reach the network [2].
 Why this matters so much: most "the app cannot connect" faults in containers are about which network the program is really in. That is, localhost inside a container means the container itself, not the host machine.
-The wiring works in steps. The runtime creates a network namespace for the container. It creates a veth pair, puts one end inside the namespace and names it eth0, and attaches the other end to a bridge on the host. It gives the inside end an address from a private range and sets the bridge address as the default gateway. ==The veth pair is the cable between the private world and the host.== For traffic going outside, a NAT rule rewrites the private source address to the host address, and the reply is translated back. For traffic coming in, you publish a port, and a rule forwards a host port to a container port.
+The wiring works in steps. The runtime creates a network namespace for the container. It creates a veth pair, puts one end inside the namespace and names it eth0, and attaches the other end to a bridge on the host. It gives the inside end an address from a private range and sets the bridge address as the default gateway. ==The veth pair is the cable between the private world and the host.== For outside traffic, a NAT rule rewrites the private source address to the host address. The reply is translated back. For traffic coming in, you publish a port, and a rule forwards a host port to a container port.
 Docker's default network is such a bridge. On a user-defined bridge, containers can find each other by name through Docker's built-in name server, while on the default bridge they generally cannot [3].
 The host network mode removes the separation: the container uses the host's stack directly, which is fast and gives up isolation.
 ==Containers on the same bridge talk directly; containers on different bridges do not unless something routes between them.== That is, network membership is an access control.
@@ -214,7 +214,7 @@ Things go wrong in predictable places. That is, design for these.
 |Address ranges overlap the office network|Some hosts unreachable|Pick a different range|
 |Name server overloaded|Slow or failed lookups|Cache and scale it|
 |Old addresses hard coded|Breaks after restart|Use service names|
-==A published port can be opened on the host even when you expect the host firewall to block it.== That is, check the real exposure from another machine, because Docker manages its own firewall rules [3].
+==A published port can be open even when you expect the host firewall to block it.== That is, check the real exposure from another machine, because Docker manages its own firewall rules [3].
 Privileged containers and host networking remove protections, so use them only with a clear reason. In other words, ask what the container could do if it were taken over.
 A check in the build can stop risky settings.
 ```
@@ -227,7 +227,15 @@ assert public_ports(["5432:5432"]) == ["5432:5432"]
 assert public_ports(["0.0.0.0:80:80", "127.0.0.1:9000:9000"]) == ["0.0.0.0:80:80"]
 print("exposure check holds")
 ```
-The second and third assertions are the negative cases: a mapping without a local address counts as public. Run the check on every change to the deployment files, so that a risky mapping is noticed before it reaches a real machine. Review the exceptions with the team now and then, because a port opened for a short test is easily forgotten and may stay open for months without anybody looking at it again or remembering why it was added.
+The second and third assertions are the negative cases: a mapping without a local address counts as public. Run the check on every change to the deployment files, so that a risky mapping is noticed before it reaches a real machine. Review the exceptions with the team now and then. A port opened for a short test is easily forgotten and may stay open for months.
+@layers d13f | How each failure shows up and what to do
+  Database port published to the world: Unexpected logins; Remove the mapping
+  No network policy: Any pod reaches any pod; Start with default deny
+  Address ranges overlap the office network: Some hosts unreachable; Pick a different range
+  Name server overloaded: Slow or failed lookups; Cache and scale it
+  Old addresses hard coded: Breaks after restart; Use service names
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, database port published to the world shows as "unexpected logins", and the answer is to remove the mapping. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Real clusters need more than connectivity. That is, they need rules, encryption and visibility.
 Start with a default-deny policy in each namespace and then add only the paths you drew. For example, allow the web pods to reach the database pods on one port, and allow name lookups, which are easy to forget.
@@ -236,8 +244,12 @@ Flow logs and capture tools that understand pod names save hours, since addresse
 ==A policy you never test may not be enforced.== That is, try a forbidden connection on purpose and watch it fail.
 Some plugins ignore network policy completely, so confirm that yours enforces it before you rely on it.
 Plan address ranges for pods and services early, because changing them later is disruptive. Leave room for more nodes and keep them clear of the ranges your office and cloud networks already use. Record the choice where the whole team can find it.
+@flow d14f | Tightening a cluster network
+  Deny all by default > Allow the drawn paths > Allow name lookups > Try a forbidden connection
+  how: Follow the four steps in order.
+  desc: This is how rules are built. First, block everything. Second, open only the paths in your drawing. Third, remember name lookups. Fourth, prove that a forbidden path fails. Without it: a policy may not be enforced at all. Takeaway: test the refusal.
 ## 15
-Network namespaces arrived in the Linux kernel over several years in the 2000s, and containers built on them. That is, the pieces existed before the popular tools.
+Network namespaces arrived in the Linux kernel over several years in the 2000s, and containers built on them. That is, the pieces existed before the popular tools. The name Kubernetes comes from the Greek word for helmsman, and the project was released in 2014.
 |Year|What happened|Who or source|
 |2007|veth devices appear in Linux|Kernel developers|
 |2013|Docker released|Docker, Inc.|

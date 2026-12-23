@@ -250,16 +250,28 @@ assert diagnose("192.168.1.9", False, False, False) == "local"
 print("diagnosis order is correct")
 ```
 The second assertion is a useful negative case, since a working path must not be blamed for a name failure.
+@layers d13f | How each failure shows up and what to do
+  DHCP server down: 169.254 address; Restart service, check relay
+  Address pool full: New devices fail, old ones work; Enlarge pool or shorten lease
+  Two DHCP servers: Random wrong settings; Find and remove the rogue one
+  Wrong gateway: Local works, outside fails; Correct the setting
+  Duplicate address: Connection flaps; Find both and change one
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, dhcp server down shows as "169.254 address", and the answer is to restart service, check relay. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Larger networks add care around these simple helpers. That is, the same ideas with protection and scale.
 A relay agent marks each forwarded request with the subnet it came from, so the server can choose the right pool. In other words, one server can serve many networks.
 Gateway redundancy protocols such as VRRP let two or more routers share a virtual address and MAC address [8]. One is active and the others wait. Hosts keep one gateway setting and do not notice a switch.
 Lease length is a trade. Short leases return addresses quickly, which suits a café with many visitors. Long leases reduce traffic and survive a short server outage, which suits a stable office.
-==Lease length trades fast reuse of addresses against resilience to a server outage.== That is, a one-hour lease and a server that is down for two hours leaves devices without addresses.
+==Lease length trades fast reuse of addresses against resilience to a server outage.== That is, with a one-hour lease, a two-hour outage leaves devices without addresses.
 IPv6 replaces ARP with Neighbor Discovery, which uses ICMPv6, and it can configure addresses without DHCP. It has its own note. For example, blocking all ICMPv6 will break an IPv6 network.
 For measurement over time, teams send probes automatically and chart the loss and delay. A single ping can mislead, so use many samples and look at the spread.
+@flow d14f | How a relay serves a second network
+  Client broadcasts > Relay marks the subnet > Server picks the pool > Offer returns
+  how: Follow the arrows from the client to the offer.
+  desc: The server sits in another network. First, the client shouts on its own network. Second, the relay adds where the request came from. Third, the server chooses the matching pool. Fourth, the offer travels back. Without it: every network would need its own server. Takeaway: one server can serve many networks.
 ## 15
-The names describe the jobs. That is, DHCP is the Dynamic Host Configuration Protocol, because it configures hosts and does so dynamically.
+The names describe the jobs. That is, DHCP is the Dynamic Host Configuration Protocol, because it configures hosts and does so dynamically. The name DHCP appears in RFC 1531, published in 1993.
 ARP is the Address Resolution Protocol, since it resolves one address into another. ICMP is the Internet Control Message Protocol. The word ping is borrowed from the sound of a sonar pulse, and traceroute traces the route.
 |Year|What happened|Who or source|
 |1981|ICMP defined|RFC 792, J. Postel [6]|
