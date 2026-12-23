@@ -1,0 +1,347 @@
+TITLE: 0.0.13 Routing: Routing Tables, Static and Dynamic Routes, OSPF, BGP, Autonomous Systems and Peering
+SUB: Networking, Intermediate. How packets find a path across one network and across the whole Internet.
+## 1
+In real life: routing is done by routers, which are physical machines with tables in memory, and by software in your computer and in cloud platforms [1].
+A packet leaves your laptop for a server on another continent. That is, it must cross many networks owned by different companies, and no single machine knows the whole path in detail.
+Each router needs only to choose the next step. For example, "send this toward the provider on the left" is enough.
+Someone must fill in those choices. A person could type every route by hand, but a large network changes all the time. In other words, a cable is cut at night and nobody is awake to edit the tables.
+So routers need a way to learn routes from each other and to react when something fails. By this I mean that the network must repair its own map.
+==Routing is the work of choosing the next hop for each packet and keeping those choices current.== That is, forwarding uses the table, and routing builds it.
+If you do not understand it, you cannot explain why a region becomes unreachable, why traffic takes a strange path or how one wrong announcement can disturb a large part of the Internet.
+@cols d1 | Typed routes and learned routes
+  Static: typed by a person; does not change itself; simple to read; fine for small networks
+  Dynamic: learned from neighbours; reacts to failure; needs a protocol; fits large networks
+  how: Read each row across the two columns.
+  desc: The left column is written by hand. The right column is learned by the routers. First, the difference shows when a link breaks. Second, learning costs some setup. Without it: someone would have to repair every table by hand. Takeaway: type the small, teach the large.
+## 2
+Think of road signs across many countries. That is, you do not carry a map of every road, you follow the next sign.
+First, each junction has a sign that says which road leads toward which city. This is a routing table.
+Second, a town council may paint its own signs by hand for a few local streets. This is static routing.
+Third, a road authority has inspectors who tell each other when a bridge closes, so signs are updated. This is dynamic routing.
+Fourth, between countries, governments agree which traffic may cross their roads, often for payment or in exchange. For example, two neighbouring countries may let each other's cars through for free.
+In other words, the choice of path is partly about distance and partly about agreements.
+@seq d2 | A bridge closes and signs change
+  actors: Inspector A; Junction; Inspector B
+  0>2 the bridge is closed
+  2>1 change the sign
+  0>1 new road is longer but open
+  how: Read from top to bottom.
+  desc: One inspector reports a closure. The other updates the junction. Traffic is then sent another way. First, the news travels between inspectors. Without it: drivers would keep driving to the closed bridge. Takeaway: news of failure must travel faster than the traffic.
+The analogy stops at one point. That is, road signs show one direction, while routers may spread traffic over several equal paths at once.
+## 3
+Learn these words first, since router screens use them [2]. That is, they are the language of routing.
+|Word|Plain meaning|Example|
+|Route|A destination block and a next hop|10.2.0.0/16 via 10.0.0.1|
+|Routing table|The list of routes|ip route|
+|Next hop|The neighbour to send to|Gateway address|
+|Metric|Cost used to compare routes|Lower is better|
+|Default route|Match for everything else|0.0.0.0/0|
+|Convergence|All routers agree again|After a failure|
+|Autonomous system|A network under one policy|An ISP|
+|IGP|Routing inside one system|OSPF|
+|EGP|Routing between systems|BGP|
+|Peering|Two networks exchange traffic|At an exchange point|
+|Transit|Paying a provider to reach everyone|Upstream link|
+A metric is a number that lets a router prefer one path. For example, a fast link may get a lower cost than a slow one. In the same way, a hop count treats every link as equal.
+An autonomous system has a number, written like AS64500. In other words, it is the unit that BGP talks about.
+## 4
+In real life: your computer has a small routing table, your home router has a slightly larger one, and backbone routers hold around a million IPv4 routes [3] (the figure grows, so verify it).
+Why this matters so much: routing decides whether your service is reachable and how long the trip takes. A design that ignores it may place users far from servers or depend on a single provider. That is, availability begins below your code.
+A router looks at the destination address of a packet and finds every route whose block contains it. It chooses the one with the longest prefix [4]. ==The longest matching prefix wins, whatever the metric says.== Only among routes for the same block does it compare the source of the route and then the metric.
+When several sources offer the same block, vendors rank them. For example, a directly connected network is preferred, then static routes, then some dynamic protocols. The exact ranking differs between products.
+Static routes are typed by a person. Dynamic protocols exchange information between routers. Two families matter. Link state protocols, such as OSPF, flood each router's view of its links, so every router builds the same map and computes the shortest paths using Dijkstra's method [5]. Distance vector protocols, such as RIP, tell neighbours how far each destination is, and learn slowly from each other [6].
+The Internet is divided into autonomous systems, each run by one organisation with its own policy. Between them runs BGP, the Border Gateway Protocol [7]. ==BGP chooses paths mainly by business policy, not by the shortest distance.== It carries, for each block, the list of systems the route passes through, and a router rejects a route containing its own number to avoid loops.
+BGP runs over TCP port 179, so a session is a long-lived connection between two routers. External BGP connects different systems, and internal BGP shares external routes inside one system.
+Networks connect in two ways. With transit, one pays another to reach the rest of the Internet. With peering, two networks exchange traffic for their own customers, often at an Internet exchange point.
+What this is NOT: BGP does not verify that an announcement is true by itself. ==A network can announce a block it does not own, which is called a hijack.== Protections such as RPKI reduce the risk [8].
+@flow d3 | How a router chooses a route
+  All matching blocks > Longest prefix > Preferred source > Lowest metric > Install the route
+  how: Read from left to right.
+  desc: The router finds every match. It keeps the most specific. Among equals, it trusts the better source. Then it compares cost. The winner goes into the forwarding table. First, specificity comes before everything. Without it: a broad route could override a precise one. Takeaway: specific first.
+@cols d4 | Link state and distance vector
+  Link state: floods link information; every router maps the area; computes paths; fast to react
+  Distance vector: tells neighbours distances; no full map; learns by rumour; slower
+  how: Compare the columns row by row.
+  desc: The left column builds a full map. The right column passes along distances. First, the first converges faster in large networks. Second, the second is simpler. Without it: you could not say why OSPF replaced RIP in most networks. Takeaway: a map beats a rumour.
+* Forwarding picks the longest match; routing protocols keep the table current; BGP connects organisations by policy.
+## 5
+We now grow a company from one office to many, and watch the routing needs change. That is, each stage adds a problem.
+Stage 1: one office has one router with a default route to the provider.
+Stage 2: a second office is linked, and the administrator types static routes on both sides.
+Stage 3: more sites are added, and typing routes becomes slow and error prone.
+@flow d5 | Stages 1 to 3, from one default to many static
+  One default route > Two sites static > Many sites static > Errors and slow repair
+  how: Follow from left to right.
+  desc: One route is enough at first. A second site needs a route each way. Many sites multiply the lines. Mistakes and delays grow. First, a missing return route looks like a dead link. Without it: traffic goes out but not back. Takeaway: routes are needed in both directions.
+Stage 4: the company runs OSPF, so routers learn the sites themselves and reroute around a cut link.
+Stage 5: it takes two providers and runs BGP with its own address block, so that the failure of one provider does not cut it off.
+@flow d6 | Stages 4 and 5, self-repair and two providers
+  Run OSPF inside > Reroute on failure > Add second provider > Announce with BGP
+  how: Read left to right.
+  desc: An inside protocol learns the sites. Failures are routed around. A second provider is added. BGP tells the world. First, inside and outside use different protocols. Without it: one provider fault would take the company offline. Takeaway: redundancy needs routing.
+In other words, the protocols change as the network grows, but the table idea stays.
+## 6
+Routing belongs to the infrastructure design, and its limits reach application behaviour. That is, plan it with availability.
+|Design level|What matters|Example question|
+|Requirements|Uptime and regions|What if a provider fails?|
+|High-level design (current focus)|Paths, providers, regions|How does traffic reach each region?|
+|Application architecture|Retries and timeouts|What happens during convergence?|
+|Low-level design|Route tables and filters|Which routes are allowed?|
+In a cloud network, you write route tables that say where each subnet's traffic goes. That is, a table with a route to an Internet gateway makes a subnet public.
+Global services often use anycast, where many sites announce the same address and routing carries each user to a nearby one. For example, this is common for DNS and content delivery.
+During a change, some packets are lost until routers agree. In other words, clients should retry with care.
+## 7
+These are the parts of a routing system [2]. That is, each has a role.
+|Part|What it is|Its job|If it is wrong|
+|Routing table|All candidate routes|Holds the choices|Traffic lost|
+|Forwarding table|The chosen routes, in fast memory|Moves each packet|Slow or wrong forwarding|
+|Protocol process|Software speaking OSPF or BGP|Learns routes|No updates|
+|Neighbour session|Link between two routers|Carries the news|Routes disappear|
+|Policy or filter|Rules on what to accept or announce|Protects and steers|Leaks or hijacks|
+|Metric|Cost value|Ranks equal prefixes|Odd paths|
+The forwarding table is what the hardware uses at line speed. In other words, the control part thinks and the data part moves.
+A route filter is a list of what may be accepted or announced. For example, a customer should be allowed to announce only its own blocks.
+@star d7 | What a BGP announcement carries
+  center: Announcement
+  leaves: Prefix; Next hop; AS path; Preference values; Communities
+  how: Start in the middle and read each spoke.
+  desc: The message names the block and the neighbour to use. It lists the systems passed. It carries values that steer choice. It can carry tags. First, the path both prevents loops and informs the choice. Without it: routers could not avoid going in circles. Takeaway: a route carries its history.
+@photo p1 | A real router, where routes are stored
+  router
+  how: Look at the several sockets on the back.
+  desc: Each socket can lead to a different neighbour, which is why a router needs a table to choose. First, packets enter on one port. Second, the table decides which port they leave by. Without it: the box could not pick a direction. Takeaway: routing decisions end at a physical port.
+## 8
+Follow a packet from your home to a distant server. That is, see where decisions are made.
+|Word you need|Meaning in this example|
+|Default route|Your router sends everything to the provider|
+|Peering point|Where the two providers meet|
+|Return path|The route the reply takes|
+Step 1: your laptop finds no local match and sends the packet to its default gateway.
+Step 2: your home router uses its default route to the provider.
+Step 3: inside the provider, the internal protocol carries the packet toward the exit that leads to the destination.
+Step 4: at a peering point, BGP has chosen the next provider, which carries the packet to the server's network.
+Step 5: the reply is routed independently and may take a different path. ==Forward and return paths can differ.== That is, a working outbound route proves nothing about the way back.
+@seq d8 | A packet crossing three networks
+  actors: Your provider; Exchange point; Server network
+  0>1 packet toward server
+  1>2 handed to next system
+  2>0 reply by its own route
+  how: Read from top to bottom.
+  desc: Your provider forwards toward the exchange. The packet passes to the destination network. The reply comes back on a route chosen from that side. First, each system decides for itself. Without it: there would be no independent policy. Takeaway: each side chooses its own direction.
+## 9
+A team finds that users in one country reach a service slowly. That is, a routing puzzle.
+|Word you need|Meaning in this example|
+|traceroute|List of routers on the path|
+|Peering|Direct exchange between two networks|
+|Anycast|One address at several sites|
+Step 1: a user runs traceroute to the service and finds the path goes through another continent.
+Step 2: the team checks which autonomous systems appear in the path.
+Step 3: they learn that the user's provider and the service do not peer in the user's region.
+Step 4: the team adds a presence at a local exchange point or uses a content delivery network nearby.
+Step 5: the path shortens and latency falls.
+Without it: they would tune the code for nothing. With it: they fix the path itself.
+What to notice: First, geography does not decide the route; that is, agreements do. Second, measure from the affected place; in other words, a test from your office can mislead. Third, keep a note of the path before and after; by this I mean that paths change without your action.
+Public route collectors and looking glass servers show how other networks see your block.
+@flow d9 | Finding why a path is long
+  Measure delay > Run traceroute > Find the networks > Check peering > Move closer
+  how: Read from left to right.
+  desc: You start with the symptom. You look at the path. You identify who carries it. You check whether they connect nearby. You add presence where needed. First, evidence comes before change. Without it: the fix could be in the wrong place. Takeaway: see the path first.
+## 10
+You meet routing in every network with more than one subnet. That is, in homes, companies and clouds.
+|Situation|Routing used|Watch for|
+|Home|One default route|Nothing to tune|
+|Small office with two sites|Static routes|Return route|
+|Company backbone|OSPF or similar|Area design|
+|Multiple providers|BGP|Filters and failover|
+|Cloud virtual network|Route tables|Overlapping blocks|
+When two cloud networks are connected, each needs routes to the other's block. For example, peering two virtual networks is useless until the route tables say so.
+In other words, a connection and a route are two separate things, and both are required.
+Keep a diagram that shows which block leads where.
+## 11
+Inside a router there are two planes of work. That is, one decides and one forwards.
+First, the control plane runs the protocols, builds a routing table and picks the best routes.
+Second, it copies those choices into the forwarding table, which special chips search very quickly.
+Third, OSPF sends small hello messages to notice that a neighbour is still there. When hellos stop, it floods the news and recalculates [5].
+Fourth, BGP sends keepalives, and when a session ends it withdraws the routes learned from it.
+Fifth, faster failure detection can be added with BFD, which checks a link many times a second [9].
+Where several routes tie, many routers use equal cost multipath, spreading flows across them. ==Routers usually keep one flow on one path, so its packets stay in order.== That is, they hash the addresses and ports to pick the path.
+For example, one very large flow cannot be split across two links this way.
+@flow d10 | After a link fails
+  Neighbour silent > Tell the others > Recalculate > Update forwarding > Traffic returns
+  how: Read from left to right.
+  desc: Silence is detected. The news is spread. Each router computes new paths. The hardware table is rewritten. Traffic flows again. First, the time from the first box to the last is convergence. Without it: traffic would be sent into a dead end. Takeaway: faster detection means shorter outages.
+@cols d11 | Control plane and forwarding plane
+  Control: runs protocols; builds the table; slow path; software
+  Forwarding: moves packets; uses the chosen table; fast path; often hardware
+  how: Compare the two columns.
+  desc: The left column thinks. The right column moves data. First, the forwarding side must not wait for the thinking side. Without it: every packet would be slowed by calculation. Takeaway: decide once, forward many times.
+## 12
+A few lines of Python show both ideas, the longest prefix match and the shortest path. That is, it is a model for learning.
+```
+# routing_demo.py
+import heapq
+import ipaddress
+
+table = {"0.0.0.0/0": "provider", "10.0.0.0/8": "core", "10.2.0.0/16": "site-b"}
+
+def lookup(dest):
+    ip = ipaddress.ip_address(dest)
+    nets = [ipaddress.ip_network(n) for n in table]
+    best = max((n for n in nets if ip in n), key=lambda n: n.prefixlen)
+    return table[str(best)]
+
+def shortest(graph, start):
+    dist = {start: 0}
+    queue = [(0, start)]
+    while queue:
+        d, node = heapq.heappop(queue)
+        if d > dist[node]:
+            continue
+        for nxt, cost in graph[node].items():
+            if d + cost < dist.get(nxt, float("inf")):
+                dist[nxt] = d + cost
+                heapq.heappush(queue, (d + cost, nxt))
+    return dist
+
+print(lookup("10.2.5.9"), lookup("10.9.0.1"), lookup("8.8.8.8"))
+links = {"A": {"B": 1, "C": 5}, "B": {"A": 1, "C": 1}, "C": {"A": 5, "B": 1}}
+print(shortest(links, "A"))
+```
+Lines 5 to 11: a tiny table and the longest match rule.
+Lines 13 to 24: Dijkstra's method, which OSPF uses on its map of links.
+Using it: run python routing_demo.py. It prints site-b, core and provider, then a cost of 2 to C by way of B.
+Change the direct A to C cost to 1 and predict the new answer before you run it.
+@flow d12 | The steps of the shortest path code
+  Start at A > Take nearest node > Try its neighbours > Keep cheaper paths > Repeat
+  how: Read from left to right.
+  desc: The code begins at the start node. It visits the closest node next. It tests each link from there. It keeps any cheaper route found. It repeats until nothing is left. First, the order by distance makes the answer correct for positive costs. Without it: a longer path might be chosen. Takeaway: nearest first.
+## 13
+Routing mistakes can have very wide effects. That is, treat route changes with care.
+|What goes wrong|What you see|Safe reaction|
+|Missing return route|One-way traffic|Add route on the far side|
+|Wrong filter|Routes leaked or blocked|Correct the policy, review|
+|Route hijack|Traffic goes elsewhere|Report, use origin validation|
+|Routing loop|TTL exceeded replies|Fix conflicting routes|
+|Flapping link|Repeated recalculation|Damp or repair the link|
+==A wrong BGP announcement can spread across many networks within minutes.== That is, your own error or another's can move traffic far from where it should go.
+Well known events show this. In 2008 a provider's announcement drew YouTube traffic away for a time, and in 2021 a configuration change withdrew routes that led to Facebook's name servers [10] [11]. Read the published accounts before quoting details.
+Protect yourself with filters on what you accept and announce, limits on the number of routes from a neighbour and origin validation where your providers support it.
+A small test of your intended policy helps before you deploy it.
+```
+# test_filter.py
+import ipaddress
+
+ALLOWED = ipaddress.ip_network("203.0.113.0/24")
+
+def may_announce(prefix):
+    return ipaddress.ip_network(prefix).subnet_of(ALLOWED)
+
+assert may_announce("203.0.113.0/24")
+assert not may_announce("198.51.100.0/24")
+assert not may_announce("0.0.0.0/0")
+print("only our own block is announced")
+```
+The last two assertions are the negative cases: another organisation's block and the default route must be refused.
+Before any change, write down the routes you expect to see and how you will undo the change. For example, record the current table, apply one filter, then compare the two tables. In other words, a difference you did not expect is your signal to stop and roll back.
+## 14
+Some advanced points appear in large networks. That is, the same ideas with more control.
+OSPF divides a large network into areas around a backbone area numbered zero, which limits how far link changes spread [5]. In other words, a flap in one corner need not disturb the whole company.
+In BGP, operators steer traffic with preference values, path prepending and more specific prefixes. Each has side effects, since other networks apply their own policy.
+Route origin validation checks that the system announcing a block is allowed to, using records signed under RPKI [8]. It does not check the whole path.
+Inside one data centre, many designs use BGP too, because it scales and is well understood [12].
+==Protection against hijacks depends on other networks too, not only on your own settings.== That is, sign your blocks and also watch how the world sees them.
+Segment routing and similar methods let the sender choose a path through the network, which is used in large carrier networks.
+When you plan changes, apply them in small steps and keep a way to reach the router that does not depend on the routes you are changing. For example, a separate management link can save a long journey to a data centre.
+## 15
+Routing means choosing a route. OSPF is Open Shortest Path First: open because its specification is public, and shortest path first because of the method it uses. BGP is the Border Gateway Protocol, because it speaks across borders between networks.
+|Year|What happened|Who or source|
+|1956|Shortest path method devised, published 1959|E. W. Dijkstra|
+|1988|RIP documented|RFC 1058|
+|1989|First BGP and OSPF documents|RFC 1105 and RFC 1131|
+|1998|OSPF version 2|RFC 2328 [5]|
+|2006|BGP version 4 revised|RFC 4271 [7]|
+|2012|RPKI architecture|RFC 6480 [8]|
+BGP was designed for a much smaller and more trusting Internet. In other words, security was added later, which explains many of today's protections.
+Please verify exact years in the documents before quoting them.
+## 16
+Routing failures tend to be large and sudden. That is, check the latest change first.
+|Failure|Blast radius|How you notice|Recovery|
+|Announcement withdrawn|Whole service|Unreachable everywhere|Restore the announcement|
+|Route leak|Many networks|Odd slow paths|Filter and contact peers|
+|Provider outage|Users of that path|Partial unreachability|Fail over to second|
+|OSPF neighbour down|One part of network|Route changes|Repair link, check timers|
+|Bad static route|One destination|Black hole|Correct or remove it|
+First, test from several places, since routing problems are often seen only from some networks. Second, run traceroute in both directions if you can. Third, check public route views for your block. Fourth, review the last change and be ready to undo it.
+Keep out-of-band access, meaning a separate way in, for the day when the routes you need are gone.
+Name services deserve special care, because losing them hides everything else.
+## 17
+Beginners often imagine routing as simpler than it is. That is, check yourself.
+|Mistake|Why it happens|What is true|
+|The router knows the whole path|It forwards correctly|It chooses only the next hop|
+|Shortest path means fastest|Distance sounds like speed|Policy and load matter|
+|A connection implies a route|The cable is plugged in|Routes must be added both ways|
+|Both directions use one path|It seems natural|They often differ|
+|BGP is secure by default|It works daily|It trusts neighbours unless filtered|
+The third mistake is common in cloud networks. For example, two virtual networks are peered but the traffic fails until the route tables are updated.
+The second mistake leads to strange expectations. In other words, a path through a far city can be normal if that is where two networks meet.
+Say "next hop" and "path" carefully, since they are not the same.
+## 18
+Some terms sit next to routing and are easy to mix. That is, keep them apart.
+|Term|What it is|Difference|
+|Switching|Forwarding by MAC inside a LAN|Routing is by IP between networks|
+|ECMP|Using equal routes together|Spreads flows, not single packets|
+|Anycast|One address at many sites|Routing picks the site|
+|SD-WAN|Managed choice over several links|Adds policy on top of routing|
+|Load balancer|Spreads requests to servers|Works after packets arrive|
+Anycast relies on ordinary routing. That is, no special packet is needed, because each site simply announces the same block.
+For example, if one site fails and withdraws the announcement, traffic moves to the next nearest site. In other words, routing itself does the failover.
+A load balancer and routing can work together, one choosing a site and the other a server.
+## 19
+Choose routing by the size of the network and the cost of an outage. That is, more resilience costs more work.
+|Choice|Gain|Price|Pick it when|
+|Default route only|Nothing to manage|Single path|One office|
+|Static routes|Predictable|Manual repair|A few stable sites|
+|OSPF|Automatic repair inside|Design and tuning|Many routers|
+|BGP with two providers|Survive a provider failure|Own addresses and expertise|High availability needs|
+|Cloud provider routing|Managed for you|Less control|Most cloud systems|
+Most teams should rely on managed cloud routing and add only the route tables they need. In other words, do not run BGP yourself without a clear reason.
+If uptime demands it, test the failover on a planned day, not during an outage.
+Write down the expected path, so that a difference is easy to spot.
+## 20
+Interviewers ask about routing when they discuss availability. That is, explain the idea and the risk.
+|Question|Answer|
+|How does a router choose a route?|Longest prefix first, then preference and metric|
+|What is an autonomous system?|A network under one routing policy|
+|What is BGP for?|Routing between autonomous systems|
+|OSPF or BGP inside a company?|Usually OSPF inside and BGP at the edge|
+|What is peering?|Two networks exchanging their own traffic|
+|What is a route hijack?|Announcing a block without the right to|
+A strong answer about an outage mentions that traffic depends on announcements. For example, if your prefixes are withdrawn, healthy servers become unreachable.
+Also mention that name servers reachable only through your own routes can fail at the same time.
+Then describe a way to keep access during such an event.
+## 21
+Check your understanding. That is, cover the right column and answer.
+|Question|Answer|
+|What beats a /16 route for the same address?|A /24 route|
+|What does 0.0.0.0/0 match?|Everything|
+|Which protocol runs on TCP port 179?|BGP|
+|What method does OSPF use for paths?|Dijkstra's shortest path|
+|What is convergence?|Routers agreeing again after a change|
+|What does RPKI check?|Whether a system may originate a block|
+If any answer was hard, reread step 4. In other words, draw a small table and apply the longest match by hand.
+As a practice task, print your computer's routing table with route print or ip route and find the default route.
+Then traceroute to two distant sites and compare how many networks each path crosses.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] J. Kurose and K. Ross, Computer Networking: A Top-Down Approach, 8th edition, Pearson, chapters 4 and 5.
+- [2] A. S. Tanenbaum and D. Wetherall, Computer Networks, 5th edition, Pearson, 2011, chapter 5.
+- [3] CIDR Report and BGP table statistics, public route collectors.
+- [4] RFC 1812, Requirements for IP Version 4 Routers, 1995.
+- [5] RFC 2328, OSPF Version 2, 1998.
+- [6] RFC 2453, RIP Version 2, 1998.
+- [7] RFC 4271, A Border Gateway Protocol 4 (BGP-4), 2006.
+- [8] RFC 6480, An Infrastructure to Support Secure Internet Routing, 2012.
+- [9] RFC 5880, Bidirectional Forwarding Detection, 2010.
+- [10] RIPE NCC, YouTube Hijacking: A RIPE NCC RIS case study, 2008.
+- [11] Meta Engineering, More details about the October 4 outage, 2021.
+- [12] RFC 7938, Use of BGP for Routing in Large-Scale Data Centers, 2016.
