@@ -4418,6 +4418,405 @@
    ]
   },
   {
+   "note": "0.28",
+   "key": "d1",
+   "kind": "cols",
+   "title": "Two questions about speed",
+   "data": [
+    "Latency: how long one trip takes; set by distance and queues; matters for small requests; hard to buy",
+    "Bandwidth: how much per second; set by the link; matters for big transfers; can be bought"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d1b",
+   "kind": "flow",
+   "title": "Where the waiting comes from",
+   "data": [
+    "Find address > Connect > Secure > Request > Wait > Receive"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d1bb",
+   "kind": "flow",
+   "title": "What happens before your request",
+   "data": [
+    "TCP handshake > TLS handshake > Request > Response"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d2",
+   "kind": "seq",
+   "title": "Filling a long pipe",
+   "data": [
+    "actors: Tap; Pipe; Tank",
+    "0>1 open the tap",
+    "1>2 first drops arrive later",
+    "0>1 keep feeding while waiting",
+    "1>2 steady flow"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d2b",
+   "kind": "cols",
+   "title": "The van and the road",
+   "data": [
+    "Van size: how much fits at once; matters for large files",
+    "Road length: how long a trip takes; matters for many small exchanges"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d2bb",
+   "kind": "cols",
+   "title": "A phone call and a connection",
+   "data": [
+    "Phone: dial; confirm the shop; identify yourself; ask; keep the line open",
+    "Connection: TCP handshake; certificate check; keys; request; keep-alive"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d3",
+   "kind": "flow",
+   "title": "The round trips before the first byte",
+   "data": [
+    "DNS lookup > TCP handshake > TLS handshake > Request > First byte"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d4",
+   "kind": "cols",
+   "title": "What helps small and large requests",
+   "data": [
+    "Small requests: fewer round trips; reuse connections; nearer servers; less waiting",
+    "Large transfers: enough window; low loss; more bandwidth; parallel streams"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d3b",
+   "kind": "seq",
+   "title": "Opening a connection, old and new",
+   "data": [
+    "actors: Browser; Server",
+    "0>1 TCP hello",
+    "1>0 TCP reply",
+    "0>1 TLS hello",
+    "1>0 TLS reply",
+    "0>1 QUIC hello with TLS",
+    "1>0 QUIC reply, ready"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d3bb",
+   "kind": "seq",
+   "title": "A new secure connection",
+   "data": [
+    "actors: Client; Server",
+    "0>1 SYN",
+    "1>0 SYN and ACK",
+    "0>1 ACK and TLS hello",
+    "1>0 TLS reply and certificate",
+    "0>1 request",
+    "1>0 response"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, fewer trips and shorter paths",
+   "data": [
+    "New connection each > Reuse and HTTP/2 > Edge for files > Fewer and shorter trips"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, smaller and watched",
+   "data": [
+    "Smaller files > Set latency budget > Watch p95 and p99 > Alert on change > Repeat"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d4b",
+   "kind": "flow",
+   "title": "Stages 1 to 3, fewer trips and fewer bytes",
+   "data": [
+    "New connection each time > Reuse connections > Compress and cache"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d5b",
+   "kind": "layers",
+   "title": "Stages 4 and 5, shorter road and better transport",
+   "data": [
+    "Users: Phones; Laptops",
+    "Edge: Cached copy nearby; HTTP/3",
+    "Origin: Your servers"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d4bb",
+   "kind": "flow",
+   "title": "Stages 1 to 3, removing repeated setup",
+   "data": [
+    "New connection per call > Distance grows > Keep connections open"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d5bb",
+   "kind": "layers",
+   "title": "Stages 4 and 5, pooling in two places",
+   "data": [
+    "Callers: Copy 1; Copy 2; Copy 3",
+    "Local pool: Pool; Pool; Pool",
+    "Shared pool: Pooling proxy",
+    "Server: Database"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d7",
+   "kind": "star",
+   "title": "What makes up delay",
+   "data": [
+    "center: Total delay",
+    "leaves: Distance; Transmission; Queueing; Processing; Round trips; Server work"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real switch, one of the places queues form",
+   "data": [
+    "switch"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d6b",
+   "kind": "star",
+   "title": "What adds up to the wait",
+   "data": [
+    "center: Time to show a page",
+    "leaves: Name lookup; Handshake; Distance; Queues; Server work; Transfer"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "p1b",
+   "kind": "photo",
+   "title": "Real optical fibre, which limits how fast a signal can travel",
+   "data": [
+    "fibre"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "p1bb",
+   "kind": "photo",
+   "title": "A real network socket, where each new connection arrives",
+   "data": [
+    "ethport"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d8",
+   "kind": "seq",
+   "title": "A sender with too small a window",
+   "data": [
+    "actors: Sender; Network; Receiver",
+    "0>2 send 64 KB",
+    "1>1 sender waits for confirmation",
+    "2>0 confirmed after 100 ms",
+    "0>2 send next 64 KB"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d7b",
+   "kind": "flow",
+   "title": "A page load over QUIC",
+   "data": [
+    "Learn support > One handshake > Open streams > Replies in any order > Resend only what was lost"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d7bb",
+   "kind": "flow",
+   "title": "The first and second request",
+   "data": [
+    "Look up > Handshakes > Request one > Return to pool > Request two at once"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Investigating a slow page",
+   "data": [
+    "See waterfall > Find the chain > Parallel or combine > Cache > Measure again"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d8b",
+   "kind": "flow",
+   "title": "How the team worked through the delay",
+   "data": [
+    "Measure > Reuse and compress > Move content closer > Enable HTTP/3 > Compare"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d8bb",
+   "kind": "flow",
+   "title": "Cutting the setup work",
+   "data": [
+    "Five connections > Five handshakes > One host name > One shared connection > Faster page"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d10",
+   "kind": "flow",
+   "title": "Where data waits",
+   "data": [
+    "App buffer > Socket buffer > Card queue > Network queues > Receiver buffer"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d11",
+   "kind": "cols",
+   "title": "Average and percentiles",
+   "data": [
+    "Average: easy to compute; hides slow cases; can look fine; misleads",
+    "Percentiles: show tails; p50, p95 and p99; match user pain; need enough samples"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d9b",
+   "kind": "flow",
+   "title": "How a lost QUIC packet is repaired",
+   "data": [
+    "Packet lost > Receiver reports gap > Sender resends data > That stream resumes"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d9bb",
+   "kind": "flow",
+   "title": "The life of a pooled connection",
+   "data": [
+    "Borrow > Use > Reset > Return > Retire when old"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d12",
+   "kind": "flow",
+   "title": "What the numbers say",
+   "data": [
+    "Compute product > Compare window > See percentiles > Choose the fix"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d10b",
+   "kind": "flow",
+   "title": "What the program adds together",
+   "data": [
+    "Round trips times delay > Size over bandwidth > Add them > Compare changes"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d10bb",
+   "kind": "flow",
+   "title": "What the program adds up",
+   "data": [
+    "Setup cost > Times connections opened > Plus one trip per request > Total"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Testing from one place: Good results, unhappy users; Test from user regions",
+    "Trusting averages: Hidden slow group; Track percentiles",
+    "Many changes at once: Unknown cause; Change one thing",
+    "Load test on production: Outage; Use a test environment",
+    "Tuning without a baseline: No way to compare; Record before"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d11b",
+   "kind": "flow",
+   "title": "Finding why something is slow",
+   "data": [
+    "Measure phases > Find the largest > Change one thing > Measure again > Keep or undo"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d11bb",
+   "kind": "flow",
+   "title": "Finding a connection problem",
+   "data": [
+    "Slow requests > Check pool wait > Check new connections per second > Check server limit"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d14f",
+   "kind": "flow",
+   "title": "Setting a goal before tuning",
+   "data": [
+    "Choose the percentile > Choose the place > Set the target > Change one thing > Stop at the goal"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d12b",
+   "kind": "cols",
+   "title": "HTTP/2 and HTTP/3",
+   "data": [
+    "HTTP/2: runs over TCP; one loss stalls all; works through almost every network",
+    "HTTP/3: runs over QUIC on UDP; loss stays in one stream; may need fallback"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "d12bb",
+   "kind": "cols",
+   "title": "New, reused and resumed",
+   "data": [
+    "New: full handshakes; slowest; always works",
+    "Reused: no handshake; fastest; needs an open connection",
+    "Resumed: shorter TLS setup; after a break; needs saved ticket"
+   ]
+  },
+  {
    "note": "0.3.2",
    "key": "d1",
    "kind": "cols",
@@ -5041,405 +5440,6 @@
    "data": [
     "Plain: IP header; TCP header; data",
     "Tunnelled: outer IP header; tunnel header; inner IP, TCP and data"
-   ]
-  },
-  {
-   "note": "0.5.1",
-   "key": "d1",
-   "kind": "cols",
-   "title": "Two questions about speed",
-   "data": [
-    "Latency: how long one trip takes; set by distance and queues; matters for small requests; hard to buy",
-    "Bandwidth: how much per second; set by the link; matters for big transfers; can be bought"
-   ]
-  },
-  {
-   "note": "0.5.1",
-   "key": "d2",
-   "kind": "seq",
-   "title": "Filling a long pipe",
-   "data": [
-    "actors: Tap; Pipe; Tank",
-    "0>1 open the tap",
-    "1>2 first drops arrive later",
-    "0>1 keep feeding while waiting",
-    "1>2 steady flow"
-   ]
-  },
-  {
-   "note": "0.5.1",
-   "key": "d3",
-   "kind": "flow",
-   "title": "The round trips before the first byte",
-   "data": [
-    "DNS lookup > TCP handshake > TLS handshake > Request > First byte"
-   ]
-  },
-  {
-   "note": "0.5.1",
-   "key": "d4",
-   "kind": "cols",
-   "title": "What helps small and large requests",
-   "data": [
-    "Small requests: fewer round trips; reuse connections; nearer servers; less waiting",
-    "Large transfers: enough window; low loss; more bandwidth; parallel streams"
-   ]
-  },
-  {
-   "note": "0.5.1",
-   "key": "d5",
-   "kind": "flow",
-   "title": "Stages 1 to 3, fewer trips and shorter paths",
-   "data": [
-    "New connection each > Reuse and HTTP/2 > Edge for files > Fewer and shorter trips"
-   ]
-  },
-  {
-   "note": "0.5.1",
-   "key": "d6",
-   "kind": "flow",
-   "title": "Stages 4 and 5, smaller and watched",
-   "data": [
-    "Smaller files > Set latency budget > Watch p95 and p99 > Alert on change > Repeat"
-   ]
-  },
-  {
-   "note": "0.5.1",
-   "key": "d7",
-   "kind": "star",
-   "title": "What makes up delay",
-   "data": [
-    "center: Total delay",
-    "leaves: Distance; Transmission; Queueing; Processing; Round trips; Server work"
-   ]
-  },
-  {
-   "note": "0.5.1",
-   "key": "p1",
-   "kind": "photo",
-   "title": "A real switch, one of the places queues form",
-   "data": [
-    "switch"
-   ]
-  },
-  {
-   "note": "0.5.1",
-   "key": "d8",
-   "kind": "seq",
-   "title": "A sender with too small a window",
-   "data": [
-    "actors: Sender; Network; Receiver",
-    "0>2 send 64 KB",
-    "1>1 sender waits for confirmation",
-    "2>0 confirmed after 100 ms",
-    "0>2 send next 64 KB"
-   ]
-  },
-  {
-   "note": "0.5.1",
-   "key": "d9",
-   "kind": "flow",
-   "title": "Investigating a slow page",
-   "data": [
-    "See waterfall > Find the chain > Parallel or combine > Cache > Measure again"
-   ]
-  },
-  {
-   "note": "0.5.1",
-   "key": "d10",
-   "kind": "flow",
-   "title": "Where data waits",
-   "data": [
-    "App buffer > Socket buffer > Card queue > Network queues > Receiver buffer"
-   ]
-  },
-  {
-   "note": "0.5.1",
-   "key": "d11",
-   "kind": "cols",
-   "title": "Average and percentiles",
-   "data": [
-    "Average: easy to compute; hides slow cases; can look fine; misleads",
-    "Percentiles: show tails; p50, p95 and p99; match user pain; need enough samples"
-   ]
-  },
-  {
-   "note": "0.5.1",
-   "key": "d12",
-   "kind": "flow",
-   "title": "What the numbers say",
-   "data": [
-    "Compute product > Compare window > See percentiles > Choose the fix"
-   ]
-  },
-  {
-   "note": "0.5.1",
-   "key": "d13f",
-   "kind": "layers",
-   "title": "How each failure shows up and what to do",
-   "data": [
-    "Testing from one place: Good results, unhappy users; Test from user regions",
-    "Trusting averages: Hidden slow group; Track percentiles",
-    "Many changes at once: Unknown cause; Change one thing",
-    "Load test on production: Outage; Use a test environment",
-    "Tuning without a baseline: No way to compare; Record before"
-   ]
-  },
-  {
-   "note": "0.5.1",
-   "key": "d14f",
-   "kind": "flow",
-   "title": "Setting a goal before tuning",
-   "data": [
-    "Choose the percentile > Choose the place > Set the target > Change one thing > Stop at the goal"
-   ]
-  },
-  {
-   "note": "0.5.2",
-   "key": "d1",
-   "kind": "flow",
-   "title": "What happens before your request",
-   "data": [
-    "TCP handshake > TLS handshake > Request > Response"
-   ]
-  },
-  {
-   "note": "0.5.2",
-   "key": "d2",
-   "kind": "cols",
-   "title": "A phone call and a connection",
-   "data": [
-    "Phone: dial; confirm the shop; identify yourself; ask; keep the line open",
-    "Connection: TCP handshake; certificate check; keys; request; keep-alive"
-   ]
-  },
-  {
-   "note": "0.5.2",
-   "key": "d3",
-   "kind": "seq",
-   "title": "A new secure connection",
-   "data": [
-    "actors: Client; Server",
-    "0>1 SYN",
-    "1>0 SYN and ACK",
-    "0>1 ACK and TLS hello",
-    "1>0 TLS reply and certificate",
-    "0>1 request",
-    "1>0 response"
-   ]
-  },
-  {
-   "note": "0.5.2",
-   "key": "d4",
-   "kind": "flow",
-   "title": "Stages 1 to 3, removing repeated setup",
-   "data": [
-    "New connection per call > Distance grows > Keep connections open"
-   ]
-  },
-  {
-   "note": "0.5.2",
-   "key": "d5",
-   "kind": "layers",
-   "title": "Stages 4 and 5, pooling in two places",
-   "data": [
-    "Callers: Copy 1; Copy 2; Copy 3",
-    "Local pool: Pool; Pool; Pool",
-    "Shared pool: Pooling proxy",
-    "Server: Database"
-   ]
-  },
-  {
-   "note": "0.5.2",
-   "key": "p1",
-   "kind": "photo",
-   "title": "A real network socket, where each new connection arrives",
-   "data": [
-    "ethport"
-   ]
-  },
-  {
-   "note": "0.5.2",
-   "key": "d7",
-   "kind": "flow",
-   "title": "The first and second request",
-   "data": [
-    "Look up > Handshakes > Request one > Return to pool > Request two at once"
-   ]
-  },
-  {
-   "note": "0.5.2",
-   "key": "d8",
-   "kind": "flow",
-   "title": "Cutting the setup work",
-   "data": [
-    "Five connections > Five handshakes > One host name > One shared connection > Faster page"
-   ]
-  },
-  {
-   "note": "0.5.2",
-   "key": "d9",
-   "kind": "flow",
-   "title": "The life of a pooled connection",
-   "data": [
-    "Borrow > Use > Reset > Return > Retire when old"
-   ]
-  },
-  {
-   "note": "0.5.2",
-   "key": "d10",
-   "kind": "flow",
-   "title": "What the program adds up",
-   "data": [
-    "Setup cost > Times connections opened > Plus one trip per request > Total"
-   ]
-  },
-  {
-   "note": "0.5.2",
-   "key": "d11",
-   "kind": "flow",
-   "title": "Finding a connection problem",
-   "data": [
-    "Slow requests > Check pool wait > Check new connections per second > Check server limit"
-   ]
-  },
-  {
-   "note": "0.5.2",
-   "key": "d12",
-   "kind": "cols",
-   "title": "New, reused and resumed",
-   "data": [
-    "New: full handshakes; slowest; always works",
-    "Reused: no handshake; fastest; needs an open connection",
-    "Resumed: shorter TLS setup; after a break; needs saved ticket"
-   ]
-  },
-  {
-   "note": "0.5",
-   "key": "d1",
-   "kind": "flow",
-   "title": "Where the waiting comes from",
-   "data": [
-    "Find address > Connect > Secure > Request > Wait > Receive"
-   ]
-  },
-  {
-   "note": "0.5",
-   "key": "d2",
-   "kind": "cols",
-   "title": "The van and the road",
-   "data": [
-    "Van size: how much fits at once; matters for large files",
-    "Road length: how long a trip takes; matters for many small exchanges"
-   ]
-  },
-  {
-   "note": "0.5",
-   "key": "d3",
-   "kind": "seq",
-   "title": "Opening a connection, old and new",
-   "data": [
-    "actors: Browser; Server",
-    "0>1 TCP hello",
-    "1>0 TCP reply",
-    "0>1 TLS hello",
-    "1>0 TLS reply",
-    "0>1 QUIC hello with TLS",
-    "1>0 QUIC reply, ready"
-   ]
-  },
-  {
-   "note": "0.5",
-   "key": "d4",
-   "kind": "flow",
-   "title": "Stages 1 to 3, fewer trips and fewer bytes",
-   "data": [
-    "New connection each time > Reuse connections > Compress and cache"
-   ]
-  },
-  {
-   "note": "0.5",
-   "key": "d5",
-   "kind": "layers",
-   "title": "Stages 4 and 5, shorter road and better transport",
-   "data": [
-    "Users: Phones; Laptops",
-    "Edge: Cached copy nearby; HTTP/3",
-    "Origin: Your servers"
-   ]
-  },
-  {
-   "note": "0.5",
-   "key": "d6",
-   "kind": "star",
-   "title": "What adds up to the wait",
-   "data": [
-    "center: Time to show a page",
-    "leaves: Name lookup; Handshake; Distance; Queues; Server work; Transfer"
-   ]
-  },
-  {
-   "note": "0.5",
-   "key": "p1",
-   "kind": "photo",
-   "title": "Real optical fibre, which limits how fast a signal can travel",
-   "data": [
-    "fibre"
-   ]
-  },
-  {
-   "note": "0.5",
-   "key": "d7",
-   "kind": "flow",
-   "title": "A page load over QUIC",
-   "data": [
-    "Learn support > One handshake > Open streams > Replies in any order > Resend only what was lost"
-   ]
-  },
-  {
-   "note": "0.5",
-   "key": "d8",
-   "kind": "flow",
-   "title": "How the team worked through the delay",
-   "data": [
-    "Measure > Reuse and compress > Move content closer > Enable HTTP/3 > Compare"
-   ]
-  },
-  {
-   "note": "0.5",
-   "key": "d9",
-   "kind": "flow",
-   "title": "How a lost QUIC packet is repaired",
-   "data": [
-    "Packet lost > Receiver reports gap > Sender resends data > That stream resumes"
-   ]
-  },
-  {
-   "note": "0.5",
-   "key": "d10",
-   "kind": "flow",
-   "title": "What the program adds together",
-   "data": [
-    "Round trips times delay > Size over bandwidth > Add them > Compare changes"
-   ]
-  },
-  {
-   "note": "0.5",
-   "key": "d11",
-   "kind": "flow",
-   "title": "Finding why something is slow",
-   "data": [
-    "Measure phases > Find the largest > Change one thing > Measure again > Keep or undo"
-   ]
-  },
-  {
-   "note": "0.5",
-   "key": "d12",
-   "kind": "cols",
-   "title": "HTTP/2 and HTTP/3",
-   "data": [
-    "HTTP/2: runs over TCP; one loss stalls all; works through almost every network",
-    "HTTP/3: runs over QUIC on UDP; loss stays in one stream; may need fallback"
    ]
   },
   {
