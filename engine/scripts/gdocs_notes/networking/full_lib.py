@@ -216,6 +216,11 @@ def build(mod, out: Path) -> Path:
             page.set_content(f"<body style='margin:0'>{wrap_svg(body, w, h, title)}</body>")
             pngs[key] = (out / f"{key}.png", w, h)
             page.screenshot(path=str(pngs[key][0]))
+            if '<image ' in mod.DIAGRAMS[key][0]:  # photos as JPEG keep the upload small
+                from PIL import Image
+                jpg = out / f'{key}.jpg'
+                Image.open(pngs[key][0]).convert('RGB').resize((1300, round(1300 * h / w))).save(jpg, quality=82)
+                pngs[key] = (jpg, w, h)
             bar = "#" * (20 * i // total)
             print(f"[{bar:-<20}] {i}/{total} {key}")
         browser.close()

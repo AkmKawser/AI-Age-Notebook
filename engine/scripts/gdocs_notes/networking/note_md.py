@@ -140,7 +140,7 @@ def photo(lines):
     return f'<image href="data:image/jpeg;base64,{data}" x="20" y="56" width="960" height="472" preserveAspectRatio="xMidYMid meet"/>'
 
 
-KINDS = {"photo": photo, "flow": flow, "down": lambda ls: flow(ls, True), "seq": seq, "cols": cols, "layers": layers, "star": star}
+KINDS = {"photo": photo, "flow": flow, "down": lambda ls: flow(ls, ls[0].count(" > ") < 4), "seq": seq, "cols": cols, "layers": layers, "star": star}
 
 
 def parse(path: Path):
