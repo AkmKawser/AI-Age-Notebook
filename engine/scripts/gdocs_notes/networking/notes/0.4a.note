@@ -262,6 +262,7 @@ The failures tend to appear under load. That is, exactly when you least want the
 First, check memory and connection count on the proxy. Second, check server worker use. Third, check how fast clients read. Fourth, change one limit and watch.
 Keep a graph of connections beside the memory graph. For example, the two usually rise together.
 Rehearse with a slow test client first.
+Watch the result.
 ## 17
 Beginners treat the buffer as a free speed boost. That is, check these.
 |Mistake|Why it happens|What is true|
@@ -274,6 +275,7 @@ The last mistake leads to buying servers. For example, the real cause is slow cl
 In other words, look at why a worker is busy before adding more.
 Also remember that both directions have buffers. That is, uploads need the same thought.
 Write down which routes stream.
+Review them often.
 ## 18
 Several neighbouring ideas control flow. That is, compare them.
 |Term|What it controls|Difference|
