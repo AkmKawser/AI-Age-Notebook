@@ -43,10 +43,10 @@ In real life: the group membership is kept in small tables in the memory of rout
 Why this matters so much: copying at the right place saves bandwidth that no amount of server tuning can save. It also explains puzzling floods on office networks.
 First, a group is only an address. No machine owns it. A sender sends datagrams to it, and any host that wants them asks its local network.
 Second, the asking uses IGMP (Internet Group Management Protocol). A host sends a report naming the group. The local router notes that this link now has at least one member.
-Third, the router asks again from time to time. ==If no host answers a group query, the router stops sending that group to the link.** That is, membership expires by itself.
+Third, the router asks again from time to time. ==If no host answers a group query, the router stops sending that group to the link.== That is, membership expires by itself.
 Fourth, between routers a routing protocol builds a tree from the sender to the links with members. The most common family is PIM (Protocol Independent Multicast), which uses the normal routing table to find the way back to the source.
 Fifth, a switch does not understand IP by default, so it floods group frames to all ports. IGMP snooping lets it watch the reports and forward only to interested ports.
-Sixth, multicast normally rides on UDP. ==Multicast delivery has no retransmission of its own, so lost data stays lost unless the application repairs it.** That is, design for gaps.
+Sixth, multicast normally rides on UDP. ==Multicast delivery has no retransmission of its own, so lost data stays lost unless the application repairs it.== That is, design for gaps.
 The time to live field limits how far a packet travels. For example, a value of 1 keeps it on the local network.
 What this is NOT: multicast is not broadcast, and it does not work across the public Internet for ordinary users. Most providers do not carry it between each other.
 * Join a group to receive; the network copies only where the paths divide.

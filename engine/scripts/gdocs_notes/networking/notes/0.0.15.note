@@ -44,7 +44,7 @@ Why this matters so much: most internal protocols were designed for trusted neig
 First, 802.1X keeps a port closed to ordinary traffic. Only login messages pass until the device is approved.
 Second, the switch relays the login to a RADIUS (Remote Authentication Dial In User Service) server, which checks a password or a certificate and answers accept or reject. It can also say which VLAN to use.
 Third, port security limits how many MAC addresses may appear on a port. It stops one socket from suddenly serving dozens of machines.
-Fourth, DHCP snooping marks ports as trusted or untrusted. ==With DHCP snooping, replies that hand out addresses are accepted only from trusted ports.** That is, a rogue server on a desk port is ignored.
+Fourth, DHCP snooping marks ports as trusted or untrusted. ==With DHCP snooping, replies that hand out addresses are accepted only from trusted ports.== That is, a rogue server on a desk port is ignored.
 Fifth, the switch records which address was given to which port and card. Dynamic ARP Inspection uses that record to drop false ARP answers.
 ==ARP Inspection stops a machine from claiming another machine's IP address on the local network.== That is, it blocks the usual way of getting in the middle.
 Sixth, devices that cannot log in, such as printers, are often admitted by their MAC address. This is weaker, so give them a restricted network.

@@ -40,6 +40,7 @@ Learn these words first [1] [2] [3]. That is, the manuals use them without expla
 |Split brain|Both think they are in charge|Two masters|
 A virtual IP is an address that no single machine owns for good. In other words, whichever machine is active answers for it.
 LACP (Link Aggregation Control Protocol) is the protocol two devices use to agree on a bond. For example, a server and a switch both run it.
+A priority is a number that ranks the members.
 ## 4
 In real life: a router pair keeps the shared address in software, and only the active one answers for it at any moment [2].
 Why this matters so much: a network failure often looks like an application failure. Engineers can spend hours reading service logs while a cable or a gateway is the real cause.
@@ -118,7 +119,7 @@ Step 4: the backup declares itself master.
 Step 5: it sends an announcement so that switches learn the new port for the shared address.
 Step 6: hosts send to the same address as before, and traffic flows again.
 Connections that only pass through a router usually survive, since routing keeps no record of them. For example, a plain router pair can move traffic without breaking sessions.
-A firewall or address translator is different. ==A stateful device must copy its connection table to the spare, or every open connection breaks at failover.** That is, the spare must know the history.
+A firewall or address translator is different. ==A stateful device must copy its connection table to the spare, or every open connection breaks at failover.== That is, the spare must know the history.
 When the old master returns it may take the role back. That is, you can allow or forbid this behaviour.
 Delaying the return is often wise. A router that has just started may not yet have all its routes.
 @flow d7 | From death to recovery
@@ -161,7 +162,7 @@ Third, if the countdown reaches zero, it becomes master.
 Fourth, a master that hears a higher priority steps down.
 Fifth, the shared address has a matching virtual hardware address, so hosts need not relearn it when a different router takes over [2].
 A bond works differently. It hashes fields of each packet to pick one member link, and removes a member from the list when it fails.
-BFD sends small packets at an agreed short interval. ==If several BFD packets in a row are missed, the path is declared down and the routing protocol is told at once.** By this I mean that BFD only detects; the routing protocol does the repair.
+BFD sends small packets at an agreed short interval. ==If several BFD packets in a row are missed, the path is declared down and the routing protocol is told at once.== By this I mean that BFD only detects; the routing protocol does the repair.
 Both ends negotiate the interval. In other words, the slower side limits the faster one.
 @flow d9 | The states of a VRRP router
   Start > Backup > Countdown expires > Master > Hears higher priority > Backup
@@ -251,6 +252,7 @@ BFD is called bidirectional because it checks that packets flow both ways betwee
 |2024|VRRP version 3 revised|RFC 9568 [2]|
 The word failover grew from plain engineering speech: work that fails moves over to the spare.
 The idea is far older than networking. For example, aircraft carry duplicate controls for the same reason. Please verify dates in the listed sources before quoting them.
+The name VRRP became a public standard in 1998, and the version used today was revised in 2024.
 ## 16
 Outages here hit everything behind the failed part. That is, the blast radius is large.
 |Failure|Blast radius|How you notice|Recovery|
@@ -261,6 +263,7 @@ Outages here hit everything behind the failed part. That is, the blast radius is
 |Shared power lost|Both of a pair|Site alarms|Separate power feeds|
 First, find what is unreachable and from where. Second, check which node holds the shared address. Third, check the heartbeat path. Fourth, only then restart anything.
 Keep a way into the devices that does not use the failed network. For example, a console server on a separate line.
+Write the outage down afterwards.
 ## 17
 Beginners often stop at buying the second box. That is, the takeover is the hard part.
 |Mistake|Why it happens|What is true|
@@ -282,6 +285,7 @@ Several related ideas also remove single points of failure. That is, they act at
 |Database replication|The data|Copies state, not only paths|
 These work together. For example, VRRP keeps the load balancer reachable and the load balancer keeps the servers usable.
 In other words, ask what each one protects and what it leaves exposed. A redundant network in front of one database still stops when the database stops.
+Draw them on one picture.
 ## 19
 Choose protection by the cost of an outage. That is, spend where downtime hurts.
 |Situation|Good choice|Price|
@@ -292,6 +296,7 @@ Choose protection by the cost of an outage. That is, spend where downtime hurts.
 |Public cloud|Zones and managed balancers|Provider cost|
 ==A sensible default in the cloud is to use the managed services.== In other words, do not rebuild what the provider already runs well.
 Record who tests failover and how often. For example, once a quarter with the time measured.
+Then decide what you accept to lose. For example, a small internal tool may not justify a second router at all.
 ## 20
 Interviewers use this to see whether you look for single points of failure. That is, walk the path and name them.
 |Question|Answer|
@@ -302,6 +307,7 @@ Interviewers use this to see whether you look for single points of failure. That
 |How is failover time set?|Heartbeat interval times missed count|
 A strong answer mentions testing and state. For example, a firewall pair must copy its connection table.
 Then say what remains single. That is, honesty about the next weak point shows judgement.
+If asked about the cloud, say which managed service replaces each pair. In other words, show that you know what you no longer build.
 ## 21
 Test your memory. That is, cover the right column and answer.
 |Question|Answer|
@@ -312,6 +318,7 @@ Test your memory. That is, cover the right column and answer.
 |Why delay the return of the old master?|Its routes may not be ready|
 If an answer was hard, reread step 4. In other words, draw the two routers and the address they share.
 As practice, run the program above and find the interval that keeps the outage under two seconds.
+Then look at your own home network. That is, count the single points of failure between your laptop and the Internet, and notice which ones matter.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
 - [1] IEEE 802.1AX, Link Aggregation.
