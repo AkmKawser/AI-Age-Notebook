@@ -32,6 +32,8 @@ from alex_xu_diagrams import (
     wrap_svg,
 )
 from playwright.async_api import async_playwright
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # engine/scripts
+from watch_diagram_overlap import trim  # noqa: E402  (Rule 116)
 
 OUT_DIR = SCRIPTS_DIR / "cache" / "alex_xu_diagrams"
 
@@ -231,6 +233,7 @@ async def render_all() -> None:
             page = await browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=2)
             await page.set_content(f"<html><body style='margin:0;background:#fff;'>{svg}</body></html>")
             await page.locator("svg").screenshot(path=str(OUT_DIR / fname))
+            trim(OUT_DIR / fname)
             await page.close()
             print(f"Rendered {fname} ({w}x{h})", flush=True)
         await browser.close()

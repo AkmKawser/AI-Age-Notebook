@@ -8,6 +8,9 @@ Run `python alex_xu_patterns.py` to redraw the gallery.
 from pathlib import Path
 
 import alex_xu_diagrams as ax
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[0]))  # engine/scripts
+from watch_diagram_overlap import trim  # noqa: E402  (Rule 116)
 
 CYAN, BLUE, RED, GREEN, PURPLE = "#3FB0CE", "#2F6690", "#C62828", "#1E7B1E", "#7B2FBE"
 HIGHLIGHT = "#0A84FF"
@@ -266,6 +269,7 @@ def gallery(path: Path) -> None:
         page = browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=1.5)
         page.set_content("<body style='margin:0'>" + ax.wrap_svg("".join(body), w, h))
         page.screenshot(path=str(path))
+        trim(path)
         browser.close()
 
 

@@ -14,6 +14,7 @@ The ledger and the watcher report are in ~/.system-design-gate (outside the repo
 
 import hashlib
 import json
+import re
 import socket
 import subprocess
 import sys
@@ -77,6 +78,30 @@ def blank_border(data) -> str:
     w, h = image.size
     widest = max(box[0], box[1], w - box[2], h - box[3])
     return f"{widest}px of blank border in a {w}x{h} picture" if widest > BLANK_LIMIT * w else ""
+
+
+def trim(path) -> None:
+    """Rule 116: cut the white border off a saved picture, keeping its saved resolution."""
+    from PIL import Image
+
+    with Image.open(path) as image:
+        box = ink_box(image)
+        if not box:
+            return
+        pad = round((box[2] - box[0]) * 0.012)
+        out = image.crop((max(0, box[0] - pad), max(0, box[1] - pad),
+                          min(image.width, box[2] + pad), min(image.height, box[3] + pad)))
+        dpi = image.info.get("dpi")
+    out.save(path, **({"dpi": dpi} if dpi else {}))
+
+
+def untrimmed() -> list[str]:
+    """Scripts that screenshot a picture and never crop it. Used by the rules gate."""
+    return [f"Rule 116: {f.relative_to(SCRIPTS).as_posix()} takes a screenshot but never calls trim() or crop()"
+            for f in sorted(SCRIPTS.rglob("*.py"))
+            if f.name != Path(__file__).name
+            and ".screenshot(" in (text := f.read_text(encoding="utf-8", errors="replace"))
+            and not re.search(r"(?<!\.)\btrim\(|(?<!\.)\bcrop\(page|\bink_box\b", text)]
 
 
 def crop(page, body_svg: str, path: Path, pixels_wide: int = 3840):
@@ -168,6 +193,9 @@ def run(notes: list[Path]) -> int:
                 bad += bool(found)
                 for line in found:
                     print(f"{name} #{k} {key}: {line}")
+    for line in untrimmed():
+        print(line)
+        bad += 1
     print(f"[{'#' * 20}] {total} diagrams checked, {bad} with defects")
     return 1 if bad else 0
 

@@ -28,6 +28,9 @@ from typing import Iterable, List, Sequence, Tuple
 
 from PIL import Image
 from playwright.async_api import async_playwright
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[0]))  # engine/scripts
+from watch_diagram_overlap import trim  # noqa: E402  (Rule 116)
 
 FONT = '-apple-system, Helvetica, Arial, "Segoe UI", sans-serif'
 
@@ -704,6 +707,7 @@ async def render_alex_xu_specs(
             raw_png = out_dir / f"_raw_{fname}"
             final_png = out_dir / fname
             await page.screenshot(path=str(raw_png), full_page=False)
+            trim(raw_png)
             await page.close()
 
             px_h = vh * 2

@@ -2,6 +2,10 @@
 import asyncio
 from build_cicd_all_diagrams import (chain3, OUT_DIR, COLORS, arrow, service_box,
                                      tier_box, tools_box, wrap_svg, async_playwright)
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # engine/scripts
+from watch_diagram_overlap import trim  # noqa: E402  (Rule 116)
 
 
 def chooser():
@@ -37,6 +41,7 @@ async def main():
             pg = await b.new_page(viewport={"width": w, "height": h}, device_scale_factor=2)
             await pg.set_content(f"<html><body style='margin:0;background:#fff;'>{svg}</body></html>")
             await pg.locator("svg").screenshot(path=str(OUT_DIR / f))
+            trim(OUT_DIR / f)
             await pg.close()
         await b.close()
     print("rendered", [f for f, _ in DIAGS])

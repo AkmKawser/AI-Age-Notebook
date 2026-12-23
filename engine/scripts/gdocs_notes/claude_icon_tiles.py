@@ -3,6 +3,9 @@ import math
 from pathlib import Path
 from PIL import Image
 from playwright.async_api import async_playwright
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # engine/scripts
+from watch_diagram_overlap import trim  # noqa: E402  (Rule 116)
 
 FONT = '-apple-system, "Segoe UI", Helvetica, Arial, sans-serif'
 
@@ -369,6 +372,7 @@ async def render_icon_tile_specs(specs, out_dir: Path):
             raw_png = out_dir / f"_raw_{fname}"
             final_png = out_dir / fname
             await page.screenshot(path=str(raw_png), full_page=False)
+            trim(raw_png)
             await page.close()
             # Rule 49: embedded size <= 411pt wide x 288pt high!
             # At 2x scale, px_w = vw*2 (2048), px_h = vh*2.

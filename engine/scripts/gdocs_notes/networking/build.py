@@ -13,12 +13,15 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 import net_lib as N
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # engine/scripts
+from watch_diagram_overlap import trim  # noqa: E402  (Rule 116)
 
 
 def render(page, svg, w, h, path):
     page.set_viewport_size({"width": w, "height": h})
     page.set_content(f"<body style='margin:0'>{svg}</body>")
     page.screenshot(path=str(path))
+    trim(path)
 
 
 def build(note, out, page):

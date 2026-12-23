@@ -7,6 +7,8 @@ from playwright.async_api import async_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from claude_icon_tiles import arch_l_turn as LTURN, arch_linear as LIN
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # engine/scripts
+from watch_diagram_overlap import trim  # noqa: E402  (Rule 116)
 
 OUT_ROOT = Path(r"C:\Users\USER\.gemini\antigravity\brain\c3475fc9-8fb8-4c9f-a99d-17dd5554654a\scratch\icon_tile_231")
 
@@ -539,6 +541,7 @@ async def render_realworld_diagrams():
             html = f"<!DOCTYPE html><html><body style='margin:0;padding:0;background:#fff;'>{svg_str}</body></html>"
             await page.set_content(html)
             await page.screenshot(path=str(raw_png), full_page=False)
+            trim(raw_png)
             px_w, px_h = vw * 2, vh * 2
             dpi = max(360, math.ceil(px_h * 72 / 285.0))
             assert px_w * 72 / dpi <= 411.0 and px_h * 72 / dpi <= 288.0

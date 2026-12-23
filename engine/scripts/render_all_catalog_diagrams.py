@@ -3,6 +3,8 @@ import os
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+sys.path.insert(0, str(Path(__file__).resolve().parents[0]))  # engine/scripts
+from watch_diagram_overlap import trim  # noqa: E402  (Rule 116)
 
 def main():
     root = Path(__file__).resolve().parents[2]
@@ -142,6 +144,7 @@ def main():
             page.wait_for_selector("#graph svg")
             svg_locator = page.locator("#graph svg")
             svg_locator.screenshot(path=str(target_png))
+            trim(target_png)
             print(f"[{i+1:02d}/{len(mermaid_blocks)}] Rendered {fname} ({target_png.stat().st_size} bytes)")
             
         browser.close()

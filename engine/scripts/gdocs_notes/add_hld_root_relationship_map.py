@@ -9,6 +9,8 @@ import note_engine as ne
 import audit_universal
 from claude_icon_tiles import FONT, wrap_svg
 from replace_claude_relationship_graphs import NODE_COLORS
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # engine/scripts
+from watch_diagram_overlap import trim  # noqa: E402  (Rule 116)
 
 DOC_ID = ne.DOC_ID
 TAB_ID = "t.n5w6y293ippa"
@@ -109,6 +111,7 @@ async def render_png() -> Path:
         page = await browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=2)
         await page.set_content(f"<!doctype html><html><body style='margin:0;background:#fff'>{svg}</body></html>")
         await page.screenshot(path=str(out_png), full_page=True)
+        trim(out_png)
         await browser.close()
     im = Image.open(out_png)
     im.save(out_png, dpi=(365, 365))

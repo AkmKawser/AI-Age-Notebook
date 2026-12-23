@@ -2,6 +2,9 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 from PIL import Image
 import io
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from watch_diagram_overlap import ink_box  # noqa: E402  (Rule 116)
 
 tasks = [
     {
@@ -50,6 +53,10 @@ with sync_playwright() as p:
             img = Image.open(io.BytesIO(png_bytes)).convert("RGB")
             frames.append(img)
             
+        # Rule 116: cut every frame to the area that holds ink in any frame
+        boxes = [b for b in map(ink_box, frames) if b]
+        union = (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
+        frames = [f.crop(union) for f in frames]
         print(f"  Captured {len(frames)} frames. Quantizing to {task['colors']} colors...")
         p_frames = [f.quantize(colors=task["colors"], method=Image.Resampling.LANCZOS) for f in frames]
         

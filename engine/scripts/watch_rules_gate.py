@@ -195,7 +195,7 @@ def check(path: Path, kind: str) -> list[str]:
     import watch_diagram_store
     errors = [f"Rule {k}: no entry in rules_checklist.py" for k in rules_checklist.missing()]
     errors += watch_diagram_store.problems()
-    errors += watch_diagram_overlap.verify_docx(path)
+    errors += watch_diagram_overlap.verify_docx(path) + watch_diagram_overlap.untrimmed()
     errors += check_docx(path, kind)
     if kind == "concept":
         errors += rules_checklist.deep_checks(path)

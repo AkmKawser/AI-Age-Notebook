@@ -3,6 +3,8 @@ import sys
 from pathlib import Path
 from PIL import Image
 from playwright.async_api import async_playwright
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # engine/scripts
+from watch_diagram_overlap import trim  # noqa: E402  (Rule 116)
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -336,6 +338,7 @@ async def render_all():
             raw_png = OUT_DIR / f"_raw_{fname}"
             final_png = OUT_DIR / fname
             await page.screenshot(path=str(raw_png), full_page=False)
+            trim(raw_png)
             # Save at 200 DPI so 1120x740 embeds at ~403pt x 266pt (<= 411x288pt per Rule 49)
             with Image.open(raw_png) as im:
                 im.convert("RGB").save(final_png, format="PNG", dpi=(200, 200), optimize=True)

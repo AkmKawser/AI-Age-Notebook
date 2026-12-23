@@ -1,6 +1,10 @@
 """Two tool-neutral deployment diagrams for the 0.3 addendum (cd03_n1, cd03_n2)."""
 import asyncio
 from build_cicd_all_diagrams import (OUT_DIR, COLORS, arrow, service_box, tier_box, tools_box, wrap_svg, async_playwright)
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # engine/scripts
+from watch_diagram_overlap import trim  # noqa: E402  (Rule 116)
 
 def lbl(x, y, t):
     return f'<text x="{x}" y="{y}" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#302E82">{t}</text>'
@@ -39,6 +43,7 @@ async def main():
             pg = await b.new_page(viewport={"width": w, "height": h}, device_scale_factor=2)
             await pg.set_content(f"<html><body style='margin:0;background:#fff;'>{svg}</body></html>")
             await pg.locator("svg").screenshot(path=str(OUT_DIR / f)); await pg.close()
+            trim(OUT_DIR / f)
         await b.close()
     print("rendered")
 asyncio.run(main())

@@ -24,6 +24,8 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+sys.path.insert(0, str(Path(__file__).resolve().parents[0]))  # engine/scripts
+from watch_diagram_overlap import trim  # noqa: E402  (Rule 116)
 
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 CACHE_DIR = ROOT_DIR / "engine" / "scripts" / "cache"
@@ -226,6 +228,7 @@ def prepare_markdown_file(md_path: Path):
                 )
                 svg_page.goto(f"file:///{svg_html.resolve().as_posix()}")
                 svg_page.screenshot(path=str(target_png), clip={"x": 0, "y": 0, "width": out_w, "height": out_h})
+                trim(target_png)
                 svg_page.close()
                 if svg_html.exists():
                     svg_html.unlink()
