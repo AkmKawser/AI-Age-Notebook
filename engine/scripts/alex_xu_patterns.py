@@ -193,7 +193,7 @@ for _f in sorted((Path(__file__).resolve().parents[1] / "diagram_style" / "icons
 
 def icon(kind, cx, cy, scale=1.0):
     """One flat icon from ICONS, centred on (cx, cy)."""
-    return f'<g transform="translate({cx},{cy}) scale({scale})">{ICONS[kind]}</g>'
+    return f'<g class="ic" transform="translate({cx},{cy}) scale({scale})">{ICONS[kind]}</g>'
 
 
 def comparison_column(cx, top, width, height, icon_svg, heading, points):

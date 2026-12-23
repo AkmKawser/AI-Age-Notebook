@@ -565,7 +565,7 @@ def note_text(x: float, y: float, text: str, color: str = "#111111", size: float
 
 def step_badge(cx: float, cy: float, num: int, color: str = COLORS["arrow_blue"]) -> str:
     """Thin outline circle with a black number, as the book prints its steps. color is ignored."""
-    return (f'<g transform="translate({cx},{cy})"><circle r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>'
+    return (f'<g class="badge" transform="translate({cx},{cy})"><circle r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>'
             f'{_text(0, 4.5, str(num), 12.5)}</g>')
 
 
