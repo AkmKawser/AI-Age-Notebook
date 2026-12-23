@@ -60,6 +60,7 @@ What this is NOT: multicast is not broadcast, and it does not work across the pu
   how: Read from top to bottom.
   desc: The host asks to join. The sender's data arrives at the router and is passed on. The router later checks for members. First, the sender never learns who joined. Without it: the sender would track every viewer. Takeaway: membership is between host and router.
 It also helps to see the cost. Each router on the tree keeps an entry for each active group. That is, thousands of groups use real memory and need planning.
+Planning the number of groups early avoids surprises.
 ## 5
 We grow one company's live video. That is, each stage solves the problem the last one created.
 Stage 1: the presenter's computer sends one stream to each of ten viewers. It works.
