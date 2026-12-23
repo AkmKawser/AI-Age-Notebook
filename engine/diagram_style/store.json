@@ -700,6 +700,124 @@
    ]
   },
   {
+   "note": "0.0.14",
+   "key": "d1",
+   "kind": "flow",
+   "title": "Three ways to reach many receivers",
+   "data": [
+    "One copy each > Copy to everyone > Copy only to the group"
+   ]
+  },
+  {
+   "note": "0.0.14",
+   "key": "d2",
+   "kind": "cols",
+   "title": "A radio station and a multicast group",
+   "data": [
+    "Radio: a frequency; listeners tune in; the station sends once",
+    "Multicast: a group address; hosts join; the sender sends once"
+   ]
+  },
+  {
+   "note": "0.0.14",
+   "key": "d3",
+   "kind": "seq",
+   "title": "A host joins and leaves a group",
+   "data": [
+    "actors: Host; Router; Sender",
+    "0>1 IGMP report: join 239.1.1.1",
+    "2>1 data to 239.1.1.1",
+    "1>0 data to the host",
+    "1>0 query: still wanted?",
+    "0>1 leave the group"
+   ]
+  },
+  {
+   "note": "0.0.14",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Stages 1 to 3, from copies to noise",
+   "data": [
+    "Ten copies > Two hundred copies > One broadcast to all"
+   ]
+  },
+  {
+   "note": "0.0.14",
+   "key": "d5",
+   "kind": "layers",
+   "title": "Stages 4 and 5, one stream through the network",
+   "data": [
+    "Source: Video sender",
+    "Routers: Router A; Router B",
+    "Switches: Snooping switch; Snooping switch",
+    "Viewers: Joined host; Joined host"
+   ]
+  },
+  {
+   "note": "0.0.14",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A machine of the kind that sends a feed",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.0.14",
+   "key": "d7",
+   "kind": "flow",
+   "title": "From join to data",
+   "data": [
+    "App joins > IGMP report > Switch notes port > Router joins tree > Data arrives"
+   ]
+  },
+  {
+   "note": "0.0.14",
+   "key": "d8",
+   "kind": "flow",
+   "title": "Detecting and repairing a gap",
+   "data": [
+    "Receive update 41 > Receive update 43 > Notice gap > Ask recovery > Get 42"
+   ]
+  },
+  {
+   "note": "0.0.14",
+   "key": "d9",
+   "kind": "flow",
+   "title": "What a router does with a group packet",
+   "data": [
+    "Packet arrives > Check path to source > Look up group > Copy to interfaces"
+   ]
+  },
+  {
+   "note": "0.0.14",
+   "key": "d10",
+   "kind": "flow",
+   "title": "The order inside the demo",
+   "data": [
+    "Bind port > Join group > Send to group > Receive"
+   ]
+  },
+  {
+   "note": "0.0.14",
+   "key": "d11",
+   "kind": "flow",
+   "title": "Finding where a feed stops",
+   "data": [
+    "Check the join > Check the switch table > Check router entry > Check path to source"
+   ]
+  },
+  {
+   "note": "0.0.14",
+   "key": "d12",
+   "kind": "cols",
+   "title": "Any-source and source-specific multicast",
+   "data": [
+    "Any-source: join a group; any sender may send; needs a rendezvous point",
+    "Source-specific: join a group and a source; other senders ignored; no rendezvous point"
+   ]
+  },
+  {
    "note": "0.0.2",
    "key": "d1",
    "kind": "flow",

@@ -39,6 +39,9 @@ HEADS = ["The problem it solves", "Real-life analogy", "Before you start: the ba
          "Error handling and testing", "Going deeper", "Origin and why it has this name", "How it breaks at 3 AM",
          "Common beginner mistakes", "Close relatives", "When to use it and trade-offs",
          "Questions an interviewer may ask", "Check yourself", "References"]
+CASE_HEADS = ["Problem Statement & Scope", "FR, NFR & SLA Targets", "Back-of-the-Envelope Capacity Math",
+              "Core APIs & Data Schema", "High-Level Architecture Diagram", "Deep Dives & Key Bottlenecks",
+              "Failure Modes & Scaling Ladder (10× → 100×)", "Interview Follow-Ups & References"]  # Rule 107
 # the book draws every box the same way: thin cyan outline on white
 COL = [("#3FB0CE", "#FFFFFF")] * 5
 
@@ -169,14 +172,15 @@ def parse(path: Path):
     meta, steps, diagrams, blocks, i = {}, [], {}, None, 0
     while i < len(lines):
         ln = lines[i]
-        if ln.startswith(("TITLE:", "SUB:")):
+        if ln.startswith(("TITLE:", "SUB:", "TYPE:")):
             k, v = ln.split(":", 1)
             meta[k] = v.strip()
         elif ln.startswith("## "):
             n = int(ln[3:])
             assert n == len(steps) + 1, f"{path.name}: step {n} out of order"
             blocks = []
-            steps.append((f"{n}. {HEADS[n - 1]}", blocks))
+            heads = CASE_HEADS if meta.get("TYPE") == "case-study" else HEADS
+            steps.append((f"{n}. {heads[n - 1]}", blocks))
         elif ln.startswith("```"):
             j = lines.index("```", i + 1)
             code = "\n".join(lines[i + 1:j])
@@ -219,7 +223,7 @@ def parse(path: Path):
             blocks.append(ln.strip())
         i += 1
     name = re.sub(r'[\\/:*?"<>|]', "", meta["TITLE"].split(":")[0]).strip()
-    return types.SimpleNamespace(TITLE=meta["TITLE"], SUBTITLE=meta["SUB"], FILE=f"{name}.docx", DIAGRAMS=diagrams, STEPS=steps)
+    return types.SimpleNamespace(KIND=meta.get("TYPE", "concept"), TITLE=meta["TITLE"], SUBTITLE=meta["SUB"], FILE=f"{name}.docx", DIAGRAMS=diagrams, STEPS=steps)
 
 
 def main():
@@ -230,7 +234,7 @@ def main():
         marks = f.read_text(encoding="utf-8").count("==") // 2
         assert marks >= 8, f"{f.name}: only {marks} yellow highlights (Rule 58 needs 8 to 12)"
         path = full_lib.build(mod, out / f.stem)
-        ok = gate.run_check(path, "concept") == 0
+        ok = gate.run_check(path, mod.KIND) == 0
         print(f"[{'#' * (20 * k // len(files)):-<20}] {k}/{len(files)} {path}")
         if ok:
             print(f"UPLOAD sha256:{gate.file_hash(path)}:{path.as_posix()}")

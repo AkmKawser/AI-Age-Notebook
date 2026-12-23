@@ -1,0 +1,304 @@
+TITLE: 0.0.14 IP Multicast and IGMP: One Stream, Many Receivers
+SUB: Networking, Intermediate. How one sender reaches a whole group without sending a copy to each member.
+## 1
+In real life: multicast is handled by software in routers and switches, together with a small program on each receiving host [1].
+Sometimes one sender has the same data for many receivers. That is, a live lecture, a price feed or a new disk image.
+The simple way is to send a separate copy to each receiver. For example, one hundred viewers mean one hundred identical streams.
+The sender's link fills up first. Then every router on the way carries the same bytes again and again.
+Broadcast avoids the copies but reaches everybody. In other words, machines that never asked must still receive and discard the data.
+==Multicast sends one copy along each link and duplicates it only where paths split.== That is, only hosts that joined receive it.
+If you do not understand this topic, a video feature can flood a whole office network, or a market data feed can silently stop arriving.
+@flow d1 | Three ways to reach many receivers
+  One copy each > Copy to everyone > Copy only to the group
+  how: Read from left to right.
+  desc: Sending one copy each loads the sender. Sending to everyone disturbs machines that do not care. Sending to a group reaches only those who joined. First, the third needs the network's help. Without it: you pick between waste and noise. Takeaway: a group is the middle way.
+## 2
+Think of a radio station and its listeners. That is, one broadcast tower serves any number of radios.
+First, the station does not send a separate signal to each house.
+Second, only people who tune to that frequency hear it.
+Third, a listener can switch on or off without telling the presenter.
+Fourth, adding one more listener costs the station nothing.
+In other words, the sender talks to a frequency, not to a list of people.
+In a network, the frequency is a special address called a group address. That is, the sender does not need to know who is listening.
+@cols d2 | A radio station and a multicast group
+  Radio: a frequency; listeners tune in; the station sends once
+  Multicast: a group address; hosts join; the sender sends once
+  how: Compare the two columns line by line.
+  desc: Each radio idea has a network twin. First, the address stands for the audience. Without it: the sender would keep a list of everyone. Takeaway: send to the group, not to the members.
+The analogy stops at one point. That is, radio waves reach every house anyway, but a good network carries multicast only toward links with members.
+## 3
+Learn these words first [1] [2]. That is, router settings use them.
+|Word|Plain meaning|Small example|
+|Unicast|One sender, one receiver|A web page|
+|Broadcast|One sender, everyone on the local network|An ARP question|
+|Multicast|One sender, a group of receivers|A live feed|
+|Group address|The address that names the group|239.1.1.1|
+|IGMP|How a host says it wants a group|A join report|
+|Snooping|A switch listening to those reports|Forward only where needed|
+IPv4 group addresses are the range from 224.0.0.0 to 239.255.255.255. In other words, their first four bits are 1110.
+The range 239.0.0.0/8 (addresses for use inside one organisation) is the usual place for private groups.
+An RP, or rendezvous point, is a router where senders and receivers of a group first meet. For example, one well-placed router can serve this role.
+## 4
+In real life: the group membership is kept in small tables in the memory of routers and switches [2].
+Why this matters so much: copying at the right place saves bandwidth that no amount of server tuning can save. It also explains puzzling floods on office networks.
+First, a group is only an address. No machine owns it. A sender sends datagrams to it, and any host that wants them asks its local network.
+Second, the asking uses IGMP (Internet Group Management Protocol). A host sends a report naming the group. The local router notes that this link now has at least one member.
+Third, the router asks again from time to time. ==If no host answers a group query, the router stops sending that group to the link.** That is, membership expires by itself.
+Fourth, between routers a routing protocol builds a tree from the sender to the links with members. The most common family is PIM (Protocol Independent Multicast), which uses the normal routing table to find the way back to the source.
+Fifth, a switch does not understand IP by default, so it floods group frames to all ports. IGMP snooping lets it watch the reports and forward only to interested ports.
+Sixth, multicast normally rides on UDP. ==Multicast delivery has no retransmission of its own, so lost data stays lost unless the application repairs it.** That is, design for gaps.
+The time to live field limits how far a packet travels. For example, a value of 1 keeps it on the local network.
+What this is NOT: multicast is not broadcast, and it does not work across the public Internet for ordinary users. Most providers do not carry it between each other.
+* Join a group to receive; the network copies only where the paths divide.
+@seq d3 | A host joins and leaves a group
+  actors: Host; Router; Sender
+  0>1 IGMP report: join 239.1.1.1
+  2>1 data to 239.1.1.1
+  1>0 data to the host
+  1>0 query: still wanted?
+  0>1 leave the group
+  how: Read from top to bottom.
+  desc: The host asks to join. The sender's data arrives at the router and is passed on. The router later checks for members. First, the sender never learns who joined. Without it: the sender would track every viewer. Takeaway: membership is between host and router.
+## 5
+We grow one company's live video. That is, each stage solves the problem the last one created.
+Stage 1: the presenter's computer sends one stream to each of ten viewers. It works.
+Stage 2: two hundred viewers join and the sending link saturates.
+Stage 3: the team sends one broadcast instead, and every printer and phone is now disturbed.
+@flow d4 | Stages 1 to 3, from copies to noise
+  Ten copies > Two hundred copies > One broadcast to all
+  how: Read from left to right.
+  desc: Copies grow with the audience until the link is full. Broadcast fixes the link but disturbs every device. First, neither scales well. Without it: you would never ask for groups. Takeaway: the cost must follow the links, not the viewers.
+Stage 4: they use a multicast group, and switches with IGMP snooping forward it only to viewers.
+Stage 5: viewers in other buildings need it, so routers run PIM to carry the group between networks.
+@layers d5 | Stages 4 and 5, one stream through the network
+  Source: Video sender
+  Routers: Router A; Router B
+  Switches: Snooping switch; Snooping switch
+  Viewers: Joined host; Joined host
+  how: Read from top to bottom.
+  desc: One stream leaves the source. Routers copy it only toward branches with members. Switches copy it only to joined ports. First, each link carries it once. Without it: the same bytes would repeat. Takeaway: duplication happens late.
+Across the public Internet the same service is usually delivered by a content delivery network instead. For example, viewers then receive ordinary unicast streams from a nearby server.
+## 6
+Multicast is a network design choice made early. That is, the network must be configured for it.
+|Design level|What matters|Example question|
+|Requirements|How many receivers and where|Inside one company?|
+|High-level design (current focus)|Multicast or unicast fan-out|Does our network carry groups?|
+|Application architecture|Loss repair|What if a packet is missing?|
+|Low-level design|Group addresses and TTL|Which address range?|
+Ask first whether you control every network between sender and receiver. In other words, if you do not, choose unicast with a delivery network.
+==Cloud networks often do not carry multicast unless a special service is enabled.== That is, check before you design around it.
+Write the chosen group addresses in the design. For example, two teams must not pick the same one.
+## 7
+These are the parts of a multicast delivery [1] [2] [3]. That is, each has one duty.
+|Part|What it does|Example|If it fails|
+|Source|Sends to the group|A feed server|Nothing to receive|
+|Group address|Names the audience|239.1.1.1|Wrong data mixes|
+|IGMP host side|Joins and leaves|Operating system|No data arrives|
+|Querier|Asks who is still listening|A router|Membership ages out|
+|Snooping switch|Limits where frames go|Access switch|Flooding|
+|PIM routers|Build the tree between networks|Core routers|Stops at the first router|
+IPv6 does the same job with a protocol called MLD (Multicast Listener Discovery). In other words, the idea is identical with different messages.
+A group address maps onto a layer 2 address. For example, several IP groups can share one MAC address, so hosts still filter by IP.
+Keep the list of groups and their owners. That is, an unused group should be removed.
+@photo p1 | A machine of the kind that sends a feed
+  server
+  how: Look at the stacked machines.
+  desc: A feed server is a program running on hardware like this. First, it sends each update once. Second, the network makes the copies. Without it: the server would need a link large enough for every receiver. Takeaway: let the network copy.
+## 8
+Follow one viewer joining a live feed. That is, watch the order.
+Step 1: the application opens a UDP socket and asks to join the group.
+Step 2: the operating system sends an IGMP report on the network interface.
+Step 3: the snooping switch records that this port wants the group.
+Step 4: the router records a member on that link and, if needed, joins the tree toward the source using PIM.
+Step 5: data flows down the tree and the switch forwards it to that port.
+Step 6: when the application leaves, a leave message is sent and forwarding stops after a check.
+==A host must join before any data reaches it, so the join is the first thing to debug.== By this I mean that a silent feed often means a lost or missing report.
+The sender takes no part in any of these steps. That is, it simply keeps sending.
+@flow d7 | From join to data
+  App joins > IGMP report > Switch notes port > Router joins tree > Data arrives
+  how: Read from left to right.
+  desc: The request travels from the program to the router, then the data travels back. First, every hop must record the interest. Without it: the data would stop there. Takeaway: follow the join to find the break.
+## 9
+An exchange sends price updates to hundreds of trading programs. That is, everyone must get the same data at nearly the same time.
+|Word you need|Meaning in this example|
+|Feed|A continuous stream of updates|
+|Sequence number|A counter in each message|
+|Gap|A missing number|
+Step 1: the feed server sends each update to one group address.
+Step 2: every subscriber on the network has joined that group.
+Step 3: each message carries a sequence number.
+Step 4: a program that sees a jump in the numbers knows that something was lost.
+Step 5: it asks a separate recovery service to send the missing messages by unicast.
+Without it: the server would send hundreds of copies and the last receiver would be late. With it: one send reaches all of them together.
+What to notice: First, the network does the copying; that is, the sender stays simple. Second, loss is handled by the application; in other words, multicast alone is not reliable. Third, fairness improves; by this I mean receivers hear at about the same moment.
+@flow d8 | Detecting and repairing a gap
+  Receive update 41 > Receive update 43 > Notice gap > Ask recovery > Get 42
+  how: Read from left to right.
+  desc: Sequence numbers show the hole. A second channel fills it. First, the main stream never slows down. Without it: the program would act on stale prices. Takeaway: number your messages.
+## 10
+You meet multicast mostly inside controlled networks. That is, companies, campuses and providers.
+|Use|Why multicast|Note|
+|Television over a provider network|Many homes, one channel|Provider controls every link|
+|Market data feeds|Same data to many|Needs gap recovery|
+|Service discovery (mDNS)|Find devices locally|Stays on the local link|
+|Routing protocols|Neighbours talk as a group|OSPF uses 224.0.0.5|
+|Mass imaging of computers|One image, many machines|Saves hours|
+You can see group memberships on Linux with the command ip maddr. For example, it lists the groups each interface has joined.
+It is not the main choice for websites or mobile apps. In other words, those use unicast and caching.
+## 11
+Inside a router a multicast entry records a source, a group and the outgoing interfaces. That is, the reverse of a normal route.
+First, the router checks that the packet arrived on the interface it would use to reach the source.
+Second, if it arrived elsewhere, the packet is dropped. This is called the reverse path check.
+Third, it copies the packet to each interface on the list.
+Fourth, a shared tree through the rendezvous point can later be replaced by a shorter tree from the source.
+Fifth, snooping switches keep a table from group to ports, refreshed by reports.
+==The reverse path check stops multicast loops, so a wrong unicast route can silently break a feed.== By this I mean that both kinds of routing must agree.
+A querier must exist on each network with snooping. For example, without one the switch's table can age out and the feed stops after a few minutes.
+@flow d9 | What a router does with a group packet
+  Packet arrives > Check path to source > Look up group > Copy to interfaces
+  how: Read from left to right.
+  desc: The router verifies the arrival interface first, then copies. First, the check prevents loops. Without it: packets could circle for ever. Takeaway: multicast depends on correct unicast routing.
+## 12
+This program sends one datagram to a group and receives it on the same machine. That is, you can see a join work.
+```
+# multicast_demo.py
+import socket
+import struct
+
+group, port = "239.1.1.1", 5007
+receiver = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+receiver.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+receiver.bind(("", port))
+member = struct.pack("4s4s", socket.inet_aton(group), socket.inet_aton("127.0.0.1"))
+receiver.setsockopt(socket.IPPROTO_IP, socket.IP_ADD_MEMBERSHIP, member)
+receiver.settimeout(3)
+
+sender = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+sender.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_IF, socket.inet_aton("127.0.0.1"))
+sender.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, 1)
+sender.sendto(b"hello group", (group, port))
+print(receiver.recv(100).decode())
+```
+Lines 5 to 10: the receiver binds the port and joins the group on the local interface.
+Lines 13 to 15: the sender uses the same interface and limits the packet to the local network.
+Lines 16 and 17: one send is received because the host had joined.
+Using it: run python multicast_demo.py. On most systems it prints hello group.
+Some firewalls block this test. In other words, a timeout means the packet did not arrive, not that the code is wrong.
+@flow d10 | The order inside the demo
+  Bind port > Join group > Send to group > Receive
+  how: Read from left to right.
+  desc: The receiver must join before the sender sends. First, data sent before the join is simply missed. Without it: the program would wait in vain. Takeaway: join first.
+## 13
+Multicast faults are often silent. That is, no error is returned to the sender.
+|What goes wrong|What you see|Safe reaction|
+|No querier with snooping|Feed stops after minutes|Configure a querier|
+|Snooping off|Traffic floods all ports|Turn it on|
+|TTL too low|Stops at first router|Raise it carefully|
+|Firewall blocks IGMP or UDP|Join has no effect|Allow them on that network|
+|Packet loss|Gaps in data|Sequence numbers and recovery|
+==A sender cannot tell whether anybody received its multicast.== That is, monitoring must be done at the receivers.
+Test with a receiver on each network segment. For example, a test on the sender's own switch proves very little.
+A small check can prove that gap detection works.
+```
+# test_gap.py
+def missing(numbers):
+    seen = set(numbers)
+    return [n for n in range(min(seen), max(seen) + 1) if n not in seen]
+
+
+assert missing([41, 43, 44]) == [42]
+assert missing([1, 2, 3]) == []
+print("gaps are detected")
+```
+The second assert is the negative case: a complete run must report nothing missing.
+Alert when the message rate at a receiver falls to zero. In other words, silence is the warning sign.
+@flow d11 | Finding where a feed stops
+  Check the join > Check the switch table > Check router entry > Check path to source
+  how: Read from left to right.
+  desc: Walk from the receiver toward the source. The first place without the group is the fault. First, this is quicker than guessing. Without it: you would restart things at random. Takeaway: trace hop by hop.
+## 14
+Large multicast networks add controls and alternatives. That is, safety and scale.
+First, source-specific multicast lets a receiver name both the group and the source, which needs no rendezvous point and blocks unwanted senders.
+Second, IGMP version 3 carries that source choice [1].
+Third, operators limit the rate and the groups a port may join.
+Fourth, overlay networks in data centres may copy at the edge switch instead, avoiding multicast in the core.
+==Source-specific multicast is simpler to run and harder to abuse than any-source groups.== That is, prefer it when receivers know the source.
+Some feeds are sent on two separate paths at once. For example, the receiver takes whichever copy of each number arrives first.
+@cols d12 | Any-source and source-specific multicast
+  Any-source: join a group; any sender may send; needs a rendezvous point
+  Source-specific: join a group and a source; other senders ignored; no rendezvous point
+  how: Compare the two columns.
+  desc: The left column is flexible. The right column is safer and simpler. First, most one-way feeds know their source. Without it: a stray sender could inject data. Takeaway: name the source when you can.
+## 15
+The name joins multi, meaning many, and cast, meaning to throw. That is, sending to many at once.
+Steve Deering's work in the late 1980s set out how hosts would support it on IP.
+|Year|What happened|Who or source|
+|1989|Host extensions for IP multicast|Steve Deering, RFC 1112|
+|1997|IGMP version 2|RFC 2236|
+|2002|IGMP version 3|RFC 3376 [1]|
+|2016|PIM Sparse Mode as a standard|RFC 7761 [3]|
+The word group is used for the address that receivers join. For example, IGMP is called a group management protocol.
+The name of the model was set down in 1989 and has not changed. Please verify dates in the listed sources before quoting them.
+## 16
+Failures show up as silence or as flooding. That is, the two opposite symptoms.
+|Failure|Blast radius|How you notice|Recovery|
+|Querier lost|All snooped receivers|Feeds stop together|Restore a querier|
+|Rendezvous point down|New receivers|Old ones work, new fail|Use a backup point|
+|Flood from a misconfigured source|Whole segment|Links busy|Limit rate, block source|
+|Route mismatch|One branch|One site gets nothing|Fix the unicast route|
+First, find which receivers are affected. Second, check the join at the first switch. Third, check the router's group entry. Fourth, check recent routing changes.
+Keep a test receiver running in each site. For example, it gives the alarm before users complain.
+## 17
+Beginners carry ideas over from unicast. That is, check these.
+|Mistake|Why it happens|What is true|
+|Multicast is reliable|The demo worked|Lost data is not resent|
+|It works across the Internet|IP is global|Providers usually do not carry it|
+|Switches filter it automatically|They are clever|Snooping must be on|
+|The sender knows the receivers|Other protocols do|It does not|
+|Any group address is fine|They look alike|Some ranges are reserved|
+The third mistake floods networks. For example, a video source on a basic switch reaches every desk.
+In other words, check the switch settings before the first large test.
+## 18
+Several neighbours reach many receivers too. That is, compare them.
+|Term|What it is|Difference|
+|Broadcast|To all on one network|No group choice|
+|Anycast|One address, nearest of many|Reaches one, not all|
+|Publish-subscribe broker|A server copies to subscribers|Works over the Internet, adds a hop|
+|Content delivery network|Caches near users|Each viewer gets unicast|
+These are chosen by where the copying happens. For example, a broker copies in software and multicast copies in the network.
+In other words, choose multicast only when you control the network that must copy.
+## 19
+Choose the delivery method by audience and network. That is, start with what you control.
+|Situation|Good choice|Price|
+|Few receivers|Unicast|Simple, more bandwidth|
+|Many receivers on your network|Multicast|Network setup and recovery|
+|Public Internet audience|Content delivery network|Provider cost|
+|Services in a cloud|Message broker|Extra hop|
+|Local device discovery|mDNS|Local link only|
+A sensible default is unicast until the copies become a measured problem. In other words, add multicast for a clear reason.
+Record who may send to each group. That is, control is part of the design.
+## 20
+Interviewers ask this to test your picture of the network. That is, explain who copies the data.
+|Question|Answer|
+|Unicast, broadcast or multicast?|One, all, or a joined group|
+|What is IGMP for?|Hosts tell routers which groups they want|
+|What does snooping do?|Keeps a switch from flooding|
+|Is it reliable?|No, the application must repair loss|
+|Why not use it on the Internet?|Providers generally do not route it|
+A strong answer mentions gap recovery. For example, sequence numbers plus a unicast repair service.
+Then say what you would use for public viewers. That is, a content delivery network.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|Which IPv4 range is multicast?|224.0.0.0 to 239.255.255.255|
+|Who sends the join report?|The receiving host|
+|Which protocol builds trees between routers?|PIM|
+|What is the IPv6 twin of IGMP?|MLD|
+|What stops loops?|The reverse path check|
+If an answer was hard, reread step 4. In other words, draw the join from host to router.
+As practice, run the demo above, then comment out the join and see what changes on your system.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] RFC 3376, Internet Group Management Protocol, Version 3, 2002.
+- [2] RFC 4541, Considerations for IGMP and MLD Snooping Switches, 2006.
+- [3] RFC 7761, Protocol Independent Multicast, Sparse Mode, 2016.
