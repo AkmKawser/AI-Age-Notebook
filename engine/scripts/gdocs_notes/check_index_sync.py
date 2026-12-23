@@ -6,8 +6,10 @@ from a cloud export.
 
 Checks (offline):
   * the outline table is present (columns '#' ... 'Status');
-  * every written networking note has exactly one outline row, marked Written,
-    with a Google Docs link.
+  * every written networking note is in networking/order.json (old note code to
+    new outline number);
+  * every number in that file has exactly one outline row, marked Written, with
+    one Google Docs link for each note it holds.
 
 The local copy can only be compared with the cloud through an export of the
 Google Doc. With a `gdocs` command on PATH the export is automatic; without it,
@@ -16,6 +18,7 @@ download the doc as .docx and pass it with --export.
 Exit code: 0 = no problems found, 1 = problems found or export rejected.
 """
 import argparse
+import json
 import re
 import shutil
 import subprocess
@@ -30,6 +33,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DOCX_PATH = ROOT / "System Design — Master Outline & Document Directory.docx"
 NOTES_DIR = HERE / "networking" / "notes"
+ORDER_PATH = HERE / "networking" / "order.json"
 MASTER_OUTLINE_DOC_ID = "1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY"
 
 
@@ -63,21 +67,31 @@ def read_rows(path: Path) -> list[dict] | None:
     return None
 
 
-def find_problems(path: Path, note_codes: list[str]) -> list[str]:
+def load_order(path: Path = ORDER_PATH) -> list[dict]:
+    """[{"new": "0.4", "title": ..., "old": ["0.0.4", "0.7"]}, ...] in reading order."""
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def find_problems(path: Path, note_codes: list[str], order: list[dict] | None = None) -> list[str]:
     rows = read_rows(path)
     if rows is None:
         return [f"{Path(path).name}: missing, unreadable, or has no outline table"]
-    problems = []
-    for code in note_codes:
-        # A code is followed by a space, so '0.1' does not also match '0.1.1'.
+    order = load_order() if order is None else order
+    placed = [code for entry in order for code in entry["old"]]
+    problems = [f"{code}: note is not in order.json" for code in note_codes if code not in placed]
+    for entry in order:
+        new = entry["new"]
+        # A number is followed by a space, so '0.1' does not also match '0.10'.
         hits = [r for r in rows if "Networking" in r["cells"]
-                and any(c.startswith(code + " ") for c in r["cells"])]
+                and any(c.startswith(new + " ") for c in r["cells"])]
         if len(hits) != 1:
-            problems.append(f"{code}: {len(hits)} rows in the outline, expected 1")
-        elif hits[0]["status"] != "Written":
-            problems.append(f"{code}: note exists but status is {hits[0]['status']}")
-        elif not any("/document/d/" in link for link in hits[0]["links"]):
-            problems.append(f"{code}: no Google Docs link")
+            problems.append(f"{new}: {len(hits)} rows in the outline, expected 1")
+            continue
+        links = [link for link in hits[0]["links"] if "/document/d/" in link]
+        if not hits[0]["status"].startswith("Written"):
+            problems.append(f"{new}: notes exist but status is {hits[0]['status']}")
+        elif len(links) != len(entry["old"]):
+            problems.append(f"{new}: {len(links)} note links, expected {len(entry['old'])}")
     return problems
 
 
