@@ -39,6 +39,7 @@ Learn these words first [1] [3]. That is, settings files use them.
 |Least privilege|Only the rights that are needed|Read only account|
 An ACL is read from top to bottom in many products, and the first match decides. In other words, order matters.
 The mask after the slash says how many leading bits are fixed. For example, /24 covers 256 addresses.
+Read these lists as answers to one question: who may knock on this door, and from where?
 ## 4
 In real life: the operating system refuses a connection to an address the program never asked to listen on [2].
 Why this matters so much: database breaches often need no clever attack. The port was simply open and the password was weak or missing.
@@ -61,6 +62,9 @@ What this is NOT: network rules do not stop a flaw in your application from misu
   2>0 access granted for this database
   how: Read from top to bottom.
   desc: The firewall checks the source first. The database then proves itself and checks the login. First, a stranger is stopped before reaching the login. Without it: passwords could be guessed freely. Takeaway: filter before you authenticate.
+It helps to picture the walls in the order a packet meets them. That is, the outer walls are cheap to pass for friends and hard for strangers.
+Each wall also leaves its own trace. For example, a blocked packet, a refused connection and a failed login appear in different logs.
+Read all of them after a change.
 ## 5
 We grow one product's database from a laptop to production. That is, each stage closes a gap.
 Stage 1: the database runs on a developer's laptop and listens only on loopback.
@@ -225,6 +229,7 @@ The last two asserts are negative cases: the next subnet and a public address mu
   Timeout or refused > Check firewall > Check bind address > Check access file > Check password
   how: Read from left to right.
   desc: The symptom chooses the layer to inspect first. First, fix one layer at a time. Without it: you might open everything in frustration. Takeaway: never fix by allowing all.
+Review the rules on a calendar, not only after trouble.
 ## 14
 Large organisations replace shared passwords with identities. That is, access follows the service and expires.
 First, services receive short lived credentials from the cloud identity system.
@@ -239,6 +244,7 @@ Rules are written as code and reviewed. In other words, a wide opening is caught
   Identity based: short lived; issued per service; every use traceable
   how: Compare the two columns.
   desc: The right column costs more setup and pays back after an incident. First, you can revoke one caller alone. Without it: you must change everyone. Takeaway: give each caller an identity.
+Start with one of these steps.
 ## 15
 The name access control list says what it is: a list that controls access. The word bastion comes from fortification, a strong point that takes the attack.
 The name pg_hba means host based authentication for PostgreSQL: the rule depends on the host that connects [1].
@@ -269,6 +275,7 @@ Beginners open the door to make things work. That is, check these.
 The last mistake turns a small flaw into a disaster. For example, an injected query can then delete everything.
 In other words, give the application only the tables and actions it really needs.
 Also remove accounts when people leave. That is, old access is forgotten access.
+Each of these takes minutes to fix when noticed early.
 ## 18
 Several related controls protect other things. That is, compare them.
 |Term|Protects|Difference|
@@ -280,6 +287,8 @@ Several related controls protect other things. That is, compare them.
 These work together. For example, the network rule keeps strangers out and the role limits a caller who is inside.
 In other words, no single control answers both questions of who and what.
 Ask of each control what still gets through. That is how gaps are found.
+Write them down per caller.
+Then review the list.
 ## 19
 Choose the access path by who is calling. That is, services and people differ.
 |Caller|Good choice|Price|
@@ -290,6 +299,7 @@ Choose the access path by who is calling. That is, services and people differ.
 |Serverless function|Managed proxy|Extra service|
 ==A sensible default is no public access at all.== In other words, make exceptions rare, written and temporary.
 Give analysts a replica when you can. That is, heavy queries and extra access stay away from the primary.
+Then remove access that was granted for one task once the task is over.
 ## 20
 Interviewers expect layered answers. That is, name the walls from outside to inside.
 |Question|Answer|
@@ -300,6 +310,7 @@ Interviewers expect layered answers. That is, name the walls from outside to ins
 |What is least privilege?|Only the rights needed|
 A strong answer also covers people. For example, how an engineer reaches the database during an incident.
 Then mention secrets and rotation. That is, where the password lives and how it changes.
+If asked about a leak, describe the first hour. In other words, close the path, rotate the secrets and keep the logs.
 ## 21
 Test your memory. That is, cover the right column and answer.
 |Question|Answer|
@@ -310,6 +321,7 @@ Test your memory. That is, cover the right column and answer.
 |Where should the database sit?|In a private subnet|
 If an answer was hard, reread step 4. In other words, draw the walls around the data.
 As practice, find out which address your local database listens on. Then explain who could reach it and why.
+Then check your cloud console for a public access setting. That is, confirm it is off for every database you own.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
 - [1] PostgreSQL documentation, Client Authentication and pg_hba.conf.
