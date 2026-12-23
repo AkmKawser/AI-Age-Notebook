@@ -4143,6 +4143,281 @@
    ]
   },
   {
+   "note": "0.27",
+   "key": "d1",
+   "kind": "cols",
+   "title": "Flat network and a controlled one",
+   "data": [
+    "Flat: everything reaches everything; one breach spreads; inside is trusted; simple to set up",
+    "Controlled: only needed paths; breaches stay small; every request checked; needs care"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "d1b",
+   "kind": "flow",
+   "title": "Walls before the data",
+   "data": [
+    "Network filter > Listening address > Login rule > Encrypted channel > Data"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "d2",
+   "kind": "seq",
+   "title": "A visitor moving through the building",
+   "data": [
+    "actors: Visitor; Gate guard; Records door",
+    "0>1 may I enter?",
+    "1>0 yes, lobby only",
+    "0>2 try records",
+    "2>0 refused, no right"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "d2b",
+   "kind": "cols",
+   "title": "A vault and a database",
+   "data": [
+    "Vault: private road; gate list; key and register; sealed bag",
+    "Database: private network; firewall rule; login rule and audit; TLS encryption"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "d3",
+   "kind": "seq",
+   "title": "A stateful firewall allowing a reply",
+   "data": [
+    "actors: Laptop; Firewall; Web server",
+    "0>2 request to port 443",
+    "1>1 record the connection",
+    "2>0 reply passes, matches record",
+    "2>1 new inbound attempt, blocked here"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "d4",
+   "kind": "layers",
+   "title": "Zones in a simple design",
+   "data": [
+    "Internet: anyone",
+    "Public zone: load balancer; web servers",
+    "Private zone: application servers",
+    "Data zone: database; backups"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "d3b",
+   "kind": "seq",
+   "title": "A connection passing the checks",
+   "data": [
+    "actors: Application; Firewall; Database",
+    "0>1 open port 5432",
+    "1>2 source allowed, pass on",
+    "2>0 offer TLS and certificate",
+    "0>2 login with its own account",
+    "2>0 access granted for this database"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, from one router to zones",
+   "data": [
+    "Block inbound > Cloud rules > Private database > Fewer exposed ports"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, remote work and Zero Trust",
+   "data": [
+    "VPN for staff > Broad network access > Identity per app > Device checks > Least privilege"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "d4b",
+   "kind": "flow",
+   "title": "Stages 1 to 3, from open to filtered",
+   "data": [
+    "Loopback only > Open to everyone > Firewall to the app"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "d5b",
+   "kind": "layers",
+   "title": "Stages 4 and 5, the production shape",
+   "data": [
+    "Internet: Users; Attackers",
+    "Public tier: Load balancer; Bastion for staff",
+    "App tier: App server; App server",
+    "Data tier: Primary database; Replica"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "d7",
+   "kind": "star",
+   "title": "What a firewall rule names",
+   "data": [
+    "center: Rule",
+    "leaves: Direction; Source; Destination; Port; Protocol; Action"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real firewall appliance",
+   "data": [
+    "firewall"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "p1b",
+   "kind": "photo",
+   "title": "A real server opened up, the kind that holds a database",
+   "data": [
+    "rack1u"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "d8",
+   "kind": "seq",
+   "title": "Reaching a private database",
+   "data": [
+    "actors: Developer; VPN and jump host; Database",
+    "0>1 connect with identity",
+    "1>2 allowed only to database port",
+    "2>1 ask for database login",
+    "0>2 log in, query"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "d7b",
+   "kind": "flow",
+   "title": "The order of checks",
+   "data": [
+    "Name lookup > Firewall > Listening address > TLS > Access rule > Password"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Repairing an exposed database",
+   "data": [
+    "Close the rule > Allow only the app > Rotate passwords > Read logs > Add a check"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "d8b",
+   "kind": "flow",
+   "title": "Closing an exposed database",
+   "data": [
+    "List callers > Move to private subnet > Allow only callers > Separate accounts > Require TLS"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "d10",
+   "kind": "flow",
+   "title": "Inside a stateful firewall",
+   "data": [
+    "Packet arrives > Known connection? > Match rules > Record it > Allow or drop"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "d11",
+   "kind": "cols",
+   "title": "IPsec and WireGuard side by side",
+   "data": [
+    "IPsec: long established; many options; common in appliances; setup can be involved",
+    "WireGuard: newer; small design; public key based; simple configuration"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "d9b",
+   "kind": "flow",
+   "title": "From packet to session",
+   "data": [
+    "Cloud filter > Host filter > Listening socket > Accept > Access rule > Session"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "d12",
+   "kind": "flow",
+   "title": "How a request meets the list",
+   "data": [
+    "Try rule one > Try rule two > Reach deny > Stop at first match"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "d10b",
+   "kind": "flow",
+   "title": "How a rule list is read",
+   "data": [
+    "Take first line > Match database and user > Match address > Return verdict > Else next line"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Rule too wide: Nothing, until abused; Narrow the source",
+    "Rule too narrow: Broken service; Add the exact path",
+    "Stale access: Former staff still connect; Remove accounts and keys",
+    "Shared VPN account: No accountability; One identity per person",
+    "Trust in NAT: Unexpected exposure; Add real rules"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "d11b",
+   "kind": "flow",
+   "title": "Diagnosing a refused connection",
+   "data": [
+    "Timeout or refused > Check firewall > Check bind address > Check access file > Check password"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "d14f",
+   "kind": "flow",
+   "title": "A Zero Trust access decision",
+   "data": [
+    "User signs in > Device is checked > Policy for this app > Short-lived access > Logged"
+   ]
+  },
+  {
+   "note": "0.27",
+   "key": "d12b",
+   "kind": "cols",
+   "title": "Shared password and identity based access",
+   "data": [
+    "Shared password: long lived; copied around; hard to trace",
+    "Identity based: short lived; issued per service; every use traceable"
+   ]
+  },
+  {
    "note": "0.3.2",
    "key": "d1",
    "kind": "cols",
@@ -4460,281 +4735,6 @@
     "Network: filtering; capacity",
     "Requests: rate limits; application rules",
     "Readiness: written plan; practice"
-   ]
-  },
-  {
-   "note": "0.4.2",
-   "key": "d1",
-   "kind": "cols",
-   "title": "Flat network and a controlled one",
-   "data": [
-    "Flat: everything reaches everything; one breach spreads; inside is trusted; simple to set up",
-    "Controlled: only needed paths; breaches stay small; every request checked; needs care"
-   ]
-  },
-  {
-   "note": "0.4.2",
-   "key": "d2",
-   "kind": "seq",
-   "title": "A visitor moving through the building",
-   "data": [
-    "actors: Visitor; Gate guard; Records door",
-    "0>1 may I enter?",
-    "1>0 yes, lobby only",
-    "0>2 try records",
-    "2>0 refused, no right"
-   ]
-  },
-  {
-   "note": "0.4.2",
-   "key": "d3",
-   "kind": "seq",
-   "title": "A stateful firewall allowing a reply",
-   "data": [
-    "actors: Laptop; Firewall; Web server",
-    "0>2 request to port 443",
-    "1>1 record the connection",
-    "2>0 reply passes, matches record",
-    "2>1 new inbound attempt, blocked here"
-   ]
-  },
-  {
-   "note": "0.4.2",
-   "key": "d4",
-   "kind": "layers",
-   "title": "Zones in a simple design",
-   "data": [
-    "Internet: anyone",
-    "Public zone: load balancer; web servers",
-    "Private zone: application servers",
-    "Data zone: database; backups"
-   ]
-  },
-  {
-   "note": "0.4.2",
-   "key": "d5",
-   "kind": "flow",
-   "title": "Stages 1 to 3, from one router to zones",
-   "data": [
-    "Block inbound > Cloud rules > Private database > Fewer exposed ports"
-   ]
-  },
-  {
-   "note": "0.4.2",
-   "key": "d6",
-   "kind": "flow",
-   "title": "Stages 4 and 5, remote work and Zero Trust",
-   "data": [
-    "VPN for staff > Broad network access > Identity per app > Device checks > Least privilege"
-   ]
-  },
-  {
-   "note": "0.4.2",
-   "key": "d7",
-   "kind": "star",
-   "title": "What a firewall rule names",
-   "data": [
-    "center: Rule",
-    "leaves: Direction; Source; Destination; Port; Protocol; Action"
-   ]
-  },
-  {
-   "note": "0.4.2",
-   "key": "p1",
-   "kind": "photo",
-   "title": "A real firewall appliance",
-   "data": [
-    "firewall"
-   ]
-  },
-  {
-   "note": "0.4.2",
-   "key": "d8",
-   "kind": "seq",
-   "title": "Reaching a private database",
-   "data": [
-    "actors: Developer; VPN and jump host; Database",
-    "0>1 connect with identity",
-    "1>2 allowed only to database port",
-    "2>1 ask for database login",
-    "0>2 log in, query"
-   ]
-  },
-  {
-   "note": "0.4.2",
-   "key": "d9",
-   "kind": "flow",
-   "title": "Repairing an exposed database",
-   "data": [
-    "Close the rule > Allow only the app > Rotate passwords > Read logs > Add a check"
-   ]
-  },
-  {
-   "note": "0.4.2",
-   "key": "d10",
-   "kind": "flow",
-   "title": "Inside a stateful firewall",
-   "data": [
-    "Packet arrives > Known connection? > Match rules > Record it > Allow or drop"
-   ]
-  },
-  {
-   "note": "0.4.2",
-   "key": "d11",
-   "kind": "cols",
-   "title": "IPsec and WireGuard side by side",
-   "data": [
-    "IPsec: long established; many options; common in appliances; setup can be involved",
-    "WireGuard: newer; small design; public key based; simple configuration"
-   ]
-  },
-  {
-   "note": "0.4.2",
-   "key": "d12",
-   "kind": "flow",
-   "title": "How a request meets the list",
-   "data": [
-    "Try rule one > Try rule two > Reach deny > Stop at first match"
-   ]
-  },
-  {
-   "note": "0.4.2",
-   "key": "d13f",
-   "kind": "layers",
-   "title": "How each failure shows up and what to do",
-   "data": [
-    "Rule too wide: Nothing, until abused; Narrow the source",
-    "Rule too narrow: Broken service; Add the exact path",
-    "Stale access: Former staff still connect; Remove accounts and keys",
-    "Shared VPN account: No accountability; One identity per person",
-    "Trust in NAT: Unexpected exposure; Add real rules"
-   ]
-  },
-  {
-   "note": "0.4.2",
-   "key": "d14f",
-   "kind": "flow",
-   "title": "A Zero Trust access decision",
-   "data": [
-    "User signs in > Device is checked > Policy for this app > Short-lived access > Logged"
-   ]
-  },
-  {
-   "note": "0.4.3",
-   "key": "d1",
-   "kind": "flow",
-   "title": "Walls before the data",
-   "data": [
-    "Network filter > Listening address > Login rule > Encrypted channel > Data"
-   ]
-  },
-  {
-   "note": "0.4.3",
-   "key": "d2",
-   "kind": "cols",
-   "title": "A vault and a database",
-   "data": [
-    "Vault: private road; gate list; key and register; sealed bag",
-    "Database: private network; firewall rule; login rule and audit; TLS encryption"
-   ]
-  },
-  {
-   "note": "0.4.3",
-   "key": "d3",
-   "kind": "seq",
-   "title": "A connection passing the checks",
-   "data": [
-    "actors: Application; Firewall; Database",
-    "0>1 open port 5432",
-    "1>2 source allowed, pass on",
-    "2>0 offer TLS and certificate",
-    "0>2 login with its own account",
-    "2>0 access granted for this database"
-   ]
-  },
-  {
-   "note": "0.4.3",
-   "key": "d4",
-   "kind": "flow",
-   "title": "Stages 1 to 3, from open to filtered",
-   "data": [
-    "Loopback only > Open to everyone > Firewall to the app"
-   ]
-  },
-  {
-   "note": "0.4.3",
-   "key": "d5",
-   "kind": "layers",
-   "title": "Stages 4 and 5, the production shape",
-   "data": [
-    "Internet: Users; Attackers",
-    "Public tier: Load balancer; Bastion for staff",
-    "App tier: App server; App server",
-    "Data tier: Primary database; Replica"
-   ]
-  },
-  {
-   "note": "0.4.3",
-   "key": "p1",
-   "kind": "photo",
-   "title": "A real server opened up, the kind that holds a database",
-   "data": [
-    "rack1u"
-   ]
-  },
-  {
-   "note": "0.4.3",
-   "key": "d7",
-   "kind": "flow",
-   "title": "The order of checks",
-   "data": [
-    "Name lookup > Firewall > Listening address > TLS > Access rule > Password"
-   ]
-  },
-  {
-   "note": "0.4.3",
-   "key": "d8",
-   "kind": "flow",
-   "title": "Closing an exposed database",
-   "data": [
-    "List callers > Move to private subnet > Allow only callers > Separate accounts > Require TLS"
-   ]
-  },
-  {
-   "note": "0.4.3",
-   "key": "d9",
-   "kind": "flow",
-   "title": "From packet to session",
-   "data": [
-    "Cloud filter > Host filter > Listening socket > Accept > Access rule > Session"
-   ]
-  },
-  {
-   "note": "0.4.3",
-   "key": "d10",
-   "kind": "flow",
-   "title": "How a rule list is read",
-   "data": [
-    "Take first line > Match database and user > Match address > Return verdict > Else next line"
-   ]
-  },
-  {
-   "note": "0.4.3",
-   "key": "d11",
-   "kind": "flow",
-   "title": "Diagnosing a refused connection",
-   "data": [
-    "Timeout or refused > Check firewall > Check bind address > Check access file > Check password"
-   ]
-  },
-  {
-   "note": "0.4.3",
-   "key": "d12",
-   "kind": "cols",
-   "title": "Shared password and identity based access",
-   "data": [
-    "Shared password: long lived; copied around; hard to trace",
-    "Identity based: short lived; issued per service; every use traceable"
    ]
   },
   {
