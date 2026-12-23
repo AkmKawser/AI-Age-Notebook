@@ -266,7 +266,7 @@ Related terms are often mixed up. That is, compare them.
 |Overlay|Virtual network|Rides on another|
 |SD-WAN|Software control of WAN links|For sites|
 SDN and SD-WAN share the idea of central control but aim at different places. That is, one mainly shapes networks inside and across a data centre, and the other the links between sites.
-Say which one you mean in a design discussion. People often use either word loosely, so confirm it early. Then continue.
+Say which one you mean in a design discussion. People often use either word loosely, so confirm it early. Then continue. Move on.
 ## 19
 Choose by scale and by what failure costs. That is, do not build a fabric for two racks.
 |Need|Choice|Price|
