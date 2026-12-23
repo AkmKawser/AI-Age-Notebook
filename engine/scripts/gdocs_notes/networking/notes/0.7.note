@@ -1,0 +1,320 @@
+TITLE: 0.7 OSI Layers, the TCP Segment and the UDP Datagram, Byte by Byte
+SUB: Networking, Intermediate. Read a header field by field and know which layer every byte belongs to.
+## 1
+In real life: engineers name a layer when they report a fault, and they read header fields in packet captures [1].
+A network moves only bytes. That is, the wire has no idea where a web page begins or who should receive it.
+The first problem is delivery between programs. For example, one computer runs a browser, a mail client and a game at once, and arriving bytes must reach the right one.
+The second problem is division of work. In other words, the people who design radio signals should not also have to design web pages.
+The third problem is detecting damage, since bytes can change on the way.
+The answer is a stack of layers, each adding its own header (a small block of control information) in front of the data it receives from above. By this I mean that each layer wraps the one above, and the receiver unwraps in reverse order.
+==Every header answers a question that its layer alone cares about.== That is, the link layer asks which neighbour, the network layer asks which machine and the transport layer asks which program.
+Without the headers a receiver would see one long stream with no way to sort it. With them, each part of the system reads only what it needs and passes the rest on.
+@cols d1 | Raw bytes and layered bytes
+  Raw bytes: no owner program; no order; no damage check; one design for everything
+  Layered bytes: ports name programs; sequence numbers give order; checksums find damage; each layer changes alone
+  how: Read each row across the two columns.
+  desc: The left column shows what is missing. The right column shows what headers add. First, ports solve the sharing of one machine. Without it: replies would reach the wrong program. Takeaway: a header is a solved problem.
+## 2
+Think of a letter inside an office that posts parcels between cities. That is, several wrappers, each read by a different person.
+First, you write a note for a colleague. This is the application data.
+Second, you put it in an envelope with the colleague's desk number. This is the transport header with its port.
+Third, the mail room puts the envelope in a box with the city address. This is the IP header.
+Fourth, the driver puts a tag on the box for the next depot only. This is the link header, and it is replaced at every depot.
+For example, the city address stays the same for the whole journey, while the depot tag changes each time.
+In other words, outer wrappers are temporary and inner ones travel end to end.
+@seq d2 | Wrapping and unwrapping
+  actors: Sender; Depot; Receiver
+  0>1 box with city address and depot tag
+  1>1 remove tag, add next tag
+  1>2 same box, new tag
+  2>2 open box, then envelope
+  how: Read from top to bottom.
+  desc: The depot changes only the outer tag. The box and envelope arrive unchanged. First, only the receiver opens the inner layers. Without it: every depot would need to read private content. Takeaway: each stop reads only what it must.
+The analogy stops at one point. That is, real routers also reduce a hop counter inside the box, so the box is not completely untouched, and address translation can rewrite it.
+## 3
+Learn the words for the pieces, since each layer names its own unit. That is, the same bytes get different names.
+|Layer|Number|Unit name|What it adds|
+|Application|7|Message|Meaning, such as HTTP|
+|Presentation|6|Message|Encoding and encryption format|
+|Session|5|Message|Dialogue control|
+|Transport|4|Segment or datagram|Ports, order, checks|
+|Network|3|Packet|IP addresses|
+|Data link|2|Frame|MAC addresses|
+|Physical|1|Bits|Signals|
+The open systems interconnection (OSI) model is a teaching map from the ISO standards body. For example, people say "a layer 4 problem" to mean ports and connections.
+Real Internet software follows the four-layer TCP/IP model, which folds layers 5 to 7 into one. In other words, use OSI to talk and TCP/IP to build.
+## 4
+In real life: a capture tool shows these layers as nested boxes, and reading them is daily work [2].
+Why this matters so much: when you know which bytes belong to which layer, you know where to look when something fails. That is, a wrong MAC address, a wrong IP address and a wrong port are three different faults.
+Start with the UDP datagram, because it is small. The user datagram protocol (UDP) header is 8 bytes: source port, destination port, length and checksum, each 2 bytes. A port is a number from 0 to 65535 that names a program on a machine. The length counts the header and the data together. The checksum is a small sum that lets the receiver notice damaged bytes. ==UDP adds ports and a damage check, and nothing else.== There is no order, no resend and no connection.
+Now the TCP segment. The transmission control protocol (TCP) header is at least 20 bytes. It begins with the same two ports. Then comes a 4-byte sequence number (the position of the first data byte in the stream) and a 4-byte acknowledgment number (the next byte the sender of this segment expects). Then 4 bits of data offset give the header length, followed by flag bits, a 2-byte window (how many more bytes the receiver can take), a 2-byte checksum and a 2-byte urgent pointer. Options may follow, up to a header of 60 bytes. ==TCP spends its extra bytes to give order, delivery and pacing.==
+The flags are single bits that change the meaning of a segment. SYN starts a connection, ACK says the acknowledgment number is valid, FIN closes one direction, RST aborts, PSH asks for prompt delivery and URG marks urgent data.
+The checksum of both protocols also covers a few fields of the IP header, called the pseudo-header, so that a segment delivered to the wrong address is noticed. A checksum finds accidental damage only. What this is NOT: it is not security, because an attacker can change the bytes and recompute it.
+@layers d3 | The TCP header in rows of four bytes
+  Bytes 0 to 3: source port; destination port
+  Bytes 4 to 7: sequence number
+  Bytes 8 to 11: acknowledgment number
+  Bytes 12 to 15: offset and flags; window
+  Bytes 16 to 19: checksum; urgent pointer
+  how: Read from top to bottom.
+  desc: Each row is four bytes. The first row names the programs. The next two count the bytes. First, sequence and acknowledgment work as a pair. Without it: lost data would go unnoticed. Takeaway: twenty bytes carry the whole bargain.
+@layers d4 | The UDP header
+  Bytes 0 to 3: source port; destination port
+  Bytes 4 to 7: length; checksum
+  how: Read from top to bottom.
+  desc: Two rows are the whole header. Ports, size and check. First, small means cheap. Without it: tiny messages would carry more header than data. Takeaway: UDP leaves the rest to the application.
+* TCP: at least 20 bytes, ordered and confirmed. UDP: 8 bytes, send and forget.
+## 5
+Follow one web request down the stack and back up. That is, watch each header appear and disappear.
+Stage 1: the browser writes an HTTP message.
+Stage 2: TCP cuts it into segments and adds ports and sequence numbers.
+Stage 3: IP adds source and destination addresses.
+@flow d5 | Stages 1 to 3, going down at the sender
+  HTTP message > TCP header added > IP header added
+  how: Follow from left to right.
+  desc: The message gains one header per layer. The data is unchanged inside. First, each layer treats what is above as plain bytes. Without it: every protocol would need to know every other one. Takeaway: wrapping is mechanical.
+Stage 4: Ethernet or Wi-Fi adds a frame with MAC addresses and a check at the end.
+Stage 5: each router removes the frame, lowers the time to live in the IP header, chooses the next hop and builds a new frame.
+At the far end the receiver removes the frame, then the IP header, then the TCP header, and hands the bytes to the program that owns the destination port. The acknowledgment travels back by the same method. For example, a 3000-byte reply on an ordinary link becomes three segments, because one Ethernet frame carries about 1460 bytes of TCP data.
+In other words, the message the program wrote is rebuilt from pieces that may have taken different paths.
+@flow d6 | Stages 4 and 5, across the network and up again
+  Frame added > Router swaps frame > Receiver strips headers > Port selects program
+  how: Read left to right.
+  desc: The frame lives for one link only. The inner headers survive. First, the port is read last. Without it: the data would have no owner. Takeaway: outer for the next hop, inner for the far end.
+## 6
+Header knowledge shows up at different design levels. That is, choose what to inspect.
+|Design level|What matters|Example question|
+|Requirements|Delivery needs|Must every byte arrive?|
+|High-level design|Protocol choice|TCP, UDP or QUIC?|
+|Network design (current focus)|Ports, sizes, filtering|Which ports are open?|
+|Implementation|Parsing and limits|What if a header is short?|
+A firewall that filters by port reads layer 4. A load balancer that routes by web path must read layer 7. That is, the higher the layer you inspect, the more work each request costs.
+==A balancer at layer 4 is faster and knows less.== In other words, pick the lowest layer that can answer your routing question.
+Note that encryption hides upper layers from devices in the middle, so a middle device cannot route on what it cannot read.
+## 7
+These are the parts of a frame that carries TCP. That is, each has one job.
+|Part|Size|Job|If missing|
+|Ethernet header|14 bytes|Reach the neighbour|No local delivery|
+|IP header|20 bytes or more|Reach the machine|No routing|
+|TCP header|20 bytes or more|Reach the program in order|No reliability|
+|Data|Up to about 1460 bytes|The useful content|Nothing to say|
+|Frame check|4 bytes|Detect damage on the link|Silent corruption|
+The largest packet a link carries is its maximum transmission unit (MTU), commonly 1500 bytes on Ethernet. That is, IP and TCP headers must fit inside it along with the data.
+The check at the end of the frame is recomputed on every link. In other words, it protects one hop, while the TCP checksum protects the whole journey.
+@star d7 | What a capture shows for one segment
+  center: Captured frame
+  leaves: MAC addresses; IP addresses; Ports; Sequence numbers; Flags; Data length
+  how: Start in the middle and read each spoke.
+  desc: One captured frame answers six questions. Each spoke is a field you can filter on. First, filter by port to find the program. Without it: you would read every frame. Takeaway: fields are search keys.
+@photo p1 | A real network interface card, where frames enter and leave
+  nic
+  how: Look at the socket and the board.
+  desc: A card like this turns frames into signals and back, which is where layer 2 meets layer 1. First, the MAC address belongs to such an interface. Without it: the computer would have no door to the link. Takeaway: headers become signals here.
+## 8
+Work the sequence numbers by hand. That is, a client sends a request and the server answers.
+|Word you need|Meaning in this example|
+|Seq|Number of the first byte sent|
+|Ack|Next byte expected from the other side|
+Step 1: the client starts with seq 1000 after the handshake and sends 100 bytes.
+Step 2: the server replies with ack 1100, which means it has everything up to byte 1099.
+Step 3: the server sends 500 bytes starting at its own seq 7000.
+Step 4: the client replies with ack 7500.
+Step 5: if the 500 bytes are lost, the client keeps sending ack 7000 and the server sends them again. ==An acknowledgment number names the next byte wanted, not the last byte received.== That is the point beginners miss most often.
+Each side counts its own stream, so two independent number lines run at once. For example, the client's 1000 and the server's 7000 are unrelated. Real starting numbers are chosen unpredictably, so small numbers like these are only for teaching.
+@seq d8 | Sequence and acknowledgment numbers
+  actors: Client; Server
+  0>1 seq 1000, 100 bytes
+  1>0 ack 1100
+  1>0 seq 7000, 500 bytes
+  0>1 ack 7500
+  how: Read from top to bottom.
+  desc: Each side numbers its own bytes. Each acknowledgment points at the next byte wanted. First, ack equals seq plus length. Without it: neither side could tell what arrived. Takeaway: add the length to get the ack.
+## 9
+A service that sends sensor readings picks a transport. That is, a real choice with a cost.
+|Word you need|Meaning in this example|
+|Loss tolerant|A missing reading is acceptable|
+|Fresh|Only the newest value matters|
+Step 1: a device sends a temperature every second.
+Step 2: with UDP each reading is one datagram of 8 header bytes plus data.
+Step 3: a lost reading is simply replaced by the next one a second later.
+Step 4: a firmware update to the same device must arrive complete, so it uses TCP.
+Step 5: the server listens on one port for each service.
+What to notice: First, the same device uses both, because the needs differ. Second, with TCP a lost segment holds back later data until it is resent; that is, old data can delay new data. Third, with UDP the application must add its own numbering if order matters; in other words, you rebuild only what you need.
+Without it: forcing readings through TCP on a weak radio link can deliver a queue of stale values. With it: the newest value arrives as soon as the link allows.
+@flow d9 | Choosing a transport
+  Ask: must all arrive > Yes: use TCP > No: newest matters > Use UDP
+  how: Read from left to right.
+  desc: One question decides most cases. Completeness leads to TCP. Freshness leads to UDP. First, ask about loss before speed. Without it: you might pick by habit. Takeaway: the need picks the protocol.
+## 10
+You meet these patterns in captures. That is, the flags tell a story.
+|What you see|Likely meaning|
+|SYN with no reply|Filtered or host down|
+|SYN then RST|Nothing listens on that port|
+|Repeated same ack|A segment was lost|
+|Window of zero|Receiver is full|
+|UDP sent, ICMP returned|Port closed|
+A reset is a refusal that answers at once, while silence means a timeout later. For example, a connection that waits a long time before failing often meets a firewall that drops packets.
+In other words, the difference between a reset and silence tells you where to look. Note which side sent the last segment before the silence began.
+## 11
+Inside the receiver, the headers are read in a fixed order. That is, each one says what comes next.
+First, the card checks the frame and reads the type field, which says the payload is IPv4 or IPv6.
+Second, the IP layer checks the destination address and reads the protocol field, where 6 means TCP and 17 means UDP.
+Third, the transport layer reads the destination port and finds the matching socket (the program's handle for a connection).
+Fourth, for TCP the four values source address, source port, destination address and destination port identify the connection.
+Fifth, data is placed in order in a buffer, and the program reads it.
+==A server can hold thousands of connections on one port because each has a different set of four values.== That is, the port alone does not identify a TCP connection.
+For example, two browser tabs connect to port 443 from two different source ports, and the server keeps them apart.
+@flow d10 | How the receiver dispatches
+  Frame type > IP protocol field > Destination port > Socket > Program
+  how: Read from left to right.
+  desc: Each field selects the next handler. Type, protocol and port are the three switches. First, the chain ends at one socket. Without it: data would reach no program. Takeaway: each header points inward.
+@cols d11 | Layer 4 and layer 7 devices
+  Layer 4: reads addresses and ports; fast; cannot see the web path; one choice per connection
+  Layer 7: reads the request; slower; can route by path or header; needs decryption for HTTPS
+  how: Compare the two columns.
+  desc: Both forward traffic. They read to different depths. First, depth costs work. Without it: you might expect path routing from a port filter. Takeaway: read only as deep as you need.
+## 12
+A small program reads both headers from raw bytes. That is, the byte layout becomes real.
+```
+# headers.py
+import struct
+
+def parse_udp(data):
+    src, dst, length, check = struct.unpack("!HHHH", data[:8])
+    return {"src": src, "dst": dst, "length": length}
+
+def parse_tcp(data):
+    src, dst, seq, ack, off, flags = struct.unpack("!HHIIBB", data[:14])
+    names = ["FIN", "SYN", "RST", "PSH", "ACK", "URG"]
+    on = [n for i, n in enumerate(names) if flags & (1 << i)]
+    return {"src": src, "dst": dst, "seq": seq, "ack": ack,
+            "header": (off >> 4) * 4, "flags": on}
+
+udp = struct.pack("!HHHH", 50000, 53, 8, 0)
+tcp = struct.pack("!HHIIBBHHH", 50001, 443, 1000, 7000, 5 << 4, 0x12, 65535, 0, 0)
+print(parse_udp(udp))
+print(parse_tcp(tcp))
+```
+Lines 4 to 6: the UDP header is four 2-byte numbers.
+Lines 8 to 14: the TCP header gives ports, numbers, header length and flags.
+Lines 16 to 19: two sample headers are built and parsed.
+Using it: run python headers.py. The TCP line shows a header of 20 bytes with SYN and ACK set. The exclamation mark means network byte order, where the most significant byte comes first.
+@flow d12 | What the parser does
+  Read fixed bytes > Unpack numbers > Decode flag bits > Report fields
+  how: Read from left to right.
+  desc: Fixed positions give the fields. Single bits give the flags. First, network order is big endian. Without it: port 443 would read as a wrong number. Takeaway: position and order define meaning.
+## 13
+Parsing data from a network can fail in several ways. That is, never trust the input.
+|What goes wrong|What you see|Safe reaction|
+|Data shorter than the header|Unpack error|Check length first|
+|Offset below five|Impossible header|Reject the segment|
+|Length field larger than data|Truncated datagram|Reject it|
+|Unexpected options|Wrong data start|Use the offset, not a fixed 20|
+|Bad checksum|Damaged bytes|Drop it|
+==A header field is a claim made by the sender.== That is, compare every claim with the bytes you really have.
+Offloading adds one trap: the network card often computes checksums after the capture point, so a capture on the sending machine may show a wrong checksum although the packet is fine on the wire. In other words, do not report that as a fault until you capture on the receiving side.
+A test can guard the length check.
+```
+# test_headers.py
+def udp_ok(data):
+    if len(data) < 8:
+        return False
+    length = int.from_bytes(data[4:6], "big")
+    return 8 <= length <= len(data)
+
+good = bytes([0, 1, 0, 2, 0, 8, 0, 0])
+assert udp_ok(good)
+assert not udp_ok(good[:5])
+assert not udp_ok(bytes([0, 1, 0, 2, 0, 9, 0, 0]))
+print("length checks hold")
+```
+The last two assertions are the negative cases: a cut header and a false length are both refused. Add a new case each time a strange input causes a fault, so that the same mistake cannot return without the test failing first. Keep the sample bytes small and written out by hand, so that a reader can see why each one is wrong.
+## 14
+Real systems stack more headers than the textbook. That is, expect wrappers inside wrappers.
+A virtual private network puts a whole packet inside another one, which adds bytes and lowers the room left for data. A cloud overlay network does the same between virtual machines. For example, if large transfers stall while small requests work, the extra headers may have pushed packets over the maximum size.
+QUIC (a transport that runs over UDP and builds reliability and encryption itself) shows another trend. It keeps the UDP header and puts its own numbering inside the encrypted part, so middle devices see little more than ports. In other words, the old split between layers 4 and 7 is less clean there.
+Operations teams therefore record which layer each tool can see. A flow log gives addresses and ports. A proxy log gives paths and status codes. A capture gives everything that is not encrypted.
+==Choose the tool by the layer that holds your question.== That is, a flow log cannot tell you why one web page returned an error.
+Keep captures private, because unencrypted data and addresses may identify people, and delete them when the investigation ends. Ask for permission before capturing on a network that is not yours. Store only what the question needs, for as short a time as you can, and say who may open the file.
+## 15
+The OSI model was published by ISO in 1984, while TCP/IP was already in use. That is, the map came partly after the roads.
+|Year|What happened|Who or source|
+|1980|UDP specified|J. Postel, RFC 768|
+|1981|TCP specified|J. Postel, RFC 793|
+|1984|OSI reference model published|ISO 7498|
+|2022|TCP specification consolidated|RFC 9293|
+UDP and TCP were designed to share IP and differ in what they promise. In other words, one gives a bare service and the other a managed one.
+The OSI protocols themselves saw limited use, yet the layer numbers remain the common language. For example, people still say layer 7 for the application.
+Please verify dates in the listed sources before quoting them.
+## 16
+Some header problems appear only in certain places. That is, know them before they surprise you.
+|Failure|Why it happens|How you notice|What helps|
+|Fragment loss|A piece of a large datagram is lost|Big UDP messages vanish|Keep datagrams small|
+|MTU black hole|Size errors are blocked|Large transfers hang|Lower the MSS|
+|Port exhaustion|Too many connections from one address|New connections fail|Reuse connections|
+|Window too small|Receiver cannot keep up|Slow transfer|Read faster, allow scaling|
+|Middle box changes options|Device rewrites headers|Odd slowness on one path|Compare captures at both ends|
+The maximum segment size (MSS) is the most data one TCP segment carries. First, compare sizes. Second, test a small transfer. Third, capture at both ends. Fourth, change one setting and watch whether the fault moves before you change anything else. Record what you saw each time. Then compare the results side by side.
+## 17
+Beginners mix up a few things. That is, check yourself.
+|Mistake|Why it happens|What is true|
+|UDP has no checksum|It is called simple|It has one; optional only over IPv4|
+|A port is a physical socket|Same word|It is just a number|
+|TCP sends messages|Programs send messages|It sends a byte stream|
+|Ack is the last byte got|Name suggests it|It is the next byte wanted|
+|Checksum means secure|It detects change|It detects accidents only|
+The third mistake causes real bugs. For example, a program that expects one receive call to return one whole message will fail when TCP splits or joins the data.
+In other words, add your own length or separator to mark where each message ends, and keep reading until you have it all. Test this with very small reads.
+## 18
+Related terms are easy to confuse. That is, compare them.
+|Term|What it is|Difference|
+|Segment|TCP unit|Part of a stream|
+|Datagram|UDP or IP unit|Self-contained message|
+|Packet|IP unit|Often used loosely for any unit|
+|Frame|Link unit|Lives on one link|
+|Message|Application unit|What the program means|
+One message can become many segments, and one segment can carry parts of two messages. That is, the boundaries do not line up.
+A datagram keeps its boundary: one send gives one receive, or nothing. For example, this is why name lookups fit UDP well.
+Use the exact word when it matters. A precise word saves a follow-up question.
+## 19
+Choose the transport by what the application cannot live without. That is, state the need first.
+|Need|Choice|Price|
+|Every byte, in order|TCP|Delay when loss occurs|
+|Newest value quickly|UDP|You handle loss|
+|Many streams without blocking each other|QUIC|More processing|
+|One small question and answer|UDP|Retry yourself|
+|Passing strict firewalls|TCP on port 443|Fewer choices|
+The sensible default is TCP or a protocol built on it, unless you can say exactly why its guarantees hurt you. In other words, do not rebuild reliability without a reason.
+Measure on the real network before you switch.
+Write down the reason for the choice. Review it if the needs change.
+## 20
+Interviewers often ask about these headers. That is, give the difference and the reason.
+|Question|Answer|
+|TCP header size?|20 to 60 bytes|
+|UDP header size?|8 bytes|
+|How is a connection identified?|Two addresses and two ports|
+|What does the window do?|Limits data in flight to what the receiver can take|
+|Which OSI layer is a port?|Layer 4|
+A strong answer adds a consequence. For example, say that because TCP is a byte stream the application must frame its own messages.
+Also explain why the small UDP header suits lookups and live media, and what the application must then do itself.
+If you are asked about something you do not remember, such as an exact bit position, say so and describe what the field is for.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|What are the four UDP fields?|Source port, destination port, length, checksum|
+|What does SYN do?|Starts a connection|
+|What does ack 1100 mean?|Byte 1100 is wanted next|
+|Which protocol number is UDP?|17|
+|What does the frame check protect?|One link|
+|Does a checksum stop attackers?|No|
+If one answer was hard, reread step 4. In other words, draw the two headers from memory and then check them.
+As a practice task, change the flags value in the program to 0x02 and to 0x11 and predict the names before you run it.
+Then capture one of your own web requests and find each field.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] J. Kurose and K. Ross, Computer Networking: A Top-Down Approach, 8th edition, Pearson.
+- [2] W. R. Stevens and K. Fall, TCP/IP Illustrated, Volume 1, 2nd edition, Addison-Wesley, 2011.
+- [3] J. Postel, RFC 768, User Datagram Protocol, 1980.
+- [4] W. Eddy, editor, RFC 9293, Transmission Control Protocol, 2022.
+- [5] ISO/IEC 7498-1, Open Systems Interconnection Basic Reference Model.
+- [6] J. Iyengar and M. Thomson, RFC 9000, QUIC, 2021.
