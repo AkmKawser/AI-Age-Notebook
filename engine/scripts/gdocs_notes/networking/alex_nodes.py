@@ -108,7 +108,7 @@ def icon_kind(text):
 
 def draw(kind, cx, cy, scale):
     if kind in BOOK:  # the book's towers and cylinders are taller than the flat icons
-        return f'<g transform="translate({cx},{cy}) scale({scale * (0.8 if kind in ("server", "servers", "db", "lb") else 1)})">{BOOK[kind]()}</g>'
+        return f'<g transform="translate({cx},{cy}) scale({scale * (0.55 if kind in ("mq", "servers") else 0.8 if kind in ("server", "db", "lb") else 1)})">{BOOK[kind]()}</g>'
     return pat.icon(kind, cx, cy, scale)
 
 

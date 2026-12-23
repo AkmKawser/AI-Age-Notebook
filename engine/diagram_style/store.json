@@ -394,7 +394,7 @@
    "kind": "flow",
    "title": "Fixing a tunnel that carries packets too large",
    "data": [
-    "Note every MTU > Subtract tunnel headers > Raise the underlay or lower the inner > Clamp the MSS > Test a large transfer"
+    "Note every MTU > Subtract tunnel headers > Change one MTU > Clamp the MSS > Test a large transfer"
    ]
   },
   {

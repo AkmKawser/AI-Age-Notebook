@@ -250,7 +250,7 @@ Congestion marking with ECN allows senders to slow down before packets are lost,
 A debugging habit is to note the MTU of every interface on the path before changing anything.
 For example, a team that runs a VPN over PPPoE has two layers of overhead. That is, the usable size is 1492 bytes less the tunnel headers, and the gateway should clamp to match it.
 @flow d14f | Fixing a tunnel that carries packets too large
-  Note every MTU > Subtract tunnel headers > Raise the underlay or lower the inner > Clamp the MSS > Test a large transfer
+  Note every MTU > Subtract tunnel headers > Change one MTU > Clamp the MSS > Test a large transfer
   how: Follow the numbered arrows from the first box to the last.
   desc: This is the order of work. First, write down the MTU of each interface. Second, subtract the bytes the tunnel adds. Third, change one side. Fourth, clamp the TCP segment size. Fifth, send something large. Without it: small requests work and large ones hang. Takeaway: measure before you change.
 ## 15
