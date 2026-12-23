@@ -32,7 +32,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 
 | Category | Topic | Rules |
 |---|---|---|
-| A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55, Rule 70, Rule 72, Rule 81, Rule 84 |
+| A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55, Rule 70, Rule 72, Rule 81, Rule 84, Rule 112 |
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 74, Rule 75, Rule 83 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71, Rule 111 |
@@ -129,6 +129,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 90 | Claude Also Syncs Its Own Project Changes to GitHub (Commit and Push Only Its Own Files) | F |
 | 110 | No Note Without the Rules Gate | G |
 | 111 | Real-World Photos Are Mandatory When They Exist | D |
+| 112 | Always Delete Duplicate Files | A |
 
 ---
 
@@ -1485,3 +1486,12 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 - **When nothing real exists** (a purely abstract idea or a piece of software): write one line starting `No real-world object:` and draw it instead.
 - **Gate**: `watch_rules_gate.py` blocks a note that has neither an `Image credit:` line nor a `No real-world object:` line.
 - **Scope**: Every new note, and existing notes whenever they are touched.
+
+
+### Rule 112: Always Delete Duplicate Files (Category A)
+
+- **Directive (added 2026-12-23, set by the user)**: Always delete duplicate files. The user has approved this in advance, so do not ask each time.
+- **What counts**: An older copy of a note or file made by an agent that a newer version has replaced (same topic, same number).
+- **Order**: Upload and check the new version first, then move the old copy to the trash. Never delete the only copy.
+- **Protected files**: Files the user created or edited stay under Rules 21 and 32; if one looks like a duplicate, ask first.
+- **Report**: Say which files went to the trash.
