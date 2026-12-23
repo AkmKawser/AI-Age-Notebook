@@ -302,9 +302,9 @@
    "note": "0.0.10a",
    "key": "p1",
    "kind": "photo",
-   "title": "A machine of the kind used as a public front",
+   "title": "A network appliance of the kind placed at a public front",
    "data": [
-    "server"
+    "fwapp"
    ]
   },
   {
@@ -874,9 +874,9 @@
    "note": "0.0.14",
    "key": "p1",
    "kind": "photo",
-   "title": "A machine of the kind that sends a feed",
+   "title": "A satellite dish, one real way to send a single feed to many receivers",
    "data": [
-    "server"
+    "satdish"
    ]
   },
   {
@@ -1000,9 +1000,9 @@
    "note": "0.0.15",
    "key": "p1",
    "kind": "photo",
-   "title": "A server of the kind that runs the login service",
+   "title": "A smart card and reader, a real way to prove who is joining",
    "data": [
-    "server"
+    "smartcard"
    ]
   },
   {
@@ -2370,9 +2370,9 @@
    "note": "0.1.1",
    "key": "p1",
    "kind": "photo",
-   "title": "Real servers in a rack, where authoritative and resolver software runs",
+   "title": "A real server opened up, the kind that runs name server software",
    "data": [
-    "server"
+    "rack1u"
    ]
   },
   {
@@ -2809,9 +2809,9 @@
    "note": "0.11",
    "key": "p1",
    "kind": "photo",
-   "title": "A real data centre rack with servers and cabling",
+   "title": "A real network switch with its cables",
    "data": [
-    "server"
+    "switch"
    ]
   },
   {
@@ -2963,9 +2963,9 @@
    "note": "0.12",
    "key": "p1",
    "kind": "photo",
-   "title": "A real data centre rack, one of many sites a global service runs",
+   "title": "Real optical fibre, which carries traffic between distant regions",
    "data": [
-    "server"
+    "fibre"
    ]
   },
   {
@@ -3097,9 +3097,9 @@
    "note": "0.12a",
    "key": "p1",
    "kind": "photo",
-   "title": "Machines of the kind found in a data centre",
+   "title": "A real network card, the part that does the direct memory work",
    "data": [
-    "server"
+    "nic"
    ]
   },
   {
@@ -3385,9 +3385,9 @@
    "note": "0.2.1",
    "key": "p1",
    "kind": "photo",
-   "title": "Real servers, where listening programs wait for connections",
+   "title": "A real network card, where bytes arrive for a listening program",
    "data": [
-    "server"
+    "nic"
    ]
   },
   {
@@ -3699,9 +3699,9 @@
    "note": "0.2.3",
    "key": "p1",
    "kind": "photo",
-   "title": "Real servers, where listening sockets wait",
+   "title": "A real blade server, where many listening programs run",
    "data": [
-    "server"
+    "blade"
    ]
   },
   {
@@ -3846,9 +3846,9 @@
    "note": "0.2",
    "key": "p1",
    "kind": "photo",
-   "title": "A server, where sockets and queues live",
+   "title": "A real network socket on a computer",
    "data": [
-    "server"
+    "ethport"
    ]
   },
   {
@@ -3988,9 +3988,9 @@
    "note": "0.3.1",
    "key": "p1",
    "kind": "photo",
-   "title": "Real servers, where private keys and certificates are kept",
+   "title": "A smart card holding a certificate and its private key",
    "data": [
-    "server"
+    "smartcard"
    ]
   },
   {
@@ -4142,9 +4142,9 @@
    "note": "0.3.2",
    "key": "p1",
    "kind": "photo",
-   "title": "Real servers, where these services listen",
+   "title": "A real server opened up, where these services listen",
    "data": [
-    "server"
+    "rack1u"
    ]
   },
   {
@@ -4286,9 +4286,9 @@
    "note": "0.3",
    "key": "p1",
    "kind": "photo",
-   "title": "A server, where the private key must be kept safe",
+   "title": "A hardware security module, a box built to guard private keys",
    "data": [
-    "server"
+    "hsm"
    ]
   },
   {
@@ -4429,9 +4429,9 @@
    "note": "0.4.1",
    "key": "p1",
    "kind": "photo",
-   "title": "Real servers, the kind that sit in edge sites",
+   "title": "Real optical fibre, the road that edge sites shorten",
    "data": [
-    "server"
+    "fibre"
    ]
   },
   {
@@ -4724,9 +4724,9 @@
    "note": "0.4.3",
    "key": "p1",
    "kind": "photo",
-   "title": "A machine of the kind that holds a database",
+   "title": "A real server opened up, the kind that holds a database",
    "data": [
-    "server"
+    "rack1u"
    ]
   },
   {
@@ -4842,9 +4842,9 @@
    "note": "0.4.4",
    "key": "p1",
    "kind": "photo",
-   "title": "Machines of the kind that run the pair",
+   "title": "A network appliance of the kind often deployed in pairs",
    "data": [
-    "server"
+    "fwapp"
    ]
   },
   {
@@ -4968,9 +4968,9 @@
    "note": "0.4",
    "key": "p1",
    "kind": "photo",
-   "title": "Real servers that sit behind one address",
+   "title": "A real blade server, one of the machines behind one address",
    "data": [
-    "server"
+    "blade"
    ]
   },
   {
@@ -5085,9 +5085,9 @@
    "note": "0.4a",
    "key": "p1",
    "kind": "photo",
-   "title": "A machine of the kind that runs a proxy",
+   "title": "A network appliance of the kind that runs a proxy",
    "data": [
-    "server"
+    "fwapp"
    ]
   },
   {
@@ -5355,9 +5355,9 @@
    "note": "0.5.2",
    "key": "p1",
    "kind": "photo",
-   "title": "A machine of the kind that accepts connections",
+   "title": "A real network socket, where each new connection arrives",
    "data": [
-    "server"
+    "ethport"
    ]
   },
   {
@@ -5484,9 +5484,9 @@
    "note": "0.5",
    "key": "p1",
    "kind": "photo",
-   "title": "Servers placed close to users shorten the road",
+   "title": "Real optical fibre, which limits how fast a signal can travel",
    "data": [
-    "server"
+    "fibre"
    ]
   },
   {
@@ -5753,9 +5753,9 @@
    "note": "0.6.1a",
    "key": "p1",
    "kind": "photo",
-   "title": "A machine of the kind at the other end",
+   "title": "A phone in a hand, the usual far end of a live connection",
    "data": [
-    "server"
+    "phone"
    ]
   },
   {
@@ -5992,9 +5992,9 @@
    "note": "0.6.1c",
    "key": "p1",
    "kind": "photo",
-   "title": "A machine of the kind that sends the stream",
+   "title": "An old stock ticker, an early machine for a one way stream",
    "data": [
-    "server"
+    "ticker"
    ]
   },
   {
@@ -6243,7 +6243,7 @@
    "note": "0.6.2a",
    "key": "p1",
    "kind": "photo",
-   "title": "A machine of the kind that holds the database",
+   "title": "A server rack of the kind that holds the database",
    "data": [
     "server"
    ]
@@ -6316,9 +6316,9 @@
    "note": "0.6.3",
    "key": "p1",
    "kind": "photo",
-   "title": "A machine of the kind that answers the click",
+   "title": "A phone in a hand, where the click begins",
    "data": [
-    "server"
+    "phone"
    ]
   },
   {
@@ -6433,9 +6433,9 @@
    "note": "0.6.4",
    "key": "p1",
    "kind": "photo",
-   "title": "A machine of the kind that relays calls",
+   "title": "A real mobile tower, one link a live call may cross",
    "data": [
-    "server"
+    "tower"
    ]
   },
   {
@@ -6552,9 +6552,9 @@
    "note": "0.6",
    "key": "p1",
    "kind": "photo",
-   "title": "Real servers, where open connections live",
+   "title": "A real network switch, one stop that open connections pass through",
    "data": [
-    "server"
+    "switch"
    ]
   },
   {
@@ -6862,9 +6862,9 @@
    "note": "0.8",
    "key": "p1",
    "kind": "photo",
-   "title": "A real data centre rack, where the machines that host containers live",
+   "title": "A real blade server, the kind that hosts containers",
    "data": [
-    "server"
+    "blade"
    ]
   },
   {
@@ -7016,9 +7016,9 @@
    "note": "0.9",
    "key": "p1",
    "kind": "photo",
-   "title": "A real data centre rack, the hardware behind a virtual network",
+   "title": "A real network switch, the hardware behind a virtual network",
    "data": [
-    "server"
+    "switch"
    ]
   },
   {
