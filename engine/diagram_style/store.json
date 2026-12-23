@@ -818,6 +818,132 @@
    ]
   },
   {
+   "note": "0.0.15",
+   "key": "d1",
+   "kind": "flow",
+   "title": "Two locks on the local network",
+   "data": [
+    "Device plugs in > Prove identity > Port opens > Behaviour is checked"
+   ]
+  },
+  {
+   "note": "0.0.15",
+   "key": "d2",
+   "kind": "flow",
+   "title": "Reception and the network port",
+   "data": [
+    "Visitor at desk > Desk asks staff office > Office says yes > Badge for floor 2"
+   ]
+  },
+  {
+   "note": "0.0.15",
+   "key": "d3",
+   "kind": "seq",
+   "title": "A device logging in with 802.1X",
+   "data": [
+    "actors: Laptop; Switch; RADIUS server",
+    "1>0 who are you?",
+    "0>1 identity and proof",
+    "1>2 check this login",
+    "2>1 accept, use VLAN 20",
+    "1>0 port is open"
+   ]
+  },
+  {
+   "note": "0.0.15",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Stages 1 to 3, closing local tricks",
+   "data": [
+    "Open sockets > Block rogue DHCP > Block false ARP"
+   ]
+  },
+  {
+   "note": "0.0.15",
+   "key": "d5",
+   "kind": "layers",
+   "title": "Stages 4 and 5, who lands where",
+   "data": [
+    "Devices: Staff laptop; Visitor phone; Printer",
+    "Check: 802.1X login; No account; MAC list",
+    "Network: Staff VLAN; Guest VLAN; Device VLAN"
+   ]
+  },
+  {
+   "note": "0.0.15",
+   "key": "d6",
+   "kind": "star",
+   "title": "What a switch port enforces",
+   "data": [
+    "center: Access port",
+    "leaves: Login required; Address limit; DHCP untrusted; ARP checked; Assigned VLAN"
+   ]
+  },
+  {
+   "note": "0.0.15",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A server of the kind that runs the login service",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.0.15",
+   "key": "d7",
+   "kind": "flow",
+   "title": "From cable to checked traffic",
+   "data": [
+    "Plug in > Login > VLAN assigned > Address given > Claims checked"
+   ]
+  },
+  {
+   "note": "0.0.15",
+   "key": "d8",
+   "kind": "flow",
+   "title": "A rogue router, stopped",
+   "data": [
+    "Router plugged in > Offers addresses > Port is untrusted > Offer dropped > Laptops unaffected"
+   ]
+  },
+  {
+   "note": "0.0.15",
+   "key": "d9",
+   "kind": "flow",
+   "title": "How the binding table is used",
+   "data": [
+    "DHCP offer seen > Entry stored > ARP arrives > Compare > Allow or drop"
+   ]
+  },
+  {
+   "note": "0.0.15",
+   "key": "d10",
+   "kind": "flow",
+   "title": "The rule in the program",
+   "data": [
+    "Is port trusted > Look up binding > Compare card address > Decide"
+   ]
+  },
+  {
+   "note": "0.0.15",
+   "key": "d11",
+   "kind": "flow",
+   "title": "Safe rollout order",
+   "data": [
+    "Inventory devices > Monitor only > Trust uplinks > Enforce on a pilot > Enforce widely"
+   ]
+  },
+  {
+   "note": "0.0.15",
+   "key": "d12",
+   "kind": "cols",
+   "title": "Two ways to admit a device",
+   "data": [
+    "802.1X certificate: proves a managed device; hard to copy; needs enrolment",
+    "MAC list: works for any device; easy to copy; needs upkeep"
+   ]
+  },
+  {
    "note": "0.0.2",
    "key": "d1",
    "kind": "flow",
