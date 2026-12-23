@@ -46,15 +46,16 @@ RED, GREEN, BLUE, PURPLE = "#DC2626", "#16A34A", "#2563EB", "#7C3AED"
 D = {}
 
 D["d01_home"] = (
-    ax.tier_box(30, 90, 640, 420, "Your home") +
+    ax.tier_box(30, 90, 580, 420, "Your home") +
     box(130, 160, "Laptop", 170) + box(130, 270, "Phone", 170) +
     box(130, 420, "Printer", 170) +
     box(470, 300, "Home router", 200, 90, PURPLE, "#FAF5FF") +
     arr(218, 160, 366, 272, "Wi-Fi radio", bidirectional=True, label_dx=30) +
     arr(218, 270, 366, 298, "Wi-Fi", bidirectional=True, label_dy=24) +
     arr(215, 420, 365, 330, "cable", bidirectional=True, label_dy=28) +
-    box(850, 300, "Internet provider", 220, 90, BLUE, "#EFF6FF") +
-    arr(575, 300, 735, 300, "fibre or phone line", bidirectional=True),
+    box(870, 300, "Internet provider", 220, 90, BLUE, "#EFF6FF") +
+    arr(575, 300, 755, 300, "", bidirectional=True) +
+    note(685, 278, "fibre or", 19, "#334155", 700) + note(685, 328, "phone line", 19, "#334155", 700),
     "A home network as you can see and touch it",
     "Start at the left side, where your own devices are. Follow each line to the router in the middle, then follow the last line out of the house to the provider.",
     "The dashed box is your home. The laptop and phone are devices that people use, and the printer is a device that only does printing. "
@@ -139,7 +140,7 @@ D["d07_internet"] = (
     box(845, 190, "Web server", 170) + box(845, 330, "Company router", 190, 62, PURPLE) +
     box(500, 330, "Provider networks", 230, 90, BLUE, "#EFF6FF") +
     arr(155, 224, 155, 296, "", bidirectional=True) + arr(845, 224, 845, 296, "", bidirectional=True) +
-    arr(244, 330, 382, 330, "WAN link", bidirectional=True) + arr(618, 330, 746, 330, "WAN link", bidirectional=True) +
+    arr(244, 330, 382, 330, "WAN link", bidirectional=True, label_dx=24) + arr(618, 330, 746, 330, "WAN link", bidirectional=True, label_dx=-20) +
     note(500, 480, "Stage 3: networks joined to networks = an internetwork", 22, "#1E293B", 700),
     "Stage 3, two local networks joined through providers",
     "Start at your laptop, go down to your router, move right through the provider networks, and go up to the web server.",
@@ -242,7 +243,7 @@ D["d15_fail"] = (
     box(100, 270, "Users", 140, 72, BLUE) + box(330, 270, "Router A", 160, 72, RED, "#FEF2F2") +
     box(330, 440, "Router B (spare)", 210, 62, GREEN, "#F0FDF4") + box(620, 270, "Switch", 150, 72, PURPLE) + box(880, 270, "Server", 150, 72, GREEN) +
     arr(172, 270, 248, 270, "", error_x=True, color=RED) + arr(412, 270, 543, 270, "dead", color=RED, dashed=True) +
-    arr(120, 328, 222, 430, "new path", 1, color=GREEN, label_dx=-75) + arr(430, 420, 570, 308, "", 2, color=GREEN) + arr(697, 270, 803, 270, "", 3, color=GREEN) +
+    arr(120, 328, 222, 430, "new path", 1, color=GREEN, label_dx=-95) + arr(430, 420, 570, 308, "", 2, color=GREEN) + arr(697, 270, 803, 270, "", 3, color=GREEN) +
     note(330, 180, "Router A fails at 3 AM", 22, RED, 700),
     "A broken router and the spare path around it",
     "First find the red router. Then follow the green numbered arrows, which go around it.",

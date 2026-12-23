@@ -66,7 +66,6 @@ def crossed(page) -> list[str]:
     background plate is not visible, so it is not reported.
     """
     import io
-    from collections import Counter
 
     from PIL import Image
 
@@ -81,9 +80,9 @@ def crossed(page) -> list[str]:
                min(shot.width, round(right * scale)), min(shot.height, round(bottom * scale)))
         if box[2] - box[0] < 2 or box[3] - box[1] < 2:
             continue
-        pixels = list(shot.crop(box).getdata())
-        base = Counter(pixels).most_common(1)[0][0]
-        odd = sum(max(abs(a - b) for a, b in zip(px, base)) > 48 for px in pixels)
+        colours = shot.crop(box).getcolors(maxcolors=1 << 24)  # [(how many, colour), ...]
+        base = max(colours)[1]
+        odd = sum(n for n, px in colours if max(abs(a - b) for a, b in zip(px, base)) > 48)
         if odd >= 0.6 * (box[3] - box[1]):  # at least a thin stroke from one side to the other
             out.append(f'line or border crosses "{text}"')
     return out
