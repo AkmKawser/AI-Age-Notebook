@@ -92,6 +92,10 @@ These are the parts of a lookup [1] [2]. That is, each has one job.
 |Authoritative server|Holds the real records|Your DNS host|Your name disappears|
 The record types most often seen are A, AAAA, CNAME and MX [2]. That is, IPv4 address, IPv6 address, alias and mail server.
 Note 0.1.1 covers record types and zones in depth. For example, it also explains signed answers.
+@photo p1 | A server rack of the kind that answers name questions
+  server
+  how: Look at the stacked machines.
+  desc: Resolvers and name servers are programs that run on machines like these. First, many copies run in many places. Second, each keeps answers in memory. Without it: there would be nobody to ask. Takeaway: even names depend on real machines.
 @star d6 | Records that one name can hold
   center: example.com
   leaves: A address; AAAA address; CNAME alias; MX mail; TXT notes; NS owners
@@ -137,7 +141,7 @@ You meet DNS in many jobs. That is, not only when building websites.
 |Internal services|Private names|Names leaking outside|
 |Failover|Change or health-check answers|Cached old answers|
 You can ask a question yourself with the dig or nslookup tools. For example, run nslookup example.com and read the address.
-DNS is not a fast load balancer. In other words, cached answers make quick shifting of traffic unreliable.
+==DNS is not a fast load balancer.== In other words, cached answers make quick shifting of traffic unreliable.
 ## 11
 Inside the resolver sits a cache with a timer on every entry. That is, each answer expires on its own schedule.
 First, a lookup key is the name and the record type together.
@@ -223,7 +227,7 @@ DNS failures spread widely and fade slowly. That is, caches hide the start and d
 |Domain expired|Web and email|Everything stops|Renew at once|
 |Resolver down|Users of that resolver|Only some users complain|They switch resolver|
 First, ask which users are affected. Second, query the owner server directly. Third, check recent changes. Fourth, check the registration date.
-Keep a written copy of your records. For example, after a bad edit you can restore them in minutes.
+==Keep a written copy of your records.== For example, after a bad edit you can restore them in minutes.
 ## 17
 Beginners often misread how names behave. That is, check these.
 |Mistake|Why it happens|What is true|
@@ -279,7 +283,3 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [2] RFC 1034, Domain Names: Concepts and Facilities, 1987.
 - [3] RFC 4786, Operation of Anycast Services, 2006.
 - [4] RFC 4033, DNS Security Introduction and Requirements, 2005.
-@photo p1 | A server rack of the kind that answers name questions
-  server
-  how: Look at the stacked machines.
-  desc: Resolvers and name servers are programs that run on machines like these. First, many copies run in many places. Second, each keeps answers in memory. Without it: there would be nobody to ask. Takeaway: even names depend on real machines.

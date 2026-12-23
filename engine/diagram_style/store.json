@@ -2143,6 +2143,15 @@
   },
   {
    "note": "0.1",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A server rack of the kind that answers name questions",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.1",
    "key": "d6",
    "kind": "star",
    "title": "Records that one name can hold",
@@ -2195,15 +2204,6 @@
    "data": [
     "Location-aware DNS: different answers for different askers; limited by cache time; easy to steer by hand",
     "Anycast: one address announced in many places; routing picks the path; fails over without new answers"
-   ]
-  },
-  {
-   "note": "0.1",
-   "key": "p1",
-   "kind": "photo",
-   "title": "A server rack of the kind that answers name questions",
-   "data": [
-    "server"
    ]
   },
   {
@@ -3288,6 +3288,126 @@
    "title": "A graceful shutdown",
    "data": [
     "Stop accepting > Finish current requests > Drain send queues > Close sockets > Exit"
+   ]
+  },
+  {
+   "note": "0.2",
+   "key": "d1",
+   "kind": "flow",
+   "title": "From the wire to your code",
+   "data": [
+    "Packet arrives > Network card > Kernel buffer > Socket > Your program"
+   ]
+  },
+  {
+   "note": "0.2",
+   "key": "d2",
+   "kind": "layers",
+   "title": "The office block and the machine",
+   "data": [
+    "Address: Building; IP address",
+    "Door: Office number; Port",
+    "Waiting: Pigeonhole and bench; Buffer and accept queue"
+   ]
+  },
+  {
+   "note": "0.2",
+   "key": "d3",
+   "kind": "seq",
+   "title": "The server side of a new connection",
+   "data": [
+    "actors: Client; Kernel; Program",
+    "2>1 listen on port 443",
+    "0>1 SYN, please connect",
+    "1>0 SYN-ACK",
+    "0>1 ACK",
+    "2>1 accept",
+    "1>2 here is the socket"
+   ]
+  },
+  {
+   "note": "0.2",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Stages 1 to 3, one caller to a worker pool",
+   "data": [
+    "One at a time > A thread per caller > A fixed pool"
+   ]
+  },
+  {
+   "note": "0.2",
+   "key": "d5",
+   "kind": "layers",
+   "title": "Stages 4 and 5, event loops on many cores",
+   "data": [
+    "Callers: Thousands of connections; Mostly idle",
+    "Kernel: Accept queue; Socket buffers",
+    "Program: Loop on core 1; Loop on core 2; Loop on core 3"
+   ]
+  },
+  {
+   "note": "0.2",
+   "key": "d6",
+   "kind": "star",
+   "title": "What surrounds one socket",
+   "data": [
+    "center: One socket",
+    "leaves: File descriptor; Receive buffer; Send buffer; Port; Peer address"
+   ]
+  },
+  {
+   "note": "0.2",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A server, where sockets and queues live",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.2",
+   "key": "d7",
+   "kind": "flow",
+   "title": "One request and its reply",
+   "data": [
+    "Card receives > Stack matches socket > Buffer fills > Program reads > Program replies"
+   ]
+  },
+  {
+   "note": "0.2",
+   "key": "d8",
+   "kind": "flow",
+   "title": "A burst at the accept queue",
+   "data": [
+    "Many callers > Queue fills > Attempts ignored > Callers retry > Even more load"
+   ]
+  },
+  {
+   "note": "0.2",
+   "key": "d9",
+   "kind": "flow",
+   "title": "How a slow reader slows the sender",
+   "data": [
+    "Program reads slowly > Receive buffer fills > Window shrinks > Sender pauses"
+   ]
+  },
+  {
+   "note": "0.2",
+   "key": "d10",
+   "kind": "flow",
+   "title": "The order inside the demo",
+   "data": [
+    "Listen > Client connects > Client sends > Accept > Read"
+   ]
+  },
+  {
+   "note": "0.2",
+   "key": "d11",
+   "kind": "cols",
+   "title": "A thread for each caller or an event loop",
+   "data": [
+    "Thread per caller: simple code; memory per thread; many context switches",
+    "Event loop: one worker watches many sockets; low memory per connection; long tasks block the loop"
    ]
   },
   {

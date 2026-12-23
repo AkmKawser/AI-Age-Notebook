@@ -1,0 +1,300 @@
+TITLE: 0.2 TCP, UDP, Sockets and Kernel Queues: How Data Reaches Your Program
+SUB: Networking, Intermediate. The doors, waiting lines and buffers between the network and your code.
+## 1
+In real life: a socket is software, an object kept by the operating system on behalf of a program [1].
+A network card receives packets for the whole machine. That is, many programs share one card.
+Something must decide which program gets which data. For example, a web server and a database may run on the same host.
+The data may also arrive before the program is ready. The program might be busy with another user.
+==The operating system gives each conversation a socket and a waiting line, so data is held until the program asks.== That is, nothing has to happen at the same instant.
+Those waiting lines have limits. When a line is full, new data or new callers are turned away.
+If you do not understand this topic, your server will refuse connections under load while the processor still looks idle.
+@flow d1 | From the wire to your code
+  Packet arrives > Network card > Kernel buffer > Socket > Your program
+  how: Read from left to right.
+  desc: A packet reaches the card. The operating system places it in a buffer and links it to a socket. Your program reads it when ready. First, the kernel stands between the wire and your code. Without it: every program would fight for the card. Takeaway: your program reads from a queue, not from the wire.
+## 2
+Think of an office block with one front door and a mail room. That is, many companies share one address.
+First, the street address is the IP address of the machine.
+Second, the office number is the port, which picks the company.
+Third, the pigeonhole where letters wait is the buffer of a socket.
+Fourth, the bench where visitors wait to be seen is the accept queue.
+In other words, a letter can arrive while the worker is busy, but the pigeonhole can fill up.
+@layers d2 | The office block and the machine
+  Address: Building; IP address
+  Door: Office number; Port
+  Waiting: Pigeonhole and bench; Buffer and accept queue
+  how: Read each row from left to right.
+  desc: Each row pairs an office idea with a network idea. First, the address finds the building. Second, the number finds the office. Third, waiting places hold what cannot be handled yet. Without it: visitors and letters would be lost. Takeaway: find the machine, then the program, then wait in line.
+The analogy stops at one point. That is, a computer handles thousands of offices and millions of letters each second.
+## 3
+Learn these words first [1] [2]. That is, server logs use them.
+|Word|Plain meaning|Small example|
+|Kernel|The core of the operating system|It handles network work|
+|Socket|The program's end of a connection|A handle your code reads|
+|Port|A number that picks the program|443 for HTTPS|
+|Buffer|Memory that holds waiting data|A send buffer|
+|Backlog|The waiting line for new connections|128 or more|
+|File descriptor|A number naming an open item|The socket is number 5|
+TCP is a protocol that delivers bytes in order and repairs loss. In other words, it feels like a pipe.
+UDP sends single messages with no promise of delivery. For example, a lost video packet is simply skipped.
+## 4
+In real life: these queues are areas of the server's memory managed by the operating system [2].
+Why this matters so much: many outages are a full queue, not a slow processor. Knowing the queues tells you where to look.
+First, a server creates a socket, binds it to a port and listens. From then on, the kernel accepts new callers on its behalf.
+Second, a TCP caller starts a three step handshake. While it is incomplete, the request waits in a queue of half-open connections, often called the SYN queue.
+Third, once complete, the connection moves to the accept queue. ==A connection waits in the accept queue until your program calls accept.== That is, a busy program lets the line grow [1].
+Fourth, each established connection has a receive buffer and a send buffer. TCP tells the sender how much room is left, which slows a fast sender.
+Fifth, UDP has a receive buffer but no accept queue. ==When a UDP buffer is full, new datagrams are dropped silently.== That is, nobody is told.
+Sixth, one program can watch many sockets at once with a tool such as epoll, and act only on the ready ones.
+What this is NOT: a socket is not a cable or a physical port. It is a record in memory that stands for one end of a conversation.
+* Connections wait in queues; size them, watch them and read from them quickly.
+@seq d3 | The server side of a new connection
+  actors: Client; Kernel; Program
+  2>1 listen on port 443
+  0>1 SYN, please connect
+  1>0 SYN-ACK
+  0>1 ACK
+  2>1 accept
+  1>2 here is the socket
+  how: Read from top to bottom.
+  desc: The program listens. The kernel completes the handshake with the client. The program then takes the ready connection with accept. First, the kernel does the handshake alone. Without it: each program would handle raw packets. Takeaway: accept only collects what the kernel prepared.
+## 5
+We grow one server from a single caller to many thousands. That is, each limit appears in turn.
+Stage 1: a program serves one caller and the others wait.
+Stage 2: it starts a new thread (a separate line of work) for each caller.
+Stage 3: threads cost memory, so a fixed pool of workers takes callers from the accept queue.
+@flow d4 | Stages 1 to 3, one caller to a worker pool
+  One at a time > A thread per caller > A fixed pool
+  how: Read from left to right.
+  desc: First one caller blocks the rest. Then each gets a thread. Then a set of workers shares the load. First, each stage removes a limit and adds a new one. Without it: one slow caller would stall everyone. Takeaway: bound the number of workers.
+Stage 4: most connections are idle, so an event loop watches thousands of sockets with one worker.
+Stage 5: one processor core is not enough, so several workers each run their own loop and share the port.
+@layers d5 | Stages 4 and 5, event loops on many cores
+  Callers: Thousands of connections; Mostly idle
+  Kernel: Accept queue; Socket buffers
+  Program: Loop on core 1; Loop on core 2; Loop on core 3
+  how: Read from top to bottom.
+  desc: Many callers wait in the kernel. A few loops take ready sockets and serve them. First, idle connections cost little. Without it: each would hold a whole thread. Takeaway: wait cheaply, work only when data is ready.
+## 6
+Socket behaviour belongs to the low levels of a design. That is, it decides how much one machine can carry.
+|Design level|What matters|Example question|
+|Requirements|Connections and message size|How many at once?|
+|High-level design|Load balancer and servers|How many machines?|
+|Application architecture|Blocking or event loop|How are callers served?|
+|Low-level design (current focus)|Ports, buffers, backlog|How large is each queue?|
+A capacity estimate should count connections, not only requests. For example, long-lived chat lines fill memory while sending little.
+==Each connection also uses a file descriptor.== In other words, the operating system limit must be raised for large servers.
+## 7
+These are the parts between wire and program [2]. That is, each can become the bottleneck.
+|Part|What it does|Example|If it is full|
+|Network card ring|Holds packets just received|Hardware queue|Packets are dropped|
+|SYN queue|Holds half-open connections|During handshake|New callers time out|
+|Accept queue|Holds ready connections|Before accept|Connections are refused or delayed|
+|Receive buffer|Holds bytes not yet read|Per socket|Sender is slowed|
+|Send buffer|Holds bytes not yet acknowledged|Per socket|Writing blocks|
+A TCP connection is identified by four values: two addresses and two ports. For example, this lets one server port serve millions of callers.
+Note 0.2.1 covers the handshake and connection states in depth. In other words, this note looks at the queues around them.
+@star d6 | What surrounds one socket
+  center: One socket
+  leaves: File descriptor; Receive buffer; Send buffer; Port; Peer address
+  how: Start in the middle and read each neighbour.
+  desc: A socket has a number your program uses, two buffers, a local port and the address of the other side. First, these together make one conversation. Without it: replies could not find their way. Takeaway: a socket is state held in memory.
+@photo p1 | A server, where sockets and queues live
+  server
+  how: Look at the stacked machines.
+  desc: The queues are areas of memory inside machines like these. First, the card receives the packet. Second, the kernel holds it for a program. Without it: there would be nowhere to wait. Takeaway: every queue costs real memory.
+## 8
+Follow one request from the wire to a reply. That is, watch each hand-over.
+Step 1: the card receives packets and places them in memory.
+Step 2: the card interrupts the processor, or the kernel polls it [3].
+Step 3: the network stack checks headers and finds the matching socket.
+Step 4: bytes are added to that socket's receive buffer.
+Step 5: your program wakes, reads the bytes and writes a reply.
+Step 6: the reply waits in the send buffer until TCP may send it.
+==A call to send only means the kernel accepted the bytes.== By this I mean the other side may not have received them yet.
+@flow d7 | One request and its reply
+  Card receives > Stack matches socket > Buffer fills > Program reads > Program replies
+  how: Read from left to right.
+  desc: The packet is received, matched, buffered, read and answered. First, your code appears only near the end. Without it: there would be no order to the work. Takeaway: most of the path is inside the kernel.
+## 9
+A ticket site opens sales and thousands click at once. That is, a sudden burst of new connections.
+|Word you need|Meaning in this example|
+|Burst|Many arrivals in a short moment|
+|Backlog|The limit on waiting connections|
+|Drop|A connection attempt that is ignored|
+Step 1: the server normally accepts callers as fast as they arrive.
+Step 2: at opening time, callers arrive far faster than the program accepts them.
+Step 3: the accept queue fills.
+Step 4: new attempts are ignored, so browsers wait and retry.
+Step 5: the team enlarges the backlog, adds workers and places a queue page in front.
+Without it: visitors see a spinning page while processor use stays moderate. With it: callers wait in an orderly line.
+What to notice: First, the failure was in the queue; that is, adding processor power alone would not fix it. Second, retries add load; in other words, a drop can grow the burst. Third, the fix had layers; by this I mean bigger queues, more workers and controlled entry.
+@flow d8 | A burst at the accept queue
+  Many callers > Queue fills > Attempts ignored > Callers retry > Even more load
+  how: Read from left to right.
+  desc: Callers arrive together. The queue fills. Some are ignored and try again. First, retries feed the problem. Without it: the burst would pass quickly. Takeaway: control arrivals before the queue overflows.
+## 10
+You meet sockets in almost every server program. That is, libraries usually hide them.
+|Program|Protocol|What to tune|
+|Web server|TCP or QUIC|Backlog and keep-alive|
+|Database|TCP|Connection limit and pool|
+|Game server|UDP|Receive buffer|
+|Video call|UDP|Loss handling|
+|Local services|Unix socket|File permissions|
+You can list the sockets on a Linux machine with ss. For example, ss -ltn shows listening TCP ports and their queue sizes.
+A Unix domain socket connects programs on the same machine. In other words, it skips the network and uses a file path as the name.
+## 11
+Inside the kernel, the socket carries a state and several counters. That is, it is a small record that changes with events.
+First, TCP keeps sequence numbers to order bytes and detect loss.
+Second, the receive window tells the sender the free room in the buffer [1].
+Third, a congestion window limits what may be in flight across the network.
+Fourth, epoll keeps a list of ready sockets, so a program need not check every one.
+Fifth, the listen backlog is also capped by a system setting on Linux, called somaxconn [4].
+==Asking for a large backlog has no effect if the system limit is lower.== That is, change both.
+@flow d9 | How a slow reader slows the sender
+  Program reads slowly > Receive buffer fills > Window shrinks > Sender pauses
+  how: Read from left to right.
+  desc: Unread data fills the buffer. TCP advertises less room. The sender stops until room appears. First, the pressure travels back by itself. Without it: data would be lost or memory would explode. Takeaway: TCP has built-in flow control.
+## 12
+This program sends one message between two sockets on your own machine. That is, you can see the queue work.
+```
+# queue_demo.py
+import socket
+
+server = socket.socket()
+server.bind(("127.0.0.1", 0))
+server.listen(5)
+
+client = socket.create_connection(server.getsockname(), timeout=5)
+client.sendall(b"hello before accept")
+
+conn, peer = server.accept()
+print(conn.recv(1024).decode())
+conn.close()
+client.close()
+server.close()
+```
+Lines 4 to 6: the server opens a socket on a free local port with a small backlog.
+Lines 8 and 9: the client connects and sends while the server has not yet called accept.
+Lines 11 and 12: accept collects the waiting connection, and the data is already in its buffer.
+Using it: run python queue_demo.py. It prints hello before accept.
+This shows that the kernel completed the handshake and stored the bytes alone. In other words, your program was not involved until later.
+@flow d10 | The order inside the demo
+  Listen > Client connects > Client sends > Accept > Read
+  how: Read from left to right.
+  desc: The server listens. The client connects and sends. Only then does the server accept and read. First, the data waited safely. Without it: the client would have to wait for the program. Takeaway: the kernel buffers for you.
+## 13
+Queue problems show up as timeouts and refusals. That is, check them in order.
+|What goes wrong|What you see|Safe reaction|
+|Accept queue overflows|Slow or failed connects|Accept faster, raise backlog|
+|Too many open files|Cannot accept at all|Raise the limit, close leaks|
+|Receive buffer overflows on UDP|Missing messages|Read faster, enlarge buffer|
+|Sockets never closed|Descriptors run out|Close in all code paths|
+|No timeouts|Workers stuck forever|Set connect and read timeouts|
+==Every network call needs a time limit.== That is, a silent peer must not hold a worker for ever.
+A test should cover the unhappy path. For example, connect to a port with nothing listening and check the error.
+```
+# test_refused.py
+import socket
+
+probe = socket.socket()
+probe.bind(("127.0.0.1", 0))
+address = probe.getsockname()
+probe.close()
+
+try:
+    socket.create_connection(address, timeout=2)
+    raise SystemExit("unexpected: something is listening")
+except OSError:
+    print("refused or timed out, handled")
+```
+The port was free a moment ago, so the connection should fail and be handled.
+On Linux, counters for listen overflows are shown by netstat -s or nstat. In other words, you can prove a queue overflowed.
+## 14
+At high rates, the hand-overs themselves become the cost. That is, engineers reduce copies and wake-ups.
+First, the card can spread packets over several queues, one per processor core.
+Second, several listening sockets can share a port with the option SO_REUSEPORT on Linux [4].
+Third, zero-copy methods avoid moving the same bytes twice.
+Fourth, newer interfaces such as io_uring submit many operations at once.
+==Measure before tuning, because a larger buffer can add delay.== By this I mean data may sit longer in the queue.
+Note 0.10 follows the packet path in much more detail. For example, it covers eBPF and XDP.
+@cols d11 | A thread for each caller or an event loop
+  Thread per caller: simple code; memory per thread; many context switches
+  Event loop: one worker watches many sockets; low memory per connection; long tasks block the loop
+  how: Compare the columns.
+  desc: The left column is easy to write. The right column carries more connections. First, neither is always better. Without it: you might pick a model that fails at your scale. Takeaway: choose by the number of idle connections.
+## 15
+The name socket suggests a place to plug into, and it came into wide use with the Berkeley interface.
+The kernel is called so because it is the core, like the kernel inside a nut.
+|Year|What happened|Who or source|
+|1980|UDP published|RFC 768|
+|1981|TCP published|RFC 793|
+|1983|Berkeley sockets released in 4.2BSD|University of California|
+|2002|epoll added to Linux|Linux 2.5 series|
+|2022|TCP specification revised|RFC 9293 [1]|
+Please verify dates in the listed sources before quoting them. In other words, treat the table as a guide.
+The words transmission control in TCP say its job: it controls how data is transmitted.
+## 16
+Queue failures look strange because nothing has crashed. That is, look at the counters.
+|Failure|Blast radius|How you notice|Recovery|
+|Accept overflow|New users|Connect time rises|More workers, bigger backlog|
+|Descriptor leak|Whole server|Errors after hours|Fix the leak, restart|
+|Buffer drops|UDP users|Gaps in data|Read faster|
+|Stuck workers|All requests|Queue grows, processor idle|Add timeouts|
+First, check how many connections are open. Second, check the listen queue with ss. Third, check the drop counters. Fourth, check for calls without timeouts.
+==A restart may hide a leak for a few hours.== For example, plot open descriptors over days to see a steady rise.
+## 17
+Beginners carry a few wrong pictures of sockets. That is, check them.
+|Mistake|Why it happens|What is true|
+|One port means one connection|A port sounds like a plug|Many connections share it|
+|send means delivered|The call returned|Only the kernel has it|
+|recv returns a whole message|It did in testing|TCP is a byte stream|
+|Bigger buffers are always better|More room|They can add delay|
+|UDP is always faster|Fewer steps|The application must handle loss|
+The third mistake breaks programs under real traffic. For example, a message may arrive in two pieces.
+In other words, mark where each message ends, with a length or a separator.
+## 18
+Several related ways move data between programs. That is, compare them.
+|Term|What it is|Difference|
+|Unix socket|Socket on one machine|No network layer|
+|Pipe|One-way stream between processes|Simpler, related programs|
+|Shared memory|Memory both can read|Fastest, needs coordination|
+|QUIC|Transport over UDP|Streams and encryption built in|
+QUIC is handled mostly inside the program's library. That is, it uses one UDP socket for many logical streams.
+For example, a browser can keep several requests moving even when one stream loses a packet.
+## 19
+Choose the transport and the serving model together. That is, match the traffic.
+|Need|Good choice|Price|
+|Every byte in order|TCP|Head-of-line delay|
+|Fresh data over old|UDP|Handle loss yourself|
+|Few busy callers|Worker pool|Threads cost memory|
+|Many idle callers|Event loop|Careful code|
+|Same machine only|Unix socket|No remote access|
+A sensible start is TCP with your framework's default server. In other words, change the model only when measurement shows a limit.
+Record the limits you set. That is, a later engineer should know why the numbers are there.
+## 20
+Interviewers use sockets to check depth. That is, name the queue and the limit.
+|Question|Answer|
+|What identifies a TCP connection?|Two addresses and two ports|
+|What is the backlog?|The limit on waiting connections|
+|Why does recv return part of a message?|TCP carries a byte stream|
+|What limits connections on one server?|Memory and file descriptors|
+|What happens when a UDP buffer fills?|Datagrams are dropped|
+A strong answer names what to measure. For example, say you would check the listen queue and drop counters.
+Then state the fix in order: read faster first, and only then enlarge the queue.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|Who completes the handshake?|The kernel|
+|What does accept do?|Takes a ready connection|
+|Which protocol keeps message boundaries?|UDP|
+|What slows a fast TCP sender?|The receive window|
+|Which tool lists sockets on Linux?|ss|
+If an answer was hard, reread step 4. In other words, draw the two queues and two buffers.
+As practice, run the programs above, then send a longer message and read it in small pieces.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] RFC 9293, Transmission Control Protocol, 2022.
+- [2] W. R. Stevens, B. Fenner and A. Rudoff, UNIX Network Programming, volume 1, 3rd edition.
+- [3] Linux kernel documentation, NAPI.
+- [4] Linux manual pages, socket(7) and listen(2).
