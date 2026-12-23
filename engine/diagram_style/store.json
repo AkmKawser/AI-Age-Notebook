@@ -1297,7 +1297,7 @@
    "note": "0.0.3",
    "key": "d7",
    "kind": "down",
-   "title": "One email, four protocols jobs",
+   "title": "One email, several protocol jobs",
    "data": [
     "Your mail app > Your provider (SMTP) > DNS: where is their server? > Their server (SMTP) > Friend reads (IMAP)"
    ]

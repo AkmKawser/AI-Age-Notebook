@@ -310,7 +310,7 @@ Beginners often mix up what the signal bars and names mean. That is, many surpri
 |Filtering MAC addresses is enough|Only known cards allowed|Addresses can be copied|
 |Public Wi-Fi with a password is private|There is a lock icon|Use TLS; others may share the password|
 |More access points are always better|More signal|Overlap on one channel hurts|
-The fourth mistake matters for travellers. In a café, the password is known to every customer, and a fake access point can copy the network name. WPA3 and its open network option improve privacy, but end-to-end encryption remains necessary.
+The fourth mistake matters for travellers. In a café, the password is known to every customer, and a fake access point can copy the network name. WPA3 and the related Enhanced Open feature for open networks improve privacy, but end-to-end encryption remains necessary.
 In other words, judge safety by the whole path, not by the icon in the corner of the screen.
 Check your own router once: note its security mode, update its firmware and change the default administrator password.
 ## 18
