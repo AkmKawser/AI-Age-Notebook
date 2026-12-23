@@ -4433,6 +4433,124 @@
    ]
   },
   {
+   "note": "0.4.4",
+   "key": "d1",
+   "kind": "flow",
+   "title": "From one path to a spare path",
+   "data": [
+    "One router fails > Everything unreachable > Add a spare router > Takeover is automatic"
+   ]
+  },
+  {
+   "note": "0.4.4",
+   "key": "d2",
+   "kind": "cols",
+   "title": "A shop counter and a router pair",
+   "data": [
+    "Shop: one sign; two cashiers; the spare watches; customers notice nothing",
+    "Network: one virtual address; two routers; heartbeats; hosts notice nothing"
+   ]
+  },
+  {
+   "note": "0.4.4",
+   "key": "d3",
+   "kind": "seq",
+   "title": "A backup router takes over",
+   "data": [
+    "actors: Host; Master router; Backup router",
+    "1>2 advertisement every second",
+    "0>1 traffic to the shared address",
+    "1>2 advertisements stop",
+    "2>0 I now answer for the shared address",
+    "0>2 traffic continues"
+   ]
+  },
+  {
+   "note": "0.4.4",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Stages 1 to 3, protecting the server side",
+   "data": [
+    "Single everything > Second server > Two bonded cables"
+   ]
+  },
+  {
+   "note": "0.4.4",
+   "key": "d5",
+   "kind": "layers",
+   "title": "Stages 4 and 5, two of everything on the path",
+   "data": [
+    "Provider: Link A; Link B",
+    "Routers: Master router; Backup router",
+    "Switches: Switch A; Switch B",
+    "Servers: Server 1; Server 2"
+   ]
+  },
+  {
+   "note": "0.4.4",
+   "key": "p1",
+   "kind": "photo",
+   "title": "Machines of the kind that run the pair",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.4.4",
+   "key": "d7",
+   "kind": "flow",
+   "title": "From death to recovery",
+   "data": [
+    "Heartbeats stop > Backup waits > Backup takes address > Announces it > Traffic resumes"
+   ]
+  },
+  {
+   "note": "0.4.4",
+   "key": "d8",
+   "kind": "flow",
+   "title": "A planned restart without an outage",
+   "data": [
+    "Lower priority > Spare takes over > Update first router > Check routes > Restore priority"
+   ]
+  },
+  {
+   "note": "0.4.4",
+   "key": "d9",
+   "kind": "flow",
+   "title": "The states of a VRRP router",
+   "data": [
+    "Start > Backup > Countdown expires > Master > Hears higher priority > Backup"
+   ]
+  },
+  {
+   "note": "0.4.4",
+   "key": "d10",
+   "kind": "flow",
+   "title": "The logic of the countdown",
+   "data": [
+    "Receive beat > Restart wait > No beat > Count missed > Take over"
+   ]
+  },
+  {
+   "note": "0.4.4",
+   "key": "d11",
+   "kind": "flow",
+   "title": "Handling a suspected split brain",
+   "data": [
+    "See two masters > Check heartbeat path > Keep one > Repair path > Test again"
+   ]
+  },
+  {
+   "note": "0.4.4",
+   "key": "d12",
+   "kind": "cols",
+   "title": "Two ways to use a spare",
+   "data": [
+    "Active and standby: one serves; one waits; simple; spare capacity idle",
+    "Active and active: both serve; more capacity; harder; each must cope alone"
+   ]
+  },
+  {
    "note": "0.4",
    "key": "d1",
    "kind": "flow",

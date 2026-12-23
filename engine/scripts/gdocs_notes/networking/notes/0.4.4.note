@@ -1,0 +1,320 @@
+TITLE: 0.4.4 Network High Availability (Link Aggregation, VRRP and BFD)
+SUB: Networking, Intermediate. Keeping the network working when a cable, a port or a router fails.
+## 1
+In real life: these protections are software in switches, routers and Linux servers, working across two or more physical cables and machines [1] [2].
+A service may run on three healthy servers and still be unreachable. That is, the single cable or router in front of them has failed.
+Each server usually sends traffic for other networks to one address, called its default gateway. For example, every machine in a rack may point at the same router.
+If that router stops, the servers keep running but nobody can reach them. In other words, one box decides whether the whole system is up.
+Buying a second router is not enough by itself. That is, the servers must somehow start using it without anyone editing their settings.
+The same applies to cables. A second cable does nothing unless both ends agree how to use it.
+==Network high availability means a spare path that takes over automatically when the first one fails.== That is, the spare must be ready and the switch must be fast.
+If you do not understand this topic, you may build a redundant application on top of a single point of failure.
+@flow d1 | From one path to a spare path
+  One router fails > Everything unreachable > Add a spare router > Takeover is automatic
+  how: Read from left to right.
+  desc: One router is a single point of failure. A spare helps only when the takeover needs no person. First, redundancy and takeover are two different things. Without it: the spare sits idle during the outage. Takeaway: plan the switch as well as the spare.
+## 2
+Think of a small shop with one till and one cashier. That is, when the cashier leaves, the queue stops.
+First, the shop opens a second till and trains a second cashier.
+Second, a sign above the counter says "pay here" and does not name a person.
+Third, the second cashier watches the first one all the time.
+Fourth, when the first one walks away, the second steps behind the same sign.
+In other words, customers keep going to the same place and never learn that the person changed.
+That sign is the virtual address. That is, the address belongs to the role and not to one machine.
+The watching is the heartbeat. For example, if the second cashier hears nothing for a few seconds, they assume the first has gone.
+@cols d2 | A shop counter and a router pair
+  Shop: one sign; two cashiers; the spare watches; customers notice nothing
+  Network: one virtual address; two routers; heartbeats; hosts notice nothing
+  how: Compare the two columns line by line.
+  desc: Each shop idea has a network twin. First, the sign hides who is serving. Without it: every customer would need to be told the new name. Takeaway: hide the machine behind a role.
+The analogy stops at one point. That is, two cashiers can see each other, but two routers can lose contact while both are alive.
+## 3
+Learn these words first [1] [2] [3]. That is, the manuals use them without explanation.
+|Word|Plain meaning|Small example|
+|Single point of failure|One part whose failure stops all|One router|
+|Redundancy|A spare part kept ready|A second router|
+|Failover|Moving work to the spare|Backup becomes active|
+|Heartbeat|A regular "I am alive" message|One per second|
+|Virtual IP|An address shared by a pair|10.0.0.1|
+|Bond|Several cables used as one|Two 10 gigabit links|
+|Split brain|Both think they are in charge|Two masters|
+A virtual IP is an address that no single machine owns for good. In other words, whichever machine is active answers for it.
+LACP (Link Aggregation Control Protocol) is the protocol two devices use to agree on a bond. For example, a server and a switch both run it.
+## 4
+In real life: a router pair keeps the shared address in software, and only the active one answers for it at any moment [2].
+Why this matters so much: a network failure often looks like an application failure. Engineers can spend hours reading service logs while a cable or a gateway is the real cause.
+First, link aggregation joins several physical cables into one logical link. The system gets more total capacity and survives the loss of one cable.
+Second, the two ends usually agree on the bond with LACP. It checks that each cable really leads to the same partner before using it.
+Third, one conversation normally stays on one cable. A hash of addresses and ports picks the cable, so packets do not arrive out of order.
+==A bond of two links does not double the speed of a single connection.== That is, it raises the total for many connections.
+Fourth, VRRP (Virtual Router Redundancy Protocol) lets two or more routers share one gateway address. The one with the highest priority becomes the master.
+Fifth, the master sends an advertisement at a fixed interval. A backup that hears nothing for a little over three intervals takes over [2].
+Sixth, the new master announces the shared address again, so switches and hosts learn where to send frames. Hosts change no settings.
+Seventh, BFD (Bidirectional Forwarding Detection) is a very light, fast heartbeat between two neighbours [3]. Routing protocols use it to learn of a broken path in under a second.
+==Failover time is mostly detection time, so faster heartbeats mean shorter outages.== By this I mean that the switch itself is quick once the loss is noticed.
+Faster is not always better. A very short timer can treat a busy moment as a death, and the pair then flips back and forth.
+What this is NOT: it is not load balancing across sites, and it does not copy application data. It only keeps a path to the machines open. A failed database still needs its own replication.
+These tools work at different layers. The bond protects a cable, VRRP protects the gateway and BFD speeds up the alarm for routes.
+* Give every single part a spare, a way to notice its death and an automatic takeover.
+@seq d3 | A backup router takes over
+  actors: Host; Master router; Backup router
+  1>2 advertisement every second
+  0>1 traffic to the shared address
+  1>2 advertisements stop
+  2>0 I now answer for the shared address
+  0>2 traffic continues
+  how: Read from top to bottom.
+  desc: The backup listens while the master works. When the messages stop, it claims the shared address. First, the host never changes its gateway. Without it: someone would have to reconfigure every host. Takeaway: move the address, not the settings.
+## 5
+We grow one company's small server room. That is, each stage removes the part that would fail next.
+Stage 1: one server, one cable, one switch and one router. Any one of them stops the service.
+Stage 2: the application gets a second server, but both still hang from the same switch and router.
+Stage 3: each server gets two cables joined into a bond, so a loose plug no longer matters.
+@flow d4 | Stages 1 to 3, protecting the server side
+  Single everything > Second server > Two bonded cables
+  how: Read from left to right.
+  desc: The team first doubles the server and then the cables. The switch and router are still single. First, every stage exposes the next weak part. Without it: the team would believe the service is safe. Takeaway: look for the part with no twin.
+Stage 4: a second switch is added and each server connects one cable to each.
+Stage 5: a second router is added and the pair runs VRRP, with BFD towards the provider.
+@layers d5 | Stages 4 and 5, two of everything on the path
+  Provider: Link A; Link B
+  Routers: Master router; Backup router
+  Switches: Switch A; Switch B
+  Servers: Server 1; Server 2
+  how: Read from top to bottom.
+  desc: Each layer now has two parts. A failure in one leaves a path through the other. First, the two switches must cooperate if one bond spans both. Without it: the second cable would be unused or cause loops. Takeaway: redundancy must run the whole way down.
+Also check power and location. For example, two routers on one power strip fail together.
+## 6
+High availability is decided from the availability target. That is, ask how long an outage may last.
+|Design level|What matters|Example question|
+|Requirements|Allowed downtime|Minutes a month or seconds?|
+|High-level design (current focus)|Spare paths|Which parts have no twin?|
+|Application architecture|Retries and reconnects|Does a client try again?|
+|Low-level design|Timers and priorities|How fast to declare death?|
+In a public cloud much of this is done by the provider. In other words, you choose several zones and a managed load balancer instead of configuring VRRP.
+==Redundancy that shares a cause of failure is not redundancy.== That is, separate power, switches and buildings where it matters.
+Draw every path from the user to the data. For example, circle each box that appears only once.
+## 7
+These are the parts of a redundant network path [1] [2] [3]. That is, each covers one kind of failure.
+|Part|What it protects|Example|If it is missing|
+|Bonded links|A cable or port|Two cables as one|One plug stops a server|
+|Switch pair|A whole switch|Cable to each|A rack goes dark|
+|Gateway pair|The default router|VRRP|No route out|
+|Fast detection|Slow noticing|BFD|Long outage|
+|Two providers|The uplink|Separate links|Offline to the world|
+|Health check|A dead application|Load balancer probe|Traffic to a dead server|
+A health check belongs in the same picture. That is, a path to a broken program is not useful.
+Also name who watches each pair. For example, an alert should fire when the spare is already in use.
+@photo p1 | Machines of the kind that run the pair
+  server
+  how: Look at the stacked machines.
+  desc: A redundant pair is two boxes like these running the same role. First, one serves and one waits. Second, both need their own power and cables. Without it: one failure could take both. Takeaway: separate what you duplicate.
+## 8
+Follow one failover of the gateway. That is, watch the order and the time.
+Step 1: the master sends an advertisement each second and answers all traffic for the shared address.
+Step 2: its power supply fails and the advertisements stop.
+Step 3: the backup waits a little over three intervals, because one lost message proves nothing.
+Step 4: the backup declares itself master.
+Step 5: it sends an announcement so that switches learn the new port for the shared address.
+Step 6: hosts send to the same address as before, and traffic flows again.
+Connections that only pass through a router usually survive, since routing keeps no record of them. For example, a plain router pair can move traffic without breaking sessions.
+A firewall or address translator is different. ==A stateful device must copy its connection table to the spare, or every open connection breaks at failover.** That is, the spare must know the history.
+When the old master returns it may take the role back. That is, you can allow or forbid this behaviour.
+Delaying the return is often wise. A router that has just started may not yet have all its routes.
+@flow d7 | From death to recovery
+  Heartbeats stop > Backup waits > Backup takes address > Announces it > Traffic resumes
+  how: Read from left to right.
+  desc: Detection comes first and takes most of the time. The switch itself is quick. First, waiting avoids false alarms. Without it: one lost packet would cause a flip. Takeaway: tune the wait to the network.
+## 9
+A hospital ward system must stay reachable during maintenance. That is, a router has to be restarted while staff are working.
+|Word you need|Meaning in this example|
+|Master|The router now serving|
+|Priority|The number that picks the master|
+|Drain|Move work away before a change|
+Step 1: both routers run VRRP and share one gateway address.
+Step 2: the engineer lowers the priority of the first router.
+Step 3: the second router sees a lower advertisement and becomes master on purpose.
+Step 4: the engineer updates and restarts the first router while traffic uses the second.
+Step 5: after checking routes, the engineer restores the priority.
+Without it: the ward loses the system for the whole restart. With it: most users notice nothing.
+What to notice: First, the same tool serves accidents and planned work; that is, you practise failover safely. Second, checks come before the role returns; in other words, do not trust a box only because it started. Third, staff did nothing; by this I mean their computers kept one gateway address.
+@flow d8 | A planned restart without an outage
+  Lower priority > Spare takes over > Update first router > Check routes > Restore priority
+  how: Read from left to right.
+  desc: The role moves before the work begins. It returns only after checks. First, this turns a risky restart into a routine one. Without it: maintenance needs a night outage. Takeaway: move the role, then touch the box.
+## 10
+You meet these tools wherever one address or one link must not die. That is, both in data centres and in small offices.
+|Place|Common tool|What to watch|
+|Server network cards|Bonding|Switch side must match|
+|Office gateway|VRRP or a vendor equivalent|Priority and return|
+|Load balancer pair|keepalived on Linux|Shared address|
+|Router to provider|BGP with BFD|Timer agreement|
+|Cloud|Managed balancers and zones|Spread across zones|
+keepalived is a common Linux program that runs VRRP and moves a shared address between two servers [4].
+On Linux, a bond's state can be read from a file under /proc/net/bonding. For example, it shows which member links are up.
+In a cloud network the provider often blocks address takeover. In other words, use their failover address or load balancer instead.
+## 11
+Inside each protocol is a small state machine with timers. That is, a few states and the events that move between them.
+First, a VRRP router starts in the initial state and then becomes backup or master.
+Second, a backup keeps a countdown that every advertisement restarts.
+Third, if the countdown reaches zero, it becomes master.
+Fourth, a master that hears a higher priority steps down.
+Fifth, the shared address has a matching virtual hardware address, so hosts need not relearn it when a different router takes over [2].
+A bond works differently. It hashes fields of each packet to pick one member link, and removes a member from the list when it fails.
+BFD sends small packets at an agreed short interval. ==If several BFD packets in a row are missed, the path is declared down and the routing protocol is told at once.** By this I mean that BFD only detects; the routing protocol does the repair.
+Both ends negotiate the interval. In other words, the slower side limits the faster one.
+@flow d9 | The states of a VRRP router
+  Start > Backup > Countdown expires > Master > Hears higher priority > Backup
+  how: Read from left to right.
+  desc: A router moves between backup and master on timers and priorities. First, only one should be master at a time. Without it: two machines would answer for one address. Takeaway: know which event moves the state.
+## 12
+This program imitates the backup's countdown. That is, you can see how detection time is decided.
+```
+# failover.py
+def takeover_time(heartbeats, interval=1.0, missed=3):
+    last = 0.0
+    for beat in heartbeats:
+        if beat - last > interval * missed:
+            break
+        last = beat
+    return last + interval * missed
+
+
+dies_at_five = [1, 2, 3, 4, 5]
+print(takeover_time(dies_at_five))
+print(takeover_time([1, 2, 4.5, 5]))
+print(takeover_time([0.2, 0.4, 0.6], interval=0.2))
+```
+Line 2: the backup allows a number of missed beats.
+Lines 4 to 7: each beat restarts the wait, unless the gap was already too long.
+Line 8: takeover happens after the last good beat plus the allowance.
+Using it: run python failover.py. It prints 8.0, then 8.0 and about 1.2.
+The second run shows that one late beat does not trigger a takeover. In other words, the allowance absorbs small delays.
+The third run shows shorter intervals giving faster recovery, at the price of more messages.
+Real protocols add a small extra delay based on priority. That is, two backups do not claim the role at the same instant.
+@flow d10 | The logic of the countdown
+  Receive beat > Restart wait > No beat > Count missed > Take over
+  how: Read from left to right.
+  desc: Every beat resets the clock. Silence for long enough causes the takeover. First, the threshold is a choice. Without it: the backup could never decide. Takeaway: interval times allowance gives your outage.
+## 13
+The dangerous failures are the ones where both machines are alive. That is, they cannot hear each other.
+|What goes wrong|What you see|Safe reaction|
+|Heartbeat path cut|Two masters|Separate heartbeat link|
+|Flapping|Role changes again and again|Longer timers, delayed return|
+|Stale address table|Some hosts still use the old port|Send announcements|
+|Spare was broken|Failover fails|Test it regularly|
+|Mismatched bond settings|Intermittent loss|Check both ends|
+==A spare that has never been tested should be treated as not working.== That is, only a real switch proves it.
+Two masters is called split brain. For example, both answer for the shared address and traffic goes to either one at random.
+Fixes include a second heartbeat path, a third party that decides, or rules that stop a lonely node from serving.
+A small test can guard the rule you rely on.
+```
+# test_failover.py
+def takeover_time(beats, interval=1.0, missed=3):
+    return (beats[-1] if beats else 0.0) + interval * missed
+
+
+assert takeover_time([1, 2, 3]) == 6.0
+assert takeover_time([]) == 3.0
+assert takeover_time([1, 2, 3], interval=0.3) < 4.0
+print("detection times are as expected")
+```
+The second assert is the edge case: a master that never spoke is still replaced.
+Also rehearse on real equipment. In other words, pull a cable during a quiet hour and time the recovery.
+@flow d11 | Handling a suspected split brain
+  See two masters > Check heartbeat path > Keep one > Repair path > Test again
+  how: Read from left to right.
+  desc: First find why they cannot hear each other. Then leave only one active. First, fixing the path comes before trusting the pair. Without it: the split returns. Takeaway: protect the heartbeat link.
+## 14
+Large systems move from one active and one waiting to several active at once. That is, no machine sits idle.
+First, two gateway groups can each have a different master, so both routers carry traffic.
+Second, a routing protocol can advertise the same address from many places and spread flows across equal paths.
+Third, this equal-cost spreading removes the need for a shared address inside large data centres.
+Fourth, two switches can present themselves as one for a bond that spans both, using a vendor feature or a standard method.
+Active and active needs more care. For example, each side must be able to carry the whole load alone when its partner fails.
+==Running two nodes at 80 percent each is not redundancy, because one cannot absorb 160 percent.== That is, keep spare capacity.
+Across regions, names and global routing move users. In other words, the same idea repeats at a larger scale with slower switching.
+Automation checks the pairs every day. A pair that has silently lost its spare looks healthy until the second failure arrives.
+@cols d12 | Two ways to use a spare
+  Active and standby: one serves; one waits; simple; spare capacity idle
+  Active and active: both serve; more capacity; harder; each must cope alone
+  how: Compare the two columns.
+  desc: The left is easier to reason about. The right uses the hardware better. First, both need room for a failure. Without it: the survivor is overloaded. Takeaway: size for the day one is gone.
+## 15
+The name VRRP simply describes the job: a virtual router kept redundant by a protocol. That is, the router the hosts see is a role.
+BFD is called bidirectional because it checks that packets flow both ways between the neighbours.
+|Year|What happened|Who or source|
+|1998|Cisco describes HSRP, an earlier vendor method|RFC 2281|
+|1998|VRRP first published|RFC 2338|
+|2000|Link aggregation standardised|IEEE 802.3ad, now 802.1AX [1]|
+|2010|VRRP version 3 and BFD|RFC 5798 and RFC 5880 [2] [3]|
+|2024|VRRP version 3 revised|RFC 9568 [2]|
+The word failover grew from plain engineering speech: work that fails moves over to the spare.
+The idea is far older than networking. For example, aircraft carry duplicate controls for the same reason. Please verify dates in the listed sources before quoting them.
+## 16
+Outages here hit everything behind the failed part. That is, the blast radius is large.
+|Failure|Blast radius|How you notice|Recovery|
+|Both routers down|All outside traffic|Everything alarms|Out of band access|
+|Split brain|Random loss|Duplicate address warnings|Stop one node|
+|Flapping link|Repeated short stalls|Logs show role changes|Disable the bad link|
+|Untested spare|Full outage|Failover does nothing|Repair and rehearse|
+|Shared power lost|Both of a pair|Site alarms|Separate power feeds|
+First, find what is unreachable and from where. Second, check which node holds the shared address. Third, check the heartbeat path. Fourth, only then restart anything.
+Keep a way into the devices that does not use the failed network. For example, a console server on a separate line.
+## 17
+Beginners often stop at buying the second box. That is, the takeover is the hard part.
+|Mistake|Why it happens|What is true|
+|Two boxes means redundant|It looks doubled|They may share a cable or power|
+|A bond doubles one download|Speeds are added up|One flow uses one link|
+|Shortest timers are best|Faster sounds better|They cause flapping|
+|Set it and forget it|It worked once|Spares fail silently|
+|Failover keeps every connection|The address moved|Stateful devices need state copied|
+The second mistake wastes money. For example, a backup job with one connection stays at the speed of one cable.
+In other words, use several parallel connections if you need the whole bond.
+Also write down the expected outage time. That is, everyone should know that failover is short but not zero.
+## 18
+Several related ideas also remove single points of failure. That is, they act at other levels.
+|Term|What it protects|Difference|
+|Load balancer|Application servers|Spreads and health checks requests|
+|DNS failover|A whole site|Slow, limited by caching|
+|Anycast|A service in many places|Routing picks the nearest|
+|Spanning tree|Switch loops|Blocks spare paths until needed|
+|Database replication|The data|Copies state, not only paths|
+These work together. For example, VRRP keeps the load balancer reachable and the load balancer keeps the servers usable.
+In other words, ask what each one protects and what it leaves exposed. A redundant network in front of one database still stops when the database stops.
+## 19
+Choose protection by the cost of an outage. That is, spend where downtime hurts.
+|Situation|Good choice|Price|
+|One server with two ports|Bond to one switch|Switch still single|
+|Rack of servers|Bond across two switches|Switch pairing feature|
+|Self-run gateways|VRRP pair|Testing and care|
+|Fast route recovery|BFD with the routing protocol|Sensitive timers|
+|Public cloud|Zones and managed balancers|Provider cost|
+==A sensible default in the cloud is to use the managed services.== In other words, do not rebuild what the provider already runs well.
+Record who tests failover and how often. For example, once a quarter with the time measured.
+## 20
+Interviewers use this to see whether you look for single points of failure. That is, walk the path and name them.
+|Question|Answer|
+|What does VRRP share?|One gateway address between routers|
+|Does a bond speed up one connection?|No, one flow stays on one link|
+|What is BFD for?|Noticing a dead path quickly|
+|What is split brain?|Two nodes both acting as master|
+|How is failover time set?|Heartbeat interval times missed count|
+A strong answer mentions testing and state. For example, a firewall pair must copy its connection table.
+Then say what remains single. That is, honesty about the next weak point shows judgement.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|What problem does VRRP solve?|A dead default gateway|
+|Which protocol agrees a bond?|LACP|
+|Who detects a dead path fast?|BFD|
+|What should hosts change on failover?|Nothing|
+|Why delay the return of the old master?|Its routes may not be ready|
+If an answer was hard, reread step 4. In other words, draw the two routers and the address they share.
+As practice, run the program above and find the interval that keeps the outage under two seconds.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] IEEE 802.1AX, Link Aggregation.
+- [2] RFC 9568, Virtual Router Redundancy Protocol Version 3, 2024.
+- [3] RFC 5880, Bidirectional Forwarding Detection, 2010.
+- [4] keepalived documentation, keepalived.org.
