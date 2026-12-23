@@ -1,0 +1,312 @@
+TITLE: 0.9 Cloud Networking: VPC, Subnets, Route Tables, Gateways, Peering and Private Link
+SUB: Networking, Advanced. Your own private network inside a provider, and the few doors you open in it.
+## 1
+In real life: every cloud application lives in a virtual network that somebody designed, well or badly [1].
+A virtual private cloud (VPC) is a private network that you define inside a cloud provider. That is, you choose its address range and its rules, and the provider runs the hardware.
+The first problem is exposure. For example, a database with a public address can be tried by anyone on the Internet.
+The second problem is separation. In other words, test systems, live systems and different teams should not be able to reach each other by accident.
+The third problem is reach, because private machines still need updates, other networks and the provider's own services.
+The answer is to build the network from a few parts: address ranges, subnets, route tables, gateways and filters. By this I mean that you state where traffic may go, and everything else has no path.
+==In a cloud network, a machine can reach only what a route and a rule both allow.== That is, routing gives a path and filtering gives permission.
+Without a design, everything ends up in one large public network that is easy to start with and hard to secure later. With a design, the sensitive parts have no door to the outside at all.
+@cols d1 | One flat network and a designed one
+  Flat public network: every machine has a public address; any can be probed; changes are risky; no separation
+  Designed VPC: only entry points are public; data is private; small blast radius; clear paths
+  how: Read each row across the two columns.
+  desc: The left side exposes everything. The right side exposes a few doors. First, private by default limits attackers. Without it: one weak machine opens the whole system. Takeaway: design the doors before the rooms.
+## 2
+Think of an office building with a guarded lobby. That is, visitors do not walk straight into the records room.
+First, the building has its own floor plan and room numbers. This is the VPC address range.
+Second, each floor has a purpose. These are subnets.
+Third, signs at the lifts say which corridor leads where. These are route tables.
+Fourth, only the lobby has a door to the street. This is the Internet gateway.
+Fifth, staff can post letters out through a mail room, but strangers cannot walk in that way. This is the NAT gateway.
+For example, the records room has no street door, so there is nothing to force open.
+@star d2 | The building and its parts
+  center: Building
+  leaves: Lobby; Office floor; Records room; Mail room; Lift signs
+  how: Start in the middle and read each spoke.
+  desc: Each part has a job. Only the lobby faces the street. First, the records room stays inside. Without it: anyone could reach the files. Takeaway: place each thing by how exposed it must be.
+The analogy stops at one point. That is, cloud rules can be changed by anyone with the right permission, in seconds and from anywhere, so access to the console matters as much as the doors.
+## 3
+Learn the parts by name. That is, different providers use different words for the same ideas.
+|Part|What it does|AWS word|
+|Address range|The private numbering|VPC CIDR|
+|Subnet|A slice of that range in one zone|Subnet|
+|Route table|Where to send packets|Route table|
+|Internet gateway|Two-way door to the Internet|Internet gateway|
+|NAT gateway|Outbound only for private machines|NAT gateway|
+|Instance filter|Allow rules on a machine|Security group|
+|Subnet filter|Allow and deny rules|Network ACL|
+CIDR (classless inter-domain routing) is the notation such as 10.0.0.0/16. For example, /16 leaves 16 bits for hosts, which is 65,536 addresses.
+An availability zone is one or more separate data centres in a region. In other words, a subnet lives in exactly one zone, so use several. Learn these words once.
+## 4
+In real life: a standard three-tier layout with public, application and data subnets appears in most production designs [2].
+Why this matters so much: network choices are hard to change after data and services are running. That is, a small range chosen today can block growth next year.
+Choose a private address range from the reserved blocks and keep it from overlapping the ranges of offices and other networks you may connect. Divide it into subnets per zone and per purpose. In AWS, five addresses in each subnet are reserved, so a /24 gives 251 usable ones [3].
+==A subnet is public when its route table sends Internet traffic to an Internet gateway.== The name alone makes nothing public, and a machine there also needs a public address to be reached. A private subnet has no such route. If its machines need to fetch updates, their default route points to a NAT gateway that sits in a public subnet. The NAT gateway lets connections start from inside and refuses new ones from outside.
+Two filters protect traffic. A security group is attached to a machine or interface, has allow rules only and is stateful (replies are allowed automatically). A network ACL works on a whole subnet, has allow and deny rules in numbered order and is stateless, so you must allow the replies too.
+==Security groups can name other groups as their source.== That is, you can allow the database from the application group without listing any address.
+To reach a provider service privately, use an endpoint, which keeps the traffic off the public Internet. To join networks, use peering, a transit hub or a private connection.
+@layers d3 | A three-tier layout in two zones
+  Public subnets: load balancer; NAT gateway
+  Application subnets: app servers; app servers
+  Data subnets: database; replica
+  how: Read from top to bottom.
+  desc: Only the top row has a route to the Internet. Each lower row is more protected. First, data sits furthest from the outside. Without it: a database could be scanned from anywhere. Takeaway: depth protects.
+@flow d4 | Inbound and outbound paths
+  User > Internet gateway > Load balancer > App server > Database
+  how: Read from left to right.
+  desc: A request enters through one door and moves inward. Each step is allowed by a rule. First, every hop is a choice you made. Without it: paths would exist that nobody planned. Takeaway: allow only the next step.
+* Route gives a path, rules give permission. Public means a route to the gateway.
+## 5
+Follow a private server that downloads an update. That is, see why it is reachable in one direction only.
+Stage 1: the server sends a request to an update site.
+Stage 2: its route table sends Internet traffic to the NAT gateway.
+Stage 3: the NAT gateway replaces the private source with its own public address.
+@seq d5 | Outbound through a NAT gateway
+  actors: Private server; NAT gateway; Update site
+  0>1 request
+  1>2 request from public address
+  2>1 reply
+  1>0 reply delivered
+  how: Read from top to bottom.
+  desc: The site sees only the gateway. Replies are matched back. First, the connection starts inside. Without it: there is no entry for a stranger to use. Takeaway: outbound allowed, inbound not.
+Stage 4: the Internet gateway carries the traffic out.
+Stage 5: the reply returns to the NAT gateway, which translates it back to the server.
+A stranger on the Internet cannot start a connection to that server, because there is no translation waiting for it. For example, a port scan of the gateway's address finds nothing that leads inside.
+In other words, the server can learn about the world while the world cannot call it.
+@flow d6 | Stages 4 and 5, out and back
+  NAT gateway > Internet gateway > Internet > Reply > Private server
+  how: Read left to right.
+  desc: The gateway is the only path out. The reply follows the recorded translation. First, the translation is the memory. Without it: the reply would be lost. Takeaway: state lets replies in.
+## 6
+Network decisions sit at several levels. That is, settle the higher ones first.
+|Design level|What matters|Example question|
+|Requirements|Compliance and exposure|What must never be public?|
+|High-level design|Accounts and regions|One VPC or several?|
+|Network design (current focus)|Ranges, subnets, routes|How big, and where do they connect?|
+|Operations|Logs and cost|Which paths cost the most?|
+==Separate production from testing, so that a mistake in one cannot touch the other.== Teams often use separate accounts or projects for this. For example, a test script cannot delete a live database it cannot reach.
+Write the address plan in one place before creating anything. In other words, numbers are easier to plan than to change.
+Name subnets by purpose and zone.
+## 7
+These are the parts that connect networks together. That is, each suits a different shape.
+|Part|What it connects|Strength|Limit|
+|Peering|Two VPCs|Simple, direct|Not transitive|
+|Transit gateway|Many VPCs and offices|Central hub|Cost and planning|
+|Private endpoint|A service into your VPC|No public path|One service at a time|
+|VPN|Office to VPC over the Internet|Quick to set up|Internet variability|
+|Dedicated connection|Office to provider directly|Steady performance|Slow and costly to start|
+Peering is not transitive: if A peers with B and B with C, A still cannot reach C through B [4]. That is, you need a peering for each pair, or a hub.
+A private endpoint service such as AWS PrivateLink exposes one service to another network without joining the networks. In other words, the consumer sees only that service, and overlapping ranges are not a problem.
+@layers d7 | Ways to connect
+  Between VPCs: peering; transit hub
+  To services: private endpoint
+  To offices: VPN; dedicated link
+  how: Read from top to bottom.
+  desc: Each row solves a different distance. Choose by what must be reached. First, narrow connections are safer. Without it: you might join whole networks to share one service. Takeaway: connect the smallest thing that works.
+@photo p1 | A real data centre rack, the hardware behind a virtual network
+  server
+  how: Remember that cloud networks run on machines like these.
+  desc: Your virtual subnets and gateways are software that runs across many physical servers and switches owned by the provider. First, you never touch the hardware. Without it: there would be nothing to carry the packets. Takeaway: virtual rules, physical wires.
+## 8
+Work the address plan by hand. That is, size before you build.
+|Word you need|Meaning in this example|
+|/16|A block of 65,536 addresses|
+|/24|A block of 256 addresses|
+Step 1: take 10.20.0.0/16 for the VPC.
+Step 2: you want two zones and three purposes, so six subnets.
+Step 3: give each a /24, for example 10.20.0.0/24 and 10.20.1.0/24 for public.
+Step 4: six subnets use six of the 256 available /24 blocks, so there is plenty of room.
+Step 5: each /24 gives 251 usable addresses in AWS. ==Leave room, because a range in use is very hard to change.== That is, spare blocks cost nothing now.
+For example, containers can consume many addresses per machine, so application subnets are often made larger than the rest.
+Check that no office or partner network already uses 10.20.0.0/16. Write the answer in the address plan with the date.
+@seq d8 | Planning order
+  actors: You; Address plan; Cloud
+  0>1 pick a range and check overlaps
+  0>1 split by zone and purpose
+  0>2 create VPC and subnets
+  0>2 add routes and rules
+  how: Read from top to bottom.
+  desc: The plan is made on paper first. The cloud work follows it. First, overlaps are found before they cost. Without it: you would discover them when connecting. Takeaway: plan, then create.
+## 9
+A team cannot connect its application to its database. That is, a common and solvable fault.
+|Word you need|Meaning in this example|
+|Ingress rule|Allow rule for incoming traffic|
+|Flow log|Record of accepted and rejected traffic|
+Step 1: the application times out on port 5432.
+Step 2: a timeout rather than a refusal suggests that packets are dropped.
+Step 3: the database security group allows only an old application group.
+Step 4: the team adds the new application group as the source.
+Step 5: the connection works, and they check the flow log to confirm it.
+What to notice: First, a route existed all along, so the fault was permission; that is, check both halves. Second, the rule names a group, not an address, so it survives new machines. Third, flow logs record accepted or rejected, not the reason; in other words, you still read the rules.
+Without the habit of checking both, teams often open the database to every address to "make it work", which is far worse than the outage.
+@flow d9 | Finding a blocked connection
+  Timeout > Check route > Check security group > Check subnet ACL > Confirm in logs
+  how: Read from left to right.
+  desc: The checks go from path to permission. The log confirms the result. First, never open wider than needed. Without it: a quick fix becomes a permanent hole. Takeaway: find the exact rule.
+## 10
+You meet these patterns again and again. That is, know the symptoms.
+|Symptom|Likely cause|Test|
+|Cannot reach the Internet|No route to NAT or gateway|Read the route table|
+|Timeout on one port|Filter drops it|Read groups and ACL|
+|Replies lost|Stateless ACL blocks them|Allow return ports|
+|Peered network unreachable|Missing route on one side|Check both tables|
+|Surprise bill|Data through NAT or across zones|Read the cost report|
+Peering needs a route on both sides, and forgetting the return route is common. For example, the request arrives and the answer goes nowhere.
+In other words, think about the way back every time.
+Keep a small diagram of the routes next to the code that creates them. Update it in the same change.
+## 11
+Under the virtual surface, the provider enforces your rules. That is, there is no physical firewall for you to plug in.
+First, your settings are stored as data by the provider's control plane (the part that manages configuration).
+Second, the software on each host applies the rules to every packet of your machines.
+Third, a route table is consulted using the most specific matching entry.
+Fourth, a security group remembers connections, so replies pass without extra rules.
+Fifth, the provider maps your private addresses to its own physical network, which you never see.
+==The most specific route wins.== That is, a /24 route beats a /16 route, which beats the default 0.0.0.0/0.
+For example, traffic to a peered range takes the peering even though a default route also matches it.
+@flow d10 | How a packet is decided
+  Packet leaves > Security group check > Route lookup > Subnet ACL > Delivered
+  how: Read from left to right.
+  desc: Permission and path are both checked. A failure at any step drops the packet. First, the order differs by provider. Without it: you might check only one layer. Takeaway: both halves must agree.
+@cols d11 | Security group and network ACL
+  Security group: on the interface; allow only; stateful; evaluated as a whole
+  Network ACL: on the subnet; allow and deny; stateless; numbered order
+  how: Compare the two columns.
+  desc: One protects a machine, the other a subnet. Most designs rely on groups first. First, state saves you return rules. Without it: you would manage replies by hand. Takeaway: use groups for fine control.
+## 12
+A small program checks whether two address ranges collide before you connect them. That is, it prevents a painful mistake.
+```
+# overlap_check.py
+import ipaddress
+
+def clashes(ranges):
+    nets = [ipaddress.ip_network(r) for r in ranges]
+    found = []
+    for i, a in enumerate(nets):
+        for b in nets[i + 1:]:
+            if a.overlaps(b):
+                found.append((str(a), str(b)))
+    return found
+
+plan = ["10.20.0.0/16", "10.30.0.0/16", "10.20.5.0/24"]
+print(clashes(plan))
+```
+Lines 4 to 11: every pair of networks is compared.
+Lines 13 to 14: the third range sits inside the first.
+Using it: run python overlap_check.py. It prints the clashing pair. Keep the list of all your ranges in one file and run this before creating a new one.
+@flow d12 | What the check does
+  List ranges > Compare pairs > Report overlaps > Fix before creating
+  how: Read from left to right.
+  desc: Each pair is tested once. A clash is reported early. First, overlaps block peering. Without it: you would learn at connection time. Takeaway: check the plan in code.
+## 13
+Cloud networks fail in predictable and costly ways. That is, design against them.
+|What goes wrong|What you see|Safe reaction|
+|Port open to 0.0.0.0/0|Constant login attempts|Narrow the source|
+|One NAT gateway for all zones|Outage with that zone|One per zone|
+|Overlapping ranges|Peering refused|Renumber or use private endpoints|
+|Public database|Data exposed|Remove public access|
+|Traffic through NAT to storage|High bill|Use a private endpoint|
+==Treat an open administration port as a fault, not a convenience.== That is, use a session service or a private path instead of opening it to the world.
+NAT gateways charge for time and for data processed, and moving data between zones can cost too, so a chatty design is expensive [5]. In other words, watch both the security and the bill.
+A check can stop an open rule before it is applied.
+```
+# test_rules.py
+def too_open(rule):
+    return rule["source"] == "0.0.0.0/0" and rule["port"] in (22, 3306, 5432)
+
+assert too_open({"source": "0.0.0.0/0", "port": 22})
+assert not too_open({"source": "0.0.0.0/0", "port": 443})
+assert not too_open({"source": "10.20.1.0/24", "port": 5432})
+print("rule guard holds")
+```
+The last two assertions are the negative cases: public HTTPS and a private database rule are allowed through. Extend the port list to match your own systems. Run the guard in the pipeline so that a risky rule fails the build instead of reaching production, and review any exception with a second person before it is merged.
+## 14
+Production networks add practices around the parts. That is, repeatable and observable.
+Define the network as code so that every change is reviewed and can be undone. For example, a reviewer can spot an open port before it exists.
+Turn on flow logs and keep them long enough to investigate incidents. Alert when a public address appears on something that should not have one.
+Use one NAT gateway per zone for resilience, and private endpoints for heavy traffic to provider services. Review the routes and rules on a schedule, because old rules linger after the service they served is gone.
+==Most cloud breaches start with a mistake in configuration, not a broken provider.== That is, under the shared responsibility model the provider secures the platform and you secure what you configure [6].
+Restrict who may change the network, require a second person for risky changes and record every change, so that you can answer who opened a door and when. Test the rules from outside now and then, to see what a stranger would see. Keep the notes short.
+## 15
+Amazon introduced the virtual private cloud in 2009, giving customers private address space inside a public cloud. That is, before it, machines lived on a shared network.
+|Year|What happened|Who or source|
+|1996|Private address ranges standardised|RFC 1918|
+|2006|Amazon EC2 launched|Amazon|
+|2009|Amazon VPC announced|Amazon|
+|2017|PrivateLink services expanded|Amazon|
+Other providers offer the same idea under similar names, such as virtual networks on Azure. In other words, the concepts carry over even when the words differ.
+Please verify dates in the listed sources before quoting them. Check the announcement itself.
+## 16
+Some faults only appear at scale. That is, plan for them.
+|Failure|Why it happens|How you notice|What helps|
+|Addresses run out|Small subnets|Launches fail|Larger ranges|
+|NAT port exhaustion|Many connections to one destination|Some connections fail|More gateways or reuse|
+|Peering sprawl|Many pairs|Hard to reason about|A transit hub|
+|Zone outage|All resources in one zone|Full outage|Spread across zones|
+|Rule limits reached|Too many entries|New rules refused|Group and tidy rules|
+First, read the limits for your provider. Second, measure connection counts. Third, spread across zones. Fourth, test a zone loss.
+Record the current limits, because providers change them and raising some takes time, so ask early and keep a note of what was granted. Review them before a large launch.
+## 17
+Beginners repeat a few mistakes. That is, check yourself.
+|Mistake|Why it happens|What is true|
+|Private subnet means secure|It has no public route|Rules still matter inside|
+|Peering is a chain|It looks connected|It is not transitive|
+|NACLs remember replies|Groups do|ACLs are stateless|
+|Open wide to debug|It is quick|It is often forgotten|
+|One zone is enough|It works in testing|Zones fail|
+The fourth mistake is the dangerous one. For example, a rule added for a test that allows every address can remain for years.
+In other words, give temporary rules an owner and a removal date, and check them. An alert on any rule open to every address helps to catch the ones that were forgotten.
+## 18
+Related terms are often confused. That is, compare them.
+|Term|What it is|Difference|
+|Internet gateway|Two-way Internet door|Needs public addresses|
+|NAT gateway|Outbound only door|Private machines|
+|Endpoint|Private path to one service|No Internet|
+|VPN|Encrypted path over the Internet|Joins networks|
+|Load balancer|Spreads requests|Application entry point|
+A NAT gateway and a load balancer point opposite ways: one carries requests out and the other brings requests in. That is, a typical design uses both.
+A gateway alone does nothing without a route that points to it. The same is true of a peering link, which carries nothing until both sides add routes and allow rules.
+## 19
+Choose by what must be reachable, and from where. That is, start closed.
+|Need|Choice|Price|
+|Public web application|Load balancer in public subnets|Cost of balancer|
+|Private servers need updates|NAT gateway|Data charges|
+|Reach provider storage|Private endpoint|Setup per service|
+|Connect two teams' networks|Peering|No transit|
+|Connect many networks|Transit hub|Extra cost and design|
+The sensible default is a private network with a single public entry, two zones and rules by group. In other words, add doors only when a need appears.
+Estimate the data cost before choosing a path.
+Write down each exception. Note who approved it and when it should be removed.
+## 20
+Interviewers often ask you to design a cloud network. That is, show your layout and reasons.
+|Question|Answer|
+|What makes a subnet public?|A route to an Internet gateway|
+|How do private servers get out?|A NAT gateway|
+|Stateful or stateless?|Groups stateful, ACLs stateless|
+|Is peering transitive?|No|
+|Where goes the database?|Private data subnet|
+A strong answer draws the tiers across zones, names the route tables and says which rules allow each step.
+Also mention cost and failure: what happens when a zone is lost, and which paths generate data charges.
+Say how you would observe it, with flow logs and alerts on unexpected public exposure.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|What does a route table do?|Chooses the next stop|
+|Which filter has deny rules?|The network ACL|
+|Which wins, /24 or /16?|/24|
+|What does a NAT gateway refuse?|New inbound connections|
+|How many usable addresses in an AWS /24?|251|
+|Who secures your rules?|You|
+If one answer was hard, reread step 4. In other words, draw a three-tier network from memory and label the routes.
+As a practice task, write an address plan for two environments and run the overlap check on it.
+Then list which single path reaches your database. Explain it aloud.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] Amazon Web Services, Amazon VPC User Guide.
+- [2] Amazon Web Services, AWS Well-Architected Framework, Security pillar.
+- [3] Amazon Web Services, Subnet CIDR blocks, Amazon VPC documentation.
+- [4] Amazon Web Services, VPC Peering Guide, unsupported configurations.
+- [5] Amazon Web Services, Amazon VPC pricing.
+- [6] Amazon Web Services, Shared Responsibility Model.
