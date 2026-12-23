@@ -184,12 +184,17 @@ class Note:
                 tcPr.append(el("w:vAlign", val="center"))
         self.doc.add_paragraph()
 
-    def figure(self, n, png, w, h, caption, how, desc):
+    def figure(self, n, png, w, h, caption, how, desc, credit=None):
         p = self.doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.keep_with_next = True
         width = min(500.0, 282.0 * w / h)
         p.add_run().add_picture(str(png), width=Pt(width))
+        if credit:
+            line = self.doc.add_paragraph()
+            line.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            line.paragraph_format.keep_with_next = True
+            run(line, credit, color="596678", size=8)
         c = self.doc.add_paragraph()
         c.alignment = WD_ALIGN_PARAGRAPH.CENTER
         run(c, f"Diagram {n}: {caption}", color="596678", italic=True, size=10)

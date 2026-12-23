@@ -28,7 +28,7 @@ Finally, you both say goodbye so that neither side keeps waiting. A protocol tha
   0>1 Thank you, goodbye
   how: Read the arrows from top to bottom, noticing whose turn it is.
   desc: You are on the left and the restaurant is on the right. First, the greeting opens the talk. Second, the restaurant asks for the missing facts. Third, you supply them in order. Fourth, it confirms. Fifth, you close. Without it: you might both speak together or hang up too early. Takeaway: a protocol fixes order, format and ending.
-Where the analogy stops: people can guess what a garbled sentence meant, while a computer cannot. If one byte is wrong, the program must reject the message or follow a written rule. That is, machine protocols must be far stricter than human manners.
+Where the analogy stops: people can guess what a garbled sentence meant, while a computer cannot. If one byte is wrong, the program must reject the message or follow a written rule. That is, ==machine protocols must be far stricter than human manners==.
 ## 3
 Learn these words first, because every later protocol uses them [2]. That is, this small vocabulary pays off many times.
 |Word|Plain meaning|Example|
@@ -140,6 +140,7 @@ You work with protocols whenever two programs exchange data. That is, nearly eve
 |Sensor data|MQTT|Delivery guarantee level|
 You can recognise a protocol problem by messages such as connection reset, unexpected response or version not supported.
 It is not necessary to invent your own when a standard fits. In other words, a standard protocol brings libraries, tools and people who already understand it.
+Before choosing, write down who speaks first and what happens when nobody answers.
 ## 11
 Your operating system carries out many protocols for you. That is, one line of your code can trigger dozens of messages.
 First, when you open a connection, the kernel (the core of the operating system) performs the TCP handshake. You never write it.
@@ -230,6 +231,10 @@ The word protocol comes from the Greek protokollon, the first sheet glued to a r
 |1974|Design for connecting packet networks|Vint Cerf and Bob Kahn [7]|
 |1983|ARPANET switches to TCP/IP|RFC 801|
 |1986|First IETF meeting|IETF|
+@photo p1 | A real early packet router, the IMP of 1969
+  imp
+  how: Read the name plate in the middle, then look at the rows of switches and lamps.
+  desc: This is an Interface Message Processor, the machine that passed packets between the first ARPANET computers. First, a host computer handed it a message. Second, it forwarded the message toward another IMP over a leased line. Third, the two sides had to follow agreed rules, which is where early network protocols came from. Without it: each computer would have needed its own wiring to every other. Takeaway: protocols were born with real machines that had to understand each other.
 The name Request for Comments was chosen to sound open, inviting others to improve a proposal. The name stuck even though many RFCs are now firm standards.
 The word standard once meant a flag that troops gathered around. It fits, because makers gather around a standard so their products meet.
 Packet means a small package, a fitting name for a small labelled piece of data. Please verify exact dates in the listed sources.
@@ -258,6 +263,7 @@ Beginners often treat protocols as magic. That is, a few wrong beliefs cause man
 |Invent a protocol first|It feels flexible|A standard usually fits|
 The first mistake is the most common in socket programs. For example, a message of 1,000 bytes can arrive in two pieces.
 In other words, always write code that reads until the whole message has arrived.
+Review each belief against your own code. That is, search for places where one read is treated as one whole message, and places where no time limit is set.
 ## 18
 These words are close relatives. That is, keep their jobs separate.
 |Term|What it is|Difference from protocol|
@@ -268,6 +274,7 @@ These words are close relatives. That is, keep their jobs separate.
 |Contract|The promise between services|Often built on a protocol|
 For example, an API may return JSON over HTTP. That is three things at once: the offer, the data format and the protocol.
 In other words, when something fails, ask which of the three is wrong.
+A quick test is to ask what would change if you replaced the term. In other words, if only the offer changes, you were talking about the API and not the protocol.
 ## 19
 Choosing between circuit and packet switching, or between a standard and your own design, means trading. That is, each gain has a price.
 |Choice|Gain|Price|Pick it when|
@@ -288,6 +295,7 @@ These questions check that you see protocols as rules with costs. That is, answe
 |How do you avoid double charging on retry?|Send an id and process each id once|
 A strong answer mentions failure without being asked. For example, after describing a request, say what happens when the reply is lost.
 If you do not know a protocol, say what you would look for: its messages, its state and its error rules.
+Practise saying each answer in two sentences with one example.
 ## 21
 Say your answer aloud before reading. That is, explaining it shows what you really know.
 |Question|Answer|

@@ -7,6 +7,14 @@ In real life: this topic is about physical things (hardware). A copper cable is 
   bottom: Same bits, three physical forms
   how: Look at the three boxes from left to right. Each names a real object and what moves inside it.
   desc: The first box is the copper cable you plug into a router, and it carries changes of voltage. The second box is glass fibre, the thin strand used by providers for long distance, and it carries light. The third box is the radio antenna in your phone or router, which sends waves through the air. First, the arrows do not mean that data must pass through all three; they line the three choices up side by side. Without it: with no physical path, the bits stay inside the computer. Takeaway: every network ends in something physical.
+@photo p1 | A real Ethernet cable and plug
+  rj45
+  how: Look at the clear plug at the end of the red cable.
+  desc: This is the copper cable from the first box of the drawing. The clear plug is called an RJ45 connector (the standard plug of wired networks), and the metal contacts inside touch the socket. First, the plug clicks into a network card. Second, the voltage changes travel along the twisted wires inside the red jacket. Without it: the card has no path to the wire. Takeaway: the bits travel inside an ordinary cable you can hold.
+@photo p2 | A real reel of optical fibre cable
+  fibre
+  how: Look at the large wooden reel and the orange cable wound on it.
+  desc: This is fibre cable before it is laid in the ground. The orange jacket protects thin glass strands that carry light. First, workers unroll it along a route. Second, they join and connect the ends. Without it: long distances would need many more repeaters. Takeaway: the fast long links of a provider are real cables that can be dug up and cut.
 A computer stores everything as bits (a bit is one 0 or one 1). The trouble is that a bit is only an idea until something physical carries it. That is, you cannot push the number 1 down a wire; you can only change something that the other end can notice.
 For example, imagine shouting a secret number to a friend across a noisy street. You must agree how each digit sounds, how fast you speak and how loud. In other words, the two sides need a shared way to turn information into a physical event and back again.
 Without that agreement, the receiver sees only a wiggle of voltage and cannot tell where one bit ends and the next begins. By this I mean that a perfect cable is useless if the timing is not shared.
@@ -98,6 +106,10 @@ These are the parts of one link from one device to another [1]. That is, when a 
 |Medium|Copper, glass or air|Carries the signal|Link down or errors|
 |Repeater or amplifier|Hardware|Rebuilds a weak signal for longer reach|Far end unreachable|
 |Driver|Software|Controls the card for the operating system|Card not seen|
+@photo p3 | A real network card
+  nic
+  how: Find the green circuit board and the metal socket on its bracket.
+  desc: This is a network card (the part that turns bits into signals and back) that plugs into a slot inside a computer. The socket takes the cable plug, and the chips do the encoding. First, the computer hands bytes to the card. Second, the card drives the wire. Without it: the computer has no way to send a signal. Takeaway: the card is the border between data and physics.
 The physical parts wear out. For example, a cable bent sharply or a dusty fibre connector can cause errors that look like a software bug.
 In other words, ==always check the cable first when errors are random==. It takes one minute and saves hours.
 ## 8

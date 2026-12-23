@@ -14,14 +14,18 @@ Format: "TITLE:", "SUB:", then "## N" step markers. One line = one paragraph.
      cols    lines "Heading: point; point"
      layers  lines "Label: box; box; box"
      star    "center: X" and "leaves: a; b; c"
+     photo   one line: the name of a real photo in ~/.system-design-photos (Rule 111)
 """
 
+import base64
+import json
 import re
 import sys
 import types
 from pathlib import Path
 
 HERE = Path(__file__).parent
+PHOTOS = Path.home() / ".system-design-photos"
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1]))
 import full_lib  # noqa: E402
@@ -131,7 +135,12 @@ def star(lines):
     return out
 
 
-KINDS = {"flow": flow, "down": lambda ls: flow(ls, True), "seq": seq, "cols": cols, "layers": layers, "star": star}
+def photo(lines):
+    data = base64.b64encode((PHOTOS / f"{lines[0]}.jpg").read_bytes()).decode()
+    return f'<image href="data:image/jpeg;base64,{data}" x="20" y="56" width="960" height="472" preserveAspectRatio="xMidYMid meet"/>'
+
+
+KINDS = {"photo": photo, "flow": flow, "down": lambda ls: flow(ls, True), "seq": seq, "cols": cols, "layers": layers, "star": star}
 
 
 def parse(path: Path):
@@ -168,7 +177,10 @@ def parse(path: Path):
             body = KINDS[kind](data)
             if "bottom" in extra:
                 body += note(500, 528, extra["bottom"], 20, "#1E293B", 700)
-            diagrams[key] = (body, title, extra["how"], extra["desc"])
+            credit = []
+            if kind == "photo":
+                credit = [json.loads((PHOTOS / "credits.json").read_text(encoding="utf-8"))[data[0]]]
+            diagrams[key] = (body, title, extra["how"], extra["desc"], *credit)
             blocks.append(("fig", key))
         elif ln.startswith("|"):
             rows = []
