@@ -1,0 +1,331 @@
+TITLE: 0.0.12 IPv6: Addresses, Neighbor Discovery, SLAAC and Dual Stack
+SUB: Networking, Intermediate. The larger address system, how a machine configures itself and how both versions live together.
+## 1
+In real life: IPv6 is software in the operating system of your phone, laptop and routers. Many devices already have an IPv6 address without their owner knowing [1].
+IPv4 has about 4.3 billion addresses. That is, fewer than the number of people, and each person may carry several devices.
+The world stretched IPv4 with private addresses and translation. For example, your home shares one public address, and your provider may share it again with other homes.
+Those patches work, but they cost something. In other words, devices cannot be reached directly, translators hold state that can fill up, and some applications need extra helpers.
+A second problem is configuration. Networks of thousands of small sensors need a way to get addresses with little manual work. By this I mean that the next version of the protocol had to be large and self-organising.
+IPv6 is that next version. It uses 128-bit addresses, keeps the idea of hop-by-hop routing and changes several helpers.
+==IPv6 gives a vast address space and lets devices configure themselves from router announcements.== That is, it removes the shortage that shaped the design of IPv4 networks.
+If you do not understand it, you may break it without noticing, for example by blocking its control messages or by testing only the old version.
+@cols d1 | What changes from IPv4 to IPv6
+  IPv4: 32-bit address; broadcast; ARP; translation common
+  IPv6: 128-bit address; multicast; neighbor discovery; translation rarely needed
+  how: Read each row across the two columns.
+  desc: The left column is the old protocol. The right column is the new one. First, the address grows four times in length. Second, broadcast disappears. Without it: the shortage would keep forcing workarounds. Takeaway: same job, larger space, new helpers.
+## 2
+Imagine a city whose phone numbers have run out. That is, everyone shares numbers through switchboards.
+First, the city introduces much longer numbers, so that every desk, lamp and door can have its own.
+Second, a long number is written with groups and shortcuts, so that people can read it. For example, a run of zeros is written once as two colons.
+Third, each district office announces itself: "This district begins with these digits." A new office takes the announcement and adds its own ending. This is how a device configures itself.
+Fourth, the old and new phone systems run side by side for years. In other words, you keep both numbers until everyone has moved.
+@seq d2 | A new office taking a district prefix
+  actors: New office; District post; Neighbour
+  0>1 is there a district office?
+  1>0 prefix is 2001:db8:1:1
+  0>2 does anyone use this number?
+  2>0 silence, so it is free
+  how: Read from top to bottom.
+  desc: The office asks for the district. The district answers with the beginning of the number. The office checks that its full number is unused. First, the office builds its own number. Without it: each number would be handed out by a clerk. Takeaway: announce the prefix, choose the end, check it.
+The analogy stops at one point. That is, a computer checks for a clash by listening for a reply, and silence is only strong evidence, not proof.
+## 3
+Learn these words first, since IPv6 documents use them [2]. That is, they unlock every IPv6 screen.
+|Word|Plain meaning|Example|
+|Hextet|Group of four hex digits|2001|
+|Prefix|The network part|2001:db8:1:1::/64|
+|Interface identifier|The host part|Last 64 bits|
+|Global unicast|Public address|Begins with 2 or 3|
+|Link-local|Valid on one link only|fe80::1|
+|Unique local|Private addressing|fd12::/16|
+|Multicast|To a group|ff02::1|
+|Dual stack|Running both versions|Phone with both|
+|SLAAC|Self-configuration from routers|No server needed|
+|NDP|Neighbor Discovery Protocol|Replaces ARP|
+Hexadecimal uses the digits 0 to 9 and the letters a to f, so one digit holds four bits. For example, a 16-bit group is written as four hex digits.
+Multicast means sending to all members of a group. In other words, only those who joined the group need to listen, unlike broadcast which disturbs everyone.
+## 4
+In real life: your laptop probably has a link-local address right now, beginning with fe80, even if your provider offers no public IPv6 [1].
+Why this matters so much: more users and more clouds now reach services over IPv6. A service that works only on IPv4 may be slow or unreachable for some of them. That is, supporting both is now part of ordinary design.
+An IPv6 address is 128 bits, written as eight groups of four hex digits separated by colons [3]. Two rules shorten it. Leading zeros in a group may be dropped, and one run of all-zero groups may be replaced by two colons. So 2001:0db8:0000:0000:0000:ff00:0042:8329 becomes 2001:db8::ff00:42:8329. ==The double colon may be used only once in an address.== Otherwise a reader could not know how many groups it hides.
+Most subnets are /64, which means 64 bits of network prefix and 64 bits for the host. ==A normal IPv6 subnet is a /64, however many devices it holds.== Devices expect this, and self-configuration depends on it.
+The kinds of address have different reach. Global unicast addresses are public. Link-local addresses in fe80::/10 work only on one link, and every interface has one. Unique local addresses in fc00::/7 are private. Multicast addresses begin with ff. There is no broadcast.
+An interface usually has several addresses at once. In other words, a machine may have a link-local one, a stable public one and a temporary public one.
+Neighbor Discovery uses ICMPv6 messages to find routers and neighbours [4]. It does the work of ARP and also lets routers announce prefixes. Router Advertisements tell hosts which prefix to use and where the gateway is.
+With SLAAC (stateless address autoconfiguration), the host takes the prefix from the advertisement and adds its own identifier [5]. It then checks that nobody else is using the address. DHCPv6 is available when a site wants a server to hand out addresses or settings [6].
+The header is fixed at 40 bytes. It has no checksum and routers do not fragment, so the sender must find the path size [7].
+What this is NOT: IPv6 is not automatically secure. ==A device with a public IPv6 address can be reached by anyone unless a firewall says no.==
+@flow d3 | How a long address is shortened
+  Full eight groups > Drop leading zeros > Replace one zero run > Short form
+  how: Read from left to right.
+  desc: You start with all groups. You remove leading zeros in each. You collapse the longest run of zero groups into two colons. First, the result is shorter and still exact. Without it: addresses would be hard to read. Takeaway: two rules, applied in order.
+@layers d4 | Kinds of address by reach
+  One machine: loopback ::1
+  One link: link-local fe80
+  One organisation: unique local fd
+  The whole Internet: global unicast 2001
+  how: Read the rows from smallest reach to largest.
+  desc: Each row is valid over a wider area than the row above. First, a link-local address never leaves its link. Second, only global addresses are routed on the Internet. Without it: you might try to reach a link-local address from another network and fail. Takeaway: the first digits show the reach.
+* IPv6 uses 128-bit addresses, normal subnets are /64, and there is no broadcast.
+## 5
+We now watch a device join an IPv6 network and then connect to the world. That is, each stage adds one address or step.
+Stage 1: the interface comes up and makes a link-local address for itself.
+Stage 2: it asks for routers, and one replies with a prefix.
+Stage 3: it builds a public address and checks that it is free.
+@flow d5 | Stages 1 to 3, self-configuration
+  Link-local created > Router advertisement > Build global address > Check for duplicates
+  how: Follow from left to right.
+  desc: The device first gives itself a local address. A router announces the prefix. The device joins prefix and identifier. It asks the link if the result is taken. First, no server kept a list. Without it: someone would have to assign each address. Takeaway: hosts build their own addresses.
+Stage 4: the network runs both versions, called dual stack. The device has an IPv4 address too.
+Stage 5: a mobile network carries only IPv6 and translates to reach old IPv4 sites.
+@flow d6 | Stages 4 and 5, living with both versions
+  Dual stack > Try both, fastest wins > IPv6-only network > Translate for old sites
+  how: Read left to right.
+  desc: Both versions run together. Software tries them and uses whichever connects. Some networks remove IPv4 inside. A translator bridges to old services. First, dual stack is the smoothest step. Without it: the move would need one day when everything changes. Takeaway: change gradually.
+In other words, the new system arrives beside the old one rather than replacing it at once.
+## 6
+IPv6 support is a design decision for the whole system. That is, the network, the DNS records and the application must agree.
+|Design level|What matters|Example question|
+|Requirements|Which users need IPv6?|Do partners require it?|
+|High-level design (current focus)|Dual stack or IPv6 only|Where is translation?|
+|Application architecture|Address handling|Do we store addresses as text safely?|
+|Low-level design|Firewall rules|Which ICMPv6 types are allowed?|
+A service publishes an AAAA record in DNS for its IPv6 address, alongside the A record for IPv4 [8]. That is, a client that has both may choose either.
+Applications should not assume an address is at most 15 characters. For example, a database column sized for IPv4 will cut an IPv6 address.
+In other words, test both paths, because one of them may be broken without anyone noticing.
+## 7
+These are the parts you meet on an IPv6 network [4]. That is, each has one job.
+|Part|What it is|Its job|If it is missing|
+|Link-local address|Automatic local address|Talk on the link|Nothing works|
+|Router advertisement|Router's announcement|Gives prefix and gateway|No public address|
+|Neighbor solicitation|A question to a neighbour|Finds its MAC address|Cannot send locally|
+|Duplicate check|Test for an existing owner|Prevents clashes|Two hosts share one|
+|ICMPv6|Control messages|Carries all of the above|The network fails|
+|AAAA record|DNS entry|Publishes the address|Clients use IPv4 only|
+Blocking ICMPv6 entirely breaks discovery and path size detection. That is, a firewall rule copied from an IPv4 habit can stop an IPv6 network.
+The gateway address in IPv6 is often the router's link-local address. In other words, do not be surprised to see fe80 as the next hop.
+@star d7 | What a router advertisement carries
+  center: Advertisement
+  leaves: Prefix; Default router; Lifetime; Address method flags; MTU
+  how: Start in the middle and read each spoke.
+  desc: The router tells hosts which prefix to use, that it can be their way out, how long this is valid, whether to use a server and the size limit. First, one message configures many hosts. Without it: hosts would have no public address. Takeaway: the router announces, the hosts listen.
+@photo p1 | A real router that would send these advertisements
+  router
+  how: Look at the back where the cables connect.
+  desc: A box like this announces the prefix to everything behind it. First, it receives a prefix from the provider. Second, it passes part of it to the home network. Without it: devices would only have link-local addresses. Takeaway: the announcer is an ordinary home router.
+## 8
+Follow a laptop joining an IPv6 network and finding its gateway. That is, watch the messages.
+Step 1: the laptop creates a link-local address and asks on the link whether anyone else has it.
+Step 2: it sends a router solicitation to the all-routers group.
+Step 3: the router replies with an advertisement containing the prefix 2001:db8:1:1::/64.
+Step 4: the laptop forms an address from the prefix and its own identifier and checks again for a duplicate.
+Step 5: to send to another network, it asks for the router's MAC address with neighbor solicitation and then sends the packet. ==Neighbor discovery asks a small group, not the whole link.== That is, only hosts whose address ends the same way need to listen.
+@seq d8 | Joining an IPv6 link
+  actors: Laptop; Router; Other hosts
+  0>2 is my link-local address used?
+  0>1 router solicitation
+  1>0 advertisement with prefix
+  0>2 is my new address used?
+  how: Read from top to bottom.
+  desc: The laptop checks its own local address. It asks for a router. The router answers with the prefix. The laptop checks its new address. First, both checks expect silence. Without it: a clash would cause random failures. Takeaway: check, ask, build, check again.
+## 9
+A team finds that some users get slow first loads. That is, a dual stack puzzle.
+|Word you need|Meaning in this example|
+|AAAA record|The IPv6 address in DNS|
+|Happy Eyeballs|Trying both versions with a small head start|
+|Broken path|IPv6 announced but not working|
+Step 1: the team adds an AAAA record for the service.
+Step 2: the IPv6 firewall rule on the load balancer is missing, so connections stall.
+Step 3: clients try IPv6 first, wait and then fall back to IPv4.
+Step 4: the team tests with an IPv6-only check, sees the timeout and fixes the rule.
+Step 5: both versions work, and monitoring now tests each separately.
+Without it: users complain of slowness that no IPv4 test can show. With it: the fault is found on the version that has it.
+What to notice: First, a published record is a promise; that is, do not publish an address you do not serve. Second, fallback hides faults; in other words, monitor each version alone. Third, rules need both versions; by this I mean that every IPv4 rule needs an IPv6 twin.
+Modern clients use a method called Happy Eyeballs that starts both and keeps the first to succeed [9].
+@flow d9 | Why a broken IPv6 path feels slow
+  Look up both records > Try IPv6 > No answer > Fall back > Load on IPv4
+  how: Read from left to right.
+  desc: The client finds both addresses. It tries the new one first. Nothing returns. It moves to the old one. The page loads late. First, the user only sees delay. Without it: the team would blame the server. Takeaway: test each version on its own.
+## 10
+IPv6 now appears in ordinary places. That is, you meet it without asking.
+|Situation|What you see|What to check|
+|Mobile networks|Often IPv6 first|Translation for old sites|
+|Home broadband|A prefix from the provider|Router firewall|
+|Cloud virtual network|Optional dual stack|Routes and rules for both|
+|Service behind a load balancer|AAAA record|Health checks on both|
+|Small sensors|Self-configuration|Power and security|
+Use the documentation prefix 2001:db8::/32 in examples and diagrams [10]. For example, this prevents readers from copying a real address into a configuration.
+A square-bracket form is needed in web addresses, such as http://[2001:db8::1]:8080/. That is, the brackets separate the address from the port, because both use colons.
+Check each place where an address is written, such as logs, forms and configuration files.
+## 11
+Inside the operating system, the work is done by a few small state machines. That is, each tracks a neighbour or an address.
+First, the neighbour cache holds the MAC address and a state such as reachable or stale. Stale entries are checked before use.
+Second, each address has a preferred lifetime and a valid lifetime. A deprecated address still works for existing connections but is not chosen for new ones.
+Third, temporary addresses change from time to time, so that a device cannot be followed as easily across sites [11]. Stable addresses built from a secret also avoid exposing the card's hardware number [12].
+Fourth, when choosing which address to use, the system follows rules that prefer matching reach and similar prefixes [13].
+==One interface can hold several IPv6 addresses, and the system picks one for each connection.== That is, do not expect a single address per machine.
+For example, a server's logs may show different client addresses from the same laptop on different days.
+@flow d10 | The life of an IPv6 address
+  Tentative > Check duplicates > Preferred > Deprecated > Removed
+  how: Read from left to right.
+  desc: A new address starts as tentative. It passes a duplicate check. It becomes preferred. Later it is deprecated and then removed. First, new connections use preferred addresses. Without it: old addresses would never retire. Takeaway: addresses age.
+@cols d11 | Two ways to get an IPv6 address
+  SLAAC: router announces prefix; host builds the rest; no server list; simple
+  DHCPv6: server assigns address; central record; more control; more setup
+  how: Compare the two columns.
+  desc: The left column is self-configuration. The right column uses a server. First, many sites use the first for clients. Second, the second helps where records are needed. Without it: you could not choose by need. Takeaway: announce or assign.
+## 12
+Python can shorten and classify addresses, which helps you learn the rules. That is, predict the output first.
+```
+# ipv6_demo.py
+import ipaddress
+
+a = ipaddress.ip_address("2001:0db8:0000:0000:0000:ff00:0042:8329")
+print(a.compressed)
+print(a.exploded)
+
+for text in ["fe80::1", "fd12::5", "ff02::1", "::1"]:
+    x = ipaddress.ip_address(text)
+    print(text, x.is_link_local, x.is_private, x.is_multicast, x.is_loopback)
+
+net = ipaddress.ip_network("2001:db8:1::/48")
+first = next(net.subnets(new_prefix=64))
+print(first, 2 ** (64 - 48), "subnets")
+```
+Lines 4 to 6: the short and long forms of one address.
+Lines 8 to 10: each sample is tested for its kind. Note that Python counts link-local and loopback as private too.
+Lines 12 to 14: a /48 site prefix holds 65,536 subnets of size /64.
+Using it: run python ipv6_demo.py and compare the first line with the rule in step 4.
+The same commands as for IPv4 work with the version switch, for example ping -6 or ip -6 addr.
+@flow d12 | Cutting a site prefix into subnets
+  Provider gives /48 > Count the free bits > 16 bits for subnets > Each subnet a /64
+  how: Read from left to right.
+  desc: A site receives a large prefix. The bits between 48 and 64 number the subnets. Each subnet is a normal /64. First, sixteen bits allow 65,536 subnets. Without it: you would ration addresses as in the old version. Takeaway: plan subnets, not hosts.
+## 13
+IPv6 faults often hide behind a working IPv4 path. That is, test the new one on purpose.
+|What goes wrong|What you see|Safe reaction|
+|ICMPv6 blocked|No addresses or hanging transfers|Allow the required types|
+|Firewall only for IPv4|Service open on IPv6|Add matching rules|
+|No route to the prefix|Public address but no reach|Check provider and routes|
+|Rogue router advertisement|Wrong gateway|Router advertisement guard|
+|Short database column|Addresses cut off|Store the full length|
+==A firewall that protects only IPv4 leaves IPv6 open.== That is, a service may be reachable from anywhere on the new version while the old version looks safe.
+A rogue router advertisement is the IPv6 version of the rogue DHCP server. Switches can filter such advertisements from ports that are not routers [14].
+Test address handling in your code with a mix of forms, because the same address can be written in several ways.
+```
+# test_addr.py
+import ipaddress
+
+def same(a, b):
+    return ipaddress.ip_address(a) == ipaddress.ip_address(b)
+
+assert same("2001:db8::1", "2001:0db8:0:0:0:0:0:0001")
+assert not same("2001:db8::1", "2001:db8::2")
+print("compare addresses as values, not text")
+```
+The second assertion is the negative case. For example, a text comparison would wrongly treat the first pair as different.
+Start the diagnosis from a machine that has working IPv6. For example, a laptop on a mobile hotspot often has it while the office network does not. In other words, a test from an IPv4-only desk can never prove that the IPv6 path works, so choose the test point before you trust the result.
+Keep monitoring on both versions, and alert on each separately, so that fallback cannot hide an outage.
+## 14
+Larger deployments add several techniques. That is, more ways to live with both versions.
+NAT64 with DNS64 lets an IPv6-only client reach an IPv4-only server. The resolver invents an IPv6 address for the server, and a gateway translates [15]. In other words, the old site is wrapped to look new.
+Programs that write IPv4 addresses directly fail on such networks. Another mechanism, called 464XLAT, helps them by translating on the device as well [16].
+Address planning still matters. A provider commonly gives a home a /56 or /64 and a business a /48, but policies differ (verify with your provider).
+Because there are so many addresses in a /64, scanning a whole subnet by trying every address is not practical. That does not replace a firewall.
+==Hard-to-guess addresses are not a security control.== That is, a leaked address in a log or a DNS record can be attacked like any other.
+For privacy, temporary addresses reduce tracking, but they make logs harder to correlate. In other words, decide what your logs need and record more than the address, such as a user or session identifier.
+## 15
+IPv6 means Internet Protocol version 6. Version 5 was used for an experimental protocol, so the next number was six.
+|Year|What happened|Who or source|
+|1995|First IPv6 specification|RFC 1883|
+|1998|Revised specification|RFC 2460|
+|2007|Neighbor discovery and SLAAC updated|RFC 4861 and RFC 4862 [4] [5]|
+|2012|World IPv6 Launch|Internet Society|
+|2017|IPv6 becomes an Internet Standard|RFC 8200 [7]|
+The early designers expected a quick change. In fact the two versions have run together for decades, and translation delayed the move.
+Please verify dates in the documents before quoting them. In other words, treat this table as a map, and read the source for the exact wording.
+## 16
+These failures tend to appear as partial outages. That is, only some users are affected.
+|Failure|Blast radius|How you notice|Recovery|
+|IPv6 route lost|IPv6 users|Slow loads, then fallback|Restore the route|
+|Rule blocks ICMPv6|Whole segment|No new addresses|Allow the messages|
+|Rogue advertisement|One link|Wrong gateway|Disconnect and filter|
+|Prefix changes|Devices with fixed settings|Stale addresses|Use names, not addresses|
+|Missing IPv6 rule|Server exposed|Unexpected traffic|Add the rule|
+First, test the service from an IPv6 path and an IPv4 path separately. Second, check the AAAA record and the address it names. Third, check routes and firewall rules for that version. Fourth, read neighbour and router information on the host.
+Provider prefixes can change. For example, home prefixes may rotate, so do not hard-code them.
+Removing the AAAA record is a quick way to stop sending users to a broken path while you repair it.
+## 17
+Beginners carry habits from IPv4 that do not fit. That is, check yourself against the table.
+|Mistake|Why it happens|What is true|
+|A /64 wastes too much|IPv4 thinking|It is the normal subnet|
+|Block all ICMP|Old firewall habit|IPv6 needs ICMPv6|
+|One address per interface|IPv4 habit|Several is normal|
+|IPv6 needs no firewall|No translation hides hosts|A firewall is essential|
+|The double colon may repeat|It looks handy|It is allowed only once|
+The second mistake causes the most confusion, because the network half works. For example, connections may start and then stall on large data.
+The fifth mistake makes an address impossible to read, since nobody can tell how many zero groups each pair of colons stands for.
+When you write addresses in documents, use the documentation prefix.
+## 18
+Related ideas sit nearby. That is, keep the names straight.
+|Term|What it is|Difference|
+|ICMPv6|Control messages for IPv6|Carries neighbor discovery|
+|DHCPv6|Server-based settings|Optional beside SLAAC|
+|ULA|Private IPv6 range|Like private IPv4 but larger|
+|NAT64|Translation between versions|For IPv6-only clients|
+|Tunnelling|IPv6 carried inside IPv4|A bridge for old paths|
+Unique local addresses are for private use and are not routed on the Internet. That is, they are useful inside an organisation that wants stable internal numbering.
+For example, you might use them for a lab network while also having public addresses for services. In other words, one device can hold both without conflict.
+Tunnels are a transition tool and add header bytes, so check the path size.
+## 19
+Choose an approach by who your users are. That is, the cost of each option differs.
+|Choice|Gain|Price|Pick it when|
+|IPv4 only|Simple today|Excludes some networks|Closed internal system|
+|Dual stack|Reaches everyone|Two sets of rules|Most public services|
+|IPv6 only with translation|One clean network|Old software breaks|Large new networks|
+|Tunnels|Temporary bridge|Overhead and faults|No native path yet|
+For a public web service, dual stack at the load balancer is usually the least risky first step. In other words, the servers behind it can change later.
+Whatever you choose, add monitoring for each version and keep the firewall rules in pairs.
+Write down the reason, so that the next engineer knows why.
+## 20
+Interviewers may ask why IPv6 exists and how hosts configure. That is, give a short, clear answer.
+|Question|Answer|
+|How long is an IPv6 address?|128 bits|
+|What replaces ARP?|Neighbor Discovery|
+|Is there broadcast?|No, multicast is used|
+|What is SLAAC?|Self-configuration from router advertisements|
+|How do both versions coexist?|Dual stack, tunnels or translation|
+|Who fragments large packets?|Only the sender|
+A strong answer names the operational trap, such as blocking ICMPv6 or forgetting IPv6 firewall rules.
+For example, explain that a service can look healthy on IPv4 while it fails for IPv6 users. That shows practical experience. 
+Finish by saying how you would test it. For example, request the site over each version separately.
+## 21
+Check your memory. That is, cover the right column and answer.
+|Question|Answer|
+|Shorten 2001:0db8:0:0:0:0:0:1|2001:db8::1|
+|What does fe80 mean?|A link-local address|
+|What is the normal subnet size?|/64|
+|Which DNS record holds IPv6?|AAAA|
+|Which messages does NDP use?|ICMPv6|
+|What is the IPv6 header size?|40 bytes|
+If one answer was hard, reread step 4. In other words, write two full addresses and shorten them by hand.
+As a practice task, list the IPv6 addresses on your own computer and mark each as link-local, unique local or global.
+Then ping your router using its link-local address, adding the interface name or number if your system asks for it.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] J. Kurose and K. Ross, Computer Networking: A Top-Down Approach, 8th edition, Pearson, chapter 4.
+- [2] S. Hagen, IPv6 Essentials, 3rd edition, O'Reilly, 2014.
+- [3] RFC 4291, IP Version 6 Addressing Architecture, 2006.
+- [4] RFC 4861, Neighbor Discovery for IP Version 6, 2007.
+- [5] RFC 4862, IPv6 Stateless Address Autoconfiguration, 2007.
+- [6] RFC 8415, Dynamic Host Configuration Protocol for IPv6, 2018.
+- [7] RFC 8200, Internet Protocol, Version 6 Specification, 2017.
+- [8] RFC 3596, DNS Extensions to Support IP Version 6, 2003.
+- [9] RFC 8305, Happy Eyeballs Version 2, 2017.
+- [10] RFC 3849, IPv6 Address Prefix Reserved for Documentation, 2004.
+- [11] RFC 8981, Temporary Address Extensions for SLAAC, 2021.
+- [12] RFC 7217, Stable and Opaque Interface Identifiers, 2014.
+- [13] RFC 6724, Default Address Selection for IPv6, 2012.
+- [14] RFC 6105, IPv6 Router Advertisement Guard, 2011.
+- [15] RFC 6146 and RFC 6147, Stateful NAT64 and DNS64, 2011.
+- [16] RFC 6877, 464XLAT, 2013.
