@@ -124,7 +124,8 @@ def read_steps(path: Path) -> list[dict]:
             if child.findall(".//" + qn("w:drawing")):
                 steps[-1]["images"] += 1
             t = p.text.strip()
-            if t:
+            code = any(r.font.name == "Consolas" for r in p.runs)  # code is not prose: no citations or sentences
+            if t and not code:
                 steps[-1]["all"].append(t)
                 if p.style.name != "Heading 3" and not re.match(r"(Diagram \d+|How to read|Image credit)", t):
                     steps[-1]["paras"].append(t)
