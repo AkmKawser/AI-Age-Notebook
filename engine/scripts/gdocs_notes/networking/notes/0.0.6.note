@@ -249,6 +249,7 @@ MAC stands for Media Access Control, the part that decides how devices use a sha
 |1998|VLAN tagging standard 802.1Q published|IEEE [9]|
 Spanning tree is a term from mathematics: a set of links that reaches every point with no loop. It fits the job exactly.
 Please verify exact dates in the listed sources.
+Virtual LAN tags are defined in IEEE 802.1Q [9]. In other words, one switch can carry several separate networks under one published rule.
 ## 16
 Link layer outages are sudden and wide. That is, one cable can take down a floor.
 |Failure|Blast radius|How you notice|Recovery|

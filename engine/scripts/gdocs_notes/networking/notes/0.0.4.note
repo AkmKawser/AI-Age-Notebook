@@ -253,6 +253,7 @@ The word encapsulation means putting something into a capsule (a small closed co
 |1989|Internet host requirements describe the layers|RFC 1122 [3]|
 OSI stands for Open Systems Interconnection, meaning a way to connect systems from different makers. TCP/IP is named after its two central protocols.
 The OSI protocols themselves were mostly not adopted, but the seven-layer vocabulary survived. Please verify exact dates in the listed sources.
+Cerf and Kahn described a protocol for joining packet networks in 1974 [8]. That is, layering grew from the practical need to connect unlike networks.
 ## 16
 Layer problems at night are often confusing because the symptom appears far above the cause. That is, a slow page may start with one bad cable.
 |Failure|Layer|How you notice|Recovery|

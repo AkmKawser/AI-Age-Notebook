@@ -273,6 +273,7 @@ CIDR means Classless Inter-Domain Routing, because it dropped the old classes. A
 |2011|IANA central pool exhausted|IANA|
 The early classes were simple to read from the first bits of an address. However, a company that needed 300 addresses had to take a class B block of 65,536. CIDR ended that waste.
 Please verify exact dates in the listed sources before quoting them.
+The way to divide a network into subnets was set out in RFC 950 in 1985 [9]. That is, the mask came a few years after the address.
 ## 16
 Addressing failures tend to appear right after a change. That is, ask what was edited last.
 |Failure|Blast radius|How you notice|Recovery|

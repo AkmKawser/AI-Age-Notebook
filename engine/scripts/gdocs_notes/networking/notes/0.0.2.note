@@ -89,6 +89,7 @@ Stage 3 needs a whole city. Copper cannot reach, so we change the medium to glas
   how: Read each column from the top. The first line under each heading is its strength, and the second is the price or reach.
   desc: Each column is one stage of the buildup. The short wire is the starting point. Twisted copper improves noise resistance. Fibre improves distance. Radio removes the cable. First, each new column solves a weakness of an earlier one. Without it: one medium would have to serve every distance, and none can. Takeaway: choose the medium by distance, cost and movement.
 Stage 4 is a person who walks around. A cable is now impossible, so we use radio and accept that the air is shared with neighbours. That is, mobility is bought with interference and variable speed.
+Each stage solves one problem and brings a new limit. That is, no single link is best for every distance, price and kind of movement.
 ## 6
 Signals and media sit at the bottom of every design. That is, everything you draw above them inherits their limits.
 |Design level|What you decide|Example question|
@@ -212,6 +213,7 @@ The first command sends twenty small messages and reports the average delay and 
   Check lights and cable > Check link speed > Ping your router > Ping far host > Compare numbers
   how: Start at the left and stop at the first step that looks wrong.
   desc: Each box is one test, ordered from nearest to farthest. The lights show a physical link. The speed shows negotiation. The router ping tests your local path. The far ping tests the rest. First, move right only when a step passes. Without it: you might blame the provider for a loose cable. Takeaway: go from the closest thing outward.
+Write down what you saw before you change anything. For example, note the time, the place and the measured numbers, so that a later test can be compared.
 ## 14
 Two delays are worth calculating by hand. That is, simple arithmetic often explains a slow system.
 Transmission delay is size divided by rate. For example, sending 1 megabyte (8 megabits) over a 100 Mbps link takes 8 ÷ 100 = 0.08 seconds, or 80 milliseconds.
@@ -224,6 +226,8 @@ Shannon gave the ceiling of a noisy channel: capacity equals bandwidth in hertz 
   bottom: A faster link shrinks only the left column
   how: Compare the two columns from top to bottom.
   desc: The left column computes the time to push the file onto the link. The right column computes the time for the signal to travel. First, the left result depends on size and rate. Second, the right result depends only on distance. Without it: you might buy bandwidth when distance is the problem. Takeaway: know which delay dominates.
+Radio links follow the IEEE 802.11 standards [3]. That is, the same delay sums apply, although radio speed changes from moment to moment.
+Ethernet was described by Metcalfe and Boggs as packet switching on a shared cable [4]. In other words, sharing a link was planned from the start.
 ## 15
 People have sent signals along wires for nearly two centuries. That is, today's cables are the grandchildren of the telegraph [6]. The name Ethernet, used for most network cables today, dates from 1973.
 |Year|What happened|Who or source|

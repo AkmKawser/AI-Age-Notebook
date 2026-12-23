@@ -77,6 +77,7 @@ Stage 3: messages may be damaged or lost. We add a checksum (a small number comp
   how: Follow the boxes from left to right; each names a problem and its cure.
   desc: The first box fixes joined messages with a length field. The second catches damaged bytes. The third recovers lost messages. The fourth lets old and new programs meet safely. First, each rule exists because of a failure. Without it: the failure returns. Takeaway: protocol features are answers to problems.
 Stage 4: your program improves but old copies still run. A version number lets both sides agree what they speak. In other words, a protocol must plan for its own change.
+Each added rule costs some bytes or some time. That is, a real protocol keeps only the rules whose problem actually happens to it.
 ## 6
 Protocol choices appear at every level of design. That is, the choice is often the first thing an interviewer probes.
 |Design level|What you decide|Example question|
@@ -211,6 +212,7 @@ The first check confirms a whole message is read. The second confirms that a cut
   Read header > Size allowed? > All bytes here? > Valid content? > Act once
   how: Move right only when the answer is yes.
   desc: Each box is a check before any action. The header is read first. The size is limited. The reader waits for the rest. The content is validated. The action happens once. First, checks come before work. Without it: bad input reaches your logic. Takeaway: verify, then act.
+Keep a record of the messages around a failure. For example, the last bytes received often show whether a message was cut, repeated or malformed.
 ## 14
 Real protocols are designed to grow. That is, new features must not break old programs.
 One method is a version number exchanged at the start. Another is optional fields that old readers may skip. For example, HTTP headers that a server does not know are normally ignored.
@@ -238,6 +240,7 @@ The word protocol comes from the Greek protokollon, the first sheet glued to a r
 The name Request for Comments was chosen to sound open, inviting others to improve a proposal. The name stuck even though many RFCs are now firm standards.
 The word standard once meant a flag that troops gathered around. It fits, because makers gather around a standard so their products meet.
 Packet means a small package, a fitting name for a small labelled piece of data. Please verify exact dates in the listed sources.
+The 1974 paper by Cerf and Kahn described how separate networks could share one protocol [7]. That is, agreement made the joining possible.
 ## 16
 Protocol failures can be quiet and large. That is, two healthy machines can still fail to understand each other.
 |Failure|Blast radius|How you notice|Recovery|

@@ -29,6 +29,7 @@ In other words, map it, measure it and plan ahead.
   how: Start in the middle and read each spoke.
   desc: Each spoke is one habit. Together they keep water flowing. First, the map makes the rest possible. Without it: nobody knows which pipe failed. Takeaway: know, measure, warn and plan.
 The analogy stops at one point. That is, network traffic can multiply within minutes after an event, far faster than a town can grow.
+Each habit has a plain purpose. In other words, the map says what should exist and the meters say what does.
 ## 3
 Learn the words first. That is, they separate three activities.
 |Term|Plain meaning|Example|
@@ -42,6 +43,7 @@ Learn the words first. That is, they separate three activities.
 |SLO|Target level of service|99.9 percent success|
 An SLO (service level objective) is the target that a team agrees to meet. For example, "99.9 percent of requests succeed over a month".
 Telemetry (measurements sent from a system) is the raw material. In other words, everything later depends on collecting the right signals.
+Keep these words apart. For example, a metric says how much, while a log says what happened and when.
 ## 4
 In real life: most mature teams keep network configuration in version control and apply it with tools such as Ansible or Terraform [2].
 Why this matters so much: manual changes are a leading source of outages and they leave no reliable history. That is, the practice protects availability and saves time.
@@ -62,6 +64,7 @@ What this is NOT: a dashboard full of green graphs is not proof that users are w
   how: Read from top to bottom.
   desc: Each signal answers its own question. None replaces the others. First, start from the user's view. Without it: you would watch parts and miss the whole. Takeaway: pick the signal by the question.
 * Describe in code, measure what users feel, forecast before it is full.
+A change pipeline also gives you a record. That is, anyone can see who changed what, when it happened and why it was approved.
 ## 5
 Follow one change from request to record. That is, see where mistakes are caught.
 Stage 1: a team asks for a new subnet for a service.
@@ -89,6 +92,7 @@ These practices belong at more than one design level. That is, plan them with th
 A system that cannot be observed cannot meet a promise it cannot measure. For example, an availability target needs a probe from outside.
 ==Design the signals when you design the system.== That is, adding them after an incident is late.
 Name an owner for every alert.
+Put these questions into design reviews early. For example, ask who will be woken and what they will see first.
 ## 7
 These are the parts of an operating setup. That is, each has one job.
 |Part|Job|If missing|
@@ -230,6 +234,8 @@ The last two assertions are the negative cases: a change that touches too much a
   Forecast from one odd month: Wrong purchase; Use a longer history
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
   desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, bad template applied everywhere shows as "mass outage", and the answer is to stages and automatic rollback. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+Practise turning automation off. That is, a team must still know how to act by hand when the tool itself is the thing that failed.
+Also watch the watcher. For example, a heartbeat message that stops arriving tells you that monitoring has stopped, even when no alert fires.
 ## 14
 Mature operations add habits around the tools. That is, the tools alone are not enough.
 Review every alert that woke someone and ask whether it needed action. Remove or retune the ones that did not.
@@ -260,6 +266,7 @@ Some failures come from the operating system around the network. That is, watch 
 |Alert fatigue|Noisy rules|Slow response|Prune often|
 |Lead time grows|Supply delays|Orders arrive late|Order earlier|
 An emergency hand fix is sometimes right. First, make it. Second, write it down at once. Third, put it in the source file. Fourth, run the drift check to confirm they match.
+Time settings matter too. For example, clocks that disagree put events in the wrong order and mislead the person reading the logs.
 ## 17
 Beginners expect tools to solve problems by themselves. That is, check yourself.
 |Mistake|Why it happens|What is true|
@@ -270,6 +277,7 @@ Beginners expect tools to solve problems by themselves. That is, check yourself.
 |Capacity is bandwidth|Most visible|Ports, power and tables too|
 The first mistake is common. For example, a large automation project that changes everything may never be trusted enough to run.
 In other words, automate a read-only check first and earn trust.
+The second mistake is quieter. That is, a graph that nobody acts on costs money and attention without protecting anyone.
 ## 18
 Related terms are often mixed up. That is, compare them.
 |Term|What it is|Difference|
@@ -280,6 +288,7 @@ Related terms are often mixed up. That is, compare them.
 |Capacity planning|Forecasting need|Looks ahead|
 Monitoring says that something you expected has happened, while observability helps you explain something you did not expect. That is, both use the same data.
 Use whichever word helps your team agree on what to build.
+A simple test separates them. For example, ask whether the data can answer a question that nobody planned in advance.
 ## 19
 Choose by the size of the network and the cost of a mistake. That is, grow the practice with need.
 |Need|Choice|Price|
@@ -313,6 +322,7 @@ Test your memory. That is, cover the right column and answer.
 |What finds hand changes?|A drift check|
 If one answer was hard, reread step 4. In other words, explain the change pipeline to someone without using jargon.
 As a practice task, run the forecast with your own numbers and state the date you would order.
+Say each answer aloud in your own words. In other words, a memorised line is not the same as understanding it.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
 - [1] B. Beyer and others, Site Reliability Engineering, O'Reilly, 2016.

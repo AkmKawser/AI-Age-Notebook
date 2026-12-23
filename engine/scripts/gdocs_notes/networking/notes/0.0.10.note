@@ -279,6 +279,7 @@ The design was proposed as a short term answer to the shortage of addresses, and
 |2012|Range for carrier-grade NAT|RFC 6598 [9]|
 The first description expected NAT to be temporary until a larger address space arrived. In other words, the workaround outlived its plan.
 This history explains why so many protocols have extra steps to get through translation.
+The first published description of this translator is RFC 1631 [11]. In other words, you can read where the idea started.
 ## 16
 These failures often appear under load or after a restart. That is, ask what changed in traffic or equipment.
 |Failure|Blast radius|How you notice|Recovery|

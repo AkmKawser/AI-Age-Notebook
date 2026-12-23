@@ -238,6 +238,7 @@ The last two assertions are the negative cases: a cut header and a false length 
   Bad checksum: Damaged bytes; Drop it
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
   desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, data shorter than the header shows as "unpack error", and the answer is to check length first. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+Keep one sample of a bad packet for the test suite. For example, a parser bug found once should never return unnoticed.
 ## 14
 Real systems stack more headers than the textbook. That is, expect wrappers inside wrappers.
 A virtual private network puts a whole packet inside another one, which adds bytes and lowers the room left for data. A cloud overlay network does the same between virtual machines. For example, if large transfers stall while small requests work, the extra headers may have pushed packets over the maximum size.
@@ -252,7 +253,7 @@ Keep captures private, because unencrypted data and addresses may identify peopl
   how: Read each row: the tool, then what it can see.
   desc: The left label names a record. First, a flow log knows addresses and ports. Second, a proxy log knows paths and codes. Third, a capture sees everything not encrypted. Without it: you would search the wrong record. Takeaway: choose the tool by the layer of your question.
 ## 15
-The OSI model was published by ISO in 1984, while TCP/IP was already in use. That is, the map came partly after the roads. The name header runs through the documents: UDP in 1980 [3], the OSI model in ISO 7498, revised in 1994 [5], QUIC in 2021 [6] and the current TCP text in 2022 [4].
+The OSI model was published by ISO in 1984, while TCP/IP was already in use. That is, the map came partly after the roads. The name header runs through the documents. They include UDP in 1980 [3] and the OSI model in ISO 7498, revised in 1994 [5]. QUIC followed in 2021 [6] and the current TCP text in 2022 [4].
 |Year|What happened|Who or source|
 |1980|UDP specified|J. Postel, RFC 768|
 |1981|TCP specified|J. Postel, RFC 793|

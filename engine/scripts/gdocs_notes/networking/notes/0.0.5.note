@@ -41,9 +41,9 @@ Learn these words first, because every device description uses them [2]. That is
 A port on a device is a physical socket. A port in TCP is only a number. That is, the same word means two different things, so say which one you mean.
 A broadcast is a message sent to everyone on the local network. For example, a new device uses one to ask who can give it an address.
 ## 4
-In real life: a network card sits inside your computer, a switch and a router are boxes with sockets, a modem connects to the provider's line and an access point has antennas or a flat radio case [3].
+In real life: a network card sits inside your computer. A switch and a router are boxes with sockets, a modem connects to the provider's line and an access point has antennas or a flat radio case [3].
 Why this matters so much: every design diagram draws these boxes, and each one limits what can pass and what can fail. That is, a wrong idea of a box leads to a wrong design.
-The simplest way to tell devices apart is to ask what they read. ==A hub reads nothing, a switch reads MAC addresses, a router reads IP addresses and a firewall reads addresses, ports and sometimes content.== In other words, the more a device reads, the smarter and busier it is.
+The simplest way to tell devices apart is to ask what they read. ==A hub reads nothing, a switch reads MAC addresses and a router reads IP addresses.== A firewall reads addresses, ports and sometimes content. In other words, the more a device reads, the smarter and busier it is.
 First, a network interface card (NIC) turns data into signals and back. It carries a MAC address given by its maker, although software can often change what is used [4].
 Second, a hub repeats every signal it receives out of every other port. It does not understand frames. All its ports share one collision domain (the area where signals can collide). For example, if two machines send together, both must try again. Hubs are now rare.
 Third, a switch reads the destination MAC address of each frame and sends it only to the right port. It learns which address is behind which port by reading the source address of arriving frames. That is, it builds its own table.
@@ -230,6 +230,7 @@ In other words, a backup that was never tried is only a hope.
   Port light on? > Reach the printer? > Reach the router? > Reach a public address? > Names resolve?
   how: Move right only when the answer is yes; stop at the first no.
   desc: Each question tests one more box. A dark light points to the cable or card. A silent printer points to the switch. A silent router points to the local link. A silent public address points to the modem, router or firewall. A failing name points to DNS. First, the order goes outward. Without it: you would guess. Takeaway: the first no names the suspect.
+Label cables and ports before a fault happens. That is, a clear label saves minutes when you must find one plug among many.
 ## 14
 Topology is the shape made by the connections. That is, it decides what one broken cable can cost.
 |Topology|Shape|Strength|Weakness|
@@ -239,7 +240,7 @@ Topology is the shape made by the connections. That is, it decides what one brok
 |Mesh|Many direct links|Survives failures|Costly and complex|
 |Tree|Stars joined in levels|Grows well|Upper links matter most|
 A physical topology is how cables run. A logical topology is how data moves. For example, a hub network looks like a star but behaves like a shared bus.
-==A star is easy to run but dies with its centre, so important networks add a second centre.== Large data centres use a two-level shape called spine and leaf, where every leaf switch connects to every spine switch.
+==A star is easy to run but dies with its centre, so important networks add a second centre.== Large data centres use a two-level shape called spine and leaf. Every leaf switch connects to every spine switch.
 In other words, redundancy (spare parts and paths) is bought with more links, and more links need rules to avoid loops.
 @star d11 | A star topology
   center: Switch
@@ -251,6 +252,7 @@ In other words, redundancy (spare parts and paths) is bought with more links, an
   Spine and leaf: every leaf to every spine; grows by adding boxes; equal hop count between servers
   how: Compare how each shape grows.
   desc: The left column links all switches directly. The right column links two layers. First, the mesh becomes unmanageable as it grows. Second, spine and leaf adds capacity in steps. Without it: large data centres would be uneven. Takeaway: choose a shape that can grow.
+Count the failures a shape can survive before you choose it. For example, a ring survives one cut cable, while two cuts split it.
 ## 15
 The word topology comes from the Greek topos, meaning place. That is, it is about how places are arranged and connected.
 A router routes, meaning it chooses a route. A switch switches a frame to the right port. A hub is the centre of a wheel. Modem is short for modulator-demodulator.
@@ -261,6 +263,7 @@ A router routes, meaning it chooses a route. A switch switches a frame to the ri
 |1997|First IEEE 802.11 wireless standard|IEEE [8]|
 The word firewall comes from building: a wall that stops a fire from spreading. In networking it stops trouble from spreading from one side to the other.
 Please verify exact dates in the listed sources.
+The name Ethernet and its design were presented by Metcalfe and Boggs in 1976 [7]. Wireless access points follow the 1997 IEEE 802.11 standard [8].
 ## 16
 Device failures at night usually take many services with them. That is, one box can be a shared dependency.
 |Failure|Blast radius|How you notice|Recovery|

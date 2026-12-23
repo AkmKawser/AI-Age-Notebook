@@ -58,6 +58,7 @@ To reach a provider service privately, use an endpoint, which keeps the traffic 
   User > Internet gateway > Load balancer > App server > Database
   how: Read from left to right.
   desc: A request enters through one door and moves inward. Each step is allowed by a rule. First, every hop is a choice you made. Without it: paths would exist that nobody planned. Takeaway: allow only the next step.
+What this is NOT: a private address range does not make a network safe. Routes and rules decide who can reach what.
 * Route gives a path, rules give permission. Public means a route to the gateway.
 ## 5
 Follow a private server that downloads an update. That is, see why it is reachable in one direction only.
@@ -230,6 +231,7 @@ The last two assertions are the negative cases: public HTTPS and a private datab
   Traffic through NAT to storage: High bill; Use a private endpoint
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
   desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, port open to 0.0.0.0/0 shows as "constant login attempts", and the answer is to narrow the source. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+Check the bill as well as the alerts. For example, a sudden rise in data charges can reveal traffic taking a path that nobody planned.
 ## 14
 Production networks add practices around the parts. That is, repeatable and observable.
 Define the network as code so that every change is reviewed and can be undone. For example, a reviewer can spot an open port before it exists.

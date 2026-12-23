@@ -236,6 +236,7 @@ The second and third assertions are the negative cases: a mapping without a loca
   Old addresses hard coded: Breaks after restart; Use service names
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
   desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, database port published to the world shows as "unexpected logins", and the answer is to remove the mapping. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+List the open ports of each host on a schedule. That is, compare the list with what you meant to publish and question every difference.
 ## 14
 Real clusters need more than connectivity. That is, they need rules, encryption and visibility.
 Start with a default-deny policy in each namespace and then add only the paths you drew. For example, allow the web pods to reach the database pods on one port, and allow name lookups, which are easy to forget.
@@ -257,6 +258,7 @@ Network namespaces arrived in the Linux kernel over several years in the 2000s, 
 |2017|Istio announced|Google, IBM, Lyft|
 Kubernetes chose a flat model in which every pod has an address, to avoid juggling port mappings. In other words, the design goal was to make pods behave like small hosts.
 Please verify dates in the listed sources before quoting them.
+For a longer treatment of cluster networking, see the book Kubernetes in Action [6]. In other words, read it after you have tried the small examples.
 ## 16
 Some faults are specific to this world. That is, prepare for them.
 |Failure|Why it happens|How you notice|What helps|

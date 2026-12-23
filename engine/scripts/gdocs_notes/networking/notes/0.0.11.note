@@ -48,7 +48,7 @@ A flag is a single bit that switches a behaviour on or off. For example, the DF 
 ## 4
 In real life: every packet your browser sends carries these fields, and the operating system fills them in without asking you [1].
 Why this matters so much: a tunnel adds bytes, so the usable size shrinks. If the sender does not learn of it, large transfers stall while small messages work. That is, the fault depends on size, which is why it is so confusing.
-The IPv4 header is usually 20 bytes and can grow to 60 with options [3]. ==The smallest IPv4 header is 20 bytes.== It contains the version, the header length, a traffic class byte, the total length, an identification number, flags and a fragment offset, the TTL, the protocol number, a checksum, and the source and destination addresses.
+The IPv4 header is usually 20 bytes and can grow to 60 with options [3]. ==The smallest IPv4 header is 20 bytes.== It contains the version, the header length, a traffic class byte and the total length. Next come an identification number, flags and a fragment offset. It ends with the TTL, protocol number, checksum and both addresses.
 The total length field is 16 bits, so a packet can be at most 65,535 bytes. In practice the link limits it far sooner. Ethernet's usual MTU is 1500 bytes.
 The TTL starts at a value such as 64 or 128. Each router lowers it by one. When it reaches zero the router drops the packet and may send an ICMP time exceeded message. ==TTL exists so that a routing loop cannot keep a packet alive for ever.==
 The protocol field says what follows: 1 for ICMP, 6 for TCP and 17 for UDP. In other words, it tells the receiver which program should handle the data.

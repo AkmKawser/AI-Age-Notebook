@@ -45,7 +45,7 @@ Learn the terms first. That is, they name the parts of large networks.
 An underlay is the real network that carries packets, and an overlay is a virtual one that runs inside it. For example, VXLAN is an overlay method.
 Oversubscription is the ratio of server capacity to upward capacity. In other words, 3 to 1 means the servers could ask for three times what the uplinks carry.
 ## 4
-In real life: a standard new data centre uses a spine-leaf design with routing all the way to the rack [2].
+In real life: a standard, new data centre today uses a spine-leaf design with routing all the way to the rack [2].
 Why this matters so much: applications made of many services send far more traffic between servers than to users. That is, the fabric decides their speed and reliability.
 In a spine-leaf fabric every leaf switch connects to every spine switch. Any server reaches any other server in another rack through leaf, spine and leaf, so the distance is the same for everyone. Capacity grows by adding spines, and the number of racks grows with the number of ports on the spines. ==Every leaf to every spine gives many equal paths of the same length.== Equal cost multipath (ECMP) lets the switches use all these paths. It hashes each flow's addresses and ports to choose one. Large operators often run a routing protocol, commonly BGP, on these switches, so that a failed link simply removes paths.
 On top of this underlay, VXLAN builds virtual networks. It wraps an Ethernet frame inside UDP, with a 24-bit identifier that allows about 16 million segments. ==The overlay moves tenants around without touching the physical wiring.== A control method such as EVPN can tell the switches which addresses live where.
@@ -229,6 +229,7 @@ The last assertion is an edge case: no devices means no waves. In a real tool yo
   Shared duct for two links: Both fail together; Verify physical diversity
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
   desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, wrong change pushed to all switches shows as "wide outage", and the answer is to stage changes, roll back. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+Keep a drawing of the fabric that matches reality. For example, a wrong port label can send an engineer to the healthy link during an outage.
 ## 14
 Operating at this scale depends on automation and measurement. That is, no one can configure thousands of devices by hand.
 Keep the intended configuration in version control and generate each device's settings from it. For example, a leaf's addresses come from its rack number, not from someone's memory.
