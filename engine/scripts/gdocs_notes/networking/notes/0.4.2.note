@@ -1,0 +1,339 @@
+TITLE: 0.4.2 Network Security: Firewalls, ACLs, VPN, IPsec, WireGuard and Zero Trust
+SUB: Networking, Intermediate. Deciding which traffic may pass, and protecting traffic that crosses places you do not control.
+## 1
+In real life: firewalls are physical appliances, software in your computer and rules in cloud services. VPNs are software on laptops, phones and gateways [1].
+A network that lets anything reach anything is easy to attack. That is, one weak machine gives an intruder a path to the rest.
+The first problem is exposure. For example, a database reachable from the whole Internet will be probed within minutes.
+The second problem is travel. People work from home and cafes, and their traffic crosses networks that the company does not control.
+The third problem is trust by location. In other words, older designs trusted anyone already inside the office network, so one stolen laptop or one infected machine could roam freely.
+Firewalls and access lists decide what may pass. A VPN protects traffic across untrusted networks. Zero Trust is the idea of checking every request, wherever it comes from. By this I mean that being inside proves nothing.
+==Allow only what is needed, protect it in transit and verify who is asking.== That is, three habits that work together.
+If you do not understand it, you will open ports to everyone to make something work, and leave them open.
+@cols d1 | Flat network and a controlled one
+  Flat: everything reaches everything; one breach spreads; inside is trusted; simple to set up
+  Controlled: only needed paths; breaches stay small; every request checked; needs care
+  how: Read each row across the two columns.
+  desc: The left column is convenient and risky. The right column takes work and limits damage. First, limits reduce what an intruder can do. Without it: one password could open everything. Takeaway: least access by default.
+## 2
+Think of an office building with a guard, door badges and a private corridor. That is, several layers protect the same people.
+First, the guard at the gate turns away strangers and lets in expected visitors. This is a firewall.
+Second, each floor has its own badge readers, so a visitor to the lobby cannot walk into the records room. These are access lists and segments.
+Third, staff at a distant site use a private tunnel to reach the office, which outsiders cannot look into. This is a VPN.
+Fourth, even inside, each sensitive room checks the badge again. For example, the server room asks for identity every time.
+In other words, one locked front door is not enough.
+@seq d2 | A visitor moving through the building
+  actors: Visitor; Gate guard; Records door
+  0>1 may I enter?
+  1>0 yes, lobby only
+  0>2 try records
+  2>0 refused, no right
+  how: Read from top to bottom.
+  desc: The guard admits the visitor. The records door checks again and refuses. First, admission is not permission for everything. Without it: the lobby pass would open all rooms. Takeaway: check at every important door.
+The analogy stops at one point. That is, network rules act on packets and identities at machine speed, not on faces.
+## 3
+Learn these words first, since rule screens use them [2]. That is, they name the controls.
+|Word|Plain meaning|Example|
+|Firewall|Filters traffic by rules|Block inbound by default|
+|ACL|Ordered list of allow and deny|Allow 443 from anywhere|
+|Stateful|Remembers connections|Allows replies|
+|DMZ|Zone for public servers|Web in front, data behind|
+|VPN|Private tunnel over a public network|Remote work|
+|IPsec|VPN protocol suite at the IP layer|Site to site|
+|WireGuard|Modern, small VPN protocol|Laptop to office|
+|NAT|Address rewriting|Not a security rule|
+|Zero Trust|Verify every request|Identity based|
+An inbound rule controls traffic coming toward a machine, and an outbound rule controls traffic leaving it.
+Default deny means that anything not explicitly allowed is refused. In other words, forgotten paths stay closed.
+## 4
+In real life: your home router blocks unsolicited incoming connections, your laptop has its own firewall and a cloud server has security rules [1].
+Why this matters so much: most intrusions start through something that was reachable and should not have been. A design that skips segmentation makes one mistake into a full breach. That is, network rules limit the blast radius.
+A packet filter looks at addresses, ports and protocol. A stateful firewall also tracks connections, so replies to an allowed request pass without a separate rule [3]. ==A stateful firewall allows the reply because it remembers the request.==
+Rules are read in order in many products, and the first match wins, so order matters. A final deny rule catches the rest.
+An application firewall looks inside web requests, while a network firewall works on addresses and ports.
+A VPN creates an encrypted tunnel. The original packet is wrapped in another packet for the trip and unwrapped at the other end. IPsec provides this at the IP layer, using a key exchange protocol (IKEv2) and encryption headers [4] [5]. WireGuard is a newer protocol with a small design, using public keys and UDP [6]. ==A VPN protects the path between two points, not the machines at either end.==
+TLS also encrypts, but it protects one application's connection, while a VPN carries all traffic between two points.
+Zero Trust drops the assumption that the inside is safe. Each access is checked against identity, device health and policy, and granted with the least privilege [7].
+What this is NOT: NAT is not a firewall. It rewrites addresses, and a real rule is still needed.
+@seq d3 | A stateful firewall allowing a reply
+  actors: Laptop; Firewall; Web server
+  0>2 request to port 443
+  1>1 record the connection
+  2>0 reply passes, matches record
+  2>0 new inbound attempt blocked
+  how: Read from top to bottom.
+  desc: The firewall notes the outgoing request. The reply is allowed. A new connection from outside is refused. First, state separates replies from attacks. Without it: you would need broad inbound rules. Takeaway: allow out, remember, block strangers.
+@layers d4 | Zones in a simple design
+  Internet: anyone
+  Public zone: load balancer; web servers
+  Private zone: application servers
+  Data zone: database; backups
+  how: Read from top to bottom.
+  desc: Each zone accepts traffic only from the zone above on chosen ports. First, the data zone never talks to the Internet. Without it: a web flaw could reach the database directly. Takeaway: segment by sensitivity.
+* Deny by default, segment, tunnel what crosses untrusted paths and verify each request.
+## 5
+We now grow a company from one office to a Zero Trust design. That is, each step closes a gap.
+Stage 1: a single router blocks inbound traffic for the office.
+Stage 2: servers move to the cloud with security rules that allow only web ports.
+Stage 3: the database is placed in a private zone.
+@flow d5 | Stages 1 to 3, from one router to zones
+  Block inbound > Cloud rules > Private database > Fewer exposed ports
+  how: Follow from left to right.
+  desc: The office router blocks strangers. Cloud rules allow only needed ports. The database is hidden. First, fewer open ports means fewer targets. Without it: every service would be public. Takeaway: expose only the front.
+Stage 4: staff work remotely through a VPN.
+Stage 5: access to each application is checked by identity and device, instead of trusting the whole network.
+@flow d6 | Stages 4 and 5, remote work and Zero Trust
+  VPN for staff > Broad network access > Identity per app > Device checks > Least privilege
+  how: Read left to right.
+  desc: A VPN joins staff to the network. That can give too much. Access moves to individual applications. Devices are checked. Rights are narrow. First, joining a network should not open everything. Without it: one stolen laptop would reach all systems. Takeaway: grant per application.
+In other words, control moves from the edge of the network to each request.
+## 6
+Network security is part of infrastructure and identity design. That is, draw it before building.
+|Design level|What matters|Example question|
+|Requirements|Compliance and threats|What data is sensitive?|
+|High-level design (current focus)|Zones and entry points|What faces the Internet?|
+|Application architecture|Authentication|Who may call this service?|
+|Low-level design|Rules and keys|Which ports, from where?|
+Cloud providers offer security groups attached to resources and network access lists attached to subnets. For example, the two behave differently, and one is usually stateful while the other is not, so read the provider's documentation.
+Write rules as code and review them like code. In other words, a change to a firewall deserves the same care as a change to software.
+Keep an inventory of every public entry point.
+## 7
+These are the parts of a protected network [2]. That is, each has a task.
+|Part|What it is|Its job|If it is wrong|
+|Firewall rule|Allow or deny entry|Filter|Exposed or broken service|
+|Segment|Separate network|Limit spread|Lateral movement|
+|VPN gateway|Tunnel end|Protect remote traffic|No access or leak|
+|Identity provider|Proves users|Decide access|Wrong people get in|
+|Logging|Record of allowed and denied|Detect trouble|Attacks unseen|
+|Keys|Secrets for tunnels|Authenticate|Impersonation|
+Logs of denied traffic show probing, and logs of allowed traffic show what actually happened. That is, keep both, within privacy rules.
+Keys need rotation and careful storage. In other words, a leaked VPN key is an open door until it is removed.
+@star d7 | What a firewall rule names
+  center: Rule
+  leaves: Direction; Source; Destination; Port; Protocol; Action
+  how: Start in the middle and read each spoke.
+  desc: A rule says which way, from where, to where, on which port, using which protocol and whether to allow or deny. First, a wide source is the most common mistake. Without it: you might open a port to the world. Takeaway: narrow the source.
+@photo p1 | A real firewall appliance
+  firewall
+  how: Look at the network sockets on the front or back.
+  desc: An appliance like this sits between networks and applies rules to the traffic crossing it. First, many firewalls are software, but the job is the same. Second, it has ports for the sides it separates. Without it: nothing would filter at that boundary. Takeaway: a boundary needs a filter.
+## 8
+Follow a developer connecting to a private database. That is, see the path.
+|Word you need|Meaning in this example|
+|Jump host|A controlled entry machine|
+|Tunnel|A protected path inside another|
+Step 1: the database has no public address.
+Step 2: the developer connects the VPN, which proves identity.
+Step 3: the VPN places the developer in a zone that may reach only the bastion, the controlled entry machine.
+Step 4: from there the developer connects to the database with its own login.
+Step 5: every step is logged. ==No single credential opens the whole path.== That is, the VPN, the host and the database each check.
+For example, a stolen VPN key alone still cannot read the data.
+@seq d8 | Reaching a private database
+  actors: Developer; VPN and jump host; Database
+  0>1 connect with identity
+  1>2 allowed only to database port
+  2>1 ask for database login
+  0>2 log in, query
+  how: Read from top to bottom.
+  desc: The developer proves identity to the gateway. The gateway permits a narrow path. The database asks for its own login. First, layers add up. Without it: the database would rely on one secret. Takeaway: defend in depth.
+## 9
+A team opens a database to the Internet to fix a connection problem and is scanned within hours. That is, a common shortcut.
+|Word you need|Meaning in this example|
+|Source range|Which addresses may connect|
+|0.0.0.0/0|Everyone|
+Step 1: an application could not reach the database.
+Step 2: someone added a rule allowing port 5432 from anywhere.
+Step 3: scanners found it and began guessing passwords.
+Step 4: the team removes the rule, allows only the application's security group and rotates the passwords.
+Step 5: they add a check that fails the deployment if a data port is open to everyone.
+Without it: the next quick fix repeats the mistake. With it: the rule is caught.
+What to notice: First, the real problem was the wrong source, not the closed port; that is, fix the cause. Second, assume exposure if it was open; in other words, rotate secrets and read logs. Third, automate the check; by this I mean that people forget.
+A short deadline is the usual reason for such a rule.
+@flow d9 | Repairing an exposed database
+  Close the rule > Allow only the app > Rotate passwords > Read logs > Add a check
+  how: Read from left to right.
+  desc: Stop access first. Restore only what is needed. Change secrets. Look for harm. Prevent a repeat. First, closing comes before investigating. Without it: the attack goes on while you read. Takeaway: close, restore, rotate, verify.
+## 10
+You meet these controls in homes, offices and clouds. That is, the same ideas return.
+|Situation|Control|Watch for|
+|Home network|Router firewall|Port forwarding left open|
+|Cloud servers|Security groups|Wide source ranges|
+|Office to office|IPsec tunnel|Matching settings|
+|Remote staff|VPN or identity proxy|Shared accounts|
+|Service to service|Mutual TLS and policy|Unused rules|
+Site to site tunnels need both ends to agree on algorithms and address ranges. For example, overlapping ranges cause silent routing trouble.
+A VPN that routes all traffic through the company affects speed. In other words, split tunnelling sends only company traffic through it, which is faster but less watched.
+Review rules on a schedule and delete those no one uses.
+## 11
+Inside a firewall, each packet is matched against rules and a connection table. That is, the order of work matters.
+First, the packet is checked against the table of known connections.
+Second, a new connection is compared with the rules in order, or with the most specific match, depending on the product.
+Third, an allowed connection is added to the table with a timeout.
+Fourth, NAT rules may rewrite addresses before or after filtering.
+Fifth, the decision is counted and often logged.
+==The connection table has a size limit, so floods of new connections can fill it.== That is, the firewall itself can be the target.
+For example, a flood of half-open connections can stop new users while the servers are idle.
+@flow d10 | Inside a stateful firewall
+  Packet arrives > Known connection? > Match rules > Record it > Allow or drop
+  how: Read from left to right.
+  desc: Known traffic passes quickly. New traffic is checked against rules and recorded. Everything else is dropped. First, the table speeds the common case. Without it: every packet would be checked against all rules. Takeaway: remember what you allowed.
+@cols d11 | IPsec and WireGuard side by side
+  IPsec: long established; many options; common in appliances; setup can be involved
+  WireGuard: newer; small design; public key based; simple configuration
+  how: Compare the two columns.
+  desc: Both encrypt traffic between peers. The left is widely supported. The right is simpler to configure. First, choose by what both ends support. Without it: you might pick a protocol the other side lacks. Takeaway: interoperability decides.
+## 12
+A small model of an ordered access list shows first match and default deny. That is, it is for learning, not for protecting anything.
+```
+# acl_demo.py
+import ipaddress
+
+RULES = [
+    ("allow", "203.0.113.0/24", 22),
+    ("allow", "0.0.0.0/0", 443),
+    ("deny", "0.0.0.0/0", None),
+]
+
+def decide(source, port):
+    ip = ipaddress.ip_address(source)
+    for action, block, rule_port in RULES:
+        if ip in ipaddress.ip_network(block) and rule_port in (None, port):
+            return action
+    return "deny"
+
+print(decide("203.0.113.9", 22))
+print(decide("198.51.100.7", 22))
+print(decide("198.51.100.7", 443))
+print(decide("198.51.100.7", 5432))
+```
+Lines 4 to 8: SSH from one trusted block, web from anyone, and a final deny.
+Lines 10 to 15: the first matching rule decides, and nothing matching means deny.
+Lines 17 to 20: four tries that show each rule in action.
+Using it: run python acl_demo.py. It prints allow, deny, allow and deny.
+Move the final deny to the top and watch every request be refused, which shows why order matters.
+@flow d12 | How a request meets the list
+  Try rule one > Try rule two > Reach deny > Stop at first match
+  how: Read from left to right.
+  desc: Rules are tried in order. The first that fits ends the search. The final rule refuses the rest. First, order changes the meaning. Without it: a broad rule above could override a careful one. Takeaway: specific rules first.
+## 13
+Security controls fail quietly. That is, test them on purpose.
+|What goes wrong|What you see|Safe reaction|
+|Rule too wide|Nothing, until abused|Narrow the source|
+|Rule too narrow|Broken service|Add the exact path|
+|Stale access|Former staff still connect|Remove accounts and keys|
+|Shared VPN account|No accountability|One identity per person|
+|Trust in NAT|Unexpected exposure|Add real rules|
+==A rule that works is not necessarily a rule that is safe.== That is, test what is refused as well as what is allowed.
+Never test by scanning systems you do not own or have permission to test. Use your own lab or an agreed window.
+A test in your build can stop a dangerous rule before it is applied.
+```
+# test_rules.py
+DATA_PORTS = {3306, 5432, 6379, 27017}
+
+def is_dangerous(rule):
+    action, source, port = rule
+    return action == "allow" and source == "0.0.0.0/0" and port in DATA_PORTS
+
+assert is_dangerous(("allow", "0.0.0.0/0", 5432))
+assert not is_dangerous(("allow", "10.0.0.0/16", 5432))
+assert not is_dangerous(("deny", "0.0.0.0/0", 6379))
+assert not is_dangerous(("allow", "0.0.0.0/0", 443))
+print("data ports stay private")
+```
+The first assertion is the case that must be caught, and the others confirm that safe rules pass.
+## 14
+Larger organisations add layers of policy and identity. That is, the same principles at scale.
+Identity aware proxies put each internal application behind sign in, so no VPN is needed for that application [7].
+Microsegmentation gives each workload its own rules, often based on identity instead of addresses.
+Device posture checks ask whether the laptop is patched and encrypted before granting access.
+Short lived credentials replace long lived keys, so a leak expires by itself.
+==Zero Trust is a direction, not a product you can buy and switch on.== That is, it is built step by step, starting with the most sensitive systems.
+Intrusion detection watches traffic for suspicious patterns, while prevention systems can also block, at the risk of blocking good traffic.
+Plan how to get in if the identity system itself fails. For example, keep a sealed emergency account, watch its use and test it.
+Document the exceptions, because an exception nobody remembers becomes a hole.
+## 15
+A firewall is named after the wall that stops a fire from spreading between parts of a building. VPN means virtual private network: private without private cables.
+|Year|What happened|Who or source|
+|1988|The Morris worm shows how fast trouble spreads|Internet|
+|1998|IPsec architecture documented|RFC 2401|
+|2010|Zero Trust term popularised|J. Kindervag, Forrester|
+|2015|WireGuard first described|J. Donenfeld [6]|
+|2020|Zero Trust architecture guidance|NIST SP 800-207 [7]|
+Early firewalls only filtered by address and port. In other words, identity came into the decision later. Please verify years in the listed sources before quoting them.
+## 16
+Security failures can be silent for a long time. That is, watch and review.
+|Failure|Blast radius|How you notice|Recovery|
+|Open data port|Whole data set|Unusual logins|Close, rotate, investigate|
+|Firewall down|All traffic|No connectivity or no filtering|Failover, know the default|
+|VPN outage|Remote staff|Many tickets|Second gateway|
+|Leaked key|Network access|Odd source addresses|Revoke, reissue|
+|Full connection table|New users|Errors under load|Tune limits, filter floods|
+First, learn whether a failed firewall blocks or allows everything. Second, check what changed. Third, read allow and deny logs. Fourth, revoke doubtful access and keys.
+Alert on a new public rule.
+Keep a way to manage devices that does not depend on the path you are changing.
+## 17
+Beginners often trust the wrong things. That is, check these.
+|Mistake|Why it happens|What is true|
+|Inside the office is safe|It feels private|Treat it as untrusted|
+|A VPN makes a device safe|The tunnel is encrypted|An infected laptop brings its infection|
+|NAT protects me|Inbound is blocked by chance|It is not a policy|
+|One firewall is enough|It is at the edge|Threats move inside|
+|Changing the port hides it|Fewer guesses|Scanners try all ports|
+The second mistake lets malware into the company through a trusted tunnel. For example, the tunnel protects the traffic but not the sender.
+In other words, check the device as well as the path.
+Write down what each control protects against and what it does not.
+## 18
+Several neighbouring ideas are often confused. That is, compare them.
+|Term|What it is|Difference|
+|Proxy|Acts on behalf of a client|Application level relay|
+|IDS and IPS|Detects or blocks attacks|Looks for patterns|
+|WAF|Filters web requests|Understands HTTP|
+|DMZ|Zone for exposed services|A design, not a device|
+|SASE|Cloud delivered network security|Combines several functions|
+A WAF understands web requests, while a network firewall sees only addresses and ports. That is, a login attack over port 443 passes a network rule and may need the WAF.
+For example, both can sit in front of one application. In other words, each layer covers what the other cannot.
+A proxy can also be a place to check identity.
+## 19
+Choose controls by the sensitivity of what you protect. That is, more for more valuable assets.
+|Situation|Choice|Price|
+|Small public site|Default deny, only web ports|Little effort|
+|Database|Private zone, narrow rules|Access path to design|
+|Remote staff|VPN or identity proxy|Management|
+|Office to office|Site to site tunnel|Two ends to maintain|
+|High sensitivity|Zero Trust, device checks, logs|Ongoing work|
+The sensible default is deny, then allow each needed path with a narrow source. In other words, write the reason next to every rule.
+A rule without a reason is a candidate for removal.
+Review access when people change roles.
+Test the recovery path for a locked-out administrator.
+## 20
+Interviewers ask how you would secure a system. That is, speak in layers.
+|Question|Answer|
+|What is a stateful firewall?|It tracks connections and allows replies|
+|Where does the database go?|A private zone with narrow access|
+|VPN or TLS?|VPN carries all traffic, TLS one connection|
+|What is Zero Trust?|Verify every request, assume breach|
+|Is NAT a firewall?|No|
+|How do you limit a breach?|Segment and give least privilege|
+A strong answer starts from what is exposed, then the zones, then identity and logging.
+For example, list the public entry points first, explain the path to the data and say who may use it.
+Then state what you would monitor and how you would respond to a leaked key or a new open port.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|What does default deny mean?|Refuse what is not allowed|
+|What does stateful add?|Memory of connections|
+|What does a VPN protect?|Traffic between two points|
+|Which idea trusts no location?|Zero Trust|
+|What should a database never face?|The whole Internet|
+|What is the first step after exposure?|Close the rule, then rotate|
+If one answer was hard, reread step 4. In other words, draw the zones and write one rule for each arrow.
+As a practice task, run the list model and then add a rule that allows the database port from one block only. Predict the result for two addresses.
+Also run the rule test with a new dangerous example.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] W. Stallings, Network Security Essentials, 6th edition, Pearson, 2017.
+- [2] NIST SP 800-41 Revision 1, Guidelines on Firewalls and Firewall Policy, 2009.
+- [3] W. R. Cheswick, S. M. Bellovin and A. D. Rubin, Firewalls and Internet Security, 2nd edition, Addison-Wesley, 2003.
+- [4] RFC 4301, Security Architecture for the Internet Protocol, 2005.
+- [5] RFC 7296, Internet Key Exchange Protocol Version 2, 2014.
+- [6] J. A. Donenfeld, WireGuard: Next Generation Kernel Network Tunnel, NDSS, 2017.
+- [7] NIST SP 800-207, Zero Trust Architecture, 2020.
