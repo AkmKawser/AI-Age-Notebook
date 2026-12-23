@@ -84,8 +84,9 @@ def seq(lines):
     xs = [130 + i * 740 / max(1, n - 1) for i in range(n)]
     gap = min(70, 350 // len(msgs))
     out = ""
+    end = 185 + (len(msgs) - 1) * gap + 24  # the lifelines stop just under the last message (Rule 116)
     for i, a in enumerate(actors):
-        out += f'<line x1="{xs[i]}" y1="152" x2="{xs[i]}" y2="525" stroke="#2F6690" stroke-width="1.6"/>'
+        out += f'<line x1="{xs[i]}" y1="152" x2="{xs[i]}" y2="{end}" stroke="#2F6690" stroke-width="1.6"/>'
         out += box(xs[i], 100, a, min(230, 700 // n + 30), 96, *COL[i % 5])
     for k, (a, b, label) in enumerate(msgs):
         y, a, b = 185 + k * gap, int(a), int(b)

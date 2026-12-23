@@ -183,8 +183,8 @@ D["d10_inside"] = (
 
 D["d11_code"] = (
     box(220, 120, "client.py", 200, 62, BLUE, "#EFF6FF") + box(780, 120, "server.py", 200, 62, GREEN, "#F0FDF4") +
-    '<line x1="220" y1="152" x2="220" y2="500" stroke="#CBD5E1" stroke-width="3" stroke-dasharray="7 7"/>'
-    '<line x1="780" y1="152" x2="780" y2="500" stroke="#CBD5E1" stroke-width="3" stroke-dasharray="7 7"/>' +
+    '<line x1="220" y1="152" x2="220" y2="472" stroke="#CBD5E1" stroke-width="3" stroke-dasharray="7 7"/>'
+    '<line x1="780" y1="152" x2="780" y2="472" stroke="#CBD5E1" stroke-width="3" stroke-dasharray="7 7"/>' +
     arr(230, 210, 770, 210, "connect", 1, color=BLUE) + arr(230, 290, 770, 290, "send: hello", 2, color=BLUE) +
     arr(770, 370, 230, 370, "reply: HELLO", 3, color=GREEN) + arr(230, 450, 770, 450, "close", 4),
     "The conversation between the two small programs",
