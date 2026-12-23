@@ -6520,3 +6520,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: Start writing.
 - **Agentic Log**: Read all of chat/universal_rules.md. Added full_lib.py, note_0_0_1.py and note_0_0_1_text.py in engine/scripts/gdocs_notes/networking. The note passed watch_rules_gate.py (22 steps, 15 diagrams). Published as a new Google Doc (1KXR1jxZLFJMfjCq8I-yX89Ogbc5qLt5FYb7oZgRpAYY), checked the exported PDF (34 landscape pages) and added six yellow highlights.
 - **Agent Response**: Shared the doc for approval before writing the other 29 notes.
+
+### 2026-12-23 — Alex Xu diagram style and a ledger for every rule
+- **User Request**: Asked whether the Alex Xu diagram pattern was followed and why the gate missed it; said every rule must be checked; asked to study the book and take over the diagram script.
+- **Agentic Log**: Viewed figure pages of the book in Drive. Restyled `engine/scripts/alex_xu_diagrams.py` to match and added missing shapes (slot queue, token stack, table card, plain box, tree node, annotation). Added `engine/scripts/rules_checklist.py` (one entry per rule plus deep content checks) and wired it into `watch_rules_gate.py`. Ran the deep checks on 31 built notes.
+- **Agent Response**: Sample sheet of note 0.9 sent for approval. The new checks fail on the built notes (diagrams in steps 13 and 14, citations, step 15 name, long sentences, software/hardware opening); fixes, rebuild and republish are still to do.
