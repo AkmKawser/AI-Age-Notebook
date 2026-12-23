@@ -1,0 +1,319 @@
+TITLE: 0.8 Virtual and Container Networking: Namespaces, Bridges, Docker, Kubernetes and Service Mesh
+SUB: Networking, Advanced. How programs on one machine get their own networks and still reach each other.
+## 1
+In real life: a single server may run dozens of containers, each with what looks like its own network card [1].
+A container is a group of processes that is isolated from others while sharing the same operating system kernel. That is, it is not a separate computer.
+The first problem is collision. For example, two web applications on one machine both want port 80, and only one can have it.
+The second problem is reach. In other words, containers must talk to each other and to the outside world although none has a physical cable.
+The third problem is change, because containers are created and destroyed all day and their addresses move with them.
+The answer is to build networking in software: private network stacks, virtual cables, virtual switches and rules that rewrite addresses. By this I mean the same ideas as physical networks, made of kernel features.
+==A container network is an ordinary network built from software parts.== That is, addresses, routes and switches still apply.
+Without it, every service would fight for ports and the machine could run only one of each. With it, each service gets its own address space and can be moved or replaced without editing its neighbours.
+The price is a new layer to understand, and faults can now hide inside one machine.
+@cols d1 | Shared and separate networking
+  One shared network: one port 80; services see each other; one address; easy but crowded
+  Separate networks: each has port 80; isolated by default; own address; needs wiring
+  how: Read each row across the two columns.
+  desc: The left side shares everything. The right side gives each service its own stack. First, separation removes port collisions. Without it: you would renumber every service by hand. Takeaway: isolate first, then connect on purpose.
+## 2
+Think of rented rooms inside one house. That is, each tenant has a private room but the building has one front door.
+First, every room has its own door number. This is the private address of a container.
+Second, a hallway connects the rooms. This is the virtual bridge.
+Third, a doorman at the front forwards visitors to the right room. This is port publishing.
+Fourth, when a tenant goes out, the street sees only the house address. This is source address translation.
+For example, two tenants can both label a shelf "1", because the labels live inside their own rooms.
+In other words, inner names never clash and the front door does the translation.
+@star d2 | The house and its rooms
+  center: Hallway
+  leaves: Room A; Room B; Room C; Front door
+  how: Start in the middle and read each spoke.
+  desc: Every room connects to the hallway. The front door leads outside. First, tenants meet through the hallway. Without it: rooms could not talk to each other. Takeaway: one shared corridor, private rooms.
+The analogy stops at one point. That is, a room is built with walls, while container isolation is made by the kernel, so a kernel flaw could let one tenant through.
+## 3
+Learn the building blocks by name. That is, each is a kernel feature or a small program.
+|Part|Plain meaning|Physical cousin|
+|Network namespace|A private network stack|A separate computer's networking|
+|veth pair|Two linked virtual interfaces|A cable with two ends|
+|Bridge|A virtual switch|An Ethernet switch|
+|NAT rule|Rewrites addresses|A home router|
+|Overlay|Network carried inside another|A tunnel|
+|CNI plugin|Sets up pod networking|An installer|
+A namespace is the main idea: it has its own interfaces, addresses, routes and firewall rules. For example, a new one starts with only a loopback interface that is switched off.
+CNI stands for Container Network Interface (a standard for plugins that connect containers). In other words, Kubernetes asks a plugin to do the wiring.
+## 4
+In real life: engineers inspect these parts with ip and nsenter when a container cannot reach the network [2].
+Why this matters so much: most "the app cannot connect" faults in containers are about which network the program is really in. That is, localhost inside a container means the container itself, not the host machine.
+The wiring works in steps. The runtime creates a network namespace for the container. It creates a veth pair, puts one end inside the namespace and names it eth0, and attaches the other end to a bridge on the host. It gives the inside end an address from a private range and sets the bridge address as the default gateway. ==The veth pair is the cable between the private world and the host.== For traffic going outside, a NAT rule rewrites the private source address to the host address, and the reply is translated back. For traffic coming in, you publish a port, and a rule forwards a host port to a container port.
+Docker's default network is such a bridge. On a user-defined bridge, containers can find each other by name through Docker's built-in name server, while on the default bridge they generally cannot [3].
+The host network mode removes the separation: the container uses the host's stack directly, which is fast and gives up isolation.
+==Containers on the same bridge talk directly; containers on different bridges do not unless something routes between them.== That is, network membership is an access control.
+What this is NOT: publishing a port is not the same as securing it. A published port may be reachable from anywhere the host is.
+@layers d3 | The parts from inside to outside
+  Container: eth0; private address; routes
+  Link: veth pair
+  Host: bridge; NAT rules; firewall
+  Outside: host card; physical network
+  how: Read from top to bottom.
+  desc: A packet leaves the container, crosses the veth pair and reaches the bridge. NAT happens before the host card. First, each row is a place to test. Without it: you would guess where packets stop. Takeaway: follow the packet row by row.
+@flow d4 | Outbound traffic from a container
+  App > eth0 > veth pair > Bridge > NAT rule > Physical card
+  how: Read from left to right.
+  desc: The packet moves step by step to the card. The source address changes at the NAT rule. First, the outside sees the host address. Without it: replies to a private address could not return. Takeaway: translate on the way out.
+* Namespace for separation, veth for a cable, bridge for a switch, NAT for the outside.
+## 5
+Follow a request between two containers on one host. That is, watch where it goes.
+Stage 1: the web container looks up the name "db".
+Stage 2: the name server answers with the database container's private address.
+Stage 3: the web container sends the packet to its eth0.
+@seq d5 | Name lookup and connection
+  actors: Web; Name server; Database
+  0>1 where is db?
+  1>0 172.18.0.3
+  0>2 connect to port 5432
+  2>0 reply
+  how: Read from top to bottom.
+  desc: The name gives the address. The connection goes straight across the bridge. First, the name stays when the address changes. Without it: you would hard code addresses. Takeaway: refer by name.
+Stage 4: the packet crosses the veth pair to the bridge.
+Stage 5: the bridge forwards it to the database's veth pair, and the reply returns the same way.
+No NAT is needed, since both ends are on the same private network. For example, the database never has to publish a port to the outside world.
+In other words, only the web service needs to be exposed.
+@flow d6 | Stages 4 and 5 across the bridge
+  Web veth > Bridge > Database veth > Reply returns
+  how: Read left to right.
+  desc: The bridge behaves like a switch between two ports. No translation happens. First, internal traffic stays inside. Without it: the database would be exposed for no reason. Takeaway: keep private services unpublished.
+## 6
+The same choices appear at different design levels. That is, decide on purpose.
+|Design level|What matters|Example question|
+|Requirements|Who may talk to whom|Can the web reach the database only?|
+|High-level design|Service boundaries|Which services share a network?|
+|Platform design (current focus)|Network model and plugin|Bridge, host or overlay?|
+|Operations|Visibility and faults|Where do we capture packets?|
+Put services that must talk on a shared network and keep others apart. For example, a proxy may join both a public and a private network.
+A good design draws the allowed paths before choosing a tool. In other words, the rules come first and the plugin follows.
+Keep the number of published ports small.
+## 7
+These are the parts of a Kubernetes network. That is, a pod is the smallest unit that holds an address.
+|Part|What it is|Its job|If missing|
+|Pod|One or more containers sharing a network|Run a service copy|Nothing to reach|
+|Service|A stable name and address|Point to healthy pods|Clients chase moving pods|
+|kube-proxy or replacement|Rules on each node|Spread traffic to pods|Service address does nothing|
+|Cluster DNS|Names for services|Find by name|Hard coded addresses|
+|Network policy|Allow rules between pods|Limit access|Everything can talk|
+|Ingress or gateway|Entry from outside|Route web requests|No public path|
+The Kubernetes model says every pod gets its own address and pods can reach each other without NAT [4]. That is, containers inside one pod share that address and talk over localhost.
+By default, if no network policy selects a pod, all traffic is allowed. In other words, isolation in Kubernetes must be written by you, and the plugin in use must support it.
+@layers d7 | From outside to a pod
+  Entry: ingress or gateway
+  Stable address: service
+  Workers: pod; pod; pod
+  Wiring: CNI plugin on each node
+  how: Read from top to bottom.
+  desc: Outside requests enter at the top. The service picks a pod. The plugin carries packets between nodes. First, clients use the stable layer. Without it: every restart would break clients. Takeaway: address the service, not the pod.
+@photo p1 | A real data centre rack, where the machines that host containers live
+  server
+  how: Notice the stacked servers and cables.
+  desc: Each box in a rack like this can run many containers, each with virtual networking inside. First, the physical network still carries the traffic between boxes. Without it: the virtual network would stop at one machine. Takeaway: software networks ride on real cables.
+## 8
+Walk through publishing a port. That is, make a service reachable.
+|Word you need|Meaning in this example|
+|Host port|Port on the machine|
+|Container port|Port inside the container|
+Step 1: a web server inside the container listens on port 80 on all its addresses.
+Step 2: you start it with host port 8080 mapped to container port 80.
+Step 3: a browser sends a request to the host on port 8080.
+Step 4: a rule rewrites the destination to the container's private address and port 80.
+Step 5: the reply is translated back, so the browser only ever sees the host and port 8080. ==The program must listen on an address that is reachable from the bridge, not only on 127.0.0.1.== That is the most common reason a published port seems dead.
+For example, a development server that binds to localhost inside the container answers its own requests and nobody else's.
+To publish only to the local machine, bind the host side to 127.0.0.1 in the mapping.
+@seq d8 | Port publishing
+  actors: Browser; Host; Container
+  0>1 request to host port 8080
+  1>2 rewritten to port 80
+  2>1 reply
+  1>0 reply from port 8080
+  how: Read from top to bottom.
+  desc: The host translates in both directions. The browser never sees the private address. First, the mapping is one rule. Without it: outsiders could not reach the private address. Takeaway: publish on purpose.
+## 9
+A team runs services on several machines. That is, a bridge on one host is not enough.
+|Word you need|Meaning in this example|
+|Node|A machine in the cluster|
+|Overlay|Packets wrapped inside packets|
+Step 1: pod A on node 1 wants pod B on node 2.
+Step 2: the plugin knows that pod B lives on node 2.
+Step 3: with an overlay such as VXLAN, node 1 wraps the packet in a UDP packet addressed to node 2.
+Step 4: node 2 unwraps it and delivers it to pod B.
+Step 5: without an overlay, the plugin instead teaches the network routes to each node's pod range.
+What to notice: First, the overlay works on almost any network but adds header bytes; that is, the usable size of a packet shrinks. Second, routed designs avoid wrapping but need the underlying network to carry the routes. Third, in both, the pod sees plain addressing; in other words, the difference is hidden from the application.
+VXLAN adds about 50 bytes of headers on IPv4 [5]. So an inner packet size of about 1450 is typical when the physical network allows 1500.
+Without the smaller setting, large responses can stall while small ones succeed. With it, the wrapped packet still fits.
+@flow d9 | Overlay between two nodes
+  Pod A > Node 1 wraps > Physical network > Node 2 unwraps > Pod B
+  how: Read from left to right.
+  desc: The inner packet is hidden in an outer one. Only the nodes see the outer header. First, the physical network carries node addresses only. Without it: it would need to learn every pod. Takeaway: wrap to hide the churn.
+## 10
+You meet these patterns again and again. That is, know the symptoms.
+|Symptom|Likely cause|Test|
+|Works inside, not from host|App binds to localhost|Check listening address|
+|Name not found|Not on the same network|List network members|
+|Small requests work, large stall|Overlay packet size|Lower the MTU|
+|Some pods unreachable|Node route or plugin fault|Compare nodes|
+|Connection refused after policy|Rule blocks it|Read the policy|
+A test from inside the container is often quicker than guessing. For example, run a name lookup and a connection test from the same namespace.
+In other words, test from where the failing program actually sits.
+Write down which network each service should join. Keep that list next to the deployment files so that it stays current.
+## 11
+Under the hood, the kernel does the work. That is, containers add no network magic of their own.
+First, a namespace keeps separate tables for interfaces, routes and firewall rules.
+Second, the bridge learns which address sits behind which port, as a switch does.
+Third, the netfilter system (the kernel's packet filtering hooks) applies NAT and filtering, through tools such as iptables or nftables.
+Fourth, connection tracking remembers translations, so replies are rewritten correctly.
+Fifth, some plugins use eBPF programs (small verified programs run inside the kernel) to replace long rule lists with faster lookups.
+==Connection tracking has a table with a limit.== That is, a very busy node can drop new connections when it fills.
+For example, a flood of short connections can exhaust it although CPU and memory look fine.
+@flow d10 | How the kernel handles a translated packet
+  Packet arrives > Netfilter hook > NAT rule > Connection tracked > Forwarded
+  how: Read from left to right.
+  desc: Each step happens inside the kernel. Tracking is what makes replies work. First, the first packet creates the entry. Without it: replies would not be translated back. Takeaway: state lives in the node.
+@cols d11 | Sidecar proxy and no proxy
+  Without mesh: application handles retries and encryption; simple; uneven between teams
+  With mesh: a proxy beside each service handles them; consistent; extra latency and resources
+  how: Compare the two columns.
+  desc: A mesh moves cross-cutting work out of the code. It costs extra hops. First, the benefit grows with the number of services. Without it: each team repeats the same work. Takeaway: add a mesh when the need is real.
+## 12
+A small program chooses a pod address for a service in the way a simple balancer might. That is, it shows the idea, not the real kernel rules.
+```
+# service_demo.py
+import itertools
+
+class Service:
+    def __init__(self, pods):
+        self.ready = [ip for ip, ok in pods if ok]
+        self.cycle = itertools.cycle(self.ready)
+
+    def pick(self):
+        if not self.ready:
+            raise RuntimeError("no ready pods")
+        return next(self.cycle)
+
+web = Service([("10.0.1.5", True), ("10.0.2.7", False), ("10.0.3.9", True)])
+print([web.pick() for _ in range(4)])
+```
+Lines 4 to 7: the service keeps only ready pods.
+Lines 9 to 12: each call returns the next one, and an empty list is an error.
+Lines 14 to 15: the unready pod is never chosen.
+Using it: run python service_demo.py. It alternates between the two ready addresses. Real kube-proxy modes choose differently, often at random, so do not rely on a strict order.
+@flow d12 | What the service does
+  List pods > Keep ready ones > Pick one > Send request
+  how: Read from left to right.
+  desc: Readiness decides membership. The choice spreads load. First, unready pods get no traffic. Without it: users would hit a starting process. Takeaway: a health check guards the list.
+## 13
+Things go wrong in predictable places. That is, design for these.
+|What goes wrong|What you see|Safe reaction|
+|Database port published to the world|Unexpected logins|Remove the mapping|
+|No network policy|Any pod reaches any pod|Start with default deny|
+|Address ranges overlap the office network|Some hosts unreachable|Pick a different range|
+|Name server overloaded|Slow or failed lookups|Cache and scale it|
+|Old addresses hard coded|Breaks after restart|Use service names|
+==A published port can be opened on the host even when you expect the host firewall to block it.== That is, check the real exposure from another machine, because Docker manages its own firewall rules [3].
+Privileged containers and host networking remove protections, so use them only with a clear reason. In other words, ask what the container could do if it were taken over.
+A check in the build can stop risky settings.
+```
+# test_exposure.py
+def public_ports(mappings):
+    return [m for m in mappings if not m.startswith("127.0.0.1:")]
+
+assert public_ports(["127.0.0.1:5432:5432"]) == []
+assert public_ports(["5432:5432"]) == ["5432:5432"]
+assert public_ports(["0.0.0.0:80:80", "127.0.0.1:9000:9000"]) == ["0.0.0.0:80:80"]
+print("exposure check holds")
+```
+The second and third assertions are the negative cases: a mapping without a local address counts as public. Run the check on every change to the deployment files, so that a risky mapping is noticed before it reaches a real machine. Review the exceptions with the team now and then, because a port opened for a short test is easily forgotten and may stay open for months without anybody looking at it again or remembering why it was added.
+## 14
+Real clusters need more than connectivity. That is, they need rules, encryption and visibility.
+Start with a default-deny policy in each namespace and then add only the paths you drew. For example, allow the web pods to reach the database pods on one port, and allow name lookups, which are easy to forget.
+A service mesh can add mutual TLS (both sides prove their identity with certificates), retries and request tracing without changing application code. It also adds proxies to run, upgrade and debug, so a small system often does better without one.
+Flow logs and capture tools that understand pod names save hours, since addresses alone change too often to read.
+==A policy you never test may not be enforced.== That is, try a forbidden connection on purpose and watch it fail.
+Some plugins ignore network policy completely, so confirm that yours enforces it before you rely on it.
+Plan address ranges for pods and services early, because changing them later is disruptive. Leave room for more nodes and keep them clear of the ranges your office and cloud networks already use. Record the choice where the whole team can find it.
+## 15
+Network namespaces arrived in the Linux kernel over several years in the 2000s, and containers built on them. That is, the pieces existed before the popular tools.
+|Year|What happened|Who or source|
+|2007|veth devices appear in Linux|Kernel developers|
+|2013|Docker released|Docker, Inc.|
+|2014|Kubernetes announced|Google|
+|2017|Istio announced|Google, IBM, Lyft|
+Kubernetes chose a flat model in which every pod has an address, to avoid juggling port mappings. In other words, the design goal was to make pods behave like small hosts.
+Please verify dates in the listed sources before quoting them.
+## 16
+Some faults are specific to this world. That is, prepare for them.
+|Failure|Why it happens|How you notice|What helps|
+|Connection table full|Many short connections|New ones drop|Raise limit, reuse connections|
+|Stale endpoint|Pod gone, rule not yet updated|Brief errors on deploy|Retries and graceful shutdown|
+|DNS timeouts|Lookup bursts|Slow first request|Local caching|
+|MTU mismatch|Overlay headers|Hangs on large data|Set the inner MTU|
+|Plugin upgrade|Wiring restarts|Node-wide outage|Upgrade one node first|
+First, check whether one node or all are affected. Second, compare a healthy and a failing pod. Third, capture inside the namespace. Fourth, change one thing and watch.
+Keep a small debug image ready with the tools you need, so that you do not have to install them during an incident. Agree who may run it.
+## 17
+Beginners fall into a few traps. That is, check yourself.
+|Mistake|Why it happens|What is true|
+|localhost reaches the host|It looks like one machine|It means the container itself|
+|Container address is stable|It worked today|It changes on recreation|
+|Publishing equals securing|It is only a mapping|It may expose widely|
+|Policies apply by default|Cluster sounds private|Default is allow|
+|A mesh fixes bad design|It adds features|It adds another layer|
+To reach a service on the host from a container, use the host's address as the platform provides it, not localhost. For example, Docker Desktop offers the name host.docker.internal.
+In other words, ask where each name is resolved before trusting it. The same word can mean a different machine depending on where the program runs.
+## 18
+Related terms are often mixed. That is, compare them.
+|Term|What it is|Difference|
+|Virtual machine|Own kernel and virtual hardware|Stronger isolation, heavier|
+|Container|Isolated processes, shared kernel|Lighter|
+|VLAN|Splits a physical switch|Layer 2 separation|
+|Overlay|Tunnel over a network|Crosses routers|
+|Service mesh|Proxies for service traffic|Layer 7 features|
+A VLAN tags frames with 12 bits, giving about four thousand networks, while VXLAN uses 24 bits and can name far more. That is, clouds with many tenants use the bigger space.
+The two work at different places, so one can carry the other. For example, an overlay can run across a VLAN. Name the layer when you discuss them.
+## 19
+Choose the simplest model that meets the need. That is, start small.
+|Need|Choice|Price|
+|One machine, a few services|User-defined bridge|No multi-host|
+|Highest network speed on one host|Host network|No isolation|
+|Many machines|Orchestrator with a CNI plugin|Operational load|
+|Strict access between services|Network policies|Careful maintenance|
+|Uniform encryption and tracing|Service mesh|Latency and resources|
+The sensible default for development is a user-defined bridge with names, publishing only the ports you use. In other words, add the cluster machinery when one host is no longer enough.
+Measure the cost before adding a mesh.
+Write down why you chose the model. Revisit the choice when the number of machines or teams changes.
+## 20
+Interviewers ask how containers communicate. That is, explain the path.
+|Question|Answer|
+|What isolates container networking?|Network namespaces|
+|What connects a container to the host?|A veth pair|
+|How do containers reach the Internet?|Bridge and NAT|
+|What gives a stable address in Kubernetes?|A service|
+|What blocks pod traffic?|A network policy, if the plugin enforces it|
+A strong answer follows one packet from the application to the card and names each translation.
+Also mention the trade-off between overlay and routed designs: overlays are easy to deploy and add headers, while routed designs are leaner and need the network to cooperate.
+Say how you would debug: test from inside the pod, check names, then the service, then the node.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|What does localhost mean in a container?|The container itself|
+|What is a veth pair?|A virtual cable with two ends|
+|What must a published app listen on?|A reachable address, not only localhost|
+|What is the default pod policy?|Allow all|
+|Why lower the MTU with VXLAN?|The wrapper needs room|
+|What does a service give?|A stable name and address|
+If one answer was hard, reread step 4. In other words, draw the path from a container to the Internet and label each part.
+As a practice task, run two containers on a user-defined network, ping one by name from the other and then remove it from the network.
+Predict the result before you try it.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] N. Poulton, Docker Deep Dive, latest edition.
+- [2] M. Kerrisk, Linux manual pages: network_namespaces(7), veth(4), bridge(8).
+- [3] Docker documentation, Networking overview and Packet filtering and firewalls.
+- [4] Kubernetes documentation, Services, Load Balancing and Networking.
+- [5] M. Mahalingam and others, RFC 7348, Virtual eXtensible Local Area Network (VXLAN), 2014.
+- [6] M. Lukša, Kubernetes in Action, 2nd edition, Manning.
