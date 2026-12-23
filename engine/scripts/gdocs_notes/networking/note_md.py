@@ -30,7 +30,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1]))
 import full_lib  # noqa: E402
 import watch_rules_gate as gate  # noqa: E402
-from alex_nodes import badge, icon_kind, tier, tools  # noqa: E402
+from alex_nodes import badge, column, tier, wrap  # noqa: E402
 from note_0_0_1 import arr, box, note  # noqa: E402
 
 HEADS = ["The problem it solves", "Real-life analogy", "Before you start: the basics", "The concept in detail",
@@ -85,8 +85,8 @@ def seq(lines):
     gap = min(70, 350 // len(msgs))
     out = ""
     for i, a in enumerate(actors):
-        out += f'<line x1="{xs[i]}" y1="140" x2="{xs[i]}" y2="525" stroke="#2F6690" stroke-width="1.6"/>'
-        out += box(xs[i], 106, a, min(230, 700 // n + 30), 74, *COL[i % 5])
+        out += f'<line x1="{xs[i]}" y1="152" x2="{xs[i]}" y2="525" stroke="#2F6690" stroke-width="1.6"/>'
+        out += box(xs[i], 100, a, min(230, 700 // n + 30), 96, *COL[i % 5])
     for k, (a, b, label) in enumerate(msgs):
         y, a, b = 185 + k * gap, int(a), int(b)
         color = "#2F6690" if b > a else "#16A34A"
@@ -103,8 +103,10 @@ def cols(lines):
     data = [(h.strip(), [p.strip() for p in rest.split(";")]) for h, rest in (ln.split(":", 1) for ln in lines)]
     n = len(data)
     w = (980 - 20 * (n - 1)) / n
-    top = max(84, 270 - (36 + max(len(p) for _, p in data) * 24) * 0.7)
-    return "".join(tools(10 + i * (w + 20) + w / 2, top, head, points, w) for i, (head, points) in enumerate(data))
+    rows = max(sum(len(wrap(p, max(10, int((w - 20) / 8.6)))) * 22 + 8 for p in points) for _, points in data)
+    height = min(440, 160 + rows)
+    top = 70 + (440 - height) / 2
+    return "".join(column(10 + i * (w + 20) + w / 2, top, head, points, w, height) for i, (head, points) in enumerate(data))
 
 
 def layers(lines):
@@ -112,22 +114,29 @@ def layers(lines):
     out, step = "", min(112, 440 // len(data))
     for i, (label, cells) in enumerate(data):
         y = 70 + step / 2 + i * step
-        out += tier(8, y - step / 2 + 4, 984, step - 8) + note(105, y + 6, label, 20, "#475569", 700)
+        out += tier(8, y - step / 2 + 4, 984, step - 8)
+        names = wrap(label, 16)
+        out += "".join(note(105, y + 6 + (j - (len(names) - 1) / 2) * 22, s, 19, "#111111", 700) for j, s in enumerate(names))
         w = (780 - 12 * (len(cells) - 1)) / len(cells)
         for j, cell in enumerate(cells):
-            out += box(210 + j * (w + 12) + w / 2, y, cell, w, max(74, step - (16 if icon_kind(cell) else 30)), *COL[i % 5])
+            out += box(210 + j * (w + 12) + w / 2, y, cell, w, min(step - 14, 74) if step < 96 else step - 12, *COL[i % 5])
     return out
 
 
 def star(lines):
     center, leaves = lines[0].split(":", 1)[1].strip(), [p.strip() for p in lines[1].split(":", 1)[1].split(";")]
-    spots = {3: [(160, 160), (840, 160), (500, 470)], 4: [(160, 150), (840, 150), (160, 450), (840, 450)],
-             5: [(500, 110), (850, 240), (730, 460), (270, 460), (150, 240)],
-             6: [(160, 130), (840, 130), (880, 300), (840, 470), (160, 470), (120, 300)]}[len(leaves)]
-    out = "".join(f'<line x1="500" y1="300" x2="{x}" y2="{y}" stroke="#94A3B8" stroke-width="3"/>' for x, y in spots)
-    out += box(500, 300, center, 240, 110, "#B45309", "#FFFBEB")
-    for i, ((x, y), t) in enumerate(zip(spots, leaves)):
-        out += box(x, y, t, 220, 96, *COL[i % 5])
+    spots = {3: [(160, 150), (840, 150), (500, 465)], 4: [(160, 150), (840, 150), (160, 445), (840, 445)],
+             5: [(500, 108), (850, 235), (730, 455), (270, 455), (150, 235)],
+             6: [(170, 130), (830, 130), (860, 305), (830, 465), (170, 465), (140, 305)]}[len(leaves)]
+    out = ""
+    for x, y in spots:  # the spoke stops short of both icons
+        dx, dy = x - 500, y - 300
+        cut = 82 / max(1.0, (dx * dx + dy * dy) ** 0.5)
+        out += (f'<line x1="{500 + dx * cut:.0f}" y1="{300 + dy * cut:.0f}" x2="{x - dx * cut:.0f}" y2="{y - dy * cut:.0f}" '
+                f'stroke="#2F6690" stroke-width="1.8"/>')
+    out += box(500, 300, center, 240, 124)
+    for (x, y), t in zip(spots, leaves):
+        out += box(x, y, t, 220, 108)
     return out
 
 
