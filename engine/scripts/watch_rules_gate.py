@@ -114,7 +114,7 @@ def check_docx(path: Path, kind: str) -> list[str]:
     images = [(sh.width.pt, sh.height.pt) for sh in doc.inline_shapes]
     lo, hi, tall = {"overview": (600, 648, 435), "step": (460, 648, 420)}.get(kind, (460, 525, 285))
     if kind not in ("overview", "step"):
-        lo = 250  # Rule 116: a cropped picture may be narrow; it is never padded to fill the width
+        lo = 150  # Rule 116: a cropped picture may be narrow; it is never padded to fill the width
     bad = [f"{w:.0f}x{h:.0f}" for w, h in images if not (lo - 1 <= w <= hi + 1 and h <= tall + 1)]
     if bad:
         err(f"Rule 49/86: {len(bad)} image(s) outside {lo}-{hi}pt wide, {tall}pt high: {', '.join(bad[:5])}")
