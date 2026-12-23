@@ -3552,35 +3552,11 @@
   },
   {
    "note": "0.20",
-   "key": "d1b",
-   "kind": "cols",
-   "title": "Plain connection and TLS connection",
-   "data": [
-    "Plain: anyone can read; anyone can change; no proof of identity; simple",
-    "TLS: unreadable to others; changes detected; identity checked by certificate; needs setup and renewal"
-   ]
-  },
-  {
-   "note": "0.20",
    "key": "d2",
    "kind": "flow",
    "title": "The locked box and the identity card",
    "data": [
     "Check the identity card > Agree on a key > Lock the box > Seal it > Send"
-   ]
-  },
-  {
-   "note": "0.20",
-   "key": "d2b",
-   "kind": "seq",
-   "title": "Checking a visitor before talking",
-   "data": [
-    "actors: Visitor; Guard; Government",
-    "0>1 here is my passport",
-    "1>2 is this seal genuine?",
-    "2>1 yes, it chains to us",
-    "1>0 prove you hold it",
-    "0>1 answer only I can give"
    ]
   },
   {
@@ -3598,16 +3574,14 @@
   },
   {
    "note": "0.20",
-   "key": "d3b",
-   "kind": "seq",
-   "title": "The TLS 1.3 handshake",
+   "key": "dm",
+   "kind": "layers",
+   "title": "Who holds what in a secure connection",
    "data": [
-    "actors: Client; Server",
-    "0>1 hello, options, key share, server name",
-    "1>0 choice, key share, certificate, signature",
-    "1>0 finished",
-    "0>1 finished",
-    "0>1 encrypted request"
+    "Browser: Trust store; Symmetric key",
+    "On the network: Handshake messages; SNI; Certificate chain",
+    "Server: Certificate; Private key; Symmetric key",
+    "Authority: Certificate authority"
    ]
   },
   {
@@ -3642,18 +3616,9 @@
   },
   {
    "note": "0.20",
-   "key": "d5b",
-   "kind": "flow",
-   "title": "Stages 1 to 3, from plain to renewed",
-   "data": [
-    "No encryption > Get a certificate > Turn on HTTPS > Automate renewal"
-   ]
-  },
-  {
-   "note": "0.20",
    "key": "d6b",
    "kind": "flow",
-   "title": "Stages 4 and 5, services and scale",
+   "title": "Certificates for services at scale",
    "data": [
     "Internal authority > Certificates for services > Mutual TLS > Rotate often > Monitor expiry"
    ]
@@ -3679,43 +3644,11 @@
   },
   {
    "note": "0.20",
-   "key": "d7b",
-   "kind": "star",
-   "title": "What a certificate states",
-   "data": [
-    "center: Certificate",
-    "leaves: Names; Public key; Issuer; Validity dates; Signature; Allowed uses"
-   ]
-  },
-  {
-   "note": "0.20",
-   "key": "p1b",
-   "kind": "photo",
-   "title": "A smart card holding a certificate and its private key",
-   "data": [
-    "smartcard"
-   ]
-  },
-  {
-   "note": "0.20",
    "key": "d7",
    "kind": "flow",
    "title": "The checks a browser makes",
    "data": [
     "Name matches > Dates valid > Chain trusted > Signature proves key > Start data"
-   ]
-  },
-  {
-   "note": "0.20",
-   "key": "d8b",
-   "kind": "seq",
-   "title": "Checks on a certificate",
-   "data": [
-    "actors: Browser; Server",
-    "0>1 hello with server name",
-    "1>0 certificate chain and signature",
-    "1>0 waiting while the browser checks chain, dates, name",
-    "0>1 finished, then request"
    ]
   },
   {
@@ -3743,15 +3676,6 @@
    "title": "How both sides reach the same keys",
    "data": [
     "Each makes a key pair > Swap public halves > Compute shared secret > Derive keys > Confirm"
-   ]
-  },
-  {
-   "note": "0.20",
-   "key": "d10b",
-   "kind": "flow",
-   "title": "Making the session keys",
-   "data": [
-    "Temporary keys > Swap public halves > Compute shared value > Derive keys > Encrypt"
    ]
   },
   {

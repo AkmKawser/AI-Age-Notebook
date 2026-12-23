@@ -1,32 +1,20 @@
 TITLE: 0.20 TLS, HTTPS, Keys and Certificates
 SUB: Networking, Beginner to intermediate. How a connection is made private and how you know who is on the other end.
 ## 1
-In real life: TLS is software, a library inside your browser and inside the server program [1].
+In real life: TLS is software, a library inside your browser and inside the server program [1] [6].
 Data on a network passes through many machines that you do not own. That is, a cafe router, a provider and several carriers all handle it.
 Without protection, any of them can read it. For example, a password typed on a plain page travels as readable text.
 They can also change it. A page could arrive with an extra advert or a false bank account number.
 ==A secure connection must hide the data, detect changes and prove who is on the other end.== That is, secrecy alone is not enough.
-TLS does these three jobs. HTTPS is ordinary HTTP carried inside TLS.
+TLS (Transport Layer Security) does these three jobs. It is a layer that sits between an application and its connection, hides the data, detects changes and checks who is at the other end.
+HTTPS is ordinary HTTP carried inside TLS. The pages and forms are the same as before, but everyone on the path sees only scrambled bytes, and the server has to prove its name first.
 If you do not understand this topic, an expired certificate can take your whole service offline, and you may be tempted to switch checking off.
 @cols d1 | A plain connection and a protected one
   Plain HTTP: readable on the way; can be changed; no proof of the server
   HTTPS: unreadable on the way; changes are detected; the server proves its name
   how: Compare the two columns line by line.
   desc: The left column is the open connection. The right column is the protected one. First, each right item answers a left weakness. Without it: anyone on the path could read or edit. Takeaway: use HTTPS everywhere.
-The next part of this topic turns to another side of it: keys and trust.
-In real life: TLS is software inside browsers, servers and libraries such as OpenSSL. Certificates are files issued by companies and tools called certificate authorities [6].
-Data on a network passes through many machines that you do not own. That is, anyone along the path could read it or change it.
-The first problem is secrecy. For example, a password sent in plain text can be copied by someone on the same wireless network.
-The second problem is integrity. A person in the middle could change an amount or add a harmful script.
-The third problem is identity. In other words, an encrypted line to the wrong machine is useless, because the secret is shared with the attacker.
-TLS (Transport Layer Security) answers all three. By this I mean that it hides the data, detects changes and lets you check who is at the other end. PKI (public key infrastructure) is the system of certificates and authorities that makes the identity check possible.
-==TLS gives a private, unaltered channel to a party whose identity has been checked.== That is, three promises: secrecy, integrity and authentication.
-If you do not understand it, you will be stuck when a certificate expires, when a name does not match or when a company inspects its own traffic.
-@cols d1b | Plain connection and TLS connection
-  Plain: anyone can read; anyone can change; no proof of identity; simple
-  TLS: unreadable to others; changes detected; identity checked by certificate; needs setup and renewal
-  how: Read each row across the two columns.
-  desc: The left column is an open postcard. The right column is a sealed, signed letter. First, each weakness has an answer. Without it: passwords travel in the open. Takeaway: protect data in transit by default.
+PKI (public key infrastructure) is the system of certificates and authorities that makes the identity check possible.
 ## 2
 Think of sending a valuable letter through many couriers. That is, you want privacy and proof.
 First, you put the letter in a locked box, so couriers cannot read it.
@@ -41,24 +29,9 @@ In other words, the lock gives secrecy, the seal gives integrity (no hidden chan
 The analogy stops at one point. That is, a computer makes a fresh lock for every visit and does all this in milliseconds.
 The couriers can still see the outside of the box. For example, they know the destination and the size.
 One more point matters. That is, the card is only useful if you check it before you hand over the box.
-Think of checking a visitor at an embassy and then talking in a private room. That is, you must know who they are before you share secrets.
-First, the visitor shows a passport. This is the certificate, naming the holder.
-Second, you check that the passport was issued by a government you trust. This is the certificate authority.
-Third, you ask a question only the real holder can answer, so a stolen copy is not enough. This is proof of the private key.
-Fourth, you both agree on a password for this visit only and speak in code. For example, yesterday's recording cannot be decoded with tomorrow's key.
-In other words, identity first, then a fresh secret, then protected talk.
-@seq d2b | Checking a visitor before talking
-  actors: Visitor; Guard; Government
-  0>1 here is my passport
-  1>2 is this seal genuine?
-  2>1 yes, it chains to us
-  1>0 prove you hold it
-  0>1 answer only I can give
-  how: Read from top to bottom.
-  desc: The visitor shows a passport. The guard checks its issuer. The visitor proves they own it. First, a copy alone is not enough. Without it: a stolen certificate would pass. Takeaway: check the issuer and the ownership.
-The analogy stops at one point. That is, computers do these checks with mathematics in a fraction of a second, and the guard does not phone the government each time.
+There is one more check. A thief could copy the card, so you also ask a question that only the real holder can answer. This is like a server proving that it holds the private key.
 ## 3
-Learn these words first [1] [2]. That is, certificate errors use them.
+Learn these words first [1] [2] [7]. That is, certificate errors use them.
 |Word|Plain meaning|Small example|
 |Encryption|Scrambling data so only key holders read it|A locked box|
 |Symmetric key|One key that locks and unlocks|Shared by both sides|
@@ -66,23 +39,14 @@ Learn these words first [1] [2]. That is, certificate errors use them.
 |Certificate|A signed statement of who owns a key|example.com owns this key|
 |Certificate authority|An organisation that signs certificates|Trusted by your browser|
 |Handshake|The opening talk that sets up security|The first messages|
+|Trust store|The authorities your device already trusts|Built into the system|
+|SNI|The site name, sent early|Chooses the certificate|
+|mTLS|Both sides show certificates|Service to service|
+|0-RTT|Sending data in the first message|On a repeat visit|
 A signature is a mark made with a private key that anyone can check with the public key. In other words, it proves who made it.
 A trust store is the list of authorities your system already trusts. For example, it arrives with the operating system or browser.
 A chain of trust is that list of signatures. For example, your certificate, then an intermediate, then a root.
-Learn these words first, since certificate errors print them [7]. That is, they name what failed.
-|Word|Plain meaning|Example|
-|Public key|Can be shared, verifies|In a certificate|
-|Private key|Kept secret, signs|On the server only|
-|Certificate|Signed statement linking name and key|example.com|
-|CA|Authority that signs certificates|A trusted issuer|
-|Root store|Authorities your device trusts|Built into the system|
-|Chain|Certificate, intermediate, root|Three links|
-|Handshake|Opening agreement|Before data|
-|SNI|Server name sent early|Chooses the certificate|
-|mTLS|Both sides show certificates|Service to service|
-|0-RTT|Sending data in the first flight|On a repeat visit|
 Encryption with a shared key is called symmetric, and it is fast. The key pair method is asymmetric and slower, so it is used at the start.
-A signature shows that the holder of a private key approved some data. In other words, it can be checked by anyone with the public key.
 ## 4
 In real life: the server keeps its private key in a protected file or in special hardware, and never sends it [2].
 Why this matters so much: logins, payments and private messages all rest on this step. A mistake here undoes every other defence.
@@ -92,8 +56,10 @@ Third, the client checks the certificate. ==The browser checks the name, the dat
 Fourth, both sides compute the same secret from the exchanged parts. A watcher sees the parts but cannot work out the secret. This method is called Diffie-Hellman key exchange.
 Fifth, from then on they use fast symmetric encryption. Each record also carries a check value, so a change is noticed.
 ==Public key methods are used to agree and to prove identity, and symmetric keys carry the data.== That is, the slow method is used once and the fast one for everything else.
-TLS 1.3 completes a new handshake in one round trip. It also removed many old and weak choices [1]. A new secret for each connection means that a stolen server key does not open past traffic, which is called forward secrecy.
-The certificate chain has steps. A root authority signs an intermediate one, and that signs your certificate. The server must send the intermediate, because clients may not have it.
+Handshake is the name for this opening talk, from the first message to the shared key. TLS 1.3 completes a new one in a single round trip, and it also removed many old and weak choices [1].
+Private key is the half of the pair that the server keeps secret. The matching public half travels inside the certificate. Whoever holds the secret half can pretend to be the site, so it must never be copied, sent or logged.
+Symmetric key is one key that both sides share, used both to lock and to unlock. It is fast, so it protects all the data, and a new one is made for every connection.
+Forward secrecy means that a stolen server key does not open past traffic. Each connection used its own temporary secret, and that secret was thrown away when the connection ended.
 What this is NOT: a padlock does not mean the site is honest. It means the connection is private and the name matches. A criminal can own a certificate for their own domain.
 * HTTPS proves the name and protects the path; it does not judge the owner.
 @seq d3 | The TLS 1.3 handshake
@@ -104,28 +70,22 @@ What this is NOT: a padlock does not mean the site is honest. It means the conne
   0>1 finished, then data
   how: Read from top to bottom.
   desc: The browser offers its part and names the site. The server answers with its part and proves its identity. Then data flows. First, only one round trip is needed. Without it: older versions needed two. Takeaway: identity and keys are settled at the start.
-The next part of this topic turns to another side of it: keys and trust.
-In real life: your browser checks a certificate on every secure site, mostly without you noticing, and shows a warning when the check fails [6].
-Why this matters so much: almost every service on the Internet depends on it. A design that forgets renewal or trust can take itself offline. That is, certificates are a part of your availability.
-A certificate binds names to a public key, with a validity period, and is signed by an authority. The authority's own certificate is signed by a root that your device already trusts, usually through an intermediate [2]. The client follows this chain.
-The client checks the signatures, the dates and that the name it asked for appears in the certificate's list of names (subject alternative names) [8].
-==A certificate proves identity only if the chain reaches a trusted root and the name matches.==
-In TLS 1.3 the client sends its supported options and a key share in the first message. The server answers with its choice, its own key share, its certificate and a signature. Both sides then compute the same secret, so data can flow after one round trip [1].
-==Key exchange in TLS 1.3 uses fresh temporary values, so a later theft of the server's key does not open old recordings.== This is called forward secrecy.
-After the handshake the data is protected with fast symmetric ciphers that both encrypt and detect changes.
-The client also sends the server name in the first message, called SNI, so a server with many sites can pick the right certificate. In TLS 1.3 this is still sent in clear unless an extension that encrypts it is in use [9].
-In mutual TLS the server asks for the client's certificate too, so both ends are authenticated.
-A repeat visit can use a saved ticket to skip steps, and 0-RTT lets data travel with the very first message. That data can be captured and sent again by an attacker, so it must only carry requests that are safe to repeat [1].
-What this is NOT: TLS does not hide which server address you contacted, and it does not make the server trustworthy. It proves who the server is and protects the path.
-@seq d3b | The TLS 1.3 handshake
-  actors: Client; Server
-  0>1 hello, options, key share, server name
-  1>0 choice, key share, certificate, signature
-  1>0 finished
-  0>1 finished
-  0>1 encrypted request
-  how: Read from top to bottom.
-  desc: The client offers. The server answers with its certificate and proof. Both confirm. Data follows. First, secrets appear after the first exchange. Without it: the client could not know who answered. Takeaway: prove identity, then talk.
+Certificate is the name for a signed file that links a site name to a public key, with a start date and an end date. An authority signs it, and anyone can check that signature [2].
+Certificate authority, or CA, is an organisation that checks who controls a name and then signs a statement about it. Your device trusts a fixed list of them, and that list is the trust store.
+Chain of trust is the path from your site up to that list. A root signs an intermediate, and the intermediate signs the file for your site. The server must send the intermediate, because clients may not have it.
+The client checks the signatures, the dates and that the name it asked for appears in the list of names inside the certificate, called subject alternative names or SAN [8].
+SNI (Server Name Indication) is the site name that the client sends in its first message. It lets one server with many sites pick the right certificate. In TLS 1.3 it is still sent in clear, unless an extension that encrypts it is in use [9].
+mTLS (mutual TLS) means that both sides show a certificate, not only the server. The server asks the client for one too, so both ends are checked. It suits services that talk to each other more than visitors with a browser.
+0-RTT is a way for a returning visitor to send data in the very first message, without waiting for a round trip. An attacker can capture that data and send it again, so it must only carry requests that are safe to repeat [1].
+TLS also does not hide which server address you contacted.
+Here are all the pieces in one picture. That is, see who holds which key.
+@layers dm | Who holds what in a secure connection
+  Browser: Trust store; Symmetric key
+  On the network: Handshake messages; SNI; Certificate chain
+  Server: Certificate; Private key; Symmetric key
+  Authority: Certificate authority
+  how: Read from top to bottom, from the visitor to the authority that vouches for the server.
+  desc: The browser holds a trust store, the list of authorities it believes. The handshake carries the site name and the certificate chain. The server keeps its private key and never sends it. At the end both sides hold the same symmetric key, which protects the data. First, only the server has the private key. Second, the symmetric key is new for each connection. Without it: the browser could not tell the real server from a copy. Takeaway: the authority proves the name, and the fresh key protects the data.
 @layers d4b | The chain of trust
   Trusted root: already on your device
   Intermediate: signed by the root
@@ -133,12 +93,12 @@ What this is NOT: TLS does not hide which server address you contacted, and it d
   Name and key: example.com and its public key
   how: Read from top to bottom.
   desc: Trust starts at the root. Each level vouches for the next. The leaf names your site. First, a missing intermediate breaks the chain. Without it: your browser could not verify the server. Takeaway: send the whole chain.
-* Check the chain and the name, make a fresh key, and protect every byte after that.
 ## 5
 We grow one website's security step by step. That is, each stage closes a gap.
 Stage 1: the site uses plain HTTP, and passwords can be read on open Wi-Fi.
 Stage 2: it gets a certificate and serves HTTPS.
-Stage 3: it redirects all plain requests and tells browsers to use HTTPS only, with a header called HSTS [3].
+Stage 3: it redirects all plain requests and tells browsers to use HTTPS only.
+HSTS is the header that does this last part [3]. After one visit, the browser remembers to refuse plain connections to that site for a set time, so nobody can push the visitor back to the open version.
 @flow d4 | Stages 1 to 3, from plain to enforced HTTPS
   Plain HTTP > Add a certificate > Redirect and enforce
   how: Read from left to right.
@@ -149,19 +109,8 @@ Stage 5: internal services also verify each other, with a certificate on both si
   Automatic renewal > Expiry alerts > Certificates for services > Both sides verify
   how: Read from left to right.
   desc: Renewal is automated and watched. Then services get their own certificates and check each other. First, short lives limit damage from a stolen key. Without it: a forgotten date causes an outage. Takeaway: automate, then extend trust inward.
-Note 0.3.1 goes deeper into keys, public key infrastructure and mutual TLS. For example, it also explains early data.
-The next part of this topic turns to another side of it: keys and trust.
-We now follow a small site as its security needs grow. That is, each stage adds one demand.
-Stage 1: the site has no encryption, and visitors are warned.
-Stage 2: it obtains a certificate from a free automated authority and turns on HTTPS.
-Stage 3: renewal is automated, because certificates expire.
-@flow d5b | Stages 1 to 3, from plain to renewed
-  No encryption > Get a certificate > Turn on HTTPS > Automate renewal
-  how: Follow from left to right.
-  desc: The site starts open. A certificate is obtained. HTTPS is switched on. Renewal is made automatic. First, manual renewal is forgotten one day. Without it: the site fails when the date passes. Takeaway: automate renewal.
-Stage 4: internal services authenticate each other with mutual TLS.
-Stage 5: many names and many servers need central management and rotation of keys.
-@flow d6b | Stages 4 and 5, services and scale
+At a larger scale, many names and many servers need central management and regular rotation of keys.
+@flow d6b | Certificates for services at scale
   Internal authority > Certificates for services > Mutual TLS > Rotate often > Monitor expiry
   how: Read left to right.
   desc: A company authority issues certificates to services. Each proves itself. Short lifetimes limit damage. Alerts watch dates. First, short lives need automation. Without it: the burden would be impossible. Takeaway: issue, rotate and watch.
@@ -176,10 +125,7 @@ TLS appears where traffic enters and where services talk. That is, the design mu
 The point where TLS ends can read the data. For example, a load balancer that terminates TLS sees every request.
 So decide what happens behind it. In other words, encrypt again inside if the internal network is not fully trusted.
 State this choice on the architecture picture. That is, mark each link as encrypted or plain.
-TLS design happens at the edge, the services and the operations layer. That is, decide where it ends.
-If TLS ends at a load balancer, traffic behind it may be plain unless you encrypt again. For example, a strict rule may require encryption on every hop.
 A service mesh can add mutual TLS between services without changing their code. In other words, the policy lives outside the application.
-Never switch off certificate checking to make an error go away.
 ## 7
 These are the parts of a secure connection [1] [2]. That is, each can fail on its own.
 |Part|What it does|Example|If it fails|
@@ -199,25 +145,8 @@ Revocation is the way to cancel a certificate early. In other words, it is neede
   hsm
   how: Note that it is a separate, sealed device.
   desc: A device like this keeps the private key inside and does the signing itself. First, the key never has to be copied out. Without it: a stolen disk could give away the key. Takeaway: protect the key above all.
-These are the parts of the system [2]. That is, each has a role in trust.
-|Part|What it is|Its job|If it is wrong|
-|Private key|Secret number|Prove identity|Impersonation if leaked|
-|Server certificate|Signed name and key|Identify the server|Name errors|
-|Intermediate|Link to the root|Complete the chain|Some clients fail|
-|Root store|Trusted list|Anchor trust|Untrusted issuer errors|
-|Cipher suite|Chosen algorithms|Protect the data|Weak or no agreement|
-|Revocation|Withdrawing a certificate|Limit damage|Stolen keys stay trusted|
 Revocation checking is imperfect, so shorter lifetimes are a growing answer. That is, a stolen key is useful for less time.
 Keep private keys out of source code and logs. In other words, treat them like the keys to the building.
-@star d7b | What a certificate states
-  center: Certificate
-  leaves: Names; Public key; Issuer; Validity dates; Signature; Allowed uses
-  how: Start in the middle and read each spoke.
-  desc: The certificate lists who it names, the key, who signed it, when it is valid, the signature and what it may be used for. First, all of these are checked. Without it: a client could accept the wrong one. Takeaway: a certificate is a signed set of claims.
-@photo p1b | A smart card holding a certificate and its private key
-  smartcard
-  how: Look at the card, the chip and the reader.
-  desc: A card like this carries a certificate that others can check and a private key that stays on the chip. First, the public part may be shown to anyone. Without it: there would be no way to prove identity. Takeaway: share the certificate, guard the key.
 ## 8
 Follow one secure page load. That is, watch the checks in order.
 Step 1: the browser finds the address with DNS and opens a TCP connection.
@@ -232,33 +161,13 @@ Step 6: the request and reply now travel encrypted.
   how: Read from left to right.
   desc: The browser checks the name, then the dates, then the chain and the proof of the key. Only then does it send data. First, one failed check stops everything. Without it: encryption could be with an attacker. Takeaway: identity is checked before trust.
 The first visit does the most work. That is, later visits can resume and skip some steps.
-The next part of this topic turns to another side of it: keys and trust.
-Follow a browser opening a secure page. That is, see each check.
-|Word you need|Meaning in this example|
-|SNI|shop.example.com sent early|
-|SAN|Names listed in the certificate|
-Step 1: after the TCP handshake, the browser sends its hello with the server name.
-Step 2: the server picks the certificate for that name and sends it with its chain.
-Step 3: the browser checks that the chain ends at a root it trusts and that the dates are valid.
-Step 4: it checks that shop.example.com is one of the listed names.
-Step 5: it verifies the server's signature, and both derive the keys. ==Only after all checks pass does the browser send the page request.== That is, a failed check stops the request before any secret leaves.
-For example, a certificate for another name produces a warning even though the encryption itself would work.
-@seq d8b | Checks on a certificate
-  actors: Browser; Server
-  0>1 hello with server name
-  1>0 certificate chain and signature
-  1>0 waiting while the browser checks chain, dates, name
-  0>1 finished, then request
-  how: Read from top to bottom.
-  desc: The browser asks for a name. The server shows its chain. The browser verifies privately. Then it sends the request. First, checks happen before data. Without it: the request could go to an impostor. Takeaway: verify, then send.
+A certificate for another name produces a warning even though the encryption itself would work. That is, a failed check stops the request before any secret leaves.
 ## 9
 A shop's payment page shows a warning on Monday morning. That is, the certificate expired at the weekend.
 |Word you need|Meaning in this example|
 |Expiry|The last valid date|
 |Renewal|Getting a new certificate|
 |Deployment|Installing it on the server|
-|Intermediate|The middle certificate|
-|openssl s_client|Command that shows the server's chain|
 Step 1: customers see a warning and leave.
 Step 2: an engineer reads the certificate dates and finds it expired.
 Step 3: a new certificate is issued.
@@ -270,8 +179,11 @@ What to notice: First, nothing was broken in the code; that is, a date passed. S
   Warning appears > Check dates > Issue new one > Install and reload > Automate and alert
   how: Read from left to right.
   desc: The fault is found, fixed and then prevented. First, the last box stops it returning. Without it: the fix lasts until the next expiry. Takeaway: automate renewal and watch it.
-The next part of this topic turns to another side of it: keys and trust.
+A second case shows a broken chain.
 A team sees that some clients fail while browsers work. That is, a classic chain problem.
+|Word you need|Meaning in this example|
+|Intermediate|The middle certificate|
+|openssl s_client|Command that shows the server's chain|
 Step 1: the site opens in a modern browser without complaint.
 Step 2: a script on a server says it cannot verify the certificate.
 Step 3: the team runs openssl s_client and sees that only the leaf certificate is sent.
@@ -292,17 +204,10 @@ You use TLS in far more places than web pages. That is, many protocols carry it.
 |Email transfer|Messages between servers|TLS required where possible|
 |Database connection|Queries and results|Server name verified|
 |Service to service|Internal calls|Mutual TLS|
-You can read a site's certificate in the browser's security panel. For example, look at the names, the dates and the issuer.
-A library that skips verification still encrypts. In other words, it protects against listening but not against an impostor.
-Each of these needs its own setting. In other words, turning TLS on for the website does not protect the database link.
-You meet TLS in many places besides web pages. That is, the same checks apply.
-|Use|What it protects|Watch for|
-|HTTPS|Web traffic|Expiry and names|
-|Database connections|Data in transit|Is verification on?|
-|Email transport|Mail between servers|Opportunistic mode|
-|Service to service|Internal calls|Certificate rotation|
 |VPN and remote access|A tunnel|Client certificates|
-Many database drivers allow encryption without checking the certificate, which protects from listening but not from an impostor. For example, choose the mode that verifies the name.
+You can read a site's certificate in the browser's security panel. For example, look at the names, the dates and the issuer.
+Each of these needs its own setting. In other words, turning TLS on for the website does not protect the database link.
+Many libraries and database drivers can encrypt without checking the certificate, which protects from listening but not from an impostor. For example, choose the mode that verifies the name.
 You can recognise a TLS error by its words: expired, unknown authority, or name mismatch.
 Each points to a different fix. In other words, read the message before acting.
 Keep a list of every certificate and its expiry date.
@@ -319,18 +224,6 @@ Session tickets let a returning client resume with less work. For example, early
   Each makes a key pair > Swap public halves > Compute shared secret > Derive keys > Confirm
   how: Read from left to right.
   desc: Temporary pairs are made and public halves swapped. Both compute one secret and derive keys from it. First, the secret itself never crosses the network. Without it: a listener could copy it. Takeaway: agree on a secret without sending it.
-Inside the handshake, the hard work is mathematics and state. That is, a few steps repeat for each new connection.
-First, each side creates a temporary key pair and exchanges the public halves.
-Second, each computes the same shared value using its private half and the other's public half.
-Third, keys for each direction are derived from that value with a key derivation function [1].
-Fourth, the server signs a summary of the conversation, so that any change to earlier messages is detected.
-Fifth, a ticket may be issued for a later visit.
-==A shared secret is made without ever sending it across the network.== That is, an eavesdropper sees the public halves but cannot compute the result.
-For example, this is why a recording of the handshake does not reveal the session.
-@flow d10b | Making the session keys
-  Temporary keys > Swap public halves > Compute shared value > Derive keys > Encrypt
-  how: Read from left to right.
-  desc: Fresh pairs are made. The public parts are swapped. Both compute the same value. Keys come from it. Data is protected. First, nothing secret crosses the path. Without it: an eavesdropper could copy the key. Takeaway: agree, do not send.
 @cols d11b | TLS and mutual TLS
   TLS: server shows certificate; client is anonymous at this layer; common on the web; login comes later
   mTLS: both show certificates; strong machine identity; used between services; needs certificate management
@@ -341,6 +234,7 @@ This program shows the safe default settings of a TLS client. That is, verificat
 ```
 # tls_defaults.py
 import ssl
+
 context = ssl.create_default_context()
 print("checks certificate:", context.verify_mode == ssl.CERT_REQUIRED)
 print("checks host name:", context.check_hostname)
@@ -356,24 +250,12 @@ To use it, wrap a socket with this context and pass the server name. For example
   Load trusted roots > Require a certificate > Check the name > Refuse old versions
   how: Read from left to right.
   desc: The context holds the roots and three rules. Every connection made with it follows them. First, safety is the default. Without it: each program would invent its own checks. Takeaway: start from the default context.
-Python's standard settings show what a careful client does. That is, we inspect the default context without any network.
-```
-# tls_defaults.py
-import ssl
-context = ssl.create_default_context()
-print(context.check_hostname)
-print(context.verify_mode == ssl.CERT_REQUIRED)
-context.minimum_version = ssl.TLSVersion.TLSv1_2
-print(context.minimum_version.name)
-```
-Lines 4 to 6: the default context checks the host name and requires a valid certificate.
-Lines 7 to 8: we refuse versions older than 1.2.
-Using it: run python tls_defaults.py. It prints True, True and TLSv1_2.
-To talk to a real server, wrap a TCP socket with this context and pass the server name, which is used for both SNI and the name check.
+The next sketch uses the same context on a real connection. That is, it wraps a TCP socket and passes the server name, which is used for both SNI and the name check.
 ```
 # tls_connect_sketch.py
 import socket
 import ssl
+
 def fetch_version(host):
     context = ssl.create_default_context()
     with socket.create_connection((host, 443), timeout=5) as raw:
@@ -394,8 +276,6 @@ Certificate errors are common and fixable. That is, read the message before acti
 |Missing intermediate|Fails on some devices|Send the full chain|
 |Unknown authority|Issuer warning|Use a trusted authority|
 |Wrong clock on the client|Valid certificate refused|Fix the time|
-|Certificate expired|Every client fails|Automate renewal and alert|
-|Name mismatch|Warning for that name|Issue for the right names|
 |Key leaked|Impersonation risk|Revoke, reissue, rotate|
 |Checks disabled in code|Silent exposure|Turn them back on|
 ==Never switch off verification to make an error go away.== That is, the error is the protection doing its work.
@@ -404,9 +284,11 @@ A test can guard against weakening the settings.
 ```
 # test_tls_rules.py
 import ssl
+
 good = ssl.create_default_context()
 assert good.verify_mode == ssl.CERT_REQUIRED
 assert good.check_hostname
+
 bad = ssl.create_default_context()
 bad.check_hostname = False
 bad.verify_mode = ssl.CERT_NONE
@@ -421,23 +303,7 @@ Keep a list of every certificate you own. That is, the forgotten one is the one 
   how: Read from left to right.
   desc: Each box is one common cause, checked in turn. First, the message usually names the cause. Without it: people disable checking. Takeaway: diagnose, never bypass.
 Most TLS trouble comes from operations, not cryptography. That is, plan for these.
-Turning off certificate verification removes the protection against an impostor. That is, the data may still look encrypted while going to an attacker.
 Old protocol versions and weak ciphers should be switched off, and test tools can tell you what a server still accepts [10]. For example, disable versions before 1.2 unless a documented client needs them.
-A test in your build can guard the settings, so that a later change cannot weaken them without notice.
-```
-# test_tls_policy.py
-import ssl
-def build():
-    context = ssl.create_default_context()
-    context.minimum_version = ssl.TLSVersion.TLSv1_2
-    return context
-c = build()
-assert c.check_hostname
-assert c.verify_mode == ssl.CERT_REQUIRED
-assert c.minimum_version >= ssl.TLSVersion.TLSv1_2
-print("policy holds")
-```
-If someone later switches checking off, this test fails and tells the team before users are exposed. Run it on every change, together with a check of expiry dates.
 Think of the whole life of a certificate, not only the day you install it. For example, someone must request it, deploy it, watch its date, renew it and remove the old key. In other words, each of these steps needs a named owner and an alert, because a forgotten step is the usual cause of an outage.
 A short written runbook helps the person on call. That is, it should say where each certificate lives and how to replace it quickly.
 @layers d13f | How each failure shows up and what to do
@@ -451,7 +317,7 @@ A short written runbook helps the person on call. That is, it should say where e
 ## 14
 Large systems handle certificates by the thousand. That is, automation and inventory matter most.
 First, automatic protocols such as ACME let a server prove control of a name and get a certificate without a person [4].
-Second, certificate transparency logs record issued certificates publicly, so an owner can spot one they did not request [5].
+Second, certificate transparency logs record issued certificates publicly, so an owner can spot one they did not request [5] [11].
 Third, private authorities issue short-lived certificates to internal services.
 Fourth, a service mesh can add mutual TLS between services without changes to their code.
 ==Short certificate lives reduce the harm of a stolen key, but only if renewal never fails.== That is, the automation becomes critical.
@@ -462,15 +328,9 @@ Quantum-resistant key exchange is being rolled out in browsers and servers. In o
   At each service: end to end privacy; many certificates; needs automation
   how: Compare the two columns.
   desc: The left column is simple to run. The right column protects more of the path. First, many systems encrypt at the edge and again inside. Without it: internal traffic travels in clear. Takeaway: decide which machines may read the data.
-Larger systems add more tools. That is, the same ideas managed at scale.
-Certificate Transparency logs record issued certificates publicly, so a domain owner can notice one they did not request [11].
-HSTS is a header that tells a browser to use only HTTPS for a site for a period.
-Automated issuance with the ACME protocol lets servers prove control of a name and receive certificates [4].
-Internal authorities issue short lived certificates to services, which limits how long a stolen key works.
 Hardware security modules and cloud key services hold private keys so that they cannot be copied out. For example, signing happens inside the module.
 Encryption in transit does not protect data once it reaches the server. That is, access control and encryption at rest are still needed.
 Some organisations inspect TLS traffic with a proxy that installs its own root on company machines. In other words, trust on such a machine includes the company, and applications that pin certificates may fail there.
-Newer work adds key exchange methods designed to resist future quantum computers, and several libraries already offer them.
 @flow d14f | Automated certificate issue with ACME
   Server asks for a certificate > Authority sends a challenge > Server proves control > Certificate issued > Renew before expiry
   how: Read the five steps in order.
@@ -478,18 +338,16 @@ Newer work adds key exchange methods designed to resist future quantum computers
 ## 15
 The name TLS means Transport Layer Security. It replaced SSL, the Secure Sockets Layer made by Netscape, and people still say SSL out of habit.
 |Year|What happened|Who or source|
+|1976|Public key idea published|W. Diffie and M. Hellman|
 |1995|SSL 2.0 released|Netscape|
 |1999|TLS 1.0 published|RFC 2246|
 |2008|TLS 1.2 published|RFC 5246|
 |2016|Let's Encrypt in general use|ISRG [4]|
 |2018|TLS 1.3 published|RFC 8446 [1]|
-|1976|Public key idea published|W. Diffie and M. Hellman|
 |2019|ACME standardised|RFC 8555 [4]|
 |2021|TLS 1.0 and 1.1 retired|RFC 8996|
 The S in HTTPS is commonly read as Secure. For example, it marks HTTP carried inside TLS.
-Please verify dates in the listed sources before quoting them. In other words, use the table as a guide.
-The first widely used version, SSL 2.0, appeared in 1995, and the name TLS arrived in 1999.
-TLS is the standard successor of SSL, the Secure Sockets Layer from Netscape. The word transport says that it protects data carried by a transport such as TCP. The name TLS first appeared in 1999, in RFC 2246.
+The word transport says that it protects data carried by a transport such as TCP. The name TLS first appeared in 1999, in RFC 2246.
 The older versions had weaknesses, which explains why they were removed. In other words, use current versions. Please verify dates in the listed documents before quoting them. For example, a server that still offers 1.0 will be flagged by scanning tools.
 ## 16
 Certificate failures arrive suddenly and hit everyone at once. That is, they are dated failures.
@@ -498,14 +356,11 @@ Certificate failures arrive suddenly and hit everyone at once. That is, they are
 |Key leak|Trust in the site|Report or monitoring|Revoke and replace|
 |Authority distrusted|All its certificates|Browser announcements|Move to another|
 |Bad protocol change|Old clients|Some cannot connect|Restore, then plan|
-|Authority problem|Many sites|Trust errors|Switch issuer|
 |Wrong chain|Some clients|Partial failures|Fix the chain|
 |Clock wrong on client|That device|Valid seen as expired|Correct the clock|
 First, confirm what the server is really sending. Second, check the dates and names. Third, check what changed. Fourth, test from another network.
 Keep a written renewal procedure for the day automation breaks. For example, include where the key is and how to reload the server.
 Tell users the truth quickly. For example, say that the certificate expired and when it will be fixed.
-Certificate failures are total for the affected name. That is, everyone sees an error at once.
-First, read the exact error. Second, check the dates and names with a command. Third, check the client's clock. Fourth, look at recent changes.
 Alert well before expiry, and test the renewal path, not only the certificate.
 Practise the emergency replacement of a key once, so that the steps are known.
 ## 17
@@ -516,17 +371,14 @@ Beginners often misread the padlock and its errors. That is, check these.
 |Disable checks in testing|Quick fix|The setting reaches production|
 |One renewal is enough|It worked once|Every period needs it|
 |Encryption at the edge covers all|HTTPS in the browser|Inside links may be plain|
-|HTTPS means the site is safe|Padlock looks reassuring|It proves identity, not honesty|
 |Encrypted means verified|Both sound secure|Verification is a separate check|
 |Self signed is fine in production|It encrypts|No one vouches for it|
-|TLS hides the site name|Data is encrypted|The name and address can be seen|
 |0-RTT is free speed|It is faster|It can be replayed|
 The third mistake is the costliest. For example, a test option is copied into the live configuration and nobody sees it.
 In other words, give test systems real certificates from a private authority instead.
 The second mistake matters for privacy. That is, a watcher can still see which server you contact and how much you send.
-Beginners often misread what TLS promises. That is, check these.
 The first mistake is exploited by fraudulent sites that obtain valid certificates for their own names. For example, a padlock says nothing about whether the shop will deliver.
-The fifth matters for payments. In other words, never accept a state changing request in early data.
+The 0-RTT mistake matters for payments. In other words, never accept a request that changes something in early data.
 Explain to users what the padlock does and does not mean.
 ## 18
 Several tools protect data in other ways. That is, compare what each covers.
@@ -535,16 +387,12 @@ Several tools protect data in other ways. That is, compare what each covers.
 |VPN|All traffic between two points|A tunnel, not per application|
 |End-to-end encryption|Content between users|Even the server cannot read it|
 |Signed tokens|Claims inside a request|Do not hide the content|
+|SSL|The older version of TLS|Retired and insecure|
+|IPsec|All traffic between two hosts|Works at the network layer|
+|Signed files|Proof of who made a file|Not a channel|
 These are layers that work together. For example, a chat app uses TLS to its server and end-to-end encryption between people.
 In other words, TLS protects the road, and not necessarily the places at either end.
 Signed tokens are often mistaken for secrets. For example, anyone who holds one can read its contents.
-Several ideas sit close to TLS and get confused. That is, compare them.
-|Term|What it is|Difference|
-|SSL|Older predecessor|Retired and insecure|
-|SSH|Secure remote login|Own key trust model|
-|IPsec|Encryption at the network layer|Protects all traffic between hosts|
-|Signing of files|Proof of origin for data|Not a channel|
-|Passwords and tokens|Who the user is|Sent inside TLS|
 SSH also uses public keys, but a user usually trusts a server's key on first use instead of through an authority. That is, the trust model differs.
 For example, a change in a server's SSH key triggers a strong warning. In other words, check such warnings rather than deleting the old entry.
 TLS protects the channel, and your application still decides what each user may do.
@@ -556,17 +404,12 @@ Choose certificates by who must trust them. That is, match the audience.
 |Internal services|Private authority|You run it|
 |Service to service|Mutual TLS|More certificates|
 |Local development|Local test authority|Install it on your machine|
-The sensible default is TLS 1.3, with 1.2 kept only for older clients. In other words, turn off the old versions.
-Record who owns each certificate. That is, an alert needs someone to receive it.
-Check the certificate plan when you add a domain. That is, a new name needs cover before users reach it.
-Choose TLS options by who connects and what is at stake. That is, match protection to risk.
-|Situation|Choice|Price|
-|Public website|TLS 1.3 and automated certificates|Renewal automation|
-|Internal services|Mutual TLS with short certificates|An authority to run|
 |Old devices must connect|Keep 1.2 with strong ciphers|Weaker than 1.3|
 |Fast repeat requests|0-RTT for safe reads only|Replay care|
 |Highest key protection|Hardware module|Cost and latency|
-The sensible default is a current version, verification on, automated renewal and alerts. In other words, most teams need no exotic setting.
+The sensible default is TLS 1.3, with 1.2 kept only for older clients. In other words, turn off the old versions.
+Record who owns each certificate. That is, an alert needs someone to receive it.
+Check the certificate plan when you add a domain. That is, a new name needs cover before users reach it.
 If a requirement says end to end encryption, check that it does not stop at the load balancer.
 Keep an inventory of where TLS ends.
 Write it in the design document so that new engineers see it.
@@ -580,15 +423,11 @@ Interviewers ask about TLS to check that you know what it proves. That is, answe
 |What is mutual TLS?|Both sides show certificates|
 |What does a certificate contain?|Names, public key, issuer, dates and signature|
 |How does a client trust it?|A chain to a root in its store, plus a name match|
-|Why use both key types?|Asymmetric to agree, symmetric for speed|
 |What is SNI?|The server name sent in the first message|
-|What is mTLS?|Both sides present certificates|
 |What is the risk of 0-RTT?|Replay of early data|
 A strong answer walks the handshake briefly. For example, offer, certificate, check, shared secret, data.
 Then say where you would end TLS and why. That is, show the trade between simplicity and privacy.
 If asked about an outage, mention expiry first. In other words, check the dates before you suspect anything clever.
-Interviewers often ask what happens in a secure connection. That is, give the order.
-A strong answer walks through the handshake and states what each check protects against.
 For example, say that the signature proves the server holds the private key.
 Then mention expiry and renewal, since they cause real outages in production systems. Add that you would alert well before the date and test the automated renewal.
 ## 21
@@ -600,7 +439,6 @@ Test your memory. That is, cover the right column and answer.
 |What replaced SSL?|TLS|
 |What header enforces HTTPS?|HSTS|
 |What three things does TLS give?|Secrecy, integrity and authentication|
-|Where is the private key kept?|On the server, never shared|
 |What is forward secrecy?|Old sessions stay safe if the key leaks later|
 |Which field must match the address typed?|The certificate's subject alternative names|
 |How many round trips does TLS 1.3 need for a new visit?|One|
@@ -608,7 +446,6 @@ Test your memory. That is, cover the right column and answer.
 If an answer was hard, reread step 4. In other words, say the handshake aloud from the start.
 As practice, run the programs above, then open a site's certificate and follow its chain to the root.
 Then turn the computer clock forward in a test machine. That is, watch a good certificate become invalid.
-If one answer was hard, reread step 4. In other words, draw the handshake arrows and label each check.
 As a practice task, open a site, click the padlock and read the certificate's names, issuer and dates.
 Then run the policy test and change one setting to see it fail. Then restore it and run the test again to see it pass.
 ## 22

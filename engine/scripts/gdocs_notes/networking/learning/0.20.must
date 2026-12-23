@@ -1,0 +1,17 @@
+# What a beginner must learn from 0.20 (Rule 118); merge of old 0.3 and 0.3.1
+FROM: RFC 8446 (TLS 1.3); RFC 5280 (certificates); RFC 6797 (HSTS); Ristic, Bulletproof TLS and PKI
+MAIN: dm
+TLS | What three things does TLS give? | explain
+HTTPS | What is the difference between HTTP and HTTPS? | explain
+Handshake | What happens in the TLS handshake? | both
+Certificate | What does a certificate link together, and who signs it? | both
+Certificate authority | What does a certificate authority do? | both
+Chain of trust/Certificate chain | How does a browser get from your certificate to an authority it trusts? | both
+Trust store | What is in the trust store? | picture
+Private key | Who holds the private key, and what if it leaks? | both
+Symmetric key | What is the symmetric key used for? | both
+Forward secrecy | What is forward secrecy? | explain
+SNI | Why does the client send the site name first? | both
+mTLS | What is mutual TLS and where is it used? | explain
+0-RTT | What is 0-RTT and what is its danger? | explain
+HSTS | What does HSTS tell the browser? | explain
