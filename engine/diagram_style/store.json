@@ -6141,6 +6141,125 @@
    ]
   },
   {
+   "note": "0.6.3",
+   "key": "d1",
+   "kind": "flow",
+   "title": "The click in one line",
+   "data": [
+    "Read the URL > Find the address > Connect > Secure > Ask > Receive > Draw"
+   ]
+  },
+  {
+   "note": "0.6.3",
+   "key": "d2",
+   "kind": "cols",
+   "title": "An order and a page load",
+   "data": [
+    "Order: read the form; find the address; call and check; receive parcels; assemble",
+    "Page: parse the URL; DNS lookup; connect and verify; receive data; render"
+   ]
+  },
+  {
+   "note": "0.6.3",
+   "key": "d3",
+   "kind": "seq",
+   "title": "The main exchanges of a first visit",
+   "data": [
+    "actors: Browser; DNS resolver; Server",
+    "0>1 what is the address",
+    "1>0 the address",
+    "0>2 open connection and TLS",
+    "2>0 certificate and keys",
+    "0>2 GET the page",
+    "2>0 200 and HTML"
+   ]
+  },
+  {
+   "note": "0.6.3",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Stages 1 to 3, the path gets longer inside",
+   "data": [
+    "One server > Separate database > Load balancer and many servers"
+   ]
+  },
+  {
+   "note": "0.6.3",
+   "key": "d5",
+   "kind": "layers",
+   "title": "Stages 4 and 5, the global path",
+   "data": [
+    "User: Browser with cache",
+    "Edge: CDN near the user; CDN near the user",
+    "Region: Load balancer; App servers",
+    "Data: Cache; Database"
+   ]
+  },
+  {
+   "note": "0.6.3",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A machine of the kind that answers the click",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.6.3",
+   "key": "d7",
+   "kind": "flow",
+   "title": "Where each error comes from",
+   "data": [
+    "Unknown host > Timeout > Certificate warning > Error status > Blank page"
+   ]
+  },
+  {
+   "note": "0.6.3",
+   "key": "d8",
+   "kind": "flow",
+   "title": "Reading the warning",
+   "data": [
+    "Certificate warning > Not the real server > Hotel portal > Log in > Page loads"
+   ]
+  },
+  {
+   "note": "0.6.3",
+   "key": "d9",
+   "kind": "flow",
+   "title": "From bytes to pixels",
+   "data": [
+    "HTML arrives > Structure built > Styles applied > Layout > Paint > Scripts update"
+   ]
+  },
+  {
+   "note": "0.6.3",
+   "key": "d10",
+   "kind": "flow",
+   "title": "What the program measures",
+   "data": [
+    "Lookup time > Connect time > TLS time > First byte time"
+   ]
+  },
+  {
+   "note": "0.6.3",
+   "key": "d11",
+   "kind": "flow",
+   "title": "The order of checks",
+   "data": [
+    "Name > Connect > Certificate > Status > Page"
+   ]
+  },
+  {
+   "note": "0.6.3",
+   "key": "d12",
+   "kind": "cols",
+   "title": "A first visit and a return visit",
+   "data": [
+    "First visit: lookup; connect; TLS; download everything",
+    "Return visit: cached name; reused or resumed connection; cached files"
+   ]
+  },
+  {
    "note": "0.6.4",
    "key": "d1",
    "kind": "flow",
