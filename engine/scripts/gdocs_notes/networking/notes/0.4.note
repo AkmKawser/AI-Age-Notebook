@@ -22,15 +22,10 @@ Second, you put the parcel in a box and write a name and a desk number on it. Th
 Third, the post office puts the box in a larger sack marked with the city address. This is like the IP header.
 Fourth, the driver puts a tag on the sack for the next depot only. This is like the link header, and it is replaced at every depot.
 Finally, at the other end each wrapping is removed in the reverse order, until your friend reads the card. That is, the last wrapping added is the first one removed.
-@seq d2 | A parcel passes through levels of handling
-  actors: You; Post office; Truck; Friend
-  0>1 boxed gift with address
-  1>2 sack of parcels for one city
-  2>1 sack unloaded at the far office
-  1>3 parcel delivered
-  3>3 opens box, then wrapping
-  how: Read the arrows from top to bottom and follow the parcel.
-  desc: You hand a boxed gift to the post office. The office groups it with others and gives the sack to the truck. The truck delivers the sack to the far office. That office delivers the parcel, and your friend unwraps it. First, each actor reads only its own label. Second, nobody needs to know the whole route. Without it: you would have to drive the gift yourself. Takeaway: each level trusts the level below.
+@down d2 | A parcel is wrapped step by step
+  Gift and card > Box with name and desk number > Sack with the city address > Tag for the next depot > Friend unwraps it all
+  how: Read from left to right and watch one wrapping being added at each step.
+  desc: The gift goes in a box, the box in a sack, and the sack gets a tag for the next depot only. At the far end the wrappings come off in reverse order. First, each handler reads only its own label. Second, nobody needs to know the whole route. Without it: you would have to drive the gift yourself. Takeaway: each level trusts the level below.
 Where the analogy stops: a parcel travels as one object, while network data is often cut into many small pieces that may take different paths. Also, a router changes a hop counter inside the box, and address translation can rewrite addresses, so the inner box is not completely untouched.
 ## 3
 Learn these words first, because the rest of the topic is built from them [2]. That is, a few small ideas unlock the whole picture.

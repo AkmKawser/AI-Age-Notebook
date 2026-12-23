@@ -4625,15 +4625,10 @@
   {
    "note": "0.4",
    "key": "d2",
-   "kind": "seq",
-   "title": "A parcel passes through levels of handling",
+   "kind": "down",
+   "title": "A parcel is wrapped step by step",
    "data": [
-    "actors: You; Post office; Truck; Friend",
-    "0>1 boxed gift with address",
-    "1>2 sack of parcels for one city",
-    "2>1 sack unloaded at the far office",
-    "1>3 parcel delivered",
-    "3>3 opens box, then wrapping"
+    "Gift and card > Box with name and desk number > Sack with the city address > Tag for the next depot > Friend unwraps it all"
    ]
   },
   {

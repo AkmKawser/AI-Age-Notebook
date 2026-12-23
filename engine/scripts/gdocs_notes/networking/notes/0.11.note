@@ -47,7 +47,7 @@ Think of a large office with one public telephone number. That is, staff sit beh
 First, when you call out, the switchboard notes your extension so the reply finds you.
 Second, a stranger who rings the main number has no extension to ask for.
 Third, the office can tell the switchboard: send calls about deliveries to extension 12.
-Fourth, or you can ring an answering service yourself and keep the line open, so callers ring the service and it passes them to you.
+Fourth, or you can ring an answering service yourself and keep the line open, so callers ring the service and it connects them to you.
 In other words, the third way changes the office, and the fourth way uses an outside helper.
 The third way is port forwarding. The fourth way is a tunnel. For example, the tunnel works even when you cannot touch the switchboard.
 @cols d2b | A switchboard and a router
@@ -55,7 +55,7 @@ The third way is port forwarding. The fourth way is a tunnel. For example, the t
   Network: one public address; private addresses; port forwarding rule; tunnel service
   how: Compare the two columns line by line.
   desc: Each office idea has a network twin. First, the helper sits where everyone can reach it. Without it: you must change the router. Takeaway: either change the door or use a go-between.
-The analogy stops at one point. That is, a tunnel carries every byte, while an answering service only takes messages.
+The analogy stops at one point. That is, a tunnel carries every byte, while a real answering service often only takes messages.
 ## 3
 Learn these words first, because every cloud network page uses them [3]. That is, they are the vocabulary of translation.
 |Word|Plain meaning|Example|
@@ -68,20 +68,11 @@ Learn these words first, because every cloud network page uses them [3]. That is
 |DNAT|Changing the destination address|Port forwarding|
 |Translation table|Memory of who is who|One line per connection|
 |CGNAT|Translation run by the provider|Mobile networks|
+|Port forwarding|A rule that sends a port inward|Public 8080 to laptop 3000|
+|Tunnel|A connection you open outward that carries others in|A relay service|
 A port is a 16-bit number, so it runs from 0 to 65535. For example, a web server usually listens on port 443, and your browser picks a high number for its own end.
 A connection is identified by five things: protocol, source address, source port, destination address and destination port. In other words, changing the source port is enough to tell two connections apart.
 The source is who sent a packet and the destination is who it is for. That is, translation changes one or both.
-Learn these words first [5] [2]. That is, router menus use them.
-|Word|Plain meaning|Small example|
-|Private address|Works only inside your network|192.168.1.20|
-|Public address|Reachable on the Internet|Given by your provider|
-|NAT|Router rewriting addresses|One public, many private|
-|Port forwarding|A rule that sends a port inward|Public 8080 to laptop 3000|
-|Tunnel|A connection you open outward that carries others in|A relay service|
-|CGNAT|Your provider also shares an address|No public address of your own|
-The private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 [2]. In other words, routers on the Internet do not forward them.
-A port is a number that picks one program on a machine. For example, a test web server may listen on port 3000.
-NAT (Network Address Translation) is the router's habit of swapping private addresses for its own.
 ## 4
 In real life: the router under your desk does this thousands of times a day. A cloud NAT gateway does the same job for servers in a private subnet [4].
 Why this matters so much: it decides who can start a conversation with whom. A design that forgets translation may fail only in production, where servers sit behind gateways. That is, the same code behaves differently on each side of a border.
@@ -201,7 +192,7 @@ In other words, a translating device is not a simple wire: it has memory, and me
   desc: Each entry ties the private end to the public end for one remote party. A timer removes it when quiet. First, the protocol keeps TCP and UDP apart. Second, the remote party lets one public port serve different destinations on many devices. Without it: the device could not tell flows apart. Takeaway: one line per conversation.
 @photo p1 | A real home router, where translation usually happens
   router
-  how: Look at the antennas and the sockets on the back.
+  how: Look at the antennas and the shape of the box.
   desc: This box holds the translation table for a home. First, one socket faces the provider and carries the public side. Second, the other sockets and the radio face the private side. Without it: each device would need its own public address. Takeaway: the translator is a real box on a shelf.
 These are the parts of the path [5] [12] [13]. That is, each can be the reason it fails.
 |Part|What it does|Check|If wrong|
@@ -255,9 +246,6 @@ A team reports that a nightly job in a private subnet fails after a few minutes 
 |Keepalive|A small periodic message that keeps an entry alive|
 |NAT gateway|The managed translator for the subnet|
 |Reset|A message that ends a connection|
-|Agent|The tunnel program|
-|Temporary name|A public address for the demo|
-|Access rule|Who may open it|
 Step 1: the job opens a database connection that goes out through the gateway.
 Step 2: it computes for several minutes without sending anything.
 Step 3: the gateway removes the quiet entry. The exact limit depends on the product (verify yours).
@@ -271,6 +259,10 @@ What to notice: First, quiet connections are at risk; that is, long computations
   desc: The connection opens and works. Silence follows. The gateway forgets it. The next message fails. A periodic signal would have kept the entry alive. First, the application did nothing wrong in its logic. Without it: the team would search the database for a fault it does not have. Takeaway: know your idle timeouts.
 A second case shows the inbound side.
 A small team must show a client an unfinished booking page today. That is, there is no time to set up hosting.
+|Word you need|Meaning in this example|
+|Agent|The tunnel program|
+|Temporary name|A public address for the demo|
+|Access rule|Who may open it|
 Step 1: the developer runs the page locally with test data only.
 Step 2: they start a tunnel with a login in front of it.
 Step 3: they send the client the temporary name and password.
@@ -365,7 +357,6 @@ A real device also records the remote end and removes old entries, which this mo
   Outbound flow > Already mapped > Reuse port > Inbound port > Look up or drop
   how: Read from left to right.
   desc: An outbound flow is looked up. A known flow keeps its port. An inbound packet is matched by port and is dropped when nothing matches. First, the default for unknown inbound traffic is refusal. Without it: any outsider could reach any inside host. Takeaway: no entry, no entry allowed.
-The second program copies bytes between two connections, which is the heart of a tunnel.
 This program is a tiny forwarder. That is, it copies bytes between two connections, which is the heart of a tunnel.
 ```
 # forward.py
@@ -483,22 +474,20 @@ Logs at the relay record who opened what. For example, that helps after an incid
   how: Compare the two columns.
   desc: The left column is direct. The right column is easier to protect but involves a third party. First, choose by who you trust and what you can change. Without it: you would pick by habit. Takeaway: both are trade-offs.
 ## 15
-NAT stands for Network Address Translation, because it translates addresses between networks. PAT adds Port Address Translation, since ports are translated too. The name NAT was written down in 1994, in RFC 1631.
+NAT stands for Network Address Translation, because it translates addresses between networks. PAT adds Port Address Translation, since ports are translated too. The name describes the job.
 The design was proposed as a short term answer to the shortage of addresses, and it became permanent.
 |Year|What happened|Who or source|
 |1994|NAT described|RFC 1631, Egevang and Francis [11]|
 |1996|Private ranges fixed|RFC 1918 [2]|
 |2001|Traditional NAT defined|RFC 3022 [5]|
+|2006|SSH specified, including forwarding|RFC 4254 [14]|
 |2007|UDP behaviour requirements|RFC 4787 [10]|
 |2012|Range for carrier-grade NAT|RFC 6598 [9]|
-|2006|SSH specified, including forwarding|RFC 4254 [14]|
 The first description expected NAT to be temporary until a larger address space arrived. In other words, the workaround outlived its plan.
 This history explains why so many protocols have extra steps to get through translation.
-The first published description of this translator is RFC 1631 [11]. In other words, you can read where the idea started.
 The name port forwarding says what happens: traffic for one port is forwarded to another place. A tunnel is called so because one connection travels inside another. The word tunnelling is old in networking.
 The need grew when home networks began sharing one address through translation in the 1990s [5].
 Please verify dates in the listed sources before quoting them. That is, commercial tunnel services are newer and change often.
-The first description of translation dates from 1994, and the private ranges followed in 1996. The word tunnel is the name for one protocol carried inside another.
 ## 16
 These failures often appear under load or after a restart. That is, ask what changed in traffic or equipment.
 |Failure|Blast radius|How you notice|Recovery|
@@ -527,7 +516,6 @@ Beginners often get these wrong. That is, check yourself against the table.
 |Open connections stay open|No error yet|Quiet entries expire|
 |Port forwarding works anywhere|It worked at home|Carrier translation can block it|
 |A random name keeps it private|Nobody was told|Names leak and are scanned|
-|Forwarding works everywhere|It worked for a friend|Shared addresses block it|
 |Laptop as a server is fine|Demo went well|It sleeps and moves|
 |The tunnel adds login|It feels official|Only if you set it|
 |Delete nothing|It might be needed|Old rules stay open|
@@ -535,7 +523,7 @@ The second mistake affects security and analytics. For example, a rate limit on 
 The fourth mistake appears as random errors in background jobs. In other words, set keepalives where long quiet periods are normal.
 Write down every translation point in your design, so that you can reason about each one.
 Beginners often trade safety for speed. That is, check these.
-The third mistake shows up when the lid closes. For example, a payment callback then fails and nobody knows why.
+The laptop mistake shows up when the lid closes. For example, a payment callback then fails and nobody knows why.
 In other words, move anything that matters to a real host.
 Also check what your program prints on errors. That is, a detailed error page tells a stranger too much.
 Writing down each path takes one minute.
@@ -560,7 +548,7 @@ Several related tools cross the same boundary. That is, compare them.
 These differ by who may connect and who carries the traffic. For example, a VPN suits staff and a public proxy suits customers.
 In other words, do not publish what only your team needs.
 Draw which side starts each connection, and the differences become easy to see.
-The table helps you pick the narrowest one.
+Pick the narrowest tool that does the job.
 ## 19
 Choose the translation arrangement by who must start connections. That is, inbound and outbound needs differ.
 |Choice|Gain|Price|Pick it when|
@@ -617,11 +605,9 @@ Test yourself before moving on. That is, cover the right column and answer.
 |Who opens the tunnel connection?|The inside agent|
 |What should a demo never contain?|Real customer data|
 |What closes a tunnel?|Stopping the agent|
-If one answer was hard, reread step 4. In other words, draw the four arrows of one translated request with the addresses written on them.
+If one answer was hard, reread section 4. In other words, draw the four arrows of one translated request with the addresses written on them.
 As a practice task, compare your computer's address with the one shown by a site that reports your public address. Explain why they differ.
 Then list every translation point between your computer and that site, as far as you can tell.
-Test your memory. That is, cover the right column and answer.
-If an answer was hard, reread step 4. In other words, draw the router and both methods.
 As practice, list every port your own router forwards. Then ask whether each is still needed.
 Then try reaching your own test page from a phone with Wi-Fi switched off. That is, you will see at once whether a path exists.
 ## 22
