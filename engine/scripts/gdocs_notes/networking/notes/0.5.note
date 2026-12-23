@@ -1,0 +1,307 @@
+TITLE: 0.5 Network Performance and HTTP/3 (QUIC): Why Pages Feel Slow and What Fixes Them
+SUB: Networking, Intermediate. Delay, bandwidth, round trips and the newer transport that cuts waiting.
+## 1
+In real life: QUIC is software, a library used by browsers and servers that runs over UDP [1].
+A fast Internet line does not guarantee a fast page. That is, a page needs many messages back and forth before it appears.
+Each exchange takes time to travel. For example, a message to a far continent and back can take a few hundred milliseconds.
+A page that needs ten such exchanges in a row will feel slow on any line, however wide.
+==Waiting for round trips, not lack of bandwidth, is often what makes a page slow.== That is, distance and order matter most.
+Loss makes it worse. A single lost packet can hold back data that has already arrived.
+If you do not understand this topic, you may buy more bandwidth and see no change at all.
+@flow d1 | Where the waiting comes from
+  Find address > Connect > Secure > Request > Wait > Receive
+  how: Read from left to right.
+  desc: Before the first byte of a page arrives, several exchanges happen in order. First, each one costs a trip across the network. Without it: you would look only at the size of the file. Takeaway: count the trips before the bytes.
+## 2
+Think of ordering food from a shop across town. That is, the van has a size and the road has a length.
+First, a bigger van carries more boxes at once, which is bandwidth.
+Second, the road still takes the same time to drive, which is latency.
+Third, if you must phone, wait, pay and wait before the van leaves, you add trips.
+Fourth, if one box falls off and the driver stops everything to fetch it, all your boxes are late.
+In other words, a bigger van helps a large order, but it does nothing for the length of the road.
+The worker who plans well asks for everything in one call. That is, fewer conversations means less waiting.
+@cols d2 | The van and the road
+  Van size: how much fits at once; matters for large files
+  Road length: how long a trip takes; matters for many small exchanges
+  how: Compare the two columns.
+  desc: The left column is bandwidth. The right column is latency. First, pages with many small files feel the road, not the van. Without it: you would fix the wrong one. Takeaway: know which of the two limits you.
+The analogy stops at one point. That is, a network sends thousands of small packets and adjusts its speed as it goes.
+## 3
+Learn these words first [2] [3]. That is, performance reports use them.
+|Word|Plain meaning|Small example|
+|Latency|Time for data to travel|40 milliseconds one way|
+|Round trip time|There and back|80 milliseconds|
+|Bandwidth|The most data per second|100 megabits|
+|Throughput|The data actually delivered per second|60 megabits|
+|Multiplexing|Many requests sharing one connection|Images and script together|
+|Head-of-line blocking|One stuck item holds back those behind|A lost packet stalls all|
+QUIC is a transport protocol that runs over UDP and includes encryption. In other words, it combines jobs that TCP and TLS did separately.
+HTTP/3 is HTTP carried over QUIC. For example, the same requests and replies travel on a new road.
+A handshake is the opening talk before useful data can flow.
+## 4
+In real life: QUIC runs inside the program as a library, and the operating system only moves its UDP packets [1].
+Why this matters so much: users leave slow pages, and every service call inside your system pays the same costs. Small delays add up across a chain of calls.
+First, delay has parts. Signals take time to travel. Devices take time to send and queue packets. Servers take time to answer. You can reduce the second and third, but not the speed of light.
+Second, TCP starts carefully. It sends a small amount and grows as acknowledgements return, which is called slow start. So a short transfer may finish before the line reaches full speed.
+Third, older web versions lined requests up. HTTP/1.1 handles one request at a time on a connection. HTTP/2 shares one connection among many requests [3]. ==HTTP/2 removed the waiting line in HTTP, but one lost TCP packet still stalls every request on that connection.== That is, the line moved down to the transport.
+Fourth, QUIC gives each request its own stream. ==In QUIC, a lost packet delays only the stream it belonged to.== By this I mean that other requests carry on.
+Fifth, QUIC merges the transport and security handshakes. A new connection needs one round trip before data, and a returning one can send data at once, with some risk of replay [1] [4].
+Sixth, a QUIC connection is named by an identifier, not by addresses. A phone that moves from Wi-Fi to mobile data can keep the same connection.
+There are costs. Some networks block UDP, so clients fall back to TCP. Handling packets in a program can use more processor time.
+What this is NOT: HTTP/3 does not shorten the distance to your server. It removes some waiting. A nearby copy of the content still helps more for far users.
+* Cut round trips first, then keep one lost packet from blocking everything else.
+@seq d3 | Opening a connection, old and new
+  actors: Browser; Server
+  0>1 TCP hello
+  1>0 TCP reply
+  0>1 TLS hello
+  1>0 TLS reply
+  0>1 QUIC hello with TLS
+  1>0 QUIC reply, ready
+  how: Read from top to bottom.
+  desc: The first four arrows are the older way, two exchanges one after the other. The last two are QUIC, one exchange. First, one trip is saved. Without it: each new connection waits twice. Takeaway: fewer handshakes means faster starts.
+## 5
+We grow one slow site into a fast one. That is, each stage attacks a different wait.
+Stage 1: one server far from users, one connection per file, no compression.
+Stage 2: connections are kept open and reused, so handshakes happen once.
+Stage 3: files are compressed and cached, so fewer bytes and fewer requests travel.
+@flow d4 | Stages 1 to 3, fewer trips and fewer bytes
+  New connection each time > Reuse connections > Compress and cache
+  how: Read from left to right.
+  desc: First every file pays for a handshake. Then one connection is reused. Then less data travels. First, these changes are cheap. Without it: you would pay for the same work again and again. Takeaway: reuse before you buy.
+Stage 4: copies are placed near users by a content delivery network, which shortens the road.
+Stage 5: HTTP/2 and then HTTP/3 are switched on, so many requests share a connection with less blocking.
+@layers d5 | Stages 4 and 5, shorter road and better transport
+  Users: Phones; Laptops
+  Edge: Cached copy nearby; HTTP/3
+  Origin: Your servers
+  how: Read from top to bottom.
+  desc: Users reach a near copy over a modern protocol. Only misses travel to your servers. First, distance is reduced before protocol tricks. Without it: every request would cross the world. Takeaway: move content closer, then send it better.
+Note 0.5.1 covers packet sizes, small-packet delays and tuning in depth. For example, it explains path MTU discovery.
+## 6
+Performance belongs in the requirements, not only in tuning. That is, set a target before you design.
+|Design level|What matters|Example question|
+|Requirements (current focus)|A speed target|How fast must the page show?|
+|High-level design|Regions and caches|Where do users sit?|
+|Application architecture|Number of calls|Can calls run together?|
+|Low-level design|Protocol settings|Is HTTP/3 enabled?|
+A target should name a percentile. For example, ninety-five of every hundred requests finish within 300 milliseconds.
+==Averages hide the slow users, so always look at percentiles.== That is, the slowest few often matter most.
+Then count the calls in a chain. In other words, ten calls of 30 milliseconds in a row already take 300.
+## 7
+These are the main sources of delay [2]. That is, each has its own cure.
+|Source|What it is|Cure|
+|Name lookup|Finding the address|Caching|
+|Handshake|Opening and securing|Reuse, HTTP/3|
+|Distance|Travel time|Servers or copies nearby|
+|Queueing|Waiting in buffers|Less load, better queue control|
+|Server time|Doing the work|Faster code and queries|
+|Transfer|Sending the bytes|Compression and smaller files|
+Measure which part is largest before changing anything. For example, a browser's network panel shows each phase of each request.
+A change to the protocol will not help if the server takes two seconds to answer. In other words, fix the largest part first.
+@star d6 | What adds up to the wait
+  center: Time to show a page
+  leaves: Name lookup; Handshake; Distance; Queues; Server work; Transfer
+  how: Start in the middle and read each spoke.
+  desc: Each spoke adds time to the page. First, the sizes differ from site to site. Without it: you might optimise a tiny part. Takeaway: measure all of them.
+@photo p1 | Servers placed close to users shorten the road
+  server
+  how: Look at the stacked machines.
+  desc: A content delivery network puts machines like these in many cities. First, a nearby copy answers quickly. Second, the far origin is asked less often. Without it: every byte would cross the distance. Takeaway: location is a performance tool.
+## 8
+Follow a page load over HTTP/3. That is, watch the trips.
+Step 1: the browser learns that the site offers HTTP/3, from an earlier reply header or a DNS record.
+Step 2: it sends a QUIC packet that carries the security hello.
+Step 3: the server replies, and the connection is ready after one round trip.
+Step 4: the browser opens a separate stream for each request.
+Step 5: replies arrive in any order, each on its own stream.
+Step 6: if one packet is lost, only that stream waits for the resend.
+==The browser usually learns about HTTP/3 from a first visit over an older version.== By this I mean the very first load may not use it.
+If UDP is blocked, the browser falls back to TCP. For example, some office networks allow only TCP, and the page still loads.
+@flow d7 | A page load over QUIC
+  Learn support > One handshake > Open streams > Replies in any order > Resend only what was lost
+  how: Read from left to right.
+  desc: The browser discovers HTTP/3, connects once and opens many streams. First, loss stays local to a stream. Without it: one gap would stall everything. Takeaway: independent streams are the main gain.
+## 9
+A news site is slow for readers on mobile phones. That is, the line is weak and often changes.
+|Word you need|Meaning in this example|
+|Packet loss|Some data never arrives|
+|Migration|Keeping a connection across networks|
+|Waterfall|The chart of request timing|
+Step 1: the team reads the waterfall and sees many handshakes and long waits.
+Step 2: they reuse connections and compress text.
+Step 3: they place images on a content delivery network.
+Step 4: they enable HTTP/3 and keep TCP as a fallback.
+Step 5: they compare the slow percentile before and after.
+Without it: readers on trains give up. With it: the slow cases improve most.
+What to notice: First, the largest gain came before the new protocol; that is, reuse and nearby copies. Second, HTTP/3 helps lossy lines; in other words, a clean office line may show little change. Third, measurement decided; by this I mean nobody guessed.
+@flow d8 | How the team worked through the delay
+  Measure > Reuse and compress > Move content closer > Enable HTTP/3 > Compare
+  how: Read from left to right.
+  desc: The team measures first and compares last. In between it fixes the biggest waits. First, the order saves effort. Without it: a new protocol would be blamed or praised without proof. Takeaway: measure, change, measure.
+## 10
+You meet these ideas in browsers, apps and server-to-server calls. That is, the same costs apply.
+|Place|Typical wait|Common fix|
+|Web page|Many small files|HTTP/2 or HTTP/3, caching|
+|Mobile app|Changing networks|QUIC migration|
+|Service calls|New connection each time|Connection pool|
+|Video|Loss and jitter|Buffering and adaptive quality|
+|Large backup|Bandwidth|Parallel transfers|
+You can check which protocol a site uses in the browser's developer tools. For example, add the protocol column in the network panel.
+Inside a data centre, round trips are short. In other words, connection reuse matters more there than a change of protocol.
+## 11
+Inside QUIC, data travels in packets that carry frames for different streams. That is, one packet can serve several requests.
+First, each packet has a number that is never reused, which makes loss easier to detect.
+Second, the receiver reports which packets arrived, and the sender resends the missing data in a new packet.
+Third, each stream has its own flow control, and the connection has one too.
+Fourth, congestion control limits how much is in flight, much as TCP does [5].
+Fifth, almost the whole packet is encrypted, so middle boxes cannot read or rewrite it.
+==QUIC still obeys congestion control, so it does not make a crowded network wider.== That is, fairness to other traffic remains.
+The connection identifier lets the server recognise a client whose address changed. For example, it checks the new path before sending much data to it.
+@flow d9 | How a lost QUIC packet is repaired
+  Packet lost > Receiver reports gap > Sender resends data > That stream resumes
+  how: Read from left to right.
+  desc: The receiver's report shows the gap. The data goes again in a new packet. First, other streams never stopped. Without it: all of them would wait. Takeaway: repair is per stream.
+## 12
+This program estimates load time from round trips and bandwidth. That is, you can see which one dominates.
+```
+# page_time.py
+def seconds(size_kb, round_trips, rtt_ms, megabits):
+    waiting = round_trips * rtt_ms / 1000
+    sending = size_kb * 8 / 1000 / megabits
+    return waiting + sending
+
+
+print("base:", round(seconds(100, 10, 200, 20), 2))
+print("10x bandwidth:", round(seconds(100, 10, 200, 200), 2))
+print("half the trips:", round(seconds(100, 5, 200, 20), 2))
+```
+Lines 2 to 5: the time is the waiting for trips plus the time to send the bytes.
+Line 8: the base case is a small page on a far connection.
+Lines 9 and 10: the two improvements are compared.
+Using it: run python page_time.py. It prints 2.04, then 2.0, then 1.04.
+Ten times the bandwidth saves almost nothing here. In other words, halving the round trips helps far more.
+It is a simple model that ignores slow start and parallel requests. For example, use real measurements for decisions.
+@flow d10 | What the program adds together
+  Round trips times delay > Size over bandwidth > Add them > Compare changes
+  how: Read from left to right.
+  desc: Two parts are computed and summed. First, for small pages the first part is larger. Without it: bandwidth would look like the answer. Takeaway: model before you spend.
+## 13
+Performance faults are often quiet. That is, nothing fails, it is only slow.
+|What goes wrong|What you see|Safe reaction|
+|No connection reuse|Many handshakes|Turn on keep-alive and pools|
+|UDP blocked|HTTP/3 never used|Keep TCP fallback|
+|Large uncompressed files|Long transfer|Compress and resize|
+|Full buffers|Delay rises under load|Smarter queue control|
+|Too many calls in a row|Delays add up|Run calls together|
+==Very large buffers in network devices can add seconds of delay under load.== That is, data waits in a queue instead of being dropped.
+This is called bufferbloat. For example, a large upload at home can make a video call stutter.
+Test from far places and slow lines, not only from the office. In other words, your own connection is rarely typical.
+A test can guard a speed budget.
+```
+# test_budget.py
+def within_budget(times_ms, limit_ms=300, share=0.95):
+    ordered = sorted(times_ms)
+    return ordered[int(share * len(ordered)) - 1] <= limit_ms
+
+
+assert within_budget([100] * 95 + [900] * 5)
+assert not within_budget([100] * 90 + [900] * 10)
+print("budget check works")
+```
+The second assert is the negative case: too many slow requests must fail the check.
+Alert on the slow percentile, not the average. That is, the average can look healthy while users suffer.
+@flow d11 | Finding why something is slow
+  Measure phases > Find the largest > Change one thing > Measure again > Keep or undo
+  how: Read from left to right.
+  desc: One change is made at a time and checked. First, this shows what helped. Without it: several changes would hide each other. Takeaway: change one thing and compare.
+## 14
+Large services treat round trips as a budget. That is, every layer spends part of it.
+First, they end connections at edge sites close to users, and keep warm connections from the edge to the origin.
+Second, they choose newer congestion control where it suits the path, and test it against the old one.
+Third, they send important files first and delay the rest.
+Fourth, they set time limits on each call and pass the remaining time down the chain.
+==Ending connections near users shortens the handshake even when the data itself must come from far away.== That is, the edge helps uncacheable pages too.
+Early data must be used with care. For example, only send requests that are safe to repeat, such as reading a page.
+@cols d12 | HTTP/2 and HTTP/3
+  HTTP/2: runs over TCP; one loss stalls all; works through almost every network
+  HTTP/3: runs over QUIC on UDP; loss stays in one stream; may need fallback
+  how: Compare the two columns.
+  desc: The left column is widely supported. The right column avoids the shared stall. First, serve both and let the client choose. Without it: some users would be cut off or slowed. Takeaway: offer the new one and keep the old.
+## 15
+The name QUIC began as short for Quick UDP Internet Connections, though the standard now uses it simply as a name.
+It was designed at Google, with Jim Roskind often credited, and then standardised by the IETF.
+|Year|What happened|Who or source|
+|1997|HTTP/1.1 published|RFC 2068|
+|2012|QUIC work begins|Google|
+|2015|HTTP/2 published|RFC 7540|
+|2021|QUIC published|RFC 9000 [1]|
+|2022|HTTP/3 published|RFC 9114 [4]|
+The 3 in HTTP/3 marks the third major version of the web protocol. In other words, the meaning of requests stayed and the carrying changed.
+Please verify dates in the listed sources before quoting them. That is, treat the table as a guide.
+## 16
+Performance failures spread as queues grow. That is, slowness in one place becomes slowness everywhere.
+|Failure|Blast radius|How you notice|Recovery|
+|One slow dependency|Every caller|Latency climbs|Time limits and fallbacks|
+|Retry storm|Whole system|Traffic jumps|Limit and space retries|
+|Lost edge site|One region|Slower for that region|Reroute traffic|
+|Congested link|Users on that path|Loss and delay|Move traffic|
+First, find where the time goes. Second, compare with a normal day. Third, check recent releases. Fourth, reduce load before adding capacity.
+A slow service is often worse than a dead one. For example, callers wait and hold threads until they run out too.
+## 17
+Beginners reach for the wrong fix. That is, check these beliefs.
+|Mistake|Why it happens|What is true|
+|More bandwidth fixes slowness|It is easy to sell|Round trips often dominate|
+|HTTP/3 makes everything fast|It is new|It removes some waits only|
+|The average is enough|It is one number|Percentiles show the pain|
+|Testing from the office is fine|It is convenient|Users are farther and weaker|
+|A lost packet hurts one request|It seems local|Over TCP it stalls them all|
+The first mistake wastes money. For example, a faster line changes a small page by only a few milliseconds.
+Write down the number you measured before each change. In other words, without it you cannot show that anything improved.
+## 18
+Several related methods speed things up. That is, compare what each removes.
+|Term|What it does|Removes|
+|Keep-alive|Reuses a connection|Repeated handshakes|
+|Compression|Shrinks the data|Transfer time|
+|Caching|Keeps a copy|The whole request|
+|Content delivery network|Copies near users|Distance|
+|Preconnect|Opens a connection early|Waiting at the moment of need|
+These stack well together. For example, a cached and compressed file from a nearby site barely waits at all.
+In other words, the fastest request is the one you never have to send.
+## 19
+Choose the fix by the largest wait. That is, let measurement lead.
+|If the wait is|Good choice|Price|
+|Handshakes|Reuse and HTTP/3|Setup work|
+|Distance|Content delivery network|Provider cost|
+|Transfer|Compression, smaller images|Processor time|
+|Server work|Faster queries, caching|Code changes|
+|Loss on mobile|HTTP/3|UDP support needed|
+A sensible default is connection reuse, compression and caching. In other words, do these before anything more advanced.
+Recheck after each release. That is, a new script or image can undo months of work.
+## 20
+Interviewers often ask why something is slow. That is, answer in parts.
+|Question|Answer|
+|Latency or bandwidth?|Trip time against amount per second|
+|What does HTTP/2 improve?|Many requests on one connection|
+|What does HTTP/3 improve?|Loss no longer stalls all streams|
+|Why is QUIC over UDP?|So it can be changed without new kernels|
+|What is a slow percentile?|The time most requests beat|
+A strong answer starts with measurement. For example, say you would look at the timing of each phase first.
+Then name one change and its price. That is, show that each gain costs something.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|What limits many small exchanges?|Latency|
+|What does QUIC run over?|UDP|
+|How many round trips for a new QUIC connection?|One|
+|What stalls HTTP/2 after a loss?|TCP ordering|
+|Which number shows slow users?|A high percentile|
+If an answer was hard, reread step 4. In other words, draw the two handshakes side by side.
+As practice, run the program above with your own numbers, then open a site and read its timing chart.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] RFC 9000, QUIC: A UDP-Based Multiplexed and Secure Transport, 2021.
+- [2] Ilya Grigorik, High Performance Browser Networking, 2013.
+- [3] RFC 9113, HTTP/2, 2022.
+- [4] RFC 9114, HTTP/3, 2022.
+- [5] RFC 9002, QUIC Loss Detection and Congestion Control, 2021.
