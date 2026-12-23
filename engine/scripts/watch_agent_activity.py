@@ -9,6 +9,7 @@
 Everything stays on this computer, in .agents_live/ (not committed).
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -139,15 +140,17 @@ def git(*args):
 
 
 def snapshot():
-    """Uncommitted files and their change times."""
+    """Uncommitted files and a fingerprint of their content, so a rewrite of the same text is not a change."""
     parts, out, i = git("status", "--porcelain", "-z", "-uall").split("\0"), {}, 0
     while i < len(parts):
         if len(parts[i]) > 3:
             path = parts[i][3:]
             try:
-                out[path] = (REPO / path).stat().st_mtime
+                file = REPO / path
+                size = file.stat().st_size
+                out[path] = hashlib.sha1(file.read_bytes()).hexdigest() if size < 20_000_000 else size
             except OSError:
-                out[path] = 0
+                out[path] = "deleted"
             if parts[i][0] in "RC":
                 i += 1
         i += 1
@@ -163,14 +166,15 @@ def watch():
     except OSError:
         return  # already running
     files, head, written = snapshot(), git("rev-parse", "HEAD").strip(), 0
+    known = dict(files)  # kept after a commit, so the same content is not reported twice
     while True:
         time.sleep(POLL)
         try:
             now = snapshot()
             for path, stamp in now.items():
-                if files.get(path) != stamp:
+                if known.get(path) != stamp:
                     record("changed", path)
-            files = now
+                    known[path] = stamp
             new = git("rev-parse", "HEAD").strip()
             if new and new != head:
                 for row in git("log", "--format=%h %s", f"{head}..{new}").splitlines()[:10]:
