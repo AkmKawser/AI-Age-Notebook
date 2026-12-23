@@ -75,7 +75,7 @@ Certificate authority, or CA, is an organisation that checks who controls a name
 Chain of trust is the path from your site up to that list. A root signs an intermediate, and the intermediate signs the file for your site. The server must send the intermediate, because clients may not have it.
 The client checks the signatures, the dates and that the name it asked for appears in the list of names inside the certificate, called subject alternative names or SAN [8].
 SNI (Server Name Indication) is the site name that the client sends in its first message. It lets one server with many sites pick the right certificate. In TLS 1.3 it is still sent in clear, unless an extension that encrypts it is in use [9].
-mTLS (mutual TLS) means that both sides show a certificate, not only the server. The server asks the client for one too, so both ends are checked. It suits services that talk to each other more than visitors with a browser.
+mTLS (mutual TLS) means that both sides prove who they are, not only the server. The server asks the client for a certificate too, so both ends are checked. It suits services that talk to each other more than visitors with a browser.
 0-RTT is a way for a returning visitor to send data in the very first message, without waiting for a round trip. An attacker can capture that data and send it again, so it must only carry requests that are safe to repeat [1].
 TLS also does not hide which server address you contacted.
 Here are all the pieces in one picture. That is, see who holds which key.
