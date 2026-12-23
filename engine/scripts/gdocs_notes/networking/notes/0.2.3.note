@@ -235,6 +235,24 @@ The sendall on a non-blocking socket is fine for tiny messages only. Real server
   A connects first > B speaks first > Loop serves B > Then serves A > Both close
   how: Read from left to right.
   desc: The order of connecting does not decide the order of service. Readiness does. First, a silent client does not hold the others. Without it: A would have blocked B. Takeaway: serve who is ready.
+UDP has its own shape. A UDP server creates a socket of type SOCK_DGRAM, binds it and calls recvfrom, which returns one datagram and the sender's address. That is, there is no listen or accept, and no connection to close.
+```
+# udp_echo.py
+import socket
+
+server = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+server.bind(("127.0.0.1", 0))
+client = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+client.settimeout(5)
+
+client.sendto(b"ping", server.getsockname())
+data, sender = server.recvfrom(1024)
+server.sendto(data.upper(), sender)
+print(client.recvfrom(1024)[0].decode())
+client.close()
+server.close()
+```
+Run python udp_echo.py and it prints PING. On a real network a datagram can be lost, so the timeout matters.
 ## 13
 Socket code fails in a few familiar ways. That is, handle them deliberately.
 |What goes wrong|What you see|Safe reaction|

@@ -279,6 +279,7 @@ Connection failures often appear under load. That is, watch counts and queues.
 First, count connections by state. Second, find which side closes first. Third, check timeouts on both ends. Fourth, look for slow code holding connections.
 A pool that is too small makes requests queue, and a pool that is too large can overwhelm the database.
 Always include timeouts on connect, read and pool wait.
+One state deserves its own warning. CLOSE-WAIT means the other side has closed and your own program has not yet called close. That is, many CLOSE-WAIT entries point to a bug in your code, while many TIME-WAIT entries are usually normal.
 ## 17
 Beginners often assume TCP does more than it does. That is, check these.
 |Mistake|Why it happens|What is true|

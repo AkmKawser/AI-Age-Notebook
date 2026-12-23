@@ -173,6 +173,16 @@ For example, a single slow consumer can make a healthy path look broken.
   Percentiles: show tails; p50, p95 and p99; match user pain; need enough samples
   how: Compare the two columns.
   desc: The left column blends all requests. The right column shows the slow group. First, the tail is what users complain about. Without it: you could celebrate a good average while some wait long. Takeaway: watch the tail.
+Some protocol details decide speed on real links, so learn them by name. That is, each one can add delay or waste capacity.
+|Term|What it is|What to watch|
+|MSS (maximum segment size)|Most TCP data in one segment, often 1460 bytes|Too large for a tunnel causes stalls|
+|PMTUD (path MTU discovery)|Finding the largest packet the path carries|Blocked ICMP breaks it|
+|Nagle's algorithm|Holds small writes until data is confirmed|Adds delay to tiny messages|
+|Delayed ACK|Receiver waits briefly before confirming|Together with Nagle it can pause exchanges|
+|TCP Fast Open|Sends data in the opening exchange on repeat visits|Support varies along the path|
+|Head-of-line blocking|One lost or slow item holds those behind it|HTTP/2 over TCP still has it|
+|QoS (quality of service)|Gives some traffic priority in queues|Works only where the operator applies it|
+When large transfers hang while small ones work, suspect the packet size. For example, a VPN adds headers, so lowering the MSS often cures the stall.
 ## 12
 A small calculator turns the rules into numbers. That is, you can try your own link.
 ```

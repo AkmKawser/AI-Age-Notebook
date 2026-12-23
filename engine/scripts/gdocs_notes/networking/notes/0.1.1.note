@@ -224,7 +224,7 @@ DNS failures can take a whole service offline. That is, treat names as critical.
 |Stale client cache|Old address used|Re-resolve on reconnect|
 Attackers may try to insert false answers into a cache, called cache poisoning. Source port randomisation made it much harder [9]. DNSSEC adds signatures so that a resolver can check that data came from the zone owner and was not changed [11].
 ==DNSSEC proves where an answer came from; it does not hide the question.== That is, it gives authenticity, not privacy.
-DNS over TLS and DNS over HTTPS encrypt the path between your device and the resolver [12] [13]. The resolver still sees what you ask.
+DNS over TLS (DoT) and DNS over HTTPS (DoH) encrypt the path between your device and the resolver [12] [13]. The resolver still sees what you ask.
 In 2016 a very large attack on a DNS provider made many popular sites unreachable for hours, which showed the risk of one provider [14].
 You can test your own lookup code.
 ```

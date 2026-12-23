@@ -37,6 +37,7 @@ Learn these tools first, since every guide uses them [2]. That is, they are the 
 |traceroute|Which path is taken?|tracert|
 |nslookup or dig|What address does the name give?|nslookup|
 |ss or netstat|Which ports are open or connected?|netstat|
+|ip addr and ip route|What are my addresses and routes?|ipconfig and route print|
 |curl|What does the server reply?|curl|
 |tcpdump|Which packets are on the wire?|pktmon or Wireshark|
 |Wireshark|Decode and inspect packets|Wireshark|

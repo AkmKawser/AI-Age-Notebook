@@ -43,7 +43,7 @@ Learn these words first, because every performance guide uses them [3]. That is,
 |Congestion avoidance|Slow, careful growth|One segment per round trip|
 |Throughput|Useful data per second|20 Mbit/s|
 |Bandwidth-delay product|Data that fills the path|Speed times RTT|
-The window means data sent but not yet confirmed. For example, with a window of 64 KB the sender may have that much in flight before it must wait.
+This method is called a sliding window: as confirmations arrive, the window moves forward over the stream and new bytes may be sent. The window means data sent but not yet confirmed. For example, with a window of 64 KB the sender may have that much in flight before it must wait.
 The name slow start is misleading. In other words, it starts small and then grows very fast.
 ## 4
 In real life: your computer's kernel tracks every unconfirmed byte and resends it on its own, without your program knowing [1].

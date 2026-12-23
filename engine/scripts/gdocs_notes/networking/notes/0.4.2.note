@@ -241,6 +241,15 @@ print("data ports stay private")
 ```
 The first assertion is the case that must be caught, and the others confirm that safe rules pass.
 Run it in the pipeline before any rule is applied. For example, feed it the list of planned rules and stop the release if one is dangerous. In other words, a machine checks what a tired person might miss. Extend the list of data ports when you add a new kind of store, and review the list once a year.
+These are the common attacks that the controls above answer. That is, know what each one looks like.
+|Attack|What happens|Main defence|
+|Port scan|Someone probes which ports answer|Close unused ports, watch logs|
+|SYN flood|Half-open connections fill a table|SYN cookies, upstream filtering|
+|Spoofing|A false source address or name is used|Filtering, authentication|
+|Man-in-the-middle|Traffic is read or changed on the path|TLS with verification, VPN|
+|Password guessing|Many login attempts|Rate limits, strong sign in|
+|DDoS flood|Traffic from many machines|Provider capacity and filtering|
+No single row protects against all of them. In other words, layers are needed.
 ## 14
 Larger organisations add layers of policy and identity. That is, the same principles at scale.
 Identity aware proxies put each internal application behind sign in, so no VPN is needed for that application [7].
