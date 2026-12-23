@@ -6565,3 +6565,8 @@ This file records the chronological session log of all user requests, architectu
     - `1.0.12a` Replacing TCP for Data Centers (`DCTCP, Homa, RDMA/RoCE Alternatives`)
   - Re-exported `System Design — Master Outline & Document Directory.docx` (`Rule 90`).
 - **Agent Response**: Listed all 10 added rows, verified Master Outline sync, and pushed to `origin/main`.
+
+### 2026-12-23 — Live updates between agents
+- **User Request**: (Bengali) Add a script or watcher that tells the other agents live what one agent is changing, and set it all up.
+- **Agentic Log**: Added `engine/scripts/watch_agent_activity.py` (watcher, hooks, inbox, say, self-test); hooks for Claude Code in `.claude/settings.json` and for Antigravity in `.agents/hooks.json`; Rule 117 and its Rule 77 table row; AGENTS.md and CLAUDE.md instructions; added it to `start_watchers.ps1`; raised the gate's reviewed rule number to 117. Tested end to end with the real hook command; hooks have not yet been seen firing inside a new Antigravity or Claude session.
+- **Agent Response**: The activity watcher is running. Claude Code and Antigravity get other agents' changes automatically from their next session; other agents run the inbox command.
