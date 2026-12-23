@@ -225,7 +225,9 @@ def build(mod, out: Path) -> Path:
             if '<image ' in mod.DIAGRAMS[key][0]:  # photos as JPEG keep the upload small
                 from PIL import Image
                 jpg = out / f'{key}.jpg'
-                Image.open(pngs[key][0]).convert('RGB').save(jpg, quality=88)
+                im = Image.open(pngs[key][0]).convert('RGB')
+                im.thumbnail((2000, 2000))  # larger photo pictures make the upload fail with HTTP 413
+                im.save(jpg, quality=85, optimize=True)
                 pngs[key] = (jpg, w, h)
             approve(found, pngs[key][0], f"{mod.FILE} {key}")
             bar = "#" * (20 * i // total)
