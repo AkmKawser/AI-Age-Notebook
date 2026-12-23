@@ -278,6 +278,7 @@ Beginners expect tools to solve problems by themselves. That is, check yourself.
 The first mistake is common. For example, a large automation project that changes everything may never be trusted enough to run.
 In other words, automate a read-only check first and earn trust.
 The second mistake is quieter. That is, a graph that nobody acts on costs money and attention without protecting anyone.
+Start small and measure.
 ## 18
 Related terms are often mixed up. That is, compare them.
 |Term|What it is|Difference|

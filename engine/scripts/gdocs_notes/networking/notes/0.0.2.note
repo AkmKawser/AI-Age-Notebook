@@ -214,6 +214,7 @@ The first command sends twenty small messages and reports the average delay and 
   how: Start at the left and stop at the first step that looks wrong.
   desc: Each box is one test, ordered from nearest to farthest. The lights show a physical link. The speed shows negotiation. The router ping tests your local path. The far ping tests the rest. First, move right only when a step passes. Without it: you might blame the provider for a loose cable. Takeaway: go from the closest thing outward.
 Write down what you saw before you change anything. For example, note the time, the place and the measured numbers, so that a later test can be compared.
+Keep a spare cable and adapter at hand. That is, swapping a known good part is often the fastest test of all.
 ## 14
 Two delays are worth calculating by hand. That is, simple arithmetic often explains a slow system.
 Transmission delay is size divided by rate. For example, sending 1 megabyte (8 megabits) over a 100 Mbps link takes 8 ÷ 100 = 0.08 seconds, or 80 milliseconds.

@@ -47,6 +47,7 @@ STEPS = [
     "That is tiresome for one photo, and it is impossible for a bank. In other words, a bank with branches in fifty towns cannot send a person on a bus every time a customer takes out money. The other branches would not know the new balance until the bus arrived, so a customer could spend the same money twice.",
     "Early computers had exactly this pain. They were very expensive, large and few, and people far away could not use them without travelling or posting stacks of cards [7]. By this I mean that the costly machine sat idle while its users were on the road.",
     "A network solves this by giving data its own way to travel. ==Data moves, and people stay where they are.== For example, the bank branch sends the new balance in under a second, and every other branch can see it.",
+    'Think of the last photo you sent to a friend. For example, it arrived without either of you moving or copying anything by hand.',
     ("fig", "d02_problem"),
 ]),
 ("2. Real-life analogy", [
@@ -54,6 +55,7 @@ STEPS = [
     "First, you write the address on the envelope. In a network, every piece of data also carries an address. For example, a photo you upload is cut into many small pieces, and each piece is addressed, just like many envelopes.",
     "Second, the post office does not deliver to another country by itself. It passes the letter to a sorting centre, which chooses the next leg. In other words, nobody along the way needs to know the whole journey; each one only needs to know the next step.",
     "Third, many letters share the same van. A network is the same: your message and your neighbour's video travel on the same cable, one small piece after another. By this I mean that you do not get your own private wire across the world.",
+    'Fourth, the post office can lose a letter, and so can a network. That is, important data needs a way to notice the loss and send again.',
     ("fig", "d03_analogy"),
     "Where the analogy stops: a letter takes days, while data takes thousandths of a second. A post office also rarely copies your letter, but network equipment handles copies of your data at every hop (a hop is one step from one device to the next). That is, anyone who controls a middle point can see unprotected data, which is why encryption (scrambling data so only the right reader understands it) matters later in this series.",
 ]),
@@ -123,7 +125,7 @@ STEPS = [
     ("graph", "d13_graph", [
         ("First,", "the X axis is the number of devices and the Y axis is the number of cables. At two devices there is hardly any difference."),
         ("Second,", "follow the red curve: it bends upward, because each new device must be wired to every device already there. The green line rises by exactly one cable per device."),
-        ("Third,", "the senior lesson is that anything growing with the square of its size will not scale, so designers add a middle point, and then must protect that middle point from failing."),
+        ("Third,", "the senior lesson is that anything growing with the square of its size will not scale. So designers add a middle point, and then must protect it from failing."),
     ]),
 ]),
 ("8. How the parts cooperate", [
@@ -196,6 +198,8 @@ STEPS = [
     "Test the normal case and also the bad cases. The code below checks a correct reply, then deliberately calls a port where nothing listens. In other words, the second test passes only if the failure is handled.",
     ("code", CODE_TEST),
     "When a real network misbehaves, check from the nearest link outward. By this I mean: your own address first, then the router, then a far machine and finally the program itself.",
+    'Write down each step and its result. That is, the next person can see where the path was healthy and where it stopped.',
+    'Fix the nearest broken link first. In other words, a fault close to you can hide every fault further away.',
     ("fig", "d12_test"),
 ]),
 ("14. Going deeper", [
@@ -208,7 +212,7 @@ STEPS = [
     ("fig", "d14_scale"),
 ]),
 ("15. Origin and why it has this name", [
-    "Nobody invented networking in one day. That is, it grew from the telegraph and the telephone into computers talking to computers.",
+    "Nobody invented networking in one day. That is, it grew from the telegraph and the telephone into computers talking to computers. The name network has stayed while the machines changed; the first ARPANET message was sent in 1969 [7]. Ethernet was published in 1976 [6], and the switch to TCP/IP followed a 1981 plan [4]. The word host is defined in RFC 1122 of 1989 [3].",
     ("table", ["Year", "What happened", "Who or which source"], [
         ["1844", "A long-distance telegraph message was sent from Washington to Baltimore", "Samuel Morse"],
         ["1876", "The telephone was patented", "Alexander Graham Bell"],

@@ -253,6 +253,7 @@ In other words, redundancy (spare parts and paths) is bought with more links, an
   how: Compare how each shape grows.
   desc: The left column links all switches directly. The right column links two layers. First, the mesh becomes unmanageable as it grows. Second, spine and leaf adds capacity in steps. Without it: large data centres would be uneven. Takeaway: choose a shape that can grow.
 Count the failures a shape can survive before you choose it. For example, a ring survives one cut cable, while two cuts split it.
+Cost also shapes the choice. In other words, every extra link buys safety but needs ports, cable and someone to look after it.
 ## 15
 The word topology comes from the Greek topos, meaning place. That is, it is about how places are arranged and connected.
 A router routes, meaning it chooses a route. A switch switches a frame to the right port. A hub is the centre of a wheel. Modem is short for modulator-demodulator.
