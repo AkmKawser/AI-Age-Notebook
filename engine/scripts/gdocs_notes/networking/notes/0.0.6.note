@@ -272,7 +272,7 @@ The fourth mistake has stopped many offices. For example, a patch cable plugged 
 In other words, redundancy must be planned, not improvised.
 Keep a drawing of which ports are trunks and which are access ports. That is, most VLAN faults are one wrong port.
 ## 18
-These ideas sit beside the link layer. That is, do not let the similar names merge them. Write one line for each pair that you have mixed up before.
+These ideas sit beside the link layer. That is, do not let the similar names merge them. Write one line for each pair that you have mixed up before. Say the difference aloud in one sentence, then check it against the table.
 |Term|What it is|Difference|
 |Subnet|A range of IP addresses|Layer 3 idea, often one per VLAN|
 |VLAN|A layer 2 separation|Needs a router to cross|
@@ -282,7 +282,7 @@ These ideas sit beside the link layer. That is, do not let the similar names mer
 For example, a common design gives VLAN 10 the subnet 192.168.10.0/24. That is, two ideas at two layers are kept in step by convention.
 In other words, the matching numbers help people, not machines.
 ## 19
-Design choices here trade safety, simplicity and speed. That is, a flat network is easy until it grows.
+Design choices here trade safety, simplicity and speed. That is, a flat network is easy until it grows. Read each row as a question about your own network and its users.
 |Choice|Gain|Price|Pick it when|
 |One flat network|No configuration|Noisy and open|A handful of trusted devices|
 |VLANs|Separation and control|Needs routing and rules|Offices with guests or cameras|
