@@ -1,0 +1,330 @@
+TITLE: 0.0.4 Layered Models: OSI, TCP/IP and Encapsulation
+SUB: Networking, Beginner level. Why the network is built in layers and how data is wrapped.
+## 1
+In real life: a layer cannot be touched, because it is a way of dividing work, written in documents. What you can touch are the parts that do the work of each layer: a cable, a network card inside a computer, a switch, a router and the programs on your screen [1].
+Sending a web page needs many jobs at once. That is, the text must be written, split into pieces, addressed, carried across many networks and turned into signals on a wire.
+If one giant program did all of this, any small change would break everything. For example, replacing a cable with Wi-Fi would mean rewriting the browser. In other words, mixed jobs make every change dangerous.
+A second problem is finding faults. When a page does not load, you need to know which job failed. By this I mean that "the network is broken" is not a diagnosis, while "the name lookup fails" is one you can act on.
+A third problem is many makers. The company that builds a network card should not need to know anything about email. Each maker wants to build one piece that fits with the pieces of others.
+The answer is to cut the work into levels. ==A layered model splits networking into levels, where each level does one job and uses only the service of the level below it.== That is, you can change one level without rewriting the others.
+@cols d1 | One big program or separate layers
+  One big program: every change touches all; faults hide anywhere; one maker does everything
+  Layers: change one level only; test level by level; many makers cooperate
+  how: Compare the two columns one row at a time.
+  desc: The left column shows networking written as one block. The right column shows the same work cut into levels. First, a change stays inside one level. Second, a fault can be narrowed down. Third, different makers can build different levels. Without it: every new cable or radio would force new application programs. Takeaway: layers keep change small.
+The two models you will hear about are the OSI model with seven layers and the TCP/IP model with four or five [2]. In other words, they are two maps of the same land.
+## 2
+Think of sending a birthday gift to a friend in another city. That is, you do one job and trust others to do theirs.
+First, you write a card and wrap the gift. You care about the message, not about trucks.
+Second, you put the parcel in a box and write a name and address. The box does not care what is inside.
+Third, the post office sorts it by city and puts it in a larger sack with other parcels for the same place. In other words, it is wrapped again.
+Fourth, a truck or a plane carries the sack. The driver reads only the sack label and never opens your card.
+Finally, at the other end each wrapping is removed in the reverse order, until your friend reads the card. That is, the last wrapping added is the first one removed.
+@seq d2 | A parcel passes through levels of handling
+  actors: You; Post office; Truck; Friend
+  0>1 boxed gift with address
+  1>2 sack of parcels for one city
+  2>1 sack unloaded at the far office
+  1>3 parcel delivered
+  3>3 opens box, then wrapping
+  how: Read from top to bottom and watch the wrapping grow, then shrink.
+  desc: You hand a boxed gift to the post office. The office groups it with others and gives the sack to the truck. The truck delivers the sack to the far office. That office delivers the parcel, and your friend unwraps it. First, each actor reads only its own label. Second, nobody needs to know the whole route. Without it: you would have to drive the gift yourself. Takeaway: each level trusts the level below.
+Where the analogy stops: a parcel travels as one object, while network data is often cut into many small pieces that may take different paths. In other words, the pieces must be put back in order at the end.
+## 3
+Learn these words first, because the rest of the topic is built from them [2]. That is, eight small ideas unlock the whole picture.
+|Word|Plain meaning|Example|
+|Layer|One level with one job|The addressing level|
+|Service|What a layer offers upward|Carry these bytes to that machine|
+|Interface|How the upper layer asks|A socket in your program|
+|Protocol|Rules between equal layers on two machines|IP to IP|
+|Header|A label added before the data|Destination address|
+|Trailer|A check added after the data|Frame check value|
+|Encapsulation|Wrapping data with a header at each layer|A box inside a sack|
+|Decapsulation|Removing the wrappers on arrival|Opening sack, then box|
+A service and a protocol are easy to confuse. A service is what a layer does for the layer above; a protocol is how two machines talk at the same level. For example, TCP offers the service of an ordered byte stream, and the TCP protocol is the set of messages that achieve it.
+A socket is the doorway your program uses. In other words, you write to the socket and the layers below do the rest.
+## 4
+In real life: the layers are carried out by real things. Your browser does the top job, the operating system (the software that runs the computer) does the middle jobs and the network card with its cable or radio does the bottom ones [3].
+Why this matters so much: every design diagram hides layers inside its arrows. If you know which layer a part works at, you know what it can see and what it cannot. That is, ==a part that reads only addresses can never choose a server by the page you asked for==.
+==The big idea is that each layer adds its own information and leaves the data from above untouched.== In other words, a lower layer treats everything from above as a sealed package.
+The TCP/IP model is the one the Internet uses [3]. It is often shown with five levels: application, transport, network, link and physical. For example, a web request uses HTTP at the application level, TCP at transport, IP at network, Ethernet or Wi-Fi at link, and signals at the physical level.
+First, the application layer is where programs speak meaning. It says things such as "give me this page". It does not know which cable will be used.
+Second, the transport layer connects one program to another program. It uses a port (a number that picks the program on a machine). TCP gives order and resending; UDP gives speed with no promises [4].
+Third, the network layer connects one machine to another across many networks. IP gives each machine an address, and routers read it to choose the next step [5].
+Fourth, the link layer moves a frame across one single hop, for example from your laptop to your home router. It uses a MAC address (the hardware number of a network card).
+Fifth, the physical layer turns bits into signals: electricity, light or radio. In other words, it is the only layer that leaves your machine as something you could measure.
+The OSI model has seven layers [6]. It splits the application level into three: application, presentation and session. That is, it is a reference for talking about networks more than a picture of running code.
+The data has a different name at each level. At transport it is a segment (for TCP) or a datagram (for UDP); at network it is a packet; at link it is a frame. By this I mean that the name tells you which wrappers are present.
+What this is NOT: layers are not separate boxes of hardware, and they are not strictly obeyed by every product. Some devices look into several layers at once. The model is a way to think, not a law of physics.
+@layers d3 | OSI seven layers beside TCP/IP
+  Application side: OSI 7 6 5; TCP/IP Application
+  Transport: OSI 4; TCP, UDP
+  Network: OSI 3; IP
+  Link: OSI 2; Ethernet, Wi-Fi
+  Physical: OSI 1; signals
+  how: Read each row from left to right, from the model number to the real protocol.
+  desc: The rows pair OSI numbers with what the Internet uses. The top row merges three OSI layers into one application level. The transport row holds TCP and UDP. The network row holds IP. The link row holds Ethernet and Wi-Fi. The bottom row is the signals. First, numbers such as layer 4 and layer 7 come from OSI. Without it: engineers would not share these short names. Takeaway: speak in OSI numbers, build with TCP/IP.
+* Each layer does one job, uses the layer below and wraps the data from above without changing it.
+## 5
+We now send one message, adding one layer each time something is missing. That is, you will see why each level exists.
+Stage 1: two programs on two machines joined by one wire. The sender puts bits on the wire. This needs only the physical layer, and it works for one pair.
+Stage 2: a third machine joins the same wire. Now a message needs to say who it is for, so we add a frame with a hardware address and a check value.
+@flow d4 | Stages 1 and 2, signals then frames
+  Stage 1: bits on a wire > Stage 2: add MAC addresses > Frame: address, data, check
+  how: Read left to right; each box adds something that was missing.
+  desc: The first box is only signals. The second adds hardware addresses. The third shows the frame that results. First, a shared wire forces an address. Second, the check value catches damage. Without it: every machine would have to read every message. Takeaway: the link layer answers who on this wire.
+Stage 3: the friend is in another city, on another network. Hardware addresses only work on one local network, so we add an IP address that works everywhere, and routers forward by it.
+Stage 4: the machine runs a browser, a mail app and a game. A port number says which program gets the data, and TCP adds order and resending.
+@flow d5 | Stages 3 and 4, across networks and to the right program
+  Add IP address: which machine > Routers forward by IP > Add port: which program > TCP: order and resend
+  how: Follow from left to right and ask which question each box answers.
+  desc: The IP address answers which machine. Routers use it to move the packet across networks. The port answers which program. TCP puts the bytes in order and resends lost ones. First, each question needs its own header. Without it: data would reach the wrong place or arrive broken. Takeaway: one header answers one question.
+Stage 5: the two programs still need to agree on meaning. An application protocol such as HTTP says what is being asked and how to reply. In other words, we have rebuilt the whole stack from a real need at each step.
+## 6
+Layers appear at every level of system design. That is, the layer you work at decides what you can control.
+|Design level|What you decide|Example question|
+|Requirements|What users must be able to do|Must it work on poor mobile networks?|
+|High-level design (current focus)|Which layer each part works at|Is the balancer layer 4 or layer 7?|
+|Application architecture|Application protocol and data shape|HTTP or WebSocket?|
+|Low-level design|Sockets, timeouts, buffer sizes|How many bytes per read?|
+A layer 4 load balancer (a part that spreads connections using only address and port) is fast and simple. A layer 7 load balancer can read the request and send /images to one group and /api to another.
+In other words, ==the higher a part looks, the more it can decide, and the more work it must do for each request==.
+## 7
+A layered system has a few repeating parts [2]. That is, the same pattern occurs at every level.
+|Part|What it is|Its job|If it is missing|
+|Layer|One level of work|Do one job well|Jobs mix together|
+|Header|Labels added by a layer|Tell the peer what to do|Peer cannot act|
+|Payload|Everything from above|Be carried unchanged|Nothing to deliver|
+|Interface|The door to the layer|Hide the details below|Upper code depends on hardware|
+|Peer|The same layer on the other machine|Read the header|Headers are never used|
+The peer idea is the key one. For example, your TCP header is meant only for the TCP software on the other machine, and routers on the way are not supposed to need it.
+In other words, layers talk down to reach the wire and talk across, in meaning, to their twin.
+@star d6 | What one layer is made of
+  center: One layer
+  leaves: Header it adds; Service it offers; Protocol with its peer; Interface below it
+  how: Start in the middle and read each neighbour.
+  desc: The centre is a single layer. It adds a header. It offers a service to the level above. It follows a protocol with the same layer on the other machine. It uses the interface of the level below. First, all layers share this shape. Without it: you could not swap one layer for another. Takeaway: learn the shape once and reuse it.
+## 8
+Here is one web request travelling down and up, step by step. That is, we watch the wrappers being added and removed.
+Step 1: the browser builds an HTTP request, which is plain meaning with no addresses.
+Step 2: TCP puts a header in front with source and destination ports and a sequence number (the position of these bytes in the stream). The result is a segment.
+Step 3: IP adds a header with source and destination IP addresses and a TTL (a hop limit). The result is a packet.
+Step 4: the link layer adds a header with MAC addresses and a trailer with a check value. The result is a frame, which the card turns into signals.
+Step 5: a router receives the frame, removes the link wrapper, reads the IP address, lowers the TTL and builds a new frame for the next hop. ==The IP addresses normally stay the same along the path, while the MAC addresses change at every hop.== Address translation in home routers is a common exception.
+Finally, the server removes each wrapper from the outside in, checks it and hands the request to the web program.
+@seq d7 | Down one stack, through a router, up another
+  actors: Your laptop; Home router; Web server
+  0>0 wrap: HTTP, TCP, IP, frame
+  0>1 frame to the router
+  1>1 unwrap frame, read IP
+  1>2 new frame, same IP packet
+  2>2 unwrap all, read HTTP
+  how: Read from top to bottom and notice where wrappers are removed.
+  desc: The laptop wraps the request and sends a frame. The router removes only the frame, reads the IP address and makes a new frame. The server removes every wrapper and reads the request. First, a router works at layer 3. Second, only the end machines open the upper wrappers. Without it: every router would need to understand the web. Takeaway: the middle reads little, the ends read all.
+## 9
+Take opening a news site on your phone. That is, one tap uses all the layers at once.
+|Word you need|Meaning in this example|
+|HTTP|The request for the page|
+|TLS|The protection that encrypts it|
+|TCP|Ordered delivery between the two programs|
+|IP|Addressing across the Internet|
+|Wi-Fi|The radio hop to your router|
+Step 1: the app asks for the front page with HTTP. You see a loading circle.
+Step 2: TLS encrypts the request, so others on the radio cannot read it. Step 3: TCP cuts it into segments and numbers them.
+Step 4: IP addresses each segment to the news server. Step 5: Wi-Fi sends frames to the home router, which forwards the packets towards the Internet.
+Without it: with no layers, the news app would need different code for Wi-Fi, mobile data and cable. With it: the same app works on all three.
+Real products at these levels include browsers, operating system network stacks, home routers and cloud load balancers. The exact design inside one company's service is not public, so this is a typical simplified walk.
+What to notice: First, the app never chooses the radio; that is, lower layers are hidden. Second, encryption sits above TCP; in other words, routers still read addresses but not content. Third, moving from Wi-Fi to mobile data changes the bottom layers only; by this I mean that the page request stays the same.
+@down d8 | A page request going down the phone
+  App: HTTP request > TLS: encrypt > TCP: number the segments > IP: add addresses > Wi-Fi: send radio frames
+  how: Read from top to bottom, from your tap to the air.
+  desc: The app writes the request. TLS protects it. TCP numbers the pieces. IP addresses them. Wi-Fi sends them as radio. First, each box receives the output of the box above. Without it: the app would have to manage radio signals itself. Takeaway: the stack turns a tap into signals.
+## 10
+You use layers whenever you design, debug or talk about a network. That is, the numbers become everyday words.
+|Situation|Layer language you will hear|What it helps you decide|
+|Choosing a load balancer|Layer 4 or layer 7|What it can route on|
+|Writing firewall rules|Layer 3 and 4 filters|Allow by address and port|
+|Debugging an outage|Check from layer 1 upward|Where to look first|
+|Designing a service mesh|Layer 7 controls|Retries by request type|
+|Picking a protocol|Transport choice|TCP or UDP|
+You can recognise a layer problem by the error. No link light is layer 1; no route to host is layer 3; connection refused is layer 4; an error page is layer 7.
+The models are not the main tool for writing application code. In other words, a web developer mostly works at the top and only dives down when something breaks.
+The habit to build is to ==name the layer before you name the fix==.
+## 11
+The lower layers live mostly inside your operating system and hardware. That is, a few lines of your code cause a lot of hidden work.
+First, when your program writes to a socket, the kernel (the core of the operating system) copies the bytes into a send buffer.
+Second, the kernel's TCP code cuts them into segments no bigger than the MSS (maximum segment size, the largest data piece that fits one packet) [4].
+Third, the IP code chooses the next hop from the routing table (a list saying which way to send each address range).
+Fourth, the network card adds the link check value and sends the frame. Many cards also compute checksums or cut large blocks into segments in hardware, which is called offloading. For example, a packet capture on the sender may show a segment larger than any that really went on the wire.
+@photo p1 | A real network card, where the lowest layers leave software
+  nic
+  how: Find the metal bracket with the socket, then the chips on the board.
+  desc: This is an Ethernet network card. The socket takes the cable, and the chips build and check frames. First, the operating system hands it packets. Second, the card adds the frame check and turns bits into signals. Third, on arrival it checks the frame before passing it up. Without it: the computer would have a network stack and no way to reach a wire. Takeaway: the bottom layers are real hardware.
+In other words, the line between software and hardware runs through the bottom of the stack and can move from one product to another.
+Because this is hidden, tools such as ss, ip and Wireshark exist to show each layer's state. Capture only traffic you are allowed to inspect.
+@layers d9 | Where each layer usually runs
+  Your program: application
+  Operating system: transport; network
+  Network card: link; physical
+  how: Read from top to bottom, from your code to the hardware.
+  desc: The application layer runs inside your program or its libraries. Transport and network run inside the operating system. Link and physical run on the network card. First, you write only the top row. Second, settings for the lower rows are changed in the system, not in your app. Without it: you would look for a TCP setting in your source code. Takeaway: know where each layer lives before you tune it.
+## 12
+The best way to feel encapsulation is to do it with code. That is, we wrap a message three times and then unwrap it.
+```
+# layers_demo.py
+def wrap(payload, name, fields):
+    header = f"{name}[{fields}]|"
+    return header + payload
+
+def unwrap(data, name):
+    header, payload = data.split("|", 1)
+    if not header.startswith(name + "["):
+        raise ValueError("expected " + name + " header")
+    return payload
+
+message = "GET /news"
+segment = wrap(message, "TCP", "dst=443")
+packet = wrap(segment, "IP", "dst=203.0.113.9")
+frame = wrap(packet, "ETH", "dst=router")
+print(frame)
+
+inner = unwrap(frame, "ETH")
+inner = unwrap(inner, "IP")
+print(unwrap(inner, "TCP"))
+```
+Lines 2 to 4: wrap puts a label in front and leaves the payload exactly as it was.
+Lines 6 to 10: unwrap checks that the outer label is the expected one and returns what is inside.
+Using it: run python layers_demo.py. The first line shows ETH, then IP, then TCP, then the request. The second shows only GET /news, the same text the sender started with.
+Real headers are binary numbers and not text, but the order of wrapping and unwrapping is the same.
+@flow d10 | Order of wrapping and unwrapping
+  Add TCP > Add IP > Add ETH > Remove ETH > Remove IP > Remove TCP
+  how: Read left to right, then continue on the second row.
+  desc: Three headers are added in order. They are removed in the reverse order. First, the last header added is outermost. Second, so it is removed first. Without it: the receiver would read the wrong label as an address. Takeaway: wrap inward to outward, unwrap outward to inward.
+## 13
+Layer faults are easiest to find from the bottom up. That is, a higher layer cannot work if a lower one is broken.
+|Check|Question|Tool|Typical fault|
+|Layer 1|Is there a link?|Look at the port light|Unplugged or damaged cable|
+|Layer 2|Can I reach the local router?|ip neigh, arp -a|Wrong local network|
+|Layer 3|Can I reach the far address?|ping, traceroute|Missing route or filter|
+|Layer 4|Is the port open?|ss, a test connection|Service not listening|
+|Layer 7|Is the answer correct?|curl, browser tools|Application error|
+==Test from the bottom up, and stop at the first layer that fails.== For example, there is no point reading application logs while the cable is unplugged.
+Ping is useful but not final. Some networks block it, so a silent ping does not prove that a server is down.
+In other words, use two checks before you blame a layer.
+Test your own code too: send half a message, close the connection early and point at a closed port.
+```
+# check_layers.py
+from layers_demo import wrap, unwrap
+
+data = wrap(wrap("hi", "TCP", "1"), "IP", "2")
+assert unwrap(unwrap(data, "IP"), "TCP") == "hi"
+
+try:
+    unwrap(data, "TCP")
+    raise AssertionError("wrong order was accepted")
+except ValueError:
+    print("layer checks passed")
+```
+The first check confirms that wrapping and unwrapping in the right order returns the message. The second confirms that the wrong order is refused.
+@flow d11 | Bottom-up troubleshooting
+  Link up? > Router reachable? > Far address reachable? > Port open? > Correct reply?
+  how: Move right only when the answer is yes.
+  desc: Each box is one layer's question. The first fault you meet is where to work. First, check the link. Second, the local router. Third, the far address. Fourth, the port. Fifth, the reply. Without it: you may spend an hour in application logs while the problem is a cable. Takeaway: go bottom-up.
+## 14
+Real networks bend the model in useful ways. That is, the neat stack is a starting point.
+Tunnels put one network inside another. For example, a VPN (virtual private network) wraps a whole IP packet inside another encrypted packet, so a layer 3 packet travels as data.
+Each wrapper takes space. The MTU (maximum transmission unit, the largest packet a link carries) is commonly 1500 bytes on Ethernet, so every extra header leaves less room for data [5].
+==More wrapping means less payload per packet and more risk of packets that are too big.== That is why tunnels often need a smaller MTU setting.
+TLS does not fit one OSI layer neatly. It sits between the application and TCP. In other words, arguing about its layer number is less useful than knowing what it protects.
+QUIC, used by HTTP/3, runs over UDP and includes reliability, encryption and streams in one place [7]. By this I mean that a newer protocol may merge jobs that older ones kept apart.
+@cols d12 | A plain packet and a tunnelled packet
+  Plain: IP header; TCP header; data
+  Tunnelled: outer IP header; tunnel header; inner IP, TCP and data
+  how: Compare the number of rows in each column.
+  desc: The left column is an ordinary packet. The right column carries a whole packet inside another. First, the outer header gets it across the public network. Second, the inner header is read only at the far end. Third, the extra header costs space. Without it: two private networks could not share one public path safely. Takeaway: tunnels add layers and cost bytes.
+## 15
+The word layer is old English for something laid down, like a course of bricks. That is, each level rests on the one below, which is exactly the meaning here.
+The word encapsulation means putting something into a capsule (a small closed container). The name fits because the inner data is closed up and not changed.
+|Year|What happened|Who or source|
+|1974|Design for connecting packet networks|Vint Cerf and Bob Kahn [8]|
+|1981|IP and TCP published|RFC 791 and RFC 793 [5]|
+|1983|ARPANET moves to TCP/IP|RFC 801|
+|1984|OSI reference model published|ISO 7498 [6]|
+|1989|Internet host requirements describe the layers|RFC 1122 [3]|
+OSI stands for Open Systems Interconnection, meaning a way to connect systems from different makers. TCP/IP is named after its two central protocols.
+The OSI protocols themselves were mostly not adopted, but the seven-layer vocabulary survived. Please verify exact dates in the listed sources.
+## 16
+Layer problems at night are often confusing because the symptom appears far above the cause. That is, a slow page may start with one bad cable.
+|Failure|Layer|How you notice|Recovery|
+|Damaged cable or port|1|Errors rise on one link|Replace cable or port|
+|Loop between switches|2|Network floods and stalls|Disable a port, enable loop protection|
+|Wrong route announced|3|Some addresses unreachable|Withdraw the route|
+|Port exhaustion|4|New connections fail|Reuse connections|
+|Expired certificate|Above 4|Handshake errors|Renew and automate|
+First, ask what changed. Second, find the lowest layer that shows an error. Third, fix that one before touching anything above it.
+==A fault in a low layer shows up as many different symptoms higher up.== For example, a lossy link can look like a slow database, a broken API and a stuck upload at once.
+In other words, several alarms at the same moment often share one cause lower down.
+## 17
+Beginners usually learn the model as a list and stop there. That is, the list is useful only when tied to real faults.
+|Mistake|Why it happens|What is true|
+|OSI is what the Internet runs|It is taught first|The Internet uses TCP/IP|
+|A router reads the web address|The arrow looks direct|It normally reads IP headers|
+|MAC address travels end to end|It looks like an identity|It changes at each hop|
+|Encryption hides everything|The lock icon|IP addresses stay visible|
+|Every product fits one layer|The diagram is tidy|Many work at several|
+The second mistake matters in design. For example, to route by web path you need a layer 7 device, not an ordinary router.
+In other words, ask which header a part must read before you choose it.
+Check your own diagrams and write the layer beside every load balancer and firewall.
+## 18
+These ideas are close to layering and easy to mix up. That is, keep each one's meaning clear.
+|Term|What it is|Difference from a layered model|
+|Protocol stack|The running software for the layers|The code, not the diagram|
+|Tunnelling|A packet carried inside another|Adds layers on purpose|
+|Multiplexing|Many conversations share one path|One job done by several layers|
+|Middleware|Software between programs|Lives above the transport|
+|Abstraction|Hiding details behind a simple face|The general idea behind layers|
+For example, the Linux network stack is software that carries out layers 2 to 4, while the model is only the drawing of them.
+In other words, you can read the model on paper but you can only measure the stack.
+A quick test is to ask whether the thing runs. If it runs, it is an implementation; if it only names jobs, it is a model.
+## 19
+Layering itself is a trade, and so is the layer you choose to work at. That is, every gain has a price.
+|Choice|Gain|Price|Pick it when|
+|Strict layers|Easy to change and test|Extra headers and copies|General systems|
+|Cross-layer shortcuts|More speed|Harder to change|Proven hot paths|
+|Layer 4 balancing|Fast, any protocol|Cannot read requests|Raw throughput matters|
+|Layer 7 balancing|Smart routing|More work, ends encryption|Route by path or user|
+Start with the simplest layer that can make the decision you need. For example, if you only need to spread connections, layer 4 is enough.
+When you move up a layer, say what new decision it buys. By this I mean that unused intelligence only adds cost.
+## 20
+Interviewers use layers to test whether you can place a component. That is, answer with what the part can see.
+|Question|Answer|
+|What is encapsulation?|Each layer adds a header around the data from above|
+|Name the TCP/IP layers|Application, transport, network, link, physical in the five-level view|
+|At which layer is a router?|Layer 3, network|
+|At which layer is a switch?|Layer 2 usually; some also route|
+|What changes at each hop?|The frame and its MAC addresses|
+|Layer 4 or 7 balancer?|4 uses address and port; 7 reads the request|
+A strong answer adds an example. For instance, say that a layer 7 balancer can send image requests to a different group.
+If asked about OSI, say that it is a reference model and that the Internet runs TCP/IP.
+Practise drawing the stack from memory, top to bottom, with one protocol per level.
+## 21
+Answer aloud first. That is, speaking shows which level is still unclear. If you hesitate, draw the five levels on paper and point to the one the question is about.
+|Question|Answer|
+|What is the name of data at the network layer?|Packet|
+|What is the name of data at the link layer?|Frame|
+|Which header holds a port?|The transport header|
+|Which layer turns bits into signals?|Physical|
+|Which wrapper is removed first?|The outermost, the frame|
+|How many layers does OSI have?|Seven|
+If one answer was hard, reread step 4 and step 8. In other words, follow one packet again.
+As a final exercise, add a fourth wrapper called VPN to the demo and unwrap in the correct order. That is, you will have built a tiny tunnel.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] A. S. Tanenbaum and D. Wetherall, Computer Networks, 5th edition, Pearson, 2011, chapter 1.
+- [2] J. Kurose and K. Ross, Computer Networking: A Top-Down Approach, 8th edition, Pearson, chapter 1.
+- [3] RFC 1122, Requirements for Internet Hosts: Communication Layers, 1989.
+- [4] RFC 9293, Transmission Control Protocol, 2022.
+- [5] RFC 791, Internet Protocol, 1981.
+- [6] ISO/IEC 7498-1, Open Systems Interconnection: Basic Reference Model.
+- [7] RFC 9000, QUIC: A UDP-Based Multiplexed and Secure Transport, 2021.
+- [8] V. Cerf and R. Kahn, A Protocol for Packet Network Intercommunication, IEEE Transactions on Communications, 1974.
