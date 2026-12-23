@@ -254,7 +254,7 @@ A negative test should use a sender that always fails and confirm that the error
   Too wide forwarding: Unexpected exposure; Remove or restrict it
   Two layers of translation: Inbound never works; Use a relay or public address
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, idle entry removed shows as "errors after quiet periods", and the answer is to keepalives or reconnect. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, idle entry removed shows as "errors after quiet periods", and the answer is keepalives or reconnecting. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Some advanced points appear in larger systems. That is, the same table with more care.
 Carrier-grade NAT places a second translation in the provider's network, using addresses from 100.64.0.0/10 [9]. A customer behind it cannot accept inbound connections even with a forwarding rule on their router.

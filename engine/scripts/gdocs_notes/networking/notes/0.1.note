@@ -29,7 +29,7 @@ If the saved number is old, the call fails. In other words, a stored answer is f
 ## 3
 Learn these words first [1] [2]. That is, every later step uses them.
 |Word|Plain meaning|Small example|
-|IP address|The number of a machine on a network|93.184.216.34|
+|IP address|The number of a machine on a network|203.0.113.7|
 |Domain name|The readable name|example.com|
 |Resolver|The helper that hunts for the answer|Your provider's DNS service|
 |Record|One line of data about a name|Name to address|

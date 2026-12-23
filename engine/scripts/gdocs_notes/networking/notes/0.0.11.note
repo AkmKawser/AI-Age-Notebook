@@ -284,7 +284,7 @@ Beginners often slip on these. That is, check yourself.
 |Bigger packets are always better|Less overhead|Loss and delay cost more|
 The fourth mistake is the most expensive. For example, a security rule that drops all ICMP causes hangs that only appear on some paths.
 The first mistake causes off-by-small-number errors when you design a tunnel. In other words, always state which headers you counted.
-Say sizes with their layer, such as "1500-byte IP packet"., so that nobody has to guess.
+Say sizes with their layer, such as "1500-byte IP packet", so that nobody has to guess.
 ## 18
 Related ideas use similar words. That is, keep them apart.
 |Term|What it is|Difference|

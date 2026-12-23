@@ -180,9 +180,9 @@ def relay(client, port):
     threading.Thread(target=copy, args=(client, server), daemon=True).start()
     copy(server, client)
 ```
-Lines 5 to 8: bytes move one way until that side closes.
-Lines 11 and 12: the relay connects to the local server.
-Lines 13 and 14: one thread carries each direction.
+Lines 6 to 9: bytes move one way until that side closes.
+Lines 12 and 13: the relay connects to the local server.
+Lines 14 and 15: one thread carries each direction.
 Using it: call relay with an accepted client socket and the local port. It does not open anything public by itself.
 A real tunnel adds encryption, login and many streams on one connection. In other words, never publish a bare forwarder.
 @flow d10 | Two copies make a relay
