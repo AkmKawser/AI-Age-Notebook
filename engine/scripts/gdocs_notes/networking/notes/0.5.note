@@ -38,6 +38,7 @@ Learn these words first [2] [3]. That is, performance reports use them.
 QUIC is a transport protocol that runs over UDP and includes encryption. In other words, it combines jobs that TCP and TLS did separately.
 HTTP/3 is HTTP carried over QUIC. For example, the same requests and replies travel on a new road.
 A handshake is the opening talk before useful data can flow.
+TLS (the protocol that encrypts web traffic) is built into QUIC.
 ## 4
 In real life: QUIC runs inside the program as a library, and the operating system only moves its UDP packets [1].
 Why this matters so much: users leave slow pages, and every service call inside your system pays the same costs. Small delays add up across a chain of calls.
@@ -60,6 +61,7 @@ What this is NOT: HTTP/3 does not shorten the distance to your server. It remove
   1>0 QUIC reply, ready
   how: Read from top to bottom.
   desc: The first four arrows are the older way, two exchanges one after the other. The last two are QUIC, one exchange. First, one trip is saved. Without it: each new connection waits twice. Takeaway: fewer handshakes means faster starts.
+A packet is a small piece of data with its own address label (the header).
 ## 5
 We grow one slow site into a fast one. That is, each stage attacks a different wait.
 Stage 1: one server far from users, one connection per file, no compression.
@@ -149,6 +151,7 @@ You meet these ideas in browsers, apps and server-to-server calls. That is, the 
 |Large backup|Bandwidth|Parallel transfers|
 You can check which protocol a site uses in the browser's developer tools. For example, add the protocol column in the network panel.
 Inside a data centre, round trips are short. In other words, connection reuse matters more there than a change of protocol.
+List where your own system waits. That is, write the places down and time each one.
 ## 11
 Inside QUIC, data travels in packets that carry frames for different streams. That is, one packet can serve several requests.
 First, each packet has a number that is never reused, which makes loss easier to detect.
@@ -239,6 +242,7 @@ It was designed at Google, with Jim Roskind often credited, and then standardise
 |2022|HTTP/3 published|RFC 9114 [4]|
 The 3 in HTTP/3 marks the third major version of the web protocol. In other words, the meaning of requests stayed and the carrying changed.
 Please verify dates in the listed sources before quoting them. That is, treat the table as a guide.
+The word QUIC was chosen in 2012, when the work began, and it sounds like quick.
 ## 16
 Performance failures spread as queues grow. That is, slowness in one place becomes slowness everywhere.
 |Failure|Blast radius|How you notice|Recovery|
@@ -248,6 +252,7 @@ Performance failures spread as queues grow. That is, slowness in one place becom
 |Congested link|Users on that path|Loss and delay|Move traffic|
 First, find where the time goes. Second, compare with a normal day. Third, check recent releases. Fourth, reduce load before adding capacity.
 A slow service is often worse than a dead one. For example, callers wait and hold threads until they run out too.
+Decide in advance what to show when a part is slow. For example, a page can load without recommendations.
 ## 17
 Beginners reach for the wrong fix. That is, check these beliefs.
 |Mistake|Why it happens|What is true|
@@ -258,6 +263,7 @@ Beginners reach for the wrong fix. That is, check these beliefs.
 |A lost packet hurts one request|It seems local|Over TCP it stalls them all|
 The first mistake wastes money. For example, a faster line changes a small page by only a few milliseconds.
 Write down the number you measured before each change. In other words, without it you cannot show that anything improved.
+The last mistake matters for mobile users. That is, one lost packet on a shared TCP connection delays every image and script behind it.
 ## 18
 Several related methods speed things up. That is, compare what each removes.
 |Term|What it does|Removes|
@@ -268,6 +274,7 @@ Several related methods speed things up. That is, compare what each removes.
 |Preconnect|Opens a connection early|Waiting at the moment of need|
 These stack well together. For example, a cached and compressed file from a nearby site barely waits at all.
 In other words, the fastest request is the one you never have to send.
+Preconnect helps only for hosts you will really use. For example, opening ten unused connections wastes work on both sides.
 ## 19
 Choose the fix by the largest wait. That is, let measurement lead.
 |If the wait is|Good choice|Price|
@@ -278,6 +285,7 @@ Choose the fix by the largest wait. That is, let measurement lead.
 |Loss on mobile|HTTP/3|UDP support needed|
 A sensible default is connection reuse, compression and caching. In other words, do these before anything more advanced.
 Recheck after each release. That is, a new script or image can undo months of work.
+Look again when your users move to new countries. That is, distance may then become the largest wait.
 ## 20
 Interviewers often ask why something is slow. That is, answer in parts.
 |Question|Answer|
@@ -288,6 +296,7 @@ Interviewers often ask why something is slow. That is, answer in parts.
 |What is a slow percentile?|The time most requests beat|
 A strong answer starts with measurement. For example, say you would look at the timing of each phase first.
 Then name one change and its price. That is, show that each gain costs something.
+If asked how to speed up a far user, begin with caching nearby. In other words, shorten the road before changing the protocol.
 ## 21
 Test your memory. That is, cover the right column and answer.
 |Question|Answer|
@@ -298,6 +307,7 @@ Test your memory. That is, cover the right column and answer.
 |Which number shows slow users?|A high percentile|
 If an answer was hard, reread step 4. In other words, draw the two handshakes side by side.
 As practice, run the program above with your own numbers, then open a site and read its timing chart.
+Then repeat the measurement on a phone using mobile data. That is, compare it with your office connection.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
 - [1] RFC 9000, QUIC: A UDP-Based Multiplexed and Secure Transport, 2021.

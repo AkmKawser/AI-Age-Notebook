@@ -4466,6 +4466,134 @@
    ]
   },
   {
+   "note": "0.5",
+   "key": "d1",
+   "kind": "flow",
+   "title": "Where the waiting comes from",
+   "data": [
+    "Find address > Connect > Secure > Request > Wait > Receive"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "d2",
+   "kind": "cols",
+   "title": "The van and the road",
+   "data": [
+    "Van size: how much fits at once; matters for large files",
+    "Road length: how long a trip takes; matters for many small exchanges"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "d3",
+   "kind": "seq",
+   "title": "Opening a connection, old and new",
+   "data": [
+    "actors: Browser; Server",
+    "0>1 TCP hello",
+    "1>0 TCP reply",
+    "0>1 TLS hello",
+    "1>0 TLS reply",
+    "0>1 QUIC hello with TLS",
+    "1>0 QUIC reply, ready"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Stages 1 to 3, fewer trips and fewer bytes",
+   "data": [
+    "New connection each time > Reuse connections > Compress and cache"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "d5",
+   "kind": "layers",
+   "title": "Stages 4 and 5, shorter road and better transport",
+   "data": [
+    "Users: Phones; Laptops",
+    "Edge: Cached copy nearby; HTTP/3",
+    "Origin: Your servers"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "d6",
+   "kind": "star",
+   "title": "What adds up to the wait",
+   "data": [
+    "center: Time to show a page",
+    "leaves: Name lookup; Handshake; Distance; Queues; Server work; Transfer"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "p1",
+   "kind": "photo",
+   "title": "Servers placed close to users shorten the road",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "d7",
+   "kind": "flow",
+   "title": "A page load over QUIC",
+   "data": [
+    "Learn support > One handshake > Open streams > Replies in any order > Resend only what was lost"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "d8",
+   "kind": "flow",
+   "title": "How the team worked through the delay",
+   "data": [
+    "Measure > Reuse and compress > Move content closer > Enable HTTP/3 > Compare"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "d9",
+   "kind": "flow",
+   "title": "How a lost QUIC packet is repaired",
+   "data": [
+    "Packet lost > Receiver reports gap > Sender resends data > That stream resumes"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "d10",
+   "kind": "flow",
+   "title": "What the program adds together",
+   "data": [
+    "Round trips times delay > Size over bandwidth > Add them > Compare changes"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "d11",
+   "kind": "flow",
+   "title": "Finding why something is slow",
+   "data": [
+    "Measure phases > Find the largest > Change one thing > Measure again > Keep or undo"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "d12",
+   "kind": "cols",
+   "title": "HTTP/2 and HTTP/3",
+   "data": [
+    "HTTP/2: runs over TCP; one loss stalls all; works through almost every network",
+    "HTTP/3: runs over QUIC on UDP; loss stays in one stream; may need fallback"
+   ]
+  },
+  {
    "note": "0.6.1",
    "key": "d1",
    "kind": "cols",
