@@ -29,7 +29,7 @@ STATE, RECEIPTS, READS, LOG = (HOME / n for n in ("state.json", "receipts.json",
 
 # Highest rule number whose effect on this checker has been reviewed (Rule 75).
 # A newer rule blocks every note until a check is added (or judged uncheckable) and this is raised.
-REVIEWED_UP_TO = 110
+REVIEWED_UP_TO = 111
 
 STEPS_105 = ["problem", "analogy", "basics", "concept in detail", "buildup", "fits", "parts", "cooperate",
              "real-world", "use it", "inside the tools", "code", "testing", "deeper", "name", "3 am",
@@ -122,6 +122,9 @@ def check_docx(path: Path, kind: str) -> list[str]:
         if abs(width - 648) > 3:
             err(f"Rule 56: table {i} is {width:.0f}pt wide, expected 648pt")
             break
+
+    if kind != "step" and not any(t.startswith(("Image credit:", "No real-world object:")) for t in texts):
+        err("Rule 111: add a real photo with an 'Image credit:' line (or a 'No real-world object:' line)")
 
     n = len(images)
     how = sum(t.startswith("How to read Diagram") for t in texts)
