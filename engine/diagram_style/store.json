@@ -246,6 +246,123 @@
    ]
   },
   {
+   "note": "0.0.10a",
+   "key": "d1",
+   "kind": "flow",
+   "title": "Why outsiders cannot reach your laptop",
+   "data": [
+    "Visitor > Public address of router > No entry for this > Dropped"
+   ]
+  },
+  {
+   "note": "0.0.10a",
+   "key": "d2",
+   "kind": "cols",
+   "title": "A switchboard and a router",
+   "data": [
+    "Office: one public number; extensions hidden; standing instruction; outside answering service",
+    "Network: one public address; private addresses; port forwarding rule; tunnel service"
+   ]
+  },
+  {
+   "note": "0.0.10a",
+   "key": "d3",
+   "kind": "seq",
+   "title": "A visitor reaching your laptop through a tunnel",
+   "data": [
+    "actors: Visitor; Tunnel service; Agent on laptop",
+    "2>1 open a lasting connection",
+    "0>1 request the public name",
+    "1>2 send request down the tunnel",
+    "2>1 response from local server",
+    "1>0 response"
+   ]
+  },
+  {
+   "note": "0.0.10a",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Stages 1 to 3, widening who can reach it",
+   "data": [
+    "This machine only > Home network > Anyone on the Internet"
+   ]
+  },
+  {
+   "note": "0.0.10a",
+   "key": "d5",
+   "kind": "layers",
+   "title": "Stages 4 and 5, a safer path and then real hosting",
+   "data": [
+    "Public: Visitors; Visitors",
+    "Front: Tunnel with login; Cloud proxy",
+    "App: Laptop; Cloud servers"
+   ]
+  },
+  {
+   "note": "0.0.10a",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A machine of the kind used as a public front",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.0.10a",
+   "key": "d7",
+   "kind": "flow",
+   "title": "One webhook through a tunnel",
+   "data": [
+    "Payment service > Relay > Open tunnel > Agent > Local server"
+   ]
+  },
+  {
+   "note": "0.0.10a",
+   "key": "d8",
+   "kind": "flow",
+   "title": "A demo that closes itself",
+   "data": [
+    "Run locally > Start tunnel with login > Share name > Demo > Stop agent"
+   ]
+  },
+  {
+   "note": "0.0.10a",
+   "key": "d9",
+   "kind": "flow",
+   "title": "What a forwarding rule does",
+   "data": [
+    "Packet to public port > Match rule > Rewrite destination > Deliver > Rewrite reply"
+   ]
+  },
+  {
+   "note": "0.0.10a",
+   "key": "d10",
+   "kind": "flow",
+   "title": "Two copies make a relay",
+   "data": [
+    "Client to relay > Relay to server > Server to relay > Relay to client"
+   ]
+  },
+  {
+   "note": "0.0.10a",
+   "key": "d11",
+   "kind": "flow",
+   "title": "Testing the path from inside to outside",
+   "data": [
+    "Local request > Home network request > Router rule > Outside request"
+   ]
+  },
+  {
+   "note": "0.0.10a",
+   "key": "d12",
+   "kind": "cols",
+   "title": "Port forwarding and a tunnel",
+   "data": [
+    "Forwarding: inbound port open; needs public address; you run the security",
+    "Tunnel: outbound only; works behind shared address; provider sits in the path"
+   ]
+  },
+  {
    "note": "0.0.11",
    "key": "d1",
    "kind": "cols",

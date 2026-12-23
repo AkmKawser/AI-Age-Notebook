@@ -7,7 +7,7 @@ A colleague in another city cannot. For example, the address you send them means
 Your router gives your laptop a private address and shares one public address among all devices. In other words, the outside world sees the router and not the laptop.
 Connections you start are remembered, so replies come back. Connections started from outside have no entry, so the router drops them.
 Payment services, chat platforms and testers often need to call your machine. That is, you need a way in.
-==Exposing a local server means creating a path from a public address to a program on a private machine.** By this I mean that someone must forward the traffic.
+==Exposing a local server means creating a path from a public address to a program on a private machine.== By this I mean that someone must forward the traffic.
 If you do not understand this topic, you may open your router to the whole Internet just to show a friend a demo.
 @flow d1 | Why outsiders cannot reach your laptop
   Visitor > Public address of router > No entry for this > Dropped
@@ -38,15 +38,16 @@ Learn these words first [1] [2]. That is, router menus use them.
 |CGNAT|Your provider also shares an address|No public address of your own|
 The private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 [2]. In other words, routers on the Internet do not forward them.
 A port is a number that picks one program on a machine. For example, a test web server may listen on port 3000.
+NAT (Network Address Translation) is the router's habit of swapping private addresses for its own.
 ## 4
 In real life: the forwarding rule lives in your router's table, while a tunnel is a process that keeps a connection open from your machine [3] [4].
 Why this matters so much: each method changes who can reach your computer. A careless choice hands an unfinished program to automated scanners within minutes.
 First, port forwarding. You tell the router that traffic arriving on a public port goes to one private address and port. The router rewrites the destination and passes it on.
 Second, this needs a public address that is really yours, access to the router settings and a stable private address for your machine.
-==If your provider shares one public address among many customers, port forwarding on your own router cannot work.** That is, the outer router has no rule for you.
+==If your provider shares one public address among many customers, port forwarding on your own router cannot work.== That is, the outer router has no rule for you.
 Third, an SSH reverse tunnel. Your machine connects out to a server with a public address and asks it to listen on a port. Visitors reach that port, and the server sends their bytes back down your connection [5].
 Fourth, hosted tunnel services such as ngrok or Cloudflare Tunnel do the same with a small agent. The agent dials out, and the service gives you a public name [3] [4].
-==A tunnel works because firewalls usually allow connections going out, and replies travel back on the same connection.** By this I mean that nobody has to open an inbound door.
+==A tunnel works because firewalls usually allow connections going out, and replies travel back on the same connection.== By this I mean that nobody has to open an inbound door.
 Fifth, direct methods between two users, such as hole punching, try to make both routers create entries at the same time. They suit calls and games more than a public website.
 Whichever you use, encrypt the path and require a login. A public address is found quickly.
 What this is NOT: it is not hosting. A laptop sleeps, changes networks and has no spare. Use it for demos, testing and webhooks.
@@ -60,6 +61,7 @@ What this is NOT: it is not hosting. A laptop sleeps, changes networks and has n
   1>0 response
   how: Read from top to bottom.
   desc: The agent dials out first. Later visitors are carried back through that connection. First, the router sees only an outgoing connection. Without it: the visitor would be dropped. Takeaway: the inside calls first.
+It helps to ask one question of each method: who makes the first connection, and in which direction? That is, the answer tells you what the router will allow.
 ## 5
 We grow one developer's demo into a safe setup. That is, each stage fixes the previous weakness.
 Stage 1: the server listens only on the laptop itself, so nobody else can see it.
@@ -86,7 +88,7 @@ Exposing a server is a security decision before it is a network one. That is, de
 |Application architecture|Login and limits|Can strangers use it?|
 |Low-level design|Bind address and port|Which interface listens?|
 Prefer the narrowest path that meets the need. In other words, a private network tool may avoid public exposure altogether.
-==Anything with a public address will be probed, so treat it as hostile from the first minute.** That is, no default passwords and no debug pages.
+==Anything with a public address will be probed, so treat it as hostile from the first minute.== That is, no default passwords and no debug pages.
 Write down the date you will close the path. For example, temporary rules tend to stay for years.
 ## 7
 These are the parts of the path [1] [3] [4]. That is, each can be the reason it fails.
@@ -112,7 +114,7 @@ Step 3: you give that name to the payment service as the callback address.
 Step 4: the service sends a request to the public name over HTTPS.
 Step 5: the relay finds your connection and sends the request down it.
 Step 6: the agent passes it to port 3000 and returns the answer.
-==The relay may decrypt the traffic in order to route it, so read how your tunnel service handles encryption.** By this I mean that it can be able to see your data.
+==The relay may decrypt the traffic in order to route it, so read how your tunnel service handles encryption.== By this I mean that it can be able to see your data.
 Check the signature on each webhook too. For example, anyone who learns the address can send a fake message.
 @flow d7 | One webhook through a tunnel
   Payment service > Relay > Open tunnel > Agent > Local server
@@ -153,7 +155,7 @@ Second, the router finds the rule and replaces the destination with the private 
 Third, it records the exchange, so the reply is rewritten the other way.
 Fourth, the server sees the visitor's address, unless the router also rewrites the source.
 Inside a tunnel the relay behaves like a proxy. It accepts the visitor's connection and copies the bytes into a second connection that the agent opened.
-==Through a tunnel your server sees the agent as the caller, so the real visitor address arrives in a header.** By this I mean that logs and limits must read that header.
+==Through a tunnel your server sees the agent as the caller, so the real visitor address arrives in a header.== By this I mean that logs and limits must read that header.
 One tunnel connection often carries many visitors at once, using numbered streams.
 @flow d9 | What a forwarding rule does
   Packet to public port > Match rule > Rewrite destination > Deliver > Rewrite reply
@@ -195,7 +197,7 @@ Most failures are a broken link in the chain. That is, test from the inside outw
 |Provider shares the address|Nothing arrives|Use a tunnel|
 |Agent stopped|Public name errors|Restart and monitor|
 |Debug page exposed|Data or code leaks|Turn debug off|
-==Test from a network outside your home, because some routers cannot reach their own public address from inside.** That is, a mobile connection is a fair test.
+==Test from a network outside your home, because some routers cannot reach their own public address from inside.== That is, a mobile connection is a fair test.
 Watch the logs for strange paths. For example, requests for administration pages you never made are scanners.
 A test can protect the rule about what listens.
 ```
@@ -214,13 +216,15 @@ The second assert is the negative case: listening on every interface must not ha
   Local request > Home network request > Router rule > Outside request
   how: Read from left to right.
   desc: Add one hop at a time. The first failing hop is the fault. First, this avoids guessing. Without it: you would change three settings at once. Takeaway: walk the chain.
+Read the agent's own output as well. For example, it often says plainly that the local port refused the connection.
+Restarting is the last resort. That is, note what you saw first, so that the cause is not lost with the restart.
 ## 14
 Larger organisations replace open ports with identity checks. That is, the relay asks who you are before passing anything.
 First, the tunnel service can require a company login in front of each application.
 Second, only an outgoing connection leaves the private network, so there is no inbound firewall rule to attack.
 Third, several agents run side by side, so one failing machine does not close the path.
 Fourth, private mesh networks connect machines directly when possible and relay when not.
-==An outbound only connector with a login in front is a much smaller target than an open port.** By this I mean that strangers never reach the application itself.
+==An outbound only connector with a login in front is a much smaller target than an open port.== By this I mean that strangers never reach the application itself.
 The price is trust in the relay provider and dependence on its uptime.
 Logs at the relay record who opened what. For example, that helps after an incident.
 @cols d12 | Port forwarding and a tunnel
@@ -238,6 +242,7 @@ The need grew when home networks began sharing one address through translation i
 |2006|SSH specified, including forwarding|RFC 4254 [5]|
 |2012|Shared space for provider translation|RFC 6598|
 Please verify dates in the listed sources before quoting them. That is, commercial tunnel services are newer and change often.
+The first description of translation dates from 1994, and the private ranges followed in 1996. The word tunnel is the name for one protocol carried inside another.
 ## 16
 The worst outcome is not downtime but a break-in. That is, plan for it.
 |Failure|Blast radius|How you notice|Recovery|
@@ -247,6 +252,7 @@ The worst outcome is not downtime but a break-in. That is, plan for it.
 |Leaked tunnel token|Someone else can connect|Unknown agents|Revoke the token|
 First, close the path. Second, find what was reachable. Third, change passwords and keys it held. Fourth, only then restore it.
 Keep tokens out of code. For example, a token in a public repository lets others use your tunnel.
+Practise closing the path once before you need to. In other words, know which button or command ends it.
 ## 17
 Beginners often trade safety for speed. That is, check these.
 |Mistake|Why it happens|What is true|
@@ -258,6 +264,7 @@ Beginners often trade safety for speed. That is, check these.
 The third mistake shows up when the lid closes. For example, a payment callback then fails and nobody knows why.
 In other words, move anything that matters to a real host.
 Also check what your program prints on errors. That is, a detailed error page tells a stranger too much.
+Writing down each path takes one minute.
 ## 18
 Several related tools cross the same boundary. That is, compare them.
 |Term|What it does|Difference|
@@ -268,6 +275,8 @@ Several related tools cross the same boundary. That is, compare them.
 |UPnP|Program asks router to open a port|Automatic and risky|
 These differ by who may connect and who carries the traffic. For example, a VPN suits staff and a public proxy suits customers.
 In other words, do not publish what only your team needs.
+Draw which side starts each connection, and the differences become easy to see.
+The table helps you pick the narrowest one.
 ## 19
 Choose by audience and lifetime. That is, start with who and how long.
 |Situation|Good choice|Price|
@@ -276,8 +285,9 @@ Choose by audience and lifetime. That is, start with who and how long.
 |Family access to home|Private network tool|Install on each device|
 |Fixed public service|Cloud hosting|Monthly cost|
 |Game with friends|Forwarding, short term|Open port|
-A sensible default for development is a tunnel that you stop after use. In other words, leave nothing running overnight without a reason.
+==A sensible default for development is a tunnel that you stop after use.== In other words, leave nothing running overnight without a reason.
 Keep a short list of every open path. That is, you cannot close what you forgot.
+Then set a reminder to close it. For example, the end of the meeting is a good time to check that the agent has stopped.
 ## 20
 Interviewers use this to test your grasp of translation. That is, explain why inbound fails.
 |Question|Answer|
@@ -288,6 +298,7 @@ Interviewers use this to test your grasp of translation. That is, explain why in
 |How do you keep it safe?|Login, encryption, short life|
 A strong answer mentions the real visitor address. For example, it must be read from a header behind a relay.
 Then say when you would not expose it at all. That is, a private network may be enough.
+If asked about home hosting, mention the changing address. In other words, a name service has to follow it.
 ## 21
 Test your memory. That is, cover the right column and answer.
 |Question|Answer|
@@ -298,6 +309,7 @@ Test your memory. That is, cover the right column and answer.
 |What closes a tunnel?|Stopping the agent|
 If an answer was hard, reread step 4. In other words, draw the router and both methods.
 As practice, list every port your own router forwards. Then ask whether each is still needed.
+Then try reaching your own test page from a phone with Wi-Fi switched off. That is, you will see at once whether a path exists.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
 - [1] RFC 3022, Traditional IP Network Address Translator, 2001.
