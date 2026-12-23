@@ -5580,6 +5580,124 @@
    ]
   },
   {
+   "note": "0.6.1a",
+   "key": "d1",
+   "kind": "flow",
+   "title": "From unreadable to readable",
+   "data": [
+    "Capture packets > Encrypted data > Add key log > Readable HTTP/2"
+   ]
+  },
+  {
+   "note": "0.6.1a",
+   "key": "d2",
+   "kind": "cols",
+   "title": "Locked boxes and encrypted packets",
+   "data": [
+    "Post: photograph of a box; key per correspondence; writer keeps a copy",
+    "Network: captured packets; keys per session; program writes a key log"
+   ]
+  },
+  {
+   "note": "0.6.1a",
+   "key": "d3",
+   "kind": "seq",
+   "title": "How the pieces come together",
+   "data": [
+    "actors: Your program; Server; Wireshark",
+    "0>2 writes session secrets to a file",
+    "0>1 encrypted requests",
+    "1>0 encrypted responses",
+    "2>2 decrypts the copy with the file"
+   ]
+  },
+  {
+   "note": "0.6.1a",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Stages 1 to 3, from error to readable traffic",
+   "data": [
+    "Unknown error > Encrypted capture > Capture with key log"
+   ]
+  },
+  {
+   "note": "0.6.1a",
+   "key": "d5",
+   "kind": "layers",
+   "title": "Stages 4 and 5, reading and comparing",
+   "data": [
+    "Connection: TCP; TLS",
+    "Streams: Good request; Bad request",
+    "Frames: HEADERS; DATA; RST",
+    "Answer: Missing header found"
+   ]
+  },
+  {
+   "note": "0.6.1a",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A machine of the kind at the other end",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.6.1a",
+   "key": "d7",
+   "kind": "flow",
+   "title": "The order of the capture",
+   "data": [
+    "Set variable > Start capture > Start program > Make request > Decrypt > Delete files"
+   ]
+  },
+  {
+   "note": "0.6.1a",
+   "key": "d8",
+   "kind": "flow",
+   "title": "Finding a stalled upload",
+   "data": [
+    "Capture > Find stream > Data stops > No window update > Stream reset"
+   ]
+  },
+  {
+   "note": "0.6.1a",
+   "key": "d9",
+   "kind": "flow",
+   "title": "How a line is matched to a connection",
+   "data": [
+    "Read client hello > Take random value > Find line in file > Derive keys > Decrypt"
+   ]
+  },
+  {
+   "note": "0.6.1a",
+   "key": "d10",
+   "kind": "flow",
+   "title": "What the program adds",
+   "data": [
+    "Create context > Name the key file > Request > Secrets written"
+   ]
+  },
+  {
+   "note": "0.6.1a",
+   "key": "d11",
+   "kind": "flow",
+   "title": "When nothing decrypts",
+   "data": [
+    "File has lines > Handshake captured > Setting points to file > Protocol is TLS over TCP"
+   ]
+  },
+  {
+   "note": "0.6.1a",
+   "key": "d12",
+   "kind": "cols",
+   "title": "Three ways to see traffic",
+   "data": [
+    "Capture with keys: full detail; your own session; manual",
+    "Proxy logs: summaries; always on; no bodies",
+    "Kernel hooks: before encryption; powerful; needs high rights"
+   ]
+  },
+  {
    "note": "0.6.2",
    "key": "d1",
    "kind": "cols",

@@ -39,6 +39,7 @@ Learn these words first [1] [2] [3]. That is, the tool uses them.
 |Stream|One request and response inside a connection|Stream 1, stream 3|
 HTTP/2 (version 2 of the web protocol) carries many streams over one connection [3]. In other words, several requests travel at once.
 A packet and an HTTP/2 frame are different things. For example, one packet may hold several frames, or one frame may span packets.
+Keep the difference between a packet, a connection and a stream clear, because filters work at each level.
 ## 4
 In real life: the secrets live in your program's memory and are written to the file only if you ask the software to do so [2].
 Why this matters so much: most modern traffic is encrypted, so a capture without keys answers few questions. With keys you can check what a library really sends.
@@ -61,6 +62,8 @@ What this is NOT: it does not break encryption or decrypt other people's session
   2>2 decrypts the copy with the file
   how: Read from top to bottom.
   desc: The program talks normally and also records its secrets. Wireshark combines the copy with the secrets. First, the server is not involved in the logging. Without it: you would need access to both ends. Takeaway: one end is enough.
+It helps to separate what is visible from what is hidden. Without keys you still see addresses, sizes, timing and usually the server name. That is, many problems can be narrowed down before any decryption.
+With keys you see the content too. For example, a missing header becomes obvious in seconds.
 ## 5
 We grow one debugging session from nothing to a clear answer. That is, each stage removes a blind spot.
 Stage 1: the client says the server replied with an error and nobody knows what was sent.
@@ -214,6 +217,9 @@ The first two asserts are the negative cases: neither a key file nor a capture m
   File has lines > Handshake captured > Setting points to file > Protocol is TLS over TCP
   how: Read from left to right.
   desc: Check the four conditions in order. First, one of them is almost always false. Without it: you would reinstall tools. Takeaway: verify the inputs.
+Change one thing and capture again, so that you know which change fixed it.
+Keep a short note of the working setup. For example, record the interface, the filter and the client you used.
+That note saves an hour next time. In other words, the setup is the hard part and the reading is easy.
 ## 14
 Teams with many services rarely capture by hand. That is, they collect summaries all the time.
 First, proxies beside each service record method, path, status and timing without storing bodies.
@@ -229,6 +235,7 @@ Privacy rules may require masking. In other words, remove tokens and personal da
   Kernel hooks: before encryption; powerful; needs high rights
   how: Compare the three columns.
   desc: The three trade detail against safety and effort. First, pick the least detail that answers the question. Without it: you collect data you must then protect. Takeaway: see only what you need.
+Sampling keeps the volume and the risk low.
 ## 15
 The name Wireshark suggests a hunter on the wire. The program was first called Ethereal and was renamed in 2006.
 SSLKEYLOGFILE keeps the old word SSL, the name of the protocol before it was called TLS. That is, names outlive versions.
@@ -249,6 +256,7 @@ The serious failure here is not a crash but a leak. That is, debugging files esc
 |Capture on a shared server|Other users' data|Complaint|Delete and report|
 First, delete the files. Second, assume any secret inside them is exposed. Third, change tokens and passwords. Fourth, record what happened.
 Set the variable only in the one shell you use. For example, never set it for the whole computer.
+Practise the clean up with a test key file first.
 ## 17
 Beginners expect the tool to do the impossible. That is, check these.
 |Mistake|Why it happens|What is true|
@@ -260,6 +268,8 @@ Beginners expect the tool to do the impossible. That is, check these.
 The second mistake comes from old guides. For example, forward secrecy means the server key alone no longer works.
 In other words, export the secrets from the client or the server program.
 Also check the law and your employer's rules before capturing. That is, permission comes first.
+Ask if you are unsure.
+Then wait for the answer.
 ## 18
 Several tools answer nearby questions. That is, compare them.
 |Term|What it shows|Difference|
@@ -271,6 +281,8 @@ Several tools answer nearby questions. That is, compare them.
 Each answers a different level of question. For example, a trace shows which service was slow and a capture shows why bytes stopped.
 In other words, start broad and go to packets last.
 A debugging proxy needs its own certificate to be trusted. That is, remove it again afterwards.
+Pick the smallest one that answers.
+Often that is enough.
 ## 19
 Choose the tool by the question. That is, decide what you need to prove.
 |Question|Good choice|Price|
@@ -279,8 +291,9 @@ Choose the tool by the question. That is, decide what you need to prove.
 |Where is the time spent?|Tracing|Instrumentation|
 |Are packets being lost?|Plain capture|No content needed|
 |What happens in production?|Proxy metrics and logs|Less detail|
-A sensible default is logs first, then a capture without keys, then keys. In other words, take more detail only when needed.
+==A sensible default is logs first, then a capture without keys, then keys.== In other words, take more detail only when needed.
 Remove the files the same day. That is, do not keep them just in case.
+Then write down what you learned. For example, the next person may not need a capture at all.
 ## 20
 Interviewers ask this to test your understanding of TLS. That is, explain what the keys are.
 |Question|Answer|
@@ -291,6 +304,7 @@ Interviewers ask this to test your understanding of TLS. That is, explain what t
 |What is risky about key logging?|The file exposes the traffic|
 A strong answer mentions permission. For example, you only inspect traffic you are allowed to see.
 Then say what you would use in production. That is, logs and traces rather than decryption.
+If asked about HTTP/3, say it runs over UDP. In other words, the filters change although the key log idea stays.
 ## 21
 Test your memory. That is, cover the right column and answer.
 |Question|Answer|
@@ -301,6 +315,7 @@ Test your memory. That is, cover the right column and answer.
 |What do you do afterwards?|Delete the capture and the keys|
 If an answer was hard, reread step 4. In other words, draw the file, the capture and how they are matched.
 As practice, capture one request to a public test page and find the server name in the first hello. You need no keys for that.
+Then repeat the capture without the variable set.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
 - [1] Wireshark User's Guide, wireshark.org.
