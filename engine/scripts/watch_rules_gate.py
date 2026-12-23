@@ -29,7 +29,7 @@ STATE, RECEIPTS, READS, LOG = (HOME / n for n in ("state.json", "receipts.json",
 
 # Highest rule number whose effect on this checker has been reviewed (Rule 75).
 # A newer rule blocks every note until a check is added (or judged uncheckable) and this is raised.
-REVIEWED_UP_TO = 117  # 117 is agent behaviour, nothing in a note file to check
+REVIEWED_UP_TO = 118  # 117 is agent behaviour; 118 is checked by note_learning.py
 
 STEPS_105 = ["problem", "analogy", "basics", "concept in detail", "buildup", "fits", "parts", "cooperate",
              "real-world", "use it", "inside the tools", "code", "testing", "deeper", "name", "3 am",
@@ -199,6 +199,8 @@ def check(path: Path, kind: str) -> list[str]:
     errors += check_docx(path, kind)
     if kind == "concept":
         errors += rules_checklist.deep_checks(path)
+        import note_learning
+        errors += note_learning.problems(path)
     return errors
 
 

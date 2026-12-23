@@ -55,6 +55,8 @@ add("code", "watch_diagram_overlap.verify_docx(): every drawing was measured aft
 add("code", "watch_diagram_overlap.blank_border(): no picture has white bands around its content", 116)
 add("agent", "watch_agent_activity.py: read what other agents changed and announce your own work before publishing", 117)
 
+add("code", "note_learning.py: learning list taught, main picture complete, beginner review passed", 118)
+
 # --- needs judgement
 add("hand", "Plain mentor English and each unclear line unpacked", 6, 24, 27)
 add("hand", "Terms defined before first use, anatomy before action", 82)

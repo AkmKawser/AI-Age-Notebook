@@ -12,7 +12,7 @@ import note_learning as L
 LONG = ("The session layer keeps a conversation between two programs open and in order. "
         "It decides who speaks next, and where to restart after the line drops during a long transfer.")
 LIST = "FROM: a textbook chapter\nMAIN: d1\nSession layer/session | What does it do? | both\n"
-SOURCE = "@layers d1 | Seven layers\n  Layer 5: Session\n  how: x\n  desc: y\n"
+SOURCE = "## 4\n@layers d1 | Seven layers\n  Layer 5: Session\n  how: x\n  desc: y\n"
 
 
 def docx(path, paragraphs, rows=(), heading="4. The concept in detail"):
@@ -65,6 +65,7 @@ assert len(p) == 1 and "not explained" in p[0], p
 p = run([LONG], heading="21. Check yourself")
 assert any("not explained" in x for x in p), p
 
+assert run([LONG], source=SOURCE) == []  # box "Session" counts for "Session layer"
 p = run([LONG], source=SOURCE.replace("Session", "Application side"))
 assert len(p) == 1 and "main picture" in p[0], p
 # a word in the description is not in the picture
