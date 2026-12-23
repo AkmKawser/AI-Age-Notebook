@@ -24,6 +24,8 @@ In other words, the name is for people and the number is for machines.
   how: Compare the two columns line by line.
   desc: The left column is your phone. The right column is the Internet. First, both separate the name from the number. Without it: every change of number would break every user. Takeaway: DNS is a shared contact list.
 The analogy stops at one point. That is, no single phone holds the Internet's list; it is split across many servers.
+There is one more likeness. That is, you do not look up a friend every second; your phone remembers the number.
+If the saved number is old, the call fails. In other words, a stored answer is fast, but it can be out of date.
 ## 3
 Learn these words first [1] [2]. That is, every later step uses them.
 |Word|Plain meaning|Small example|
@@ -35,6 +37,7 @@ Learn these words first [1] [2]. That is, every later step uses them.
 |Edge server|A server close to users|A copy in your region|
 A cache is a short-term memory of past answers. In other words, it saves asking the same question again.
 TTL means time to live. For example, a TTL of 300 lets others keep the answer for five minutes.
+A registrar is the company where you register a domain name. For example, you pay it each year to keep the name.
 ## 4
 In real life: a resolver is a program on a server, and it keeps recent answers in the server's memory [1].
 Why this matters so much: every web request, email and app call begins with a name. If names fail, healthy servers look dead.
@@ -56,6 +59,9 @@ What this is NOT: DNS does not carry your web page. It only says where to go. Th
   1>0 here it is
   how: Read from top to bottom.
   desc: You ask the resolver once. The resolver asks higher levels who is responsible. It then asks the owner and returns the answer. First, you do one question while the resolver does several. Without it: every device would have to walk the tree itself. Takeaway: the resolver is your errand runner.
+Think about what each cache saves. A lookup that walks the whole tree needs several round trips to distant servers. A cached answer needs none of them. That is, the second visitor benefits from the first.
+The price of caching is delay in change. The owner sets the time an answer may live, and then cannot call it back. For example, a one hour value means some users keep the old answer for up to an hour.
+So a team balances two aims. Long times give speed and less load. Short times give quick changes. In other words, the value is a design choice, not a detail.
 ## 5
 We grow one website from a single machine to many places. That is, each stage solves a new pain.
 Stage 1: one server with one address. People type the number, which is hard to remember.

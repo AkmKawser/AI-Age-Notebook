@@ -63,6 +63,7 @@ What this is NOT: a socket is not a cable or a physical port. It is a record in 
 It helps to see who does what. The kernel handles handshakes, ordering, loss and buffering. Your program decides what the bytes mean and when to read them. That is, the work is split in two.
 It also helps to see what grows with load. More callers mean more sockets, more buffer memory and longer queues. For example, ten thousand idle connections still hold memory, although they send nothing.
 A full queue rarely raises an error in your own code. In other words, you must read the counters of the operating system to notice it.
+That split is why the same server code works on very different networks.
 ## 5
 We grow one server from a single caller to many thousands. That is, each limit appears in turn.
 Stage 1: a program serves one caller and the others wait.
