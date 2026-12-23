@@ -1879,294 +1879,6 @@
    ]
   },
   {
-   "note": "0.1.1",
-   "key": "d1",
-   "kind": "cols",
-   "title": "One shared file or a distributed directory",
-   "data": [
-    "One file: one place to edit; copied by everyone; grows without limit; slow to change",
-    "DNS: owners edit their own part; answers cached; scales by delegation; changes spread by expiry"
-   ]
-  },
-  {
-   "note": "0.1.1",
-   "key": "d2",
-   "kind": "seq",
-   "title": "An information desk asking for a number",
-   "data": [
-    "actors: Caller; Local desk; Company office",
-    "0>1 what is the number for Acme?",
-    "1>2 asking the company office",
-    "2>1 it is 555 0100, valid one hour",
-    "1>0 here is the number"
-   ]
-  },
-  {
-   "note": "0.1.1",
-   "key": "d3",
-   "kind": "seq",
-   "title": "The full lookup of a new name",
-   "data": [
-    "actors: Your device; Resolver; Authoritative servers",
-    "0>1 where is www.example.com?",
-    "1>2 ask root, then .com",
-    "2>1 the name servers are here",
-    "1>2 ask the authoritative server",
-    "2>1 address 203.0.113.10, TTL 300",
-    "1>0 address"
-   ]
-  },
-  {
-   "note": "0.1.1",
-   "key": "d4",
-   "kind": "layers",
-   "title": "The DNS tree",
-   "data": [
-    "Root: the starting point",
-    "Top-level: com; org; bd",
-    "Your domain: example.com",
-    "Your names: www; api; mail"
-   ]
-  },
-  {
-   "note": "0.1.1",
-   "key": "d5",
-   "kind": "flow",
-   "title": "Stages 1 to 3, from one record to many",
-   "data": [
-    "One A record > Lower TTL before moving > Separate names per service > Mail and verification records"
-   ]
-  },
-  {
-   "note": "0.1.1",
-   "key": "d6",
-   "kind": "flow",
-   "title": "Stages 4 and 5, steering users",
-   "data": [
-    "Users everywhere > Answer by location > Health checks > Remove broken region"
-   ]
-  },
-  {
-   "note": "0.1.1",
-   "key": "d7",
-   "kind": "star",
-   "title": "Common record types",
-   "data": [
-    "center: Records",
-    "leaves: A and AAAA; CNAME; MX; NS; TXT"
-   ]
-  },
-  {
-   "note": "0.1.1",
-   "key": "p1",
-   "kind": "photo",
-   "title": "A real server opened up, the kind that runs name server software",
-   "data": [
-    "rack1u"
-   ]
-  },
-  {
-   "note": "0.1.1",
-   "key": "d8",
-   "kind": "seq",
-   "title": "A second lookup served from cache",
-   "data": [
-    "actors: User A; Resolver; User B",
-    "0>1 where is shop.example.com?",
-    "1>0 address, after searching",
-    "2>1 where is shop.example.com?",
-    "1>2 address, from cache"
-   ]
-  },
-  {
-   "note": "0.1.1",
-   "key": "d9",
-   "kind": "flow",
-   "title": "A safe move of a service",
-   "data": [
-    "Lower TTL > Wait the old TTL > Change record > Keep both > Remove old server"
-   ]
-  },
-  {
-   "note": "0.1.1",
-   "key": "d10",
-   "kind": "flow",
-   "title": "Inside the resolver",
-   "data": [
-    "Question arrives > Cache check > Ask servers > Verify reply > Store with TTL"
-   ]
-  },
-  {
-   "note": "0.1.1",
-   "key": "d11",
-   "kind": "cols",
-   "title": "A long TTL or a short one",
-   "data": [
-    "Long TTL: fewer queries; faster for users; slow changes; old answers linger",
-    "Short TTL: more queries; more load; quick changes; useful before a move"
-   ]
-  },
-  {
-   "note": "0.1.1",
-   "key": "d12",
-   "kind": "flow",
-   "title": "What the model does with time",
-   "data": [
-    "First ask > Stored 300 s > Record changes > Old answer served > Expiry brings new"
-   ]
-  },
-  {
-   "note": "0.1.1",
-   "key": "d13f",
-   "kind": "layers",
-   "title": "How each failure shows up and what to do",
-   "data": [
-    "Wrong record: Users reach the wrong server; Fix and lower TTL early next time",
-    "Expired domain: Everything fails at once; Auto-renew and monitor",
-    "Authoritative outage: New lookups fail; Use independent servers",
-    "Resolver attack or fault: Users cannot resolve; Offer fallback resolvers",
-    "Stale client cache: Old address used; Re-resolve on reconnect"
-   ]
-  },
-  {
-   "note": "0.1.1",
-   "key": "d14f",
-   "kind": "star",
-   "title": "Ways DNS is used at scale",
-   "data": [
-    "center: DNS answer",
-    "leaves: Anycast resolver; Split-horizon view; HTTPS record; Service discovery"
-   ]
-  },
-  {
-   "note": "0.1",
-   "key": "d1",
-   "kind": "flow",
-   "title": "From a name to a page",
-   "data": [
-    "You type a name > Find the address > Connect to that address > Receive the page"
-   ]
-  },
-  {
-   "note": "0.1",
-   "key": "d2",
-   "kind": "cols",
-   "title": "Phone contacts and DNS side by side",
-   "data": [
-    "Phone contacts: you know a name; the list holds a number; the phone dials it",
-    "DNS: you know a domain name; servers hold an address; your device connects to it"
-   ]
-  },
-  {
-   "note": "0.1",
-   "key": "d3",
-   "kind": "seq",
-   "title": "The resolver walks the tree",
-   "data": [
-    "actors: You; Resolver; Root and .com; Owner",
-    "0>1 address of example.com?",
-    "1>2 who handles example.com?",
-    "2>1 ask the owner",
-    "1>3 address of example.com?",
-    "3>1 here it is",
-    "1>0 here it is"
-   ]
-  },
-  {
-   "note": "0.1",
-   "key": "d4",
-   "kind": "flow",
-   "title": "Stages 1 to 3, naming one server",
-   "data": [
-    "Raw address > Name record > Move the server > Update the record"
-   ]
-  },
-  {
-   "note": "0.1",
-   "key": "d5",
-   "kind": "layers",
-   "title": "Stages 4 and 5, sharing load and moving closer",
-   "data": [
-    "Users: Asia; Europe; America",
-    "Edge: Nearby copy; Nearby copy; Nearby copy",
-    "Origin: Load balancer; Server; Server"
-   ]
-  },
-  {
-   "note": "0.1",
-   "key": "p1",
-   "kind": "photo",
-   "title": "A server rack of the kind that answers name questions",
-   "data": [
-    "server"
-   ]
-  },
-  {
-   "note": "0.1",
-   "key": "d6",
-   "kind": "star",
-   "title": "Records that one name can hold",
-   "data": [
-    "center: example.com",
-    "leaves: A address; AAAA address; CNAME alias; MX mail; TXT notes; NS owners"
-   ]
-  },
-  {
-   "note": "0.1",
-   "key": "d7",
-   "kind": "flow",
-   "title": "The whole visit in order",
-   "data": [
-    "Check cache > Ask resolver > Connect > Encrypt > Request and reply"
-   ]
-  },
-  {
-   "note": "0.1",
-   "key": "d8",
-   "kind": "flow",
-   "title": "Moving a website without downtime",
-   "data": [
-    "Lower the TTL > Wait > Start new server > Change record > Drain old server"
-   ]
-  },
-  {
-   "note": "0.1",
-   "key": "d9",
-   "kind": "flow",
-   "title": "What the resolver does with a question",
-   "data": [
-    "Question arrives > Look in cache > Fresh copy found > Answer at once"
-   ]
-  },
-  {
-   "note": "0.1",
-   "key": "d10",
-   "kind": "flow",
-   "title": "The two paths of the program",
-   "data": [
-    "Call lookup > Name exists > Print addresses > Call bad name > Catch the error"
-   ]
-  },
-  {
-   "note": "0.1",
-   "key": "d12",
-   "kind": "flow",
-   "title": "Checking a record change from outside",
-   "data": [
-    "Change the record > Ask the owner server > Ask public resolvers > Open the site > Watch errors"
-   ]
-  },
-  {
-   "note": "0.1",
-   "key": "d11",
-   "kind": "cols",
-   "title": "Two ways to reach the nearest location",
-   "data": [
-    "Location-aware DNS: different answers for different askers; limited by cache time; easy to steer by hand",
-    "Anycast: one address announced in many places; routing picks the path; fails over without new answers"
-   ]
-  },
-  {
    "note": "0.10",
    "key": "d1",
    "kind": "cols",
@@ -3301,6 +3013,294 @@
    "data": [
     "Thread per caller: simple code; memory per thread; many context switches",
     "Event loop: one worker watches many sockets; low memory per connection; long tasks block the loop"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d1",
+   "kind": "cols",
+   "title": "One shared file or a distributed directory",
+   "data": [
+    "One file: one place to edit; copied by everyone; grows without limit; slow to change",
+    "DNS: owners edit their own part; answers cached; scales by delegation; changes spread by expiry"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d1b",
+   "kind": "flow",
+   "title": "From a name to a page",
+   "data": [
+    "You type a name > Find the address > Connect to that address > Receive the page"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d2",
+   "kind": "seq",
+   "title": "An information desk asking for a number",
+   "data": [
+    "actors: Caller; Local desk; Company office",
+    "0>1 what is the number for Acme?",
+    "1>2 asking the company office",
+    "2>1 it is 555 0100, valid one hour",
+    "1>0 here is the number"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d2b",
+   "kind": "cols",
+   "title": "Phone contacts and DNS side by side",
+   "data": [
+    "Phone contacts: you know a name; the list holds a number; the phone dials it",
+    "DNS: you know a domain name; servers hold an address; your device connects to it"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d3",
+   "kind": "seq",
+   "title": "The full lookup of a new name",
+   "data": [
+    "actors: Your device; Resolver; Authoritative servers",
+    "0>1 where is www.example.com?",
+    "1>2 ask root, then .com",
+    "2>1 the name servers are here",
+    "1>2 ask the authoritative server",
+    "2>1 address 203.0.113.10, TTL 300",
+    "1>0 address"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d4",
+   "kind": "layers",
+   "title": "The DNS tree",
+   "data": [
+    "Root: the starting point",
+    "Top-level: com; org; bd",
+    "Your domain: example.com",
+    "Your names: www; api; mail"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d3b",
+   "kind": "seq",
+   "title": "The resolver walks the tree",
+   "data": [
+    "actors: You; Resolver; Root and .com; Owner",
+    "0>1 address of example.com?",
+    "1>2 who handles example.com?",
+    "2>1 ask the owner",
+    "1>3 address of example.com?",
+    "3>1 here it is",
+    "1>0 here it is"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, from one record to many",
+   "data": [
+    "One A record > Lower TTL before moving > Separate names per service > Mail and verification records"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, steering users",
+   "data": [
+    "Users everywhere > Answer by location > Health checks > Remove broken region"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d4b",
+   "kind": "flow",
+   "title": "Stages 1 to 3, naming one server",
+   "data": [
+    "Raw address > Name record > Move the server > Update the record"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d5b",
+   "kind": "layers",
+   "title": "Stages 4 and 5, sharing load and moving closer",
+   "data": [
+    "Users: Asia; Europe; America",
+    "Edge: Nearby copy; Nearby copy; Nearby copy",
+    "Origin: Load balancer; Server; Server"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d7",
+   "kind": "star",
+   "title": "Common record types",
+   "data": [
+    "center: Records",
+    "leaves: A and AAAA; CNAME; MX; NS; TXT"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real server opened up, the kind that runs name server software",
+   "data": [
+    "rack1u"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "p1b",
+   "kind": "photo",
+   "title": "A server rack of the kind that answers name questions",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d6b",
+   "kind": "star",
+   "title": "Records that one name can hold",
+   "data": [
+    "center: example.com",
+    "leaves: A address; AAAA address; CNAME alias; MX mail; TXT notes; NS owners"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d8",
+   "kind": "seq",
+   "title": "A second lookup served from cache",
+   "data": [
+    "actors: User A; Resolver; User B",
+    "0>1 where is shop.example.com?",
+    "1>0 address, after searching",
+    "2>1 where is shop.example.com?",
+    "1>2 address, from cache"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d7b",
+   "kind": "flow",
+   "title": "The whole visit in order",
+   "data": [
+    "Check cache > Ask resolver > Connect > Encrypt > Request and reply"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d9",
+   "kind": "flow",
+   "title": "A safe move of a service",
+   "data": [
+    "Lower TTL > Wait the old TTL > Change record > Keep both > Remove old server"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d8b",
+   "kind": "flow",
+   "title": "Moving a website without downtime",
+   "data": [
+    "Lower the TTL > Wait > Start new server > Change record > Drain old server"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d10",
+   "kind": "flow",
+   "title": "Inside the resolver",
+   "data": [
+    "Question arrives > Cache check > Ask servers > Verify reply > Store with TTL"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d11",
+   "kind": "cols",
+   "title": "A long TTL or a short one",
+   "data": [
+    "Long TTL: fewer queries; faster for users; slow changes; old answers linger",
+    "Short TTL: more queries; more load; quick changes; useful before a move"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d9b",
+   "kind": "flow",
+   "title": "What the resolver does with a question",
+   "data": [
+    "Question arrives > Look in cache > Fresh copy found > Answer at once"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d12",
+   "kind": "flow",
+   "title": "What the model does with time",
+   "data": [
+    "First ask > Stored 300 s > Record changes > Old answer served > Expiry brings new"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d10b",
+   "kind": "flow",
+   "title": "The two paths of the program",
+   "data": [
+    "Call lookup > Name exists > Print addresses > Call bad name > Catch the error"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Wrong record: Users reach the wrong server; Fix and lower TTL early next time",
+    "Expired domain: Everything fails at once; Auto-renew and monitor",
+    "Authoritative outage: New lookups fail; Use independent servers",
+    "Resolver attack or fault: Users cannot resolve; Offer fallback resolvers",
+    "Stale client cache: Old address used; Re-resolve on reconnect"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d12b",
+   "kind": "flow",
+   "title": "Checking a record change from outside",
+   "data": [
+    "Change the record > Ask the owner server > Ask public resolvers > Open the site > Watch errors"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d14f",
+   "kind": "star",
+   "title": "Ways DNS is used at scale",
+   "data": [
+    "center: DNS answer",
+    "leaves: Anycast resolver; Split-horizon view; HTTPS record; Service discovery"
+   ]
+  },
+  {
+   "note": "0.18",
+   "key": "d11b",
+   "kind": "cols",
+   "title": "Two ways to reach the nearest location",
+   "data": [
+    "Location-aware DNS: different answers for different askers; limited by cache time; easy to steer by hand",
+    "Anycast: one address announced in many places; routing picks the path; fails over without new answers"
    ]
   },
   {
