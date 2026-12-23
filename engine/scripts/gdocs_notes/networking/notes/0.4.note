@@ -29,7 +29,7 @@ Finally, at the other end each wrapping is removed in the reverse order, until y
   2>1 sack unloaded at the far office
   1>3 parcel delivered
   3>3 opens box, then wrapping
-  how: Read from top to bottom and watch the wrapping grow, then shrink.
+  how: Read the arrows from top to bottom and follow the parcel.
   desc: You hand a boxed gift to the post office. The office groups it with others and gives the sack to the truck. The truck delivers the sack to the far office. That office delivers the parcel, and your friend unwraps it. First, each actor reads only its own label. Second, nobody needs to know the whole route. Without it: you would have to drive the gift yourself. Takeaway: each level trusts the level below.
 Where the analogy stops: a parcel travels as one object, while network data is often cut into many small pieces that may take different paths. Also, a router changes a hop counter inside the box, and address translation can rewrite addresses, so the inner box is not completely untouched.
 ## 3
@@ -66,7 +66,8 @@ Transport layer (4) connects one program to another program. It uses a port to p
 Network layer (3) connects one machine to another across many networks. IP gives each machine an address, and routers read it to choose the next step [5].
 Data link layer (2) moves a frame across one single hop, for example from your laptop to your home router. It uses a MAC address (the hardware number of a network card) and adds a check value at the end.
 Physical layer (1) turns bits into signals: electricity, light or radio. In other words, it is the only layer that leaves your machine as something you could measure.
-TCP/IP model is the one the Internet really uses, and it is often shown with five levels [3]. Its Application level does the work of OSI layers 5, 6 and 7. Its Transport, Internet (network), Link and Physical levels match OSI layers 4, 3, 2 and 1.
+A few device names appear in the picture. A repeater copies a weak signal so that it travels further, and a hub is a repeater with many sockets that copies every bit to all of them. A firewall is a guard that allows or blocks traffic by rules. DNS (the Domain Name System) turns a name such as a web address into an IP address. The urgent pointer in the TCP header marks where urgent data ends, and it is rarely used.
+TCP/IP model is the one the Internet really uses, and it is often shown with five levels [3]. The four-level version joins Link and Physical into one. Its Application level does the work of OSI layers 5, 6 and 7. Its Transport, Internet (network), Link and Physical levels match OSI layers 4, 3, 2 and 1.
 Encapsulation means that each layer adds its own header around the data from above and does not change that data. As data goes down, HTTP text gains a TCP header, then an IP header, then a frame header and a trailer. ==Each layer adds its own information and treats everything from above as a sealed package.==
 The receiver does the reverse, which is called decapsulation. It removes the frame, then the IP header, then the TCP header, and hands the bytes to the program that owns the port.
 A port is a number from 0 to 65535 that names one program on a machine. For example, a web server usually listens on port 443, and your browser picks a temporary port of its own for each connection.
@@ -83,7 +84,7 @@ The two transport headers are worth reading field by field. Start with UDP, the 
   Bytes 12 to 15: offset and flags; window
   Bytes 16 to 19: checksum; urgent pointer
   how: Read from top to bottom.
-  desc: Each row is four bytes. The first row names the programs. The next two count the bytes. First, sequence and acknowledgment work as a pair. Without it: lost data would go unnoticed. Takeaway: twenty bytes carry the whole bargain.
+  desc: Each row is four bytes. The first row names the programs. The next two rows hold the sequence and acknowledgment numbers. First, sequence and acknowledgment work as a pair. Without it: lost data would go unnoticed. Takeaway: twenty bytes carry the whole bargain.
 @layers d14 | The UDP header
   Bytes 0 to 3: source port; destination port
   Bytes 4 to 7: length; checksum
@@ -114,7 +115,7 @@ A size example shows the cutting. A 3000-byte reply on an ordinary Ethernet link
 Layers appear at every level of system design. That is, the layer you work at decides what you can control.
 |Design level|What you decide|Example question|
 |Requirements|What users must be able to do|Must every byte arrive?|
-|High-level design (current focus)|Which layer and transport each part uses|Is the balancer layer 4 or layer 7?|
+|High-level design|Which layer and transport each part uses|Is the balancer layer 4 or layer 7?|
 |Application architecture|Application protocol and data shape|HTTP or WebSocket?|
 |Low-level design|Sockets, timeouts, buffer sizes|What if a header is short?|
 A layer 4 load balancer (a part that spreads connections using only address and port) is fast and simple. A layer 7 load balancer can read the request and send /images to one group and /api to another.
@@ -159,12 +160,12 @@ Finally, the server removes each wrapper from the outside in, checks it and hand
   0>0 wrap: HTTP, TCP, IP, frame
   0>1 frame to the router
   1>1 unwrap frame, read IP
-  1>2 new frame, same IP packet
+  1>2 new frame, TTL one lower
   2>2 unwrap all, read HTTP
   how: Read from top to bottom and notice where wrappers are removed.
   desc: The laptop wraps the request and sends a frame. The router removes only the frame, reads the IP address and makes a new frame. The server removes every wrapper and reads the request. First, a router works at layer 3. Second, only the end machines open the upper wrappers. Without it: every router would need to understand the web. Takeaway: the middle reads little, the ends read all.
 Now count the bytes of one short exchange by hand. A client starts with sequence 1000 after the connection is set up and sends 100 bytes. The server replies with ack 1100. The server then sends 500 bytes starting at its own sequence 7000, and the client replies with ack 7500.
-If those 500 bytes are lost, the client keeps sending ack 7000 and the server sends them again. ==An acknowledgment number names the next byte wanted, not the last byte received.== Each side counts its own stream, and real starting numbers are chosen unpredictably.
+If those 500 bytes are lost, no new acknowledgment arrives, so a timer on the server runs out and it sends them again. ==An acknowledgment number names the next byte wanted, not the last byte received.== Each side counts its own stream, and real starting numbers are chosen unpredictably.
 @seq d8 | Sequence and acknowledgment numbers
   actors: Client; Server
   0>1 seq 1000, 100 bytes
@@ -189,8 +190,8 @@ Real products at these levels include browsers, operating system network stacks,
 What to notice: First, the app never chooses the radio; that is, lower layers are hidden. Second, encryption sits above TCP, so routers still read addresses but not content. Third, moving from Wi-Fi to mobile data changes the bottom layers only.
 @down d9 | A page request going down the phone
   App: HTTP request > TLS: encrypt > TCP: number the segments > IP: add addresses > Wi-Fi: send radio frames
-  how: Read from top to bottom, from your tap to the air.
-  desc: The app writes the request. TLS protects it. TCP numbers the pieces. IP addresses them. Wi-Fi sends them as radio. First, each box receives the output of the box above. Without it: the app would have to manage radio signals itself. Takeaway: the stack turns a tap into signals.
+  how: Read from left to right, from your tap to the air.
+  desc: The app writes the request. TLS protects it. TCP numbers the pieces. IP addresses them. Wi-Fi sends them as radio. First, each box receives the output of the box before it. Without it: the app would have to manage radio signals itself. Takeaway: the stack turns a tap into signals.
 ## 10
 You use layers whenever you design, debug or talk about a network. That is, the numbers become everyday words.
 |Situation|Layer language you will hear|What it helps you decide|
@@ -274,9 +275,9 @@ tcp = struct.pack("!HHIIBBHHH", 50001, 443, 1000, 7000, 5 << 4, 0x12, 65535, 0, 
 print(parse_udp(udp))
 print(parse_tcp(tcp))
 ```
-@flow d10 | Order of wrapping and unwrapping
+@flow d17 | Order of wrapping and unwrapping
   Add TCP > Add IP > Add frame > Remove frame > Remove IP > Remove TCP
-  how: Read left to right, then continue on the second row.
+  how: Read left to right, then continue on the second row, which runs from right to left.
   desc: Three wrappers are added in order. They are removed in the reverse order. First, the last one added is outermost. Second, so it is removed first. Without it: the receiver would read the wrong label as an address. Takeaway: wrap inward to outward, unwrap outward to inward.
 The first function reads the UDP header as four 2-byte numbers. The second reads ports, numbers, header length and flags from the TCP header.
 Using it: run python headers.py. The TCP line shows a header of 20 bytes with SYN and ACK set. The exclamation mark means network byte order, where the most significant byte comes first.
@@ -329,7 +330,7 @@ Keep captures private, because unencrypted data and addresses may identify peopl
 @cols d16 | A plain packet and a tunnelled packet
   Plain: IP header; TCP header; data
   Tunnelled: outer IP header; tunnel header; inner IP, TCP and data
-  how: Compare the number of rows in each column.
+  how: Compare the boxes in the two columns.
   desc: The left column is an ordinary packet. The right column carries a whole packet inside another. First, the outer header gets it across the public network. Second, the inner header is read only at the far end. Third, the extra header costs space. Without it: two private networks could not share one public path safely. Takeaway: tunnels add layers and cost bytes.
 ## 15
 The word layer is old English for something laid down, like a course of bricks. That is, each level rests on the one below, which is exactly the meaning here.
@@ -416,7 +417,7 @@ Answer aloud first. That is, speaking shows which level is still unclear.
 |What does ack 1100 mean?|Byte 1100 is wanted next|
 |Which protocol number is UDP?|17|
 |Does a checksum stop attackers?|No|
-If one answer was hard, reread step 4 and step 8. In other words, follow one packet again.
+If one answer was hard, reread sections 4 and 8. In other words, follow one packet again.
 As a final exercise, change the flags value in headers.py to 0x02 and to 0x11 and predict the names before you run it.
 Then capture one of your own web requests and find each field. That is, point at the frame, the IP header, the transport header and the data, and say which question each one answers.
 ## 22

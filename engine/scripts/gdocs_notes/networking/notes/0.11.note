@@ -93,7 +93,7 @@ Inbound traffic with no entry is dropped, because the device does not know which
 Translation also changes checksums, and some older protocols write addresses inside their data, which breaks them. That is one reason why the design is called a workaround.
 What this is NOT: NAT is not a firewall. It happens to block unsolicited inbound traffic, but it does not inspect or filter what you send out. Keep a real firewall and encryption.
 @seq d3 | One request through a translating router
-  actors: Laptop; Router; Web server
+  actors: Laptop; NAT router; Web server
   0>1 from 192.168.1.23 port 51000
   1>2 from 203.0.113.7 port 40001
   2>1 reply to 203.0.113.7 port 40001
@@ -168,7 +168,7 @@ Change one thing at a time. For example, you then know which change made it reac
 Translation belongs to the network design, and it affects application behaviour too. That is, both teams should know where it happens.
 |Design level|What you decide|Example question|
 |Requirements|Which parts must be reachable?|Do users connect in, or only servers out?|
-|High-level design (current focus)|Public and private zones|Where are the translation points?|
+|High-level design|Public and private zones|Where are the translation points?|
 |Application architecture|Client identity and idle timeouts|How do we learn the real client address?|
 |Low-level design|Keepalive intervals and pool sizes|How often should a connection send a signal?|
 A load balancer or proxy also hides the client. For example, your server sees the balancer's address unless the original one is passed along in a header such as X-Forwarded-For or Forwarded [6], or through the PROXY protocol.
@@ -177,7 +177,7 @@ Protocols for peer to peer calls, such as video calls, need helpers to get throu
 Exposing a server is a security decision before it is a network one. That is, decide who should reach it.
 |Design level|What matters|Example question|
 |Requirements|Who must reach it|One tester or the public?|
-|High-level design (current focus)|Entry point|Forward, tunnel or host?|
+|High-level design|Entry point|Forward, tunnel or host?|
 |Application architecture|Login and limits|Can strangers use it?|
 |Low-level design|Bind address and port|Which interface listens?|
 Prefer the narrowest path that meets the need. In other words, a private network tool may avoid public exposure altogether.

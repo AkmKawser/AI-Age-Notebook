@@ -2369,7 +2369,7 @@
    "kind": "seq",
    "title": "One request through a translating router",
    "data": [
-    "actors: Laptop; Router; Web server",
+    "actors: Laptop; NAT router; Web server",
     "0>1 from 192.168.1.23 port 51000",
     "1>2 from 203.0.113.7 port 40001",
     "2>1 reply to 203.0.113.7 port 40001",
@@ -4721,7 +4721,7 @@
     "0>0 wrap: HTTP, TCP, IP, frame",
     "0>1 frame to the router",
     "1>1 unwrap frame, read IP",
-    "1>2 new frame, same IP packet",
+    "1>2 new frame, TTL one lower",
     "2>2 unwrap all, read HTTP"
    ]
   },
@@ -4779,7 +4779,7 @@
   },
   {
    "note": "0.4",
-   "key": "d10",
+   "key": "d17",
    "kind": "flow",
    "title": "Order of wrapping and unwrapping",
    "data": [
