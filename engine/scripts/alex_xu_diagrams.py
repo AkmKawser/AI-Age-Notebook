@@ -262,7 +262,7 @@ def db_cluster_icon(cx: float, cy: float, label: str = "Metadata DB") -> str:
     return f'''<g transform="translate({cx},{cy})">
       <rect x="-52" y="-42" width="104" height="78" rx="14" fill="#FFFFFF" stroke="{COLORS["user_stroke"]}" stroke-width="2"/>
       {"".join(cyls)}
-      <text x="0" y="54" text-anchor="middle" font-family='{FONT}' font-size="13.5" font-weight="700" fill="{COLORS["ink"]}">{label}</text>
+      <text x="0" y="54" text-anchor="middle" font-family='{FONT}' font-size="13.5" font-weight="400" fill="{COLORS["ink"]}">{label}</text>
     </g>'''
 
 
@@ -277,7 +277,7 @@ def graph_db_icon(cx: float, cy: float, label: str = "Graph DB") -> str:
       <circle cx="-8" cy="-2" r="3.5" fill="#64748B"/>
       <circle cx="8" cy="-6" r="3.5" fill="#64748B"/>
       <circle cx="5" cy="10" r="3.5" fill="#64748B"/>
-      <text x="0" y="42" text-anchor="middle" font-family='{FONT}' font-size="13" font-weight="700" fill="{COLORS["ink"]}">{label}</text>
+      <text x="0" y="42" text-anchor="middle" font-family='{FONT}' font-size="13" font-weight="400" fill="{COLORS["ink"]}">{label}</text>
     </g>'''
 
 
@@ -290,7 +290,7 @@ def bucket_icon(cx: float, cy: float, label: str = "Cloud storage") -> str:
       <polygon points="-4,-11 -11,0 3,0" fill="#FFFFFF" stroke="{COLORS["bucket_stroke"]}" stroke-width="1.8"/>
       <rect x="-8" y="3" width="8" height="8" fill="#FFFFFF" stroke="{COLORS["bucket_stroke"]}" stroke-width="1.8"/>
       <circle cx="7" cy="4" r="4.5" fill="#FFFFFF" stroke="{COLORS["bucket_stroke"]}" stroke-width="1.8"/>
-      <text x="0" y="42" text-anchor="middle" font-family='{FONT}' font-size="13" font-weight="700" fill="{COLORS["ink"]}">{label}</text>
+      <text x="0" y="42" text-anchor="middle" font-family='{FONT}' font-size="13" font-weight="400" fill="{COLORS["ink"]}">{label}</text>
     </g>'''
 
 
@@ -316,7 +316,7 @@ def mq_icon(cx: float, cy: float, label: str = "Message Queue") -> str:
     return f'''<g transform="translate({cx},{cy})">
       <rect x="-58" y="-22" width="116" height="44" rx="10" fill="{COLORS["mq_fill"]}" stroke="{COLORS["mq_stroke"]}" stroke-width="2.4"/>
       {"".join(envs)}
-      <text x="0" y="40" text-anchor="middle" font-family='{FONT}' font-size="14" font-weight="700" fill="{COLORS["ink"]}">{label}</text>
+      <text x="0" y="40" text-anchor="middle" font-family='{FONT}' font-size="14" font-weight="400" fill="{COLORS["ink"]}">{label}</text>
     </g>'''
 
 
@@ -335,12 +335,12 @@ def service_box(
     if len(lines) == 1:
         txt = (
             f'<text x="{cx}" y="{cy + 5}" text-anchor="middle" font-family=\'{FONT}\' '
-            f'font-size="13.5" font-weight="700" fill="{text_color}">{lines[0]}</text>'
+            f'font-size="13.5" font-weight="400" fill="{text_color}">{lines[0]}</text>'
         )
     else:
         txt = "".join(
             f'<text x="{cx}" y="{cy - 4 + idx * 17}" text-anchor="middle" font-family=\'{FONT}\' '
-            f'font-size="13" font-weight="700" fill="{text_color}">{line}</text>'
+            f'font-size="13" font-weight="400" fill="{text_color}">{line}</text>'
             for idx, line in enumerate(lines)
         )
     return (
@@ -359,7 +359,7 @@ def barrier_box(cx: float, cy: float, h: float = 170, label: str = "Rate limiter
         f'  <rect x="{cx - 9}" y="{cy - h / 2}" width="18" height="{h}" rx="4" '
         f'fill="#F8FAFC" stroke="{COLORS["ink"]}" stroke-width="2"/>\n'
         f'  <text x="{cx}" y="{cy + h / 2 + 22}" text-anchor="middle" font-family=\'{FONT}\' '
-        f'font-size="14" font-weight="700" fill="{COLORS["ink"]}">{label}</text>\n'
+        f'font-size="14" font-weight="400" fill="{COLORS["ink"]}">{label}</text>\n'
         f'</g>'
     )
 
@@ -373,7 +373,7 @@ def hex_node(cx: float, cy: float, label: str, r: float = 42) -> str:
     lines = label.split("\n")
     txt = "".join(
         f'<text x="{cx}" y="{cy + (idx - (len(lines) - 1) / 2) * 16 + 5}" '
-        f'text-anchor="middle" font-family=\'{FONT}\' font-size="13" font-weight="600" '
+        f'text-anchor="middle" font-family=\'{FONT}\' font-size="13" font-weight="400" '
         f'fill="{COLORS["ink"]}">{ln}</text>'
         for idx, ln in enumerate(lines)
     )
@@ -386,7 +386,7 @@ def flowchart_diamond(cx: float, cy: float, label: str, rx: float = 58, ry: floa
     return (
         f'<g><polygon points="{pts}" fill="#FFFFFF" stroke="{COLORS["user_stroke"]}" stroke-width="2.2"/>'
         f'<text x="{cx}" y="{cy + 4.5}" text-anchor="middle" font-family=\'{FONT}\' '
-        f'font-size="13" font-weight="700" fill="{COLORS["ink"]}">{label}</text></g>'
+        f'font-size="13" font-weight="400" fill="{COLORS["ink"]}">{label}</text></g>'
     )
 
 
@@ -395,7 +395,7 @@ def flowchart_terminal(cx: float, cy: float, label: str, r: float = 28) -> str:
     return (
         f'<g><circle cx="{cx}" cy="{cy}" r="{r}" fill="#FFFFFF" stroke="{COLORS["server_stroke"]}" stroke-width="2.4"/>'
         f'<text x="{cx}" y="{cy + 5}" text-anchor="middle" font-family=\'{FONT}\' '
-        f'font-size="14" font-weight="700" fill="{COLORS["ink"]}">{label}</text></g>'
+        f'font-size="14" font-weight="400" fill="{COLORS["ink"]}">{label}</text></g>'
     )
 
 
