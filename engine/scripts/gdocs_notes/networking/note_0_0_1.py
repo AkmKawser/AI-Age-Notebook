@@ -14,7 +14,7 @@ FILE = "0.0.1 What Is a Network.docx"
 
 # ---------------- diagram helpers ----------------
 def note(x, y, text, size=20, color="#475569", weight=400):
-    return (f'<text x="{x}" y="{y}" text-anchor="middle" font-family="Segoe UI, Arial" font-size="{size}" '
+    return (f'<text x="{x}" y="{y}" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial" font-size="{size}" '
             f'font-weight="{weight}" fill="{color}" paint-order="stroke" stroke="#FFFFFF" stroke-width="3">{text}</text>')
 
 
