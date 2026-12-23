@@ -6570,3 +6570,8 @@ This file records the chronological session log of all user requests, architectu
 - **User Request**: (Bengali) Add a script or watcher that tells the other agents live what one agent is changing, and set it all up.
 - **Agentic Log**: Added `engine/scripts/watch_agent_activity.py` (watcher, hooks, inbox, say, self-test); hooks for Claude Code in `.claude/settings.json` and for Antigravity in `.agents/hooks.json`; Rule 117 and its Rule 77 table row; AGENTS.md and CLAUDE.md instructions; added it to `start_watchers.ps1`; raised the gate's reviewed rule number to 117. Tested end to end with the real hook command; hooks have not yet been seen firing inside a new Antigravity or Claude session.
 - **Agent Response**: The activity watcher is running. Claude Code and Antigravity get other agents' changes automatically from their next session; other agents run the inbox command.
+
+### 2026-12-23 — Fourteen new networking notes written
+- **User Request**: Complete every networking note and add the missing ones to the Master Index.
+- **Agentic Log**: Wrote 0.0.10a, 0.0.14, 0.0.15, 0.4a, 0.4.3, 0.4.4, 0.5.2, 0.6.1a, 0.6.1b, 0.6.1c, 0.6.2a (case study), 0.6.3, 0.6.4 and 0.12a; each passed the rules gate. `note_md.py` now builds case-study notes. Four Planned rows added to the Master Outline earlier (0.0.14, 0.0.15, 0.4.4, 0.6.4). Nothing from this batch is published to Drive yet.
+- **Agent Response**: 14 of 14 new notes pass the gate; publishing and relinking come next.
