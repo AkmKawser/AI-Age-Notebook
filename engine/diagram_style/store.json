@@ -3032,16 +3032,6 @@
   },
   {
    "note": "0.18",
-   "key": "d2b",
-   "kind": "cols",
-   "title": "Phone contacts and DNS side by side",
-   "data": [
-    "Phone contacts: you know a name; the list holds a number; the phone dials it",
-    "DNS: you know a domain name; servers hold an address; your device connects to it"
-   ]
-  },
-  {
-   "note": "0.18",
    "key": "d3",
    "kind": "seq",
    "title": "The full lookup of a new name",
@@ -3069,17 +3059,14 @@
   },
   {
    "note": "0.18",
-   "key": "d3b",
-   "kind": "seq",
-   "title": "The resolver walks the tree",
+   "key": "dm",
+   "kind": "layers",
+   "title": "Who takes part in one lookup",
    "data": [
-    "actors: You; Resolver; Root and .com; Owner",
-    "0>1 address of example.com?",
-    "1>2 who handles example.com?",
-    "2>1 ask the owner",
-    "1>3 address of example.com?",
-    "3>1 here it is",
-    "1>0 here it is"
+    "Your device: Browser cache; Stub resolver",
+    "Provider: Recursive resolver; Cache with TTL",
+    "Top of the tree: Root server; TLD server",
+    "Owner of the name: Authoritative server; A, CNAME, MX records"
    ]
   },
   {
@@ -3102,18 +3089,9 @@
   },
   {
    "note": "0.18",
-   "key": "d4b",
-   "kind": "flow",
-   "title": "Stages 1 to 3, naming one server",
-   "data": [
-    "Raw address > Name record > Move the server > Update the record"
-   ]
-  },
-  {
-   "note": "0.18",
    "key": "d5b",
    "kind": "layers",
-   "title": "Stages 4 and 5, sharing load and moving closer",
+   "title": "Sharing load and moving closer",
    "data": [
     "Users: Asia; Europe; America",
     "Edge: Nearby copy; Nearby copy; Nearby copy",
@@ -3137,25 +3115,6 @@
    "title": "A real server opened up, the kind that runs name server software",
    "data": [
     "rack1u"
-   ]
-  },
-  {
-   "note": "0.18",
-   "key": "p1b",
-   "kind": "photo",
-   "title": "A server rack of the kind that answers name questions",
-   "data": [
-    "server"
-   ]
-  },
-  {
-   "note": "0.18",
-   "key": "d6b",
-   "kind": "star",
-   "title": "Records that one name can hold",
-   "data": [
-    "center: example.com",
-    "leaves: A address; AAAA address; CNAME alias; MX mail; TXT notes; NS owners"
    ]
   },
   {
@@ -3191,15 +3150,6 @@
   },
   {
    "note": "0.18",
-   "key": "d8b",
-   "kind": "flow",
-   "title": "Moving a website without downtime",
-   "data": [
-    "Lower the TTL > Wait > Start new server > Change record > Drain old server"
-   ]
-  },
-  {
-   "note": "0.18",
    "key": "d10",
    "kind": "flow",
    "title": "Inside the resolver",
@@ -3215,15 +3165,6 @@
    "data": [
     "Long TTL: fewer queries; faster for users; slow changes; old answers linger",
     "Short TTL: more queries; more load; quick changes; useful before a move"
-   ]
-  },
-  {
-   "note": "0.18",
-   "key": "d9b",
-   "kind": "flow",
-   "title": "What the resolver does with a question",
-   "data": [
-    "Question arrives > Look in cache > Fresh copy found > Answer at once"
    ]
   },
   {

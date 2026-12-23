@@ -63,7 +63,7 @@ Learn these words first, since every library uses them [2]. That is, they are th
 |close|Releases the socket|Both|
 A blocking call pauses your program until something happens. For example, recv waits until data arrives.
 A non-blocking call returns at once and says "not ready" if there is nothing to do. In other words, the program can do other work and come back.
-A file descriptor is a small number that the system uses to refer to an open socket or file.
+File descriptor means a small number that the system uses to refer to an open socket or file. Every connection uses one, and each process has a limit, so a server that never closes its sockets runs out and cannot accept new callers.
 The other words name the places where data waits [8] [1]. That is, server logs use them.
 |Word|Plain meaning|Small example|
 |Kernel|The core of the operating system|It handles network work|
@@ -77,6 +77,7 @@ An interrupt is a signal from hardware that asks the processor for attention. Fo
 ## 4
 In real life: a web server creates one listening socket, and the operating system hands it a new socket for every client that connects [1].
 Why this matters so much: the way a server waits decides how many users it can serve with the same machine. A design with one thread per connection behaves very differently from an event loop. That is, the waiting model is an architecture decision.
+Listening socket is the name for the one that only takes new callers. It never carries messages. Each time your program calls accept, the system returns a different one, the connection socket, which belongs to that single client.
 The server's steps are socket, bind, listen and accept. The client's steps are socket and connect. ==The listening socket only receives new callers; each accepted connection gets its own socket.==
 A TCP socket is a stream, so one send may arrive as several reads, or several sends as one read. A UDP socket sends separate datagrams, and each read gets one [3].
 With blocking calls, the simplest server handles one client at a time. A server can start a thread or process for each client, which is easy to write but costs memory and switching time for thousands of clients.
@@ -369,7 +370,7 @@ The sendall on a non-blocking socket is fine for tiny messages only. Real server
   A connects first > B speaks first > Loop serves B > Then serves A > Both close
   how: Read from left to right.
   desc: The order of connecting does not decide the order of service. Readiness does. First, a silent client does not hold the others. Without it: A would have blocked B. Takeaway: serve who is ready.
-UDP has its own shape. A UDP server creates a socket of type SOCK_DGRAM, binds it and calls recvfrom, which returns one datagram and the sender's address. That is, there is no listen or accept, and no connection to close.
+UDP server code has its own shape. It creates a socket of type SOCK_DGRAM, binds it and calls recvfrom, which returns one datagram and the sender's address. That is, there is no listen or accept, and no connection to close.
 ```
 # udp_echo.py
 import socket

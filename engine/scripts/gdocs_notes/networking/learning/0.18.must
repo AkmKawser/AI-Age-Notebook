@@ -1,0 +1,18 @@
+# What a beginner must learn from 0.18 (Rule 118); merge of old 0.1.1 and 0.1
+FROM: RFC 1034 and RFC 1035 (DNS); RFC 4033 (DNSSEC); RFC 8484 (DoH); RFC 4786 (anycast); Kurose and Ross, Computer Networking, chapter 2
+MAIN: dm
+DNS | What does DNS do, and why was it needed? | explain
+Stub resolver | What does the stub resolver in your device do? | both
+Recursive resolver | What does the recursive resolver do? | both
+Root server/Root servers | What does a root server answer? | both
+TLD server/TLD servers | What does a TLD server answer? | both
+Authoritative server | What is special about the authoritative server? | both
+Cache | Where are answers kept, and what is the benefit and the price? | picture
+TTL | What does the TTL control, and who sets it? | both
+A record | What does an A record hold? | explain
+CNAME | What is a CNAME, and where can it not be used? | both
+MX | What does an MX record do? | both
+Anycast | What is anycast? | explain
+GeoDNS | How does GeoDNS serve people from nearby? | explain
+DNSSEC | What does DNSSEC prove, and what does it not do? | explain
+DoH | What does DoH protect? | explain
