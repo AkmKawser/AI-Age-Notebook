@@ -257,7 +257,7 @@ A short written runbook helps the person on call. That is, it should say where e
   Key leaked: Impersonation risk; Revoke, reissue, rotate
   Checks disabled in code: Silent exposure; Turn them back on
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, certificate expired shows as "every client fails", and the answer is to automate renewal and alert. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, certificate expired shows as "every client fails", so the safe reaction is "automate renewal and alert". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Larger systems add more tools. That is, the same ideas managed at scale.
 Certificate Transparency logs record issued certificates publicly, so a domain owner can notice one they did not request [8].

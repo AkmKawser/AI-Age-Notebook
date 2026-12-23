@@ -290,7 +290,7 @@ Think about each of these limits before the first release. For example, decide t
   Unbounded buffers: Memory climbs; Limit and apply backpressure
   Ignoring partial send: Lost data; sendall or write queue
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, forgetting to close shows as "too many open files", and the answer is to use with blocks. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, forgetting to close shows as "too many open files", so the safe reaction is "use with blocks". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Advanced servers combine several techniques. That is, the same calls used with care.
 Some run one event loop per processor core and share the port using an option such as SO_REUSEPORT on systems that support it [6].

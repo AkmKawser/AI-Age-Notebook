@@ -233,7 +233,7 @@ The last two assertions are the negative cases: a change that touches too much a
   Monitoring fails quietly: No alerts at all; Alert on missing data
   Forecast from one odd month: Wrong purchase; Use a longer history
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, bad template applied everywhere shows as "mass outage", and the answer is to stages and automatic rollback. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, bad template applied everywhere shows as "mass outage", so the safe reaction is "stages and automatic rollback". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 Practise turning automation off. That is, a team must still know how to act by hand when the tool itself is the thing that failed.
 Also watch the watcher. For example, a heartbeat message that stops arriving tells you that monitoring has stopped, even when no alert fires.
 ## 14

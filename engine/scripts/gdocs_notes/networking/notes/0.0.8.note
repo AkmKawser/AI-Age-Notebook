@@ -245,7 +245,7 @@ A negative test is useful too. Add an overlapping block such as 10.0.0.64/26 and
   Subnet full: New machines get no address; Add a subnet or enlarge the plan
   Missing route: One direction works; Add the route on both sides
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, wrong mask on one host shows as "some neighbours unreachable", and the answer is to match mask to the subnet plan. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, wrong mask on one host shows as "some neighbours unreachable", so the safe reaction is "match mask to the subnet plan". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Several refinements appear once you manage larger networks. That is, the same rules with more care.
 A /31 block has two addresses and may be used on a link between two routers, with no network or broadcast address. This saves space on many links [7].

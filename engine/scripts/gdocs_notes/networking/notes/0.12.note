@@ -230,7 +230,7 @@ The last two assertions are the negative cases: an extra block and a default rou
   Single DNS provider: All names fail; Add a second
   Failover never tested: It does not work; Drill regularly
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, bad config pushed everywhere shows as "global outage", and the answer is to stage and verify changes. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, bad config pushed everywhere shows as "global outage", so the safe reaction is "stage and verify changes". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 Agree in advance who may decide to roll back. That is, a long argument during an outage costs more than a cautious decision.
 ## 14
 Operating at global scale needs habits as well as tools. That is, routine care.

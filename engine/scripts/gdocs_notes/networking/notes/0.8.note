@@ -235,7 +235,7 @@ The second and third assertions are the negative cases: a mapping without a loca
   Name server overloaded: Slow or failed lookups; Cache and scale it
   Old addresses hard coded: Breaks after restart; Use service names
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, database port published to the world shows as "unexpected logins", and the answer is to remove the mapping. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, database port published to the world shows as "unexpected logins", so the safe reaction is "remove the mapping". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 List the open ports of each host on a schedule. That is, compare the list with what you meant to publish and question every difference.
 ## 14
 Real clusters need more than connectivity. That is, they need rules, encryption and visibility.

@@ -259,7 +259,7 @@ Test the situations a real user meets. First, lose the reply after the server ha
   Captive portal: App gets a login page instead of data; Detect and tell the user
   Old security setting: Network easy to attack; Move to WPA3 or WPA2 with a strong password
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, channel crowded shows as "speed drops at busy hours", and the answer is to change channel or band. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, channel crowded shows as "speed drops at busy hours", so the safe reaction is "change channel or band". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 The generations show how much has changed. That is, each one added capacity and new uses.
 The pattern is worth noticing. That is, raw speed grows with each step, but much of the newer work is about serving many devices at once and using the air more carefully. For example, a crowded stadium needs fair sharing far more than one very fast connection. When you read a product box, check which bands it supports, since the headline speed assumes ideal conditions that homes rarely provide.

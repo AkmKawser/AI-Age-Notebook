@@ -184,7 +184,7 @@ for share in (0.0, 0.1, 0.5, 1.0):
 ```
 Line 2: the ordinary rule halves on any sign of congestion.
 Line 6: the proportional rule cuts by half the marked share.
-Lines 9 and 10: four levels of congestion are compared.
+Lines 10 and 11: four levels of congestion are compared.
 Using it: run python react.py. With a tenth marked, the first gives 50 and the second 95.
 The real protocol smooths the share over time. In other words, this shows the idea and not the full method.
 With everything marked, both rules halve. That is, they agree in the worst case.
@@ -236,7 +236,7 @@ These methods are combined rather than chosen one by one. That is, each removes 
   how: Compare the two columns.
   desc: Both reduce the tail. The right column is within reach of most teams. First, start where you have control. Without it: you would wait for a network project. Takeaway: your own code first.
 ## 15
-The name DCTCP means Data Center TCP, and Homa takes its name from a bird of Persian legend. RDMA spells out remote direct memory access. The word incast is the opposite of broadcast.
+The name DCTCP means Data Center TCP, and Homa shares its name with a bird of Persian legend. RDMA spells out remote direct memory access. The word incast is the opposite of broadcast.
 DCTCP was described by researchers in 2010, and Homa in 2018 [1] [2].
 |Year|What happened|Who or source|
 |2001|ECN standardised for IP|RFC 3168 [3]|

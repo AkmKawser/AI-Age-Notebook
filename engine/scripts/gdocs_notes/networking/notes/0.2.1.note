@@ -256,7 +256,7 @@ Run this test before wiring the framing into a socket. For example, feed the fun
   Partial read: Half a message; Read until the length is met
   Leak of sockets: Too many open files; Always close, use with blocks
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, server down shows as "connection refused", and the answer is to retry with backoff. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, server down shows as "connection refused", so the safe reaction is "retry with backoff". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Several refinements matter in busy systems. That is, the same protocol with careful settings.
 TCP can wait briefly to group small writes, a behaviour linked to Nagle's algorithm. Interactive programs may turn it off with the TCP_NODELAY option [7]. In other words, choose speed of small messages over efficiency when delay matters.

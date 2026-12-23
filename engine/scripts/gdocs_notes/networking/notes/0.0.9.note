@@ -257,7 +257,7 @@ The second assertion is a useful negative case, since a working path must not be
   Wrong gateway: Local works, outside fails; Correct the setting
   Duplicate address: Connection flaps; Find both and change one
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, dhcp server down shows as "169.254 address", and the answer is to restart service, check relay. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, dhcp server down shows as "169.254 address", so the safe reaction is "restart service, check relay". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Larger networks add care around these simple helpers. That is, the same ideas with protection and scale.
 A relay agent marks each forwarded request with the subnet it came from, so the server can choose the right pool. In other words, one server can serve many networks.

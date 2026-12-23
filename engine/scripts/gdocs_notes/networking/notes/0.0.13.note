@@ -250,7 +250,7 @@ Before any change, write down the routes you expect to see and how you will undo
   Routing loop: TTL exceeded replies; Fix conflicting routes
   Flapping link: Repeated recalculation; Damp or repair the link
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, missing return route shows as "one-way traffic", and the answer is to add a route on the far side. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, missing return route shows as "one-way traffic", so the safe reaction is "add route on the far side". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Some advanced points appear in large networks. That is, the same ideas with more control.
 OSPF divides a large network into areas around a backbone area numbered zero, which limits how far link changes spread [5]. In other words, a flap in one corner need not disturb the whole company.

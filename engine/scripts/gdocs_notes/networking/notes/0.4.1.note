@@ -253,7 +253,7 @@ Run this check against real responses as well. For example, request a logged in 
   Provider outage: Site unreachable; Have a fallback plan
   Too strict filtering: Real users blocked; Watch and tune rules
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, private data cached shows as "users see others' data", and the answer is to mark private, purge, review. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, private data cached shows as "users see others' data", so the safe reaction is "mark private, purge, review". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Larger deployments add features. That is, the same edge doing more.
 Edge functions run small pieces of code near the user, which suits redirects, simple checks and personalisation from non-secret data.

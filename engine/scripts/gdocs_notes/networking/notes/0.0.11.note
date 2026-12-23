@@ -239,7 +239,7 @@ Report the fault with its sizes. For example, write that 1372 bytes passed and 1
   TTL too low: Far hosts unreachable; Check the setting
   Routing loop: TTL exceeded messages; Fix the routes
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, warning filtered shows as "large transfers hang", and the answer is to allow the ICMP type, clamp MSS. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, warning filtered shows as "large transfers hang", so the safe reaction is "allow the ICMP type, clamp MSS". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Some advanced points appear in larger designs. That is, the same limits with new wrappers.
 Every encapsulation method costs bytes. For example, VXLAN, used in many overlay networks, adds about 50 bytes over IPv4 [12]. A network that carries it either raises the underlay MTU or lowers the inner one.

@@ -254,7 +254,7 @@ Decide where that record of keys lives before you rely on it. For example, a mem
   Clock drift: Certificates seem wrong; Run NTP
   Unlimited message size: Memory pressure; Set limits
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, plain protocol with passwords shows as "credentials exposed", and the answer is to use TLS or SSH. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, plain protocol with passwords shows as "credentials exposed", so the safe reaction is "use TLS or SSH". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Some advanced features appear in larger systems. That is, the same protocols used more carefully.
 HTTP caching headers let browsers and caches reuse responses, which saves work [12].
