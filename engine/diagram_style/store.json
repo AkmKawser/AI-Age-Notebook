@@ -5180,6 +5180,126 @@
    ]
   },
   {
+   "note": "0.5.2",
+   "key": "d1",
+   "kind": "flow",
+   "title": "What happens before your request",
+   "data": [
+    "TCP handshake > TLS handshake > Request > Response"
+   ]
+  },
+  {
+   "note": "0.5.2",
+   "key": "d2",
+   "kind": "cols",
+   "title": "A phone call and a connection",
+   "data": [
+    "Phone: dial; confirm the shop; identify yourself; ask; keep the line open",
+    "Connection: TCP handshake; certificate check; keys; request; keep-alive"
+   ]
+  },
+  {
+   "note": "0.5.2",
+   "key": "d3",
+   "kind": "seq",
+   "title": "A new secure connection",
+   "data": [
+    "actors: Client; Server",
+    "0>1 SYN",
+    "1>0 SYN and ACK",
+    "0>1 ACK and TLS hello",
+    "1>0 TLS reply and certificate",
+    "0>1 request",
+    "1>0 response"
+   ]
+  },
+  {
+   "note": "0.5.2",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Stages 1 to 3, removing repeated setup",
+   "data": [
+    "New connection per call > Distance grows > Keep connections open"
+   ]
+  },
+  {
+   "note": "0.5.2",
+   "key": "d5",
+   "kind": "layers",
+   "title": "Stages 4 and 5, pooling in two places",
+   "data": [
+    "Callers: Copy 1; Copy 2; Copy 3",
+    "Local pool: Pool; Pool; Pool",
+    "Shared pool: Pooling proxy",
+    "Server: Database"
+   ]
+  },
+  {
+   "note": "0.5.2",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A machine of the kind that accepts connections",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.5.2",
+   "key": "d7",
+   "kind": "flow",
+   "title": "The first and second request",
+   "data": [
+    "Look up > Handshakes > Request one > Return to pool > Request two at once"
+   ]
+  },
+  {
+   "note": "0.5.2",
+   "key": "d8",
+   "kind": "flow",
+   "title": "Cutting the setup work",
+   "data": [
+    "Five connections > Five handshakes > One host name > One shared connection > Faster page"
+   ]
+  },
+  {
+   "note": "0.5.2",
+   "key": "d9",
+   "kind": "flow",
+   "title": "The life of a pooled connection",
+   "data": [
+    "Borrow > Use > Reset > Return > Retire when old"
+   ]
+  },
+  {
+   "note": "0.5.2",
+   "key": "d10",
+   "kind": "flow",
+   "title": "What the program adds up",
+   "data": [
+    "Setup cost > Times connections opened > Plus one trip per request > Total"
+   ]
+  },
+  {
+   "note": "0.5.2",
+   "key": "d11",
+   "kind": "flow",
+   "title": "Finding a connection problem",
+   "data": [
+    "Slow requests > Check pool wait > Check new connections per second > Check server limit"
+   ]
+  },
+  {
+   "note": "0.5.2",
+   "key": "d12",
+   "kind": "cols",
+   "title": "New, reused and resumed",
+   "data": [
+    "New: full handshakes; slowest; always works",
+    "Reused: no handshake; fastest; needs an open connection",
+    "Resumed: shorter TLS setup; after a break; needs saved ticket"
+   ]
+  },
+  {
    "note": "0.5",
    "key": "d1",
    "kind": "flow",

@@ -39,6 +39,7 @@ Learn these words first [1] [2]. That is, performance tools use them.
 |TIME_WAIT|A closed connection still held briefly|Uses a port|
 A round trip time depends mostly on distance. In other words, faster hardware does not shorten the path.
 Light in fibre covers about 200 kilometres in a millisecond. For example, 4000 kilometres needs at least 40 milliseconds there and back.
+Learn to read them in a timing report, because each one points to a different delay.
 ## 4
 In real life: each open connection is a small record and two buffers held in the memory of both machines [3].
 Why this matters so much: setup cost is invisible on a developer's machine, where a round trip takes almost no time. It appears when users are far away or traffic is high.
@@ -63,6 +64,8 @@ What this is NOT: a pool does not make a slow query fast. It removes only the co
   1>0 response
   how: Read from top to bottom.
   desc: One exchange opens TCP and another sets up encryption. Only then does the request travel. First, each arrow takes half a round trip. Without it: the two sides could not trust or encrypt. Takeaway: count the arrows.
+It helps to picture a stopwatch running from the first message. That is, everything before the request is sent is setup, and the user feels all of it.
+On a short local path this is tiny. For example, it becomes large as soon as users sit on another continent or on a weak mobile link.
 ## 5
 We grow one checkout service that calls a payment service. That is, each stage exposes a new cost.
 Stage 1: every call opens a new connection. With little traffic nobody notices.
@@ -229,6 +232,7 @@ The assert is the important negative case: a failed query must not lose the conn
   Slow requests > Check pool wait > Check new connections per second > Check server limit
   how: Read from left to right.
   desc: Look at waiting first, then churn, then the server. First, each points to a different fix. Without it: you would add servers blindly. Takeaway: measure the pool.
+Change one limit at a time and measure again.
 ## 14
 Large systems remove round trips at every layer. That is, distance cannot be beaten, only paid less often.
 First, edge locations end user connections nearby and keep warm connections back to the origin.
@@ -264,6 +268,7 @@ Failures spread quickly when connections run out. That is, every caller shares t
 |Certificate expiry|All new connections|Handshake errors|Renew|
 First, count open connections per caller. Second, find who opened the most. Third, stop the growth. Fourth, fix the slow or leaking path.
 A restart can make things worse if all clients reconnect at once. For example, add a random delay before retrying.
+Practise this with a restart in a test environment first.
 ## 17
 Beginners pay the setup cost without seeing it. That is, check these.
 |Mistake|Why it happens|What is true|
@@ -286,6 +291,7 @@ Several related ideas also reduce waiting. That is, compare them.
 These can be combined. For example, a cached answer at a nearby edge avoids both the distance and the work.
 In other words, first ask whether the request is needed at all.
 Then ask how few trips it can use.
+Each one is worth checking before you add servers. That is, removing a trip is often cheaper than handling it faster.
 ## 19
 Choose by how often and how far you call. That is, start with the traffic.
 |Situation|Good choice|Price|
@@ -296,6 +302,7 @@ Choose by how often and how far you call. That is, start with the traffic.
 |Many parallel requests|HTTP/2|Shared fate on loss|
 ==A sensible default is to reuse connections and set clear timeouts.== In other words, do the cheap thing first.
 Revisit the pool size after traffic changes. That is, yesterday's number may be wrong.
+Then write down the chosen limits. For example, note the pool size, the idle time and the reason for each.
 ## 20
 Interviewers use this to see if you count round trips. That is, add them aloud.
 |Question|Answer|
@@ -306,6 +313,7 @@ Interviewers use this to see if you count round trips. That is, add them aloud.
 |How does distance matter?|Each round trip is longer|
 A strong answer includes numbers. For example, state the round trip time you assume.
 Then say what you would do first. That is, reuse connections and move the caller closer.
+If asked about serverless code, say that each new instance starts cold. In other words, a shared pooling proxy protects the database.
 ## 21
 Test your memory. That is, cover the right column and answer.
 |Question|Answer|
@@ -316,6 +324,7 @@ Test your memory. That is, cover the right column and answer.
 |What cannot reuse remove?|The distance itself|
 If an answer was hard, reread step 4. In other words, draw every message of a new connection.
 As practice, time one address with curl twice and compare the connect times. Then explain the difference in your own words.
+Then count the separate host names your favourite page calls. That is, each one is a connection that must be set up.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
 - [1] RFC 9293, Transmission Control Protocol, 2022.
