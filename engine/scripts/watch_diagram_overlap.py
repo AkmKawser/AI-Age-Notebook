@@ -221,7 +221,7 @@ def run(notes: list[Path]) -> int:
     bad = total = 0
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
-        page = browser.new_page(viewport={"width": 1000, "height": 540})
+        page = browser.new_page(viewport={"width": 1000, "height": 540}, device_scale_factor=3.84)  # as the builder
         for name, mod in mods:
             for k, (key, spec) in enumerate(mod.DIAGRAMS.items(), 1):
                 page.set_content(f"<body style='margin:0'>{wrap_svg(spec[0], 1000, 540)}</body>")

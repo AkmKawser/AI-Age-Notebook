@@ -50,7 +50,7 @@ D["d01_home"] = (
     box(130, 160, "Laptop", 170) + box(130, 270, "Phone", 170) +
     box(130, 420, "Printer", 170) +
     box(470, 300, "Home router", 200, 90, PURPLE, "#FAF5FF") +
-    arr(218, 160, 366, 272, "Wi-Fi radio", bidirectional=True, label_dx=30) +
+    arr(218, 160, 366, 272, "Wi-Fi radio", bidirectional=True, label_dx=52) +
     arr(218, 270, 366, 298, "Wi-Fi", bidirectional=True, label_dy=24) +
     arr(215, 420, 365, 330, "cable", bidirectional=True, label_dy=28) +
     box(870, 300, "Internet provider", 220, 90, BLUE, "#EFF6FF") +
