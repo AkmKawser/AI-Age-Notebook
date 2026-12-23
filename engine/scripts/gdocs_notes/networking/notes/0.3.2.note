@@ -1,0 +1,352 @@
+TITLE: 0.3.2 Application Protocols: HTTP/1.1, HTTP/2, Email, File Transfer, SSH, NTP and MQTT
+SUB: Networking, Intermediate. The agreed languages that programs speak on top of a transport.
+## 1
+In real life: these protocols are software inside web servers, mail servers, file clients and small devices [1].
+A transport such as TCP moves bytes but says nothing about their meaning. That is, the two programs still need to agree on what the bytes say.
+The first problem is structure. For example, where does a request end, and how is an error reported?
+The second problem is that different jobs need different habits. A web page is asked for and returned, mail is stored and forwarded, and a sensor sends tiny readings for years.
+The third problem is interoperability. In other words, a client from one company must work with a server from another.
+==An application protocol is a published agreement about messages, their order and their errors.== By this I mean the grammar of a conversation.
+==A protocol fixes what is said, in what order and what each reply means.== That is, anyone who follows the written rules can join.
+If you do not understand it, you will not know why mail is delayed, why a file transfer fails behind a firewall or why a thousand small requests make a slow page.
+@cols d1 | Transport and application protocol
+  Transport: moves bytes; knows ports; repairs loss; knows nothing of meaning
+  Application: defines messages; defines errors; defines order; gives meaning
+  how: Read each row across the two columns.
+  desc: The left column carries. The right column speaks. First, the same transport serves many protocols. Without it: each program would invent its own delivery and grammar. Takeaway: transport carries, protocol means.
+## 2
+Think of different kinds of post and messaging in a town. That is, each service has its own rules.
+First, a shop counter answers each question as you ask it. This is like HTTP, one request and one response.
+Second, a post office accepts your letter, stores it and passes it to the next office until it reaches the mailbox. This is like SMTP.
+Third, you collect and file your letters from your own box while keeping them there. This is like IMAP.
+Fourth, a loud speaker in a factory announces readings, and only those who asked hear them. This is like MQTT, where senders publish to topics.
+In other words, asking, forwarding, fetching and broadcasting are different habits, and each protocol fits one.
+@seq d2 | Sending a letter and fetching it
+  actors: Sender; Post office; Reader
+  0>1 here is my letter
+  1>2 delivered to your box
+  2>1 show me what is new
+  1>2 here are the new letters
+  how: Read from top to bottom.
+  desc: The sender hands over a letter. The office stores it. The reader later asks for it. First, the sender does not need the reader to be present. Without it: mail would need both online at once. Takeaway: store and forward.
+The analogy stops at one point. That is, computers answer in milliseconds, so a conversation can repeat many times a second.
+## 3
+Learn these words first, since protocol logs use them [2]. That is, they are the vocabulary of messages.
+|Protocol|Used for|Usual port|
+|HTTP|Web and APIs|80 and 443|
+|SMTP|Sending and relaying mail|25 and 587|
+|IMAP|Reading mail on a server|993 with TLS|
+|FTP|Older file transfer|21 and data ports|
+|SFTP|Files over SSH|22|
+|SSH|Secure remote login|22|
+|NTP|Setting clocks|123 over UDP|
+|MQTT|Small device messages|1883 and 8883|
+A port is the number that picks the service on a host. For example, 443 is the usual port for HTTP protected by TLS.
+A status code is a number that says how a request went. In other words, it lets a program react without reading sentences.
+## 4
+In real life: a browser speaks HTTP, your mail app speaks IMAP and SMTP, and a smart sensor may speak MQTT [1].
+Why this matters so much: each protocol has strengths that shape design. Choosing the wrong one costs speed or reliability. That is, pick the grammar that matches the conversation.
+HTTP is a request and response protocol. A request has a method such as GET or POST, a path, headers and sometimes a body. A response has a status code, headers and a body. It is stateless, so state is carried in cookies or tokens [3].
+HTTP/1.1 keeps a connection open for further requests, but replies must come back in order on one connection, so a slow one holds up the rest.
+HTTP/2 keeps the same meanings and changes the wire format. It splits messages into binary frames and runs many streams over one connection, with compressed headers [4]. ==HTTP/2 lets many requests share one connection at once.== One lost TCP packet can still delay all of them.
+SMTP moves mail from client to server and between servers, storing and forwarding it. IMAP lets a mail app read and organise messages that stay on the server [5] [6].
+FTP uses one connection for commands and others for data, which causes trouble with firewalls, and sends passwords in clear unless wrapped in TLS. SFTP is a different protocol that runs inside SSH [7] [8].
+SSH gives an encrypted remote login, can forward ports and verifies the server with a host key [8].
+NTP keeps clocks accurate by comparing time with servers and allowing for network delay [9].
+MQTT is a light publish and subscribe protocol, where a broker passes each message to all who subscribed to its topic, with levels of delivery guarantee [10].
+What this is NOT: a protocol name does not guarantee security. Several of these need TLS added, and old plain versions remain.
+@seq d3 | One HTTP request and response
+  actors: Client; Server
+  0>1 GET /books, host, accept
+  1>0 200 OK, type json, body
+  0>1 POST /books, body
+  1>0 201 Created
+  how: Read from top to bottom.
+  desc: The client asks for a list. The server returns it. The client creates an item. The server confirms. First, the status code tells the result. Without it: the client would have to guess from text. Takeaway: method, path, status.
+@flow d4 | How a mail message travels
+  Mail app > Sending server > Receiving server > Mailbox > Reader app
+  how: Read from left to right.
+  desc: The app submits with SMTP. The sending server relays with SMTP. The receiving server stores it. The reader fetches with IMAP. First, two protocols do two jobs. Without it: one protocol would have to do both. Takeaway: SMTP sends, IMAP reads.
+* Choose a protocol by the shape of the conversation: ask, forward, fetch, publish or keep time.
+## 5
+We now follow one company as its protocols grow. That is, each need brings a protocol.
+Stage 1: a website serves pages over HTTP with TLS.
+Stage 2: it sends account emails with SMTP and staff read mail with IMAP.
+Stage 3: partners exchange files with SFTP.
+@flow d5 | Stages 1 to 3, web, mail and files
+  Web with HTTPS > Add email > Add file exchange > More systems to secure
+  how: Follow from left to right.
+  desc: The web comes first. Mail follows. Files are added. Each one needs securing. First, every new protocol is a new door. Without it: forgotten doors stay open. Takeaway: list and secure each service.
+Stage 4: servers keep accurate time with NTP, which logs and certificates depend on.
+Stage 5: thousands of sensors publish readings with MQTT to a broker.
+@flow d6 | Stages 4 and 5, time and devices
+  Sync clocks > Trustworthy logs > Many sensors > Publish to broker > Consumers subscribe
+  how: Read left to right.
+  desc: Clocks agree. Logs can be compared. Sensors publish. The broker forwards. First, correct time matters for security. Without it: certificates and logs would confuse. Takeaway: time is infrastructure.
+In other words, a growing system speaks several languages at once.
+## 6
+Protocol choice appears in the architecture layer. That is, it shapes clients, firewalls and servers.
+|Design level|What matters|Example question|
+|Requirements|Latency, devices, partners|Who must connect?|
+|High-level design|Gateways and brokers|What sits in front?|
+|Application architecture (current focus)|Protocol and format|Request or publish?|
+|Low-level design|Headers and timeouts|Which versions and limits?|
+A firewall or proxy must allow the protocol's ports and behaviour. For example, classic FTP often fails through address translation.
+A gateway can accept one protocol and speak another to internal services. In other words, outside and inside need not match.
+Write down each port that faces the Internet and the reason it is open.
+## 7
+These are the parts common to most protocols [2]. That is, you can read a new one by looking for them.
+|Part|What it is|Example|If it is wrong|
+|Command or method|The action|GET, MAIL FROM|Unexpected behaviour|
+|Address|What it applies to|Path, mailbox, topic|Wrong target|
+|Headers or options|Extra facts|Content type|Misread data|
+|Status|Result|404, 250|Silent failures|
+|Body|The content|JSON, file|Corrupted data|
+|Session|The conversation state|Login, keep-alive|Lost or stuck work|
+Status codes group by first digit in HTTP: 2 success, 3 redirect, 4 client error and 5 server error [3]. That is, the first digit tells you where to look.
+A retry is safe only for requests that do not change state twice. In other words, check the method before repeating.
+@star d7 | What an HTTP request carries
+  center: Request
+  leaves: Method; Path; Host; Headers; Body; Version
+  how: Start in the middle and read each spoke.
+  desc: The request says what to do, where, for which site, with which facts, what data and which version. First, the Host header lets one server serve many names. Without it: the server could not tell which site you meant. Takeaway: a request is small and structured.
+@photo p1 | Real servers, where these services listen
+  server
+  how: Look at the stacked machines.
+  desc: Web, mail and file services are programs running on machines like these. First, each listens on its own port. Second, one machine can run several. Without it: there would be nothing to answer. Takeaway: each protocol is a program listening somewhere.
+## 8
+Follow one page load with HTTP/1.1 and HTTP/2. That is, see the difference.
+|Word you need|Meaning in this example|
+|Stream|One exchange inside a connection|
+|Head of line|A slow item blocking the next|
+Step 1: the browser connects to the site.
+Step 2: with HTTP/1.1 it asks for one file, waits, then asks for the next, often opening several connections.
+Step 3: with HTTP/2 it sends many requests at once on one connection.
+Step 4: replies are cut into frames and may arrive interleaved.
+Step 5: a slow reply no longer blocks the others at the HTTP level. ==HTTP/2 removes HTTP-level queueing but not TCP's own.== That is, a lost packet still pauses every stream.
+For example, HTTP/3 moves to QUIC to avoid that second pause. The difference matters most on mobile networks, where loss is more common. Measure both before deciding.
+@seq d8 | Frames interleaved on one connection
+  actors: Browser; Server
+  0>1 request A and B and C
+  1>0 part of B
+  1>0 part of A
+  1>0 rest of B
+  1>0 C complete
+  how: Read from top to bottom.
+  desc: Three requests go out together. The replies arrive in pieces, mixed. Each piece carries its stream number. First, a slow item does not hold others at this level. Without it: they would queue. Takeaway: streams share the pipe.
+## 9
+A team finds that account emails land in spam or never arrive. That is, a common mail problem.
+|Word you need|Meaning in this example|
+|SPF|Lists allowed sending servers|
+|DKIM|Signs the message|
+|DMARC|Policy for failed checks|
+Step 1: the application sends mail straight from its own server.
+Step 2: receivers cannot verify that the sender is allowed.
+Step 3: the team adds SPF, DKIM and DMARC records in DNS [11].
+Step 4: they send through a reputable mail service.
+Step 5: they watch the reports that receivers return.
+Without it: they would blame the receivers. With it: the mail is trusted.
+What to notice: First, sending mail is different from reading it; that is, SMTP and IMAP do different jobs. Second, DNS is part of mail trust; in other words, records decide acceptance. Third, check the returned error text; by this I mean that mail servers explain refusals with codes.
+A test message to a few providers shows how each treats it.
+@flow d9 | Getting mail accepted
+  Publish records > Sign messages > Use good sender > Watch reports > Adjust
+  how: Read from left to right.
+  desc: Records state who may send. Messages are signed. A trusted service sends them. Reports show failures. Changes follow. First, trust is built over time. Without it: mail goes to spam. Takeaway: prove that you are allowed to send.
+## 10
+You use these protocols in many everyday tasks. That is, know which one is behind each.
+|Task|Protocol|Secure form|
+|Open a site|HTTP|HTTPS|
+|Send mail|SMTP|SMTP with TLS|
+|Read mail|IMAP|IMAP with TLS|
+|Manage a server|SSH|SSH keys|
+|Move files|SFTP|Built into SSH|
+|Set the clock|NTP|Authenticated time where needed|
+You can often tell the protocol from the port in an error message. For example, a failure on port 22 points to SSH or SFTP.
+Never send passwords over a plain version. In other words, choose the TLS or SSH form.
+Disable services that you no longer use. Then check again.
+## 11
+Inside a protocol is a state machine, a set of states and allowed moves. That is, each message is valid only at certain times.
+First, an SMTP exchange greets, names the sender, names the recipient, sends the data and ends.
+Second, an HTTP/1.1 connection alternates request and response, and may be reused.
+Third, SSH first agrees keys and checks the server, then authenticates the user, then opens channels [8].
+Fourth, NTP exchanges timestamps and calculates the offset and delay between clocks [9].
+Fifth, MQTT clients keep a session with the broker and send keepalive pings [10].
+==A message that is valid in one state may be an error in another.== That is, order is part of the rules.
+For example, SMTP refuses data before a recipient is named.
+@flow d10 | A mail conversation in order
+  Greet > Sender > Recipient > Data > End
+  how: Read from left to right.
+  desc: The client greets. It names the sender. It names the recipient. It sends the message. It ends. First, each step must succeed before the next. Without it: the server would reject the order. Takeaway: protocols are steps.
+@cols d11 | Request and response or publish and subscribe
+  Request and response: client asks; server answers; simple to reason about; client must ask again for news
+  Publish and subscribe: publisher sends to a topic; broker delivers; receivers choose topics; good for many events
+  how: Compare the two columns.
+  desc: The left column suits asking for data. The right column suits pushing events. First, they solve different needs. Without it: you might poll endlessly. Takeaway: ask, or be told.
+## 12
+A tiny HTTP server and client show the request and response shape. That is, it uses only the standard library on your own machine.
+```
+# http_demo.py
+import http.server
+import threading
+import urllib.request
+
+class Handler(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        body = b"hello from the server"
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args):
+        pass
+
+server = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+threading.Thread(target=server.serve_forever, daemon=True).start()
+url = f"http://127.0.0.1:{server.server_port}/"
+with urllib.request.urlopen(url, timeout=5) as reply:
+    print(reply.status, reply.headers["Content-Type"])
+    print(reply.read().decode())
+server.shutdown()
+```
+Lines 6 to 16: the server answers a GET with a status, headers and a body.
+Lines 18 to 20: it starts on a free local port in a background thread.
+Lines 21 to 24: the client reads the status, a header and the body, then stops the server.
+Using it: run python http_demo.py. It prints 200 text/plain and the message.
+@flow d12 | What the demo exchanges
+  Start server > Client GET > Server replies > Client reads > Stop
+  how: Read from left to right.
+  desc: The server waits. The client asks. The server answers with status, headers and body. The client reads. First, the status line comes first. Without it: the client could not know success. Takeaway: every reply starts with a status.
+## 13
+Protocol mistakes cause odd failures. That is, check them on purpose.
+|What goes wrong|What you see|Safe reaction|
+|Plain protocol with passwords|Credentials exposed|Use TLS or SSH|
+|Blind retry of a POST|Duplicate orders|Use an idempotency key|
+|FTP behind translation|Data channel fails|Use SFTP or passive mode|
+|Clock drift|Certificates seem wrong|Run NTP|
+|Unlimited message size|Memory pressure|Set limits|
+==A retry of a request that changes data can repeat the change.== That is, a payment request needs a unique key so the server can ignore the copy.
+Treat every message from outside as untrusted and check sizes and fields. For example, a header or topic name must not be passed into a command.
+A test can guard the retry rule.
+```
+# test_idempotency.py
+seen = {}
+
+def create_order(key, amount):
+    if key not in seen:
+        seen[key] = {"amount": amount, "number": len(seen) + 1}
+    return seen[key]
+
+first = create_order("abc", 50)
+again = create_order("abc", 50)
+assert first == again
+assert len(seen) == 1
+assert create_order("xyz", 50)["number"] == 2
+print("retries are safe")
+```
+The second call with the same key is the negative case: it must not create another order.
+Decide where that record of keys lives before you rely on it. For example, a memory table is lost on restart, so a real service stores the key in its database with a unique constraint. In other words, the protection must survive the same failures that cause the retries. Also decide how long to keep each key, long enough to cover the slowest retry.
+## 14
+Some advanced features appear in larger systems. That is, the same protocols used more carefully.
+HTTP caching headers let browsers and caches reuse responses, which saves work [12].
+Server sent events and WebSockets let a server push data over a long connection.
+HTTP/2 allows server side priorities, though support and use vary.
+MQTT offers three delivery levels, at most once, at least once and exactly once, with rising cost [10].
+==Exactly once delivery in one link does not make a whole workflow exactly once.== That is, the receiver still needs to tolerate repeats.
+SSH certificates can replace long lists of keys in large fleets, and a jump host can limit direct access.
+NTP sources can be layered, with a few trusted upstream servers and internal ones for the rest. For example, this avoids every machine asking public servers.
+Choose a format for bodies too, such as JSON or a binary format, and version it, so that old clients keep working. Test old clients against every change before you release it. In other words, plan for two versions to run side by side.
+## 15
+Each name says its job. HTTP means Hypertext Transfer Protocol, SMTP Simple Mail Transfer Protocol and MQTT began as a telemetry transport from IBM.
+|Year|What happened|Who or source|
+|1971|Early email on networks|R. Tomlinson|
+|1982|SMTP standardised|RFC 821|
+|1985|FTP standardised|RFC 959|
+|1997|HTTP/1.1 first standard|RFC 2068|
+|1999|MQTT created|A. Stanford-Clark and A. Nipper|
+|2015|HTTP/2 standardised|RFC 7540 [4]|
+Most of these have been revised since. In other words, check the current documents. Please verify dates in the listed sources before quoting them. For example, the HTTP specifications were reorganised in 2022, so older numbers point to replaced texts. Cite the newest one.
+## 16
+Failures of these services differ in how quickly users notice. That is, watch each service separately.
+|Failure|Blast radius|How you notice|Recovery|
+|Web server down|All users|Errors at once|Restart, fail over|
+|Mail queue growing|Delayed messages|Queue length|Fix delivery, retry|
+|Broker down|All subscribers|No messages|Cluster the broker|
+|Clock skew|Logs and login|Odd errors|Repair time sync|
+|Expired host key or certificate|One service|Warnings|Rotate properly|
+First, check the service's own health. Second, read its status codes and logs. Third, test from outside. Fourth, check the clock and DNS.
+Queues are useful signals, since they grow before users complain.
+Monitor each protocol with a small synthetic request. For example, fetch one page, send one test mail and publish one test message every few minutes, and alert when any of them fails.
+## 17
+Beginners mix up similar names. That is, check these.
+|Mistake|Why it happens|What is true|
+|SFTP is FTP with TLS|The names look alike|SFTP runs inside SSH|
+|HTTP keeps login state|You stay logged in|Cookies or tokens do|
+|HTTP/2 is a new web language|The number changed|The meanings are the same|
+|Sent means delivered|The send worked|Mail may still bounce|
+|NTP is optional|Clocks seem fine|Drift breaks logs and security|
+The fourth mistake affects order emails. For example, the message leaves your server and fails at the recipient's, and only the bounce tells you.
+In other words, check the outcome, not just the handoff.
+Say which part of a chain succeeded when you report a problem. For example, say that the server accepted the mail but the recipient refused it.
+## 18
+Several neighbours of these protocols matter. That is, compare them.
+|Term|What it is|Difference|
+|WebSocket|Two way messages after an HTTP upgrade|Not request and reply|
+|gRPC|Remote calls over HTTP/2|Uses binary messages|
+|FTPS|FTP over TLS|Still has separate data connections|
+|POP3|Downloads mail|Usually removes from server|
+|AMQP|Message queue protocol|Richer routing than MQTT|
+gRPC sits on top of HTTP/2 and benefits from its streams. That is, it is a different way of using the same transport features.
+For example, a mobile app may use plain HTTP while internal services use gRPC. In other words, the choice depends on the clients.
+FTPS and SFTP are easy to confuse, so write the name in full in instructions.
+## 19
+Choose a protocol by who connects and how they talk. That is, match the need.
+|Situation|Good choice|Price|
+|Browser and public API|HTTP with TLS|Request model only|
+|Internal service calls|HTTP/2 or gRPC|Tooling|
+|Partner file exchange|SFTP|Key management|
+|Many small devices|MQTT with TLS|A broker to run|
+|Server administration|SSH|Protect keys|
+The sensible default for new services is HTTPS. In other words, use something special only when a requirement demands it.
+A device on a weak link benefits from a small protocol that keeps a session.
+Record why you chose it, so that the next engineer can revisit the decision.
+Plan how you will upgrade the protocol version later.
+## 20
+Interviewers ask about these to test breadth. That is, answer in one clear line.
+|Question|Answer|
+|What is HTTP statelessness?|Each request stands alone|
+|What changes in HTTP/2?|Binary frames and multiplexed streams|
+|SMTP or IMAP for reading?|IMAP reads, SMTP sends|
+|How does SFTP differ from FTP?|It runs over SSH, one connection|
+|What is MQTT for?|Lightweight publish and subscribe|
+|Why is NTP important?|Logs, certificates and ordering depend on time|
+A strong answer adds the trade, for example that HTTP/2 helps many small requests but not TCP loss.
+For example, describe how a lost packet stalls all streams, then mention QUIC.
+State the port only if you are sure of it. Close by saying how you would secure the service and what you would monitor first.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|Which protocol sends mail between servers?|SMTP|
+|Which port does SSH use?|22|
+|What does status 404 mean?|Not found|
+|What does a broker do?|Passes published messages to subscribers|
+|Which protocol keeps clocks?|NTP|
+|Is HTTP stateless?|Yes|
+If one answer was hard, reread step 4. In other words, list each protocol with its conversation shape.
+As a practice task, run the HTTP demo, then add a second path that returns 404 and check the status in the client.
+Also run the retry test and break the key check to see it fail.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] J. Kurose and K. Ross, Computer Networking: A Top-Down Approach, 8th edition, Pearson, chapter 2.
+- [2] RFC 3117, On the Design of Application Protocols, 2001.
+- [3] RFC 9110, HTTP Semantics, 2022.
+- [4] RFC 9113, HTTP/2, 2022.
+- [5] RFC 5321, Simple Mail Transfer Protocol, 2008.
+- [6] RFC 9051, Internet Message Access Protocol Version 4rev2, 2021.
+- [7] RFC 959, File Transfer Protocol, 1985.
+- [8] RFC 4251 to 4254, The Secure Shell Protocol, 2006.
+- [9] RFC 5905, Network Time Protocol Version 4, 2010.
+- [10] OASIS, MQTT Version 5.0, 2019.
+- [11] RFC 7208 (SPF), RFC 6376 (DKIM) and RFC 7489 (DMARC).
+- [12] RFC 9111, HTTP Caching, 2022.
