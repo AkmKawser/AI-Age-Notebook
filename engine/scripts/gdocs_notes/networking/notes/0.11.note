@@ -1,323 +1,642 @@
-TITLE: 0.11 Data Centre and Carrier Networks: Spine-Leaf, ECMP, SDN, VXLAN, MPLS and SD-WAN
-SUB: Networking, Master. How very large networks are wired, scaled and joined across distance.
+TITLE: 0.11 NAT, Port Forwarding and Tunnels
+SUB: Networking, Beginner to intermediate. How many devices share one public address, and how a private server can still be reached.
 ## 1
-In real life: the services you use run in buildings holding thousands of servers, wired in regular patterns [1]. So it is hardware, run by software.
-A data centre network connects many machines inside a building. That is, it must carry huge traffic between servers, not only to and from the outside.
-The first problem is scale. For example, a tree of switches with one busy top device becomes a bottleneck when servers mostly talk to each other.
-The second problem is failure. In other words, with thousands of links some are always broken, and the network must not notice much.
-The third problem is distance, because companies need many sites and offices joined across networks that belong to carriers.
-The answers are regular fabrics with many equal paths, software control, virtual networks over the fabric and carrier techniques for long distance. By this I mean adding capacity by adding more identical parts.
-==Large networks grow sideways, by adding equal parts, not upwards with one bigger box.== That is, more paths give more capacity and more survival.
-Without this a single failure or a single busy device limits the whole site. With it, one failure removes only a small share of the capacity and the rest carries on.
-The cost is more devices and cables to manage, which pushes operators towards automation.
-@cols d1 | A tree and a fabric
-  Old tree: few big switches at the top; one path; upward scaling; failure hurts much
-  Spine-leaf fabric: many equal switches; many paths; add more; failure hurts a little
-  how: Read each row across the two columns.
-  desc: The left side depends on a few big devices. The right side shares load over many. First, equal paths are the key. Without it: the top device would be the limit. Takeaway: widen, do not stack.
+In real life: network address translation is a program that runs inside a router, a firewall or a cloud gateway. It keeps a table in that device's memory [1].
+IPv4 has about 4.3 billion addresses, and many of them are reserved. That is, there are far fewer usable addresses than phones, laptops and sensors in the world.
+Your home has perhaps fifteen devices, but your provider gives you one public address, or sometimes not even a whole one. For example, a phone, a television and two laptops all want to load pages at the same moment.
+The first part of the answer is to reuse addresses inside each building. Certain ranges are private, so every home may use the same numbers [2]. In other words, 192.168.1.10 exists in millions of places at once.
+That creates the second problem. A private address cannot be reached from the public Internet, and a reply sent to it would have nowhere to go. By this I mean that something at the border must rewrite the address on the way out and remember how to undo it.
+==Network address translation rewrites addresses at a border so that private machines can use a public one.== That is, the Internet only ever sees the border's address.
+If you do not understand it, you will be puzzled when a server cannot be reached. The same is true when logs show the wrong client address or a quiet connection dies.
+@cols d1 | Without translation and with it
+  Without: one public address per device; addresses run out; devices directly reachable; no table needed
+  With: one public address shared; private ranges reused; inbound blocked by default; a translation table
+  how: Read each row across both columns.
+  desc: The left column gives each device its own public address. The right column shares one. First, sharing saves addresses. Second, it needs a table to sort the replies. Without it: the home could run only one online device. Takeaway: translation trades a table for addresses.
+The second half of this topic is the opposite direction: letting an outsider reach a program on your private machine.
+In real life: this is done by software in your home router, or by a small tunnel program running beside your server [5] [12].
+You build a web page on your laptop and it works. That is, you can open it from your own desk.
+A colleague in another city cannot. For example, the address you send them means nothing outside your home network.
+Your router gives your laptop a private address and shares one public address among all devices. In other words, the outside world sees the router and not the laptop.
+Connections you start are remembered, so replies come back. Connections started from outside have no entry, so the router drops them.
+Payment services, chat platforms and testers often need to call your machine. That is, you need a way in.
+==Exposing a local server means creating a path from a public address to a program on a private machine.== By this I mean that someone must forward the traffic.
+If you do not understand this topic, you may open your router to the whole Internet just to show a friend a demo.
+@flow d1b | Why outsiders cannot reach your laptop
+  Visitor > Public address of router > No entry for this > Dropped
+  how: Read from left to right.
+  desc: The router knows replies to your own requests, not new visitors. First, the private address is not reachable from outside. Without it: any stranger could reach any device at home. Takeaway: a path must be created on purpose.
 ## 2
-Think of a road system in a city. That is, many ways between any two places.
-First, a single bridge over a river is a bottleneck. This is a tree network.
-Second, several parallel bridges share the cars. This is many equal paths.
-Third, each car keeps to one bridge for its whole trip so that a group stays in order. This is flow hashing.
-Fourth, a closed bridge only reduces the total capacity. This is graceful failure.
-For example, if one of four bridges closes, three quarters of the traffic capacity remains.
-In other words, spare width protects you and speeds you up at once.
-@seq d2 | Traffic choosing one of several paths
-  actors: Server; Leaf; Spines
-  0>1 send flow A
-  1>2 hash picks spine one
-  0>1 send flow B
-  1>2 hash picks spine two
+Think of a company with one public telephone number and many desks inside. That is, outsiders dial one number while each desk has an internal extension.
+First, a worker at extension 204 calls a supplier. The supplier's screen shows the company's number, not the extension.
+Second, the switchboard writes down that this outside line belongs to extension 204. In other words, it keeps a note so that the answer can find its way back.
+Third, when the supplier calls back on that line, the switchboard looks at its note and connects extension 204.
+Fourth, a stranger who dials the main number without a note reaches no particular desk. For example, the switchboard cannot guess whom they want.
+If the company wants callers to reach the sales desk directly, it sets a fixed rule. This is like port forwarding.
+@seq d2 | A company switchboard as a translator
+  actors: Extension 204; Switchboard; Supplier
+  0>1 call the supplier
+  1>2 caller shown: company number
+  2>1 answer on the same line
+  1>0 routed to extension 204
   how: Read from top to bottom.
-  desc: The first switch chooses a path by the flow. Each flow stays on its path. First, order stays within a flow. Without it: packets could arrive out of order. Takeaway: spread by flow.
-The analogy stops at one point. That is, two very large flows can hash onto the same path while another path is idle, so the sharing is statistical, not perfect.
+  desc: The desk calls through the switchboard. The supplier sees only the company. The answer returns on the same line. The switchboard uses its note to find the desk. First, the outsider never learns the extension. Without it: the answer would arrive with nowhere to go. Takeaway: the note in the middle makes return traffic work.
+The analogy stops at one point. That is, a phone line is used by one call at a time, while one public address can carry tens of thousands of connections by using port numbers.
+A second picture shows how a stranger can be let in.
+Think of a large office with one public telephone number. That is, staff sit behind extensions that outsiders do not know.
+First, when you call out, the switchboard notes your extension so the reply finds you.
+Second, a stranger who rings the main number has no extension to ask for.
+Third, the office can tell the switchboard: send calls about deliveries to extension 12.
+Fourth, or you can ring an answering service yourself and keep the line open, so callers ring the service and it passes them to you.
+In other words, the third way changes the office, and the fourth way uses an outside helper.
+The third way is port forwarding. The fourth way is a tunnel. For example, the tunnel works even when you cannot touch the switchboard.
+@cols d2b | A switchboard and a router
+  Office: one public number; extensions hidden; standing instruction; outside answering service
+  Network: one public address; private addresses; port forwarding rule; tunnel service
+  how: Compare the two columns line by line.
+  desc: Each office idea has a network twin. First, the helper sits where everyone can reach it. Without it: you must change the router. Takeaway: either change the door or use a go-between.
+The analogy stops at one point. That is, a tunnel carries every byte, while an answering service only takes messages.
 ## 3
-Learn the terms first. That is, they name the parts of large networks.
-|Term|Plain meaning|Where|
-|Leaf switch|Connects the servers|Rack top|
-|Spine switch|Connects the leaves|Core of fabric|
-|East-west traffic|Server to server|Inside the site|
-|North-south traffic|In and out|To users|
-|Underlay|The physical routed network|Fabric|
-|Overlay|Virtual networks on top|Tenants|
-|Carrier|A company that sells long links|Between sites|
-An underlay is the real network that carries packets, and an overlay is a virtual one that runs inside it. For example, VXLAN is an overlay method.
-Oversubscription is the ratio of server capacity to upward capacity. In other words, 3 to 1 means the servers could ask for three times what the uplinks carry.
+Learn these words first, because every cloud network page uses them [3]. That is, they are the vocabulary of translation.
+|Word|Plain meaning|Example|
+|Private address|Usable only inside a network|10.0.0.5|
+|Public address|Reachable across the Internet|203.0.113.7|
+|Port|Number that picks a conversation|443|
+|NAT|Rewriting addresses at a border|Home router|
+|PAT|Rewriting ports too, so many share one|Also called NAPT|
+|SNAT|Changing the source address|Outbound traffic|
+|DNAT|Changing the destination address|Port forwarding|
+|Translation table|Memory of who is who|One line per connection|
+|CGNAT|Translation run by the provider|Mobile networks|
+A port is a 16-bit number, so it runs from 0 to 65535. For example, a web server usually listens on port 443, and your browser picks a high number for its own end.
+A connection is identified by five things: protocol, source address, source port, destination address and destination port. In other words, changing the source port is enough to tell two connections apart.
+The source is who sent a packet and the destination is who it is for. That is, translation changes one or both.
+Learn these words first [5] [2]. That is, router menus use them.
+|Word|Plain meaning|Small example|
+|Private address|Works only inside your network|192.168.1.20|
+|Public address|Reachable on the Internet|Given by your provider|
+|NAT|Router rewriting addresses|One public, many private|
+|Port forwarding|A rule that sends a port inward|Public 8080 to laptop 3000|
+|Tunnel|A connection you open outward that carries others in|A relay service|
+|CGNAT|Your provider also shares an address|No public address of your own|
+The private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 [2]. In other words, routers on the Internet do not forward them.
+A port is a number that picks one program on a machine. For example, a test web server may listen on port 3000.
+NAT (Network Address Translation) is the router's habit of swapping private addresses for its own.
 ## 4
-In real life: a standard, new data centre today uses a spine-leaf design with routing all the way to the rack [2].
-Why this matters so much: applications made of many services send far more traffic between servers than to users. That is, the fabric decides their speed and reliability.
-In a spine-leaf fabric every leaf switch connects to every spine switch. Any server reaches any other server in another rack through leaf, spine and leaf, so the distance is the same for everyone. Capacity grows by adding spines, and the number of racks grows with the number of ports on the spines. ==Every leaf to every spine gives many equal paths of the same length.== Equal cost multipath (ECMP) lets the switches use all these paths. It hashes each flow's addresses and ports to choose one. Large operators often run a routing protocol, commonly BGP, on these switches, so that a failed link simply removes paths.
-On top of this underlay, VXLAN builds virtual networks. It wraps an Ethernet frame inside UDP, with a 24-bit identifier that allows about 16 million segments. ==The overlay moves tenants around without touching the physical wiring.== A control method such as EVPN can tell the switches which addresses live where.
-Software-defined networking (SDN) separates the decisions from the forwarding: a controller computes the rules and the switches apply them. This lets one policy be written once and applied to many devices, which is the main reason large operators adopt it. It also makes mistakes spread faster.
-What this is NOT: a controller does not forward every packet itself. It sets up the rules and the switches do the work at speed.
-@layers d3 | The layers of a data centre network
-  Overlay: tenant networks; VXLAN
-  Control: routing; EVPN; controller
-  Underlay: spines; leaves
-  Physical: servers; cables
+In real life: the router under your desk does this thousands of times a day. A cloud NAT gateway does the same job for servers in a private subnet [4].
+Why this matters so much: it decides who can start a conversation with whom. A design that forgets translation may fail only in production, where servers sit behind gateways. That is, the same code behaves differently on each side of a border.
+The private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 [2]. Routers on the public Internet do not carry them. ==Private addresses may be reused everywhere because the public Internet never routes them.== This is why your laptop and a stranger's laptop can both be 192.168.1.10.
+Basic NAT maps one private address to one public address. This saves no addresses, but it hides and renumbers machines. The common form is port address translation, also called PAT or NAPT, where many private machines share one public address and are told apart by port numbers [5].
+When a packet leaves, the device replaces the private source address and port with its public address and a free port. It writes the pair into its table. When the reply arrives for that public port, it looks up the line and restores the private address and port. ==The reply can return only because the table remembers the outgoing connection.==
+A table entry lives while the connection is active and is removed after a quiet period. That is, a silent connection can be forgotten even though both ends think it is open.
+Inbound traffic with no entry is dropped, because the device does not know which machine should receive it. In other words, private machines can call out but cannot normally be called. To publish a service, you add a port forwarding rule, which is destination translation.
+Translation also changes checksums, and some older protocols write addresses inside their data, which breaks them. That is one reason why the design is called a workaround.
+What this is NOT: NAT is not a firewall. It happens to block unsolicited inbound traffic, but it does not inspect or filter what you send out. Keep a real firewall and encryption.
+@seq d3 | One request through a translating router
+  actors: Laptop; Router; Web server
+  0>1 from 192.168.1.23 port 51000
+  1>2 from 203.0.113.7 port 40001
+  2>1 reply to 203.0.113.7 port 40001
+  1>0 to 192.168.1.23 port 51000
+  how: Read from top to bottom and compare the addresses.
+  desc: The laptop sends with its private address. The router swaps in the public one and a new port. The server answers to what it saw. The router swaps back. First, the server never sees the private address. Without it: the reply could not find the laptop. Takeaway: translate out, remember, translate back.
+@layers d4 | Who sees which address
+  Inside the home: 192.168.1.23; private; only local
+  At the router: both addresses; keeps the table
+  On the Internet: 203.0.113.7; public; shared by the house
+  how: Read the rows from inside to outside.
+  desc: The top row is the private view. The middle row knows both. The bottom row sees only the public address. First, the router is the only place that knows the mapping. Without it: the Internet would see addresses it cannot reach. Takeaway: each side sees a different address.
+* NAT rewrites addresses at a border; PAT adds port numbers so that many machines share one public address.
+Translation blocks visitors from outside, so the next question is how to let chosen visitors in.
+In real life: the forwarding rule lives in your router's table, while a tunnel is a process that keeps a connection open from your machine [12] [13].
+Why this matters so much: each method changes who can reach your computer. A careless choice hands an unfinished program to automated scanners within minutes.
+First, port forwarding. You tell the router that traffic arriving on a public port goes to one private address and port. The router rewrites the destination and passes it on.
+Second, this needs a public address that is really yours, access to the router settings and a stable private address for your machine.
+==If your provider shares one public address among many customers, port forwarding on your own router cannot work.== That is, the outer router has no rule for you.
+Third, an SSH reverse tunnel. Your machine connects out to a server with a public address and asks it to listen on a port. Visitors reach that port, and the server sends their bytes back down your connection [14].
+Fourth, hosted tunnel services such as ngrok or Cloudflare Tunnel do the same with a small agent. The agent dials out, and the service gives you a public name [12] [13].
+==A tunnel works because firewalls usually allow connections going out, and replies travel back on the same connection.== By this I mean that nobody has to open an inbound door.
+Fifth, direct methods between two users, such as hole punching, try to make both routers create entries at the same time. They suit calls and games more than a public website.
+Whichever you use, encrypt the path and require a login. A public address is found quickly.
+What this is NOT: it is not hosting. A laptop sleeps, changes networks and has no spare. Use it for demos, testing and webhooks.
+* Either tell your router to let traffic in, or dial out to a helper that is already reachable.
+@seq d3b | A visitor reaching your laptop through a tunnel
+  actors: Visitor; Tunnel service; Agent on laptop
+  2>1 open a lasting connection
+  0>1 request the public name
+  1>2 send request down the tunnel
+  2>1 response from local server
+  1>0 response
   how: Read from top to bottom.
-  desc: Tenants see the top layer. The real packets travel the bottom two. First, each layer can change separately. Without it: moving a tenant would mean rewiring. Takeaway: separate the virtual from the real.
-@flow d4 | Server to server across the fabric
-  Server > Leaf > Spine > Leaf > Server
-  how: Read from left to right.
-  desc: Every cross-rack path has the same shape. The spine is only a middle step. First, predictable distance gives predictable delay. Without it: performance would depend on placement. Takeaway: same hops everywhere.
-* Leaf to every spine, ECMP over equal paths, overlays on a routed underlay.
+  desc: The agent dials out first. Later visitors are carried back through that connection. First, the router sees only an outgoing connection. Without it: the visitor would be dropped. Takeaway: the inside calls first.
+It helps to ask one question of each method: who makes the first connection, and in which direction? That is, the answer tells you what the router will allow.
 ## 5
-Follow a link failure in the fabric. That is, see how little changes.
-Stage 1: a leaf has four uplinks to four spines.
-Stage 2: one link fails and the switches detect it.
-Stage 3: the routing protocol withdraws the paths through it.
-@flow d5 | Stages 1 to 3, detecting and withdrawing
-  Four paths > One link fails > Path withdrawn
+We now grow a small service and watch translation appear at each step. That is, each stage solves one problem and adds one limit.
+Stage 1: one home computer connects with one public address. No translation is needed.
+Stage 2: a second device appears, and the router starts sharing the address using ports.
+Stage 3: the owner wants to reach a camera from outside, so a port forwarding rule is added.
+@flow d5 | Stages 1 to 3, sharing and publishing
+  One device > Share by ports > Forward one port > Reach a chosen machine
   how: Follow from left to right.
-  desc: Detection comes first. Then the failed path is removed. First, fast detection matters. Without it: traffic would keep entering a dead link. Takeaway: find and remove quickly.
-Stage 4: the flows that used it are hashed again onto the other three paths.
-Stage 5: an alert is raised and the cable is repaired later.
-Capacity falls by a quarter for that leaf, but connections mostly carry on after a brief pause. For example, a web request may be delayed for a moment and then finish.
-In other words, the design turns an outage into a small loss of capacity and a repair ticket.
-@flow d6 | Stages 4 and 5, rebalance and repair
-  Flows rehashed > Three paths carry all > Alert raised > Repair later
+  desc: The first box needs nothing. The second adds sharing. The third publishes one service. The fourth shows the result. First, forwarding is explicit and narrow. Without it: nobody outside could reach the camera. Takeaway: outbound is easy, inbound needs a rule.
+Stage 4: the service moves to a cloud. Application servers get private addresses, and a NAT gateway lets them download updates without being reachable.
+Stage 5: traffic grows. The gateway runs short of ports to one busy destination, so more public addresses or gateways are added.
+@flow d6 | Stages 4 and 5, translation in the cloud
+  Private servers > NAT gateway for outbound > Ports run short > Add addresses or gateways
   how: Read left to right.
-  desc: The fabric adapts without people. Repair happens at a calm time. First, spare capacity must exist. Without it: the other links would be overloaded. Takeaway: keep headroom for failure.
+  desc: Servers are hidden in a private subnet. They reach out through a gateway. Heavy use consumes ports. Capacity is then added. First, inbound traffic still arrives through a load balancer, not the gateway. Without it: servers would need public addresses. Takeaway: watch port use as a capacity limit.
+In other words, translation is invisible when small and becomes a design limit when large.
+The same growth has a second side, seen by one developer who wants to share a demo.
+We grow one developer's demo into a safe setup. That is, each stage fixes the previous weakness.
+Stage 1: the server listens only on the laptop itself, so nobody else can see it.
+Stage 2: it listens on the home network, so a phone on the same Wi-Fi can test it.
+Stage 3: a port forwarding rule lets a friend reach it from outside.
+@flow d4b | Stages 1 to 3, widening who can reach it
+  This machine only > Home network > Anyone on the Internet
+  how: Read from left to right.
+  desc: Each step widens the audience. The last step is the large jump. First, the bind address and the router decide the reach. Without it: you would not know who can connect. Takeaway: widen only as far as needed.
+Stage 4: the home address changes and scanners arrive, so the rule is removed and a tunnel with a login is used.
+Stage 5: the demo becomes a product, so it moves to a cloud server with a proxy, certificates and monitoring.
+@layers d5b | Stages 4 and 5, a safer path and then real hosting
+  Public: Visitors; Visitors
+  Front: Tunnel with login; Cloud proxy
+  App: Laptop; Cloud servers
+  how: Read each column from top to bottom.
+  desc: The left column is for testing. The right column is for real users. First, both put a guard in front. Without it: the app faces the Internet alone. Takeaway: a demo path is not a production path.
+Change one thing at a time. For example, you then know which change made it reachable.
 ## 6
-Network design depends on the level you work at. That is, match the questions to the level.
+Translation belongs to the network design, and it affects application behaviour too. That is, both teams should know where it happens.
+|Design level|What you decide|Example question|
+|Requirements|Which parts must be reachable?|Do users connect in, or only servers out?|
+|High-level design (current focus)|Public and private zones|Where are the translation points?|
+|Application architecture|Client identity and idle timeouts|How do we learn the real client address?|
+|Low-level design|Keepalive intervals and pool sizes|How often should a connection send a signal?|
+A load balancer or proxy also hides the client. For example, your server sees the balancer's address unless the original one is passed along in a header such as X-Forwarded-For or Forwarded [6], or through the PROXY protocol.
+In other words, never trust such a header from an unknown sender, because anyone can write it. Accept it only from your own proxies.
+Protocols for peer to peer calls, such as video calls, need helpers to get through translation. STUN tells a device its public address, TURN relays traffic when direct contact fails, and ICE chooses the best path [7].
+Exposing a server is a security decision before it is a network one. That is, decide who should reach it.
 |Design level|What matters|Example question|
-|Requirements|Traffic and availability|How much server-to-server traffic?|
-|High-level design|Sites and regions|How many and how joined?|
-|Fabric design (current focus)|Topology and ratios|How many spines and what oversubscription?|
-|Operations|Automation and telemetry|How are switches configured?|
-An application architect rarely designs spines, but should know placement matters. For example, two chatty services in one rack or zone respond faster than in two.
-==Keep spare capacity so that losing one part does not overload the rest.== That is, plan for the failure before it happens.
-Write down the failure you designed for.
+|Requirements|Who must reach it|One tester or the public?|
+|High-level design (current focus)|Entry point|Forward, tunnel or host?|
+|Application architecture|Login and limits|Can strangers use it?|
+|Low-level design|Bind address and port|Which interface listens?|
+Prefer the narrowest path that meets the need. In other words, a private network tool may avoid public exposure altogether.
+==Anything with a public address will be probed, so treat it as hostile from the first minute.== That is, no default passwords and no debug pages.
+Write down the date you will close the path. For example, temporary rules tend to stay for years.
 ## 7
-These are the methods carriers and enterprises use across distance. That is, each has its own trade.
-|Method|What it does|Strength|Cost|
-|MPLS|Forwards by short labels|Predictable paths|Carrier contract|
-|VPN over Internet|Encrypted tunnel|Cheap and quick|Variable quality|
-|SD-WAN|Software chooses among links|Uses several links well|Vendor system|
-|Dedicated fibre|A private line|Full control|High cost|
-|Segment routing|Path listed in the packet|Simpler core state|Newer skills|
-MPLS stands for multiprotocol label switching. That is, a router looks at a short label instead of the full address, and the label decides the path.
-SD-WAN means software-defined wide area network. In other words, a controller steers each kind of traffic over the best available link, for example voice over the steadiest one.
-@layers d7 | Ways to join sites
-  Carrier service: MPLS
-  Internet: encrypted VPN
-  Both together: SD-WAN
-  Own lines: dedicated fibre
-  how: Read from top to bottom.
-  desc: Each row trades cost for control. Many firms mix rows. First, mixing gives resilience. Without it: one carrier fault could isolate a site. Takeaway: use two different paths.
-@photo p1 | A real network switch with its cables
-  switch
-  how: Follow each cable from a port.
-  desc: In a fabric, switches like this connect servers to leaf switches and on to the spines. First, tidy labelled cabling speeds repairs. Without it: finding a failed link would take hours. Takeaway: the physical layer still matters.
+These are the parts of a translating device [3]. That is, each has one job.
+|Part|What it is|Its job|If it is wrong|
+|Inside interface|Side facing private hosts|Receives outbound traffic|Nothing leaves|
+|Outside interface|Side facing the Internet|Holds the public address|No replies|
+|Translation table|Memory of connections|Matches replies to hosts|Replies lost|
+|Port pool|Free public ports|Gives each flow a number|New connections fail|
+|Timeout|Expiry for quiet entries|Frees memory and ports|Idle links break|
+|Forwarding rule|Fixed destination mapping|Publishes a service|Service unreachable or exposed|
+The table is state, which means information kept between packets. For example, if the device restarts, the table is lost and active connections break.
+In other words, a translating device is not a simple wire: it has memory, and memory can fill up.
+@star d7 | What one table entry records
+  center: Table entry
+  leaves: Protocol; Private address and port; Public address and port; Remote address and port; Expiry timer
+  how: Start in the middle and read each spoke.
+  desc: Each entry ties the private end to the public end for one remote party. A timer removes it when quiet. First, the protocol keeps TCP and UDP apart. Second, the remote party lets one public port serve different destinations on many devices. Without it: the device could not tell flows apart. Takeaway: one line per conversation.
+@photo p1 | A real home router, where translation usually happens
+  router
+  how: Look at the antennas and the sockets on the back.
+  desc: This box holds the translation table for a home. First, one socket faces the provider and carries the public side. Second, the other sockets and the radio face the private side. Without it: each device would need its own public address. Takeaway: the translator is a real box on a shelf.
+These are the parts of the path [5] [12] [13]. That is, each can be the reason it fails.
+|Part|What it does|Check|If wrong|
+|Local server|Answers requests|Is it running?|Refused locally|
+|Bind address|Which interface listens|Not only 127.0.0.1 for forwarding|Unreachable from router|
+|Host firewall|Allows the port|Rule present|Silent timeout|
+|Router rule|Sends traffic inward|Right private address|Dropped|
+|Public name|What visitors type|DNS or tunnel name|Wrong place|
+|TLS and login|Protect the path|Certificate valid|Exposed data|
+For a tunnel, the router rule drops out of the list. In other words, the agent connects from the inside.
+The local server can then listen only on the machine itself. That is, the agent reaches it locally and nothing else can.
+Keep the agent updated. For example, it is a program with access to your machine.
+@photo p1b | A network appliance of the kind placed at a public front
+  fwapp
+  how: Look at the row of ports on the front.
+  desc: A box like this faces the outside and passes allowed connections to machines behind it. First, it is the one address the world sees. Without it: every inside machine would be exposed. Takeaway: put one guarded door in front.
 ## 8
-Calculate an oversubscription ratio. That is, a common design sum.
-|Word you need|Meaning in this example|
-|Downlink|Port towards servers|
-|Uplink|Port towards spines|
-Step 1: a leaf has 48 server ports of 25 gigabits each.
-Step 2: the total towards servers is 1200 gigabits per second.
-Step 3: it has 6 uplinks of 100 gigabits, which is 600 gigabits per second.
-Step 4: the ratio is 1200 to 600, or 2 to 1.
-Step 5: with one spine gone, five uplinks give 500 gigabits and the ratio rises to 2.4 to 1. ==Always work the ratio with one device failed.== That is the number users feel on a bad day.
-For example, six spines lose only a sixth of capacity on a failure, while two spines lose a half.
-A ratio of 1 to 1 costs much more and suits few workloads, so choose by the traffic you measure.
-@seq d8 | Working the ratio
-  actors: Engineer; Leaf; Spines
-  0>1 add up server ports
-  0>2 add up uplinks
-  0>2 remove one spine and recalculate
+Follow two laptops in one home visiting the same site. That is, notice how ports keep them apart.
+Step 1: laptop A sends from 192.168.1.10 port 50000, and laptop B sends from 192.168.1.11 port 50000.
+Step 2: the router maps A to public port 40001 and B to public port 40002.
+Step 3: the site receives two connections from the same address with different ports.
+Step 4: the site replies to each port.
+Step 5: the router looks up 40001 and sends to A, and looks up 40002 and sends to B. ==Two hosts may use the same private port because the router gives each a different public port.==
+Neither laptop needs to know that the other exists. For example, both can open the same page at the same second and each still receives its own copy.
+@seq d8 | Two laptops share one address
+  actors: Laptop A; Laptop B; Router
+  0>2 from A port 50000
+  1>2 from B port 50000
+  2>0 reply for public 40001
+  2>1 reply for public 40002
   how: Read from top to bottom.
-  desc: Downward capacity is compared with upward capacity. The failure case is checked too. First, the failed case is the real test. Without it: the design looks better than it is. Takeaway: size for the bad day.
+  desc: Both laptops send with the same private port. The router assigns two different public ports. Replies return to the right laptop. First, the clash is solved inside the router. Without it: the replies could be delivered to the wrong laptop. Takeaway: ports are the labels that keep sharing safe.
+Now follow the opposite direction, a visitor coming in to your machine.
+Follow one webhook from a payment service to your laptop. That is, watch each hop.
+Step 1: you start your local server on port 3000.
+Step 2: you start the tunnel agent, which connects out to the relay and receives a public name.
+Step 3: you give that name to the payment service as the callback address.
+Step 4: the service sends a request to the public name over HTTPS.
+Step 5: the relay finds your connection and sends the request down it.
+Step 6: the agent passes it to port 3000 and returns the answer.
+==The relay may decrypt the traffic in order to route it, so read how your tunnel service handles encryption.== By this I mean that it can be able to see your data.
+Check the signature on each webhook too. For example, anyone who learns the address can send a fake message.
+@flow d7b | One webhook through a tunnel
+  Payment service > Relay > Open tunnel > Agent > Local server
+  how: Read from left to right.
+  desc: The request enters at the public relay and reaches the laptop through the tunnel. First, the laptop needs no inbound rule. Without it: the service could not call back. Takeaway: verify who is calling.
 ## 9
-A company joins its head office to branches. That is, a choice of links and software.
+A team reports that a nightly job in a private subnet fails after a few minutes of quiet. That is, a classic translation problem.
 |Word you need|Meaning in this example|
-|Branch|A smaller office|
-|Path selection|Choosing which link carries traffic|
-Step 1: each branch has a business Internet line and a mobile backup.
-Step 2: SD-WAN devices at each site build encrypted tunnels over both.
-Step 3: voice calls prefer the link with low delay and loss.
-Step 4: large backups use whatever capacity is left.
-Step 5: when the main line fails, calls move to the mobile link.
-What to notice: First, the software measures each link and decides; that is, policy replaces manual routes. Second, two links only help if they fail separately, for example not sharing the same cable duct. Third, mobile data may be limited and priced by volume; in other words, block large transfers on the backup.
-Without it: a single line failure stops the branch. With it: the office keeps working at reduced quality.
-@flow d9 | Path selection at a branch
-  Measure links > Classify traffic > Choose link > Fail over if needed
+|Idle timeout|Time after which a quiet entry is removed|
+|Keepalive|A small periodic message that keeps an entry alive|
+|NAT gateway|The managed translator for the subnet|
+|Reset|A message that ends a connection|
+|Agent|The tunnel program|
+|Temporary name|A public address for the demo|
+|Access rule|Who may open it|
+Step 1: the job opens a database connection that goes out through the gateway.
+Step 2: it computes for several minutes without sending anything.
+Step 3: the gateway removes the quiet entry. The exact limit depends on the product (verify yours).
+Step 4: when the job sends again, the reply path is gone and the connection fails.
+Step 5: the team enables TCP keepalive with an interval shorter than the timeout, or reconnects before each use.
+Without it: the failure looks random. With it: the cause is clear and the fix is small.
+What to notice: First, quiet connections are at risk; that is, long computations between requests need keepalives. Second, the error appears late; in other words, the failing line is not where the problem began. Third, retries must be safe; by this I mean that a repeated write should not happen twice.
+@flow d9 | Why a quiet connection dies
+  Open connection > Long quiet > Entry removed > Next send fails > Keepalive prevents it
   how: Read from left to right.
-  desc: The device watches quality and follows policy. A failure moves traffic. First, policy describes intent. Without it: every change would be a manual route. Takeaway: state what each kind of traffic needs.
+  desc: The connection opens and works. Silence follows. The gateway forgets it. The next message fails. A periodic signal would have kept the entry alive. First, the application did nothing wrong in its logic. Without it: the team would search the database for a fault it does not have. Takeaway: know your idle timeouts.
+A second case shows the inbound side.
+A small team must show a client an unfinished booking page today. That is, there is no time to set up hosting.
+Step 1: the developer runs the page locally with test data only.
+Step 2: they start a tunnel with a login in front of it.
+Step 3: they send the client the temporary name and password.
+Step 4: the client clicks through the booking while the developer watches the logs.
+Step 5: after the call, the developer stops the agent.
+Without it: the team would open a router port or rush a deployment. With it: the path exists only during the meeting.
+What to notice: First, no real customer data was involved; that is, a leak would cost little. Second, the login kept strangers out; in other words, a long random name is not protection by itself. Third, stopping the agent closed the door; by this I mean nothing was left behind.
+@flow d8b | A demo that closes itself
+  Run locally > Start tunnel with login > Share name > Demo > Stop agent
+  how: Read from left to right.
+  desc: The path opens for the meeting and closes after. First, a short life limits risk. Without it: a forgotten demo stays public. Takeaway: end what you open.
 ## 10
-You meet these patterns again and again. That is, know the symptoms.
-|Symptom|Likely cause|Test|
-|One link full, others idle|Big flows hashed together|Per-link counters|
-|Small requests fine, large stall|Overlay size limit|Check packet size settings|
-|Slow only across racks|Uplink congestion|Look at queues and drops|
-|Bursts cause loss|Many senders to one receiver|Watch switch buffers|
-|One site unreachable|Carrier or routing fault|Test a second path|
-Many senders answering one receiver at once is called incast. For example, a query to many servers brings their replies together and overflows one port.
-In other words, the average load can look fine while short bursts lose packets.
-Measure at short intervals when bursts are suspected. A minute average can hide a burst that lasts a few milliseconds.
+You meet translation wherever private networks touch public ones. That is, in homes, offices, mobile networks and clouds.
+|Situation|Translation used|What to watch|
+|Home Wi-Fi|Source translation with ports|Port forwarding rules|
+|Mobile data|Carrier-grade translation|Shared public address|
+|Private cloud subnet|NAT gateway|Port use and cost|
+|Container host|Translation to host address|Published ports|
+|Office VPN|Often none across the tunnel|Overlapping ranges|
+Container tools commonly translate container ports to host ports. For example, publishing port 8080 of the host to port 80 of a container is destination translation.
+Many users behind carrier-grade translation share one public address. That is, blocking or limiting by address can punish innocent people together. Rate limits should also use accounts or tokens.
+In other words, an address is a weak way to identify a person.
+You meet these methods in development, support and home projects. That is, wherever a private machine must be called.
+|Need|Common method|Watch out for|
+|Testing webhooks|Tunnel service|Fake requests|
+|Showing a demo|Tunnel with login|Real data|
+|Home media or cameras|Private network tool|Old device software|
+|Game server at home|Port forwarding|Changing address|
+|Office access from home|VPN|Too broad access|
+A dynamic DNS service updates a name when your home address changes. That is, it helps port forwarding keep working.
+In a company, ask before you create any tunnel. In other words, it goes around the firewall that others rely on.
+Some routers also open ports automatically when a program asks. For example, check whether that feature is on.
 ## 11
-Under the hood, switches forward with special chips. That is, speed comes from hardware tables.
-First, a switch keeps tables of routes and addresses in fast memory inside its forwarding chip.
-Second, a packet is matched and sent in well under a microsecond in typical devices.
-Third, those tables have a fixed size, so very large flat networks run out of room.
-Fourth, buffers on the chip are small compared with server memory.
-Fifth, the control processor handles protocols and is far slower than the forwarding chip.
-==The forwarding hardware is fast but its tables and buffers are limited.== That is, design choices such as routing to the rack keep the tables small.
-For example, summarising addresses per rack means a spine stores a few entries instead of every server.
-@flow d10 | Control and forwarding in a switch
-  Protocols learn routes > Tables written to chip > Packets forwarded in hardware
+Translators keep a connection table and rewrite headers quickly. That is, they do the work for every packet.
+First, the device looks up the packet's five values in its table.
+Second, if there is no entry and the direction is outbound, it creates one and picks a free port.
+Third, it rewrites the address and port, and adjusts the checksums, which are small error checks.
+Fourth, it watches TCP flags so it can remove entries when a connection closes, and it uses timers for UDP, which has no closing message.
+Linux does this with the netfilter framework and its connection tracking table, configured through iptables or nftables rules [8]. ==The connection table has a fixed size, and when it fills, new connections fail.==
+Large translators share the table across devices so that a failure does not drop all connections. For example, a pair of firewalls can copy entries to the standby.
+@flow d10 | The path of an outbound packet
+  Packet arrives > Look up table > New entry and port > Rewrite header > Send out
   how: Read from left to right.
-  desc: Slow software builds the tables. Fast hardware uses them. First, separate speeds need separate parts. Without it: every packet would wait for software. Takeaway: decide slowly, forward fast.
-@cols d11 | Controller based and distributed
-  Distributed routing: each switch decides; very resilient; known skills; harder to set global policy
-  Central controller: one view; easy policy; must be highly available; new failure mode
-  how: Compare the two columns.
-  desc: Both are used in real fabrics. Many mix them. First, the controller must not be a single point of failure. Without it: its loss would freeze changes. Takeaway: keep forwarding working without it.
+  desc: The device checks whether it knows this flow. If not, it creates an entry with a free port. It rewrites the address and port. Then it forwards. First, later packets of the same flow skip the creation step. Without it: each packet might get a new port. Takeaway: one flow keeps one mapping.
+@cols d11 | Source and destination translation
+  SNAT: changes the sender; used for going out; chosen automatically; hides private hosts
+  DNAT: changes the receiver; used for coming in; configured as a rule; publishes a service
+  how: Compare the two columns row by row.
+  desc: The left column rewrites the source on the way out. The right column rewrites the destination on the way in. First, the first one happens by itself. Second, the second one needs a decision. Without it: you cannot explain how outside users reach an inside server. Takeaway: source for leaving, destination for entering.
+Forwarding and tunnels work on the same table and the same border.
+Inside the router, forwarding is one extra line in the translation table. That is, a fixed entry instead of a temporary one.
+First, a packet arrives for the public address and the chosen port.
+Second, the router finds the rule and replaces the destination with the private address.
+Third, it records the exchange, so the reply is rewritten the other way.
+Fourth, the server sees the visitor's address, unless the router also rewrites the source.
+Inside a tunnel the relay behaves like a proxy. It accepts the visitor's connection and copies the bytes into a second connection that the agent opened.
+Through a tunnel your server sees the agent as the caller, so the real visitor address arrives in a header. By this I mean that logs and limits must read that header.
+One tunnel connection often carries many visitors at once, using numbered streams.
+@flow d9b | What a forwarding rule does
+  Packet to public port > Match rule > Rewrite destination > Deliver > Rewrite reply
+  how: Read from left to right.
+  desc: The rule changes where the packet is going, and the reply is changed back. First, both directions must pass the router. Without it: the visitor would get an answer from an unknown address. Takeaway: translation works in pairs.
 ## 12
-A small program picks a path for a flow the way equal cost multipath does. That is, it shows the hashing idea only.
+A small simulation shows the table at work. That is, this is a model, not real packet code.
 ```
-# ecmp_demo.py
-import hashlib
-
-def pick_path(flow, paths):
-    key = "|".join(str(x) for x in flow).encode()
-    digest = hashlib.sha256(key).digest()
-    return paths[int.from_bytes(digest[:4], "big") % len(paths)]
-
-spines = ["spine1", "spine2", "spine3", "spine4"]
-flow = ("10.0.1.5", "10.0.2.9", 51000, 443, "tcp")
-print(pick_path(flow, spines) == pick_path(flow, spines))
-print(pick_path(flow, spines) in spines)
+# nat_demo.py
+import itertools
+PUBLIC = "203.0.113.7"
+ports = itertools.count(40001)
+table = {}
+back = {}
+def outbound(private_ip, private_port):
+    key = (private_ip, private_port)
+    if key not in table:
+        table[key] = next(ports)
+        back[table[key]] = key
+    return PUBLIC, table[key]
+def inbound(public_port):
+    return back.get(public_port, "dropped")
+print(outbound("192.168.1.10", 50000))
+print(outbound("192.168.1.11", 50000))
+print(outbound("192.168.1.10", 50000))
+print(inbound(40002))
+print(inbound(49999))
 ```
-Lines 4 to 7: the five values of a flow are hashed to choose one path.
-Lines 9 to 12: the same flow always chooses the same path.
-Using it: run python ecmp_demo.py. It prints True twice. Real chips use simpler and faster hash functions, and many can rebalance when paths change.
-@flow d12 | What the hash does
-  Five flow values > Hash > Number modulo paths > Chosen path
+Lines 4 to 7: the public address, a source of free ports and two views of the table.
+Lines 9 to 14: an outbound flow gets a port once and keeps it.
+Lines 16 to 17: inbound traffic without an entry is dropped.
+Using it: run python nat_demo.py. The two laptops receive ports 40001 and 40002, the repeat keeps 40001, port 40002 leads back to the second laptop and the unknown port is dropped.
+A real device also records the remote end and removes old entries, which this model leaves out.
+@flow d12 | What the simulation does on each packet
+  Outbound flow > Already mapped > Reuse port > Inbound port > Look up or drop
   how: Read from left to right.
-  desc: The same input gives the same path. Different flows spread. First, order is preserved per flow. Without it: packets would be split over paths. Takeaway: deterministic choice keeps order.
+  desc: An outbound flow is looked up. A known flow keeps its port. An inbound packet is matched by port and is dropped when nothing matches. First, the default for unknown inbound traffic is refusal. Without it: any outsider could reach any inside host. Takeaway: no entry, no entry allowed.
+The second program copies bytes between two connections, which is the heart of a tunnel.
+This program is a tiny forwarder. That is, it copies bytes between two connections, which is the heart of a tunnel.
+```
+# forward.py
+import socket
+import threading
+def copy(source, target):
+    while data := source.recv(4096):
+        target.sendall(data)
+    target.shutdown(socket.SHUT_WR)
+def relay(client, port):
+    server = socket.create_connection(("127.0.0.1", port))
+    threading.Thread(target=copy, args=(client, server), daemon=True).start()
+    copy(server, client)
+```
+Lines 6 to 9: bytes move one way until that side closes.
+Lines 12 and 13: the relay connects to the local server.
+Lines 14 and 15: one thread carries each direction.
+Using it: call relay with an accepted client socket and the local port. It does not open anything public by itself.
+A real tunnel adds encryption, login and many streams on one connection. In other words, never publish a bare forwarder.
+@flow d10b | Two copies make a relay
+  Client to relay > Relay to server > Server to relay > Relay to client
+  how: Read from left to right.
+  desc: Each direction is a simple copy loop. First, the relay does not need to understand the data. Without it: the two sides could not exchange bytes. Takeaway: a tunnel is mostly careful copying.
 ## 13
-Large networks fail in their own ways. That is, design and operate against them.
+Translation failures can be hard to see. That is, the packet often just disappears.
 |What goes wrong|What you see|Safe reaction|
-|Wrong change pushed to all switches|Wide outage|Stage changes, roll back|
-|Large flow pinned to one path|Hot link|Spread or reschedule|
-|Silent packet loss on one link|Random errors|Test each path actively|
-|Controller unavailable|No changes possible|Keep forwarding independent|
-|Shared duct for two links|Both fail together|Verify physical diversity|
-==An automated change can break everything as fast as it can fix everything.== That is, apply changes to a few devices, check and only then continue.
-A grey failure, where a link loses a small share of packets while looking healthy, is harder than a full cut. In other words, active probes that send test traffic find what status lights miss.
-A guard can force changes to go in small groups.
+|Idle entry removed|Errors after quiet periods|Keepalives or reconnect|
+|Ports exhausted|New connections fail, old work|Pool connections, add addresses|
+|Missing forwarding rule|Outside cannot connect|Add a narrow rule|
+|Too wide forwarding|Unexpected exposure|Remove or restrict it|
+|Two layers of translation|Inbound never works|Use a relay or public address|
+|Server only on localhost|Forwarded port refuses|Listen on the network address|
+|Private address changed|Rule points nowhere|Reserve the address|
+|Provider shares the address|Nothing arrives|Use a tunnel|
+|Agent stopped|Public name errors|Restart and monitor|
+|Debug page exposed|Data or code leaks|Turn debug off|
+==Port exhaustion happens when many connections go from one public address to one destination.== That is, thousands of short connections to one database or API can use up the port numbers.
+A connection pool keeps a small number of open connections and reuses them. In other words, it saves ports and time.
+Look for the fault at the border before blaming the server. For example, if a partner reports failures only at busy hours, count the connections from your public address to theirs. In other words, a limit that is never reached in testing can be reached in production.
+Test your retry logic as well, so that a broken connection does not create duplicate work.
 ```
-# test_rollout.py
-def waves(devices, size):
-    return [devices[i:i + size] for i in range(0, len(devices), size)]
-
-plan = waves(["s1", "s2", "s3", "s4", "s5"], 2)
-assert plan == [["s1", "s2"], ["s3", "s4"], ["s5"]]
-assert all(len(w) <= 2 for w in plan)
-assert waves([], 2) == []
-print("changes go in small waves")
+# test_retry.py
+def send_with_retry(send, attempts=3):
+    for n in range(1, attempts + 1):
+        try:
+            return send()
+        except ConnectionError:
+            if n == attempts:
+                raise
+calls = []
+def flaky():
+    calls.append(1)
+    if len(calls) < 2:
+        raise ConnectionError("entry expired")
+    return "ok"
+assert send_with_retry(flaky) == "ok"
+assert len(calls) == 2
+print("reconnect works")
 ```
-The last assertion is an edge case: no devices means no waves. In a real tool you would also stop the rollout when a check fails after a wave, and never put all devices of one role in the same wave. Keep the plan visible to everyone on call.
+A negative test should use a sender that always fails and confirm that the error is raised after three attempts.
 @layers d13f | How each failure shows up and what to do
-  Wrong change pushed to all switches: Wide outage; Stage changes, roll back
-  Large flow pinned to one path: Hot link; Spread or reschedule
-  Silent packet loss on one link: Random errors; Test each path actively
-  Controller unavailable: No changes possible; Keep forwarding independent
-  Shared duct for two links: Both fail together; Verify physical diversity
+  Idle entry removed: Errors after quiet periods; Keepalives or reconnect
+  Ports exhausted: New connections fail, old work; Pool connections, add addresses
+  Missing forwarding rule: Outside cannot connect; Add a narrow rule
+  Too wide forwarding: Unexpected exposure; Remove or restrict it
+  Two layers of translation: Inbound never works; Use a relay or public address
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, wrong change pushed to all switches shows as "wide outage", so the safe reaction is "stage changes, roll back". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
-Keep a drawing of the fabric that matches reality. For example, a wrong port label can send an engineer to the healthy link during an outage.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, idle entry removed shows as "errors after quiet periods", so the safe reaction is "keepalives or reconnect". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+Most failures are a broken link in the chain. That is, test from the inside outward.
+Test from a network outside your home, because some routers cannot reach their own public address from inside. That is, a mobile connection is a fair test.
+Watch the logs for strange paths. For example, requests for administration pages you never made are scanners.
+A test can protect the rule about what listens.
+```
+# test_bind.py
+import socket
+s = socket.socket()
+s.bind(("127.0.0.1", 0))
+assert s.getsockname()[0] == "127.0.0.1"
+assert s.getsockname()[0] != "0.0.0.0"
+s.close()
+print("the test server is not listening on every interface")
+```
+The second assert is the negative case: listening on every interface must not happen by accident.
+@flow d11b | Testing the path from inside to outside
+  Local request > Home network request > Router rule > Outside request
+  how: Read from left to right.
+  desc: Add one hop at a time. The first failing hop is the fault. First, this avoids guessing. Without it: you would change three settings at once. Takeaway: walk the chain.
+Read the agent's own output as well. For example, it often says plainly that the local port refused the connection.
+Restarting is the last resort. That is, note what you saw first, so that the cause is not lost with the restart.
 ## 14
-Operating at this scale depends on automation and measurement. That is, no one can configure thousands of devices by hand.
-Keep the intended configuration in version control and generate each device's settings from it. For example, a leaf's addresses come from its rack number, not from someone's memory.
-Stream measurements from the switches, such as counters and queue depth, and alert on change rather than only on failure.
-Test the design under failure: remove a spine on purpose in a controlled window and watch traffic and applications.
-==Intent, automation and telemetry belong together.== That is, state what should be true, apply it by tool and check that it is true.
-Document the physical layout with labels, so that a person on site can find the right port at once.
-Plan growth before the fabric is full, because adding a rack is easy while adding a spine layer later needs more care. Keep spare ports and address space for it, and review the plan each year. A fabric that runs out of ports forces a hurried redesign at the worst time, when demand is high and nobody has room to experiment.
-@flow d14f | Operating a fabric from intended state
-  State the intent > Generate device settings > Apply by tool > Measure the switches > Alert on change
-  how: Follow the arrows from intent to alert.
-  desc: This is the operating loop. First, write what should be true. Second, generate each device's settings. Third, apply them by tool. Fourth, collect counters. Fifth, alert when something changes. Without it: thousands of devices drift apart. Takeaway: state, apply and check.
+Some advanced points appear in larger systems. That is, the same table with more care.
+Carrier-grade NAT places a second translation in the provider's network, using addresses from 100.64.0.0/10 [9]. A customer behind it cannot accept inbound connections even with a forwarding rule on their router.
+Hairpinning means an inside host reaching an inside server by its public address. The router must translate twice. Some devices do not support it, so internal names should resolve to private addresses.
+Behaviour differs between translators. Some keep the same public port for all destinations, while others choose a new port for each destination. That is why direct peer connections sometimes work on one network and not on another [10].
+==Peer to peer connections need a relay fallback.== Not every translator allows a direct path. In other words, plan for TURN in a calling product and budget for its bandwidth.
+IPv6 has enough addresses for every device, so it usually does not need translation. That does not make devices safe, and a firewall is still required.
+In cloud design, private endpoints let you reach provider services without passing through a NAT gateway, which can lower cost and exposure.
+@cols d14f | When a direct path works and when it needs help
+  Direct path: both translators keep one public port; peers learn it from a helper; traffic flows peer to peer
+  Relay path: a translator picks a new port each time; the direct try fails; a TURN relay carries the traffic
+  how: Read the left column, then the right column.
+  desc: Both columns start with two people behind translators. First, the left one succeeds because the public port stays the same. Second, the right one fails because the port changes. Third, a relay then carries the data. Without it: calls fail for some users only. Takeaway: always plan the relay.
+The advanced side of letting visitors in is identity.
+Larger organisations replace open ports with identity checks. That is, the relay asks who you are before passing anything.
+First, the tunnel service can require a company login in front of each application.
+Second, only an outgoing connection leaves the private network, so there is no inbound firewall rule to attack.
+Third, several agents run side by side, so one failing machine does not close the path.
+Fourth, private mesh networks connect machines directly when possible and relay when not.
+An outbound only connector with a login in front is a much smaller target than an open port. By this I mean that strangers never reach the application itself.
+The price is trust in the relay provider and dependence on its uptime.
+Logs at the relay record who opened what. For example, that helps after an incident.
+@cols d12b | Port forwarding and a tunnel
+  Forwarding: inbound port open; needs public address; you run the security
+  Tunnel: outbound only; works behind shared address; provider sits in the path
+  how: Compare the two columns.
+  desc: The left column is direct. The right column is easier to protect but involves a third party. First, choose by who you trust and what you can change. Without it: you would pick by habit. Takeaway: both are trade-offs.
 ## 15
-The fabric design follows a 1953 idea by Charles Clos for telephone switching. That is, many small switches can act as one large one. The name Clos network honours Charles Clos, who described the design in 1953 [3]. A 2008 paper brought it to data centres [4]. MPLS followed a different path in 2001 [6], and VXLAN was published in 2014 [5].
+NAT stands for Network Address Translation, because it translates addresses between networks. PAT adds Port Address Translation, since ports are translated too. The name NAT was written down in 1994, in RFC 1631.
+The design was proposed as a short term answer to the shortage of addresses, and it became permanent.
 |Year|What happened|Who or source|
-|1953|Clos network described|C. Clos, Bell Labs|
-|2001|MPLS architecture standardised|RFC 3031|
-|2008|Fat-tree for data centres proposed|Al-Fares and others|
-|2014|VXLAN published|RFC 7348|
-Large web companies adopted routed fabrics to keep growing with ordinary switches. In other words, scale came from design and software more than from special hardware.
-Please verify dates in the listed sources before quoting them, and read the original papers where you can.
+|1994|NAT described|RFC 1631, Egevang and Francis [11]|
+|1996|Private ranges fixed|RFC 1918 [2]|
+|2001|Traditional NAT defined|RFC 3022 [5]|
+|2007|UDP behaviour requirements|RFC 4787 [10]|
+|2012|Range for carrier-grade NAT|RFC 6598 [9]|
+|2006|SSH specified, including forwarding|RFC 4254 [14]|
+The first description expected NAT to be temporary until a larger address space arrived. In other words, the workaround outlived its plan.
+This history explains why so many protocols have extra steps to get through translation.
+The first published description of this translator is RFC 1631 [11]. In other words, you can read where the idea started.
+The name port forwarding says what happens: traffic for one port is forwarded to another place. A tunnel is called so because one connection travels inside another. The word tunnelling is old in networking.
+The need grew when home networks began sharing one address through translation in the 1990s [5].
+Please verify dates in the listed sources before quoting them. That is, commercial tunnel services are newer and change often.
+The first description of translation dates from 1994, and the private ranges followed in 1996. The word tunnel is the name for one protocol carried inside another.
 ## 16
-Some problems only show at large size. That is, expect them.
-|Failure|Why it happens|How you notice|What helps|
-|Incast loss|Many replies at once|Short latency spikes|Pace requests, bigger buffers|
-|Hash polarisation|Same hash at each layer|Uneven links|Vary hash seeds|
-|Table exhaustion|Too many addresses|New routes rejected|Summarise|
-|Correlated failure|Shared power or software|Many devices at once|Diversify|
-|Slow convergence|Large updates|Brief black holes|Tune timers, keep it simple|
-Hash polarisation happens when every layer makes the same choice, so later paths go unused. First, check per-link load. Second, vary the seed. Third, retest. Fourth, keep watching. Change one setting at a time and compare the counters before and after, so that you know whether the change helped or only moved the load elsewhere.
+These failures often appear under load or after a restart. That is, ask what changed in traffic or equipment.
+|Failure|Blast radius|How you notice|Recovery|
+|Gateway restarts|All outbound connections|Sudden resets|Reconnect with backoff|
+|Ports exhausted|New outbound calls|Timeouts to one service|Add addresses, pool|
+|Table full|All new flows|Random failures|Raise limit, shorten timeouts|
+|Wrong forwarding rule|One service|Unreachable or exposed|Correct and review|
+|Zone failure of gateway|Subnets using it|Outbound stops|Use a gateway per zone|
+|Exposed admin page|Whole application|Strange logins|Close path, change secrets|
+|Old device on an open port|Home or office network|Unusual traffic|Remove rule, update|
+|Relay outage|All visitors|Public name fails|Wait or switch|
+|Leaked tunnel token|Someone else can connect|Unknown agents|Revoke the token|
+First, check whether existing connections work and only new ones fail. Second, read the gateway's port and error counters. Third, look for one destination that receives most connections. Fourth, check recent rule changes.
+A single gateway in one availability zone is a hidden single point of failure. That is, place one per zone if outbound access matters.
+Charge is also a kind of failure: large data through a managed gateway can be costly, so review traffic.
+The worst outcome is not downtime but a break-in. That is, plan for it.
+First, close the path. Second, find what was reachable. Third, change passwords and keys it held. Fourth, only then restore it.
+Keep tokens out of code. For example, a token in a public repository lets others use your tunnel.
+Practise closing the path once before you need to. In other words, know which button or command ends it.
 ## 17
-Beginners assume wrong things about large networks. That is, check yourself.
+Beginners often get these wrong. That is, check yourself against the table.
 |Mistake|Why it happens|What is true|
-|More bandwidth fixes all|It sounds right|Bursts and hashing still bite|
-|ECMP balances perfectly|Name suggests it|It balances flows, not bytes|
-|Overlay has no cost|It is virtual|Headers and lookups cost|
-|SDN means no routers|New word|Forwarding still happens|
-|Two links are diverse|Two contracts|They may share a duct|
-The last mistake is found too late. For example, a digger can cut two "separate" lines that run in the same trench.
-In other words, ask the supplier for the physical route. Ask again after the supplier changes their network, because a route that was separate last year may not be separate now. Do it now.
+|NAT is a firewall|It blocks unsolicited traffic|It does not filter or inspect|
+|Server logs show the user's address|Addresses seem fixed|A proxy or gateway may hide it|
+|One address means one user|Looks reasonable|Thousands may share it|
+|Open connections stay open|No error yet|Quiet entries expire|
+|Port forwarding works anywhere|It worked at home|Carrier translation can block it|
+|A random name keeps it private|Nobody was told|Names leak and are scanned|
+|Forwarding works everywhere|It worked for a friend|Shared addresses block it|
+|Laptop as a server is fine|Demo went well|It sleeps and moves|
+|The tunnel adds login|It feels official|Only if you set it|
+|Delete nothing|It might be needed|Old rules stay open|
+The second mistake affects security and analytics. For example, a rate limit on the balancer's address would limit everyone at once.
+The fourth mistake appears as random errors in background jobs. In other words, set keepalives where long quiet periods are normal.
+Write down every translation point in your design, so that you can reason about each one.
+Beginners often trade safety for speed. That is, check these.
+The third mistake shows up when the lid closes. For example, a payment callback then fails and nobody knows why.
+In other words, move anything that matters to a real host.
+Also check what your program prints on errors. That is, a detailed error page tells a stranger too much.
+Writing down each path takes one minute.
 ## 18
-Related terms are often mixed up. That is, compare them.
+Some related tools also sit at a border. That is, they solve different problems.
 |Term|What it is|Difference|
-|LAN|Network in one place|Short distance|
-|WAN|Network across distance|Carriers involved|
-|Fabric|Regular switch design|Inside a data centre|
-|Overlay|Virtual network|Rides on another|
-|SD-WAN|Software control of WAN links|For sites|
-SDN and SD-WAN share the idea of central control but aim at different places. That is, one mainly shapes networks inside and across a data centre, and the other the links between sites.
-Say which one you mean in a design discussion. People often use either word loosely, so confirm it early. Then continue. Move on.
+|Firewall|Allows or blocks traffic|Decides, does not renumber|
+|Load balancer|Spreads requests over servers|Chooses a target, may also translate|
+|Forward proxy|Calls out on behalf of clients|Works at the application level|
+|Reverse proxy|Receives for servers|Often handles encryption|
+|VPN|Encrypted tunnel between networks|Joins networks rather than hiding them|
+A proxy terminates one connection and opens another. NAT only rewrites headers. That is, a proxy can read and change requests, while NAT cannot.
+For example, a NAT gateway will not cache a download for you, but a proxy can. In other words, choose by what you need to do with the traffic.
+If you need to filter by web address, you need a proxy or firewall, not translation.
+Several related tools cross the same boundary. That is, compare them.
+|Term|What it does|Difference|
+|VPN|Joins a private network|Only members get in|
+|Reverse proxy|Fronts servers you host|Needs a public server|
+|Hole punching|Direct path between two users|Both sides must cooperate|
+|TURN relay|Carries media when direct fails|For live calls|
+|UPnP|Program asks router to open a port|Automatic and risky|
+These differ by who may connect and who carries the traffic. For example, a VPN suits staff and a public proxy suits customers.
+In other words, do not publish what only your team needs.
+Draw which side starts each connection, and the differences become easy to see.
+The table helps you pick the narrowest one.
 ## 19
-Choose by scale and by what failure costs. That is, do not build a fabric for two racks.
-|Need|Choice|Price|
-|A few servers|A pair of switches|Limited growth|
-|Many racks|Spine-leaf with ECMP|More devices|
-|Many tenants|Overlay on routed underlay|Complexity|
-|Branch offices|SD-WAN or VPN|Vendor or setup cost|
-|Strict quality between sites|MPLS or private line|High price|
-The sensible default is the simplest design that survives one failure and can grow. In other words, redundancy first, features later.
-Using a cloud provider moves most of this work to them, which suits most teams.
-Review the choice as the site grows. Record the reason for it.
+Choose the translation arrangement by who must start connections. That is, inbound and outbound needs differ.
+|Choice|Gain|Price|Pick it when|
+|No public address, NAT out|Servers hidden|Gateway cost and limits|Application tiers|
+|Public address per server|Direct and simple|Larger exposure|Rare, edge only|
+|Port forwarding|Cheap publishing|Manual and narrow|Home or lab|
+|Private endpoint|No Internet path|Setup per service|Cloud provider services|
+|IPv6 end to end|No translation|Needs IPv6 everywhere|New networks|
+A typical web design has a load balancer in a public subnet, application servers without public addresses and a NAT gateway for their updates. In other words, only the front door is visible.
+Check the gateway's idle timeout and port limits for your provider before launch.
+Keep the outbound destinations small where you can, which also helps security.
+Choose by audience and lifetime. That is, start with who and how long.
+|Situation|Good choice|Price|
+|One hour demo|Tunnel with login|Third party in path|
+|Webhook development|Tunnel|Verify signatures|
+|Family access to home|Private network tool|Install on each device|
+|Fixed public service|Cloud hosting|Monthly cost|
+|Game with friends|Forwarding, short term|Open port|
+A sensible default for development is a tunnel that you stop after use. In other words, leave nothing running overnight without a reason.
+Keep a short list of every open path. That is, you cannot close what you forgot.
+Then set a reminder to close it. For example, the end of the meeting is a good time to check that the agent has stopped.
 ## 20
-Interviewers test whether you can scale a network. That is, explain the shape and the failure.
+Interviewers ask about translation when they discuss how a private server reaches the Internet. That is, show the path.
 |Question|Answer|
-|Why spine-leaf?|Equal short paths, easy growth|
-|What does ECMP do?|Uses equal paths by flow|
-|Why routing to the rack?|Small failure areas and tables|
-|What is VXLAN for?|Many virtual networks over IP|
-|What is SDN?|Control separated from forwarding|
-A strong answer gives numbers: ports, uplinks and the ratio with one device failed.
-Also name what you would monitor and how you would change the network safely, in small steps with a rollback.
-Be honest about what a provider would manage for you and what you would still own, such as placement and failure planning.
+|Why do we use private addresses?|To reuse addresses and hide hosts|
+|What makes many hosts share one address?|Port numbers in the translation table|
+|Can outsiders reach a host behind NAT?|Only with a rule or an earlier outbound contact|
+|Why might a quiet connection fail?|The entry expired|
+|What is port exhaustion?|No free public ports for new flows|
+|Is NAT a security control?|Not by itself|
+|Why can outsiders not reach a private address?|It is not routed on the Internet|
+|What does port forwarding change?|The destination of incoming packets|
+|Why does a tunnel pass firewalls?|The connection goes outward first|
+|What is CGNAT?|The provider shares your public address|
+|How do you keep it safe?|Login, encryption, short life|
+A good answer mentions the five values that identify a connection. For example, the same public port can serve two different destinations because the remote address differs.
+That detail shows you understand why the limit is per destination.
+Practise explaining it with numbers. For example, say that laptop A and laptop B both use port 50000, and the router gives them ports 40001 and 40002.
+Interviewers use this to test your grasp of translation. That is, explain why inbound fails.
+A strong answer mentions the real visitor address. For example, it must be read from a header behind a relay.
+Then say when you would not expose it at all. That is, a private network may be enough.
+If asked about home hosting, mention the changing address. In other words, a name service has to follow it.
 ## 21
-Test your memory. That is, cover the right column and answer.
+Test yourself before moving on. That is, cover the right column and answer.
 |Question|Answer|
-|What connects every leaf?|Every spine|
-|What keeps one flow in order?|Hashing it to one path|
-|How many VXLAN segments?|About 16 million|
-|What is incast?|Many senders overwhelm one port|
-|What does MPLS forward by?|Labels|
-|What must diverse links avoid?|Sharing the same physical route|
-If one answer was hard, reread step 4. In other words, draw a fabric with two spines and four leaves and trace a path.
-As a practice task, change the number of spines in the ratio example and predict the failure-case ratio before calculating it. Then explain the result to someone else in plain words.
+|Name the three private ranges|10/8, 172.16/12, 192.168/16|
+|What does PAT change besides the address?|The port|
+|Which direction needs no rule?|Outbound|
+|What helps quiet connections survive?|Keepalives|
+|What range does carrier-grade NAT use?|100.64.0.0/10|
+|Which helper relays calls that cannot connect directly?|TURN|
+|Name one private range|192.168.0.0/16|
+|What stops forwarding at many mobile providers?|Shared public addresses|
+|Who opens the tunnel connection?|The inside agent|
+|What should a demo never contain?|Real customer data|
+|What closes a tunnel?|Stopping the agent|
+If one answer was hard, reread step 4. In other words, draw the four arrows of one translated request with the addresses written on them.
+As a practice task, compare your computer's address with the one shown by a site that reports your public address. Explain why they differ.
+Then list every translation point between your computer and that site, as far as you can tell.
+Test your memory. That is, cover the right column and answer.
+If an answer was hard, reread step 4. In other words, draw the router and both methods.
+As practice, list every port your own router forwards. Then ask whether each is still needed.
+Then try reaching your own test page from a phone with Wi-Fi switched off. That is, you will see at once whether a path exists.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
-- [1] L. A. Barroso, U. Hölzle and P. Ranganathan, The Datacenter as a Computer, 3rd edition, 2018.
-- [2] P. Lapukhov, A. Premji and J. Mitchell, RFC 7938, Use of BGP for Routing in Large-Scale Data Centers, 2016.
-- [3] C. Clos, A Study of Non-Blocking Switching Networks, Bell System Technical Journal, 1953.
-- [4] M. Al-Fares, A. Loukissas and A. Vahdat, A Scalable, Commodity Data Center Network Architecture, ACM SIGCOMM, 2008.
-- [5] M. Mahalingam and others, RFC 7348, VXLAN, 2014.
-- [6] E. Rosen, A. Viswanathan and R. Callon, RFC 3031, Multiprotocol Label Switching Architecture, 2001.
+- [1] J. Kurose and K. Ross, Computer Networking: A Top-Down Approach, 8th edition, Pearson, chapter 4.
+- [2] RFC 1918, Address Allocation for Private Internets, 1996.
+- [3] A. S. Tanenbaum and D. Wetherall, Computer Networks, 5th edition, Pearson, 2011, chapter 5.
+- [4] Amazon Web Services, VPC User Guide, NAT gateways.
+- [5] RFC 3022, Traditional IP Network Address Translator, 2001.
+- [6] RFC 7239, Forwarded HTTP Extension, 2014.
+- [7] RFC 8445, Interactive Connectivity Establishment (ICE), 2018.
+- [8] Netfilter project documentation, connection tracking.
+- [9] RFC 6598, IANA-Reserved IPv4 Prefix for Shared Address Space, 2012.
+- [10] RFC 4787, NAT Behavioral Requirements for Unicast UDP, 2007.
+- [11] RFC 1631, The IP Network Address Translator (NAT), 1994.
+- [12] ngrok documentation, ngrok.com/docs.
+- [13] Cloudflare Tunnel documentation, developers.cloudflare.com.
+- [14] RFC 4254, The Secure Shell Connection Protocol, 2006.

@@ -89,280 +89,6 @@
  },
  "diagrams": [
   {
-   "note": "0.0.10",
-   "key": "d1",
-   "kind": "cols",
-   "title": "Without translation and with it",
-   "data": [
-    "Without: one public address per device; addresses run out; devices directly reachable; no table needed",
-    "With: one public address shared; private ranges reused; inbound blocked by default; a translation table"
-   ]
-  },
-  {
-   "note": "0.0.10",
-   "key": "d2",
-   "kind": "seq",
-   "title": "A company switchboard as a translator",
-   "data": [
-    "actors: Extension 204; Switchboard; Supplier",
-    "0>1 call the supplier",
-    "1>2 caller shown: company number",
-    "2>1 answer on the same line",
-    "1>0 routed to extension 204"
-   ]
-  },
-  {
-   "note": "0.0.10",
-   "key": "d3",
-   "kind": "seq",
-   "title": "One request through a translating router",
-   "data": [
-    "actors: Laptop; Router; Web server",
-    "0>1 from 192.168.1.23 port 51000",
-    "1>2 from 203.0.113.7 port 40001",
-    "2>1 reply to 203.0.113.7 port 40001",
-    "1>0 to 192.168.1.23 port 51000"
-   ]
-  },
-  {
-   "note": "0.0.10",
-   "key": "d4",
-   "kind": "layers",
-   "title": "Who sees which address",
-   "data": [
-    "Inside the home: 192.168.1.23; private; only local",
-    "At the router: both addresses; keeps the table",
-    "On the Internet: 203.0.113.7; public; shared by the house"
-   ]
-  },
-  {
-   "note": "0.0.10",
-   "key": "d5",
-   "kind": "flow",
-   "title": "Stages 1 to 3, sharing and publishing",
-   "data": [
-    "One device > Share by ports > Forward one port > Reach a chosen machine"
-   ]
-  },
-  {
-   "note": "0.0.10",
-   "key": "d6",
-   "kind": "flow",
-   "title": "Stages 4 and 5, translation in the cloud",
-   "data": [
-    "Private servers > NAT gateway for outbound > Ports run short > Add addresses or gateways"
-   ]
-  },
-  {
-   "note": "0.0.10",
-   "key": "d7",
-   "kind": "star",
-   "title": "What one table entry records",
-   "data": [
-    "center: Table entry",
-    "leaves: Protocol; Private address and port; Public address and port; Remote address and port; Expiry timer"
-   ]
-  },
-  {
-   "note": "0.0.10",
-   "key": "p1",
-   "kind": "photo",
-   "title": "A real home router, where translation usually happens",
-   "data": [
-    "router"
-   ]
-  },
-  {
-   "note": "0.0.10",
-   "key": "d8",
-   "kind": "seq",
-   "title": "Two laptops share one address",
-   "data": [
-    "actors: Laptop A; Laptop B; Router",
-    "0>2 from A port 50000",
-    "1>2 from B port 50000",
-    "2>0 reply for public 40001",
-    "2>1 reply for public 40002"
-   ]
-  },
-  {
-   "note": "0.0.10",
-   "key": "d9",
-   "kind": "flow",
-   "title": "Why a quiet connection dies",
-   "data": [
-    "Open connection > Long quiet > Entry removed > Next send fails > Keepalive prevents it"
-   ]
-  },
-  {
-   "note": "0.0.10",
-   "key": "d10",
-   "kind": "flow",
-   "title": "The path of an outbound packet",
-   "data": [
-    "Packet arrives > Look up table > New entry and port > Rewrite header > Send out"
-   ]
-  },
-  {
-   "note": "0.0.10",
-   "key": "d11",
-   "kind": "cols",
-   "title": "Source and destination translation",
-   "data": [
-    "SNAT: changes the sender; used for going out; chosen automatically; hides private hosts",
-    "DNAT: changes the receiver; used for coming in; configured as a rule; publishes a service"
-   ]
-  },
-  {
-   "note": "0.0.10",
-   "key": "d12",
-   "kind": "flow",
-   "title": "What the simulation does on each packet",
-   "data": [
-    "Outbound flow > Already mapped > Reuse port > Inbound port > Look up or drop"
-   ]
-  },
-  {
-   "note": "0.0.10",
-   "key": "d13f",
-   "kind": "layers",
-   "title": "How each failure shows up and what to do",
-   "data": [
-    "Idle entry removed: Errors after quiet periods; Keepalives or reconnect",
-    "Ports exhausted: New connections fail, old work; Pool connections, add addresses",
-    "Missing forwarding rule: Outside cannot connect; Add a narrow rule",
-    "Too wide forwarding: Unexpected exposure; Remove or restrict it",
-    "Two layers of translation: Inbound never works; Use a relay or public address"
-   ]
-  },
-  {
-   "note": "0.0.10",
-   "key": "d14f",
-   "kind": "cols",
-   "title": "When a direct path works and when it needs help",
-   "data": [
-    "Direct path: both translators keep one public port; peers learn it from a helper; traffic flows peer to peer",
-    "Relay path: a translator picks a new port each time; the direct try fails; a TURN relay carries the traffic"
-   ]
-  },
-  {
-   "note": "0.0.10a",
-   "key": "d1",
-   "kind": "flow",
-   "title": "Why outsiders cannot reach your laptop",
-   "data": [
-    "Visitor > Public address of router > No entry for this > Dropped"
-   ]
-  },
-  {
-   "note": "0.0.10a",
-   "key": "d2",
-   "kind": "cols",
-   "title": "A switchboard and a router",
-   "data": [
-    "Office: one public number; extensions hidden; standing instruction; outside answering service",
-    "Network: one public address; private addresses; port forwarding rule; tunnel service"
-   ]
-  },
-  {
-   "note": "0.0.10a",
-   "key": "d3",
-   "kind": "seq",
-   "title": "A visitor reaching your laptop through a tunnel",
-   "data": [
-    "actors: Visitor; Tunnel service; Agent on laptop",
-    "2>1 open a lasting connection",
-    "0>1 request the public name",
-    "1>2 send request down the tunnel",
-    "2>1 response from local server",
-    "1>0 response"
-   ]
-  },
-  {
-   "note": "0.0.10a",
-   "key": "d4",
-   "kind": "flow",
-   "title": "Stages 1 to 3, widening who can reach it",
-   "data": [
-    "This machine only > Home network > Anyone on the Internet"
-   ]
-  },
-  {
-   "note": "0.0.10a",
-   "key": "d5",
-   "kind": "layers",
-   "title": "Stages 4 and 5, a safer path and then real hosting",
-   "data": [
-    "Public: Visitors; Visitors",
-    "Front: Tunnel with login; Cloud proxy",
-    "App: Laptop; Cloud servers"
-   ]
-  },
-  {
-   "note": "0.0.10a",
-   "key": "p1",
-   "kind": "photo",
-   "title": "A network appliance of the kind placed at a public front",
-   "data": [
-    "fwapp"
-   ]
-  },
-  {
-   "note": "0.0.10a",
-   "key": "d7",
-   "kind": "flow",
-   "title": "One webhook through a tunnel",
-   "data": [
-    "Payment service > Relay > Open tunnel > Agent > Local server"
-   ]
-  },
-  {
-   "note": "0.0.10a",
-   "key": "d8",
-   "kind": "flow",
-   "title": "A demo that closes itself",
-   "data": [
-    "Run locally > Start tunnel with login > Share name > Demo > Stop agent"
-   ]
-  },
-  {
-   "note": "0.0.10a",
-   "key": "d9",
-   "kind": "flow",
-   "title": "What a forwarding rule does",
-   "data": [
-    "Packet to public port > Match rule > Rewrite destination > Deliver > Rewrite reply"
-   ]
-  },
-  {
-   "note": "0.0.10a",
-   "key": "d10",
-   "kind": "flow",
-   "title": "Two copies make a relay",
-   "data": [
-    "Client to relay > Relay to server > Server to relay > Relay to client"
-   ]
-  },
-  {
-   "note": "0.0.10a",
-   "key": "d11",
-   "kind": "flow",
-   "title": "Testing the path from inside to outside",
-   "data": [
-    "Local request > Home network request > Router rule > Outside request"
-   ]
-  },
-  {
-   "note": "0.0.10a",
-   "key": "d12",
-   "kind": "cols",
-   "title": "Port forwarding and a tunnel",
-   "data": [
-    "Forwarding: inbound port open; needs public address; you run the security",
-    "Tunnel: outbound only; works behind shared address; provider sits in the path"
-   ]
-  },
-  {
    "note": "0.0.11",
    "key": "d1",
    "kind": "cols",
@@ -2599,132 +2325,232 @@
    "note": "0.11",
    "key": "d1",
    "kind": "cols",
-   "title": "A tree and a fabric",
+   "title": "Without translation and with it",
    "data": [
-    "Old tree: few big switches at the top; one path; upward scaling; failure hurts much",
-    "Spine-leaf fabric: many equal switches; many paths; add more; failure hurts a little"
+    "Without: one public address per device; addresses run out; devices directly reachable; no table needed",
+    "With: one public address shared; private ranges reused; inbound blocked by default; a translation table"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d1b",
+   "kind": "flow",
+   "title": "Why outsiders cannot reach your laptop",
+   "data": [
+    "Visitor > Public address of router > No entry for this > Dropped"
    ]
   },
   {
    "note": "0.11",
    "key": "d2",
    "kind": "seq",
-   "title": "Traffic choosing one of several paths",
+   "title": "A company switchboard as a translator",
    "data": [
-    "actors: Server; Leaf; Spines",
-    "0>1 send flow A",
-    "1>2 hash picks spine one",
-    "0>1 send flow B",
-    "1>2 hash picks spine two"
+    "actors: Extension 204; Switchboard; Supplier",
+    "0>1 call the supplier",
+    "1>2 caller shown: company number",
+    "2>1 answer on the same line",
+    "1>0 routed to extension 204"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d2b",
+   "kind": "cols",
+   "title": "A switchboard and a router",
+   "data": [
+    "Office: one public number; extensions hidden; standing instruction; outside answering service",
+    "Network: one public address; private addresses; port forwarding rule; tunnel service"
    ]
   },
   {
    "note": "0.11",
    "key": "d3",
-   "kind": "layers",
-   "title": "The layers of a data centre network",
+   "kind": "seq",
+   "title": "One request through a translating router",
    "data": [
-    "Overlay: tenant networks; VXLAN",
-    "Control: routing; EVPN; controller",
-    "Underlay: spines; leaves",
-    "Physical: servers; cables"
+    "actors: Laptop; Router; Web server",
+    "0>1 from 192.168.1.23 port 51000",
+    "1>2 from 203.0.113.7 port 40001",
+    "2>1 reply to 203.0.113.7 port 40001",
+    "1>0 to 192.168.1.23 port 51000"
    ]
   },
   {
    "note": "0.11",
    "key": "d4",
-   "kind": "flow",
-   "title": "Server to server across the fabric",
+   "kind": "layers",
+   "title": "Who sees which address",
    "data": [
-    "Server > Leaf > Spine > Leaf > Server"
+    "Inside the home: 192.168.1.23; private; only local",
+    "At the router: both addresses; keeps the table",
+    "On the Internet: 203.0.113.7; public; shared by the house"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d3b",
+   "kind": "seq",
+   "title": "A visitor reaching your laptop through a tunnel",
+   "data": [
+    "actors: Visitor; Tunnel service; Agent on laptop",
+    "2>1 open a lasting connection",
+    "0>1 request the public name",
+    "1>2 send request down the tunnel",
+    "2>1 response from local server",
+    "1>0 response"
    ]
   },
   {
    "note": "0.11",
    "key": "d5",
    "kind": "flow",
-   "title": "Stages 1 to 3, detecting and withdrawing",
+   "title": "Stages 1 to 3, sharing and publishing",
    "data": [
-    "Four paths > One link fails > Path withdrawn"
+    "One device > Share by ports > Forward one port > Reach a chosen machine"
    ]
   },
   {
    "note": "0.11",
    "key": "d6",
    "kind": "flow",
-   "title": "Stages 4 and 5, rebalance and repair",
+   "title": "Stages 4 and 5, translation in the cloud",
    "data": [
-    "Flows rehashed > Three paths carry all > Alert raised > Repair later"
+    "Private servers > NAT gateway for outbound > Ports run short > Add addresses or gateways"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d4b",
+   "kind": "flow",
+   "title": "Stages 1 to 3, widening who can reach it",
+   "data": [
+    "This machine only > Home network > Anyone on the Internet"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d5b",
+   "kind": "layers",
+   "title": "Stages 4 and 5, a safer path and then real hosting",
+   "data": [
+    "Public: Visitors; Visitors",
+    "Front: Tunnel with login; Cloud proxy",
+    "App: Laptop; Cloud servers"
    ]
   },
   {
    "note": "0.11",
    "key": "d7",
-   "kind": "layers",
-   "title": "Ways to join sites",
+   "kind": "star",
+   "title": "What one table entry records",
    "data": [
-    "Carrier service: MPLS",
-    "Internet: encrypted VPN",
-    "Both together: SD-WAN",
-    "Own lines: dedicated fibre"
+    "center: Table entry",
+    "leaves: Protocol; Private address and port; Public address and port; Remote address and port; Expiry timer"
    ]
   },
   {
    "note": "0.11",
    "key": "p1",
    "kind": "photo",
-   "title": "A real network switch with its cables",
+   "title": "A real home router, where translation usually happens",
    "data": [
-    "switch"
+    "router"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "p1b",
+   "kind": "photo",
+   "title": "A network appliance of the kind placed at a public front",
+   "data": [
+    "fwapp"
    ]
   },
   {
    "note": "0.11",
    "key": "d8",
    "kind": "seq",
-   "title": "Working the ratio",
+   "title": "Two laptops share one address",
    "data": [
-    "actors: Engineer; Leaf; Spines",
-    "0>1 add up server ports",
-    "0>2 add up uplinks",
-    "0>2 remove one spine and recalculate"
+    "actors: Laptop A; Laptop B; Router",
+    "0>2 from A port 50000",
+    "1>2 from B port 50000",
+    "2>0 reply for public 40001",
+    "2>1 reply for public 40002"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d7b",
+   "kind": "flow",
+   "title": "One webhook through a tunnel",
+   "data": [
+    "Payment service > Relay > Open tunnel > Agent > Local server"
    ]
   },
   {
    "note": "0.11",
    "key": "d9",
    "kind": "flow",
-   "title": "Path selection at a branch",
+   "title": "Why a quiet connection dies",
    "data": [
-    "Measure links > Classify traffic > Choose link > Fail over if needed"
+    "Open connection > Long quiet > Entry removed > Next send fails > Keepalive prevents it"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d8b",
+   "kind": "flow",
+   "title": "A demo that closes itself",
+   "data": [
+    "Run locally > Start tunnel with login > Share name > Demo > Stop agent"
    ]
   },
   {
    "note": "0.11",
    "key": "d10",
    "kind": "flow",
-   "title": "Control and forwarding in a switch",
+   "title": "The path of an outbound packet",
    "data": [
-    "Protocols learn routes > Tables written to chip > Packets forwarded in hardware"
+    "Packet arrives > Look up table > New entry and port > Rewrite header > Send out"
    ]
   },
   {
    "note": "0.11",
    "key": "d11",
    "kind": "cols",
-   "title": "Controller based and distributed",
+   "title": "Source and destination translation",
    "data": [
-    "Distributed routing: each switch decides; very resilient; known skills; harder to set global policy",
-    "Central controller: one view; easy policy; must be highly available; new failure mode"
+    "SNAT: changes the sender; used for going out; chosen automatically; hides private hosts",
+    "DNAT: changes the receiver; used for coming in; configured as a rule; publishes a service"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d9b",
+   "kind": "flow",
+   "title": "What a forwarding rule does",
+   "data": [
+    "Packet to public port > Match rule > Rewrite destination > Deliver > Rewrite reply"
    ]
   },
   {
    "note": "0.11",
    "key": "d12",
    "kind": "flow",
-   "title": "What the hash does",
+   "title": "What the simulation does on each packet",
    "data": [
-    "Five flow values > Hash > Number modulo paths > Chosen path"
+    "Outbound flow > Already mapped > Reuse port > Inbound port > Look up or drop"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d10b",
+   "kind": "flow",
+   "title": "Two copies make a relay",
+   "data": [
+    "Client to relay > Relay to server > Server to relay > Relay to client"
    ]
   },
   {
@@ -2733,20 +2559,40 @@
    "kind": "layers",
    "title": "How each failure shows up and what to do",
    "data": [
-    "Wrong change pushed to all switches: Wide outage; Stage changes, roll back",
-    "Large flow pinned to one path: Hot link; Spread or reschedule",
-    "Silent packet loss on one link: Random errors; Test each path actively",
-    "Controller unavailable: No changes possible; Keep forwarding independent",
-    "Shared duct for two links: Both fail together; Verify physical diversity"
+    "Idle entry removed: Errors after quiet periods; Keepalives or reconnect",
+    "Ports exhausted: New connections fail, old work; Pool connections, add addresses",
+    "Missing forwarding rule: Outside cannot connect; Add a narrow rule",
+    "Too wide forwarding: Unexpected exposure; Remove or restrict it",
+    "Two layers of translation: Inbound never works; Use a relay or public address"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d11b",
+   "kind": "flow",
+   "title": "Testing the path from inside to outside",
+   "data": [
+    "Local request > Home network request > Router rule > Outside request"
    ]
   },
   {
    "note": "0.11",
    "key": "d14f",
-   "kind": "flow",
-   "title": "Operating a fabric from intended state",
+   "kind": "cols",
+   "title": "When a direct path works and when it needs help",
    "data": [
-    "State the intent > Generate device settings > Apply by tool > Measure the switches > Alert on change"
+    "Direct path: both translators keep one public port; peers learn it from a helper; traffic flows peer to peer",
+    "Relay path: a translator picks a new port each time; the direct try fails; a TURN relay carries the traffic"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "d12b",
+   "kind": "cols",
+   "title": "Port forwarding and a tunnel",
+   "data": [
+    "Forwarding: inbound port open; needs public address; you run the security",
+    "Tunnel: outbound only; works behind shared address; provider sits in the path"
    ]
   },
   {

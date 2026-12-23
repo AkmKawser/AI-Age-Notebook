@@ -1,0 +1,323 @@
+TITLE: 0.11 Data Centre and Carrier Networks: Spine-Leaf, ECMP, SDN, VXLAN, MPLS and SD-WAN
+SUB: Networking, Master. How very large networks are wired, scaled and joined across distance.
+## 1
+In real life: the services you use run in buildings holding thousands of servers, wired in regular patterns [1]. So it is hardware, run by software.
+A data centre network connects many machines inside a building. That is, it must carry huge traffic between servers, not only to and from the outside.
+The first problem is scale. For example, a tree of switches with one busy top device becomes a bottleneck when servers mostly talk to each other.
+The second problem is failure. In other words, with thousands of links some are always broken, and the network must not notice much.
+The third problem is distance, because companies need many sites and offices joined across networks that belong to carriers.
+The answers are regular fabrics with many equal paths, software control, virtual networks over the fabric and carrier techniques for long distance. By this I mean adding capacity by adding more identical parts.
+==Large networks grow sideways, by adding equal parts, not upwards with one bigger box.== That is, more paths give more capacity and more survival.
+Without this a single failure or a single busy device limits the whole site. With it, one failure removes only a small share of the capacity and the rest carries on.
+The cost is more devices and cables to manage, which pushes operators towards automation.
+@cols d1 | A tree and a fabric
+  Old tree: few big switches at the top; one path; upward scaling; failure hurts much
+  Spine-leaf fabric: many equal switches; many paths; add more; failure hurts a little
+  how: Read each row across the two columns.
+  desc: The left side depends on a few big devices. The right side shares load over many. First, equal paths are the key. Without it: the top device would be the limit. Takeaway: widen, do not stack.
+## 2
+Think of a road system in a city. That is, many ways between any two places.
+First, a single bridge over a river is a bottleneck. This is a tree network.
+Second, several parallel bridges share the cars. This is many equal paths.
+Third, each car keeps to one bridge for its whole trip so that a group stays in order. This is flow hashing.
+Fourth, a closed bridge only reduces the total capacity. This is graceful failure.
+For example, if one of four bridges closes, three quarters of the traffic capacity remains.
+In other words, spare width protects you and speeds you up at once.
+@seq d2 | Traffic choosing one of several paths
+  actors: Server; Leaf; Spines
+  0>1 send flow A
+  1>2 hash picks spine one
+  0>1 send flow B
+  1>2 hash picks spine two
+  how: Read from top to bottom.
+  desc: The first switch chooses a path by the flow. Each flow stays on its path. First, order stays within a flow. Without it: packets could arrive out of order. Takeaway: spread by flow.
+The analogy stops at one point. That is, two very large flows can hash onto the same path while another path is idle, so the sharing is statistical, not perfect.
+## 3
+Learn the terms first. That is, they name the parts of large networks.
+|Term|Plain meaning|Where|
+|Leaf switch|Connects the servers|Rack top|
+|Spine switch|Connects the leaves|Core of fabric|
+|East-west traffic|Server to server|Inside the site|
+|North-south traffic|In and out|To users|
+|Underlay|The physical routed network|Fabric|
+|Overlay|Virtual networks on top|Tenants|
+|Carrier|A company that sells long links|Between sites|
+An underlay is the real network that carries packets, and an overlay is a virtual one that runs inside it. For example, VXLAN is an overlay method.
+Oversubscription is the ratio of server capacity to upward capacity. In other words, 3 to 1 means the servers could ask for three times what the uplinks carry.
+## 4
+In real life: a standard, new data centre today uses a spine-leaf design with routing all the way to the rack [2].
+Why this matters so much: applications made of many services send far more traffic between servers than to users. That is, the fabric decides their speed and reliability.
+In a spine-leaf fabric every leaf switch connects to every spine switch. Any server reaches any other server in another rack through leaf, spine and leaf, so the distance is the same for everyone. Capacity grows by adding spines, and the number of racks grows with the number of ports on the spines. ==Every leaf to every spine gives many equal paths of the same length.== Equal cost multipath (ECMP) lets the switches use all these paths. It hashes each flow's addresses and ports to choose one. Large operators often run a routing protocol, commonly BGP, on these switches, so that a failed link simply removes paths.
+On top of this underlay, VXLAN builds virtual networks. It wraps an Ethernet frame inside UDP, with a 24-bit identifier that allows about 16 million segments. ==The overlay moves tenants around without touching the physical wiring.== A control method such as EVPN can tell the switches which addresses live where.
+Software-defined networking (SDN) separates the decisions from the forwarding: a controller computes the rules and the switches apply them. This lets one policy be written once and applied to many devices, which is the main reason large operators adopt it. It also makes mistakes spread faster.
+What this is NOT: a controller does not forward every packet itself. It sets up the rules and the switches do the work at speed.
+@layers d3 | The layers of a data centre network
+  Overlay: tenant networks; VXLAN
+  Control: routing; EVPN; controller
+  Underlay: spines; leaves
+  Physical: servers; cables
+  how: Read from top to bottom.
+  desc: Tenants see the top layer. The real packets travel the bottom two. First, each layer can change separately. Without it: moving a tenant would mean rewiring. Takeaway: separate the virtual from the real.
+@flow d4 | Server to server across the fabric
+  Server > Leaf > Spine > Leaf > Server
+  how: Read from left to right.
+  desc: Every cross-rack path has the same shape. The spine is only a middle step. First, predictable distance gives predictable delay. Without it: performance would depend on placement. Takeaway: same hops everywhere.
+* Leaf to every spine, ECMP over equal paths, overlays on a routed underlay.
+## 5
+Follow a link failure in the fabric. That is, see how little changes.
+Stage 1: a leaf has four uplinks to four spines.
+Stage 2: one link fails and the switches detect it.
+Stage 3: the routing protocol withdraws the paths through it.
+@flow d5 | Stages 1 to 3, detecting and withdrawing
+  Four paths > One link fails > Path withdrawn
+  how: Follow from left to right.
+  desc: Detection comes first. Then the failed path is removed. First, fast detection matters. Without it: traffic would keep entering a dead link. Takeaway: find and remove quickly.
+Stage 4: the flows that used it are hashed again onto the other three paths.
+Stage 5: an alert is raised and the cable is repaired later.
+Capacity falls by a quarter for that leaf, but connections mostly carry on after a brief pause. For example, a web request may be delayed for a moment and then finish.
+In other words, the design turns an outage into a small loss of capacity and a repair ticket.
+@flow d6 | Stages 4 and 5, rebalance and repair
+  Flows rehashed > Three paths carry all > Alert raised > Repair later
+  how: Read left to right.
+  desc: The fabric adapts without people. Repair happens at a calm time. First, spare capacity must exist. Without it: the other links would be overloaded. Takeaway: keep headroom for failure.
+## 6
+Network design depends on the level you work at. That is, match the questions to the level.
+|Design level|What matters|Example question|
+|Requirements|Traffic and availability|How much server-to-server traffic?|
+|High-level design|Sites and regions|How many and how joined?|
+|Fabric design (current focus)|Topology and ratios|How many spines and what oversubscription?|
+|Operations|Automation and telemetry|How are switches configured?|
+An application architect rarely designs spines, but should know placement matters. For example, two chatty services in one rack or zone respond faster than in two.
+==Keep spare capacity so that losing one part does not overload the rest.== That is, plan for the failure before it happens.
+Write down the failure you designed for.
+## 7
+These are the methods carriers and enterprises use across distance. That is, each has its own trade.
+|Method|What it does|Strength|Cost|
+|MPLS|Forwards by short labels|Predictable paths|Carrier contract|
+|VPN over Internet|Encrypted tunnel|Cheap and quick|Variable quality|
+|SD-WAN|Software chooses among links|Uses several links well|Vendor system|
+|Dedicated fibre|A private line|Full control|High cost|
+|Segment routing|Path listed in the packet|Simpler core state|Newer skills|
+MPLS stands for multiprotocol label switching. That is, a router looks at a short label instead of the full address, and the label decides the path.
+SD-WAN means software-defined wide area network. In other words, a controller steers each kind of traffic over the best available link, for example voice over the steadiest one.
+@layers d7 | Ways to join sites
+  Carrier service: MPLS
+  Internet: encrypted VPN
+  Both together: SD-WAN
+  Own lines: dedicated fibre
+  how: Read from top to bottom.
+  desc: Each row trades cost for control. Many firms mix rows. First, mixing gives resilience. Without it: one carrier fault could isolate a site. Takeaway: use two different paths.
+@photo p1 | A real network switch with its cables
+  switch
+  how: Follow each cable from a port.
+  desc: In a fabric, switches like this connect servers to leaf switches and on to the spines. First, tidy labelled cabling speeds repairs. Without it: finding a failed link would take hours. Takeaway: the physical layer still matters.
+## 8
+Calculate an oversubscription ratio. That is, a common design sum.
+|Word you need|Meaning in this example|
+|Downlink|Port towards servers|
+|Uplink|Port towards spines|
+Step 1: a leaf has 48 server ports of 25 gigabits each.
+Step 2: the total towards servers is 1200 gigabits per second.
+Step 3: it has 6 uplinks of 100 gigabits, which is 600 gigabits per second.
+Step 4: the ratio is 1200 to 600, or 2 to 1.
+Step 5: with one spine gone, five uplinks give 500 gigabits and the ratio rises to 2.4 to 1. ==Always work the ratio with one device failed.== That is the number users feel on a bad day.
+For example, six spines lose only a sixth of capacity on a failure, while two spines lose a half.
+A ratio of 1 to 1 costs much more and suits few workloads, so choose by the traffic you measure.
+@seq d8 | Working the ratio
+  actors: Engineer; Leaf; Spines
+  0>1 add up server ports
+  0>2 add up uplinks
+  0>2 remove one spine and recalculate
+  how: Read from top to bottom.
+  desc: Downward capacity is compared with upward capacity. The failure case is checked too. First, the failed case is the real test. Without it: the design looks better than it is. Takeaway: size for the bad day.
+## 9
+A company joins its head office to branches. That is, a choice of links and software.
+|Word you need|Meaning in this example|
+|Branch|A smaller office|
+|Path selection|Choosing which link carries traffic|
+Step 1: each branch has a business Internet line and a mobile backup.
+Step 2: SD-WAN devices at each site build encrypted tunnels over both.
+Step 3: voice calls prefer the link with low delay and loss.
+Step 4: large backups use whatever capacity is left.
+Step 5: when the main line fails, calls move to the mobile link.
+What to notice: First, the software measures each link and decides; that is, policy replaces manual routes. Second, two links only help if they fail separately, for example not sharing the same cable duct. Third, mobile data may be limited and priced by volume; in other words, block large transfers on the backup.
+Without it: a single line failure stops the branch. With it: the office keeps working at reduced quality.
+@flow d9 | Path selection at a branch
+  Measure links > Classify traffic > Choose link > Fail over if needed
+  how: Read from left to right.
+  desc: The device watches quality and follows policy. A failure moves traffic. First, policy describes intent. Without it: every change would be a manual route. Takeaway: state what each kind of traffic needs.
+## 10
+You meet these patterns again and again. That is, know the symptoms.
+|Symptom|Likely cause|Test|
+|One link full, others idle|Big flows hashed together|Per-link counters|
+|Small requests fine, large stall|Overlay size limit|Check packet size settings|
+|Slow only across racks|Uplink congestion|Look at queues and drops|
+|Bursts cause loss|Many senders to one receiver|Watch switch buffers|
+|One site unreachable|Carrier or routing fault|Test a second path|
+Many senders answering one receiver at once is called incast. For example, a query to many servers brings their replies together and overflows one port.
+In other words, the average load can look fine while short bursts lose packets.
+Measure at short intervals when bursts are suspected. A minute average can hide a burst that lasts a few milliseconds.
+## 11
+Under the hood, switches forward with special chips. That is, speed comes from hardware tables.
+First, a switch keeps tables of routes and addresses in fast memory inside its forwarding chip.
+Second, a packet is matched and sent in well under a microsecond in typical devices.
+Third, those tables have a fixed size, so very large flat networks run out of room.
+Fourth, buffers on the chip are small compared with server memory.
+Fifth, the control processor handles protocols and is far slower than the forwarding chip.
+==The forwarding hardware is fast but its tables and buffers are limited.== That is, design choices such as routing to the rack keep the tables small.
+For example, summarising addresses per rack means a spine stores a few entries instead of every server.
+@flow d10 | Control and forwarding in a switch
+  Protocols learn routes > Tables written to chip > Packets forwarded in hardware
+  how: Read from left to right.
+  desc: Slow software builds the tables. Fast hardware uses them. First, separate speeds need separate parts. Without it: every packet would wait for software. Takeaway: decide slowly, forward fast.
+@cols d11 | Controller based and distributed
+  Distributed routing: each switch decides; very resilient; known skills; harder to set global policy
+  Central controller: one view; easy policy; must be highly available; new failure mode
+  how: Compare the two columns.
+  desc: Both are used in real fabrics. Many mix them. First, the controller must not be a single point of failure. Without it: its loss would freeze changes. Takeaway: keep forwarding working without it.
+## 12
+A small program picks a path for a flow the way equal cost multipath does. That is, it shows the hashing idea only.
+```
+# ecmp_demo.py
+import hashlib
+
+def pick_path(flow, paths):
+    key = "|".join(str(x) for x in flow).encode()
+    digest = hashlib.sha256(key).digest()
+    return paths[int.from_bytes(digest[:4], "big") % len(paths)]
+
+spines = ["spine1", "spine2", "spine3", "spine4"]
+flow = ("10.0.1.5", "10.0.2.9", 51000, 443, "tcp")
+print(pick_path(flow, spines) == pick_path(flow, spines))
+print(pick_path(flow, spines) in spines)
+```
+Lines 4 to 7: the five values of a flow are hashed to choose one path.
+Lines 9 to 12: the same flow always chooses the same path.
+Using it: run python ecmp_demo.py. It prints True twice. Real chips use simpler and faster hash functions, and many can rebalance when paths change.
+@flow d12 | What the hash does
+  Five flow values > Hash > Number modulo paths > Chosen path
+  how: Read from left to right.
+  desc: The same input gives the same path. Different flows spread. First, order is preserved per flow. Without it: packets would be split over paths. Takeaway: deterministic choice keeps order.
+## 13
+Large networks fail in their own ways. That is, design and operate against them.
+|What goes wrong|What you see|Safe reaction|
+|Wrong change pushed to all switches|Wide outage|Stage changes, roll back|
+|Large flow pinned to one path|Hot link|Spread or reschedule|
+|Silent packet loss on one link|Random errors|Test each path actively|
+|Controller unavailable|No changes possible|Keep forwarding independent|
+|Shared duct for two links|Both fail together|Verify physical diversity|
+==An automated change can break everything as fast as it can fix everything.== That is, apply changes to a few devices, check and only then continue.
+A grey failure, where a link loses a small share of packets while looking healthy, is harder than a full cut. In other words, active probes that send test traffic find what status lights miss.
+A guard can force changes to go in small groups.
+```
+# test_rollout.py
+def waves(devices, size):
+    return [devices[i:i + size] for i in range(0, len(devices), size)]
+
+plan = waves(["s1", "s2", "s3", "s4", "s5"], 2)
+assert plan == [["s1", "s2"], ["s3", "s4"], ["s5"]]
+assert all(len(w) <= 2 for w in plan)
+assert waves([], 2) == []
+print("changes go in small waves")
+```
+The last assertion is an edge case: no devices means no waves. In a real tool you would also stop the rollout when a check fails after a wave, and never put all devices of one role in the same wave. Keep the plan visible to everyone on call.
+@layers d13f | How each failure shows up and what to do
+  Wrong change pushed to all switches: Wide outage; Stage changes, roll back
+  Large flow pinned to one path: Hot link; Spread or reschedule
+  Silent packet loss on one link: Random errors; Test each path actively
+  Controller unavailable: No changes possible; Keep forwarding independent
+  Shared duct for two links: Both fail together; Verify physical diversity
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, wrong change pushed to all switches shows as "wide outage", so the safe reaction is "stage changes, roll back". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+Keep a drawing of the fabric that matches reality. For example, a wrong port label can send an engineer to the healthy link during an outage.
+## 14
+Operating at this scale depends on automation and measurement. That is, no one can configure thousands of devices by hand.
+Keep the intended configuration in version control and generate each device's settings from it. For example, a leaf's addresses come from its rack number, not from someone's memory.
+Stream measurements from the switches, such as counters and queue depth, and alert on change rather than only on failure.
+Test the design under failure: remove a spine on purpose in a controlled window and watch traffic and applications.
+==Intent, automation and telemetry belong together.== That is, state what should be true, apply it by tool and check that it is true.
+Document the physical layout with labels, so that a person on site can find the right port at once.
+Plan growth before the fabric is full, because adding a rack is easy while adding a spine layer later needs more care. Keep spare ports and address space for it, and review the plan each year. A fabric that runs out of ports forces a hurried redesign at the worst time, when demand is high and nobody has room to experiment.
+@flow d14f | Operating a fabric from intended state
+  State the intent > Generate device settings > Apply by tool > Measure the switches > Alert on change
+  how: Follow the arrows from intent to alert.
+  desc: This is the operating loop. First, write what should be true. Second, generate each device's settings. Third, apply them by tool. Fourth, collect counters. Fifth, alert when something changes. Without it: thousands of devices drift apart. Takeaway: state, apply and check.
+## 15
+The fabric design follows a 1953 idea by Charles Clos for telephone switching. That is, many small switches can act as one large one. The name Clos network honours Charles Clos, who described the design in 1953 [3]. A 2008 paper brought it to data centres [4]. MPLS followed a different path in 2001 [6], and VXLAN was published in 2014 [5].
+|Year|What happened|Who or source|
+|1953|Clos network described|C. Clos, Bell Labs|
+|2001|MPLS architecture standardised|RFC 3031|
+|2008|Fat-tree for data centres proposed|Al-Fares and others|
+|2014|VXLAN published|RFC 7348|
+Large web companies adopted routed fabrics to keep growing with ordinary switches. In other words, scale came from design and software more than from special hardware.
+Please verify dates in the listed sources before quoting them, and read the original papers where you can.
+## 16
+Some problems only show at large size. That is, expect them.
+|Failure|Why it happens|How you notice|What helps|
+|Incast loss|Many replies at once|Short latency spikes|Pace requests, bigger buffers|
+|Hash polarisation|Same hash at each layer|Uneven links|Vary hash seeds|
+|Table exhaustion|Too many addresses|New routes rejected|Summarise|
+|Correlated failure|Shared power or software|Many devices at once|Diversify|
+|Slow convergence|Large updates|Brief black holes|Tune timers, keep it simple|
+Hash polarisation happens when every layer makes the same choice, so later paths go unused. First, check per-link load. Second, vary the seed. Third, retest. Fourth, keep watching. Change one setting at a time and compare the counters before and after, so that you know whether the change helped or only moved the load elsewhere.
+## 17
+Beginners assume wrong things about large networks. That is, check yourself.
+|Mistake|Why it happens|What is true|
+|More bandwidth fixes all|It sounds right|Bursts and hashing still bite|
+|ECMP balances perfectly|Name suggests it|It balances flows, not bytes|
+|Overlay has no cost|It is virtual|Headers and lookups cost|
+|SDN means no routers|New word|Forwarding still happens|
+|Two links are diverse|Two contracts|They may share a duct|
+The last mistake is found too late. For example, a digger can cut two "separate" lines that run in the same trench.
+In other words, ask the supplier for the physical route. Ask again after the supplier changes their network, because a route that was separate last year may not be separate now. Do it now.
+## 18
+Related terms are often mixed up. That is, compare them.
+|Term|What it is|Difference|
+|LAN|Network in one place|Short distance|
+|WAN|Network across distance|Carriers involved|
+|Fabric|Regular switch design|Inside a data centre|
+|Overlay|Virtual network|Rides on another|
+|SD-WAN|Software control of WAN links|For sites|
+SDN and SD-WAN share the idea of central control but aim at different places. That is, one mainly shapes networks inside and across a data centre, and the other the links between sites.
+Say which one you mean in a design discussion. People often use either word loosely, so confirm it early. Then continue. Move on.
+## 19
+Choose by scale and by what failure costs. That is, do not build a fabric for two racks.
+|Need|Choice|Price|
+|A few servers|A pair of switches|Limited growth|
+|Many racks|Spine-leaf with ECMP|More devices|
+|Many tenants|Overlay on routed underlay|Complexity|
+|Branch offices|SD-WAN or VPN|Vendor or setup cost|
+|Strict quality between sites|MPLS or private line|High price|
+The sensible default is the simplest design that survives one failure and can grow. In other words, redundancy first, features later.
+Using a cloud provider moves most of this work to them, which suits most teams.
+Review the choice as the site grows. Record the reason for it.
+## 20
+Interviewers test whether you can scale a network. That is, explain the shape and the failure.
+|Question|Answer|
+|Why spine-leaf?|Equal short paths, easy growth|
+|What does ECMP do?|Uses equal paths by flow|
+|Why routing to the rack?|Small failure areas and tables|
+|What is VXLAN for?|Many virtual networks over IP|
+|What is SDN?|Control separated from forwarding|
+A strong answer gives numbers: ports, uplinks and the ratio with one device failed.
+Also name what you would monitor and how you would change the network safely, in small steps with a rollback.
+Be honest about what a provider would manage for you and what you would still own, such as placement and failure planning.
+## 21
+Test your memory. That is, cover the right column and answer.
+|Question|Answer|
+|What connects every leaf?|Every spine|
+|What keeps one flow in order?|Hashing it to one path|
+|How many VXLAN segments?|About 16 million|
+|What is incast?|Many senders overwhelm one port|
+|What does MPLS forward by?|Labels|
+|What must diverse links avoid?|Sharing the same physical route|
+If one answer was hard, reread step 4. In other words, draw a fabric with two spines and four leaves and trace a path.
+As a practice task, change the number of spines in the ratio example and predict the failure-case ratio before calculating it. Then explain the result to someone else in plain words.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] L. A. Barroso, U. Hölzle and P. Ranganathan, The Datacenter as a Computer, 3rd edition, 2018.
+- [2] P. Lapukhov, A. Premji and J. Mitchell, RFC 7938, Use of BGP for Routing in Large-Scale Data Centers, 2016.
+- [3] C. Clos, A Study of Non-Blocking Switching Networks, Bell System Technical Journal, 1953.
+- [4] M. Al-Fares, A. Loukissas and A. Vahdat, A Scalable, Commodity Data Center Network Architecture, ACM SIGCOMM, 2008.
+- [5] M. Mahalingam and others, RFC 7348, VXLAN, 2014.
+- [6] E. Rosen, A. Viswanathan and R. Callon, RFC 3031, Multiprotocol Label Switching Architecture, 2001.
