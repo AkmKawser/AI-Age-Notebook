@@ -6612,3 +6612,11 @@ This file records the chronological session log of all user requests, architectu
 **Agentic log:** Added `engine/scripts/note_learning.py` with tests, hooked it into `watch_rules_gate.py`, added Rule 118, wrote the learning list for note 0.0.4 and ran a second AI as beginner reviewer. 0.0.4 passed the old gate and fails the new one: Presentation and Session not explained, main picture incomplete, 19 of 24 review answers passed.
 
 **Agent response:** Built and pushed. Note 0.0.4 is not rewritten yet.
+
+## 2026-12-24 — Networking outline reordered and renumbered
+
+**User instruction (Bengali):** the networking order in the index is wrong and the same notes seem to appear several times; create the whole networking outline again with correct serial numbers, and bring notes of the same kind into one note; organize the whole thing first.
+
+**Agentic log:** Compared the 51 note sources and the Drive folder (no identical file copies; several topics split over two to four notes). Rewrote the Networking rows of the live Master Outline as 0.1 to 0.38 in learning order; 10 rows hold 23 notes marked "Written, merge due". Refreshed the local Word copy, added `networking/order.json` and updated `check_index_sync.py`. The 0.0.4 rewrite is paused, because it now merges with old 0.7 as new 0.4.
+
+**Agent response:** Outline done and verified. Merging the notes, the new numbers inside the documents and file names, and the Networking overview catalog are not done yet.
