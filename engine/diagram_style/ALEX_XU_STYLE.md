@@ -132,3 +132,9 @@ Stored icons (36), each also a file in `engine/diagram_style/icons/`: app, bits,
 
 ## Coverage
 Figures were read in the Drive viewer across all fifteen design chapters. Not every page was opened one by one; open the book again if a figure you need is not described here.
+
+## Picture size (Rule 116)
+
+A picture is exactly as big as its content. Crop it to what is drawn, with a very small margin. No empty
+band is allowed above, below or beside the figure, and a picture is never padded to reach a width.
+

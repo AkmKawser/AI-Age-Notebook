@@ -24,7 +24,7 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from alex_xu_diagrams import wrap_svg  # noqa: E402
-from watch_diagram_overlap import approve  # noqa: E402
+from watch_diagram_overlap import approve, check, crop  # noqa: E402
 
 INK, INDIGO, BLUE = "1E293B", "302E82", "1D4ED8"
 LEADS = (r"In real life:|Why this matters so much:|What this is NOT:|Without it:|With it:|Takeaway:|Caution:|"
@@ -189,7 +189,7 @@ class Note:
         p = self.doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.keep_with_next = True
-        width = min(500.0, 282.0 * w / h)
+        width = min(500.0, 282.0 * w / h, 0.65 * w)  # the last limit stops a small figure being blown up
         p.add_run().add_picture(str(png), width=Pt(width))
         if credit:
             line = self.doc.add_paragraph()
@@ -216,7 +216,9 @@ def build(mod, out: Path) -> Path:
             page.set_viewport_size({"width": w, "height": h})
             page.set_content(f"<body style='margin:0'>{wrap_svg(body, w, h)}</body>")
             pngs[key] = (out / f"{key}.png", w, h)
-            page.screenshot(path=str(pngs[key][0]))
+            found = check(page)  # Rule 115: measured on the full canvas
+            w, h = crop(page, body, pngs[key][0])  # Rule 116: the picture is as big as its content
+            pngs[key] = (pngs[key][0], w, h)
             if '<image ' not in body:  # flat drawings: a palette PNG stays sharp and small
                 from PIL import Image
                 Image.open(pngs[key][0]).convert('RGB').quantize(256, dither=Image.Dither.NONE).save(pngs[key][0], optimize=True)
@@ -225,7 +227,7 @@ def build(mod, out: Path) -> Path:
                 jpg = out / f'{key}.jpg'
                 Image.open(pngs[key][0]).convert('RGB').save(jpg, quality=88)
                 pngs[key] = (jpg, w, h)
-            approve(page, pngs[key][0], f"{mod.FILE} {key}")  # Rule 115: recheck every drawing
+            approve(found, pngs[key][0], f"{mod.FILE} {key}")
             bar = "#" * (20 * i // total)
             print(f"[{bar:-<20}] {i}/{total} {key}")
         browser.close()

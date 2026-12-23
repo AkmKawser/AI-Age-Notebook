@@ -54,6 +54,58 @@ def check(page):
     return page.evaluate(JS)
 
 
+BLANK_LIMIT = 0.025  # widest white border allowed on any side, as a share of the picture width
+
+
+def ink_box(image):
+    """(left, top, right, bottom) of everything that is not white, or None for an empty picture."""
+    from PIL import Image, ImageChops
+
+    rgb = image.convert("RGB")
+    diff = ImageChops.difference(rgb, Image.new("RGB", rgb.size, "white")).convert("L")
+    return diff.point(lambda v: 255 if v > 8 else 0).getbbox()
+
+
+def blank_border(data) -> str:
+    """Rule 116: the picture must be as big as what is drawn in it."""
+    from PIL import Image
+
+    image = Image.open(data)
+    box = ink_box(image)
+    if not box:
+        return "the picture is empty"
+    w, h = image.size
+    widest = max(box[0], box[1], w - box[2], h - box[3])
+    return f"{widest}px of blank border in a {w}x{h} picture" if widest > BLANK_LIMIT * w else ""
+
+
+def crop(page, body_svg: str, path: Path, pixels_wide: int = 3840):
+    """Screenshot only what is drawn. Returns the (width, height) of that area in drawing units.
+
+    The page already shows the drawing on its full canvas. It is measured, then drawn again with
+    the viewBox set to the inked area, so the picture stays sharp and has no empty bands.
+    """
+    import io
+
+    from PIL import Image
+
+    full = Image.open(io.BytesIO(page.screenshot()))
+    scale = full.width / page.viewport_size["width"]
+    left, top, right, bottom = (v / scale for v in ink_box(full))
+    pad = (right - left) * 0.012
+    left, top, right, bottom = left - pad, top - pad, right + pad, bottom + pad
+    w, h = right - left, bottom - top
+    ratio = page.evaluate("() => window.devicePixelRatio")
+    css_w = pixels_wide / ratio
+    css_h = css_w * h / w
+    page.set_viewport_size({"width": round(css_w), "height": max(1, round(css_h))})
+    page.evaluate("""([box, w, h]) => { const s = document.querySelector('svg');
+        s.setAttribute('viewBox', box); s.setAttribute('width', w); s.setAttribute('height', h); }""",
+                  [f"{left} {top} {w} {h}", css_w, css_h])
+    page.screenshot(path=str(path))
+    return w, h
+
+
 def version() -> str:
     """A changed checker cancels every earlier pass."""
     return hashlib.sha256(Path(__file__).read_text(encoding="utf-8").encode()).hexdigest()[:12]
@@ -66,9 +118,10 @@ def ledger() -> dict:
         return {}
 
 
-def approve(page, png: Path, name: str) -> None:
-    """Call with the drawing still on the page, after its picture file is final. Raises on any defect."""
-    found = check(page)
+def approve(found: list, png: Path, name: str) -> None:
+    """Call with the result of check() once the picture file is final. Raises on any defect."""
+    if png.suffix.lower() == ".png" and (border := blank_border(png)):
+        found = [*found, border]
     if found:
         raise AssertionError(f"Rule 115: diagram {name} failed the check: {found}")
     data = ledger()
@@ -78,14 +131,20 @@ def approve(page, png: Path, name: str) -> None:
 
 
 def verify_docx(path: Path) -> list[str]:
-    """Used by the rules gate: every PNG in the file must have passed the current checker."""
+    """Used by the rules gate: every PNG must have passed the current checker and carry no blank border."""
+    import io
+
     passed, now = ledger(), version()
     with zipfile.ZipFile(path) as z:
         bad = [n.split("/")[-1] for n in z.namelist()
                if n.startswith("word/media/") and n.lower().endswith(".png")
                and passed.get(hashlib.sha256(z.read(n)).hexdigest()) != now]
-    return [f"Rule 115: {len(bad)} drawing(s) never passed the diagram check ({', '.join(bad[:5])}); "
-            "build the note again so each diagram is measured"] if bad else []
+        wide = [f"{n.split('/')[-1]}: {b}" for n in z.namelist()
+                if n.startswith("word/media/") and n.lower().endswith((".png", ".jpg", ".jpeg"))
+                and (b := blank_border(io.BytesIO(z.read(n))))]
+    out = [f"Rule 115: {len(bad)} drawing(s) never passed the diagram check ({', '.join(bad[:5])}); "
+           "build the note again so each diagram is measured"] if bad else []
+    return out + ([f"Rule 116: {len(wide)} picture(s) bigger than their content ({'; '.join(wide[:3])})"] if wide else [])
 
 
 def run(notes: list[Path]) -> int:
