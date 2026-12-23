@@ -39,6 +39,8 @@ Learn these words first [1] [2] [3]. That is, the capture shows them.
 |Keep-alive comment|A line that only keeps the path open|A line starting with a colon|
 Chunked encoding is used by HTTP/1.1 when the length is not known in advance. In other words, each piece states its own size [3].
 HTTP/2 does not use chunks. For example, it sends the body in DATA frames instead.
+SSE (Server-Sent Events) is the short name used for this kind of stream.
+Read these words as layers: HTTP carries the chunks, and the chunks carry the event lines.
 ## 4
 In real life: the program on the server writes text into a buffer, and nothing leaves the machine until that buffer is sent [2].
 Why this matters so much: streaming bugs are almost always about timing. A capture is the only view that records when each byte moved.
@@ -63,6 +65,9 @@ What this is NOT: it is not two way, unlike a WebSocket. It also does not guaran
   2>0 missed events, then new ones
   how: Read from top to bottom.
   desc: The response stays open while events flow. A break leads to a new request that names the last event. First, recovery needs an identifier. Without it: events in the gap are lost. Takeaway: number your events.
+It helps to remember that the server never knows what the page has really shown. That is, a write can succeed while the event still waits in some buffer on the way.
+So measure where the bytes are. For example, compare the time of the write with the time of the packet and the time on screen.
+Those three times tell you which part to look at.
 ## 5
 We grow one live order tracker. That is, each stage exposes a new timing fault.
 Stage 1: the server sends events on a developer's laptop and they appear instantly.
@@ -247,6 +252,7 @@ The idea was specified as part of HTML, and the feature is used through the Even
 |2022|HTTP/1.1 refreshed|RFC 9112 [3]|
 The word stream is borrowed from flowing water. That is, the data arrives continuously and not all at once.
 Please verify dates in the listed sources before quoting them. For example, the living HTML standard changes over time.
+The name server-sent events became a W3C recommendation in 2015, and it says who sends.
 ## 16
 When streams fail, many users notice together. That is, the screens stop updating.
 |Failure|Blast radius|How you notice|Recovery|
@@ -256,6 +262,7 @@ When streams fail, many users notice together. That is, the screens stop updatin
 |Connection limit hit|New viewers|Cannot connect|Add capacity|
 First, check whether connections are open. Second, check whether heartbeats arrive. Third, check whether events arrive. Fourth, compare times at both ends.
 A quiet stream is not proof of health. For example, send a heartbeat so that silence means something.
+Practise a server restart and watch what the clients do.
 ## 17
 Beginners expect a stream to behave like a normal request. That is, check these.
 |Mistake|Why it happens|What is true|
@@ -267,6 +274,7 @@ Beginners expect a stream to behave like a normal request. That is, check these.
 The third mistake loses data silently. For example, the page looks alive but has missed an update.
 In other words, give each event an id and honour the header.
 Also set headers that stop caching of the stream. That is, a cached stream makes no sense.
+Test each of these once on purpose.
 ## 18
 Several ways deliver updates to a browser. That is, compare them.
 |Term|How it works|Difference|
@@ -278,6 +286,7 @@ Several ways deliver updates to a browser. That is, compare them.
 They suit different needs. For example, a slow changing figure is fine with polling.
 In other words, do not choose a stream when a refresh every minute is enough.
 The capture method in this note applies to all of them. That is, look at times and sizes.
+Write down the delay each one gives.
 ## 19
 Choose by direction, rate and reach. That is, start with the message flow.
 |Situation|Good choice|Price|
@@ -288,6 +297,7 @@ Choose by direction, rate and reach. That is, start with the message flow.
 |Huge audience|Gateway plus broker|More parts|
 A sensible default for one way updates is server-sent events with heartbeats and ids. In other words, small effort covers the common case.
 Test it through the same proxies as production. That is, a laptop test is not enough.
+Then record the chosen heartbeat interval and keep it shorter than the shortest timeout on the path.
 ## 20
 Interviewers use this to test your sense of long connections. That is, explain what keeps them working.
 |Question|Answer|
@@ -298,6 +308,7 @@ Interviewers use this to test your sense of long connections. That is, explain w
 |One way or two way?|One way|
 A strong answer mentions measuring at both ends. For example, compare send and arrival times.
 Then say how you would scale. That is, a gateway tier with a broker behind it.
+If asked about HTTP/2, say that many streams can share one connection. In other words, the per site limit matters much less.
 ## 21
 Test your memory. That is, cover the right column and answer.
 |Question|Answer|
@@ -308,6 +319,7 @@ Test your memory. That is, cover the right column and answer.
 |What does a burst suggest?|Something is buffering|
 If an answer was hard, reread step 4. In other words, draw the path and mark each place that can hold bytes.
 As practice, run the parser and remove one blank line from the input. Then explain the result.
+Then open the network panel on a site with live updates and find the long request that never finishes.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
 - [1] WHATWG HTML Living Standard, Server-sent events.
