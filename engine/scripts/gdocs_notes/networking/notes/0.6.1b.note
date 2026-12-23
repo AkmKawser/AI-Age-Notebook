@@ -40,6 +40,7 @@ Learn these words first [1] [2]. That is, the capture uses them.
 |Batch|One piece of a result|First 101 documents|
 BSON (a binary form of JSON) stores each field with its type and length [3]. In other words, it can be read without guessing.
 A round trip is a message out and its reply back. For example, five small queries in a row cost five of them.
+Keep the driver and the protocol apart: the driver is code, and the protocol is the agreement it follows.
 ## 4
 In real life: the driver keeps a pool of open connections in your program's memory, plus extra ones to watch the servers [2].
 Why this matters so much: the database's own timing does not include everything you wait for. The wire shows the rest.
@@ -65,6 +66,9 @@ What this is NOT: reading the wire is not a replacement for database profiling. 
   0>1 get more
   how: Read from top to bottom.
   desc: Setup comes first, then the query and its follow ups. First, the query is the fifth message and not the first. Without it: nobody would know who is asking. Takeaway: setup is paid before any data.
+It helps to split the time you wait into parts: opening, proving identity, sending, working inside the server and returning rows. That is, only one part is measured by the database itself.
+The rest is journey and setup. For example, a slow link makes every part except the server work longer.
+A capture puts a time on each message. In other words, the gaps between messages show who was waiting for whom.
 ## 5
 We grow one profile page from slow to fast. That is, each stage is found by looking at the messages.
 Stage 1: the page creates a new database client for every request.
@@ -165,6 +169,7 @@ One message can span many packets. For example, the tool reassembles them before
   Read length > Collect that many bytes > Parse header > Parse sections > Next message
   how: Read from left to right.
   desc: The first field says how much to read. First, framing is added by the protocol and not by TCP. Without it: two messages would run together. Takeaway: every binary protocol needs framing.
+Larger values are split across several packets by TCP, and the tool joins them again before display.
 ## 12
 This program builds and reads a message header of this shape. That is, four small numbers.
 ```
@@ -219,6 +224,8 @@ The first assert is the important one: three ids must not become three commands.
   Count connections opened > Count commands > Check reply sizes > Check round trip time
   how: Read from left to right.
   desc: Each count points to its own fix. First, this avoids blaming the database blindly. Without it: you would add indexes for a network problem. Takeaway: count before tuning.
+Fix one of these at a time and capture again to confirm it.
+Note the counts before and after, so that the gain is visible.
 ## 14
 Large systems hide and manage these messages with extra layers. That is, the protocol becomes infrastructure.
 First, proxies that understand the protocol can pool connections from many application copies.
@@ -243,6 +250,7 @@ BSON is short for binary JSON, so the name tells you the idea [3].
 |2024|Current driver specifications maintained openly|MongoDB|
 The word cursor comes from the Latin for runner: it marks where you are in a list. For example, a text cursor does the same on your screen.
 Please verify dates and defaults in the listed sources before quoting them. That is, versions change behaviour.
+The name BSON was chosen for the binary form, and MongoDB was released publicly in 2009.
 ## 16
 Failures at this layer affect every query. That is, the path to the data is shared.
 |Failure|Blast radius|How you notice|Recovery|
@@ -252,6 +260,8 @@ Failures at this layer affect every query. That is, the path to the data is shar
 |Certificate expiry|All encrypted clients|Handshake errors|Renew|
 First, check whether connections open at all. Second, check authentication. Third, check command timing. Fourth, check reply sizes.
 Keep the driver's own event logging ready. For example, it reports when connections open and close.
+Practise a primary change in a test system first.
+Write down what the application did.
 ## 17
 Beginners assume the driver is free. That is, check these.
 |Mistake|Why it happens|What is true|
@@ -263,6 +273,7 @@ Beginners assume the driver is free. That is, check these.
 The second mistake hides in reports. For example, a large result can need hundreds of fetches.
 In other words, watch the number of exchanges and not only the query time.
 Also never share a capture without checking it. That is, documents inside may hold personal data.
+Review a capture with a second person, because an odd pattern is easy to miss alone.
 ## 18
 Several tools look at database behaviour. That is, compare them.
 |Term|What it shows|Difference|
@@ -274,6 +285,7 @@ Several tools look at database behaviour. That is, compare them.
 Start with the driver's monitoring, because it needs no special rights. For example, it can print each command and its duration.
 In other words, capture packets when the program's own view is not enough.
 Use the explain plan when the server itself is slow. That is, it shows whether an index was used.
+Together they cover the server, the program and the path.
 ## 19
 Choose the tool by where you think the time goes. That is, start with a guess and test it.
 |Suspicion|Good choice|Price|
@@ -284,6 +296,7 @@ Choose the tool by where you think the time goes. That is, start with a guess an
 |Distance|Ping and round trip count|Very little|
 A sensible default is to log command durations in the application. In other words, you see trouble without capturing anything.
 Delete captures when the question is answered. That is, do not build a second copy of your data.
+Then repeat the same measurement after the fix, under the same conditions, so that you can trust the difference.
 ## 20
 Interviewers use this to test what happens below the library. That is, describe the messages.
 |Question|Answer|
@@ -294,6 +307,7 @@ Interviewers use this to test what happens below the library. That is, describe 
 |How do you read encrypted traffic?|With a session key log|
 A strong answer counts round trips. For example, a hundred small queries at five milliseconds each cost half a second.
 Then offer the fix. That is, one query for many ids.
+If asked how you would prove it, describe the capture and the count. In other words, show evidence rather than opinion.
 ## 21
 Test your memory. That is, cover the right column and answer.
 |Question|Answer|
@@ -304,6 +318,8 @@ Test your memory. That is, cover the right column and answer.
 |What should be shared in a program?|The client object|
 If an answer was hard, reread step 4. In other words, draw the messages of one first query.
 As practice, turn on your driver's command logging and load one page. Then count the commands.
+Then list which of your services talk to a database, and check that each one shares a single client.
+Then fix any that do not.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
 - [1] MongoDB Manual, Wire Protocol.
