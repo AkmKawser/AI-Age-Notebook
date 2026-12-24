@@ -15,7 +15,7 @@ Four helpers solve this. DHCP hands out settings, the default gateway leads out 
 ## 2
 Think of your first day in a large office building. That is, you arrive knowing your own name and nothing else.
 First, the reception desk gives you a desk number, a floor plan and the name of the exit door. This is DHCP: you asked, and a set of settings came back for a limited time.
-Second, you need to give a file to the person at desk 14, but you do not know their face. You call out, "Who sits at desk 14?" and one person raises a hand. This is ARP.
+Second, you need to give a file to the person at desk 12, but you do not know their face. You call out, "Who sits at desk 12?" and one person raises a hand. This is ARP.
 Third, to send a letter to another city, you do not walk there. You drop it at the mail room by the exit. This is the default gateway.
 Fourth, when a letter cannot be delivered, it comes back with a stamp that says why. This is ICMP.
 For example, "no such address" and "travelled too long" are two different stamps. In other words, the reason helps you decide what to fix.
@@ -42,7 +42,7 @@ Learn these words first, since every network fault report uses them [2]. That is
 |traceroute|Tool that lists the routers on a path|tracert on Windows|
 A broadcast is a frame sent to every device on the local network. For example, a new machine uses one because it does not yet know where the server is.
 TTL means time to live. In other words, it is a counter that each router lowers by one, so that a lost packet cannot circle for ever.
-A lease is a loan with an end date. That is, the address is yours only until the time runs out or is renewed.
+A lease is a loan with an end date. That is, the address is yours until the time runs out, unless you renew it.
 ## 4
 Official definition of DHCP (RFC 2131, abstract): "The Dynamic Host Configuration Protocol (DHCP) provides a framework for passing configuration information to hosts on a TCPIP network." [9]
 That is, it is the agreed way for a machine to be told its settings, such as its address.
@@ -60,7 +60,7 @@ In real life: your phone does all of this within a second or two of joining Wi-F
 Why this matters so much: most "the network is down" problems are really one of these four helpers failing. If you can name which one, you can fix it. That is, each helper leaves its own trace.
 DHCP works in four messages, often called DORA. The client broadcasts a Discover. A server replies with an Offer of an address. The client broadcasts a Request for that offer. The server sends an Acknowledgement [3]. ==DHCP has four steps: Discover, Offer, Request and Acknowledge.== The request is broadcast so that other servers learn their offer was not chosen.
 DHCP runs over UDP. The server listens on port 67 and the client on port 68. The answer contains the address, the subnet mask, the gateway, the DNS servers and the lease time. In other words, one exchange gives everything needed to start.
-The client renews before the lease ends. At half of the lease it asks the same server, and near the end it asks any server. If no server ever answers, many systems give themselves a link-local address starting with 169.254 [4]. ==An address starting with 169.254 means that no DHCP server answered.==
+The client renews before the lease ends. At half of the lease it asks the same server, and near the end it asks any server. If no server ever answers, many systems give themselves a link-local address starting with 169.254 [4]. ==An address starting with 169.254 means that the device got no offer from a DHCP server.==
 ARP maps an IPv4 address to a MAC address on the local link [5]. The sender broadcasts "who has this address?", the owner answers directly, and both store the pair in a cache for a few minutes. ==ARP only works inside one local network, because routers do not forward its broadcasts.==
 The default gateway is simply a router whose address is in your own block. For a destination outside the block, you use ARP to find the gateway's MAC address and send the frame there. The IP destination stays that of the far server.
 ICMP is carried inside IP and reports problems and tests reachability [6]. Echo request and echo reply are used by ping. Destination unreachable says that a packet could not be delivered. Time exceeded says that the hop limit reached zero.
@@ -74,11 +74,8 @@ What this is NOT: ARP and DHCP have no built-in proof of identity. Any device on
   1>0 Acknowledge with lease
   how: Read the four arrows from top to bottom.
   desc: The client has no address, so it shouts. A server offers one. The client accepts in public. The server confirms with all settings. First, the offer is not yet yours. Second, the acknowledgement makes it official. Without it: every address would be typed by hand. Takeaway: ask, offered, choose, confirmed.
-@seq d4 | ARP finding a neighbour
-  actors: Laptop; Printer; Gateway
-  0>1 who has 192.168.1.1? (broadcast)
-  0>2 who has 192.168.1.1? (broadcast)
-  2>0 I do, my MAC is aa:bb
+@flow d4 | ARP finding a neighbour
+  Laptop broadcasts: who has 192.168.1.1? > Printer and gateway both hear it > Only the gateway replies > Laptop stores its MAC
   how: Read from top to bottom.
   desc: The question reaches every device on the link. Only the owner answers. The laptop stores the pair. First, the printer hears the question and stays silent. Without it: the laptop could not build the frame. Takeaway: everyone hears, only the owner replies.
 * DHCP gives settings, ARP finds the neighbour, the gateway leads out, ICMP reports back.
@@ -120,7 +117,7 @@ Servers with a role that others must find, such as a database, should have a sta
 A new machine needs settings, neighbours, a way out and a way to hear about failures. That is, eleven parts share four jobs [2].
 Here are the eleven parts in one table. That is, one look gives you the map before the details.
 |Part|What it is, in one full line|If it is missing or fails|
-|Static and dynamic assignment|Keep one address or borrow one|Servers move or all typing|
+|Static and dynamic assignment|Keep one address or borrow one|Server addresses change, or everything is typed by hand|
 |DHCP|Hands out the settings|No settings for newcomers|
 |DHCP lease|Time limit on a lent address|Pool fills with ghosts|
 |DHCP relay agent|Carries requests across subnets|Remote subnets get nothing|
@@ -135,12 +132,12 @@ Now come the parts one by one. That is, each gets the same order: job, how it wo
 ### Static and dynamic assignment
 Definition of the two allocation styles (RFC 2131, section 1): "In 'dynamic allocation', DHCP assigns an IP address to a client for a limited period of time (or until the client explicitly relinquishes the address)." [9]
 That is, a dynamic address is lent for a time, while a static address is typed in and stays.
-In simple words: a hotel room you borrow against a house number that is yours.
+In simple words: a borrowed hotel room, compared with a house number that stays yours.
 Its job: it decides whether a device keeps one address or receives one that may change.
 How it works: for a static address, a person types the address, mask, gateway and DNS server into the device. For a dynamic one, the device asks a DHCP server or gives itself one [12].
 Where you meet it: in the network settings of Windows, macOS and Linux, where you choose manual or automatic.
 Example: a printer is set to 192.168.1.10 by hand, while a visiting laptop receives 192.168.1.57 from the server.
-Without it: every device would need the same style, so servers would move or people would type hundreds of addresses.
+Without it: every device would have to use one style. If all were dynamic, server addresses could change. If all were static, people would type hundreds of addresses.
 Give a static address to devices that others must find: a DNS server, a web server, a network printer and the default gateway [12].
 Let end-user devices such as desktops, laptops and phones take dynamic addresses. That is, nothing breaks when their address changes.
 @photo h01p | A real server, a typical machine that keeps a static address
@@ -198,11 +195,11 @@ How it works: the client renews at half of the lease with the same server, and n
 Where you meet it: in the server's lease list and in the output of ipconfig /all.
 Example: Windows Server offers a default lease of eight days, which the administrator can make longer or shorter [12].
 Without it: addresses of devices that left would never return to the pool, and the pool would fill up.
-A lease is a loan with an end date. That is, the address is yours only until the time runs out or is renewed.
+Renewing asks the same server at half time. If that fails, the client rebinds near the end, which means it asks any server.
 Lease length is a trade. Short leases return addresses quickly, which suits a cafe. Long leases survive a short server outage, which suits an office.
 No real-world object: it is a method or a piece of software inside a device, so there is nothing to photograph. The two diagrams draw it.
 @flow h03a | The life of a lease
-  Discover > Bound > Renew at half time > Rebind near the end > Release or expire
+  Discover to Acknowledge > Bound > Renew at half time > If renew fails, ask any server > Release or expire
   how: Read from left to right.
   desc: The client gets an address and becomes bound. First, it renews early. Second, if that fails it asks any server. Without it: departed devices would keep addresses. Takeaway: renew early.
 @cols h03b | Short leases and long leases
@@ -243,11 +240,11 @@ Definition of IPv4 link-local addressing (RFC 3927, abstract): "This document de
 That is, with no server, a device gives itself an address that works only on its own local network.
 In simple words: guests who invent name tags because reception is closed, and can only talk inside the room.
 Its job: it lets devices talk locally when no DHCP server answers.
-How it works: the device picks an address from 169.254.0.1 to 169.254.255.254 with the mask 255.255.0.0 and checks that nobody else uses it [4].
+How it works: the device picks an address from 169.254.1.0 to 169.254.254.255 with the mask 255.255.0.0 and checks that nobody else uses it [4]. Windows documentation and the course describe the block as 169.254.0.1 to 169.254.255.254 [12].
 Where you meet it: in Windows it is called APIPA, automatic private IP addressing, and is on by default. Linux calls it link-local only [12].
 Example: in the course demo a Windows 10 machine with no reachable server shows 169.254.108.44 [12].
 Without it: devices with no server would have no address at all, not even for the local network.
-==An address starting with 169.254 means that no DHCP server answered.== Treat it as a symptom, not as a working setup.
+==An address starting with 169.254 means that the device got no offer from a DHCP server.== Treat it as a symptom, not as a working setup.
 Routers do not forward these addresses. That is, ten such computers on one switch can talk to each other but cannot reach the Internet.
 No real-world object: it is a method or a piece of software inside a device, so there is nothing to photograph. The two diagrams draw it.
 @flow h05a | How a device ends up with 169.254
@@ -275,11 +272,8 @@ In a capture of a ping to an unused address, 192.168.0.205, the computer repeats
   nic
   how: Each card like this has its own hardware address.
   desc: ARP finds the address of a card. First, the IP address names the machine. Second, the MAC address names the card. Without it: the frame would have no receiver. Takeaway: ARP links the two.
-@seq h06a | ARP finding a neighbour
-  actors: Computer 1; Printer; Computer 2
-  0>1 who has 192.168.1.115? (broadcast)
-  0>2 who has 192.168.1.115? (broadcast)
-  2>0 I do, my MAC is aa:bb
+@flow h06a | ARP finding a neighbour
+  Computer 1 broadcasts: who has 192.168.1.115? > Printer and computer 2 both hear it > Only computer 2 replies > Computer 1 stores its MAC
   how: Read from top to bottom.
   desc: The question reaches every device, and only the owner answers. First, the printer hears and stays silent. Second, computer 2 replies directly. Without it: the frame could not be built. Takeaway: all hear, one replies.
 @flow h06b | Choosing whose MAC to ask for
@@ -287,7 +281,7 @@ In a capture of a ping to an unused address, 192.168.0.205, the computer repeats
   how: Read from left to right.
   desc: The sender first compares the networks. First, a neighbour is asked directly. Second, a stranger goes through the gateway. Without it: the computer would ask for far machines in vain. Takeaway: ARP is local.
 ### ARP cache
-Definition of ARP cache validation (RFC 1122, section 2.3.2.1): "An implementation of the Address Resolution Protocol (ARP) [LINK:2] MUST provide a mechanism to flush out-of-date cache entries." [13]
+Definition of ARP cache validation (RFC 1122, section 2.3.2.1): "An implementation of the Address Resolution Protocol (ARP) ... MUST provide a mechanism to flush out-of-date cache entries." [13]
 That is, the saved answers must be thrown away when they become old.
 In simple words: a list of phone numbers that you cross out when they are stale.
 Its job: it remembers recent answers so that the computer does not ask for every packet.
@@ -384,7 +378,7 @@ Definition of traceroute (RFC 2151, section 3.4): "Traceroute is another common 
 That is, it shows the stops between your machine and the far one.
 In simple words: a list of the stations your train passes.
 Its job: it lists the routers on the way to a destination.
-How it works: it sends packets with a time to live of 1, then 2, then 3. Each router that drops one sends back time exceeded and so names itself.
+How it works: it sends packets with a time to live of 1, then 2, then 3. Each router that drops one sends back time exceeded and so names itself. It stops when the destination itself answers.
 Where you meet it: the command is traceroute on Linux and macOS, and tracert on Windows [12].
 Example: the course traces from California to baidu.com. It starts at the home router 192.168.0.1, and some routers on the way never answer [12].
 Without it: you would know that something is broken but not where.
@@ -418,6 +412,8 @@ Step 6: if a router cannot deliver it, an ICMP message returns to explain.
   1>0 address and gateway
   0>1 ARP for gateway
   1>0 router MAC address
+  0>1 DNS: where is the website?
+  1>0 website IP address
   0>2 first request through router
   how: Read from top to bottom.
   desc: The first two arrows give the laptop its settings. The next two find the router's hardware address. The last sends real data. First, only the last arrow is what the user wanted. Without it: the earlier steps have no purpose. Takeaway: setup first, data second.
@@ -428,7 +424,7 @@ A staff member says, "The internet is broken on my computer." That is, a vague r
 |169.254 address|Self-assigned, no DHCP|
 |ping|Are you there?|
 |DNS|Name to address lookup|
-Step 1: look at the address. It reads 169.254.10.5, so no DHCP server answered. The fault is at the start of the chain.
+Step 1: look at the address. It reads 169.254.10.5, so no offer arrived from a DHCP server. The fault is at the start of the chain.
 Step 2: check the cable and the switch port. The cable is loose, so reseat it. The machine then gets 192.168.1.40.
 Step 3: ping the gateway. A reply proves that the local network works.
 Step 4: ping an outside address. A reply proves that the path out works.
@@ -458,7 +454,7 @@ Third, a host can announce itself with a gratuitous ARP, which is an unrequested
 Fourth, the kernel creates ICMP messages itself. It answers echo requests, and it sends errors when it has no route or no listening service. Error messages quote the start of the failed packet, so the sender can match them.
 Routers limit how many ICMP messages they produce, to protect themselves. That is, missing hops in a traceroute often mean a router chose not to answer, not that it is broken.
 @flow d10 | The life of a DHCP lease
-  Discover > Bound > Renew at half time > Rebind near the end > Release or expire
+  Discover to Acknowledge > Bound > Renew at half time > If renew fails, ask any server > Release or expire
   how: Read from left to right.
   desc: The client gets an address and becomes bound. It renews with its server halfway through. If that fails, it asks any server. Finally it gives the address back or loses it. First, renewal happens long before expiry. Without it: addresses of departed devices would never return to the pool. Takeaway: a lease is renewed early.
 @cols d11 | What ping and traceroute each tell you
@@ -543,6 +539,7 @@ The second assertion is a useful negative case, since a working path must not be
   Two DHCP servers: Random wrong settings; Find and remove the rogue one
   Wrong gateway: Local works, outside fails; Correct the setting
   Duplicate address: Connection flaps; Find both and change one
+  ICMP blocked: ping fails, site works; Test the port instead
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
   desc: The left label of each row names a failure, and two cells follow it. First, find the symptom you see. Second, read the label of that row to find the cause. Third, apply the reaction. For example, dhcp server down shows as "169.254 address", so the safe reaction is "restart service, check relay". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
@@ -605,7 +602,7 @@ Keep both tables in mind when you debug a fault that follows a machine move.
 ## 19
 There are real choices to make when you design a network. That is, each has a price.
 |Choice|Gain|Price|Pick it when|
-|DHCP for servers|Central control|Address could change|Use reservations|
+|DHCP for servers|Central control|Address could change|You also set reservations|
 |Static servers|Predictable|Manual tracking|Few critical machines|
 |Short leases|Fast reuse|More traffic, less outage tolerance|Guest networks|
 |Long leases|Calm and resilient|Slow reuse|Stable offices|
@@ -619,7 +616,7 @@ Interviewers like to ask what happens when a computer joins a network. That is, 
 |What are the DHCP steps?|Discover, offer, request, acknowledge|
 |What does ARP do?|Finds the MAC for a local IP|
 |How does traceroute work?|Raises TTL and reads time exceeded replies|
-|What does a 169.254 address mean?|No DHCP server answered|
+|What does a 169.254 address mean?|No offer came from a DHCP server|
 |Do MAC addresses stay the same end to end?|No, they change at each hop|
 |Why might ping fail but the site load?|ICMP is filtered|
 A strong answer to "what happens when you open a website" starts here: settings from DHCP, name lookup with DNS, ARP for the gateway, then TCP and TLS, then HTTP.

@@ -1135,13 +1135,10 @@
   {
    "note": "0.10",
    "key": "d4",
-   "kind": "seq",
+   "kind": "flow",
    "title": "ARP finding a neighbour",
    "data": [
-    "actors: Laptop; Printer; Gateway",
-    "0>1 who has 192.168.1.1? (broadcast)",
-    "0>2 who has 192.168.1.1? (broadcast)",
-    "2>0 I do, my MAC is aa:bb"
+    "Laptop broadcasts: who has 192.168.1.1? > Printer and gateway both hear it > Only the gateway replies > Laptop stores its MAC"
    ]
   },
   {
@@ -1240,7 +1237,7 @@
    "kind": "flow",
    "title": "The life of a lease",
    "data": [
-    "Discover > Bound > Renew at half time > Rebind near the end > Release or expire"
+    "Discover to Acknowledge > Bound > Renew at half time > If renew fails, ask any server > Release or expire"
    ]
   },
   {
@@ -1316,13 +1313,10 @@
   {
    "note": "0.10",
    "key": "h06a",
-   "kind": "seq",
+   "kind": "flow",
    "title": "ARP finding a neighbour",
    "data": [
-    "actors: Computer 1; Printer; Computer 2",
-    "0>1 who has 192.168.1.115? (broadcast)",
-    "0>2 who has 192.168.1.115? (broadcast)",
-    "2>0 I do, my MAC is aa:bb"
+    "Computer 1 broadcasts: who has 192.168.1.115? > Printer and computer 2 both hear it > Only computer 2 replies > Computer 1 stores its MAC"
    ]
   },
   {
@@ -1458,6 +1452,8 @@
     "1>0 address and gateway",
     "0>1 ARP for gateway",
     "1>0 router MAC address",
+    "0>1 DNS: where is the website?",
+    "1>0 website IP address",
     "0>2 first request through router"
    ]
   },
@@ -1476,7 +1472,7 @@
    "kind": "flow",
    "title": "The life of a DHCP lease",
    "data": [
-    "Discover > Bound > Renew at half time > Rebind near the end > Release or expire"
+    "Discover to Acknowledge > Bound > Renew at half time > If renew fails, ask any server > Release or expire"
    ]
   },
   {
@@ -1508,7 +1504,8 @@
     "Address pool full: New devices fail, old ones work; Enlarge pool or shorten lease",
     "Two DHCP servers: Random wrong settings; Find and remove the rogue one",
     "Wrong gateway: Local works, outside fails; Correct the setting",
-    "Duplicate address: Connection flaps; Find both and change one"
+    "Duplicate address: Connection flaps; Find both and change one",
+    "ICMP blocked: ping fails, site works; Test the port instead"
    ]
   },
   {
