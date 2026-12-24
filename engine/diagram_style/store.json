@@ -5500,6 +5500,160 @@
    ]
   },
   {
+   "note": "0.34",
+   "key": "d1",
+   "kind": "cols",
+   "title": "A tree and a fabric",
+   "data": [
+    "Old tree: few big switches at the top; one path; upward scaling; failure hurts much",
+    "Spine-leaf fabric: many equal switches; many paths; add more; failure hurts a little"
+   ]
+  },
+  {
+   "note": "0.34",
+   "key": "d2",
+   "kind": "seq",
+   "title": "Traffic choosing one of several paths",
+   "data": [
+    "actors: Server; Leaf; Spines",
+    "0>1 send flow A",
+    "1>2 hash picks spine one",
+    "0>1 send flow B",
+    "1>2 hash picks spine two"
+   ]
+  },
+  {
+   "note": "0.34",
+   "key": "d3",
+   "kind": "layers",
+   "title": "The layers of a data centre network",
+   "data": [
+    "Overlay: tenant networks; VXLAN",
+    "Control: routing; EVPN; controller",
+    "Underlay: spines; leaves",
+    "Physical: servers; cables"
+   ]
+  },
+  {
+   "note": "0.34",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Server to server across the fabric",
+   "data": [
+    "Server > Leaf > Spine > Leaf > Server"
+   ]
+  },
+  {
+   "note": "0.34",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, detecting and withdrawing",
+   "data": [
+    "Four paths > One link fails > Path withdrawn"
+   ]
+  },
+  {
+   "note": "0.34",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, rebalance and repair",
+   "data": [
+    "Flows rehashed > Three paths carry all > Alert raised > Repair later"
+   ]
+  },
+  {
+   "note": "0.34",
+   "key": "d7",
+   "kind": "layers",
+   "title": "Ways to join sites",
+   "data": [
+    "Carrier service: MPLS",
+    "Internet: encrypted VPN",
+    "Both together: SD-WAN",
+    "Own lines: dedicated fibre"
+   ]
+  },
+  {
+   "note": "0.34",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real network switch with its cables",
+   "data": [
+    "switch"
+   ]
+  },
+  {
+   "note": "0.34",
+   "key": "d8",
+   "kind": "seq",
+   "title": "Working the ratio",
+   "data": [
+    "actors: Engineer; Leaf; Spines",
+    "0>1 add up server ports",
+    "0>2 add up uplinks",
+    "0>2 remove one spine and recalculate"
+   ]
+  },
+  {
+   "note": "0.34",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Path selection at a branch",
+   "data": [
+    "Measure links > Classify traffic > Choose link > Fail over if needed"
+   ]
+  },
+  {
+   "note": "0.34",
+   "key": "d10",
+   "kind": "flow",
+   "title": "Control and forwarding in a switch",
+   "data": [
+    "Protocols learn routes > Tables written to chip > Packets forwarded in hardware"
+   ]
+  },
+  {
+   "note": "0.34",
+   "key": "d11",
+   "kind": "cols",
+   "title": "Controller based and distributed",
+   "data": [
+    "Distributed routing: each switch decides; very resilient; known skills; harder to set global policy",
+    "Central controller: one view; easy policy; must be highly available; new failure mode"
+   ]
+  },
+  {
+   "note": "0.34",
+   "key": "d12",
+   "kind": "flow",
+   "title": "What the hash does",
+   "data": [
+    "Five flow values > Hash > Number modulo paths > Chosen path"
+   ]
+  },
+  {
+   "note": "0.34",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Wrong change pushed to all switches: Wide outage; Stage changes, roll back",
+    "Large flow pinned to one path: Hot link; Spread or reschedule",
+    "Silent packet loss on one link: Random errors; Test each path actively",
+    "Controller unavailable: No changes possible; Keep forwarding independent",
+    "Shared duct for two links: Both fail together; Verify physical diversity"
+   ]
+  },
+  {
+   "note": "0.34",
+   "key": "d14f",
+   "kind": "flow",
+   "title": "Operating a fabric from intended state",
+   "data": [
+    "State the intent > Generate device settings > Apply by tool > Measure the switches > Alert on change"
+   ]
+  },
+  {
    "note": "0.4.1",
    "key": "d1",
    "kind": "cols",
