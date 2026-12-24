@@ -35,7 +35,13 @@ def clean(value):
 def search(words, limit=6):
     query = {"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": limit,
              "gsrsearch": f"{words} filetype:bitmap", "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": 1280}
-    data = json.loads(get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(query)))
+    for wait in (0, 10, 20, 40):  # a busy server answers with "error", not with zero results
+        time.sleep(wait)
+        data = json.loads(get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(query)))
+        if "error" not in data:
+            break
+    else:
+        raise RuntimeError(f"search for '{words}' failed: {data['error'].get('info')}")
     for page in sorted(data.get("query", {}).get("pages", {}).values(), key=lambda p: p["index"]):
         info = page["imageinfo"][0]
         meta = info.get("extmetadata", {})
