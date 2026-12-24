@@ -6806,3 +6806,9 @@ This file records the chronological session log of all user requests, architectu
 **User (in Bengali):** the folder structure was wrong. Each note should have its own folder, named after the note, holding the note doc and its slides. Add this to the universal rules and scaffold the Networking folder.
 
 **Claude:** added Rule 126 (and updated Rule 125's slide location). In the Networking Drive folder, created 38 note folders and renamed `Slides - 0.4 Layered Models` to `0.4 Layered Models`, then moved all 39 note docs into their folders. `0.0 Networking - Overview` stayed where it is: the Drive connector is not allowed to move it.
+
+## Session 2026-12-25: Remove duplicate networking notes; chat logging
+
+**User:** "Remove them. You have the right to remove them. If you see there are some duplicate, just remove them." Then asked whether the chats are being saved, and said the chat file should update every time.
+
+**Claude:** compared the note sources and `networking/order.json`. Only `0.2.3 Socket Programming` was a duplicate (merged into `0.17 Sockets`); it and its folder went through `.trash` to Drive's trash. The notes that share a number (0.6, 0.8, 0.9, 0.10, 0.11) are different topics, so they were kept. Confirmed that every exchange is summarised in this file (Rule 1).
