@@ -1,0 +1,82 @@
+{
+ "note": "fc58afaa4ead189ffc5e76a417696049fac8a88041a2298cb10479be6101d718",
+ "date": "2026-12-24",
+ "reviewer": "Claude (beginner-role reviewer)",
+ "answers": [
+  {
+   "term": "DNS",
+   "ok": true,
+   "answer": "A shared, cached directory that turns names into records such as IP addresses. One copied file listing every machine could not keep up with growth, change and huge numbers of lookups."
+  },
+  {
+   "term": "Stub resolver",
+   "ok": true,
+   "answer": "A small client in my device that asks the recursive resolver one question and leaves the searching to it."
+  },
+  {
+   "term": "Recursive resolver",
+   "ok": true,
+   "answer": "Checks its cache; if the answer is not there it asks root, then TLD, then the authoritative server, caches the result for the TTL and returns it."
+  },
+  {
+   "term": "Root server",
+   "ok": true,
+   "answer": "It does not give the final address; it says where the servers for the ending, such as com, are."
+  },
+  {
+   "term": "TLD server",
+   "ok": true,
+   "answer": "It says which name servers are responsible for the domain, such as example.com."
+  },
+  {
+   "term": "Authoritative server",
+   "ok": true,
+   "answer": "It owns the answer: it holds the real records for the zone, while others only keep copies."
+  },
+  {
+   "term": "Cache",
+   "ok": true,
+   "answer": "In the browser, the operating system and the resolver. Lookups are faster and servers get less load, but old answers can remain until they expire."
+  },
+  {
+   "term": "TTL",
+   "ok": true,
+   "answer": "How many seconds an answer may be reused. The owner of the name sets it."
+  },
+  {
+   "term": "A record",
+   "ok": true,
+   "answer": "The IPv4 address of a name (AAAA holds IPv6)."
+  },
+  {
+   "term": "CNAME",
+   "ok": true,
+   "answer": "An alias pointing one name to another. It cannot sit beside other records at the same name, so not at the zone apex."
+  },
+  {
+   "term": "MX",
+   "ok": true,
+   "answer": "Names the mail servers that accept email for the domain."
+  },
+  {
+   "term": "Anycast",
+   "ok": true,
+   "answer": "One address announced from many places; Internet routing takes each user to a nearby one."
+  },
+  {
+   "term": "GeoDNS",
+   "ok": true,
+   "answer": "The name server looks at where the question comes from (usually the resolver) and returns a different address per region."
+  },
+  {
+   "term": "DNSSEC",
+   "ok": true,
+   "answer": "Signatures prove the data came from the zone owner and was not changed. It does not hide the question."
+  },
+  {
+   "term": "DoH",
+   "ok": true,
+   "answer": "Encrypts the path between device and resolver so others on the network cannot read the question; the resolver still sees it."
+  }
+ ]
+}
