@@ -1,0 +1,15 @@
+# What a beginner must learn from 0.30 (Rule 118); merge of old 0.6.2 and 0.6.2a
+FROM: Site Reliability Engineering, chapter on effective troubleshooting; Limoncelli, The Practice of System and Network Administration; RFC 5382; RFC 9293; PostgreSQL documentation on keep-alive settings; tcp(7)
+MAIN: dm
+Symptom | What is a symptom and how do you write it down? | both
+Scope | Why do you find the scope before you test? | both
+Recent change | Why do you ask what changed first? | both
+Isolation | How do you narrow a fault to one part? | both
+Halving | How does halving find a fault in few tests? | both
+Hypothesis | What makes a hypothesis useful? | both
+Root cause | How is the root cause different from the symptom? | both
+Workaround | What does a workaround do and not do? | both
+Rollback | What is a rollback and when do you prepare it? | both
+Verify | From whose side do you check the fix? | both
+Idle timeout | What does an idle timeout do to a quiet connection? | explain
+Keep-alive | How does keep-alive stop a quiet connection from being forgotten? | explain

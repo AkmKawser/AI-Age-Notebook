@@ -85,10 +85,10 @@
   "alex_xu_patterns.icon(kind, cx, cy, scale=1.0)": "One flat icon from ICONS, centred on (cx, cy).",
   "alex_xu_patterns.comparison_column(cx, top, width, height, icon_svg, heading, points)": "One side of a comparison: dashed cyan group, icon, bold heading lines, then short point lines.",
   "alex_xu_patterns.spokes(centre, spots, cut=82)": "Thin lines of a centre-and-parts figure; each line stops short of both icons.",
+  "alex_xu_patterns.gallery(path: pathlib.Path) -> None": "Draw one sample of every shape so the style can be checked by eye.",
   "alex_xu_patterns.arrow_head(x, y, dx, dy, color='#333333', s=9)": "A solid head whose tip is at x, y and which points along dx, dy (left, right, up or down).",
   "alex_xu_patterns.step_circle(x, y, n, color='#0F8F7E')": "A filled circle with a step number.",
-  "alex_xu_patterns.small_rack(cx, top)": "A small green server of four units, for a picture with little room.",
-  "alex_xu_patterns.gallery(path: pathlib.Path) -> None": "Draw one sample of every shape so the style can be checked by eye."
+  "alex_xu_patterns.small_rack(cx, top)": "A small green server of four units, for a picture with little room."
  },
  "diagrams": [
   {
@@ -5291,6 +5291,208 @@
     "At most once: sent one time; may be lost; lowest cost",
     "At least once: confirmed; may repeat; receiver tolerates copies",
     "Exactly once: extra exchange; no repeat on that link; highest cost"
+   ]
+  },
+  {
+   "note": "0.30",
+   "key": "d1",
+   "kind": "cols",
+   "title": "Random action and a method",
+   "data": [
+    "Random action: restart many things; change several at once; no notes; fault returns",
+    "Method: define the symptom; isolate the layer; one change at a time; record and prevent"
+   ]
+  },
+  {
+   "note": "0.30",
+   "key": "d2",
+   "kind": "seq",
+   "title": "Finding the broken part",
+   "data": [
+    "actors: Person; Lamp; Fuse box",
+    "0>1 is it only this lamp?",
+    "1>0 others work",
+    "0>1 try a new bulb",
+    "1>0 still dark",
+    "0>2 check the fuse"
+   ]
+  },
+  {
+   "note": "0.30",
+   "key": "dm",
+   "kind": "layers",
+   "title": "The troubleshooting method, step by step",
+   "data": [
+    "1 Describe: Symptom: what is seen; Timeline: since when",
+    "2 Scope: Scope: who is affected; Recent change: what is new",
+    "3 Search: Isolation: test by layer; Halving: test the middle",
+    "4 Explain: Hypothesis: one testable idea; Root cause: proven reason",
+    "5 Repair: Workaround: relief now; Rollback: way back",
+    "6 Learn: Verify: from the user's side; Review: action and owner"
+   ]
+  },
+  {
+   "note": "0.30",
+   "key": "d4",
+   "kind": "layers",
+   "title": "Layers to check from the bottom",
+   "data": [
+    "Link: cable; Wi-Fi; interface up",
+    "Address: IP; mask; gateway",
+    "Path: routes; firewall",
+    "Name: DNS answer",
+    "Service: port; certificate; application"
+   ]
+  },
+  {
+   "note": "0.30",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, from report to suspect",
+   "data": [
+    "Vague report > One region only > Recent routing change > Suspect provider path"
+   ]
+  },
+  {
+   "note": "0.30",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, confirm, fix and prevent",
+   "data": [
+    "Test from region > Contact provider > Move traffic > Verify users > Add alert"
+   ]
+  },
+  {
+   "note": "0.30",
+   "key": "d7",
+   "kind": "star",
+   "title": "What to write down first",
+   "data": [
+    "center: Incident note",
+    "leaves: Symptom; Scope; Start time; Recent changes; Actions taken; Result"
+   ]
+  },
+  {
+   "note": "0.30",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real router, the first device to check at home",
+   "data": [
+    "router"
+   ]
+  },
+  {
+   "note": "0.30",
+   "key": "d8",
+   "kind": "seq",
+   "title": "Four tests that narrow the fault",
+   "data": [
+    "actors: Laptop; Router; Internet",
+    "0>1 ping router: ok",
+    "0>2 ping public address: ok",
+    "0>2 look up name: fails",
+    "0>2 use other resolver: ok"
+   ]
+  },
+  {
+   "note": "0.30",
+   "key": "d20",
+   "kind": "flow",
+   "title": "The path from the application to the database",
+   "data": [
+    "Desktop application > Office router > Gateway with state table > Database server"
+   ]
+  },
+  {
+   "note": "0.30",
+   "key": "d21",
+   "kind": "seq",
+   "title": "The failure, step by step",
+   "data": [
+    "actors: Application; Gateway; Database",
+    "0>2 queries and replies",
+    "0>0 calculates for 90 minutes",
+    "1>1 removes the entry after 60 quiet minutes",
+    "0>1 next query",
+    "1>0 reset, or no answer at all"
+   ]
+  },
+  {
+   "note": "0.30",
+   "key": "d22",
+   "kind": "flow",
+   "title": "The repaired design",
+   "data": [
+    "Give back the connection > Calculate > Borrow and check > Query > Safe retry"
+   ]
+  },
+  {
+   "note": "0.30",
+   "key": "d9",
+   "kind": "flow",
+   "title": "Handling errors after a release",
+   "data": [
+    "Errors rise > Compare good and bad > Remove bad > Find missing rule > Add check"
+   ]
+  },
+  {
+   "note": "0.30",
+   "key": "d10",
+   "kind": "flow",
+   "title": "The chain behind one request",
+   "data": [
+    "Link > Address and route > Name > Port and handshake > Application > Its dependencies"
+   ]
+  },
+  {
+   "note": "0.30",
+   "key": "d11",
+   "kind": "cols",
+   "title": "Bottom up and top down",
+   "data": [
+    "Bottom up: start at cable and address; thorough; slower; good when unsure",
+    "Top down: start at the application error; fast when logs are clear; may miss low faults"
+   ]
+  },
+  {
+   "note": "0.30",
+   "key": "d12",
+   "kind": "flow",
+   "title": "What the search does",
+   "data": [
+    "Test the middle > Keep the failing half > Repeat > Find first break"
+   ]
+  },
+  {
+   "note": "0.30",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "Common failures and what to do",
+   "data": [
+    "Many changes at once: Nobody knows what helped; One change, note it",
+    "Fixing without evidence: Fault returns; Prove the cause first",
+    "Losing logs by restart: No evidence; Save logs first",
+    "No rollback plan: Change makes it worse; Plan undo before change",
+    "Everyone testing: Noise and load; One lead, clear tasks",
+    "Retry after a lost reply: Work saved twice; Check the job number first"
+   ]
+  },
+  {
+   "note": "0.30",
+   "key": "d14f",
+   "kind": "flow",
+   "title": "From incident to lasting change",
+   "data": [
+    "Incident > Blameless review > Action with owner and date > Share with teams > Check for repeats"
+   ]
+  },
+  {
+   "note": "0.30",
+   "key": "d23",
+   "kind": "flow",
+   "title": "Growing beyond held connections",
+   "data": [
+    "Settings and early return > Shared pooler > Queue of short jobs"
    ]
   },
   {
