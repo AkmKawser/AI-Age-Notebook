@@ -1,0 +1,792 @@
+{
+ "note": "d4de01853be2565c61a328e205bad52f10152241cc9bf50f4becbeefe2417c03",
+ "date": "2026-12-24",
+ "reviewer": "Claude beginner reviewer",
+ "answers": [
+  {
+   "term": "Wireless access point",
+   "ok": true,
+   "answer": "A layer 2 bridge that joins radio devices to the wired network. It is not a router; a router is still needed for the internet."
+  },
+  {
+   "term": "Antenna",
+   "ok": true,
+   "answer": "Omnidirectional sends all round (360 degrees), unidirectional sends one way. dBi is antenna strength against an ideal all-round antenna; higher reaches further."
+  },
+  {
+   "term": "SSID",
+   "ok": true,
+   "answer": "The network's name. Hiding it does not make the network safe; tools can still find it, and encryption is what protects."
+  },
+  {
+   "term": "Service set",
+   "ok": true,
+   "answer": "IBSS has no access point (ad hoc), BSS has one, ESS has several with the same SSID so users roam."
+  },
+  {
+   "term": "CSMA",
+   "ok": true,
+   "answer": "Listen; if busy wait a random time; if clear send RTS, get CTS, send data; with no CTS start again. Many networks use RTS/CTS only for larger frames."
+  },
+  {
+   "term": "Frequency band",
+   "ok": true,
+   "answer": "2.4 GHz reaches furthest and passes walls best but is crowded and slowest; 5 GHz is in between; 6 GHz is fastest, least crowded, shortest reach."
+  },
+  {
+   "term": "Wireless channel",
+   "ok": true,
+   "answer": "A slice of a band used by one network. On 2.4 GHz, 1, 6 and 11 do not overlap."
+  },
+  {
+   "term": "802.11 standard",
+   "ok": true,
+   "answer": "802.11n (Wi-Fi 4), ac (Wi-Fi 5), ax (Wi-Fi 6/6E), be (Wi-Fi 7)."
+  },
+  {
+   "term": "MIMO",
+   "ok": true,
+   "answer": "Several antennas at both ends send several streams. SU-MIMO serves one device at a time; MU-MIMO serves several at once."
+  },
+  {
+   "term": "Site survey",
+   "ok": true,
+   "answer": "Study blueprints, walk the building, measure with a survey tool and heat map, test temporary access points, choose placement, channels and antennas."
+  },
+  {
+   "term": "Wi-Fi security",
+   "ok": true,
+   "answer": "WPA3 or WPA2 with strong password, enterprise 802.1X for businesses, change admin password and default SSID, update firmware, limit signal spill."
+  },
+  {
+   "term": "Bluetooth",
+   "ok": true,
+   "answer": "Short-range personal area networks at 2.4 GHz: headsets, speakers, watches, cars, file transfer."
+  },
+  {
+   "term": "Z-Wave",
+   "ok": true,
+   "answer": "Low-power mesh radio for home automation: locks, bulbs, sensors, thermostats."
+  },
+  {
+   "term": "ANT+",
+   "ok": true,
+   "answer": "Low-power 2.4 GHz radio for health and fitness sensors such as heart rate monitors and power meters."
+  },
+  {
+   "term": "NFC",
+   "ok": true,
+   "answer": "About 4 cm (1.6 in); mainly tap to pay."
+  },
+  {
+   "term": "Infrared",
+   "ok": true,
+   "answer": "A clear line of sight, within about 30 feet."
+  },
+  {
+   "term": "RFID",
+   "ok": true,
+   "answer": "A reader's electromagnetic field wakes a tag, which sends back its stored number, with no line of sight needed."
+  },
+  {
+   "term": "Base station",
+   "ok": true,
+   "answer": "Radio equipment on a mast that serves a cell, schedules who sends when and passes traffic to the core."
+  },
+  {
+   "term": "Handover",
+   "ok": true,
+   "answer": "Moving an active call or data session to another cell without dropping it; the network decides."
+  },
+  {
+   "term": "SIM",
+   "ok": true,
+   "answer": "The subscriber identity (IMSI) and a secret key, so the network can verify the subscriber without the key being sent."
+  },
+  {
+   "term": "Core network",
+   "ok": true,
+   "answer": "Checks identity, gives IP addresses, tracks location and passes traffic to the Internet."
+  },
+  {
+   "term": "Internet of Things",
+   "ok": true,
+   "answer": "Computing and networking built into everyday objects."
+  },
+  {
+   "term": "Ad hoc",
+   "ok": true,
+   "answer": "Devices talk directly with no access point (IBSS)."
+  },
+  {
+   "term": "Channel bonding",
+   "ok": true,
+   "answer": "Joins adjacent channels into a wider, faster one (40, 80, 160, 320 MHz), leaving fewer separate channels."
+  },
+  {
+   "term": "Point-to-point",
+   "ok": true,
+   "answer": "To join exactly two places, such as two buildings, where cabling is hard or costly."
+  },
+  {
+   "term": "802.1X",
+   "ok": true,
+   "answer": "Central per-user authentication through a server, so one user can be removed without changing a shared password."
+  },
+  {
+   "term": "MAC filtering",
+   "ok": true,
+   "answer": "Only listed hardware addresses are admitted; addresses can be copied, so it is weak."
+  },
+  {
+   "term": "WPA3",
+   "ok": true,
+   "answer": "WEP (and WPA) can be cracked in minutes. WPA2/WPA3 are current; WPA3 uses SAE, resisting offline guessing."
+  },
+  {
+   "term": "RTS",
+   "ok": true,
+   "answer": "Request to send and clear to send: the device asks, the access point grants, others hear the grant and wait."
+  },
+  {
+   "term": "Heat map",
+   "ok": true,
+   "answer": "A floor plan coloured by signal strength; green is good, darker is worse."
+  },
+  {
+   "term": "S1",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S2",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S3",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S4",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S5",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S6",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S7",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S8",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S9",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S10",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S11",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S12",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S13",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S14",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S15",
+   "ok": true,
+   "answer": "Yes, though Diagram 11 draws no buildings or rooftops, only labelled clouds and gear icons."
+  },
+  {
+   "term": "S16",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S17",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S18",
+   "ok": true,
+   "answer": "Yes: Diagram 9 and its text show an access point cabled to a switch and serving a phone, laptop and tablet by radio; the wired devices behind the switch are not drawn."
+  },
+  {
+   "term": "S19",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S20",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S21",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S22",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S23",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S24",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S25",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S26",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S27",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S28",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S29",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S30",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S31",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S32",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S33",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S34",
+   "ok": true,
+   "answer": "Yes: Diagram 18 shows two access points joined to a switch, router and Internet, and its description says both carry the same name."
+  },
+  {
+   "term": "S35",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S36",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S37",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S38",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S39",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S40",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S41",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S42",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S43",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S44",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S45",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S46",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S47",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S48",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S49",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S50",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S51",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S52",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S53",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S54",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S55",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S56",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S57",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S58",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S59",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S60",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S61",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S62",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S63",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S64",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S65",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S66",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S67",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S68",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S69",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S70",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S71",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S72",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S73",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S74",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S75",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S76",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S77",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S78",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S79",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S80",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S81",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S82",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S83",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S84",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S85",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S86",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S87",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S88",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S89",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S90",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S91",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S92",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S93",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S94",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S95",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S96",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S97",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S98",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S99",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S100",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S101",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S102",
+   "ok": true,
+   "answer": "Yes: the router admin pages offer WEP, WPA or WPA2 personal and enterprise; choose the newest your devices support, never WEP. Enterprise mode checks each user against a central server."
+  },
+  {
+   "term": "S103",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S104",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S105",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S106",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S107",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S108",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S109",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S110",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S111",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S112",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S113",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S114",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S115",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S116",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S117",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S118",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S119",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S120",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S121",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S122",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S123",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S124",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S125",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S126",
+   "ok": true,
+   "answer": "Yes, the note teaches this."
+  },
+  {
+   "term": "S127",
+   "ok": true,
+   "answer": "Yes: Diagram 66 shows a server, switch, PC 1 to PC 4, an access point cabled to the switch and a laptop joined to the access point."
+  }
+ ]
+}
