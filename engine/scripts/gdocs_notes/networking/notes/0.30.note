@@ -33,7 +33,7 @@ In other words, a good search rules things out until only one remains.
   desc: The scope is checked first. Then the cheapest part. Then the next. First, each answer removes suspects. Without it: you would buy a new lamp for a blown fuse. Takeaway: rule out in order.
 The analogy stops at one point. That is, network faults can be intermittent, so a fault may hide while you test.
 ## 3
-Learn these words first, since incident reports use them [1]. That is, they structure the story.
+Learn these words first, since incident reports use them [1]. That is, they structure the story. The same words help you to ask a colleague for help.
 |Word|Plain meaning|Example|
 |Symptom|What is seen|Page does not load|
 |Scope|Who and what is affected|One office|
