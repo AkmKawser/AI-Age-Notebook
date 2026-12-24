@@ -6741,3 +6741,11 @@ This file records the chronological session log of all user requests, architectu
 **Agentic Log**: Removed the text highlighter from all 174 Yes cells and gave those table cells a light green background in the Master Index Google Doc; refreshed the local .docx and checked it (174 filled, 0 highlighted); updated Rule 123.
 
 **Agent Response**: Highlighter removed; the 174 cells are now filled green online and offline.
+
+## Session: universal rule for green System Design cells (2026-12-24)
+
+**User Request / Prompt** (Bengali): add a universal rule for this, and every topic added from now on must follow this system.
+
+**Agentic Log**: Extended Rule 123 to cover every newly added topic; added a check to check_index_sync.py for empty values, Yes cells that are not green and green Domain-specific cells; tested on the real index (no Rule 123 problems) and on a deliberately broken copy (both flagged).
+
+**Agent Response**: The rule is added and checked automatically.
