@@ -6725,3 +6725,11 @@ This file records the chronological session log of all user requests, architectu
 **Agentic Log**: Highlighted every Yes cell of the System Design? column green in the Master Index Google Doc (174 cells; 112 Domain-specific untouched); refreshed the local .docx from the Doc and checked it.
 
 **Agent Response**: 174 system design topics are now highlighted green online and offline.
+
+## Session: Networking note 0.11 rewritten and published (2026-12-24)
+
+**User Request / Prompt**: "Yes, write 0.11"
+
+**Agentic Log**: Rewrote 0.11 NAT, Port Forwarding and Tunnels with one section for each of 11 parts, official definitions, real photos and full course coverage. Two second-AI reviews (52/55, then 55/55); quality gate passed. Uploaded to Drive, relinked Master Index row 1.0.11, refreshed the local index, moved the old cloud copy to .trash and trashed it. Added the green-highlight line to Rule 123.
+
+**Agent Response**: 0.11 is published and linked in the index.
