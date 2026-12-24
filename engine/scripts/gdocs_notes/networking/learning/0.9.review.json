@@ -1,0 +1,137 @@
+{
+ "note": "572633a4b2e7202a1dfeab13dbcd06bd9d060811d622a0262080bc14b60f5911",
+ "date": "2026-12-24",
+ "reviewer": "Claude beginner reviewer",
+ "answers": [
+  {
+   "term": "Version",
+   "ok": true,
+   "answer": "Which header format is used, so the receiver knows the rules for reading the rest: 4 for IPv4, 6 for IPv6."
+  },
+  {
+   "term": "Header length",
+   "ok": true,
+   "answer": "The header can grow with options, so it states its length in 4-byte words to show where the data begins (5 = 20 bytes, up to 15 = 60)."
+  },
+  {
+   "term": "DSCP and ECN",
+   "ok": true,
+   "answer": "Six DSCP bits request a treatment such as priority (networks may ignore it). Two ECN bits let a router signal it is busy without dropping the packet, so the sender can slow down."
+  },
+  {
+   "term": "Total length",
+   "ok": true,
+   "answer": "The whole IP packet in bytes, header plus data, not the Ethernet header or trailer."
+  },
+  {
+   "term": "Identification",
+   "ok": true,
+   "answer": "All fragments of one original packet carry the same number; the receiver also checks source, destination and protocol."
+  },
+  {
+   "term": "Flags",
+   "ok": true,
+   "answer": "DF forbids splitting (the router drops and reports instead). MF means more fragments follow; the last one has it clear."
+  },
+  {
+   "term": "Fragment offset",
+   "ok": true,
+   "answer": "The offset times 8 gives the byte position in the original data; the destination orders pieces by it and MF marks the end."
+  },
+  {
+   "term": "Time to live",
+   "ok": true,
+   "answer": "The router drops the packet and may send an ICMP time exceeded message to the sender."
+  },
+  {
+   "term": "Protocol",
+   "ok": true,
+   "answer": "What is inside the data, so it goes to the right handler: 1 ICMP, 6 TCP, 17 UDP."
+  },
+  {
+   "term": "Header checksum",
+   "ok": true,
+   "answer": "Only the IP header, not the data. Each router checks and recalculates it."
+  },
+  {
+   "term": "Source address",
+   "ok": true,
+   "answer": "Tells the receiver where to send the reply. NAT may rewrite it, and it can be forged."
+  },
+  {
+   "term": "Destination address",
+   "ok": true,
+   "answer": "Every router on the path reads it to pick the next hop by longest matching prefix."
+  },
+  {
+   "term": "Options",
+   "ok": true,
+   "answer": "Only when a rare extra feature is used, such as Record Route; then the header length is above 5. Up to 40 bytes."
+  },
+  {
+   "term": "MTU",
+   "ok": true,
+   "answer": "The largest IP packet, header included, that one link can carry; 1500 bytes on Ethernet."
+  },
+  {
+   "term": "Fragment",
+   "ok": true,
+   "answer": "Cutting a packet into smaller ones when it exceeds the next link's MTU and DF is clear. Only the destination host rebuilds it."
+  },
+  {
+   "term": "Connectionless",
+   "ok": true,
+   "answer": "Each packet is sent without setting up a connection, and IP does not check arrival, resend or keep order; TCP does that."
+  },
+  {
+   "term": "ICMP",
+   "ok": true,
+   "answer": "ICMP, the Internet Control Message Protocol."
+  },
+  {
+   "term": "MSS",
+   "ok": true,
+   "answer": "MSS is only the TCP data per segment (commonly 1460); MTU is the whole IP packet including headers (1500)."
+  },
+  {
+   "term": "Path MTU discovery",
+   "ok": true,
+   "answer": "It sends with DF set; a router with a smaller link drops the packet and returns ICMP fragmentation needed with the MTU, and the sender lowers its size. If warnings are blocked, it probes with growing sizes."
+  },
+  {
+   "term": "S1",
+   "ok": true,
+   "answer": "Yes: IP works at the network layer, gives logical addresses and lets routers carry packets."
+  },
+  {
+   "term": "S2",
+   "ok": true,
+   "answer": "Yes: section 7 and Diagram 8 show switched networks joined by routers ('switched' is not defined)."
+  },
+  {
+   "term": "S3",
+   "ok": true,
+   "answer": "Yes, section 7."
+  },
+  {
+   "term": "S4",
+   "ok": true,
+   "answer": "Yes: each packet travels alone and two packets of one file may take two paths (Diagram 32)."
+  },
+  {
+   "term": "S5",
+   "ok": true,
+   "answer": "Yes: IP does not resend or order; TCP does it."
+  },
+  {
+   "term": "S6",
+   "ok": true,
+   "answer": "Yes: IP is the moving truck that carries the boxes and does nothing else."
+  },
+  {
+   "term": "S7",
+   "ok": true,
+   "answer": "Yes, mainly through Diagram 8: PC on LAN 1, router, Internet, router, web server on LAN 2."
+  }
+ ]
+}
