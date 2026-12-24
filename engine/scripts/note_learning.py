@@ -210,6 +210,8 @@ def part_errors(docx: Path, must: Path) -> list[str]:
         if not section:
             errors.append(f"Rule 120: step 7 has no Heading 3 section for '{part}'")
             continue
+        if not any(t.startswith(("Image credit:", "No real-world object:")) for t in section["paras"]):
+            errors.append(f"Rule 122: section '{part}' has no real photo and no 'No real-world object:' line")
         missing = [label for label in spec["each"]
                    if not any(t.startswith(label + ":") for t in section["paras"])]
         if missing:

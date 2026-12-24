@@ -105,6 +105,10 @@ must = root / "learning" / "9.9.must"
 must.write_text(PART_LIST, encoding="utf-8")
 p = " ".join(L.part_errors(f, must))
 assert "lacks: Its job" in p and "needs 1" in p and "needs 150" in p, p
+assert "Rule 122" in p, p
+d.add_paragraph("No real-world object: a session is only software.")
+d.save(f)
+assert "Rule 122" not in " ".join(L.part_errors(f, must))
 
 # Rule 121: a course list needs a checklist; every source file and point must be there
 course = LIST.replace("a textbook chapter", "a Udemy course")
