@@ -6620,3 +6620,11 @@ This file records the chronological session log of all user requests, architectu
 **Agentic log:** Compared the 51 note sources and the Drive folder (no identical file copies; several topics split over two to four notes). Rewrote the Networking rows of the live Master Outline as 0.1 to 0.38 in learning order; 10 rows hold 23 notes marked "Written, merge due". Refreshed the local Word copy, added `networking/order.json` and updated `check_index_sync.py`. The 0.0.4 rewrite is paused, because it now merges with old 0.7 as new 0.4.
 
 **Agent response:** Outline done and verified. Merging the notes, the new numbers inside the documents and file names, and the Networking overview catalog are not done yet.
+
+## 2026-12-24 — Networking notes merged: 23 old notes into 10
+
+**User instruction:** "Yes, merge them". Also (Bengali) the OSI Model note must contain everything the instructor of the Udemy course says about it, including how data flows, with the same diagrams.
+
+**Agentic log:** Wrote 10 merged notes (0.4, 0.11, 0.17, 0.18, 0.20, 0.23, 0.27, 0.28, 0.29, 0.30). Put the course section on the OSI model into 0.4 in own words, with the diagrams redrawn and credited. All 10 passed the gate and the beginner review (Rule 118). Uploaded them, relinked the 10 Master Outline rows, moved 22 old copies to .trash and then Drive trash. Kept "0.2.3 Socket Programming" because it has a yellow highlight its source does not have, so it may be the user's own mark.
+
+**Agent response:** Done. Still open: the decision on the kept 0.2.3 copy, new numbers inside the other 28 notes and their titles, and the Networking overview catalog.

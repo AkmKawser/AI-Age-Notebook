@@ -80,6 +80,8 @@ def find_problems(path: Path, note_codes: list[str], order: list[dict] | None = 
         return [f"{Path(path).name}: missing, unreadable, or has no outline table"]
     order = load_order() if order is None else order
     placed = [code for entry in order for code in entry["old"]]
+    # a merged note's own file carries the new number, not one of the old codes
+    placed += [entry["new"] for entry in order if entry.get("merged")]
     problems = [f"{code}: note is not in order.json" for code in note_codes if code not in placed]
     for entry in order:
         new = entry["new"]
