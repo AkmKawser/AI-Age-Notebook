@@ -197,7 +197,7 @@ Without it: programs would have no agreed way to ask a server for anything. For 
 Official definition of the Presentation Layer (ITU-T X.200, clause 7.2.2.1): "The Presentation Layer provides for the representation of information that application-entities either communicate or refer to in their communication." [13]
 That is, it decides how information is written down, so both ends read it the same way. An application-entity is the part of a program that takes part in the communication.
 In simple words: it is the translator who also packs and locks the parcel.
-Its job: the Presentation layer makes sure that data sent by one application layer can be read by the application layer of another [10]. It does three things: character code conversion, compression, and encryption with decryption.
+Its job: the Presentation layer gets the form of information right. It makes sure that data sent by one application layer can be read by the application layer of another [10]. It does three things: character code conversion, compression, and encryption with decryption.
 Character code conversion decides which numbers stand for which letters. Compression makes the data smaller, so it crosses the network faster. Encryption hides the data on the way down, and decryption makes it readable again on the way up.
 The data here: it is still called data. Its form changes, but no network header is added at this layer.
 ==The form you can read is not the form that crosses the network.== Data goes down the model when you send it, and up the model when you receive it.
