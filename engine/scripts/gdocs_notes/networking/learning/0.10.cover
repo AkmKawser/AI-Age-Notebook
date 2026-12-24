@@ -1,0 +1,51 @@
+# Points of the course lessons (Rule 121). The IP lesson of section 10 is taught in note 0.9.
+FOLDER: 10_TCPIP Network Layer Protocols
+FILE: 01_Address Resolution Protocol (ARP)/01_Address Resolution Protocol (ARP).md
+ARP resolves a known IP address to a MAC address | MAC address ; IP address | text
+ARP uses broadcasts that routers do not forward | routers ; forward ; broadcasts | text
+arp -a shows the ARP table | arp -a | text
+A broadcast reaches every device and only the owner replies | every device ; only ; answers/replies | picture
+FILE: 02_ARP Live Demo ARP Command on Windows, Linux, and M/02_ARP Live Demo ARP Command on Windows, Linux, and M.md
+arp -a works on Windows, Linux and macOS | Windows ; Linux ; macOS | text
+Entries are dynamic or static | dynamic ; static | text
+FILE: 03_The Internet Protocol (IP)/03_The Internet Protocol (IP).md
+FILE: 04_Internet Control Message Protocol (ICMP)/04_Internet Control Message Protocol (ICMP).md
+ICMP reports errors but does not fix them | errors ; does not fix | text
+ICMP is connectionless and carries no application data | connectionless ; application | text
+Echo request and echo reply | echo request ; echo reply | text
+Firewalls block ICMP | firewalls ; block | text
+Destination unreachable | destination unreachable | text
+Time exceeded used by traceroute | time exceeded | text
+ICMPv6 discovers routers and neighbours | ICMPv6 ; neighbours | text
+FILE: 05_ICMP Live Demo Ping & Traceroute on Windows/05_ICMP Live Demo Ping & Traceroute on Windows.md
+tracert on Windows, traceroute elsewhere | tracert ; traceroute | text
+ping -t repeats; a shut down server times out | ping -t ; timed out | text
+Some routers do not answer in a trace | routers ; never answer/not to answer/chose not | text
+FILE: 06_Live Demo Wireshark ARP & ICMP Packet Analysis/06_Live Demo Wireshark ARP & ICMP Packet Analysis.md
+Ping to an unused address shows repeated ARP requests and unreachable | ARP request ; unreachable | text
+Ping to google shows echo requests and replies | google ; echo | text
+FOLDER: 17_Assigning IP Addresses
+FILE: 01_Section Introduction/01_Section Introduction.md
+Static against dynamic assignment and DHCP | static ; dynamic ; DHCP | text
+FILE: 02_Static vs. Dynamic IP Address Assignment/02_Static vs. Dynamic IP Address Assignment.md
+Static is typed by hand and stays | static ; typed | text
+Servers, printers and gateway get static; end devices dynamic | printer ; gateway ; laptops/desktops | text
+A lease can expire and the address go to another device | lease ; another device | text
+FILE: 03_IPv4 Dynamic IP Address Assignment/03_IPv4 Dynamic IP Address Assignment.md
+DORA four steps | Discover ; Offer ; Request ; Acknowledge | picture
+Scope or pool and exclusions | scope ; exclusion | text
+Lease time, gateway and DNS are server settings | lease ; gateway ; DNS | text
+MAC based reservation | reservation ; MAC address | text
+Relay agent serves several subnets with one server | relay ; subnet | picture
+APIPA range 169.254.0.1 to 169.254.255.254 | 169.254.0.1 ; 169.254.255.254 | text
+Link-local addresses are not routable | local ; cannot reach/do not forward | text
+FILE: 04_Live Demo IPv4 DHCP and APIPA/04_Live Demo IPv4 DHCP and APIPA.md
+Windows, macOS and Linux choose manual or automatic | Windows ; macOS ; Linux ; manual | text
+Linux calls APIPA link-local only | Linux ; link-local only | text
+APIPA is on by default in Windows | APIPA ; default | text
+FILE: 05_Live Demo Windows Server 2016 DHCP Server/05_Live Demo Windows Server 2016 DHCP Server.md
+Windows Server as DHCP server with scope and exclusions | 192.168.0.10 ; excluded | text
+Default lease is eight days | eight days | text
+ipconfig /release and /renew | /release ; /renew | text
+FILE: 06_Cisco Packet Lab # 8 Utilizing DHCP to Assign IP A/06_Cisco Packet Lab # 8 Utilizing DHCP to Assign IP A.md
+Lab: server 192.168.200.5 lends from .10 | 192.168.200.5 ; 192.168.200.10 | text

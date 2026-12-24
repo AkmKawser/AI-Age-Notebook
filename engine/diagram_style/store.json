@@ -1100,133 +1100,402 @@
    "note": "0.10",
    "key": "d1",
    "kind": "cols",
-   "title": "A simple path and a tuned path",
+   "title": "Four questions and four helpers",
    "data": [
-    "Simple path: one interrupt per packet; several copies; a system call each time; one processor busy",
-    "Tuned path: interrupts grouped; fewer copies; calls batched; work spread across processors"
+    "Question: who am I?; who has this address?; how do I leave?; what went wrong?",
+    "Helper: DHCP; ARP; default gateway; ICMP"
    ]
   },
   {
    "note": "0.10",
    "key": "d2",
    "kind": "seq",
-   "title": "From ringing to checking the tray",
+   "title": "A first day at the office",
    "data": [
-    "actors: Card; Kernel; Program",
-    "0>1 first packet rings",
-    "1>1 stop ringing, poll the queue",
-    "1>2 deliver a batch",
-    "2>1 read the data"
+    "actors: New worker; Reception; Colleague",
+    "0>1 I am new, what is my desk?",
+    "1>0 desk 14, exit is east",
+    "0>2 who sits at desk 12?",
+    "2>0 that is me"
    ]
   },
   {
    "note": "0.10",
    "key": "d3",
-   "kind": "layers",
-   "title": "The receive path from hardware to program",
+   "kind": "seq",
+   "title": "The four DHCP messages",
    "data": [
-    "Hardware: card; receive ring; DMA",
-    "Driver: interrupt; NAPI poll",
-    "Kernel stack: IP; TCP or UDP; filtering",
-    "Program: socket buffer; read call"
+    "actors: Client; DHCP server",
+    "0>1 Discover (broadcast)",
+    "1>0 Offer: 192.168.1.23",
+    "0>1 Request that offer (broadcast)",
+    "1>0 Acknowledge with lease"
    ]
   },
   {
    "note": "0.10",
    "key": "d4",
-   "kind": "flow",
-   "title": "What one packet goes through",
+   "kind": "seq",
+   "title": "ARP finding a neighbour",
    "data": [
-    "Card receives > DMA to ring > Poll > Stack > Socket > Application"
+    "actors: Laptop; Printer; Gateway",
+    "0>1 who has 192.168.1.1? (broadcast)",
+    "0>2 who has 192.168.1.1? (broadcast)",
+    "2>0 I do, my MAC is aa:bb"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h00",
+   "kind": "layers",
+   "title": "The eleven parts in four groups",
+   "data": [
+    "Get an address: Static and dynamic assignment; DHCP; DHCP lease",
+    "When the server is far or gone: DHCP relay agent; APIPA",
+    "Find the neighbour and leave: ARP; ARP cache; Default gateway",
+    "Report and test: ICMP; Ping; Traceroute"
    ]
   },
   {
    "note": "0.10",
    "key": "d5",
    "kind": "flow",
-   "title": "Stages 1 to 3, from light load to a full socket",
+   "title": "Stages 1 to 4, from cable to first packet",
    "data": [
-    "Light load > Heavy load polls > Socket buffer fills"
+    "Link up > DHCP settings > ARP for gateway > Send through routers"
    ]
   },
   {
    "note": "0.10",
    "key": "d6",
-   "kind": "cols",
-   "title": "Stages 4 and 5, two ways to overflow",
+   "kind": "flow",
+   "title": "Stages 5 and 6, making it grow and survive",
    "data": [
-    "TCP: buffer fills; window closes; sender slows; nothing is lost",
-    "UDP: buffer fills; no signal to sender; datagrams dropped; counter rises"
+    "Many subnets > Relay requests to server > Two routers > Shared virtual gateway"
    ]
   },
   {
    "note": "0.10",
-   "key": "d7",
-   "kind": "layers",
-   "title": "Where each method acts",
-   "data": [
-    "Application: batching; async code",
-    "System interface: epoll; io_uring; sendfile",
-    "Kernel: stack; eBPF; XDP",
-    "Hardware: offloads; multiple queues"
-   ]
-  },
-  {
-   "note": "0.10",
-   "key": "p1",
+   "key": "h01p",
    "kind": "photo",
-   "title": "A real network interface card, where the packet path begins",
+   "title": "A real server, a typical machine that keeps a static address",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h01a",
+   "kind": "cols",
+   "title": "Which devices get which style",
+   "data": [
+    "Static: servers; printers; default gateway; typed by hand",
+    "Dynamic: laptops; phones; desktops; given by DHCP"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h01b",
+   "kind": "flow",
+   "title": "How a dynamic address can change",
+   "data": [
+    "Lease given > Laptop switched off for long > Lease expires > Address given to another device > Laptop gets a new one"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h02p",
+   "kind": "photo",
+   "title": "A home router, which usually runs the DHCP server",
+   "data": [
+    "soho"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h02a",
+   "kind": "seq",
+   "title": "The four DHCP messages",
+   "data": [
+    "actors: Client; DHCP server",
+    "0>1 Discover (broadcast)",
+    "1>0 Offer: 192.168.200.10",
+    "0>1 Request that offer (broadcast)",
+    "1>0 Acknowledge with lease"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h02b",
+   "kind": "star",
+   "title": "What one DHCP answer contains",
+   "data": [
+    "centre: DHCP answer",
+    "leaves: IP address; Subnet mask; Default gateway; DNS servers; Lease time"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h03a",
+   "kind": "flow",
+   "title": "The life of a lease",
+   "data": [
+    "Discover > Bound > Renew at half time > Rebind near the end > Release or expire"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h03b",
+   "kind": "cols",
+   "title": "Short leases and long leases",
+   "data": [
+    "Short lease: addresses come back fast; more messages; good for guests",
+    "Long lease: fewer messages; survives an outage; good for offices"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h04p",
+   "kind": "photo",
+   "title": "A switch that can also route, a common home for a relay",
+   "data": [
+    "l3switch"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h04a",
+   "kind": "seq",
+   "title": "A request passes through a relay",
+   "data": [
+    "actors: Client; Relay; DHCP server",
+    "0>1 Discover (broadcast)",
+    "1>2 Discover with subnet mark",
+    "2>1 Offer from the right pool",
+    "1>0 Offer"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h04b",
+   "kind": "star",
+   "title": "One server, many floors",
+   "data": [
+    "centre: DHCP server",
+    "leaves: Relay on floor 1; Relay on floor 2; Relay on floor 3"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h05a",
+   "kind": "flow",
+   "title": "How a device ends up with 169.254",
+   "data": [
+    "Ask for DHCP > No answer > Pick a 169.254 address > Check nobody has it > Use it locally"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h05b",
+   "kind": "cols",
+   "title": "What a link-local address can and cannot do",
+   "data": [
+    "Can: talk on the same switch; need no server",
+    "Cannot: pass a router; reach the Internet; receive a gateway"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h06p",
+   "kind": "photo",
+   "title": "A network card, the part that owns a MAC address",
    "data": [
     "nic"
    ]
   },
   {
    "note": "0.10",
+   "key": "h06a",
+   "kind": "seq",
+   "title": "ARP finding a neighbour",
+   "data": [
+    "actors: Computer 1; Printer; Computer 2",
+    "0>1 who has 192.168.1.115? (broadcast)",
+    "0>2 who has 192.168.1.115? (broadcast)",
+    "2>0 I do, my MAC is aa:bb"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h06b",
+   "kind": "flow",
+   "title": "Choosing whose MAC to ask for",
+   "data": [
+    "Destination IP > Same subnet? > Yes: ask for its MAC, No: ask for the gateway's MAC > Send the frame"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h07a",
+   "kind": "flow",
+   "title": "Cache first, broadcast second",
+   "data": [
+    "Need a MAC > Check the cache > Broadcast only if missing > Store the answer > Send the frame"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h07b",
+   "kind": "cols",
+   "title": "Dynamic and static entries",
+   "data": [
+    "Dynamic: learned by ARP; ages out",
+    "Static: typed by an administrator; stays until changed"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h08p",
+   "kind": "photo",
+   "title": "A router, the usual default gateway",
+   "data": [
+    "router"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h08a",
+   "kind": "flow",
+   "title": "Leaving the local network",
+   "data": [
+    "Laptop 192.168.1.23 > Gateway 192.168.1.1 > Other routers > Website"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h08b",
+   "kind": "cols",
+   "title": "Local and remote destinations",
+   "data": [
+    "Same subnet: send directly; ARP for the target",
+    "Other subnet: send to the gateway; ARP for the gateway"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h09a",
+   "kind": "star",
+   "title": "The common ICMP messages",
+   "data": [
+    "centre: ICMP",
+    "leaves: Echo request; Echo reply; Destination unreachable; Time exceeded"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h09b",
+   "kind": "seq",
+   "title": "An error comes back",
+   "data": [
+    "actors: Sender; Router; Destination",
+    "0>1 packet for an unknown network",
+    "1>0 destination unreachable"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h10a",
+   "kind": "seq",
+   "title": "A successful ping",
+   "data": [
+    "actors: Your computer; Server",
+    "0>1 echo request",
+    "1>0 echo reply"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h10b",
+   "kind": "cols",
+   "title": "Reading a ping result",
+   "data": [
+    "Reply: host reachable; time shown",
+    "Request timed out: no answer in time",
+    "Destination unreachable: no way to deliver"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h11a",
+   "kind": "seq",
+   "title": "How the route is revealed",
+   "data": [
+    "actors: Computer; Router 1; Router 2",
+    "0>1 TTL 1",
+    "1>0 time exceeded",
+    "0>2 TTL 2",
+    "2>0 time exceeded"
+   ]
+  },
+  {
+   "note": "0.10",
+   "key": "h11b",
+   "kind": "cols",
+   "title": "What ping and traceroute tell you",
+   "data": [
+    "Ping: one target; reply or not; round trip time",
+    "Traceroute: every hop; where it stops; delay per hop"
+   ]
+  },
+  {
+   "note": "0.10",
    "key": "d8",
    "kind": "seq",
-   "title": "Spreading packets over processors",
+   "title": "Joining and then sending",
    "data": [
-    "actors: Card; Core A; Core B",
-    "0>1 flow 1 packets",
-    "0>2 flow 2 packets",
-    "0>1 flow 1 again"
+    "actors: Laptop; Router; Website",
+    "0>1 DHCP discover and request",
+    "1>0 address and gateway",
+    "0>1 ARP for gateway",
+    "1>0 router MAC address",
+    "0>2 first request through router"
    ]
   },
   {
    "note": "0.10",
    "key": "d9",
    "kind": "flow",
-   "title": "Early drop with XDP",
+   "title": "Testing from near to far",
    "data": [
-    "Packet at driver > XDP program > Drop or pass > Stack for passed packets"
+    "Own address > Ping gateway > Ping outside > Test a name"
    ]
   },
   {
    "note": "0.10",
    "key": "d10",
    "kind": "flow",
-   "title": "What keeps a path fast",
+   "title": "The life of a DHCP lease",
    "data": [
-    "Same flow > Same core > Warm cache > Fewer waits"
+    "Discover > Bound > Renew at half time > Rebind near the end > Release or expire"
    ]
   },
   {
    "note": "0.10",
    "key": "d11",
    "kind": "cols",
-   "title": "Readiness and completion",
+   "title": "What ping and traceroute each tell you",
    "data": [
-    "epoll: tells which sockets are ready; you then call read; one call per operation; mature",
-    "io_uring: you submit requests; results appear in a queue; batches calls; newer"
+    "ping: one destination; reply or not; round trip time; packet loss",
+    "traceroute: every hop; where it stops; delay per hop; path changes"
    ]
   },
   {
    "note": "0.10",
    "key": "d12",
    "kind": "flow",
-   "title": "What the model shows",
+   "title": "Cache first, broadcast second",
    "data": [
-    "Fixed cost per call > Shared by the batch > Lower cost per packet > More waiting"
+    "Need a MAC > Check the cache > Broadcast only if missing > Store the answer > Send the frame"
    ]
   },
   {
@@ -1235,20 +1504,20 @@
    "kind": "layers",
    "title": "How each failure shows up and what to do",
    "data": [
-    "Huge buffers added: Delay grows under load; Measure latency, shrink",
-    "Offloads turned off blindly: Processor load rises; Change one, compare",
-    "Settings copied from a blog: No gain or harm; Test on your own load",
-    "All interrupts on one core: One hot core; Spread queues",
-    "No baseline: Cannot tell if better; Measure first"
+    "DHCP server down: 169.254 address; Restart service, check relay",
+    "Address pool full: New devices fail, old ones work; Enlarge pool or shorten lease",
+    "Two DHCP servers: Random wrong settings; Find and remove the rogue one",
+    "Wrong gateway: Local works, outside fails; Correct the setting",
+    "Duplicate address: Connection flaps; Find both and change one"
    ]
   },
   {
    "note": "0.10",
    "key": "d14f",
    "kind": "flow",
-   "title": "The order of production tuning",
+   "title": "How a relay serves a second network",
    "data": [
-    "Fix the application > Read drop counters > Change one setting > Measure again > Keep or roll back"
+    "Client broadcasts > Relay marks the subnet > Server picks the pool > Offer returns"
    ]
   },
   {

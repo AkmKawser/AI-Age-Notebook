@@ -1,349 +1,654 @@
-TITLE: 0.10 Kernel Packet Path: Interrupts, NIC Queues, Zero-Copy, io_uring, eBPF and XDP
-SUB: Networking, Master. What happens between the network card and your program, and how to make it fast.
+TITLE: 0.10 IP Support Protocols: DHCP, ARP, ICMP, Ping and Traceroute
+SUB: Networking, Beginner to intermediate. How a machine gets its settings, finds its neighbours and reports problems.
 ## 1
-In real life: servers that handle very high traffic are tuned at this level, and most ordinary applications never need it [1]. This is mostly software, running on physical machines.
-A packet that arrives at a machine must travel from the network card to your program. That is, hardware, the kernel and your code each do part of the work.
-The first problem is the cost of being interrupted. For example, at a million packets a second, one interrupt per packet would leave the processor no time to do anything else.
-The second problem is copying. In other words, moving the same bytes several times wastes memory bandwidth and processor time.
-The third problem is crossing the boundary between a program and the kernel, which has a price each time.
-The answers are queues and batching on the card, fewer copies, fewer system calls and small programs run early inside the kernel. By this I mean doing less work per packet, and doing it in the right place.
-==Fast networking is mostly about removing repeated work.== That is, fewer interrupts, fewer copies and fewer crossings.
-Without these methods a fast card feeds a slow machine and packets are dropped. With them one server can carry far more traffic on the same hardware.
-The price is complexity, so measure before you change anything, and keep a record of what you measured.
-@cols d1 | A simple path and a tuned path
-  Simple path: one interrupt per packet; several copies; a system call each time; one processor busy
-  Tuned path: interrupts grouped; fewer copies; calls batched; work spread across processors
+In real life: these are programs and tables inside your devices and your router, not separate boxes. A home router usually runs the DHCP service that gives your phone its address [1].
+You plug a new laptop into a network. It has a MAC address from the factory, but it has no IP address, no mask, no gateway and no DNS server. That is, it cannot yet talk to anything beyond shouting on the local link.
+Someone could type those four settings by hand. For example, an office with 200 devices would need a person to track every address and fix every duplicate. In other words, manual setup does not grow.
+The second problem comes next. The laptop knows the IP address of its gateway, but an Ethernet frame needs a MAC address. By this I mean that knowing where to go is not the same as knowing whose card to hand the frame to.
+The third problem is silence. When something fails, a packet simply disappears, and the sender cannot tell why. You need a way for the network to report trouble.
+Four helpers solve this. DHCP hands out settings, the default gateway leads out of the local network, ARP turns an IP address into a MAC address, and ICMP carries reports. ==Get an address, find the neighbour, leave through the gateway and report failures: four helpers, four jobs.== That is, each helper answers one question.
+@cols d1 | Four questions and four helpers
+  Question: who am I?; who has this address?; how do I leave?; what went wrong?
+  Helper: DHCP; ARP; default gateway; ICMP
   how: Read each row across the two columns.
-  desc: The left side repeats work for every packet. The right side shares the cost across many. First, batching is the common idea. Without it: the overhead grows with every packet. Takeaway: pay once for many.
+  desc: The left column holds the questions of a new machine. The right column names the helper that answers each one. First, address comes before anything else. Second, neighbours come before leaving. Without it: the machine would have a cable but no way to use it. Takeaway: one question, one helper.
 ## 2
-Think of a post room receiving letters. That is, many small parcels arriving all day.
-First, a bell that rings for every letter would stop all other work. This is one interrupt per packet.
-Second, the clerk ignores the bell and checks the tray every few moments while it is busy. This is polling in batches.
-Third, several trays for several clerks spread the load. This is multiple queues.
-Fourth, a letter is passed from hand to hand without rewriting it. This is zero-copy.
-For example, a clerk who photocopies each letter three times before delivering it would fall behind.
-In other words, handle letters in bundles and copy as little as possible.
-@seq d2 | From ringing to checking the tray
-  actors: Card; Kernel; Program
-  0>1 first packet rings
-  1>1 stop ringing, poll the queue
-  1>2 deliver a batch
-  2>1 read the data
+Think of your first day in a large office building. That is, you arrive knowing your own name and nothing else.
+First, the reception desk gives you a desk number, a floor plan and the name of the exit door. This is DHCP: you asked, and a set of settings came back for a limited time.
+Second, you need to give a file to the person at desk 14, but you do not know their face. You call out, "Who sits at desk 14?" and one person raises a hand. This is ARP.
+Third, to send a letter to another city, you do not walk there. You drop it at the mail room by the exit. This is the default gateway.
+Fourth, when a letter cannot be delivered, it comes back with a stamp that says why. This is ICMP.
+For example, "no such address" and "travelled too long" are two different stamps. In other words, the reason helps you decide what to fix.
+@seq d2 | A first day at the office
+  actors: New worker; Reception; Colleague
+  0>1 I am new, what is my desk?
+  1>0 desk 14, exit is east
+  0>2 who sits at desk 12?
+  2>0 that is me
   how: Read from top to bottom.
-  desc: One signal starts the work. After that the kernel collects many packets. First, the bell is silenced while busy. Without it: interrupts would flood the processor. Takeaway: interrupt to start, poll to finish.
-The analogy stops at one point. That is, a network card writes data directly into memory by itself, so no clerk carries each letter.
+  desc: The new worker first asks reception. Reception answers with settings. The worker then calls out for a neighbour, and the neighbour replies. First, the first exchange gives identity. Second, the second exchange finds a person. Without it: the worker would sit with no desk and no way to reach anyone. Takeaway: ask for settings, then ask for neighbours.
+The analogy stops at one point. That is, a computer network has no memory of faces, so it must ask again after a while, and anyone can shout a false answer.
 ## 3
-Learn the words first. That is, they name the stations on the path.
-|Term|Plain meaning|Role|
-|Ring buffer|A circular list of slots|Card and driver share it|
-|DMA|Direct memory access|Card writes to memory|
-|Interrupt|Signal to the processor|Says work has arrived|
-|NAPI|Linux polling method|Reads many per signal|
-|sk_buff|Kernel packet structure|Carries the packet|
-|Socket buffer|Queue for a program|Holds data until read|
-|System call|Request to the kernel|Crosses the boundary|
-DMA (direct memory access) means the card places the bytes in memory without the processor copying them. For example, the processor only needs to be told where they are.
-A ring buffer has a fixed size. In other words, if the software is too slow, the ring fills and new packets are dropped. Each word here is a place to look.
+Learn these words first, since every network fault report uses them [2]. That is, they are the vocabulary of troubleshooting.
+|Word|Plain meaning|Example|
+|DHCP|Protocol that hands out settings|Phone joins Wi-Fi|
+|Lease|Time for which the settings are lent|24 hours|
+|Default gateway|Router used for other networks|192.168.1.1|
+|ARP|Asks which MAC owns an IP|Who has 192.168.1.1?|
+|ARP cache|Short memory of those answers|arp -a|
+|ICMP|Control and error messages for IP|Echo reply|
+|TTL|Hop limit inside each packet|64|
+|ping|Tool that asks a host to answer|ping 192.168.1.1|
+|traceroute|Tool that lists the routers on a path|tracert on Windows|
+A broadcast is a frame sent to every device on the local network. For example, a new machine uses one because it does not yet know where the server is.
+TTL means time to live. In other words, it is a counter that each router lowers by one, so that a lost packet cannot circle for ever.
+A lease is a loan with an end date. That is, the address is yours only until the time runs out or is renewed.
 ## 4
-Official definition of zero-copy sending (MSG_ZEROCOPY) (Linux kernel documentation, MSG_ZEROCOPY (official documentation)): "The MSG_ZEROCOPY flag enables copy avoidance for socket send calls." [7]
-That is, with this flag the kernel tries not to copy the data while sending it.
-In simple words: hand over the original instead of making a photocopy first.
-Official definition of io_uring (Linux manual page io_uring(7) (official documentation)): "io_uring is a Linux-specific API for asynchronous I/O." [8]
-That is, it is the Linux way for a program to start input or output and collect the result later, without waiting.
-In simple words: drop the order in a tray and pick up the result when it is ready.
-Official definition of eBPF (ebpf.io, What is eBPF (official project site)): "eBPF is a revolutionary technology with origins in the Linux kernel that can run sandboxed programs in a privileged context such as the operating system kernel." [9]
-That is, small programs run safely walled off inside the most trusted part of the operating system.
-In simple words: a supervised visitor allowed to work inside the control room.
-Definition of network interface controller (NIC) (Wikipedia, Network interface controller): "A network interface controller (NIC, also known as a network interface card, network adapter, LAN adapter and physical network interface) is a computer hardware component that connects a computer to a computer network." [10]
-That is, it is the piece of hardware through which the computer sends and receives.
-In simple words: the computer's door to the network.
-Definition of interrupt (Wikipedia, Interrupt): "In digital computers, an interrupt is a request for the processor to interrupt currently executing code (when permitted), so that the event can be processed in a timely manner." [11]
-That is, a device asks the processor to pause what it is doing and to deal with something that just happened.
-In simple words: a doorbell that makes you stop and answer.
-Definition of XDP (eXpress Data Path) (Wikipedia, Express Data Path): "XDP (eXpress Data Path) is an eBPF-based high-performance network data path used to send and receive network packets at high rates by bypassing most of the operating system networking stack." [12]
-That is, a small eBPF program handles a packet very early, before most of the usual kernel steps.
-In simple words: sorting letters at the door instead of sending every one upstairs.
-In real life: a performance engineer looks for drops at each queue before touching any setting [2].
-Why this matters so much: latency and throughput limits on a busy server often come from this path rather than the network. That is, you cannot fix what you cannot locate.
-The receive path goes like this. The card writes the packet into a slot of its receive ring using direct memory access and raises an interrupt. The driver's handler does little except schedule the polling routine, called NAPI. NAPI is the Linux method that switches from interrupts to polling. It turns further interrupts off and reads packets in batches. ==An interrupt starts the work and polling does the bulk of it.== Each packet becomes a kernel structure and climbs the stack through IP and TCP or UDP. Filtering and connection tracking may apply there. The data is queued on the socket, and when your program calls read, the kernel copies it into your memory.
-Sending works in reverse: your data is copied into the kernel, headers are added, the packet is queued and the card fetches it from memory.
-Modern cards have several queues, and receive side scaling spreads flows across them by hashing the addresses and ports, so that one connection stays on one processor. ==Keeping a flow on one processor keeps its data warm in the cache.==
-Offloads let the card do work such as checksums and splitting large sends into packet sizes. Receive offload merges packets going up. These settings differ between cards and drivers, so read what yours supports before you rely on any of them.
-What this is NOT: more queues or bigger buffers are not automatically better. A large buffer can hide congestion and add delay.
-@layers d3 | The receive path from hardware to program
-  Hardware: card; receive ring; DMA
-  Driver: interrupt; NAPI poll
-  Kernel stack: IP; TCP or UDP; filtering
-  Program: socket buffer; read call
+Official definition of DHCP (RFC 2131, abstract): "The Dynamic Host Configuration Protocol (DHCP) provides a framework for passing configuration information to hosts on a TCPIP network." [9]
+That is, it is the agreed way for a machine to be told its settings, such as its address.
+In simple words: the reception desk that gives each new device its room number.
+Official definition of Address Resolution Protocol (ARP) (RFC 826, abstract): "Presented here is a protocol that allows dynamic distribution of the information needed to build tables to translate an address A in protocol P's address space into a 48.bit Ethernet address." [10]
+That is, ARP lets machines learn, while they run, which Ethernet address belongs to a given protocol address such as an IP address.
+In simple words: asking the room who has this IP address, and writing down the answer.
+Official definition of ping (RFC 2151, section 3.2): "Ping, reportedly an acronym for the Packet Internetwork Groper, is one of the most widely available tools bundled with TCP/IP software packages." [11]
+That is, ping is a small tool that comes with almost every system that speaks TCP/IP. It is used to test whether another host answers.
+In simple words: knocking on a door to see whether someone is home.
+Official definition of traceroute (RFC 2151, section 3.4): "Traceroute is another common TCP/IP tool, this one allowing users to learn about the route that packets take from their local host to a remote host." [11]
+That is, it shows the stops between your machine and the far one.
+In simple words: a list of the stations your train passes.
+In real life: your phone does all of this within a second or two of joining Wi-Fi, without showing anything. You can watch it with a packet capture tool such as Wireshark on your own network [1].
+Why this matters so much: most "the network is down" problems are really one of these four helpers failing. If you can name which one, you can fix it. That is, each helper leaves its own trace.
+DHCP works in four messages, often called DORA. The client broadcasts a Discover. A server replies with an Offer of an address. The client broadcasts a Request for that offer. The server sends an Acknowledgement [3]. ==DHCP has four steps: Discover, Offer, Request and Acknowledge.== The request is broadcast so that other servers learn their offer was not chosen.
+DHCP runs over UDP. The server listens on port 67 and the client on port 68. The answer contains the address, the subnet mask, the gateway, the DNS servers and the lease time. In other words, one exchange gives everything needed to start.
+The client renews before the lease ends. At half of the lease it asks the same server, and near the end it asks any server. If no server ever answers, many systems give themselves a link-local address starting with 169.254 [4]. ==An address starting with 169.254 means that no DHCP server answered.==
+ARP maps an IPv4 address to a MAC address on the local link [5]. The sender broadcasts "who has this address?", the owner answers directly, and both store the pair in a cache for a few minutes. ==ARP only works inside one local network, because routers do not forward its broadcasts.==
+The default gateway is simply a router whose address is in your own block. For a destination outside the block, you use ARP to find the gateway's MAC address and send the frame there. The IP destination stays that of the far server.
+ICMP is carried inside IP and reports problems and tests reachability [6]. Echo request and echo reply are used by ping. Destination unreachable says that a packet could not be delivered. Time exceeded says that the hop limit reached zero.
+traceroute uses the last message cleverly. It sends packets with a hop limit of 1, then 2, then 3. Each router that drops one sends back time exceeded, and so reveals itself. ==traceroute maps a path by letting each router's error message identify it.==
+What this is NOT: ARP and DHCP have no built-in proof of identity. Any device on the local network can answer. That is why managed switches add protections.
+@seq d3 | The four DHCP messages
+  actors: Client; DHCP server
+  0>1 Discover (broadcast)
+  1>0 Offer: 192.168.1.23
+  0>1 Request that offer (broadcast)
+  1>0 Acknowledge with lease
+  how: Read the four arrows from top to bottom.
+  desc: The client has no address, so it shouts. A server offers one. The client accepts in public. The server confirms with all settings. First, the offer is not yet yours. Second, the acknowledgement makes it official. Without it: every address would be typed by hand. Takeaway: ask, offered, choose, confirmed.
+@seq d4 | ARP finding a neighbour
+  actors: Laptop; Printer; Gateway
+  0>1 who has 192.168.1.1? (broadcast)
+  0>2 who has 192.168.1.1? (broadcast)
+  2>0 I do, my MAC is aa:bb
   how: Read from top to bottom.
-  desc: Bytes move from the card upward. A drop can happen at each row. First, count drops by row. Without it: you would tune the wrong place. Takeaway: find where the queue overflows.
-@flow d4 | What one packet goes through
-  Card receives > DMA to ring > Poll > Stack > Socket > Application
-  how: Read from left to right.
-  desc: Each arrow is a handover. The copy to the application is the last one. First, the card never calls the program. Without it: there would be no control over pace. Takeaway: handovers have costs.
-* Interrupt once, poll in batches, keep flows on one processor, copy less.
+  desc: The question reaches every device on the link. Only the owner answers. The laptop stores the pair. First, the printer hears the question and stays silent. Without it: the laptop could not build the frame. Takeaway: everyone hears, only the owner replies.
+* DHCP gives settings, ARP finds the neighbour, the gateway leads out, ICMP reports back.
+@layers h00 | The eleven parts in four groups
+  Get an address: Static and dynamic assignment; DHCP; DHCP lease
+  When the server is far or gone: DHCP relay agent; APIPA
+  Find the neighbour and leave: ARP; ARP cache; Default gateway
+  Report and test: ICMP; Ping; Traceroute
+  how: Read the rows from top to bottom, in the order a new machine needs them.
+  desc: Each row answers one question. First, the machine gets settings. Second, it copes if the server is far or gone. Third, it finds its neighbour. Fourth, it tests. Without it: the parts would be a loose list. Takeaway: settings, neighbours, exit, reports.
 ## 5
-Follow one packet as load rises. That is, see where trouble starts.
-Stage 1: at light load each packet gets its own interrupt and is handled at once.
-Stage 2: as traffic grows, the kernel switches to polling batches.
-Stage 3: the program falls behind and the socket buffer fills.
-@flow d5 | Stages 1 to 3, from light load to a full socket
-  Light load > Heavy load polls > Socket buffer fills
+We now follow one machine from a cold start to a working request. That is, each stage needs the one before it.
+Stage 1: the laptop has a link but no settings. It can only send broadcasts.
+Stage 2: DHCP answers, and the laptop now has an address, mask, gateway and DNS server.
+Stage 3: it wants to reach a website. The destination is outside its block, so it needs the gateway's MAC address and asks with ARP.
+Stage 4: the packet leaves through the gateway and crosses several routers.
+@flow d5 | Stages 1 to 4, from cable to first packet
+  Link up > DHCP settings > ARP for gateway > Send through routers
   how: Follow from left to right.
-  desc: Batching appears under load. The first queue to fill shows the slow part. First, a full socket buffer means a slow reader. Without it: you would blame the card. Takeaway: find the slowest stage.
-Stage 4: for TCP, the receive window shrinks and the sender slows down.
-Stage 5: for UDP there is no such brake, so datagrams are dropped and counted.
-The difference matters. For example, a slow TCP consumer creates back-pressure, while a slow UDP consumer silently loses data.
-In other words, decide what you want when the reader is slow: wait or drop.
-@cols d6 | Stages 4 and 5, two ways to overflow
-  TCP: buffer fills; window closes; sender slows; nothing is lost
-  UDP: buffer fills; no signal to sender; datagrams dropped; counter rises
-  how: Compare the two columns from the top.
-  desc: TCP pushes back to the sender. UDP discards and counts. First, check the drop counters for UDP. Without it: loss stays invisible. Takeaway: the protocol decides the failure.
+  desc: The link comes first. Settings come second. The neighbour's hardware address comes third. Only then can the packet leave. First, skipping a stage makes the next one impossible. Without it: the request would never be sent. Takeaway: order matters.
+Stage 5: the network grows to a large building with several subnets. One DHCP server cannot hear broadcasts from other subnets, so routers run a relay that forwards the requests.
+Stage 6: the single gateway becomes a risk, so two routers share one virtual gateway address. If one fails, the other takes over.
+@flow d6 | Stages 5 and 6, making it grow and survive
+  Many subnets > Relay requests to server > Two routers > Shared virtual gateway
+  how: Read left to right.
+  desc: Broadcasts stop at routers. A relay carries them onward. A second router is added. Both share one address that hosts use. First, the relay saves running a server in every subnet. Second, hosts do not notice a failover. Without it: one dead router would cut off the whole subnet. Takeaway: relay for reach, share the gateway for safety.
+In other words, the same four helpers serve a flat of two devices and a campus of thousands.
 ## 6
-Performance work belongs at several levels. That is, change the highest one that helps.
-|Design level|What matters|Example question|
-|Requirements|Latency and rate targets|What must be measured?|
-|High-level design|Spread of load|More machines or one faster one?|
-|Application design|Batching and concurrency|How many system calls per request?|
-|Kernel and driver (current focus)|Queues and offloads|Where are packets dropped?|
-==Adding a second machine is often cheaper than tuning one.== For example, a change in the application that batches writes can beat any kernel setting.
-Set a target first. In other words, you cannot tell whether a change helped without a number to compare.
-Change one setting at a time and keep the old value.
+These helpers sit below the application and above the cable. That is, your code rarely calls them, yet it cannot run without them.
+|Design level|What matters here|Example question|
+|Requirements|How fast must new machines join?|How many devices per day?|
+|High-level design (current focus)|Addressing and gateway design|Where does DHCP run?|
+|Application architecture|Dependence on addresses|Do we use names or fixed addresses?|
+|Low-level design|Timeouts and lease lengths|How long should a lease be?|
+In a cloud network, the provider runs DHCP and the gateway for you. That is, you choose the address block and the routes, and the platform answers the requests.
+Clouds often do not use ordinary ARP broadcasts inside their virtual networks; the platform answers for you (verify for your provider). For example, a tool that relies on broadcast discovery may work in an office but not in a cloud.
+Servers with a role that others must find, such as a database, should have a stable address or a stable name. In other words, do not let the address of your database change silently.
 ## 7
-These are the methods for moving data with less work. That is, each removes a cost.
-|Method|Removes|Where used|Limit|
-|sendfile|A copy through the program|Serving files|Data is not changed|
-|mmap|Read copies|Large files|Page fault costs|
-|MSG_ZEROCOPY|Send copy|Large sends|Extra completion handling|
-|epoll|Scanning idle connections|Many sockets|Linux only|
-|io_uring|Many system calls|Storage and network|Newer and complex|
-|Kernel bypass|The kernel stack|Special workloads|You rebuild the stack|
-With sendfile the kernel moves file data to a socket without bringing it into the program. That is why static file servers use it.
-epoll tells a program which sockets are ready, so one thread can watch many thousands. In other words, the program stops asking every idle connection.
-io_uring uses two shared ring queues: one for requests and one for results, so many operations can be submitted together.
-Kernel bypass tools such as DPDK give a program the card directly, which is fast and removes the kernel's firewall and tools.
-@layers d7 | Where each method acts
-  Application: batching; async code
-  System interface: epoll; io_uring; sendfile
-  Kernel: stack; eBPF; XDP
-  Hardware: offloads; multiple queues
-  how: Read from top to bottom.
-  desc: Each row removes work at its own level. Higher rows are cheaper to change. First, try the top rows first. Without it: you would jump to complex tools. Takeaway: go deeper only when measured.
-@photo p1 | A real network interface card, where the packet path begins
-  nic
-  how: Look at the connector and the chips.
-  desc: A card like this receives the signal and writes packets into memory on its own. First, its queues are where drops can start. Without it: there would be no path into the machine. Takeaway: hardware limits matter too.
-## 8
-Work a budget at high speed. That is, see why batching matters.
-|Word you need|Meaning in this example|
-|Cycle|One step of the processor clock|
-|Line rate|Full speed of the link|
-Step 1: take a 10 gigabit per second link carrying the smallest Ethernet frames.
-Step 2: each takes 84 bytes on the wire including gaps, so about 14.88 million packets per second arrive.
-Step 3: that gives about 67 nanoseconds per packet.
-Step 4: a 3 gigahertz core has about 200 cycles in that time.
-Step 5: a single memory access that misses all caches can cost about that much. ==At line rate with tiny packets there is almost no time per packet.== That is why work is spread over cores and batched.
-For example, with large packets of 1500 bytes the rate falls below a million per second and the budget grows more than tenfold.
-So the packet size in your test changes the answer completely.
-@seq d8 | Spreading packets over processors
-  actors: Card; Core A; Core B
-  0>1 flow 1 packets
-  0>2 flow 2 packets
-  0>1 flow 1 again
-  how: Read from top to bottom.
-  desc: A hash of addresses and ports picks the core. One flow keeps one core. First, order within a flow is kept. Without it: packets of one connection could overtake each other. Takeaway: spread by flow, not by packet.
-## 9
-A team needs to drop a flood of unwanted packets before it reaches the applications. That is, decide early.
-|Word you need|Meaning in this example|
-|eBPF|Verified small programs run in the kernel|
-|XDP|A hook at the driver, before the stack|
-Step 1: a flood of unwanted UDP packets arrives.
-Step 2: an XDP program checks each packet as soon as the driver receives it.
-Step 3: matching packets are dropped before any kernel structure is built.
-Step 4: other packets pass on to the normal stack.
-Step 5: counters show how many were dropped.
-What to notice: First, dropping early costs far less than dropping at a firewall rule higher up; that is, do less work for bad traffic. Second, the kernel verifier checks a program before loading it, so it cannot crash the machine by looping or reading wild memory. Third, the link itself can still fill, because packets have already arrived; in other words, very large floods need help upstream.
-Without it: every unwanted packet would travel up the whole stack. With it: the work ends at the door.
-@flow d9 | Early drop with XDP
-  Packet at driver > XDP program > Drop or pass > Stack for passed packets
-  how: Read from left to right.
-  desc: The program decides at the earliest software point. Bad traffic never goes higher. First, the check must be cheap. Without it: the filter would become the bottleneck. Takeaway: filter early and simply.
-## 10
-You meet these patterns again and again. That is, know the symptoms.
-|Symptom|Likely cause|Test|
-|Card drop counter rises|Ring overflow|Check card statistics|
-|One core at full, others idle|Uneven queue mapping|Per-core usage|
-|UDP receive errors|Socket buffer full|Read protocol counters|
-|High system time|Too many small calls|Profile the program|
-|Latency spikes|Interrupt delay settings|Compare settings under load|
-The ethtool and ss tools show card and socket counters. For example, a rising count in one place points to the stage that overflows.
-In other words, read counters before and after a test and compare the difference.
-Save those numbers with the date and the load. Keep the command you used too.
-## 11
-Under the hood, sharing and waiting decide speed. That is, caches and locks matter as much as code.
-First, data that stays on one core is read from a near cache, which is much faster than memory.
-Second, two cores writing the same memory line make the hardware pass it back and forth.
-Third, memory attached to another processor socket is slower to reach, so placement matters.
-Fourth, interrupt handling can be steered to chosen cores.
-Fifth, copying a large block also evicts other useful data from the cache.
-==A fast path keeps one flow, one core and one memory area together.== That is, locality is the hidden speed setting.
-For example, pinning the network card queue and the reading thread to nearby cores often lowers latency, while a random placement gives uneven results.
-@flow d10 | What keeps a path fast
-  Same flow > Same core > Warm cache > Fewer waits
-  how: Read from left to right.
-  desc: Affinity leads to cache hits. Cache hits reduce waiting. First, moving data costs time. Without it: each packet would start cold. Takeaway: keep related work together.
-@cols d11 | Readiness and completion
-  epoll: tells which sockets are ready; you then call read; one call per operation; mature
-  io_uring: you submit requests; results appear in a queue; batches calls; newer
+A new machine needs settings, neighbours, a way out and a way to hear about failures. That is, eleven parts share four jobs [2].
+Here are the eleven parts in one table. That is, one look gives you the map before the details.
+|Part|What it is, in one full line|If it is missing or fails|
+|Static and dynamic assignment|Keep one address or borrow one|Servers move or all typing|
+|DHCP|Hands out the settings|No settings for newcomers|
+|DHCP lease|Time limit on a lent address|Pool fills with ghosts|
+|DHCP relay agent|Carries requests across subnets|Remote subnets get nothing|
+|APIPA|Self-given local address|No local talk without a server|
+|ARP|Finds the MAC for an IP|No frame can be built|
+|ARP cache|Remembers recent answers|A question before every frame|
+|Default gateway|The way out of the subnet|Nothing outside is reachable|
+|ICMP|Reports errors and tests|Failures are silent|
+|Ping|Asks a host to answer|No quick reachability test|
+|Traceroute|Lists the routers on a path|No way to locate the fault|
+Now come the parts one by one. That is, each gets the same order: job, how it works, where you meet it, an example and what happens without it.
+### Static and dynamic assignment
+Definition of the two allocation styles (RFC 2131, section 1): "In 'dynamic allocation', DHCP assigns an IP address to a client for a limited period of time (or until the client explicitly relinquishes the address)." [9]
+That is, a dynamic address is lent for a time, while a static address is typed in and stays.
+In simple words: a hotel room you borrow against a house number that is yours.
+Its job: it decides whether a device keeps one address or receives one that may change.
+How it works: for a static address, a person types the address, mask, gateway and DNS server into the device. For a dynamic one, the device asks a DHCP server or gives itself one [12].
+Where you meet it: in the network settings of Windows, macOS and Linux, where you choose manual or automatic.
+Example: a printer is set to 192.168.1.10 by hand, while a visiting laptop receives 192.168.1.57 from the server.
+Without it: every device would need the same style, so servers would move or people would type hundreds of addresses.
+Give a static address to devices that others must find: a DNS server, a web server, a network printer and the default gateway [12].
+Let end-user devices such as desktops, laptops and phones take dynamic addresses. That is, nothing breaks when their address changes.
+@photo h01p | A real server, a typical machine that keeps a static address
+  server
+  how: This machine is found by others, so its address should stay the same.
+  desc: Other devices reach a server by its address. First, a fixed address can be written down. Second, it survives restarts. Without it: clients could lose the server after a change. Takeaway: what others must find stays put.
+@cols h01a | Which devices get which style
+  Static: servers; printers; default gateway; typed by hand
+  Dynamic: laptops; phones; desktops; given by DHCP
   how: Compare the two columns.
-  desc: One reports readiness. The other reports finished work. First, completion suits batching. Without it: every operation needs its own crossing. Takeaway: pick by workload and support.
-## 12
-A small model shows why batching saves work. That is, it counts crossings, not real speed.
-```
-# batch_model.py
-def cost(packets, batch, per_call=1000, per_packet=50):
-    calls = (packets + batch - 1) // batch
-    return calls * per_call + packets * per_packet
-
-for size in (1, 8, 64):
-    total = cost(10_000, size)
-    print(size, total, round(total / 10_000, 1))
-```
-Lines 2 to 4: each call has a fixed price, and each packet a smaller one.
-Lines 6 to 8: compare batch sizes for the same packets.
-Using it: run python batch_model.py. The cost per packet falls from 1050 to about 66 units as the batch grows. The numbers are made up to show the shape, so measure your own system.
-The trade-off is waiting: a larger batch can delay the first packet in it.
-@flow d12 | What the model shows
-  Fixed cost per call > Shared by the batch > Lower cost per packet > More waiting
+  desc: The left column lists things others must find. The right column lists things that only ask. First, static means stability. Second, dynamic means little work. Without it: the choice would be random. Takeaway: find me is static, I ask is dynamic.
+@flow h01b | How a dynamic address can change
+  Lease given > Laptop switched off for long > Lease expires > Address given to another device > Laptop gets a new one
   how: Read from left to right.
-  desc: A bigger batch spreads the fixed cost. It also delays the first item. First, choose by the latency target. Without it: throughput would be chased at any price. Takeaway: balance delay and cost.
-## 13
-Tuning goes wrong in familiar ways. That is, protect yourself.
-|What goes wrong|What you see|Safe reaction|
-|Huge buffers added|Delay grows under load|Measure latency, shrink|
-|Offloads turned off blindly|Processor load rises|Change one, compare|
-|Settings copied from a blog|No gain or harm|Test on your own load|
-|All interrupts on one core|One hot core|Spread queues|
-|No baseline|Cannot tell if better|Measure first|
-==Never tune without a before and after measurement.== That is, a change that feels faster may not be.
-Captures and filters can also be affected: offloads make a capture show packets larger than the wire carried, so read captures with that in mind. In other words, a strange size on the sending host may be normal.
-A guard can refuse an unmeasured change.
+  desc: A lent address returns to the pool. First, the owner disappears. Second, the server lends the number again. Without it: unused addresses would be lost for ever. Takeaway: dynamic addresses may change.
+### DHCP
+Definition of DHCP (RFC 2131, abstract): "The Dynamic Host Configuration Protocol (DHCP) provides a framework for passing configuration information to hosts on a TCPIP network." [9]
+That is, it is the agreed way for a machine to be told its settings.
+In simple words: a reception desk that hands each newcomer a room number and a map.
+Its job: it gives a new device its IP address, subnet mask, default gateway and DNS servers.
+How it works: four messages, called DORA: Discover, Offer, Request and Acknowledge. The client broadcasts the Discover and the Request, and the server answers with the Offer and the Acknowledge [3].
+Where you meet it: in your home router, in a Windows or Linux server, and in every cloud network.
+Example: in the course lab, a server at 192.168.200.5 lends 192.168.200.10 to PC one, then .11, .12 and .13 to the other three computers [12].
+Without it: every address, mask, gateway and DNS server would be typed by hand on every device.
+==DHCP has four steps: Discover, Offer, Request and Acknowledge.== The request is broadcast so that other servers learn their offer was not chosen.
+DHCP runs over UDP, a simple transport that sends single messages. The server listens on port 67 and the client on port 68.
+The server owns a scope, also called an address pool: the addresses it may lend. An exclusion is an address inside the scope that it must never lend.
+A reservation ties one address to one MAC address. In other words, a printer can always receive the same number while still using DHCP.
+In the Windows Server demo the server is static at 192.168.0.10. Its scope is 192.168.0.1 to 192.168.0.100 with .1 to .20 excluded, so the client receives .21 [12].
+On that Windows client, ipconfig /release gives the address back and ipconfig /renew asks again. The ipconfig /all command shows the lease and the server's address.
+A home router's screen shows the same idea. In the course example its pool starts at 192.168.0.20 and ends at .254, which leaves .1 to .19 for fixed devices [12].
+@photo h02p | A home router, which usually runs the DHCP server
+  soho
+  how: This small box on your shelf hands out the addresses at home.
+  desc: One box does several jobs. First, it is your gateway. Second, it usually runs the DHCP server. Without it: your phone would get no address. Takeaway: at home the router is the reception desk.
+@seq h02a | The four DHCP messages
+  actors: Client; DHCP server
+  0>1 Discover (broadcast)
+  1>0 Offer: 192.168.200.10
+  0>1 Request that offer (broadcast)
+  1>0 Acknowledge with lease
+  how: Read the four arrows from top to bottom.
+  desc: The client has no address, so it shouts. A server offers one. The client accepts in public. The server confirms. First, the offer is not yet yours. Second, the acknowledge makes it official. Without it: every address would be typed. Takeaway: discover, offer, request, acknowledge.
+@star h02b | What one DHCP answer contains
+  centre: DHCP answer
+  leaves: IP address; Subnet mask; Default gateway; DNS servers; Lease time
+  how: Start in the middle and read each spoke.
+  desc: One reply carries all the settings. First, they travel together. Second, a wrong value causes its own symptom. Without it: each setting would need typing. Takeaway: one answer, five settings.
+### DHCP lease
+Definition of a binding, which the server keeps for each lease (RFC 2131, section 1.5): "A binding is a collection of configuration parameters, including at least an IP address, associated with or 'bound to' a DHCP client." [9]
+That is, the server writes down which client holds which settings.
+In simple words: a library record of who borrowed which book and until when.
+Its job: it limits how long a device may use an address before it must ask again.
+How it works: the client renews at half of the lease with the same server, and near the end it asks any server [3].
+Where you meet it: in the server's lease list and in the output of ipconfig /all.
+Example: Windows Server offers a default lease of eight days, which the administrator can make longer or shorter [12].
+Without it: addresses of devices that left would never return to the pool, and the pool would fill up.
+A lease is a loan with an end date. That is, the address is yours only until the time runs out or is renewed.
+Lease length is a trade. Short leases return addresses quickly, which suits a cafe. Long leases survive a short server outage, which suits an office.
+No real-world object: it is a method or a piece of software inside a device, so there is nothing to photograph. The two diagrams draw it.
+@flow h03a | The life of a lease
+  Discover > Bound > Renew at half time > Rebind near the end > Release or expire
+  how: Read from left to right.
+  desc: The client gets an address and becomes bound. First, it renews early. Second, if that fails it asks any server. Without it: departed devices would keep addresses. Takeaway: renew early.
+@cols h03b | Short leases and long leases
+  Short lease: addresses come back fast; more messages; good for guests
+  Long lease: fewer messages; survives an outage; good for offices
+  how: Compare the two columns.
+  desc: Each length has a gain and a price. First, short favours reuse. Second, long favours calm. Without it: one length would be forced on all. Takeaway: match the lease to the visitors.
+### DHCP relay agent
+Definition of a relay agent (RFC 2131, section 1.5): "A BOOTP relay agent or relay agent is an Internet host or router that passes DHCP messages between DHCP clients and DHCP servers." [9]
+That is, it is a go-between for networks that have no DHCP server of their own.
+In simple words: a mail clerk on each floor who carries forms to the single office downstairs.
+Its job: it lets one DHCP server serve many subnets.
+How it works: routers do not forward broadcasts, so the relay catches the client's broadcast and sends it to the server, marked with the subnet it came from [3].
+Where you meet it: on a router or on a switch that can route, in a building with several subnets.
+Example: a building has one subnet per floor and one DHCP server. A relay on each floor's router passes the requests down and the answers back [12].
+Without it: you would need a DHCP server on every subnet.
+The mark matters. That is, the server reads it and chooses the pool that belongs to that subnet.
+If one floor gets no addresses while others do, look at that floor's relay first.
+@photo h04p | A switch that can also route, a common home for a relay
+  l3switch
+  how: This kind of box joins several subnets, so it can pass DHCP messages between them.
+  desc: A relay sits where subnets meet. First, it hears the local broadcast. Second, it forwards it to the server. Without it: the broadcast would stop here. Takeaway: the relay lives at the border.
+@seq h04a | A request passes through a relay
+  actors: Client; Relay; DHCP server
+  0>1 Discover (broadcast)
+  1>2 Discover with subnet mark
+  2>1 Offer from the right pool
+  1>0 Offer
+  how: Read from top to bottom.
+  desc: The relay carries the messages both ways. First, the client only shouts locally. Second, the server answers through the relay. Without it: the shout would die at the router. Takeaway: relay for reach.
+@star h04b | One server, many floors
+  centre: DHCP server
+  leaves: Relay on floor 1; Relay on floor 2; Relay on floor 3
+  how: Start in the middle and read each spoke.
+  desc: Every floor reaches the same server. First, settings are managed in one place. Second, each floor keeps its own pool. Without it: three servers would need care. Takeaway: centralise with relays.
+### APIPA
+Definition of IPv4 link-local addressing (RFC 3927, abstract): "This document describes how a host may automatically configure an interface with an IPv4 address within the 169.254/16 prefix that is valid for communication with other devices connected to the same physical (or logical) link." [4]
+That is, with no server, a device gives itself an address that works only on its own local network.
+In simple words: guests who invent name tags because reception is closed, and can only talk inside the room.
+Its job: it lets devices talk locally when no DHCP server answers.
+How it works: the device picks an address from 169.254.0.1 to 169.254.255.254 with the mask 255.255.0.0 and checks that nobody else uses it [4].
+Where you meet it: in Windows it is called APIPA, automatic private IP addressing, and is on by default. Linux calls it link-local only [12].
+Example: in the course demo a Windows 10 machine with no reachable server shows 169.254.108.44 [12].
+Without it: devices with no server would have no address at all, not even for the local network.
+==An address starting with 169.254 means that no DHCP server answered.== Treat it as a symptom, not as a working setup.
+Routers do not forward these addresses. That is, ten such computers on one switch can talk to each other but cannot reach the Internet.
+No real-world object: it is a method or a piece of software inside a device, so there is nothing to photograph. The two diagrams draw it.
+@flow h05a | How a device ends up with 169.254
+  Ask for DHCP > No answer > Pick a 169.254 address > Check nobody has it > Use it locally
+  how: Read from left to right.
+  desc: The device falls back when nobody answers. First, it tries the server. Second, it helps itself. Without it: there would be no local talk. Takeaway: a fallback, not a fix.
+@cols h05b | What a link-local address can and cannot do
+  Can: talk on the same switch; need no server
+  Cannot: pass a router; reach the Internet; receive a gateway
+  how: Compare the two columns.
+  desc: The left column is what works. The right column is what fails. First, local traffic is fine. Second, nothing leaves. Without it: the symptom would confuse you. Takeaway: local only.
+### ARP
+Definition of ARP (RFC 826, abstract): "Presented here is a protocol that allows dynamic distribution of the information needed to build tables to translate an address A in protocol P's address space into a 48.bit Ethernet address." [10]
+That is, machines learn, while they run, which Ethernet address belongs to an IP address.
+In simple words: asking the room who has this IP address, and writing down the answer.
+Its job: it finds the MAC address that goes with a known IP address on the local network.
+How it works: the sender broadcasts an ARP request, the owner of the address replies directly, and the sender stores the pair [5].
+Where you meet it: on every Ethernet and Wi-Fi network that uses IPv4.
+Example: an administrator tries to reach a server at 192.168.1.115. The computer broadcasts who has 192.168.1.115, and only that server answers with its MAC address [12].
+Without it: the computer would know where to send but could not build the frame that carries the packet.
+A MAC address is the hardware address of a network card. A broadcast is a frame sent to every device on the local network.
+==ARP only works inside one local network, because routers do not forward its broadcasts.== For a far server you ask for the gateway's MAC address instead.
+In a capture of a ping to an unused address, 192.168.0.205, the computer repeats the ARP request and gets no reply. Ping then reports destination host unreachable [12].
+@photo h06p | A network card, the part that owns a MAC address
+  nic
+  how: Each card like this has its own hardware address.
+  desc: ARP finds the address of a card. First, the IP address names the machine. Second, the MAC address names the card. Without it: the frame would have no receiver. Takeaway: ARP links the two.
+@seq h06a | ARP finding a neighbour
+  actors: Computer 1; Printer; Computer 2
+  0>1 who has 192.168.1.115? (broadcast)
+  0>2 who has 192.168.1.115? (broadcast)
+  2>0 I do, my MAC is aa:bb
+  how: Read from top to bottom.
+  desc: The question reaches every device, and only the owner answers. First, the printer hears and stays silent. Second, computer 2 replies directly. Without it: the frame could not be built. Takeaway: all hear, one replies.
+@flow h06b | Choosing whose MAC to ask for
+  Destination IP > Same subnet? > Yes: ask for its MAC, No: ask for the gateway's MAC > Send the frame
+  how: Read from left to right.
+  desc: The sender first compares the networks. First, a neighbour is asked directly. Second, a stranger goes through the gateway. Without it: the computer would ask for far machines in vain. Takeaway: ARP is local.
+### ARP cache
+Definition of ARP cache validation (RFC 1122, section 2.3.2.1): "An implementation of the Address Resolution Protocol (ARP) [LINK:2] MUST provide a mechanism to flush out-of-date cache entries." [13]
+That is, the saved answers must be thrown away when they become old.
+In simple words: a list of phone numbers that you cross out when they are stale.
+Its job: it remembers recent answers so that the computer does not ask for every packet.
+How it works: each entry pairs an IP address with a MAC address and ages out after a while.
+Where you meet it: you can read it with arp -a on Windows, Linux and macOS [12].
+Example: Windows shows each row with a type: dynamic means it was learned by ARP, and static means an administrator typed it [12].
+Without it: every single frame would be preceded by a broadcast question.
+On Linux the newer command ip neigh shows the same table.
+A wrong entry can send data to the wrong card. That is, a false ARP reply, called ARP spoofing, is a real attack on a local network.
+No real-world object: it is a method or a piece of software inside a device, so there is nothing to photograph. The two diagrams draw it.
+@flow h07a | Cache first, broadcast second
+  Need a MAC > Check the cache > Broadcast only if missing > Store the answer > Send the frame
+  how: Read from left to right.
+  desc: The machine looks before it asks. First, a hit sends at once. Second, a miss asks and remembers. Without it: the network would be full of questions. Takeaway: ask once, remember.
+@cols h07b | Dynamic and static entries
+  Dynamic: learned by ARP; ages out
+  Static: typed by an administrator; stays until changed
+  how: Compare the two columns.
+  desc: The left column is the normal case. The right column is a manual choice. First, dynamic entries refresh themselves. Second, static entries need care. Without it: you could not read arp -a. Takeaway: most entries are dynamic.
+### Default gateway
+Definition of the default gateway list (RFC 1122, section 3.3.1.1): "A host IP layer MUST maintain a list of default gateways." [13]
+That is, each host keeps the address of at least one router to use when a destination is not local.
+In simple words: the mail room by the exit, where all letters for other cities go.
+Its job: it carries traffic from your subnet to every other network.
+How it works: the host sends the frame to the gateway's MAC address while the IP destination stays that of the far server.
+Where you meet it: in the network settings, usually as the first or last usable address of the subnet.
+Example: a laptop with 192.168.1.23 reaches a website through the gateway 192.168.1.1.
+Without it: local devices would work and everything outside would fail.
+==Across the path the IP addresses stay, while the MAC addresses change at every hop.== The exception is address translation at the home router, a later topic.
+Two routers can share one virtual gateway address with VRRP, the Virtual Router Redundancy Protocol. If one fails, the other takes over [8].
+@photo h08p | A router, the usual default gateway
+  router
+  how: Traffic that leaves your network passes through a box like this.
+  desc: The gateway is the way out. First, local frames stay inside. Second, far ones go to the router. Without it: you would be cut off from other networks. Takeaway: one exit door.
+@flow h08a | Leaving the local network
+  Laptop 192.168.1.23 > Gateway 192.168.1.1 > Other routers > Website
+  how: Read from left to right.
+  desc: The laptop hands the packet to its gateway. First, the frame goes to the router. Second, routers pass the packet on. Without it: the website could not be reached. Takeaway: out through the gateway.
+@cols h08b | Local and remote destinations
+  Same subnet: send directly; ARP for the target
+  Other subnet: send to the gateway; ARP for the gateway
+  how: Compare the two columns.
+  desc: The destination decides the path. First, neighbours are reached directly. Second, strangers need the router. Without it: the host would not know where to send. Takeaway: compare, then choose.
+### ICMP
+Definition of ICMP (RFC 792, introduction): "ICMP, uses the basic support of IP as if it were a higher level protocol, however, ICMP is actually an integral part of IP, and must be implemented by every IP module." [6]
+That is, it travels inside IP packets and every device that speaks IP must understand it.
+In simple words: the stamp on a returned letter that says why it came back.
+Its job: it reports errors and helps to test the network. It does not fix the problem [12].
+How it works: a device builds a small message with a type: echo request, echo reply, destination unreachable or time exceeded [6].
+Where you meet it: behind the ping and traceroute tools, and in errors that routers send.
+Example: a router that cannot deliver a packet sends destination unreachable back to the sender.
+Without it: packets would vanish silently, and the sender could not tell why.
+ICMP is connectionless: it sends a message without first setting up a session. It carries reports, never your application's data [12].
+Many operating system firewalls block ICMP because attackers can abuse it. In other words, silence does not prove that a host is off.
+IPv6 uses its own version, ICMPv6, also to discover routers and neighbours [12].
+No real-world object: it is a method or a piece of software inside a device, so there is nothing to photograph. The two diagrams draw it.
+@star h09a | The common ICMP messages
+  centre: ICMP
+  leaves: Echo request; Echo reply; Destination unreachable; Time exceeded
+  how: Start in the middle and read each spoke.
+  desc: Each message type says one thing. First, two of them test. Second, two of them report failure. Without it: every fault would look the same. Takeaway: the type is the news.
+@seq h09b | An error comes back
+  actors: Sender; Router; Destination
+  0>1 packet for an unknown network
+  1>0 destination unreachable
+  how: Read from top to bottom.
+  desc: The router reports instead of staying silent. First, the packet cannot go on. Second, the sender learns why. Without it: the sender would wait and guess. Takeaway: errors travel back.
+### Ping
+Definition of ping (RFC 2151, section 3.2): "Ping, reportedly an acronym for the Packet Internetwork Groper, is one of the most widely available tools bundled with TCP/IP software packages." [11]
+That is, it is a small tool that almost every system has.
+In simple words: knocking on a door to see whether someone is home.
+Its job: it tests whether another host answers, and how long the answer takes.
+How it works: it sends an ICMP echo request and waits for an echo reply.
+Where you meet it: in the command prompt or terminal of any computer.
+Example: ping -t on Windows repeats until you stop it. When the course's server is shut down, the replies turn into request timed out [12].
+Without it: you would have to open an application to learn whether a machine is reachable.
+A capture of ping google.com shows four echo requests and four echo replies. No ARP question is needed when the gateway's MAC address is already cached.
+A failed ping does not always mean a dead host, because a firewall may drop ICMP. Test the port of the service as well.
+No real-world object: it is a method or a piece of software inside a device, so there is nothing to photograph. The two diagrams draw it.
+@seq h10a | A successful ping
+  actors: Your computer; Server
+  0>1 echo request
+  1>0 echo reply
+  how: Read from top to bottom.
+  desc: One question and one answer. First, the request goes out. Second, the reply comes back and is timed. Without it: you could not measure the round trip. Takeaway: ask and time.
+@cols h10b | Reading a ping result
+  Reply: host reachable; time shown
+  Request timed out: no answer in time
+  Destination unreachable: no way to deliver
+  how: Compare the columns.
+  desc: Three results mean three things. First, a reply is success. Second, silence and an error are different. Without it: you would treat every failure alike. Takeaway: read the words.
+### Traceroute
+Definition of traceroute (RFC 2151, section 3.4): "Traceroute is another common TCP/IP tool, this one allowing users to learn about the route that packets take from their local host to a remote host." [11]
+That is, it shows the stops between your machine and the far one.
+In simple words: a list of the stations your train passes.
+Its job: it lists the routers on the way to a destination.
+How it works: it sends packets with a time to live of 1, then 2, then 3. Each router that drops one sends back time exceeded and so names itself.
+Where you meet it: the command is traceroute on Linux and macOS, and tracert on Windows [12].
+Example: the course traces from California to baidu.com. It starts at the home router 192.168.0.1, and some routers on the way never answer [12].
+Without it: you would know that something is broken but not where.
+TTL, time to live, is a counter in each packet that every router lowers by one.
+A line that shows request timed out in the middle is not always a fault. That is, the router forwarded your packets but chose not to answer.
+No real-world object: it is a method or a piece of software inside a device, so there is nothing to photograph. The two diagrams draw it.
+@seq h11a | How the route is revealed
+  actors: Computer; Router 1; Router 2
+  0>1 TTL 1
+  1>0 time exceeded
+  0>2 TTL 2
+  2>0 time exceeded
+  how: Read from top to bottom.
+  desc: The computer raises the count step by step. First, the near router answers. Second, the next one does. Without it: the path would stay hidden. Takeaway: errors map the road.
+@cols h11b | What ping and traceroute tell you
+  Ping: one target; reply or not; round trip time
+  Traceroute: every hop; where it stops; delay per hop
+  how: Compare the two columns.
+  desc: Ping asks if, traceroute asks where. First, start with ping. Second, trace when it fails or is slow. Without it: the two tools would seem the same. Takeaway: two questions, two tools.
+## 8
+Follow one laptop opening a website from the moment it joins. That is, watch each helper do its part.
+Step 1: the laptop broadcasts a DHCP Discover because it has no address.
+Step 2: the home router offers 192.168.1.23, the laptop requests it, and the router acknowledges with the gateway 192.168.1.1.
+Step 3: the browser asks DNS for the website's address and receives one outside the local block.
+Step 4: the laptop sends an ARP question for 192.168.1.1 and receives the router's MAC address.
+Step 5: it sends the packet with the website as IP destination and the router as MAC destination. ==Across the path the IP addresses stay, while the MAC addresses change at every hop.== The only exception is address translation at the home router, which is a later topic.
+Step 6: if a router cannot deliver it, an ICMP message returns to explain.
+@seq d8 | Joining and then sending
+  actors: Laptop; Router; Website
+  0>1 DHCP discover and request
+  1>0 address and gateway
+  0>1 ARP for gateway
+  1>0 router MAC address
+  0>2 first request through router
+  how: Read from top to bottom.
+  desc: The first two arrows give the laptop its settings. The next two find the router's hardware address. The last sends real data. First, only the last arrow is what the user wanted. Without it: the earlier steps have no purpose. Takeaway: setup first, data second.
+## 9
+A staff member says, "The internet is broken on my computer." That is, a vague report that you turn into facts.
+|Word you need|Meaning in this example|
+|Gateway|The office router|
+|169.254 address|Self-assigned, no DHCP|
+|ping|Are you there?|
+|DNS|Name to address lookup|
+Step 1: look at the address. It reads 169.254.10.5, so no DHCP server answered. The fault is at the start of the chain.
+Step 2: check the cable and the switch port. The cable is loose, so reseat it. The machine then gets 192.168.1.40.
+Step 3: ping the gateway. A reply proves that the local network works.
+Step 4: ping an outside address. A reply proves that the path out works.
+Step 5: open a site by name. If the address works but the name fails, the fault is DNS.
+Without it: someone might reinstall the browser for a loose cable. With it: the cause is found in minutes.
+What to notice: First, start near yourself and move outward; that is, do not test a far server before your own gateway. Second, one test answers one question; in other words, note what each result rules out. Third, names and addresses fail separately; by this I mean that a working ping to an address says nothing about DNS.
+@flow d9 | Testing from near to far
+  Own address > Ping gateway > Ping outside > Test a name
+  how: Read from left to right and stop at the first failure.
+  desc: Each box tests a longer stretch of the path. A failure points to the stretch just added. First, the order keeps the search small. Without it: you would guess at random. Takeaway: move outward one step at a time.
+## 10
+You use these whenever a device joins or a connection fails. That is, in homes, offices, data centres and clouds.
+|Situation|What you use|What you learn|
+|New device cannot connect|Check address|Did DHCP answer?|
+|Website slow|traceroute|Where delay grows|
+|Server seems down|ping, then a port test|Host or service problem|
+|Two devices fight|ARP table|Duplicate address|
+|Printer must be fixed|DHCP reservation|Stable address|
+For example, a server may not answer ping yet still serve web pages, because a firewall blocks ICMP. In other words, no reply does not prove that the host is off.
+To test a service, try the port it uses. A tool such as curl or a TCP port check tells you whether the program answers, which ping cannot.
+In other words, ping tests the machine's network stack, not your application.
+## 11
+Inside the operating system, these helpers are small state machines and tables. That is, each remembers where it is.
+First, the DHCP client moves through states: asking, offered, bound and renewing. It keeps a timer for the lease.
+Second, the ARP table holds pairs of IP and MAC addresses. An entry ages out, and the machine asks again. Many systems refresh entries that are still in use.
+Third, a host can announce itself with a gratuitous ARP, which is an unrequested message that says "this address is at this MAC". It is used to detect duplicates and to move an address to another machine during failover [7].
+Fourth, the kernel creates ICMP messages itself. It answers echo requests, and it sends errors when it has no route or no listening service. Error messages quote the start of the failed packet, so the sender can match them.
+Routers limit how many ICMP messages they produce, to protect themselves. That is, missing hops in a traceroute often mean a router chose not to answer, not that it is broken.
+@flow d10 | The life of a DHCP lease
+  Discover > Bound > Renew at half time > Rebind near the end > Release or expire
+  how: Read from left to right.
+  desc: The client gets an address and becomes bound. It renews with its server halfway through. If that fails, it asks any server. Finally it gives the address back or loses it. First, renewal happens long before expiry. Without it: addresses of departed devices would never return to the pool. Takeaway: a lease is renewed early.
+@cols d11 | What ping and traceroute each tell you
+  ping: one destination; reply or not; round trip time; packet loss
+  traceroute: every hop; where it stops; delay per hop; path changes
+  how: Compare the two columns.
+  desc: ping answers whether one target replies and how long it takes. traceroute shows the routers on the way. First, ping is a quick check. Second, traceroute locates the problem. Without it: you would know that something failed but not where. Takeaway: ping asks if, traceroute asks where.
+## 12
+You can model the two tables in a few lines of Python to see the logic. That is, this is a simulation, not real network code.
 ```
-# test_tuning.py
-def accept(change):
-    before, after = change.get("before_p99"), change.get("after_p99")
-    return before is not None and after is not None and after < before
+# join_demo.py
+import itertools
 
-assert accept({"before_p99": 12.0, "after_p99": 9.0})
-assert not accept({"after_p99": 9.0})
-assert not accept({"before_p99": 9.0, "after_p99": 12.0})
-print("changes need proof")
+pool = (f"192.168.1.{n}" for n in itertools.count(100))
+leases = {}
+arp = {}
+
+def dhcp(mac):
+    if mac not in leases:
+        leases[mac] = next(pool)
+    return leases[mac]
+
+def arp_lookup(ip):
+    if ip not in arp:
+        owner = next((m for m, a in leases.items() if a == ip), None)
+        print("broadcast: who has", ip)
+        if owner is None:
+            return None
+        arp[ip] = owner
+    return arp[ip]
+
+a = dhcp("aa:aa")
+b = dhcp("bb:bb")
+print(a, b, dhcp("aa:aa"))
+print(arp_lookup(b))
+print(arp_lookup(b))
 ```
-The last two assertions are the negative cases: a missing baseline and a worse result are both refused. The name p99 means the value that ninety nine of every hundred requests stay under, which shows the slow tail better than an average does. Use the same load for both runs, repeat each run a few times and write down the spread. One lucky run can make a useless change look like a success.
+Lines 4 to 6: an address pool, the server's lease table and the client's ARP table.
+Lines 8 to 11: the same machine gets the same address while its lease is remembered.
+Lines 13 to 20: the lookup broadcasts only when the answer is not cached.
+Using it: run python join_demo.py. It prints two different addresses, repeats the first one, broadcasts once and then answers from the cache.
+On a real machine, the commands arp -a, ipconfig /all and tracert show the same ideas. On Linux use ip neigh, ip addr and traceroute.
+@flow d12 | Cache first, broadcast second
+  Need a MAC > Check the cache > Broadcast only if missing > Store the answer > Send the frame
+  how: Read from left to right.
+  desc: The machine first checks its own table. Only when the pair is missing does it ask the whole link and remember the reply. It then sends the frame. First, caching keeps broadcasts rare. Without it: every frame would be preceded by a question. Takeaway: ask once, remember.
+## 13
+Failures here are common, and each has a sign. That is, learn the signs and you save hours.
+|What goes wrong|What you see|Safe reaction|
+|DHCP server down|169.254 address|Restart service, check relay|
+|Address pool full|New devices fail, old ones work|Enlarge pool or shorten lease|
+|Two DHCP servers|Random wrong settings|Find and remove the rogue one|
+|Wrong gateway|Local works, outside fails|Correct the setting|
+|Duplicate address|Connection flaps|Find both and change one|
+|ICMP blocked|ping fails, site works|Test the port instead|
+==A rogue DHCP server can hand every device a false gateway.== That is, an attacker or a forgotten home router can redirect traffic. Managed switches offer DHCP snooping, which only trusts answers from known ports.
+The same is true for ARP. A device can claim another's address, called ARP spoofing. Switches with dynamic ARP inspection check claims against known leases. For important traffic, encryption such as TLS still protects the content.
+Do not block all ICMP at a firewall without thought. One ICMP message tells senders that a packet is too large, and blocking it can cause connections that hang. This is explained with MTU in a later note.
+You can test the logic of a troubleshooting script too.
+```
+# test_join.py
+def diagnose(ip, gw_ok, out_ok, name_ok):
+    if ip.startswith("169.254."):
+        return "dhcp"
+    if not gw_ok:
+        return "local"
+    if not out_ok:
+        return "path"
+    if not name_ok:
+        return "dns"
+    return "ok"
+
+assert diagnose("169.254.1.2", False, False, False) == "dhcp"
+assert diagnose("192.168.1.9", True, True, False) == "dns"
+assert diagnose("192.168.1.9", False, False, False) == "local"
+print("diagnosis order is correct")
+```
+The second assertion is a useful negative case, since a working path must not be blamed for a name failure.
 @layers d13f | How each failure shows up and what to do
-  Huge buffers added: Delay grows under load; Measure latency, shrink
-  Offloads turned off blindly: Processor load rises; Change one, compare
-  Settings copied from a blog: No gain or harm; Test on your own load
-  All interrupts on one core: One hot core; Spread queues
-  No baseline: Cannot tell if better; Measure first
+  DHCP server down: 169.254 address; Restart service, check relay
+  Address pool full: New devices fail, old ones work; Enlarge pool or shorten lease
+  Two DHCP servers: Random wrong settings; Find and remove the rogue one
+  Wrong gateway: Local works, outside fails; Correct the setting
+  Duplicate address: Connection flaps; Find both and change one
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, huge buffers added shows as "delay grows under load", so the safe reaction is "measure latency, shrink". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
-Write down the old value before you change a setting. That is, you can then return to it in seconds if the numbers get worse.
+  desc: The left label of each row names a failure, and two cells follow it. First, find the symptom you see. Second, read the label of that row to find the cause. Third, apply the reaction. For example, dhcp server down shows as "169.254 address", so the safe reaction is "restart service, check relay". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
-Production tuning follows a careful routine. That is, small steps with a way back.
-Start with the application: fewer small writes, reused connections and sensible timeouts. Then look at counters for drops and at which core does the work. Only then adjust queues, affinity or offloads, one at a time.
-eBPF tools let you observe the running kernel with little overhead, for example to time how long packets wait in each place. They need privileges, so limit who may load programs.
-Test at the packet sizes and connection counts you really serve. A test with one large flow tells little about many small requests.
-==Keep every tuning setting in version control with the reason and the measurement.== That is, nobody should meet a mystery value on a server.
-After a kernel upgrade, measure again, because defaults and drivers change and an old setting can become harmful.
-Keep a rollback ready that restores the old values with one command. In other words, the safest change is one you can undo while users are waiting. Try it once. Then record the result.
-@flow d14f | The order of production tuning
-  Fix the application > Read drop counters > Change one setting > Measure again > Keep or roll back
-  how: Follow the numbered arrows in order.
-  desc: This is a careful routine. First, remove waste in the application. Second, find where packets are lost. Third, change one setting. Fourth, measure under the same load. Fifth, keep it only if it helped. Without it: mystery values pile up on servers. Takeaway: every change needs a way back.
+Larger networks add care around these simple helpers. That is, the same ideas with protection and scale.
+A relay agent marks each forwarded request with the subnet it came from, so the server can choose the right pool. In other words, one server can serve many networks.
+Gateway redundancy protocols such as VRRP let two or more routers share a virtual address and MAC address [8]. One is active and the others wait. Hosts keep one gateway setting and do not notice a switch.
+Lease length is a trade. Short leases return addresses quickly, which suits a café with many visitors. Long leases reduce traffic and survive a short server outage, which suits a stable office.
+==Lease length trades fast reuse of addresses against resilience to a server outage.== That is, with a one-hour lease, a two-hour outage leaves devices without addresses.
+IPv6 replaces ARP with Neighbor Discovery, which uses ICMPv6, and it can configure addresses without DHCP. It has its own note. For example, blocking all ICMPv6 will break an IPv6 network.
+For measurement over time, teams send probes automatically and chart the loss and delay. A single ping can mislead, so use many samples and look at the spread.
+@flow d14f | How a relay serves a second network
+  Client broadcasts > Relay marks the subnet > Server picks the pool > Offer returns
+  how: Follow the arrows from the client to the offer.
+  desc: The server sits in another network. First, the client shouts on its own network. Second, the relay adds where the request came from. Third, the server chooses the matching pool. Fourth, the offer travels back. Without it: every network would need its own server. Takeaway: one server can serve many networks.
 ## 15
-NAPI entered Linux in the early 2000s, and eBPF grew from the older Berkeley Packet Filter. That is, the fast path evolved in steps. The packet filter name BPF comes from a 1993 paper [3]. Later came a 2005 book on Linux internals [6], the XDP paper of 2018 [5] and io_uring in 2019 [4].
+The names describe the jobs. That is, DHCP is the Dynamic Host Configuration Protocol, because it configures hosts and does so dynamically. The name DHCP appears in RFC 1531, published in 1993.
+ARP is the Address Resolution Protocol, since it resolves one address into another. ICMP is the Internet Control Message Protocol. The word ping is borrowed from the sound of a sonar pulse, and traceroute traces the route.
 |Year|What happened|Who or source|
-|1993|BSD packet filter paper published|McCanne and Jacobson|
-|2002|epoll added to Linux|Kernel developers|
-|2014|Extended BPF merged|A. Starovoitov and others|
-|2019|io_uring released|J. Axboe|
-Each step removed a kind of repeated work: scanning, copying, crossing or interpreting. In other words, the history is a list of costs removed.
-Please verify dates in the listed sources before quoting them. Read the original papers. Note which edition you used.
+|1981|ICMP defined|RFC 792, J. Postel [6]|
+|1982|ARP defined|RFC 826, D. Plummer [5]|
+|1983|ping written|Mike Muuss|
+|1985|BOOTP, the forerunner of DHCP|RFC 951|
+|1987|traceroute written|Van Jacobson (verify year)|
+|1997|DHCP in its current form|RFC 2131, R. Droms [3]|
+BOOTP gave fixed settings to machines that started from the network. DHCP added leases and a pool, so addresses could be reused.
+In other words, the change was from a fixed list to a lending library.
 ## 16
-Some problems appear only under real load. That is, rehearse them.
-|Failure|Why it happens|How you notice|What helps|
-|Ring drops in bursts|Poller too slow for spikes|Card counters|Larger ring, more queues|
-|Accept queue full|Too many new connections|Connection timeouts|Larger backlog, faster accept|
-|Softirq load on one core|All flows hash together|Per-core graphs|Flow steering|
-|Memory pressure|Large socket buffers|Allocation failures|Limit buffers|
-|Regression after upgrade|Changed defaults|Latency rises|Keep baselines|
-The accept queue holds connections that are complete but not yet taken by the program. First, check its size. Second, check how fast you accept. Third, check timeouts. Fourth, retest. Change one thing between tests, note the load you used and keep the old values, so that you can return to them if the result is worse than before.
+These failures tend to appear at busy moments, such as Monday morning. That is, many devices join at once.
+|Failure|Blast radius|How you notice|Recovery|
+|DHCP server crashes|New and renewing devices|Growing 169.254 reports|Restart, use a standby|
+|Pool exhausted|Late arrivals|Guests cannot join|Shorter lease, larger pool|
+|Active gateway dies|Whole subnet|All outside traffic stops|Standby takes over|
+|Broadcast storm|Whole local network|Everything slow|Remove the loop|
+|Rogue DHCP server|Devices that renew|Wrong gateway or DNS|Disconnect it, renew leases|
+First, ask who is affected: one device, one subnet or everyone. Second, check the address of an affected device. Third, ping the gateway. Fourth, look at the server's lease list and logs.
+Existing devices keep working for a while after the server dies, because their leases still run. That is why the failure can look strange and gradual.
+Set an alert on the share of pool in use, for example at 80 percent. In other words, you find out before users do.
 ## 17
-Beginners expect the wrong things. That is, check yourself.
+Beginners mix these helpers up. That is, check your mental model against this table.
 |Mistake|Why it happens|What is true|
-|Faster card means faster app|Bigger number|The path may limit it|
-|Zero-copy means no copy ever|The name|It removes specific copies|
-|Threads per connection scale|Simple to write|Memory and switching grow|
-|Bigger buffers fix drops|They delay them|They add latency|
-|Bypass the kernel always|It is fastest|You lose its features|
-The first mistake is common. For example, an application that does one database query per request will not get faster from a better card.
-In other words, find the slowest part before buying anything. A profiler and a few counters usually show it within minutes, which is far cheaper than new hardware. Start there every time.
+|DHCP gives MAC addresses|Both are addresses|The MAC is set by the card|
+|ARP finds faraway servers|It seems to locate hosts|It works only on the local link|
+|No ping reply means down|Silence looks final|Firewalls may drop ICMP|
+|The gateway is the Internet|It leads outward|It is only the next router|
+|traceroute shows one fixed path|It lists hops once|Paths can change between packets|
+The third mistake wastes the most time. For example, many cloud servers ignore ping by default while serving requests normally.
+The second mistake leads to wrong searches in a capture. In other words, you will never see an ARP question for a website's address, only for your gateway.
+Say what you tested and what you saw, such as "ping to the gateway answered, ping to 8.8.8.8 did not". This gives the next person facts instead of guesses.
 ## 18
-Related terms get confused. That is, compare them.
+Some neighbouring ideas deserve a short comparison. That is, do not confuse them.
 |Term|What it is|Difference|
-|Interrupt|Hardware signal|Starts work|
-|Softirq|Deferred kernel work|Does the processing|
-|eBPF|In-kernel programs|Many hook points|
-|XDP|One early hook|Before the stack|
-|DPDK|Bypass library|Outside the stack|
-XDP and DPDK both handle packets very early, but XDP stays inside the kernel and works with it, while DPDK takes the card away from it. That is, one cooperates and the other replaces.
-Choose by which features you need to keep. Firewall rules, capture tools and socket programs keep working with the first and need replacing with the second.
+|DNS|Turns names into addresses|DHCP tells you which DNS to use|
+|NDP|IPv6 neighbour discovery|Replaces ARP for IPv6|
+|SLAAC|IPv6 self-configuration|Address without a DHCP lease|
+|Static IP|Typed by hand|No lease, you track it|
+|MAC table|Switch's table of MAC and port|Not the same as the ARP cache|
+A switch learns which MAC address sits on which port. A host learns which MAC address belongs to which IP. That is, the two tables answer different questions.
+For example, when a virtual machine moves to another physical server, the switch table must update while the ARP entry can stay the same. In other words, location and identity are stored separately.
+Keep both tables in mind when you debug a fault that follows a machine move.
 ## 19
-Choose the lightest tool that meets the measured need. That is, escalate slowly.
-|Need|Choice|Price|
-|Many idle connections|epoll or an async library|Event-style code|
-|Serve static files|sendfile|Only unchanged data|
-|Drop bad traffic early|XDP|Kernel programming skill|
-|Very high packet rate|Kernel bypass|Lose kernel features|
-|More capacity in general|More machines|Distribution complexity|
-The sensible default is a well-written program on the normal stack with standard settings. In other words, reach for the deeper tools only when the numbers demand it.
-Write down the target that justified the change. Remove the tuning if the target no longer applies, so that later readers are not puzzled.
+There are real choices to make when you design a network. That is, each has a price.
+|Choice|Gain|Price|Pick it when|
+|DHCP for servers|Central control|Address could change|Use reservations|
+|Static servers|Predictable|Manual tracking|Few critical machines|
+|Short leases|Fast reuse|More traffic, less outage tolerance|Guest networks|
+|Long leases|Calm and resilient|Slow reuse|Stable offices|
+|Allow ICMP|Easy diagnosis|Small information leak|Internal networks|
+A common balance is reservations for servers and printers, and ordinary leases for laptops and phones. In other words, the address is fixed in one place and still managed centrally.
+At the border, allow the useful ICMP types and limit their rate, instead of blocking everything.
+Whatever you choose, write it down. For example, a short table of reserved addresses saves hours when a server is rebuilt.
 ## 20
-Interviewers use this topic to test depth. That is, explain the path and the cost.
+Interviewers like to ask what happens when a computer joins a network. That is, tell it as a story.
 |Question|Answer|
-|How does a packet reach a program?|Ring, interrupt, poll, stack, socket, read|
-|Why NAPI?|To avoid an interrupt storm|
-|What does zero-copy save?|Processor time and memory bandwidth|
-|What is XDP for?|Acting on packets before the stack|
-|How do you find drops?|Counters at each stage|
-A strong answer names a trade-off for each tool: batching against delay, bypass against features, buffers against latency.
-Also say how you would prove the bottleneck before changing anything, with counters, profiles and a repeatable load test.
-If you have not done it in practice, say so and describe how you would learn and check it.
+|What are the DHCP steps?|Discover, offer, request, acknowledge|
+|What does ARP do?|Finds the MAC for a local IP|
+|How does traceroute work?|Raises TTL and reads time exceeded replies|
+|What does a 169.254 address mean?|No DHCP server answered|
+|Do MAC addresses stay the same end to end?|No, they change at each hop|
+|Why might ping fail but the site load?|ICMP is filtered|
+A strong answer to "what happens when you open a website" starts here: settings from DHCP, name lookup with DNS, ARP for the gateway, then TCP and TLS, then HTTP.
+For example, mention that the frame goes to the gateway while the packet is addressed to the server. That single sentence shows you understand both layers.
+Practise saying it aloud in under a minute.
 ## 21
-Test your memory. That is, cover the right column and answer.
+Cover the right column and answer each. That is, test yourself before you continue.
 |Question|Answer|
-|What starts the receive work?|An interrupt|
-|What reads the batches?|NAPI polling|
-|What fills when the program is slow?|The socket buffer|
-|What does TCP do then?|Shrinks the window|
-|What does UDP do then?|Drops datagrams|
-|What must precede tuning?|A measurement|
-If one answer was hard, reread step 4. In other words, draw the receive path from memory and mark each queue.
-As a practice task, run the batch model with a fixed cost of 100 and predict the curve first.
-Then look at the drop counters on your own machine. Explain them. Write both down.
+|Which DHCP message is sent first?|Discover|
+|Which port does the DHCP server use?|UDP 67|
+|Is ARP forwarded by routers?|No|
+|What does TTL stop?|Endless loops|
+|Which message does ping send?|ICMP echo request|
+|What should you ping first?|Your gateway|
+If an answer was hard, reread section 4. In other words, draw the four DHCP arrows and the ARP question from memory.
+As a practice task, run arp -a on your computer and find your router's entry. Then run tracert to a public site and count the hops.
+Write one sentence on what each result tells you, and compare it with the table in section 13.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
-- [1] B. Gregg, Systems Performance: Enterprise and the Cloud, 2nd edition, Pearson, 2020.
-- [2] Linux kernel documentation, Scaling in the Linux Networking Stack.
-- [3] S. McCanne and V. Jacobson, The BSD Packet Filter, USENIX, 1993.
-- [4] J. Axboe, Efficient IO with io_uring, 2019.
-- [5] T. Høiland-Jørgensen and others, The eXpress Data Path, ACM CoNEXT, 2018.
-- [6] C. Benvenuti, Understanding Linux Network Internals, O'Reilly, 2005.
-- [7] Linux kernel documentation, https://docs.kernel.org/networking/msg_zerocopy.html
-- [8] Linux manual page io_uring(7) (official documentation), https://man7.org/linux/man-pages/man7/io_uring.7.html
-- [9] ebpf.io, https://ebpf.io/what-is-ebpf/
-- [10] Wikipedia, https://en.wikipedia.org/wiki/Network_interface_controller
-- [11] Wikipedia, https://en.wikipedia.org/wiki/Interrupt
-- [12] Wikipedia, https://en.wikipedia.org/wiki/Express_Data_Path
+- [1] J. Kurose and K. Ross, Computer Networking: A Top-Down Approach, 8th edition, Pearson, chapters 4 and 6.
+- [2] A. S. Tanenbaum and D. Wetherall, Computer Networks, 5th edition, Pearson, 2011, chapter 5.
+- [3] RFC 2131, Dynamic Host Configuration Protocol, 1997.
+- [4] RFC 3927, Dynamic Configuration of IPv4 Link-Local Addresses, 2005.
+- [5] RFC 826, An Ethernet Address Resolution Protocol, 1982.
+- [6] RFC 792, Internet Control Message Protocol, 1981.
+- [7] RFC 5227, IPv4 Address Conflict Detection, 2008.
+- [8] RFC 5798, Virtual Router Redundancy Protocol (VRRP) Version 3, 2010.
+- [9] RFC 2131, https://www.rfc-editor.org/rfc/rfc2131
+- [10] RFC 826, https://www.rfc-editor.org/rfc/rfc826
+- [11] RFC 2151, https://www.rfc-editor.org/rfc/rfc2151
+- [12] Udemy course, Introduction to Computer Networks for Non-Techies, sections The Network Layer Protocols and Assigning IP Addresses.
+- [13] RFC 1122, Requirements for Internet Hosts, Communication Layers, 1989.

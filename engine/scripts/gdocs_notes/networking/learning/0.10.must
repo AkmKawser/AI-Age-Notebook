@@ -1,0 +1,21 @@
+# What a beginner must learn from 0.10 (Rule 118); rewrite of old 0.0.9
+FROM: the ARP, IP helper and address assignment lessons of sections 10 and 17 of the Udemy course Introduction to Computer Networks for Non-Techies; RFC 826, 792, 1122, 2131, 3927
+MAIN: h00
+PARTS: Static and dynamic assignment; DHCP; DHCP lease; DHCP relay agent; APIPA; ARP; ARP cache; Default gateway; ICMP; Ping; Traceroute
+EACH: Its job; How it works; Where you meet it; Example; Without it
+PICTURES: 2
+Static and dynamic assignment | When should an address be static? | both
+DHCP | What are the four DHCP messages? | both
+DHCP lease | Why does an address have a lease? | both
+DHCP relay agent | How does one server serve many subnets? | both
+APIPA | What does a 169.254 address mean? | both
+ARP | What does ARP find? | both
+ARP cache | What is stored in the ARP cache? | both
+Default gateway | When is the default gateway used? | both
+ICMP | What does ICMP report? | both
+Ping | What does ping test? | both
+Traceroute | How does traceroute find the routers? | both
+MAC address | What is a MAC address? | explain
+Broadcast | What is a broadcast? | explain
+Time to live/TTL | What is TTL? | explain
+Reservation | What is a DHCP reservation? | explain
