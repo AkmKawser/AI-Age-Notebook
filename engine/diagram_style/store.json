@@ -6524,7 +6524,8 @@
     "0>1 frame for PC4",
     "2>1 frame for PC1",
     "1>1 signals collide",
-    "1>0 both must send again"
+    "1>0 PC1 sends again",
+    "1>2 PC3 sends again"
    ]
   },
   {
@@ -6741,7 +6742,7 @@
     "0>1 packet arrives",
     "1>1 check IP, protocol, port",
     "1>2 allowed: pass inside",
-    "1>0 denied: blocked"
+    "1>1 denied: drop it here"
    ]
   },
   {
@@ -7046,7 +7047,7 @@
    "kind": "down",
    "title": "The home lab, from the provider to the devices",
    "data": [
-    "ISP > Cable modem > Wireless router > Switch > Desktop, laptop, NAS, printer; iPad and Android phone by radio"
+    "ISP > Cable modem > Wireless router > Switch > Desktop, laptop, NAS and printer"
    ]
   },
   {

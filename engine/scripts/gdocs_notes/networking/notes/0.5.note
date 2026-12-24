@@ -134,8 +134,8 @@ Here are the twelve devices in one table, followed by the seven shapes [2]. That
 |Hybrid|Two or more shapes are joined, such as a mesh core with stars around it|Depends where the break is|
 |Ad hoc|Wireless devices talk straight to each other with no access point between them|Only that pair is affected|
 |Infrastructure|Wireless devices all talk through an access point that is cabled to the network|All wireless users drop|
-|Wireless mesh|Several access points link to each other by radio and one is cabled to the network|Other nodes carry on|
-Notice the failure column. For example, a dead router leaves the printer on your desk working, because that traffic stays inside the local network. In other words, the list of what still works tells you which box has failed.
+|Wireless mesh|Several access points link to each other by radio and one is cabled to the network|Other nodes carry on, unless the cabled one fails|
+Notice the failure column. For example, a dead router leaves the printer on your desk working, because that traffic stays inside the local network. That holds when the router is a separate box; a dead all-in-one SOHO box takes the switch with it. In other words, the list of what still works tells you which box has failed.
 Now come the devices one by one. That is, each gets the same order: job, how data moves, what it uses, an example and what happens without it.
 ### Network interface card
 Definition of network interface controller (Wikipedia, "Network interface controller"): "A network interface controller (NIC, also known as a network interface card, network adapter, LAN adapter and physical network interface) is a computer hardware component that connects a computer to a computer network." [12]
@@ -184,7 +184,8 @@ Without it: nothing is lost today, since a switch does the job better. In other 
   0>1 frame for PC4
   2>1 frame for PC1
   1>1 signals collide
-  1>0 both must send again
+  1>0 PC1 sends again
+  1>2 PC3 sends again
   how: Read from top to bottom.
   desc: PC1 and PC3 send at the same moment. Their signals mix inside the shared hub. Both frames are spoiled and must be sent again. First, more computers means more collisions. Without it: you could not explain why a hub slows a busy office. Takeaway: one hub is one collision domain.
 ### Switch
@@ -208,7 +209,7 @@ Without it: wired machines could not share one network efficiently. ==A switch s
   1>2 unknown: flood all
   2>1 reply shows the port
   how: Read from top to bottom.
-  desc: A frame arrives on a port. The switch records which address sent it. It looks for the destination. If found, it sends to that port. If not, it sends to every other port. First, learning comes before lookup. Without it: the switch would flood for ever. Takeaway: switches learn by listening.
+  desc: PC1's frame reaches the switch, which notes where PC1 is and looks for the destination. It is not in the table, so the switch floods the frame to the other ports. The reply from the real owner shows its port. First, flooding happens only until the answer comes. Without it: a new machine could never be found. Takeaway: flood once, then remember.
 @star s2 | PC1 sends to PC4 through a switch
   center: Switch
   leaves: Desktop PC1: sends; Desktop PC2: idle; Desktop PC3: idle; Desktop PC4: receives
@@ -241,12 +242,12 @@ That is, it listens to your Wi-Fi and says it again farther away. The words seco
 In simple words: a relay runner for the radio signal.
 Its job: to reach rooms that the access point cannot. It rebroadcasts the radio signal, so it acts much like a wireless hub [11].
 How data moves: it receives the radio signal from the access point and sends it out again, and does the same in reverse. It shares the air, so speed can drop.
-What it uses: a wall socket for power, small antennas and a pairing button that you press on it and on the access point so that they join.
+What it uses: a wall socket for power, small antennas (often inside the case) and a pairing button that you press on it and on the access point so that they join.
 Example: a large or two-storey house, or a room where interference weakens the signal. Home extenders cost about 30 to 50 US dollars in the course's figures [11].
 Without it: the far bedroom has weak or no Wi-Fi. A wireless mesh, described later, is the stronger answer.
 @photo p5 | A real Wi-Fi range extender
   extender
-  how: Look for the plug, the antennas and the lights.
+  how: Look for the round pairing button and the signal lights; the antennas are inside.
   desc: This small box plugs straight into a wall socket. First, it hears the existing Wi-Fi. Second, it repeats it. Without it: the signal would stop where the access point's range ends. Takeaway: it adds reach, not a new cable.
 @flow r1 | Carrying the signal farther
   Access point > Extender in the hallway > Laptop in the far room
@@ -255,7 +256,7 @@ Without it: the far bedroom has weak or no Wi-Fi. A wireless mesh, described lat
 @flow r2 | The reply coming back
   Laptop in the far room > Extender > Access point > Wired network
   how: Read from left to right.
-  desc: The laptop sends to the extender. The extender repeats to the access point. The access point puts the data on the cable. First, every frame is sent twice through the air. Without it: replies could not get home. Takeaway: the extra hop costs speed.
+  desc: The laptop sends to the extender. The extender repeats to the access point. The access point puts the data on the cable. First, every frame is sent twice through the air. Without it: replies could not get home. Takeaway: the extra hop (one step from a device to the next) costs speed.
 ### Router
 Official definition of router (RFC 1208, glossary entry "router"): "A system responsible for making decisions about which of several paths network (or Internet) traffic will follow." [10]
 That is, choosing the path is the router's job.
@@ -272,7 +273,7 @@ Without it: your network would be an island that reaches no other network.
 @flow o1 | Two networks joined by a router
   PC1 > Switch 1 > Router > Switch 2 > PC3
   how: Read from PC1 on the left to PC3 on the right.
-  desc: PC1 sends a frame to switch 1. Switch 1 passes it to the router. The router reads the IP address and sends the packet out toward switch 2. Switch 2 delivers to PC3. First, the MAC addresses change at the router while the IP addresses stay. Without it: PC1 could never reach PC3. Takeaway: switches work inside, routers work between.
+  desc: PC1 sends a frame to switch 1. Switch 1 passes it to the router. The router reads the IP address and sends the packet out toward switch 2. Switch 2 delivers to PC3. First, the MAC addresses change at the router while the IP addresses stay. A home router using NAT is the exception, because it also swaps the private address for the public one. Without it: PC1 could never reach PC3. Takeaway: switches work inside, routers work between.
 @down o2 | The router's choice for one packet
   Packet arrives > Read destination IP address > Look in routing table > Pick the best path > Send in a new frame
   how: Follow the numbered arrows from “Packet arrives” to “Send in a new frame”.
@@ -361,7 +362,7 @@ Without it: every program listening on your machines would be open to anyone who
   0>1 packet arrives
   1>1 check IP, protocol, port
   1>2 allowed: pass inside
-  1>0 denied: blocked
+  1>1 denied: drop it here
   how: Read from top to bottom; only one of the last two arrows happens.
   desc: A packet arrives from outside. The firewall reads its rules from the top and acts on the first one that matches. It passes or drops the packet. First, order matters, because a broad allow rule placed above a narrow block rule wins. Without it: all packets would pass. Takeaway: the first matching rule decides.
 @layers f2 | Three generations, each reading more
@@ -470,9 +471,9 @@ In simple words: streets that all cross, so a closed road has a detour.
 Its job: to survive failures. A full mesh connects every device to every other one, which gives the most redundancy and is rare because of its cost [11].
 How data moves: the sender uses the direct link; if it fails, the data goes through another device.
 What it uses: one network card for each neighbour. In a full mesh of three servers (S1, S2, S3) and one desktop (D1), each needs 3 NICs, that is, three network cards.
-Example: a partial mesh keeps only some links. Removing the desktop D1 links to S2 and S3 leaves the desktop one path, to S1, and keeps the servers fully joined. It balances redundancy and cost.
+Example: a partial mesh keeps only some links. If you remove the links from the desktop D1 to servers S2 and S3, that leaves the desktop one path, to S1, and keeps the servers fully joined. It balances redundancy and cost.
 Partial mesh is used in WANs and in the core (central part) of critical LANs.
-Without it: one cut link could stop important servers. ==A full mesh needs n times n minus 1, divided by 2, links, so it grows very fast.==
+Without it: one cut link could stop important servers. ==A full mesh of n devices needs n × (n − 1) ÷ 2 links, so it grows very fast.==
 @photo p15 | A real network socket, one of which each mesh link uses up
   ethport
   how: Look at the single network socket in the middle; the parts around it are other connectors.
@@ -486,7 +487,7 @@ Without it: one cut link could stop important servers. ==A full mesh needs n tim
   nodes: Desktop D1; Server S1; Server S2; Server S3
   links: 1-2; 2-3; 3-4; 2-4
   how: Compare with the full mesh and find the two missing links.
-  desc: The links from D1 to S2 and S3 are gone. The servers stay fully joined. First, the desktop now has one path. Second, two cards are saved. Without it: you would pay for links a desktop does not need. Takeaway: put redundancy where failure hurts.
+  desc: The links from D1 to S2 and S3 are gone. The servers stay fully joined. First, the desktop now has one path. Second, four network cards are saved: two on D1 and one each on S2 and S3. Without it: you would pay for links a desktop does not need. Takeaway: put redundancy where failure hurts.
 ### Hybrid topology
 Definition of hybrid topology (Wikipedia, "Network topology"): "Hybrid networks combine two or more topologies in such a way that the resulting network does not exhibit one of the standard topologies (e.g., bus, star, ring, etc.)." [25]
 That is, the result is a mix of shapes.
@@ -503,7 +504,7 @@ Without it: you would have to choose between a costly mesh everywhere and a frag
 @flow y1 | Core mesh, star outward
   Desktops and laptops > Access switch (star) > Two core switches (mesh) > Two servers
   how: Read from the users on the left to the servers on the right.
-  desc: End devices form a star on one switch. That switch links to two core switches. The core switches and servers form a partial mesh. First, the core survives a failure. Without it: the whole design would be fragile or costly. Takeaway: mesh in the middle, star at the edge.
+  desc: End devices form a star on one switch. That switch links to the core, which is two switches drawn as one box. The two core switches and the two servers form a partial mesh, which the picture does not draw link by link. First, the core survives a failure. Without it: the whole design would be fragile or costly. Takeaway: mesh in the middle, star at the edge.
 @cols y2 | Which shape goes where
   Edge: star; one cable per user; cheap
   Core: mesh; two paths; survives a fault
@@ -578,7 +579,7 @@ Without it: a big building would have dead corners or many separate networks.
   Before: node 3 sends through node 2; full coverage
   After: node 3 sends straight to node 1; a little less coverage
   how: Compare before and after.
-  desc: A node stops. The others find another path on their own. First, the network keeps working. Without it: one dead box would cut off everything behind it. Takeaway: a mesh heals itself.
+  desc: A node stops. The others find another path on their own. First, the network keeps working. Without it: one dead box would cut off everything behind it. The exception is the single cabled node: if it fails, the wireless nodes lose the wired network. Takeaway: a mesh heals itself around a failed relay.
 ## 8
 Here is a laptop fetching a page through the boxes, step by step. That is, we follow one request out of the office.
 Step 1: the laptop's card turns the request into radio and sends it to the access point.
@@ -628,9 +629,9 @@ In the first lab, in NetLab, a PC, a laptop, a file server and a network printer
 In the home lab, the ISP (Internet service provider) line enters the cable modem, the modem feeds the wireless router, and the router feeds a switch. A desktop, a laptop, a NAS (network-attached storage, a shared disk box) and a network printer are cabled, while an iPad and an Android phone join by radio.
 The wireless router has a built-in switch with about 4 to 8 LAN ports. In Packet Tracer the Internet cloud cannot be emulated, and wireless clients disappear if the router's radio is off.
 @down d14 | The home lab, from the provider to the devices
-  ISP > Cable modem > Wireless router > Switch > Desktop, laptop, NAS, printer; iPad and Android phone by radio
-  how: Follow the numbered arrows from “ISP” to “Desktop, laptop, NAS, printer; iPad and Android phone by radio”.
-  desc: The provider line enters the cable modem. The wireless router sits behind it. A switch adds wired ports. The wired devices plug into the switch and the handheld ones use radio. First, only one device faces the provider. Without it: you could not check your own home layout. Takeaway: modem, router, switch, devices.
+  ISP > Cable modem > Wireless router > Switch > Desktop, laptop, NAS and printer
+  how: Follow the numbered arrows from “ISP” to “Desktop, laptop, NAS and printer”.
+  desc: The provider line enters the cable modem. The wireless router sits behind it. A switch adds wired ports. The wired devices plug into the switch. The iPad and the Android phone are not in the picture, because they join the wireless router by radio. First, only one device faces the provider. Without it: you could not check your own home layout. Takeaway: modem, router, switch, devices.
 A hub is not a sensible new purchase. In other words, choose a switch.
 Before adding a box, write down which problem it solves and what stops if it fails.
 ## 11
@@ -692,7 +693,7 @@ In other words, a backup that was never tried is only a hope.
 @flow d10 | Which box failed
   Port light on? > Reach the printer? > Reach the router? > Reach a public address? > Names resolve?
   how: Move right only when the answer is yes; stop at the first no.
-  desc: Each question tests one more box. A dark light points to the cable or card. A silent printer points to the switch. A silent router points to the local link. A silent public address points to the modem, router or firewall. A failing name points to DNS. First, the order goes outward. Without it: you would guess. Takeaway: the first no names the suspect.
+  desc: Each question tests one more box. A dark light points to the cable or card. A silent printer points to the switch. A silent router, when the printer answers, points to the router or its cable. A silent public address points to the modem, router or firewall. A failing name points to DNS (the Domain Name System, which turns names such as example.com into IP addresses). First, the order goes outward. Without it: you would guess. Takeaway: the first no names the suspect.
 Label cables and ports before a fault happens. That is, a clear label saves minutes when you must find one plug among many.
 ## 14
 Topology is the shape made by the connections. That is, it decides what one broken cable can cost.
