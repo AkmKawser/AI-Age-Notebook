@@ -1,4 +1,4 @@
-TITLE: 0.30 Troubleshooting: A Method from Symptom to Root Cause
+TITLE: 0.30 Troubleshooting and a Real Failure Case
 SUB: Networking, Intermediate. A repeatable way to find a fault, fix it and stop it returning, with a full case: a database connection that dies in silence.
 ## 1
 In real life: troubleshooting is done by people with tools, logs and a checklist, often while users are waiting [1]. The method is not hardware or software, but it works on both.
@@ -47,7 +47,7 @@ Learn these words first, since incident reports use them [2]. That is, they stru
 |Idle timeout|How long a device remembers a connection that carries nothing|60 minutes|
 |Keep-alive|A tiny packet that shows a quiet connection is still wanted|One every 60 seconds|
 A hypothesis should be something a test can disprove. For example, "DNS is broken" becomes "this name returns no address from our resolver".
-A workaround eases the pain but does not remove the cause. In other words, record that the root cause is still open.
+A workaround eases the pain but does not remove the cause. In other words, record that the root cause is still open. The last three words in the table belong to the long case in section 9, where a quiet connection is lost.
 ## 4
 In real life: an engineer on call follows a written sequence so that nothing obvious is missed at three in the morning [1].
 Why this matters so much: downtime costs money and trust. A team without a method repeats the same mistakes. That is, the method is as important as the tools.
@@ -218,6 +218,7 @@ The next packet then meets a device that does not know it. Some devices answer w
 |Pool lifetime|30 minutes|Closes old connections before they become a risk|
 |Check before use|SELECT 1|Finds a dead connection before the real query|
 On Linux, the first probe normally waits two hours, and only for programs that asked for keep-alive [12]. That is longer than many idle timeouts, so the default does not help here. ==The probe interval must be shorter than the shortest idle timeout on the path.==
+The first two rows are set by the client program [10], and the third is set on the database server [11].
 Is it expensive? Take 200 desktops with 5 connections each, which makes 1,000 connections. One probe a minute for each is about 17 probes a second, or roughly one kilobyte a second each way. The network does not notice it. The memory of 1,000 open connections on the database is the real cost.
 @flow d10 | The chain behind one request
   Link > Address and route > Name > Port and handshake > Application > Its dependencies
