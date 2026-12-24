@@ -6818,3 +6818,9 @@ This file records the chronological session log of all user requests, architectu
 **User:** all the slides should be in a folder named "Slides - <name of the document>".
 
 **Claude:** created `Slides - 0.4 Layered Models` inside the `0.4 Layered Models` folder, moved the 22 decks into it (links unchanged), and updated Rules 125 and 126.
+
+## Session 2026-12-25: Slides for system design topics only (note 0.0.1)
+
+**User:** write content and slides only for topics the Master Index marks `System Design? = Yes`; for Networking, write those and add the slides.
+
+**Claude:** listed the Networking `Yes` topics (all marked Written). Built 22 story decks for note 0.0.1 What Is a Network (`slides/story/n01_s01.py` to `n01_s22.py`); zero text overflow, contact sheets checked. Upload paused: the rules gate refuses every deck because Rule 126 has no entry in `watch_rules_gate.py`. Asked the user before changing the gate. Nothing uploaded and no note edited.
