@@ -1,0 +1,647 @@
+{
+ "note": "ccb9c42b5f2aa0c2db9e985e8c0dbbf2fc874bf7b3eef76f051b32154b9eda1b",
+ "date": "2026-12-24",
+ "reviewer": "Claude Sonnet 5.6, beginner reviewer",
+ "answers": [
+  {
+   "term": "Network interface card",
+   "ok": true,
+   "answer": "It connects a computer to a network: it frames data with its MAC address and turns it into electrical, light or radio signals, and on receipt turns signals back and passes up frames meant for it."
+  },
+  {
+   "term": "Hub",
+   "ok": true,
+   "answer": "It repeats a signal entering one port out of every other port, reading and choosing nothing."
+  },
+  {
+   "term": "Switch",
+   "ok": true,
+   "answer": "It notes the source MAC and port in its CAM table, looks up the destination MAC and sends the frame only to that port; unknown destinations are flooded to the other ports."
+  },
+  {
+   "term": "Wireless access point",
+   "ok": true,
+   "answer": "It joins wireless devices to the wired network at layer 2: radio frames go onto the cable and cable frames go out by radio. It reads MAC addresses like a switch, but the radio side is shared air, so devices take turns using CSMA/CA."
+  },
+  {
+   "term": "Range extender",
+   "ok": true,
+   "answer": "It receives the access point's radio signal and sends it out again, both ways, to reach far rooms; sharing the air can cut speed."
+  },
+  {
+   "term": "Router",
+   "ok": true,
+   "answer": "It connects different networks. It reads the destination IP address, picks a path from its routing table and sends the packet on in a new frame."
+  },
+  {
+   "term": "Modem",
+   "ok": true,
+   "answer": "It converts between the signal on the provider's line and the digital data used on Ethernet (modulates going out, demodulates coming in)."
+  },
+  {
+   "term": "SOHO device",
+   "ok": true,
+   "answer": "Router, switch, wireless access point, firewall, DHCP server and NAT in one case, sometimes also a file server."
+  },
+  {
+   "term": "Media converter",
+   "ok": true,
+   "answer": "The cabling medium, most often copper to optical fibre and back, sending the same bits at layer 1."
+  },
+  {
+   "term": "Firewall",
+   "ok": true,
+   "answer": "It allows or drops traffic between a trusted inside and an untrusted outside according to rules."
+  },
+  {
+   "term": "DHCP server",
+   "ok": true,
+   "answer": "It leases an IP address and other settings automatically, for a limited time, to devices that ask."
+  },
+  {
+   "term": "VoIP phone",
+   "ok": true,
+   "answer": "A telephone that sends voice as packets over an IP network; it connects by network cable or Wi-Fi and has its own MAC and IP address."
+  },
+  {
+   "term": "Ring",
+   "ok": true,
+   "answer": "Each node links to exactly two neighbours in a circle and passes data on, regenerating it. One break stops a simple ring; a dual ring survives one cut."
+  },
+  {
+   "term": "Star",
+   "ok": true,
+   "answer": "Every device has its own link to a central switch, which forwards to the target. One broken cable affects one device; a dead centre stops all."
+  },
+  {
+   "term": "Mesh",
+   "ok": true,
+   "answer": "A full mesh joins every device to every other; a partial mesh keeps only some links, trading some redundancy for cost."
+  },
+  {
+   "term": "Hybrid",
+   "ok": true,
+   "answer": "Two or more shapes joined, such as a mesh core with stars around it."
+  },
+  {
+   "term": "Ad hoc",
+   "ok": true,
+   "answer": "Wireless devices talking straight to each other by radio with no access point or cable."
+  },
+  {
+   "term": "Infrastructure",
+   "ok": true,
+   "answer": "Wireless devices all talk through an access point, which passes frames on by radio or cable and is itself cabled to the wired network, so this kind of network is never completely wireless."
+  },
+  {
+   "term": "Wireless mesh",
+   "ok": true,
+   "answer": "Several access points link by radio and one is cabled; data hops node to node to the cabled one."
+  },
+  {
+   "term": "Physical topology",
+   "ok": true,
+   "answer": "Where devices sit and how cables run between them."
+  },
+  {
+   "term": "Logical topology",
+   "ok": true,
+   "answer": "The path the data takes, which can differ from how the cables look."
+  },
+  {
+   "term": "MAC address",
+   "ok": true,
+   "answer": "A network card's hardware number, burned into ROM; it cannot be rewritten there, but the operating system can send a different one (spoofing)."
+  },
+  {
+   "term": "CAM table",
+   "ok": true,
+   "answer": "Which MAC address sits behind which port."
+  },
+  {
+   "term": "ASIC",
+   "ok": true,
+   "answer": "It has an ASIC, a chip built for the one job of forwarding frames."
+  },
+  {
+   "term": "Collision domain",
+   "ok": true,
+   "answer": "The area where simultaneous signals can crash; a hub is one, while a switch makes each port its own."
+  },
+  {
+   "term": "Broadcast domain",
+   "ok": true,
+   "answer": "The devices that receive a message sent to everyone; a router breaks it (a switch does not)."
+  },
+  {
+   "term": "CSMA",
+   "ok": true,
+   "answer": "On a shared wire: listen before sending, stop on a collision, wait a random time and try again."
+  },
+  {
+   "term": "CSMA",
+   "ok": true,
+   "answer": "Listen; if the air is busy wait until free, wait a further random time, send, and resend if no acknowledgment returns."
+  },
+  {
+   "term": "Host-based firewall",
+   "ok": true,
+   "answer": "A host-based firewall is software protecting only its own computer; a network-based one is a dedicated box filtering between networks."
+  },
+  {
+   "term": "Packet filtering",
+   "ok": true,
+   "answer": "IP address, protocol and port against allow and deny rules."
+  },
+  {
+   "term": "Circuit-level firewall",
+   "ok": true,
+   "answer": "That a TCP session was opened properly with SYN, SYN-ACK, ACK; it does not read content."
+  },
+  {
+   "term": "NAT",
+   "ok": true,
+   "answer": "Lets many private addresses share one public address, swapping the private for the public one."
+  },
+  {
+   "term": "Static address",
+   "ok": true,
+   "answer": "A static address is typed by hand and stays until edited; a leased one is given automatically by DHCP for a limited time."
+  },
+  {
+   "term": "Softphone",
+   "ok": true,
+   "answer": "A telephone that is only a program on a computer or mobile phone, such as Cisco Jabber."
+  },
+  {
+   "term": "SIP",
+   "ok": true,
+   "answer": "Starting and ending calls over IP."
+  },
+  {
+   "term": "Self-healing",
+   "ok": true,
+   "answer": "The network finds another path by itself when a node fails; the single cabled node is the exception."
+  },
+  {
+   "term": "S1",
+   "ok": true,
+   "answer": "Yes: topology is the shape of how devices are joined."
+  },
+  {
+   "term": "S2",
+   "ok": true,
+   "answer": "Yes: the course compares the two views to a blueprint of a building."
+  },
+  {
+   "term": "S3",
+   "ok": true,
+   "answer": "Yes: physical topology shows where each device and cable is placed."
+  },
+  {
+   "term": "S4",
+   "ok": true,
+   "answer": "Yes: logical topology shows how data flows."
+  },
+  {
+   "term": "S5",
+   "ok": true,
+   "answer": "Yes: original shared-wire Ethernet used CSMA/CD; switched cable no longer needs it."
+  },
+  {
+   "term": "S6",
+   "ok": true,
+   "answer": "Yes: Wi-Fi shares the air using CSMA/CA, which is explained."
+  },
+  {
+   "term": "S7",
+   "ok": true,
+   "answer": "Yes: Diagram 6 shows two PCs, switch or router, access point, two laptops."
+  },
+  {
+   "term": "S8",
+   "ok": true,
+   "answer": "Yes: node 1 links to nodes 2 and 6 in a ring of six."
+  },
+  {
+   "term": "S9",
+   "ok": true,
+   "answer": "Yes: each node regenerates the signal like a repeater."
+  },
+  {
+   "term": "S10",
+   "ok": true,
+   "answer": "Yes: one break stops a simple ring."
+  },
+  {
+   "term": "S11",
+   "ok": true,
+   "answer": "Yes: dual counter-rotating rings in SONET, SDH and Metro Ethernet."
+  },
+  {
+   "term": "S12",
+   "ok": true,
+   "answer": "Yes: the star centre is a switch or SOHO device."
+  },
+  {
+   "term": "S13",
+   "ok": true,
+   "answer": "Yes: the laptop's file goes to the switch and only to the printer."
+  },
+  {
+   "term": "S14",
+   "ok": true,
+   "answer": "Yes: the standard for nearly all modern LANs, home to enterprise."
+  },
+  {
+   "term": "S15",
+   "ok": true,
+   "answer": "Yes: single point of failure, reduced by a second switch and partial mesh links."
+  },
+  {
+   "term": "S16",
+   "ok": true,
+   "answer": "Yes: full mesh connects all to all and is rare because of cost."
+  },
+  {
+   "term": "S17",
+   "ok": true,
+   "answer": "Yes: each of the four needs 3 network cards."
+  },
+  {
+   "term": "S18",
+   "ok": true,
+   "answer": "Yes: D1 loses its links to S2 and S3, keeps the one to S1, and the servers stay fully joined."
+  },
+  {
+   "term": "S19",
+   "ok": true,
+   "answer": "Yes: WANs and the core of critical LANs."
+  },
+  {
+   "term": "S20",
+   "ok": true,
+   "answer": "Yes: most networks are hybrid, mesh plus star, with rings in large ones."
+  },
+  {
+   "term": "S21",
+   "ok": true,
+   "answer": "Yes: Diagram 50 shows D1, S1, S2, S3 all joined with 6 links."
+  },
+  {
+   "term": "S22",
+   "ok": true,
+   "answer": "Yes: Diagram 44 shows a six-node ring."
+  },
+  {
+   "term": "S23",
+   "ok": true,
+   "answer": "Yes: radio with no cable between the wireless devices."
+  },
+  {
+   "term": "S24",
+   "ok": true,
+   "answer": "Yes: peer-to-peer with no access point."
+  },
+  {
+   "term": "S25",
+   "ok": true,
+   "answer": "Yes: laptop or watch with a phone forms a small PAN."
+  },
+  {
+   "term": "S26",
+   "ok": true,
+   "answer": "Yes: the access point is the meeting point and is cabled to the network."
+  },
+  {
+   "term": "S27",
+   "ok": true,
+   "answer": "Yes: the WLAN of a home or small office."
+  },
+  {
+   "term": "S28",
+   "ok": true,
+   "answer": "Yes: several nodes link by radio and one is wired."
+  },
+  {
+   "term": "S29",
+   "ok": true,
+   "answer": "Yes: scalable, redundant and self-healing."
+  },
+  {
+   "term": "S30",
+   "ok": true,
+   "answer": "Yes: homes over about 2500 square feet and businesses."
+  },
+  {
+   "term": "S31",
+   "ok": true,
+   "answer": "Yes: PC, laptop, file server, network printer on one switch in a star."
+  },
+  {
+   "term": "S32",
+   "ok": true,
+   "answer": "Yes: domain controller, database server, two mesh switches in a full mesh, linked to the star switch."
+  },
+  {
+   "term": "S33",
+   "ok": true,
+   "answer": "Yes: two servers with two NICs each and two switches allow only a partial mesh."
+  },
+  {
+   "term": "S34",
+   "ok": true,
+   "answer": "Yes: a 24-port switch with two desktops and two laptops joined to both mesh switches."
+  },
+  {
+   "term": "S35",
+   "ok": true,
+   "answer": "Yes: hubs, switches, routers, firewalls and the other devices have sections."
+  },
+  {
+   "term": "S36",
+   "ok": true,
+   "answer": "Yes: NIC and network adapter mean the same."
+  },
+  {
+   "term": "S37",
+   "ok": true,
+   "answer": "Yes: burned into ROM; the operating system can spoof it."
+  },
+  {
+   "term": "S38",
+   "ok": true,
+   "answer": "Yes: wired RJ-45 port and wireless antenna."
+  },
+  {
+   "term": "S39",
+   "ok": true,
+   "answer": "Yes: built in, expansion card, USB stick or mini card."
+  },
+  {
+   "term": "S40",
+   "ok": true,
+   "answer": "Yes: several cards, each with its own MAC and IP, for redundancy or more networks."
+  },
+  {
+   "term": "S41",
+   "ok": true,
+   "answer": "Yes: electrical, light or radio signals."
+  },
+  {
+   "term": "S42",
+   "ok": true,
+   "answer": "Yes: legacy, replaced by switches, look almost the same."
+  },
+  {
+   "term": "S43",
+   "ok": true,
+   "answer": "Yes: multi-port repeater at layer 1."
+  },
+  {
+   "term": "S44",
+   "ok": true,
+   "answer": "Yes: PC2 and PC3 receive and discard it."
+  },
+  {
+   "term": "S45",
+   "ok": true,
+   "answer": "Yes: simultaneous signals collide and both try again."
+  },
+  {
+   "term": "S46",
+   "ok": true,
+   "answer": "Yes: the author's Outlook corruption story ended when a switch replaced the hub."
+  },
+  {
+   "term": "S47",
+   "ok": true,
+   "answer": "Yes: insecure, one collision domain and one broadcast domain."
+  },
+  {
+   "term": "S48",
+   "ok": true,
+   "answer": "Yes: CAM table, also called the MAC address table."
+  },
+  {
+   "term": "S49",
+   "ok": true,
+   "answer": "Yes: the ASIC makes forwarding fast."
+  },
+  {
+   "term": "S50",
+   "ok": true,
+   "answer": "Yes: learns the source MAC and forwards by destination MAC."
+  },
+  {
+   "term": "S51",
+   "ok": true,
+   "answer": "Yes: a 48-port switch has 48 collision domains."
+  },
+  {
+   "term": "S52",
+   "ok": true,
+   "answer": "Yes: a rogue device cannot simply capture others' traffic as on a hub."
+  },
+  {
+   "term": "S53",
+   "ok": true,
+   "answer": "Yes: one broadcast domain, with the DHCP search as the example."
+  },
+  {
+   "term": "S54",
+   "ok": true,
+   "answer": "Yes: an access point is not a router; the combined home box is a SOHO device."
+  },
+  {
+   "term": "S55",
+   "ok": true,
+   "answer": "Yes: bridges wired and wireless at layer 2."
+  },
+  {
+   "term": "S56",
+   "ok": true,
+   "answer": "Yes: phones, tablets, laptops, plugs, fridges and more."
+  },
+  {
+   "term": "S57",
+   "ok": true,
+   "answer": "Yes: rebroadcasts the radio signal, much like a wireless hub."
+  },
+  {
+   "term": "S58",
+   "ok": true,
+   "answer": "Yes: wall socket power and a pairing button on both."
+  },
+  {
+   "term": "S59",
+   "ok": true,
+   "answer": "Yes: large or two-storey house, interference, about 30 to 50 dollars."
+  },
+  {
+   "term": "S60",
+   "ok": true,
+   "answer": "Yes: a router joins networks; a switch or hub works within one."
+  },
+  {
+   "term": "S61",
+   "ok": true,
+   "answer": "Yes: an email to Gmail crosses many routers."
+  },
+  {
+   "term": "S62",
+   "ok": true,
+   "answer": "Yes: IP at layer 3, with routing protocols to find the best path."
+  },
+  {
+   "term": "S63",
+   "ok": true,
+   "answer": "Yes: routers break up broadcast domains."
+  },
+  {
+   "term": "S64",
+   "ok": true,
+   "answer": "Yes: Diagram 23 shows PC1, switch, router, switch, PC3."
+  },
+  {
+   "term": "S65",
+   "ok": true,
+   "answer": "Yes: modulator-demodulator."
+  },
+  {
+   "term": "S66",
+   "ok": true,
+   "answer": "Yes: analog line signal to digital and the reverse."
+  },
+  {
+   "term": "S67",
+   "ok": true,
+   "answer": "Yes: coax in, RJ-45 to the router, then the PC."
+  },
+  {
+   "term": "S68",
+   "ok": true,
+   "answer": "Yes: small office, home office."
+  },
+  {
+   "term": "S69",
+   "ok": true,
+   "answer": "Yes: router, access point, firewall, switch, DHCP server, NAT."
+  },
+  {
+   "term": "S70",
+   "ok": true,
+   "answer": "Yes: about 40 to 400 dollars, some for gaming, proxy or QoS."
+  },
+  {
+   "term": "S71",
+   "ok": true,
+   "answer": "Yes: changes media such as copper and fibre at layer 1."
+  },
+  {
+   "term": "S72",
+   "ok": true,
+   "answer": "Yes: a foundation of defence in depth."
+  },
+  {
+   "term": "S73",
+   "ok": true,
+   "answer": "Yes: Cisco appliance versus Windows 10 software."
+  },
+  {
+   "term": "S74",
+   "ok": true,
+   "answer": "Yes: protects the trusted inside by filtering packets."
+  },
+  {
+   "term": "S75",
+   "ok": true,
+   "answer": "Yes: between the server room and the marketing department."
+  },
+  {
+   "term": "S76",
+   "ok": true,
+   "answer": "Yes: first generation filters by IP, protocol and port with allow and deny rules."
+  },
+  {
+   "term": "S77",
+   "ok": true,
+   "answer": "Yes: whitelisting and blacklisting are defined."
+  },
+  {
+   "term": "S78",
+   "ok": true,
+   "answer": "Yes: circuit-level watches the three-way handshake."
+  },
+  {
+   "term": "S79",
+   "ok": true,
+   "answer": "Yes: third generation at layer 7, NGFW."
+  },
+  {
+   "term": "S80",
+   "ok": true,
+   "answer": "Yes: DHCP leases addresses instead of static typing."
+  },
+  {
+   "term": "S81",
+   "ok": true,
+   "answer": "Yes: 100 or 200 devices, much work and address conflicts."
+  },
+  {
+   "term": "S82",
+   "ok": true,
+   "answer": "Yes: DORA is discover, offer, request, acknowledgment."
+  },
+  {
+   "term": "S83",
+   "ok": true,
+   "answer": "Yes: calls over IP replace POTS."
+  },
+  {
+   "term": "S84",
+   "ok": true,
+   "answer": "Yes: SIP and other protocols set up calls."
+  },
+  {
+   "term": "S85",
+   "ok": true,
+   "answer": "Yes: softphone such as Cisco Jabber with voicemail."
+  },
+  {
+   "term": "S86",
+   "ok": true,
+   "answer": "Yes: it has its own MAC and IP address."
+  },
+  {
+   "term": "S87",
+   "ok": true,
+   "answer": "Yes: ISP, cable modem, wireless router, switch."
+  },
+  {
+   "term": "S88",
+   "ok": true,
+   "answer": "Yes: desktop, laptop, NAS, network printer, iPad, Android phone."
+  },
+  {
+   "term": "S89",
+   "ok": true,
+   "answer": "Yes: about 4 to 8 LAN ports."
+  },
+  {
+   "term": "S90",
+   "ok": true,
+   "answer": "Yes: network-attached storage."
+  },
+  {
+   "term": "S91",
+   "ok": true,
+   "answer": "Yes: the Internet cloud cannot be emulated in Packet Tracer."
+  },
+  {
+   "term": "S92",
+   "ok": true,
+   "answer": "Yes: wireless clients disappear if the router's radio is off."
+  }
+ ]
+}
