@@ -21,7 +21,7 @@ Third, a mail clerk learns which desk is on which floor by looking at who sends 
 Fourth, an announcement to "everyone" is copied to all desks. This is a broadcast.
 Finally, the company splits the building so that the finance floor's announcements never reach the warehouse, although both use the same clerk. That is, one physical building behaves like two, which is what a VLAN does.
 @seq d2 | An office clerk learns where desks are
-  actors: Desk A; Clerk; Desk B
+  actors: Desk A; Clerk; Desks B and C
   0>1 letter for desk B
   1>2 clerk shows it to all desks
   2>1 reply from desk B
@@ -42,6 +42,7 @@ Learn these words first, since each one appears in every link layer diagram [2].
 |STP|Protocol that blocks loops|Spanning Tree Protocol|
 |MTU|Largest payload in one frame|1500 bytes on standard Ethernet|
 |LLC|Logical Link Control, the upper half of layer 2, handling error and flow control|Inside one LAN|
+|Hub|A box that repeats every signal out of all of its other ports|Old shared Ethernet|
 |MAC sublayer|Media Access Control, the lower half, handling addresses and access to the wire or air|MAC addresses, CSMA|
 |Flooding|Sending a frame out of every port except the one it came in on|Unknown destination|
 |Half duplex|Send and receive, but not at the same time|A hub port|
@@ -85,7 +86,7 @@ What this is NOT: a MAC address is not an IP address, and it does not travel acr
   how: Read the rows from top to bottom in the order the bytes are sent.
   desc: The top row is the header. It starts with the preamble and names the two addresses and the type. The middle row is the payload. The bottom row is the check value. First, addresses come before data. Without it: a device would read the whole frame before knowing if it cares. Takeaway: header, payload, check.
 * A frame is for one hop: its MAC addresses change at each router, while the IP addresses usually stay.
-The layer has two halves [14]. The upper half, LLC (Logical Link Control), looks after error control and flow control inside the local network. The lower half, MAC (Media Access Control), looks after physical addresses and access to the medium.
+The layer has two halves [14]. The upper half, LLC (Logical Link Control), looks after error control and flow control inside the local network. As the course puts it, LLC can notice damaged frames and limit how much is sent so that no device is overwhelmed. Plain Ethernet mostly drops a bad frame and leaves resending to higher layers. The lower half, MAC (Media Access Control), looks after physical addresses and access to the medium.
 That is, LLC cares whether the data arrived well and at a pace the receiver can take. MAC cares who it is for and whose turn it is to send. The transport layer also controls errors and flow, but end to end across networks.
 @layers k00a | The two halves of the data link layer
   Layer 3 above: IP packets
@@ -93,7 +94,7 @@ That is, LLC cares whether the data arrived well and at a pace the receiver can 
   MAC: MAC addresses; media access with CSMA/CD or CSMA/CA
   Layer 1 below: bits as signals
   how: Read the rows from top to bottom, from the packet down to the wire.
-  desc: A packet arrives from above. LLC handles errors and pace. MAC handles the address and the turn to send. Layer 1 sends the bits. First, data goes down when sending and up when receiving. Without it: one layer would hide two separate jobs. Takeaway: LLC checks, MAC addresses.
+  desc: A packet arrives from above. LLC handles errors and pace. MAC handles the address and the turn to send. Layer 1 sends the bits. First, data goes down when sending and up when receiving. Without it: one layer would hide two separate jobs. Takeaway: LLC looks after errors and pace, MAC after addresses.
 @layers k00c | The seventeen parts of the data link layer
   Naming and delivery: Ethernet frame; MAC address; MAC address table; ARP
   Sharing the medium: Collision domain; Broadcast domain; CSMA/CD
@@ -183,13 +184,13 @@ Example: 3c:22:fb:12:34:56 is one address. ff:ff:ff:ff:ff:ff is the broadcast ad
 Without it: a switch would not know which port to use, and every frame would go to everyone.
 @photo k02p | The MAC address lives on this card
   nic
-  how: Find the chips on the board that hold the card's identity.
+  how: Look at the board as a whole; the address is stored on it, though no chip is labelled.
   desc: This card was given a MAC address at the factory. First, it puts that address into every frame it sends. Second, it accepts frames addressed to it. Without it: the card would have no identity on the local network. Takeaway: the address belongs to an interface, not to a person.
 @cols k02a | The two halves of a MAC address
   Maker part: first three bytes; 3c:22:fb; same for one maker
   Device part: last three bytes; 12:34:56; given by the maker
   how: Compare the two columns.
-  desc: The left column names the company. The right column names one card from that company. First, the halves together make the address unique. Without it: two makers could hand out the same address. Takeaway: half says who made it, half says which one.
+  desc: The left column names the company. The right column names one card from that company. First, the halves together are meant to make the address unique, though software can override it. Without it: two makers could hand out the same address. Takeaway: half says who made it, half says which one.
 @flow k02b | A MAC address only travels one hop
   Laptop MAC > Router strips the frame > New frame, router MAC > Next device
   how: Follow from left to right.
@@ -223,6 +224,11 @@ No real-world object: the table is data in a switch's memory, not an object.
   Switch loses power > Table is empty > Computers still remember addresses > Frames flood until relearned
   how: Follow from left to right.
   desc: The computers keep addresses in their own cache, but the switch forgets. It floods the first frames and learns again. First, the two memories are separate. Without it: you could not explain a short burst of flooding. Takeaway: a restarted switch learns from scratch.
+@star k03d | The MAC address table beside the switch
+  centre: Switch
+  leaves: Port 1: computer A; Port 2: computer B; Port 3: computer C; Table: 1 = AAA, 2 = BBB
+  how: Look at the three computers and then at the table next to them.
+  desc: The switch keeps the table itself. It lists AAA on port 1 and BBB on port 2. Computer C has not sent anything yet. First, the table pairs a port with an address. Without it: the pairing would stay abstract. Takeaway: one row for each learned address.
 ### ARP
 Definition of Address Resolution Protocol (Wikipedia, "Address Resolution Protocol"): "The Address Resolution Protocol (ARP) is a communication protocol for discovering the link layer address, such as a MAC address, associated with an internet layer address, typically an IPv4 address." [17]
 That is, ARP turns the question “who has this IP address?” into a MAC address that a frame can use.
@@ -232,12 +238,12 @@ How it works: the sender broadcasts a request. Every device hears it, and only t
 Where you meet it: on every local IPv4 network. The command arp -a shows the cache on your computer.
 Example: your laptop needs its router at 192.168.1.1. It asks everyone, the router answers, and the laptop can now send its frame.
 Without it: a computer would know where to send by IP but could not fill in the destination MAC address.
-An ARP request is another way for a host, and for the switch, to learn a MAC address [14].
+Besides ordinary traffic, an ARP request is a way for a host, and for the switch, to learn a MAC address [14].
 No real-world object: ARP is a set of messages, not an object.
 @seq k04a | An ARP question and answer
   actors: Laptop; Everyone else; Router
-  0>1 who has 192.168.1.1?
-  0>2 who has 192.168.1.1?
+  0>1 broadcast reaches others
+  0>2 broadcast reaches the router
   2>0 it is me, here is my MAC
   how: Read from top to bottom.
   desc: The request goes to everyone. The other devices ignore it. The router replies to the laptop alone. First, the question is a broadcast and the answer is not. Without it: the laptop could not address the frame. Takeaway: ask everyone, hear one.
@@ -249,7 +255,7 @@ No real-world object: ARP is a set of messages, not an object.
   ARP cache: on a computer; IP to MAC; finds the next device
   MAC address table: on a switch; MAC to port; finds the socket
   how: Compare the two columns.
-  desc: The ARP cache lives on your computer. The MAC address table lives on the switch. Each answers a different question. First, one maps names to names and the other names to sockets. Without it: faults would be searched in the wrong box. Takeaway: computer asks who, switch asks where.
+  desc: The ARP cache maps an IP address to a MAC address. The switch table maps a MAC address to a port. First, each answers a different question. Without it: faults would be searched in the wrong box. Takeaway: computer asks who, switch asks where.
 ### Collision domain
 Definition of collision domain (Wikipedia, "Collision domain"): "A collision domain is a network segment (connected by a shared medium or through repeaters) where simultaneous data transmissions collide with one another as a result of more than one device attempting to send a packet on the network segment at the same time." [18]
 That is, it is the group of devices whose signals can crash into each other.
@@ -261,6 +267,7 @@ Example: four computers on a hub form one collision domain. The same four on a h
 Without it: you could not explain why a hub slows a busy office.
 Hubs are old devices that cause many collisions, so switches, which work at layer 2, replaced them [14].
 On a hub, more computers mean more collisions, so performance drops and the network slows.
+If one device on a link runs half duplex, that link runs half duplex. Use half duplex only for legacy (old) equipment that needs it [14].
 No real-world object: a collision domain is an area of the network, not an object.
 @star k05a | One collision domain around a hub
   centre: Hub
@@ -273,11 +280,16 @@ No real-world object: a collision domain is an area of the network, not an objec
   Switch, full duplex: separate send and receive; no collisions
   how: Compare the three columns from left to right.
   desc: Each step shrinks the problem. The hub shares everything. The half-duplex switch limits it to one link. Full duplex removes it. First, smaller domains mean better speed. Without it: upgrades would be guesswork. Takeaway: full duplex ends collisions.
-@flow k05c | One wire or two channels
-  Half duplex: one shared path > Send and receive at once > Collision
-  Full duplex: two channels > Send and receive at once > No collision
-  how: Read each chain from left to right.
+@cols k05c | One wire or two channels
+  Half duplex: one shared path; both send at once; collision
+  Full duplex: two channels; both send at once; no collision
+  how: Compare the two columns.
   desc: With one path, traffic in both directions crashes. With two channels, each direction has its own room. First, full duplex also raises speed. Without it: a link could talk or listen, never both. Takeaway: separate channels remove collisions.
+@star k05d | A switch with one collision domain on each port
+  centre: Switch
+  leaves: Collision domain 1; Collision domain 2; Collision domain 3; Collision domain 4
+  how: Look at each link from the switch as its own separate domain.
+  desc: Each port and the computer on it form one collision domain. First, four ports give four domains. Without it: the difference from a hub would stay unclear. Takeaway: one port, one domain.
 ### Broadcast domain
 Definition of broadcast domain (Wikipedia, "Broadcast domain"): "A broadcast domain is a logical division of a computer network, in which all nodes can reach each other by broadcast at the data link layer." [19]
 That is, it is every device that hears a message addressed to everyone.
@@ -285,10 +297,10 @@ In simple words: the area within which a shout is heard.
 Its job: it sets how far broadcasts travel, and therefore how many devices they disturb.
 How it works: hubs and switches forward a broadcast to every port. A router does not forward it. ARP and DHCP (which hands out IP addresses) both use broadcasts.
 Where you meet it: on each local network, and on each VLAN inside a switch.
-Example: the course's author had a faulty docking station that sent ARP requests without stopping. It took the whole home office network down until it was switched off [14].
+Example: the course's author had a faulty docking station that sent ARP requests without stopping. This broadcast storm took the whole home office network down until it was switched off [14].
 Without it: you could not predict who is affected when one device floods the network.
 A broadcast is inefficient and uses many resources, because every device must handle it.
-A faulty docking station once caused a broadcast storm that took the course author's whole office network down [14].
+If routers forwarded broadcasts, one storm could take down the whole wide area network, even the Internet [14].
 No real-world object: a broadcast domain is an area of the network, not an object.
 @flow k06a | A router ends the broadcast domain
   LAN 1: broadcast > Switch copies to all > Router receives it > Not forwarded to LAN 2
@@ -308,18 +320,18 @@ Definition of CSMA/CD (Wikipedia, "Carrier-sense multiple access with collision 
 That is, it is the set of manners that machines follow when they share one wire.
 In simple words: listen, speak, and stop if someone else speaks too.
 Its job: it lets hubs and half-duplex links share one path while keeping collisions low.
-How it works: listen first and wait until the line is free. Send frame by frame while watching. On a collision, send a jam signal so that everyone knows, wait a random back-off time and try again.
+How it works: listen first and wait until the line is free. Send frame by frame while watching the line for a collision. On a collision, send a jam signal so that everyone knows. Then wait a random back-off time and try again.
 Where you meet it: only on half-duplex links and hubs. It is switched off on full-duplex links, where collisions cannot happen.
 Example: two computers send together. Both stop, each waits a different random time, and one of them gets in first.
 Without it: shared cables would fill with damaged frames that collide again and again.
 The letters stand for carrier sense multiple access with collision detection.
-The checking and repeating slows the network, while a full duplex link simply sends.
+All that checking and repeating slows a half duplex network, while a full duplex link simply sends.
 @photo k07p | A tap on an early shared Ethernet cable
   coaxtap
   how: Look for the thick yellow cable passing through the grey box.
   desc: This box clamps onto one shared cable. First, every machine tapped the same wire. Second, so each had to listen before sending. Without it: the sharing rule would have no reason to exist. Takeaway: CSMA/CD was made for a shared cable.
 @down k07a | The CSMA/CD steps
-  Listen to the line > Busy: wait > Free: send and keep listening > Collision: jam signal > Random back-off, then retry
+  Listen to the line > Busy: wait > Free: send and keep listening > No collision: done. Collision: jam signal > Random back-off, then listen again
   how: Follow the numbered arrows from listening to retrying.
   desc: The sender listens, sends when the line is free and watches for a crash. After a jam signal it waits a random time. The cycle repeats until all frames are sent. First, randomness stops the same pair colliding again. Without it: they would retry together for ever. Takeaway: listen, send, detect, back off.
 @cols k07b | Wired and wireless manners
@@ -336,7 +348,7 @@ How it works: it learns MAC addresses by itself and forwards frames. It has no s
 Where you meet it: in ordinary shops and online stores, sold as a consumer grade product.
 Example: you unbox a five-port switch, plug in power and three computers, and they can talk.
 Without it: a small office would need an expert just to join a few computers.
-With a switch, only computer 4 gets a frame meant for it. With a hub, computers 2 and 3 would receive it too.
+Picture four computers, numbered 1 to 4. With a switch, only computer 4 gets a frame meant for it. With a hub, computers 2 and 3 would receive it too.
 @photo k08p | A five-port unmanaged switch
   unmanaged
   how: Find the five sockets and the separate power adapter.
@@ -354,7 +366,7 @@ With a switch, only computer 4 gets a frame meant for it. With a hub, computers 
   centre: Switch
   leaves: PC1; PC2; PC3; PC4
   how: Look at the four computers, each on its own link to the switch.
-  desc: The switch memorises the address of each computer. A frame from PC1 to PC4 goes only to PC4. First, each link is separate. Without it: all four would hear everything. Takeaway: the switch delivers to one.
+  desc: The switch learns each computer's address once that computer has sent something. A frame from PC1 to PC4 then goes only to PC4. First, each link is separate. Without it: all four would hear everything. Takeaway: the switch delivers to one.
 ### Managed switch
 Definition of managed switch (the course, lecture "Managed versus Unmanaged Switches"): "a business grade or an enterprise grade switch" [14]
 That is, it is a switch that a network administrator sets up and watches.
@@ -364,10 +376,10 @@ How it works: you log in, typically from a command line over SSH or the older Te
 Where you meet it: in company wiring rooms and data centres. It needs expertise and costs much more.
 Example: an old machine works only in half duplex. The administrator sets that one port to half duplex and leaves the rest in full.
 Without it: a company could not separate departments or see what its switches are doing.
-@photo k09p | A managed rack switch with its lid off
-  rackswitch
-  how: Find the long row of sockets along the front edge.
-  desc: This 48-port switch is made to sit in a rack. First, it has its own processor for settings. Second, it can also power devices. Without it: large sites could not be run from one place. Takeaway: more sockets, more control, more cost.
+@photo k09p | A managed Cisco switch with its cables plugged in
+  managedswitch
+  how: Look at the row of yellow cables and the green lights above them.
+  desc: This switch sits in a rack with many ports in use. First, each cable runs to one device. Second, an administrator can set and watch every one of these ports. Without it: large sites could not be run from one place. Takeaway: more ports, more control, more cost.
 @down k09a | Configuring a managed switch
   Administrator logs in by SSH > Sets VLANs and ports > Saves > Watches it with SNMP
   how: Follow the numbered arrows from logging in to watching.
@@ -434,14 +446,13 @@ How it works: before a frame crosses, the switch adds a 4 byte tag with the VLAN
 Where you meet it: between switches, and between a switch and a router.
 Example: VLAN 10 and VLAN 20 each have one computer on the first floor switch and one on the second. One trunk joins the floors.
 Without it: you would need a separate cable between the switches for every VLAN.
-@photo k12p | A fibre link module often used between switches
+@photo k12p | A fibre link module of the kind switches use
   sfplink
-  how: Find the metal module and the two fibre leads plugged into it.
-  desc: A module like this plugs into a switch to make a long link. First, fibre carries the signal between floors or buildings. Second, the link can be set as a trunk. Without it: distant switches could not be joined this way. Takeaway: a trunk is a setting on a link such as this.
-@star k12a | Two switches joined by a trunk
-  centre: Trunk link
-  leaves: Switch floor 1; Switch floor 2; VLAN 10 computers; VLAN 20 computers
-  how: Look at the trunk as the shared middle that both switches and both VLANs use.
+  how: Find the metal module in its cage and the two fibre leads.
+  desc: Here the module sits on a test board; in use it slots into a switch. First, fibre carries the signal between floors or buildings. Second, the link can be set as a trunk. Without it: distant switches could not be joined this way. Takeaway: a trunk is a setting on a link such as this.
+@flow k12a | Two switches joined by a trunk
+  Floor 1 computers, VLAN 10 and 20 > Switch 1 > Trunk link > Switch 2 > Floor 2 computers, VLAN 10 and 20
+  how: Follow from left to right.
   desc: Both floors have computers of both VLANs. All their traffic between floors uses one link. First, the tag keeps the two groups apart. Without it: the floors would need two cables. Takeaway: one link, many VLANs.
 @seq k12b | Tag on, tag off
   actors: PC, VLAN 20; Switch A; Switch B; PC, VLAN 20
@@ -452,7 +463,7 @@ Without it: you would need a separate cable between the switches for every VLAN.
   desc: The first switch adds the tag before the trunk. The second reads it and removes it. First, the computers never see the tag. Without it: the second switch could not tell which VLAN the frame belongs to. Takeaway: tags live only on the trunk.
 ### Native VLAN
 Definition of native VLAN (the course, lecture "Virtual LANs"): "if for some reason, a frame is sent out without a tag assigned to it, it’s going to go to the native VLAN" [14]
-That is, it is the VLAN that receives frames arriving on a trunk with no tag. It is also called the default VLAN.
+That is, it is the VLAN that receives frames arriving on a trunk with no tag. The course also calls it the default VLAN, though some makers use that name for a different setting.
 In simple words: the room where unlabelled parcels are put.
 Its job: it gives every untagged frame on a trunk a defined place.
 How it works: the administrator sets one VLAN number as native on the trunk. Both ends should use the same number.
@@ -533,10 +544,10 @@ Where you meet it: with VoIP phones, wireless access points and IP cameras.
 Example: a camera under the roof gets one cable. It carries both its video and its power.
 Without it: each such device would need a power socket and an adapter as well as a network cable.
 VoIP phones, access points and IP cameras can draw their power from the RJ-45 cable.
-@photo k16p | A PoE injector feeding an access point
-  poeinjector
-  how: Follow the cables from the wall socket through the slim injector to the access point.
-  desc: The injector sits between the network socket and the access point. First, data passes through it. Second, it adds power from the mains. Without it: the access point would need its own adapter. Takeaway: an injector upgrades a plain port.
+@photo k16p | A PoE injector with its mains adapter
+  poebox
+  how: Find the two network sockets on the small box and the lead to the mains adapter.
+  desc: The small box adds power to a network cable. First, one socket takes the cable from the switch. Second, the other sends data and power on to the device. Without it: the device would need its own power lead. Takeaway: an injector upgrades a plain port.
 @flow k16a | With a PoE switch
   PoE switch > One cable, data and power > Phone, access point or camera
   how: Follow from left to right.
@@ -587,7 +598,7 @@ Step 5: the router checks the frame, removes it and reads the IP packet. ==The f
   1>0 ARP reply
   0>1 frame with router MAC
   1>2 frame forwarded to one port
-  how: Read from top to bottom; the first two arrows go to everyone.
+  how: Read from top to bottom. The question is a broadcast, which the switch copies to every port.
   desc: The laptop asks who has the router's address. The switch copies the question to all ports. The router answers. The reply returns to the laptop. The laptop then sends the real frame, which the switch forwards to one port. First, ARP happens once, then the answer is cached. Without it: the laptop could not fill in the destination. Takeaway: IP decides where, MAC delivers the next step.
 ## 9
 Take a small company that separates staff, guests and cameras on the same switches. That is, three networks share one set of boxes.
@@ -682,7 +693,7 @@ Link layer faults often hide as higher layer symptoms. That is, test this layer 
 |Bad cable or port|Check errors rise|Replace cable or port|
 |MTU mismatch|Small requests work, large hang|Match MTU on every hop|
 |ARP points elsewhere|Traffic goes to wrong machine|Clear cache, find the sender|
-==ARP has no built-in proof of identity.== A dishonest device on the same network can claim another's IP address, which is called ARP spoofing. Managed switches offer checks such as dynamic ARP inspection, and encryption above protects the content.
+==ARP has no built-in proof of identity.== A dishonest device on the same network can claim another's IP address, which is called ARP spoofing. Managed switches offer checks such as dynamic ARP inspection, and encryption in a higher layer, such as HTTPS, protects the content.
 Never create a loop on a live network to see what happens. Use a lab or simulator for such tests.
 Useful commands on your own machine include ip neigh or arp -a, which show the ARP cache.
 In other words, you can see half of this layer without any special equipment.
@@ -731,7 +742,7 @@ Link layer outages are sudden and wide. That is, one cable can take down a floor
 |Broadcast storm|Whole VLAN or site|Everything freezes|Unplug the loop|
 |Switch dies|Its devices|Block of machines offline|Replace, use second path|
 |MAC table overflow|One switch|Traffic flooded, slow|Limit addresses per port|
-|Wrong trunk setting|Some VLANs|Some groups offline|Fix allowed list|
+|Wrong trunk setting|Some VLANs|Some groups offline|Fix which VLANs the trunk may carry|
 |Duplicate address|Two hosts|Flapping entries in logs|Change one address|
 First, find which VLANs and switches are affected. Second, look for recent cabling or configuration changes. Third, undo the change and watch counters.
 ==A broadcast frame has no hop limit, so a loop never ends by itself.== An IP packet has a TTL that eventually kills it, but an Ethernet frame does not.

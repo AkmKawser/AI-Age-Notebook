@@ -152,6 +152,7 @@ ICON_RULES = tuple((re.compile(p, re.I), k) for p, k in (
     (r"^(desktop|desktop pcs?|two desktop pcs|desktop pc\d.*|desktop d\d)$", "desktop"),
     (r"\b(smartphone|tablet)\b", "phone"),
     (r"\bpc\s?\d+\b", "desktop"),
+    (r"\bcomputers\b", "desktop"),
     (r"\bsmartwatch\b", "clock"),
     (r"\bmedia converter\b", "cable"),
     (r"\brange extender\b|^extender\b", "wifi"),

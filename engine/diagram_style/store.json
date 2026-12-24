@@ -7156,7 +7156,7 @@
    "kind": "seq",
    "title": "An office clerk learns where desks are",
    "data": [
-    "actors: Desk A; Clerk; Desk B",
+    "actors: Desk A; Clerk; Desks B and C",
     "0>1 letter for desk B",
     "1>2 clerk shows it to all desks",
     "2>1 reply from desk B",
@@ -7308,13 +7308,23 @@
   },
   {
    "note": "0.6",
+   "key": "k03d",
+   "kind": "star",
+   "title": "The MAC address table beside the switch",
+   "data": [
+    "centre: Switch",
+    "leaves: Port 1: computer A; Port 2: computer B; Port 3: computer C; Table: 1 = AAA, 2 = BBB"
+   ]
+  },
+  {
+   "note": "0.6",
    "key": "k04a",
    "kind": "seq",
    "title": "An ARP question and answer",
    "data": [
     "actors: Laptop; Everyone else; Router",
-    "0>1 who has 192.168.1.1?",
-    "0>2 who has 192.168.1.1?",
+    "0>1 broadcast reaches others",
+    "0>2 broadcast reaches the router",
     "2>0 it is me, here is my MAC"
    ]
   },
@@ -7361,11 +7371,21 @@
   {
    "note": "0.6",
    "key": "k05c",
-   "kind": "flow",
+   "kind": "cols",
    "title": "One wire or two channels",
    "data": [
-    "Half duplex: one shared path > Send and receive at once > Collision",
-    "Full duplex: two channels > Send and receive at once > No collision"
+    "Half duplex: one shared path; both send at once; collision",
+    "Full duplex: two channels; both send at once; no collision"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k05d",
+   "kind": "star",
+   "title": "A switch with one collision domain on each port",
+   "data": [
+    "centre: Switch",
+    "leaves: Collision domain 1; Collision domain 2; Collision domain 3; Collision domain 4"
    ]
   },
   {
@@ -7411,7 +7431,7 @@
    "kind": "down",
    "title": "The CSMA/CD steps",
    "data": [
-    "Listen to the line > Busy: wait > Free: send and keep listening > Collision: jam signal > Random back-off, then retry"
+    "Listen to the line > Busy: wait > Free: send and keep listening > No collision: done. Collision: jam signal > Random back-off, then listen again"
    ]
   },
   {
@@ -7466,9 +7486,9 @@
    "note": "0.6",
    "key": "k09p",
    "kind": "photo",
-   "title": "A managed rack switch with its lid off",
+   "title": "A managed Cisco switch with its cables plugged in",
    "data": [
-    "rackswitch"
+    "managedswitch"
    ]
   },
   {
@@ -7550,7 +7570,7 @@
    "note": "0.6",
    "key": "k12p",
    "kind": "photo",
-   "title": "A fibre link module often used between switches",
+   "title": "A fibre link module of the kind switches use",
    "data": [
     "sfplink"
    ]
@@ -7558,11 +7578,10 @@
   {
    "note": "0.6",
    "key": "k12a",
-   "kind": "star",
+   "kind": "flow",
    "title": "Two switches joined by a trunk",
    "data": [
-    "centre: Trunk link",
-    "leaves: Switch floor 1; Switch floor 2; VLAN 10 computers; VLAN 20 computers"
+    "Floor 1 computers, VLAN 10 and 20 > Switch 1 > Trunk link > Switch 2 > Floor 2 computers, VLAN 10 and 20"
    ]
   },
   {
@@ -7668,9 +7687,9 @@
    "note": "0.6",
    "key": "k16p",
    "kind": "photo",
-   "title": "A PoE injector feeding an access point",
+   "title": "A PoE injector with its mains adapter",
    "data": [
-    "poeinjector"
+    "poebox"
    ]
   },
   {
