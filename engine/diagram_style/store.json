@@ -4193,7 +4193,7 @@
    "data": [
     "Known connection: found in the table; passes at once; no rule check",
     "New and allowed: rules are checked; written in the table; passes",
-    "New and not allowed: rules are checked; nothing is written; dropped"
+    "New and unwanted: rules are checked; nothing is written; dropped"
    ]
   },
   {
@@ -4221,7 +4221,7 @@
    "kind": "flow",
    "title": "How a request meets the list",
    "data": [
-    "Try rule one > Try rule two > Reach deny > Stop at first match"
+    "Try rule one > Try rule two > Reach deny > Refuse the request"
    ]
   },
   {

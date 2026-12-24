@@ -306,7 +306,7 @@ For example, a flood of half-open connections can stop new users while the serve
 @cols d10 | Inside a stateful firewall
   Known connection: found in the table; passes at once; no rule check
   New and allowed: rules are checked; written in the table; passes
-  New and not allowed: rules are checked; nothing is written; dropped
+  New and unwanted: rules are checked; nothing is written; dropped
   how: Each column is one kind of packet. Read it from top to bottom.
   desc: Every packet is first looked up in the table. Known traffic passes quickly. New traffic is checked against the rules. First, the table speeds the common case. Without it: every packet would be checked against all rules. Takeaway: remember what you allowed.
 @cols d11 | IPsec and WireGuard side by side
@@ -357,9 +357,9 @@ Lines 17 to 20: four tries that show each rule in action.
 Using it: run python acl_demo.py. It prints allow, deny, allow and deny.
 Move the final deny to the top and watch every request be refused, which shows why order matters.
 @flow d12 | How a request meets the list
-  Try rule one > Try rule two > Reach deny > Stop at first match
+  Try rule one > Try rule two > Reach deny > Refuse the request
   how: Read from left to right.
-  desc: Rules are tried in order. The first that fits ends the search. The final rule refuses the rest. First, order changes the meaning. Without it: a broad rule above could override a careful one. Takeaway: specific rules first.
+  desc: Rules are tried in order. If rule one or rule two fits, the search stops there. If neither fits, the final rule refuses the request. First, order changes the meaning. Without it: a broad rule above could override a careful one. Takeaway: specific rules first.
 ## 13
 Security controls fail quietly. That is, test them on purpose.
 |What goes wrong|What you see|Safe reaction|
@@ -407,7 +407,7 @@ No single row protects against all of them. In other words, layers are needed.
   Shared VPN account: No accountability; One identity per person
   Trust in NAT: Unexpected exposure; Add real rules
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, rule too wide shows as "nothing, until abused", so the safe reaction is "narrow the source". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+  desc: Each row starts with the failure, followed by what you see and what to do. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, rule too wide shows as "nothing, until abused", so the safe reaction is "narrow the source". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 Access problems are either too open or too closed. That is, both need a test.
 Test that the database is refused from outside, not only that it works from inside. That is, a passing application proves nothing about strangers.
 Log failed logins and alert on bursts. For example, many failures from one source show guessing.

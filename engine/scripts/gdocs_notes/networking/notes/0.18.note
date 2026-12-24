@@ -37,7 +37,7 @@ In other words, each level knows only the next level down, and the desk remember
   desc: The caller asks the desk. The desk asks the office. The office answers with a validity period. The desk passes it on and keeps it. First, the next caller is served from the notebook. Without it: every call would travel to the company. Takeaway: remember answers for a set time.
 The analogy stops at one point. That is, the desk is one person with one notebook, while a DNS answer may be kept in millions of caches at once, and nobody can call those copies back.
 ## 3
-Learn these words first, since DNS tools print them [2]. That is, they are on every lookup result.
+Learn these words first, since the rest of this note uses them [2]. That is, you meet them in every guide about DNS.
 |Word|Plain meaning|Example|
 |Domain name|A name in the tree|shop.example.com|
 |Zone|Part of the tree one owner controls|example.com|
@@ -329,7 +329,7 @@ The last assertion is the negative case: asking for a missing type must return n
   Stale client cache: Old address used; Re-resolve on reconnect
   Stolen DNS account: Visitors sent elsewhere; Strong login and change alerts
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, wrong record shows as "users reach the wrong server", so the safe reaction is "fix and lower TTL early next time". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+  desc: Each row starts with the failure, followed by what you see and what to do. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, wrong record shows as "users reach the wrong server", so the safe reaction is "fix and lower TTL early next time". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 An expired domain can take down a company even when every server is healthy. That is, renewal is part of operations.
 First, check the name from more than one resolver. Second, compare the answer with what the owner server says.
 A test can guard an important record. For example, a scheduled check can compare the live answer with the expected address.
@@ -420,7 +420,7 @@ Related ideas work beside DNS. That is, each has a different job.
 |Service discovery|Finding service instances|May use DNS or a registry|
 The hosts file is checked before DNS on most systems. That is, a forgotten line there can explain why only one machine behaves strangely.
 For example, a developer may point a name to a test server and forget it. In other words, check this file when one computer disagrees with the rest.
-A registry such as a service mesh can answer faster than DNS caching allows.
+A service registry, often part of a service mesh, can pass on changes faster than DNS caching allows.
 These tools are often used together. For example, a name leads to a content network, which forwards to a load balancer.
 In other words, DNS picks a front door, and the next tool picks the room.
 A hosts file is useful for testing a new server before the switch. For example, you point one machine at it and browse.

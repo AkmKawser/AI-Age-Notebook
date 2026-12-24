@@ -179,7 +179,7 @@ Physical layer (1) turns the ones and zeros into signals and sends them. It cove
 |Modem|A device that turns digital data into analog signals, and back again|
 A few other names appear in the pictures of this section. A repeater copies a weak signal so that it travels further. A firewall is a guard that allows or blocks traffic by rules. DNS (the Domain Name System) turns a name such as a web address into an IP address. The urgent pointer in the TCP header marks where urgent data ends, and it is rarely used.
 TCP/IP model is the one the Internet really uses, and textbooks often show it with five levels [2]. The Internet standards join Link and Physical and count four [3]. Its Application level does the work of OSI layers 5, 6 and 7. Its Transport, Internet (network), Link and Physical levels match OSI layers 4, 3, 2 and 1.
-Encapsulation means that each layer adds its own header around the data from above and does not change that data. As data goes down, HTTP text gains a TCP header, then an IP header, then a frame header and a trailer. ==A layer never needs to understand the package it carries.==
+Encapsulation means that each layer adds its own header around the data from above and reads only its own header, not the data inside. The presentation layer is the exception, because it may compress or encrypt the data before wrapping begins. As data goes down, HTTP text gains a TCP header, then an IP header, then a frame header and a trailer. ==A layer never needs to understand the package it carries.==
 The receiver does the reverse, which is called decapsulation. It removes the frame, then the IP header, then the TCP header, and hands the bytes to the program that owns the port.
 A port is a number from 0 to 65535 that names one program on a machine. For example, a web server usually listens on port 443, and your browser picks a temporary port of its own for each connection.
 The two transport headers are worth reading field by field. Start with UDP, the user datagram protocol, because it is small.
@@ -205,7 +205,7 @@ The flags are single bits that change the meaning of a TCP segment. SYN starts a
 Sequence number is the position, in the stream, of the first byte being carried. The acknowledgment number is the next byte that this side expects to receive. That is, ack 1100 means "I have everything up to byte 1099, send 1100 next".
 Checksum is a small sum computed over the header and data, so the receiver can notice bytes damaged by accident. It also covers a few fields of the IP header, so a segment sent to the wrong address is noticed. It is not security, because an attacker can change the bytes and compute a new checksum.
 What this is NOT: layers are not separate boxes of hardware, and they are not strictly obeyed by every product. Some devices look into several layers at once. The model is a way to think, not a law of physics.
-* Each layer does one job, uses the layer below and wraps the data from above without changing it.
+* Each layer does one job, uses the layer below and wraps what comes from above.
 ## 5
 We now send one message, adding one layer each time something is missing. That is, you will see why each level exists.
 Stage 1: two programs on two machines joined by one wire. The sender puts bits on the wire. This needs only the physical layer, and it works for one pair.

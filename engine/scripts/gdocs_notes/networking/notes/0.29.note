@@ -774,7 +774,7 @@ Remove secrets before sharing anything from a capture or a log. For example, run
   Test floods service: Outage; Get permission, rate limit
   Wrong clock: Confusing order; Sync time first
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, ping blocked shows as "host seems down", so the safe reaction is "try the real port". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+  desc: Each row starts with the failure, followed by what you see and what to do. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, ping blocked shows as "host seems down", so the safe reaction is "try the real port". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 Decryption failures have simple causes. That is, check them in this order.
 A browser may use HTTP/3 over UDP, so a TCP filter can show nothing at all. That is, check which protocol was used.
 Some programs never export secrets. For example, you then need logging inside the program or a test proxy you control.

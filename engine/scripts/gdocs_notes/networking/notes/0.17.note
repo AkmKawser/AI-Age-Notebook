@@ -64,7 +64,7 @@ Learn these words first, since every library uses them [2]. That is, they are th
 A blocking call pauses your program until something happens. For example, recv waits until data arrives.
 A non-blocking call returns at once and says "not ready" if there is nothing to do. In other words, the program can do other work and come back.
 File descriptor means a small number that the system uses to refer to an open socket or file. Every connection uses one, and each process has a limit, so a server that never closes its sockets runs out and cannot accept new callers.
-The other words name the places where data waits [8] [1]. That is, server logs use them.
+The other words name the parts that handle data while it waits [8] [1]. That is, server logs use them.
 |Word|Plain meaning|Small example|
 |Kernel|The core of the operating system|It handles network work|
 |Socket|The program's end of a connection|A handle your code reads|
@@ -454,7 +454,7 @@ Think about each of these limits before the first release. For example, decide t
   Unbounded buffers: Memory climbs; Limit and apply backpressure
   Ignoring partial send: Lost data; sendall or write queue
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, forgetting to close shows as "too many open files", so the safe reaction is "use with blocks". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+  desc: Each row starts with the failure, followed by what you see and what to do. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, forgetting to close shows as "too many open files", so the safe reaction is "use with blocks". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 Queue problems show up as timeouts and refusals. That is, check them in order.
 Every network call needs a time limit. That is, a silent peer must not hold a worker for ever.
 A test should cover the unhappy path. For example, connect to a port with nothing listening and check the error.

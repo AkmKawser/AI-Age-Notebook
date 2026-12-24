@@ -301,7 +301,7 @@ Check the list of certificates from section 10 every month. That is, the forgott
 @flow d11 | Diagnosing a certificate warning
   Read the message > Check dates > Check the name > Check the chain > Check the clock
   how: Read from left to right.
-  desc: Each box is one common cause, checked in turn. First, the message usually names the cause. Without it: people disable checking. Takeaway: diagnose, never bypass.
+  desc: First, read the error message, which usually names the cause. Then check the other four things in turn. Without it: people disable checking. Takeaway: diagnose, never bypass.
 Most TLS trouble comes from operations, not cryptography. That is, plan for these.
 Old protocol versions and weak ciphers should be switched off, and test tools can tell you what a server still accepts [10]. For example, disable versions before 1.2 unless a documented client needs them.
 Think of the whole life of a certificate, not only the day you install it. For example, someone must request it, deploy it, watch its date, renew it and remove the old key. In other words, each of these steps needs a named owner and an alert, because a forgotten step is the usual cause of an outage.
@@ -313,7 +313,7 @@ A short written runbook helps the person on call. That is, it should say where e
   Key leaked: Impersonation risk; Revoke, reissue, rotate
   Checks disabled in code: Silent exposure; Turn them back on
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, an expired certificate shows as "every client fails", so renew it first and automate the renewal afterwards. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+  desc: Each row starts with the failure, followed by what you see and what to do. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, an expired certificate shows as "every client fails", so renew it first and automate the renewal afterwards. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Large systems handle certificates by the thousand. That is, automation and inventory matter most.
 First, automatic protocols such as ACME let a server prove control of a name and get a certificate without a person [4].

@@ -495,7 +495,7 @@ Early sites in the 1990s shared traffic by giving one name several addresses. Th
 |2016|Envoy released as open source|Lyft|
 |2022|TCP specification refreshed|RFC 9293 [5]|
 The word reverse marks the direction: it acts for servers, not for the people browsing.
-The HAProxy project started in the year 2000, and the names of its two main jobs are still the ones used today.
+The HAProxy project started in the year 2000. It acts as a proxy and as a load balancer, and those two names are still used today.
 The name buffer comes from the idea of something that softens a shock, as between railway wagons. In computing it is the memory that softens a difference in speed.
 Slowing the sender is an idea that proxies took from TCP flow control [5].
 The word backpressure comes from pipes and fluids: pressure that pushes back against the flow.
