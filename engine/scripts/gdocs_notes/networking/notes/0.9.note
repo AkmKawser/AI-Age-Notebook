@@ -10,7 +10,7 @@ If a router cannot forward a packet as it is, it must either cut it into pieces 
 If you do not understand this, you may meet a famous puzzle: small requests work, large ones hang, and nothing in your code is wrong. This happens most often across tunnels and VPNs.
 @cols d1 | What a router needs and what a link allows
   Header: destination; source; hop limit; protocol inside
-  Link: largest frame; set per network type; cannot be exceeded; may differ along the path
+  Link: largest packet; set per network type; cannot be exceeded; may differ along the path
   how: Read each column downward.
   desc: The left column lists questions the label answers. The right column lists facts about size limits. First, the header travels with the packet. Second, the limit belongs to the link, not to the packet. Without it: routers could not forward and large data would be lost. Takeaway: the label and the limit work together.
 ## 2
@@ -18,8 +18,8 @@ Think of sending furniture through a courier network. That is, each parcel carri
 First, the label shows the destination and the sender. Every depot reads it to decide the next leg.
 Second, the label has a counter of depots it may pass. If a parcel goes round in circles, the counter reaches zero and someone throws it out, then tells the sender.
 Third, one doorway on the route is narrow. A large wardrobe cannot pass. For example, the courier can take it apart into boxes with numbers, so that the far end can rebuild it.
-Fourth, or the courier can refuse and send a note saying how wide the doorway is. In other words, the sender packs smaller boxes next time.
-The second choice is what modern networks prefer.
+Or the courier can refuse and send a note saying how wide the doorway is. In other words, the sender packs smaller boxes next time.
+Modern networks prefer the refuse-and-send-a-note choice.
 @seq d2 | A narrow doorway and a note back
   actors: Sender; Depot; Receiver
   0>1 large parcel, do not split
@@ -27,7 +27,7 @@ The second choice is what modern networks prefer.
   0>1 smaller parcels
   1>2 parcels delivered
   how: Read from top to bottom.
-  desc: The sender tries a big parcel. The depot refuses it and states the limit. The sender repacks. The parcels then arrive. First, the note carries the limit. Without it: the sender would keep sending parcels that never arrive. Takeaway: the narrow point must be able to speak.
+  desc: The sender tries a big parcel. The depot refuses it and states the limit. The sender repacks. The parcels then arrive. The note carries the limit. Without it: the sender would keep sending parcels that never arrive. Takeaway: the narrow point must be able to speak.
 The analogy stops at one point. That is, a lost network packet leaves no trace unless a message comes back, and that message can be blocked.
 ## 3
 Learn these words first, because capture tools use them [2]. That is, they are printed on every captured packet.
@@ -57,7 +57,7 @@ That is, it is the size of the biggest packet one link can carry, counted in byt
 In simple words: the height limit of a tunnel.
 In real life: every packet your browser sends carries these fields, and the operating system fills them in without asking you [1].
 Why this matters so much: a tunnel adds bytes, so the usable size shrinks. If the sender does not learn of it, large transfers stall while small messages work. That is, the fault depends on size, which is why it is so confusing.
-The IPv4 header is usually 20 bytes and can grow to 60 with options [3]. ==The smallest IPv4 header is 20 bytes.== It contains the version, the header length, a traffic class byte and the total length. Next come an identification number, flags and a fragment offset. It ends with the TTL, protocol number, checksum and both addresses.
+The IPv4 header is usually 20 bytes and can grow to 60 with options [3]. ==The smallest IPv4 header is 20 bytes.== It contains the version, the header length, the DSCP and ECN byte and the total length. Next come an identification number, flags and a fragment offset. It ends with the TTL, protocol number, checksum and both addresses.
 The total length field is 16 bits, so a packet can be at most 65,535 bytes. In practice the link limits it far sooner. Ethernet's usual MTU is 1500 bytes.
 The TTL starts at a value such as 64 or 128. Each router lowers it by one. When it reaches zero the router drops the packet and may send an ICMP time exceeded message. ==TTL exists so that a routing loop cannot keep a packet alive for ever.==
 The protocol field says what follows: 1 for ICMP, 6 for TCP and 17 for UDP. In other words, it tells the receiver which program should handle the data.
@@ -73,7 +73,7 @@ What this is NOT: the header is not encryption or proof of origin. A sender can 
   how: Read the rows from top to bottom in the order they travel.
   desc: The first row describes the packet itself. The second serves splitting. The third serves the journey. The last says who and where. First, routers mostly read the destination and TTL. Without it: they could not forward or stop loops. Takeaway: the header is grouped by purpose.
 @flow d4 | What a router does with one packet
-  Receive > Check TTL > Find the route > Compare size with MTU > Forward or report
+  Receive > Lower TTL > Find the route > Compare size with MTU > Forward, split or report
   how: Read from left to right.
   desc: The router takes the packet. It lowers the TTL. It chooses the next hop. It compares the size. It forwards, fragments or reports back. First, a zero TTL ends the journey. Without it: looping packets would pile up. Takeaway: each hop makes a few quick decisions.
 * The header is read at every hop, the MTU limits each link, and fragments are rebuilt only at the destination.
@@ -101,7 +101,7 @@ Stage 5: a firewall blocks all ICMP. The report never arrives and transfers hang
 @flow d6 | Stages 4 and 5, tunnels and the black hole
   Tunnel adds headers > Less room for data > Report blocked > Large transfers hang
   how: Read left to right.
-  desc: Encapsulation takes space. The sender does not know. The warning is filtered out. The transfer stalls. First, small messages still pass, which misleads people. Without it: the fix of lowering the size would not be found. Takeaway: do not block the warning.
+  desc: Encapsulation takes space. The sender does not know. The warning is filtered out. The transfer stalls. First, small messages still pass, which misleads people. Without it: you may not think of lowering the size. Takeaway: do not block the warning.
 In other words, the same rule that works on a simple network fails when something hides the warning.
 ## 6
 Packet size is a network design fact that reaches into applications. That is, know it before you build tunnels.
@@ -117,8 +117,8 @@ Write the MTU of each link in your network diagram where it differs from 1500.
 The Internet Protocol, or IP, works at the network layer. That is, it gives logical addresses and lets routers carry packets from one network to another [17].
 Definition of the Internet Protocol (RFC 791, section 1.2): "The internet protocol is specifically limited in scope to provide the functions necessary to deliver a package of bits (an internet datagram) from a source to a destination over an interconnected system of networks." [15]
 That is, IP only delivers. In simple words: it is the moving truck that carries the boxes and does nothing else [17].
-A connectionless protocol sends each packet without first setting up a connection, and IP works this way. That is why it is also called unreliable: it does not check arrival, resend lost packets or keep them in order, as TCP does.
-That is, each packet travels alone. When a program needs arrival and order, TCP does that work on top [17].
+A connectionless protocol sends each packet without first setting up a connection, and IP works this way. IP is also called unreliable: it does not check arrival, resend lost packets or keep them in order, as TCP does.
+That is, each packet travels alone. A switched network is one whose devices are joined by switches. When a program needs arrival and order, TCP does that work on top [17].
 @flow h00b | From one network to another
   PC 1 on LAN 1 > Router > Internet > Router > Web server on LAN 2
   how: Follow from left to right.
@@ -167,7 +167,7 @@ In simple words: a note saying how many pages of cover letter come before the re
 Its job: it marks the border between the header and the data.
 How it works: multiply the value by 4 to get bytes. The smallest legal value is 5, which means 20 bytes. The largest is 15, which means 60 bytes [3].
 Where you meet it: right after the version, in the second half of the first byte.
-Example: in the first byte 45, the 5 means five words. Five times four is 20 bytes, so the data begins at byte 20.
+Example: in the first byte 45, the 5 means five words. Five times four is 20 bytes, so the data begins after the first 20 bytes.
 Without it: a receiver could not tell options apart from data, because the header can change its size.
 A value below 5 is an error, because the fixed fields alone need 20 bytes. A router should not accept such a packet.
 The field counts words and not bytes to save space. That is, four bits can then describe a header of up to 60 bytes.
@@ -216,7 +216,7 @@ Where you meet it: in bytes three and four of the header.
 Example: a packet with a 20 byte header and 1480 bytes of data has a total length of 1500.
 Without it: a receiver could not tell the data from the padding that a link adds to very short frames.
 MTU means maximum transmission unit, the largest packet one link can carry. It is compared with this total length at every hop.
-RFC 791 says every host must accept datagrams of at least 576 octets. An octet is a group of eight bits, which most people call a byte.
+RFC 791 says every host must be able to accept datagrams of up to 576 octets. An octet is a group of eight bits, which most people call a byte.
 No real-world object: a header field is a group of bits inside a packet, so there is nothing to photograph. The two diagrams draw its place and its use.
 @layers h04a | What the total length counts
   Counted: IP header; TCP or UDP header; your data
@@ -252,7 +252,7 @@ No real-world object: a header field is a group of bits inside a packet, so ther
 ### Flags
 Definition of Flags (RFC 791, section 3.1): "Various Control Flags." [15] The list under it names bit 1 as DF, Don't Fragment, and bit 2 as MF, More Fragments.
 That is, three single bits control splitting.
-In simple words: two stamps on a parcel: do not open, and more boxes are coming.
+In simple words: two stamps on a parcel: do not split, and more boxes are coming.
 Its job: the flags forbid splitting or say that more pieces follow.
 How it works: the first bit is reserved and must be zero. DF set to 1 forbids splitting. MF set to 1 means more fragments follow [3].
 Where you meet it: in the top three bits of byte seven of the header.
@@ -267,9 +267,10 @@ No real-world object: a header field is a group of bits inside a packet, so ther
   MF: more fragments; set on all pieces but the last; tells the end
   how: Compare the two columns.
   desc: The left column controls whether to split. The right column describes a split that happened. First, DF is a rule. Second, MF is a fact. Without it: splitting could not be controlled. Takeaway: DF forbids, MF counts.
-@flow h06b | A router meets a packet that is too large
-  Too large for next link > Check DF flag > DF set: drop and send ICMP > DF clear: split
-  how: Read from left to right.
+@cols h06b | A router meets a packet that is too large
+  DF set: the router drops the packet; it sends back an ICMP message; the sender shrinks
+  DF clear: the router splits the packet; the fragments travel on; the destination rebuilds
+  how: Compare the two columns; a router follows only one of them.
   desc: The flag decides the action. First, the router sees the size problem. Second, the flag says whether to report or split. Without it: the router would have no rule. Takeaway: the sender chooses.
 ### Fragment offset
 Definition of Fragment Offset (RFC 791, section 3.1): "This field indicates where in the datagram this fragment belongs." [15]
@@ -306,7 +307,7 @@ Without it: two routers pointing at each other would pass the same packet back a
 The traceroute tool uses this field. That is, it sends packets with TTL 1, then 2, then 3, and each router on the way answers in turn.
 @photo h08p | A real router, which lowers the TTL on every hop
   router
-  how: Look at the sockets where packets enter and leave.
+  how: Packets enter and leave this home router through sockets on its back.
   desc: Every packet that crosses a box like this has its TTL reduced by one. First, packets arrive on one side. Second, they leave on another. Without it: a loop could not be stopped. Takeaway: the router acts on the header.
 @flow h08a | The count goes down at every router
   Sender writes TTL 3 > Router 1 makes it 2 > Router 2 makes it 1 > Router 3 makes it 0 and drops
@@ -346,7 +347,7 @@ Definition of Header Checksum (RFC 791, section 3.1): "A checksum on the header 
 That is, a small calculated number that protects the header and not the data.
 In simple words: a check digit on a label, which shows that the address was copied correctly.
 Its job: it detects damage to the header on the way.
-How it works: the sender adds the header in 16 bit words and stores the result in a special form. Each router checks it and computes it again [3].
+How it works: the sender adds the header in 16 bit words and stores the result with every bit flipped. Each router checks it and computes it again [3].
 Where you meet it: in bytes eleven and twelve of the header.
 Example: a router lowers the TTL from 64 to 63. The header changed, so the router writes a new checksum.
 Without it: a damaged destination address could send a packet to the wrong place without any notice.
@@ -375,11 +376,11 @@ A sender can write any source address. That is, the field is a claim and not a p
 NAT means network address translation, the swapping of private and public addresses at a border router.
 No real-world object: a header field is a group of bits inside a packet, so there is nothing to photograph. The two diagrams draw its place and its use.
 @seq h11a | The reply uses the source
-  actors: Laptop; Website
+  actors: Home router; Website
   0>1 request from 203.0.113.5
   1>0 reply to 203.0.113.5
   how: Read from top to bottom.
-  desc: The website copies the source into the destination of its answer. First, the request says who asks. Second, the reply goes there. Without it: the answer has no target. Takeaway: source becomes destination.
+  desc: The home router has the public address, and the website copies that source into the destination of its answer. First, the request says who asks. Second, the reply goes there. Without it: the answer has no target. Takeaway: source becomes destination.
 @flow h11b | The source changes at a home router
   Laptop 192.168.1.20 > Router applies NAT > Source is now the public address > Internet
   how: Read from left to right.
@@ -389,7 +390,7 @@ Definition of routing (RFC 791, section 2.2): "The internet modules use the addr
 That is, the destination address is what every router reads to choose the next step.
 In simple words: the address on the front of an envelope, read at every sorting office.
 Its job: it says where the packet must end up.
-How it works: each router compares this 32 bit address with its table and picks the longest matching prefix.
+How it works: each router compares this 32 bit address with its table. A prefix is the leading part of an address that names a block, and the longest match wins.
 Where you meet it: in bytes seventeen to twenty of the header.
 Example: a packet to 198.51.100.9 passes several routers. Each one reads the same destination and picks its own next hop.
 Without it: routers would not know in which direction to send anything.
@@ -397,8 +398,8 @@ A route is the way to get there, and it can differ from packet to packet. That i
 Longest matching prefix means the most exact route wins. In other words, a route for a small block beats a route for a large one.
 No real-world object: a header field is a group of bits inside a packet, so there is nothing to photograph. The two diagrams draw its place and its use.
 @graph h12a | Two packets, two paths, one destination
-  nodes: Sender; Router A; Router B; Router C; Destination
-  links: 1-2; 2-3; 2-4; 3-5; 4-5
+  nodes: Sender; Router A; Router B; Destination; Router C
+  links: 1-2; 2-3; 3-4; 2-5; 5-4
   how: Follow the lines from the sender to the destination.
   desc: There are two ways from router A. First, one packet goes through router B. Second, another goes through router C. Without it: one broken path would stop everything. Takeaway: the address stays, the path may change.
 @flow h12b | What one router does with the address
@@ -418,8 +419,8 @@ Many networks drop or ignore packets that carry options. That is, you should not
 Source routing options let a sender suggest the path. They are commonly disabled, because an attacker could use them to steer traffic.
 No real-world object: a header field is a group of bits inside a packet, so there is nothing to photograph. The two diagrams draw its place and its use.
 @cols h13a | A header with and without options
-  Without options: IHL 5; 20 bytes; the usual case
-  With options: IHL above 5; up to 60 bytes; often filtered
+  Plain header: IHL 5; 20 bytes; the usual case
+  Header with options: IHL above 5; up to 60 bytes; often filtered
   how: Compare the two columns.
   desc: The left column is the normal packet. The right column carries extras. First, the header length shows which one it is. Second, filters may treat them differently. Without it: you could not tell why a test packet vanished. Takeaway: options are rare.
 @flow h13b | The route gets written down
@@ -481,7 +482,7 @@ First, TCP learns an MSS during its opening handshake, where each side states wh
 Second, the sender remembers a path MTU per destination and lowers it when a warning arrives.
 Third, because warnings can be lost, a newer method sends probe packets of growing size and watches which are acknowledged [10].
 Fourth, the receiving system keeps the fragments of a packet in memory for a short time and gives up if a piece never arrives. That buffer can be attacked with many partial packets, so systems limit it.
-Fifth, network cards can cut large blocks into segments themselves, called segmentation offload. That is why a capture on the sending machine may show giant packets that never go on the wire.
+Fifth, network cards can cut large blocks into segments themselves, called segmentation offload. Those large blocks are cut up only when they leave the card.
 ==A capture on the sender may show oversized packets because the card splits them later.== For example, check at the receiver before you blame the MTU.
 @flow d10 | How a sender settles on a size
   Start with link MTU > Send with DF > Warning or silence > Lower or probe > Keep the value
@@ -516,7 +517,7 @@ Lines 7 to 11: take one piece at a time, record its size, offset and whether mor
 Using it: run python fragment_demo.py. It prints 1500 0 MF, then 1500 185 MF, then 1040 370 -.
 Change the MTU to 1400 and predict the result before you run it.
 @flow d12 | The loop inside the function
-  Data left > Take up to the room > Record offset > More left > Stop when none
+  Data left > Take as much as fits > Record offset > More left > Stop when none
   how: Read from left to right and then repeat.
   desc: The function checks what remains. It takes one piece. It writes the position. It repeats while data remains. First, the offset counts in eights. Without it: the receiver could not place the pieces. Takeaway: the arithmetic is small and exact.
 ## 13

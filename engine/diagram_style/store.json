@@ -8616,7 +8616,7 @@
    "title": "What a router needs and what a link allows",
    "data": [
     "Header: destination; source; hop limit; protocol inside",
-    "Link: largest frame; set per network type; cannot be exceeded; may differ along the path"
+    "Link: largest packet; set per network type; cannot be exceeded; may differ along the path"
    ]
   },
   {
@@ -8650,7 +8650,7 @@
    "kind": "flow",
    "title": "What a router does with one packet",
    "data": [
-    "Receive > Check TTL > Find the route > Compare size with MTU > Forward or report"
+    "Receive > Lower TTL > Find the route > Compare size with MTU > Forward, split or report"
    ]
   },
   {
@@ -8807,10 +8807,11 @@
   {
    "note": "0.9",
    "key": "h06b",
-   "kind": "flow",
+   "kind": "cols",
    "title": "A router meets a packet that is too large",
    "data": [
-    "Too large for next link > Check DF flag > DF set: drop and send ICMP > DF clear: split"
+    "DF set: the router drops the packet; it sends back an ICMP message; the sender shrinks",
+    "DF clear: the router splits the packet; the fragments travel on; the destination rebuilds"
    ]
   },
   {
@@ -8908,7 +8909,7 @@
    "kind": "seq",
    "title": "The reply uses the source",
    "data": [
-    "actors: Laptop; Website",
+    "actors: Home router; Website",
     "0>1 request from 203.0.113.5",
     "1>0 reply to 203.0.113.5"
    ]
@@ -8928,8 +8929,8 @@
    "kind": "graph",
    "title": "Two packets, two paths, one destination",
    "data": [
-    "nodes: Sender; Router A; Router B; Router C; Destination",
-    "links: 1-2; 2-3; 2-4; 3-5; 4-5"
+    "nodes: Sender; Router A; Router B; Destination; Router C",
+    "links: 1-2; 2-3; 3-4; 2-5; 5-4"
    ]
   },
   {
@@ -8947,8 +8948,8 @@
    "kind": "cols",
    "title": "A header with and without options",
    "data": [
-    "Without options: IHL 5; 20 bytes; the usual case",
-    "With options: IHL above 5; up to 60 bytes; often filtered"
+    "Plain header: IHL 5; 20 bytes; the usual case",
+    "Header with options: IHL above 5; up to 60 bytes; often filtered"
    ]
   },
   {
@@ -9006,7 +9007,7 @@
    "kind": "flow",
    "title": "The loop inside the function",
    "data": [
-    "Data left > Take up to the room > Record offset > More left > Stop when none"
+    "Data left > Take as much as fits > Record offset > More left > Stop when none"
    ]
   },
   {
