@@ -1,62 +1,282 @@
 {
- "note": "89e9fc81a164fd69f0b226cad65af2ae32799616aa01d8cb47cb6edb73b64f3e",
+ "note": "e061074487b604117fa17740b057886b87a206c67a6e6fc78402ec1c98804c10",
  "date": "2026-12-24",
- "reviewer": "Claude, acting as a beginner reader",
+ "reviewer": "beginner reviewer (Claude)",
  "answers": [
   {
-   "term": "NAT",
+   "term": "Static NAT",
    "ok": true,
-   "answer": "On the way out the router swaps the private source address and port for its public address and a free port, and notes the pair in a table. When the reply comes to that public port it looks up the line and puts the private address and port back."
+   "answer": "A fixed one-to-one pair of one private and one public address. Used to give an inside machine such as a web or mail server a stable public face while its private address stays hidden. It saves no public addresses."
   },
   {
-   "term": "Private address",
+   "term": "Dynamic NAT",
    "ok": true,
-   "answer": "10.0.0.0 to 10.255.255.255, 172.16.0.0 to 172.31.255.255 and 192.168.0.0 to 192.168.255.255. The public Internet never routes them, so outsiders have no way to send to them; many homes reuse the same numbers."
+   "answer": "A machine borrows a free public address from a pool. When the pool is empty, the next machine (the fourth of four desktops with three addresses) waits until one is returned."
   },
   {
-   "term": "PAT",
+   "term": "Port address translation",
    "ok": true,
-   "answer": "The router gives each private connection its own public port, so replies to the one public address can be told apart and sent to the right machine."
+   "answer": "The router gives each outgoing flow its own public port, writes the private address and port beside it, and uses that line to send the reply to the right machine."
   },
   {
    "term": "Translation table",
    "ok": true,
-   "answer": "For each connection: protocol, private address and port, public address and port, remote address and port, and an expiry timer. It is needed to send replies back to the right machine."
+   "answer": "One line per conversation: protocol, private address and port, public port, remote end, timer. It lets replies reach the machine that asked."
+  },
+  {
+   "term": "Idle timeout",
+   "ok": true,
+   "answer": "The router removes a line after a quiet period to free memory and ports, so the next message has no line. A keepalive, a tiny message sent before the timer ends, prevents it."
+  },
+  {
+   "term": "Carrier-grade NAT",
+   "ok": true,
+   "answer": "The provider translates a second time and shares one public address among many customers. You cannot receive inbound connections and your own forwarding rule does not work."
   },
   {
    "term": "Port forwarding",
    "ok": true,
-   "answer": "A fixed rule saying that traffic arriving on a chosen public port is rewritten to one private address and port, so outsiders can reach that service."
+   "answer": "Sends requests arriving on an external address and port to an internal address and port. Risk: the published machine shares the switch with the rest of the network, so if broken into it can reach its neighbours."
   },
   {
-   "term": "Tunnel",
+   "term": "Reverse tunnel",
    "ok": true,
-   "answer": "The machine inside dials out first to a helper with a public address. Outgoing connections are usually allowed, and visitors are carried back down that same connection, so no inbound port is opened."
+   "answer": "The inside machine connects outward first and asks a public server to listen; visitors are carried back down that same connection, and outgoing connections are allowed."
   },
   {
-   "term": "CGNAT",
+   "term": "Hosted tunnel",
    "ok": true,
-   "answer": "The provider translates a second time and shares one public address among many customers, so you cannot receive connections from outside even with a forwarding rule on your own router."
+   "answer": "A company runs the public end and gives a public name, so no public address or server is needed. You trust it with your traffic, which it may decrypt, and depend on its uptime."
+  },
+  {
+   "term": "VPN",
+   "ok": true,
+   "answer": "Remote access (client to site), site to site (intranet, two buildings) and personal VPN services."
+  },
+  {
+   "term": "TURN",
+   "ok": true,
+   "answer": "Each asks STUN for its public address, they swap and try them (ICE picks the path). If direct fails, a TURN relay carries the data."
+  },
+  {
+   "term": "Private address",
+   "ok": true,
+   "answer": "10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16. The public Internet does not route them and providers do not forward them, so a reply would have nowhere to go."
   },
   {
    "term": "Port exhaustion",
    "ok": true,
-   "answer": "There are no free public ports left for new connections. It happens when very many connections go from one public address to the same destination, for example thousands of short database or API calls."
-  },
-  {
-   "term": "Keepalive",
-   "ok": true,
-   "answer": "The translator removes a table entry after a quiet period, so the next message fails. A small periodic message sent more often than the timeout keeps the entry alive, or you reconnect before use."
+   "answer": "Running out of public port numbers, when very many connections go from one public address to one destination, such as thousands of short connections to one database or API. New connections fail."
   },
   {
    "term": "Firewall",
    "ok": true,
-   "answer": "No. It happens to block unasked-for inbound traffic but does not inspect or filter anything, including what you send out."
+   "answer": "No. It blocks unsolicited inbound traffic but does not inspect or filter what goes out. Keep a real firewall and encryption."
   },
   {
-   "term": "Router",
+   "term": "S1",
    "ok": true,
-   "answer": "At the border between the private and public sides: in the home router, a firewall or a cloud NAT gateway, which holds the table."
+   "answer": "Taught: it maps private addresses to public addresses at a border."
+  },
+  {
+   "term": "S2",
+   "ok": true,
+   "answer": "Taught: it preserves scarce public IPv4 addresses."
+  },
+  {
+   "term": "S3",
+   "ok": true,
+   "answer": "Taught: private addresses are hidden, which adds one layer of security."
+  },
+  {
+   "term": "S4",
+   "ok": true,
+   "answer": "Taught: static, dynamic and port address translation."
+  },
+  {
+   "term": "S5",
+   "ok": true,
+   "answer": "Taught: PAT is the most popular and efficient in homes and small offices."
+  },
+  {
+   "term": "S6",
+   "ok": true,
+   "answer": "Taught: routers, proxy servers and firewalls; routers most common."
+  },
+  {
+   "term": "S7",
+   "ok": true,
+   "answer": "Taught: one to one, public web server example."
+  },
+  {
+   "term": "S8",
+   "ok": true,
+   "answer": "Taught: pool of public addresses, many to many."
+  },
+  {
+   "term": "S9",
+   "ok": true,
+   "answer": "Taught: the fourth desktop waits (Diagram 15)."
+  },
+  {
+   "term": "S10",
+   "ok": true,
+   "answer": "Taught: many to one, each flow gets a free public port."
+  },
+  {
+   "term": "S11",
+   "ok": true,
+   "answer": "Taught: ports 1111 to 4444 and a reply to 1111 goes to the first device."
+  },
+  {
+   "term": "S12",
+   "ok": true,
+   "answer": "Taught: Diagram 14 shows the fixed pairs."
+  },
+  {
+   "term": "S13",
+   "ok": true,
+   "answer": "Taught: lets outside users reach a program on an inside machine."
+  },
+  {
+   "term": "S14",
+   "ok": true,
+   "answer": "Taught: home and SOHO routers; larger firms use a DMZ, which is explained."
+  },
+  {
+   "term": "S15",
+   "ok": true,
+   "answer": "Taught: share a home game server without paying for cloud hosting."
+  },
+  {
+   "term": "S16",
+   "ok": true,
+   "answer": "Taught: external address and port to internal address and port."
+  },
+  {
+   "term": "S17",
+   "ok": true,
+   "answer": "Taught: about ninety per cent like static NAT with a port added."
+  },
+  {
+   "term": "S18",
+   "ok": true,
+   "answer": "Taught: port 80 goes to the web server inside on port 80."
+  },
+  {
+   "term": "S19",
+   "ok": true,
+   "answer": "Taught: cheap, not very secure, machine not segmented off."
+  },
+  {
+   "term": "S20",
+   "ok": true,
+   "answer": "Taught: share a NAS box."
+  },
+  {
+   "term": "S21",
+   "ok": true,
+   "answer": "Taught: Diagrams 28 and 29."
+  },
+  {
+   "term": "S22",
+   "ok": true,
+   "answer": "Taught: remote person or site uses a private network safely, usually encrypted."
+  },
+  {
+   "term": "S23",
+   "ok": true,
+   "answer": "Taught: client software and VPN server build a tunnel."
+  },
+  {
+   "term": "S24",
+   "ok": true,
+   "answer": "Taught: one protocol packed inside another."
+  },
+  {
+   "term": "S25",
+   "ok": true,
+   "answer": "Taught: remote access is also called client-to-site."
+  },
+  {
+   "term": "S26",
+   "ok": true,
+   "answer": "Taught: site-to-site or intranet VPN joins two buildings."
+  },
+  {
+   "term": "S27",
+   "ok": true,
+   "answer": "Taught: hides visits from the ISP and can appear in another country."
+  },
+  {
+   "term": "S28",
+   "ok": true,
+   "answer": "Taught: one more layer on top of HTTPS, called defense in depth."
+  },
+  {
+   "term": "S29",
+   "ok": true,
+   "answer": "Taught: Diagram 35."
+  },
+  {
+   "term": "S30",
+   "ok": true,
+   "answer": "Taught: public are routable, private are not."
+  },
+  {
+   "term": "S31",
+   "ok": true,
+   "answer": "Taught: unregistered, anyone may use them."
+  },
+  {
+   "term": "S32",
+   "ok": true,
+   "answer": "Taught: providers do not forward them."
+  },
+  {
+   "term": "S33",
+   "ok": true,
+   "answer": "Taught: the three ranges with their start and end."
+  },
+  {
+   "term": "S34",
+   "ok": true,
+   "answer": "Taught: one class A, 16 class B, 256 class C, with sizes."
+  },
+  {
+   "term": "S35",
+   "ok": true,
+   "answer": "Taught: every home on the street can use the same private network."
+  },
+  {
+   "term": "S36",
+   "ok": true,
+   "answer": "Taught: short-term fix, IPv6 long-term, running both is dual stack."
+  },
+  {
+   "term": "S37",
+   "ok": true,
+   "answer": "Taught: NAT is on by default on SOHO devices."
+  },
+  {
+   "term": "S38",
+   "ok": true,
+   "answer": "Taught: router, access point, firewall, switch and translator in one."
+  },
+  {
+   "term": "S39",
+   "ok": true,
+   "answer": "Taught: ipconfig shows private, a website shows the public one."
+  },
+  {
+   "term": "S40",
+   "ok": true,
+   "answer": "Taught: inside side with private address, outside with public."
+  },
+  {
+   "term": "S41",
+   "ok": true,
+   "answer": "Taught: Diagram 5 shows the home with one public address."
   }
  ]
 }
