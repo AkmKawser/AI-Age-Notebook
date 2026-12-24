@@ -10,6 +10,7 @@ Format: "TITLE:", "SUB:", then "## N" step markers. One line = one paragraph.
   ``` ... ```    code box (python blocks starting "# name.py" are syntax-checked)
   @kind key | Diagram title        then indented lines:  data lines, "bottom:", "how:", "desc:"
      flow    nodes "A > B > C"; optional "edges: x; y; z"      (left to right, snakes after 4)
+    graph   "nodes: A; B; C" and "links: 1-2; 2-3"  (ring, mesh)
      down    same as flow, top to bottom
      seq     "actors: A; B; C" then lines "0>1 label"
      cols    lines "Heading: point; point"
@@ -21,6 +22,7 @@ Format: "TITLE:", "SUB:", then "## N" step markers. One line = one paragraph.
 
 import base64
 import json
+import math
 import re
 import sys
 import types
@@ -162,12 +164,25 @@ def star(lines):
     return out
 
 
+def graph(lines):
+    """Nodes set round a circle and joined as listed: a ring, a mesh, a partial mesh."""
+    names = [p.strip() for p in lines[0].split(":", 1)[1].split(";")]
+    start = -135 if len(names) == 4 else -90
+    spots = [(500 + 340 * math.cos(math.radians(start + i * 360 / len(names))),
+              300 + 195 * math.sin(math.radians(start + i * 360 / len(names)))) for i in range(len(names))]
+    out = ""
+    for link in lines[1].split(":", 1)[1].split(";"):
+        a, b = (int(x) - 1 for x in link.split("-"))
+        out += spoke(spots[a], spots[b], reach(names[a], 200, 100), reach(names[b], 200, 100))
+    return out + "".join(box(x, y, t, 200, 100) for (x, y), t in zip(spots, names))
+
+
 def photo(lines):
     data = base64.b64encode((PHOTOS / f"{lines[0]}.jpg").read_bytes()).decode()
     return f'<image href="data:image/jpeg;base64,{data}" x="20" y="56" width="960" height="472" preserveAspectRatio="xMidYMid meet"/>'
 
 
-KINDS = {"course": osi_course_figures.draw, "photo": photo, "flow": flow, "down": lambda ls: flow(ls, ls[0].count(" > ") < 4), "seq": seq, "cols": cols, "layers": layers, "star": star}
+KINDS = {"course": osi_course_figures.draw, "photo": photo, "flow": flow, "down": lambda ls: flow(ls, ls[0].count(" > ") < 4), "seq": seq, "cols": cols, "layers": layers, "star": star, "graph": graph}
 
 
 def parse(path: Path):

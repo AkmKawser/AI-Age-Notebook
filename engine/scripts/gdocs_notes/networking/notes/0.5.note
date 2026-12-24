@@ -98,7 +98,7 @@ Stage 5: laptops and phones want no cables, so add an access point. Strangers on
 In many offices the firewall and router are one machine. In other words, the drawing shows jobs, and one box may hold several.
 A network is also drawn in two ways, which the course compares to a blueprint of a building [11]. The physical topology shows where each device and cable is placed. The logical topology shows how data flows. For example, wired Ethernet (802.3) shares a wire using CSMA/CD [4], while Wi-Fi (802.11) shares the air using CSMA/CA.
 @flow d15 | A small physical layout: wired on one side, wireless on the other
-  Two PCs > Switch or router > Access point > Two laptops
+  Two desktop PCs > Switch or router > Access point > Two laptops
   how: Read from the two PCs on the left to the two laptops on the right.
   desc: Two PCs are cabled to a switch or router. That box is cabled to an access point. The access point serves two laptops by radio. First, the cables and places are the physical part. Second, the order in which data passes is the logical part. Without it: you could not tell where a cable fault sits. Takeaway: draw both where things are and where data goes.
 ## 6
@@ -174,7 +174,7 @@ Without it: nothing is lost today, since a switch does the job better. In other 
   desc: This is a hub. First, a signal arrives on one socket. Second, the hub repeats it out of all the others. Without it: those machines would need another box to share a link. Takeaway: from outside it looks like a switch, so read the label.
 @star h1 | PC1 sends to PC4, and everyone hears it
   center: Hub
-  leaves: PC1: sends; PC2: hears, discards; PC3: hears, discards; PC4: accepts
+  leaves: Desktop PC1: sends; Desktop PC2: discards; Desktop PC3: discards; Desktop PC4: accepts
   how: Start at PC1, go to the centre, then read the other three.
   desc: PC1 sends one frame into the hub. The hub copies it to PC2, PC3 and PC4. Only PC4 keeps it. First, two computers receive data that is not theirs. Without it: you might think a hub delivers to one port. Takeaway: a hub repeats to all.
 @seq h2 | Two senders collide on a hub
@@ -199,13 +199,17 @@ Without it: wired machines could not share one network efficiently. ==A switch s
   switch
   how: Look at the sockets on the front and the cables plugged in.
   desc: This is a small switch. First, each machine takes one socket. Second, a frame is sent only to the socket of its target. Without it: wired machines could not share one network efficiently. Takeaway: most wired local networks are built from these.
-@flow s1 | How a switch handles a frame
-  Frame arrives > Learn source address > Look up destination > Known: one port > Unknown: flood all ports
-  how: Follow the arrows; the last two boxes are the two possible results.
+@seq s1 | How a switch handles a frame
+  actors: Desktop PC1; Switch; Other ports
+  0>1 frame arrives
+  1>1 learn source, look up destination
+  1>2 unknown: flood all
+  2>1 reply shows the port
+  how: Read from top to bottom.
   desc: A frame arrives on a port. The switch records which address sent it. It looks for the destination. If found, it sends to that port. If not, it sends to every other port. First, learning comes before lookup. Without it: the switch would flood for ever. Takeaway: switches learn by listening.
 @star s2 | PC1 sends to PC4 through a switch
   center: Switch
-  leaves: PC1: sends; PC2: hears nothing; PC3: hears nothing; PC4: receives
+  leaves: Desktop PC1: sends; Desktop PC2: idle; Desktop PC3: idle; Desktop PC4: receives
   how: Start at PC1, go to the centre, then on to PC4 only.
   desc: PC1 sends a frame into the switch. The switch looks up PC4 and sends it only there. PC2 and PC3 receive nothing. First, other pairs can talk at the same time. Without it: every frame would reach every machine. Takeaway: a switch delivers to one port.
 ### Wireless access point
@@ -350,9 +354,13 @@ Without it: every program listening on your machines would be open to anyone who
   firewall
   how: Look at the numbered network sockets.
   desc: This is a small firewall appliance. First, outside and inside networks plug into different sockets. Second, rules decide what passes between them. Without it: inside machines would be exposed. Takeaway: a firewall can be a dedicated box.
-@flow f1 | One packet meets the rules
-  Packet from outside > Firewall checks IP, protocol, port > Allowed: pass inside > Denied: drop
-  how: Read from left to right; the last two boxes are the two results.
+@seq f1 | One packet meets the rules
+  actors: Outside network; Firewall; Inside network
+  0>1 packet arrives
+  1>1 check IP, protocol, port
+  1>2 allowed: pass inside
+  1>0 denied: blocked
+  how: Read from top to bottom; only one of the last two arrows happens.
   desc: A packet arrives from outside. The firewall compares it with its rules. It passes or drops it. First, the order of the rules matters. Without it: all packets would pass. Takeaway: rules decide.
 @layers f2 | Three generations, each reading more
   First: packet filtering; IP, protocol, port
@@ -421,9 +429,10 @@ Without it: a single classic ring is fragile, because one break in a simple ring
   sdh
   how: Look at the rows of cards and fibre leads.
   desc: This equipment sits in a telephone company's building. First, it has a fibre toward each neighbour. Second, it can switch direction when one fails. Without it: a cut fibre would stop service. Takeaway: rings live mostly in carrier networks.
-@flow k1 | A ring of 6 nodes
-  Node 1 > Node 2 > Node 3 > Node 4 > Node 5 > Node 6 > Back to node 1
-  how: Read along the arrows until you return to node 1.
+@graph k1 | A ring of 6 nodes
+  nodes: Desktop PC 1; Desktop PC 2; Desktop PC 3; Desktop PC 4; Desktop PC 5; Desktop PC 6
+  links: 1-2; 2-3; 3-4; 4-5; 5-6; 6-1
+  how: Follow the lines round the circle from PC 1 back to PC 1.
   desc: Six nodes, each linked to the next. The last links back to the first. First, data from 1 to 4 passes two nodes on the way. Without it: there would be no circle. Takeaway: every node is also a relay.
 @cols k2 | One break, two kinds of ring
   Classic single ring: one direction; a break stops it
@@ -466,18 +475,14 @@ Without it: one cut link could stop important servers. ==A full mesh needs n tim
   ethport
   how: Look at the sockets side by side.
   desc: Every mesh link needs a socket at both ends. First, three neighbours need three sockets. Second, sockets are what make meshes costly. Without it: there is nowhere to plug the extra links. Takeaway: count the ports before promising a mesh.
-@cols e1 | Full mesh of D1, S1, S2 and S3
-  D1 links: S1; S2; S3
-  S1 links: D1; S2; S3
-  S2 links: D1; S1; S3
-  S3 links: D1; S1; S2
-  how: Read each column as one device and its three links.
+@graph e1 | Full mesh of D1, S1, S2 and S3
+  nodes: Desktop D1; Server S1; Server S2; Server S3
+  links: 1-2; 2-3; 3-4; 4-1; 1-3; 2-4
+  how: Count the three lines that leave each device.
   desc: Four devices, each joined to the other three. That is 6 links and 3 cards per device. First, any one link can fail with no loss of contact. Without it: there would be only one way between some pairs. Takeaway: full mesh is the safest and dearest.
-@cols e2 | Partial mesh after removing two desktop links
-  D1: S1 only
-  S1: D1; S2; S3
-  S2: S1; S3
-  S3: S1; S2
+@graph e2 | Partial mesh after removing two desktop links
+  nodes: Desktop D1; Server S1; Server S2; Server S3
+  links: 1-2; 2-3; 3-4; 2-4
   how: Compare with the full mesh and find the two missing links.
   desc: The links from D1 to S2 and S3 are gone. The servers stay fully joined. First, the desktop now has one path. Second, two cards are saved. Without it: you would pay for links a desktop does not need. Takeaway: put redundancy where failure hurts.
 ### Hybrid topology
@@ -633,9 +638,9 @@ Second, if the destination is unknown, the switch floods the frame to all other 
 Third, a router keeps a routing table and picks the most specific matching range, which is called longest prefix match [5].
 Fourth, a stateful firewall keeps a connection table. In other words, it remembers conversations so it can judge each packet in context.
 These tables have limited size. A flood of fake addresses can fill a switch table and make it behave like a hub, which is why managed switches can limit addresses per port.
-@flow d8 | How a switch handles a frame
-  Frame arrives > Learn source address > Look up destination > Known: one port > Unknown: flood all ports
-  how: Follow the arrows; the last two boxes are the two possible results.
+@down d8 | How a switch handles a frame
+  Frame arrives > Learn source address > Look up destination > Send to one port, or flood if unknown
+  how: Follow the arrows from left to right.
   desc: A frame arrives on a port. The switch records which address sent it. It looks for the destination. If found, it sends to that port. If not, it sends to every other port. First, learning comes before lookup. Without it: the switch would flood for ever. Takeaway: switches learn by listening.
 In other words, nobody types the table by hand in a normal network.
 ## 12

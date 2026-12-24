@@ -146,6 +146,16 @@ ICON_RULES += tuple((re.compile(p, re.I), k) for p, k in (
     (r".", "gear"),  # an action or a state with no closer picture
 ))
 
+# named devices are looked up before the general words above
+ICON_RULES = tuple((re.compile(p, re.I), k) for p, k in (
+    (r"network interface card", "card"),
+    (r"^(desktop|desktop pcs?|two desktop pcs|desktop pc\d.*|desktop d\d)$", "desktop"),
+    (r"\b(smartphone|smartwatch)\b", "phone"),
+    (r"\bmedia converter\b", "cable"),
+    (r"\brange extender\b|^extender\b", "wifi"),
+)) + ICON_RULES
+
+
 def wrap(text, chars):
     lines, cur = [], ""
     for word in text.split():
