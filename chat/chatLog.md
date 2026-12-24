@@ -6642,3 +6642,8 @@ This file records the chronological session log of all user requests, architectu
 - **User**: "Yes, replace them" (the two directory tables in 0.0 Networking - Overview), then: an official definition does not have to be read at the official link; reliable online blogs that give it are fine.
 - **Done**: Overview now has one 38-topic table with links (verified). Rule 119 amended. Definitions for the missing terms added to `definitions.py`, the note sources and `note_0_0_1_text.py`, headed "Definition of" (not "Official").
 - **Not done**: the new definitions are not yet in the 14 live Google Docs (rules gate asked for a full re-read of the rules; usage limit reached). No gate run or beginner review on the edited notes.
+
+## 2026-12-24 — New definitions added to the 14 live Networking docs
+**User:** "complete now"
+**Agentic log:** Re-read chat/universal_rules.md (Rule 110 gate). Inserted the definition blocks and their references into 14 live Google Docs (0.0.1, 0.0.2, 0.0.6, 0.0.7, 0.0.15, 0.10, 0.11, 0.12, 0.12a, 0.13, 0.23, 0.30, 0.34, 0.4.1), insert only, with requiredRevisionId. Read all 14 back: no listed term missing, every block has its three paragraphs, no duplicates, reference numbers unique. No quality-gate run or beginner review on the edited notes.
+**Response:** Reported the above, plus that the Networking Overview text and diagrams still use old topic numbers.
