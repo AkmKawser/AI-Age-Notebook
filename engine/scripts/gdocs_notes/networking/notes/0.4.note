@@ -347,7 +347,7 @@ Example: router A knows that router B is next to it. When something changes at A
 Without it: computers could talk only to machines on the same cable or switch.
 @photo p2 | A real home router, a layer 3 device
   router
-  how: Look for the sockets and the antennas.
+  how: Look at the two antennas and the row of lights on the front.
   desc: This is a router. It joins your home network to another network. First, a packet arrives. Second, the router reads its destination IP address. Third, it sends the packet on towards that address. Without it: your home network could not reach the Internet. Takeaway: routing is done by a real box.
 ### Data link layer (2)
 Official definition of the Data Link Layer (ITU-T X.200, clause 7.6.2.1): "The Data Link Layer provides functional and procedural means for connectionless-mode among network-entities, and for connection-mode for the establishment, maintenance, and release data-link-connections among network-entities and for the transfer of data-link-service-data-units." [13]
@@ -437,14 +437,14 @@ Without it: there would be no path at all. For example, an unplugged cable stops
   hub
   how: Look at the sockets that all receive the same signal.
   desc: This is a hub. It copies what arrives on one socket to all the others. First, a signal comes in. Second, the hub repeats it everywhere. It reads no address. Without it: old networks had no cheap centre to plug into. Takeaway: a hub only repeats.
-@photo p5 | A real fiber optic cable, which carries light
+@photo p5 | A real drum of fiber optic cable, which will carry light
   fibre
-  how: Look at the thin core and its connector.
-  desc: This is fiber optic cable. It carries bits as pulses of light. First, the sender flashes light into the glass. Second, the light travels along it. Third, the other end reads the flashes as ones and zeros. Without it: long, fast links would be much harder. Takeaway: a bit can be a flash of light.
+  how: Look at the orange cable wound on the large wooden drum.
+  desc: This is fiber optic cable before it is laid in the ground. The orange jacket protects thin glass strands that carry bits as pulses of light. First, the sender flashes light into the glass. Second, the light travels along it. Third, the other end reads the flashes as ones and zeros. Without it: long, fast links would be much harder. Takeaway: a bit can be a flash of light.
 @photo p6 | A real modem
   modem
-  how: Look for the socket that goes to the outside line.
-  desc: This is a modem. It changes digital data into a signal for the outside line and back again. First, it modulates what you send. Second, it demodulates what arrives. Without it: your computer's signals could not travel on that line. Takeaway: a modem translates signals.
+  how: Look at the sockets along the top edge of the circuit board.
+  desc: This is the circuit board inside a modem. The modem changes digital data into a signal for the outside line and back again. First, it modulates what you send. Second, it demodulates what arrives. Without it: your computer's signals could not travel on that line. Takeaway: a modem translates signals.
 ## 8
 Here is how the data really flows. That is, we watch the wrappers being added and removed, first between two computers and then across two networks [10].
 The simplest case is two computers connected directly with a crossover cable (a network cable wired for two computers). The top three layers are simply data.
