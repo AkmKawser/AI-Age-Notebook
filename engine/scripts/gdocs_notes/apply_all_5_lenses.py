@@ -76,20 +76,20 @@ DOCS = [
     (
         "03. Networking", "03_networking", "1FZRml8bP4Osn88Qv3q03KWY3rqo0aqSCf1bhY-tlmsg",
         "Imagine a browser opens your app over HTTPS—how does a packet get wrapped in DNS, TLS 1.3, and HTTP/3 frames?",
-        "How to read Diagram 3: Follow arrow 1 from DNS + IP (0.1) through TLS 1.3 Frame (0.3), arrow 2 through LB -> Origin (0.4), and arrow 3 back over HTTP/3 QUIC (0.5).",
+        "How to read Diagram 3: Follow arrow 1 from DNS + IP (0.18) through TLS 1.3 Frame (0.20), arrow 2 through LB -> Origin (0.23), and arrow 3 back over HTTP/3 QUIC (0.28).",
         [
-            ("1. DNS & TLS Framing (0.1, 0.3):", " Domain resolves to the closest Anycast IP and encrypts payloads with TLS 1.3."),
-            ("2. Load Balancer Routing (0.4):", " Edge LBs terminate TLS and forward requests over persistent backend connections."),
-            ("3. HTTP/3 QUIC Reply (0.5):", " Multiplexed streams avoid head-of-line blocking on lossy mobile networks."),
+            ("1. DNS & TLS Framing (0.18, 0.20):", " Domain resolves to the closest Anycast IP and encrypts payloads with TLS 1.3."),
+            ("2. Load Balancer Routing (0.23):", " Edge LBs terminate TLS and forward requests over persistent backend connections."),
+            ("3. HTTP/3 QUIC Reply (0.28):", " Multiplexed streams avoid head-of-line blocking on lossy mobile networks."),
         ],
         "Imagine a DNS record expires, a TLS certificate breaks, or an origin node goes dark—how does networking fail fast and reroute?",
         "How to read Diagram 4: Gate 1 rejects bad TLS certs/DNS timeouts; Core Handler detects dead origins via health checks and reroutes traffic.",
         [
             ("1. Edge Reject (DNS / TLS):", " Invalid certificates or expired handshakes fail immediately before reaching app servers."),
-            ("2. Active Health Checks (0.4):", " Load balancers drain unhealthy backends in seconds so users never hit dead nodes."),
+            ("2. Active Health Checks (0.23):", " Load balancers drain unhealthy backends in seconds so users never hit dead nodes."),
         ],
         "Imagine your app grows from one public IP to global users—how do CDN, L7 load balancers, and Anycast reduce latency and egress cost?",
-        "How to read Diagram 5: Stage 1 (Single IP) -> Stage 2 (CDN + L7 LB, 0.4) -> Stage 3 (Anycast + Edge Caching).",
+        "How to read Diagram 5: Stage 1 (Single IP) -> Stage 2 (CDN + L7 LB, 0.23) -> Stage 3 (Anycast + Edge Caching).",
         [
             ("1. 100 Users (Single IP):", " Direct DNS A-record to one server."),
             ("2. 10K Users (CDN + L7 LB):", " Offloads static assets and distributes dynamic API calls."),

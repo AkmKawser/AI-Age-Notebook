@@ -54,9 +54,9 @@ TOPICS = [
     ),
     (
         "03_networking", "03. Networking",
-        ("DNS + IP (0.1)", "TLS 1.3 Frame (0.3)", "LB -> Origin (0.4)", "HTTP/3 QUIC (0.5)"),
+        ("DNS + IP (0.18)", "TLS 1.3 Frame (0.20)", "LB -> Origin (0.23)", "HTTP/3 QUIC (0.28)"),
         ("DNS Timeout", "Bad TLS Cert (495)", "Origin Down -> Reroute"),
-        ("100: Single IP", "10K: CDN + L7 LB (0.4)", "10M: Anycast + Edge"),
+        ("100: Single IP", "10K: CDN + L7 LB (0.23)", "10M: Anycast + Edge"),
         ("Route / DNS PR", "TLS Dry-Run", "Weighted 5% LB", "Instant DNS Revert"),
     ),
     (
