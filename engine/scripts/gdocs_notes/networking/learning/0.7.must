@@ -1,0 +1,36 @@
+# What a beginner must learn from 0.7 (Rule 118); rewrite of old 0.0.7
+FROM: the Wireless Networking and IoT section of the Udemy course Introduction to Computer Networks for Non-Techies, which the user asked to have in full; IEEE 802.11; 3GPP specifications; NIST glossary; Kurose and Ross, Computer Networking, chapter 7
+MAIN: k00c
+PARTS: Wireless access point; Antenna; SSID; Service set; CSMA/CA; Frequency band; Wireless channel; 802.11 standard; MIMO; Site survey; Wi-Fi security; Bluetooth; Z-Wave; ANT+; NFC; Infrared; RFID; Base station; Handover; SIM; Core network
+EACH: Its job; How it works; Where you meet it; Example; Without it
+PICTURES: 2
+Wireless access point/access point | What does a wireless access point do, and is it a router? | both
+Antenna | What are the two kinds of antenna and what does dBi tell you? | both
+SSID | What is an SSID and does hiding it make a network safe? | both
+Service set | What is the difference between IBSS, BSS and ESS? | both
+CSMA/CA | How does a Wi-Fi device use CSMA/CA to send? | both
+Frequency band | How do the 2.4, 5 and 6 GHz bands differ? | both
+Wireless channel | What is a channel, and which 2.4 GHz channels do not overlap? | both
+802.11 standard | Which 802.11 standards are current and what are their Wi-Fi names? | both
+MIMO | What is MIMO and how do SU-MIMO and MU-MIMO differ? | both
+Site survey | What happens in a wireless site survey? | both
+Wi-Fi security | How do you secure a wireless network? | both
+Bluetooth | What is Bluetooth used for? | both
+Z-Wave | What is Z-Wave used for? | both
+ANT+ | What is ANT+ used for? | both
+NFC | How far does NFC reach and where is it used? | both
+Infrared | What does infrared need in order to work? | both
+RFID | How does RFID identify objects? | both
+Base station | What does a mobile base station do? | both
+Handover | What is handover? | both
+SIM | What does a SIM hold and why? | both
+Core network | What does the mobile core network do? | both
+Internet of Things/IoT | What is the Internet of Things? | explain
+Ad hoc | What is ad hoc mode? | explain
+Channel bonding | What does channel bonding do? | explain
+Point-to-point | When is a point-to-point wireless link used? | explain
+802.1X | What does 802.1X add? | explain
+MAC filtering | What is MAC filtering and what is its limit? | explain
+WPA3 | Why use WPA3 or WPA2 and never WEP? | explain
+RTS | What are RTS and CTS? | explain
+Heat map | What does a survey heat map show? | explain
