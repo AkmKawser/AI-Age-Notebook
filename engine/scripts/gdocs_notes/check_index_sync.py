@@ -64,7 +64,8 @@ def read_rows(path: Path) -> list[dict] | None:
             cells = [cell.text.strip() for cell in row.cells]
             ids = [h.get(qn("r:id")) for h in row._tr.iter(qn("w:hyperlink"))]
             links = [doc.part.rels[i].target_ref for i in ids if i in doc.part.rels]
-            rows.append({"cells": cells, "status": cells[head.index("Status")], "links": links})
+            sd = cells[head.index("System Design?")] if "System Design?" in head else None
+            rows.append({"cells": cells, "status": cells[head.index("Status")], "links": links, "sd": sd})
         return rows
     return None
 
@@ -83,6 +84,8 @@ def find_problems(path: Path, note_codes: list[str], order: list[dict] | None = 
     # a merged note's own file carries the new number, not one of the old codes
     placed += [entry["new"] for entry in order if entry.get("merged")]
     problems = [f"{code}: note is not in order.json" for code in note_codes if code not in placed]
+    problems += [f"row {r['cells'][0]}: 'System Design?' is empty (Rule 123)" for r in rows
+                 if r.get("sd") is not None and r["sd"] not in ("Yes", "Domain-specific")]
     for entry in order:
         new = entry["new"]
         # A number is followed by a space, so '0.1' does not also match '0.10'.

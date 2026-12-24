@@ -38,7 +38,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71, Rule 111, Rule 113, Rule 116, Rule 122 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82, Rule 119, Rule 120, Rule 121 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61, Rule 76, Rule 90 |
-| G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80, Rule 110, Rule 114, Rule 115 |
+| G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80, Rule 110, Rule 114, Rule 115, Rule 123 |
 
 | Rule | Title | Category |
 |---|---|---|
@@ -1625,3 +1625,13 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 - **Where**: the start of step 4 (`The concept in detail`), for the concept in the title and for every other main concept the note teaches.
 - **Gate**: `watch_rules_gate.py check --type concept` fails a note with no official definition block, or a block without a quoted wording, a named source, a `That is,` paragraph and an `In simple words:` paragraph. The script cannot tell whether the source is real or the quote exact, so the agent checks each against the source page.
 - **Scope**: every new note, and all existing Networking notes (Rule 84).
+
+---
+
+### Rule 123: Master Index `System Design?` column (Category G, added 2026-12-24)
+
+- **Directive (set by the user)**: not every topic in the index is a system design topic. Keep all topics, and mark for each one whether system design discusses it, so important topics can be told apart from domain-specific ones.
+- **Column**: the last column of the Master Index table, headed `System Design?`, in both the Google Doc and the local .docx copy.
+- **Values**: `Yes` (system design courses, books or interviews discuss it) or `Domain-specific` (it belongs to one field, product or vendor).
+- **New rows**: every row added to the index fills this column.
+- **Never** delete or hide a topic because it is marked `Domain-specific`.

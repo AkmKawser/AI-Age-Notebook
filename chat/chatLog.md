@@ -6685,3 +6685,7 @@ This file records the chronological session log of all user requests, architectu
 **Agent response:** Reported the new link and what remains: the other networking notes.
 
 ---
+
+## 2026-12-24 — System Design column in the Master Index
+- User asked: add a column to the Master Index saying whether each topic is discussed in system design, in the Google Doc and the local copy.
+- Done: column "System Design?" added (286 rows: 174 Yes, 112 Domain-specific); no topic removed. Rule 123 added; check_index_sync reports an empty value.
