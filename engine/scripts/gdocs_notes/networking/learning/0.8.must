@@ -1,0 +1,31 @@
+# What a beginner must learn from 0.8 (Rule 118); rewrite of old 0.0.8
+FROM: sections 13 to 15 of the Udemy course Introduction to Computer Networks for Non-Techies, which the user asked to have in full; RFC 791, 950, 1122, 1918, 4632
+MAIN: k00c
+PARTS: IPv4 address; Octet and binary; Network portion and host portion; Subnet mask; CIDR notation; Default gateway; Address class; Network address; Broadcast address; Usable hosts; Public address; Private address; Loopback address; Subnet; Borrowed bits; FLSM; VLSM
+EACH: Its job; How it works; Where you meet it; Example; Without it
+PICTURES: 2
+IPv4 address | What is an IPv4 address and how long is it? | both
+Octet and binary | How do you turn a decimal octet into binary? | both
+Network portion and host portion/host portion | Which part of an address do routers use? | both
+Subnet mask | What does a subnet mask mark? | both
+CIDR notation | What does /26 mean? | both
+Default gateway | When does a host use its default gateway? | both
+Address class | What are the class A, B and C ranges? | both
+Network address | How do you find the network address? | both
+Broadcast address | What is a broadcast address? | both
+Usable hosts | How many usable hosts does a block have? | both
+Public address | What makes an address public? | both
+Private address | Which three ranges are private? | both
+Loopback address | What is 127.0.0.1 used for? | both
+Subnet | Why do we subnet? | both
+Borrowed bits | What does borrowing bits give you? | both
+FLSM | What is fixed length subnetting? | both
+VLSM | What is variable length subnetting? | both
+NAT | What does NAT do? | explain
+PAT | What does PAT add to NAT? | explain
+IPv6/dual stack | What is dual stack? | explain
+SOHO | What is a SOHO router? | explain
+Ping | What does ping show? | explain
+Longest prefix match | Which route wins when several match? | explain
+ipconfig | How do you see your own address settings? | explain
+Alignment | Where may a block start? | explain

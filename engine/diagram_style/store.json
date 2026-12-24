@@ -8416,134 +8416,482 @@
    "note": "0.8",
    "key": "d1",
    "kind": "cols",
-   "title": "Shared and separate networking",
+   "title": "A flat address and a structured address",
    "data": [
-    "One shared network: one port 80; services see each other; one address; easy but crowded",
-    "Separate networks: each has port 80; isolated by default; own address; needs wiring"
+    "MAC address: says who made the card; no location; cannot be summarised; used on one link",
+    "IP address: says which network; grouped by location; can be summarised; used across networks"
    ]
   },
   {
    "note": "0.8",
    "key": "d2",
-   "kind": "star",
-   "title": "The house and its rooms",
+   "kind": "layers",
+   "title": "A hotel number as an address",
    "data": [
-    "center: Hallway",
-    "leaves: Room A; Room B; Room C; Front door"
+    "Network part: floor 4; chooses the direction",
+    "Host part: room 17; chooses the door",
+    "Reserved: floor sign; call every room"
    ]
   },
   {
    "note": "0.8",
    "key": "d3",
-   "kind": "layers",
-   "title": "The parts from inside to outside",
+   "kind": "flow",
+   "title": "Finding the network address",
    "data": [
-    "Container: eth0; private address; routes",
-    "Link: veth pair",
-    "Host: bridge; NAT rules; firewall",
-    "Outside: host card; physical network"
+    "Address 77 = 01001101 > Mask 192 = 11000000 > AND gives 01000000 > Network is .64"
    ]
   },
   {
    "note": "0.8",
    "key": "d4",
-   "kind": "flow",
-   "title": "Outbound traffic from a container",
+   "kind": "cols",
+   "title": "What each extra prefix bit does",
    "data": [
-    "App > eth0 > veth pair > Bridge > NAT rule > Physical card"
+    "/24: 256 addresses; 254 usable; one block",
+    "/25: 128 addresses; 126 usable; two blocks",
+    "/26: 64 addresses; 62 usable; four blocks"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k00c",
+   "kind": "layers",
+   "title": "The seventeen parts of this note",
+   "data": [
+    "Reading an address: IPv4 address; Octet and binary",
+    "Splitting it: Network portion and host portion; Subnet mask",
+    "Writing and leaving: CIDR notation; Default gateway",
+    "History and ends: Address class; Network address",
+    "Sizing: Broadcast address; Usable hosts",
+    "Kinds: Public address; Private address",
+    "Special and small: Loopback address; Subnet",
+    "Making subnets: Borrowed bits; FLSM; VLSM"
    ]
   },
   {
    "note": "0.8",
    "key": "d5",
-   "kind": "seq",
-   "title": "Name lookup and connection",
+   "kind": "flow",
+   "title": "Stages 1 to 3, one block becomes several",
    "data": [
-    "actors: Web; Name server; Database",
-    "0>1 where is db?",
-    "1>0 172.18.0.3",
-    "0>2 connect to port 5432",
-    "2>0 reply"
+    "One flat /24 > Four equal /26 blocks > Blocks sized to each group > Room left for growth"
    ]
   },
   {
    "note": "0.8",
    "key": "d6",
    "kind": "flow",
-   "title": "Stages 4 and 5 across the bridge",
+   "title": "Stages 4 and 5, planning for connection",
    "data": [
-    "Web veth > Bridge > Database veth > Reply returns"
+    "Cloud range chosen > No overlap with office > One block per site > One route per site"
    ]
   },
   {
    "note": "0.8",
-   "key": "d7",
-   "kind": "layers",
-   "title": "From outside to a pod",
-   "data": [
-    "Entry: ingress or gateway",
-    "Stable address: service",
-    "Workers: pod; pod; pod",
-    "Wiring: CNI plugin on each node"
-   ]
-  },
-  {
-   "note": "0.8",
-   "key": "p1",
+   "key": "k01p",
    "kind": "photo",
-   "title": "A real blade server, the kind that hosts containers",
+   "title": "A real network interface card",
    "data": [
-    "blade"
+    "nic"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k01a",
+   "kind": "layers",
+   "title": "One address, four octets",
+   "data": [
+    "Decimal: 192; 168; 1; 10",
+    "Binary: 11000000; 10101000; 00000001; 00001010"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k01b",
+   "kind": "flow",
+   "title": "A street address and an IP address",
+   "data": [
+    "Street: Wilshire Drive (network) > House: 7682 (host) > Letter arrives"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k02a",
+   "kind": "layers",
+   "title": "The place values of one octet",
+   "data": [
+    "Place value: 128; 64; 32; 16",
+    "Next places: 8; 4; 2; 1"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k02b",
+   "kind": "flow",
+   "title": "Turning 202 into binary",
+   "data": [
+    "202 take 128, left 74 > take 64, left 10 > take 8, left 2 > take 2, left 0 > 11001010"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k03a",
+   "kind": "cols",
+   "title": "The two portions of 192.168.1.10 with a 24-bit mask",
+   "data": [
+    "Network portion: 192.168.1; same for all neighbours; used by routers",
+    "Host portion: 10; different for every device; used on the local link"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k03b",
+   "kind": "flow",
+   "title": "A packet uses one portion at a time",
+   "data": [
+    "Router reads the network portion > Packet reaches the network > Switch delivers to the host"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k04a",
+   "kind": "layers",
+   "title": "A 24-bit mask over an address",
+   "data": [
+    "Address: 192; 168; 1; 10",
+    "Mask: 255; 255; 255; 0",
+    "Meaning: network; network; network; host"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k04b",
+   "kind": "flow",
+   "title": "How a host uses the mask",
+   "data": [
+    "Destination address > Apply own mask > Same network: send directly > Else: send to gateway"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k05a",
+   "kind": "layers",
+   "title": "Four prefixes and their masks",
+   "data": [
+    "/8: 255.0.0.0; 8 network bits",
+    "/16: 255.255.0.0; 16 network bits",
+    "/25: 255.255.255.128; 25 network bits",
+    "/29: 255.255.255.248; 29 network bits"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k05b",
+   "kind": "flow",
+   "title": "From mask to slash number",
+   "data": [
+    "255.255.255.128 > 8 + 8 + 8 + 1 ones > /25"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k06p",
+   "kind": "photo",
+   "title": "A real home router, usually the default gateway",
+   "data": [
+    "router"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k06a",
+   "kind": "flow",
+   "title": "Traffic that leaves the network",
+   "data": [
+    "Laptop > Switch > Gateway router > Internet > Website"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k06b",
+   "kind": "cols",
+   "title": "With and without a gateway",
+   "data": [
+    "With gateway: reaches own network; reaches other networks",
+    "Without gateway: reaches own network; cannot reach other networks"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k07a",
+   "kind": "layers",
+   "title": "The three ordinary classes",
+   "data": [
+    "Class A: first number 1 to 126; default /8; very many hosts",
+    "Class B: first number 128 to 191; default /16; many hosts",
+    "Class C: first number 192 to 223; default /24; 254 hosts"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k07b",
+   "kind": "flow",
+   "title": "Finding the class of 172.20.5.9",
+   "data": [
+    "Read first number: 172 > 172 is between 128 and 191 > Class B, default /16"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k08a",
+   "kind": "flow",
+   "title": "Finding the network address of 192.168.1.130/25",
+   "data": [
+    "130 = 10000010 > mask 128 = 10000000 > AND = 10000000 > 192.168.1.128"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k08b",
+   "kind": "layers",
+   "title": "The first address of each block in a /26 plan",
+   "data": [
+    "Block 1: 192.168.1.0; .0 to .63",
+    "Block 2: 192.168.1.64; .64 to .127",
+    "Block 3: 192.168.1.128; .128 to .191",
+    "Block 4: 192.168.1.192; .192 to .255"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k09a",
+   "kind": "star",
+   "title": "One broadcast, every host hears it",
+   "data": [
+    "centre: Sender",
+    "leaves: Host 2; Host 3; Host 4; Printer"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k09b",
+   "kind": "cols",
+   "title": "First and last address of a block",
+   "data": [
+    "Network address: all host bits 0; names the block; never given to a host",
+    "Broadcast address: all host bits 1; reaches the block; never given to a host"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k10a",
+   "kind": "layers",
+   "title": "Powers of two used in subnetting",
+   "data": [
+    "Bits 1 to 4: 2; 4; 8; 16",
+    "Bits 5 to 8: 32; 64; 128; 256",
+    "Bits 9 to 12: 512; 1024; 2048; 4096"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k10b",
+   "kind": "flow",
+   "title": "Usable hosts in a /27",
+   "data": [
+    "Prefix /27 > 32 - 27 = 5 host bits > 2 to the 5 = 32 > 32 - 2 = 30 usable"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k11a",
+   "kind": "flow",
+   "title": "How a public address reaches you",
+   "data": [
+    "IANA > Regional registry > Provider > Your router"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k11b",
+   "kind": "cols",
+   "title": "Public and private side of a home router",
+   "data": [
+    "Public side: one unique address; visible on the internet",
+    "Private side: many local addresses; reused in every home"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k12a",
+   "kind": "layers",
+   "title": "The three private blocks",
+   "data": [
+    "10.0.0.0/8: 10.0.0.0 to 10.255.255.255",
+    "172.16.0.0/12: 172.16.0.0 to 172.31.255.255",
+    "192.168.0.0/16: 192.168.0.0 to 192.168.255.255"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k12b",
+   "kind": "flow",
+   "title": "A private address leaving home",
+   "data": [
+    "Phone 192.168.1.20 > Router applies NAT and PAT > Public address > Website"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k13a",
+   "kind": "flow",
+   "title": "A loopback packet never leaves",
+   "data": [
+    "Program > TCP/IP stack > Turn around inside > Same program"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k13b",
+   "kind": "down",
+   "title": "Finding where a fault is",
+   "data": [
+    "Ping 127.0.0.1 > Ping own address > Ping the gateway > Ping a public address"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k14a",
+   "kind": "star",
+   "title": "Four lecture halls, four subnets",
+   "data": [
+    "centre: Router",
+    "leaves: Hall 1 .0/26; Hall 2 .64/26; Hall 3 .128/26; Hall 4 .192/26"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k14b",
+   "kind": "cols",
+   "title": "Three reasons to subnet",
+   "data": [
+    "Less waste: size fits the group",
+    "Short routes: one line per block",
+    "Security: rules between groups"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k15a",
+   "kind": "layers",
+   "title": "Borrowing bits in a class C block",
+   "data": [
+    "1 bit: 2 subnets; /25; 126 hosts",
+    "2 bits: 4 subnets; /26; 62 hosts",
+    "3 bits: 8 subnets; /27; 30 hosts",
+    "6 bits: 64 subnets; /30; 2 hosts"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k15b",
+   "kind": "flow",
+   "title": "Choosing for five subnets of fifteen hosts",
+   "data": [
+    "Need 5 subnets > Borrow 3 bits: 8 subnets > 5 bits left: 30 hosts > Use /27"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k16a",
+   "kind": "layers",
+   "title": "Two equal subnets of 192.168.1.0",
+   "data": [
+    "Subnet 1: .0 network; .1 to .126; .127 broadcast",
+    "Subnet 2: .128 network; .129 to .254; .255 broadcast"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k16b",
+   "kind": "star",
+   "title": "Four equal subnets behind one router",
+   "data": [
+    "centre: Router",
+    "leaves: .0/26 router .1; .64/26 router .65; .128/26 router .129; .192/26 router .193"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k17a",
+   "kind": "down",
+   "title": "The order of a VLSM plan",
+   "data": [
+    "List groups, largest first > Pick the smallest block that fits > Place it at the next free start > Repeat, keep spare"
+   ]
+  },
+  {
+   "note": "0.8",
+   "key": "k17b",
+   "kind": "cols",
+   "title": "FLSM and VLSM compared",
+   "data": [
+    "FLSM: one mask; equal blocks; simple; may waste",
+    "VLSM: many masks; fitted blocks; needs planning; wastes less"
    ]
   },
   {
    "note": "0.8",
    "key": "d8",
    "kind": "seq",
-   "title": "Port publishing",
+   "title": "Local or remote, decided by the mask",
    "data": [
-    "actors: Browser; Host; Container",
-    "0>1 request to host port 8080",
-    "1>2 rewritten to port 80",
-    "2>1 reply",
-    "1>0 reply from port 8080"
+    "actors: Laptop; Printer; Gateway",
+    "0>1 same block: send directly",
+    "1>0 reply",
+    "0>2 other block: send to gateway",
+    "2>0 reply from outside"
    ]
   },
   {
    "note": "0.8",
    "key": "d9",
-   "kind": "flow",
-   "title": "Overlay between two nodes",
+   "kind": "layers",
+   "title": "One /24 cut to fit four groups",
    "data": [
-    "Pod A > Node 1 wraps > Physical network > Node 2 unwraps > Pod B"
+    "0 to 127: staff /25",
+    "128 to 191: guests /26",
+    "192 to 239: servers /27; printers /28",
+    "240 to 255: spare"
    ]
   },
   {
    "note": "0.8",
    "key": "d10",
    "kind": "flow",
-   "title": "How the kernel handles a translated packet",
+   "title": "A router choosing a route",
    "data": [
-    "Packet arrives > Netfilter hook > NAT rule > Connection tracked > Forwarded"
+    "Destination arrives > Compare with all prefixes > Keep the matches > Pick the longest > Send to next hop"
    ]
   },
   {
    "note": "0.8",
    "key": "d11",
    "kind": "cols",
-   "title": "Sidecar proxy and no proxy",
+   "title": "Four routes become one",
    "data": [
-    "Without mesh: application handles retries and encryption; simple; uneven between teams",
-    "With mesh: a proxy beside each service handles them; consistent; extra latency and resources"
+    "Before: 10.1.0.0/24; 10.1.1.0/24; 10.1.2.0/24; 10.1.3.0/24",
+    "After: 10.1.0.0/22"
    ]
   },
   {
    "note": "0.8",
    "key": "d12",
    "kind": "flow",
-   "title": "What the service does",
+   "title": "Checking a subnet answer",
    "data": [
-    "List pods > Keep ready ones > Pick one > Send request"
+    "Work it out by hand > Run the script > Compare > Explain any difference"
    ]
   },
   {
@@ -8552,20 +8900,22 @@
    "kind": "layers",
    "title": "How each failure shows up and what to do",
    "data": [
-    "Database port published to the world: Unexpected logins; Remove the mapping",
-    "No network policy: Any pod reaches any pod; Start with default deny",
-    "Address ranges overlap the office network: Some hosts unreachable; Pick a different range",
-    "Name server overloaded: Slow or failed lookups; Cache and scale it",
-    "Old addresses hard coded: Breaks after restart; Use service names"
+    "Wrong mask on one host: Some neighbours unreachable; Match mask to the subnet plan",
+    "Duplicate address: Connection drops at random; Find both owners and change one",
+    "Overlapping networks: VPN up but traffic fails; Renumber or translate addresses",
+    "Subnet full: New machines get no address; Add a subnet or enlarge the plan",
+    "Missing route: One direction works; Add the route on both sides"
    ]
   },
   {
    "note": "0.8",
    "key": "d14f",
-   "kind": "flow",
-   "title": "Tightening a cluster network",
+   "kind": "cols",
+   "title": "Special address blocks",
    "data": [
-    "Deny all by default > Allow the drawn paths > Allow name lookups > Try a forbidden connection"
+    "/31 link: two addresses; router to router; saves space",
+    "/32 single host: one address; loopbacks; exact rules",
+    "Anycast: one address in many places; users reach a near copy"
    ]
   },
   {

@@ -1,0 +1,73 @@
+# Every point of the course's addressing and subnetting sections (Rule 121). point | evidence words ; more/alternative | text or picture
+FOLDER: 13_Understanding IPv4 Addresses & Binary Ma
+FILE: 01_Section Introduction/01_Section Introduction.md
+The section covers IPv4 addresses and binary math | binary ; IPv4 | text
+FILE: 02_Understanding IPv4 Addresses/02_Understanding IPv4 Addresses.md
+An IPv4 address is 32 bits in four octets | 32 bits ; octet | text
+Street comparison: street is the network, house number is the host | Wilshire Drive ; house | text
+IP address and subnet mask are mandatory, gateway is optional | mandatory ; optional | text
+Network portion and host portion | network portion ; host portion | text
+FILE: 03_Binary Math Basics/03_Binary Math Basics.md
+Place values 128 64 32 16 8 4 2 1 | 128 ; 64 ; 32 ; 16 | text
+Examples 255, 170, 131, 192, 202, 54 | 10101010 ; 11001010 ; 00110110 | text
+Windows calculator programmer mode | calculator ; programmer | text
+FILE: 04_Binary Math Student Exercise Worksheet/04_Binary Math Student Exercise Worksheet.md
+Convert decimal to binary by subtracting place values | subtract ; place | text
+FOLDER: 14_A Deeper Dive into IPv4 Addresses and Su
+FILE: 01_IP Address Classification and Subnet Masks/01_IP Address Classification and Subnet Masks.md
+Class A 1 to 126, B 128 to 191, C 192 to 223 | 1 to 126 ; 128 to 191 ; 192 to 223 | text
+Classes D and E | 224 to 239 ; 240 to 255 | text
+127 is reserved for loopback | 127 ; reserved/loopback | text
+Default masks of the classes | 255.0.0.0 ; 255.255.0.0 ; 255.255.255.0 | text
+Networks per class: 128, 16,384, more than two million | 128 ; 16,384 ; two million | text
+CIDR slash notation | /8 ; /16 ; /25 ; /29 | text
+FILE: 02_The Power of 2's/02_The Power of 2's.md
+Powers of two up to 2 to the 12 | 4,096/4096 | text
+Usable hosts are 2 to the host bits minus 2 | 2 to the power ; subtract 2/minus 2 | text
+FILE: 03_Public versus Private IP Addresses/03_Public versus Private IP Addresses.md
+About 4.3 billion addresses are not enough | 4.3 billion | text
+Private ranges 10, 172.16 to 172.31, 192.168 | 10.0.0.0/8 ; 172.31 ; 192.168.0.0/16 | text
+192.168 block holds 256 class C networks | 256 ; class C | text
+NAT and PAT | NAT ; PAT | text
+SOHO router | SOHO | text
+IPv6 and dual stack | IPv6 ; dual stack | text
+FILE: 04_Public versus Private IP Addresses Visualized/04_Public versus Private IP Addresses Visualized.md
+Private inside, public at the router | private ; public ; router | picture
+FILE: 05_The Loopback IP Address/05_The Loopback IP Address.md
+127.0.0.1 and localhost | 127.0.0.1 ; localhost | text
+Loopback diagnoses the TCP/IP stack | TCP/IP ; loopback/127 | text
+Windows ping sends four messages | ping ; four | text
+FILE: 06_NetLab Simulator Lab #5 Assigning Static IP Addres/06_NetLab Simulator Lab #5 Assigning Static IP Addres.md
+Lab: assign static addresses in 192.168.100.0/24 | 192.168.100 ; static | text
+ipconfig and ipconfig /all show the settings | ipconfig /all | text
+ifconfig on Linux and Mac | ifconfig | text
+FILE: 07_Cisco Packet Lab # 6 Assigning Static IP Addresses/07_Cisco Packet Lab # 6 Assigning Static IP Addresses.md
+Packet Tracer lab: ping and simple PDU | Packet Tracer ; simple PDU | text
+FOLDER: 15_Introduction to Subnetting
+FILE: 01_Introduction to Subnetting/01_Introduction to Subnetting.md
+Reasons: less waste, route summarisation, security | waste ; summarise ; security | text
+Security example: top secret, secret, unclassified | top secret ; unclassified | text
+Four lecture halls on 200.15.178.0 with 62 addresses each | 200.15.178.0 ; 62 | text
+Host bits are borrowed | borrow ; host bits | text
+2 to the x subnets and 2 to the y minus 2 hosts | 2 to the power x ; minus 2 | text
+Class C can borrow at most 6 bits | at most 6 | text
+Need 5 subnets and 15 hosts gives /27 | five subnets ; 15 hosts ; /27 | text
+Fixed length and variable length | fixed length ; variable/VLSM | text
+Class B and class A borrowing | 16,384 ; 22 bits | text
+Provider with a class B assigns to customers | provider ; customers | text
+FILE: 02_Subnetting Reference Tables/02_Subnetting Reference Tables.md
+Reference tables of powers of two and masks | powers of two ; mask | text
+FILE: 03_Subnetting a Class C Network #1/03_Subnetting a Class C Network #1.md
+Two subnets: .0/25 and .128/25 with usable .1-.126 and .129-.254 | .1 to .126 ; .129 to .254 | text
+Mask becomes 255.255.255.128 | 255.255.255.128 | text
+FILE: 04_Visualizing Subnetting a Class C Network #1/04_Visualizing Subnetting a Class C Network #1.md
+A router joins the two subnets | subnet ; router | picture
+FILE: 05_Subnetting a Class C Network #2/05_Subnetting a Class C Network #2.md
+Four subnets starting .0 .64 .128 .192 | .0 ; .64 ; .128 ; .192 | text
+Mask becomes 255.255.255.192 | 255.255.255.192 | text
+FILE: 06_Visualizing Subnetting a Class C Network #2/06_Visualizing Subnetting a Class C Network #2.md
+Router takes .1 .65 .129 .193 | .65 ; .129 ; .193 | text
+FILE: 07_NetLab Simulator Lab #6 Create Two LANs on Differe/07_NetLab Simulator Lab #6 Create Two LANs on Differe.md
+Lab: business office and computer lab subnets | business office ; computer lab | text
+FILE: 08_Cisco Packet Lab # 7 Create Two LANs on Different/08_Cisco Packet Lab # 7 Create Two LANs on Different.md
+Hosts .1 .2 and .129 .130 with mask 255.255.255.128, tested with ping | .130 ; ping | text

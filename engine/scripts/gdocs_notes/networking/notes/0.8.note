@@ -1,345 +1,756 @@
-TITLE: 0.8 Virtual and Container Networking: Namespaces, Bridges, Docker, Kubernetes and Service Mesh
-SUB: Networking, Advanced. How programs on one machine get their own networks and still reach each other.
+TITLE: 0.8 IPv4 Addressing: Subnet Masks, CIDR and Subnetting
+SUB: Networking, Beginner to intermediate. How an address says which network a machine is in, and how to divide a network.
 ## 1
-In real life: a single server may run dozens of containers, each with what looks like its own network card [1]. Container networking is software, not a physical cable.
-A container is a group of processes that is isolated from others while sharing the same operating system kernel. That is, it is not a separate computer.
-The first problem is collision. For example, two web applications on one machine both want port 80, and only one can have it.
-The second problem is reach. In other words, containers must talk to each other and to the outside world although none has a physical cable.
-The third problem is change, because containers are created and destroyed all day and their addresses move with them.
-The answer is to build networking in software: private network stacks, virtual cables, virtual switches and rules that rewrite addresses. By this I mean the same ideas as physical networks, made of kernel features.
-==A container network is an ordinary network built from software parts.== That is, addresses, routes and switches still apply.
-Without it, every service would fight for ports and the machine could run only one of each. With it, each service gets its own address space and can be moved or replaced without editing its neighbours.
-The price is a new layer to understand, and faults can now hide inside one machine.
-@cols d1 | Shared and separate networking
-  One shared network: one port 80; services see each other; one address; easy but crowded
-  Separate networks: each has port 80; isolated by default; own address; needs wiring
-  how: Read each row across the two columns.
-  desc: The left side shares everything. The right side gives each service its own stack. First, separation removes port collisions. Without it: you would renumber every service by hand. Takeaway: isolate first, then connect on purpose.
+In real life: an IPv4 address is a setting stored by the operating system for each network interface, and routers hold tables of address blocks in their memory [1]. In short, it is a setting used by software.
+A network card has a MAC address, but that address says nothing about where the card is. That is, a list of MAC addresses cannot be summarised. Every device would need its own line in every router on Earth.
+We need an address that has structure. By this I mean that part of the address should name the group, and the rest should name the member of the group.
+A postal address works like this. For example, the city comes first in the sorting, and the house number matters only when the letter has arrived in the right city.
+IPv4 gives each interface a 32-bit number. A subnet mask, or a prefix length, says how many of those bits name the network. ==An IPv4 address has a network part and a host part.== ==The prefix length marks the border.== In other words, two numbers together tell you who you are and where you belong.
+If you do not know this, you cannot design a cloud network. You may choose ranges that overlap with your office, leave too little room to grow, or open a database to the wrong group.
+Subnetting is the craft of cutting one block into smaller blocks. That is, you decide how many groups you need and how large each one must be.
+@cols d1 | A flat address and a structured address
+  MAC address: says who made the card; no location; cannot be summarised; used on one link
+  IP address: says which network; grouped by location; can be summarised; used across networks
+  how: Compare the two columns row by row.
+  desc: The left column is the hardware address. The right column is the network address. First, only the right one has a network part. Second, a router can keep one line for thousands of hosts. Without it: routing tables would be impossibly large. Takeaway: structure makes routing possible.
 ## 2
-Think of rented rooms inside one house. That is, each tenant has a private room but the building has one front door.
-First, every room has its own door number. This is the private address of a container.
-Second, a hallway connects the rooms. This is the virtual bridge.
-Third, a doorman at the front forwards visitors to the right room. This is port publishing.
-Fourth, when a tenant goes out, the street sees only the house address. This is source address translation.
-For example, two tenants can both label a shelf "1", because the labels live inside their own rooms.
-In other words, inner names never clash and the front door does the translation.
-@star d2 | The house and its rooms
-  center: Hallway
-  leaves: Room A; Room B; Room C; Front door
-  how: Start in the middle and read each spoke.
-  desc: Every room connects to the hallway. The front door leads outside. First, tenants meet through the hallway. Without it: rooms could not talk to each other. Takeaway: one shared corridor, private rooms.
-The analogy stops at one point. That is, a room is built with walls, while container isolation is made by the kernel, so a kernel flaw could let one tenant through.
+Think of a very large hotel. That is, each room has a number that tells you the floor first and the room second.
+First, room 4-17 is on floor 4. A porter at the lift needs only the floor number to choose the direction. This is what a router does with the network part.
+Second, once on floor 4, someone finds door 17. This is the host part, used on the local link.
+Third, the hotel manager can decide how to split the numbers. A hotel with many small floors uses more digits for the floor. A hotel with a few huge floors uses more for the room. This is choosing a prefix length.
+Fourth, some numbers on each floor are reserved, such as the floor's own name on the map and an intercom that calls every room. A subnet also reserves its first and last address.
+@layers d2 | A hotel number as an address
+  Network part: floor 4; chooses the direction
+  Host part: room 17; chooses the door
+  Reserved: floor sign; call every room
+  how: Read the rows from top to bottom.
+  desc: The top row is the part a porter uses. The middle row is used after arrival. The bottom row holds the two reserved numbers. First, direction needs only the floor. Without it: the porter would have to know every room in the hotel. Takeaway: group first, member second.
+The analogy stops at one point. That is, a hotel floor has a physical place, while a network block can be assigned anywhere and moved by changing routes.
 ## 3
-Learn the building blocks by name. That is, each is a kernel feature or a small program.
-|Part|Plain meaning|Physical cousin|
-|Network namespace|A private network stack|A separate computer's networking|
-|veth pair|Two linked virtual interfaces|A cable with two ends|
-|Bridge|A virtual switch|An Ethernet switch|
-|NAT rule|Rewrites addresses|A home router|
-|Overlay|Network carried inside another|A tunnel|
-|CNI plugin|Sets up pod networking|An installer|
-A namespace is the main idea: it has its own interfaces, addresses, routes and firewall rules. For example, a new one starts with only a loopback interface that is switched off.
-CNI stands for Container Network Interface (a standard for plugins that connect containers). In other words, Kubernetes asks a plugin to do the wiring.
+Learn these words first, since every subnet calculation uses them [2]. That is, they are the alphabet of addressing.
+|Word|Plain meaning|Example|
+|Bit|A 0 or a 1|1|
+|Octet|A group of eight bits|11000000 is 192|
+|IPv4 address|32 bits written as four numbers|192.168.10.77|
+|Prefix length|How many leading bits name the network|/26|
+|Subnet mask|The same border written as an address|255.255.255.192|
+|Network address|First address of a block|192.168.10.64|
+|Broadcast address|Last address of a block|192.168.10.127|
+|Gateway|The router that leads out of the block|192.168.10.65|
+|CIDR|Classless way of writing blocks|10.0.0.0/8|
+Binary is counting with only two digits. Each place is worth twice the place to its right. In an octet the places are worth 128, 64, 32, 16, 8, 4, 2 and 1.
+For example, 192 is 128 plus 64, so it is written 11000000. That is, adding the values of the places with a 1 gives the number.
+An octet can therefore hold 0 to 255. In other words, a number such as 300 can never appear in an IPv4 address.
 ## 4
-Official definition of network namespace (Linux manual page network_namespaces(7) (official documentation)): "Network namespaces provide isolation of the system resources associated with networking: network devices, IPv4 and IPv6 protocol stacks, IP routing tables, firewall rules, the /proc/net directory (which is a symbolic link to /proc/pid/net), the /sys/class/net directory, various files under /proc/sys/net, port numbers (sockets), and so on." [7]
-That is, each namespace has its own private copy of the network things, so two groups of programs do not see each other's.
-In simple words: separate flats in one house, each with its own letterbox.
-Official definition of container (NIST CSRC glossary, from NIST SP 800-190): "A method for packaging and securely running an application within an application virtualization environment." [8]
-That is, an application is packed with what it needs and run in its own walled space.
-In simple words: a lunch box that keeps each meal apart.
-Official definition of service mesh (istio.io, The Istio service mesh (official documentation)): "A service mesh is an infrastructure layer that gives applications capabilities like zero-trust security, observability, and advanced traffic management, without code changes." [9]
-That is, a layer beneath the applications adds security, visibility and traffic control, and the applications are not rewritten.
-In simple words: a helper beside every service that handles its calls.
-In real life: engineers inspect these parts with ip and nsenter when a container cannot reach the network [2].
-Why this matters so much: most "the app cannot connect" faults in containers are about which network the program is really in. That is, localhost inside a container means the container itself, not the host machine.
-The wiring works in steps. The runtime creates a network namespace for the container. It creates a veth pair, puts one end inside the namespace and names it eth0, and attaches the other end to a bridge on the host. It gives the inside end an address from a private range and sets the bridge address as the default gateway. ==The veth pair is the cable between the private world and the host.== For outside traffic, a NAT rule rewrites the private source address to the host address. The reply is translated back. For traffic coming in, you publish a port, and a rule forwards a host port to a container port.
-Docker's default network is such a bridge. On a user-defined bridge, containers can find each other by name through Docker's built-in name server, while on the default bridge they generally cannot [3].
-The host network mode removes the separation: the container uses the host's stack directly, which is fast and gives up isolation.
-==Containers on the same bridge talk directly; containers on different bridges do not unless something routes between them.== That is, network membership is an access control.
-What this is NOT: publishing a port is not the same as securing it. A published port may be reachable from anywhere the host is.
-@layers d3 | The parts from inside to outside
-  Container: eth0; private address; routes
-  Link: veth pair
-  Host: bridge; NAT rules; firewall
-  Outside: host card; physical network
-  how: Read from top to bottom.
-  desc: A packet leaves the container, crosses the veth pair and reaches the bridge. NAT happens before the host card. First, each row is a place to test. Without it: you would guess where packets stop. Takeaway: follow the packet row by row.
-@flow d4 | Outbound traffic from a container
-  App > eth0 > veth pair > Bridge > NAT rule > Physical card
-  how: Read from left to right.
-  desc: The packet moves step by step to the card. The source address changes at the NAT rule. First, the outside sees the host address. Without it: replies to a private address could not return. Takeaway: translate on the way out.
-* Namespace for separation, veth for a cable, bridge for a switch, NAT for the outside.
+Official definition of subnet (RFC 950, appendix III, entry "Subnet"): "One or more physical networks forming a subset of an Internet network." [10]
+That is, a bigger network is divided, and each part is a subnet.
+In simple words: one street inside a town.
+Official definition of address mask (subnet mask) (RFC 1983, glossary entry "address mask"): "A bit mask used to identify which bits in an IP address correspond to the network and subnet portions of the address." [11]
+That is, the mask marks which part of an address names the network and subnet. The rest names the host.
+In simple words: a ruler laid over the address that shows where the street name ends.
+Official definition of Classless Inter-domain Routing (CIDR) (RFC 1983, glossary entry "Classless Inter-domain Routing (CIDR)"): "A proposal, set forth in RFC 1519, to allocate IP addresses so as to allow the addresses to be aggregated when advertised as routes." [11]
+That is, addresses are handed out in blocks that can be announced as one route. The glossary still calls it a proposal; it has long been in normal use.
+In simple words: give out neighbouring addresses together, so that one signpost covers them all.
+In real life: your laptop normally receives its address, mask and gateway automatically from the router. You can see them in the network settings or with a command such as ipconfig or ip addr [1].
+Why this matters so much: every virtual network, firewall rule and route in your system is written as address blocks. A wrong prefix can expose a service or cut two parts of the system off from each other. That is, a single digit after the slash has large effects.
+An IPv4 address is 32 bits long, so there are about 4.3 billion possible addresses [3]. People write it as four decimal numbers separated by dots, one for each octet.
+The prefix length is written after a slash. It counts the bits, starting from the left, that belong to the network. ==All addresses with the same prefix bits belong to the same block.== The remaining bits number the members inside it.
+The subnet mask shows the same thing in another form. It has ones for the network bits and zeros for the host bits. A /24 mask is 255.255.255.0, and a /26 mask is 255.255.255.192.
+To find the network address, the machine performs a bitwise AND of the address and the mask. By this I mean that a result bit is 1 only when both input bits are 1. For 192.168.10.77 with /26, the last octet is 77, which is 01001101. The mask octet is 192, which is 11000000. The AND gives 01000000, which is 64. So the network is 192.168.10.64/26.
+The size of a block is 2 to the power of the host bits. A /26 has 6 host bits, so it holds 64 addresses. ==In an ordinary subnet the first address names the network and the last is the broadcast.== Usable hosts are therefore the size minus two. A /26 therefore has 62 usable addresses.
+A machine uses this to decide where to send a packet. If the destination is inside its own block, it delivers directly on the local link. If not, it sends the packet to its default gateway. ==The mask is how a host decides between local delivery and the gateway.== A wrong mask therefore causes strange faults, where some addresses work and others do not.
+Some ranges have special meanings [4]. The private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. They may be reused inside any organisation and are not routed on the public Internet. The block 127.0.0.0/8 is loopback, which means the machine itself. The block 169.254.0.0/16 is link-local, often seen when a device failed to get an address.
+In the early Internet, addresses were divided into fixed classes of size /8, /16 and /24. This wasted huge numbers of addresses. CIDR replaced it, allowing any prefix length [5].
+What this is NOT: a subnet mask is not a security device. It does not stop traffic. Routers, firewalls and security groups do that, using the blocks you define.
+@flow d3 | Finding the network address
+  Address 77 = 01001101 > Mask 192 = 11000000 > AND gives 01000000 > Network is .64
+  how: Read from left to right and compare the bit patterns.
+  desc: The first box is the last octet of the address. The second is the mask. The third applies AND. The fourth is the answer. First, only the first two bits survive. Without it: the host could not know its own block. Takeaway: AND the address with the mask.
+@cols d4 | What each extra prefix bit does
+  /24: 256 addresses; 254 usable; one block
+  /25: 128 addresses; 126 usable; two blocks
+  /26: 64 addresses; 62 usable; four blocks
+  how: Read from left to right as the prefix grows by one.
+  desc: Each column adds one network bit to the one before. The size halves. The number of blocks inside a /24 doubles. First, a longer prefix means a smaller block. Without it: you might think /26 is bigger than /24. Takeaway: a bigger slash number means fewer addresses.
+* A longer prefix means a smaller block: each extra bit halves the number of addresses.
+@layers k00c | The seventeen parts of this note
+  Reading an address: IPv4 address; Octet and binary
+  Splitting it: Network portion and host portion; Subnet mask
+  Writing and leaving: CIDR notation; Default gateway
+  History and ends: Address class; Network address
+  Sizing: Broadcast address; Usable hosts
+  Kinds: Public address; Private address
+  Special and small: Loopback address; Subnet
+  Making subnets: Borrowed bits; FLSM; VLSM
+  how: Read each row as one family of parts.
+  desc: The rows group the seventeen parts in learning order. First, you read an address. Second, you split it. Last, you make subnets. Without it: the list would be hard to hold in mind. Takeaway: read, split, divide.
 ## 5
-Follow a request between two containers on one host. That is, watch where it goes.
-Stage 1: the web container looks up the name "db".
-Stage 2: the name server answers with the database container's private address.
-Stage 3: the web container sends the packet to its eth0.
-@seq d5 | Name lookup and connection
-  actors: Web; Name server; Database
-  0>1 where is db?
-  1>0 172.18.0.3
-  0>2 connect to port 5432
-  2>0 reply
-  how: Read from top to bottom.
-  desc: The name gives the address. The connection goes straight across the bridge. First, the name stays when the address changes. Without it: you would hard code addresses. Takeaway: refer by name.
-Stage 4: the packet crosses the veth pair to the bridge.
-Stage 5: the bridge forwards it to the database's veth pair, and the reply returns the same way.
-No NAT is needed, since both ends are on the same private network. For example, the database never has to publish a port to the outside world.
-In other words, only the web service needs to be exposed.
-@flow d6 | Stages 4 and 5 across the bridge
-  Web veth > Bridge > Database veth > Reply returns
+We now grow one company network and meet each problem in turn. That is, every subnet in a real design answers a need.
+Stage 1: a small office uses 192.168.10.0/24. Everything is in one block, and the router is the gateway.
+Stage 2: guests, staff and cameras need separation, so we cut the /24 into four /26 blocks and give each one a VLAN.
+|Block|Range|Use|
+|192.168.10.0/26|.0 to .63|Staff|
+|192.168.10.64/26|.64 to .127|Guests|
+|192.168.10.128/26|.128 to .191|Cameras|
+|192.168.10.192/26|.192 to .255|Spare|
+Stage 3: the groups turn out to have different sizes. We use variable length subnetting (VLSM), which gives each group a prefix that fits.
+@flow d5 | Stages 1 to 3, one block becomes several
+  One flat /24 > Four equal /26 blocks > Blocks sized to each group > Room left for growth
+  how: Follow from left to right.
+  desc: The first box is a single block. The second splits it evenly. The third resizes by need. The fourth keeps spare space. First, equal cuts are simple. Second, sized cuts waste less. Without it: a large group runs out while a small one hoards. Takeaway: size blocks to need, and keep some free.
+Stage 4: the company moves services to a cloud. It chooses a private range such as 10.20.0.0/16 that does not overlap the office, so the two can be connected later.
+Stage 5: more sites and regions appear. A plan gives each a tidy, contiguous block, so that one route can stand for a whole site.
+@flow d6 | Stages 4 and 5, planning for connection
+  Cloud range chosen > No overlap with office > One block per site > One route per site
   how: Read left to right.
-  desc: The bridge behaves like a switch between two ports. No translation happens. First, internal traffic stays inside. Without it: the database would be exposed for no reason. Takeaway: keep private services unpublished.
+  desc: A separate range is chosen for the cloud. It is checked against existing ranges. Each site gets its own block. Routers then need one line per site. First, overlap makes connection painful. Without it: two networks with the same addresses cannot simply be joined. Takeaway: plan addresses before you need them.
+In other words, the address plan is part of the architecture.
 ## 6
-The same choices appear at different design levels. That is, decide on purpose.
-|Design level|What matters|Example question|
-|Requirements|Who may talk to whom|Can the web reach the database only?|
-|High-level design|Service boundaries|Which services share a network?|
-|Platform design (current focus)|Network model and plugin|Bridge, host or overlay?|
-|Operations|Visibility and faults|Where do we capture packets?|
-Put services that must talk on a shared network and keep others apart. For example, a proxy may join both a public and a private network.
-A good design draws the allowed paths before choosing a tool. In other words, the rules come first and the plugin follows.
-Keep the number of published ports small.
+Address planning appears early in system design. That is, it is cheap to decide at the start and expensive to change later.
+|Design level|What you decide|Example question|
+|Requirements|Number of sites, hosts and environments|How large may this grow?|
+|High-level design (current focus)|Network ranges and zones|Which block for production?|
+|Application architecture|How services find each other|Do we depend on fixed addresses?|
+|Low-level design|Subnet sizes and rules|Is a /24 enough for this cluster?|
+Container platforms can use many addresses, because each running unit may get its own. That is, a cluster can exhaust a small subnet long before the machines are full.
+For example, separate ranges for development, staging and production make firewall rules short and clear. In other words, the number itself tells you the environment.
+Avoid writing raw addresses into application code. Use names, and let DNS or service discovery return the current address. Record every range in one shared list, so that no two teams pick the same block.
 ## 7
-These are the parts of a Kubernetes network. That is, a pod is the smallest unit that holds an address.
-|Part|What it is|Its job|If missing|
-|Pod|One or more containers sharing a network|Run a service copy|Nothing to reach|
-|Service|A stable name and address|Point to healthy pods|Clients chase moving pods|
-|kube-proxy or replacement|Rules on each node|Spread traffic to pods|Service address does nothing|
-|Cluster DNS|Names for services|Find by name|Hard coded addresses|
-|Network policy|Allow rules between pods|Limit access|Everything can talk|
-|Ingress or gateway|Entry from outside|Route web requests|No public path|
-The Kubernetes model says every pod gets its own address and pods can reach each other without NAT [4]. That is, containers inside one pod share that address and talk over localhost.
-By default, if no network policy selects a pod, all traffic is allowed. In other words, isolation in Kubernetes must be written by you, and the plugin in use must support it.
-@layers d7 | From outside to a pod
-  Entry: ingress or gateway
-  Stable address: service
-  Workers: pod; pod; pod
-  Wiring: CNI plugin on each node
-  how: Read from top to bottom.
-  desc: Outside requests enter at the top. The service picks a pod. The plugin carries packets between nodes. First, clients use the stable layer. Without it: every restart would break clients. Takeaway: address the service, not the pod.
-@photo p1 | A real blade server, the kind that hosts containers
-  blade
-  how: Imagine many small containers sharing one board.
-  desc: Containers are software, and they all run on physical machines like this one. First, they share its network card. Without it: there would be no host to run on. Takeaway: virtual networks still use real wires.
-## 8
-Walk through publishing a port. That is, make a service reachable.
-|Word you need|Meaning in this example|
-|Host port|Port on the machine|
-|Container port|Port inside the container|
-Step 1: a web server inside the container listens on port 80 on all its addresses.
-Step 2: you start it with host port 8080 mapped to container port 80.
-Step 3: a browser sends a request to the host on port 8080.
-Step 4: a rule rewrites the destination to the container's private address and port 80.
-Step 5: the reply is translated back, so the browser only ever sees the host and port 8080. ==The program must listen on an address that is reachable from the bridge, not only on 127.0.0.1.== That is the most common reason a published port seems dead.
-For example, a development server that binds to localhost inside the container answers its own requests and nobody else's.
-To publish only to the local machine, bind the host side to 127.0.0.1 in the mapping.
-@seq d8 | Port publishing
-  actors: Browser; Host; Container
-  0>1 request to host port 8080
-  1>2 rewritten to port 80
-  2>1 reply
-  1>0 reply from port 8080
-  how: Read from top to bottom.
-  desc: The host translates in both directions. The browser never sees the private address. First, the mapping is one rule. Without it: outsiders could not reach the private address. Takeaway: publish on purpose.
-## 9
-A team runs services on several machines. That is, a bridge on one host is not enough.
-|Word you need|Meaning in this example|
-|Node|A machine in the cluster|
-|Overlay|Packets wrapped inside packets|
-Step 1: pod A on node 1 wants pod B on node 2.
-Step 2: the plugin knows that pod B lives on node 2.
-Step 3: with an overlay such as VXLAN, node 1 wraps the packet in a UDP packet addressed to node 2.
-Step 4: node 2 unwraps it and delivers it to pod B.
-Step 5: without an overlay, the plugin instead teaches the network routes to each node's pod range.
-What to notice: First, the overlay works on almost any network but adds header bytes; that is, the usable size of a packet shrinks. Second, routed designs avoid wrapping but need the underlying network to carry the routes. Third, in both, the pod sees plain addressing; in other words, the difference is hidden from the application.
-VXLAN adds about 50 bytes of headers on IPv4 [5]. So an inner packet size of about 1450 is typical when the physical network allows 1500.
-Without the smaller setting, large responses can stall while small ones succeed. With it, the wrapped packet still fits.
-@flow d9 | Overlay between two nodes
-  Pod A > Node 1 wraps > Physical network > Node 2 unwraps > Pod B
-  how: Read from left to right.
-  desc: The inner packet is hidden in an outer one. Only the nodes see the outer header. First, the physical network carries node addresses only. Without it: it would need to learn every pod. Takeaway: wrap to hide the churn.
-## 10
-You meet these patterns again and again. That is, know the symptoms.
-|Symptom|Likely cause|Test|
-|Works inside, not from host|App binds to localhost|Check listening address|
-|Name not found|Not on the same network|List network members|
-|Small requests work, large stall|Overlay packet size|Lower the MTU|
-|Some pods unreachable|Node route or plugin fault|Compare nodes|
-|Connection refused after policy|Rule blocks it|Read the policy|
-A test from inside the container is often quicker than guessing. For example, run a name lookup and a connection test from the same namespace.
-In other words, test from where the failing program actually sits.
-Write down which network each service should join. Keep that list next to the deployment files so that it stays current.
-## 11
-Under the hood, the kernel does the work. That is, containers add no network magic of their own.
-First, a namespace keeps separate tables for interfaces, routes and firewall rules.
-Second, the bridge learns which address sits behind which port, as a switch does.
-Third, the netfilter system (the kernel's packet filtering hooks) applies NAT and filtering, through tools such as iptables or nftables.
-Fourth, connection tracking remembers translations, so replies are rewritten correctly.
-Fifth, some plugins use eBPF programs (small verified programs run inside the kernel) to replace long rule lists with faster lookups.
-==Connection tracking has a table with a limit.== That is, a very busy node can drop new connections when it fills.
-For example, a flood of short connections can exhaust it although CPU and memory look fine.
-@flow d10 | How the kernel handles a translated packet
-  Packet arrives > Netfilter hook > NAT rule > Connection tracked > Forwarded
-  how: Read from left to right.
-  desc: Each step happens inside the kernel. Tracking is what makes replies work. First, the first packet creates the entry. Without it: replies would not be translated back. Takeaway: state lives in the node.
-@cols d11 | Sidecar proxy and no proxy
-  Without mesh: application handles retries and encryption; simple; uneven between teams
-  With mesh: a proxy beside each service handles them; consistent; extra latency and resources
+This part of the note covers IPv4 addresses, binary math, classes, public and private ranges and subnetting. That is, it follows three sections of the course in order [12].
+Here are the seventeen parts in one table [2] [12]. That is, one look gives you the map before the details.
+|Part|What it is, in one full line|If it is missing or fails|
+|IPv4 address|The 32-bit number of an interface|No way to be reached|
+|Octet and binary|Eight bits and how to read them|No way to see the border|
+|Network portion and host portion|Which network, then which device|Routers would need every host|
+|Subnet mask|Marks the network bits|Wrong next hop|
+|CIDR notation|The slash way to write a block|Long, clumsy rules|
+|Default gateway|The way out of the network|No internet|
+|Address class|The old fixed block sizes|Old documents make no sense|
+|Network address|First address, names the block|No name for a route|
+|Broadcast address|Last address, reaches all|No way to ask everyone|
+|Usable hosts|How many devices fit|Block too small|
+|Public address|Unique on the internet|Not reachable from outside|
+|Private address|Reusable inside any network|Public addresses run out|
+|Loopback address|The machine itself|No local test|
+|Subnet|A piece of a bigger network|One huge flat network|
+|Borrowed bits|Host bits used to name subnets|No subnets|
+|FLSM|Equal sized subnets|A sum for every block|
+|VLSM|Fitted subnet sizes|Wasted addresses|
+Now come the parts one by one. That is, each gets the same order: job, how it works, where you meet it, an example and what happens without it.
+### IPv4 address
+Definition of IPv4 address (RFC 791, section 2.3): "Addresses are fixed length of four octets (32 bits)." [3]
+That is, every address is exactly 32 bits long, which people write as four numbers.
+In simple words: the number that says where a network interface is.
+Its job: it identifies one interface, so that packets can be sent to it and replies can come back.
+How it works: the 32 bits are split into four groups of eight. Each group is written as a decimal number, with dots between them.
+Where you meet it: in the network settings of every computer, phone, printer and server.
+Example: 192.168.1.10 is an IPv4 address. The course compares it to a street address, such as 7682 Wilshire Drive [12].
+Without it: a device could not be reached from another network, because nothing would say where it is.
+An IPv4 address is mandatory together with a subnet mask. The default gateway is optional: a device without one can still talk inside its own network [12].
+In the street comparison, the street name is the network and the house number is the host [12].
+@photo k01p | A real network interface card
+  nic
+  how: Look for the socket where the cable goes in.
+  desc: This card is one interface. First, the operating system gives the interface an IPv4 address. Second, a second card would get its own address. Without it: there would be nothing to put the address on. Takeaway: an address belongs to an interface.
+@layers k01a | One address, four octets
+  Decimal: 192; 168; 1; 10
+  Binary: 11000000; 10101000; 00000001; 00001010
+  how: Compare each box with the one under it.
+  desc: The top row is the address as people write it. The bottom row is the same address as the machine holds it. First, each box is eight bits. Second, four boxes make 32 bits. Without it: the dots would look like decoration. Takeaway: four numbers, 32 bits.
+@flow k01b | A street address and an IP address
+  Street: Wilshire Drive (network) > House: 7682 (host) > Letter arrives
+  how: Follow from left to right.
+  desc: The street narrows the search. The house number picks one door. First, the postman needs both. Second, a network needs both too. Without it: a letter would wander between streets. Takeaway: network first, then host.
+### Octet and binary
+Definition of octet (RFC 1983, glossary entry "octet"): "An octet is 8 bits." [11]
+That is, each of the four numbers in an address stands for eight ones and zeros.
+In simple words: one box of eight switches, each on or off.
+Its job: it lets people and machines talk about the same value: decimal for people, binary for the machine.
+How it works: the eight places are worth 128, 64, 32, 16, 8, 4, 2 and 1. Add the places that hold a 1.
+Where you meet it: in every subnet mask calculation.
+Example: the course converts 255 to 11111111, 170 to 10101010, 131 to 10000011, 192 to 11000000, 202 to 11001010 and 54 to 00110110 [12].
+Without it: you could not see where the network part ends inside an octet.
+To go from decimal to binary, start at 128. If the number is large enough, write 1 and subtract; if not, write 0. Then move to the next place [12].
+The Windows calculator has a programmer mode that shows a number in binary, which is a good way to check your hand work [12].
+No real-world object: an octet is a way of writing eight bits, so there is nothing to photograph.
+@layers k02a | The place values of one octet
+  Place value: 128; 64; 32; 16
+  Next places: 8; 4; 2; 1
+  how: Read left to right, then the next row.
+  desc: The eight boxes are the eight places. First, each place is worth half of the one before. Second, all eight added give 255. Without it: binary would be guesswork. Takeaway: double from right to left.
+@flow k02b | Turning 202 into binary
+  202 take 128, left 74 > take 64, left 10 > take 8, left 2 > take 2, left 0 > 11001010
+  how: Follow the subtractions in order.
+  desc: Each step takes away the largest place that fits. First, 128 and 64 fit. Second, 32 and 16 do not, so they become 0. Without it: the answer could not be checked. Takeaway: subtract the places that fit.
+### Network portion and host portion
+Definition of the two parts (RFC 1122, section 3.2.1.3): "IP-address ::= { <Network-number>, <Host-number> }" [13]
+That is, an address is a network number followed by a host number.
+In simple words: which street, then which house.
+Its job: the network portion lets routers forward toward the right network. The host portion picks the device there.
+How it works: the left bits are the network portion and the remaining right bits are the host portion. The mask marks the border.
+Where you meet it: in every routing decision.
+Example: in 192.168.1.10 with mask 255.255.255.0, the network portion is 192.168.1 and the host portion is 10.
+Without it: routers would need a separate line for every device in the world.
+No real-world object: the two portions are a reading of the bits, so there is no object to photograph.
+@cols k03a | The two portions of 192.168.1.10 with a 24-bit mask
+  Network portion: 192.168.1; same for all neighbours; used by routers
+  Host portion: 10; different for every device; used on the local link
   how: Compare the two columns.
-  desc: A mesh moves cross-cutting work out of the code. It costs extra hops. First, the benefit grows with the number of services. Without it: each team repeats the same work. Takeaway: add a mesh when the need is real.
-## 12
-A small program chooses a pod address for a service in the way a simple balancer might. That is, it shows the idea, not the real kernel rules.
-```
-# service_demo.py
-import itertools
-
-class Service:
-    def __init__(self, pods):
-        self.ready = [ip for ip, ok in pods if ok]
-        self.cycle = itertools.cycle(self.ready)
-
-    def pick(self):
-        if not self.ready:
-            raise RuntimeError("no ready pods")
-        return next(self.cycle)
-
-web = Service([("10.0.1.5", True), ("10.0.2.7", False), ("10.0.3.9", True)])
-print([web.pick() for _ in range(4)])
-```
-Lines 4 to 7: the service keeps only ready pods.
-Lines 9 to 12: each call returns the next one, and an empty list is an error.
-Lines 14 to 15: the unready pod is never chosen.
-Using it: run python service_demo.py. It alternates between the two ready addresses. Real kube-proxy modes choose differently, often at random, so do not rely on a strict order.
-@flow d12 | What the service does
-  List pods > Keep ready ones > Pick one > Send request
+  desc: The left column is shared by everyone on the network. The right column is unique on it. First, routers read the left. Second, the last hop reads the right. Without it: the two jobs would be mixed up. Takeaway: left is where, right is who.
+@flow k03b | A packet uses one portion at a time
+  Router reads the network portion > Packet reaches the network > Switch delivers to the host
+  how: Follow from left to right.
+  desc: Far away, only the network portion matters. On arrival, the host is found. First, distance is covered. Second, one device is picked. Without it: every router would have to know every host. Takeaway: network far away, host close by.
+### Subnet mask
+Definition of address mask (subnet mask) (RFC 1983, glossary entry "address mask"): "A bit mask used to identify which bits in an IP address correspond to the network and subnet portions of the address." [11]
+That is, it is a second 32-bit number that marks which bits of the address name the network.
+In simple words: a ruler that shows where the street name ends.
+Its job: it splits the address, so a device can tell local destinations from remote ones.
+How it works: a 1 in the mask means network bit and a 0 means host bit. The ones are always together on the left.
+Where you meet it: beside every IP address in every network setting.
+Example: 255.255.255.0 has 24 ones, so 24 bits name the network and 8 name the host.
+Without it: the device could not decide whether to send directly or through the gateway.
+The mask you will meet most often in a small office is 255.255.255.0. The default masks of the old classes are 255.0.0.0, 255.255.0.0 and 255.255.255.0 [12].
+No real-world object: a mask is a number in a setting, so there is no object to photograph.
+@layers k04a | A 24-bit mask over an address
+  Address: 192; 168; 1; 10
+  Mask: 255; 255; 255; 0
+  Meaning: network; network; network; host
+  how: Read each column from top to bottom.
+  desc: Each column is one octet. First, 255 marks a network octet. Second, 0 marks a host octet. Without it: you could not tell the portions apart. Takeaway: 255 keeps, 0 frees.
+@flow k04b | How a host uses the mask
+  Destination address > Apply own mask > Same network: send directly > Else: send to gateway
+  how: Follow the arrows in the order of their numbers.
+  desc: The host masks the destination and compares it with its own network. First, a match means local. Second, no match means the gateway. Without it: the host could not choose a next hop. Takeaway: mask, compare, send.
+### CIDR notation
+Definition of CIDR (RFC 4632, abstract): the "strategy for address assignment of the existing 32-bit IPv4 address space with a view toward conserving the address space and limiting the growth rate of global routing state." [5]
+That is, CIDR hands out address blocks of any size and writes each one with a slash and a number.
+In simple words: a slash number that says how many left bits are the network.
+Its job: it writes the address and the mask together in a short form.
+How it works: count the ones in the mask and write that number after a slash.
+Where you meet it: in cloud network screens, firewall rules and routing tables.
+Example: /8 is 255.0.0.0, /16 is 255.255.0.0, /25 is 255.255.255.128 and /29 is 255.255.255.248 [12].
+Without it: every rule would need the long mask, and blocks of in-between sizes would be hard to say.
+No real-world object: a notation is written text, so there is no object to photograph.
+@layers k05a | Four prefixes and their masks
+  /8: 255.0.0.0; 8 network bits
+  /16: 255.255.0.0; 16 network bits
+  /25: 255.255.255.128; 25 network bits
+  /29: 255.255.255.248; 29 network bits
+  how: Read each row from left to right.
+  desc: Each row gives the slash form, the mask and the count of network bits. First, the slash number equals the count of ones. Second, a bigger number leaves fewer host bits. Without it: the two forms would look unrelated. Takeaway: slash number equals ones in the mask.
+@flow k05b | From mask to slash number
+  255.255.255.128 > 8 + 8 + 8 + 1 ones > /25
+  how: Follow from left to right.
+  desc: The mask is written in bits and its ones are counted. First, each 255 gives eight. Second, 128 gives one more. Without it: converting would be memory only. Takeaway: count the ones.
+### Default gateway
+Definition of default gateway (Wikipedia, "Default gateway"): the forwarding host (router) to other networks "when no other route specification matches the destination IP address of a packet." [14]
+That is, it is the router a device uses for anything outside its own network.
+In simple words: the exit door of the local network.
+Its job: it receives packets for other networks and passes them on.
+How it works: the device sends the frame to the MAC address of the router, while the packet keeps the far destination address.
+Where you meet it: in a home it is the home router.
+Example: with address 192.168.1.10/24, the gateway is often 192.168.1.1.
+Without it: the device could talk to its neighbours but not to the internet.
+A gateway is optional. A lab with one switch and a few computers works with no gateway at all, because every destination is local [12].
+@photo k06p | A real home router, usually the default gateway
+  router
+  how: Look at the antennas and the sockets at the back.
+  desc: This box is what a home network calls the gateway. First, it has an address inside the home block. Second, it has another address toward the provider. Without it: the outside would be unreachable. Takeaway: one box, an address on each side.
+@flow k06a | Traffic that leaves the network
+  Laptop > Switch > Gateway router > Internet > Website
+  how: Follow from left to right.
+  desc: The laptop sends through the switch to the router. First, the router is the way out. Second, the internet carries it on. Without it: the chain stops at the switch. Takeaway: remote traffic goes through the gateway.
+@cols k06b | With and without a gateway
+  With gateway: reaches own network; reaches other networks
+  Without gateway: reaches own network; cannot reach other networks
+  how: Compare the two columns.
+  desc: Both columns can talk locally. Only the left one can leave. First, a lab may not need one. Second, internet access always does. Without it: the two cases would look the same. Takeaway: a gateway is for leaving.
+### Address class
+Definition of classful network (Wikipedia, "Classful network"): "a network addressing architecture used in the Internet from 1981 until the introduction of Classless Inter-Domain Routing in 1993." [15]
+That is, early addresses were divided into fixed size groups called classes, chosen by the first number.
+In simple words: three fixed shirt sizes for networks: large, medium and small.
+Its job: it fixed the default mask from the first octet. Today it is history and vocabulary.
+How it works: class A starts 1 to 126, class B 128 to 191 and class C 192 to 223. Classes D (224 to 239) and E (240 to 255) are not for ordinary hosts [12].
+Where you meet it: in exams, in old documents and in words such as a class C network.
+Example: 10.1.2.3 starts with 10, so it was class A with default mask 255.0.0.0. 192.168.1.1 was class C with 255.255.255.0.
+Without it: you would not understand why people still say class C for a 24-bit block.
+The first number 127 is missing from class A because it is reserved for loopback [12].
+Class A offers 128 network numbers with very many hosts each. Class B offers 16,384 networks. Class C offers more than two million networks with few hosts each [12].
+The number of host addresses is 2 to the power of the host bits. Class A has 24 host bits, class B has 16 and class C has 8 [12].
+No real-world object: a class is a rule about numbers, so there is no object to photograph.
+@layers k07a | The three ordinary classes
+  Class A: first number 1 to 126; default /8; very many hosts
+  Class B: first number 128 to 191; default /16; many hosts
+  Class C: first number 192 to 223; default /24; 254 hosts
+  how: Read each row from left to right.
+  desc: Each row gives the range of the first number, the default mask and the room for hosts. First, A is the largest. Second, C is the smallest. Without it: the ranges would blur. Takeaway: the first number gave the class.
+@flow k07b | Finding the class of 172.20.5.9
+  Read first number: 172 > 172 is between 128 and 191 > Class B, default /16
+  how: Follow from left to right.
+  desc: Only the first number is needed. First, read it. Second, match the range. Without it: the default mask would be unknown in old systems. Takeaway: first number, range, class.
+### Network address
+Definition of network address (Wikipedia, "Network address"): "a network address is an identifier for a node or host on a telecommunications network." In subnetting the words mean the first address of a block, with all host bits 0. [16]
+That is, in this note it is the first address of a block, which names the block itself.
+In simple words: the name sign of the street.
+Its job: it names the subnet in routes and rules, and it is never given to a device.
+How it works: keep the network bits and set all host bits to 0. That is the same as AND with the mask.
+Where you meet it: in routing tables, such as 192.168.1.0/25.
+Example: for 192.168.1.130/25 the network address is 192.168.1.128.
+Without it: a block could not be written down or routed to.
+No real-world object: it is one value inside a block, so there is no object to photograph.
+@flow k08a | Finding the network address of 192.168.1.130/25
+  130 = 10000010 > mask 128 = 10000000 > AND = 10000000 > 192.168.1.128
+  how: Follow from left to right.
+  desc: The last octet is masked. First, only the first bit is a network bit. Second, the result is 128. Without it: you might think the block starts at 130. Takeaway: clear the host bits.
+@layers k08b | The first address of each block in a /26 plan
+  Block 1: 192.168.1.0; .0 to .63
+  Block 2: 192.168.1.64; .64 to .127
+  Block 3: 192.168.1.128; .128 to .191
+  Block 4: 192.168.1.192; .192 to .255
+  how: Read each row from left to right.
+  desc: The first box of a row is the network address. First, the starts rise in steps of 64. Second, each names its block. Without it: blocks would have no names. Takeaway: starts are multiples of the block size.
+### Broadcast address
+Definition of broadcast address (Wikipedia, "Broadcast address"): "a broadcast address is a network address used to transmit to all devices connected to a multiple-access communications network." [17]
+That is, a packet sent to it is meant for every device in the block.
+In simple words: shouting to the whole street.
+Its job: it reaches all hosts of one subnet at once.
+How it works: keep the network bits and set all host bits to 1. It is the last address of the block.
+Where you meet it: in protocols that look for something nearby, such as DHCP.
+Example: for 192.168.1.0/25 the broadcast is 192.168.1.127. For 192.168.1.128/25 it is 192.168.1.255.
+Without it: a new device could not ask everyone for help before it knows any address.
+No real-world object: it is one value inside a block, so there is no object to photograph.
+@star k09a | One broadcast, every host hears it
+  centre: Sender
+  leaves: Host 2; Host 3; Host 4; Printer
+  how: Start at the centre and follow each line.
+  desc: One sent packet reaches all the others in the subnet. First, it does not cross a router. Second, every host must look at it. Without it: the sender would have to guess each address. Takeaway: one packet, all neighbours.
+@cols k09b | First and last address of a block
+  Network address: all host bits 0; names the block; never given to a host
+  Broadcast address: all host bits 1; reaches the block; never given to a host
+  how: Compare the two columns.
+  desc: Both are reserved ends of a block. First, one is a name. Second, one is a shout. Without it: someone might assign them to devices. Takeaway: both ends are taken.
+### Usable hosts
+Definition behind the usable count (RFC 1122, section 3.2.1.3): "IP addresses are not permitted to have the value 0 or -1 for any of the <Host-number>, <Network-number>, or <Subnet-number> fields (except in the special cases listed above)." [13]
+That is, the host bits may not be all zeros or all ones, because those two are reserved.
+In simple words: all the houses on a street, minus the sign and the loudspeaker.
+Its job: it says how many devices a block can really hold.
+How it works: count the host bits h, then take 2 to the power h and subtract 2.
+Where you meet it: whenever you size a subnet.
+Example: a /26 has 6 host bits, so 64 addresses and 62 usable. A /29 has 3, so 8 addresses and 6 usable.
+Without it: you would promise room for devices that cannot get an address.
+The course asks you to learn the powers of two up to 2 to the power 12, which is 4,096. They turn every sizing question into a quick look [12].
+Cloud platforms often reserve more than two addresses, so check the platform as well.
+No real-world object: it is a count, so there is no object to photograph.
+@layers k10a | Powers of two used in subnetting
+  Bits 1 to 4: 2; 4; 8; 16
+  Bits 5 to 8: 32; 64; 128; 256
+  Bits 9 to 12: 512; 1024; 2048; 4096
+  how: Read each row from left to right.
+  desc: Each box doubles the one before. First, the first row covers tiny blocks. Second, the last row covers large ones. Without it: each sum would be done from the start. Takeaway: learn the doubles.
+@flow k10b | Usable hosts in a /27
+  Prefix /27 > 32 - 27 = 5 host bits > 2 to the 5 = 32 > 32 - 2 = 30 usable
+  how: Follow from left to right.
+  desc: The prefix gives the host bits, then the size, then the usable count. First, subtract from 32. Second, remove two. Without it: the count would be off by two. Takeaway: size minus two.
+### Public address
+Definition of public address (RFC 1918, section 2): hosts that need access outside the organisation "require IP addresses that are globally unambiguous." [4]
+That is, a public address is unique in the whole world, so anyone on the internet can send to it.
+In simple words: a phone number that works from anywhere.
+Its job: it lets a network be reached across the internet.
+How it works: registries hand out blocks to providers, and providers lease addresses to customers.
+Where you meet it: on the internet side of your router and on public servers.
+Example: the address your home router gets from the provider is usually public.
+Without it: nothing outside could send a packet to you.
+There are only about 4.3 billion IPv4 addresses, and that is not enough. This is the reason for private addresses, NAT and IPv6 [12].
+No real-world object: it is a property of a number, so there is no object to photograph.
+@flow k11a | How a public address reaches you
+  IANA > Regional registry > Provider > Your router
+  how: Follow from left to right.
+  desc: Blocks are passed down the chain. First, IANA holds the pool. Second, your router gets one address. Without it: two networks could use the same number. Takeaway: public addresses are assigned, not chosen.
+@cols k11b | Public and private side of a home router
+  Public side: one unique address; visible on the internet
+  Private side: many local addresses; reused in every home
+  how: Compare the two columns.
+  desc: The same router has both. First, the outside sees one address. Second, the inside has many. Without it: every phone would need a public address. Takeaway: one outside, many inside.
+### Private address
+Definition of private address space (RFC 1918, section 3): "The Internet Assigned Numbers Authority (IANA) has reserved the following three blocks of the IP address space for private internets". [4]
+That is, three blocks are set aside for use inside any organisation, and the internet does not route them.
+In simple words: a room number: many buildings have a room 12.
+Its job: it gives devices addresses without using up public ones.
+How it works: any network may use them. NAT changes them to a public address at the border.
+Where you meet it: in homes, offices and cloud networks.
+Example: 10.0.0.0/8, 172.16.0.0/12 (172.16 to 172.31) and 192.168.0.0/16, which holds 256 blocks of the old class C size [12].
+Without it: public addresses would have run out far earlier.
+NAT (network address translation) replaces a private address with a public one as the packet leaves. PAT (port address translation) lets many devices share one public address by using different port numbers [12].
+A SOHO (small office, home office) router does this for a whole home [12].
+IPv6 removes the shortage with 128-bit addresses. Many networks run both versions side by side, which is called dual stack [12].
+No real-world object: it is a range of numbers, so there is no object to photograph.
+@layers k12a | The three private blocks
+  10.0.0.0/8: 10.0.0.0 to 10.255.255.255
+  172.16.0.0/12: 172.16.0.0 to 172.31.255.255
+  192.168.0.0/16: 192.168.0.0 to 192.168.255.255
+  how: Read each row from left to right.
+  desc: Each row is one reserved block with its ends. First, the first is the largest. Second, the last is common at home. Without it: you might pick a public range by mistake. Takeaway: remember 10, 172.16 and 192.168.
+@flow k12b | A private address leaving home
+  Phone 192.168.1.20 > Router applies NAT and PAT > Public address > Website
+  how: Follow from left to right.
+  desc: The router rewrites the source before sending. First, the private address stays inside. Second, the website sees the public one. Without it: the reply could not find a way back. Takeaway: translate at the border.
+### Loopback address
+Definition of loopback address (RFC 1122, section 3.2.1.3): "{ 127, <any> } Internal host loopback address." [13]
+That is, any address starting with 127 means this same machine.
+In simple words: talking to yourself.
+Its job: it tests the TCP/IP software of the machine without using the network.
+How it works: a packet to 127.0.0.1 is turned around inside the operating system and never reaches a cable.
+Where you meet it: when a developer runs a server and visits localhost.
+Example: ping 127.0.0.1 on Windows sends four test messages and shows four replies. The name localhost points to the same place [12].
+Without it: you could not tell a broken network stack from a broken cable.
+ping is a small tool that sends a test message and waits for the answer. If ping 127.0.0.1 fails, the problem is inside the computer, not on the network [12].
+No real-world object: the loopback path is inside the software, so there is no object to photograph.
+@flow k13a | A loopback packet never leaves
+  Program > TCP/IP stack > Turn around inside > Same program
+  how: Follow from left to right.
+  desc: The packet goes down the stack and comes straight back. First, no card is used. Second, no cable is needed. Without it: testing a server would need a network. Takeaway: 127 stays home.
+@down k13b | Finding where a fault is
+  Ping 127.0.0.1 > Ping own address > Ping the gateway > Ping a public address
+  how: Follow the arrows in the order of their numbers.
+  desc: Each step goes one step further out. First, test the machine. Second, test the neighbours. Then test the world. Without it: you would guess where the fault is. Takeaway: test from near to far.
+### Subnet
+Definition of subnet (RFC 950, appendix III, entry "Subnet"): "One or more physical networks forming a subset of an Internet network." [10]
+That is, a bigger network is divided, and each piece is a subnet.
+In simple words: one street inside a town.
+Its job: it separates groups, saves addresses and shortens routing tables.
+How it works: host bits are borrowed to name the subnet, which gives more networks with fewer hosts each.
+Where you meet it: in offices, data centres and cloud virtual networks.
+Example: the course has four lecture halls sharing 200.15.178.0. Four /26 subnets give each hall 62 usable addresses [12].
+Without it: one huge network would waste addresses and let everyone see everyone.
+The course gives three reasons to subnet. It reduces wasted addresses, it lets routes be summarised, and it separates groups for security [12].
+Its security example is a site with top secret, secret and unclassified systems, each on its own subnet so that traffic can be controlled between them [12].
+No real-world object: a subnet is a range of addresses, so there is no object to photograph.
+@star k14a | Four lecture halls, four subnets
+  centre: Router
+  leaves: Hall 1 .0/26; Hall 2 .64/26; Hall 3 .128/26; Hall 4 .192/26
+  how: Start at the router and follow each line.
+  desc: The router joins four subnets of 200.15.178.0. First, each hall has its own block. Second, traffic between halls passes the router. Without it: all halls would share one network. Takeaway: one block, four streets.
+@cols k14b | Three reasons to subnet
+  Less waste: size fits the group
+  Short routes: one line per block
+  Security: rules between groups
+  how: Read the three columns in turn.
+  desc: Each column is one reason. First, addresses are saved. Second, routers keep fewer lines. Third, groups can be kept apart. Without it: the effort would seem pointless. Takeaway: save, summarise, separate.
+### Borrowed bits
+Definition behind borrowing (RFC 950, section 2): the local part of an address is read as a subnet number followed by a host number. [9]
+That is, some bits that named hosts are now used to name subnets.
+In simple words: giving up some house numbers to make more streets.
+Its job: it decides how many subnets you get and how big each is.
+How it works: borrowing x bits gives 2 to the power x subnets. With y host bits left, each holds 2 to the power y minus 2 hosts [12].
+Where you meet it: in every subnetting plan.
+Example: borrow 1 bit from 192.168.1.0/24 and get two /25 subnets. Borrow 2 and get four /26 subnets [12].
+Without it: a network could not be divided at all.
+A class C block has 8 host bits, so at most 6 can be borrowed: two host bits must stay [12].
+To choose, write the need first. For at least five subnets with at least 15 hosts each, borrow 3 bits: eight /27 subnets with 30 hosts [12].
+Larger blocks give more room. A class B block can make from 2 to 16,384 subnets. A class A block can borrow 22 bits, which makes more than four million [12].
+An internet provider with a class B block uses this to give smaller blocks to its many customers [12].
+No real-world object: it is a way of reading bits, so there is no object to photograph.
+@layers k15a | Borrowing bits in a class C block
+  1 bit: 2 subnets; /25; 126 hosts
+  2 bits: 4 subnets; /26; 62 hosts
+  3 bits: 8 subnets; /27; 30 hosts
+  6 bits: 64 subnets; /30; 2 hosts
+  how: Read each row from left to right.
+  desc: Each row borrows more bits. First, subnets double. Second, hosts shrink. Without it: the trade would be hidden. Takeaway: more subnets, fewer hosts.
+@flow k15b | Choosing for five subnets of fifteen hosts
+  Need 5 subnets > Borrow 3 bits: 8 subnets > 5 bits left: 30 hosts > Use /27
+  how: Follow from left to right.
+  desc: The need picks the bits, then the hosts are checked. First, two bits give only four subnets. Second, three bits are enough. Without it: you might pick a plan that is too small. Takeaway: check both numbers.
+### FLSM
+Definition of FLSM, fixed length subnet masking (this note; it is a teaching name, not one standard's term): every subnet of a block uses the same mask. [12]
+That is, the block is cut into equal pieces.
+In simple words: cutting a cake into equal slices.
+Its job: it gives a simple plan when all groups are about the same size.
+How it works: borrow enough bits once and use that mask for every subnet.
+Where you meet it: in teaching and in small, even networks.
+Example: 192.168.1.0 cut into 192.168.1.0/25 and 192.168.1.128/25, both with mask 255.255.255.128 [12].
+Without it: every subnet would need its own calculation.
+In the first course example, the first subnet has usable addresses .1 to .126 and broadcast .127. The second has .129 to .254 and broadcast .255 [12].
+In the second example the four subnets start at .0, .64, .128 and .192, with mask 255.255.255.192. The router takes the first usable address in each: .1, .65, .129 and .193 [12].
+No real-world object: it is a method, so there is no object to photograph.
+@layers k16a | Two equal subnets of 192.168.1.0
+  Subnet 1: .0 network; .1 to .126; .127 broadcast
+  Subnet 2: .128 network; .129 to .254; .255 broadcast
+  how: Read each row from left to right.
+  desc: The two rows have the same shape. First, each holds 128 addresses. Second, 126 are usable. Without it: the second half might be forgotten. Takeaway: equal halves.
+@star k16b | Four equal subnets behind one router
+  centre: Router
+  leaves: .0/26 router .1; .64/26 router .65; .128/26 router .129; .192/26 router .193
+  how: Start at the router and follow each line.
+  desc: The router has one address in each subnet. First, it is the first usable one. Second, hosts use it as their gateway. Without it: the four groups could not talk. Takeaway: one router address per subnet.
+### VLSM
+Definition of VLSM (Wikipedia, "Classless Inter-Domain Routing"): CIDR is based on variable-length subnet masking, "in which network prefixes have variable length". [18]
+That is, different subnets of one block may use different masks.
+In simple words: cutting the cake into slices that match each eater.
+Its job: it gives each group a block that fits it, with little waste.
+How it works: place the largest group first, then the next, so every block starts on a multiple of its size.
+Where you meet it: in real company and cloud address plans.
+Example: for 100, 50, 25 and 10 hosts in 10.0.0.0/24: a /25, a /26, a /27 and a /28.
+Without it: small groups would take as much space as large ones.
+No real-world object: it is a method, so there is no object to photograph.
+@down k17a | The order of a VLSM plan
+  List groups, largest first > Pick the smallest block that fits > Place it at the next free start > Repeat, keep spare
+  how: Follow the arrows in the order of their numbers.
+  desc: The order protects alignment. First, big blocks take the early starts. Second, small ones fill the rest. Without it: gaps would be left that nothing fits. Takeaway: largest first.
+@cols k17b | FLSM and VLSM compared
+  FLSM: one mask; equal blocks; simple; may waste
+  VLSM: many masks; fitted blocks; needs planning; wastes less
+  how: Compare the two columns.
+  desc: The left column is simple and even. The right column fits the groups. First, choose by how different the groups are. Without it: one method would be used for every case. Takeaway: equal groups FLSM, unequal VLSM.
+## 8
+Follow a laptop sending two packets, one to a printer and one to a website. That is, the mask decides the path.
+The laptop has 192.168.10.77/26 and the gateway 192.168.10.65.
+Step 1: it wants to reach 192.168.10.90. It applies the mask to the destination and gets 192.168.10.64.
+Step 2: that equals its own network, so it asks with ARP for the printer and sends the frame straight to it.
+Step 3: it wants to reach 203.0.113.5. Applying the mask gives 203.0.113.0, which is not its network.
+Step 4: it asks with ARP for the gateway and sends the frame to the gateway's MAC address. ==The destination IP stays that of the website while the destination MAC is the gateway's.==
+Step 5: the router looks up its routing table, picks the longest matching prefix and forwards the packet.
+@seq d8 | Local or remote, decided by the mask
+  actors: Laptop; Printer; Gateway
+  0>1 same block: send directly
+  1>0 reply
+  0>2 other block: send to gateway
+  2>0 reply from outside
+  how: Read from top to bottom and compare the two sends.
+  desc: The first two arrows stay inside the block. The third goes to the gateway because the destination is outside. The fourth brings the answer back. First, the same laptop uses two different next hops. Without it: local traffic would take a needless detour or remote traffic would go nowhere. Takeaway: mask first, then choose the next hop.
+## 9
+Take a company that receives the block 10.0.0.0/24 for one office and must serve four groups. That is, we size each block to its group.
+|Word you need|Meaning in this example|
+|Hosts needed|Devices that must get an address|
+|VLSM|Using different prefix lengths in one block|
+|Alignment|A block must start on a multiple of its size|
+|Spare|Addresses kept for later|
+Step 1: list the groups, largest first: 100 staff, 50 guests, 25 servers and 10 printers and cameras.
+Step 2: 100 hosts need at least 102 addresses, so the next power of two is 128. That is a /25: 10.0.0.0/25.
+Step 3: 50 guests need 64, a /26: 10.0.0.128/26.
+Step 4: 25 servers need 32, a /27: 10.0.0.192/27. The 10 devices need 16, a /28: 10.0.0.224/28.
+Step 5: the range 10.0.0.240 to 10.0.0.255 remains as spare.
+Without it: four equal /26 blocks would leave the staff group with only 62 addresses. With it: every group fits and a little space remains.
+What to notice: First, allocate the largest group first; that is, alignment then works out naturally. Second, count the reserved addresses; in other words, 64 hosts do not fit in a /26. Third, leave growth room; by this I mean that 100 staff today may be 130 next year.
+In this plan the staff block holds at most 126, so write that limit down.
+@layers d9 | One /24 cut to fit four groups
+  0 to 127: staff /25
+  128 to 191: guests /26
+  192 to 239: servers /27; printers /28
+  240 to 255: spare
+  how: Read the rows from top to bottom as the addresses increase.
+  desc: The first row is the largest block. The second is half that size. The third holds two smaller blocks. The last row is unused. First, the blocks do not overlap. Second, each starts on a multiple of its own size. Without it: two groups could claim the same address. Takeaway: big blocks first.
+## 10
+You meet subnetting whenever you create or join networks. That is, in clouds, offices and containers.
+|Situation|Addressing task|What to check|
+|New cloud network|Choose a range|No overlap with other networks|
+|Kubernetes cluster|Pod and service ranges|Enough addresses for growth|
+|VPN between sites|Routes for each block|Unique ranges on both sides|
+|Firewall rule|Allow a source block|Is the block too wide?|
+|Cannot reach one server|Mask and route|Same understanding on both ends|
+A rule that allows 0.0.0.0/0 allows the whole Internet. That is, read every such rule carefully.
+To allow one single address, write /32. For example, 203.0.113.5/32 means exactly that machine.
+You can recognise addressing faults because they depend on who talks to whom. In other words, some pairs work and others do not.
+Keep a small spreadsheet of ranges and owners.
+You can try all of this in a simulator. That is, the course gives labs where you type addresses and test them [12].
+Lab A: four computers on one switch get static addresses 192.168.100.10, .20, .30 and .40 with mask 255.255.255.0. No gateway is needed.
+Check each with ipconfig, or ipconfig /all for more detail, on Windows. On Linux or a Mac the command is ifconfig.
+Then ping one computer from another. In Packet Tracer you can also send a simple PDU, a test message you drop from one device to another.
+Lab B: a business office and a computer lab become two subnets of 192.168.1.0. The office hosts get .1 and .2, the lab hosts .129 and .130, all with mask 255.255.255.128.
+A ping inside each subnet succeeds. That is, each small network works on its own, and a router would be needed between them.
+## 11
+Machines and routers handle prefixes with simple bit operations. That is, the work is very fast.
+First, a host compares the masked destination with the masked own address.
+Second, a router keeps a table of prefixes and searches for the longest one that matches. Special data structures and hardware make this quick even with very large tables.
+Third, routes can be summarised. The four blocks 10.1.0.0/24 to 10.1.3.0/24 share their first 22 bits, so one route 10.1.0.0/22 covers them all. This is called aggregation or supernetting.
+Fourth, the public address space is handed out in blocks by IANA to regional registries and then to providers and organisations [3].
+The central pool of unallocated IPv4 addresses ran out in 2011. That is why addresses are bought and sold, and why address sharing is so common.
+==Longest prefix match means the most specific route always wins.== In other words, a /32 route overrides a /24, which overrides the default.
+@flow d10 | A router choosing a route
+  Destination arrives > Compare with all prefixes > Keep the matches > Pick the longest > Send to next hop
   how: Read from left to right.
-  desc: Readiness decides membership. The choice spreads load. First, unready pods get no traffic. Without it: users would hit a starting process. Takeaway: a health check guards the list.
-## 13
-Things go wrong in predictable places. That is, design for these.
-|What goes wrong|What you see|Safe reaction|
-|Database port published to the world|Unexpected logins|Remove the mapping|
-|No network policy|Any pod reaches any pod|Start with default deny|
-|Address ranges overlap the office network|Some hosts unreachable|Pick a different range|
-|Name server overloaded|Slow or failed lookups|Cache and scale it|
-|Old addresses hard coded|Breaks after restart|Use service names|
-==A published port can be open even when you expect the host firewall to block it.== That is, check the real exposure from another machine, because Docker manages its own firewall rules [3].
-Privileged containers and host networking remove protections, so use them only with a clear reason. In other words, ask what the container could do if it were taken over.
-A check in the build can stop risky settings.
+  desc: A packet arrives. The router checks which blocks contain the destination. It keeps every match. It chooses the most specific. It forwards there. First, the default route matches everything but loses to any other. Without it: traffic could follow a general path instead of the special one. Takeaway: most specific wins.
+@cols d11 | Four routes become one
+  Before: 10.1.0.0/24; 10.1.1.0/24; 10.1.2.0/24; 10.1.3.0/24
+  After: 10.1.0.0/22
+  how: Compare the left list with the right.
+  desc: The left column holds four neighbouring blocks. The right column holds one block that covers exactly the same addresses. First, the blocks share 22 leading bits. Second, the router stores one line. Without it: tables would grow with every small block. Takeaway: tidy numbering allows summaries.
+## 12
+Python's standard library can do these calculations, which is a good way to check your own answers. That is, work by hand first and then confirm.
 ```
-# test_exposure.py
-def public_ports(mappings):
-    return [m for m in mappings if not m.startswith("127.0.0.1:")]
+# subnet_demo.py
+import ipaddress
 
-assert public_ports(["127.0.0.1:5432:5432"]) == []
-assert public_ports(["5432:5432"]) == ["5432:5432"]
-assert public_ports(["0.0.0.0:80:80", "127.0.0.1:9000:9000"]) == ["0.0.0.0:80:80"]
-print("exposure check holds")
+host = ipaddress.ip_interface("192.168.10.77/26")
+net = host.network
+print(net, net.netmask)
+print(net.network_address, net.broadcast_address)
+print(net.num_addresses - 2)
+
+for dest in ["192.168.10.90", "203.0.113.5"]:
+    local = ipaddress.ip_address(dest) in net
+    print(dest, "direct" if local else "via gateway")
+
+block = ipaddress.ip_network("10.0.0.0/24")
+print([str(s) for s in block.subnets(new_prefix=26)])
 ```
-The second and third assertions are the negative cases: a mapping without a local address counts as public. Run the check on every change to the deployment files, so that a risky mapping is noticed before it reaches a real machine. Review the exceptions with the team now and then. A port opened for a short test is easily forgotten and may stay open for months.
+Lines 4 to 5: an interface is an address with a prefix, and its network is derived from it.
+Lines 6 to 8: these print the mask, the first and last address and the usable count.
+Lines 10 to 12: membership of the block is the local or gateway decision.
+Lines 14 to 15: one /24 is cut into four /26 blocks.
+Using it: run python subnet_demo.py. The first lines show 192.168.10.64/26 with mask 255.255.255.192, then .64 and .127, then 62. The printer is direct and the public address goes via the gateway.
+The same module understands IPv6, so the habit transfers to the next topic.
+@flow d12 | Checking a subnet answer
+  Work it out by hand > Run the script > Compare > Explain any difference
+  how: Read from left to right.
+  desc: You calculate first. The script calculates the same thing. You compare the two. Any difference shows a gap in understanding. First, the hand work builds the skill. Without it: you would only learn to run a tool. Takeaway: predict, then verify.
+## 13
+Addressing mistakes are common and often look like application failures. That is, check them early.
+|What goes wrong|What you see|Safe reaction|
+|Wrong mask on one host|Some neighbours unreachable|Match mask to the subnet plan|
+|Duplicate address|Connection drops at random|Find both owners and change one|
+|Overlapping networks|VPN up but traffic fails|Renumber or translate addresses|
+|Subnet full|New machines get no address|Add a subnet or enlarge the plan|
+|Missing route|One direction works|Add the route on both sides|
+==Traffic needs a route in both directions.== The request may arrive while the reply has no way home, which looks like a timeout.
+An address starting with 169.254 usually means that the device asked for an address and nobody answered. That is, look at DHCP or the cable before looking at the application.
+When two networks overlap, the router cannot know which side a packet means. For example, an office and a cloud that both use 10.0.0.0/16 will conflict. Changing addresses later takes careful work, so check before you choose.
+Test a plan before building. The short test below checks that no two blocks overlap and that each group fits.
+```
+# check_plan.py
+import ipaddress
+from itertools import combinations
+
+plan = {"10.0.0.0/25": 100, "10.0.0.128/26": 50, "10.0.0.192/27": 25, "10.0.0.224/28": 10}
+nets = {ipaddress.ip_network(k): need for k, need in plan.items()}
+for a, b in combinations(nets, 2):
+    assert not a.overlaps(b)
+for net, need in nets.items():
+    assert net.num_addresses - 2 >= need
+print("plan is valid")
+```
+A negative test is useful too. Add an overlapping block such as 10.0.0.64/26 and confirm that the first assertion fails.
 @layers d13f | How each failure shows up and what to do
-  Database port published to the world: Unexpected logins; Remove the mapping
-  No network policy: Any pod reaches any pod; Start with default deny
-  Address ranges overlap the office network: Some hosts unreachable; Pick a different range
-  Name server overloaded: Slow or failed lookups; Cache and scale it
-  Old addresses hard coded: Breaks after restart; Use service names
+  Wrong mask on one host: Some neighbours unreachable; Match mask to the subnet plan
+  Duplicate address: Connection drops at random; Find both owners and change one
+  Overlapping networks: VPN up but traffic fails; Renumber or translate addresses
+  Subnet full: New machines get no address; Add a subnet or enlarge the plan
+  Missing route: One direction works; Add the route on both sides
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, database port published to the world shows as "unexpected logins", so the safe reaction is "remove the mapping". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
-List the open ports of each host on a schedule. That is, compare the list with what you meant to publish and question every difference.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, wrong mask on one host shows as "some neighbours unreachable", so the safe reaction is "match mask to the subnet plan". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
-Real clusters need more than connectivity. That is, they need rules, encryption and visibility.
-Start with a default-deny policy in each namespace and then add only the paths you drew. For example, allow the web pods to reach the database pods on one port, and allow name lookups, which are easy to forget.
-A service mesh can add mutual TLS (both sides prove their identity with certificates), retries and request tracing without changing application code. It also adds proxies to run, upgrade and debug, so a small system often does better without one.
-Flow logs and capture tools that understand pod names save hours, since addresses alone change too often to read.
-==A policy you never test may not be enforced.== That is, try a forbidden connection on purpose and watch it fail.
-Some plugins ignore network policy completely, so confirm that yours enforces it before you rely on it.
-Plan address ranges for pods and services early, because changing them later is disruptive. Leave room for more nodes and keep them clear of the ranges your office and cloud networks already use. Record the choice where the whole team can find it.
-@flow d14f | Tightening a cluster network
-  Deny all by default > Allow the drawn paths > Allow name lookups > Try a forbidden connection
-  how: Follow the four steps in order.
-  desc: This is how rules are built. First, block everything. Second, open only the paths in your drawing. Third, remember name lookups. Fourth, prove that a forbidden path fails. Without it: a policy may not be enforced at all. Takeaway: test the refusal.
+Several refinements appear once you manage larger networks. That is, the same rules with more care.
+A /31 block has two addresses and may be used on a link between two routers, with no network or broadcast address. This saves space on many links [7].
+A /32 names one address. It is used for loopback addresses on routers and for very specific routes or rules.
+Anycast gives the same address to servers in many places. Routing then carries each user to a nearby one. Large DNS and content services use this technique.
+Because public IPv4 addresses are scarce, many networks hide private addresses behind one public address with NAT, which is a later topic. Some providers add a second layer of sharing, called carrier-grade NAT, using the range 100.64.0.0/10 [8].
+For large estates, teams use IP address management (IPAM) tools that record who owns each block and warn about overlap.
+Planning hierarchically helps summarisation. For example, give each region a /12 or /16 and cut environments inside it in the same pattern everywhere.
+==A predictable numbering scheme is documentation that never goes out of date.== That is, an engineer can read an address and know the region and environment.
+The long term answer to scarcity is IPv6, whose addresses are 128 bits long. It is covered in its own note.
+@cols d14f | Special address blocks
+  /31 link: two addresses; router to router; saves space
+  /32 single host: one address; loopbacks; exact rules
+  Anycast: one address in many places; users reach a near copy
+  how: Read each column on its own, then compare them.
+  desc: The three columns are three uses of addressing. First, a /31 joins two routers. Second, a /32 names exactly one address. Third, anycast shares one address between sites. Without it: you would waste space or write vague rules. Takeaway: the block size follows the job.
 ## 15
-Network namespaces arrived in the Linux kernel over several years in the 2000s, and containers built on them. That is, the pieces existed before the popular tools. The name Kubernetes comes from the Greek word for helmsman, and the project was released in 2014.
+IP stands for Internet Protocol, and v4 is its fourth version. That is, it is the version that carried the Internet to the whole world. The name IPv4 refers to the protocol specified in RFC 791 in 1981.
+CIDR means Classless Inter-Domain Routing, because it dropped the old classes. A mask is so called because it hides the host bits and lets the network bits show through.
 |Year|What happened|Who or source|
-|2007|veth devices appear in Linux|Kernel developers|
-|2013|Docker released|Docker, Inc.|
-|2014|Kubernetes announced|Google|
-|2017|Istio announced|Google, IBM, Lyft|
-Kubernetes chose a flat model in which every pod has an address, to avoid juggling port mappings. In other words, the design goal was to make pods behave like small hosts.
-Please verify dates in the listed sources before quoting them.
-For a longer treatment of cluster networking, see the book Kubernetes in Action [6]. In other words, read it after you have tried the small examples.
+|1981|IPv4 published|RFC 791, J. Postel [3]|
+|1985|Subnetting standard|RFC 950, Mogul and Postel [9]|
+|1993|CIDR introduced|RFC 1519, later RFC 4632 [5]|
+|1996|Private ranges fixed|RFC 1918 [4]|
+|2011|IANA central pool exhausted|IANA|
+The early classes were simple to read from the first bits of an address. However, a company that needed 300 addresses had to take a class B block of 65,536. CIDR ended that waste.
+Please verify exact dates in the listed sources before quoting them.
+The way to divide a network into subnets was set out in RFC 950 in 1985 [9]. That is, the mask came a few years after the address.
 ## 16
-Some faults are specific to this world. That is, prepare for them.
-|Failure|Why it happens|How you notice|What helps|
-|Connection table full|Many short connections|New ones drop|Raise limit, reuse connections|
-|Stale endpoint|Pod gone, rule not yet updated|Brief errors on deploy|Retries and graceful shutdown|
-|DNS timeouts|Lookup bursts|Slow first request|Local caching|
-|MTU mismatch|Overlay headers|Hangs on large data|Set the inner MTU|
-|Plugin upgrade|Wiring restarts|Node-wide outage|Upgrade one node first|
-First, check whether one node or all are affected. Second, compare a healthy and a failing pod. Third, capture inside the namespace. Fourth, change one thing and watch.
-Keep a small debug image ready with the tools you need, so that you do not have to install them during an incident. Agree who may run it.
+Addressing failures tend to appear right after a change. That is, ask what was edited last.
+|Failure|Blast radius|How you notice|Recovery|
+|Wrong route published|Whole network or more|Sites unreachable|Withdraw the route|
+|Subnet exhausted|New capacity|Scaling fails|Add address space|
+|Duplicate gateway address|One subnet|Intermittent loss|Remove the second|
+|Rule with wrong prefix|Exposed or blocked services|Alerts or complaints|Correct and review|
+|Overlap after a merger|Cross-site traffic|Some hosts unreachable|Translate, then renumber|
+First, identify which source and destination fail. Second, check the address, mask and gateway on both ends. Third, read the routing tables along the path. Fourth, check the firewall rules.
+Autoscaling can exhaust a subnet at the worst moment, when traffic is highest. That is, monitor free addresses as a capacity number.
+Keep address changes in version control, so that you can see who changed a range and put it back quickly.
 ## 17
-Beginners fall into a few traps. That is, check yourself.
+Beginners often trip on the same few ideas. That is, check your work against this table.
 |Mistake|Why it happens|What is true|
-|localhost reaches the host|It looks like one machine|It means the container itself|
-|Container address is stable|It worked today|It changes on recreation|
-|Publishing equals securing|It is only a mapping|It may expose widely|
-|Policies apply by default|Cluster sounds private|Default is allow|
-|A mesh fixes bad design|It adds features|It adds another layer|
-To reach a service on the host from a container, use the host's address as the platform provides it, not localhost. For example, Docker Desktop offers the name host.docker.internal.
-In other words, ask where each name is resolved before trusting it. The same word can mean a different machine depending on where the program runs.
+|/26 is larger than /24|26 is a bigger number|A longer prefix is a smaller block|
+|All 256 are usable in a /24|Counting every value|Two are reserved, more in clouds|
+|Any number can start a block|Looks harmless|A block starts on a multiple of its size|
+|192.168 addresses are public|They work at home|They are private and translated|
+|The mask blocks traffic|It separates groups|It only guides forwarding decisions|
+The third mistake is frequent. For example, 192.168.10.32/26 is not a valid network address, because a /26 block starts at 0, 64, 128 or 192. The address .32 is a host inside the first block.
+To check alignment quickly, divide the last octet by the block size. In other words, if there is no remainder, the block may start there.
+Practise with small numbers until the powers of two come without thinking: 2, 4, 8, 16, 32, 64, 128 and 256.
 ## 18
-Related terms are often mixed. That is, compare them.
+Some ideas sit close to subnetting and are easy to mix up. That is, each one answers a different question.
 |Term|What it is|Difference|
-|Virtual machine|Own kernel and virtual hardware|Stronger isolation, heavier|
-|Container|Isolated processes, shared kernel|Lighter|
-|VLAN|Splits a physical switch|Layer 2 separation|
-|Overlay|Tunnel over a network|Crosses routers|
-|Service mesh|Proxies for service traffic|Layer 7 features|
-A VLAN tags frames with 12 bits, giving about four thousand networks, while VXLAN uses 24 bits and can name far more. That is, clouds with many tenants use the bigger space.
-The two work at different places, so one can carry the other. For example, an overlay can run across a VLAN. Name the layer when you discuss them.
+|VLAN|A layer 2 separation|Often paired with one subnet, but not the same thing|
+|VPC|A private virtual network in a cloud|You give it a range and cut it into subnets|
+|NAT|Changing addresses at a border|Shares or hides addresses, does not divide them|
+|DHCP|Hands out addresses|Uses the plan, does not create it|
+|IPv6|The next version of IP|128-bit addresses and no broadcast|
+A subnet in a cloud often also belongs to one availability zone. That is, placing copies of a service in different subnets can protect against the loss of one zone.
+For example, a common layout has a public subnet for load balancers and private subnets for applications and databases. In other words, the route table, not the name, is what makes a subnet public.
+Check which route leads to the Internet before trusting the label.
 ## 19
-Choose the simplest model that meets the need. That is, start small.
-|Need|Choice|Price|
-|One machine, a few services|User-defined bridge|No multi-host|
-|Highest network speed on one host|Host network|No isolation|
-|Many machines|Orchestrator with a CNI plugin|Operational load|
-|Strict access between services|Network policies|Careful maintenance|
-|Uniform encryption and tracing|Service mesh|Latency and resources|
-The sensible default for development is a user-defined bridge with names, publishing only the ports you use. In other words, add the cluster machinery when one host is no longer enough.
-Measure the cost before adding a mesh.
-Write down why you chose the model. Revisit the choice when the number of machines or teams changes.
+Block size is a trade between room to grow and tidy control. That is, bigger is not always better.
+|Choice|Gain|Price|Pick it when|
+|One large block|No renumbering soon|Weak separation|Very small systems|
+|Many small subnets|Fine control|More rules to manage|Clear trust levels exist|
+|Generous /16 per environment|Room for growth|Uses private space quickly|Cloud projects|
+|Tight blocks|Saves addresses|Painful to expand|Public address space|
+Private addresses are free, so be generous inside, but do not take all of 10.0.0.0/8 for one network. Other sites and partners will need ranges too.
+Pick unusual ranges for new networks. For example, many home routers use 192.168.0.0/24 and 192.168.1.0/24, so an office that uses them will clash with staff who connect from home through a VPN.
+In other words, choose as if your network will one day be joined to another.
 ## 20
-Interviewers ask how containers communicate. That is, explain the path.
+Interviewers often ask for a quick calculation. That is, show your steps aloud.
 |Question|Answer|
-|What isolates container networking?|Network namespaces|
-|What connects a container to the host?|A veth pair|
-|How do containers reach the Internet?|Bridge and NAT|
-|What gives a stable address in Kubernetes?|A service|
-|What blocks pod traffic?|A network policy, if the plugin enforces it|
-A strong answer follows one packet from the application to the card and names each translation.
-Also mention the trade-off between overlay and routed designs: overlays are easy to deploy and add headers, while routed designs are leaner and need the network to cooperate.
-Say how you would debug: test from inside the pod, check names, then the service, then the node.
+|How many usable hosts in a /27?|30|
+|What is the network of 192.168.1.130/25?|192.168.1.128/25|
+|Which ranges are private?|10/8, 172.16/12 and 192.168/16|
+|What does a host do with a remote destination?|Sends the packet to the default gateway|
+|What is longest prefix match?|The most specific route wins|
+|Why did CIDR replace classes?|Fixed sizes wasted addresses and bloated tables|
+A good method is to state the host bits, the block size, the block start and the block end, in that order.
+For example, for /27 there are 5 host bits, so the size is 32. Blocks start at 0, 32, 64 and so on. An address ending in 70 therefore lies in the block from 64 to 95.
+Saying the method shows more than saying only the answer.
 ## 21
-Test your memory. That is, cover the right column and answer.
+Work each one out before reading the answer. That is, cover the right column with your hand.
 |Question|Answer|
-|What does localhost mean in a container?|The container itself|
-|What is a veth pair?|A virtual cable with two ends|
-|What must a published app listen on?|A reachable address, not only localhost|
-|What is the default pod policy?|Allow all|
-|Why lower the MTU with VXLAN?|The wrapper needs room|
-|What does a service give?|A stable name and address|
-If one answer was hard, reread step 4. In other words, draw the path from a container to the Internet and label each part.
-As a practice task, run two containers on a user-defined network, ping one by name from the other and then remove it from the network.
-Predict the result before you try it.
+|What is 11000000 in decimal?|192|
+|What mask matches /26?|255.255.255.192|
+|Broadcast address of 10.0.0.64/26?|10.0.0.127|
+|Usable hosts in a /28?|14|
+|Which block does 127.0.0.1 belong to?|Loopback, 127.0.0.0/8|
+|What does /32 mean?|Exactly one address|
+If one answer was hard, reread step 4. In other words, write the octet places again and repeat the AND operation on paper.
+As a final exercise, find your own computer's address and mask. Work out the network, the broadcast and the number of usable hosts, then confirm with the script from step 12.
+Finally, ping your gateway and think about why the packet did not need a router to reach it.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
-- [1] N. Poulton, Docker Deep Dive, latest edition.
-- [2] M. Kerrisk, Linux manual pages: network_namespaces(7), veth(4), bridge(8).
-- [3] Docker documentation, Networking overview and Packet filtering and firewalls.
-- [4] Kubernetes documentation, Services, Load Balancing and Networking.
-- [5] M. Mahalingam and others, RFC 7348, Virtual eXtensible Local Area Network (VXLAN), 2014.
-- [6] M. Lukša, Kubernetes in Action, 2nd edition, Manning.
-- [7] Linux manual page network_namespaces(7) (official documentation), https://man7.org/linux/man-pages/man7/network_namespaces.7.html
-- [8] NIST CSRC glossary, https://csrc.nist.gov/glossary/term/container
-- [9] istio.io, https://istio.io/latest/about/service-mesh/
+- [1] J. Kurose and K. Ross, Computer Networking: A Top-Down Approach, 8th edition, Pearson, chapter 4.
+- [2] A. S. Tanenbaum and D. Wetherall, Computer Networks, 5th edition, Pearson, 2011, chapter 5.
+- [3] RFC 791, Internet Protocol, 1981.
+- [4] RFC 1918, Address Allocation for Private Internets, 1996.
+- [5] RFC 4632, Classless Inter-domain Routing (CIDR), 2006.
+- [6] Amazon Web Services, VPC User Guide, subnet CIDR blocks.
+- [7] RFC 3021, Using 31-Bit Prefixes on IPv4 Point-to-Point Links, 2000.
+- [8] RFC 6598, IANA-Reserved IPv4 Prefix for Shared Address Space, 2012.
+- [9] RFC 950, Internet Standard Subnetting Procedure, 1985.
+- [10] RFC 950, https://www.rfc-editor.org/rfc/rfc950
+- [11] RFC 1983, https://www.rfc-editor.org/rfc/rfc1983
+- [12] Udemy course, Introduction to Computer Networks for Non-Techies, sections on IPv4 addresses, binary math and subnetting.
+- [13] RFC 1122, https://www.rfc-editor.org/rfc/rfc1122
+- [14] Wikipedia, https://en.wikipedia.org/wiki/Default_gateway
+- [15] Wikipedia, https://en.wikipedia.org/wiki/Classful_network
+- [16] Wikipedia, https://en.wikipedia.org/wiki/Network_address
+- [17] Wikipedia, https://en.wikipedia.org/wiki/Broadcast_address
+- [18] Wikipedia, https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing
