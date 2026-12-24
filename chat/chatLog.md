@@ -6840,3 +6840,10 @@ This file records the chronological session log of all user requests, architectu
 **Agentic log:** Read the whole note, wrote 22 story scripts (`engine/scripts/gdocs_notes/slides/story/n021_s01.py` to `n021_s22.py`), built the decks, checked overflow (0) and the rules gate (22/22), uploaded them to `Slides - 0.2.1 TCP in Depth` and added a preview and play link under each section heading; all 22 pictures, links and lines verified.
 
 **Agent response:** Note 0.2.1 is complete; next is DNS.
+
+
+## 2026-12-25: note 0.18 DNS slides, and a cybersecurity question
+
+- User asked: can cybersecurity be a topic for system design?
+- Answer: yes for the parts that shape a system (login and permissions, encryption, rate limiting, DDoS protection, secrets, threat modeling); pentesting, malware analysis and forensics are a separate field. 0.27 Security is already a Yes note.
+- Note 0.18 DNS: 22 story decks published in "Slides - 0.18 DNS", previews and play links added under all 22 sections and checked.
