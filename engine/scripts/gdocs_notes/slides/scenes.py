@@ -188,6 +188,11 @@ def encapsulation(d, title, caps):
             parcel(rows[layer] + 0.05, count, trailer)
 
 
+def low(layer):
+    """Height of the path line: under the words of a layer box, never through them."""
+    return 1.2 + (7 - layer) * 0.61 + 0.54
+
+
 def path(d, title, caps, marked=False):
     devices = [("PC", 7), ("Switch 1", 2), ("Router", 3), ("Switch 2", 2), ("Web server", 7)]
     route = [(0, 7, "The browser asks for the page at layer 7."), (0, 4, "Going down: a transport header with the port."),
@@ -213,9 +218,9 @@ def path(d, title, caps, marked=False):
             d.box(x, 5.55, 2.0, 0.45, name, DIM if i == device else PANEL, TEXT, 16, True)
         for a, b in zip(trail, trail[1:]):
             (i, n), (j, m) = a, b
-            d.arrow(2.5 + i * 2.55, 1.5 + (7 - n) * 0.61, 2.5 + j * 2.55, 1.5 + (7 - m) * 0.61, WARN, 1.75, head=False)
-        d.dot(2.5 + device * 2.55, 1.5 + (7 - layer) * 0.61, str(route.index((device, layer, note)) + 1) if marked else "",
-              WARN, 0.4, size=11)
+            d.arrow(2.5 + i * 2.55, low(n), 2.5 + j * 2.55, low(m), WARN, 1.75, head=False)
+        d.dot(2.5 + device * 2.55, low(layer), str(route.index((device, layer, note)) + 1) if marked else "",
+              WARN, 0.3, size=11)
 
 
 def path_marked(d, title, caps):

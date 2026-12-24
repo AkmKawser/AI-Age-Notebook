@@ -257,6 +257,11 @@ def table(d, title, head, rows):
     longest = [max(len(r[c]) for r in [head] + rows) for c in range(len(head))]
     weights = [min(max(n, 9), 60) for n in longest]
     widths = [12.43 * w / sum(weights) for w in weights]
+    # no column narrower than its longest word; wider columns give up the difference
+    least = [max(len(w) for r in [head] + rows for w in r[c].split() or [""]) * 0.15 + 0.3 for c in range(len(head))]
+    short = sum(max(m - w, 0) for w, m in zip(widths, least))
+    spare = sum(max(w - m, 0) for w, m in zip(widths, least))
+    widths = [m if w < m else w - short * (w - m) / spare for w, m in zip(widths, least)]
     for start in range(0, len(rows), 6):
         page = rows[start:start + 6]
         rh = min(0.95, 4.3 / len(page))

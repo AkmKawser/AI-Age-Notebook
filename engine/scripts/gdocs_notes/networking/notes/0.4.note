@@ -422,6 +422,7 @@ What it uses: three kinds of signal, several parts and a few simple devices [10]
 |Electricity|Twisted pair copper cable|
 |Light (photons)|Fiber optic cable|
 |Radio waves|The air, for example Wi-Fi|
+
 |Physical part or device|What it is|
 |Cables, jacks and patch panels|The wires, the sockets they go into, and the board where many sockets come together|
 |Physical topology|The shape of the connections, such as a star, a mesh or a ring|
