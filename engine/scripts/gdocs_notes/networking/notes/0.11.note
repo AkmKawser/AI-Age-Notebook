@@ -228,7 +228,7 @@ It saves no public addresses, because every mapped machine still uses up one of 
   how: Match the rows across the two columns.
   desc: The left column holds private addresses. The right column holds public ones. First, each row is one pair. Second, two servers need two public addresses. Without it: the saving would be assumed where there is none. Takeaway: static NAT hides, it does not save.
 ### Dynamic NAT
-Definition of address binding (RFC 2663, section 3.1.1): "Address binding is fixed with static address assignments and is dynamic at session startup time with dynamic address assignments." [15]
+Definition of address binding (RFC 2663, section 3.2.1): "Address binding is fixed with static address assignments and is dynamic at session startup time with dynamic address assignments." [15]
 That is, with the dynamic kind, the pair is chosen at the moment a machine starts talking.
 In simple words: a small car park where you get whichever space is free.
 Its job: it lends public addresses from a pool to inside machines on demand.
