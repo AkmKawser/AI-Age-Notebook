@@ -4,7 +4,7 @@ SUB: Networking, Beginner to intermediate. How a name becomes an address, and ho
 In real life: DNS is software running on many servers around the world. Your computer also has a small resolver program that asks them [1].
 People remember names, and machines use numbers. That is, you type a name such as example.com, but a packet needs an IP address.
 The first networks kept one file that listed every name and address, and every computer copied it. For example, adding one machine meant editing the file and sending it to everyone. In other words, the list could not keep up with growth.
-The second problem is change. A service moves to a new server, and every user must learn the new address without doing anything.
+The second problem is change. A service moves to a new server, and users should reach it without learning a new address.
 The third problem is scale. By this I mean that billions of lookups happen each day, so no single server can answer them all.
 DNS, the Domain Name System, solves this with a shared, layered and cached directory. Each owner keeps the records for its own names, and others remember answers for a while.
 ==DNS is a distributed, cached directory that turns names into records.== That is, many servers each hold a part, and copies of answers are kept near the asker.

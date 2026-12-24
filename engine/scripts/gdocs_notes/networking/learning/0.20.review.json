@@ -1,0 +1,77 @@
+{
+ "note": "774eb5455b18c47caf7d12d5b0644ff710306e81bc206896488cf4e4267b279a",
+ "date": "2026-12-24",
+ "reviewer": "Claude (beginner reviewer)",
+ "answers": [
+  {
+   "term": "TLS",
+   "ok": true,
+   "answer": "It hides the data (secrecy), detects changes (integrity) and proves who is on the other end (identity)."
+  },
+  {
+   "term": "HTTPS",
+   "ok": true,
+   "answer": "HTTPS is ordinary HTTP carried inside TLS. People on the path see only scrambled bytes, changes are detected and the server must prove its name."
+  },
+  {
+   "term": "Handshake",
+   "ok": true,
+   "answer": "The client sends the methods it supports, its part of a key exchange and the site name. The server replies with its part, its certificate and a signature. Both compute the same secret, the client checks the certificate, and then fast symmetric encryption carries the data."
+  },
+  {
+   "term": "Certificate",
+   "ok": true,
+   "answer": "It links a site name to a public key, with start and end dates. A certificate authority signs it."
+  },
+  {
+   "term": "Certificate authority",
+   "ok": true,
+   "answer": "An organisation that checks who controls a name and then signs a statement about it. Devices trust a fixed list of them."
+  },
+  {
+   "term": "Chain of trust",
+   "ok": true,
+   "answer": "The site certificate is signed by an intermediate, which is signed by a root already on the device. The server must send the intermediate, and the browser checks each signature."
+  },
+  {
+   "term": "Trust store",
+   "ok": true,
+   "answer": "The list of certificate authorities (trusted roots) that the device or browser already trusts."
+  },
+  {
+   "term": "Private key",
+   "ok": true,
+   "answer": "Only the server holds it. If it leaks, someone can pretend to be the site, so the certificate should be revoked and reissued and the key rotated."
+  },
+  {
+   "term": "Symmetric key",
+   "ok": true,
+   "answer": "A key shared by both sides that locks and unlocks. It is fast, protects all the data and is new for each connection."
+  },
+  {
+   "term": "Forward secrecy",
+   "ok": true,
+   "answer": "A stolen server key does not open past traffic, because each connection used its own temporary secret that was thrown away."
+  },
+  {
+   "term": "SNI",
+   "ok": true,
+   "answer": "So that a server hosting many sites can pick the right certificate."
+  },
+  {
+   "term": "mTLS",
+   "ok": true,
+   "answer": "Both sides show certificates and prove who they are. It is used mainly between services."
+  },
+  {
+   "term": "0-RTT",
+   "ok": true,
+   "answer": "A returning visitor sends data in the first message without waiting. An attacker can capture and replay it, so only requests safe to repeat should be sent this way."
+  },
+  {
+   "term": "HSTS",
+   "ok": true,
+   "answer": "A header telling the browser to refuse plain connections to that site for a set time and use HTTPS only."
+  }
+ ]
+}

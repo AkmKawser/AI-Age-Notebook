@@ -1,0 +1,67 @@
+{
+ "note": "c696ae701bb8375e20e01e4f06368d47657c07a9f178cce6cae31d0f95d7bb76",
+ "date": "2026-12-24",
+ "reviewer": "Claude (beginner reviewer)",
+ "answers": [
+  {
+   "term": "Reverse proxy",
+   "ok": true,
+   "answer": "It acts for servers: it stands in front of them, takes the client's connection, connects to a server behind it and passes the reply back."
+  },
+  {
+   "term": "Forward proxy",
+   "ok": true,
+   "answer": "It acts for clients (people), e.g. an office filtering and logging staff traffic."
+  },
+  {
+   "term": "Load balancer",
+   "ok": true,
+   "answer": "It receives requests at one address and picks a healthy server for each request or connection, sharing the work."
+  },
+  {
+   "term": "Layer 4",
+   "ok": true,
+   "answer": "It sees addresses and ports only; it cannot see the request, such as which page was asked for."
+  },
+  {
+   "term": "Layer 7",
+   "ok": true,
+   "answer": "It reads the request and can choose by host, path or header."
+  },
+  {
+   "term": "Round robin",
+   "ok": true,
+   "answer": "The servers take turns, one request to each in order."
+  },
+  {
+   "term": "Least connections",
+   "ok": true,
+   "answer": "When requests take very different lengths of time, because it picks the server with the fewest open connections now."
+  },
+  {
+   "term": "Consistent hashing",
+   "ok": true,
+   "answer": "The same key, such as a user, keeps going to the same server; adding a server moves only a small share of keys."
+  },
+  {
+   "term": "Health check",
+   "ok": true,
+   "answer": "A small repeated test of each server, such as asking for /health. Without it the balancer keeps sending requests to a dead server."
+  },
+  {
+   "term": "Sticky session",
+   "ok": true,
+   "answer": "It keeps one user on one server, which helps if the login is in that server's memory. The price is uneven load and a lost login on restart."
+  },
+  {
+   "term": "Buffer",
+   "ok": true,
+   "answer": "Memory in the proxy holding bytes not yet taken by the other side. It lets a fast server finish early instead of waiting for a slow client."
+  },
+  {
+   "term": "Backpressure",
+   "ok": true,
+   "answer": "The proxy stops reading, its receive window closes, and the server must pause until space appears."
+  }
+ ]
+}
