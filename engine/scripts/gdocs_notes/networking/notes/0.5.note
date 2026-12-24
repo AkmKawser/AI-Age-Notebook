@@ -494,7 +494,7 @@ In simple words: different shapes glued together.
 Its job: to use the strong shape where it matters and the cheap one elsewhere. Most real networks are hybrid [11].
 How data moves: from a device in an outer star to the centre switch, across the core mesh and out into another star.
 What it uses: switches in the core with several links, and one cable per end device outside.
-Example: a partial mesh in the core with stars outward; small businesses usually have mesh plus star, and large enterprises, data centres and providers add rings. In a different lab, built in the Cisco Packet Tracer simulator, two servers with only two NICs each and two switches allow only a partial mesh, because a full mesh needs a third card. A 24-port switch with two desktops and two laptops, joined to both mesh switches, makes the hybrid.
+Example: a partial mesh in the core with stars outward; small businesses usually have mesh plus star, and large enterprises, data centres and providers add rings. A different lab uses the Cisco Packet Tracer simulator. There, two servers with only two NICs each and two switches allow only a partial mesh, because a full mesh needs a third card. A 24-port switch with two desktops and two laptops, joined to both mesh switches, makes the hybrid.
 Without it: you would have to choose between a costly mesh everywhere and a fragile star everywhere.
 @photo p16 | A real rack server in a data centre, part of a mixed network
   rack1u
