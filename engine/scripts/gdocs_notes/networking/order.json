@@ -5,7 +5,7 @@
 {"new": "0.4", "title": "Layered Models: OSI, TCP/IP, Encapsulation and Headers", "old": ["0.0.4", "0.7"], "merged": true},
 {"new": "0.5", "title": "Network Devices and Topologies", "old": ["0.0.5"]},
 {"new": "0.6", "title": "Data Link Layer: Ethernet, MAC Addresses, Switching and VLANs", "old": ["0.0.6"]},
-{"new": "0.7", "title": "Wireless and Mobile Networking: Wi-Fi, 4G and 5G", "old": ["0.0.7"]},
+{"new": "0.7", "title": "Wireless and Mobile Networking: Wi-Fi, IoT, 4G and 5G", "old": ["0.0.7"]},
 {"new": "0.8", "title": "IPv4 Addressing: Subnet Masks, CIDR and Subnetting", "old": ["0.0.8"]},
 {"new": "0.9", "title": "The IP Packet: Header, TTL, Fragmentation and MTU", "old": ["0.0.11"]},
 {"new": "0.10", "title": "IP Support Protocols: DHCP, ARP, ICMP, Ping and Traceroute", "old": ["0.0.9"]},

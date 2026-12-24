@@ -6689,3 +6689,9 @@ This file records the chronological session log of all user requests, architectu
 ## 2026-12-24 — System Design column in the Master Index
 - User asked: add a column to the Master Index saying whether each topic is discussed in system design, in the Google Doc and the local copy.
 - Done: column "System Design?" added (286 rows: 174 Yes, 112 Domain-specific); no topic removed. Rule 123 added; check_index_sync reports an empty value.
+
+### 2026-12-24, Claude: note 0.7 published (autonomous run while the user was away)
+
+- **User request:** "complete everything that is required. I will sleep for the next 2 hours. Do not disturb me, and you keep doing what you are supposed to do."
+- **Actions:** finished note 0.7 Wireless and Mobile Networking (21 part sections, 71 pictures). A second AI reviewed it as a beginner: 157 of 157 points passed, gate passed. Published as https://docs.google.com/document/d/1M5mrHzuERFPo29dbiGd9vAmW2eLAl1IYSW0Os_CerBg/edit, relinked the Master Index row, refreshed the local index copy, moved the old 0.0.7 doc to .trash and deleted it, removed notes/0.0.7.note. Marked Rule 123 as reviewed in the gate and added icon rules.
+- **Next:** 0.8 IPv4 Addressing in the same format.
