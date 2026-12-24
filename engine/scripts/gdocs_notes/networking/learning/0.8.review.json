@@ -1,0 +1,382 @@
+{
+ "note": "d90d1848c7b975f359381bcf36dffa0ef19b11a695d8690bc98372fa44d62974",
+ "date": "2026-12-24",
+ "reviewer": "beginner reviewer (Claude)",
+ "answers": [
+  {
+   "term": "IPv4 address",
+   "ok": true,
+   "answer": "The number that identifies a network interface; 32 bits written as four decimal octets."
+  },
+  {
+   "term": "Octet and binary",
+   "ok": true,
+   "answer": "Go through the places 128,64,32,16,8,4,2,1: if the value left is at least the place, write 1 and subtract, else write 0."
+  },
+  {
+   "term": "Network portion and host portion",
+   "ok": true,
+   "answer": "Routers use the network portion (the left bits); the host portion picks the device on the local link."
+  },
+  {
+   "term": "Subnet mask",
+   "ok": true,
+   "answer": "The network bits: ones for network, zeros for host."
+  },
+  {
+   "term": "CIDR notation",
+   "ok": true,
+   "answer": "The first 26 bits are the network (mask 255.255.255.192), 64 addresses, 62 usable."
+  },
+  {
+   "term": "Default gateway",
+   "ok": true,
+   "answer": "When the destination is outside its own block."
+  },
+  {
+   "term": "Address class",
+   "ok": true,
+   "answer": "By first number: A 1-126, B 128-191, C 192-223."
+  },
+  {
+   "term": "Network address",
+   "ok": true,
+   "answer": "Set all host bits to 0, the same as AND with the mask."
+  },
+  {
+   "term": "Broadcast address",
+   "ok": true,
+   "answer": "Last address of a block, all host bits 1, reaches every host in the subnet."
+  },
+  {
+   "term": "Usable hosts",
+   "ok": true,
+   "answer": "2 to the power of host bits, minus 2."
+  },
+  {
+   "term": "Public address",
+   "ok": true,
+   "answer": "It is unique in the whole world, so anyone on the internet can send to it."
+  },
+  {
+   "term": "Private address",
+   "ok": true,
+   "answer": "10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16."
+  },
+  {
+   "term": "Loopback address",
+   "ok": true,
+   "answer": "It means this same machine; used to test its TCP/IP software and local servers."
+  },
+  {
+   "term": "Subnet",
+   "ok": true,
+   "answer": "Less waste, route summarisation and separating groups for security."
+  },
+  {
+   "term": "Borrowed bits",
+   "ok": true,
+   "answer": "x borrowed bits give 2^x subnets, each with 2^y-2 hosts for y host bits left."
+  },
+  {
+   "term": "FLSM",
+   "ok": true,
+   "answer": "Every subnet of a block uses the same mask, giving equal pieces."
+  },
+  {
+   "term": "VLSM",
+   "ok": true,
+   "answer": "Subnets of one block use different masks so each fits its group."
+  },
+  {
+   "term": "NAT",
+   "ok": true,
+   "answer": "Replaces a private address with a public one as the packet leaves."
+  },
+  {
+   "term": "PAT",
+   "ok": true,
+   "answer": "Uses port numbers so many devices share one public address."
+  },
+  {
+   "term": "IPv6",
+   "ok": true,
+   "answer": "Running IPv4 and IPv6 side by side."
+  },
+  {
+   "term": "SOHO",
+   "ok": true,
+   "answer": "The simple router of a small office or home, which does NAT and PAT for it."
+  },
+  {
+   "term": "Ping",
+   "ok": true,
+   "answer": "Whether a target answers a test message."
+  },
+  {
+   "term": "Longest prefix match",
+   "ok": true,
+   "answer": "The route with the most network bits."
+  },
+  {
+   "term": "ipconfig",
+   "ok": true,
+   "answer": "ipconfig or ipconfig /all on Windows; ifconfig (or ip addr) on Linux and Mac."
+  },
+  {
+   "term": "Alignment",
+   "ok": true,
+   "answer": "Only on a multiple of its own size."
+  },
+  {
+   "term": "S1",
+   "ok": true,
+   "answer": "Yes, section 7 says so and covers them."
+  },
+  {
+   "term": "S2",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S3",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S4",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S5",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S6",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S7",
+   "ok": true,
+   "answer": "Yes, all six conversions are given."
+  },
+  {
+   "term": "S8",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S9",
+   "ok": true,
+   "answer": "Yes, with the 202 example."
+  },
+  {
+   "term": "S10",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S11",
+   "ok": true,
+   "answer": "Yes, ranges 224-239 and 240-255, not for ordinary hosts (their purpose is not said)."
+  },
+  {
+   "term": "S12",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S13",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S14",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S15",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S16",
+   "ok": true,
+   "answer": "Yes, Diagram 28 lists them to 4096."
+  },
+  {
+   "term": "S17",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S18",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S19",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S20",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S21",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S22",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S23",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S24",
+   "ok": true,
+   "answer": "Yes, Diagrams 31 and 33."
+  },
+  {
+   "term": "S25",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S26",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S27",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S28",
+   "ok": true,
+   "answer": "Yes, Lab A."
+  },
+  {
+   "term": "S29",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S30",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S31",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S32",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S33",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S34",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S35",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S36",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S37",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S38",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S39",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S40",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S41",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S42",
+   "ok": true,
+   "answer": "Yes: powers of two in Diagram 28 and a table of class C masks from /24 to /30 in the Borrowed bits part."
+  },
+  {
+   "term": "S43",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S44",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S45",
+   "ok": true,
+   "answer": "Yes, Lab B says a router would be needed between them."
+  },
+  {
+   "term": "S46",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S47",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S48",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S49",
+   "ok": true,
+   "answer": "Yes."
+  },
+  {
+   "term": "S50",
+   "ok": true,
+   "answer": "Yes."
+  }
+ ]
+}
