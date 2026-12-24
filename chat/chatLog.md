@@ -6628,3 +6628,11 @@ This file records the chronological session log of all user requests, architectu
 **Agentic log:** Wrote 10 merged notes (0.4, 0.11, 0.17, 0.18, 0.20, 0.23, 0.27, 0.28, 0.29, 0.30). Put the course section on the OSI model into 0.4 in own words, with the diagrams redrawn and credited. All 10 passed the gate and the beginner review (Rule 118). Uploaded them, relinked the 10 Master Outline rows, moved 22 old copies to .trash and then Drive trash. Kept "0.2.3 Socket Programming" because it has a yellow highlight its source does not have, so it may be the user's own mark.
 
 **Agent response:** Done. Still open: the decision on the kept 0.2.3 copy, new numbers inside the other 28 notes and their titles, and the Networking overview catalog.
+
+## 2026-12-24 — Rule 119: official definitions in all networking notes
+
+**User instruction (Bengali):** whenever a concept is defined, it must be the official definition, then an explanation of it, then the plain teaching wording; add this to the universal rules for content writing and update every networking note. Also asked whether the networking master index is updated.
+
+**Agentic log:** Added Rule 119 and its gate check. Added `networking/definitions.py` and inserted definition blocks and references into the note sources and in place into all 38 live documents. Checked the doubtful quotes against the live pages: completed a cut-off 802.1X sentence and replaced the round-trip delay line with the definition in RFC 2681 section 2.4. Found that the merged NAT note had overwritten the Data Centre source `notes/0.11.note`; restored it from git as `notes/0.34.note`. Official quotes are now exempt from the 30-word sentence limit.
+
+**Agent response:** Done in the 38 documents. Still open: the Networking overview document is out of date; the beginner reviews (Rule 118) are stale for edited notes.
