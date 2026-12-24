@@ -6885,3 +6885,4 @@ This file records the chronological session log of all user requests, architectu
 - Asked: make a Google Doc "System Design Resources" with the links from ashishps1/awesome-system-design-resources.
 - Built the .docx (141 links in 19 tables). Upload is waiting: the rules gate stops it because rules_checklist.py has no entry for Rule 126.
 - Added the Rule 126 line to rules_checklist.py (user approved), passed the gate and uploaded the Google Doc "System Design Resources" to the System Design folder.
+- User corrected: wanted GitHub repository links about system design, not only the links inside one repository. Searched GitHub, kept 702 repositories with 20+ stars after keyword filtering, rebuilt the doc "System Design Resources" (repositories first, earlier 141 links after), and moved the old copy to trash.
