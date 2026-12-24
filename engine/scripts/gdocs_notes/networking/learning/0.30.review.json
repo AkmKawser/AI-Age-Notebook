@@ -1,0 +1,67 @@
+{
+ "note": "b376a361ac654b7027d8da41ab1a04c626646e6b2e4950feff14098c158f62b3",
+ "date": "2026-12-24",
+ "reviewer": "Claude (beginner reviewer)",
+ "answers": [
+  {
+   "term": "Symptom",
+   "ok": true,
+   "answer": "What is seen, stated as facts, not opinions. Write the user's words first, then what fails, where and since when, e.g. 'the shop page does not load on two laptops since 09:10'."
+  },
+  {
+   "term": "Scope",
+   "ok": true,
+   "answer": "Who and what is affected decides where to look: one user points to their device, one site to its link, everyone to the service. Testing first may mean testing the wrong thing."
+  },
+  {
+   "term": "Recent change",
+   "ok": true,
+   "answer": "Recent changes are among the most common sources of faults, such as a new version, new rule, expired certificate or moved cable."
+  },
+  {
+   "term": "Isolation",
+   "ok": true,
+   "answer": "Test the layers one by one, bottom up (link, address, route, name, port, application) or top down, until one part is left."
+  },
+  {
+   "term": "Halving",
+   "ok": true,
+   "answer": "Test the middle of the path and keep the half that still fails, then repeat. Each test discards half, so eight parts need three tests."
+  },
+  {
+   "term": "Hypothesis",
+   "ok": true,
+   "answer": "It is one idea a test can prove wrong: say what you would see if true, look, and if not seen drop it and write that down."
+  },
+  {
+   "term": "Root cause",
+   "ok": true,
+   "answer": "The symptom is what is seen (page fails); the root cause is the reason that must change so it does not return (expired certificate, or the missing renewal reminder)."
+  },
+  {
+   "term": "Workaround",
+   "ok": true,
+   "answer": "It helps users for now, e.g. another server, but does not remove the cause, so the incident stays open."
+  },
+  {
+   "term": "Rollback",
+   "ok": true,
+   "answer": "Undoing a change. Prepare it before changing anything."
+  },
+  {
+   "term": "Verify",
+   "ok": true,
+   "answer": "From the user's side: the person who reported the fault should see it working."
+  },
+  {
+   "term": "Idle timeout",
+   "ok": true,
+   "answer": "After that quiet time a device on the path removes the connection's table entry, often without telling either end; the next packet gets a reset or silence."
+  },
+  {
+   "term": "Keep-alive",
+   "ok": true,
+   "answer": "A tiny packet sent on a quiet connection, answered by the other side; devices on the way see traffic and restart their timers. The interval must be shorter than the shortest idle timeout."
+  }
+ ]
+}
