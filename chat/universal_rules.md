@@ -1648,3 +1648,12 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 - **Existing notes** of `Domain-specific` topics stay as they are; do not delete them.
 - **Exception**: the user names a `Domain-specific` topic and asks for its note.
 - This rule overrides any older rule that asks for a note on every topic.
+
+### Rule 125: Every note has an animated Google Slides deck (Category E, added 2026-12-24)
+
+- **Directive (set by the user)**: Google Slides is the official place for animation. Each note gets one detailed, professional deck; the user presses Next and watches the whole lecture move. Everything in the note appears in the deck.
+- **Animation**: one slide per step (Slides has no animation API). What does not change stays in the same place.
+- **Location**: in the Drive folder that holds the note, a folder `Slides - <note name>`; inside it the deck, named exactly like the note.
+- **Link**: the deck link is at the very top of the note Doc.
+- **Token-efficient, never at the cost of quality**: build the deck with `engine/scripts/gdocs_notes/slides/note_deck.py`, which reads the `.note` source. Never type slide content by hand. A new kind of animation is added once, as a function in `scenes.py`, and reused.
+- **Check before upload**: run `slides/check_deck.ps1` (zero text overflow) and look at every contact sheet: no overlap, no cut or broken word, no line through text.

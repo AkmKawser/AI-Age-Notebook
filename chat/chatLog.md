@@ -6757,3 +6757,9 @@ This file records the chronological session log of all user requests, architectu
 **Agentic Log**: Added Rule 124 to chat/universal_rules.md and saved the preference.
 
 **Agent Response**: All topics stay in the index; only Yes topics get notes.
+
+**User Request / Prompt** (Bengali): Google Slides is now official. Make a detailed animated deck for note 0.4; the link goes at the top of the note; the deck sits in a folder "Slides - <note name>" beside the note, under the same name. Make it token-efficient with no loss of quality.
+
+**Agentic Log**: Built a deck generator (engine/scripts/gdocs_notes/slides) and a 770-slide deck for 0.4, checked it, created the Drive folder, added Rule 125. The Rules gate blocks non-.docx uploads, so the deck is not uploaded yet.
+
+**Agent Response**: Deck file sent; asked for approval to add a deck check to the gate.
