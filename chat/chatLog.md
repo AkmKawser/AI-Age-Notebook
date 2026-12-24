@@ -6695,3 +6695,9 @@ This file records the chronological session log of all user requests, architectu
 - **User request:** "complete everything that is required. I will sleep for the next 2 hours. Do not disturb me, and you keep doing what you are supposed to do."
 - **Actions:** finished note 0.7 Wireless and Mobile Networking (21 part sections, 71 pictures). A second AI reviewed it as a beginner: 157 of 157 points passed, gate passed. Published as https://docs.google.com/document/d/1M5mrHzuERFPo29dbiGd9vAmW2eLAl1IYSW0Os_CerBg/edit, relinked the Master Index row, refreshed the local index copy, moved the old 0.0.7 doc to .trash and deleted it, removed notes/0.0.7.note. Marked Rule 123 as reviewed in the gate and added icon rules.
 - **Next:** 0.8 IPv4 Addressing in the same format.
+
+### 2026-12-24, Claude: note 0.8 published
+
+- **User request:** continue the autonomous run after the usage limit reset.
+- **Actions:** finished note 0.8 IPv4 Addressing (17 part sections, 50 pictures). A second AI reviewed it as a beginner: the first pass found one unmet point and several unclear lines, all fixed; the second pass answered 75 of 75. Gate passed. Published as https://docs.google.com/document/d/15GYmXtmLumneqsLmp1joXQfvHr6C0NUmKFK09MgsSAs/edit, relinked the Master Index row, refreshed the local index copy, moved the old 0.0.8 doc to .trash and deleted it, removed notes/0.0.8.note.
+- **Next:** 0.9 The IP Packet in the same format.
