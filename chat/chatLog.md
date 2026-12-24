@@ -6884,3 +6884,4 @@ This file records the chronological session log of all user requests, architectu
 ## 2026-12-25 System Design Resources page (claude)
 - Asked: make a Google Doc "System Design Resources" with the links from ashishps1/awesome-system-design-resources.
 - Built the .docx (141 links in 19 tables). Upload is waiting: the rules gate stops it because rules_checklist.py has no entry for Rule 126.
+- Added the Rule 126 line to rules_checklist.py (user approved), passed the gate and uploaded the Google Doc "System Design Resources" to the System Design folder.
