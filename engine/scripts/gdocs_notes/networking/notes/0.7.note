@@ -173,7 +173,7 @@ A wireless LAN therefore expands a wired network. In a typical home, the line fr
 To reach the internet or another network, a router must also be connected. An access point alone only extends the local network [12].
 Most people know the traditional wireless LAN: one access point serving many devices, at home or in a coffee shop.
 The other kind is a point-to-point wireless link: two antennas facing each other join two buildings where a cable is not practical [12].
-The course's author gives a real case: two buildings about 20 feet apart, across an alley full of cars, were joined by a point-to-point link because that was the cheapest practical way [12].
+The course's author gives a real case: two buildings about 20 feet apart, across an alley full of cars, needed joining. A point-to-point link was the cheapest practical way [12].
 Point-to-point is the name for a wireless link that joins exactly two places. It is used between buildings where laying a cable is difficult or costly, for example across a road or a car park.
 @photo k01p | A real wireless access point
   ap
@@ -307,7 +307,7 @@ In simple words: a lane set aside on the radio road.
 Its job: it gives Wi-Fi a range of frequencies to work in: 2.4, 5 or 6 GHz.
 How it works: a signal that vibrates slowly has a low frequency; one that vibrates quickly has a high frequency. Low frequencies travel further; high ones carry more [12].
 Where you meet it: in your router's settings, often as separate 2.4 and 5 GHz networks.
-Example: the course lists AM radio at 10 MHz, FM radio at 100 MHz, a microwave oven at 2.4 GHz, wireless security cameras at 5 GHz and satellite communication at 6 GHz [12].
+Example: the course lists AM radio at 10 MHz, FM radio at 100 MHz and a microwave oven at 2.4 GHz. It puts wireless security cameras at 5 GHz and satellite communication at 6 GHz [12].
 Without it: all radio users would share one heap and drown each other.
 One correction: ordinary AM broadcasting mostly uses the medium wave band, around 0.5 to 1.7 MHz, not 10 MHz [33].
 802.11 works at 2.4, 5 or 6 GHz, and other equipment on the same frequency can cause interference.
