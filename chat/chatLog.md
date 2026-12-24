@@ -6847,3 +6847,8 @@ This file records the chronological session log of all user requests, architectu
 - User asked: can cybersecurity be a topic for system design?
 - Answer: yes for the parts that shape a system (login and permissions, encryption, rate limiting, DDoS protection, secrets, threat modeling); pentesting, malware analysis and forensics are a separate field. 0.27 Security is already a Yes note.
 - Note 0.18 DNS: 22 story decks published in "Slides - 0.18 DNS", previews and play links added under all 22 sections and checked.
+
+
+## 2026-12-25: note 0.3.2 Application Protocols slides
+
+- 22 story decks published in "Slides - 0.3.2 Application Protocols", previews and play links added under all 22 sections and checked.
