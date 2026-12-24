@@ -37,7 +37,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 74, Rule 75, Rule 83 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71, Rule 111, Rule 113, Rule 116, Rule 122 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82, Rule 119, Rule 120, Rule 121, Rule 125 |
-| F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61, Rule 76, Rule 90 |
+| F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61, Rule 76, Rule 90, Rule 126 |
 | G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80, Rule 110, Rule 114, Rule 115, Rule 123, Rule 124 |
 
 | Rule | Title | Category |
@@ -142,6 +142,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 123 | Master Index `System Design?` column | G |
 | 124 | Index every topic, write notes only for system design topics | G |
 | 125 | Every note has an animated Google Slides deck | E |
+| 126 | One Drive folder per note, holding the note and its slides | F |
 
 ---
 
@@ -1121,7 +1122,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 123 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 124 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
@@ -1664,7 +1665,17 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 - **Directive (set by the user)**: Google Slides is the official place for animation. A 22-step note gets **one animation per section**, so 22 short decks. The user presses Next and has read the whole summary of that section.
 - **A summary in pictures, never a copy (updated 2026-12-24)**: do not put the note's paragraphs or tables on slides. Retell each section creatively with moving boxes, arrows, stories and very short labels.
 - **Animation**: one slide per step (Slides has no animation API). What does not change stays in the same place.
-- **Location**: in the Drive folder that holds the note, a folder `Slides - <note name>`; inside it the decks, named `<note name> - <two-digit section number> <section title>`.
+- **Location (updated 2026-12-25, Rule 126)**: inside the note's own folder, beside the note doc. No separate `Slides - ...` folder. Decks are named `<note name> - <two-digit section number> <section title>`.
 - **In the note**: directly under each section heading, a preview picture of its deck and a line `Play the animation for section N (press Next)`, both linked to the deck (`/present`). Google Docs cannot play a deck inside the page.
 - **Token-efficient, never at the cost of quality**: one small script per section in `engine/scripts/gdocs_notes/slides/story/`, drawing with `slide_lib.py`; model: `story/n04_s01.py`.
 - **Check before upload**: run `slides/check_deck.ps1` (zero text overflow) and look at every contact sheet: no overlap, no cut or broken word, no line through text. Then `watch_rules_gate.py check DECK.pptx --type deck`; the gate allows the upload only with that pass.
+
+### Rule 126: One Drive folder per note (Category F, added 2026-12-25)
+
+- **Directive (set by the user)**: every note has its own Drive folder, named exactly like the note (for example `0.4 Layered Models`). The note's Google Doc and its slideshows go directly inside it.
+- **Where the folder sits**: in the topic folder (for example the Networking folder), which then holds one folder per note.
+- **New note**: create its folder first, then create the doc and its decks inside it (account per Rule 95).
+- **Renaming**: if the user asks to rename a note, give the folder the same name.
+- **Moving**: a Drive move keeps the link, so moving a note into its folder breaks no link. Never edit a note's content to move it (Rules 21 and 32).
+- **Exception**: Project notes stay in their Project folder (Rule 99).
+- This replaces the `Slides - <note name>` folder of the first version of Rule 125, and, for where a doc sits, the flat layout of Rule 96.
