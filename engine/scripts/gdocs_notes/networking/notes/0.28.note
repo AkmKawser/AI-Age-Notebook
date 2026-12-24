@@ -99,8 +99,8 @@ Learn to read them in a timing report, because each one points to a different de
 Official definition of latency (NIST CSRC glossary, from CNSSI 4009-2022): "The delay in processing or in availability." [17]
 That is, it is waiting time, whether the wait is for work to be done or for something to become ready.
 In simple words: how long you wait before the answer starts to arrive.
-Official definition of round-trip delay (RFC 2681, introduction): "Type-P-Round-trip-Delay, will be introduced to measure a single observation of round-trip delay." [18]
-That is, it is measured one exchange at a time. Type-P stands for the kind of packet used in the test.
+Official definition of round-trip delay (RFC 2681, section 2.4): "Src sent the first bit of a Type-P packet to Dst at wire-time T, that Dst received that packet, then immediately sent a Type-P packet back to Src, and that Src received the last bit of that packet at wire-time T+dT." [18]
+That is, this is what it means to say the delay is dT: it runs from the first bit leaving the sender (Src) to the last bit of the reply coming back from the destination (Dst). Type-P is the kind of packet used, and wire-time is the moment on the cable.
 In simple words: the time to send a packet and get the reply back.
 Official definition of throughput (RFC 1242, section 3.17): "The maximum rate at which none of the offered frames are dropped by the device." [19]
 That is, this benchmarking meaning is the fastest rate a device handles with no loss.
