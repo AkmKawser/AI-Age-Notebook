@@ -6657,3 +6657,11 @@ This file records the chronological session log of all user requests, architectu
 ## 2026-12-24 — Beginner review results (automatic follow-up, no new user message)
 
 **Agentic log:** Recorded passing beginner reviews for 0.11, 0.17, 0.23, 0.27, 0.28, 0.29 and 0.30 (0.18 and 0.20 recorded earlier). 0.4 had two thin answers (CSMA/CA, modem); to be fixed with the proposed 0.4 rewrite. Other Networking notes have no learning list, so Rule 118 cannot pass for them yet.
+
+## 2026-12-24 — Rules 120-122, 0.4 OSI rewrite published
+
+**User instruction:** "Okay, please fix the 22 steps, okay, and upgrade the universal rules, also related files or scripts. First do that, then start writing." Then (Bengali): also make real-world images mandatory for every section, unless the concept has none.
+
+**Agentic log:** Added Rules 120 (one section per named part), 121 (every point of the user's source covered) and 122 (real-world photo per section), with checks in `note_learning.py` and tests. Rewrote step 7 of note 0.4 with a section for each of the seven layers, from all nine course MD files. Quality gate passed; a second AI reviewer passed all 154 entries after fixes. Uploaded as a new Google Doc (1K3ra23UqHnp_gYBtjIsT_pxufOkmdHxYGVFpqC0vL6g, 48 images), relinked it in the Master Outline, and moved the old copy through `.trash` to the Drive trash (it had no user edits or comments).
+
+**Agent response:** Reported the new link, what changed and what is still open: other notes have no learning list or `PARTS:` line; the local Master Outline `.docx` mirror was not re-exported; two sentences in 0.4 are still slightly unclear.
