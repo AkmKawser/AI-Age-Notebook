@@ -7874,6 +7874,16 @@
   },
   {
    "note": "0.7",
+   "key": "k04c",
+   "kind": "star",
+   "title": "Ad hoc links with no access point",
+   "data": [
+    "centre: Phone",
+    "leaves: Laptop (direct); Watch (direct); Tablet (direct)"
+   ]
+  },
+  {
+   "note": "0.7",
    "key": "k05a",
    "kind": "down",
    "title": "Sending one frame with CSMA/CA",
@@ -7937,10 +7947,10 @@
   {
    "note": "0.7",
    "key": "k08a",
-   "kind": "flow",
+   "kind": "down",
    "title": "The 802.11 editions in order",
    "data": [
-    "802.11 (1997) > a and b (1999) > g (2003) > n, Wi-Fi 4 > ac, Wi-Fi 5 > ax, Wi-Fi 6 > be, Wi-Fi 7"
+    "802.11 (1997) > 802.11a and b (1999) > 802.11g (2003) > 802.11n, Wi-Fi 4 > 802.11ac, Wi-Fi 5 > 802.11ax, Wi-Fi 6 > 802.11be, Wi-Fi 7"
    ]
   },
   {
@@ -7992,7 +8002,7 @@
    "kind": "down",
    "title": "The steps of a site survey",
    "data": [
-    "Study the blueprints > Walk the building > Measure with a survey tool > Read the heat map > Place units and choose channels"
+    "Study the blueprints > Walk the building > Measure with a survey tool > Read the heat map: green is good > Place units and choose channels"
    ]
   },
   {

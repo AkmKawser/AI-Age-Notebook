@@ -167,11 +167,13 @@ How it works: a cable joins it to a switch. It announces a network name, checks 
 Where you meet it: on ceilings in offices, in coffee shops and inside a home router. A SOHO (small office, home office) device combines an access point, a switch and a router.
 Example: a smart TV, a game console, a laptop, a desktop, a tablet and a phone at home all reach the wired side through one access point [12].
 Without it: wireless devices could not reach the wired network at all.
+Typical clients are TVs, game consoles, laptops, desktops, tablets and phones [12].
 A wireless LAN therefore expands a wired network. In a typical home, the line from your ISP (internet service provider) to the modem and wireless router is wired. Everything beyond the antennas is wireless [12].
 To reach the internet or another network, a router must also be connected. An access point alone only extends the local network [12].
 Most people know the traditional wireless LAN: one access point serving many devices, at home or in a coffee shop.
 The other kind is a point-to-point wireless link: two antennas facing each other join two buildings where a cable is not practical [12].
 The course's author gives a real case: two buildings about 20 feet apart, across an alley full of cars, were joined by a point-to-point link because that was the cheapest practical way [12].
+Point-to-point is the name for a wireless link that joins exactly two places. It is used between buildings where laying a cable is difficult or costly, for example across a road or a car park.
 @photo k01p | A real wireless access point
   ap
   how: Look for the flat box that would be fixed to a wall or ceiling.
@@ -251,6 +253,7 @@ How it works: there are three types [12]. IBSS (Independent Basic Service Set) h
 Where you meet it: in every Wi-Fi design, from a phone talking to a watch to a whole office.
 Example: people with laptops walk from the conference room to the cubicle area and stay on the same network, because both access points share one SSID [12].
 Without it: you could not say how a wireless network is built.
+ESS, several access points with one name, is the usual business design, because one access point lacks range for a whole building.
 IBSS is ad hoc mode: a peer-to-peer personal area network where devices communicate directly, with no access point. A laptop and a phone, or a watch and a phone, are examples.
 BSS uses a single access point. It is the most common setup, for example in a home office.
 ESS uses several access points with the same SSID, so users roam from one to another without noticing. Businesses use it because one access point lacks range.
@@ -267,6 +270,11 @@ No real-world object: a service set is a way of arranging devices, not a device 
   Access point 2 in the cubicle area > Switch
   how: Both access points lead to the same switch.
   desc: Two access points carry the same name. They join one switch, then a router and the Internet. First, a walking laptop changes access point. Second, the network stays the same. Without it: moving rooms would drop the connection. Takeaway: one name, wider coverage.
+@star k04c | Ad hoc links with no access point
+  centre: Phone
+  leaves: Laptop (direct); Watch (direct); Tablet (direct)
+  how: Start at the phone; every link is direct.
+  desc: The laptop, watch and tablet each talk to the phone. First, no access point is involved. Second, this is the IBSS design. Without it: ad hoc mode stays abstract. Takeaway: devices can talk directly.
 ### CSMA/CA
 Definition of CSMA/CA (Wikipedia, "Carrier-sense multiple access with collision avoidance"): "a link layer multiple access method in which carrier sensing is used. Under CSMA/CA, nodes attempt to avoid collisions by beginning transmission only after the channel is sensed to have no traffic." [16]
 That is, the letters mean carrier sense multiple access with collision avoidance: listen first, and try not to crash at all.
@@ -327,6 +335,7 @@ How it works: each network picks a channel. A channel has a width, called its ba
 Where you meet it: in the router's wireless settings, shown as a channel number or Auto.
 Example: on 2.4 GHz, three neighbours can sit on channels 1, 6 and 11 without overlapping.
 Without it: every network would use the same slice and all would slow down.
+A channel's width is its bandwidth, from 20 MHz up to 160 MHz and more, and a wider channel is faster.
 The 2.4 GHz band has 14 overlapping 20 MHz channels. The United States allows 1 to 11, most other countries also 12 and 13, and only Japan allows 14 [12].
 Only channels 1, 6 and 11 do not overlap.
 5 GHz has roughly 40 non-overlapping 20 MHz channels and 6 GHz up to 59. In North America, 24 are usable at 5 GHz and all 59 at 6 GHz. Rules differ by country.
@@ -353,6 +362,7 @@ How it works: a new edition adds a letter. The Wi-Fi Alliance also gave recent o
 Where you meet it: on the box of a router and in the details of your Wi-Fi connection.
 Example: a router labelled Wi-Fi 6 follows 802.11ax.
 Without it: one maker's laptop could not talk to another maker's access point.
+The current editions run from 802.11n to 802.11be and are also called Wi-Fi 4, 5, 6 and 7.
 The standard has been in use since 1997 and has been improved many times. 802.11a, b and g are legacy (old); you should not see them in production [12].
 The current ones are 802.11n to 802.11be. Wi-Fi 4 and Wi-Fi 5 are the most common; Wi-Fi 6 and 7 appear on newer equipment.
 Years: 802.11 in 1997, a and b in 1999, g in 2003, n in 2009, ac in 2014, ax in 2019 and 2021, be around 2024 to 2025.
@@ -362,9 +372,9 @@ Top rate per stream grew from 2 Mbps to 150 Mbps (n), 866 Mbps (ac), 1.2 Gbps (a
 With MIMO and bonding the totals reach 600 Mbps, 6.9 Gbps, 9.6 Gbps and 46 Gbps or more.
 Newer editions are backwards compatible: they still serve older devices on a shared band.
 No real-world object: a standard is a document of rules; the access point photo above shows equipment that follows it.
-@flow k08a | The 802.11 editions in order
-  802.11 (1997) > a and b (1999) > g (2003) > n, Wi-Fi 4 > ac, Wi-Fi 5 > ax, Wi-Fi 6 > be, Wi-Fi 7
-  how: Read from left to right in time order.
+@down k08a | The 802.11 editions in order
+  802.11 (1997) > 802.11a and b (1999) > 802.11g (2003) > 802.11n, Wi-Fi 4 > 802.11ac, Wi-Fi 5 > 802.11ax, Wi-Fi 6 > 802.11be, Wi-Fi 7
+  how: Read from top to bottom in time order.
   desc: The row shows each edition. First, the early ones are legacy. Second, the last four have Wi-Fi numbers. Without it: the letters seem random. Takeaway: later means faster.
 @layers k08b | The four current editions
   Wi-Fi 4 (n): 2.4 and 5 GHz; 600 Mbps
@@ -382,6 +392,7 @@ How it works: both ends need several antennas: the access point and the device's
 Where you meet it: in routers with several antenna rods and in laptop wireless cards.
 Example: with 802.11ac, one antenna gives about 866 Mbps and eight antennas up to 6.9 Gbps [12].
 Without it: each link would carry only one stream.
+MIMO stands for multiple input, multiple output, and it uses several antennas to send more data at once. Both the access point and the network card in the device need several antennas for it to work.
 SU-MIMO (single-user MIMO) is what most devices use: only one device at a time gets the several antennas.
 MU-MIMO (multiple-user MIMO) arrived with 802.11ac. Several devices communicate at the same time, which raises speed and lowers latency (delay).
 It is as if each device had its own access point. 802.11ac and 802.11ax support MU-MIMO [12].
@@ -410,6 +421,7 @@ How it works: first study the building blueprints, then walk the building, then 
 Where you meet it: in medium and large businesses. A home or a small suite can simply use a SOHO device or mesh wireless.
 Example: a consultant finds the existing access points and their strength, sets up temporary ones, and tries channels and antenna types for the best design.
 Without it: you would guess, and find dead corners after the work is done.
+A site survey is the study of a place before and during a wireless installation. It shows where the signal reaches, where it is weak and where each access point should therefore go.
 A wireless survey tool is software that draws a heat map: a floor plan coloured by signal strength. Green is good; darker colours are worse [12].
 It can discover existing networks and test temporary access points to choose placement, channel and antenna.
 Ask what speeds you need, how many users at once, and what backwards compatibility. 802.11n serves one user at a time; 802.11ac and ax serve several.
@@ -419,9 +431,12 @@ Walls matter: sheetrock on metal framing and concrete affect radio differently. 
 Other 2.4 GHz sources interfere: Bluetooth devices, cordless phones, microwave ovens and factory machines.
 In an apartment block or business park, neighbours' access points cause channel interference, so pick channels that do not overlap theirs.
 Also plan antennas and security: proper authentication and encryption from the start.
+Deployment has six factors to weigh: site survey, speed and distance, interference, placement and channels, antennas and security.
+A site survey matters for a business network. A home can simply use a SOHO device or mesh wireless.
+Antenna strength, in dBi, is found by testing during the survey.
 No real-world object: a survey is an activity, and its result is a coloured map on a screen.
 @down k10a | The steps of a site survey
-  Study the blueprints > Walk the building > Measure with a survey tool > Read the heat map > Place units and choose channels
+  Study the blueprints > Walk the building > Measure with a survey tool > Read the heat map: green is good > Place units and choose channels
   how: Follow the numbered arrows from top to bottom.
   desc: Planning starts on paper and ends with mounting. First, the walk checks what the drawing misses. Second, measuring replaces guessing. Without it: dead spots appear later. Takeaway: test before you mount.
 @star k10b | What weakens a Wi-Fi signal
@@ -436,8 +451,10 @@ In simple words: the lock and the secret code of your network.
 Its job: it keeps strangers out and keeps listeners from reading your traffic.
 How it works: devices prove they know a password, or log in with their own account, and then all frames are encrypted.
 Where you meet it: in the router's wireless security settings.
-Example: software such as Acrylic Wi-Fi shows anyone nearby your SSID, the access point's MAC address, signal, channel, standard, speed, security type, WPS (a one-button joining feature) and maker [12].
+Example: a cafe's guest network with an old setting can be read by a stranger at the next table [12].
 Without it: anyone with a receiver tuned to the right frequency could read your traffic.
+Traffic goes through the air, so anyone tuned to the right frequency can intercept it. IEEE standardizes the frequencies, so they are easy to know.
+Free software such as Acrylic Wi-Fi shows the SSID, MAC address, signal, channel, standard, speed, security type, WPS and vendor of networks nearby.
 Radio goes through the air, so anyone can intercept it. Because IEEE standardizes the frequencies, they are easy to know [12].
 Shrink the signal footprint: lower the signal strength or change the antenna so the signal stays inside your building.
 Use WPA3, or WPA2, and keep the firmware (the device's built-in software) updated. Never use WEP or WPA; they can be cracked in minutes [12].
@@ -448,6 +465,8 @@ Disable SSID broadcast and change the default SSID, so that a name like NetGear 
 MAC filtering admits only the MAC addresses on your list. A whitelist allows listed devices; a blacklist refuses them. Addresses can be copied, so it is a weak barrier.
 Update the firmware regularly. Each new feature adds attack surface, the set of places an attacker can try.
 TP-Link publishes free emulators of its router pages. You can practise changing the password, turning on HTTPS, renaming or hiding the SSID, access control and upgrades without risk [12].
+802.1X is a standard that checks each user before the network lets them in. It uses a central server, so one person can be removed without changing a shared password for everyone else.
+On the router, check for a firmware upgrade regularly. More features mean more attack surface, so updates matter.
 No real-world object: security here is a set of settings, not an object.
 @down k11a | Locking a home router
   Change the admin password > Choose WPA3 or WPA2 > Rename the network > Update the firmware > Lower the signal if it leaks
@@ -467,11 +486,12 @@ No real-world object: security here is a set of settings, not an object.
 Definition of Bluetooth (Wikipedia, "Bluetooth"): "a short-range wireless technology standard that is used for exchanging data between fixed and mobile devices over short distances and building personal area networks (PANs)." [23]
 That is, it links a few nearby devices to each other without any access point.
 In simple words: a short invisible cable.
-Its job: it serves personal area networks: the gadgets around one person.
+Its job: it serves personal area networks: the gadgets around one person, at 2.4 GHz.
 How it works: two devices are paired once, then exchange data over 2.4 GHz radio.
 Where you meet it: in speakers, headsets, watches, keyboards and cars.
 Example: a phone plays music to a headset, sends a file to a computer or connects to a car for hands-free calls [12].
 Without it: each of these would need its own cable.
+Bluetooth serves personal area networks at 2.4 GHz, so it may interfere with Wi-Fi. A personal area network is the handful of gadgets around one person.
 Bluetooth is one of the IoT technologies. The Internet of Things (IoT) means computing and networking built into everyday objects such as doorbells, lights and fridges [12].
 The course names Z-Wave, ANT+, Bluetooth, NFC, IR (infrared), RFID and 802.11 as IoT technologies.
 Because Bluetooth uses 2.4 GHz, it may interfere with Wi-Fi. The course calls it the market leader for short-distance wireless.
@@ -528,6 +548,7 @@ How it works: a sensor sends small readings again and again, and a watch, phone 
 Where you meet it: mostly in health and fitness. The ANT+ Alliance belongs to Garmin [12].
 Example: a chest strap sends your heart rate to your watch while you run.
 Without it: the sensor would need a wire to the display.
+ANT+ is a low-power wireless method that monitors sensor data at 2.4 GHz. A small sensor sends its readings again and again, and a display nearby shows them to the person.
 Common ANT+ devices are heart rate monitors, blood pressure monitors, bicycle computers, power meters and tyre pressure monitors [12].
 @photo k14p | A chest strap heart rate monitor and its watch
   hrstrap
@@ -551,6 +572,7 @@ How it works: you hold one device against the other; a magnetic field joins two 
 Where you meet it: in tap to pay with phones, debit cards and credit cards.
 Example: you hold your phone to a payment terminal and the sale goes through without touching a keypad [12].
 Without it: you would insert the card or type numbers in.
+NFC, near field communication, moves data between two devices within 4 cm, about 1.6 inches. It is mostly used for tap to pay, where a phone or card is held against a payment terminal.
 The tiny range is a safety feature: a device across the room cannot easily join in.
 @photo k15p | Paying by holding a phone to a terminal
   nfcpay
@@ -579,11 +601,12 @@ How it works: a small lamp flashes a pattern and a receiver reads it. It needs a
 Where you meet it: in TV remotes, some keyboards and contactless thermometers, as the course lists them.
 Example: point the remote at the TV and it works; step behind a wall and it does not.
 Without it: you would walk to the TV to change the channel.
+Infrared is an old wireless method that sends data as invisible light over about 30 feet or less. It needs a clear line of sight, which means nothing may stand between sender and receiver.
 It has been in use for decades. It is light, not radio, so it does not interfere with Wi-Fi.
 A contactless thermometer reads the infrared that skin gives off. That is sensing, not sending data.
 @photo k16p | A real television remote control
   irremote
-  how: Look at the front end, the part you point at the TV.
+  how: Look at the narrow end, the part you point at the TV.
   desc: A small lamp at the front flashes the codes. First, you aim it at the set. Second, walls stop the light. Without it: the TV could not be worked from a chair. Takeaway: aim and press.
 @flow k16a | A button press on a remote
   Press a button > Remote flashes a code > Light reaches the TV > TV obeys
@@ -603,6 +626,8 @@ How it works: a reader sends out a field; the tag wakes and sends back its store
 Where you meet it: in shipping and stock control and in door access cards [12].
 Example: a maker tags every box of a shipment to a store such as Walmart and follows it with a carrier such as FedEx or UPS. The store then tracks stock with fixed or handheld readers, as large shops like Costco or Target can.
 Without it: each box would be scanned by hand, one at a time.
+RFID follows shipments and inventory: a shipment to Walmart can be tracked on the way, and large stores like Costco count stock with it.
+RFID, radio-frequency identification, reads small tags by means of electromagnetic fields. Each tag carries stored data, and a reader collects it without needing to see the tag or touch it.
 At a door, you present your card to a proximity reader. It reads the chip and allows entry if the card has access, and refuses if not [12].
 NFC is a close relative that works only at touch distance.
 @photo k17p | RFID cards and key fobs
