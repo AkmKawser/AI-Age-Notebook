@@ -6832,3 +6832,11 @@ This file records the chronological session log of all user requests, architectu
 **Agentic log:** Raised `REVIEWED_UP_TO` from 125 to 126 in `engine/scripts/watch_rules_gate.py`. All 22 decks passed the gate. Read `chat/universal_rules.md` in full again as the upload hook required. Uploaded the 22 decks (kawserreading account) into `Slides - 0.0.1 What Is a Network`. Added a preview picture and play link under each of the 22 section headings. A first pass placed the previous section's picture in sections 3 to 19; replaced those 17 images and verified all 22 pictures, links and lines.
 
 **Agent response:** Note 0.0.1 is complete; next is 0.15 TCP in Depth.
+
+## Session 2026-12-25: Note 0.2.1 TCP in Depth decks
+
+**User request:** (continuing) add slides for the Networking topics marked Yes under System Design?.
+
+**Agentic log:** Read the whole note, wrote 22 story scripts (`engine/scripts/gdocs_notes/slides/story/n021_s01.py` to `n021_s22.py`), built the decks, checked overflow (0) and the rules gate (22/22), uploaded them to `Slides - 0.2.1 TCP in Depth` and added a preview and play link under each section heading; all 22 pictures, links and lines verified.
+
+**Agent response:** Note 0.2.1 is complete; next is DNS.
