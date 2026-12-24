@@ -6824,3 +6824,11 @@ This file records the chronological session log of all user requests, architectu
 **User:** write content and slides only for topics the Master Index marks `System Design? = Yes`; for Networking, write those and add the slides.
 
 **Claude:** listed the Networking `Yes` topics (all marked Written). Built 22 story decks for note 0.0.1 What Is a Network (`slides/story/n01_s01.py` to `n01_s22.py`); zero text overflow, contact sheets checked. Upload paused: the rules gate refuses every deck because Rule 126 has no entry in `watch_rules_gate.py`. Asked the user before changing the gate. Nothing uploaded and no note edited.
+
+## Session 2026-12-25: Note 0.0.1 decks published and linked
+
+**User request:** "Yes, change the gate" (approving: mark Rule 126 as not checkable so the slide uploads can go ahead).
+
+**Agentic log:** Raised `REVIEWED_UP_TO` from 125 to 126 in `engine/scripts/watch_rules_gate.py`. All 22 decks passed the gate. Read `chat/universal_rules.md` in full again as the upload hook required. Uploaded the 22 decks (kawserreading account) into `Slides - 0.0.1 What Is a Network`. Added a preview picture and play link under each of the 22 section headings. A first pass placed the previous section's picture in sections 3 to 19; replaced those 17 images and verified all 22 pictures, links and lines.
+
+**Agent response:** Note 0.0.1 is complete; next is 0.15 TCP in Depth.
