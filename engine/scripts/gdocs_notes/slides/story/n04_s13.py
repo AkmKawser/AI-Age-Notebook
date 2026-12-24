@@ -4,13 +4,7 @@ from story_kit import *  # noqa: F401,F403
 
 
 def build(d):
-    d.stack("Your site is down. Test from the bottom", [
-        ("Layer 7", "Is the answer correct? curl", 7, "Last, you ask whether the reply is right."),
-        ("Layer 4", "Is the port open? ss", 4, "Then you try to connect to the port."),
-        ("Layer 3", "Far address? ping", 3, "Then you try the far address."),
-        ("Layer 2", "Local router? arp -a", 2, "Then you check your local router."),
-        ("Layer 1", "Is there a link? Port light", 1, "First, you look at the cable and the port light.")])
-    d.chain("Go up one step at a time", [
+    d.chain("Your site is down. Test from the bottom", [
         ("Link up?", "cable", "You look at the light. Is it on?"),
         ("Router?", "local", "You reach your router."),
         ("Far address?", "route", "You reach the server's address."),
