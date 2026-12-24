@@ -333,7 +333,7 @@ All that checking and repeating slows a half duplex network, while a full duplex
 @down k07a | The CSMA/CD steps
   Listen to the line > Busy: wait > Free: send and keep listening > Collision? Send jam signal > Random back-off, then listen again
   how: Follow the numbered arrows from listening to retrying.
-  desc: The sender listens, sends when the line is free and watches for a crash. If no collision happens, the frame is done. After a jam signal it waits a random time and tries again. First, randomness stops the same pair colliding again. Without it: they would retry together for ever. Takeaway: listen, send, detect, back off.
+  desc: The sender listens, sends its frames when the line is free and watches for a crash. If no collision happens, the frame is done. After a jam signal it waits a random time and tries again. First, randomness stops the same pair colliding again. Without it: they would retry together for ever. Takeaway: listen, send, detect, back off.
 @cols k07b | Wired and wireless manners
   CSMA/CD: wired half duplex; detects a collision; then backs off
   CSMA/CA: Wi-Fi; avoids a collision; waits before sending
