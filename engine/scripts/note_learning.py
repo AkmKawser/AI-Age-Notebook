@@ -10,6 +10,12 @@ gdocs_notes/<series>/learning/<code>.must:
 
 Each item is  name[/alias] | question for the reviewer | explain, picture or both.
 
+Rule 120: the list also says "PARTS: a; b" (or "PARTS: none"), "EACH: label; label" and
+"PICTURES: n". Each part has its own Heading 3 section in step 7 with those labels.
+Rule 121: when the user gave source material, <code>.cover lists every point of it
+(FOLDER:, FILE:, then "point | evidence words ; more/alternative | text or picture").
+Where the folder is on this computer is kept in ~/.system-design-gate/sources.json.
+
 Checks:
   explain  a paragraph in steps 1-19 that opens on the item (2+ sentences, 25+ words),
            or a table row headed by it. A mere mention in a list does not count.
@@ -38,6 +44,7 @@ from docx.table import Table
 from docx.text.paragraph import Paragraph
 
 SERIES = Path(__file__).resolve().parent / "gdocs_notes"
+SOURCES = Path.home() / ".system-design-gate" / "sources.json"
 MODES = {"explain", "picture", "both"}
 
 
@@ -65,6 +72,8 @@ def read_list(path: Path) -> tuple[str, str, list[dict], list[str]]:
         elif line.startswith("MAIN:"):
             main = line[5:].strip()
         else:
+            if line.split(":")[0] in ("PARTS", "EACH", "PICTURES"):
+                continue
             parts = [x.strip() for x in line.split("|")]
             if len(parts) != 3 or parts[2] not in MODES:
                 errors.append(f"Rule 118: bad learning-list line: {line}")
@@ -138,9 +147,165 @@ def note_hash(docx: Path, root: Path) -> str:
     """Changes whenever the words or the diagram sources change."""
     digest = hashlib.sha256(json.dumps(blocks(docx), ensure_ascii=False).encode())
     source = root / "notes" / f"{code_of(docx)}.note"
-    if source.exists():
-        digest.update(source.read_text(encoding="utf-8").encode())
+    for extra in (source, root / "learning" / f"{code_of(docx)}.cover"):
+        if extra.exists():
+            digest.update(extra.read_text(encoding="utf-8").encode())
     return digest.hexdigest()
+
+
+# ------------------------------------------------------------------ Rules 120 and 121
+
+def read_parts(path: Path) -> dict:
+    """PARTS:, EACH: and PICTURES: lines of a learning list."""
+    found = {"parts": None, "each": [], "pictures": 1}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        key, _, value = line.strip().partition(":")
+        names = [v.strip() for v in value.split(";") if v.strip()]
+        if key == "PARTS":
+            found["parts"] = [] if value.strip().lower() == "none" else names
+        elif key == "EACH":
+            found["each"] = names
+        elif key == "PICTURES":
+            found["pictures"] = int(value)
+    return found
+
+
+def part_sections(docx: Path) -> list[dict]:
+    """The Heading 3 sections of step 7."""
+    doc = Document(str(docx))
+    step, sections, current = 0, [], None
+    for child in doc.element.body.iterchildren():
+        if child.tag == qn("w:tbl"):
+            if current:
+                current["words"] += sum(len(c.text.split()) for r in Table(child, doc._body).rows for c in r.cells)
+            continue
+        if child.tag != qn("w:p"):
+            continue
+        p = Paragraph(child, doc._body)
+        text = p.text.strip()
+        if p.style.name == "Heading 2":
+            number = re.match(r"(\d+)\.", text)
+            step, current = (int(number[1]) if number else step + 1), None
+        elif p.style.name == "Heading 3" and step == 7:
+            current = {"title": text, "paras": [], "pictures": 0, "words": 0}
+            sections.append(current)
+        elif current:
+            current["pictures"] += len(list(child.iter(qn("a:blip"))))
+            if text and not re.match(r"(Diagram \d+|How to read)", text):
+                current["paras"].append(text)
+                current["words"] += len(text.split())
+    return sections
+
+
+def part_errors(docx: Path, must: Path) -> list[str]:
+    """Rule 120: one section per named part, all with the same layout."""
+    spec = read_parts(must)
+    if spec["parts"] is None:
+        return ["Rule 120: the learning list has no PARTS: line (name the parts, or write 'PARTS: none')"]
+    if spec["parts"] and not spec["each"]:
+        return ["Rule 120: the learning list names PARTS: but no EACH: labels"]
+    errors, sections = [], part_sections(docx)
+    for part in spec["parts"]:
+        section = next((s for s in sections if has(s["title"], part.split("/"))), None)
+        if not section:
+            errors.append(f"Rule 120: step 7 has no Heading 3 section for '{part}'")
+            continue
+        missing = [label for label in spec["each"]
+                   if not any(t.startswith(label + ":") for t in section["paras"])]
+        if missing:
+            errors.append(f"Rule 120: '{part}' section lacks: {', '.join(missing)}")
+        if section["pictures"] < spec["pictures"]:
+            errors.append(f"Rule 120: '{part}' section has {section['pictures']} diagram(s), needs {spec['pictures']}")
+        if section["words"] < 150:
+            errors.append(f"Rule 120: '{part}' section has {section['words']} words, needs 150")
+    return errors
+
+
+def read_cover(path: Path) -> tuple[str, list[str], list[dict], list[str]]:
+    """A source checklist: FOLDER:, then FILE: lines, each followed by its points."""
+    folder, files, points, errors = "", [], [], []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("FOLDER:"):
+            folder = line[7:].strip()
+        elif line.startswith("FILE:"):
+            files.append(line[5:].strip())
+        else:
+            parts = [x.strip() for x in line.split("|")]
+            if len(parts) != 3 or parts[2] not in ("text", "picture") or not files:
+                errors.append(f"Rule 121: bad checklist line: {line}")
+                continue
+            groups = [[a.strip() for a in g.split("/") if a.strip()] for g in parts[1].split(";") if g.strip()]
+            points.append({"term": f"S{len(points) + 1}", "point": parts[0], "groups": groups,
+                           "mode": parts[2], "file": files[-1]})
+    if not folder or not points:
+        errors.append("Rule 121: the checklist needs a FOLDER: line and at least one point")
+    return folder, files, points, errors
+
+
+def source_folder(name: str) -> Path | None:
+    """Where a named source folder is on this computer (kept outside the repository)."""
+    try:
+        place = json.loads(SOURCES.read_text(encoding="utf-8"))[name]
+    except (OSError, ValueError, KeyError):
+        return None
+    return Path(place) if Path(place).is_dir() else None
+
+
+def diagram_units(source: str) -> list[str]:
+    """The words of each diagram in steps 1-19 of a .note source: title, boxes, captions."""
+    units, step, lines = [], 0, source.split("\n")
+    for i, line in enumerate(lines):
+        if line.startswith("## "):
+            step = int(line[3:])
+        elif line.startswith("@") and 1 <= step <= 19:
+            unit = [line.split("|", 1)[-1]]
+            for item in lines[i + 1:]:
+                if not item.startswith("  "):
+                    break
+                unit.append(item.strip())
+            units.append(" ".join(unit))
+    return units
+
+
+def cover_errors(docx: Path, root: Path, source_line: str) -> list[str]:
+    """Rule 121: every point of the user's source material is in the note."""
+    code = code_of(docx)
+    path = root / "learning" / f"{code}.cover"
+    if not path.exists():
+        if re.search(r"course|udemy", source_line, re.I):
+            return [f"Rule 121: the list comes from a course, but there is no checklist {code}.cover"]
+        return []
+    folder, files, points, errors = read_cover(path)
+    place = source_folder(folder)
+    if place is None:
+        errors.append(f"Rule 121: source folder '{folder}' is not listed in {SOURCES}")
+    else:
+        unlisted = [f.relative_to(place).as_posix() for f in sorted(place.rglob("*.md"))
+                    if f.relative_to(place).as_posix() not in files]
+        if unlisted:
+            errors.append(f"Rule 121: source files missing from the checklist: {', '.join(unlisted)}")
+    source = root / "notes" / f"{code}.note"
+    drawings = diagram_units(source.read_text(encoding="utf-8")) if source.exists() else []
+    prose = [" ".join(v) if k == "row" else v for s, k, v in blocks(docx) if 1 <= s <= 19]
+    lost = [p for p in points
+            if not any(all(has(u, g) for g in p["groups"])
+                       for u in (drawings if p["mode"] == "picture" else prose + drawings))]
+    for p in lost:
+        errors.append(f"Rule 121: {p['term']} not in the note ({p['mode']}): {p['point']}")
+    return errors
+
+
+def questions_of(must: Path) -> list[dict]:
+    """Everything the reviewer must answer: the learning list, then the source points."""
+    items = read_list(must)[2]
+    cover = must.with_suffix(".cover")
+    if cover.exists():
+        items = items + [{"term": p["term"], "question": f"Does the note teach this point: {p['point']}?"}
+                         for p in read_cover(cover)[2]]
+    return items
 
 
 def problems(docx: Path, root: Path | None = None) -> list[str]:
@@ -150,7 +315,8 @@ def problems(docx: Path, root: Path | None = None) -> list[str]:
     path = root / "learning" / f"{code}.must"
     if not path.exists():
         return [f"Rule 118: note {code} has no learning list ({path.parent.name}/{path.name})"]
-    _, main, items, errors = read_list(path)
+    source_line, main, items, errors = read_list(path)
+    errors += part_errors(docx, path) + cover_errors(docx, root, source_line)
     content = blocks(docx)
     for item in items:
         if item["mode"] in ("explain", "both") and not explained(item, items, content):
@@ -180,7 +346,7 @@ def problems(docx: Path, root: Path | None = None) -> list[str]:
         errors.append("Rule 118: the note changed since the beginner review; review it again")
         return errors
     passed = {a["term"] for a in result["answers"] if a.get("ok") is True}
-    failed = [i["term"] for i in items if i["term"] not in passed]
+    failed = [i["term"] for i in questions_of(path) if i["term"] not in passed]
     if failed:
         errors.append(f"Rule 118: the reviewer could not answer from the note: {', '.join(failed)}")
     return errors
@@ -190,7 +356,7 @@ def packet(docx: Path, out: Path, root: Path | None = None) -> Path:
     """Write the note text, its pictures and the questions for the reviewer."""
     docx = Path(docx)
     root = root or find_root(docx)
-    _, _, items, _ = read_list(root / "learning" / f"{code_of(docx)}.must")
+    items = questions_of(root / "learning" / f"{code_of(docx)}.must")
     out.mkdir(parents=True, exist_ok=True)
     doc = Document(str(docx))
     lines, pictures = [], 0

@@ -4,6 +4,7 @@ Usage: python note_md.py <outdir> notes/0.0.2.note [more.note ...]
 
 Format: "TITLE:", "SUB:", then "## N" step markers. One line = one paragraph.
   |a|b|c|        table rows (first is the header)
+  ### Name       sub-heading (one per named part in step 7, Rule 120)
   - item         list item
   * text         Key idea box
   ``` ... ```    code box (python blocks starting "# name.py" are syntax-checked)
@@ -183,6 +184,8 @@ def parse(path: Path):
             blocks = []
             heads = CASE_HEADS if meta.get("TYPE") == "case-study" else HEADS
             steps.append((f"{n}. {heads[n - 1]}", blocks))
+        elif ln.startswith("### "):
+            blocks.append(("h3", ln[4:].strip()))
         elif ln.startswith("```"):
             j = lines.index("```", i + 1)
             code = "\n".join(lines[i + 1:j])

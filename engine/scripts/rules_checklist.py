@@ -57,6 +57,8 @@ add("agent", "watch_agent_activity.py: read what other agents changed and announ
 
 add("code", "note_learning.py: learning list taught, main picture complete, beginner review passed", 118)
 add("code", "watch_rules_gate.py: step 4 has the official definition with its source, then That is, then In simple words", 119)
+add("code", "note_learning.py part_errors(): one step 7 section per named part, same layout", 120)
+add("code", "note_learning.py cover_errors(): every source file listed and every point found in the note", 121)
 
 # --- needs judgement
 add("hand", "Plain mentor English and each unclear line unpacked", 6, 24, 27)

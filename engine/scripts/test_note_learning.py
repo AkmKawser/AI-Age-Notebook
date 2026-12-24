@@ -11,7 +11,7 @@ import note_learning as L
 
 LONG = ("The session layer keeps a conversation between two programs open and in order. "
         "It decides who speaks next, and where to restart after the line drops during a long transfer.")
-LIST = "FROM: a textbook chapter\nMAIN: d1\nSession layer/session | What does it do? | both\n"
+LIST = "FROM: a textbook chapter\nMAIN: d1\nPARTS: none\nSession layer/session | What does it do? | both\n"
 SOURCE = "## 4\n@layers d1 | Seven layers\n  Layer 5: Session\n  how: x\n  desc: y\n"
 
 
@@ -54,7 +54,7 @@ assert run([], rows=[("Session layer", "Opens, keeps and closes a conversation b
 
 p = run([LONG], must=None)
 assert len(p) == 1 and "no learning list" in p[0], p
-p = run([LONG], must="MAIN: d1\nSession layer/session | q | both\n")
+p = run([LONG], must="MAIN: d1\nPARTS: none\nSession layer/session | q | both\n")
 assert any("FROM" in x for x in p), p
 
 # only named inside a list of layers: not an explanation
@@ -89,5 +89,38 @@ bad.write_text(json.dumps({"reviewer": "second AI", "answers": [
 L.record(f, bad, root)
 p = L.problems(f, root)
 assert len(p) == 1 and "reviewer could not" in p[0], p
+
+# Rule 120: the list must say what the parts are, and each part needs its own section
+p = run([LONG], must=LIST.replace("PARTS: none\n", ""))
+assert len(p) == 1 and "no PARTS: line" in p[0], p
+PART_LIST = LIST.replace("PARTS: none", "PARTS: Session\nEACH: Its job\nPICTURES: 1")
+p = run([LONG], must=PART_LIST)
+assert len(p) == 1 and "no Heading 3 section" in p[0], p
+d = Document()
+d.add_heading("7. The parts", 2)
+d.add_heading("Session layer (5)", 3)
+d.add_paragraph(LONG)
+d.save(f := root.parent / "9.9 Parts.docx")
+must = root / "learning" / "9.9.must"
+must.write_text(PART_LIST, encoding="utf-8")
+p = " ".join(L.part_errors(f, must))
+assert "lacks: Its job" in p and "needs 1" in p and "needs 150" in p, p
+
+# Rule 121: a course list needs a checklist; every source file and point must be there
+course = LIST.replace("a textbook chapter", "a Udemy course")
+p = run([LONG], must=course)
+assert any("no checklist" in x for x in p), p
+source = Path(tempfile.mkdtemp())
+(source / "one.md").write_text("a", encoding="utf-8")
+(source / "two.md").write_text("b", encoding="utf-8")
+L.SOURCES = source / "sources.json"
+L.SOURCES.write_text(json.dumps({"demo": str(source)}), encoding="utf-8")
+f, root = setup([LONG], must=course, review=False)
+(root / "learning" / "9.9.cover").write_text(
+    "FOLDER: demo\nFILE: one.md\nrestart after a drop | restart ; drop/dropped | text\n"
+    "a walkie-talkie | walkie-talkie | text\n", encoding="utf-8")
+p = L.cover_errors(f, root, "a Udemy course")
+assert len(p) == 2 and "two.md" in p[0] and "walkie-talkie" in p[1], p
+assert [q["term"] for q in L.questions_of(root / "learning" / "9.9.must")] == ["Session layer", "S1", "S2"]
 
 print("ALL TESTS PASS")
