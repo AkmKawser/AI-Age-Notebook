@@ -6880,3 +6880,7 @@ This file records the chronological session log of all user requests, architectu
 ## 2026-12-25 Click a Link slides (claude)
 - Added 22 story decks for note 0.6.3 What Happens When You Click a Link, with a preview and play link under each section heading.
 - All Networking notes marked Yes for system design now have their section decks.
+
+## 2026-12-25 System Design Resources page (claude)
+- Asked: make a Google Doc "System Design Resources" with the links from ashishps1/awesome-system-design-resources.
+- Built the .docx (141 links in 19 tables). Upload is waiting: the rules gate stops it because rules_checklist.py has no entry for Rule 126.
