@@ -1,20 +1,32 @@
 TITLE: 0.4 Layered Models: OSI, TCP/IP, Encapsulation and Headers
 SUB: Networking, Beginner to Intermediate. Why the network is built in layers, how data is wrapped, and how to read the TCP and UDP headers.
 ## 1
-Sending a web page needs many jobs at once. That is, the text must be written, split into pieces, addressed, carried across many networks and turned into signals on a wire.
-If one giant program did all of this, any small change would break everything. For example, replacing a cable with Wi-Fi would mean rewriting the browser. In other words, mixed jobs make every change dangerous.
-A second problem is delivery between programs. For example, one computer runs a browser, a mail client and a game at once, and arriving bytes must reach the right one.
-A third problem is damage and faults. Bytes can change on the way, and when a page does not load you need to know which job failed. By this I mean that "the network is broken" is not a diagnosis, while "the name lookup fails" is one you can act on.
-A fourth problem is many makers. The company that builds a network card should not need to know anything about email. Each maker wants to build one piece that fits with the pieces of others.
-The answer is to cut the work into levels. ==A layered model splits networking into levels that each do one job.== The lower levels each add a header (a small block of control information) in front of the data from the level above. That is, each level wraps the one above, and the receiver unwraps in reverse order.
-==Every header answers a question that its layer alone cares about.== The link layer asks which neighbour, the network layer asks which machine, and transport asks which program.
-In real life: a layer cannot be touched, because it is a way of dividing work, written in documents. What you can touch are the parts that do each layer's work. Examples are a cable, a network card, a switch, a router and your programs [1].
+What happens when you open a website?
+Say you type example.com in your browser and press Enter. The page you want is not on your computer. It is stored on another computer, called a server. So two things happen. First, your browser sends a short message: "Please give me your home page." Then the server sends the page back.
+It looks like one step, but it is five jobs.
+- Write the message, so the server understands what you want.
+- Cut big data into small pieces, because a whole page is too big to travel at once.
+- Address each piece, so it reaches the right computer.
+- Carry the pieces from one network to the next until they arrive.
+- Signal them, which means turning them into electricity, light or radio waves.
+Why not let one program do all five?
+- One change breaks everything. If you switch from a cable to Wi-Fi, someone would have to rewrite your browser.
+- Data can reach the wrong program. Your browser, mail app and game all receive data at the same time.
+- You can't find the fault. "The internet is broken" tells you nothing. "The website's name can't be found" tells you what to fix.
+- Everyone depends on everyone. A company that makes network cards would also need to understand email.
+The answer: layers.
+The work is split into levels, and ==each level does only one job==. When you send something, each lower level adds a small label, called a header, in front of it. The receiver removes the labels in the opposite order.
+Each label answers one question:
+- Which program should get this? (the transport layer)
+- Which computer is it going to? (the network layer)
+- Which device is next on the way? (the link layer)
+In real life: can you touch a layer? No. A layer is a way of dividing work, written down in documents. What you can touch are the things that do the work, such as cables, network cards, switches and routers [1].
 @cols d1 | One big program or separate layers
   One big program: every change touches all; faults hide anywhere; one maker does everything
   Layers: change one level only; test level by level; many makers cooperate
   how: Compare the two columns one row at a time.
   desc: The left column shows networking written as one block. The right column shows the same work cut into levels. First, a change stays inside one level. Second, a fault can be narrowed down. Third, different makers can build different levels. Without it: every new cable or radio would force new application programs. Takeaway: layers keep change small.
-The two models you will hear about are the OSI model with seven layers and the TCP/IP model with four or five [2]. In other words, they are two maps of the same land.
+There are two common maps of these layers: the OSI model with seven, and the TCP/IP model with four or five [2].
 ## 2
 Think of sending a birthday gift to a friend in another city. That is, you do one job and trust others to do theirs.
 First, you write a card and wrap the gift. You care about the message, not about trucks. This is the application data.
