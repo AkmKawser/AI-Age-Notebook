@@ -1431,6 +1431,18 @@
   },
   {
    "note": "0.11",
+   "key": "h00",
+   "kind": "layers",
+   "title": "The eleven parts in four groups",
+   "data": [
+    "Three kinds of NAT: Static NAT; Dynamic NAT; Port address translation",
+    "What the translator keeps: Translation table; Idle timeout and keepalive; Carrier-grade NAT",
+    "Ways to get in: Port forwarding; Reverse tunnel over SSH; Hosted tunnel service",
+    "Private paths and calls: VPN; STUN, TURN and ICE"
+   ]
+  },
+  {
+   "note": "0.11",
    "key": "d5",
    "kind": "flow",
    "title": "Stages 1 to 3, sharing and publishing",
@@ -1469,30 +1481,272 @@
   },
   {
    "note": "0.11",
-   "key": "d7",
-   "kind": "star",
-   "title": "What one table entry records",
+   "key": "h01p",
+   "kind": "photo",
+   "title": "A real server, the usual machine behind a static mapping",
    "data": [
-    "center: Table entry",
-    "leaves: Protocol; Private address and port; Public address and port; Remote address and port; Expiry timer"
+    "server"
    ]
   },
   {
    "note": "0.11",
-   "key": "p1",
+   "key": "h01a",
+   "kind": "flow",
+   "title": "One visitor through static NAT",
+   "data": [
+    "Visitor calls 203.0.113.20 > Router finds the fixed pair > Destination becomes 192.168.1.20 > Web server answers"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "h01b",
+   "kind": "cols",
+   "title": "Fixed pairs, one for one",
+   "data": [
+    "Inside: 192.168.1.20 web; 192.168.1.21 mail",
+    "Outside: 203.0.113.20; 203.0.113.21"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "h02a",
+   "kind": "cols",
+   "title": "Three addresses, four desktops",
+   "data": [
+    "Has an address: PC 1; PC 2; PC 3",
+    "Waiting: PC 4; no free address"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "h02b",
+   "kind": "flow",
+   "title": "Borrow and return",
+   "data": [
+    "PC starts talking > Router picks a free address > PC uses it > Session ends > Address returns to pool"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "h03p",
    "kind": "photo",
-   "title": "A real home router, where translation usually happens",
+   "title": "A real home router, where port address translation usually happens",
+   "data": [
+    "soho"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "h03a",
+   "kind": "seq",
+   "title": "Two laptops, one public address",
+   "data": [
+    "actors: Laptop A; Laptop B; Router",
+    "0>2 from A port 50000",
+    "1>2 from B port 50000",
+    "2>0 reply for public 40001",
+    "2>1 reply for public 40002"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "h03b",
+   "kind": "cols",
+   "title": "The three forms of NAT",
+   "data": [
+    "Static NAT: one to one; fixed; saves nothing",
+    "Dynamic NAT: many to many; borrowed from a pool; saves some",
+    "PAT: many to one; told apart by port; saves most"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "h04a",
+   "kind": "star",
+   "title": "What one table entry records",
+   "data": [
+    "center: Table entry",
+    "leaves: Protocol; Private address and port; Public port; Remote address and port; Expiry timer"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "h04b",
+   "kind": "flow",
+   "title": "The path of an outbound packet",
+   "data": [
+    "Packet arrives > Look up table > New entry and port > Rewrite header > Send out"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "h05a",
+   "kind": "flow",
+   "title": "Why a quiet connection dies",
+   "data": [
+    "Open connection > Long quiet > Line removed > Next send fails"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "h05b",
+   "kind": "seq",
+   "title": "A keepalive holds the line",
+   "data": [
+    "actors: Client; NAT router; Server",
+    "0>2 data",
+    "0>2 small keepalive before the limit",
+    "2>0 answer",
+    "0>2 more data later"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "h06p",
+   "kind": "photo",
+   "title": "A real mobile tower, where carrier translation is very common",
+   "data": [
+    "tower"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "h06a",
+   "kind": "layers",
+   "title": "Two translators in a row",
+   "data": [
+    "Your home: 192.168.1.23; your router translates",
+    "The provider: 100.64.0.0/10; carrier router translates",
+    "The Internet: one public address; shared by many"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "h06b",
+   "kind": "flow",
+   "title": "Why a visitor cannot get in",
+   "data": [
+    "Visitor > Shared public address > Provider has no rule for you > Dropped"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "h07p",
+   "kind": "photo",
+   "title": "A real home router, where the forwarding rule is typed",
    "data": [
     "router"
    ]
   },
   {
    "note": "0.11",
-   "key": "p1b",
+   "key": "h07a",
+   "kind": "flow",
+   "title": "What a forwarding rule does",
+   "data": [
+    "Packet to public port 80 > Match the rule > Destination becomes web server > Reply rewritten back"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "h07b",
+   "kind": "layers",
+   "title": "What the rule opens",
+   "data": [
+    "Internet: any visitor",
+    "Router: port 80 forwarded; all other ports closed",
+    "Home network: web server; laptop; printer on the same switch"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "h08a",
+   "kind": "seq",
+   "title": "A reverse tunnel carries a visitor in",
+   "data": [
+    "actors: Visitor; Public server; Your laptop",
+    "2>1 connect with SSH and ask to listen",
+    "0>1 request port 8080",
+    "1>2 pass it down the SSH connection",
+    "2>1 answer",
+    "1>0 answer"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "h08b",
+   "kind": "flow",
+   "title": "Who connects to whom",
+   "data": [
+    "Laptop dials out > Server listens > Visitor arrives > Bytes flow back"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "h09a",
+   "kind": "flow",
+   "title": "One webhook through a tunnel",
+   "data": [
+    "Payment service > Relay of the company > Open tunnel > Agent > Local server"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "h09b",
+   "kind": "cols",
+   "title": "Port forwarding and a tunnel",
+   "data": [
+    "Forwarding: inbound port open; needs a public address; you run the security",
+    "Tunnel: outbound only; works behind shared address; provider sits in the path"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "h10p",
    "kind": "photo",
-   "title": "A network appliance of the kind placed at a public front",
+   "title": "A real network appliance of the kind that ends office VPN tunnels",
    "data": [
     "fwapp"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "h10a",
+   "kind": "flow",
+   "title": "Remote access through a tunnel",
+   "data": [
+    "Laptop with VPN client > Encrypted tunnel over the Internet > VPN server > Office file server"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "h10b",
+   "kind": "cols",
+   "title": "The kinds of VPN",
+   "data": [
+    "Remote access: one person; client software; reaches the office",
+    "Site to site: two buildings; devices at each end; joins two networks",
+    "Personal service: one person; company server; changes where you appear"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "h11a",
+   "kind": "seq",
+   "title": "Asking for your public address",
+   "data": [
+    "actors: Device behind NAT; NAT router; STUN server",
+    "0>2 what address do you see",
+    "2>0 you appear as 203.0.113.7 port 40001"
+   ]
+  },
+  {
+   "note": "0.11",
+   "key": "h11b",
+   "kind": "flow",
+   "title": "How ICE chooses a path",
+   "data": [
+    "Gather addresses > Exchange them > Try direct > Use TURN relay if direct fails"
    ]
   },
   {

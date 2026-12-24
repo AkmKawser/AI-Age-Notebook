@@ -74,7 +74,13 @@ That is, the router changes where an incoming request goes, from its own address
 In simple words: a receptionist who sends every call for one extension to one desk.
 In real life: the router under your desk does this thousands of times a day. A cloud NAT gateway does the same job for servers in a private subnet [4].
 Why this matters so much: it decides who can start a conversation with whom. A design that forgets translation may fail only in production, where servers sit behind gateways. That is, the same code behaves differently on each side of a border.
-The private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 [2]. ==Private addresses may be reused everywhere because the public Internet never routes them.== This is why your laptop and a stranger's laptop can both be 192.168.1.10.
+The private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 [2]. In the old classes, that is one Class A network, 16 Class B networks and 256 Class C networks [20]. ==Private addresses may be reused everywhere because the public Internet never routes them.== This is why every home on your street can use the same private network at the same time [20].
+Public addresses are routable on the Internet, and private ones are not. Private addresses are unregistered, so anyone may use them, and providers do not forward them [20].
+NAT preserves the scarce public IPv4 addresses, and it hides the private ones. That is, it maps private addresses to public addresses [20].
+It was designed as a short-term fix. IPv6 is the long-term answer, and many systems run both, which is called dual stack [20].
+On a small office or home office (SOHO) device, NAT is switched on by default. One SOHO box is often router, access point, firewall, switch and translator at once [20].
+On your computer, ipconfig shows the private address. A website that reports your address shows the router's public one [20].
+So the router has two sides: an inside one with a private address and an outside one with a public address [20].
 The number after the slash says how many bits at the front of the address are fixed, out of 32 in total. So 10.0.0.0/8 runs from 10.0.0.0 to 10.255.255.255, 172.16.0.0/12 runs from 172.16.0.0 to 172.31.255.255, and 192.168.0.0/16 runs from 192.168.0.0 to 192.168.255.255 [2].
 By this I mean that 172.20.0.5 is a private address, while 172.40.0.5 is not, because 40 is outside 16 to 31.
 Basic NAT maps one private address to one public address. This saves no addresses, but it hides and renumbers machines. The common form is port address translation, also called PAT or NAPT, where many private machines share one public address and are told apart by port numbers [5].
@@ -121,6 +127,13 @@ What this is NOT: it is not hosting. A laptop sleeps, changes networks and has n
   how: Read from top to bottom.
   desc: The agent dials out first. Later visitors are carried back through that connection. First, the router sees only an outgoing connection. Without it: the visitor would be dropped. Takeaway: the inside calls first.
 It helps to ask one question of each method: who makes the first connection, and in which direction? That is, the answer tells you what the router will allow.
+@layers h00 | The eleven parts in four groups
+  Three kinds of NAT: Static NAT; Dynamic NAT; Port address translation
+  What the translator keeps: Translation table; Idle timeout and keepalive; Carrier-grade NAT
+  Ways to get in: Port forwarding; Reverse tunnel over SSH; Hosted tunnel service
+  Private paths and calls: VPN; STUN, TURN and ICE
+  how: Read the rows from top to bottom.
+  desc: Each row answers one question. First, how addresses are swapped. Second, what must be remembered. Third, how outsiders get in. Fourth, how private links are built. Without it: the parts would be a loose list. Takeaway: swap, remember, open, connect.
 ## 5
 We now grow a small service and watch translation appear at each step. That is, each stage solves one problem and adds one limit.
 Stage 1: one home computer connects with one public address. No translation is needed.
@@ -175,40 +188,293 @@ Prefer the narrowest path that meets the need. In other words, a private network
 ==Anything with a public address will be probed, so treat it as hostile from the first minute.== That is, no default passwords and no debug pages.
 Write down the date you will close the path. For example, temporary rules tend to stay for years.
 ## 7
-These are the parts of a translating device [3]. That is, each has one job.
-|Part|What it is|Its job|If it is wrong|
-|Inside interface|Side facing private hosts|Receives outbound traffic|Nothing leaves|
-|Outside interface|Side facing the Internet|Holds the public address|No replies|
-|Translation table|Memory of connections|Matches replies to hosts|Replies lost|
-|Port pool|Free public ports|Gives each flow a number|New connections fail|
-|Timeout|Expiry for quiet entries|Frees memory and ports|Idle links break|
-|Forwarding rule|Fixed destination mapping|Publishes a service|Service unreachable or exposed|
-The table is state, which means information kept between packets. For example, if the device restarts, the table is lost and active connections break.
-In other words, a translating device is not a simple wire: it has memory, and memory can fill up.
-@star d7 | What one table entry records
+A translator swaps addresses and remembers what it swapped. Further tools open paths through it. That is, eleven parts share four jobs.
+Here are the eleven parts in one table. That is, one look gives you the map before the details.
+|Part|What it is, in one full line|If it is missing|
+|Static NAT|Fixed one-to-one pair|No stable public face|
+|Dynamic NAT|Lends addresses from a pool|One address per machine|
+|Port address translation|Shares one address by port|One machine online at a time|
+|Translation table|Remembers each conversation|Replies cannot find their host|
+|Idle timeout and keepalive|Removes or keeps quiet lines|Full table or dead links|
+|Carrier-grade NAT|The provider translates again|New customers have no IPv4|
+|Port forwarding|Sends a chosen port inward|Visitors are dropped|
+|SSH reverse tunnel|Your machine calls a server out|Needs a router rule instead|
+|Hosted tunnel service|A company runs the public end|Deploy just to show a page|
+|VPN|A private network over a public one|Office services exposed or unreachable|
+|STUN, TURN and ICE|Helpers for direct calls|Calls fail between private networks|
+Now come the parts one by one. That is, each gets the same order: job, how it works, where you meet it, an example and what happens without it.
+### Static NAT
+Official definition of static address assignment (RFC 2663, section 3.1.1): "In the case of static address assignment, there is one-to-one address mapping for hosts between a private network address and an external network address for the lifetime of NAT operation." [15]
+That is, one private address is tied to one public address, and the tie never changes while the translator runs.
+In simple words: a private office phone that has its own direct public number.
+Its job: it gives one inside machine a fixed public face.
+How it works: an administrator writes one line: this private address equals this public address. The router rewrites the address in both directions [20].
+Where you meet it: in front of a public web server or mail server whose private address should stay hidden.
+Example: the web server has the private address 192.168.1.20. Visitors use 203.0.113.20, and the router swaps one for the other.
+Without it: visitors could not reach the server by a stable public address while it keeps a private one.
+The course calls static NAT the most basic form of NAT, a one-to-one mapping. For example, a public web server is mapped so that nobody outside learns its internal address [20].
+It saves no public addresses, because every mapped machine still uses up one of them.
+@photo h01p | A real server, the usual machine behind a static mapping
+  server
+  how: Visitors never learn the private address of this kind of machine.
+  desc: A public service needs one address that does not move. First, the router holds the fixed pair. Second, the server keeps its private address. Without it: visitors would have no stable target. Takeaway: one inside, one outside.
+@flow h01a | One visitor through static NAT
+  Visitor calls 203.0.113.20 > Router finds the fixed pair > Destination becomes 192.168.1.20 > Web server answers
+  how: Read from left to right.
+  desc: The router only swaps the address. First, the pair was typed in earlier. Second, no port changes. Without it: the packet would stop at the router. Takeaway: a fixed pair needs no first move from inside.
+@cols h01b | Fixed pairs, one for one
+  Inside: 192.168.1.20 web; 192.168.1.21 mail
+  Outside: 203.0.113.20; 203.0.113.21
+  how: Match the rows across the two columns.
+  desc: The left column holds private addresses. The right column holds public ones. First, each row is one pair. Second, two servers need two public addresses. Without it: the saving would be assumed where there is none. Takeaway: static NAT hides, it does not save.
+### Dynamic NAT
+Definition of address binding (RFC 2663, section 3.1.1): "Address binding is fixed with static address assignments and is dynamic at session startup time with dynamic address assignments." [15]
+That is, with the dynamic kind, the pair is chosen at the moment a machine starts talking.
+In simple words: a small car park where you get whichever space is free.
+Its job: it lends public addresses from a pool to inside machines on demand.
+How it works: the router keeps a pool, meaning a short list of public addresses. A machine that starts talking borrows a free one and returns it when finished [20].
+Where you meet it: in older business networks that own several public addresses but have more machines than addresses.
+Example: the course shows three public addresses and four desktops. Three get an address at once, and the fourth has to wait until one is free [20].
+Without it: each machine would need its own public address for ever, or would share one fixed list by hand.
+The course describes this as a many-to-many relationship. That is, many private machines take turns with a pool of several public addresses [20].
+A pool of three or four public addresses can serve thirty devices, as long as they do not all need the Internet at once [20].
+No real-world object: it is a rule or a piece of software inside a device, so there is nothing to photograph. The two diagrams draw it.
+@cols h02a | Three addresses, four desktops
+  Has an address: PC 1; PC 2; PC 3
+  Waiting: PC 4; no free address
+  how: Compare the two columns.
+  desc: The pool is smaller than the number of machines. First, three borrow an address. Second, the fourth waits. Without it: the limit of a pool would surprise you. Takeaway: the pool caps who is online.
+@flow h02b | Borrow and return
+  PC starts talking > Router picks a free address > PC uses it > Session ends > Address returns to pool
+  how: Read from left to right.
+  desc: An address is lent only while needed. First, it is taken. Second, it is given back. Without it: idle machines would hold addresses. Takeaway: borrowing lets a pool serve more machines.
+### Port address translation
+Official definition of Network Address Port Translation (NAPT) (RFC 2663, section 4.1.2): "NAPT extends the notion of translation one step further by also translating transport identifier (e.g., TCP and UDP port numbers, ICMP query identifiers)." [15]
+That is, the router changes the port number as well as the address, so the ports keep the conversations apart. PAT is the everyday name for NAPT.
+In simple words: one office phone number with a different extension for every caller.
+Its job: it lets many private machines share one public address.
+How it works: each outgoing flow gets its own public port. The router writes the private address and port beside it, and uses that line when the reply arrives.
+Where you meet it: in almost every home and small office router, and in cloud NAT gateways [4].
+Example: the course gives four devices the ports 1111, 2222, 3333 and 4444. A reply to port 1111 goes back to the first device [20].
+Without it: only one machine in the house could use the single public address at a time.
+This is a many-to-one relationship, and the course calls port address translation the most popular and most efficient of the three forms in homes and small offices [20].
+The devices that usually do this are routers, proxy servers and firewalls. Routers are by far the most common [20].
+@photo h03p | A real home router, where port address translation usually happens
+  soho
+  how: This one box is also a switch, a wireless access point and a firewall.
+  desc: One public address serves the whole house from here. First, the provider cable enters on the outside. Second, your devices connect on the inside. Without it: each device would need its own public address. Takeaway: the translator is a real box on a shelf.
+@seq h03a | Two laptops, one public address
+  actors: Laptop A; Laptop B; Router
+  0>2 from A port 50000
+  1>2 from B port 50000
+  2>0 reply for public 40001
+  2>1 reply for public 40002
+  how: Read from top to bottom.
+  desc: Both laptops use the same private port. First, the router gives each a different public port. Second, replies are sorted by that port. Without it: one reply could reach the wrong laptop. Takeaway: ports are the labels.
+@cols h03b | The three forms of NAT
+  Static NAT: one to one; fixed; saves nothing
+  Dynamic NAT: many to many; borrowed from a pool; saves some
+  PAT: many to one; told apart by port; saves most
+  how: Compare the three columns.
+  desc: The forms differ in how many share. First, static is fixed. Second, dynamic lends. Third, PAT shares one address. Without it: the three names would blur. Takeaway: PAT saves the most.
+### Translation table
+Definition of address binding (RFC 2663, section 3.2.1): "Once the binding between two addresses is in place, all subsequent sessions originating from or to this host will use the same binding for session based packet translation." [15]
+That is, the translator remembers each pairing and applies it to every later packet of that pairing.
+In simple words: the notebook at a reception desk that says which visitor belongs to which room.
+Its job: it remembers who is who, so that a reply reaches the machine that asked.
+How it works: one line per conversation holds the protocol, the private address and port, the public port, the remote end and a timer.
+Where you meet it: in the memory of the router. On Linux it is called the connection tracking table [8].
+Example: line one says that public port 40001 means laptop A, port 50000, talking to a web server on port 443.
+Without it: a reply would reach the router and nobody would know which inside machine it was for.
+The table is state, which means information kept between packets. For example, if the router restarts, the table is lost and open connections break.
+The table has a limited size. In other words, when it is full, new connections fail even though the line to the provider is fine [8].
+No real-world object: it is a rule or a piece of software inside a device, so there is nothing to photograph. The two diagrams draw it.
+@star h04a | What one table entry records
   center: Table entry
-  leaves: Protocol; Private address and port; Public address and port; Remote address and port; Expiry timer
+  leaves: Protocol; Private address and port; Public port; Remote address and port; Expiry timer
   how: Start in the middle and read each spoke.
-  desc: Each entry ties the private end to the public end for one remote party. A timer removes it when quiet. First, the protocol keeps TCP and UDP apart. Second, because the remote address is stored too, one public port can serve different destinations at once. Without it: the device could not tell flows apart. Takeaway: one line per conversation.
-@photo p1 | A real home router, where translation usually happens
+  desc: One entry ties the private end to the public end. First, the protocol keeps TCP and UDP apart. Second, the timer removes a quiet line. Without it: flows could not be told apart. Takeaway: one line per conversation.
+@flow h04b | The path of an outbound packet
+  Packet arrives > Look up table > New entry and port > Rewrite header > Send out
+  how: Read from left to right.
+  desc: The router checks its memory first. First, a new flow gets a line. Second, later packets reuse it. Without it: each packet might get a new port. Takeaway: one flow keeps one mapping.
+### Idle timeout and keepalive
+Definition of garbage collection on a NAT device (RFC 2663, section 2.6): "Consequently, garbage collection is necessary on NAT devices to clean up unused state about TCP sessions that no longer exist." [15]
+That is, the router must throw away old lines, and it cannot always tell a quiet connection from a dead one.
+In simple words: a cafe that clears a table when nobody has touched it for a while.
+Its job: the idle timeout frees memory and ports, and the keepalive keeps a wanted line alive.
+How it works: each line has a timer that restarts with every packet. A keepalive is a tiny message sent before the timer runs out.
+Where you meet it: in the settings of routers and cloud gateways, and in the keepalive options of databases and SSH.
+Example: a job holds a database connection, computes quietly past the limit, then finds the connection broken.
+Without it: without timeouts the table would fill. Without keepalives, quiet but wanted connections would die.
+For TCP, the standard asks that an established connection is kept idle for at least 2 hours 4 minutes [18]. For UDP, at least 2 minutes [10].
+Real products often use shorter limits, so check the number for yours. That is, a standard says what should happen, not what your box does.
+No real-world object: it is a rule or a piece of software inside a device, so there is nothing to photograph. The two diagrams draw it.
+@flow h05a | Why a quiet connection dies
+  Open connection > Long quiet > Line removed > Next send fails
+  how: Read from left to right.
+  desc: The connection works, then silence follows. First, the router forgets it. Second, the next message has no line. Without it: you would search the application for a fault it does not have. Takeaway: know your idle limit.
+@seq h05b | A keepalive holds the line
+  actors: Client; NAT router; Server
+  0>2 data
+  0>2 small keepalive before the limit
+  2>0 answer
+  0>2 more data later
+  how: Read from top to bottom.
+  desc: A small message restarts the timer. First, data flows. Second, the keepalive fills the silence. Without it: the line would be removed. Takeaway: speak before the timer ends.
+### Carrier-grade NAT
+Official definition of Carrier-Grade NAT (CGN) (RFC 6888, section 2): "A NAT-based [RFC2663] logical function used to share the same IPv4 address among several subscribers. A CGN is not managed by the subscribers." [19]
+That is, your provider translates a second time, shares one public address among many customers, and you cannot change its settings.
+In simple words: a block of flats with one street door that the landlord controls.
+Its job: it stretches the provider's few public addresses over many customers.
+How it works: your router gets an address from the range 100.64.0.0/10. The provider then translates it to a shared public address [9].
+Where you meet it: on mobile data and with many home broadband providers.
+Example: your router shows 100.71.4.9 on its outside port, while a website reports a different address.
+Without it: providers without enough IPv4 addresses could not connect new customers over IPv4.
+==If your provider shares one public address among many customers, port forwarding on your own router cannot work.== That is, the outer translator has no rule for you.
+Many people also look alike from outside. For example, blocking one address can punish innocent neighbours.
+@photo h06p | A real mobile tower, where carrier translation is very common
+  tower
+  how: Phones behind this tower usually share public addresses.
+  desc: The translator sits in the provider's network, far behind the tower. First, the phone sends. Second, the provider rewrites. Without it: each phone would need a public address. Takeaway: you may be behind two translators.
+@layers h06a | Two translators in a row
+  Your home: 192.168.1.23; your router translates
+  The provider: 100.64.0.0/10; carrier router translates
+  The Internet: one public address; shared by many
+  how: Read the rows from inside to outside.
+  desc: The packet is rewritten twice. First, at your router. Second, at the provider. Without it: a failed forwarding rule would stay a mystery. Takeaway: you control only the first translator.
+@flow h06b | Why a visitor cannot get in
+  Visitor > Shared public address > Provider has no rule for you > Dropped
+  how: Read from left to right.
+  desc: The visitor stops at the provider. First, your router never sees the packet. Second, your rule is useless here. Without it: you would keep changing your own router. Takeaway: use a tunnel behind carrier translation.
+### Port forwarding
+Definition of port forwarding (Wikipedia, Port forwarding): "In computer networking, port forwarding or port mapping is an application of network address translation (NAT) that redirects a communication request from one address and port number combination to another while the packets are traversing a network gateway, such as a router or firewall." [17]
+That is, the router changes where an incoming request goes, from its own address and port to a machine inside.
+In simple words: a receptionist who sends every call for one extension to one desk.
+Its job: it lets outside users reach one program on one inside machine.
+How it works: you map an external address and port to an internal address and port. The router rewrites the destination and passes the packet on [21].
+Where you meet it: in the settings page of a home or small office (SOHO) router. Larger firms use a separate zone called a DMZ instead [21].
+Example: all requests to port 80 of the public address go to the web server inside, also on port 80 [21].
+Without it: a visitor's first packet would match no table line and be dropped.
+The course says port forwarding is about ninety per cent like static NAT, with a port number added. That is, it publishes one port, not a whole machine [21].
+It is a cheap way to share a home game server without paying for cloud hosting, or to share a network attached storage (NAS) box [21].
+It is not very secure, because the published machine is not segmented off. It sits on the same switch as the rest of your network [21].
+|Check|What to look at|If wrong|
+|Local server|Is the program running?|Refused locally|
+|Bind address|Not only 127.0.0.1|Unreachable from router|
+|Host firewall|Does it allow the port?|Silent timeout|
+|Router rule|Right private address|Dropped|
+@photo h07p | A real home router, where the forwarding rule is typed
   router
-  how: Look at the box and its antennas.
-  desc: This box holds the translation table for a home. First, the socket for the provider is on the back, and that side carries the public address. Second, the radio and the cables to your devices are the private side. Without it: each device would need its own public address. Takeaway: the translator is a real box on a shelf.
-These are the parts of the path [5] [12] [13]. That is, each can be the reason it fails.
-|Part|What it does|Check|If wrong|
-|Local server|Answers requests|Is it running?|Refused locally|
-|Bind address|Which interface listens|Not only 127.0.0.1 for forwarding|Unreachable from router|
-|Host firewall|Allows the port|Rule present|Silent timeout|
-|Router rule|Sends traffic inward|Right private address|Dropped|
-|Public name|What visitors type|DNS or tunnel name|Wrong place|
-|TLS and login|Protect the path|Certificate valid|Exposed data|
-For a tunnel, the router rule drops out of the list. In other words, the agent connects from the inside.
-The local server can then listen only on the machine itself. That is, the agent reaches it locally and nothing else can.
-Keep the agent updated. For example, it is a program with access to your machine.
-@photo p1b | A network appliance of the kind placed at a public front
+  how: The rule lives in the memory of this box.
+  desc: The rule is one line in the router's settings. First, you choose the outside port. Second, you name the inside machine. Without it: nobody outside could start a conversation. Takeaway: open only what you mean to.
+@flow h07a | What a forwarding rule does
+  Packet to public port 80 > Match the rule > Destination becomes web server > Reply rewritten back
+  how: Read from left to right.
+  desc: The rule changes the destination. First, the request is matched. Second, the reply is changed back. Without it: the visitor would get an answer from an unknown address. Takeaway: translation works in pairs.
+@layers h07b | What the rule opens
+  Internet: any visitor
+  Router: port 80 forwarded; all other ports closed
+  Home network: web server; laptop; printer on the same switch
+  how: Read the rows from outside to inside.
+  desc: One port is open and it leads into the home network. First, the visitor reaches the web server. Second, that server shares the switch with your other devices. Without it: the risk would be hidden. Takeaway: a broken-into server can reach its neighbours.
+### SSH reverse tunnel
+Definition of remote port forwarding in SSH (RFC 4254, section 7.1): "if it wishes that connections to a port on the other side be forwarded to the local side, it must explicitly request this." [14]
+That is, your machine asks a far server to listen on a port and to send those visitors back to you.
+In simple words: you phone a friend with a public number and ask them to pass your callers down the open line.
+Its job: it makes a private machine reachable through a server that already has a public address.
+How it works: your machine connects out with SSH and sends a tcpip-forward request. Each visitor is carried back inside that one connection [14].
+Where you meet it: on any computer with an SSH client, when you also have a small server of your own on the Internet.
+Example: ssh -R 8080:localhost:3000 user@server makes port 8080 on the server lead to port 3000 on your laptop.
+Without it: you would need a router rule, a public address of your own and access to both.
+The connection goes outward first, so ordinary firewalls let it through. That is, nobody has to open an inbound door.
+By default many servers listen only for themselves, so a setting called GatewayPorts may be needed for outside visitors.
+No real-world object: it is a rule or a piece of software inside a device, so there is nothing to photograph. The two diagrams draw it.
+@seq h08a | A reverse tunnel carries a visitor in
+  actors: Visitor; Public server; Your laptop
+  2>1 connect with SSH and ask to listen
+  0>1 request port 8080
+  1>2 pass it down the SSH connection
+  2>1 answer
+  1>0 answer
+  how: Read from top to bottom.
+  desc: The laptop calls out first. First, it asks the server to listen. Second, visitors are carried back. Without it: the visitor would have no path. Takeaway: the inside opens the line.
+@flow h08b | Who connects to whom
+  Laptop dials out > Server listens > Visitor arrives > Bytes flow back
+  how: Read from left to right.
+  desc: The order matters. First, the outward connection. Second, the visitor. Without it: you would look for a router setting that is not needed. Takeaway: direction decides what is allowed.
+### Hosted tunnel service
+Definition of Cloudflare Tunnel, one such service (Cloudflare documentation, Cloudflare Tunnel): "Cloudflare Tunnel provides you with a secure way to connect your resources to Cloudflare without a publicly routable IP address." [13]
+That is, a company runs the public end, so you need no public address and no server of your own.
+In simple words: a mail forwarding company that gives you a public address and brings the letters to you.
+Its job: it gives a private program a public name with one command.
+How it works: a small program called an agent runs beside your server. It opens outgoing connections to the service, which passes visitors down them [12] [13].
+Where you meet it: in webhook testing, demos and home labs, with tools such as ngrok and Cloudflare Tunnel.
+Example: you start the agent for port 3000 and give the payment service the public name it prints.
+Without it: showing a local page to someone far away would need router changes or a deployment.
+Put a login in front of the public name and stop the agent after use. A long random name is not protection by itself.
+==The service may decrypt the traffic in order to route it, so read how it handles encryption.== By this I mean that it may be able to see your data.
+No real-world object: it is a rule or a piece of software inside a device, so there is nothing to photograph. The two diagrams draw it.
+@flow h09a | One webhook through a tunnel
+  Payment service > Relay of the company > Open tunnel > Agent > Local server
+  how: Read from left to right.
+  desc: The request enters at the public relay. First, the tunnel is already open. Second, the agent hands it to your program. Without it: the service could not call back. Takeaway: check who is calling.
+@cols h09b | Port forwarding and a tunnel
+  Forwarding: inbound port open; needs a public address; you run the security
+  Tunnel: outbound only; works behind shared address; provider sits in the path
+  how: Compare the two columns.
+  desc: The left column is direct. The right column is easier to protect but involves a third party. First, choose by what you can change. Without it: you would pick by habit. Takeaway: both are trade-offs.
+### VPN
+Official definition of virtual private network (VPN) (RFC 4949, Internet Security Glossary): "A restricted-use, logical (i.e., artificial or simulated) computer network that is constructed from the system resources of a relatively public, physical (i.e., real) network (e.g., the Internet), often by using encryption (located at hosts or gateways), and often by tunneling links of the virtual network across the real network." [22]
+That is, it is a private network that exists only in software, carried across the public one, usually encrypted.
+In simple words: a sealed private corridor running through a busy public hall.
+Its job: it lets a remote person or a remote site use a private network safely.
+How it works: client software and a VPN server build a tunnel. Your packets are wrapped inside other packets and encrypted for the journey [23].
+Where you meet it: at work from home, between two offices, and in personal services such as NordVPN.
+Example: a remote worker starts the VPN client and can then open the file server in the office.
+Without it: staff would have to publish office machines to the whole Internet, or could not reach them at all.
+The tunnel is encapsulating one protocol within another, and the course shows your IP packets travelling inside an encrypted tunnel that outsiders cannot read [23].
+A remote access VPN, also called client-to-site, connects one remote worker to the workplace [23].
+A site-to-site VPN, also called an intranet VPN, joins the networks of two buildings over the Internet [23].
+A personal VPN service hides what you visit from your Internet provider (ISP), and websites see the server's location. That is, you can appear to be in another country [23].
+Most websites already use HTTPS. A VPN adds one more layer, which the course calls defense in depth [23].
+A personal service moves the trust from your provider to the VPN company. In other words, it does not make you unknown to everyone.
+@photo h10p | A real network appliance of the kind that ends office VPN tunnels
   fwapp
-  how: Look at the two rows of ports on the front.
-  desc: A box like this faces the outside and passes allowed connections to machines behind it. First, it is the one address the world sees. Without it: each inside machine that offers a service would need its own opening to the world. Takeaway: put one guarded door in front.
+  how: The tunnel from a remote worker ends at a box like this.
+  desc: This box faces the Internet on one side and the office on the other. First, it checks who connects. Second, it unwraps the tunnel. Without it: the office would have no guarded entrance. Takeaway: one door, with identity.
+@flow h10a | Remote access through a tunnel
+  Laptop with VPN client > Encrypted tunnel over the Internet > VPN server > Office file server
+  how: Read from left to right.
+  desc: The private data crosses the public network inside a wrapper. First, the client encrypts. Second, the server unwraps. Without it: others on the path could read more. Takeaway: private inside, public outside.
+@cols h10b | The kinds of VPN
+  Remote access: one person; client software; reaches the office
+  Site to site: two buildings; devices at each end; joins two networks
+  Personal service: one person; company server; changes where you appear
+  how: Compare the three columns.
+  desc: They share the tunnel idea and differ in the two ends. First, a person and an office. Second, two offices. Third, a person and a service. Without it: the word VPN would mean one thing. Takeaway: ask what sits at each end.
+### STUN, TURN and ICE
+Official definition of Session Traversal Utilities for NAT (STUN) (RFC 8489, abstract): "Session Traversal Utilities for NAT (STUN) is a protocol that serves as a tool for other protocols in dealing with NAT traversal." [24]
+That is, it is a helper that other programs use to get through translators. TURN and ICE build on it [7].
+In simple words: asking a friend outside to read you the return address on your own letter.
+Its job: STUN reports your public address, TURN relays traffic, and ICE picks a path that works.
+How it works: each device asks a STUN server what address it appears to have. The devices swap those answers and try them. If all fail, a TURN relay carries the data.
+Where you meet it: in video calls, online games and browser calls using WebRTC.
+Example: two friends start a video call from two homes. ICE tries the direct path first and falls back to the relay.
+Without it: many calls between two private networks would connect in one direction or not at all.
+Some translators keep one public port for every destination, and others choose a new one each time [10]. That is why direct calls work on one network and fail on another.
+A relay costs bandwidth, because every second of the call passes through it. For example, a calling product has to budget for it.
+No real-world object: it is a rule or a piece of software inside a device, so there is nothing to photograph. The two diagrams draw it.
+@seq h11a | Asking for your public address
+  actors: Device behind NAT; NAT router; STUN server
+  0>2 what address do you see
+  2>0 you appear as 203.0.113.7 port 40001
+  how: Read from top to bottom.
+  desc: The device cannot see its own public address. First, it asks outside. Second, the server answers with what it saw. Without it: the device could only offer its private address. Takeaway: ask someone outside.
+@flow h11b | How ICE chooses a path
+  Gather addresses > Exchange them > Try direct > Use TURN relay if direct fails
+  how: Read from left to right.
+  desc: The cheap path is tried first. First, addresses are collected. Second, the pairs are tested. Without it: a call would have one chance. Takeaway: always keep a relay fallback.
 ## 8
 Follow two laptops in one home visiting the same site. That is, notice how ports keep them apart.
 Step 1: laptop A sends from 192.168.1.10 port 50000, and laptop B sends from 192.168.1.11 port 50000.
@@ -638,3 +904,10 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [15] RFC 2663, https://www.rfc-editor.org/rfc/rfc2663
 - [16] RFC 1983, https://www.rfc-editor.org/rfc/rfc1983
 - [17] Wikipedia, https://en.wikipedia.org/wiki/Port_forwarding
+- [18] RFC 5382, NAT Behavioral Requirements for TCP, 2008.
+- [19] RFC 6888, Common Requirements for Carrier-Grade NATs, 2013.
+- [20] Udemy course, Introduction to Computer Networks for Non-Techies, lesson Network Address Translation (NAT) and the two public and private address lessons.
+- [21] The same course, lesson Port Forwarding.
+- [22] RFC 4949, Internet Security Glossary, Version 2, 2007.
+- [23] The same course, lesson VPN.
+- [24] RFC 8489, Session Traversal Utilities for NAT (STUN), 2020.

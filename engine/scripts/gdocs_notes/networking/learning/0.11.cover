@@ -1,0 +1,68 @@
+# Points of the course lessons (Rule 121). DMZ, ACL and the other security lessons belong to the security note.
+FOLDER: 21_Network Segmentation
+FILE: 01_Section Introduction/01_Section Introduction.md
+FILE: 02_Network Address Translation (NAT)/02_Network Address Translation (NAT).md
+NAT maps private addresses to public addresses | private ; public ; map/mapped | text
+NAT preserves scarce public IPv4 addresses | preserve/save ; public ; addresses | text
+NAT hides private addresses, which adds security | hide/hides/hidden ; private | text
+The three forms are static, dynamic and port address translation | static ; dynamic ; port address translation | text
+Port address translation is the most popular at home and in small offices | home ; most ; port address translation | text
+Routers, proxy servers and firewalls do NAT | routers ; proxy ; firewalls | text
+Static NAT is one to one, for example a public web server | one-to-one/one to one ; web server | text
+Dynamic NAT uses a pool and is many to many | pool ; many-to-many/many to many | text
+With three addresses and four desktops the fourth waits | three ; four ; wait | picture
+PAT is many to one with dynamic port numbers | many-to-one/many to one ; port | text
+The PAT table gives each device a port and replies use it | 1111 ; reply ; first | text
+Static mapping picture | visitor ; fixed ; pair | picture
+FILE: 03_Demilitarized Zone (DMZ)/03_Demilitarized Zone (DMZ).md
+FILE: 04_Port Forwarding/04_Port Forwarding.md
+Port forwarding lets outside users reach an internal machine | outside/external ; inside/internal ; users/machine | text
+Home and small office routers have it, enterprises use a DMZ | SOHO ; DMZ | text
+A home game server shared without paying for cloud hosting | game server ; cloud | text
+It maps external address and port to internal address and port | external ; internal ; port | text
+It is about ninety per cent like static NAT, with a port | static NAT ; port ; ninety per cent | text
+Port 80 is forwarded to the web server | port 80 ; web server | text
+It is cheap but not very secure, the network is not segmented | secure ; segmented ; switch | text
+Network attached storage can be shared this way | network attached storage | text
+Forwarding picture | port 80 ; web server ; reply | picture
+FILE: 05_Access Control Lists (ACLs)/05_Access Control Lists (ACLs).md
+FOLDER: 24_Network Security
+FILE: 01_Section Introduction/01_Section Introduction.md
+FILE: 02_The CIA Triad/02_The CIA Triad.md
+FILE: 03_Least Privilege/03_Least Privilege.md
+FILE: 04_Acceptable Use Policy/04_Acceptable Use Policy.md
+FILE: 05_Defense in Depth/05_Defense in Depth.md
+FILE: 06_Intranet, Extranet and the Internet/06_Intranet, Extranet and the Internet.md
+FILE: 07_VPN/07_VPN.md
+A VPN connects remotely in a secure encrypted way | remote ; encrypted | text
+Client software and a VPN server build a tunnel | client ; server ; tunnel | text
+Tunnelling encapsulates one protocol within another | encapsulating ; protocol ; within | text
+Remote access VPN is client to site | remote access ; client-to-site | text
+Site to site or intranet VPN joins two buildings | site-to-site ; intranet ; buildings | text
+Personal VPN hides activity from the ISP and changes apparent country | ISP ; country | text
+VPN adds defense in depth on top of HTTPS | HTTPS ; defense in depth | text
+Tunnel picture through the Internet | VPN server ; tunnel ; Internet | picture
+FILE: 08_Firewalls/08_Firewalls.md
+FILE: 09_Web Proxy Servers/09_Web Proxy Servers.md
+FILE: 10_Network Intrusion Detection & Prevention/10_Network Intrusion Detection & Prevention.md
+FILE: 11_Cisco Packet Lab # 13 Configure Server Firewall to/11_Cisco Packet Lab # 13 Configure Server Firewall to.md
+FOLDER: 14_A Deeper Dive into IPv4 Addresses and Su
+FILE: 01_IP Address Classification and Subnet Masks/01_IP Address Classification and Subnet Masks.md
+FILE: 02_The Power of 2's/02_The Power of 2's.md
+FILE: 03_Public versus Private IP Addresses/03_Public versus Private IP Addresses.md
+Public addresses are routable on the Internet and private ones are not | public ; private ; routable | text
+Private addresses are unregistered and anyone may use them | unregistered ; anyone | text
+Providers do not forward private addresses | provider/providers ; forward ; private | text
+The three private ranges | 10.0.0.0 ; 172.16.0.0 ; 192.168.0.0 | text
+They are one class A, 16 class B and 256 class C networks | Class A ; 16 ; 256 | text
+Every home on a street may use the same private network | street ; same ; private | text
+NAT was a short-term fix and IPv6 is the long answer, with dual stack | short-term ; IPv6 ; dual stack | text
+Small office devices have NAT on by default | default ; NAT ; SOHO | text
+FILE: 04_Public versus Private IP Addresses Visualized/04_Public versus Private IP Addresses Visualized.md
+A SOHO box is router, access point, firewall, NAT device and switch | SOHO/home router ; access point ; firewall ; switch | text
+ipconfig shows the private address and a website shows the public one | ipconfig ; public ; private | text
+The router has a private side and a public side | inside ; outside ; router | text
+Home network with one public address picture | private ; public ; router | picture
+FILE: 05_The Loopback IP Address/05_The Loopback IP Address.md
+FILE: 06_NetLab Simulator Lab #5 Assigning Static IP Addres/06_NetLab Simulator Lab #5 Assigning Static IP Addres.md
+FILE: 07_Cisco Packet Lab # 6 Assigning Static IP Addresses/07_Cisco Packet Lab # 6 Assigning Static IP Addresses.md

@@ -1,14 +1,20 @@
-# What a beginner must learn from 0.11 (Rule 118); merge of old 0.0.10 and 0.0.10a
-FROM: RFC 3022 (traditional NAT); RFC 1918 (private ranges); Kurose and Ross, Computer Networking, chapter 4; RFC 4254 (SSH forwarding)
-MAIN: d3
-NAT/Network address translation | What does a NAT router do to a packet on the way out and on the way back? | both
+# What a beginner must learn from 0.11 (Rule 118); rewrite of the merged 0.0.10 and 0.0.10a note
+FROM: the NAT, port forwarding, VPN and public/private address lessons of sections 14, 21 and 24 of the Udemy course Introduction to Computer Networks for Non-Techies; RFC 1918, 2663, 3022, 4254, 4949, 6888, 8489
+MAIN: h00
+PARTS: Static NAT; Dynamic NAT; Port address translation; Translation table; Idle timeout and keepalive; Carrier-grade NAT; Port forwarding; SSH reverse tunnel; Hosted tunnel service; VPN; STUN, TURN and ICE
+EACH: Its job; How it works; Where you meet it; Example; Without it
+PICTURES: 2
+Static NAT | What does static NAT map, and when is it used? | both
+Dynamic NAT | What happens when the address pool is empty? | both
+Port address translation/PAT | How do many machines share one public address? | both
+Translation table | What is stored in the translation table and why? | both
+Idle timeout/Keepalive | Why does a quiet connection die and what prevents it? | both
+Carrier-grade NAT/CGNAT | What is carrier-grade NAT and what does it stop you doing? | both
+Port forwarding | What does a port forwarding rule do, and what is its risk? | both
+Reverse tunnel | Why can a tunnel reach a machine that has no open inbound port? | both
+Hosted tunnel | What does a tunnel service do for you, and what do you trust it with? | both
+VPN | What are the kinds of VPN? | both
+TURN | How do two devices behind translators reach each other? | both
 Private address | Which address ranges are private, and why can outsiders not reach them? | explain
-PAT | How can many machines share one public address? | explain
-Translation table | What is stored in the translation table and why? | explain
-Port forwarding | What does a port forwarding rule do? | explain
-Tunnel | Why can a tunnel reach a machine that has no open inbound port? | explain
-CGNAT | What is carrier-grade NAT and what does it stop you doing? | explain
 Port exhaustion | What is port exhaustion and when does it happen? | explain
-Keepalive | Why does a quiet connection die and what prevents it? | explain
 Firewall | Is NAT a firewall? | explain
-Router | Where does the translation happen? | picture
