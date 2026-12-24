@@ -8664,7 +8664,7 @@
    "kind": "star",
    "title": "Four equal subnets behind one router",
    "data": [
-    "center: Router",
+    "centre: Router",
     "leaves: Network .0/26, address .1; Network .64/26, address .65; Network .128/26, address .129; Network .192/26, address .193"
    ]
   },

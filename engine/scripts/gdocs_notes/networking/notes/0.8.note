@@ -1,7 +1,7 @@
 TITLE: 0.8 IPv4 Addressing: Subnet Masks, CIDR and Subnetting
 SUB: Networking, Beginner to intermediate. How an address says which network a machine is in, and how to divide a network.
 ## 1
-In real life: an IPv4 address is a setting stored by the operating system for each network interface, and routers hold tables of address blocks in their memory [1]. So it is not a part you can touch.
+In real life: an IPv4 address is a setting stored by the operating system for each network interface, and routers hold tables of address blocks in their memory [1]. So it is software data, not a part you can touch.
 A network card has a MAC address, but that address says nothing about where the card is. That is, a list of MAC addresses cannot be summarised. Every device would need its own line in every router on Earth.
 We need an address that has structure. By this I mean that part of the address should name the group, and the rest should name the member of the group.
 A postal address works like this. For example, the city comes first in the sorting, and the house number matters only when the letter has arrived in the right city.
@@ -500,7 +500,7 @@ No real-world object: it is a method, so there is no object to photograph.
   how: Read each row from left to right.
   desc: The two rows have the same shape. First, each holds 128 addresses. Second, 126 are usable. Without it: the second half might be forgotten. Takeaway: equal halves.
 @star k16b | Four equal subnets behind one router
-  center: Router
+  centre: Router
   leaves: Network .0/26, address .1; Network .64/26, address .65; Network .128/26, address .129; Network .192/26, address .193
   how: Start at the router and follow each line.
   desc: The router has one address in each subnet. First, it is the first usable one. Second, hosts use it as their gateway. Without it: the four groups could not talk. Takeaway: one router address per subnet.
