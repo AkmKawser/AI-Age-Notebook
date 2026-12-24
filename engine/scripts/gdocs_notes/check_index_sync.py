@@ -9,7 +9,8 @@ Checks (offline):
   * every written networking note is in networking/order.json (old note code to
     new outline number);
   * every number in that file has exactly one outline row, marked Written, with
-    one Google Docs link for each note it holds.
+    one Google Docs link for each note it holds (one in all once the entry in
+    order.json says "merged": true).
 
 The local copy can only be compared with the cloud through an export of the
 Google Doc. With a `gdocs` command on PATH the export is automatic; without it,
@@ -91,8 +92,11 @@ def find_problems(path: Path, note_codes: list[str], order: list[dict] | None = 
         links = [link for link in hits[0]["links"] if "/document/d/" in link]
         if not hits[0]["status"].startswith("Written"):
             problems.append(f"{new}: notes exist but status is {hits[0]['status']}")
-        elif len(links) != len(entry["old"]):
-            problems.append(f"{new}: {len(links)} note links, expected {len(entry['old'])}")
+        else:
+            # "merged": the old notes now live in one note, so one link is right
+            expected = 1 if entry.get("merged") else len(entry["old"])
+            if len(links) != expected:
+                problems.append(f"{new}: {len(links)} note links, expected {expected}")
     return problems
 
 
