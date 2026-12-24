@@ -102,6 +102,7 @@ add("na", "Tooling: manifests, watchers, mirrors, commit messages", 77, 78, 79, 
 add("na", "Chat replies in English", 85)
 add("na", "Projects, catalog and case-study notes", 99, 106, 107)
 add("na", "Sections 3.1 to 3.3 and 3.7 restate Rules 56 to 105 for live tabs", "3.1", "3.2", "3.3", "3.7")
+add("na", "One Drive folder per note: where files sit in Drive, not checkable from a file", 126)
 
 
 def missing() -> list[str]:
