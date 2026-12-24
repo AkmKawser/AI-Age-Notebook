@@ -6407,6 +6407,675 @@
    ]
   },
   {
+   "note": "0.5",
+   "key": "d1",
+   "kind": "cols",
+   "title": "Direct wires or a central box",
+   "data": [
+    "Direct wires: 10 machines need 45 cables; adding one means many new cables; faults are hard to trace",
+    "Central box: 10 machines need 10 cables; adding one needs one cable; one port shows the fault"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "d2",
+   "kind": "star",
+   "title": "A post system as network devices",
+   "data": [
+    "center: Your message",
+    "leaves: Letter slot: network card; Noticeboard: hub; Porter: switch; Post office: router; Gate guard: firewall"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "d3",
+   "kind": "layers",
+   "title": "Every device by what it reads, and the seven network shapes",
+   "data": [
+    "Signals only: Hub; Range extender; Media converter; Modem",
+    "MAC address: Network interface card; Switch; Wireless access point",
+    "IP address: Router; DHCP server; VoIP phone",
+    "Rules: Firewall",
+    "Many jobs, one box: SOHO device",
+    "Wired shapes: Ring; Star; Mesh; Hybrid",
+    "Wireless shapes: Ad hoc; Infrastructure; Wireless mesh"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "d4",
+   "kind": "flow",
+   "title": "Stages 1 to 3, from a cable to a switch",
+   "data": [
+    "Two machines, one cable > Hub: everyone hears all > Switch: only the target hears"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "d5",
+   "kind": "down",
+   "title": "Stages 4 and 5, the finished small office",
+   "data": [
+    "Provider line > Modem > Firewall > Router > Switch > Access point and computers"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "d15",
+   "kind": "flow",
+   "title": "A small physical layout: wired on one side, wireless on the other",
+   "data": [
+    "Two PCs > Switch or router > Access point > Two laptops"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "p1",
+   "kind": "photo",
+   "title": "A real network card",
+   "data": [
+    "nic"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "n1",
+   "kind": "down",
+   "title": "The card sending data out",
+   "data": [
+    "Operating system: a packet > Card adds a frame with MAC addresses > Card makes signals > Cable or air"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "n2",
+   "kind": "down",
+   "title": "The card receiving data",
+   "data": [
+    "Cable or air: signals > Card rebuilds the frame > Is it for my MAC address? > Operating system gets the data"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "p2",
+   "kind": "photo",
+   "title": "A real network hub",
+   "data": [
+    "hub"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "h1",
+   "kind": "star",
+   "title": "PC1 sends to PC4, and everyone hears it",
+   "data": [
+    "center: Hub",
+    "leaves: PC1: sends; PC2: hears, discards; PC3: hears, discards; PC4: accepts"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "h2",
+   "kind": "seq",
+   "title": "Two senders collide on a hub",
+   "data": [
+    "actors: PC1; Hub; PC3",
+    "0>1 frame for PC4",
+    "2>1 frame for PC1",
+    "1>1 signals collide",
+    "1>0 both must send again"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "p3",
+   "kind": "photo",
+   "title": "A real network switch",
+   "data": [
+    "switch"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "s1",
+   "kind": "flow",
+   "title": "How a switch handles a frame",
+   "data": [
+    "Frame arrives > Learn source address > Look up destination > Known: one port > Unknown: flood all ports"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "s2",
+   "kind": "star",
+   "title": "PC1 sends to PC4 through a switch",
+   "data": [
+    "center: Switch",
+    "leaves: PC1: sends; PC2: hears nothing; PC3: hears nothing; PC4: receives"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "p4",
+   "kind": "photo",
+   "title": "A real wireless access point",
+   "data": [
+    "ap"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "w1",
+   "kind": "down",
+   "title": "From a phone to the wired network",
+   "data": [
+    "Phone > Radio (Wi-Fi) > Access point > Cable > Switch"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "w2",
+   "kind": "down",
+   "title": "From the wired network back to a smart plug",
+   "data": [
+    "Switch > Cable > Access point > Radio (Wi-Fi) > Smart plug"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "p5",
+   "kind": "photo",
+   "title": "A real Wi-Fi range extender",
+   "data": [
+    "extender"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "r1",
+   "kind": "flow",
+   "title": "Carrying the signal farther",
+   "data": [
+    "Access point > Extender in the hallway > Laptop in the far room"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "r2",
+   "kind": "flow",
+   "title": "The reply coming back",
+   "data": [
+    "Laptop in the far room > Extender > Access point > Wired network"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "p6",
+   "kind": "photo",
+   "title": "A real home router",
+   "data": [
+    "router"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "o1",
+   "kind": "flow",
+   "title": "Two networks joined by a router",
+   "data": [
+    "PC1 > Switch 1 > Router > Switch 2 > PC3"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "o2",
+   "kind": "down",
+   "title": "The router's choice for one packet",
+   "data": [
+    "Packet arrives > Read destination IP address > Look in routing table > Pick the best path > Send in a new frame"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "p7",
+   "kind": "photo",
+   "title": "The circuit board of a real DSL modem",
+   "data": [
+    "modem"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "m1",
+   "kind": "down",
+   "title": "Coming in: demodulation",
+   "data": [
+    "Provider coax: line signal > Modem demodulates > RJ-45: digital data > Router > PC"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "m2",
+   "kind": "down",
+   "title": "Going out: modulation",
+   "data": [
+    "PC > Router > RJ-45: digital data > Modem modulates > Provider coax"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "p8",
+   "kind": "photo",
+   "title": "The back of a real all-in-one home router",
+   "data": [
+    "soho"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "g1",
+   "kind": "star",
+   "title": "The jobs inside one SOHO box",
+   "data": [
+    "center: SOHO box",
+    "leaves: Router; Switch; Access point; Firewall; DHCP server; NAT"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "g2",
+   "kind": "down",
+   "title": "A laptop reaching the Internet through the box",
+   "data": [
+    "Laptop on Wi-Fi > Access point part > Router part with NAT > Firewall part > WAN socket to modem"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "p9",
+   "kind": "photo",
+   "title": "A real fibre media converter",
+   "data": [
+    "converter"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "v1",
+   "kind": "flow",
+   "title": "Copper to fibre",
+   "data": [
+    "Switch > Copper cable (electrical) > Media converter > Fibre (light) > Server"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "v2",
+   "kind": "flow",
+   "title": "Fibre back to copper",
+   "data": [
+    "Server > Fibre (light) > Media converter > Copper cable (electrical) > Switch"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "p10",
+   "kind": "photo",
+   "title": "The back of a real hardware firewall",
+   "data": [
+    "firewall"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "f1",
+   "kind": "flow",
+   "title": "One packet meets the rules",
+   "data": [
+    "Packet from outside > Firewall checks IP, protocol, port > Allowed: pass inside > Denied: drop"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "f2",
+   "kind": "layers",
+   "title": "Three generations, each reading more",
+   "data": [
+    "First: packet filtering; IP, protocol, port",
+    "Second: circuit-level; TCP handshake",
+    "Third: application layer; NGFW reads content"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "p11",
+   "kind": "photo",
+   "title": "A real server, the kind of machine a large network runs DHCP on",
+   "data": [
+    "server"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "q1",
+   "kind": "seq",
+   "title": "DORA: a new PC gets an address",
+   "data": [
+    "actors: New PC; DHCP server",
+    "0>1 Discover: any server?",
+    "1>0 Offer: take this address",
+    "0>1 Request: I want it",
+    "1>0 Acknowledgment: it is yours"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "q2",
+   "kind": "cols",
+   "title": "Leased or static",
+   "data": [
+    "Leased by DHCP: automatic; returns to the pool; few mistakes",
+    "Static: typed by hand; stays the same; risk of conflicts"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "p12",
+   "kind": "photo",
+   "title": "A real IP desk phone",
+   "data": [
+    "voip"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "i1",
+   "kind": "flow",
+   "title": "Your voice going out",
+   "data": [
+    "Voice > Phone makes packets > Switch > Router > Internet"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "i2",
+   "kind": "flow",
+   "title": "The other voice coming in",
+   "data": [
+    "Internet > Router > Switch > Phone rebuilds sound > You hear"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "p13",
+   "kind": "photo",
+   "title": "Real SDH equipment, used to build carrier rings",
+   "data": [
+    "sdh"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "k1",
+   "kind": "flow",
+   "title": "A ring of 6 nodes",
+   "data": [
+    "Node 1 > Node 2 > Node 3 > Node 4 > Node 5 > Node 6 > Back to node 1"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "k2",
+   "kind": "cols",
+   "title": "One break, two kinds of ring",
+   "data": [
+    "Classic single ring: one direction; a break stops it",
+    "Dual ring: two directions; traffic turns back and continues"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "p14",
+   "kind": "photo",
+   "title": "Real switches in a rack, the centres of many stars",
+   "data": [
+    "rack"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "t1",
+   "kind": "star",
+   "title": "A star topology",
+   "data": [
+    "center: Switch",
+    "leaves: PC; Laptop; Printer; Server; Access point; Camera"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "t2",
+   "kind": "flow",
+   "title": "A laptop prints through the centre",
+   "data": [
+    "Laptop > Switch (centre) > Printer only"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "p15",
+   "kind": "photo",
+   "title": "Real network ports, one of which each mesh link uses up",
+   "data": [
+    "ethport"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "e1",
+   "kind": "cols",
+   "title": "Full mesh of D1, S1, S2 and S3",
+   "data": [
+    "D1 links: S1; S2; S3",
+    "S1 links: D1; S2; S3",
+    "S2 links: D1; S1; S3",
+    "S3 links: D1; S1; S2"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "e2",
+   "kind": "cols",
+   "title": "Partial mesh after removing two desktop links",
+   "data": [
+    "D1: S1 only",
+    "S1: D1; S2; S3",
+    "S2: S1; S3",
+    "S3: S1; S2"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "p16",
+   "kind": "photo",
+   "title": "A real rack server in a data centre, part of a mixed network",
+   "data": [
+    "rack1u"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "y1",
+   "kind": "flow",
+   "title": "Core mesh, star outward",
+   "data": [
+    "Desktops and laptops > Access switch (star) > Two core switches (mesh) > Two servers"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "y2",
+   "kind": "cols",
+   "title": "Which shape goes where",
+   "data": [
+    "Edge: star; one cable per user; cheap",
+    "Core: mesh; two paths; survives a fault",
+    "Carrier links: ring; turns back on a cut"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "p17",
+   "kind": "photo",
+   "title": "A real smartphone, one end of many ad hoc links",
+   "data": [
+    "phone"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "a1",
+   "kind": "flow",
+   "title": "Laptop and phone, directly",
+   "data": [
+    "Laptop > Radio > Smartphone"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "a2",
+   "kind": "seq",
+   "title": "Watch and phone",
+   "data": [
+    "actors: Smartwatch; Phone",
+    "0>1 heart rate reading",
+    "1>0 new message alert"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "p18",
+   "kind": "photo",
+   "title": "A real home router acting as the access point",
+   "data": [
+    "router"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "b1",
+   "kind": "star",
+   "title": "Everything joins the access point",
+   "data": [
+    "center: Access point",
+    "leaves: Laptop; Tablet; Phone; Console; Wired network"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "b2",
+   "kind": "seq",
+   "title": "One laptop sends to another",
+   "data": [
+    "actors: Laptop A; Access point; Laptop B",
+    "0>1 file by radio",
+    "1>2 passed on by radio"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "p19",
+   "kind": "photo",
+   "title": "Real mesh nodes",
+   "data": [
+    "meshnode"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "j1",
+   "kind": "flow",
+   "title": "Hop by hop to the wired node",
+   "data": [
+    "Laptop > Node 3 > Node 2 > Node 1 (wired) > Router"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "j2",
+   "kind": "cols",
+   "title": "When node 2 fails",
+   "data": [
+    "Before: node 3 sends through node 2; full coverage",
+    "After: node 3 sends straight to node 1; a little less coverage"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "d6",
+   "kind": "seq",
+   "title": "One request through the boxes",
+   "data": [
+    "actors: Laptop; Switch; Router; Internet",
+    "0>1 frame for the router",
+    "1>2 forward to one port",
+    "2>2 NAT and rule check",
+    "2>3 packet to the server",
+    "3>2 reply comes back",
+    "2>0 delivered to the laptop"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "d7",
+   "kind": "down",
+   "title": "A shop video call",
+   "data": [
+    "Tablet (radio) > Access point > Switch (power and data) > Router (priority) > Firewall (allow) > Fibre terminal"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "d14",
+   "kind": "down",
+   "title": "The home lab, from the provider to the devices",
+   "data": [
+    "ISP > Cable modem > Wireless router > Switch > Desktop, laptop, NAS, printer; iPad and Android phone by radio"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "d8",
+   "kind": "flow",
+   "title": "How a switch handles a frame",
+   "data": [
+    "Frame arrives > Learn source address > Look up destination > Known: one port > Unknown: flood all ports"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "d9",
+   "kind": "seq",
+   "title": "The switch learns two addresses",
+   "data": [
+    "actors: Machine A; Switch; Machine B",
+    "0>1 frame for B",
+    "1>2 flooded: B unknown",
+    "2>1 reply for A",
+    "1>0 sent to A only"
+   ]
+  },
+  {
+   "note": "0.5",
+   "key": "d10",
+   "kind": "flow",
+   "title": "Which box failed",
+   "data": [
+    "Port light on? > Reach the printer? > Reach the router? > Reach a public address? > Names resolve?"
+   ]
+  },
+  {
    "note": "0.6.3",
    "key": "d1",
    "kind": "flow",
