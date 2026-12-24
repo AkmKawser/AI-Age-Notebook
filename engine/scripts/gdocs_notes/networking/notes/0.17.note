@@ -77,6 +77,8 @@ An interrupt is a signal from hardware that asks the processor for attention. Fo
 ## 4
 Official definition of socket (RFC 793, glossary): "An address which specifically includes a port identifier, that is, the concatenation of an Internet Address with a TCP port." [10]
 That is, a socket is an IP address and a port taken together.
+The RFC definition gives the name of a socket, and the record that the operating system keeps in memory is the socket your program works with. Many connection sockets on one server can carry the same address and port, because the system also looks at the client's address and port to tell them apart [10].
+In simple words: the address and port are like a building's street address, and each connection is one separate conversation going on inside that building.
 In simple words: building address plus flat number.
 Official definition of TCP (RFC 9293, section 2.2): "TCP provides a reliable, in-order, byte-stream service to applications." [11]
 That is, the application gets its bytes complete and in the order they were sent, as one continuous flow.
