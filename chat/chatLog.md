@@ -6852,3 +6852,6 @@ This file records the chronological session log of all user requests, architectu
 ## 2026-12-25: note 0.3.2 Application Protocols slides
 
 - 22 story decks published in "Slides - 0.3.2 Application Protocols", previews and play links added under all 22 sections and checked.
+
+## 2026-12-25 TLS slides (claude)
+- Added 22 story decks for note 0.20 TLS in "Slides - 0.20 TLS, HTTPS, Keys and Certificates", with a preview and play link under each section heading. Verified 22/22.
