@@ -6675,3 +6675,13 @@ This file records the chronological session log of all user requests, architectu
 **Agent response:** Reported the new link, the tool changes and the small icon points still open.
 
 ---
+
+## 2026-12-24 — Note 0.6 Data Link Layer rewritten and published
+
+**User instruction:** continuation of "Yes, start with 0.0.4" (approval to apply the same treatment to the other networking notes, replacing their current text).
+
+**Agentic log:** Wrote note 0.6 with a section for each of 17 parts (68 pictures), covering all twelve switching lessons of the course, with real photos where a physical object exists. A second AI reviewer passed all 116 entries after fixes; it caught two wrongly identified photos, which were replaced. Added icon rules in `alex_nodes.py`. Uploaded as a new Google Doc (1qVXCLd31q30g8Zodo3AXrcVKTJQyIWvhnqe0FlyYR2g), relinked it in the Master Outline, and moved the old 0.0.6 doc through `.trash` to the Drive trash (checked: text and highlights matched its source, no comments or suggestions).
+
+**Agent response:** Reported the new link and what remains: the other networking notes.
+
+---
