@@ -32,7 +32,7 @@ STATE, RECEIPTS, READS, LOG = (HOME / n for n in ("state.json", "receipts.json",
 
 # Highest rule number whose effect on this checker has been reviewed (Rule 75).
 # A newer rule blocks every note until a check is added (or judged uncheckable) and this is raised.
-REVIEWED_UP_TO = 125  # 124 (which topics get notes) is agent behaviour; 125 decks: deck_errors(); 123 is the index column, checked by check_index_sync.py; 117 is agent behaviour; 118, 120-122 are checked by note_learning.py; 119 by definition_errors()
+REVIEWED_UP_TO = 126  # 126 (one Drive folder per note) is where files sit in Drive, not checkable from a file; 124 (which topics get notes) is agent behaviour; 125 decks: deck_errors(); 123 is the index column, checked by check_index_sync.py; 117 is agent behaviour; 118, 120-122 are checked by note_learning.py; 119 by definition_errors()
 
 STEPS_105 = ["problem", "analogy", "basics", "concept in detail", "buildup", "fits", "parts", "cooperate",
              "real-world", "use it", "inside the tools", "code", "testing", "deeper", "name", "3 am",
