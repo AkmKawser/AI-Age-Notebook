@@ -94,6 +94,14 @@ That is, LLC cares whether the data arrived well and at a pace the receiver can 
   Layer 1 below: bits as signals
   how: Read the rows from top to bottom, from the packet down to the wire.
   desc: A packet arrives from above. LLC handles errors and pace. MAC handles the address and the turn to send. Layer 1 sends the bits. First, data goes down when sending and up when receiving. Without it: one layer would hide two separate jobs. Takeaway: LLC checks, MAC addresses.
+@layers k00c | The seventeen parts of the data link layer
+  Naming and delivery: Ethernet frame; MAC address; MAC address table; ARP
+  Sharing the medium: Collision domain; Broadcast domain; CSMA/CD
+  The boxes: Unmanaged switch; Managed switch; Layer 3 switch
+  Splitting a network: VLAN; Access port; Trunk port; Native VLAN
+  Extra jobs: Port mirroring; Power over Ethernet; Spanning Tree Protocol
+  how: Read each row as one family of parts.
+  desc: The rows group the seventeen parts. The first names and delivers. The second shares the medium. The third is the hardware. The fourth splits a network. The last holds extra jobs. First, each part gets its own section below. Without it: the list would be hard to hold in mind. Takeaway: five families, one layer.
 ## 5
 We now grow one office network and meet each problem in turn. That is, every feature of this layer exists for a reason.
 Stage 1: two machines on one cable. A frame with an address and a check value is enough.
@@ -120,14 +128,6 @@ The link layer shows up in design at specific places. That is, you decide it mos
 In public clouds you normally do not manage switches. The provider builds virtual networks, and many forms of broadcast are not supported there.
 For example, software that finds its peers by broadcasting on an office network may find nobody after a move to the cloud. In other words, know which assumptions are about the local link.
 ## 7
-@layers k00c | The seventeen parts of the data link layer
-  Naming and delivery: Ethernet frame; MAC address; MAC address table; ARP
-  Sharing the medium: Collision domain; Broadcast domain; CSMA/CD
-  The boxes: Unmanaged switch; Managed switch; Layer 3 switch
-  Splitting a network: VLAN; Access port; Trunk port; Native VLAN
-  Extra jobs: Port mirroring; Power over Ethernet; Spanning Tree Protocol
-  how: Read each row as one family of parts.
-  desc: The rows group the seventeen parts. The first names and delivers. The second shares the medium. The third is the hardware. The fourth splits a network. The last holds extra jobs. First, each part gets its own section below. Without it: the list would be hard to hold in mind. Takeaway: five families, one layer.
 Here are the seventeen parts of this layer in one table [2]. That is, one look gives you the map before the details.
 |Part|What it is, in one full line|If it is missing or fails|
 |Ethernet frame|The package that carries a packet across one link|Bits have no start and no owner|
