@@ -333,7 +333,7 @@ All that checking and repeating slows a half duplex network, while a full duplex
 @down k07a | The CSMA/CD steps
   Listen to the line > Busy: wait > Free: send and keep listening > Collision? Send jam signal > Random back-off, then listen again
   how: Follow the numbered arrows from listening to retrying.
-  desc: The sender listens, sends its frames when the line is free and watches for a crash. If no collision happens, the frame is done. After a jam signal it waits a random time and tries again. First, randomness stops the same pair colliding again. Without it: they would retry together for ever. Takeaway: listen, send, detect, back off.
+  desc: The sender listens, sends its frames when the line is free and watches for a crash. If no collision happens, the frame is done. After a jam signal it waits a random time and tries again. The cycle repeats until all frames are sent. First, randomness stops the same pair colliding again. Without it: they would retry together for ever. Takeaway: listen, send, detect, back off.
 @cols k07b | Wired and wireless manners
   CSMA/CD: wired half duplex; detects a collision; then backs off
   CSMA/CA: Wi-Fi; avoids a collision; waits before sending
@@ -451,7 +451,7 @@ Without it: you would need a separate cable between the switches for every VLAN.
   how: Find the metal module in its cage and the two fibre leads.
   desc: Here the module sits on a test board; in use it slots into a switch. First, fibre carries the signal between floors or buildings. Second, the link can be set as a trunk. Without it: distant switches could not be joined this way. Takeaway: a trunk is a setting on a link such as this.
 @down k12a | Two switches joined by a trunk
-  VLAN 10 PCs > Switch 1 > Trunk link > Switch 2 > VLAN 20 PCs
+  VLAN 10 and 20 PCs > Switch 1 > Trunk link > Switch 2 > VLAN 10 and 20 PCs
   how: Follow the numbered arrows from the first switch to the second.
   desc: Both floors have computers of both VLANs. All their traffic between floors uses one link. First, the tag keeps the two groups apart. Without it: the floors would need two cables. Takeaway: one link, many VLANs.
 @seq k12b | Tag on, tag off
