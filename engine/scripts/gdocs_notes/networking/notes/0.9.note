@@ -117,8 +117,8 @@ Write the MTU of each link in your network diagram where it differs from 1500.
 The Internet Protocol, or IP, works at the network layer. That is, it gives logical addresses and lets routers carry packets from one network to another [17].
 Definition of the Internet Protocol (RFC 791, section 1.2): "The internet protocol is specifically limited in scope to provide the functions necessary to deliver a package of bits (an internet datagram) from a source to a destination over an interconnected system of networks." [15]
 That is, IP only delivers. In simple words: it is the moving truck that carries the boxes and does nothing else [17].
-IP is connectionless. That is, it sends a packet without first setting up a connection, and each packet is independent of the others.
-IP is also called unreliable. By this I mean that it does not check arrival, resend lost packets or keep them in order. TCP does that work when it is needed [17].
+A connectionless protocol sends each packet without first setting up a connection, and IP works this way. That is why it is also called unreliable: it does not check arrival, resend lost packets or keep them in order.
+That is, each packet travels alone. When a program needs arrival and order, TCP does that work on top [17].
 @flow h00b | From one network to another
   PC 1 on LAN 1 > Router > Internet > Router > Web server on LAN 2
   how: Follow from left to right.
