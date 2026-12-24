@@ -242,7 +242,7 @@ That is, it listens to your Wi-Fi and says it again farther away. The words seco
 In simple words: a relay runner for the radio signal.
 Its job: to reach rooms that the access point cannot. It rebroadcasts the radio signal, so it acts much like a wireless hub [11].
 How data moves: it receives the radio signal from the access point and sends it out again, and does the same in reverse. It shares the air, so speed can drop.
-What it uses: a wall socket for power, small antennas (often inside the case) and a pairing button that you press on it and on the access point so that they join.
+What it uses: a wall socket for power, small antennas (often inside the case) and a pairing button. That is a button you press on it and on the access point so that they join.
 Example: a large or two-storey house, or a room where interference weakens the signal. Home extenders cost about 30 to 50 US dollars in the course's figures [11].
 Without it: the far bedroom has weak or no Wi-Fi. A wireless mesh, described later, is the stronger answer.
 @photo p5 | A real Wi-Fi range extender
