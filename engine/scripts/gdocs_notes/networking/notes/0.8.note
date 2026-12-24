@@ -191,6 +191,7 @@ How it works: the left bits are the network portion and the remaining right bits
 Where you meet it: in every routing decision.
 Example: in 192.168.1.10 with mask 255.255.255.0, the network portion is 192.168.1 and the host portion is 10.
 Without it: routers would need a separate line for every device in the world.
+A router uses the longest prefix match. That is, when two routes both fit an address, it follows the one with more network bits, because it is the more exact one.
 No real-world object: the two portions are a reading of the bits, so there is no object to photograph.
 @cols k03a | The two portions of 192.168.1.10 with a 24-bit mask
   Network portion: 192.168.1; same for all neighbours; used by routers
@@ -319,6 +320,7 @@ How it works: keep the network bits and set all host bits to 1. It is the last a
 Where you meet it: in protocols that look for something nearby, such as DHCP.
 Example: for 192.168.1.0/25 the broadcast is 192.168.1.127. For 192.168.1.128/25 it is 192.168.1.255.
 Without it: a new device could not ask everyone for help before it knows any address.
+A router does not pass this local broadcast on to other networks. That is why a smaller subnet also means fewer devices are interrupted by each broadcast.
 No real-world object: it is one value inside a block, so there is no object to photograph.
 @star k09a | One broadcast, every host hears it
   centre: Sender
@@ -340,7 +342,8 @@ Where you meet it: whenever you size a subnet.
 Example: a /26 has 6 host bits, so 64 addresses and 62 usable. A /29 has 3, so 8 addresses and 6 usable.
 Without it: you would promise room for devices that cannot get an address.
 The course asks you to learn the powers of two up to 2 to the power 12, which is 4,096. They turn every sizing question into a quick look [12].
-Cloud platforms often reserve more than two addresses, so check the platform as well.
+Usable hosts are the addresses you can really give to devices. That is, you take every address in the block and set aside the first and the last one.
+Cloud providers usually reserve more than two addresses per subnet. For example, AWS reserves five, so a /24 there gives 251 usable addresses [6].
 No real-world object: it is a count, so there is no object to photograph.
 @layers k10a | Powers of two used in subnetting
   Bits 1 to 4: 2; 4; 8; 16
@@ -384,6 +387,8 @@ Without it: public addresses would have run out far earlier.
 NAT (network address translation) replaces a private address with a public one as the packet leaves. PAT (port address translation) lets many devices share one public address by using different port numbers [12].
 A SOHO (small office, home office) router does this for a whole home [12].
 IPv6 removes the shortage with 128-bit addresses. Many networks run both versions side by side, which is called dual stack [12].
+PAT is the everyday form of NAT at home. That is, the router notes a port number for each conversation, so each reply goes back to the right device.
+SOHO stands for small office, home office. That is, it names the small networks of a home or a tiny business, served by one simple router.
 No real-world object: it is a range of numbers, so there is no object to photograph.
 @layers k12a | The three private blocks
   10.0.0.0/8: 10.0.0.0 to 10.255.255.255
@@ -405,6 +410,7 @@ Where you meet it: when a developer runs a server and visits localhost.
 Example: ping 127.0.0.1 on Windows sends four test messages and shows four replies. The name localhost points to the same place [12].
 Without it: you could not tell a broken network stack from a broken cable.
 ping is a small tool that sends a test message and waits for the answer. If ping 127.0.0.1 fails, the problem is inside the computer, not on the network [12].
+A loopback address is an address that points back to the machine that uses it. That is, nothing sent to it leaves the computer, so it works even with the cable pulled out.
 No real-world object: the loopback path is inside the software, so there is no object to photograph.
 @flow k13a | A loopback packet never leaves
   Program > TCP/IP stack > Turn around inside > Same program
@@ -450,6 +456,8 @@ A class C block has 8 host bits, so at most 6 can be borrowed: two host bits mus
 To choose, write the need first. For at least five subnets with at least 15 hosts each, borrow 3 bits: eight /27 subnets with 30 hosts [12].
 Larger blocks give more room. A class B block can make from 2 to 16,384 subnets. A class A block can borrow 22 bits, which makes more than four million [12].
 An internet provider with a class B block uses this to give smaller blocks to its many customers [12].
+To make subnets, you borrow host bits and give them to the network portion. That is, the prefix grows longer by the number of borrowed bits.
+Keep two reference tables at hand: the powers of two, and the subnet mask for each prefix length. They save you the sums.
 No real-world object: it is a way of reading bits, so there is no object to photograph.
 @layers k15a | Borrowing bits in a class C block
   1 bit: 2 subnets; /25; 126 hosts
@@ -493,6 +501,8 @@ How it works: place the largest group first, then the next, so every block start
 Where you meet it: in real company and cloud address plans.
 Example: for 100, 50, 25 and 10 hosts in 10.0.0.0/24: a /25, a /26, a /27 and a /28.
 Without it: small groups would take as much space as large ones.
+VLSM means variable length subnet masking. That is, one block is cut into pieces of different sizes, and each piece carries its own mask.
+Compare the two ways. A fixed length mask cuts equal pieces, while a variable length mask (VLSM) fits each group.
 No real-world object: it is a method, so there is no object to photograph.
 @down k17a | The order of a VLSM plan
   List groups, largest first > Pick the smallest block that fits > Place it at the next free start > Repeat, keep spare
@@ -555,10 +565,9 @@ You can recognise addressing faults because they depend on who talks to whom. In
 Keep a small spreadsheet of ranges and owners.
 You can try all of this in a simulator. That is, the course gives labs where you type addresses and test them [12].
 Lab A: four computers on one switch get static addresses 192.168.100.10, .20, .30 and .40 with mask 255.255.255.0. No gateway is needed.
-Check each with ipconfig, or ipconfig /all for more detail, on Windows. On Linux or a Mac the command is ifconfig.
+The command ipconfig shows the network settings of a Windows computer. Check each with ipconfig, or ipconfig /all for more detail. On Linux or a Mac the command is ifconfig.
 Then ping one computer from another. In Packet Tracer you can also send a simple PDU, a test message you drop from one device to another.
-Lab B: a business office and a computer lab become two subnets of 192.168.1.0. The office hosts get .1 and .2, the lab hosts .129 and .130, all with mask 255.255.255.128.
-A ping inside each subnet succeeds. That is, each small network works on its own, and a router would be needed between them.
+Lab B: a business office and a computer lab become two subnets of 192.168.1.0. The office hosts get .1 and .2, the lab hosts .129 and .130, all with mask 255.255.255.128. A ping inside each subnet succeeds. That is, each small network works on its own, and a router would be needed between them.
 ## 11
 Machines and routers handle prefixes with simple bit operations. That is, the work is very fast.
 First, a host compares the masked destination with the masked own address.
