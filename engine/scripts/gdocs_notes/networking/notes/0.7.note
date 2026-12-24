@@ -1,0 +1,1002 @@
+TITLE: 0.7 Wireless and Mobile Networking: Wi-Fi, IoT, 4G and 5G
+SUB: Networking, Beginner to intermediate. How devices connect without a cable, stay secure and keep connected while moving.
+## 1
+In real life: wireless networking is carried out by radio chips in your phone and laptop, by access points on ceilings and by antennas on masts. Its rules live in the IEEE 802.11 standards and in the 3GPP mobile specifications [1]. So this topic is partly hardware and partly software.
+A cable gives each device its own private path. A radio does not. That is, everything you transmit spreads into the air, and every receiver within reach can pick it up.
+This creates four problems that a wired network hardly has. First, many devices must share the same air without talking over each other. Second, strangers can listen, so the data needs protection. Third, the signal gets weaker with distance and walls. Fourth, people move, and the connection has to follow them.
+Think about a phone on a train. That is, within an hour it may pass dozens of antennas, and your call or download should continue without you noticing.
+Two families of technology answer these problems. Wi-Fi covers a home, an office or a café. Mobile (cellular) networks cover whole countries.
+==Wireless networking replaces the private cable with a shared radio channel.== That channel must be scheduled, secured and followed. In other words, every design choice in this note answers one of those three needs, or the weakness of the signal itself.
+If you skip this topic, you will blame servers for faults that live in the air. For example, a slow app in one corner of an office is often a radio problem, not a backend problem.
+@cols d1 | A cable and the air behave differently
+  Cable: private path; steady signal; hard to listen in; device stays put
+  Radio: shared by all; fades and collides; easy to listen in; device moves
+  how: Compare the two columns row by row.
+  desc: The left column describes a wired link. The right column describes a radio link. First, sharing needs turn taking. Second, fading needs retries. Third, listening needs encryption. Fourth, movement needs handover. Without it: the reasons for Wi-Fi and mobile rules stay hidden. Takeaway: the air is shared, weak and open.
+## 2
+Imagine a crowded room where people talk to one host who passes on messages. That is, the host is the access point and the guests are devices.
+First, only one person can be heard clearly at a time. So a polite guest listens before speaking, and waits a short random moment if somebody else is talking. This is how Wi-Fi shares the air.
+Second, the room has thin walls, so people outside can hear. The guests therefore agree on a secret language with the host before saying anything private. This is encryption.
+Third, a guest at the far end of the room has to speak slowly and repeat things. This is how a weak signal lowers speed.
+Now imagine a much larger event with many hosts spread across a city, one for each area. As you walk, one host quietly tells the next that you are coming, and your conversation continues. This is a mobile network, and the passing of your conversation is called handover.
+Finally, the city event checks your ticket before you may speak at all. In other words, the SIM card in a phone proves who you are to the network.
+@seq d2 | A polite guest in a crowded room
+  actors: Guest A; Host; Guest B
+  0>1 listens, hears silence, speaks
+  2>1 wants to speak, hears A, waits
+  1>0 I heard you
+  2>1 speaks after a random wait
+  1>2 I heard you
+  how: Read from top to bottom and notice who waits.
+  desc: Guest A listens, finds silence and speaks. Guest B hears A and holds back. The host confirms to A. B waits a random moment, speaks and is confirmed. First, listening avoids most clashes. Second, confirmation shows the message arrived. Without it: two voices would mix and both messages would be lost. Takeaway: listen, wait, speak, confirm.
+The analogy stops at one point. That is, two guests can be too far apart to hear each other while the host hears both. Radio engineers call this the hidden node problem.
+## 3
+Learn these words first, because every wireless diagram uses them [2]. That is, they are the basic vocabulary of this topic.
+|Word|Plain meaning|Example|
+|Access point|Radio box that joins devices to a wired network|Ceiling unit in an office|
+|SSID|The network name you see|Office-Guest|
+|Band|A range of radio frequencies|2.4, 5 or 6 GHz|
+|Channel|A slice of a band|Channel 1, 6 or 11|
+|WPA3|Current Wi-Fi security standard|Home router setting|
+|IoT|Internet of Things: computing and networking built into everyday objects|A smart doorbell|
+|SOHO|Small office, home office: one box with router, switch and access point|A home router|
+|Ad hoc|Devices talking directly, with no access point|Watch and phone|
+|Roaming|Moving between access points without losing the network|Walking across an office|
+|Heat map|A floor plan coloured by signal strength|Site survey|
+|RTS and CTS|Request to send and clear to send|CSMA/CA|
+|dBi|Unit of antenna strength|5 dBi antenna|
+|Firmware|The software built into a device|Router updates|
+|MAC address|The hardware address of a network card|Used by MAC filtering|
+|Base station|Radio equipment on a mast|eNodeB in 4G, gNB in 5G|
+|Cell|Area served by one antenna sector|A few streets|
+|Handover|Moving a connection between cells|On a train|
+|SIM|Small card or chip with your identity key|The card in your phone|
+A radio frequency is how many times per second a wave repeats. One gigahertz is a thousand million repeats per second.
+Higher frequencies can carry more data, but they pass through walls less well. That is, speed and reach pull in opposite directions.
+Latency means the delay before data arrives. Throughput means how much data arrives per second. In other words, one is about waiting and the other about volume.
+## 4
+Official definition of wireless local area network (WLAN) (NIST CSRC glossary, from NIST SP 800-121): "A group of wireless access points and associated infrastructure within a limited geographic area, such as an office building or building campus, that is capable of radio communications." [7]
+That is, it is made of access points and the equipment behind them, it covers a limited area, and it talks by radio.
+In simple words: a local network you join without a cable.
+Official definition of Wi-Fi (NIST CSRC glossary, from NISTIR 7250): "a generic term that refers to a wireless local area network that observes the IEEE 802.11 protocol." [8]
+That is, Wi-Fi is the everyday name for a wireless local network that follows the IEEE 802.11 rules.
+In simple words: the wireless network in your home or office.
+Definition of 4G (Wikipedia, 4G): "4G is the fourth generation of cellular network technology, introduced between 2000 and 2010." [9]
+That is, it is one step in the line of mobile phone networks, the one after 3G.
+In simple words: the mobile network that made phone video ordinary.
+Definition of 5G (Wikipedia, 5G): "5G is the fifth generation of cellular network technology and the successor to 4G." [10]
+That is, it is the generation that comes after 4G.
+In simple words: the newer mobile network.
+Definition of WPA3 (TechTarget, WPA3): "WPA3 (Wi-Fi Protected Access 3) is the third iteration of a security certification standard developed by the Wi-Fi Alliance." [11]
+That is, it is the third version of the Wi-Fi security certification, and the Wi-Fi Alliance tests products against it.
+In simple words: the newer lock on a wireless network.
+In real life: the access point on your ceiling is a small computer with two or more radios, an Ethernet socket and antennas. A mobile base station is a cabinet of radio equipment connected to panel antennas on a mast and to the operator's network by fibre or microwave [1].
+Why this matters so much: most users of your system arrive over a wireless link. Their delay changes, their packets get lost and their address can change in the middle of a session. That is, software that assumes a steady wired link will behave badly for real people.
+Start with Wi-Fi, the common name for the IEEE 802.11 family [3]. In the usual mode, devices called stations connect to an access point. The access point is a bridge between the radio side and the wired side. It works at the data link layer, so stations on it can be on the same local network as wired machines.
+First, a device finds networks. Access points send short announcements called beacons, several times a second, which contain the network name and capabilities. Devices can also ask actively by sending a probe.
+Second, the device authenticates and associates. That is, it proves what the security setting requires and registers itself with one access point.
+Third, the devices share the channel. Wi-Fi uses CSMA/CA (carrier sense multiple access with collision avoidance). A station listens first. If the air is busy, it waits, then chooses a random delay before trying. ==A Wi-Fi receiver confirms each unicast frame with an acknowledgement, and the sender retries if none arrives.== Ethernet does not need this, but radio does, because frames are often damaged.
+Fourth, the speed adapts. When the signal is strong, the radios pack more bits into each symbol. When it is weak, they choose a slower and sturdier method. That is why speed falls gradually as you walk away.
+Now mobile networks, defined by a partnership of standards bodies called 3GPP [4]. The land is divided into cells. Each cell is served by an antenna on a base station. Neighbouring cells can reuse radio resources with careful coordination, which is how a limited amount of spectrum serves millions of people.
+Unlike Wi-Fi, the mobile network schedules the air. The base station decides which phone may transmit at which time and on which slice of frequency. ==In a mobile network the base station schedules the radio.== ==In Wi-Fi the devices compete for it.== That is one reason mobile networks behave better in large crowds, although they also slow down when a cell is full.
+Behind the base stations sits the core network. It checks the subscriber's identity, gives the phone an IP address, tracks roughly where it is and passes traffic to the Internet. In 4G this core is called the EPC. In 5G it is split into functions such as the AMF for access and mobility and the UPF for moving user data [5].
+Identity comes from the SIM. The SIM holds a secret key that is also known to the operator, and each side proves it knows the key without sending it.
+What this is NOT: Wi-Fi is not the Internet; it is only the first hop. A 5G icon is not a promise of a certain speed. A hidden network name is not security. Encryption on the radio protects only the radio part; it does not protect data for the rest of the journey.
+@layers d3 | The path from a device to the Internet
+  Wi-Fi: phone; access point; router
+  Mobile: phone; base station; core network
+  Shared: Internet; server
+  how: Read the first two rows as two doors into the third.
+  desc: The first row is the Wi-Fi door. The second is the mobile door. The last row is common to both. First, the radio hop is only the start. Second, both lead to the same servers. Without it: you might think the radio type changes how the server works. Takeaway: two access networks, one Internet.
+@star d4 | What an access point does
+  center: Access point
+  leaves: Announces the name; Checks security; Shares the air; Bridges to Ethernet; Sets the speed
+  how: Start in the centre and read each spoke.
+  desc: The centre box is the access point. It sends beacons with the network name. It checks each device's security. It takes turns on the channel. It passes frames to the wired side. It adapts the data rate. First, each spoke is a separate duty. Without it: wireless devices could not reach the wired network. Takeaway: an access point is a radio bridge with rules.
+* The radio is only the first hop: protect the data end to end with TLS, whatever the radio does.
+@layers k00c | The twenty-one parts of this note
+  Wi-Fi building blocks: Wireless access point; Antenna; SSID; Service set
+  Using the air: CSMA/CA; Frequency band; Wireless channel; 802.11 standard; MIMO
+  Running it well: Site survey; Wi-Fi security
+  Small-device radios: Bluetooth; Z-Wave; ANT+; NFC; Infrared; RFID
+  Mobile network: Base station; Handover; SIM; Core network
+  how: Read each row as one family of parts.
+  desc: The rows group the twenty-one parts. First, the top three rows cover Wi-Fi. Second, the fourth holds small-device radios. Third, the last is the mobile network. Each part has its own section below. Without it: the list would be hard to hold in mind. Takeaway: five families.
+## 5
+We now grow one business from a single room to users on the move. That is, each stage adds a feature because a problem appeared.
+Stage 1: one access point in a small office. Everyone shares one channel, and it works because there are few devices.
+Stage 2: the office grows. Devices at the edge are slow, so we add more access points with the same network name and a wired connection to each. Neighbouring units use different channels, so they disturb each other less.
+@flow d5 | Stages 1 to 3, from one room to a whole building
+  One access point > Weak corners: add access points > Neighbours clash: plan channels > Many users: central control
+  how: Follow from left to right.
+  desc: The first box is one unit. The second adds coverage. The third separates channels. The fourth manages all units together. First, more units mean more coverage. Second, channel planning prevents self-interference. Without it: adding units could make things worse. Takeaway: coverage and channels must be planned together.
+Stage 3: with dozens of units, staff configure them from a central controller or cloud dashboard. Guests get a separate network mapped to its own VLAN.
+Stage 4: staff leave the building. Their phones switch from Wi-Fi to the mobile network, and the phone's IP address changes. Applications must cope with that change.
+Stage 5: the company serves customers across a country. They travel between cells, and the network hands them over. Their delay varies, so the app uses time limits, retries and saved progress.
+@flow d6 | Stages 4 and 5, leaving the building and moving
+  Leave Wi-Fi > Join mobile network > Address changes > Move between cells > App retries safely
+  how: Read left to right as a journey.
+  desc: The user walks out of Wi-Fi range. The phone uses the mobile network. It gets another address. It moves from cell to cell. The application recovers from gaps. First, the address change breaks old connections. Without it: a half finished payment could be lost or repeated. Takeaway: design for a changing link.
+In other words, the radio problems of the office become software problems for your product.
+This is why mobile teams test on slow and unstable connections, not only on fast office Wi-Fi.
+## 6
+Wireless choices appear at several design levels. That is, they matter to product and backend designers, not only to network staff.
+|Design level|What you decide|Example question|
+|Requirements|Where and how users connect|Must the app work on a moving train?|
+|High-level design (current focus)|Regions, edge, retry behaviour|Do we need servers near users?|
+|Application architecture|Offline support and sync|What happens if the link drops?|
+|Low-level design|Timeouts, request size, idempotency|Is it safe to send this request twice?|
+An idempotent request is one that has the same effect when sent twice. That is, a retry after a lost reply does not charge a card again.
+For example, a client can attach a unique key to a payment request, and the server remembers that key. In other words, the radio may drop the answer, but the money moves only once.
+Also keep requests small and cache what you can. Every extra round trip costs more on a slow radio link than it does in the office. Decide these points early, because offline support is hard to add at the end of a project.
+## 7
+Here are the twenty-one parts in one table [2] [12]. That is, one look gives you the map before the details.
+|Part|What it is, in one full line|If it is missing or fails|
+|Wireless access point|Bridge between radio and cable|No path into the network|
+|Antenna|Sends and catches radio|No signal|
+|SSID|The network's name|No way to choose a network|
+|Service set|The design: none, one or many access points|No way to describe coverage|
+|CSMA/CA|Turn taking on the air|Frames crash|
+|Frequency band|The 2.4, 5 or 6 GHz range|No room to transmit|
+|Wireless channel|One slice of a band|Neighbours talk over each other|
+|802.11 standard|The Wi-Fi rule book|Makers' devices do not work together|
+|MIMO|Several antennas at once|Lower speed|
+|Site survey|Measuring the place first|Dead spots|
+|Wi-Fi security|Lock and encryption|Strangers read and join|
+|Bluetooth|Short personal links|Cables to every gadget|
+|Z-Wave|Smart home mesh radio|No simple home control|
+|ANT+|Sports sensor radio|Sensors need wires|
+|NFC|Touch distance exchange|No tap to pay|
+|Infrared|Commands by invisible light|No simple remote|
+|RFID|Tags that identify objects|Hand counting|
+|Base station|Mobile radio on a mast|No coverage|
+|Handover|Moving between cells|Calls drop on the move|
+|SIM|Subscriber identity chip|No proof of who you are|
+|Core network|Identity, addresses and routing|No service|
+Now come the parts one by one. That is, each gets the same order: job, how it works, where you meet it, an example and what happens without it.
+### Wireless access point
+Definition of wireless access point (Wikipedia, "Wireless access point"): "a wireless access point (WAP), also called just access point (AP), is a networking device that allows other Wi-Fi devices to connect to a wired network or wireless network." [13]
+That is, it is the box that lets radio devices join a network that otherwise runs on cables.
+In simple words: the doorway from the air into the wire.
+Its job: it is a bridge that extends the wired network to the wireless network. Like a switch, it works at layer 2, and it is not a router [12].
+How it works: a cable joins it to a switch. It announces a network name, checks who may join and passes frames between radio and cable.
+Where you meet it: on ceilings in offices, in coffee shops and inside a home router. A SOHO (small office, home office) device combines an access point, a switch and a router.
+Example: a smart TV, a game console, a laptop, a desktop, a tablet and a phone at home all reach the wired side through one access point [12].
+Without it: wireless devices could not reach the wired network at all.
+A wireless LAN therefore expands a wired network. In a typical home, the line from your ISP (internet service provider) to the modem and wireless router is wired. Everything beyond the antennas is wireless [12].
+To reach the internet or another network, a router must also be connected. An access point alone only extends the local network [12].
+Most people know the traditional wireless LAN: one access point serving many devices, at home or in a coffee shop.
+The other kind is a point-to-point wireless link: two antennas facing each other join two buildings where a cable is not practical [12].
+The course's author gives a real case: two buildings about 20 feet apart, across an alley full of cars, were joined by a point-to-point link because that was the cheapest practical way [12].
+@photo k01p | A real wireless access point
+  ap
+  how: Look for the flat box that would be fixed to a wall or ceiling.
+  desc: This box is an access point. First, a cable brings it the wired network. Second, its radio serves the devices around it. Without it: phones could not join that network. Takeaway: one cable in, many radio users out.
+@star k01a | An access point between the switch and the devices
+  centre: Access point
+  leaves: Switch (cable); Phone (radio); Laptop (radio); Tablet (radio)
+  how: Start at the centre and note which link is a cable.
+  desc: The access point has one wired link and three radio links. First, the switch side carries the wired network. Second, the devices reach it by radio. Without it: the three devices stay offline. Takeaway: a bridge between cable and air.
+@flow k01b | A home network, wired part and wireless part
+  ISP (cable) > Modem > Wireless router > Radio signal > TVs, laptops and phones
+  how: Follow from left to right; the air starts after the router.
+  desc: The provider's line reaches the modem. The modem feeds the wireless router. The router sends radio to the devices. First, the left boxes are wired. Second, the right boxes are wireless. Without it: the two parts look like one. Takeaway: wireless is the last stretch.
+@flow k01c | A point-to-point link between two buildings
+  Building 1 network > Antenna 1 > Radio across the car park > Antenna 2 > Building 2 network
+  how: Follow the signal from the first building to the second.
+  desc: Each building keeps its wired network. A pair of directional antennas joins them. First, no cable crosses the road. Second, both antennas must face each other. Without it: digging or hanging a cable would be needed. Takeaway: a radio bridge between two sites.
+### Antenna
+Definition of antenna (Wikipedia, "Antenna (radio)"): "an antenna (American English) or aerial (British English) is a structure used to convert alternating electric currents into radio waves for transmission, and to convert radio waves back into electric currents for reception." [14]
+That is, it turns electricity into radio when sending, and radio back into electricity when receiving.
+In simple words: the mouth and ear of a radio.
+Its job: it sends and catches the radio signal, either all around or in one chosen direction.
+How it works: an omnidirectional antenna spreads the signal in all directions, a full 360 degrees. A unidirectional antenna focuses it in one direction [12].
+Where you meet it: on home routers, inside access points, on rooftops and on mobile masts.
+Example: homes and coffee shops use omnidirectional antennas, often ceiling mounted in business. A wall at the edge of a building may carry a unidirectional antenna facing inwards, so the signal stays inside [12].
+Without it: there would be no radio signal to connect to.
+Antenna strength is measured in dBi (decibels relative to an ideal all-round antenna). The higher the dBi, the further the signal travels [12].
+The course's example company, Teach IT, has a training center and executive offices across a business park car park. The training room has a 5 dBi omnidirectional antenna [12].
+Its conference room and waiting area have unidirectional antennas facing inwards. A 10 dBi unidirectional antenna on each roof joins the two buildings [12].
+The wired rooms need no antenna at all. The right strength is found by testing during the site survey.
+@photo k02p | A real Wi-Fi antenna, opened up
+  antenna
+  how: Compare the closed rod with the thin element taken out of its cover.
+  desc: The black rod is a cover. First, the thin metal part inside does the radio work. Second, the cover only protects it. Without it: the router would have nothing to radiate with. Takeaway: a simple part that decides coverage.
+@cols k02a | Two kinds of antenna
+  Omnidirectional: all directions; homes and coffee shops; often on the ceiling
+  Unidirectional: one direction; building edges; roof to roof
+  how: Compare the two columns.
+  desc: The left column sends everywhere. The right column aims. First, choose by where users sit. Second, aiming saves signal for one side. Without it: signal is wasted outside the building. Takeaway: spread indoors, aim between places.
+@layers k02b | Antennas in the Teach IT example
+  Training room: 5 dBi omnidirectional
+  Conference and waiting rooms: unidirectional, facing inwards
+  Between buildings: 10 dBi unidirectional on each roof
+  how: Read each row as one place and its antenna.
+  desc: Each place gets the antenna that fits. First, people all around need the all-round kind. Second, edge rooms aim the signal inwards. Third, the roof pair reaches across the car park. Without it: one antenna type would be forced everywhere. Takeaway: match antenna to place.
+### SSID
+Definition of SSID (Wikipedia, "Service set (802.11 network)"): "a service set is a group of wireless network devices which share a service set identifier (SSID)—typically the natural language label that users see as a network name." [15]
+That is, SSID stands for service set identifier, and it is simply the wireless network's name.
+In simple words: the name you pick from the Wi-Fi list.
+Its job: it lets devices tell one wireless network from another.
+How it works: the access point broadcasts the SSID, so that it appears in the list of networks on a laptop, phone or smart TV.
+Where you meet it: in the Wi-Fi list on every device and in the router's settings.
+Example: a Windows computer shows a list of nearby names; each one is an SSID.
+Without it: you could not choose which network to join.
+You can disable SSID broadcast. The course calls this good practice, but it is not a sure protection: it only makes the network harder to find [12].
+Also change the default SSID. A name such as NetGear tells a stranger which maker's device you own.
+No single setting of the name keeps anyone out. Encryption does that.
+No real-world object: a name is a setting inside a device, not a thing; the diagrams show how it is used.
+@seq k03a | How a device learns the network name
+  actors: Access point; Laptop; User
+  0>1 broadcasts the SSID
+  1>2 shows the name in a list
+  2>1 picks it
+  how: Read from top to bottom.
+  desc: The access point announces its name. The laptop lists it. The user picks it. First, the name is public. Second, picking it is not the same as being allowed in. Without it: nothing appears in the list. Takeaway: a name, not a lock.
+@cols k03b | Shown and hidden names
+  Broadcast on: appears in the list; easy to join
+  Broadcast off: not listed; type the name by hand; can still be found
+  how: Compare the two settings.
+  desc: Hiding removes the name from ordinary lists. First, friends must type it. Second, tools can still discover it. Without it: you might trust hiding too much. Takeaway: hiding is a small hurdle only.
+### Service set
+Definition of service set (Wikipedia, "Service set (802.11 network)"): "In IEEE 802.11 wireless local area networking standards (including Wi‑Fi), a service set is a group of wireless network devices which share a service set identifier (SSID)" [15]
+That is, it is the group of devices that together form one named wireless network.
+In simple words: the shape of a wireless network.
+Its job: it describes the design of the network: with or without access points, and how many.
+How it works: there are three types [12]. IBSS (Independent Basic Service Set) has no access point. BSS (Basic Service Set) has one. ESS (Extended Service Set) has several.
+Where you meet it: in every Wi-Fi design, from a phone talking to a watch to a whole office.
+Example: people with laptops walk from the conference room to the cubicle area and stay on the same network, because both access points share one SSID [12].
+Without it: you could not say how a wireless network is built.
+IBSS is ad hoc mode: a peer-to-peer personal area network where devices communicate directly, with no access point. A laptop and a phone, or a watch and a phone, are examples.
+BSS uses a single access point. It is the most common setup, for example in a home office.
+ESS uses several access points with the same SSID, so users roam from one to another without noticing. Businesses use it because one access point lacks range.
+BSS and ESS are both called infrastructure mode, because access points are present.
+No real-world object: a service set is a way of arranging devices, not a device itself.
+@cols k04a | The three service set types
+  IBSS: no access point; devices talk directly; ad hoc
+  BSS: one access point; most common; home office
+  ESS: several access points; same SSID; roaming
+  how: Compare the three columns.
+  desc: Each column is one design. First, the count of access points differs. Second, only the last lets users roam between units. Without it: the three names blur. Takeaway: none, one or many access points.
+@flow k04b | An extended service set with roaming
+  Access point 1 in the conference room > Switch > Router > Internet
+  Access point 2 in the cubicle area > Switch
+  how: Both access points lead to the same switch.
+  desc: Two access points carry the same name. They join one switch, then a router and the Internet. First, a walking laptop changes access point. Second, the network stays the same. Without it: moving rooms would drop the connection. Takeaway: one name, wider coverage.
+### CSMA/CA
+Definition of CSMA/CA (Wikipedia, "Carrier-sense multiple access with collision avoidance"): "a link layer multiple access method in which carrier sensing is used. Under CSMA/CA, nodes attempt to avoid collisions by beginning transmission only after the channel is sensed to have no traffic." [16]
+That is, the letters mean carrier sense multiple access with collision avoidance: listen first, and try not to crash at all.
+In simple words: ask before you speak.
+Its job: it decides whose turn it is on the shared radio channel.
+How it works: the device listens. If there is activity, it waits a random time. If the air is clear, it sends an RTS (request to send). The access point answers with a CTS (clear to send), and only then does the data go [12].
+Where you meet it: on every Wi-Fi network. Wired Ethernet uses the related CSMA/CD instead.
+Example: a laptop has a frame ready. It checks for activity, sends an RTS, gets a CTS and sends the frame. With no CTS, it waits a random time and starts again.
+Without it: devices would talk over each other and frames would be lost again and again.
+CSMA/CD detects a collision and reacts. On radio it is far harder to detect one, so CSMA/CA tries to avoid collisions in advance with RTS and CTS [12].
+In practice many networks use RTS and CTS only for larger frames; small frames are sent after the listen and wait step [3].
+No real-world object: this is a set of rules that radios follow, not an object.
+@down k05a | Sending one frame with CSMA/CA
+  Check the channel for activity > Busy: wait a random time > Clear: send RTS > CTS received: send data > No CTS: start again
+  how: Follow the numbered arrows from top to bottom.
+  desc: The device listens before anything. It waits if busy. It asks, gets permission and sends. Without a CTS it starts over. First, random waits keep devices apart. Second, permission comes before data. Without it: frames would crash. Takeaway: listen, ask, send.
+@seq k05b | The RTS and CTS exchange
+  actors: Laptop; Access point; Other phone
+  0>1 RTS: may I send?
+  1>0 CTS: go ahead
+  1>2 the phone hears the CTS and waits
+  0>1 data frame
+  how: Read from top to bottom.
+  desc: The laptop asks. The access point grants. Others hear the grant and wait. Then the data goes. First, the permission reaches everyone near the access point. Second, hidden devices learn to wait. Without it: a device out of earshot could interrupt. Takeaway: the access point referees.
+### Frequency band
+Definition of frequency band (Wikipedia, "Spectral band"): "A frequency band is an interval in the frequency domain, limited by a lower frequency and an upper frequency." [17]
+That is, it is a stretch of radio frequencies between a lowest and a highest value.
+In simple words: a lane set aside on the radio road.
+Its job: it gives Wi-Fi a range of frequencies to work in: 2.4, 5 or 6 GHz.
+How it works: a signal that vibrates slowly has a low frequency; one that vibrates quickly has a high frequency. Low frequencies travel further; high ones carry more [12].
+Where you meet it: in your router's settings, often as separate 2.4 and 5 GHz networks.
+Example: the course lists AM radio at 10 MHz, FM radio at 100 MHz, a microwave oven at 2.4 GHz, wireless security cameras at 5 GHz and satellite communication at 6 GHz [12].
+Without it: all radio users would share one heap and drown each other.
+One correction: ordinary AM broadcasting mostly uses the medium wave band, around 0.5 to 1.7 MHz, not 10 MHz [33].
+802.11 works at 2.4, 5 or 6 GHz, and other equipment on the same frequency can cause interference.
+Indoors, typical range is about 150 feet at 2.4 GHz, 100 feet at 5 GHz and only 65 feet at 6 GHz. Mesh wireless (several units passing the signal on) has made range less of a problem [12].
+Top speeds are about 600 Mbps at 2.4 GHz, 3.5 Gbps at 5 GHz and 9.6 Gbps at 6 GHz.
+For walls and obstacles, 2.4 GHz is best, 5 GHz is in between and 6 GHz is worst.
+2.4 GHz is the most crowded, with microwaves and Bluetooth. 5 GHz is less crowded but can be affected by radar and some audio and video devices. 6 GHz is least crowded, for now.
+Best use: 2.4 GHz for general coverage and old devices, 5 GHz for faster speeds with less interference, 6 GHz for the highest speed on the newest devices.
+No real-world object: a band is a range of frequencies and has no shape to photograph.
+@cols k06a | The three Wi-Fi bands compared
+  2.4 GHz: about 150 ft; up to 600 Mbps; best through walls; most crowded
+  5 GHz: about 100 ft; up to 3.5 Gbps; fair through walls; less crowded
+  6 GHz: about 65 ft; up to 9.6 Gbps; worst through walls; least crowded
+  how: Read each column, then compare across.
+  desc: Going right, speed rises and reach falls. First, walls hurt the high bands most. Second, crowding is worst at 2.4 GHz. Without it: people expect the fastest band to reach furthest. Takeaway: reach and speed trade off.
+@flow k06b | Some things that use radio, from low to high frequency
+  AM radio > FM radio > Microwave oven 2.4 GHz > Security cameras 5 GHz > Satellite 6 GHz
+  how: Read from low frequency on the left to high on the right.
+  desc: The row orders everyday radio users. First, broadcast radio sits far below Wi-Fi. Second, ovens and cameras share Wi-Fi's frequencies. Without it: interference would seem mysterious. Takeaway: Wi-Fi has neighbours on the dial.
+### Wireless channel
+Definition of WLAN channel (Wikipedia, "List of WLAN channels"): the 802.11 standard provides several radio frequency bands, "each divided into a multitude of frequency channels numbered at 5 MHz spacing" [18]
+That is, a channel is a portion of a band that one network uses.
+In simple words: one lane inside the band.
+Its job: it keeps neighbouring networks from talking on top of each other.
+How it works: each network picks a channel. A channel has a width, called its bandwidth, measured in MHz. The wider it is, the more data passes per second [12].
+Where you meet it: in the router's wireless settings, shown as a channel number or Auto.
+Example: on 2.4 GHz, three neighbours can sit on channels 1, 6 and 11 without overlapping.
+Without it: every network would use the same slice and all would slow down.
+The 2.4 GHz band has 14 overlapping 20 MHz channels. The United States allows 1 to 11, most other countries also 12 and 13, and only Japan allows 14 [12].
+Only channels 1, 6 and 11 do not overlap.
+5 GHz has roughly 40 non-overlapping 20 MHz channels and 6 GHz up to 59. In North America, 24 are usable at 5 GHz and all 59 at 6 GHz. Rules differ by country.
+On 2.4 GHz you set the channel yourself. On 5 and 6 GHz the equipment can switch channel automatically [12].
+Channel bonding combines two or more adjacent channels, and each doubling doubles the bandwidth: 20, 40, 80, 160 and, in the newest standard, 320 MHz. It applies to 5 and 6 GHz.
+Channel width in 802.11 therefore ranges from 20 MHz up to 160 MHz and beyond. Wi-Fi 6E and Wi-Fi 7 are the standards that reach the 6 GHz band.
+No real-world object: a channel is a slice of radio frequencies and cannot be seen.
+@layers k07a | The 2.4 GHz channels that stay apart
+  Channel 1: overlaps channels 2 to 5
+  Channel 6: overlaps channels 2 to 5 and 7 to 10
+  Channel 11: overlaps channels 7 to 10 and 12 to 14
+  how: Read the three rows; their own numbers never overlap each other.
+  desc: Each chosen channel spills onto its near neighbours. First, 1, 6 and 11 are far enough apart. Second, any other pick collides with one of them. Without it: channel choice looks random. Takeaway: use 1, 6 or 11.
+@down k07b | Channel bonding doubles the width
+  20 MHz channel > Two joined: 40 MHz > Four joined: 80 MHz > Eight joined: 160 MHz
+  how: Each arrow doubles the width.
+  desc: Adjacent channels are joined into one wider one. First, each doubling carries about twice the data. Second, fewer separate channels remain. Without it: speed stays at the base width. Takeaway: wider is faster but takes more room.
+### 802.11 standard
+Definition of IEEE 802.11 (Wikipedia, "IEEE 802.11"): IEEE 802.11 "specifies the set of medium access control (MAC) and physical layer (PHY) protocols for implementing wireless local area network (WLAN) computer communication." [19]
+That is, it is the family of rule books that makes Wi-Fi equipment from different makers work together.
+In simple words: the Wi-Fi rule book and its editions.
+Its job: each edition states the bands, widths and speeds that a device may use.
+How it works: a new edition adds a letter. The Wi-Fi Alliance also gave recent ones numbers, Wi-Fi 4 to Wi-Fi 7, because they are easier to remember [12].
+Where you meet it: on the box of a router and in the details of your Wi-Fi connection.
+Example: a router labelled Wi-Fi 6 follows 802.11ax.
+Without it: one maker's laptop could not talk to another maker's access point.
+The standard has been in use since 1997 and has been improved many times. 802.11a, b and g are legacy (old); you should not see them in production [12].
+The current ones are 802.11n to 802.11be. Wi-Fi 4 and Wi-Fi 5 are the most common; Wi-Fi 6 and 7 appear on newer equipment.
+Years: 802.11 in 1997, a and b in 1999, g in 2003, n in 2009, ac in 2014, ax in 2019 and 2021, be around 2024 to 2025.
+Only some editions use several bands: 802.11n uses 2.4 and 5 GHz; 802.11ax and 802.11be use 2.4, 5 and 6 GHz.
+All older ones work at 20 MHz. 802.11n bonds up to 40 MHz, ac and ax up to 160 MHz and be up to 320 MHz.
+Top rate per stream grew from 2 Mbps to 150 Mbps (n), 866 Mbps (ac), 1.2 Gbps (ax) and about 5.8 Gbps (be).
+With MIMO and bonding the totals reach 600 Mbps, 6.9 Gbps, 9.6 Gbps and 46 Gbps or more.
+Newer editions are backwards compatible: they still serve older devices on a shared band.
+No real-world object: a standard is a document of rules; the access point photo above shows equipment that follows it.
+@flow k08a | The 802.11 editions in order
+  802.11 (1997) > a and b (1999) > g (2003) > n, Wi-Fi 4 > ac, Wi-Fi 5 > ax, Wi-Fi 6 > be, Wi-Fi 7
+  how: Read from left to right in time order.
+  desc: The row shows each edition. First, the early ones are legacy. Second, the last four have Wi-Fi numbers. Without it: the letters seem random. Takeaway: later means faster.
+@layers k08b | The four current editions
+  Wi-Fi 4 (n): 2.4 and 5 GHz; 600 Mbps
+  Wi-Fi 5 (ac): 5 GHz; 6.9 Gbps
+  Wi-Fi 6 (ax): 2.4, 5 and 6 GHz; 9.6 Gbps
+  Wi-Fi 7 (be): 2.4, 5 and 6 GHz; 46 Gbps
+  how: Read each row: name, bands, best total speed.
+  desc: The rows compare what each edition offers. First, speed rises down the list. Second, the newest use three bands. Without it: a box label means nothing. Takeaway: check bands and number together.
+### MIMO
+Definition of MIMO (Wikipedia, "MIMO"): "MIMO, or multiple-input multiple-output, is a wireless technology that multiplies the capacity of a radio link using multiple transmit and receive antennas." [20]
+That is, MIMO means multiple input, multiple output: several antennas send and receive at once.
+In simple words: more antennas, more lanes.
+Its job: it raises data speed by using several antennas together.
+How it works: both ends need several antennas: the access point and the device's network card. They carry several streams at the same time [12].
+Where you meet it: in routers with several antenna rods and in laptop wireless cards.
+Example: with 802.11ac, one antenna gives about 866 Mbps and eight antennas up to 6.9 Gbps [12].
+Without it: each link would carry only one stream.
+SU-MIMO (single-user MIMO) is what most devices use: only one device at a time gets the several antennas.
+MU-MIMO (multiple-user MIMO) arrived with 802.11ac. Several devices communicate at the same time, which raises speed and lowers latency (delay).
+It is as if each device had its own access point. 802.11ac and 802.11ax support MU-MIMO [12].
+@photo k09p | Many antennas inside one access point
+  mimoant
+  how: Look at the upright green boards arranged around the middle.
+  desc: These boards are antennas inside one unit. First, several of them work together. Second, each can point a different way. Without it: one antenna would serve everyone in turn. Takeaway: many antennas, many streams.
+@cols k09a | SU-MIMO and MU-MIMO
+  SU-MIMO: one device at a time; others wait
+  MU-MIMO: several devices at once; less waiting
+  how: Compare the two columns.
+  desc: Both use several antennas. First, the left serves a single device per turn. Second, the right serves several together. Without it: the two names look alike. Takeaway: MU means many users.
+@seq k09b | Several streams between two sets of antennas
+  actors: Access point; Laptop
+  0>1 stream 1
+  0>1 stream 2 at the same time
+  1>0 reply streams
+  how: Read the first two arrows as happening together.
+  desc: The access point sends two streams at once. The laptop combines them. First, two streams carry twice the data. Second, both ends need the antennas. Without it: only one stream passes. Takeaway: antennas on both sides.
+### Site survey
+Definition of wireless site survey (Wikipedia, "Wireless site survey"): "the process of planning and designing a wireless network, to provide a wireless solution that will deliver the required wireless coverage, data rates, network capacity, roaming capability and quality of service (QoS)." [21]
+That is, before buying and mounting units, you study the place and test where the signal reaches.
+In simple words: measure the building before you hang the boxes.
+Its job: it finds where access points, channels and antennas should go.
+How it works: first study the building blueprints, then walk the building, then measure with a survey tool [12].
+Where you meet it: in medium and large businesses. A home or a small suite can simply use a SOHO device or mesh wireless.
+Example: a consultant finds the existing access points and their strength, sets up temporary ones, and tries channels and antenna types for the best design.
+Without it: you would guess, and find dead corners after the work is done.
+A wireless survey tool is software that draws a heat map: a floor plan coloured by signal strength. Green is good; darker colours are worse [12].
+It can discover existing networks and test temporary access points to choose placement, channel and antenna.
+Ask what speeds you need, how many users at once, and what backwards compatibility. 802.11n serves one user at a time; 802.11ac and ax serve several.
+Approximate indoor range is 70 m for 802.11n, 35 m for ac and 30 m for ax. On a tight budget, a slower standard stretches further per unit [12].
+Advertised distances are rarely real. A weaker signal is less reliable and slower.
+Walls matter: sheetrock on metal framing and concrete affect radio differently. Outdoors, trees, bushes and buildings get in the way.
+Other 2.4 GHz sources interfere: Bluetooth devices, cordless phones, microwave ovens and factory machines.
+In an apartment block or business park, neighbours' access points cause channel interference, so pick channels that do not overlap theirs.
+Also plan antennas and security: proper authentication and encryption from the start.
+No real-world object: a survey is an activity, and its result is a coloured map on a screen.
+@down k10a | The steps of a site survey
+  Study the blueprints > Walk the building > Measure with a survey tool > Read the heat map > Place units and choose channels
+  how: Follow the numbered arrows from top to bottom.
+  desc: Planning starts on paper and ends with mounting. First, the walk checks what the drawing misses. Second, measuring replaces guessing. Without it: dead spots appear later. Takeaway: test before you mount.
+@star k10b | What weakens a Wi-Fi signal
+  centre: Wi-Fi signal
+  leaves: Distance; Walls; Trees and buildings; Microwaves and phones; Neighbour channels
+  how: Start in the centre; each spoke is one cause.
+  desc: Five things eat into the signal. First, some block it. Second, some shout over it. Without it: you might blame the router alone. Takeaway: look around before blaming the box.
+### Wi-Fi security
+Definition of WPA (Wikipedia, "Wi-Fi Protected Access"): WPA, WPA2 and WPA3 "are the three security certification programs developed after 2000 by the Wi-Fi Alliance to secure wireless computer networks." [22]
+That is, these are the tested methods that lock a Wi-Fi network and encrypt what passes through the air.
+In simple words: the lock and the secret code of your network.
+Its job: it keeps strangers out and keeps listeners from reading your traffic.
+How it works: devices prove they know a password, or log in with their own account, and then all frames are encrypted.
+Where you meet it: in the router's wireless security settings.
+Example: software such as Acrylic Wi-Fi shows anyone nearby your SSID, the access point's MAC address, signal, channel, standard, speed, security type, WPS (a one-button joining feature) and maker [12].
+Without it: anyone with a receiver tuned to the right frequency could read your traffic.
+Radio goes through the air, so anyone can intercept it. Because IEEE standardizes the frequencies, they are easy to know [12].
+Shrink the signal footprint: lower the signal strength or change the antenna so the signal stays inside your building.
+Use WPA3, or WPA2, and keep the firmware (the device's built-in software) updated. Never use WEP or WPA; they can be cracked in minutes [12].
+WPA2 and WPA3 come in personal mode, with one shared password, and enterprise mode, which checks each user against a central server.
+802.1X is that central authentication. Businesses use it, and hotels that give you a login [12].
+Change the default administrator password, and the username if the device allows it.
+Disable SSID broadcast and change the default SSID, so that a name like NetGear does not reveal the maker.
+MAC filtering admits only the MAC addresses on your list. A whitelist allows listed devices; a blacklist refuses them. Addresses can be copied, so it is a weak barrier.
+Update the firmware regularly. Each new feature adds attack surface, the set of places an attacker can try.
+TP-Link publishes free emulators of its router pages. You can practise changing the password, turning on HTTPS, renaming or hiding the SSID, access control and upgrades without risk [12].
+No real-world object: security here is a set of settings, not an object.
+@down k11a | Locking a home router
+  Change the admin password > Choose WPA3 or WPA2 > Rename the network > Update the firmware > Lower the signal if it leaks
+  how: Work down the list in order.
+  desc: Each step closes one door. First, the admin password protects the settings. Second, encryption protects the traffic. Third, updates fix known holes. Without it: default settings stay open. Takeaway: five quick changes.
+@cols k11b | Personal and enterprise mode
+  Personal: one shared password; home and small office
+  Enterprise: each user logs in; 802.1X and a central server
+  how: Compare the two columns.
+  desc: Both encrypt the air. First, personal mode shares one secret. Second, enterprise mode names each person. Without it: removing one user means changing everyone's password. Takeaway: large sites need enterprise.
+@cols k11c | Old and current protection
+  Never use: WEP; WPA
+  Use: WPA2; WPA3
+  how: Read the left column as the list to avoid.
+  desc: The left methods are broken. The right ones are current. First, WPA3 is the newer of the two. Second, updates keep them sound. Without it: an old setting may stay chosen. Takeaway: WPA3 where you can.
+### Bluetooth
+Definition of Bluetooth (Wikipedia, "Bluetooth"): "a short-range wireless technology standard that is used for exchanging data between fixed and mobile devices over short distances and building personal area networks (PANs)." [23]
+That is, it links a few nearby devices to each other without any access point.
+In simple words: a short invisible cable.
+Its job: it serves personal area networks: the gadgets around one person.
+How it works: two devices are paired once, then exchange data over 2.4 GHz radio.
+Where you meet it: in speakers, headsets, watches, keyboards and cars.
+Example: a phone plays music to a headset, sends a file to a computer or connects to a car for hands-free calls [12].
+Without it: each of these would need its own cable.
+Bluetooth is one of the IoT technologies. The Internet of Things (IoT) means computing and networking built into everyday objects such as doorbells, lights and fridges [12].
+The course names Z-Wave, ANT+, Bluetooth, NFC, IR (infrared), RFID and 802.11 as IoT technologies.
+Because Bluetooth uses 2.4 GHz, it may interfere with Wi-Fi. The course calls it the market leader for short-distance wireless.
+Ordinary Wi-Fi also serves IoT: phones, parking meters on a city network, a smart refrigerator and the Amazon Echo use 802.11 [12].
+@photo k12p | A real Bluetooth headset
+  btheadset
+  how: Notice the word Bluetooth printed on the earpiece.
+  desc: This earpiece talks to a phone by radio. First, it sits within a few metres of the phone. Second, no access point is involved. Without it: a wire would run from phone to ear. Takeaway: a two-device personal link.
+@star k12a | One person's Bluetooth network
+  centre: Phone
+  leaves: Headset; Speaker; Watch; Car
+  how: Start at the phone; each line is a short radio link.
+  desc: The phone links to the things around its owner. First, every link is short. Second, no router takes part. Without it: cables would tie them together. Takeaway: personal and nearby.
+@layers k12b | IoT technologies named by the course
+  Home automation: Z-Wave
+  Fitness sensors: ANT+
+  Personal gadgets: Bluetooth
+  Touch distance: NFC
+  Line of sight: infrared
+  Tags: RFID
+  Ordinary Wi-Fi: 802.11
+  how: Read each row as a job and the radio that does it.
+  desc: Seven technologies serve different jobs. First, range and power differ. Second, the job picks the technology. Without it: IoT seems to be one thing. Takeaway: match radio to job.
+### Z-Wave
+Definition of Z-Wave (Wikipedia, "Z-Wave"): "a Wireless communications protocol used primarily for residential and commercial building automation. It is a mesh network using low-energy radio waves to communicate from device to device" [24]
+That is, home gadgets pass small messages to each other, and each can relay for the next.
+In simple words: the radio of a smart home.
+Its job: it carries home automation commands with little power.
+How it works: devices form a mesh, so a message can hop through a nearby device to reach a far one.
+Where you meet it: in smart door locks, light bulbs, doorbells, garage door openers, motion sensors and thermostats [12].
+Example: you tap your phone app and the hall light and the door lock respond.
+Without it: each device would need its own wiring or a heavier radio.
+It works below 1 GHz, so it stays clear of the crowded 2.4 GHz band [24].
+The course calls it the most prominent home automation protocol. Not every smart gadget uses it; many use Wi-Fi or Bluetooth.
+@photo k13p | A smart doorbell and a smart lock on a front door
+  doorlock
+  how: Look at the doorbell with its lit ring and the keypad lock beside it.
+  desc: These are the kind of home devices that automation radios serve. First, the photo does not show which radio they use. Second, both take commands without a wire. Without it: the door would be worked by hand. Takeaway: everyday objects that listen.
+@flow k13a | A command hopping across a Z-Wave mesh
+  Hub in the hall > Light switch relays > Lock at the far door
+  how: Follow the message from the hub to the lock.
+  desc: The hub cannot reach far alone. A device in between passes the message on. First, every mains device can help. Second, range grows with devices. Without it: far rooms stay silent. Takeaway: neighbours relay.
+@star k13b | Devices in a smart home
+  centre: Home hub
+  leaves: Door lock; Light bulb; Doorbell; Garage opener; Motion sensor; Thermostat
+  how: Start at the hub; each spoke is one device.
+  desc: One hub controls many small things. First, each sends only small messages. Second, batteries last long. Without it: each would need its own app. Takeaway: many small talkers.
+### ANT+
+Definition of ANT (Wikipedia, "ANT (network)"): "ANT (originates from Adaptive Network Topology) is a proprietary (but open access) multicast wireless sensor network technology" [25]
+That is, it is a company-owned but openly available radio method for small sensors; ANT+ builds shared device profiles on it.
+In simple words: the radio of sports sensors.
+Its job: it carries sensor readings at 2.4 GHz from a sensor to a display.
+How it works: a sensor sends small readings again and again, and a watch, phone or bike computer shows them.
+Where you meet it: mostly in health and fitness. The ANT+ Alliance belongs to Garmin [12].
+Example: a chest strap sends your heart rate to your watch while you run.
+Without it: the sensor would need a wire to the display.
+Common ANT+ devices are heart rate monitors, blood pressure monitors, bicycle computers, power meters and tyre pressure monitors [12].
+@photo k14p | A chest strap heart rate monitor and its watch
+  hrstrap
+  how: The long belt goes around the chest; the watch shows the reading.
+  desc: The strap senses the heartbeat and the watch displays it. First, the two talk by radio. Second, the photo does not show which radio this model uses. Without it: you would stop and count your pulse. Takeaway: sensor and display, no wire.
+@flow k14a | A heart rate reading with ANT+
+  Heart beats > Chest strap senses > Radio at 2.4 GHz > Watch shows the number
+  how: Follow from left to right.
+  desc: The strap measures and sends. The watch receives and shows. First, readings are tiny. Second, they repeat often. Without it: no live number. Takeaway: a steady trickle of data.
+@star k14b | Sensors that report to a bike computer
+  centre: Bike computer
+  leaves: Heart rate strap; Power meter; Tyre pressure sensor; Cadence sensor
+  how: Start at the centre; each spoke is one sensor.
+  desc: One display collects several sensors. First, each sensor has one job. Second, all share the same method. Without it: each would need its own screen. Takeaway: one screen, many sensors.
+### NFC
+Definition of NFC (Wikipedia, "Near-field communication"): "a set of communication protocols that enables communication between two electronic devices over a distance of 4 cm (1+1⁄2 in) or less." [26]
+That is, the two devices must almost touch before anything passes.
+In simple words: tap to talk.
+Its job: it moves a small amount of data across a very short gap, about 4 cm or 1.6 inches.
+How it works: you hold one device against the other; a magnetic field joins two small coils.
+Where you meet it: in tap to pay with phones, debit cards and credit cards.
+Example: you hold your phone to a payment terminal and the sale goes through without touching a keypad [12].
+Without it: you would insert the card or type numbers in.
+The tiny range is a safety feature: a device across the room cannot easily join in.
+@photo k15p | Paying by holding a phone to a terminal
+  nfcpay
+  how: Notice how close the phone is to the reader.
+  desc: The phone is brought right up to the terminal. First, the two exchange data over a tiny gap. Second, nothing is plugged in. Without it: a card would be inserted. Takeaway: very near on purpose.
+@seq k15a | A tap to pay exchange
+  actors: Phone; Payment terminal; Bank
+  1>0 asks for payment data
+  0>1 sends a one-time code
+  1>2 requests approval
+  2>1 approved
+  how: Read from top to bottom.
+  desc: The terminal asks and the phone answers. The terminal then asks the bank. First, only the first two messages use NFC. Second, the bank is reached by ordinary networks. Without it: the tap would seem to pay by itself. Takeaway: NFC is just the first centimetres.
+@cols k15b | Short range radios
+  NFC: about 4 cm; a tap
+  Bluetooth: several metres; paired devices
+  Wi-Fi: tens of metres; a whole home
+  how: Compare the reach in each column.
+  desc: The three reach very different distances. First, NFC is for touch. Second, Wi-Fi is for coverage. Without it: the choice between them is unclear. Takeaway: pick by distance.
+### Infrared
+Definition of consumer IR (Wikipedia, "Consumer IR"): "a class of devices employing the infrared portion of the electromagnetic spectrum for wireless communications." [27]
+That is, it sends data as flashes of light that our eyes cannot see.
+In simple words: a torch that blinks a code.
+Its job: it sends short commands over a short, clear path.
+How it works: a small lamp flashes a pattern and a receiver reads it. It needs a direct line of sight and reaches about 30 feet or less [12].
+Where you meet it: in TV remotes, some keyboards and contactless thermometers, as the course lists them.
+Example: point the remote at the TV and it works; step behind a wall and it does not.
+Without it: you would walk to the TV to change the channel.
+It has been in use for decades. It is light, not radio, so it does not interfere with Wi-Fi.
+A contactless thermometer reads the infrared that skin gives off. That is sensing, not sending data.
+@photo k16p | A real television remote control
+  irremote
+  how: Look at the front end, the part you point at the TV.
+  desc: A small lamp at the front flashes the codes. First, you aim it at the set. Second, walls stop the light. Without it: the TV could not be worked from a chair. Takeaway: aim and press.
+@flow k16a | A button press on a remote
+  Press a button > Remote flashes a code > Light reaches the TV > TV obeys
+  how: Follow from left to right.
+  desc: The press becomes flashes of light. First, the code names the button. Second, the path must be clear. Without it: nothing reaches the set. Takeaway: light carries the command.
+@cols k16b | Infrared and radio
+  Infrared: light; needs line of sight; about 30 ft
+  Radio: passes some walls; no aiming needed
+  how: Compare the two columns.
+  desc: One is light and one is radio. First, a wall stops the light. Second, radio can bend around and pass through. Without it: a failing remote is a puzzle. Takeaway: infrared must see.
+### RFID
+Definition of RFID (Wikipedia, "Radio-frequency identification"): "Radio-frequency identification (RFID) uses electromagnetic fields to automatically identify and track tags attached to objects." [28]
+That is, a small tag answers a reader with the data stored in it.
+In simple words: a label that speaks when asked.
+Its job: it identifies and tracks objects and people without a line of sight.
+How it works: a reader sends out a field; the tag wakes and sends back its stored number. A short-range reader is often called a proximity reader.
+Where you meet it: in shipping and stock control and in door access cards [12].
+Example: a maker tags every box of a shipment to a store such as Walmart and follows it with a carrier such as FedEx or UPS. The store then tracks stock with fixed or handheld readers, as large shops like Costco or Target can.
+Without it: each box would be scanned by hand, one at a time.
+At a door, you present your card to a proximity reader. It reads the chip and allows entry if the card has access, and refuses if not [12].
+NFC is a close relative that works only at touch distance.
+@photo k17p | RFID cards and key fobs
+  rfidtags
+  how: The white cards and blue fobs each hide a chip and a coil.
+  desc: Each item holds a tag. First, a reader gives it power. Second, it answers with a number. Without it: a metal key or a printed list would be needed. Takeaway: identity in a small object.
+@seq k17a | Reading a door card
+  actors: Card; Reader; Door lock
+  1>0 field powers the card
+  0>1 card number
+  1>2 allowed: open
+  how: Read from top to bottom.
+  desc: The reader powers the card. The card replies with its number. The lock opens if the number is allowed. First, the card needs no battery here. Second, the system decides. Without it: anyone could walk in. Takeaway: read, check, open.
+@flow k17b | A tagged box through the supply chain
+  Maker tags the box > Carrier tracks it > Store receives it > Reader counts stock
+  how: Follow the box from left to right.
+  desc: The same tag is read at each stage. First, no one types the number again. Second, stock stays up to date. Without it: boxes go missing unnoticed. Takeaway: one tag, whole journey.
+### Base station
+Definition of base station (Wikipedia, "Base station"): "A base station is called node B in 3G, eNB in LTE (4G), and gNB in 5G." It is the radio station on the operator's side of a mobile network [29].
+That is, it is the radio equipment on a mast that your phone talks to.
+In simple words: the mobile network's access point, for a whole area.
+Its job: it serves all phones in its cell and schedules who sends when.
+How it works: it decides which phone may transmit at which time and on which slice of frequency, and passes traffic to the core network.
+Where you meet it: on masts and rooftops; the flat panels are its antennas.
+Example: in a crowded stadium the base station gives each phone short turns instead of letting them compete.
+Without it: phones in that area would have no signal.
+The land is divided into cells, each served by an antenna. Neighbouring cells reuse radio resources with careful coordination.
+The link from the mast to the wider network is called backhaul; it is fibre or microwave radio.
+@photo k18p | A real mobile mast with panel antennas
+  tower
+  how: Look at the flat vertical panels near the top.
+  desc: The panels are the base station's antennas. First, each faces one sector. Second, cables run to radio equipment. Without it: this area would have no cell. Takeaway: the cell is a real mast.
+@star k18a | One base station and its cell
+  centre: Base station
+  leaves: Phone A; Phone B; Car modem; Core network (backhaul)
+  how: Start at the centre; one spoke goes back to the network.
+  desc: The station serves several users and connects onward. First, the phones use radio. Second, the backhaul is usually a cable. Without it: the phones could reach nothing. Takeaway: radio in front, cable behind.
+@cols k18b | Who controls the air
+  Wi-Fi access point: devices compete; listen then send
+  Mobile base station: station schedules; each phone gets a turn
+  how: Compare the two columns.
+  desc: Both serve radio users. First, Wi-Fi lets devices contend. Second, the mobile network assigns turns. Without it: crowd behaviour is unexplained. Takeaway: scheduled beats competing in crowds.
+### Handover
+Definition of handover (Wikipedia, "Handover"): "handover, or handoff, is the process of transferring an ongoing call or data session from one channel connected to the core network to another channel." [30]
+That is, your call or download moves to a better cell while it keeps running.
+In simple words: passing you from one mast to the next.
+Its job: it keeps a connection alive while you move.
+How it works: the phone measures nearby cells and reports them. The network prepares the new cell, tells the phone to move and frees the old one.
+Where you meet it: in cars, trains and on foot, whenever cell edges are crossed.
+Example: you talk on a train and pass several masts without noticing.
+Without it: every move between cells would drop the call.
+==The network, not the user, decides when a connected phone moves to another cell.==
+Wi-Fi roaming between access points of one ESS is a similar idea, but there the device chooses.
+No real-world object: handover is an event that happens between two masts, not a thing.
+@seq k19a | A handover between two cells
+  actors: Phone; Old cell; New cell
+  0>1 reports signal strengths
+  1>2 asks to reserve room
+  1>0 tells the phone to move
+  0>2 continues here
+  how: Read from top to bottom.
+  desc: The phone reports. The old cell arranges room in the new one. The phone moves. First, preparation comes before the switch. Second, the session continues. Without it: the call would break. Takeaway: prepare, then move.
+@flow k19b | The five stages of a handover
+  Measure > Report > Prepare > Switch > Release
+  how: Follow from left to right.
+  desc: Five short stages move the phone. First, the network prepares before switching. Second, old resources are freed last. Without it: capacity would leak. Takeaway: make before break where possible.
+### SIM
+Definition of SIM card (Wikipedia, "SIM card"): a SIM (subscriber identity module) is "a type of integrated circuit" intended "to securely store an international mobile subscriber identity (IMSI) number and its related key" [31]
+That is, it is a chip that holds who you are to the mobile network, plus a secret key.
+In simple words: your mobile identity card.
+Its job: it proves your subscription to the network.
+How it works: the SIM and the operator share a secret key. Each side proves it knows the key without sending it.
+Where you meet it: in a tray in your phone, or built in as an eSIM loaded by software.
+Example: move your SIM to another phone and your number goes with it.
+Without it: the operator could not tell which subscriber is asking for service.
+In 5G the permanent identity is also sent encrypted, as a concealed identifier.
+@photo k20p | Real SIM cards with their trays
+  sim
+  how: Notice the gold contacts on each card.
+  desc: The gold area connects the chip to the phone. First, the chip stores identity and key. Second, the tray holds it in place. Without it: the phone could only make emergency calls. Takeaway: identity in a tiny chip.
+@seq k20a | Proving identity with the SIM
+  actors: SIM; Core network
+  1>0 sends a random challenge
+  0>1 sends the answer made with the key
+  1>0 accepted
+  how: Read from top to bottom.
+  desc: The network challenges. The SIM answers using its key. First, the key itself never travels. Second, only the right key gives the right answer. Without it: anyone could claim your number. Takeaway: prove, do not reveal.
+@cols k20b | Two forms of SIM
+  Card SIM: removable; moved by hand
+  eSIM: built in; loaded by software
+  how: Compare the two forms.
+  desc: Both do the same job. First, one is a card. Second, the other is a profile in a built-in chip. Without it: eSIM sounds like a different service. Takeaway: same identity, two shapes.
+### Core network
+Definition of core network (Wikipedia, "Backbone network"): a core network is "a part of a computer network which interconnects networks, providing a path for the exchange of information between different LANs or subnetworks." [32]
+That is, in a mobile network it is everything behind the masts that manages subscribers and moves their data.
+In simple words: the operator's central brain and highway.
+Its job: it checks identity, gives the phone an IP address, tracks roughly where it is and passes traffic to the Internet.
+How it works: base stations send everything to it. In 4G it is called the EPC. In 5G it is split into functions, such as AMF for access and mobility and UPF for user data [5].
+Where you meet it: in the operator's data centres.
+Example: when you land in another city, the core learns your new area and routes to you there.
+Without it: masts could not register anyone or reach the Internet.
+A fault here affects a very wide area, far more than one failed mast.
+No real-world object: the core is software and equipment spread across the operator's sites; no one object stands for it.
+@flow k21a | From phone to Internet
+  Phone > Base station > Core network > Internet
+  how: Follow from left to right.
+  desc: The mast is only the first hop. The core does identity, addresses and routing. First, radio ends at the mast. Second, the Internet starts after the core. Without it: the path has a gap. Takeaway: the core is the middle.
+@star k21b | Jobs of the core network
+  centre: Core network
+  leaves: Check identity; Give an IP address; Track location; Carry data
+  how: Start at the centre and read each spoke.
+  desc: Four duties sit in the middle. First, identity comes before data. Second, location lets calls find you. Without it: a phone would be a radio with no service. Takeaway: management plus transport.
+## 8
+Follow your phone as it joins a home Wi-Fi protected with WPA3 and loads a page. That is, we watch every step in order.
+Step 1: the phone hears a beacon from the access point, or asks with a probe, and sees the network name.
+Step 2: the phone and the access point run SAE (Simultaneous Authentication of Equals). Each proves that it knows the password without sending it, and they derive a shared master key [6].
+Step 3: the phone associates, and a four-way handshake creates fresh keys for this session.
+Step 4: the phone asks DHCP for an IP address, then uses ARP to find the router.
+Step 5: the phone opens an encrypted connection to the website. ==WPA3 protects the radio hop, and TLS protects the whole path to the server.==
+@seq d7 | Joining a WPA3 network and loading a page
+  actors: Phone; Access point; Server
+  1>0 beacon with network name
+  0>1 SAE: prove the password
+  1>0 SAE: proof returned
+  0>1 four-way handshake
+  0>1 encrypted request
+  1>2 request sent on by the router
+  how: Read from top to bottom; only the last step leaves the home.
+  desc: The access point announces itself. The phone and access point prove knowledge of the password to each other. A handshake creates session keys. The phone sends an encrypted request, which the access point passes on. First, the password is never sent. Second, each session gets new keys. Without it: a listener could read or forge frames. Takeaway: prove, create keys, then send.
+On a mobile network the order is similar in spirit. The phone finds a cell, proves its identity with the SIM, receives an address and then sends data.
+## 9
+Picture a food delivery rider using an app that shows orders and location. That is, the rider moves all day between Wi-Fi and mobile coverage.
+|Word you need|Meaning in this example|
+|Order|The job the rider accepts|
+|Location update|A small message with the rider's position|
+|Idempotency key|Unique id that makes a repeat harmless|
+|Offline queue|Messages saved until the link returns|
+|Push message|Server notice delivered to the phone|
+Step 1: at the restaurant the phone is on Wi-Fi and the rider accepts an order. The app sends the acceptance with an idempotency key.
+Step 2: the rider leaves. The phone switches to mobile data, its address changes and the old connection dies.
+Step 3: the app opens a new connection and continues, because the login token is sent with each request and does not depend on the address.
+Step 4: the rider enters a basement car park with no signal. Location updates go into the offline queue.
+Step 5: the signal returns. The queue is sent in order, and the server ignores any message it has already processed.
+Without it: the order could be accepted twice, or location history lost. With it: the rider sees a short delay and nothing else.
+What to notice: First, the address is not identity; that is, a session must survive a change. Second, retries need keys; in other words, the server must recognise repeats. Third, some features should work offline; by this I mean that the app saves first and sends later.
+@flow d8 | A delivery app surviving a lost signal
+  Accept order > Signal lost > Save locally > Signal returns > Send queue once
+  how: Follow the arrows from left to right.
+  desc: The rider accepts work. The signal drops. The app stores updates on the phone. The signal comes back. The app sends each saved item once, using ids. First, local saving keeps data. Second, ids stop duplicates. Without it: a gap would become lost or doubled data. Takeaway: save, then send safely.
+## 10
+You meet these technologies whenever people or devices connect without a cable. That is, almost every consumer product.
+|Situation|Wireless topic|What to check|
+|Office complaints of slow Wi-Fi|Channels and coverage|Signal, overlap, number of users|
+|Guest access|Separate network and VLAN|Isolation rules|
+|Mobile app drops requests|Network change|Timeouts and retries|
+|Sensors in the field|Low power mobile options|Battery and coverage|
+|Temporary site with no cable|Mobile broadband router|Data limit and signal|
+You can recognise a radio problem because it depends on place and time. For example, it appears in one meeting room, or only at lunch when many people arrive.
+In other words, ask where the user was and what else was happening.
+A Wi-Fi analyser shows signal strength and the channels used by neighbours. Network teams use site surveys to plan where to put units.
+You can build a small wireless LAN yourself. That is, the course gives a lab in Cisco Packet Tracer, a program that imitates network equipment [12].
+You start with a wired network: a server giving DHCP, DNS and web pages, a switch and four PCs. The goal is to add an access point and connect a laptop.
+Step 1: add a home router and switch it to access point mode. Many SOHO routers can do this, so a spare one can become an access point. Name it Wireless Access Point.
+Step 2: keep only the 2.4 GHz radio and turn off both 5 GHz radios. Set the SSID to Alnet.
+Step 3: choose WPA2 personal and type a passphrase. There is no central RADIUS server (the login checker used by 802.1X), so enterprise mode is not used.
+Use a long passphrase of your own, not the short sample one from a lesson. WPA2 needs at least eight characters.
+Step 4: cable the access point to the switch. Turn the laptop off, add a wireless card and turn it on.
+Step 5: on the laptop enter SSID Alnet, WPA2-PSK (pre-shared key, the personal mode) with AES encryption, and the passphrase. It gets an address from DHCP.
+Step 6: run ipconfig to see the address, ping another PC and open website.com. A reply and a page mean the laptop is connected.
+@star k00b | The lab: a wired network with an access point added
+  centre: Switch
+  leaves: Server (DHCP, DNS, web); PC 1 to PC 4; Access point; Laptop (by radio, via the access point)
+  how: Find the new access point and the laptop.
+  desc: The server, the PCs and the access point are cabled to the switch. The laptop joins by radio through the access point. First, the laptop gets the same kind of address as the PCs. Second, it can reach the server. Without it: the laptop has no way in. Takeaway: the access point extends the wired LAN.
+## 11
+Inside the radios, a few ideas do most of the work. That is, they explain why speeds differ so much.
+First, data is put on the wave by changing its strength and phase. Denser patterns carry more bits each time but need a cleaner signal.
+Second, a wide channel is like a wide road. It carries more, but fewer such roads fit into the band.
+Third, many antennas allow several streams at once. This is called MIMO (multiple input, multiple output).
+Fourth, newer systems divide a channel into small pieces so that several devices can be served together. Wi-Fi 6 and mobile networks both use this idea, called OFDMA.
+For security, WPA2 and WPA3 encrypt each frame with keys created for that device and session. WPA3 also requires protection for certain management frames, so that an attacker cannot easily forge a message that disconnects you [6].
+In mobile handover, the phone measures neighbouring cells and reports them. The network chooses the moment, prepares the new cell and tells the phone to move.
+The interruption is normally very short. ==The network, not the user, decides when a connected phone moves to another cell.==
+@flow d9 | How a mobile handover happens
+  Measure nearby cells > Report to network > Prepare new cell > Switch over > Release old cell
+  how: Read from left to right.
+  desc: The phone listens to nearby cells. It reports their strength. The network reserves room in the better one. The phone moves. The old resources are freed. First, preparation happens before the move. Without it: the call would break while the new cell was being set up. Takeaway: measure, prepare, switch.
+@cols d10 | Wi-Fi and mobile radio compared
+  Wi-Fi: unlicensed spectrum; devices compete; short range; owner runs it
+  Mobile: licensed spectrum; network schedules; wide area; operator runs it
+  how: Compare row by row.
+  desc: The left column is Wi-Fi. The right column is the mobile network. First, the spectrum differs. Second, the sharing method differs. Third, the range differs. Without it: you could not explain why they behave differently in crowds. Takeaway: compete in Wi-Fi, be scheduled on mobile.
+## 12
+You cannot program the radio from a normal app, but you can write code that survives it. That is, the lesson of this note becomes a few lines.
+```
+# retry_demo.py
+import random
+import time
+import uuid
+
+def send_with_retry(send, payload, attempts=4):
+    key = str(uuid.uuid4())
+    for attempt in range(attempts):
+        try:
+            return send(key, payload)
+        except TimeoutError:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(min(8, 2 ** attempt) + random.random())
+
+seen = {}
+calls = []
+
+def flaky_server(key, payload):
+    seen.setdefault(key, payload)
+    calls.append(key)
+    if len(calls) == 1:
+        raise TimeoutError("reply lost")
+    return len(seen)
+
+print(send_with_retry(flaky_server, {"order": 7}))
+```
+Lines 6 to 7: one key is created for the whole action, not for each try.
+Lines 8 to 14: each failure waits longer, with a random part so that many phones do not retry at the same instant.
+Lines 16 to 24: the pretend server stores the request but loses the first reply.
+Using it: run python retry_demo.py. It waits about a second and prints 1, because the two tries share a key and count as one order.
+This is a teaching model; a real server stores keys in a database with an expiry time.
+@flow d11 | A retry that does not repeat the action
+  Make one key > Send request > Reply lost > Wait with backoff > Send same key > Server counts once
+  how: Follow the arrows in order.
+  desc: The client creates a key. It sends the request. The reply is lost on the radio. It waits. It sends again with the same key. The server sees the key and does not act twice. First, the key is what makes the retry safe. Without it: the server would treat the retry as a new order. Takeaway: retry with the same key.
+## 13
+Wireless faults are often partial and come and go. That is, test under bad conditions on purpose.
+|What goes wrong|What you see|Safe reaction|
+|Channel crowded|Speed drops at busy hours|Change channel or band|
+|Weak signal|Frequent retries|Move or add an access point|
+|Network switch|Requests hang or fail|Short timeouts and safe retry|
+|Captive portal|App gets a login page instead of data|Detect and tell the user|
+|Old security setting|Network easy to attack|Move to WPA3 or WPA2 with a strong password|
+==Never treat a timeout as proof that the request failed.== The server may have done the work and only the reply was lost.
+A captive portal is the sign-in page that some public networks show before giving access. Software that expects data may receive that page, so check the content type and the certificate, and never switch certificate checks off.
+To test, use your phone's developer settings or a network conditioning tool to add delay and loss. Then try the important actions, such as login and payment, and count what the server recorded.
+```
+# check_retry.py
+from retry_demo import send_with_retry
+
+keys = []
+
+def server(key, payload):
+    keys.append(key)
+    if len(keys) < 3:
+        raise TimeoutError
+    return "ok"
+
+assert send_with_retry(server, {}) == "ok"
+assert len(set(keys)) == 1
+print("retry checks passed")
+```
+The test fails two tries and then succeeds, and it confirms that all three used one key.
+Test the situations a real user meets. First, lose the reply after the server has done the work. Second, lose the request before it arrives. Third, switch from Wi-Fi to mobile data in the middle of an upload. In other words, each test asks whether the action happened once, not merely whether the screen looked right.
+@layers d13f | How each failure shows up and what to do
+  Channel crowded: Speed drops at busy hours; Change channel or band
+  Weak signal: Frequent retries; Move or add an access point
+  Network switch: Requests hang or fail; Short timeouts and safe retry
+  Captive portal: App gets a login page instead of data; Detect and tell the user
+  Old security setting: Network easy to attack; Move to WPA3 or WPA2 with a strong password
+  how: Read each row from left to right: the failure, what you see, then the safe reaction.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, channel crowded shows as "speed drops at busy hours", so the safe reaction is "change channel or band". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+## 14
+The generations show how much has changed. That is, each one added capacity and new uses.
+The pattern is worth noticing. That is, raw speed grows with each step, but much of the newer work is about serving many devices at once and using the air more carefully. For example, a crowded stadium needs fair sharing far more than one very fast connection. When you read a product box, check which bands it supports, since the headline speed assumes ideal conditions that homes rarely provide.
+|Wi-Fi name|Standard|Bands|Main step|
+|Wi-Fi 4|802.11n|2.4 and 5 GHz|Several antennas|
+|Wi-Fi 5|802.11ac|5 GHz|Wider channels|
+|Wi-Fi 6 and 6E|802.11ax|2.4, 5 and, for 6E, 6 GHz|Better sharing among many devices|
+|Wi-Fi 7|802.11be|2.4, 5 and 6 GHz|Very wide channels, several links at once|
+In the 2.4 GHz band, channels overlap. In many countries only channels 1, 6 and 11 are commonly used together without overlapping.
+5G targets three broad uses [5]: more data for phones, very short delay for control systems and connections for huge numbers of small devices. A given network may offer only the first.
+5G can use frequencies below 6 GHz for coverage and much higher millimetre waves for speed over short distances.
+A 5G core can also create network slices, which are separate logical networks with their own rules on shared equipment.
+==5G also hides the permanent subscriber identity by sending it encrypted as a concealed identifier.== Earlier generations could expose it at times.
+@layers d14f | What 5G is meant for
+  More data: faster phones; video
+  Short delay: control systems; quick reply
+  Many devices: sensors; meters
+  how: Read each row from left to right.
+  desc: The left label names a goal and the boxes give examples. First, more data serves phones. Second, short delay serves machines that must react. Third, many devices serves small sensors. Without it: people expect one network to give all three at once. Takeaway: ask which goal your network offers.
+## 15
+Wi-Fi is a brand name chosen for marketing by the group now called the Wi-Fi Alliance. That is, it is not a true abbreviation of wireless fidelity, although people often say so. The brand name Wi-Fi was adopted in 1999.
+Cellular comes from the cells into which coverage is divided. G stands for generation.
+|Year|What happened|Who or source|
+|1979|First commercial automated cellular network, in Tokyo|NTT|
+|1991|First GSM (2G) network opens in Finland|Radiolinja|
+|1997|First IEEE 802.11 standard|IEEE [3]|
+|2003|WPA published to replace the broken WEP|Wi-Fi Alliance|
+|2009|First commercial LTE (4G) services|TeliaSonera|
+|2018|WPA3 announced|Wi-Fi Alliance [6]|
+|2019|Early commercial 5G services|Several operators [5]|
+WEP was the first Wi-Fi security method, and weaknesses in it allowed keys to be recovered quickly. That history is why old settings should be removed.
+Please verify exact dates in the listed sources before quoting them.
+## 16
+Wireless outages hit a place or a crowd more often than the whole system. That is, the first question is where.
+|Failure|Blast radius|How you notice|Recovery|
+|Access point fails|One area|Devices there drop|Replace; rely on overlapping cover|
+|DHCP pool full|New devices|Connected but no address|Enlarge pool or shorten lease|
+|Interference|One channel or room|Slow, unstable|Change channel, remove source|
+|Cell overloaded|One district|Bars shown but no data|Wait, offload to Wi-Fi|
+|Core network fault|Very wide|Many users cannot register|Operator failover|
+First, find whether one user, one place or everyone is affected. Second, compare wired and wireless behaviour from the same spot. Third, check recent changes such as new equipment or settings.
+For your own product, assume that some users are always in one of these states. Show clear messages, keep their input and let them try again. A silent spinner is the worst answer to a lost link.
+## 17
+Beginners often mix up what the signal bars and names mean. That is, many surprises come from a few wrong ideas.
+|Mistake|Why it happens|What is true|
+|Full bars mean fast|Bars look like speed|They show signal, not load|
+|Hiding the SSID secures the network|Name is not visible|It can still be found|
+|Filtering MAC addresses is enough|Only known cards allowed|Addresses can be copied|
+|Public Wi-Fi with a password is private|There is a lock icon|Use TLS; others may share the password|
+|More access points are always better|More signal|Overlap on one channel hurts|
+The fourth mistake matters for travellers. In a café, the password is known to every customer, and a fake access point can copy the network name. WPA3 and the related Enhanced Open feature for open networks improve privacy, but end-to-end encryption remains necessary.
+In other words, judge safety by the whole path, not by the icon in the corner of the screen.
+Check your own router once: note its security mode, update its firmware and change the default administrator password.
+## 18
+Several technologies sit beside these two, and their names are easy to confuse. That is, check the range and the purpose of each.
+|Technology|What it is|Difference|
+|Bluetooth|Short range link between devices|Headphones and watches, not building coverage|
+|NFC|Touch distance exchange|Contactless payment|
+|Satellite Internet|Radio link through satellites|Reaches remote places|
+|LPWAN|Low power, long range, low speed|Sensors that send little data|
+|Fixed wireless|Mobile or radio link to a building|Replaces a cable to the home|
+Choose by four questions: how far, how much data, how much battery and who runs the network.
+For example, a soil sensor that sends a few bytes each hour has no use for Wi-Fi speed, but it needs years of battery life.
+In other words, the best radio is the one that fits the job, not the newest one. Ask these questions before buying hardware, because radio chips cannot be changed by a software update.
+## 19
+Choosing between wired, Wi-Fi and mobile is a trade between convenience, reliability and cost. That is, no single option wins everywhere.
+|Choice|Gain|Price|Pick it when|
+|Wired Ethernet|Stable and fast|Cables, no movement|Servers, desks, cameras|
+|Wi-Fi|Free movement indoors|Shared and variable|Offices and homes|
+|Mobile data|Coverage almost anywhere|Data cost, operator control|Travel and field work|
+|Private 5G|Control and coverage on a large site|Expensive and specialised|Factories and ports|
+Keep servers and fixed equipment on cables where you can. Each device removed from the air leaves more time for those that must use it.
+For business use, prefer WPA3 with individual logins (enterprise mode), so that one person can be removed without changing everyone's password.
+In other words, plan for the day a laptop is lost, not only for the day it works.
+## 20
+Interviewers use wireless questions to see whether you design for unreliable clients. That is, connect the radio facts to software choices.
+|Question|Answer|
+|How does Wi-Fi share the air?|Listen first, random wait, acknowledge each frame|
+|What does WPA3 improve over WPA2 personal?|SAE resists offline password guessing and gives forward secrecy|
+|What is handover?|Moving an active connection to another cell|
+|Why can a mobile user's IP address change?|They move between networks or the operator reassigns it|
+|How do you make retries safe?|Send an idempotency key and let the server remember it|
+|What is backhaul?|The link from the radio site to the wider network|
+A strong answer names the failure and then the protection. For example, say that the reply can be lost, and therefore the request must be safe to repeat.
+Forward secrecy means that learning the password later does not let an attacker decrypt traffic captured earlier.
+Mention timeouts, backoff, offline queues and stable session tokens.
+## 21
+Answer aloud before you read the answer column. That is, testing yourself shows what you really remember.
+|Question|Answer|
+|What does SSID mean in practice?|The network name|
+|Which method does Wi-Fi use to share the channel?|CSMA/CA|
+|Which handshake does WPA3 personal use?|SAE|
+|What holds the mobile subscriber key?|The SIM or eSIM|
+|Who schedules the radio in a cell?|The base station|
+|Which 2.4 GHz channels are commonly used together?|1, 6 and 11|
+If one answer was hard, reread step 4 and step 8. In other words, follow the phone from beacon to page once more.
+As a final exercise, open the Wi-Fi details on your own computer. Find the band, the channel and the security mode, and write down what each one means.
+Then stand near the router and far from it, and compare the reported speed. That is, you will watch rate adaptation happen with your own eyes.
+## 22
+The numbers in square brackets point to these sources. That is, you can check any claim or read further.
+- [1] A. S. Tanenbaum and D. Wetherall, Computer Networks, 5th edition, Pearson, 2011, chapter 4.
+- [2] J. Kurose and K. Ross, Computer Networking: A Top-Down Approach, 8th edition, Pearson, chapter 7.
+- [3] IEEE 802.11, Wireless LAN Medium Access Control and Physical Layer Specifications.
+- [4] 3GPP, technical specifications, https://www.3gpp.org.
+- [5] 3GPP TS 23.501, System architecture for the 5G System.
+- [6] Wi-Fi Alliance, WPA3 Specification.
+- [7] NIST CSRC glossary, https://csrc.nist.gov/glossary/term/wireless_local_area_network
+- [8] NIST CSRC glossary, https://csrc.nist.gov/glossary/term/wi_fi
+- [9] Wikipedia, https://en.wikipedia.org/wiki/4G
+- [10] Wikipedia, https://en.wikipedia.org/wiki/5G
+- [11] TechTarget, https://www.techtarget.com/searchsecurity/definition/WPA3
+- [12] Udemy course, Introduction to Computer Networks for Non-Techies, section Wireless Networking and IoT.
+- [13] Wikipedia, https://en.wikipedia.org/wiki/Wireless_access_point
+- [14] Wikipedia, https://en.wikipedia.org/wiki/Antenna_(radio)
+- [15] Wikipedia, https://en.wikipedia.org/wiki/Service_set_(802.11_network)
+- [16] Wikipedia, https://en.wikipedia.org/wiki/Carrier-sense_multiple_access_with_collision_avoidance
+- [17] Wikipedia, https://en.wikipedia.org/wiki/Spectral_band
+- [18] Wikipedia, https://en.wikipedia.org/wiki/List_of_WLAN_channels
+- [19] Wikipedia, https://en.wikipedia.org/wiki/IEEE_802.11
+- [20] Wikipedia, https://en.wikipedia.org/wiki/MIMO
+- [21] Wikipedia, https://en.wikipedia.org/wiki/Wireless_site_survey
+- [22] Wikipedia, https://en.wikipedia.org/wiki/Wi-Fi_Protected_Access
+- [23] Wikipedia, https://en.wikipedia.org/wiki/Bluetooth
+- [24] Wikipedia, https://en.wikipedia.org/wiki/Z-Wave
+- [25] Wikipedia, https://en.wikipedia.org/wiki/ANT_(network)
+- [26] Wikipedia, https://en.wikipedia.org/wiki/Near-field_communication
+- [27] Wikipedia, https://en.wikipedia.org/wiki/Consumer_IR
+- [28] Wikipedia, https://en.wikipedia.org/wiki/Radio-frequency_identification
+- [29] Wikipedia, https://en.wikipedia.org/wiki/Base_station
+- [30] Wikipedia, https://en.wikipedia.org/wiki/Handover
+- [31] Wikipedia, https://en.wikipedia.org/wiki/SIM_card
+- [32] Wikipedia, https://en.wikipedia.org/wiki/Backbone_network
+- [33] Wikipedia, https://en.wikipedia.org/wiki/AM_broadcasting

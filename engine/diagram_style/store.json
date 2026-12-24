@@ -7683,6 +7683,722 @@
    ]
   },
   {
+   "note": "0.7",
+   "key": "d1",
+   "kind": "cols",
+   "title": "A cable and the air behave differently",
+   "data": [
+    "Cable: private path; steady signal; hard to listen in; device stays put",
+    "Radio: shared by all; fades and collides; easy to listen in; device moves"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d2",
+   "kind": "seq",
+   "title": "A polite guest in a crowded room",
+   "data": [
+    "actors: Guest A; Host; Guest B",
+    "0>1 listens, hears silence, speaks",
+    "2>1 wants to speak, hears A, waits",
+    "1>0 I heard you",
+    "2>1 speaks after a random wait",
+    "1>2 I heard you"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d3",
+   "kind": "layers",
+   "title": "The path from a device to the Internet",
+   "data": [
+    "Wi-Fi: phone; access point; router",
+    "Mobile: phone; base station; core network",
+    "Shared: Internet; server"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d4",
+   "kind": "star",
+   "title": "What an access point does",
+   "data": [
+    "center: Access point",
+    "leaves: Announces the name; Checks security; Shares the air; Bridges to Ethernet; Sets the speed"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k00c",
+   "kind": "layers",
+   "title": "The twenty-one parts of this note",
+   "data": [
+    "Wi-Fi building blocks: Wireless access point; Antenna; SSID; Service set",
+    "Using the air: CSMA/CA; Frequency band; Wireless channel; 802.11 standard; MIMO",
+    "Running it well: Site survey; Wi-Fi security",
+    "Small-device radios: Bluetooth; Z-Wave; ANT+; NFC; Infrared; RFID",
+    "Mobile network: Base station; Handover; SIM; Core network"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d5",
+   "kind": "flow",
+   "title": "Stages 1 to 3, from one room to a whole building",
+   "data": [
+    "One access point > Weak corners: add access points > Neighbours clash: plan channels > Many users: central control"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d6",
+   "kind": "flow",
+   "title": "Stages 4 and 5, leaving the building and moving",
+   "data": [
+    "Leave Wi-Fi > Join mobile network > Address changes > Move between cells > App retries safely"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k01p",
+   "kind": "photo",
+   "title": "A real wireless access point",
+   "data": [
+    "ap"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k01a",
+   "kind": "star",
+   "title": "An access point between the switch and the devices",
+   "data": [
+    "centre: Access point",
+    "leaves: Switch (cable); Phone (radio); Laptop (radio); Tablet (radio)"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k01b",
+   "kind": "flow",
+   "title": "A home network, wired part and wireless part",
+   "data": [
+    "ISP (cable) > Modem > Wireless router > Radio signal > TVs, laptops and phones"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k01c",
+   "kind": "flow",
+   "title": "A point-to-point link between two buildings",
+   "data": [
+    "Building 1 network > Antenna 1 > Radio across the car park > Antenna 2 > Building 2 network"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k02p",
+   "kind": "photo",
+   "title": "A real Wi-Fi antenna, opened up",
+   "data": [
+    "antenna"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k02a",
+   "kind": "cols",
+   "title": "Two kinds of antenna",
+   "data": [
+    "Omnidirectional: all directions; homes and coffee shops; often on the ceiling",
+    "Unidirectional: one direction; building edges; roof to roof"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k02b",
+   "kind": "layers",
+   "title": "Antennas in the Teach IT example",
+   "data": [
+    "Training room: 5 dBi omnidirectional",
+    "Conference and waiting rooms: unidirectional, facing inwards",
+    "Between buildings: 10 dBi unidirectional on each roof"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k03a",
+   "kind": "seq",
+   "title": "How a device learns the network name",
+   "data": [
+    "actors: Access point; Laptop; User",
+    "0>1 broadcasts the SSID",
+    "1>2 shows the name in a list",
+    "2>1 picks it"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k03b",
+   "kind": "cols",
+   "title": "Shown and hidden names",
+   "data": [
+    "Broadcast on: appears in the list; easy to join",
+    "Broadcast off: not listed; type the name by hand; can still be found"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k04a",
+   "kind": "cols",
+   "title": "The three service set types",
+   "data": [
+    "IBSS: no access point; devices talk directly; ad hoc",
+    "BSS: one access point; most common; home office",
+    "ESS: several access points; same SSID; roaming"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k04b",
+   "kind": "flow",
+   "title": "An extended service set with roaming",
+   "data": [
+    "Access point 1 in the conference room > Switch > Router > Internet",
+    "Access point 2 in the cubicle area > Switch"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k05a",
+   "kind": "down",
+   "title": "Sending one frame with CSMA/CA",
+   "data": [
+    "Check the channel for activity > Busy: wait a random time > Clear: send RTS > CTS received: send data > No CTS: start again"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k05b",
+   "kind": "seq",
+   "title": "The RTS and CTS exchange",
+   "data": [
+    "actors: Laptop; Access point; Other phone",
+    "0>1 RTS: may I send?",
+    "1>0 CTS: go ahead",
+    "1>2 the phone hears the CTS and waits",
+    "0>1 data frame"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k06a",
+   "kind": "cols",
+   "title": "The three Wi-Fi bands compared",
+   "data": [
+    "2.4 GHz: about 150 ft; up to 600 Mbps; best through walls; most crowded",
+    "5 GHz: about 100 ft; up to 3.5 Gbps; fair through walls; less crowded",
+    "6 GHz: about 65 ft; up to 9.6 Gbps; worst through walls; least crowded"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k06b",
+   "kind": "flow",
+   "title": "Some things that use radio, from low to high frequency",
+   "data": [
+    "AM radio > FM radio > Microwave oven 2.4 GHz > Security cameras 5 GHz > Satellite 6 GHz"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k07a",
+   "kind": "layers",
+   "title": "The 2.4 GHz channels that stay apart",
+   "data": [
+    "Channel 1: overlaps channels 2 to 5",
+    "Channel 6: overlaps channels 2 to 5 and 7 to 10",
+    "Channel 11: overlaps channels 7 to 10 and 12 to 14"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k07b",
+   "kind": "down",
+   "title": "Channel bonding doubles the width",
+   "data": [
+    "20 MHz channel > Two joined: 40 MHz > Four joined: 80 MHz > Eight joined: 160 MHz"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k08a",
+   "kind": "flow",
+   "title": "The 802.11 editions in order",
+   "data": [
+    "802.11 (1997) > a and b (1999) > g (2003) > n, Wi-Fi 4 > ac, Wi-Fi 5 > ax, Wi-Fi 6 > be, Wi-Fi 7"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k08b",
+   "kind": "layers",
+   "title": "The four current editions",
+   "data": [
+    "Wi-Fi 4 (n): 2.4 and 5 GHz; 600 Mbps",
+    "Wi-Fi 5 (ac): 5 GHz; 6.9 Gbps",
+    "Wi-Fi 6 (ax): 2.4, 5 and 6 GHz; 9.6 Gbps",
+    "Wi-Fi 7 (be): 2.4, 5 and 6 GHz; 46 Gbps"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k09p",
+   "kind": "photo",
+   "title": "Many antennas inside one access point",
+   "data": [
+    "mimoant"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k09a",
+   "kind": "cols",
+   "title": "SU-MIMO and MU-MIMO",
+   "data": [
+    "SU-MIMO: one device at a time; others wait",
+    "MU-MIMO: several devices at once; less waiting"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k09b",
+   "kind": "seq",
+   "title": "Several streams between two sets of antennas",
+   "data": [
+    "actors: Access point; Laptop",
+    "0>1 stream 1",
+    "0>1 stream 2 at the same time",
+    "1>0 reply streams"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k10a",
+   "kind": "down",
+   "title": "The steps of a site survey",
+   "data": [
+    "Study the blueprints > Walk the building > Measure with a survey tool > Read the heat map > Place units and choose channels"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k10b",
+   "kind": "star",
+   "title": "What weakens a Wi-Fi signal",
+   "data": [
+    "centre: Wi-Fi signal",
+    "leaves: Distance; Walls; Trees and buildings; Microwaves and phones; Neighbour channels"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k11a",
+   "kind": "down",
+   "title": "Locking a home router",
+   "data": [
+    "Change the admin password > Choose WPA3 or WPA2 > Rename the network > Update the firmware > Lower the signal if it leaks"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k11b",
+   "kind": "cols",
+   "title": "Personal and enterprise mode",
+   "data": [
+    "Personal: one shared password; home and small office",
+    "Enterprise: each user logs in; 802.1X and a central server"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k11c",
+   "kind": "cols",
+   "title": "Old and current protection",
+   "data": [
+    "Never use: WEP; WPA",
+    "Use: WPA2; WPA3"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k12p",
+   "kind": "photo",
+   "title": "A real Bluetooth headset",
+   "data": [
+    "btheadset"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k12a",
+   "kind": "star",
+   "title": "One person's Bluetooth network",
+   "data": [
+    "centre: Phone",
+    "leaves: Headset; Speaker; Watch; Car"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k12b",
+   "kind": "layers",
+   "title": "IoT technologies named by the course",
+   "data": [
+    "Home automation: Z-Wave",
+    "Fitness sensors: ANT+",
+    "Personal gadgets: Bluetooth",
+    "Touch distance: NFC",
+    "Line of sight: infrared",
+    "Tags: RFID",
+    "Ordinary Wi-Fi: 802.11"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k13p",
+   "kind": "photo",
+   "title": "A smart doorbell and a smart lock on a front door",
+   "data": [
+    "doorlock"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k13a",
+   "kind": "flow",
+   "title": "A command hopping across a Z-Wave mesh",
+   "data": [
+    "Hub in the hall > Light switch relays > Lock at the far door"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k13b",
+   "kind": "star",
+   "title": "Devices in a smart home",
+   "data": [
+    "centre: Home hub",
+    "leaves: Door lock; Light bulb; Doorbell; Garage opener; Motion sensor; Thermostat"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k14p",
+   "kind": "photo",
+   "title": "A chest strap heart rate monitor and its watch",
+   "data": [
+    "hrstrap"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k14a",
+   "kind": "flow",
+   "title": "A heart rate reading with ANT+",
+   "data": [
+    "Heart beats > Chest strap senses > Radio at 2.4 GHz > Watch shows the number"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k14b",
+   "kind": "star",
+   "title": "Sensors that report to a bike computer",
+   "data": [
+    "centre: Bike computer",
+    "leaves: Heart rate strap; Power meter; Tyre pressure sensor; Cadence sensor"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k15p",
+   "kind": "photo",
+   "title": "Paying by holding a phone to a terminal",
+   "data": [
+    "nfcpay"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k15a",
+   "kind": "seq",
+   "title": "A tap to pay exchange",
+   "data": [
+    "actors: Phone; Payment terminal; Bank",
+    "1>0 asks for payment data",
+    "0>1 sends a one-time code",
+    "1>2 requests approval",
+    "2>1 approved"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k15b",
+   "kind": "cols",
+   "title": "Short range radios",
+   "data": [
+    "NFC: about 4 cm; a tap",
+    "Bluetooth: several metres; paired devices",
+    "Wi-Fi: tens of metres; a whole home"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k16p",
+   "kind": "photo",
+   "title": "A real television remote control",
+   "data": [
+    "irremote"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k16a",
+   "kind": "flow",
+   "title": "A button press on a remote",
+   "data": [
+    "Press a button > Remote flashes a code > Light reaches the TV > TV obeys"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k16b",
+   "kind": "cols",
+   "title": "Infrared and radio",
+   "data": [
+    "Infrared: light; needs line of sight; about 30 ft",
+    "Radio: passes some walls; no aiming needed"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k17p",
+   "kind": "photo",
+   "title": "RFID cards and key fobs",
+   "data": [
+    "rfidtags"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k17a",
+   "kind": "seq",
+   "title": "Reading a door card",
+   "data": [
+    "actors: Card; Reader; Door lock",
+    "1>0 field powers the card",
+    "0>1 card number",
+    "1>2 allowed: open"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k17b",
+   "kind": "flow",
+   "title": "A tagged box through the supply chain",
+   "data": [
+    "Maker tags the box > Carrier tracks it > Store receives it > Reader counts stock"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k18p",
+   "kind": "photo",
+   "title": "A real mobile mast with panel antennas",
+   "data": [
+    "tower"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k18a",
+   "kind": "star",
+   "title": "One base station and its cell",
+   "data": [
+    "centre: Base station",
+    "leaves: Phone A; Phone B; Car modem; Core network (backhaul)"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k18b",
+   "kind": "cols",
+   "title": "Who controls the air",
+   "data": [
+    "Wi-Fi access point: devices compete; listen then send",
+    "Mobile base station: station schedules; each phone gets a turn"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k19a",
+   "kind": "seq",
+   "title": "A handover between two cells",
+   "data": [
+    "actors: Phone; Old cell; New cell",
+    "0>1 reports signal strengths",
+    "1>2 asks to reserve room",
+    "1>0 tells the phone to move",
+    "0>2 continues here"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k19b",
+   "kind": "flow",
+   "title": "The five stages of a handover",
+   "data": [
+    "Measure > Report > Prepare > Switch > Release"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k20p",
+   "kind": "photo",
+   "title": "Real SIM cards with their trays",
+   "data": [
+    "sim"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k20a",
+   "kind": "seq",
+   "title": "Proving identity with the SIM",
+   "data": [
+    "actors: SIM; Core network",
+    "1>0 sends a random challenge",
+    "0>1 sends the answer made with the key",
+    "1>0 accepted"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k20b",
+   "kind": "cols",
+   "title": "Two forms of SIM",
+   "data": [
+    "Card SIM: removable; moved by hand",
+    "eSIM: built in; loaded by software"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k21a",
+   "kind": "flow",
+   "title": "From phone to Internet",
+   "data": [
+    "Phone > Base station > Core network > Internet"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k21b",
+   "kind": "star",
+   "title": "Jobs of the core network",
+   "data": [
+    "centre: Core network",
+    "leaves: Check identity; Give an IP address; Track location; Carry data"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d7",
+   "kind": "seq",
+   "title": "Joining a WPA3 network and loading a page",
+   "data": [
+    "actors: Phone; Access point; Server",
+    "1>0 beacon with network name",
+    "0>1 SAE: prove the password",
+    "1>0 SAE: proof returned",
+    "0>1 four-way handshake",
+    "0>1 encrypted request",
+    "1>2 request sent on by the router"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d8",
+   "kind": "flow",
+   "title": "A delivery app surviving a lost signal",
+   "data": [
+    "Accept order > Signal lost > Save locally > Signal returns > Send queue once"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "k00b",
+   "kind": "star",
+   "title": "The lab: a wired network with an access point added",
+   "data": [
+    "centre: Switch",
+    "leaves: Server (DHCP, DNS, web); PC 1 to PC 4; Access point; Laptop (by radio, via the access point)"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d9",
+   "kind": "flow",
+   "title": "How a mobile handover happens",
+   "data": [
+    "Measure nearby cells > Report to network > Prepare new cell > Switch over > Release old cell"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d10",
+   "kind": "cols",
+   "title": "Wi-Fi and mobile radio compared",
+   "data": [
+    "Wi-Fi: unlicensed spectrum; devices compete; short range; owner runs it",
+    "Mobile: licensed spectrum; network schedules; wide area; operator runs it"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d11",
+   "kind": "flow",
+   "title": "A retry that does not repeat the action",
+   "data": [
+    "Make one key > Send request > Reply lost > Wait with backoff > Send same key > Server counts once"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d13f",
+   "kind": "layers",
+   "title": "How each failure shows up and what to do",
+   "data": [
+    "Channel crowded: Speed drops at busy hours; Change channel or band",
+    "Weak signal: Frequent retries; Move or add an access point",
+    "Network switch: Requests hang or fail; Short timeouts and safe retry",
+    "Captive portal: App gets a login page instead of data; Detect and tell the user",
+    "Old security setting: Network easy to attack; Move to WPA3 or WPA2 with a strong password"
+   ]
+  },
+  {
+   "note": "0.7",
+   "key": "d14f",
+   "kind": "layers",
+   "title": "What 5G is meant for",
+   "data": [
+    "More data: faster phones; video",
+    "Short delay: control systems; quick reply",
+    "Many devices: sensors; meters"
+   ]
+  },
+  {
    "note": "0.8",
    "key": "d1",
    "kind": "cols",
