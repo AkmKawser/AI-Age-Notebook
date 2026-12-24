@@ -1,0 +1,262 @@
+{
+ "note": "dfdbc0dba8700602ea26ebb049c6c746e7f28b2ab04331fad8526b3860cad836",
+ "date": "2026-12-24",
+ "reviewer": "beginner reviewer (Claude)",
+ "answers": [
+  {
+   "term": "Static and dynamic assignment",
+   "ok": true,
+   "answer": "When other devices must find the machine: DNS server, web server, network printer, default gateway."
+  },
+  {
+   "term": "DHCP",
+   "ok": true,
+   "answer": "Discover, Offer, Request, Acknowledge (DORA)."
+  },
+  {
+   "term": "DHCP lease",
+   "ok": true,
+   "answer": "So addresses of devices that left return to the pool and can be lent again; otherwise the pool fills up."
+  },
+  {
+   "term": "DHCP relay agent",
+   "ok": true,
+   "answer": "A relay on the router catches the client's broadcast, sends it to the one server marked with its subnet, and the server picks that subnet's pool."
+  },
+  {
+   "term": "APIPA",
+   "ok": true,
+   "answer": "The device got no offer from a DHCP server and gave itself an address that works only on the local link."
+  },
+  {
+   "term": "ARP",
+   "ok": true,
+   "answer": "The MAC address that goes with a known IP address on the local network."
+  },
+  {
+   "term": "ARP cache",
+   "ok": true,
+   "answer": "Recent IP to MAC pairs, dynamic or static, which age out."
+  },
+  {
+   "term": "Default gateway",
+   "ok": true,
+   "answer": "When the destination is outside your own subnet."
+  },
+  {
+   "term": "ICMP",
+   "ok": true,
+   "answer": "Problems such as destination unreachable and time exceeded, plus echo request and reply for tests."
+  },
+  {
+   "term": "Ping",
+   "ok": true,
+   "answer": "Whether another host answers an echo request, and how long it takes."
+  },
+  {
+   "term": "Traceroute",
+   "ok": true,
+   "answer": "Sends packets with TTL 1, 2, 3; each router that drops one returns time exceeded and names itself."
+  },
+  {
+   "term": "MAC address",
+   "ok": true,
+   "answer": "The hardware address of a network card."
+  },
+  {
+   "term": "Broadcast",
+   "ok": true,
+   "answer": "A frame sent to every device on the local network; routers do not forward it."
+  },
+  {
+   "term": "Time to live",
+   "ok": true,
+   "answer": "A counter in each packet that every router lowers by one, so a lost packet cannot circle for ever."
+  },
+  {
+   "term": "Reservation",
+   "ok": true,
+   "answer": "A DHCP setting that ties one address to one MAC address, so the device always gets the same number."
+  },
+  {
+   "term": "S1",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S2",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S3",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S4",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S5",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S6",
+   "ok": true,
+   "answer": "Yes, dynamic and static"
+  },
+  {
+   "term": "S7",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S8",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S9",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S10",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S11",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S12",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S13",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S14",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S15",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S16",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S17",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S18",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S19",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S20",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S21",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S22",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S23",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S24",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S25",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S26",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S27",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S28",
+   "ok": true,
+   "answer": "Yes. RFC 3927 selection range 169.254.1.0 to 169.254.254.255, and the Windows/course block 169.254.0.1 to 169.254.255.254."
+  },
+  {
+   "term": "S29",
+   "ok": true,
+   "answer": "Yes (routers do not forward them)"
+  },
+  {
+   "term": "S30",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S31",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S32",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S33",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S34",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S35",
+   "ok": true,
+   "answer": "Yes"
+  },
+  {
+   "term": "S36",
+   "ok": true,
+   "answer": "Yes"
+  }
+ ]
+}
