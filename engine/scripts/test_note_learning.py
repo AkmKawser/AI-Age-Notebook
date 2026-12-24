@@ -127,4 +127,15 @@ p = L.cover_errors(f, root, "a Udemy course")
 assert len(p) == 2 and "two.md" in p[0] and "walkie-talkie" in p[1], p
 assert [q["term"] for q in L.questions_of(root / "learning" / "9.9.must")] == ["Session layer", "S1", "S2"]
 
+# Rule 121: a note may rest on two source folders; each is checked on its own
+other = Path(tempfile.mkdtemp())
+(other / "three.md").write_text("c", encoding="utf-8")
+(other / "four.md").write_text("d", encoding="utf-8")
+L.SOURCES.write_text(json.dumps({"demo": str(source), "more": str(other)}), encoding="utf-8")
+(root / "learning" / "9.9.cover").write_text(
+    "FOLDER: demo\nFILE: one.md\nrestart after a drop | restart ; drop/dropped | text\n"
+    "FOLDER: more\nFILE: three.md\n", encoding="utf-8")
+p = L.cover_errors(f, root, "a Udemy course")
+assert len(p) == 2 and "two.md" in p[0] and "four.md" in p[1], p
+
 print("ALL TESTS PASS")

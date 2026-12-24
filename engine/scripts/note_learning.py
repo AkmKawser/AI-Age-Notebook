@@ -14,6 +14,7 @@ Rule 120: the list also says "PARTS: a; b" (or "PARTS: none"), "EACH: label; lab
 "PICTURES: n". Each part has its own Heading 3 section in step 7 with those labels.
 Rule 121: when the user gave source material, <code>.cover lists every point of it
 (FOLDER:, FILE:, then "point | evidence words ; more/alternative | text or picture").
+Source material in two folders has a FOLDER: line before each folder's files.
 Where the folder is on this computer is kept in ~/.system-design-gate/sources.json.
 
 Checks:
@@ -223,17 +224,19 @@ def part_errors(docx: Path, must: Path) -> list[str]:
     return errors
 
 
-def read_cover(path: Path) -> tuple[str, list[str], list[dict], list[str]]:
+def read_cover(path: Path) -> tuple[dict[str, list[str]], list[str], list[dict], list[str]]:
     """A source checklist: FOLDER:, then FILE: lines, each followed by its points."""
-    folder, files, points, errors = "", [], [], []
+    folders, folder, files, points, errors = {}, "", [], [], []
     for line in path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
             continue
         if line.startswith("FOLDER:"):
             folder = line[7:].strip()
+            folders.setdefault(folder, [])
         elif line.startswith("FILE:"):
             files.append(line[5:].strip())
+            folders.setdefault(folder, []).append(files[-1])
         else:
             parts = [x.strip() for x in line.split("|")]
             if len(parts) != 3 or parts[2] not in ("text", "picture") or not files:
@@ -242,9 +245,9 @@ def read_cover(path: Path) -> tuple[str, list[str], list[dict], list[str]]:
             groups = [[a.strip() for a in g.split("/") if a.strip()] for g in parts[1].split(";") if g.strip()]
             points.append({"term": f"S{len(points) + 1}", "point": parts[0], "groups": groups,
                            "mode": parts[2], "file": files[-1]})
-    if not folder or not points:
+    if not any(folders) or "" in folders or not points:
         errors.append("Rule 121: the checklist needs a FOLDER: line and at least one point")
-    return folder, files, points, errors
+    return folders, files, points, errors
 
 
 def source_folder(name: str) -> Path | None:
@@ -280,11 +283,14 @@ def cover_errors(docx: Path, root: Path, source_line: str) -> list[str]:
         if re.search(r"course|udemy", source_line, re.I):
             return [f"Rule 121: the list comes from a course, but there is no checklist {code}.cover"]
         return []
-    folder, files, points, errors = read_cover(path)
-    place = source_folder(folder)
-    if place is None:
-        errors.append(f"Rule 121: source folder '{folder}' is not listed in {SOURCES}")
-    else:
+    folders, _, points, errors = read_cover(path)
+    for folder, files in folders.items():
+        if not folder:
+            continue
+        place = source_folder(folder)
+        if place is None:
+            errors.append(f"Rule 121: source folder '{folder}' is not listed in {SOURCES}")
+            continue
         unlisted = [f.relative_to(place).as_posix() for f in sorted(place.rglob("*.md"))
                     if f.relative_to(place).as_posix() not in files]
         if unlisted:
