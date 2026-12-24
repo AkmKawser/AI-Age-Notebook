@@ -7581,7 +7581,7 @@
    "kind": "down",
    "title": "Two switches joined by a trunk",
    "data": [
-    "VLAN 10 and VLAN 20 computers, floor 1 > Switch 1 > Trunk link > Switch 2 > VLAN 10 and VLAN 20 computers, floor 2"
+    "VLAN 10 PCs > Switch 1 > Trunk link > Switch 2 > VLAN 20 PCs"
    ]
   },
   {
