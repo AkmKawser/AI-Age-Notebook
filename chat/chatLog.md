@@ -6800,3 +6800,9 @@ This file records the chronological session log of all user requests, architectu
 **User:** asked where the slideshows would be kept (one per section?), then approved the plan: "Yes, build them".
 
 **Claude:** built one story animation for each of sections 2 to 22 (scenario-based plain language), uploaded them to the Drive folder "Slides - 0.4 Layered Models", and put a preview picture and a "Play the animation" link under each section heading. The old 770-slide copy was moved to `.trash` and trashed, and its link at the top of the note was removed. Scripts: `engine/scripts/gdocs_notes/slides/story/`.
+
+## Session 2026-12-25: One Drive folder per note
+
+**User (in Bengali):** the folder structure was wrong. Each note should have its own folder, named after the note, holding the note doc and its slides. Add this to the universal rules and scaffold the Networking folder.
+
+**Claude:** added Rule 126 (and updated Rule 125's slide location). In the Networking Drive folder, created 38 note folders and renamed `Slides - 0.4 Layered Models` to `0.4 Layered Models`, then moved all 39 note docs into their folders. `0.0 Networking - Overview` stayed where it is: the Drive connector is not allowed to move it.
