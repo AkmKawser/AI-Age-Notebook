@@ -5607,6 +5607,83 @@
   },
   {
    "note": "0.4",
+   "key": "c1",
+   "kind": "course",
+   "title": "The seven layers with their groups and a memory sentence (redrawn from the course [10])",
+   "data": [
+    "layer_chart"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "c5",
+   "kind": "course",
+   "title": "The same page, for people and for the network (redrawn from the course [10])",
+   "data": [
+    "presentation"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "c6",
+   "kind": "course",
+   "title": "A session starts with a question (redrawn from the course [10])",
+   "data": [
+    "session"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "d18",
+   "kind": "seq",
+   "title": "Simplex, half duplex and full duplex",
+   "data": [
+    "actors: Device A; Device B",
+    "0>1 simplex: only A sends",
+    "0>1 half duplex: A sends, B waits",
+    "1>0 half duplex: then B sends, A waits",
+    "0>1 full duplex: A sends",
+    "1>0 full duplex: B sends in the same moment"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "c7",
+   "kind": "course",
+   "title": "A page is cut into segments and put together again (redrawn from the course [10])",
+   "data": [
+    "segments"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "c8",
+   "kind": "course",
+   "title": "Two computers on different networks (redrawn from the course [10])",
+   "data": [
+    "network"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "c9",
+   "kind": "course",
+   "title": "Two laptops on the same network (redrawn from the course [10])",
+   "data": [
+    "datalink"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "c10",
+   "kind": "course",
+   "title": "The two halves of the data link layer (redrawn from the course [10])",
+   "data": [
+    "sublayers"
+   ]
+  },
+  {
+   "note": "0.4",
    "key": "d13",
    "kind": "layers",
    "title": "The TCP header in rows of four bytes",
@@ -5667,16 +5744,29 @@
   },
   {
    "note": "0.4",
-   "key": "d7",
-   "kind": "seq",
-   "title": "Down one stack, through a router, up another",
+   "key": "c2",
+   "kind": "course",
+   "title": "Encapsulation and de-encapsulation between two computers (redrawn from the course [10])",
    "data": [
-    "actors: Your laptop; Home router; Web server",
-    "0>0 wrap: HTTP, TCP, IP, frame",
-    "0>1 frame to the router",
-    "1>1 unwrap frame, read IP",
-    "1>2 new frame, TTL one lower",
-    "2>2 unwrap all, read HTTP"
+    "encapsulation"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "c3",
+   "kind": "course",
+   "title": "How high each device looks (redrawn from the course [10])",
+   "data": [
+    "path"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "c4",
+   "kind": "course",
+   "title": "The six steps marked on the same path (redrawn from the course [10])",
+   "data": [
+    "path_marked"
    ]
   },
   {

@@ -14,6 +14,7 @@ Format: "TITLE:", "SUB:", then "## N" step markers. One line = one paragraph.
      cols    lines "Heading: point; point"
      layers  lines "Label: box; box; box"
      star    "center: X" and "leaves: a; b; c"
+     course  one line: a figure name from osi_course_figures.py (redrawn course diagrams)
      photo   one line: the name of a real photo in ~/.system-design-photos (Rule 111)
 """
 
@@ -29,6 +30,7 @@ PHOTOS = Path.home() / ".system-design-photos"
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1]))
 import full_lib  # noqa: E402
+import osi_course_figures  # noqa: E402
 import watch_rules_gate as gate  # noqa: E402
 from alex_nodes import badge, column, tier, wrap  # noqa: E402
 from note_0_0_1 import arr, box, note, text_width  # noqa: E402
@@ -164,7 +166,7 @@ def photo(lines):
     return f'<image href="data:image/jpeg;base64,{data}" x="20" y="56" width="960" height="472" preserveAspectRatio="xMidYMid meet"/>'
 
 
-KINDS = {"photo": photo, "flow": flow, "down": lambda ls: flow(ls, ls[0].count(" > ") < 4), "seq": seq, "cols": cols, "layers": layers, "star": star}
+KINDS = {"course": osi_course_figures.draw, "photo": photo, "flow": flow, "down": lambda ls: flow(ls, ls[0].count(" > ") < 4), "seq": seq, "cols": cols, "layers": layers, "star": star}
 
 
 def parse(path: Path):

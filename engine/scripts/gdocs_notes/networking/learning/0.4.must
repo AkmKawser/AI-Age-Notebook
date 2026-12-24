@@ -1,5 +1,5 @@
 # What a beginner must learn from 0.4 (Rule 118); merge of old 0.0.4 and 0.7
-FROM: ISO/IEC 7498-1 (the seven layer names); Kurose and Ross, Computer Networking, chapters 1 and 3; RFC 768; RFC 9293; the OSI chart sent by the user on 2026-12-24
+FROM: ISO/IEC 7498-1 (the seven layer names); Kurose and Ross, Computer Networking, chapters 1 and 3; RFC 768; RFC 9293; the OSI chart sent by the user on 2026-12-24; the OSI section of the Udemy course Introduction to Computer Networks for Non-Techies, which the user asked to have in full
 MAIN: d3
 Application layer | What does the application layer (7) do? | both
 Presentation layer | What does the presentation layer (6) do? | both
@@ -30,3 +30,23 @@ Firewall | At which layers does a firewall filter? | picture
 Router | At which layer does a router work? | picture
 Switch | At which layer does a switch work? | picture
 Hub/Repeater | At which layer does a hub or repeater work? | picture
+Host layers | Which layers are host layers and where do they run? | explain
+Media layers | Which layers are media layers? | explain
+Simplex | What is simplex? | explain
+Half duplex | What is half duplex? | explain
+Full duplex | What is full duplex? | explain
+Connection-oriented | What does connection-oriented mean? | explain
+Connectionless | What does connectionless mean? | explain
+Buffering | What is buffering for? | explain
+Windowing | What does windowing limit? | explain
+Data packet | What does a data packet carry? | explain
+Route-update packet | What does a route-update packet carry? | explain
+Multi-layer switch | What can a multi-layer switch do that a plain switch cannot? | explain
+ICMP | What is ICMP used for? | explain
+CAM table | What does a switch keep in its CAM table? | explain
+LLC | What does the LLC half of layer 2 do? | explain
+MAC sublayer | What does the MAC half of layer 2 do? | explain
+CSMA/CD | How does CSMA/CD work? | explain
+CSMA/CA | How does CSMA/CA work? | explain
+Media converter | What does a media converter change? | explain
+Modem | What does a modem do? | explain
