@@ -1,0 +1,82 @@
+{
+ "note": "4acfa5f872be8968856a8a64207d25f0f0db96f1a970fefe2710ea2d0176131f",
+ "date": "2026-12-24",
+ "reviewer": "Claude (beginner reviewer)",
+ "answers": [
+  {
+   "term": "ping",
+   "ok": true,
+   "answer": "Sends echo requests and shows if replies return and how long they took. Silence may mean the host is down or ICMP is blocked, so it does not prove the service is down."
+  },
+  {
+   "term": "traceroute",
+   "ok": true,
+   "answer": "Lists the routers on the path, hop by hop. A star means no reply, not necessarily a broken link."
+  },
+  {
+   "term": "nslookup",
+   "ok": true,
+   "answer": "What a name resolves to and which server answered."
+  },
+  {
+   "term": "ss",
+   "ok": true,
+   "answer": "Sockets: which ports are listening, which connections exist and their states."
+  },
+  {
+   "term": "curl",
+   "ok": true,
+   "answer": "Status, headers, timing and TLS details of a reply."
+  },
+  {
+   "term": "Packet capture",
+   "ok": true,
+   "answer": "A recording of the bytes of each packet, showing what really crossed the wire."
+  },
+  {
+   "term": "Capture filter",
+   "ok": true,
+   "answer": "They are not recorded and are gone for good."
+  },
+  {
+   "term": "Display filter",
+   "ok": true,
+   "answer": "Only what is shown on screen; packets are hidden, not removed, and it can be changed any time."
+  },
+  {
+   "term": "Key log file",
+   "ok": true,
+   "answer": "The secrets of a program's own TLS sessions. With it and the capture, anyone can read the content, including passwords and tokens."
+  },
+  {
+   "term": "Frame",
+   "ok": true,
+   "answer": "One unit of HTTP/2, such as SETTINGS, HEADERS (request or status), DATA (body) or WINDOW_UPDATE."
+  },
+  {
+   "term": "Wire protocol",
+   "ok": true,
+   "answer": "The exact set of messages a client and a server or database exchange over the network."
+  },
+  {
+   "term": "Cursor",
+   "ok": true,
+   "answer": "A marker (identifier) for the rest of a large result, used to fetch further batches; zero means finished."
+  },
+  {
+   "term": "Server-sent events",
+   "ok": true,
+   "answer": "It keeps one long HTTP response of type text/event-stream open and writes small pieces of text into it as things happen."
+  },
+  {
+   "term": "Event",
+   "ok": true,
+   "answer": "An empty (blank) line."
+  },
+  {
+   "term": "Chunked encoding",
+   "ok": true,
+   "answer": "To send a body whose length is not known in advance; each chunk starts with its size so the receiver knows where it ends."
+  }
+ ]
+}
