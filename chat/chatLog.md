@@ -6647,3 +6647,9 @@ This file records the chronological session log of all user requests, architectu
 **User:** "complete now"
 **Agentic log:** Re-read chat/universal_rules.md (Rule 110 gate). Inserted the definition blocks and their references into 14 live Google Docs (0.0.1, 0.0.2, 0.0.6, 0.0.7, 0.0.15, 0.10, 0.11, 0.12, 0.12a, 0.13, 0.23, 0.30, 0.34, 0.4.1), insert only, with requiredRevisionId. Read all 14 back: no listed term missing, every block has its three paragraphs, no duplicates, reference numbers unique. No quality-gate run or beginner review on the edited notes.
 **Response:** Reported the above, plus that the Networking Overview text and diagrams still use old topic numbers.
+
+## 2026-12-24 — Overview renumbering, gate and review run, and a gap found in the OSI note
+
+**User instruction:** "do it" (renumber the Networking Overview, run the quality gate and beginner review). Then (Bengali): the 22-step system has a gap: the OSI note does not explain each layer as the course's MD files do, including the data flow arrows at the presentation layer; say whether there is a section for it or a design flaw, and how to fix it. Course MD files, not PDFs.
+
+**Agentic log:** Overview text and three diagrams renumbered. All Networking notes built and gated: failures were Rule 118 only. 0.18 and 0.20 passed review; added one clarification each to 0.11 and 0.17 (source and live doc). Read all nine course MD files. Cause of the gap: nothing requires a sub-section per named part, and nothing checks a note against its source; the 22 steps themselves can hold it (Step 7). Proposed two rules and a rewrite of 0.4; waiting for approval.
