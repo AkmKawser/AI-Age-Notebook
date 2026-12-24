@@ -291,7 +291,7 @@ No real-world object: a class is a rule about numbers, so there is no object to 
   how: Follow from left to right.
   desc: Only the first number is needed. First, read it. Second, match the range. Without it: the default mask would be unknown in old systems. Takeaway: first number, range, class.
 ### Network address
-Definition of network address (Wikipedia, "Network address"): "a network address is an identifier for a node or host on a telecommunications network." In subnetting the words mean the first address of a block, with all host bits 0. [16]
+Definition of network address (Wikipedia, "Network address"): "a network address is an identifier for a node or host on a telecommunications network."
 That is, in this note it is the first address of a block, which names the block itself.
 In simple words: the name sign of the street.
 Its job: it names the subnet in routes and rules, and it is never given to a device.
@@ -299,6 +299,7 @@ How it works: keep the network bits and set all host bits to 0. That is the same
 Where you meet it: in routing tables, such as 192.168.1.0/25.
 Example: for 192.168.1.130/25 the network address is 192.168.1.128.
 Without it: a block could not be written down or routed to.
+In subnetting the words mean the first address of a block, with all host bits 0. [16]
 No real-world object: it is one value inside a block, so there is no object to photograph.
 @flow k08a | Finding the network address of 192.168.1.130/25
   130 = 10000010 > mask 128 = 10000000 > AND = 10000000 > 192.168.1.128
@@ -501,7 +502,7 @@ How it works: place the largest group first, then the next, so every block start
 Where you meet it: in real company and cloud address plans.
 Example: for 100, 50, 25 and 10 hosts in 10.0.0.0/24: a /25, a /26, a /27 and a /28.
 Without it: small groups would take as much space as large ones.
-VLSM means variable length subnet masking. That is, one block is cut into pieces of different sizes, and each piece carries its own mask.
+VLSM means that the masks in one address plan have different lengths. That is, one block is cut into pieces of different sizes, and each piece carries its own mask.
 Compare the two ways. A fixed length mask cuts equal pieces, while a variable length mask (VLSM) fits each group.
 No real-world object: it is a method, so there is no object to photograph.
 @down k17a | The order of a VLSM plan
