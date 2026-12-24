@@ -1638,3 +1638,13 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 - **Green cell (updated 2026-12-24)**: a `Yes` cell has a green background colour filling the whole table cell, in both the Google Doc and the local .docx copy. Never use a text highlighter for this. `Domain-specific` cells are not coloured.
 - **Every topic added from now on (set by the user, 2026-12-24)**: whoever adds a row (any agent, including automatic additions under Rule 98) does all of this in the same turn: (1) write `Yes` or `Domain-specific` in `System Design?`; (2) for `Yes`, set the cell background to `#B6D7A8`; for `Domain-specific`, make sure the new row did not copy a green background from its neighbour; (3) refresh the local .docx copy from the Google Doc.
 - **Check**: `check_index_sync.py` reports an empty value, a `Yes` cell that is not green and a green `Domain-specific` cell. Fix every report before finishing.
+
+### Rule 124: Index every topic, write notes only for system design topics (Category G, added 2026-12-24)
+
+- **Directive (set by the user)**: the Master Index lists **all** topics, system design or not. Notes are written **only** for topics marked `Yes` in the `System Design?` column.
+- **Indexing**: keep adding every new or missing topic (Rule 98) and mark it (Rule 123).
+- **Writing**: before writing or rewriting a note, check its row. If it says `Domain-specific`, do not write it; leave the row in the index.
+- **Order**: take the next `Yes` topic in the index, skipping `Domain-specific` rows.
+- **Existing notes** of `Domain-specific` topics stay as they are; do not delete them.
+- **Exception**: the user names a `Domain-specific` topic and asks for its note.
+- This rule overrides any older rule that asks for a note on every topic.

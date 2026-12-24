@@ -6749,3 +6749,11 @@ This file records the chronological session log of all user requests, architectu
 **Agentic Log**: Extended Rule 123 to cover every newly added topic; added a check to check_index_sync.py for empty values, Yes cells that are not green and green Domain-specific cells; tested on the real index (no Rule 123 problems) and on a deliberately broken copy (both flagged).
 
 **Agent Response**: The rule is added and checked automatically.
+
+## Session: notes only for system design topics (2026-12-24)
+
+**User Request / Prompt** (Bengali): from now on, add every topic when indexing, but write notes only for the system design topics, the ones marked Yes.
+
+**Agentic Log**: Added Rule 124 to chat/universal_rules.md and saved the preference.
+
+**Agent Response**: All topics stay in the index; only Yes topics get notes.
