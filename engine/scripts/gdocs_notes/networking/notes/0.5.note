@@ -215,7 +215,7 @@ In simple words: a doorway between the air and the cable.
 Its job: to extend a wired network to wireless devices. It bridges (joins) the two at layer 2. An access point is not a router. A home box with Wi-Fi and routing is a SOHO device, described below [11].
 How data moves: a device sends a frame by radio to the access point, which puts it onto the cable. Frames from the cable for that device go out by radio. The access point works like a switch.
 What it uses: Wi-Fi radio (IEEE 802.11), a network name, a password and one cable to a switch.
-Example: phones, tablets and laptops connect to it, and so do smart things such as an Amazon Echo speaker, a smart light, a smart plug, a fridge or a garage door opener.
+Example: phones, tablets and laptops connect to it. So do smart things such as an Amazon Echo speaker, a smart light, a smart plug, a fridge or a garage door opener.
 Without it: phones and other devices with no cable socket could not join that network.
 @photo p4 | A real wireless access point
   ap
@@ -299,7 +299,7 @@ In simple words: the all-in-one home box.
 Its job: to do several jobs in one case: router, wireless access point, firewall, switch, DHCP server, NAT device and sometimes a file server [11].
 How data moves: home devices reach it by cable or Wi-Fi. Local traffic is switched inside the box. Traffic for the Internet is checked, translated by NAT and routed out of the WAN socket to the modem.
 What it uses: one WAN socket, a few LAN sockets, antennas and a settings page in a web browser.
-Example: prices run from about 40 to 400 US dollars in the course's figures, and some are tuned for gaming, for a proxy (a go-between server) or for QoS (giving calls priority). Call it a SOHO device, not a WAP, because the access point is only one of its parts [11].
+Example: prices run from about 40 to 400 US dollars in the course's figures. Some are tuned for gaming, for a proxy (a go-between server) or for QoS (giving calls priority). Call it a SOHO device, not a WAP, because the access point is only one of its parts [11].
 Without it: you would buy and wire five separate boxes. Its weakness is that one failure stops them all.
 @photo p8 | The back of a real all-in-one home router
   soho
@@ -617,7 +617,7 @@ You meet these devices in homes, offices, data centres and cloud diagrams. That 
 |Factory|Rugged switches|Reliability in harsh places|
 You can recognise the right device by the sentence you need: join these machines, move to another network, convert this line or block this traffic.
 The course builds these layouts in two simulators, and you can copy them [11]. That is, drawing the cables yourself makes the shapes stick.
-In the first lab, a PC, a laptop, a file server and a network printer connect to one switch as a star. A domain controller, a database server and two more devices, mesh switch 1 and mesh switch 2, form a full mesh, with four network ports on each server, and linking the mesh switches to the star switch makes it a hybrid.
+In the first lab, a PC, a laptop, a file server and a network printer connect to one switch as a star. A domain controller, a database server and two more devices, mesh switch 1 and mesh switch 2, form a full mesh, with four network ports on each server. Linking the mesh switches to the star switch makes it a hybrid.
 In the home lab, the ISP (Internet service provider) line enters the cable modem, the modem feeds the wireless router, and the router feeds a switch. A desktop, a laptop, a NAS (network-attached storage, a shared disk box) and a network printer are cabled, while an iPad and an Android phone join by radio.
 The wireless router has a built-in switch with about 4 to 8 LAN ports. In Packet Tracer the Internet cloud cannot be emulated, and wireless clients disappear if the router's radio is off.
 @down d14 | The home lab, from the provider to the devices
