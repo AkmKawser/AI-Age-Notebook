@@ -1,7 +1,10 @@
 """Build 'System Design Resources.docx' from a saved copy of an awesome-list README.
 
-    python build_system_design_resources.py README.md OUT.docx
+    python build_system_design_resources.py README.md OUT.docx [REPOS.json]
+
+REPOS.json maps "owner/name" to {url, stars, desc}; those repositories are listed first.
 """
+import json
 import re
 import sys
 from urllib.parse import urlparse
@@ -89,7 +92,67 @@ def table(doc, rows):
                 p.add_run(row[c])
 
 
-def build(readme, out):
+GROUPS = [
+    ("Low-level and object design", r"low[\s_-]*level|\blld\b|object[\s_-]*oriented design|machine coding"),
+    ("AI and machine learning system design", r"machine[\s_-]*learning|\bml\b|\bai\b|\bllm|genai|agent|deep learning"),
+    ("Frontend and mobile system design", r"front[\s_-]*end|\bmobile|\bios\b|android|flutter"),
+    ("Interview preparation", r"interview|面试|leetcode|placement"),
+    ("Distributed systems, architecture and scalability", r"distributed|architect|scalab|microservice|分布式|架构"),
+    ("Guides, notes and courses", r"system[\s_-]*design|systemdesign|系统设计|primer|notes|learn|course|resource|book|guide"),
+    ("Other projects and tools", r""),
+]
+
+
+def words(text):
+    """Frontend, backend and fullstack as one word; no control or box-drawing characters."""
+    text = re.sub(r"[\x00-\x1f\u2500-\u257f]|\+-{3,}\+", " ", text)
+    return re.sub(r"(?i)\b(front|back|full)[\s-](end|stack)\b", r"\1\2", text)
+
+
+def short(text):
+    text = " ".join(words(text).split()[:12])
+    return text[:90].rstrip() + ("…" if len(text) > 90 else "")
+
+
+def repo_tables(doc, repos):
+    groups = {name: [] for name, _ in GROUPS}
+    for full, r in sorted(repos.items(), key=lambda kv: -kv[1]["stars"]):
+        text = f"{full.split('/')[1]} {r['desc']}".lower()
+        groups[next(n for n, pattern in GROUPS if re.search(pattern, text))].append((full, r))
+    doc.add_heading("GitHub repositories", level=2)
+    p = doc.add_paragraph("Repository ")
+    p.add_run("(a project folder on GitHub, holding files and their history)").font.color.rgb = BLUE
+    p.add_run(f" links found: {len(repos)}, each group sorted by stars, the count of people who saved it.")
+    doc.add_paragraph("That is, the repositories near the top of each group are the best known, though stars do not prove quality. "
+                      "They were collected by GitHub search and keyword filtering, not checked one by one, so read before you run anything from them.")
+    for name, items in groups.items():
+        if not items:
+            continue
+        doc.add_heading(f"{name} ({len(items)})", level=3)
+        t = doc.add_table(rows=len(items) + 1, cols=4)
+        t.style, t.autofit = "Table Grid", False
+        widths = (36, 232, 56, 324)  # 648pt
+        for col, w in zip(t._tbl.tblGrid.findall(qn("w:gridCol")), widths):
+            col.set(qn("w:w"), str(w * 20))
+        t.rows[0]._tr.get_or_add_trPr().append(OxmlElement("w:tblHeader"))
+        rows = list(t.rows)
+        for i, row in enumerate(rows):
+            for c, (cell, w) in enumerate(zip(row.cells, widths)):
+                cell.width = Pt(w)
+                para = cell.paragraphs[0]
+                if i == 0:
+                    run = para.add_run(("#", "Repository", "Stars", "What it is")[c])
+                    run.bold, run.font.color.rgb = True, RGBColor(255, 255, 255)
+                    shade(cell._tc.get_or_add_tcPr(), NAVY)
+                    continue
+                full, r = items[i - 1]
+                if c == 1:
+                    hyperlink(para, words(full), r["url"])
+                else:
+                    para.add_run({0: str(i), 2: f"{r['stars']:,}", 3: short(r["desc"])}[c])
+
+
+def build(readme, out, repos=None):
     lines = open(readme, encoding="utf-8").read().split("\n")
     doc = Document()
     s = doc.sections[0]
@@ -104,10 +167,14 @@ def build(readme, out):
     title = h.add_run("System Design Resources")
     title.font.color.rgb = RGBColor(255, 255, 255)
     title.add_break()
-    sub = h.add_run("Free and paid study links from the awesome-system-design-resources list on GitHub")
+    sub = h.add_run("GitHub repositories about system design, and study links" if repos else "Free and paid study links from the awesome-system-design-resources list on GitHub")
     sub.font.color.rgb, sub.font.size = YELLOW, Pt(12)
 
-    p = doc.add_paragraph("This page collects every study link from one public GitHub list, curated by Ashish Pratap Singh, copied on 25 December 2026 [1]. ")
+    if repos:
+        doc.add_paragraph("No real-world object: this page is a list of links, so it has no product photo.")
+        repo_tables(doc, repos)
+        doc.add_heading("Study links from awesome-system-design-resources", level=2)
+    p = doc.add_paragraph("This part collects every study link from one public GitHub list, curated by Ashish Pratap Singh, copied on 25 December 2026 [1]. ")
     p.add_run("Start with the 30 concepts article below").font.highlight_color = WD_COLOR_INDEX.YELLOW
     p.add_run(".")
     doc.add_paragraph("That is, if you are new to system design, read that one article first and then work down the sections in order.")
@@ -115,7 +182,8 @@ def build(readme, out):
     hyperlink(p, "System Design was HARD until I Learned these 30 Concepts", "https://blog.algomaster.io/p/30-system-design-concepts")
     p = doc.add_paragraph()
     hyperlink(p, "Master System Design (AlgoMaster course page)", "https://algomaster.io/learn/system-design/")
-    doc.add_paragraph("No real-world object: this page is a list of links, so it has no product photo.")
+    if not repos:
+        doc.add_paragraph("No real-world object: this page is a list of links, so it has no product photo.")
 
     state = {"heading": None, "sub": None, "rows": [], "n": 0, "total": 0}
 
@@ -164,4 +232,5 @@ def build(readme, out):
 
 
 if __name__ == "__main__":
-    build(sys.argv[1], sys.argv[2])
+    repos = json.load(open(sys.argv[3], encoding="utf-8")) if len(sys.argv) > 3 else None
+    build(sys.argv[1], sys.argv[2], repos)
