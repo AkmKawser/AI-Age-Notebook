@@ -554,7 +554,7 @@ First, the device looks up the packet's five values in its table.
 Second, if there is no entry and the direction is outbound, it creates one and picks a free port.
 Third, it rewrites the address and port, and adjusts the checksums, which are small error checks.
 Fourth, it watches TCP flags so it can remove entries when a connection closes, and it uses timers for UDP, which has no closing message.
-Linux does this with the netfilter framework and its connection tracking table, configured through iptables or nftables rules [8]. ==The connection table has a fixed size, and when it fills, new connections fail.== That is, netfilter is the packet-handling part of Linux, iptables and nftables are the tools that write its rules, and TCP flags are marks that say a connection starts or ends.
+Linux does this with the netfilter framework and its connection tracking table, configured through iptables or nftables rules [8]. ==The connection table has a fixed size, and when it fills, new connections fail.== That is, netfilter is the packet-handling part of Linux, and iptables and nftables are the tools that write its rules. TCP flags are marks that say a connection starts or ends.
 Large translators share the table across devices so that a failure does not drop all connections. For example, a pair of firewalls can copy entries to the standby.
 @cols d11 | Source and destination translation
   SNAT: changes the sender; used for going out; chosen automatically; hides private hosts
