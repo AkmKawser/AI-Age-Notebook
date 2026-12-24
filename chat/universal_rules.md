@@ -232,6 +232,13 @@ _How the agent works with you: logging, Git, language, asking before big choices
   4. **Gold Standard Before vs. After Example**:
      - **BAD (Rejected)**: *"The boundary between Identification, Authentication, and Authorization cuts horizontally across High-Level Design (choosing gateways, IdPs, and PDPs) and Application Architecture (request middleware ordering). That is, your edge gateway authenticates the caller first, while downstream services enforce fine-grained authorization near the data."*
      - **GOOD (Required)**: *"You will see these three checks in two layers of your system: the big-picture design (picking your front-door gateway and login server) and the app code itself (the order your code runs each check). Let us break that down. First, the front door of your system—called the API gateway—checks who the user really is. Next, the smaller service closer to your database checks whether that exact user is allowed to open that exact record. In simple words: the front door checks your ID card, and the room inside checks if you own that file."*
+- **Scenario-Based Plain Language (added 2026-12-24, set by the user)**: every note is written from a real-life situation the reader can picture.
+  1. **Open with the scene**: what you do and what happens, for example "You type `example.com` in your browser and press Enter."
+  2. **Say who does what**: every sentence names the actor and the thing moved ("your browser asks a server for the page"). Never an actorless line such as "Sending a web page needs many jobs at once."
+  3. **One small step at a time**: numbered jobs or short bullets, each with its reason in the same line.
+  4. **Term after the plain idea**: first what happens, then its technical name.
+  5. **Test before publishing**: could a beginner ask "who?", "sends what?" or "to where?" after any sentence? Then rewrite it. This is judged by reading; no script can check it.
+  Scope: all writing from now on. An older note is rewritten when the user asks for it.
 - **Enforcement**: Added per user instruction on 2026-12-11. Applies to every new note, edit, rewrite, and chat explanation alongside Rules 6, 24, 25, 27, 37, and 59.
 
 ---
