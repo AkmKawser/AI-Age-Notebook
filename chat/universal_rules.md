@@ -35,7 +35,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55, Rule 70, Rule 72, Rule 81, Rule 84, Rule 112 |
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 74, Rule 75, Rule 83 |
-| D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71, Rule 111, Rule 113, Rule 116 |
+| D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71, Rule 111, Rule 113, Rule 116, Rule 122 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82, Rule 119, Rule 120, Rule 121 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61, Rule 76, Rule 90 |
 | G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80, Rule 110, Rule 114, Rule 115 |
@@ -138,6 +138,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 119 | A definition is the official definition | E |
 | 120 | A concept made of named parts gets one section per part | E |
 | 121 | Every point of the user's source material is covered | E |
+| 122 | Every concept section carries a real-world photo | D |
 
 ---
 
@@ -1074,6 +1075,15 @@ _All background file watchers, auto-HITL triggers, and automated post-edit audit
 
 ---
 
+### Rule 122: Every concept section carries a real-world photo (Category D, added 2026-12-24)
+
+- **Directive (set by the user)**: A picture in every section is already mandatory. A **real-world photo** is equally mandatory. Every section that explains a concept (each step 7 part section of Rule 120, and each component section) carries at least one real photo of it, beside its diagrams.
+- **Only exception**: the concept has no real-world image (a purely abstract idea or a piece of software). Then that section says so in one line starting `No real-world object:` and names what was drawn instead.
+- **How**: follow Rule 111 (search for the real photo, write the `Image credit:` line, keep every diagram). A photo never counts toward the diagram numbers of Rules 93 and 120.
+- **Gate**: `note_learning.py` fails a part section that has neither an `Image credit:` line nor a `No real-world object:` line. Sections outside the part list are checked by hand.
+
+---
+
 ## 🏛️ 2. Finalized Repository Architecture & Output Guidelines (Learning-Roadmap Architecture)
 
 ### Canonical Repository Folder Structure (Always Kept Up to Date)
@@ -1101,7 +1111,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 122 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 123 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
