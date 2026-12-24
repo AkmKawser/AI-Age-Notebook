@@ -1,77 +1,77 @@
 {
- "note": "7259759f467f297a72f761bf429c800d74d2fddd698540123d4e907ed347e563",
+ "note": "2dddb6d6e70960a471c5c7ebf1150258b5a7cf68f6f7c3ed999259de5538ea07",
  "date": "2026-12-24",
- "reviewer": "Claude Sonnet 5.6 (beginner reviewer)",
+ "reviewer": "Claude, acting as a beginner reader",
  "answers": [
   {
    "term": "Latency",
    "ok": true,
-   "answer": "The time data takes to travel one way. Its parts are propagation over distance, putting the bits onto the link, processing at each device and waiting in queues when busy."
+   "answer": "The time data needs to travel one way. Its four parts are propagation over distance, transmission of the bits onto the link, processing at each device and queueing when busy."
   },
   {
    "term": "Round trip time",
    "ok": true,
-   "answer": "The time for a message and its answer together. Each exchange needs something to go there and an answer to come back, so even a tiny message pays the full trip."
+   "answer": "How long a message and its answer take together. Each exchange must go there and come back, so it costs at least one full round trip however small the message is."
   },
   {
    "term": "Bandwidth",
    "ok": true,
-   "answer": "The most data a link can carry per second. Raising it does not shorten the journey, so a small request arrives no sooner."
+   "answer": "The most data a link can carry per second. A wider link does not shorten the journey, so a small request arrives no sooner."
   },
   {
    "term": "Throughput",
    "ok": true,
-   "answer": "It is the rate actually achieved. Protocol overhead, small windows and lost packets take their share."
+   "answer": "The rate actually achieved is lower because protocol overhead, small windows and lost packets take their share."
   },
   {
    "term": "Bandwidth-delay product",
    "ok": true,
-   "answer": "Capacity times round trip time: how much unconfirmed data the sender must keep on its way to fill the link. A smaller window wastes capacity."
+   "answer": "Capacity times round trip time: about how much unconfirmed data the sender must keep on the way to keep the link full."
   },
   {
    "term": "Packet loss",
    "ok": true,
-   "answer": "The sender learns of a loss only after a round trip, slows down, then speeds up step by step, one round trip per step, so a long path recovers much more slowly."
+   "answer": "The sender learns of a loss only after a round trip, then slows down and speeds up step by step, each step also taking a round trip, so a long path recovers much more slowly."
   },
   {
    "term": "Percentile",
    "ok": true,
-   "answer": "p99 is the time that the slowest one request in a hundred takes at least. An average blends all requests and hides the slow ones."
+   "answer": "p99 is the time that one request in a hundred takes at least as long as (the slowest one percent). An average hides those slow cases."
   },
   {
    "term": "Jitter",
    "ok": true,
-   "answer": "Variation in delay, so packets arrive unevenly and speech can break up."
+   "answer": "Variation in delay, so packets arrive unevenly and speech breaks up."
   },
   {
    "term": "Slow start",
    "ok": true,
-   "answer": "TCP sends a small amount first and sends more as confirmations come back, so short transfers may finish before full speed."
+   "answer": "TCP sends a small amount first and grows it as confirmations come back."
   },
   {
    "term": "Head-of-line blocking",
    "ok": true,
-   "answer": "One stuck item holds back everything behind it, for example one lost TCP packet stalls all HTTP/2 requests on that connection."
+   "answer": "One stuck item holds back everything behind it, for example one lost TCP packet stalls every HTTP/2 request on that connection."
   },
   {
    "term": "Handshake",
    "ok": true,
-   "answer": "Opening messages before useful data flows. TCP costs one round trip, TLS 1.3 one more (TLS 1.2 usually two), so about two before a secure request is sent."
+   "answer": "The opening messages before useful data can flow. TCP costs one round trip, TLS 1.3 adds one (TLS 1.2 usually two), so a new secure connection costs about two; new QUIC needs one."
   },
   {
    "term": "Keep-alive",
    "ok": true,
-   "answer": "The connection stays open, so later requests skip setup and cost only one round trip."
+   "answer": "The connection stays open for the next request, so the setup is paid only once and later requests cost one round trip."
   },
   {
    "term": "Connection pool",
    "ok": true,
-   "answer": "Keeps open connections ready to borrow and return, saving opening and closing. It does not make a slow query fast."
+   "answer": "It keeps open connections ready to lend and take back, removing the cost of opening and closing. It cannot make a slow query fast."
   },
   {
    "term": "QUIC",
    "ok": true,
-   "answer": "A transport protocol over UDP with built-in encryption and a stream per request. A lost packet delays only the streams that had data in it."
+   "answer": "A transport protocol over UDP with encryption built in and a separate stream for each request. A lost packet delays only the streams that had data in it."
   },
   {
    "term": "HTTP",

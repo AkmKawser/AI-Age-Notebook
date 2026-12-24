@@ -1,27 +1,27 @@
 {
- "note": "c696ae701bb8375e20e01e4f06368d47657c07a9f178cce6cae31d0f95d7bb76",
+ "note": "7c3ef46b6233789f0f93f124e0611d412cb50fc9bdf504ff700f310b022d44ed",
  "date": "2026-12-24",
- "reviewer": "Claude (beginner reviewer)",
+ "reviewer": "Claude, acting as a beginner reader",
  "answers": [
   {
    "term": "Reverse proxy",
    "ok": true,
-   "answer": "It acts for servers: it stands in front of them, takes the client's connection, connects to a server behind it and passes the reply back."
+   "answer": "It acts for servers: it receives the client's connection and opens or reuses one to a server behind it, so those servers can stay private and the client sees only the proxy."
   },
   {
    "term": "Forward proxy",
    "ok": true,
-   "answer": "It acts for clients (people), e.g. an office filtering and logging staff traffic."
+   "answer": "It acts for clients (people), for example an office proxy that filters and logs what staff send out."
   },
   {
    "term": "Load balancer",
    "ok": true,
-   "answer": "It receives requests at one address and picks a healthy server for each request or connection, sharing the work."
+   "answer": "It chooses one healthy server for each request or connection, so clients see one address while many servers share the work."
   },
   {
    "term": "Layer 4",
    "ok": true,
-   "answer": "It sees addresses and ports only; it cannot see the request, such as which page was asked for."
+   "answer": "It sees only addresses and ports, so it is fast and works with any protocol, but it cannot see which page or path was asked for."
   },
   {
    "term": "Layer 7",
@@ -31,7 +31,7 @@
   {
    "term": "Round robin",
    "ok": true,
-   "answer": "The servers take turns, one request to each in order."
+   "answer": "Takes turns, one request to each server in order, then starts again."
   },
   {
    "term": "Least connections",
@@ -41,27 +41,27 @@
   {
    "term": "Consistent hashing",
    "ok": true,
-   "answer": "The same key, such as a user, keeps going to the same server; adding a server moves only a small share of keys."
+   "answer": "The same key, such as a user, keeps going to the same server, and when a server is added only a small share of keys move."
   },
   {
    "term": "Health check",
    "ok": true,
-   "answer": "A small repeated test of each server, such as asking for /health. Without it the balancer keeps sending requests to a dead server."
+   "answer": "A small test repeated against each server, such as asking for /health; several failures remove it. Without it the balancer keeps sending requests to a dead server and users get errors."
   },
   {
    "term": "Sticky session",
    "ok": true,
-   "answer": "It keeps one user on one server, which helps if the login is in that server's memory. The price is uneven load and a lost login on restart."
+   "answer": "Always sends one user to the same server, which helps when that server holds the login in memory. The price is uneven load and lost login or cart when the server restarts."
   },
   {
    "term": "Buffer",
    "ok": true,
-   "answer": "Memory in the proxy holding bytes not yet taken by the other side. It lets a fast server finish early instead of waiting for a slow client."
+   "answer": "Memory in the proxy holding bytes one side has sent and the other has not taken. It helps the server, which can finish early and serve others while a slow client downloads from the proxy."
   },
   {
    "term": "Backpressure",
    "ok": true,
-   "answer": "The proxy stops reading, its receive window closes, and the server must pause until space appears."
+   "answer": "The proxy stops reading, its receive window closes and the server has to pause until space appears."
   }
  ]
 }

@@ -1,37 +1,37 @@
 {
- "note": "2def897cf7b7343e6e1f0e3ea2825491cd41443e0006e20400ed709494b90818",
+ "note": "f1d8416eaac26890759f644edf2f1a40d28732925ee7365a6131f1894a4b8314",
  "date": "2026-12-24",
- "reviewer": "Claude, beginner reviewer",
+ "reviewer": "Claude, acting as a beginner reader",
  "answers": [
   {
    "term": "Socket",
    "ok": true,
-   "answer": "A communication endpoint the operating system manages for a program, named by an address and port, used with connect, send and receive. It is a record in memory for one end of a conversation, not a cable or physical port."
+   "answer": "A communication endpoint that the operating system manages for a program, named by an address and a port; the program connects, sends and receives on it. It is not a cable or a physical port, just a record in memory for one end of a conversation."
   },
   {
    "term": "Listening socket",
    "ok": true,
-   "answer": "The listening socket only takes new callers and never carries messages. Each accept returns a separate connection socket that belongs to one client and carries its data."
+   "answer": "The listening socket only takes new callers and never carries messages. Each accepted client gets its own connection socket, which carries that client's data."
   },
   {
    "term": "Connection socket",
    "ok": true,
-   "answer": "A new socket for that one client, used to read and write."
+   "answer": "accept returns a new socket that belongs to that single client."
   },
   {
    "term": "Blocking call",
    "ok": true,
-   "answer": "It pauses the program until something happens, e.g. recv waits for data."
+   "answer": "It pauses the program until something happens, for example recv waits until data arrives, so one slow client can hold up others."
   },
   {
    "term": "Non-blocking call",
    "ok": true,
-   "answer": "It returns at once saying not ready, so the program can do other work and come back."
+   "answer": "It returns at once saying it is not ready, so the program can do other work and come back."
   },
   {
    "term": "Event loop",
    "ok": true,
-   "answer": "One thread asks the system which sockets are ready (select, epoll, etc.), handles a small step for each and goes back to waiting, never waiting on just one. Long work must not run in the loop."
+   "answer": "The thread asks the system which sockets are ready (select, poll, epoll and so on), handles one small step for each ready one and goes back to waiting, so it never waits on a single connection and must never run long work."
   },
   {
    "term": "SYN queue",
@@ -41,32 +41,32 @@
   {
    "term": "Accept queue",
    "ok": true,
-   "answer": "Connections whose handshake is complete but which the program has not taken yet. The program empties it by calling accept."
+   "answer": "Connections whose handshake is complete but that the program has not yet taken. The program empties it by calling accept."
   },
   {
    "term": "Receive buffer",
    "ok": true,
-   "answer": "TCP tells the sender how much room is left, so the sender slows or stops. UDP silently drops new datagrams."
+   "answer": "For TCP the advertised window shrinks and the sender slows or stops until there is room. For UDP new datagrams are dropped silently."
   },
   {
    "term": "Send buffer",
    "ok": true,
-   "answer": "Only that the kernel accepted the bytes, which may be only part of them; the other side may not have received them. Check the count or use sendall."
+   "answer": "Only that the kernel accepted the bytes, not that the other side got them. A non-blocking send may accept only part, so the count must be checked."
   },
   {
    "term": "Backlog",
    "ok": true,
-   "answer": "The number of new connections waiting to be accepted; a system setting (somaxconn on Linux) also caps it."
+   "answer": "How many new connections may wait to be accepted; when full, new attempts are ignored or refused. A system setting (somaxconn) can cap it."
   },
   {
    "term": "File descriptor",
    "ok": true,
-   "answer": "A small number the system uses to refer to an open socket or file. Each connection uses one and each process has a limit, so unclosed sockets use them all up."
+   "answer": "A small number the system uses to refer to an open socket or file. Each process has a limit, so a server that never closes sockets runs out and cannot accept new callers."
   },
   {
    "term": "UDP server",
    "ok": true,
-   "answer": "It creates a SOCK_DGRAM socket, binds, and uses recvfrom and sendto with the sender address. No listen, accept or connection to close."
+   "answer": "It creates a SOCK_DGRAM socket, binds and calls recvfrom, which returns one datagram and the sender's address, then replies with sendto. There is no listen, accept or per-client connection."
   }
  ]
 }

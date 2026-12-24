@@ -1,62 +1,62 @@
 {
- "note": "a39786c76818fe3a8b8916288588b41468bb1dfc6118170c965a11a2937e2a2a",
+ "note": "89e9fc81a164fd69f0b226cad65af2ae32799616aa01d8cb47cb6edb73b64f3e",
  "date": "2026-12-24",
  "reviewer": "Claude, acting as a beginner reader",
  "answers": [
   {
    "term": "NAT",
    "ok": true,
-   "answer": "On the way out it replaces the private source address and port with its public address and a free port, and notes the pair in a table. On the way back it looks up that public port and restores the private address and port."
+   "answer": "On the way out the router swaps the private source address and port for its public address and a free port, and notes the pair in a table. When the reply comes to that public port it looks up the line and puts the private address and port back."
   },
   {
    "term": "Private address",
    "ok": true,
-   "answer": "10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. The public Internet never routes them, so an outsider has no way to send to them, and they can be reused in every home."
+   "answer": "10.0.0.0 to 10.255.255.255, 172.16.0.0 to 172.31.255.255 and 192.168.0.0 to 192.168.255.255. The public Internet never routes them, so outsiders have no way to send to them; many homes reuse the same numbers."
   },
   {
    "term": "PAT",
    "ok": true,
-   "answer": "The router gives each connection its own public port, so replies to one public address can be sorted to the right machine, even if two laptops used the same private port."
+   "answer": "The router gives each private connection its own public port, so replies to the one public address can be told apart and sent to the right machine."
   },
   {
    "term": "Translation table",
    "ok": true,
-   "answer": "Protocol, private address and port, public address and port, remote address and port, and an expiry timer. It lets replies be sent back to the right machine; quiet entries are removed."
+   "answer": "For each connection: protocol, private address and port, public address and port, remote address and port, and an expiry timer. It is needed to send replies back to the right machine."
   },
   {
    "term": "Port forwarding",
    "ok": true,
-   "answer": "A fixed rule that sends traffic arriving on a public port to one private address and port by rewriting the destination, so outsiders can reach that service."
+   "answer": "A fixed rule saying that traffic arriving on a chosen public port is rewritten to one private address and port, so outsiders can reach that service."
   },
   {
    "term": "Tunnel",
    "ok": true,
-   "answer": "The machine inside connects outward to a helper with a public address. Routers allow this, and visitors' data is carried back over that same open connection."
+   "answer": "The machine inside dials out first to a helper with a public address. Outgoing connections are usually allowed, and visitors are carried back down that same connection, so no inbound port is opened."
   },
   {
    "term": "CGNAT",
    "ok": true,
-   "answer": "The provider translates a second time and shares one public address among many customers. You cannot receive connections from outside, even with a forwarding rule on your router."
+   "answer": "The provider translates a second time and shares one public address among many customers, so you cannot receive connections from outside even with a forwarding rule on your own router."
   },
   {
    "term": "Port exhaustion",
    "ok": true,
-   "answer": "No free public ports remain for new connections. It happens when very many connections go from one public address to one destination, such as many short calls to one API."
+   "answer": "There are no free public ports left for new connections. It happens when very many connections go from one public address to the same destination, for example thousands of short database or API calls."
   },
   {
    "term": "Keepalive",
    "ok": true,
-   "answer": "The translator removes a quiet entry after a timeout, so the next message fails. A small periodic message sent more often than the timeout keeps the entry alive."
+   "answer": "The translator removes a table entry after a quiet period, so the next message fails. A small periodic message sent more often than the timeout keeps the entry alive, or you reconnect before use."
   },
   {
    "term": "Firewall",
    "ok": true,
-   "answer": "No. It happens to block unsolicited inbound traffic but does not inspect or filter, for example what you send out. Keep a real firewall."
+   "answer": "No. It happens to block unasked-for inbound traffic but does not inspect or filter anything, including what you send out."
   },
   {
    "term": "Router",
    "ok": true,
-   "answer": "At the border between private and public networks: in a home router, or a firewall or cloud NAT gateway, which holds the table. With CGNAT the provider translates again."
+   "answer": "At the border between the private and public sides: in the home router, a firewall or a cloud NAT gateway, which holds the table."
   }
  ]
 }

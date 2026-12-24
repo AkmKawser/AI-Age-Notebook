@@ -6653,3 +6653,7 @@ This file records the chronological session log of all user requests, architectu
 **User instruction:** "do it" (renumber the Networking Overview, run the quality gate and beginner review). Then (Bengali): the 22-step system has a gap: the OSI note does not explain each layer as the course's MD files do, including the data flow arrows at the presentation layer; say whether there is a section for it or a design flaw, and how to fix it. Course MD files, not PDFs.
 
 **Agentic log:** Overview text and three diagrams renumbered. All Networking notes built and gated: failures were Rule 118 only. 0.18 and 0.20 passed review; added one clarification each to 0.11 and 0.17 (source and live doc). Read all nine course MD files. Cause of the gap: nothing requires a sub-section per named part, and nothing checks a note against its source; the 22 steps themselves can hold it (Step 7). Proposed two rules and a rewrite of 0.4; waiting for approval.
+
+## 2026-12-24 — Beginner review results (automatic follow-up, no new user message)
+
+**Agentic log:** Recorded passing beginner reviews for 0.11, 0.17, 0.23, 0.27, 0.28, 0.29 and 0.30 (0.18 and 0.20 recorded earlier). 0.4 had two thin answers (CSMA/CA, modem); to be fixed with the proposed 0.4 rewrite. Other Networking notes have no learning list, so Rule 118 cannot pass for them yet.

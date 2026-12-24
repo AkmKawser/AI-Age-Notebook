@@ -1,82 +1,82 @@
 {
- "note": "4acfa5f872be8968856a8a64207d25f0f0db96f1a970fefe2710ea2d0176131f",
+ "note": "2dea57d67334a115b8ab188549d5b24f3f1f325ecf324574be864844676c9885",
  "date": "2026-12-24",
- "reviewer": "Claude (beginner reviewer)",
+ "reviewer": "Claude, acting as a beginner reader",
  "answers": [
   {
    "term": "ping",
    "ok": true,
-   "answer": "Sends echo requests and shows if replies return and how long they took. Silence may mean the host is down or ICMP is blocked, so it does not prove the service is down."
+   "answer": "Ping sends echo requests and reports the replies and how long they took. No reply does not prove the host or service is down, because ICMP may simply be filtered."
   },
   {
    "term": "traceroute",
    "ok": true,
-   "answer": "Lists the routers on the path, hop by hop. A star means no reply, not necessarily a broken link."
+   "answer": "It lists the routers on the path, found by using a small time-to-live. A star means no reply came from that step, not necessarily that the link is broken."
   },
   {
    "term": "nslookup",
    "ok": true,
-   "answer": "What a name resolves to and which server answered."
+   "answer": "They show what a name resolves to and which server answered."
   },
   {
    "term": "ss",
    "ok": true,
-   "answer": "Sockets: which ports are listening, which connections exist and their states."
+   "answer": "They show sockets: listening ports, connections and their states."
   },
   {
    "term": "curl",
    "ok": true,
-   "answer": "Status, headers, timing and TLS details of a reply."
+   "answer": "The status, headers, timing and TLS details of a reply."
   },
   {
    "term": "Packet capture",
    "ok": true,
-   "answer": "A recording of the bytes of each packet, showing what really crossed the wire."
+   "answer": "A recording of the bytes of each packet. tcpdump records them and Wireshark decodes them."
   },
   {
    "term": "Capture filter",
    "ok": true,
-   "answer": "They are not recorded and are gone for good."
+   "answer": "They are never recorded, so they are gone and cannot be recovered."
   },
   {
    "term": "Display filter",
    "ok": true,
-   "answer": "Only what is shown on screen; packets are hidden, not removed, and it can be changed any time."
+   "answer": "Only what is shown on screen. It hides packets without deleting them and can be changed at any time."
   },
   {
    "term": "Key log file",
    "ok": true,
-   "answer": "The secrets of a program's own TLS sessions. With it and the capture, anyone can read the content, including passwords and tokens."
+   "answer": "The secrets of the program's own TLS sessions. Anyone holding it and the capture can read what was sent, including passwords and tokens, so delete it afterwards."
   },
   {
    "term": "Frame",
    "ok": true,
-   "answer": "One unit of HTTP/2, such as SETTINGS, HEADERS (request or status), DATA (body) or WINDOW_UPDATE."
+   "answer": "One unit of HTTP/2 traffic, such as SETTINGS, HEADERS, DATA or WINDOW_UPDATE."
   },
   {
    "term": "Wire protocol",
    "ok": true,
-   "answer": "The exact set of messages a client and a server or database exchange over the network."
+   "answer": "The exact messages that a client and a server, such as a database, exchange."
   },
   {
    "term": "Cursor",
    "ok": true,
-   "answer": "A marker (identifier) for the rest of a large result, used to fetch further batches; zero means finished."
+   "answer": "A marker for the rest of a large result: the first batch comes with it and the client uses it to ask for more."
   },
   {
    "term": "Server-sent events",
    "ok": true,
-   "answer": "It keeps one long HTTP response of type text/event-stream open and writes small pieces of text into it as things happen."
+   "answer": "The client makes an ordinary GET accepting text/event-stream. The server answers with one long 200 response with no total length, and writes and flushes each event as it happens."
   },
   {
    "term": "Event",
    "ok": true,
-   "answer": "An empty (blank) line."
+   "answer": "One empty line."
   },
   {
    "term": "Chunked encoding",
    "ok": true,
-   "answer": "To send a body whose length is not known in advance; each chunk starts with its size so the receiver knows where it ends."
+   "answer": "To send a body whose length is not known in advance. Each piece starts with its length in hexadecimal and a zero-size chunk ends the body."
   }
  ]
 }

@@ -1,22 +1,22 @@
 {
- "note": "0a858cfda96dc1895d8b0dabd4a2d2565bbf2b0b04c60d5da5992a0ce64e78bd",
+ "note": "92b09f131affcaade118b14ef50c10836c193165e757efe3eba57d57ad9b5e50",
  "date": "2026-12-24",
- "reviewer": "Claude Sonnet 5.6 (beginner reviewer)",
+ "reviewer": "Claude, acting as a beginner reader",
  "answers": [
   {
    "term": "Firewall",
    "ok": true,
-   "answer": "It compares every packet with a list of rules about addresses, ports and protocol, then lets it pass or drops it."
+   "answer": "It compares every packet with a list of rules about addresses, ports and protocol, then lets the packet pass or drops it."
   },
   {
    "term": "Stateful filtering",
    "ok": true,
-   "answer": "The firewall remembers the outgoing connection, so the matching reply passes without a separate rule. New outside attempts are still blocked."
+   "answer": "The firewall remembers the connections it allowed, so a reply matching a remembered request passes without a separate rule."
   },
   {
    "term": "ACL",
    "ok": true,
-   "answer": "An access control list is an ordered list of allow and deny lines. In many products the first matching line decides, so a broad line placed early can defeat a stricter one below."
+   "answer": "An access control list is an ordered list of allow and deny lines. In many products the first matching line decides, so a broad line placed early can override a stricter one below it; a final deny catches the rest."
   },
   {
    "term": "Default deny",
@@ -26,27 +26,27 @@
   {
    "term": "Least privilege",
    "ok": true,
-   "answer": "Each user or program gets only the access its job needs, for example a report program may read orders but not delete them."
+   "answer": "Each user or program gets only the access its job needs, for example a report program may read orders but never delete them."
   },
   {
    "term": "Segmentation",
    "ok": true,
-   "answer": "It cuts the network into zones with filters between them, so a taken-over machine gives the intruder only that zone and the damage stays small."
+   "answer": "The network is cut into zones with a filter between them, so if one machine is taken over the intruder reaches only that zone and the damage stays small."
   },
   {
    "term": "VPN",
    "ok": true,
-   "answer": "It protects traffic on the path between two points with an encrypted tunnel. It does not protect the machines at either end, so an infected laptop still brings its infection."
+   "answer": "It encrypts traffic in a tunnel between two points across an untrusted network. It does not protect the machines at either end, so an infected laptop still brings its infection."
   },
   {
    "term": "Zero Trust",
    "ok": true,
-   "answer": "Being inside the network proves nothing. Every request is checked against identity, device health and policy, and only the needed rights are granted."
+   "answer": "Being inside the network proves nothing: every request is checked against identity, device health and policy, and only the needed rights are given."
   },
   {
    "term": "Web application firewall",
    "ok": true,
-   "answer": "It looks inside web requests, so it can see an attack hidden in a form field. An ordinary firewall sees addresses and ports only."
+   "answer": "It looks inside web requests, so it can see an attack hidden in a form field. An ordinary network filter only sees addresses, ports and protocol."
   },
   {
    "term": "Bastion",
@@ -56,7 +56,7 @@
   {
    "term": "Security group",
    "ok": true,
-   "answer": "The cloud name for a firewall around a machine. It lets named sources reach a port and drops the rest."
+   "answer": "The cloud name for a firewall around a machine: named sources may reach a port and the rest are dropped."
   },
   {
    "term": "Bind address",
@@ -66,7 +66,7 @@
   {
    "term": "Database",
    "ok": true,
-   "answer": "In the data zone (a private subnet with no public address), reachable only through narrow rules."
+   "answer": "In the data zone (a private subnet with no public address), which never talks to the Internet."
   }
  ]
 }
