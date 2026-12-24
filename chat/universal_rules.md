@@ -1636,3 +1636,5 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 - **New rows**: every row added to the index fills this column.
 - **Never** delete or hide a topic because it is marked `Domain-specific`.
 - **Green cell (updated 2026-12-24)**: a `Yes` cell has a green background colour filling the whole table cell, in both the Google Doc and the local .docx copy. Never use a text highlighter for this. `Domain-specific` cells are not coloured.
+- **Every topic added from now on (set by the user, 2026-12-24)**: whoever adds a row (any agent, including automatic additions under Rule 98) does all of this in the same turn: (1) write `Yes` or `Domain-specific` in `System Design?`; (2) for `Yes`, set the cell background to `#B6D7A8`; for `Domain-specific`, make sure the new row did not copy a green background from its neighbour; (3) refresh the local .docx copy from the Google Doc.
+- **Check**: `check_index_sync.py` reports an empty value, a `Yes` cell that is not green and a green `Domain-specific` cell. Fix every report before finishing.

@@ -8,6 +8,7 @@ Checks (offline):
   * the outline table is present (columns '#' ... 'Status');
   * every written networking note is in networking/order.json (old note code to
     new outline number);
+  * every row fills 'System Design?', and exactly the Yes cells are green;
   * every number in that file has exactly one outline row, marked Written, with
     one Google Docs link for each note it holds (one in all once the entry in
     order.json says "merged": true).
@@ -36,6 +37,7 @@ DOCX_PATH = ROOT / "System Design — Master Outline & Document Directory.docx"
 NOTES_DIR = HERE / "networking" / "notes"
 ORDER_PATH = HERE / "networking" / "order.json"
 MASTER_OUTLINE_DOC_ID = "1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY"
+SYSTEM_DESIGN_GREEN = "b6d7a8"  # Rule 123: cell background of a "Yes" row
 
 
 def networking_note_codes(folder: Path = NOTES_DIR) -> list[str]:
@@ -65,7 +67,12 @@ def read_rows(path: Path) -> list[dict] | None:
             ids = [h.get(qn("r:id")) for h in row._tr.iter(qn("w:hyperlink"))]
             links = [doc.part.rels[i].target_ref for i in ids if i in doc.part.rels]
             sd = cells[head.index("System Design?")] if "System Design?" in head else None
-            rows.append({"cells": cells, "status": cells[head.index("Status")], "links": links, "sd": sd})
+            fill = None
+            if sd is not None:
+                shd = row.cells[head.index("System Design?")]._tc.find(f"{qn('w:tcPr')}/{qn('w:shd')}")
+                fill = None if shd is None else (shd.get(qn("w:fill")) or "").lower()
+            rows.append({"cells": cells, "status": cells[head.index("Status")], "links": links,
+                         "sd": sd, "fill": fill})
         return rows
     return None
 
@@ -86,6 +93,10 @@ def find_problems(path: Path, note_codes: list[str], order: list[dict] | None = 
     problems = [f"{code}: note is not in order.json" for code in note_codes if code not in placed]
     problems += [f"row {r['cells'][0]}: 'System Design?' is empty (Rule 123)" for r in rows
                  if r.get("sd") is not None and r["sd"] not in ("Yes", "Domain-specific")]
+    problems += [f"row {r['cells'][0]}: 'System Design?' is Yes but the cell is not green (Rule 123)"
+                 for r in rows if r.get("sd") == "Yes" and r["fill"] != SYSTEM_DESIGN_GREEN]
+    problems += [f"row {r['cells'][0]}: Domain-specific but the cell is green (Rule 123)"
+                 for r in rows if r.get("sd") == "Domain-specific" and r["fill"] == SYSTEM_DESIGN_GREEN]
     for entry in order:
         new = entry["new"]
         # A number is followed by a space, so '0.1' does not also match '0.10'.
