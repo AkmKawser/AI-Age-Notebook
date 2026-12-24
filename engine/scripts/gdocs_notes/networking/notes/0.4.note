@@ -197,8 +197,8 @@ Without it: programs would have no agreed way to ask a server for anything. For 
 Official definition of the Presentation Layer (ITU-T X.200, clause 7.2.2.1): "The Presentation Layer provides for the representation of information that application-entities either communicate or refer to in their communication." [13]
 That is, it decides how information is written down, so both ends read it the same way. An application-entity is the part of a program that takes part in the communication.
 In simple words: it is the translator who also packs and locks the parcel.
-Its job: it makes sure that data sent by one application layer can be read by the application layer of another [10]. It does three things: character code conversion, compression, and encryption with decryption.
-Character code conversion decides which numbers stand for which letters. Compression makes the data smaller, so it crosses the network faster. Encryption hides it, and decryption makes it readable again.
+Its job: the Presentation layer makes sure that data sent by one application layer can be read by the application layer of another [10]. It does three things: character code conversion, compression, and encryption with decryption.
+Character code conversion decides which numbers stand for which letters. Compression makes the data smaller, so it crosses the network faster. Encryption hides the data on the way down, and decryption makes it readable again on the way up.
 The data here: it is still called data. Its form changes, but no network header is added at this layer.
 ==The form you can read is not the form that crosses the network.== Data goes down the model when you send it, and up the model when you receive it.
 @course c11 | Data goes down the layers to be sent and up to be received (redrawn from the course [10])
@@ -270,14 +270,14 @@ What it uses: programs reach this service through an API (application programmin
   how: Read from top to bottom.
   desc: Arrow 1 is simplex, with no way back. Arrows 2 and 3 are half duplex, one after the other. Arrows 4 and 5 are full duplex, and they happen together. First, count who may send. Second, ask whether they may send together. Without it: two devices could both talk or both wait. Takeaway: one way, take turns, or both at once.
 Different protocols work in different modes: some are simplex, some half duplex and some full duplex. That is, the mode is a property of the technology you use.
-Example: you have Outlook, Chrome, Firefox and PuTTY open at once. Each holds its own sessions, and data arriving for Chrome is never given to Outlook or PuTTY.
+Example: you have Outlook, Chrome, Firefox and PuTTY open at once. Each holds its own sessions, and the layer keeps their data separate. Data arriving for Chrome is never given to Outlook or PuTTY.
 Do not mix this layer up with the three-way handshake. That handshake belongs to TCP at layer 4, the transport layer, and it happens in addition to the session layer's work.
 Without it: the programs could not tell their conversations apart, and a broken transfer could not be restarted cleanly.
 ### Transport layer (4)
 Official definition of the Transport Layer (ITU-T X.200, clause 7.4.2.1): "The transport-service provides transparent transfer of data between session-entities and relieves them from any concern with the detailed way in which reliable and cost effective transfer of data is achieved." [13]
 That is, the layers above hand over data and do not worry how it gets there intact. Transparent means the content is not changed on the way.
 In simple words: it is the post office that takes your letter and handles the delivery.
-Its job: it connects one program to another program, and it is the bottom host layer. It makes sure segments arrive free of errors, in the right sequence, and put together again [10].
+Its job: the Transport layer connects one program to another program, and it is the bottom host layer. It makes sure segments arrive free of errors, in the right sequence, and put together again [10].
 The data here: it is now called a segment. A large block is not sent as one piece; it is cut into small segments.
 Sending: the data is cut, each piece gets a transport header, and the segments go down to layer 3.
 @down l4s | Layer 4, sending: cut into numbered segments
@@ -295,7 +295,7 @@ Receiving: the headers are read and removed, the pieces are put in order, and th
   segments
   how: Compare the full grid on the left with the half-filled grid on the right.
   desc: The left grid is a page cut into twelve segments. The right grid shows the receiver after five segments, and the grey cells are still on their way. First, every piece has a number. Second, the receiver uses the numbers to put each piece in place. Without it: the page would be a pile of parts. Takeaway: cut, number, send, rebuild.
-What it uses: two protocols, TCP and UDP. The programs at layer 7 use one or the other. This is why the course calls it the post office layer [10].
+What it uses: two protocols, TCP and UDP. The programs at layer 7 use one or the other. This is why the course calls it the post office layer [10]. TCP is connection-oriented, like certified mail, and UDP is connectionless, like ordinary mail with a stamp.
 |Kind of transport|Protocol|Post office picture|What happens|
 |Connection-oriented|TCP, Transmission Control Protocol|Certified mail: you pay more and are told that it arrived|A three-way handshake comes first, and delivery is confirmed|
 |Connectionless|UDP, User Datagram Protocol|Ordinary mail: you add a stamp and hope|No handshake is set up, and nobody reports back|
@@ -311,7 +311,7 @@ Without it: a fast server would flood a slow PC, and lost pieces would leave hol
 Official definition of the Network Layer (ITU-T X.200, clause 7.5.2.1): "The Network Layer provides the functional and procedural means for connectionless-mode or connection-mode transmission among transport-entities and, therefore, provides to the transport-entities independence of routing and relay considerations." [13]
 That is, the layer above does not need to know which way the data travels. A relay is a device in the middle that passes data on.
 In simple words: it is the road map that gets your parcel to another city.
-Its job: it does path determination, which is another word for routing, and logical addressing with IP addresses [10]. It is the top of the media layers, where network engineers spend much of their time.
+Its job: the Network layer does path determination, which is another word for routing, and logical addressing with IP addresses [10]. It is the top of the media layers, where network engineers spend much of their time.
 It is called the routing layer, because routers work here. Routers use routing protocols to move packets from one network to another.
 The data here: it is now a packet. The layer adds a header to the segment, and the most important fields are the source IP address and the destination IP address.
 Sending: the segment gets the IP header, so it becomes a packet, and the next step on the way is chosen.
@@ -364,7 +364,7 @@ Receiving: the bits are gathered into a frame, checked and unwrapped. The packet
   how: Read from the left laptop, through the switch, to the right laptop.
   desc: The two laptops are on one network and are joined by a switch. Each has a MAC address. First, the left laptop writes both MAC addresses on the frame. Second, the switch looks up the destination in its table. Third, it sends the frame out of one port only. Without it: every device would get every frame. Takeaway: layer 2 delivers inside one network.
 ==Layer 3 routes packets from one network to another, while layer 2 switches frames inside one network.== That is, routing leaves your network, and switching never does.
-What it uses: a switch keeps MAC addresses in its CAM table (also called the MAC address table) and forwards each frame by it. The layer also has two halves, called sublayers [10].
+What it uses: a CAM table (also called the MAC address table) is the list of MAC addresses that a switch keeps. The switch looks up each frame there and forwards it to the right port. The layer also has two halves, called sublayers [10].
 @course c10 | The two halves of the data link layer (redrawn from the course [10])
   sublayers
   how: Read the grey box first, then the two boxes beside it.
@@ -379,7 +379,7 @@ The letters CSMA mean carrier sense multiple access. That is, many devices share
 A collision happens when two devices send at once and the signals spoil each other. With CSMA/CD on a wired cable, a device listens and then sends. If it detects a collision, it stops, waits a random time and tries again.
 With CSMA/CA on wireless, a radio cannot easily hear a collision while it is sending. So the device listens, waits a short random time, and only then sends. The random wait makes two devices unlikely to start together, and the receiver confirms arrival.
 The course says the LLC sublayer can detect and correct damaged frames. On Ethernet, a damaged frame is simply dropped, and TCP above sends the data again [4].
-Layers 4 and 2 both control errors and flow, but their reach is different [10]. Layer 4 works end to end, across networks. Layer 2 works only inside your LAN and with its switches.
+Layers 4 and 2 both control errors and flow, but their reach is different [10]. Layer 4 works end to end, across networks. Layer 2 works only inside your LAN and with its switches. For example, the transport layer looks after your login to a far-away Google server.
 |Layer|Between whom|Example|
 |4 Transport|Two devices that may be on different networks, even in different states|Your home PC and a Google server|
 |2 Data link|Two devices inside the same local network|Two people in offices next door, joined by one switch|
@@ -389,8 +389,8 @@ Without it: devices on one network could not be told apart, and they would talk 
 Official definition of the Physical Layer (ITU-T X.200, clause 7.7.2): "The Physical Layer provides the mechanical, electrical, functional and procedural means to activate, maintain, and de-activate physical-connections for bit transmission between data-link-entities." [13]
 That is, it covers the plugs, the voltages and the steps that switch a link on and off. A data-link-entity is the layer 2 part that wants its bits carried.
 In simple words: it is the road itself and the wheels that touch it.
-Its job: it is the bottom media layer. It defines the physical and electrical medium and sends and receives bits, the ones and zeros [10].
-It also covers network hardware that makes no smart decision, such as cabling, jacks and patch panels, in copper or fiber. A patch panel is a board where many cable ends come together.
+Its job: the Physical layer is the bottom media layer. It defines the physical and electrical medium and sends and receives bits, the ones and zeros [10].
+It also covers network hardware that makes no smart decision, such as cabling, jacks and patch panels. The usual cables are twisted pair copper and fiber optic. A patch panel is a board where many cable ends come together.
 The data here: it is called bits. A bit is a single one or zero.
 Sending: the bits of the frame are encoded as a signal and pushed onto the medium.
 @down l1s | Layer 1, sending: bits become a signal
@@ -445,7 +445,7 @@ Step 2: the first switch takes the bits up to layer 2 and no higher. It reads th
 Step 3: the router takes the bits up to layer 3. It removes the frame, lowers the TTL (a hop limit) and reads the destination IP address. The server's network is directly connected to it, so it knows the way.
 Step 4: the router goes down again and builds a new frame for the second network. ==The IP addresses normally stay the same along the path, while the MAC addresses change at every router.== Address translation in home routers is a common exception.
 Step 5: the second switch climbs to layer 2, reads the new MAC addresses and sends the frame out of the port where the web server is connected.
-Step 6: the web server takes the bits up through all seven layers and removes every header on the way. Only the request is left. It then sends the page, and the whole journey happens again in the other direction.
+Step 6: the web server takes the bits up through all seven layers and removes every header on the way. Only the request is left. It then sends the page, and the whole journey happens again on the way back to the PC.
 @course c4 | The six steps marked on the same path (redrawn from the course [10])
   path_marked
   how: Follow the numbers 1 to 6. The blue frames show the layer that each device reads.
