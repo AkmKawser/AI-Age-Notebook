@@ -76,7 +76,7 @@ What this is NOT: ARP and DHCP have no built-in proof of identity. Any device on
   desc: The client has no address, so it shouts. A server offers one. The client accepts in public. The server confirms with all settings. First, the offer is not yet yours. Second, the acknowledgement makes it official. Without it: every address would be typed by hand. Takeaway: ask, offered, choose, confirmed.
 @flow d4 | ARP finding a neighbour
   Laptop broadcasts: who has 192.168.1.1? > Printer and gateway both hear it > Only the gateway replies > Laptop stores its MAC
-  how: Read from top to bottom.
+  how: Read from left to right.
   desc: The question reaches every device on the link. Only the owner answers. The laptop stores the pair. First, the printer hears the question and stays silent. Without it: the laptop could not build the frame. Takeaway: everyone hears, only the owner replies.
 * DHCP gives settings, ARP finds the neighbour, the gateway leads out, ICMP reports back.
 @layers h00 | The eleven parts in four groups
@@ -274,7 +274,7 @@ In a capture of a ping to an unused address, 192.168.0.205, the computer repeats
   desc: ARP finds the address of a card. First, the IP address names the machine. Second, the MAC address names the card. Without it: the frame would have no receiver. Takeaway: ARP links the two.
 @flow h06a | ARP finding a neighbour
   Computer 1 broadcasts: who has 192.168.1.115? > Printer and computer 2 both hear it > Only computer 2 replies > Computer 1 stores its MAC
-  how: Read from top to bottom.
+  how: Read from left to right.
   desc: The question reaches every device, and only the owner answers. First, the printer hears and stays silent. Second, computer 2 replies directly. Without it: the frame could not be built. Takeaway: all hear, one replies.
 @flow h06b | Choosing whose MAC to ask for
   Destination IP > Same subnet? > Yes: ask for its MAC, No: ask for the gateway's MAC > Send the frame
@@ -402,8 +402,8 @@ No real-world object: it is a method or a piece of software inside a device, so 
 Follow one laptop opening a website from the moment it joins. That is, watch each helper do its part.
 Step 1: the laptop broadcasts a DHCP Discover because it has no address.
 Step 2: the home router offers 192.168.1.23, the laptop requests it, and the router acknowledges with the gateway 192.168.1.1.
-Step 3: the browser asks DNS for the website's address and receives one outside the local block.
-Step 4: the laptop sends an ARP question for 192.168.1.1 and receives the router's MAC address.
+Step 3: the laptop sends an ARP question for 192.168.1.1 and receives the router's MAC address.
+Step 4: the browser asks DNS for the website's address and receives one outside the local block.
 Step 5: it sends the packet with the website as IP destination and the router as MAC destination. ==Across the path the IP addresses stay, while the MAC addresses change at every hop.== The only exception is address translation at the home router, which is a later topic.
 Step 6: if a router cannot deliver it, an ICMP message returns to explain.
 @seq d8 | Joining and then sending
@@ -416,7 +416,7 @@ Step 6: if a router cannot deliver it, an ICMP message returns to explain.
   1>0 website IP address
   0>2 first request through router
   how: Read from top to bottom.
-  desc: The first two arrows give the laptop its settings. The next two find the router's hardware address. The last sends real data. First, only the last arrow is what the user wanted. Without it: the earlier steps have no purpose. Takeaway: setup first, data second.
+  desc: The first two arrows give the laptop its settings. The next two find the router's hardware address. The next two ask DNS for the website's address. The last sends real data. First, only the last arrow is what the user wanted. Without it: the earlier steps have no purpose. Takeaway: setup first, data second.
 ## 9
 A staff member says, "The internet is broken on my computer." That is, a vague report that you turn into facts.
 |Word you need|Meaning in this example|
