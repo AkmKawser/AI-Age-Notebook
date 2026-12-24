@@ -6733,3 +6733,11 @@ This file records the chronological session log of all user requests, architectu
 **Agentic Log**: Rewrote 0.11 NAT, Port Forwarding and Tunnels with one section for each of 11 parts, official definitions, real photos and full course coverage. Two second-AI reviews (52/55, then 55/55); quality gate passed. Uploaded to Drive, relinked Master Index row 1.0.11, refreshed the local index, moved the old cloud copy to .trash and trashed it. Added the green-highlight line to Rule 123.
 
 **Agent Response**: 0.11 is published and linked in the index.
+
+## Session: green cell background instead of highlighter (2026-12-24)
+
+**User Request / Prompt** (Bengali): the user did not want a highlighter; they want the background colour inside the box to be green, and the highlighter removed.
+
+**Agentic Log**: Removed the text highlighter from all 174 Yes cells and gave those table cells a light green background in the Master Index Google Doc; refreshed the local .docx and checked it (174 filled, 0 highlighted); updated Rule 123.
+
+**Agent Response**: Highlighter removed; the 174 cells are now filled green online and offline.
