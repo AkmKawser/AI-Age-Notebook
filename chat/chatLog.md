@@ -6873,3 +6873,6 @@ This file records the chronological session log of all user requests, architectu
 
 ## 2026-12-25 Network Performance slides (claude)
 - Added 22 story decks for note 0.28 Network Performance and Tuning, with a preview and play link under each section heading.
+
+## 2026-12-25 Internet Scale slides (claude)
+- Added 22 story decks for note 0.12 Internet Scale, with a preview and play link under each section heading.
