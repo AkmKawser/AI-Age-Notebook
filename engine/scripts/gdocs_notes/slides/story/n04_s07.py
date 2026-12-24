@@ -42,7 +42,7 @@ def build(d):
         ("1 GB file", "on the server", "You click Download."),
         ("Cut", "segments", "The server cuts the file into a great many segments."),
         ("Number", "1, 2, 3", "It numbers them and writes your program's port."),
-        ("Check", "any missing?", "Your computer sees which numbers are missing and they are sent again."),
+        ("Check", "any missing?", "Your computer spots a missing number, and the server sends that piece again."),
         ("Join", "whole file", "Your computer puts the pieces in order."),
         ("Pace", "not too fast", "Buffering and the window stop the server from flooding your computer.")])
     d.cols("Layer 4: two kinds of post", ("TCP: certified mail", "UDP: stamp and hope"), [
