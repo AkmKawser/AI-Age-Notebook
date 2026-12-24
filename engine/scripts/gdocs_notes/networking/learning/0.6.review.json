@@ -1,0 +1,587 @@
+{
+ "note": "40f64081a13b22c32f33089d701c4ec66efe4fb23a212f3a2e19879907fe7229",
+ "date": "2026-12-24",
+ "reviewer": "Claude, beginner reviewer (S65 and S34 recheck)",
+ "answers": [
+  {
+   "term": "Ethernet frame",
+   "ok": true,
+   "answer": "An Ethernet frame has a preamble (lets the receiver get in step), destination MAC, source MAC, a type field (what the payload is), the payload of 46 to 1500 bytes and a frame check sequence that shows damage."
+  },
+  {
+   "term": "MAC address",
+   "ok": true,
+   "answer": "A 48-bit hardware address that names one network interface, written as six pairs of hex digits; the first three bytes name the maker and the last three are given by the maker. Software can often override it."
+  },
+  {
+   "term": "MAC address table",
+   "ok": true,
+   "answer": "Which MAC address is reached through which port. When a frame arrives the switch writes down its source address and the port it came in on; silent devices are not learned."
+  },
+  {
+   "term": "ARP",
+   "ok": true,
+   "answer": "The sender broadcasts \"who has this IP address?\"; only the owner replies with its MAC address, and the answer is kept in the ARP cache for a while."
+  },
+  {
+   "term": "Collision domain",
+   "ok": true,
+   "answer": "The group of devices whose signals can crash into each other. A hub is one large domain; a half-duplex switch makes one per port; full duplex has no collisions."
+  },
+  {
+   "term": "Broadcast domain",
+   "ok": true,
+   "answer": "Every device that hears a message sent to all. Hubs and switches pass broadcasts on; a router (or a VLAN split) stops them."
+  },
+  {
+   "term": "CSMA",
+   "ok": true,
+   "answer": "Listen and wait until the line is free, send while watching for a collision, on a collision send a jam signal, wait a random back-off time and try again."
+  },
+  {
+   "term": "Unmanaged switch",
+   "ok": true,
+   "answer": "A switch you only plug in: it learns addresses by itself and has no settings."
+  },
+  {
+   "term": "Managed switch",
+   "ok": true,
+   "answer": "It can be configured and watched: VLANs, port mirroring, static MAC entries, duplex per port, login by SSH or Telnet, SNMP monitoring."
+  },
+  {
+   "term": "VLAN",
+   "ok": true,
+   "answer": "One physical switch divided into separate logical networks (broadcast domains). It groups people by role, shrinks broadcast traffic and improves security."
+  },
+  {
+   "term": "Access port",
+   "ok": true,
+   "answer": "A port that belongs to one VLAN and connects an end-user device, which needs no setting of its own."
+  },
+  {
+   "term": "Trunk port",
+   "ok": true,
+   "answer": "It carries many VLANs between switches over one link; the switch adds an 802.1Q tag with the VLAN number to each frame."
+  },
+  {
+   "term": "Native VLAN",
+   "ok": true,
+   "answer": "It is put in the native VLAN set for that trunk; both ends should use the same number."
+  },
+  {
+   "term": "Layer 3 switch",
+   "ok": true,
+   "answer": "Routing by IP address between VLANs on top of ordinary switching, so no separate router is needed."
+  },
+  {
+   "term": "Port mirroring",
+   "ok": true,
+   "answer": "Copying a port's or VLAN's traffic to a monitoring port for monitoring, diagnostics and troubleshooting without disturbing the originals."
+  },
+  {
+   "term": "Power over Ethernet",
+   "ok": true,
+   "answer": "Power and data on one Ethernet cable, from a PoE switch, or by putting a mains-powered injector between a standard switch and the device."
+  },
+  {
+   "term": "Spanning Tree",
+   "ok": true,
+   "answer": "Loops, and the broadcast storms they cause, by blocking spare links until one is needed."
+  },
+  {
+   "term": "Data link layer",
+   "ok": true,
+   "answer": "To move a frame one hop, to the next device on the same local network, adding borders, addresses and a damage check to raw bits."
+  },
+  {
+   "term": "LLC",
+   "ok": true,
+   "answer": "The upper half of layer 2: error control and flow control, noticing damaged frames and limiting how much is sent; plain Ethernet mostly just drops a bad frame."
+  },
+  {
+   "term": "MAC sublayer",
+   "ok": true,
+   "answer": "The lower half of layer 2: physical (MAC) addresses and deciding access to the wire or air."
+  },
+  {
+   "term": "Flooding",
+   "ok": true,
+   "answer": "When the destination address is unknown, or the frame is a broadcast; it goes out of every port except the one it came in on (within the VLAN)."
+  },
+  {
+   "term": "Half-duplex",
+   "ok": true,
+   "answer": "Half duplex can send and receive but not at the same time; full duplex does both at once on separate channels."
+  },
+  {
+   "term": "Full-duplex",
+   "ok": true,
+   "answer": "Each direction has its own channel, so the two signals never meet."
+  },
+  {
+   "term": "CSMA",
+   "ok": true,
+   "answer": "CSMA/CD (wired half duplex) detects a collision and then backs off; CSMA/CA (Wi-Fi) tries to avoid one, because a radio cannot easily hear a crash while sending."
+  },
+  {
+   "term": "Jam signal",
+   "ok": true,
+   "answer": "To tell every device on the shared line that a collision has happened."
+  },
+  {
+   "term": "Broadcast storm",
+   "ok": true,
+   "answer": "So many broadcasts that real traffic cannot get through, for example from a faulty device or a loop."
+  },
+  {
+   "term": "Tag",
+   "ok": true,
+   "answer": "The VLAN number of the frame (the tag is 4 bytes)."
+  },
+  {
+   "term": "Injector",
+   "ok": true,
+   "answer": "When the switch is a standard one without PoE but a device needs power over the network cable."
+  },
+  {
+   "term": "Frame check",
+   "ok": true,
+   "answer": "The receiver computes the CRC again and compares it with the frame check sequence; if they differ the frame is silently dropped."
+  },
+  {
+   "term": "MTU",
+   "ok": true,
+   "answer": "1500 bytes."
+  },
+  {
+   "term": "S1",
+   "ok": true,
+   "answer": "Yes: the note goes deeper into collision and broadcast domains, CSMA/CD, MAC learning, managed switches, VLANs and layer 3 switches."
+  },
+  {
+   "term": "S2",
+   "ok": true,
+   "answer": "Yes: hubs are old, cause many collisions and were replaced by switches, which work at layer 2."
+  },
+  {
+   "term": "S3",
+   "ok": true,
+   "answer": "Yes: a switch memorises addresses and the port for each; strictly, only for devices that have sent something."
+  },
+  {
+   "term": "S4",
+   "ok": true,
+   "answer": "Yes: it learns from the source address and chooses the port by the destination address."
+  },
+  {
+   "term": "S5",
+   "ok": true,
+   "answer": "Yes: with a switch only computer 4 gets it; with a hub computers 2 and 3 would too."
+  },
+  {
+   "term": "S6",
+   "ok": true,
+   "answer": "Yes: unknown destinations are flooded until the switch has learned the address, then the frame goes to one port."
+  },
+  {
+   "term": "S7",
+   "ok": true,
+   "answer": "Yes: Diagram 34 shows PC1 to PC4 on one switch."
+  },
+  {
+   "term": "S8",
+   "ok": true,
+   "answer": "Yes: a segment where simultaneous transmissions collide."
+  },
+  {
+   "term": "S9",
+   "ok": true,
+   "answer": "Yes: hubs and half-duplex links have collisions."
+  },
+  {
+   "term": "S10",
+   "ok": true,
+   "answer": "Yes: half duplex not at the same time, full duplex both at once."
+  },
+  {
+   "term": "S11",
+   "ok": true,
+   "answer": "Yes: a hub repeats out of every port, so it is one large domain."
+  },
+  {
+   "term": "S12",
+   "ok": true,
+   "answer": "Yes: more computers on a hub mean more collisions and lower performance."
+  },
+  {
+   "term": "S13",
+   "ok": true,
+   "answer": "Yes: one domain per port, so four computers form four."
+  },
+  {
+   "term": "S14",
+   "ok": true,
+   "answer": "Yes: one path used both ways, so sending both ways collides."
+  },
+  {
+   "term": "S15",
+   "ok": true,
+   "answer": "Yes: separate send and receive channels, no collisions."
+  },
+  {
+   "term": "S16",
+   "ok": true,
+   "answer": "Yes: full duplex also raises speed."
+  },
+  {
+   "term": "S17",
+   "ok": true,
+   "answer": "Yes: if one device on a link runs half duplex the link runs half duplex; use it only for legacy equipment that needs it."
+  },
+  {
+   "term": "S18",
+   "ok": true,
+   "answer": "Yes: Diagram 21 shows a hub with four computers, read as one area."
+  },
+  {
+   "term": "S19",
+   "ok": true,
+   "answer": "Yes: Diagram 24 shows four collision domains, one per switch link."
+  },
+  {
+   "term": "S20",
+   "ok": true,
+   "answer": "Yes: the segment whose devices receive broadcasts, one message to all."
+  },
+  {
+   "term": "S21",
+   "ok": true,
+   "answer": "Yes: ARP and DHCP use broadcasts."
+  },
+  {
+   "term": "S22",
+   "ok": true,
+   "answer": "Yes: only the owner of the IP address replies."
+  },
+  {
+   "term": "S23",
+   "ok": true,
+   "answer": "Yes: hubs and switches forward broadcasts, routers do not."
+  },
+  {
+   "term": "S24",
+   "ok": true,
+   "answer": "Yes: inefficient and uses many resources, as every device must handle it."
+  },
+  {
+   "term": "S25",
+   "ok": true,
+   "answer": "Yes: the author's faulty docking station took down a home office network."
+  },
+  {
+   "term": "S26",
+   "ok": true,
+   "answer": "Yes: if routers forwarded broadcasts one storm could take down the whole wide area network, even the Internet."
+  },
+  {
+   "term": "S27",
+   "ok": true,
+   "answer": "Yes: Diagram 25 shows the switch spreading a broadcast in LAN 1 and the router not passing it to LAN 2."
+  },
+  {
+   "term": "S28",
+   "ok": true,
+   "answer": "Yes: carrier sense multiple access with collision detection, on half-duplex links and hubs."
+  },
+  {
+   "term": "S29",
+   "ok": true,
+   "answer": "Yes: not used on full duplex since collisions cannot happen."
+  },
+  {
+   "term": "S30",
+   "ok": true,
+   "answer": "Yes: listen first and wait until the line is free."
+  },
+  {
+   "term": "S31",
+   "ok": true,
+   "answer": "Yes: it sends frame by frame while watching for collisions."
+  },
+  {
+   "term": "S32",
+   "ok": true,
+   "answer": "Yes: a jam signal is sent on a collision."
+  },
+  {
+   "term": "S33",
+   "ok": true,
+   "answer": "Yes: a random back-off wait, then another try."
+  },
+  {
+   "term": "S34",
+   "ok": true,
+   "answer": "Yes: the cycle repeats until all frames are sent."
+  },
+  {
+   "term": "S35",
+   "ok": true,
+   "answer": "Yes: the checking and repeating slows half duplex, while full duplex simply sends."
+  },
+  {
+   "term": "S36",
+   "ok": true,
+   "answer": "Yes: Diagram 29 shows listen, wait, send, jam on collision, back-off and listen again."
+  },
+  {
+   "term": "S37",
+   "ok": true,
+   "answer": "Yes: consumer grade, plug in and it works."
+  },
+  {
+   "term": "S38",
+   "ok": true,
+   "answer": "Yes: business or enterprise grade, set up by a network administrator."
+  },
+  {
+   "term": "S39",
+   "ok": true,
+   "answer": "Yes: from a command line by SSH or Telnet."
+  },
+  {
+   "term": "S40",
+   "ok": true,
+   "answer": "Yes: static MAC entries can be typed in."
+  },
+  {
+   "term": "S41",
+   "ok": true,
+   "answer": "Yes: duplex can be set per port."
+  },
+  {
+   "term": "S42",
+   "ok": true,
+   "answer": "Yes: watched with SNMP."
+  },
+  {
+   "term": "S43",
+   "ok": true,
+   "answer": "Yes: VLANs and port mirroring."
+  },
+  {
+   "term": "S44",
+   "ok": true,
+   "answer": "Yes: needs expertise and costs much more."
+  },
+  {
+   "term": "S45",
+   "ok": true,
+   "answer": "Yes: computers A, B, C on ports 1, 2, 3 and an empty table."
+  },
+  {
+   "term": "S46",
+   "ok": true,
+   "answer": "Yes: A sends from AAA to BBB."
+  },
+  {
+   "term": "S47",
+   "ok": true,
+   "answer": "Yes: BBB unknown, so flooded to ports 2 and 3."
+  },
+  {
+   "term": "S48",
+   "ok": true,
+   "answer": "Yes: C ignores it and B replies."
+  },
+  {
+   "term": "S49",
+   "ok": true,
+   "answer": "Yes: AAA is noted on port 1, so the reply goes only to A."
+  },
+  {
+   "term": "S50",
+   "ok": true,
+   "answer": "Yes: B's reply teaches BBB on port 2."
+  },
+  {
+   "term": "S51",
+   "ok": true,
+   "answer": "Yes: an ARP request is also a way for a host and the switch to learn a MAC address."
+  },
+  {
+   "term": "S52",
+   "ok": true,
+   "answer": "Yes: after a restart the table is empty while computers keep their ARP cache."
+  },
+  {
+   "term": "S53",
+   "ok": true,
+   "answer": "Yes: Diagram 17 shows the switch with three computers and the table 1 = AAA, 2 = BBB beside it."
+  },
+  {
+   "term": "S54",
+   "ok": true,
+   "answer": "Yes: a managed switch turns one switch into several logical LANs."
+  },
+  {
+   "term": "S55",
+   "ok": true,
+   "answer": "Yes: ports 1 to 3 HR, 4 to 6 accounting."
+  },
+  {
+   "term": "S56",
+   "ok": true,
+   "answer": "Yes: each VLAN is a smaller broadcast domain."
+  },
+  {
+   "term": "S57",
+   "ok": true,
+   "answer": "Yes: HR and accounting cannot see each other's data unless allowed."
+  },
+  {
+   "term": "S58",
+   "ok": true,
+   "answer": "Yes: by role, not physical place."
+  },
+  {
+   "term": "S59",
+   "ok": true,
+   "answer": "Yes: switches carry the VLANs over trunk ports, and that link is a trunk."
+  },
+  {
+   "term": "S60",
+   "ok": true,
+   "answer": "Yes: an access port is one VLAN to an end-user device."
+  },
+  {
+   "term": "S61",
+   "ok": true,
+   "answer": "Yes: VLAN 10 and 20 each have a computer on both floors and share one trunk."
+  },
+  {
+   "term": "S62",
+   "ok": true,
+   "answer": "Yes: 802.1Q tag with the VLAN number."
+  },
+  {
+   "term": "S63",
+   "ok": true,
+   "answer": "Yes: untagged frames go to the native VLAN, which the course also calls the default VLAN."
+  },
+  {
+   "term": "S64",
+   "ok": true,
+   "answer": "Yes: people on different floors can share one VLAN."
+  },
+  {
+   "term": "S65",
+   "ok": true,
+   "answer": "Yes: Diagram 45 shows floor 1 PCs, Switch 1, the trunk link, Switch 2 and floor 2 PCs; both floors have VLAN 10 and VLAN 20."
+  },
+  {
+   "term": "S66",
+   "ok": true,
+   "answer": "Yes: layer 2 switching plus layer 3 routing by IP."
+  },
+  {
+   "term": "S67",
+   "ok": true,
+   "answer": "Yes: a switch plus a router in one, always managed and used with VLANs."
+  },
+  {
+   "term": "S68",
+   "ok": true,
+   "answer": "Yes: VLANs talk by IP routing without an extra router."
+  },
+  {
+   "term": "S69",
+   "ok": true,
+   "answer": "Yes: often chosen at upgrade time to replace switches and routers."
+  },
+  {
+   "term": "S70",
+   "ok": true,
+   "answer": "Yes: Diagram 51 shows VLAN 1 to 6 around a layer 3 switch."
+  },
+  {
+   "term": "S71",
+   "ok": true,
+   "answer": "Yes: copies go to a mirror port for monitoring, diagnostics and troubleshooting."
+  },
+  {
+   "term": "S72",
+   "ok": true,
+   "answer": "Yes: called Switch Port Analyzer (SPAN) by Cisco, on managed switches."
+  },
+  {
+   "term": "S73",
+   "ok": true,
+   "answer": "Yes: Diagram 53 shows server, two PCs and a monitoring device."
+  },
+  {
+   "term": "S74",
+   "ok": true,
+   "answer": "Yes: end devices are powered through the Ethernet cable."
+  },
+  {
+   "term": "S75",
+   "ok": true,
+   "answer": "Yes: VoIP phones, access points and IP cameras use the RJ-45 cable."
+  },
+  {
+   "term": "S76",
+   "ok": true,
+   "answer": "Yes: one cable instead of a power lead plus a network cable."
+  },
+  {
+   "term": "S77",
+   "ok": true,
+   "answer": "Yes: an injector goes between a standard switch and the device and plugs into the mains."
+  },
+  {
+   "term": "S78",
+   "ok": true,
+   "answer": "Yes: a PoE switch or an injector."
+  },
+  {
+   "term": "S79",
+   "ok": true,
+   "answer": "Yes: Diagram 58 shows standard switch, injector, one cable, powered device."
+  },
+  {
+   "term": "S80",
+   "ok": true,
+   "answer": "Yes: four PCs on 192.168.100.0/24, two HR and two sales."
+  },
+  {
+   "term": "S81",
+   "ok": true,
+   "answer": "Yes: VLAN 10 is HR and VLAN 20 sales."
+  },
+  {
+   "term": "S82",
+   "ok": true,
+   "answer": "Yes: sales on ports 1 and 2, HR on 3 and 4."
+  },
+  {
+   "term": "S83",
+   "ok": true,
+   "answer": "Yes: add the VLANs to the database, then assign each port."
+  },
+  {
+   "term": "S84",
+   "ok": true,
+   "answer": "Yes: a ping to the other VLAN times out."
+  },
+  {
+   "term": "S85",
+   "ok": true,
+   "answer": "Yes: a ping within the same VLAN is answered."
+  },
+  {
+   "term": "S86",
+   "ok": true,
+   "answer": "Yes: Diagram 64 shows one switch with two sales and two HR PCs."
+  }
+ ]
+}
