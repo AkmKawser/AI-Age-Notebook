@@ -6763,3 +6763,13 @@ This file records the chronological session log of all user requests, architectu
 **Agentic Log**: Built a deck generator (engine/scripts/gdocs_notes/slides) and a 770-slide deck for 0.4, checked it, created the Drive folder, added Rule 125. The Rules gate blocks non-.docx uploads, so the deck is not uploaded yet.
 
 **Agent Response**: Deck file sent; asked for approval to add a deck check to the gate.
+
+---
+
+## Session 2026-12-24: Rules gate accepts checked slide decks; 0.4 deck published
+
+**User Request:** "Yes, change the gate" (after the request for an animated Google Slides deck of note 0.4, linked at the top of the note).
+
+**Agentic Log:** Added a `deck` type to `engine/scripts/watch_rules_gate.py` (runs `slides/check_deck.ps1`, fails on any text overflow), raised REVIEWED_UP_TO to 125 and added checklist lines for Rules 124 and 125. Tested with an overflowing deck (fail) and the 0.4 deck (pass). Uploaded the 770-slide deck to the folder "Slides - 0.4 Layered Models" and added its link as the first line of the note Doc.
+
+**Agent Response:** Deck and link are in place.
