@@ -1665,17 +1665,17 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 - **Directive (set by the user)**: Google Slides is the official place for animation. A 22-step note gets **one animation per section**, so 22 short decks. The user presses Next and has read the whole summary of that section.
 - **A summary in pictures, never a copy (updated 2026-12-24)**: do not put the note's paragraphs or tables on slides. Retell each section creatively with moving boxes, arrows, stories and very short labels.
 - **Animation**: one slide per step (Slides has no animation API). What does not change stays in the same place.
-- **Location (updated 2026-12-25, Rule 126)**: inside the note's own folder, beside the note doc. No separate `Slides - ...` folder. Decks are named `<note name> - <two-digit section number> <section title>`.
+- **Location (updated 2026-12-25, Rule 126)**: all decks of a note go in a folder named `Slides - <note name>` (for example `Slides - 0.4 Layered Models`), inside the note's own folder beside the note doc. Decks are named `<note name> - <two-digit section number> <section title>`.
 - **In the note**: directly under each section heading, a preview picture of its deck and a line `Play the animation for section N (press Next)`, both linked to the deck (`/present`). Google Docs cannot play a deck inside the page.
 - **Token-efficient, never at the cost of quality**: one small script per section in `engine/scripts/gdocs_notes/slides/story/`, drawing with `slide_lib.py`; model: `story/n04_s01.py`.
 - **Check before upload**: run `slides/check_deck.ps1` (zero text overflow) and look at every contact sheet: no overlap, no cut or broken word, no line through text. Then `watch_rules_gate.py check DECK.pptx --type deck`; the gate allows the upload only with that pass.
 
 ### Rule 126: One Drive folder per note (Category F, added 2026-12-25)
 
-- **Directive (set by the user)**: every note has its own Drive folder, named exactly like the note (for example `0.4 Layered Models`). The note's Google Doc and its slideshows go directly inside it.
+- **Directive (set by the user)**: every note has its own Drive folder, named exactly like the note (for example `0.4 Layered Models`). The note's Google Doc goes directly inside it, and its slideshows go in a subfolder named `Slides - <note name>`.
 - **Where the folder sits**: in the topic folder (for example the Networking folder), which then holds one folder per note.
-- **New note**: create its folder first, then create the doc and its decks inside it (account per Rule 95).
-- **Renaming**: if the user asks to rename a note, give the folder the same name.
+- **New note**: create its folder first, then the doc inside it, then the `Slides - <note name>` folder for its decks (account per Rule 95).
+- **Renaming**: if the user asks to rename a note, give both folders the matching name.
 - **Moving**: a Drive move keeps the link, so moving a note into its folder breaks no link. Never edit a note's content to move it (Rules 21 and 32).
 - **Exception**: Project notes stay in their Project folder (Rule 99).
-- This replaces the `Slides - <note name>` folder of the first version of Rule 125, and, for where a doc sits, the flat layout of Rule 96.
+- For where a doc sits, this replaces the flat layout of Rule 96.

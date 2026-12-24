@@ -6812,3 +6812,9 @@ This file records the chronological session log of all user requests, architectu
 **User:** "Remove them. You have the right to remove them. If you see there are some duplicate, just remove them." Then asked whether the chats are being saved, and said the chat file should update every time.
 
 **Claude:** compared the note sources and `networking/order.json`. Only `0.2.3 Socket Programming` was a duplicate (merged into `0.17 Sockets`); it and its folder went through `.trash` to Drive's trash. The notes that share a number (0.6, 0.8, 0.9, 0.10, 0.11) are different topics, so they were kept. Confirmed that every exchange is summarised in this file (Rule 1).
+
+## Session 2026-12-25: Slides folder per note
+
+**User:** all the slides should be in a folder named "Slides - <name of the document>".
+
+**Claude:** created `Slides - 0.4 Layered Models` inside the `0.4 Layered Models` folder, moved the 22 decks into it (links unchanged), and updated Rules 125 and 126.
