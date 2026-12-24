@@ -6855,3 +6855,6 @@ This file records the chronological session log of all user requests, architectu
 
 ## 2026-12-25 TLS slides (claude)
 - Added 22 story decks for note 0.20 TLS in "Slides - 0.20 TLS, HTTPS, Keys and Certificates", with a preview and play link under each section heading. Verified 22/22.
+
+## 2026-12-25 Real-Time slides (claude)
+- Added 22 story decks for note 0.6 Real-Time & Streaming Networking, with a preview and play link under each section heading.
