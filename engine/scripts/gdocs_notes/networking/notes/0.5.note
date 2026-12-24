@@ -180,12 +180,12 @@ Without it: nothing is lost today, since a switch does the job better. In other 
   how: Start at PC1, go to the centre, then read the other three.
   desc: PC1 sends one frame into the hub. The hub copies it to PC2, PC3 and PC4. Only PC4 keeps it. First, two computers receive data that is not theirs. Without it: you might think a hub delivers to one port. Takeaway: a hub repeats to all.
 @seq h2 | Two senders collide on a hub
-  actors: PC1; Hub; PC3
+  actors: Desktop PC1; Hub; Desktop PC3
   0>1 frame for PC4
   2>1 frame for PC1
   1>1 signals collide
-  1>0 PC1 sends again
-  1>2 PC3 sends again
+  0>1 PC1 sends again
+  2>1 PC3 sends again later
   how: Read from top to bottom.
   desc: PC1 and PC3 send at the same moment. Their signals mix inside the shared hub. Both frames are spoiled and must be sent again. First, more computers means more collisions. Without it: you could not explain why a hub slows a busy office. Takeaway: one hub is one collision domain.
 ### Switch
@@ -220,7 +220,7 @@ Definition of wireless access point (Wikipedia, "Wireless access point"): "a wir
 That is, it is the radio entrance to a network.
 In simple words: a doorway between the air and the cable.
 Its job: to extend a wired network to wireless devices. It bridges (joins) the two at layer 2. An access point is not a router. A home box with Wi-Fi and routing is a SOHO device, described below [11].
-How data moves: a device sends a frame by radio to the access point, which puts it onto the cable. Frames from the cable for that device go out by radio. The access point works like a switch.
+How data moves: a device sends a frame by radio to the access point, which puts it onto the cable. Frames from the cable for that device go out by radio. Like a switch it reads MAC addresses, but its radio side is shared air, so devices take turns using CSMA/CA.
 What it uses: Wi-Fi radio (IEEE 802.11), a network name, a password and one cable to a switch.
 Example: phones, tablets and laptops connect to it. So do smart things such as an Amazon Echo speaker, a smart light, a smart plug, a fridge or a garage door opener.
 Without it: phones and other devices with no cable socket could not join that network.
@@ -271,7 +271,7 @@ Without it: your network would be an island that reaches no other network.
   how: Notice the two antennas. The cable sockets are on the back, out of sight here.
   desc: This home box is mainly a router. First, one side faces the provider. Second, the other side serves your devices, by cable and radio. Without it: your devices could not share one Internet connection. Takeaway: one home box holds several jobs.
 @flow o1 | Two networks joined by a router
-  PC1 > Switch 1 > Router > Switch 2 > PC3
+  Desktop PC1 > Switch 1 > Router > Switch 2 > Desktop PC3
   how: Read from PC1 on the left to PC3 on the right.
   desc: PC1 sends a frame to switch 1. Switch 1 passes it to the router. The router reads the IP address and sends the packet out toward switch 2. Switch 2 delivers to PC3. First, the MAC addresses change at the router while the IP addresses stay. A home router using NAT is the exception, because it also swaps the private address for the public one. Without it: PC1 could never reach PC3. Takeaway: switches work inside, routers work between.
 @down o2 | The router's choice for one packet
@@ -502,7 +502,7 @@ Without it: you would have to choose between a costly mesh everywhere and a frag
   how: Look at the open server case, pulled out of its rack.
   desc: A data centre server like this usually has two network cards toward two switches, though they are not easy to pick out in this photo. First, that part is mesh. Second, the desktops elsewhere are in stars. Without it: the server would hang on one link. Takeaway: one network holds several shapes.
 @flow y1 | Core mesh, star outward
-  Desktops and laptops > Access switch (star) > Two core switches (mesh) > Two servers
+  Desktops and laptops > Access switch (star) > Two core switches (mesh) > Server A and server B
   how: Read from the users on the left to the servers on the right.
   desc: End devices form a star on one switch. That switch links to the core, which is two switches drawn as one box. The two core switches and the two servers form a partial mesh, which the picture does not draw link by link. First, the core survives a failure. Without it: the whole design would be fragile or costly. Takeaway: mesh in the middle, star at the edge.
 @cols y2 | Which shape goes where
@@ -538,7 +538,7 @@ Without it: two devices with no access point nearby could not exchange anything.
 Definition of infrastructure network (Wikipedia, "Service set (802.11 network)"): "An infrastructure BSS is created by an infrastructure device called an access point (AP) for other devices to join." [27]
 That is, an access point forms the network and the others join it. BSS means basic service set, one such group.
 In simple words: everyone talks through one host.
-Its job: to give wireless devices one meeting point that also reaches the wired network. There is no completely wireless network: somewhere the access point is wired [11].
+Its job: to give wireless devices one meeting point that also reaches the wired network. An infrastructure network is never completely wireless, because its access point is cabled to the wired network [11].
 How data moves: every frame goes to the access point first, even between two laptops side by side, and the access point passes it on by radio or cable.
 What it uses: a WAP, Wi-Fi and the wired network behind it.
 Example: the WLAN (wireless LAN) of a home or small office, with PCs, a game console, a laptop, a tablet and a phone.

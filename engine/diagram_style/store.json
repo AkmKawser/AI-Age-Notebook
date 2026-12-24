@@ -6520,12 +6520,12 @@
    "kind": "seq",
    "title": "Two senders collide on a hub",
    "data": [
-    "actors: PC1; Hub; PC3",
+    "actors: Desktop PC1; Hub; Desktop PC3",
     "0>1 frame for PC4",
     "2>1 frame for PC1",
     "1>1 signals collide",
-    "1>0 PC1 sends again",
-    "1>2 PC3 sends again"
+    "0>1 PC1 sends again",
+    "2>1 PC3 sends again later"
    ]
   },
   {
@@ -6629,7 +6629,7 @@
    "kind": "flow",
    "title": "Two networks joined by a router",
    "data": [
-    "PC1 > Switch 1 > Router > Switch 2 > PC3"
+    "Desktop PC1 > Switch 1 > Router > Switch 2 > Desktop PC3"
    ]
   },
   {
@@ -6916,7 +6916,7 @@
    "kind": "flow",
    "title": "Core mesh, star outward",
    "data": [
-    "Desktops and laptops > Access switch (star) > Two core switches (mesh) > Two servers"
+    "Desktops and laptops > Access switch (star) > Two core switches (mesh) > Server A and server B"
    ]
   },
   {
