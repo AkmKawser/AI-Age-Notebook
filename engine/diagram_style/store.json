@@ -7076,6 +7076,16 @@
    ]
   },
   {
+   "note": "0.5",
+   "key": "d12",
+   "kind": "cols",
+   "title": "A full mesh or a spine and leaf",
+   "data": [
+    "Full mesh: every switch to every switch; cables grow very fast; fine for a handful",
+    "Spine and leaf: every leaf to every spine; grows by adding boxes; equal hop count between servers"
+   ]
+  },
+  {
    "note": "0.6.3",
    "key": "d1",
    "kind": "flow",
