@@ -1,0 +1,100 @@
+# Every point of the course's switching section (Rule 121). point | evidence words ; more/alternative | text or picture
+FOLDER: 19_Understanding Switches
+FILE: 01_Section Introduction/01_Section Introduction.md
+The section looks deeper into how switches work: domains, CSMA/CD, MAC learning, managed switches, VLANs, layer 3 | switch ; collision domain ; broadcast domain ; VLAN | text
+FILE: 02_Refresher on Switches/02_Refresher on Switches.md
+Hubs are old, cause collisions and were replaced by switches, which work at layer 2 | hub/hubs ; collision/collisions ; layer 2 | text
+A switch memorises the MAC address of every connected device | memorises/learns/remembers ; MAC address | text
+A switch reads source and destination MAC addresses of frames | source ; destination | text
+With a switch only computer 4 gets the frame; with a hub 2 and 3 would too | hub ; only ; PC4/computer 4 | text
+While learning, a switch sends to all devices, then stops once it knows | flood/floods ; knows/learned/learns | text
+Picture: a switch with four desktop computers | switch ; PC1 ; PC4 | picture
+FILE: 03_Collision Domains/03_Collision Domains.md
+A collision domain is a network segment where data collisions can happen | collision domain ; segment | text
+Collisions happen with hubs or switches in half duplex | hub/hubs ; half duplex/half-duplex | text
+Half duplex sends and receives but not at the same time; full duplex does both at once | half duplex/half-duplex ; full duplex/full-duplex ; same time/at once | text
+Hubs make one large collision domain because they repeat out of every port | one ; collision domain ; repeat/repeats/repeater | text
+More computers on a hub mean more collisions and lower performance | more ; collisions ; performance/slower/slows | text
+A switch in half duplex has one collision domain per port, so four ports give four | per port/each port ; collision domain | text
+In half duplex one wire is used both ways, so sending both ways collides | same wire/one wire/one shared path ; collide/collision | text
+Full duplex has separate send and receive channels, so no collisions | separate ; send/sending ; receive/receiving | text
+Full duplex also increases speed | speed/faster | text
+If a device runs half duplex the link to it runs half duplex; use it only for legacy equipment | legacy/old ; half duplex/half-duplex | text
+Picture: hub with one collision domain over four computers | hub ; one collision domain | picture
+Picture: switch with a separate collision domain on each port | switch ; collision domain | picture
+FILE: 04_Broadcast Domains/04_Broadcast Domains.md
+A broadcast domain is the segment whose devices receive Ethernet broadcasts, one to all | broadcast domain ; all | text
+ARP and DHCP use broadcasts | ARP ; DHCP ; broadcast | text
+Only the device asked for answers an ARP request | only ; replies/answers | text
+Hubs and switches forward broadcasts; routers do not | router/routers ; not ; forward | text
+Broadcasts are inefficient and resource-intensive | inefficient/costly/expensive ; broadcast | text
+A broadcast storm can take a whole network down, as a faulty docking station once did | broadcast storm ; docking station | text
+If routers forwarded broadcasts the whole wide area network could go down | wide area network/WAN/Internet ; broadcast | text
+Picture: two broadcast domains split by a router | router ; broadcast domain | picture
+FILE: 05_CSMACD/05_CSMACD.md
+CSMA/CD means carrier sense multiple access with collision detection, for half duplex hubs and switches | carrier sense ; multiple access ; collision detection | text
+Not needed in full duplex because collisions cannot happen | full duplex/full-duplex ; not needed/no need/switched off | text
+First the sender checks whether anyone is sending and waits until the line is free | listen/check ; wait ; free/quiet | text
+Data goes out as many frames while collisions are watched for | frames ; detect/watches/listens | text
+On a collision the sender sends a jam signal | jam signal ; collision | text
+All devices stop for a random back-off time, then send again | random ; back-off/backoff/back off ; again | text
+The cycle repeats until all frames are sent | repeats/again ; until ; frames | text
+The checking and repeating slows the network; full duplex just sends | slows/slower ; full duplex/full-duplex | text
+Picture: flow chart of CSMA/CD | Listen/listen ; jam ; wait | picture
+FILE: 06_Managed versus Unmanaged Switches/06_Managed versus Unmanaged Switches.md
+An unmanaged switch is consumer grade: plug it in and it works | unmanaged ; home/consumer ; plug | text
+A managed switch is business grade and is configured by a network professional | managed ; business/enterprise ; configure/configured | text
+Managed switches are reached from a command line by Telnet or SSH | command line ; Telnet ; SSH | text
+Managed switches allow static entries in the MAC address table | static ; MAC address table | text
+Specific ports can be set to half or full duplex | port ; half duplex/half-duplex ; set/configure | text
+Performance is monitored with SNMP | SNMP ; monitor/monitoring/watched | text
+Managed switches can make virtual LANs and do port mirroring | VLAN ; port mirroring | text
+The extra functions need expertise and much more money | expertise/skill ; money/cost/price | text
+FILE: 07_How a Switch Learns MAC Addresses/07_How a Switch Learns MAC Addresses.md
+A switch with computers A, B and C on ports 1, 2, 3 starts with an empty table | empty ; table | text
+A sends a frame with source AAA and destination BBB | AAA ; BBB | text
+The switch does not know BBB so it floods ports 2 and 3 | flood/floods ; port 2 ; port 3 | text
+C ignores the frame and only B replies | ignores/drops/discards ; replies/answers | text
+The switch records AAA on port 1 from the source, so the reply goes straight back | AAA ; port 1 ; source | text
+B's reply teaches the switch BBB | BBB ; port 2 | text
+ARP is another way a host and switch learn an address | ARP ; learn | text
+After a switch restart its table is empty while computers still keep addresses in their cache | restart/unplugged/power ; empty ; cache | text
+Picture: the MAC address table beside the switch | port ; AAA ; BBB | picture
+FILE: 08_Virtual LANs (VLANs)/08_Virtual LANs (VLANs).md
+A VLAN makes several logical LANs from one physical switch, with a managed switch | logical ; one switch/one physical switch ; managed | text
+Ports are assigned, such as 1 to 3 to HR and 4 to 6 to accounting | HR ; accounting ; port/ports | text
+VLANs reduce the broadcast domain | broadcast domain ; smaller/reduce | text
+VLANs raise security: HR and accounting cannot see each other's data unless allowed | security ; unless ; allow/allows/permit | text
+Networks are split by role, not by physical place | role ; place/location | text
+Several managed switches join VLANs through trunk ports, forming a trunk link | trunk ; switches | text
+An access port serves one VLAN and an end user device | access port ; one VLAN ; device | text
+VLAN 10 and 20 have two devices each on different switches and still communicate | VLAN 10 ; VLAN 20 | text
+Frames are tagged with the VLAN number by the 802.1Q standard | 802.1Q ; tag/tagged ; number | text
+An untagged frame goes to the native or default VLAN | untagged/without a tag ; native VLAN | text
+People of one department sit on different floors | floor/floors ; department/HR | text
+Picture: two switches joined by a trunk with VLAN 10 and 20 | trunk ; VLAN 10 ; VLAN 20 | picture
+FILE: 09_Layer 3 Switches/09_Layer 3 Switches.md
+A layer 3 switch does layer 2 switching and layer 3 routing with IP addresses | layer 3 ; routing ; IP | text
+It is a switch plus a router in one device, always managed and used with VLANs | router ; managed ; VLAN | text
+It lets separate VLANs talk by IP routing without extra routers | between VLANs/VLANs talk ; routing/route | text
+Often bought when upgrading, to replace switches and routers with one device | upgrade/upgrading ; one device/single device | text
+Picture: six department VLANs on a layer 3 switch | six ; VLAN ; layer 3 | picture
+FILE: 10_Port Mirroring/10_Port Mirroring.md
+Port mirroring sends all traffic to a dedicated port for monitoring, diagnostics and troubleshooting | monitoring ; diagnostics ; troubleshooting | text
+It is also called Switch Port Analyzer or SPAN, on managed switches | SPAN ; Switch Port Analyzer | text
+Picture: switch with a server, two PCs and a monitoring device | monitor/monitoring ; server ; PC | picture
+FILE: 11_Power over Ethernet (PoE)/11_Power over Ethernet (PoE).md
+PoE powers end devices through the Ethernet cable | power ; cable | text
+VoIP phones, access points and IP cameras draw power from the RJ-45 cable | phone ; access point ; camera ; RJ-45 | text
+One cable replaces a power cable plus a network cable | one cable | text
+With a standard switch add a PoE injector between switch and device, plugged into power | injector ; standard/ordinary ; power | text
+There are two ways: a PoE switch or an injector | PoE switch ; injector | text
+Picture: switch, injector and powered devices | injector ; switch | picture
+FILE: 12_Cisco Packet Lab # 10 Setting up Two Departmental/12_Cisco Packet Lab # 10 Setting up Two Departmental.md
+The lab has four PCs on one LAN 192.168.100.0/24, two HR and two sales | 192.168.100.0 ; HR ; sales | text
+HR is VLAN 10 and sales VLAN 20 | VLAN 10 ; VLAN 20 | text
+Note which physical port each PC uses: sales on 1 and 2, HR on 3 and 4 | ports 1 and 2 ; ports 3 and 4 | text
+Add VLAN 10 and 20 to the switch's VLAN database, then set each port | VLAN database ; port | text
+A ping to the other VLAN gets no reply and times out | ping ; times out/timed out/no reply | text
+A ping within the same VLAN gets a reply | same VLAN ; reply | text
+Picture: one switch with two HR and two sales PCs | HR ; sales | picture

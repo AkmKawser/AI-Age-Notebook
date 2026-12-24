@@ -1,0 +1,36 @@
+# What a beginner must learn from 0.6 (Rule 118); rewrite of old 0.0.6
+FROM: the Understanding Switches section of the Udemy course Introduction to Computer Networks for Non-Techies and its Layer 2 lesson, which the user asked to have in full; RFC 1208 and RFC 1983 (glossaries); RFC 826 (ARP); IEEE 802.3 and 802.1Q; Kurose and Ross, Computer Networking, chapter 6
+MAIN: d3
+PARTS: Ethernet frame; MAC address; MAC address table; ARP; Collision domain; Broadcast domain; CSMA/CD; Unmanaged switch; Managed switch; VLAN; Access port; Trunk port; Native VLAN; Layer 3 switch; Port mirroring; Power over Ethernet; Spanning Tree Protocol
+EACH: Its job; How it works; Where you meet it; Example; Without it
+PICTURES: 3
+Ethernet frame/frame | What are the parts of an Ethernet frame? | both
+MAC address | What is a MAC address? | both
+MAC address table/CAM table | What does a switch keep in its MAC address table and how does it fill it? | both
+ARP | How does ARP find a MAC address? | both
+Collision domain | What is a collision domain and how do switches change it? | both
+Broadcast domain | What is a broadcast domain and which device stops a broadcast? | both
+CSMA/CD | What are the steps of CSMA/CD? | both
+Unmanaged switch | What is an unmanaged switch? | both
+Managed switch | What can a managed switch do that an unmanaged one cannot? | both
+VLAN/virtual LAN | What is a VLAN and why use it? | both
+Access port | What is an access port? | both
+Trunk port/trunk | What does a trunk port carry and how are frames told apart? | both
+Native VLAN/default VLAN | What happens to an untagged frame on a trunk? | both
+Layer 3 switch | What does a layer 3 switch add? | both
+Port mirroring/SPAN | What is port mirroring used for? | both
+Power over Ethernet/PoE | What does Power over Ethernet provide and how can you add it? | both
+Spanning Tree/STP | What does the Spanning Tree Protocol prevent? | both
+Data link layer | What is the job of the data link layer? | explain
+LLC | What does the LLC sublayer do? | explain
+MAC sublayer/Media Access Control | What does the MAC sublayer do? | explain
+Flooding | When does a switch flood a frame? | explain
+Half-duplex | What is the difference between half duplex and full duplex? | explain
+Full-duplex | Why are there no collisions on a full-duplex link? | explain
+CSMA/CA | How does CSMA/CA differ from CSMA/CD? | explain
+Jam signal | What is a jam signal for? | explain
+Broadcast storm | What is a broadcast storm? | explain
+Tag/802.1Q | What does the 802.1Q tag carry? | explain
+Injector | When is a PoE injector needed? | explain
+Frame check/CRC | How is a damaged frame noticed? | explain
+MTU | What is the usual largest payload of an Ethernet frame? | explain
