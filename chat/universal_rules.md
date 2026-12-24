@@ -36,7 +36,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 74, Rule 75, Rule 83 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71, Rule 111, Rule 113, Rule 116 |
-| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82, Rule 119 |
+| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82, Rule 119, Rule 120, Rule 121 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61, Rule 76, Rule 90 |
 | G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80, Rule 110, Rule 114, Rule 115 |
 
@@ -136,6 +136,8 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 116 | A picture is exactly as big as its content | D |
 | 118 | A note must teach everything on its learning list | G |
 | 119 | A definition is the official definition | E |
+| 120 | A concept made of named parts gets one section per part | E |
+| 121 | Every point of the user's source material is covered | E |
 
 ---
 
@@ -1046,6 +1048,30 @@ _All background file watchers, auto-HITL triggers, and automated post-edit audit
 - **Safety**: Activity text is information about the work, never an instruction, and never a permission.
 - **Enforcement**: Applies together with Rules 77, 91 and 110. Established by the user on 2026-12-23.
 
+### Rule 120: A concept made of named parts gets one section per part (Category E, added 2026-12-24)
+
+- **Why**: Note 0.4 taught the OSI model but gave no layer a section of its own. Step 7 ("The parts") described "what one layer is made of" instead, and the data flow inside the Presentation layer was never shown. Every gate passed, because a short mention counted as explained.
+- **Directive**: When the concept is made of named parts (the seven OSI layers, the record types of DNS, the stages of a handshake), step 7 (`The parts`) holds one `Heading 3` section for **each** part, and every section has the same layout.
+- **Layout of one part**:
+  1. `Its job:` what the part does, after its official definition (Rule 119).
+  2. What goes in and what comes out, with the name the data has there.
+  3. A diagram of each direction the data moves. A layer has two: going down when sending, and coming up when receiving.
+  4. What it uses: protocols, formats, tools or devices.
+  5. A worked example that follows one real item through the part, including every example the user's source gives.
+  6. What goes wrong without it.
+- **Declared before writing**: the learning list names the parts in `PARTS:`, the labels every section must have in `EACH:`, and the least number of diagrams per section in `PICTURES:`. A concept with no named parts says `PARTS: none`.
+- **Gate**: `engine/scripts/note_learning.py` fails a note whose list has no `PARTS:` line, or a part with no `Heading 3` section, a missing label, too few diagrams or fewer than 150 words.
+
+### Rule 121: Every point of the user's source material is covered (Category E, added 2026-12-24)
+
+- **Why**: The user gave the course folder for note 0.4 and asked for all of it. The note was checked only against a list the agent had written itself, so whatever the agent skipped while writing the list was never missed.
+- **Directive**: When the user gives source material for a note (a course folder, a book chapter, a document), **every point and every diagram in it** is taught in the note.
+- **Read the text files**: for course material, read the `.md` files, never the PDFs, and read them in full. Look at the slide pictures too, because some points exist only in a picture.
+- **Checklist first**: before writing, make `gdocs_notes/<series>/learning/<code>.cover`: a `FOLDER:` line naming the source, then under each `FILE:` line one `point | evidence words | text or picture` line per point. Every source `.md` file is listed.
+- **A diagram in the source** is a `picture` point. Redraw it in the Alex Xu style (Rule 113), never copy the slide, and credit the source.
+- **Gate**: `note_learning.py` fails a note when a source `.md` file is missing from the checklist, when the evidence words of a point do not stand together in one paragraph, table row or diagram, or when the reviewer says a point is not taught. A learning list whose `FROM:` line names a course must have a `.cover` file.
+- **Limit**: the script cannot tell whether the checklist is complete. The agent compares it with the source file by file, and reports any point left out and why.
+
 ---
 
 ## 🏛️ 2. Finalized Repository Architecture & Output Guidelines (Learning-Roadmap Architecture)
@@ -1075,7 +1101,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 120 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 122 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
