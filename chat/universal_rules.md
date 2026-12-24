@@ -36,7 +36,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 74, Rule 75, Rule 83 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71, Rule 111, Rule 113, Rule 116 |
-| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82 |
+| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82, Rule 119 |
 | F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61, Rule 76, Rule 90 |
 | G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80, Rule 110, Rule 114, Rule 115 |
 
@@ -135,6 +135,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 115 | Every diagram is checked after drawing and before publishing | G |
 | 116 | A picture is exactly as big as its content | D |
 | 118 | A note must teach everything on its learning list | G |
+| 119 | A definition is the official definition | E |
 
 ---
 
@@ -1074,7 +1075,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 116 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 120 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
@@ -1572,3 +1573,17 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 - **Beginner review**: A second AI that did not write the note reads only the note and its pictures and answers every question (`note_learning.py packet`, then `record`). A changed note needs a new review.
 - **Gate**: `watch_rules_gate.py check --type concept` runs `engine/scripts/note_learning.py` and fails on a missing list, a missing or thin item, or a missing, stale or failed review.
 - **Limit**: The script cannot judge teaching quality or whether the list is complete. The reviewer judges the first; the user, reading the list, judges the second.
+
+### Rule 119: A definition is the official definition (Category E, added 2026-12-24)
+
+- **Directive (set by the user)**: When a note defines a concept, it gives the **official definition** first. After it comes an explanation of that official definition, and only then the plain teaching wording.
+- **Why**: Note 0.0.1 said "a network is mostly physical things you can touch plus software that uses them". That sentence may help a beginner picture it, but it is not a definition of a network.
+- **What counts as official**: the wording of a standards body or an official glossary for that subject, such as an IETF RFC, ISO/IEC, IEEE, ITU-T, W3C or NIST. When none defines the term, use the official documentation of the technology's owner and say so.
+- **Never invent or reshape it**: copy the wording word for word from the source page that was actually opened, keep it in quotation marks, name the document and section, and add it to References (Rule 7). A teaching simplification is never labelled or written as the definition.
+- **Format**, three paragraphs in this order:
+  1. `Official definition of <term> (<source, section>): "<exact wording>" [n]`
+  2. `That is, ...` (what each part of the official wording means, Rule 37)
+  3. `In simple words: ...` (the everyday picture)
+- **Where**: the start of step 4 (`The concept in detail`), for the concept in the title and for every other main concept the note teaches.
+- **Gate**: `watch_rules_gate.py check --type concept` fails a note with no official definition block, or a block without a quoted wording, a named source, a `That is,` paragraph and an `In simple words:` paragraph. The script cannot tell whether the source is real or the quote exact, so the agent checks each against the source page.
+- **Scope**: every new note, and all existing Networking notes (Rule 84).
