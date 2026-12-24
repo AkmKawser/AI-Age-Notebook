@@ -6665,3 +6665,13 @@ This file records the chronological session log of all user requests, architectu
 **Agentic log:** Added Rules 120 (one section per named part), 121 (every point of the user's source covered) and 122 (real-world photo per section), with checks in `note_learning.py` and tests. Rewrote step 7 of note 0.4 with a section for each of the seven layers, from all nine course MD files. Quality gate passed; a second AI reviewer passed all 154 entries after fixes. Uploaded as a new Google Doc (1K3ra23UqHnp_gYBtjIsT_pxufOkmdHxYGVFpqC0vL6g, 48 images), relinked it in the Master Outline, and moved the old copy through `.trash` to the Drive trash (it had no user edits or comments).
 
 **Agent response:** Reported the new link, what changed and what is still open: other notes have no learning list or `PARTS:` line; the local Master Outline `.docx` mirror was not re-exported; two sentences in 0.4 are still slightly unclear.
+
+## 2026-12-24 — Note 0.5 Network Devices and Topologies rewritten and published
+
+**User instruction:** "Yes, start with 0.0.4" (approval to apply the same treatment to the other networking notes, replacing their current text).
+
+**Agentic log:** 0.0.4 was already merged into 0.4, so work moved to old 0.0.5. Wrote note 0.5 with a section for each of 12 devices and 7 topologies, from the two course folders, with a real photo per section (70 pictures). `note_learning.py` now accepts more than one source folder in a cover file (test added); added a `graph` drawing kind to `note_md.py`, new icon rules, and a smaller photo size cap in `full_lib.py` so large notes upload. Quality gate passed; a second AI reviewer passed all 128 entries after four rounds of fixes. Uploaded as a new Google Doc (15c5f_Z8SLN3WcEsabikksyVvZlGPczagXLKx-qOXkWc), relinked it in the Master Outline, and moved the old 0.0.5 doc through `.trash` to the Drive trash (no user edits).
+
+**Agent response:** Reported the new link, the tool changes and the small icon points still open.
+
+---
