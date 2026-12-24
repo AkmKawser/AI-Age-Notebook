@@ -191,7 +191,7 @@ def presentation_arrows():
     out = layer_chart() + f'<rect x="224" y="147" width="647" height="62" rx="5" fill="none" stroke="#B5540A" stroke-width="4"/>'
     out += line([(244, 96), (244, 516)], "#D93025", 4) + head(244, 528, 0, 1, "#D93025", 9)
     out += line([(326, 528), (326, 108)], "#D93025", 4) + head(326, 96, 0, -1, "#D93025", 9)
-    out += text(120, 34, "Sending goes down", 17, 700, color="#D93025") + text(440, 34, "Receiving goes up", 17, 700, color="#D93025")
+    out += text(170, 34, "Sending goes down", 17, 700, color="#D93025") + text(400, 34, "Receiving goes up", 17, 700, color="#D93025")
     return out
 
 

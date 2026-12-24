@@ -6092,7 +6092,7 @@
    "title": "Layer 6, receiving: the same page on its way up",
    "data": [
     "Layer 5 > Decrypted > Expanded > Read as ASCII > HTML for Chrome",
-    "edges: hand up; unlock; full size; to letters"
+    "edges: unlock; full size; to letters; to Chrome"
    ]
   },
   {
@@ -6198,6 +6198,15 @@
   },
   {
    "note": "0.4",
+   "key": "p2",
+   "kind": "photo",
+   "title": "A real home router, a layer 3 device",
+   "data": [
+    "router"
+   ]
+  },
+  {
+   "note": "0.4",
    "key": "l2s",
    "kind": "down",
    "title": "Layer 2, sending: a packet becomes a frame",
@@ -6236,6 +6245,15 @@
   },
   {
    "note": "0.4",
+   "key": "p3",
+   "kind": "photo",
+   "title": "A real network switch, a layer 2 device",
+   "data": [
+    "switch"
+   ]
+  },
+  {
+   "note": "0.4",
    "key": "l1s",
    "kind": "down",
    "title": "Layer 1, sending: bits become a signal",
@@ -6252,6 +6270,33 @@
    "data": [
     "Signal arrives > Measure the signal > Bits to layer 2",
     "edges: read it; ones and zeros"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "p4",
+   "kind": "photo",
+   "title": "A real hub, a simple repeater",
+   "data": [
+    "hub"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "p5",
+   "kind": "photo",
+   "title": "A real fiber optic cable, which carries light",
+   "data": [
+    "fibre"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "p6",
+   "kind": "photo",
+   "title": "A real modem",
+   "data": [
+    "modem"
    ]
   },
   {
