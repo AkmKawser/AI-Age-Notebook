@@ -775,7 +775,7 @@ Remove secrets before sharing anything from a capture or a log. For example, run
   Wrong clock: Confusing order; Sync time first
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
   desc: Each row starts with the failure, followed by what you see and what to do. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, ping blocked shows as "host seems down", so the safe reaction is "try the real port". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
-Decryption failures have simple causes. That is, check them in this order.
+Decryption failures have simple causes, such as these two.
 A browser may use HTTP/3 over UDP, so a TCP filter can show nothing at all. That is, check which protocol was used.
 Some programs never export secrets. For example, you then need logging inside the program or a test proxy you control.
 A small test can stop secrets from being committed.
@@ -801,7 +801,7 @@ The first two asserts are the negative cases: neither a key file nor a capture m
 Change one thing and capture again, so that you know which change fixed it.
 Keep a short note of the working setup. For example, record the interface, the filter and the client you used.
 That note saves an hour next time. In other words, the setup is the hard part and the reading is easy.
-Database captures have clear signs too. That is, look for these.
+Database captures teach a few habits too.
 If you can read your database queries in a capture without keys, so can anyone on the path. That is, turn encryption on.
 Set a maximum time for queries. For example, a runaway query then stops by itself.
 A connection that drops during a write leaves doubt about the result. In other words, the write may or may not have happened.
@@ -920,7 +920,7 @@ ping is named after the sound of a sonar echo, and Wireshark was once called Eth
 |2017|OP_MSG introduced in version 3.6|MongoDB [12]|
 |2018|TLS 1.3 published|RFC 8446 [11]|
 |2022|HTTP/2 specification refreshed|RFC 9113 [10]|
-These tools are old and still central. In other words, learning them lasts for a career. Please verify dates in the tool histories before quoting them. For example, the same three commands appear in guides written decades apart.
+These tools are old and still central. In other words, learning them lasts for a career. For example, ping and traceroute appear in guides written decades apart.
 SSLKEYLOGFILE keeps the old word SSL, the name of the protocol before it was called TLS. That is, names outlive versions.
 The key log format began as a browser debugging aid.
 The word frame is used for the small units of HTTP/2. For example, each frame has a type and a stream number.
