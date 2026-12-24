@@ -46,6 +46,18 @@ Learn the words of routing policy. That is, they appear in every incident report
 BGP (border gateway protocol) is how autonomous systems exchange these announcements. For example, a company with two providers can use BGP to stay reachable if one fails.
 RPKI (resource public key infrastructure) lets an address holder sign which AS may originate a prefix. In other words, others can reject an origin that does not match.
 ## 4
+Official definition of Autonomous System (AS) (RFC 4271, section 1.1): "The classic definition of an Autonomous System is a set of routers under a single technical administration, using an interior gateway protocol (IGP) and common metrics to determine how to route packets within the AS, and using an inter-AS routing protocol to determine how to route packets to other ASes." [7]
+That is, it is a group of routers run by one organisation, with its own way of routing inside and a shared protocol for routing to the outside.
+In simple words: one country with its own road rules.
+Official definition of Border Gateway Protocol (BGP) (RFC 4271, section 1): "The Border Gateway Protocol (BGP) is an inter-Autonomous System routing protocol." [7]
+That is, it carries routing information between separately run networks, each called an autonomous system.
+In simple words: the agreement between countries about which roads cross the borders.
+Official definition of anycast (RFC 4786, section 2): "the practice of making a particular Service Address available in multiple, discrete, autonomous locations, such that datagrams sent are routed to one of several available locations." [8]
+That is, one address is offered from several separate places, and routing delivers you to one of them.
+In simple words: one emergency number answered by the nearest station.
+Official definition of Remote Direct Memory Access (RDMA) (RFC 5040, section 2.4): "A method of accessing memory on a remote system in which the local system specifies the remote location of the data to be transferred." [9]
+That is, one machine names the exact place in another machine's memory that it wants to move data from or to.
+In simple words: reaching straight into a named drawer in another office.
 In real life: engineers read public route collectors to see how the world sees their addresses during an incident [2].
 Why this matters so much: a routing mistake can take a service off the Internet although every server is healthy. That is, availability depends on routes you do not fully control.
 A network learns many routes to the same prefix and picks one by policy. In common implementations, the local preference set by the operator is compared first, then the length of the AS path, then other tie breaks. ==Policy comes before path length.== A network usually prefers routes from customers, who pay it, over peers, and peers over providers, whom it pays. When forwarding, the most specific prefix wins whatever the preference, so a /24 beats a /23 that covers it.
@@ -323,3 +335,6 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [4] Y. Rekhter, T. Li and S. Hares, RFC 4271, A Border Gateway Protocol 4, 2006.
 - [5] M. Lepinski and S. Kent, RFC 6480, An Infrastructure to Support Secure Internet Routing, 2012.
 - [6] J. Iyengar and M. Thomson, RFC 9000, QUIC, 2021.
+- [7] RFC 4271, https://www.rfc-editor.org/rfc/rfc4271
+- [8] RFC 4786, https://www.rfc-editor.org/rfc/rfc4786
+- [9] RFC 5040, https://www.rfc-editor.org/rfc/rfc5040

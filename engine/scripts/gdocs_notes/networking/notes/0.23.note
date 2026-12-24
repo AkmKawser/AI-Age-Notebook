@@ -76,6 +76,12 @@ TCP (Transmission Control Protocol) delivers a stream of bytes in order. For exa
 A window is how much the receiver is willing to accept. In other words, a shrinking window tells the sender to slow down.
 Keep buffer, window and backpressure apart, because settings mix them freely.
 ## 4
+Official definition of proxy (RFC 9110, section 3.7): "A "proxy" is a message-forwarding agent that is chosen by the client, usually via local configuration rules, to receive requests for some type(s) of absolute URI and attempt to satisfy those requests via translation through the HTTP interface." [7]
+That is, the client chooses it, sends requests to it, and it passes them on for the client. An absolute URI is a full web address.
+In simple words: an assistant you appoint to go and ask on your behalf.
+Official definition of gateway (reverse proxy) (RFC 9110, section 3.7): "A "gateway" (a.k.a. "reverse proxy") is an intermediary that acts as an origin server for the outbound connection but translates received requests and forwards them inbound to another server or servers." [7]
+That is, to the client it looks like the real server, while behind it other servers do the work.
+In simple words: the receptionist who passes each visitor to the right office.
 In real life: the proxy is a program that holds two connections, one to the client and one to the chosen server [2].
 Why this matters so much: this is the main tool for growing a service and keeping it available. Nearly every web design contains one.
 Reverse proxy is the name for a machine that stands in front of servers and acts for them. It receives the client's connection, then opens or reuses one to a server behind it. Those servers can stay on a private network.
@@ -626,3 +632,4 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [4] nginx documentation, ngx_http_proxy_module, proxy_buffering.
 - [5] RFC 9293, Transmission Control Protocol, 2022.
 - [6] RFC 5681, TCP Congestion Control, 2009.
+- [7] RFC 9110, https://www.rfc-editor.org/rfc/rfc9110

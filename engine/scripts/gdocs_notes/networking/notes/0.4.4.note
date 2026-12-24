@@ -42,6 +42,15 @@ A virtual IP is an address that no single machine owns for good. In other words,
 LACP (Link Aggregation Control Protocol) is the protocol two devices use to agree on a bond. For example, a server and a switch both run it.
 A priority is a number that ranks the members.
 ## 4
+Official definition of high availability (NIST CSRC glossary, from NIST SP 800-113): "A failover feature to ensure availability during device or component interruptions." [5]
+That is, failover means that a spare takes over when a part stops working.
+In simple words: a second engine that keeps the plane flying.
+Official definition of Virtual Router Redundancy Protocol (VRRP) (RFC 5798, abstract): "This memo defines the Virtual Router Redundancy Protocol (VRRP) for IPv4 and IPv6." [6]
+That is, the standard's own words only name the protocol and say it works for both IP versions; its purpose is router redundancy, meaning a spare router takes over.
+In simple words: two routers share one address, so the second can step in.
+Official definition of Bidirectional Forwarding Detection (BFD) (RFC 5880, abstract): "This document describes a protocol intended to detect faults in the bidirectional path between two forwarding engines, including interfaces, data link(s), and to the extent possible the forwarding engines themselves, with potentially very low latency." [7]
+That is, it finds out very quickly that the path between two forwarding devices has broken, in either direction.
+In simple words: a rapid heartbeat between neighbours.
 In real life: a router pair keeps the shared address in software, and only the active one answers for it at any moment [2].
 Why this matters so much: a network failure often looks like an application failure. Engineers can spend hours reading service logs while a cable or a gateway is the real cause.
 First, link aggregation joins several physical cables into one logical link. The system gets more total capacity and survives the loss of one cable.
@@ -325,3 +334,6 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [2] RFC 9568, Virtual Router Redundancy Protocol Version 3, 2024.
 - [3] RFC 5880, Bidirectional Forwarding Detection, 2010.
 - [4] keepalived documentation, keepalived.org.
+- [5] NIST CSRC glossary, https://csrc.nist.gov/glossary/term/high_availability
+- [6] RFC 5798, https://www.rfc-editor.org/rfc/rfc5798
+- [7] RFC 5880, https://www.rfc-editor.org/rfc/rfc5880

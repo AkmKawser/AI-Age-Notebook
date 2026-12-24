@@ -41,6 +41,15 @@ Learn the building blocks by name. That is, each is a kernel feature or a small 
 A namespace is the main idea: it has its own interfaces, addresses, routes and firewall rules. For example, a new one starts with only a loopback interface that is switched off.
 CNI stands for Container Network Interface (a standard for plugins that connect containers). In other words, Kubernetes asks a plugin to do the wiring.
 ## 4
+Official definition of network namespace (Linux manual page network_namespaces(7) (official documentation)): "Network namespaces provide isolation of the system resources associated with networking: network devices, IPv4 and IPv6 protocol stacks, IP routing tables, firewall rules, the /proc/net directory (which is a symbolic link to /proc/pid/net), the /sys/class/net directory, various files under /proc/sys/net, port numbers (sockets), and so on." [7]
+That is, each namespace has its own private copy of the network things, so two groups of programs do not see each other's.
+In simple words: separate flats in one house, each with its own letterbox.
+Official definition of container (NIST CSRC glossary, from NIST SP 800-190): "A method for packaging and securely running an application within an application virtualization environment." [8]
+That is, an application is packed with what it needs and run in its own walled space.
+In simple words: a lunch box that keeps each meal apart.
+Official definition of service mesh (istio.io, The Istio service mesh (official documentation)): "A service mesh is an infrastructure layer that gives applications capabilities like zero-trust security, observability, and advanced traffic management, without code changes." [9]
+That is, a layer beneath the applications adds security, visibility and traffic control, and the applications are not rewritten.
+In simple words: a helper beside every service that handles its calls.
 In real life: engineers inspect these parts with ip and nsenter when a container cannot reach the network [2].
 Why this matters so much: most "the app cannot connect" faults in containers are about which network the program is really in. That is, localhost inside a container means the container itself, not the host machine.
 The wiring works in steps. The runtime creates a network namespace for the container. It creates a veth pair, puts one end inside the namespace and names it eth0, and attaches the other end to a bridge on the host. It gives the inside end an address from a private range and sets the bridge address as the default gateway. ==The veth pair is the cable between the private world and the host.== For outside traffic, a NAT rule rewrites the private source address to the host address. The reply is translated back. For traffic coming in, you publish a port, and a rule forwards a host port to a container port.
@@ -331,3 +340,6 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [4] Kubernetes documentation, Services, Load Balancing and Networking.
 - [5] M. Mahalingam and others, RFC 7348, Virtual eXtensible Local Area Network (VXLAN), 2014.
 - [6] M. Lukša, Kubernetes in Action, 2nd edition, Manning.
+- [7] Linux manual page network_namespaces(7) (official documentation), https://man7.org/linux/man-pages/man7/network_namespaces.7.html
+- [8] NIST CSRC glossary, https://csrc.nist.gov/glossary/term/container
+- [9] istio.io, https://istio.io/latest/about/service-mesh/

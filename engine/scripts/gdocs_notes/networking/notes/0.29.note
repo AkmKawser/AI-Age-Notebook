@@ -146,6 +146,9 @@ HTTP/2 does not use the chunks of HTTP/1.1. For example, it sends the body in DA
 SSE (Server-Sent Events) is the short name used for this kind of stream.
 Read these words as layers: HTTP carries the chunks, and the chunks carry the event lines.
 ## 4
+Official definition of protocol analyzer (NIST CSRC glossary, from NIST SP 800-82r3): "A device or software application that enables the user to analyze the performance of network data so as to ensure that the network and its associated hardware/software are operating within network specifications." [22]
+That is, it is a tool for looking at network data to check that everything behaves as it should.
+In simple words: a stethoscope for the network.
 In real life: every developer and operator uses these tools when something cannot connect [1].
 Why this matters so much: a clear diagnosis takes minutes instead of hours. A team that cannot read a capture depends on luck. That is, these skills decide how long an outage lasts. Practise on a healthy system first.
 ping sends echo requests and reports whether replies come back and how long they took. A lack of reply may mean the host is down or that ICMP is filtered.
@@ -1173,3 +1176,4 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [19] MDN Web Docs, Using server-sent events.
 - [20] RFC 9112, HTTP/1.1, 2022.
 - [21] curl documentation, the no-buffer option.
+- [22] NIST CSRC glossary, https://csrc.nist.gov/glossary/term/protocol_analyzer

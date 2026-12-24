@@ -63,6 +63,12 @@ A connection is identified by five things: protocol, source address, source port
 The source is who sent a packet and the destination is who it is for. That is, translation changes one or both.
 CGNAT (carrier-grade NAT) means your provider translates a second time and shares one public address among many customers. It stops you from receiving connections from outside, even if your own router has a forwarding rule.
 ## 4
+Official definition of Network Address Translation (NAT) (RFC 2663, section 3): "Network Address Translation is a method by which IP addresses are mapped from one realm to another, in an attempt to provide transparent routing to hosts." [15]
+That is, addresses used on one side are changed into addresses used on the other side, and the machines are meant not to notice. A realm is one side with its own addresses.
+In simple words: a front desk that puts the building's address on every letter going out.
+Official definition of tunnelling (RFC 1983, glossary entry "tunnelling"): "Tunnelling refers to encapsulation of protocol A within protocol B, such that A treats B as though it were a datalink layer." [16]
+That is, one protocol is packed inside another, and the inner one behaves as if the outer one were just a wire.
+In simple words: a car carried through the mountain on a train.
 In real life: the router under your desk does this thousands of times a day. A cloud NAT gateway does the same job for servers in a private subnet [4].
 Why this matters so much: it decides who can start a conversation with whom. A design that forgets translation may fail only in production, where servers sit behind gateways. That is, the same code behaves differently on each side of a border.
 The private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 [2]. ==Private addresses may be reused everywhere because the public Internet never routes them.== This is why your laptop and a stranger's laptop can both be 192.168.1.10.
@@ -624,3 +630,5 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [12] ngrok documentation, ngrok.com/docs.
 - [13] Cloudflare Tunnel documentation, developers.cloudflare.com.
 - [14] RFC 4254, The Secure Shell Connection Protocol, 2006.
+- [15] RFC 2663, https://www.rfc-editor.org/rfc/rfc2663
+- [16] RFC 1983, https://www.rfc-editor.org/rfc/rfc1983

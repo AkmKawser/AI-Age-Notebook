@@ -46,6 +46,15 @@ Learn these words first, since every CDN dashboard uses them [2]. That is, they 
 A hit ratio is the share of requests answered at the edge. For example, a ratio of 90 percent means only one request in ten reaches the origin.
 A WAF is a filter that inspects web requests. In other words, it can block known bad patterns before they reach your application.
 ## 4
+Official definition of Content Delivery Network (CDN) (RFC 6707, section 1.1): "Network infrastructure in which the network elements cooperate at Layers 4 through 7 for more effective delivery of Content to User Agents." [8]
+That is, many machines work together, from the transport layer up, to get content to the user's program more efficiently.
+In simple words: copies of your files kept in shops near the customers.
+Official definition of anycast (RFC 4786, section 2): "the practice of making a particular Service Address available in multiple, discrete, autonomous locations, such that datagrams sent are routed to one of several available locations." [9]
+That is, one address is offered from several separate places, and routing delivers you to one of them.
+In simple words: one emergency number answered by the nearest station.
+Official definition of Distributed Denial-of-Service (DDoS) (NIST CSRC glossary, from NIST SP 1800-15): "A denial of service technique that uses numerous hosts to perform the attack." [10]
+That is, denial of service means stopping real users from being served, and here very many machines do the attacking together.
+In simple words: a huge crowd blocking a shop door so that customers cannot enter.
 In real life: a user opens a picture on a popular site, and it comes from a server in a nearby city, not from the company's main data centre [1].
 Why this matters so much: latency, cost and availability all change. A design without a plan for caching and attacks may fall on the day it becomes popular. That is, the edge is part of the system.
 A CDN sits in front of your origin. A user reaches a nearby edge, which answers from its cache when it can and fetches from the origin when it cannot [2].
@@ -357,3 +366,6 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [5] NIST and CISA guidance on understanding and responding to denial of service attacks.
 - [6] NGINX documentation, proxy_cache_lock and related cache settings.
 - [7] RFC 5861, HTTP Cache-Control Extensions for Stale Content, 2010.
+- [8] RFC 6707, https://www.rfc-editor.org/rfc/rfc6707
+- [9] RFC 4786, https://www.rfc-editor.org/rfc/rfc4786
+- [10] NIST CSRC glossary, https://csrc.nist.gov/glossary/term/distributed_denial_of_service

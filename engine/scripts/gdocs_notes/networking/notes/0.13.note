@@ -45,6 +45,9 @@ An SLO (service level objective) is the target that a team agrees to meet. For e
 Telemetry (measurements sent from a system) is the raw material. In other words, everything later depends on collecting the right signals.
 Keep these words apart. For example, a metric says how much, while a log says what happened and when.
 ## 4
+Official definition of observability (OpenTelemetry documentation, Observability primer (official documentation)): "Observability lets you understand a system from the outside by letting you ask questions about that system without knowing its inner workings." [7]
+That is, from what the system reports you can answer questions about it, without reading its insides.
+In simple words: a car dashboard that tells you what is wrong without opening the engine.
 In real life: most mature teams keep network configuration in version control and apply it with tools such as Ansible or Terraform [2].
 Why this matters so much: manual changes are a leading source of outages and they leave no reliable history. That is, the practice protects availability and saves time.
 Automation begins with a source of truth, a place that says what should exist: addresses, devices, links and rules. A program renders each device's configuration from that source, so nobody types it. Changes are made to the source, reviewed by a second person, tested and then applied in stages. ==The same input must always give the same configuration.== Good tools are idempotent (running twice has the same effect as once), so a repeated run is safe. A scheduled comparison between the intended and the real configuration finds drift, which is a hand change that was never recorded.
@@ -332,3 +335,4 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [4] C. Majors, L. Fong-Jones and G. Miranda, Observability Engineering, O'Reilly, 2022.
 - [5] J. Case and others, RFC 1157, A Simple Network Management Protocol, 1990.
 - [6] B. Claise, editor, RFC 3954, Cisco Systems NetFlow Services Export Version 9, 2004.
+- [7] OpenTelemetry documentation, https://opentelemetry.io/docs/concepts/observability-primer/

@@ -39,6 +39,12 @@ A MAC address can be changed by software. In other words, it names a card but do
 An EAP, or extensible authentication protocol, carries the login conversation. For example, it can carry a certificate check.
 A trusted port is one the administrator has marked as safe, such as the link to the real address server.
 ## 4
+Official definition of IEEE 802.1X (RFC 3580, section 1): "IEEE 802.1X [IEEE8021X] provides "network port authentication" for IEEE 802 [IEEE802] media, including Ethernet [IEEE8023], Token Ring and 802." [6]
+That is, a device must prove who it is before the network port lets it in. The quoted sentence goes on to name wireless as well.
+In simple words: showing your pass before the door opens.
+Official definition of RADIUS (RFC 2865, abstract): "This document describes a protocol for carrying authentication, authorization, and configuration information between a Network Access Server which desires to authenticate its links and a shared Authentication Server." [7]
+That is, the access device asks one central server who may enter, what they may do, and how to set them up.
+In simple words: the guard phoning the central office to check a pass.
 In real life: the switch keeps tables in memory that record which address and port belong together [3].
 Why this matters so much: most internal protocols were designed for trusted neighbours. Attackers who reach the local network exploit exactly that trust.
 First, 802.1X keeps a port closed to ordinary traffic. Only login messages pass until the device is approved.
@@ -319,3 +325,5 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [3] Cisco documentation, Configuring DHCP Snooping and Dynamic ARP Inspection.
 - [4] RFC 3579, RADIUS Support for Extensible Authentication Protocol, 2003.
 - [5] IEEE 802.1AE, Media Access Control Security.
+- [6] RFC 3580, https://www.rfc-editor.org/rfc/rfc3580
+- [7] RFC 2865, https://www.rfc-editor.org/rfc/rfc2865

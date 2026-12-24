@@ -46,6 +46,12 @@ Learn these words first, because every performance guide uses them [3]. That is,
 This method is called a sliding window: as confirmations arrive, the window moves forward over the stream and new bytes may be sent. The window means data sent but not yet confirmed. For example, with a window of 64 KB the sender may have that much in flight before it must wait.
 The name slow start is misleading. In other words, it starts small and then grows very fast.
 ## 4
+Official definition of flow control (RFC 793, section 1.5): "TCP provides a means for the receiver to govern the amount of data sent by the sender." [14]
+That is, the side that receives decides how much the other side may send.
+In simple words: the listener says slow down when the notes cannot be written fast enough.
+Official definition of TCP congestion control (RFC 5681, abstract): "This document defines TCP's four intertwined congestion control algorithms: slow start, congestion avoidance, fast retransmit, and fast recovery." [15]
+That is, the standard describes congestion control through the four methods that make it up, which work together.
+In simple words: drivers slowing down when the road gets crowded.
 In real life: your computer's kernel tracks every unconfirmed byte and resends it on its own, without your program knowing [1].
 Why this matters so much: it decides how fast your downloads, database calls and backups really are. A design that ignores it may buy a fast link and see a slow transfer. That is, distance and loss often matter more than bandwidth.
 The sender keeps a copy of data until it is acknowledged. It starts a timer, the retransmission timeout (how long to wait before sending again), based on measured round trip times and their variation [4]. If the timer expires, the data is sent again and the wait is doubled, called exponential backoff.
@@ -354,3 +360,5 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [11] RFC 3168, The Addition of Explicit Congestion Notification to IP, 2001.
 - [12] J. Gettys and K. Nichols, Bufferbloat: Dark Buffers in the Internet, ACM Queue, 2011.
 - [13] RFC 9002, QUIC Loss Detection and Congestion Control, 2021.
+- [14] RFC 793, https://www.rfc-editor.org/rfc/rfc793
+- [15] RFC 5681, https://www.rfc-editor.org/rfc/rfc5681

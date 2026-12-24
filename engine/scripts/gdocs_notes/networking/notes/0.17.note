@@ -75,6 +75,15 @@ TCP is a protocol that delivers bytes in order and repairs loss. In other words,
 UDP sends single messages with no promise of delivery. For example, a lost video packet is simply skipped.
 An interrupt is a signal from hardware that asks the processor for attention. For example, the card raises one when packets arrive.
 ## 4
+Official definition of socket (RFC 793, glossary): "An address which specifically includes a port identifier, that is, the concatenation of an Internet Address with a TCP port." [10]
+That is, a socket is an IP address and a port taken together.
+In simple words: building address plus flat number.
+Official definition of TCP (RFC 9293, section 2.2): "TCP provides a reliable, in-order, byte-stream service to applications." [11]
+That is, the application gets its bytes complete and in the order they were sent, as one continuous flow.
+In simple words: a pipe that loses nothing and mixes nothing up.
+Official definition of UDP (RFC 768, introduction): "This User Datagram Protocol (UDP) is defined to make available a datagram mode of packet-switched computer communication in the environment of an interconnected set of computer networks." [12]
+That is, UDP lets programs send separate datagrams across connected networks, each one on its own.
+In simple words: sending postcards without first making a call.
 In real life: a web server creates one listening socket, and the operating system hands it a new socket for every client that connects [1].
 Why this matters so much: the way a server waits decides how many users it can serve with the same machine. A design with one thread per connection behaves very differently from an event loop. That is, the waiting model is an architecture decision.
 Listening socket is the name for the one that only takes new callers. It never carries messages. Each time your program calls accept, the system returns a different one, the connection socket, which belongs to that single client.
@@ -629,3 +638,6 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [7] J. Axboe, Efficient IO with io_uring, 2019.
 - [8] RFC 9293, Transmission Control Protocol, 2022.
 - [9] Linux kernel documentation, NAPI.
+- [10] RFC 793, https://www.rfc-editor.org/rfc/rfc793
+- [11] RFC 9293, https://www.rfc-editor.org/rfc/rfc9293
+- [12] RFC 768, https://www.rfc-editor.org/rfc/rfc768

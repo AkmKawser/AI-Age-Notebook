@@ -44,6 +44,15 @@ Learn these words first, because every later protocol uses them [2]. That is, th
 Notice the difference between a protocol and a standard. A protocol is the rules themselves; a standard is the official written form of rules. For example, a team may invent a private protocol that is never a standard.
 Notice too that an RFC (Request for Comments) is the name of the Internet's published documents. In other words, the odd name hides very serious specifications.
 ## 4
+Official definition of protocol (RFC 1983, glossary entry "protocol"): "A formal description of message formats and the rules two computers must follow to exchange those messages." [8]
+That is, a protocol fixes two things: what a message looks like, and what each side does when it sends or receives one.
+In simple words: the agreed rules of a conversation between machines.
+Official definition of standard (NIST CSRC glossary, from NIST SP 800-175A): "A document that provides requirements, specifications, guidelines or characteristics that can be used consistently to ensure that materials, products, processes and services are fit for their purpose." [9]
+That is, a standard is a written document that different makers follow, so that what they build works as expected.
+In simple words: the rule book everyone agrees to build by.
+Official definition of packet switching (RFC 1983, glossary entry "packet switching"): "A communications paradigm in which packets (messages) are individually routed between hosts, with no previously established communication path." [8]
+That is, each packet finds its own way, and no line is reserved for the conversation before it starts.
+In simple words: a letter is cut into postcards, and every postcard travels by itself.
 In real life: the rules live in documents, and they are carried out by software in your operating system, browser and router. You can read a specification on a website and watch its messages with a packet tool.
 Why this matters so much: every system you design is a set of conversations. If you know the rules of each conversation, you know what can go wrong, what it costs and what you may change [2]. That is, protocols are the grammar of system design.
 A protocol defines ==three things: the format of the messages, the order in which they are exchanged and the action to take when each one arrives or fails to arrive==.
@@ -319,3 +328,5 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [5] IEEE 802 standards for local and metropolitan networks.
 - [6] RFC 9000, QUIC: A UDP-Based Multiplexed and Secure Transport, 2021.
 - [7] V. Cerf and R. Kahn, A Protocol for Packet Network Intercommunication, IEEE Transactions on Communications, 1974.
+- [8] RFC 1983, https://www.rfc-editor.org/rfc/rfc1983
+- [9] NIST CSRC glossary, https://csrc.nist.gov/glossary/term/standard

@@ -42,6 +42,15 @@ Binary is counting with only two digits. Each place is worth twice the place to 
 For example, 192 is 128 plus 64, so it is written 11000000. That is, adding the values of the places with a 1 gives the number.
 An octet can therefore hold 0 to 255. In other words, a number such as 300 can never appear in an IPv4 address.
 ## 4
+Official definition of subnet (RFC 950, appendix III, entry "Subnet"): "One or more physical networks forming a subset of an Internet network." [10]
+That is, a bigger network is divided, and each part is a subnet.
+In simple words: one street inside a town.
+Official definition of address mask (subnet mask) (RFC 1983, glossary entry "address mask"): "A bit mask used to identify which bits in an IP address correspond to the network and subnet portions of the address." [11]
+That is, the mask marks which part of an address names the network and subnet. The rest names the host.
+In simple words: a ruler laid over the address that shows where the street name ends.
+Official definition of Classless Inter-domain Routing (CIDR) (RFC 1983, glossary entry "Classless Inter-domain Routing (CIDR)"): "A proposal, set forth in RFC 1519, to allocate IP addresses so as to allow the addresses to be aggregated when advertised as routes." [11]
+That is, addresses are handed out in blocks that can be announced as one route. The glossary still calls it a proposal; it has long been in normal use.
+In simple words: give out neighbouring addresses together, so that one signpost covers them all.
 In real life: your laptop normally receives its address, mask and gateway automatically from the router. You can see them in the network settings or with a command such as ipconfig or ip addr [1].
 Why this matters so much: every virtual network, firewall rule and route in your system is written as address blocks. A wrong prefix can expose a service or cut two parts of the system off from each other. That is, a single digit after the slash has large effects.
 An IPv4 address is 32 bits long, so there are about 4.3 billion possible addresses [3]. People write it as four decimal numbers separated by dots, one for each octet.
@@ -352,3 +361,5 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [7] RFC 3021, Using 31-Bit Prefixes on IPv4 Point-to-Point Links, 2000.
 - [8] RFC 6598, IANA-Reserved IPv4 Prefix for Shared Address Space, 2012.
 - [9] RFC 950, Internet Standard Subnetting Procedure, 1985.
+- [10] RFC 950, https://www.rfc-editor.org/rfc/rfc950
+- [11] RFC 1983, https://www.rfc-editor.org/rfc/rfc1983

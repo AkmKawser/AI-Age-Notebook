@@ -44,6 +44,12 @@ Learn these words first, because connection tools print them [2]. That is, you w
 A connection is named by four values: source address, source port, destination address and destination port. For example, one server port 443 can serve many clients at once because their addresses or ports differ.
 A stream means a sequence of bytes with no built-in message boundaries. In other words, the application must mark where a message ends.
 ## 4
+Official definition of TCP (RFC 9293, section 2.2): "TCP provides a reliable, in-order, byte-stream service to applications." [9]
+That is, the application gets its bytes complete and in the order they were sent, as one continuous flow.
+In simple words: a pipe that loses nothing and mixes nothing up.
+Official definition of port number (RFC 9293, section 2.2): "TCP uses port numbers to identify application services and to multiplex distinct flows between hosts." [9]
+That is, the number says which service the data is for, and keeps many conversations between the same two machines apart.
+In simple words: the flat number at one street address.
 In real life: your browser asks the operating system to connect, and the kernel sends the opening packets before your program sends a single byte [1].
 Why this matters so much: most web traffic, databases and APIs run over TCP. The cost of opening connections and the limits on them shape performance. That is, a design that opens a new connection for every request pays for it again and again.
 A port number is 16 bits. Well known services use numbers below 1024, and a client usually gets a temporary port from a higher range [3].
@@ -360,3 +366,4 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [6] RFC 4987, TCP SYN Flooding Attacks and Common Mitigations, 2007.
 - [7] RFC 896, Congestion Control in IP/TCP Internetworks, 1984.
 - [8] RFC 7413, TCP Fast Open, 2014.
+- [9] RFC 9293, https://www.rfc-editor.org/rfc/rfc9293

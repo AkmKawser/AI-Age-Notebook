@@ -48,6 +48,15 @@ A trust store is the list of authorities your system already trusts. For example
 A chain of trust is a row of certificates in which each one is signed by the next. For example, your certificate, then an intermediate, then a root.
 Encryption with a shared key is called symmetric, and it is fast. The key pair method is asymmetric and slower, so it is used at the start.
 ## 4
+Official definition of TLS (RFC 8446, abstract): "TLS allows client/server applications to communicate over the Internet in a way that is designed to prevent eavesdropping, tampering, and message forgery." [12]
+That is, it protects against three things: someone listening, someone changing the message, and someone faking one.
+In simple words: a sealed, signed envelope for the conversation.
+Official definition of public key certificate (RFC 5280, section 3.1): "public key certificates, which are data structures that bind public key values to subjects." [13]
+That is, a certificate ties a public key to the name of its owner.
+In simple words: an identity card for a key.
+Official definition of certificate authority (CA) (NIST CSRC glossary, from NIST SP 1800-16): "A trusted entity that issues and revokes public key certificates." [14]
+That is, it hands certificates out and can cancel them, and others trust its word.
+In simple words: the passport office for keys.
 In real life: the server keeps its private key in a protected file or in special hardware, and never sends it [2].
 Why this matters so much: logins, payments and private messages all rest on this step. A mistake here undoes every other defence.
 First, the client opens the handshake. It lists the methods it supports, sends a random part of a key exchange and names the site it wants.
@@ -461,3 +470,6 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [9] RFC 6066, TLS Extensions, including Server Name Indication, 2011.
 - [10] Mozilla, Server Side TLS recommendations.
 - [11] RFC 9162, Certificate Transparency Version 2.0, 2021.
+- [12] RFC 8446, https://www.rfc-editor.org/rfc/rfc8446
+- [13] RFC 5280, https://www.rfc-editor.org/rfc/rfc5280
+- [14] NIST CSRC glossary, https://csrc.nist.gov/glossary/term/certificate_authority

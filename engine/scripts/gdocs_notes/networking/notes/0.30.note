@@ -49,6 +49,12 @@ Learn these words first, since incident reports use them [1]. That is, they stru
 A hypothesis should be something a test can disprove. For example, "DNS is broken" becomes "this name returns no address from our resolver".
 The last three words in the table belong to the long case in section 9, where a quiet connection is lost.
 ## 4
+Official definition of ping (RFC 2151, section 3.2): "Ping, reportedly an acronym for the Packet Internetwork Groper, is one of the most widely available tools bundled with TCP/IP software packages." [13]
+That is, ping is a small tool that comes with almost every system that speaks TCP/IP. It is used to test whether another host answers.
+In simple words: knocking on a door to see whether someone is home.
+Official definition of traceroute (RFC 2151, section 3.4): "Traceroute is another common TCP/IP tool, this one allowing users to learn about the route that packets take from their local host to a remote host." [13]
+That is, it shows the stops between your machine and the far one.
+In simple words: a list of the stations your train passes.
 In real life: an engineer on call follows a written sequence so that nothing obvious is missed at three in the morning [1].
 Why this matters so much: downtime costs money and trust. A team without a method repeats the same mistakes. That is, the method is as important as the tools.
 Here is the whole method in one picture. That is, the paragraphs after it explain it row by row.
@@ -430,3 +436,4 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [10] PostgreSQL documentation, libpq, database connection control functions.
 - [11] PostgreSQL documentation, server configuration, TCP settings.
 - [12] Linux manual page, tcp(7).
+- [13] RFC 2151, https://www.rfc-editor.org/rfc/rfc2151

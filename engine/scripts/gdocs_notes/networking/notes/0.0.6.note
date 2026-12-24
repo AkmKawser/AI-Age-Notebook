@@ -44,6 +44,15 @@ Learn these words first, since each one appears in every link layer diagram [2].
 A bit is the smallest piece of data, a 0 or a 1. A byte is eight bits. That is, a 48-bit address is six bytes long.
 Hexadecimal is a way of writing numbers with 16 symbols, 0 to 9 and a to f. For example, two hex digits write one byte.
 ## 4
+Official definition of data link layer (RFC 1208, glossary entry "Data Link Layer"): "The OSI layer that is responsible for data transfer across a single physical connection, or series of bridged connections, between two Network entities." [10]
+That is, its reach is one link, or several links joined by bridges. Going further is the work of the network layer above.
+In simple words: the delivery inside one neighbourhood.
+Official definition of MAC address (RFC 1983, glossary entry "MAC address"): "The hardware address of a device connected to a shared media." [11]
+That is, the address belongs to the hardware, and it is used where several devices share the same medium.
+In simple words: the name tag of one network card.
+Official definition of virtual local area network (VLAN) (NIST CSRC glossary, from NIST SP 1800-15): "A broadcast domain that is partitioned and isolated within a network at the data link layer." [12]
+That is, a broadcast domain is the group of devices that hear each other's broadcasts, and a VLAN cuts one network into separate groups of that kind.
+In simple words: separate rooms built inside one hall with the same switches.
 In real life: a MAC address is stored in the network card and can often be overridden by software. A frame exists only briefly, as signals on a cable or radio, and in the buffers of cards and switches [3].
 Why this matters so much: every request in your system crosses at least one local network. Inside a data centre, servers talk to each other over switches, so a loop or a full table can stop a whole service. That is, a fault at this level looks like everything failing together.
 ==A switch forwards by destination MAC address.== ==It learns by source MAC address.== In other words, it reads who the frame is from to update its table, and who it is for to choose a port.
@@ -325,3 +334,6 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [7] R. Metcalfe and D. Boggs, Ethernet: Distributed Packet Switching for Local Computer Networks, Communications of the ACM, 1976.
 - [8] RFC 7348, Virtual eXtensible Local Area Network (VXLAN), 2014.
 - [9] IEEE 802.1Q, Standard for Bridges and Bridged Networks.
+- [10] RFC 1208, https://www.rfc-editor.org/rfc/rfc1208
+- [11] RFC 1983, https://www.rfc-editor.org/rfc/rfc1983
+- [12] NIST CSRC glossary, https://csrc.nist.gov/glossary/term/virtual_local_area_network

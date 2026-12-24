@@ -46,6 +46,15 @@ MTU means maximum transmission unit. It counts the whole IP packet, including it
 MSS means maximum segment size. In other words, it is the data part TCP sends, which leaves room for the IP and TCP headers.
 A flag is a single bit that switches a behaviour on or off. For example, the DF bit tells routers not to cut the packet.
 ## 4
+Official definition of datagram (RFC 1983, glossary entry "datagram"): "A self-contained, independent entity of data carrying sufficient information to be routed from the source to the destination computer without reliance on earlier exchanges between this source and destination computer and the transporting network." [14]
+That is, every datagram carries everything needed to deliver it, and the network does not have to remember earlier ones.
+In simple words: a postcard with the full address written on it.
+Official definition of Time to Live (TTL) (RFC 791, section 3.1): "This field indicates the maximum time the datagram is allowed to remain in the internet system." [15]
+That is, it is a limit on the packet's life. In practice each router lowers the number by at least one.
+In simple words: a countdown that stops a lost packet from circling for ever.
+Official definition of maximum transmission unit (MTU) (RFC 8200, section 2, entry "link MTU"): "the maximum transmission unit, i.e., maximum packet size in octets, that can be conveyed over a link." [16]
+That is, it is the size of the biggest packet one link can carry, counted in bytes.
+In simple words: the height limit of a tunnel.
 In real life: every packet your browser sends carries these fields, and the operating system fills them in without asking you [1].
 Why this matters so much: a tunnel adds bytes, so the usable size shrinks. If the sender does not learn of it, large transfers stall while small messages work. That is, the fault depends on size, which is why it is so confusing.
 The IPv4 header is usually 20 bytes and can grow to 60 with options [3]. ==The smallest IPv4 header is 20 bytes.== It contains the version, the header length, a traffic class byte and the total length. Next come an identification number, flags and a fragment offset. It ends with the TTL, protocol number, checksum and both addresses.
@@ -344,3 +353,6 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [11] RFC 8900, IP Fragmentation Considered Fragile, 2020.
 - [12] RFC 7348, Virtual eXtensible Local Area Network (VXLAN), 2014.
 - [13] RFC 8200, Internet Protocol, Version 6 Specification, 2017.
+- [14] RFC 1983, https://www.rfc-editor.org/rfc/rfc1983
+- [15] RFC 791, https://www.rfc-editor.org/rfc/rfc791
+- [16] RFC 8200, https://www.rfc-editor.org/rfc/rfc8200

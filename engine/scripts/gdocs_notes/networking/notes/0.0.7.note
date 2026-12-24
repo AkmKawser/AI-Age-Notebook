@@ -46,6 +46,12 @@ A radio frequency is how many times per second a wave repeats. One gigahertz is 
 Higher frequencies can carry more data, but they pass through walls less well. That is, speed and reach pull in opposite directions.
 Latency means the delay before data arrives. Throughput means how much data arrives per second. In other words, one is about waiting and the other about volume.
 ## 4
+Official definition of wireless local area network (WLAN) (NIST CSRC glossary, from NIST SP 800-121): "A group of wireless access points and associated infrastructure within a limited geographic area, such as an office building or building campus, that is capable of radio communications." [7]
+That is, it is made of access points and the equipment behind them, it covers a limited area, and it talks by radio.
+In simple words: a local network you join without a cable.
+Official definition of Wi-Fi (NIST CSRC glossary, from NISTIR 7250): "a generic term that refers to a wireless local area network that observes the IEEE 802.11 protocol." [8]
+That is, Wi-Fi is the everyday name for a wireless local network that follows the IEEE 802.11 rules.
+In simple words: the wireless network in your home or office.
 In real life: the access point on your ceiling is a small computer with two or more radios, an Ethernet socket and antennas. A mobile base station is a cabinet of radio equipment connected to panel antennas on a mast and to the operator's network by fibre or microwave [1].
 Why this matters so much: most users of your system arrive over a wireless link. Their delay changes, their packets get lost and their address can change in the middle of a session. That is, software that assumes a steady wired link will behave badly for real people.
 Start with Wi-Fi, the common name for the IEEE 802.11 family [3]. In the usual mode, devices called stations connect to an access point. The access point is a bridge between the radio side and the wired side. It works at the data link layer, so stations on it can be on the same local network as wired machines.
@@ -366,3 +372,5 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [4] 3GPP, technical specifications, https://www.3gpp.org.
 - [5] 3GPP TS 23.501, System architecture for the 5G System.
 - [6] Wi-Fi Alliance, WPA3 Specification.
+- [7] NIST CSRC glossary, https://csrc.nist.gov/glossary/term/wireless_local_area_network
+- [8] NIST CSRC glossary, https://csrc.nist.gov/glossary/term/wi_fi

@@ -79,6 +79,15 @@ The database side adds a few more words [8] [10]. That is, settings files use th
 The mask after the slash says how many leading bits are fixed. For example, /24 covers 256 addresses.
 Read these lists as answers to one question: who may knock on this door, and from where?
 ## 4
+Official definition of firewall (RFC 2979, section 1): "A "firewall" is an agent which screens network traffic in some way, blocking traffic it believes to be inappropriate, dangerous, or both." [12]
+That is, it examines traffic and stops what it judges unwanted or harmful.
+In simple words: a guard at the gate with a list.
+Official definition of virtual private network (VPN) (RFC 2764, section 1.0): "a VPN is simply defined as the 'emulation of a private Wide Area Network (WAN) facility using IP facilities' (including the public Internet, or private IP backbones)." [13]
+That is, ordinary IP networks, even the public Internet, are made to behave like your own private long-distance network.
+In simple words: a private corridor built through a public building.
+Official definition of zero trust (NIST CSRC glossary, from NIST SP 800-207): "A collection of concepts and ideas designed to minimize uncertainty in enforcing accurate, least privilege per-request access decisions in information systems and services in the face of a network viewed as compromised." [14]
+That is, assume the network may already be broken into, and decide on every single request with the smallest rights needed.
+In simple words: check the pass at every door, not only at the entrance.
 In real life: your home router blocks unsolicited incoming connections, your laptop has its own firewall and a cloud server has security rules [1].
 Why this matters so much: most intrusions start through something that was reachable and should not have been. A design that skips segmentation makes one mistake into a full breach. That is, network rules limit the blast radius.
 Firewall is the name for a filter between two networks, or in front of one machine. It compares every packet with a list of rules about addresses, ports and protocol, and then lets it pass or drops it.
@@ -607,3 +616,6 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [9] Linux manual, bind(2).
 - [10] Cloud provider documentation, VPC security groups.
 - [11] Redis documentation, Security.
+- [12] RFC 2979, https://www.rfc-editor.org/rfc/rfc2979
+- [13] RFC 2764, https://www.rfc-editor.org/rfc/rfc2764
+- [14] NIST CSRC glossary, https://csrc.nist.gov/glossary/term/zero_trust

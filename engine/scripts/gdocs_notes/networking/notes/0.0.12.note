@@ -45,6 +45,9 @@ Learn these words first, since IPv6 documents use them [2]. That is, they unlock
 Hexadecimal uses the digits 0 to 9 and the letters a to f, so one digit holds four bits. For example, a 16-bit group is written as four hex digits.
 Multicast means sending to all members of a group. In other words, only those who joined the group need to listen, unlike broadcast which disturbs everyone.
 ## 4
+Official definition of IPv6 (RFC 8200, section 1): "IP version 6 (IPv6) is a new version of the Internet Protocol (IP), designed as the successor to IP version 4 (IPv4) [RFC791]." [17]
+That is, it is the next version of IP, made to take over from IPv4.
+In simple words: the new, much bigger address system of the Internet.
 In real life: your laptop probably has a link-local address right now, beginning with fe80, even if your provider offers no public IPv6 [1].
 Why this matters so much: more users and more clouds now reach services over IPv6. A service that works only on IPv4 may be slow or unreachable for some of them. That is, supporting both is now part of ordinary design.
 An IPv6 address is 128 bits, written as eight groups of four hex digits separated by colons [3]. Two rules shorten it. Leading zeros in a group may be dropped, and one run of all-zero groups may be replaced by two colons. So 2001:0db8:0000:0000:0000:ff00:0042:8329 becomes 2001:db8::ff00:42:8329. ==The double colon may be used only once in an address.== Otherwise a reader could not know how many groups it hides.
@@ -341,3 +344,4 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [14] RFC 6105, IPv6 Router Advertisement Guard, 2011.
 - [15] RFC 6146 and RFC 6147, Stateful NAT64 and DNS64, 2011.
 - [16] RFC 6877, 464XLAT, 2013.
+- [17] RFC 8200, https://www.rfc-editor.org/rfc/rfc8200

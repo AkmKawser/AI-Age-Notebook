@@ -42,6 +42,12 @@ The 99th percentile is the time that 99 of 100 requests beat. In other words, it
 ECN (Explicit Congestion Notification) lets a switch mark a packet instead of dropping it [3].
 Incast means many replies converging on one port. Each of these words describes a queue, a delay or a way to avoid them.
 ## 4
+Official definition of Data Center TCP (DCTCP) (RFC 8257, abstract): "This Informational RFC describes Data Center TCP (DCTCP): a TCP congestion control scheme for data-center traffic." [7]
+That is, it is a version of TCP's traffic control made for the inside of data centres.
+In simple words: special traffic rules for a short, very fast private road.
+Official definition of Remote Direct Memory Access (RDMA) (RFC 5040, section 2.4): "A method of accessing memory on a remote system in which the local system specifies the remote location of the data to be transferred." [8]
+That is, one machine names the exact place in another machine's memory that it wants to move data from or to.
+In simple words: reaching straight into a named drawer in another office.
 In real life: the switch keeps a shared queue memory, and when many replies arrive together it overflows [1].
 Why this matters so much: large services are limited by their slowest paths. A transport that causes rare long stalls limits how far a request can fan out.
 First, TCP treats a lost packet as a sign of congestion and slows down sharply. If the lost packet is the last of a small reply, it may wait for a timer.
@@ -322,3 +328,5 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [4] InfiniBand Trade Association, RoCE specification.
 - [5] RFC 8257, Data Center TCP, 2017.
 - [6] Dean and Barroso, The Tail at Scale, Communications of the ACM, 2013.
+- [7] RFC 8257, https://www.rfc-editor.org/rfc/rfc8257
+- [8] RFC 5040, https://www.rfc-editor.org/rfc/rfc5040

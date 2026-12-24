@@ -44,6 +44,18 @@ A broadcast is a frame sent to every device on the local network. For example, a
 TTL means time to live. In other words, it is a counter that each router lowers by one, so that a lost packet cannot circle for ever.
 A lease is a loan with an end date. That is, the address is yours only until the time runs out or is renewed.
 ## 4
+Official definition of DHCP (RFC 2131, abstract): "The Dynamic Host Configuration Protocol (DHCP) provides a framework for passing configuration information to hosts on a TCPIP network." [9]
+That is, it is the agreed way for a machine to be told its settings, such as its address.
+In simple words: the reception desk that gives each new device its room number.
+Official definition of Address Resolution Protocol (ARP) (RFC 826, abstract): "Presented here is a protocol that allows dynamic distribution of the information needed to build tables to translate an address A in protocol P's address space into a 48.bit Ethernet address." [10]
+That is, ARP lets machines learn, while they run, which Ethernet address belongs to a given protocol address such as an IP address.
+In simple words: asking the room who has this IP address, and writing down the answer.
+Official definition of ping (RFC 2151, section 3.2): "Ping, reportedly an acronym for the Packet Internetwork Groper, is one of the most widely available tools bundled with TCP/IP software packages." [11]
+That is, ping is a small tool that comes with almost every system that speaks TCP/IP. It is used to test whether another host answers.
+In simple words: knocking on a door to see whether someone is home.
+Official definition of traceroute (RFC 2151, section 3.4): "Traceroute is another common TCP/IP tool, this one allowing users to learn about the route that packets take from their local host to a remote host." [11]
+That is, it shows the stops between your machine and the far one.
+In simple words: a list of the stations your train passes.
 In real life: your phone does all of this within a second or two of joining Wi-Fi, without showing anything. You can watch it with a packet capture tool such as Wireshark on your own network [1].
 Why this matters so much: most "the network is down" problems are really one of these four helpers failing. If you can name which one, you can fix it. That is, each helper leaves its own trace.
 DHCP works in four messages, often called DORA. The client broadcasts a Discover. A server replies with an Offer of an address. The client broadcasts a Request for that offer. The server sends an Acknowledgement [3]. ==DHCP has four steps: Discover, Offer, Request and Acknowledge.== The request is broadcast so that other servers learn their offer was not chosen.
@@ -360,3 +372,6 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [6] RFC 792, Internet Control Message Protocol, 1981.
 - [7] RFC 5227, IPv4 Address Conflict Detection, 2008.
 - [8] RFC 5798, Virtual Router Redundancy Protocol (VRRP) Version 3, 2010.
+- [9] RFC 2131, https://www.rfc-editor.org/rfc/rfc2131
+- [10] RFC 826, https://www.rfc-editor.org/rfc/rfc826
+- [11] RFC 2151, https://www.rfc-editor.org/rfc/rfc2151

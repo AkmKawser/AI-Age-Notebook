@@ -36,6 +36,15 @@ Learn these words first, since every later step uses them [1] [2]. That is, they
 A stateless server keeps nothing about you between requests. In other words, any copy of the server can answer the next one.
 A stateful server remembers something, here your open connection. For example, only the server that holds your socket (the open end of your connection) can write to it.
 ## 4
+Official definition of WebSocket Protocol (RFC 6455, abstract): "The WebSocket Protocol enables two-way communication between a client running untrusted code in a controlled environment to a remote host that has opted-in to communications from that code." [6]
+That is, both sides can send, and the server must first agree to talk. The controlled environment is usually a web browser.
+In simple words: a phone call instead of a series of letters.
+Official definition of server-sent events (WHATWG HTML standard, section 9.2): "To enable servers to push data to web pages over HTTP or using dedicated server-push protocols, this specification introduces the EventSource interface." [7]
+That is, the page opens an EventSource, and the server can then push data to it.
+In simple words: a news ticker the server keeps feeding.
+Official definition of gRPC (grpc.io, Introduction to gRPC (official documentation)): "In gRPC, a client application can directly call a method on a server application on a different machine as if it were a local object, making it easier for you to create distributed applications and services." [8]
+That is, calling a function on another machine looks in your code like calling one of your own.
+In simple words: asking a colleague in another building as if they sat next to you.
 In real life: the open connection is a small block of memory and an open network socket inside a server program [1].
 Why this matters so much: the choice of transport decides how many users one server can hold, and how you scale beyond one server.
 First, long polling uses ordinary HTTP. The client asks, and the server holds the question until it has an answer or a time limit passes. Then the client asks again. It works almost everywhere, but every message pays for a new request.
@@ -318,3 +327,6 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [3] gRPC documentation, gRPC over HTTP/2.
 - [4] Redis documentation, Pub/Sub.
 - [5] W3C, WebTransport specification.
+- [6] RFC 6455, https://www.rfc-editor.org/rfc/rfc6455
+- [7] WHATWG HTML standard, https://html.spec.whatwg.org/multipage/server-sent-events.html
+- [8] grpc.io, https://grpc.io/docs/what-is-grpc/introduction/

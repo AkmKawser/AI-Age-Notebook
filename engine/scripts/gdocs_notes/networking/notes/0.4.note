@@ -47,6 +47,12 @@ Learn these words first, because the rest of the topic is built from them [2]. T
 A service and a protocol are easy to confuse. A service is what a layer does for the layer above; a protocol is how two machines talk at the same level. For example, TCP offers the service of an ordered byte stream, and the TCP protocol is the set of messages that achieve it.
 A socket is the doorway your program uses. In other words, you write to the socket and the layers below do the rest.
 ## 4
+Official definition of OSI Reference Model (RFC 1983, glossary entry "OSI Reference Model"): "A seven-layer structure designed to describe computer network architectures and the way that data passes through them." [11]
+That is, it is a way of describing networks in seven levels. It is not itself a program or a piece of equipment.
+In simple words: a seven-floor map that shows which job is done where.
+Official definition of encapsulation (RFC 1208, glossary entry "encapsulation"): "The technique used by layered protocols in which a layer adds header information to the protocol data unit (PDU) from the layer above." [12]
+That is, each layer takes what the layer above handed down and puts its own header on it. A PDU is the unit of data of one layer.
+In simple words: an envelope goes inside a bigger envelope at every step down.
 In real life: the layers are carried out by real things. Your browser does the top job. The operating system (the software that runs the computer) does the middle jobs, and the network card with its cable or radio does the bottom ones [3].
 Why this matters so much: every design diagram hides layers inside its arrows. If you know which layer a part works at, you know what it can see and what it cannot. That is, ==a part that reads only addresses can never choose a server by the page you asked for==.
 The picture below is the one to remember. It shows the seven OSI layers from top to bottom, with the name of the data, the protocols, the TCP/IP level and the devices beside each.
@@ -570,3 +576,5 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [8] V. Cerf and R. Kahn, A Protocol for Packet Network Intercommunication, IEEE Transactions on Communications, 1974.
 - [9] J. Postel, RFC 768, User Datagram Protocol, 1980.
 - [10] Instructor Alton, Introduction to Computer Networks for Non-Techies, Udemy, section 7, The OSI Model.
+- [11] RFC 1983, https://www.rfc-editor.org/rfc/rfc1983
+- [12] RFC 1208, https://www.rfc-editor.org/rfc/rfc1208

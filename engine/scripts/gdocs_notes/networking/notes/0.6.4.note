@@ -41,6 +41,12 @@ A candidate is one possible address where a side might be reached. For example, 
 SIP (Session Initiation Protocol) is a signalling language used by telephone systems [2]. In other words, it rings, answers and hangs up.
 Learn which of these your own code must handle.
 ## 4
+Official definition of WebRTC (RFC 8825, section 1): "This memo uses the term "WebRTC" (note the case used) to refer to the overall effort consisting of both IETF and W3C efforts." [6]
+That is, the name covers the whole body of work by two standards groups, not one single protocol.
+In simple words: the set of standards that lets browsers talk to each other live.
+Official definition of SIP (RFC 3261, section 2): "SIP is an application-layer control protocol that can establish, modify, and terminate multimedia sessions (conferences) such as Internet telephony calls." [7]
+That is, it starts a call, changes it and ends it. It does not carry the voice itself.
+In simple words: the dialling and hanging up of an Internet call.
 In real life: the browser does the media work itself, in software, while your server only helps the two sides meet [4].
 Why this matters so much: live media breaks the habits you learned from web requests. It also has real server costs that appear only when direct connections fail.
 First, the two sides exchange descriptions through a signalling server. Each description lists codecs, security details and possible addresses. WebRTC does not fix how this exchange happens, so you choose, often a WebSocket.
@@ -315,3 +321,5 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [3] RFC 8445, Interactive Connectivity Establishment, 2018.
 - [4] W3C, WebRTC: Real-Time Communication in Browsers, 2021.
 - [5] ITU-T Recommendation G.114, One-way transmission time.
+- [6] RFC 8825, https://www.rfc-editor.org/rfc/rfc8825
+- [7] RFC 3261, https://www.rfc-editor.org/rfc/rfc3261

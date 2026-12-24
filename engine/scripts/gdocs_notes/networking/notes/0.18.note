@@ -55,6 +55,9 @@ Caching means keeping a copy to reuse. In other words, it saves time but can sho
 TTL means time to live. For example, a TTL of 300 lets others keep the answer for five minutes. The owner of the name chooses it, and a copy must be thrown away when the time runs out.
 A registrar is the company where you register a domain name. For example, you pay it each year to keep the name.
 ## 4
+Official definition of Domain Name System (DNS) (RFC 9499, section 1): "The Domain Name System (DNS) is a simple query-response protocol whose messages in both directions have the same format." [17]
+That is, one side asks a question, the other answers, and both messages are laid out the same way.
+In simple words: the Internet's phone book that you ask by name.
 In real life: every time you open an app, a small program in your device asks a resolver for addresses, usually without you seeing it [1].
 Why this matters so much: almost every request begins with a name. If names fail, a healthy service looks broken. That is, DNS is on the critical path of your availability.
 The names form a tree. The root is at the top, then top-level domains such as com, then the names that organisations register [3]. Each zone is served by authoritative servers, and a parent zone points to them with NS records, which is called delegation.
@@ -489,3 +492,4 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [14] Dyn, analysis of the October 2016 attack.
 - [15] RFC 9460, Service Binding and Parameter Specification via DNS, 2023.
 - [16] RFC 4786, Operation of Anycast Services, 2006.
+- [17] RFC 9499, https://www.rfc-editor.org/rfc/rfc9499

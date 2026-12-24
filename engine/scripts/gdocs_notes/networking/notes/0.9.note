@@ -41,6 +41,21 @@ Learn the parts by name. That is, different providers use different words for th
 CIDR (classless inter-domain routing) is the notation such as 10.0.0.0/16. For example, /16 leaves 16 bits for hosts, which is 65,536 addresses.
 An availability zone is one or more separate data centres in a region. In other words, a subnet lives in exactly one zone, so use several. Learn these words once.
 ## 4
+Official definition of virtual private cloud (VPC) (Amazon VPC User Guide, What is Amazon VPC (official documentation)): "With Amazon Virtual Private Cloud (Amazon VPC), you can launch AWS resources in a logically isolated virtual network that you've defined." [7]
+That is, you get your own separated network inside the provider's cloud and put your resources in it. Other providers have the same idea.
+In simple words: your own fenced plot inside a huge shared estate.
+Official definition of route table (Amazon VPC User Guide, Configure route tables (official documentation)): "Each route table contains a set of rules, called routes, that determine where network traffic from your subnet or gateway is directed." [8]
+That is, the table is a list of rules, and each rule says where a kind of traffic goes.
+In simple words: the signpost list of the network.
+Official definition of internet gateway (Amazon VPC User Guide, internet gateways (official documentation)): "An internet gateway is a horizontally scaled, redundant, and highly available VPC component that allows communication between your VPC and the internet." [9]
+That is, it is the part of the cloud network that connects it to the Internet, and the provider keeps spare copies of it.
+In simple words: the front gate of your plot.
+Official definition of VPC peering connection (Amazon VPC Peering Guide (official documentation)): "A VPC peering connection is a networking connection between two VPCs that enables you to route traffic between them using private IPv4 addresses or IPv6 addresses." [10]
+That is, two private cloud networks are joined so that they can reach each other without going out to the public Internet by address.
+In simple words: a door between two neighbouring plots.
+Official definition of AWS PrivateLink (AWS PrivateLink User Guide (official documentation)): "AWS PrivateLink is a highly available, scalable technology that you can use to privately connect your VPC to services and resources as if they were in your VPC." [11]
+That is, a service elsewhere is reached through a private connection, as if it lived inside your own network.
+In simple words: a private hatch to a shop next door.
 In real life: a standard three-tier layout with public, application and data subnets appears in most production designs [2].
 Why this matters so much: network choices are hard to change after data and services are running. That is, a small range chosen today can block growth next year.
 Choose a private address range from the reserved blocks and keep it from overlapping the ranges of offices and other networks you may connect. Divide it into subnets per zone and per purpose. In AWS, five addresses in each subnet are reserved, so a /24 gives 251 usable ones [3].
@@ -324,3 +339,8 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [4] Amazon Web Services, VPC Peering Guide, unsupported configurations.
 - [5] Amazon Web Services, Amazon VPC pricing.
 - [6] Amazon Web Services, Shared Responsibility Model.
+- [7] Amazon VPC User Guide, https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+- [8] Amazon VPC User Guide, https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html
+- [9] Amazon VPC User Guide, https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html
+- [10] Amazon VPC Peering Guide (official documentation), https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html
+- [11] AWS PrivateLink User Guide (official documentation), https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html

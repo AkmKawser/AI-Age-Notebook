@@ -56,6 +56,12 @@ Learn these words first. They appear in every later note about speed, so it pays
 Notice the units. Mbps means megabits per second (millions of bits), while MB/s means megabytes per second (millions of bytes). For example, a 100 Mbps link moves at most about 12.5 megabytes each second.
 Notice also that ms means millisecond (one thousandth of a second). In other words, 200 ms is one fifth of a second, which a person can feel.
 ## 4
+Official definition of bandwidth (RFC 1983, glossary entry "bandwidth"): "Technically, the difference, in Hertz (Hz), between the highest and lowest frequencies of a transmission channel." [7]
+That is, in the strict sense it is a width of frequencies. The same entry adds that people usually use the word for how much data a link can carry.
+In simple words: how wide the road is, which limits how much can travel at once.
+Official definition of latency (NIST CSRC glossary, from CNSSI 4009-2022): "The delay in processing or in availability." [8]
+That is, it is waiting time, whether the wait is for work to be done or for something to become ready.
+In simple words: how long you wait before the answer starts to arrive.
 In real life: the cable and the antenna are hardware. The rules for turning bits into signals are carried out by a chip on the network card (a small circuit called the PHY, short for physical layer). You can touch the card, but you cannot see the pattern it sends.
 Why this matters so much: every limit in a network starts here. A design that ignores distance or link capacity can be perfect on a whiteboard and unusable in real life [2]. That is, ==physics sets the floor, and software can only work above it==.
 A signal is ==a physical quantity that the sender changes so that the receiver can recover bits==. By this I mean that something measurable, such as voltage, light intensity or a radio wave, is moved in an agreed pattern.
@@ -321,3 +327,5 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [4] R. Metcalfe and D. Boggs, Ethernet, Communications of the ACM, 1976.
 - [5] C. E. Shannon, A Mathematical Theory of Communication, Bell System Technical Journal, 1948.
 - [6] T. Standage, The Victorian Internet, 1998 (history of the telegraph).
+- [7] RFC 1983, https://www.rfc-editor.org/rfc/rfc1983
+- [8] NIST CSRC glossary, https://csrc.nist.gov/glossary/term/latency

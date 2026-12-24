@@ -44,6 +44,12 @@ Learn these words first, since protocol logs use them [2]. That is, they are the
 A port is the number that picks the service on a host. For example, 443 is the usual port for HTTP protected by TLS.
 A status code is a number that says how a request went. In other words, it lets a program react without reading sentences.
 ## 4
+Official definition of HTTP (RFC 9110, abstract): "The Hypertext Transfer Protocol (HTTP) is a stateless application-level protocol for distributed, collaborative, hypertext information systems." [13]
+That is, stateless means each request can be understood on its own. Application-level means it is spoken by programs, on top of the transport.
+In simple words: the question-and-answer language of the web.
+Official definition of SMTP (RFC 5321, section 1.1): "The objective of the Simple Mail Transfer Protocol (SMTP) is to transfer mail reliably and efficiently." [14]
+That is, its purpose is to move mail from one system to the next without losing it.
+In simple words: the postal van for email.
 In real life: a browser speaks HTTP, your mail app speaks IMAP and SMTP, and a smart sensor may speak MQTT [1].
 Why this matters so much: each protocol has strengths that shape design. Choosing the wrong one costs speed or reliability. That is, pick the grammar that matches the conversation.
 HTTP is a request and response protocol. A request has a method such as GET or POST, a path, headers and sometimes a body. A response has a status code, headers and a body. It is stateless, so state is carried in cookies or tokens [3].
@@ -364,3 +370,5 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [10] OASIS, MQTT Version 5.0, 2019.
 - [11] RFC 7208 (SPF), RFC 6376 (DKIM) and RFC 7489 (DMARC).
 - [12] RFC 9111, HTTP Caching, 2022.
+- [13] RFC 9110, https://www.rfc-editor.org/rfc/rfc9110
+- [14] RFC 5321, https://www.rfc-editor.org/rfc/rfc5321

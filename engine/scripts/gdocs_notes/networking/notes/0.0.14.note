@@ -39,6 +39,12 @@ IPv4 group addresses are the range from 224.0.0.0 to 239.255.255.255. In other w
 The range 239.0.0.0/8 (addresses for use inside one organisation) is the usual place for private groups.
 An RP, or rendezvous point, is a router where senders and receivers of a group first meet. For example, one well-placed router can serve this role.
 ## 4
+Official definition of IP multicasting (RFC 1112, section 2): "IP multicasting is the transmission of an IP datagram to a "host group", a set of zero or more hosts identified by a single IP destination address." [4]
+That is, one datagram is sent to one group address, and every host that joined the group can receive it.
+In simple words: one announcement heard by everyone who tuned in.
+Official definition of Internet Group Management Protocol (IGMP) (RFC 1112, appendix I): "The Internet Group Management Protocol (IGMP) is used by IP hosts to report their host group memberships to any immediately-neighboring multicast routers." [4]
+That is, hosts use it to tell the nearest routers which groups they belong to.
+In simple words: putting your name on the list for a channel.
 In real life: the group membership is kept in small tables in the memory of routers and switches [2].
 Why this matters so much: copying at the right place saves bandwidth that no amount of server tuning can save. It also explains puzzling floods on office networks.
 First, a group is only an address. No machine owns it. A sender sends datagrams to it, and any host that wants them asks its local network.
@@ -312,3 +318,4 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [1] RFC 3376, Internet Group Management Protocol, Version 3, 2002.
 - [2] RFC 4541, Considerations for IGMP and MLD Snooping Switches, 2006.
 - [3] RFC 7761, Protocol Independent Multicast, Sparse Mode, 2016.
+- [4] RFC 1112, https://www.rfc-editor.org/rfc/rfc1112

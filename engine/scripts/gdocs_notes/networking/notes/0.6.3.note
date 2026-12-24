@@ -41,6 +41,18 @@ A URL (Uniform Resource Locator) has a scheme, a host, an optional port and a pa
 The scheme https implies port 443. For example, you rarely type it.
 Read the six words in order, because that is also the order of the work.
 ## 4
+Official definition of Domain Name System (DNS) (RFC 9499, section 1): "The Domain Name System (DNS) is a simple query-response protocol whose messages in both directions have the same format." [7]
+That is, one side asks a question, the other answers, and both messages are laid out the same way.
+In simple words: the Internet's phone book that you ask by name.
+Official definition of TCP (RFC 9293, section 2.2): "TCP provides a reliable, in-order, byte-stream service to applications." [8]
+That is, the application gets its bytes complete and in the order they were sent, as one continuous flow.
+In simple words: a pipe that loses nothing and mixes nothing up.
+Official definition of TLS (RFC 8446, abstract): "TLS allows client/server applications to communicate over the Internet in a way that is designed to prevent eavesdropping, tampering, and message forgery." [9]
+That is, it protects against three things: someone listening, someone changing the message, and someone faking one.
+In simple words: a sealed, signed envelope for the conversation.
+Official definition of HTTP (RFC 9110, abstract): "The Hypertext Transfer Protocol (HTTP) is a stateless application-level protocol for distributed, collaborative, hypertext information systems." [10]
+That is, stateless means each request can be understood on its own. Application-level means it is spoken by programs, on top of the transport.
+In simple words: the question-and-answer language of the web.
 In real life: most of these steps are cached somewhere in memory, so the second visit skips many of them [4].
 Why this matters so much: performance work and fault finding both start by naming the slow or broken step. Without the list you are guessing.
 First, the browser reads the URL and checks its own cache. A fresh stored copy may need no network at all.
@@ -343,3 +355,7 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [4] RFC 9111, HTTP Caching, 2022.
 - [5] Hussein Nasser, Fundamentals of Network Engineering, lecture on clicking a link.
 - [6] CERN, A short history of the Web, home.cern.
+- [7] RFC 9499, https://www.rfc-editor.org/rfc/rfc9499
+- [8] RFC 9293, https://www.rfc-editor.org/rfc/rfc9293
+- [9] RFC 8446, https://www.rfc-editor.org/rfc/rfc8446
+- [10] RFC 9110, https://www.rfc-editor.org/rfc/rfc9110

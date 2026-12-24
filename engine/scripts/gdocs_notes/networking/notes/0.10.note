@@ -45,6 +45,15 @@ Learn the words first. That is, they name the stations on the path.
 DMA (direct memory access) means the card places the bytes in memory without the processor copying them. For example, the processor only needs to be told where they are.
 A ring buffer has a fixed size. In other words, if the software is too slow, the ring fills and new packets are dropped. Each word here is a place to look.
 ## 4
+Official definition of zero-copy sending (MSG_ZEROCOPY) (Linux kernel documentation, MSG_ZEROCOPY (official documentation)): "The MSG_ZEROCOPY flag enables copy avoidance for socket send calls." [7]
+That is, with this flag the kernel tries not to copy the data while sending it.
+In simple words: hand over the original instead of making a photocopy first.
+Official definition of io_uring (Linux manual page io_uring(7) (official documentation)): "io_uring is a Linux-specific API for asynchronous I/O." [8]
+That is, it is the Linux way for a program to start input or output and collect the result later, without waiting.
+In simple words: drop the order in a tray and pick up the result when it is ready.
+Official definition of eBPF (ebpf.io, What is eBPF (official project site)): "eBPF is a revolutionary technology with origins in the Linux kernel that can run sandboxed programs in a privileged context such as the operating system kernel." [9]
+That is, small programs run safely walled off inside the most trusted part of the operating system.
+In simple words: a supervised visitor allowed to work inside the control room.
 In real life: a performance engineer looks for drops at each queue before touching any setting [2].
 Why this matters so much: latency and throughput limits on a busy server often come from this path rather than the network. That is, you cannot fix what you cannot locate.
 The receive path goes like this. The card writes the packet into a slot of its receive ring using direct memory access and raises an interrupt. The driver's handler does little except schedule the polling routine, called NAPI. NAPI is the Linux method that switches from interrupts to polling. It turns further interrupts off and reads packets in batches. ==An interrupt starts the work and polling does the bulk of it.== Each packet becomes a kernel structure and climbs the stack through IP and TCP or UDP. Filtering and connection tracking may apply there. The data is queued on the socket, and when your program calls read, the kernel copies it into your memory.
@@ -323,3 +332,6 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [4] J. Axboe, Efficient IO with io_uring, 2019.
 - [5] T. Høiland-Jørgensen and others, The eXpress Data Path, ACM CoNEXT, 2018.
 - [6] C. Benvenuti, Understanding Linux Network Internals, O'Reilly, 2005.
+- [7] Linux kernel documentation, https://docs.kernel.org/networking/msg_zerocopy.html
+- [8] Linux manual page io_uring(7) (official documentation), https://man7.org/linux/man-pages/man7/io_uring.7.html
+- [9] ebpf.io, https://ebpf.io/what-is-ebpf/

@@ -45,6 +45,18 @@ Learn these words first, since router screens use them [2]. That is, they are th
 A metric is a number that lets a router prefer one path. For example, a fast link may get a lower cost than a slow one. In the same way, a hop count treats every link as equal.
 An autonomous system has a number, written like AS64500. In other words, it is the unit that BGP talks about.
 ## 4
+Official definition of routing (RFC 791, section 1.4): "The selection of a path for transmission is called routing." [13]
+That is, whenever a path is chosen for data, that choosing is routing.
+In simple words: deciding which road to take.
+Official definition of OSPF (RFC 2328, abstract): "OSPF is a link-state routing protocol." [14]
+That is, link-state means each router tells the others about its own links, and every router builds the same map from those reports.
+In simple words: everyone shares their piece of the map, then each one works out the best road.
+Official definition of Border Gateway Protocol (BGP) (RFC 4271, section 1): "The Border Gateway Protocol (BGP) is an inter-Autonomous System routing protocol." [15]
+That is, it carries routing information between separately run networks, each called an autonomous system.
+In simple words: the agreement between countries about which roads cross the borders.
+Official definition of Autonomous System (AS) (RFC 4271, section 1.1): "The classic definition of an Autonomous System is a set of routers under a single technical administration, using an interior gateway protocol (IGP) and common metrics to determine how to route packets within the AS, and using an inter-AS routing protocol to determine how to route packets to other ASes." [15]
+That is, it is a group of routers run by one organisation, with its own way of routing inside and a shared protocol for routing to the outside.
+In simple words: one country with its own road rules.
 In real life: your computer has a small routing table and your home router a slightly larger one. Backbone routers hold around a million IPv4 routes [3] (the figure grows, so verify it).
 Why this matters so much: routing decides whether your service is reachable and how long the trip takes. A design that ignores it may place users far from servers or depend on a single provider. That is, availability begins below your code.
 A router looks at the destination address of a packet and finds every route whose block contains it. It chooses the one with the longest prefix [4]. ==The longest matching prefix wins, whatever the metric says.== Only among routes for the same block does it compare the source of the route and then the metric.
@@ -357,3 +369,6 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [10] RIPE NCC, YouTube Hijacking: A RIPE NCC RIS case study, 2008.
 - [11] Meta Engineering, More details about the October 4 outage, 2021.
 - [12] RFC 7938, Use of BGP for Routing in Large-Scale Data Centers, 2016.
+- [13] RFC 791, https://www.rfc-editor.org/rfc/rfc791
+- [14] RFC 2328, https://www.rfc-editor.org/rfc/rfc2328
+- [15] RFC 4271, https://www.rfc-editor.org/rfc/rfc4271
