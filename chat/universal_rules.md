@@ -1659,4 +1659,4 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 - **Location**: in the Drive folder that holds the note, a folder `Slides - <note name>`; inside it the deck, named exactly like the note.
 - **Link**: the deck link is at the very top of the note Doc.
 - **Token-efficient, never at the cost of quality**: build the deck with `engine/scripts/gdocs_notes/slides/note_deck.py`, which reads the `.note` source. Never type slide content by hand. A new kind of animation is added once, as a function in `scenes.py`, and reused.
-- **Check before upload**: run `slides/check_deck.ps1` (zero text overflow) and look at every contact sheet: no overlap, no cut or broken word, no line through text.
+- **Check before upload**: run `slides/check_deck.ps1` (zero text overflow) and look at every contact sheet: no overlap, no cut or broken word, no line through text. Then `watch_rules_gate.py check DECK.pptx --type deck`; the gate allows the upload only with that pass.
