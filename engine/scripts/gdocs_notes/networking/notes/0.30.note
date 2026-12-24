@@ -33,7 +33,7 @@ In other words, a good search rules things out until only one remains.
   desc: The scope is checked first. Then the cheapest part. Then the next. First, each answer removes suspects. Without it: you would buy a new lamp for a blown fuse. Takeaway: rule out in order.
 The analogy stops at one point. That is, network faults can be intermittent, so a fault may hide while you test.
 ## 3
-Learn these words first, since incident reports use them [2]. That is, they structure the story.
+Learn these words first, since incident reports use them [1]. That is, they structure the story.
 |Word|Plain meaning|Example|
 |Symptom|What is seen|Page does not load|
 |Scope|Who and what is affected|One office|
@@ -47,11 +47,11 @@ Learn these words first, since incident reports use them [2]. That is, they stru
 |Idle timeout|How long a device remembers a connection that carries nothing|60 minutes|
 |Keep-alive|A tiny packet that shows a quiet connection is still wanted|One every 60 seconds|
 A hypothesis should be something a test can disprove. For example, "DNS is broken" becomes "this name returns no address from our resolver".
-A workaround eases the pain but does not remove the cause. In other words, record that the root cause is still open. The last three words in the table belong to the long case in section 9, where a quiet connection is lost.
+The last three words in the table belong to the long case in section 9, where a quiet connection is lost.
 ## 4
 In real life: an engineer on call follows a written sequence so that nothing obvious is missed at three in the morning [1].
 Why this matters so much: downtime costs money and trust. A team without a method repeats the same mistakes. That is, the method is as important as the tools.
-Here is the whole method in one picture. That is, every later part of this note explains one row of it.
+Here is the whole method in one picture. That is, the paragraphs after it explain it row by row.
 @layers dm | The troubleshooting method, step by step
   1 Describe: Symptom: what is seen; Timeline: since when
   2 Scope: Scope: who is affected; Recent change: what is new
@@ -75,14 +75,14 @@ Stay calm and say what you know and what you do not. A short honest update is be
 Now meet the two words behind the hard case in section 9. Idle timeout means the time after which a device on the path forgets a quiet connection. A firewall or a home router keeps a table with one entry for each connection. Its memory is limited, so it removes entries that carry no traffic [7].
 Keep-alive means a tiny packet that is sent on a quiet connection to show that it is still wanted. The other side answers it, and every device on the way sees traffic and starts its timer again [8].
 What this is NOT: a restart is not a diagnosis. It may hide the cause and lose the evidence.
-@layers d4 | Layers to check from the bottom
+@layers d4 | Layers to check, the lowest layer first
   Link: cable; Wi-Fi; interface up
   Address: IP; mask; gateway
   Path: routes; firewall
   Name: DNS answer
   Service: port; certificate; application
   how: Read from top to bottom.
-  desc: Each row depends on the row above it. A failure low down explains failures higher up. First, check the lowest broken layer. Without it: you would debug an application while the cable is out. Takeaway: foundations first.
+  desc: The top row is the lowest layer, and each row depends on the row above it. A failure in one row explains failures in all rows under it. First, find the first broken row. Without it: you would debug an application while the cable is out. Takeaway: foundations first.
 * Define, scope, ask what changed, test by layer, try one idea, verify and write it down.
 ## 5
 We now follow one incident from report to prevention. That is, each step produces a fact.
@@ -111,7 +111,7 @@ A request identifier that travels through every service turns a mystery into a l
 Keep a change log with dates, so that "what changed" has a quick answer.
 Practise recovery before you need it. In other words, a rollback that was never tried may fail.
 ## 7
-These are the parts of an incident [2]. That is, each has a purpose.
+These are the parts of an incident [1]. The network terms in them are explained in any networking textbook [2]. That is, each has a purpose.
 |Part|What it is|Its job|If missing|
 |Symptom statement|Facts of the fault|Focus the search|Chasing rumours|
 |Timeline|Events with times|Show cause and effect|Confusion|
@@ -128,10 +128,10 @@ A short, regular update stops people from starting their own tests. In other wor
   desc: A few facts written early save confusion. Actions and results form the story. First, times let you match events. Without it: you would guess the order later. Takeaway: write as you go.
 @photo p1 | A real router, the first device to check at home
   router
-  how: Look at the lights and sockets.
+  how: Look at the row of lights on the front.
   desc: The lights on a device like this show power and links, which is a quick physical check. First, a dark light often explains everything. Without it: you might debug software while a plug is loose. Takeaway: look at the hardware first.
 ## 8
-Follow a home case with the halving method. That is, a laptop cannot open a site.
+Follow a home case that goes from the bottom up. That is, a laptop cannot open a site.
 |Word you need|Meaning in this example|
 |Gateway|The router's address|
 |Public address|An address outside the home|
@@ -311,7 +311,7 @@ Track whether the actions were done, and look at repeat incidents as a sign that
 @flow d14f | From incident to lasting change
   Incident > Blameless review > Action with owner and date > Share with teams > Check for repeats
   how: Follow the arrows to the end.
-  desc: This is how a team learns. First, something breaks. Second, the review asks what allowed it. Third, each action gets an owner. Fourth, others hear the lesson. Fifth, repeat faults are watched. Without it: the same outage returns. Takeaway: a review without an action changes nothing.
+  desc: This is how a team learns. First, something breaks. Second, the review asks what allowed it. Third, each action gets an owner. Fourth, others hear the lesson. Fifth, repeat faults are watched. Without it: the same outage returns. Takeaway: every lesson needs an owner.
 As a system grows, the quiet connections of the case above grow with it. The answer changes with the size.
 |Size|Open connections|What changes|
 |Today|About 1,000|Give connections back early, and use keep-alive|

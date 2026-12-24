@@ -159,10 +159,10 @@ Socket choices shape application architecture, usually through frameworks. That 
 |High-level design|Load balancers|Who holds long connections?|
 |Application architecture|Threads or event loop|Will the work block?|
 |Low-level design (current focus)|Calls and timeouts|What happens on a partial read?|
-Long lived connections such as chat or live updates favour event loops, since most are idle. For example, ten thousand silent users cost little memory in a loop.
+Long lived connections such as chat or live updates favour event loops, since most are idle. For example, ten thousand silent users cost far less memory in a loop than with one thread each, but not zero.
 Work that uses the processor heavily does not benefit from the loop alone. In other words, it needs more processes or machines.
 Every framework has its own rules about blocking, so read them before adding a database driver.
-A capacity estimate should count connections, not only requests. For example, long-lived chat lines fill memory while sending little.
+A capacity estimate should count connections, not only requests. For example, a chat line that sends little still keeps its buffers for hours.
 ==Each connection also uses a file descriptor.== In other words, the operating system limit must be raised for large servers.
 State these limits in the design. For example, write the expected number of open connections beside each server box.
 ## 7
@@ -222,7 +222,7 @@ For example, one person on a poor mobile link could hold up a whole service. Thi
   0>1 slow message at last
   1>2 now reads B
   how: Read from top to bottom.
-  desc: The server is stuck waiting for A. B is accepted by the system but not served. First, the delay has nothing to do with B's own speed. Without it: you would blame B's network. Takeaway: never wait on one client only.
+  desc: The server is stuck waiting for A. B is connected by the kernel and waits in the accept queue. First, the delay has nothing to do with B's own speed. Without it: you would blame B's network. Takeaway: never wait on one client only.
 Now follow one request through the kernel, from the wire to a reply. That is, watch each hand-over.
 Step 1: the card receives packets and places them in memory.
 Step 2: the card interrupts the processor, or the kernel polls it [9].
@@ -307,13 +307,13 @@ The kernel also keeps a state and several counters for each socket. That is, it 
 First, TCP keeps sequence numbers to order bytes and detect loss.
 Second, the receive window tells the sender the free room in the buffer [8].
 Third, a congestion window limits what may be in flight across the network.
-Fourth, epoll keeps a list of ready sockets, so a program need not check every one.
+Fourth, epoll adds a socket to its ready list when data arrives, and the waiting program wakes up.
 Fifth, the listen backlog is also capped by a system setting on Linux, called somaxconn [6].
 Asking for a large backlog has no effect if the system limit is lower. That is, change both.
 @flow d9b | How a slow reader slows the sender
   Program reads slowly > Receive buffer fills > Window shrinks > Sender pauses
   how: Read from left to right.
-  desc: Unread data fills the buffer. TCP advertises less room. The sender stops until room appears. First, the pressure travels back by itself. Without it: data would be lost or memory would explode. Takeaway: TCP has built-in flow control.
+  desc: Unread data fills the buffer. TCP advertises less room, so the window that the sender may use gets smaller. The sender stops until room appears. First, the pressure travels back by itself. Without it: data would be lost or memory would explode. Takeaway: TCP has built-in flow control.
 These values change many times each second. In other words, a connection is a living record, not a fixed setting.
 ## 12
 A small non-blocking server shows the idea with the selectors module. That is, one thread serves many clients.
@@ -493,7 +493,7 @@ Also plan for backpressure. For example, if a client reads slowly, stop reading 
 @flow d14f | A graceful shutdown
   Stop accepting > Finish current requests > Drain send queues > Close sockets > Exit
   how: Follow the arrows from left to right.
-  desc: This is how a server leaves politely. First, it takes no new connections. Second, it finishes work in hand. Third, it sends what is queued. Fourth, it closes. Without it: a restart cuts users off in the middle. Takeaway: test shutdown as often as startup.
+  desc: This is how a server leaves politely. First, it takes no new connections. Second, it finishes work in hand. Third, it sends what is queued. Fourth, it closes. Without it: a restart cuts users off in the middle. Takeaway: stop taking, finish, then close.
 At high rates, the hand-overs themselves become the cost. That is, engineers reduce copies and wake-ups.
 The network card can also spread packets over several queues, one per processor core.
 Measure before tuning, because a larger buffer can add delay. By this I mean data may sit longer in the queue.

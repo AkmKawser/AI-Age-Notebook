@@ -85,10 +85,10 @@
   "alex_xu_patterns.icon(kind, cx, cy, scale=1.0)": "One flat icon from ICONS, centred on (cx, cy).",
   "alex_xu_patterns.comparison_column(cx, top, width, height, icon_svg, heading, points)": "One side of a comparison: dashed cyan group, icon, bold heading lines, then short point lines.",
   "alex_xu_patterns.spokes(centre, spots, cut=82)": "Thin lines of a centre-and-parts figure; each line stops short of both icons.",
+  "alex_xu_patterns.gallery(path: pathlib.Path) -> None": "Draw one sample of every shape so the style can be checked by eye.",
   "alex_xu_patterns.arrow_head(x, y, dx, dy, color='#333333', s=9)": "A solid head whose tip is at x, y and which points along dx, dy (left, right, up or down).",
   "alex_xu_patterns.step_circle(x, y, n, color='#0F8F7E')": "A filled circle with a step number.",
-  "alex_xu_patterns.small_rack(cx, top)": "A small green server of four units, for a picture with little room.",
-  "alex_xu_patterns.gallery(path: pathlib.Path) -> None": "Draw one sample of every shape so the style can be checked by eye."
+  "alex_xu_patterns.small_rack(cx, top)": "A small green server of four units, for a picture with little room."
  },
  "diagrams": [
   {
@@ -2268,7 +2268,7 @@
     "Ports exhausted: New connections fail, old work; Pool connections, add addresses",
     "Missing forwarding rule: Outside cannot connect; Add a narrow rule",
     "Too wide forwarding: Unexpected exposure; Remove or restrict it",
-    "Two layers of translation: Inbound never works; Use a relay or public address"
+    "Two layers of translation: Inbound fails if you control only one; Use a relay or public address"
    ]
   },
   {
@@ -3757,7 +3757,7 @@
    "kind": "flow",
    "title": "One front door and several servers",
    "data": [
-    "Users > One public address > Load balancer > A healthy server"
+    "Users > One public address > Load balancer > One of several healthy servers"
    ]
   },
   {
@@ -3891,7 +3891,7 @@
    "note": "0.23",
    "key": "p1b",
    "kind": "photo",
-   "title": "A network appliance of the kind that runs a proxy",
+   "title": "A network appliance; many firewalls like this one also run a proxy",
    "data": [
     "fwapp"
    ]
@@ -3947,16 +3947,18 @@
    "kind": "flow",
    "title": "The proxy's read and write loop",
    "data": [
-    "Data from server > Room in buffer > Read > Client ready > Write > Below low mark"
+    "Data from server > Read into buffer > High mark: stop reading > Write to client > Low mark: read again"
    ]
   },
   {
    "note": "0.23",
    "key": "d10",
-   "kind": "flow",
+   "kind": "cols",
    "title": "Three rules for the next request",
    "data": [
-    "Request arrives > Take turns > Or pick least busy > Or hash the user > Send"
+    "Take turns: server 1, then 2, then 3; good for equal requests",
+    "Least busy: fewest open requests; good for uneven work",
+    "Hash the user: same user, same server; good for sticky data"
    ]
   },
   {
@@ -4022,7 +4024,7 @@
    "kind": "flow",
    "title": "Walls before the data",
    "data": [
-    "Network filter > Listening address > Login rule > Encrypted channel > Data"
+    "Network filter > Listening address > Encrypted channel > Login rule > Data"
    ]
   },
   {
@@ -4186,10 +4188,12 @@
   {
    "note": "0.27",
    "key": "d10",
-   "kind": "flow",
+   "kind": "cols",
    "title": "Inside a stateful firewall",
    "data": [
-    "Packet arrives > Known connection? > Match rules > Record it > Allow or drop"
+    "Known connection: found in the table; passes at once; no rule check",
+    "New and allowed: rules are checked; written in the table; passes",
+    "New and not allowed: rules are checked; nothing is written; dropped"
    ]
   },
   {
@@ -4533,7 +4537,7 @@
    "kind": "flow",
    "title": "The life of a pooled connection",
    "data": [
-    "Borrow > Use > Reset > Return > Retire when old"
+    "Borrow > Use > Reset > Return to pool > Retire when old"
    ]
   },
   {
@@ -4667,7 +4671,7 @@
    "kind": "seq",
    "title": "A doctor narrowing a problem",
    "data": [
-    "actors: Patient; Nurse; Specialist",
+    "actors: Patient; Doctor; Specialist",
     "0>1 something hurts",
     "1>0 first, simple checks",
     "1>2 the simple checks are not enough",
@@ -4865,7 +4869,7 @@
    "note": "0.29",
    "key": "p1",
    "kind": "photo",
-   "title": "A real switch, where a mirrored port can feed a capture",
+   "title": "A real small switch, the place where local traffic meets",
    "data": [
     "switch"
    ]
@@ -5335,7 +5339,7 @@
    "note": "0.30",
    "key": "d4",
    "kind": "layers",
-   "title": "Layers to check from the bottom",
+   "title": "Layers to check, the lowest layer first",
    "data": [
     "Link: cable; Wi-Fi; interface up",
     "Address: IP; mask; gateway",

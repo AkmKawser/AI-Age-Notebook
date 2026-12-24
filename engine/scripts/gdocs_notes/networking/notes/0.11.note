@@ -12,7 +12,7 @@ If you do not understand it, you will be puzzled when a server cannot be reached
   Without: one public address per device; addresses run out; devices directly reachable; no table needed
   With: one public address shared; private ranges reused; inbound blocked by default; a translation table
   how: Read each row across both columns.
-  desc: The left column gives each device its own public address. The right column shares one. First, sharing saves addresses. Second, it needs a table to sort the replies. Without it: the home could run only one online device. Takeaway: translation trades a table for addresses.
+  desc: The left column gives each device its own public address. The right column shares one. First, sharing saves addresses. Second, it needs a table to sort the replies. Without it: a home with one address from its provider could put only one device online. Takeaway: translation trades a table for addresses.
 The second half of this topic is the opposite direction: letting an outsider reach a program on your private machine.
 In real life: this is done by software in your home router, or by a small tunnel program running beside your server [5] [12].
 You build a web page on your laptop and it works. That is, you can open it from your own desk.
@@ -42,7 +42,7 @@ If the company wants callers to reach the sales desk directly, it sets a fixed r
   how: Read from top to bottom.
   desc: The desk calls through the switchboard. The supplier sees only the company. The answer returns on the same line. The switchboard uses its note to find the desk. First, the outsider never learns the extension. Without it: the answer would arrive with nowhere to go. Takeaway: the note in the middle makes return traffic work.
 The analogy stops at one point. That is, a phone line is used by one call at a time, while one public address can carry tens of thousands of connections by using port numbers.
-The same office also shows how a stranger can be let in. That is, it can give the switchboard a standing instruction, such as sending delivery calls to extension 12, which is port forwarding.
+The same office also shows how a stranger can be let in. That is, the fixed rule from above can name one person, such as sending every delivery call to extension 12.
 Or a worker can call an outside helper first and keep the line open, so callers reach the worker through the helper. This is a tunnel, and it works even when you cannot touch the switchboard.
 ## 3
 Learn these words first, because every cloud network page uses them [3]. That is, they are the vocabulary of translation.
@@ -182,7 +182,7 @@ In other words, a translating device is not a simple wire: it has memory, and me
 @photo p1 | A real home router, where translation usually happens
   router
   how: Look at the box and its antennas.
-  desc: This box holds the translation table for a home. First, one side of the box faces the provider and carries the public address. Second, the radio and the cables to your devices are the private side. Without it: each device would need its own public address. Takeaway: the translator is a real box on a shelf.
+  desc: This box holds the translation table for a home. First, the socket for the provider is on the back, and that side carries the public address. Second, the radio and the cables to your devices are the private side. Without it: each device would need its own public address. Takeaway: the translator is a real box on a shelf.
 These are the parts of the path [5] [12] [13]. That is, each can be the reason it fails.
 |Part|What it does|Check|If wrong|
 |Local server|Answers requests|Is it running?|Refused locally|
@@ -197,7 +197,7 @@ Keep the agent updated. For example, it is a program with access to your machine
 @photo p1b | A network appliance of the kind placed at a public front
   fwapp
   how: Look at the row of ports on the front.
-  desc: A box like this faces the outside and passes allowed connections to machines behind it. First, it is the one address the world sees. Without it: every inside machine would be exposed. Takeaway: put one guarded door in front.
+  desc: A box like this faces the outside and passes allowed connections to machines behind it. First, it is the one address the world sees. Without it: each inside machine that offers a service would need its own opening to the world. Takeaway: put one guarded door in front.
 ## 8
 Follow two laptops in one home visiting the same site. That is, notice how ports keep them apart.
 Step 1: laptop A sends from 192.168.1.10 port 50000, and laptop B sends from 192.168.1.11 port 50000.
@@ -384,7 +384,7 @@ Translation failures can be hard to see. That is, the packet often just disappea
 |Ports exhausted|New connections fail, old work|Pool connections, add addresses|
 |Missing forwarding rule|Outside cannot connect|Add a narrow rule|
 |Too wide forwarding|Unexpected exposure|Remove or restrict it|
-|Two layers of translation|Inbound never works|Use a relay or public address|
+|Two layers of translation|Inbound fails if you control only one|Use a relay or public address|
 |Server only on localhost|Forwarded port refuses|Listen on the network address|
 |Private address changed|Rule points nowhere|Reserve the address|
 |Provider shares the address|Nothing arrives|Use a tunnel|
@@ -421,7 +421,7 @@ A negative test should use a sender that always fails and confirm that the error
   Ports exhausted: New connections fail, old work; Pool connections, add addresses
   Missing forwarding rule: Outside cannot connect; Add a narrow rule
   Too wide forwarding: Unexpected exposure; Remove or restrict it
-  Two layers of translation: Inbound never works; Use a relay or public address
+  Two layers of translation: Inbound fails if you control only one; Use a relay or public address
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
   desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, idle entry removed shows as "errors after quiet periods", so the safe reaction is "keepalives or reconnect". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 Most failures are a broken link in the chain. That is, test from the inside outward.

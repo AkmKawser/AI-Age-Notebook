@@ -9,7 +9,7 @@ Servers also fail and are restarted for updates. Users must not notice either ev
 That middle machine can also check identity, encrypt, cache and record requests.
 If you do not understand this topic, adding servers may bring no extra speed, and one bad server may spoil one request in every few.
 @flow d1 | One front door and several servers
-  Users > One public address > Load balancer > A healthy server
+  Users > One public address > Load balancer > One of several healthy servers
   how: Read from left to right.
   desc: Users call one address. The load balancer receives the request and picks a working server. First, users never choose a server. Without it: each client would need the list and the health of all servers. Takeaway: hide many servers behind one door.
 The same middle machine has a second job. It often sits between a fast server and a slow client.
@@ -212,7 +212,7 @@ These are the places where bytes wait [3] [4] [5]. That is, the proxy's own sett
 Some proxies write overflow to disk when memory is full. For example, this saves memory but adds slow disk work.
 Very large buffers hide problems. That is, data sits waiting while everything looks healthy.
 The queues are linked. When one fills, the one before it starts to fill.
-@photo p1b | A network appliance of the kind that runs a proxy
+@photo p1b | A network appliance; many firewalls like this one also run a proxy
   fwapp
   how: Look at the ports on one side and imagine traffic passing through.
   desc: A box like this can receive a request, check it and send it on. First, the client may only see the proxy. Without it: clients would reach the servers directly. Takeaway: the middle machine can protect and hide.
@@ -306,7 +306,7 @@ First, for each connection it remembers which backend was chosen.
 Second, a health checker marks a server down after several failures and up again after several successes.
 Third, consistent hashing maps keys to servers so that adding one moves only a small share of keys.
 Fourth, connections to backends are reused to avoid new handshakes.
-Fifth, network level balancers can answer the client directly from the backend, keeping the balancer light.
+Fifth, with some network level balancers the backend answers the client directly, which keeps the balancer light.
 ==Requiring several failures before removal stops a server from flapping in and out.== By this I mean one slow reply should not eject it.
 Retries need care. For example, repeating a payment request without a key could charge twice.
 @flow d9 | How a failed server leaves and returns
@@ -322,9 +322,9 @@ Fifth, when the buffer drops below a low mark, it starts again.
 Two marks, a high one and a low one, stop the proxy from switching reading on and off for every few bytes. By this I mean the gap between them gives the loop room.
 Some systems can move bytes between sockets inside the kernel without copying them to the program. For example, this saves processor time on pass-through work.
 @flow d9b | The proxy's read and write loop
-  Data from server > Room in buffer > Read > Client ready > Write > Below low mark
+  Data from server > Read into buffer > High mark: stop reading > Write to client > Low mark: read again
   how: Read from left to right.
-  desc: Reading is allowed only while there is space. First, the loop enforces the memory limit. Without it: a fast server could fill all memory. Takeaway: stop reading to push back.
+  desc: The proxy reads until the buffer reaches the high mark, and then it stops. Writing to the client empties the buffer to the low mark, and reading starts again. First, the loop enforces the memory limit. Without it: a fast server could fill all memory. Takeaway: stop reading to push back.
 ## 12
 This program shows three ways to pick a server. That is, the rules are only a few lines each.
 ```
@@ -351,9 +351,11 @@ Line 16: least connections picks the server with the smallest count.
 Lines 10 to 12 and 17: hashing gives the same key the same server.
 Using it: run python pick.py. It prints a, b, c, a, then b, then True.
 The simple hash has a weakness. For example, adding a fourth server would move most users, which consistent hashing avoids.
-@flow d10 | Three rules for the next request
-  Request arrives > Take turns > Or pick least busy > Or hash the user > Send
-  how: Read from left to right.
+@cols d10 | Three rules for the next request
+  Take turns: server 1, then 2, then 3; good for equal requests
+  Least busy: fewest open requests; good for uneven work
+  Hash the user: same user, same server; good for sticky data
+  how: Pick one column; a balancer uses one rule at a time.
   desc: One of the rules is chosen in advance. Each request is then assigned by it. First, each rule fits a different need. Without it: the choice would be random and uneven. Takeaway: pick the rule that matches your traffic.
 A second program imitates a proxy buffer with two marks. That is, you can watch it pause the sender.
 ```
@@ -493,9 +495,9 @@ Early sites in the 1990s shared traffic by giving one name several addresses. Th
 |2016|Envoy released as open source|Lyft|
 |2022|TCP specification refreshed|RFC 9293 [5]|
 The word reverse marks the direction: it acts for servers, not for the people browsing.
-The HAProxy project began around 2000, and nginx was first released in 2004. The names of the two main jobs have not changed since.
+The names of the two main jobs have not changed since these projects began.
 The name buffer comes from the idea of something that softens a shock, as between railway wagons. In computing it is the memory that softens a difference in speed.
-The idea is as old as TCP flow control, described in 1981 and updated in 2022 [5].
+Slowing the sender is an idea that proxies took from TCP flow control [5].
 The word backpressure comes from pipes and fluids: pressure that pushes back against the flow.
 Please verify dates in the listed sources before quoting them. That is, product defaults change more often than the standards.
 ## 16
@@ -614,7 +616,7 @@ Test your memory. That is, cover the right column and answer.
 If an answer was hard, reread section 4. In other words, follow one request from client to server.
 As practice, run the programs above, then add a fourth server and count how many users move.
 Then open the response headers of a few large sites. That is, look for signs of a proxy in front.
-As further practice, run the buffer model with a faster drain and notice that it never pauses.
+As further practice, run the buffer model with a drain of 5 or more and notice that it never pauses.
 Then draw the queues of a system you know. That is, mark where bytes wait when one client becomes very slow.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.

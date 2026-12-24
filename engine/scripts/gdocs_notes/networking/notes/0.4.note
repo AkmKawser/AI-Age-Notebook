@@ -68,7 +68,7 @@ The same seven layers are often taught with a second chart [10]. It adds two gro
 |Group|Layers|Where the work happens|
 |Host layers|7, 6, 5 and 4|Inside your own computer, in its programs and its operating system|
 |Media layers|3, 2 and 1|On the way between computers, where routers, switches and cables work|
-Network engineers spend most of their time on the media layers. In other words, they care most about the point where data becomes segments, packets, frames and bits. You still need the top layers to understand what is being carried.
+Network engineers spend most of their time on layers 4 to 1. In other words, they care most about the part where data becomes segments, packets, frames and bits. You still need the top layers to understand what is being carried.
 Data moves through the layers in two directions. When you send, it goes down from layer 7 to layer 1. When you receive, it goes up from layer 1 to layer 7.
 Application layer (7) is where a person meets the network. You log in to Windows, macOS or Linux, open a program such as Outlook or Chrome, and start sending data back and forth.
 ==The program itself does not live in the application layer; it only talks to the protocols that do.== That is, Outlook and Chrome are windows and buttons for people. They speak to the protocols for us, because we do not read binary.
@@ -110,7 +110,7 @@ A conversation can run in three ways [10].
   how: Read from top to bottom.
   desc: Arrow 1 is simplex, with no way back. Arrows 2 and 3 are half duplex, one after the other. Arrows 4 and 5 are full duplex, and they happen together. First, count who may send. Second, ask whether they may send together. Without it: two devices could both talk or both wait. Takeaway: one way, take turns, or both at once.
 Transport layer (4) connects one program to another program, and it is the lowest of the host layers. Data is not sent as one large block. It is cut into small pieces called segments.
-Take a program file of one gigabyte. The sender cuts it into many segments, and the receiver puts them together again in the right order. This layer checks that they arrive without errors, in sequence and complete.
+Take a program file of one gigabyte. The sender cuts it into many segments, and the receiver puts them together again in the right order. With TCP, this layer also checks that they arrive without errors, in sequence and complete. UDP makes no such promise.
 @course c7 | A page is cut into segments and put together again (redrawn from the course [10])
   segments
   how: Compare the full grid on the left with the half-filled grid on the right.
@@ -158,7 +158,7 @@ This layer has two halves.
 |LLC|Watches for damaged frames and limits how much is sent, so that no device is flooded|
 |MAC sublayer|Handles the 48-bit address and decides when a device may send on the shared cable or radio|
 |Logical topology|The way data gets onto the network; Ethernet is the common one today, and Token Ring is an old one|
-|CSMA/CD|Listen first, then send, and stop if two devices collide; used on older shared Ethernet cables|
+|CSMA/CD|Listen first, then send, and if two devices collide, both stop, wait a short random time and try again; used on older shared Ethernet cables|
 |CSMA/CA|Listen first and wait a little, so that a collision is avoided; used on Wi-Fi|
 The letters CSMA mean carrier sense multiple access. CD means collision detection, and CA means collision avoidance.
 Layers 4 and 2 both control errors and flow, but their reach is different [10].
@@ -177,7 +177,7 @@ Physical layer (1) turns the ones and zeros into signals and sends them. It cove
 |Hub|A simple repeater that copies every bit to every port|
 |Media converter|A box that changes one kind of cable signal into another, such as copper to fiber|
 |Modem|A device that turns digital data into analog signals, and back again|
-A few other names appear in the first picture. A repeater copies a weak signal so that it travels further. A firewall is a guard that allows or blocks traffic by rules. DNS (the Domain Name System) turns a name such as a web address into an IP address. The urgent pointer in the TCP header marks where urgent data ends, and it is rarely used.
+A few other names appear in the pictures of this section. A repeater copies a weak signal so that it travels further. A firewall is a guard that allows or blocks traffic by rules. DNS (the Domain Name System) turns a name such as a web address into an IP address. The urgent pointer in the TCP header marks where urgent data ends, and it is rarely used.
 TCP/IP model is the one the Internet really uses, and textbooks often show it with five levels [2]. The Internet standards join Link and Physical and count four [3]. Its Application level does the work of OSI layers 5, 6 and 7. Its Transport, Internet (network), Link and Physical levels match OSI layers 4, 3, 2 and 1.
 Encapsulation means that each layer adds its own header around the data from above and does not change that data. As data goes down, HTTP text gains a TCP header, then an IP header, then a frame header and a trailer. ==A layer never needs to understand the package it carries.==
 The receiver does the reverse, which is called decapsulation. It removes the frame, then the IP header, then the TCP header, and hands the bytes to the program that owns the port.
@@ -277,7 +277,7 @@ Now take the longer journey. A PC on one network wants a page from a web server 
 @course c3 | How high each device looks (redrawn from the course [10])
   path
   how: Follow the black line at the bottom from left to right, and see how high it climbs at each device.
-  desc: The PC and the web server have all seven layers. A switch has only two, and a router has three. The line goes up to the highest layer of each device and comes down again. First, a switch climbs to the data link layer. Second, a router climbs to the network layer. Third, only the web server climbs to the top. Without it: you might think that every device reads the whole message. Takeaway: the taller the stack, the more a device can read.
+  desc: The PC and the web server have all seven layers. A switch has only two, and a router has three. The line goes up to the highest layer of each device and comes down again. First, a switch climbs to the data link layer. Second, a router climbs to the network layer. Third, only the two ends, the PC and the web server, use all seven layers. Without it: you might think that every device reads the whole message. Takeaway: the taller the stack, the more a device can read.
 Step 1: on the PC, the browser asks for the page at the application layer. The request goes down all seven layers. It gains a transport header, a packet header and a frame header, and leaves as bits on the cable.
 Step 2: the first switch takes the bits up to layer 2 and no higher. It reads the source and destination MAC addresses in the frame header. Its table says that this frame must go to the router, so it sends the frame down to the cable again.
 Step 3: the router takes the bits up to layer 3. It removes the frame, lowers the TTL (a hop limit) and reads the destination IP address. The server's network is directly connected to it, so it knows the way.
@@ -452,7 +452,7 @@ The last two assertions are the negative cases: a cut header and a false length 
 ## 14
 Real networks bend the model in useful ways. That is, the neat stack is a starting point.
 Tunnels put one network inside another. For example, a VPN (virtual private network) wraps a whole IP packet inside another encrypted packet, so a layer 3 packet travels as data.
-Each wrapper takes space inside the MTU, so every extra header leaves less room for data [5]. ==More wrapping means less payload per packet and more risk of packets that are too big.== If large transfers stall while small requests work, suspect this.
+Each wrapper takes space inside the MTU [5]. ==More wrapping means less payload per packet and more risk of packets that are too big.== If large transfers stall while small requests work, suspect this.
 TLS does not fit one OSI layer neatly. It sits between the application and TCP, and it is often listed at layer 6. In other words, arguing about its number is less useful than knowing what it protects.
 QUIC, used by HTTP/3, runs over UDP and builds reliability, encryption and streams itself [7]. It keeps its numbering inside the encrypted part, so middle devices see little more than ports.
 Operations teams record which layer each tool can see. A flow log gives addresses and ports. A proxy log gives paths and status codes. A capture gives everything that is not encrypted.

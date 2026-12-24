@@ -202,6 +202,8 @@ def parse(path: Path):
                 else:
                     data.append(item)
             body = KINDS[kind](data)
+            if kind == "flow" and data[0].count(" > ") > 4 and "left to right" in extra.get("how", ""):  # it turns after four
+                extra["how"] = "Follow the numbers: the first row goes from left to right, and the second row comes back from right to left."
             if "bottom" in extra:
                 body += note(500, 528, extra["bottom"], 20, "#1E293B", 700)
             credit = []

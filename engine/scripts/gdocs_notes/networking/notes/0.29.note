@@ -48,13 +48,13 @@ Inspecting a stream on the wire tells you whether events leave late, travel late
   desc: An event passes four places. Any one of them can hold it. First, the symptom looks the same for all. Without it: you would blame the server every time. Takeaway: find where the delay starts.
 ## 2
 Think of a doctor examining a patient. That is, simple checks come first and detailed ones later.
-First, the doctor asks whether the patient can hear and speak. This is ping: is anyone there?
-Second, the doctor checks the path of the blood. This is traceroute: which stops are on the way?
-Third, the doctor checks the patient's records for the right name. This is a DNS lookup.
+First, the doctor checks that the records belong to the right name. This is a DNS lookup.
+Second, the doctor asks whether the patient can hear and speak. This is ping: is anyone there?
+Third, the doctor checks the path of the blood. This is traceroute: which stops are on the way?
 Fourth, a scan shows what is happening inside. This is a packet capture.
 For example, no doctor starts with the most expensive scan for a small complaint. In other words, start cheap and go deeper only when needed.
 @seq d2 | A doctor narrowing a problem
-  actors: Patient; Nurse; Specialist
+  actors: Patient; Doctor; Specialist
   0>1 something hurts
   1>0 first, simple checks
   1>2 the simple checks are not enough
@@ -196,8 +196,7 @@ It helps to separate what is visible from what is hidden. Without keys you still
 With keys you see the content too. For example, a missing header becomes obvious in seconds.
 The second harder case is a database call. That is, one line of code becomes many messages.
 The database's own timing does not include everything you wait for. The wire shows the rest.
-When the driver connects, it greets each server and learns its role. In a replica set (several copies of one database) it finds which member accepts writes.
-It then encrypts the connection with TLS when configured, as hosted services require.
+When the driver connects, it first encrypts the connection with TLS when configured, as hosted services require. Then it greets each server and learns its role. In a replica set (several copies of one database) it finds which member accepts writes.
 After that it proves identity with a challenge and response exchange, so the password itself is not sent [15].
 Opening a new database connection costs several round trips before the first query. That is, reuse the client object.
 Wire protocol means the exact messages that a client and a server exchange. In MongoDB a command is sent as a binary message, and modern versions use one message type, called OP_MSG, for commands and replies [12].
@@ -351,10 +350,10 @@ For example, filter by host and port to keep files small.
   leaves: Time; Addresses; Ports; Flags; Length; Payload
   how: Start in the middle and read each spoke.
   desc: Each record has a time, endpoints, flags, size and data. First, flags tell the story of a connection. Without it: you could not tell a refused one from a silent one. Takeaway: read the flags.
-@photo p1 | A real switch, where a mirrored port can feed a capture
+@photo p1 | A real small switch, the place where local traffic meets
   switch
-  how: Look at the many ports.
-  desc: Many switches can copy the traffic of one port to another, so an analyser can watch without sitting in the path. First, this needs configuration and permission. Without it: you might capture only your own traffic. Takeaway: decide where to listen.
+  how: Look at the ports on the front.
+  desc: Larger managed switches can copy the traffic of one port to another, so an analyser can watch without sitting in the path. First, this needs configuration and permission. Without it: you might capture only your own traffic. Takeaway: decide where to listen.
 A decrypting session has its own parts [5] [9] [10]. That is, each must be present.
 |Part|What it does|Check|If missing|
 |Right interface|Where packets are captured|Loopback or network card|Empty capture|
@@ -365,7 +364,7 @@ A decrypting session has its own parts [5] [9] [10]. That is, each must be prese
 |Clean up|Deletes secrets and capture|After use|Data left exposed|
 @photo p1b | A phone in a hand, the usual far end of a live connection
   phone
-  how: Think of the screen updating without a reload.
+  how: Think of a chat on this phone that updates by itself.
   desc: A chat app on a phone like this keeps a connection open to receive messages. First, the network may change as the user moves. Without it: the app would have to keep asking. Takeaway: plan for reconnection.
 A database capture shows these pieces [12] [13] [14]. That is, each has a role.
 |Piece|What it carries|What to notice|Typical problem|
@@ -602,7 +601,7 @@ One message can span many packets. For example, the tool reassembles them before
   Read length > Collect that many bytes > Parse header > Parse sections > Next message
   how: Read from left to right.
   desc: The first field says how much to read. First, framing is added by the protocol and not by TCP. Without it: two messages would run together. Takeaway: every binary protocol needs framing.
-Larger values are split across several packets by TCP, and the tool joins them again before display.
+Large values are the usual reason why a message needs more than one packet.
 Inside HTTP/1.1 the chunk format is very small. That is, you can read it by eye in a capture.
 First, a line gives the number of bytes in the chunk, written in hexadecimal.
 Second, a line break follows.
@@ -651,7 +650,7 @@ Lines 6 to 15: a local server that waits before replying.
 Lines 17 to 23: the client records times at connect and at reply.
 Lines 26 and 27: the two checks show where the time goes.
 Using it: run python timing_demo.py. It prints True twice.
-Change the sleep and see that only the second number moves, which is how timing separates network from server.
+Print the two time differences instead of the checks, and then change the sleep. Only the second number moves, which is how timing separates network from server.
 @flow d12 | What the timing shows
   Start > Connected > Send > Reply received > Split the total
   how: Read from left to right.

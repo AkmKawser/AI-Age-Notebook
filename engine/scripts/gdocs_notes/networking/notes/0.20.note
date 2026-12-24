@@ -45,15 +45,15 @@ Learn these words first [1] [2] [7]. That is, certificate errors use them.
 |0-RTT|Sending data in the first message|On a repeat visit|
 A signature is a mark made with a private key that anyone can check with the public key. In other words, it proves who made it.
 A trust store is the list of authorities your system already trusts. For example, it arrives with the operating system or browser.
-A chain of trust is that list of signatures. For example, your certificate, then an intermediate, then a root.
+A chain of trust is a row of certificates in which each one is signed by the next. For example, your certificate, then an intermediate, then a root.
 Encryption with a shared key is called symmetric, and it is fast. The key pair method is asymmetric and slower, so it is used at the start.
 ## 4
 In real life: the server keeps its private key in a protected file or in special hardware, and never sends it [2].
 Why this matters so much: logins, payments and private messages all rest on this step. A mistake here undoes every other defence.
 First, the client opens the handshake. It lists the methods it supports, sends a random part of a key exchange and names the site it wants.
 Second, the server answers with its own random part and its certificate. It also signs the handshake with its private key. That is, it proves that it holds the key named in the certificate.
-Third, the client checks the certificate. ==The browser checks the name, the dates and a chain of signatures up to an authority it already trusts.== If any check fails, it warns you and stops.
-Fourth, both sides compute the same secret from the exchanged parts. A watcher sees the parts but cannot work out the secret. This method is called Diffie-Hellman key exchange.
+Third, both sides compute the same secret from the exchanged parts. A watcher sees the parts but cannot work out the secret. This method is called Diffie-Hellman key exchange.
+Fourth, the client checks the certificate. ==The browser checks the name, the dates and a chain of signatures up to an authority it already trusts.== If any check fails, it warns you and stops.
 Fifth, from then on they use fast symmetric encryption. Each record also carries a check value, so a change is noticed.
 ==Public key methods are used to agree and to prove identity, and symmetric keys carry the data.== That is, the slow method is used once and the fast one for everything else.
 Handshake is the name for this opening talk, from the first message to the shared key. TLS 1.3 completes a new one in a single round trip, and it also removed many old and weak choices [1].
@@ -153,7 +153,7 @@ Step 1: the browser finds the address with DNS and opens a TCP connection.
 Step 2: it sends the first handshake message with the site name, called SNI.
 Step 3: the server picks the matching certificate and answers.
 Step 4: the browser checks the name, the dates and the chain.
-Step 5: both compute the keys and confirm the handshake.
+Step 5: both confirm the handshake with the keys that they computed from the exchanged parts.
 Step 6: the request and reply now travel encrypted.
 ==One server address can hold many sites because the client names the site it wants.== That is, SNI lets the server choose the right certificate.
 @flow d7 | The checks a browser makes
@@ -297,7 +297,7 @@ print("unsafe settings are detectable")
 ```
 The second half is the negative case: it shows what an unsafe client looks like, so a review can catch it.
 Alert on days left, measured from outside. In other words, check the certificate that the public actually receives.
-Keep a list of every certificate you own. That is, the forgotten one is the one that expires.
+Check the list of certificates from section 10 every month. That is, the forgotten one is the one that expires.
 @flow d11 | Diagnosing a certificate warning
   Read the message > Check dates > Check the name > Check the chain > Check the clock
   how: Read from left to right.
@@ -313,13 +313,13 @@ A short written runbook helps the person on call. That is, it should say where e
   Key leaked: Impersonation risk; Revoke, reissue, rotate
   Checks disabled in code: Silent exposure; Turn them back on
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, certificate expired shows as "every client fails", so the safe reaction is "automate renewal and alert". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, an expired certificate shows as "every client fails", so renew it first and automate the renewal afterwards. Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Large systems handle certificates by the thousand. That is, automation and inventory matter most.
 First, automatic protocols such as ACME let a server prove control of a name and get a certificate without a person [4].
 Second, certificate transparency logs record issued certificates publicly, so an owner can spot one they did not request [5] [11].
 Third, private authorities issue short-lived certificates to internal services.
-Fourth, a service mesh can add mutual TLS between services without changes to their code.
+Fourth, short certificate lifetimes limit the harm of a stolen key.
 ==Short certificate lives reduce the harm of a stolen key, but only if renewal never fails.== That is, the automation becomes critical.
 Some organisations pin expected keys in their own apps. For example, this blocks other authorities, but a mistake can lock out every user.
 Quantum-resistant key exchange is being rolled out in browsers and servers. In other words, check what your libraries support today.
@@ -350,7 +350,7 @@ The S in HTTPS is commonly read as Secure. For example, it marks HTTP carried in
 The word transport says that it protects data carried by a transport such as TCP. The name TLS first appeared in 1999, in RFC 2246.
 The older versions had weaknesses, which explains why they were removed. In other words, use current versions. Please verify dates in the listed documents before quoting them. For example, a server that still offers 1.0 will be flagged by scanning tools.
 ## 16
-Certificate failures arrive suddenly and hit everyone at once. That is, they are dated failures.
+Certificate failures arrive suddenly, because they depend on a date. That is, nothing changed on the server that day, and still some or all clients fail.
 |Failure|Blast radius|How you notice|Recovery|
 |Expiry|All visitors|Warnings at one moment|Renew and reload|
 |Key leak|Trust in the site|Report or monitoring|Revoke and replace|
@@ -444,9 +444,9 @@ Test your memory. That is, cover the right column and answer.
 |How many round trips does TLS 1.3 need for a new visit?|One|
 |Should you disable verification to fix an error?|No|
 If an answer was hard, reread section 4. In other words, say the handshake aloud from the start.
-As practice, run the programs above, then open a site's certificate and follow its chain to the root.
+As practice, run the programs above and change one input in each.
 Then turn the computer clock forward in a test machine. That is, watch a good certificate become invalid.
-As a practice task, open a site, click the padlock and read the certificate's names, issuer and dates.
+As a practice task, open a site, click the padlock and read the certificate's names, issuer and dates. Then follow its chain up to the root.
 Then run the policy test and change one setting to see it fail. Then restore it and run the test again to see it pass.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.

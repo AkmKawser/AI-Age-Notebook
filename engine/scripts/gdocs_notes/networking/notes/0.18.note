@@ -103,7 +103,7 @@ Look at the whole system in one picture. That is, find the resolver first, then 
   desc: The stub resolver in your device asks one question. The recursive resolver looks in its cache, and if nothing is there it asks the root server, then the TLD server, then the authoritative server. First, only the bottom row holds the real records. Second, copies live in the top two rows until the TTL ends. Without it: every device would have to search the tree. Takeaway: ask, search, answer, remember.
 Think about what each cache saves. A lookup that walks the whole tree needs several round trips to distant servers. A cached answer needs none of them. That is, the second visitor benefits from the first.
 The price of caching is delay in change. The owner sets the time an answer may live, and then cannot call it back. For example, a one hour value means some users keep the old answer for up to an hour.
-So a team balances two aims. Long times give speed and less load. Short times give quick changes. In other words, the value is a design choice, not a detail.
+So a team balances two aims. In other words, the value is a design choice, not a detail.
 ## 5
 We now follow one company's names as the service grows. That is, each stage adds a need.
 Stage 1: one server has one A record pointing to its address.
@@ -158,7 +158,7 @@ Use at least two authoritative servers in different places. In other words, one 
   desc: Address records hold IP addresses. CNAME is an alias. MX names mail servers. NS delegates. TXT carries verification text and mail policy. First, choose the record by what you need to say. Without it: services could not describe themselves. Takeaway: each type answers one kind of question.
 @photo p1 | A real server opened up, the kind that runs name server software
   rack1u
-  how: Look at the boards, memory and fans inside the case.
+  how: Look at the boards and fans inside the case.
   desc: Authoritative and resolver programs run on machines like this one. First, a name server is software on ordinary hardware. Without it: there would be nothing to answer the question. Takeaway: DNS is a program, running on a real machine.
 ## 8
 Follow one lookup from a browser. That is, see where time is saved.
@@ -221,7 +221,7 @@ You use DNS in every deployment. That is, it shapes how users reach you.
 Mail policy records, SPF, DKIM and DMARC, live in TXT records and help receivers judge whether mail is genuine [8]. For example, a missing record can send your messages to the spam folder.
 You can recognise a DNS problem when an address works but the name does not.
 You can ask a question yourself with the dig or nslookup tools. For example, run nslookup example.com and read the address.
-==DNS is not a fast load balancer.== In other words, cached answers make quick shifting of traffic unreliable.
+==Do not count on DNS to move traffic quickly.== In other words, plan a move hours ahead, not minutes.
 Each of these jobs changes a public record. In other words, plan it and check it from outside.
 ## 11
 Inside resolvers and servers, the work is cache management and careful checking. That is, each answer is stored with a timer.
@@ -338,7 +338,7 @@ Also watch the certificate, because a new address needs a matching one. That is,
 Practise the recovery before you need it. That is, restore one test record from your written copy and measure the time.
 Also decide who is called when a name fails at night. For example, the person needs access to the DNS account and the registrar.
 Keep the registrar login separate and strongly protected. In other words, losing it can lose the name itself.
-After any change, query several public resolvers. By this I mean that one answer from your own machine proves little.
+Do the same after any change. By this I mean that one answer from your own machine proves little.
 @flow d12b | Checking a record change from outside
   Change the record > Ask the owner server > Ask public resolvers > Open the site > Watch errors
   how: Read from left to right.
@@ -469,7 +469,7 @@ Check what you remember. That is, cover the right column and answer.
 If one answer was hard, reread section 4. In other words, draw the walk from resolver to authoritative server.
 As a practice task, run nslookup for a site you use and note the addresses it returns.
 Then use dig with the trace option, if available, and watch each level answer. Note the TTL of each step.
-As practice, run the program above with three names you use, and write down the addresses.
+As practice, change the names in resolve.py to three names you use, run it and write down the addresses.
 Then look up the mail records of one domain. That is, run nslookup with the type set to MX and read the result.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.

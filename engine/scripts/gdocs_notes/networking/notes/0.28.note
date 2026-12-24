@@ -93,7 +93,7 @@ Learn these words first, since every measurement tool reports them [2]. That is,
 Percentile means a point in the sorted results. For example, a p99 of two seconds means one request in a hundred takes at least that long. An average hides the slow ones, so report both the typical and the slow cases.
 Two services with the same average can feel very different. In other words, the slow tail is what people remember.
 A round trip time depends mostly on distance. In other words, faster hardware does not shorten the path.
-Light in fibre covers about 200 kilometres in a millisecond. For example, 4000 kilometres needs at least 40 milliseconds there and back.
+Distance alone costs time. For example, 4000 kilometres of fibre needs at least 40 milliseconds there and back.
 Learn to read them in a timing report, because each one points to a different delay.
 ## 4
 In real life: a page that takes three seconds may spend most of that on many round trips rather than on downloading [3].
@@ -120,7 +120,7 @@ What this is NOT: a speed test number is not your application's speed. It measur
 * Latency, throughput and loss are different limits. Cut round trips first, keep connections warm, and stop one lost packet from blocking everything else.
 Slow start is how TCP begins a new connection. It sends a small amount and grows as confirmations return [15]. So a short transfer may finish before the line reaches full speed, and a warm connection moves data faster than a new one.
 Head-of-line blocking means that one stuck item holds back everything behind it. HTTP/1.1 handles one request at a time on a connection, while HTTP/2 shares one connection among many requests [10]. ==HTTP/2 removed the waiting line in HTTP, but one lost TCP packet still stalls every request on that connection.== That is, the line moved down to the transport.
-QUIC is a transport protocol that runs over UDP and includes encryption [9]. It gives each request its own stream. ==In QUIC, a lost packet delays only the stream it belonged to.== By this I mean that other requests carry on.
+QUIC is a transport protocol that runs over UDP and includes encryption [9]. It gives each request its own stream. ==In QUIC, a lost packet delays only the streams that had data in it.== By this I mean that all other requests carry on.
 HTTP/3 is HTTP carried over QUIC [11]. The requests and replies keep their meaning, and only the road underneath is new.
 QUIC merges the transport and security exchanges. A new connection needs one round trip before data, and a returning one can send data at once, with some risk that an attacker repeats it.
 A QUIC connection is named by an identifier, not by addresses. A phone that moves from Wi-Fi to mobile data can keep the same connection.
@@ -243,8 +243,8 @@ Measure which part is largest before changing anything. For example, a browser's
 A change to the protocol will not help if the server takes two seconds to answer. In other words, fix the largest part first.
 @photo p1b | Real optical fibre, which limits how fast a signal can travel
   fibre
-  how: Follow the thin glass strands that carry light.
-  desc: Light in glass covers about 200 kilometres each millisecond, so distance sets a floor on delay. First, a shorter road means a quicker reply. Without it: speed would be blamed on the server alone. Takeaway: distance is part of performance.
+  how: Look at the drum; the glass fibres are hidden inside the orange cover.
+  desc: Light needs time to cross the cable, so distance sets a floor on delay. First, a shorter road means a quicker reply. Without it: speed would be blamed on the server alone. Takeaway: distance is part of performance.
 Opening a connection has a cost table of its own [13] [14] [16]. That is, each cost can be reduced differently.
 |Cost|Round trips|Paid again when reused|Reduce with|
 |Name lookup|Up to one or more|No|Caching|
@@ -407,7 +407,7 @@ Some protocol details decide speed on real links, so learn them by name. That is
 |Head-of-line blocking|One lost or slow item holds those behind it|HTTP/2 over TCP still has it|
 |QoS (quality of service)|Gives some traffic priority in queues|Works only where the operator applies it|
 When large transfers hang while small ones work, suspect the packet size. For example, a VPN adds headers, so lowering the MSS often cures the stall.
-Inside QUIC, data travels in packets that carry frames for different streams. That is, one packet can serve several requests.
+Inside QUIC, data travels in packets that carry frames for different streams. That is, one packet can carry data for several requests, and losing it then delays each of them.
 First, each packet has a number that is never reused, which makes loss easier to detect.
 Second, the receiver reports which packets arrived, and the sender resends the missing data in a new packet.
 Third, each stream has its own flow control, and the connection has one too.
@@ -429,9 +429,9 @@ A pool that is too small makes callers queue, while one that is too large overlo
 Closing a connection leaves the closing side holding it in TIME_WAIT for a while. For example, opening very many short connections can use up local ports.
 Idle connections are also retired after a set time. That is, this keeps the pool from holding dead ones.
 @flow d9bb | The life of a pooled connection
-  Borrow > Use > Reset > Return > Retire when old
+  Borrow > Use > Reset > Return to pool > Retire when old
   how: Read from left to right.
-  desc: The connection cycles between being idle and being used. First, a failed one is discarded and not returned. Without it: the next caller would inherit the error. Takeaway: always return or discard.
+  desc: A program borrows a connection, uses it, clears its state and gives it back, and an old one is closed for good. This can repeat many times before the last step. First, a connection that failed is not returned at all but closed. Without it: the next caller would inherit the error. Takeaway: always return or discard.
 ## 12
 A small calculator turns the rules into numbers. That is, you can try your own link.
 ```
@@ -667,7 +667,7 @@ First, compare with the baseline. Second, find which percentile and region chang
 A gradual rise is easy to miss without history.
 Keep dashboards that show percentiles over weeks. For example, a line that climbs a few milliseconds each week is a warning long before users complain about it.
 Slowness spreads as queues grow. That is, slowness in one place becomes slowness everywhere.
-First, find where the time goes. Second, compare with a normal day. Third, check recent releases. Fourth, reduce load before adding capacity.
+When you know where the time goes, reduce load before you add capacity.
 A slow service is often worse than a dead one. For example, callers wait and hold threads until they run out too.
 Decide in advance what to show when a part is slow. For example, a page can load without recommendations.
 Connection limits fail in the same way. That is, every caller shares the limit.
@@ -796,7 +796,7 @@ Test your memory. That is, cover the right column and answer.
 |What does a pool hold?|Open connections ready to use|
 |What must a caller do after use?|Return the connection|
 |What cannot reuse remove?|The distance itself|
-If one answer was hard, reread section 4. In other words, redo the product calculation with another link.
+If one answer was hard, reread section 4. Then redo the product calculation of section 8 with another link.
 As a practice task, run ping to a near and a far site and compare the round trip times.
 Then open a web page, look at the request timeline in the browser's developer tools and find the longest chain.
 As further practice, run the page program with your own numbers, then open a site and read its timing chart.
