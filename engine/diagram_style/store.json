@@ -7206,6 +7206,19 @@
   },
   {
    "note": "0.6",
+   "key": "k00c",
+   "kind": "layers",
+   "title": "The seventeen parts of the data link layer",
+   "data": [
+    "Naming and delivery: Ethernet frame; MAC address; MAC address table; ARP",
+    "Sharing the medium: Collision domain; Broadcast domain; CSMA/CD",
+    "The boxes: Unmanaged switch; Managed switch; Layer 3 switch",
+    "Splitting a network: VLAN; Access port; Trunk port; Native VLAN",
+    "Extra jobs: Port mirroring; Power over Ethernet; Spanning Tree Protocol"
+   ]
+  },
+  {
+   "note": "0.6",
    "key": "k01a",
    "kind": "layers",
    "title": "The fields of an Ethernet frame",
@@ -7437,6 +7450,16 @@
    "data": [
     "It can: learn addresses; forward frames; run full duplex",
     "It cannot: make VLANs; mirror a port; be watched from afar"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k08c",
+   "kind": "star",
+   "title": "A switch with four desktop computers",
+   "data": [
+    "centre: Switch",
+    "leaves: PC1; PC2; PC3; PC4"
    ]
   },
   {
