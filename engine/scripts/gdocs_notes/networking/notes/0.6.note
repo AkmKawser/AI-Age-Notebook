@@ -120,6 +120,14 @@ The link layer shows up in design at specific places. That is, you decide it mos
 In public clouds you normally do not manage switches. The provider builds virtual networks, and many forms of broadcast are not supported there.
 For example, software that finds its peers by broadcasting on an office network may find nobody after a move to the cloud. In other words, know which assumptions are about the local link.
 ## 7
+@layers k00c | The seventeen parts of the data link layer
+  Naming and delivery: Ethernet frame; MAC address; MAC address table; ARP
+  Sharing the medium: Collision domain; Broadcast domain; CSMA/CD
+  The boxes: Unmanaged switch; Managed switch; Layer 3 switch
+  Splitting a network: VLAN; Access port; Trunk port; Native VLAN
+  Extra jobs: Port mirroring; Power over Ethernet; Spanning Tree Protocol
+  how: Read each row as one family of parts.
+  desc: The rows group the seventeen parts. The first names and delivers. The second shares the medium. The third is the hardware. The fourth splits a network. The last holds extra jobs. First, each part gets its own section below. Without it: the list would be hard to hold in mind. Takeaway: five families, one layer.
 Here are the seventeen parts of this layer in one table [2]. That is, one look gives you the map before the details.
 |Part|What it is, in one full line|If it is missing or fails|
 |Ethernet frame|The package that carries a packet across one link|Bits have no start and no owner|
@@ -195,6 +203,8 @@ How it works: when a frame arrives, the switch writes down the source address an
 Where you meet it: inside every switch. A managed switch can show it and can hold static entries typed by an administrator.
 Example: the course starts with an empty table. Computer A on port 1 sends to computer B. The switch notes AAA on port 1, floods, and B replies, so BBB is noted on port 2.
 Without it: the switch would behave like a hub and repeat every frame everywhere.
+In the course's example, the switch does not know BBB, so it floods the frame out of port 2 and port 3 [14].
+On a managed switch you can also type static entries into the MAC address table [14].
 No real-world object: the table is data in a switch's memory, not an object.
 @seq k03a | Learning A and B
   actors: Computer A; Switch; Computer B and C
@@ -222,6 +232,7 @@ How it works: the sender broadcasts a request. Every device hears it, and only t
 Where you meet it: on every local IPv4 network. The command arp -a shows the cache on your computer.
 Example: your laptop needs its router at 192.168.1.1. It asks everyone, the router answers, and the laptop can now send its frame.
 Without it: a computer would know where to send by IP but could not fill in the destination MAC address.
+An ARP request is another way for a host, and for the switch, to learn a MAC address [14].
 No real-world object: ARP is a set of messages, not an object.
 @seq k04a | An ARP question and answer
   actors: Laptop; Everyone else; Router
@@ -248,6 +259,8 @@ How it works: a hub makes one large collision domain. A switch in half duplex ma
 Where you meet it: behind hubs, on half-duplex ports and on Wi-Fi radio.
 Example: four computers on a hub form one collision domain. The same four on a half-duplex switch form four.
 Without it: you could not explain why a hub slows a busy office.
+Hubs are old devices that cause many collisions, so switches, which work at layer 2, replaced them [14].
+On a hub, more computers mean more collisions, so performance drops and the network slows.
 No real-world object: a collision domain is an area of the network, not an object.
 @star k05a | One collision domain around a hub
   centre: Hub
@@ -274,6 +287,8 @@ How it works: hubs and switches forward a broadcast to every port. A router does
 Where you meet it: on each local network, and on each VLAN inside a switch.
 Example: the course's author had a faulty docking station that sent ARP requests without stopping. It took the whole home office network down until it was switched off [14].
 Without it: you could not predict who is affected when one device floods the network.
+A broadcast is inefficient and uses many resources, because every device must handle it.
+A faulty docking station once caused a broadcast storm that took the course author's whole office network down [14].
 No real-world object: a broadcast domain is an area of the network, not an object.
 @flow k06a | A router ends the broadcast domain
   LAN 1: broadcast > Switch copies to all > Router receives it > Not forwarded to LAN 2
@@ -297,6 +312,8 @@ How it works: listen first and wait until the line is free. Send frame by frame 
 Where you meet it: only on half-duplex links and hubs. It is switched off on full-duplex links, where collisions cannot happen.
 Example: two computers send together. Both stop, each waits a different random time, and one of them gets in first.
 Without it: shared cables would fill with damaged frames that collide again and again.
+The letters stand for carrier sense multiple access with collision detection.
+The checking and repeating slows the network, while a full duplex link simply sends.
 @photo k07p | A tap on an early shared Ethernet cable
   coaxtap
   how: Look for the thick yellow cable passing through the grey box.
@@ -319,6 +336,7 @@ How it works: it learns MAC addresses by itself and forwards frames. It has no s
 Where you meet it: in ordinary shops and online stores, sold as a consumer grade product.
 Example: you unbox a five-port switch, plug in power and three computers, and they can talk.
 Without it: a small office would need an expert just to join a few computers.
+With a switch, only computer 4 gets a frame meant for it. With a hub, computers 2 and 3 would receive it too.
 @photo k08p | A five-port unmanaged switch
   unmanaged
   how: Find the five sockets and the separate power adapter.
@@ -332,6 +350,11 @@ Without it: a small office would need an expert just to join a few computers.
   It cannot: make VLANs; mirror a port; be watched from afar
   how: Compare the two columns.
   desc: The left column is what you get. The right column needs a managed switch. First, the missing features are why it is cheap. Without it: you might expect VLANs from a home switch. Takeaway: cheap means fixed.
+@star k08c | A switch with four desktop computers
+  centre: Switch
+  leaves: PC1; PC2; PC3; PC4
+  how: Look at the four computers, each on its own link to the switch.
+  desc: The switch memorises the address of each computer. A frame from PC1 to PC4 goes only to PC4. First, each link is separate. Without it: all four would hear everything. Takeaway: the switch delivers to one.
 ### Managed switch
 Definition of managed switch (the course, lecture "Managed versus Unmanaged Switches"): "a business grade or an enterprise grade switch" [14]
 That is, it is a switch that a network administrator sets up and watches.
@@ -363,6 +386,9 @@ How it works: you assign ports to numbered VLANs on a managed switch. A frame st
 Where you meet it: in offices with departments, guests, phones or cameras.
 Example: ports 1 to 3 go to human resources and ports 4 to 6 to accounting. Neither sees the other's data unless that is allowed.
 Without it: everyone in the building would share one network and hear every broadcast.
+A managed switch turns one physical switch into several logical LANs.
+VLANs raise security: human resources and accounting cannot see each other's data unless someone allows it.
+Networks are split by role, not by the place where people sit.
 No real-world object: a VLAN is a setting inside a switch, not an object.
 @cols k10a | One switch, two logical networks
   VLAN HR: port 1; port 2; port 3
@@ -456,6 +482,8 @@ How it works: inside one VLAN it forwards by MAC address. Between VLANs it route
 Where you meet it: in the middle of company networks with many VLANs. It is always a managed switch.
 Example: six departments have six VLANs. An IP route on the layer 3 switch lets VLAN 1 reach VLAN 6.
 Without it: traffic between VLANs would need an outside router.
+It is a switch plus a router in one device, and it is always managed and used with VLANs.
+Companies often choose it when they upgrade, to replace switches and routers with one device.
 @photo k14p | A Cisco Catalyst 3750, a layer 3 switch family
   l3switch
   how: Find the long row of sockets across the front.
@@ -504,6 +532,7 @@ How it works: a PoE switch puts power on the RJ-45 cable. With a standard switch
 Where you meet it: with VoIP phones, wireless access points and IP cameras.
 Example: a camera under the roof gets one cable. It carries both its video and its power.
 Without it: each such device would need a power socket and an adapter as well as a network cable.
+VoIP phones, access points and IP cameras can draw their power from the RJ-45 cable.
 @photo k16p | A PoE injector feeding an access point
   poeinjector
   how: Follow the cables from the wall socket through the slim injector to the access point.
@@ -592,7 +621,7 @@ You can recognise these problems because they affect one segment and not the who
 Application developers rarely change these settings. Network or cloud teams usually do.
 Still, knowing the words lets you describe a fault precisely.
 You can build the same separation yourself. That is, the course gives a lab in Cisco Packet Tracer, a program that imitates network equipment [14].
-Four PCs share one network, 192.168.100.0/24. Two belong to human resources and two to sales. Sales use switch ports 1 and 2, and human resources use ports 3 and 4.
+Four PCs share one network, 192.168.100.0/24. Two belong to human resources (HR) and two to sales. Sales use switch ports 1 and 2, and human resources use ports 3 and 4.
 Step 1: in the switch's VLAN database, add VLAN 10 for human resources and VLAN 20 for sales. Step 2: set ports 1 and 2 to VLAN 20, and ports 3 and 4 to VLAN 10.
 Step 3: from one PC, ping a PC in the other VLAN. A ping is a small test message that asks for a reply. It times out, because no reply comes. Step 4: ping a PC in the same VLAN, and the reply arrives.
 @star k00b | The lab: one switch, two departments

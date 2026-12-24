@@ -1,6 +1,6 @@
 # What a beginner must learn from 0.6 (Rule 118); rewrite of old 0.0.6
 FROM: the Understanding Switches section of the Udemy course Introduction to Computer Networks for Non-Techies and its Layer 2 lesson, which the user asked to have in full; RFC 1208 and RFC 1983 (glossaries); RFC 826 (ARP); IEEE 802.3 and 802.1Q; Kurose and Ross, Computer Networking, chapter 6
-MAIN: d3
+MAIN: k00c
 PARTS: Ethernet frame; MAC address; MAC address table; ARP; Collision domain; Broadcast domain; CSMA/CD; Unmanaged switch; Managed switch; VLAN; Access port; Trunk port; Native VLAN; Layer 3 switch; Port mirroring; Power over Ethernet; Spanning Tree Protocol
 EACH: Its job; How it works; Where you meet it; Example; Without it
 PICTURES: 3
@@ -25,8 +25,8 @@ Data link layer | What is the job of the data link layer? | explain
 LLC | What does the LLC sublayer do? | explain
 MAC sublayer/Media Access Control | What does the MAC sublayer do? | explain
 Flooding | When does a switch flood a frame? | explain
-Half-duplex | What is the difference between half duplex and full duplex? | explain
-Full-duplex | Why are there no collisions on a full-duplex link? | explain
+Half-duplex/half duplex | What is the difference between half duplex and full duplex? | explain
+Full-duplex/full duplex | Why are there no collisions on a full-duplex link? | explain
 CSMA/CA | How does CSMA/CA differ from CSMA/CD? | explain
 Jam signal | What is a jam signal for? | explain
 Broadcast storm | What is a broadcast storm? | explain
