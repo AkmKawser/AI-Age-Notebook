@@ -43,6 +43,44 @@ ABOUT = {
 }
 
 
+FONT = "Roboto"
+BAND = "F1F5F9"  # every second row
+# header colour of each group, in the order of GROUPS
+ACCENTS = ("6D28D9", "BE185D", "0E7490", "B45309", "1D4ED8", "047857", "475569")
+
+
+def style_fonts(doc):
+    """One font everywhere, and navy headings with room around them."""
+    for name, size, colour, before, after in (("Normal", 11, "1E293B", 0, 6), ("Heading 1", 22, "FFFFFF", 0, 14),
+                                              ("Heading 2", 16, NAVY, 20, 8), ("Heading 3", 13, "1D4ED8", 14, 6)):
+        style = doc.styles[name]
+        style.font.name, style.font.size = FONT, Pt(size)
+        style.font.color.rgb = RGBColor.from_string(colour)
+        style.paragraph_format.space_before, style.paragraph_format.space_after = Pt(before), Pt(after)
+        fonts = style.element.get_or_add_rPr().get_or_add_rFonts()
+        for attr in ("asciiTheme", "hAnsiTheme", "cstheme", "eastAsiaTheme"):
+            fonts.attrib.pop(qn(f"w:{attr}"), None)
+        for attr in ("ascii", "hAnsi", "cs"):
+            fonts.set(qn(f"w:{attr}"), FONT)
+
+
+def paint(t, accent):
+    """Coloured header row, shaded every second row, compact cells."""
+    for i, row in enumerate(t.rows):
+        for cell in row.cells:
+            pr = cell._tc.get_or_add_tcPr()
+            for old in pr.findall(qn("w:shd")):
+                pr.remove(old)
+            if i == 0:
+                shade(pr, accent)
+            elif i % 2 == 0:
+                shade(pr, BAND)
+            for para in cell.paragraphs:
+                para.paragraph_format.space_after = para.paragraph_format.space_before = Pt(2)
+                for run in para.runs:
+                    run.font.size = Pt(10)
+
+
 def shade(element, fill):
     shd = OxmlElement("w:shd")
     shd.set(qn("w:val"), "clear")
@@ -90,6 +128,7 @@ def table(doc, rows):
                     p.add_run(" (the source list points this one at the Instagram page)").italic = True
             else:
                 p.add_run(row[c])
+    paint(t, NAVY)
 
 
 GROUPS = [
@@ -125,10 +164,26 @@ def repo_tables(doc, repos):
     p.add_run(f" links found: {len(repos)}, each group sorted by stars, the count of people who saved it.")
     doc.add_paragraph("That is, the repositories near the top of each group are the best known, though stars do not prove quality. "
                       "They were collected by GitHub search and keyword filtering, not checked one by one, so read before you run anything from them.")
+    overview = doc.add_table(rows=1, cols=2)
+    overview.style = "Table Grid"
+    overview.rows[0].cells[0].text, overview.rows[0].cells[1].text = "Group", "Repositories"
     for name, items in groups.items():
+        cells = overview.add_row().cells
+        cells[0].text, cells[1].text = name, f"{len(items):,}"
+    for col, w in zip(overview._tbl.tblGrid.findall(qn("w:gridCol")), (500, 148)):
+        col.set(qn("w:w"), str(w * 20))
+    for row in overview.rows:
+        for cell, w in zip(row.cells, (500, 148)):
+            cell.width = Pt(w)
+    paint(overview, NAVY)
+    for run in (r for c in overview.rows[0].cells for r in c.paragraphs[0].runs):
+        run.bold, run.font.color.rgb = True, RGBColor(255, 255, 255)
+
+    for (name, items), accent in zip(groups.items(), ACCENTS):
         if not items:
             continue
-        doc.add_heading(f"{name} ({len(items)})", level=3)
+        heading = doc.add_heading(f"{name} ({len(items):,})", level=3)
+        heading.runs[0].font.color.rgb = RGBColor.from_string(accent)
         t = doc.add_table(rows=len(items) + 1, cols=4)
         t.style, t.autofit = "Table Grid", False
         widths = (36, 232, 56, 324)  # 648pt
@@ -143,13 +198,15 @@ def repo_tables(doc, repos):
                 if i == 0:
                     run = para.add_run(("#", "Repository", "Stars", "What it is")[c])
                     run.bold, run.font.color.rgb = True, RGBColor(255, 255, 255)
-                    shade(cell._tc.get_or_add_tcPr(), NAVY)
                     continue
                 full, r = items[i - 1]
                 if c == 1:
                     hyperlink(para, words(full), r["url"])
                 else:
                     para.add_run({0: str(i), 2: f"{r['stars']:,}", 3: short(r["desc"])}[c])
+                if c == 2:
+                    para.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+        paint(t, accent)
 
 
 def build(readme, out, repos=None):
@@ -158,8 +215,7 @@ def build(readme, out, repos=None):
     s = doc.sections[0]
     s.orientation, s.page_width, s.page_height = WD_ORIENT.LANDSCAPE, Pt(792), Pt(612)
     s.left_margin = s.right_margin = s.top_margin = s.bottom_margin = Pt(72)
-    doc.styles["Normal"].font.size = Pt(11)
-    doc.styles["Normal"].font.name = "Arial"
+    style_fonts(doc)
 
     h = doc.add_heading(level=1)
     h.alignment = WD_ALIGN_PARAGRAPH.CENTER
