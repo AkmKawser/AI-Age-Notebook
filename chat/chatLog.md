@@ -6864,3 +6864,6 @@ This file records the chronological session log of all user requests, architectu
 
 ## 2026-12-25 Proxies slides (claude)
 - Added 22 story decks for note 0.23 Proxies, Load Balancing and Buffering, with a preview and play link under each section heading.
+
+## 2026-12-25 CDN slides (claude)
+- Added 22 story decks for note 0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection, with a preview and play link under each section heading.
