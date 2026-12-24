@@ -45,6 +45,18 @@ Learn the terms first. That is, they name the parts of large networks.
 An underlay is the real network that carries packets, and an overlay is a virtual one that runs inside it. For example, VXLAN is an overlay method.
 Oversubscription is the ratio of server capacity to upward capacity. In other words, 3 to 1 means the servers could ask for three times what the uplinks carry.
 ## 4
+Official definition of Equal-cost multi-path (ECMP) (RFC 2992, abstract): "Equal-cost multi-path (ECMP) is a routing technique for routing packets along multiple paths of equal cost." [7]
+That is, when several routes are equally good, the router uses more than one of them.
+In simple words: several checkout counters that are equally close, all kept busy.
+Official definition of Virtual eXtensible Local Area Network (VXLAN) (RFC 7348, abstract): "This document describes Virtual eXtensible Local Area Network (VXLAN), which is used to address the need for overlay networks within virtualized data centers accommodating multiple tenants." [8]
+That is, it builds separate networks on top of the real one, so that many customers can share one data centre without seeing each other.
+In simple words: private lanes painted over shared roads.
+Official definition of Software-Defined Networking (SDN) (RFC 7426, abstract): "Software-Defined Networking (SDN) refers to a new approach for network programmability, that is, the capacity to initialize, control, change, and manage network behavior dynamically via open interfaces." [9]
+That is, the network can be set up and changed by software, while it is running, through openly published interfaces.
+In simple words: one control room that programs all the traffic lights.
+Official definition of Multiprotocol Label Switching (MPLS) (RFC 3031, section 2.1): "MPLS stands for "Multiprotocol" Label Switching, multiprotocol because its techniques are applicable to ANY network layer protocol." [10]
+That is, packets are forwarded by a short label, and the method works with whatever network protocol they use.
+In simple words: a coloured tag on a suitcase that each handler reads instead of the full address.
 In real life: a standard, new data centre today uses a spine-leaf design with routing all the way to the rack [2].
 Why this matters so much: applications made of many services send far more traffic between servers than to users. That is, the fabric decides their speed and reliability.
 In a spine-leaf fabric every leaf switch connects to every spine switch. Any server reaches any other server in another rack through leaf, spine and leaf, so the distance is the same for everyone. Capacity grows by adding spines, and the number of racks grows with the number of ports on the spines. ==Every leaf to every spine gives many equal paths of the same length.== Equal cost multipath (ECMP) lets the switches use all these paths. It hashes each flow's addresses and ports to choose one. Large operators often run a routing protocol, commonly BGP, on these switches, so that a failed link simply removes paths.
@@ -321,3 +333,7 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [4] M. Al-Fares, A. Loukissas and A. Vahdat, A Scalable, Commodity Data Center Network Architecture, ACM SIGCOMM, 2008.
 - [5] M. Mahalingam and others, RFC 7348, VXLAN, 2014.
 - [6] E. Rosen, A. Viswanathan and R. Callon, RFC 3031, Multiprotocol Label Switching Architecture, 2001.
+- [7] RFC 2992, https://www.rfc-editor.org/rfc/rfc2992
+- [8] RFC 7348, https://www.rfc-editor.org/rfc/rfc7348
+- [9] RFC 7426, https://www.rfc-editor.org/rfc/rfc7426
+- [10] RFC 3031, https://www.rfc-editor.org/rfc/rfc3031
