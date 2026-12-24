@@ -1,82 +1,82 @@
 {
- "note": "3557acdbd4dc926b2ef083af63f4db313be380a7b3000cf86d01ddfc3b122830",
+ "note": "53898b35ffb0f23acb047ee6d20b4becf1893b1018a11bf7b48f04a616f771d6",
  "date": "2026-12-24",
- "reviewer": "Claude (beginner reviewer)",
+ "reviewer": "second beginner subagent",
  "answers": [
   {
    "term": "Application layer",
    "ok": true,
-   "answer": "Where a person meets the network: programs talk to its protocols (HTTP, IMAP, SMTP, SSH) to send and get data."
+   "answer": "Top layer where you and your programs reach the network; its protocols (HTTP, SMTP and so on) turn your action into a message."
   },
   {
    "term": "Presentation layer",
    "ok": true,
-   "answer": "Translates data so the other computer can read it: character codes, compression, encryption and decryption."
+   "answer": "Puts data in a form both ends understand: character conversion, compression, encryption and decryption."
   },
   {
    "term": "Session layer",
    "ok": true,
-   "answer": "Sets up, manages and ends conversations between hosts, and keeps different programs' conversations apart."
+   "answer": "Opens, manages and closes conversations between hosts and keeps each program's data apart."
   },
   {
    "term": "Transport layer",
    "ok": true,
-   "answer": "Connects program to program; cuts data into segments and reassembles them. TCP gives order and resending, UDP no promises."
+   "answer": "Connects program to program. Cuts data into segments; TCP delivers them error free and in order, UDP does not reorder or resend."
   },
   {
    "term": "Network layer",
    "ok": true,
-   "answer": "Gives logical (IP) addresses and picks the path between networks; makes packets; routers work here."
+   "answer": "Logical IP addressing and path choice (routing) between networks."
   },
   {
    "term": "Data link layer",
    "ok": true,
-   "answer": "Delivers frames inside one local network using MAC addresses; switches work here."
+   "answer": "Delivers inside one local network using MAC addresses, in frames with a header and trailer."
   },
   {
    "term": "Physical layer",
    "ok": true,
-   "answer": "Turns ones and zeros into signals (electricity, light, radio) over cables, jacks and air."
+   "answer": "Sends and receives bits as electrical, light or radio signals over the medium."
   },
   {
    "term": "TCP",
    "ok": true,
-   "answer": "TCP/IP Application = OSI 5-7; Transport, Internet, Link, Physical = OSI 4, 3, 2, 1. Standards merge Link and Physical into four."
+   "answer": "TCP/IP Application covers OSI 5 to 7; Transport is 4, Internet is 3, Link is 2, Physical is 1 (four-level version joins the last two)."
   },
   {
    "term": "Encapsulation",
    "ok": true,
-   "answer": "Each layer adds its own header around the data from above (link adds a trailer too); the receiver removes them in reverse."
+   "answer": "Transport adds a segment header, network a packet header, link a frame header and trailer, then it becomes signals."
   },
   {
    "term": "Port",
    "ok": true,
-   "answer": "A number 0-65535 naming which program on a machine gets the data."
+   "answer": "A number from 0 to 65535 that names one program on a machine."
   },
   {
    "term": "UDP header",
    "ok": true,
-   "answer": "Source port, destination port, length, checksum; 2 bytes each, 8 bytes total."
+   "answer": "Source port, destination port, length, checksum, 2 bytes each, 8 bytes."
   },
   {
    "term": "TCP header",
    "ok": true,
-   "answer": "Ports, sequence, acknowledgment, data offset, flags, window, checksum, urgent pointer; 20 to 60 bytes."
+   "answer": "Ports, sequence, acknowledgment, header length, flags, window, checksum, urgent pointer; 20 to 60 bytes."
   },
   {
    "term": "Sequence number",
    "ok": true,
-   "answer": "Sequence is the stream position of the first byte sent; acknowledgment is the next byte expected."
+   "answer": "Sequence is the position of the first byte carried; acknowledgment is the next byte expected."
   },
   {
    "term": "Checksum",
    "ok": true,
-   "answer": "Catches bytes damaged by accident; does not stop an attacker, who can recompute it."
+   "answer": "Catches accidental damage; does not protect against an attacker who changes bytes and recomputes it."
   },
   {
    "term": "Data",
    "ok": true,
-   "answer": "Data (message)."
+   "answer": "Data (or message)."
   },
   {
    "term": "Segment",
@@ -101,7 +101,7 @@
   {
    "term": "HTTP",
    "ok": true,
-   "answer": "Application layer, 7."
+   "answer": "Layer 7, application."
   },
   {
    "term": "TLS",
@@ -111,27 +111,27 @@
   {
    "term": "TCP",
    "ok": true,
-   "answer": "Transport, layer 4."
+   "answer": "Layer 4."
   },
   {
    "term": "UDP",
    "ok": true,
-   "answer": "Transport, layer 4."
+   "answer": "Layer 4."
   },
   {
    "term": "IP",
    "ok": true,
-   "answer": "Network, layer 3."
+   "answer": "Layer 3."
   },
   {
    "term": "Ethernet",
    "ok": true,
-   "answer": "Data link, layer 2; the IEEE 802.3 standard also covers layer 1."
+   "answer": "Layer 2 (the 802.3 standard also covers layer 1)."
   },
   {
    "term": "Firewall",
    "ok": true,
-   "answer": "Layers 3 and 4; some also read layer 7."
+   "answer": "Layers 3 and 4, some also read layer 7."
   },
   {
    "term": "Router",
@@ -141,7 +141,7 @@
   {
    "term": "Switch",
    "ok": true,
-   "answer": "Layer 2 (a multi-layer switch also routes)."
+   "answer": "Layer 2; a multi-layer switch also routes at layer 3."
   },
   {
    "term": "Hub",
@@ -151,52 +151,52 @@
   {
    "term": "Host layers",
    "ok": true,
-   "answer": "Layers 7, 6, 5 and 4, running in your computer's programs and operating system."
+   "answer": "Layers 7, 6, 5, 4; in your computer's programs and operating system."
   },
   {
    "term": "Media layers",
    "ok": true,
-   "answer": "Layers 3, 2 and 1."
+   "answer": "Layers 3, 2, 1."
   },
   {
    "term": "Simplex",
    "ok": true,
-   "answer": "Only one side sends; the other only listens."
+   "answer": "Only one side sends; the other only listens, like radio."
   },
   {
    "term": "Half duplex",
    "ok": true,
-   "answer": "Both send, but one at a time."
+   "answer": "Both send but one at a time, like a walkie-talkie."
   },
   {
    "term": "Full duplex",
    "ok": true,
-   "answer": "Both send and receive at the same time."
+   "answer": "Both send at the same time, like a phone call."
   },
   {
    "term": "Connection-oriented",
    "ok": true,
-   "answer": "A connection is set up first (three-way handshake) and delivery is confirmed, as in TCP."
+   "answer": "A connection is set up first (handshake) and delivery is confirmed, like certified mail."
   },
   {
    "term": "Connectionless",
    "ok": true,
-   "answer": "No setup and no report back, as in UDP."
+   "answer": "No handshake and nobody reports back, like ordinary mail."
   },
   {
    "term": "Buffering",
    "ok": true,
-   "answer": "Holding data in memory until the other device can take it."
+   "answer": "Holds data in memory until the other device can take it."
   },
   {
    "term": "Windowing",
    "ok": true,
-   "answer": "How much data may be sent before a confirmation arrives."
+   "answer": "How much data is sent at a time; in TCP the bytes waiting for confirmation."
   },
   {
    "term": "Data packet",
    "ok": true,
-   "answer": "Your own data, such as a file, over IPv4 or IPv6."
+   "answer": "Your own data, such as an application install file."
   },
   {
    "term": "Route-update packet",
@@ -211,42 +211,567 @@
   {
    "term": "ICMP",
    "ok": true,
-   "answer": "Short control messages, for example ping asking whether a machine answers."
+   "answer": "Short control messages; ping uses it to ask whether a machine answers."
   },
   {
    "term": "CAM table",
    "ok": true,
-   "answer": "Which MAC address is behind which switch port."
+   "answer": "The list of MAC addresses, used to forward each frame to the right port."
   },
   {
    "term": "LLC",
    "ok": true,
-   "answer": "Watches for damaged frames and limits how much is sent so no device is flooded."
+   "answer": "Controls errors and flow."
   },
   {
    "term": "MAC sublayer",
    "ok": true,
-   "answer": "Handles the 48-bit address and decides when a device may send on the shared medium."
+   "answer": "48-bit physical addressing and media access (logical topology, CSMA)."
   },
   {
    "term": "CSMA",
    "ok": true,
-   "answer": "CSMA/CD: listen, then send; on collision both stop, wait a short random time and retry. Old shared Ethernet."
+   "answer": "Listen, then send; on collision stop, wait a random time and retry."
   },
   {
    "term": "CSMA",
    "ok": true,
-   "answer": "CSMA/CA: listen first and wait a little so a collision is avoided. Used on Wi-Fi."
+   "answer": "Listen, wait a short random time, then send; the receiver confirms."
   },
   {
    "term": "Media converter",
    "ok": true,
-   "answer": "One kind of cable signal into another, such as copper to fibre."
+   "answer": "One media type into another, such as copper to fiber."
   },
   {
    "term": "Modem",
    "ok": true,
    "answer": "Turns digital data into analog signals and back."
+  },
+  {
+   "term": "S1",
+   "ok": true,
+   "answer": "Yes, each of the seven layers has its own section."
+  },
+  {
+   "term": "S2",
+   "ok": true,
+   "answer": "Yes, host layer table and the layer 7 section."
+  },
+  {
+   "term": "S3",
+   "ok": true,
+   "answer": "Yes, layer 7 is where you interact with the computer."
+  },
+  {
+   "term": "S4",
+   "ok": true,
+   "answer": "Yes, between the program you see and the end-user protocols."
+  },
+  {
+   "term": "S5",
+   "ok": true,
+   "answer": "Yes, log in, open Outlook or Chrome, send data."
+  },
+  {
+   "term": "S6",
+   "ok": true,
+   "answer": "Yes, programs only talk to the protocols in the layer."
+  },
+  {
+   "term": "S7",
+   "ok": true,
+   "answer": "Yes, programs give buttons and pictures because people do not read binary."
+  },
+  {
+   "term": "S8",
+   "ok": true,
+   "answer": "Yes, IMAP4 and POP3 fetch, SMTP sends."
+  },
+  {
+   "term": "S9",
+   "ok": true,
+   "answer": "Yes, HTTP and HTTPS."
+  },
+  {
+   "term": "S10",
+   "ok": true,
+   "answer": "Yes, PuTTY speaks SSH or the unencrypted Telnet."
+  },
+  {
+   "term": "S11",
+   "ok": true,
+   "answer": "Yes, stated directly after the examples."
+  },
+  {
+   "term": "S12",
+   "ok": true,
+   "answer": "Yes, down when sending, up when receiving."
+  },
+  {
+   "term": "S13",
+   "ok": true,
+   "answer": "Yes, stated and shown in Diagram 14."
+  },
+  {
+   "term": "S14",
+   "ok": true,
+   "answer": "Yes, one application layer's data can be read by another's."
+  },
+  {
+   "term": "S15",
+   "ok": true,
+   "answer": "Yes, character code conversion."
+  },
+  {
+   "term": "S16",
+   "ok": true,
+   "answer": "Yes, compression makes data smaller and faster to cross."
+  },
+  {
+   "term": "S17",
+   "ok": true,
+   "answer": "Yes, encrypt going down, decrypt going up."
+  },
+  {
+   "term": "S18",
+   "ok": true,
+   "answer": "Yes, Chrome's HTML converted to ASCII."
+  },
+  {
+   "term": "S19",
+   "ok": true,
+   "answer": "Yes, listed in the format table."
+  },
+  {
+   "term": "S20",
+   "ok": true,
+   "answer": "Yes, JPEG, GIF, PNG."
+  },
+  {
+   "term": "S21",
+   "ok": true,
+   "answer": "Yes, MPEG and MP3."
+  },
+  {
+   "term": "S22",
+   "ok": true,
+   "answer": "Yes, TLS and its older version SSL."
+  },
+  {
+   "term": "S23",
+   "ok": true,
+   "answer": "Yes, ASCII and EBCDIC."
+  },
+  {
+   "term": "S24",
+   "ok": true,
+   "answer": "Yes, Diagram 13 has a red arrow down and one up."
+  },
+  {
+   "term": "S25",
+   "ok": true,
+   "answer": "Yes, Diagram 14 shows a search page and its codes."
+  },
+  {
+   "term": "S26",
+   "ok": true,
+   "answer": "Yes, talk between host computers."
+  },
+  {
+   "term": "S27",
+   "ok": true,
+   "answer": "Yes, sets up, manages and tears down sessions."
+  },
+  {
+   "term": "S28",
+   "ok": true,
+   "answer": "Yes, the Outlook, Chrome, Firefox, PuTTY example."
+  },
+  {
+   "term": "S29",
+   "ok": true,
+   "answer": "Yes, data coming up goes to the right application."
+  },
+  {
+   "term": "S30",
+   "ok": true,
+   "answer": "Yes, start, stop and restart."
+  },
+  {
+   "term": "S31",
+   "ok": true,
+   "answer": "Yes, the handshake is TCP at layer 4 and is in addition."
+  },
+  {
+   "term": "S32",
+   "ok": true,
+   "answer": "Yes, with the radio station."
+  },
+  {
+   "term": "S33",
+   "ok": true,
+   "answer": "Yes, with the walkie-talkie."
+  },
+  {
+   "term": "S34",
+   "ok": true,
+   "answer": "Yes, with the phone call."
+  },
+  {
+   "term": "S35",
+   "ok": true,
+   "answer": "Yes, stated that protocols work in different modes."
+  },
+  {
+   "term": "S36",
+   "ok": true,
+   "answer": "Yes, Diagram 18 shows Can We Talk then the page."
+  },
+  {
+   "term": "S37",
+   "ok": true,
+   "answer": "Yes, bottom host layer, segments."
+  },
+  {
+   "term": "S38",
+   "ok": true,
+   "answer": "Yes, the 1 GB file example."
+  },
+  {
+   "term": "S39",
+   "ok": true,
+   "answer": "Yes, error free, in sequence, reassembled with TCP."
+  },
+  {
+   "term": "S40",
+   "ok": true,
+   "answer": "Yes, both kinds are in the table."
+  },
+  {
+   "term": "S41",
+   "ok": true,
+   "answer": "Yes, programs use one or the other."
+  },
+  {
+   "term": "S42",
+   "ok": true,
+   "answer": "Yes, three short messages, visible in Wireshark."
+  },
+  {
+   "term": "S43",
+   "ok": true,
+   "answer": "Yes, stated."
+  },
+  {
+   "term": "S44",
+   "ok": true,
+   "answer": "Yes, certified and ordinary mail."
+  },
+  {
+   "term": "S45",
+   "ok": true,
+   "answer": "Yes, fast new server to old PC, data waits in memory."
+  },
+  {
+   "term": "S46",
+   "ok": true,
+   "answer": "Yes, both named as flow control tools for reliable delivery."
+  },
+  {
+   "term": "S47",
+   "ok": true,
+   "answer": "Yes, devices negotiate how much is sent, with the TCP correction."
+  },
+  {
+   "term": "S48",
+   "ok": true,
+   "answer": "Yes, Diagram 23 has twelve numbered pieces."
+  },
+  {
+   "term": "S49",
+   "ok": true,
+   "answer": "Yes, top of the media layers, where network engineers work."
+  },
+  {
+   "term": "S50",
+   "ok": true,
+   "answer": "Yes, path determination is routing."
+  },
+  {
+   "term": "S51",
+   "ok": true,
+   "answer": "Yes, logical addressing with IP."
+  },
+  {
+   "term": "S52",
+   "ok": true,
+   "answer": "Yes, routers use routing protocols between networks."
+  },
+  {
+   "term": "S53",
+   "ok": true,
+   "answer": "Yes, segment gets an IP header with source and destination."
+  },
+  {
+   "term": "S54",
+   "ok": true,
+   "answer": "Yes, IP is the main protocol of the Internet and WANs."
+  },
+  {
+   "term": "S55",
+   "ok": true,
+   "answer": "Yes, 32-bit and 128-bit versions."
+  },
+  {
+   "term": "S56",
+   "ok": true,
+   "answer": "Yes, the install file example."
+  },
+  {
+   "term": "S57",
+   "ok": true,
+   "answer": "Yes, neighbouring routers exchange them."
+  },
+  {
+   "term": "S58",
+   "ok": true,
+   "answer": "Yes, typed by a person or learned automatically."
+  },
+  {
+   "term": "S59",
+   "ok": true,
+   "answer": "Yes, hop count, cost by speed, speed and delay."
+  },
+  {
+   "term": "S60",
+   "ok": true,
+   "answer": "Yes, the router A and B example."
+  },
+  {
+   "term": "S61",
+   "ok": true,
+   "answer": "Yes, multi-layer switch row."
+  },
+  {
+   "term": "S62",
+   "ok": true,
+   "answer": "Yes, ICMP and ping in the layer 3 table."
+  },
+  {
+   "term": "S63",
+   "ok": true,
+   "answer": "Yes, Diagram 26 shows two IP addresses and the Internet."
+  },
+  {
+   "term": "S64",
+   "ok": true,
+   "answer": "Yes, the packet becomes a frame."
+  },
+  {
+   "term": "S65",
+   "ok": true,
+   "answer": "Yes, switching layer, local delivery only."
+  },
+  {
+   "term": "S66",
+   "ok": true,
+   "answer": "Yes, MAC address burned onto the NIC."
+  },
+  {
+   "term": "S67",
+   "ok": true,
+   "answer": "Yes, CAM table and forwarding."
+  },
+  {
+   "term": "S68",
+   "ok": true,
+   "answer": "Yes, Diagram 30."
+  },
+  {
+   "term": "S69",
+   "ok": true,
+   "answer": "Yes, stated plainly."
+  },
+  {
+   "term": "S70",
+   "ok": true,
+   "answer": "Yes, sending and receiving diagrams 28 and 29."
+  },
+  {
+   "term": "S71",
+   "ok": true,
+   "answer": "Yes, LLC and MAC."
+  },
+  {
+   "term": "S72",
+   "ok": true,
+   "answer": "Yes, errors and flow control so no device is overwhelmed."
+  },
+  {
+   "term": "S73",
+   "ok": true,
+   "answer": "Yes, layer 2 inside the LAN, layer 4 across networks."
+  },
+  {
+   "term": "S74",
+   "ok": true,
+   "answer": "Yes, the offices next door example."
+  },
+  {
+   "term": "S75",
+   "ok": true,
+   "answer": "Yes, 48-bit MAC address."
+  },
+  {
+   "term": "S76",
+   "ok": true,
+   "answer": "Yes, Ethernet is popular, Token Ring antiquated."
+  },
+  {
+   "term": "S77",
+   "ok": true,
+   "answer": "Yes, spelled out and explained."
+  },
+  {
+   "term": "S78",
+   "ok": true,
+   "answer": "Yes, collision detection on wired cable."
+  },
+  {
+   "term": "S79",
+   "ok": true,
+   "answer": "Yes, collision avoidance on wireless."
+  },
+  {
+   "term": "S80",
+   "ok": true,
+   "answer": "Yes, Diagram 31."
+  },
+  {
+   "term": "S81",
+   "ok": true,
+   "answer": "Yes, bottom media layer where frames become bits."
+  },
+  {
+   "term": "S82",
+   "ok": true,
+   "answer": "Yes, ones and zeros over a physical and electrical medium."
+  },
+  {
+   "term": "S83",
+   "ok": true,
+   "answer": "Yes, electricity, light, radio."
+  },
+  {
+   "term": "S84",
+   "ok": true,
+   "answer": "Yes, both cable types named."
+  },
+  {
+   "term": "S85",
+   "ok": true,
+   "answer": "Yes, cabling, jacks, patch panels."
+  },
+  {
+   "term": "S86",
+   "ok": true,
+   "answer": "Yes, star, ring and mesh explained."
+  },
+  {
+   "term": "S87",
+   "ok": true,
+   "answer": "Yes, IEEE 802.3 at layers 1 and 2."
+  },
+  {
+   "term": "S88",
+   "ok": true,
+   "answer": "Yes, hub copies to every port."
+  },
+  {
+   "term": "S89",
+   "ok": true,
+   "answer": "Yes, copper to fiber example."
+  },
+  {
+   "term": "S90",
+   "ok": true,
+   "answer": "Yes, modulate and demodulate explained."
+  },
+  {
+   "term": "S91",
+   "ok": true,
+   "answer": "Yes, added going down, removed going up."
+  },
+  {
+   "term": "S92",
+   "ok": true,
+   "answer": "Yes, crossover cable case."
+  },
+  {
+   "term": "S93",
+   "ok": true,
+   "answer": "Yes, top three are simply data."
+  },
+  {
+   "term": "S94",
+   "ok": true,
+   "answer": "Yes, TCP or UDP segment header."
+  },
+  {
+   "term": "S95",
+   "ok": true,
+   "answer": "Yes, source and destination IP."
+  },
+  {
+   "term": "S96",
+   "ok": true,
+   "answer": "Yes, source and destination MAC in the frame."
+  },
+  {
+   "term": "S97",
+   "ok": true,
+   "answer": "Yes, stated."
+  },
+  {
+   "term": "S98",
+   "ok": true,
+   "answer": "Yes, headers stripped and pieces joined."
+  },
+  {
+   "term": "S99",
+   "ok": true,
+   "answer": "Yes, Diagram 38 shows both stacks."
+  },
+  {
+   "term": "S100",
+   "ok": true,
+   "answer": "Yes, the longer journey."
+  },
+  {
+   "term": "S101",
+   "ok": true,
+   "answer": "Yes, stated."
+  },
+  {
+   "term": "S102",
+   "ok": true,
+   "answer": "Yes, step 2."
+  },
+  {
+   "term": "S103",
+   "ok": true,
+   "answer": "Yes, step 3."
+  },
+  {
+   "term": "S104",
+   "ok": true,
+   "answer": "Yes, step 6."
+  },
+  {
+   "term": "S105",
+   "ok": true,
+   "answer": "Yes, Diagram 39."
   }
  ]
 }
