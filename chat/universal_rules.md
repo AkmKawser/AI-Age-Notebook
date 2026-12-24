@@ -1635,4 +1635,4 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 - **Values**: `Yes` (system design courses, books or interviews discuss it) or `Domain-specific` (it belongs to one field, product or vendor).
 - **New rows**: every row added to the index fills this column.
 - **Never** delete or hide a topic because it is marked `Domain-specific`.
-- **Highlight (added 2026-12-24)**: a `Yes` cell gets a green highlighter in both the Google Doc and the local .docx copy. `Domain-specific` cells are not highlighted.
+- **Green cell (updated 2026-12-24)**: a `Yes` cell has a green background colour filling the whole table cell, in both the Google Doc and the local .docx copy. Never use a text highlighter for this. `Domain-specific` cells are not coloured.
