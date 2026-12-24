@@ -54,6 +54,15 @@ In simple words: drop the order in a tray and pick up the result when it is read
 Official definition of eBPF (ebpf.io, What is eBPF (official project site)): "eBPF is a revolutionary technology with origins in the Linux kernel that can run sandboxed programs in a privileged context such as the operating system kernel." [9]
 That is, small programs run safely walled off inside the most trusted part of the operating system.
 In simple words: a supervised visitor allowed to work inside the control room.
+Definition of network interface controller (NIC) (Wikipedia, Network interface controller): "A network interface controller (NIC, also known as a network interface card, network adapter, LAN adapter and physical network interface) is a computer hardware component that connects a computer to a computer network." [10]
+That is, it is the piece of hardware through which the computer sends and receives.
+In simple words: the computer's door to the network.
+Definition of interrupt (Wikipedia, Interrupt): "In digital computers, an interrupt is a request for the processor to interrupt currently executing code (when permitted), so that the event can be processed in a timely manner." [11]
+That is, a device asks the processor to pause what it is doing and to deal with something that just happened.
+In simple words: a doorbell that makes you stop and answer.
+Definition of XDP (eXpress Data Path) (Wikipedia, Express Data Path): "XDP (eXpress Data Path) is an eBPF-based high-performance network data path used to send and receive network packets at high rates by bypassing most of the operating system networking stack." [12]
+That is, a small eBPF program handles a packet very early, before most of the usual kernel steps.
+In simple words: sorting letters at the door instead of sending every one upstairs.
 In real life: a performance engineer looks for drops at each queue before touching any setting [2].
 Why this matters so much: latency and throughput limits on a busy server often come from this path rather than the network. That is, you cannot fix what you cannot locate.
 The receive path goes like this. The card writes the packet into a slot of its receive ring using direct memory access and raises an interrupt. The driver's handler does little except schedule the polling routine, called NAPI. NAPI is the Linux method that switches from interrupts to polling. It turns further interrupts off and reads packets in batches. ==An interrupt starts the work and polling does the bulk of it.== Each packet becomes a kernel structure and climbs the stack through IP and TCP or UDP. Filtering and connection tracking may apply there. The data is queued on the socket, and when your program calls read, the kernel copies it into your memory.
@@ -335,3 +344,6 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [7] Linux kernel documentation, https://docs.kernel.org/networking/msg_zerocopy.html
 - [8] Linux manual page io_uring(7) (official documentation), https://man7.org/linux/man-pages/man7/io_uring.7.html
 - [9] ebpf.io, https://ebpf.io/what-is-ebpf/
+- [10] Wikipedia, https://en.wikipedia.org/wiki/Network_interface_controller
+- [11] Wikipedia, https://en.wikipedia.org/wiki/Interrupt
+- [12] Wikipedia, https://en.wikipedia.org/wiki/Express_Data_Path

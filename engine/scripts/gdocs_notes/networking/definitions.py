@@ -394,10 +394,133 @@ D = {
         "Observability lets you understand a system from the outside by letting you ask questions about that system without knowing its inner workings.",
         "from what the system reports you can answer questions about it, without reading its insides.",
         "a car dashboard that tells you what is wrong without opening the engine."),
+    'p2p': ('peer-to-peer (P2P)', 'Wikipedia, Peer-to-peer',
+        'https://en.wikipedia.org/wiki/Peer-to-peer',
+        'Peer-to-peer (P2P) computing or networking is a distributed computing or networking architecture in which participants share part of their own resources, such as processing power, storage, or network capacity.',
+        'the members of the network lend each other what they have. No single central machine owns all of it.',
+        'neighbours who share tools directly, without a rental shop.'),
+    'signal': ('signal', 'Wikipedia, Signal',
+        'https://en.wikipedia.org/wiki/Signal',
+        'In signal processing, a signal is a function that conveys information about a phenomenon.',
+        'a signal is something that changes in a way that carries information, for example a voltage that goes up and down.',
+        'a change that carries a message.'),
+    'medium': ('transmission medium', 'Wikipedia, Transmission medium',
+        'https://en.wikipedia.org/wiki/Transmission_medium',
+        'A transmission medium is a system or substance that can mediate the propagation of signals for the purposes of telecommunication.',
+        'it is whatever the signal travels through, so that two sides can communicate.',
+        'the road of the signal: a copper wire, a glass fibre or the air.'),
+    'stp': ('Spanning Tree Protocol (STP)', 'Wikipedia, Spanning Tree Protocol',
+        'https://en.wikipedia.org/wiki/Spanning_Tree_Protocol',
+        'The Spanning Tree Protocol (STP) is a network protocol that builds a loop-free logical topology for Ethernet networks.',
+        'switches agree on which links to use, so that no frame can travel in a circle.',
+        'closing a few roads on the map so that nobody drives round and round.'),
+    'portfw': ('port forwarding', 'Wikipedia, Port forwarding',
+        'https://en.wikipedia.org/wiki/Port_forwarding',
+        'In computer networking, port forwarding or port mapping is an application of network address translation (NAT) that redirects a communication request from one address and port number combination to another while the packets are traversing a network gateway, such as a router or firewall.',
+        'the router changes where an incoming request goes, from its own address and port to a machine inside.',
+        'a receptionist who sends every call for one extension to one desk.'),
+    'lb': ('load balancing', 'Wikipedia, Load balancing (computing)',
+        'https://en.wikipedia.org/wiki/Load_balancing_(computing)',
+        'In computing, load balancing is the process of distributing a set of tasks over a set of resources (computing units) with the aim of making their overall processing more efficient.',
+        'the work is spread over several machines, so that the whole group does it better. A load balancer is the part that does the spreading.',
+        'a guard who sends each customer to the shortest queue.'),
+    'buffer': ('buffer', 'Wikipedia, Data buffer',
+        'https://en.wikipedia.org/wiki/Data_buffer',
+        'In computer science, a data buffer (or just buffer) is a region of memory used to store data temporarily while it is being moved from one place to another.',
+        'it is a holding space for data that has arrived and has not left yet.',
+        'a waiting room for data.'),
+    'edge': ('edge computing', 'Wikipedia, Edge computing',
+        'https://en.wikipedia.org/wiki/Edge_computing',
+        'Edge computing is a distributed computing model that brings computation and data storage closer to the sources of data.',
+        'work and data are moved from a far data centre to places near where they are produced or used.',
+        'a corner shop instead of one warehouse far away.'),
+    'nic': ('network interface controller (NIC)', 'Wikipedia, Network interface controller',
+        'https://en.wikipedia.org/wiki/Network_interface_controller',
+        'A network interface controller (NIC, also known as a network interface card, network adapter, LAN adapter and physical network interface) is a computer hardware component that connects a computer to a computer network.',
+        'it is the piece of hardware through which the computer sends and receives.',
+        "the computer's door to the network."),
+    'irq': ('interrupt', 'Wikipedia, Interrupt',
+        'https://en.wikipedia.org/wiki/Interrupt',
+        'In digital computers, an interrupt is a request for the processor to interrupt currently executing code (when permitted), so that the event can be processed in a timely manner.',
+        'a device asks the processor to pause what it is doing and to deal with something that just happened.',
+        'a doorbell that makes you stop and answer.'),
+    'xdp': ('XDP (eXpress Data Path)', 'Wikipedia, Express Data Path',
+        'https://en.wikipedia.org/wiki/Express_Data_Path',
+        'XDP (eXpress Data Path) is an eBPF-based high-performance network data path used to send and receive network packets at high rates by bypassing most of the operating system networking stack.',
+        'a small eBPF program handles a packet very early, before most of the usual kernel steps.',
+        'sorting letters at the door instead of sending every one upstairs.'),
+    'homa': ('Homa', 'Homa project wiki, overview',
+        'https://homa-transport.atlassian.net/wiki/spaces/HOMA/overview',
+        'Homa is a new transport protocol for modern datacenters.',
+        'it does the job of a transport protocol such as TCP, and it was designed for traffic inside data centres.',
+        'a different delivery service built for short trips inside one big building.'),
+    'troubleshoot': ('troubleshooting', 'SolarWinds IT glossary, Network troubleshooting',
+        'https://www.solarwinds.com/resources/it-glossary/network-troubleshooting',
+        'Troubleshooting is a repetitive, rigorous, and effective process that involves regular analysis and testing of individual network components to ensure smooth operations.',
+        'it is a careful routine that is done again and again, checking one part of the network at a time.',
+        'finding the broken part by testing the parts one by one.'),
+    'capacity': ('capacity planning', 'IBM Think, What is capacity planning?',
+        'https://www.ibm.com/think/topics/capacity-planning',
+        'Capacity planning is a strategic process that examines the production capacity and resources an organization needs to meet current and future demand.',
+        'it asks how much is needed today and later. In a network the resources are links, devices and servers.',
+        'buying a bigger water pipe before the tap runs dry.'),
+    'automation': ('network automation', 'TechTarget, network automation',
+        'https://www.techtarget.com/searchnetworking/definition/network-automation',
+        'Network automation is a process that uses intelligent software to automate the management, configuration, deployment, testing and operation of both physical and virtual devices.',
+        'software does the routine work on network devices that a person would otherwise type by hand.',
+        'one recipe applied to a hundred switches.'),
+    'gslb': ('global server load balancing (GSLB)', 'Cloudflare Learning Center, What is global server load balancing?',
+        'https://www.cloudflare.com/learning/cdn/glossary/global-server-load-balancing-gslb/',
+        'Global server load balancing (GSLB) is a method of distributing Internet traffic to a network of servers across the globe, creating a faster and more reliable user experience.',
+        'users are spread over servers in many places of the world, so that answers come faster and one site failing matters less.',
+        'sending each caller to a suitable branch of a worldwide company.'),
+    'portsec': ('port security', 'NetworkAcademy.IO, Port Security',
+        'https://www.networkacademy.io/ccna/network-security/port-security',
+        'On Cisco Catalyst switches, port security is a per-interface feature that enforces a limit and a list of allowed MAC addresses.',
+        'each switch port can be told how many devices, and which ones, may use it.',
+        'a guest list at one door.'),
+    'snooping': ('DHCP snooping', 'Wikipedia, DHCP snooping',
+        'https://en.wikipedia.org/wiki/DHCP_snooping',
+        'In computer networking, DHCP snooping is a series of techniques applied to improve the security of a Dynamic Host Configuration Protocol (DHCP) infrastructure.',
+        'the switch watches DHCP messages and blocks the ones that should not be there, such as answers from a fake server.',
+        'a clerk who checks that only the real reception desk hands out room numbers.'),
+    'dai': ('Dynamic ARP Inspection (DAI)', 'Fortinet FortiSwitch administration guide, Dynamic ARP inspection',
+        'https://docs.fortinet.com/document/fortiswitch/7.0.4/administration-guide/500016',
+        'Dynamic ARP Inspection (DAI) prevents man-in-the-middle attacks and IP address spoofing by checking that packets from untrusted ports have valid IP-MAC-address binding.',
+        'the switch checks that the IP address and the MAC address in a message really belong together.',
+        'checking that the name on a badge matches the face.'),
+    '4g': ('4G', 'Wikipedia, 4G',
+        'https://en.wikipedia.org/wiki/4G',
+        '4G is the fourth generation of cellular network technology, introduced between 2000 and 2010.',
+        'it is one step in the line of mobile phone networks, the one after 3G.',
+        'the mobile network that made phone video ordinary.'),
+    '5g': ('5G', 'Wikipedia, 5G',
+        'https://en.wikipedia.org/wiki/5G',
+        '5G is the fifth generation of cellular network technology and the successor to 4G.',
+        'it is the generation that comes after 4G.',
+        'the newer mobile network.'),
+    'wpa3': ('WPA3', 'TechTarget, WPA3',
+        'https://www.techtarget.com/searchsecurity/definition/WPA3',
+        'WPA3 (Wi-Fi Protected Access 3) is the third iteration of a security certification standard developed by the Wi-Fi Alliance.',
+        'it is the third version of the Wi-Fi security certification, and the Wi-Fi Alliance tests products against it.',
+        'the newer lock on a wireless network.'),
+    'sdwan': ('SD-WAN', 'Wikipedia, SD-WAN',
+        'https://en.wikipedia.org/wiki/SD-WAN',
+        'A software-defined wide area network (SD-WAN) is a wide area network (WAN) that uses software-defined networking technology, such as communicating over the Internet using overlay tunnels which are encrypted when destined for internal organization locations.',
+        'software controls how the branches of a company are connected, often through encrypted tunnels over the ordinary Internet.',
+        'one smart dispatcher for all the roads between offices.'),
+    'spineleaf': ('spine-leaf', 'TechTarget, leaf-spine',
+        'https://www.techtarget.com/searchdatacenter/definition/Leaf-spine',
+        'Spine-leaf, or leaf-spine, is a two-layer network topology composed of spine and leaf switches.',
+        'there are two levels of switches. Servers connect to the leaf switches, and the leaf switches connect through the spine switches.',
+        'two floors: the desks below and the corridors above that join them.'),
 }
 
+# read on reference sites and blogs, so they are not headed "Official" (Rule 119)
+UNOFFICIAL = {'p2p', 'signal', 'medium', 'stp', 'portfw', 'lb', 'buffer', 'edge', 'nic', 'irq', 'xdp', 'homa', 'troubleshoot', 'capacity', 'automation', 'gslb', 'portsec', 'snooping', 'dai', '4g', '5g', 'wpa3', 'sdwan', 'spineleaf'}
+
 NOTES = {
-    "0.0.1": "network host client server lan wan",
+    "0.0.1": "network host client server lan wan p2p",
     "0.0.2": "bandwidth latency",
     "0.0.3": "protocol standard packetsw",
     "0.4": "osi encaps",
@@ -436,6 +559,9 @@ NOTES = {
     "0.6.3": "dns tcp tls http",
 }
 
+for _code, _keys in {'0.0.2': 'signal medium', '0.0.6': 'stp', '0.11': 'portfw', '0.23': 'lb buffer', '0.4.1': 'edge', '0.10': 'nic irq xdp', '0.12a': 'homa', '0.30': 'troubleshoot', '0.13': 'capacity automation', '0.12': 'gslb', '0.0.15': 'portsec snooping dai', '0.0.7': '4g 5g wpa3', '0.34': 'sdwan spineleaf'}.items():
+    NOTES[_code] = f"{NOTES.get(_code, '')} {_keys}".strip()
+
 
 def blocks(keys, first_ref):
     """The three-paragraph definition blocks and their reference lines, numbered from first_ref."""
@@ -445,22 +571,32 @@ def blocks(keys, first_ref):
         if url not in numbers:
             numbers[url] = first_ref + len(numbers)
             refs.append(f"[{numbers[url]}] {source.split(',')[0]}, {url}")
-        text += [f"Official definition of {term} ({source}): \"{quote}\" [{numbers[url]}]",
+        head = "Definition" if key in UNOFFICIAL else "Official definition"
+        text += [f"{head} of {term} ({source}): \"{quote}\" [{numbers[url]}]",
                  f"That is, {that}", f"In simple words: {simple}"]
     return text, refs
 
 
+def missing_keys(text, keys):
+    """The keys whose block is not yet in the note or document text."""
+    return [k for k in keys if f"efinition of {D[k][0]} (" not in text]
+
+
 def add(path: Path, keys) -> str:
     raw = path.read_text(encoding="utf-8")
-    if "Official definition of " in raw:
-        return "already has them"
+    keys = missing_keys(raw, keys)
+    if not keys:
+        return "nothing to add"
     lines = raw.split("\n")
     step4, step22 = lines.index("## 4"), lines.index("## 22")
     last = max(int(n) for ln in lines[step22:] for n in re.findall(r"^- \[(\d+)\]", ln))
     text, refs = blocks(keys, last + 1)
     end = max(i for i in range(step22, len(lines)) if lines[i].startswith("- [")) + 1
     lines[end:end] = [f"- {r}" for r in refs]
-    lines[step4 + 1:step4 + 1] = text
+    at = step4 + 1
+    while lines[at].startswith(("Official definition of ", "Definition of ")):
+        at += 3
+    lines[at:at] = text
     path.write_text("\n".join(lines), encoding="utf-8")
     return f"{len(keys)} definition(s)"
 

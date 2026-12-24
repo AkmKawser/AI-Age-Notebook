@@ -52,6 +52,15 @@ In simple words: a local network you join without a cable.
 Official definition of Wi-Fi (NIST CSRC glossary, from NISTIR 7250): "a generic term that refers to a wireless local area network that observes the IEEE 802.11 protocol." [8]
 That is, Wi-Fi is the everyday name for a wireless local network that follows the IEEE 802.11 rules.
 In simple words: the wireless network in your home or office.
+Definition of 4G (Wikipedia, 4G): "4G is the fourth generation of cellular network technology, introduced between 2000 and 2010." [9]
+That is, it is one step in the line of mobile phone networks, the one after 3G.
+In simple words: the mobile network that made phone video ordinary.
+Definition of 5G (Wikipedia, 5G): "5G is the fifth generation of cellular network technology and the successor to 4G." [10]
+That is, it is the generation that comes after 4G.
+In simple words: the newer mobile network.
+Definition of WPA3 (TechTarget, WPA3): "WPA3 (Wi-Fi Protected Access 3) is the third iteration of a security certification standard developed by the Wi-Fi Alliance." [11]
+That is, it is the third version of the Wi-Fi security certification, and the Wi-Fi Alliance tests products against it.
+In simple words: the newer lock on a wireless network.
 In real life: the access point on your ceiling is a small computer with two or more radios, an Ethernet socket and antennas. A mobile base station is a cabinet of radio equipment connected to panel antennas on a mast and to the operator's network by fibre or microwave [1].
 Why this matters so much: most users of your system arrive over a wireless link. Their delay changes, their packets get lost and their address can change in the middle of a session. That is, software that assumes a steady wired link will behave badly for real people.
 Start with Wi-Fi, the common name for the IEEE 802.11 family [3]. In the usual mode, devices called stations connect to an access point. The access point is a bridge between the radio side and the wired side. It works at the data link layer, so stations on it can be on the same local network as wired machines.
@@ -374,3 +383,6 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [6] Wi-Fi Alliance, WPA3 Specification.
 - [7] NIST CSRC glossary, https://csrc.nist.gov/glossary/term/wireless_local_area_network
 - [8] NIST CSRC glossary, https://csrc.nist.gov/glossary/term/wi_fi
+- [9] Wikipedia, https://en.wikipedia.org/wiki/4G
+- [10] Wikipedia, https://en.wikipedia.org/wiki/5G
+- [11] TechTarget, https://www.techtarget.com/searchsecurity/definition/WPA3

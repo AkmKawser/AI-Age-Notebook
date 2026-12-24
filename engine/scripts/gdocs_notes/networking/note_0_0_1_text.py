@@ -94,6 +94,9 @@ STEPS = [
     "Official definition of wide area network (WAN) (RFC 1983, glossary entry \"Wide Area Network (WAN)\"): \"A network, usually constructed with serial lines, which covers a large geographic area.\" [9]",
     "That is, what makes it wide is distance. Serial lines are links that send bits one after another between two far points.",
     "In simple words: a network that joins cities or countries.",
+    "Definition of peer-to-peer (P2P) (Wikipedia, Peer-to-peer): \"Peer-to-peer (P2P) computing or networking is a distributed computing or networking architecture in which participants share part of their own resources, such as processing power, storage, or network capacity.\" [11]",
+    "That is, the members of the network lend each other what they have. No single central machine owns all of it.",
+    "In simple words: neighbours who share tools directly, without a rental shop.",
     "In real life: the equipment is hardware, and the rules are carried out by software. A network card (a chip with a socket or an antenna) is something you can hold. The protocol running on it is invisible, like the grammar of a language.",
     "Why this matters so much: almost every system you will ever design is more than one machine. The moment there are two machines, everything they do together crosses a network, so its limits become the limits of your system [2]. That is, if the network is slow, lossy or broken, the best code on either side cannot hide it.",
     "Put in the everyday words of this note, a network is ==two or more devices that exchange data over paths by following agreed rules==. By this I mean that three ingredients must all be present, and a missing one gives you no network at all.",
@@ -335,6 +338,7 @@ STEPS = [
         "[8] RFC 9293, Transmission Control Protocol, 2022 (ordering, loss and retransmission).",
         "[9] RFC 1983, https://www.rfc-editor.org/rfc/rfc1983",
         "[10] RFC 1122, https://www.rfc-editor.org/rfc/rfc1122",
+        "[11] Wikipedia, https://en.wikipedia.org/wiki/Peer-to-peer",
     ]),
 ]),
 ]

@@ -62,6 +62,12 @@ In simple words: how wide the road is, which limits how much can travel at once.
 Official definition of latency (NIST CSRC glossary, from CNSSI 4009-2022): "The delay in processing or in availability." [8]
 That is, it is waiting time, whether the wait is for work to be done or for something to become ready.
 In simple words: how long you wait before the answer starts to arrive.
+Definition of signal (Wikipedia, Signal): "In signal processing, a signal is a function that conveys information about a phenomenon." [9]
+That is, a signal is something that changes in a way that carries information, for example a voltage that goes up and down.
+In simple words: a change that carries a message.
+Definition of transmission medium (Wikipedia, Transmission medium): "A transmission medium is a system or substance that can mediate the propagation of signals for the purposes of telecommunication." [10]
+That is, it is whatever the signal travels through, so that two sides can communicate.
+In simple words: the road of the signal: a copper wire, a glass fibre or the air.
 In real life: the cable and the antenna are hardware. The rules for turning bits into signals are carried out by a chip on the network card (a small circuit called the PHY, short for physical layer). You can touch the card, but you cannot see the pattern it sends.
 Why this matters so much: every limit in a network starts here. A design that ignores distance or link capacity can be perfect on a whiteboard and unusable in real life [2]. That is, ==physics sets the floor, and software can only work above it==.
 A signal is ==a physical quantity that the sender changes so that the receiver can recover bits==. By this I mean that something measurable, such as voltage, light intensity or a radio wave, is moved in an agreed pattern.
@@ -329,3 +335,5 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [6] T. Standage, The Victorian Internet, 1998 (history of the telegraph).
 - [7] RFC 1983, https://www.rfc-editor.org/rfc/rfc1983
 - [8] NIST CSRC glossary, https://csrc.nist.gov/glossary/term/latency
+- [9] Wikipedia, https://en.wikipedia.org/wiki/Signal
+- [10] Wikipedia, https://en.wikipedia.org/wiki/Transmission_medium

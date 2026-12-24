@@ -58,6 +58,9 @@ In simple words: one emergency number answered by the nearest station.
 Official definition of Remote Direct Memory Access (RDMA) (RFC 5040, section 2.4): "A method of accessing memory on a remote system in which the local system specifies the remote location of the data to be transferred." [9]
 That is, one machine names the exact place in another machine's memory that it wants to move data from or to.
 In simple words: reaching straight into a named drawer in another office.
+Definition of global server load balancing (GSLB) (Cloudflare Learning Center, What is global server load balancing?): "Global server load balancing (GSLB) is a method of distributing Internet traffic to a network of servers across the globe, creating a faster and more reliable user experience." [10]
+That is, users are spread over servers in many places of the world, so that answers come faster and one site failing matters less.
+In simple words: sending each caller to a suitable branch of a worldwide company.
 In real life: engineers read public route collectors to see how the world sees their addresses during an incident [2].
 Why this matters so much: a routing mistake can take a service off the Internet although every server is healthy. That is, availability depends on routes you do not fully control.
 A network learns many routes to the same prefix and picks one by policy. In common implementations, the local preference set by the operator is compared first, then the length of the AS path, then other tie breaks. ==Policy comes before path length.== A network usually prefers routes from customers, who pay it, over peers, and peers over providers, whom it pays. When forwarding, the most specific prefix wins whatever the preference, so a /24 beats a /23 that covers it.
@@ -338,3 +341,4 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [7] RFC 4271, https://www.rfc-editor.org/rfc/rfc4271
 - [8] RFC 4786, https://www.rfc-editor.org/rfc/rfc4786
 - [9] RFC 5040, https://www.rfc-editor.org/rfc/rfc5040
+- [10] Cloudflare Learning Center, https://www.cloudflare.com/learning/cdn/glossary/global-server-load-balancing-gslb/

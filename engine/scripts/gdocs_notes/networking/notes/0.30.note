@@ -55,6 +55,9 @@ In simple words: knocking on a door to see whether someone is home.
 Official definition of traceroute (RFC 2151, section 3.4): "Traceroute is another common TCP/IP tool, this one allowing users to learn about the route that packets take from their local host to a remote host." [13]
 That is, it shows the stops between your machine and the far one.
 In simple words: a list of the stations your train passes.
+Definition of troubleshooting (SolarWinds IT glossary, Network troubleshooting): "Troubleshooting is a repetitive, rigorous, and effective process that involves regular analysis and testing of individual network components to ensure smooth operations." [14]
+That is, it is a careful routine that is done again and again, checking one part of the network at a time.
+In simple words: finding the broken part by testing the parts one by one.
 In real life: an engineer on call follows a written sequence so that nothing obvious is missed at three in the morning [1].
 Why this matters so much: downtime costs money and trust. A team without a method repeats the same mistakes. That is, the method is as important as the tools.
 Here is the whole method in one picture. That is, the paragraphs after it explain it row by row.
@@ -437,3 +440,4 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [11] PostgreSQL documentation, server configuration, TCP settings.
 - [12] Linux manual page, tcp(7).
 - [13] RFC 2151, https://www.rfc-editor.org/rfc/rfc2151
+- [14] SolarWinds IT glossary, https://www.solarwinds.com/resources/it-glossary/network-troubleshooting

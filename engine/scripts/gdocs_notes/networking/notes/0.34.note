@@ -57,6 +57,12 @@ In simple words: one control room that programs all the traffic lights.
 Official definition of Multiprotocol Label Switching (MPLS) (RFC 3031, section 2.1): "MPLS stands for "Multiprotocol" Label Switching, multiprotocol because its techniques are applicable to ANY network layer protocol." [10]
 That is, packets are forwarded by a short label, and the method works with whatever network protocol they use.
 In simple words: a coloured tag on a suitcase that each handler reads instead of the full address.
+Definition of SD-WAN (Wikipedia, SD-WAN): "A software-defined wide area network (SD-WAN) is a wide area network (WAN) that uses software-defined networking technology, such as communicating over the Internet using overlay tunnels which are encrypted when destined for internal organization locations." [11]
+That is, software controls how the branches of a company are connected, often through encrypted tunnels over the ordinary Internet.
+In simple words: one smart dispatcher for all the roads between offices.
+Definition of spine-leaf (TechTarget, leaf-spine): "Spine-leaf, or leaf-spine, is a two-layer network topology composed of spine and leaf switches." [12]
+That is, there are two levels of switches. Servers connect to the leaf switches, and the leaf switches connect through the spine switches.
+In simple words: two floors: the desks below and the corridors above that join them.
 In real life: a standard, new data centre today uses a spine-leaf design with routing all the way to the rack [2].
 Why this matters so much: applications made of many services send far more traffic between servers than to users. That is, the fabric decides their speed and reliability.
 In a spine-leaf fabric every leaf switch connects to every spine switch. Any server reaches any other server in another rack through leaf, spine and leaf, so the distance is the same for everyone. Capacity grows by adding spines, and the number of racks grows with the number of ports on the spines. ==Every leaf to every spine gives many equal paths of the same length.== Equal cost multipath (ECMP) lets the switches use all these paths. It hashes each flow's addresses and ports to choose one. Large operators often run a routing protocol, commonly BGP, on these switches, so that a failed link simply removes paths.
@@ -337,3 +343,5 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [8] RFC 7348, https://www.rfc-editor.org/rfc/rfc7348
 - [9] RFC 7426, https://www.rfc-editor.org/rfc/rfc7426
 - [10] RFC 3031, https://www.rfc-editor.org/rfc/rfc3031
+- [11] Wikipedia, https://en.wikipedia.org/wiki/SD-WAN
+- [12] TechTarget, https://www.techtarget.com/searchdatacenter/definition/Leaf-spine

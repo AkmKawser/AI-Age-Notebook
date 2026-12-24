@@ -55,6 +55,9 @@ In simple words: one emergency number answered by the nearest station.
 Official definition of Distributed Denial-of-Service (DDoS) (NIST CSRC glossary, from NIST SP 1800-15): "A denial of service technique that uses numerous hosts to perform the attack." [10]
 That is, denial of service means stopping real users from being served, and here very many machines do the attacking together.
 In simple words: a huge crowd blocking a shop door so that customers cannot enter.
+Definition of edge computing (Wikipedia, Edge computing): "Edge computing is a distributed computing model that brings computation and data storage closer to the sources of data." [11]
+That is, work and data are moved from a far data centre to places near where they are produced or used.
+In simple words: a corner shop instead of one warehouse far away.
 In real life: a user opens a picture on a popular site, and it comes from a server in a nearby city, not from the company's main data centre [1].
 Why this matters so much: latency, cost and availability all change. A design without a plan for caching and attacks may fall on the day it becomes popular. That is, the edge is part of the system.
 A CDN sits in front of your origin. A user reaches a nearby edge, which answers from its cache when it can and fetches from the origin when it cannot [2].
@@ -369,3 +372,4 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [8] RFC 6707, https://www.rfc-editor.org/rfc/rfc6707
 - [9] RFC 4786, https://www.rfc-editor.org/rfc/rfc4786
 - [10] NIST CSRC glossary, https://csrc.nist.gov/glossary/term/distributed_denial_of_service
+- [11] Wikipedia, https://en.wikipedia.org/wiki/Edge_computing

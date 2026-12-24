@@ -69,6 +69,9 @@ In simple words: a front desk that puts the building's address on every letter g
 Official definition of tunnelling (RFC 1983, glossary entry "tunnelling"): "Tunnelling refers to encapsulation of protocol A within protocol B, such that A treats B as though it were a datalink layer." [16]
 That is, one protocol is packed inside another, and the inner one behaves as if the outer one were just a wire.
 In simple words: a car carried through the mountain on a train.
+Definition of port forwarding (Wikipedia, Port forwarding): "In computer networking, port forwarding or port mapping is an application of network address translation (NAT) that redirects a communication request from one address and port number combination to another while the packets are traversing a network gateway, such as a router or firewall." [17]
+That is, the router changes where an incoming request goes, from its own address and port to a machine inside.
+In simple words: a receptionist who sends every call for one extension to one desk.
 In real life: the router under your desk does this thousands of times a day. A cloud NAT gateway does the same job for servers in a private subnet [4].
 Why this matters so much: it decides who can start a conversation with whom. A design that forgets translation may fail only in production, where servers sit behind gateways. That is, the same code behaves differently on each side of a border.
 The private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 [2]. ==Private addresses may be reused everywhere because the public Internet never routes them.== This is why your laptop and a stranger's laptop can both be 192.168.1.10.
@@ -632,3 +635,4 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [14] RFC 4254, The Secure Shell Connection Protocol, 2006.
 - [15] RFC 2663, https://www.rfc-editor.org/rfc/rfc2663
 - [16] RFC 1983, https://www.rfc-editor.org/rfc/rfc1983
+- [17] Wikipedia, https://en.wikipedia.org/wiki/Port_forwarding
