@@ -260,7 +260,7 @@ D = {
         "a newer way to carry data, running on top of UDP."),
     "rtt": ("round-trip delay", "RFC 2681, section 2.4", rfc(2681),
         "Src sent the first bit of a Type-P packet to Dst at wire-time T, that Dst received that packet, then immediately sent a Type-P packet back to Src, and that Src received the last bit of that packet at wire-time T+dT.",
-        "this is what it means to say the delay is dT: it runs from the first bit leaving the sender (Src) to the last bit of the reply coming back from the destination (Dst). Type-P is the kind of packet used, and wire-time is the moment on the cable.",
+        "the delay is dT. It runs from the first bit leaving the sender (Src) to the last bit of the reply arriving from the destination (Dst). Type-P is the kind of packet used, and wire-time is the moment on the cable.",
         "the time to send a packet and get the reply back."),
     "sdn": ("Software-Defined Networking (SDN)", "RFC 7426, abstract", rfc(7426),
         "Software-Defined Networking (SDN) refers to a new approach for network programmability, that is, the capacity to initialize, control, change, and manage network behavior dynamically via open interfaces.",

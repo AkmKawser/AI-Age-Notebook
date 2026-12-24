@@ -169,7 +169,9 @@ def deep_checks(path: Path) -> list[str]:
     real = next((t for t in text[1].split("\n") if t.startswith("In real life:")), "")
     if not re.search(r"software|hardware|program|physical|machine|device|cable", real, re.I):
         out.append("Rule 92: 'In real life:' does not say whether this is software or hardware")
-    long = [s for s in re.split(r"(?<=[.!?])\s+", " ".join(p for s_ in steps[:21] for p in s_["paras"]))
+    long = [s for s in re.split(r"(?<=[.!?])\s+", " ".join(p for s_ in steps[:21] for p in s_["paras"]
+                                                  # Rule 119: an official definition is quoted word for word
+                                                  if not p.startswith("Official definition of ")))
             if len(s.split()) > 30]
     if long:
         out.append(f"Rule 63/73: {len(long)} sentence(s) over 30 words")
