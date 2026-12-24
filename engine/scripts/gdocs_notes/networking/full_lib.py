@@ -226,8 +226,8 @@ def build(mod, out: Path) -> Path:
                 from PIL import Image
                 jpg = out / f'{key}.jpg'
                 im = Image.open(pngs[key][0]).convert('RGB')
-                im.thumbnail((2000, 2000))  # larger photo pictures make the upload fail with HTTP 413
-                im.save(jpg, quality=85, optimize=True)
+                im.thumbnail((1400, 1400))  # a note with many photos passes the upload size limit (HTTP 413)
+                im.save(jpg, quality=82, optimize=True)
                 pngs[key] = (jpg, w, h)
             approve(found, pngs[key][0], f"{mod.FILE} {key}")
             bar = "#" * (20 * i // total)
