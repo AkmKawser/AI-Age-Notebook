@@ -140,7 +140,7 @@ def big_arrow(x1, x2, y):
 
 def presentation():
     return (page(60, 170, 360, 200) + big_arrow(440, 560, 270) + page(580, 170, 360, 200, True)
-            + text(240, 402, "What you and I can read", 18, 700) + text(760, 402, "What travels on the network", 18, 700))
+            + text(240, 402, "What you and I can read", 18, 700) + text(760, 402, "The same page as numbers", 18, 700))
 
 
 def session():

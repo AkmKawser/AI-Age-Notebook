@@ -92,12 +92,12 @@ The two transport headers are worth reading field by field. Start with UDP, the 
   Bytes 12 to 15: offset and flags; window
   Bytes 16 to 19: checksum; urgent pointer
   how: Read from top to bottom.
-  desc: Each row is four bytes. The first row names the programs. The next two rows hold the sequence and acknowledgment numbers. First, sequence and acknowledgment work as a pair. Without it: lost data would go unnoticed. Takeaway: twenty bytes carry the whole bargain.
+  desc: Each row is four bytes. The first row names the programs. The next two rows hold the sequence and acknowledgment numbers. First, sequence and acknowledgment work as a pair. Without it: lost data would go unnoticed. Takeaway: twenty bytes hold everything TCP needs.
 @layers d14 | The UDP header
   Bytes 0 to 3: source port; destination port
   Bytes 4 to 7: length; checksum
   how: Read from top to bottom.
-  desc: Two rows are the whole header. Ports, size and check. First, small means cheap. Without it: tiny messages would carry more header than data. Takeaway: UDP leaves the rest to the application.
+  desc: Two rows are the whole header. It holds the two ports, the length and a checksum. First, small means cheap. Without it: tiny messages would carry more header than data. Takeaway: UDP leaves the rest to the application.
 The flags are single bits that change the meaning of a TCP segment. SYN starts a connection, ACK says the acknowledgment number is valid, FIN closes one direction, RST aborts, PSH asks for prompt delivery and URG marks urgent data.
 Sequence number is the position, in the stream, of the first byte being carried. The acknowledgment number is the next byte that this side expects to receive. That is, ack 1100 means "I have everything up to byte 1099, send 1100 next".
 Checksum is a small sum computed over the header and data, so the receiver can notice bytes damaged by accident. It also covers a few fields of the IP header, so a segment sent to the wrong address is noticed. It is not security, because an attacker can change the bytes and compute a new checksum.
@@ -153,7 +153,7 @@ The peer idea is the key one. For example, your TCP header is meant only for the
   desc: The centre is a single layer. It adds a header. It offers a service to the level above. It follows a protocol with the same layer on the other machine. It uses the interface of the level below. First, all layers share this shape. Without it: you could not swap one layer for another. Takeaway: learn the shape once and reuse it.
 @photo p1 | A real network card, where the lowest layers leave software
   nic
-  how: Find the metal bracket with the socket, then the chips on the board.
+  how: Find the socket on the green board, then the chips. The metal brackets lie beside the card.
   desc: This is an Ethernet network card. The socket takes the cable, and the chips build and check frames. First, the operating system hands it packets. Second, the card adds the frame check and turns bits into signals. Third, on arrival it checks the frame before passing it up. Without it: the computer would have a network stack and no way to reach a wire. Takeaway: the bottom layers are real hardware.
 Now come the seven layers, one by one. That is, each layer now gets its own section, always in the same order: job, data, sending, receiving, tools, example and failure [10].
 |Layer|Its job in a few words|The data here|
@@ -209,7 +209,7 @@ The data here: it is still called data. Its form changes, but no network header 
 @course c5 | The same page, for people and for the network (redrawn from the course [10])
   presentation
   how: Read from left to right for sending, and from right to left for receiving.
-  desc: The left box is the page as you see it. The right box is the same page as numbers, a form that people do not read. The arrow is the work of layer 6. First, the letters become codes. Second, the codes are what travels. Without it: you would see the numbers on your screen. Takeaway: layer 6 is the translator.
+  desc: The left box is the page as you see it. The right box is the same page as numbers, written in hexadecimal (a short way to write numbers, using 0 to 9 and A to F). The arrow is the work of layer 6. First, the letters become codes. Second, the codes are compressed and encrypted, and that result is what travels. Without it: you would see the numbers on your screen. Takeaway: layer 6 is the translator.
 Sending: follow one web page going down, such as a search page like Google's. The course says that Chrome's HTML is converted to ASCII, a code that gives each letter a number [10].
 @flow l6s | Layer 6, sending: one page on its way down
   HTML text > ASCII codes > Compressed > Encrypted > Layer 5
@@ -225,7 +225,7 @@ Receiving: the steps run backwards. The data is decrypted, then expanded to full
   desc: The first box is the session layer handing data up. The second is the data unlocked. The third is the data back at full size. The fourth turns numbers into letters. The fifth is the HTML that Chrome can draw. First, decrypt. Second, expand. Third, read the codes. Without it: Chrome would receive scrambled bytes. Takeaway: receiving undoes sending, last step first.
 What it uses: these are the formats often listed at layer 6 [10].
 |Kind of data|Formats|
-|Web pages|HTML, XML, JavaScript|
+|Web pages|HTML, XML, JavaScript (a programming language, listed here because the course lists it)|
 |Graphics files|JPEG, GIF, PNG|
 |Audio and video|MPEG, MP3|
 |Encryption|TLS, and SSL, its older version|
@@ -250,7 +250,7 @@ Sending: first a session is asked for and agreed. Only then does the data travel
 @course c6 | A session starts with a question (redrawn from the course [10])
   session
   how: Read from left to right.
-  desc: The left box is the opening question, Can We Talk? The right box is the page that arrives once the other side has agreed. First, the session is set up. Second, the data flows. Third, the session is ended. Without it: the page would have no conversation around it. Takeaway: a session has a start and an end.
+  desc: The left box is the opening question, Can We Talk? The right box is the page that arrives once the other side has agreed. First, the session is set up. Second, the data flows. Third, the session is later ended, which the picture does not show. Without it: the page would have no conversation around it. Takeaway: a session has a start and an end.
 Receiving: data comes up from the network, and the layer must hand it to the right application.
 @down l5r | Layer 5, receiving: the right data to the right program
   Data arrives from layer 4 > Which session is this? > Outlook, Chrome or PuTTY
@@ -282,7 +282,7 @@ That is, the layers above hand over data and do not worry how it gets there inta
 In simple words: it is the post office that takes your letter and handles the delivery.
 Its job: the Transport layer connects one program to another program, and it is the bottom host layer. With TCP, it makes sure segments arrive free of errors, in the right sequence, and put together again [10]. UDP, its other protocol, does not reorder or resend anything.
 The data here: it is now called a segment. A large block is not sent as one piece; it is cut into small segments.
-Sending: the data is cut, each piece gets a transport header, and the segments go down to layer 3.
+Sending: the data is cut, each piece gets a transport header, and the segments go down to layer 3. The two diagrams below show how TCP does it; UDP sends each piece with no number and no reordering.
 @down l4s | Layer 4, sending: cut into numbered segments
   Data: a large file > Cut into pieces > Add port and number > Segments to layer 3
   edges: one block; many pieces; a header each
@@ -691,8 +691,8 @@ Beginners usually learn the model as a list and stop there. That is, the list is
 |A port is a physical socket|Same word|It is just a number|
 |TCP sends messages|Programs send messages|It sends a byte stream|
 |Checksum means secure|It detects change|It detects accidents only|
-The message mistake causes real bugs. A program that expects one receive call to return one whole message will fail when TCP splits or joins the data. Add your own length or separator to mark where each message ends, and keep reading until you have it all. Test this with very small reads.
-The second mistake matters in design. To route by web path you need a layer 7 device, not an ordinary router. In other words, ask which header a part must read before you choose it, and write the layer beside every box in your own diagrams.
+The mistake about messages causes real bugs. A program that expects one receive call to return one whole message will fail when TCP splits or joins the data. Add your own length or separator to mark where each message ends, and keep reading until you have it all. Test this with very small reads.
+The mistake about routers matters in design. To route by web path you need a layer 7 device, not an ordinary router. In other words, ask which header a part must read before you choose it, and write the layer beside every box in your own diagrams.
 ## 18
 These ideas are close to layering and easy to mix up. That is, keep each one's meaning clear.
 |Term|What it is|Difference from a layered model|
@@ -709,7 +709,7 @@ Layering itself is a trade, and so is the layer you choose to work at. That is, 
 |Strict layers|Easy to change and test|Extra headers and copies|General systems|
 |Cross-layer shortcuts|More speed|Harder to change|Proven hot paths|
 |Layer 4 balancing|Fast, any protocol|Cannot read requests|Raw throughput matters|
-|Layer 7 balancing|Smart routing|More work, ends encryption|Route by path or user|
+|Layer 7 balancing|Smart routing|More work, must decrypt the traffic|Route by path or user|
 |TCP|Every byte, in order|Delay when loss occurs|Data must be complete|
 |UDP|Newest value quickly|You handle loss|Freshness matters|
 |QUIC|Streams do not block each other|More processing|Many streams on one connection|
