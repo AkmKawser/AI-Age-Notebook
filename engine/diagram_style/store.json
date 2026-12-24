@@ -7888,7 +7888,7 @@
    "kind": "down",
    "title": "Sending one frame with CSMA/CA",
    "data": [
-    "Listen (wait if busy) > Send RTS > Get CTS (none: start again) > Send data > Get ACK"
+    "Check for activity (random wait if busy) > Send RTS > Get CTS (none: start again) > Send data > Get ACK"
    ]
   },
   {

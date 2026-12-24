@@ -289,7 +289,7 @@ CSMA/CD detects a collision and reacts. On radio it is far harder to detect one,
 In practice many networks use RTS and CTS only for larger frames; small frames are sent after the listen and wait step [3].
 No real-world object: this is a set of rules that radios follow, not an object.
 @down k05a | Sending one frame with CSMA/CA
-  Listen (wait if busy) > Send RTS > Get CTS (none: start again) > Send data > Get ACK
+  Check for activity (random wait if busy) > Send RTS > Get CTS (none: start again) > Send data > Get ACK
   how: Follow the arrows in the order of their numbers.
   desc: The device listens before anything. It waits if busy. It asks, gets permission and sends. Without a CTS it starts over. First, random waits keep devices apart. Second, permission comes before data. Without it: frames would crash. Takeaway: listen, ask, send.
 @seq k05b | The RTS and CTS exchange
