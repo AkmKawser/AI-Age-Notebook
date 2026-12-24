@@ -62,7 +62,7 @@ def shapes() -> dict:
     found = {}
     lib = library()
     for module in (lib.ax, lib):
-        for name, f in vars(module).items():
+        for name, f in sorted(vars(module).items()):
             if inspect.isfunction(f) and f.__module__ == module.__name__ and not name.startswith("_"):
                 found[f"{module.__name__}.{name}{inspect.signature(f)}"] = (inspect.getdoc(f) or "").split("\n")[0]
     return found
@@ -92,6 +92,11 @@ def index_text() -> str:
                       indent=1, ensure_ascii=False) + "\n"
 
 
+def index_is_current() -> bool:
+    """Compares the content, not the order: a reload keeps the old order of the functions."""
+    return INDEX.exists() and json.loads(INDEX.read_text(encoding="utf-8")) == json.loads(index_text())
+
+
 def find(words: list[str]) -> None:
     data = json.loads(INDEX.read_text(encoding="utf-8"))
     hit = lambda text: all(word.lower() in text.lower() for word in words)
@@ -107,7 +112,7 @@ def find(words: list[str]) -> None:
 def problems() -> list[str]:
     """Used by the rules gate."""
     return [f"icon '{n}' is not saved in the store; run watch_icons.py --once" for n in unsaved(library().ICONS)] \
-        + ([] if INDEX.exists() and INDEX.read_text(encoding="utf-8") == index_text()
+        + ([] if index_is_current()
            else ["the diagram index is out of date; run watch_diagram_store.py --once"]) \
         + loose_drawings()
 
@@ -125,9 +130,8 @@ def sync(redraw: bool = True) -> list[str]:
            else text.replace("## Catalogue by chapter\n", f"{listing}\n\n## Catalogue by chapter\n"))
     if new != text:
         GUIDE.write_text(new, encoding="utf-8")
-    index = index_text()
-    if not INDEX.exists() or INDEX.read_text(encoding="utf-8") != index:
-        INDEX.write_text(index, encoding="utf-8")
+    if not index_is_current():
+        INDEX.write_text(index_text(), encoding="utf-8")
     if redraw and (changed or not GALLERY.exists()):
         lib.gallery(GALLERY)
     return changed
