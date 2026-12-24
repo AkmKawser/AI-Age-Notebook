@@ -6717,3 +6717,11 @@ This file records the chronological session log of all user requests, architectu
 **Agentic Log**: Wrote note 0.10 (IP support protocols: DHCP, ARP, ICMP, ping, traceroute) from course sections 10 and 17 and the RFCs; 11 part sections; rules read in full; beginner review by a second AI, fixes applied and confirmed; gate passed; published; Master Index relinked and local copy refreshed; old 0.0.9 cloud doc compared (no differences) and moved to .trash then trashed; old source removed.
 
 **Agent Response**: Note 0.10 is published: https://docs.google.com/document/d/1DOWIZCzDqa4mNKPpob3Fh12dYwqhF7D4CJ7ZCNHJNDk/edit
+
+## Session: green highlight on system design topics (2026-12-24)
+
+**User Request / Prompt**: "In the master index and offline index, I want to use a highlighter in green if it is system design concept. In the system design text, just add a green highlighter. Do it now."
+
+**Agentic Log**: Highlighted every Yes cell of the System Design? column green in the Master Index Google Doc (174 cells; 112 Domain-specific untouched); refreshed the local .docx from the Doc and checked it.
+
+**Agent Response**: 174 system design topics are now highlighted green online and offline.
