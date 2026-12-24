@@ -29,7 +29,7 @@ STATE, RECEIPTS, READS, LOG = (HOME / n for n in ("state.json", "receipts.json",
 
 # Highest rule number whose effect on this checker has been reviewed (Rule 75).
 # A newer rule blocks every note until a check is added (or judged uncheckable) and this is raised.
-REVIEWED_UP_TO = 118  # 117 is agent behaviour; 118 is checked by note_learning.py
+REVIEWED_UP_TO = 119  # 117 is agent behaviour; 118 is checked by note_learning.py; 119 by definition_errors()
 
 STEPS_105 = ["problem", "analogy", "basics", "concept in detail", "buildup", "fits", "parts", "cooperate",
              "real-world", "use it", "inside the tools", "code", "testing", "deeper", "name", "3 am",
@@ -73,6 +73,23 @@ def file_hash(path: Path) -> str:
 
 
 # ------------------------------------------------------------------ checks
+DEFINITION = re.compile(r'^Official definition of [^(]+\(.+?\): ["\u201c].+["\u201d]\.?( \[\d+\])+$')
+
+
+def definition_errors(paragraphs: list[str]) -> list[str]:
+    """Rule 119: official wording with its source, then 'That is,', then 'In simple words:'."""
+    body = [t for t in paragraphs if t]
+    found = [i for i, t in enumerate(body) if t.startswith("Official definition of ")]
+    if not found:
+        return ["Rule 119: step 4 has no 'Official definition of <term> (<source>): \"...\" [n]' block"]
+    errors = []
+    for i in found:
+        after = body[i + 1:i + 3] + ["", ""]
+        if not (DEFINITION.match(body[i]) and after[0].startswith("That is,") and after[1].startswith("In simple words:")):
+            errors.append(f"Rule 119: needs a named source, a quoted wording, [n], 'That is,' and 'In simple words:': {body[i][:70]}")
+    return errors
+
+
 def check_docx(path: Path, kind: str) -> list[str]:
     from docx import Document
     from docx.oxml.ns import qn
@@ -162,6 +179,7 @@ def check_docx(path: Path, kind: str) -> list[str]:
                 words = len(" ".join(body).split())
                 if words < need:
                     err(f"Rule 68/65: step {i} has {words} words, needs {need}")
+            errors += definition_errors(sections[3][1])
         drawn = n - sum(t.startswith("Image credit:") for t in texts)
         if doc.core_properties.keywords != "diagrams:alex_xu":
             err("Section 3.4: diagrams must be drawn with the alex_xu_diagrams.py primitives (Alex Xu style only)")

@@ -56,6 +56,7 @@ add("code", "watch_diagram_overlap.blank_border(): no picture has white bands ar
 add("agent", "watch_agent_activity.py: read what other agents changed and announce your own work before publishing", 117)
 
 add("code", "note_learning.py: learning list taught, main picture complete, beginner review passed", 118)
+add("code", "watch_rules_gate.py: step 4 has the official definition with its source, then That is, then In simple words", 119)
 
 # --- needs judgement
 add("hand", "Plain mentor English and each unclear line unpacked", 6, 24, 27)
