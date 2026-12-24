@@ -1,7 +1,7 @@
 TITLE: 0.8 IPv4 Addressing: Subnet Masks, CIDR and Subnetting
 SUB: Networking, Beginner to intermediate. How an address says which network a machine is in, and how to divide a network.
 ## 1
-In real life: an IPv4 address is a setting stored by the operating system for each network interface, and routers hold tables of address blocks in their memory [1]. In short, it is a setting used by software.
+In real life: an IPv4 address is a setting stored by the operating system for each network interface, and routers hold tables of address blocks in their memory [1]. So it is not a part you can touch.
 A network card has a MAC address, but that address says nothing about where the card is. That is, a list of MAC addresses cannot be summarised. Every device would need its own line in every router on Earth.
 We need an address that has structure. By this I mean that part of the address should name the group, and the rest should name the member of the group.
 A postal address works like this. For example, the city comes first in the sorting, and the house number matters only when the letter has arrived in the right city.
@@ -12,7 +12,7 @@ Subnetting is the craft of cutting one block into smaller blocks. That is, you d
   MAC address: says who made the card; no location; cannot be summarised; used on one link
   IP address: says which network; grouped by location; can be summarised; used across networks
   how: Compare the two columns row by row.
-  desc: The left column is the hardware address. The right column is the network address. First, only the right one has a network part. Second, a router can keep one line for thousands of hosts. Without it: routing tables would be impossibly large. Takeaway: structure makes routing possible.
+  desc: The left column is the hardware address. The right column is the IP address. First, only the right one has a network part. Second, a router can keep one line for thousands of hosts. Without it: routing tables would be impossibly large. Takeaway: structure makes routing possible.
 ## 2
 Think of a very large hotel. That is, each room has a number that tells you the floor first and the room second.
 First, room 4-17 is on floor 4. A porter at the lift needs only the floor number to choose the direction. This is what a router does with the network part.
@@ -65,7 +65,7 @@ What this is NOT: a subnet mask is not a security device. It does not stop traff
 @flow d3 | Finding the network address
   Address 77 = 01001101 > Mask 192 = 11000000 > AND gives 01000000 > Network is .64
   how: Read from left to right and compare the bit patterns.
-  desc: The first box is the last octet of the address. The second is the mask. The third applies AND. The fourth is the answer. First, only the first two bits survive. Without it: the host could not know its own block. Takeaway: AND the address with the mask.
+  desc: The first box is the last octet of the address. The second is the mask. The third applies AND. The fourth is the answer. First, only the first two bit positions are kept. Without it: the host could not know its own block. Takeaway: AND the address with the mask.
 @cols d4 | What each extra prefix bit does
   /24: 256 addresses; 254 usable; one block
   /25: 128 addresses; 126 usable; two blocks
@@ -134,7 +134,7 @@ Here are the seventeen parts in one table [2] [12]. That is, one look gives you 
 |Loopback address|The machine itself|No local test|
 |Subnet|A piece of a bigger network|One huge flat network|
 |Borrowed bits|Host bits used to name subnets|No subnets|
-|FLSM|Equal sized subnets|A sum for every block|
+|FLSM|Equal sized subnets|Each block needs its own calculation|
 |VLSM|Fitted subnet sizes|Wasted addresses|
 Now come the parts one by one. That is, each gets the same order: job, how it works, where you meet it, an example and what happens without it.
 ### IPv4 address
@@ -219,9 +219,10 @@ No real-world object: a mask is a number in a setting, so there is no object to 
   Meaning: network; network; network; host
   how: Read each column from top to bottom.
   desc: Each column is one octet. First, 255 marks a network octet. Second, 0 marks a host octet. Without it: you could not tell the portions apart. Takeaway: 255 keeps, 0 frees.
-@flow k04b | How a host uses the mask
-  Destination address > Apply own mask > Same network: send directly > Else: send to gateway
-  how: Follow the arrows in the order of their numbers.
+@cols k04b | How a host uses the mask
+  Same network: mask matches own network; send directly
+  Other network: mask does not match; send to the gateway
+  how: Choose one of the two columns.
   desc: The host masks the destination and compares it with its own network. First, a match means local. Second, no match means the gateway. Without it: the host could not choose a next hop. Takeaway: mask, compare, send.
 ### CIDR notation
 Definition of CIDR (RFC 4632, abstract): the "strategy for address assignment of the existing 32-bit IPv4 address space with a view toward conserving the address space and limiting the growth rate of global routing state." [5]
@@ -256,7 +257,7 @@ Without it: the device could talk to its neighbours but not to the internet.
 A gateway is optional. A lab with one switch and a few computers works with no gateway at all, because every destination is local [12].
 @photo k06p | A real home router, usually the default gateway
   router
-  how: Look at the antennas and the sockets at the back.
+  how: Look at the two antennas and the lights on the front.
   desc: This box is what a home network calls the gateway. First, it has an address inside the home block. Second, it has another address toward the provider. Without it: the outside would be unreachable. Takeaway: one box, an address on each side.
 @flow k06a | Traffic that leaves the network
   Laptop > Switch > Gateway router > Internet > Website
@@ -277,7 +278,7 @@ Where you meet it: in exams, in old documents and in words such as a class C net
 Example: 10.1.2.3 starts with 10, so it was class A with default mask 255.0.0.0. 192.168.1.1 was class C with 255.255.255.0.
 Without it: you would not understand why people still say class C for a 24-bit block.
 The first number 127 is missing from class A because it is reserved for loopback [12].
-Class A offers 128 network numbers with very many hosts each. Class B offers 16,384 networks. Class C offers more than two million networks with few hosts each [12].
+Class A has 128 network numbers with very many hosts each. Numbers 0 and 127 are reserved, so 126 are usable. Class B offers 16,384 networks. Class C offers more than two million networks with few hosts each [12].
 The number of host addresses is 2 to the power of the host bits. Class A has 24 host bits, class B has 16 and class C has 8 [12].
 No real-world object: a class is a rule about numbers, so there is no object to photograph.
 @layers k07a | The three ordinary classes
@@ -299,7 +300,7 @@ How it works: keep the network bits and set all host bits to 0. That is the same
 Where you meet it: in routing tables, such as 192.168.1.0/25.
 Example: for 192.168.1.130/25 the network address is 192.168.1.128.
 Without it: a block could not be written down or routed to.
-In subnetting the words mean the first address of a block, with all host bits 0. [16]
+That quote gives the general sense. In subnetting, "network address" means the first address of a block, with all host bits 0. That one is never given to a device [16].
 No real-world object: it is one value inside a block, so there is no object to photograph.
 @flow k08a | Finding the network address of 192.168.1.130/25
   130 = 10000010 > mask 128 = 10000000 > AND = 10000000 > 192.168.1.128
@@ -311,7 +312,7 @@ No real-world object: it is one value inside a block, so there is no object to p
   Block 3: 192.168.1.128; .128 to .191
   Block 4: 192.168.1.192; .192 to .255
   how: Read each row from left to right.
-  desc: The first box of a row is the network address. First, the starts rise in steps of 64. Second, each names its block. Without it: blocks would have no names. Takeaway: starts are multiples of the block size.
+  desc: The first address in each row is the network address. First, the starts rise in steps of 64. Second, each names its block. Without it: blocks would have no names. Takeaway: starts are multiples of the block size.
 ### Broadcast address
 Definition of broadcast address (Wikipedia, "Broadcast address"): "a broadcast address is a network address used to transmit to all devices connected to a multiple-access communications network." [17]
 That is, a packet sent to it is meant for every device in the block.
@@ -370,7 +371,7 @@ No real-world object: it is a property of a number, so there is no object to pho
 @flow k11a | How a public address reaches you
   IANA > Regional registry > Provider > Your router
   how: Follow from left to right.
-  desc: Blocks are passed down the chain. First, IANA holds the pool. Second, your router gets one address. Without it: two networks could use the same number. Takeaway: public addresses are assigned, not chosen.
+  desc: Blocks are passed down the chain. First, IANA held the central pool and passed blocks down. Second, your router gets one address. Without it: two networks could use the same number. Takeaway: public addresses are assigned, not chosen.
 @cols k11b | Public and private side of a home router
   Public side: one unique address; visible on the internet
   Private side: many local addresses; reused in every home
@@ -386,7 +387,7 @@ Where you meet it: in homes, offices and cloud networks.
 Example: 10.0.0.0/8, 172.16.0.0/12 (172.16 to 172.31) and 192.168.0.0/16, which holds 256 blocks of the old class C size [12].
 Without it: public addresses would have run out far earlier.
 NAT (network address translation) replaces a private address with a public one as the packet leaves. PAT (port address translation) lets many devices share one public address by using different port numbers [12].
-A SOHO (small office, home office) router does this for a whole home [12].
+A SOHO (small office, home office) router does NAT and PAT for a whole home [12].
 IPv6 removes the shortage with 128-bit addresses. Many networks run both versions side by side, which is called dual stack [12].
 PAT is the everyday form of NAT at home. That is, the router notes a port number for each conversation, so each reply goes back to the right device.
 SOHO stands for small office, home office. That is, it names the small networks of a home or a tiny business, served by one simple router.
@@ -459,16 +460,26 @@ Larger blocks give more room. A class B block can make from 2 to 16,384 subnets.
 An internet provider with a class B block uses this to give smaller blocks to its many customers [12].
 To make subnets, you borrow host bits and give them to the network portion. That is, the prefix grows longer by the number of borrowed bits.
 Keep two reference tables at hand: the powers of two, and the subnet mask for each prefix length. They save you the sums.
+|Prefix|Subnet mask of a class C block|
+|/24|255.255.255.0, no bits borrowed|
+|/25|255.255.255.128, one bit borrowed|
+|/26|255.255.255.192, two bits borrowed|
+|/27|255.255.255.224, three bits borrowed|
+|/28|255.255.255.240, four bits borrowed|
+|/29|255.255.255.248, five bits borrowed|
+|/30|255.255.255.252, six bits borrowed|
 No real-world object: it is a way of reading bits, so there is no object to photograph.
 @layers k15a | Borrowing bits in a class C block
   1 bit: 2 subnets; /25; 126 hosts
   2 bits: 4 subnets; /26; 62 hosts
   3 bits: 8 subnets; /27; 30 hosts
+  4 bits: 16 subnets; /28; 14 hosts
+  5 bits: 32 subnets; /29; 6 hosts
   6 bits: 64 subnets; /30; 2 hosts
   how: Read each row from left to right.
   desc: Each row borrows more bits. First, subnets double. Second, hosts shrink. Without it: the trade would be hidden. Takeaway: more subnets, fewer hosts.
 @flow k15b | Choosing for five subnets of fifteen hosts
-  Need 5 subnets > Borrow 3 bits: 8 subnets > 5 bits left: 30 hosts > Use /27
+  Need 5 subnets, 15 hosts each > 2 bits: only 4 subnets > 3 bits: 8 subnets > 5 host bits: 30 hosts > Use /27
   how: Follow from left to right.
   desc: The need picks the bits, then the hosts are checked. First, two bits give only four subnets. Second, three bits are enough. Without it: you might pick a plan that is too small. Takeaway: check both numbers.
 ### FLSM
@@ -480,8 +491,8 @@ How it works: borrow enough bits once and use that mask for every subnet.
 Where you meet it: in teaching and in small, even networks.
 Example: 192.168.1.0 cut into 192.168.1.0/25 and 192.168.1.128/25, both with mask 255.255.255.128 [12].
 Without it: every subnet would need its own calculation.
-In the first course example, the first subnet has usable addresses .1 to .126 and broadcast .127. The second has .129 to .254 and broadcast .255 [12].
-In the second example the four subnets start at .0, .64, .128 and .192, with mask 255.255.255.192. The router takes the first usable address in each: .1, .65, .129 and .193 [12].
+When 192.168.1.0 is cut in two, the first subnet has usable addresses .1 to .126 and broadcast .127. The second has .129 to .254 and broadcast .255 [12].
+When it is cut in four, the subnets start at .0, .64, .128 and .192, with mask 255.255.255.192. The router takes the first usable address in each: .1, .65, .129 and .193 [12].
 No real-world object: it is a method, so there is no object to photograph.
 @layers k16a | Two equal subnets of 192.168.1.0
   Subnet 1: .0 network; .1 to .126; .127 broadcast
@@ -489,8 +500,8 @@ No real-world object: it is a method, so there is no object to photograph.
   how: Read each row from left to right.
   desc: The two rows have the same shape. First, each holds 128 addresses. Second, 126 are usable. Without it: the second half might be forgotten. Takeaway: equal halves.
 @star k16b | Four equal subnets behind one router
-  centre: Router
-  leaves: .0/26 router .1; .64/26 router .65; .128/26 router .129; .192/26 router .193
+  center: Router
+  leaves: Network .0/26, address .1; Network .64/26, address .65; Network .128/26, address .129; Network .192/26, address .193
   how: Start at the router and follow each line.
   desc: The router has one address in each subnet. First, it is the first usable one. Second, hosts use it as their gateway. Without it: the four groups could not talk. Takeaway: one router address per subnet.
 ### VLSM
@@ -513,7 +524,7 @@ No real-world object: it is a method, so there is no object to photograph.
   FLSM: one mask; equal blocks; simple; may waste
   VLSM: many masks; fitted blocks; needs planning; wastes less
   how: Compare the two columns.
-  desc: The left column is simple and even. The right column fits the groups. First, choose by how different the groups are. Without it: one method would be used for every case. Takeaway: equal groups FLSM, unequal VLSM.
+  desc: The left column is simple and even. The right column fits the groups. Choose by how different the groups are. Without it: one method would be used for every case. Takeaway: equal groups FLSM, unequal VLSM.
 ## 8
 Follow a laptop sending two packets, one to a printer and one to a website. That is, the mask decides the path.
 The laptop has 192.168.10.77/26 and the gateway 192.168.10.65.
@@ -566,7 +577,7 @@ You can recognise addressing faults because they depend on who talks to whom. In
 Keep a small spreadsheet of ranges and owners.
 You can try all of this in a simulator. That is, the course gives labs where you type addresses and test them [12].
 Lab A: four computers on one switch get static addresses 192.168.100.10, .20, .30 and .40 with mask 255.255.255.0. No gateway is needed.
-The command ipconfig shows the network settings of a Windows computer. Check each with ipconfig, or ipconfig /all for more detail. On Linux or a Mac the command is ifconfig.
+Check each with the command ipconfig, which shows the network settings of a Windows computer. Use ipconfig /all for more detail. On Linux or a Mac the command is ifconfig.
 Then ping one computer from another. In Packet Tracer you can also send a simple PDU, a test message you drop from one device to another.
 Lab B: a business office and a computer lab become two subnets of 192.168.1.0. The office hosts get .1 and .2, the lab hosts .129 and .130, all with mask 255.255.255.128. A ping inside each subnet succeeds. That is, each small network works on its own, and a router would be needed between them.
 ## 11
@@ -614,7 +625,7 @@ The same module understands IPv6, so the habit transfers to the next topic.
 @flow d12 | Checking a subnet answer
   Work it out by hand > Run the script > Compare > Explain any difference
   how: Read from left to right.
-  desc: You calculate first. The script calculates the same thing. You compare the two. Any difference shows a gap in understanding. First, the hand work builds the skill. Without it: you would only learn to run a tool. Takeaway: predict, then verify.
+  desc: You calculate first. The script calculates the same thing. You compare the two. Any difference shows a gap in understanding. The hand work builds the skill. Without it: you would only learn to run a tool. Takeaway: predict, then verify.
 ## 13
 Addressing mistakes are common and often look like application failures. That is, check them early.
 |What goes wrong|What you see|Safe reaction|
@@ -622,7 +633,7 @@ Addressing mistakes are common and often look like application failures. That is
 |Duplicate address|Connection drops at random|Find both owners and change one|
 |Overlapping networks|VPN up but traffic fails|Renumber or translate addresses|
 |Subnet full|New machines get no address|Add a subnet or enlarge the plan|
-|Missing route|One direction works|Add the route on both sides|
+|Missing route|Replies never come back|Add the route on both sides|
 ==Traffic needs a route in both directions.== The request may arrive while the reply has no way home, which looks like a timeout.
 An address starting with 169.254 usually means that the device asked for an address and nobody answered. That is, look at DHCP or the cable before looking at the application.
 When two networks overlap, the router cannot know which side a packet means. For example, an office and a cloud that both use 10.0.0.0/16 will conflict. Changing addresses later takes careful work, so check before you choose.
@@ -646,13 +657,13 @@ A negative test is useful too. Add an overlapping block such as 10.0.0.64/26 and
   Duplicate address: Connection drops at random; Find both owners and change one
   Overlapping networks: VPN up but traffic fails; Renumber or translate addresses
   Subnet full: New machines get no address; Add a subnet or enlarge the plan
-  Missing route: One direction works; Add the route on both sides
+  Missing route: Replies never come back; Add the route on both sides
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, wrong mask on one host shows as "some neighbours unreachable", so the safe reaction is "match mask to the subnet plan". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
+  desc: The left label of each row names a failure, and two cells follow it. First, find the symptom you see. Second, read the label of that row to find the cause. Third, apply the reaction. For example, wrong mask on one host shows as "some neighbours unreachable", so the safe reaction is "match mask to the subnet plan". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
 Several refinements appear once you manage larger networks. That is, the same rules with more care.
 A /31 block has two addresses and may be used on a link between two routers, with no network or broadcast address. This saves space on many links [7].
-A /32 names one address. It is used for loopback addresses on routers and for very specific routes or rules.
+A /32 names one address. It is used for very specific routes or rules. A router also gives one to its loopback interface, a virtual port inside it, which is not the 127 address.
 Anycast gives the same address to servers in many places. Routing then carries each user to a nearby one. Large DNS and content services use this technique.
 Because public IPv4 addresses are scarce, many networks hide private addresses behind one public address with NAT, which is a later topic. Some providers add a second layer of sharing, called carrier-grade NAT, using the range 100.64.0.0/10 [8].
 For large estates, teams use IP address management (IPAM) tools that record who owns each block and warn about overlap.
@@ -664,7 +675,7 @@ The long term answer to scarcity is IPv6, whose addresses are 128 bits long. It 
   /32 single host: one address; loopbacks; exact rules
   Anycast: one address in many places; users reach a near copy
   how: Read each column on its own, then compare them.
-  desc: The three columns are three uses of addressing. First, a /31 joins two routers. Second, a /32 names exactly one address. Third, anycast shares one address between sites. Without it: you would waste space or write vague rules. Takeaway: the block size follows the job.
+  desc: The three columns are three uses of addressing. First, a /31 joins two routers. Second, a /32 names exactly one address. Third, anycast shares one address between sites. Without it: you would waste space or write vague rules. Takeaway: each use of an address has its own job.
 ## 15
 IP stands for Internet Protocol, and v4 is its fourth version. That is, it is the version that carried the Internet to the whole world. The name IPv4 refers to the protocol specified in RFC 791 in 1981.
 CIDR means Classless Inter-Domain Routing, because it dropped the old classes. A mask is so called because it hides the host bits and lets the network bits show through.
@@ -741,8 +752,8 @@ Work each one out before reading the answer. That is, cover the right column wit
 |Usable hosts in a /28?|14|
 |Which block does 127.0.0.1 belong to?|Loopback, 127.0.0.0/8|
 |What does /32 mean?|Exactly one address|
-If one answer was hard, reread step 4. In other words, write the octet places again and repeat the AND operation on paper.
-As a final exercise, find your own computer's address and mask. Work out the network, the broadcast and the number of usable hosts, then confirm with the script from step 12.
+If one answer was hard, reread section 4. In other words, write the octet places again and repeat the AND operation on paper.
+As a final exercise, find your own computer's address and mask. Work out the network, the broadcast and the number of usable hosts, then confirm with the script from section 12.
 Finally, ping your gateway and think about why the packet did not need a router to reach it.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.

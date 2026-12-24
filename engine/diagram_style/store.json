@@ -8410,10 +8410,11 @@
   {
    "note": "0.8",
    "key": "k04b",
-   "kind": "flow",
+   "kind": "cols",
    "title": "How a host uses the mask",
    "data": [
-    "Destination address > Apply own mask > Same network: send directly > Else: send to gateway"
+    "Same network: mask matches own network; send directly",
+    "Other network: mask does not match; send to the gateway"
    ]
   },
   {
@@ -8633,6 +8634,8 @@
     "1 bit: 2 subnets; /25; 126 hosts",
     "2 bits: 4 subnets; /26; 62 hosts",
     "3 bits: 8 subnets; /27; 30 hosts",
+    "4 bits: 16 subnets; /28; 14 hosts",
+    "5 bits: 32 subnets; /29; 6 hosts",
     "6 bits: 64 subnets; /30; 2 hosts"
    ]
   },
@@ -8642,7 +8645,7 @@
    "kind": "flow",
    "title": "Choosing for five subnets of fifteen hosts",
    "data": [
-    "Need 5 subnets > Borrow 3 bits: 8 subnets > 5 bits left: 30 hosts > Use /27"
+    "Need 5 subnets, 15 hosts each > 2 bits: only 4 subnets > 3 bits: 8 subnets > 5 host bits: 30 hosts > Use /27"
    ]
   },
   {
@@ -8661,8 +8664,8 @@
    "kind": "star",
    "title": "Four equal subnets behind one router",
    "data": [
-    "centre: Router",
-    "leaves: .0/26 router .1; .64/26 router .65; .128/26 router .129; .192/26 router .193"
+    "center: Router",
+    "leaves: Network .0/26, address .1; Network .64/26, address .65; Network .128/26, address .129; Network .192/26, address .193"
    ]
   },
   {
@@ -8747,7 +8750,7 @@
     "Duplicate address: Connection drops at random; Find both owners and change one",
     "Overlapping networks: VPN up but traffic fails; Renumber or translate addresses",
     "Subnet full: New machines get no address; Add a subnet or enlarge the plan",
-    "Missing route: One direction works; Add the route on both sides"
+    "Missing route: Replies never come back; Add the route on both sides"
    ]
   },
   {
