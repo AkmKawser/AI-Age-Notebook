@@ -7733,11 +7733,15 @@
    "kind": "layers",
    "title": "The twenty-one parts of this note",
    "data": [
-    "Wi-Fi building blocks: Wireless access point; Antenna; SSID; Service set",
-    "Using the air: CSMA/CA; Frequency band; Wireless channel; 802.11 standard; MIMO",
-    "Running it well: Site survey; Wi-Fi security",
-    "Small-device radios: Bluetooth; Z-Wave; ANT+; NFC; Infrared; RFID",
-    "Mobile network: Base station; Handover; SIM; Core network"
+    "Wi-Fi boxes: Wireless access point; Antenna",
+    "Wi-Fi names: SSID; Service set",
+    "Sharing the air: CSMA/CA; MIMO",
+    "Radio space: Frequency band; Wireless channel",
+    "Rules and care: 802.11 standard; Site survey; Wi-Fi security",
+    "Short range: Bluetooth; Z-Wave; ANT+",
+    "Very short range: NFC; Infrared; RFID",
+    "Mobile masts: Base station; Handover",
+    "Mobile identity: SIM; Core network"
    ]
   },
   {

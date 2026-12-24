@@ -95,13 +95,17 @@ What this is NOT: Wi-Fi is not the Internet; it is only the first hop. A 5G icon
   desc: The centre box is the access point. It sends beacons with the network name. It checks each device's security. It takes turns on the channel. It passes frames to the wired side. It adapts the data rate. First, each spoke is a separate duty. Without it: wireless devices could not reach the wired network. Takeaway: an access point is a radio bridge with rules.
 * The radio is only the first hop: protect the data end to end with TLS, whatever the radio does.
 @layers k00c | The twenty-one parts of this note
-  Wi-Fi building blocks: Wireless access point; Antenna; SSID; Service set
-  Using the air: CSMA/CA; Frequency band; Wireless channel; 802.11 standard; MIMO
-  Running it well: Site survey; Wi-Fi security
-  Small-device radios: Bluetooth; Z-Wave; ANT+; NFC; Infrared; RFID
-  Mobile network: Base station; Handover; SIM; Core network
+  Wi-Fi boxes: Wireless access point; Antenna
+  Wi-Fi names: SSID; Service set
+  Sharing the air: CSMA/CA; MIMO
+  Radio space: Frequency band; Wireless channel
+  Rules and care: 802.11 standard; Site survey; Wi-Fi security
+  Short range: Bluetooth; Z-Wave; ANT+
+  Very short range: NFC; Infrared; RFID
+  Mobile masts: Base station; Handover
+  Mobile identity: SIM; Core network
   how: Read each row as one family of parts.
-  desc: The rows group the twenty-one parts. First, the top three rows cover Wi-Fi. Second, the fourth holds small-device radios. Third, the last is the mobile network. Each part has its own section below. Without it: the list would be hard to hold in mind. Takeaway: five families.
+  desc: The rows group the twenty-one parts. First, the top five rows cover Wi-Fi. Second, the next two hold small-device radios. Third, the last two are the mobile network. Each part has its own section below. Without it: the list would be hard to hold in mind. Takeaway: Wi-Fi, small radios and mobile.
 ## 5
 We now grow one business from a single room to users on the move. That is, each stage adds a feature because a problem appeared.
 Stage 1: one access point in a small office. Everyone shares one channel, and it works because there are few devices.
