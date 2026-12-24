@@ -450,10 +450,10 @@ Without it: you would need a separate cable between the switches for every VLAN.
   sfplink
   how: Find the metal module in its cage and the two fibre leads.
   desc: Here the module sits on a test board; in use it slots into a switch. First, fibre carries the signal between floors or buildings. Second, the link can be set as a trunk. Without it: distant switches could not be joined this way. Takeaway: a trunk is a setting on a link such as this.
-@down k12a | Two switches joined by a trunk
-  VLAN 10 and 20 PCs > Switch 1 > Trunk link > Switch 2 > VLAN 10 and 20 PCs
+@down k12a | A trunk joining VLAN 10 and VLAN 20 on two floors
+  Floor 1 PCs > Switch 1 > Trunk link > Switch 2 > Floor 2 PCs
   how: Follow the numbered arrows from the first switch to the second.
-  desc: Both floors have computers of both VLANs. All their traffic between floors uses one link. First, the tag keeps the two groups apart. Without it: the floors would need two cables. Takeaway: one link, many VLANs.
+  desc: Both floors have computers of VLAN 10 and of VLAN 20. All their traffic between floors uses one trunk link. First, the tag keeps the two groups apart. Without it: the floors would need two cables. Takeaway: one link, many VLANs.
 @seq k12b | Tag on, tag off
   actors: PC, VLAN 20; Switch A; Switch B; PC, VLAN 20
   0>1 plain frame

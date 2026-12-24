@@ -7579,9 +7579,9 @@
    "note": "0.6",
    "key": "k12a",
    "kind": "down",
-   "title": "Two switches joined by a trunk",
+   "title": "A trunk joining VLAN 10 and VLAN 20 on two floors",
    "data": [
-    "VLAN 10 and 20 PCs > Switch 1 > Trunk link > Switch 2 > VLAN 10 and 20 PCs"
+    "Floor 1 PCs > Switch 1 > Trunk link > Switch 2 > Floor 2 PCs"
    ]
   },
   {
