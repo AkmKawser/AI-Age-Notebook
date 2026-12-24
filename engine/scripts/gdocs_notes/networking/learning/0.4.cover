@@ -1,0 +1,116 @@
+# Every point and diagram of the course's OSI section (Rule 121). point | evidence words ; more/alternative | text or picture
+FOLDER: 07_The OSI Model
+FILE: 01_Section Introduction/01_Section Introduction.md
+A dedicated part for each layer of the model | each layer/each of the seven layers ; section/one by one | text
+FILE: 02_OSI Layer 7 - The Application Layer/02_OSI Layer 7 - The Application Layer.md
+Layer 7 is a host layer that lives inside your own computer | host layer ; computer | text
+It is where users interact with the computer | interact ; computer ; user/you | text
+It is the interface between an application and end-user protocols | interface/interfaces ; end-user protocol | text
+Log in to Windows, macOS or Linux, open a program and exchange data | Windows ; macOS ; Linux | text
+The programs do not live in the layer, they talk to its protocols | does not live/do not live/does not reside ; protocol | text
+The graphical interface hides binary from people | binary ; program/interface/buttons | text
+Email uses IMAP4, POP3 and SMTP | IMAP4/IMAP ; POP3 ; SMTP | text
+Web browsing uses HTTP and HTTPS | HTTP ; HTTPS ; browser/browsing | text
+Remote access uses SSH and Telnet through PuTTY | SSH ; Telnet ; PuTTY | text
+Engineers care most from where data becomes segments, packets, frames and bits, yet must understand the top three | segments ; packets ; frames ; bits ; top/engineers | text
+FILE: 03_OSI Layer 6 - The Presentation Layer/03_OSI Layer 6 - The Presentation Layer.md
+Data goes down the model when sending and up when receiving | sending/send ; down ; receiving/receive ; up | text
+The format we see is not the format that crosses the network | format/form ; network ; read/see | text
+The layer makes data from one application layer readable by another | application layer ; another | text
+It provides character code conversion | character code conversion | text
+It provides compression so the network is used efficiently | compression/compresses ; smaller/efficient/faster | text
+It encrypts on the way down and decrypts on the way up | encryption/encrypts ; decryption/decrypts ; down ; up | text
+Example: Google Chrome HTML converted to ASCII | Chrome ; HTML ; ASCII | text
+Web formats: HTML, XML, JavaScript | HTML ; XML ; JavaScript | text
+Picture formats: JPEG, GIF, PNG | JPEG ; GIF ; PNG | text
+Sound and video formats: MPEG and MP3 | MPEG ; MP3 | text
+Encryption formats: TLS and SSL | TLS ; SSL | text
+Text formats: ASCII and EBCDIC | ASCII ; EBCDIC | text
+Slide: the layer chart with arrows going down and up through the data column | Presentation ; arrow ; down ; up | picture
+Slide: the Google page turned into coded data | page ; numbers/codes/coded | picture
+FILE: 04_OSI Layer 5 - The Session Layer/04_OSI Layer 5 - The Session Layer.md
+Interhost communication | interhost | text
+Sets up, manages and tears down sessions between devices | sets up ; manages ; ends/tears down ; session/conversation | text
+Keeps Outlook, Chrome, Firefox and PuTTY data separate | Outlook ; Chrome ; Firefox ; PuTTY ; separate/apart | text
+Data coming up must be given to the right application | up/arriving ; right ; application/program | text
+Starts, stops and restarts sessions | start ; stop ; restart | text
+It is different from the three-way handshake at layer 4 | three-way handshake ; layer 4/transport | text
+Simplex: one way only, like a radio station | simplex ; radio | text
+Half duplex: two way, one at a time | half duplex ; one at a time | text
+Full duplex: both send and receive at the same time | full duplex ; same time | text
+Different protocols work in different duplex modes | protocols ; simplex ; half duplex ; full duplex | text
+Slide: the question "Can we talk?" then the page | Can We Talk/opening question | picture
+FILE: 05_OSI Layer 4 - The Transport Layer/05_OSI Layer 4 - The Transport Layer.md
+The bottom host layer, where data is called segments | bottom ; host layer ; segments | text
+A 1 GB file is cut into segments and reassembled in order | gigabyte/1 GB ; segments ; order | text
+Segments arrive error-free, in sequence, reassembled | error ; sequence ; complete/reassembled/together | text
+Connection-oriented or connectionless | connection-oriented ; connectionless | text
+Application protocols use either TCP or UDP | application/programs ; TCP ; UDP | text
+TCP sets up a three-way handshake, visible in Wireshark | three-way handshake ; Wireshark | text
+UDP sends without a handshake | UDP ; no handshake/without a handshake | text
+Post office layer: certified mail and ordinary mail | post office ; certified ; ordinary/regular/stamp | text
+Buffering: a new fast server and an old PC, data waits in memory | buffering ; server ; old ; memory | text
+Buffering and windowing are flow control for reliable delivery | flow control ; buffering ; windowing | text
+Windowing: the devices negotiate how much is sent | window/windowing ; negotiate/agree ; size/how much | text
+Slide: the page cut into numbered segments | segments ; page | picture
+FILE: 06_OSI Layer 3 - The Network Layer/06_OSI Layer 3 - The Network Layer.md
+Top of the media layers, where network engineers work | top ; media layer ; engineers | text
+Path determination means routing | path determination ; routing | text
+Logical addressing with IP | logical addressing ; IP | text
+The routing layer: routers use routing protocols between networks | routers ; routing protocols ; network | text
+A segment becomes a packet with source and destination IP | segment ; packet ; source ; destination ; IP | text
+IP is the main protocol of the Internet and wide area networks | Internet Protocol ; Internet ; wide area/WAN | text
+IPv4 and IPv6 | IPv4 ; IPv6 | text
+Data packets, for example an application install file | data packet ; install/installation | text
+Route-update packets between neighbouring routers | route-update ; neighbour/next to/router B | text
+Static and dynamic routing | static ; dynamic | text
+RIP, OSPF, EIGRP and their metrics | RIP ; OSPF ; EIGRP ; metric | text
+Router A updates router B | router A ; router B | text
+Multi-layer switches work at layers 2 and 3 | multi-layer switch ; layer 2 ; layer 3/rout | text
+Ping and ICMP work at layer 3 | ping ; ICMP | text
+Slide: two computers joined through the Internet with IP addresses | Internet ; 192.168.1.18/IP address | picture
+FILE: 07_OSI Layer 2 - The Data Link Layer/07_OSI Layer 2 - The Data Link Layer.md
+Packets become frames | packet ; frame | text
+The switching layer delivers only on the local network | switching layer ; local/LAN | text
+MAC address burned into the network card | MAC ; network card/NIC | text
+The switch keeps MAC addresses in its CAM table and forwards frames | CAM table ; MAC ; forward | text
+Two laptops joined by a switch | two laptops ; switch ; MAC | text
+Routing is between networks, switching is inside one | routing/routes ; switching/switches ; network | text
+Packs data into frames and turns them into bits for layer 1, both ways | frame ; bits ; down ; up | text
+Two sublayers: LLC and MAC | Logical Link Control ; Media Access Control | text
+LLC does error control and flow control, and limits the data sent | LLC ; error ; flow ; overwhelmed/flooded | text
+LLC works inside the LAN, transport works across networks | LAN/local ; Google ; transport | text
+Two people in offices next door joined by a switch | office/offices ; next door ; switch | text
+MAC sublayer: 48-bit physical address | 48-bit ; physical address/physical addressing | text
+Logical topology: Ethernet, and the old Token Ring | logical topology ; Ethernet ; Token Ring | text
+CSMA means carrier sense multiple access | carrier sense multiple access | text
+CSMA/CD detects collisions on wired networks | CSMA/CD ; wired/cable ; collision | text
+CSMA/CA avoids collisions on wireless networks | CSMA/CA ; wireless/Wi-Fi ; collision | text
+Slide: the two sublayers of the data link layer | Logical Link Control ; Media Access Control | picture
+FILE: 08_OSI Layer 1 - The Physical Layer/08_OSI Layer 1 - The Physical Layer.md
+Bottom media layer, where frames become bits | bottom ; media layer ; bits | text
+The physical and electrical medium, sending and receiving ones and zeros | electrical ; ones ; zeros | text
+Three signal types: electricity, radio waves, light | electrical/electricity ; radio ; light | text
+Twisted pair copper and fiber optic | twisted pair ; copper ; fiber | text
+Cabling, jacks and patch panels make no smart decision | cabling/cables ; jacks ; patch panels ; decision | text
+Physical topology: star, mesh, ring | star ; mesh ; ring | text
+Ethernet IEEE 802.3 works at layers 1 and 2 | 802.3 ; layer 1/physical ; layer 2/data link | text
+Hubs repeat to every port | hub ; every port | text
+Media converters change one media type to another | media converter ; copper ; fiber | text
+Modems modulate and demodulate between analog and digital | modem ; analog ; digital | text
+FILE: 09_OSI Model Data Encapsulation and De-Encapsulation/09_OSI Model Data Encapsulation and De-Encapsulation.md
+Headers and trailers are added going down and stripped going up | header ; trailer ; down ; up | text
+Two computers connected directly with a crossover cable | two computers ; crossover | text
+The top three layers are simply data | top three ; data | text
+Each segment gets a TCP or UDP segment header | segment header ; TCP ; UDP | text
+The packet header carries source and destination IP | packet header ; source ; destination ; IP | text
+Frame header and trailer carry source and destination MAC | frame header ; trailer ; MAC | text
+Bits cross the wire as electrical signals | electrical ; bits ; ones/zeros | text
+De-encapsulation strips the headers and reassembles the data | de-encapsulation/decapsulation ; data | text
+Slide: the encapsulation picture with both stacks | segment header ; packet header ; frame header ; trailer | picture
+PC, switch, router, switch, web server on different networks | PC ; switch ; router ; web server | text
+This walk is high level and conceptual | conceptual ; high level/high-level | text
+A switch reads MAC addresses at layer 2 and sends to the router | switch ; layer 2 ; MAC ; router | text
+The router reads IP at layer 3, the route is directly connected | router ; IP ; directly connected | text
+The web server removes everything and the process repeats back to the PC | web server ; header ; again ; PC/back | text
+Slide: how high each device climbs | switch ; router ; web server | picture

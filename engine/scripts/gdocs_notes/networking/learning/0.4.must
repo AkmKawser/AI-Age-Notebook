@@ -1,6 +1,9 @@
 # What a beginner must learn from 0.4 (Rule 118); merge of old 0.0.4 and 0.7
 FROM: ISO/IEC 7498-1 (the seven layer names); Kurose and Ross, Computer Networking, chapters 1 and 3; RFC 768; RFC 9293; the OSI chart sent by the user on 2026-12-24; the OSI section of the Udemy course Introduction to Computer Networks for Non-Techies, which the user asked to have in full
 MAIN: d3
+PARTS: Application layer; Presentation layer; Session layer; Transport layer; Network layer; Data link layer; Physical layer
+EACH: Its job; The data here; Sending; Receiving; What it uses; Example; Without it
+PICTURES: 2
 Application layer | What does the application layer (7) do? | both
 Presentation layer | What does the presentation layer (6) do? | both
 Session layer | What does the session layer (5) do? | both
