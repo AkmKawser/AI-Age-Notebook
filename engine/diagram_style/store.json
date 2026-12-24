@@ -7739,7 +7739,7 @@
     "Radio space: Frequency band; Wireless channel",
     "Rules and care: 802.11 standard; Site survey; Wi-Fi security",
     "Short range: Bluetooth; Z-Wave; ANT+",
-    "Very short range: NFC; Infrared; RFID",
+    "Close range: NFC; Infrared; RFID",
     "Mobile masts: Base station; Handover",
     "Mobile identity: SIM; Core network"
    ]
@@ -7796,7 +7796,7 @@
    "kind": "flow",
    "title": "A point-to-point link between two buildings",
    "data": [
-    "Building 1 network > Antenna 1 > Radio across the car park > Antenna 2 > Building 2 network"
+    "Building 1 network > Antenna 1 > Radio across the alley > Antenna 2 > Building 2 network"
    ]
   },
   {
@@ -7865,11 +7865,11 @@
   {
    "note": "0.7",
    "key": "k04b",
-   "kind": "flow",
+   "kind": "graph",
    "title": "An extended service set with roaming",
    "data": [
-    "Access point 1 in the conference room > Switch > Router > Internet",
-    "Access point 2 in the cubicle area > Switch"
+    "nodes: Access point 1 (conference room); Access point 2 (cubicle area); Switch; Router; Internet",
+    "links: 1-3; 2-3; 3-4; 4-5"
    ]
   },
   {
@@ -7888,7 +7888,7 @@
    "kind": "down",
    "title": "Sending one frame with CSMA/CA",
    "data": [
-    "Check the channel for activity > Busy: wait a random time > Clear: send RTS > CTS received: send data > No CTS: start again"
+    "Listen (wait if busy) > Send RTS > Get CTS (none: start again) > Send data > Get ACK"
    ]
   },
   {
@@ -7961,7 +7961,7 @@
    "data": [
     "Wi-Fi 4 (n): 2.4 and 5 GHz; 600 Mbps",
     "Wi-Fi 5 (ac): 5 GHz; 6.9 Gbps",
-    "Wi-Fi 6 (ax): 2.4, 5 and 6 GHz; 9.6 Gbps",
+    "Wi-Fi 6 (ax): 2.4 and 5 GHz (6E adds 6); 9.6 Gbps",
     "Wi-Fi 7 (be): 2.4, 5 and 6 GHz; 46 Gbps"
    ]
   },
@@ -8353,11 +8353,11 @@
   {
    "note": "0.7",
    "key": "k00b",
-   "kind": "star",
+   "kind": "graph",
    "title": "The lab: a wired network with an access point added",
    "data": [
-    "centre: Switch",
-    "leaves: Server (DHCP, DNS, web); PC 1 to PC 4; Access point; Laptop (by radio, via the access point)"
+    "nodes: Switch; Server (DHCP, DNS, web); PC 1 to PC 4; Access point; Laptop",
+    "links: 1-2; 1-3; 1-4; 4-5"
    ]
   },
   {

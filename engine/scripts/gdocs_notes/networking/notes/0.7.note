@@ -101,7 +101,7 @@ What this is NOT: Wi-Fi is not the Internet; it is only the first hop. A 5G icon
   Radio space: Frequency band; Wireless channel
   Rules and care: 802.11 standard; Site survey; Wi-Fi security
   Short range: Bluetooth; Z-Wave; ANT+
-  Very short range: NFC; Infrared; RFID
+  Close range: NFC; Infrared; RFID
   Mobile masts: Base station; Handover
   Mobile identity: SIM; Core network
   how: Read each row as one family of parts.
@@ -178,7 +178,7 @@ Point-to-point is the name for a wireless link that joins exactly two places. It
 @photo k01p | A real wireless access point
   ap
   how: Look for the flat box that would be fixed to a wall or ceiling.
-  desc: This box is an access point. First, a cable brings it the wired network. Second, its radio serves the devices around it. Without it: phones could not join that network. Takeaway: one cable in, many radio users out.
+  desc: This box is an access point. First, in use, a network cable brings it the wired network. Second, its radio serves the devices around it. Without it: phones could not join that network. Takeaway: one cable in, many radio users out.
 @star k01a | An access point between the switch and the devices
   centre: Access point
   leaves: Switch (cable); Phone (radio); Laptop (radio); Tablet (radio)
@@ -186,11 +186,11 @@ Point-to-point is the name for a wireless link that joins exactly two places. It
   desc: The access point has one wired link and three radio links. First, the switch side carries the wired network. Second, the devices reach it by radio. Without it: the three devices stay offline. Takeaway: a bridge between cable and air.
 @flow k01b | A home network, wired part and wireless part
   ISP (cable) > Modem > Wireless router > Radio signal > TVs, laptops and phones
-  how: Follow from left to right; the air starts after the router.
+  how: Follow the arrows in the order of their numbers.
   desc: The provider's line reaches the modem. The modem feeds the wireless router. The router sends radio to the devices. First, the left boxes are wired. Second, the right boxes are wireless. Without it: the two parts look like one. Takeaway: wireless is the last stretch.
 @flow k01c | A point-to-point link between two buildings
-  Building 1 network > Antenna 1 > Radio across the car park > Antenna 2 > Building 2 network
-  how: Follow the signal from the first building to the second.
+  Building 1 network > Antenna 1 > Radio across the alley > Antenna 2 > Building 2 network
+  how: Follow the arrows in the order of their numbers.
   desc: Each building keeps its wired network. A pair of directional antennas joins them. First, no cable crosses the road. Second, both antennas must face each other. Without it: digging or hanging a cable would be needed. Takeaway: a radio bridge between two sites.
 ### Antenna
 Definition of antenna (Wikipedia, "Antenna (radio)"): "an antenna (American English) or aerial (British English) is a structure used to convert alternating electric currents into radio waves for transmission, and to convert radio waves back into electric currents for reception." [14]
@@ -266,10 +266,10 @@ No real-world object: a service set is a way of arranging devices, not a device 
   ESS: several access points; same SSID; roaming
   how: Compare the three columns.
   desc: Each column is one design. First, the count of access points differs. Second, only the last lets users roam between units. Without it: the three names blur. Takeaway: none, one or many access points.
-@flow k04b | An extended service set with roaming
-  Access point 1 in the conference room > Switch > Router > Internet
-  Access point 2 in the cubicle area > Switch
-  how: Both access points lead to the same switch.
+@graph k04b | An extended service set with roaming
+  nodes: Access point 1 (conference room); Access point 2 (cubicle area); Switch; Router; Internet
+  links: 1-3; 2-3; 3-4; 4-5
+  how: Find the two access points and follow their lines to the switch.
   desc: Two access points carry the same name. They join one switch, then a router and the Internet. First, a walking laptop changes access point. Second, the network stays the same. Without it: moving rooms would drop the connection. Takeaway: one name, wider coverage.
 @star k04c | Ad hoc links with no access point
   centre: Phone
@@ -289,8 +289,8 @@ CSMA/CD detects a collision and reacts. On radio it is far harder to detect one,
 In practice many networks use RTS and CTS only for larger frames; small frames are sent after the listen and wait step [3].
 No real-world object: this is a set of rules that radios follow, not an object.
 @down k05a | Sending one frame with CSMA/CA
-  Check the channel for activity > Busy: wait a random time > Clear: send RTS > CTS received: send data > No CTS: start again
-  how: Follow the numbered arrows from top to bottom.
+  Listen (wait if busy) > Send RTS > Get CTS (none: start again) > Send data > Get ACK
+  how: Follow the arrows in the order of their numbers.
   desc: The device listens before anything. It waits if busy. It asks, gets permission and sends. Without a CTS it starts over. First, random waits keep devices apart. Second, permission comes before data. Without it: frames would crash. Takeaway: listen, ask, send.
 @seq k05b | The RTS and CTS exchange
   actors: Laptop; Access point; Other phone
@@ -312,7 +312,7 @@ Without it: all radio users would share one heap and drown each other.
 One correction: ordinary AM broadcasting mostly uses the medium wave band, around 0.5 to 1.7 MHz, not 10 MHz [33].
 802.11 works at 2.4, 5 or 6 GHz, and other equipment on the same frequency can cause interference.
 Indoors, typical range is about 150 feet at 2.4 GHz, 100 feet at 5 GHz and only 65 feet at 6 GHz. Mesh wireless (several units passing the signal on) has made range less of a problem [12].
-Top speeds are about 600 Mbps at 2.4 GHz, 3.5 Gbps at 5 GHz and 9.6 Gbps at 6 GHz.
+Top speeds of common equipment are about 600 Mbps at 2.4 GHz, 3.5 Gbps at 5 GHz and 9.6 Gbps at 6 GHz.
 For walls and obstacles, 2.4 GHz is best, 5 GHz is in between and 6 GHz is worst.
 2.4 GHz is the most crowded, with microwaves and Bluetooth. 5 GHz is less crowded but can be affected by radar and some audio and video devices. 6 GHz is least crowded, for now.
 Best use: 2.4 GHz for general coverage and old devices, 5 GHz for faster speeds with less interference, 6 GHz for the highest speed on the newest devices.
@@ -325,7 +325,7 @@ No real-world object: a band is a range of frequencies and has no shape to photo
   desc: Going right, speed rises and reach falls. First, walls hurt the high bands most. Second, crowding is worst at 2.4 GHz. Without it: people expect the fastest band to reach furthest. Takeaway: reach and speed trade off.
 @flow k06b | Some things that use radio, from low to high frequency
   AM radio > FM radio > Microwave oven 2.4 GHz > Security cameras 5 GHz > Satellite 6 GHz
-  how: Read from low frequency on the left to high on the right.
+  how: Follow the arrows in the order of their numbers.
   desc: The row orders everyday radio users. First, broadcast radio sits far below Wi-Fi. Second, ovens and cameras share Wi-Fi's frequencies. Without it: interference would seem mysterious. Takeaway: Wi-Fi has neighbours on the dial.
 ### Wireless channel
 Definition of WLAN channel (Wikipedia, "List of WLAN channels"): the 802.11 standard provides several radio frequency bands, "each divided into a multitude of frequency channels numbered at 5 MHz spacing" [18]
@@ -370,17 +370,17 @@ Years: 802.11 in 1997, a and b in 1999, g in 2003, n in 2009, ac in 2014, ax in 
 Only some editions use several bands: 802.11n uses 2.4 and 5 GHz; 802.11ax and 802.11be use 2.4, 5 and 6 GHz.
 All older ones work at 20 MHz. 802.11n bonds up to 40 MHz, ac and ax up to 160 MHz and be up to 320 MHz.
 Top rate per stream grew from 2 Mbps to 150 Mbps (n), 866 Mbps (ac), 1.2 Gbps (ax) and about 5.8 Gbps (be).
-With MIMO and bonding the totals reach 600 Mbps, 6.9 Gbps, 9.6 Gbps and 46 Gbps or more.
+The standards allow more than common equipment reaches: with MIMO and bonding the totals are 600 Mbps, 6.9 Gbps, 9.6 Gbps and 46 Gbps or more.
 Newer editions are backwards compatible: they still serve older devices on a shared band.
 No real-world object: a standard is a document of rules; the access point photo above shows equipment that follows it.
 @down k08a | The 802.11 editions in order
   802.11 (1997) > 802.11a and b (1999) > 802.11g (2003) > 802.11n, Wi-Fi 4 > 802.11ac, Wi-Fi 5 > 802.11ax, Wi-Fi 6 > 802.11be, Wi-Fi 7
-  how: Read from top to bottom in time order.
+  how: Follow the arrows in the order of their numbers.
   desc: The row shows each edition. First, the early ones are legacy. Second, the last four have Wi-Fi numbers. Without it: the letters seem random. Takeaway: later means faster.
 @layers k08b | The four current editions
   Wi-Fi 4 (n): 2.4 and 5 GHz; 600 Mbps
   Wi-Fi 5 (ac): 5 GHz; 6.9 Gbps
-  Wi-Fi 6 (ax): 2.4, 5 and 6 GHz; 9.6 Gbps
+  Wi-Fi 6 (ax): 2.4 and 5 GHz (6E adds 6); 9.6 Gbps
   Wi-Fi 7 (be): 2.4, 5 and 6 GHz; 46 Gbps
   how: Read each row: name, bands, best total speed.
   desc: The rows compare what each edition offers. First, speed rises down the list. Second, the newest use three bands. Without it: a box label means nothing. Takeaway: check bands and number together.
@@ -426,7 +426,7 @@ A site survey is the study of a place before and during a wireless installation.
 A wireless survey tool is software that draws a heat map: a floor plan coloured by signal strength. Green is good; darker colours are worse [12].
 It can discover existing networks and test temporary access points to choose placement, channel and antenna.
 Ask what speeds you need, how many users at once, and what backwards compatibility. 802.11n serves one user at a time; 802.11ac and ax serve several.
-Approximate indoor range is 70 m for 802.11n, 35 m for ac and 30 m for ax. On a tight budget, a slower standard stretches further per unit [12].
+A second chart in the course gives an indoor range of 70 m for 802.11n, 35 m for ac and 30 m for ax. It was measured in other conditions than the figures in feet, so treat both as rough guides. On a tight budget, a slower standard stretches further per unit [12].
 Advertised distances are rarely real. A weaker signal is less reliable and slower.
 Walls matter: sheetrock on metal framing and concrete affect radio differently. Outdoors, trees, bushes and buildings get in the way.
 Other 2.4 GHz sources interfere: Bluetooth devices, cordless phones, microwave ovens and factory machines.
@@ -438,7 +438,7 @@ Antenna strength, in dBi, is found by testing during the survey.
 No real-world object: a survey is an activity, and its result is a coloured map on a screen.
 @down k10a | The steps of a site survey
   Study the blueprints > Walk the building > Measure with a survey tool > Read the heat map: green is good > Place units and choose channels
-  how: Follow the numbered arrows from top to bottom.
+  how: Follow the arrows in the order of their numbers.
   desc: Planning starts on paper and ends with mounting. First, the walk checks what the drawing misses. Second, measuring replaces guessing. Without it: dead spots appear later. Takeaway: test before you mount.
 @star k10b | What weakens a Wi-Fi signal
   centre: Wi-Fi signal
@@ -468,10 +468,11 @@ Update the firmware regularly. Each new feature adds attack surface, the set of 
 TP-Link publishes free emulators of its router pages. You can practise changing the password, turning on HTTPS, renaming or hiding the SSID, access control and upgrades without risk [12].
 802.1X is a standard that checks each user before the network lets them in. It uses a central server, so one person can be removed without changing a shared password for everyone else.
 On the router, check for a firmware upgrade regularly. More features mean more attack surface, so updates matter.
+The admin pages of many routers offer the security modes WEP, WPA or WPA2 personal, and WPA or WPA2 enterprise. Choose the newest one that your devices support, and never WEP [12].
 No real-world object: security here is a set of settings, not an object.
 @down k11a | Locking a home router
   Change the admin password > Choose WPA3 or WPA2 > Rename the network > Update the firmware > Lower the signal if it leaks
-  how: Work down the list in order.
+  how: Follow the arrows in the order of their numbers.
   desc: Each step closes one door. First, the admin password protects the settings. Second, encryption protects the traffic. Third, updates fix known holes. Without it: default settings stay open. Takeaway: five quick changes.
 @cols k11b | Personal and enterprise mode
   Personal: one shared password; home and small office
@@ -607,7 +608,7 @@ It has been in use for decades. It is light, not radio, so it does not interfere
 A contactless thermometer reads the infrared that skin gives off. That is sensing, not sending data.
 @photo k16p | A real television remote control
   irremote
-  how: Look at the narrow end, the part you point at the TV.
+  how: Look at the end you point at the TV.
   desc: A small lamp at the front flashes the codes. First, you aim it at the set. Second, walls stop the light. Without it: the TV could not be worked from a chair. Takeaway: aim and press.
 @flow k16a | A button press on a remote
   Press a button > Remote flashes a code > Light reaches the TV > TV obeys
@@ -693,7 +694,7 @@ No real-world object: handover is an event that happens between two masts, not a
   desc: The phone reports. The old cell arranges room in the new one. The phone moves. First, preparation comes before the switch. Second, the session continues. Without it: the call would break. Takeaway: prepare, then move.
 @flow k19b | The five stages of a handover
   Measure > Report > Prepare > Switch > Release
-  how: Follow from left to right.
+  how: Follow the arrows in the order of their numbers.
   desc: Five short stages move the phone. First, the network prepares before switching. Second, old resources are freed last. Without it: capacity would leak. Takeaway: make before break where possible.
 ### SIM
 Definition of SIM card (Wikipedia, "SIM card"): a SIM (subscriber identity module) is "a type of integrated circuit" intended "to securely store an international mobile subscriber identity (IMSI) number and its related key" [31]
@@ -798,11 +799,11 @@ Use a long passphrase of your own, not the short sample one from a lesson. WPA2 
 Step 4: cable the access point to the switch. Turn the laptop off, add a wireless card and turn it on.
 Step 5: on the laptop enter SSID Alnet, WPA2-PSK (pre-shared key, the personal mode) with AES encryption, and the passphrase. It gets an address from DHCP.
 Step 6: run ipconfig to see the address, ping another PC and open website.com. A reply and a page mean the laptop is connected.
-@star k00b | The lab: a wired network with an access point added
-  centre: Switch
-  leaves: Server (DHCP, DNS, web); PC 1 to PC 4; Access point; Laptop (by radio, via the access point)
-  how: Find the new access point and the laptop.
-  desc: The server, the PCs and the access point are cabled to the switch. The laptop joins by radio through the access point. First, the laptop gets the same kind of address as the PCs. Second, it can reach the server. Without it: the laptop has no way in. Takeaway: the access point extends the wired LAN.
+@graph k00b | The lab: a wired network with an access point added
+  nodes: Switch; Server (DHCP, DNS, web); PC 1 to PC 4; Access point; Laptop
+  links: 1-2; 1-3; 1-4; 4-5
+  how: Find the access point, then follow its two lines.
+  desc: The server, the PCs and the access point are cabled to the switch. The laptop joins by radio through the access point. First, only the laptop has no cable. Second, it can reach the server. Without it: the laptop has no way in. Takeaway: the access point extends the wired LAN.
 ## 11
 Inside the radios, a few ideas do most of the work. That is, they explain why speeds differ so much.
 First, data is put on the wave by changing its strength and phase. Denser patterns carry more bits each time but need a cleaner signal.
@@ -992,7 +993,7 @@ Answer aloud before you read the answer column. That is, testing yourself shows 
 |What holds the mobile subscriber key?|The SIM or eSIM|
 |Who schedules the radio in a cell?|The base station|
 |Which 2.4 GHz channels are commonly used together?|1, 6 and 11|
-If one answer was hard, reread step 4 and step 8. In other words, follow the phone from beacon to page once more.
+If one answer was hard, reread the sections on the concept and the walk-through. In other words, follow the phone from beacon to page once more.
 As a final exercise, open the Wi-Fi details on your own computer. Find the band, the channel and the security mode, and write down what each one means.
 Then stand near the router and far from it, and compare the reported speed. That is, you will watch rate adaptation happen with your own eyes.
 ## 22

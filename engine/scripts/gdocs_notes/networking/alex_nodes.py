@@ -149,6 +149,17 @@ ICON_RULES += tuple((re.compile(p, re.I), k) for p, k in (
 # named devices are looked up before the general words above
 ICON_RULES = tuple((re.compile(p, re.I), k) for p, k in (
     (r"network interface card", "card"),
+    (r"^(phone|tablet)\b", "phone"),
+    (r"^laptop\b", "laptop"),
+    (r"^(smart )?tv\b", "desktop"),
+    (r"\b(watch|bike computer)\b", "clock"),
+    (r"\b(headset|speaker \(sound\)|microwaves?|2\.4 ghz|5 ghz|6 ghz|\d+ mhz|channels? \d|shares the air|signal)\b", "wave"),
+    (r"\b(antennas?|bridges? radio and cable)\b", "wifi"),
+    (r"\b(wpa\d?|wep|checks security)\b", "lock"),
+    (r"\bmodem\b", "router"),
+    (r"\b(payment terminal|terminal reader)\b", "card"),
+    (r"\b(sim|esim)\b", "chip"),
+    (r"\bstandards?\b|\b802\.11\w*", "document"),
     (r"^(desktop|desktop pcs?|two desktop pcs|desktop pc\d.*|desktop d\d)$", "desktop"),
     (r"\b(smartphone|tablet)\b", "phone"),
     (r"\bpc\s?\d+\b", "desktop"),
