@@ -1579,6 +1579,8 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 - **Directive (set by the user)**: When a note defines a concept, it gives the **official definition** first. After it comes an explanation of that official definition, and only then the plain teaching wording.
 - **Why**: Note 0.0.1 said "a network is mostly physical things you can touch plus software that uses them". That sentence may help a beginner picture it, but it is not a definition of a network.
 - **What counts as official**: the wording of a standards body or an official glossary for that subject, such as an IETF RFC, ISO/IEC, IEEE, ITU-T, W3C or NIST. When none defines the term, use the official documentation of the technology's owner and say so.
+- **Where it may be read (set by the user, 2026-12-24)**: opening the official site itself is not required. A reliable blog or reference page that gives the official definition is enough; name the page that was read.
+- **When no official definition exists**: a definition from a reliable blog or reference page may be used. Head it `Definition of <term> (<site, page>):`, without the word `Official`.
 - **Never invent or reshape it**: copy the wording word for word from the source page that was actually opened, keep it in quotation marks, name the document and section, and add it to References (Rule 7). A teaching simplification is never labelled or written as the definition.
 - **Format**, three paragraphs in this order:
   1. `Official definition of <term> (<source, section>): "<exact wording>" [n]`
