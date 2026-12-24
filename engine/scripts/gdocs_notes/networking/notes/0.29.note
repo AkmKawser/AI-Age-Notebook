@@ -795,7 +795,7 @@ print("secret files are refused")
 ```
 The first two asserts are the negative cases: neither a key file nor a capture may be committed.
 @flow d11b | When nothing decrypts
-  File has lines > Handshake captured > Setting points to file > Protocol is TLS over TCP
+  File has lines > Handshake captured > Setting points to file > Traffic is TLS or QUIC
   how: Read from left to right.
   desc: Check the four conditions in order. First, one of them is almost always false. Without it: you would reinstall tools. Takeaway: verify the inputs.
 Change one thing and capture again, so that you know which change fixed it.

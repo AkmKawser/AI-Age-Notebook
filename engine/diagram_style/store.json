@@ -5078,7 +5078,7 @@
    "kind": "flow",
    "title": "When nothing decrypts",
    "data": [
-    "File has lines > Handshake captured > Setting points to file > Protocol is TLS over TCP"
+    "File has lines > Handshake captured > Setting points to file > Traffic is TLS or QUIC"
    ]
   },
   {

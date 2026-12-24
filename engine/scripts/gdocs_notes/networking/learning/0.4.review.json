@@ -1,0 +1,252 @@
+{
+ "note": "3557acdbd4dc926b2ef083af63f4db313be380a7b3000cf86d01ddfc3b122830",
+ "date": "2026-12-24",
+ "reviewer": "Claude (beginner reviewer)",
+ "answers": [
+  {
+   "term": "Application layer",
+   "ok": true,
+   "answer": "Where a person meets the network: programs talk to its protocols (HTTP, IMAP, SMTP, SSH) to send and get data."
+  },
+  {
+   "term": "Presentation layer",
+   "ok": true,
+   "answer": "Translates data so the other computer can read it: character codes, compression, encryption and decryption."
+  },
+  {
+   "term": "Session layer",
+   "ok": true,
+   "answer": "Sets up, manages and ends conversations between hosts, and keeps different programs' conversations apart."
+  },
+  {
+   "term": "Transport layer",
+   "ok": true,
+   "answer": "Connects program to program; cuts data into segments and reassembles them. TCP gives order and resending, UDP no promises."
+  },
+  {
+   "term": "Network layer",
+   "ok": true,
+   "answer": "Gives logical (IP) addresses and picks the path between networks; makes packets; routers work here."
+  },
+  {
+   "term": "Data link layer",
+   "ok": true,
+   "answer": "Delivers frames inside one local network using MAC addresses; switches work here."
+  },
+  {
+   "term": "Physical layer",
+   "ok": true,
+   "answer": "Turns ones and zeros into signals (electricity, light, radio) over cables, jacks and air."
+  },
+  {
+   "term": "TCP",
+   "ok": true,
+   "answer": "TCP/IP Application = OSI 5-7; Transport, Internet, Link, Physical = OSI 4, 3, 2, 1. Standards merge Link and Physical into four."
+  },
+  {
+   "term": "Encapsulation",
+   "ok": true,
+   "answer": "Each layer adds its own header around the data from above (link adds a trailer too); the receiver removes them in reverse."
+  },
+  {
+   "term": "Port",
+   "ok": true,
+   "answer": "A number 0-65535 naming which program on a machine gets the data."
+  },
+  {
+   "term": "UDP header",
+   "ok": true,
+   "answer": "Source port, destination port, length, checksum; 2 bytes each, 8 bytes total."
+  },
+  {
+   "term": "TCP header",
+   "ok": true,
+   "answer": "Ports, sequence, acknowledgment, data offset, flags, window, checksum, urgent pointer; 20 to 60 bytes."
+  },
+  {
+   "term": "Sequence number",
+   "ok": true,
+   "answer": "Sequence is the stream position of the first byte sent; acknowledgment is the next byte expected."
+  },
+  {
+   "term": "Checksum",
+   "ok": true,
+   "answer": "Catches bytes damaged by accident; does not stop an attacker, who can recompute it."
+  },
+  {
+   "term": "Data",
+   "ok": true,
+   "answer": "Data (message)."
+  },
+  {
+   "term": "Segment",
+   "ok": true,
+   "answer": "Segment."
+  },
+  {
+   "term": "Packet",
+   "ok": true,
+   "answer": "Packet."
+  },
+  {
+   "term": "Frame",
+   "ok": true,
+   "answer": "Frame."
+  },
+  {
+   "term": "Bits",
+   "ok": true,
+   "answer": "Bits."
+  },
+  {
+   "term": "HTTP",
+   "ok": true,
+   "answer": "Application layer, 7."
+  },
+  {
+   "term": "TLS",
+   "ok": true,
+   "answer": "Between the application and TCP; often listed at layer 6."
+  },
+  {
+   "term": "TCP",
+   "ok": true,
+   "answer": "Transport, layer 4."
+  },
+  {
+   "term": "UDP",
+   "ok": true,
+   "answer": "Transport, layer 4."
+  },
+  {
+   "term": "IP",
+   "ok": true,
+   "answer": "Network, layer 3."
+  },
+  {
+   "term": "Ethernet",
+   "ok": true,
+   "answer": "Data link, layer 2; the IEEE 802.3 standard also covers layer 1."
+  },
+  {
+   "term": "Firewall",
+   "ok": true,
+   "answer": "Layers 3 and 4; some also read layer 7."
+  },
+  {
+   "term": "Router",
+   "ok": true,
+   "answer": "Layer 3."
+  },
+  {
+   "term": "Switch",
+   "ok": true,
+   "answer": "Layer 2 (a multi-layer switch also routes)."
+  },
+  {
+   "term": "Hub",
+   "ok": true,
+   "answer": "Layer 1."
+  },
+  {
+   "term": "Host layers",
+   "ok": true,
+   "answer": "Layers 7, 6, 5 and 4, running in your computer's programs and operating system."
+  },
+  {
+   "term": "Media layers",
+   "ok": true,
+   "answer": "Layers 3, 2 and 1."
+  },
+  {
+   "term": "Simplex",
+   "ok": true,
+   "answer": "Only one side sends; the other only listens."
+  },
+  {
+   "term": "Half duplex",
+   "ok": true,
+   "answer": "Both send, but one at a time."
+  },
+  {
+   "term": "Full duplex",
+   "ok": true,
+   "answer": "Both send and receive at the same time."
+  },
+  {
+   "term": "Connection-oriented",
+   "ok": true,
+   "answer": "A connection is set up first (three-way handshake) and delivery is confirmed, as in TCP."
+  },
+  {
+   "term": "Connectionless",
+   "ok": true,
+   "answer": "No setup and no report back, as in UDP."
+  },
+  {
+   "term": "Buffering",
+   "ok": true,
+   "answer": "Holding data in memory until the other device can take it."
+  },
+  {
+   "term": "Windowing",
+   "ok": true,
+   "answer": "How much data may be sent before a confirmation arrives."
+  },
+  {
+   "term": "Data packet",
+   "ok": true,
+   "answer": "Your own data, such as a file, over IPv4 or IPv6."
+  },
+  {
+   "term": "Route-update packet",
+   "ok": true,
+   "answer": "News about paths, sent by routers to neighbouring routers."
+  },
+  {
+   "term": "Multi-layer switch",
+   "ok": true,
+   "answer": "It can also route between networks at layer 3."
+  },
+  {
+   "term": "ICMP",
+   "ok": true,
+   "answer": "Short control messages, for example ping asking whether a machine answers."
+  },
+  {
+   "term": "CAM table",
+   "ok": true,
+   "answer": "Which MAC address is behind which switch port."
+  },
+  {
+   "term": "LLC",
+   "ok": true,
+   "answer": "Watches for damaged frames and limits how much is sent so no device is flooded."
+  },
+  {
+   "term": "MAC sublayer",
+   "ok": true,
+   "answer": "Handles the 48-bit address and decides when a device may send on the shared medium."
+  },
+  {
+   "term": "CSMA",
+   "ok": true,
+   "answer": "CSMA/CD: listen, then send; on collision both stop, wait a short random time and retry. Old shared Ethernet."
+  },
+  {
+   "term": "CSMA",
+   "ok": true,
+   "answer": "CSMA/CA: listen first and wait a little so a collision is avoided. Used on Wi-Fi."
+  },
+  {
+   "term": "Media converter",
+   "ok": true,
+   "answer": "One kind of cable signal into another, such as copper to fibre."
+  },
+  {
+   "term": "Modem",
+   "ok": true,
+   "answer": "Turns digital data into analog signals and back."
+  }
+ ]
+}

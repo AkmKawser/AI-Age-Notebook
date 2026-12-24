@@ -1,0 +1,72 @@
+{
+ "note": "2def897cf7b7343e6e1f0e3ea2825491cd41443e0006e20400ed709494b90818",
+ "date": "2026-12-24",
+ "reviewer": "Claude, beginner reviewer",
+ "answers": [
+  {
+   "term": "Socket",
+   "ok": true,
+   "answer": "A communication endpoint the operating system manages for a program, named by an address and port, used with connect, send and receive. It is a record in memory for one end of a conversation, not a cable or physical port."
+  },
+  {
+   "term": "Listening socket",
+   "ok": true,
+   "answer": "The listening socket only takes new callers and never carries messages. Each accept returns a separate connection socket that belongs to one client and carries its data."
+  },
+  {
+   "term": "Connection socket",
+   "ok": true,
+   "answer": "A new socket for that one client, used to read and write."
+  },
+  {
+   "term": "Blocking call",
+   "ok": true,
+   "answer": "It pauses the program until something happens, e.g. recv waits for data."
+  },
+  {
+   "term": "Non-blocking call",
+   "ok": true,
+   "answer": "It returns at once saying not ready, so the program can do other work and come back."
+  },
+  {
+   "term": "Event loop",
+   "ok": true,
+   "answer": "One thread asks the system which sockets are ready (select, epoll, etc.), handles a small step for each and goes back to waiting, never waiting on just one. Long work must not run in the loop."
+  },
+  {
+   "term": "SYN queue",
+   "ok": true,
+   "answer": "Half-open connections whose three step handshake is not yet complete."
+  },
+  {
+   "term": "Accept queue",
+   "ok": true,
+   "answer": "Connections whose handshake is complete but which the program has not taken yet. The program empties it by calling accept."
+  },
+  {
+   "term": "Receive buffer",
+   "ok": true,
+   "answer": "TCP tells the sender how much room is left, so the sender slows or stops. UDP silently drops new datagrams."
+  },
+  {
+   "term": "Send buffer",
+   "ok": true,
+   "answer": "Only that the kernel accepted the bytes, which may be only part of them; the other side may not have received them. Check the count or use sendall."
+  },
+  {
+   "term": "Backlog",
+   "ok": true,
+   "answer": "The number of new connections waiting to be accepted; a system setting (somaxconn on Linux) also caps it."
+  },
+  {
+   "term": "File descriptor",
+   "ok": true,
+   "answer": "A small number the system uses to refer to an open socket or file. Each connection uses one and each process has a limit, so unclosed sockets use them all up."
+  },
+  {
+   "term": "UDP server",
+   "ok": true,
+   "answer": "It creates a SOCK_DGRAM socket, binds, and uses recvfrom and sendto with the sender address. No listen, accept or connection to close."
+  }
+ ]
+}
