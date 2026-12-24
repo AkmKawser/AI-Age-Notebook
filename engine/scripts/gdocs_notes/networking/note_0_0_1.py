@@ -34,6 +34,8 @@ def arr(x1, y1, x2, y2, label="", step=None, **kw):
     if label:
         upright = abs(x2 - x1) < 5
         x = (x1 + x2) / 2 + dx + (60 if upright else 0)
+        if upright and step is not None:  # keep the number badge clear of the arrow line
+            x = max(x, x1 + 44 + text_width(label, 19) / 2)
         y = (y1 + y2) / 2 + (dy if dy is not None else (6 if upright else (-24 if step else -12)))
         out += note(x, y, label, 19, kw.get("color", "#334155"), 700)
         if step is not None:
