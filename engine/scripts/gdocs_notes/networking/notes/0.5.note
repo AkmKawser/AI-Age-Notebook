@@ -45,6 +45,8 @@ Learn these words first, because every device description uses them [2]. That is
 |CSMA/CA|Listen first and wait, to avoid a collision, because a radio cannot hear a collision while sending|Wi-Fi, IEEE 802.11 [8]|
 |CAM table|The list a switch keeps of which MAC address sits behind which of its ports|Also called the MAC address table|
 |ASIC|A chip built for one job, which lets a switch forward frames very fast|The main chip of a switch|
+|Host-based firewall|Firewall software that runs on one computer and protects only that computer|Built into Windows 10|
+|Circuit-level firewall|A firewall that checks that each TCP session starts and continues properly before letting it pass|It watches the handshake|
 |NAT|Network address translation: many private addresses share one public address|Your home router|
 |Static address|An IP address typed into a device by hand, which does not change until someone edits it|A printer with a fixed address|
 |SIP|Session Initiation Protocol, the rules many phones use to start and end calls over IP|A desk phone ringing|
@@ -65,6 +67,7 @@ In simple words: a crossing between two roads.
 In real life: a network card sits inside your computer. A switch and a router are boxes with sockets, a modem connects to the provider's line and an access point has antennas or a flat radio case [3].
 Why this matters so much: every design diagram draws these boxes, and each one limits what can pass and what can fail. That is, a wrong idea of a box leads to a wrong design.
 The simplest way to tell devices apart is to ask what they read. ==A hub reads nothing, a switch reads MAC addresses and a router reads IP addresses.== A firewall reads addresses, ports and sometimes content. In other words, the more a device reads, the smarter and busier it is.
+What this is NOT: a switch is not a router with more ports, and a modem is not the same thing as Wi-Fi. A home box that does all of them does not make the jobs identical.
 The picture below is the one to remember. It places every device by what it looks at, and lists the seven shapes of this note.
 @layers d3 | Every device by what it reads, and the seven network shapes
   Signals only: Hub; Range extender; Media converter; Modem
@@ -93,7 +96,7 @@ Stage 5: laptops and phones want no cables, so add an access point. Strangers on
   how: Read from the outside world at the top down to your devices.
   desc: The line from the provider enters the modem. The firewall checks traffic. The router moves packets between the networks. The switch joins the wired machines. The access point serves the wireless ones. First, traffic from outside passes the checks before reaching machines. Without it: each device would face the Internet alone. Takeaway: the order of boxes is part of the design.
 In many offices the firewall and router are one machine. In other words, the drawing shows jobs, and one box may hold several.
-A network is also drawn in two ways, which the course compares to a blueprint of a building [11]. The physical topology shows where each device and cable is placed. The logical topology shows how data flows. For example, wired Ethernet (802.3) shares a wire using CSMA/CD, while Wi-Fi (802.11) shares the air using CSMA/CA.
+A network is also drawn in two ways, which the course compares to a blueprint of a building [11]. The physical topology shows where each device and cable is placed. The logical topology shows how data flows. For example, wired Ethernet (802.3) shares a wire using CSMA/CD [4], while Wi-Fi (802.11) shares the air using CSMA/CA.
 @flow d15 | A small physical layout: wired on one side, wireless on the other
   Two PCs > Switch or router > Access point > Two laptops
   how: Read from the two PCs on the left to the two laptops on the right.
@@ -209,9 +212,9 @@ Without it: wired machines could not share one network efficiently. ==A switch s
 Definition of wireless access point (Wikipedia, "Wireless access point"): "a wireless access point (WAP), also called just access point (AP), is a networking device that allows other Wi-Fi devices to connect to a wired network or wireless network." [14]
 That is, it is the radio entrance to a network.
 In simple words: a doorway between the air and the cable.
-Its job: to extend a wired network to wireless devices. An access point is not a router. A home box with Wi-Fi and routing is a SOHO device, described below [11].
-How data moves: a device sends a frame by radio to the access point, which puts it onto the cable. Frames from the cable for that device go out by radio. The access point works at layer 2, like a switch.
-What it uses: Wi-Fi radio (IEEE 802.11), a network name, a password and one cable to a switch. It bridges (joins) the two.
+Its job: to extend a wired network to wireless devices. It bridges (joins) the two at layer 2. An access point is not a router. A home box with Wi-Fi and routing is a SOHO device, described below [11].
+How data moves: a device sends a frame by radio to the access point, which puts it onto the cable. Frames from the cable for that device go out by radio. The access point works like a switch.
+What it uses: Wi-Fi radio (IEEE 802.11), a network name, a password and one cable to a switch.
 Example: phones, tablets and laptops connect to it, and so do smart things such as an Amazon Echo speaker, a smart light, a smart plug, a fridge or a garage door opener.
 Without it: phones and other devices with no cable socket could not join that network.
 @photo p4 | A real wireless access point
@@ -251,7 +254,7 @@ Without it: the far bedroom has weak or no Wi-Fi. A wireless mesh, described lat
 Official definition of router (RFC 1208, glossary entry "router"): "A system responsible for making decisions about which of several paths network (or Internet) traffic will follow." [10]
 That is, choosing the path is the router's job.
 In simple words: the signpost that sends each packet the right way.
-Its job: to connect different networks. A switch or hub connects devices within one network, while a router joins one network to another. It works at layer 3 [11].
+Its job: to connect different networks. A switch or hub connects devices within one network, while a router joins one network to another. It reads the IP address at layer 3, and routing protocols help it find the best path [11].
 How data moves: a frame reaches the router. It removes the frame, reads the destination IP address, finds the best path in its routing table and sends the packet on inside a new frame.
 What it uses: IP addresses, a routing table and routing protocols (rules routers use to tell each other which paths exist). Routers also break up broadcast domains, so a broadcast stops at the router.
 Example: when you send an email to a Gmail address, it crosses many routers on the Internet. MAC addresses are used inside each LAN, and IP addresses carry the packet between networks. So layer 1 is the hub, layer 2 the switch and layer 3 the router.
@@ -336,7 +339,7 @@ Without it: you would have to replace the switch or the server's card to make th
 Official definition of firewall (RFC 4949, glossary entry "firewall", meaning 1): "An internetwork gateway that restricts data communication traffic to and from one of the connected networks (the one said to be 'inside' the firewall) and thus protects that network's system resources against threats from the other network (the one that is said to be 'outside' the firewall)." [19]
 That is, it stands between an inside and an outside network and limits what crosses. The inside is trusted and the outside, such as the Internet, is not.
 In simple words: the guard at the gate.
-Its job: to block unwanted traffic by filtering packets. It is a foundation of defence in depth (several layers of protection, one behind another) [11].
+Its job: to protect the trusted inside from the untrusted outside by filtering packets. It is a foundation of defence in depth (several layers of protection, one behind another) [11].
 How data moves: each packet is compared with the rules. An allowed packet passes; a denied one is dropped.
 What it uses: rules. A network-based firewall is an appliance (a dedicated box), for example one from Cisco. A host-based firewall is software on one computer, such as the one built into Windows 10. Large sites place several, for example at the border and between the server room and the marketing department.
 First generation is packet filtering: allow or deny rules by IP address, protocol and port. Allowing only listed things is whitelisting (an allow list) and blocking listed things is blacklisting (a deny list). Second generation is circuit-level: it watches that a TCP session starts with a proper three-way handshake.
@@ -433,7 +436,7 @@ That is, each device has its own link to one middle box. Here the word hub means
 In simple words: the spokes of a wheel.
 Its job: to give each device its own line, which is why it is the standard for nearly all modern LANs, from home to enterprise [11].
 How data moves: a laptop sends a file to a printer. The data goes to the switch at the centre, and the switch forwards it only to the printer.
-What it uses: a central switch, or a SOHO device, and one cable per device.
+What it uses: at the centre, a switch or a SOHO device, and one cable per device.
 Example: a printer, a laptop, a server and a desktop on one switch. Swapping one device does not disturb the others.
 Without it: each device would need direct links to the rest. The weakness is that the centre is a single point of failure, which a second or extra switch and partial mesh links reduce.
 @photo p14 | Real switches in a rack, the centres of many stars
@@ -504,9 +507,9 @@ Without it: you would have to choose between a costly mesh everywhere and a frag
 Definition of wireless ad hoc network (Wikipedia, "Wireless ad hoc network"): "Ad hoc networks do not rely on pre-existing infrastructure, such as routers or wireless access points." [26]
 That is, the devices make the network by themselves.
 In simple words: two people talking directly, with no switchboard.
-Its job: to connect nearby devices quickly by radio, with no cable and no access point. It is peer-to-peer (equal partners, direct) [11].
+Its job: an ad hoc network connects nearby devices quickly by radio, with no cable and no access point. It is peer-to-peer (equal partners, direct) [11].
 How data moves: one device sends straight to the other by radio, and the reply comes straight back.
-What it uses: each device's own radio. All three wireless shapes are in use today.
+What it uses: each device's own radio, with no other box in the middle. All three wireless shapes described here are still in use today.
 Example: a laptop with a smartphone, or a smartwatch with a phone, which is a small PAN (personal area network).
 Without it: two devices with no access point nearby could not exchange anything.
 @photo p17 | A real smartphone, one end of many ad hoc links
@@ -551,11 +554,10 @@ Without it: each wireless device would have to find every other one, and none wo
 Definition of wireless mesh network (Wikipedia, "Wireless mesh network"): "A wireless mesh network (WMN) is a communications network made up of radio nodes organized in a mesh topology." [28]
 That is, several radio boxes are joined to each other in a mesh.
 In simple words: a team of access points passing messages along.
-Its job: to cover a large area. Several access points (nodes) link to each other by radio and one is wired to the network [11].
+Its job: to cover a large area. In a wireless mesh, several access points (nodes) link to each other by radio and one is wired to the network [11].
 How data moves: a device sends to the nearest node, which hands the data from node to node until the wired one.
 What it uses: two or more mesh nodes of one system and one cable.
-Example: it suits homes over about 2500 square feet and businesses. The course's author describes adding nodes in a relative's house so that the signal reached everywhere [11]. It is scalable (add 2, 3, 4 or 5 nodes), reliable and redundant.
-It is also self-healing: if one node fails, the others still communicate, with somewhat less coverage.
+Example: it suits homes over about 2500 square feet and businesses. The course's author describes adding nodes in a relative's house so that the signal reached everywhere [11]. It is scalable (add 2, 3, 4 or 5 nodes), redundant and self-healing: if one node fails, the others still communicate, with somewhat less coverage.
 Without it: a big building would have dead corners or many separate networks.
 @photo p19 | Real mesh nodes
   meshnode
@@ -615,7 +617,7 @@ You meet these devices in homes, offices, data centres and cloud diagrams. That 
 |Factory|Rugged switches|Reliability in harsh places|
 You can recognise the right device by the sentence you need: join these machines, move to another network, convert this line or block this traffic.
 The course builds these layouts in two simulators, and you can copy them [11]. That is, drawing the cables yourself makes the shapes stick.
-In the first lab, a PC, a laptop, a file server and a network printer connect to one switch as a star. A domain controller, a database server and two mesh switches form a full mesh, with four network ports on each server, and linking the mesh switches to the star switch makes it a hybrid.
+In the first lab, a PC, a laptop, a file server and a network printer connect to one switch as a star. A domain controller, a database server and two more devices, mesh switch 1 and mesh switch 2, form a full mesh, with four network ports on each server, and linking the mesh switches to the star switch makes it a hybrid.
 In the home lab, the ISP (Internet service provider) line enters the cable modem, the modem feeds the wireless router, and the router feeds a switch. A desktop, a laptop, a NAS (network-attached storage, a shared disk box) and a network printer are cabled, while an iPad and an Android phone join by radio.
 The wireless router has a built-in switch with about 4 to 8 LAN ports. In Packet Tracer the Internet cloud cannot be emulated, and wireless clients disappear if the router's radio is off.
 @down d14 | The home lab, from the provider to the devices
@@ -696,6 +698,11 @@ Topology is the shape made by the connections. That is, it decides what one brok
 A physical topology is how cables run. A logical topology is how data moves. For example, a hub network looks like a star but behaves like a shared bus.
 ==A star is easy to run but dies with its centre, so important networks add a second centre.== Large data centres use a two-level shape called spine and leaf. Every leaf switch connects to every spine switch.
 In other words, redundancy (spare parts and paths) is bought with more links, and more links need rules to avoid loops.
+@cols d12 | A full mesh or a spine and leaf
+  Full mesh: every switch to every switch; cables grow very fast; fine for a handful
+  Spine and leaf: every leaf to every spine; grows by adding boxes; equal hop count between servers
+  how: Compare how each shape grows.
+  desc: The left column links all switches directly. The right column links two layers. First, the mesh becomes unmanageable as it grows. Second, spine and leaf adds capacity in steps. Without it: large data centres would be uneven. Takeaway: choose a shape that can grow.
 Count the failures a shape can survive before you choose it. For example, a ring survives one cut cable, while two cuts split it.
 Cost also shapes the choice. In other words, every extra link buys safety but needs ports, cable and someone to look after it.
 ## 15
