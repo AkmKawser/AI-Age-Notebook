@@ -1,0 +1,116 @@
+# Every point and diagram of the course's topology and device sections (Rule 121). point | evidence words ; more/alternative | text or picture
+FOLDER: 04_Network Topologies
+FILE: 01_Section Introduction/01_Section Introduction.md
+Topologies are how devices are arranged and connected | topology ; connected/arranged | text
+FILE: 02_Physical vs. Logical Topologies/02_Physical vs. Logical Topologies.md
+A topology is like a blueprint of the network | blueprint | text
+The physical topology is where devices and cables are placed | physical topology ; cable/cabling ; placed/placement | text
+The logical topology is how data flows | logical topology ; data ; flows/moves | text
+Ethernet (802.3) uses CSMA/CD | 802.3 ; CSMA/CD | text
+Wi-Fi (802.11) uses CSMA/CA | 802.11 ; CSMA/CA | text
+Physical picture: two PCs, a switch or router, an access point, two laptops | PC ; switch/router ; access point ; laptop | picture
+FILE: 03_Wired Network Topologies/03_Wired Network Topologies.md
+Each ring node links to two others, such as 1 to 2 and 6 | ring ; two ; neighbour/neighbours/others | text
+Each ring node regenerates the signal like a repeater | regenerates/regenerate ; repeater | text
+One break stops a classic ring | classic/simple ; ring ; break/broken/cut | text
+Dual counter-rotating rings are used in SONET, SDH and Metro Ethernet | SONET ; SDH ; Metro Ethernet | text
+Star centre is almost always a switch or SOHO device | centre ; switch ; SOHO | text
+A laptop sends a file to a printer and the switch forwards it only there | laptop ; printer ; only | text
+Star is the standard for modern LANs from home to enterprise | standard ; LAN ; home ; enterprise | text
+The star centre is a single point of failure, eased by a second switch | single point of failure ; second/extra ; switch | text
+A full mesh connects every device to every other and is rare because of cost | full mesh ; every ; cost/expensive | text
+Three servers and one desktop in a full mesh need three network cards each | three servers/3 servers ; three network cards/3 NICs | text
+A partial mesh removes the desktop links to two servers and keeps one path | partial mesh ; desktop/D1 ; one path | text
+Partial mesh is used in WANs and the core of critical LANs | partial mesh ; WAN ; core | text
+Most networks are hybrid: mesh in the core, star outward, sometimes rings | hybrid ; mesh ; star ; ring | text
+Full mesh picture: three servers and one desktop all joined | D1 ; S1 ; S2 ; S3 | picture
+Ring picture with six nodes | ring ; 6 | picture
+FILE: 04_Wireless Network Topologies/04_Wireless Network Topologies.md
+Wireless uses radio and no cables | radio ; cable/cables | text
+Ad hoc is peer to peer without an access point | ad hoc ; peer-to-peer/peer to peer ; access point | text
+A laptop and phone, or a watch and phone, form a small personal network | watch/smartwatch ; phone ; personal area network/PAN | text
+Infrastructure mode puts an access point in the middle, joined to the wired network | infrastructure ; access point ; wired | text
+This arrangement is the WLAN of homes and small offices | WLAN ; home/homes ; office/offices | text
+In a wireless mesh several access points link to each other and one is wired | wireless mesh ; wired ; each other | text
+A wireless mesh is scalable, self-healing and redundant | scalable ; self-healing ; redundant/redundancy | text
+It suits homes over 2500 square feet and businesses | 2500/2,500 ; home/homes ; business/businesses | text
+FILE: 05_NetLab Simulator Lab #2 Create Physical Wired Topo/05_NetLab Simulator Lab #2 Create Physical Wired Topo.md
+Lab: a star of PC, laptop, file server and network printer on one switch | PC ; laptop ; file server ; printer ; switch | text
+Lab: a full mesh of domain controller, database server and two mesh switches, then joined to the star | domain controller ; database server ; mesh switch ; star | text
+FILE: 06_Cisco Packet Lab # 3 Create Physical Wired Topolog/06_Cisco Packet Lab # 3 Create Physical Wired Topolog.md
+Lab: two servers with two network cards and two switches allow only a partial mesh | two network cards/two NICs ; partial mesh | text
+Lab: a 24-port switch with two desktops and two laptops joined to both mesh switches makes a hybrid | 24 ; hybrid | text
+FOLDER: 05_Networking Devices
+FILE: 01_Section Introduction/01_Section Introduction.md
+The section covers hubs, switches, routers, firewalls and other devices | hub ; switch ; router ; firewall | text
+FILE: 02_Network Interface Cards (NICs)/02_Network Interface Cards (NICs).md
+NIC and network adapter mean the same | network adapter ; network interface card/NIC | text
+The MAC address is burned into ROM and the operating system can spoof it | ROM ; spoof/spoofed | text
+A desktop often has a wired RJ-45 port and a wireless antenna | RJ-45 ; antenna/antennas | text
+NICs are built into the board or added as expansion card, USB or mini card | built into/built in ; expansion card ; USB ; mini card | text
+Servers have several NICs and addresses for redundancy or more networks | server/servers ; several ; redundancy | text
+The NIC connects by radio, electrical or light signals | radio ; electrical ; light | text
+FILE: 03_Hubs/03_Hubs.md
+Hubs are legacy devices replaced by switches, and look alike | legacy/old ; replaced ; switch/switches | text
+A hub is a multi-port repeater at layer 1 | multi-port repeater/multiport repeater ; layer 1 | text
+PC1 to PC4 also reaches PC2 and PC3, which discard it | PC1 ; PC4 ; PC2 ; PC3 ; discard | text
+Two senders at once collide | collide/collision/collisions ; same time/at once | text
+A story: corrupted Outlook files stopped when the hub was replaced by a switch | Outlook ; corrupted ; switch | text
+Hubs are insecure and one collision and broadcast domain | collision domain ; broadcast domain | text
+FILE: 04_Switches/04_Switches.md
+A switch keeps a MAC address table, also called the CAM table | CAM ; MAC address table | text
+An ASIC chip makes it fast | ASIC | text
+It learns from source and forwards by destination MAC | source ; destination ; MAC | text
+Each port is its own collision domain, so a 48-port switch has 48 | 48 ; collision domain/collision domains | text
+A rogue device cannot read others' traffic as on a hub | rogue ; hub | text
+A switch is one broadcast domain, such as a DHCP search | broadcast domain ; DHCP | text
+FILE: 05_Wireless Access Points/05_Wireless Access Points.md
+An access point is not a router; a home box with both is a SOHO device | not a router ; SOHO | text
+It bridges wired to wireless at layer 2 | bridge/bridges ; layer 2 | text
+It serves phones, tablets, laptops and smart things such as plugs and fridges | phone ; tablet ; laptop ; plug ; fridge | text
+FILE: 06_Wireless Range Extenders/06_Wireless Range Extenders.md
+An extender rebroadcasts the radio signal, like a wireless hub | rebroadcasts/rebroadcast ; hub | text
+It plugs into a wall socket and pairs with a button | wall socket ; button | text
+For large or two-storey homes and interference; about 30 to 50 dollars | interference ; 30 ; 50 | text
+FILE: 07_Routers/07_Routers.md
+A router joins different networks, a switch joins devices within one | different networks ; switch ; one network | text
+Sending email to Gmail crosses routers | Gmail ; router/routers | text
+Routers read IP addresses at layer 3 and use routing protocols for the best path | IP address ; layer 3 ; routing protocol/routing protocols ; best path | text
+Routers break up broadcast domains | break/breaks ; broadcast domain/broadcast domains | text
+Picture: PC1, switch, router, switch, PC3 | PC1 ; switch ; router ; PC3 | picture
+FILE: 08_Modems/08_Modems.md
+Modem means modulator and demodulator | modulator ; demodulator | text
+It changes analog signals to digital and back | analog ; digital | text
+Cable example: coax from the provider, then RJ-45 to the router and PC | coax ; RJ-45 ; router | text
+FILE: 09_All-in-One SOHO Devices/09_All-in-One SOHO Devices.md
+SOHO means small office, home office | small office ; home office | text
+One box holds router, access point, firewall, switch, DHCP server and NAT | router ; access point ; firewall ; switch ; DHCP ; NAT | text
+Price about 40 to 400 dollars, some tuned for gaming, proxy or QoS | 40 ; 400 ; gaming ; proxy ; QoS | text
+FILE: 10_Media Converters/10_Media Converters.md
+It converts one media type to another, such as fibre and copper, at layer 1 | fibre/fiber ; copper ; layer 1 | text
+FILE: 11_Firewalls/11_Firewalls.md
+A firewall is a foundation of defence in depth | defence in depth/defense in depth | text
+Network-based firewalls are appliances such as Cisco's; host-based ones are software such as in Windows 10 | network-based ; host-based ; Cisco ; Windows 10 | text
+It protects the trusted inside from the untrusted outside by filtering packets | trusted ; untrusted ; filtering/filters | text
+Extra firewalls may split the server room from other departments | server room ; marketing | text
+First generation: packet filtering by IP, protocol and port with allow and deny rules | packet filtering ; protocol ; port ; allow ; deny/block | text
+Whitelisting and blacklisting | whitelisting/allow list ; blacklisting/deny list | text
+Second generation: circuit-level, watches the TCP three-way handshake | circuit-level ; handshake | text
+Third generation: application layer (NGFW) | application layer ; NGFW/next-generation | text
+FILE: 12_DHCP Servers/12_DHCP Servers.md
+DHCP leases IP addresses automatically instead of static setting | lease/leases ; static | text
+It saves work and avoids conflicts with 100 or 200 devices | 100 ; 200 ; conflict/conflicts | text
+The four steps are called DORA | DORA ; discover ; offer ; request ; acknowledge/acknowledgment | text
+FILE: 13_VoIP Endpoints/13_VoIP Endpoints.md
+Phones now run over IP and replace the old telephone system | POTS/plain old telephone ; IP | text
+SIP is one of the protocols | SIP | text
+Softphones are programs, such as Cisco Jabber with voicemail | softphone ; Jabber ; voicemail | text
+A VoIP phone has its own MAC and IP address | MAC ; IP ; phone | text
+FILE: 14_NetLab Simulator Lab #3 Creating a Small OfficeHom/14_NetLab Simulator Lab #3 Creating a Small OfficeHom.md
+Lab: ISP to cable modem to wireless router to switch | ISP ; cable modem ; wireless router ; switch | picture
+Lab devices: desktop, laptop, NAS, network printer, iPad, Android phone | desktop ; laptop ; NAS ; printer ; iPad ; Android | picture
+The router's built-in switch has 4 to 8 LAN ports | 4 ; 8 ; LAN ports | text
+NAS means network-attached storage | network-attached storage ; NAS | text
+FILE: 15_Cisco Packet Lab # 4 Creating a Simple Home LAN/15_Cisco Packet Lab # 4 Creating a Simple Home LAN.md
+The simulator's Internet cloud cannot be emulated | cloud ; emulate/emulated | text
+Wireless clients drop if the router's radio is off | radio ; off ; disappear/drop/disconnect | text

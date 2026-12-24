@@ -1,0 +1,42 @@
+# What a beginner must learn from 0.5 (Rule 118); rewrite of old 0.0.5
+FROM: the Network Topologies and Networking Devices sections of the Udemy course Introduction to Computer Networks for Non-Techies, which the user asked to have in full; RFC 1983 and RFC 1208 (glossaries); RFC 4949 (firewall); RFC 2131 (DHCP); Kurose and Ross, Computer Networking, chapter 6
+MAIN: d3
+PARTS: Network interface card; Hub; Switch; Wireless access point; Range extender; Router; Modem; SOHO device; Media converter; Firewall; DHCP server; VoIP phone; Ring topology; Star topology; Mesh topology; Hybrid topology; Ad hoc wireless; Infrastructure wireless; Wireless mesh
+EACH: Its job; How data moves; What it uses; Example; Without it
+PICTURES: 3
+Network interface card/NIC/network adapter | What does a network interface card do? | both
+Hub | What does a hub do with a signal? | both
+Switch | How does a switch decide where to send a frame? | both
+Wireless access point/access point | What does a wireless access point do? | both
+Range extender/repeater | What does a wireless range extender do? | both
+Router | What does a router do and which address does it read? | both
+Modem | What does a modem do? | both
+SOHO device/SOHO | What is inside an all-in-one SOHO device? | both
+Media converter | What does a media converter change? | both
+Firewall | What does a firewall do? | both
+DHCP server/DHCP | What does a DHCP server hand out? | both
+VoIP phone | What is a VoIP phone and how does it join the network? | both
+Ring | How does a ring topology work and what breaks it? | both
+Star | How does a star topology work and what breaks it? | both
+Mesh | What is the difference between a full and a partial mesh? | both
+Hybrid | What is a hybrid topology? | both
+Ad hoc | What is an ad hoc wireless network? | both
+Infrastructure | What is an infrastructure wireless network? | both
+Wireless mesh | How does a wireless mesh work? | both
+Physical topology | What does a physical topology show? | explain
+Logical topology | What does a logical topology show? | explain
+MAC address | What is a MAC address and can it be changed? | explain
+CAM table | What does a switch keep in its CAM table? | explain
+ASIC | Why is a switch fast? | explain
+Collision domain | What is a collision domain and how does a switch change it? | explain
+Broadcast domain | What is a broadcast domain and which device breaks it? | explain
+CSMA/CD | How does CSMA/CD work? | explain
+CSMA/CA | How does CSMA/CA work? | explain
+Host-based firewall | How does a host-based firewall differ from a network-based one? | explain
+Packet filtering | What does a packet-filtering firewall check? | explain
+Circuit-level firewall | What does a circuit-level firewall check? | explain
+NAT | What does NAT do? | explain
+Static address | How is a static IP address different from a leased one? | explain
+Softphone | What is a softphone? | explain
+SIP | What is SIP used for? | explain
+Self-healing | What does self-healing mean in a wireless mesh? | explain
