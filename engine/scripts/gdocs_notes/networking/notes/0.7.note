@@ -134,6 +134,7 @@ An idempotent request is one that has the same effect when sent twice. That is, 
 For example, a client can attach a unique key to a payment request, and the server remembers that key. In other words, the radio may drop the answer, but the money moves only once.
 Also keep requests small and cache what you can. Every extra round trip costs more on a slow radio link than it does in the office. Decide these points early, because offline support is hard to add at the end of a project.
 ## 7
+This part of the note covers wireless networking and IoT. That is, it walks through frequencies, channels, the 802.11 standards, MIMO, CSMA/CA, deploying a network, security and IoT [12].
 Here are the twenty-one parts in one table [2] [12]. That is, one look gives you the map before the details.
 |Part|What it is, in one full line|If it is missing or fails|
 |Wireless access point|Bridge between radio and cable|No path into the network|

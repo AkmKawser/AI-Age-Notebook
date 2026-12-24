@@ -95,7 +95,7 @@ Antenna strength is found by testing during the survey | testing/test ; dBi | te
 Security needs proper authentication and encryption | authentication ; encryption | text
 FILE: 07_Wireless Network Vulnerabilities & Security/07_Wireless Network Vulnerabilities & Security.md
 Traffic goes through the air, so anyone tuned to the frequency can intercept it | intercept ; frequency | text
-IEEE standardizes the frequencies, so they are easy to know | standard ; frequencies | text
+IEEE standardizes the frequencies, so they are easy to know | standardizes ; frequencies | text
 Free software such as Acrylic shows SSID, MAC address, signal, channel, standard, speed, security, WPS and vendor | Acrylic ; MAC address ; vendor | text
 Lower the signal strength or change antennas so the signal stays inside | signal strength ; inside | text
 Use WPA2 or WPA3 and keep firmware up to date | WPA2 ; WPA3 ; firmware | text
