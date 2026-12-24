@@ -1654,9 +1654,10 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 
 ### Rule 125: Every note has an animated Google Slides deck (Category E, added 2026-12-24)
 
-- **Directive (set by the user)**: Google Slides is the official place for animation. Each note gets one detailed, professional deck; the user presses Next and watches the whole lecture move. Everything in the note appears in the deck.
+- **Directive (set by the user)**: Google Slides is the official place for animation. A 22-step note gets **one animation per section**, so 22 short decks. The user presses Next and has read the whole summary of that section.
+- **A summary in pictures, never a copy (updated 2026-12-24)**: do not put the note's paragraphs or tables on slides. Retell each section creatively with moving boxes, arrows, stories and very short labels.
 - **Animation**: one slide per step (Slides has no animation API). What does not change stays in the same place.
-- **Location**: in the Drive folder that holds the note, a folder `Slides - <note name>`; inside it the deck, named exactly like the note.
-- **Link**: the deck link is at the very top of the note Doc.
-- **Token-efficient, never at the cost of quality**: build the deck with `engine/scripts/gdocs_notes/slides/note_deck.py`, which reads the `.note` source. Never type slide content by hand. A new kind of animation is added once, as a function in `scenes.py`, and reused.
+- **Location**: in the Drive folder that holds the note, a folder `Slides - <note name>`; inside it the decks, named `<note name> - <two-digit section number> <section title>`.
+- **In the note**: directly under each section heading, a preview picture of its deck and a line `Play the animation for section N (press Next)`, both linked to the deck (`/present`). Google Docs cannot play a deck inside the page.
+- **Token-efficient, never at the cost of quality**: one small script per section in `engine/scripts/gdocs_notes/slides/story/`, drawing with `slide_lib.py`; model: `story/n04_s01.py`.
 - **Check before upload**: run `slides/check_deck.ps1` (zero text overflow) and look at every contact sheet: no overlap, no cut or broken word, no line through text. Then `watch_rules_gate.py check DECK.pptx --type deck`; the gate allows the upload only with that pass.

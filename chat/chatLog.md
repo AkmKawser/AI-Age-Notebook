@@ -6773,3 +6773,13 @@ This file records the chronological session log of all user requests, architectu
 **Agentic Log:** Added a `deck` type to `engine/scripts/watch_rules_gate.py` (runs `slides/check_deck.ps1`, fails on any text overflow), raised REVIEWED_UP_TO to 125 and added checklist lines for Rules 124 and 125. Tested with an overflowing deck (fail) and the 0.4 deck (pass). Uploaded the 770-slide deck to the folder "Slides - 0.4 Layered Models" and added its link as the first line of the note Doc.
 
 **Agent Response:** Deck and link are in place.
+
+---
+
+## Session 2026-12-24: One creative animation per section (sample: section 1)
+
+**User Request:** (Bengali) The 770-slide deck is not what was wanted. Each of the 22 sections should get its own animation, its Google Slides deck placed in that section; creative summaries, not copied text.
+
+**Agentic Log:** Built a 25-step story animation for section 1 (`slides/story/n04_s01.py`), passed the deck gate, uploaded it and placed a linked preview picture and link under the section 1 heading of note 0.4. Updated Rule 125.
+
+**Agent Response:** Sample shown for approval of the style before the other 21 sections.
