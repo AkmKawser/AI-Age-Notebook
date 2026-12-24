@@ -6,8 +6,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from alex_xu_patterns import icon  # noqa: E402
+from alex_xu_patterns import arrow_head as head, icon, small_rack, step_circle as num  # noqa: E402
 
+FONT = "-apple-system, 'Segoe UI', Roboto, Arial, sans-serif"  # the font of alex_xu_diagrams
 ORANGE, GREEN, RED, BLUE, CREAM = "#F0943A", "#62A150", "#EC6F66", "#5FA3E0", "#FFF2CC"
 STACK = [("Application Layer", ORANGE), ("Presentation Layer", ORANGE), ("Session Layer", ORANGE), ("Transport Layer", GREEN),
          ("Network Layer", RED), ("Data Link Layer", BLUE), ("Physical Layer", CREAM)]
@@ -25,21 +26,9 @@ def cell(x, y, w, h, s, fill="#FFFFFF", size=15, weight=400, stroke="#222222"):
     return out
 
 
-def head(x, y, dx, dy, color="#333333", s=9):
-    if dx:
-        pts = f"{x},{y} {x - dx * s * 1.6},{y - s} {x - dx * s * 1.6},{y + s}"
-    else:
-        pts = f"{x},{y} {x - s},{y - dy * s * 1.6} {x + s},{y - dy * s * 1.6}"
-    return f'<polygon points="{pts}" fill="{color}"/>'
-
-
 def line(points, color="#222222", w=1.8, dash=""):
     d = " ".join(f"{x},{y}" for x, y in points)
     return f'<polyline points="{d}" fill="none" stroke="{color}" stroke-width="{w}"{f" stroke-dasharray={chr(34)}{dash}{chr(34)}" if dash else ""}/>'
-
-
-def num(x, y, n):
-    return f'<circle cx="{x}" cy="{y}" r="13" fill="#0F8F7E"/>' + text(x, y + 5.5, n, 15, 700, color="#FFFFFF")
 
 
 def layer_chart():
@@ -100,12 +89,12 @@ def path(marks=False):
     icons = [("desktop", 62, "PC", 122), ("switch", 330, "Switch", 384), ("router", 274, "Router", 330), ("switch", 330, "Switch", 384), ("server", 62, "Web Server", 122)]
     for a, b in ((0, 1), (1, 2), (2, 3), (3, 4)):
         xa, xb, ya, yb = centres[a], centres[b], icons[a][1], icons[b][1]
-        out += line([(xa + (55 if a == 0 else 48), ya + (18 if a == 0 else 0)), (xb - (48 if b < 4 else 45), yb + (18 if b == 4 else 0))], "#666666", 1.4, "3 4")
+        out += line([(xa + (55 if a == 0 else 48), ya + (18 if a == 0 else 0)), (xb - (48 if b < 4 else 62), yb + (18 if b == 4 else 0))], "#666666", 1.4, "3 4")
     for i, ((x, w), top) in enumerate(zip(XS, tops)):
         c = centres[i]
         kind, iy, name, ty = icons[i]
         if kind == "server":
-            out += "".join(f'<rect x="{c - 24}" y="{36 + k * 17}" width="48" height="14" rx="3" fill="#7BB33A"/><circle cx="{c + 15}" cy="{43 + k * 17}" r="2.6" fill="#FFFFFF"/>' for k in range(4))
+            out += small_rack(c, 36)
         else:
             out += icon(kind, c, iy, 0.9)
         out += text(c, ty, name, 16, 700)
@@ -129,7 +118,7 @@ def path(marks=False):
         for i, top in ((1, 5), (2, 4), (3, 5)):
             x, w = XS[i]
             out += f'<rect x="{x - 5}" y="{ys[top] - 5}" width="{w + 10}" height="44" rx="5" fill="none" stroke="#0B5CAD" stroke-width="3.5"/>'
-        out += num(42, 118, 1) + num(217, 419, 2) + num(420, 365, 3) + num(420, 419, 4) + num(623, 419, 5) + num(848, 118, 6)
+        out += num(42, 118, 1) + num(217, 419, 2) + num(420, 365, 3) + num(420, 419, 4) + num(623, 419, 5) + num(975, 118, 6)
     return out
 
 
@@ -201,4 +190,4 @@ FIGURES = {f.__name__: f for f in (layer_chart, encapsulation, path, path_marked
 
 
 def draw(lines):
-    return FIGURES[lines[0]]()
+    return f'<g font-family="{FONT}">{FIGURES[lines[0]]()}</g>'

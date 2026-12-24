@@ -227,6 +227,27 @@ def spokes(centre, spots, cut=82):
     return out
 
 
+def arrow_head(x, y, dx, dy, color="#333333", s=9):
+    """A solid head whose tip is at x, y and which points along dx, dy (left, right, up or down)."""
+    if dx:
+        pts = f"{x},{y} {x - dx * s * 1.6},{y - s} {x - dx * s * 1.6},{y + s}"
+    else:
+        pts = f"{x},{y} {x - s},{y - dy * s * 1.6} {x + s},{y - dy * s * 1.6}"
+    return f'<polygon points="{pts}" fill="{color}"/>'
+
+
+def step_circle(x, y, n, color="#0F8F7E"):
+    """A filled circle with a step number."""
+    return (f'<circle cx="{x}" cy="{y}" r="13" fill="{color}"/>'
+            f'<text x="{x}" y="{y + 5.5}" font-size="15" font-weight="700" text-anchor="middle" fill="#FFFFFF">{n}</text>')
+
+
+def small_rack(cx, top):
+    """A small green server of four units, for a picture with little room."""
+    return "".join(f'<rect x="{cx - 24}" y="{top + k * 17}" width="48" height="14" rx="3" fill="#7BB33A"/>'
+                   f'<circle cx="{cx + 15}" cy="{top + 7 + k * 17}" r="2.6" fill="#FFFFFF"/>' for k in range(4))
+
+
 def gallery(path: Path) -> None:
     """Draw one sample of every shape so the style can be checked by eye."""
     from playwright.sync_api import sync_playwright
@@ -244,6 +265,8 @@ def gallery(path: Path) -> None:
         ("tokens", ax.token_stack(130, 90, 3, "tokens")), ("table card", ax.table_card(130, 45, "url", [("PK", "id"), ("", "longURL")], w=170)),
         ("tree node", ax.tree_node(130, 90, "be", filled=True)), ("tick and cross", mark(100, 90) + mark(160, 90, False)),
         ("users", actor(90, 80, "User 1") + actor(170, 80, "User 2")),
+        ("solid arrow heads", arrow_head(80, 90, -1, 0) + arrow_head(180, 90, 1, 0) + arrow_head(130, 60, 0, -1) + arrow_head(130, 120, 0, 1)),
+        ("step circle", step_circle(130, 90, 1)), ("small server", small_rack(130, 60)),
         ("dead region", area(20, 45, 100, 110, "DC1") + area(140, 45, 100, 110, "DC2", dead=True)),
     ] + [(f"icon: {k}", icon(k, 130, 95, 1.3)) for k in ICONS]
     wide = [
