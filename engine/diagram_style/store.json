@@ -6423,7 +6423,7 @@
    "title": "A post system as network devices",
    "data": [
     "center: Your message",
-    "leaves: Letter slot: network card; Noticeboard: hub; Porter: switch; Post office: router; Gate guard: firewall"
+    "leaves: Letter slot: network card; Noticeboard: hub; Porter: switch; Post office: router; Translator: modem; Gate guard: firewall"
    ]
   },
   {
@@ -6540,7 +6540,7 @@
    "note": "0.5",
    "key": "s1",
    "kind": "seq",
-   "title": "How a switch handles a frame",
+   "title": "A frame whose destination the switch does not know yet",
    "data": [
     "actors: Desktop PC1; Switch; Other ports",
     "0>1 frame arrives",
@@ -6692,7 +6692,7 @@
    "kind": "down",
    "title": "A laptop reaching the Internet through the box",
    "data": [
-    "Laptop on Wi-Fi > Access point part > Router part with NAT > Firewall part > WAN socket to modem"
+    "Laptop on Wi-Fi > Access point part > Router part > Firewall part > WAN socket to modem"
    ]
   },
   {
@@ -6829,7 +6829,7 @@
    "kind": "graph",
    "title": "A ring of 6 nodes",
    "data": [
-    "nodes: Desktop PC 1; Desktop PC 2; Desktop PC 3; Desktop PC 4; Desktop PC 5; Desktop PC 6",
+    "nodes: Desktop PC1; Desktop PC2; Desktop PC3; Desktop PC4; Desktop PC5; Desktop PC6",
     "links: 1-2; 2-3; 3-4; 4-5; 5-6; 6-1"
    ]
   },
@@ -6875,7 +6875,7 @@
    "note": "0.5",
    "key": "p15",
    "kind": "photo",
-   "title": "Real network ports, one of which each mesh link uses up",
+   "title": "A real network socket, one of which each mesh link uses up",
    "data": [
     "ethport"
    ]
@@ -6992,7 +6992,7 @@
    "note": "0.5",
    "key": "p19",
    "kind": "photo",
-   "title": "Real mesh nodes",
+   "title": "A real mesh node",
    "data": [
     "meshnode"
    ]
@@ -7003,7 +7003,7 @@
    "kind": "flow",
    "title": "Hop by hop to the wired node",
    "data": [
-    "Laptop > Node 3 > Node 2 > Node 1 (wired) > Router"
+    "Laptop > Access point 3 > Access point 2 > Access point 1 (wired) > Router"
    ]
   },
   {

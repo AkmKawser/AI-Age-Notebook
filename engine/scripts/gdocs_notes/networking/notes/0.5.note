@@ -23,9 +23,9 @@ Fifth, a translator at the border who turns your local language into the languag
 Finally, a guard at the gate who checks a list before letting anyone enter is a firewall. That is, the guard does not carry mail; the guard decides.
 @star d2 | A post system as network devices
   center: Your message
-  leaves: Letter slot: network card; Noticeboard: hub; Porter: switch; Post office: router; Gate guard: firewall
+  leaves: Letter slot: network card; Noticeboard: hub; Porter: switch; Post office: router; Translator: modem; Gate guard: firewall
   how: Start in the middle and read the neighbours one by one.
-  desc: The centre is a message. Each neighbour is a worker who handles it. The letter slot sends and receives. The noticeboard tells everyone. The porter delivers to one flat. The post office picks a road. The guard allows or refuses. First, the duties do not overlap much. Without it: you would confuse the porter with the post office. Takeaway: one worker, one duty.
+  desc: The centre is a message. Each neighbour is a worker who handles it. The letter slot sends and receives. The noticeboard tells everyone. The porter delivers to one flat. The post office picks a road. The translator changes the language. The guard allows or refuses. First, the duties do not overlap much. Without it: you would confuse the porter with the post office. Takeaway: one worker, one duty.
 Where the analogy stops: a real box often does several jobs at once. In other words, the home "router" is usually a router, a switch, an access point and a simple firewall in one case.
 ## 3
 Learn these words first, because every device description uses them [2]. That is, they make the differences easy to say.
@@ -42,11 +42,13 @@ Learn these words first, because every device description uses them [2]. That is
 |Collision domain|The area where two signals sent at the same moment can crash into each other|All ports of one hub|
 |Broadcast domain|The set of devices that all receive a message sent to everyone|One home network|
 |CSMA/CD|Listen before sending on a shared wire, stop on a collision, wait a random time and try again|Old shared Ethernet, IEEE 802.3 [4]|
-|CSMA/CA|Listen first and wait, to avoid a collision, because a radio cannot hear a collision while sending|Wi-Fi, IEEE 802.11 [8]|
+|Layer|One level of the seven-level OSI map of network jobs: 1 is signals, 2 local frames with MAC addresses, 3 IP packets between networks, 7 what programs say|A switch works at layer 2|
+|TCP three-way handshake|TCP is the protocol that delivers data reliably; it opens a session with three messages: SYN (may we talk?), SYN-ACK (yes, may we?) and ACK (yes)|Before a web page loads|
+|CSMA/CA|Listen first; if the air is busy, wait until it is free, wait a further random time, send, and send again if no acknowledgment (a short reply) comes back|Wi-Fi, IEEE 802.11 [8]|
 |CAM table|The list a switch keeps of which MAC address sits behind which of its ports|Also called the MAC address table|
 |ASIC|A chip built for one job, which lets a switch forward frames very fast|The main chip of a switch|
 |Host-based firewall|Firewall software that runs on one computer and protects only that computer|Built into Windows 10|
-|Circuit-level firewall|A firewall that checks that each TCP session starts and continues properly before letting it pass|It watches the handshake|
+|Circuit-level firewall|A firewall that lets traffic pass only for a TCP session that was opened correctly with the three-way handshake|It does not read the content|
 |NAT|Network address translation: many private addresses share one public address|Your home router|
 |Static address|An IP address typed into a device by hand, which does not change until someone edits it|A printer with a fixed address|
 |SIP|Session Initiation Protocol, the rules many phones use to start and end calls over IP|A desk phone ringing|
@@ -93,10 +95,10 @@ Stage 4: the office needs the Internet. Add a modem to speak to the provider's l
 Stage 5: laptops and phones want no cables, so add an access point. Strangers on the Internet must not reach inside, so add a firewall at the edge.
 @down d5 | Stages 4 and 5, the finished small office
   Provider line > Modem > Firewall > Router > Switch > Access point and computers
-  how: Read from the outside world at the top down to your devices.
+  how: Follow the numbered arrows from “Provider line” to “Access point and computers”.
   desc: The line from the provider enters the modem. The firewall checks traffic. The router moves packets between the networks. The switch joins the wired machines. The access point serves the wireless ones. First, traffic from outside passes the checks before reaching machines. Without it: each device would face the Internet alone. Takeaway: the order of boxes is part of the design.
 In many offices the firewall and router are one machine. In other words, the drawing shows jobs, and one box may hold several.
-A network is also drawn in two ways, which the course compares to a blueprint of a building [11]. The physical topology shows where each device and cable is placed. The logical topology shows how data flows. For example, wired Ethernet (802.3) shares a wire using CSMA/CD [4], while Wi-Fi (802.11) shares the air using CSMA/CA.
+A network is also drawn in two ways, which the course compares to a blueprint of a building [11]. The physical topology shows where each device and cable is placed. The logical topology shows how data flows. For example, the original shared-wire Ethernet (802.3) took turns using CSMA/CD [4], which a switched cable no longer needs. Wi-Fi (802.11) still shares the air using CSMA/CA.
 @flow d15 | A small physical layout: wired on one side, wireless on the other
   Two desktop PCs > Switch or router > Access point > Two laptops
   how: Read from the two PCs on the left to the two laptops on the right.
@@ -151,11 +153,11 @@ Without it: the computer has its programs and its data but no way to reach a wir
   desc: This is the card that gives a computer its socket. First, a cable plugs into the bracket. Second, the chips turn data into signals. Without it: the computer has no way onto a wired network. Takeaway: every connected machine has at least one.
 @down n1 | The card sending data out
   Operating system: a packet > Card adds a frame with MAC addresses > Card makes signals > Cable or air
-  how: Read from the top down.
+  how: Follow the numbered arrows from “Operating system: a packet” to “Cable or air”.
   desc: The operating system hands over a packet. The card wraps it in a frame. It turns the frame into signals. The signals leave on a cable or the air. First, the software part ends at the card. Without it: the packet would stay inside the computer. Takeaway: the card turns data into signals.
 @down n2 | The card receiving data
   Cable or air: signals > Card rebuilds the frame > Is it for my MAC address? > Operating system gets the data
-  how: Read from the top down.
+  how: Follow the numbered arrows from “Cable or air: signals” to “Operating system gets the data”.
   desc: Signals arrive. The card rebuilds the frame. It checks the destination address. Data meant for this machine goes up to the operating system. First, frames for others are dropped. Without it: the machine would have to sort all traffic in software. Takeaway: the card filters by MAC address.
 ### Hub
 Official definition of hub (RFC 1983, glossary entry "hub"): "A device connected to several other devices." [9]
@@ -199,7 +201,7 @@ Without it: wired machines could not share one network efficiently. ==A switch s
   switch
   how: Look at the sockets on the front and the cables plugged in.
   desc: This is a small switch. First, each machine takes one socket. Second, a frame is sent only to the socket of its target. Without it: wired machines could not share one network efficiently. Takeaway: most wired local networks are built from these.
-@seq s1 | How a switch handles a frame
+@seq s1 | A frame whose destination the switch does not know yet
   actors: Desktop PC1; Switch; Other ports
   0>1 frame arrives
   1>1 learn source, look up destination
@@ -227,15 +229,15 @@ Without it: phones and other devices with no cable socket could not join that ne
   desc: This is a business access point. First, it connects to the wired network by cable. Second, it serves wireless devices by radio. Without it: phones could not join that network. Takeaway: an access point is the bridge between air and cable.
 @down w1 | From a phone to the wired network
   Phone > Radio (Wi-Fi) > Access point > Cable > Switch
-  how: Read from the phone down to the switch.
+  how: Follow the numbered arrows from “Phone” to “Switch”.
   desc: The phone speaks by radio. The access point receives the frame. It puts the frame onto the cable to the switch. First, only the first hop is wireless. Without it: the phone would be cut off from the wired side. Takeaway: air first, then cable.
 @down w2 | From the wired network back to a smart plug
   Switch > Cable > Access point > Radio (Wi-Fi) > Smart plug
-  how: Read from the switch down to the plug.
+  how: Follow the numbered arrows from “Switch” to “Smart plug”.
   desc: A frame for the plug arrives on the cable. The access point sends it by radio. The plug receives it. First, the access point changes the medium, not the addresses. Without it: you could not command smart devices from the wired side. Takeaway: traffic crosses in both directions.
 ### Range extender
 Definition of wireless repeater (Wikipedia, "Wireless repeater"): "A wireless repeater (also called wireless range extender or Wi-Fi extender) is a device that takes an existing signal from a wireless router or wireless access point and rebroadcasts it to create a second network." [15]
-That is, it listens to your Wi-Fi and says it again farther away.
+That is, it listens to your Wi-Fi and says it again farther away. The words second network mean a second radio area that copies yours, often under the same network name.
 In simple words: a relay runner for the radio signal.
 Its job: to reach rooms that the access point cannot. It rebroadcasts the radio signal, so it acts much like a wireless hub [11].
 How data moves: it receives the radio signal from the access point and sends it out again, and does the same in reverse. It shares the air, so speed can drop.
@@ -265,7 +267,7 @@ Example: when you send an email to a Gmail address, it crosses many routers on t
 Without it: your network would be an island that reaches no other network.
 @photo p6 | A real home router
   router
-  how: Notice the antennas and the sockets.
+  how: Notice the two antennas. The cable sockets are on the back, out of sight here.
   desc: This home box is mainly a router. First, one side faces the provider. Second, the other side serves your devices, by cable and radio. Without it: your devices could not share one Internet connection. Takeaway: one home box holds several jobs.
 @flow o1 | Two networks joined by a router
   PC1 > Switch 1 > Router > Switch 2 > PC3
@@ -273,7 +275,7 @@ Without it: your network would be an island that reaches no other network.
   desc: PC1 sends a frame to switch 1. Switch 1 passes it to the router. The router reads the IP address and sends the packet out toward switch 2. Switch 2 delivers to PC3. First, the MAC addresses change at the router while the IP addresses stay. Without it: PC1 could never reach PC3. Takeaway: switches work inside, routers work between.
 @down o2 | The router's choice for one packet
   Packet arrives > Read destination IP address > Look in routing table > Pick the best path > Send in a new frame
-  how: Read from the top down.
+  how: Follow the numbered arrows from “Packet arrives” to “Send in a new frame”.
   desc: A packet arrives. The router reads where it is going. It looks in its table. It picks the most specific path and sends the packet on. First, each router repeats this on its own. Without it: packets would have no direction. Takeaway: one decision per router.
 ### Modem
 Definition of modem (Wikipedia, "Modem"): "A modulator-demodulator, commonly referred to as a modem, is a computer hardware device that converts data from a digital format into a format suitable for an analog transmission medium such as telephone or radio." [16]
@@ -290,11 +292,11 @@ Without it: your router could not understand the signal on the line, so no Inter
   desc: This is the inside of a modem for a telephone line. First, the signal comes in on the line socket. Second, the large chip converts it to data. Without it: your network could not speak over that line. Takeaway: a modem translates signals.
 @down m1 | Coming in: demodulation
   Provider coax: line signal > Modem demodulates > RJ-45: digital data > Router > PC
-  how: Read from the provider down to the PC.
+  how: Follow the numbered arrows from “Provider coax: line signal” to “PC”.
   desc: The line signal arrives on coax. The modem takes the data out of it. The data goes on an Ethernet cable to the router and then the PC. First, the router only ever sees digital frames. Without it: the signal would be noise to the router. Takeaway: in means demodulate.
 @down m2 | Going out: modulation
   PC > Router > RJ-45: digital data > Modem modulates > Provider coax
-  how: Read from the PC down to the provider.
+  how: Follow the numbered arrows from “PC” to “Provider coax”.
   desc: The PC sends data through the router. The modem puts it onto a signal that the line can carry. It leaves on the coax. First, the same box does both directions. Without it: you could receive nothing back because nothing would be asked. Takeaway: out means modulate.
 ### SOHO device
 Definition of residential gateway (Wikipedia, "Residential gateway"): "A residential gateway is a small consumer-grade gateway which bridges network access between connected local area network (LAN) hosts to a wide area network (WAN) (such as the Internet) via a modem, or directly connects to a WAN (as in EttH), while routing." [17]
@@ -315,8 +317,8 @@ Without it: you would buy and wire five separate boxes. Its weakness is that one
   how: Start in the middle and read each job.
   desc: One case holds a router, a switch, an access point, a firewall, a DHCP server and NAT. First, each job is the same as in a separate box. Second, they share one power supply. Without it: you would not know which job failed. Takeaway: name the job, not only the box.
 @down g2 | A laptop reaching the Internet through the box
-  Laptop on Wi-Fi > Access point part > Router part with NAT > Firewall part > WAN socket to modem
-  how: Read from the laptop down to the modem.
+  Laptop on Wi-Fi > Access point part > Router part > Firewall part > WAN socket to modem
+  how: Follow the numbered arrows from “Laptop on Wi-Fi” to “WAN socket to modem”.
   desc: The laptop joins by radio. The box routes the packet and swaps in the public address. The firewall notes the connection. The packet leaves by the WAN socket. First, all steps happen inside one case. Without it: the private address could not be used outside. Takeaway: one box, several steps.
 ### Media converter
 Definition of fiber media converter (Wikipedia, "Fiber media converter"): "A fiber media converter is a simple networking device that makes it possible to connect two dissimilar media types such as twisted pair with fiber optic cabling." [18]
@@ -346,7 +348,7 @@ In simple words: the guard at the gate.
 Its job: to protect the trusted inside from the untrusted outside by filtering packets. It is a foundation of defence in depth (several layers of protection, one behind another) [11].
 How data moves: each packet is compared with the rules. An allowed packet passes; a denied one is dropped.
 What it uses: rules. A network-based firewall is an appliance (a dedicated box), for example one from Cisco. A host-based firewall is software on one computer, such as the one built into Windows 10. Large sites place several, for example at the border and between the server room and the marketing department.
-First generation is packet filtering: allow or deny rules by IP address, protocol and port. Allowing only listed things is whitelisting (an allow list) and blocking listed things is blacklisting (a deny list). Second generation is circuit-level: it watches that a TCP session starts with a proper three-way handshake.
+First generation is packet filtering: allow or deny rules by IP address, protocol and port. Allowing only listed things is whitelisting (an allow list) and blocking listed things is blacklisting (a deny list). Second generation is circuit-level: it watches that a TCP session starts with a proper three-way handshake. That is, the client sends SYN, the server answers SYN-ACK and the client confirms with ACK. Data from a session that skipped these steps is refused.
 Third generation works at the application layer (7) and is often called NGFW (next-generation firewall). It can read what the traffic actually says.
 Example: a rule blocks incoming port 80, the usual port of unencrypted web (HTTP), to a computer that should not serve web pages.
 Without it: every program listening on your machines would be open to anyone who can reach them.
@@ -361,7 +363,7 @@ Without it: every program listening on your machines would be open to anyone who
   1>2 allowed: pass inside
   1>0 denied: blocked
   how: Read from top to bottom; only one of the last two arrows happens.
-  desc: A packet arrives from outside. The firewall compares it with its rules. It passes or drops it. First, the order of the rules matters. Without it: all packets would pass. Takeaway: rules decide.
+  desc: A packet arrives from outside. The firewall reads its rules from the top and acts on the first one that matches. It passes or drops the packet. First, order matters, because a broad allow rule placed above a narrow block rule wins. Without it: all packets would pass. Takeaway: the first matching rule decides.
 @layers f2 | Three generations, each reading more
   First: packet filtering; IP, protocol, port
   Second: circuit-level; TCP handshake
@@ -430,7 +432,7 @@ Without it: a single classic ring is fragile, because one break in a simple ring
   how: Look at the rows of cards and fibre leads.
   desc: This equipment sits in a telephone company's building. First, it has a fibre toward each neighbour. Second, it can switch direction when one fails. Without it: a cut fibre would stop service. Takeaway: rings live mostly in carrier networks.
 @graph k1 | A ring of 6 nodes
-  nodes: Desktop PC 1; Desktop PC 2; Desktop PC 3; Desktop PC 4; Desktop PC 5; Desktop PC 6
+  nodes: Desktop PC1; Desktop PC2; Desktop PC3; Desktop PC4; Desktop PC5; Desktop PC6
   links: 1-2; 2-3; 3-4; 4-5; 5-6; 6-1
   how: Follow the lines round the circle from PC 1 back to PC 1.
   desc: Six nodes, each linked to the next. The last links back to the first. First, data from 1 to 4 passes two nodes on the way. Without it: there would be no circle. Takeaway: every node is also a relay.
@@ -451,7 +453,7 @@ Without it: each device would need direct links to the rest. The weakness is tha
 @photo p14 | Real switches in a rack, the centres of many stars
   rack
   how: Follow the cables from each socket.
-  desc: Each cable runs out to one device. First, the switch is the centre of the star. Second, the rack keeps the cables in order. Without it: the centres would be scattered. Takeaway: a building's star ends in a rack.
+  desc: The cables run from the switches to patch panels (rows of sockets where the building cables end), and from there to the devices. First, the switch is the centre of the star. Second, the rack keeps the cables in order. Without it: the centres would be scattered. Takeaway: a building's star ends in a rack.
 @star t1 | A star topology
   center: Switch
   leaves: PC; Laptop; Printer; Server; Access point; Camera
@@ -471,10 +473,10 @@ What it uses: one network card for each neighbour. In a full mesh of three serve
 Example: a partial mesh keeps only some links. Removing the desktop D1 links to S2 and S3 leaves the desktop one path, to S1, and keeps the servers fully joined. It balances redundancy and cost.
 Partial mesh is used in WANs and in the core (central part) of critical LANs.
 Without it: one cut link could stop important servers. ==A full mesh needs n times n minus 1, divided by 2, links, so it grows very fast.==
-@photo p15 | Real network ports, one of which each mesh link uses up
+@photo p15 | A real network socket, one of which each mesh link uses up
   ethport
-  how: Look at the sockets side by side.
-  desc: Every mesh link needs a socket at both ends. First, three neighbours need three sockets. Second, sockets are what make meshes costly. Without it: there is nowhere to plug the extra links. Takeaway: count the ports before promising a mesh.
+  how: Look at the single network socket in the middle; the parts around it are other connectors.
+  desc: Every mesh link needs a socket like this at both ends. First, three neighbours need three of them. Second, sockets are what make meshes costly. Without it: there is nowhere to plug the extra links. Takeaway: count the ports before promising a mesh.
 @graph e1 | Full mesh of D1, S1, S2 and S3
   nodes: Desktop D1; Server S1; Server S2; Server S3
   links: 1-2; 2-3; 3-4; 4-1; 1-3; 2-4
@@ -492,12 +494,12 @@ In simple words: different shapes glued together.
 Its job: to use the strong shape where it matters and the cheap one elsewhere. Most real networks are hybrid [11].
 How data moves: from a device in an outer star to the centre switch, across the core mesh and out into another star.
 What it uses: switches in the core with several links, and one cable per end device outside.
-Example: a partial mesh in the core with stars outward; small businesses usually have mesh plus star, and large enterprises, data centres and providers add rings. In the Packet Tracer lab, two servers with two NICs each and two switches allow only a partial mesh, because a full mesh needs a third card. A 24-port switch with two desktops and two laptops, joined to both mesh switches, makes the hybrid.
+Example: a partial mesh in the core with stars outward; small businesses usually have mesh plus star, and large enterprises, data centres and providers add rings. In a different lab, built in the Cisco Packet Tracer simulator, two servers with only two NICs each and two switches allow only a partial mesh, because a full mesh needs a third card. A 24-port switch with two desktops and two laptops, joined to both mesh switches, makes the hybrid.
 Without it: you would have to choose between a costly mesh everywhere and a fragile star everywhere.
 @photo p16 | A real rack server in a data centre, part of a mixed network
   rack1u
-  how: Look at the flat server case.
-  desc: A data centre server usually has two network cards toward two switches. First, that part is mesh. Second, the desktops elsewhere are in stars. Without it: the server would hang on one link. Takeaway: one network holds several shapes.
+  how: Look at the open server case, pulled out of its rack.
+  desc: A data centre server like this usually has two network cards toward two switches, though they are not easy to pick out in this photo. First, that part is mesh. Second, the desktops elsewhere are in stars. Without it: the server would hang on one link. Takeaway: one network holds several shapes.
 @flow y1 | Core mesh, star outward
   Desktops and laptops > Access switch (star) > Two core switches (mesh) > Two servers
   how: Read from the users on the left to the servers on the right.
@@ -564,14 +566,14 @@ How data moves: a device sends to the nearest node, which hands the data from no
 What it uses: two or more mesh nodes of one system and one cable.
 Example: it suits homes over about 2500 square feet and businesses. The course's author describes adding nodes in a relative's house so that the signal reached everywhere [11]. It is scalable (add 2, 3, 4 or 5 nodes), redundant and self-healing: if one node fails, the others still communicate, with somewhat less coverage.
 Without it: a big building would have dead corners or many separate networks.
-@photo p19 | Real mesh nodes
+@photo p19 | A real mesh node
   meshnode
-  how: Notice that the units are alike.
-  desc: These matching units form one network. First, one is cabled to the router. Second, the others only need power. Without it: each room would need its own cable. Takeaway: add a node to add coverage.
+  how: One unit is shown; a mesh system has several like it.
+  desc: This is one unit of a mesh system. First, one unit is cabled to the router. Second, the others only need power. Without it: each room would need its own cable. Takeaway: add a node to add coverage.
 @flow j1 | Hop by hop to the wired node
-  Laptop > Node 3 > Node 2 > Node 1 (wired) > Router
+  Laptop > Access point 3 > Access point 2 > Access point 1 (wired) > Router
   how: Read from left to right.
-  desc: The laptop joins node 3. The data hops to node 2 and then node 1, which has the cable. First, only one node needs wiring. Without it: the far room would have no signal. Takeaway: nodes relay for each other.
+  desc: The laptop joins the node called access point 3. The data hops to access point 2 and then access point 1, which has the cable. First, only one node needs wiring. Without it: the far room would have no signal. Takeaway: nodes relay for each other.
 @cols j2 | When node 2 fails
   Before: node 3 sends through node 2; full coverage
   After: node 3 sends straight to node 1; a little less coverage
@@ -593,7 +595,7 @@ Step 5: the modem converts the data into the line signal. ==The reply is let in 
   3>2 reply comes back
   2>0 delivered to the laptop
   how: Read from top to bottom and notice who changes the message.
-  desc: The laptop sends a frame addressed to the router. The switch forwards it to the router's port only. The router translates the address and checks the rule. It sends the packet out. The reply returns and is handed back. First, the switch changes nothing above the frame. Second, the router does the choosing. Without it: the server would not know how to answer a private address. Takeaway: each box does its own small step.
+  desc: The laptop sends a frame addressed to the router. The switch forwards it to the router's port only. The router translates the address and checks the rule. It sends the packet out. The reply returns and is handed back. The access point, firewall and modem are left out to keep the picture short. First, the switch changes nothing above the frame. Second, the router does the choosing. Without it: the server would not know how to answer a private address. Takeaway: each box does its own small step.
 ## 9
 Take a video call from a small shop. That is, every device in the shop takes part.
 |Word you need|Meaning in this example|
@@ -610,7 +612,7 @@ Real shops use home or business boxes from many makers, often with several jobs 
 What to notice: First, one call crosses five jobs; that is, any of them can spoil it. Second, the slowest link sets the speed; in other words, a fast switch cannot help a slow line. Third, rules and priority are choices; by this I mean that someone has to configure them.
 @down d7 | A shop video call
   Tablet (radio) > Access point > Switch (power and data) > Router (priority) > Firewall (allow) > Fibre terminal
-  how: Read from the tablet down to the provider.
+  how: Follow the numbered arrows from “Tablet (radio)” to “Fibre terminal”.
   desc: The tablet speaks by radio to the access point. The switch carries the data and powers the access point. The router gives voice priority. The firewall permits the call. The terminal sends it out. First, every box adds a little delay. Without it: the call would not leave the shop. Takeaway: the path is only as good as its weakest box.
 ## 10
 You meet these devices in homes, offices, data centres and cloud diagrams. That is, the same jobs repeat at every size.
@@ -621,13 +623,13 @@ You meet these devices in homes, offices, data centres and cloud diagrams. That 
 |Cloud|Virtual router and firewall rules|Which subnet may talk to which|
 |Factory|Rugged switches|Reliability in harsh places|
 You can recognise the right device by the sentence you need: join these machines, move to another network, convert this line or block this traffic.
-The course builds these layouts in two simulators, and you can copy them [11]. That is, drawing the cables yourself makes the shapes stick.
-In the first lab, a PC, a laptop, a file server and a network printer connect to one switch as a star. A domain controller, a database server and two more devices, mesh switch 1 and mesh switch 2, form a full mesh, with four network ports on each server. Linking the mesh switches to the star switch makes it a hybrid.
+The course builds these layouts in two simulators (programs that imitate network equipment), NetLab and Cisco Packet Tracer, and you can copy them [11]. That is, drawing the cables yourself makes the shapes stick.
+In the first lab, in NetLab, a PC, a laptop, a file server and a network printer connect to one switch as a star. A domain controller (the server that checks user sign-ins), a database server and two more devices, mesh switch 1 and mesh switch 2, form a full mesh. Each server there has four network ports, and the mesh uses three of them. Linking the mesh switches to the star switch makes it a hybrid.
 In the home lab, the ISP (Internet service provider) line enters the cable modem, the modem feeds the wireless router, and the router feeds a switch. A desktop, a laptop, a NAS (network-attached storage, a shared disk box) and a network printer are cabled, while an iPad and an Android phone join by radio.
 The wireless router has a built-in switch with about 4 to 8 LAN ports. In Packet Tracer the Internet cloud cannot be emulated, and wireless clients disappear if the router's radio is off.
 @down d14 | The home lab, from the provider to the devices
   ISP > Cable modem > Wireless router > Switch > Desktop, laptop, NAS, printer; iPad and Android phone by radio
-  how: Read from the provider down to the devices.
+  how: Follow the numbered arrows from “ISP” to “Desktop, laptop, NAS, printer; iPad and Android phone by radio”.
   desc: The provider line enters the cable modem. The wireless router sits behind it. A switch adds wired ports. The wired devices plug into the switch and the handheld ones use radio. First, only one device faces the provider. Without it: you could not check your own home layout. Takeaway: modem, router, switch, devices.
 A hub is not a sensible new purchase. In other words, choose a switch.
 Before adding a box, write down which problem it solves and what stops if it fails.
@@ -640,7 +642,7 @@ Fourth, a stateful firewall keeps a connection table. In other words, it remembe
 These tables have limited size. A flood of fake addresses can fill a switch table and make it behave like a hub, which is why managed switches can limit addresses per port.
 @down d8 | How a switch handles a frame
   Frame arrives > Learn source address > Look up destination > Send to one port, or flood if unknown
-  how: Follow the arrows from left to right.
+  how: Follow the numbered arrows from “Frame arrives” to “Send to one port, or flood if unknown”.
   desc: A frame arrives on a port. The switch records which address sent it. It looks for the destination. If found, it sends to that port. If not, it sends to every other port. First, learning comes before lookup. Without it: the switch would flood for ever. Takeaway: switches learn by listening.
 In other words, nobody types the table by hand in a normal network.
 ## 12
@@ -708,7 +710,7 @@ In other words, redundancy (spare parts and paths) is bought with more links, an
   Spine and leaf: every leaf to every spine; grows by adding boxes; equal hop count between servers
   how: Compare how each shape grows.
   desc: The left column links all switches directly. The right column links two layers. First, the mesh becomes unmanageable as it grows. Second, spine and leaf adds capacity in steps. Without it: large data centres would be uneven. Takeaway: choose a shape that can grow.
-Count the failures a shape can survive before you choose it. For example, a ring survives one cut cable, while two cuts split it.
+Count the failures a shape can survive before you choose it. For example, a simple ring is stopped by one cut cable. A dual ring survives one cut, while two cuts split it.
 Cost also shapes the choice. In other words, every extra link buys safety but needs ports, cable and someone to look after it.
 ## 15
 The word topology comes from the Greek topos, meaning place. That is, it is about how places are arranged and connected.
@@ -784,7 +786,7 @@ Answer aloud first. That is, speaking shows which box is still unclear. If you h
 |What does PoE mean?|Power over Ethernet|
 |What is the topology of most home wired networks?|A star|
 |Is Wi-Fi the same as the Internet?|No|
-If one answer was hard, reread step 4 and step 7. In other words, go back to what each box reads.
+If one answer was hard, reread sections 4 and 7. In other words, go back to what each box reads.
 As a final exercise, change the demo so that an entry expires after a set number of frames. That is, you will see why old addresses must be forgotten.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
