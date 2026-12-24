@@ -21,7 +21,7 @@ def new(title, caption):
 
 
 # ---- 1. one click needs five jobs ----------------------------------------
-JOBS = [("Write it", "Hello!"), ("Cut it", "He | ll | o!"), ("Address it", "to: server"),
+JOBS = [("Write it", "Page?"), ("Cut it", "Pa | ge | ?"), ("Address it", "to: server"),
         ("Carry it", "net → net"), ("Signal it", "1011 0010")]
 
 
@@ -38,10 +38,10 @@ def path(n, caption):
     d.dot(2.6 + max(n - 1, 0) * 2.0, 2.05)
 
 
-path(0, "You press Enter. A page must travel to you.")
-for i, c in enumerate(["First, the request is written.", "It is cut into small pieces.",
-                       "Each piece gets an address.", "It crosses many networks.",
-                       "At last it becomes signals on a wire."]):
+path(0, "You type example.com and press Enter. Your browser asks a server for the page.")
+for i, c in enumerate(["Write: your browser writes “Please give me your home page.”", "Cut: your computer cuts big data into small pieces.",
+                       "Address: your computer puts the server’s address on each piece.", "Carry: routers pass each piece from network to network.",
+                       "Signal: your network card turns the pieces into electricity, light or radio."]):
     path(i + 1, c)
 
 
@@ -52,24 +52,24 @@ def giant(caption, color=DIM, label="ONE GIANT PROGRAM\nwrite + cut + address + 
     d.box(4.2, 2.7, 4.9, 1.9, label, color, TEXT if color != WARN else INK, 24, True)
 
 
-giant("Everything is mixed into one block.")
+giant("Imagine that one program does all five jobs.")
 
 giant("Pain 1: you swap the cable for Wi-Fi...", "7F1D1D", "REWRITE EVERYTHING\n(even the browser)")
 d.box(0.6, 2.4, 2.4, 0.9, "Cable", PANEL, MUTED, 22, True, LINE)
 d.arrow(1.8, 3.4, 1.8, 4.2, WARN, 4)
 d.box(0.6, 4.3, 2.4, 0.9, "Wi-Fi", WARN, INK, 22, True)
 
-giant("Pain 2: bytes arrive. Which program gets them?")
+giant("Pain 2: data reaches your computer. Which app gets it?")
 for i, app in enumerate(["Browser", "Mail", "Game"]):
     d.box(10.4, 1.6 + i * 1.45, 2.3, 0.9, app + "  ?", PANEL, TEXT, 22, True, WARN)
     d.arrow(9.5, 3.65, 10.3, 2.05 + i * 1.45, WARN, 2, dash=True)
 d.dot(1.6, 3.65, "101", d=1.1, size=18)
 d.arrow(2.3, 3.65, 3.8, 3.65, WARN, 4)
 
-giant('Pain 3: something fails, and all you can say is "it is broken".', "7F1D1D", "?   ?   ?\nwhich part?")
+giant('Pain 3: the page does not load, and you cannot tell why.', "7F1D1D", "?   ?   ?\nwhich part?")
 d.box(9.9, 2.9, 2.8, 1.5, "Page does\nnot load", PANEL, RED, 22, True, RED)
 
-giant("Pain 4: card makers, app writers, everyone edits the same block.")
+giant("Pain 4: every company has to change the same program.")
 for x, y, who in [(0.6, 1.7, "Network card\nmaker"), (0.6, 4.3, "Email\nwriter"),
                   (10.3, 1.7, "Router\nmaker"), (10.3, 4.3, "Browser\nwriter")]:
     d.box(x, y, 2.4, 1.1, who, PANEL, TEXT, 18, True, WARN)
@@ -77,7 +77,7 @@ for x, y, who in [(0.6, 1.7, "Network card\nmaker"), (0.6, 4.3, "Email\nwriter")
 
 # ---- 3. the cut: layers --------------------------------------------------
 STACK = [("Application", "what to say", 7), ("Transport", "which program", 4),
-         ("Internet", "which machine", 3), ("Link", "which neighbour", 2), ("Physical", "signals", 1)]
+         ("Internet", "which computer", 3), ("Link", "next device", 2), ("Physical", "signals", 1)]
 
 
 def stack(title, caption, hot=(), marks=None, names=None, gap=0.14):
@@ -93,19 +93,19 @@ def stack(title, caption, hot=(), marks=None, names=None, gap=0.14):
                   GOOD if ok == "✓" else RED)
 
 
-new("The idea: cut the block.", "Slice the work into levels. One level, one job.")
+new("The idea: cut the block.", "We split the work into levels. Each level does one job.")
 for i, (_, _, n) in enumerate(STACK):
     d.box(3.9, 1.5 + i * 0.86, 5.5, 0.86, "", LAYER[n], line=BG)
 d.arrow(2.2, 2.36, 11.1, 2.36, TEXT, 2, False, True)
 d.arrow(2.2, 4.08, 11.1, 4.08, TEXT, 2, False, True)
 stack("A layered model", "Each layer does one job and asks one question.")
-stack("Pain 1 solved", "Cable becomes Wi-Fi: only the bottom layer changes.", hot=(4,), names={4: "Wi-Fi  ✓"})
-stack("Pain 3 solved", "Now you can point at the broken job.", marks={0: "✗ DNS"})
+stack("Pain 1 solved", "You switch to Wi-Fi: only the bottom layer changes.", hot=(4,), names={4: "Wi-Fi  ✓"})
+stack("Pain 3 solved", "Now you can say which job failed.", marks={0: "✗ DNS"})
 stack("Pain 4 solved", "Each maker builds one piece. The pieces fit.", marks={i: "✓" for i in range(5)})
 
 # ---- 4. wrapping and unwrapping ------------------------------------------
-WRAPS = [("port", "which program?", LAYER[4]), ("IP", "which machine?", LAYER[3]),
-         ("MAC", "which neighbour?", LAYER[2])]
+WRAPS = [("port", "which program?", LAYER[4]), ("IP", "which computer?", LAYER[3]),
+         ("MAC", "next device?", LAYER[2])]
 
 
 def wrap(title, caption, n, x=4.6, ask=True):
@@ -113,25 +113,25 @@ def wrap(title, caption, n, x=4.6, ask=True):
     left = x + (3 - n) * 1.25
     for i in range(n - 1, -1, -1):
         d.box(left + (n - 1 - i) * 1.25, 2.4, 1.2, 1.5, WRAPS[i][0], WRAPS[i][2], INK, 24, True)
-    d.box(x + 3.75, 2.4, 2.4, 1.5, "Hello!", TEXT, INK, 28, True)
+    d.box(x + 3.75, 2.4, 2.4, 1.5, "Page?", TEXT, INK, 28, True)
     if n and ask:
         d.box(left - 0.5, 4.35, 3.0, 0.9, WRAPS[n - 1][1], BG, WARN, 22, True, WARN)
         d.arrow(left + 0.6, 4.3, left + 0.6, 4.0, WARN, 3)
 
 
-wrap("Sending: wrap it", "Start with your message.", 0, x=3.2)
-for i, c in enumerate(["Transport adds a port number.", "Internet adds an IP address.",
-                       "Link adds a MAC address for the next hop only."]):
+wrap("Sending: wrap it", "Your browser starts with its message.", 0, x=3.2)
+for i, c in enumerate(["The transport layer adds a port number: which program.", "The internet layer adds an IP address: which computer.",
+                       "The link layer adds a MAC address: which device is next."]):
     wrap("Sending: wrap it", c, i + 1, x=3.2)
-new("On the wire", "Physical turns it all into signals. No new header, only bits.")
+new("On the wire", "Your network card sends it all as signals. It adds no new label.")
 d.box(0.6, 2.6, 2.2, 1.2, "Sender", DIM, TEXT, 22, True)
 d.box(10.53, 2.6, 2.2, 1.2, "Receiver", DIM, TEXT, 22, True)
 d.arrow(2.9, 3.2, 10.4, 3.2, LINE, 4)
 d.box(3.4, 2.25, 6.5, 0.7, "0100 1000 0110 0101 0110 1100", BG, WARN, 24, True, font=MONO)
-for i, c in enumerate(["Link removes its tag.", "Internet removes the address.",
-                       "Transport reads the port and picks the program."]):
+for i, c in enumerate(["At the server, the link layer removes its label.", "The internet layer removes the IP address.",
+                       "The transport layer reads the port and picks the program."]):
     wrap("Receiving: unwrap, last first", c, 2 - i, x=3.2, ask=False)
-d.box(3.2, 4.4, 6.9, 0.9, "Pain 2 solved: the Browser gets it ✓", BG, GOOD, 22, True, GOOD)
+d.box(3.2, 4.4, 6.9, 0.9, "Pain 2 solved: the right program gets it ✓", BG, GOOD, 22, True, GOOD)
 
 # ---- 5. the whole section on one screen ----------------------------------
 new("Section 1 in one picture", "Layers keep every change small.")
