@@ -7144,131 +7144,633 @@
    "note": "0.6",
    "key": "d1",
    "kind": "cols",
-   "title": "Asking again and again, or keeping a line open",
+   "title": "Raw bits or framed delivery",
    "data": [
-    "Repeated asking: client sends a request every few seconds; most replies are empty; news waits for the next request",
-    "Open line: client connects once; server sends when there is news; news arrives at once"
+    "Raw bits: no start or end; no owner; damage goes unseen",
+    "Frames: clear start and length; destination address; check value"
    ]
   },
   {
    "note": "0.6",
    "key": "d2",
-   "kind": "flow",
-   "title": "Four ways to wait for a parcel",
+   "kind": "seq",
+   "title": "An office clerk learns where desks are",
    "data": [
-    "Look every few minutes > Wait at the gate > Ring the bell > Keep a call open"
+    "actors: Desk A; Clerk; Desk B",
+    "0>1 letter for desk B",
+    "1>2 clerk shows it to all desks",
+    "2>1 reply from desk B",
+    "1>0 reply taken only to desk A"
    ]
   },
   {
    "note": "0.6",
    "key": "d3",
-   "kind": "seq",
-   "title": "From an HTTP request to an open WebSocket",
+   "kind": "layers",
+   "title": "Parts of an Ethernet frame",
    "data": [
-    "actors: Browser; Server",
-    "0>1 GET with Upgrade: websocket",
-    "1>0 101 Switching Protocols",
-    "0>1 message frame",
-    "1>0 message frame"
+    "Header: preamble; destination MAC; source MAC; type",
+    "Body: payload 46 to 1500 bytes",
+    "Trailer: frame check sequence"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k00a",
+   "kind": "layers",
+   "title": "The two halves of the data link layer",
+   "data": [
+    "Layer 3 above: IP packets",
+    "LLC: error control; flow control",
+    "MAC: MAC addresses; media access with CSMA/CD or CSMA/CA",
+    "Layer 1 below: bits as signals"
    ]
   },
   {
    "note": "0.6",
    "key": "d4",
    "kind": "flow",
-   "title": "Stages 1 to 3 on one server",
+   "title": "Stages 1 and 2, from a cable to a learning switch",
    "data": [
-    "Poll on a timer > Hold the request > Keep a WebSocket"
+    "Two machines: frame and check > Add a switch > Switch learns addresses > Frames go to one port"
    ]
   },
   {
    "note": "0.6",
    "key": "d5",
-   "kind": "seq",
-   "title": "Stages 4 and 5, two servers joined by a channel",
+   "kind": "flow",
+   "title": "Stages 3 to 5, splitting, trunking and loop protection",
    "data": [
-    "actors: Alice; Server 1; Channel; Server 2; Bob",
-    "0>1 hello Bob",
-    "1>2 publish for Bob",
-    "2>3 deliver event",
-    "3>4 hello Bob"
+    "Too much broadcast: add VLANs > Two switches: add trunk tag > Second cable: loop > STP blocks one path"
    ]
   },
   {
    "note": "0.6",
-   "key": "p1",
-   "kind": "photo",
-   "title": "A real network switch, one stop that open connections pass through",
+   "key": "k01a",
+   "kind": "layers",
+   "title": "The fields of an Ethernet frame",
    "data": [
-    "switch"
+    "Header: preamble; destination MAC; source MAC; type",
+    "Body: payload of 46 to 1500 bytes",
+    "Trailer: frame check sequence"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k01b",
+   "kind": "down",
+   "title": "How a packet becomes a frame",
+   "data": [
+    "IP packet from layer 3 > Add destination and source MAC > Add type > Add check value > Send as bits"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k01c",
+   "kind": "flow",
+   "title": "Checking a frame on arrival",
+   "data": [
+    "Frame arrives > Compute check again > Same value? > Keep it, or drop it silently"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k02p",
+   "kind": "photo",
+   "title": "The MAC address lives on this card",
+   "data": [
+    "nic"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k02a",
+   "kind": "cols",
+   "title": "The two halves of a MAC address",
+   "data": [
+    "Maker part: first three bytes; 3c:22:fb; same for one maker",
+    "Device part: last three bytes; 12:34:56; given by the maker"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k02b",
+   "kind": "flow",
+   "title": "A MAC address only travels one hop",
+   "data": [
+    "Laptop MAC > Router strips the frame > New frame, router MAC > Next device"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k03a",
+   "kind": "seq",
+   "title": "Learning A and B",
+   "data": [
+    "actors: Computer A; Switch; Computer B and C",
+    "0>1 frame from AAA to BBB",
+    "1>2 BBB unknown: flood",
+    "2>1 B replies, source BBB",
+    "1>0 delivered to port 1 only"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k03b",
+   "kind": "cols",
+   "title": "The table before and after",
+   "data": [
+    "Before: port 1 empty; port 2 empty; port 3 empty",
+    "After: port 1 AAA; port 2 BBB; port 3 not yet heard"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k03c",
+   "kind": "flow",
+   "title": "After a switch restarts",
+   "data": [
+    "Switch loses power > Table is empty > Computers still remember addresses > Frames flood until relearned"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k04a",
+   "kind": "seq",
+   "title": "An ARP question and answer",
+   "data": [
+    "actors: Laptop; Everyone else; Router",
+    "0>1 who has 192.168.1.1?",
+    "0>2 who has 192.168.1.1?",
+    "2>0 it is me, here is my MAC"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k04b",
+   "kind": "down",
+   "title": "Using the ARP cache",
+   "data": [
+    "Need a MAC address > Look in the ARP cache > Missing: broadcast a request > Store the answer"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k04c",
+   "kind": "cols",
+   "title": "Two lists that are often confused",
+   "data": [
+    "ARP cache: on a computer; IP to MAC; finds the next device",
+    "MAC address table: on a switch; MAC to port; finds the socket"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k05a",
+   "kind": "star",
+   "title": "One collision domain around a hub",
+   "data": [
+    "centre: Hub",
+    "leaves: Computer 1; Computer 2; Computer 3; Computer 4"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k05b",
+   "kind": "cols",
+   "title": "Hub, half duplex and full duplex",
+   "data": [
+    "Hub: one domain for everyone; collisions common",
+    "Switch, half duplex: one domain per port; collisions on one link only",
+    "Switch, full duplex: separate send and receive; no collisions"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k05c",
+   "kind": "flow",
+   "title": "One wire or two channels",
+   "data": [
+    "Half duplex: one shared path > Send and receive at once > Collision",
+    "Full duplex: two channels > Send and receive at once > No collision"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k06a",
+   "kind": "flow",
+   "title": "A router ends the broadcast domain",
+   "data": [
+    "LAN 1: broadcast > Switch copies to all > Router receives it > Not forwarded to LAN 2"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k06b",
+   "kind": "cols",
+   "title": "Two kinds of domain",
+   "data": [
+    "Collision domain: who can crash; split by each switch port",
+    "Broadcast domain: who hears a shout; split by routers and VLANs"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k06c",
+   "kind": "flow",
+   "title": "A broadcast storm",
+   "data": [
+    "One faulty device > Endless broadcasts > Every device must read them > Network stops"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k07p",
+   "kind": "photo",
+   "title": "A tap on an early shared Ethernet cable",
+   "data": [
+    "coaxtap"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k07a",
+   "kind": "down",
+   "title": "The CSMA/CD steps",
+   "data": [
+    "Listen to the line > Busy: wait > Free: send and keep listening > Collision: jam signal > Random back-off, then retry"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k07b",
+   "kind": "cols",
+   "title": "Wired and wireless manners",
+   "data": [
+    "CSMA/CD: wired half duplex; detects a collision; then backs off",
+    "CSMA/CA: Wi-Fi; avoids a collision; waits before sending"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k08p",
+   "kind": "photo",
+   "title": "A five-port unmanaged switch",
+   "data": [
+    "unmanaged"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k08a",
+   "kind": "flow",
+   "title": "Setting up an unmanaged switch",
+   "data": [
+    "Unbox > Plug in power > Plug in devices > Working"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k08b",
+   "kind": "cols",
+   "title": "What it can and cannot do",
+   "data": [
+    "It can: learn addresses; forward frames; run full duplex",
+    "It cannot: make VLANs; mirror a port; be watched from afar"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k09p",
+   "kind": "photo",
+   "title": "A managed rack switch with its lid off",
+   "data": [
+    "rackswitch"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k09a",
+   "kind": "down",
+   "title": "Configuring a managed switch",
+   "data": [
+    "Administrator logs in by SSH > Sets VLANs and ports > Saves > Watches it with SNMP"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k09b",
+   "kind": "cols",
+   "title": "Unmanaged and managed",
+   "data": [
+    "Unmanaged: plug in; home grade; cheap",
+    "Managed: configured; business grade; VLANs and mirroring"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k10a",
+   "kind": "cols",
+   "title": "One switch, two logical networks",
+   "data": [
+    "VLAN HR: port 1; port 2; port 3",
+    "VLAN accounting: port 4; port 5; port 6"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k10b",
+   "kind": "flow",
+   "title": "Crossing between VLANs",
+   "data": [
+    "HR computer > Switch, VLAN HR > Router or layer 3 rule > VLAN accounting"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k10c",
+   "kind": "flow",
+   "title": "Why a business splits its network",
+   "data": [
+    "One large LAN > Split by department > Smaller broadcast domains > Better security"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k11p",
+   "kind": "photo",
+   "title": "The back of a wall socket that ends at an access port",
+   "data": [
+    "walljack"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k11a",
+   "kind": "flow",
+   "title": "A frame through an access port",
+   "data": [
+    "Computer sends a plain frame > Access port in VLAN 20 > Switch keeps it in VLAN 20"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k11b",
+   "kind": "cols",
+   "title": "Access port and trunk port",
+   "data": [
+    "Access port: one VLAN; end device; frames untagged",
+    "Trunk port: many VLANs; switch to switch; frames tagged"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k12p",
+   "kind": "photo",
+   "title": "A fibre link module often used between switches",
+   "data": [
+    "sfplink"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k12a",
+   "kind": "star",
+   "title": "Two switches joined by a trunk",
+   "data": [
+    "centre: Trunk link",
+    "leaves: Switch floor 1; Switch floor 2; VLAN 10 computers; VLAN 20 computers"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k12b",
+   "kind": "seq",
+   "title": "Tag on, tag off",
+   "data": [
+    "actors: PC, VLAN 20; Switch A; Switch B; PC, VLAN 20",
+    "0>1 plain frame",
+    "1>2 frame with tag 20",
+    "2>3 tag removed, plain frame"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k13a",
+   "kind": "flow",
+   "title": "An untagged frame on a trunk",
+   "data": [
+    "Frame arrives on trunk > Has a tag? No > Put in native VLAN"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k13b",
+   "kind": "cols",
+   "title": "Tagged and untagged on a trunk",
+   "data": [
+    "Tagged: carries a VLAN number; goes to that VLAN",
+    "Untagged: carries no number; goes to the native VLAN"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k13c",
+   "kind": "flow",
+   "title": "A mismatch between two ends",
+   "data": [
+    "Switch A native 1 > Untagged frame > Switch B native 99 > Lands in the wrong VLAN"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k14p",
+   "kind": "photo",
+   "title": "A Cisco Catalyst 3750, a layer 3 switch family",
+   "data": [
+    "l3switch"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k14a",
+   "kind": "star",
+   "title": "Six departments on one layer 3 switch",
+   "data": [
+    "centre: Layer 3 switch",
+    "leaves: VLAN 1; VLAN 2; VLAN 3; VLAN 4; VLAN 5; VLAN 6"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k14b",
+   "kind": "cols",
+   "title": "Switching and routing in one box",
+   "data": [
+    "Inside one VLAN: uses MAC address; layer 2",
+    "Between VLANs: uses IP address; layer 3"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k15a",
+   "kind": "star",
+   "title": "A switch with a mirror port",
+   "data": [
+    "centre: Switch",
+    "leaves: Server; PC 1; PC 2; Monitoring device"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k15b",
+   "kind": "flow",
+   "title": "Where the copy goes",
+   "data": [
+    "PC 1 to server > Switch > Server gets the original > Monitor gets a copy"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k15c",
+   "kind": "cols",
+   "title": "Three uses of a mirror port",
+   "data": [
+    "Monitoring: how busy the links are",
+    "Diagnostics: what a device really sends",
+    "Troubleshooting: where a conversation fails"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k16p",
+   "kind": "photo",
+   "title": "A PoE injector feeding an access point",
+   "data": [
+    "poeinjector"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k16a",
+   "kind": "flow",
+   "title": "With a PoE switch",
+   "data": [
+    "PoE switch > One cable, data and power > Phone, access point or camera"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k16b",
+   "kind": "flow",
+   "title": "With a standard switch and an injector",
+   "data": [
+    "Standard switch > PoE injector, plugged into mains > One cable > Powered device"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k17a",
+   "kind": "seq",
+   "title": "A loop without protection",
+   "data": [
+    "actors: Switch A; Switch B; Switch C",
+    "0>1 broadcast",
+    "1>2 copied on",
+    "2>0 back to A",
+    "0>1 round again"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k17b",
+   "kind": "down",
+   "title": "What spanning tree does",
+   "data": [
+    "Elect a root switch > Find the best path to it > Block the extra links > Unblock if a link fails"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k17c",
+   "kind": "cols",
+   "title": "Before and after",
+   "data": [
+    "Without STP: all three links active; frames circle",
+    "With STP: two links active; one blocked in reserve"
    ]
   },
   {
    "note": "0.6",
    "key": "d6",
-   "kind": "star",
-   "title": "The parts around one connection server",
+   "kind": "seq",
+   "title": "ARP, then delivery",
    "data": [
-    "center: Connection server",
-    "leaves: Load balancer; User sockets; Shared channel; Message store; Heartbeat timer"
+    "actors: Laptop; Switch; Router",
+    "0>1 who has 192.168.1.1?",
+    "1>2 broadcast to all",
+    "2>1 I have it, here is my MAC",
+    "1>0 ARP reply",
+    "0>1 frame with router MAC",
+    "1>2 frame forwarded to one port"
    ]
   },
   {
    "note": "0.6",
    "key": "d7",
-   "kind": "seq",
-   "title": "Save, publish, deliver and confirm",
+   "kind": "layers",
+   "title": "Three VLANs on shared equipment",
    "data": [
-    "actors: Alice; Server 1; Store; Bob",
-    "0>1 send message",
-    "1>2 save message",
-    "1>3 deliver through channel",
-    "3>1 confirm received"
+    "VLAN 10 staff: laptops; printer",
+    "VLAN 20 guests: phones; visitors",
+    "VLAN 30 cameras: cameras; recorder"
+   ]
+  },
+  {
+   "note": "0.6",
+   "key": "k00b",
+   "kind": "star",
+   "title": "The lab: one switch, two departments",
+   "data": [
+    "centre: Switch",
+    "leaves: Sales PC port 1; Sales PC port 2; HR PC port 3; HR PC port 4"
    ]
   },
   {
    "note": "0.6",
    "key": "d8",
    "kind": "flow",
-   "title": "A rider position reaching the customer",
+   "title": "What a switch does with each frame",
    "data": [
-    "Rider phone > Server > Order channel > Customer stream > Map marker"
+    "Check frame > Learn source > Find destination in same VLAN > Forward or flood"
    ]
   },
   {
    "note": "0.6",
    "key": "d9",
    "kind": "flow",
-   "title": "What happens when a reader is slow",
+   "title": "Building and checking a frame",
    "data": [
-    "Event arrives > Queue for that user > Queue is full > Drop or disconnect > Others stay fast"
+    "Addresses and type > Pad payload to 46 > Compute CRC > Send > Receiver recomputes"
    ]
   },
   {
    "note": "0.6",
    "key": "d10",
    "kind": "flow",
-   "title": "What the program does with three messages",
+   "title": "Testing the link layer in order",
    "data": [
-    "Add one > Add two > Queue full > Remove one > Add three"
+    "Light on? > Correct VLAN? > ARP entry present? > Errors on port? > Large packets pass?"
    ]
   },
   {
    "note": "0.6",
    "key": "d11",
-   "kind": "flow",
-   "title": "Reconnecting without a stampede",
+   "kind": "cols",
+   "title": "Spanning Tree or a routed fabric",
    "data": [
-    "Line drops > Wait a random time > Reconnect > Send last message number > Receive missed messages"
-   ]
-  },
-  {
-   "note": "0.6",
-   "key": "d12",
-   "kind": "flow",
-   "title": "Duplicate messages made harmless",
-   "data": [
-    "Message 41 arrives > Stored > Message 41 arrives again > Number already seen > Ignored"
+    "Spanning Tree: blocks spare links; simple and common; failover needs re-computation",
+    "Routed fabric: uses all links; scales in data centres; needs routing knowledge"
    ]
   },
   {

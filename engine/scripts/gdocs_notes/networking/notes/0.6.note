@@ -1,332 +1,789 @@
-TITLE: 0.6 Real-Time and Streaming Networking: Polling, Server-Sent Events, WebSockets and gRPC
-SUB: Networking, Intermediate. How a server tells a client something new the moment it happens.
+TITLE: 0.6 Data Link Layer: Ethernet, MAC Addresses, Switching and VLANs
+SUB: Networking, Beginner to intermediate. How machines on one local network deliver frames.
 ## 1
-In real life: real-time transport is software, a program on a server that keeps connections open to programs on phones and laptops [1].
-Ordinary web traffic works like a shop counter. The customer asks, the clerk answers, and the clerk never speaks first.
-That is the problem for a chat app. When your friend sends a message, the server has it, but your phone has not asked yet.
-The easy fix is to ask again and again. For example, a page may request new messages every two seconds.
-==Most of those requests find nothing, yet each one still costs headers, processing and a database read.== That is, you pay for silence.
-If you do not understand this topic, your chat feels slow, your servers burn money on empty replies, and one restart can knock the whole system over.
-@cols d1 | Asking again and again, or keeping a line open
-  Repeated asking: client sends a request every few seconds; most replies are empty; news waits for the next request
-  Open line: client connects once; server sends when there is news; news arrives at once
-  how: Compare the left column with the right column.
-  desc: The left column is the client that keeps asking. The right column is the client that stays connected. First, repeated asking wastes work when nothing changed. Second, an open line delivers news at the moment it exists. Without it: the delay of news equals the gap between two requests. Takeaway: let the server speak when it has something to say.
+In real life: the data link layer is carried out by network cards and switches that you can touch. Its rules live in the IEEE standards, and its tables live in the memory of each switch [1]. This is both hardware and software.
+A cable or a radio only carries signals. That is, a long row of bits arrives, and the receiver has to work out where a message starts and who it is for.
+On a shared network many machines receive the same signals. For example, without an address every machine would have to treat every message as its own. In other words, delivery needs a name on each message.
+Signals can also be damaged. A burst of electrical noise can flip a bit. By this I mean that the receiver needs a way to notice damage before it trusts the data.
+A larger office brings two more problems. Everyone hears every announcement, and a second cable added for safety can make messages circle for ever.
+The data link layer solves these problems for one local network. ==The data link layer moves a frame to the next device on the same local network.== That is, it handles one hop, and higher layers handle the whole journey.
+@cols d1 | Raw bits or framed delivery
+  Raw bits: no start or end; no owner; damage goes unseen
+  Frames: clear start and length; destination address; check value
+  how: Compare the rows of the two columns.
+  desc: The left column is what a wire gives you. The right column is what the link layer adds. First, a frame has borders. Second, it names a destination. Third, it carries a check value. Without it: a machine could not tell which bits are its message. Takeaway: framing turns bits into deliveries.
+The most common link technology on wired local networks is Ethernet. In other words, when people say "plug in the network cable", they usually mean Ethernet.
 ## 2
-Think about waiting for a parcel at home. That is, there are several ways to learn that it arrived.
-First, you can walk to the gate every five minutes and look. This is short polling, asking on a timer.
-Second, you can stand at the gate until the courier comes, then go back and stand again. This is long polling.
-Third, the courier can ring your bell whenever something arrives, while you never talk back through it. This is Server-Sent Events.
-Fourth, you can keep a phone call open with the courier, where both of you speak at any moment. This is a WebSocket.
-In other words, the four methods differ in who speaks and how long the line stays open.
-@flow d2 | Four ways to wait for a parcel
-  Look every few minutes > Wait at the gate > Ring the bell > Keep a call open
-  how: Read from left to right, from most walking to least.
-  desc: Looking again and again is short polling. Waiting at the gate is long polling. The bell is Server-Sent Events. The open call is a WebSocket. First, each step wastes less effort than the one before. Without it: you would choose a heavy tool for a light job. Takeaway: match the method to who needs to speak.
-The analogy stops at one point. That is, a server may hold hundreds of thousands of these lines at once, which no courier could do.
+Think of post inside one large office building. That is, the letters never leave the building.
+First, every desk has a unique desk number. This is like the MAC address of a network card.
+Second, each letter goes in an envelope that shows the sender's desk and the receiver's desk. In other words, the envelope is the frame header.
+Third, a mail clerk learns which desk is on which floor by looking at who sends letters. This is the switch learning.
+Fourth, an announcement to "everyone" is copied to all desks. This is a broadcast.
+Finally, the company splits the building so that the finance floor's announcements never reach the warehouse, although both use the same clerk. That is, one physical building behaves like two, which is what a VLAN does.
+@seq d2 | An office clerk learns where desks are
+  actors: Desk A; Clerk; Desk B
+  0>1 letter for desk B
+  1>2 clerk shows it to all desks
+  2>1 reply from desk B
+  1>0 reply taken only to desk A
+  how: Read from top to bottom and notice when the clerk stops asking everyone.
+  desc: Desk A sends a letter for B. The clerk does not yet know where B is and shows it around. B replies, so the clerk now knows its place. The clerk already knows A and takes the reply straight there. First, learning uses the sender's number. Without it: every letter would go to everyone. Takeaway: a switch learns from the source.
+Where the analogy stops: a clerk can guess a badly written number, while a switch cannot. In other words, one wrong digit means a different machine or none.
 ## 3
-Learn these words first, since every later step uses them [1] [2]. That is, they are the vocabulary of open connections.
-|Word|Plain meaning|Small example|
-|Push|The server sends without being asked again|A new chat message appears|
-|Polling|The client asks on a timer|Asking every two seconds|
-|Full duplex|Both sides can send at the same time|A phone call|
-|Frame|A small labelled packet of data on an open line|One chat message|
-|Heartbeat|A tiny message that proves the line is alive|A ping every 30 seconds|
-|Backpressure|Slowing a sender because the receiver is slow|A full queue refuses more|
-A stateless server keeps nothing about you between requests. In other words, any copy of the server can answer the next one.
-A stateful server remembers something, here your open connection. For example, only the server that holds your socket (the open end of your connection) can write to it.
+Learn these words first, since each one appears in every link layer diagram [2]. That is, they are the alphabet of this topic.
+|Word|Plain meaning|Example|
+|Frame|A message with link header and check|Ethernet frame|
+|MAC address|48-bit hardware address|3c:22:fb:12:34:56|
+|Switch|Forwards frames by MAC|An office switch|
+|Broadcast|A frame for everyone nearby|ff:ff:ff:ff:ff:ff|
+|Broadcast domain|All devices a broadcast reaches|One VLAN|
+|VLAN|A virtual separate LAN on shared gear|Guests VLAN|
+|Trunk|One link carrying many VLANs|Switch to switch|
+|STP|Protocol that blocks loops|Spanning Tree Protocol|
+|MTU|Largest payload in one frame|1500 bytes on standard Ethernet|
+|LLC|Logical Link Control, the upper half of layer 2, handling error and flow control|Inside one LAN|
+|MAC sublayer|Media Access Control, the lower half, handling addresses and access to the wire or air|MAC addresses, CSMA|
+|Flooding|Sending a frame out of every port except the one it came in on|Unknown destination|
+|Half duplex|Send and receive, but not at the same time|A hub port|
+|Full duplex|Send and receive at the same time on separate channels|A modern switch port|
+|CSMA/CA|Carrier sense with collision avoidance: wait and try to avoid a crash|Wi-Fi|
+|Jam signal|A burst that tells everyone a collision happened|CSMA/CD|
+|Broadcast storm|So many broadcasts that real traffic cannot get through|A faulty device or a loop|
+|Tag|A small label added to a frame with its VLAN number (802.1Q)|On a trunk|
+|Injector|A box that adds power to a network cable|For a camera on a plain switch|
+|CRC|Cyclic redundancy check, the sum used to notice damage|At the end of a frame|
+A bit is the smallest piece of data, a 0 or a 1. A byte is eight bits. That is, a 48-bit address is six bytes long.
+Hexadecimal is a way of writing numbers with 16 symbols, 0 to 9 and a to f. For example, two hex digits write one byte.
 ## 4
-Official definition of WebSocket Protocol (RFC 6455, abstract): "The WebSocket Protocol enables two-way communication between a client running untrusted code in a controlled environment to a remote host that has opted-in to communications from that code." [6]
-That is, both sides can send, and the server must first agree to talk. The controlled environment is usually a web browser.
-In simple words: a phone call instead of a series of letters.
-Official definition of server-sent events (WHATWG HTML standard, section 9.2): "To enable servers to push data to web pages over HTTP or using dedicated server-push protocols, this specification introduces the EventSource interface." [7]
-That is, the page opens an EventSource, and the server can then push data to it.
-In simple words: a news ticker the server keeps feeding.
-Official definition of gRPC (grpc.io, Introduction to gRPC (official documentation)): "In gRPC, a client application can directly call a method on a server application on a different machine as if it were a local object, making it easier for you to create distributed applications and services." [8]
-That is, calling a function on another machine looks in your code like calling one of your own.
-In simple words: asking a colleague in another building as if they sat next to you.
-In real life: the open connection is a small block of memory and an open network socket inside a server program [1].
-Why this matters so much: the choice of transport decides how many users one server can hold, and how you scale beyond one server.
-First, long polling uses ordinary HTTP. The client asks, and the server holds the question until it has an answer or a time limit passes. Then the client asks again. It works almost everywhere, but every message pays for a new request.
-Second, Server-Sent Events, or SSE, keeps one HTTP response open and writes text events into it. It flows one way, from server to client. The browser reconnects by itself and can say which event it saw last [2].
-Third, a WebSocket begins as an HTTP request that asks to upgrade. The server answers with status 101, and the same connection then carries small frames in both directions. ==A WebSocket lets both sides send at any time with very little extra data per message.== That is, the long HTTP headers are sent only once [1].
-Fourth, gRPC streaming runs over HTTP/2. Programs exchange compact binary messages on one stream inside a shared connection. It suits service-to-service traffic. A browser cannot use it directly and needs a translating proxy [3].
-The deeper change is about state. A normal web server can forget you after each reply. A real-time server must remember every open line until it closes. That memory is why adding servers is harder here.
-It also means that the network in between matters. Home routers and load balancers close lines that stay silent. ==An idle connection needs a heartbeat, or some device on the path will quietly drop it.== That is, silence looks like death to the network.
-What this is NOT: a WebSocket is not a message store. If your phone is offline, nothing is kept for you. A database or queue must hold missed messages until you return.
-* Use Server-Sent Events for one-way news, WebSockets for two-way talk, and gRPC streams between your own services.
-@seq d3 | From an HTTP request to an open WebSocket
-  actors: Browser; Server
-  0>1 GET with Upgrade: websocket
-  1>0 101 Switching Protocols
-  0>1 message frame
-  1>0 message frame
-  how: Read from top to bottom.
-  desc: The browser asks to change protocols. The server agrees with status 101. After that, both send frames. First, the upgrade happens only once. Without it: the connection would stay plain request and reply. Takeaway: a WebSocket starts life as HTTP.
+Official definition of data link layer (RFC 1208, glossary entry "Data Link Layer"): "The OSI layer that is responsible for data transfer across a single physical connection, or series of bridged connections, between two Network entities." [10]
+That is, its reach is one link, or several links joined by bridges. Going further is the work of the network layer above.
+In simple words: the delivery inside one neighbourhood.
+Official definition of MAC address (RFC 1983, glossary entry "MAC address"): "The hardware address of a device connected to a shared media." [11]
+That is, the address belongs to the hardware, and it is used where several devices share the same medium.
+In simple words: the name tag of one network card.
+Official definition of virtual local area network (VLAN) (NIST CSRC glossary, from NIST SP 1800-15): "A broadcast domain that is partitioned and isolated within a network at the data link layer." [12]
+That is, a broadcast domain is the group of devices that hear each other's broadcasts, and a VLAN cuts one network into separate groups of that kind.
+In simple words: separate rooms built inside one hall with the same switches.
+Definition of Spanning Tree Protocol (STP) (Wikipedia, Spanning Tree Protocol): "The Spanning Tree Protocol (STP) is a network protocol that builds a loop-free logical topology for Ethernet networks." [13]
+That is, switches agree on which links to use, so that no frame can travel in a circle.
+In simple words: closing a few roads on the map so that nobody drives round and round.
+In real life: a MAC address is stored in the network card and can often be overridden by software. A frame exists only briefly, as signals on a cable or radio, and in the buffers of cards and switches [3].
+Why this matters so much: every request in your system crosses at least one local network. Inside a data centre, servers talk to each other over switches, so a loop or a full table can stop a whole service. That is, a fault at this level looks like everything failing together.
+==A switch forwards by destination MAC address.== ==It learns by source MAC address.== In other words, it reads who the frame is from to update its table, and who it is for to choose a port.
+An Ethernet frame has a fixed layout [3]. First comes a preamble, a repeating pattern that lets the receiver get in step. Then the destination MAC address, the source MAC address, a type field, the payload and a frame check sequence.
+First, the destination address comes early so that a device can decide quickly whether it cares.
+Second, the type field says what the payload is. For example, one value means IPv4, another means ARP and another means IPv6.
+Third, the payload is normally between 46 and 1500 bytes. Shorter data is padded with extra bytes. That is, there is a minimum frame size as well as a maximum.
+Fourth, the frame check sequence is a number computed from the frame using a cyclic redundancy check (CRC). The receiver computes it again. ==If the two values differ, the frame is silently dropped.== Ethernet does not ask for it again; a higher layer such as TCP handles that.
+A MAC address has two halves in the usual scheme. The first three bytes identify the maker, and the last three are given by that maker [4]. Some addresses are set locally, and many phones now use a random one on each Wi-Fi network for privacy.
+To send an IP packet locally, a machine must know the MAC address of the next hop. It asks with ARP (Address Resolution Protocol): "who has this IP address?" The owner replies with its MAC address [5].
+What this is NOT: a MAC address is not an IP address, and it does not travel across the Internet. A VLAN is not encryption; it separates traffic, but does not hide it from someone who controls the switch.
+@layers d3 | Parts of an Ethernet frame
+  Header: preamble; destination MAC; source MAC; type
+  Body: payload 46 to 1500 bytes
+  Trailer: frame check sequence
+  how: Read the rows from top to bottom in the order the bytes are sent.
+  desc: The top row is the header. It starts with the preamble and names the two addresses and the type. The middle row is the payload. The bottom row is the check value. First, addresses come before data. Without it: a device would read the whole frame before knowing if it cares. Takeaway: header, payload, check.
+* A frame is for one hop: its MAC addresses change at each router, while the IP addresses usually stay.
+The layer has two halves [14]. The upper half, LLC (Logical Link Control), looks after error control and flow control inside the local network. The lower half, MAC (Media Access Control), looks after physical addresses and access to the medium.
+That is, LLC cares whether the data arrived well and at a pace the receiver can take. MAC cares who it is for and whose turn it is to send. The transport layer also controls errors and flow, but end to end across networks.
+@layers k00a | The two halves of the data link layer
+  Layer 3 above: IP packets
+  LLC: error control; flow control
+  MAC: MAC addresses; media access with CSMA/CD or CSMA/CA
+  Layer 1 below: bits as signals
+  how: Read the rows from top to bottom, from the packet down to the wire.
+  desc: A packet arrives from above. LLC handles errors and pace. MAC handles the address and the turn to send. Layer 1 sends the bits. First, data goes down when sending and up when receiving. Without it: one layer would hide two separate jobs. Takeaway: LLC checks, MAC addresses.
 ## 5
-We grow one chat service from a single machine to many. That is, each stage appears because the one before it broke.
-Stage 1: ten users, one server, and the page asks for new messages every few seconds. It is simple and good enough.
-Stage 2: a few thousand users. Empty replies now dominate the load, so the service switches to long polling.
-Stage 3: people type constantly, so each message would need a new request. The service moves to WebSockets.
-@flow d4 | Stages 1 to 3 on one server
-  Poll on a timer > Hold the request > Keep a WebSocket
-  how: Read from left to right.
-  desc: First the client asks on a timer. Then the server holds the question. Finally one line stays open. First, each stage removes some waste. Without it: the server spends most of its time saying nothing. Takeaway: change the transport when the waste hurts.
-Stage 4: one server is full, so a second one joins behind a load balancer (the front server that shares out connections).
-Now a new problem appears. Alice is connected to server 1 and Bob to server 2. Server 1 has no way to write into Bob's socket.
-Stage 5: the servers share a publish and subscribe channel, for example Redis [4]. One server publishes, and the server holding Bob's line delivers.
-@seq d5 | Stages 4 and 5, two servers joined by a channel
-  actors: Alice; Server 1; Channel; Server 2; Bob
-  0>1 hello Bob
-  1>2 publish for Bob
-  2>3 deliver event
-  3>4 hello Bob
-  how: Read from top to bottom, following the message to the right.
-  desc: Alice sends to her own server. That server publishes to the shared channel. Bob's server receives it and writes to Bob. First, the servers never need each other's sockets. Without it: users on different servers could not talk. Takeaway: a shared channel joins stateful servers.
+We now grow one office network and meet each problem in turn. That is, every feature of this layer exists for a reason.
+Stage 1: two machines on one cable. A frame with an address and a check value is enough.
+Stage 2: many machines join a switch. The switch learns addresses and sends each frame to one port, so conversations no longer collide.
+@flow d4 | Stages 1 and 2, from a cable to a learning switch
+  Two machines: frame and check > Add a switch > Switch learns addresses > Frames go to one port
+  how: Follow from left to right.
+  desc: The first box is a simple link. The second adds a switch. The third shows it learning. The fourth shows the result. First, learning needs no configuration. Without it: every frame would reach every port. Takeaway: a switch turns a shared room into private lines.
+Stage 3: the company grows and broadcasts from hundreds of machines disturb everyone, and guests can see internal machines. We split the switch into VLANs, so each group has its own broadcast domain.
+Stage 4: VLANs exist on two switches. One cable between them must carry all of them, so each frame gets a small tag saying which VLAN it belongs to. This link is a trunk.
+Stage 5: someone adds a second cable between switches for safety. A broadcast now circles for ever. Spanning Tree Protocol blocks one path until it is needed [6].
+@flow d5 | Stages 3 to 5, splitting, trunking and loop protection
+  Too much broadcast: add VLANs > Two switches: add trunk tag > Second cable: loop > STP blocks one path
+  how: Read left to right; each box answers the problem before it.
+  desc: VLANs shrink the broadcast area. A trunk carries several VLANs on one cable. A spare cable creates a loop. Spanning Tree blocks a link to break the loop. First, growth creates each need. Without it: the network would drown in copies. Takeaway: separate, tag and remove loops.
+In other words, this whole layer is a set of answers to the growth of one room into a building.
 ## 6
-Transport choice sits in the architecture layer. That is, it shapes load balancers, server code and message storage.
-|Design level|What matters|Example question|
-|Requirements|How fresh and how many|Must news arrive within one second?|
-|High-level design|Gateway and shared channel|How do two servers reach each other?|
-|Application architecture (current focus)|Transport and message format|One way or two way?|
-|Low-level design|Timeouts, queues, heartbeats|How large may one queue grow?|
-A load balancer must be told to keep these connections. For example, many proxies close a silent connection after about one minute by default.
-It must also pass the upgrade headers through. Without that step, the WebSocket handshake fails at the front door.
-Decide these points before writing code. For example, a chat that must reach offline users needs storage from the first day.
+The link layer shows up in design at specific places. That is, you decide it mostly when you plan networks inside a site or cloud.
+|Design level|What you decide|Example question|
+|Requirements|Separation and uptime|Must guests be isolated?|
+|High-level design (current focus)|Zones, VLANs, redundancy|Which segment holds databases?|
+|Application architecture|Which services share a segment|Do services rely on broadcast discovery?|
+|Low-level design|MTU, tagging, loop protection|Which ports are trunks?|
+In public clouds you normally do not manage switches. The provider builds virtual networks, and many forms of broadcast are not supported there.
+For example, software that finds its peers by broadcasting on an office network may find nobody after a move to the cloud. In other words, know which assumptions are about the local link.
 ## 7
-These are the building blocks of a real-time system [1] [4]. That is, you can find them in almost any chat or live feed.
-|Part|What it does|Example|If it fails|
-|Gateway or load balancer|Accepts and keeps connections|A reverse proxy|No one can connect|
-|Connection server|Holds the open sockets|A chat server|Its users disconnect|
-|Registry|Records who is where|User to server table|Messages go astray|
-|Shared channel|Passes events between servers|Publish and subscribe|Cross-server delivery stops|
-|Message store|Keeps history|A database|Offline users lose messages|
-Each connection costs memory even when quiet. For example, a hundred thousand open lines need planning for both memory and the operating system limit on open files.
-The registry may be a simple table or may be implied by subscriptions. In other words, each server subscribes only for the users it holds.
-@photo p1 | A real network switch, one stop that open connections pass through
-  switch
-  how: Count the cables and imagine each carrying long lived traffic.
-  desc: A live connection stays open across boxes like this for minutes or hours. First, every device on the way must keep allowing it. Without it: the server could not push new data. Takeaway: long connections need the whole path to agree.
-@star d6 | The parts around one connection server
-  center: Connection server
-  leaves: Load balancer; User sockets; Shared channel; Message store; Heartbeat timer
-  how: Start in the middle and read each neighbour.
-  desc: The server takes connections from the load balancer and holds user sockets. It talks to the shared channel and the store, and runs a heartbeat timer. First, only the sockets are tied to this machine. Without it: users could not be reached. Takeaway: keep the lasting data outside the connection server.
-## 8
-Follow one message across the whole system. That is, watch who does what, in order.
-Step 1: Alice and Bob each open a secure WebSocket through the load balancer, landing on different servers [1].
-Step 2: each server subscribes to the channel for its own users.
-Step 3: Alice sends a message, and her server saves it first.
-Step 4: the server publishes the message on Bob's channel.
-Step 5: Bob's server receives it and writes it to Bob's socket. Bob's app confirms receipt.
-==Save the message before you send it on.== By this I mean that a crash after sending can then never erase history.
-If Bob is offline, step 5 finds no socket. When he returns, his app asks for everything after the last message number it saw.
-@seq d7 | Save, publish, deliver and confirm
-  actors: Alice; Server 1; Store; Bob
-  0>1 send message
-  1>2 save message
-  1>3 deliver through channel
-  3>1 confirm received
+Here are the seventeen parts of this layer in one table [2]. That is, one look gives you the map before the details.
+|Part|What it is, in one full line|If it is missing or fails|
+|Ethernet frame|The package that carries a packet across one link|Bits have no start and no owner|
+|MAC address|The hardware address of one network interface|Nothing can be addressed locally|
+|MAC address table|The switch's list of which address is on which port|Every frame is flooded|
+|ARP|The question that finds a MAC address for an IP address|The frame cannot be addressed|
+|Collision domain|The area in which signals can crash|You cannot explain slow shared links|
+|Broadcast domain|Everyone who hears a message sent to all|You cannot predict who is disturbed|
+|CSMA/CD|The listen, send and back-off rules for a shared wire|Collisions repeat without end|
+|Unmanaged switch|A switch you only plug in|Small networks need an expert|
+|Managed switch|A switch you configure and watch|No VLANs and no control|
+|VLAN|One switch split into separate logical networks|Every group shares one network|
+|Access port|A port in one VLAN that faces a device|Devices would choose their own network|
+|Trunk port|A port that carries many VLANs between switches|One cable per VLAN is needed|
+|Native VLAN|The VLAN for frames that arrive untagged on a trunk|Untagged frames have no home|
+|Layer 3 switch|A switch that can also route between VLANs|VLANs need a separate router|
+|Port mirroring|Copying traffic to a monitoring port|You cannot see other machines' traffic|
+|Power over Ethernet|Power and data on one network cable|Each device needs its own power socket|
+|Spanning Tree Protocol|The agreement that blocks loops|A spare cable can freeze the network|
+Now come the parts one by one. That is, each gets the same order: job, how it works, where you meet it, an example and what happens without it.
+### Ethernet frame
+Definition of Ethernet frame (Wikipedia, "Ethernet frame"): "In computer networking, an Ethernet frame is a data link layer protocol data unit and uses the underlying Ethernet physical layer transport mechanisms." [15]
+That is, a frame is the package the data link layer builds, and the physical layer carries it as signals. A protocol data unit is simply one package of one layer.
+In simple words: the envelope for one hop.
+Its job: it wraps a packet with a destination address, a source address, a type and a check value, so that one local delivery can happen.
+How it works: the sender writes the header, adds the payload and computes the check value. The receiver computes it again and drops the frame if the two differ.
+Where you meet it: on every Ethernet cable and switch port. A network analyser shows frames one by one.
+Example: your laptop sends a web request. The IP packet sits inside a frame addressed to your router, not to the web server.
+Without it: bits would arrive with no start, no owner and no way to notice damage.
+No real-world object: a frame is a pattern of signals, not an object you can photograph.
+@layers k01a | The fields of an Ethernet frame
+  Header: preamble; destination MAC; source MAC; type
+  Body: payload of 46 to 1500 bytes
+  Trailer: frame check sequence
+  how: Read the rows from top to bottom, in the order the bytes are sent.
+  desc: The header carries the two addresses and the type. The body carries the packet. The trailer carries the check value. First, addresses come first, so a device can decide quickly. Without it: the whole frame would be read before anyone knew whose it is. Takeaway: header, body, check.
+@down k01b | How a packet becomes a frame
+  IP packet from layer 3 > Add destination and source MAC > Add type > Add check value > Send as bits
+  how: Follow the numbered arrows from the packet to the bits.
+  desc: The network layer hands down a packet. The data link layer adds the addresses, the type and the check value. Layer 1 sends the result. First, each layer wraps the one above. Without it: the packet could not cross the cable. Takeaway: a frame is a packet with a local wrapper.
+@flow k01c | Checking a frame on arrival
+  Frame arrives > Compute check again > Same value? > Keep it, or drop it silently
+  how: Follow from left to right.
+  desc: The receiver reads the frame and computes the check value again. A match means the frame is kept. A mismatch means it is dropped with no message. First, Ethernet does not resend. Without it: damaged data would pass as good. Takeaway: the check finds damage, and TCP repairs the loss.
+### MAC address
+Official definition of MAC address (RFC 1983, glossary entry "MAC address"): "The hardware address of a device connected to a shared media." [11]
+That is, the address belongs to the network card, and it is used where several devices share one medium.
+In simple words: the name tag of one network card.
+Its job: it names one network interface, so that a frame can be meant for one device among many.
+How it works: it is 48 bits, written as six pairs of hexadecimal digits. The first three bytes name the maker and the last three are given by that maker [4].
+Where you meet it: on the card itself, in the switch's table and in your computer's network settings.
+Example: 3c:22:fb:12:34:56 is one address. ff:ff:ff:ff:ff:ff is the broadcast address, which every device accepts.
+Without it: a switch would not know which port to use, and every frame would go to everyone.
+@photo k02p | The MAC address lives on this card
+  nic
+  how: Find the chips on the board that hold the card's identity.
+  desc: This card was given a MAC address at the factory. First, it puts that address into every frame it sends. Second, it accepts frames addressed to it. Without it: the card would have no identity on the local network. Takeaway: the address belongs to an interface, not to a person.
+@cols k02a | The two halves of a MAC address
+  Maker part: first three bytes; 3c:22:fb; same for one maker
+  Device part: last three bytes; 12:34:56; given by the maker
+  how: Compare the two columns.
+  desc: The left column names the company. The right column names one card from that company. First, the halves together make the address unique. Without it: two makers could hand out the same address. Takeaway: half says who made it, half says which one.
+@flow k02b | A MAC address only travels one hop
+  Laptop MAC > Router strips the frame > New frame, router MAC > Next device
+  how: Follow from left to right.
+  desc: The laptop's address is in the first frame only. The router removes that frame and builds a new one with its own address. First, IP addresses usually stay, while MAC addresses change. Without it: every website would need your card's address. Takeaway: a MAC address never crosses a router.
+### MAC address table
+Definition of forwarding information base (Wikipedia, "Forwarding information base"): "It is a dynamic table that maps MAC addresses to ports." [16]
+That is, the switch keeps a list saying which address is reached through which socket. The same list is often called the CAM table, after the fast memory that holds it.
+In simple words: the switch's address book.
+Its job: it lets the switch send each frame out of one port instead of all of them.
+How it works: when a frame arrives, the switch writes down the source address and the port. It then looks up the destination. An unknown destination is flooded, which means sent out of every other port.
+Where you meet it: inside every switch. A managed switch can show it and can hold static entries typed by an administrator.
+Example: the course starts with an empty table. Computer A on port 1 sends to computer B. The switch notes AAA on port 1, floods, and B replies, so BBB is noted on port 2.
+Without it: the switch would behave like a hub and repeat every frame everywhere.
+No real-world object: the table is data in a switch's memory, not an object.
+@seq k03a | Learning A and B
+  actors: Computer A; Switch; Computer B and C
+  0>1 frame from AAA to BBB
+  1>2 BBB unknown: flood
+  2>1 B replies, source BBB
+  1>0 delivered to port 1 only
   how: Read from top to bottom.
-  desc: The message is saved before it travels on. It then reaches Bob through his own server, which is left out to keep the picture small. Bob confirms. First, saving comes first. Without it: a crash would lose the message for good. Takeaway: store, then send.
+  desc: A sends a frame. The switch notes AAA on port 1 and does not know BBB, so it floods. C ignores the frame and B replies. The switch notes BBB and sends the reply only to A. First, learning uses the source. Without it: every frame would be flooded. Takeaway: one reply is enough to learn.
+@cols k03b | The table before and after
+  Before: port 1 empty; port 2 empty; port 3 empty
+  After: port 1 AAA; port 2 BBB; port 3 not yet heard
+  how: Compare the two columns.
+  desc: At first the switch knows nothing. After two frames it knows where A and B are. C has not spoken, so its address is still unknown. First, the table fills only from frames that arrive. Without it: the switch could not choose a port. Takeaway: silent devices are not learned.
+@flow k03c | After a switch restarts
+  Switch loses power > Table is empty > Computers still remember addresses > Frames flood until relearned
+  how: Follow from left to right.
+  desc: The computers keep addresses in their own cache, but the switch forgets. It floods the first frames and learns again. First, the two memories are separate. Without it: you could not explain a short burst of flooding. Takeaway: a restarted switch learns from scratch.
+### ARP
+Definition of Address Resolution Protocol (Wikipedia, "Address Resolution Protocol"): "The Address Resolution Protocol (ARP) is a communication protocol for discovering the link layer address, such as a MAC address, associated with an internet layer address, typically an IPv4 address." [17]
+That is, ARP turns the question “who has this IP address?” into a MAC address that a frame can use.
+In simple words: shouting a name in the room and hearing who answers.
+Its job: it finds the MAC address of the next device before a frame can be built.
+How it works: the sender broadcasts a request. Every device hears it, and only the owner of the IP address replies with its MAC address. The answer is kept in the ARP cache for a while [5].
+Where you meet it: on every local IPv4 network. The command arp -a shows the cache on your computer.
+Example: your laptop needs its router at 192.168.1.1. It asks everyone, the router answers, and the laptop can now send its frame.
+Without it: a computer would know where to send by IP but could not fill in the destination MAC address.
+No real-world object: ARP is a set of messages, not an object.
+@seq k04a | An ARP question and answer
+  actors: Laptop; Everyone else; Router
+  0>1 who has 192.168.1.1?
+  0>2 who has 192.168.1.1?
+  2>0 it is me, here is my MAC
+  how: Read from top to bottom.
+  desc: The request goes to everyone. The other devices ignore it. The router replies to the laptop alone. First, the question is a broadcast and the answer is not. Without it: the laptop could not address the frame. Takeaway: ask everyone, hear one.
+@down k04b | Using the ARP cache
+  Need a MAC address > Look in the ARP cache > Missing: broadcast a request > Store the answer
+  how: Follow the numbered arrows from the need to the stored answer.
+  desc: The computer first checks its own list. It asks the network only when the entry is missing. The answer is stored for later frames. First, the cache saves traffic. Without it: every frame would need a broadcast. Takeaway: ask once, then remember.
+@cols k04c | Two lists that are often confused
+  ARP cache: on a computer; IP to MAC; finds the next device
+  MAC address table: on a switch; MAC to port; finds the socket
+  how: Compare the two columns.
+  desc: The ARP cache lives on your computer. The MAC address table lives on the switch. Each answers a different question. First, one maps names to names and the other names to sockets. Without it: faults would be searched in the wrong box. Takeaway: computer asks who, switch asks where.
+### Collision domain
+Definition of collision domain (Wikipedia, "Collision domain"): "A collision domain is a network segment (connected by a shared medium or through repeaters) where simultaneous data transmissions collide with one another as a result of more than one device attempting to send a packet on the network segment at the same time." [18]
+That is, it is the group of devices whose signals can crash into each other.
+In simple words: one shared table where two people talking at once are both lost.
+Its job: it tells you how far one collision can reach, so you know how much a device must share.
+How it works: a hub makes one large collision domain. A switch in half duplex makes one per port. Full duplex has separate send and receive channels, so no collisions happen.
+Where you meet it: behind hubs, on half-duplex ports and on Wi-Fi radio.
+Example: four computers on a hub form one collision domain. The same four on a half-duplex switch form four.
+Without it: you could not explain why a hub slows a busy office.
+No real-world object: a collision domain is an area of the network, not an object.
+@star k05a | One collision domain around a hub
+  centre: Hub
+  leaves: Computer 1; Computer 2; Computer 3; Computer 4
+  how: Look at the hub and its four links as one single area.
+  desc: Anything one computer sends is repeated to all the others. First, two senders at once always collide. Second, adding computers makes it worse. Without it: you would not see why hubs do not scale. Takeaway: a hub is one collision domain.
+@cols k05b | Hub, half duplex and full duplex
+  Hub: one domain for everyone; collisions common
+  Switch, half duplex: one domain per port; collisions on one link only
+  Switch, full duplex: separate send and receive; no collisions
+  how: Compare the three columns from left to right.
+  desc: Each step shrinks the problem. The hub shares everything. The half-duplex switch limits it to one link. Full duplex removes it. First, smaller domains mean better speed. Without it: upgrades would be guesswork. Takeaway: full duplex ends collisions.
+@flow k05c | One wire or two channels
+  Half duplex: one shared path > Send and receive at once > Collision
+  Full duplex: two channels > Send and receive at once > No collision
+  how: Read each chain from left to right.
+  desc: With one path, traffic in both directions crashes. With two channels, each direction has its own room. First, full duplex also raises speed. Without it: a link could talk or listen, never both. Takeaway: separate channels remove collisions.
+### Broadcast domain
+Definition of broadcast domain (Wikipedia, "Broadcast domain"): "A broadcast domain is a logical division of a computer network, in which all nodes can reach each other by broadcast at the data link layer." [19]
+That is, it is every device that hears a message addressed to everyone.
+In simple words: the area within which a shout is heard.
+Its job: it sets how far broadcasts travel, and therefore how many devices they disturb.
+How it works: hubs and switches forward a broadcast to every port. A router does not forward it. ARP and DHCP (which hands out IP addresses) both use broadcasts.
+Where you meet it: on each local network, and on each VLAN inside a switch.
+Example: the course's author had a faulty docking station that sent ARP requests without stopping. It took the whole home office network down until it was switched off [14].
+Without it: you could not predict who is affected when one device floods the network.
+No real-world object: a broadcast domain is an area of the network, not an object.
+@flow k06a | A router ends the broadcast domain
+  LAN 1: broadcast > Switch copies to all > Router receives it > Not forwarded to LAN 2
+  how: Follow from left to right.
+  desc: The switch spreads the broadcast through LAN 1. The router reads it and keeps it there. First, each router port starts a new broadcast domain. Without it: one broadcast would cross the whole Internet. Takeaway: routers do not forward broadcasts.
+@cols k06b | Two kinds of domain
+  Collision domain: who can crash; split by each switch port
+  Broadcast domain: who hears a shout; split by routers and VLANs
+  how: Compare the two columns.
+  desc: The two ideas sound alike but differ. A switch splits collisions yet keeps one broadcast domain. First, only a router or a VLAN divides broadcasts. Without it: you would buy a switch to stop broadcasts and fail. Takeaway: ports split collisions, routers split broadcasts.
+@flow k06c | A broadcast storm
+  One faulty device > Endless broadcasts > Every device must read them > Network stops
+  how: Follow from left to right.
+  desc: A broadcast storm is a flood of broadcasts that leaves no room for real traffic. Every device spends time reading them. First, they cost every machine, not only one. Without it: a sudden total outage looks mysterious. Takeaway: find the noisy device and unplug it.
+### CSMA/CD
+Definition of CSMA/CD (Wikipedia, "Carrier-sense multiple access with collision detection"): "Carrier-sense multiple access with collision detection (CSMA/CD) is a medium access control (MAC) method used most notably in early Ethernet technology for local area networking." [20]
+That is, it is the set of manners that machines follow when they share one wire.
+In simple words: listen, speak, and stop if someone else speaks too.
+Its job: it lets hubs and half-duplex links share one path while keeping collisions low.
+How it works: listen first and wait until the line is free. Send frame by frame while watching. On a collision, send a jam signal so that everyone knows, wait a random back-off time and try again.
+Where you meet it: only on half-duplex links and hubs. It is switched off on full-duplex links, where collisions cannot happen.
+Example: two computers send together. Both stop, each waits a different random time, and one of them gets in first.
+Without it: shared cables would fill with damaged frames that collide again and again.
+@photo k07p | A tap on an early shared Ethernet cable
+  coaxtap
+  how: Look for the thick yellow cable passing through the grey box.
+  desc: This box clamps onto one shared cable. First, every machine tapped the same wire. Second, so each had to listen before sending. Without it: the sharing rule would have no reason to exist. Takeaway: CSMA/CD was made for a shared cable.
+@down k07a | The CSMA/CD steps
+  Listen to the line > Busy: wait > Free: send and keep listening > Collision: jam signal > Random back-off, then retry
+  how: Follow the numbered arrows from listening to retrying.
+  desc: The sender listens, sends when the line is free and watches for a crash. After a jam signal it waits a random time. The cycle repeats until all frames are sent. First, randomness stops the same pair colliding again. Without it: they would retry together for ever. Takeaway: listen, send, detect, back off.
+@cols k07b | Wired and wireless manners
+  CSMA/CD: wired half duplex; detects a collision; then backs off
+  CSMA/CA: Wi-Fi; avoids a collision; waits before sending
+  how: Compare the two columns.
+  desc: CD stands for collision detection and CA for collision avoidance. A radio cannot easily hear a crash while it sends, so Wi-Fi tries to avoid one. First, both start by listening. Without it: the two names would blur together. Takeaway: wired detects, wireless avoids.
+### Unmanaged switch
+Definition of network switch (Wikipedia, "Network switch"): "A network switch (also called switching hub, bridging hub, Ethernet switch, and—by the IEEE—MAC bridge) is networking hardware that connects devices on a computer network by using packet switching to receive and forward data to the destination device." [21]
+That is, an unmanaged one does exactly this and offers nothing to set.
+In simple words: a switch you only plug in.
+Its job: it connects devices in a home or small office with no work from anyone.
+How it works: it learns MAC addresses by itself and forwards frames. It has no settings screen and cannot make VLANs.
+Where you meet it: in ordinary shops and online stores, sold as a consumer grade product.
+Example: you unbox a five-port switch, plug in power and three computers, and they can talk.
+Without it: a small office would need an expert just to join a few computers.
+@photo k08p | A five-port unmanaged switch
+  unmanaged
+  how: Find the five sockets and the separate power adapter.
+  desc: This small box needs only power and cables. First, there is no screen to configure. Second, it learns addresses on its own. Without it: small networks would be harder to build. Takeaway: plug it in and it works.
+@flow k08a | Setting up an unmanaged switch
+  Unbox > Plug in power > Plug in devices > Working
+  how: Follow from left to right.
+  desc: There are no settings in this path. The switch starts learning as soon as frames arrive. First, simplicity is the point. Without it: every purchase would need setup. Takeaway: nothing to configure.
+@cols k08b | What it can and cannot do
+  It can: learn addresses; forward frames; run full duplex
+  It cannot: make VLANs; mirror a port; be watched from afar
+  how: Compare the two columns.
+  desc: The left column is what you get. The right column needs a managed switch. First, the missing features are why it is cheap. Without it: you might expect VLANs from a home switch. Takeaway: cheap means fixed.
+### Managed switch
+Definition of managed switch (the course, lecture "Managed versus Unmanaged Switches"): "a business grade or an enterprise grade switch" [14]
+That is, it is a switch that a network administrator sets up and watches.
+In simple words: a switch with a control panel.
+Its job: it gives an organisation control over its ports, its traffic and its separation.
+How it works: you log in, typically from a command line over SSH or the older Telnet. You can set static MAC entries, half or full duplex per port, VLANs and port mirroring, and watch it with SNMP (a protocol for monitoring devices).
+Where you meet it: in company wiring rooms and data centres. It needs expertise and costs much more.
+Example: an old machine works only in half duplex. The administrator sets that one port to half duplex and leaves the rest in full.
+Without it: a company could not separate departments or see what its switches are doing.
+@photo k09p | A managed rack switch with its lid off
+  rackswitch
+  how: Find the long row of sockets along the front edge.
+  desc: This 48-port switch is made to sit in a rack. First, it has its own processor for settings. Second, it can also power devices. Without it: large sites could not be run from one place. Takeaway: more sockets, more control, more cost.
+@down k09a | Configuring a managed switch
+  Administrator logs in by SSH > Sets VLANs and ports > Saves > Watches it with SNMP
+  how: Follow the numbered arrows from logging in to watching.
+  desc: The administrator connects from a command line. Settings are made and saved. The switch then reports its health. First, SSH is encrypted and Telnet is not. Without it: every change would need a visit. Takeaway: configure once, watch always.
+@cols k09b | Unmanaged and managed
+  Unmanaged: plug in; home grade; cheap
+  Managed: configured; business grade; VLANs and mirroring
+  how: Compare the two columns.
+  desc: Both forward frames by MAC address. Only the managed one can be told how to behave. First, control needs skill and money. Without it: you could overspend for a home or underbuy for a firm. Takeaway: pay for control only when you need it.
+### VLAN
+Official definition of virtual local area network (VLAN) (NIST CSRC glossary, from NIST SP 1800-15): "A broadcast domain that is partitioned and isolated within a network at the data link layer." [12]
+That is, one physical switch is divided into several separate broadcast domains.
+In simple words: separate rooms built inside one hall.
+Its job: it separates groups by role, not by where people sit, and shrinks each broadcast domain.
+How it works: you assign ports to numbered VLANs on a managed switch. A frame stays inside its VLAN. Reaching another VLAN needs routing that you allow.
+Where you meet it: in offices with departments, guests, phones or cameras.
+Example: ports 1 to 3 go to human resources and ports 4 to 6 to accounting. Neither sees the other's data unless that is allowed.
+Without it: everyone in the building would share one network and hear every broadcast.
+No real-world object: a VLAN is a setting inside a switch, not an object.
+@cols k10a | One switch, two logical networks
+  VLAN HR: port 1; port 2; port 3
+  VLAN accounting: port 4; port 5; port 6
+  how: Compare the two columns as two separate switches.
+  desc: The six sockets are on one box. The setting splits them into two networks. First, a broadcast from port 1 never reaches port 4. Without it: you would buy a second switch. Takeaway: one box, two LANs.
+@flow k10b | Crossing between VLANs
+  HR computer > Switch, VLAN HR > Router or layer 3 rule > VLAN accounting
+  how: Follow from left to right.
+  desc: A frame cannot jump between VLANs by switching. A router must pass it, and only if a rule allows. First, this is where security is applied. Without it: separation would be for show. Takeaway: routing is the only door.
+@flow k10c | Why a business splits its network
+  One large LAN > Split by department > Smaller broadcast domains > Better security
+  how: Follow from left to right.
+  desc: The split follows roles. People on different floors can still share one VLAN. First, smaller domains are quieter. Without it: growth would bring noise and risk together. Takeaway: group by role, not by floor.
+### Access port
+Definition of access port (the course, lecture "Virtual LANs"): "the ports that are configured for a single VLAN that we connect to an end user device" [14]
+That is, an access port belongs to exactly one VLAN and faces an ordinary device.
+In simple words: a door that opens into one room only.
+Its job: it puts a computer, printer or phone into the right VLAN without that device knowing.
+How it works: the administrator sets the port's VLAN number. The device sends ordinary frames, and the switch keeps them in that VLAN.
+Where you meet it: at almost every desk socket in a managed office network.
+Example: the wall socket in the accounts room is wired to a port set to VLAN 20. Any computer plugged there joins VLAN 20.
+Without it: each computer would have to choose its own network, which nobody could trust.
+@photo k11p | The back of a wall socket that ends at an access port
+  walljack
+  how: Find the coloured wire slots that the cable is pressed into.
+  desc: A wall socket joins the desk to a cable that runs to a switch port. First, the colours show the wiring order. Second, the port at the far end decides the VLAN. Without it: the desk would have no fixed path. Takeaway: the port, not the socket, chooses the network.
+@flow k11a | A frame through an access port
+  Computer sends a plain frame > Access port in VLAN 20 > Switch keeps it in VLAN 20
+  how: Follow from left to right.
+  desc: The computer adds no tag. The switch knows the VLAN from the port. First, the device needs no setting. Without it: every device would need VLAN support. Takeaway: the port gives the membership.
+@cols k11b | Access port and trunk port
+  Access port: one VLAN; end device; frames untagged
+  Trunk port: many VLANs; switch to switch; frames tagged
+  how: Compare the two columns.
+  desc: The two port types do opposite jobs. One serves a device and one joins switches. First, most ports are access ports. Without it: a trunk on a desk socket would expose every VLAN. Takeaway: desks get access, links get trunks.
+### Trunk port
+Definition of IEEE 802.1Q (Wikipedia, "IEEE 802.1Q"): "IEEE 802.1Q, often referred to as Dot1q, is the networking standard that supports virtual local area networking (VLANs) on an IEEE 802.3 Ethernet network." [22]
+That is, this standard is what lets one trunk carry several VLANs without mixing them.
+In simple words: a shared corridor where every parcel is labelled with its room.
+Its job: it carries the traffic of many VLANs between switches over one link.
+How it works: before a frame crosses, the switch adds a 4 byte tag with the VLAN number. The other switch reads the number and delivers within that VLAN only.
+Where you meet it: between switches, and between a switch and a router.
+Example: VLAN 10 and VLAN 20 each have one computer on the first floor switch and one on the second. One trunk joins the floors.
+Without it: you would need a separate cable between the switches for every VLAN.
+@photo k12p | A fibre link module often used between switches
+  sfplink
+  how: Find the metal module and the two fibre leads plugged into it.
+  desc: A module like this plugs into a switch to make a long link. First, fibre carries the signal between floors or buildings. Second, the link can be set as a trunk. Without it: distant switches could not be joined this way. Takeaway: a trunk is a setting on a link such as this.
+@star k12a | Two switches joined by a trunk
+  centre: Trunk link
+  leaves: Switch floor 1; Switch floor 2; VLAN 10 computers; VLAN 20 computers
+  how: Look at the trunk as the shared middle that both switches and both VLANs use.
+  desc: Both floors have computers of both VLANs. All their traffic between floors uses one link. First, the tag keeps the two groups apart. Without it: the floors would need two cables. Takeaway: one link, many VLANs.
+@seq k12b | Tag on, tag off
+  actors: PC, VLAN 20; Switch A; Switch B; PC, VLAN 20
+  0>1 plain frame
+  1>2 frame with tag 20
+  2>3 tag removed, plain frame
+  how: Read from top to bottom.
+  desc: The first switch adds the tag before the trunk. The second reads it and removes it. First, the computers never see the tag. Without it: the second switch could not tell which VLAN the frame belongs to. Takeaway: tags live only on the trunk.
+### Native VLAN
+Definition of native VLAN (the course, lecture "Virtual LANs"): "if for some reason, a frame is sent out without a tag assigned to it, it’s going to go to the native VLAN" [14]
+That is, it is the VLAN that receives frames arriving on a trunk with no tag. It is also called the default VLAN.
+In simple words: the room where unlabelled parcels are put.
+Its job: it gives every untagged frame on a trunk a defined place.
+How it works: the administrator sets one VLAN number as native on the trunk. Both ends should use the same number.
+Where you meet it: in the settings of every trunk port.
+Example: a frame arrives on the trunk with no tag. The switch treats it as part of the native VLAN.
+Without it: the switch would have no rule for an untagged frame.
+No real-world object: a native VLAN is a setting, not an object.
+@flow k13a | An untagged frame on a trunk
+  Frame arrives on trunk > Has a tag? No > Put in native VLAN
+  how: Follow from left to right.
+  desc: The switch checks for a tag first. With none, it uses the native VLAN. First, every frame ends up in some VLAN. Without it: the frame would have no home. Takeaway: no tag means native.
+@cols k13b | Tagged and untagged on a trunk
+  Tagged: carries a VLAN number; goes to that VLAN
+  Untagged: carries no number; goes to the native VLAN
+  how: Compare the two columns.
+  desc: The tag decides where a tagged frame goes. The native setting decides for the rest. First, a trunk can receive both. Without it: mixed traffic would be unpredictable. Takeaway: the label, or the default.
+@flow k13c | A mismatch between two ends
+  Switch A native 1 > Untagged frame > Switch B native 99 > Lands in the wrong VLAN
+  how: Follow from left to right.
+  desc: The two switches disagree about untagged frames. A frame sent from one group arrives in another. First, this is a common setup mistake. Without it: you would not suspect the native setting. Takeaway: set the same native VLAN at both ends.
+### Layer 3 switch
+Definition of multilayer switch (Wikipedia, "Multilayer switch"): "A multilayer switch (MLS) is a computer networking device that switches on OSI layer 2 like an ordinary network switch and provides extra functions on higher OSI layers." [23]
+That is, a layer 3 switch adds routing by IP address to ordinary switching.
+In simple words: a switch and a router in one box.
+Its job: it lets separate VLANs talk to each other without buying a separate router.
+How it works: inside one VLAN it forwards by MAC address. Between VLANs it routes by IP address, using routes that you set up.
+Where you meet it: in the middle of company networks with many VLANs. It is always a managed switch.
+Example: six departments have six VLANs. An IP route on the layer 3 switch lets VLAN 1 reach VLAN 6.
+Without it: traffic between VLANs would need an outside router.
+@photo k14p | A Cisco Catalyst 3750, a layer 3 switch family
+  l3switch
+  how: Find the long row of sockets across the front.
+  desc: This switch can route as well as switch. First, its sockets join devices in VLANs. Second, its software routes between them. Without it: one more box would be needed. Takeaway: one device does both jobs.
+@star k14a | Six departments on one layer 3 switch
+  centre: Layer 3 switch
+  leaves: VLAN 1; VLAN 2; VLAN 3; VLAN 4; VLAN 5; VLAN 6
+  how: Look at each VLAN hanging from the same switch.
+  desc: Each department is its own VLAN. The switch can route between any two of them. First, separation and routing sit together. Without it: six networks would need another router. Takeaway: VLANs below, routing inside.
+@cols k14b | Switching and routing in one box
+  Inside one VLAN: uses MAC address; layer 2
+  Between VLANs: uses IP address; layer 3
+  how: Compare the two columns.
+  desc: The same device uses a different address for each job. First, the VLAN decides which job applies. Without it: the two roles would seem to clash. Takeaway: MAC inside, IP across.
+### Port mirroring
+Definition of port mirroring (Wikipedia, "Port mirroring"): "Port mirroring is used on a network switch to send a copy of network packets seen on one switch port (or an entire VLAN) to a network monitoring connection on another switch port." [24]
+That is, the switch copies traffic to one chosen port, where a monitoring machine reads it.
+In simple words: a carbon copy of the traffic for the inspector.
+Its job: it supports monitoring, diagnostics and troubleshooting without disturbing the real traffic.
+How it works: you pick a mirror port and what to copy. The switch sends the originals as usual and a copy to the mirror port.
+Where you meet it: on managed switches. Cisco calls it Switch Port Analyzer, or SPAN.
+Example: a server and two PCs are on a switch. A monitoring computer on the mirror port sees their traffic.
+Without it: an engineer could see only the traffic sent to their own machine.
+No real-world object: port mirroring is a setting on a switch, not a separate object.
+@star k15a | A switch with a mirror port
+  centre: Switch
+  leaves: Server; PC 1; PC 2; Monitoring device
+  how: Look for the monitoring device on its own port.
+  desc: The server and PCs talk as normal. The switch also sends copies to the monitoring port. First, the monitor only listens. Without it: faults between two other machines would be hidden. Takeaway: one port sees all.
+@flow k15b | Where the copy goes
+  PC 1 to server > Switch > Server gets the original > Monitor gets a copy
+  how: Follow from left to right.
+  desc: One frame becomes two deliveries. The original is not delayed or changed. First, the copy is for reading only. Without it: watching would mean cutting into the cable. Takeaway: copy, do not intercept.
+@cols k15c | Three uses of a mirror port
+  Monitoring: how busy the links are
+  Diagnostics: what a device really sends
+  Troubleshooting: where a conversation fails
+  how: Compare the three columns.
+  desc: The same copy serves three tasks. First, it shows facts instead of guesses. Without it: you would rely on what each application reports. Takeaway: see the frames themselves.
+### Power over Ethernet
+Definition of Power over Ethernet (Wikipedia, "Power over Ethernet"): "Power over Ethernet (PoE) describes any of several standards or ad hoc systems that pass electric power along with data on twisted-pair Ethernet cabling." [25]
+That is, the network cable also feeds the device with electricity.
+In simple words: one cable for both talking and power.
+Its job: it powers phones, access points and cameras where there may be no wall socket.
+How it works: a PoE switch puts power on the RJ-45 cable. With a standard switch you add a PoE injector (a box that adds power) between the switch and the device, and plug the injector into the mains.
+Where you meet it: with VoIP phones, wireless access points and IP cameras.
+Example: a camera under the roof gets one cable. It carries both its video and its power.
+Without it: each such device would need a power socket and an adapter as well as a network cable.
+@photo k16p | A PoE injector feeding an access point
+  poeinjector
+  how: Follow the cables from the wall socket through the slim injector to the access point.
+  desc: The injector sits between the network socket and the access point. First, data passes through it. Second, it adds power from the mains. Without it: the access point would need its own adapter. Takeaway: an injector upgrades a plain port.
+@flow k16a | With a PoE switch
+  PoE switch > One cable, data and power > Phone, access point or camera
+  how: Follow from left to right.
+  desc: The switch supplies both on the same cable. First, only the switch needs mains power. Without it: every device would need an outlet. Takeaway: one cable does two jobs.
+@flow k16b | With a standard switch and an injector
+  Standard switch > PoE injector, plugged into mains > One cable > Powered device
+  how: Follow from left to right.
+  desc: The switch sends data only. The injector adds the power. First, you keep the old switch. Without it: you would have to replace the switch for one camera. Takeaway: two ways, switch or injector.
+### Spanning Tree Protocol
+Definition of Spanning Tree Protocol (STP) (Wikipedia, "Spanning Tree Protocol"): "The Spanning Tree Protocol (STP) is a network protocol that builds a loop-free logical topology for Ethernet networks." [13]
+That is, switches agree on which links to use, so that no frame can travel in a circle.
+In simple words: closing a few roads so that nobody drives round and round.
+Its job: it prevents loops and the broadcast storms they cause, while keeping spare links ready.
+How it works: the switches elect one root switch, find the best path to it and block the other links. If a used link fails, a blocked one takes over [6].
+Where you meet it: on almost every managed switch. The newer Rapid Spanning Tree recovers much faster.
+Example: three switches are joined in a triangle. One link is blocked until another fails.
+Without it: one extra cable could freeze the whole local network.
+No real-world object: STP is an agreement between switches, not an object.
+@seq k17a | A loop without protection
+  actors: Switch A; Switch B; Switch C
+  0>1 broadcast
+  1>2 copied on
+  2>0 back to A
+  0>1 round again
+  how: Read from top to bottom and notice that it never ends.
+  desc: The broadcast goes round the triangle. A frame has no hop limit, so nothing stops it. First, copies multiply quickly. Without it: you could not see why loops are so harmful. Takeaway: a loop never ends by itself.
+@down k17b | What spanning tree does
+  Elect a root switch > Find the best path to it > Block the extra links > Unblock if a link fails
+  how: Follow the numbered arrows from electing to unblocking.
+  desc: One switch becomes the reference. Every other switch keeps its best path. Spare links wait. First, the result is a tree with no circles. Without it: spare cables would be a danger. Takeaway: block now, use later.
+@cols k17c | Before and after
+  Without STP: all three links active; frames circle
+  With STP: two links active; one blocked in reserve
+  how: Compare the two columns.
+  desc: The cables are the same in both. Only the use differs. First, the blocked link costs nothing until it is needed. Without it: safety and backup could not be had together. Takeaway: backup without loops.
+## 8
+Here is one packet leaving your laptop for a website, at the link layer. That is, we follow ARP and then the frame.
+Step 1: the laptop sees that the destination IP address is not on its own network, so the next hop is the router.
+Step 2: it looks in its ARP cache for the router's MAC address. If it is missing, it broadcasts an ARP request, and only the router replies.
+Step 3: it builds a frame with the router's MAC as destination and its own as source, and puts the IP packet inside.
+Step 4: the switch receives the frame, notes the laptop's address against its port and forwards it to the router's port.
+Step 5: the router checks the frame, removes it and reads the IP packet. ==The frame ends at the router, and a new frame is built for the next link.== That is, your MAC address does not reach the website.
+@seq d6 | ARP, then delivery
+  actors: Laptop; Switch; Router
+  0>1 who has 192.168.1.1?
+  1>2 broadcast to all
+  2>1 I have it, here is my MAC
+  1>0 ARP reply
+  0>1 frame with router MAC
+  1>2 frame forwarded to one port
+  how: Read from top to bottom; the first two arrows go to everyone.
+  desc: The laptop asks who has the router's address. The switch copies the question to all ports. The router answers. The reply returns to the laptop. The laptop then sends the real frame, which the switch forwards to one port. First, ARP happens once, then the answer is cached. Without it: the laptop could not fill in the destination. Takeaway: IP decides where, MAC delivers the next step.
 ## 9
-Think of a food delivery app showing the rider on a map. That is, a case most people have watched.
+Take a small company that separates staff, guests and cameras on the same switches. That is, three networks share one set of boxes.
 |Word you need|Meaning in this example|
-|Order channel|A topic for one order|
-|Location event|One new position of the rider|
-|Reconnect|Opening the line again after a drop|
-Step 1: the rider's phone sends its position every few seconds.
-Step 2: the server publishes each position on the channel for that order.
-Step 3: the customer's screen holds an open event stream for that order.
-Step 4: each new position moves the marker on the map.
-Step 5: the customer enters a lift, loses signal, and reconnects. The app asks for the latest position.
-The customer only watches, so a one-way stream is enough. For example, Server-Sent Events fits well here.
-Without it: the screen would ask every few seconds, and most answers would repeat the same position. With it: updates arrive as they happen.
-What to notice: First, direction decides the tool; that is, a watcher needs only one-way flow. Second, old positions have no value; in other words, you may drop them. Third, reconnection is normal; by this I mean that phones lose signal all day.
-@flow d8 | A rider position reaching the customer
-  Rider phone > Server > Order channel > Customer stream > Map marker
-  how: Read from left to right.
-  desc: The rider sends a position. The server publishes it. The customer's open stream receives it. The map moves. First, only the last position matters. Without it: the screen would lag or ask repeatedly. Takeaway: stream what changes, drop what is stale.
+|VLAN 10|Staff computers|
+|VLAN 20|Guest Wi-Fi|
+|VLAN 30|Security cameras|
+|Trunk|The cable between switch and router|
+|Inter-VLAN routing|Passing traffic between VLANs by a router|
+Step 1: a guest joins the guest Wi-Fi. The access point puts the guest's frames in VLAN 20.
+Step 2: the frames cross the trunk with a tag that says 20. Step 3: the router sees VLAN 20 and applies a rule: Internet yes, internal networks no.
+Step 4: the cameras in VLAN 30 send video only to the recorder. Step 5: a staff laptop can reach the recorder only if a rule allows it.
+Without it: a guest could reach the cameras directly, and every broadcast would cross the whole company. With it: each group sees only its own traffic.
+Real switches and routers from many makers support VLANs using the 802.1Q standard. Their settings differ, and this is a typical simplified design.
+What to notice: First, one cable carries three networks; that is, the tag keeps them apart. Second, traffic between VLANs needs a router; in other words, a switch alone will not pass it. Third, the rules live at that router or firewall; by this I mean that separation without rules is incomplete.
+@layers d7 | Three VLANs on shared equipment
+  VLAN 10 staff: laptops; printer
+  VLAN 20 guests: phones; visitors
+  VLAN 30 cameras: cameras; recorder
+  how: Read each row as its own private network.
+  desc: Each row is one VLAN with its members. The rows share switches and cables but not broadcasts. First, a broadcast stays in its row. Second, crossing rows needs a router and a rule. Without it: all devices would be in one room. Takeaway: VLANs are walls made by configuration.
 ## 10
-You meet these transports every day. That is, each app picks the lightest one that does its job.
-|Product feature|Good transport|Why|
-|AI answer appearing word by word|Server-Sent Events|One way, plain HTTP|
-|Chat and typing indicators|WebSocket|Both sides speak often|
-|Shared document cursors|WebSocket|Many tiny two-way updates|
-|Calls between backend services|gRPC stream|Compact and typed|
-|Old or strict office networks|Long polling|Ordinary HTTP passes|
-You can see which one a site uses in the browser's developer tools. For example, the network tab shows a WebSocket with status 101.
-If news may wait several minutes, do not keep a line open at all. In other words, a normal request on a timer is then the cheaper choice.
+You meet the link layer when you set up offices and data centres, or debug strange local faults. That is, anything on one segment.
+|Situation|Link layer topic|What to check|
+|Cannot reach the gateway|ARP and VLAN|Right VLAN, ARP entry|
+|Everything suddenly slow|Loop or broadcast storm|Traffic counters, STP state|
+|Two machines, one address|Duplicate MAC or IP|Logs on the switch|
+|Large transfers hang|MTU mismatch|Frame sizes on every hop|
+|New server cannot join|Port in wrong VLAN|Port configuration|
+You can recognise these problems because they affect one segment and not the whole Internet. In other words, ask who else on the same switch is affected.
+Application developers rarely change these settings. Network or cloud teams usually do.
+Still, knowing the words lets you describe a fault precisely.
+You can build the same separation yourself. That is, the course gives a lab in Cisco Packet Tracer, a program that imitates network equipment [14].
+Four PCs share one network, 192.168.100.0/24. Two belong to human resources and two to sales. Sales use switch ports 1 and 2, and human resources use ports 3 and 4.
+Step 1: in the switch's VLAN database, add VLAN 10 for human resources and VLAN 20 for sales. Step 2: set ports 1 and 2 to VLAN 20, and ports 3 and 4 to VLAN 10.
+Step 3: from one PC, ping a PC in the other VLAN. A ping is a small test message that asks for a reply. It times out, because no reply comes. Step 4: ping a PC in the same VLAN, and the reply arrives.
+@star k00b | The lab: one switch, two departments
+  centre: Switch
+  leaves: Sales PC port 1; Sales PC port 2; HR PC port 3; HR PC port 4
+  how: Look at which ports belong to which department.
+  desc: All four PCs use one switch. The port numbers decide the VLAN. First, sales and human resources cannot reach each other. Without it: sensitive data would be open to the whole office. Takeaway: ports define the groups.
 ## 11
-Under the surface, each open connection is bookkeeping in two places. That is, the operating system and your program both keep a record.
-First, the operating system holds a socket with buffers for data waiting to be sent or read.
-Second, your program uses an event loop, one worker that watches many sockets and acts only on those with news.
-Third, a WebSocket frame carries a short header with its type and length, and browser frames are masked with a random key [1].
-Fourth, an event stream is plain text, with lines such as data and id, and a blank line that ends each event [2].
-Fifth, ping and pong frames check that the other side still answers. A missing pong closes the line.
-==A slow reader makes data pile up inside your server.== That is, without a limit on each queue, a few slow phones can use all the memory.
-The usual answer is a bounded queue per user. When it is full, the server drops old items or closes that one connection.
-@flow d9 | What happens when a reader is slow
-  Event arrives > Queue for that user > Queue is full > Drop or disconnect > Others stay fast
-  how: Read from left to right.
-  desc: Events wait in a queue for one user. If the user reads too slowly, the queue fills. The server then drops items or closes that line. First, one user's slowness stays with that user. Without it: memory would grow until the server died. Takeaway: every queue needs a limit.
+A switch does its work in hardware at very high speed. That is, the tables are searched by special memory.
+First, when a frame arrives, the switch checks it and records the source address with the port and VLAN.
+Second, it searches the table for the destination within the same VLAN. ==A frame is never forwarded from one VLAN into another by switching alone.==
+Third, unknown destinations and broadcasts are flooded to the other ports of that VLAN only.
+Fourth, entries are removed after a period of silence, often a few minutes by default. For example, a laptop moved to another port is learned again as soon as it sends.
+Spanning Tree elects one switch as the root, finds the best path from every switch to it and blocks the other ports [6]. If an active link fails, a blocked one can take over. The newer Rapid Spanning Tree does this much faster.
+@flow d8 | What a switch does with each frame
+  Check frame > Learn source > Find destination in same VLAN > Forward or flood
+  how: Follow the arrows from left to right.
+  desc: The switch first checks the frame. It records the sender. It searches for the destination inside the VLAN. It then sends to one port or floods. First, a damaged frame stops at the first box. Second, VLANs limit the search. Without it: separation and damage control would be lost. Takeaway: check, learn, look up, send.
+In other words, all this happens for every frame, millions of times a second in a busy switch.
 ## 12
-This small program shows backpressure with a bounded queue. That is, it uses only the standard library.
+You can build and read a frame in code. That is, the layout becomes plain.
 ```
-# bounded_stream.py
-import asyncio
+# frame_demo.py
+import struct
+import zlib
 
+def mac(text):
+    return bytes.fromhex(text.replace(":", ""))
 
-async def main():
-    queue = asyncio.Queue(maxsize=2)
-    dropped = []
-    for text in ["one", "two", "three"]:
-        if queue.full():
-            dropped.append(queue.get_nowait())
-        queue.put_nowait(text)
-    while not queue.empty():
-        item = queue.get_nowait()
-        print(f"data: {item}")
-        print()
-    print("dropped:", dropped)
+def build(destination, source, ethertype, payload):
+    payload = payload.ljust(46, b"\x00")
+    body = mac(destination) + mac(source) + struct.pack("!H", ethertype) + payload
+    return body + struct.pack("<I", zlib.crc32(body))
 
+def check(frame):
+    body, value = frame[:-4], struct.unpack("<I", frame[-4:])[0]
+    return zlib.crc32(body) == value
 
-asyncio.run(main())
+frame = build("aa:bb:cc:dd:ee:ff", "3c:22:fb:12:34:56", 0x0800, b"hello")
+print(len(frame), check(frame))
+damaged = frame[:20] + b"X" + frame[21:]
+print(check(damaged))
 ```
-Line 6: the queue may hold only two messages for this user.
-Lines 8 to 11: when it is full, the oldest message is removed to make room for the newest.
-Lines 12 to 15: each message is printed in the event stream format, followed by a blank line.
-Using it: run python bounded_stream.py. It prints two and three as events, then reports that one was dropped.
-Dropping the oldest item suits positions or prices. For chat you would instead close the connection and let the client fetch what it missed.
-@flow d10 | What the program does with three messages
-  Add one > Add two > Queue full > Remove one > Add three
-  how: Read from left to right.
-  desc: Two messages fit. The third finds the queue full. The oldest is removed and the newest is added. First, the limit is never passed. Without it: the queue would grow with no end. Takeaway: decide in advance what to throw away.
+Lines 5 to 6: mac turns the written address into six bytes.
+Lines 8 to 11: build pads short data to 46 bytes, joins the addresses, type and payload and adds a CRC.
+Lines 13 to 15: check computes the CRC again and compares.
+Using it: run python frame_demo.py. It prints 64 True, then False for the damaged copy. The value 64 is the classic minimum Ethernet frame size, without the preamble.
+This is a teaching model; real cards compute the check in hardware.
+@flow d9 | Building and checking a frame
+  Addresses and type > Pad payload to 46 > Compute CRC > Send > Receiver recomputes
+  how: Read from left to right, from sender to receiver.
+  desc: The sender writes the addresses and type. It pads short data. It computes the check. The receiver computes it again. First, both sides use the same calculation. Without it: damage would pass unnoticed. Takeaway: a match means trust, a mismatch means drop.
 ## 13
-Real-time systems fail in their own ways. That is, plan for them before launch.
+Link layer faults often hide as higher layer symptoms. That is, test this layer early.
 |What goes wrong|What you see|Safe reaction|
-|All clients reconnect together|A sudden load spike|Wait a random time before retrying|
-|Silent dead connection|Messages vanish|Heartbeat with a time limit|
-|Slow reader|Memory keeps rising|Bounded queue per user|
-|Proxy closes idle line|Drops every minute|Raise the timeout, send pings|
-|Shared channel down|No cross-server delivery|Retry, then fetch from the store|
-==After a restart, clients must not all return in the same second.== That is, add a random delay, which engineers call jitter.
-A test should try the unhappy path. For example, fill a queue on purpose and check that the limit holds.
+|Wrong VLAN on a port|No address, no access|Set the correct VLAN|
+|Loop|All lights blink, huge traffic|Remove the cable, enable STP|
+|Bad cable or port|Check errors rise|Replace cable or port|
+|MTU mismatch|Small requests work, large hang|Match MTU on every hop|
+|ARP points elsewhere|Traffic goes to wrong machine|Clear cache, find the sender|
+==ARP has no built-in proof of identity.== A dishonest device on the same network can claim another's IP address, which is called ARP spoofing. Managed switches offer checks such as dynamic ARP inspection, and encryption above protects the content.
+Never create a loop on a live network to see what happens. Use a lab or simulator for such tests.
+Useful commands on your own machine include ip neigh or arp -a, which show the ARP cache.
+In other words, you can see half of this layer without any special equipment.
 ```
-# test_backoff.py
-import random
+# check_frame.py
+from frame_demo import build, check
 
-
-def delay(attempt):
-    return random.uniform(0, min(30, 2 ** attempt))
-
-
-values = [delay(10) for _ in range(1000)]
-assert max(values) <= 30
-assert len({round(v) for v in values}) > 10
-print("retries are spread out")
+frame = build("ff:ff:ff:ff:ff:ff", "02:00:00:00:00:01", 0x0806, b"who has")
+assert check(frame)
+assert len(frame) == 64
+assert not check(frame[:-1] + bytes([frame[-1] ^ 1]))
+print("frame checks passed")
 ```
-The first check is the negative case: the wait never exceeds 30 seconds. The second shows that clients spread across many different moments.
-Also test by cutting the network during a conversation. In other words, confirm that no message is lost after the client returns.
-Run these tests again after every change to proxies or timeouts. That is, a setting outside your code can break delivery.
-@flow d11 | Reconnecting without a stampede
-  Line drops > Wait a random time > Reconnect > Send last message number > Receive missed messages
-  how: Read from left to right.
-  desc: The line drops. The client waits a random moment, reconnects and states what it last saw. The server sends the rest. First, the random wait spreads the load. Without it: every client would hit the server at once. Takeaway: retry gently and resume from a number.
+The test builds a broadcast, confirms the check and the minimum size and confirms that one flipped bit is caught.
+@flow d10 | Testing the link layer in order
+  Light on? > Correct VLAN? > ARP entry present? > Errors on port? > Large packets pass?
+  how: Move right only when each answer is healthy.
+  desc: The first box tests the physical link. The second the VLAN. The third the address resolution. The fourth damage. The fifth the frame size. First, each depends on the one before. Without it: you may blame the application. Takeaway: go from link to size.
 ## 14
-At large scale, small per-connection costs become large bills. That is, multiply everything by the number of users.
-First, compression state for each connection can take a noticeable amount of memory, so some services turn it off.
-Second, TLS encryption also keeps buffers per connection, which adds to the memory budget.
-Third, order is promised only within one connection. A reconnect may repeat messages, so give each one a number.
-Fourth, presence (showing who is online) creates far more events than chat itself, and is often sent less often.
-==Number every message, and let the receiver ignore copies.== By this I mean that a repeat then does no harm.
-Fifth, WebTransport over HTTP/3 offers several independent streams and also unreliable messages, though support still varies [5].
-The difference from a WebSocket matters on lossy networks. For example, one lost packet no longer stalls unrelated streams.
-@flow d12 | Duplicate messages made harmless
-  Message 41 arrives > Stored > Message 41 arrives again > Number already seen > Ignored
-  how: Read from left to right.
-  desc: The receiver records each number. When the same number returns, it is skipped. First, resending becomes safe. Without it: the user would see the same text twice. Takeaway: identifiers make retries harmless.
+Ethernet has changed enormously while keeping the frame familiar. That is, old ideas run at new speeds.
+Early Ethernet shared one cable and used CSMA/CD (listen first, and back off after a collision). Modern switched full-duplex links can send and receive at once, so collisions no longer happen on them [7].
+Jumbo frames carry up to about 9000 bytes of payload. They reduce overhead inside data centres, but every device on the path must agree.
+Link aggregation bundles several cables into one logical link for speed and backup.
+VLANs stop at 4094 usable ids, which is too few for large clouds. ==VXLAN wraps Ethernet frames inside UDP packets and uses a 24-bit network id.== That is, about 16 million virtual networks can ride over an IP network [8].
+Data centres often avoid large Spanning Tree designs. By this I mean that they route between switches, so that all links can be used at once.
+@cols d11 | Spanning Tree or a routed fabric
+  Spanning Tree: blocks spare links; simple and common; failover needs re-computation
+  Routed fabric: uses all links; scales in data centres; needs routing knowledge
+  how: Compare the two columns.
+  desc: The left column keeps spare links idle. The right column routes across all of them. First, idle links waste capacity. Second, routing shares the load. Third, it needs more planning. Without it: large sites could not grow their bandwidth. Takeaway: small sites use STP, large ones route.
 ## 15
-Each name describes how data moves. Long polling is a poll that is held for a long time. A WebSocket is named for giving web pages something like a network socket.
+Ether was the substance once imagined to fill space and carry light. That is, Metcalfe's group borrowed the word for a medium that carries signals everywhere. Robert Metcalfe used the name Ethernet in a 1973 memo.
+MAC stands for Media Access Control, the part that decides how devices use a shared medium. VLAN means virtual local area network.
 |Year|What happened|Who or source|
-|2006|The word Comet is used for server push over HTTP|Alex Russell|
-|2011|WebSocket protocol published|RFC 6455 [1]|
-|2015|HTTP/2 published|RFC 7540|
-|2015|gRPC released as open source|Google [3]|
-The name Server-Sent Events says exactly what it does: events that the server sends. The specification now lives in the HTML standard [2].
-The WebSocket protocol was published in 2011, and HTTP/2, which gRPC uses, followed in 2015.
-Please verify dates in the listed sources before quoting them. In other words, treat the table as a guide.
-The word real-time here means soon enough that a person feels it is immediate. For example, it does not promise a fixed deadline as factory control systems do.
+|1973|Ethernet invented at Xerox PARC|Robert Metcalfe and David Boggs [7]|
+|1980|DEC, Intel and Xerox publish a specification|The DIX group|
+|1983|IEEE 802.3 approved|IEEE [3]|
+|1985|Spanning Tree algorithm described|Radia Perlman [6]|
+|1998|VLAN tagging standard 802.1Q published|IEEE [9]|
+Spanning tree is a term from mathematics: a set of links that reaches every point with no loop. It fits the job exactly.
+Please verify exact dates in the listed sources.
+Virtual LAN tags are defined in IEEE 802.1Q [9]. In other words, one switch can carry several separate networks under one published rule.
 ## 16
-Failures here are noticed quickly, because users are watching the screen. That is, measure what they feel.
+Link layer outages are sudden and wide. That is, one cable can take down a floor.
 |Failure|Blast radius|How you notice|Recovery|
-|One connection server dies|Its users only|Connections fall sharply|Clients reconnect elsewhere|
-|Shared channel dies|All cross-server messages|Delivery delay rises|Fail over, replay from store|
-|Deploy drops everyone|All users|Reconnect spike|Drain servers one at a time|
-|Proxy timeout too short|Quiet users|Regular disconnects|Fix timeout and heartbeat|
-First, watch the number of open connections. Second, watch the time from send to receive. Third, watch queue sizes. Fourth, watch the reconnect rate.
-A drain means a server stops taking new connections and closes old ones slowly. For example, this turns one large spike into a gentle stream.
+|Broadcast storm|Whole VLAN or site|Everything freezes|Unplug the loop|
+|Switch dies|Its devices|Block of machines offline|Replace, use second path|
+|MAC table overflow|One switch|Traffic flooded, slow|Limit addresses per port|
+|Wrong trunk setting|Some VLANs|Some groups offline|Fix allowed list|
+|Duplicate address|Two hosts|Flapping entries in logs|Change one address|
+First, find which VLANs and switches are affected. Second, look for recent cabling or configuration changes. Third, undo the change and watch counters.
+==A broadcast frame has no hop limit, so a loop never ends by itself.== An IP packet has a TTL that eventually kills it, but an Ethernet frame does not.
+In other words, someone or something must break the loop.
 ## 17
-Beginners repeat a few mistakes with open connections. That is, check your design against each.
+Beginners often carry Internet ideas into this layer. That is, the local link has its own rules.
 |Mistake|Why it happens|What is true|
-|WebSocket for everything|It sounds modern|One-way news fits an event stream|
-|No heartbeat|It works on a desk|Real networks drop silent lines|
-|Retry at once|Simple code|It causes a stampede|
-|Messages kept only in memory|Delivery looks fine|Offline users lose them|
-|No queue limit|Tests use fast clients|Slow phones fill memory|
-The third mistake often appears during a deploy. For example, thousands of clients return together and overload the login service.
-==Test with the clients you will really have, on poor networks and old phones.== In other words, a fast desk connection hides most faults.
-Write down the timeouts of every proxy on the path. For example, the shortest one decides how often your heartbeat must run.
+|MAC address reaches the server|It identifies my card|It ends at the first router|
+|A switch needs setup to learn|Devices need configuration|It learns by itself|
+|VLANs encrypt traffic|They separate it|No encryption|
+|Two cables are always safer|More is better|A loop without protection|
+|Frames are resent if damaged|TCP does it|Ethernet just drops them|
+The fourth mistake has stopped many offices. For example, a patch cable plugged into two wall sockets of an unprotected switch can freeze everyone.
+In other words, redundancy must be planned, not improvised.
+Keep a drawing of which ports are trunks and which are access ports. That is, most VLAN faults are one wrong port.
 ## 18
-Several neighbouring tools also carry updates. That is, choose by who the receiver is.
+These ideas sit beside the link layer. That is, do not let the similar names merge them. Write one line for each pair that you have mixed up before. Say the difference aloud in one sentence, then check it against the table.
 |Term|What it is|Difference|
-|Webhook|An HTTP call from one server to another|No open line; the receiver needs an address|
-|MQTT|Light publish and subscribe for devices|Uses a broker, suits weak links|
-|WebRTC data channel|Data between two browsers|Peer to peer after setup|
-|Mobile push service|Messages through the phone maker|Works when the app is closed|
-A mobile push service is the right tool when the app is not running. In other words, an open socket cannot wake a closed app.
-Note 0.6.4 covers WebRTC and calls. For example, voice and video need different trade-offs from chat.
-These tools often work together in one product. That is, an app may use a socket while open and a push message while closed.
+|Subnet|A range of IP addresses|Layer 3 idea, often one per VLAN|
+|VLAN|A layer 2 separation|Needs a router to cross|
+|VPC|A private network in a cloud|Virtual, mostly layer 3 in behaviour|
+|Bridge|Joins segments by MAC|A switch is a fast many-port bridge|
+|ARP|IP to MAC lookup|The glue between layers 2 and 3|
+For example, a common design gives VLAN 10 the subnet 192.168.10.0/24. That is, two ideas at two layers are kept in step by convention.
+In other words, the matching numbers help people, not machines.
 ## 19
-Choose by direction, freshness and the receiver. That is, start with the lightest choice that works.
-|Situation|Good choice|Price|
-|News every few minutes|Plain request on a timer|Some delay|
-|Server to browser only|Server-Sent Events|Text only, one way|
-|Fast two-way talk|WebSocket|State and scaling work|
-|Service to service|gRPC stream|Needs HTTP/2 and tooling|
-|Blocked upgrades|Long polling|Repeated headers|
-A sensible default for one-way updates is Server-Sent Events. In other words, take on WebSocket state only when the client must speak often.
-Over HTTP/1.1 a browser limits how many event streams one site may open. HTTP/2 removes that practical problem, since streams share one connection.
-Write down why you chose a transport. For example, a later engineer can then see whether the reason still holds.
+Design choices here trade safety, simplicity and speed. That is, a flat network is easy until it grows. Read each row as a question about your own network and its users.
+|Choice|Gain|Price|Pick it when|
+|One flat network|No configuration|Noisy and open|A handful of trusted devices|
+|VLANs|Separation and control|Needs routing and rules|Offices with guests or cameras|
+|Spanning Tree|Loop safety|Idle links|Ordinary switched sites|
+|Jumbo frames|Less overhead|Every hop must match|Controlled storage networks|
+Start with a few clear VLANs, one for each trust level. For example, staff, guests and devices is enough for many small offices.
+Add more only when a rule needs it, because each VLAN is one more thing to maintain. Write down why each VLAN exists.
 ## 20
-Interviewers use chat and notification questions to test this topic. That is, answer with the trade-off.
+Interviewers like ARP and switching because they show real understanding. That is, explain the steps, not only the names.
 |Question|Answer|
-|How do users on two servers chat?|Through a shared publish and subscribe channel|
-|Why Server-Sent Events for AI answers?|Output is one way and runs over plain HTTP|
-|What keeps an idle line alive?|A heartbeat shorter than the shortest timeout|
-|How do you handle offline users?|Store messages and resume by number|
-|What happens in a restart?|Drain slowly and add random retry delay|
-A strong answer names the state. For example, say which server holds the socket and how others find it.
-Close by saying what you would measure first, such as delivery delay and reconnect rate.
-Admit what your design does not promise. For example, say that order holds within one conversation only, and explain how copies are ignored.
+|How does a switch learn?|From the source MAC of each frame|
+|What if the destination is unknown?|It floods within the VLAN|
+|What is ARP?|It finds the MAC address for an IP address on the local network|
+|Why VLANs?|To separate broadcast domains and trust groups|
+|What does STP prevent?|Loops and broadcast storms|
+|What happens to a corrupted frame?|It is dropped|
+A strong answer follows one frame: ask ARP, build the frame, learn at the switch and strip at the router.
+If asked about security, mention ARP spoofing and encryption above the link.
+Practise saying the frame fields in order. Then explain what each field would let a switch or a receiver do.
 ## 21
-Test your memory. That is, cover the right column and answer.
+Answer aloud first. That is, say each answer before you look. Mark the ones you got wrong and try them again tomorrow.
 |Question|Answer|
-|Which status starts a WebSocket?|101|
-|Which transport is one way?|Server-Sent Events|
-|Why use jitter?|To avoid everyone retrying together|
-|Who stores missed messages?|A database or queue|
-|What limits a slow reader?|A bounded queue|
-If an answer was hard, reread step 4. In other words, sort the transports by who can speak.
-As practice, run both programs above, then change the queue size and watch which messages are dropped.
-Then open any chat site with the developer tools. In other words, find the upgraded connection and read a few of its frames.
+|How long is a MAC address?|48 bits|
+|What is the standard Ethernet payload limit?|1500 bytes|
+|Which address does a broadcast frame use?|ff:ff:ff:ff:ff:ff|
+|What tags frames on a trunk?|802.1Q|
+|Does a router forward broadcasts by default?|No|
+|What protects against loops?|Spanning Tree|
+If one answer was hard, reread sections 4 and 8. In other words, follow the frame once more.
+As a final exercise, run the ARP cache command on your computer and find your router's MAC address. That is, you will see this layer on your own machine. Compare it with the label on the router if it has one.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
-- [1] RFC 6455, The WebSocket Protocol, 2011.
-- [2] WHATWG, HTML Living Standard, section Server-sent events.
-- [3] gRPC documentation, gRPC over HTTP/2.
-- [4] Redis documentation, Pub/Sub.
-- [5] W3C, WebTransport specification.
-- [6] RFC 6455, https://www.rfc-editor.org/rfc/rfc6455
-- [7] WHATWG HTML standard, https://html.spec.whatwg.org/multipage/server-sent-events.html
-- [8] grpc.io, https://grpc.io/docs/what-is-grpc/introduction/
+- [1] A. S. Tanenbaum and D. Wetherall, Computer Networks, 5th edition, Pearson, 2011, chapter 3.
+- [2] J. Kurose and K. Ross, Computer Networking: A Top-Down Approach, 8th edition, Pearson, chapter 6.
+- [3] IEEE 802.3, Standard for Ethernet.
+- [4] IEEE Registration Authority, guidelines for MAC address blocks.
+- [5] RFC 826, An Ethernet Address Resolution Protocol, 1982.
+- [6] R. Perlman, An Algorithm for Distributed Computation of a Spanning Tree in an Extended LAN, ACM SIGCOMM, 1985.
+- [7] R. Metcalfe and D. Boggs, Ethernet: Distributed Packet Switching for Local Computer Networks, Communications of the ACM, 1976.
+- [8] RFC 7348, Virtual eXtensible Local Area Network (VXLAN), 2014.
+- [9] IEEE 802.1Q, Standard for Bridges and Bridged Networks.
+- [10] RFC 1208, https://www.rfc-editor.org/rfc/rfc1208
+- [11] RFC 1983, https://www.rfc-editor.org/rfc/rfc1983
+- [12] NIST CSRC glossary, https://csrc.nist.gov/glossary/term/virtual_local_area_network
+- [13] Wikipedia, https://en.wikipedia.org/wiki/Spanning_Tree_Protocol
+- [14] Udemy course, Introduction to Computer Networks for Non-Techies, section Understanding Switches and the lesson OSI Layer 2.
+- [15] Wikipedia, https://en.wikipedia.org/wiki/Ethernet_frame
+- [16] Wikipedia, https://en.wikipedia.org/wiki/Forwarding_information_base
+- [17] Wikipedia, https://en.wikipedia.org/wiki/Address_Resolution_Protocol
+- [18] Wikipedia, https://en.wikipedia.org/wiki/Collision_domain
+- [19] Wikipedia, https://en.wikipedia.org/wiki/Broadcast_domain
+- [20] Wikipedia, https://en.wikipedia.org/wiki/Carrier-sense_multiple_access_with_collision_detection
+- [21] Wikipedia, https://en.wikipedia.org/wiki/Network_switch
+- [22] Wikipedia, https://en.wikipedia.org/wiki/IEEE_802.1Q
+- [23] Wikipedia, https://en.wikipedia.org/wiki/Multilayer_switch
+- [24] Wikipedia, https://en.wikipedia.org/wiki/Port_mirroring
+- [25] Wikipedia, https://en.wikipedia.org/wiki/Power_over_Ethernet
