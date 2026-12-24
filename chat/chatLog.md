@@ -6636,3 +6636,9 @@ This file records the chronological session log of all user requests, architectu
 **Agentic log:** Added Rule 119 and its gate check. Added `networking/definitions.py` and inserted definition blocks and references into the note sources and in place into all 38 live documents. Checked the doubtful quotes against the live pages: completed a cut-off 802.1X sentence and replaced the round-trip delay line with the definition in RFC 2681 section 2.4. Found that the merged NAT note had overwritten the Data Centre source `notes/0.11.note`; restored it from git as `notes/0.34.note`. Official quotes are now exempt from the 30-word sentence limit.
 
 **Agent response:** Done in the 38 documents. Still open: the Networking overview document is out of date; the beginner reviews (Rule 118) are stale for edited notes.
+
+## 2026-12-24 — Overview directory replaced; definitions from reliable reference sites
+
+- **User**: "Yes, replace them" (the two directory tables in 0.0 Networking - Overview), then: an official definition does not have to be read at the official link; reliable online blogs that give it are fine.
+- **Done**: Overview now has one 38-topic table with links (verified). Rule 119 amended. Definitions for the missing terms added to `definitions.py`, the note sources and `note_0_0_1_text.py`, headed "Definition of" (not "Official").
+- **Not done**: the new definitions are not yet in the 14 live Google Docs (rules gate asked for a full re-read of the rules; usage limit reached). No gate run or beginner review on the edited notes.
