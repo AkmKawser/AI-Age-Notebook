@@ -7,6 +7,7 @@ and (2) the note file passed the machine checks against that same version of the
     python watch_rules_gate.py --once                  refresh the watcher state one time
     python watch_rules_gate.py status                  current rules version and unchecked new rules
     python watch_rules_gate.py check NOTE.docx --type concept|catalog|case-study|project|overview|step
+    python watch_rules_gate.py check DECK.pptx --type deck
     python watch_rules_gate.py hook                    Claude Code hook (reads the event from stdin)
 
 State lives in ~/.system-design-gate (outside the repository, so it is never pushed).
@@ -17,7 +18,9 @@ import hashlib
 import json
 import re
 import socket
+import subprocess
 import sys
+import tempfile
 import time
 from datetime import datetime
 from pathlib import Path
@@ -29,7 +32,7 @@ STATE, RECEIPTS, READS, LOG = (HOME / n for n in ("state.json", "receipts.json",
 
 # Highest rule number whose effect on this checker has been reviewed (Rule 75).
 # A newer rule blocks every note until a check is added (or judged uncheckable) and this is raised.
-REVIEWED_UP_TO = 123  # 123 is the index column, checked by check_index_sync.py; 117 is agent behaviour; 118, 120-122 are checked by note_learning.py; 119 by definition_errors()
+REVIEWED_UP_TO = 125  # 124 (which topics get notes) is agent behaviour; 125 decks: deck_errors(); 123 is the index column, checked by check_index_sync.py; 117 is agent behaviour; 118, 120-122 are checked by note_learning.py; 119 by definition_errors()
 
 STEPS_105 = ["problem", "analogy", "basics", "concept in detail", "buildup", "fits", "parts", "cooperate",
              "real-world", "use it", "inside the tools", "code", "testing", "deeper", "name", "3 am",
@@ -202,10 +205,26 @@ def check_docx(path: Path, kind: str) -> list[str]:
     return errors
 
 
+def deck_errors(path: Path) -> list[str]:
+    """Rule 125: the gate renders the deck itself in PowerPoint; no text may overflow its box."""
+    if path.suffix.lower() != ".pptx":
+        return ["Rule 125: a deck is checked as the .pptx built by slides/note_deck.py."]
+    script = Path(__file__).resolve().parent / "gdocs_notes" / "slides" / "check_deck.ps1"
+    with tempfile.TemporaryDirectory() as out:
+        run = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script),
+                              "-Deck", str(path.resolve()), "-Out", out], capture_output=True, text=True, timeout=900)
+    found = re.search(r"slides: (\d+)\s+overflows: (\d+)", run.stdout)
+    if not found or not int(found[1]):
+        return [f"Rule 125: the deck could not be measured: {run.stderr.strip()[-300:]}"]
+    return [f"Rule 125: {found[2]} text boxes overflow"] if int(found[2]) else []
+
+
 def check(path: Path, kind: str) -> list[str]:
     if unreviewed():
         return [f"Rule 75: rules {unreviewed()} are newer than the checker. Add their checks to watch_rules_gate.py "
                 "(or confirm they cannot be checked) and raise REVIEWED_UP_TO."]
+    if kind == "deck":
+        return deck_errors(path)
     if path.suffix.lower() != ".docx":
         return ["Only .docx note files can be checked. Build the note as .docx."]
     import rules_checklist
@@ -347,7 +366,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("command", nargs="?", choices=["check", "status"])
     ap.add_argument("file", nargs="?")
-    ap.add_argument("--type", default="concept", choices=["concept", "catalog", "case-study", "project", "overview", "step"])
+    ap.add_argument("--type", default="concept", choices=["concept", "catalog", "case-study", "project", "overview", "step", "deck"])
     ap.add_argument("--watch", action="store_true")
     ap.add_argument("--once", action="store_true")
     a = ap.parse_args()

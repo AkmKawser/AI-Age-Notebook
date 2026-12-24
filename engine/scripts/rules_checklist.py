@@ -61,6 +61,8 @@ add("code", "note_learning.py part_errors(): one step 7 section per named part, 
 add("code", "note_learning.py cover_errors(): every source file listed and every point found in the note", 121)
 add("code", "Real photo or 'No real-world object' in every part section", 122)
 add("code", "check_index_sync.py: no empty System Design? cell in the Master Index", 123)
+add("agent", "Index every topic; write notes only for topics marked Yes", 124)
+add("code", "watch_rules_gate.py deck_errors(): the deck renders with no text overflow", 125)
 
 # --- needs judgement
 add("hand", "Plain mentor English and each unclear line unpacked", 6, 24, 27)
