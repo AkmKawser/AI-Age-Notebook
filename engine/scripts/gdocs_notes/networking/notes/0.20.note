@@ -306,7 +306,7 @@ Most TLS trouble comes from operations, not cryptography. That is, plan for thes
 Old protocol versions and weak ciphers should be switched off, and test tools can tell you what a server still accepts [10]. For example, disable versions before 1.2 unless a documented client needs them.
 Think of the whole life of a certificate, not only the day you install it. For example, someone must request it, deploy it, watch its date, renew it and remove the old key. In other words, each of these steps needs a named owner and an alert, because a forgotten step is the usual cause of an outage.
 A short written runbook helps the person on call. That is, it should say where each certificate lives and how to replace it quickly.
-@layers d13f | How each failure shows up and what to do
+@layers d13f | Common failures and what to do
   Certificate expired: Every client fails; Automate renewal and alert
   Name mismatch: Warning for that name; Issue for the right names
   Missing intermediate: Some clients fail; Send the full chain

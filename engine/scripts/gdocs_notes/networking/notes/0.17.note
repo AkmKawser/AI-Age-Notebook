@@ -447,7 +447,7 @@ except ValueError:
 ```
 The second check is the negative case: a claim of a billion bytes must be refused before any memory is set aside.
 Think about each of these limits before the first release. For example, decide the largest message, the longest silence and the most connections you will accept. Then write a test for each one, so that a later change cannot remove the protection without anyone noticing. In other words, a limit that is not tested is a limit you only hope you have.
-@layers d13f | How each failure shows up and what to do
+@layers d13f | Common failures and what to do
   Forgetting to close: Too many open files; Use with blocks
   One recv assumed to be one message: Cut messages; Frame and loop
   No timeout: Stuck threads; Set timeouts

@@ -14,44 +14,34 @@ If you do not understand these tools, you will guess and restart things hoping t
   Measuring: test each layer; show the packets; record facts; fix the cause
   how: Read each row across the two columns.
   desc: The left column wastes time. The right column finds the fault. First, evidence ends arguments. Without it: the same fault would appear again next week. Takeaway: measure before you change.
-The next part of this topic turns to another side of it: decrypting tls in wireshark and reading http/2 frames.
-In real life: this is done with the Wireshark program on your computer, which reads packets that the network card sends and receives [5] [9].
-You capture your program's traffic to find a bug. That is, you want to see exactly what was sent.
+Three harder cases need more than the basic tools. That is, each one hides something different.
+The first case is encrypted traffic. You capture your program's traffic to find a bug, and you want to see exactly what was sent.
 The screen shows only addresses, sizes and the words "Application Data". For example, the request path and headers are hidden.
 This is encryption doing its job. In other words, anyone who copies the packets cannot read them.
 But you own one end of the conversation. That is, your program knows the session secrets while the connection is alive.
 If it writes those secrets to a file, Wireshark can use them to decrypt the capture. For example, many programs support this through one environment variable.
 ==A key log file holds the session secrets, so that the owner of a connection can read its own captured traffic.== By this I mean that nothing about TLS itself is broken.
-If you do not understand this topic, you may guess at protocol bugs, or worse, leave a secrets file lying where others can read it.
 Only do this with traffic you own or are allowed to inspect. That is, reading other people's traffic is illegal in many places.
 @flow d1b | From unreadable to readable
   Capture packets > Encrypted data > Add key log > Readable HTTP/2
   how: Read from left to right.
   desc: The packets do not change. Only the secrets are added. First, without the secrets the content stays hidden. Without it: you could debug only sizes and timing. Takeaway: the key log is the missing piece.
-The next part of this topic turns to another side of it: inspecting database wire protocols (mongodb on the wire).
-In real life: the database driver is software in your program, and its messages travel as packets over network cards and cables [12] [13].
-You write one line of code to find a user. That is, the driver turns it into bytes and sends them to the database.
+The second case is a database call. You write one line of code to find a user, and the driver (the library that talks to the database) turns it into bytes.
 You do not see those bytes. For example, you cannot tell how many messages were sent or how large the reply was.
 A query may feel slow even though the database reports that it ran quickly. In other words, the time went somewhere between you and it.
 It may be connection setup, a large result, or many small round trips. Guessing which one wastes days.
 A packet capture shows the conversation itself. That is, every message, its size and its time.
 A wire protocol is the exact set of messages that a client and a database exchange. By this I mean the real conversation behind your query.
-If you do not understand this topic, you may tune queries for hours when the real cost is in the connections and round trips.
-Only capture traffic from systems you are allowed to inspect. That is, database traffic often contains personal data.
 @flow d1bb | What one line of code becomes
   Your query > Driver message > Network > Database > Reply batches
   how: Read from left to right.
   desc: The single call is turned into messages with sizes and timing. First, the driver does work you never see. Without it: the database would not understand you. Takeaway: look at the messages, not only the code.
-The next part of this topic turns to another side of it: inspecting streaming protocols on the wire (server-sent events).
-In real life: the stream is produced by server software and read by the browser, travelling as ordinary packets over network cards and cables [18] [19].
-A page wants to show new messages as they happen. That is, the server must speak without being asked each time.
+The third case is a stream. A page wants to show new messages as they happen, so the server must speak without being asked each time.
 Server-sent events solve this with one long HTTP response. For example, the server keeps writing small pieces of text into it.
 It works on your laptop and then stalls in production. Events arrive late, in bursts, or stop after a minute.
 The code is the same in both places. In other words, something between the two ends changes the behaviour.
 Only the wire shows what was really sent and when. That is, a packet capture puts a time on every piece.
 Inspecting a stream on the wire tells you whether events leave late, travel late or arrive late. By this I mean that each has a different cause.
-If you do not understand this topic, you may rewrite working server code when a proxy in the middle was holding the data.
-Capture only your own traffic or traffic you have permission to inspect. That is, streams can carry private messages.
 @flow d1bbb | Where an event can be delayed
   Server writes > Proxy passes > Network carries > Browser reads
   how: Read from left to right.
@@ -72,7 +62,7 @@ For example, no doctor starts with the most expensive scan for a small complaint
   how: Read from top to bottom.
   desc: Cheap checks come first. Harder ones follow only if needed. First, order saves time and cost. Without it: you would capture packets for a simple typo in a name. Takeaway: go from cheap to detailed.
 The analogy stops at one point. That is, network tools can also disturb the thing they measure, for example by flooding it.
-Think of letters in locked boxes that you photograph at the post office. That is, you have pictures of boxes and not of letters.
+A second picture explains encrypted captures. Think of letters in locked boxes that you photograph at the post office.
 First, each pair of writers agrees on a new key for each correspondence.
 Second, a photograph of the box tells you who sent it and how heavy it was.
 Third, if one writer keeps a copy of the key, that writer can open the photographed box later.
@@ -84,8 +74,8 @@ The key log is that copy. For example, the browser writes a line of secrets for 
   Network: captured packets; keys per session; program writes a key log
   how: Compare the two columns line by line.
   desc: Each post idea has a network twin. First, a fresh key per session limits what one secret opens. Without it: one stolen key would open everything. Takeaway: log keys only when debugging.
-The analogy stops at one point. That is, you cannot force a lock later, while a saved key log stays usable for as long as the files exist.
-Think of ordering from a warehouse by telephone. That is, you say one sentence and many steps follow.
+This picture has a limit too. That is, a saved key log stays usable for as long as the files exist.
+A third picture explains a database call. Think of ordering from a warehouse by telephone: you say one sentence and many steps follow.
 First, you ring and are asked which warehouse this is and what it can do.
 Second, you prove who you are before any order.
 Third, you ask for all red items, and they read you the first page only.
@@ -98,8 +88,8 @@ The open order number that you quote to get the next page is called a cursor. Fo
   Database: handshake; authentication; first batch; get more
   how: Compare the two columns line by line.
   desc: Each call step has a protocol twin. First, a long list comes in pieces. Without it: one huge reply would fill the memory. Takeaway: large results mean several round trips.
-The analogy stops at one point. That is, a driver can keep several phone lines open and use whichever is free.
-Think of a radio commentator reading a match over a long phone line. That is, the line stays open and the words keep coming.
+Here too the match is not exact. That is, a driver can keep several phone lines open and use whichever is free.
+A fourth picture explains a stream. Think of a radio commentator reading a match over a long phone line that stays open.
 First, you ring once and do not hang up.
 Second, the commentator speaks whenever something happens.
 Third, between events they may say "still here" so you know the line is alive.
@@ -111,7 +101,7 @@ An operator who writes down each sentence and passes it on every five minutes wo
   Event stream: one response; sends events; comment lines; reconnect with last id
   how: Compare the two columns line by line.
   desc: Each phone idea has a stream twin. First, the listener never speaks back on this line. Without it: the server would have to be asked again and again. Takeaway: one open response, many messages.
-The analogy stops at one point. That is, the listener cannot interrupt, so requests from the browser travel separately.
+The match ends there. That is, the listener cannot interrupt, so requests from the browser travel separately.
 ## 3
 Learn these tools first, since every guide uses them [2]. That is, they are the basic kit.
 |Tool|Question it answers|Windows form|
@@ -126,7 +116,7 @@ Learn these tools first, since every guide uses them [2]. That is, they are the 
 |iperf3|How much can the link carry?|iperf3|
 ICMP is the protocol that ping uses. For example, a host may answer HTTP yet ignore ping, because a firewall blocks ICMP.
 A capture file records packets for later study. In other words, it is the evidence you can share, carefully. A filter is a rule that selects which packets to keep or show.
-Learn these words first [5] [9] [10]. That is, the tool uses them.
+The three harder cases bring their own words [5] [9] [12] [18]. That is, captures show them.
 |Word|Plain meaning|Small example|
 |Capture|A recording of packets|A .pcapng file|
 |Display filter|Choose what to show|tls or http2|
@@ -149,13 +139,10 @@ Learn these words first [5] [9] [10]. That is, the tool uses them.
 HTTP/2 (version 2 of the web protocol) carries many streams over one connection [10]. In other words, several requests travel at once.
 A packet and an HTTP/2 frame are different things. For example, one packet may hold several frames, or one frame may span packets.
 Keep the difference between a packet, a connection and a stream clear, because filters work at each level.
-Learn these words first [12] [13]. That is, the capture uses them.
 BSON (a binary form of JSON) stores each field with its type and length [14]. In other words, it can be read without guessing.
 A round trip is a message out and its reply back. For example, five small queries in a row cost five of them.
 Keep the driver and the protocol apart: the driver is code, and the protocol is the agreement it follows.
-Learn these words first [18] [19] [20]. That is, the capture shows them.
-Chunked encoding is used by HTTP/1.1 when the length is not known in advance. In other words, each piece states its own size [20].
-HTTP/2 does not use chunks. For example, it sends the body in DATA frames instead.
+HTTP/2 does not use the chunks of HTTP/1.1. For example, it sends the body in DATA frames instead.
 SSE (Server-Sent Events) is the short name used for this kind of stream.
 Read these words as layers: HTTP carries the chunks, and the chunks carry the event lines.
 ## 4
@@ -163,36 +150,40 @@ In real life: every developer and operator uses these tools when something canno
 Why this matters so much: a clear diagnosis takes minutes instead of hours. A team that cannot read a capture depends on luck. That is, these skills decide how long an outage lasts. Practise on a healthy system first.
 ping sends echo requests and reports whether replies come back and how long they took. A lack of reply may mean the host is down or that ICMP is filtered.
 traceroute lists the routers on the path. It sends packets with a small time to live, so each router that discards one reports back, one hop at a time [3]. ==A star in traceroute means no reply, not necessarily a broken link.==
-nslookup and dig show what a name resolves to and which server answered.
-ss and netstat show sockets: which ports listen, which connections exist and their states [4].
-curl makes a request and can show status, headers, timing and the TLS details.
-A packet capture records the bytes of each packet. tcpdump captures on servers, and Wireshark decodes them with a graphical view [5] [6]. ==A capture shows what really crossed the wire, whatever the logs say.==
+nslookup and dig show what a name resolves to and which server answered. If that answer is wrong or missing, no later check matters, because every connection starts from this address.
+ss and netstat show sockets: which ports listen, which connections exist and their states [4]. Use one of them on the server to see whether your program is listening at all, and on which address.
+curl makes a request and can show status, headers, timing and the TLS details. A service can accept the connection and still answer with an error, and this tool shows that answer.
+Packet capture is a recording of the bytes of each packet. tcpdump records on servers, and Wireshark decodes the result with a graphical view [5] [6]. ==A capture shows what really crossed the wire, whatever the logs say.==
+Capture filter is the rule that decides which packets are recorded. What it leaves out is gone, so a narrow rule can lose data that you need later.
+Display filter only hides packets on the screen. You can change it at any time, so when you are unsure, record more and filter the view.
 Captures taken on an encrypted connection show addresses, ports, sizes and timing, but not the content.
 What this is NOT: a successful ping does not mean the service works. It tests one protocol, not your application. Also, a failed ping does not prove that the service is down. Confirm with the tool that speaks the same protocol as the service, such as curl for a web address, and compare the two results before you conclude anything.
-@flow d3 | The order of checks
-  Name resolves? > Host reachable? > Port open? > Protocol reply? > Capture packets
-  how: Read from left to right.
-  desc: First check the name, then the path, the port, the reply and only then the packets. First, each step rules out a layer. Without it: you would inspect packets for a name that never resolved. Takeaway: go up the layers.
 @cols d4 | Active and passive tools
   Active: sends test traffic; easy to run; may be filtered; can add load
   Passive: watches real traffic; shows truth; needs access; may expose data
   how: Compare the two columns.
   desc: The left column asks a question. The right column listens. First, they complement each other. Without it: you might test a path that real traffic does not use. Takeaway: probe and observe.
 * Resolve, reach, connect, ask, then capture: one question per tool.
-The next part of this topic turns to another side of it: decrypting tls in wireshark and reading http/2 frames.
-In real life: the secrets live in your program's memory and are written to the file only if you ask the software to do so [9].
-Why this matters so much: most modern traffic is encrypted, so a capture without keys answers few questions. With keys you can check what a library really sends.
-First, you set an environment variable called SSLKEYLOGFILE to a file path before starting the program. Browsers such as Firefox and Chrome, and tools such as curl, can write secrets there [9].
-Second, you start the capture before the connection opens. The handshake must be in the capture.
+@layers dm | Which tool answers which question
+  Name: nslookup; dig
+  Path: ping; traceroute
+  Port: ss; netstat
+  Reply: curl
+  Packets: tcpdump; Wireshark; Key log file
+  how: Start at the top row and go down only when that row is fine.
+  desc: Check the name first, then the path, then the port, then the reply, and only then the packets. The last row also holds the key log file, which lets Wireshark read your own encrypted traffic. First, each row rules out one kind of fault. Second, each row costs more effort than the one above. Without it: you would inspect packets for a name that never resolved. Takeaway: go down one row at a time.
+The first harder case is encrypted traffic. That is, you own one end and want to read it.
+Most modern traffic is encrypted, so a capture without keys answers few questions. With keys you can check what a library really sends.
+Key log file is the file where a program writes the secrets of its own TLS sessions. You switch it on with an environment variable called SSLKEYLOGFILE, set to a file path before the program starts. Browsers such as Firefox and Chrome, and tools such as curl, can write there [9].
+The capture must start before the connection opens, because it needs the handshake.
 ==If the capture misses the TLS handshake, the key log cannot help Wireshark decrypt that connection reliably.== That is, start recording first.
-Third, in Wireshark you open the protocol settings for TLS and point to the key log file.
-Fourth, Wireshark matches a random value in the handshake to the line in the file, derives the keys and shows the plain protocol.
-Fifth, inside HTTP/2 you now see frames. SETTINGS agrees on limits, HEADERS carries the request or status, DATA carries the body and WINDOW_UPDATE allows more data [10].
-Sixth, headers are compressed with a scheme called HPACK. Wireshark decompresses them when it has seen the earlier frames of the connection.
+Then, in Wireshark, you open the protocol settings for TLS and point to that file.
+Wireshark matches a random value in the handshake to the line in the file, derives the keys and shows the plain protocol.
+Frame is the name for one unit of HTTP/2, and decryption makes each one visible. SETTINGS agrees on limits, HEADERS carries the request or status, DATA carries the body and WINDOW_UPDATE allows more data [10].
+Headers are compressed with a scheme called HPACK. Wireshark decompresses them when it has seen the earlier frames of the connection.
 ==Header compression builds a shared table, so a capture that starts in the middle may show unreadable headers.== By this I mean that history matters.
-Seventh, the key log is as sensitive as the traffic itself. Anyone with both files can read passwords and tokens.
-What this is NOT: it does not break encryption or decrypt other people's sessions. It also does not work if the program does not export its secrets.
-* Capture from the start, log the keys, read the frames and delete the secrets afterwards.
+The file is as sensitive as the traffic itself. Anyone with both files can read passwords and tokens, so delete the secrets afterwards.
+This does not break encryption or decrypt other people's sessions. It also does not work if the program does not export its secrets.
 @seq d3b | How the pieces come together
   actors: Your program; Server; Wireshark
   0>2 writes session secrets to a file
@@ -203,20 +194,17 @@ What this is NOT: it does not break encryption or decrypt other people's session
   desc: The program talks normally and also records its secrets. Wireshark combines the copy with the secrets. First, the server is not involved in the logging. Without it: you would need access to both ends. Takeaway: one end is enough.
 It helps to separate what is visible from what is hidden. Without keys you still see addresses, sizes, timing and usually the server name. That is, many problems can be narrowed down before any decryption.
 With keys you see the content too. For example, a missing header becomes obvious in seconds.
-The next part of this topic turns to another side of it: inspecting database wire protocols (mongodb on the wire).
-In real life: the driver keeps a pool of open connections in your program's memory, plus extra ones to watch the servers [13].
-Why this matters so much: the database's own timing does not include everything you wait for. The wire shows the rest.
-First, when the driver connects, it greets each server and learns its role. In a replica set it finds which member accepts writes.
-Second, it encrypts the connection with TLS when configured, as hosted services require. A capture then shows only encrypted data unless the session secrets are logged.
-Third, it proves identity with a challenge and response exchange, so the password itself is not sent [15].
+The second harder case is a database call. That is, one line of code becomes many messages.
+The database's own timing does not include everything you wait for. The wire shows the rest.
+When the driver connects, it greets each server and learns its role. In a replica set (several copies of one database) it finds which member accepts writes.
+It then encrypts the connection with TLS when configured, as hosted services require.
+After that it proves identity with a challenge and response exchange, so the password itself is not sent [15].
 Opening a new database connection costs several round trips before the first query. That is, reuse the client object.
-Fourth, a command is sent as a binary message. Modern MongoDB uses one message type, called OP_MSG, for commands and replies [12].
-Fifth, a find returns a first batch and a cursor identifier. The default first batch is 101 documents or a size limit [16].
-Sixth, more batches are fetched with a further command until the cursor is finished.
+Wire protocol means the exact messages that a client and a server exchange. In MongoDB a command is sent as a binary message, and modern versions use one message type, called OP_MSG, for commands and replies [12].
+Cursor is a marker for the rest of a large result. A find returns a first batch and this marker, and the default first batch is 101 documents or a size limit [16]. More batches are fetched until nothing is left.
 A query that returns many documents costs extra round trips, so ask only for what you need. By this I mean use a limit and select fields.
-Seventh, the driver also checks server health in the background. Those messages appear in the capture even when your program is idle.
-What this is NOT: reading the wire is not a replacement for database profiling. The profiler explains the work inside the server, and the capture explains the journey.
-* One line of code is a conversation, so count its connections, messages and batches.
+The driver also checks server health in the background. Those messages appear in the capture even when your program is idle.
+Reading the wire is not a replacement for database profiling. The profiler explains the work inside the server, and the capture explains the journey.
 @seq d3bb | A first query on a new connection
   actors: Driver; Database
   0>1 greeting
@@ -231,20 +219,17 @@ What this is NOT: reading the wire is not a replacement for database profiling. 
 It helps to split the time you wait into parts: opening, proving identity, sending, working inside the server and returning rows. That is, only one part is measured by the database itself.
 The rest is journey and setup. For example, a slow link makes every part except the server work longer.
 A capture puts a time on each message. In other words, the gaps between messages show who was waiting for whom.
-The next part of this topic turns to another side of it: inspecting streaming protocols on the wire (server-sent events).
-In real life: the program on the server writes text into a buffer, and nothing leaves the machine until that buffer is sent [19].
-Why this matters so much: streaming bugs are almost always about timing. A capture is the only view that records when each byte moved.
-First, the browser sends an ordinary GET request that accepts the type text/event-stream. It usually does this through the built-in EventSource object [18].
-Second, the server answers with status 200, that content type, and headers that discourage caching. It does not give a total length.
-Third, the body is plain text. Each event is one or more lines such as data, event, id and retry, followed by one empty line [18].
-An event is delivered to the page only when the empty line arrives. That is, forgetting it looks like a silent stream.
-Fourth, in HTTP/1.1 the body is chunked: each piece starts with its length in hexadecimal [20].
-Fifth, a capture therefore shows the request, one response header block and then many small packets over a long time.
-Sixth, if the stream is encrypted, you need the session key log from note 0.6.1a to read the text.
+The third harder case is a stream of events. That is, the question is when, not what.
+Streaming bugs are almost always about timing. A capture is the only view that records when each byte moved.
+Server-sent events are messages that a server writes into one long HTTP response. The browser sends an ordinary GET request that accepts the type text/event-stream, usually through its built-in EventSource object [18] [19].
+The server answers with status 200, that content type, and headers that discourage caching. It does not give a total length.
+Event means one or more text lines such as data, event, id and retry, followed by one empty line [18]. It is delivered to the page only when the empty line arrives, so forgetting that line looks like a silent stream.
+Chunked encoding sends a body in pieces when its length is not known in advance. In HTTP/1.1 each piece starts with its own length, written in hexadecimal, so the receiver knows where it ends [20].
+A capture therefore shows the request, one response header block and then many small packets over a long time.
+If the stream is encrypted, you need the key log method described above to read the text.
 Packet times tell the story: regular times mean the path is healthy, and long gaps followed by bursts mean something is buffering. By this I mean compare send time with arrival time.
-Seventh, when the connection drops, the browser reconnects by itself and can send the Last-Event-ID header. The server must use it to resend what was missed.
-What this is NOT: it is not two way, unlike a WebSocket. It also does not guarantee delivery unless your server keeps events and replays them.
-* Capture at both ends, compare the times and look for whoever holds the bytes.
+When the connection drops, the browser reconnects by itself and can send the Last-Event-ID header. The server must use it to resend what was missed.
+A stream like this is not two way, unlike a WebSocket. It also does not guarantee delivery unless your server keeps events and replays them.
 @seq d3bbb | A stream with a reconnect
   actors: Browser; Proxy; Server
   0>2 GET accepting event stream
@@ -274,8 +259,7 @@ Stage 5: a capture and the server logs show a failing backend call.
   how: Read left to right.
   desc: The port is open and the reply is an error. Logs and packets show which internal call fails. First, the network was never the problem. Without it: a restart would hide the fault briefly. Takeaway: follow the failure inward.
 In other words, the tools walked from the user's machine to the real cause.
-The next part of this topic turns to another side of it: decrypting tls in wireshark and reading http/2 frames.
-We grow one debugging session from nothing to a clear answer. That is, each stage removes a blind spot.
+An encrypted failure needs its own stages. That is, each stage removes a blind spot.
 Stage 1: the client says the server replied with an error and nobody knows what was sent.
 Stage 2: a capture shows that a connection opened and data flowed, but it is encrypted.
 Stage 3: the team sets the key log variable and repeats the request.
@@ -293,8 +277,7 @@ Stage 5: they compare a good request with the bad one, frame by frame, and delet
   how: Read from top to bottom.
   desc: Two streams are compared inside one connection. First, differences stand out when side by side. Without it: you would read one request with no reference. Takeaway: compare good with bad.
 Keep notes of the filter you used. For example, you can then repeat the check next week.
-The next part of this topic turns to another side of it: inspecting database wire protocols (mongodb on the wire).
-We grow one profile page from slow to fast. That is, each stage is found by looking at the messages.
+A slow profile page is solved by counting messages. That is, each stage looks at the capture.
 Stage 1: the page creates a new database client for every request.
 Stage 2: a capture shows greetings and authentication on every page view.
 Stage 3: the team creates the client once and the setup messages vanish.
@@ -312,8 +295,7 @@ Stage 5: the reply is still large, so only the needed fields are requested.
   how: Read from top to bottom.
   desc: Many small exchanges become one. Then the reply is trimmed. First, round trips fall before bytes do. Without it: distance would multiply the delay. Takeaway: batch and select.
 Measure again after each change. For example, count the messages per page view.
-The next part of this topic turns to another side of it: inspecting streaming protocols on the wire (server-sent events).
-We grow one live order tracker. That is, each stage exposes a new timing fault.
+A live order tracker shows timing faults. That is, each stage exposes a new one.
 Stage 1: the server sends events on a developer's laptop and they appear instantly.
 Stage 2: behind a reverse proxy, events arrive in bursts of ten.
 Stage 3: a capture at the server shows each event leaving on time, so the proxy is holding them.
@@ -337,16 +319,15 @@ These tools belong to operations and support, yet design affects what they can s
 |High-level design|Where to observe|Can we capture at key points?|
 |Application architecture|Logs and request identifiers|Can one request be traced?|
 |Operations (current focus)|Tools and permission|Who may capture traffic?|
-|High-level design (current focus)|Where traffic is encrypted|Where can it be inspected?|
+|High-level design|Where traffic is encrypted|Where can it be inspected?|
 |Low-level design|Debug switches|Can key logging be enabled safely?|
 Capturing traffic can expose passwords and personal data, so rules about who may do it and how files are stored matter. For example, keep captures short, restrict access and delete them when done.
 In containers or cloud, the tools may be missing or blocked. In other words, plan how you will observe before an incident.
 Record the exact command and time with each result.
-Inspection tools are part of operating a system, so plan how you will look inside. That is, decide before an incident.
 Often a good application log answers the question without any capture. In other words, try the cheaper tool first.
 ==Never enable key logging on a production service without permission, a short time limit and a plan to delete the file.== That is, it exposes user data.
 At a proxy that ends TLS you can inspect requests without keys. For example, its access log shows method, path and status.
-The protocol shapes data access design. That is, think in round trips and reply sizes.
+A database protocol shapes the design too. That is, think in round trips and reply sizes.
 Placing the application far from the database multiplies every round trip. In other words, keep them close.
 Count database round trips per user action, and treat a growing count as a design fault. That is, it rarely shows in small tests.
 Write the number on the diagram. For example, "3 queries, 2 round trips each".
@@ -363,8 +344,8 @@ These are the parts of an analysis [2]. That is, each has a role.
 |Headers|Addresses, ports, flags|Explain behaviour|Misread flow|
 |Payload|Data carried|Confirm content|Sensitive exposure|
 |Decoder|Tool that names fields|Make it readable|Wrong protocol guess|
-A capture filter limits what is saved, and a display filter only changes what is shown. That is, a narrow capture filter can lose data you later need.
-For example, filter by host and port to keep files small. In other words, decide the question first.
+Decide where to listen and what to keep before you start. That is, an empty or noisy file answers nothing.
+For example, filter by host and port to keep files small.
 @star d7 | What one captured packet shows
   center: Packet
   leaves: Time; Addresses; Ports; Flags; Length; Payload
@@ -374,7 +355,7 @@ For example, filter by host and port to keep files small. In other words, decide
   switch
   how: Look at the many ports.
   desc: Many switches can copy the traffic of one port to another, so an analyser can watch without sitting in the path. First, this needs configuration and permission. Without it: you might capture only your own traffic. Takeaway: decide where to listen.
-These are the parts of a decrypting session [5] [9] [10]. That is, each must be present.
+A decrypting session has its own parts [5] [9] [10]. That is, each must be present.
 |Part|What it does|Check|If missing|
 |Right interface|Where packets are captured|Loopback or network card|Empty capture|
 |Handshake in capture|Lets keys be matched|Start early|Stays encrypted|
@@ -382,13 +363,11 @@ These are the parts of a decrypting session [5] [9] [10]. That is, each must be 
 |Wireshark setting|Points to the file|Path correct|Stays encrypted|
 |Display filter|Shows what you need|http2|Too much noise|
 |Clean up|Deletes secrets and capture|After use|Data left exposed|
-Capture filters and display filters are different. That is, one limits what is recorded and the other what is shown.
-A filter on the server address keeps the file small. For example, other programs stay out of the recording.
 @photo p1b | A phone in a hand, the usual far end of a live connection
   phone
   how: Think of the screen updating without a reload.
   desc: A chat app on a phone like this keeps a connection open to receive messages. First, the network may change as the user moves. Without it: the app would have to keep asking. Takeaway: plan for reconnection.
-These are the pieces seen in a capture [12] [13] [14]. That is, each has a role.
+A database capture shows these pieces [12] [13] [14]. That is, each has a role.
 |Piece|What it carries|What to notice|Typical problem|
 |TCP handshake|Opening the connection|How often it happens|No pooling|
 |TLS handshake|Keys|Extra round trip|Short lived clients|
@@ -402,7 +381,7 @@ The message header gives length, request identifier, reply identifier and type [
   server
   how: Look at the stacked machines.
   desc: A database server is a program on hardware like this. First, it sees only messages, not your code. Second, it keeps a cursor while you fetch. Without it: there would be nobody to reply. Takeaway: what you send is what it works with.
-These are the parts of a stream and what each shows in a capture [18] [20]. That is, know where to look.
+A stream shows these parts in a capture [18] [20]. That is, know where to look.
 |Part|Seen as|Healthy sign|Bad sign|
 |Request|GET with accept header|Sent once|Repeats often|
 |Response headers|200 and content type|Arrive at once|Delayed until data|
@@ -435,8 +414,7 @@ For example, a firewall rule often causes silence. Note which you saw.
   0>1 SYN again, no answer
   how: Read from top to bottom.
   desc: The first attempt is refused immediately. The second is dropped and retried. First, the answer tells you who spoke. Without it: both would look like failure. Takeaway: reset means heard, silence means lost.
-The next part of this topic turns to another side of it: decrypting tls in wireshark and reading http/2 frames.
-Follow one capture from start to readable request. That is, keep the order.
+Now follow a decrypting capture from start to readable request. That is, keep the order.
 Step 1: set the key log variable to a file in a private folder.
 Step 2: start the capture in Wireshark with a filter on the server address.
 Step 3: start the program from the same shell, so that it inherits the variable.
@@ -450,8 +428,7 @@ Finally delete both files. That is, they are now readable records of your sessio
   Set variable > Start capture > Start program > Make request > Decrypt > Delete files
   how: Read from left to right.
   desc: The first two steps happen before any connection. First, order decides whether it works. Without it: the handshake is missed. Takeaway: record first, connect second.
-The next part of this topic turns to another side of it: inspecting database wire protocols (mongodb on the wire).
-Follow one find that returns many documents. That is, watch the batches.
+Next, follow one find that returns many documents. That is, watch the batches.
 Step 1: the driver takes a connection from its pool.
 Step 2: it sends a find command with the filter.
 Step 3: the database runs the query and returns the first batch with a cursor identifier.
@@ -465,8 +442,7 @@ The connection is returned to the pool between these commands. That is, a differ
   Find > First batch > Program reads > Get more > Cursor finished
   how: Read from left to right.
   desc: Data arrives as the program consumes it. First, memory use stays bounded. Without it: the whole result would arrive at once. Takeaway: batches trade memory for round trips.
-The next part of this topic turns to another side of it: inspecting streaming protocols on the wire (server-sent events).
-Follow one event from the program to the screen. That is, watch each hand-off.
+Last, follow one event from the program to the screen. That is, watch each hand-off.
 Step 1: the program builds the lines, ending with an empty line.
 Step 2: it writes them into its response buffer.
 Step 3: it flushes, so the web server sends them.
@@ -507,8 +483,7 @@ curl can print these times with its write-out option.
   Time many calls > Split the timing > Capture slow ones > Check queues > Fix and compare
   how: Read from left to right.
   desc: Measure often, split the time, capture the slow cases, check counters and confirm. First, rare faults need repetition. Without it: one test would miss them. Takeaway: sample many times.
-The next part of this topic turns to another side of it: decrypting tls in wireshark and reading http/2 frames.
-A developer's upload fails only with one server. That is, the same code works elsewhere.
+A second case is a developer's upload that fails only with one server. That is, the same code works elsewhere.
 Step 1: they capture the failing upload with a key log.
 Step 2: they filter to HTTP/2 and find the upload stream.
 Step 3: they see DATA frames stop and no window update for a long time.
@@ -520,8 +495,7 @@ What to notice: First, the error was not in the request headers; that is, frames
   Capture > Find stream > Data stops > No window update > Stream reset
   how: Read from left to right.
   desc: The frames show where the flow stopped. First, the reset is the last step and not the cause. Without it: the team would blame the client. Takeaway: read what came before the error.
-The next part of this topic turns to another side of it: inspecting database wire protocols (mongodb on the wire).
-A reporting job takes ten minutes in one region and two in another. That is, the code is the same.
+A third case is a reporting job that takes ten minutes in one region and two in another. That is, the code is the same.
 Step 1: the team captures a short run in a test setup.
 Step 2: they see thousands of small get more exchanges.
 Step 3: each exchange pays the longer distance in the slow region.
@@ -533,8 +507,7 @@ What to notice: First, the database was never the slow part; that is, its own ti
   Capture > Many small fetches > Multiply by distance > Bigger batches > Move closer
   how: Read from left to right.
   desc: Counting messages reveals the cause. First, the fix follows from the count. Without it: the team would guess. Takeaway: multiply round trips by latency.
-The next part of this topic turns to another side of it: inspecting streaming protocols on the wire (server-sent events).
-A support team sees new tickets only every half minute. That is, the server claims to send them at once.
+The last case is a support screen that shows new tickets only every half minute. That is, the server claims to send them at once.
 Step 1: they capture on the server and see one small piece per ticket, immediately.
 Step 2: they capture on a client machine and see nothing for thirty seconds, then everything.
 Step 3: between the two is a proxy, so they check its settings.
@@ -557,7 +530,7 @@ You use these tools in many ordinary situations. That is, pick by the question.
 On Windows, netstat with the -ano option shows the process identifier, which you can look up in the task manager. For example, this finds the program holding a port.
 The command names differ between systems. In other words, tracert on Windows is traceroute elsewhere.
 Only test systems that you own or have permission to test.
-You use this when you must know what really crossed the wire. That is, not what the code meant to send.
+A capture answers what really crossed the wire. That is, not what the code meant to send.
 |Question|What to look at|Filter idea|
 |Which TLS version and name?|The hello messages|tls.handshake|
 |Which headers were sent?|HEADERS frames|http2|
@@ -576,7 +549,7 @@ Every database has its own wire protocol. That is, the same method of inspection
 |HTTP based stores|Ordinary HTTP|Dissector for HTTP|
 A dissector is the part of the tool that understands one protocol. For example, it names the fields for you.
 Redis commands can be read by eye when not encrypted. In other words, they are mostly plain text [17].
-Hosted databases force TLS. That is, you need the key log method from note 0.6.1a to see inside.
+Hosted databases usually force TLS. That is, you need the key log method to see inside.
 You meet event streams in many products. That is, wherever the server has news.
 |Use|Why one way is enough|Watch out for|
 |Live dashboards|Only the server updates|Many open connections|
@@ -650,15 +623,18 @@ A small script times the parts of a request, like curl does. That is, it measure
 import socket
 import threading
 import time
+
 server = socket.socket()
 server.bind(("127.0.0.1", 0))
 server.listen()
+
 def serve():
     conn, _ = server.accept()
     with conn:
         conn.recv(100)
         time.sleep(0.2)
         conn.sendall(b"done")
+
 threading.Thread(target=serve, daemon=True).start()
 start = time.perf_counter()
 client = socket.create_connection(server.getsockname(), timeout=5)
@@ -680,13 +656,15 @@ Change the sleep and see that only the second number moves, which is how timing 
   Start > Connected > Send > Reply received > Split the total
   how: Read from left to right.
   desc: Marks are taken at connect and at reply. The difference shows the server's share. First, two marks give two answers. Without it: a single total would not say where to look. Takeaway: time the stages.
-This program makes one request and writes the key log. That is, Python can set it directly.
+A second program makes one request and writes the key log. That is, Python can set it directly.
 ```
 # keylog_request.py
 import ssl
 import urllib.request
+
 context = ssl.create_default_context()
 context.keylog_filename = "keys.log"
+
 with urllib.request.urlopen("https://example.com", context=context) as reply:
     print(reply.status, reply.version)
 ```
@@ -700,12 +678,14 @@ Delete keys.log when you finish. That is, it can open the captured session.
   Create context > Name the key file > Request > Secrets written
   how: Read from left to right.
   desc: One extra line exports the secrets. First, the rest of the program is normal. Without it: the capture would stay closed. Takeaway: debugging can be switched on in one place.
-This program builds and reads a message header of this shape. That is, four small numbers.
+A third program builds and reads a database message header. That is, four small numbers.
 ```
 # header.py
 import struct
+
 header = struct.pack("<iiii", 100, 7, 0, 2013)
 length, request_id, response_to, op_code = struct.unpack("<iiii", header)
+
 print("length", length)
 print("request", request_id, "answers", response_to)
 print("operation", op_code)
@@ -720,7 +700,7 @@ The program does not connect to any database. That is, it only shows the layout.
   Pack four numbers > Sixteen bytes > Unpack > Read fields
   how: Read from left to right.
   desc: The header is just fixed size numbers. First, both sides must agree on byte order. Without it: the numbers would be read wrongly. Takeaway: a protocol is an agreement about bytes.
-This program parses event stream text. That is, it does what the browser does, in a smaller way.
+A fourth program parses event stream text. That is, it does what the browser does, in a smaller way.
 ```
 # sse_parse.py
 def parse(text):
@@ -733,6 +713,8 @@ def parse(text):
         elif line.startswith("data:"):
             data.append(line[5:].lstrip(" "))
     return events
+
+
 print(parse("data: one\n\n: keep-alive\ndata: two\n\ndata: unfinished"))
 ```
 Lines 5 to 8: an empty line completes an event.
@@ -778,6 +760,7 @@ def redact(line):
         if line.lower().startswith(key.lower()):
             return key + " [removed]"
     return line
+
 assert redact("Cookie: session=abc") == "Cookie: [removed]"
 assert redact("authorization: Bearer xyz") == "Authorization: [removed]"
 assert redact("Host: example.com") == "Host: example.com"
@@ -785,7 +768,7 @@ print("secrets removed")
 ```
 The last assertion is the normal case that must stay unchanged, while the first two must never leak.
 Remove secrets before sharing anything from a capture or a log. For example, run the file through such a filter, then read it yourself, because a filter only finds the patterns it knows. In other words, a person must still check for tokens in unusual places such as query strings, request bodies and error messages that echo the input.
-@layers d13f | How each failure shows up and what to do
+@layers d13f | Five common failures and what to do
   Ping blocked: Host seems down; Try the real port
   Capture too large: Disk fills; Filter and limit size
   Sensitive data saved: Exposure risk; Restrict and delete
@@ -793,15 +776,19 @@ Remove secrets before sharing anything from a capture or a log. For example, run
   Wrong clock: Confusing order; Sync time first
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
   desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, ping blocked shows as "host seems down", so the safe reaction is "try the real port". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
-Most failures have a simple cause. That is, check them in this order.
+Decryption failures have simple causes. That is, check them in this order.
 A browser may use HTTP/3 over UDP, so a TCP filter can show nothing at all. That is, check which protocol was used.
 Some programs never export secrets. For example, you then need logging inside the program or a test proxy you control.
 A small test can stop secrets from being committed.
 ```
 # test_ignore.py
 ignored = {"keys.log", "capture.pcapng"}
+
+
 def may_commit(name):
     return name not in ignored and not name.endswith((".log", ".pcapng"))
+
+
 assert not may_commit("keys.log")
 assert not may_commit("debug.pcapng")
 assert may_commit("main.py")
@@ -815,7 +802,7 @@ The first two asserts are the negative cases: neither a key file nor a capture m
 Change one thing and capture again, so that you know which change fixed it.
 Keep a short note of the working setup. For example, record the interface, the filter and the client you used.
 That note saves an hour next time. In other words, the setup is the hard part and the reading is easy.
-Wire level problems have clear signs. That is, look for these.
+Database captures have clear signs too. That is, look for these.
 If you can read your database queries in a capture without keys, so can anyone on the path. That is, turn encryption on.
 Set a maximum time for queries. For example, a runaway query then stops by itself.
 A connection that drops during a write leaves doubt about the result. In other words, the write may or may not have happened.
@@ -823,8 +810,12 @@ A small test can guard the query count.
 ```
 # test_queries.py
 sent = []
+
+
 def find_many(ids):
     sent.append(("find", list(ids)))
+
+
 find_many([1, 2, 3])
 assert len(sent) == 1
 assert sent[0][1] == [1, 2, 3]
@@ -845,8 +836,12 @@ A test can guard the recovery rule.
 ```
 # test_replay.py
 log = [(1, "a"), (2, "b"), (3, "c")]
+
+
 def after(last_id):
     return [text for number, text in log if number > last_id]
+
+
 assert after(1) == ["b", "c"]
 assert after(3) == []
 assert after(0) == ["a", "b", "c"]
@@ -887,7 +882,7 @@ Privacy rules may require masking. In other words, remove tokens and personal da
   how: Compare the three columns.
   desc: The three trade detail against safety and effort. First, pick the least detail that answers the question. Without it: you collect data you must then protect. Takeaway: see only what you need.
 Sampling keeps the volume and the risk low.
-Large systems hide and manage these messages with extra layers. That is, the protocol becomes infrastructure.
+Database messages pass through extra layers in large systems. That is, the protocol becomes infrastructure.
 First, proxies that understand the protocol can pool connections from many application copies.
 Second, service meshes can report timing for some database protocols.
 Third, sharded clusters add a router, so one query may fan out to many servers.
@@ -900,7 +895,7 @@ Keep drivers current. That is, they fix protocol faults.
   Sharded: a router forwards; many servers; key decides the fan out
   how: Compare the two columns.
   desc: The right column scales further and adds a hop. First, the query shape decides the cost. Without it: every query would visit every shard. Takeaway: give the router what it needs.
-Large systems put a fan out layer in front of the streams. That is, application servers do not hold every connection.
+Large systems also put a fan out layer in front of the streams. That is, application servers do not hold every connection.
 First, a gateway keeps the client connections and subscribes to a message broker.
 Second, the broker delivers each event to the gateways that need it.
 Third, HTTP/2 or HTTP/3 lets many streams share one connection.
@@ -918,31 +913,24 @@ ping is named after the sound of a sonar echo, and Wireshark was once called Eth
 |Year|What happened|Who or source|
 |1983|ping written|M. Muuss|
 |1988|tcpdump begins at a laboratory|V. Jacobson and others|
+|1997|HTTP/1.1 chunked encoding standardised|RFC 2068|
 |1998|Ethereal released|G. Combs|
 |2006|Renamed to Wireshark|Project [5]|
+|2009|MongoDB released publicly|10gen, now MongoDB|
 |2015|HTTP/2 published|RFC 7540|
+|2017|OP_MSG introduced in version 3.6|MongoDB [12]|
 |2018|TLS 1.3 published|RFC 8446 [11]|
 |2022|HTTP/2 specification refreshed|RFC 9113 [10]|
-|2009|MongoDB released publicly|10gen, now MongoDB|
-|2017|OP_MSG introduced in version 3.6|MongoDB [12]|
-|2021|Older message types deprecated or removed|MongoDB releases|
-|2024|Current driver specifications maintained openly|MongoDB|
-|1997|HTTP/1.1 chunked encoding standardised|RFC 2068|
 These tools are old and still central. In other words, learning them lasts for a career. Please verify dates in the tool histories before quoting them. For example, the same three commands appear in guides written decades apart.
-The name Wireshark suggests a hunter on the wire. The program was first called Ethereal and was renamed in 2006.
 SSLKEYLOGFILE keeps the old word SSL, the name of the protocol before it was called TLS. That is, names outlive versions.
-The key log format began as a browser debugging aid. Please verify dates in the listed sources before quoting them.
+The key log format began as a browser debugging aid.
 The word frame is used for the small units of HTTP/2. For example, each frame has a type and a stream number.
 The name wire protocol comes from the days when the message format was described as what goes on the wire. MongoDB takes its name from the word humongous.
 BSON is short for binary JSON, so the name tells you the idea [14].
 The word cursor comes from the Latin for runner: it marks where you are in a list. For example, a text cursor does the same on your screen.
-Please verify dates and defaults in the listed sources before quoting them. That is, versions change behaviour.
-The name BSON was chosen for the binary form, and MongoDB was released publicly in 2009.
 The name server-sent events says exactly what happens: the server sends events. The word chunk is ordinary English for a piece.
 The idea was specified as part of HTML, and the feature is used through the EventSource object [18].
 The word stream is borrowed from flowing water. That is, the data arrives continuously and not all at once.
-Please verify dates in the listed sources before quoting them. For example, the living HTML standard changes over time.
-The name server-sent events became a W3C recommendation in 2015, and it says who sends.
 ## 16
 Diagnosis itself can fail. That is, check your own method.
 |Failure|Blast radius|How you notice|Recovery|
@@ -965,11 +953,11 @@ Diagnosis itself can fail. That is, check your own method.
 |Connection limit hit|New viewers|Cannot connect|Add capacity|
 First, write the question you are answering. Second, note where and when you measured. Third, keep one variable changing. Fourth, store the evidence safely.
 A clear note of commands and results lets others check your work. For example, paste the command, its output and the time into the incident record, so that a colleague can repeat the step and see whether the result has changed since.
-The serious failure here is not a crash but a leak. That is, debugging files escape.
+The most serious failure with keys is not a crash but a leak. That is, debugging files escape.
 First, delete the files. Second, assume any secret inside them is exposed. Third, change tokens and passwords. Fourth, record what happened.
 Set the variable only in the one shell you use. For example, never set it for the whole computer.
 Practise the clean up with a test key file first.
-Failures at this layer affect every query. That is, the path to the data is shared.
+Database protocol failures affect every query. That is, the path to the data is shared.
 First, check whether connections open at all. Second, check authentication. Third, check command timing. Fourth, check reply sizes.
 Keep the driver's own event logging ready. For example, it reports when connections open and close.
 Practise a primary change in a test system first.
@@ -996,28 +984,22 @@ Beginners draw wrong conclusions from tools. That is, check these.
 |One query means one message|Simple view|Batches add more|
 |The database is slow|The page is slow|The distance may be|
 |Plain traffic is fine inside|Private network|A broken host can read it|
-|Capture shows everything|It is detailed|Encrypted data needs keys|
 |Writing is sending|The call returned|It may sit in a buffer|
 |It works locally, so it works|No proxy at home|Proxies change timing|
 |Reconnect recovers events|The browser retries|You must replay them|
 |Newline ends an event|Looks like a line|A blank line ends it|
 |One stream per feature|Easy to add|Connections add up|
-The fourth mistake wastes hours. For example, a health check that only connects to the port reports success while every request returns an error.
+Trusting an open port wastes hours. For example, a health check that only connects to the port reports success while every request returns an error.
 In other words, check the reply, not only the connection.
 Say what you tested and what you did not. For example, state that the port answered from your desk, but that nobody has tried it from the customer network yet.
-Beginners expect the tool to do the impossible. That is, check these.
-The second mistake comes from old guides. For example, forward secrecy means the server key alone no longer works.
+The belief about the server's certificate key comes from old guides. For example, forward secrecy means that key alone no longer works.
 In other words, export the secrets from the client or the server program.
 Also check the law and your employer's rules before capturing. That is, permission comes first.
-Ask if you are unsure.
-Then wait for the answer.
-Beginners assume the driver is free. That is, check these.
-The second mistake hides in reports. For example, a large result can need hundreds of fetches.
+The belief that one query is one message hides in reports. For example, a large result can need hundreds of fetches.
 In other words, watch the number of exchanges and not only the query time.
 Also never share a capture without checking it. That is, documents inside may hold personal data.
 Review a capture with a second person, because an odd pattern is easy to miss alone.
-Beginners expect a stream to behave like a normal request. That is, check these.
-The third mistake loses data silently. For example, the page looks alive but has missed an update.
+Trusting the reconnect loses data silently. For example, the page looks alive but has missed an update.
 In other words, give each event an id and honour the header.
 Also set headers that stop caching of the stream. That is, a cached stream makes no sense.
 Test each of these once on purpose.
@@ -1028,7 +1010,6 @@ Related tools and terms are easy to confuse. That is, compare them.
 |Port scanner|Probes many ports|Needs authorisation|
 |Load tester|Creates traffic|Measures capacity|
 |Log viewer|Reads application records|Not packets|
-|Tracing|Follows a request|Needs instrumentation|
 A port scanner can find open ports quickly, yet scanning systems without permission is not acceptable. That is, keep it to your own lab or an agreed test.
 For example, a team may scan its own staging network before a release. In other words, permission turns the same tool into a defence.
 Logs often tell what happened before you think of capturing.
@@ -1042,15 +1023,11 @@ Several tools answer nearby questions. That is, compare them.
 |Database profiler|Slow operations inside the server|No network view|
 |Explain plan|How a query runs|One query only|
 |Driver monitoring|Commands and timing in your program|No packets|
-|Packet capture|Messages and sizes|Needs care and keys|
-|Tracing|The call within a request|Links services|
 Each answers a different level of question. For example, a trace shows which service was slow and a capture shows why bytes stopped.
 In other words, start broad and go to packets last.
 A debugging proxy needs its own certificate to be trusted. That is, remove it again afterwards.
 Pick the smallest one that answers.
-Often that is enough.
-Several tools look at database behaviour. That is, compare them.
-Start with the driver's monitoring, because it needs no special rights. For example, it can print each command and its duration.
+For a database, start with the driver's monitoring, because it needs no special rights. For example, it can print each command and its duration.
 In other words, capture packets when the program's own view is not enough.
 Use the explain plan when the server itself is slow. That is, it shows whether an index was used.
 Together they cover the server, the program and the path.
@@ -1064,7 +1041,6 @@ Several ways deliver updates to a browser. That is, compare them.
 They suit different needs. For example, a slow changing figure is fine with polling.
 In other words, do not choose a stream when a refresh every minute is enough.
 The capture method in this note applies to all of them. That is, look at times and sizes.
-Write down the delay each one gives.
 ## 19
 Choose the tool by the question and the cost. That is, start small.
 |Situation|Choice|Price|
@@ -1077,7 +1053,7 @@ The sensible default is to use the light tools first and capture last. In other 
 If an incident is urgent, capture early enough that the fault is still there.
 Delete captures when the case is closed.
 Write the procedure down for your team.
-Choose the tool by the question. That is, decide what you need to prove.
+For encrypted traffic, choose by what you need to prove. That is, not every question needs keys.
 |Question|Good choice|Price|
 |What headers did my browser send?|Developer tools|Browser only|
 |What did my library really send?|Capture with key log|Handling secrets|
@@ -1085,9 +1061,8 @@ Choose the tool by the question. That is, decide what you need to prove.
 |Are packets being lost?|Plain capture|No content needed|
 |What happens in production?|Proxy metrics and logs|Less detail|
 A sensible default is logs first, then a capture without keys, then keys. In other words, take more detail only when needed.
-Remove the files the same day. That is, do not keep them just in case.
 Then write down what you learned. For example, the next person may not need a capture at all.
-Choose the tool by where you think the time goes. That is, start with a guess and test it.
+For a slow database call, start with a guess and test it. That is, choose by where you think the time goes.
 |Suspicion|Good choice|Price|
 |Slow query inside the server|Profiler and explain|Some overhead|
 |Too many queries|Driver monitoring|Code change|
@@ -1095,9 +1070,8 @@ Choose the tool by where you think the time goes. That is, start with a guess an
 |Large replies|Capture or logging sizes|Privacy|
 |Distance|Ping and round trip count|Very little|
 A sensible default is to log command durations in the application. In other words, you see trouble without capturing anything.
-Delete captures when the question is answered. That is, do not build a second copy of your data.
 Then repeat the same measurement after the fix, under the same conditions, so that you can trust the difference.
-Choose by direction, rate and reach. That is, start with the message flow.
+For updates to a page, choose by direction, rate and reach. That is, start with the message flow.
 |Situation|Good choice|Price|
 |Server news to a page|Server-sent events|Open connections|
 |Two way chat|WebSocket|Reconnect logic|
@@ -1124,7 +1098,6 @@ Interviewers ask how you debug a failing connection. That is, give a sequence.
 |What is a cursor?|A marker for fetching the next batch|
 |Why reuse the client?|To avoid repeated setup|
 |Why can a fast query feel slow?|Round trips and large replies|
-|How do you read encrypted traffic?|With a session key log|
 |How are events separated?|By a blank line|
 |What breaks streaming behind a proxy?|Response buffering|
 |Why send comments?|To keep idle connections open|
@@ -1133,15 +1106,15 @@ Interviewers ask how you debug a failing connection. That is, give a sequence.
 A strong answer states the order, says what each result would mean and mentions permission for captures.
 For example, explain how you would separate a DNS fault, a firewall drop, a closed port and an application error with four commands.
 Then describe how you would record the evidence and check the fix afterwards.
-Interviewers ask this to test your understanding of TLS. That is, explain what the keys are.
+TLS questions test whether you know what the keys are. That is, explain them simply.
 A strong answer mentions permission. For example, you only inspect traffic you are allowed to see.
 Then say what you would use in production. That is, logs and traces rather than decryption.
 If asked about HTTP/3, say it runs over UDP. In other words, the filters change although the key log idea stays.
-Interviewers use this to test what happens below the library. That is, describe the messages.
+Database questions test what happens below the library. That is, describe the messages.
 A strong answer counts round trips. For example, a hundred small queries at five milliseconds each cost half a second.
 Then offer the fix. That is, one query for many ids.
 If asked how you would prove it, describe the capture and the count. In other words, show evidence rather than opinion.
-Interviewers use this to test your sense of long connections. That is, explain what keeps them working.
+Stream questions test your sense of long connections. That is, explain what keeps them working.
 A strong answer mentions measuring at both ends. For example, compare send and arrival times.
 Then say how you would scale. That is, a gateway tier with a broker behind it.
 If asked about HTTP/2, say that many streams can share one connection. In other words, the per site limit matters much less.
@@ -1169,18 +1142,14 @@ Test your memory. That is, cover the right column and answer.
 |What does HTTP/1.1 use for unknown length?|Chunked encoding|
 |Which header resumes a stream?|Last-Event-ID|
 |What does a burst suggest?|Something is buffering|
-If one answer was hard, reread step 4. In other words, run each tool once on your own machine.
+If one answer was hard, reread section 4. In other words, run each tool once on your own machine.
 As a practice task, look up a name, ping the address and then fetch the page with curl, noting each output.
 Then run the timing script and explain what the two checks prove. Write your answer down.
-If an answer was hard, reread step 4. In other words, draw the file, the capture and how they are matched.
-As practice, capture one request to a public test page and find the server name in the first hello. You need no keys for that.
+As further practice, capture one request to a public test page and find the server name in the first hello. You need no keys for that.
 Then repeat the capture without the variable set.
-If an answer was hard, reread step 4. In other words, draw the messages of one first query.
-As practice, turn on your driver's command logging and load one page. Then count the commands.
+A third task is to turn on your driver's command logging and load one page. Then count the commands.
 Then list which of your services talk to a database, and check that each one shares a single client.
-Then fix any that do not.
-If an answer was hard, reread step 4. In other words, draw the path and mark each place that can hold bytes.
-As practice, run the parser and remove one blank line from the input. Then explain the result.
+Last, run the parser and remove one blank line from the input. Then explain the result.
 Then open the network panel on a site with live updates and find the long request that never finishes.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.

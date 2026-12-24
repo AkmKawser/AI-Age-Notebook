@@ -2259,7 +2259,7 @@
    "note": "0.11",
    "key": "d13f",
    "kind": "layers",
-   "title": "How each failure shows up and what to do",
+   "title": "Common failures and what to do",
    "data": [
     "Idle entry removed: Errors after quiet periods; Keepalives or reconnect",
     "Ports exhausted: New connections fail, old work; Pool connections, add addresses",
@@ -2971,7 +2971,7 @@
    "note": "0.17",
    "key": "d13f",
    "kind": "layers",
-   "title": "How each failure shows up and what to do",
+   "title": "Common failures and what to do",
    "data": [
     "Forgetting to close: Too many open files; Use with blocks",
     "One recv assumed to be one message: Cut messages; Frame and loop",
@@ -3720,7 +3720,7 @@
    "note": "0.20",
    "key": "d13f",
    "kind": "layers",
-   "title": "How each failure shows up and what to do",
+   "title": "Common failures and what to do",
    "data": [
     "Certificate expired: Every client fails; Automate renewal and alert",
     "Name mismatch: Warning for that name; Issue for the right names",
@@ -4221,7 +4221,7 @@
    "note": "0.27",
    "key": "d13f",
    "kind": "layers",
-   "title": "How each failure shows up and what to do",
+   "title": "Common failures and what to do",
    "data": [
     "Rule too wide: Nothing, until abused; Narrow the source",
     "Rule too narrow: Broken service; Add the exact path",
@@ -4279,15 +4279,6 @@
   },
   {
    "note": "0.28",
-   "key": "d1bb",
-   "kind": "flow",
-   "title": "What happens before your request",
-   "data": [
-    "TCP handshake > TLS handshake > Request > Response"
-   ]
-  },
-  {
-   "note": "0.28",
    "key": "d2",
    "kind": "seq",
    "title": "Filling a long pipe",
@@ -4321,21 +4312,24 @@
   },
   {
    "note": "0.28",
-   "key": "d3",
-   "kind": "flow",
-   "title": "The round trips before the first byte",
-   "data": [
-    "DNS lookup > TCP handshake > TLS handshake > Request > First byte"
-   ]
-  },
-  {
-   "note": "0.28",
    "key": "d4",
    "kind": "cols",
    "title": "What helps small and large requests",
    "data": [
     "Small requests: fewer round trips; reuse connections; nearer servers; less waiting",
     "Large transfers: enough window; low loss; more bandwidth; parallel streams"
+   ]
+  },
+  {
+   "note": "0.28",
+   "key": "dm",
+   "kind": "layers",
+   "title": "Where the time goes, and what removes the wait",
+   "data": [
+    "Path: Latency; Round trip time; Packet loss",
+    "Link: Bandwidth; Throughput; Bandwidth-delay product",
+    "Setup: Handshake; Keep-alive; Connection pool",
+    "Transport: HTTP/2; HTTP/3; QUIC"
    ]
   },
   {
@@ -4388,26 +4382,6 @@
   },
   {
    "note": "0.28",
-   "key": "d4b",
-   "kind": "flow",
-   "title": "Stages 1 to 3, fewer trips and fewer bytes",
-   "data": [
-    "New connection each time > Reuse connections > Compress and cache"
-   ]
-  },
-  {
-   "note": "0.28",
-   "key": "d5b",
-   "kind": "layers",
-   "title": "Stages 4 and 5, shorter road and better transport",
-   "data": [
-    "Users: Phones; Laptops",
-    "Edge: Cached copy nearby; HTTP/3",
-    "Origin: Your servers"
-   ]
-  },
-  {
-   "note": "0.28",
    "key": "d4bb",
    "kind": "flow",
    "title": "Stages 1 to 3, removing repeated setup",
@@ -4444,16 +4418,6 @@
    "title": "A real switch, one of the places queues form",
    "data": [
     "switch"
-   ]
-  },
-  {
-   "note": "0.28",
-   "key": "d6b",
-   "kind": "star",
-   "title": "What adds up to the wait",
-   "data": [
-    "center: Time to show a page",
-    "leaves: Name lookup; Handshake; Distance; Queues; Server work; Transfer"
    ]
   },
   {
@@ -4600,7 +4564,7 @@
    "note": "0.28",
    "key": "d13f",
    "kind": "layers",
-   "title": "How each failure shows up and what to do",
+   "title": "Five common failures and what to do",
    "data": [
     "Testing from one place: Good results, unhappy users; Test from user regions",
     "Trusting averages: Hidden slow group; Track percentiles",
@@ -4739,21 +4703,25 @@
   },
   {
    "note": "0.29",
-   "key": "d3",
-   "kind": "flow",
-   "title": "The order of checks",
-   "data": [
-    "Name resolves? > Host reachable? > Port open? > Protocol reply? > Capture packets"
-   ]
-  },
-  {
-   "note": "0.29",
    "key": "d4",
    "kind": "cols",
    "title": "Active and passive tools",
    "data": [
     "Active: sends test traffic; easy to run; may be filtered; can add load",
     "Passive: watches real traffic; shows truth; needs access; may expose data"
+   ]
+  },
+  {
+   "note": "0.29",
+   "key": "dm",
+   "kind": "layers",
+   "title": "Which tool answers which question",
+   "data": [
+    "Name: nslookup; dig",
+    "Path: ping; traceroute",
+    "Port: ss; netstat",
+    "Reply: curl",
+    "Packets: tcpdump; Wireshark; Key log file"
    ]
   },
   {
@@ -5088,7 +5056,7 @@
    "note": "0.29",
    "key": "d13f",
    "kind": "layers",
-   "title": "How each failure shows up and what to do",
+   "title": "Five common failures and what to do",
    "data": [
     "Ping blocked: Host seems down; Try the real port",
     "Capture too large: Disk fills; Filter and limit size",

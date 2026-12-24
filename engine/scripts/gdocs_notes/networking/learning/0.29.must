@@ -1,0 +1,18 @@
+# What a beginner must learn from 0.29 (Rule 118); merge of old 0.6.1, 0.6.1a, 0.6.1b and 0.6.1c
+FROM: Stevens and Fall, TCP/IP Illustrated; Sanders, Practical Packet Analysis; Wireshark User's Guide; MongoDB Manual, Wire Protocol; WHATWG HTML Living Standard, Server-sent events
+MAIN: dm
+ping | What does ping tell you, and what does silence not prove? | both
+traceroute | What does traceroute list, and what does a star mean? | both
+nslookup/dig | What do nslookup and dig show? | both
+ss/netstat | What do ss and netstat show? | both
+curl | What can curl show about a reply? | both
+Packet capture | What is a packet capture? | explain
+Capture filter | What happens to packets that a capture filter leaves out? | explain
+Display filter | What does a display filter change? | explain
+Key log file | What is in a key log file, and why is it dangerous? | both
+Frame | What is a frame in HTTP/2? | explain
+Wire protocol | What is a wire protocol? | explain
+Cursor | What is a cursor in a database reply? | explain
+Server-sent events | How does a server send events in one response? | explain
+Event | What ends one event in the text? | explain
+Chunked encoding | Why does HTTP/1.1 use chunks? | explain

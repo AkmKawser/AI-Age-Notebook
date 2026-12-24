@@ -398,7 +398,7 @@ These are the common attacks that the controls above answer. That is, know what 
 |Password guessing|Many login attempts|Rate limits, strong sign in|
 |DDoS flood|Traffic from many machines|Provider capacity and filtering|
 No single row protects against all of them. In other words, layers are needed.
-@layers d13f | How each failure shows up and what to do
+@layers d13f | Common failures and what to do
   Rule too wide: Nothing, until abused; Narrow the source
   Rule too narrow: Broken service; Add the exact path
   Stale access: Former staff still connect; Remove accounts and keys

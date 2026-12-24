@@ -1,0 +1,18 @@
+# What a beginner must learn from 0.28 (Rule 118); merge of old 0.5, 0.5.1 and 0.5.2
+FROM: Kurose and Ross, Computer Networking (delay, loss and throughput); Grigorik, High Performance Browser Networking; RFC 9000 (QUIC); RFC 9114 (HTTP/3); RFC 7323 (window and BDP)
+MAIN: dm
+Latency | What is latency and what are its four parts? | both
+Round trip time/RTT | What is a round trip time, and why does each exchange cost one? | both
+Bandwidth | What is bandwidth, and what does it not change? | both
+Throughput | Why is throughput lower than the link allows? | both
+Bandwidth-delay product/BDP | What does the bandwidth-delay product tell the sender? | both
+Packet loss | Why does the same loss hurt a long path more? | both
+Percentile | What does p99 mean, and why not use the average? | explain
+Jitter | What is jitter? | explain
+Slow start | How does a new TCP connection begin to send? | explain
+Head-of-line blocking | What is head-of-line blocking? | explain
+Handshake | What is a handshake and how many round trips does it cost? | both
+Keep-alive | What does keep-alive save? | both
+Connection pool | What does a connection pool do, and what can it not fix? | both
+QUIC | What is QUIC and what does a lost packet delay in it? | both
+HTTP/3 | What is HTTP/3 carried over? | both

@@ -14,31 +14,22 @@ If you do not understand it, you will spend money where it cannot help.
   Bandwidth: how much per second; set by the link; matters for big transfers; can be bought
   how: Read each row across the two columns.
   desc: The left column is delay. The right column is volume. First, they need different fixes. Without it: a faster line may not speed up a chatty application. Takeaway: know which one you lack.
-The next part of this topic turns to another side of it: network performance and http/3 (quic).
-In real life: QUIC is software, a library used by browsers and servers that runs over UDP [9].
 A fast Internet line does not guarantee a fast page. That is, a page needs many messages back and forth before it appears.
 Each exchange takes time to travel. For example, a message to a far continent and back can take a few hundred milliseconds.
 A page that needs ten such exchanges in a row will feel slow on any line, however wide.
 ==Waiting for round trips, not lack of bandwidth, is often what makes a page slow.== That is, distance and order matter most.
 Loss makes it worse. A single lost packet can hold back data that has already arrived.
-If you do not understand this topic, you may buy more bandwidth and see no change at all.
 @flow d1b | Where the waiting comes from
   Find address > Connect > Secure > Request > Wait > Receive
   how: Read from left to right.
   desc: Before the first byte of a page arrives, several exchanges happen in order. First, each one costs a trip across the network. Without it: you would look only at the size of the file. Takeaway: count the trips before the bytes.
-The next part of this topic turns to another side of it: the cost of opening a connection (tcp and tls round trips, keep-alive and pooling).
-In real life: connections are set up by software in the operating system and in your application libraries, across physical cables and radio links [14] [15].
+Opening a connection is the clearest case of this waiting. That is, the setup costs trips before any useful byte moves.
 A program wants to ask a server one small question. That is, a request of a few hundred bytes.
 Before it can ask, it must open a conversation. The two machines exchange messages to agree that both are ready.
 If the conversation is encrypted, they must also agree on keys. For example, that needs at least one more exchange.
 Each exchange takes a full trip there and back. Across an ocean, one trip can take more than a tenth of a second.
 So a tiny request can spend most of its time waiting to start. In other words, the setup costs far more than the question.
 A new connection costs several round trips before the first useful byte arrives. By this I mean that reusing connections is one of the cheapest speed gains.
-If you do not understand this topic, your service may open thousands of new connections a second and blame the slowness on the database.
-@flow d1bb | What happens before your request
-  TCP handshake > TLS handshake > Request > Response
-  how: Read from left to right.
-  desc: Two setup exchanges come before the real work. First, each one waits for the other side. Without it: the two sides could not agree or encrypt. Takeaway: pay the setup once and use it many times.
 ## 2
 Think of water supplied through a long pipe. That is, the pipe's width and its length matter in different ways.
 First, the width decides how much water flows each second. This is bandwidth.
@@ -55,7 +46,7 @@ For example, a very wide and very long pipe holds a lot of water, and filling it
   how: Read from top to bottom.
   desc: Water enters at once but arrives after the pipe length. The flow becomes steady once the pipe is full. First, the delay is the length, not the width. Without it: you would think a wider pipe delivers the first drop sooner. Takeaway: width and length are different.
 The analogy stops at one point. That is, networks also resend lost data and slow down on their own.
-Think of ordering food from a shop across town. That is, the van has a size and the road has a length.
+A second picture shows what the road does to many small orders. Think of ordering food from a shop across town.
 First, a bigger van carries more boxes at once, which is bandwidth.
 Second, the road still takes the same time to drive, which is latency.
 Third, if you must phone, wait, pay and wait before the van leaves, you add trips.
@@ -67,8 +58,8 @@ The worker who plans well asks for everything in one call. That is, fewer conver
   Road length: how long a trip takes; matters for many small exchanges
   how: Compare the two columns.
   desc: The left column is bandwidth. The right column is latency. First, pages with many small files feel the road, not the van. Without it: you would fix the wrong one. Takeaway: know which of the two limits you.
-The analogy stops at one point. That is, a network sends thousands of small packets and adjusts its speed as it goes.
-Think of phoning a shop to ask one question. That is, you do not start with the question.
+This picture has a limit too. That is, a network sends thousands of small packets and adjusts its speed as it goes.
+A third picture explains the setup cost. Think of phoning a shop to ask one question.
 First, you dial and wait until someone answers.
 Second, you check that you reached the right shop and can hear each other.
 Third, you confirm who you are before discussing your order.
@@ -81,7 +72,7 @@ Keeping the line open is keep-alive. For example, a support desk that keeps seve
   Connection: TCP handshake; certificate check; keys; request; keep-alive
   how: Compare the two columns line by line.
   desc: Each phone step has a network twin. First, the ceremony is the same for one question or many. Without it: you would not know who you speak to. Takeaway: ask many questions per call.
-The analogy stops at one point. That is, an open connection also costs memory on both sides, even while silent.
+Here too the match is not exact. That is, an open connection also costs memory on both sides, even while silent.
 ## 3
 Learn these words first, since every measurement tool reports them [2]. That is, they are the units of speed.
 |Word|Plain meaning|Example|
@@ -89,65 +80,53 @@ Learn these words first, since every measurement tool reports them [2]. That is,
 |RTT|There and back|80 ms|
 |Bandwidth|Capacity per second|100 Mbit/s|
 |Throughput|Useful data actually moved|70 Mbit/s|
-|Jitter|Variation in delay|5 to 50 ms|
+|Jitter|Variation in delay, so packets arrive unevenly and speech breaks up|5 to 50 ms|
 |Loss|Share of packets lost|0.5 percent|
 |BDP|Bandwidth times RTT|Data in flight|
 |p99|The slowest one percent|Tail latency|
-Percentiles describe the slow cases. For example, a p99 of two seconds means one request in a hundred takes at least that long.
-An average hides the slow ones. In other words, two services with the same average can feel very different. So report both the typical and the slow cases.
-Learn these words first [10] [11]. That is, performance reports use them.
-|Word|Plain meaning|Small example|
-|Latency|Time for data to travel|40 milliseconds one way|
-|Round trip time|There and back|80 milliseconds|
-|Bandwidth|The most data per second|100 megabits|
-|Throughput|The data actually delivered per second|60 megabits|
-|Multiplexing|Many requests sharing one connection|Images and script together|
-|Head-of-line blocking|One stuck item holds back those behind|A lost packet stalls all|
-|RTT|Time for one trip there and back|80 milliseconds|
+|Multiplexing|Many requests sharing one connection at the same time|Images and script together|
 |Handshake|Messages that set up a conversation|Three for TCP|
 |TLS|Encryption for the connection|Used by HTTPS|
 |Keep-alive|Leave the connection open for reuse|Next request is faster|
 |Pool|A set of open connections ready to borrow|20 database connections|
 |TIME_WAIT|A closed connection still held briefly|Uses a port|
-QUIC is a transport protocol that runs over UDP and includes encryption. In other words, it combines jobs that TCP and TLS did separately.
-HTTP/3 is HTTP carried over QUIC. For example, the same requests and replies travel on a new road.
-A handshake is the opening talk before useful data can flow.
-TLS (the protocol that encrypts web traffic) is built into QUIC.
-Learn these words first [14] [15]. That is, performance tools use them.
+Percentile means a point in the sorted results. For example, a p99 of two seconds means one request in a hundred takes at least that long. An average hides the slow ones, so report both the typical and the slow cases.
+Two services with the same average can feel very different. In other words, the slow tail is what people remember.
 A round trip time depends mostly on distance. In other words, faster hardware does not shorten the path.
 Light in fibre covers about 200 kilometres in a millisecond. For example, 4000 kilometres needs at least 40 milliseconds there and back.
 Learn to read them in a timing report, because each one points to a different delay.
 ## 4
 In real life: a page that takes three seconds may spend most of that on many round trips rather than on downloading [3].
 Why this matters so much: users notice delay, and costs follow bandwidth. A design that ignores distance and round trips cannot be fixed later by buying more. That is, performance begins in architecture.
-Latency has parts: propagation over distance, transmission of the bits onto the link, processing at each device and queueing when busy. Light in fibre travels at about two thirds of its speed in vacuum, roughly 200 kilometres per millisecond [4].
-Bandwidth limits how fast bytes can be put on the link. Throughput is what you actually achieve, and it is often less because of protocol overhead, windows and loss.
-The bandwidth-delay product is bandwidth multiplied by round trip time. ==A sender must keep about that much unconfirmed data to fill the path.== A window smaller than that wastes capacity [5].
-Loss matters greatly for loss-based congestion control. A common approximation says throughput falls with the round trip time and with the square root of the loss rate [6]. ==The same loss rate hurts a long path much more than a short one.==
-Every extra round trip costs a full round trip time: a name lookup, a TCP handshake, a TLS handshake and then the request. So reusing connections and reducing round trips helps more than raising bandwidth for small requests. Count them before you optimise anything else. Then measure.
+Latency is the time that data needs to travel one way. It has four parts: propagation over distance, transmission of the bits onto the link, processing at each device and queueing when busy. Light in fibre covers roughly 200 kilometres per millisecond, about two thirds of its speed in vacuum [4].
+Round trip time, or RTT, is how long a message and its answer take together. ==Every extra exchange costs at least one full round trip, however small the message is.== So reusing connections helps small requests more than a wider link does.
+Bandwidth is the most data that a link can carry per second. Buying a wider link raises it, but it does not shorten the journey, so a small request arrives no sooner.
+Throughput is the rate that you actually achieve. It is often lower than the link allows, because protocol overhead, small windows and lost packets all take their share.
+Bandwidth-delay product, or BDP, is the amount of data that must be on its way to keep a link full. You multiply the capacity by the time for a trip there and back. ==A sender must keep about that much unconfirmed data to fill the path.== A smaller window wastes capacity [5].
+Packet loss means that some data never arrives and must be sent again. A common approximation says that speed falls with the round trip time and with the square root of the loss rate [6]. ==The same loss rate hurts a long path much more than a short one.==
 What this is NOT: a speed test number is not your application's speed. It measures a particular server with many parallel streams.
-@flow d3 | The round trips before the first byte
-  DNS lookup > TCP handshake > TLS handshake > Request > First byte
-  how: Read from left to right.
-  desc: Each step may cost a round trip. Reuse removes several of them. First, distance multiplies all of these. Without it: you might blame the server for delay that happens before it is reached. Takeaway: count the trips.
 @cols d4 | What helps small and large requests
   Small requests: fewer round trips; reuse connections; nearer servers; less waiting
   Large transfers: enough window; low loss; more bandwidth; parallel streams
   how: Compare the two columns.
   desc: Small requests are limited by delay. Large transfers are limited by volume and window. First, the right fix differs. Without it: you might apply the wrong one. Takeaway: match the fix to the size.
-* Latency, throughput and loss are different limits, and the bandwidth-delay product tells how much must be in flight.
-The next part of this topic turns to another side of it: network performance and http/3 (quic).
-In real life: QUIC runs inside the program as a library, and the operating system only moves its UDP packets [9].
-Why this matters so much: users leave slow pages, and every service call inside your system pays the same costs. Small delays add up across a chain of calls.
-First, delay has parts. Signals take time to travel. Devices take time to send and queue packets. Servers take time to answer. You can reduce the second and third, but not the speed of light.
-Second, TCP starts carefully. It sends a small amount and grows as acknowledgements return, which is called slow start. So a short transfer may finish before the line reaches full speed.
-Third, older web versions lined requests up. HTTP/1.1 handles one request at a time on a connection. HTTP/2 shares one connection among many requests [11]. ==HTTP/2 removed the waiting line in HTTP, but one lost TCP packet still stalls every request on that connection.== That is, the line moved down to the transport.
-Fourth, QUIC gives each request its own stream. ==In QUIC, a lost packet delays only the stream it belonged to.== By this I mean that other requests carry on.
-Fifth, QUIC merges the transport and security handshakes. A new connection needs one round trip before data, and a returning one can send data at once, with some risk of replay [9] [12].
-Sixth, a QUIC connection is named by an identifier, not by addresses. A phone that moves from Wi-Fi to mobile data can keep the same connection.
+@layers dm | Where the time goes, and what removes the wait
+  Path: Latency; Round trip time; Packet loss
+  Link: Bandwidth; Throughput; Bandwidth-delay product
+  Setup: Handshake; Keep-alive; Connection pool
+  Transport: HTTP/2; HTTP/3; QUIC
+  how: Read each row on its own: the name on the left is one place where time goes.
+  desc: The first row is distance and loss. The second row is how much fits and how much really moves. The third row is the opening talk and the two ways to avoid paying for it again. The fourth row is the protocols that share one connection. First, find the row that holds your delay. Second, change something in that row only. Without it: you would widen the link when the setup is slow. Takeaway: name the row, then fix it.
+* Latency, throughput and loss are different limits. Cut round trips first, keep connections warm, and stop one lost packet from blocking everything else.
+Slow start is how TCP begins a new connection. It sends a small amount and grows as confirmations return [15]. So a short transfer may finish before the line reaches full speed, and a warm connection moves data faster than a new one.
+Head-of-line blocking means that one stuck item holds back everything behind it. HTTP/1.1 handles one request at a time on a connection, while HTTP/2 shares one connection among many requests [10]. ==HTTP/2 removed the waiting line in HTTP, but one lost TCP packet still stalls every request on that connection.== That is, the line moved down to the transport.
+QUIC is a transport protocol that runs over UDP and includes encryption [9]. It gives each request its own stream. ==In QUIC, a lost packet delays only the stream it belonged to.== By this I mean that other requests carry on.
+HTTP/3 is HTTP carried over QUIC [11]. The requests and replies keep their meaning, and only the road underneath is new.
+QUIC merges the transport and security exchanges. A new connection needs one round trip before data, and a returning one can send data at once, with some risk that an attacker repeats it.
+A QUIC connection is named by an identifier, not by addresses. A phone that moves from Wi-Fi to mobile data can keep the same connection.
 There are costs. Some networks block UDP, so clients fall back to TCP. Handling packets in a program can use more processor time.
-What this is NOT: HTTP/3 does not shorten the distance to your server. It removes some waiting. A nearby copy of the content still helps more for far users.
-* Cut round trips first, then keep one lost packet from blocking everything else.
+HTTP/3 does not shorten the distance to your server. It removes some waiting, and a nearby copy of the content still helps more for far users.
+Compare how the two ways open a connection.
 @seq d3b | Opening a connection, old and new
   actors: Browser; Server
   0>1 TCP hello
@@ -158,22 +137,17 @@ What this is NOT: HTTP/3 does not shorten the distance to your server. It remove
   1>0 QUIC reply, ready
   how: Read from top to bottom.
   desc: The first four arrows are the older way, two exchanges one after the other. The last two are QUIC, one exchange. First, one trip is saved. Without it: each new connection waits twice. Takeaway: fewer handshakes means faster starts.
-A packet is a small piece of data with its own address label (the header).
 Both sides must support the new version before it is used.
-The next part of this topic turns to another side of it: the cost of opening a connection (tcp and tls round trips, keep-alive and pooling).
-In real life: each open connection is a small record and two buffers held in the memory of both machines [16].
-Why this matters so much: setup cost is invisible on a developer's machine, where a round trip takes almost no time. It appears when users are far away or traffic is high.
-First, TCP opens with three messages: the client asks, the server agrees and the client confirms. The client can send data after one round trip [14].
-Second, TLS 1.3 adds one round trip for a new session [15]. Older TLS 1.2 usually needed two.
-Third, so a new secure connection costs about two round trips before the request is sent, and a third passes before the answer arrives.
+Now count the cost of opening a connection. That is, look at what happens before the request.
+The cost is invisible on a developer's machine, where a round trip takes almost no time. It appears when users are far away or traffic is high.
+Handshake is the opening exchange of messages before useful data can flow. TCP opens with three messages, so the client can send data after one round trip [13]. TLS 1.3 adds one more for a new session [14], and the older TLS 1.2 usually needed two.
+A new secure connection therefore costs about two round trips before the request is sent, and a third passes before the answer arrives.
 With a 100 millisecond round trip, a new HTTPS request takes about 300 milliseconds, while a reused one takes about 100. That is, two thirds of the time was setup.
-Fourth, name lookup comes even earlier if the address is not cached.
-Fifth, a new TCP connection also starts slowly. It sends only a little at first and grows as replies arrive, so a warm connection moves data faster [17].
-Sixth, servers pay too. Creating keys uses processor time, and some databases start a new process or thread for every connection.
-Keep-alive and pooling remove the repeated cost by leaving connections open. By this I mean that only the first request pays for setup.
-Seventh, TLS can resume an earlier session and HTTP/3 combines transport and encryption setup, which saves round trips. Early data can save more, but it can be replayed by an attacker.
-What this is NOT: a pool does not make a slow query fast. It removes only the cost of opening and closing.
-* Open a few connections, keep them warm and share them.
+Servers pay too. Creating keys uses processor time, and some databases start a new process or thread for every connection.
+Keep-alive means leaving a connection open after a request, so that the next request can use it. Only the first request pays for the setup, and each later one costs a single round trip.
+Connection pool is a set of open connections that a program keeps ready to lend. A caller borrows one, uses it and returns it. It does not make a slow query fast, because it removes only the cost of opening and closing.
+TLS can also resume an earlier session with a shorter setup. Early data can save one more trip, but an attacker can replay it.
+Here is that setup message by message.
 @seq d3bb | A new secure connection
   actors: Client; Server
   0>1 SYN
@@ -202,26 +176,8 @@ Stage 5: the team sets a budget for response time and watches the slowest reques
   how: Read left to right.
   desc: Bytes are cut, a target is set, slow cases are watched and changes are noticed. First, what is measured stays fast. Without it: speed would erode slowly. Takeaway: budget and monitor.
 In other words, speed improves by trips, distance, bytes and attention.
-The next part of this topic turns to another side of it: network performance and http/3 (quic).
-We grow one slow site into a fast one. That is, each stage attacks a different wait.
-Stage 1: one server far from users, one connection per file, no compression.
-Stage 2: connections are kept open and reused, so handshakes happen once.
-Stage 3: files are compressed and cached, so fewer bytes and fewer requests travel.
-@flow d4b | Stages 1 to 3, fewer trips and fewer bytes
-  New connection each time > Reuse connections > Compress and cache
-  how: Read from left to right.
-  desc: First every file pays for a handshake. Then one connection is reused. Then less data travels. First, these changes are cheap. Without it: you would pay for the same work again and again. Takeaway: reuse before you buy.
-Stage 4: copies are placed near users by a content delivery network, which shortens the road.
-Stage 5: HTTP/2 and then HTTP/3 are switched on, so many requests share a connection with less blocking.
-@layers d5b | Stages 4 and 5, shorter road and better transport
-  Users: Phones; Laptops
-  Edge: Cached copy nearby; HTTP/3
-  Origin: Your servers
-  how: Read from top to bottom.
-  desc: Users reach a near copy over a modern protocol. Only misses travel to your servers. First, distance is reduced before protocol tricks. Without it: every request would cross the world. Takeaway: move content closer, then send it better.
-Note 0.5.1 covers packet sizes, small-packet delays and tuning in depth. For example, it explains path MTU discovery.
-The next part of this topic turns to another side of it: the cost of opening a connection (tcp and tls round trips, keep-alive and pooling).
-We grow one checkout service that calls a payment service. That is, each stage exposes a new cost.
+A service inside a company grows in the same way. That is, each stage exposes a new cost of opening connections.
+A checkout service calls a payment service for every order.
 Stage 1: every call opens a new connection. With little traffic nobody notices.
 Stage 2: the payment service moves to another region and each call now waits much longer.
 Stage 3: the team reuses connections with keep-alive, and the wait drops.
@@ -246,17 +202,12 @@ Performance belongs in design from the start. That is, set targets and budgets e
 |High-level design|Placement and caching|How far is the data?|
 |Application architecture|Round trips and payloads|How many calls per page?|
 |Low-level design (current focus)|Windows, buffers, timeouts|Is anything waiting?|
-|Requirements (current focus)|A speed target|How fast must the page show?|
-|Low-level design|Protocol settings|Is HTTP/3 enabled?|
-|High-level design (current focus)|Distance and hops|Which calls cross regions?|
 A latency budget splits the total allowed time among steps. For example, if the page may take 500 ms and network takes 200 ms, the servers have the rest.
-Chatty designs multiply delay. In other words, ten sequential calls of 80 ms cost almost a second before any work is done.
 Make calls in parallel when they do not depend on each other.
-Performance belongs in the requirements, not only in tuning. That is, set a target before you design.
 A target should name a percentile. For example, ninety-five of every hundred requests finish within 300 milliseconds.
 ==Averages hide the slow users, so always look at percentiles.== That is, the slowest few often matter most.
 Then count the calls in a chain. In other words, ten calls of 30 milliseconds in a row already take 300.
-Connection cost belongs in your latency budget. That is, count round trips for each hop.
+Connection cost belongs in the latency budget too. That is, count round trips for each hop.
 A request that passes through five services pays setup at every hop that does not reuse. In other words, small costs add up.
 Count round trips on the diagram before choosing where services live. That is, moving a caller closer can beat any code change.
 Terminate the user's connection near the user. For example, an edge server does the long handshakes over a short distance.
@@ -280,7 +231,7 @@ A measurement should say where it was taken. In other words, numbers from the se
   switch
   how: Look at the ports that feed one device.
   desc: Traffic from several ports may leave by one, so packets wait in a queue. First, that wait adds delay and can cause loss. Without it: you might not expect delay inside a building. Takeaway: queues are part of the path.
-These are the main sources of delay [10]. That is, each has its own cure.
+The same wait can be split by its source [3]. That is, each source has its own cure.
 |Source|What it is|Cure|
 |Name lookup|Finding the address|Caching|
 |Handshake|Opening and securing|Reuse, HTTP/3|
@@ -290,16 +241,11 @@ These are the main sources of delay [10]. That is, each has its own cure.
 |Transfer|Sending the bytes|Compression and smaller files|
 Measure which part is largest before changing anything. For example, a browser's network panel shows each phase of each request.
 A change to the protocol will not help if the server takes two seconds to answer. In other words, fix the largest part first.
-@star d6b | What adds up to the wait
-  center: Time to show a page
-  leaves: Name lookup; Handshake; Distance; Queues; Server work; Transfer
-  how: Start in the middle and read each spoke.
-  desc: Each spoke adds time to the page. First, the sizes differ from site to site. Without it: you might optimise a tiny part. Takeaway: measure all of them.
 @photo p1b | Real optical fibre, which limits how fast a signal can travel
   fibre
   how: Follow the thin glass strands that carry light.
   desc: Light in glass covers about 200 kilometres each millisecond, so distance sets a floor on delay. First, a shorter road means a quicker reply. Without it: speed would be blamed on the server alone. Takeaway: distance is part of performance.
-These are the parts of the cost [14] [15] [18]. That is, each can be reduced differently.
+Opening a connection has a cost table of its own [13] [14] [16]. That is, each cost can be reduced differently.
 |Cost|Round trips|Paid again when reused|Reduce with|
 |Name lookup|Up to one or more|No|Caching|
 |TCP handshake|One|No|Keep-alive|
@@ -332,8 +278,7 @@ For example, a backup over this path would finish in minutes instead of hours.
   0>2 send next 64 KB
   how: Read from top to bottom.
   desc: The sender ships a window, then waits a full round trip. The line is idle while it waits. First, the wait is the cost. Without it: you would expect a fast line to be full. Takeaway: keep the pipe filled.
-The next part of this topic turns to another side of it: network performance and http/3 (quic).
-Follow a page load over HTTP/3. That is, watch the trips.
+Now follow a page load over HTTP/3. That is, watch the trips.
 Step 1: the browser learns that the site offers HTTP/3, from an earlier reply header or a DNS record.
 Step 2: it sends a QUIC packet that carries the security hello.
 Step 3: the server replies, and the connection is ready after one round trip.
@@ -346,8 +291,7 @@ If UDP is blocked, the browser falls back to TCP. For example, some office netwo
   Learn support > One handshake > Open streams > Replies in any order > Resend only what was lost
   how: Read from left to right.
   desc: The browser discovers HTTP/3, connects once and opens many streams. First, loss stays local to a stream. Without it: one gap would stall everything. Takeaway: independent streams are the main gain.
-The next part of this topic turns to another side of it: the cost of opening a connection (tcp and tls round trips, keep-alive and pooling).
-Follow two requests from the same program. That is, watch the second one.
+Reuse shows best with two requests from the same program. That is, watch the second one.
 Step 1: the program looks up the server's address.
 Step 2: it completes the TCP handshake.
 Step 3: it completes the TLS handshake and checks the certificate.
@@ -367,8 +311,6 @@ A team reports that an internal dashboard takes eight seconds to load. That is, 
 |Waterfall|Timeline of each request|
 |Sequential|One after another|
 |Packet loss|Some data never arrives|
-|Migration|Keeping a connection across networks|
-|Cold start|The first request with nothing open|
 |Resumption|A shorter second handshake|
 Step 1: the browser's waterfall shows forty requests in a chain.
 Step 2: each takes 150 ms because the service is in another region.
@@ -382,8 +324,7 @@ A trace across services shows where the time goes.
   See waterfall > Find the chain > Parallel or combine > Cache > Measure again
   how: Read from left to right.
   desc: Look first, find the sequence, change it, add caching and check. First, measurement guides each step. Without it: effort goes to the wrong place. Takeaway: see, change, verify.
-The next part of this topic turns to another side of it: network performance and http/3 (quic).
-A news site is slow for readers on mobile phones. That is, the line is weak and often changes.
+A second case is a news site that is slow for readers on mobile phones. That is, the line is weak and often changes.
 Step 1: the team reads the waterfall and sees many handshakes and long waits.
 Step 2: they reuse connections and compress text.
 Step 3: they place images on a content delivery network.
@@ -395,8 +336,7 @@ What to notice: First, the largest gain came before the new protocol; that is, r
   Measure > Reuse and compress > Move content closer > Enable HTTP/3 > Compare
   how: Read from left to right.
   desc: The team measures first and compares last. In between it fixes the biggest waits. First, the order saves effort. Without it: a new protocol would be blamed or praised without proof. Takeaway: measure, change, measure.
-The next part of this topic turns to another side of it: the cost of opening a connection (tcp and tls round trips, keep-alive and pooling).
-A mobile banking app feels slow to open its balance page. That is, the server answers quickly but users wait.
+The third case is a mobile banking app that feels slow to open its balance page. That is, the server answers quickly but users wait.
 Step 1: the team measures and finds five separate connections to five host names.
 Step 2: each connection pays lookup, TCP and TLS on a slow mobile link.
 Step 3: they serve the calls through one host name and use HTTP/2, which shares one connection.
@@ -419,7 +359,7 @@ You meet these effects in many systems. That is, the same method applies.
 Audio and video care about jitter as much as delay. For example, packets arriving unevenly make speech break up, so players keep a small buffer.
 A game cares about low latency more than bandwidth. In other words, a thin, near connection beats a wide, far one.
 Write the user's location next to every complaint.
-You meet these ideas in browsers, apps and server-to-server calls. That is, the same costs apply.
+Browsers, apps and server-to-server calls pay the same costs. That is, look for the typical wait first.
 |Place|Typical wait|Common fix|
 |Web page|Many small files|HTTP/2 or HTTP/3, caching|
 |Mobile app|Changing networks|QUIC migration|
@@ -429,7 +369,7 @@ You meet these ideas in browsers, apps and server-to-server calls. That is, the 
 You can check which protocol a site uses in the browser's developer tools. For example, add the protocol column in the network panel.
 Inside a data centre, round trips are short. In other words, connection reuse matters more there than a change of protocol.
 List where your own system waits. That is, write the places down and time each one.
-You meet this cost in every client and server. That is, the settings differ only in name.
+The settings that control reuse have different names. That is, look for these.
 |Place|Setting you will see|Note|
 |HTTP client|Keep-alive and pool size|Reuse the client object|
 |Database driver|Minimum and maximum pool|Do not open per request|
@@ -437,7 +377,7 @@ You meet this cost in every client and server. That is, the settings differ only
 |Reverse proxy|Upstream keep-alive|Often off by default|
 |Browser|Connection reuse|HTTP/2 shares one|
 In many libraries a new client object means a new pool. In other words, create it once and share it.
-PostgreSQL starts a process for each connection, so thousands of them are expensive [18].
+PostgreSQL starts a process for each connection, so thousands of them are expensive [16].
 Command line tools can show the timing. For example, curl can report connect time and TLS time separately.
 ## 11
 Inside the machine, several queues and settings shape speed. That is, they can be inspected.
@@ -471,7 +411,7 @@ Inside QUIC, data travels in packets that carry frames for different streams. Th
 First, each packet has a number that is never reused, which makes loss easier to detect.
 Second, the receiver reports which packets arrived, and the sender resends the missing data in a new packet.
 Third, each stream has its own flow control, and the connection has one too.
-Fourth, congestion control limits how much is in flight, much as TCP does [13].
+Fourth, congestion control limits how much is in flight, much as TCP does [12].
 Fifth, almost the whole packet is encrypted, so middle boxes cannot read or rewrite it.
 QUIC still obeys congestion control, so it does not make a crowded network wider. That is, fairness to other traffic remains.
 The connection identifier lets the server recognise a client whose address changed. For example, it checks the new path before sending much data to it.
@@ -498,12 +438,15 @@ A small calculator turns the rules into numbers. That is, you can try your own l
 # perf_calc.py
 def bdp_bytes(mbps, rtt_ms):
     return mbps * 1_000_000 / 8 * rtt_ms / 1000
+
 def window_limited_mbps(window_bytes, rtt_ms):
     return window_bytes * 8 / (rtt_ms / 1000) / 1_000_000
+
 def percentile(values, p):
     ordered = sorted(values)
     index = max(0, int(round(p / 100 * len(ordered))) - 1)
     return ordered[index]
+
 print(int(bdp_bytes(1000, 100)))
 print(round(window_limited_mbps(65536, 100), 1))
 times = [20] * 98 + [900, 1200]
@@ -518,13 +461,15 @@ The average looks small while the p99 is far slower, which shows why the average
   Compute product > Compare window > See percentiles > Choose the fix
   how: Read from left to right.
   desc: You calculate what is needed, compare it with what you have, look at the tail and decide. First, numbers come before changes. Without it: you would tune by feel. Takeaway: calculate, then act.
-This program estimates load time from round trips and bandwidth. That is, you can see which one dominates.
+A second program estimates load time from round trips and bandwidth. That is, you can see which one dominates.
 ```
 # page_time.py
 def seconds(size_kb, round_trips, rtt_ms, megabits):
     waiting = round_trips * rtt_ms / 1000
     sending = size_kb * 8 / 1000 / megabits
     return waiting + sending
+
+
 print("base:", round(seconds(100, 10, 200, 20), 2))
 print("10x bandwidth:", round(seconds(100, 10, 200, 200), 2))
 print("half the trips:", round(seconds(100, 5, 200, 20), 2))
@@ -539,7 +484,7 @@ It is a simple model that ignores slow start and parallel requests. For example,
   Round trips times delay > Size over bandwidth > Add them > Compare changes
   how: Read from left to right.
   desc: Two parts are computed and summed. First, for small pages the first part is larger. Without it: bandwidth would look like the answer. Takeaway: model before you spend.
-This program counts the round trips with and without reuse. That is, it is simple arithmetic.
+A third program counts the round trips with and without reuse. That is, it is simple arithmetic.
 ```
 # cost.py
 def total_ms(requests, rtt, reuse):
@@ -547,6 +492,8 @@ def total_ms(requests, rtt, reuse):
     if reuse:
         return setup + requests * rtt
     return requests * (setup + rtt)
+
+
 for rtt in (1, 100):
     print(rtt, total_ms(10, rtt, False), total_ms(10, rtt, True))
 ```
@@ -584,8 +531,10 @@ A small check can guard a latency budget in the pipeline.
 ```
 # test_budget.py
 BUDGET_MS = {"p95": 300, "p99": 800}
+
 def within_budget(results):
     return all(results[name] <= limit for name, limit in BUDGET_MS.items())
+
 assert within_budget({"p95": 250, "p99": 600})
 assert not within_budget({"p95": 250, "p99": 900})
 assert not within_budget({"p95": 400, "p99": 700})
@@ -593,7 +542,7 @@ print("budget check works")
 ```
 The last two assertions are the failing cases, one for each limit, so a slow tail stops the release.
 Decide the budget with the people who use the system. For example, ask what delay makes them give up, then set the p95 and p99 limits below it. In other words, the number should come from a need and not from what the system happens to do today. Run the check on measurements from a realistic environment, and keep the history, so that a slow drift is visible long before the limit is crossed.
-@layers d13f | How each failure shows up and what to do
+@layers d13f | Five common failures and what to do
   Testing from one place: Good results, unhappy users; Test from user regions
   Trusting averages: Hidden slow group; Track percentiles
   Many changes at once: Unknown cause; Change one thing
@@ -605,17 +554,6 @@ Performance faults are often quiet. That is, nothing fails, it is only slow.
 Very large buffers in network devices can add seconds of delay under load. That is, data waits in a queue instead of being dropped.
 This is called bufferbloat. For example, a large upload at home can make a video call stutter.
 Test from far places and slow lines, not only from the office. In other words, your own connection is rarely typical.
-A test can guard a speed budget.
-```
-# test_budget.py
-def within_budget(times_ms, limit_ms=300, share=0.95):
-    ordered = sorted(times_ms)
-    return ordered[int(share * len(ordered)) - 1] <= limit_ms
-assert within_budget([100] * 95 + [900] * 5)
-assert not within_budget([100] * 90 + [900] * 10)
-print("budget check works")
-```
-The second assert is the negative case: too many slow requests must fail the check.
 Alert on the slow percentile, not the average. That is, the average can look healthy while users suffer.
 @flow d11b | Finding why something is slow
   Measure phases > Find the largest > Change one thing > Measure again > Keep or undo
@@ -629,14 +567,20 @@ A test can catch a leak.
 ```
 # test_pool.py
 pool = ["a", "b"]
+
+
 def use(work):
     connection = pool.pop()
     try:
         return work(connection)
     finally:
         pool.append(connection)
+
+
 def fail(connection):
     raise ValueError("query failed")
+
+
 try:
     use(fail)
 except ValueError:
@@ -649,11 +593,9 @@ The assert is the important negative case: a failed query must not lose the conn
   Slow requests > Check pool wait > Check new connections per second > Check server limit
   how: Read from left to right.
   desc: Look at waiting first, then churn, then the server. First, each points to a different fix. Without it: you would add servers blindly. Takeaway: measure the pool.
-Change one limit at a time and measure again.
 ## 14
 Advanced tuning has sharper tools. That is, use them only after the basics.
 Different congestion control algorithms can help on long or lossy paths, and they behave differently with competing traffic.
-QUIC and HTTP/3 can reduce setup delay and avoid one stream blocking another.
 Traffic shaping and queue management keep delay low under load, such as fair queueing with controlled delay [8].
 Compression trades processor time for bytes, which helps on slow links and may hurt on fast ones.
 ==Prefetching and keeping connections warm spend resources to save waiting.== That is, measure whether the saving is worth the cost.
@@ -676,13 +618,9 @@ Early data must be used with care. For example, only send requests that are safe
   HTTP/3: runs over QUIC on UDP; loss stays in one stream; may need fallback
   how: Compare the two columns.
   desc: The left column is widely supported. The right column avoids the shared stall. First, serve both and let the client choose. Without it: some users would be cut off or slowed. Takeaway: offer the new one and keep the old.
-Large systems remove round trips at every layer. That is, distance cannot be beaten, only paid less often.
-First, edge locations end user connections nearby and keep warm connections back to the origin.
-Second, HTTP/2 sends many requests over one connection at once [11].
-Third, HTTP/3 builds encryption into its transport and needs fewer round trips to start.
-Fourth, services inside a data centre keep long lived connections managed by a sidecar proxy.
+The same care continues inside the data centre. That is, distance cannot be beaten, only paid less often.
+Services there keep long lived connections, often managed by a small proxy beside each one.
 Long lived connections can unbalance servers, because new ones are needed before load can move. By this I mean that connections should be retired now and then.
-Early data lets a returning client send a request with the first message. For example, use it only for requests that are safe to repeat.
 Capacity planning counts connections as well as requests. That is, both have limits.
 @cols d12bb | New, reused and resumed
   New: full handshakes; slowest; always works
@@ -691,26 +629,23 @@ Capacity planning counts connections as well as requests. That is, both have lim
   how: Compare the three columns.
   desc: The three differ in how much setup is repeated. First, aim for reuse and fall back to resumption. Without it: returning users pay as much as new ones. Takeaway: keep what you already set up.
 ## 15
-Performance words come from engineering: latency comes from the Latin word for hidden, and bandwidth came from the width of a radio band. The words latency and bandwidth still drive design, as QUIC showed when Google announced it in 2013.
+Performance words come from engineering: latency comes from the Latin word for hidden, and bandwidth came from the width of a radio band.
 |Year|What happened|Who or source|
 |1961|Queueing theory for networks studied|L. Kleinrock|
-|1997|Loss and throughput model published|M. Mathis and others [6]|
-|2013|High Performance Browser Networking published|I. Grigorik [3]|
-|2018|Controlled delay queueing standardised|RFC 8289|
-|2012|QUIC work begins|Google|
-|2015|HTTP/2 published|RFC 7540|
-|2021|QUIC published|RFC 9000 [9]|
-|2022|HTTP/3 published|RFC 9114 [12]|
 |1981|TCP specified with its handshake|RFC 793|
+|1997|Loss and throughput model published|M. Mathis and others [6]|
+|2012|QUIC work begins|Google|
+|2013|High Performance Browser Networking published|I. Grigorik [3]|
+|2015|HTTP/2 published|RFC 7540|
+|2018|Controlled delay queueing standardised|RFC 8289|
+|2021|QUIC published|RFC 9000 [9]|
+|2022|HTTP/3 published|RFC 9114 [11]|
 The formulas are approximations that show the direction of effects. In other words, use them to reason and then measure. Please verify dates in the listed sources before quoting them. For example, the loss formula predicts a trend, not the exact speed of one transfer.
 The name QUIC began as short for Quick UDP Internet Connections, though the standard now uses it simply as a name.
 It was designed at Google, with Jim Roskind often credited, and then standardised by the IETF.
 The 3 in HTTP/3 marks the third major version of the web protocol. In other words, the meaning of requests stayed and the carrying changed.
-Please verify dates in the listed sources before quoting them. That is, treat the table as a guide.
-The word QUIC was chosen in 2012, when the work began, and it sounds like quick.
 The name handshake comes from the gesture people use to agree. Keep-alive says what it does: the connection is kept alive. The word pool means a shared supply.
-TCP's three way opening was set out in 1981, and persistent connections became the default in HTTP/1.1 (RFC 2068, 1997) [14].
-The phrase round trip is borrowed from travel. Please verify dates in the listed sources before quoting them.
+TCP's three way opening was set out in 1981, and persistent connections became the default in HTTP/1.1 (RFC 2068, 1997).
 The newer designs exist largely to remove waiting. That is, each one cuts setup.
 ## 16
 Performance failures creep in slowly. That is, watch trends.
@@ -719,7 +654,7 @@ Performance failures creep in slowly. That is, watch trends.
 |New chatty feature|One page|Longer waterfalls|Redesign calls|
 |Route change|One region|Higher round trip|Contact provider|
 |Cache lost|Origin and users|Sudden slowness|Warm and protect|
-|Buffer bloat|Busy link|Delay under load|Queue management|
+|Bufferbloat|Busy link|Delay under load|Queue management|
 |One slow dependency|Every caller|Latency climbs|Time limits and fallbacks|
 |Retry storm|Whole system|Traffic jumps|Limit and space retries|
 |Lost edge site|One region|Slower for that region|Reroute traffic|
@@ -731,11 +666,11 @@ Performance failures creep in slowly. That is, watch trends.
 First, compare with the baseline. Second, find which percentile and region changed. Third, look at recent releases and routes. Fourth, confirm with a second measurement.
 A gradual rise is easy to miss without history.
 Keep dashboards that show percentiles over weeks. For example, a line that climbs a few milliseconds each week is a warning long before users complain about it.
-Performance failures spread as queues grow. That is, slowness in one place becomes slowness everywhere.
+Slowness spreads as queues grow. That is, slowness in one place becomes slowness everywhere.
 First, find where the time goes. Second, compare with a normal day. Third, check recent releases. Fourth, reduce load before adding capacity.
 A slow service is often worse than a dead one. For example, callers wait and hold threads until they run out too.
 Decide in advance what to show when a part is slow. For example, a page can load without recommendations.
-Failures spread quickly when connections run out. That is, every caller shares the limit.
+Connection limits fail in the same way. That is, every caller shares the limit.
 First, count open connections per caller. Second, find who opened the most. Third, stop the growth. Fourth, fix the slow or leaking path.
 A restart can make things worse if all clients reconnect at once. For example, add a random delay before retrying.
 Practise this with a restart in a test environment first.
@@ -748,23 +683,19 @@ Beginners repeat the same errors. That is, check these.
 |One test is proof|It passed once|Conditions vary|
 |Local speed equals user speed|Tests are local|Users are far and lossy|
 |HTTP/3 makes everything fast|It is new|It removes some waits only|
-|The average is enough|It is one number|Percentiles show the pain|
-|Testing from the office is fine|It is convenient|Users are farther and weaker|
 |A lost packet hurts one request|It seems local|Over TCP it stalls them all|
 |New client per request|Simple to write|It discards the pool|
 |Bigger pool is faster|More sounds better|The server has limits|
 |Local tests prove speed|They were quick|No distance locally|
 |TLS is the slow part|It is visible|The round trips are|
 |Never close anything|Reuse is good|Stale ones must retire|
-The fourth mistake leads to false confidence. For example, a quiet evening test says little about a busy morning.
+Trusting one test leads to false confidence. For example, a quiet evening test says little about a busy morning.
 In other words, repeat at different times and places.
 State the conditions with every number. For example, give the place, the time of day, the tool used, the size of the data and whether caches were warm, so that another person can repeat the test.
-Beginners reach for the wrong fix. That is, check these beliefs.
-The first mistake wastes money. For example, a faster line changes a small page by only a few milliseconds.
+Buying bandwidth for a small page wastes money. For example, a faster line changes it by only a few milliseconds.
 Write down the number you measured before each change. In other words, without it you cannot show that anything improved.
-The last mistake matters for mobile users. That is, one lost packet on a shared TCP connection delays every image and script behind it.
-Beginners pay the setup cost without seeing it. That is, check these.
-The first mistake is very common in scripts and serverless code. For example, a new client inside the handler repeats every handshake.
+The belief about one lost packet matters most for mobile users. That is, one loss on a shared TCP connection delays every image and script behind it.
+Making a new client per request is very common in scripts and serverless code. For example, a new client inside the handler repeats every handshake.
 In other words, create the client outside the handler so it can be reused.
 Also give idle connections a limit that is shorter than the server's. That is, the caller closes first.
 ## 18
@@ -778,27 +709,19 @@ Related terms are often mixed. That is, compare them.
 A fast service that is often down is not useful, and a reliable service that is too slow is also a problem. That is, availability and speed are separate goals.
 For example, a user cares that the page loads and loads quickly. In other words, measure both.
 Say which term you mean when you set a target.
-Several related methods speed things up. That is, compare what each removes.
+Several methods speed things up. That is, compare what each removes.
 |Term|What it does|Removes|
 |Keep-alive|Reuses a connection|Repeated handshakes|
 |Compression|Shrinks the data|Transfer time|
 |Caching|Keeps a copy|The whole request|
 |Content delivery network|Copies near users|Distance|
 |Preconnect|Opens a connection early|Waiting at the moment of need|
+|Multiplexing|Sends many requests on one connection|Extra connections|
+|Batching|Puts many items in one request|Extra round trips|
 These stack well together. For example, a cached and compressed file from a nearby site barely waits at all.
 In other words, the fastest request is the one you never have to send.
 Preconnect helps only for hosts you will really use. For example, opening ten unused connections wastes work on both sides.
-Several related ideas also reduce waiting. That is, compare them.
-|Term|Removes|Difference|
-|Caching|The request itself|No connection needed|
-|Edge network|Distance|Ends connections nearby|
-|Multiplexing|Extra connections|Many requests on one|
-|Batching|Extra round trips|Many items in one request|
-|Compression|Transfer time|Not setup time|
-These can be combined. For example, a cached answer at a nearby edge avoids both the distance and the work.
-In other words, first ask whether the request is needed at all.
-Then ask how few trips it can use.
-Each one is worth checking before you add servers. That is, removing a trip is often cheaper than handling it faster.
+Then ask how few trips the request can use. That is, removing a trip is often cheaper than handling it faster.
 ## 19
 Choose the improvement by where the time goes. That is, spend where the gain is largest.
 |Situation|Choice|Price|
@@ -811,18 +734,16 @@ The sensible default is to measure, cut round trips and cache before changing ke
 Tune low level options only with a measured reason.
 Write down the baseline and the result.
 Review targets when users or features change. Delete stale ones.
-Choose the fix by the largest wait. That is, let measurement lead.
+Once the largest wait is known, the choice is short. That is, let measurement lead.
 |If the wait is|Good choice|Price|
 |Handshakes|Reuse and HTTP/3|Setup work|
 |Distance|Content delivery network|Provider cost|
 |Transfer|Compression, smaller images|Processor time|
 |Server work|Faster queries, caching|Code changes|
 |Loss on mobile|HTTP/3|UDP support needed|
-A sensible default is connection reuse, compression and caching. In other words, do these before anything more advanced.
 Recheck after each release. That is, a new script or image can undo months of work.
 Look again when your users move to new countries. That is, distance may then become the largest wait.
-Write the reason beside each change you keep.
-Choose by how often and how far you call. That is, start with the traffic.
+For connections, choose by how often and how far you call. That is, start with the traffic.
 |Situation|Good choice|Price|
 |Frequent calls to one service|Keep-alive pool|Memory and care|
 |Many copies to one database|Pooling proxy|Extra hop|
@@ -840,11 +761,9 @@ Interviewers ask you to diagnose slowness. That is, give a method.
 |Why is p99 important?|It shows the slow users|
 |How do you speed a far site?|Fewer trips and nearer servers|
 |Why does loss hurt long paths?|Recovery takes a round trip and windows shrink|
-|Latency or bandwidth?|Trip time against amount per second|
 |What does HTTP/2 improve?|Many requests on one connection|
 |What does HTTP/3 improve?|Loss no longer stalls all streams|
 |Why is QUIC over UDP?|So it can be changed without new kernels|
-|What is a slow percentile?|The time most requests beat|
 |Round trips for a new HTTPS request?|About three including the answer|
 |Why is a second request faster?|No handshakes|
 |Why pool database connections?|Setup is costly and limits exist|
@@ -853,11 +772,9 @@ Interviewers ask you to diagnose slowness. That is, give a method.
 A strong answer starts with measurement, then isolates whether delay, loss, bandwidth or the application is the limit.
 For example, say which tool you would use for each and what result would confirm it.
 Then propose one change and how you would verify that it worked, including what you would roll back. Name the metric you expect to move.
-Interviewers often ask why something is slow. That is, answer in parts.
-A strong answer starts with measurement. For example, say you would look at the timing of each phase first.
 Then name one change and its price. That is, show that each gain costs something.
 If asked how to speed up a far user, begin with caching nearby. In other words, shorten the road before changing the protocol.
-Interviewers use this to see if you count round trips. That is, add them aloud.
+Interviewers also check whether you count round trips. That is, add them aloud.
 A strong answer includes numbers. For example, state the round trip time you assume.
 Then say what you would do first. That is, reuse connections and move the caller closer.
 If asked about serverless code, say that each new instance starts cold. In other words, a shared pooling proxy protects the database.
@@ -874,20 +791,17 @@ Test your memory. That is, cover the right column and answer.
 |What does QUIC run over?|UDP|
 |How many round trips for a new QUIC connection?|One|
 |What stalls HTTP/2 after a loss?|TCP ordering|
-|Which number shows slow users?|A high percentile|
 |Messages in the TCP handshake?|Three|
 |Round trips added by TLS 1.3?|One|
 |What does a pool hold?|Open connections ready to use|
 |What must a caller do after use?|Return the connection|
 |What cannot reuse remove?|The distance itself|
-If one answer was hard, reread step 4. In other words, redo the product calculation with another link.
+If one answer was hard, reread section 4. In other words, redo the product calculation with another link.
 As a practice task, run ping to a near and a far site and compare the round trip times.
 Then open a web page, look at the request timeline in the browser's developer tools and find the longest chain.
-If an answer was hard, reread step 4. In other words, draw the two handshakes side by side.
-As practice, run the program above with your own numbers, then open a site and read its timing chart.
+As further practice, run the page program with your own numbers, then open a site and read its timing chart.
 Then repeat the measurement on a phone using mobile data. That is, compare it with your office connection.
-If an answer was hard, reread step 4. In other words, draw every message of a new connection.
-As practice, time one address with curl twice and compare the connect times. Then explain the difference in your own words.
+A third task is to time one address with curl twice and compare the connect times. Then explain the difference in your own words.
 Then count the separate host names your favourite page calls. That is, each one is a connection that must be set up.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
@@ -900,12 +814,10 @@ The numbers in square brackets point to these sources. That is, you can check an
 - [7] Linux manual pages tcp(7) and socket(7).
 - [8] RFC 8290, The Flow Queue CoDel Packet Scheduler, 2018.
 - [9] RFC 9000, QUIC: A UDP-Based Multiplexed and Secure Transport, 2021.
-- [10] Ilya Grigorik, High Performance Browser Networking, 2013.
-- [11] RFC 9113, HTTP/2, 2022.
-- [12] RFC 9114, HTTP/3, 2022.
-- [13] RFC 9002, QUIC Loss Detection and Congestion Control, 2021.
-- [14] RFC 9293, Transmission Control Protocol, 2022.
-- [15] RFC 8446, TLS 1.3, 2018.
-- [16] Linux manual, tcp(7).
-- [17] RFC 5681, TCP Congestion Control, 2009.
-- [18] PostgreSQL documentation, how connections are established.
+- [10] RFC 9113, HTTP/2, 2022.
+- [11] RFC 9114, HTTP/3, 2022.
+- [12] RFC 9002, QUIC Loss Detection and Congestion Control, 2021.
+- [13] RFC 9293, Transmission Control Protocol, 2022.
+- [14] RFC 8446, TLS 1.3, 2018.
+- [15] RFC 5681, TCP Congestion Control, 2009.
+- [16] PostgreSQL documentation, how connections are established.

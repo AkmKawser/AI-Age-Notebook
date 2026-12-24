@@ -416,7 +416,7 @@ assert len(calls) == 2
 print("reconnect works")
 ```
 A negative test should use a sender that always fails and confirm that the error is raised after three attempts.
-@layers d13f | How each failure shows up and what to do
+@layers d13f | Common failures and what to do
   Idle entry removed: Errors after quiet periods; Keepalives or reconnect
   Ports exhausted: New connections fail, old work; Pool connections, add addresses
   Missing forwarding rule: Outside cannot connect; Add a narrow rule
