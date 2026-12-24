@@ -1436,7 +1436,7 @@
    "title": "The eleven parts in four groups",
    "data": [
     "Three kinds of NAT: Static NAT; Dynamic NAT; Port address translation",
-    "What the translator keeps: Translation table; Idle timeout and keepalive; Carrier-grade NAT",
+    "State and limits: Translation table; Idle timeout and keepalive; Carrier-grade NAT",
     "Ways to get in: Port forwarding; Reverse tunnel over SSH; Hosted tunnel service",
     "Private paths and calls: VPN; STUN, TURN and ICE"
    ]
@@ -1575,7 +1575,7 @@
    "kind": "flow",
    "title": "The path of an outbound packet",
    "data": [
-    "Packet arrives > Look up table > New entry and port > Rewrite header > Send out"
+    "Packet arrives > Look up table > New entry if first packet > Rewrite header > Send out"
    ]
   },
   {
@@ -1751,51 +1751,11 @@
   },
   {
    "note": "0.11",
-   "key": "d8",
-   "kind": "seq",
-   "title": "Two laptops share one address",
-   "data": [
-    "actors: Laptop A; Laptop B; Router",
-    "0>2 from A port 50000",
-    "1>2 from B port 50000",
-    "2>0 reply for public 40001",
-    "2>1 reply for public 40002"
-   ]
-  },
-  {
-   "note": "0.11",
-   "key": "d7b",
-   "kind": "flow",
-   "title": "One webhook through a tunnel",
-   "data": [
-    "Payment service > Relay > Open tunnel > Agent > Local server"
-   ]
-  },
-  {
-   "note": "0.11",
-   "key": "d9",
-   "kind": "flow",
-   "title": "Why a quiet connection dies",
-   "data": [
-    "Open connection > Long quiet > Entry removed > Next send fails > Keepalive prevents it"
-   ]
-  },
-  {
-   "note": "0.11",
    "key": "d8b",
    "kind": "flow",
    "title": "A demo that closes itself",
    "data": [
     "Run locally > Start tunnel with login > Share name > Demo > Stop agent"
-   ]
-  },
-  {
-   "note": "0.11",
-   "key": "d10",
-   "kind": "flow",
-   "title": "The path of an outbound packet",
-   "data": [
-    "Packet arrives > Look up table > New entry and port > Rewrite header > Send out"
    ]
   },
   {
@@ -1810,20 +1770,12 @@
   },
   {
    "note": "0.11",
-   "key": "d9b",
-   "kind": "flow",
-   "title": "What a forwarding rule does",
-   "data": [
-    "Packet to public port > Match rule > Rewrite destination > Deliver > Rewrite reply"
-   ]
-  },
-  {
-   "note": "0.11",
    "key": "d12",
-   "kind": "flow",
+   "kind": "cols",
    "title": "What the simulation does on each packet",
    "data": [
-    "Outbound flow > Already mapped > Reuse port > Inbound port > Look up or drop"
+    "Outbound packet: already mapped, reuse the port; new, take a free port",
+    "Inbound packet: port found, forward it; not found, drop it"
    ]
   },
   {
@@ -1865,16 +1817,6 @@
    "data": [
     "Direct path: both translators keep one public port; peers learn it from a helper; traffic flows peer to peer",
     "Relay path: a translator picks a new port each time; the direct try fails; a TURN relay carries the traffic"
-   ]
-  },
-  {
-   "note": "0.11",
-   "key": "d12b",
-   "kind": "cols",
-   "title": "Port forwarding and a tunnel",
-   "data": [
-    "Forwarding: inbound port open; needs public address; you run the security",
-    "Tunnel: outbound only; works behind shared address; provider sits in the path"
    ]
   },
   {
