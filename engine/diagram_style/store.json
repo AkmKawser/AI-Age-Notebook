@@ -7431,7 +7431,7 @@
    "kind": "down",
    "title": "The CSMA/CD steps",
    "data": [
-    "Listen to the line > Busy: wait > Free: send and keep listening > No collision: done. Collision: jam signal > Random back-off, then listen again"
+    "Listen to the line > Busy: wait > Free: send and keep listening > Collision? Send jam signal > Random back-off, then listen again"
    ]
   },
   {

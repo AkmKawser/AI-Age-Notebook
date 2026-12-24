@@ -106,7 +106,7 @@ That is, LLC cares whether the data arrived well and at a pace the receiver can 
 ## 5
 We now grow one office network and meet each problem in turn. That is, every feature of this layer exists for a reason.
 Stage 1: two machines on one cable. A frame with an address and a check value is enough.
-Stage 2: many machines join a switch. The switch learns addresses and sends each frame to one port, so conversations no longer collide.
+Stage 2: many machines join a switch. The switch learns addresses and sends each frame to one port, so conversations on full duplex links no longer collide.
 @flow d4 | Stages 1 and 2, from a cable to a learning switch
   Two machines: frame and check > Add a switch > Switch learns addresses > Frames go to one port
   how: Follow from left to right.
@@ -238,7 +238,7 @@ How it works: the sender broadcasts a request. Every device hears it, and only t
 Where you meet it: on every local IPv4 network. The command arp -a shows the cache on your computer.
 Example: your laptop needs its router at 192.168.1.1. It asks everyone, the router answers, and the laptop can now send its frame.
 Without it: a computer would know where to send by IP but could not fill in the destination MAC address.
-Besides ordinary traffic, an ARP request is a way for a host, and for the switch, to learn a MAC address [14].
+A host, and the switch, can learn a MAC address from an ARP request, not only from ordinary traffic [14].
 No real-world object: ARP is a set of messages, not an object.
 @seq k04a | An ARP question and answer
   actors: Laptop; Everyone else; Router
@@ -331,9 +331,9 @@ All that checking and repeating slows a half duplex network, while a full duplex
   how: Look for the thick yellow cable passing through the grey box.
   desc: This box clamps onto one shared cable. First, every machine tapped the same wire. Second, so each had to listen before sending. Without it: the sharing rule would have no reason to exist. Takeaway: CSMA/CD was made for a shared cable.
 @down k07a | The CSMA/CD steps
-  Listen to the line > Busy: wait > Free: send and keep listening > No collision: done. Collision: jam signal > Random back-off, then listen again
+  Listen to the line > Busy: wait > Free: send and keep listening > Collision? Send jam signal > Random back-off, then listen again
   how: Follow the numbered arrows from listening to retrying.
-  desc: The sender listens, sends when the line is free and watches for a crash. After a jam signal it waits a random time. The cycle repeats until all frames are sent. First, randomness stops the same pair colliding again. Without it: they would retry together for ever. Takeaway: listen, send, detect, back off.
+  desc: The sender listens, sends when the line is free and watches for a crash. If no collision happens, the frame is done. After a jam signal it waits a random time and tries again. First, randomness stops the same pair colliding again. Without it: they would retry together for ever. Takeaway: listen, send, detect, back off.
 @cols k07b | Wired and wireless manners
   CSMA/CD: wired half duplex; detects a collision; then backs off
   CSMA/CA: Wi-Fi; avoids a collision; waits before sending
@@ -405,8 +405,8 @@ No real-world object: a VLAN is a setting inside a switch, not an object.
 @cols k10a | One switch, two logical networks
   VLAN HR: port 1; port 2; port 3
   VLAN accounting: port 4; port 5; port 6
-  how: Compare the two columns as two separate switches.
-  desc: The six sockets are on one box. The setting splits them into two networks. First, a broadcast from port 1 never reaches port 4. Without it: you would buy a second switch. Takeaway: one box, two LANs.
+  how: Compare the two columns as two logical networks on one box.
+  desc: The six sockets are on one box, although two icons are drawn, one for each logical network. First, a broadcast from port 1 never reaches port 4. Without it: you would buy a second switch. Takeaway: one box, two LANs.
 @flow k10b | Crossing between VLANs
   HR computer > Switch, VLAN HR > Router or layer 3 rule > VLAN accounting
   how: Follow from left to right.
@@ -741,7 +741,7 @@ Link layer outages are sudden and wide. That is, one cable can take down a floor
 |Failure|Blast radius|How you notice|Recovery|
 |Broadcast storm|Whole VLAN or site|Everything freezes|Unplug the loop|
 |Switch dies|Its devices|Block of machines offline|Replace, use second path|
-|MAC table overflow|One switch|Traffic flooded, slow|Limit addresses per port|
+|MAC table overflow (more addresses than the table holds)|One switch|Traffic flooded, slow|Limit addresses per port|
 |Wrong trunk setting|Some VLANs|Some groups offline|Fix which VLANs the trunk may carry|
 |Duplicate address|Two hosts|Flapping entries in logs|Change one address|
 First, find which VLANs and switches are affected. Second, look for recent cabling or configuration changes. Third, undo the change and watch counters.
@@ -755,7 +755,7 @@ Beginners often carry Internet ideas into this layer. That is, the local link ha
 |VLANs encrypt traffic|They separate it|No encryption|
 |Two cables are always safer|More is better|A loop without protection|
 |Frames are resent if damaged|TCP does it|Ethernet just drops them|
-The fourth mistake has stopped many offices. For example, a patch cable plugged into two wall sockets of an unprotected switch can freeze everyone.
+The fourth mistake has stopped many offices. For example, a patch cable plugged into two wall sockets that both lead to the same unprotected switch can freeze everyone.
 In other words, redundancy must be planned, not improvised.
 Keep a drawing of which ports are trunks and which are access ports. That is, most VLAN faults are one wrong port.
 ## 18
@@ -787,7 +787,7 @@ Interviewers like ARP and switching because they show real understanding. That i
 |What does STP prevent?|Loops and broadcast storms|
 |What happens to a corrupted frame?|It is dropped|
 A strong answer follows one frame: ask ARP, build the frame, learn at the switch and strip at the router.
-If asked about security, mention ARP spoofing and encryption above the link.
+If asked about security, mention ARP spoofing and encryption in a higher layer, such as HTTPS.
 Practise saying the frame fields in order. Then explain what each field would let a switch or a receiver do.
 ## 21
 Answer aloud first. That is, say each answer before you look. Mark the ones you got wrong and try them again tomorrow.
