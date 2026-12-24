@@ -6794,3 +6794,9 @@ This file records the chronological session log of all user requests, architectu
 **Agentic Log:** Added "Scenario-Based Plain Language" to Rule 63. Replaced the section 1 text of note 0.4 (kept the play link, preview picture and comparison diagram). Updated the captions of the section 1 animation in place and in `slides/story/n04_s01.py` (25 slides, 0 overflows in the local render). Updated `notes/0.4.note`.
 
 **Agent Response:** The approach is usually called scenario-based plain language. Rule, note section and animation updated.
+
+## Session 2026-12-24: Animations for every section of note 0.4
+
+**User:** asked where the slideshows would be kept (one per section?), then approved the plan: "Yes, build them".
+
+**Claude:** built one story animation for each of sections 2 to 22 (scenario-based plain language), uploaded them to the Drive folder "Slides - 0.4 Layered Models", and put a preview picture and a "Play the animation" link under each section heading. The old 770-slide copy was moved to `.trash` and trashed, and its link at the top of the note was removed. Scripts: `engine/scripts/gdocs_notes/slides/story/`.
