@@ -1,0 +1,138 @@
+# Every point of the course's wireless section (Rule 121). point | evidence words ; more/alternative | text or picture
+FOLDER: 22_Wireless Networking and IoT
+FILE: 01_Section Introduction/01_Section Introduction.md
+The section covers wireless networking fundamentals and IoT | wireless ; IoT | text
+Topics include frequencies, channels, the 802.11 standards, MIMO, CSMA/CA, deploying, security and IoT | channels ; 802.11 ; MIMO ; CSMA/CA | text
+FILE: 02_Overview of Wireless Networking/02_Overview of Wireless Networking.md
+The wireless standard is IEEE 802.11, in use since 1997 and improved many times | 802.11 ; 1997 | text
+802.11a, b and g are legacy and should not be in production | 802.11a ; legacy | text
+Current standards 802.11n to 802.11be are called Wi-Fi 4, 5, 6 and 7 | 802.11n ; Wi-Fi 4 ; Wi-Fi 7 | text
+The Wi-Fi Alliance made the Wi-Fi numbers because they are easier to remember | Wi-Fi Alliance ; easier/remember | text
+Wi-Fi 4 and 5 are the most common; 6 and 7 are on newer equipment | Wi-Fi 4 ; Wi-Fi 5 ; common ; newer | text
+Wireless LANs use radio waves sent out by antennas | radio waves ; antennas/antenna | text
+A WLAN expands a wired network so wireless devices reach it | wired network ; expands/extends | text
+Home picture: ISP, modem and wireless router are the wired side; devices are the wireless side | ISP ; modem ; wireless router ; wired | picture
+A traditional wireless LAN has an access point serving many devices, as in a SOHO device at home or a coffee shop | SOHO ; coffee shop | text
+Typical clients are TVs, game consoles, laptops, desktops, tablets and phones | TVs/TV ; game consoles/console ; tablets | text
+A point-to-point wireless link joins two buildings where cabling is not practical | point-to-point ; buildings | text
+Story: two buildings 20 feet apart across an alley were joined by a point-to-point link | alley ; 20 feet | text
+Picture: two buildings with rooftop antennas facing each other | Building 1 ; Building 2 | picture
+A wireless access point is a bridge that extends the wired network to wireless; a layer 2 device and not a router | bridge ; layer 2 ; not a router | text
+The access point is cabled to a switch; a router is needed to reach the internet | switch ; router ; internet | text
+Picture: switch with wired devices and an access point serving phone, laptop and tablet | Switch ; Access point ; Tablet | picture
+Omnidirectional antennas send in all directions; unidirectional antennas send in one | omnidirectional ; unidirectional | text
+Omnidirectional is used in homes and coffee shops; unidirectional at a building edge facing inwards | coffee shops/coffee shop ; edge | text
+Antenna strength is measured in dBi; higher dBi reaches further | dBi ; further | text
+The SSID is the network's name, broadcast so devices can see it in their list | SSID ; name ; broadcast | text
+SSID broadcast can be disabled; the course calls it good practice but not a sure protection | disable/disabled ; not | text
+Wired Ethernet uses CSMA/CD; wireless uses CSMA/CA | CSMA/CD ; CSMA/CA | text
+Collisions are hard to detect on radio, so they are avoided with RTS and CTS | detect ; avoid ; RTS ; CTS | text
+Flow: check for activity, wait a random time if busy, send RTS, on CTS send data, otherwise start again | activity ; random ; RTS ; CTS | picture
+FILE: 03_Understanding Service Set Types/03_Understanding Service Set Types.md
+There are three service set types: IBSS, BSS and ESS | IBSS ; BSS ; ESS | text
+IBSS is ad hoc mode: devices talk directly with no access point, a personal area network | ad hoc ; no access point ; personal area network | text
+Picture: laptop and phone, watch and phone, talking directly | Laptop ; Phone ; Watch | picture
+BSS uses a single access point and is the most common setup | BSS ; single/one access point ; most common | text
+ESS uses several access points with the same SSID so users can roam | ESS ; same SSID ; roam | text
+Example: a conference room and a cubicle area on one network | conference room ; cubicle | text
+ESS is the usual business design because one access point lacks range | business ; range | text
+Picture: two access points sharing one SSID, joined to switch, router and internet | Access point 1 ; Access point 2 ; Switch ; Internet | picture
+FILE: 04_Wireless Frequencies and Channels/04_Wireless Frequencies and Channels.md
+Slow vibration is a low frequency, fast vibration a high one | low frequency ; high frequency | text
+Examples: AM radio, FM radio, microwave oven 2.4 GHz, security cameras 5 GHz, satellite 6 GHz | AM radio ; FM radio ; microwave ; satellite | text
+802.11 works at 2.4, 5 or 6 GHz, where other equipment can interfere | 2.4 ; 5 ; 6 GHz ; interference/interfere | text
+A channel is a portion of the spectrum | channel ; portion/slice | text
+2.4 GHz has 14 overlapping 20 MHz channels | 14 ; 20 MHz | text
+US allows 1 to 11, most countries also 12 and 13, Japan 14 | 1 to 11 ; 12 and 13 ; Japan | text
+Only channels 1, 6 and 11 do not overlap | 1, 6 and 11 ; overlap | text
+Picture: the 2.4 GHz channels overlapping, with 1, 6 and 11 apart | Channel 1 ; Channel 6 ; Channel 11 | picture
+5 GHz has about 40 non-overlapping 20 MHz channels, 6 GHz up to 59 | 40 ; 59 | text
+In North America 24 channels at 5 GHz and all 59 at 6 GHz | North America ; 24 ; 59 | text
+5 and 6 GHz can switch channel automatically | switch ; automatically | text
+Wi-Fi 6E and Wi-Fi 7 support 6 GHz | Wi-Fi 6E ; Wi-Fi 7 ; 6 GHz | text
+Channel width is its bandwidth, from 20 to 160 MHz, and wider is faster | bandwidth ; 160 MHz ; faster | text
+Channel bonding joins adjacent channels and doubles bandwidth, up to 320 MHz | bonding ; adjacent ; doubles ; 320 | text
+Picture: 20 MHz channels bonded to 40, 80 and 160 | 20 MHz ; 40 MHz ; 80 MHz ; 160 MHz | picture
+Indoor range is about 150 ft at 2.4, 100 ft at 5 and 65 ft at 6 GHz | 150 ; 100 ; 65 | text
+Mesh wireless has made range less of a problem | mesh ; range | text
+Speeds reach about 600 Mbps, 3.5 Gbps and 9.6 Gbps | 600 Mbps ; 3.5 Gbps ; 9.6 Gbps | text
+2.4 GHz passes walls best and 6 GHz worst | walls ; best ; worst | text
+2.4 GHz is most crowded, 5 GHz less and can be hit by radar, 6 GHz least | crowded ; radar | text
+Best use: 2.4 for coverage and old devices, 5 for speed, 6 for newest devices | old devices ; newest devices | text
+FILE: 05_802.11 Standards and MIMO/05_802.11 Standards and MIMO.md
+Table of standards with years 1997 to 2025 | 802.11 ; 1997 ; 802.11be | picture
+Not all standards work on several bands; n uses 2.4 and 5, ax and be use 2.4, 5 and 6 | 802.11n ; 802.11ax ; 802.11be | text
+Base width is 20 MHz; n bonds to 40, ac and ax to 160, be to 320 | 40 MHz ; 160 MHz ; 320 MHz | text
+Rate per stream: 2 Mbps originally, then 150, 866 Mbps, 1.2 and about 5.8 Gbps | 150 Mbps ; 866 Mbps ; 1.2 Gbps ; 5.8 Gbps | text
+With MIMO and bonding: 600 Mbps, 6.9, 9.6 and 46 Gbps or more | 600 Mbps ; 6.9 Gbps ; 9.6 Gbps ; 46 Gbps | text
+Newer standards stay backwards compatible with older devices | backwards compatible/backwards compatibility | text
+MIMO means multiple input, multiple output: several antennas raise speed | multiple input ; antennas | text
+MIMO needs several antennas on both the access point and the device's network card | both ; network card | text
+SU-MIMO serves only one device at a time | SU-MIMO ; one device | text
+Example: 802.11ac goes from 866 Mbps with one antenna to 6.9 Gbps with eight | one antenna ; eight ; 6.9 | text
+MU-MIMO, introduced with 802.11ac, serves several devices at once, lowering delay | MU-MIMO ; at once/same time ; latency/delay | text
+It is as if each device had its own access point | own access point | text
+802.11ac and ax support MU-MIMO | 802.11ac ; 802.11ax ; MU-MIMO | text
+FILE: 06_Deploying Wireless Networks/06_Deploying Wireless Networks.md
+Deployment factors: site survey, speed and distance, interference, placement and channels, antennas, security | site survey ; speed ; interference ; placement ; antenna | text
+Site surveys matter for business networks; homes can use a SOHO or mesh | business ; SOHO ; mesh | text
+Survey steps: study blueprints, walk the building, use a survey tool | blueprints ; walk ; survey tool | text
+A survey tool is software that draws a heat map; green is good signal | heat map ; green | picture
+It can find existing networks and test temporary access points for placement, channel and antenna choice | existing networks ; temporary | text
+Ask which speeds are needed, how many users at once, and what backwards compatibility | speeds ; users ; backwards compatibility | text
+802.11n serves one user at a time; ac and ax serve many | 802.11n ; one ; 802.11ac | text
+Approximate indoor range: n 70 m, ac 35 m, ax 30 m; slower standards can stretch a budget | 70 m ; 35 m ; 30 m | text
+Advertised distances are rarely real | advertised ; rarely | text
+A weaker signal is less reliable and slower | weaker ; reliable ; slower | text
+Walls differ: sheetrock with metal framing or concrete | metal ; concrete | text
+Trees, bushes and buildings weaken outdoor signals | trees ; buildings | text
+2.4 GHz interference: Bluetooth, cordless phones, microwaves, factory machines | Bluetooth ; cordless ; microwave/microwaves | text
+Neighbours' access points cause channel interference in apartments and business parks | apartment ; business park ; channel | text
+Antennas are commonly ceiling mounted in business | ceiling | text
+Example company Teach IT: training centre and executive offices joined across a car park | Teach IT ; training ; executive | text
+Training room 5 dBi omni; conference and waiting rooms unidirectional facing in; 10 dBi rooftop antennas | 5 dBi ; 10 dBi ; unidirectional | picture
+Antenna strength is found by testing during the survey | testing/test ; dBi | text
+Security needs proper authentication and encryption | authentication ; encryption | text
+FILE: 07_Wireless Network Vulnerabilities & Security/07_Wireless Network Vulnerabilities & Security.md
+Traffic goes through the air, so anyone tuned to the frequency can intercept it | intercept ; frequency | text
+IEEE standardizes the frequencies, so they are easy to know | standard ; frequencies | text
+Free software such as Acrylic shows SSID, MAC address, signal, channel, standard, speed, security, WPS and vendor | Acrylic ; MAC address ; vendor | text
+Lower the signal strength or change antennas so the signal stays inside | signal strength ; inside | text
+Use WPA2 or WPA3 and keep firmware up to date | WPA2 ; WPA3 ; firmware | text
+Never use WEP or WPA; they can be cracked in minutes | WEP ; minutes | text
+802.1X gives central authentication, used in businesses and hotels | 802.1X ; hotels/hotel | text
+Change the default administrator password and username | default ; administrator password ; username | text
+Disable SSID broadcast and change the default SSID so the maker is not revealed | default SSID ; NetGear | text
+MAC filtering allows only listed addresses | MAC filtering ; list | text
+Update firmware regularly | firmware ; regularly | text
+TP-Link offers free emulators of its router admin pages to practise on | TP-Link ; emulator/emulators | text
+In the admin pages: change password, use HTTPS, rename and hide SSID | HTTPS ; SSID ; password | text
+Access control holds a whitelist or a blacklist | whitelist ; blacklist | text
+Security modes offered: WEP, WPA/WPA2 personal or enterprise; enterprise checks a central server | personal ; enterprise ; server | text
+Check for firmware upgrades; more features mean more attack surface | upgrade ; attack surface | text
+FILE: 08_Internet of Things (IoT)/08_Internet of Things (IoT).md
+IoT means computing and networking built into everyday objects | everyday ; computing ; networking | text
+IoT technologies: Z-Wave, ANT+, Bluetooth, NFC, IR, RFID and 802.11 | Z-Wave ; ANT+ ; Bluetooth ; NFC ; RFID | picture
+Z-Wave is used for home automation | Z-Wave ; home automation | text
+Z-Wave devices: door locks, bulbs, doorbells, garage openers, motion sensors, thermostats | locks ; doorbells ; thermostats ; garage | text
+ANT+ monitors sensor data at 2.4 GHz | ANT+ ; sensor ; 2.4 GHz | text
+ANT+ Alliance belongs to Garmin, mostly health and fitness | Garmin ; fitness | text
+ANT+ devices: heart rate and blood pressure monitors, bicycle computers, power meters, tyre pressure | heart rate ; blood pressure ; power meter/power meters ; tyre | text
+Bluetooth serves personal area networks at 2.4 GHz and may interfere with Wi-Fi | Bluetooth ; 2.4 GHz ; personal area network/personal area networks | text
+Bluetooth devices: speakers, headsets, phone to computer or car | speakers ; headsets ; car | text
+NFC moves data within 4 cm or 1.6 inches, used for tap to pay | NFC ; 4 cm ; 1.6 ; tap | text
+Infrared is old, reaches about 30 feet and needs line of sight | infrared ; 30 feet ; line of sight | text
+Infrared is used in TV remotes, keyboards and thermometers | remote/remotes ; keyboards ; thermometers | text
+RFID uses electromagnetic fields to identify and track tags on objects | electromagnetic ; tags | text
+RFID follows shipments and stock, as with a shipment to Walmart and stores like Costco | shipment ; inventory ; Walmart | text
+RFID door cards are read by a proximity reader that allows or refuses entry | card ; reader ; access | text
+802.11 also serves IoT: parking meters, smart fridges, Amazon Echo, phones | parking meters ; fridge/refrigerator ; Echo | text
+FILE: 09_Cisco Packet Lab # 12 Adding a Wireless Access Poi/09_Cisco Packet Lab # 12 Adding a Wireless Access Poi.md
+Lab: add a wireless access point to a wired LAN with a DHCP server and connect a laptop | access point ; laptop ; DHCP | text
+A home router can be switched into access point mode | home router ; access point mode | text
+Lab radio settings: 2.4 GHz only, the 5 GHz radios off, a new SSID Alnet | Alnet ; 5 GHz | text
+No RADIUS server, so WPA2 personal with a passphrase; enterprise is for large networks | RADIUS ; personal ; passphrase | text
+Cable the access point to the switch and add a wireless card to the laptop | switch ; wireless card | text
+The laptop uses the same SSID, WPA2-PSK with AES, and gets its address from DHCP | PSK ; AES ; DHCP | text
+Test with ipconfig, ping and the web page website.com | ipconfig ; ping ; website.com | text
+Picture: server, switch, four PCs, access point and wireless laptop | Server ; Switch ; Access point ; Laptop | picture
