@@ -8613,132 +8613,400 @@
    "note": "0.9",
    "key": "d1",
    "kind": "cols",
-   "title": "One flat network and a designed one",
+   "title": "What a router needs and what a link allows",
    "data": [
-    "Flat public network: every machine has a public address; any can be probed; changes are risky; no separation",
-    "Designed VPC: only entry points are public; data is private; small blast radius; clear paths"
+    "Header: destination; source; hop limit; protocol inside",
+    "Link: largest frame; set per network type; cannot be exceeded; may differ along the path"
    ]
   },
   {
    "note": "0.9",
    "key": "d2",
-   "kind": "star",
-   "title": "The building and its parts",
+   "kind": "seq",
+   "title": "A narrow doorway and a note back",
    "data": [
-    "center: Building",
-    "leaves: Lobby; Office floor; Records room; Mail room; Lift signs"
+    "actors: Sender; Depot; Receiver",
+    "0>1 large parcel, do not split",
+    "1>0 too wide, door is 1400",
+    "0>1 smaller parcels",
+    "1>2 parcels delivered"
    ]
   },
   {
    "note": "0.9",
    "key": "d3",
    "kind": "layers",
-   "title": "A three-tier layout in two zones",
+   "title": "The main fields of an IPv4 header",
    "data": [
-    "Public subnets: load balancer; NAT gateway",
-    "Application subnets: app servers; app servers",
-    "Data subnets: database; replica"
+    "About the packet: version; header length; total length; class",
+    "For splitting: identification; flags; fragment offset",
+    "For the journey: TTL; protocol; checksum",
+    "Addresses: source address; destination address"
    ]
   },
   {
    "note": "0.9",
    "key": "d4",
    "kind": "flow",
-   "title": "Inbound and outbound paths",
+   "title": "What a router does with one packet",
    "data": [
-    "User > Internet gateway > Load balancer > App server > Database"
+    "Receive > Check TTL > Find the route > Compare size with MTU > Forward or report"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h00",
+   "kind": "layers",
+   "title": "The thirteen parts of the IPv4 header",
+   "data": [
+    "Row 1 start: Version; Header length",
+    "Row 1 end: DSCP and ECN; Total length",
+    "Row 2: Identification; Flags; Fragment offset",
+    "Row 3: Time to live; Protocol; Header checksum",
+    "Row 4: Source address",
+    "Row 5: Destination address",
+    "Row 6: Options"
    ]
   },
   {
    "note": "0.9",
    "key": "d5",
-   "kind": "seq",
-   "title": "Outbound through a NAT gateway",
+   "kind": "flow",
+   "title": "Stages 1 to 3, meeting a smaller link",
    "data": [
-    "actors: Private server; NAT gateway; Update site",
-    "0>1 request",
-    "1>2 request from public address",
-    "2>1 reply",
-    "1>0 reply delivered"
+    "Full size packets > Smaller link appears > Router reports limit > Sender shrinks"
    ]
   },
   {
    "note": "0.9",
    "key": "d6",
    "kind": "flow",
-   "title": "Stages 4 and 5, out and back",
+   "title": "Stages 4 and 5, tunnels and the black hole",
    "data": [
-    "NAT gateway > Internet gateway > Internet > Reply > Private server"
+    "Tunnel adds headers > Less room for data > Report blocked > Large transfers hang"
    ]
   },
   {
    "note": "0.9",
-   "key": "d7",
+   "key": "h00b",
+   "kind": "flow",
+   "title": "From one network to another",
+   "data": [
+    "PC 1 on LAN 1 > Router > Internet > Router > Web server on LAN 2"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h01a",
+   "kind": "flow",
+   "title": "How a receiver uses the version",
+   "data": [
+    "Packet arrives > Read the first four bits > 4 means IPv4 rules, 6 means IPv6 rules"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h01b",
+   "kind": "cols",
+   "title": "Two versions, two headers",
+   "data": [
+    "IPv4: value 4; 32 bit addresses; header of 20 to 60 bytes",
+    "IPv6: value 6; 128 bit addresses; fixed main header of 40 bytes"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h02a",
+   "kind": "flow",
+   "title": "From the field value to the start of the data",
+   "data": [
+    "IHL value 5 > Multiply by 4 > 20 bytes of header > Data starts at byte 20"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h02b",
+   "kind": "cols",
+   "title": "The smallest and the largest header",
+   "data": [
+    "Value 5: 20 bytes; no options; the usual case",
+    "Value 15: 60 bytes; 40 bytes of options; rare"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h03a",
    "kind": "layers",
-   "title": "Ways to connect",
+   "title": "The one byte and its two users",
    "data": [
-    "Between VPCs: peering; transit hub",
-    "To services: private endpoint",
-    "To offices: VPN; dedicated link"
+    "First six bits: DSCP; asks for a treatment",
+    "Last two bits: ECN; reports that a router is busy"
    ]
   },
   {
    "note": "0.9",
-   "key": "p1",
-   "kind": "photo",
-   "title": "A real network switch, the hardware behind a virtual network",
+   "key": "h03b",
+   "kind": "seq",
+   "title": "A busy router warns without dropping",
    "data": [
-    "switch"
+    "actors: Sender; Router; Receiver",
+    "0>1 packet says I understand ECN",
+    "1>2 packet marked busy",
+    "2>0 receiver reports the mark"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h04a",
+   "kind": "layers",
+   "title": "What the total length counts",
+   "data": [
+    "Counted: IP header; TCP or UDP header; your data",
+    "Not counted: Ethernet header; Ethernet trailer"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h04b",
+   "kind": "star",
+   "title": "What the MTU limit affects",
+   "data": [
+    "centre: MTU",
+    "leaves: TCP segment size; UDP message size; Tunnel overhead; Fragmentation; Throughput"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h05a",
+   "kind": "flow",
+   "title": "One number copied into every piece",
+   "data": [
+    "Packet 7001 > Router splits it > Three fragments, all say 7001 > Destination groups them"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h05b",
+   "kind": "cols",
+   "title": "Two packets split at the same time",
+   "data": [
+    "Packet 7001: fragment A1; fragment A2",
+    "Packet 7002: fragment B1; fragment B2"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h06a",
+   "kind": "cols",
+   "title": "The two flags that matter",
+   "data": [
+    "DF: do not fragment; set by most senders; a router drops and reports",
+    "MF: more fragments; set on all pieces but the last; tells the end"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h06b",
+   "kind": "flow",
+   "title": "A router meets a packet that is too large",
+   "data": [
+    "Too large for next link > Check DF flag > DF set: drop and send ICMP > DF clear: split"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h07a",
+   "kind": "layers",
+   "title": "Offsets of three fragments",
+   "data": [
+    "Fragment 1: bytes 0 to 1479; offset 0",
+    "Fragment 2: bytes 1480 to 2959; offset 185",
+    "Fragment 3: bytes 2960 to 3979; offset 370"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h07b",
+   "kind": "flow",
+   "title": "Rebuilding the data",
+   "data": [
+    "Pieces arrive in any order > Sort by offset > Check the last has MF clear > Join the data"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h08p",
+   "kind": "photo",
+   "title": "A real router, which lowers the TTL on every hop",
+   "data": [
+    "router"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h08a",
+   "kind": "flow",
+   "title": "The count goes down at every router",
+   "data": [
+    "Sender writes TTL 3 > Router 1 makes it 2 > Router 2 makes it 1 > Router 3 makes it 0 and drops"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h08b",
+   "kind": "seq",
+   "title": "How traceroute finds the path",
+   "data": [
+    "actors: Laptop; Router 1; Router 2",
+    "0>1 TTL 1",
+    "1>0 time exceeded",
+    "0>2 TTL 2",
+    "2>0 time exceeded"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h09a",
+   "kind": "star",
+   "title": "One field, three common answers",
+   "data": [
+    "centre: Protocol field",
+    "leaves: 1 means ICMP; 6 means TCP; 17 means UDP"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h09b",
+   "kind": "flow",
+   "title": "Handing the data upward",
+   "data": [
+    "Packet arrives > Read protocol 6 > Give data to TCP > TCP gives it to the web server"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h10a",
+   "kind": "flow",
+   "title": "A check at every hop",
+   "data": [
+    "Router receives > Verify checksum > Lower TTL > Compute new checksum > Send on"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h10b",
+   "kind": "cols",
+   "title": "Who checks what",
+   "data": [
+    "IP header checksum: header only; every router",
+    "TCP or UDP checksum: header and data; end hosts"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h11a",
+   "kind": "seq",
+   "title": "The reply uses the source",
+   "data": [
+    "actors: Laptop; Website",
+    "0>1 request from 203.0.113.5",
+    "1>0 reply to 203.0.113.5"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h11b",
+   "kind": "flow",
+   "title": "The source changes at a home router",
+   "data": [
+    "Laptop 192.168.1.20 > Router applies NAT > Source is now the public address > Internet"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h12a",
+   "kind": "graph",
+   "title": "Two packets, two paths, one destination",
+   "data": [
+    "nodes: Sender; Router A; Router B; Router C; Destination",
+    "links: 1-2; 2-3; 2-4; 3-5; 4-5"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h12b",
+   "kind": "flow",
+   "title": "What one router does with the address",
+   "data": [
+    "Read destination > Compare with route table > Pick longest prefix > Send to next hop"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h13a",
+   "kind": "cols",
+   "title": "A header with and without options",
+   "data": [
+    "Without options: IHL 5; 20 bytes; the usual case",
+    "With options: IHL above 5; up to 60 bytes; often filtered"
+   ]
+  },
+  {
+   "note": "0.9",
+   "key": "h13b",
+   "kind": "flow",
+   "title": "The route gets written down",
+   "data": [
+    "Sender asks to record > Router 1 adds its address > Router 2 adds its address > Receiver reads the list"
    ]
   },
   {
    "note": "0.9",
    "key": "d8",
-   "kind": "seq",
-   "title": "Planning order",
+   "kind": "layers",
+   "title": "One packet becomes three fragments",
    "data": [
-    "actors: You; Address plan; Cloud",
-    "0>1 pick a range and check overlaps",
-    "0>1 split by zone and purpose",
-    "0>2 create VPC and subnets",
-    "0>2 add routes and rules"
+    "Original: 20 header; 3980 data",
+    "Fragment 1: 20 header; 1480 data; offset 0",
+    "Fragment 2: 20 header; 1480 data; offset 185",
+    "Fragment 3: 20 header; 1020 data; offset 370"
    ]
   },
   {
    "note": "0.9",
    "key": "d9",
    "kind": "flow",
-   "title": "Finding a blocked connection",
+   "title": "Finding the largest size that passes",
    "data": [
-    "Timeout > Check route > Check security group > Check subnet ACL > Confirm in logs"
+    "Ping 1472 > Fails > Try smaller > Passes > Add 28 bytes"
    ]
   },
   {
    "note": "0.9",
    "key": "d10",
    "kind": "flow",
-   "title": "How a packet is decided",
+   "title": "How a sender settles on a size",
    "data": [
-    "Packet leaves > Security group check > Route lookup > Subnet ACL > Delivered"
+    "Start with link MTU > Send with DF > Warning or silence > Lower or probe > Keep the value"
    ]
   },
   {
    "note": "0.9",
    "key": "d11",
    "kind": "cols",
-   "title": "Security group and network ACL",
+   "title": "Fragmentation and segmentation",
    "data": [
-    "Security group: on the interface; allow only; stateful; evaluated as a whole",
-    "Network ACL: on the subnet; allow and deny; stateless; numbered order"
+    "Fragmentation: done by IP; splits a packet; rebuilt at destination; loses everything if one is lost",
+    "Segmentation: done by TCP; splits a stream; each part acknowledged; resends only the lost part"
    ]
   },
   {
    "note": "0.9",
    "key": "d12",
    "kind": "flow",
-   "title": "What the check does",
+   "title": "The loop inside the function",
    "data": [
-    "List ranges > Compare pairs > Report overlaps > Fix before creating"
+    "Data left > Take up to the room > Record offset > More left > Stop when none"
    ]
   },
   {
@@ -8747,20 +9015,20 @@
    "kind": "layers",
    "title": "How each failure shows up and what to do",
    "data": [
-    "Port open to 0.0.0.0/0: Constant login attempts; Narrow the source",
-    "One NAT gateway for all zones: Outage with that zone; One per zone",
-    "Overlapping ranges: Peering refused; Renumber or use private endpoints",
-    "Public database: Data exposed; Remove public access",
-    "Traffic through NAT to storage: High bill; Use a private endpoint"
+    "Warning filtered: Large transfers hang; Allow the ICMP type, clamp MSS",
+    "Tunnel MTU too high: Some sites load partly; Lower the tunnel MTU",
+    "Fragments dropped by firewall: Big UDP replies lost; Use smaller messages or TCP",
+    "TTL too low: Far hosts unreachable; Check the setting",
+    "Routing loop: TTL exceeded messages; Fix the routes"
    ]
   },
   {
    "note": "0.9",
    "key": "d14f",
    "kind": "flow",
-   "title": "A reviewed network change",
+   "title": "Fixing a tunnel that carries packets too large",
    "data": [
-    "Edit the code > Second person reviews > Apply by pipeline > Record it > Test from outside"
+    "Note every MTU > Subtract tunnel headers > Change one MTU > Clamp the MSS > Test a large transfer"
    ]
   }
  ]

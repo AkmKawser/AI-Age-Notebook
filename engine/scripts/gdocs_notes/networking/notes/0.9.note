@@ -1,346 +1,661 @@
-TITLE: 0.9 Cloud Networking: VPC, Subnets, Route Tables, Gateways, Peering and Private Link
-SUB: Networking, Advanced. Your own private network inside a provider, and the few doors you open in it.
+TITLE: 0.9 The IP Packet: Header, TTL, Fragmentation and MTU
+SUB: Networking, Intermediate. What travels in every packet and why size limits cause strange failures.
 ## 1
-In real life: every cloud application lives in a virtual network that somebody designed, well or badly [1]. A virtual network is software running on the provider's hardware.
-A virtual private cloud (VPC) is a private network that you define inside a cloud provider. That is, you choose its address range and its rules, and the provider runs the hardware.
-The first problem is exposure. For example, a database with a public address can be tried by anyone on the Internet.
-The second problem is separation. In other words, test systems, live systems and different teams should not be able to reach each other by accident.
-The third problem is reach, because private machines still need updates, other networks and the provider's own services.
-The answer is to build the network from a few parts: address ranges, subnets, route tables, gateways and filters. By this I mean that you state where traffic may go, and everything else has no path.
-==In a cloud network, a machine can reach only what a route and a rule both allow.== That is, routing gives a path and filtering gives permission.
-Without a design, everything ends up in one large public network that is easy to start with and hard to secure later. With a design, the sensitive parts have no door to the outside at all.
-@cols d1 | One flat network and a designed one
-  Flat public network: every machine has a public address; any can be probed; changes are risky; no separation
-  Designed VPC: only entry points are public; data is private; small blast radius; clear paths
-  how: Read each row across the two columns.
-  desc: The left side exposes everything. The right side exposes a few doors. First, private by default limits attackers. Without it: one weak machine opens the whole system. Takeaway: design the doors before the rooms.
+In real life: a packet is a short run of bytes held in the memory of a device and sent as signals on a link. You can see its fields with a capture tool such as Wireshark [1].
+You send a photo, and the network does not carry it as one lump. That is, it is cut into packets, and each packet needs a label that routers can read.
+The label must answer several questions. For example, where is this going, where did it come from, what is inside, and how long may it wander before it is thrown away?
+There is also a size problem. Each kind of link can carry only so much in one frame. In other words, a large packet may not fit through a narrow part of the path.
+If a router cannot forward a packet as it is, it must either cut it into pieces or refuse it and say why. By this I mean that size limits create both extra work and hidden failures.
+==The IP header is the label routers read.== ==The MTU is the largest packet a link will carry.== That is, one describes a packet and the other limits it.
+If you do not understand this, you may meet a famous puzzle: small requests work, large ones hang, and nothing in your code is wrong. This happens most often across tunnels and VPNs.
+@cols d1 | What a router needs and what a link allows
+  Header: destination; source; hop limit; protocol inside
+  Link: largest frame; set per network type; cannot be exceeded; may differ along the path
+  how: Read each column downward.
+  desc: The left column lists questions the label answers. The right column lists facts about size limits. First, the header travels with the packet. Second, the limit belongs to the link, not to the packet. Without it: routers could not forward and large data would be lost. Takeaway: the label and the limit work together.
 ## 2
-Think of an office building with a guarded lobby. That is, visitors do not walk straight into the records room.
-First, the building has its own floor plan and room numbers. This is the VPC address range.
-Second, each floor has a purpose. These are subnets.
-Third, signs at the lifts say which corridor leads where. These are route tables.
-Fourth, only the lobby has a door to the street. This is the Internet gateway.
-Fifth, staff can post letters out through a mail room, but strangers cannot walk in that way. This is the NAT gateway.
-For example, the records room has no street door, so there is nothing to force open.
-@star d2 | The building and its parts
-  center: Building
-  leaves: Lobby; Office floor; Records room; Mail room; Lift signs
-  how: Start in the middle and read each spoke.
-  desc: Each part has a job. Only the lobby faces the street. First, the records room stays inside. Without it: anyone could reach the files. Takeaway: place each thing by how exposed it must be.
-The analogy stops at one point. That is, cloud rules can be changed by anyone with the right permission, in seconds and from anywhere, so access to the console matters as much as the doors.
+Think of sending furniture through a courier network. That is, each parcel carries a label and each doorway has a size.
+First, the label shows the destination and the sender. Every depot reads it to decide the next leg.
+Second, the label has a counter of depots it may pass. If a parcel goes round in circles, the counter reaches zero and someone throws it out, then tells the sender.
+Third, one doorway on the route is narrow. A large wardrobe cannot pass. For example, the courier can take it apart into boxes with numbers, so that the far end can rebuild it.
+Fourth, or the courier can refuse and send a note saying how wide the doorway is. In other words, the sender packs smaller boxes next time.
+The second choice is what modern networks prefer.
+@seq d2 | A narrow doorway and a note back
+  actors: Sender; Depot; Receiver
+  0>1 large parcel, do not split
+  1>0 too wide, door is 1400
+  0>1 smaller parcels
+  1>2 parcels delivered
+  how: Read from top to bottom.
+  desc: The sender tries a big parcel. The depot refuses it and states the limit. The sender repacks. The parcels then arrive. First, the note carries the limit. Without it: the sender would keep sending parcels that never arrive. Takeaway: the narrow point must be able to speak.
+The analogy stops at one point. That is, a lost network packet leaves no trace unless a message comes back, and that message can be blocked.
 ## 3
-Learn the parts by name. That is, different providers use different words for the same ideas.
-|Part|What it does|AWS word|
-|Address range|The private numbering|VPC CIDR|
-|Subnet|A slice of that range in one zone|Subnet|
-|Route table|Where to send packets|Route table|
-|Internet gateway|Two-way door to the Internet|Internet gateway|
-|NAT gateway|Outbound only for private machines|NAT gateway|
-|Instance filter|Allow rules on a machine|Security group|
-|Subnet filter|Allow and deny rules|Network ACL|
-CIDR (classless inter-domain routing) is the notation such as 10.0.0.0/16. For example, /16 leaves 16 bits for hosts, which is 65,536 addresses.
-An availability zone is one or more separate data centres in a region. In other words, a subnet lives in exactly one zone, so use several. Learn these words once.
+Learn these words first, because capture tools use them [2]. That is, they are printed on every captured packet.
+|Word|Plain meaning|Example|
+|Packet|Header plus data at the IP level|1500 bytes|
+|Header|Control fields before the data|20 bytes|
+|Payload|The data carried|A TCP segment|
+|TTL|Hops the packet may still make|64|
+|Protocol field|What is inside|6 means TCP|
+|MTU|Largest packet a link carries|1500 on Ethernet|
+|Fragment|A piece of a split packet|Part 2 of 3|
+|DF flag|Do not fragment|Set by most senders|
+|MSS|Largest TCP data per segment|1460|
+|PMTUD|Finding the smallest MTU on a path|Path MTU discovery|
+MTU means maximum transmission unit. It counts the whole IP packet, including its header, but not the Ethernet header around it.
+MSS means maximum segment size. In other words, it is the data part TCP sends, which leaves room for the IP and TCP headers.
+A flag is a single bit that switches a behaviour on or off. For example, the DF bit tells routers not to cut the packet.
 ## 4
-Official definition of virtual private cloud (VPC) (Amazon VPC User Guide, What is Amazon VPC (official documentation)): "With Amazon Virtual Private Cloud (Amazon VPC), you can launch AWS resources in a logically isolated virtual network that you've defined." [7]
-That is, you get your own separated network inside the provider's cloud and put your resources in it. Other providers have the same idea.
-In simple words: your own fenced plot inside a huge shared estate.
-Official definition of route table (Amazon VPC User Guide, Configure route tables (official documentation)): "Each route table contains a set of rules, called routes, that determine where network traffic from your subnet or gateway is directed." [8]
-That is, the table is a list of rules, and each rule says where a kind of traffic goes.
-In simple words: the signpost list of the network.
-Official definition of internet gateway (Amazon VPC User Guide, internet gateways (official documentation)): "An internet gateway is a horizontally scaled, redundant, and highly available VPC component that allows communication between your VPC and the internet." [9]
-That is, it is the part of the cloud network that connects it to the Internet, and the provider keeps spare copies of it.
-In simple words: the front gate of your plot.
-Official definition of VPC peering connection (Amazon VPC Peering Guide (official documentation)): "A VPC peering connection is a networking connection between two VPCs that enables you to route traffic between them using private IPv4 addresses or IPv6 addresses." [10]
-That is, two private cloud networks are joined so that they can reach each other without going out to the public Internet by address.
-In simple words: a door between two neighbouring plots.
-Official definition of AWS PrivateLink (AWS PrivateLink User Guide (official documentation)): "AWS PrivateLink is a highly available, scalable technology that you can use to privately connect your VPC to services and resources as if they were in your VPC." [11]
-That is, a service elsewhere is reached through a private connection, as if it lived inside your own network.
-In simple words: a private hatch to a shop next door.
-In real life: a standard three-tier layout with public, application and data subnets appears in most production designs [2].
-Why this matters so much: network choices are hard to change after data and services are running. That is, a small range chosen today can block growth next year.
-Choose a private address range from the reserved blocks and keep it from overlapping the ranges of offices and other networks you may connect. Divide it into subnets per zone and per purpose. In AWS, five addresses in each subnet are reserved, so a /24 gives 251 usable ones [3].
-==A subnet is public when its route table sends Internet traffic to an Internet gateway.==  The name alone makes nothing public, and a machine there also needs a public address to be reached. A private subnet has no such route. If its machines need to fetch updates, their default route points to a NAT gateway that sits in a public subnet. The NAT gateway lets connections start from inside and refuses new ones from outside.
-Two filters protect traffic. A security group is attached to a machine or interface, has allow rules only and is stateful (replies are allowed automatically). A network ACL works on a whole subnet, has allow and deny rules in numbered order and is stateless, so you must allow the replies too.
-==Security groups can name other groups as their source.== That is, you can allow the database from the application group without listing any address.
-To reach a provider service privately, use an endpoint, which keeps the traffic off the public Internet. To join networks, use peering, a transit hub or a private connection.
-@layers d3 | A three-tier layout in two zones
-  Public subnets: load balancer; NAT gateway
-  Application subnets: app servers; app servers
-  Data subnets: database; replica
-  how: Read from top to bottom.
-  desc: Only the top row has a route to the Internet. Each lower row is more protected. First, data sits furthest from the outside. Without it: a database could be scanned from anywhere. Takeaway: depth protects.
-@flow d4 | Inbound and outbound paths
-  User > Internet gateway > Load balancer > App server > Database
+Official definition of datagram (RFC 1983, glossary entry "datagram"): "A self-contained, independent entity of data carrying sufficient information to be routed from the source to the destination computer without reliance on earlier exchanges between this source and destination computer and the transporting network." [14]
+That is, every datagram carries everything needed to deliver it, and the network does not have to remember earlier ones.
+In simple words: a postcard with the full address written on it.
+Official definition of Time to Live (TTL) (RFC 791, section 3.1): "This field indicates the maximum time the datagram is allowed to remain in the internet system." [15]
+That is, it is a limit on the packet's life. In practice each router lowers the number by at least one.
+In simple words: a countdown that stops a lost packet from circling for ever.
+Official definition of maximum transmission unit (MTU) (RFC 8200, section 2, entry "link MTU"): "the maximum transmission unit, i.e., maximum packet size in octets, that can be conveyed over a link." [16]
+That is, it is the size of the biggest packet one link can carry, counted in bytes.
+In simple words: the height limit of a tunnel.
+In real life: every packet your browser sends carries these fields, and the operating system fills them in without asking you [1].
+Why this matters so much: a tunnel adds bytes, so the usable size shrinks. If the sender does not learn of it, large transfers stall while small messages work. That is, the fault depends on size, which is why it is so confusing.
+The IPv4 header is usually 20 bytes and can grow to 60 with options [3]. ==The smallest IPv4 header is 20 bytes.== It contains the version, the header length, a traffic class byte and the total length. Next come an identification number, flags and a fragment offset. It ends with the TTL, protocol number, checksum and both addresses.
+The total length field is 16 bits, so a packet can be at most 65,535 bytes. In practice the link limits it far sooner. Ethernet's usual MTU is 1500 bytes.
+The TTL starts at a value such as 64 or 128. Each router lowers it by one. When it reaches zero the router drops the packet and may send an ICMP time exceeded message. ==TTL exists so that a routing loop cannot keep a packet alive for ever.==
+The protocol field says what follows: 1 for ICMP, 6 for TCP and 17 for UDP. In other words, it tells the receiver which program should handle the data.
+The header checksum detects damage to the header only. TCP and UDP check their own data. The checksum must be recalculated at each hop because the TTL changes.
+If a packet is larger than the next link allows, an IPv4 router may split it into fragments unless the DF flag is set. Each fragment carries the same identification number and an offset that says where it belongs. ==Only the final destination puts fragments back together.==
+If the DF flag is set, the router drops the packet and returns an ICMP message saying that fragmentation is needed, along with the next MTU. Path MTU discovery uses this to choose a smaller size [4].
+What this is NOT: the header is not encryption or proof of origin. A sender can write any source address, so never trust it alone.
+@layers d3 | The main fields of an IPv4 header
+  About the packet: version; header length; total length; class
+  For splitting: identification; flags; fragment offset
+  For the journey: TTL; protocol; checksum
+  Addresses: source address; destination address
+  how: Read the rows from top to bottom in the order they travel.
+  desc: The first row describes the packet itself. The second serves splitting. The third serves the journey. The last says who and where. First, routers mostly read the destination and TTL. Without it: they could not forward or stop loops. Takeaway: the header is grouped by purpose.
+@flow d4 | What a router does with one packet
+  Receive > Check TTL > Find the route > Compare size with MTU > Forward or report
   how: Read from left to right.
-  desc: A request enters through one door and moves inward. Each step is allowed by a rule. First, every hop is a choice you made. Without it: paths would exist that nobody planned. Takeaway: allow only the next step.
-What this is NOT: a private address range does not make a network safe. Routes and rules decide who can reach what.
-* Route gives a path, rules give permission. Public means a route to the gateway.
+  desc: The router takes the packet. It lowers the TTL. It chooses the next hop. It compares the size. It forwards, fragments or reports back. First, a zero TTL ends the journey. Without it: looping packets would pile up. Takeaway: each hop makes a few quick decisions.
+* The header is read at every hop, the MTU limits each link, and fragments are rebuilt only at the destination.
+@layers h00 | The thirteen parts of the IPv4 header
+  Row 1 start: Version; Header length
+  Row 1 end: DSCP and ECN; Total length
+  Row 2: Identification; Flags; Fragment offset
+  Row 3: Time to live; Protocol; Header checksum
+  Row 4: Source address
+  Row 5: Destination address
+  Row 6: Options
+  how: Read the rows from top to bottom, in the order the bytes travel.
+  desc: Each row is a part of the header. First, rows 1 to 3 describe and protect the packet. Second, rows 4 and 5 say who and where. Without it: the fields would be a loose list. Takeaway: thirteen parts in a fixed order.
 ## 5
-Follow a private server that downloads an update. That is, see why it is reachable in one direction only.
-Stage 1: the server sends a request to an update site.
-Stage 2: its route table sends Internet traffic to the NAT gateway.
-Stage 3: the NAT gateway replaces the private source with its own public address.
-@seq d5 | Outbound through a NAT gateway
-  actors: Private server; NAT gateway; Update site
-  0>1 request
-  1>2 request from public address
-  2>1 reply
-  1>0 reply delivered
-  how: Read from top to bottom.
-  desc: The site sees only the gateway. Replies are matched back. First, the connection starts inside. Without it: there is no entry for a stranger to use. Takeaway: outbound allowed, inbound not.
-Stage 4: the Internet gateway carries the traffic out.
-Stage 5: the reply returns to the NAT gateway, which translates it back to the server.
-A stranger on the Internet cannot start a connection to that server, because there is no translation waiting for it. For example, a port scan of the gateway's address finds nothing that leads inside.
-In other words, the server can learn about the world while the world cannot call it.
-@flow d6 | Stages 4 and 5, out and back
-  NAT gateway > Internet gateway > Internet > Reply > Private server
+We now follow a file transfer as the network grows more complex. That is, each stage adds one size problem.
+Stage 1: two machines on one Ethernet send packets of 1500 bytes, and everything fits.
+Stage 2: a router connects to a link with a smaller MTU, such as a PPPoE line with 1492 bytes [5].
+Stage 3: the sender sets DF, so the router drops the large packet and replies with the limit.
+@flow d5 | Stages 1 to 3, meeting a smaller link
+  Full size packets > Smaller link appears > Router reports limit > Sender shrinks
+  how: Follow from left to right.
+  desc: Packets fit at first. A narrow link arrives. The router answers with the number. The sender adapts. First, the adaptation is automatic when the report arrives. Without it: large packets would be lost for ever. Takeaway: the report is essential.
+Stage 4: a VPN tunnel wraps each packet in a new one, so the room for data becomes smaller still.
+Stage 5: a firewall blocks all ICMP. The report never arrives and transfers hang. This is called a black hole.
+@flow d6 | Stages 4 and 5, tunnels and the black hole
+  Tunnel adds headers > Less room for data > Report blocked > Large transfers hang
   how: Read left to right.
-  desc: The gateway is the only path out. The reply follows the recorded translation. First, the translation is the memory. Without it: the reply would be lost. Takeaway: state lets replies in.
+  desc: Encapsulation takes space. The sender does not know. The warning is filtered out. The transfer stalls. First, small messages still pass, which misleads people. Without it: the fix of lowering the size would not be found. Takeaway: do not block the warning.
+In other words, the same rule that works on a simple network fails when something hides the warning.
 ## 6
-Network decisions sit at several levels. That is, settle the higher ones first.
+Packet size is a network design fact that reaches into applications. That is, know it before you build tunnels.
 |Design level|What matters|Example question|
-|Requirements|Compliance and exposure|What must never be public?|
-|High-level design|Accounts and regions|One VPC or several?|
-|Network design (current focus)|Ranges, subnets, routes|How big, and where do they connect?|
-|Operations|Logs and cost|Which paths cost the most?|
-==Separate production from testing, so that a mistake in one cannot touch the other.== Teams often use separate accounts or projects for this. For example, a test script cannot delete a live database it cannot reach.
-Write the address plan in one place before creating anything. In other words, numbers are easier to plan than to change.
-Name subnets by purpose and zone.
+|Requirements|Large transfers or small messages?|How big are the responses?|
+|High-level design (current focus)|Tunnels, VPNs, overlays|How much overhead do they add?|
+|Application architecture|Message and datagram size|Do we send large UDP messages?|
+|Low-level design|Socket and MTU settings|What MTU does this interface use?|
+UDP applications must choose their own sizes, because nothing splits their messages for them except IP fragmentation. For example, many protocols keep datagrams near 1200 bytes to be safe [6].
+Container networks and overlays often add headers. In other words, the MTU inside a container may need to be lower than on the host.
+Write the MTU of each link in your network diagram where it differs from 1500.
 ## 7
-These are the parts that connect networks together. That is, each suits a different shape.
-|Part|What it connects|Strength|Limit|
-|Peering|Two VPCs|Simple, direct|Not transitive|
-|Transit gateway|Many VPCs and offices|Central hub|Cost and planning|
-|Private endpoint|A service into your VPC|No public path|One service at a time|
-|VPN|Office to VPC over the Internet|Quick to set up|Internet variability|
-|Dedicated connection|Office to provider directly|Steady performance|Slow and costly to start|
-Peering is not transitive: if A peers with B and B with C, A still cannot reach C through B [4]. That is, you need a peering for each pair, or a hub.
-A private endpoint service such as AWS PrivateLink exposes one service to another network without joining the networks. In other words, the consumer sees only that service, and overlapping ranges are not a problem.
-@layers d7 | Ways to connect
-  Between VPCs: peering; transit hub
-  To services: private endpoint
-  To offices: VPN; dedicated link
-  how: Read from top to bottom.
-  desc: Each row solves a different distance. Choose by what must be reached. First, narrow connections are safer. Without it: you might join whole networks to share one service. Takeaway: connect the smallest thing that works.
-@photo p1 | A real network switch, the hardware behind a virtual network
-  switch
-  how: Remember that cloud networks run on machines like this.
-  desc: Your virtual subnets and gateways are software that runs across many physical servers and switches owned by the provider. First, you never touch the hardware. Without it: there would be nothing to carry the packets. Takeaway: virtual rules, physical wires.
-## 8
-Work the address plan by hand. That is, size before you build.
-|Word you need|Meaning in this example|
-|/16|A block of 65,536 addresses|
-|/24|A block of 256 addresses|
-Step 1: take 10.20.0.0/16 for the VPC.
-Step 2: you want two zones and three purposes, so six subnets.
-Step 3: give each a /24, for example 10.20.0.0/24 and 10.20.1.0/24 for public.
-Step 4: six subnets use six of the 256 available /24 blocks, so there is plenty of room.
-Step 5: each /24 gives 251 usable addresses in AWS. ==Leave room, because a range in use is very hard to change.== That is, spare blocks cost nothing now.
-For example, containers can consume many addresses per machine, so application subnets are often made larger than the rest.
-Check that no office or partner network already uses 10.20.0.0/16. Write the answer in the address plan with the date. Ask the network owners too.
-@seq d8 | Planning order
-  actors: You; Address plan; Cloud
-  0>1 pick a range and check overlaps
-  0>1 split by zone and purpose
-  0>2 create VPC and subnets
-  0>2 add routes and rules
-  how: Read from top to bottom.
-  desc: The plan is made on paper first. The cloud work follows it. First, overlaps are found before they cost. Without it: you would discover them when connecting. Takeaway: plan, then create.
-## 9
-A team cannot connect its application to its database. That is, a common and solvable fault.
-|Word you need|Meaning in this example|
-|Ingress rule|Allow rule for incoming traffic|
-|Flow log|Record of accepted and rejected traffic|
-Step 1: the application times out on port 5432.
-Step 2: a timeout rather than a refusal suggests that packets are dropped.
-Step 3: the database security group allows only an old application group.
-Step 4: the team adds the new application group as the source.
-Step 5: the connection works, and they check the flow log to confirm it.
-What to notice: First, a route existed all along, so the fault was permission; that is, check both halves. Second, the rule names a group, not an address, so it survives new machines. Third, flow logs record accepted or rejected, not the reason; in other words, you still read the rules.
-Without the habit of checking both, teams often open the database to every address to "make it work", which is far worse than the outage.
-@flow d9 | Finding a blocked connection
-  Timeout > Check route > Check security group > Check subnet ACL > Confirm in logs
+The Internet Protocol, or IP, works at the network layer. That is, it gives logical addresses and lets routers carry packets from one network to another [17].
+Definition of the Internet Protocol (RFC 791, section 1.2): "The internet protocol is specifically limited in scope to provide the functions necessary to deliver a package of bits (an internet datagram) from a source to a destination over an interconnected system of networks." [15]
+That is, IP only delivers. In simple words: it is the moving truck that carries the boxes and does nothing else [17].
+IP is connectionless. That is, it sends a packet without first setting up a connection, and each packet is independent of the others.
+IP is also called unreliable. By this I mean that it does not check arrival, resend lost packets or keep them in order. TCP does that work when it is needed [17].
+@flow h00b | From one network to another
+  PC 1 on LAN 1 > Router > Internet > Router > Web server on LAN 2
+  how: Follow from left to right.
+  desc: Two switched networks are joined by routers. First, the request leaves the first network. Second, routers carry it to the second. Without it: the two networks could not talk. Takeaway: IP joins networks.
+Here are the thirteen parts of the IPv4 header in one table [3]. That is, one look gives you the map before the details.
+|Part|What it is, in one full line|If it is missing or fails|
+|Version|Which rules the header follows|Header read with the wrong rules|
+|Header length|Where the data begins|Options read as data|
+|DSCP and ECN|Priority and busy signal|All traffic treated alike|
+|Total length|Size of the whole packet|No clear end of packet|
+|Identification|Groups the pieces of one packet|Pieces of packets get mixed|
+|Flags|Forbid splitting, or more pieces|No control of splitting|
+|Fragment offset|Where a piece belongs|Pieces in the wrong order|
+|Time to live|Limit that stops endless loops|Packets circle for ever|
+|Protocol|What is inside the packet|Nobody knows who should read it|
+|Header checksum|Protects the header only|Damaged labels go unnoticed|
+|Source address|Where the packet came from|No reply can return|
+|Destination address|Where the packet must go|No direction to send it|
+|Options|Rare extra features|No room for special tests|
+Now come the parts one by one. That is, each gets the same order: job, how it works, where you meet it, an example and what happens without it.
+### Version
+Definition of the Version field (RFC 791, section 3.1): "The Version field indicates the format of the internet header." [15]
+That is, the first four bits say which rules to use for reading everything after them.
+In simple words: the title at the top of a form, which tells you how to read the boxes.
+Its job: it tells the receiver whether this is an IPv4 packet or an IPv6 packet.
+How it works: the sender writes 4 for IPv4. An IPv6 packet carries 6 and has a different header [13].
+Where you meet it: in the first half of the first byte of every IP packet.
+Example: a capture tool shows the first byte as hexadecimal 45. The 4 is the version and the 5 is the header length.
+Without it: a device could read an IPv6 header with IPv4 rules and get every later field wrong.
+The field is small because only a few versions have ever been needed. Four bits can name sixteen values, from 0 to 15.
+When you write a parser or a filter, read this field first. That is, decide the version before you read any other position in the header.
+No real-world object: a header field is a group of bits inside a packet, so there is nothing to photograph. The two diagrams draw its place and its use.
+@flow h01a | How a receiver uses the version
+  Packet arrives > Read the first four bits > 4 means IPv4 rules, 6 means IPv6 rules
   how: Read from left to right.
-  desc: The checks go from path to permission. The log confirms the result. First, never open wider than needed. Without it: a quick fix becomes a permanent hole. Takeaway: find the exact rule.
-## 10
-You meet these patterns again and again. That is, know the symptoms.
-|Symptom|Likely cause|Test|
-|Cannot reach the Internet|No route to NAT or gateway|Read the route table|
-|Timeout on one port|Filter drops it|Read groups and ACL|
-|Replies lost|Stateless ACL blocks them|Allow return ports|
-|Peered network unreachable|Missing route on one side|Check both tables|
-|Surprise bill|Data through NAT or across zones|Read the cost report|
-Peering needs a route on both sides, and forgetting the return route is common. For example, the request arrives and the answer goes nowhere.
-In other words, think about the way back every time.
-Keep a small diagram of the routes next to the code that creates them. Update it in the same change.
-## 11
-Under the virtual surface, the provider enforces your rules. That is, there is no physical firewall for you to plug in.
-First, your settings are stored as data by the provider's control plane (the part that manages configuration).
-Second, the software on each host applies the rules to every packet of your machines.
-Third, a route table is consulted using the most specific matching entry.
-Fourth, a security group remembers connections, so replies pass without extra rules.
-Fifth, the provider maps your private addresses to its own physical network, which you never see.
-==The most specific route wins.== That is, a /24 route beats a /16 route, which beats the default 0.0.0.0/0.
-For example, traffic to a peered range takes the peering even though a default route also matches it.
-@flow d10 | How a packet is decided
-  Packet leaves > Security group check > Route lookup > Subnet ACL > Delivered
-  how: Read from left to right.
-  desc: Permission and path are both checked. A failure at any step drops the packet. First, the order differs by provider. Without it: you might check only one layer. Takeaway: both halves must agree.
-@cols d11 | Security group and network ACL
-  Security group: on the interface; allow only; stateful; evaluated as a whole
-  Network ACL: on the subnet; allow and deny; stateless; numbered order
+  desc: The receiver chooses its rules before reading on. First, it takes four bits. Second, it picks the matching header layout. Without it: later bytes would be misread. Takeaway: version comes first.
+@cols h01b | Two versions, two headers
+  IPv4: value 4; 32 bit addresses; header of 20 to 60 bytes
+  IPv6: value 6; 128 bit addresses; fixed main header of 40 bytes
   how: Compare the two columns.
-  desc: One protects a machine, the other a subnet. Most designs rely on groups first. First, state saves you return rules. Without it: you would manage replies by hand. Takeaway: use groups for fine control.
-## 12
-A small program checks whether two address ranges collide before you connect them. That is, it prevents a painful mistake.
-```
-# overlap_check.py
-import ipaddress
-
-def clashes(ranges):
-    nets = [ipaddress.ip_network(r) for r in ranges]
-    found = []
-    for i, a in enumerate(nets):
-        for b in nets[i + 1:]:
-            if a.overlaps(b):
-                found.append((str(a), str(b)))
-    return found
-
-plan = ["10.20.0.0/16", "10.30.0.0/16", "10.20.5.0/24"]
-print(clashes(plan))
-```
-Lines 4 to 11: every pair of networks is compared.
-Lines 13 to 14: the third range sits inside the first.
-Using it: run python overlap_check.py. It prints the clashing pair. Keep the list of all your ranges in one file and run this before creating a new one.
-@flow d12 | What the check does
-  List ranges > Compare pairs > Report overlaps > Fix before creating
+  desc: The left column is IPv4 and the right is IPv6. First, the number differs. Second, the layout behind the number differs too. Without it: one rule set would be forced on both. Takeaway: the number picks the layout.
+### Header length
+Definition of IHL, the Internet Header Length (RFC 791, section 3.1): "Internet Header Length is the length of the internet header in 32 bit words, and thus points to the beginning of the data." [15]
+That is, it counts the header in groups of four bytes, so the receiver knows where the data starts.
+In simple words: a note saying how many pages of cover letter come before the real document.
+Its job: it marks the border between the header and the data.
+How it works: multiply the value by 4 to get bytes. The smallest legal value is 5, which means 20 bytes. The largest is 15, which means 60 bytes [3].
+Where you meet it: right after the version, in the second half of the first byte.
+Example: in the first byte 45, the 5 means five words. Five times four is 20 bytes, so the data begins at byte 20.
+Without it: a receiver could not tell options apart from data, because the header can change its size.
+A value below 5 is an error, because the fixed fields alone need 20 bytes. A router should not accept such a packet.
+The field counts words and not bytes to save space. That is, four bits can then describe a header of up to 60 bytes.
+No real-world object: a header field is a group of bits inside a packet, so there is nothing to photograph. The two diagrams draw its place and its use.
+@flow h02a | From the field value to the start of the data
+  IHL value 5 > Multiply by 4 > 20 bytes of header > Data starts at byte 20
   how: Read from left to right.
-  desc: Each pair is tested once. A clash is reported early. First, overlaps block peering. Without it: you would learn at connection time. Takeaway: check the plan in code.
-## 13
-Cloud networks fail in predictable and costly ways. That is, design against them.
-|What goes wrong|What you see|Safe reaction|
-|Port open to 0.0.0.0/0|Constant login attempts|Narrow the source|
-|One NAT gateway for all zones|Outage with that zone|One per zone|
-|Overlapping ranges|Peering refused|Renumber or use private endpoints|
-|Public database|Data exposed|Remove public access|
-|Traffic through NAT to storage|High bill|Use a private endpoint|
-==Treat an open administration port as a fault, not a convenience.== That is, use a session service or a private path instead of opening it to the world.
-NAT gateways charge for time and for data processed, and moving data between zones can cost too, so a chatty design is expensive [5]. In other words, watch both the security and the bill.
-A check can stop an open rule before it is applied.
+  desc: The number is small but it is a count of words. First, you multiply by four. Second, you skip that many bytes. Without it: you might read options as data. Takeaway: words, not bytes.
+@cols h02b | The smallest and the largest header
+  Value 5: 20 bytes; no options; the usual case
+  Value 15: 60 bytes; 40 bytes of options; rare
+  how: Compare the two columns.
+  desc: The left column is the normal packet. The right column is the longest header allowed. First, both keep the same fixed fields. Second, only the options differ. Without it: the range would be unknown. Takeaway: from 20 to 60 bytes.
+### DSCP and ECN
+Definition of the DS field (RFC 2474, abstract): "This document defines the IP header field, called the DS (for differentiated services) field." [7]
+That is, one byte, once called type of service, now asks routers for a certain treatment.
+In simple words: a sticker on a parcel that says urgent, which a depot may or may not respect.
+Its job: it marks a packet for priority and lets a router report that it is busy.
+How it works: six bits hold the DSCP, the differentiated services code point. The last two bits hold ECN, explicit congestion notification [8].
+Where you meet it: in the second byte of the IPv4 header, between the header length and the total length.
+Example: a voice call may be marked with a high priority value, so routers inside one company send it before a file backup.
+Without it: a router would treat a live voice packet exactly like a background download.
+DSCP marks ask for a certain treatment, such as priority for voice. That is, the mark is a request, and networks may ignore it [7].
+ECN lets a router say that it is getting busy without dropping the packet [8]. That is, the sender can slow down before anything is lost.
+RFC 791 called this byte Type of Service. The later standards kept the byte and gave its bits new meanings.
+No real-world object: a header field is a group of bits inside a packet, so there is nothing to photograph. The two diagrams draw its place and its use.
+@layers h03a | The one byte and its two users
+  First six bits: DSCP; asks for a treatment
+  Last two bits: ECN; reports that a router is busy
+  how: Read each row from left to right.
+  desc: The byte is split in two. First, six bits choose a class of service. Second, two bits carry the busy signal. Without it: both ideas would need their own fields. Takeaway: one byte, two jobs.
+@seq h03b | A busy router warns without dropping
+  actors: Sender; Router; Receiver
+  0>1 packet says I understand ECN
+  1>2 packet marked busy
+  2>0 receiver reports the mark
+  how: Read from top to bottom.
+  desc: The router marks the packet and does not throw it away. First, the mark travels to the receiver. Second, the receiver tells the sender, which slows down. Without it: the only warning would be a lost packet. Takeaway: warn early.
+### Total length
+Definition of Total Length (RFC 791, section 3.1): "Total Length is the length of the datagram, measured in octets, including internet header and data." [15]
+That is, it is the size of the whole packet in bytes, header included.
+In simple words: the weight written on a parcel, box and contents together.
+Its job: it tells every device where the packet ends.
+How it works: the field has 16 bits, so the largest value is 65,535 bytes. Links usually allow far less, and Ethernet allows 1500 [3].
+Where you meet it: in bytes three and four of the header.
+Example: a packet with a 20 byte header and 1480 bytes of data has a total length of 1500.
+Without it: a receiver could not tell the data from the padding that a link adds to very short frames.
+MTU means maximum transmission unit, the largest packet one link can carry. It is compared with this total length at every hop.
+RFC 791 says every host must accept datagrams of at least 576 octets. An octet is a group of eight bits, which most people call a byte.
+No real-world object: a header field is a group of bits inside a packet, so there is nothing to photograph. The two diagrams draw its place and its use.
+@layers h04a | What the total length counts
+  Counted: IP header; TCP or UDP header; your data
+  Not counted: Ethernet header; Ethernet trailer
+  how: Read each row from left to right.
+  desc: The top row is inside the count. The bottom row is outside it. First, the IP packet is measured. Second, the frame around it is not. Without it: your sizes would be off by the frame bytes. Takeaway: count the packet, not the frame.
+@star h04b | What the MTU limit affects
+  centre: MTU
+  leaves: TCP segment size; UDP message size; Tunnel overhead; Fragmentation; Throughput
+  how: Start in the middle and read each spoke.
+  desc: The link limit sets how large the total length may be. First, smaller limits mean more headers for the same data. Second, tunnels take part of the room. Without it: you could not explain why a tunnel slows things. Takeaway: one number with many effects.
+### Identification
+Definition of Identification (RFC 791, section 3.1): "An identifying value assigned by the sender to aid in assembling the fragments of a datagram." [15]
+That is, all pieces of one split packet carry the same number.
+In simple words: the order number written on each of the three boxes that make up one delivery.
+Its job: it lets the destination group the fragments that belong together.
+How it works: the sender picks a 16 bit value. A router that splits the packet copies it into every fragment.
+Where you meet it: in bytes five and six of the header.
+Example: a 4000 byte packet with identification 7001 is cut into three. All three fragments say 7001.
+Without it: pieces of two different packets could be joined into one, and the data would be garbage.
+The number matters only when a packet is split. That is, for a whole packet the receiver has nothing to group.
+The receiver also checks the source address, the destination address and the protocol. In other words, the number alone does not name a packet.
+No real-world object: a header field is a group of bits inside a packet, so there is nothing to photograph. The two diagrams draw its place and its use.
+@flow h05a | One number copied into every piece
+  Packet 7001 > Router splits it > Three fragments, all say 7001 > Destination groups them
+  how: Read from left to right.
+  desc: The router copies the number into each piece. First, the pieces travel alone. Second, the destination uses the number to gather them. Without it: the pieces could not be matched. Takeaway: same packet, same number.
+@cols h05b | Two packets split at the same time
+  Packet 7001: fragment A1; fragment A2
+  Packet 7002: fragment B1; fragment B2
+  how: Compare the two columns.
+  desc: Each column is one original packet. First, the pieces may arrive mixed. Second, the numbers sort them into two piles. Without it: A and B would be mixed. Takeaway: the number keeps piles apart.
+### Flags
+Definition of Flags (RFC 791, section 3.1): "Various Control Flags." [15] The list under it names bit 1 as DF, Don't Fragment, and bit 2 as MF, More Fragments.
+That is, three single bits control splitting.
+In simple words: two stamps on a parcel: do not open, and more boxes are coming.
+Its job: the flags forbid splitting or say that more pieces follow.
+How it works: the first bit is reserved and must be zero. DF set to 1 forbids splitting. MF set to 1 means more fragments follow [3].
+Where you meet it: in the top three bits of byte seven of the header.
+Example: a normal web packet has DF set. The first two of three fragments have MF set, and the last has it clear.
+Without it: a sender could not stop routers from splitting, and a receiver could not know which piece is last.
+A flag is a single bit that switches a behaviour on or off. For example, the DF bit tells routers not to cut the packet.
+When DF is set and the packet is too large, the router drops it. It returns an ICMP message that says fragmentation is needed [4].
+ICMP, the Internet Control Message Protocol, carries error and test messages between devices. That is, it is how the network talks back to a sender.
+No real-world object: a header field is a group of bits inside a packet, so there is nothing to photograph. The two diagrams draw its place and its use.
+@cols h06a | The two flags that matter
+  DF: do not fragment; set by most senders; a router drops and reports
+  MF: more fragments; set on all pieces but the last; tells the end
+  how: Compare the two columns.
+  desc: The left column controls whether to split. The right column describes a split that happened. First, DF is a rule. Second, MF is a fact. Without it: splitting could not be controlled. Takeaway: DF forbids, MF counts.
+@flow h06b | A router meets a packet that is too large
+  Too large for next link > Check DF flag > DF set: drop and send ICMP > DF clear: split
+  how: Read from left to right.
+  desc: The flag decides the action. First, the router sees the size problem. Second, the flag says whether to report or split. Without it: the router would have no rule. Takeaway: the sender chooses.
+### Fragment offset
+Definition of Fragment Offset (RFC 791, section 3.1): "This field indicates where in the datagram this fragment belongs." [15]
+That is, each piece carries its starting position in the original data.
+In simple words: page numbers on loose sheets, so you can put them back in order.
+Its job: it lets the destination rebuild the data in the right order.
+How it works: the value counts in units of 8 bytes. Multiply it by 8 to get the byte position. The first fragment has offset zero [3].
+Where you meet it: in the last thirteen bits of bytes seven and eight.
+Example: an offset of 185 means byte 1480, because 185 times 8 is 1480.
+Without it: the destination would know which pieces belong together but not in what order.
+Because of the unit of 8, every fragment except the last carries a data size that divides evenly by 8.
+Fragmentation means cutting one packet into several smaller packets. The destination host, and no router on the way, puts them together again.
+No real-world object: a header field is a group of bits inside a packet, so there is nothing to photograph. The two diagrams draw its place and its use.
+@layers h07a | Offsets of three fragments
+  Fragment 1: bytes 0 to 1479; offset 0
+  Fragment 2: bytes 1480 to 2959; offset 185
+  Fragment 3: bytes 2960 to 3979; offset 370
+  how: Read each row from left to right.
+  desc: Each row gives the bytes and the number written in the header. First, divide the start byte by 8. Second, write the result. Without it: order would be lost. Takeaway: the offset is the start byte divided by 8.
+@flow h07b | Rebuilding the data
+  Pieces arrive in any order > Sort by offset > Check the last has MF clear > Join the data
+  how: Read from left to right.
+  desc: The destination sorts by position. First, order comes from the offsets. Second, the end comes from the MF flag. Without it: a missing tail could go unnoticed. Takeaway: offsets order, the flag ends.
+### Time to live
+Definition of Time to Live (TTL) (RFC 791, section 3.1): "This field indicates the maximum time the datagram is allowed to remain in the internet system." [15]
+That is, it is a limit on the life of a packet, which routers count in hops.
+In simple words: a ticket with a few stamps left, one used at every depot.
+Its job: it stops a lost packet from circling for ever.
+How it works: the sender writes a value such as 64 or 128. Each router lowers it by one. At zero the router drops the packet [3].
+Where you meet it: in byte nine of the header.
+Example: a packet leaves with TTL 64 and crosses ten routers. It arrives with TTL 54.
+Without it: two routers pointing at each other would pass the same packet back and forth for ever.
+==TTL exists so that a routing loop cannot keep a packet alive for ever.== The router that drops it may send an ICMP time exceeded message.
+The traceroute tool uses this field. That is, it sends packets with TTL 1, then 2, then 3, and each router on the way answers in turn.
+@photo h08p | A real router, which lowers the TTL on every hop
+  router
+  how: Look at the sockets where packets enter and leave.
+  desc: Every packet that crosses a box like this has its TTL reduced by one. First, packets arrive on one side. Second, they leave on another. Without it: a loop could not be stopped. Takeaway: the router acts on the header.
+@flow h08a | The count goes down at every router
+  Sender writes TTL 3 > Router 1 makes it 2 > Router 2 makes it 1 > Router 3 makes it 0 and drops
+  how: Follow the arrows from left to right.
+  desc: Each router takes one away. First, the packet starts with a small count. Second, it reaches zero and is dropped. Without it: the packet would never end. Takeaway: every hop costs one.
+@seq h08b | How traceroute finds the path
+  actors: Laptop; Router 1; Router 2
+  0>1 TTL 1
+  1>0 time exceeded
+  0>2 TTL 2
+  2>0 time exceeded
+  how: Read from top to bottom.
+  desc: The laptop raises the count one step at a time. First, the nearest router answers. Second, the next one answers. Without it: the path would stay hidden. Takeaway: errors can map a route.
+### Protocol
+Definition of Protocol (RFC 791, section 3.1): "This field indicates the next level protocol used in the data portion of the internet datagram." [15]
+That is, it names what is inside the packet.
+In simple words: a label on a box saying documents, food or glass.
+Its job: it tells the receiving system which program part should get the data.
+How it works: the sender writes a number from the public registry. 1 means ICMP, 6 means TCP and 17 means UDP.
+Where you meet it: in byte ten of the header.
+Example: a web page over TCP has protocol 6. A classic DNS question usually has protocol 17.
+Without it: the receiver would have data and no idea which part of the system should read it.
+TCP (transmission control protocol) sends a reliable, ordered stream. UDP (user datagram protocol) sends single messages with no such promise.
+A firewall often writes its rules with this number. That is, it can allow TCP to a server and refuse other kinds of traffic.
+No real-world object: a header field is a group of bits inside a packet, so there is nothing to photograph. The two diagrams draw its place and its use.
+@star h09a | One field, three common answers
+  centre: Protocol field
+  leaves: 1 means ICMP; 6 means TCP; 17 means UDP
+  how: Start in the middle and read each spoke.
+  desc: The number selects the next reader. First, ICMP carries control messages. Second, TCP and UDP carry application data. Without it: data could not be handed on. Takeaway: a number names the content.
+@flow h09b | Handing the data upward
+  Packet arrives > Read protocol 6 > Give data to TCP > TCP gives it to the web server
+  how: Read from left to right.
+  desc: The IP layer passes the data to the right place. First, it reads the number. Second, it hands the data over. Without it: every program would get everything. Takeaway: one number directs the data.
+### Header checksum
+Definition of Header Checksum (RFC 791, section 3.1): "A checksum on the header only." [15]
+That is, a small calculated number that protects the header and not the data.
+In simple words: a check digit on a label, which shows that the address was copied correctly.
+Its job: it detects damage to the header on the way.
+How it works: the sender adds the header in 16 bit words and stores the result in a special form. Each router checks it and computes it again [3].
+Where you meet it: in bytes eleven and twelve of the header.
+Example: a router lowers the TTL from 64 to 63. The header changed, so the router writes a new checksum.
+Without it: a damaged destination address could send a packet to the wrong place without any notice.
+TCP and UDP have their own checks for the data. In other words, this field is only about the label and never about the contents.
+IPv6 removed this field. That is, it relies on the checks made by the link below and the transport above [13].
+No real-world object: a header field is a group of bits inside a packet, so there is nothing to photograph. The two diagrams draw its place and its use.
+@flow h10a | A check at every hop
+  Router receives > Verify checksum > Lower TTL > Compute new checksum > Send on
+  how: Read from left to right.
+  desc: The router checks, changes and checks again. First, a bad header is dropped. Second, a good one gets a fresh number. Without it: errors would travel on. Takeaway: recalculated at each hop.
+@cols h10b | Who checks what
+  IP header checksum: header only; every router
+  TCP or UDP checksum: header and data; end hosts
+  how: Compare the two columns.
+  desc: The left column is the IP check. The right column is the transport check. First, routers care about the label. Second, hosts care about the contents. Without it: you might think routers check your data. Takeaway: two checks, two owners.
+### Source address
+Definition of address (RFC 791, section 2.3): "A name indicates what we seek. An address indicates where it is. A route indicates how to get there." [15]
+That is, the source address says where this packet came from.
+In simple words: the sender's address on the back of an envelope.
+Its job: it tells the receiver where to send the answer.
+How it works: the sending system writes its own 32 bit address. A NAT router may replace it with a public one on the way out.
+Where you meet it: in bytes thirteen to sixteen of the header.
+Example: a laptop sends from 192.168.1.20. After NAT the website sees the home router's public address.
+Without it: no reply could ever find its way back.
+A sender can write any source address. That is, the field is a claim and not a proof, so never trust it alone.
+NAT means network address translation, the swapping of private and public addresses at a border router.
+No real-world object: a header field is a group of bits inside a packet, so there is nothing to photograph. The two diagrams draw its place and its use.
+@seq h11a | The reply uses the source
+  actors: Laptop; Website
+  0>1 request from 203.0.113.5
+  1>0 reply to 203.0.113.5
+  how: Read from top to bottom.
+  desc: The website copies the source into the destination of its answer. First, the request says who asks. Second, the reply goes there. Without it: the answer has no target. Takeaway: source becomes destination.
+@flow h11b | The source changes at a home router
+  Laptop 192.168.1.20 > Router applies NAT > Source is now the public address > Internet
+  how: Read from left to right.
+  desc: The router rewrites the field. First, the private address stays inside. Second, the public one travels on. Without it: a private address could not be answered from outside. Takeaway: the source may be translated.
+### Destination address
+Definition of routing (RFC 791, section 2.2): "The internet modules use the addresses carried in the internet header to transmit internet datagrams toward their destinations." [15]
+That is, the destination address is what every router reads to choose the next step.
+In simple words: the address on the front of an envelope, read at every sorting office.
+Its job: it says where the packet must end up.
+How it works: each router compares this 32 bit address with its table and picks the longest matching prefix.
+Where you meet it: in bytes seventeen to twenty of the header.
+Example: a packet to 198.51.100.9 passes several routers. Each one reads the same destination and picks its own next hop.
+Without it: routers would not know in which direction to send anything.
+A route is the way to get there, and it can differ from packet to packet. That is, two packets of one file may take two paths.
+Longest matching prefix means the most exact route wins. In other words, a route for a small block beats a route for a large one.
+No real-world object: a header field is a group of bits inside a packet, so there is nothing to photograph. The two diagrams draw its place and its use.
+@graph h12a | Two packets, two paths, one destination
+  nodes: Sender; Router A; Router B; Router C; Destination
+  links: 1-2; 2-3; 2-4; 3-5; 4-5
+  how: Follow the lines from the sender to the destination.
+  desc: There are two ways from router A. First, one packet goes through router B. Second, another goes through router C. Without it: one broken path would stop everything. Takeaway: the address stays, the path may change.
+@flow h12b | What one router does with the address
+  Read destination > Compare with route table > Pick longest prefix > Send to next hop
+  how: Read from left to right.
+  desc: The router decides only the next step. First, it looks up the address. Second, it forwards. Without it: the packet would stay where it is. Takeaway: one hop at a time.
+### Options
+Definition of Options (RFC 791, section 3.1): "The options may appear or not in datagrams." [15]
+That is, extra information can follow the fixed fields, and usually nothing does.
+In simple words: a spare box on a form that most people leave empty.
+Its job: options add rare features, such as recording the route a packet took.
+How it works: options use up to 40 extra bytes. Padding, filler zeros, rounds the header to a multiple of 4 bytes [3].
+Where you meet it: after the destination address, only when the header length is above 5.
+Example: the Record Route option asks routers to write their addresses into the header.
+Without it: the header would have no room for special tests or features.
+Many networks drop or ignore packets that carry options. That is, you should not build an application that depends on them.
+Source routing options let a sender suggest the path. They are commonly disabled, because an attacker could use them to steer traffic.
+No real-world object: a header field is a group of bits inside a packet, so there is nothing to photograph. The two diagrams draw its place and its use.
+@cols h13a | A header with and without options
+  Without options: IHL 5; 20 bytes; the usual case
+  With options: IHL above 5; up to 60 bytes; often filtered
+  how: Compare the two columns.
+  desc: The left column is the normal packet. The right column carries extras. First, the header length shows which one it is. Second, filters may treat them differently. Without it: you could not tell why a test packet vanished. Takeaway: options are rare.
+@flow h13b | The route gets written down
+  Sender asks to record > Router 1 adds its address > Router 2 adds its address > Receiver reads the list
+  how: Read from left to right.
+  desc: Each router adds one line. First, the space is reserved by the sender. Second, routers fill it. Without it: the path would not be visible inside the packet. Takeaway: a small log in the header.
+## 8
+Follow a 4000-byte packet meeting a link with an MTU of 1500, with fragmentation allowed. That is, do the arithmetic once.
+|Word you need|Meaning in this example|
+|Header|20 bytes on each fragment|
+|Data|3980 bytes in the original|
+|Offset|Position of the data, counted in units of 8 bytes|
+|MF flag|More fragments follow|
+Step 1: each fragment may be 1500 bytes, so it can carry 1480 bytes of data. That number divides evenly by 8.
+Step 2: fragment 1 carries bytes 0 to 1479 with offset 0 and MF set.
+Step 3: fragment 2 carries bytes 1480 to 2959 with offset 185 and MF set.
+Step 4: fragment 3 carries the remaining 1020 bytes with offset 370 and MF clear.
+Step 5: the destination collects all three, checks that no piece is missing and rebuilds the data.
+==If any one fragment is lost, the whole original packet is lost.== That is, fragmentation multiplies the chance of loss. For example, with three pieces you have three chances to lose one, and the upper layer must send all of them again.
+Without it: the link would simply refuse the packet. With it: it gets through, at a cost. In other words, fragmentation saves delivery and spends reliability.
+@layers d8 | One packet becomes three fragments
+  Original: 20 header; 3980 data
+  Fragment 1: 20 header; 1480 data; offset 0
+  Fragment 2: 20 header; 1480 data; offset 185
+  Fragment 3: 20 header; 1020 data; offset 370
+  how: Read from top to bottom and add up the data.
+  desc: The top row is the original packet. The three rows below are the pieces. Each has its own header. First, the data parts add up to 3980. Second, the offsets show the order. Without it: the receiver could not rebuild the data. Takeaway: each piece is a packet with its place written on it.
+## 9
+A team finds that a VPN user can log in but cannot download a report. That is, a textbook size problem.
+|Word you need|Meaning in this example|
+|Tunnel|A packet carried inside another|
+|Overhead|The extra header bytes of the tunnel|
+|MSS clamping|Lowering the TCP size at the gateway|
+Step 1: the login is a few hundred bytes and passes.
+Step 2: the download uses full-size packets of 1500 bytes.
+Step 3: the tunnel adds its headers, so the packet no longer fits the path.
+Step 4: the warning message is dropped by a firewall, so the sender never learns.
+Step 5: the team lowers the tunnel MTU or enables MSS clamping, and the download works.
+Without it: they might blame the report service. With it: they find the true cause in the path.
+What to notice: First, test with different sizes; that is, a ping with a large size and the do-not-fragment option shows the limit. Second, the failure depends on size; in other words, small requests prove nothing. Third, fix the cause at the edge; by this I mean that one gateway setting can help every user.
+On Windows the command ping -f -l 1472 sends the largest packet that fits 1500, since 28 bytes go to the IP and ICMP headers.
+@flow d9 | Finding the largest size that passes
+  Ping 1472 > Fails > Try smaller > Passes > Add 28 bytes
+  how: Read from left to right.
+  desc: You start with the full size. A failure means too big. You reduce until replies return. The working size plus 28 is the path MTU. First, the headers must be added back. Without it: you would report a number that is too small. Takeaway: measure, then set.
+## 10
+You meet these ideas whenever traffic is wrapped or a link is unusual. That is, in VPNs, clouds and data centres.
+|Situation|Size concern|Action|
+|Site-to-site VPN|Tunnel overhead|Lower MTU or clamp MSS|
+|Overlay networks|Extra headers|Set container MTU|
+|Jumbo frames in a data centre|9000 bytes on some links|Use only where all devices support it|
+|Large UDP messages|Fragmentation risk|Keep messages small|
+|Unknown path|Black hole|Allow the ICMP warning|
+Jumbo frames reduce overhead for bulk transfer inside one controlled network. For example, storage traffic between servers may use them. In other words, never assume they work across the Internet.
+If one device on a jumbo path still uses 1500, the trouble looks like random loss of large packets.
+## 11
+Inside the operating system and routers, size handling follows clear steps. That is, each side does a small job.
+First, TCP learns an MSS during its opening handshake, where each side states what it can receive [9]. For an Ethernet MTU of 1500 it is commonly 1460.
+Second, the sender remembers a path MTU per destination and lowers it when a warning arrives.
+Third, because warnings can be lost, a newer method sends probe packets of growing size and watches which are acknowledged [10].
+Fourth, the receiving system keeps the fragments of a packet in memory for a short time and gives up if a piece never arrives. That buffer can be attacked with many partial packets, so systems limit it.
+Fifth, network cards can cut large blocks into segments themselves, called segmentation offload. That is why a capture on the sending machine may show giant packets that never go on the wire.
+==A capture on the sender may show oversized packets because the card splits them later.== For example, check at the receiver before you blame the MTU.
+@flow d10 | How a sender settles on a size
+  Start with link MTU > Send with DF > Warning or silence > Lower or probe > Keep the value
+  how: Read from left to right.
+  desc: The sender begins with its own limit. It forbids splitting. A warning lowers the value. Silence triggers probing. The result is remembered. First, probing covers the black hole case. Without it: a blocked warning would stall the connection. Takeaway: a good sender has two ways to learn.
+@cols d11 | Fragmentation and segmentation
+  Fragmentation: done by IP; splits a packet; rebuilt at destination; loses everything if one is lost
+  Segmentation: done by TCP; splits a stream; each part acknowledged; resends only the lost part
+  how: Compare the two columns.
+  desc: The left column is the IP method. The right column is the TCP method. First, both split data. Second, only the second recovers one lost part. Without it: you might think they are the same. Takeaway: let the transport layer do the cutting.
+## 12
+A short function shows the fragment arithmetic. That is, you can check the numbers from section 8.
 ```
-# test_rules.py
-def too_open(rule):
-    return rule["source"] == "0.0.0.0/0" and rule["port"] in (22, 3306, 5432)
+# fragment_demo.py
+def fragments(total_len, mtu, header=20):
+    data = total_len - header
+    room = (mtu - header) // 8 * 8
+    out = []
+    offset = 0
+    while data > 0:
+        take = min(room, data)
+        data -= take
+        out.append((take + header, offset // 8, data > 0))
+        offset += take
+    return out
 
-assert too_open({"source": "0.0.0.0/0", "port": 22})
-assert not too_open({"source": "0.0.0.0/0", "port": 443})
-assert not too_open({"source": "10.20.1.0/24", "port": 5432})
-print("rule guard holds")
+for length, off, more in fragments(4000, 1500):
+    print(length, off, "MF" if more else "-")
 ```
-The last two assertions are the negative cases: public HTTPS and a private database rule are allowed through. Extend the port list to match your own systems. Run the guard in the pipeline so that a risky rule fails the build instead of reaching production, and review any exception with a second person before it is merged. Keep the exceptions few.
+Lines 3 to 4: the data part and the room per fragment, rounded down to a multiple of 8.
+Lines 7 to 11: take one piece at a time, record its size, offset and whether more follow.
+Using it: run python fragment_demo.py. It prints 1500 0 MF, then 1500 185 MF, then 1040 370 -.
+Change the MTU to 1400 and predict the result before you run it.
+@flow d12 | The loop inside the function
+  Data left > Take up to the room > Record offset > More left > Stop when none
+  how: Read from left to right and then repeat.
+  desc: The function checks what remains. It takes one piece. It writes the position. It repeats while data remains. First, the offset counts in eights. Without it: the receiver could not place the pieces. Takeaway: the arithmetic is small and exact.
+## 13
+Size failures are odd and easy to misread. That is, learn the pattern.
+|What goes wrong|What you see|Safe reaction|
+|Warning filtered|Large transfers hang|Allow the ICMP type, clamp MSS|
+|Tunnel MTU too high|Some sites load partly|Lower the tunnel MTU|
+|Fragments dropped by firewall|Big UDP replies lost|Use smaller messages or TCP|
+|TTL too low|Far hosts unreachable|Check the setting|
+|Routing loop|TTL exceeded messages|Fix the routes|
+Many firewalls drop fragments, because later pieces carry no port numbers to check. That is why fragmentation is considered fragile [11].
+A simple test confirms the diagnosis: if a small ping passes and a large one with do-not-fragment fails, suspect the MTU. For example, this takes less than a minute and rules out many guesses.
+==A problem that depends on message size points to the MTU before it points to your code.==
+You can also guard your own UDP code.
+```
+# test_size.py
+def fits(payload, mtu=1500, ip=20, udp=8):
+    return payload + ip + udp <= mtu
+
+assert fits(1200)
+assert fits(1472)
+assert not fits(1473)
+print("size limit is respected")
+```
+The last assertion is the negative case: one byte more than the limit must be rejected.
+Report the fault with its sizes. For example, write that 1372 bytes passed and 1373 bytes failed with do-not-fragment set. In other words, give the next person a number they can repeat, so that the fix can be checked in the same way after the change.
 @layers d13f | How each failure shows up and what to do
-  Port open to 0.0.0.0/0: Constant login attempts; Narrow the source
-  One NAT gateway for all zones: Outage with that zone; One per zone
-  Overlapping ranges: Peering refused; Renumber or use private endpoints
-  Public database: Data exposed; Remove public access
-  Traffic through NAT to storage: High bill; Use a private endpoint
+  Warning filtered: Large transfers hang; Allow the ICMP type, clamp MSS
+  Tunnel MTU too high: Some sites load partly; Lower the tunnel MTU
+  Fragments dropped by firewall: Big UDP replies lost; Use smaller messages or TCP
+  TTL too low: Far hosts unreachable; Check the setting
+  Routing loop: TTL exceeded messages; Fix the routes
   how: Read each row from left to right: the failure, what you see, then the safe reaction.
-  desc: The left label of each row names a failure and the two boxes follow it. First, find the symptom you see. Second, read its row backwards to the cause. Third, apply the reaction. For example, port open to 0.0.0.0/0 shows as "constant login attempts", so the safe reaction is "narrow the source". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
-Check the bill as well as the alerts. For example, a sudden rise in data charges can reveal traffic taking a path that nobody planned.
+  desc: The left label of each row names a failure, and two cells follow it. First, find the symptom you see. Second, read the label of that row to find the cause. Third, apply the reaction. For example, warning filtered shows as "large transfers hang", so the safe reaction is "allow the ICMP type, clamp MSS". Without it: people guess and change several things at once. Takeaway: match the symptom before you act.
 ## 14
-Production networks add practices around the parts. That is, repeatable and observable.
-Define the network as code so that every change is reviewed and can be undone. For example, a reviewer can spot an open port before it exists.
-Turn on flow logs and keep them long enough to investigate incidents. Alert when a public address appears on something that should not have one.
-Use one NAT gateway per zone for resilience, and private endpoints for heavy traffic to provider services. Review the routes and rules on a schedule, because old rules linger after the service they served is gone.
-==Most cloud breaches start with a configuration mistake, not a broken provider.== That is, the provider secures the platform and you secure what you configure [6].
-Restrict who may change the network, require a second person for risky changes and record every change, so that you can answer who opened a door and when. Test the rules from outside now and then, to see what a stranger would see. Keep the notes short. Practise a rollback.
-@flow d14f | A reviewed network change
-  Edit the code > Second person reviews > Apply by pipeline > Record it > Test from outside
-  how: Follow the numbered arrows.
-  desc: This is one safe change. First, the change is written as code. Second, another person reads it. Third, a pipeline applies it. Fourth, it is recorded. Fifth, someone checks what a stranger sees. Without it: an open port goes unnoticed. Takeaway: every door needs a record.
+Some advanced points appear in larger designs. That is, the same limits with new wrappers.
+Every encapsulation method costs bytes. For example, VXLAN, used in many overlay networks, adds about 50 bytes over IPv4 [12]. A network that carries it either raises the underlay MTU or lowers the inner one.
+IPv6 routers never fragment. The sender must find the right size, and every IPv6 link must carry at least 1280 bytes [13]. In other words, blocking ICMPv6 breaks size discovery completely.
+Priority marks can help voice and video inside a managed network, but the public Internet often ignores or resets them.
+Congestion marking with ECN allows senders to slow down before packets are lost, which helps delay-sensitive services.
+==Raising the MTU under a tunnel is cleaner than lowering it for every user.== That is, fix it in one place when you control the whole path.
+A debugging habit is to note the MTU of every interface on the path before changing anything.
+For example, a team that runs a VPN over PPPoE has two layers of overhead. That is, the usable size is 1492 bytes less the tunnel headers, and the gateway should clamp to match it.
+@flow d14f | Fixing a tunnel that carries packets too large
+  Note every MTU > Subtract tunnel headers > Change one MTU > Clamp the MSS > Test a large transfer
+  how: Follow the numbered arrows from the first box to the last.
+  desc: This is the order of work. First, write down the MTU of each interface. Second, subtract the bytes the tunnel adds. Third, change one side. Fourth, clamp the TCP segment size. Fifth, send something large. Without it: small requests work and large ones hang. Takeaway: measure before you change.
 ## 15
-Amazon introduced the virtual private cloud in 2009, giving customers private address space inside a public cloud. That is, before it, machines lived on a shared network.
+The name header means information placed at the head of the data. TTL means time to live, although today it counts hops. MTU means maximum transmission unit. These names were fixed in 1981, when RFC 791 described the IPv4 header.
 |Year|What happened|Who or source|
-|1996|Private address ranges standardised|RFC 1918|
-|2006|Amazon EC2 launched|Amazon|
-|2009|Amazon VPC announced|Amazon|
-|2017|AWS PrivateLink announced|Amazon|
-Other providers offer the same idea under similar names, such as virtual networks on Azure. In other words, the concepts carry over even when the words differ.
-Please verify dates in the listed sources before quoting them. Check the announcement itself.
+|1981|IPv4 header defined|RFC 791 [3]|
+|1990|Path MTU discovery|RFC 1191, Mogul and Deering [4]|
+|2001|ECN standardised|RFC 3168 [8]|
+|2007|Probing without ICMP|RFC 4821 [10]|
+|2020|Fragmentation called fragile|RFC 8900 [11]|
+The TTL field was first described in seconds, and routers treated it as a hop count in practice. In other words, the name stayed while the meaning settled.
+The history shows a shift: splitting inside the network was once normal, and now senders are expected to choose a size that fits.
 ## 16
-Some faults only appear at scale. That is, plan for them.
-|Failure|Why it happens|How you notice|What helps|
-|Addresses run out|Small subnets|Launches fail|Larger ranges|
-|NAT port exhaustion|Many connections to one destination|Some connections fail|More gateways or reuse|
-|Peering sprawl|Many pairs|Hard to reason about|A transit hub|
-|Zone outage|All resources in one zone|Full outage|Spread across zones|
-|Rule limits reached|Too many entries|New rules refused|Group and tidy rules|
-First, read the limits for your provider. Second, measure connection counts. Third, spread across zones. Fourth, test a zone loss.
-Record the current limits, because providers change them and raising some takes time, so ask early and keep a note of what was granted. Review them before a large launch. Share them with the whole team.
+These failures often follow a change in the path. That is, look for new tunnels, firewalls or providers.
+|Failure|Blast radius|How you notice|Recovery|
+|Black hole after firewall change|All large transfers|Uploads hang|Restore ICMP, clamp|
+|New VPN overhead|VPN users|Partial page loads|Lower MTU|
+|Overlay misconfigured|Cluster traffic|Some calls time out|Align MTU values|
+|Routing loop|Affected destinations|Time exceeded replies|Correct routing|
+|Fragment flood|One server|Memory pressure|Rate limit, filter|
+First, test small and large requests to the same destination. Second, measure the path MTU with do-not-fragment pings. Third, check what changed on the path. Fourth, capture on the receiving side to see what arrives.
+Roll back the last network change when you cannot find the cause quickly, then study it safely.
+Add a large-response check to your monitoring, since a tiny health check will not notice this fault.
 ## 17
-Beginners repeat a few mistakes. That is, check yourself.
+Beginners often slip on these. That is, check yourself.
 |Mistake|Why it happens|What is true|
-|Private subnet means secure|It has no public route|Rules still matter inside|
-|Peering is a chain|It looks connected|It is not transitive|
-|NACLs remember replies|Groups do|ACLs are stateless|
-|Open wide to debug|It is quick|It is often forgotten|
-|One zone is enough|It works in testing|Zones fail|
-The fourth mistake is the dangerous one. For example, a rule added for a test that allows every address can remain for years.
-In other words, give temporary rules an owner and a removal date, and check them. An alert on any rule open to every address helps to catch the ones that were forgotten. Act on it.
+|MTU includes the Ethernet header|It is all one frame|MTU counts the IP packet|
+|Routers reassemble fragments|They split them|Only the destination does|
+|TTL is measured in seconds|The name says time|It counts hops in practice|
+|Blocking ICMP is harmless|It seems like noise|It can break size discovery|
+|Bigger packets are always better|Less overhead|Loss and delay cost more|
+The fourth mistake is the most expensive. For example, a security rule that drops all ICMP causes hangs that only appear on some paths.
+The first mistake causes off-by-small-number errors when you design a tunnel. In other words, always state which headers you counted.
+Say sizes with their layer, such as "1500-byte IP packet", so that nobody has to guess.
 ## 18
-Related terms are often confused. That is, compare them.
+Related ideas use similar words. That is, keep them apart.
 |Term|What it is|Difference|
-|Internet gateway|Two-way Internet door|Needs public addresses|
-|NAT gateway|Outbound only door|Private machines|
-|Endpoint|Private path to one service|No Internet|
-|VPN|Encrypted path over the Internet|Joins networks|
-|Load balancer|Spreads requests|Application entry point|
-A NAT gateway and a load balancer point opposite ways: one carries requests out and the other brings requests in. That is, a typical design uses both.
-A gateway alone does nothing without a route that points to it. The same is true of a peering link, which carries nothing until both sides add routes and allow rules.
+|MSS|TCP data per segment|MTU is the whole IP packet|
+|Frame size|Ethernet with its header|Larger than the MTU|
+|Fragmentation|IP splitting a packet|Segmentation is TCP splitting a stream|
+|Jumbo frame|An MTU above 1500|Only on controlled networks|
+|Window size|Unacknowledged data allowed|About flow, not packet size|
+The window belongs to TCP and controls how much data may be in flight. That is, it has nothing to do with the size of one packet.
+For example, a large window with a 1500 MTU still sends many ordinary packets. In other words, speed and packet size are separate settings.
+You will meet the window again in the TCP notes.
 ## 19
-Choose by what must be reachable, and from where. That is, start closed.
-|Need|Choice|Price|
-|Public web application|Load balancer in public subnets|Cost of balancer|
-|Private servers need updates|NAT gateway|Data charges|
-|Reach provider storage|Private endpoint|Setup per service|
-|Connect two teams' networks|Peering|No transit|
-|Connect many networks|Transit hub|Extra cost and design|
-The sensible default is a private network with a single public entry, two zones and rules by group. In other words, add doors only when a need appears.
-Estimate the data cost before choosing a path.
-Write down each exception. Note who approved it and when it should be removed. Close it on time.
+Choosing sizes is a trade between efficiency and safety. That is, each choice has a cost.
+|Choice|Gain|Price|Pick it when|
+|1500 everywhere|Works almost anywhere|Some overhead|Internet traffic|
+|Jumbo frames|Less processing|Must match on every device|Storage in one data centre|
+|Small UDP messages|No fragmentation|More messages|Unknown paths|
+|MSS clamping|Fixes TCP quickly|Does nothing for UDP|At tunnel gateways|
+A common safe design is to keep UDP messages under about 1200 bytes on the public Internet and to clamp TCP sizes at every tunnel gateway. In other words, choose safety first and tune later.
+Measure before you raise any size, because one old device can spoil the gain.
 ## 20
-Interviewers often ask you to design a cloud network. That is, show your layout and reasons.
+Interviewers use this topic to check depth. That is, mention both the header and the limit.
 |Question|Answer|
-|What makes a subnet public?|A route to an Internet gateway|
-|How do private servers get out?|A NAT gateway|
-|Stateful or stateless?|Groups stateful, ACLs stateless|
-|Is peering transitive?|No|
-|Where goes the database?|Private data subnet|
-A strong answer draws the tiers across zones, names the route tables and says which rules allow each step.
-Also mention cost and failure: what happens when a zone is lost, and which paths generate data charges.
-Say how you would observe it, with flow logs and alerts on unexpected public exposure.
+|What is TTL for?|To stop packets looping for ever|
+|What is the usual Ethernet MTU?|1500 bytes|
+|Who reassembles fragments?|The destination host|
+|What does the DF flag do?|Forbids splitting|
+|Why can a VPN break large downloads?|Extra headers exceed the path MTU|
+|What does path MTU discovery use?|ICMP fragmentation needed messages|
+A strong answer to the VPN question also names the fix, such as lowering the tunnel MTU or clamping the MSS.
+For example, say that small pings work and large ones with do-not-fragment fail, which shows you know how to prove it.
+Finish by saying why blocking ICMP is risky.
 ## 21
-Test your memory. That is, cover the right column and answer.
+Check what you remember. That is, cover the right column.
 |Question|Answer|
-|What does a route table do?|Chooses the next stop|
-|Which filter has deny rules?|The network ACL|
-|Which wins, /24 or /16?|/24|
-|What does a NAT gateway refuse?|New inbound connections|
-|How many usable addresses in an AWS /24?|251|
-|Who secures your rules?|You|
-If one answer was hard, reread step 4. In other words, draw a three-tier network from memory and label the routes.
-As a practice task, write an address plan for two environments and run the overlap check on it.
-Then list which single path reaches your database. Explain it aloud. Then draw it again.
+|Minimum IPv4 header size?|20 bytes|
+|Protocol number of TCP?|6|
+|Protocol number of UDP?|17|
+|Data per fragment on a 1500 MTU?|1480 bytes|
+|Offset of the second fragment in the example?|185|
+|Largest ping payload for a 1500 MTU?|1472 bytes|
+If any answer was hard, reread sections 4 and 8. In other words, redo the fragment arithmetic on paper.
+As a practice task, ping your gateway with do-not-fragment and growing sizes, and find the largest that works.
+Then compare the number with the MTU shown by your network settings, and explain the 28-byte difference. Write down both values.
 ## 22
 The numbers in square brackets point to these sources. That is, you can check any claim or read further.
-- [1] Amazon Web Services, Amazon VPC User Guide.
-- [2] Amazon Web Services, AWS Well-Architected Framework, Security pillar.
-- [3] Amazon Web Services, Subnet CIDR blocks, Amazon VPC documentation.
-- [4] Amazon Web Services, VPC Peering Guide, unsupported configurations.
-- [5] Amazon Web Services, Amazon VPC pricing.
-- [6] Amazon Web Services, Shared Responsibility Model.
-- [7] Amazon VPC User Guide, https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
-- [8] Amazon VPC User Guide, https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html
-- [9] Amazon VPC User Guide, https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html
-- [10] Amazon VPC Peering Guide (official documentation), https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html
-- [11] AWS PrivateLink User Guide (official documentation), https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html
+- [1] J. Kurose and K. Ross, Computer Networking: A Top-Down Approach, 8th edition, Pearson, chapter 4.
+- [2] W. R. Stevens and K. Fall, TCP/IP Illustrated, Volume 1, 2nd edition, Addison-Wesley, 2011.
+- [3] RFC 791, Internet Protocol, 1981.
+- [4] RFC 1191, Path MTU Discovery, 1990.
+- [5] RFC 2516, A Method for Transmitting PPP Over Ethernet (PPPoE), 1999.
+- [6] RFC 9000, QUIC: A UDP-Based Multiplexed and Secure Transport, 2021.
+- [7] RFC 2474, Definition of the Differentiated Services Field, 1998.
+- [8] RFC 3168, The Addition of Explicit Congestion Notification to IP, 2001.
+- [9] RFC 9293, Transmission Control Protocol, 2022.
+- [10] RFC 4821, Packetization Layer Path MTU Discovery, 2007.
+- [11] RFC 8900, IP Fragmentation Considered Fragile, 2020.
+- [12] RFC 7348, Virtual eXtensible Local Area Network (VXLAN), 2014.
+- [13] RFC 8200, Internet Protocol, Version 6 Specification, 2017.
+- [14] RFC 1983, https://www.rfc-editor.org/rfc/rfc1983
+- [15] RFC 791, https://www.rfc-editor.org/rfc/rfc791
+- [16] RFC 8200, https://www.rfc-editor.org/rfc/rfc8200
+- [17] Udemy course, Introduction to Computer Networks for Non-Techies, the lesson The Internet Protocol (IP).

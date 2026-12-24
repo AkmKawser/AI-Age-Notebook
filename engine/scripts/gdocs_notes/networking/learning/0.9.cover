@@ -1,0 +1,15 @@
+# Points of the course's IP lesson (Rule 121). ARP and ICMP lessons of this section are taught in note 0.10.
+FOLDER: 10_TCPIP Network Layer Protocols
+FILE: 01_Address Resolution Protocol (ARP)/01_Address Resolution Protocol (ARP).md
+FILE: 02_ARP Live Demo ARP Command on Windows, Linux, and M/02_ARP Live Demo ARP Command on Windows, Linux, and M.md
+FILE: 03_The Internet Protocol (IP)/03_The Internet Protocol (IP).md
+IP does routing and logical addressing at the network layer | network layer ; routers | text
+IP connects switched networks end to end | networks ; routers | text
+IP is connectionless and unreliable | connectionless ; unreliable | text
+Each packet is independent and may take a different path | two packets ; two paths | text
+No error recovery or sequencing; TCP does it | resend ; order ; TCP | text
+IP is the moving truck | moving truck | text
+PC on one LAN reaches a web server on another across routers | PC 1 ; Router ; Web server | picture
+FILE: 04_Internet Control Message Protocol (ICMP)/04_Internet Control Message Protocol (ICMP).md
+FILE: 05_ICMP Live Demo Ping & Traceroute on Windows/05_ICMP Live Demo Ping & Traceroute on Windows.md
+FILE: 06_Live Demo Wireshark ARP & ICMP Packet Analysis/06_Live Demo Wireshark ARP & ICMP Packet Analysis.md

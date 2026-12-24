@@ -1,0 +1,25 @@
+# What a beginner must learn from 0.9 (Rule 118); rewrite of old 0.0.11
+FROM: the IP lesson of section 10 of the Udemy course Introduction to Computer Networks for Non-Techies; RFC 791, 1191, 2474, 3168, 8200
+MAIN: h00
+PARTS: Version; Header length; DSCP and ECN; Total length; Identification; Flags; Fragment offset; Time to live; Protocol; Header checksum; Source address; Destination address; Options
+EACH: Its job; How it works; Where you meet it; Example; Without it
+PICTURES: 2
+Version | What does the version field tell? | both
+Header length | Why does the header say its own length? | both
+DSCP and ECN | What do the DSCP and ECN bits do? | both
+Total length | What does the total length count? | both
+Identification | Which fragments share an identification number? | both
+Flags | What do the DF and MF flags do? | both
+Fragment offset | How is a fragment put in its place? | both
+Time to live | What happens when TTL reaches zero? | both
+Protocol | What does the protocol number say? | both
+Header checksum | What does the header checksum protect? | both
+Source address | What is the source address used for? | both
+Destination address | Who reads the destination address? | both
+Options | When does a header carry options? | both
+MTU | What is the MTU of a link? | explain
+Fragment/Fragmentation | What is fragmentation and who rebuilds the packet? | explain
+Connectionless | Why is IP called connectionless and unreliable? | explain
+ICMP | Which protocol carries the error back to the sender? | explain
+MSS | What is the difference between MSS and MTU? | explain
+Path MTU discovery/PMTUD | How does a sender learn the smallest MTU on a path? | explain
