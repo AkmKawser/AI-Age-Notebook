@@ -1751,6 +1751,16 @@
   },
   {
    "note": "0.11",
+   "key": "d8c",
+   "kind": "cols",
+   "title": "The two walkthroughs side by side",
+   "data": [
+    "Going out from two laptops: the laptop starts; the router adds a table line; ports tell the laptops apart",
+    "Coming in through a tunnel: the visitor starts; the agent opened the path earlier; the router needs no rule"
+   ]
+  },
+  {
+   "note": "0.11",
    "key": "d8b",
    "kind": "flow",
    "title": "A demo that closes itself",

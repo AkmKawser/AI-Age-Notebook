@@ -482,6 +482,11 @@ Step 4: the site replies to each port.
 Step 5: the router looks up 40001 and sends to A, and looks up 40002 and sends to B. ==Two hosts may use the same private port because the router gives each a different public port.==
 Neither laptop needs to know that the other exists. For example, both can open the same page at the same second and each still receives its own copy.
 Now follow the opposite direction, a visitor coming in to your machine.
+@cols d8c | The two walkthroughs side by side
+  Going out from two laptops: the laptop starts; the router adds a table line; ports tell the laptops apart
+  Coming in through a tunnel: the visitor starts; the agent opened the path earlier; the router needs no rule
+  how: Compare the two columns.
+  desc: The first walkthrough is an outbound visit and the second an inbound one. First, ask who starts. Without it: the two cases look alike. Takeaway: a way in must be prepared in advance.
 Follow one webhook from a payment service to your laptop. That is, watch each hop.
 Step 1: you start your local server on port 3000.
 Step 2: you start the tunnel agent, which connects out to the relay and receives a public name.
