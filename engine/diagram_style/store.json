@@ -38,57 +38,57 @@
   "wifi"
  ],
  "shapes": {
-  "alex_xu_diagrams.wrap_svg(body_svg: 'str', w: 'int' = 1024, h: 'int' = 620, title: 'str' = '') -> 'str'": "Wrap SVG elements on a crisp #FFFFFF canvas with optional title.",
-  "alex_xu_diagrams.tier_box(x: 'float', y: 'float', w: 'float', h: 'float', label: 'str' = '', stroke: 'str' = '#55B7D9', fill: 'str' = 'none', dashed: 'bool' = True, label_pos: 'str' = 'bottom') -> 'str'": "Thin dashed rounded tier (Web tier, Data tier). label_pos: bottom, top or right (outside, as in Fig 1-11).",
-  "alex_xu_diagrams.user_box(cx: 'float', cy: 'float', show_browser: 'bool' = True, show_mobile: 'bool' = True, show_tv: 'bool' = False, label: 'str' = 'User') -> 'str'": "Thin cyan User box, name at top left, laptop and phone drawn as black outlines.",
-  "alex_xu_diagrams.dns_icon(cx: 'float', cy: 'float', label: 'str' = 'DNS', sublabel: 'str' = '') -> 'str'": "Open line globe with a large DNS word across it.",
-  "alex_xu_diagrams.server_icon(cx: 'float', cy: 'float', label: 'str' = 'Web server', sublabel: 'str' = '') -> 'str'": "Flat green server tower with white slots.",
-  "alex_xu_diagrams.server_cluster_icon(cx: 'float', cy: 'float', label: 'str' = 'API servers') -> 'str'": "Three server towers in a small dashed box.",
-  "alex_xu_diagrams.load_balancer_icon(cx: 'float', cy: 'float', label: 'str' = 'Load balancer') -> 'str'": "Blue tapered block with one arrow splitting into three.",
-  "alex_xu_diagrams.db_icon(cx: 'float', cy: 'float', label: 'str' = 'Database', sublabel: 'str' = '') -> 'str'": "Royal-blue 3D cylinder database icon.",
-  "alex_xu_diagrams.nosql_icon(cx: 'float', cy: 'float', label: 'str' = 'NoSQL', sublabel: 'str' = '') -> 'str'": "Indigo 3D cylinder with { } badge for NoSQL stores.",
-  "alex_xu_diagrams.cache_icon(cx: 'float', cy: 'float', label: 'str' = 'Cache', sublabel: 'str' = '') -> 'str'": "Blue rounded square with the word CACHE at the top.",
-  "alex_xu_diagrams.cache_cluster_icon(cx: 'float', cy: 'float', label: 'str' = 'Metadata Cache') -> 'str'": "Three overlapping CACHE squares inside a thin box.",
-  "alex_xu_diagrams.db_cluster_icon(cx: 'float', cy: 'float', label: 'str' = 'Metadata DB') -> 'str'": "Stacked 3-cylinder DB cluster inside rounded container (Fig 11-4, 14-5, 15-7).",
-  "alex_xu_diagrams.graph_db_icon(cx: 'float', cy: 'float', label: 'str' = 'Graph DB') -> 'str'": "White cylinder with a 3-node graph emblem inside (Fig 11-4).",
-  "alex_xu_diagrams.bucket_icon(cx: 'float', cy: 'float', label: 'str' = 'Cloud storage') -> 'str'": "Green S3 / Object / Blob storage bucket with geometric shapes (Fig 14-5, 15-7, 15-11).",
-  "alex_xu_diagrams.cdn_icon(cx: 'float', cy: 'float', label: 'str' = 'CDN') -> 'str'": "Pale cyan cloud with a white lightning bolt.",
-  "alex_xu_diagrams.mq_icon(cx: 'float', cy: 'float', label: 'str' = 'Message Queue') -> 'str'": "Teal-bordered Message Queue box containing 3 envelope icons.",
-  "alex_xu_diagrams.service_box(cx: 'float', cy: 'float', label: 'str', w: 'float' = 136, h: 'float' = 52, fill: 'str' = '#FFFFFF', stroke: 'str' = '#3FB0CE', text_color: 'str' = '#111111') -> 'str'": "Clean rounded service node (Post Service, Fanout Service, Preprocessor, etc.).",
+  "alex_xu_diagrams.arrow(x1: 'float', y1: 'float', x2: 'float', y2: 'float', label: 'str' = '', color: 'str' = '#2F6690', dashed: 'bool' = False, bidirectional: 'bool' = False, step: 'int | None' = None, error_x: 'bool' = False, label_dx: 'float' = 0, label_dy: 'float' = -12) -> 'str'": "Thin straight arrow, plain black label, outline step circle, optional red rejection X.",
   "alex_xu_diagrams.barrier_box(cx: 'float', cy: 'float', h: 'float' = 170, label: 'str' = 'Rate limiter') -> 'str'": "Tall vertical middleware barrier bar (Fig 4-2, 4-3).",
-  "alex_xu_diagrams.hex_node(cx: 'float', cy: 'float', label: 'str', r: 'float' = 42) -> 'str'": "Teal-outlined hexagon service node (Fig 4-15).",
+  "alex_xu_diagrams.bridge_badge(cx: 'float', cy: 'float', direction: 'str', folder_label: 'str', detail: 'str' = '', w: 'float' = 152, h: 'float' = 54) -> 'str'": "Dashed external Cross-Topic Bridge badge (Rule 97 Tier 1: 'in' / 'out').",
+  "alex_xu_diagrams.bucket_icon(cx: 'float', cy: 'float', label: 'str' = 'Cloud storage') -> 'str'": "Green S3 / Object / Blob storage bucket with geometric shapes (Fig 14-5, 15-7, 15-11).",
+  "alex_xu_diagrams.cache_cluster_icon(cx: 'float', cy: 'float', label: 'str' = 'Metadata Cache') -> 'str'": "Three overlapping CACHE squares inside a thin box.",
+  "alex_xu_diagrams.cache_icon(cx: 'float', cy: 'float', label: 'str' = 'Cache', sublabel: 'str' = '') -> 'str'": "Blue rounded square with the word CACHE at the top.",
+  "alex_xu_diagrams.cdn_icon(cx: 'float', cy: 'float', label: 'str' = 'CDN') -> 'str'": "Pale cyan cloud with a white lightning bolt.",
+  "alex_xu_diagrams.db_cluster_icon(cx: 'float', cy: 'float', label: 'str' = 'Metadata DB') -> 'str'": "Stacked 3-cylinder DB cluster inside rounded container (Fig 11-4, 14-5, 15-7).",
+  "alex_xu_diagrams.db_icon(cx: 'float', cy: 'float', label: 'str' = 'Database', sublabel: 'str' = '') -> 'str'": "Royal-blue 3D cylinder database icon.",
+  "alex_xu_diagrams.dns_icon(cx: 'float', cy: 'float', label: 'str' = 'DNS', sublabel: 'str' = '') -> 'str'": "Open line globe with a large DNS word across it.",
+  "alex_xu_diagrams.elbow_arrow(points: 'Sequence[Tuple[float, float]]', label: 'str' = '', color: 'str' = '#2F6690', dashed: 'bool' = False, label_pos: 'Tuple[float, float] | None' = None) -> 'str'": "Orthogonal multi-segment elbow polyline arrow (used in Fig 11-4, 14-5, 15-11).",
   "alex_xu_diagrams.flowchart_diamond(cx: 'float', cy: 'float', label: 'str', rx: 'float' = 58, ry: 'float' = 34) -> 'str'": "Teal-outlined decision diamond (Fig 8-5).",
   "alex_xu_diagrams.flowchart_terminal(cx: 'float', cy: 'float', label: 'str', r: 'float' = 28) -> 'str'": "Green-outlined start/end terminal circle (Fig 8-5).",
-  "alex_xu_diagrams.tools_box(cx: 'float', cy: 'float', items: 'str | Sequence[str]' = ('Logging', 'Metrics', 'Monitoring', 'Automation'), title: 'str' = 'Tools') -> 'str'": "Purple-bordered Tools box listing observability and automation items.",
+  "alex_xu_diagrams.graph_db_icon(cx: 'float', cy: 'float', label: 'str' = 'Graph DB') -> 'str'": "White cylinder with a 3-node graph emblem inside (Fig 11-4).",
   "alex_xu_diagrams.hash_ring(cx: 'float', cy: 'float', radius: 'float' = 150, servers: 'Sequence[Tuple[float, str, str]]' = ((35, 's0', '#A78BFA'), (135, 's1', '#2DD4BF'), (225, 's2', '#F472B6'), (315, 's3', '#FBBF24')), keys: 'Sequence[Tuple[float, str]]' = ((0, 'k0'), (95, 'k1'), (185, 'k2'), (270, 'k3'))) -> 'str'": "Consistent Hashing Ring matching Chapter 5 (Figures 5-6 through 5-12).",
-  "alex_xu_diagrams.sequence_diagram(actors: 'Sequence[str]', messages: 'Sequence[Tuple[int, int, str, str]]', w: 'int' = 920, h: 'int' = 520, title: 'str' = '') -> 'Tuple[str, int, int]'": "Sequence diagram matching Chapter 12 (Client <-> Server lifelines).",
-  "alex_xu_diagrams.slot_queue(cx: 'float', cy: 'float', slots: 'int' = 6, filled: 'int' = 0, label: 'str' = '', vertical: 'bool' = False) -> 'str'": "Queue drawn as joined slots, filled ones in pale blue (Fig 4-7, Fig 9-7).",
-  "alex_xu_diagrams.token_stack(cx: 'float', cy: 'float', count: 'int' = 3, label: 'str' = '', color: 'str' = '#A9C4E8') -> 'str'": "Small request or token squares inside a dashed holder (Fig 4-7).",
-  "alex_xu_diagrams.table_card(cx: 'float', top: 'float', title: 'str', rows: 'Sequence[Tuple[str, str]]', w: 'float' = 250) -> 'str'": "Schema card: blue title bar, then field name on the left and type on the right (Fig 12-9).",
-  "alex_xu_diagrams.plain_box(cx: 'float', cy: 'float', label: 'str', w: 'float' = 130, h: 'float' = 34, color: 'str' = '#111111') -> 'str'": "Thin rounded box for algorithm steps and flow walkthroughs (Fig 4-14); \"\\n\" splits lines.",
-  "alex_xu_diagrams.tree_node(cx: 'float', cy: 'float', label: 'str', r: 'float' = 20, filled: 'bool' = False) -> 'str'": "Round node for tries and trees (Chapter 13).",
+  "alex_xu_diagrams.hex_node(cx: 'float', cy: 'float', label: 'str', r: 'float' = 42) -> 'str'": "Teal-outlined hexagon service node (Fig 4-15).",
+  "alex_xu_diagrams.load_balancer_icon(cx: 'float', cy: 'float', label: 'str' = 'Load balancer') -> 'str'": "Blue tapered block with one arrow splitting into three.",
+  "alex_xu_diagrams.mq_icon(cx: 'float', cy: 'float', label: 'str' = 'Message Queue') -> 'str'": "Teal-bordered Message Queue box containing 3 envelope icons.",
+  "alex_xu_diagrams.nosql_icon(cx: 'float', cy: 'float', label: 'str' = 'NoSQL', sublabel: 'str' = '') -> 'str'": "Indigo 3D cylinder with { } badge for NoSQL stores.",
   "alex_xu_diagrams.note_text(x: 'float', y: 'float', text: 'str', color: 'str' = '#111111', size: 'float' = 14, anchor: 'str' = 'middle') -> 'str'": "Free annotation, for example the red \"Counter should be: 5\" of Fig 4-14, or \"...\" between repeats.",
-  "alex_xu_diagrams.step_badge(cx: 'float', cy: 'float', num: 'int', color: 'str' = '#2F6690') -> 'str'": "Thin outline circle with a black number, as the book prints its steps. color is ignored.",
-  "alex_xu_diagrams.arrow(x1: 'float', y1: 'float', x2: 'float', y2: 'float', label: 'str' = '', color: 'str' = '#2F6690', dashed: 'bool' = False, bidirectional: 'bool' = False, step: 'int | None' = None, error_x: 'bool' = False, label_dx: 'float' = 0, label_dy: 'float' = -12) -> 'str'": "Thin straight arrow, plain black label, outline step circle, optional red rejection X.",
-  "alex_xu_diagrams.elbow_arrow(points: 'Sequence[Tuple[float, float]]', label: 'str' = '', color: 'str' = '#2F6690', dashed: 'bool' = False, label_pos: 'Tuple[float, float] | None' = None) -> 'str'": "Orthogonal multi-segment elbow polyline arrow (used in Fig 11-4, 14-5, 15-11).",
-  "alex_xu_diagrams.bridge_badge(cx: 'float', cy: 'float', direction: 'str', folder_label: 'str', detail: 'str' = '', w: 'float' = 152, h: 'float' = 54) -> 'str'": "Dashed external Cross-Topic Bridge badge (Rule 97 Tier 1: 'in' / 'out').",
+  "alex_xu_diagrams.plain_box(cx: 'float', cy: 'float', label: 'str', w: 'float' = 130, h: 'float' = 34, color: 'str' = '#111111') -> 'str'": "Thin rounded box for algorithm steps and flow walkthroughs (Fig 4-14); \"\\n\" splits lines.",
   "alex_xu_diagrams.render_alex_xu_specs(specs: 'Iterable[Tuple[str, Tuple[str, int, int]]]', out_dir: 'Path') -> 'None'": "Render (filename, (svg_str, width, height)) pairs to Retina PNGs (Rule 49).",
-  "alex_xu_patterns.box(cx, cy, label, w=130, h=40, current=False, color='#3FB0CE')": "The book's ordinary component: white, thin cyan edge. current=True is the highlighted stage (solid blue).",
-  "alex_xu_patterns.pipeline(x, cy, stages, current=None, gap=160)": "A row of stages; the same figure is repeated with one stage highlighted each time it is explained.",
-  "alex_xu_patterns.tinted(svg, color)": "Recolour a server icon: the book uses purple for chat servers and orange for upload modules.",
-  "alex_xu_patterns.area(x, y, w, h, label='', dead=False)": "Data centre or region: pale grey, dashed cyan edge. dead=True fades it (outage).",
-  "alex_xu_patterns.mark(cx, cy, ok=True, r=8)": "Green tick or red cross beside an allowed or rejected step.",
-  "alex_xu_patterns.actor(cx, cy, label)": "Stick figure, used for two users changing the same thing.",
-  "alex_xu_patterns.bit_fields(x, y, fields)": "Binary layout with one colour per field, a bracket and the field name under it.",
+  "alex_xu_diagrams.sequence_diagram(actors: 'Sequence[str]', messages: 'Sequence[Tuple[int, int, str, str]]', w: 'int' = 920, h: 'int' = 520, title: 'str' = '') -> 'Tuple[str, int, int]'": "Sequence diagram matching Chapter 12 (Client <-> Server lifelines).",
+  "alex_xu_diagrams.server_cluster_icon(cx: 'float', cy: 'float', label: 'str' = 'API servers') -> 'str'": "Three server towers in a small dashed box.",
+  "alex_xu_diagrams.server_icon(cx: 'float', cy: 'float', label: 'str' = 'Web server', sublabel: 'str' = '') -> 'str'": "Flat green server tower with white slots.",
+  "alex_xu_diagrams.service_box(cx: 'float', cy: 'float', label: 'str', w: 'float' = 136, h: 'float' = 52, fill: 'str' = '#FFFFFF', stroke: 'str' = '#3FB0CE', text_color: 'str' = '#111111') -> 'str'": "Clean rounded service node (Post Service, Fanout Service, Preprocessor, etc.).",
+  "alex_xu_diagrams.slot_queue(cx: 'float', cy: 'float', slots: 'int' = 6, filled: 'int' = 0, label: 'str' = '', vertical: 'bool' = False) -> 'str'": "Queue drawn as joined slots, filled ones in pale blue (Fig 4-7, Fig 9-7).",
+  "alex_xu_diagrams.step_badge(cx: 'float', cy: 'float', num: 'int', color: 'str' = '#2F6690') -> 'str'": "Thin outline circle with a black number, as the book prints its steps. color is ignored.",
+  "alex_xu_diagrams.table_card(cx: 'float', top: 'float', title: 'str', rows: 'Sequence[Tuple[str, str]]', w: 'float' = 250) -> 'str'": "Schema card: blue title bar, then field name on the left and type on the right (Fig 12-9).",
+  "alex_xu_diagrams.tier_box(x: 'float', y: 'float', w: 'float', h: 'float', label: 'str' = '', stroke: 'str' = '#55B7D9', fill: 'str' = 'none', dashed: 'bool' = True, label_pos: 'str' = 'bottom') -> 'str'": "Thin dashed rounded tier (Web tier, Data tier). label_pos: bottom, top or right (outside, as in Fig 1-11).",
+  "alex_xu_diagrams.token_stack(cx: 'float', cy: 'float', count: 'int' = 3, label: 'str' = '', color: 'str' = '#A9C4E8') -> 'str'": "Small request or token squares inside a dashed holder (Fig 4-7).",
+  "alex_xu_diagrams.tools_box(cx: 'float', cy: 'float', items: 'str | Sequence[str]' = ('Logging', 'Metrics', 'Monitoring', 'Automation'), title: 'str' = 'Tools') -> 'str'": "Purple-bordered Tools box listing observability and automation items.",
+  "alex_xu_diagrams.tree_node(cx: 'float', cy: 'float', label: 'str', r: 'float' = 20, filled: 'bool' = False) -> 'str'": "Round node for tries and trees (Chapter 13).",
+  "alex_xu_diagrams.user_box(cx: 'float', cy: 'float', show_browser: 'bool' = True, show_mobile: 'bool' = True, show_tv: 'bool' = False, label: 'str' = 'User') -> 'str'": "Thin cyan User box, name at top left, laptop and phone drawn as black outlines.",
+  "alex_xu_diagrams.wrap_svg(body_svg: 'str', w: 'int' = 1024, h: 'int' = 620, title: 'str' = '') -> 'str'": "Wrap SVG elements on a crisp #FFFFFF canvas with optional title.",
   "alex_xu_patterns.activation_sequence(x, y, actors, messages, gap=170, step_h=38)": "Sequence diagram: boxed actors, dashed lifelines, thin activation bars, numbered messages.",
-  "alex_xu_patterns.versus(x, y, w, h, left_title, right_title)": "Frame of a side-by-side comparison; draw the two pictures inside each half.",
-  "alex_xu_patterns.icon(kind, cx, cy, scale=1.0)": "One flat icon from ICONS, centred on (cx, cy).",
-  "alex_xu_patterns.comparison_column(cx, top, width, height, icon_svg, heading, points)": "One side of a comparison: dashed cyan group, icon, bold heading lines, then short point lines.",
-  "alex_xu_patterns.spokes(centre, spots, cut=82)": "Thin lines of a centre-and-parts figure; each line stops short of both icons.",
-  "alex_xu_patterns.gallery(path: pathlib.Path) -> None": "Draw one sample of every shape so the style can be checked by eye.",
+  "alex_xu_patterns.actor(cx, cy, label)": "Stick figure, used for two users changing the same thing.",
+  "alex_xu_patterns.area(x, y, w, h, label='', dead=False)": "Data centre or region: pale grey, dashed cyan edge. dead=True fades it (outage).",
   "alex_xu_patterns.arrow_head(x, y, dx, dy, color='#333333', s=9)": "A solid head whose tip is at x, y and which points along dx, dy (left, right, up or down).",
+  "alex_xu_patterns.bit_fields(x, y, fields)": "Binary layout with one colour per field, a bracket and the field name under it.",
+  "alex_xu_patterns.box(cx, cy, label, w=130, h=40, current=False, color='#3FB0CE')": "The book's ordinary component: white, thin cyan edge. current=True is the highlighted stage (solid blue).",
+  "alex_xu_patterns.comparison_column(cx, top, width, height, icon_svg, heading, points)": "One side of a comparison: dashed cyan group, icon, bold heading lines, then short point lines.",
+  "alex_xu_patterns.gallery(path: pathlib.Path) -> None": "Draw one sample of every shape so the style can be checked by eye.",
+  "alex_xu_patterns.icon(kind, cx, cy, scale=1.0)": "One flat icon from ICONS, centred on (cx, cy).",
+  "alex_xu_patterns.mark(cx, cy, ok=True, r=8)": "Green tick or red cross beside an allowed or rejected step.",
+  "alex_xu_patterns.pipeline(x, cy, stages, current=None, gap=160)": "A row of stages; the same figure is repeated with one stage highlighted each time it is explained.",
+  "alex_xu_patterns.small_rack(cx, top)": "A small green server of four units, for a picture with little room.",
+  "alex_xu_patterns.spokes(centre, spots, cut=82)": "Thin lines of a centre-and-parts figure; each line stops short of both icons.",
   "alex_xu_patterns.step_circle(x, y, n, color='#0F8F7E')": "A filled circle with a step number.",
-  "alex_xu_patterns.small_rack(cx, top)": "A small green server of four units, for a picture with little room."
+  "alex_xu_patterns.tinted(svg, color)": "Recolour a server icon: the book uses purple for chat servers and orange for upload modules.",
+  "alex_xu_patterns.versus(x, y, w, h, left_title, right_title)": "Frame of a side-by-side comparison; draw the two pictures inside each half."
  },
  "diagrams": [
   {
@@ -5979,74 +5979,6 @@
   },
   {
    "note": "0.4",
-   "key": "c5",
-   "kind": "course",
-   "title": "The same page, for people and for the network (redrawn from the course [10])",
-   "data": [
-    "presentation"
-   ]
-  },
-  {
-   "note": "0.4",
-   "key": "c6",
-   "kind": "course",
-   "title": "A session starts with a question (redrawn from the course [10])",
-   "data": [
-    "session"
-   ]
-  },
-  {
-   "note": "0.4",
-   "key": "d18",
-   "kind": "seq",
-   "title": "Simplex, half duplex and full duplex",
-   "data": [
-    "actors: Device A; Device B",
-    "0>1 simplex: only A sends",
-    "0>1 half duplex: A sends, B waits",
-    "1>0 half duplex: then B sends, A waits",
-    "0>1 full duplex: A sends",
-    "1>0 full duplex: B sends in the same moment"
-   ]
-  },
-  {
-   "note": "0.4",
-   "key": "c7",
-   "kind": "course",
-   "title": "A page is cut into segments and put together again (redrawn from the course [10])",
-   "data": [
-    "segments"
-   ]
-  },
-  {
-   "note": "0.4",
-   "key": "c8",
-   "kind": "course",
-   "title": "Two computers on different networks (redrawn from the course [10])",
-   "data": [
-    "network"
-   ]
-  },
-  {
-   "note": "0.4",
-   "key": "c9",
-   "kind": "course",
-   "title": "Two laptops on the same network (redrawn from the course [10])",
-   "data": [
-    "datalink"
-   ]
-  },
-  {
-   "note": "0.4",
-   "key": "c10",
-   "kind": "course",
-   "title": "The two halves of the data link layer (redrawn from the course [10])",
-   "data": [
-    "sublayers"
-   ]
-  },
-  {
-   "note": "0.4",
    "key": "d13",
    "kind": "layers",
    "title": "The TCP header in rows of four bytes",
@@ -6103,6 +6035,223 @@
    "title": "A real network card, where the lowest layers leave software",
    "data": [
     "nic"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "l7s",
+   "kind": "down",
+   "title": "Layer 7, sending: from a click to a protocol message",
+   "data": [
+    "You press Send > Program: Outlook or Chrome > Protocol: SMTP or HTTPS > Layer 6: Presentation",
+    "edges: your action; a request; data"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "l7r",
+   "kind": "down",
+   "title": "Layer 7, receiving: from a reply to your screen",
+   "data": [
+    "Layer 6: Presentation > Protocol: reads the reply > Program: draws it > You read it",
+    "edges: readable data; the content; a screen"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "c11",
+   "kind": "course",
+   "title": "Data goes down the layers to be sent and up to be received (redrawn from the course [10])",
+   "data": [
+    "presentation_arrows"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "c5",
+   "kind": "course",
+   "title": "The same page, for people and for the network (redrawn from the course [10])",
+   "data": [
+    "presentation"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "l6s",
+   "kind": "flow",
+   "title": "Layer 6, sending: one page on its way down",
+   "data": [
+    "HTML text > ASCII codes > Compressed > Encrypted > Layer 5",
+    "edges: to numbers; smaller; hidden; hand down"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "l6r",
+   "kind": "flow",
+   "title": "Layer 6, receiving: the same page on its way up",
+   "data": [
+    "Layer 5 > Decrypted > Expanded > Read as ASCII > HTML for Chrome",
+    "edges: hand up; unlock; full size; to letters"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "l5s",
+   "kind": "down",
+   "title": "Layer 5, sending: agree a session, then send",
+   "data": [
+    "Data from layer 6 > Ask: can we talk? > Session is agreed > Layer 4: Transport",
+    "edges: a new request; the answer is yes; data flows"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "c6",
+   "kind": "course",
+   "title": "A session starts with a question (redrawn from the course [10])",
+   "data": [
+    "session"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "l5r",
+   "kind": "down",
+   "title": "Layer 5, receiving: the right data to the right program",
+   "data": [
+    "Data arrives from layer 4 > Which session is this? > Outlook, Chrome or PuTTY",
+    "edges: check the session; hand it over"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "d18",
+   "kind": "seq",
+   "title": "Simplex, half duplex and full duplex",
+   "data": [
+    "actors: Device A; Device B",
+    "0>1 simplex: only A sends",
+    "0>1 half duplex: A sends, B waits",
+    "1>0 half duplex: then B sends, A waits",
+    "0>1 full duplex: A sends",
+    "1>0 full duplex: B sends in the same moment"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "l4s",
+   "kind": "down",
+   "title": "Layer 4, sending: cut into numbered segments",
+   "data": [
+    "Data: a large file > Cut into pieces > Add port and number > Segments to layer 3",
+    "edges: one block; many pieces; a header each"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "l4r",
+   "kind": "down",
+   "title": "Layer 4, receiving: put the segments back together",
+   "data": [
+    "Segments from layer 3 > Check for damage > Put in number order > Whole data to layer 5",
+    "edges: arrive; good pieces; joined"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "c7",
+   "kind": "course",
+   "title": "A page is cut into segments and put together again (redrawn from the course [10])",
+   "data": [
+    "segments"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "l3s",
+   "kind": "down",
+   "title": "Layer 3, sending: a segment becomes a packet",
+   "data": [
+    "Segment from layer 4 > Add source and destination IP > Choose the next router > Packet to layer 2",
+    "edges: needs an address; needs a path; one step"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "l3r",
+   "kind": "down",
+   "title": "Layer 3, receiving: is this packet for me?",
+   "data": [
+    "Packet from layer 2 > Read destination IP > Remove the IP header > Segment to layer 4",
+    "edges: check it; it is mine; pass it up"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "c8",
+   "kind": "course",
+   "title": "Two computers on different networks (redrawn from the course [10])",
+   "data": [
+    "network"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "l2s",
+   "kind": "down",
+   "title": "Layer 2, sending: a packet becomes a frame",
+   "data": [
+    "Packet from layer 3 > Add MAC header and trailer > Wait for the medium > Bits to layer 1",
+    "edges: wrap it; a frame; send it"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "l2r",
+   "kind": "down",
+   "title": "Layer 2, receiving: a frame gives back its packet",
+   "data": [
+    "Bits from layer 1 > Rebuild the frame > Check MAC and damage > Packet to layer 3",
+    "edges: gather; inspect; unwrap"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "c9",
+   "kind": "course",
+   "title": "Two laptops on the same network (redrawn from the course [10])",
+   "data": [
+    "datalink"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "c10",
+   "kind": "course",
+   "title": "The two halves of the data link layer (redrawn from the course [10])",
+   "data": [
+    "sublayers"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "l1s",
+   "kind": "down",
+   "title": "Layer 1, sending: bits become a signal",
+   "data": [
+    "Frame bits from layer 2 > Encode as a signal > Electricity, light or radio",
+    "edges: ones and zeros; onto the medium"
+   ]
+  },
+  {
+   "note": "0.4",
+   "key": "l1r",
+   "kind": "down",
+   "title": "Layer 1, receiving: a signal becomes bits",
+   "data": [
+    "Signal arrives > Measure the signal > Bits to layer 2",
+    "edges: read it; ones and zeros"
    ]
   },
   {
