@@ -596,3 +596,4 @@ engine/scripts/gdocs_notes/PatternFormatter.gs,Editing existing docs and Drive,c
 engine/scripts/watch_architecture.py,Watchers and repo tools,core,,145,Redraws the architecture pictures when their inputs change and flags what the README is missing.
 engine/scripts/extract_source_text.py,Sources and ingestion,core,,151,"Keeps a small text copy of a course or book, so the big originals can stay online."
 engine/scripts/test_extract_source_text.py,Sources and ingestion,core,,51,Tests for extract_source_text.py.
+engine/scripts/test_watch_architecture.py,Checking,new,,27,Tests for watch_architecture.py. Run: python engine/scripts/test_watch_architecture.py
