@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from note_quality_gate import preflight_check, postpublish_verify
 
 DOC_ID = "1rSOY_vtRbSOjVbNGc13C1Ry_IIlnHnGY4VXMNAP5k_4"
-RAW_BASE = "https://raw.githubusercontent.com/AkmKawser/System-Design/main/engine/scripts/cache/alex_xu_diagrams"
+RAW_BASE = "https://raw.githubusercontent.com/AkmKawser/AI-Age-Notebook/main/engine/scripts/cache/alex_xu_diagrams"
 SCRATCH = Path(r"C:\Users\USER\.gemini\antigravity\brain\c3475fc9-8fb8-4c9f-a99d-17dd5554654a\scratch")
 SCRATCH.mkdir(parents=True, exist_ok=True)
 

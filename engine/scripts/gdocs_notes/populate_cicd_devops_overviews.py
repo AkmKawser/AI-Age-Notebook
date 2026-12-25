@@ -12,7 +12,7 @@ from pathlib import Path
 
 SCRATCH = Path(r"C:\Users\USER\.gemini\antigravity\brain\c3475fc9-8fb8-4c9f-a99d-17dd5554654a\scratch")
 SCRATCH.mkdir(parents=True, exist_ok=True)
-RAW_BASE = "https://raw.githubusercontent.com/AkmKawser/System-Design/main/engine/scripts/cache/alex_xu_diagrams"
+RAW_BASE = "https://raw.githubusercontent.com/AkmKawser/AI-Age-Notebook/main/engine/scripts/cache/alex_xu_diagrams"
 
 CICD_OV = "1WkfDTwRrOznKPdpYIyuPozaSOr7Jdt-ASE2K0ZXESR4"
 DEVOPS_OV = "1MEGXO9gh20BgcF_6vlXitxiVbo51yk1Ew3HkvqCr8qE"

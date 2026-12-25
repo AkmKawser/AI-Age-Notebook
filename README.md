@@ -1,4 +1,4 @@
-# System Design
+# The AI-Age Notebook
 
 > **What this repository is for.** You give it any project, whether a random idea or a real system you have built, and it produces the complete system design: requirements, architecture, data model, APIs, testing and deployment. Everything related to system design lives here, including the conceptual theory (patterns, trade-offs, scalability, reliability), the case studies, and the real-world projects. The goal is to learn design by doing it on real systems, with every note source-grounded and every diagram graphical.
 
@@ -54,7 +54,7 @@ flowchart TD
 ### 2.1 Root Repository Structure
 
 ```
-System-Design/
+AI-Age-Notebook/
 ├── README.md                                 # Single root project architecture & A-to-Z overview
 ├── CLAUDE.md                                 # Shared Claude Code + Antigravity sync & rules entry point
 ├── System Design — Master Outline & Document Directory.docx  # Cloud-First 1:1 local mirror of Master Outline Google Doc

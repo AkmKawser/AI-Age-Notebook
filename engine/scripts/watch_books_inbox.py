@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 engine/scripts/watch_books_inbox.py
-Watches System-Design/Ingestion/Random/ for newly added files.
+Watches AI-Age-Notebook/Ingestion/Random/ for newly added files.
 - --check [--json]: Instant check used automatically by the agent to trigger HITL.
 - --watch [--interval 3] [--gui]: Continuous folder watcher of the Random folder.
 """
@@ -102,7 +102,7 @@ def watch_loop(interval: float, use_gui: bool):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Auto-detect new items in System-Design/Ingestion/Random/ and trigger HITL")
+    ap = argparse.ArgumentParser(description="Auto-detect new items in AI-Age-Notebook/Ingestion/Random/ and trigger HITL")
     ap.add_argument("--check", action="store_true", help="Check Ingestion/ once and exit 2 if HITL is required")
     ap.add_argument("--json", action="store_true", help="Output JSON (with --check)")
     ap.add_argument("--watch", action="store_true", help="Continuously watch Ingestion/ channels")

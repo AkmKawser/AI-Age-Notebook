@@ -51,7 +51,7 @@ def p(t): return f'<p>{t}</p>'
 def B(t): return f'<b>{E(t)}</b>'
 
 
-RAW = 'https://raw.githubusercontent.com/AkmKawser/System-Design/main/engine/scripts/cache/'
+RAW = 'https://raw.githubusercontent.com/AkmKawser/AI-Age-Notebook/main/engine/scripts/cache/'
 
 
 def img(name, cap='', read=''):

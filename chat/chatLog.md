@@ -6976,3 +6976,7 @@ This file records the chronological session log of all user requests, architectu
 ### 2026-12-25 (Claude): diagrams saved inside the project
 - User (in Bengali): everything belongs inside the System-Design folder; where are the files being kept?
 - Claude: the three current diagrams were only in a temporary folder. Saved them to architecture/diagrams/ and their scripts to engine/scripts/architecture_diagrams/, and linked them from architecture/architecture.md.
+
+### 2026-12-25 (Claude): project renamed to The AI-Age Notebook
+- User: name it The AI-Age Notebook, and rename the GitHub repository too.
+- Claude: renamed the GitHub repository to AkmKawser/AI-Age-Notebook, set the README title and updated the old repository name in the files. The local folder rename is still to do (the folder was in use by running programs).

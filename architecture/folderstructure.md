@@ -7,7 +7,7 @@ This document details the complete canonical filesystem topology, file naming co
 ## 1. High-Level Repository Tree
 
 ```
-System-Design/
+AI-Age-Notebook/
 ├── README.md                                 # Single root project overview & entry point
 ├── index.md                                  # Master Navigation Catalog: Topics, Queries & Notes
 │

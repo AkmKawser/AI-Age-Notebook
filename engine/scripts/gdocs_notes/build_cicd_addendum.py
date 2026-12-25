@@ -4,7 +4,7 @@ Phase B: python build_cicd_addendum.py B <readfile>        -> SM_B.json (fill an
 """
 import json, re, sys
 SP = "C:/Users/USER/AppData/Local/Temp/claude/s/047093116169/scratchpad"
-RAW = "https://raw.githubusercontent.com/AkmKawser/System-Design/main/engine/scripts/cache/alex_xu_diagrams/"
+RAW = "https://raw.githubusercontent.com/AkmKawser/AI-Age-Notebook/main/engine/scripts/cache/alex_xu_diagrams/"
 TAB = "t.0"
 def rgb(r, g, b): return {"color": {"rgbColor": {"red": r, "green": g, "blue": b}}}
 BODY = rgb(.1176, .1608, .2314); NAVY = rgb(.1216, .2314, .5412); INDIGO = rgb(.1882, .1804, .5098)

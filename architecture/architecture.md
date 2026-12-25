@@ -19,7 +19,7 @@ Draw them again with the scripts in `engine/scripts/architecture_diagrams/`.
 ```mermaid
 flowchart TD
     USER["You (the user)"] -->|"adds a topic"| TOPIC
-    subgraph REPO["System-Design repository"]
+    subgraph REPO["AI-Age-Notebook repository"]
         subgraph ENGINE["engine (shared computational core)"]
             RULES["chat/universal_rules.md - Universal Rules"]
             TEMPL["Templates - modeling blueprints"]

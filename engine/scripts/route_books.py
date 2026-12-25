@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 engine/scripts/route_books.py
-Scans System-Design/Ingestion/Random/ for newly uploaded files,
+Scans AI-Age-Notebook/Ingestion/Random/ for newly uploaded files,
 lists valid topics/**/Data_Ingestion/<Channel> targets for HITL selection, and
 routes the chosen file into its target Data_Ingestion/<Channel>/<short_slug>/ folder.
 """
@@ -60,10 +60,10 @@ def sanitize_pdf_name(name: str, max_len: int = 30) -> str:
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Route items from System-Design/Ingestion/<Channel>/ into topics/**/Data_Ingestion/<Channel>/")
+    ap = argparse.ArgumentParser(description="Route items from AI-Age-Notebook/Ingestion/<Channel>/ into topics/**/Data_Ingestion/<Channel>/")
     ap.add_argument("--list", action="store_true", help="List inbox items and valid topic destinations")
     ap.add_argument("--channel", choices=INBOX_CHANNELS, default="Random", help="Ingestion channel (Random)")
-    ap.add_argument("--file", help="Filename or folder inside System-Design/Ingestion/<Channel>/ to route")
+    ap.add_argument("--file", help="Filename or folder inside AI-Age-Notebook/Ingestion/<Channel>/ to route")
     ap.add_argument("--target-idx", type=int, help="1-based index of target folder from --list")
     ap.add_argument("--slug", help="Short folder slug (<=25 chars, Rule 16)")
     args = ap.parse_args()

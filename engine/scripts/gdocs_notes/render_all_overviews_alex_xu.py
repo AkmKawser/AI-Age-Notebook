@@ -40,7 +40,7 @@ from watch_diagram_overlap import trim  # noqa: E402  (Rule 116)
 
 OUT_DIR = SCRIPTS_DIR / "cache" / "alex_xu_diagrams"
 SCRATCH = Path(r"C:\Users\USER\.gemini\antigravity\brain\c3475fc9-8fb8-4c9f-a99d-17dd5554654a\scratch")
-RAW_BASE = "https://raw.githubusercontent.com/AkmKawser/System-Design/main/engine/scripts/cache/alex_xu_diagrams"
+RAW_BASE = "https://raw.githubusercontent.com/AkmKawser/AI-Age-Notebook/main/engine/scripts/cache/alex_xu_diagrams"
 
 
 def rel_chain_2(

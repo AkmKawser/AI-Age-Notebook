@@ -569,14 +569,14 @@ engine/scripts/start_watchers.ps1,Watchers and repo tools,core,,9,Start the repo
 engine/scripts/suggest_commit_msg.py,Watchers and repo tools,core,,173,"Outputs a clean, feature-focused commit message describing WHAT features or"
 engine/scripts/watch_agent_activity.py,Watchers and repo tools,core,,238,Watch what every AI agent changes in this repository and tell the other agents.
 engine/scripts/watch_diagram_store.py,Watchers and repo tools,core,,177,Watcher for the diagram store (Rule 114).
-engine/scripts/watch_github_autopush.py,Watchers and repo tools,core,subject name,189,Automatically watch the System-Design repository and push updates to GitHub.
+engine/scripts/watch_github_autopush.py,Watchers and repo tools,core,subject name,189,Automatically watch the AI-Age-Notebook repository and push updates to GitHub.
 engine/scripts/watch_universal_rules.py,Watchers and repo tools,core,,150,Keep chat/universal_rules.md and chat/chatLog.md in sync with GitHub (Rule 61).
 engine/scripts/scaffold_engine.py,Watchers and repo tools,one-time or single use,topic folders,153,Automated Query Subfolder Creator & Real-Time Directory Watcher
 engine/scripts/watch_chatlog.py,Watchers and repo tools,one-time or single use,,127,Watcher for chat/chatLog.md.
 engine/scripts/gdocs_notes/extract_topic_images.py,Sources and ingestion,core,,64,
-engine/scripts/route_books.py,Sources and ingestion,core,"subject name, topic folders",105,"Scans System-Design/Ingestion/Random/ for newly uploaded files,"
+engine/scripts/route_books.py,Sources and ingestion,core,"subject name, topic folders",105,"Scans AI-Age-Notebook/Ingestion/Random/ for newly uploaded files,"
 engine/scripts/source_index.py,Sources and ingestion,core,,130,Source index: remembers every source link so a later agent or session can find it.
-engine/scripts/watch_books_inbox.py,Sources and ingestion,core,subject name,120,Watches System-Design/Ingestion/Random/ for newly added files.
+engine/scripts/watch_books_inbox.py,Sources and ingestion,core,subject name,120,Watches AI-Age-Notebook/Ingestion/Random/ for newly added files.
 engine/scripts/extract_chapters.py,Sources and ingestion,one-time or single use,,80,Parses and generates comprehensive markdown files for all 40 chapters of
 engine/scripts/extract_highres_book_images.py,Sources and ingestion,one-time or single use,topic folders,154,Extracts ultra-high-resolution (2000+ px) lossless raster images directly
 engine/scripts/gdocs_notes/networking/find_photos.py,Sources and ingestion,one-time or single use,,80,Finds real photos on Wikimedia Commons with their credit lines (Rule 111).

@@ -33,7 +33,7 @@ s.append(tier_box(16, 16, 1568, 998, "", "#3FB0CE"))
 t(40, 52, "Proposed local project folder (not yet approved)", 21, "start", 700)
 t(1560, 52, "Orange = change. Notes and slides stay on Google Drive.", 14, "end", color=R)
 s.append(icon("layers", 800, 82, 0.8))
-t(800, 140, "System-Design/", 20, weight=700)
+t(800, 140, "AI-Age-Notebook/", 20, weight=700)
 t(800, 164, "README.md   AGENTS.md   CLAUDE.md   .gitignore", 14, color="#444444")
 xs = [40, 426, 812, 1198]
 line([(800, 180), (800, 582)])

@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 
 SCRATCH = Path(r"C:\Users\USER\.gemini\antigravity\brain\c3475fc9-8fb8-4c9f-a99d-17dd5554654a\scratch")
-RAW_BASE = "https://raw.githubusercontent.com/AkmKawser/System-Design/main/engine/scripts/cache/alex_xu_diagrams"
+RAW_BASE = "https://raw.githubusercontent.com/AkmKawser/AI-Age-Notebook/main/engine/scripts/cache/alex_xu_diagrams"
 HLD_DOC_ID = "1dRZWx-1mmDmLb41epL-5bw4kcMsxQrO3ygBW9XFmUkY"
 
 # (folder, doc_id, diag1_png, diag1_w, diag1_h, depends_on, feeds_into)
