@@ -38,6 +38,7 @@ def fake_doc(rows):
 class Inputs(unittest.TestCase):
     def test_tracking_parts_are_removed_from_the_address(self):
         self.assertEqual(s.clean_url(" " + COURSE + "?couponCode=ABC#x "), COURSE)
+        self.assertEqual(s.clean_url(COURSE + "?srsltid=AY6E-7"), COURSE)
 
     def test_text_that_is_not_a_web_address_is_refused(self):
         with self.assertRaises(ValueError):

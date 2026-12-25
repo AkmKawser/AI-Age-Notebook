@@ -30,7 +30,7 @@ SECRETS = Path.home() / ".ai-age-notebook"
 CLIENT, TOKEN = SECRETS / "google_client.json", SECRETS / "google_token.json"
 SCOPES = ["https://www.googleapis.com/auth/documents"]
 TRACKING = {"couponcode", "referralcode", "fbclid", "gclid", "si", "ref", "affcode",
-            "im_ref", "ranmid", "raneaid", "ransiteid"}
+            "im_ref", "ranmid", "raneaid", "ransiteid", "srsltid"}
 SMALL_WORDS = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "with"}
 
 
