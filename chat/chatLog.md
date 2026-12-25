@@ -7097,3 +7097,11 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **Actions:** Wrote engine/scripts/extract_source_text.py (5 tests): keeps a text copy of a course or book in the private folder in the user profile, outside Git, with outline, term search and pictures on request. No offline pinning is needed. Ran it on the first Operating System course: 69 files, 2.6 MB. Updated catalog, docs, file naming and AGENTS.md.
 
 **Response:** The copy is reused later; originals stay in Drive. The lectures have not all been read in full; that is done per note.
+
+## 2026-12-25: Architecture watcher lists new scripts; Operating System gap check
+
+**User:** (Bengali) Keep the architecture watcher always active so new scripts and architecture changes reach the pictures. Analyse the first Operating System course against the Master Outline and say what is missing.
+
+**Actions:** The watcher now adds a new script to the catalog itself (test added), and starts with Windows. Read the course overview, section introductions and summary and compared them with the outline. The outline was not changed.
+
+**Response:** Listed the missing Operating System topics and asked before adding them.
