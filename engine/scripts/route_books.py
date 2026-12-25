@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 engine/scripts/route_books.py
-Scans System-Design/Ingestion/{Books,Courses,Random}/ for newly uploaded files,
+Scans System-Design/Ingestion/Random/ for newly uploaded files,
 lists valid topics/**/Data_Ingestion/<Channel> targets for HITL selection, and
 routes the chosen file into its target Data_Ingestion/<Channel>/<short_slug>/ folder.
 """
@@ -14,17 +14,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 INGESTION_INBOX = ROOT / "Ingestion"
 CHANNELS = ("Books", "Courses", "Random")
+INBOX_CHANNELS = ("Random",)  # books and courses arrive as Drive links (Rule 128)
 TOPICS_DIR = ROOT / "topics"
 
 
 def list_inbox_items(channel: str | None = None) -> list[tuple[str, Path]]:
-    chans = (channel,) if channel else CHANNELS
+    chans = (channel,) if channel else INBOX_CHANNELS
     items = []
     for ch in chans:
         d = INGESTION_INBOX / ch
         if d.exists():
             for p in sorted(d.iterdir()):
-                if not p.name.startswith("."):
+                if not p.name.startswith(".") and p.name != "README.md":
                     items.append((ch, p))
     return items
 
@@ -61,7 +62,7 @@ def sanitize_pdf_name(name: str, max_len: int = 30) -> str:
 def main():
     ap = argparse.ArgumentParser(description="Route items from System-Design/Ingestion/<Channel>/ into topics/**/Data_Ingestion/<Channel>/")
     ap.add_argument("--list", action="store_true", help="List inbox items and valid topic destinations")
-    ap.add_argument("--channel", choices=CHANNELS, default="Books", help="Ingestion channel (Books, Courses, Random)")
+    ap.add_argument("--channel", choices=INBOX_CHANNELS, default="Random", help="Ingestion channel (Random)")
     ap.add_argument("--file", help="Filename or folder inside System-Design/Ingestion/<Channel>/ to route")
     ap.add_argument("--target-idx", type=int, help="1-based index of target folder from --list")
     ap.add_argument("--slug", help="Short folder slug (<=25 chars, Rule 16)")

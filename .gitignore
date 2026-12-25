@@ -5,9 +5,6 @@ __pycache__/
 # live agent activity (local only)
 .agents_live/
 
-# temporary file of the source link index
-Ingestion/source_index.tmp
-
 # files dropped for ingestion stay local until the user accepts publishing them (public repo)
 Ingestion/Random/*
 !Ingestion/Random/.gitkeep

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 engine/scripts/watch_books_inbox.py
-Watches System-Design/Ingestion/{Books,Courses,Random}/ for newly added files.
+Watches System-Design/Ingestion/Random/ for newly added files.
 - --check [--json]: Instant check used automatically by the agent to trigger HITL.
-- --watch [--interval 3] [--gui]: Continuous folder watcher across all 3 Ingestion channels.
+- --watch [--interval 3] [--gui]: Continuous folder watcher of the Random folder.
 """
 import argparse
 import json
@@ -34,7 +34,7 @@ def check_once(as_json: bool = False) -> int:
         print(json.dumps(payload, indent=2))
     else:
         if not items:
-            print("Ingestion/{Books,Courses,Random}/ is empty. No HITL needed.")
+            print("Ingestion/Random/ is empty. No HITL needed.")
         else:
             print(f"HITL_REQUIRED: Found {len(items)} unrouted item(s) in Ingestion/:")
             for ch, p in items:
@@ -81,7 +81,7 @@ def gui_pick_and_route(channel: str, item_path: Path, targets: list[Path]):
 
 
 def watch_loop(interval: float, use_gui: bool):
-    print(f"Watching {rb.INGESTION_INBOX}/{{Books,Courses,Random}} every {interval}s... (Ctrl+C to stop)", flush=True)
+    print(f"Watching {rb.INGESTION_INBOX}/Random every {interval}s... (Ctrl+C to stop)", flush=True)
     seen = set()
     while True:
         items = scan_inbox()
@@ -102,7 +102,7 @@ def watch_loop(interval: float, use_gui: bool):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Auto-detect new items in System-Design/Ingestion/{Books,Courses,Random}/ and trigger HITL")
+    ap = argparse.ArgumentParser(description="Auto-detect new items in System-Design/Ingestion/Random/ and trigger HITL")
     ap.add_argument("--check", action="store_true", help="Check Ingestion/ once and exit 2 if HITL is required")
     ap.add_argument("--json", action="store_true", help="Output JSON (with --check)")
     ap.add_argument("--watch", action="store_true", help="Continuously watch Ingestion/ channels")

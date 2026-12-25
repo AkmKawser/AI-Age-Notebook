@@ -16,10 +16,9 @@ A structured, source-grounded engineering repository for **Software Engineering 
 
 The repository separates **source ingestion, diagram rendering, and automation** (stored locally in Git) from **live study notes** (hosted in Google Docs on Google Drive):
 
-1. **Ingestion Inbox & HITL Routing (`Ingestion/{Books,Courses,Random}/` -> `topics/**/Data_Ingestion/<Channel>/`)**:
-   - Any random book, course material, or isolated document/audio file is dropped into [`Ingestion/Books/`](Ingestion/Books/), [`Ingestion/Courses/`](Ingestion/Courses/), or [`Ingestion/Random/`](Ingestion/Random/).
-   - [`engine/scripts/watch_books_inbox.py`](engine/scripts/watch_books_inbox.py) detects incoming items (`--check --json` or `--watch --gui`) and prompts for the target topic folder.
-   - [`engine/scripts/route_books.py`](engine/scripts/route_books.py) moves the item into `topics/<Track>/<Topic>/Data_Ingestion/<Channel>/<slug>/` with clean, concise naming.
+1. **Ingestion, ask first (Rule 128)**:
+   - Books and courses are shared as Google Drive links. A random file without a link is dropped into [`Ingestion/Random/`](Ingestion/Random/).
+   - [`engine/scripts/watch_books_inbox.py`](engine/scripts/watch_books_inbox.py) detects dropped files, and the agent asks which subject and topic they belong to before using them.
 2. **Multi-Channel Source Ingestion (`Data_Ingestion/`)**:
    - Books, courses, and isolated papers/audio are structured inside each topic's `Data_Ingestion/` directory (`Books/`, `Courses/`, `Random/`) for surgical, token-efficient retrieval.
 3. **Google Docs Authoring & Visual Engine (`engine/scripts/gdocs_notes/`)**:
@@ -38,7 +37,7 @@ The repository separates **source ingestion, diagram rendering, and automation**
 
 ```mermaid
 flowchart TD
-    Books["Ingestion/{Books,Courses,Random}/ Inbox"] --> Watcher["watch_books_inbox.py + route_books.py"]
+    Sources["Drive links (books, courses) + Ingestion/Random/"] --> Watcher["Ask subject and topic (Rule 128)"]
     Watcher --> Topics["topics/ (Data_Ingestion/Books, Courses, Random)"]
     Topics --> Engine["engine/scripts/gdocs_notes/ (note_engine + claude_icon_tiles)"]
     Engine --> GDocs["Google Drive / Google Docs (Live Study Notes)"]
@@ -61,10 +60,8 @@ System-Design/
 ├── System Design — Master Outline & Document Directory.docx  # Cloud-First 1:1 local mirror of Master Outline Google Doc
 ├── .gitignore                                # Repository ignore rules
 │
-├── Ingestion/                                # 3-Channel Drop-Off Inbox (routed via HITL into topics/**/Data_Ingestion/)
-│   ├── Books/                                # Random books & PDFs
-│   ├── Courses/                              # Course URLs, syllabi & transcripts
-│   └── Random/                               # Isolated papers, cheat-sheets & audio files
+├── Ingestion/                                # Drop-off folder for random files (ask first, Rule 128)
+│   └── Random/                               # Papers, notes, cheat-sheets & audio; files stay out of Git
 │
 ├── Archived/                                 # Archived legacy .md study notes
 │
@@ -170,10 +167,10 @@ flowchart TD
 
 | Script | What It Does |
 |---|---|
-| [`watch_books_inbox.py`](engine/scripts/watch_books_inbox.py) | Watches `Ingestion/{Books,Courses,Random}/` for newly dropped files (`--check --json` or `--watch --gui`) and triggers topic selection. |
+| [`watch_books_inbox.py`](engine/scripts/watch_books_inbox.py) | Watches `Ingestion/Random/` for newly dropped files (`--check --json` or `--watch --gui`) and triggers topic selection. |
 | [`watch_github_autopush.py`](engine/scripts/watch_github_autopush.py) | Dual-agent (`Claude` + `Antigravity`) background watcher that polls changes (`5s`), auto-commits after `15s` quiet, pulls with `--rebase --autostash` every `60s`, and pushes to `origin/main` (Rule 91). |
 | [`start_watchers.ps1`](engine/scripts/start_watchers.ps1) | Silently launches both `watch_universal_rules.py` and `watch_github_autopush.py` in the background (wired to Windows Startup). |
-| [`route_books.py`](engine/scripts/route_books.py) | Moves selected items from `Ingestion/<Channel>/` into `topics/**/Data_Ingestion/<Channel>/<slug>/` with clean naming. |
+| [`route_books.py`](engine/scripts/route_books.py) | Moves selected items from `Ingestion/Random/` into `topics/**/Data_Ingestion/<Channel>/<slug>/` with clean naming. |
 | [`scaffold_engine.py`](engine/scripts/scaffold_engine.py) | Automatically scaffolds new query subfolders and `topics/` leaf directories. |
 | [`audit_rendering.py`](engine/scripts/audit_rendering.py) | Single-pass validator checking local Markdown files for code fences, Mermaid syntax, raw `$` signs, and valid image paths. |
 | [`suggest_commit_msg.py`](engine/scripts/suggest_commit_msg.py) | Inspects `git status` and generates a clean Conventional Commit message suggestion for uncommitted changes. |
