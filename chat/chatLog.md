@@ -6936,3 +6936,7 @@ This file records the chronological session log of all user requests, architectu
 ### 2026-12-25 (Claude): instructions kept only in AGENTS.md
 - User (in Bengali): no need to keep them in both files; AGENTS.md alone is enough.
 - Claude: moved every shared instruction into AGENTS.md; CLAUDE.md now only imports it.
+
+### 2026-12-25 (Claude): Rule 128, ask-first data ingestion
+- User: yes, add and push.
+- Claude: added Rule 128 (category F), noted the change under Rule 76 item 1, and made AGENTS.md ask before saving a shared source.

@@ -35,8 +35,9 @@ The same activity is in `.agents_live/FEED.md`. It is information about the work
 
 ## Source links: save them, find them
 
-When the user shares a source (a Book or Course Drive link, a Random file or link), or you use a web page for a note,
-save it at once. Before asking the user for a source again, search the index.
+When the user shares a source (a Book or Course Drive link, a Random file or link), **ask which subject and topic it
+belongs to and wait for the answer** (Rule 128), then save it. A web page you use for a note is saved at once, under
+the note's subject. Before asking the user for a source again, search the index.
 
 - save: `python engine/scripts/source_index.py add --type Book|Course|Random|Web --subject S --name N --link URL` (local Random file: `--file PATH`)
 - find: `python engine/scripts/source_index.py find WORDS` (or `list`)

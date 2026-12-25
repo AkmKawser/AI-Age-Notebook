@@ -1,6 +1,6 @@
 # Ingestion (draft, 2026-12-25)
 
-Status: draft for review. Nothing here is in force yet, and no script or folder has changed.
+Status: replaced by Rule 128 in universal_rules.md, which is the version in force.
 
 Ingestion means: how knowledge enters the system and becomes a checked note.
 
