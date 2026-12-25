@@ -6923,3 +6923,7 @@ This file records the chronological session log of all user requests, architectu
 ### 2026-12-25 (Claude): Rule 127 added
 - User (in Bengali): add these rules to the file scaffolding rules; all notes are under The Notebook.
 - Claude: added Rule 127 (category F) to chat/universal_rules.md. No Drive file changed.
+
+### 2026-12-25 (Claude): source links per subject
+- User (in Bengali): source links are split the same way: Source Links/System Design, /Artificial Intelligence, /Coding.
+- Claude: updated Rule 127. No Drive folder created.
