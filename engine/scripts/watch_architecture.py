@@ -82,6 +82,10 @@ def missing() -> list[str]:
         if picture.name not in readme:
             problems.append(f"README.md does not show the picture {picture.name}")
     starter = (SCRIPTS / "start_watchers.ps1").read_text(encoding="utf-8")
+    # names, as set in architecture/filenaming.md
+    for name in re.findall(r"scripts\\([\w-]+\.py)", starter):
+        if not name.startswith("watch_"):
+            problems.append(f"background watcher {name} is not named watch_<what>.py")
     for watcher in sorted(set(re.findall(r"watch_\w+\.py", starter))):
         if watcher not in readme:
             problems.append(f"README.md does not list the watcher {watcher}")
@@ -91,6 +95,8 @@ def missing() -> list[str]:
         rel = path.relative_to(REPO).as_posix()
         if path.suffix in {".py", ".ps1", ".gs"} and "cache" not in path.parts and "__pycache__" not in path.parts and rel not in listed:
             problems.append(f"the script catalog does not list {rel}")
+        if path.suffix in {".py", ".ps1"} and "cache" not in path.parts and not re.fullmatch(r"[a-z0-9_]+", path.stem):
+            problems.append(f"{rel} is not named in lowercase snake_case")
     return sorted(problems)
 
 

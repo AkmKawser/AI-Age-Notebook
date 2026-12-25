@@ -16,6 +16,7 @@ AI-Age-Notebook/
 │   ├── architecture.md
 │   ├── folderstructure.md                    # This document
 │   ├── diagram_style_guide.md
+│   ├── filenaming.md                         # How files and folders are named
 │   └── architecture image/                   # Pictures, redrawn by watch_architecture.py
 │
 ├── docs/scripts/SCRIPTS.md                   # What each script does

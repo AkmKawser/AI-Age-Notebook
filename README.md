@@ -166,4 +166,5 @@ This repository is not open source and is not under the MIT License or any other
 
 - [Project architecture](architecture/architecture.md)
 - [Folder structure](architecture/folderstructure.md)
+- [File naming conventions](architecture/filenaming.md)
 - [Diagram style guide](architecture/diagram_style_guide.md)

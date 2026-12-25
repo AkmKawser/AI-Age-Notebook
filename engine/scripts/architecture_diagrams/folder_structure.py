@@ -58,7 +58,7 @@ for cx in [x + 180 for x in xs]:
 card(xs[0], 608, R, "document", "rules/", "what every agent follows", [
     ("universal_rules.md", ""), ("rules-system_design.md", "")])
 card(xs[1], 608, B, "app", "architecture/", "how the project is built", [
-    ("architecture.md", ""), ("folderstructure.md", ""), ("diagram_style_guide.md", ""), ("architecture image/  (these pictures)", "")])
+    ("architecture.md", ""), ("folderstructure.md", ""), ("diagram_style_guide.md", ""), ("filenaming.md", ""), ("architecture image/  (these pictures)", "")])
 card(xs[3], 608, "#555555", "layers", "Archived/", "old things, kept, not used", [
     ("old notes and pictures", ""), ("Database Management System", "")])
 
