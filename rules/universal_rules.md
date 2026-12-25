@@ -1698,3 +1698,11 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 - **Folder** (set by the user, 2026-12-25): `Ingestion/` holds only `Random/`. Books and courses need no folder. Files in `Ingestion/Random/` are excluded from Git while the repository is public.
 - **Not decided yet**: publishing dropped files to GitHub, and copying them to Drive. Ask before doing either.
 - **Replaces**: the routing part of Rule 76 item 1.
+
+### Rule 129: Use the sources the user gave when writing a note (Category E, added 2026-12-25)
+
+- **Directive (set by the user)**: a link or course the user gave for a topic is a source for its notes. Before writing a note, find that topic's rows on the `Source Links` tab of the Master Index and read the matching parts. Do not write from training knowledge alone when such a source exists.
+- **Text**: take the information and write it in your own words, with the source credited. Never paste the source's sentences as the note's own.
+- **Pictures**: a picture from the source, including a slide or diagram, may be used, with the `Image credit:` line of Rule 111 under it. This replaces "never copy the slide" in Rule 121; redraw when the original is unclear or does not fit.
+- **Public repository**: a picture or file copied from a source goes into the Drive note only, never into Git.
+- **Other ways in**: web research and training knowledge still follow Rule 128 items 7 and 8.
