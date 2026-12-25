@@ -1013,7 +1013,7 @@ flowchart TD
 | **Sequential Stream / Transformation Workflows** | **Pipes and Filters** | **Orchestration** | Serialization overhead between pipeline filters. |
 """
 
-out_file = Path("topics/0.FUNDAMENTALS/Software Architecture and Modeling/1.ARCHITECTURE/2. Architecture Patterns/output/query_Architecture_Patterns/003_complete_architectural_patterns_catalog.md")
+out_file = Path("topics/system-design/0.FUNDAMENTALS/Software Architecture and Modeling/1.ARCHITECTURE/2. Architecture Patterns/output/query_Architecture_Patterns/003_complete_architectural_patterns_catalog.md")
 with open(out_file, "w", encoding="utf-8", newline="\n") as f:
     f.write(content.strip() + "\n")
 

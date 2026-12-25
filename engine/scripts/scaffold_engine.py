@@ -28,9 +28,9 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 QUERY_DIR = REPO_ROOT / "Project_Engine" / "Skills_Output" / "query"
 TOPIC_ROOTS = [
-    REPO_ROOT / "0.FUNDAMENTALS",
-    REPO_ROOT / "1.LLD",
-    REPO_ROOT / "2.HLD"
+    REPO_ROOT / "topics" / "system-design" / "0.FUNDAMENTALS",
+    REPO_ROOT / "topics" / "system-design" / "1.LLD",
+    REPO_ROOT / "topics" / "system-design" / "2.HLD"
 ]
 
 def create_query_dependency(folder_name: str, verbose: bool = True) -> Path:

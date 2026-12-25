@@ -83,9 +83,11 @@ flowchart TD
 | `engine/` | Shared computational core: scripts, tools, and query hubs |
 | `chat/` | Operational rules (`universal_rules.md`) and session history (`chatLog.md`) |
 | `architecture/` | System architecture models and canonical folder structure |
-| `topics/0.FUNDAMENTALS/` | Core architecture fundamentals, SDLC, tech stack selection |
-| `topics/1.LLD/` | Low-level design: Design Patterns, UML Diagramming |
-| `topics/2.HLD/` | High-level design: System architecture, scaling |
+| `topics/system-design/0.FUNDAMENTALS/` | Core architecture fundamentals, SDLC, tech stack selection |
+| `topics/system-design/1.LLD/` | Low-level design: Design Patterns, UML Diagramming |
+| `topics/system-design/2.HLD/` | High-level design: System architecture, scaling |
+| `topics/artificial-intelligence/` | Artificial Intelligence study material |
+| `topics/science-of-coding/` | Science of Coding study material |
 | `README.md` | Single root project overview and master output catalog |
 | `index.md` | Master Navigation Catalog indexing all topics, queries, and notes |
 | `outline.md` | Single Master Topic Outline consolidating all curricula |

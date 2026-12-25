@@ -35,9 +35,10 @@ def log(message: str):
         handle.write(f"{stamp}  {message}\n")
 
 
-def git(*args: str):
+def git(*args: str, stdin: str = None):
     return subprocess.run(
         ["git", "-C", REPO, "-c", "core.quotepath=off", *args],
+        input=stdin,
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -104,7 +105,8 @@ def sync() -> bool:
     """Stage changes, commit, pull --rebase, and push to origin/main."""
     paths = get_changes()
     if paths:
-        git("add", "--", *paths)
+        # paths go through stdin: a big move overflows the Windows command line
+        git("--literal-pathspecs", "add", "-A", "--pathspec-from-file=-", "--pathspec-file-nul", stdin="\0".join(paths))
         staged = git("diff", "--cached", "--name-only").stdout.strip()
         if staged:
             msg = build_commit_message(paths)

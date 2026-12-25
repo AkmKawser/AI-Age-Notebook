@@ -25,7 +25,9 @@ AI-Age-Notebook/
 └── topics/                                   # Domain Knowledge & Learning Roadmaps Root
     ├── outline/                              # Dedicated Master Curriculum Directory
     │   └── outline.md                        # Master Detailed Topic Outline
-    └── <topic_name>/                         # Immediate Topic Subfolder (e.g. 0.FUNDAMENTALS/)
+    ├── artificial-intelligence/              # Subject: Artificial Intelligence
+    ├── science-of-coding/                    # Subject: Science of Coding
+    └── system-design/<topic_name>/           # Subject: System Design (e.g. 0.FUNDAMENTALS/)
         └── [Intermediate Subfolders...]/     # Arbitrary nesting (e.g., LLD/, Design_Patterns/)
             └── <last_subfolder>/             # Terminal Leaf Node (Identified via index.md)
                 ├── template/                 # Custom Template Blueprint Directory

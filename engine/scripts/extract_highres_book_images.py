@@ -25,7 +25,7 @@ import pypdf
 warnings.filterwarnings("ignore")
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
-UML_DIR = BASE_DIR / "topics" / "0.FUNDAMENTALS" / "System Requirements" / "UML-DIAGRAMMING" / "Data_Ingestion" / "Books" / "umlBook"
+UML_DIR = BASE_DIR / "topics" / "system-design" / "0.FUNDAMENTALS" / "System Requirements" / "UML-DIAGRAMMING" / "Data_Ingestion" / "Books" / "umlBook"
 PDF_PATH = UML_DIR / "uml-diagramming.pdf"
 IMAGES_DIR = UML_DIR / "images"
 

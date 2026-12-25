@@ -51,8 +51,8 @@ card(xs[2], 216, P, "gear", "engine/", "code that does the work", [
     ("scripts/  (reused code only)", "CLEAN"), ("subjects/  (one per subject)", ""),
     ("diagram_style/  (icons, shapes)", ""), ("index/  (Master Index copy)", "NEW")])
 card(xs[3], 216, T, "search", "topics/", "study material, by subject", [
-    ("system-design/", "NEW"), ("(holds FUNDAMENTALS, LLD, HLD)", ""), ("    note source files", "MOVE IN"),
-    ("artificial-intelligence/", "NEW"), ("coding/", "NEW")])
+    ("system-design/", ""), ("(holds FUNDAMENTALS, LLD, HLD)", ""), ("    note source files", "MOVE IN"),
+    ("artificial-intelligence/", ""), ("science-of-coding/", "")])
 line([(606, 582), (992, 582)])
 for cx in (606, 992):
     line([(cx, 582), (cx, 606)], True)
@@ -60,7 +60,7 @@ card(426, 608, B, "app", "architecture/", "how the project is built", [
     ("architecture.md", ""), ("folderstructure.md", ""), ("diagram_style_guide.md", ""), ("architecture image/  (these pictures)", "")])
 card(812, 608, "#555555", "layers", "Archived/", "old things, kept, not used", [
     ("old notes and pictures", ""), ("one-time scripts", "MOVE IN")])
-t(800, 992, "Nothing has been moved yet. Moving files means fixing the paths inside the scripts.", 15, weight=700, color=R)
+t(800, 992, "The three subject folders in topics/ are done. The other orange items are not moved yet.", 15, weight=700, color=R)
 
 async def main():
     async with async_playwright() as p:

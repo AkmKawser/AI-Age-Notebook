@@ -7010,3 +7010,8 @@ User asked to completely update the README, with all the architecture diagrams i
 
 User said the repository is not MIT or free open license; it is fully copyright protected. Added a LICENSE file (All rights reserved, third-party material excluded) and a Copyright section in README.md.
 
+
+## 2026-12-25 - topics/ arranged by subject
+
+User asked (in Bengali) to arrange topics/ by the architecture: System Design, Artificial Intelligence, Science of Coding. Moved 0.FUNDAMENTALS, 1.LLD and 2.HLD into topics/system-design/, added topics/artificial-intelligence/ and topics/science-of-coding/, updated script paths and folder trees, and fixed watch_github_autopush.py, which failed on the long file list.
+

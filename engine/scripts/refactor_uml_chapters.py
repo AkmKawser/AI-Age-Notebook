@@ -20,6 +20,7 @@ BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 UML_DIR = os.path.join(
     BASE_DIR,
     "topics",
+    "system-design",
     "0.FUNDAMENTALS",
     "System Requirements",
     "UML-DIAGRAMMING",
@@ -106,7 +107,7 @@ def get_diagram_info(img_name, chap_num):
 
 def get_original_git_content(chap_file):
     """Retrieve original chapter text from git HEAD before refactoring."""
-    git_path = f"topics/0.FUNDAMENTALS/System Requirements/UML-DIAGRAMMING/Data_Ingestion/Books/umlBook/chapters/{chap_file}"
+    git_path = f"topics/system-design/0.FUNDAMENTALS/System Requirements/UML-DIAGRAMMING/Data_Ingestion/Books/umlBook/chapters/{chap_file}"
     cmd = ["git", "show", f"HEAD:{git_path}"]
     res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="ignore")
     return res.stdout if res.returncode == 0 else ""

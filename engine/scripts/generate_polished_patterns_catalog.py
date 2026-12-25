@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[0]))  # engine/scripts
 from watch_diagram_overlap import trim  # noqa: E402  (Rule 116)
 
 root = Path(__file__).resolve().parents[2]
-catalog_path = root / "topics" / "0.FUNDAMENTALS" / "Software Architecture and Modeling" / "1.ARCHITECTURE" / "2. Architecture Patterns" / "output" / "query_Architecture_Patterns" / "003_complete_architectural_patterns_catalog.md"
+catalog_path = root / "topics" / "system-design" / "0.FUNDAMENTALS" / "Software Architecture and Modeling" / "1.ARCHITECTURE" / "2. Architecture Patterns" / "output" / "query_Architecture_Patterns" / "003_complete_architectural_patterns_catalog.md"
 images_dir = catalog_path.parent / "images"
 images_dir.mkdir(parents=True, exist_ok=True)
 cache_dir = root / "engine" / "scripts" / "cache"

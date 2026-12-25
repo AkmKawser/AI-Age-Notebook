@@ -59,9 +59,12 @@ AI-Age-Notebook/
 │   ├── subjects/        One settings file per subject
 │   └── diagram_style/   Diagram style guide and icons
 ├── topics/
-│   ├── 0.FUNDAMENTALS/  Networking, APIs, databases, security, modelling and more
-│   ├── 1.LLD/           Design patterns
-│   └── 2.HLD/           Distributed systems, traffic, storage, messaging, case studies
+│   ├── system-design/
+│   │   ├── 0.FUNDAMENTALS/  Networking, APIs, databases, security, modelling and more
+│   │   ├── 1.LLD/           Design patterns
+│   │   └── 2.HLD/           Distributed systems, traffic, storage, messaging, case studies
+│   ├── artificial-intelligence/
+│   └── science-of-coding/
 ├── Ingestion/           Source links and the drop-off folder for random files
 ├── architecture/        Architecture documents and pictures
 ├── Archived/            Older Markdown notes and projects

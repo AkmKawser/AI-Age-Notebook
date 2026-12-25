@@ -21,6 +21,7 @@ BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 UML_DIR = os.path.join(
     BASE_DIR,
     "topics",
+    "system-design",
     "0.FUNDAMENTALS",
     "System Requirements",
     "UML-DIAGRAMMING",

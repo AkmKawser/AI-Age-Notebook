@@ -23,6 +23,7 @@ BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 UML_DIR = os.path.join(
     BASE_DIR,
     "topics",
+    "system-design",
     "0.FUNDAMENTALS",
     "System Requirements",
     "UML-DIAGRAMMING",
@@ -254,7 +255,7 @@ def extract_domain_data(raw, chap_idx, clean_title):
 
 def build_chapter_markdown(chap_file, img_folder, chap_idx, total_chaps, all_files):
     """Build a rich, comprehensive, production-grade chapter markdown document."""
-    raw_git = get_f1_content(f"topics/0.FUNDAMENTALS/System Requirements/UML-DIAGRAMMING/Data_Ingestion/Books/umlBook/chapters/{chap_file}")
+    raw_git = get_f1_content(f"topics/system-design/0.FUNDAMENTALS/System Requirements/UML-DIAGRAMMING/Data_Ingestion/Books/umlBook/chapters/{chap_file}")
     
     # Metadata parsing
     fn_parts = chap_file.replace(".md", "").split("_", 2)
