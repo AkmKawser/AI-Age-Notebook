@@ -72,7 +72,7 @@ def extract(folder: Path, cache: Path) -> dict:
                 failed.append(f"{name}: {error}")
                 continue
             dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_text(text, encoding="utf-8")
+            dest.write_text(text, encoding="utf-8", errors="replace")  # some PDFs hold half emoji characters
             seen[name] = mark
             manifest.write_text(json.dumps(seen, indent=1), encoding="utf-8")
         spent = time.time() - start
