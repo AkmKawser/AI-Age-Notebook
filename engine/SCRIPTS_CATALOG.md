@@ -1,5 +1,7 @@
 # Script catalog (2026-12-25)
 
+What each script does, and why: [docs/scripts/SCRIPTS.md](../docs/scripts/SCRIPTS.md).
+
 Scripts that read the subject settings in `engine/subjects/`: `subject.py`, `note_md.py`, `note_deck.py`, `check_index_sync.py`, `add_source_link.py`.
 
 588 scripts. The full list, one row per file, is in [scripts_catalog.csv](scripts_catalog.csv).

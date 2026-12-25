@@ -1,6 +1,6 @@
 # Scripts
 
-What each of the 587 scripts in this repository does.
+What each of the 594 scripts in this repository does.
 
 - **Part 1** explains the reusable scripts in detail: what each does, why it is done that way, and its limits.
 - **Part 2** lists every other script (one-time jobs and the content of single notes or decks) with one line each.
@@ -149,25 +149,25 @@ These did one job once, or hold the content of one note or deck. They are kept f
 | Script | Purpose |
 |---|---|
 | [`gdocs_notes/audit_all_overviews.py`](../../engine/scripts/gdocs_notes/audit_all_overviews.py) | Reusable A-to-Z audit script for all 14 System Design Overview Google Docs. |
-| [`gdocs_notes/check_claude_step_media.py`](../../engine/scripts/gdocs_notes/check_claude_step_media.py) | No description in the file. |
-| [`gdocs_notes/inspect_order.py`](../../engine/scripts/gdocs_notes/inspect_order.py) | No description in the file. |
-| [`gdocs_notes/inspect_rule7.py`](../../engine/scripts/gdocs_notes/inspect_rule7.py) | No description in the file. |
+| [`gdocs_notes/check_claude_step_media.py`](../../engine/scripts/gdocs_notes/check_claude_step_media.py) | Checks the pictures in each step of a note. |
+| [`gdocs_notes/inspect_order.py`](../../engine/scripts/gdocs_notes/inspect_order.py) | Shows the order of parts in a document. |
+| [`gdocs_notes/inspect_rule7.py`](../../engine/scripts/gdocs_notes/inspect_rule7.py) | Inspects a document for rule 7 (citations). |
 | [`gdocs_notes/networking/sheet.py`](../../engine/scripts/gdocs_notes/networking/sheet.py) | Contact sheet of one note's diagrams for review. Usage: python sheet.py <folder> |
-| [`gdocs_notes/scan_heavy_english.py`](../../engine/scripts/gdocs_notes/scan_heavy_english.py) | No description in the file. |
-| [`gdocs_notes/verify_1_3_final.py`](../../engine/scripts/gdocs_notes/verify_1_3_final.py) | No description in the file. |
-| [`gdocs_notes/verify_2_1_final.py`](../../engine/scripts/gdocs_notes/verify_2_1_final.py) | No description in the file. |
-| [`gdocs_notes/verify_auth_category2_all.py`](../../engine/scripts/gdocs_notes/verify_auth_category2_all.py) | No description in the file. |
-| [`gdocs_notes/verify_rule45_live.py`](../../engine/scripts/gdocs_notes/verify_rule45_live.py) | No description in the file. |
-| [`gdocs_notes/verify_rule7.py`](../../engine/scripts/gdocs_notes/verify_rule7.py) | No description in the file. |
+| [`gdocs_notes/scan_heavy_english.py`](../../engine/scripts/gdocs_notes/scan_heavy_english.py) | Scans for hard English words. |
+| [`gdocs_notes/verify_1_3_final.py`](../../engine/scripts/gdocs_notes/verify_1_3_final.py) | Final check of note 1.3. |
+| [`gdocs_notes/verify_2_1_final.py`](../../engine/scripts/gdocs_notes/verify_2_1_final.py) | Final check of note 2.1. |
+| [`gdocs_notes/verify_auth_category2_all.py`](../../engine/scripts/gdocs_notes/verify_auth_category2_all.py) | Checks all the authentication (category 2) notes. |
+| [`gdocs_notes/verify_rule45_live.py`](../../engine/scripts/gdocs_notes/verify_rule45_live.py) | Checks rule 45 on the live document. |
+| [`gdocs_notes/verify_rule7.py`](../../engine/scripts/gdocs_notes/verify_rule7.py) | Checks rule 7 (citations). |
 | [`rules_checklist.py`](../../engine/scripts/rules_checklist.py) | One entry for EVERY rule in rules/universal_rules.md, plus the deep content checks of a Concept note. |
-| [`test_note_learning.py`](../../engine/scripts/test_note_learning.py) | No description in the file. |
+| [`test_note_learning.py`](../../engine/scripts/test_note_learning.py) | Tests for note_learning.py. |
 
 ### Diagrams and pictures: one-time or single use (63)
 
 | Script | Purpose |
 |---|---|
-| [`gdocs_notes/build_1_3_diagrams.py`](../../engine/scripts/gdocs_notes/build_1_3_diagrams.py) | No description in the file. |
-| [`gdocs_notes/build_2_1_diagrams.py`](../../engine/scripts/gdocs_notes/build_2_1_diagrams.py) | No description in the file. |
+| [`gdocs_notes/build_1_3_diagrams.py`](../../engine/scripts/gdocs_notes/build_1_3_diagrams.py) | Draws the diagrams of note 1.3. |
+| [`gdocs_notes/build_2_1_diagrams.py`](../../engine/scripts/gdocs_notes/build_2_1_diagrams.py) | Draws the diagrams of note 2.1. |
 | [`gdocs_notes/build_all_overview_diagrams.py`](../../engine/scripts/gdocs_notes/build_all_overview_diagrams.py) | Generate 13 Alex Xu style Relationship Map diagrams (1080x560) for all 12 Fundamentals |
 | [`gdocs_notes/build_api_overview_diagrams.py`](../../engine/scripts/gdocs_notes/build_api_overview_diagrams.py) | Alex Xu style diagrams for API Overview & Communication Patterns (`t.0`). |
 | [`gdocs_notes/build_backend_mastery_video_diagrams.py`](../../engine/scripts/gdocs_notes/build_backend_mastery_video_diagrams.py) | Alex Xu style diagrams for the note on the video "Become PRO at Backend and System Design". |
@@ -219,16 +219,16 @@ These did one job once, or hold the content of one note or deck. They are kept f
 | [`gdocs_notes/build_tcp_udp_sockets_diagrams.py`](../../engine/scripts/gdocs_notes/build_tcp_udp_sockets_diagrams.py) | Alex Xu style iterative buildup diagrams for 0.2 TCP, UDP, Sockets & Kernel Queues. |
 | [`gdocs_notes/build_techstack_diagrams.py`](../../engine/scripts/gdocs_notes/build_techstack_diagrams.py) | Render 3 bespoke Alex Xu Catalog diagrams for 0.7 Technology Stack Selection (Rule 106). |
 | [`gdocs_notes/build_tls_https_diagrams.py`](../../engine/scripts/gdocs_notes/build_tls_https_diagrams.py) | Alex Xu style iterative buildup diagrams for 0.3 TLS, HTTPS & Certificates. |
-| [`gdocs_notes/icon_specs_part1.py`](../../engine/scripts/gdocs_notes/icon_specs_part1.py) | No description in the file. |
-| [`gdocs_notes/icon_specs_part2.py`](../../engine/scripts/gdocs_notes/icon_specs_part2.py) | No description in the file. |
+| [`gdocs_notes/icon_specs_part1.py`](../../engine/scripts/gdocs_notes/icon_specs_part1.py) | Data for the icon-tile diagrams. |
+| [`gdocs_notes/icon_specs_part2.py`](../../engine/scripts/gdocs_notes/icon_specs_part2.py) | Data for the icon-tile diagrams. |
 | [`gdocs_notes/networking/alex_nodes.py`](../../engine/scripts/gdocs_notes/networking/alex_nodes.py) | Networking diagram nodes drawn with the Alex Xu library only (Rule 113, section 3.4). |
 | [`gdocs_notes/networking/osi_course_figures.py`](../../engine/scripts/gdocs_notes/networking/osi_course_figures.py) | The diagrams of the OSI section of the course "Introduction to Computer Networks for Non-Techies" |
-| [`gdocs_notes/real_world_examples.py`](../../engine/scripts/gdocs_notes/real_world_examples.py) | No description in the file. |
+| [`gdocs_notes/real_world_examples.py`](../../engine/scripts/gdocs_notes/real_world_examples.py) | Draws the real-world example diagrams. |
 | [`gdocs_notes/render_all_5_lenses.py`](../../engine/scripts/gdocs_notes/render_all_5_lenses.py) | Render dedicated Alex Xu icon diagrams for Lenses 2, 3, 4, and 5 across all 12 |
-| [`gdocs_notes/render_all_icon_tiles.py`](../../engine/scripts/gdocs_notes/render_all_icon_tiles.py) | No description in the file. |
+| [`gdocs_notes/render_all_icon_tiles.py`](../../engine/scripts/gdocs_notes/render_all_icon_tiles.py) | Draws a whole set of diagrams in one run. |
 | [`gdocs_notes/render_all_overviews_alex_xu.py`](../../engine/scripts/gdocs_notes/render_all_overviews_alex_xu.py) | Render authentic Alex Xu icon diagrams (Relationship Map + Request/Flow Map, 600-648pt Landscape, |
 | [`remake_canonical_diagrams.py`](../../engine/scripts/remake_canonical_diagrams.py) | Systematically remakes low-quality / blurry source diagrams across all 40 chapters |
-| [`render_all_catalog_diagrams.py`](../../engine/scripts/render_all_catalog_diagrams.py) | No description in the file. |
+| [`render_all_catalog_diagrams.py`](../../engine/scripts/render_all_catalog_diagrams.py) | Draws a whole set of diagrams in one run. |
 
 ### Editing existing docs and Drive: one-time or single use (57)
 
@@ -237,51 +237,51 @@ These did one job once, or hold the content of one note or deck. They are kept f
 | [`gdocs_notes/add_arch_styles_subtopics.py`](../../engine/scripts/gdocs_notes/add_arch_styles_subtopics.py) | Insert the 7 Architecture Styles sub-subtopics (1.2.1.1–1.2.1.7) directly beneath row 1.2.1 |
 | [`gdocs_notes/add_design_system_subtopics.py`](../../engine/scripts/gdocs_notes/add_design_system_subtopics.py) | Insert the 5 Design System [Front End] sub-subtopics (1.10.1–1.10.5) from the restored |
 | [`gdocs_notes/add_diagram_descriptions_05.py`](../../engine/scripts/gdocs_notes/add_diagram_descriptions_05.py) | Insert detailed plain-English 'Diagram N Description:' blocks (Rule 100) |
-| [`gdocs_notes/add_ds_attributes_from_pdf.py`](../../engine/scripts/gdocs_notes/add_ds_attributes_from_pdf.py) | No description in the file. |
-| [`gdocs_notes/add_graph_explanations_ds.py`](../../engine/scripts/gdocs_notes/add_graph_explanations_ds.py) | No description in the file. |
-| [`gdocs_notes/add_hld_root_relationship_map.py`](../../engine/scripts/gdocs_notes/add_hld_root_relationship_map.py) | No description in the file. |
+| [`gdocs_notes/add_ds_attributes_from_pdf.py`](../../engine/scripts/gdocs_notes/add_ds_attributes_from_pdf.py) | Adds the distributed-system attributes section and catalog row. |
+| [`gdocs_notes/add_graph_explanations_ds.py`](../../engine/scripts/gdocs_notes/add_graph_explanations_ds.py) | Adds the explanations under the graphs of the distributed-systems tab. |
+| [`gdocs_notes/add_hld_root_relationship_map.py`](../../engine/scripts/gdocs_notes/add_hld_root_relationship_map.py) | Adds the relationship map to the High-Level Design root tab. |
 | [`gdocs_notes/add_missing_udemy_networking.py`](../../engine/scripts/gdocs_notes/add_missing_udemy_networking.py) | Add all missing Udemy Fundamentals of Network Engineering topics (10 rows) directly |
 | [`gdocs_notes/add_note_type_column_master.py`](../../engine/scripts/gdocs_notes/add_note_type_column_master.py) | Add the 'Note Type' column (Col 4, right before Status) to the Master Outline index table |
 | [`gdocs_notes/add_overviews_to_master_outline.py`](../../engine/scripts/gdocs_notes/add_overviews_to_master_outline.py) | Add and link all 0.0 <Topic> - Overview docs (12 Fundamentals + HLD + Projects) |
 | [`gdocs_notes/add_requirements_to_master_outline.py`](../../engine/scripts/gdocs_notes/add_requirements_to_master_outline.py) | Insert rows 1.6.0-1.6.6 directly beneath row 1.6 in System Design — Master Outline & Document Directory |
 | [`gdocs_notes/add_security_subtopics_to_master.py`](../../engine/scripts/gdocs_notes/add_security_subtopics_to_master.py) | Insert ALL 20 Security and IAM sub-subtopics (13 Written with exact #heading= anchor links |
 | [`gdocs_notes/append_api_overview_t0.py`](../../engine/scripts/gdocs_notes/append_api_overview_t0.py) | Finalize & style the appended study note on API Overview & Communication Patterns (t.0). |
-| [`gdocs_notes/apply_1_3_visuals_and_tables.py`](../../engine/scripts/gdocs_notes/apply_1_3_visuals_and_tables.py) | No description in the file. |
-| [`gdocs_notes/apply_2_1_pass2.py`](../../engine/scripts/gdocs_notes/apply_2_1_pass2.py) | No description in the file. |
+| [`gdocs_notes/apply_1_3_visuals_and_tables.py`](../../engine/scripts/gdocs_notes/apply_1_3_visuals_and_tables.py) | Applies the pictures and tables of note 1.3. |
+| [`gdocs_notes/apply_2_1_pass2.py`](../../engine/scripts/gdocs_notes/apply_2_1_pass2.py) | Second formatting pass of note 2.1. |
 | [`gdocs_notes/apply_all_5_lenses.py`](../../engine/scripts/gdocs_notes/apply_all_5_lenses.py) | Add Lenses 2, 3, 4, and 5 (Sections 5–8) with dedicated Alex Xu diagrams, |
 | [`gdocs_notes/apply_all_overviews_alex_xu.py`](../../engine/scripts/gdocs_notes/apply_all_overviews_alex_xu.py) | Update all 12 remaining folder Overview Google Docs (01, 02, 03, 05-13) with: |
 | [`gdocs_notes/apply_cross_topic_overviews.py`](../../engine/scripts/gdocs_notes/apply_cross_topic_overviews.py) | Apply the 2-Tier Cross-Topic Relationship Standard (Rule 97) to all Google Docs Overviews: |
-| [`gdocs_notes/apply_rule63_plain_english.py`](../../engine/scripts/gdocs_notes/apply_rule63_plain_english.py) | No description in the file. |
-| [`gdocs_notes/apply_rule64_ordering_markers.py`](../../engine/scripts/gdocs_notes/apply_rule64_ordering_markers.py) | No description in the file. |
-| [`gdocs_notes/apply_rule7_references.py`](../../engine/scripts/gdocs_notes/apply_rule7_references.py) | No description in the file. |
-| [`gdocs_notes/apply_yellow_highlights.py`](../../engine/scripts/gdocs_notes/apply_yellow_highlights.py) | No description in the file. |
-| [`gdocs_notes/expand_ingress_rule68.py`](../../engine/scripts/gdocs_notes/expand_ingress_rule68.py) | No description in the file. |
-| [`gdocs_notes/expand_msg_5_2_rule68_70.py`](../../engine/scripts/gdocs_notes/expand_msg_5_2_rule68_70.py) | No description in the file. |
-| [`gdocs_notes/fix_all_tables_and_dropdowns.py`](../../engine/scripts/gdocs_notes/fix_all_tables_and_dropdowns.py) | No description in the file. |
+| [`gdocs_notes/apply_rule63_plain_english.py`](../../engine/scripts/gdocs_notes/apply_rule63_plain_english.py) | Applies plain English (rule 63) to a tab. |
+| [`gdocs_notes/apply_rule64_ordering_markers.py`](../../engine/scripts/gdocs_notes/apply_rule64_ordering_markers.py) | Adds ordering markers (rule 64). |
+| [`gdocs_notes/apply_rule7_references.py`](../../engine/scripts/gdocs_notes/apply_rule7_references.py) | Adds references (rule 7). |
+| [`gdocs_notes/apply_yellow_highlights.py`](../../engine/scripts/gdocs_notes/apply_yellow_highlights.py) | Adds yellow highlights. |
+| [`gdocs_notes/expand_ingress_rule68.py`](../../engine/scripts/gdocs_notes/expand_ingress_rule68.py) | Lengthens thin sections of the traffic ingress notes (rule 68). |
+| [`gdocs_notes/expand_msg_5_2_rule68_70.py`](../../engine/scripts/gdocs_notes/expand_msg_5_2_rule68_70.py) | Lengthens note 5.2 (rules 68 and 70). |
+| [`gdocs_notes/fix_all_tables_and_dropdowns.py`](../../engine/scripts/gdocs_notes/fix_all_tables_and_dropdowns.py) | Repairs tables and dropdowns. |
 | [`gdocs_notes/fix_drive_structure.py`](../../engine/scripts/gdocs_notes/fix_drive_structure.py) | Standardize folder & document naming across The Notebook (Fundamentals, HLD, Projects), |
-| [`gdocs_notes/fix_hld_pillar_heading_numbers.py`](../../engine/scripts/gdocs_notes/fix_hld_pillar_heading_numbers.py) | No description in the file. |
-| [`gdocs_notes/fix_inherited_navy_shading.py`](../../engine/scripts/gdocs_notes/fix_inherited_navy_shading.py) | No description in the file. |
+| [`gdocs_notes/fix_hld_pillar_heading_numbers.py`](../../engine/scripts/gdocs_notes/fix_hld_pillar_heading_numbers.py) | Repairs the heading numbers of the pillar tabs. |
+| [`gdocs_notes/fix_inherited_navy_shading.py`](../../engine/scripts/gdocs_notes/fix_inherited_navy_shading.py) | Removes navy shading that spread to other text. |
 | [`gdocs_notes/fix_sdlc_landscape_and_images.py`](../../engine/scripts/gdocs_notes/fix_sdlc_landscape_and_images.py) | Fix Landscape page orientation (Rule 86) and Rule 49 image sizes (<= 411x288pt) across all 7 SDLC tabs. |
-| [`gdocs_notes/format_step_doc.py`](../../engine/scripts/gdocs_notes/format_step_doc.py) | No description in the file. |
-| [`gdocs_notes/insert_all_pillar_intros.py`](../../engine/scripts/gdocs_notes/insert_all_pillar_intros.py) | No description in the file. |
-| [`gdocs_notes/insert_pillar5_intro.py`](../../engine/scripts/gdocs_notes/insert_pillar5_intro.py) | No description in the file. |
-| [`gdocs_notes/insert_tab_relationship_diagrams.py`](../../engine/scripts/gdocs_notes/insert_tab_relationship_diagrams.py) | No description in the file. |
+| [`gdocs_notes/format_step_doc.py`](../../engine/scripts/gdocs_notes/format_step_doc.py) | Helpers that format a step document. |
+| [`gdocs_notes/insert_all_pillar_intros.py`](../../engine/scripts/gdocs_notes/insert_all_pillar_intros.py) | Inserts the introduction of every pillar. |
+| [`gdocs_notes/insert_pillar5_intro.py`](../../engine/scripts/gdocs_notes/insert_pillar5_intro.py) | Inserts the introduction of pillar 5. |
+| [`gdocs_notes/insert_tab_relationship_diagrams.py`](../../engine/scripts/gdocs_notes/insert_tab_relationship_diagrams.py) | Inserts relationship diagrams into tabs. |
 | [`gdocs_notes/organize_fundamentals_drive.py`](../../engine/scripts/gdocs_notes/organize_fundamentals_drive.py) | Organize all 21 Google Docs inside Drive '1. Fundamentals' into per-topic subfolders. |
 | [`gdocs_notes/polish_domain_hosting_universal.py`](../../engine/scripts/gdocs_notes/polish_domain_hosting_universal.py) | Retroactively apply ALL universal rules (Rules 44, 54, 56, 58, 63, 64, 82, 83, 88, 94) |
-| [`gdocs_notes/read_dropdowns.py`](../../engine/scripts/gdocs_notes/read_dropdowns.py) | No description in the file. |
-| [`gdocs_notes/rebuild_master_outline_tab.py`](../../engine/scripts/gdocs_notes/rebuild_master_outline_tab.py) | No description in the file. |
+| [`gdocs_notes/read_dropdowns.py`](../../engine/scripts/gdocs_notes/read_dropdowns.py) | Reads the dropdown values of a document. |
+| [`gdocs_notes/rebuild_master_outline_tab.py`](../../engine/scripts/gdocs_notes/rebuild_master_outline_tab.py) | Rebuilds the outline tab of the Master Index. |
 | [`gdocs_notes/rename_lens1_headings.py`](../../engine/scripts/gdocs_notes/rename_lens1_headings.py) | Standardize all Lens 1 headings across Overview Google Docs to '4. Lens 1 — Follow ...' |
 | [`gdocs_notes/reorder_fundamentals.py`](../../engine/scripts/gdocs_notes/reorder_fundamentals.py) | Rename the 12 Fundamentals Drive folders to 01.-12. in dependency order, |
-| [`gdocs_notes/reorder_hld_tabs.py`](../../engine/scripts/gdocs_notes/reorder_hld_tabs.py) | No description in the file. |
-| [`gdocs_notes/reorder_note_steps.py`](../../engine/scripts/gdocs_notes/reorder_note_steps.py) | No description in the file. |
-| [`gdocs_notes/replace_icon_tile_diagrams.py`](../../engine/scripts/gdocs_notes/replace_icon_tile_diagrams.py) | No description in the file. |
-| [`gdocs_notes/resume_pass2.py`](../../engine/scripts/gdocs_notes/resume_pass2.py) | No description in the file. |
-| [`gdocs_notes/run_wave.py`](../../engine/scripts/gdocs_notes/run_wave.py) | No description in the file. |
+| [`gdocs_notes/reorder_hld_tabs.py`](../../engine/scripts/gdocs_notes/reorder_hld_tabs.py) | Reorders and repairs blocks in the High-Level Design tabs. |
+| [`gdocs_notes/reorder_note_steps.py`](../../engine/scripts/gdocs_notes/reorder_note_steps.py) | Puts the steps of a note into the standard order (rule 60). |
+| [`gdocs_notes/replace_icon_tile_diagrams.py`](../../engine/scripts/gdocs_notes/replace_icon_tile_diagrams.py) | Replaces old icon-tile diagrams. |
+| [`gdocs_notes/resume_pass2.py`](../../engine/scripts/gdocs_notes/resume_pass2.py) | Resumes an interrupted second pass. |
+| [`gdocs_notes/run_wave.py`](../../engine/scripts/gdocs_notes/run_wave.py) | Runs a batch of note jobs. |
 | [`gdocs_notes/split_all_remaining_multitabs.py`](../../engine/scripts/gdocs_notes/split_all_remaining_multitabs.py) | Split all remaining multi-tab / childTab Google Docs across Fundamentals: |
 | [`gdocs_notes/split_networking_tabs.py`](../../engine/scripts/gdocs_notes/split_networking_tabs.py) | Split 0.0 Networking - Overview (0.1 - 0.6 tabs) into 6 separate Google Docs |
-| [`gdocs_notes/style_1_3_tables_and_catalog.py`](../../engine/scripts/gdocs_notes/style_1_3_tables_and_catalog.py) | No description in the file. |
-| [`gdocs_notes/style_rule60_table.py`](../../engine/scripts/gdocs_notes/style_rule60_table.py) | No description in the file. |
-| [`gdocs_notes/update_ds_1_2_step1.py`](../../engine/scripts/gdocs_notes/update_ds_1_2_step1.py) | No description in the file. |
+| [`gdocs_notes/style_1_3_tables_and_catalog.py`](../../engine/scripts/gdocs_notes/style_1_3_tables_and_catalog.py) | Styles the tables and catalog of note 1.3. |
+| [`gdocs_notes/style_rule60_table.py`](../../engine/scripts/gdocs_notes/style_rule60_table.py) | Styles the rule 60 table. |
+| [`gdocs_notes/update_ds_1_2_step1.py`](../../engine/scripts/gdocs_notes/update_ds_1_2_step1.py) | Updates step 1 of note 1.2 with its graph. |
 | [`gdocs_notes/update_master_outline_api.py`](../../engine/scripts/gdocs_notes/update_master_outline_api.py) | Update API rows (1.5.1 - 1.5.6) in System Design — Master Outline & Document Directory (t.avot8g27g9t9). |
 | [`gdocs_notes/update_master_outline_bcp.py`](../../engine/scripts/gdocs_notes/update_master_outline_bcp.py) | Add Backend Communication Design Patterns (1.5b.1 - 1.5b.11) to Master Outline (t.avot8g27g9t9). |
 | [`gdocs_notes/update_master_outline_database.py`](../../engine/scripts/gdocs_notes/update_master_outline_database.py) | Update Master Outline (1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY, tab t.avot8g27g9t9) |
@@ -328,10 +328,10 @@ These did one job once, or hold the content of one note or deck. They are kept f
 | [`gdocs_notes/build_step12_html.py`](../../engine/scripts/gdocs_notes/build_step12_html.py) | Builds the HTML of Step 12 (when things fail) for the Project series. |
 | [`gdocs_notes/build_step13_html.py`](../../engine/scripts/gdocs_notes/build_step13_html.py) | Builds the HTML of Step 13 (shipping safely) for the Project series. |
 | [`gdocs_notes/build_step14_html.py`](../../engine/scripts/gdocs_notes/build_step14_html.py) | Builds the HTML of Step 14 (cost and final review) for the Project series. |
-| [`gdocs_notes/build_step1_html.py`](../../engine/scripts/gdocs_notes/build_step1_html.py) | No description in the file. |
-| [`gdocs_notes/build_step2_html.py`](../../engine/scripts/gdocs_notes/build_step2_html.py) | No description in the file. |
-| [`gdocs_notes/build_step3_html.py`](../../engine/scripts/gdocs_notes/build_step3_html.py) | No description in the file. |
-| [`gdocs_notes/build_step4_html.py`](../../engine/scripts/gdocs_notes/build_step4_html.py) | No description in the file. |
+| [`gdocs_notes/build_step1_html.py`](../../engine/scripts/gdocs_notes/build_step1_html.py) | HTML page of the note "Step 1: The Problem and the Simplest System That Works". |
+| [`gdocs_notes/build_step2_html.py`](../../engine/scripts/gdocs_notes/build_step2_html.py) | HTML page of the note "Step 2: Put FoodTown on the Internet". |
+| [`gdocs_notes/build_step3_html.py`](../../engine/scripts/gdocs_notes/build_step3_html.py) | HTML page of the note "Step 3: Users and Security". |
+| [`gdocs_notes/build_step4_html.py`](../../engine/scripts/gdocs_notes/build_step4_html.py) | HTML page of the note "Step 4: Slow Reads, Indexes and Caching". |
 | [`gdocs_notes/build_step5_html.py`](../../engine/scripts/gdocs_notes/build_step5_html.py) | Builds the HTML of Step 5 (load balancer, stateless servers, scaling out) for the Project series. |
 | [`gdocs_notes/build_step6_html.py`](../../engine/scripts/gdocs_notes/build_step6_html.py) | Builds the HTML of Step 6 (replication and sharding) for the Project series. |
 | [`gdocs_notes/build_step7_html.py`](../../engine/scripts/gdocs_notes/build_step7_html.py) | Builds the HTML of Step 7 (queues, workers, retries, rate limiting) for the Project series. |
@@ -343,32 +343,32 @@ These did one job once, or hold the content of one note or deck. They are kept f
 | [`gdocs_notes/networking/build_001.py`](../../engine/scripts/gdocs_notes/networking/build_001.py) | Builds note 0.0.1 and runs the rules gate. Usage: python build_001.py <outdir> |
 | [`gdocs_notes/networking/definitions.py`](../../engine/scripts/gdocs_notes/networking/definitions.py) | Official definitions for the Networking notes (Rule 119). |
 | [`gdocs_notes/networking/note_0_0_1_text.py`](../../engine/scripts/gdocs_notes/networking/note_0_0_1_text.py) | Text of note 0.0.1. Block format is described in full_lib.py. |
-| [`gdocs_notes/networking/notes_001.py`](../../engine/scripts/gdocs_notes/networking/notes_001.py) | No description in the file. |
-| [`gdocs_notes/networking/notes_002.py`](../../engine/scripts/gdocs_notes/networking/notes_002.py) | No description in the file. |
-| [`gdocs_notes/networking/notes_005.py`](../../engine/scripts/gdocs_notes/networking/notes_005.py) | No description in the file. |
-| [`gdocs_notes/networking/notes_008.py`](../../engine/scripts/gdocs_notes/networking/notes_008.py) | No description in the file. |
-| [`gdocs_notes/rule63_prose_engine.py`](../../engine/scripts/gdocs_notes/rule63_prose_engine.py) | No description in the file. |
+| [`gdocs_notes/networking/notes_001.py`](../../engine/scripts/gdocs_notes/networking/notes_001.py) | Content of one Networking note or a small group of notes. |
+| [`gdocs_notes/networking/notes_002.py`](../../engine/scripts/gdocs_notes/networking/notes_002.py) | Content of one Networking note or a small group of notes. |
+| [`gdocs_notes/networking/notes_005.py`](../../engine/scripts/gdocs_notes/networking/notes_005.py) | Content of one Networking note or a small group of notes. |
+| [`gdocs_notes/networking/notes_008.py`](../../engine/scripts/gdocs_notes/networking/notes_008.py) | Content of one Networking note or a small group of notes. |
+| [`gdocs_notes/rule63_prose_engine.py`](../../engine/scripts/gdocs_notes/rule63_prose_engine.py) | Rewrites note text into plain language (rule 63). |
 | [`gdocs_notes/sdlc_22step_data.py`](../../engine/scripts/gdocs_notes/sdlc_22step_data.py) | Full 22-step content specifications for SDLC 0.1 - 0.7 (Rule 25, 37, 59, 68, 82, 92). |
-| [`gdocs_notes/topic_2_10.py`](../../engine/scripts/gdocs_notes/topic_2_10.py) | No description in the file. |
-| [`gdocs_notes/topic_2_2.py`](../../engine/scripts/gdocs_notes/topic_2_2.py) | No description in the file. |
-| [`gdocs_notes/topic_2_3.py`](../../engine/scripts/gdocs_notes/topic_2_3.py) | No description in the file. |
-| [`gdocs_notes/topic_2_4.py`](../../engine/scripts/gdocs_notes/topic_2_4.py) | No description in the file. |
-| [`gdocs_notes/topic_2_5.py`](../../engine/scripts/gdocs_notes/topic_2_5.py) | No description in the file. |
-| [`gdocs_notes/topic_2_6.py`](../../engine/scripts/gdocs_notes/topic_2_6.py) | No description in the file. |
-| [`gdocs_notes/topic_2_7.py`](../../engine/scripts/gdocs_notes/topic_2_7.py) | No description in the file. |
-| [`gdocs_notes/topic_2_8.py`](../../engine/scripts/gdocs_notes/topic_2_8.py) | No description in the file. |
-| [`gdocs_notes/topic_2_9.py`](../../engine/scripts/gdocs_notes/topic_2_9.py) | No description in the file. |
-| [`gdocs_notes/topic_db_3_1.py`](../../engine/scripts/gdocs_notes/topic_db_3_1.py) | No description in the file. |
-| [`gdocs_notes/topic_ds_1_1.py`](../../engine/scripts/gdocs_notes/topic_ds_1_1.py) | No description in the file. |
-| [`gdocs_notes/topic_ds_1_2.py`](../../engine/scripts/gdocs_notes/topic_ds_1_2.py) | No description in the file. |
-| [`gdocs_notes/topic_ds_1_6.py`](../../engine/scripts/gdocs_notes/topic_ds_1_6.py) | No description in the file. |
-| [`gdocs_notes/topic_ingress_2_2.py`](../../engine/scripts/gdocs_notes/topic_ingress_2_2.py) | No description in the file. |
-| [`gdocs_notes/topic_ingress_2_3.py`](../../engine/scripts/gdocs_notes/topic_ingress_2_3.py) | No description in the file. |
-| [`gdocs_notes/topic_ingress_2_4.py`](../../engine/scripts/gdocs_notes/topic_ingress_2_4.py) | No description in the file. |
-| [`gdocs_notes/topic_ingress_2_7.py`](../../engine/scripts/gdocs_notes/topic_ingress_2_7.py) | No description in the file. |
-| [`gdocs_notes/topic_msg_5_2.py`](../../engine/scripts/gdocs_notes/topic_msg_5_2.py) | No description in the file. |
-| [`gdocs_notes/write_1_3_note_pass1.py`](../../engine/scripts/gdocs_notes/write_1_3_note_pass1.py) | No description in the file. |
-| [`gdocs_notes/write_2_1_note_pass1.py`](../../engine/scripts/gdocs_notes/write_2_1_note_pass1.py) | No description in the file. |
+| [`gdocs_notes/topic_2_10.py`](../../engine/scripts/gdocs_notes/topic_2_10.py) | Builds and publishes the note "2.10 Mutual TLS (mTLS)". |
+| [`gdocs_notes/topic_2_2.py`](../../engine/scripts/gdocs_notes/topic_2_2.py) | Builds and publishes the note "2.2 Identification, authentication and authorization". |
+| [`gdocs_notes/topic_2_3.py`](../../engine/scripts/gdocs_notes/topic_2_3.py) | Builds and publishes the note "2.3 The authentication factors". |
+| [`gdocs_notes/topic_2_4.py`](../../engine/scripts/gdocs_notes/topic_2_4.py) | Builds and publishes the note "2.4 Password storage". |
+| [`gdocs_notes/topic_2_5.py`](../../engine/scripts/gdocs_notes/topic_2_5.py) | Builds and publishes the note "2.5 Password policy and NIST 800-63B". |
+| [`gdocs_notes/topic_2_6.py`](../../engine/scripts/gdocs_notes/topic_2_6.py) | Builds and publishes the note "2.6 Multi-factor authentication (MFA)". |
+| [`gdocs_notes/topic_2_7.py`](../../engine/scripts/gdocs_notes/topic_2_7.py) | Builds and publishes the note "2.7 Passkeys (WebAuthn and FIDO2)". |
+| [`gdocs_notes/topic_2_8.py`](../../engine/scripts/gdocs_notes/topic_2_8.py) | Builds and publishes the note "2.8 Account recovery". |
+| [`gdocs_notes/topic_2_9.py`](../../engine/scripts/gdocs_notes/topic_2_9.py) | Builds and publishes the note "2.9 OS, SSH, Kerberos and database authentication". |
+| [`gdocs_notes/topic_db_3_1.py`](../../engine/scripts/gdocs_notes/topic_db_3_1.py) | Builds and publishes the note "3.1 Choosing the Right Database (SQL vs. NoSQL Families)". |
+| [`gdocs_notes/topic_ds_1_1.py`](../../engine/scripts/gdocs_notes/topic_ds_1_1.py) | Builds and publishes the note "1.1 What is a Distributed System?". |
+| [`gdocs_notes/topic_ds_1_2.py`](../../engine/scripts/gdocs_notes/topic_ds_1_2.py) | Builds and publishes the note "1.2 Vertical vs. Horizontal Scaling (Amdahl's & USL)". |
+| [`gdocs_notes/topic_ds_1_6.py`](../../engine/scripts/gdocs_notes/topic_ds_1_6.py) | Builds and publishes the note "1.6 CAP & PACELC Theorems". |
+| [`gdocs_notes/topic_ingress_2_2.py`](../../engine/scripts/gdocs_notes/topic_ingress_2_2.py) | Builds and publishes the note "2.2 CDNs & Edge Caching (PoPs, Origin Shield, DSA, Edge Workers)". |
+| [`gdocs_notes/topic_ingress_2_3.py`](../../engine/scripts/gdocs_notes/topic_ingress_2_3.py) | Builds and publishes the note "2.3 Layer 4 vs. Layer 7 Load Balancing & DSR". |
+| [`gdocs_notes/topic_ingress_2_4.py`](../../engine/scripts/gdocs_notes/topic_ingress_2_4.py) | Builds and publishes the note "2.4 Load-Balancing Algorithms & Consistent Hashing". |
+| [`gdocs_notes/topic_ingress_2_7.py`](../../engine/scripts/gdocs_notes/topic_ingress_2_7.py) | Builds and publishes the note "2.7 Distributed Rate Limiting & Load Shedding". |
+| [`gdocs_notes/topic_msg_5_2.py`](../../engine/scripts/gdocs_notes/topic_msg_5_2.py) | Builds and publishes the note "5.2 Kafka Internals (Partitions, Consumer Groups, Zero-Copy)". |
+| [`gdocs_notes/write_1_3_note_pass1.py`](../../engine/scripts/gdocs_notes/write_1_3_note_pass1.py) | First writing pass of note 1.3. |
+| [`gdocs_notes/write_2_1_note_pass1.py`](../../engine/scripts/gdocs_notes/write_2_1_note_pass1.py) | First writing pass of note 2.1. |
 | [`generate_chapter_markdowns.py`](../../engine/scripts/generate_chapter_markdowns.py) | Generates individual Markdown (.md) files for all 40 chapters of |
 | [`generate_deep_patterns_catalog.py`](../../engine/scripts/generate_deep_patterns_catalog.py) | Generates the comprehensive, in-depth architectural patterns manual: |
 | [`generate_graphical_patterns_catalog.py`](../../engine/scripts/generate_graphical_patterns_catalog.py) | Generates 003_complete_architectural_patterns_catalog.md |
@@ -398,7 +398,7 @@ These did one job once, or hold the content of one note or deck. They are kept f
 
 | Script | Purpose |
 |---|---|
-| [`gdocs_notes/doc_builder.py`](../../engine/scripts/gdocs_notes/doc_builder.py) | No description in the file. |
+| [`gdocs_notes/doc_builder.py`](../../engine/scripts/gdocs_notes/doc_builder.py) | Helper for building documents. |
 
 ### Slides: note content (307)
 
@@ -727,3 +727,17 @@ These did one job once, or hold the content of one note or deck. They are kept f
 |---|---|
 | [`scaffold_engine.py`](../../engine/scripts/scaffold_engine.py) | Automated Query Subfolder Creator & Real-Time Directory Watcher |
 | [`watch_chatlog.py`](../../engine/scripts/watch_chatlog.py) | Watcher for chat/chatLog.md. |
+
+## Not yet in the catalog
+
+| Script | Purpose |
+|---|---|
+| [`architecture_diagrams/architecture_overview.py`](../../engine/scripts/architecture_diagrams/architecture_overview.py) | Draws the architecture overview picture. |
+| [`architecture_diagrams/copyright_mark.py`](../../engine/scripts/architecture_diagrams/copyright_mark.py) | Adds the copyright mark to every architecture picture. |
+| [`architecture_diagrams/folder_structure.py`](../../engine/scripts/architecture_diagrams/folder_structure.py) | Draws the folder structure picture. |
+| [`architecture_diagrams/rule_categories.py`](../../engine/scripts/architecture_diagrams/rule_categories.py) | Draws the rule categories picture. |
+| [`architecture_diagrams/script_categories.py`](../../engine/scripts/architecture_diagrams/script_categories.py) | Draws the script categories picture. |
+| [`finish_folder_rename.ps1`](../../engine/scripts/finish_folder_rename.ps1) | Renames the old local folder to AI-Age-Notebook. A one-time job. |
+| [`gdocs_notes/PatternFormatter.gs`](../../engine/scripts/gdocs_notes/PatternFormatter.gs) | Google Apps Script that formats a document in place, from inside Google Docs, without pasting it again. |
+
+Descriptions for scripts that have none of their own were worked out from their names and code.
