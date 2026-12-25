@@ -6915,3 +6915,7 @@ This file records the chronological session log of all user requests, architectu
 ### 2026-12-25 (Claude): Drive layout draft
 - User asked for the Drive scaffolding rules and agreed to a read-only check of Drive and a draft.
 - Claude: wrote chat/drive_layout_draft.md (not in force, awaiting approval). Nothing in Drive was changed.
+
+### 2026-12-25 (Claude): Master Index names
+- User (in Bengali): there will be separate Master Indexes: Master Index - System Design, - Artificial Intelligence, - Coding.
+- Claude: added the names to chat/drive_layout_draft.md. No Drive file renamed or created.

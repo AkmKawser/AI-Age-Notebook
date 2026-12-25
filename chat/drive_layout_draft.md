@@ -6,7 +6,7 @@ Checked against Drive on 2026-12-25 (read only). Account for every write: the on
 
 | Folder (inside `The Notebook`) | What goes directly inside |
 |---|---|
-| (the folder itself) | `System Design — Master Outline & Document Directory`, the Master Index |
+| (the folder itself) | `Master Index - System Design` |
 | `1. Fundamentals` | one folder per topic, for example `03. Networking` |
 | a topic folder | `0.0 <Topic name> - Overview` and one folder per note |
 | `2. HLD` | `0.0 HLD - Overview` and one folder per note |
@@ -17,13 +17,24 @@ Checked against Drive on 2026-12-25 (read only). Account for every write: the on
 | `4. Real-World Projects` | `0.0 Real-World Projects - Overview` and `Project N - <Name>`, all docs of one project |
 | `Source Links` (NEW) | the Drive copy of the source link list |
 
+## Master Index names
+
+Each subject has its own Master Index, named `Master Index - <Subject>`:
+
+- `Master Index - System Design` (today: `System Design — Master Outline & Document Directory`)
+- `Master Index - Artificial Intelligence`
+- `Master Index - Coding`
+
+The folders for Artificial Intelligence and Coding are not decided yet. A note is linked only in the Master Index of
+its own subject.
+
 ## Rules
 
 1. Before creating anything, look for the folder or doc by name in its parent. Never create a second one.
 2. A new note: create its folder, then the note inside it, then its `Slides - ...` folder.
 3. Folder, note and slides folder carry the same name. Rename them together, and only when the user asks.
 4. The Overview doc stays directly in its topic folder. It gets no folder of its own.
-5. Every new or renamed note gets its link in the Master Index in the same turn; then refresh the local .docx copy.
+5. Every new or renamed note gets its link in its subject's Master Index in the same turn; then refresh the local .docx copy.
 6. Moving keeps the link. Move a doc without editing its content.
 7. Duplicates go to `.trash` first (Rule 112). Never move or delete what the user made without asking.
 8. Existing HLD notes that sit directly in `2. HLD` are moved into their own folders only when the user asks.
