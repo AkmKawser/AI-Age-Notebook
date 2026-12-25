@@ -2,6 +2,16 @@
 
 > **Source Attribution**: Derived from `chat/universal_rules.md` (Universal Rules and canonical folder structure), `engine/` computational core, and the repository layout of `0.FUNDAMENTALS/`, `1.LLD/`, and `2.HLD/`.
 
+## Current architecture pictures
+
+Draw them again with the scripts in `engine/scripts/architecture_diagrams/`.
+
+![Instructions, data ingestion and publishing](diagrams/architecture_overview.png)
+
+![Script categories](diagrams/script_categories.png)
+
+![Rule categories](diagrams/rule_categories.png)
+
 ## 1. Big Picture: Engine and Topics
 
 `engine/` is the shared computational core. Every LLD and HLD topic follows its operational rules, templates, scripts, and logs.

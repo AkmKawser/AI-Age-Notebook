@@ -6972,3 +6972,7 @@ This file records the chronological session log of all user requests, architectu
 ### 2026-12-25 (Claude): System Design rules file name
 - User: the file name should be rules-system_design.md.
 - Claude: renamed chat/rules-system.design.md to chat/rules-system_design.md and updated the references.
+
+### 2026-12-25 (Claude): diagrams saved inside the project
+- User (in Bengali): everything belongs inside the System-Design folder; where are the files being kept?
+- Claude: the three current diagrams were only in a temporary folder. Saved them to architecture/diagrams/ and their scripts to engine/scripts/architecture_diagrams/, and linked them from architecture/architecture.md.

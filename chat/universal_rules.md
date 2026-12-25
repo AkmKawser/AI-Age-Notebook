@@ -1122,6 +1122,7 @@ System-Design/
 ├── architecture/                             # Architectural Specifications Subsystem
 │   ├── architecture.md                       # Comprehensive Project Architecture & Sequence Lifecycles
 │   ├── folderstructure.md                    # Canonical Filesystem Topology Specification
+│   ├── diagrams/                             # Architecture, script and rule category pictures (PNG)
 │   └── diagram_style_guide.md                # Standalone Animated SVG & Diagram Standards
 │
 ├── engine/                                   # Computational & Agentic Engine Subsystem
