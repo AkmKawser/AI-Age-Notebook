@@ -6985,3 +6985,8 @@ This file records the chronological session log of all user requests, architectu
 
 User asked (in Bengali) to rename the GitHub repo and push all new files. Checked: the repo is already AkmKawser/AI-Age-Notebook, all commits are on GitHub, only temporary files (.agents_live, __pycache__) are left out. The local folder is still System-Design until finish_folder_rename.ps1 is run.
 
+
+## 2026-12-25 - Local folder rename done
+
+The user ran the rename script. The folder is now AI-Age-Notebook with a link at the old System-Design path, local paths are updated, the six watchers run from the new folder, the rules gate reports 128 rules with none unchecked, and GitHub matches the local copy.
+
