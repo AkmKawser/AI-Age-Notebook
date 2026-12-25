@@ -63,7 +63,7 @@ Grokking puts the API before the math [3]. Karan puts the data model before the 
 |ARCHVIEW [7]|Follow the customer's journey and set clear responsibilities|Real projects and AI systems|
 ==No single source has everything, so keep one template and borrow ideas.== That is, the eight steps stay the frame.
 ## 5 Verdict and ideas worth adding
-Our template covers every main step found in the others. ==Its gap is the small items that only one or two books stress.== That is, they can be added as single lines.
+Our template covers every main step found in the others. ==Its gap was the small items that only one or two books stress.== That is, they fit as single lines, and they are now in the template.
 |Idea|Source|Where it would go|
 |Nice-to-have requirements, listed apart|[5]|Step 2|
 |The customer's journey: waiting, retrying, errors|[7]|Step 5|

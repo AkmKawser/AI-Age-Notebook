@@ -43,6 +43,7 @@ A functional requirement is something the system does. A non-functional requirem
 2. A user can ______.
 3. The system must ______ automatically.
 Out of scope: ______.
+Nice to have: ______.
 ```
 ### Non-functional requirements
 An SLA (service level agreement) is the promise a service makes about itself. Give every quality a number.
@@ -102,6 +103,10 @@ Choose the store from how the data is used, not from habit.
 ## 5
 Draw the simplest design that meets the requirements, and get the interviewer to agree before going deep [1].
 Walk one real request through the picture from start to end. Do the write first, then the read.
+### The journey and the owners
+- While ______ runs, the user sees ______.
+- If ______ fails, the user sees ______ and can safely try again.
+- The ______ service owns ______, and no other service changes that data.
 ### The usual parts
 |Part|Add it when|
 |Load balancer|More than one server answers the same requests|
@@ -162,10 +167,15 @@ Raise failures before the interviewer asks. It is the clearest sign that you hav
 |Today|One service, one database, backups|
 |10 times|Cache, replicas, queue for slow work|
 |100 times|Shards, several regions, and solving the busiest keys alone|
+### Cost and upkeep
+- Cost: the part that costs most is ______, and I would lower it by ______.
+- Upkeep: I would upgrade ______ without stopping the system by ______.
+- Retiring: I would switch off an old part or feature safely by ______.
 ### What to watch
 - Requests, errors and delay for each service (delay at p99, not the average).
 - How full each queue is, and how old its oldest message is.
 - Who is called when an alert fires.
+- Logs record each request and failure, without passwords or personal data.
 ## 8
 ### A forty-five minute plan
 |Minutes|Do this|Source|
