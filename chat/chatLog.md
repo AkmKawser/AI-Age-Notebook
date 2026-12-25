@@ -6887,3 +6887,7 @@ This file records the chronological session log of all user requests, architectu
 - Added the Rule 126 line to rules_checklist.py (user approved), passed the gate and uploaded the Google Doc "System Design Resources" to the System Design folder.
 - User corrected: wanted GitHub repository links about system design, not only the links inside one repository. Searched GitHub, kept 702 repositories with 20+ stars after keyword filtering, rebuilt the doc "System Design Resources" (repositories first, earlier 141 links after), and moved the old copy to trash.
 - Added smaller repositories (5 to 19 stars; 1,864 in total) and restyled the doc (Roboto, coloured group headings and table headers, shaded rows, summary table). Older copy moved to trash.
+
+## 2026-12-25 - Slide text too short
+- User (Bengali): slide content is too short to understand and the style is not user friendly.
+- Claude: built a new-style sample deck for note 0.4 section 1 (full-sentence captions, 22 slides, 0 overflows) and asked for approval before rewriting the other decks. Nothing on Drive was changed.
