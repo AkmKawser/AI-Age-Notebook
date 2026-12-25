@@ -7187,3 +7187,9 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **User:** Write proper documentation for every file in the project and in Google Drive, with folder structure, purpose and use case, and a watcher that adds anything new at once.
 
 **Agent:** Added `watch_documentation.py` (started by `start_watchers.ps1`), which writes `documentation/reference/`, and rewrote `architecture/folderstructure.md` to match the real folders. The Drive folder is not on this computer, so its page shows the Master Index list until the Drive account is added to Google Drive for desktop.
+
+## 2026-12-25 - Drive folder connected to the documentation watcher
+
+**User:** Added the Drive account to Google Drive for desktop.
+
+**Agent:** The watcher now lists The Notebook live in `documentation/reference/drive.md`: 84 folders and 485 files. The folder's path is saved outside the repository, in the local settings folder.
