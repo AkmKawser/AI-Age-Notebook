@@ -7205,3 +7205,9 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **User:** (in Bengali, with the note's link) The explanation has too many unknown terms. Make notes understandable from beginner to advanced, add this to the rules, rewrite this note with more detail, and put real-life pictures and diagrams in every section.
 
 **Agent:** Added Rule 132 (plain words, beginner to advanced) and Rule 133 (a diagram and a real-life photo in every section) to the universal rules, with a gate check for Rule 133. Rewrote `case-study-5.note` with 12 diagrams and 9 credited Wikimedia Commons photos. It passed the rules gate. Uploaded the new doc to the `Case Study 5 - Rate Limiter` folder, moved the old copy to `.trash`, and checked the rendered pages.
+
+## 2026-12-26 - A diagram and a photo in every section; no text-in-box pictures
+
+**User:** (in Bengali, with a screenshot of the "Without a limiter / With a limiter" cards) Besides real-world photos, draw a diagram based on what is being explained, and add this to the universal rules for every section. That card picture is not a table. Never add such a picture again; put it in a properly formatted table as the universal rules define.
+
+**Agent:** Extended Rule 133 (the diagram is drawn from what the section explains, and the photo stands beside it) and added Rule 134 (rows of text are a table, never a picture; Category C). `note_md.py` now refuses `@cols`. In `case-study-5.note` replaced the three card pictures (sections 1, 2 and 6) with real tables and newly drawn diagrams. It passed the rules gate. Uploaded the new doc (https://docs.google.com/document/d/151h4QR-F_ouNCpM_FXMb4mdRWD0fPbXUin0sUfmiRlo/edit), moved the old copy to `.trash`, checked the rendered pages, and restarted the rules-gate watcher.

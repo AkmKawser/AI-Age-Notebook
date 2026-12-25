@@ -998,7 +998,7 @@ Folder of the case study on Rate Limiter. Practise this system design question.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `Case Study 5 - Rate Limiter.gdoc` | Case study note: Rate Limiter | Interview practice |
+| `Case Study 5 - Rate Limiter (1).gdoc` | Case study note: Rate Limiter (1) | Interview practice |
 
 ## `The Notebook/3. Case Studies/Case Studies/Generic Template for System Design/`
 
