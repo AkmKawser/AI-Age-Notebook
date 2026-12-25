@@ -64,6 +64,11 @@ add("code", "check_index_sync.py: no empty System Design? cell in the Master Ind
 add("agent", "Index every topic; write notes only for topics marked Yes", 124)
 add("code", "watch_rules_gate.py deck_errors(): the deck renders with no text overflow", 125)
 
+# --- added 2026-12-25
+add("hand", "Read the user's sources for the topic (Source Links tab, or their books), write in own words and credit them", 129)
+add("na", "About the Master Index 'Added On' column, not a note file", 130)
+add("na", "About the Master Index 'Case Studies' tab and the missing overview file, not a note file", 131)
+
 # --- needs judgement
 add("hand", "Plain mentor English and each unclear line unpacked", 6, 24, 27)
 add("hand", "Terms defined before first use, anatomy before action", 82)
