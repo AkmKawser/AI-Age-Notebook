@@ -7015,3 +7015,8 @@ User said the repository is not MIT or free open license; it is fully copyright 
 
 User asked (in Bengali) to arrange topics/ by the architecture: System Design, Artificial Intelligence, Science of Coding. Moved 0.FUNDAMENTALS, 1.LLD and 2.HLD into topics/system-design/, added topics/artificial-intelligence/ and topics/science-of-coding/, updated script paths and folder trees, and fixed watch_github_autopush.py, which failed on the long file list.
 
+
+## 2026-12-25 - Folder picture shows the real layout; GitHub About
+
+User asked (in Bengali) to check the first picture, to show the implemented folder structure instead of a proposal, and to change the GitHub About text and topic tags to cover System Design, AI and coding. Redrew folder_structure.png as built, added topics to the GitHub box in architecture_overview.png and updated the captions.
+

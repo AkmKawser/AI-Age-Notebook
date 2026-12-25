@@ -31,11 +31,11 @@ def card(x, y, color, kind, name, purpose, rows):
             t(x + 340, yy, tag, 11.5, "end", weight=700, color=R)
 
 s.append(tier_box(16, 16, 1568, 998, "", "#3FB0CE"))
-t(40, 52, "Proposed local project folder (not yet approved)", 21, "start", 700)
-t(1560, 52, "Orange = change. Notes and slides stay on Google Drive.", 14, "end", color=R)
+t(40, 52, "Local project folder", 21, "start", 700)
+t(1560, 52, "Notes and slides stay on Google Drive.", 14, "end", color="#555555")
 s.append(icon("layers", 800, 82, 0.8))
 t(800, 140, "AI-Age-Notebook/", 20, weight=700)
-t(800, 164, "README.md   AGENTS.md   CLAUDE.md   .gitignore", 14, color="#444444")
+t(800, 164, "README.md   AGENTS.md   CLAUDE.md   LICENSE   .gitignore   Master Outline (.docx)", 14, color="#444444")
 xs = [40, 426, 812, 1198]
 line([(800, 180), (800, 582)])
 line([(xs[0] + 180, 196), (xs[3] + 180, 196)])
@@ -43,15 +43,14 @@ for x in xs:
     line([(x + 180, 196), (x + 180, 214)], True)
 line([(800, 196), (800, 214)])
 card(xs[0], 216, B, "document", "chat/", "rules and history", [
-    ("universal_rules.md", ""), ("rules-system_design.md", ""), ("chatLog.md", ""),
-    ("rules-artificial_intelligence.md", "LATER"), ("rules-coding.md", "LATER")])
+    ("universal_rules.md", ""), ("rules-system_design.md", ""), ("chatLog.md", "")])
 card(xs[1], 216, G, "disk", "Ingestion/", "what you give in", [
     ("source_index.csv  (your links)", ""), ("Random/  (dropped files)", "")])
 card(xs[2], 216, P, "gear", "engine/", "code that does the work", [
-    ("scripts/  (reused code only)", "CLEAN"), ("subjects/  (one per subject)", ""),
-    ("diagram_style/  (icons, shapes)", ""), ("index/  (Master Index copy)", "NEW")])
+    ("scripts/  (all the code)", ""), ("subjects/  (one per subject)", ""),
+    ("diagram_style/  (icons, shapes)", ""), ("SCRIPTS_CATALOG.md", "")])
 card(xs[3], 216, T, "search", "topics/", "study material, by subject", [
-    ("system-design/", ""), ("(holds FUNDAMENTALS, LLD, HLD)", ""), ("    note source files", "MOVE IN"),
+    ("system-design/", ""), ("      0.FUNDAMENTALS, 1.LLD, 2.HLD", ""),
     ("artificial-intelligence/", ""), ("science-of-coding/", "")])
 line([(606, 582), (992, 582)])
 for cx in (606, 992):
@@ -59,8 +58,7 @@ for cx in (606, 992):
 card(426, 608, B, "app", "architecture/", "how the project is built", [
     ("architecture.md", ""), ("folderstructure.md", ""), ("diagram_style_guide.md", ""), ("architecture image/  (these pictures)", "")])
 card(812, 608, "#555555", "layers", "Archived/", "old things, kept, not used", [
-    ("old notes and pictures", ""), ("one-time scripts", "MOVE IN")])
-t(800, 992, "The three subject folders in topics/ are done. The other orange items are not moved yet.", 15, weight=700, color=R)
+    ("old notes and pictures", ""), ("Database Management System", "")])
 
 async def main():
     async with async_playwright() as p:

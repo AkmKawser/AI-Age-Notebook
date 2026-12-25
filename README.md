@@ -73,9 +73,9 @@ AI-Age-Notebook/
 
 The last file is the local copy of the System Design [Master Outline](System%20Design%20%E2%80%94%20Master%20Outline%20%26%20Document%20Directory.docx).
 
-A new layout is proposed but not yet applied:
+The same layout as a picture:
 
-![Proposed folder structure](architecture/architecture%20image/folder_structure.png)
+![Folder structure](architecture/architecture%20image/folder_structure.png)
 
 ## Rules
 
