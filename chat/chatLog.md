@@ -7081,3 +7081,11 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **Actions:** Redrew the pictures (docs/ folder, add_source_link.py, script counts now read from the catalog). Added engine/scripts/watch_architecture.py as the seventh watcher: it redraws changed pictures and flags, without writing, what the README is missing. Added eight scripts to the catalog. Updated README, AGENTS.md, architecture.md, folderstructure.md and docs/scripts/SCRIPTS.md. Wrote architecture/filenaming.md. No existing file was renamed.
 
 **Response:** Pictures, documents and watcher are in place.
+
+## 2026-12-25: Source-use rule, CLAUDE.md vs rules, Operating System course check
+
+**User:** (Bengali and English) Check the first Operating System course against the index for missing topics. Use the links I give as sources when writing notes. What do CLAUDE.md, AGENTS.md and the universal rules each do? Why is the check slow, and what is the fastest way for many courses and books?
+
+**Actions:** Added Rule 129 (use the user's sources; pictures only in Drive notes) and a short version in AGENTS.md. The lecture files total about 3 GB because of what is embedded in them; the first search loaded all of it and was stopped. Copying only the text (about 2 MB) took about a minute. Compared lecture titles and term counts with the outline.
+
+**Response:** Gave the missing topics; the index was not changed.
