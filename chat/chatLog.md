@@ -6968,3 +6968,7 @@ This file records the chronological session log of all user requests, architectu
 ### 2026-12-25 (Claude): System Design rules file renamed
 - User (in Banglish): the file name should be rules-system.design.md.
 - Claude: renamed chat/rules-system-design.md to chat/rules-system.design.md and updated its references.
+
+### 2026-12-25 (Claude): System Design rules file name
+- User: the file name should be rules-system_design.md.
+- Claude: renamed chat/rules-system.design.md to chat/rules-system_design.md and updated the references.

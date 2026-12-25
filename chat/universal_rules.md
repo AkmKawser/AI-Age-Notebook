@@ -40,7 +40,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | F | Repository Structure and Documentation | Rule 8, Rule 10, Rule 11, Rule 12, Rule 13, Rule 16, Rule 57, Rule 61, Rule 76, Rule 90, Rule 91, Rule 96, Rule 97, Rule 126, Rule 127, Rule 128 |
 | G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80, Rule 94, Rule 104, Rule 108, Rule 110, Rule 114, Rule 115, Rule 117, Rule 118, Rule 123, Rule 124 |
 
-> **Subject rules** live in their own file, with the same numbers and categories: System Design rules (9, 15, 92, 93, 99, 107 and the Master Outline sync numbered 90) are in [rules-system-design.md](rules-system-design.md). This file holds the rules for every subject; its Rule 90 is the GitHub sync of Claude's own files. A new rule that applies to one subject only goes in `rules-<subject>.md`.
+> **Subject rules** live in their own file, with the same numbers and categories: System Design rules (9, 15, 92, 93, 99, 107 and the Master Outline sync numbered 90) are in [rules-system_design.md](rules-system_design.md). This file holds the rules for every subject; its Rule 90 is the GitHub sync of Claude's own files. A new rule that applies to one subject only goes in `rules-<subject>.md`.
 
 | Rule | Title | Category |
 |---|---|---|
@@ -1130,7 +1130,7 @@ System-Design/
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
 │   ├── universal_rules.md                    # 122 Permanent Operational Invariants, every subject
-│   ├── rules-system-design.md                # 7 System Design rules
+│   ├── rules-system_design.md                # 7 System Design rules
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 └── topics/                                   # Domain Knowledge & Learning Roadmaps Root
