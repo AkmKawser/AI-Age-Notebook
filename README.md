@@ -18,6 +18,7 @@ The notes and slides live on Google Drive. This repository holds everything that
 - [Working with several agents](#working-with-several-agents)
 - [Setting up](#setting-up)
 - [Archive](#archive)
+- [Copyright](#copyright)
 
 ## Subjects
 
@@ -158,7 +159,9 @@ You need Git, Python 3 and Windows for the watchers. The diagram scripts also ne
 
 ## Copyright
 
-The architecture diagrams are © 2026 AkmKawser.
+**© 2026 AkmKawser. All rights reserved.**
+
+This repository is not open source and is not under the MIT License or any other free license. Do not copy, change, share or reuse its notes, rules, scripts or diagrams without written permission. Books, course material and other third-party works stay with their owners. See [LICENSE](LICENSE).
 
 ## More
 

@@ -7005,3 +7005,8 @@ User asked to keep all architecture images in a folder named architecture image.
 
 User asked to completely update the README, with all the architecture diagrams in it, each carrying the AkmKawser copyright. Rewrote README.md from the current project, showed all four pictures, and added the copyright mark (engine/scripts/architecture_diagrams/copyright_mark.py) to the three that lacked it.
 
+
+## 2026-12-25 - Repository is all rights reserved
+
+User said the repository is not MIT or free open license; it is fully copyright protected. Added a LICENSE file (All rights reserved, third-party material excluded) and a Copyright section in README.md.
+
