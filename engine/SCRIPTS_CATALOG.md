@@ -1,6 +1,6 @@
 # Script catalog (2026-12-25)
 
-What each script does, and why: [docs/scripts/SCRIPTS.md](../docs/scripts/SCRIPTS.md).
+What each script does, and why: [documentation/scripts/SCRIPTS.md](../documentation/scripts/SCRIPTS.md).
 
 Scripts that read the subject settings in `engine/subjects/`: `subject.py`, `note_md.py`, `note_deck.py`, `check_index_sync.py`, `add_source_link.py`.
 
@@ -11,14 +11,14 @@ The groups come from file names, docstrings and imports, so check a row before r
 |---|---|---|---|
 | Checking | 25 | 11 | 3 |
 | Note creation | 86 | 7 | 2 |
-| Diagrams and pictures | 75 | 12 | 3 |
+| Diagrams and pictures | 76 | 13 | 3 |
 | Slides | 313 | 6 | 0 |
 | Publishing to Google | 13 | 0 | 0 |
 | Editing existing docs and Drive | 61 | 4 | 3 |
 | Watchers and repo tools | 10 | 7 | 1 |
 | Sources and ingestion | 13 | 9 | 2 |
 | Shared libraries | 4 | 3 | 3 |
-| **Total** | **600** | **59** | **17** |
+| **Total** | **601** | **60** | **17** |
 
 "Hard-coded" only detects IDs, subject names and topic folders written in the file. A script marked `nothing` can still assume the System Design note layout.
 

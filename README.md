@@ -68,7 +68,7 @@ AI-Age-Notebook/
 │   └── science-of-coding/
 ├── Ingestion/           The drop-off folder for random files
 ├── architecture/        Architecture documents and pictures
-├── docs/                What each script does
+├── documentation/       How it works, courses and books, scripts
 └── Archived/            Older Markdown notes and projects
 ```
 
@@ -99,6 +99,10 @@ The other types are `catalog`, `case-study`, `project`, `overview`, `step` and `
 
 ## Sources and ingestion
 
+![How a course or a PDF book becomes a note](architecture/architecture%20image/courses_and_books.png)
+
+How courses and books are read: [documentation/courses-and-books.md](documentation/courses-and-books.md). How the whole project works: [documentation/how-it-works.md](documentation/how-it-works.md).
+
 | Source | How it is shared |
 |---|---|
 | Book | Google Drive link |
@@ -113,7 +117,7 @@ Links are kept on the `Source Links` tab of the [Master Outline](topics/system-d
 
 ![Script categories](architecture/architecture%20image/script_categories.png)
 
-Most scripts build one particular note or slide deck; a smaller core is reused. The full list, with what each one has hard-coded, is in the [script catalog](engine/SCRIPTS_CATALOG.md). What each script does is in [docs/scripts/SCRIPTS.md](docs/scripts/SCRIPTS.md).
+Most scripts build one particular note or slide deck; a smaller core is reused. The full list, with what each one has hard-coded, is in the [script catalog](engine/SCRIPTS_CATALOG.md). What each script does is in [documentation/scripts/SCRIPTS.md](documentation/scripts/SCRIPTS.md).
 
 ## Watchers and sync
 

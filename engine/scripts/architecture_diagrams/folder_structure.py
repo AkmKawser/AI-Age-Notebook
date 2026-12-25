@@ -62,7 +62,7 @@ card(xs[1], 608, B, "app", "architecture/", "how the project is built", [
 card(xs[3], 608, "#555555", "layers", "Archived/", "old things, kept, not used", [
     ("old notes and pictures", ""), ("Database Management System", "")])
 
-card(xs[2], 608, G, "document", "docs/", "explanations", [
+card(xs[2], 608, G, "document", "documentation/", "explanations", [
     ("scripts/SCRIPTS.md", ""), ("      what each script does", "")])
 
 async def main():

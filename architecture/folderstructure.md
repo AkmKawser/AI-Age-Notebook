@@ -19,7 +19,7 @@ AI-Age-Notebook/
 │   ├── filenaming.md                         # How files and folders are named
 │   └── architecture image/                   # Pictures, redrawn by watch_architecture.py
 │
-├── docs/scripts/SCRIPTS.md                   # What each script does
+├── documentation/                            # how-it-works.md, courses-and-books.md, scripts/SCRIPTS.md
 │
 ├── engine/                                   # Code that does the work
 │   ├── scripts/
@@ -75,7 +75,7 @@ AI-Age-Notebook/
 | `AGENTS.md` | File | Agent / User | Instructions shared by every AI agent. |
 | `architecture/architecture.md` | File | Agent | Architecture pictures, data flow and lifecycle. |
 | `architecture/folderstructure.md` | File | Agent | Folder tree and naming conventions (this file). |
-| `docs/scripts/SCRIPTS.md` | File | Agent | What each script does and why. |
+| `documentation/scripts/SCRIPTS.md` | File | Agent | What each script does and why. |
 | `rules/universal_rules.md` | File | Agent / User | Rules for every subject. |
 | `chat/chatLog.md` | File | Agent | Chronological log of the conversations. |
 | `topics/` | Directory | User / Agent | Study material, one folder per subject. |

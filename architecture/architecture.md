@@ -8,6 +8,8 @@
 
 ![Instructions, data ingestion and publishing](architecture%20image/architecture_overview.png)
 
+![How a course or a PDF book becomes a note](architecture%20image/courses_and_books.png)
+
 ![Script categories](architecture%20image/script_categories.png)
 
 ![Rule categories](architecture%20image/rule_categories.png)
@@ -84,7 +86,7 @@ flowchart TD
 | `rules/` | Operational rules (`universal_rules.md`, `rules-<subject>.md`) |
 | `chat/` | Session history (`chatLog.md`) only |
 | `architecture/` | System architecture models and canonical folder structure |
-| `docs/scripts/` | What each script does |
+| `documentation/` | How the project works, how courses and books are read, what each script does |
 | `topics/system-design/0.FUNDAMENTALS/` | Core architecture fundamentals, SDLC, tech stack selection |
 | `topics/system-design/1.LLD/` | Low-level design: Design Patterns, UML Diagramming |
 | `topics/system-design/2.HLD/` | High-level design: System architecture, scaling |

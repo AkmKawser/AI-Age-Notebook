@@ -1,6 +1,6 @@
 # Scripts
 
-What each of the 600 scripts in this repository does.
+What each of the 601 scripts in this repository does.
 
 - **Part 1** explains the reusable scripts in detail: what each does, why it is done that way, and its limits.
 - **Part 2** lists every other script (one-time jobs and the content of single notes or decks) with one line each.
@@ -84,6 +84,7 @@ Draws every picture from code, so the same shape always looks the same.
 | [`gdocs_notes/claude_icon_tiles.py`](../../engine/scripts/gdocs_notes/claude_icon_tiles.py) | Draws icon-tile diagrams with step numbers and arrows. | One set of helpers keeps spacing and colour consistent. | - |
 | [`architecture_diagrams/architecture_overview.py`](../../engine/scripts/architecture_diagrams/architecture_overview.py) | Draws the architecture overview picture. | The picture comes from code, so it can be redrawn after any change. | - |
 | [`architecture_diagrams/folder_structure.py`](../../engine/scripts/architecture_diagrams/folder_structure.py) | Draws the folder structure picture. | The picture comes from code, so it can be redrawn after any change. | - |
+| [`architecture_diagrams/courses_and_books.py`](../../engine/scripts/architecture_diagrams/courses_and_books.py) | Draws the picture of how a course or PDF book becomes a note. | The picture can be redrawn after any change. | - |
 | [`architecture_diagrams/rule_categories.py`](../../engine/scripts/architecture_diagrams/rule_categories.py) | Draws the rule categories picture. | The picture comes from code, so it can be redrawn after any change. | - |
 | [`architecture_diagrams/script_categories.py`](../../engine/scripts/architecture_diagrams/script_categories.py) | Draws the script picture, with counts read from the catalog. | The picture comes from code, so it can be redrawn after any change. | - |
 | [`architecture_diagrams/copyright_mark.py`](../../engine/scripts/architecture_diagrams/copyright_mark.py) | Puts the copyright mark on the pictures. | The picture comes from code, so it can be redrawn after any change. | - |

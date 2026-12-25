@@ -7113,3 +7113,11 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **Actions:** Found no RAG system there (a table-of-contents router with keyword search). Wrote engine/scripts/search_sources.py (6 tests): ranked search over the text copies, about 0.2 s a question. Added rows 0.9 to 0.14 to the Master Index (Google Doc and local copy), with fork and copy-on-write on 0.2 and page tables and TLB on 0.3. System Design = Yes for 0.9, 0.10 and 0.13; Domain-specific for 0.11, 0.12 and 0.14. Saved the picture and a short credit note in Ingestion/Random/. Added Rule 129 to the rule tables.
 
 **Response:** Reported the changes. The Operating Systems overview document was not changed, and the picture has no Source Links row yet (there is no AI Master Index).
+
+## 2026-12-25: Documentation folder, courses and PDF books
+
+**User:** Asked whether the architecture was updated for how courses are handled, asked for detailed architecture documentation and how a random PDF book would be handled. The folder should be named documentation, not docs.
+
+**Actions:** Renamed docs/ to documentation/. Wrote documentation/how-it-works.md and documentation/courses-and-books.md, and drew architecture/architecture image/courses_and_books.png. Tried the tools on a 450 page PDF: under 2 seconds; a single file is not accepted, only its folder.
+
+**Response:** Explained the flow and its limits (no text recognition for scanned pages, PDF pictures not saved).
