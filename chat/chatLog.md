@@ -6903,3 +6903,7 @@ This file records the chronological session log of all user requests, architectu
 ### 2026-12-25 (Claude): ingestion design draft
 - User: Book and Course always arrive as Google Drive links; Random can be local or Drive; show ingestion as one single flow, in detail.
 - Claude: wrote chat/ingestion_draft.md (draft, not in force) and drew one 10-step flow. No rule, script or folder changed.
+
+### 2026-12-25 (Claude): source link index
+- User: shared source links must be saved so agents can find them later; keep this system in the project.
+- Claude: added engine/scripts/source_index.py, a Git-ignored local index, and instructions in AGENTS.md. Tested with a temporary file. No cloud copy yet.

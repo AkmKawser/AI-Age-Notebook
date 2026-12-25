@@ -4,3 +4,7 @@ __pycache__/
 
 # live agent activity (local only)
 .agents_live/
+
+# source links (private: this repository is public)
+Ingestion/source_index.csv
+Ingestion/source_index.tmp
