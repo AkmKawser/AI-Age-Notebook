@@ -600,3 +600,5 @@ engine/scripts/test_watch_architecture.py,Checking,new,,27,Tests for watch_archi
 engine/scripts/search_sources.py,Sources and ingestion,core,,91,Find the passages of your courses and books that best answer a question.
 engine/scripts/test_search_sources.py,Sources and ingestion,core,,48,Tests for search_sources.py. Run: python engine/scripts/test_search_sources.py
 engine/scripts/architecture_diagrams/courses_and_books.py,Diagrams and pictures,core,,65,Draws architecture/architecture image/courses_and_books.png. Run: python engine/scripts/architecture_diagrams/courses_and_books.py
+engine/scripts/test_watch_documentation.py,Checking,new,,21,Test of watch_documentation.py: file descriptions and the Drive listing.
+engine/scripts/watch_documentation.py,Watchers,new,,246,Keeps the file documentation in step with the project folder and the Drive folder.
