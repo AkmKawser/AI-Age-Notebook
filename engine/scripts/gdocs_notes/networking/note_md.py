@@ -17,6 +17,7 @@ Format: "TITLE:", "SUB:", optionally "SUBJECT: <key>" (see subject.py), then "##
      layers  lines "Label: box; box; box"
      star    "center: X" and "leaves: a; b; c"
      course  one line: a figure name from osi_course_figures.py (redrawn course diagrams)
+     limiter no data lines: the full rate limiter architecture
      photo   one line: the name of a real photo in ~/.system-design-photos (Rule 111)
 """
 
@@ -35,6 +36,7 @@ sys.path.insert(0, str(HERE.parents[1]))
 import full_lib  # noqa: E402
 import subject  # noqa: E402
 import osi_course_figures  # noqa: E402
+import alex_xu_patterns as pat  # noqa: E402
 import watch_rules_gate as gate  # noqa: E402
 from alex_nodes import badge, column, tier, wrap  # noqa: E402
 from note_0_0_1 import arr, box, note, text_width  # noqa: E402
@@ -183,7 +185,8 @@ def photo(lines):
     return f'<image href="data:image/jpeg;base64,{data}" x="20" y="56" width="960" height="472" preserveAspectRatio="xMidYMid meet"/>'
 
 
-KINDS = {"course": osi_course_figures.draw, "photo": photo, "flow": flow, "down": lambda ls: flow(ls, ls[0].count(" > ") < 4), "seq": seq, "cols": cols, "layers": layers, "star": star, "graph": graph}
+KINDS = {"course": osi_course_figures.draw, "photo": photo, "flow": flow, "down": lambda ls: flow(ls, ls[0].count(" > ") < 4), "seq": seq, "cols": cols, "layers": layers, "star": star, "graph": graph,
+         "limiter": lambda _: pat.rate_limiter_architecture()}
 
 
 def parse(path: Path):

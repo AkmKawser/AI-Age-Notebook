@@ -181,14 +181,9 @@ The refill is not done by a timer. It is calculated when a request arrives. A bu
 |Admin API and PostgreSQL|Change rules without a release|
 |Change messages|A new rule reaches every gateway quickly|
 |Metrics and alerts|Nobody else can see that the limiter stopped limiting|
-@layers d6 | The high-level architecture
-  Clients: web app; mobile app; partner script
-  Front door: load balancer; 50 API gateways
-  Counting: Redis database, 16 shards
-  Rules: admin API; PostgreSQL database; change messages
-  Behind: your services; metrics and alerts
-  how: Read from top to bottom. A request travels down only if the check allows it.
-  desc: Clients reach a load balancer, which spreads them over the gateways. Each gateway checks the shared counters in Redis. Rules arrive from the admin side and are kept in gateway memory. Allowed requests reach your services. Takeaway: the request path touches memory only.
+@limiter d6 | The whole rate limiter in one picture
+  how: Follow the numbers 1 to 4 for a request. The red line is a refusal. The dashed lines carry rules and measurements.
+  desc: A request goes from the client to the load balancer (step 1) and on to one of 50 gateways (step 2). The gateway takes one token from the shared counter in Redis (step 3). If a token is left, the request reaches your services (step 4). If none is left, the client gets 429 and the services never see it. Along the bottom, an engineer saves a rule through the admin API, PostgreSQL keeps it, and a change message carries it into each gateway's memory. Takeaway: the request path touches only memory, and rules travel to the gateways ahead of time.
 ## 6
 For each hard problem, say four things: the tension, who pays, the choice and what breaks [2].
 ### Hard problem 1: two gateways take the last token

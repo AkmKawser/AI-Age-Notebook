@@ -199,6 +199,42 @@ def icon(kind, cx, cy, scale=1.0):
     return f'<g class="ic" transform="translate({cx},{cy}) scale({scale})">{ICONS[kind]}</g>'
 
 
+def rate_limiter_architecture():
+    """The whole rate limiter: request path, shared counters, the refused answer and how a rule arrives."""
+    def t(x, y, s, size=18, weight=700):
+        return ax._text(x, y, s, size, weight=weight)
+
+    def a(x1, y1, x2, y2, label="", step=None, dashed=False, at=None):
+        out = ax.arrow(x1, y1, x2, y2, color="#2F6690", dashed=dashed)
+        if label:
+            x, y = at
+            out += t(x, y, label, 16, 400)
+        if step:
+            out += ax.step_badge((x1 + x2) / 2, (y1 + y2) / 2, step, "#2F6690")
+        return out
+
+    out = icon("laptop", 70, 232) + icon("phone", 70, 284) + t(70, 196, "Clients")
+    out += ax.load_balancer_icon(215, 258, "") + t(215, 312, "Load balancer", 16)
+    out += ax.server_cluster_icon(420, 258, "") + t(278, 168, "50 API gateways") + t(278, 190, "leases, blocked list, rules", 15, 400)
+    out += ax.cache_cluster_icon(420, 92, "") + t(575, 82, "Redis, 16 shards") + t(575, 104, "shared counters", 15, 400)
+    out += ax.server_cluster_icon(720, 258, "") + t(720, 318, "Your services")
+    out += icon("chart", 880, 110) + t(880, 162, "Metrics and alerts", 16)
+    out += a(105, 258, 180, 258, step=1) + a(250, 258, 358, 258, step=2)
+    out += a(420, 214, 420, 130, "take one token", 3, at=(492, 177))
+    out += a(480, 258, 658, 258, "allowed", 4, at=(569, 242))
+    out += ax.arrow(482, 222, 848, 116, color="#2F6690", dashed=True) + t(728, 182, "counts and logs", 16, 400)
+    red = ax.COLORS["arrow_red"]
+    out += ax.elbow_arrow([(355, 290), (335, 290), (335, 362), (70, 362), (70, 318)], color=red)
+    out += t(200, 386, "429 too many requests, retry later", 16, 400)
+    out += ax.mq_icon(420, 450, "") + t(420, 510, "Change messages", 16)
+    out += ax.db_icon(610, 450, "") + t(610, 510, "PostgreSQL rules", 16)
+    out += ax.server_icon(770, 450, "") + t(770, 510, "Admin API", 16)
+    out += icon("person", 915, 450) + t(915, 510, "Engineer", 16)
+    out += a(885, 450, 808, 450, dashed=True) + a(736, 450, 650, 450, dashed=True) + a(570, 450, 482, 450, dashed=True)
+    out += a(420, 414, 420, 300, "new rules", dashed=True, at=(472, 360))
+    return out
+
+
 def comparison_column(cx, top, width, height, icon_svg, heading, points):
     """One side of a comparison: dashed cyan group, icon, bold heading lines, then short point lines.
 
