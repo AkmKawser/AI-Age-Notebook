@@ -1,6 +1,6 @@
 """Universal Rules gate and watcher (Rule 110).
 
-No note is published unless (1) the agent read every line of the current chat/universal_rules.md
+No note is published unless (1) the agent read every line of the current chat/universal_rules.md and chat/rules-*.md
 and (2) the note file passed the machine checks against that same version of the rules.
 
     python watch_rules_gate.py --watch                 track the rules file (background watcher)
@@ -41,8 +41,13 @@ NARRATIVE = {1, 2, 4, 5, 8, 9, 11, 13, 14}
 H2_COUNT = {"catalog": 9, "case-study": 8}
 
 
+def rules_files() -> list[Path]:
+    """Every rules file: the universal one and each subject's chat/rules-<subject>.md."""
+    return [RULES, *sorted(RULES.parent.glob("rules-*.md"))]
+
+
 def rules_text() -> str:
-    return RULES.read_text(encoding="utf-8")
+    return "\n".join(f.read_text(encoding="utf-8") for f in rules_files())
 
 
 def rules_hash() -> str:
@@ -264,27 +269,30 @@ def deny(reason: str) -> None:
     sys.exit(2)
 
 
-def record_read(session: str, first: int, last: int) -> None:
+def record_read(session: str, name: str, first: int, last: int) -> None:
     reads = load(READS)
     entry = reads.get(session)
     if not isinstance(entry, dict) or entry.get("rules") != rules_hash():
-        entry = {"rules": rules_hash(), "ranges": []}
-    entry["ranges"].append([first, last])
+        entry = {"rules": rules_hash(), "files": {}}
+    entry["files"].setdefault(name, []).append([first, last])
     reads[session] = entry
     save(READS, reads)
 
 
 def has_read(session: str) -> bool:
-    """True only when the returned pages together cover every line of the current rules."""
+    """True only when the returned pages together cover every line of every rules file."""
     entry = load(READS).get(session)
     if not isinstance(entry, dict) or entry.get("rules") != rules_hash():
         return False
-    covered = 0
-    for first, last in sorted(entry["ranges"]):
-        if first > covered + 1:
-            break
-        covered = max(covered, last)
-    return covered >= len(rules_text().rstrip("\n").split("\n"))
+    for path in rules_files():
+        covered = 0
+        for first, last in sorted(entry["files"].get(path.name, [])):
+            if first > covered + 1:
+                break
+            covered = max(covered, last)
+        if covered < len(path.read_text(encoding="utf-8").rstrip("\n").split("\n")):
+            return False
+    return True
 
 
 def hook() -> None:
@@ -293,14 +301,15 @@ def hook() -> None:
     session = event.get("session_id", "?")
 
     if name == "Read":  # PostToolUse: count the lines of the rules actually returned
-        if Path(args.get("file_path", "")).resolve() == RULES.resolve():
+        read = Path(args.get("file_path", "")).resolve()
+        if read in [f.resolve() for f in rules_files()]:
             shown = (event.get("tool_response") or {}).get("file") or {}
             if shown.get("numLines"):
                 first = int(shown.get("startLine", 1))
-                record_read(session, first, first + int(shown["numLines"]) - 1)
+                record_read(session, read.name, first, first + int(shown["numLines"]) - 1)
         return
 
-    how_to_read = f"First read every line of the file with the Read tool (in pages, using offset and limit): {RULES}"
+    how_to_read = f"First read every line of the file with the Read tool (in pages, using offset and limit): {', '.join(map(str, rules_files()))}"
     if name.endswith("__create_file"):
         mime = args.get("contentMimeType", "")
         if not re.search(r"document|wordprocessingml|text/(html|plain|markdown)", mime):

@@ -20,7 +20,7 @@ import time
 from pathlib import Path
 
 REPO = str(Path(__file__).resolve().parents[2])  # this repository, wherever it is cloned
-FILES = ["chat/universal_rules.md", "chat/chatLog.md"]
+FILES = ["chat/universal_rules.md", "chat/rules-system-design.md", "chat/chatLog.md"]
 HOME = os.path.expanduser("~")
 LOG = os.path.join(HOME, "universal_rules_watcher.log")
 LOCK = os.path.join(HOME, ".universal_rules_watcher.lock")

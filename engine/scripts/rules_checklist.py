@@ -108,7 +108,8 @@ add("na", "Data ingestion, ask before using a source: agent behaviour, not check
 
 
 def missing() -> list[str]:
-    text = RULES_FILE.read_text(encoding="utf-8")
+    files = [RULES_FILE, *sorted(RULES_FILE.parent.glob("rules-*.md"))]
+    text = "\n".join(f.read_text(encoding="utf-8") for f in files)
     keys = re.findall(r"^### Rule (\d+):", text, re.M) + re.findall(r"^### (3\.\d+) ", text, re.M)
     return sorted({k for k in keys if k not in LEDGER}, key=float)
 
