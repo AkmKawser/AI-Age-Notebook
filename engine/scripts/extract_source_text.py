@@ -1,6 +1,7 @@
 """Keep a small text copy of a course or book, so its big originals can stay online.
 
     python extract_source_text.py "FOLDER"                      make or refresh the text copy
+    python extract_source_text.py "BOOK.pdf"                    the same for one file
     python extract_source_text.py "FOLDER" --search tlb fork    where each term appears
     python extract_source_text.py "FOLDER" --pictures "DMA"     save the pictures of matching lectures
 
@@ -31,6 +32,8 @@ def clean(line: str) -> str:
 
 def source_files(folder: Path) -> list[Path]:
     """The files to copy. A '..._Full' file repeats the others, so it is left out."""
+    if folder.is_file():  # one file was asked for by name
+        return [folder]
     return sorted(p for p in folder.rglob("*")
                   if p.is_file() and p.suffix.lower() in TYPES and not p.stem.lower().endswith("_full"))
 
@@ -49,7 +52,7 @@ def read_text(path: Path) -> str:
 
 
 def copy_name(folder: Path, path: Path) -> str:
-    return path.relative_to(folder).as_posix() + ".txt"
+    return path.relative_to(folder.parent if path == folder else folder).as_posix() + ".txt"
 
 
 def extract(folder: Path, cache: Path) -> dict:
@@ -129,15 +132,18 @@ def main() -> None:
     parser.add_argument("--search", nargs="+")
     parser.add_argument("--pictures", metavar="LECTURE")
     args = parser.parse_args()
-    cache = CACHE / args.folder.name
-    if args.folder.is_dir():
+    one_file = args.folder.suffix.lower() in TYPES
+    cache = CACHE / (args.folder.stem if one_file else args.folder.name)
+    if args.folder.is_file() and not one_file:
+        raise SystemExit(f"Cannot read {args.folder.name}. It reads: {' '.join(sorted(TYPES))}")
+    if args.folder.exists():
         if args.pictures:
             if not pictures(args.folder, cache, args.pictures):
                 print("No stored pictures in a lecture with that name.")
             return
         extract(args.folder, cache)
     elif args.pictures or not (cache / "text").exists():
-        raise SystemExit(f"Folder not found: {args.folder}")
+        raise SystemExit(f"Not found: {args.folder}")
     if args.search:
         for term, hits in search(cache, args.search).items():
             total = sum(n for _, n in hits)

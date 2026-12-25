@@ -25,7 +25,7 @@ the `Source Links` tab of that subject's Master Index, so you are never asked fo
 
 ## The steps
 
-**1. Make the text copy**, once per course or book:
+**1. Make the text copy**, once per course (a folder) or book (a single file works too):
 
 ```powershell
 python engine/scripts/extract_source_text.py "FOLDER"
@@ -59,7 +59,7 @@ Say you have a PDF book.
    `Ingestion/Random/`.
 2. The agent asks: which subject, which topic?
 3. It records the book in the `Source Links` table.
-4. It runs `extract_source_text.py` on the **folder** that holds the book. The script does not accept a single file.
+4. It runs `python engine/scripts/extract_source_text.py "BOOK.pdf"`. The copy is named after the file.
 5. It searches the text and gets passages with page numbers.
 6. For a page where a diagram matters, it opens that page of the PDF and looks at it.
 

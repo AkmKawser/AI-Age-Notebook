@@ -5,6 +5,7 @@ import io
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import extract_source_text as s
 
@@ -12,7 +13,7 @@ PICTURE = base64.b64encode(b"picture bytes " * 40).decode()
 
 
 def quiet(function, *args):
-    with contextlib.redirect_stdout(io.StringIO()):
+    with contextlib.redirect_stdout(io.TextIOWrapper(io.BytesIO(), encoding="utf-8")):
         return function(*args)
 
 
@@ -45,6 +46,19 @@ class Copy(unittest.TestCase):
     def test_pictures_are_saved_on_request(self):
         self.assertEqual(quiet(s.pictures, self.folder, self.cache, "dma"), 1)
         self.assertEqual((self.cache / "pictures/01_DMA/001.png").read_bytes(), b"picture bytes " * 40)
+
+    def test_a_single_file_gets_its_own_copy(self):
+        cache = self.cache.parent / "sources"
+        with mock.patch.object(s, "CACHE", cache), mock.patch("sys.argv", ["x", str(self.lecture)]):
+            quiet(s.main)
+        copies = [p.relative_to(cache).as_posix() for p in cache.rglob("*.txt")]
+        self.assertEqual(copies, ["01_DMA/text/01_DMA.md.txt"])
+
+    def test_a_file_type_that_cannot_be_read_is_refused(self):
+        audio = self.folder / "talk.mp3"
+        audio.write_bytes(b"sound")
+        with mock.patch("sys.argv", ["x", str(audio)]), self.assertRaisesRegex(SystemExit, "Cannot read"):
+            quiet(s.main)
 
 
 if __name__ == "__main__":

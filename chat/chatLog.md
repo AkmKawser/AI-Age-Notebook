@@ -7121,3 +7121,11 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **Actions:** Renamed docs/ to documentation/. Wrote documentation/how-it-works.md and documentation/courses-and-books.md, and drew architecture/architecture image/courses_and_books.png. Tried the tools on a 450 page PDF: under 2 seconds; a single file is not accepted, only its folder.
 
 **Response:** Explained the flow and its limits (no text recognition for scanned pages, PDF pictures not saved).
+
+## 2026-12-25: Single files accepted by the text copy script
+
+**User:** Yes, accept single files.
+
+**Actions:** extract_source_text.py now takes one file as well as a folder, and says which types it reads when given another. Two tests added (7 pass). Tried on a real PDF. Updated the courses and books document and AGENTS.md.
+
+**Response:** Done.

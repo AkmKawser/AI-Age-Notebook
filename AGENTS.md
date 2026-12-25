@@ -52,7 +52,7 @@ Without that line the note is System Design.
 
 ## Write notes from the user's sources (Rule 129)
 
-Before writing a note, look up the topic on the `Source Links` tab and read the matching parts of those sources. Do not open a course's big files directly: run `python engine/scripts/extract_source_text.py "FOLDER"` once, then read the small text copy it keeps in `.ai-age-notebook/sources/` (`outline.md` first; `--search` for terms, `--pictures` for a lecture's pictures). To find where a source answers a question, run `python engine/scripts/search_sources.py "question"` and read the passages it returns. Write in your own words and credit them. Their pictures may be used with an `Image credit:` line, in the Drive note only, never in Git.
+Before writing a note, look up the topic on the `Source Links` tab and read the matching parts of those sources. Do not open a course's big files directly: run `python engine/scripts/extract_source_text.py "FOLDER or FILE"` once, then read the small text copy it keeps in `.ai-age-notebook/sources/` (`outline.md` first; `--search` for terms, `--pictures` for a lecture's pictures). To find where a source answers a question, run `python engine/scripts/search_sources.py "question"` and read the passages it returns. Write in your own words and credit them. Their pictures may be used with an `Image credit:` line, in the Drive note only, never in Git.
 
 ## Source links: they live in the Master Index
 
