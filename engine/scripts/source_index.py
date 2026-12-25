@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Source index: remembers every source link so a later agent or session can find it.
 
-The data is Ingestion/source_index.csv. It is ignored by Git (this repository is public).
+The data is Ingestion/source_index.csv. It is kept in Git, and this repository is public (see AGENTS.md).
 
   add   --type Book|Course|Random|Web --subject S --name N (--link URL | --file PATH) [--owner O]
   find  TEXT            rows that contain TEXT in any field
@@ -70,7 +70,8 @@ def add(args):
             sys.exit(f"file not found: {path}")
         with path.open("rb") as f:
             file_id = "sha256:" + hashlib.file_digest(f, "sha256").hexdigest()
-        local_path = str(path)
+        home = Path.home()
+        local_path = "~/" + path.relative_to(home).as_posix() if path.is_relative_to(home) else str(path)
     else:
         file_id = drive_id(args.link)
 

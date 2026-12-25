@@ -6907,3 +6907,7 @@ This file records the chronological session log of all user requests, architectu
 ### 2026-12-25 (Claude): source link index
 - User: shared source links must be saved so agents can find them later; keep this system in the project.
 - Claude: added engine/scripts/source_index.py, a Git-ignored local index, and instructions in AGENTS.md. Tested with a temporary file. No cloud copy yet.
+
+### 2026-12-25 (Claude): source links go to GitHub
+- User: the local links file must be synced with GitHub; the Drive files are private, so a visible link opens nothing.
+- Claude: removed the file from .gitignore, added a sharing check and owner rule to AGENTS.md. Drive copy not set up yet.

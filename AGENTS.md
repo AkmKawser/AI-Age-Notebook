@@ -27,5 +27,10 @@ save it at once. Before asking the user for a source again, search the index.
 - find: `python engine/scripts/source_index.py find WORDS` (or `list`)
 - after using it in a note: `python engine/scripts/source_index.py used ID "note code"`
 
-The data is `Ingestion/source_index.csv`. It stays out of Git because this repository is public: never commit it
-and never copy its links into a committed file.
+The data is `Ingestion/source_index.csv`. The user chose to keep it in Git (2026-12-25), and this repository is
+public, so:
+
+- before saving a Google Drive link, check the file's sharing. If anyone with the link can open it, or you cannot
+  check, tell the user and do not save it until they say so.
+- `--owner` is `me` or `other`, never a name or an email address.
+- after `add` or `used`, commit and push `Ingestion/source_index.csv`.
