@@ -42,7 +42,7 @@ flowchart LR
 ## Tab 3: `Case Studies` or `Problems`
 
 - A count line: total, done, in progress, paused and planned.
-- One table, each problem once, grouped by kind: `#`, the name (`Case Study` or `Problem`), one column per book or source that covers it (chapter or number), `Status`, `Notes` (link), `Added On`.
+- One table, each problem once, grouped by kind: `#`, `Rank` (the order to finish, 1 first), the name (`Case Study` or `Problem`), one column per book or source that covers it (chapter or number), `Status`, `Notes` (link), `Added On`.
 - No separate overview file.
 - The groups and source columns belong to the subject. For System Design they are in [index-format.md](index-format.md).
 

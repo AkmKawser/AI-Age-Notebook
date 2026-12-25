@@ -63,14 +63,15 @@ In this order:
 
 1. Title banner `Case Studies`.
 2. Count line: total, done, in progress, paused and planned. Update it with every change of status.
-3. One line naming the books. There is no overview file (Rule 131).
+3. One line naming the books and saying what `Rank` means. There is no overview file (Rule 131).
 4. Section heading `All Case Studies`.
 5. One table, each system listed once, grouped under these rows: Full product; Core building blocks; Storage and data; Messaging and social; Media; Location; Booking, money and games.
 
-| Column | `#` | Case Study | Vol 1 | Vol 2 | Staff | Status | Notes | Added On |
-|---|---|---|---|---|---|---|---|---|
-| Width (pt) | 32 | 196 | 44 | 44 | 44 | 74 | 128 | 86 |
+| Column | `#` | Rank | Case Study | Vol 1 | Vol 2 | Staff | Status | Notes | Added On |
+|---|---|---|---|---|---|---|---|---|---|
+| Width (pt) | 30 | 40 | 168 | 44 | 44 | 44 | 72 | 118 | 88 |
 
+- `Rank`: the order to finish them, 1 first. A dash means done. Bold navy. It does not change the row order.
 - `Vol 1`, `Vol 2`, `Staff`: the chapter as `ch N`, or empty.
 - `Notes`: the case study and its step count, linked to its folder.
 - `#` runs from 1 to the last row without restarting in each group.
