@@ -6940,3 +6940,7 @@ This file records the chronological session log of all user requests, architectu
 ### 2026-12-25 (Claude): Rule 128, ask-first data ingestion
 - User: yes, add and push.
 - Claude: added Rule 128 (category F), noted the change under Rule 76 item 1, and made AGENTS.md ask before saving a shared source.
+
+### 2026-12-25 (Claude): Ingestion holds only Random; link index removed
+- User (in Bengali): Ingestion should hold only a Random folder, documented and synced; then: remove source_index.csv, not needed.
+- Claude: removed Ingestion/Books, Ingestion/Courses, the link index and its script; added Ingestion/Random/README.md. Dropped files are kept out of Git until the user accepts publishing them.
