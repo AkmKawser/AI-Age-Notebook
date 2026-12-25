@@ -44,6 +44,7 @@ flowchart LR
 - A count line: total, done, in progress, paused and planned.
 - One table, each problem once, grouped by kind: `#`, `Rank` (the order to finish, 1 first), the name (`Case Study` or `Problem`), one column per book or source that covers it (chapter or number), `Status`, `Notes` (link), `Added On`.
 - No separate overview file.
+- One generic template per subject, linked from the tab. For System Design it is `Generic Template for System Design`, in its own folder of the same name inside `Case Studies` in Drive; its text is `engine/scripts/gdocs_notes/case_studies/generic-template.note`.
 - The groups and source columns belong to the subject. For System Design they are in [index-format.md](index-format.md).
 
 ## Creating a new Master Index

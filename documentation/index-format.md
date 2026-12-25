@@ -63,7 +63,7 @@ In this order:
 
 1. Title banner `Case Studies`.
 2. Count line: total, done, in progress, paused and planned. Update it with every change of status.
-3. One line naming the books and saying what `Rank` means. There is no overview file (Rule 131).
+3. One line naming the books and saying what `Rank` means, ending with a link to the subject's generic case study template. There is no overview file (Rule 131).
 4. Section heading `All Case Studies`.
 5. One table, each system listed once, grouped under these rows: Full product; Core building blocks; Storage and data; Messaging and social; Media; Location; Booking, money and games.
 

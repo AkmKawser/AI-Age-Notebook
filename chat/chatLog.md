@@ -7163,3 +7163,9 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **User:** Add a rank column to the `Case Studies` tab to show which case study to finish first and last, then complete the Rate Limiter note.
 
 **Agent:** Added the `Rank` column (1 first, a dash for done) and documented it. Wrote Case Study 5, Rate Limiter, in the 8 sections of Rule 107 with 9 diagrams, from chapter 4 of the Alex Xu book and chapter 5 of the Staff book. It passed the rules gate after entries for Rules 129 to 131 were added to `rules_checklist.py`. Uploaded it to its own folder under `Case Studies` and marked the row done in the tab and the local copy.
+
+## 2026-12-25 - Generic Template for System Design
+
+**User:** Analyse all the books, give the generic template for any system design interview question, and put it in a folder and file named Generic Template for System Design under Case Studies.
+
+**Agent:** Compared the method chapters and chapter layouts of Alex Xu Volumes 1 and 2 (Volume 2 is a scan, so only sampled pages were read as images) and the Staff book. Wrote an 8-section fill-in template, passed the rules gate, uploaded it to its own folder under `Case Studies`, and linked it from the `Case Studies` tab.
