@@ -64,6 +64,12 @@ Rule numbers and category letters are the same as before the split, so every ref
 - **Moving**: A Drive move keeps the doc link, so notes may be moved into the right folder without breaking links. Record the move in `chat/chatLog.md`.
 - **Folder ids (2026-12-20)**: Projects `1OxRFrtYzfJ4J7O9b4TxqWpcK0W8OlBQu`; Project 1 - FoodTown `13M5xwUOtzkcC7WkflrzdtVkVC8ievKS3`; Project 2 - TinyLink `17Dm1a0zF_puOwi3UQNK-KUEb4jPHAhoz`; Interview Questions `1aAtLXEKAlZgVV5_mkg9XygcbH2-OfC4z`; Shared `1GYQXV8ixU7L2WKLntg9YAOVuNGILSYY3`.
 
+### Rule 131: Case studies have a Master Index tab and no overview file (Category D, added 2026-12-25)
+
+- **No overview file**: Case studies have no `Overview` document, in Drive or in the Master Outline. This is an exception to Rule 97.
+- **The tab**: the Master Index Google Doc has a tab named `Case Studies`. It lists every case study done so far (`Done So Far`) and every case study found in the user's books (`From the Books`), with status and `Added On`.
+- **Keep it current**: a new case study, a new book or a change of status is written to the tab in the same turn, and to the local `.docx` copy.
+
 ### Rule 107: Case-Study Note Standard (8-Section Design Interview Blueprint, Category D)
 
 - **Directive**: Notes classified as **`Case Study`** in the Master Outline `Note Type` column (real-world HLD problems such as `2.8.1`–`2.8.16`) MUST follow the **8-Section Design Interview Blueprint**:

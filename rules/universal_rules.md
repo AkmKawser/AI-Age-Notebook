@@ -1657,7 +1657,7 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 | `2. HLD` | `0.0 HLD - Overview` and one folder per note |
 | a note folder `<code> <Note name>` | the note (Google Doc, Landscape) and `Slides - <code> <Note name>` |
 | `Slides - <code> <Note name>` | one deck per section: `<code> <Note name> - <NN> <section title>` |
-| `3. Case Studies` | `0.0 Case Studies - Overview`, `Case Study Plan`, `Case Studies`, `Interview Questions`, `Shared` |
+| `3. Case Studies` | `Case Study Plan`, `Case Studies`, `Interview Questions`, `Shared` (no overview file, see Rule 131) |
 | `Case Studies` (inside `3. Case Studies`) | `Case Study N - <Name>`, all docs of one case study |
 | `4. Real-World Projects` | `0.0 Real-World Projects - Overview` and `Project N - <Name>`, all docs of one project |
 
