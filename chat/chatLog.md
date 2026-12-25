@@ -7041,3 +7041,11 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **Agentic log:** redrew the four architecture pictures at 4x (about 6400 px wide); set alex_xu_diagrams.py and the diagram gallery to render at up to 4x under the 25 megapixel limit, keeping the size shown in documents; added item 4 to Rule 20. Existing note pictures were not redrawn.
 
 **Response:** done for the architecture pictures and new drawings.
+
+## 2026-12-25: Course link saved on a new Source Links tab
+
+**User:** For the above link I provided, add them in the docs. Create a new tab for keeping the source links, not in the same outline tab.
+
+**Actions:** Took the course name and URL from the Udemy course page. Added a `Source Links` tab to the Master Index with one row (Operating System). Removed the empty Source Links section from the outline tab. Updated the local .docx, AGENTS.md, README.md and Rule 128.
+
+**Response:** Saved on the new tab, then committed and pushed.

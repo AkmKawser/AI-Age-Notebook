@@ -49,7 +49,7 @@ Without that line the note is System Design.
 
 ## Source links: they live in the Master Index
 
-After the user has answered, save the link at once in the `Source Links` table at the end of the Master Index.
+After the user has answered, save the link at once in the table on the `Source Links` tab of the Master Index (its own tab, not the outline tab).
 Before asking the user for a source again, search that table.
 
 | Column | What goes in it |

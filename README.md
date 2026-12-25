@@ -40,7 +40,7 @@ The System Design track also aims to turn a project idea, or a system already bu
 |---|---|
 | 1. Give a source | A Google Drive link for a book or course; a link or a file for anything else |
 | 2. Ask first | The agent asks which subject and topic the source belongs to, and waits |
-| 3. Save the link | It goes into the Source Links table of the outline, so it is never asked for twice |
+| 3. Save the link | It goes into the Source Links tab of the outline, so it is never asked for twice |
 | 4. Read and write | The agent reads the source, then writes the note and draws its diagrams |
 | 5. Pass the gate | The note must pass the rules check before it can be published |
 | 6. Publish | The note and its slides go to Google Drive, and the outline links to them |
@@ -106,7 +106,7 @@ The other types are `catalog`, `case-study`, `project`, `overview`, `step` and `
 
 Files dropped in `Ingestion/Random/` stay on the computer and are never committed.
 
-Links are kept in the `Source Links` table at the end of the [Master Outline](topics/system-design/System%20Design%20%E2%80%94%20Master%20Outline%20%26%20Document%20Directory.docx), in the Google Doc and in its copy here.
+Links are kept on the `Source Links` tab of the [Master Outline](topics/system-design/System%20Design%20%E2%80%94%20Master%20Outline%20%26%20Document%20Directory.docx), in the Google Doc; the copy here holds them on a page of their own.
 
 ## Scripts
 

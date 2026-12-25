@@ -1668,7 +1668,7 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 7. **Care**: duplicates go to `.trash` first (Rule 112). Never move or delete what the user made without asking.
 8. **Old HLD notes** that sit directly in `2. HLD` are moved into their own folders only when the user asks.
 - **Not decided yet**: the folder names for Artificial Intelligence and Coding inside `The Notebook`. Ask before creating them.
-- **Source links (updated 2026-12-25, set by the user)**: there is no `Source Links` folder or list; links go in the Master Index's `Source Links` table (Rule 128).
+- **Source links (updated 2026-12-25, set by the user)**: there is no `Source Links` folder or list; links go in the table on the Master Index's `Source Links` tab (Rule 128).
 - **Replaces**: where a doc sits under Rule 96, and the folder names and order under Rule 99. Rules 97, 125 and 126 stay.
 
 ### Rule 128: Data ingestion, ask where a source belongs before using it (Category F, added 2026-12-25)
@@ -1686,7 +1686,7 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 
 1. **Open and check**: confirm the link or file can be read. If not, tell the user and stop for that source.
 2. **Ask first (HITL)**: read the title and contents, suggest a subject (`System Design`, `Artificial Intelligence`, `Coding`) and a topic, then ask. Ask the type too if it is not clear. A source may belong to more than one subject if the user picks them. If no one can answer, hold the source and save nothing.
-3. **Record** (updated 2026-12-25, set by the user): after the answer, look for a duplicate, then add a row to the `Source Links` table at the end of the Master Index, with the columns `Category`, `Course Name` (the full name from the course page), `Course URL` and `Course Location` (the folder in the user's Google Drive, never a share link). Add it to the Google Doc first, then to the local .docx copy (Rule 90). There is no separate source file, list or folder.
+3. **Record** (updated 2026-12-25, set by the user): after the answer, look for a duplicate, then add a row to the table on the `Source Links` tab of the Master Index (its own tab, never the outline tab; set by the user 2026-12-25), with the columns `Category`, `Course Name` (the full name from the course page), `Course URL` and `Course Location` (the folder in the user's Google Drive, never a share link). Add it to the Google Doc first, then to the local .docx copy, where it sits on a page of its own at the end (Rule 90). There is no separate source file, list or folder.
 4. **Keep in place**: keep the link or file where it is. Do not make a second copy, and never delete or change a source. If someone else owns a Drive file and may remove it, ask before copying it.
 5. **Read all of it**: every lesson of a course folder, every page of a book. For courses read the `.md` files, not the PDFs, and look at the pictures (Rule 121).
 6. **Checklist**: list every point and diagram of the source.
