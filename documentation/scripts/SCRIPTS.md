@@ -142,6 +142,7 @@ Runs in the background and keeps the repository and the agents in step.
 | [`watch_github_autopush.py`](../../engine/scripts/watch_github_autopush.py) | Commits, rebases and pushes every other change. | No agent has to remember to sync. | It commits whatever is in the folder, so keep private files out. |
 | [`watch_agent_activity.py`](../../engine/scripts/watch_agent_activity.py) | Records what each AI agent changes and tells the others. | Agents read a short feed instead of re-reading the repository. | - |
 | [`watch_architecture.py`](../../engine/scripts/watch_architecture.py) | Redraws the architecture pictures when their inputs change, and flags what the README is missing. | Only changed pictures are redrawn, at no token cost. | It does not write README text; an agent does. |
+| [`watch_documentation.py`](../../engine/scripts/watch_documentation.py) | Writes [documentation/reference/](../reference/INDEX.md): every file in the project and in the Drive folder, with purpose and use case. | A script reads the files, so it costs no tokens. | A file with no description of its own is described from its name; Drive is listed only when it is on this computer. |
 | [`watch_diagram_store.py`](../../engine/scripts/watch_diagram_store.py) | Stores every icon, shape and diagram that was drawn. | Old drawings are found and reused rather than redrawn. | - |
 | [`suggest_commit_msg.py`](../../engine/scripts/suggest_commit_msg.py) | Writes a readable commit message from what changed. | No tokens are spent wording commits. | - |
 

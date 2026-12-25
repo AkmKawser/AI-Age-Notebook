@@ -121,7 +121,7 @@ Most scripts build one particular note or slide deck; a smaller core is reused. 
 
 ## Watchers and sync
 
-On Windows, one command starts all seven background watchers:
+On Windows, one command starts all eight background watchers:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File engine\scripts\start_watchers.ps1
@@ -136,6 +136,7 @@ powershell -ExecutionPolicy Bypass -File engine\scripts\start_watchers.ps1
 | `watch_diagram_overlap.py` | Checks diagrams for overlaps |
 | `watch_agent_activity.py` | Records what each agent changes |
 | `watch_architecture.py` | Redraws the architecture pictures and flags what this README is missing |
+| `watch_documentation.py` | Lists every project and Drive file with its purpose and use case, in [documentation/reference/](documentation/reference/INDEX.md) |
 
 ## Working with several agents
 
