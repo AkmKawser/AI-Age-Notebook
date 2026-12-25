@@ -6891,3 +6891,7 @@ This file records the chronological session log of all user requests, architectu
 ## 2026-12-25 - Slide text too short
 - User (Bengali): slide content is too short to understand and the style is not user friendly.
 - Claude: built a new-style sample deck for note 0.4 section 1 (full-sentence captions, 22 slides, 0 overflows) and asked for approval before rewriting the other decks. Nothing on Drive was changed.
+
+## 2026-12-25 - Rule 125 updated
+- User: asked to see Rule 125, then "update the rule".
+- Claude: replaced the "very short labels" bullet with "A story that can be understood on its own" (two or three full, friendly sentences per step). Decks are not yet rewritten.
