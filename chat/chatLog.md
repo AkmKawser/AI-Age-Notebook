@@ -6899,3 +6899,7 @@ This file records the chronological session log of all user requests, architectu
 ## 2026-12-25 - Cybersecurity topics added to the Master Index (claude)
 - User: "add cybersecurity topics".
 - Claude: added rows 1.20.1 to 1.20.14 (Sub-Topic "Cybersecurity", Concept, Planned) after 1.4.9 in the Master Outline tab; 1.20.1 to 1.20.6 marked Yes (green), 1.20.7 to 1.20.14 Domain-specific. No existing row was changed. Local .docx refreshed from a Google export. Index checker still reports one item not from this change: note 0.34 is not in order.json.
+
+### 2026-12-25 (Claude): ingestion design draft
+- User: Book and Course always arrive as Google Drive links; Random can be local or Drive; show ingestion as one single flow, in detail.
+- Claude: wrote chat/ingestion_draft.md (draft, not in force) and drew one 10-step flow. No rule, script or folder changed.
