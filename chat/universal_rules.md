@@ -1663,7 +1663,7 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 ### Rule 125: Every note has an animated Google Slides deck (Category E, added 2026-12-24)
 
 - **Directive (set by the user)**: Google Slides is the official place for animation. A 22-step note gets **one animation per section**, so 22 short decks. The user presses Next and has read the whole summary of that section.
-- **A summary in pictures, never a copy (updated 2026-12-24)**: do not put the note's paragraphs or tables on slides. Retell each section creatively with moving boxes, arrows, stories and very short labels.
+- **A story that can be understood on its own (updated 2026-12-25)**: do not paste the note's paragraphs or tables onto slides. Retell each section with moving boxes, arrows and everyday examples. Every step has two or three full, friendly sentences saying what happens and why, speaking to "you". Labels are short but complete enough to understand. If the text does not fit, add a slide; never cut the meaning.
 - **Animation**: one slide per step (Slides has no animation API). What does not change stays in the same place.
 - **Location (updated 2026-12-25, Rule 126)**: all decks of a note go in a folder named `Slides - <note name>` (for example `Slides - 0.4 Layered Models`), inside the note's own folder beside the note doc. Decks are named `<note name> - <two-digit section number> <section title>`.
 - **In the note**: directly under each section heading, a preview picture of its deck and a line `Play the animation for section N (press Next)`, both linked to the deck (`/present`). Google Docs cannot play a deck inside the page.
