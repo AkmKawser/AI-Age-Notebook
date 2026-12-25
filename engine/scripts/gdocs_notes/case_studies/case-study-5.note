@@ -27,7 +27,7 @@ With a rate limiter, the company sets a rule: each shop may ask 100 times a minu
   desc: This is a queue of people at a busy entrance. A server is the same kind of door for requests. First, only a few can be served at one moment. Second, if one person took hundreds of places, everyone behind would wait much longer. Takeaway: a shared door needs a fair rule.
 ### The same broken program, without and with a limiter
 |What we compare|Without a limiter|With a limiter|
-|The broken program sends|5,000 requests in one minute|5,000 requests in one minute|
+|The broken program sends|5,000 requests|5,000 requests|
 |The company's computers answer|All 5,000, one after another|Only the first 100|
 |The broken program gets back|Slow answers, to questions it keeps repeating|100 answers, then "429, please wait"|
 |The other shops|Wait, and their customers cannot pay|Notice nothing|
@@ -103,7 +103,7 @@ A very fast check must sometimes guess a little.
 |Refuse a request over the limit|Add less than 1 millisecond to each request|
 |Let an engineer change rules|Never lose a rule, and keep working when a part breaks|
 @flow d2 | The jobs done for one request
-  Your app > Find who is asking > Count the requests > Allow or refuse
+  Your app > Find who is asking > Count the requests > Decide yes or no
   edges: send a request; name or key; compare with limit
   how: Follow the arrows from left to right.
   desc: An app sends a request. The limiter first finds out who sent it, from the signed-in user, the API key or the network address. Then it adds this request to that sender's count. Last, it compares the count with the limit and allows or refuses. First, each box is one job from the left list. Second, all of them must finish in under 1 millisecond. Takeaway: the jobs happen for every request, so they must be very fast.
@@ -320,7 +320,7 @@ Also keep a blocked list. When Redis says "wait", the gateway remembers it and r
 |The computer that holds the count|Overloaded|Has room to spare|
 |How exact the limit is|Exact|A little may pass over the limit|
 @seq d10 | A gateway borrows tokens for a busy customer
-  actors: Busy customer; Gateway; Redis database
+  actors: Busy customer app; Gateway; Redis database
   0>1 request 1
   1>2 lend me 100 tokens
   2>1 here are 100
