@@ -72,7 +72,7 @@ The records that do grow are the logs of refused requests. The assumption here i
 |If kept 5 years|173 GB × 1,825|About 315 TB|
 So keep full records for 30 days and only the totals after that. That is, five years of history then costs gigabytes, not hundreds of terabytes.
 @flow d3 | From the traffic to the size of the store
-  1M requests a second > 20K per gateway > 100K per Redis server at best > 16 shards
+  1M requests a second > 20K per gateway > 100K per Redis database at best > 16 database shards
   how: Read from left to right.
   desc: Start with the peak traffic. Split it across the gateways. Compare the total with what one store server can do. That gives the number of shards. Without it: you would guess the size of the store. Takeaway: divide the load by the capacity of one machine, then add room.
 ## 4
@@ -119,7 +119,7 @@ PUT /admin/rate-limit-rules/pro-post-charges
 Each caller has one small record for each rule. It holds the tokens left and the time of the last update [2].
 A key that is missing means a full budget. So Redis may delete a quiet record, and memory is used only for active callers.
 @flow d4 | A rule travels from the engineer to the gateway
-  Admin API > PostgreSQL > Publish a change > Gateway memory
+  Admin API > PostgreSQL database > Publish a change > Gateway memory
   edges: save the rule; new version; load it
   how: Follow the arrows from left to right.
   desc: An engineer saves a rule. The database stores it with a new version number. A message tells the gateways, and each loads the rule into memory. First, no request ever reads the database. Takeaway: rules travel to the gateways, so requests do not travel to the rules.
@@ -148,7 +148,7 @@ If each gateway counts alone, a caller spread over 50 gateways gets up to 50 tim
 A second problem appears. Two gateways can read "1 token left" at the same moment, and both allow a request. This is a race condition (the result depends on who is faster).
 ==The read, the refill and the take must happen as one step that nothing can interrupt.== That is, we run them as one Lua script (a small program that Redis runs by itself, one at a time) [1] [2].
 @seq d6 | One request from the client to the answer
-  actors: Client; Gateway; Redis; Service
+  actors: Client; Gateway; Redis database; Service
   0>1 request with API key
   1>2 run the bucket script
   2>1 allowed, 42 left
@@ -160,8 +160,8 @@ A second problem appears. Two gateways can read "1 token left" at the same momen
 @layers d7 | The high-level architecture
   Clients: web app; mobile app; partner script
   Front door: load balancer; 50 API gateways
-  Counting: Redis cluster, 16 shards
-  Rules: admin API; PostgreSQL; change messages
+  Counting: Redis database, 16 shards
+  Rules: admin API; PostgreSQL database; change messages
   Behind: your services; metrics and alerts
   how: Read from top to bottom. A request travels down only if the check allows it.
   desc: Clients reach a load balancer, which spreads them over the gateways. Each gateway checks the shared counters in Redis. Rules arrive from the admin side and are kept in gateway memory. Allowed requests reach your services. Takeaway: the request path touches memory only.
@@ -236,7 +236,7 @@ Line by line, the bucket starts full. Each call first adds the earned tokens, ne
 |1,000,000 (10 times)|A Redis cluster of 16 shards|One hot caller fills one shard|
 |10,000,000 (100 times)|Leasing, blocked list, regions with split quotas|The distance between regions and the cost of operating it|
 @flow d9 | Growing the limiter one step at a time
-  Built-in limiter > One Redis > Redis cluster > Leasing and regions
+  Built-in limiter > One Redis database > Database cluster > Leasing and regions
   how: Read from left to right.
   desc: Start with the limiter your gateway already has. Move to one shared store when you need your own rules. Add shards for more traffic. Add leasing and regions for hot callers and distance. Takeaway: each step answers a pain you can name.
 ### What to watch
