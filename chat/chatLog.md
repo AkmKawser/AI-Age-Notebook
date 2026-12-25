@@ -6960,3 +6960,7 @@ This file records the chronological session log of all user requests, architectu
 ### 2026-12-25 (Claude): all rules filed into categories
 - User (in Bengali): some things need updating and fixing.
 - Claude: filed the 25 missing rules (categories A, C, D, E, F, G), made the two index tables agree, noted the duplicate number 90, and set the invariant count to 128. No rule text changed or renumbered.
+
+### 2026-12-25 (Claude): System Design rules split into their own file
+- User (in Bengali): move the System Design rules out of universal_rules.md into rules-system-design.md; keep the generic rules, categorised, in universal_rules.md.
+- Claude: moved rules 9, 15, 92, 93, 99, 107 and the Master Outline sync (90) word for word into chat/rules-system-design.md; updated the index tables, the rules gate, the checklist, the rules watcher and AGENTS.md. The 14 note layout rules stay in universal_rules.md until the AI and Coding layout is decided.
