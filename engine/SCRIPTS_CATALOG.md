@@ -1,8 +1,8 @@
 # Script catalog (2026-12-25)
 
-Scripts that read the subject settings in `engine/subjects/`: `subject.py`, `note_md.py`, `note_deck.py`, `check_index_sync.py`.
+Scripts that read the subject settings in `engine/subjects/`: `subject.py`, `note_md.py`, `note_deck.py`, `check_index_sync.py`, `add_source_link.py`.
 
-586 scripts. The full list, one row per file, is in [scripts_catalog.csv](scripts_catalog.csv).
+588 scripts. The full list, one row per file, is in [scripts_catalog.csv](scripts_catalog.csv).
 The groups come from file names, docstrings and imports, so check a row before relying on it.
 
 | Category | All | Core (reused) | Core with something hard-coded |
@@ -14,9 +14,9 @@ The groups come from file names, docstrings and imports, so check a row before r
 | Publishing to Google | 13 | 0 | 0 |
 | Editing existing docs and Drive | 60 | 3 | 3 |
 | Watchers and repo tools | 8 | 6 | 1 |
-| Sources and ingestion | 8 | 4 | 2 |
+| Sources and ingestion | 10 | 6 | 2 |
 | Shared libraries | 4 | 3 | 3 |
-| **Total** | **586** | **47** | **17** |
+| **Total** | **588** | **49** | **17** |
 
 "Hard-coded" only detects IDs, subject names and topic folders written in the file. A script marked `nothing` can still assume the System Design note layout.
 
@@ -96,8 +96,10 @@ The groups come from file names, docstrings and imports, so check a row before r
 
 | Script | Hard-coded |
 |---|---|
+| `add_source_link.py` | nothing |
 | `gdocs_notes/extract_topic_images.py` | nothing |
 | `route_books.py` | subject name, topic folders |
+| `test_add_source_link.py` | nothing |
 | `watch_books_inbox.py` | subject name |
 
 ### Shared libraries

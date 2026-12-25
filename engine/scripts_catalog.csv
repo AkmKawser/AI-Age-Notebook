@@ -573,6 +573,8 @@ engine/scripts/watch_github_autopush.py,Watchers and repo tools,core,subject nam
 engine/scripts/watch_universal_rules.py,Watchers and repo tools,core,,150,Keep rules/universal_rules.md and chat/chatLog.md in sync with GitHub (Rule 61).
 engine/scripts/scaffold_engine.py,Watchers and repo tools,one-time or single use,topic folders,153,Automated Query Subfolder Creator & Real-Time Directory Watcher
 engine/scripts/watch_chatlog.py,Watchers and repo tools,one-time or single use,,127,Watcher for chat/chatLog.md.
+engine/scripts/add_source_link.py,Sources and ingestion,core,,342,"Add a course, book or other source to the Source Links table of a subject's Master Index."
+engine/scripts/test_add_source_link.py,Sources and ingestion,core,,126,Tests for add_source_link.py.
 engine/scripts/gdocs_notes/extract_topic_images.py,Sources and ingestion,core,,64,
 engine/scripts/route_books.py,Sources and ingestion,core,"subject name, topic folders",105,"Scans AI-Age-Notebook/Ingestion/Random/ for newly uploaded files,"
 engine/scripts/watch_books_inbox.py,Sources and ingestion,core,subject name,120,Watches AI-Age-Notebook/Ingestion/Random/ for newly added files.

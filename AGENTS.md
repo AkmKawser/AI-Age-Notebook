@@ -68,5 +68,7 @@ There are two copies, and both must stay (set by the user):
    Rule 95 names. Add the row here first.
 2. **Local**: the same table in the `.docx` copy under `topics/system-design/`, refreshed from the cloud copy (Rule 90).
 
+Without an agent: `python engine/scripts/add_source_link.py` asks for the values and writes both copies. Its one-time setup is at the top of the script.
+
 The repository is public, so whatever is in the local copy is public. Never write a name, an email address or a Drive
 share link in the table. There is no separate source file, list or folder.
