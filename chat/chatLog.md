@@ -7157,3 +7157,9 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **User:** Document the architecture of the master outline and document directory: what it can contain (master outline, source links, case studies, called problems for coding), and add these tabs whenever a new one is built.
 
 **Agent:** Added `documentation/master-index.md` with the objective of each tab and the steps for a new Master Index, added the three-tab rule to Rule 127, and updated `architecture/architecture.md`, `architecture/filenaming.md`, `documentation/how-it-works.md` and `README.md`. No Google Doc was changed or created.
+
+## 2026-12-25 - Rank column and Case Study 5, Rate Limiter
+
+**User:** Add a rank column to the `Case Studies` tab to show which case study to finish first and last, then complete the Rate Limiter note.
+
+**Agent:** Added the `Rank` column (1 first, a dash for done) and documented it. Wrote Case Study 5, Rate Limiter, in the 8 sections of Rule 107 with 9 diagrams, from chapter 4 of the Alex Xu book and chapter 5 of the Staff book. It passed the rules gate after entries for Rules 129 to 131 were added to `rules_checklist.py`. Uploaded it to its own folder under `Case Studies` and marked the row done in the tab and the local copy.
