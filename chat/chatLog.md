@@ -6964,3 +6964,7 @@ This file records the chronological session log of all user requests, architectu
 ### 2026-12-25 (Claude): System Design rules split into their own file
 - User (in Bengali): move the System Design rules out of universal_rules.md into rules-system-design.md; keep the generic rules, categorised, in universal_rules.md.
 - Claude: moved rules 9, 15, 92, 93, 99, 107 and the Master Outline sync (90) word for word into chat/rules-system-design.md; updated the index tables, the rules gate, the checklist, the rules watcher and AGENTS.md. The 14 note layout rules stay in universal_rules.md until the AI and Coding layout is decided.
+
+### 2026-12-25 (Claude): System Design rules file renamed
+- User (in Banglish): the file name should be rules-system.design.md.
+- Claude: renamed chat/rules-system-design.md to chat/rules-system.design.md and updated its references.
