@@ -88,7 +88,8 @@ def described(path: Path) -> str:
 def list_new(min_age: int = 120) -> list[str]:
     """Add scripts the catalog lacks. A file changed in the last `min_age` seconds may be unfinished."""
     with CATALOG.open(encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.DictReader(f))
+        reader = csv.DictReader(f)
+        rows, columns = list(reader), reader.fieldnames
     listed = {row["path"] for row in rows}
     added = []
     for path in sorted(SCRIPTS.rglob("*")):
@@ -103,7 +104,7 @@ def list_new(min_age: int = 120) -> list[str]:
     if added:
         nl = "\r\n" if b"\r\n" in CATALOG.read_bytes() else "\n"
         with CATALOG.open("a", encoding="utf-8", newline="") as f:
-            csv.DictWriter(f, list(rows[0]), lineterminator=nl).writerows(rows[-len(added):])
+            csv.DictWriter(f, columns, lineterminator=nl).writerows(rows[-len(added):])
         recount(rows)
     return added
 
