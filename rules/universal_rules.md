@@ -34,7 +34,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 |---|---|---|
 | A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55, Rule 63, Rule 70, Rule 72, Rule 81, Rule 84, Rule 85, Rule 95, Rule 103, Rule 109, Rule 112 |
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
-| C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 62, Rule 64, Rule 74, Rule 75, Rule 83, Rule 86, Rule 87, Rule 88, Rule 89, Rule 101, Rule 102 |
+| C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 62, Rule 64, Rule 74, Rule 75, Rule 83, Rule 86, Rule 87, Rule 88, Rule 89, Rule 101, Rule 102, Rule 134 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71, Rule 100, Rule 105, Rule 106, Rule 111, Rule 113, Rule 116, Rule 122, Rule 133 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82, Rule 98, Rule 119, Rule 120, Rule 121, Rule 125, Rule 129, Rule 132 |
 | F | Repository Structure and Documentation | Rule 8, Rule 10, Rule 11, Rule 12, Rule 13, Rule 16, Rule 57, Rule 61, Rule 76, Rule 90, Rule 91, Rule 96, Rule 97, Rule 126, Rule 127, Rule 128 |
@@ -170,6 +170,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 130 | Master Index `Added On` column: the date and time a topic was added | G |
 | 132 | Plain words from beginner to advanced: every word explained where it appears | E |
 | 133 | Every section has a diagram and a real-life photo | D |
+| 134 | Rows of text are a table, never a picture | C |
 
 ---
 
@@ -1135,7 +1136,7 @@ AI-Age-Notebook/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── rules/                                    # Rules for every agent
-│   ├── universal_rules.md                    # 124 Permanent Operational Invariants, every subject
+│   ├── universal_rules.md                    # 127 Permanent Operational Invariants, every subject
 │   └── rules-system_design.md                # 7 System Design rules
 │
 ├── chat/                                     # Chat log only
@@ -1745,6 +1746,18 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 - **Directive (set by the user)**: every numbered section of a note carries pictures: at least one drawn diagram **and** at least one real-life photo. More than one of each is welcome.
 - **Software has no body**: then show the real hardware it runs on, or the everyday thing it works like (a turnstile, a ticket queue, a bucket), and say so in the caption. This replaces the `No real-world object:` line of Rules 111 and 122 as a way to leave a section without a photo.
 - **Exception**: a section that is only a list of references.
+- **The diagram explains the section** (added 2026-12-26, set by the user): it is drawn from what that section says, showing its parts and what moves between them. The photo stands beside it; neither replaces the other. A box filled with sentences is not a diagram (Rule 134).
 - **Photos**: follow Rule 111 (credit line, the same caption and description blocks as a diagram). Prefer freely licensed photos.
 - **Gate**: `watch_rules_gate.py` fails a concept, case study, catalog or project note when a section lacks a diagram or a photo with its `Image credit:` line.
 - **Scope**: every new note, and an older note when it is touched.
+
+---
+
+### Rule 134: Rows of text are a table, never a picture (Category C, added 2026-12-26)
+
+- **Directive (set by the user)**: never draw text in boxes as a picture, for example two cards headed "Without a limiter" and "With a limiter" with lines of text in them. Anything that compares, lists or sets points side by side is a **real table** in the document.
+- **Why**: the user could not read such a picture as a table, and its words could not be searched or copied.
+- **Table format**: Rules 56 and 86 (648 pt wide, centred), header row `#475469` with bold white text, body rows alternating white and `#F2F5FA`, first column bold indigo `#302E82`, and a blank line after it (Rule 44). The first column names what each row compares.
+- **It is not the section's diagram**: the section still needs its drawn diagram and its photo (Rule 133).
+- **Enforcement**: `note_md.py` refuses the `@cols` picture kind. A note that still has one is converted when it is next touched.
+
