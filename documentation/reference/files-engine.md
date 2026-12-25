@@ -420,7 +420,7 @@ Source text of the case study notes and templates.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `case-study-5.note` | Case Study 5 - Rate Limiter: Keeping One Caller From Taking Everything | Source text of a case study note; build and publish it from here |
+| `case-study-5.note` | Case Study 5 - Rate Limiter: Stopping One User From Taking Everything | Source text of a case study note; build and publish it from here |
 | `generic-template.note` | Generic Template for System Design: One Method for Every Case Study | Source text of a case study note; build and publish it from here |
 | `template-comparison.note` | Template Comparison for System Design: Our Template Beside Six Others | Source text of a case study note; build and publish it from here |
 

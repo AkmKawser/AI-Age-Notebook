@@ -341,10 +341,10 @@ print([b.allow(0.0) for _ in range(4)])  # [True, True, True, False]
 print(b.allow(1.0))                      # True: one token came back
 ```
 The first part fills the bucket. Each time a request comes, the code adds the tokens earned since last time, never above the size. Then it takes one token, or refuses.
-@photo p7 | A circuit breaker: the switch that protects a house
-  rl_breaker
-  how: Think of it as a switch that turns off to stop more damage.
-  desc: A circuit breaker cuts the electricity when something goes wrong. The software version stops sending questions to a slow computer. First, it protects the rest of the house or system. Second, it can be switched back on when the problem is gone. Takeaway: stop calling what is broken, and keep the rest working.
+@photo p7 | A long waiting line: what a slow step does
+  rl_line
+  how: Follow the line of people back from the door.
+  desc: When one door serves slowly, the line grows very fast. A slow counting computer does the same to requests. First, the people at the back wait even though they did nothing wrong. Second, the only cure is to stop waiting at that door for a while. Takeaway: never let one slow part make everything wait.
 ## 7
 Talk about failures before the interviewer asks. It shows that you have run real systems [2].
 ### What breaks, what users see, what saves you
@@ -369,10 +369,10 @@ Talk about failures before the interviewer asks. It shows that you have run real
   Built-in limiter > One Redis database > 16 Redis computers > Leasing and regions
   how: Read from left to right.
   desc: Start with what your gateway already has. Move to one shared Redis when you need your own rules. Add more computers for more requests. Add leasing and regions for very busy customers and long distances. Takeaway: each step answers a problem you can name.
-@photo p8 | Another circuit breaker view of the same idea, at the rack
+@photo p8 | A circuit breaker: the switch that protects a house
   rl_breaker
-  how: Failures are planned for, not hoped against.
-  desc: The same kind of switch reminds us that real systems expect faults. Our design plans for them with timeouts, spare copies and alarms. First, each failure has a planned answer in the table above. Second, nothing should fail silently. Takeaway: decide what happens before it happens.
+  how: Think of it as a switch that turns off to stop more damage.
+  desc: A circuit breaker cuts the electricity when something goes wrong. The software version stops sending questions to a broken computer. First, it protects the rest of the system. Second, it can be switched back on when the problem is gone. Takeaway: stop calling what is broken, and keep the rest working.
 ### Cost and looking after it
 - Cost: the 16 Redis computers and their spare copies are likely to cost the most. Leasing lowers the load, so measure before adding more.
 - Updates: update the gateways a few at a time. Update a spare Redis copy first, then let it take over.
