@@ -6895,3 +6895,7 @@ This file records the chronological session log of all user requests, architectu
 ## 2026-12-25 - Rule 125 updated
 - User: asked to see Rule 125, then "update the rule".
 - Claude: replaced the "very short labels" bullet with "A story that can be understood on its own" (two or three full, friendly sentences per step). Decks are not yet rewritten.
+
+## 2026-12-25 - Cybersecurity topics added to the Master Index (claude)
+- User: "add cybersecurity topics".
+- Claude: added rows 1.20.1 to 1.20.14 (Sub-Topic "Cybersecurity", Concept, Planned) after 1.4.9 in the Master Outline tab; 1.20.1 to 1.20.6 marked Yes (green), 1.20.7 to 1.20.14 Domain-specific. No existing row was changed. Local .docx refreshed from a Google export. Index checker still reports one item not from this change: note 0.34 is not in order.json.
