@@ -7193,3 +7193,9 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **User:** Added the Drive account to Google Drive for desktop.
 
 **Agent:** The watcher now lists The Notebook live in `documentation/reference/drive.md`: 84 folders and 485 files. The folder's path is saved outside the repository, in the local settings folder.
+
+## 2026-12-26 - Rate Limiter note rewritten on the new template
+
+**User:** Remake the rate limiter note using the new template. Add a diagram for this rate limiter (with the link to the note).
+
+**Agent:** Rewrote `case-study-5.note` to the Generic Template for System Design and added a full architecture picture, `rate_limiter_architecture()` in `alex_xu_patterns.py` (note kind `@limiter`). The note passed the rules gate. Uploaded the new doc to the `Case Study 5 - Rate Limiter` folder and moved the old copy to `.trash`.
