@@ -7175,3 +7175,9 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **User:** Publish a doc with a summary of our template compared with other templates, in the case studies template folder.
 
 **Agent:** Read the method sections of the other books in the books folder (Grokking, Acing, Karan Pratap Singh, System Design and Behavioral Intelligence, System Design with AI) beside Alex Xu and the Staff book. Wrote a summary and step-by-step comparison, passed the rules gate and uploaded `Template Comparison for System Design` to the `Generic Template for System Design` folder. `note_md.py` now allows a section's own heading, and `extract_source_text.py` no longer fails on half emoji characters.
+
+## 2026-12-25 - Missing points added to the generic template
+
+**User:** Yes, add them.
+
+**Agent:** Added nice-to-have requirements, the user's journey and service owners, cost and upkeep, and logging to the `Generic Template for System Design`, editing the same Google Doc in place, and updated one line in the comparison doc. Both source notes passed the rules gate.
