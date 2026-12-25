@@ -90,3 +90,5 @@ flowchart TD
 | `index.md` | Master Navigation Catalog indexing all topics, queries, and notes |
 | `outline.md` | Single Master Topic Outline consolidating all curricula |
 
+
+![Proposed folder structure](architecture%20image/folder_structure.png)

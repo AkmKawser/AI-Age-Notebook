@@ -5,6 +5,7 @@ REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "engine" / "scripts"))
 OUT = str(REPO / "architecture" / "architecture image" / "script_categories.png")
 from alex_xu_diagrams import wrap_svg, tier_box, _text
+from copyright_mark import marked_svg, STRIP
 from alex_xu_patterns import icon, step_circle, arrow_head
 from watch_diagram_overlap import trim
 from playwright.async_api import async_playwright
@@ -70,8 +71,8 @@ card(844, 722, GR, "table", "9. Shared libraries", "Code the others use", "subje
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        pg = await b.new_page(viewport={"width": W, "height": H}, device_scale_factor=2)
-        await pg.set_content("<body style='margin:0'>" + wrap_svg("".join(s), W, H) + "</body>")
+        pg = await b.new_page(viewport={"width": W, "height": H + STRIP}, device_scale_factor=2)
+        await pg.set_content("<body style='margin:0'>" + marked_svg("".join(s), W, H) + "</body>")
         await pg.screenshot(path=OUT)
         await b.close()
     trim(OUT)

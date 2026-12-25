@@ -7000,3 +7000,8 @@ Yes for files inside AI-Age-Notebook while the auto-push watcher runs. Ignored f
 
 User asked to keep all architecture images in a folder named architecture image. Moved the four PNGs from architecture/diagrams to architecture/architecture image and updated architecture.md, the four drawing scripts and the folder tree in universal_rules.md.
 
+
+## 2026-12-25 - README rewritten, copyright on all architecture pictures
+
+User asked to completely update the README, with all the architecture diagrams in it, each carrying the AkmKawser copyright. Rewrote README.md from the current project, showed all four pictures, and added the copyright mark (engine/scripts/architecture_diagrams/copyright_mark.py) to the three that lacked it.
+

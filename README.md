@@ -1,242 +1,167 @@
 # The AI-Age Notebook
 
-> **What this repository is for.** You give it any project, whether a random idea or a real system you have built, and it produces the complete system design: requirements, architecture, data model, APIs, testing and deployment. Everything related to system design lives here, including the conceptual theory (patterns, trade-offs, scalability, reliability), the case studies, and the real-world projects. The goal is to learn design by doing it on real systems, with every note source-grounded and every diagram graphical.
+A personal study notebook for **System Design**, **Artificial Intelligence** and **Coding**. Notes are written with AI agents, grounded in sources, and explained mainly with graphical diagrams.
 
-A structured, source-grounded engineering repository for **Software Engineering Fundamentals**, **Low-Level Design (LLD)**, and **High-Level Design (HLD)**. All active study notes are hosted live in **Google Docs on Google Drive**, backed by a local Python ingestion, diagram-rendering, and auditing engine and indexed locally via [`System_Design_Index.docx`](System_Design_Index.docx).
+The notes and slides live on Google Drive. This repository holds everything that produces them: the rules, the scripts, the source material by topic, and the source links.
 
----
+![Instructions, data ingestion and publishing](architecture/architecture%20image/architecture_overview.png)
 
-## 🎨 Interactive Architecture & Flow Showcase
+## Contents
 
-![Animated Checkout Sequence Diagram](Archived/animated_images/checkout-sequence-diagram.svg)
+- [Subjects](#subjects)
+- [How a note is made](#how-a-note-is-made)
+- [Repository layout](#repository-layout)
+- [Rules](#rules)
+- [Sources and ingestion](#sources-and-ingestion)
+- [Scripts](#scripts)
+- [Watchers and sync](#watchers-and-sync)
+- [Working with several agents](#working-with-several-agents)
+- [Setting up](#setting-up)
+- [Archive](#archive)
 
----
+## Subjects
 
-## 🏛️ 1. End-to-End Project Architecture (A to Z)
+Each subject has a settings file in [`engine/subjects/`](engine/subjects/).
 
-The repository separates **source ingestion, diagram rendering, and automation** (stored locally in Git) from **live study notes** (hosted in Google Docs on Google Drive):
+| Subject | Status |
+|---|---|
+| System Design | Active: has a Master Outline, topic folders and published notes |
+| Artificial Intelligence | Settings file only; no outline or Drive folder yet |
+| Coding | Settings file only; no outline or Drive folder yet |
 
-1. **Ingestion, ask first (Rule 128)**:
-   - Books and courses are shared as Google Drive links. A random file without a link is dropped into [`Ingestion/Random/`](Ingestion/Random/).
-   - [`engine/scripts/watch_books_inbox.py`](engine/scripts/watch_books_inbox.py) detects dropped files, and the agent asks which subject and topic they belong to before using them.
-2. **Multi-Channel Source Ingestion (`Data_Ingestion/`)**:
-   - Books, courses, and isolated papers/audio are structured inside each topic's `Data_Ingestion/` directory (`Books/`, `Courses/`, `Random/`) for surgical, token-efficient retrieval.
-3. **Google Docs Authoring & Visual Engine (`engine/scripts/gdocs_notes/`)**:
-   - [`claude_icon_tiles.py`](engine/scripts/gdocs_notes/claude_icon_tiles.py) renders high-DPI (`2048px`) Icon-Tile diagrams, mathematical curves, and 3-layer relationship maps.
-   - [`note_engine.py`](engine/scripts/gdocs_notes/note_engine.py) writes structured 21-step study notes directly into the target Google Doc tab in strict ascending serial order, applying consistent callouts, code boxes, and full-width (`698pt`) tables.
-4. **Fast Structural Manifest & Smart Cache (`gdocs_manifest.py`)**:
-   - [`gdocs_manifest.py`](engine/scripts/gdocs_notes/gdocs_manifest.py) maintains a tiny local [`gdocs_manifest.json`](engine/scripts/gdocs_notes/gdocs_manifest.json) index (`tab_id`, `headings`, `headingId`, `startIndex..endIndex`, `wordCount`, `stepsCount`, `tablesCount`, `imagesCount`) plus a `modifiedTime` smart cache. Checking what is already written across all tabs takes `< 0.1` seconds with zero redundant API calls or token bloat.
-5. **Automated Quality & Rendering Auditors**:
-   - [`audit_universal.py`](engine/scripts/gdocs_notes/audit_universal.py) runs a 4-layer audit across Google Docs tabs (`--all-tabs --fix`), checking serial order, Pillar Overviews, relationship maps, table widths, image sizes, shading bleed, citations, grammar, and live `#heading=` links.
-   - [`audit_rendering.py`](engine/scripts/audit_rendering.py) validates local Markdown files, Mermaid diagram syntax, code fences, and relative image paths.
-5. **Cross-Tab Sync & Local Clickable Portal (`System_Design_Index.docx`)**:
-   - [`sync_written_to_outline_tabs.py`](engine/scripts/gdocs_notes/sync_written_to_outline_tabs.py) syncs `Written` status badges and live `#heading=` links back to the `Outline.` and `2. HLD` tabs.
-   - [`generate_gdocs_portal_docx.py`](engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py) builds [`System_Design_Index.docx`](System_Design_Index.docx) at the repository root with clickable Word hyperlinks to every Google Docs tab and written note.
-6. **Legacy Markdown Archive (`Archived/`)**:
-   - Historical `.md` study notes are archived inside [`Archived/`](Archived/) for reference while all new notes live in Google Docs.
+A `.note` file is System Design unless its top says `SUBJECT: artificial-intelligence` or `SUBJECT: coding`.
 
-```mermaid
-flowchart TD
-    Sources["Drive links (books, courses) + Ingestion/Random/"] --> Watcher["Ask subject and topic (Rule 128)"]
-    Watcher --> Topics["topics/ (Data_Ingestion/Books, Courses, Random)"]
-    Topics --> Engine["engine/scripts/gdocs_notes/ (note_engine + claude_icon_tiles)"]
-    Engine --> GDocs["Google Drive / Google Docs (Live Study Notes)"]
-    Engine --> Audit["audit_universal.py (4-Layer Verification & --fix)"]
-    Audit --> Sync["sync_written_to_outline_tabs.py"]
-    Sync --> Portal["System Design — Master Outline & Document Directory.docx (Cloud-First 1:1 Mirror)"]
-    Legacy["Archived/ (Archived Legacy .md Notes)"]
-```
+The System Design track also aims to turn a project idea, or a system already built, into a full design: requirements, architecture, data model, APIs, testing and deployment.
 
----
+## How a note is made
 
-## 📂 2. Canonical Repository Tree & Leaf Topology
+| Step | What happens |
+|---|---|
+| 1. Give a source | A Google Drive link for a book or course; a link or a file for anything else |
+| 2. Ask first | The agent asks which subject and topic the source belongs to, and waits |
+| 3. Save the link | It goes into the source index, so it is never asked for twice |
+| 4. Read and write | The agent reads the source, then writes the note and draws its diagrams |
+| 5. Pass the gate | The note must pass the rules check before it can be published |
+| 6. Publish | The note and its slides go to Google Drive, and the outline links to them |
 
-### 2.1 Root Repository Structure
+The agent may also use web research; the pages it relies on are saved in the same index.
+
+## Repository layout
 
 ```
 AI-Age-Notebook/
-├── README.md                                 # Single root project architecture & A-to-Z overview
-├── CLAUDE.md                                 # Shared Claude Code + Antigravity sync & rules entry point
-├── System Design — Master Outline & Document Directory.docx  # Cloud-First 1:1 local mirror of Master Outline Google Doc
-├── .gitignore                                # Repository ignore rules
-│
-├── Ingestion/                                # Drop-off folder for random files (ask first, Rule 128)
-│   └── Random/                               # Papers, notes, cheat-sheets & audio; files stay out of Git
-│
-├── Archived/                                 # Archived legacy .md study notes
-│
-├── architecture/                             # Architectural Specifications
-│   ├── architecture.md                       # Project subsystem & lifecycle specs
-│   ├── folderstructure.md                    # Filesystem topology specification
-│   └── diagram_style_guide.md                # Vector & animation style guide
-│
-├── engine/                                   # Automation, Ingestion & Google Docs Engine
-│   └── scripts/                              # Reusable CLI utilities (watch_books_inbox.py, route_books.py, audit_rendering.py, ...)
-│       └── gdocs_notes/                      # Google Docs engine (note_engine.py, claude_icon_tiles.py, audit_universal.py, sync_written_to_outline_tabs.py, generate_gdocs_portal_docx.py)
-
-└── topics/                                   # Domain Knowledge Sources (Data_Ingestion/)
-    ├── 0.FUNDAMENTALS/                       # API Architecture, Networking, Security/IAM, Modeling, UML, Frameworks
-    ├── 1.LLD/                                # DESIGN_PATTERNS
-    └── 2.HLD/                                # Generic Books, Distributed Foundations, Traffic Ingress, Storage, Messaging, Resilience, Case Studies
+├── AGENTS.md            Instructions for every AI agent
+├── CLAUDE.md            Points Claude Code to AGENTS.md
+├── chat/                Rules and the chat log
+├── engine/
+│   ├── scripts/         Note, diagram, slide, publishing and watcher scripts
+│   ├── subjects/        One settings file per subject
+│   └── diagram_style/   Diagram style guide and icons
+├── topics/
+│   ├── 0.FUNDAMENTALS/  Networking, APIs, databases, security, modelling and more
+│   ├── 1.LLD/           Design patterns
+│   └── 2.HLD/           Distributed systems, traffic, storage, messaging, case studies
+├── Ingestion/           Source links and the drop-off folder for random files
+├── architecture/        Architecture documents and pictures
+├── Archived/            Older Markdown notes and projects
+└── System Design — Master Outline & Document Directory.docx
 ```
 
-### 2.2 Topic Leaf Node Topology (`topics/`)
+The last file is the local copy of the System Design [Master Outline](System%20Design%20%E2%80%94%20Master%20Outline%20%26%20Document%20Directory.docx).
 
-Every terminal topic leaf under `topics/` follows a standardized layout organizing raw sources by channel:
+A new layout is proposed but not yet applied:
 
-```
-topics/<Track>/<Topic>/
-└── Data_Ingestion/
-    ├── Books/
-    │   ├── <short_slug>/            # Isolated book folder (PDF + extracted assets)
-    │   ├── raw_books/               # Original reference volumes
-    │   ├── indices/                 # Fast structural lookup (toc_book*.json, table_of_contents.md)
-    │   └── scripts/                 # Book-specific extraction helpers (e.g., query_book.py)
-    ├── Courses/                     # Structured course syllabi (curriculum.md) & transcripts/
-    └── Random/                      # Isolated papers, cheat-sheets & audio transcripts
-```
+![Proposed folder structure](architecture/architecture%20image/folder_structure.png)
 
----
+## Rules
 
-## 📥 3. Source-Aware Data Ingestion Pipelines
-
-Data ingestion operates across three modality channels depending on where the source material originates:
-
-```mermaid
-flowchart TD
-    A["Raw Input Data Drop / URL"] --> B{"Identify Ingestion Channel"}
-
-    B -->|"Books/ (PDF, EPUB, DOCX)"| C["Channel 1: Two-Tier Book Extraction & Retrieval"]
-    C --> C1["Step 1: Route from Books/ Inbox via watch_books_inbox.py & route_books.py"]
-    C1 --> C2["Step 2: Table of Contents Index Generation (JSON & Markdown)"]
-    C2 --> C3["Step 3: Surgical Page Extraction via query_book.py CLI"]
-    C3 --> C4["Step 4: Grounded Google Docs Authoring with Page-Accurate Citations"]
-
-    B -->|"Courses/ (Udemy, YouTube, Web URLs)"| D["Channel 2: Courses Ingestion"]
-    D --> D1{"Course Source Platform"}
-    D1 -->|"Udemy"| D2["Browser Automation via Playwright"]
-    D2 --> D3{"Active Session / Extension?"}
-    D3 -- No --> D4["Pause & Request User Login / Extension"]
-    D3 -- Yes --> D5["Extract Syllabus, Video Transcripts & Resources"]
-    D1 -->|"YouTube / Other Web"| D6["Extract Transcripts / Syllabi / API Content"]
-    D5 & D6 --> D7["Save curriculum.md & transcripts/ in Courses/"]
-
-    B -->|"Random/ (Isolated Documents, Audio)"| E["Channel 3: Random Ingestion"]
-    E --> E1{"File Modality"}
-    E1 -->|"PDF / DOCX / TXT"| E2["Document Parsing & Chunking"]
-    E2 --> E3["Structured Reference Indexing"]
-    E1 -->|"MP3 / WAV Audio"| E4["Speech-to-Text Pipeline (Whisper / Gemini Audio)"]
-    E4 --> E5["Generate Timestamped Transcript (.md / .json)"]
-    E5 --> E6["Save & Index Transcript in Random/"]
-```
-
-### 3.1 Channel 1: Books Ingestion (Two-Tier Deterministic Retrieval)
-- **Objective**: Ingest large reference books without dumping entire PDFs into context, ensuring zero context bloat and page-accurate citations.
-- **Directory Layout**: Separates raw PDFs (`raw_books/` or `<short_slug>/`), pre-computed outlines (`indices/toc_book<N>.json` and `indices/table_of_contents.md`), and extraction CLI (`scripts/query_book.py`).
-- **Surgical Extraction CLI (`query_book.py` via `pypdf`)**:
-  - UTF-8 safe console output on Windows.
-  - **Page Range Slicing (`extract`)**: Extracts only the exact `--start` to `--end` page interval tagged with `--- [Page X] ---`.
-  - **Keyword Proximity Search (`search`)**: Scans pages case-insensitively and returns `±150`-character snippets with exact page numbers.
-  ```bash
-  python scripts/query_book.py extract --book 1 --start 45 --end 50 --output snippet.txt
-  python scripts/query_book.py search --book 1 --query "consistent hashing" --limit 5
-  ```
-- **Operating Protocol**: Always check `table_of_contents.md` or `toc_book.json` first, extract only the needed `2–5` page slice, and cite exact book/page numbers in the final notes.
-
-### 3.2 Channel 2: Courses Ingestion (Browser Automation & Transcripts)
-- **Target Folder**: `Data_Ingestion/Courses/<Course_Title>/`
-- **Workflow**: Uses Playwright browser automation (pausing for user login if an authenticated session such as Udemy is required) to extract section headers, lecture names, video durations, and transcripts, saving `curriculum.md` and `transcripts/`.
-
-### 3.3 Channel 3: Random Ingestion (Isolated Documents & Audio Transcription)
-- **Target Folder**: `Data_Ingestion/Random/`
-- **Documents (`PDF`, `DOCX`, `TXT`, `MD`)**: Parsed and chunked as ad-hoc papers, blog posts, or cheat-sheets.
-- **Audio (`MP3`, `WAV`, `M4A`)**: Transcribed via **OpenAI Whisper** or **Gemini Multimodal Audio** into `<audio_filename>_transcript.md` (readable with speaker labels/timestamps) and `<audio_filename>_transcript.json` (segment-level offsets).
-
----
-
-## ⚙️ 4. Complete Scripts Reference (`engine/scripts/`)
-
-### 4.1 Ingestion, Watchers, Scaffolding & Auditors (`engine/scripts/`)
-
-| Script | What It Does |
+| File | Applies to |
 |---|---|
-| [`watch_books_inbox.py`](engine/scripts/watch_books_inbox.py) | Watches `Ingestion/Random/` for newly dropped files (`--check --json` or `--watch --gui`) and triggers topic selection. |
-| [`watch_github_autopush.py`](engine/scripts/watch_github_autopush.py) | Dual-agent (`Claude` + `Antigravity`) background watcher that polls changes (`5s`), auto-commits after `15s` quiet, pulls with `--rebase --autostash` every `60s`, and pushes to `origin/main` (Rule 91). |
-| [`start_watchers.ps1`](engine/scripts/start_watchers.ps1) | Silently launches both `watch_universal_rules.py` and `watch_github_autopush.py` in the background (wired to Windows Startup). |
-| [`route_books.py`](engine/scripts/route_books.py) | Moves selected items from `Ingestion/Random/` into `topics/**/Data_Ingestion/<Channel>/<slug>/` with clean naming. |
-| [`scaffold_engine.py`](engine/scripts/scaffold_engine.py) | Automatically scaffolds new query subfolders and `topics/` leaf directories. |
-| [`audit_rendering.py`](engine/scripts/audit_rendering.py) | Single-pass validator checking local Markdown files for code fences, Mermaid syntax, raw `$` signs, and valid image paths. |
-| [`suggest_commit_msg.py`](engine/scripts/suggest_commit_msg.py) | Inspects `git status` and generates a clean Conventional Commit message suggestion for uncommitted changes. |
-| [`prepare_doc_for_sync.py`](engine/scripts/prepare_doc_for_sync.py) | Compiles vector diagrams and formats image dividers for clean document syncing. |
-| [`alex_xu_diagrams.py`](engine/scripts/alex_xu_diagrams.py) | Dedicated SVG + Playwright diagram engine cloning Alex Xu's *System Design Interview* visual style (teal User boxes, DNS globes, green servers, 3D DB/Cache/NoSQL cylinders, CDN clouds, Message Queues, dashed tiers, and step-numbered arrows at `2x` Retina DPI). |
-| [`create_diagram_script.py`](engine/scripts/create_diagram_script.py) | Dedicated Python script generator that scaffolds standalone `build_<topic>_diagrams.py` scripts pre-wired to `alex_xu_diagrams.py` (with `--preset starter` / `ch1_demo` and `--run`). |
+| [`chat/universal_rules.md`](chat/universal_rules.md) | Every subject |
+| [`chat/rules-system_design.md`](chat/rules-system_design.md) | System Design only |
 
-### 4.2 Book Extraction, Vector SVG & Legacy Catalog Tooling (`engine/scripts/`)
+A new rule for one subject goes in `chat/rules-<subject>.md`. Every rule belongs to one of seven categories:
 
-| Script | What It Does |
+![Rule categories](architecture/architecture%20image/rule_categories.png)
+
+No note is published without the rules gate. Read every rules file, then run:
+
+```bash
+python engine/scripts/watch_rules_gate.py check NOTE.docx --type concept
+```
+
+The other types are `catalog`, `case-study`, `project`, `overview`, `step` and `deck`. Publish only the file that passed.
+
+## Sources and ingestion
+
+| Source | How it is shared |
 |---|---|
-| [`extract_chapters.py`](engine/scripts/extract_chapters.py) | Parses all 40 chapters of *UML Diagramming: A Case Study Approach* into structured chapter data. |
-| [`extract_highres_book_images.py`](engine/scripts/extract_highres_book_images.py) | Extracts `2000px+` lossless raster figures from `uml-diagramming.pdf` with contrast and sharpness tuning. |
-| [`vectorize_book_images.py`](engine/scripts/vectorize_book_images.py) | Converts extracted book figures into Scalable Vector Graphics (`.svg`) organized by chapter using `vtracer`. |
-| [`remake_canonical_diagrams.py`](engine/scripts/remake_canonical_diagrams.py) | Rebuilds blurry source diagrams across all 40 UML chapters into crisp standalone vector SVGs. |
-| [`generate_chapter_markdowns.py`](engine/scripts/generate_chapter_markdowns.py) | Generates per-chapter `.md` files for all 40 UML chapters. |
-| [`refactor_rich_chapters.py`](engine/scripts/refactor_rich_chapters.py) | Upgrades the 40 UML chapter manuals with richer architectural explanations. |
-| [`refactor_uml_chapters.py`](engine/scripts/refactor_uml_chapters.py) | Refactors UML chapter Markdown files and restores original problem statements cleanly. |
-| [`generate_deep_patterns_catalog.py`](engine/scripts/generate_deep_patterns_catalog.py) | Legacy generator for the deep architectural patterns catalog (`Archived/`). |
-| [`generate_graphical_patterns_catalog.py`](engine/scripts/generate_graphical_patterns_catalog.py) | Converts legacy patterns catalog diagrams to graphical Mermaid flowcharts. |
-| [`generate_polished_patterns_catalog.py`](engine/scripts/generate_polished_patterns_catalog.py) | Polishes diagram aspect ratios, dividers, and headings in the legacy patterns catalog. |
-| [`render_all_catalog_diagrams.py`](engine/scripts/render_all_catalog_diagrams.py) | Renders Mermaid catalog diagrams to PNGs via Playwright. |
+| Book | Google Drive link |
+| Course | Google Drive link |
+| Random (paper, article, image, audio) | A link, or a file in [`Ingestion/Random/`](Ingestion/Random/) |
 
-### 4.3 Google Docs Engine & Verification (`engine/scripts/gdocs_notes/`)
+Files dropped in `Ingestion/Random/` stay on the computer and are never committed.
 
-| Script / Group | What It Does |
+Links are kept in two places: [`Ingestion/source_index.csv`](Ingestion/source_index.csv) here, and a `Source Links` sheet per subject on Google Drive.
+
+```bash
+python engine/scripts/source_index.py add --type Book --subject S --name N --link URL
+python engine/scripts/source_index.py find WORDS
+python engine/scripts/source_index.py list
+```
+
+## Scripts
+
+![Script categories](architecture/architecture%20image/script_categories.png)
+
+Most scripts build one particular note or slide deck; a smaller core is reused. The full list, with what each one has hard-coded, is in the [script catalog](engine/SCRIPTS_CATALOG.md).
+
+## Watchers and sync
+
+On Windows, one command starts all six background watchers:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File engine\scripts\start_watchers.ps1
+```
+
+| Watcher | Job |
 |---|---|
-| [`note_engine.py`](engine/scripts/gdocs_notes/note_engine.py) | Core Google Docs batch writer: inserts 21-step notes in ascending serial order, enforces depth/plain-English gates, builds `698pt` tables, clears inherited shading bleed, and embeds diagrams. |
-| [`claude_icon_tiles.py`](engine/scripts/gdocs_notes/claude_icon_tiles.py) | Renders `2048px` Retina Icon-Tile diagrams and mathematical curve PNGs sized within `411x288pt`. |
-| [`doc_builder.py`](engine/scripts/gdocs_notes/doc_builder.py) | Low-level `GdocsOpBuilder` helper for constructing `gdocs mutate batch` operations and bold/bullet ranges. |
-| [`audit_universal.py`](engine/scripts/gdocs_notes/audit_universal.py) | 4-layer Google Docs auditor (`--tab`, `--all-tabs`, `--fix`) checking order, diagrams, tables, images, shading bleed, citations, grammar, and `#heading=` links. |
-| [`html_depth_gate.py`](engine/scripts/gdocs_notes/html_depth_gate.py) | Automated Rule 68 & Rule 70 depth/citation/spelling gate that blocks (`exit 1`) any generated 22-step HTML note before Google Docs paste if any section is too short. |
-| [`gdocs_manifest.py`](engine/scripts/gdocs_notes/gdocs_manifest.py) | Maintains `gdocs_manifest.json` (`--summary`, `--seed`, `--refresh`) and `modifiedTime` smart cache for `< 0.1s` Google Docs lookups with zero redundant API calls. |
-| [`audit_all_tables_live.py`](engine/scripts/gdocs_notes/audit_all_tables_live.py) | Live-JSON diagnostic inspector for `698pt` table column/header checks. |
-| [`note_quality_gate.py`](engine/scripts/gdocs_notes/note_quality_gate.py) | Automated Pre-Flight (`22`-step Rule 93, upfront `In real life:` Rule 92, Rule 88) and Post-Publish (`500pt` Landscape images Rule 49, `648pt` tables, PDF `/MediaBox` `792x612` Landscape Rule 86) quality gate (Rule 94). |
-| [`publish_sdlc_22step.py`](engine/scripts/gdocs_notes/publish_sdlc_22step.py) & [`sdlc_22step_data.py`](engine/scripts/gdocs_notes/sdlc_22step_data.py) | Full 22-step publisher & content specs for all 7 SDLC tabs (`0.1`–`0.7`) in `Pages -> Landscape` with `11pt` body text, code boxes, `648pt` tables, and Alex Xu diagrams. |
-| [`fix_sdlc_landscape_and_images.py`](engine/scripts/gdocs_notes/fix_sdlc_landscape_and_images.py) | Enforces `792x612pt` Landscape setup and resizes/centers diagrams to the `500pt` Landscape standard (`480–520pt` wide × `<=285pt` high). |
-| [`append_api_overview_t0.py`](engine/scripts/gdocs_notes/append_api_overview_t0.py) | Appends the formatted API Overview study guide + `648pt` tables + Alex Xu diagrams to `t.0` while preserving existing content. |
-| `update_master_outline_{api,testing,sdlc}.py` | Updates `System Design — Master Outline & Document Directory` (`t.avot8g27g9t9`) rows and `#heading=` links for API, Testing (`1.14.1`–`1.14.8`), and SDLC (`1.1.1`–`1.1.7`). |
-| [`sync_written_to_outline_tabs.py`](engine/scripts/gdocs_notes/sync_written_to_outline_tabs.py) | Syncs `Written` statuses and clickable `#heading=` links back to `Outline.` and `2. HLD`, then refreshes [`System Design — Master Outline & Document Directory.docx`](System%20Design%20—%20Master%20Outline%20&%20Document%20Directory.docx). |
-| [`generate_gdocs_portal_docx.py`](engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py) | Fallback local `.docx` portal generator targeting [`System Design — Master Outline & Document Directory.docx`](System%20Design%20—%20Master%20Outline%20&%20Document%20Directory.docx). |
-| [`check_index_sync.py`](engine/scripts/gdocs_notes/check_index_sync.py) | Checks that every number in [`networking/order.json`](engine/scripts/gdocs_notes/networking/order.json) has one `Written` row, with a link for each note it holds, in [`System Design — Master Outline & Document Directory.docx`](System%20Design%20—%20Master%20Outline%20&%20Document%20Directory.docx), and refreshes that copy (Rule 90) from a Google Docs export of `1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`: automatic when a `gdocs` command is installed, otherwise `--export FILE`. |
-| [`reorder_hld_tabs.py`](engine/scripts/gdocs_notes/reorder_hld_tabs.py) | Relocates out-of-order HLD notes into strict ascending catalog order and re-syncs links. |
-| [`add_hld_root_relationship_map.py`](engine/scripts/gdocs_notes/add_hld_root_relationship_map.py) & [`replace_claude_relationship_graphs.py`](engine/scripts/gdocs_notes/replace_claude_relationship_graphs.py) | Renders and embeds 3-layer relationship flowcharts in `2. HLD` and across pillar tabs. |
-| [`add_ds_attributes_from_pdf.py`](engine/scripts/gdocs_notes/add_ds_attributes_from_pdf.py) | Adds the 8 Core Distributed System Attributes table, read/write trade-offs, and topic `1.11` to `Distributed Systems`. |
-| [`fix_inherited_navy_shading.py`](engine/scripts/gdocs_notes/fix_inherited_navy_shading.py) & [`fix_hld_pillar_heading_numbers.py`](engine/scripts/gdocs_notes/fix_hld_pillar_heading_numbers.py) | Surgical repair scripts for clearing inherited navy shading and aligning `2.1.`–`2.9.` pillar headings. |
-| `topic_*.py`, `build_*_diagrams.py`, `write_*.py`, `apply_*.py`, `expand_*.py`, `verify_*.py` | Per-topic content builders, diagram generators, formatting polishers, and verification scripts for authored Google Docs notes. |
+| `watch_github_autopush.py` | Commits changes once they settle, pulls and pushes |
+| `watch_universal_rules.py` | Keeps the rules files and chat log in sync |
+| `watch_rules_gate.py` | Enforces the rules gate |
+| `watch_diagram_store.py` | Keeps the store of diagram designs and icons |
+| `watch_diagram_overlap.py` | Checks diagrams for overlaps |
+| `watch_agent_activity.py` | Records what each agent changes |
 
-### 4.4 How Fast Google Docs Inspection Works (`gdocs_manifest.json`)
+## Working with several agents
 
-Instead of downloading and parsing `50–90 KB` of raw Google Docs JSON from scratch on every check:
-1. **Local Structural Index (`gdocs_manifest.json`)**: Every live dump in `note_engine.py` automatically updates `gdocs_manifest.json` with a compact `~3 KB` map of all tabs, topic headings, `headingId`s, character ranges (`startIndex..endIndex`), step counts, and word counts.
-2. **Instant `--summary` Lookup (`< 0.1s`)**: Running `python engine/scripts/gdocs_notes/gdocs_manifest.py --summary` prints a 1-line-per-topic map across the entire Google Doc with `0` API calls and minimal tokens.
-3. **`modifiedTime` Smart Cache**: `smart_dump_tab()` checks Google Drive's `modifiedTime` first; if the document has not changed since the last cached dump, `audit_universal.py` reuses the cached JSON instead of waiting on `gdocs readonly dump-body` and API rate-limit retries.
+Claude Code and Google Antigravity both work in this repository and read the same [`AGENTS.md`](AGENTS.md). Before editing, pull:
 
----
+```bash
+git pull --rebase --autostash origin main
+```
 
-## 🗄️ Database Management System
+Agents without hooks read and announce activity themselves:
 
-The former `Database-Management-System` repository is archived here in its original folder layout, with its full commit history.
+```bash
+python engine/scripts/watch_agent_activity.py inbox --agent YOURNAME
+python engine/scripts/watch_agent_activity.py say --agent YOURNAME "writing note 0.4.3"
+```
 
-| What | Where |
-| :--- | :--- |
-| Project overview | [`Database_Management_System.md`](Archived/Database-Management-System/Database_Management_System.md) |
-| SQL course and database engineering course | [`Skills_Input/udemy/`](Archived/Database-Management-System/Skills_Input/udemy/) |
-| Query manuals, question bank and course outlines | [`Skills_Output/`](Archived/Database-Management-System/Skills_Output/) |
-| Agent skills and search scripts | [`.agent/skills/`](Archived/Database-Management-System/.agent/skills/) |
+## Setting up
 
----
+You need Git, Python 3 and Windows for the watchers. The diagram scripts also need Playwright. Publishing needs access to the author's Google Drive, so those scripts will not run as they are for anyone else.
 
-## 🧭 5. Quick Navigation
+## Archive
 
-- **Local Master Outline Mirror**: [`System Design — Master Outline & Document Directory.docx`](System%20Design%20—%20Master%20Outline%20&%20Document%20Directory.docx)
-- **Shared Dual-Agent Sync Guide**: [`CLAUDE.md`](CLAUDE.md)
-- **Project Architecture Specs**: [`architecture/architecture.md`](architecture/architecture.md)
-- **Vector & Animation Guide**: [`architecture/diagram_style_guide.md`](architecture/diagram_style_guide.md)
+[`Archived/`](Archived/) keeps the earlier Markdown notes. It also holds the former [Database Management System](Archived/Database-Management-System/Database_Management_System.md) project, with its commit history.
+
+## Copyright
+
+The architecture diagrams are © 2026 AkmKawser.
+
+## More
+
+- [Project architecture](architecture/architecture.md)
+- [Folder structure](architecture/folderstructure.md)
+- [Diagram style guide](architecture/diagram_style_guide.md)
