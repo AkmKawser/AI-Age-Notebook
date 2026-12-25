@@ -6990,3 +6990,8 @@ User asked (in Bengali) to rename the GitHub repo and push all new files. Checke
 
 The user ran the rename script. The folder is now AI-Age-Notebook with a link at the old System-Design path, local paths are updated, the six watchers run from the new folder, the rules gate reports 128 rules with none unchecked, and GitHub matches the local copy.
 
+
+## 2026-12-25 - Does every change sync to GitHub?
+
+Yes for files inside AI-Age-Notebook while the auto-push watcher runs. Ignored files (Ingestion/Random, .agents_live, Python caches) stay local, and the repository is public.
+
