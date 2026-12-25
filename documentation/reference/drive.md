@@ -2,314 +2,1066 @@
 
 Written by `engine/scripts/watch_documentation.py`; do not edit.
 
-**Not watching Drive yet.** The Drive folder is not on this computer. Add the account that owns it in Google Drive for desktop; the watcher then lists every folder and file by itself. Until then this page shows what the Master Index records.
+Source: live listing of the Drive folder.
 
-## Documents recorded in the Master Index
+## `The Notebook/`
 
-| # | Folder | Document | Purpose | Status | Added on |
-|---|---|---|---|---|---|
-| 1.0.0 | 1. Fundamentals / Data | 0.0 Data - Overview | Overview note | Written | 2026-12-20 00:34 |
-| 1.0a | 1. Fundamentals / Data | 0.1 Data Flow & Storage Mental Model | Concept note | Written | Before 2026-12-19 02:33 |
-| 1.0b | 1. Fundamentals / Data | 0.2 Data Serialization, Encoding & Compression | Concept note | Written | 2026-12-20 00:28 |
-| 1.7.0 | 1. Fundamentals / Operating Systems | 0.0 Operating Systems - Overview | Overview note | Written | 2026-12-20 00:34 |
-| 1.7.1 | 1. Fundamentals / Operating Systems | 0.1 What Is a Server? (Hardware, OS Kernel, Ports & Request Lifecycle) | Concept note | Written | Before 2026-12-19 02:33 |
-| 1.7.2 | 1. Fundamentals / Operating Systems | 0.2 Processes, Threads, Context Switching & CPU Scheduling (fork & Copy-on-Write) | Concept note | Planned | Before 2026-12-19 02:33 |
-| 1.7.3 | 1. Fundamentals / Operating Systems | 0.3 Virtual Memory, Page Cache & Zero-Copy I/O (Page Tables & TLB) | Concept note | Planned | Before 2026-12-19 02:33 |
-| 1.7.4 | 1. Fundamentals / Operating Systems | 0.4 Concurrency, Locks, Mutexes & Deadlocks | Concept note | Planned | Before 2026-12-19 02:33 |
-| 1.7.5 | 1. Fundamentals / Operating Systems | 0.5 Blocking vs. Non-Blocking I/O, epoll & Event Loops | Concept note | Planned | Before 2026-12-19 02:33 |
-| 1.7.6 | 1. Fundamentals / Operating Systems | 0.6 Thread Pools, Async Workers & Server Capacity Limits | Concept note | Planned | Before 2026-12-19 02:33 |
-| 1.7.7 | 1. Fundamentals / Operating Systems | 0.7 Backend Socket Execution Patterns (Listener, Acceptor, Reader & Socket Sharding) | Concept note | Planned | 2026-12-19 17:51 |
-| 1.7.8 | 1. Fundamentals / Operating Systems | 0.8 Hardware Threads, Multiprocessing & IO-Bound vs. CPU-Bound (asyncio) | Concept note | Planned | 2026-12-20 04:02 |
-| 1.7.9 | 1. Fundamentals / Operating Systems | 0.9 Why an OS: Kernel, User Mode, System Calls & Drivers | Concept note | Planned | 2026-12-25 22:23 |
-| 1.7.10 | 1. Fundamentals / Operating Systems | 0.10 Anatomy of a Process: Code, Data, Stack & Heap | Concept note | Planned | 2026-12-25 22:23 |
-| 1.7.11 | 1. Fundamentals / Operating Systems | 0.11 Memory Hardware: SRAM, DRAM, DDR & DMA | Concept note | Planned | 2026-12-25 22:23 |
-| 1.7.12 | 1. Fundamentals / Operating Systems | 0.12 Inside the CPU: Registers, Caches, Instruction Cycle & Pipelining | Concept note | Planned | 2026-12-25 22:23 |
-| 1.7.13 | 1. Fundamentals / Operating Systems | 0.13 Storage & File Systems: HDD, SSD, Blocks & File I/O | Concept note | Planned | 2026-12-25 22:23 |
-| 1.7.14 | 1. Fundamentals / Operating Systems | 0.14 Compilers, Linkers & Executables | Concept note | Planned | 2026-12-25 22:23 |
-| 1.0b.0 | 1. Fundamentals / Networking | 0.0 Networking - Overview | Overview note | Written | 2026-12-20 00:34 |
-| 1.0.1 | 1. Fundamentals / Networking | 0.1 What Is a Network? Hosts, Client-Server, Peer-to-Peer, LAN and WAN | Concept note | Written | 2026-12-23 14:28 |
-| 1.0.2 | 1. Fundamentals / Networking | 0.2 Signals and Media: Bits, Copper, Fibre, Radio, Bandwidth and Latency | Concept note | Written | 2026-12-23 14:28 |
-| 1.0.3 | 1. Fundamentals / Networking | 0.3 Protocols and Standards: Message Rules and Packet Switching | Concept note | Written | 2026-12-23 14:28 |
-| 1.0.4 | 1. Fundamentals / Networking | 0.4 Layered Models: OSI, TCP/IP, Encapsulation and Headers | Concept note | Written | 2026-12-23 14:28 |
-| 1.0.5 | 1. Fundamentals / Networking | 0.5 Network Devices and Topologies | Concept note | Written | 2026-12-24 05:25 |
-| 1.0.6 | 1. Fundamentals / Networking | 0.6 Data Link Layer: Ethernet, MAC Addresses, Switching and VLANs | Concept note | Written | 2026-12-23 14:28 |
-| 1.0.7 | 1. Fundamentals / Networking | 0.7 Wireless and Mobile Networking: Wi-Fi, IoT, 4G and 5G | Concept note | Written | 2026-12-23 14:28 |
-| 1.0.8 | 1. Fundamentals / Networking | 0.8 IPv4 Addressing: Subnet Masks, CIDR and Subnetting | Concept note | Written | 2026-12-23 14:28 |
-| 1.0.9 | 1. Fundamentals / Networking | 0.9 The IP Packet: Header, TTL, Fragmentation and MTU | Concept note | Written | 2026-12-23 14:28 |
-| 1.0.10 | 1. Fundamentals / Networking | 0.10 IP Support Protocols: DHCP, ARP, ICMP, Ping and Traceroute | Concept note | Written | 2026-12-23 14:28 |
-| 1.0.11 | 1. Fundamentals / Networking | 0.11 NAT, Port Forwarding and Tunnels | Concept note | Written | 2026-12-24 07:00 |
-| 1.0.12 | 1. Fundamentals / Networking | 0.12 IPv6 | Concept note | Written | 2026-12-24 05:25 |
-| 1.0.13 | 1. Fundamentals / Networking | 0.13 Routing: Tables, OSPF, BGP and Autonomous Systems | Concept note | Written | 2026-12-24 05:25 |
-| 1.0.14 | 1. Fundamentals / Networking | 0.14 IP Multicast and IGMP | Concept note | Written | 2026-12-23 16:41 |
-| 1.0.15 | 1. Fundamentals / Networking | 0.15 TCP in Depth: Segment, Handshake, States and Ports | Concept note | Written | 2026-12-23 14:28 |
-| 1.0.16 | 1. Fundamentals / Networking | 0.16 TCP Reliability, Flow and Congestion Control | Concept note | Written | 2026-12-24 05:25 |
-| 1.0.17 | 1. Fundamentals / Networking | 0.17 Sockets: TCP and UDP Programming and Kernel Queues | Concept note | Written | 2026-12-24 07:00 |
-| 1.0.18 | 1. Fundamentals / Networking | 0.18 DNS: Resolution, Records, Caching and Security | Concept note | Written | 2026-12-24 07:00 |
-| 1.0.19 | 1. Fundamentals / Networking | 0.19 Application Protocols: HTTP, Mail, FTP, SSH, NTP and MQTT | Concept note | Written | 2026-12-23 14:28 |
-| 1.0.20 | 1. Fundamentals / Networking | 0.20 TLS, HTTPS, Keys and Certificates | Concept note | Written | Before 2026-12-19 02:33 |
-| 1.0.21 | 1. Fundamentals / Networking | 0.21 Real-Time and Streaming: Polling, SSE, WebSocket and gRPC | Concept note | Written | 2026-12-24 05:25 |
-| 1.0.22 | 1. Fundamentals / Networking | 0.22 WebRTC and VoIP | Concept note | Written | 2026-12-23 16:41 |
-| 1.0.23 | 1. Fundamentals / Networking | 0.23 Proxies, Load Balancing and Buffering | Concept note | Written | Before 2026-12-19 02:33 |
-| 1.0.24 | 1. Fundamentals / Networking | 0.24 CDNs, Anycast, Edge Networks and DDoS Protection | Concept note | Written | 2026-12-23 14:28 |
-| 1.0.25 | 1. Fundamentals / Networking | 0.25 Network High Availability: Link Aggregation, VRRP and BFD | Concept note | Written | 2026-12-24 05:25 |
-| 1.0.26 | 1. Fundamentals / Networking | 0.26 LAN Access Security: 802.1X, Port Security and ARP Inspection | Concept note | Written | 2026-12-24 05:25 |
-| 1.0.27 | 1. Fundamentals / Networking | 0.27 Network Security: Firewalls, VPN, Zero Trust and Database Access | Concept note | Written | 2026-12-24 07:00 |
-| 1.0.28 | 1. Fundamentals / Networking | 0.28 Network Performance and Tuning: Latency, Round Trips and QUIC | Concept note | Written | 2026-12-24 07:00 |
-| 1.0.29 | 1. Fundamentals / Networking | 0.29 Tools and Packet Analysis | Concept note | Written | 2026-12-24 07:00 |
-| 1.0.30 | 1. Fundamentals / Networking | 0.30 Troubleshooting and a Real Failure Case | Concept note | Written | 2026-12-24 07:00 |
-| 1.0.31 | 1. Fundamentals / Networking | 0.31 Virtual and Container Networking | Concept note | Written | 2026-12-24 05:25 |
-| 1.0.32 | 1. Fundamentals / Networking | 0.32 Cloud Networking: VPC, Subnets and Gateways | Concept note | Written | 2026-12-24 05:25 |
-| 1.0.33 | 1. Fundamentals / Networking | 0.33 Kernel Packet Path: NIC Queues, Zero-Copy, eBPF and XDP | Concept note | Written | 2026-12-23 14:28 |
-| 1.0.34 | 1. Fundamentals / Networking | 0.34 Data Centre and Carrier Networks | Concept note | Written | 2026-12-24 05:25 |
-| 1.0.35 | 1. Fundamentals / Networking | 0.35 Internet Scale: BGP Policy, Incidents and Global Load Balancing | Concept note | Written | 2026-12-23 14:28 |
-| 1.0.36 | 1. Fundamentals / Networking | 0.36 Beyond TCP in Data Centres: DCTCP, Homa and RDMA | Concept note | Written | 2026-12-24 05:25 |
-| 1.0.37 | 1. Fundamentals / Networking | 0.37 Network Automation, Observability and Capacity Planning | Concept note | Written | 2026-12-23 14:28 |
-| 1.0.38 | 1. Fundamentals / Networking | 0.38 Capstone: What Happens When You Click a Link | Concept note | Written | 2026-12-23 16:36 |
-| 1.5.0 | 1. Fundamentals / API | 0.0 API - Overview | Overview note | Written | 2026-12-20 00:34 |
-| 1.5.1 | 1. Fundamentals / API Overview & Communication Patterns | API Overview & Communication Patterns (Core Mental Model, Patterns & Transport) | Concept note | Written | Before 2026-12-19 02:33 |
-| 1.5.2 | 1. Fundamentals / API Overview & Communication Patterns | API Paradigms & Protocol Selection | Catalog note | Planned | Before 2026-12-19 02:33 |
-| 1.5.3 | 1. Fundamentals / API Overview & Communication Patterns | Rest API | Concept note | Migrated | Before 2026-12-19 02:33 |
-| 1.5.4 | 1. Fundamentals / API Overview & Communication Patterns | How to design api | Concept note | Migrated | Before 2026-12-19 02:33 |
-| 1.5.5 | 1. Fundamentals / API Overview & Communication Patterns | Edge Infrastructure, Gateway & Resiliency | Concept note | Planned | Before 2026-12-19 02:33 |
-| 1.5.6 | 1. Fundamentals / API Overview & Communication Patterns | Security, Governance & Observability | Concept note | Migrated | Before 2026-12-19 02:33 |
-| 1.5.7 | 1. Fundamentals / API | 0.6 Cookies, Cookie Attributes (HttpOnly, Secure, SameSite) & Session vs. Persistent Cookies | Concept note | Planned | 2026-12-20 04:02 |
-| 1.5.8 | 1. Fundamentals / API | 0.7 Middleware Pipelines, Request Ordering & OpenAPI / Swagger Specification | Concept note | Planned | 2026-12-20 04:02 |
-| 1.5.9 | 1. Fundamentals / API | 0.8 HATEOAS & When Not to Use REST | Concept note | Planned | 2026-12-20 04:02 |
-| 1.16 | 1. Fundamentals / API Collection | — | Catalog note | Migrated | Before 2026-12-19 02:33 |
-| 1.5b.0 | 1. Fundamentals / Backend Communication Design Patterns | 0.0 Backend Communication Design Patterns - Overview | Overview note | Doc Created | 2026-12-20 00:34 |
-| 1.5b.1 | 1. Fundamentals / Backend Communication Design Patterns | 0.1 Request–Response Pattern (Anatomy & Mechanics) | Concept note | Doc Created | 2026-12-19 17:29 |
-| 1.5b.2 | 1. Fundamentals / Backend Communication Design Patterns | 0.2 Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget) | Concept note | Doc Created | 2026-12-19 17:29 |
-| 1.5b.3 | 1. Fundamentals / Backend Communication Design Patterns | 0.3 Short Polling vs. Long Polling (The Hanging GET) | Concept note | Doc Created | 2026-12-19 17:29 |
-| 1.5b.4 | 1. Fundamentals / Backend Communication Design Patterns | 0.4 Push & WebSockets (Full-Duplex Bidirectional Streams) | Concept note | Doc Created | 2026-12-19 17:29 |
-| 1.5b.5 | 1. Fundamentals / Backend Communication Design Patterns | 0.5 Server-Sent Events (SSE — Unidirectional HTTP Push) | Concept note | Doc Created | 2026-12-19 17:29 |
-| 1.5b.6 | 1. Fundamentals / Backend Communication Design Patterns | 0.6 Webhooks (Reverse APIs & Outbound Event Callbacks) | Concept note | Doc Created | 2026-12-19 17:29 |
-| 1.5b.7 | 1. Fundamentals / Backend Communication Design Patterns | 0.7 Publish–Subscribe (Pub/Sub), Competing Consumers & Event Streaming | Concept note | Doc Created | 2026-12-19 17:29 |
-| 1.5b.8 | 1. Fundamentals / Backend Communication Design Patterns | 0.8 Multiplexing vs. Demultiplexing (HTTP/2 & Connection Pooling) | Concept note | Doc Created | 2026-12-19 17:29 |
-| 1.5b.9 | 1. Fundamentals / Backend Communication Design Patterns | 0.9 Stateful vs. Stateless Backends | Concept note | Doc Created | 2026-12-19 17:29 |
-| 1.5b.10 | 1. Fundamentals / Backend Communication Design Patterns | 0.10 Sidecar Pattern (Decoupled Infrastructure Proxy) | Concept note | Doc Created | 2026-12-19 17:29 |
-| 1.5b.11 | 1. Fundamentals / Backend Communication Design Patterns | 0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker) | Concept note | Doc Created | 2026-12-19 17:29 |
-| 1.8.0 | 1. Fundamentals / Database | 0.0 Database - Overview | Overview note | Doc Created | 2026-12-20 00:34 |
-| 1.8.1 | 1. Fundamentals / Database | 0.1 DBMS Foundations, Architecture, Schema, Data Types & OLTP vs. OLAP | Concept note | Doc Created | 2026-12-21 23:45 |
-| 1.8.2 | 1. Fundamentals / Database | 0.2 Data Modeling: Tabular vs. Dimensional & Warehousing | Concept note | Doc Created | 2026-12-21 23:45 |
-| 1.8.3 | 1. Fundamentals / Database | 0.3 ER & Enhanced ER (EER) Modeling | Concept note | Doc Created | 2026-12-21 23:45 |
-| 1.8.4 | 1. Fundamentals / Database | 0.4 Relational Model, Keys, Integrity & ER-to-Relational Mapping | Concept note | Doc Created | 2026-12-21 23:45 |
-| 1.8.5 | 1. Fundamentals / Database | 0.5 Functional Dependencies & Normalization (1NF–5NF) | Concept note | Doc Created | 2026-12-21 23:45 |
-| 1.8.6 | 1. Fundamentals / Database | 0.6 SQL Core: DDL, DML, DCL, TCL, DQL & Dialect Map | Catalog note | Doc Created | 2026-12-21 23:45 |
-| 1.8.7 | 1. Fundamentals / Database | 0.7 Querying Data: Execution Order, Filtering, Joins & Set Ops | Concept note | Doc Created | 2026-12-21 23:45 |
-| 1.8.8 | 1. Fundamentals / Database | 0.8 SQL Functions, Window Functions & Conditional Logic | Concept note | Doc Created | 2026-12-21 23:45 |
-| 1.8.9 | 1. Fundamentals / Database | 0.9 Subqueries, CTEs, Views, CTAS/Temp Tables, Procedures, Triggers & Cursors | Concept note | Doc Created | 2026-12-21 23:45 |
-| 1.8.10 | 1. Fundamentals / Database | 0.10 Relational Algebra & Relational Calculus | Concept note | Doc Created | 2026-12-21 23:45 |
-| 1.8.11 | 1. Fundamentals / Database | 0.11 Database Internals: Disk Storage, 8KB Pages & Row vs. Column | Concept note | Doc Created | 2026-12-21 23:45 |
-| 1.8.12 | 1. Fundamentals / Database | 0.12 Indexing, Hashing, B-Tree vs. B+Tree & Query Optimizer | Concept note | Doc Created | 2026-12-21 23:45 |
-| 1.8.13 | 1. Fundamentals / Database | 0.13 ACID Transactions, Concurrency Control & Isolation Levels | Concept note | Doc Created | 2026-12-21 23:45 |
-| 1.8.14 | 1. Fundamentals / Database | 0.14 Recovery, WAL, Redo/Undo Logs, Checkpoints & ARIES | Concept note | Doc Created | 2026-12-21 23:45 |
-| 1.8.15 | 1. Fundamentals / Database | 0.15 Database Engines: Postgres vs. MySQL & Process Architecture | Concept note | Doc Created | 2026-12-21 23:45 |
-| 1.8.16 | 1. Fundamentals / Database | 0.16 Database Security & Homomorphic Encryption | Concept note | Doc Created | 2026-12-21 23:45 |
-| 1.8.17 | 1. Fundamentals / Database | 0.17 Migrations, Seeding, ORMs & Practical SQL Lab | Catalog note | Doc Created | 2026-12-21 23:45 |
-| 1.8.18 | 1. Fundamentals / Database | 0.18 NoSQL Architecture & MongoDB Fundamentals | Catalog note | Doc Created | 2026-12-21 23:45 |
-| 1.8.19 | 1. Fundamentals / Database | 0.19 Connection Pooling, Read-Write Splitting & Query Caching | Concept note | Doc Created | 2026-12-21 23:45 |
-| 1.8.20 | 1. Fundamentals / Database | 0.20 High-Throughput Writes, Bulk Ops, Bloat (VACUUM) & Retention | Concept note | Doc Created | 2026-12-21 23:45 |
-| 1.8.21 | 1. Fundamentals / Database | 0.21 Table Partitioning, Scaling Ladder & Safe Online Changes | Concept note | Doc Created | 2026-12-21 23:45 |
-| 1.8.22 | 1. Fundamentals / Database | 0.22 NewSQL, Cloud-Native Disaggregated Storage & DB Observability | Concept note | Doc Created | 2026-12-21 23:45 |
-| 1.4.0 | 1. Fundamentals / Security and IAM | 0.0 Security and IAM - Overview | Overview note | Written | 2026-12-20 00:34 |
-| 1.4 | 1. Fundamentals / Security and IAM | 0.1 Authentication, Authorization & IAM | Concept note | Written | 2026-12-20 03:49 |
-| 1.4.1.1 | 1. Fundamentals / Security and IAM | 1.1 IAM basics | Concept note | Written | 2026-12-22 06:56 |
-| 1.4.1.2 | 1. Fundamentals / Security and IAM | 1.2 IdP, PEP and PDP | Concept note | Written | 2026-12-22 06:56 |
-| 1.4.1.3 | 1. Fundamentals / Security and IAM | 1.3 Workforce, Customer and Workload IAM | Concept note | Written | 2026-12-22 06:56 |
-| 1.4.2.1 | 1. Fundamentals / Security and IAM | 2.1 Identity proofing | Concept note | Written | 2026-12-22 06:56 |
-| 1.4.2.2 | 1. Fundamentals / Security and IAM | 2.2 Identification, authentication and authorization | Concept note | Written | 2026-12-22 06:56 |
-| 1.4.2.3 | 1. Fundamentals / Security and IAM | 2.3 The authentication factors | Concept note | Written | 2026-12-22 06:56 |
-| 1.4.2.4 | 1. Fundamentals / Security and IAM | 2.4 Password storage | Concept note | Written | 2026-12-22 06:56 |
-| 1.4.2.5 | 1. Fundamentals / Security and IAM | 2.5 Password policy and NIST 800-63B | Concept note | Written | 2026-12-22 06:56 |
-| 1.4.2.6 | 1. Fundamentals / Security and IAM | 2.6 Multi-factor authentication (MFA) | Concept note | Written | 2026-12-22 06:56 |
-| 1.4.2.7 | 1. Fundamentals / Security and IAM | 2.7 Passkeys (WebAuthn and FIDO2) | Concept note | Written | 2026-12-22 06:56 |
-| 1.4.2.8 | 1. Fundamentals / Security and IAM | 2.8 Account recovery | Concept note | Written | 2026-12-22 06:56 |
-| 1.4.2.9 | 1. Fundamentals / Security and IAM | 2.9 OS, SSH, Kerberos and database authentication | Concept note | Written | 2026-12-22 06:56 |
-| 1.4.2.10 | 1. Fundamentals / Security and IAM | 2.10 Mutual TLS (mTLS) | Concept note | Written | 2026-12-22 06:56 |
-| 1.4.3 | 1. Fundamentals / Security and IAM | 3. Sessions and tokens (Stateful, JWT, PASETO, Phantom Tokens, API Keys, HMAC) | Concept note | Planned | 2026-12-22 06:56 |
-| 1.4.4 | 1. Fundamentals / Security and IAM | 4. Federation and single sign-on (OAuth 2.0/2.1, PKCE, OIDC, SAML 2.0, SCIM 2.0) | Concept note | Planned | 2026-12-22 06:56 |
-| 1.4.5 | 1. Fundamentals / Security and IAM | 5. Authorization (ACL, RBAC, ABAC, ReBAC/Zanzibar, OPA/Cedar, Postgres RLS) | Concept note | Planned | 2026-12-22 06:56 |
-| 1.4.6 | 1. Fundamentals / Security and IAM | 6. Cryptography and secrets (Envelope Encryption, KMS/HSM, Vault, SPIFFE/SPIRE) | Concept note | Planned | 2026-12-22 06:56 |
-| 1.4.7 | 1. Fundamentals / Security and IAM | 7. Web and API attack defenses | Concept note | Planned | 2026-12-22 06:56 |
-| 1.4.8 | 1. Fundamentals / Security and IAM | 8. Cloud and infrastructure IAM | Concept note | Planned | 2026-12-22 06:56 |
-| 1.4.9 | 1. Fundamentals / Security and IAM | 9. Governance, detection and response | Concept note | Planned | 2026-12-22 06:56 |
-| 1.20.1 | 1. Fundamentals / Cybersecurity | 0.1 Security Principles: CIA Triad, Least Privilege, Defense in Depth & Secure by Design | Concept note | Planned | 2026-12-25 14:40 |
-| 1.20.2 | 1. Fundamentals / Cybersecurity | 0.2 Threat Modeling: STRIDE, Attack Surface & Trust Boundaries | Concept note | Planned | 2026-12-25 14:40 |
-| 1.20.3 | 1. Fundamentals / Cybersecurity | 0.3 Data Protection & Privacy: PII Classification, Encryption, Masking, Tokenization & GDPR | Concept note | Planned | 2026-12-25 14:40 |
-| 1.20.4 | 1. Fundamentals / Cybersecurity | 0.4 Audit Logging & Security Monitoring | Concept note | Planned | 2026-12-25 14:40 |
-| 1.20.5 | 1. Fundamentals / Cybersecurity | 0.5 Abuse, Fraud & Bot Prevention: Account Takeover, Credential Stuffing & Spam | Concept note | Planned | 2026-12-25 14:40 |
-| 1.20.6 | 1. Fundamentals / Cybersecurity | 0.6 Multi-Tenant Isolation & Sandboxing | Concept note | Planned | 2026-12-25 14:40 |
-| 1.20.7 | 1. Fundamentals / Cybersecurity | 0.7 Common Cyber Attacks & Malware: Ransomware, Trojans & Worms | Concept note | Planned | 2026-12-25 14:40 |
-| 1.20.8 | 1. Fundamentals / Cybersecurity | 0.8 Social Engineering & Phishing | Concept note | Planned | 2026-12-25 14:40 |
-| 1.20.9 | 1. Fundamentals / Cybersecurity | 0.9 Vulnerability Management: CVE, CVSS & Patching | Concept note | Planned | 2026-12-25 14:40 |
-| 1.20.10 | 1. Fundamentals / Cybersecurity | 0.10 Penetration Testing, Red Team & Blue Team | Concept note | Planned | 2026-12-25 14:40 |
-| 1.20.11 | 1. Fundamentals / Cybersecurity | 0.11 Intrusion Detection & Prevention: IDS, IPS & Honeypots | Concept note | Planned | 2026-12-25 14:40 |
-| 1.20.12 | 1. Fundamentals / Cybersecurity | 0.12 Endpoint Security: Antivirus & EDR | Concept note | Planned | 2026-12-25 14:40 |
-| 1.20.13 | 1. Fundamentals / Cybersecurity | 0.13 Incident Response & Digital Forensics | Concept note | Planned | 2026-12-25 14:40 |
-| 1.20.14 | 1. Fundamentals / Cybersecurity | 0.14 Security Standards & Compliance: ISO 27001, SOC 2 & PCI DSS | Concept note | Planned | 2026-12-25 14:40 |
-| 1.2.0 | 1. Fundamentals / Software Architecture & Principles | 0.0 Software Architecture & Principles - Overview | Overview note | Doc Created | 2026-12-20 00:34 |
-| 1.2.1 | 1. Fundamentals / Software Architecture and Modeling | 1. Architecture Styles | Catalog note | Migrated | Before 2026-12-19 02:33 |
-| 1.2.1.1 | 1. Fundamentals / Software Architecture and Modeling | Monolithic Architecture | Concept note | Planned | 2026-12-22 06:56 |
-| 1.2.1.2 | 1. Fundamentals / Software Architecture and Modeling | Layered / 3-Tier Architecture | Concept note | Planned | 2026-12-22 06:56 |
-| 1.2.1.3 | 1. Fundamentals / Software Architecture and Modeling | Microservices Architecture | Concept note | Planned | 2026-12-22 06:56 |
-| 1.2.1.4 | 1. Fundamentals / Software Architecture and Modeling | Event-Driven Architecture (EDA) | Concept note | Planned | 2026-12-22 06:56 |
-| 1.2.1.5 | 1. Fundamentals / Software Architecture and Modeling | Space-Based Architecture | Concept note | Planned | 2026-12-22 06:56 |
-| 1.2.1.6 | 1. Fundamentals / Software Architecture and Modeling | Service-Based Architecture | Concept note | Planned | 2026-12-22 06:56 |
-| 1.2.1.7 | 1. Fundamentals / Software Architecture and Modeling | Modular Monolith | Concept note | Planned | 2026-12-22 06:56 |
-| 1.2.2 | 1. Fundamentals / Software Architecture and Modeling | 2. Architecture Patterns | Catalog note | Migrated | Before 2026-12-19 02:33 |
-| 1.2.3 | 1. Fundamentals / Software Architecture and Modeling | 3. Architecture Modeling | Concept note | Migrated | Before 2026-12-19 02:33 |
-| 1.3.1 | 1. Fundamentals / Software Principles | a. Separation of concerns | Concept note | Migrated | Before 2026-12-19 02:33 |
-| 1.3.2 | 1. Fundamentals / Software Principles | b. Coupling and Cohesion | Concept note | Migrated | Before 2026-12-19 02:33 |
-| 1.6 | 1. Fundamentals / System Requirements & SLA Thinking | — | Concept note | Written | Before 2026-12-19 02:33 |
-| 1.6.0 | 1. Fundamentals / System Requirements | 0.0 System Requirements - Overview | Overview note | Written | 2026-12-21 22:28 |
-| 1.6.1 | 1. Fundamentals / System Requirements | 0.1 Requirements Elicitation, Scope & Stakeholder Discovery | Concept note | Written | 2026-12-21 22:28 |
-| 1.6.2 | 1. Fundamentals / System Requirements | 0.2 Functional Requirements (FR), User Stories & Acceptance Criteria (Gherkin) | Concept note | Written | 2026-12-21 22:28 |
-| 1.6.3 | 1. Fundamentals / System Requirements | 0.3 Non-Functional Requirements (NFR), Durability, Compliance & Constraints | Concept note | Written | 2026-12-21 22:28 |
-| 1.6.4 | 1. Fundamentals / System Requirements | 0.4 HLD vs. LLD Requirements & Production Template | Concept note | Written | 2026-12-21 22:28 |
-| 1.6.5 | 1. Fundamentals / System Requirements | 0.5 Product & Engineering Docs: BRD, PRD, SRS, RFCs & ADRs | Concept note | Written | 2026-12-21 22:28 |
-| 1.6.6 | 1. Fundamentals / System Requirements | 0.6 Visualizing Requirements (UML/C4) & Traceability (RTM) | Concept note | Written | 2026-12-21 22:28 |
-| 1.6.7 | 1. Fundamentals / System Requirements | 0.7 Technology Stack Selection | Catalog note | Written | 2026-12-22 06:56 |
-| 1.9.0 | 1. Fundamentals / Frameworks, Frontend & Tech Stack | 0.0 Frameworks, Frontend & Tech Stack - Overview | Overview note | Doc Created | 2026-12-20 00:34 |
-| 1.9 | 1. Fundamentals / Science of Backend Language Frameworks | — | Concept note | Doc Created | Before 2026-12-19 02:33 |
-| 1.9.1 | 1. Fundamentals / Science of Backend Language Frameworks | 0.1b Sync vs. Async Application Servers (Gunicorn vs. Uvicorn & Hybrid Workers) | Concept note | Planned | 2026-12-20 04:02 |
-| 1.10 | 1. Fundamentals / Frontend & Design System Fundamentals | — | Overview note | Doc Created | Before 2026-12-19 02:33 |
-| 1.10.1 | 1. Fundamentals / Frontend & Design System Fundamentals | 0.1 Design Tokens & Visual Primitives (Taxonomy, WCAG Contrast, Style Dictionary, CSS Vars) | Concept note | Planned | 2026-12-23 14:28 |
-| 1.10.2 | 1. Fundamentals / Frontend & Design System Fundamentals | 0.2 Component Architecture & Composition (Atomic Design, Props API, Headless, Compound) | Concept note | Planned | 2026-12-23 14:28 |
-| 1.10.3 | 1. Fundamentals / Frontend & Design System Fundamentals | 0.3 State Management & Data Flow (Local, Global Client & Server State / TanStack Query) | Concept note | Planned | 2026-12-23 14:28 |
-| 1.10.4 | 1. Fundamentals / Frontend & Design System Fundamentals | 0.4 Accessibility (a11y) & Usability Engineering (WCAG 2.1/2.2, ARIA, Focus, Screen Readers) | Concept note | Planned | 2026-12-23 14:28 |
-| 1.10.5 | 1. Fundamentals / Frontend & Design System Fundamentals | 0.5 Packaging, Governance & Tooling (Storybook, Chromatic, Turborepo, Bundling, SemVer) | Catalog note | Planned | 2026-12-23 14:28 |
-| 1.14.0 | 1. Fundamentals / Testing | 0.0 Testing - Overview | Overview note | Doc Created | 2026-12-20 00:34 |
-| 1.14.1 | 1. Fundamentals / Testing & Load Testing for Backend Systems | 0.1 Testing Pyramid, Test Doubles & Unit Testing | Concept note | Planned | 2026-12-19 02:51 |
-| 1.14.2 | 1. Fundamentals / Testing & Load Testing for Backend Systems | 0.2 Integration, Contract & API Testing (Testcontainers & Pact) | Concept note | Planned | 2026-12-19 02:51 |
-| 1.14.3 | 1. Fundamentals / Testing & Load Testing for Backend Systems | 0.3 End-to-End (E2E), Smoke & Regression Testing | Concept note | Planned | 2026-12-19 02:51 |
-| 1.14.4 | 1. Fundamentals / Testing & Load Testing for Backend Systems | 0.4 Load, Stress, Spike & Soak (Endurance) Testing | Concept note | Planned | 2026-12-19 02:51 |
-| 1.14.5 | 1. Fundamentals / Testing & Load Testing for Backend Systems | 0.5 Chaos Engineering & Fault Injection | Concept note | Planned | 2026-12-19 02:51 |
-| 1.14.6 | 1. Fundamentals / Testing & Load Testing for Backend Systems | 0.6 Production Testing: Canary, Shadow Traffic & Feature Flags | Concept note | Planned | 2026-12-19 02:51 |
-| 1.14.7 | 1. Fundamentals / Testing & Load Testing for Backend Systems | 0.7 Security, Fuzzing & Data Integrity Testing | Concept note | Planned | 2026-12-19 02:51 |
-| 1.14.8 | 1. Fundamentals / Testing & Load Testing for Backend Systems | 0.8 CI/CD Test Automation, Flakiness & Quality Gates | Concept note | Planned | 2026-12-19 02:51 |
-| 1.14.9 | 1. Fundamentals / Testing & Load Testing for Backend Systems | 0.9 Latency vs. Response Time, Why Averages Mislead & Tail Latency (p50/p95/p99) | Concept note | Planned | 2026-12-20 04:02 |
-| 1.1.0 | 1. Fundamentals / SDLC | 0.0 SDLC - Overview | Overview note | Written | 2026-12-20 00:34 |
-| 1.1.1 | 1. Fundamentals / SDLC | 0.1 SDLC Overview & Core Phases | Concept note | Written | 2026-12-19 03:05 |
-| 1.1.2 | 1. Fundamentals / SDLC | 0.2 SDLC Models & Methodologies (Waterfall, Agile, Scrum, Kanban, DevOps) | Concept note | Written | 2026-12-19 03:05 |
-| 1.12b.0 | 1. Fundamentals / 12. CI/CD & Deployment | 0.0 CI/CD & Deployment - Overview | Overview note | Written | 2026-12-20 20:11 |
-| 1.12b.1 | 1. Fundamentals / 12. CI/CD & Deployment | 0.1 Version Control, Git Workflows & Code Review | Concept note | Written | 2026-12-20 20:11 |
-| 1.12b.2 | 1. Fundamentals / 12. CI/CD & Deployment | 0.2 CI Pipelines & Build Automation | Concept note | Written | 2026-12-20 20:11 |
-| 1.12b.3 | 1. Fundamentals / 12. CI/CD & Deployment | 0.3 CD & Deployment Strategies | Concept note | Written | 2026-12-20 20:11 |
-| 1.12b.4 | 1. Fundamentals / 12. CI/CD & Deployment | 0.4 Environments, Config & Release Governance | Concept note | Written | 2026-12-20 20:11 |
-| 1.13b.0 | 1. Fundamentals / 13. DevOps & SRE | 0.0 DevOps & SRE - Overview | Overview note | Written | 2026-12-20 20:11 |
-| 1.13b.1 | 1. Fundamentals / 13. DevOps & SRE | 0.1 DevOps Foundations, Linux & Automation Scripting | Concept note | Doc Created | 2026-12-20 20:11 |
-| 1.13b.2 | 1. Fundamentals / 13. DevOps & SRE | 0.2 Infrastructure as Code & Configuration Management | Concept note | Doc Created | 2026-12-20 20:11 |
-| 1.13b.3 | 1. Fundamentals / 13. DevOps & SRE | 0.3 DevSecOps, Secrets & Supply Chain Security | Concept note | Doc Created | 2026-12-20 20:11 |
-| 1.13b.4 | 1. Fundamentals / 13. DevOps & SRE | 0.4 Observability, Monitoring, Incidents & Postmortems | Concept note | Doc Created | 2026-12-20 20:11 |
-| 1.12.0 | 1. Fundamentals / Cloud Computing | 0.0 Cloud Computing - Overview | Overview note | Doc Created | 2026-12-20 00:34 |
-| 1.12.1 | 1. Fundamentals / Cloud Computing: Linux, Containers & Cloud Basics | 0.1 Linux for Backend Engineers | Concept note | Planned | 2026-12-19 02:51 |
-| 1.12.2 | 1. Fundamentals / Cloud Computing: Linux, Containers & Cloud Basics | 0.2 Virtual Machines vs. Containers | Concept note | Planned | 2026-12-19 02:51 |
-| 1.12.3 | 1. Fundamentals / Cloud Computing: Linux, Containers & Cloud Basics | 0.3 Cloud Models & the Shared Responsibility Model | Concept note | Planned | 2026-12-19 02:51 |
-| 1.12.4 | 1. Fundamentals / Cloud Computing: Linux, Containers & Cloud Basics | 0.4 Cloud Compute Choices (VMs, Containers & Serverless) | Catalog note | Planned | 2026-12-19 02:51 |
-| 1.15.1 | 1. Fundamentals / Cloud Computing: Cloud Fundamentals, IaC & FinOps | 0.1 Cloud Networking: VPCs, Subnets & Gateways | Concept note | Planned | 2026-12-19 02:51 |
-| 1.15.2 | 1. Fundamentals / Cloud Computing: Cloud Fundamentals, IaC & FinOps | 0.2 Cloud Storage & Managed Data Services | Catalog note | Planned | 2026-12-19 02:51 |
-| 1.15.3 | 1. Fundamentals / Cloud Computing: Cloud Fundamentals, IaC & FinOps | 0.3 Cloud IAM, Secrets & Encryption | Concept note | Planned | 2026-12-19 02:51 |
-| 1.15.4 | 1. Fundamentals / Cloud Computing: Cloud Fundamentals, IaC & FinOps | 0.4 Serverless & Event-Driven on the Cloud | Concept note | Planned | 2026-12-19 02:51 |
-| 1.15.5 | 1. Fundamentals / Cloud Computing: Cloud Fundamentals, IaC & FinOps | 0.5 Infrastructure as Code & GitOps (Terraform, CloudFormation & Pulumi) | Concept note | Planned | 2026-12-19 02:51 |
-| 1.15.6 | 1. Fundamentals / Cloud Computing: Cloud Fundamentals, IaC & FinOps | 0.6 CI/CD & Deployment Strategies on the Cloud | Concept note | Planned | 2026-12-19 02:51 |
-| 1.15.7 | 1. Fundamentals / Cloud Computing: Cloud Fundamentals, IaC & FinOps | 0.7 Reliability & Disaster Recovery on the Cloud | Concept note | Planned | 2026-12-19 02:51 |
-| 1.15.8 | 1. Fundamentals / Cloud Computing: Cloud Fundamentals, IaC & FinOps | 0.8 FinOps: Cloud Pricing, Cost Control & Capacity | Concept note | Planned | 2026-12-19 02:51 |
-| 1.15.9 | 1. Fundamentals / Cloud Computing: Cloud Fundamentals, IaC & FinOps | 0.9 Cloud Security Posture, Network Defense & Compliance | Concept note | Planned | 2026-12-19 02:51 |
-| 1.15.10 | 1. Fundamentals / Cloud Computing: Cloud Fundamentals, IaC & FinOps | 0.10 Cloud Migration, Multi-Cloud & Vendor Lock-In | Concept note | Planned | 2026-12-19 02:51 |
-| 1.15.11 | 1. Fundamentals / Cloud Computing: Cloud Fundamentals, IaC & FinOps | 0.5 Domain, DNS & Web Hosting | Catalog note | Written | 2026-12-20 19:51 |
-| 1.18.1 | 1. Fundamentals / Cloud Computing: Containers & Orchestration (Docker, Kubernetes & Tools) | 0.1 Docker in Practice | Concept note | Planned | 2026-12-19 02:51 |
-| 1.18.2 | 1. Fundamentals / Cloud Computing: Containers & Orchestration (Docker, Kubernetes & Tools) | 0.2 Docker Compose & Local Multi-Service Environments | Concept note | Planned | 2026-12-19 02:51 |
-| 1.18.3 | 1. Fundamentals / Cloud Computing: Containers & Orchestration (Docker, Kubernetes & Tools) | 0.3 Kubernetes Core Objects (Pods, Deployments, Services & Ingress) | Concept note | Planned | 2026-12-19 02:51 |
-| 1.18.4 | 1. Fundamentals / Cloud Computing: Containers & Orchestration (Docker, Kubernetes & Tools) | 0.4 Kubernetes Scheduling, Scaling & Self-Healing | Concept note | Planned | 2026-12-19 02:51 |
-| 1.18.5 | 1. Fundamentals / Cloud Computing: Containers & Orchestration (Docker, Kubernetes & Tools) | 0.5 Kubernetes Networking & Storage | Concept note | Planned | 2026-12-19 02:51 |
-| 1.18.6 | 1. Fundamentals / Cloud Computing: Containers & Orchestration (Docker, Kubernetes & Tools) | 0.6 Kubernetes Security & Operations | Concept note | Planned | 2026-12-19 02:51 |
-| 1.18.7 | 1. Fundamentals / Cloud Computing: Containers & Orchestration (Docker, Kubernetes & Tools) | 0.7 Packaging & GitOps Tooling (Helm, Kustomize, Argo CD & Flux) | Catalog note | Planned | 2026-12-19 02:51 |
-| 1.18.8 | 1. Fundamentals / Cloud Computing: Containers & Orchestration (Docker, Kubernetes & Tools) | 0.8 Orchestration Alternatives (Docker Swarm, Nomad, ECS, Fargate & Cloud Run) | Catalog note | Planned | 2026-12-19 02:51 |
-| 1.18.9 | 1. Fundamentals / Cloud Computing: Containers & Orchestration (Docker, Kubernetes & Tools) | 0.9 Service Mesh & Sidecars (Envoy, Istio & Linkerd) | Catalog note | Planned | 2026-12-19 02:51 |
-| 1.18.10 | 1. Fundamentals / Cloud Computing: Containers & Orchestration (Docker, Kubernetes & Tools) | 0.10 Workflow, Batch & Job Orchestration (Argo Workflows, Airflow, Temporal & Step Functions) | Catalog note | Planned | 2026-12-19 02:51 |
-| 1.19.1 | 1. Fundamentals / Cloud Computing: AWS Core Services & Cloud Provider Map | 0.1 AWS Global Infrastructure & Account Structure | Catalog note | Planned | 2026-12-19 02:51 |
-| 1.19.2 | 1. Fundamentals / Cloud Computing: AWS Core Services & Cloud Provider Map | 0.2 AWS Compute (EC2, Auto Scaling, Lambda, ECS, EKS & Fargate) | Catalog note | Planned | 2026-12-19 02:51 |
-| 1.19.3 | 1. Fundamentals / Cloud Computing: AWS Core Services & Cloud Provider Map | 0.3 AWS Networking & Delivery (VPC, ELB, Route 53, CloudFront & API Gateway) | Catalog note | Planned | 2026-12-19 02:51 |
-| 1.19.4 | 1. Fundamentals / Cloud Computing: AWS Core Services & Cloud Provider Map | 0.4 AWS Storage & Databases (S3, EBS, EFS, RDS, Aurora, DynamoDB & ElastiCache) | Catalog note | Planned | 2026-12-19 02:51 |
-| 1.19.5 | 1. Fundamentals / Cloud Computing: AWS Core Services & Cloud Provider Map | 0.5 AWS Messaging & Integration (SQS, SNS, EventBridge, Kinesis & MSK) | Catalog note | Planned | 2026-12-19 02:51 |
-| 1.19.6 | 1. Fundamentals / Cloud Computing: AWS Core Services & Cloud Provider Map | 0.6 AWS Security & Identity (IAM, KMS, Secrets Manager, Cognito, WAF & Shield) | Catalog note | Planned | 2026-12-19 02:51 |
-| 1.19.7 | 1. Fundamentals / Cloud Computing: AWS Core Services & Cloud Provider Map | 0.7 AWS Operations & Observability (CloudWatch, X-Ray, CloudTrail & Systems Manager) | Catalog note | Planned | 2026-12-19 02:51 |
-| 1.19.8 | 1. Fundamentals / Cloud Computing: AWS Core Services & Cloud Provider Map | 0.8 AWS Cost, Well-Architected Framework & Reference Architectures | Catalog note | Planned | 2026-12-19 02:51 |
-| 1.19.9 | 1. Fundamentals / Cloud Computing: AWS Core Services & Cloud Provider Map | 0.9 AWS vs. GCP vs. Azure Service Map | Catalog note | Planned | 2026-12-19 02:51 |
-| 2.0a | 2. High-Level Design (HLD) / Architecture (Chapter 1 Buildup) | Stages 1 through 9 Iterative System Design Buildup | Concept note | Migrated | Before 2026-12-19 02:33 |
-| 2.0b | 2. High-Level Design (HLD) / 0.0 HLD - Overview | 9-Pillar HLD Roadmap & Relationship Map | Concept note | Written | Before 2026-12-19 02:33 |
-| 2.1.1 | 2. High-Level Design (HLD) / 2.1 Distributed Systems Foundations | 1.1 What is a Distributed System? | Concept note | Written | Before 2026-12-19 02:33 |
-| 2.1.2 | 2. High-Level Design (HLD) / 2.1 Distributed Systems Foundations | 1.2 Vertical vs. Horizontal Scaling (Amdahl's & USL) | Concept note | Written | Before 2026-12-19 02:33 |
-| 2.1.3 | 2. High-Level Design (HLD) / 2.1 Distributed Systems Foundations | 1.3 Latency, Throughput & Tail Latency (p50/p95/p99) | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.1.4 | 2. High-Level Design (HLD) / 2.1 Distributed Systems Foundations | 1.4 Back-of-the-Envelope Capacity Math | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.1.5 | 2. High-Level Design (HLD) / 2.1 Distributed Systems Foundations | 1.5 Availability Math (99.9% to 99.999%) & RPO/RTO | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.1.6 | 2. High-Level Design (HLD) / 2.1 Distributed Systems Foundations | 1.6 CAP & PACELC Theorems | Concept note | Written | Before 2026-12-19 02:33 |
-| 2.1.7 | 2. High-Level Design (HLD) / 2.1 Distributed Systems Foundations | 1.7 Consistency Models (Strong, Causal, Eventual) | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.1.8 | 2. High-Level Design (HLD) / 2.1 Distributed Systems Foundations | 1.8 Time, Clocks & Ordering (NTP, Lamport, Vector, TrueTime) | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.1.9 | 2. High-Level Design (HLD) / 2.1 Distributed Systems Foundations | 1.9 Quorums, Split-Brain & Fencing Tokens | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.1.10 | 2. High-Level Design (HLD) / 2.1 Distributed Systems Foundations | 1.10 Consensus & Coordination (Raft, Paxos, ZAB, BFT vs. CFT) | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.1.11 | 2. High-Level Design (HLD) / 2.1 Distributed Systems Foundations | 1.11 Distributed Pitfalls: Process Pauses (GC/VM) & The Dual Write Problem | Concept note | Planned | 2026-12-20 04:02 |
-| 2.1.12 | 2. High-Level Design (HLD) / 2.1 Distributed Systems Foundations | 1.12 Replication Modes & Lag (Semi-Sync, Read-Your-Writes, Monotonic Reads, LWW) | Concept note | Planned | 2026-12-20 04:02 |
-| 2.1.13 | 2. High-Level Design (HLD) / 2.1 Distributed Systems Foundations | 1.13 CRDTs (PN-Counter, OR-Set, Text CRDT) & Collaborative State | Concept note | Planned | 2026-12-20 04:02 |
-| 2.1.14 | 2. High-Level Design (HLD) / 2.1 Distributed Systems Foundations | 1.14 Sloppy Quorums, Hinted Handoff & Partitioning Hot Spots / Rebalancing | Concept note | Planned | 2026-12-20 04:02 |
-| 2.2.1 | 2. High-Level Design (HLD) / 2.2 Traffic Ingress, Edge & Load Balancing | 2.1 Global Traffic Routing (GeoDNS, Anycast, BGP) | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.2.2 | 2. High-Level Design (HLD) / 2.2 Traffic Ingress, Edge & Load Balancing | 2.2 CDNs & Edge Caching (PoPs, Origin Shield, DSA, Edge Workers) | Concept note | Written | Before 2026-12-19 02:33 |
-| 2.2.3 | 2. High-Level Design (HLD) / 2.2 Traffic Ingress, Edge & Load Balancing | 2.3 Layer 4 vs. Layer 7 Load Balancing & DSR | Concept note | Written | Before 2026-12-19 02:33 |
-| 2.2.4 | 2. High-Level Design (HLD) / 2.2 Traffic Ingress, Edge & Load Balancing | 2.4 Load-Balancing Algorithms & Consistent Hashing | Concept note | Written | Before 2026-12-19 02:33 |
-| 2.2.5 | 2. High-Level Design (HLD) / 2.2 Traffic Ingress, Edge & Load Balancing | 2.5 High Availability, Health Checks & Failover | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.2.6 | 2. High-Level Design (HLD) / 2.2 Traffic Ingress, Edge & Load Balancing | 2.6 API Gateways vs. Service Mesh Ingress | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.2.7 | 2. High-Level Design (HLD) / 2.2 Traffic Ingress, Edge & Load Balancing | 2.7 Distributed Rate Limiting & Load Shedding | Concept note | Written | Before 2026-12-19 02:33 |
-| 2.2.8 | 2. High-Level Design (HLD) / 2.2 Traffic Ingress, Edge & Load Balancing | 2.8 DDoS Protection, WAF & Bot Mitigation at the Edge | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.3.1 | 2. High-Level Design (HLD) / 2.3 Scaling Databases & Distributed Storage | 3.1 Choosing the Right Database (SQL vs. NoSQL Families) | Catalog note | Written | Before 2026-12-19 02:33 |
-| 2.3.2 | 2. High-Level Design (HLD) / 2.3 Scaling Databases & Distributed Storage | 3.2 Storage Engines: B+ Trees vs. LSM-Trees | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.3.3 | 2. High-Level Design (HLD) / 2.3 Scaling Databases & Distributed Storage | 3.3 Single-Leader & Multi-Leader Replication | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.3.4 | 2. High-Level Design (HLD) / 2.3 Scaling Databases & Distributed Storage | 3.4 Leaderless Replication (Dynamo-Style) | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.3.5 | 2. High-Level Design (HLD) / 2.3 Scaling Databases & Distributed Storage | 3.5 Partitioning / Sharding & Hot Keys | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.3.6 | 2. High-Level Design (HLD) / 2.3 Scaling Databases & Distributed Storage | 3.6 Scatter-Gather Queries & Distributed Pagination | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.3.7 | 2. High-Level Design (HLD) / 2.3 Scaling Databases & Distributed Storage | 3.7 Distributed Transactions (2PC / 3PC vs. Saga vs. Outbox + CDC) | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.3.8 | 2. High-Level Design (HLD) / 2.3 Scaling Databases & Distributed Storage | 3.8 Object Storage (S3) & Search Engines (Elasticsearch) | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.3.9 | 2. High-Level Design (HLD) / 2.3 Scaling Databases & Distributed Storage | 3.9 Zero-Downtime Schema Migrations & Live Backfills | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.3.10 | 2. High-Level Design (HLD) / 2.3 Scaling Databases & Distributed Storage | 3.10 Probabilistic Data Structures (Bloom Filters, HyperLogLog & Count-Min Sketch) | Concept note | Planned | 2026-12-20 02:05 |
-| 2.3.11 | 2. High-Level Design (HLD) / 2.3 Scaling Databases & Distributed Storage | 3.11 OLAP & Columnar Analytics Stores (ClickHouse, Druid & Parquet) | Concept note | Planned | 2026-12-20 02:05 |
-| 2.4.1 | 2. High-Level Design (HLD) / 2.4 Distributed Caching & Locking | 4.1 Multi-Tier Caching (Browser, CDN, Local, Redis) | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.4.2 | 2. High-Level Design (HLD) / 2.4 Distributed Caching & Locking | 4.2 Cache Read/Write Patterns & Eviction (LRU, LFU, SLRU, ARC) | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.4.3 | 2. High-Level Design (HLD) / 2.4 Distributed Caching & Locking | 4.3 Cache Failure Modes (Stampede, Penetration, Avalanche) | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.4.4 | 2. High-Level Design (HLD) / 2.4 Distributed Caching & Locking | 4.4 Cache Invalidation & Keeping Data Fresh | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.4.5 | 2. High-Level Design (HLD) / 2.4 Distributed Caching & Locking | 4.5 Distributed Locks (Redlock, etcd/ZooKeeper, Advisory Locks) | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.5.1 | 2. High-Level Design (HLD) / 2.5 Messaging, Queues & Stream Processing | 5.1 Task Queues (RabbitMQ / SQS) vs. Commit Logs (Kafka / Pulsar) | Catalog note | Planned | Before 2026-12-19 02:33 |
-| 2.5.2 | 2. High-Level Design (HLD) / 2.5 Messaging, Queues & Stream Processing | 5.2 Kafka Internals (Partitions, Consumer Groups, Zero-Copy) | Concept note | Written | Before 2026-12-19 02:33 |
-| 2.5.3 | 2. High-Level Design (HLD) / 2.5 Messaging, Queues & Stream Processing | 5.3 Delivery Guarantees (At-Most, At-Least, Exactly-Once) | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.5.4 | 2. High-Level Design (HLD) / 2.5 Messaging, Queues & Stream Processing | 5.4 Backpressure & Queue-Based Load Leveling | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.5.5 | 2. High-Level Design (HLD) / 2.5 Messaging, Queues & Stream Processing | 5.5 Real-Time Stream Processing (Flink, Windows, Watermarks) | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.5.6 | 2. High-Level Design (HLD) / 2.5 Messaging, Queues & Stream Processing | 5.6 Change Data Capture (CDC / Debezium) | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.5.7 | 2. High-Level Design (HLD) / 2.5 Messaging, Queues & Stream Processing | 5.7 Workflow Orchestration Engines (Temporal / Step Functions) | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.6.1 | 2. High-Level Design (HLD) / 2.6 Resilience & Fault Tolerance | 6.1 Failure Modes (Partial Failures, Cascading & Retry Storms) | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.6.2 | 2. High-Level Design (HLD) / 2.6 Resilience & Fault Tolerance | 6.2 Timeouts & Deadline Propagation | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.6.3 | 2. High-Level Design (HLD) / 2.6 Resilience & Fault Tolerance | 6.3 Retries with Exponential Backoff & Full Jitter | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.6.4 | 2. High-Level Design (HLD) / 2.6 Resilience & Fault Tolerance | 6.4 Circuit Breakers & Bulkheads | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.6.5 | 2. High-Level Design (HLD) / 2.6 Resilience & Fault Tolerance | 6.5 Graceful Degradation & Multi-Region Active-Active | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.6.6 | 2. High-Level Design (HLD) / 2.6 Resilience & Fault Tolerance | 6.6 Chaos Engineering & Disaster Recovery Drills | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.6.7 | 2. High-Level Design (HLD) / 2.6 Resilience & Fault Tolerance | 6.7 Cell-Based Architecture & Blast-Radius Isolation | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.7.1 | 2. High-Level Design (HLD) / 2.7 Observability, Deployment & Operations | 7.1 Metrics (Prometheus, Grafana, RED & USE Methods) | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.7.2 | 2. High-Level Design (HLD) / 2.7 Observability, Deployment & Operations | 7.2 Structured Logging & Correlation IDs | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.7.3 | 2. High-Level Design (HLD) / 2.7 Observability, Deployment & Operations | 7.3 Distributed Tracing (OpenTelemetry & Jaeger) | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.7.4 | 2. High-Level Design (HLD) / 2.7 Observability, Deployment & Operations | 7.4 SLIs, SLOs, Error Budgets & MTTD / MTTR | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.7.5 | 2. High-Level Design (HLD) / 2.7 Observability, Deployment & Operations | 7.5 Safe Deployments & Deep vs. Shallow Health Probes | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.7.6 | 2. High-Level Design (HLD) / 2.7 Observability, Deployment & Operations | 7.6 Autoscaling (HPA, Queue-Depth & Predictive Scaling) | Concept note | Planned | Before 2026-12-19 02:33 |
-| 2.8.1 | 2. High-Level Design (HLD) / 2.8 Real-World HLD Case Studies | 8.1 URL Shortener (TinyURL / Bitly) | Case Study note | Planned | Before 2026-12-19 02:33 |
-| 2.8.2 | 2. High-Level Design (HLD) / 2.8 Real-World HLD Case Studies | 8.2 Distributed Unique ID Generator (Snowflake / UUIDv7) | Case Study note | Planned | Before 2026-12-19 02:33 |
-| 2.8.3 | 2. High-Level Design (HLD) / 2.8 Real-World HLD Case Studies | 8.3 Distributed Rate Limiter | Case Study note | Planned | Before 2026-12-19 02:33 |
-| 2.8.4 | 2. High-Level Design (HLD) / 2.8 Real-World HLD Case Studies | 8.4 Social Media News Feed (Twitter / Instagram) | Case Study note | Planned | Before 2026-12-19 02:33 |
-| 2.8.5 | 2. High-Level Design (HLD) / 2.8 Real-World HLD Case Studies | 8.5 Real-Time Chat & Messaging (WhatsApp / Discord) | Case Study note | Planned | Before 2026-12-19 02:33 |
-| 2.8.6 | 2. High-Level Design (HLD) / 2.8 Real-World HLD Case Studies | 8.6 Global Video Streaming (YouTube / Netflix) | Case Study note | Planned | Before 2026-12-19 02:33 |
-| 2.8.7 | 2. High-Level Design (HLD) / 2.8 Real-World HLD Case Studies | 8.7 Ride-Hailing & Geo-Matching (Uber / Lyft) | Case Study note | Planned | Before 2026-12-19 02:33 |
-| 2.8.8 | 2. High-Level Design (HLD) / 2.8 Real-World HLD Case Studies | 8.8 Flash Sale & High-Concurrency Ticketing (Ticketmaster) | Case Study note | Planned | Before 2026-12-19 02:33 |
-| 2.8.9 | 2. High-Level Design (HLD) / 2.8 Real-World HLD Case Studies | 8.9 Payment System & Financial Ledger (Stripe) | Case Study note | Planned | Before 2026-12-19 02:33 |
-| 2.8.10 | 2. High-Level Design (HLD) / 2.8 Real-World HLD Case Studies | 8.10 Cloud File Storage & Sync (Google Drive / Dropbox) | Case Study note | Planned | Before 2026-12-19 02:33 |
-| 2.8.11 | 2. High-Level Design (HLD) / 2.8 Real-World HLD Case Studies | 8.11 Web Crawler & Search Engine (Google Search) | Case Study note | Planned | Before 2026-12-19 02:33 |
-| 2.8.12 | 2. High-Level Design (HLD) / 2.8 Real-World HLD Case Studies | 8.12 Distributed Key-Value Store (DynamoDB / Cassandra) | Case Study note | Planned | Before 2026-12-19 02:33 |
-| 2.8.13 | 2. High-Level Design (HLD) / 2.8 Real-World HLD Case Studies | 8.13 Scalable Notification System (Push, SMS, Email) | Case Study note | Planned | Before 2026-12-19 02:33 |
-| 2.8.14 | 2. High-Level Design (HLD) / 2.8 Real-World HLD Case Studies | 8.14 Distributed Job Scheduler & Cron | Case Study note | Planned | Before 2026-12-19 02:33 |
-| 2.8.15 | 2. High-Level Design (HLD) / 2.8 Real-World HLD Case Studies | 8.15 Collaborative Real-Time Editor (Google Docs / Notion) | Case Study note | Planned | Before 2026-12-19 02:33 |
-| 2.8.16 | 2. High-Level Design (HLD) / 2.8 Real-World HLD Case Studies | 8.16 Ad Click Aggregator & Real-Time Metrics Pipeline | Case Study note | Planned | Before 2026-12-19 02:33 |
-| 4.0.0 | 4. Real-World Projects / Real-World Projects | 0.0 Real-World Projects - Overview | Overview note | Written | 2026-12-23 14:28 |
+The project's Drive folder. Holds every note.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `System Design — Master Outline & Document Directory.gdoc` | Note: System Design — Master Outline & Document Directory | Study this topic |
+
+## `The Notebook/1. Fundamentals/`
+
+Folder for Fundamentals. Holds the notes of this topic.
+
+## `The Notebook/1. Fundamentals/01. Data/`
+
+Folder for Data. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0 Data - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
+| `0.1 Data Flow & Storage Mental Model.gdoc` | Note: Data Flow & Storage Mental Model | Study this topic |
+| `0.2 Data Serialization, Encoding & Compression.gdoc` | Note: Data Serialization, Encoding & Compression | Study this topic |
+
+## `The Notebook/1. Fundamentals/02. Operating Systems/`
+
+Folder for Operating Systems. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0 Operating Systems - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
+| `0.1 What Is a Server  (Hardware, OS Kernel, Ports & Request Lifecycle).gdoc` | Note: What Is a Server  (Hardware, OS Kernel, Ports & Request Lifecycle) | Study this topic |
+| `0.2 Processes, Threads, Context Switching & CPU Scheduling.gdoc` | Note: Processes, Threads, Context Switching & CPU Scheduling | Study this topic |
+| `0.3 Virtual Memory, Page Cache & Zero-Copy I O.gdoc` | Note: Virtual Memory, Page Cache & Zero-Copy I O | Study this topic |
+| `0.4 Concurrency, Locks, Mutexes & Deadlocks.gdoc` | Note: Concurrency, Locks, Mutexes & Deadlocks | Study this topic |
+| `0.5 Blocking vs. Non-Blocking I O, epoll & Event Loops.gdoc` | Note: Blocking vs. Non-Blocking I O, epoll & Event Loops | Study this topic |
+| `0.6 Thread Pools, Async Workers & Server Capacity Limits.gdoc` | Note: Thread Pools, Async Workers & Server Capacity Limits | Study this topic |
+| `0.7 Backend Socket Execution Patterns (Listener, Acceptor, Reader & Socket Sharding).gdoc` | Note: Backend Socket Execution Patterns (Listener, Acceptor, Reader & Socket Sharding) | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/`
+
+Folder for Networking. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0 Networking - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.0.1 What Is a Network/`
+
+Folder for What Is a Network. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0.1 What Is a Network.gdoc` | Note: What Is a Network | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.0.1 What Is a Network/Slides - 0.0.1 What Is a Network/`
+
+Slide decks for the note 0.0.1 What Is a Network. Revise the note as slides.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0.1 What Is a Network - 01 The problem it solves.gslides` | Slide deck: What Is a Network - 01 The problem it solves | Revise one section |
+| `0.0.1 What Is a Network - 02 Real-life analogy.gslides` | Slide deck: What Is a Network - 02 Real-life analogy | Revise one section |
+| `0.0.1 What Is a Network - 03 Before you start  the basics.gslides` | Slide deck: What Is a Network - 03 Before you start  the basics | Revise one section |
+| `0.0.1 What Is a Network - 04 The concept in detail.gslides` | Slide deck: What Is a Network - 04 The concept in detail | Revise one section |
+| `0.0.1 What Is a Network - 05 Concept Buildup  From Zero to Scale.gslides` | Slide deck: What Is a Network - 05 Concept Buildup  From Zero to Scale | Revise one section |
+| `0.0.1 What Is a Network - 06 Where it fits in system design.gslides` | Slide deck: What Is a Network - 06 Where it fits in system design | Revise one section |
+| `0.0.1 What Is a Network - 07 The parts.gslides` | Slide deck: What Is a Network - 07 The parts | Revise one section |
+| `0.0.1 What Is a Network - 08 How the parts cooperate.gslides` | Slide deck: What Is a Network - 08 How the parts cooperate | Revise one section |
+| `0.0.1 What Is a Network - 09 Real-world example.gslides` | Slide deck: What Is a Network - 09 Real-world example | Revise one section |
+| `0.0.1 What Is a Network - 10 Where you will use it.gslides` | Slide deck: What Is a Network - 10 Where you will use it | Revise one section |
+| `0.0.1 What Is a Network - 11 What happens inside the tools.gslides` | Slide deck: What Is a Network - 11 What happens inside the tools | Revise one section |
+| `0.0.1 What Is a Network - 12 See it in code.gslides` | Slide deck: What Is a Network - 12 See it in code | Revise one section |
+| `0.0.1 What Is a Network - 13 Error handling and testing.gslides` | Slide deck: What Is a Network - 13 Error handling and testing | Revise one section |
+| `0.0.1 What Is a Network - 14 Going deeper.gslides` | Slide deck: What Is a Network - 14 Going deeper | Revise one section |
+| `0.0.1 What Is a Network - 15 Origin and why it has this name.gslides` | Slide deck: What Is a Network - 15 Origin and why it has this name | Revise one section |
+| `0.0.1 What Is a Network - 16 How it breaks at 3 AM.gslides` | Slide deck: What Is a Network - 16 How it breaks at 3 AM | Revise one section |
+| `0.0.1 What Is a Network - 17 Common beginner mistakes.gslides` | Slide deck: What Is a Network - 17 Common beginner mistakes | Revise one section |
+| `0.0.1 What Is a Network - 18 Close relatives.gslides` | Slide deck: What Is a Network - 18 Close relatives | Revise one section |
+| `0.0.1 What Is a Network - 19 When to use it and trade-offs.gslides` | Slide deck: What Is a Network - 19 When to use it and trade-offs | Revise one section |
+| `0.0.1 What Is a Network - 20 Questions an interviewer may ask.gslides` | Slide deck: What Is a Network - 20 Questions an interviewer may ask | Revise one section |
+| `0.0.1 What Is a Network - 21 Check yourself.gslides` | Slide deck: What Is a Network - 21 Check yourself | Revise one section |
+| `0.0.1 What Is a Network - 22 References.gslides` | Slide deck: What Is a Network - 22 References | Revise one section |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.0.12 IPv6/`
+
+Folder for IPv6. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0.12 IPv6.gdoc` | Note: IPv6 | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.0.13 Routing/`
+
+Folder for Routing. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0.13 Routing.gdoc` | Note: Routing | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.0.14 IP Multicast and IGMP/`
+
+Folder for IP Multicast and IGMP. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0.14 IP Multicast and IGMP.gdoc` | Note: IP Multicast and IGMP | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.0.15 LAN Access Security (802.1X, RADIUS, Port Security, DHCP Snooping and ARP Inspection)/`
+
+Folder for LAN Access Security (802.1X, RADIUS, Port Security, DHCP Snooping and ARP Inspection). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0.15 LAN Access Security (802.1X, RADIUS, Port Security, DHCP Snooping and ARP Inspection).gdoc` | Note: LAN Access Security (802.1X, RADIUS, Port Security, DHCP Snooping and ARP Inspection) | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.0.2 Signals and Media/`
+
+Folder for Signals and Media. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0.2 Signals and Media.gdoc` | Note: Signals and Media | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.0.3 Protocols and Standards/`
+
+Folder for Protocols and Standards. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0.3 Protocols and Standards.gdoc` | Note: Protocols and Standards | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.10 IP Support Protocols  DHCP, ARP, ICMP, Ping and Traceroute/`
+
+Folder for IP Support Protocols  DHCP, ARP, ICMP, Ping and Traceroute. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.10 IP Support Protocols  DHCP, ARP, ICMP, Ping and Traceroute.gdoc` | Note: IP Support Protocols  DHCP, ARP, ICMP, Ping and Traceroute | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.10 Kernel Packet Path/`
+
+Folder for Kernel Packet Path. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.10 Kernel Packet Path.gdoc` | Note: Kernel Packet Path | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.11 Data Centre and Carrier Networks/`
+
+Folder for Data Centre and Carrier Networks. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.11 Data Centre and Carrier Networks.gdoc` | Note: Data Centre and Carrier Networks | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.11 NAT, Port Forwarding and Tunnels/`
+
+Folder for NAT, Port Forwarding and Tunnels. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.11 NAT, Port Forwarding and Tunnels.gdoc` | Note: NAT, Port Forwarding and Tunnels | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.12 Internet Scale/`
+
+Folder for Internet Scale. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.12 Internet Scale.gdoc` | Note: Internet Scale | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.12 Internet Scale/Slides - 0.12 Internet Scale/`
+
+Slide decks for the note 0.12 Internet Scale. Revise the note as slides.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.12 Internet Scale - 01 The problem it solves.gslides` | Slide deck: Internet Scale - 01 The problem it solves | Revise one section |
+| `0.12 Internet Scale - 02 Real-life analogy.gslides` | Slide deck: Internet Scale - 02 Real-life analogy | Revise one section |
+| `0.12 Internet Scale - 03 Before you start  the basics.gslides` | Slide deck: Internet Scale - 03 Before you start  the basics | Revise one section |
+| `0.12 Internet Scale - 04 The concept in detail.gslides` | Slide deck: Internet Scale - 04 The concept in detail | Revise one section |
+| `0.12 Internet Scale - 05 Concept Buildup  From Zero to Scale.gslides` | Slide deck: Internet Scale - 05 Concept Buildup  From Zero to Scale | Revise one section |
+| `0.12 Internet Scale - 06 Where it fits in system design.gslides` | Slide deck: Internet Scale - 06 Where it fits in system design | Revise one section |
+| `0.12 Internet Scale - 07 The parts.gslides` | Slide deck: Internet Scale - 07 The parts | Revise one section |
+| `0.12 Internet Scale - 08 How the parts cooperate.gslides` | Slide deck: Internet Scale - 08 How the parts cooperate | Revise one section |
+| `0.12 Internet Scale - 09 Real-world example.gslides` | Slide deck: Internet Scale - 09 Real-world example | Revise one section |
+| `0.12 Internet Scale - 10 Where you will use it.gslides` | Slide deck: Internet Scale - 10 Where you will use it | Revise one section |
+| `0.12 Internet Scale - 11 What happens inside the tools.gslides` | Slide deck: Internet Scale - 11 What happens inside the tools | Revise one section |
+| `0.12 Internet Scale - 12 See it in code.gslides` | Slide deck: Internet Scale - 12 See it in code | Revise one section |
+| `0.12 Internet Scale - 13 Error handling and testing.gslides` | Slide deck: Internet Scale - 13 Error handling and testing | Revise one section |
+| `0.12 Internet Scale - 14 Going deeper.gslides` | Slide deck: Internet Scale - 14 Going deeper | Revise one section |
+| `0.12 Internet Scale - 15 Origin and why it has this name.gslides` | Slide deck: Internet Scale - 15 Origin and why it has this name | Revise one section |
+| `0.12 Internet Scale - 16 How it breaks at 3 AM.gslides` | Slide deck: Internet Scale - 16 How it breaks at 3 AM | Revise one section |
+| `0.12 Internet Scale - 17 Common beginner mistakes.gslides` | Slide deck: Internet Scale - 17 Common beginner mistakes | Revise one section |
+| `0.12 Internet Scale - 18 Close relatives.gslides` | Slide deck: Internet Scale - 18 Close relatives | Revise one section |
+| `0.12 Internet Scale - 19 When to use it and trade-offs.gslides` | Slide deck: Internet Scale - 19 When to use it and trade-offs | Revise one section |
+| `0.12 Internet Scale - 20 Questions an interviewer may ask.gslides` | Slide deck: Internet Scale - 20 Questions an interviewer may ask | Revise one section |
+| `0.12 Internet Scale - 21 Check yourself.gslides` | Slide deck: Internet Scale - 21 Check yourself | Revise one section |
+| `0.12 Internet Scale - 22 References.gslides` | Slide deck: Internet Scale - 22 References | Revise one section |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.12a Replacing TCP Inside Data Centres (DCTCP, Homa and RDMA)/`
+
+Folder for 0.12a Replacing TCP Inside Data Centres (DCTCP, Homa and RDMA). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.12a Replacing TCP Inside Data Centres (DCTCP, Homa and RDMA).gdoc` | Note: 0.12a Replacing TCP Inside Data Centres (DCTCP, Homa and RDMA) | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.13 Network Automation, Observability and Capacity Planning/`
+
+Folder for Network Automation, Observability and Capacity Planning. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.13 Network Automation, Observability and Capacity Planning.gdoc` | Note: Network Automation, Observability and Capacity Planning | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.17 Sockets/`
+
+Folder for Sockets. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.17 Sockets.gdoc` | Note: Sockets | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.18 DNS/`
+
+Folder for DNS. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.18 DNS.gdoc` | Note: DNS | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.18 DNS/Slides - 0.18 DNS/`
+
+Slide decks for the note 0.18 DNS. Revise the note as slides.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.18 DNS - 01 The problem it solves.gslides` | Slide deck: DNS - 01 The problem it solves | Revise one section |
+| `0.18 DNS - 02 Real-life analogy.gslides` | Slide deck: DNS - 02 Real-life analogy | Revise one section |
+| `0.18 DNS - 03 Before you start  the basics.gslides` | Slide deck: DNS - 03 Before you start  the basics | Revise one section |
+| `0.18 DNS - 04 The concept in detail.gslides` | Slide deck: DNS - 04 The concept in detail | Revise one section |
+| `0.18 DNS - 05 Concept Buildup  From Zero to Scale.gslides` | Slide deck: DNS - 05 Concept Buildup  From Zero to Scale | Revise one section |
+| `0.18 DNS - 06 Where it fits in system design.gslides` | Slide deck: DNS - 06 Where it fits in system design | Revise one section |
+| `0.18 DNS - 07 The parts.gslides` | Slide deck: DNS - 07 The parts | Revise one section |
+| `0.18 DNS - 08 How the parts cooperate.gslides` | Slide deck: DNS - 08 How the parts cooperate | Revise one section |
+| `0.18 DNS - 09 Real-world example.gslides` | Slide deck: DNS - 09 Real-world example | Revise one section |
+| `0.18 DNS - 10 Where you will use it.gslides` | Slide deck: DNS - 10 Where you will use it | Revise one section |
+| `0.18 DNS - 11 What happens inside the tools.gslides` | Slide deck: DNS - 11 What happens inside the tools | Revise one section |
+| `0.18 DNS - 12 See it in code.gslides` | Slide deck: DNS - 12 See it in code | Revise one section |
+| `0.18 DNS - 13 Error handling and testing.gslides` | Slide deck: DNS - 13 Error handling and testing | Revise one section |
+| `0.18 DNS - 14 Going deeper.gslides` | Slide deck: DNS - 14 Going deeper | Revise one section |
+| `0.18 DNS - 15 Origin and why it has this name.gslides` | Slide deck: DNS - 15 Origin and why it has this name | Revise one section |
+| `0.18 DNS - 16 How it breaks at 3 AM.gslides` | Slide deck: DNS - 16 How it breaks at 3 AM | Revise one section |
+| `0.18 DNS - 17 Common beginner mistakes.gslides` | Slide deck: DNS - 17 Common beginner mistakes | Revise one section |
+| `0.18 DNS - 18 Close relatives.gslides` | Slide deck: DNS - 18 Close relatives | Revise one section |
+| `0.18 DNS - 19 When to use it and trade-offs.gslides` | Slide deck: DNS - 19 When to use it and trade-offs | Revise one section |
+| `0.18 DNS - 20 Questions an interviewer may ask.gslides` | Slide deck: DNS - 20 Questions an interviewer may ask | Revise one section |
+| `0.18 DNS - 21 Check yourself.gslides` | Slide deck: DNS - 21 Check yourself | Revise one section |
+| `0.18 DNS - 22 References.gslides` | Slide deck: DNS - 22 References | Revise one section |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.2.1 TCP in Depth/`
+
+Folder for TCP in Depth. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.2.1 TCP in Depth.gdoc` | Note: TCP in Depth | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.2.1 TCP in Depth/Slides - 0.2.1 TCP in Depth/`
+
+Slide decks for the note 0.2.1 TCP in Depth. Revise the note as slides.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.2.1 TCP in Depth - 01 The problem it solves.gslides` | Slide deck: TCP in Depth - 01 The problem it solves | Revise one section |
+| `0.2.1 TCP in Depth - 02 Real-life analogy.gslides` | Slide deck: TCP in Depth - 02 Real-life analogy | Revise one section |
+| `0.2.1 TCP in Depth - 03 Before you start  the basics.gslides` | Slide deck: TCP in Depth - 03 Before you start  the basics | Revise one section |
+| `0.2.1 TCP in Depth - 04 The concept in detail.gslides` | Slide deck: TCP in Depth - 04 The concept in detail | Revise one section |
+| `0.2.1 TCP in Depth - 05 Concept Buildup  From Zero to Scale.gslides` | Slide deck: TCP in Depth - 05 Concept Buildup  From Zero to Scale | Revise one section |
+| `0.2.1 TCP in Depth - 06 Where it fits in system design.gslides` | Slide deck: TCP in Depth - 06 Where it fits in system design | Revise one section |
+| `0.2.1 TCP in Depth - 07 The parts.gslides` | Slide deck: TCP in Depth - 07 The parts | Revise one section |
+| `0.2.1 TCP in Depth - 08 How the parts cooperate.gslides` | Slide deck: TCP in Depth - 08 How the parts cooperate | Revise one section |
+| `0.2.1 TCP in Depth - 09 Real-world example.gslides` | Slide deck: TCP in Depth - 09 Real-world example | Revise one section |
+| `0.2.1 TCP in Depth - 10 Where you will use it.gslides` | Slide deck: TCP in Depth - 10 Where you will use it | Revise one section |
+| `0.2.1 TCP in Depth - 11 What happens inside the tools.gslides` | Slide deck: TCP in Depth - 11 What happens inside the tools | Revise one section |
+| `0.2.1 TCP in Depth - 12 See it in code.gslides` | Slide deck: TCP in Depth - 12 See it in code | Revise one section |
+| `0.2.1 TCP in Depth - 13 Error handling and testing.gslides` | Slide deck: TCP in Depth - 13 Error handling and testing | Revise one section |
+| `0.2.1 TCP in Depth - 14 Going deeper.gslides` | Slide deck: TCP in Depth - 14 Going deeper | Revise one section |
+| `0.2.1 TCP in Depth - 15 Origin and why it has this name.gslides` | Slide deck: TCP in Depth - 15 Origin and why it has this name | Revise one section |
+| `0.2.1 TCP in Depth - 16 How it breaks at 3 AM.gslides` | Slide deck: TCP in Depth - 16 How it breaks at 3 AM | Revise one section |
+| `0.2.1 TCP in Depth - 17 Common beginner mistakes.gslides` | Slide deck: TCP in Depth - 17 Common beginner mistakes | Revise one section |
+| `0.2.1 TCP in Depth - 18 Close relatives.gslides` | Slide deck: TCP in Depth - 18 Close relatives | Revise one section |
+| `0.2.1 TCP in Depth - 19 When to use it and trade-offs.gslides` | Slide deck: TCP in Depth - 19 When to use it and trade-offs | Revise one section |
+| `0.2.1 TCP in Depth - 20 Questions an interviewer may ask.gslides` | Slide deck: TCP in Depth - 20 Questions an interviewer may ask | Revise one section |
+| `0.2.1 TCP in Depth - 21 Check yourself.gslides` | Slide deck: TCP in Depth - 21 Check yourself | Revise one section |
+| `0.2.1 TCP in Depth - 22 References.gslides` | Slide deck: TCP in Depth - 22 References | Revise one section |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.2.2 TCP Reliability and Speed Control/`
+
+Folder for TCP Reliability and Speed Control. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.2.2 TCP Reliability and Speed Control.gdoc` | Note: TCP Reliability and Speed Control | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.20 TLS, HTTPS, Keys and Certificates/`
+
+Folder for TLS, HTTPS, Keys and Certificates. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.20 TLS, HTTPS, Keys and Certificates.gdoc` | Note: TLS, HTTPS, Keys and Certificates | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.20 TLS, HTTPS, Keys and Certificates/Slides - 0.20 TLS, HTTPS, Keys and Certificates/`
+
+Slide decks for the note 0.20 TLS, HTTPS, Keys and Certificates. Revise the note as slides.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.20 TLS, HTTPS, Keys and Certificates - 01 The problem it solves.gslides` | Slide deck: TLS, HTTPS, Keys and Certificates - 01 The problem it solves | Revise one section |
+| `0.20 TLS, HTTPS, Keys and Certificates - 02 Real-life analogy.gslides` | Slide deck: TLS, HTTPS, Keys and Certificates - 02 Real-life analogy | Revise one section |
+| `0.20 TLS, HTTPS, Keys and Certificates - 03 Before you start  the basics.gslides` | Slide deck: TLS, HTTPS, Keys and Certificates - 03 Before you start  the basics | Revise one section |
+| `0.20 TLS, HTTPS, Keys and Certificates - 04 The concept in detail.gslides` | Slide deck: TLS, HTTPS, Keys and Certificates - 04 The concept in detail | Revise one section |
+| `0.20 TLS, HTTPS, Keys and Certificates - 05 Concept Buildup  From Zero to Scale.gslides` | Slide deck: TLS, HTTPS, Keys and Certificates - 05 Concept Buildup  From Zero to Scale | Revise one section |
+| `0.20 TLS, HTTPS, Keys and Certificates - 06 Where it fits in system design.gslides` | Slide deck: TLS, HTTPS, Keys and Certificates - 06 Where it fits in system design | Revise one section |
+| `0.20 TLS, HTTPS, Keys and Certificates - 07 The parts.gslides` | Slide deck: TLS, HTTPS, Keys and Certificates - 07 The parts | Revise one section |
+| `0.20 TLS, HTTPS, Keys and Certificates - 08 How the parts cooperate.gslides` | Slide deck: TLS, HTTPS, Keys and Certificates - 08 How the parts cooperate | Revise one section |
+| `0.20 TLS, HTTPS, Keys and Certificates - 09 Real-world example.gslides` | Slide deck: TLS, HTTPS, Keys and Certificates - 09 Real-world example | Revise one section |
+| `0.20 TLS, HTTPS, Keys and Certificates - 10 Where you will use it.gslides` | Slide deck: TLS, HTTPS, Keys and Certificates - 10 Where you will use it | Revise one section |
+| `0.20 TLS, HTTPS, Keys and Certificates - 11 What happens inside the tools.gslides` | Slide deck: TLS, HTTPS, Keys and Certificates - 11 What happens inside the tools | Revise one section |
+| `0.20 TLS, HTTPS, Keys and Certificates - 12 See it in code.gslides` | Slide deck: TLS, HTTPS, Keys and Certificates - 12 See it in code | Revise one section |
+| `0.20 TLS, HTTPS, Keys and Certificates - 13 Error handling and testing.gslides` | Slide deck: TLS, HTTPS, Keys and Certificates - 13 Error handling and testing | Revise one section |
+| `0.20 TLS, HTTPS, Keys and Certificates - 14 Going deeper.gslides` | Slide deck: TLS, HTTPS, Keys and Certificates - 14 Going deeper | Revise one section |
+| `0.20 TLS, HTTPS, Keys and Certificates - 15 Origin and why it has this name.gslides` | Slide deck: TLS, HTTPS, Keys and Certificates - 15 Origin and why it has this name | Revise one section |
+| `0.20 TLS, HTTPS, Keys and Certificates - 16 How it breaks at 3 AM.gslides` | Slide deck: TLS, HTTPS, Keys and Certificates - 16 How it breaks at 3 AM | Revise one section |
+| `0.20 TLS, HTTPS, Keys and Certificates - 17 Common beginner mistakes.gslides` | Slide deck: TLS, HTTPS, Keys and Certificates - 17 Common beginner mistakes | Revise one section |
+| `0.20 TLS, HTTPS, Keys and Certificates - 18 Close relatives.gslides` | Slide deck: TLS, HTTPS, Keys and Certificates - 18 Close relatives | Revise one section |
+| `0.20 TLS, HTTPS, Keys and Certificates - 19 When to use it and trade-offs.gslides` | Slide deck: TLS, HTTPS, Keys and Certificates - 19 When to use it and trade-offs | Revise one section |
+| `0.20 TLS, HTTPS, Keys and Certificates - 20 Questions an interviewer may ask.gslides` | Slide deck: TLS, HTTPS, Keys and Certificates - 20 Questions an interviewer may ask | Revise one section |
+| `0.20 TLS, HTTPS, Keys and Certificates - 21 Check yourself.gslides` | Slide deck: TLS, HTTPS, Keys and Certificates - 21 Check yourself | Revise one section |
+| `0.20 TLS, HTTPS, Keys and Certificates - 22 References.gslides` | Slide deck: TLS, HTTPS, Keys and Certificates - 22 References | Revise one section |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.23 Proxies, Load Balancing and Buffering/`
+
+Folder for Proxies, Load Balancing and Buffering. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.23 Proxies, Load Balancing and Buffering.gdoc` | Note: Proxies, Load Balancing and Buffering | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.23 Proxies, Load Balancing and Buffering/Slides - 0.23 Proxies, Load Balancing and Buffering/`
+
+Slide decks for the note 0.23 Proxies, Load Balancing and Buffering. Revise the note as slides.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.23 Proxies, Load Balancing and Buffering - 01 The problem it solves.gslides` | Slide deck: Proxies, Load Balancing and Buffering - 01 The problem it solves | Revise one section |
+| `0.23 Proxies, Load Balancing and Buffering - 02 Real-life analogy.gslides` | Slide deck: Proxies, Load Balancing and Buffering - 02 Real-life analogy | Revise one section |
+| `0.23 Proxies, Load Balancing and Buffering - 03 Before you start  the basics.gslides` | Slide deck: Proxies, Load Balancing and Buffering - 03 Before you start  the basics | Revise one section |
+| `0.23 Proxies, Load Balancing and Buffering - 04 The concept in detail.gslides` | Slide deck: Proxies, Load Balancing and Buffering - 04 The concept in detail | Revise one section |
+| `0.23 Proxies, Load Balancing and Buffering - 05 Concept Buildup  From Zero to Scale.gslides` | Slide deck: Proxies, Load Balancing and Buffering - 05 Concept Buildup  From Zero to Scale | Revise one section |
+| `0.23 Proxies, Load Balancing and Buffering - 06 Where it fits in system design.gslides` | Slide deck: Proxies, Load Balancing and Buffering - 06 Where it fits in system design | Revise one section |
+| `0.23 Proxies, Load Balancing and Buffering - 07 The parts.gslides` | Slide deck: Proxies, Load Balancing and Buffering - 07 The parts | Revise one section |
+| `0.23 Proxies, Load Balancing and Buffering - 08 How the parts cooperate.gslides` | Slide deck: Proxies, Load Balancing and Buffering - 08 How the parts cooperate | Revise one section |
+| `0.23 Proxies, Load Balancing and Buffering - 09 Real-world example.gslides` | Slide deck: Proxies, Load Balancing and Buffering - 09 Real-world example | Revise one section |
+| `0.23 Proxies, Load Balancing and Buffering - 10 Where you will use it.gslides` | Slide deck: Proxies, Load Balancing and Buffering - 10 Where you will use it | Revise one section |
+| `0.23 Proxies, Load Balancing and Buffering - 11 What happens inside the tools.gslides` | Slide deck: Proxies, Load Balancing and Buffering - 11 What happens inside the tools | Revise one section |
+| `0.23 Proxies, Load Balancing and Buffering - 12 See it in code.gslides` | Slide deck: Proxies, Load Balancing and Buffering - 12 See it in code | Revise one section |
+| `0.23 Proxies, Load Balancing and Buffering - 13 Error handling and testing.gslides` | Slide deck: Proxies, Load Balancing and Buffering - 13 Error handling and testing | Revise one section |
+| `0.23 Proxies, Load Balancing and Buffering - 14 Going deeper.gslides` | Slide deck: Proxies, Load Balancing and Buffering - 14 Going deeper | Revise one section |
+| `0.23 Proxies, Load Balancing and Buffering - 15 Origin and why it has this name.gslides` | Slide deck: Proxies, Load Balancing and Buffering - 15 Origin and why it has this name | Revise one section |
+| `0.23 Proxies, Load Balancing and Buffering - 16 How it breaks at 3 AM.gslides` | Slide deck: Proxies, Load Balancing and Buffering - 16 How it breaks at 3 AM | Revise one section |
+| `0.23 Proxies, Load Balancing and Buffering - 17 Common beginner mistakes.gslides` | Slide deck: Proxies, Load Balancing and Buffering - 17 Common beginner mistakes | Revise one section |
+| `0.23 Proxies, Load Balancing and Buffering - 18 Close relatives.gslides` | Slide deck: Proxies, Load Balancing and Buffering - 18 Close relatives | Revise one section |
+| `0.23 Proxies, Load Balancing and Buffering - 19 When to use it and trade-offs.gslides` | Slide deck: Proxies, Load Balancing and Buffering - 19 When to use it and trade-offs | Revise one section |
+| `0.23 Proxies, Load Balancing and Buffering - 20 Questions an interviewer may ask.gslides` | Slide deck: Proxies, Load Balancing and Buffering - 20 Questions an interviewer may ask | Revise one section |
+| `0.23 Proxies, Load Balancing and Buffering - 21 Check yourself.gslides` | Slide deck: Proxies, Load Balancing and Buffering - 21 Check yourself | Revise one section |
+| `0.23 Proxies, Load Balancing and Buffering - 22 References.gslides` | Slide deck: Proxies, Load Balancing and Buffering - 22 References | Revise one section |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.27 Network Security/`
+
+Folder for Network Security. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.27 Network Security.gdoc` | Note: Network Security | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.27 Network Security/Slides - 0.27 Network Security/`
+
+Slide decks for the note 0.27 Network Security. Revise the note as slides.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.27 Network Security - 01 The problem it solves.gslides` | Slide deck: Network Security - 01 The problem it solves | Revise one section |
+| `0.27 Network Security - 02 Real-life analogy.gslides` | Slide deck: Network Security - 02 Real-life analogy | Revise one section |
+| `0.27 Network Security - 03 Before you start  the basics.gslides` | Slide deck: Network Security - 03 Before you start  the basics | Revise one section |
+| `0.27 Network Security - 04 The concept in detail.gslides` | Slide deck: Network Security - 04 The concept in detail | Revise one section |
+| `0.27 Network Security - 05 Concept Buildup  From Zero to Scale.gslides` | Slide deck: Network Security - 05 Concept Buildup  From Zero to Scale | Revise one section |
+| `0.27 Network Security - 06 Where it fits in system design.gslides` | Slide deck: Network Security - 06 Where it fits in system design | Revise one section |
+| `0.27 Network Security - 07 The parts.gslides` | Slide deck: Network Security - 07 The parts | Revise one section |
+| `0.27 Network Security - 08 How the parts cooperate.gslides` | Slide deck: Network Security - 08 How the parts cooperate | Revise one section |
+| `0.27 Network Security - 09 Real-world example.gslides` | Slide deck: Network Security - 09 Real-world example | Revise one section |
+| `0.27 Network Security - 10 Where you will use it.gslides` | Slide deck: Network Security - 10 Where you will use it | Revise one section |
+| `0.27 Network Security - 11 What happens inside the tools.gslides` | Slide deck: Network Security - 11 What happens inside the tools | Revise one section |
+| `0.27 Network Security - 12 See it in code.gslides` | Slide deck: Network Security - 12 See it in code | Revise one section |
+| `0.27 Network Security - 13 Error handling and testing.gslides` | Slide deck: Network Security - 13 Error handling and testing | Revise one section |
+| `0.27 Network Security - 14 Going deeper.gslides` | Slide deck: Network Security - 14 Going deeper | Revise one section |
+| `0.27 Network Security - 15 Origin and why it has this name.gslides` | Slide deck: Network Security - 15 Origin and why it has this name | Revise one section |
+| `0.27 Network Security - 16 How it breaks at 3 AM.gslides` | Slide deck: Network Security - 16 How it breaks at 3 AM | Revise one section |
+| `0.27 Network Security - 17 Common beginner mistakes.gslides` | Slide deck: Network Security - 17 Common beginner mistakes | Revise one section |
+| `0.27 Network Security - 18 Close relatives.gslides` | Slide deck: Network Security - 18 Close relatives | Revise one section |
+| `0.27 Network Security - 19 When to use it and trade-offs.gslides` | Slide deck: Network Security - 19 When to use it and trade-offs | Revise one section |
+| `0.27 Network Security - 20 Questions an interviewer may ask.gslides` | Slide deck: Network Security - 20 Questions an interviewer may ask | Revise one section |
+| `0.27 Network Security - 21 Check yourself.gslides` | Slide deck: Network Security - 21 Check yourself | Revise one section |
+| `0.27 Network Security - 22 References.gslides` | Slide deck: Network Security - 22 References | Revise one section |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.28 Network Performance and Tuning/`
+
+Folder for Network Performance and Tuning. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.28 Network Performance and Tuning.gdoc` | Note: Network Performance and Tuning | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.28 Network Performance and Tuning/Slides - 0.28 Network Performance and Tuning/`
+
+Slide decks for the note 0.28 Network Performance and Tuning. Revise the note as slides.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.28 Network Performance and Tuning - 01 The problem it solves.gslides` | Slide deck: Network Performance and Tuning - 01 The problem it solves | Revise one section |
+| `0.28 Network Performance and Tuning - 02 Real-life analogy.gslides` | Slide deck: Network Performance and Tuning - 02 Real-life analogy | Revise one section |
+| `0.28 Network Performance and Tuning - 03 Before you start  the basics.gslides` | Slide deck: Network Performance and Tuning - 03 Before you start  the basics | Revise one section |
+| `0.28 Network Performance and Tuning - 04 The concept in detail.gslides` | Slide deck: Network Performance and Tuning - 04 The concept in detail | Revise one section |
+| `0.28 Network Performance and Tuning - 05 Concept Buildup  From Zero to Scale.gslides` | Slide deck: Network Performance and Tuning - 05 Concept Buildup  From Zero to Scale | Revise one section |
+| `0.28 Network Performance and Tuning - 06 Where it fits in system design.gslides` | Slide deck: Network Performance and Tuning - 06 Where it fits in system design | Revise one section |
+| `0.28 Network Performance and Tuning - 07 The parts.gslides` | Slide deck: Network Performance and Tuning - 07 The parts | Revise one section |
+| `0.28 Network Performance and Tuning - 08 How the parts cooperate.gslides` | Slide deck: Network Performance and Tuning - 08 How the parts cooperate | Revise one section |
+| `0.28 Network Performance and Tuning - 09 Real-world example.gslides` | Slide deck: Network Performance and Tuning - 09 Real-world example | Revise one section |
+| `0.28 Network Performance and Tuning - 10 Where you will use it.gslides` | Slide deck: Network Performance and Tuning - 10 Where you will use it | Revise one section |
+| `0.28 Network Performance and Tuning - 11 What happens inside the tools.gslides` | Slide deck: Network Performance and Tuning - 11 What happens inside the tools | Revise one section |
+| `0.28 Network Performance and Tuning - 12 See it in code.gslides` | Slide deck: Network Performance and Tuning - 12 See it in code | Revise one section |
+| `0.28 Network Performance and Tuning - 13 Error handling and testing.gslides` | Slide deck: Network Performance and Tuning - 13 Error handling and testing | Revise one section |
+| `0.28 Network Performance and Tuning - 14 Going deeper.gslides` | Slide deck: Network Performance and Tuning - 14 Going deeper | Revise one section |
+| `0.28 Network Performance and Tuning - 15 Origin and why it has this name.gslides` | Slide deck: Network Performance and Tuning - 15 Origin and why it has this name | Revise one section |
+| `0.28 Network Performance and Tuning - 16 How it breaks at 3 AM.gslides` | Slide deck: Network Performance and Tuning - 16 How it breaks at 3 AM | Revise one section |
+| `0.28 Network Performance and Tuning - 17 Common beginner mistakes.gslides` | Slide deck: Network Performance and Tuning - 17 Common beginner mistakes | Revise one section |
+| `0.28 Network Performance and Tuning - 18 Close relatives.gslides` | Slide deck: Network Performance and Tuning - 18 Close relatives | Revise one section |
+| `0.28 Network Performance and Tuning - 19 When to use it and trade-offs.gslides` | Slide deck: Network Performance and Tuning - 19 When to use it and trade-offs | Revise one section |
+| `0.28 Network Performance and Tuning - 20 Questions an interviewer may ask.gslides` | Slide deck: Network Performance and Tuning - 20 Questions an interviewer may ask | Revise one section |
+| `0.28 Network Performance and Tuning - 21 Check yourself.gslides` | Slide deck: Network Performance and Tuning - 21 Check yourself | Revise one section |
+| `0.28 Network Performance and Tuning - 22 References.gslides` | Slide deck: Network Performance and Tuning - 22 References | Revise one section |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.29 Tools and Packet Analysis/`
+
+Folder for Tools and Packet Analysis. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.29 Tools and Packet Analysis.gdoc` | Note: Tools and Packet Analysis | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.3.2 Application Protocols/`
+
+Folder for Application Protocols. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.3.2 Application Protocols.gdoc` | Note: Application Protocols | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.3.2 Application Protocols/Slides - 0.3.2 Application Protocols/`
+
+Slide decks for the note 0.3.2 Application Protocols. Revise the note as slides.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.3.2 Application Protocols - 01 The problem it solves.gslides` | Slide deck: Application Protocols - 01 The problem it solves | Revise one section |
+| `0.3.2 Application Protocols - 02 Real-life analogy.gslides` | Slide deck: Application Protocols - 02 Real-life analogy | Revise one section |
+| `0.3.2 Application Protocols - 03 Before you start  the basics.gslides` | Slide deck: Application Protocols - 03 Before you start  the basics | Revise one section |
+| `0.3.2 Application Protocols - 04 The concept in detail.gslides` | Slide deck: Application Protocols - 04 The concept in detail | Revise one section |
+| `0.3.2 Application Protocols - 05 Concept Buildup  From Zero to Scale.gslides` | Slide deck: Application Protocols - 05 Concept Buildup  From Zero to Scale | Revise one section |
+| `0.3.2 Application Protocols - 06 Where it fits in system design.gslides` | Slide deck: Application Protocols - 06 Where it fits in system design | Revise one section |
+| `0.3.2 Application Protocols - 07 The parts.gslides` | Slide deck: Application Protocols - 07 The parts | Revise one section |
+| `0.3.2 Application Protocols - 08 How the parts cooperate.gslides` | Slide deck: Application Protocols - 08 How the parts cooperate | Revise one section |
+| `0.3.2 Application Protocols - 09 Real-world example.gslides` | Slide deck: Application Protocols - 09 Real-world example | Revise one section |
+| `0.3.2 Application Protocols - 10 Where you will use it.gslides` | Slide deck: Application Protocols - 10 Where you will use it | Revise one section |
+| `0.3.2 Application Protocols - 11 What happens inside the tools.gslides` | Slide deck: Application Protocols - 11 What happens inside the tools | Revise one section |
+| `0.3.2 Application Protocols - 12 See it in code.gslides` | Slide deck: Application Protocols - 12 See it in code | Revise one section |
+| `0.3.2 Application Protocols - 13 Error handling and testing.gslides` | Slide deck: Application Protocols - 13 Error handling and testing | Revise one section |
+| `0.3.2 Application Protocols - 14 Going deeper.gslides` | Slide deck: Application Protocols - 14 Going deeper | Revise one section |
+| `0.3.2 Application Protocols - 15 Origin and why it has this name.gslides` | Slide deck: Application Protocols - 15 Origin and why it has this name | Revise one section |
+| `0.3.2 Application Protocols - 16 How it breaks at 3 AM.gslides` | Slide deck: Application Protocols - 16 How it breaks at 3 AM | Revise one section |
+| `0.3.2 Application Protocols - 17 Common beginner mistakes.gslides` | Slide deck: Application Protocols - 17 Common beginner mistakes | Revise one section |
+| `0.3.2 Application Protocols - 18 Close relatives.gslides` | Slide deck: Application Protocols - 18 Close relatives | Revise one section |
+| `0.3.2 Application Protocols - 19 When to use it and trade-offs.gslides` | Slide deck: Application Protocols - 19 When to use it and trade-offs | Revise one section |
+| `0.3.2 Application Protocols - 20 Questions an interviewer may ask.gslides` | Slide deck: Application Protocols - 20 Questions an interviewer may ask | Revise one section |
+| `0.3.2 Application Protocols - 21 Check yourself.gslides` | Slide deck: Application Protocols - 21 Check yourself | Revise one section |
+| `0.3.2 Application Protocols - 22 References.gslides` | Slide deck: Application Protocols - 22 References | Revise one section |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.30 Troubleshooting and a Real Failure Case/`
+
+Folder for Troubleshooting and a Real Failure Case. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.30 Troubleshooting and a Real Failure Case.gdoc` | Note: Troubleshooting and a Real Failure Case | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.4 Layered Models/`
+
+Folder for Layered Models. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.4 Layered Models.gdoc` | Note: Layered Models | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.4 Layered Models/Slides - 0.4 Layered Models/`
+
+Slide decks for the note 0.4 Layered Models. Revise the note as slides.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.4 Layered Models - 01 The problem it solves.gslides` | Slide deck: Layered Models - 01 The problem it solves | Revise one section |
+| `0.4 Layered Models - 02 Real-life analogy.gslides` | Slide deck: Layered Models - 02 Real-life analogy | Revise one section |
+| `0.4 Layered Models - 03 Before you start  the basics.gslides` | Slide deck: Layered Models - 03 Before you start  the basics | Revise one section |
+| `0.4 Layered Models - 04 The concept in detail.gslides` | Slide deck: Layered Models - 04 The concept in detail | Revise one section |
+| `0.4 Layered Models - 05 Concept Buildup  From Zero to Scale.gslides` | Slide deck: Layered Models - 05 Concept Buildup  From Zero to Scale | Revise one section |
+| `0.4 Layered Models - 06 Where it fits in system design.gslides` | Slide deck: Layered Models - 06 Where it fits in system design | Revise one section |
+| `0.4 Layered Models - 07 The parts.gslides` | Slide deck: Layered Models - 07 The parts | Revise one section |
+| `0.4 Layered Models - 08 How the parts cooperate.gslides` | Slide deck: Layered Models - 08 How the parts cooperate | Revise one section |
+| `0.4 Layered Models - 09 Real-world example.gslides` | Slide deck: Layered Models - 09 Real-world example | Revise one section |
+| `0.4 Layered Models - 10 Where you will use it.gslides` | Slide deck: Layered Models - 10 Where you will use it | Revise one section |
+| `0.4 Layered Models - 11 What happens inside the tools.gslides` | Slide deck: Layered Models - 11 What happens inside the tools | Revise one section |
+| `0.4 Layered Models - 12 See it in code.gslides` | Slide deck: Layered Models - 12 See it in code | Revise one section |
+| `0.4 Layered Models - 13 Error handling and testing.gslides` | Slide deck: Layered Models - 13 Error handling and testing | Revise one section |
+| `0.4 Layered Models - 14 Going deeper.gslides` | Slide deck: Layered Models - 14 Going deeper | Revise one section |
+| `0.4 Layered Models - 15 Origin and why it has this name.gslides` | Slide deck: Layered Models - 15 Origin and why it has this name | Revise one section |
+| `0.4 Layered Models - 16 How it breaks at 3 AM.gslides` | Slide deck: Layered Models - 16 How it breaks at 3 AM | Revise one section |
+| `0.4 Layered Models - 17 Common beginner mistakes.gslides` | Slide deck: Layered Models - 17 Common beginner mistakes | Revise one section |
+| `0.4 Layered Models - 18 Close relatives.gslides` | Slide deck: Layered Models - 18 Close relatives | Revise one section |
+| `0.4 Layered Models - 19 When to use it and trade-offs.gslides` | Slide deck: Layered Models - 19 When to use it and trade-offs | Revise one section |
+| `0.4 Layered Models - 20 Questions an interviewer may ask.gslides` | Slide deck: Layered Models - 20 Questions an interviewer may ask | Revise one section |
+| `0.4 Layered Models - 21 Check yourself.gslides` | Slide deck: Layered Models - 21 Check yourself | Revise one section |
+| `0.4 Layered Models - 22 References.gslides` | Slide deck: Layered Models - 22 References | Revise one section |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection/`
+
+Folder for CDNs, Anycast, Edge Networks and DDoS Protection. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection.gdoc` | Note: CDNs, Anycast, Edge Networks and DDoS Protection | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection/Slides - 0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection/`
+
+Slide decks for the note 0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection. Revise the note as slides.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection - 01 The problem it solves.gslides` | Slide deck: CDNs, Anycast, Edge Networks and DDoS Protection - 01 The problem it solves | Revise one section |
+| `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection - 02 Real-life analogy.gslides` | Slide deck: CDNs, Anycast, Edge Networks and DDoS Protection - 02 Real-life analogy | Revise one section |
+| `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection - 03 Before you start  the basics.gslides` | Slide deck: CDNs, Anycast, Edge Networks and DDoS Protection - 03 Before you start  the basics | Revise one section |
+| `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection - 04 The concept in detail.gslides` | Slide deck: CDNs, Anycast, Edge Networks and DDoS Protection - 04 The concept in detail | Revise one section |
+| `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection - 05 Concept Buildup  From Zero to Scale.gslides` | Slide deck: CDNs, Anycast, Edge Networks and DDoS Protection - 05 Concept Buildup  From Zero to Scale | Revise one section |
+| `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection - 06 Where it fits in system design.gslides` | Slide deck: CDNs, Anycast, Edge Networks and DDoS Protection - 06 Where it fits in system design | Revise one section |
+| `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection - 07 The parts.gslides` | Slide deck: CDNs, Anycast, Edge Networks and DDoS Protection - 07 The parts | Revise one section |
+| `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection - 08 How the parts cooperate.gslides` | Slide deck: CDNs, Anycast, Edge Networks and DDoS Protection - 08 How the parts cooperate | Revise one section |
+| `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection - 09 Real-world example.gslides` | Slide deck: CDNs, Anycast, Edge Networks and DDoS Protection - 09 Real-world example | Revise one section |
+| `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection - 10 Where you will use it.gslides` | Slide deck: CDNs, Anycast, Edge Networks and DDoS Protection - 10 Where you will use it | Revise one section |
+| `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection - 11 What happens inside the tools.gslides` | Slide deck: CDNs, Anycast, Edge Networks and DDoS Protection - 11 What happens inside the tools | Revise one section |
+| `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection - 12 See it in code.gslides` | Slide deck: CDNs, Anycast, Edge Networks and DDoS Protection - 12 See it in code | Revise one section |
+| `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection - 13 Error handling and testing.gslides` | Slide deck: CDNs, Anycast, Edge Networks and DDoS Protection - 13 Error handling and testing | Revise one section |
+| `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection - 14 Going deeper.gslides` | Slide deck: CDNs, Anycast, Edge Networks and DDoS Protection - 14 Going deeper | Revise one section |
+| `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection - 15 Origin and why it has this name.gslides` | Slide deck: CDNs, Anycast, Edge Networks and DDoS Protection - 15 Origin and why it has this name | Revise one section |
+| `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection - 16 How it breaks at 3 AM.gslides` | Slide deck: CDNs, Anycast, Edge Networks and DDoS Protection - 16 How it breaks at 3 AM | Revise one section |
+| `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection - 17 Common beginner mistakes.gslides` | Slide deck: CDNs, Anycast, Edge Networks and DDoS Protection - 17 Common beginner mistakes | Revise one section |
+| `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection - 18 Close relatives.gslides` | Slide deck: CDNs, Anycast, Edge Networks and DDoS Protection - 18 Close relatives | Revise one section |
+| `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection - 19 When to use it and trade-offs.gslides` | Slide deck: CDNs, Anycast, Edge Networks and DDoS Protection - 19 When to use it and trade-offs | Revise one section |
+| `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection - 20 Questions an interviewer may ask.gslides` | Slide deck: CDNs, Anycast, Edge Networks and DDoS Protection - 20 Questions an interviewer may ask | Revise one section |
+| `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection - 21 Check yourself.gslides` | Slide deck: CDNs, Anycast, Edge Networks and DDoS Protection - 21 Check yourself | Revise one section |
+| `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection - 22 References.gslides` | Slide deck: CDNs, Anycast, Edge Networks and DDoS Protection - 22 References | Revise one section |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.4.4 Network High Availability (Link Aggregation, VRRP and BFD)/`
+
+Folder for Network High Availability (Link Aggregation, VRRP and BFD). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.4.4 Network High Availability (Link Aggregation, VRRP and BFD).gdoc` | Note: Network High Availability (Link Aggregation, VRRP and BFD) | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.5 Network Devices and Topologies/`
+
+Folder for Network Devices and Topologies. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.5 Network Devices and Topologies.gdoc` | Note: Network Devices and Topologies | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.6 Data Link Layer  Ethernet, MAC Addresses, Switching and VLANs/`
+
+Folder for Data Link Layer  Ethernet, MAC Addresses, Switching and VLANs. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.6 Data Link Layer  Ethernet, MAC Addresses, Switching and VLANs.gdoc` | Note: Data Link Layer  Ethernet, MAC Addresses, Switching and VLANs | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.6 Real-Time & Streaming Networking/`
+
+Folder for Real-Time & Streaming Networking. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.6 Real-Time & Streaming Networking.gdoc` | Note: Real-Time & Streaming Networking | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.6 Real-Time & Streaming Networking/Slides - 0.6 Real-Time & Streaming Networking/`
+
+Slide decks for the note 0.6 Real-Time & Streaming Networking. Revise the note as slides.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.6 Real-Time & Streaming Networking - 01 The problem it solves.gslides` | Slide deck: Real-Time & Streaming Networking - 01 The problem it solves | Revise one section |
+| `0.6 Real-Time & Streaming Networking - 02 Real-life analogy.gslides` | Slide deck: Real-Time & Streaming Networking - 02 Real-life analogy | Revise one section |
+| `0.6 Real-Time & Streaming Networking - 03 Before you start  the basics.gslides` | Slide deck: Real-Time & Streaming Networking - 03 Before you start  the basics | Revise one section |
+| `0.6 Real-Time & Streaming Networking - 04 The concept in detail.gslides` | Slide deck: Real-Time & Streaming Networking - 04 The concept in detail | Revise one section |
+| `0.6 Real-Time & Streaming Networking - 05 Concept Buildup  From Zero to Scale.gslides` | Slide deck: Real-Time & Streaming Networking - 05 Concept Buildup  From Zero to Scale | Revise one section |
+| `0.6 Real-Time & Streaming Networking - 06 Where it fits in system design.gslides` | Slide deck: Real-Time & Streaming Networking - 06 Where it fits in system design | Revise one section |
+| `0.6 Real-Time & Streaming Networking - 07 The parts.gslides` | Slide deck: Real-Time & Streaming Networking - 07 The parts | Revise one section |
+| `0.6 Real-Time & Streaming Networking - 08 How the parts cooperate.gslides` | Slide deck: Real-Time & Streaming Networking - 08 How the parts cooperate | Revise one section |
+| `0.6 Real-Time & Streaming Networking - 09 Real-world example.gslides` | Slide deck: Real-Time & Streaming Networking - 09 Real-world example | Revise one section |
+| `0.6 Real-Time & Streaming Networking - 10 Where you will use it.gslides` | Slide deck: Real-Time & Streaming Networking - 10 Where you will use it | Revise one section |
+| `0.6 Real-Time & Streaming Networking - 11 What happens inside the tools.gslides` | Slide deck: Real-Time & Streaming Networking - 11 What happens inside the tools | Revise one section |
+| `0.6 Real-Time & Streaming Networking - 12 See it in code.gslides` | Slide deck: Real-Time & Streaming Networking - 12 See it in code | Revise one section |
+| `0.6 Real-Time & Streaming Networking - 13 Error handling and testing.gslides` | Slide deck: Real-Time & Streaming Networking - 13 Error handling and testing | Revise one section |
+| `0.6 Real-Time & Streaming Networking - 14 Going deeper.gslides` | Slide deck: Real-Time & Streaming Networking - 14 Going deeper | Revise one section |
+| `0.6 Real-Time & Streaming Networking - 15 Origin and why it has this name.gslides` | Slide deck: Real-Time & Streaming Networking - 15 Origin and why it has this name | Revise one section |
+| `0.6 Real-Time & Streaming Networking - 16 How it breaks at 3 AM.gslides` | Slide deck: Real-Time & Streaming Networking - 16 How it breaks at 3 AM | Revise one section |
+| `0.6 Real-Time & Streaming Networking - 17 Common beginner mistakes.gslides` | Slide deck: Real-Time & Streaming Networking - 17 Common beginner mistakes | Revise one section |
+| `0.6 Real-Time & Streaming Networking - 18 Close relatives.gslides` | Slide deck: Real-Time & Streaming Networking - 18 Close relatives | Revise one section |
+| `0.6 Real-Time & Streaming Networking - 19 When to use it and trade-offs.gslides` | Slide deck: Real-Time & Streaming Networking - 19 When to use it and trade-offs | Revise one section |
+| `0.6 Real-Time & Streaming Networking - 20 Questions an interviewer may ask.gslides` | Slide deck: Real-Time & Streaming Networking - 20 Questions an interviewer may ask | Revise one section |
+| `0.6 Real-Time & Streaming Networking - 21 Check yourself.gslides` | Slide deck: Real-Time & Streaming Networking - 21 Check yourself | Revise one section |
+| `0.6 Real-Time & Streaming Networking - 22 References.gslides` | Slide deck: Real-Time & Streaming Networking - 22 References | Revise one section |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.6.3 What Happens When You Click a Link (Networking Capstone)/`
+
+Folder for What Happens When You Click a Link (Networking Capstone). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.6.3 What Happens When You Click a Link (Networking Capstone).gdoc` | Note: What Happens When You Click a Link (Networking Capstone) | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.6.3 What Happens When You Click a Link (Networking Capstone)/Slides - 0.6.3 What Happens When You Click a Link (Networking Capstone)/`
+
+Slide decks for the note 0.6.3 What Happens When You Click a Link (Networking Capstone). Revise the note as slides.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.6.3 What Happens When You Click a Link (Networking Capstone) - 01 The problem it solves.gslides` | Slide deck: What Happens When You Click a Link (Networking Capstone) - 01 The problem it solves | Revise one section |
+| `0.6.3 What Happens When You Click a Link (Networking Capstone) - 02 Real-life analogy.gslides` | Slide deck: What Happens When You Click a Link (Networking Capstone) - 02 Real-life analogy | Revise one section |
+| `0.6.3 What Happens When You Click a Link (Networking Capstone) - 03 Before you start  the basics.gslides` | Slide deck: What Happens When You Click a Link (Networking Capstone) - 03 Before you start  the basics | Revise one section |
+| `0.6.3 What Happens When You Click a Link (Networking Capstone) - 04 The concept in detail.gslides` | Slide deck: What Happens When You Click a Link (Networking Capstone) - 04 The concept in detail | Revise one section |
+| `0.6.3 What Happens When You Click a Link (Networking Capstone) - 05 Concept Buildup  From Zero to Scale.gslides` | Slide deck: What Happens When You Click a Link (Networking Capstone) - 05 Concept Buildup  From Zero to Scale | Revise one section |
+| `0.6.3 What Happens When You Click a Link (Networking Capstone) - 06 Where it fits in system design.gslides` | Slide deck: What Happens When You Click a Link (Networking Capstone) - 06 Where it fits in system design | Revise one section |
+| `0.6.3 What Happens When You Click a Link (Networking Capstone) - 07 The parts.gslides` | Slide deck: What Happens When You Click a Link (Networking Capstone) - 07 The parts | Revise one section |
+| `0.6.3 What Happens When You Click a Link (Networking Capstone) - 08 How the parts cooperate.gslides` | Slide deck: What Happens When You Click a Link (Networking Capstone) - 08 How the parts cooperate | Revise one section |
+| `0.6.3 What Happens When You Click a Link (Networking Capstone) - 09 Real-world example.gslides` | Slide deck: What Happens When You Click a Link (Networking Capstone) - 09 Real-world example | Revise one section |
+| `0.6.3 What Happens When You Click a Link (Networking Capstone) - 10 Where you will use it.gslides` | Slide deck: What Happens When You Click a Link (Networking Capstone) - 10 Where you will use it | Revise one section |
+| `0.6.3 What Happens When You Click a Link (Networking Capstone) - 11 What happens inside the tools.gslides` | Slide deck: What Happens When You Click a Link (Networking Capstone) - 11 What happens inside the tools | Revise one section |
+| `0.6.3 What Happens When You Click a Link (Networking Capstone) - 12 See it in code.gslides` | Slide deck: What Happens When You Click a Link (Networking Capstone) - 12 See it in code | Revise one section |
+| `0.6.3 What Happens When You Click a Link (Networking Capstone) - 13 Error handling and testing.gslides` | Slide deck: What Happens When You Click a Link (Networking Capstone) - 13 Error handling and testing | Revise one section |
+| `0.6.3 What Happens When You Click a Link (Networking Capstone) - 14 Going deeper.gslides` | Slide deck: What Happens When You Click a Link (Networking Capstone) - 14 Going deeper | Revise one section |
+| `0.6.3 What Happens When You Click a Link (Networking Capstone) - 15 Origin and why it has this name.gslides` | Slide deck: What Happens When You Click a Link (Networking Capstone) - 15 Origin and why it has this name | Revise one section |
+| `0.6.3 What Happens When You Click a Link (Networking Capstone) - 16 How it breaks at 3 AM.gslides` | Slide deck: What Happens When You Click a Link (Networking Capstone) - 16 How it breaks at 3 AM | Revise one section |
+| `0.6.3 What Happens When You Click a Link (Networking Capstone) - 17 Common beginner mistakes.gslides` | Slide deck: What Happens When You Click a Link (Networking Capstone) - 17 Common beginner mistakes | Revise one section |
+| `0.6.3 What Happens When You Click a Link (Networking Capstone) - 18 Close relatives.gslides` | Slide deck: What Happens When You Click a Link (Networking Capstone) - 18 Close relatives | Revise one section |
+| `0.6.3 What Happens When You Click a Link (Networking Capstone) - 19 When to use it and trade-offs.gslides` | Slide deck: What Happens When You Click a Link (Networking Capstone) - 19 When to use it and trade-offs | Revise one section |
+| `0.6.3 What Happens When You Click a Link (Networking Capstone) - 20 Questions an interviewer may ask.gslides` | Slide deck: What Happens When You Click a Link (Networking Capstone) - 20 Questions an interviewer may ask | Revise one section |
+| `0.6.3 What Happens When You Click a Link (Networking Capstone) - 21 Check yourself.gslides` | Slide deck: What Happens When You Click a Link (Networking Capstone) - 21 Check yourself | Revise one section |
+| `0.6.3 What Happens When You Click a Link (Networking Capstone) - 22 References.gslides` | Slide deck: What Happens When You Click a Link (Networking Capstone) - 22 References | Revise one section |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN)/`
+
+Folder for WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN).gdoc` | Note: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN)/Slides - 0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN)/`
+
+Slide decks for the note 0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN). Revise the note as slides.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 01 The problem it solves.gslides` | Slide deck: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 01 The problem it solves | Revise one section |
+| `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 02 Real-life analogy.gslides` | Slide deck: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 02 Real-life analogy | Revise one section |
+| `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 03 Before you start  the basics.gslides` | Slide deck: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 03 Before you start  the basics | Revise one section |
+| `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 04 The concept in detail.gslides` | Slide deck: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 04 The concept in detail | Revise one section |
+| `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 05 Concept Buildup  From Zero to Scale.gslides` | Slide deck: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 05 Concept Buildup  From Zero to Scale | Revise one section |
+| `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 06 Where it fits in system design.gslides` | Slide deck: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 06 Where it fits in system design | Revise one section |
+| `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 07 The parts.gslides` | Slide deck: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 07 The parts | Revise one section |
+| `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 08 How the parts cooperate.gslides` | Slide deck: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 08 How the parts cooperate | Revise one section |
+| `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 09 Real-world example.gslides` | Slide deck: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 09 Real-world example | Revise one section |
+| `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 10 Where you will use it.gslides` | Slide deck: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 10 Where you will use it | Revise one section |
+| `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 11 What happens inside the tools.gslides` | Slide deck: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 11 What happens inside the tools | Revise one section |
+| `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 12 See it in code.gslides` | Slide deck: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 12 See it in code | Revise one section |
+| `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 13 Error handling and testing.gslides` | Slide deck: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 13 Error handling and testing | Revise one section |
+| `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 14 Going deeper.gslides` | Slide deck: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 14 Going deeper | Revise one section |
+| `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 15 Origin and why it has this name.gslides` | Slide deck: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 15 Origin and why it has this name | Revise one section |
+| `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 16 How it breaks at 3 AM.gslides` | Slide deck: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 16 How it breaks at 3 AM | Revise one section |
+| `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 17 Common beginner mistakes.gslides` | Slide deck: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 17 Common beginner mistakes | Revise one section |
+| `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 18 Close relatives.gslides` | Slide deck: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 18 Close relatives | Revise one section |
+| `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 19 When to use it and trade-offs.gslides` | Slide deck: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 19 When to use it and trade-offs | Revise one section |
+| `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 20 Questions an interviewer may ask.gslides` | Slide deck: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 20 Questions an interviewer may ask | Revise one section |
+| `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 21 Check yourself.gslides` | Slide deck: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 21 Check yourself | Revise one section |
+| `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 22 References.gslides` | Slide deck: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 22 References | Revise one section |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.7 Wireless and Mobile Networking  Wi-Fi, IoT, 4G and 5G/`
+
+Folder for Wireless and Mobile Networking  Wi-Fi, IoT, 4G and 5G. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.7 Wireless and Mobile Networking  Wi-Fi, IoT, 4G and 5G.gdoc` | Note: Wireless and Mobile Networking  Wi-Fi, IoT, 4G and 5G | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.8 IPv4 Addressing  Subnet Masks, CIDR and Subnetting/`
+
+Folder for IPv4 Addressing  Subnet Masks, CIDR and Subnetting. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.8 IPv4 Addressing  Subnet Masks, CIDR and Subnetting.gdoc` | Note: IPv4 Addressing  Subnet Masks, CIDR and Subnetting | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.8 Virtual and Container Networking/`
+
+Folder for Virtual and Container Networking. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.8 Virtual and Container Networking.gdoc` | Note: Virtual and Container Networking | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.9 Cloud Networking/`
+
+Folder for Cloud Networking. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.9 Cloud Networking.gdoc` | Note: Cloud Networking | Study this topic |
+
+## `The Notebook/1. Fundamentals/03. Networking/0.9 The IP Packet  Header, TTL, Fragmentation and MTU/`
+
+Folder for The IP Packet  Header, TTL, Fragmentation and MTU. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.9 The IP Packet  Header, TTL, Fragmentation and MTU.gdoc` | Note: The IP Packet  Header, TTL, Fragmentation and MTU | Study this topic |
+
+## `The Notebook/1. Fundamentals/04. API/`
+
+Folder for API. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0 API - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
+| `0.1 API Collection (Core Mental Model & Fundamentals).gdoc` | Note: API Collection (Core Mental Model & Fundamentals) | Study this topic |
+| `0.1b API Overview & Communication Patterns.gdoc` | Note: 0.1b API Overview & Communication Patterns | Study this topic |
+| `0.2 API Outline.gdoc` | Note: API Outline | Study this topic |
+| `0.3 How to Design API.gdoc` | Note: How to Design API | Study this topic |
+| `0.4 REST API.gdoc` | Note: REST API | Study this topic |
+| `0.5 Security, Governance & Observability.gdoc` | Note: Security, Governance & Observability | Study this topic |
+
+## `The Notebook/1. Fundamentals/05. Backend Communication Design Patterns/`
+
+Folder for Backend Communication Design Patterns. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0 Backend Communication Design Patterns - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
+| `0.1 Request–Response Pattern (Anatomy & Mechanics).gdoc` | Note: Request–Response Pattern (Anatomy & Mechanics) | Study this topic |
+| `0.10 Sidecar Pattern (Decoupled Infrastructure Proxy).gdoc` | Note: Sidecar Pattern (Decoupled Infrastructure Proxy) | Study this topic |
+| `0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker).gdoc` | Note: Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker) | Study this topic |
+| `0.2 Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget).gdoc` | Note: Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget) | Study this topic |
+| `0.3 Short Polling vs. Long Polling (The Hanging GET).gdoc` | Note: Short Polling vs. Long Polling (The Hanging GET) | Study this topic |
+| `0.4 Push & WebSockets (Full-Duplex Bidirectional Streams).gdoc` | Note: Push & WebSockets (Full-Duplex Bidirectional Streams) | Study this topic |
+| `0.5 Server-Sent Events (SSE — Unidirectional HTTP Push).gdoc` | Note: Server-Sent Events (SSE — Unidirectional HTTP Push) | Study this topic |
+| `0.6 Webhooks (Reverse APIs & Outbound Event Callbacks).gdoc` | Note: Webhooks (Reverse APIs & Outbound Event Callbacks) | Study this topic |
+| `0.7 Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming.gdoc` | Note: Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming | Study this topic |
+| `0.8 Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling).gdoc` | Note: Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling) | Study this topic |
+| `0.9 Stateful vs. Stateless Backends.gdoc` | Note: Stateful vs. Stateless Backends | Study this topic |
+
+## `The Notebook/1. Fundamentals/06. Database/`
+
+Folder for Database. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0 Database - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
+| `0.1 Single-Node Database Fundamentals (SQL & ACID).gdoc` | Note: Single-Node Database Fundamentals (SQL & ACID) | Study this topic |
+
+## `The Notebook/1. Fundamentals/07. Security and IAM/`
+
+Folder for Security and IAM. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0 Security and IAM - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
+| `0.1 Authentication, Authorization & IAM.gdoc` | Note: Authentication, Authorization & IAM | Study this topic |
+
+## `The Notebook/1. Fundamentals/08. Software Architecture & Principles/`
+
+Folder for Software Architecture & Principles. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0 Software Architecture & Principles - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
+| `0.1 System Requirements & SLA Thinking.gdoc` | Note: System Requirements & SLA Thinking | Study this topic |
+| `0.2 Software Principles.gdoc` | Note: Software Principles | Study this topic |
+| `0.2a Separation of Concerns.gdoc` | Note: 0.2a Separation of Concerns | Study this topic |
+| `0.2b Twitter Image Collection.gdoc` | Note: 0.2b Twitter Image Collection | Study this topic |
+| `0.2c Coupling and Cohesion.gdoc` | Note: 0.2c Coupling and Cohesion | Study this topic |
+| `0.3 Software Architecture and Modeling.gdoc` | Note: Software Architecture and Modeling | Study this topic |
+| `0.3a Architecture Diagrams & Images.gdoc` | Note: 0.3a Architecture Diagrams & Images | Study this topic |
+| `0.3b Architecture Styles.gdoc` | Note: 0.3b Architecture Styles | Study this topic |
+| `0.3c Architecture Patterns.gdoc` | Note: 0.3c Architecture Patterns | Study this topic |
+
+## `The Notebook/1. Fundamentals/09. Frameworks, Frontend & Tech Stack/`
+
+Folder for Frameworks, Frontend & Tech Stack. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0 Frameworks, Frontend & Tech Stack - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
+| `0.1 Science of Backend Language Frameworks.gdoc` | Note: Science of Backend Language Frameworks | Study this topic |
+| `0.2 Frontend & Design System Fundamentals.gdoc` | Note: Frontend & Design System Fundamentals | Study this topic |
+| `0.3 Technology Stack Selection.gdoc` | Note: Technology Stack Selection | Study this topic |
+
+## `The Notebook/1. Fundamentals/10. Testing/`
+
+Folder for Testing. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0 Testing - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
+| `0.1 Testing & Load Testing for Backend Systems.gdoc` | Note: Testing & Load Testing for Backend Systems | Study this topic |
+
+## `The Notebook/1. Fundamentals/11. SDLC/`
+
+Folder for SDLC. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0 SDLC - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
+| `0.1 SDLC Overview & Core Phases.gdoc` | Note: SDLC Overview & Core Phases | Study this topic |
+| `0.2 SDLC Models & Methodologies.gdoc` | Note: SDLC Models & Methodologies | Study this topic |
+| `0.3 Requirements, RFCs & ADRs.gdoc` | Note: Requirements, RFCs & ADRs | Study this topic |
+| `0.4 Version Control & Code Review.gdoc` | Note: Version Control & Code Review | Study this topic |
+| `0.5 Build, CI CD & Release Management.gdoc` | Note: Build, CI CD & Release Management | Study this topic |
+| `0.6 Environments, Config & Postmortems.gdoc` | Note: Environments, Config & Postmortems | Study this topic |
+| `0.7 SDLC Security (DevSecOps).gdoc` | Note: SDLC Security (DevSecOps) | Study this topic |
+
+## `The Notebook/1. Fundamentals/12. CI CD & Deployment/`
+
+Folder for CI CD & Deployment. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0 CI CD & Deployment - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
+| `0.1 Version Control, Git Workflows & Code Review.gdoc` | Note: Version Control, Git Workflows & Code Review | Study this topic |
+| `0.2 CI Pipelines & Build Automation.gdoc` | Note: CI Pipelines & Build Automation | Study this topic |
+| `0.3 CD & Deployment Strategies.gdoc` | Note: CD & Deployment Strategies | Study this topic |
+| `0.4 Environments, Config & Release Governance.gdoc` | Note: Environments, Config & Release Governance | Study this topic |
+
+## `The Notebook/1. Fundamentals/13. DevOps & SRE/`
+
+Folder for DevOps & SRE. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0 DevOps & SRE - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
+| `0.1 DevOps Foundations, Linux & Automation Scripting.gdoc` | Note: DevOps Foundations, Linux & Automation Scripting | Study this topic |
+| `0.2 Infrastructure as Code & Configuration Management.gdoc` | Note: Infrastructure as Code & Configuration Management | Study this topic |
+| `0.3 DevSecOps, Secrets & Supply Chain Security.gdoc` | Note: DevSecOps, Secrets & Supply Chain Security | Study this topic |
+| `0.4 Observability, Monitoring, Incidents & Postmortems.gdoc` | Note: Observability, Monitoring, Incidents & Postmortems | Study this topic |
+
+## `The Notebook/1. Fundamentals/14. Cloud Computing/`
+
+Folder for Cloud Computing. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0 Cloud Computing - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
+| `0.1 Linux, Containers & Cloud Basics.gdoc` | Note: Linux, Containers & Cloud Basics | Study this topic |
+| `0.2 AWS Core Services & Cloud Provider Map.gdoc` | Note: AWS Core Services & Cloud Provider Map | Study this topic |
+| `0.3 Containers & Orchestration (Docker, Kubernetes & Tools).gdoc` | Note: Containers & Orchestration (Docker, Kubernetes & Tools) | Study this topic |
+| `0.4 Cloud Fundamentals, IaC & FinOps.gdoc` | Note: Cloud Fundamentals, IaC & FinOps | Study this topic |
+| `0.5 Domain, DNS & Web Hosting.gdoc` | Note: Domain, DNS & Web Hosting | Study this topic |
+
+## `The Notebook/2. HLD/`
+
+Folder for HLD. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0 HLD - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
+| `2.1 Distributed Systems Foundations.gdoc` | Note: Distributed Systems Foundations | Study this topic |
+| `2.10 Architecture (Chapter 1 Buildup).gdoc` | Note: Architecture (Chapter 1 Buildup) | Study this topic |
+| `2.2 Traffic Ingress, Edge & Load Balancing.gdoc` | Note: Traffic Ingress, Edge & Load Balancing | Study this topic |
+| `2.3 Scaling Databases & Distributed Storage.gdoc` | Note: Scaling Databases & Distributed Storage | Study this topic |
+| `2.4 Distributed Caching & Locking.gdoc` | Note: Distributed Caching & Locking | Study this topic |
+| `2.5 Messaging, Queues & Stream Processing.gdoc` | Note: Messaging, Queues & Stream Processing | Study this topic |
+| `2.6 Resilience & Fault Tolerance.gdoc` | Note: Resilience & Fault Tolerance | Study this topic |
+| `2.7 Observability, Deployment & Operations.gdoc` | Note: Observability, Deployment & Operations | Study this topic |
+| `2.8 Real-World HLD Case Studies.gdoc` | Note: Real-World HLD Case Studies | Study this topic |
+| `2.9 Modern Data, SaaS & AI Systems HLD.gdoc` | Note: Modern Data, SaaS & AI Systems HLD | Study this topic |
+
+## `The Notebook/3. Case Studies/`
+
+Folder for Case Studies. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0 Case Studies - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
+
+## `The Notebook/3. Case Studies/Case Studies/`
+
+Folder for Case Studies. Holds the notes of this topic.
+
+## `The Notebook/3. Case Studies/Case Studies/Case Study 1 - FoodTown/`
+
+Folder of the case study on FoodTown. Practise this system design question.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `Project Coverage Matrix  Master Outline versus the 14 FoodTown Steps.gdoc` | Note: Project Coverage Matrix  Master Outline versus the 14 FoodTown Steps | Study this topic |
+| `Step 1  The Problem and the Simplest System That Works.gdoc` | Note: Step 1  The Problem and the Simplest System That Works | Study this topic |
+| `Step 10  Where Is My Food  Real-Time Tracking.gdoc` | Note: Step 10  Where Is My Food  Real-Time Tracking | Study this topic |
+| `Step 11  Money. Payments, Idempotency and Hardening.gdoc` | Note: Step 11  Money. Payments, Idempotency and Hardening | Study this topic |
+| `Step 12  When Things Fail. Zones, Regions and Disaster Recovery.gdoc` | Note: Step 12  When Things Fail. Zones, Regions and Disaster Recovery | Study this topic |
+| `Step 13  Shipping Safely. CI CD, Testing, Monitoring and Infrastructure as Code.gdoc` | Note: Step 13  Shipping Safely. CI CD, Testing, Monitoring and Infrastructure as Code | Study this topic |
+| `Step 14  Cost and Final Review. Cloud Cost Control and the Full Picture.gdoc` | Note: Step 14  Cost and Final Review. Cloud Cost Control and the Full Picture | Study this topic |
+| `Step 2  Put FoodTown on the Internet.gdoc` | Note: Step 2  Put FoodTown on the Internet | Study this topic |
+| `Step 3  Users and Security.gdoc` | Note: Step 3  Users and Security | Study this topic |
+| `Step 4  Slow Reads, Indexes and Caching.gdoc` | Note: Step 4  Slow Reads, Indexes and Caching | Study this topic |
+| `Step 5  Too Much Traffic, Load Balancer and Scaling Out.gdoc` | Note: Step 5  Too Much Traffic, Load Balancer and Scaling Out | Study this topic |
+| `Step 6  The Database Becomes the Limit, Replication and Sharding.gdoc` | Note: Step 6  The Database Becomes the Limit, Replication and Sharding | Study this topic |
+| `Step 7  Slow Jobs and Sudden Bursts, Queues, Workers and Rate Limiting.gdoc` | Note: Step 7  Slow Jobs and Sudden Bursts, Queues, Workers and Rate Limiting | Study this topic |
+| `Step 8  Too Big for One Codebase, Containers, Kubernetes and Services.gdoc` | Note: Step 8  Too Big for One Codebase, Containers, Kubernetes and Services | Study this topic |
+| `Step 9  Heavy Content, Object Storage, CDN and Search.gdoc` | Note: Step 9  Heavy Content, Object Storage, CDN and Search | Study this topic |
+
+## `The Notebook/3. Case Studies/Case Studies/Case Study 2 - TinyLink/`
+
+Folder of the case study on TinyLink. Practise this system design question.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `Case Study 2 Lane Sheet  TinyLink, a URL Shortener and Paste Service.gdoc` | Case study note: Case Study 2 Lane Sheet  TinyLink, a URL Shortener and Paste Service | Interview practice |
+| `Case Study 2 Problem Note  TinyLink. A URL Shortener and Paste Service.gdoc` | Case study note: Case Study 2 Problem Note  TinyLink. A URL Shortener and Paste Service | Interview practice |
+| `Case Study 2, Step 1  The Key. Base 62, Collisions and Unique ID Generation.gdoc` | Case study note: Case Study 2, Step 1  The Key. Base 62, Collisions and Unique ID Generation | Interview practice |
+| `Case Study 2, Step 2  The Read Path. Cache, Read Replicas, 301 and 302, Hot Keys and Stampede.gdoc` | Case study note: Case Study 2, Step 2  The Read Path. Cache, Read Replicas, 301 and 302, Hot Keys and Stampede | Interview practice |
+| `Case Study 2, Step 3  Time and Abuse.gdoc` | Case study note: Case Study 2, Step 3  Time and Abuse | Interview practice |
+| `Case Study 2, Step 4  Counting Clicks.gdoc` | Case study note: Case Study 2, Step 4  Counting Clicks | Interview practice |
+| `Case Study 2, Step 5  Ship and Prove.gdoc` | Case study note: Case Study 2, Step 5  Ship and Prove | Interview practice |
+
+## `The Notebook/3. Case Studies/Case Studies/Case Study 3 - Social Feed/`
+
+Folder of the case study on Social Feed. Practise this system design question.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `Case Study 3 Lane Sheet  ChirpLine.gdoc` | Case study note: Case Study 3 Lane Sheet  ChirpLine | Interview practice |
+| `Case Study 3 Problem Note  ChirpLine. A Social Feed.gdoc` | Case study note: Case Study 3 Problem Note  ChirpLine. A Social Feed | Interview practice |
+| `Case Study 3, Step 1  The Pull Model. Fan-Out on Read, the Merge, Tail Latency and the Wall.gdoc` | Case study note: Case Study 3, Step 1  The Pull Model. Fan-Out on Read, the Merge, Tail Latency and the Wall | Interview practice |
+| `Case Study 3, Step 2  The Push Model. Fan-Out on Write, the Timeline Cache, Workers and Queues.gdoc` | Case study note: Case Study 3, Step 2  The Push Model. Fan-Out on Write, the Timeline Cache, Workers and Queues | Interview practice |
+| `Case Study 3, Step 3  The Celebrity Problem. The Hybrid Feed, the Follower Threshold and Merge at Read Time.gdoc` | Case study note: Case Study 3, Step 3  The Celebrity Problem. The Hybrid Feed, the Follower Threshold and Merge at Read Time | Interview practice |
+| `Case Study 3, Step 4  The Follow Graph. Edges in Both Directions, Sharding by User and Hot Users.gdoc` | Case study note: Case Study 3, Step 4  The Follow Graph. Edges in Both Directions, Sharding by User and Hot Users | Interview practice |
+| `Case Study 3, Step 5  Ranking and Pages. Best First, and a Cursor That Never Loses Its Place.gdoc` | Case study note: Case Study 3, Step 5  Ranking and Pages. Best First, and a Cursor That Never Loses Its Place | Interview practice |
+| `Case Study 3, Step 6  Media and Notifications. Photos That Skip the Servers, and Pushes That Know When to Stay Quiet.gdoc` | Case study note: Case Study 3, Step 6  Media and Notifications. Photos That Skip the Servers, and Pushes That Know When to Stay Quiet | Interview practice |
+| `Case Study 3, Step 7  When It Fails. Lag, Retries, Lost Caches, and Deletes That Must Really Delete.gdoc` | Case study note: Case Study 3, Step 7  When It Fails. Lag, Retries, Lost Caches, and Deletes That Must Really Delete | Interview practice |
+| `Case Study 3, Step 8  Ship and Prove.gdoc` | Case study note: Case Study 3, Step 8  Ship and Prove | Interview practice |
+
+## `The Notebook/3. Case Studies/Case Studies/Case Study 4 - Chat and Messaging/`
+
+Folder of the case study on Chat and Messaging. Practise this system design question.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `Case Study 4, Problem Note  PingChat, Chat and Messaging.gdoc` | Case study note: Case Study 4, Problem Note  PingChat, Chat and Messaging | Interview practice |
+| `Case Study 4, Step 1  Polling.gdoc` | Case study note: Case Study 4, Step 1  Polling | Interview practice |
+| `Case Study 4, Step 2  Persistent Connections. WebSocket Gateways, Connection State and Routing a User to a Gateway.gdoc` | Case study note: Case Study 4, Step 2  Persistent Connections. WebSocket Gateways, Connection State and Routing a User to a Gateway | Interview practice |
+
+## `The Notebook/3. Case Studies/Case Studies/Case Study 5 - Rate Limiter/`
+
+Folder of the case study on Rate Limiter. Practise this system design question.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `Case Study 5 - Rate Limiter.gdoc` | Case study note: Rate Limiter | Interview practice |
+
+## `The Notebook/3. Case Studies/Case Studies/Generic Template for System Design/`
+
+Folder for Generic Template for System Design. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `Generic Template for System Design.gdoc` | Generic Template for System Design: the method or comparison used for case studies | Start any new case study from it |
+| `Template Comparison for System Design.gdoc` | Template Comparison for System Design: the method or comparison used for case studies | Start any new case study from it |
+
+## `The Notebook/3. Case Studies/Interview Questions/`
+
+Folder for Interview Questions. Holds the notes of this topic.
+
+## `The Notebook/3. Case Studies/Shared/`
+
+Folder for Shared. Holds the notes of this topic.
+
+## `The Notebook/4. Real-World Projects/`
+
+Folder for Real-World Projects. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0 Real-World Projects - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
+
+## `The Notebook/4. Real-World Projects/Project 1 - SquareHealth VMS/`
+
+Folder of the hands-on project SquareHealth VMS. Build it to practise the topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0 Project 1 - SquareHealth VMS  Overview, Stack and Statistics.gdoc` | Note: Project 1 - SquareHealth VMS  Overview, Stack and Statistics | Study this topic |
+| `1.1 Project 1 - SquareHealth VMS  Requirements.gdoc` | Note: Project 1 - SquareHealth VMS  Requirements | Study this topic |
+| `1.2 Project 1 - SquareHealth VMS  Architecture, Contracts and Database.gdoc` | Note: Project 1 - SquareHealth VMS  Architecture, Contracts and Database | Study this topic |
+| `1.3 Project 1 - SquareHealth VMS  Testing, Deployment and Findings.gdoc` | Note: Project 1 - SquareHealth VMS  Testing, Deployment and Findings | Study this topic |
+
+## `The Notebook/4. Real-World Projects/Project 2 - Publications, Videos and Courses/`
+
+Folder of the hands-on project Publications, Videos and Courses. Build it to practise the topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0 Project 2 - Publications, Videos and Courses  Brief and Mapping to VMS.gdoc` | Note: Project 2 - Publications, Videos and Courses  Brief and Mapping to VMS | Study this topic |
+| `1.1 Project 2 on WordPress - Requirements and Planning (Step 1).gdoc` | Note: Project 2 on WordPress - Requirements and Planning (Step 1) | Study this topic |
+| `1.2 Project 2 on WordPress - Architecture, Plugins, Data and Contracts (Steps 2 to 4).gdoc` | Note: Project 2 on WordPress - Architecture, Plugins, Data and Contracts (Steps 2 to 4) | Study this topic |
+| `1.3 Project 2 on WordPress - Build, Testing, CI CD, Deployment and Roadmap (Steps 5 to 8).gdoc` | Note: Project 2 on WordPress - Build, Testing, CI CD, Deployment and Roadmap (Steps 5 to 8) | Study this topic |
+| `1.4 Project 2 on WordPress - Getting Started Checklist (what to settle before building).gdoc` | Note: Project 2 on WordPress - Getting Started Checklist (what to settle before building) | Study this topic |
+| `1.5 Project 2 on WordPress - Technology Stack and Plugins in Detail.gdoc` | Note: Project 2 on WordPress - Technology Stack and Plugins in Detail | Study this topic |
+
+## `The Notebook/5. skills Research/`
+
+Folder for skills Research. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `skills research.gdoc` | Note: skills research | Study this topic |
+
+## `The Notebook/Related Documents/`
+
+Folder for Related Documents. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `backend-course.pptx` | Note: backend-course | Study this topic |
+
