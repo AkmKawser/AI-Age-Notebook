@@ -4,31 +4,18 @@ Checked against Drive on 2026-12-25 (read only). Account for every write: the on
 
 ## Layout
 
-```
-The Notebook/
-  System Design — Master Outline & Document Directory     (the Master Index, one Google Doc)
-  1. Fundamentals/
-    <NN. Topic>/                                          (for example 03. Networking)
-      0.0 <Topic name> - Overview                         (Google Doc, directly in the topic folder)
-      <code> <Note name>/                                 (one folder per note)
-        <code> <Note name>                                (the note, Google Doc, Landscape)
-        Slides - <code> <Note name>/
-          <code> <Note name> - <NN> <section title>       (one deck per section)
-  2. HLD/
-    0.0 HLD - Overview
-    <code> <Note name>/                                   (same inside layout as above)
-  3. Case Studies/
-    0.0 Case Studies - Overview
-    Case Study Plan/
-    Case Studies/
-      Case Study N - <Name>/                              (all docs of one case study)
-    Interview Questions/
-    Shared/
-  4. Real-World Projects/
-    0.0 Real-World Projects - Overview
-    Project N - <Name>/                                   (all docs of one project)
-  Source Links/                                           (NEW: Drive copy of the source link list)
-```
+| Folder (inside `The Notebook`) | What goes directly inside |
+|---|---|
+| (the folder itself) | `System Design — Master Outline & Document Directory`, the Master Index |
+| `1. Fundamentals` | one folder per topic, for example `03. Networking` |
+| a topic folder | `0.0 <Topic name> - Overview` and one folder per note |
+| `2. HLD` | `0.0 HLD - Overview` and one folder per note |
+| a note folder `<code> <Note name>` | the note (Google Doc, Landscape) and `Slides - <code> <Note name>` |
+| `Slides - <code> <Note name>` | one deck per section: `<code> <Note name> - <NN> <section title>` |
+| `3. Case Studies` | `0.0 Case Studies - Overview`, `Case Study Plan`, `Case Studies`, `Interview Questions`, `Shared` |
+| `Case Studies` (inside `3. Case Studies`) | `Case Study N - <Name>`, all docs of one case study |
+| `4. Real-World Projects` | `0.0 Real-World Projects - Overview` and `Project N - <Name>`, all docs of one project |
+| `Source Links` (NEW) | the Drive copy of the source link list |
 
 ## Rules
 
