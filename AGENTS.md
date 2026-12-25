@@ -50,6 +50,10 @@ Without that line the note is System Design.
 - **Ask which subject and topic the source belongs to and wait for the answer** before using it.
 - Files in `Ingestion/Random/` stay out of Git (the repository is public). Never add them with `git add -f`.
 
+## Write notes from the user's sources (Rule 129)
+
+Before writing a note, look up the topic on the `Source Links` tab and read the matching parts of those sources. Write in your own words and credit them. Their pictures may be used with an `Image credit:` line, in the Drive note only, never in Git.
+
 ## Source links: they live in the Master Index
 
 After the user has answered, save the link at once in the table on the `Source Links` tab of the Master Index (its own tab, not the outline tab).
