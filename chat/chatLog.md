@@ -7057,3 +7057,11 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **Actions:** Restarted the universal-rules, autopush and rules-gate watchers, which were running old code; all six run now. The login launchers use the old System-Design path, which is a link to this folder, so they were left as they are. AGENTS.md now says to run start_watchers.ps1 at every session start. Formatted the Source Links tab (it was portrait, now landscape) and added the same intro and heading to the local copy. Wrote engine/scripts/add_source_link.py with 16 tests (all pass), a dry run and a trial on a copy of the index; the live Google write is untested until the one-time setup is done. Found that reading several rule pages at once loses records in the rules gate.
 
 **Response:** Watchers active, tab formatted, script ready after a one-time Google setup.
+
+## 2026-12-25: Google setup for add_source_link.py and scripts documentation
+
+**User:** (Bengali) Do the setup yourself. How is this different from the HTML and .note systems, and which is better? Then finish the setup and write a documentation folder explaining every script in detail in one Markdown file.
+
+**Actions:** In Google Cloud (project ai-age-notebook): enabled the Docs API, set up the sign-in screen (the user approved the data policy), added the account as a test user, created a Desktop client and moved its key file to the private folder in the user profile. The user signed in; a run with an already listed course reported that both copies had it. Wrote docs/scripts/SCRIPTS.md: reusable scripts explained with why and limits, all others listed.
+
+**Response:** Setup done; a first real new row is still untested. The sign-in expires every 7 days while the app is in Testing. The gdocs tool some scripts need is not installed here.
