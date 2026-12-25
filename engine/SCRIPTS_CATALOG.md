@@ -98,7 +98,6 @@ The groups come from file names, docstrings and imports, so check a row before r
 |---|---|
 | `gdocs_notes/extract_topic_images.py` | nothing |
 | `route_books.py` | subject name, topic folders |
-| `source_index.py` | nothing |
 | `watch_books_inbox.py` | subject name |
 
 ### Shared libraries

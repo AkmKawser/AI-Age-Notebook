@@ -34,7 +34,7 @@ t(1556, 56, "core = reused again and again  |  NEW = now works for System Design
 
 # row 1: the path of a note
 t(44, 92, "The path of a note", 16, "start", 700, B)
-card(44, 110, G, "disk", "1. Sources", "Takes in your material", "source_index.py, route_books.py", 8, 4)
+card(44, 110, G, "disk", "1. Sources", "Takes in your material", "route_books.py", 8, 3)
 card(444, 110, B, "document", "2. Note creation", "Writes the note", "note_md.py, full_lib.py", 86, 7)
 card(844, 110, B, "app", "3. Diagrams, pictures", "Draws the figures", "alex_xu_diagrams.py", 70, 7)
 card(1244, 110, P, "app", "4. Slides", "Makes animated decks", "note_deck.py, slide_lib.py", 313, 6, w=312)

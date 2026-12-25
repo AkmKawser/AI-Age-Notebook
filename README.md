@@ -40,12 +40,12 @@ The System Design track also aims to turn a project idea, or a system already bu
 |---|---|
 | 1. Give a source | A Google Drive link for a book or course; a link or a file for anything else |
 | 2. Ask first | The agent asks which subject and topic the source belongs to, and waits |
-| 3. Save the link | It goes into the source index, so it is never asked for twice |
+| 3. Save the link | It goes into the Source Links table of the outline, so it is never asked for twice |
 | 4. Read and write | The agent reads the source, then writes the note and draws its diagrams |
 | 5. Pass the gate | The note must pass the rules check before it can be published |
 | 6. Publish | The note and its slides go to Google Drive, and the outline links to them |
 
-The agent may also use web research; the pages it relies on are saved in the same index.
+The agent may also use web research; the pages it relies on are saved in the same table.
 
 ## Repository layout
 
@@ -66,7 +66,7 @@ AI-Age-Notebook/
 │   │   └── 2.HLD/           Distributed systems, traffic, storage, messaging, case studies
 │   ├── artificial-intelligence/
 │   └── science-of-coding/
-├── Ingestion/           Source links and the drop-off folder for random files
+├── Ingestion/           The drop-off folder for random files
 ├── architecture/        Architecture documents and pictures
 └── Archived/            Older Markdown notes and projects
 ```
@@ -106,13 +106,7 @@ The other types are `catalog`, `case-study`, `project`, `overview`, `step` and `
 
 Files dropped in `Ingestion/Random/` stay on the computer and are never committed.
 
-Links are kept in two places: [`Ingestion/source_index.csv`](Ingestion/source_index.csv) here, and a `Source Links` sheet per subject on Google Drive.
-
-```bash
-python engine/scripts/source_index.py add --type Book --subject S --name N --link URL
-python engine/scripts/source_index.py find WORDS
-python engine/scripts/source_index.py list
-```
+Links are kept in the `Source Links` table at the end of the [Master Outline](topics/system-design/System%20Design%20%E2%80%94%20Master%20Outline%20%26%20Document%20Directory.docx), in the Google Doc and in its copy here.
 
 ## Scripts
 

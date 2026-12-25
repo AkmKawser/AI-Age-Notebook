@@ -7025,3 +7025,11 @@ User asked (in Bengali) to check the first picture, to show the implemented fold
 
 User asked (in Bengali) to change the GitHub About text and topic tags to cover System Design, AI and coding (done on GitHub), to keep each subject's Master Outline inside its topics folder, to have only one README in the whole project, and to keep the rules in their own folder so that chat/ holds only the chat log. Moved the two rules files to rules/, the System Design Master Outline to topics/system-design/, removed four subfolder README files, and updated scripts, documents and the folder picture.
 
+
+## 2026-12-25: Source links moved into the Master Index
+
+**User request (in Bengali):** keep the source links in the local and cloud Master Index instead of separate files. Delete the source link and source index files and the Source Links folder. Columns: category, full course name (from Udemy), course URL, course location in Google Drive.
+
+**Agentic log:** read both rules files in full (rules gate). Added a `Source Links` table with the four columns to the Master Index Google Doc and to the local .docx copy (added directly, no export tool on this computer). Moved the Drive `Source Links` folder, with its three empty sheets, to the Drive trash. Removed `Ingestion/source_index.csv` (header only, no entries) and moved `engine/scripts/source_index.py` to `Archived/scripts/`. Updated AGENTS.md, Rules 127 and 128, README.md, the script catalog and three architecture pictures.
+
+**Response:** done; waiting for the course link.

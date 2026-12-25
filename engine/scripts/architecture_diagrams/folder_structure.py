@@ -45,7 +45,7 @@ line([(800, 196), (800, 214)])
 card(xs[0], 216, B, "document", "chat/", "history only", [
     ("chatLog.md", "")])
 card(xs[1], 216, G, "disk", "Ingestion/", "what you give in", [
-    ("source_index.csv  (your links)", ""), ("Random/  (dropped files)", "")])
+    ("Random/  (dropped files)", "")])
 card(xs[2], 216, P, "gear", "engine/", "code that does the work", [
     ("scripts/  (all the code)", ""), ("subjects/  (one per subject)", ""),
     ("diagram_style/  (icons, shapes)", ""), ("SCRIPTS_CATALOG.md", "")])

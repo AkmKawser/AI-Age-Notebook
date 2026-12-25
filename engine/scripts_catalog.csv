@@ -575,7 +575,6 @@ engine/scripts/scaffold_engine.py,Watchers and repo tools,one-time or single use
 engine/scripts/watch_chatlog.py,Watchers and repo tools,one-time or single use,,127,Watcher for chat/chatLog.md.
 engine/scripts/gdocs_notes/extract_topic_images.py,Sources and ingestion,core,,64,
 engine/scripts/route_books.py,Sources and ingestion,core,"subject name, topic folders",105,"Scans AI-Age-Notebook/Ingestion/Random/ for newly uploaded files,"
-engine/scripts/source_index.py,Sources and ingestion,core,,130,Source index: remembers every source link so a later agent or session can find it.
 engine/scripts/watch_books_inbox.py,Sources and ingestion,core,subject name,120,Watches AI-Age-Notebook/Ingestion/Random/ for newly added files.
 engine/scripts/extract_chapters.py,Sources and ingestion,one-time or single use,,80,Parses and generates comprehensive markdown files for all 40 chapters of
 engine/scripts/extract_highres_book_images.py,Sources and ingestion,one-time or single use,topic folders,154,Extracts ultra-high-resolution (2000+ px) lossless raster images directly

@@ -47,24 +47,25 @@ Without that line the note is System Design.
 - **Ask which subject and topic the source belongs to and wait for the answer** before using it.
 - Files in `Ingestion/Random/` stay out of Git (the repository is public). Never add them with `git add -f`.
 
-## Source links: save them, find them
+## Source links: they live in the Master Index
 
-After the user has answered, save the link at once. A web page you use for a note is saved under the note's subject.
-Before asking the user for a source again, search the index.
+After the user has answered, save the link at once in the `Source Links` table at the end of the Master Index.
+Before asking the user for a source again, search that table.
 
-- save: `python engine/scripts/source_index.py add --type Book|Course|Random|Web --subject S --name N --link URL` (local Random file: `--file PATH`)
-- find: `python engine/scripts/source_index.py find WORDS` (or `list`)
-- after using it in a note: `python engine/scripts/source_index.py used ID "note code"`
+| Column | What goes in it |
+|---|---|
+| Category | the topic it belongs to, for example Operating System or Networking |
+| Course Name | the full name, taken from the course page (Udemy) |
+| Course URL | the course page address |
+| Course Location | the folder in the user's Google Drive, starting from `My Drive`, never a share link |
+
+A book or random source uses the same table, with its title as the name.
 
 There are two copies, and both must stay (set by the user):
 
-1. **Local**: `Ingestion/source_index.csv`, kept in Git.
-2. **Cloud**: Google Drive, `The Notebook/Source Links/Source Links - <Subject>` (Rule 127). After a save, add the same
-   row to that subject's sheet with the Google Sheets connector of the account Rule 95 names.
+1. **Cloud**: the Master Index Google Doc (`index_doc_id` in `engine/subjects/system-design.json`), with the account
+   Rule 95 names. Add the row here first.
+2. **Local**: the same table in the `.docx` copy under `topics/system-design/`, refreshed from the cloud copy (Rule 90).
 
-The repository is public, so:
-
-- before saving a Google Drive link, check the file's sharing. If anyone with the link can open it, or you cannot
-  check, tell the user and do not save it until they say so.
-- `--owner` is `me` or `other`, never a name or an email address.
-- after `add` or `used`, commit and push `Ingestion/source_index.csv`.
+The repository is public, so whatever is in the local copy is public. Never write a name, an email address or a Drive
+share link in the table. There is no separate source file, list or folder.
