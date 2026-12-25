@@ -6919,3 +6919,7 @@ This file records the chronological session log of all user requests, architectu
 ### 2026-12-25 (Claude): Master Index names
 - User (in Bengali): there will be separate Master Indexes: Master Index - System Design, - Artificial Intelligence, - Coding.
 - Claude: added the names to chat/drive_layout_draft.md. No Drive file renamed or created.
+
+### 2026-12-25 (Claude): Rule 127 added
+- User (in Bengali): add these rules to the file scaffolding rules; all notes are under The Notebook.
+- Claude: added Rule 127 (category F) to chat/universal_rules.md. No Drive file changed.

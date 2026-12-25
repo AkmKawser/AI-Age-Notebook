@@ -1,4 +1,4 @@
-# Draft rule: Google Drive layout for System Design (NOT in force until the user approves it)
+# Google Drive layout check (approved; now Rule 127 in universal_rules.md, which is the version in force)
 
 Checked against Drive on 2026-12-25 (read only). Account for every write: the one named in Rule 95.
 

@@ -37,7 +37,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 74, Rule 75, Rule 83 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71, Rule 111, Rule 113, Rule 116, Rule 122 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82, Rule 119, Rule 120, Rule 121, Rule 125 |
-| F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61, Rule 76, Rule 90, Rule 126 |
+| F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61, Rule 76, Rule 90, Rule 126, Rule 127 |
 | G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80, Rule 110, Rule 114, Rule 115, Rule 123, Rule 124 |
 
 | Rule | Title | Category |
@@ -143,6 +143,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 124 | Index every topic, write notes only for system design topics | G |
 | 125 | Every note has an animated Google Slides deck | E |
 | 126 | One Drive folder per note, holding the note and its slides | F |
+| 127 | Google Drive scaffolding and Master Index names | F |
 
 ---
 
@@ -1122,7 +1123,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 124 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 125 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
@@ -1679,3 +1680,32 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 - **Moving**: a Drive move keeps the link, so moving a note into its folder breaks no link. Never edit a note's content to move it (Rules 21 and 32).
 - **Exception**: Project notes stay in their Project folder (Rule 99).
 - For where a doc sits, this replaces the flat layout of Rule 96.
+
+### Rule 127: Google Drive scaffolding and Master Index names (Category F, added 2026-12-25)
+
+- **Directive (set by the user)**: all notes live under the Drive folder `The Notebook`. Each subject has its own Master Index, named `Master Index - <Subject>`: `Master Index - System Design`, `Master Index - Artificial Intelligence`, `Master Index - Coding`.
+- **Account**: Rule 95.
+
+| Folder (inside `The Notebook`) | What goes directly inside |
+|---|---|
+| (the folder itself) | `Master Index - System Design` (today titled `System Design — Master Outline & Document Directory`) |
+| `1. Fundamentals` | one folder per topic, for example `03. Networking` |
+| a topic folder | `0.0 <Topic name> - Overview` and one folder per note |
+| `2. HLD` | `0.0 HLD - Overview` and one folder per note |
+| a note folder `<code> <Note name>` | the note (Google Doc, Landscape) and `Slides - <code> <Note name>` |
+| `Slides - <code> <Note name>` | one deck per section: `<code> <Note name> - <NN> <section title>` |
+| `3. Case Studies` | `0.0 Case Studies - Overview`, `Case Study Plan`, `Case Studies`, `Interview Questions`, `Shared` |
+| `Case Studies` (inside `3. Case Studies`) | `Case Study N - <Name>`, all docs of one case study |
+| `4. Real-World Projects` | `0.0 Real-World Projects - Overview` and `Project N - <Name>`, all docs of one project |
+| `Source Links` | the Drive copy of the source link list |
+
+1. **Look first**: before creating anything, look for the folder or doc by name in its parent. Never create a second one.
+2. **New note**: create its folder, then the note inside it, then its `Slides - ...` folder.
+3. **Names**: folder, note and slides folder carry the same name. Rename them together, and only when the user asks.
+4. **Overview**: the Overview doc stays directly in its topic folder and gets no folder of its own.
+5. **Index**: every new or renamed note gets its link in its own subject's Master Index in the same turn; then refresh the local .docx copy.
+6. **Moving**: a move keeps the link. Never edit a note's content to move it.
+7. **Care**: duplicates go to `.trash` first (Rule 112). Never move or delete what the user made without asking.
+8. **Old HLD notes** that sit directly in `2. HLD` are moved into their own folders only when the user asks.
+- **Not decided yet**: the folder names for Artificial Intelligence and Coding inside `The Notebook`. Ask before creating them.
+- **Replaces**: where a doc sits under Rule 96, and the folder names and order under Rule 99. Rules 97, 125 and 126 stay.
