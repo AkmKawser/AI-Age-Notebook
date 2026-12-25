@@ -2,9 +2,9 @@
 
 This repository is actively worked on by **both Claude Code and Google Antigravity**. To keep every tool and machine synchronized without conflicts:
 
-1. **Always Read Universal Rules First**: Follow [`chat/universal_rules.md`](chat/universal_rules.md) as the single source of truth for every subject (including Rule 85: always respond in English).
-   - For System Design work, also follow [`chat/rules-system_design.md`](chat/rules-system_design.md) (including the Cloud-First `System Design — Master Outline & Document Directory`, its Rule 90).
-   - A new rule for one subject only goes in `chat/rules-<subject>.md`; a rule for every subject goes in the universal file.
+1. **Always Read Universal Rules First**: Follow [`rules/universal_rules.md`](rules/universal_rules.md) as the single source of truth for every subject (including Rule 85: always respond in English).
+   - For System Design work, also follow [`rules/rules-system_design.md`](rules/rules-system_design.md) (including the Cloud-First `System Design — Master Outline & Document Directory`, its Rule 90).
+   - A new rule for one subject only goes in `rules/rules-<subject>.md`; a rule for every subject goes in the universal file.
 2. **Sync Before & After Every Task (Rule 91)**:
    - Before editing any files, ensure the latest remote changes from the other agent are pulled:
      ```bash
@@ -15,13 +15,13 @@ This repository is actively worked on by **both Claude Code and Google Antigravi
      python engine/scripts/watch_github_autopush.py --once
      ```
 3. **Background Watchers**:
-   - `engine/scripts/watch_universal_rules.py` — syncs `chat/universal_rules.md`, `chat/rules-system_design.md` and `chat/chatLog.md`.
+   - `engine/scripts/watch_universal_rules.py` — syncs `rules/universal_rules.md`, `rules/rules-system_design.md` and `chat/chatLog.md`.
    - `engine/scripts/watch_github_autopush.py` — auto-commits, rebases, and pushes all repository updates to `origin/main` (and pulls every 60s).
    - Start both silently on Windows via `engine/scripts/start_watchers.ps1`.
 
 ## No note without the rules gate (Rule 110)
 
-Before publishing or adding any note: read the whole of `chat/universal_rules.md` and every `chat/rules-*.md`, then run
+Before publishing or adding any note: read the whole of `rules/universal_rules.md` and every `rules/rules-*.md`, then run
 `python engine/scripts/watch_rules_gate.py check NOTE.docx --type concept|catalog|case-study|project|overview|step`
 and publish only the file that passed. If the check fails or cannot run, do not add the note.
 

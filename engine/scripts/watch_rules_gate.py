@@ -1,6 +1,6 @@
 """Universal Rules gate and watcher (Rule 110).
 
-No note is published unless (1) the agent read every line of the current chat/universal_rules.md and chat/rules-*.md
+No note is published unless (1) the agent read every line of the current rules/universal_rules.md and rules/rules-*.md
 and (2) the note file passed the machine checks against that same version of the rules.
 
     python watch_rules_gate.py --watch                 track the rules file (background watcher)
@@ -26,7 +26,7 @@ from datetime import datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-RULES = REPO / "chat" / "universal_rules.md"
+RULES = REPO / "rules" / "universal_rules.md"
 HOME = Path.home() / ".system-design-gate"
 STATE, RECEIPTS, READS, LOG = (HOME / n for n in ("state.json", "receipts.json", "reads.json", "watcher.log"))
 
@@ -42,7 +42,7 @@ H2_COUNT = {"catalog": 9, "case-study": 8}
 
 
 def rules_files() -> list[Path]:
-    """Every rules file: the universal one and each subject's chat/rules-<subject>.md."""
+    """Every rules file: the universal one and each subject's rules/rules-<subject>.md."""
     return [RULES, *sorted(RULES.parent.glob("rules-*.md"))]
 
 

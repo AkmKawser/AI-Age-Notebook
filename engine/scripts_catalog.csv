@@ -21,7 +21,7 @@ engine/scripts/gdocs_notes/verify_2_1_final.py,Checking,one-time or single use,,
 engine/scripts/gdocs_notes/verify_auth_category2_all.py,Checking,one-time or single use,,130,
 engine/scripts/gdocs_notes/verify_rule45_live.py,Checking,one-time or single use,,81,
 engine/scripts/gdocs_notes/verify_rule7.py,Checking,one-time or single use,,65,
-engine/scripts/rules_checklist.py,Checking,one-time or single use,subject name,209,"One entry for EVERY rule in chat/universal_rules.md, plus the deep content checks of a Concept note."
+engine/scripts/rules_checklist.py,Checking,one-time or single use,subject name,209,"One entry for EVERY rule in rules/universal_rules.md, plus the deep content checks of a Concept note."
 engine/scripts/test_note_learning.py,Checking,one-time or single use,,141,
 engine/scripts/gdocs_notes/build_hld_outline_tab.py,Note creation,core,"Doc/folder ID, subject name, Doc tab ID",458,
 engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py,Note creation,core,"Doc/folder ID, subject name, Doc tab ID",219,Generates System_Design_Index.docx at the repository root with clickable
@@ -570,7 +570,7 @@ engine/scripts/suggest_commit_msg.py,Watchers and repo tools,core,,173,"Outputs 
 engine/scripts/watch_agent_activity.py,Watchers and repo tools,core,,238,Watch what every AI agent changes in this repository and tell the other agents.
 engine/scripts/watch_diagram_store.py,Watchers and repo tools,core,,177,Watcher for the diagram store (Rule 114).
 engine/scripts/watch_github_autopush.py,Watchers and repo tools,core,subject name,189,Automatically watch the AI-Age-Notebook repository and push updates to GitHub.
-engine/scripts/watch_universal_rules.py,Watchers and repo tools,core,,150,Keep chat/universal_rules.md and chat/chatLog.md in sync with GitHub (Rule 61).
+engine/scripts/watch_universal_rules.py,Watchers and repo tools,core,,150,Keep rules/universal_rules.md and chat/chatLog.md in sync with GitHub (Rule 61).
 engine/scripts/scaffold_engine.py,Watchers and repo tools,one-time or single use,topic folders,153,Automated Query Subfolder Creator & Real-Time Directory Watcher
 engine/scripts/watch_chatlog.py,Watchers and repo tools,one-time or single use,,127,Watcher for chat/chatLog.md.
 engine/scripts/gdocs_notes/extract_topic_images.py,Sources and ingestion,core,,64,

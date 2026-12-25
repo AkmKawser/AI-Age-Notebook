@@ -18,8 +18,11 @@ AI-Age-Notebook/
 ├── engine/                                   # Computational & Agentic Engine Subsystem
 │   └── engine.md                             # Scaffolding logic, 3-tier ingestion, RAG & STT rules
 │
-├── chat/                                     # Governance, Logging & Rules Subsystem
+├── rules/                                    # Rules for every agent
 │   ├── universal_rules.md                    # 22 Permanent Operational Invariants (HITL, Audits, etc.)
+│   └── rules-system_design.md                # System Design only
+│
+├── chat/                                     # Chat log only
 │   └── chatLog.md                            # Full-fidelity chronological transcript of all turns
 │
 └── topics/                                   # Domain Knowledge & Learning Roadmaps Root
@@ -65,7 +68,7 @@ AI-Age-Notebook/
 | `architecture/architecture.md` | File | Agent | Detailed system design, subsystem blueprints, data flow diagrams, and lifecycle. |
 | `architecture/folderstructure.md` | File | Agent | Canonical filesystem tree and directory naming conventions (this file). |
 | `engine/engine.md` | File | Agent | Autonomous engine rules: leaf discovery, automated scaffolding, Two-Tier RAG, Playwright, STT. |
-| `chat/universal_rules.md` | File | Agent / User | 22 permanent operational invariants (HITL Git confirmation, rendering audits, logging, live doc pre-read). |
+| `rules/universal_rules.md` | File | Agent / User | 22 permanent operational invariants (HITL Git confirmation, rendering audits, logging, live doc pre-read). |
 | `chat/chatLog.md` | File | Agent | Full-fidelity chronological conversation and background action transcript. |
 | `topics/` | Directory | User / Agent | Root container hosting all learning topics and roadmaps. |
 | `topics/<topic>/outline_<topic>.md` | File | User | Topic manifest specifying which subfolder is the terminal leaf node. |

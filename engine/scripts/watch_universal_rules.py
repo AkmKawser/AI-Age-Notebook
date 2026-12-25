@@ -1,4 +1,4 @@
-"""Keep chat/universal_rules.md and chat/chatLog.md in sync with GitHub (Rule 61).
+"""Keep rules/universal_rules.md and chat/chatLog.md in sync with GitHub (Rule 61).
 
 Whichever tool edits these files (Claude Code, Gemini, Antigravity, an editor), this
 watcher notices the change, waits until the files have been quiet for a few seconds,
@@ -20,7 +20,7 @@ import time
 from pathlib import Path
 
 REPO = str(Path(__file__).resolve().parents[2])  # this repository, wherever it is cloned
-FILES = ["chat/universal_rules.md", "chat/rules-system_design.md", "chat/chatLog.md"]
+FILES = ["rules/universal_rules.md", "rules/rules-system_design.md", "chat/chatLog.md"]
 HOME = os.path.expanduser("~")
 LOG = os.path.join(HOME, "universal_rules_watcher.log")
 LOCK = os.path.join(HOME, ".universal_rules_watcher.lock")

@@ -284,7 +284,7 @@ def find_serial_insert_index(body: list, topic_code: str) -> int:
 
 def rule68_70_content_gate(ops: list, topic_code: str):
     """Automated pre-flight Rule 68 & Rule 70 depth/jargon gate before touching Google Docs."""
-    rules_path = Path(__file__).resolve().parents[2] / "chat" / "universal_rules.md"
+    rules_path = Path(__file__).resolve().parents[2] / "rules" / "universal_rules.md"
     if not rules_path.exists():
         print(f"[{topic_code}] BLOCKED: {rules_path} missing!", file=sys.stderr)
         sys.exit(1)

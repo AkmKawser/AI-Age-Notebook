@@ -53,13 +53,14 @@ The agent may also use web research; the pages it relies on are saved in the sam
 AI-Age-Notebook/
 ├── AGENTS.md            Instructions for every AI agent
 ├── CLAUDE.md            Points Claude Code to AGENTS.md
-├── chat/                Rules and the chat log
+├── rules/               Rules for every agent
+├── chat/                Chat log only
 ├── engine/
 │   ├── scripts/         Note, diagram, slide, publishing and watcher scripts
 │   ├── subjects/        One settings file per subject
 │   └── diagram_style/   Diagram style guide and icons
 ├── topics/
-│   ├── system-design/
+│   ├── system-design/       with its Master Outline (.docx)
 │   │   ├── 0.FUNDAMENTALS/  Networking, APIs, databases, security, modelling and more
 │   │   ├── 1.LLD/           Design patterns
 │   │   └── 2.HLD/           Distributed systems, traffic, storage, messaging, case studies
@@ -67,11 +68,10 @@ AI-Age-Notebook/
 │   └── science-of-coding/
 ├── Ingestion/           Source links and the drop-off folder for random files
 ├── architecture/        Architecture documents and pictures
-├── Archived/            Older Markdown notes and projects
-└── System Design — Master Outline & Document Directory.docx
+└── Archived/            Older Markdown notes and projects
 ```
 
-The last file is the local copy of the System Design [Master Outline](System%20Design%20%E2%80%94%20Master%20Outline%20%26%20Document%20Directory.docx).
+Each subject keeps its Master Outline inside its topic folder. So far there is one: [System Design](topics/system-design/System%20Design%20%E2%80%94%20Master%20Outline%20%26%20Document%20Directory.docx).
 
 The same layout as a picture:
 
@@ -81,10 +81,10 @@ The same layout as a picture:
 
 | File | Applies to |
 |---|---|
-| [`chat/universal_rules.md`](chat/universal_rules.md) | Every subject |
-| [`chat/rules-system_design.md`](chat/rules-system_design.md) | System Design only |
+| [`rules/universal_rules.md`](rules/universal_rules.md) | Every subject |
+| [`rules/rules-system_design.md`](rules/rules-system_design.md) | System Design only |
 
-A new rule for one subject goes in `chat/rules-<subject>.md`. Every rule belongs to one of seven categories:
+A new rule for one subject goes in `rules/rules-<subject>.md`. Every rule belongs to one of seven categories:
 
 ![Rule categories](architecture/architecture%20image/rule_categories.png)
 

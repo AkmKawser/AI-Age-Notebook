@@ -174,7 +174,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 _How the agent works with you: logging, Git, language, asking before big choices, depth of answers._
 
 ### Rule 1: Continuous Conversation Logging (Exhaustive Full-Transcript Protocol)
-- **Directive**: Every single interaction without exception must be systematically recorded in [chat/chatLog.md](chatLog.md) in chronological session format **immediately after the agent finishes formulating the response**.
+- **Directive**: Every single interaction without exception must be systematically recorded in [chat/chatLog.md](../chat/chatLog.md) in chronological session format **immediately after the agent finishes formulating the response**.
 - **Mandatory Contents for Every Session Entry**:
   1. **User Request / Prompt**: The exact user prompt or question in full.
   2. **Agentic Log**: Key internal actions, decisions made, tools invoked, file modifications, and verification steps executed.
@@ -464,7 +464,7 @@ _How every document must look and be checked before it is finished._
 ### Rule 75: Mandatory Universal Audit Engine Sync & Post-Edit Execution (`audit_universal.py`)
 - **Directive**: The repository maintains a unified Google Docs Universal Auditor at [`engine/scripts/gdocs_notes/audit_universal.py`](../engine/scripts/gdocs_notes/audit_universal.py) covering structure, serial order, visual formatting, navy-bleed prevention, depth, citations, grammar, and cross-tab `#heading=` links.
 - **Mandatory Practice**:
-  1. **Research & Sync Every New Rule**: Whenever a new rule is added to `chat/universal_rules.md`, the agent **MUST** research whether it can be verified programmatically; if yes, the agent **MUST** add a corresponding check and `RULE_CHECKS` entry to `audit_universal.py` in the same session.
+  1. **Research & Sync Every New Rule**: Whenever a new rule is added to `rules/universal_rules.md`, the agent **MUST** research whether it can be verified programmatically; if yes, the agent **MUST** add a corresponding check and `RULE_CHECKS` entry to `audit_universal.py` in the same session.
   2. **Evaluate Every User-Reported Bug/Fix for Auditor Auto-Fix**: Whenever the user reports any formatting, rendering, or structural problem to fix, the agent **MUST** evaluate whether detection **and** safe auto-fix for that defect can be added to [`audit_universal.py`](../engine/scripts/gdocs_notes/audit_universal.py) (for Google Docs) and/or [`audit_rendering.py`](../engine/scripts/audit_rendering.py) (for Markdown), and implement them in the same session so the issue auto-fixes if it ever recurs.
   3. **Automatic Post-Write & Post-Edit Audit**: `note_engine.py` automatically runs `audit_universal.audit_after_edit(TAB_ID, auto_fix=True)` at the end of every note. Whenever any script edits even a single small section inside an existing note, it **MUST** call `audit_universal.audit_after_edit(tab_id, auto_fix=True)` right after the edit.
   4. **Multi-Tab Sweep**: Use `python engine/scripts/gdocs_notes/audit_universal.py --all-tabs` (and `--fix` if needed) to verify all active HLD tabs together.
@@ -852,9 +852,9 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
 - **Enforcement**: Applies together with Rules 33, 55, 63, 64, and 68. Established by the user on 2026-12-13.
 
 ### Rule 70: Mandatory Pre-Write Rule-Read, Define Every Term Before Using It, & Automated `note_engine.py` Depth/Jargon Gate
-- **Directive**: Never write any note or pillar overview from memory without first reading the active rules in `chat/universal_rules.md` AND passing the automated depth/jargon gate inside `engine/scripts/gdocs_notes/note_engine.py`. Furthermore, **every technical term** (such as `DMA`, `syscall`, `ISR`, `BGP`, `Anycast`, `ARP`, `IPIP`, `V8 isolate`, `quorum`, `idempotency`) **MUST be defined in plain everyday words right before or at the exact moment it is first used**—never dropped unexplained.
+- **Directive**: Never write any note or pillar overview from memory without first reading the active rules in `rules/universal_rules.md` AND passing the automated depth/jargon gate inside `engine/scripts/gdocs_notes/note_engine.py`. Furthermore, **every technical term** (such as `DMA`, `syscall`, `ISR`, `BGP`, `Anycast`, `ARP`, `IPIP`, `V8 isolate`, `quorum`, `idempotency`) **MUST be defined in plain everyday words right before or at the exact moment it is first used**—never dropped unexplained.
 - **Mandatory Practice**:
-  1. **Pre-Write Rule Read**: Before authoring any new note script (`topic_*.py`), read the Category A/C/D/E content rules (`Rules 27, 37, 45, 48, 58, 59, 60, 63, 64, 65, 66, 67, 68, 69, 70`) from `chat/universal_rules.md`.
+  1. **Pre-Write Rule Read**: Before authoring any new note script (`topic_*.py`), read the Category A/C/D/E content rules (`Rules 27, 37, 45, 48, 58, 59, 60, 63, 64, 65, 66, 67, 68, 69, 70`) from `rules/universal_rules.md`.
   2. **Define Every Term Inline in Brackets `(...)` at First Use**: Every time a technical term (`stateless`, `stateful`, `load balancer`, `replication`, `sharding`, `idempotency`, `quorum`, `DMA`, `syscall`, `ISR`, `TTL`, `PoP`, `Anycast`, `ACID`, etc.) appears for the first time in a Pillar Overview or Note, **immediately define it in plain everyday words inside brackets `(...)` right next to the term**. For example, write `"Stateless web servers (servers that do not save any user data or session memory locally, so any box can handle any request)"`—never drop `"Stateless"` alone without its beginner-friendly bracketed explanation!
   3. **Automated Code Gate (`rule68_70_content_gate` in `note_engine.py`)**: `run_topic_pipeline()` MUST automatically block (`sys.exit(1)`) any note before touching Google Docs if:
      - Step `1` has `< 5` paragraphs or `< 350` words;
@@ -917,7 +917,7 @@ _What each type of content (pattern notes, sources, history, names, catalog) mus
 _Folders, README, index, outline and naming of the repository._
 
 ### Rule 8: Continuous Synchronization of the Canonical Folder Structure
-- **Directive**: The agent must maintain and continuously update the **latest, complete folder structure tree** inside this document (`chat/universal_rules.md`). Whenever directories are moved, added, or restructured, the canonical architecture diagram in Section 2 must be refreshed immediately to reflect the exact state of the project.
+- **Directive**: The agent must maintain and continuously update the **latest, complete folder structure tree** inside this document (`rules/universal_rules.md`). Whenever directories are moved, added, or restructured, the canonical architecture diagram in Section 2 must be refreshed immediately to reflect the exact state of the project.
 
 ### Rule 10: Single README Policy (One `README.md` Per Project)
 - **Directive**: There must be **exactly one `README.md` in the entire project**, located at the repository root (`AI-Age-Notebook/README.md`). Every other readme-style or guide file must be named after its topic as `<Topic>.md` (e.g. `Observer_Pattern.md`, `Query_Hub.md`, `Skills_Output_Guide.md`), never `README.md` or `HLD_Overview.md`. **Never include or expose `universal_rules.md` contents, rule numbers, or `chat/` internal governance inside `README.md`** — `README.md` documents only the public project architecture.
@@ -975,18 +975,18 @@ _Folders, README, index, outline and naming of the repository._
 - **Enforcement**: Added per user instruction on 2026-12-11. Applies together with Rules 36, 51, 52, 54, and 56.
 
 ### Rule 61: One Master Copy of the Universal Rules: Every Tool Edits It, Merges, Commits and Pushes at Once
-- **Directive**: The universal rules live in exactly one master file: `chat/universal_rules.md` in the user's GitHub repository `AI-Age-Notebook` (remote `AkmKawser/AI-Age-Notebook`, branch `main`; local clone `C:\Users\USER\Documents\.MYGITHUB\AI-Age-Notebook`). The user updates the rules from several tools (Claude Code, Gemini, Antigravity, and any other agent). Whatever tool is used, every rules change ends in that one file and is on GitHub before the tool finishes its turn.
+- **Directive**: The universal rules live in exactly one master file: `rules/universal_rules.md` in the user's GitHub repository `AI-Age-Notebook` (remote `AkmKawser/AI-Age-Notebook`, branch `main`; local clone `C:\Users\USER\Documents\.MYGITHUB\AI-Age-Notebook`). The user updates the rules from several tools (Claude Code, Gemini, Antigravity, and any other agent). Whatever tool is used, every rules change ends in that one file and is on GitHub before the tool finishes its turn.
 - **Why**: Two tools editing separate copies make the rules drift apart, and the later upload silently erases the earlier one. One master file that is always merged and pushed keeps every tool on the same rules.
 - **Mandatory Practice (for every tool, every time the rules change)**:
   1. **Pull First**: Before editing, bring the master up to date: `git pull --rebase origin main` in the repository folder. Read the file as it is now, not from memory or an older upload.
-  2. **Edit Only the Master**: Change `chat/universal_rules.md` in the repository. Never edit a copy kept elsewhere (a Drive file, a pasted text, a tool's own folder) as the real version.
+  2. **Edit Only the Master**: Change `rules/universal_rules.md` in the repository. Never edit a copy kept elsewhere (a Drive file, a pasted text, a tool's own folder) as the real version.
   3. **Merge, Never Overwrite**: Add or change only the rules the user asked for. Keep every rule that another tool added. If the user uploads or pastes a copy of the file into a tool, the tool first compares it with the master, merges any rule that is new or changed into the master, and never replaces the master with the upload (Rules 5 and 32).
   4. **Keep It Consistent**: In the same change, update the rule index table, the category list, the "Permanent Operational Invariants" count (Rule 4's category steps), and the chat log. The next free rule number is the highest number in the master plus one, taken after the pull, so two tools never reuse a number.
-  5. **Commit and Push at Once**: Right after the change, in the same turn: `git add chat/universal_rules.md chat/chatLog.md`, `git commit -m "<what changed>"`, `git push origin main`. Only these two files are staged for a rules change. Add the tool's own co-author line to the commit message when its instructions ask for one.
+  5. **Commit and Push at Once**: Right after the change, in the same turn: `git add rules/universal_rules.md chat/chatLog.md`, `git commit -m "<what changed>"`, `git push origin main`. Only these two files are staged for a rules change. Add the tool's own co-author line to the commit message when its instructions ask for one.
   6. **If the Push Fails**: Run `git pull --rebase origin main` again, resolve any conflict by keeping both sides' rules, and push again. Never force-push and never reset the master. If it still fails, say so plainly in the reply and leave the file saved for the user, never claim it is synced.
   7. **Report It**: End the turn with the commit hash, or with a clear statement that the push failed.
-- **What "Automatic" Means Here**: Two things work together. First, every tool follows this rule at the end of every rules change. Second, a watcher program (`engine/scripts/watch_universal_rules.py`, installed on 2026-12-11 and started at every login from the Windows Startup folder) watches `chat/universal_rules.md` and `chat/chatLog.md`; ten seconds after either file stops changing, it commits only those two files, pulls with rebase and pushes to `origin/main`, whichever tool made the edit. It never force-pushes, never stages another file, and after a merge conflict it pushes nothing until the file changes again. Its log is `universal_rules_watcher.log` in the user's home folder. The watcher only works while the computer is on and the file is edited on this computer; an edit made elsewhere still needs the tool to push (step 5).
-- **Enforcement**: Applies together with Rules 1, 5, 32 and 57 and with the memory rule that chat/chatLog.md and chat/universal_rules.md are always committed and pushed. Requested by the user on 2026-12-11.
+- **What "Automatic" Means Here**: Two things work together. First, every tool follows this rule at the end of every rules change. Second, a watcher program (`engine/scripts/watch_universal_rules.py`, installed on 2026-12-11 and started at every login from the Windows Startup folder) watches `rules/universal_rules.md` and `chat/chatLog.md`; ten seconds after either file stops changing, it commits only those two files, pulls with rebase and pushes to `origin/main`, whichever tool made the edit. It never force-pushes, never stages another file, and after a merge conflict it pushes nothing until the file changes again. Its log is `universal_rules_watcher.log` in the user's home folder. The watcher only works while the computer is on and the file is edited on this computer; an edit made elsewhere still needs the tool to push (step 5).
+- **Enforcement**: Applies together with Rules 1, 5, 32 and 57 and with the memory rule that chat/chatLog.md and rules/universal_rules.md are always committed and pushed. Requested by the user on 2026-12-11.
 
 ---
 
@@ -999,14 +999,14 @@ _Folders, README, index, outline and naming of the repository._
 - **Enforcement**: Applies together with Rules 4, 5, 8, 16, 28, and 67. Established by the user on 2026-12-16.
 
 ### Rule 90: Claude Also Syncs Its Own Project Changes to GitHub (Commit and Push Only Its Own Files)
-- **Directive**: From 2026-12-19, Claude syncs to the `AI-Age-Notebook` GitHub repository (`AkmKawser/AI-Age-Notebook`, branch `main`, local clone `C:\Users\USER\Documents\.MYGITHUB\AI-Age-Notebook`) not only `chat/chatLog.md` and `chat/universal_rules.md`, but every project file Claude creates or changes in the repository in a turn (diagram builder scripts, the diagrams they render into `engine/scripts/cache/alex_xu_diagrams/`, other scripts, notes' source files).
+- **Directive**: From 2026-12-19, Claude syncs to the `AI-Age-Notebook` GitHub repository (`AkmKawser/AI-Age-Notebook`, branch `main`, local clone `C:\Users\USER\Documents\.MYGITHUB\AI-Age-Notebook`) not only `chat/chatLog.md` and `rules/universal_rules.md`, but every project file Claude creates or changes in the repository in a turn (diagram builder scripts, the diagrams they render into `engine/scripts/cache/alex_xu_diagrams/`, other scripts, notes' source files).
 - **Why**: The user works from several tools. Anything Claude builds and leaves only on this computer is lost to the other tools and to GitHub. This rule overrides the earlier "chat files only" practice and the part of Rule 78 that leaves the commit to the user, for files Claude itself changed.
 - **Mandatory Practice**:
   1. **Own Files Only**: Stage by explicit path, only the files Claude created or edited in this turn. Never `git add -A` or `git add .`. Files changed by Gemini, Antigravity or the user (for example `README.md`, `System_Design_Index.docx`, other scripts, other diagrams) stay untouched and uncommitted.
   2. **Pull First, Then Push**: `git pull --rebase --autostash origin main`, then commit with a feature-focused message (Rule 78 style, the co-author line the session asks for), then `git push origin main`. Never force-push.
   3. **Report**: Say in the reply which files were pushed and the commit hash. If the push fails, say so plainly.
   4. **Not in the Repository**: Google Docs content (the notes themselves live in Google Docs, Rule 76), credentials, tokens and temporary files in the scratchpad.
-  5. **Chat Files**: `chat/chatLog.md` and `chat/universal_rules.md` are still pushed automatically by the watcher (Rule 61).
+  5. **Chat Files**: `chat/chatLog.md` and `rules/universal_rules.md` are still pushed automatically by the watcher (Rule 61).
 - **Enforcement**: Applies together with Rules 57, 61, 76 and 78. Requested by the user on 2026-12-19.
 
 ---
@@ -1021,7 +1021,7 @@ _All background file watchers, auto-HITL triggers, and automated post-edit audit
 | Watcher / Auto-Checker | Script Path | What It Watches / Checks | Trigger / Command | Governing Rules |
 |---|---|---|---|---|
 | **Ingestion Inbox Auto-HITL Watcher** | [`engine/scripts/watch_books_inbox.py`](../engine/scripts/watch_books_inbox.py) | Watches `AI-Age-Notebook/Ingestion/Random/` for newly dropped items and lists valid `topics/**/Data_Ingestion/<Channel>/` destinations for HITL routing via `route_books.py`. | Agent preflight: `python engine/scripts/watch_books_inbox.py --check --json`; Local GUI watcher: `python engine/scripts/watch_books_inbox.py --watch --gui` | Rule 4, Rule 16, Rule 76 |
-| **Universal Rules & ChatLog Sync Watcher** | [`engine/scripts/watch_universal_rules.py`](../engine/scripts/watch_universal_rules.py) | Watches `chat/universal_rules.md` and `chat/chatLog.md` and auto-commits, pulls with rebase, and pushes only those two files to `origin/main`. | Background: `pythonw engine/scripts/watch_universal_rules.py` (or `--once`) | Rule 1, Rule 3, Rule 61 |
+| **Universal Rules & ChatLog Sync Watcher** | [`engine/scripts/watch_universal_rules.py`](../engine/scripts/watch_universal_rules.py) | Watches `rules/universal_rules.md` and `chat/chatLog.md` and auto-commits, pulls with rebase, and pushes only those two files to `origin/main`. | Background: `pythonw engine/scripts/watch_universal_rules.py` (or `--once`) | Rule 1, Rule 3, Rule 61 |
 | **Google Docs 4-Layer Universal Auditor** | [`engine/scripts/gdocs_notes/audit_universal.py`](../engine/scripts/gdocs_notes/audit_universal.py) | Audits Google Docs tabs for serial order, Pillar Overview/relationship diagrams, `698pt` tables, `<=411x288pt` images, inherited `NAVY_RGB`/`H2` bleed, duplicate `[[IMG_XX]]` tags, citations, grammar, and live `#heading=` links (with `--fix` auto-repair). | Auto-runs at end of `note_engine.py` (`audit_after_edit`) and after section edits; Sweep: `python engine/scripts/gdocs_notes/audit_universal.py --all-tabs --fix` | Rules 7, 25, 26, 44, 48, 49, 56, 67, 68, 69, 71, 72, 73, 74, 75 |
 | **Markdown Rendering Auditor** | [`engine/scripts/audit_rendering.py`](../engine/scripts/audit_rendering.py) | Audits active `.md` files (excluding `Archived/`) for code fences, Mermaid syntax, raw `$` signs, relative image paths, and leftover `[[IMG_XX]]` tags. | Pre-finish check: `python engine/scripts/audit_rendering.py` (or `--all`) | Rule 2, Rule 17, Rule 18, Rule 19, Rule 75 |
 | **Live Tab & Table Diagnostics** | [`engine/scripts/gdocs_notes/audit_tab_universal_rules.py`](../engine/scripts/gdocs_notes/audit_tab_universal_rules.py), [`audit_all_tables_live.py`](../engine/scripts/gdocs_notes/audit_all_tables_live.py) | Diagnostic live-JSON inspectors for single-tab rule parity and `698pt` table column/header checks. | Manual diagnostic run | Rule 56, Rule 74 |
@@ -1030,7 +1030,7 @@ _All background file watchers, auto-HITL triggers, and automated post-edit audit
 | **System Design Index Checker** | [`engine/scripts/gdocs_notes/check_index_sync.py`](../engine/scripts/gdocs_notes/check_index_sync.py) | Checks if any newly added Google Docs topics are missing from `System Design — Master Outline & Document Directory.docx` and auto-exports an exact 1:1 `.docx` copy from Google Docs. | Auto-runs at end of `note_engine.py`; CLI: `python engine/scripts/gdocs_notes/check_index_sync.py` | Rule 80, Rule 90 |
 | **GitHub Auto-Push Watcher** | [`engine/scripts/watch_github_autopush.py`](../engine/scripts/watch_github_autopush.py) | Watches the entire repository for any non-ignored file updates, waits for edits to settle (`15s`), auto-commits, pulls with rebase, and pushes to `origin/main`. | Background: `pythonw engine/scripts/watch_github_autopush.py` (or `--once`) | Rule 77 |
 | **Note Quality Gate** | [`engine/scripts/gdocs_notes/note_quality_gate.py`](../engine/scripts/gdocs_notes/note_quality_gate.py) | Pre-flight (`22`-step + `In real life:` Rule 92/93) and post-publish live verifier (PDF `Landscape` `MediaBox`, `<=411x288pt` images, `648pt` tables). | `python engine/scripts/gdocs_notes/note_quality_gate.py --doc DOC_ID --all-tabs` | Rule 94 |
-| **Universal Rules Gate & Watcher** | [`engine/scripts/watch_rules_gate.py`](../engine/scripts/watch_rules_gate.py) | Watches `chat/universal_rules.md`, cancels old passes when it changes, flags rules that have no check yet, and blocks unread or unchecked note uploads through Claude Code hooks. | Background: `pythonw engine/scripts/watch_rules_gate.py --watch`; Note check: `python engine/scripts/watch_rules_gate.py check NOTE.docx --type concept` | Rule 75, Rule 110 |
+| **Universal Rules Gate & Watcher** | [`engine/scripts/watch_rules_gate.py`](../engine/scripts/watch_rules_gate.py) | Watches `rules/universal_rules.md`, cancels old passes when it changes, flags rules that have no check yet, and blocks unread or unchecked note uploads through Claude Code hooks. | Background: `pythonw engine/scripts/watch_rules_gate.py --watch`; Note check: `python engine/scripts/watch_rules_gate.py check NOTE.docx --type concept` | Rule 75, Rule 110 |
 | **Diagram Store Watcher** | [`engine/scripts/watch_diagram_store.py`](../engine/scripts/watch_diagram_store.py) | Watches the diagram libraries, the icon folder and the note sources; stores every new icon, shape and diagram, updates the style guide, gallery and `store.json`, and reports shapes drawn outside the library. | Background: `pythonw engine/scripts/watch_diagram_store.py --watch`; Search: `python engine/scripts/watch_diagram_store.py find WORD` | Rule 113, Rule 114 |
 | **Diagram Check Watcher** | [`engine/scripts/watch_diagram_overlap.py`](../engine/scripts/watch_diagram_overlap.py) | Measures every drawn diagram for labels covered by circles, icons or other labels and for anything cut at the edge; records what passed, so the rules gate can refuse an unchecked picture. | Background: `pythonw engine/scripts/watch_diagram_overlap.py --watch`; Manual: `python engine/scripts/watch_diagram_overlap.py --once` | Rule 34, Rule 115 |
 | **Agent Activity Watcher** | [`engine/scripts/watch_agent_activity.py`](../engine/scripts/watch_agent_activity.py) | Records file changes, commits and cloud writes by every agent and tells the other agents live. | Background: `pythonw engine/scripts/watch_agent_activity.py --watch`; Read: `... inbox --agent NAME`; Announce: `... say --agent NAME "text"` | Rule 91, Rule 117 |
@@ -1055,7 +1055,7 @@ _All background file watchers, auto-HITL triggers, and automated post-edit audit
 
 ### Rule 110: No Note Without the Rules Gate (Category G)
 
-- **Directive**: No agent (Claude, Antigravity, Gemini or any other) may publish or add a note unless it has (1) read the whole current `chat/universal_rules.md` and (2) passed the note file through [`watch_rules_gate.py`](../engine/scripts/watch_rules_gate.py) against that same version of the rules.
+- **Directive**: No agent (Claude, Antigravity, Gemini or any other) may publish or add a note unless it has (1) read the whole current `rules/universal_rules.md` and (2) passed the note file through [`watch_rules_gate.py`](../engine/scripts/watch_rules_gate.py) against that same version of the rules.
 - **Why**: On 2026-12-23 Claude built 13 Networking notes after reading only the rule headings, and none met the current standard.
 - **Mandatory Practice**:
   1. Read the whole rules file (no partial read).
@@ -1129,9 +1129,11 @@ AI-Age-Notebook/
 │   ├── engine.md                             # Scaffolding logic, Two-Tier ingestion & verification
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
-├── chat/                                     # Governance, Logging & Rules Subsystem
+├── rules/                                    # Rules for every agent
 │   ├── universal_rules.md                    # 122 Permanent Operational Invariants, every subject
-│   ├── rules-system_design.md                # 7 System Design rules
+│   └── rules-system_design.md                # 7 System Design rules
+│
+├── chat/                                     # Chat log only
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 └── topics/                                   # Domain Knowledge & Learning Roadmaps Root
@@ -1342,13 +1344,13 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 ### Rule 96: Dedicated Separate Google Doc Per Sub-Topic / Sub-Category
 
 - **Directive**: Every sub-topic / sub-category under a topic folder (for example `0.1 Request–Response Pattern` through `0.11 Distributed Messaging & Resiliency` inside `2. Backend Communication Design Patterns/`) MUST be created as its **own separate Google Doc file** inside that topic's Google Drive folder (using `kawserreading@gmail.com` per **Rule 95**, set to **`Pages -> Landscape`** per **Rule 86**), rather than bundling all sub-topics into one multi-tab doc.
-- **Master Outline Sync**: Each separate Google Doc's direct URL is linked on its corresponding row in **`System Design — Master Outline & Document Directory`** (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`), and mirrored to [`System Design — Master Outline & Document Directory.docx`](../System%20Design%20—%20Master%20Outline%20&%20Document%20Directory.docx) via **Rule 90**.
+- **Master Outline Sync**: Each separate Google Doc's direct URL is linked on its corresponding row in **`System Design — Master Outline & Document Directory`** (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`), and mirrored to [`System Design — Master Outline & Document Directory.docx`](../topics/system-design/System%20Design%20—%20Master%20Outline%20&%20Document%20Directory.docx) via **Rule 90**.
 
 
 ### Rule 98: Auto-Add Missing Concepts to the Master Outline & Wherever Else Needed (No Approval Needed)
 
 - **Directive**: While writing **any note** (`Fundamentals`, `HLD`, `Projects`, `Step by Step`) or performing **any task**, if the agent (Antigravity or Claude) notices that a **concept or topic is missing**, it MUST **automatically add that missing concept** to:
-  1. **`System Design — Master Outline & Document Directory`** (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`) in the exact matching Topic/Sub-Topic section (and immediately sync [`System Design — Master Outline & Document Directory.docx`](../System%20Design%20—%20Master%20Outline%20&%20Document%20Directory.docx) per **Rule 90**).
+  1. **`System Design — Master Outline & Document Directory`** (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`) in the exact matching Topic/Sub-Topic section (and immediately sync [`System Design — Master Outline & Document Directory.docx`](../topics/system-design/System%20Design%20—%20Master%20Outline%20&%20Document%20Directory.docx) per **Rule 90**).
   2. **Wherever else it belongs** — e.g., the relevant `0.0 <Folder Name> - Overview` directory/flow map, a separate sub-topic Google Doc if creating docs for that pillar (**Rule 96**), or the relevant study note/table.
   The user has **permanently pre-approved** this automatic addition—never wait for approval to add a missing concept.
 - **Status**: A newly added row in the Master Outline uses **`Planned`** if no note is written yet, **`Doc Created`** if a blank doc was created, or **`Written`** if the note is already written.
@@ -1428,7 +1430,7 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 - **Directive**: Whenever the user reports **any editing, formatting, batching, image, table, or placement issue** in a Google Doc or repository file, the agent MUST automatically—**without waiting to be asked**:
   1. **Find the Root Cause**: Trace *why* the defect happened (e.g., index shift, style inheritance, wrong batch order, missing gate check).
   2. **Fix the Live Issue**: Repair the affected document/file cleanly and verify the fix live.
-  3. **Prevent Recurrence in Code & Rules**: Add the preventive safeguard directly to **`chat/universal_rules.md`** (and, when enforceable programmatically, to **`note_quality_gate.py`** or the relevant script) in the **same turn**, log it in **`chat/chatLog.md`**, and push to `origin/main`.
+  3. **Prevent Recurrence in Code & Rules**: Add the preventive safeguard directly to **`rules/universal_rules.md`** (and, when enforceable programmatically, to **`note_quality_gate.py`** or the relevant script) in the **same turn**, log it in **`chat/chatLog.md`**, and push to `origin/main`.
 - **Pre-Approval**: Permanently pre-approved by the user on 2026-12-21; never ask permission before recording a root-cause fix rule.
 
 

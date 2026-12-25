@@ -7020,3 +7020,8 @@ User asked (in Bengali) to arrange topics/ by the architecture: System Design, A
 
 User asked (in Bengali) to check the first picture, to show the implemented folder structure instead of a proposal, and to change the GitHub About text and topic tags to cover System Design, AI and coding. Redrew folder_structure.png as built, added topics to the GitHub box in architecture_overview.png and updated the captions.
 
+
+## 2026-12-25 - rules/ folder, Master Outline in topics, one README, GitHub About
+
+User asked (in Bengali) to change the GitHub About text and topic tags to cover System Design, AI and coding (done on GitHub), to keep each subject's Master Outline inside its topics folder, to have only one README in the whole project, and to keep the rules in their own folder so that chat/ holds only the chat log. Moved the two rules files to rules/, the System Design Master Outline to topics/system-design/, removed four subfolder README files, and updated scripts, documents and the folder picture.
+

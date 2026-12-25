@@ -1,4 +1,4 @@
-"""One entry for EVERY rule in chat/universal_rules.md, plus the deep content checks of a Concept note.
+"""One entry for EVERY rule in rules/universal_rules.md, plus the deep content checks of a Concept note.
 
 "code"  a script checks it (this file or watch_rules_gate.py)
 "hand"  needs a person's or the agent's judgement; the text says what to look at
@@ -13,7 +13,7 @@ import re
 import sys
 from pathlib import Path
 
-RULES_FILE = Path(__file__).resolve().parents[2] / "chat" / "universal_rules.md"
+RULES_FILE = Path(__file__).resolve().parents[2] / "rules" / "universal_rules.md"
 
 LEDGER: dict[str, tuple[str, str]] = {}
 

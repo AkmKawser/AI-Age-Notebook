@@ -8,4 +8,3 @@ __pycache__/
 # files dropped for ingestion stay local until the user accepts publishing them (public repo)
 Ingestion/Random/*
 !Ingestion/Random/.gitkeep
-!Ingestion/Random/README.md

@@ -31,10 +31,10 @@ Rule numbers and category letters are the same as before the split, so every ref
 
 ### Rule 90: Cloud-First 1:1 Mirror Sync (`System Design — Master Outline & Document Directory` Cloud -> Local `.docx`)
 
-- **Directive (Cloud Is First Priority)**: The Cloud Google Doc **`System Design — Master Outline & Document Directory`** (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`) is the **First Priority and sole source of truth**. The local [`System Design — Master Outline & Document Directory.docx`](../System%20Design%20—%20Master%20Outline%20&%20Document%20Directory.docx) file in the repository root carries the **exact same name** and MUST stay synchronized as an **exact 1:1 mirror of the Cloud Google Doc**.
+- **Directive (Cloud Is First Priority)**: The Cloud Google Doc **`System Design — Master Outline & Document Directory`** (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`) is the **First Priority and sole source of truth**. The local [`System Design — Master Outline & Document Directory.docx`](../topics/system-design/System%20Design%20—%20Master%20Outline%20&%20Document%20Directory.docx) file in the repository root carries the **exact same name** and MUST stay synchronized as an **exact 1:1 mirror of the Cloud Google Doc**.
 - **Strict Unidirectional Sync Rules**:
   1. **Cloud -> Local Only (Never Local -> Cloud)**: Whatever is in the Cloud Master Outline Google Doc MUST be exported/updated into the local `.docx` file. **Never** overwrite or push changes from the local `.docx` file back up to the Cloud Google Doc.
-  2. **Automatic Exact Export**: Any Master Outline update is applied to the Cloud Google Doc first, and [`check_index_sync.py`](../engine/scripts/gdocs_notes/check_index_sync.py) immediately exports an exact `.docx` copy from Google Docs (`gdocs readonly export 1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY --format docx --output "System Design — Master Outline & Document Directory.docx"`).
+  2. **Automatic Exact Export**: Any Master Outline update is applied to the Cloud Google Doc first, and [`check_index_sync.py`](../engine/scripts/gdocs_notes/check_index_sync.py) immediately exports an exact `.docx` copy from Google Docs (`gdocs readonly export 1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY --format docx --output "topics/system-design/System Design — Master Outline & Document Directory.docx"`).
 
 ### Rule 92: Physical Nature, Software vs. Hardware Identity & Real-Life Appearance Upfront
 

@@ -1,6 +1,6 @@
 # How This Project Works (Graphical Overview)
 
-> **Source Attribution**: Derived from `chat/universal_rules.md` (Universal Rules and canonical folder structure), `engine/` computational core, and the repository layout of `0.FUNDAMENTALS/`, `1.LLD/`, and `2.HLD/`.
+> **Source Attribution**: Derived from `rules/universal_rules.md` (Universal Rules and canonical folder structure), `engine/` computational core, and the repository layout of `0.FUNDAMENTALS/`, `1.LLD/`, and `2.HLD/`.
 
 ## Current architecture pictures
 
@@ -21,7 +21,7 @@ flowchart TD
     USER["You (the user)"] -->|"adds a topic"| TOPIC
     subgraph REPO["AI-Age-Notebook repository"]
         subgraph ENGINE["engine (shared computational core)"]
-            RULES["chat/universal_rules.md - Universal Rules"]
+            RULES["rules/universal_rules.md - Universal Rules"]
             TEMPL["Templates - modeling blueprints"]
             TOOLS["engine/scripts - audit_rendering.py and helpers"]
             LOG["chat/chatLog.md - decision log"]
@@ -81,7 +81,8 @@ flowchart TD
 | Path | Role |
 |---|---|
 | `engine/` | Shared computational core: scripts, tools, and query hubs |
-| `chat/` | Operational rules (`universal_rules.md`) and session history (`chatLog.md`) |
+| `rules/` | Operational rules (`universal_rules.md`, `rules-<subject>.md`) |
+| `chat/` | Session history (`chatLog.md`) only |
 | `architecture/` | System architecture models and canonical folder structure |
 | `topics/system-design/0.FUNDAMENTALS/` | Core architecture fundamentals, SDLC, tech stack selection |
 | `topics/system-design/1.LLD/` | Low-level design: Design Patterns, UML Diagramming |
