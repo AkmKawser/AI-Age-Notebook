@@ -67,7 +67,7 @@ Rule numbers and category letters are the same as before the split, so every ref
 ### Rule 131: Case studies have a Master Index tab and no overview file (Category D, added 2026-12-25)
 
 - **No overview file**: Case studies have no `Overview` document, in Drive or in the Master Outline. This is an exception to Rule 97.
-- **The tab**: the Master Index Google Doc has a tab named `Case Studies`. It lists every case study done so far (`Done So Far`) and every case study found in the user's books (`From the Books`), with status and `Added On`.
+- **The tab**: the Master Index Google Doc has a tab named `Case Studies`. It lists every case study done so far and every case study found in the user's books, once each, in one grouped table with status and `Added On`. Its layout is in [`documentation/index-format.md`](../documentation/index-format.md).
 - **Keep it current**: a new case study, a new book or a change of status is written to the tab in the same turn, and to the local `.docx` copy.
 
 ### Rule 107: Case-Study Note Standard (8-Section Design Interview Blueprint, Category D)
