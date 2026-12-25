@@ -1,0 +1,89 @@
+TITLE: Template Comparison for System Design: Our Template Beside Six Others
+SUB: System Design Interview. A summary of our template and how other books do the same job.
+TYPE: overview
+## 1 Summary of our template
+In real life: these templates are for a talk about software and servers, where one person designs a system while another asks questions.
+Our template is the eight steps in Generic Template for System Design. It joins the four steps of Alex Xu [1] with the loop and time plan of the Staff book [2].
+==Say the hard part early, then spend most of the time on it.== That is, the first six steps exist to find and solve that part.
+|Step|What you do|Minutes|
+|1. Problem and scope|One sentence, the hard part, and what must never happen|0 to 5|
+|2. Requirements|What it does and how well, with numbers|inside 0 to 5|
+|3. Quick math|Requests, storage, bandwidth, machines|inside 0 to 5|
+|4. API and data|Main requests, stored objects, choice of store|5 to 10|
+|5. High-level design|Simplest design that works|10 to 25|
+|6. Hard parts|Tension, who pays, choice, what breaks|25 to 40|
+|7. Failure and growth|What fails, and 10 and 100 times the load|inside 25 to 40|
+|8. Close|One insight, what to watch, who owns it|40 to 45|
+## 2 The other templates
+==Each row below was read in the method section of the book itself.== An API (the set of requests a program may send to a system) is one step in most rows. ARCHVIEW (one book's set of views for drawing a design) appears in the last row.
+|Source|Its steps, in order|Time given|
+|Alex Xu [1]|Understand the scope; high-level design; deep dive; wrap up|45 minutes: 3 to 10, 10 to 15, 10 to 25, 3 to 5|
+|Staff book [2]|Frame; main API and data; core design; depth; close|45 minutes: 5, 5, 15, 15, 5|
+|Grokking [3]|Requirements; API; estimate; data model; high-level design; detailed design; bottlenecks|35 to 40 minutes, not split|
+|Acing [4]|Requirements and tradeoffs; API; connections and processing; data model; monitoring; other topics|1 hour, requirements within 10 minutes|
+|Karan Pratap Singh [5]|Requirements; estimation; data model; API; high-level design; detailed design; bottlenecks|No time plan in the part read|
+|Behavioral Intelligence [6]|Requirements; estimation; database; API; end-to-end design; bottlenecks|60 minutes: 5 to 7, 3 to 5, 5 to 7, 5 to 7, 15 to 20, 3 to 5|
+|AI design book, ARCHVIEW [7]|Requirements; domain and users; customer journey; capabilities and boundaries; architecture; deep dive; stress test|No time plan in the part read|
+## 3 Step by step comparison
+"Yes" means the source names that step. "Inside" means it is covered within another step. "No step" means the method section read did not give it a place of its own.
+### First group
+|Our step|Alex Xu [1]|Staff [2]|Grokking [3]|Karan [5]|
+|Scope|Yes|Yes, with intent|Yes|Yes|
+|Requirements|Inside scope|Inside framing|Yes|Yes, three kinds|
+|Quick math|Yes|Inside framing|Yes|Yes|
+|API and data|Inside high level|Yes|Two steps|Two steps|
+|High-level design|Yes|Yes|Yes|Yes|
+|Hard parts|Yes|Yes, chosen loop|Yes, 2 or 3|Yes|
+|Failure and growth|Inside wrap up|Yes, early|Yes, bottlenecks|Yes, bottlenecks|
+|Close|Yes|Yes|No step|No step|
+### Second group
+|Our step|Acing [4]|Behavioral Intelligence [6]|ARCHVIEW [7]|
+|Scope|Inside requirements|Inside requirements|Yes|
+|Requirements|Yes|Yes|Yes|
+|Quick math|Inside requirements|Yes|Inside requirements|
+|API and data|Two steps|Two steps|Inside architecture views|
+|High-level design|Inside data flow|Inside end-to-end|Yes|
+|Hard parts|Other topics|Inside end-to-end|Yes, chosen by risk|
+|Failure and growth|Yes, monitoring|Yes|Yes|
+|Close|No step|Follow-up questions|No step|
+## 4 Where they differ
+### Order of the middle steps
+Grokking puts the API before the math [3]. Karan puts the data model before the API [5]. Behavioral Intelligence does the math, then the database, then the API [6].
+==The order of the middle steps changes little; finding the hard part matters more.== That is, pick one order and practise it.
+### Length of the framing
+==The Staff book warns against spending more than five minutes on framing [2].== Behavioral Intelligence allows about 8 to 12 minutes for requirements and estimates [6].
+### What makes each one special
+|Source|Strongest idea|Best used for|
+|Alex Xu [1]|A short, easy four-step shape|A first interview practice|
+|Staff book [2]|Start from what must never fail, and name who pays|Senior and staff level|
+|Grokking [3]|A full checklist of seven steps|Beginners who forget steps|
+|Acing [4]|Logging, monitoring and maintenance are part of the answer|Operations questions|
+|Karan Pratap Singh [5]|Nice-to-have requirements are listed apart|Keeping scope small|
+|Behavioral Intelligence [6]|A minute budget for every step|Timed mock interviews|
+|ARCHVIEW [7]|Follow the customer's journey and set clear responsibilities|Real projects and AI systems|
+==No single source has everything, so keep one template and borrow ideas.== That is, the eight steps stay the frame.
+## 5 Verdict and ideas worth adding
+Our template covers every main step found in the others. ==Its gap is the small items that only one or two books stress.== That is, they can be added as single lines.
+|Idea|Source|Where it would go|
+|Nice-to-have requirements, listed apart|[5]|Step 2|
+|The customer's journey: waiting, retrying, errors|[7]|Step 5|
+|Which team or service owns each job|[7]|Step 5|
+|Cost, maintenance and retiring old parts|[4]|Step 7|
+|Logging and monitoring said out loud|[4]|Step 7, already partly there|
+### Which template to use
+- For an interview of 45 minutes: our eight steps.
+- For a first practice: the four steps of Alex Xu [1].
+- For a real project at work: our steps, plus the journey and boundaries of ARCHVIEW [7].
+==In a real interview, follow the interviewer before any template.== That is, if they ask for depth early, go there.
+### Limits of this comparison
+==Only the method sections were compared, not every chapter of every book.== A step marked "No step" may still be discussed elsewhere in that book.
+Volume 2 of Alex Xu is a scan, so only its contents page and the start of its first chapter were read.
+No real-world object: this compares methods, so it has no photograph.
+### References
+[1] Alex Xu, System Design Interview, Volume 1, chapter 3.
+[2] Staff System Design Interview, chapters 2, 19 and 20.
+[3] Design Gurus, Grokking the System Design Interview, the opening method.
+[4] Zhiyong Tan, Acing the System Design Interview, chapter 2.
+[5] Karan Pratap Singh, System Design, the chapter on system design interviews.
+[6] System Design Behavioral Intelligence, chapter 6, time management.
+[7] System Design Interview for the AI era, chapter 1, the 7-step method with ARCHVIEW.
