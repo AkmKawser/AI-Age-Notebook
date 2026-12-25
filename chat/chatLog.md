@@ -6980,3 +6980,8 @@ This file records the chronological session log of all user requests, architectu
 ### 2026-12-25 (Claude): project renamed to The AI-Age Notebook
 - User: name it The AI-Age Notebook, and rename the GitHub repository too.
 - Claude: renamed the GitHub repository to AkmKawser/AI-Age-Notebook, set the README title and updated the old repository name in the files. The local folder rename is still to do (the folder was in use by running programs).
+
+## 2026-12-25 - GitHub rename and sync check
+
+User asked (in Bengali) to rename the GitHub repo and push all new files. Checked: the repo is already AkmKawser/AI-Age-Notebook, all commits are on GitHub, only temporary files (.agents_live, __pycache__) are left out. The local folder is still System-Design until finish_folder_rename.ps1 is run.
+
