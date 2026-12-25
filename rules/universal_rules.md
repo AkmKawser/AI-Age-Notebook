@@ -38,7 +38,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71, Rule 100, Rule 105, Rule 106, Rule 111, Rule 113, Rule 116, Rule 122 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82, Rule 98, Rule 119, Rule 120, Rule 121, Rule 125, Rule 129 |
 | F | Repository Structure and Documentation | Rule 8, Rule 10, Rule 11, Rule 12, Rule 13, Rule 16, Rule 57, Rule 61, Rule 76, Rule 90, Rule 91, Rule 96, Rule 97, Rule 126, Rule 127, Rule 128 |
-| G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80, Rule 94, Rule 104, Rule 108, Rule 110, Rule 114, Rule 115, Rule 117, Rule 118, Rule 123, Rule 124 |
+| G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80, Rule 94, Rule 104, Rule 108, Rule 110, Rule 114, Rule 115, Rule 117, Rule 118, Rule 123, Rule 124, Rule 130 |
 
 > **Subject rules** live in their own file, with the same numbers and categories: System Design rules (9, 15, 92, 93, 99, 107 and the Master Outline sync numbered 90) are in [rules-system_design.md](rules-system_design.md). This file holds the rules for every subject; its Rule 90 is the GitHub sync of Claude's own files. A new rule that applies to one subject only goes in `rules-<subject>.md`.
 
@@ -167,6 +167,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 127 | Google Drive scaffolding and Master Index names | F |
 | 128 | Data ingestion: ask where a source belongs before using it | F |
 | 129 | Use the sources the user gave when writing a note | E |
+| 130 | Master Index `Added On` column: the date and time a topic was added | G |
 
 ---
 
@@ -1132,7 +1133,7 @@ AI-Age-Notebook/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── rules/                                    # Rules for every agent
-│   ├── universal_rules.md                    # 123 Permanent Operational Invariants, every subject
+│   ├── universal_rules.md                    # 124 Permanent Operational Invariants, every subject
 │   └── rules-system_design.md                # 7 System Design rules
 │
 ├── chat/                                     # Chat log only
@@ -1707,3 +1708,11 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 - **Pictures**: a picture from the source, including a slide or diagram, may be used, with the `Image credit:` line of Rule 111 under it. This replaces "never copy the slide" in Rule 121; redraw when the original is unclear or does not fit.
 - **Public repository**: a picture or file copied from a source goes into the Drive note only, never into Git.
 - **Other ways in**: web research and training knowledge still follow Rule 128 items 7 and 8.
+
+### Rule 130: Master Index `Added On` column (Category G, added 2026-12-25)
+
+- **Directive (set by the user)**: the Master Index shows the date and time each topic was added.
+- **Column**: `Added On`, just before `System Design?` (which stays last), in both the Google Doc and the local .docx copy.
+- **Value**: `YYYY-MM-DD HH:MM`, local time. Whoever adds a row (any agent, including automatic additions under Rule 98) fills it in the same turn.
+- **Old rows** (filled 2026-12-25): taken from the Git history of the local copy, so they show when a topic first appeared there. Topics already in the first saved version show `Before 2026-12-19 02:33`.
+- **Never changed afterwards**: renaming or renumbering a topic keeps its date.
