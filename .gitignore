@@ -7,3 +7,8 @@ __pycache__/
 
 # temporary file of the source link index
 Ingestion/source_index.tmp
+
+# files dropped for ingestion stay local until the user accepts publishing them (public repo)
+Ingestion/Random/*
+!Ingestion/Random/.gitkeep
+!Ingestion/Random/README.md
