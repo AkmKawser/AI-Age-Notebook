@@ -7169,3 +7169,9 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **User:** Analyse all the books, give the generic template for any system design interview question, and put it in a folder and file named Generic Template for System Design under Case Studies.
 
 **Agent:** Compared the method chapters and chapter layouts of Alex Xu Volumes 1 and 2 (Volume 2 is a scan, so only sampled pages were read as images) and the Staff book. Wrote an 8-section fill-in template, passed the rules gate, uploaded it to its own folder under `Case Studies`, and linked it from the `Case Studies` tab.
+
+## 2026-12-25 - Template comparison
+
+**User:** Publish a doc with a summary of our template compared with other templates, in the case studies template folder.
+
+**Agent:** Read the method sections of the other books in the books folder (Grokking, Acing, Karan Pratap Singh, System Design and Behavioral Intelligence, System Design with AI) beside Alex Xu and the Staff book. Wrote a summary and step-by-step comparison, passed the rules gate and uploaded `Template Comparison for System Design` to the `Generic Template for System Design` folder. `note_md.py` now allows a section's own heading, and `extract_source_text.py` no longer fails on half emoji characters.
