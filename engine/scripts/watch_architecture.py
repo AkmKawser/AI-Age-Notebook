@@ -4,8 +4,9 @@
     python watch_architecture.py --once      redraw what changed, then report
     python watch_architecture.py check       report only; exit 1 if something is missing
 
+A new script is added to the script catalog, with its own first description line.
 A picture is redrawn when its source (or a file its numbers come from) changes.
-Words are never written by this script: what README.md or the folder picture is missing
+README words are never written by this script: what README.md or the folder picture is missing
 is reported, and announced to the agents, who write it.
 """
 import csv
@@ -22,6 +23,7 @@ REPO = Path(__file__).resolve().parents[2]
 SCRIPTS = REPO / "engine" / "scripts"
 DRAWERS = SCRIPTS / "architecture_diagrams"
 CATALOG = REPO / "engine" / "scripts_catalog.csv"
+CATALOG_PAGE = REPO / "engine" / "SCRIPTS_CATALOG.md"
 STATE = REPO / ".agents_live" / "architecture_state.json"
 LOG = Path.home() / "watch_architecture.log"
 EXTRA_INPUTS = {"script_categories": [CATALOG]}
@@ -69,6 +71,62 @@ def tracked_folders() -> list[str]:
     return [name for name in run.stdout.split() if not name.startswith(".")]
 
 
+# The first word of a script's name says its job (architecture/filenaming.md).
+CATEGORY_BY_PREFIX = {"watch": "Watchers", "test": "Checking", "check": "Checking", "audit": "Checking",
+                      "verify": "Checking", "publish": "Publishing", "fix": "Editing", "apply": "Editing",
+                      "update": "Editing", "build": "Note creation", "topic": "Note creation",
+                      "add": "Sources and ingestion", "extract": "Sources and ingestion"}
+
+
+def described(path: Path) -> str:
+    """The first line of a script's own description."""
+    text = path.read_text(encoding="utf-8", errors="replace")
+    found = re.search(r'^\s*(?:"""|<#|/\*\*?)\s*\*?\s*(.+?)\s*(?:"""|#>|\*/)?$', text, re.M)
+    return found.group(1) if found else "No description yet."
+
+
+def list_new(min_age: int = 120) -> list[str]:
+    """Add scripts the catalog lacks. A file changed in the last `min_age` seconds may be unfinished."""
+    with CATALOG.open(encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    listed = {row["path"] for row in rows}
+    added = []
+    for path in sorted(SCRIPTS.rglob("*")):
+        rel = path.relative_to(REPO).as_posix()
+        if (path.suffix not in {".py", ".ps1", ".gs"} or rel in listed or "cache" in path.parts
+                or "__pycache__" in path.parts or time.time() - path.stat().st_mtime < min_age):
+            continue
+        rows.append({"path": rel, "category": CATEGORY_BY_PREFIX.get(path.stem.split("_")[0], "Shared"),
+                     "role": "new", "hard-coded": "", "purpose": described(path),
+                     "lines": len(path.read_text(encoding="utf-8", errors="replace").splitlines())})
+        added.append(rel)
+    if added:
+        nl = "\r\n" if b"\r\n" in CATALOG.read_bytes() else "\n"
+        with CATALOG.open("a", encoding="utf-8", newline="") as f:
+            csv.DictWriter(f, list(rows[0]), lineterminator=nl).writerows(rows[-len(added):])
+        recount(rows)
+    return added
+
+
+def recount(rows: list[dict]) -> None:
+    """Rewrite the counts table of the catalog page."""
+    raw = CATALOG_PAGE.read_bytes().decode("utf-8")
+    nl = "\r\n" if "\r\n" in raw else "\n"
+    lines = raw.split(nl)
+    for i, line in enumerate(lines):
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if not line.startswith("|") or len(cells) != 4:
+            continue
+        name = cells[0].strip("*")
+        pick = rows if name == "Total" else [r for r in rows if r["category"] == name]
+        if not pick:
+            continue
+        core = [r for r in pick if r["role"] == "core"]
+        values = [len(pick), len(core), sum(1 for r in core if r["hard-coded"].strip())]
+        lines[i] = "| " + " | ".join([cells[0]] + [f"**{v}**" if name == "Total" else str(v) for v in values]) + " |"
+    CATALOG_PAGE.write_bytes(nl.join(lines).encode("utf-8"))
+
+
 def missing() -> list[str]:
     readme = (REPO / "README.md").read_text(encoding="utf-8")
     folders = (DRAWERS / "folder_structure.py").read_text(encoding="utf-8")
@@ -106,6 +164,10 @@ def announce(text: str) -> None:
 
 
 def once(previous: list[str]) -> list[str]:
+    added = list_new()
+    if added:
+        log(f"listed: {', '.join(added)}")
+        announce(f"added to the script catalog, check category and purpose: {', '.join(added[:5])}")
     drawn = redraw()
     if drawn:
         log(f"redrawn: {', '.join(drawn)}")
@@ -140,6 +202,7 @@ def main() -> None:
         watch()
         return
     if command == "--once":
+        print("listed:", ", ".join(list_new()) or "nothing")
         print("redrawn:", ", ".join(redraw()) or "nothing")
     problems = missing()
     print("\n".join(problems) or "README, folder picture and catalog are complete.")
