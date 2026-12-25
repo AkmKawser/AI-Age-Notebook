@@ -65,7 +65,7 @@ card(1020, 608, "#555555", "layers", "Archived/", "old things, kept, not used", 
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        pg = await b.new_page(viewport={"width": W, "height": H + STRIP}, device_scale_factor=2)
+        pg = await b.new_page(viewport={"width": W, "height": H + STRIP}, device_scale_factor=4)
         await pg.set_content("<body style='margin:0'>" + marked_svg("".join(s), W, H) + "</body>")
         await pg.screenshot(path=OUT)
         await b.close()

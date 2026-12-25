@@ -696,8 +696,10 @@ async def render_alex_xu_specs(
     async with async_playwright() as p:
         browser = await p.chromium.launch()
         for fname, (svg_str, vw, vh) in specs_list:
+            # as sharp as vector art, but under the 25 megapixel limit of Google Docs (Rule 20)
+            scale = min(4.0, math.sqrt(24_000_000 / (vw * vh)))
             page = await browser.new_page(
-                viewport={"width": vw, "height": vh}, device_scale_factor=2
+                viewport={"width": vw, "height": vh}, device_scale_factor=scale
             )
             html = (
                 "<!DOCTYPE html><html><body style='margin:0;padding:0;background:#fff;'>"
@@ -710,8 +712,8 @@ async def render_alex_xu_specs(
             trim(raw_png)
             await page.close()
 
-            px_h = vh * 2
-            dpi = max(360, math.ceil(px_h * 72 / 285.0))
+            px_h = vh * scale
+            dpi = max(math.ceil(180 * scale), math.ceil(px_h * 72 / 285.0))
             with Image.open(raw_png) as im:
                 im.convert("RGB").save(
                     final_png, format="PNG", dpi=(dpi, dpi), optimize=True
@@ -719,6 +721,6 @@ async def render_alex_xu_specs(
             raw_png.unlink(missing_ok=True)
         await browser.close()
     print(
-        f"Rendered {len(specs_list)} Alex Xu style PNG(s) (2x Retina, Rule 49 <=411x288pt) in {out_dir}",
+        f"Rendered {len(specs_list)} Alex Xu style PNG(s) (up to 4x, Rule 49 <=411x288pt) in {out_dir}",
         flush=True,
     )

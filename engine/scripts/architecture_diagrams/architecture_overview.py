@@ -95,7 +95,7 @@ s.append('</g>')
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        pg = await b.new_page(viewport={"width": W, "height": H}, device_scale_factor=2)
+        pg = await b.new_page(viewport={"width": W, "height": H}, device_scale_factor=4)
         await pg.set_content("<body style='margin:0'>" + wrap_svg("".join(s), W, H) + "</body>")
         await pg.screenshot(path=OUT)
         await b.close()

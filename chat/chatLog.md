@@ -7033,3 +7033,11 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **Agentic log:** read both rules files in full (rules gate). Added a `Source Links` table with the four columns to the Master Index Google Doc and to the local .docx copy (added directly, no export tool on this computer). Moved the Drive `Source Links` folder, with its three empty sheets, to the Drive trash. Removed `Ingestion/source_index.csv` (header only, no entries) and moved `engine/scripts/source_index.py` to `Archived/scripts/`. Updated AGENTS.md, Rules 127 and 128, README.md, the script catalog and three architecture pictures.
 
 **Response:** done; waiting for the course link.
+
+## 2026-12-25: images at vector-level sharpness
+
+**User request:** all the images must be vector file level quality in png.
+
+**Agentic log:** redrew the four architecture pictures at 4x (about 6400 px wide); set alex_xu_diagrams.py and the diagram gallery to render at up to 4x under the 25 megapixel limit, keeping the size shown in documents; added item 4 to Rule 20. Existing note pictures were not redrawn.
+
+**Response:** done for the architecture pictures and new drawings.

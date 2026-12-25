@@ -289,7 +289,7 @@ def gallery(path: Path) -> None:
     w, h = cols * cw, top + 2 * 250
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        page = browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=1.5)
+        page = browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=min(4.0, (24_000_000 / (w * h)) ** 0.5))
         page.set_content("<body style='margin:0'>" + ax.wrap_svg("".join(body), w, h))
         page.screenshot(path=str(path))
         trim(path)
