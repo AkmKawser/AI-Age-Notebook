@@ -1,8 +1,8 @@
 # Animated Diagram Style Guide
 
-This repository uses standalone, animated SVG diagrams. The reference diagram is [`animated_images/ui-api-backend-flow.svg`](../animated_images/ui-api-backend-flow.svg).
+This repository uses standalone, animated SVG diagrams. The reference diagram is [`Archived/animated_images/ui-api-backend-flow.svg`](../Archived/animated_images/ui-api-backend-flow.svg).
 
-![UI to API to Backend flow](../animated_images/ui-api-backend-flow.svg)
+![UI to API to Backend flow](../Archived/animated_images/ui-api-backend-flow.svg)
 
 ---
 
@@ -96,9 +96,9 @@ When creating or animating a **Sequence Diagram**, follow these rules:
    - The caption at the bottom (`y = 380`) changes dynamically at each message step.
    - Keep the dot's keyframe `translate(x, y)` positions, the message fade-in times, and the caption times strictly consistent with each other.
 
-Reference diagram: [`animated_images/checkout-sequence-diagram.svg`](../animated_images/checkout-sequence-diagram.svg)
+Reference diagram: [`Archived/animated_images/checkout-sequence-diagram.svg`](../Archived/animated_images/checkout-sequence-diagram.svg)
 
-![Animated Checkout Sequence Diagram](../animated_images/checkout-sequence-diagram.svg)
+![Animated Checkout Sequence Diagram](../Archived/animated_images/checkout-sequence-diagram.svg)
 
 ---
 
@@ -108,8 +108,8 @@ From now on, every visual diagram in this repository must be authored as a Canon
 
 | Archetype | Best Suited For | Visual Structure | Animation Pattern | Reference File |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Horizontal Pipeline & Flow** | Request-response cycles, compiler stages, data ingestion pipelines, protocol stacks | 4 boxes horizontally (`120px` wide, `20px` gaps), top request lane, bottom response lane, analogy badges below | Request dot moves along top lane stopping at each box; returning response dot along bottom lane; active box amber outline | [`ui-api-backend-flow.svg`](../animated_images/ui-api-backend-flow.svg) |
-| **2. Interactive Sequence Diagram** | Multi-service orchestration, API protocols (OAuth, WebSockets, gRPC), database transactions, checkout sagas | Participant boxes across top, dashed vertical lifelines, horizontal messages spaced `40px` vertically | Single continuous amber dot traversing the message graph; arrows fade in upon arrival; dynamic step caption at bottom | [`checkout-sequence-diagram.svg`](../animated_images/checkout-sequence-diagram.svg) |
+| **1. Horizontal Pipeline & Flow** | Request-response cycles, compiler stages, data ingestion pipelines, protocol stacks | 4 boxes horizontally (`120px` wide, `20px` gaps), top request lane, bottom response lane, analogy badges below | Request dot moves along top lane stopping at each box; returning response dot along bottom lane; active box amber outline | [`ui-api-backend-flow.svg`](../Archived/animated_images/ui-api-backend-flow.svg) |
+| **2. Interactive Sequence Diagram** | Multi-service orchestration, API protocols (OAuth, WebSockets, gRPC), database transactions, checkout sagas | Participant boxes across top, dashed vertical lifelines, horizontal messages spaced `40px` vertically | Single continuous amber dot traversing the message graph; arrows fade in upon arrival; dynamic step caption at bottom | [`checkout-sequence-diagram.svg`](../Archived/animated_images/checkout-sequence-diagram.svg) |
 | **3. Hub-and-Spoke / Topology** | API Gateways, Service Meshes, Event Brokers (Kafka/RabbitMQ) with publishers and consumers | Central orchestrator or broker with directed links to peripheral service nodes | Packet dispatches from client to hub, fans out to workers/topics, aggregates, and returns | `animated_images/topology-flow.svg` |
 | **4. State Machine & Lifecycle** | Connection states (TCP 3-way handshake, TLS handshake, WebSocket states, order states) | State nodes as rounded rectangles with transition arcs | Packet transitions from initial state to intermediate and terminal states, highlighting current active state | `animated_images/state-lifecycle.svg` |
 
@@ -149,7 +149,7 @@ Animation:
 
 ### Generation Prompt Template for AI Tools
 
-Attach `animated_images/ui-api-backend-flow.svg` as the style reference and apply this prompt:
+Attach `Archived/animated_images/ui-api-backend-flow.svg` as the style reference and apply this prompt:
 
 ```text
 Use the attached ui-api-backend-flow.svg as the style reference. Create a new standalone SVG for this flow: [describe your steps]. Follow these rules exactly:

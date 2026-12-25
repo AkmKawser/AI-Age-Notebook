@@ -8,7 +8,7 @@ A structured, source-grounded engineering repository for **Software Engineering 
 
 ## 🎨 Interactive Architecture & Flow Showcase
 
-![Animated Checkout Sequence Diagram](animated_images/checkout-sequence-diagram.svg)
+![Animated Checkout Sequence Diagram](Archived/animated_images/checkout-sequence-diagram.svg)
 
 ---
 
@@ -65,10 +65,6 @@ System-Design/
 │
 ├── Archived/                                 # Archived legacy .md study notes
 │
-├── animated_images/                          # Standalone Animated Vector SVGs
-│   ├── ui-api-backend-flow.svg               # Horizontal pipeline animation
-│   └── checkout-sequence-diagram.svg         # 6-participant 12-step sequence diagram animation
-│
 ├── architecture/                             # Architectural Specifications
 │   ├── architecture.md                       # Project subsystem & lifecycle specs
 │   ├── folderstructure.md                    # Filesystem topology specification
@@ -78,9 +74,6 @@ System-Design/
 │   └── scripts/                              # Reusable CLI utilities (watch_books_inbox.py, route_books.py, audit_rendering.py, ...)
 │       └── gdocs_notes/                      # Google Docs engine (note_engine.py, claude_icon_tiles.py, audit_universal.py, sync_written_to_outline_tabs.py, generate_gdocs_portal_docx.py)
 
-├── Upcoming Updates/                         # Forward-Looking Blueprints
-│   └── Upcoming Updates.md                   # Roadmap & planned improvements
-│
 └── topics/                                   # Domain Knowledge Sources (Data_Ingestion/)
     ├── 0.FUNDAMENTALS/                       # API Architecture, Networking, Security/IAM, Modeling, UML, Frameworks
     ├── 1.LLD/                                # DESIGN_PATTERNS
@@ -186,8 +179,6 @@ flowchart TD
 | [`extract_highres_book_images.py`](engine/scripts/extract_highres_book_images.py) | Extracts `2000px+` lossless raster figures from `uml-diagramming.pdf` with contrast and sharpness tuning. |
 | [`vectorize_book_images.py`](engine/scripts/vectorize_book_images.py) | Converts extracted book figures into Scalable Vector Graphics (`.svg`) organized by chapter using `vtracer`. |
 | [`remake_canonical_diagrams.py`](engine/scripts/remake_canonical_diagrams.py) | Rebuilds blurry source diagrams across all 40 UML chapters into crisp standalone vector SVGs. |
-| [`generate_decision_tree_svg.py`](engine/scripts/generate_decision_tree_svg.py) | Generates the standalone animated SVG `api-communication-decision-tree.svg` in `animated_images/`. |
-| [`convert_all_svgs_to_gif.py`](engine/scripts/convert_all_svgs_to_gif.py) | Renders animated SVGs into `.gif` previews via Playwright + Pillow. |
 | [`generate_chapter_markdowns.py`](engine/scripts/generate_chapter_markdowns.py) | Generates per-chapter `.md` files for all 40 UML chapters. |
 | [`refactor_rich_chapters.py`](engine/scripts/refactor_rich_chapters.py) | Upgrades the 40 UML chapter manuals with richer architectural explanations. |
 | [`refactor_uml_chapters.py`](engine/scripts/refactor_uml_chapters.py) | Refactors UML chapter Markdown files and restores original problem statements cleanly. |

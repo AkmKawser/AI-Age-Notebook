@@ -465,6 +465,7 @@ _How diagrams are drawn, rendered, sized and inserted._
 
 ### Rule 17: Standalone Animated SVG & Diagram Style Guide (Vector & Animation Standards)
 - **Directive**: All standalone animated vector diagrams created or embedded across the repository **MUST strictly adhere to the Canonical Animated Diagram Style Guide** ([`architecture/diagram_style_guide.md`](../architecture/diagram_style_guide.md)), using [`animated_images/ui-api-backend-flow.svg`](../animated_images/ui-api-backend-flow.svg) as the reference standard.
+- **Archived 2026-12-25 (set by the user)**: the `animated_images/` folder moved to `Archived/animated_images/`; its reference files are there.
 - **Mandatory Specifications & Invariants**:
   1. **Format & Sizing**:
      - Standalone SVG file with an embedded `<style>` block.
@@ -1106,10 +1107,6 @@ _All background file watchers, auto-HITL triggers, and automated post-edit audit
 System-Design/
 ├── README.md                                 # Single root project overview & Master Output Catalog
 ├── System_Design_Index.docx                  # Local clickable Word index of all Google Docs tabs & written notes (Rule 76)
-├── animated_images/                          # Standalone Animated Vector SVGs
-│   ├── ui-api-backend-flow.svg               # Canonical reference animated diagram
-│   └── checkout-sequence-diagram.svg         # 6-participant 12-step sequence diagram animation
-│
 ├── Ingestion/                                # Drop-off folder: Random/ only (ask first, Rule 128); files stay out of Git
 │
 ├── Archived/                                 # Archived legacy .md output notes moved from topics/**/output/ (Rule 76)
@@ -1127,9 +1124,6 @@ System-Design/
 ├── chat/                                     # Governance, Logging & Rules Subsystem
 │   ├── universal_rules.md                    # 126 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
-│
-├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
-│   └── Upcoming Updates.md                   # Shared Agent Memory roadmap & implementation plan
 │
 └── topics/                                   # Domain Knowledge & Learning Roadmaps Root
     │

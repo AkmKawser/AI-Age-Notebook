@@ -6948,3 +6948,7 @@ This file records the chronological session log of all user requests, architectu
 ### 2026-12-25 (Claude): source links restored
 - User (in Bengali): source links must stay, a local CSV and a Google Drive cloud copy; they had not asked to remove that.
 - Claude: restored the CSV, the script and the instructions.
+
+### 2026-12-25 (Claude): unneeded files moved to Archived
+- User (in Bengali): move all unnecessary files, such as the animated images, into the archive.
+- Claude: moved animated_images, Upcoming Updates, two replaced drafts and the two scripts that only built the animations. Nothing was deleted.

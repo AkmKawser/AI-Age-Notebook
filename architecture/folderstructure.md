@@ -22,9 +22,6 @@ System-Design/
 │   ├── universal_rules.md                    # 22 Permanent Operational Invariants (HITL, Audits, etc.)
 │   └── chatLog.md                            # Full-fidelity chronological transcript of all turns
 │
-├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
-│   └── Upcoming Updates.md                   # Shared Agent Memory roadmap & implementation plan
-│
 └── topics/                                   # Domain Knowledge & Learning Roadmaps Root
     ├── outline/                              # Dedicated Master Curriculum Directory
     │   └── outline.md                        # Master Detailed Topic Outline
