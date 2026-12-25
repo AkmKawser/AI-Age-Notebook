@@ -43,6 +43,18 @@ class Inputs(unittest.TestCase):
         with self.assertRaises(ValueError):
             s.clean_url("fundamentals")
 
+    def test_drive_and_docs_share_links_are_refused_as_an_address(self):
+        for link in ("https://drive.google.com/drive/folders/abc", "https://docs.google.com/document/d/abc"):
+            with self.assertRaises(ValueError):
+                s.clean_url(link)
+
+    def test_a_book_may_have_no_address(self):
+        self.assertEqual(s.clean_url("  "), "")
+
+    def test_parts_that_name_the_page_are_kept(self):
+        self.assertEqual(s.clean_url("https://www.youtube.com/watch?v=abc&utm_source=x"),
+                         "https://www.youtube.com/watch?v=abc")
+
     def test_course_name_comes_from_the_address(self):
         self.assertEqual(s.name_from_url(COURSE), "Fundamentals of Operating Systems")
 
@@ -70,9 +82,12 @@ class CloudTable(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             s.find_table(fake_doc([["A", "B"]]))
 
-    def test_known_address_is_found(self):
+    def test_known_row_is_found_by_address_or_folder(self):
         _, table = s.find_table(fake_doc([s.HEADER, ROW]))
-        self.assertTrue(s.has_url(s.table_texts(table), COURSE.rstrip("/")))
+        rows = s.table_texts(table)
+        self.assertTrue(s.has_row(rows, ["x", "y", COURSE.rstrip("/"), "My Drive/Other"]))
+        self.assertTrue(s.has_row(rows, ["x", "y", "", ROW[3]]))
+        self.assertFalse(s.has_row(rows, ["x", "y", "", "My Drive/Other"]))
 
     def test_new_row_is_needed_only_when_the_last_row_is_filled(self):
         _, filled = s.find_table(fake_doc([s.HEADER, ROW]))
