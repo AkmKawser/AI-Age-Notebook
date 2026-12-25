@@ -1,0 +1,586 @@
+﻿path,category,role,hard-coded,lines,purpose
+engine/scripts/audit_rendering.py,Checking,core,,228,Universal Zero-Failure Markdown & Diagram Rendering Auditor
+engine/scripts/gdocs_notes/audit_all_tables_live.py,Checking,core,,49,
+engine/scripts/gdocs_notes/audit_tab_universal_rules.py,Checking,core,Doc tab ID,155,
+engine/scripts/gdocs_notes/audit_universal.py,Checking,core,Doc tab ID,334,
+engine/scripts/gdocs_notes/check_and_fix_doc_rules.py,Checking,core,,190,Automated universal-rule compliance checker & auto-fixer for any Google Doc (Rule 104).
+engine/scripts/gdocs_notes/check_index_sync.py,Checking,core,"Doc/folder ID, subject name",178,"Rule 80 / Rule 90: check the local Word copy of the Master Outline, and refresh it"
+engine/scripts/gdocs_notes/html_depth_gate.py,Checking,core,,198,Automated Rule 68 & Rule 70 Depth Gate for 22-Step HTML Notes.
+engine/scripts/gdocs_notes/note_quality_gate.py,Checking,core,,210,Automated Pre-Flight & Post-Publish Quality Gate for Google Docs Study Notes (Rule 94).
+engine/scripts/note_learning.py,Checking,core,,429,Rule 118: a note must teach everything on its learning list.
+engine/scripts/watch_diagram_overlap.py,Checking,core,,282,Diagram checker and watcher (Rule 115). No diagram is published before it has been measured.
+engine/scripts/watch_rules_gate.py,Checking,core,,385,Universal Rules gate and watcher (Rule 110).
+engine/scripts/gdocs_notes/audit_all_overviews.py,Checking,one-time or single use,subject name,87,Reusable A-to-Z audit script for all 14 System Design Overview Google Docs.
+engine/scripts/gdocs_notes/check_claude_step_media.py,Checking,one-time or single use,,51,
+engine/scripts/gdocs_notes/inspect_order.py,Checking,one-time or single use,,48,
+engine/scripts/gdocs_notes/inspect_rule7.py,Checking,one-time or single use,,50,
+engine/scripts/gdocs_notes/networking/sheet.py,Checking,one-time or single use,,10,Contact sheet of one note's diagrams for review. Usage: python sheet.py <folder>
+engine/scripts/gdocs_notes/scan_heavy_english.py,Checking,one-time or single use,,73,
+engine/scripts/gdocs_notes/verify_1_3_final.py,Checking,one-time or single use,,126,
+engine/scripts/gdocs_notes/verify_2_1_final.py,Checking,one-time or single use,,138,
+engine/scripts/gdocs_notes/verify_auth_category2_all.py,Checking,one-time or single use,,130,
+engine/scripts/gdocs_notes/verify_rule45_live.py,Checking,one-time or single use,,81,
+engine/scripts/gdocs_notes/verify_rule7.py,Checking,one-time or single use,,65,
+engine/scripts/rules_checklist.py,Checking,one-time or single use,subject name,207,"One entry for EVERY rule in chat/universal_rules.md, plus the deep content checks of a Concept note."
+engine/scripts/test_note_learning.py,Checking,one-time or single use,,141,
+engine/scripts/gdocs_notes/build_hld_outline_tab.py,Note creation,core,"Doc/folder ID, subject name, Doc tab ID",458,
+engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py,Note creation,core,"Doc/folder ID, subject name, Doc tab ID",219,Generates System_Design_Index.docx at the repository root with clickable
+engine/scripts/gdocs_notes/html_note_base.py,Note creation,core,,73,Single shared HTML/CSS template for browser-pasted 22-step Google Docs notes.
+engine/scripts/gdocs_notes/networking/full_lib.py,Note creation,core,,279,"Builds one 22-step Concept note (Rules 101, 105, 86-88, 92, 100, 83, 58, 64, 56) as .docx."
+engine/scripts/gdocs_notes/networking/net_lib.py,Note creation,core,,301,Shared builder for the Networking notes (0.0.1 to 0.13).
+engine/scripts/gdocs_notes/networking/note_0_0_1.py,Note creation,core,,288,"Note 0.0.1 What Is a Network? (Concept, Brain-First 22 steps, Rule 105)."
+engine/scripts/gdocs_notes/networking/note_md.py,Note creation,core,,266,Turns a plain-text .note file into a 22-step note (.docx) and runs the rules gate.
+engine/scripts/gdocs_notes/build_cd_addendum.py,Note creation,one-time or single use,,64,Append-only 'Addendum A. Deployment Tools Compared (Tool-Neutral)' for note 0.3.
+engine/scripts/gdocs_notes/build_cicd_addendum.py,Note creation,one-time or single use,subject name,176,Build the append-only 'Addendum A. CI/CD Tools Compared (Tool-Neutral)' for note 0.2.
+engine/scripts/gdocs_notes/build_coverage_matrix_html.py,Note creation,one-time or single use,,181,Builds the HTML of the Project Coverage Matrix (Master Outline vs the 14 FoodTown steps).
+engine/scripts/gdocs_notes/build_p2_lanesheet_html.py,Note creation,one-time or single use,Doc/folder ID,254,Builds the HTML of the Case Study 2 (TinyLink) lane sheet.
+engine/scripts/gdocs_notes/build_p2_problem_html.py,Note creation,one-time or single use,subject name,176,"Builds the HTML of the Case Study 2 problem note (TinyLink, a URL shortener and paste service)."
+engine/scripts/gdocs_notes/build_p2s1_html.py,Note creation,one-time or single use,subject name,229,"Builds the HTML of Case Study 2, Step 1 (The key)."
+engine/scripts/gdocs_notes/build_p2s2_html.py,Note creation,one-time or single use,subject name,252,"Builds the HTML of Case Study 2, Step 2 (The read path)."
+engine/scripts/gdocs_notes/build_p2s3_html.py,Note creation,one-time or single use,subject name,283,"Builds the HTML of Case Study 2, Step 3 (Time and abuse)."
+engine/scripts/gdocs_notes/build_p2s4_html.py,Note creation,one-time or single use,subject name,298,"Builds the HTML of Case Study 2, Step 4 (Counting clicks)."
+engine/scripts/gdocs_notes/build_p2s5_html.py,Note creation,one-time or single use,subject name,359,"Builds the HTML of Case Study 2, Step 5 (Ship and prove)."
+engine/scripts/gdocs_notes/build_p3_lanesheet_html.py,Note creation,one-time or single use,Doc/folder ID,259,Builds the HTML of the Case Study 3 (ChirpLine) lane sheet.
+engine/scripts/gdocs_notes/build_p3_problem_html.py,Note creation,one-time or single use,subject name,182,"Builds the HTML of the Case Study 2 problem note (TinyLink, a URL shortener and paste service)."
+engine/scripts/gdocs_notes/build_p3s1_html.py,Note creation,one-time or single use,subject name,229,"Builds the HTML of the Case Study 2 problem note (TinyLink, a URL shortener and paste service)."
+engine/scripts/gdocs_notes/build_p3s2_html.py,Note creation,one-time or single use,subject name,231,"Builds the HTML of the Case Study 2 problem note (TinyLink, a URL shortener and paste service)."
+engine/scripts/gdocs_notes/build_p3s3_html.py,Note creation,one-time or single use,subject name,254,"Builds the HTML of Case Study 3, Step 3 (the celebrity problem)."
+engine/scripts/gdocs_notes/build_p3s4_html.py,Note creation,one-time or single use,subject name,265,"Builds the HTML of Case Study 3, Step 4 (the follow graph)."
+engine/scripts/gdocs_notes/build_p3s5_html.py,Note creation,one-time or single use,subject name,278,"Builds the HTML of Case Study 3, Step 5 (ranking and pages)."
+engine/scripts/gdocs_notes/build_p3s6_html.py,Note creation,one-time or single use,subject name,275,"Builds the HTML of Case Study 3, Step 6 (media and notifications)."
+engine/scripts/gdocs_notes/build_p3s7_html.py,Note creation,one-time or single use,subject name,280,"Builds the HTML of Case Study 3, Step 7 (when it fails)."
+engine/scripts/gdocs_notes/build_p3s8_html.py,Note creation,one-time or single use,subject name,322,"Builds the HTML of Case Study 3, Step 8 (ship and prove)."
+engine/scripts/gdocs_notes/build_p4_problem_html.py,Note creation,one-time or single use,subject name,185,"Builds the HTML of the Case Study 4 problem note (PingChat, chat and messaging)."
+engine/scripts/gdocs_notes/build_p4s1_html.py,Note creation,one-time or single use,subject name,255,"Builds the HTML of the Case Study 4, Step 1 (polling)."
+engine/scripts/gdocs_notes/build_p4s2_html.py,Note creation,one-time or single use,subject name,276,"Builds the HTML of the Case Study 4, Step 2 (persistent connections)."
+engine/scripts/gdocs_notes/build_rwp2_docs.py,Note creation,one-time or single use,,334,Builds the HTML of the Project 2 (WordPress) planning docs. Usage: python build_rwp2_docs.py <outdir>
+engine/scripts/gdocs_notes/build_rwp2_stack.py,Note creation,one-time or single use,,202,Builds Project 2 doc 1.5 (technology stack and plugins) and its three diagrams. Usage: python build_rwp2_stack.py <outdir>
+engine/scripts/gdocs_notes/build_rwp2_start.py,Note creation,one-time or single use,,83,Builds the HTML of the Project 2 WordPress getting-started checklist (doc 1.4). Usage: python build_rwp2_start.py <outdir>
+engine/scripts/gdocs_notes/build_rwp_docs.py,Note creation,one-time or single use,subject name,435,"Builds the HTML of the Real-World Projects docs (Project 1 VMS x4, Project 2 x1). Usage: python build_rwp_docs.py <outdir>"
+engine/scripts/gdocs_notes/build_step10_html.py,Note creation,one-time or single use,subject name,252,Builds the HTML of Step 10 (real-time tracking) for the Project series.
+engine/scripts/gdocs_notes/build_step11_html.py,Note creation,one-time or single use,subject name,276,Builds the HTML of Step 11 (money) for the Project series.
+engine/scripts/gdocs_notes/build_step12_html.py,Note creation,one-time or single use,subject name,271,Builds the HTML of Step 12 (when things fail) for the Project series.
+engine/scripts/gdocs_notes/build_step13_html.py,Note creation,one-time or single use,subject name,269,Builds the HTML of Step 13 (shipping safely) for the Project series.
+engine/scripts/gdocs_notes/build_step14_html.py,Note creation,one-time or single use,subject name,252,Builds the HTML of Step 14 (cost and final review) for the Project series.
+engine/scripts/gdocs_notes/build_step1_html.py,Note creation,one-time or single use,subject name,154,
+engine/scripts/gdocs_notes/build_step2_html.py,Note creation,one-time or single use,subject name,160,
+engine/scripts/gdocs_notes/build_step3_html.py,Note creation,one-time or single use,subject name,157,
+engine/scripts/gdocs_notes/build_step4_html.py,Note creation,one-time or single use,subject name,152,
+engine/scripts/gdocs_notes/build_step5_html.py,Note creation,one-time or single use,subject name,198,"Builds the HTML of Step 5 (load balancer, stateless servers, scaling out) for the Project series."
+engine/scripts/gdocs_notes/build_step6_html.py,Note creation,one-time or single use,subject name,271,Builds the HTML of Step 6 (replication and sharding) for the Project series.
+engine/scripts/gdocs_notes/build_step7_html.py,Note creation,one-time or single use,subject name,272,"Builds the HTML of Step 7 (queues, workers, retries, rate limiting) for the Project series."
+engine/scripts/gdocs_notes/build_step8_html.py,Note creation,one-time or single use,subject name,288,"Builds the HTML of Step 8 (services, containers, Kubernetes) for the Project series."
+engine/scripts/gdocs_notes/build_step9_html.py,Note creation,one-time or single use,subject name,260,"Builds the HTML of Step 9 (object storage, CDN, search) for the Project series."
+engine/scripts/gdocs_notes/build_system_design_resources.py,Note creation,one-time or single use,subject name,292,Build 'System Design Resources.docx' from a saved copy of an awesome-list README.
+engine/scripts/gdocs_notes/ingress_rule68_content.py,Note creation,one-time or single use,,401,"Long-form Rule 68 prose blocks for Traffic Ingress notes (2.7, 2.2, 2.3, 2.4)."
+engine/scripts/gdocs_notes/networking/build.py,Note creation,one-time or single use,,110,Usage: python build.py <notes_module> <outdir>
+engine/scripts/gdocs_notes/networking/build_001.py,Note creation,one-time or single use,,13,Builds note 0.0.1 and runs the rules gate. Usage: python build_001.py <outdir>
+engine/scripts/gdocs_notes/networking/definitions.py,Note creation,one-time or single use,topic folders,613,Official definitions for the Networking notes (Rule 119).
+engine/scripts/gdocs_notes/networking/note_0_0_1_text.py,Note creation,one-time or single use,,344,Text of note 0.0.1. Block format is described in full_lib.py.
+engine/scripts/gdocs_notes/networking/notes_001.py,Note creation,one-time or single use,,101,
+engine/scripts/gdocs_notes/networking/notes_002.py,Note creation,one-time or single use,,153,
+engine/scripts/gdocs_notes/networking/notes_005.py,Note creation,one-time or single use,,125,
+engine/scripts/gdocs_notes/networking/notes_008.py,Note creation,one-time or single use,,202,
+engine/scripts/gdocs_notes/rule63_prose_engine.py,Note creation,one-time or single use,"Doc/folder ID, Doc tab ID",233,
+engine/scripts/gdocs_notes/sdlc_22step_data.py,Note creation,one-time or single use,"subject name, Doc tab ID",928,"Full 22-step content specifications for SDLC 0.1 - 0.7 (Rule 25, 37, 59, 68, 82, 92)."
+engine/scripts/gdocs_notes/topic_2_10.py,Note creation,one-time or single use,subject name,655,
+engine/scripts/gdocs_notes/topic_2_2.py,Note creation,one-time or single use,subject name,733,
+engine/scripts/gdocs_notes/topic_2_3.py,Note creation,one-time or single use,subject name,635,
+engine/scripts/gdocs_notes/topic_2_4.py,Note creation,one-time or single use,subject name,680,
+engine/scripts/gdocs_notes/topic_2_5.py,Note creation,one-time or single use,"Doc/folder ID, subject name",646,
+engine/scripts/gdocs_notes/topic_2_6.py,Note creation,one-time or single use,subject name,673,
+engine/scripts/gdocs_notes/topic_2_7.py,Note creation,one-time or single use,subject name,697,
+engine/scripts/gdocs_notes/topic_2_8.py,Note creation,one-time or single use,subject name,661,
+engine/scripts/gdocs_notes/topic_2_9.py,Note creation,one-time or single use,subject name,683,
+engine/scripts/gdocs_notes/topic_db_3_1.py,Note creation,one-time or single use,"subject name, Doc tab ID",809,
+engine/scripts/gdocs_notes/topic_ds_1_1.py,Note creation,one-time or single use,Doc tab ID,718,
+engine/scripts/gdocs_notes/topic_ds_1_2.py,Note creation,one-time or single use,"subject name, Doc tab ID",762,
+engine/scripts/gdocs_notes/topic_ds_1_6.py,Note creation,one-time or single use,"subject name, Doc tab ID",799,
+engine/scripts/gdocs_notes/topic_ingress_2_2.py,Note creation,one-time or single use,"subject name, Doc tab ID",757,
+engine/scripts/gdocs_notes/topic_ingress_2_3.py,Note creation,one-time or single use,"subject name, Doc tab ID",735,
+engine/scripts/gdocs_notes/topic_ingress_2_4.py,Note creation,one-time or single use,"subject name, Doc tab ID",759,
+engine/scripts/gdocs_notes/topic_ingress_2_7.py,Note creation,one-time or single use,"subject name, Doc tab ID",837,
+engine/scripts/gdocs_notes/topic_msg_5_2.py,Note creation,one-time or single use,Doc tab ID,921,
+engine/scripts/gdocs_notes/write_1_3_note_pass1.py,Note creation,one-time or single use,"Doc/folder ID, Doc tab ID",450,
+engine/scripts/gdocs_notes/write_2_1_note_pass1.py,Note creation,one-time or single use,"Doc/folder ID, Doc tab ID",637,
+engine/scripts/generate_chapter_markdowns.py,Note creation,one-time or single use,,269,Generates individual Markdown (.md) files for all 40 chapters of
+engine/scripts/generate_deep_patterns_catalog.py,Note creation,one-time or single use,topic folders,887,"Generates the comprehensive, in-depth architectural patterns manual:"
+engine/scripts/generate_graphical_patterns_catalog.py,Note creation,one-time or single use,topic folders,1020,Generates 003_complete_architectural_patterns_catalog.md
+engine/scripts/generate_polished_patterns_catalog.py,Note creation,one-time or single use,"topic folders, Doc tab ID",463,Polishes 003_complete_architectural_patterns_catalog.md:
+engine/scripts/refactor_rich_chapters.py,Note creation,one-time or single use,"subject name, topic folders",470,"Transforms all 40 chapters of umlBook into comprehensive, high-quality,"
+engine/scripts/refactor_uml_chapters.py,Note creation,one-time or single use,topic folders,287,Systematically refactors all 40 chapter markdown files in umlBook:
+engine/scripts/alex_xu_diagrams.py,Diagrams and pictures,core,subject name,724,Alex Xu (ByteByteGo) System Design Diagram Engine — Full Book Edition.
+engine/scripts/alex_xu_patterns.py,Diagrams and pictures,core,,302,"Composite diagram patterns in the Alex Xu book style, built on alex_xu_diagrams.py."
+engine/scripts/create_diagram_script.py,Diagrams and pictures,core,subject name,385,Dedicated Diagram Script Generator Engine.
+engine/scripts/gdocs_notes/build_step_by_step_diagrams.py,Diagrams and pictures,core,,669,"Alex Xu style diagrams for the ""Step by Step Understanding"" series (FoodTown food-delivery app)."
+engine/scripts/gdocs_notes/claude_icon_tiles.py,Diagrams and pictures,core,,386,
+engine/scripts/gdocs_notes/svg_helpers.py,Diagrams and pictures,core,,79,
+engine/scripts/prepare_doc_for_sync.py,Diagrams and pictures,core,topic folders,279,Automated Document Preparation & Ultra 4K HD Vector Diagram Compiler Engine
+engine/scripts/gdocs_notes/build_1_3_diagrams.py,Diagrams and pictures,one-time or single use,subject name,329,
+engine/scripts/gdocs_notes/build_2_1_diagrams.py,Diagrams and pictures,one-time or single use,subject name,351,
+engine/scripts/gdocs_notes/build_all_overview_diagrams.py,Diagrams and pictures,one-time or single use,subject name,289,Generate 13 Alex Xu style Relationship Map diagrams (1080x560) for all 12 Fundamentals
+engine/scripts/gdocs_notes/build_api_overview_diagrams.py,Diagrams and pictures,one-time or single use,,135,Alex Xu style diagrams for API Overview & Communication Patterns (`t.0`).
+engine/scripts/gdocs_notes/build_backend_mastery_video_diagrams.py,Diagrams and pictures,one-time or single use,subject name,390,"Alex Xu style diagrams for the note on the video ""Become PRO at Backend and System Design""."
+engine/scripts/gdocs_notes/build_book_showcase_diagrams.py,Diagrams and pictures,one-time or single use,subject name,95,Book-wide Alex Xu diagram showcase (Chapters 4-15 primitives).
+engine/scripts/gdocs_notes/build_cd_tool_neutral_diagrams.py,Diagrams and pictures,one-time or single use,,49,"Two tool-neutral deployment diagrams for the 0.3 addendum (cd03_n1, cd03_n2)."
+engine/scripts/gdocs_notes/build_ch1_clone_diagrams.py,Diagrams and pictures,one-time or single use,subject name,116,"Exact Alex Xu Chapter 1 clone diagrams (Figures 1-1, 1-4, and 1-15)."
+engine/scripts/gdocs_notes/build_cicd_all_diagrams.py,Diagrams and pictures,one-time or single use,subject name,192,Render 40 bespoke Alex Xu style conceptual diagrams (10 per note) for all 4 notes in
+engine/scripts/gdocs_notes/build_cicd_tool_neutral_diagrams.py,Diagrams and pictures,one-time or single use,,49,"Two tool-neutral CI/CD diagrams for the 0.2 note addendum (cd02_n1, cd02_n2)."
+engine/scripts/gdocs_notes/build_data_mental_model_diagrams.py,Diagrams and pictures,one-time or single use,subject name,120,Alex Xu style diagrams for Fundamentals -> Data (It's All About Data).
+engine/scripts/gdocs_notes/build_domain_hosting_diagrams.py,Diagrams and pictures,one-time or single use,subject name,247,Render 10 bespoke Alex Xu style conceptual diagrams for
+engine/scripts/gdocs_notes/build_net_perf_http3_diagrams.py,Diagrams and pictures,one-time or single use,subject name,102,Alex Xu style diagrams for 0.5 Network Performance & HTTP/3 (QUIC).
+engine/scripts/gdocs_notes/build_networking_diagrams.py,Diagrams and pictures,one-time or single use,Doc tab ID,163,Alex Xu style iterative buildup diagrams for Networking (`t.i800qvqpu3xz`).
+engine/scripts/gdocs_notes/build_os_server_diagrams.py,Diagrams and pictures,one-time or single use,subject name,149,Alex Xu style diagrams for Operating Systems & Concurrency Basics (0.0 + 0.1).
+engine/scripts/gdocs_notes/build_p2_diagrams.py,Diagrams and pictures,one-time or single use,,94,"Alex Xu style diagrams for Project 2 (TinyLink, a URL shortener and paste service). Output: p2_*.png"
+engine/scripts/gdocs_notes/build_p2s1_diagrams.py,Diagrams and pictures,one-time or single use,,121,"Alex Xu style diagrams for Project 2, Step 1 (the key). Output: p2s1_*.png"
+engine/scripts/gdocs_notes/build_p2s2_diagrams.py,Diagrams and pictures,one-time or single use,,122,"Alex Xu style diagrams for Project 2, Step 2 (the read path). Output: p2s2_*.png"
+engine/scripts/gdocs_notes/build_p2s3_diagrams.py,Diagrams and pictures,one-time or single use,,156,"Alex Xu style diagrams for Project 2, Step 3 (time and abuse). Output: p2s3_*.png"
+engine/scripts/gdocs_notes/build_p2s4_diagrams.py,Diagrams and pictures,one-time or single use,,147,"Alex Xu style diagrams for Project 2, Step 4 (counting clicks). Output: p2s4_*.png"
+engine/scripts/gdocs_notes/build_p2s5_diagrams.py,Diagrams and pictures,one-time or single use,,144,"Alex Xu style diagrams for Project 2, Step 5 (ship and prove). Output: p2s5_*.png"
+engine/scripts/gdocs_notes/build_p3_diagrams.py,Diagrams and pictures,one-time or single use,,100,Alex Xu style diagrams for Project 3 problem note (Social feed). Output: p3_*.png
+engine/scripts/gdocs_notes/build_p3s1_diagrams.py,Diagrams and pictures,one-time or single use,,84,"Alex Xu style diagrams for Project 3, Step 1 (the pull model). Output: p3s1_*.png"
+engine/scripts/gdocs_notes/build_p3s2_diagrams.py,Diagrams and pictures,one-time or single use,,93,"Alex Xu style diagrams for Project 3, Step 2 (the push model). Output: p3s2_*.png"
+engine/scripts/gdocs_notes/build_p3s3_diagrams.py,Diagrams and pictures,one-time or single use,,104,"Alex Xu style diagrams for Project 3, Step 3 (the celebrity problem, hybrid feed). Output: p3s3_*.png"
+engine/scripts/gdocs_notes/build_p3s4_diagrams.py,Diagrams and pictures,one-time or single use,,112,"Alex Xu style diagrams for Project 3, Step 4 (the follow graph). Output: p3s4_*.png"
+engine/scripts/gdocs_notes/build_p3s5_diagrams.py,Diagrams and pictures,one-time or single use,,110,"Alex Xu style diagrams for Project 3, Step 5 (ranking and pages). Output: p3s5_*.png"
+engine/scripts/gdocs_notes/build_p3s6_diagrams.py,Diagrams and pictures,one-time or single use,,109,"Alex Xu style diagrams for Project 3, Step 6 (media and notifications). Output: p3s6_*.png"
+engine/scripts/gdocs_notes/build_p3s7_diagrams.py,Diagrams and pictures,one-time or single use,,112,"Alex Xu style diagrams for Project 3, Step 7 (when it fails). Output: p3s7_*.png"
+engine/scripts/gdocs_notes/build_p3s8_diagrams.py,Diagrams and pictures,one-time or single use,,115,"Alex Xu style diagrams for Project 3, Step 8 (ship and prove). Output: p3s8_*.png"
+engine/scripts/gdocs_notes/build_p4_diagrams.py,Diagrams and pictures,one-time or single use,,100,"Alex Xu style diagrams for Project 4 problem note (PingChat, chat and messaging). Output: p4_*.png"
+engine/scripts/gdocs_notes/build_p4s1_diagrams.py,Diagrams and pictures,one-time or single use,,96,"Alex Xu style diagrams for Project 4, Step 1 (polling). Output: p4s1_*.png"
+engine/scripts/gdocs_notes/build_p4s2_diagrams.py,Diagrams and pictures,one-time or single use,,138,"Alex Xu style diagrams for Case Study 4, Step 2 (persistent connections). Output: p4s2_*.png"
+engine/scripts/gdocs_notes/build_proxies_routing_diagrams.py,Diagrams and pictures,one-time or single use,subject name,121,"Alex Xu style iterative buildup diagrams for 0.4 Proxies, Load Balancing & Routing."
+engine/scripts/gdocs_notes/build_realtime_streaming_diagrams.py,Diagrams and pictures,one-time or single use,subject name,95,Alex Xu style diagrams for 0.6 Real-Time & Streaming Networking.
+engine/scripts/gdocs_notes/build_requirements_diagrams.py,Diagrams and pictures,one-time or single use,subject name,148,Render 10 bespoke Alex Xu style conceptual diagrams for:
+engine/scripts/gdocs_notes/build_requirements_series_diagrams.py,Diagrams and pictures,one-time or single use,subject name,223,Render 66 bespoke Alex Xu style conceptual diagrams for the complete System Requirements series:
+engine/scripts/gdocs_notes/build_rwp1_diagrams.py,Diagrams and pictures,one-time or single use,,81,Diagrams for Real-World Project 1 (SquareHealth-VMS). Output: rwp1_*.png
+engine/scripts/gdocs_notes/build_rwp2_diagrams.py,Diagrams and pictures,one-time or single use,,89,"Diagrams for Real-World Project 2 (WordPress publications, videos and courses site). Output: rwp2_*.png"
+engine/scripts/gdocs_notes/build_sdlc_diagrams.py,Diagrams and pictures,one-time or single use,,193,Alex Xu style diagrams for SDLC 0.1 - 0.7 study notes.
+engine/scripts/gdocs_notes/build_sdlc_full_diagrams.py,Diagrams and pictures,one-time or single use,subject name,296,"Render 11 Alex Xu style diagrams per SDLC tab (0.1 - 0.7) for full 22-step compliance (Rules 60, 92, 93)."
+engine/scripts/gdocs_notes/build_step10_diagrams.py,Diagrams and pictures,one-time or single use,,127,Alex Xu style diagrams for Step 10 (real-time tracking). Output: cache/alex_xu_diagrams/sbs_47..50 PNG.
+engine/scripts/gdocs_notes/build_step11_diagrams.py,Diagrams and pictures,one-time or single use,,134,Alex Xu style diagrams for Step 11 (money). Output: cache/alex_xu_diagrams/sbs_51..54 PNG.
+engine/scripts/gdocs_notes/build_step12_diagrams.py,Diagrams and pictures,one-time or single use,,124,Alex Xu style diagrams for Step 12 (when things fail). Output: sbs_55..58 PNG.
+engine/scripts/gdocs_notes/build_step13_diagrams.py,Diagrams and pictures,one-time or single use,,131,Alex Xu style diagrams for Step 13 (shipping safely). Output: sbs_59..63 PNG.
+engine/scripts/gdocs_notes/build_step14_diagrams.py,Diagrams and pictures,one-time or single use,,144,Alex Xu style diagrams for Step 14 (cost and final review). Output: sbs_64..68 PNG.
+engine/scripts/gdocs_notes/build_step6_diagrams.py,Diagrams and pictures,one-time or single use,,99,Alex Xu style diagrams for Step 6 (replication and sharding). Output: cache/alex_xu_diagrams/sbs_31..34 PNG.
+engine/scripts/gdocs_notes/build_step7_diagrams.py,Diagrams and pictures,one-time or single use,,119,"Alex Xu style diagrams for Step 7 (queues, workers, retries, rate limiting). Output: cache/alex_xu_diagrams/sbs_35..38 PNG."
+engine/scripts/gdocs_notes/build_step8_diagrams.py,Diagrams and pictures,one-time or single use,,131,"Alex Xu style diagrams for Step 8 (services, containers, Kubernetes). Output: cache/alex_xu_diagrams/sbs_39..42 PNG."
+engine/scripts/gdocs_notes/build_step9_diagrams.py,Diagrams and pictures,one-time or single use,,115,"Alex Xu style diagrams for Step 9 (object storage, CDN, search, layered caching). Output: cache/alex_xu_diagrams/sbs_43..46 PNG."
+engine/scripts/gdocs_notes/build_tcp_udp_sockets_diagrams.py,Diagrams and pictures,one-time or single use,subject name,110,"Alex Xu style iterative buildup diagrams for 0.2 TCP, UDP, Sockets & Kernel Queues."
+engine/scripts/gdocs_notes/build_techstack_diagrams.py,Diagrams and pictures,one-time or single use,subject name,93,Render 3 bespoke Alex Xu Catalog diagrams for 0.7 Technology Stack Selection (Rule 106).
+engine/scripts/gdocs_notes/build_tls_https_diagrams.py,Diagrams and pictures,one-time or single use,subject name,117,"Alex Xu style iterative buildup diagrams for 0.3 TLS, HTTPS & Certificates."
+engine/scripts/gdocs_notes/icon_specs_part1.py,Diagrams and pictures,one-time or single use,,742,
+engine/scripts/gdocs_notes/icon_specs_part2.py,Diagrams and pictures,one-time or single use,,620,
+engine/scripts/gdocs_notes/networking/alex_nodes.py,Diagrams and pictures,one-time or single use,,250,"Networking diagram nodes drawn with the Alex Xu library only (Rule 113, section 3.4)."
+engine/scripts/gdocs_notes/networking/osi_course_figures.py,Diagrams and pictures,one-time or single use,,202,"The diagrams of the OSI section of the course ""Introduction to Computer Networks for Non-Techies"""
+engine/scripts/gdocs_notes/real_world_examples.py,Diagrams and pictures,one-time or single use,,557,
+engine/scripts/gdocs_notes/render_all_5_lenses.py,Diagrams and pictures,one-time or single use,subject name,241,"Render dedicated Alex Xu icon diagrams for Lenses 2, 3, 4, and 5 across all 12"
+engine/scripts/gdocs_notes/render_all_icon_tiles.py,Diagrams and pictures,one-time or single use,,59,
+engine/scripts/gdocs_notes/render_all_overviews_alex_xu.py,Diagrams and pictures,one-time or single use,subject name,489,"Render authentic Alex Xu icon diagrams (Relationship Map + Request/Flow Map, 600-648pt Landscape,"
+engine/scripts/remake_canonical_diagrams.py,Diagrams and pictures,one-time or single use,topic folders,1394,Systematically remakes low-quality / blurry source diagrams across all 40 chapters
+engine/scripts/render_all_catalog_diagrams.py,Diagrams and pictures,one-time or single use,topic folders,166,
+engine/scripts/gdocs_notes/slides/check_deck.ps1,Slides,core,,34,"Render a deck with PowerPoint, report text that overflows its box, and make contact sheets."
+engine/scripts/gdocs_notes/slides/note_deck.py,Slides,core,,385,Build the animated slide deck of a note straight from its .note source (Rule 125).
+engine/scripts/gdocs_notes/slides/scenes.py,Slides,core,,249,Hand-made animations for the @course figures of a note (Rule 125). Reused by every deck.
+engine/scripts/gdocs_notes/slides/slide_lib.py,Slides,core,,136,Drawing primitives for animated slide decks (Rule 125).
+engine/scripts/gdocs_notes/slides/story/n04_s01.py,Slides,core,,147,"Story animation for note 0.4, section 1 (why layers exist). Rule 125."
+engine/scripts/gdocs_notes/slides/story/story_kit.py,Slides,core,,161,Shared scenes for the section story animations (Rule 125).
+engine/scripts/gdocs_notes/slides/story/n012_s01.py,Slides,note content,,12,"Story animation for note 0.12, section 1: The problem it solves. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n012_s02.py,Slides,note content,,12,"Story animation for note 0.12, section 2: Real-life analogy. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n012_s03.py,Slides,note content,,12,"Story animation for note 0.12, section 3: Before you start: the basics. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n012_s04.py,Slides,note content,,14,"Story animation for note 0.12, section 4: The concept in detail. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n012_s05.py,Slides,note content,,12,"Story animation for note 0.12, section 5: Concept Buildup: From Zero to Scale. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n012_s06.py,Slides,note content,,12,"Story animation for note 0.12, section 6: Where it fits in system design. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n012_s07.py,Slides,note content,,12,"Story animation for note 0.12, section 7: The parts. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n012_s08.py,Slides,note content,,12,"Story animation for note 0.12, section 8: How the parts cooperate. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n012_s09.py,Slides,note content,,12,"Story animation for note 0.12, section 9: Real-world example. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n012_s10.py,Slides,note content,,12,"Story animation for note 0.12, section 10: Where you will use it. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n012_s11.py,Slides,note content,,12,"Story animation for note 0.12, section 11: What happens inside the tools. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n012_s12.py,Slides,note content,,12,"Story animation for note 0.12, section 12: See it in code. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n012_s13.py,Slides,note content,,12,"Story animation for note 0.12, section 13: Error handling and testing. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n012_s14.py,Slides,note content,,12,"Story animation for note 0.12, section 14: Going deeper. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n012_s15.py,Slides,note content,,12,"Story animation for note 0.12, section 15: Origin and why it has this name. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n012_s16.py,Slides,note content,,12,"Story animation for note 0.12, section 16: How it breaks at 3 AM. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n012_s17.py,Slides,note content,,12,"Story animation for note 0.12, section 17: Common beginner mistakes. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n012_s18.py,Slides,note content,,12,"Story animation for note 0.12, section 18: Close relatives. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n012_s19.py,Slides,note content,,12,"Story animation for note 0.12, section 19: When to use it and trade-offs. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n012_s20.py,Slides,note content,,11,"Story animation for note 0.12, section 20: Questions an interviewer may ask. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n012_s21.py,Slides,note content,,12,"Story animation for note 0.12, section 21: Check yourself. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n012_s22.py,Slides,note content,,12,"Story animation for note 0.12, section 22: References. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n018_s01.py,Slides,note content,,20,"Story animation for note 0.18, section 1: The problem it solves. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n018_s02.py,Slides,note content,,21,"Story animation for note 0.18, section 2: Real-life analogy. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n018_s03.py,Slides,note content,,25,"Story animation for note 0.18, section 3: Before you start: the basics. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n018_s04.py,Slides,note content,,26,"Story animation for note 0.18, section 4: The concept in detail. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n018_s05.py,Slides,note content,,23,"Story animation for note 0.18, section 5: Concept Buildup: From Zero to Scale. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n018_s06.py,Slides,note content,,21,"Story animation for note 0.18, section 6: Where it fits in system design. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n018_s07.py,Slides,note content,,22,"Story animation for note 0.18, section 7: The parts. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n018_s08.py,Slides,note content,,25,"Story animation for note 0.18, section 8: How the parts cooperate. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n018_s09.py,Slides,note content,,21,"Story animation for note 0.18, section 9: Real-world example. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n018_s10.py,Slides,note content,,23,"Story animation for note 0.18, section 10: Where you will use it. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n018_s11.py,Slides,note content,,23,"Story animation for note 0.18, section 11: What happens inside the tools. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n018_s12.py,Slides,note content,,33,"Story animation for note 0.18, section 12: See it in code. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n018_s13.py,Slides,note content,,24,"Story animation for note 0.18, section 13: Error handling and testing. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n018_s14.py,Slides,note content,,24,"Story animation for note 0.18, section 14: Going deeper. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n018_s15.py,Slides,note content,,22,"Story animation for note 0.18, section 15: Origin and why it has this name. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n018_s16.py,Slides,note content,,23,"Story animation for note 0.18, section 16: How it breaks at 3 AM. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n018_s17.py,Slides,note content,,21,"Story animation for note 0.18, section 17: Common beginner mistakes. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n018_s18.py,Slides,note content,,21,"Story animation for note 0.18, section 18: Close relatives. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n018_s19.py,Slides,note content,,19,"Story animation for note 0.18, section 19: When to use it and trade-offs. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n018_s20.py,Slides,note content,,26,"Story animation for note 0.18, section 20: Questions an interviewer may ask. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n018_s21.py,Slides,note content,,21,"Story animation for note 0.18, section 21: Check yourself. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n018_s22.py,Slides,note content,,19,"Story animation for note 0.18, section 22: References. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n01_s01.py,Slides,note content,,24,"Story animation for note 0.1, section 1: The problem it solves. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n01_s02.py,Slides,note content,,25,"Story animation for note 0.1, section 2: Real-life analogy. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n01_s03.py,Slides,note content,,23,"Story animation for note 0.1, section 3: Before you start: the basics. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n01_s04.py,Slides,note content,,27,"Story animation for note 0.1, section 4: The concept in detail. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n01_s05.py,Slides,note content,,28,"Story animation for note 0.1, section 5: Concept Buildup: From Zero to Scale. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n01_s06.py,Slides,note content,,20,"Story animation for note 0.1, section 6: Where it fits in system design. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n01_s07.py,Slides,note content,,26,"Story animation for note 0.1, section 7: The parts. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n01_s08.py,Slides,note content,,24,"Story animation for note 0.1, section 8: How the parts cooperate. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n01_s09.py,Slides,note content,,24,"Story animation for note 0.1, section 9: Real-world example. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n01_s10.py,Slides,note content,,20,"Story animation for note 0.1, section 10: Where you will use it. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n01_s11.py,Slides,note content,,23,"Story animation for note 0.1, section 11: What happens inside the tools. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n01_s12.py,Slides,note content,,26,"Story animation for note 0.1, section 12: See it in code. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n01_s13.py,Slides,note content,,25,"Story animation for note 0.1, section 13: Error handling and testing. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n01_s14.py,Slides,note content,,23,"Story animation for note 0.1, section 14: Going deeper. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n01_s15.py,Slides,note content,,25,"Story animation for note 0.1, section 15: Origin and why it has this name. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n01_s16.py,Slides,note content,,27,"Story animation for note 0.1, section 16: How it breaks at 3 AM. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n01_s17.py,Slides,note content,,23,"Story animation for note 0.1, section 17: Common beginner mistakes. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n01_s18.py,Slides,note content,,18,"Story animation for note 0.1, section 18: Close relatives. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n01_s19.py,Slides,note content,,19,"Story animation for note 0.1, section 19: When to use it and trade-offs. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n01_s20.py,Slides,note content,,18,"Story animation for note 0.1, section 20: Questions an interviewer may ask. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n01_s21.py,Slides,note content,,18,"Story animation for note 0.1, section 21: Check yourself. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n01_s22.py,Slides,note content,,19,"Story animation for note 0.1, section 22: References. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n020_s01.py,Slides,note content,,20,"Story animation for note 0.20, section 1: The problem it solves. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n020_s02.py,Slides,note content,,21,"Story animation for note 0.20, section 2: Real-life analogy. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n020_s03.py,Slides,note content,,24,"Story animation for note 0.20, section 3: Before you start: the basics. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n020_s04.py,Slides,note content,,21,"Story animation for note 0.20, section 4: The concept in detail. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n020_s05.py,Slides,note content,,20,"Story animation for note 0.20, section 5: Concept Buildup: From Zero to Scale. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n020_s06.py,Slides,note content,,20,"Story animation for note 0.20, section 6: Where it fits in system design. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n020_s07.py,Slides,note content,,21,"Story animation for note 0.20, section 7: The parts. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n020_s08.py,Slides,note content,,17,"Story animation for note 0.20, section 8: How the parts cooperate. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n020_s09.py,Slides,note content,,21,"Story animation for note 0.20, section 9: Real-world example. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n020_s10.py,Slides,note content,,22,"Story animation for note 0.20, section 10: Where you will use it. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n020_s11.py,Slides,note content,,17,"Story animation for note 0.20, section 11: What happens inside the tools. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n020_s12.py,Slides,note content,,26,"Story animation for note 0.20, section 12: See it in code. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n020_s13.py,Slides,note content,,23,"Story animation for note 0.20, section 13: Error handling and testing. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n020_s14.py,Slides,note content,,22,"Story animation for note 0.20, section 14: Going deeper. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n020_s15.py,Slides,note content,,19,"Story animation for note 0.20, section 15: Origin and why it has this name. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n020_s16.py,Slides,note content,,23,"Story animation for note 0.20, section 16: How it breaks at 3 AM. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n020_s17.py,Slides,note content,,21,"Story animation for note 0.20, section 17: Common beginner mistakes. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n020_s18.py,Slides,note content,,21,"Story animation for note 0.20, section 18: Close relatives. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n020_s19.py,Slides,note content,,20,"Story animation for note 0.20, section 19: When to use it and trade-offs. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n020_s20.py,Slides,note content,,21,"Story animation for note 0.20, section 20: Questions an interviewer may ask. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n020_s21.py,Slides,note content,,20,"Story animation for note 0.20, section 21: Check yourself. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n020_s22.py,Slides,note content,,19,"Story animation for note 0.20, section 22: References. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n021_s01.py,Slides,note content,,20,"Story animation for note 0.2.1, section 1: The problem it solves. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n021_s02.py,Slides,note content,,25,"Story animation for note 0.2.1, section 2: Real-life analogy. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n021_s03.py,Slides,note content,,24,"Story animation for note 0.2.1, section 3: Before you start: the basics. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n021_s04.py,Slides,note content,,27,"Story animation for note 0.2.1, section 4: The concept in detail. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n021_s05.py,Slides,note content,,20,"Story animation for note 0.2.1, section 5: Concept Buildup: From Zero to Scale. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n021_s06.py,Slides,note content,,21,"Story animation for note 0.2.1, section 6: Where it fits in system design. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n021_s07.py,Slides,note content,,23,"Story animation for note 0.2.1, section 7: The parts. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n021_s08.py,Slides,note content,,25,"Story animation for note 0.2.1, section 8: How the parts cooperate. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n021_s09.py,Slides,note content,,20,"Story animation for note 0.2.1, section 9: Real-world example. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n021_s10.py,Slides,note content,,21,"Story animation for note 0.2.1, section 10: Where you will use it. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n021_s11.py,Slides,note content,,21,"Story animation for note 0.2.1, section 11: What happens inside the tools. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n021_s12.py,Slides,note content,,27,"Story animation for note 0.2.1, section 12: See it in code. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n021_s13.py,Slides,note content,,26,"Story animation for note 0.2.1, section 13: Error handling and testing. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n021_s14.py,Slides,note content,,24,"Story animation for note 0.2.1, section 14: Going deeper. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n021_s15.py,Slides,note content,,21,"Story animation for note 0.2.1, section 15: Origin and why it has this name. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n021_s16.py,Slides,note content,,25,"Story animation for note 0.2.1, section 16: How it breaks at 3 AM. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n021_s17.py,Slides,note content,,21,"Story animation for note 0.2.1, section 17: Common beginner mistakes. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n021_s18.py,Slides,note content,,21,"Story animation for note 0.2.1, section 18: Close relatives. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n021_s19.py,Slides,note content,,20,"Story animation for note 0.2.1, section 19: When to use it and trade-offs. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n021_s20.py,Slides,note content,,19,"Story animation for note 0.2.1, section 20: Questions an interviewer may ask. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n021_s21.py,Slides,note content,,19,"Story animation for note 0.2.1, section 21: Check yourself. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n021_s22.py,Slides,note content,,19,"Story animation for note 0.2.1, section 22: References. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n023_s01.py,Slides,note content,,13,"Story animation for note 0.23, section 1: The problem it solves. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n023_s02.py,Slides,note content,,13,"Story animation for note 0.23, section 2: Real-life analogy. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n023_s03.py,Slides,note content,,14,"Story animation for note 0.23, section 3: Before you start: the basics. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n023_s04.py,Slides,note content,,14,"Story animation for note 0.23, section 4: The concept in detail. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n023_s05.py,Slides,note content,,12,"Story animation for note 0.23, section 5: Concept Buildup: From Zero to Scale. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n023_s06.py,Slides,note content,,13,"Story animation for note 0.23, section 6: Where it fits in system design. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n023_s07.py,Slides,note content,,13,"Story animation for note 0.23, section 7: The parts. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n023_s08.py,Slides,note content,,12,"Story animation for note 0.23, section 8: How the parts cooperate. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n023_s09.py,Slides,note content,,13,"Story animation for note 0.23, section 9: Real-world example. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n023_s10.py,Slides,note content,,12,"Story animation for note 0.23, section 10: Where you will use it. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n023_s11.py,Slides,note content,,13,"Story animation for note 0.23, section 11: What happens inside the tools. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n023_s12.py,Slides,note content,,12,"Story animation for note 0.23, section 12: See it in code. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n023_s13.py,Slides,note content,,13,"Story animation for note 0.23, section 13: Error handling and testing. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n023_s14.py,Slides,note content,,13,"Story animation for note 0.23, section 14: Going deeper. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n023_s15.py,Slides,note content,,12,"Story animation for note 0.23, section 15: Origin and why it has this name. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n023_s16.py,Slides,note content,,13,"Story animation for note 0.23, section 16: How it breaks at 3 AM. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n023_s17.py,Slides,note content,,12,"Story animation for note 0.23, section 17: Common beginner mistakes. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n023_s18.py,Slides,note content,,12,"Story animation for note 0.23, section 18: Close relatives. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n023_s19.py,Slides,note content,,12,"Story animation for note 0.23, section 19: When to use it and trade-offs. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n023_s20.py,Slides,note content,,12,"Story animation for note 0.23, section 20: Questions an interviewer may ask. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n023_s21.py,Slides,note content,,12,"Story animation for note 0.23, section 21: Check yourself. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n023_s22.py,Slides,note content,,12,"Story animation for note 0.23, section 22: References. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n027_s01.py,Slides,note content,,13,"Story animation for note 0.27, section 1: The problem it solves. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n027_s02.py,Slides,note content,,12,"Story animation for note 0.27, section 2: Real-life analogy. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n027_s03.py,Slides,note content,,13,"Story animation for note 0.27, section 3: Before you start: the basics. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n027_s04.py,Slides,note content,,13,"Story animation for note 0.27, section 4: The concept in detail. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n027_s05.py,Slides,note content,,12,"Story animation for note 0.27, section 5: Concept Buildup: From Zero to Scale. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n027_s06.py,Slides,note content,,12,"Story animation for note 0.27, section 6: Where it fits in system design. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n027_s07.py,Slides,note content,,12,"Story animation for note 0.27, section 7: The parts. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n027_s08.py,Slides,note content,,13,"Story animation for note 0.27, section 8: How the parts cooperate. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n027_s09.py,Slides,note content,,13,"Story animation for note 0.27, section 9: Real-world example. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n027_s10.py,Slides,note content,,12,"Story animation for note 0.27, section 10: Where you will use it. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n027_s11.py,Slides,note content,,13,"Story animation for note 0.27, section 11: What happens inside the tools. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n027_s12.py,Slides,note content,,12,"Story animation for note 0.27, section 12: See it in code. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n027_s13.py,Slides,note content,,13,"Story animation for note 0.27, section 13: Error handling and testing. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n027_s14.py,Slides,note content,,13,"Story animation for note 0.27, section 14: Going deeper. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n027_s15.py,Slides,note content,,12,"Story animation for note 0.27, section 15: Origin and why it has this name. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n027_s16.py,Slides,note content,,12,"Story animation for note 0.27, section 16: How it breaks at 3 AM. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n027_s17.py,Slides,note content,,12,"Story animation for note 0.27, section 17: Common beginner mistakes. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n027_s18.py,Slides,note content,,12,"Story animation for note 0.27, section 18: Close relatives. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n027_s19.py,Slides,note content,,12,"Story animation for note 0.27, section 19: When to use it and trade-offs. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n027_s20.py,Slides,note content,,12,"Story animation for note 0.27, section 20: Questions an interviewer may ask. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n027_s21.py,Slides,note content,,12,"Story animation for note 0.27, section 21: Check yourself. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n027_s22.py,Slides,note content,,12,"Story animation for note 0.27, section 22: References. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n028_s01.py,Slides,note content,,12,"Story animation for note 0.28, section 1: The problem it solves. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n028_s02.py,Slides,note content,,13,"Story animation for note 0.28, section 2: Real-life analogy. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n028_s03.py,Slides,note content,,13,"Story animation for note 0.28, section 3: Before you start: the basics. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n028_s04.py,Slides,note content,,15,"Story animation for note 0.28, section 4: The concept in detail. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n028_s05.py,Slides,note content,,12,"Story animation for note 0.28, section 5: Concept Buildup: From Zero to Scale. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n028_s06.py,Slides,note content,,13,"Story animation for note 0.28, section 6: Where it fits in system design. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n028_s07.py,Slides,note content,,13,"Story animation for note 0.28, section 7: The parts. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n028_s08.py,Slides,note content,,13,"Story animation for note 0.28, section 8: How the parts cooperate. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n028_s09.py,Slides,note content,,13,"Story animation for note 0.28, section 9: Real-world example. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n028_s10.py,Slides,note content,,13,"Story animation for note 0.28, section 10: Where you will use it. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n028_s11.py,Slides,note content,,13,"Story animation for note 0.28, section 11: What happens inside the tools. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n028_s12.py,Slides,note content,,13,"Story animation for note 0.28, section 12: See it in code. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n028_s13.py,Slides,note content,,13,"Story animation for note 0.28, section 13: Error handling and testing. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n028_s14.py,Slides,note content,,13,"Story animation for note 0.28, section 14: Going deeper. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n028_s15.py,Slides,note content,,12,"Story animation for note 0.28, section 15: Origin and why it has this name. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n028_s16.py,Slides,note content,,13,"Story animation for note 0.28, section 16: How it breaks at 3 AM. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n028_s17.py,Slides,note content,,12,"Story animation for note 0.28, section 17: Common beginner mistakes. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n028_s18.py,Slides,note content,,12,"Story animation for note 0.28, section 18: Close relatives. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n028_s19.py,Slides,note content,,12,"Story animation for note 0.28, section 19: When to use it and trade-offs. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n028_s20.py,Slides,note content,,12,"Story animation for note 0.28, section 20: Questions an interviewer may ask. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n028_s21.py,Slides,note content,,12,"Story animation for note 0.28, section 21: Check yourself. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n028_s22.py,Slides,note content,,12,"Story animation for note 0.28, section 22: References. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n032_s01.py,Slides,note content,,21,"Story animation for note 0.3.2, section 1: The problem it solves. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n032_s02.py,Slides,note content,,21,"Story animation for note 0.3.2, section 2: Real-life analogy. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n032_s03.py,Slides,note content,,20,"Story animation for note 0.3.2, section 3: Before you start: the basics. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n032_s04.py,Slides,note content,,27,"Story animation for note 0.3.2, section 4: The concept in detail. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n032_s05.py,Slides,note content,,19,"Story animation for note 0.3.2, section 5: Concept Buildup: From Zero to Scale. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n032_s06.py,Slides,note content,,20,"Story animation for note 0.3.2, section 6: Where it fits in system design. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n032_s07.py,Slides,note content,,23,"Story animation for note 0.3.2, section 7: The parts. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n032_s08.py,Slides,note content,,24,"Story animation for note 0.3.2, section 8: How the parts cooperate. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n032_s09.py,Slides,note content,,23,"Story animation for note 0.3.2, section 9: Real-world example. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n032_s10.py,Slides,note content,,18,"Story animation for note 0.3.2, section 10: Where you will use it. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n032_s11.py,Slides,note content,,22,"Story animation for note 0.3.2, section 11: What happens inside the tools. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n032_s12.py,Slides,note content,,27,"Story animation for note 0.3.2, section 12: See it in code. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n032_s13.py,Slides,note content,,23,"Story animation for note 0.3.2, section 13: Error handling and testing. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n032_s14.py,Slides,note content,,21,"Story animation for note 0.3.2, section 14: Going deeper. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n032_s15.py,Slides,note content,,22,"Story animation for note 0.3.2, section 15: Origin and why it has this name. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n032_s16.py,Slides,note content,,22,"Story animation for note 0.3.2, section 16: How it breaks at 3 AM. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n032_s17.py,Slides,note content,,20,"Story animation for note 0.3.2, section 17: Common beginner mistakes. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n032_s18.py,Slides,note content,,21,"Story animation for note 0.3.2, section 18: Close relatives. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n032_s19.py,Slides,note content,,17,"Story animation for note 0.3.2, section 19: When to use it and trade-offs. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n032_s20.py,Slides,note content,,19,"Story animation for note 0.3.2, section 20: Questions an interviewer may ask. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n032_s21.py,Slides,note content,,19,"Story animation for note 0.3.2, section 21: Check yourself. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n032_s22.py,Slides,note content,,20,"Story animation for note 0.3.2, section 22: References. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n041_s01.py,Slides,note content,,13,"Story animation for note 0.4.1, section 1: The problem it solves. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n041_s02.py,Slides,note content,,12,"Story animation for note 0.4.1, section 2: Real-life analogy. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n041_s03.py,Slides,note content,,13,"Story animation for note 0.4.1, section 3: Before you start: the basics. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n041_s04.py,Slides,note content,,14,"Story animation for note 0.4.1, section 4: The concept in detail. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n041_s05.py,Slides,note content,,11,"Story animation for note 0.4.1, section 5: Concept Buildup: From Zero to Scale. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n041_s06.py,Slides,note content,,12,"Story animation for note 0.4.1, section 6: Where it fits in system design. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n041_s07.py,Slides,note content,,13,"Story animation for note 0.4.1, section 7: The parts. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n041_s08.py,Slides,note content,,12,"Story animation for note 0.4.1, section 8: How the parts cooperate. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n041_s09.py,Slides,note content,,12,"Story animation for note 0.4.1, section 9: Real-world example. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n041_s10.py,Slides,note content,,12,"Story animation for note 0.4.1, section 10: Where you will use it. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n041_s11.py,Slides,note content,,12,"Story animation for note 0.4.1, section 11: What happens inside the tools. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n041_s12.py,Slides,note content,,12,"Story animation for note 0.4.1, section 12: See it in code. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n041_s13.py,Slides,note content,,13,"Story animation for note 0.4.1, section 13: Error handling and testing. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n041_s14.py,Slides,note content,,13,"Story animation for note 0.4.1, section 14: Going deeper. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n041_s15.py,Slides,note content,,12,"Story animation for note 0.4.1, section 15: Origin and why it has this name. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n041_s16.py,Slides,note content,,12,"Story animation for note 0.4.1, section 16: How it breaks at 3 AM. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n041_s17.py,Slides,note content,,12,"Story animation for note 0.4.1, section 17: Common beginner mistakes. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n041_s18.py,Slides,note content,,12,"Story animation for note 0.4.1, section 18: Close relatives. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n041_s19.py,Slides,note content,,12,"Story animation for note 0.4.1, section 19: When to use it and trade-offs. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n041_s20.py,Slides,note content,,11,"Story animation for note 0.4.1, section 20: Questions an interviewer may ask. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n041_s21.py,Slides,note content,,11,"Story animation for note 0.4.1, section 21: Check yourself. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n041_s22.py,Slides,note content,,12,"Story animation for note 0.4.1, section 22: References. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n04_s02.py,Slides,note content,,29,"Story animation for note 0.4, section 2. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n04_s03.py,Slides,note content,,26,"Story animation for note 0.4, section 3. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n04_s04.py,Slides,note content,,55,"Story animation for note 0.4, section 4. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n04_s05.py,Slides,note content,,31,"Story animation for note 0.4, section 5. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n04_s06.py,Slides,note content,,25,"Story animation for note 0.4, section 6. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n04_s07.py,Slides,note content,,81,"Story animation for note 0.4, section 7. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n04_s08.py,Slides,note content,,42,"Story animation for note 0.4, section 8. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n04_s09.py,Slides,note content,,21,"Story animation for note 0.4, section 9. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n04_s10.py,Slides,note content,,25,"Story animation for note 0.4, section 10. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n04_s11.py,Slides,note content,,30,"Story animation for note 0.4, section 11. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n04_s12.py,Slides,note content,,32,"Story animation for note 0.4, section 12. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n04_s13.py,Slides,note content,,30,"Story animation for note 0.4, section 13. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n04_s14.py,Slides,note content,,27,"Story animation for note 0.4, section 14. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n04_s15.py,Slides,note content,,23,"Story animation for note 0.4, section 15. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n04_s16.py,Slides,note content,,29,"Story animation for note 0.4, section 16. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n04_s17.py,Slides,note content,,29,"Story animation for note 0.4, section 17. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n04_s18.py,Slides,note content,,23,"Story animation for note 0.4, section 18. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n04_s19.py,Slides,note content,,23,"Story animation for note 0.4, section 19. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n04_s20.py,Slides,note content,,24,"Story animation for note 0.4, section 20. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n04_s21.py,Slides,note content,,25,"Story animation for note 0.4, section 21. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n04_s22.py,Slides,note content,,18,"Story animation for note 0.4, section 22. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n063_s01.py,Slides,note content,,12,"Story animation for note 0.6.3, section 1: The problem it solves. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n063_s02.py,Slides,note content,,12,"Story animation for note 0.6.3, section 2: Real-life analogy. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n063_s03.py,Slides,note content,,12,"Story animation for note 0.6.3, section 3: Before you start: the basics. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n063_s04.py,Slides,note content,,14,"Story animation for note 0.6.3, section 4: The concept in detail. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n063_s05.py,Slides,note content,,12,"Story animation for note 0.6.3, section 5: Concept Buildup: From Zero to Scale. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n063_s06.py,Slides,note content,,12,"Story animation for note 0.6.3, section 6: Where it fits in system design. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n063_s07.py,Slides,note content,,12,"Story animation for note 0.6.3, section 7: The parts. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n063_s08.py,Slides,note content,,13,"Story animation for note 0.6.3, section 8: How the parts cooperate. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n063_s09.py,Slides,note content,,12,"Story animation for note 0.6.3, section 9: Real-world example. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n063_s10.py,Slides,note content,,12,"Story animation for note 0.6.3, section 10: Where you will use it. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n063_s11.py,Slides,note content,,12,"Story animation for note 0.6.3, section 11: What happens inside the tools. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n063_s12.py,Slides,note content,,12,"Story animation for note 0.6.3, section 12: See it in code. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n063_s13.py,Slides,note content,,13,"Story animation for note 0.6.3, section 13: Error handling and testing. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n063_s14.py,Slides,note content,,12,"Story animation for note 0.6.3, section 14: Going deeper. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n063_s15.py,Slides,note content,,12,"Story animation for note 0.6.3, section 15: Origin and why it has this name. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n063_s16.py,Slides,note content,,12,"Story animation for note 0.6.3, section 16: How it breaks at 3 AM. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n063_s17.py,Slides,note content,,12,"Story animation for note 0.6.3, section 17: Common beginner mistakes. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n063_s18.py,Slides,note content,,12,"Story animation for note 0.6.3, section 18: Close relatives. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n063_s19.py,Slides,note content,,12,"Story animation for note 0.6.3, section 19: When to use it and trade-offs. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n063_s20.py,Slides,note content,,11,"Story animation for note 0.6.3, section 20: Questions an interviewer may ask. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n063_s21.py,Slides,note content,,11,"Story animation for note 0.6.3, section 21: Check yourself. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n063_s22.py,Slides,note content,,12,"Story animation for note 0.6.3, section 22: References. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n064_s01.py,Slides,note content,,20,"Story animation for note 0.6.4, section 1: The problem it solves. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n064_s02.py,Slides,note content,,21,"Story animation for note 0.6.4, section 2: Real-life analogy. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n064_s03.py,Slides,note content,,20,"Story animation for note 0.6.4, section 3: Before you start: the basics. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n064_s04.py,Slides,note content,,21,"Story animation for note 0.6.4, section 4: The concept in detail. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n064_s05.py,Slides,note content,,17,"Story animation for note 0.6.4, section 5: Concept Buildup: From Zero to Scale. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n064_s06.py,Slides,note content,,20,"Story animation for note 0.6.4, section 6: Where it fits in system design. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n064_s07.py,Slides,note content,,22,"Story animation for note 0.6.4, section 7: The parts. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n064_s08.py,Slides,note content,,21,"Story animation for note 0.6.4, section 8: How the parts cooperate. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n064_s09.py,Slides,note content,,17,"Story animation for note 0.6.4, section 9: Real-world example. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n064_s10.py,Slides,note content,,21,"Story animation for note 0.6.4, section 10: Where you will use it. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n064_s11.py,Slides,note content,,20,"Story animation for note 0.6.4, section 11: What happens inside the tools. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n064_s12.py,Slides,note content,,19,"Story animation for note 0.6.4, section 12: See it in code. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n064_s13.py,Slides,note content,,24,"Story animation for note 0.6.4, section 13: Error handling and testing. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n064_s14.py,Slides,note content,,21,"Story animation for note 0.6.4, section 14: Going deeper. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n064_s15.py,Slides,note content,,22,"Story animation for note 0.6.4, section 15: Origin and why it has this name. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n064_s16.py,Slides,note content,,21,"Story animation for note 0.6.4, section 16: How it breaks at 3 AM. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n064_s17.py,Slides,note content,,17,"Story animation for note 0.6.4, section 17: Common beginner mistakes. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n064_s18.py,Slides,note content,,21,"Story animation for note 0.6.4, section 18: Close relatives. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n064_s19.py,Slides,note content,,19,"Story animation for note 0.6.4, section 19: When to use it and trade-offs. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n064_s20.py,Slides,note content,,19,"Story animation for note 0.6.4, section 20: Questions an interviewer may ask. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n064_s21.py,Slides,note content,,18,"Story animation for note 0.6.4, section 21: Check yourself. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n064_s22.py,Slides,note content,,17,"Story animation for note 0.6.4, section 22: References. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n06_s01.py,Slides,note content,,20,"Story animation for note 0.6, section 1: The problem it solves. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n06_s02.py,Slides,note content,,21,"Story animation for note 0.6, section 2: Real-life analogy. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n06_s03.py,Slides,note content,,21,"Story animation for note 0.6, section 3: Before you start: the basics. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n06_s04.py,Slides,note content,,21,"Story animation for note 0.6, section 4: The concept in detail. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n06_s05.py,Slides,note content,,21,"Story animation for note 0.6, section 5: Concept Buildup: From Zero to Scale. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n06_s06.py,Slides,note content,,20,"Story animation for note 0.6, section 6: Where it fits in system design. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n06_s07.py,Slides,note content,,21,"Story animation for note 0.6, section 7: The parts. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n06_s08.py,Slides,note content,,21,"Story animation for note 0.6, section 8: How the parts cooperate. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n06_s09.py,Slides,note content,,20,"Story animation for note 0.6, section 9: Real-world example. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n06_s10.py,Slides,note content,,21,"Story animation for note 0.6, section 10: Where you will use it. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n06_s11.py,Slides,note content,,19,"Story animation for note 0.6, section 11: What happens inside the tools. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n06_s12.py,Slides,note content,,22,"Story animation for note 0.6, section 12: See it in code. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n06_s13.py,Slides,note content,,24,"Story animation for note 0.6, section 13: Error handling and testing. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n06_s14.py,Slides,note content,,21,"Story animation for note 0.6, section 14: Going deeper. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n06_s15.py,Slides,note content,,20,"Story animation for note 0.6, section 15: Origin and why it has this name. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n06_s16.py,Slides,note content,,21,"Story animation for note 0.6, section 16: How it breaks at 3 AM. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n06_s17.py,Slides,note content,,21,"Story animation for note 0.6, section 17: Common beginner mistakes. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n06_s18.py,Slides,note content,,20,"Story animation for note 0.6, section 18: Close relatives. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n06_s19.py,Slides,note content,,19,"Story animation for note 0.6, section 19: When to use it and trade-offs. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n06_s20.py,Slides,note content,,19,"Story animation for note 0.6, section 20: Questions an interviewer may ask. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n06_s21.py,Slides,note content,,18,"Story animation for note 0.6, section 21: Check yourself. Rule 125."
+engine/scripts/gdocs_notes/slides/story/n06_s22.py,Slides,note content,,16,"Story animation for note 0.6, section 22: References. Rule 125."
+engine/scripts/gdocs_notes/populate_all_overviews.py,Publishing to Google,one-time or single use,"Doc/folder ID, subject name, Doc tab ID",411,Populate all 13 folder Overview Google Docs (12 Fundamentals + Projects) per Rule 97:
+engine/scripts/gdocs_notes/populate_cicd_devops_overviews.py,Publishing to Google,one-time or single use,"Doc/folder ID, subject name",340,Populate 0.0 CI/CD & Deployment - Overview and 0.0 DevOps & SRE - Overview
+engine/scripts/gdocs_notes/publish_cicd_all_notes.py,Publishing to Google,one-time or single use,"Doc/folder ID, subject name",594,Publish all 4 full 22-step study notes inside 12. CI/CD & Deployment (0.1 - 0.4)
+engine/scripts/gdocs_notes/publish_domain_hosting_22step.py,Publishing to Google,one-time or single use,"Doc/folder ID, subject name",367,Build & publish the complete 22-step study note for
+engine/scripts/gdocs_notes/publish_real_world_projects_overview.py,Publishing to Google,one-time or single use,"Doc/folder ID, subject name",68,Populate 0.0 Real-World Projects - Overview (1-O7Z8mhemiJk2qNnvIX9RF4snJu5Whj4DC5lrMM2jX0)
+engine/scripts/gdocs_notes/publish_requirements_note.py,Publishing to Google,one-time or single use,"Doc/folder ID, subject name, topic folders",573,Publish the complete 22-step study note:
+engine/scripts/gdocs_notes/publish_requirements_series.py,Publishing to Google,one-time or single use,"subject name, topic folders",582,Publish the complete System Requirements series (0.0 Overview + 0.1–0.6 Brain-First 22-Step notes)
+engine/scripts/gdocs_notes/publish_sdlc_22step.py,Publishing to Google,one-time or single use,Doc/folder ID,415,Rewrite all 7 SDLC tabs (0.1 - 0.7) in full 22-Step format with 11 Alex Xu diagrams & 5 tables each.
+engine/scripts/gdocs_notes/publish_sdlc_all.py,Publishing to Google,one-time or single use,"Doc/folder ID, subject name, Doc tab ID",650,Publish all 7 SDLC study-note tabs (0.1 - 0.7) to Google Doc 1XK1B1C8gFdIK9MLVp8hO35523nPlDh-7tGSowBEGmL8.
+engine/scripts/gdocs_notes/publish_techstack_catalog.py,Publishing to Google,one-time or single use,"Doc/folder ID, topic folders",137,Publish 1.6.7 — 0.7 Technology Stack Selection (1324TP0Ddn97tmI4bvRkkXQOVGVI_pyx5VhkEG6lpgR0)
+engine/scripts/gdocs_notes/scaffold_database_docs.py,Publishing to Google,one-time or single use,Doc/folder ID,153,Scaffold all 23 Google Docs (0.0-0.22) for the complete Database Fundamentals & Scaling series.
+engine/scripts/gdocs_notes/setup_bcp_docs_and_outline.py,Publishing to Google,one-time or single use,"Doc/folder ID, Doc tab ID",161,Create 11 separate Google Docs (0.1 - 0.11) inside 2. Backend Communication Design Patterns folder
+engine/scripts/gdocs_notes/setup_folder_overviews.py,Publishing to Google,one-time or single use,Doc/folder ID,98,Standardize 0.0 <Folder Name> - Overview Google Docs across all 12 Fundamentals folders.
+engine/scripts/gdocs_notes/enforce_rule45_media.py,Editing existing docs and Drive,core,"Doc/folder ID, Doc tab ID",219,
+engine/scripts/gdocs_notes/replace_claude_relationship_graphs.py,Editing existing docs and Drive,core,Doc tab ID,242,
+engine/scripts/gdocs_notes/sync_written_to_outline_tabs.py,Editing existing docs and Drive,core,Doc tab ID,139,
+engine/scripts/gdocs_notes/add_arch_styles_subtopics.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, subject name, Doc tab ID",126,Insert the 7 Architecture Styles sub-subtopics (1.2.1.1–1.2.1.7) directly beneath row 1.2.1
+engine/scripts/gdocs_notes/add_design_system_subtopics.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, subject name, topic folders, Doc tab ID",138,Insert the 5 Design System [Front End] sub-subtopics (1.10.1–1.10.5) from the restored
+engine/scripts/gdocs_notes/add_diagram_descriptions_05.py,Editing existing docs and Drive,one-time or single use,Doc/folder ID,187,Insert detailed plain-English 'Diagram N Description:' blocks (Rule 100)
+engine/scripts/gdocs_notes/add_ds_attributes_from_pdf.py,Editing existing docs and Drive,one-time or single use,Doc tab ID,349,
+engine/scripts/gdocs_notes/add_graph_explanations_ds.py,Editing existing docs and Drive,one-time or single use,Doc tab ID,162,
+engine/scripts/gdocs_notes/add_hld_root_relationship_map.py,Editing existing docs and Drive,one-time or single use,Doc tab ID,251,
+engine/scripts/gdocs_notes/add_missing_udemy_networking.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, subject name, Doc tab ID",169,Add all missing Udemy Fundamentals of Network Engineering topics (10 rows) directly
+engine/scripts/gdocs_notes/add_note_type_column_master.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, Doc tab ID",153,"Add the 'Note Type' column (Col 4, right before Status) to the Master Outline index table"
+engine/scripts/gdocs_notes/add_overviews_to_master_outline.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, subject name, Doc tab ID",174,Add and link all 0.0 <Topic> - Overview docs (12 Fundamentals + HLD + Projects)
+engine/scripts/gdocs_notes/add_requirements_to_master_outline.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, subject name, Doc tab ID",109,Insert rows 1.6.0-1.6.6 directly beneath row 1.6 in System Design — Master Outline & Document Directory
+engine/scripts/gdocs_notes/add_security_subtopics_to_master.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, Doc tab ID",132,Insert ALL 20 Security and IAM sub-subtopics (13 Written with exact #heading= anchor links
+engine/scripts/gdocs_notes/append_api_overview_t0.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, subject name",396,Finalize & style the appended study note on API Overview & Communication Patterns (t.0).
+engine/scripts/gdocs_notes/apply_1_3_visuals_and_tables.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, Doc tab ID",179,
+engine/scripts/gdocs_notes/apply_2_1_pass2.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, Doc tab ID",222,
+engine/scripts/gdocs_notes/apply_all_5_lenses.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, subject name",524,"Add Lenses 2, 3, 4, and 5 (Sections 5–8) with dedicated Alex Xu diagrams,"
+engine/scripts/gdocs_notes/apply_all_overviews_alex_xu.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, subject name",276,"Update all 12 remaining folder Overview Google Docs (01, 02, 03, 05-13) with:"
+engine/scripts/gdocs_notes/apply_cross_topic_overviews.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, subject name",284,Apply the 2-Tier Cross-Topic Relationship Standard (Rule 97) to all Google Docs Overviews:
+engine/scripts/gdocs_notes/apply_rule63_plain_english.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, Doc tab ID",153,
+engine/scripts/gdocs_notes/apply_rule64_ordering_markers.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, Doc tab ID",145,
+engine/scripts/gdocs_notes/apply_rule7_references.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, Doc tab ID",231,
+engine/scripts/gdocs_notes/apply_yellow_highlights.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, Doc tab ID",275,
+engine/scripts/gdocs_notes/expand_ingress_rule68.py,Editing existing docs and Drive,one-time or single use,Doc tab ID,183,
+engine/scripts/gdocs_notes/expand_msg_5_2_rule68_70.py,Editing existing docs and Drive,one-time or single use,Doc tab ID,266,
+engine/scripts/gdocs_notes/fix_all_tables_and_dropdowns.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, Doc tab ID",304,
+engine/scripts/gdocs_notes/fix_drive_structure.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, subject name, Doc tab ID",217,"Standardize folder & document naming across The Notebook (Fundamentals, HLD, Projects),"
+engine/scripts/gdocs_notes/fix_hld_pillar_heading_numbers.py,Editing existing docs and Drive,one-time or single use,Doc tab ID,52,
+engine/scripts/gdocs_notes/fix_inherited_navy_shading.py,Editing existing docs and Drive,one-time or single use,Doc tab ID,55,
+engine/scripts/gdocs_notes/fix_sdlc_landscape_and_images.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, Doc tab ID",157,Fix Landscape page orientation (Rule 86) and Rule 49 image sizes (<= 411x288pt) across all 7 SDLC tabs.
+engine/scripts/gdocs_notes/format_step_doc.py,Editing existing docs and Drive,one-time or single use,,99,
+engine/scripts/gdocs_notes/insert_all_pillar_intros.py,Editing existing docs and Drive,one-time or single use,Doc tab ID,175,
+engine/scripts/gdocs_notes/insert_pillar5_intro.py,Editing existing docs and Drive,one-time or single use,Doc tab ID,221,
+engine/scripts/gdocs_notes/insert_tab_relationship_diagrams.py,Editing existing docs and Drive,one-time or single use,Doc tab ID,223,
+engine/scripts/gdocs_notes/organize_fundamentals_drive.py,Editing existing docs and Drive,one-time or single use,Doc/folder ID,89,Organize all 21 Google Docs inside Drive '1. Fundamentals' into per-topic subfolders.
+engine/scripts/gdocs_notes/polish_domain_hosting_universal.py,Editing existing docs and Drive,one-time or single use,Doc/folder ID,261,"Retroactively apply ALL universal rules (Rules 44, 54, 56, 58, 63, 64, 82, 83, 88, 94)"
+engine/scripts/gdocs_notes/read_dropdowns.py,Editing existing docs and Drive,one-time or single use,,33,
+engine/scripts/gdocs_notes/rebuild_master_outline_tab.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, subject name, Doc tab ID",357,
+engine/scripts/gdocs_notes/rename_lens1_headings.py,Editing existing docs and Drive,one-time or single use,Doc/folder ID,86,Standardize all Lens 1 headings across Overview Google Docs to '4. Lens 1 — Follow ...'
+engine/scripts/gdocs_notes/reorder_fundamentals.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, Doc tab ID",212,"Rename the 12 Fundamentals Drive folders to 01.-12. in dependency order,"
+engine/scripts/gdocs_notes/reorder_hld_tabs.py,Editing existing docs and Drive,one-time or single use,Doc tab ID,130,
+engine/scripts/gdocs_notes/reorder_note_steps.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, Doc tab ID",766,
+engine/scripts/gdocs_notes/replace_icon_tile_diagrams.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, Doc tab ID",105,
+engine/scripts/gdocs_notes/resume_pass2.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, Doc tab ID",100,
+engine/scripts/gdocs_notes/run_wave.py,Editing existing docs and Drive,one-time or single use,,28,
+engine/scripts/gdocs_notes/split_all_remaining_multitabs.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, Doc tab ID",222,Split all remaining multi-tab / childTab Google Docs across Fundamentals:
+engine/scripts/gdocs_notes/split_networking_tabs.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, Doc tab ID",409,Split 0.0 Networking - Overview (0.1 - 0.6 tabs) into 6 separate Google Docs
+engine/scripts/gdocs_notes/style_1_3_tables_and_catalog.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, Doc tab ID",127,
+engine/scripts/gdocs_notes/style_rule60_table.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, Doc tab ID",79,
+engine/scripts/gdocs_notes/update_ds_1_2_step1.py,Editing existing docs and Drive,one-time or single use,Doc tab ID,341,
+engine/scripts/gdocs_notes/update_master_outline_api.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, subject name, Doc tab ID",185,Update API rows (1.5.1 - 1.5.6) in System Design — Master Outline & Document Directory (t.avot8g27g9t9).
+engine/scripts/gdocs_notes/update_master_outline_bcp.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, Doc tab ID",173,Add Backend Communication Design Patterns (1.5b.1 - 1.5b.11) to Master Outline (t.avot8g27g9t9).
+engine/scripts/gdocs_notes/update_master_outline_database.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, Doc tab ID",140,"Update Master Outline (1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY, tab t.avot8g27g9t9)"
+engine/scripts/gdocs_notes/update_master_outline_missing_udemy.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, Doc tab ID",127,"Add missing Udemy course topics (1.7.7 Backend Socket Execution Patterns, 1.8.1 SQL/ACID/COUNT(*) Perf) to Master Outline."
+engine/scripts/gdocs_notes/update_master_outline_move_serialization.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, Doc tab ID",123,"Relocate 'Data Serialization, Encoding & Compression' from 1.13 to 1.0b right after 1.0a Data in Master Outline."
+engine/scripts/gdocs_notes/update_master_outline_sdlc.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, subject name, Doc tab ID",165,Add SDLC (1.1.1 - 1.1.7) to System Design — Master Outline & Document Directory (t.avot8g27g9t9).
+engine/scripts/gdocs_notes/update_master_outline_testing.py,Editing existing docs and Drive,one-time or single use,"Doc/folder ID, Doc tab ID",163,Add Testing & Load Testing for Backend Systems (1.14.1 - 1.14.8) to Master Outline (t.avot8g27g9t9).
+engine/scripts/gdocs_notes/upgrade_cicd_overview_rules.py,Editing existing docs and Drive,one-time or single use,Doc/folder ID,251,Upgrade 0.0 CI/CD & Deployment - Overview (1WkfDTwRrOznKPdpYIyuPozaSOr7Jdt-ASE2K0ZXESR4)
+engine/scripts/gdocs_notes/upgrade_networking_01_06.py,Editing existing docs and Drive,one-time or single use,,105,"Retroactive Rule 56, 82, 83, and HTML Hygiene upgrade for Networking 0.1-0.6 HTML notes."
+engine/scripts/start_watchers.ps1,Watchers and repo tools,core,,9,Start the repository watchers silently in the background (safe to re-run; single-instance locked)
+engine/scripts/suggest_commit_msg.py,Watchers and repo tools,core,,173,"Outputs a clean, feature-focused commit message describing WHAT features or"
+engine/scripts/watch_agent_activity.py,Watchers and repo tools,core,,238,Watch what every AI agent changes in this repository and tell the other agents.
+engine/scripts/watch_diagram_store.py,Watchers and repo tools,core,,177,Watcher for the diagram store (Rule 114).
+engine/scripts/watch_github_autopush.py,Watchers and repo tools,core,subject name,189,Automatically watch the System-Design repository and push updates to GitHub.
+engine/scripts/watch_universal_rules.py,Watchers and repo tools,core,,150,Keep chat/universal_rules.md and chat/chatLog.md in sync with GitHub (Rule 61).
+engine/scripts/scaffold_engine.py,Watchers and repo tools,one-time or single use,topic folders,153,Automated Query Subfolder Creator & Real-Time Directory Watcher
+engine/scripts/watch_chatlog.py,Watchers and repo tools,one-time or single use,,127,Watcher for chat/chatLog.md.
+engine/scripts/gdocs_notes/extract_topic_images.py,Sources and ingestion,core,,64,
+engine/scripts/route_books.py,Sources and ingestion,core,"subject name, topic folders",105,"Scans System-Design/Ingestion/Random/ for newly uploaded files,"
+engine/scripts/source_index.py,Sources and ingestion,core,,130,Source index: remembers every source link so a later agent or session can find it.
+engine/scripts/watch_books_inbox.py,Sources and ingestion,core,subject name,120,Watches System-Design/Ingestion/Random/ for newly added files.
+engine/scripts/extract_chapters.py,Sources and ingestion,one-time or single use,,80,Parses and generates comprehensive markdown files for all 40 chapters of
+engine/scripts/extract_highres_book_images.py,Sources and ingestion,one-time or single use,topic folders,154,Extracts ultra-high-resolution (2000+ px) lossless raster images directly
+engine/scripts/gdocs_notes/networking/find_photos.py,Sources and ingestion,one-time or single use,,80,Finds real photos on Wikimedia Commons with their credit lines (Rule 111).
+engine/scripts/vectorize_book_images.py,Sources and ingestion,one-time or single use,,242,Extracts and converts all images from '[BEST] UML Diagramming.pdf'
+engine/scripts/gdocs_notes/gdocs_manifest.py,Shared libraries,core,Doc tab ID,203,Maintains a lightweight local structural index (gdocs_manifest.json) and a
+engine/scripts/gdocs_notes/note_engine.py,Shared libraries,core,"Doc/folder ID, Doc tab ID",588,
+engine/scripts/gdocs_notes/doc_builder.py,Shared libraries,one-time or single use,,38,
