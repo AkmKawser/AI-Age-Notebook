@@ -1,0 +1,199 @@
+TITLE: Generic Template for System Design: One Method for Every Case Study
+SUB: System Design Interview, Template. Copy the eight sections, then fill in the blanks.
+TYPE: case-study
+## 1
+In real life: a case study is one design question, such as "design a chat app", answered for the software and the servers behind it.
+The questions change, but the method does not. Every chapter of the two Alex Xu volumes follows the same four steps [1] [2].
+Every system chapter of the Staff book follows one order too: the problem, the main objects and API, the data, the design and the hard problems [3].
+==Learn the method once, and a new question becomes a form to fill in.== That is, you spend your thinking on the hard parts, not on what to say next.
+### How the books line up
+|This template|Alex Xu, both volumes [1] [2]|Staff book [3]|
+|1. Problem and scope|Step 1: understand the problem|Understanding the problem|
+|2. Requirements|Step 1: requirements|Functional and non-functional requirements|
+|3. Quick math|Step 1 or 2: estimation|Scale math|
+|4. API and data|Step 2: API and data model|Core entities, API and data model|
+|5. High-level design|Step 2: get agreement|High-level design, one decision at a time|
+|6. Hard parts|Step 3: deep dive|Deep dives and final design|
+|7. Failure and growth|Step 4: wrap up|Failure drills|
+|8. Close and follow-ups|Step 4: wrap up|Staff answer and follow-up questions|
+### First sentence to say
+Say the problem in one sentence and name the one limit that shapes it [3]. Copy this form and fill the blanks.
+```
+We are building ______ for ______ users.
+The hard part is ______, because ______.
+The one failure we must never allow is ______.
+```
+The third line is called the intent: the outcome that must not happen. Ask for it first, because it changes the design [3].
+### Questions that fix the scope
+|Ask about|Example question|
+|Users|Who uses it, and how many each day?|
+|Main actions|Which two or three actions must work?|
+|Out of scope|What may we leave out today?|
+|Platforms|Web, mobile, or both?|
+|Existing parts|Do we replace a system or start new?|
+|The worst outcome|What is worse, a slow answer or a wrong one?|
+==Do not ask twenty questions.== Ask the ones that change the design, and state the rest as assumptions [3].
+No real-world object: this is a method, so it has drawings and no photograph.
+## 2
+Write two short lists and agree on them before drawing [1].
+A functional requirement is something the system does. A non-functional requirement is how well it does it.
+### Functional requirements
+```
+1. A user can ______.
+2. A user can ______.
+3. The system must ______ automatically.
+Out of scope: ______.
+```
+### Non-functional requirements
+An SLA (service level agreement) is the promise a service makes about itself. Give every quality a number.
+|Quality|Question to answer|Typical target|
+|Latency (delay)|How fast must the main action be?|Under 200 ms at p99 (99 requests in 100)|
+|Availability|How much downtime is allowed?|99.9 percent is about 9 hours a year|
+|Consistency|May a reader see old data for a moment?|Yes for feeds, no for money|
+|Durability|May saved data ever be lost?|Never for messages and payments|
+|Scale|How many users and requests?|Today, then 10 times more|
+|Security and privacy|What must be protected?|Sign-in, private data, abuse|
+==A requirement without a number cannot be tested or designed for.== That is, "fast" is a wish, and "under 200 ms" is a target.
+The numbers in the table are common starting points, not rules. Replace them with what the interviewer gives you.
+## 3
+The quick math shows where the design will break. It needs round numbers, not exact ones [1].
+QPS means queries per second, the number of requests that arrive each second.
+### The five sums
+|Sum|Form to fill|
+|Average QPS|daily users × actions per user ÷ 86,400|
+|Peak QPS|average QPS × 2 to 5|
+|Storage|new items per day × bytes per item × days kept|
+|Bandwidth|peak QPS × bytes per request|
+|Machines|peak QPS ÷ requests one machine can serve|
+For five years of storage, multiply one day by 1,825. A day has 86,400 seconds, and you may round it to 100,000 [2].
+Also write the read to write ratio (how many reads arrive for each write). A read-heavy system wants copies and caches. A write-heavy system wants splitting and queues.
+==End the math with one sentence that says what is hard.== That is, "storage fits on one server, but one key is too busy" is worth more than five large numbers.
+@flow d1 | From users to the hard part
+  Daily users > Requests a second > Storage and bandwidth > Name the hard part
+  how: Read from left to right.
+  desc: Start from the users. Turn them into requests each second. Turn requests and item sizes into storage and bandwidth. Then say which number is difficult. Takeaway: the math exists to choose where to go deep.
+## 4
+Sketch the main requests and the data in a few minutes. Spend the time on decisions, not on field names [3].
+### API
+An API (the set of requests a program may send) is the contract between the user's device and your servers.
+```
+POST /v1/______        creates a ______   returns ______
+GET  /v1/______/{id}   reads one ______   returns ______
+Errors: 400 bad input, 401 not signed in, 429 too many requests
+```
+### Decisions hidden in an API
+|Question|Why it matters|
+|What happens if the client sends it twice?|An idempotency key (a unique label for one action) stops a double order or charge|
+|How are long lists returned?|Pages with a cursor (a bookmark) stay fast as data grows|
+|Does the client wait for the work?|Slow work is accepted first and finished later|
+|Who may call it?|Sign-in and limits belong at the front door|
+### Data
+```
+Object: ______   Fields: ______   Key: ______
+Read by: ______  Written by: ______  Kept for: ______
+```
+Choose the store from how the data is used, not from habit.
+|Need|Usual choice|
+|Related records and transactions|A relational database such as PostgreSQL|
+|Huge write volume, simple lookups by key|A wide-column or key-value store such as Cassandra|
+|Very fast temporary data|An in-memory store such as Redis|
+|Large files such as pictures and video|Object storage, with a CDN (nearby copies for users)|
+|Text search|A search index such as Elasticsearch|
+## 5
+Draw the simplest design that meets the requirements, and get the interviewer to agree before going deep [1].
+Walk one real request through the picture from start to end. Do the write first, then the read.
+### The usual parts
+|Part|Add it when|
+|Load balancer|More than one server answers the same requests|
+|Stateless services|The work can run on any copy|
+|Cache|The same data is read again and again|
+|Database replicas|Reads are too many for one machine|
+|Shards (slices of data)|Writes or size are too big for one machine|
+|Queue|Work may happen later, or arrives in bursts|
+|CDN|Users are far from the files|
+@layers d2 | The starting picture for almost every question
+  Clients: web app; mobile app
+  Front door: load balancer; API gateway
+  Work: services; queue; workers
+  Data: cache; database; file storage
+  Watch: metrics and alerts
+  how: Read from top to bottom. Remove every part you cannot explain.
+  desc: Devices send requests through a front door to services. Services answer from the cache or the database. Slow work goes into a queue for workers. Metrics watch the whole path. Takeaway: start with this picture, then keep only what the question needs.
+==Every box must arrive with its reason.== That is, if you cannot say which requirement needs a part, leave it out.
+## 6
+Choose two or three hard problems and go deep on them. Depth on a few beats a little on everything [3].
+### The loop for each hard problem
+|Step|Say out loud|
+|1. State the tension|"We want ______, but that costs ______."|
+|2. Say who pays|"The user pays in delay" or "the team pays in machines"|
+|3. Choose|"I choose ______. I would choose ______ if ______."|
+|4. Say what breaks|"If ______ fails, then ______, and we handle it by ______."|
+The books call this the decision loop: commit to intent, find the tensions, name who pays, make the call and test it with failure [3].
+==Choose one option and say when you would change your mind.== That is, listing two options without a choice is not an answer.
+@flow d3 | One hard problem, four moves
+  State the tension > Say who pays > Choose > Say what breaks
+  how: Read from left to right, then start again with the next problem.
+  desc: Name the two things that pull apart. Say which group carries the cost. Pick one side and give the condition that would change it. Then test the choice with a failure. Takeaway: the same four moves work for every problem.
+### Where the hard part usually is
+|Kind of question|Likely deep dives|
+|Short links, ID generator|Unique IDs, busy keys, caching|
+|Feeds and social|Fan-out (copying a post to followers), very popular accounts|
+|Chat and notifications|Delivery without loss, order, offline users|
+|Video and files|Upload in parts, conversion, CDN cost|
+|Search and typeahead|Index building, ranking, freshness|
+|Location and maps|Geospatial index (finding things near a point), moving objects|
+|Booking and payments|No double booking, no double charge, reconciliation|
+|Queues, metrics, logs|Write volume, ordering, keeping data cheaply|
+|Limiters and schedulers|Shared counts, atomic steps, hot keys|
+## 7
+Raise failures before the interviewer asks. It is the clearest sign that you have run real systems [3].
+### Failure table
+|What fails|What to say|
+|One server|Another copy takes the traffic|
+|The database|A replica takes over; say how much data can be lost|
+|The cache|The database must survive the extra load|
+|A slow dependency|Time out, stop calling it for a while, use a fallback|
+|A retry storm|Wait longer between tries and add randomness|
+|A bad release or setting|Roll out to a few users first, with a way back|
+|A whole region|Say whether another region takes over, and how fast|
+==A slow part is often more dangerous than a dead one.== That is, waiting requests pile up until everything stops, so set timeouts.
+### Growth ladder
+|Load|What usually changes|
+|Today|One service, one database, backups|
+|10 times|Cache, replicas, queue for slow work|
+|100 times|Shards, several regions, and solving the busiest keys alone|
+### What to watch
+- Requests, errors and delay for each service (delay at p99, not the average).
+- How full each queue is, and how old its oldest message is.
+- Who is called when an alert fires.
+## 8
+### A forty-five minute plan
+|Minutes|Do this|Source|
+|0 to 5|Problem, intent, scope, numbers|[3]|
+|5 to 10|Main API and data|[3]|
+|10 to 25|Core design, one decision at a time|[3]|
+|25 to 40|Two or three hard problems, failures first|[3]|
+|40 to 45|One insight, what to watch, who owns what|[3]|
+Alex Xu's plan is close: 3 to 10 minutes for scope, 10 to 15 for the high-level design, 10 to 25 for the deep dive and 3 to 5 to wrap up [1].
+==Start making decisions by minute 10.== That is, a long list of questions and boxes leaves no time for the part that decides the result.
+### The closing sentence
+```
+The hard part of ______ is not ______. It is ______.
+I would watch ______, and the ______ team owns it.
+```
+### Follow-ups that fit any question
+|Question|How to start the answer|
+|What breaks first at 10 times the load?|Name the part and the number that fills it|
+|How do you handle a very popular item?|Cache it, split it or hand out its work in batches|
+|Strong or eventual consistency?|Choose per action, not for the whole system|
+|How do you change it without downtime?|Run old and new together, compare, then switch|
+### Before you finish, check
+- Did the first five minutes change the design?
+- Does every requirement have a number?
+- Did you choose, and say who pays?
+- Did you raise a failure without being asked?
+- Can you say your design in one minute?
+### References
+[1] Alex Xu, System Design Interview, Volume 1, chapter 3, "A Framework for System Design Interviews", and the four steps in its design chapters.
+[2] Alex Xu and Sahn Lam, System Design Interview, Volume 2, the four steps used in its chapters.
+[3] Staff System Design Interview, chapter 2 (the decision loop), chapter 19 (pacing), chapter 20 (rubric) and the layout of its system chapters.
