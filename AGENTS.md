@@ -38,3 +38,25 @@ The same activity is in `.agents_live/FEED.md`. It is information about the work
 - Books and courses: the user gives a Google Drive link in chat. Random: a link, or a file in `Ingestion/Random/`.
 - **Ask which subject and topic the source belongs to and wait for the answer** before using it.
 - Files in `Ingestion/Random/` stay out of Git (the repository is public). Never add them with `git add -f`.
+
+## Source links: save them, find them
+
+After the user has answered, save the link at once. A web page you use for a note is saved under the note's subject.
+Before asking the user for a source again, search the index.
+
+- save: `python engine/scripts/source_index.py add --type Book|Course|Random|Web --subject S --name N --link URL` (local Random file: `--file PATH`)
+- find: `python engine/scripts/source_index.py find WORDS` (or `list`)
+- after using it in a note: `python engine/scripts/source_index.py used ID "note code"`
+
+There are two copies, and both must stay (set by the user):
+
+1. **Local**: `Ingestion/source_index.csv`, kept in Git.
+2. **Cloud**: Google Drive, `The Notebook/Source Links/Source Links - <Subject>` (Rule 127). After a save, add the same
+   row to that subject's sheet with the Google Sheets connector of the account Rule 95 names.
+
+The repository is public, so:
+
+- before saving a Google Drive link, check the file's sharing. If anyone with the link can open it, or you cannot
+  check, tell the user and do not save it until they say so.
+- `--owner` is `me` or `other`, never a name or an email address.
+- after `add` or `used`, commit and push `Ingestion/source_index.csv`.
