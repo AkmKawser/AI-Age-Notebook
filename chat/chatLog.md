@@ -7181,3 +7181,9 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **User:** Yes, add them.
 
 **Agent:** Added nice-to-have requirements, the user's journey and service owners, cost and upkeep, and logging to the `Generic Template for System Design`, editing the same Google Doc in place, and updated one line in the comparison doc. Both source notes passed the rules gate.
+
+## 2026-12-25 - File documentation and documentation watcher
+
+**User:** Write proper documentation for every file in the project and in Google Drive, with folder structure, purpose and use case, and a watcher that adds anything new at once.
+
+**Agent:** Added `watch_documentation.py` (started by `start_watchers.ps1`), which writes `documentation/reference/`, and rewrote `architecture/folderstructure.md` to match the real folders. The Drive folder is not on this computer, so its page shows the Master Index list until the Drive account is added to Google Drive for desktop.
