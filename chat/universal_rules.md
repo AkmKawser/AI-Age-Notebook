@@ -1136,33 +1136,38 @@ AI-Age-Notebook/
 │
 └── topics/                                   # Domain Knowledge & Learning Roadmaps Root
     │
-    ├── 0.FUNDAMENTALS/                       # Core Software Engineering Foundations
-    │   ├── Database/                         # Data_Ingestion/Courses/ (Udemy-SQL Bootcamp, Udemy-Database Engineering), Random/
-    │   ├── System Requirements/
-    │   │   └── UML-DIAGRAMMING/              # Terminal Leaf: Data_Ingestion/Books/umlBook/
-    │   ├── Software Development Lifecycle/
-    │   ├── Software Architecture and Modeling/
-    │   │   ├── 1.ARCHITECTURE/               # Terminal Leaf: 1. Architecture Styles & 2. Architecture Patterns
-    │   │   └── 2.ARCHITECTURE_MODELING/      # Terminal Leaf: Viewpoints & Perspectives reference
-    │   ├── Science of Language Frameworks [Backend]/
-    │   ├── Design System [Front End]/
-    │   ├── Select Technology Stack/
-    │   ├── API Architecture and Design/      # Terminal Leaf: template/, Data_Ingestion/Courses/, output/
-    │   ├── Networking/                       # Terminal Leaf: template/, Data_Ingestion/Courses/, output/
-    │   └── Security and IAM/                 # Terminal Leaf: template/, Data_Ingestion/, output/
+    ├── system-design/                       # System Design
+    │   ├── 0.FUNDAMENTALS/                       # Core Software Engineering Foundations
+    │   │   ├── Database/                         # Data_Ingestion/Courses/ (Udemy-SQL Bootcamp, Udemy-Database Engineering), Random/
+    │   │   ├── System Requirements/
+    │   │   │   └── UML-DIAGRAMMING/              # Terminal Leaf: Data_Ingestion/Books/umlBook/
+    │   │   ├── Software Development Lifecycle/
+    │   │   ├── Software Architecture and Modeling/
+    │   │   │   ├── 1.ARCHITECTURE/               # Terminal Leaf: 1. Architecture Styles & 2. Architecture Patterns
+    │   │   │   └── 2.ARCHITECTURE_MODELING/      # Terminal Leaf: Viewpoints & Perspectives reference
+    │   │   ├── Science of Language Frameworks [Backend]/
+    │   │   ├── Design System [Front End]/
+    │   │   ├── Select Technology Stack/
+    │   │   ├── API Architecture and Design/      # Terminal Leaf: template/, Data_Ingestion/Courses/, output/
+    │   │   ├── Networking/                       # Terminal Leaf: template/, Data_Ingestion/Courses/, output/
+    │   │   └── Security and IAM/                 # Terminal Leaf: template/, Data_Ingestion/, output/
+    │   │
+    │   ├── 1.LLD/                                # Low-Level Design Root
+    │   │   └── DESIGN_PATTERNS/                  # Terminal Leaf: template/, Data_Ingestion/, output/
+    │   │
+    │   └── 2.HLD/                                # High-Level Design Root
+    │       ├── 0.GENERIC BOOKS/                  # Shared HLD Reference Books: data-intensive-apps/, microservices-patterns/
+    │       ├── HLD_Overview/                     # Terminal Leaf: template/, Data_Ingestion/, output/
+    │       ├── 1.DISTRIBUTED_FOUNDATIONS/        # Terminal Leaf: template/, Data_Ingestion/, output/
+    │       ├── 2.LOAD_BALANCING_TRAFFIC_INGRESS/ # Terminal Leaf: template/, Data_Ingestion/, output/
+    │       ├── 3.DISTRIBUTED_STORAGE_CACHING/    # Terminal Leaf: template/, Data_Ingestion/, output/
+    │       ├── 4.STREAMING_ASYNCHRONOUS_SYSTEMS/ # Terminal Leaf: template/, Data_Ingestion/, output/
+    │       ├── 5.DISTRIBUTED_RESILIENCE_OBSERVABILITY/ # Terminal Leaf: template/, Data_Ingestion/, output/
+    │       └── 6.SYSTEM_DESIGN_CASE_STUDIES/     # Terminal Leaf: template/, Data_Ingestion/, output/
     │
-    ├── 1.LLD/                                # Low-Level Design Root
-    │   └── DESIGN_PATTERNS/                  # Terminal Leaf: template/, Data_Ingestion/, output/
+    ├── artificial-intelligence/             # Artificial Intelligence
     │
-    └── 2.HLD/                                # High-Level Design Root
-        ├── 0.GENERIC BOOKS/                  # Shared HLD Reference Books: data-intensive-apps/, microservices-patterns/
-        ├── HLD_Overview/                     # Terminal Leaf: template/, Data_Ingestion/, output/
-        ├── 1.DISTRIBUTED_FOUNDATIONS/        # Terminal Leaf: template/, Data_Ingestion/, output/
-        ├── 2.LOAD_BALANCING_TRAFFIC_INGRESS/ # Terminal Leaf: template/, Data_Ingestion/, output/
-        ├── 3.DISTRIBUTED_STORAGE_CACHING/    # Terminal Leaf: template/, Data_Ingestion/, output/
-        ├── 4.STREAMING_ASYNCHRONOUS_SYSTEMS/ # Terminal Leaf: template/, Data_Ingestion/, output/
-        ├── 5.DISTRIBUTED_RESILIENCE_OBSERVABILITY/ # Terminal Leaf: template/, Data_Ingestion/, output/
-        └── 6.SYSTEM_DESIGN_CASE_STUDIES/     # Terminal Leaf: template/, Data_Ingestion/, output/
+    └── science-of-coding/                   # Science of Coding
 ```
 
 
