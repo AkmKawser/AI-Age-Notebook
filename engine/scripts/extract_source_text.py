@@ -11,6 +11,7 @@ outline.md in the copy lists every file with its size and headings.
 import argparse
 import base64
 import json
+import logging
 import re
 import sys
 import time
@@ -41,6 +42,7 @@ def read_text(path: Path) -> str:
             return "".join(clean(line) for line in f)
     if kind == ".pdf":
         from pypdf import PdfReader
+        logging.getLogger("pypdf").setLevel(logging.ERROR)
         return "\n".join(page.extract_text() or "" for page in PdfReader(path).pages)
     from docx import Document
     return "\n".join(p.text for p in Document(str(path)).paragraphs)
