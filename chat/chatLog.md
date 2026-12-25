@@ -7089,3 +7089,11 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **Actions:** Added Rule 129 (use the user's sources; pictures only in Drive notes) and a short version in AGENTS.md. The lecture files total about 3 GB because of what is embedded in them; the first search loaded all of it and was stopped. Copying only the text (about 2 MB) took about a minute. Compared lecture titles and term counts with the outline.
 
 **Response:** Gave the missing topics; the index was not changed.
+
+## 2026-12-25: Small text copy of courses
+
+**User:** (Bengali) Do the offline step yourself and go through the whole course. If the information is needed again, do not fill the local disk; find an efficient way.
+
+**Actions:** Wrote engine/scripts/extract_source_text.py (5 tests): keeps a text copy of a course or book in the private folder in the user profile, outside Git, with outline, term search and pictures on request. No offline pinning is needed. Ran it on the first Operating System course: 69 files, 2.6 MB. Updated catalog, docs, file naming and AGENTS.md.
+
+**Response:** The copy is reused later; originals stay in Drive. The lectures have not all been read in full; that is done per note.
