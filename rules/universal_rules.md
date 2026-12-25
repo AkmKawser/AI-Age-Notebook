@@ -35,8 +35,8 @@ These rules are permanent operational constraints. The agent must enforce them p
 | A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55, Rule 63, Rule 70, Rule 72, Rule 81, Rule 84, Rule 85, Rule 95, Rule 103, Rule 109, Rule 112 |
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 62, Rule 64, Rule 74, Rule 75, Rule 83, Rule 86, Rule 87, Rule 88, Rule 89, Rule 101, Rule 102 |
-| D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71, Rule 100, Rule 105, Rule 106, Rule 111, Rule 113, Rule 116, Rule 122 |
-| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82, Rule 98, Rule 119, Rule 120, Rule 121, Rule 125, Rule 129 |
+| D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71, Rule 100, Rule 105, Rule 106, Rule 111, Rule 113, Rule 116, Rule 122, Rule 133 |
+| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82, Rule 98, Rule 119, Rule 120, Rule 121, Rule 125, Rule 129, Rule 132 |
 | F | Repository Structure and Documentation | Rule 8, Rule 10, Rule 11, Rule 12, Rule 13, Rule 16, Rule 57, Rule 61, Rule 76, Rule 90, Rule 91, Rule 96, Rule 97, Rule 126, Rule 127, Rule 128 |
 | G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80, Rule 94, Rule 104, Rule 108, Rule 110, Rule 114, Rule 115, Rule 117, Rule 118, Rule 123, Rule 124, Rule 130 |
 
@@ -168,6 +168,8 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 128 | Data ingestion: ask where a source belongs before using it | F |
 | 129 | Use the sources the user gave when writing a note | E |
 | 130 | Master Index `Added On` column: the date and time a topic was added | G |
+| 132 | Plain words from beginner to advanced: every word explained where it appears | E |
+| 133 | Every section has a diagram and a real-life photo | D |
 
 ---
 
@@ -1718,3 +1720,31 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 - **Value**: `YYYY-MM-DD HH:MM`, local time. Whoever adds a row (any agent, including automatic additions under Rule 98) fills it in the same turn.
 - **Old rows** (filled 2026-12-25): taken from the Git history of the local copy, so they show when a topic first appeared there. Topics already in the first saved version show `Before 2026-12-19 02:33`.
 - **Never changed afterwards**: renaming or renumbering a topic keeps its date.
+
+### Rule 132: Plain words, from beginner to advanced (Category E, added 2026-12-26)
+
+- **Directive (set by the user)**: every note is friendly to a first-time reader and then takes that reader to an advanced level. A beginner must understand each sentence the first time.
+- **Why**: the user rejected "a rate limiter is software that sits in front of an API (the set of requests that a server accepts from programs) and counts what each caller sends". It uses unknown words, and "caller" does not say who is calling or what is sent.
+- **How**:
+  1. **Scene, then idea, then name.** Start with something the reader can picture, say what happens in everyday words, and only then give the technical name.
+  2. **No unexplained word.** Every technical word is explained in plain words where it first appears, and again if a later section relies on it. This includes words that engineers think are easy: request, server, client, script, gateway, cache, key.
+  3. **Say who does what to whom.** Name the person or program and the thing sent. Write "a person's phone app asks our server for the balance", not "what each caller sends". Do not use "caller", "traffic" or "resource" until it has been explained as a concrete thing.
+  4. **A "Words you need first" table** comes near the start: the word, its plain meaning and an everyday comparison.
+  5. **One idea in a sentence**, about 15 words or fewer. No bracket that needs a second bracket to understand it.
+  6. **Beginner to advanced in every section**: "In simple words" first, then the step by step detail with numbers, then what an experienced engineer would add.
+  7. **More detail, never less**: each idea gets its reason and an example.
+- **Test before publishing**: read every sentence and ask "who?", "sends what?", "to where?" and "what does this word mean?". Rewrite any sentence that leaves a question.
+  - **BAD**: "A rate limiter counts what each caller sends."
+  - **GOOD**: "Every time an app asks our server for something, that is one request. A rate limiter counts how many requests each app has sent in the last minute."
+- **Enforcement**: judged by reading; no script can check it. Applies with Rules 37, 63 and 68, to every new note and every note that is touched.
+
+---
+
+### Rule 133: Every section has a diagram and a real-life photo (Category D, added 2026-12-26)
+
+- **Directive (set by the user)**: every numbered section of a note carries pictures: at least one drawn diagram **and** at least one real-life photo. More than one of each is welcome.
+- **Software has no body**: then show the real hardware it runs on, or the everyday thing it works like (a turnstile, a ticket queue, a bucket), and say so in the caption. This replaces the `No real-world object:` line of Rules 111 and 122 as a way to leave a section without a photo.
+- **Exception**: a section that is only a list of references.
+- **Photos**: follow Rule 111 (credit line, the same caption and description blocks as a diagram). Prefer freely licensed photos.
+- **Gate**: `watch_rules_gate.py` fails a concept, case study, catalog or project note when a section lacks a diagram or a photo with its `Image credit:` line.
+- **Scope**: every new note, and an older note when it is touched.
