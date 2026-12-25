@@ -4,7 +4,7 @@ engine/scripts/gdocs_notes/audit_all_tables_live.py,Checking,core,,49,
 engine/scripts/gdocs_notes/audit_tab_universal_rules.py,Checking,core,Doc tab ID,155,
 engine/scripts/gdocs_notes/audit_universal.py,Checking,core,Doc tab ID,334,
 engine/scripts/gdocs_notes/check_and_fix_doc_rules.py,Checking,core,,190,Automated universal-rule compliance checker & auto-fixer for any Google Doc (Rule 104).
-engine/scripts/gdocs_notes/check_index_sync.py,Checking,core,"Doc/folder ID, subject name",178,"Rule 80 / Rule 90: check the local Word copy of the Master Outline, and refresh it"
+engine/scripts/gdocs_notes/check_index_sync.py,Checking,core,subject name,196,"Rule 80 / Rule 90: check the local Word copy of the Master Outline, and refresh it"
 engine/scripts/gdocs_notes/html_depth_gate.py,Checking,core,,198,Automated Rule 68 & Rule 70 Depth Gate for 22-Step HTML Notes.
 engine/scripts/gdocs_notes/note_quality_gate.py,Checking,core,,210,Automated Pre-Flight & Post-Publish Quality Gate for Google Docs Study Notes (Rule 94).
 engine/scripts/note_learning.py,Checking,core,,429,Rule 118: a note must teach everything on its learning list.
@@ -21,7 +21,7 @@ engine/scripts/gdocs_notes/verify_2_1_final.py,Checking,one-time or single use,,
 engine/scripts/gdocs_notes/verify_auth_category2_all.py,Checking,one-time or single use,,130,
 engine/scripts/gdocs_notes/verify_rule45_live.py,Checking,one-time or single use,,81,
 engine/scripts/gdocs_notes/verify_rule7.py,Checking,one-time or single use,,65,
-engine/scripts/rules_checklist.py,Checking,one-time or single use,subject name,207,"One entry for EVERY rule in chat/universal_rules.md, plus the deep content checks of a Concept note."
+engine/scripts/rules_checklist.py,Checking,one-time or single use,subject name,209,"One entry for EVERY rule in chat/universal_rules.md, plus the deep content checks of a Concept note."
 engine/scripts/test_note_learning.py,Checking,one-time or single use,,141,
 engine/scripts/gdocs_notes/build_hld_outline_tab.py,Note creation,core,"Doc/folder ID, subject name, Doc tab ID",458,
 engine/scripts/gdocs_notes/generate_gdocs_portal_docx.py,Note creation,core,"Doc/folder ID, subject name, Doc tab ID",219,Generates System_Design_Index.docx at the repository root with clickable
@@ -29,7 +29,7 @@ engine/scripts/gdocs_notes/html_note_base.py,Note creation,core,,73,Single share
 engine/scripts/gdocs_notes/networking/full_lib.py,Note creation,core,,279,"Builds one 22-step Concept note (Rules 101, 105, 86-88, 92, 100, 83, 58, 64, 56) as .docx."
 engine/scripts/gdocs_notes/networking/net_lib.py,Note creation,core,,301,Shared builder for the Networking notes (0.0.1 to 0.13).
 engine/scripts/gdocs_notes/networking/note_0_0_1.py,Note creation,core,,288,"Note 0.0.1 What Is a Network? (Concept, Brain-First 22 steps, Rule 105)."
-engine/scripts/gdocs_notes/networking/note_md.py,Note creation,core,,266,Turns a plain-text .note file into a 22-step note (.docx) and runs the rules gate.
+engine/scripts/gdocs_notes/networking/note_md.py,Note creation,core,,267,Turns a plain-text .note file into a 22-step note (.docx) and runs the rules gate.
 engine/scripts/gdocs_notes/build_cd_addendum.py,Note creation,one-time or single use,,64,Append-only 'Addendum A. Deployment Tools Compared (Tool-Neutral)' for note 0.3.
 engine/scripts/gdocs_notes/build_cicd_addendum.py,Note creation,one-time or single use,subject name,176,Build the append-only 'Addendum A. CI/CD Tools Compared (Tool-Neutral)' for note 0.2.
 engine/scripts/gdocs_notes/build_coverage_matrix_html.py,Note creation,one-time or single use,,181,Builds the HTML of the Project Coverage Matrix (Master Outline vs the 14 FoodTown steps).
@@ -180,7 +180,7 @@ engine/scripts/gdocs_notes/render_all_overviews_alex_xu.py,Diagrams and pictures
 engine/scripts/remake_canonical_diagrams.py,Diagrams and pictures,one-time or single use,topic folders,1394,Systematically remakes low-quality / blurry source diagrams across all 40 chapters
 engine/scripts/render_all_catalog_diagrams.py,Diagrams and pictures,one-time or single use,topic folders,166,
 engine/scripts/gdocs_notes/slides/check_deck.ps1,Slides,core,,34,"Render a deck with PowerPoint, report text that overflows its box, and make contact sheets."
-engine/scripts/gdocs_notes/slides/note_deck.py,Slides,core,,385,Build the animated slide deck of a note straight from its .note source (Rule 125).
+engine/scripts/gdocs_notes/slides/note_deck.py,Slides,core,,389,Build the animated slide deck of a note straight from its .note source (Rule 125).
 engine/scripts/gdocs_notes/slides/scenes.py,Slides,core,,249,Hand-made animations for the @course figures of a note (Rule 125). Reused by every deck.
 engine/scripts/gdocs_notes/slides/slide_lib.py,Slides,core,,136,Drawing primitives for animated slide decks (Rule 125).
 engine/scripts/gdocs_notes/slides/story/n04_s01.py,Slides,core,,147,"Story animation for note 0.4, section 1 (why layers exist). Rule 125."
@@ -583,4 +583,5 @@ engine/scripts/gdocs_notes/networking/find_photos.py,Sources and ingestion,one-t
 engine/scripts/vectorize_book_images.py,Sources and ingestion,one-time or single use,,242,Extracts and converts all images from '[BEST] UML Diagramming.pdf'
 engine/scripts/gdocs_notes/gdocs_manifest.py,Shared libraries,core,Doc tab ID,203,Maintains a lightweight local structural index (gdocs_manifest.json) and a
 engine/scripts/gdocs_notes/note_engine.py,Shared libraries,core,"Doc/folder ID, Doc tab ID",588,
+engine/scripts/subject.py,Shared libraries,core,subject name,34,"Subject settings: what differs between System Design, Artificial Intelligence and Coding notes."
 engine/scripts/gdocs_notes/doc_builder.py,Shared libraries,one-time or single use,,38,

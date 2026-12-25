@@ -1,6 +1,8 @@
 # Script catalog (2026-12-25)
 
-585 scripts. The full list, one row per file, is in [scripts_catalog.csv](scripts_catalog.csv).
+Scripts that read the subject settings in `engine/subjects/`: `subject.py`, `note_md.py`, `note_deck.py`, `check_index_sync.py`.
+
+586 scripts. The full list, one row per file, is in [scripts_catalog.csv](scripts_catalog.csv).
 The groups come from file names, docstrings and imports, so check a row before relying on it.
 
 | Category | All | Core (reused) | Core with something hard-coded |
@@ -13,8 +15,8 @@ The groups come from file names, docstrings and imports, so check a row before r
 | Editing existing docs and Drive | 60 | 3 | 3 |
 | Watchers and repo tools | 8 | 6 | 1 |
 | Sources and ingestion | 8 | 4 | 2 |
-| Shared libraries | 3 | 2 | 2 |
-| **Total** | **585** | **46** | **16** |
+| Shared libraries | 4 | 3 | 3 |
+| **Total** | **586** | **47** | **17** |
 
 "Hard-coded" only detects IDs, subject names and topic folders written in the file. A script marked `nothing` can still assume the System Design note layout.
 
@@ -29,7 +31,7 @@ The groups come from file names, docstrings and imports, so check a row before r
 | `gdocs_notes/audit_tab_universal_rules.py` | Doc tab ID |
 | `gdocs_notes/audit_universal.py` | Doc tab ID |
 | `gdocs_notes/check_and_fix_doc_rules.py` | nothing |
-| `gdocs_notes/check_index_sync.py` | Doc/folder ID, subject name |
+| `gdocs_notes/check_index_sync.py` | subject name |
 | `gdocs_notes/html_depth_gate.py` | nothing |
 | `gdocs_notes/note_quality_gate.py` | nothing |
 | `note_learning.py` | nothing |
@@ -105,3 +107,4 @@ The groups come from file names, docstrings and imports, so check a row before r
 |---|---|
 | `gdocs_notes/gdocs_manifest.py` | Doc tab ID |
 | `gdocs_notes/note_engine.py` | Doc/folder ID, Doc tab ID |
+| `subject.py` | subject name |
