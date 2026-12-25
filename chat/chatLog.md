@@ -6956,3 +6956,7 @@ This file records the chronological session log of all user requests, architectu
 ### 2026-12-25 (Claude): live note scripts made subject-aware
 - User (in Bengali): now work on the scripts.
 - Claude: added engine/subjects/ settings and engine/scripts/subject.py; note_md, note_deck and check_index_sync use them. Registered Rules 127 and 128 with the rules gate, which had been blocking every note.
+
+### 2026-12-25 (Claude): all rules filed into categories
+- User (in Bengali): some things need updating and fixing.
+- Claude: filed the 25 missing rules (categories A, C, D, E, F, G), made the two index tables agree, noted the duplicate number 90, and set the invariant count to 128. No rule text changed or renumbered.

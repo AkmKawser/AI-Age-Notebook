@@ -32,13 +32,15 @@ These rules are permanent operational constraints. The agent must enforce them p
 
 | Category | Topic | Rules |
 |---|---|---|
-| A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55, Rule 70, Rule 72, Rule 81, Rule 84, Rule 112 |
+| A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55, Rule 63, Rule 70, Rule 72, Rule 81, Rule 84, Rule 85, Rule 95, Rule 103, Rule 109, Rule 112 |
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
-| C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 74, Rule 75, Rule 83 |
-| D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71, Rule 111, Rule 113, Rule 116, Rule 122 |
-| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82, Rule 119, Rule 120, Rule 121, Rule 125 |
-| F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61, Rule 76, Rule 90, Rule 126, Rule 127, Rule 128 |
-| G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80, Rule 110, Rule 114, Rule 115, Rule 123, Rule 124 |
+| C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 62, Rule 64, Rule 74, Rule 75, Rule 83, Rule 86, Rule 87, Rule 88, Rule 89, Rule 101, Rule 102 |
+| D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71, Rule 100, Rule 105, Rule 106, Rule 107, Rule 111, Rule 113, Rule 116, Rule 122 |
+| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82, Rule 92, Rule 98, Rule 119, Rule 120, Rule 121, Rule 125 |
+| F | Repository Structure and Documentation | Rule 8, Rule 9, Rule 10, Rule 11, Rule 12, Rule 13, Rule 15, Rule 16, Rule 57, Rule 61, Rule 76, Rule 90, Rule 91, Rule 93, Rule 96, Rule 97, Rule 99, Rule 126, Rule 127, Rule 128 |
+| G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80, Rule 94, Rule 104, Rule 108, Rule 110, Rule 114, Rule 115, Rule 117, Rule 118, Rule 123, Rule 124 |
+
+> Two different rules carry number **90** (GitHub sync of Claude's own files, and the Cloud-First mirror sync of the Master Outline). Rule numbers never change, so cite either one as "Rule 90" plus its title.
 
 | Rule | Title | Category |
 |---|---|---|
@@ -126,7 +128,31 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 82 | Zero-Assumed-Knowledge Explanation Method ("Anatomy Before Action") | E |
 | 83 | Inline Bracketed Definitions Styled in Blue (`#1D4ED8`) | C |
 | 84 | Automatic Retroactive Propagation of New Rules Across All Existing Notes | A |
+| 85 | Always Respond in English | A |
+| 86 | Mandatory `Pages` -> `Landscape` Page Setup (Pageless Mode Strictly Forbidden) | C |
+| 87 | Mandatory `11pt` Body Text Size | C |
+| 88 | Highlighter Block for `How to read Diagram N:` Explanations | C |
+| 89 | Batched Browser Publishing & In-Place `PatternFormatter.gs` Optimization | C |
 | 90 | Claude Also Syncs Its Own Project Changes to GitHub (Commit and Push Only Its Own Files) | F |
+| 91 | Dual-Agent GitHub Auto-Sync (`Claude` + `Antigravity`) | F |
+| 92 | Physical Nature, Software vs. Hardware Identity & Real-Life Appearance Upfront | E |
+| 93 | Three-Folder Format Separation (`Step by Step` vs. `Foundations` & `High-Level Design`) + Multi-Diagram 22-Step Mandate | F |
+| 94 | Automated Pre-Flight & Post-Publish Quality Gate (`note_quality_gate.py`) | G |
+| 95 | Mandatory Google Account (`kawserreading@gmail.com`) for All Drive & Docs Writes | A |
+| 96 | Dedicated Separate Google Doc Per Sub-Topic / Sub-Category | F |
+| 97 | Dedicated Folder Overview Google Doc (`0.0 <Folder Name> - Overview`) & 5-Lens Flow-Map Methodology | F |
+| 98 | Auto-Add Missing Concepts to the Master Outline & Wherever Else Needed (No Approval Needed) | E |
+| 99 | One Drive Folder Per Project (`Projects/Project N - <Name>`) | F |
+| 100 | Mandatory Detailed Description Beneath Every Conceptual Diagram | D |
+| 101 | Center-Aligned Tab Title Banner Standard | C |
+| 102 | Zero-Defect Google Docs Batching & Visual QA Checklist | C |
+| 103 | Auto-Update Universal Rules After Any Editing Issue | A |
+| 104 | Auto-Compliance Check & Auto-Fix On Every Touched Sheet | G |
+| 105 | Brain-First 22-Step Learning Order | D |
+| 106 | Catalog Note Standard | D |
+| 107 | Case-Study Note Standard | D |
+| 108 | Master Outline `Note Type` Column Standard | G |
+| 109 | Always Show a Progress Bar | A |
 | 110 | No Note Without the Rules Gate | G |
 | 111 | Real-World Photos Are Mandatory When They Exist | D |
 | 112 | Always Delete Duplicate Files | A |
@@ -134,6 +160,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 114 | Everything newly drawn is stored and reused | G |
 | 115 | Every diagram is checked after drawing and before publishing | G |
 | 116 | A picture is exactly as big as its content | D |
+| 117 | Agents Share Live Activity | G |
 | 118 | A note must teach everything on its learning list | G |
 | 119 | A definition is the official definition | E |
 | 120 | A concept made of named parts gets one section per part | E |
@@ -1122,7 +1149,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 126 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 128 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 └── topics/                                   # Domain Knowledge & Learning Roadmaps Root
