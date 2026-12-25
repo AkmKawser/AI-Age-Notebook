@@ -6952,3 +6952,7 @@ This file records the chronological session log of all user requests, architectu
 ### 2026-12-25 (Claude): unneeded files moved to Archived
 - User (in Bengali): move all unnecessary files, such as the animated images, into the archive.
 - Claude: moved animated_images, Upcoming Updates, two replaced drafts and the two scripts that only built the animations. Nothing was deleted.
+
+### 2026-12-25 (Claude): live note scripts made subject-aware
+- User (in Bengali): now work on the scripts.
+- Claude: added engine/subjects/ settings and engine/scripts/subject.py; note_md, note_deck and check_index_sync use them. Registered Rules 127 and 128 with the rules gate, which had been blocking every note.
