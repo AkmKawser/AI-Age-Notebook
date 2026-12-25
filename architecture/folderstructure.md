@@ -9,25 +9,33 @@ This document details the complete canonical filesystem topology, file naming co
 ```
 AI-Age-Notebook/
 ├── README.md                                 # Single root project overview & entry point
-├── index.md                                  # Master Navigation Catalog: Topics, Queries & Notes
+├── AGENTS.md                                 # Instructions for every AI agent (CLAUDE.md imports it)
+├── LICENSE
 │
-├── architecture/                             # Architectural Specifications Subsystem
-│   ├── architecture.md                       # Comprehensive Project Architecture & Subsystems
-│   └── folderstructure.md                    # Canonical Filesystem Topology (This Document)
+├── architecture/                             # How the project is built
+│   ├── architecture.md
+│   ├── folderstructure.md                    # This document
+│   ├── diagram_style_guide.md
+│   └── architecture image/                   # Pictures, redrawn by watch_architecture.py
 │
-├── engine/                                   # Computational & Agentic Engine Subsystem
-│   └── engine.md                             # Scaffolding logic, 3-tier ingestion, RAG & STT rules
+├── docs/scripts/SCRIPTS.md                   # What each script does
+│
+├── engine/                                   # Code that does the work
+│   ├── scripts/
+│   ├── subjects/                             # One settings file per subject
+│   ├── diagram_style/                        # Icons, shapes, style guide
+│   ├── SCRIPTS_CATALOG.md
+│   └── scripts_catalog.csv
 │
 ├── rules/                                    # Rules for every agent
-│   ├── universal_rules.md                    # 22 Permanent Operational Invariants (HITL, Audits, etc.)
+│   ├── universal_rules.md
 │   └── rules-system_design.md                # System Design only
 │
-├── chat/                                     # Chat log only
-│   └── chatLog.md                            # Full-fidelity chronological transcript of all turns
+├── chat/chatLog.md                           # Chat log only
+├── Ingestion/Random/                         # Drop-off folder, never committed
+├── Archived/                                 # Old things, kept, not used
 │
 └── topics/                                   # Domain Knowledge & Learning Roadmaps Root
-    ├── outline/                              # Dedicated Master Curriculum Directory
-    │   └── outline.md                        # Master Detailed Topic Outline
     ├── artificial-intelligence/              # Subject: Artificial Intelligence
     ├── science-of-coding/                    # Subject: Science of Coding
     └── system-design/<topic_name>/           # Subject: System Design (e.g. 0.FUNDAMENTALS/)
@@ -63,14 +71,13 @@ AI-Age-Notebook/
 | Path | Type | Owner | Role & Operational Purpose |
 | :--- | :--- | :--- | :--- |
 | `README.md` | File | Agent / User | Single root documentation file providing high-level repository summary. |
-| `index.md` | File | Agent | Master Navigation Catalog table indexing all topics, queries, and versioned notes. |
-| `topics/outline/outline.md` | File | Agent | Dedicated Master Topic Curriculum Outline consolidating all learning tracks. |
-| `architecture/architecture.md` | File | Agent | Detailed system design, subsystem blueprints, data flow diagrams, and lifecycle. |
-| `architecture/folderstructure.md` | File | Agent | Canonical filesystem tree and directory naming conventions (this file). |
-| `engine/engine.md` | File | Agent | Autonomous engine rules: leaf discovery, automated scaffolding, Two-Tier RAG, Playwright, STT. |
-| `rules/universal_rules.md` | File | Agent / User | 22 permanent operational invariants (HITL Git confirmation, rendering audits, logging, live doc pre-read). |
-| `chat/chatLog.md` | File | Agent | Full-fidelity chronological conversation and background action transcript. |
-| `topics/` | Directory | User / Agent | Root container hosting all learning topics and roadmaps. |
+| `AGENTS.md` | File | Agent / User | Instructions shared by every AI agent. |
+| `architecture/architecture.md` | File | Agent | Architecture pictures, data flow and lifecycle. |
+| `architecture/folderstructure.md` | File | Agent | Folder tree and naming conventions (this file). |
+| `docs/scripts/SCRIPTS.md` | File | Agent | What each script does and why. |
+| `rules/universal_rules.md` | File | Agent / User | Rules for every subject. |
+| `chat/chatLog.md` | File | Agent | Chronological log of the conversations. |
+| `topics/` | Directory | User / Agent | Study material, one folder per subject. |
 | `topics/<topic>/outline_<topic>.md` | File | User | Topic manifest specifying which subfolder is the terminal leaf node. |
 | `<last_subfolder>/template/template.md` | File | User / Agent | Houses user custom templates. If defined, the agent structures all outputs according to it. |
 | `<last_subfolder>/Data_Ingestion/Books/` | Directory | Engine | Contains `raw_books/`, `indices/`, and `query_book.py` for deterministic retrieval. |

@@ -4,7 +4,7 @@
 
 ## Current architecture pictures
 
-Draw them again with the scripts in `engine/scripts/architecture_diagrams/`.
+`engine/scripts/watch_architecture.py` redraws a picture when its script in `engine/scripts/architecture_diagrams/` or the script catalog changes. It reports, but does not write, what README.md is missing.
 
 ![Instructions, data ingestion and publishing](architecture%20image/architecture_overview.png)
 
@@ -84,14 +84,13 @@ flowchart TD
 | `rules/` | Operational rules (`universal_rules.md`, `rules-<subject>.md`) |
 | `chat/` | Session history (`chatLog.md`) only |
 | `architecture/` | System architecture models and canonical folder structure |
+| `docs/scripts/` | What each script does |
 | `topics/system-design/0.FUNDAMENTALS/` | Core architecture fundamentals, SDLC, tech stack selection |
 | `topics/system-design/1.LLD/` | Low-level design: Design Patterns, UML Diagramming |
 | `topics/system-design/2.HLD/` | High-level design: System architecture, scaling |
 | `topics/artificial-intelligence/` | Artificial Intelligence study material |
 | `topics/science-of-coding/` | Science of Coding study material |
-| `README.md` | Single root project overview and master output catalog |
-| `index.md` | Master Navigation Catalog indexing all topics, queries, and notes |
-| `outline.md` | Single Master Topic Outline consolidating all curricula |
+| `README.md` | Single root project overview |
 
 
 ![Folder structure](architecture%20image/folder_structure.png)

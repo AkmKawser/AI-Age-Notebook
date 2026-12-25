@@ -1,6 +1,6 @@
 # Scripts
 
-What each of the 594 scripts in this repository does.
+What each of the 595 scripts in this repository does.
 
 - **Part 1** explains the reusable scripts in detail: what each does, why it is done that way, and its limits.
 - **Part 2** lists every other script (one-time jobs and the content of single notes or decks) with one line each.
@@ -80,6 +80,11 @@ Draws every picture from code, so the same shape always looks the same.
 | [`prepare_doc_for_sync.py`](../../engine/scripts/prepare_doc_for_sync.py) | Turns Mermaid blocks in Markdown into sharp SVG and 4K PNG files. | Google Docs cannot show Mermaid, and vector sources stay sharp. | - |
 | [`gdocs_notes/build_step_by_step_diagrams.py`](../../engine/scripts/gdocs_notes/build_step_by_step_diagrams.py) | Draws the diagrams of the Step by Step Understanding series. | Every diagram can be redrawn after a style change. | Holds the content of one series. |
 | [`gdocs_notes/claude_icon_tiles.py`](../../engine/scripts/gdocs_notes/claude_icon_tiles.py) | Draws icon-tile diagrams with step numbers and arrows. | One set of helpers keeps spacing and colour consistent. | - |
+| [`architecture_diagrams/architecture_overview.py`](../../engine/scripts/architecture_diagrams/architecture_overview.py) | Draws the architecture overview picture. | The picture comes from code, so it can be redrawn after any change. | - |
+| [`architecture_diagrams/folder_structure.py`](../../engine/scripts/architecture_diagrams/folder_structure.py) | Draws the folder structure picture. | The picture comes from code, so it can be redrawn after any change. | - |
+| [`architecture_diagrams/rule_categories.py`](../../engine/scripts/architecture_diagrams/rule_categories.py) | Draws the rule categories picture. | The picture comes from code, so it can be redrawn after any change. | - |
+| [`architecture_diagrams/script_categories.py`](../../engine/scripts/architecture_diagrams/script_categories.py) | Draws the script picture, with counts read from the catalog. | The picture comes from code, so it can be redrawn after any change. | - |
+| [`architecture_diagrams/copyright_mark.py`](../../engine/scripts/architecture_diagrams/copyright_mark.py) | Puts the copyright mark on the pictures. | The picture comes from code, so it can be redrawn after any change. | - |
 | [`gdocs_notes/svg_helpers.py`](../../engine/scripts/gdocs_notes/svg_helpers.py) | Small helpers for cards, arrows and icons in SVG. | Shared, so scripts do not each repeat the same SVG. | - |
 
 ### Slides
@@ -102,6 +107,7 @@ Changes documents that are already published.
 | Script | What it does | Why this way | Limit |
 |---|---|---|---|
 | [`gdocs_notes/enforce_rule45_media.py`](../../engine/scripts/gdocs_notes/enforce_rule45_media.py) | Sets the standard pictures and links of rules 45 and 60 across the Master Index. | One batch edit instead of many single edits. | Fixed to one document; needs the `gdocs` tool. |
+| [`gdocs_notes/PatternFormatter.gs`](../../engine/scripts/gdocs_notes/PatternFormatter.gs) | Google Apps Script that formats a document from inside Google Docs. | Formats in place, with no re-pasting or image re-upload. | Pasted into each document by hand. |
 | [`gdocs_notes/replace_claude_relationship_graphs.py`](../../engine/scripts/gdocs_notes/replace_claude_relationship_graphs.py) | Redraws the relationship diagrams and replaces the old images. | Draws and replaces in one run. | Fixed to one document; needs the `gdocs` tool. |
 | [`gdocs_notes/sync_written_to_outline_tabs.py`](../../engine/scripts/gdocs_notes/sync_written_to_outline_tabs.py) | Links written topics in the outline tabs to their headings. | Finds each heading address by itself, so links are not copied by hand. | Fixed to one document; needs the `gdocs` tool. |
 
@@ -127,6 +133,7 @@ Runs in the background and keeps the repository and the agents in step.
 | [`watch_universal_rules.py`](../../engine/scripts/watch_universal_rules.py) | Commits and pushes the rules files and the chat log when they change. | Touches only those files, and never force-pushes. | - |
 | [`watch_github_autopush.py`](../../engine/scripts/watch_github_autopush.py) | Commits, rebases and pushes every other change. | No agent has to remember to sync. | It commits whatever is in the folder, so keep private files out. |
 | [`watch_agent_activity.py`](../../engine/scripts/watch_agent_activity.py) | Records what each AI agent changes and tells the others. | Agents read a short feed instead of re-reading the repository. | - |
+| [`watch_architecture.py`](../../engine/scripts/watch_architecture.py) | Redraws the architecture pictures when their inputs change, and flags what the README is missing. | Only changed pictures are redrawn, at no token cost. | It does not write README text; an agent does. |
 | [`watch_diagram_store.py`](../../engine/scripts/watch_diagram_store.py) | Stores every icon, shape and diagram that was drawn. | Old drawings are found and reused rather than redrawn. | - |
 | [`suggest_commit_msg.py`](../../engine/scripts/suggest_commit_msg.py) | Writes a readable commit message from what changed. | No tokens are spent wording commits. | - |
 
@@ -721,23 +728,12 @@ These did one job once, or hold the content of one note or deck. They are kept f
 | [`gdocs_notes/networking/find_photos.py`](../../engine/scripts/gdocs_notes/networking/find_photos.py) | Finds real photos on Wikimedia Commons with their credit lines (Rule 111). |
 | [`vectorize_book_images.py`](../../engine/scripts/vectorize_book_images.py) | Extracts and converts all images from '[BEST] UML Diagramming.pdf' |
 
-### Watchers and repo tools: one-time or single use (2)
+### Watchers and repo tools: one-time or single use (3)
 
 | Script | Purpose |
 |---|---|
 | [`scaffold_engine.py`](../../engine/scripts/scaffold_engine.py) | Automated Query Subfolder Creator & Real-Time Directory Watcher |
 | [`watch_chatlog.py`](../../engine/scripts/watch_chatlog.py) | Watcher for chat/chatLog.md. |
-
-## Not yet in the catalog
-
-| Script | Purpose |
-|---|---|
-| [`architecture_diagrams/architecture_overview.py`](../../engine/scripts/architecture_diagrams/architecture_overview.py) | Draws the architecture overview picture. |
-| [`architecture_diagrams/copyright_mark.py`](../../engine/scripts/architecture_diagrams/copyright_mark.py) | Adds the copyright mark to every architecture picture. |
-| [`architecture_diagrams/folder_structure.py`](../../engine/scripts/architecture_diagrams/folder_structure.py) | Draws the folder structure picture. |
-| [`architecture_diagrams/rule_categories.py`](../../engine/scripts/architecture_diagrams/rule_categories.py) | Draws the rule categories picture. |
-| [`architecture_diagrams/script_categories.py`](../../engine/scripts/architecture_diagrams/script_categories.py) | Draws the script categories picture. |
-| [`finish_folder_rename.ps1`](../../engine/scripts/finish_folder_rename.ps1) | Renames the old local folder to AI-Age-Notebook. A one-time job. |
-| [`gdocs_notes/PatternFormatter.gs`](../../engine/scripts/gdocs_notes/PatternFormatter.gs) | Google Apps Script that formats a document in place, from inside Google Docs, without pasting it again. |
+| [`finish_folder_rename.ps1`](../../engine/scripts/finish_folder_rename.ps1) | Renamed the old local folder to AI-Age-Notebook. |
 
 Descriptions for scripts that have none of their own were worked out from their names and code.
