@@ -26,7 +26,7 @@ from alex_xu_diagrams import (
     wrap_svg,
 )
 
-OUT_DIR = Path(r"C:\Users\USER\Documents\.MYGITHUB\System-Design\engine\scripts\cache\alex_xu_diagrams")
+OUT_DIR = Path(r"C:\Users\USER\Documents\.MYGITHUB\AI-Age-Notebook\engine\scripts\cache\alex_xu_diagrams")
 
 
 def fig_1_1_single_server():

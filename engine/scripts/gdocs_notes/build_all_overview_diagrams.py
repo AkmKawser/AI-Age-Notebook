@@ -12,7 +12,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from alex_xu_diagrams import COLORS, arrow, render_alex_xu_specs, service_box, tier_box, wrap_svg
 
-OUT_DIR = Path(r"C:\Users\USER\Documents\.MYGITHUB\System-Design\engine\scripts\cache\alex_xu_diagrams")
+OUT_DIR = Path(r"C:\Users\USER\Documents\.MYGITHUB\AI-Age-Notebook\engine\scripts\cache\alex_xu_diagrams")
 
 BLUE_FILL, BLUE_STROKE = "#EFF6FF", COLORS["db_stroke"]
 TEAL_FILL, TEAL_STROKE = COLORS["user_fill"], COLORS["user_stroke"]

@@ -24,7 +24,7 @@ from alex_xu_diagrams import (
 )
 
 OUT_DIR = Path(
-    r"C:\Users\USER\Documents\.MYGITHUB\System-Design\engine\scripts\cache\alex_xu_diagrams"
+    r"C:\Users\USER\Documents\.MYGITHUB\AI-Age-Notebook\engine\scripts\cache\alex_xu_diagrams"
 )
 
 

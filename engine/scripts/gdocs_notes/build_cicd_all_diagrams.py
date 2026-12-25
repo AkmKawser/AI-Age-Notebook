@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 SCRIPTS_DIR = Path(r"C:\Users\USER\.gemini\antigravity\brain\c3475fc9-8fb8-4c9f-a99d-17dd5554654a").parents[0]  # unused
-SYS_SCRIPTS = Path(r"C:\Users\USER\Documents\.MYGITHUB\System-Design\engine\scripts")
+SYS_SCRIPTS = Path(r"C:\Users\USER\Documents\.MYGITHUB\AI-Age-Notebook\engine\scripts")
 if str(SYS_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SYS_SCRIPTS))
 

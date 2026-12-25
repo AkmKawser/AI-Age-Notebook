@@ -10,7 +10,7 @@ import sys
 import time
 from pathlib import Path
 
-SCRIPTS_DIR = Path(r"C:\Users\USER\Documents\.MYGITHUB\System-Design\engine\scripts")
+SCRIPTS_DIR = Path(r"C:\Users\USER\Documents\.MYGITHUB\AI-Age-Notebook\engine\scripts")
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 

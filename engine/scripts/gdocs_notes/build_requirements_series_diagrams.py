@@ -13,7 +13,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-SYS_SCRIPTS = Path(r"C:\Users\USER\Documents\.MYGITHUB\System-Design\engine\scripts")
+SYS_SCRIPTS = Path(r"C:\Users\USER\Documents\.MYGITHUB\AI-Age-Notebook\engine\scripts")
 if str(SYS_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SYS_SCRIPTS))
 
