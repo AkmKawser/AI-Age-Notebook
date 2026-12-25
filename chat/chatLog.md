@@ -6928,3 +6928,7 @@ This file records the chronological session log of all user requests, architectu
 - User (in Bengali): source links are split the same way: Source Links/System Design, /Artificial Intelligence, /Coding.
 - Claude: updated Rule 127. No Drive folder created.
 - User: a dash, not a slash. Names are now Source Links - <Subject>.
+
+### 2026-12-25 (Claude): CLAUDE.md imports AGENTS.md
+- User: implement task 1 first.
+- Claude: added the @AGENTS.md line to CLAUDE.md.

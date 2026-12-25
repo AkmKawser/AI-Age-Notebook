@@ -2,6 +2,10 @@
 
 This repository is actively worked on by **both Claude Code and Google Antigravity**. To keep every tool and machine synchronized without conflicts:
 
+Instructions shared with every agent are in AGENTS.md, imported here:
+
+@AGENTS.md
+
 1. **Always Read Universal Rules First**: Follow [`chat/universal_rules.md`](chat/universal_rules.md) as the single source of truth (including Rule 85: always respond in English, and Rule 90: Cloud-First `System Design — Master Outline & Document Directory`).
 2. **Sync Before & After Every Task (Rule 91)**:
    - Before editing any files, ensure the latest remote changes from the other agent are pulled:
