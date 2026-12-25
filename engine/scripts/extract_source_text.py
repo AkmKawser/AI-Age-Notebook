@@ -43,7 +43,7 @@ def read_text(path: Path) -> str:
     if kind == ".pdf":
         from pypdf import PdfReader
         logging.getLogger("pypdf").setLevel(logging.ERROR)
-        return "\n".join(page.extract_text() or "" for page in PdfReader(path).pages)
+        return "\n".join(f"## Page {n}\n{page.extract_text() or ''}" for n, page in enumerate(PdfReader(path).pages, 1))
     from docx import Document
     return "\n".join(p.text for p in Document(str(path)).paragraphs)
 
@@ -85,7 +85,7 @@ def write_outline(cache: Path) -> None:
     lines = []
     for path in sorted((cache / "text").rglob("*.txt")):
         text = path.read_text(encoding="utf-8")
-        heads = [m.strip() for m in re.findall(r"^#{1,4} +(.+)$", text, re.M) if not m.startswith("Slide ")]
+        heads = [m.strip() for m in re.findall(r"^#{1,4} +(.+)$", text, re.M) if not m.startswith(("Slide ", "Page "))]
         lines.append(f"- {path.relative_to(cache / 'text').as_posix()[:-4]} ({len(text.split())} words)")
         lines += [f"    - {h}" for h in heads[:12]]
     (cache / "outline.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
