@@ -40,7 +40,7 @@ The System Design track also aims to turn a project idea, or a system already bu
 |---|---|
 | 1. Give a source | A Google Drive link for a book or course; a link or a file for anything else |
 | 2. Ask first | The agent asks which subject and topic the source belongs to, and waits |
-| 3. Save the link | It goes into the Source Links tab of the outline, so it is never asked for twice |
+| 3. Save the link | It goes into the Source Links tab of the outline, so it is never asked for twice. `add_source_link.py` can add it without an agent |
 | 4. Read and write | The agent reads the source, then writes the note and draws its diagrams |
 | 5. Pass the gate | The note must pass the rules check before it can be published |
 | 6. Publish | The note and its slides go to Google Drive, and the outline links to them |
@@ -68,6 +68,7 @@ AI-Age-Notebook/
 │   └── science-of-coding/
 ├── Ingestion/           The drop-off folder for random files
 ├── architecture/        Architecture documents and pictures
+├── docs/                What each script does
 └── Archived/            Older Markdown notes and projects
 ```
 
@@ -112,11 +113,11 @@ Links are kept on the `Source Links` tab of the [Master Outline](topics/system-d
 
 ![Script categories](architecture/architecture%20image/script_categories.png)
 
-Most scripts build one particular note or slide deck; a smaller core is reused. The full list, with what each one has hard-coded, is in the [script catalog](engine/SCRIPTS_CATALOG.md).
+Most scripts build one particular note or slide deck; a smaller core is reused. The full list, with what each one has hard-coded, is in the [script catalog](engine/SCRIPTS_CATALOG.md). What each script does is in [docs/scripts/SCRIPTS.md](docs/scripts/SCRIPTS.md).
 
 ## Watchers and sync
 
-On Windows, one command starts all six background watchers:
+On Windows, one command starts all seven background watchers:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File engine\scripts\start_watchers.ps1
@@ -130,6 +131,7 @@ powershell -ExecutionPolicy Bypass -File engine\scripts\start_watchers.ps1
 | `watch_diagram_store.py` | Keeps the store of diagram designs and icons |
 | `watch_diagram_overlap.py` | Checks diagrams for overlaps |
 | `watch_agent_activity.py` | Records what each agent changes |
+| `watch_architecture.py` | Redraws the architecture pictures and flags what this README is missing |
 
 ## Working with several agents
 

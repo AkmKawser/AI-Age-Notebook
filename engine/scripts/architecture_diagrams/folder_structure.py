@@ -52,15 +52,18 @@ card(xs[2], 216, P, "gear", "engine/", "code that does the work", [
 card(xs[3], 216, T, "search", "topics/", "study material, by subject", [
     ("system-design/", ""), ("      0.FUNDAMENTALS, 1.LLD, 2.HLD", ""), ("      Master Outline (.docx)", ""),
     ("artificial-intelligence/", ""), ("science-of-coding/", "")])
-line([(400, 582), (1200, 582)])
-for cx in (400, 800, 1200):
+line([(xs[0] + 180, 582), (xs[3] + 180, 582)])
+for cx in [x + 180 for x in xs]:
     line([(cx, 582), (cx, 606)], True)
-card(220, 608, R, "document", "rules/", "what every agent follows", [
+card(xs[0], 608, R, "document", "rules/", "what every agent follows", [
     ("universal_rules.md", ""), ("rules-system_design.md", "")])
-card(620, 608, B, "app", "architecture/", "how the project is built", [
+card(xs[1], 608, B, "app", "architecture/", "how the project is built", [
     ("architecture.md", ""), ("folderstructure.md", ""), ("diagram_style_guide.md", ""), ("architecture image/  (these pictures)", "")])
-card(1020, 608, "#555555", "layers", "Archived/", "old things, kept, not used", [
+card(xs[3], 608, "#555555", "layers", "Archived/", "old things, kept, not used", [
     ("old notes and pictures", ""), ("Database Management System", "")])
+
+card(xs[2], 608, G, "document", "docs/", "explanations", [
+    ("scripts/SCRIPTS.md", ""), ("      what each script does", "")])
 
 async def main():
     async with async_playwright() as p:

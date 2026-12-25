@@ -17,7 +17,8 @@ This repository is actively worked on by **both Claude Code and Google Antigravi
 3. **Background Watchers**:
    - `engine/scripts/watch_universal_rules.py` — syncs `rules/universal_rules.md`, `rules/rules-system_design.md` and `chat/chatLog.md`.
    - `engine/scripts/watch_github_autopush.py` — auto-commits, rebases, and pushes all repository updates to `origin/main` (and pulls every 60s).
-   - At the start of every session, run `engine/scripts/start_watchers.ps1`. It starts all six watchers silently (rules and chat sync, autopush, rules gate, diagram store, diagram check, agent activity) and is safe to run again.
+   - At the start of every session, run `engine/scripts/start_watchers.ps1`. It starts all seven watchers silently (rules and chat sync, autopush, rules gate, diagram store, diagram check, agent activity, architecture) and is safe to run again.
+   - A change to the project's structure, scripts or watchers must show in `architecture/` and `README.md`. `watch_architecture.py` redraws the pictures; update the words yourself when it flags them.
    - After a watcher's own code changes, restart that watcher: a running one keeps the old code.
 
 ## No note without the rules gate (Rule 110)

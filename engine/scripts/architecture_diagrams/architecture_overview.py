@@ -71,7 +71,7 @@ path([(338, 580), (420, 580)])
 for a, b in [(540, 660), (780, 900), (1020, 1140), (1260, 1380)]:
     path([(a, 580), (b, 580)])
 t(1320, 568, "publish", 13)
-node(480, 815, "table", "Source links", "your links + agent's web links", "Master Index table")
+node(480, 815, "table", "Source links", "your links + agent's web links", "Master Index table, add_source_link.py")
 path([(460, 685), (460, 775)]); path([(500, 775), (500, 685)])
 t(445, 735, "save", 12.5, "end"); t(515, 735, "find", 12.5, "start")
 node(740, 815, "disk", "Local index copy", "same table", "topics/system-design/")

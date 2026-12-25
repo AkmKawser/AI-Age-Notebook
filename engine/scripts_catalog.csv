@@ -586,3 +586,11 @@ engine/scripts/gdocs_notes/gdocs_manifest.py,Shared libraries,core,Doc tab ID,20
 engine/scripts/gdocs_notes/note_engine.py,Shared libraries,core,"Doc/folder ID, Doc tab ID",588,
 engine/scripts/subject.py,Shared libraries,core,subject name,34,"Subject settings: what differs between System Design, Artificial Intelligence and Coding notes."
 engine/scripts/gdocs_notes/doc_builder.py,Shared libraries,one-time or single use,,38,
+engine/scripts/architecture_diagrams/architecture_overview.py,Diagrams and pictures,core,,103,Draws the architecture overview picture.
+engine/scripts/architecture_diagrams/copyright_mark.py,Diagrams and pictures,core,,16,Adds the copyright mark to the architecture pictures.
+engine/scripts/architecture_diagrams/folder_structure.py,Diagrams and pictures,core,,73,Draws the folder structure picture.
+engine/scripts/architecture_diagrams/rule_categories.py,Diagrams and pictures,core,,60,Draws the rule categories picture.
+engine/scripts/architecture_diagrams/script_categories.py,Diagrams and pictures,core,,79,"Draws the script categories picture, with counts from the catalog."
+engine/scripts/finish_folder_rename.ps1,Watchers and repo tools,one-time or single use,,48,Renamed the old local folder to AI-Age-Notebook.
+engine/scripts/gdocs_notes/PatternFormatter.gs,Editing existing docs and Drive,core,,179,Google Apps Script that formats a document from inside Google Docs.
+engine/scripts/watch_architecture.py,Watchers and repo tools,core,,145,Redraws the architecture pictures when their inputs change and flags what the README is missing.

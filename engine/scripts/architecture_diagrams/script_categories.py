@@ -1,5 +1,5 @@
 """Draws architecture/architecture image/script_categories.png. Run: python engine/scripts/architecture_diagrams/script_categories.py"""
-import asyncio, sys
+import asyncio, collections, csv, sys
 from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "engine" / "scripts"))
@@ -12,13 +12,17 @@ from playwright.async_api import async_playwright
 
 W, H = 1600, 1000
 s = []
+rows = list(csv.DictReader((REPO / "engine" / "scripts_catalog.csv").open(encoding="utf-8-sig")))
+total = collections.Counter(r["category"] for r in rows)
+cores = collections.Counter(r["category"] for r in rows if r["role"] == "core")
 def t(x, y, text, size=14, anchor="middle", weight=400, color="#111111"):
     s.append(_text(x, y, text, size, color, anchor, weight))
 def path(pts, color="#2F6690"):
     s.append('<path d="M' + " L".join(f"{x},{y}" for x, y in pts) + f'" fill="none" stroke="{color}" stroke-width="1.8"/>')
     (ax, ay), (bx, by) = pts[-2], pts[-1]
     s.append(arrow_head(bx, by, (bx > ax) - (bx < ax), (by > ay) - (by < ay), color))
-def card(x, y, color, kind, title, what, example, allc, core, num=None, w=300):
+def card(x, y, color, kind, title, what, example, category, num=None, w=300):
+    allc, core = total[category], cores[category]
     s.append(tier_box(x, y, w, 230, "", color))
     s.append(icon(kind, x + w / 2, y + 52, 0.85))
     if num: s.append(step_circle(x + 30, y + 30, num))
@@ -29,21 +33,21 @@ def card(x, y, color, kind, title, what, example, allc, core, num=None, w=300):
 
 G, B, P, O, GR = "#1E7B1E", "#2F6690", "#6B4C9A", "#B45309", "#555555"
 s.append(tier_box(20, 20, 1560, 960, "", "#3FB0CE"))
-t(44, 56, "586 scripts in 9 categories", 21, "start", 700)
+t(44, 56, f"{len(rows)} scripts in {len(total)} categories", 21, "start", 700)
 t(1556, 56, "core = reused again and again  |  NEW = now works for System Design, AI and Coding", 14, "end", color=GR)
 
 # row 1: the path of a note
 t(44, 92, "The path of a note", 16, "start", 700, B)
-card(44, 110, G, "disk", "1. Sources", "Takes in your material", "route_books.py", 8, 3)
-card(444, 110, B, "document", "2. Note creation", "Writes the note", "note_md.py, full_lib.py", 86, 7)
-card(844, 110, B, "app", "3. Diagrams, pictures", "Draws the figures", "alex_xu_diagrams.py", 70, 7)
-card(1244, 110, P, "app", "4. Slides", "Makes animated decks", "note_deck.py, slide_lib.py", 313, 6, w=312)
+card(44, 110, G, "disk", "1. Sources", "Takes in your material", "add_source_link.py, route_books.py", "Sources and ingestion")
+card(444, 110, B, "document", "2. Note creation", "Writes the note", "note_md.py, full_lib.py", "Note creation")
+card(844, 110, B, "app", "3. Diagrams, pictures", "Draws the figures", "alex_xu_diagrams.py", "Diagrams and pictures")
+card(1244, 110, P, "app", "4. Slides", "Makes animated decks", "note_deck.py, slide_lib.py", "Slides", w=312)
 for a, b in [(344, 444), (744, 844), (1144, 1244)]:
     path([(a, 225), (b, 225)])
 # row 2
-card(1244, 410, G, "ok", "5. Checking", "Must pass before publishing", "watch_rules_gate.py", 24, 11, w=312)
-card(844, 410, O, "layers", "6. Publishing", "Puts a note into Google Docs", "publish_*.py, setup_*.py", 13, 0)
-card(444, 410, O, "document", "7. Editing docs, Drive", "Fixes and reorders old docs", "update_*.py, fix_*.py", 60, 3)
+card(1244, 410, G, "ok", "5. Checking", "Must pass before publishing", "watch_rules_gate.py", "Checking", w=312)
+card(844, 410, O, "layers", "6. Publishing", "Puts a note into Google Docs", "publish_*.py, setup_*.py", "Publishing to Google")
+card(444, 410, O, "document", "7. Editing docs, Drive", "Fixes and reorders old docs", "update_*.py, fix_*.py", "Editing existing docs and Drive")
 path([(1400, 340), (1400, 410)])
 path([(1244, 525), (1144, 525)])
 path([(844, 525), (744, 525)])
@@ -65,8 +69,8 @@ t(235, 836, "NEW: subject settings", 18, weight=700, color="#C2410C")
 t(235, 862, "engine/subjects/", 14)
 t(235, 884, "System Design, AI, Coding", 12.5, color="#555555")
 t(235, 926, "one file for each subject", 15, weight=700)
-card(444, 722, GR, "gear", "8. Watchers, repo tools", "Sync and background checks", "watch_github_autopush.py", 8, 6)
-card(844, 722, GR, "table", "9. Shared libraries", "Code the others use", "subject.py, note_engine.py", 4, 3)
+card(444, 722, GR, "gear", "8. Watchers, repo tools", "Sync and background checks", "watch_github_autopush.py", "Watchers and repo tools")
+card(844, 722, GR, "table", "9. Shared libraries", "Code the others use", "subject.py, note_engine.py", "Shared libraries")
 
 async def main():
     async with async_playwright() as p:
