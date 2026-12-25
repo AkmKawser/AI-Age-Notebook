@@ -46,6 +46,8 @@ One exception: the Google Apps Script file is `PatternFormatter.gs`, following A
 | Folder overview | `0.0 <Folder name> - Overview` |
 | Case study folder | `Case Study N - <Name>` |
 | Project folder | `Project N - <Name>` |
+| Master Index | `Master Index - <Subject>` |
+| Master Index tabs | `Master Outline & Document Directory`, `Source Links`, `Case Studies` or `Problems` |
 
 ## Books (`Data_Ingestion/Books/`)
 

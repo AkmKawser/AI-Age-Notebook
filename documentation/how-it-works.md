@@ -18,7 +18,7 @@ Courses and books in detail: [courses-and-books.md](courses-and-books.md).
 | Sources you drop in | `Ingestion/Random/` | Random files; Git ignores them |
 | Text copies | `.ai-age-notebook/sources/` in your user folder | Searchable text of courses and books, outside the repository |
 | Notes and slides | Google Drive, folder `The Notebook` | The finished work, one folder per note |
-| Master Index | Google Docs, one per subject | Every topic, its status, and the `Source Links` table |
+| Master Index | Google Docs, one per subject | Three tabs: the master outline, `Source Links`, and `Case Studies` or `Problems` ([details](master-index.md)) |
 
 ## One task from start to finish
 

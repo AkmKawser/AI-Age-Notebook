@@ -1,6 +1,6 @@
 # Master Index format
 
-The house style for every tab of a Master Index. Read this before adding or changing anything in one, and apply all of it. To change the style, show the change first and wait for approval.
+The house style for every tab of a Master Index. Read this before adding or changing anything in one, and apply all of it. What each tab is for is in [master-index.md](master-index.md). To change the style, show the change first and wait for approval.
 
 Set on 2026-12-25, taken from the outline and `Source Links` tabs.
 

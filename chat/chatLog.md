@@ -7151,3 +7151,9 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **User:** "Apply all" (format matching plus the six changes), then: store the formatting in an MD file and always apply it.
 
 **Agent:** Rebuilt the `Case Studies` tab as one grouped table (30 rows: 3 done, 1 paused, 26 planned) in the outline tab's style. Removed the old `Case Studies (case study series)` section from the outline tab. Added `documentation/index-format.md`, pointed to it from Rule 127 and Rule 131, linked it in the README, and updated the local `.docx` copy. Checked the pages in a PDF export.
+
+## 2026-12-25 - Master Index tabs documented
+
+**User:** Document the architecture of the master outline and document directory: what it can contain (master outline, source links, case studies, called problems for coding), and add these tabs whenever a new one is built.
+
+**Agent:** Added `documentation/master-index.md` with the objective of each tab and the steps for a new Master Index, added the three-tab rule to Rule 127, and updated `architecture/architecture.md`, `architecture/filenaming.md`, `documentation/how-it-works.md` and `README.md`. No Google Doc was changed or created.

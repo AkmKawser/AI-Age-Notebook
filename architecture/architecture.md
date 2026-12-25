@@ -14,6 +14,17 @@
 
 ![Rule categories](architecture%20image/rule_categories.png)
 
+## Master Index
+
+Each subject has one Master Index with three tabs: the master outline, the source links, and the case studies (System Design) or problems (Coding). Their objectives and how a new one is created: [documentation/master-index.md](../documentation/master-index.md).
+
+```mermaid
+flowchart LR
+    MI["Master Index - Subject"] --> O["Master Outline & Document Directory"]
+    MI --> S["Source Links"]
+    MI --> C["Case Studies / Problems"]
+```
+
 ## 1. Big Picture: Engine and Topics
 
 `engine/` is the shared computational core. Every LLD and HLD topic follows its operational rules, templates, scripts, and logs.

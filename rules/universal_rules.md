@@ -1670,6 +1670,7 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 7. **Care**: duplicates go to `.trash` first (Rule 112). Never move or delete what the user made without asking.
 8. **Old HLD notes** that sit directly in `2. HLD` are moved into their own folders only when the user asks.
 9. **Index format** (added 2026-12-25, set by the user): before adding or changing anything in a Master Index, read [`documentation/index-format.md`](../documentation/index-format.md) and apply all of it.
+10. **Index tabs** (added 2026-12-25, set by the user): every Master Index has three tabs, `Master Outline & Document Directory`, `Source Links`, and `Case Studies` (System Design) or `Problems` (Coding); for another subject, ask for the third name. A new Master Index is created with all three in the same turn, as set in [`documentation/master-index.md`](../documentation/master-index.md).
 - **Not decided yet**: the folder names for Artificial Intelligence and Coding inside `The Notebook`. Ask before creating them.
 - **Source links (updated 2026-12-25, set by the user)**: there is no `Source Links` folder or list; links go in the table on the Master Index's `Source Links` tab (Rule 128).
 - **Replaces**: where a doc sits under Rule 96, and the folder names and order under Rule 99. Rules 97, 125 and 126 stay.

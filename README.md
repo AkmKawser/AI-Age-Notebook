@@ -101,7 +101,7 @@ The other types are `catalog`, `case-study`, `project`, `overview`, `step` and `
 
 ![How a course or a PDF book becomes a note](architecture/architecture%20image/courses_and_books.png)
 
-How courses and books are read: [documentation/courses-and-books.md](documentation/courses-and-books.md). How the whole project works: [documentation/how-it-works.md](documentation/how-it-works.md). The style of the Master Index: [documentation/index-format.md](documentation/index-format.md).
+How courses and books are read: [documentation/courses-and-books.md](documentation/courses-and-books.md). How the whole project works: [documentation/how-it-works.md](documentation/how-it-works.md). The tabs of the Master Index: [documentation/master-index.md](documentation/master-index.md), and their style: [documentation/index-format.md](documentation/index-format.md).
 
 | Source | How it is shared |
 |---|---|
