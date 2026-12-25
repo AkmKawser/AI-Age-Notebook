@@ -17,6 +17,9 @@ from slide_lib import (ACCENT, BG, CENTER, DIM, GOOD, INK, LAYER, LEFT, LINE, MO
                        TEXT, WARN, Deck)
 import scenes
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+import subject  # noqa: E402
+
 PHOTOS = Path.home() / ".system-design-photos"
 STEPS = ["The concept in detail", "Real-life analogy", "Before you start: the basics", "The idea, precisely",
          "Building it up from zero", "Where it fits in system design", "The parts", "How it works",
@@ -30,7 +33,7 @@ def parse(path: Path):
     meta, steps, i = {}, [], 0
     while i < len(lines):
         ln = lines[i]
-        if ln.startswith(("TITLE:", "SUB:", "TYPE:")):
+        if ln.startswith(("TITLE:", "SUB:", "TYPE:", "SUBJECT:")):
             key, value = ln.split(":", 1)
             meta[key] = value.strip()
         elif ln.startswith("## "):
@@ -321,12 +324,13 @@ def build(note: Path, out: Path):
     meta, steps = parse(note)
     d = Deck()
     title = meta["TITLE"]
+    step_names = subject.heads(STEPS, meta.get("SUBJECT"))
     d.new(title, bg=BG, holder=(0.9, 2.0, 11.5, 2.0), size=44)
     d.text(0.9, 1.3, 11.5, 0.5, "ANIMATED LECTURE  |  Press Next to move one step", 16, ACCENT, True)
     d.text(0.9, 4.2, 11.5, 1.0, meta["SUB"], 20, MUTED)
     for k in range(4):
         d.new("The route we will take")
-        for i, name in enumerate(STEPS[:len(steps)]):
+        for i, name in enumerate(step_names[:len(steps)]):
             col, row = divmod(i, 8 if len(steps) > 16 else 6)
             if col <= k:
                 d.box(0.45 + col * 4.17, 1.25 + row * 0.6, 4.05, 0.52, f"{i + 1}. {name}",
@@ -334,7 +338,7 @@ def build(note: Path, out: Path):
         if (k + 1) * 8 >= len(steps):
             break
     for n, blocks in enumerate(steps, 1):
-        name = STEPS[n - 1]
+        name = step_names[n - 1]
         if n == len(steps):
             references(d, [b[1] for b in blocks if b[0] == "p" and b[1].startswith("[")])
             continue

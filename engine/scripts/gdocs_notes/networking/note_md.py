@@ -2,7 +2,7 @@
 
 Usage: python note_md.py <outdir> notes/0.0.2.note [more.note ...]
 
-Format: "TITLE:", "SUB:", then "## N" step markers. One line = one paragraph.
+Format: "TITLE:", "SUB:", optionally "SUBJECT: <key>" (see subject.py), then "## N" step markers. One line = one paragraph.
   |a|b|c|        table rows (first is the header)
   ### Name       sub-heading (one per named part in step 7, Rule 120)
   - item         list item
@@ -33,6 +33,7 @@ PHOTOS = Path.home() / ".system-design-photos"
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1]))
 import full_lib  # noqa: E402
+import subject  # noqa: E402
 import osi_course_figures  # noqa: E402
 import watch_rules_gate as gate  # noqa: E402
 from alex_nodes import badge, column, tier, wrap  # noqa: E402
@@ -190,14 +191,14 @@ def parse(path: Path):
     meta, steps, diagrams, blocks, i = {}, [], {}, None, 0
     while i < len(lines):
         ln = lines[i]
-        if ln.startswith(("TITLE:", "SUB:", "TYPE:")):
+        if ln.startswith(("TITLE:", "SUB:", "TYPE:", "SUBJECT:")):
             k, v = ln.split(":", 1)
             meta[k] = v.strip()
         elif ln.startswith("## "):
             n = int(ln[3:])
             assert n == len(steps) + 1, f"{path.name}: step {n} out of order"
             blocks = []
-            heads = CASE_HEADS if meta.get("TYPE") == "case-study" else HEADS
+            heads = CASE_HEADS if meta.get("TYPE") == "case-study" else subject.heads(HEADS, meta.get("SUBJECT"))
             steps.append((f"{n}. {heads[n - 1]}", blocks))
         elif ln.startswith("### "):
             blocks.append(("h3", ln[4:].strip()))
