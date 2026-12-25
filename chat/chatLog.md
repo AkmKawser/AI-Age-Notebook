@@ -7145,3 +7145,9 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **Actions:** Created the tab (4 done, 29 from the books). Added the three books to `Source Links`. Removed the case study overview row from the outline; the overview document itself could not be trashed by the Drive connector. Added Rule 131 and updated the Rule 127 table.
 
 **Response:** Reported, with the overview document left for the user to delete.
+
+## 2026-12-25 - Case Studies tab rebuilt in the Master Index format
+
+**User:** "Apply all" (format matching plus the six changes), then: store the formatting in an MD file and always apply it.
+
+**Agent:** Rebuilt the `Case Studies` tab as one grouped table (30 rows: 3 done, 1 paused, 26 planned) in the outline tab's style. Removed the old `Case Studies (case study series)` section from the outline tab. Added `documentation/index-format.md`, pointed to it from Rule 127 and Rule 131, linked it in the README, and updated the local `.docx` copy. Checked the pages in a PDF export.
