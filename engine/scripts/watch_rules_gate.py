@@ -32,7 +32,7 @@ STATE, RECEIPTS, READS, LOG = (HOME / n for n in ("state.json", "receipts.json",
 
 # Highest rule number whose effect on this checker has been reviewed (Rule 75).
 # A newer rule blocks every note until a check is added (or judged uncheckable) and this is raised.
-REVIEWED_UP_TO = 131  # 129 (write from the user's sources), 130 (Added On index column) and 131 (case study index tab, no overview) are not checkable from a note file; 127 (Drive layout) and 128 (ask before using a source) are not checkable from a note file; 126 (one Drive folder per note) is where files sit in Drive, not checkable from a file; 124 (which topics get notes) is agent behaviour; 125 decks: deck_errors(); 123 is the index column, checked by check_index_sync.py; 117 is agent behaviour; 118, 120-122 are checked by note_learning.py; 119 by definition_errors()
+REVIEWED_UP_TO = 133  # 132 (plain words) is judged by reading; 133 by section_picture_errors(); 129 (write from the user's sources), 130 (Added On index column) and 131 (case study index tab, no overview) are not checkable from a note file; 127 (Drive layout) and 128 (ask before using a source) are not checkable from a note file; 126 (one Drive folder per note) is where files sit in Drive, not checkable from a file; 124 (which topics get notes) is agent behaviour; 125 decks: deck_errors(); 123 is the index column, checked by check_index_sync.py; 117 is agent behaviour; 118, 120-122 are checked by note_learning.py; 119 by definition_errors()
 
 STEPS_105 = ["problem", "analogy", "basics", "concept in detail", "buildup", "fits", "parts", "cooperate",
              "real-world", "use it", "inside the tools", "code", "testing", "deeper", "name", "3 am",
@@ -98,6 +98,32 @@ def definition_errors(paragraphs: list[str]) -> list[str]:
     return errors
 
 
+def section_picture_errors(doc) -> list[str]:
+    """Rule 133: each section has a drawn diagram and a real photo (a picture with an 'Image credit:' line)."""
+    from docx.oxml.ns import qn
+    from docx.text.paragraph import Paragraph
+
+    found: list[list] = []  # [heading, pictures, photo credits]
+    for block in doc.element.body.iterchildren():
+        if block.tag == qn("w:p"):
+            p = Paragraph(block, doc)
+            if p.style.name == "Heading 2":
+                found.append([p.text.strip(), 0, 0])
+                continue
+            if found:
+                found[-1][2] += p.text.strip().startswith("Image credit:")
+        if found:
+            found[-1][1] += len(block.findall(".//" + qn("wp:inline")))
+    errors = []
+    for title, pictures, photos in found:
+        if re.fullmatch(r"(\d+\.\s*)?References", title):
+            continue
+        missing = [name for name, n in (("a diagram", pictures - photos), ("a real-life photo", photos)) if n < 1]
+        if missing:
+            errors.append(f"Rule 133: section '{title}' needs {' and '.join(missing)}")
+    return errors
+
+
 def check_docx(path: Path, kind: str) -> list[str]:
     from docx import Document
     from docx.oxml.ns import qn
@@ -152,6 +178,9 @@ def check_docx(path: Path, kind: str) -> list[str]:
 
     if kind != "step" and not any(t.startswith(("Image credit:", "No real-world object:")) for t in texts):
         err("Rule 111: add a real photo with an 'Image credit:' line (or a 'No real-world object:' line)")
+
+    if kind in ("concept", "case-study", "catalog", "project"):
+        errors += section_picture_errors(doc)
 
     n = len(images)
     how = sum(t.startswith("How to read Diagram") for t in texts)

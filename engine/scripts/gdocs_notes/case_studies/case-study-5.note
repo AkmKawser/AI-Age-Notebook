@@ -1,102 +1,151 @@
-TITLE: Case Study 5 - Rate Limiter: Keeping One Caller From Taking Everything
-SUB: System Design Interview, Case Study. A limiter for one million requests a second across 50 gateways.
+TITLE: Case Study 5 - Rate Limiter: Stopping One User From Taking Everything
+SUB: System Design Interview, Case Study. From the first idea to one million requests every second.
 TYPE: case-study
 ## 1
-In real life: a rate limiter is software that sits in front of an API (the set of requests that a server accepts from programs) and counts what each caller sends [1].
-Picture a payment company. One customer's script gets stuck in a loop and sends thousands of requests each second.
-Without a limiter, every other customer waits behind that one script. With a limiter, the stuck script gets "too many requests" and everyone else continues as before.
-==A rate limiter refuses the extra request before that request costs the servers behind it anything.== That is, saying no must be much cheaper than doing the work.
-### First sentence to say
-```
-We are building a rate limiter for 100 million API callers.
-The hard part is one shared count, because 50 gateways must agree
-in under 1 ms.
-The one failure we must never allow is the limiter itself
-taking the API down.
-```
-The last line is the intent (the outcome that must not happen). It decides what the design does when a part breaks [2].
-### Questions that fix the scope
-|Ask about|Question|Answer used here|
-|Users|Who calls the API, and how many?|100 million different callers an hour|
-|Main actions|What must work?|Count, allow or refuse, and change a rule|
-|What it protects|Abuse, fairness or money?|Abuse and fairness between customers|
-|Platforms|Where do callers come from?|Web apps, mobile apps and partner scripts|
-|Existing parts|What do we already have?|A load balancer and 50 API gateways|
-|The worst outcome|Is a wrong count or a slow API worse?|A slow or broken API is worse|
-### Three jobs that share one name
-"Rate limiting" covers three jobs. They behave in opposite ways when something breaks, so ask which one is meant [2].
-|Job|What it protects|If the counter store is down|
-|Abuse protection|The service, from scrapers and password guessing|Fail open (let traffic through)|
-|Tenant fairness|Other customers, from one heavy customer|Keep a smaller local limit|
-|Paid quota and billing|Money|Fail closed (refuse until the count can be read)|
-We design the first two, inside the API gateway (the single front door that every request passes through). Exact billing is a different system, fed from a log of usage [2].
-@cols d1 | Without a limiter and with one
-  Without a limiter: one loop sends 5,000 requests; the servers work on all of them; other users wait
-  With a limiter: the same loop sends 5,000 requests; 100 pass and the rest get 429; other users notice nothing
+In real life: a rate limiter is a small piece of software. It sits in front of your computers, like a guard at a door.
+An app on your phone does not do all the work itself. It asks a computer far away, again and again. Each time it asks, that is one request.
+The rate limiter counts these requests. It counts them separately for each person or program that sends them.
+If one of them sends too many in a short time, the limiter says "not now, try again soon" [1].
+### A story to picture it
+A payment company has a website. Many shops connect their own programs to it, to check their payments.
+One night a shop's program has a mistake. It asks the same question again and again, thousands of times every second.
+The company's computers try to answer every one of those questions. So the other shops now wait, and their customers cannot pay.
+With a rate limiter, the company sets a rule: each shop may ask 100 times a minute. The broken program gets its 100 answers. After that it is told to wait, and every other shop keeps working.
+==The limiter says no before the request costs your computers any real work.== For example, saying "not now" takes a tiny moment, but checking a payment takes much longer.
+### Words you need first
+|Word|Plain meaning|Everyday picture|
+|Request|One question or order sent to a computer|One order given to a waiter|
+|Server|A computer that waits for requests and answers them|The kitchen that cooks the orders|
+|Client|The app or program that sends the request|The person who orders|
+|API (the list of requests a server agrees to answer)|What you are allowed to ask for|The menu|
+|API key (a long secret code that shows who is asking)|Tells the server which customer this is|A membership card|
+|Limit|The most requests allowed in a period of time|"Two free refills for each table"|
+|429|The number a server sends back to mean "too many requests"|The waiter saying "please wait"|
+@photo p1 | A queue: what happens when many want the same door
+  rl_queue
+  how: Look at how one crowded entrance makes everyone wait.
+  desc: This is a queue of people at a busy entrance. A server is the same kind of door for requests. First, only a few can be served at one moment. Second, if one person took hundreds of places, everyone behind would wait much longer. Takeaway: a shared door needs a fair rule.
+@cols d1 | The same broken program, without a limiter and with one
+  Without a limiter: the broken program asks 5,000 times; the servers try to answer all of them; other shops wait
+  With a limiter: the broken program asks 5,000 times; 100 are answered and the rest get 429; other shops notice nothing
   how: Compare the two columns line by line.
-  desc: The left column has no limiter. The right column has a limit of 100 a minute. First, the sender behaves the same in both. Second, only the right column protects the other users. Takeaway: the limiter decides who pays for a runaway client, and it should be the client that runs away.
-No real-world object: a rate limiter is software, so this note has drawings and no photograph.
+  desc: Both columns start with the same broken program. On the left nothing stops it. On the right a limit of 100 a minute stops it at the door. First, the broken program behaves the same in both. Second, only the right side protects the other shops. Takeaway: the program with the mistake should be the one that waits, not everyone else.
+### First sentence to say in an interview
+An interview is a talk where you design the system aloud. Begin with three facts: what you are building, the hard part and what must never happen [2].
+```
+We are building a rate limiter for 100 million users and programs.
+The hard part is that 50 front computers must share one count,
+and they must get the answer in under one thousandth of a second.
+The thing that must never happen: the limiter itself
+stops the whole service.
+```
+The last sentence matters most. It decides what your design does when a part breaks [2].
+### Questions that fix the size of the work
+Ask these before you draw anything. The answers below are the ones this note uses.
+|Ask about|Question|Answer used here|
+|Users|Who sends requests, and how many?|100 million different people and programs in one hour|
+|Main jobs|What must work?|Count, allow or refuse, and let an engineer change a rule|
+|What it protects|Against harm, for fairness, or for money?|Against harm, and for fairness between customers|
+|Where requests come from|Which apps?|Websites, phone apps and partner companies' programs|
+|What exists already|Which parts do we have?|A load balancer and 50 gateways (both explained in section 5)|
+|The worst result|Is a wrong count worse, or a stopped service?|A stopped or slow service is worse|
+### Three different jobs with one name
+People say "rate limiting" for three different jobs. Each one acts differently when something breaks, so ask which job is meant [2].
+|Job|What it protects|If the place that keeps the counts is broken|
+|Stop harm|Your service, from people who copy all your data or guess passwords|Let requests through (engineers call this "fail open")|
+|Keep it fair|Small customers, from one very big customer|Use a smaller, rough limit for a while|
+|Charge money|Your income, when customers pay per request|Refuse until the count can be read (called "fail closed")|
+This note designs the first two. Exact billing is a different system that reads the records later [2].
 ## 2
-Agree on two short lists before drawing anything [1]. The first says what the system does. The second says how well it does it.
-### Functional requirements
-- A request is counted against its caller: a user ID, an API key, or the IP address before sign-in.
-- A request over the limit is refused with status 429 (the code for "too many requests") and a retry time [5].
-- An engineer can add or change a rule without a new release, for each plan and endpoint (one address of the API).
-- The system must apply several windows at once, such as a limit each second and a quota each day.
-- The system must be able to try a new rule in shadow mode (it records what it would block, but blocks nothing).
-Out of scope: limiting inside the client app, stopping network floods (the CDN, a worldwide set of front servers, does that), exact invoices and login itself.
-Nice to have: a page where each customer sees how much of the limit is used.
-### Non-functional requirements
-An SLA (service level agreement) is the promise a service makes about itself. Every quality below has a number [2].
-|Quality|Target|Why it matters|
-|Latency (added delay)|Under 1 ms at p99 (99 requests in 100 are faster)|The check runs on every single request|
-|Availability|The API keeps serving if the counter store is down|The limiter must never cause the outage|
-|Consistency (accuracy)|Within a few percent of the configured limit|Enough for abuse protection|
-|Durability|Rules are never lost; counters may lose about a second|A lost count only lets a few extra requests through|
-|Scale|1,000,000 requests a second at peak, 80,000 from one caller|Sizes the store and breaks the simple design|
-|Security and privacy|No API keys or passwords in logs; only signed-in engineers change rules|A rule change can block a customer|
-Exactness and speed pull against each other. An exact count needs every request to wait at one place. ==For abuse protection a slightly wrong count is acceptable, but a slow or unavailable API is not.== That is, we choose speed, and we say so to the interviewer.
+Before drawing, agree on two short lists [1]. The first list says what the system does. The second list says how well it must do it.
+Engineers call the first list the functional requirements (the jobs). They call the second list the non-functional requirements (the quality of the jobs).
+@photo p2 | A speed limit sign: a rule that everyone can read
+  rl_sign
+  how: Read the number on the sign, then think of the same number for requests.
+  desc: A road sign says the most speed that is allowed. A rate limit says the most requests that are allowed. First, the rule is a clear number. Second, the rule can be different on different roads, just as it can be different for different customers. Takeaway: a limit is a number plus the place where it applies.
+### What the system does
+- It knows who sent each request: a signed-in user, an API key, or the network address (the IP address) when nobody has signed in yet.
+- It counts the requests from each of them.
+- It refuses a request over the limit. It answers 429 and says how long to wait [5].
+- It lets an engineer add or change a rule while the system keeps running.
+- It applies more than one rule at once, for example 10 each second and also 1,000 each day.
+- It can try a new rule without blocking anyone. This is called shadow mode (the limiter only writes down who it would have stopped).
+Not part of this design: stopping huge network attacks (a service called a CDN, a worldwide set of front computers, does that), printing exact bills, and signing users in.
+Nice to have later: a page where each customer sees how much of their limit is used.
+### How well it must do it
+An SLA (service level agreement) is the written promise a service makes about its quality. Every quality below has a number [2].
+|Quality|Target|In simple words|
+|Added delay|Under 1 millisecond for 99 of 100 requests (engineers write "p99")|The check must feel like nothing|
+|Always working|The service keeps answering even if the counting part breaks|The guard must never lock the whole building|
+|Accuracy|Within a few percent of the limit|102 instead of 100 is fine for stopping harm|
+|Keeping data|Rules are never lost; counts may lose about one second|A lost count only lets a few extra requests in|
+|Size|1,000,000 requests every second at the busiest time, up to 80,000 of them from one customer|This decides how many computers we need|
+|Safety|No passwords or secret keys in any record; only signed-in engineers change rules|A wrong rule can block a real customer|
+### The one trade you must say aloud
+A perfectly exact count needs every request to wait in one line at one place. That is slow.
+A very fast check must sometimes guess a little.
+==For stopping harm, a slightly wrong count is fine, but a slow or stopped service is not.== So we choose speed, and we tell the interviewer that we chose it.
+@cols d2 | The two lists side by side
+  What it does: know who is asking; count each one; refuse with 429; change rules while running
+  How well it does it: under 1 ms added delay; keeps working when a part breaks; 1,000,000 requests a second
+  how: Read the left list as jobs and the right list as promises.
+  desc: The left column holds the jobs. The right column holds the numbers those jobs must meet. First, a job without a number cannot be tested. Second, the numbers on the right are what force the harder parts of the design. Takeaway: always write both lists before drawing.
 ## 3
-Back-of-the-envelope math means a quick estimate that shows where the design will break. The sizes below are assumptions built on the targets in section 2 [2].
-QPS means queries per second, the number of requests that arrive each second. Assume each caller sends about 260 requests a day.
+Now we do quick, rough arithmetic. The goal is not an exact answer. The goal is to find which part will be too small.
+Engineers call this back-of-the-envelope math (a quick estimate, small enough to write on an envelope). The sizes below are assumptions, taken from the targets in section 2 [2].
+QPS means queries per second: how many requests arrive in one second. Assume each user sends about 260 requests in a day.
 ### The five sums
-|Sum|Calculation|Result|
-|Average QPS|100 million callers × 260 ÷ 86,400 seconds|About 300,000|
-|Peak QPS|300,000 × 3, rounded up|1,000,000|
-|Memory for counters|100 million callers × 100 bytes|10 GB|
-|Bandwidth to the store|1,000,000 × 200 bytes|200 MB a second, about 1.6 gigabits|
-|Machines|1,000,000 ÷ 50,000 to 100,000 updates for each Redis server|10 to 20; we plan 16|
-Redis is a database that keeps its data in memory. Each of the 16 servers is called a shard (one slice of the data on its own server).
-Across 50 gateways, each gateway handles about 20,000 requests a second at peak.
+|Question|Calculation|Answer|
+|How many requests each second, on average?|100 million users × 260 requests ÷ 86,400 seconds in a day|About 300,000|
+|How many at the busiest time?|3 times the average, rounded up|1,000,000|
+|How much memory to keep all the counts?|100 million users × 100 bytes each|10 GB (gigabytes)|
+|How much data moves to the counting computers?|1,000,000 requests × 200 bytes|200 MB (megabytes) a second|
+|How many counting computers?|1,000,000 ÷ 50,000 to 100,000 changes one computer can do each second|10 to 20, so we plan 16|
+We keep the counts in Redis. Redis is a program that holds data in memory (the computer's fast, short-term storage), so it answers very quickly.
+Each of the 16 computers holds only part of the counts. Each part is called a shard (one slice of the data on its own computer).
+We also have 50 front computers, so each one handles about 20,000 requests a second at the busiest time.
+@photo p3 | Rows of real servers in a data centre
+  rl_racks
+  how: Notice that one row holds many computers.
+  desc: A data centre is a building full of computers like these. Our 16 counting computers and 50 front computers would be a few of the machines in such rows. First, a million requests a second is not one giant computer. Second, it is many ordinary computers that share the work. Takeaway: the sums tell you how many machines to put in the rack.
 ### Storage over time
-Counters delete themselves after they go quiet, so they never pile up. Rules are small: 50,000 rules take about 5 MB [2].
-The records that grow are the logs of refused requests. Assume 1 request in 100 is refused and one record takes 200 bytes.
-|Item|Calculation|Result|
-|Refused requests|1% of 300,000|3,000 a second|
-|Log data each day|3,000 × 200 bytes × 86,400 seconds|About 52 GB|
-|Kept for 30 days|52 GB × 30|About 1.6 TB|
-|If kept 5 years|52 GB × 1,825|About 95 TB|
-So keep full records for 30 days and only the totals after that.
-### Reads and writes
-Each check reads a counter and writes it back, so counters are about one read for one write. Rules are the opposite: read on every request, written a few times a day.
-That split gives the design. Counters need a very fast store. Rules can be copied into each gateway's memory.
-==Ten gigabytes fits on one machine, so memory is not the hard part.== That is, the hard parts are one very busy caller, the network trip and distance.
-@flow d2 | From the traffic to the size of the store
-  100M callers > 1M requests a second > 16 database shards > One hot caller is the hard part
+Counts delete themselves when a user goes quiet, so they never pile up. Rules are small: 50,000 rules need only about 5 MB [2].
+What grows is the record (the log) of refused requests. Assume 1 request in 100 is refused and one record needs 200 bytes.
+|Item|Calculation|Answer|
+|Refused requests|1 in 100 of 300,000|3,000 a second|
+|Records each day|3,000 × 200 bytes × 86,400 seconds|About 52 GB|
+|Kept for 30 days|52 GB × 30|About 1.6 TB (terabytes)|
+|Kept for 5 years|52 GB × 1,825 days|About 95 TB|
+So we keep the full records for 30 days. After that we keep only the totals.
+### Reading and changing
+Every check reads one count and then changes it. So for counts, we read once and write once, all day long.
+Rules are different. Every request needs them, but an engineer changes them only a few times a day.
+That difference gives us the design. Counts need a very fast shared place. Rules can be copied into each front computer's own memory.
+==Ten gigabytes fits on one computer, so memory is not the hard part.== The hard parts are one very busy customer, the time to travel across the network, and long distances between countries.
+@flow d3 | From the number of users to the hard part
+  100M users > 1M requests a second > 16 counting computers > One very busy customer is the hard part
   how: Read from left to right.
-  desc: Start from the callers. Turn them into requests each second. Divide by what one store server can do, which gives the shards. Then name the number that splitting cannot fix. Takeaway: the math exists to choose where to go deep.
+  desc: Start with the users. Turn them into requests each second. Divide by what one computer can do, which gives the number of computers. Then name the problem that adding computers cannot solve. Takeaway: the sums exist to show where to spend your interview time.
 ## 4
-### The API the gateway calls
-The limiter runs inside the gateway. So its main API is a function that the gateway calls, not another service on the network [2].
+This section shows what is asked and what is answered, then what is stored.
+### The question the gateway asks
+The gateway is the front door computer that every request passes through. The limiter lives inside it [2].
+So the gateway does not send a message to another service. It runs one function (a named piece of code) called check.
 ```
-check(caller, plan, route, cost) returns
-  allowed        true or false
-  limit          the budget, sent in a header
-  remaining      what is left
-  retryAfterSec  0 when allowed
+check(who, plan, route, cost)
+  who      which user or key is asking
+  plan     free, pro or another customer level
+  route    which request it is, for example "send a payment"
+  cost     how many points this request uses
+
+  it answers:
+  allowed          yes or no
+  limit            the most points allowed
+  remaining        points still left
+  retryAfterSec    seconds to wait (0 when allowed)
 ```
-The word cost is the number of tokens a request takes. A cheap read costs 1, and a heavy report can cost more.
-A refused caller receives this answer.
+The points are called tokens. A simple read costs 1 token. A heavy report can cost more.
+### The answer a refused app gets
 ```
 HTTP/1.1 429 Too Many Requests
 Retry-After: 12
@@ -104,130 +153,173 @@ RateLimit-Limit: 100
 RateLimit-Remaining: 0
 {"error": "rate_limited", "message": "Retry in 12 seconds."}
 ```
-Retry-After is a standard header (a line of extra information sent with an answer) [5]. The RateLimit names are not yet a final standard, so pick one set and keep it [2].
-An engineer manages rules through a small admin API.
+The first line says what went wrong. Retry-After says to wait 12 seconds. The other lines say the limit and what is left.
+Each of those lines is called a header (a small note sent along with an answer). Retry-After is an agreed standard [5]. The RateLimit names are not yet a final standard, so choose one set and keep it [2].
+@seq d4 | An app is refused and told when to come back
+  actors: Your app; Gateway; Counts
+  0>1 request number 101
+  1>2 any tokens left?
+  2>1 no, wait 12 seconds
+  1>0 429, retry after 12
+  how: Read from top to bottom.
+  desc: Your app has used all 100 requests for this minute. It sends one more. The gateway asks the counting part if a token is left, and there is none. First, the real service is never bothered. Second, the app is told how long to wait, so it can stop hammering. Takeaway: a good refusal helps the sender behave.
+### How an engineer changes a rule
+Engineers use a small private set of requests, the admin API (the control panel as code).
 ```
 PUT /admin/rate-limit-rules/pro-post-charges
 {"plan": "pro", "route": "POST:/charges", "key_by": "api_key",
  "capacity": 1000, "refill_per_sec": 100}
+
 GET /admin/rate-limit-rules?after=pro-post-charges
+
 Errors: 400 bad rule, 401 not signed in, 403 not allowed
 ```
-### Decisions hidden in this API
+The first line means "save this rule". The rule says: for pro customers who send payments, hold up to 1,000 tokens, and add 100 new ones every second.
+The GET line means "show me the next rules after this one".
+### Questions hidden inside these requests
 |Question|Decision here|
-|What happens if the client sends it twice?|A retried request spends one more token, which is acceptable. A repeated PUT changes nothing more, because the rule name is in the address|
-|How are long lists returned?|Rules come in pages, with a cursor (a bookmark) after the last name|
-|Does the client wait for the work?|Yes for the check. A new rule reaches the gateways a moment later|
-|Who may call it?|The check runs only inside the gateway. The admin API needs a signed-in engineer and records who changed what|
-### The data
-|Object|Fields|Key|Read and written by|Kept for|
-|Rule|plan, route, capacity, refill_per_sec, mode, on_store_down, version|rule_id|Engineers write; gateways read|Until retired|
-|Counter|tokens left, time of last update|rule_id and caller|The gateway's script|Deleted when quiet|
-|Refusal log|time, rule, hashed caller|time|Gateways write; engineers read|30 days|
-A missing counter means a full budget. So Redis may delete a quiet record, and memory is used only for active callers [2].
-|Need|Store chosen|Reason|
-|Very fast temporary counts|Redis|In memory, with expiry and atomic scripts|
-|Rules with history|A relational database such as PostgreSQL|Small, related records that must not be lost|
-|Refusal records|Object storage (cheap storage for large files)|Written once, read rarely|
+|What if the app sends the same request twice?|It uses one more token, which is acceptable. Saving the same rule twice changes nothing, because the rule's name is in the address|
+|What if there are thousands of rules?|They come in pages, with a bookmark (a "cursor") after the last name|
+|Does the app have to wait?|Yes for the check. A new rule reaches the front computers a moment later|
+|Who may use these?|Only the gateway runs the check. Only a signed-in engineer changes rules, and the system records who changed what|
+### What we store
+|Thing|What it holds|Found by|Who reads and writes it|Kept for|
+|Rule|plan, route, capacity, refill speed, mode, what to do if the counts are broken, version|The rule's name|Engineers write, gateways read|Until removed|
+|Count|tokens left and the time of the last change|The rule and the user|A tiny program in Redis|Deleted when quiet|
+|Refusal record|time, rule, a scrambled form of who asked|Time|Gateways write, engineers read|30 days|
+If there is no count for a user, the user has a full limit. So Redis may delete a quiet user's count, and memory is used only for active users [2].
+|What we need|What we use|Why|
+|Very fast counts that expire|Redis|Keeps data in memory and can run a tiny program on it|
+|Rules that must never be lost|A database (an organised store on disk) such as PostgreSQL|Small, related records, with their history|
+|Old refusal records|Object storage (cheap storage for large files)|Written once and rarely read|
+@photo p4 | A memory chip stick (RAM) from a computer
+  rl_ram
+  how: This is the kind of part that holds the counts.
+  desc: RAM is the fast, short-term memory of a computer. Redis keeps our counts in it. First, reading from RAM is far faster than reading from a disk. Second, RAM forgets when the power goes off, which is why a lost count must be acceptable. Takeaway: fast memory for counts, safe disk for rules.
 ## 5
-Start with the simplest design that works, then walk one write and one read through it [1].
-### The simplest design
-One gateway checks one count in its own memory. That works on a single machine and needs no network trip.
-It breaks with the second gateway. If each counts alone, a caller spread over 50 gateways gets up to 50 times the limit. So all gateways share one count in Redis [2].
-@flow d3 | The simplest shared design
-  Client > API gateway > Redis database > Your service
-  edges: request; one check; allowed
+The architecture is the picture of all the parts and how they talk. Start with the smallest design that works. Then follow one change and one request through it [1].
+### The smallest design
+Use one front computer. It keeps each user's count in its own memory. Nothing travels across the network, so it is very fast.
+It breaks when you add a second front computer. Each one counts alone, so a user who reaches both gets twice the limit.
+With 50 computers, the same user could get up to 50 times the limit. So all of them must share one count, and we keep it in Redis [2].
+We also add a load balancer. It is a part that hands each new request to one of the front computers, so none is overloaded.
+@flow d5 | The smallest shared design
+  Your app > Gateway > Redis database > Your service
+  edges: request; take one token; allowed
   how: Follow the arrows from left to right.
-  desc: The client sends a request to the gateway. The gateway asks Redis whether a token is left. If yes, the request goes on to your service. If no, the gateway answers 429 and the service never sees it. Takeaway: add only the shared count, because that is the one thing one machine cannot do alone.
-### Choosing the algorithm
-An algorithm is a fixed set of steps. There are five common ones for counting requests [1].
-|Algorithm|How it works|Weak point|
-|Fixed window counter|One count for each clock minute|Twice the limit can pass at the minute edge|
-|Sliding window log|Stores the time of every request|Memory grows with traffic|
-|Sliding window counter|Weighs last minute's count and this minute's count|An estimate, not exact|
-|Leaking bucket|A queue drains at a fixed speed|Real users wait in line|
-|Token bucket|A bucket refills with tokens, one per request|Two settings to tune|
-We choose the token bucket. Each caller has a capacity (the largest burst) and a refill rate (the steady speed). Stripe and Amazon use it [1].
-==A token bucket allows a short burst and still holds the average rate over time.== That is, a page that fires 15 requests at once works, and a scraper is still stopped.
-Choose the sliding window counter instead if a burst must not happen at all. Cloudflare measured it as very accurate [3].
-The refill is not done by a timer. It is calculated when a request arrives. A bucket holds 40 tokens and refills 10 a second; 400 ms later it has earned 4 more [2].
-### Write one rule
-@flow d4 | A rule travels from the engineer to the gateway
-  Admin API > PostgreSQL database > Publish a change > Gateway memory
-  edges: save the rule; new version; load it
+  desc: The app sends a request to the gateway. The gateway asks Redis whether a token is left. If yes, the request continues to your service. If no, the gateway answers 429 and the service never sees it. Takeaway: we add only a shared count, because that is the one thing one computer cannot do alone.
+### Choosing how to count
+An algorithm (a fixed set of steps) decides how to count. There are five common ones [1].
+|Algorithm|In simple words|Weak point|
+|Fixed window counter|Count for each clock minute, then start again|At the change of the minute, twice the limit can pass|
+|Sliding window log|Remember the time of every single request|Uses a lot of memory|
+|Sliding window counter|Mix last minute's count with this minute's count|It is an estimate|
+|Leaking bucket|Requests wait in a line that moves at a fixed speed|Honest users have to wait|
+|Token bucket|Each request takes a token from a bucket that slowly refills|Two numbers to choose|
+We choose the token bucket. Picture a bucket of coins for each user.
+Every request takes one coin. New coins drop in at a steady speed. The bucket can hold only so many.
+The bucket's size is the capacity (the most requests in one burst). The speed of new coins is the refill rate (the steady speed allowed). Stripe and Amazon use this method [1].
+==A token bucket allows a short burst and still keeps the average speed under control.== For example, a web page that asks for 15 things at once still works, but a program that copies all your data is stopped.
+If a burst must never happen, choose the sliding window counter instead. Cloudflare measured it as very accurate [3].
+No clock keeps adding coins. When a request arrives, we work out how many coins should have arrived since last time.
+For example, the bucket holds 40 tokens and gains 10 a second. After 400 milliseconds (less than half a second) it has gained 4 [2].
+@photo p5 | A bucket filling drop by drop
+  rl_bucket
+  how: Think of each drop as one new token.
+  desc: This bucket collects drops slowly from a tree. A token bucket gains tokens slowly in the same way. First, a full bucket cannot take more, just like a full limit. Second, you can pour out a lot at once, but it fills back only drop by drop. Takeaway: a burst is allowed, the average is not broken.
+### Changing one rule
+@flow d6 | A rule travels from the engineer to the front computers
+  Admin API > PostgreSQL database > Change message > Gateway memory
+  edges: save the rule; tell everyone; load it
   how: Follow the arrows from left to right.
-  desc: An engineer saves a rule. The database stores it with a new version number. A message tells the gateways, and each loads the rule into memory. First, no request ever reads the database. Takeaway: rules travel to the gateways, so requests do not travel to the rules.
-### Read it on one request
-@seq d5 | One request from the client to the answer
-  actors: Client; Gateway; Redis database; Service
+  desc: An engineer saves a rule. The database keeps it with a new version number. A short message tells every gateway that something changed, and each one loads the new rule into its own memory. First, no user request ever reads the database. Takeaway: rules travel to the gateways, so requests never wait for the database.
+### Following one request
+@seq d7 | One allowed request from start to finish
+  actors: Your app; Gateway; Redis database; Your service
   0>1 request with API key
-  1>2 run the bucket script
+  1>2 take one token
   2>1 allowed, 42 left
-  1>3 forward the request
-  3>1 response
-  1>0 response and limit headers
+  1>3 pass the request on
+  3>1 the answer
+  1>0 answer and limit notes
   how: Read from top to bottom.
-  desc: The client sends a request. The gateway asks Redis to run the script. Redis answers in one trip. The gateway forwards the request and adds the limit headers to the answer. First, a refused request stops after step 3 and gets 429. Takeaway: one extra trip, and only to memory.
-### The journey and the owners
-- While the check runs, the caller sees nothing different, because it adds under 1 ms.
-- If the limit is used up, the caller sees 429 with a retry time and can safely try again.
-- If Redis fails, the caller keeps getting answers, and the gateway counts alone for a while.
-- The rule service owns the rules, and no other service changes them. The gateway owns the counters.
+  desc: The app sends a request with its key. The gateway asks Redis to take a token, and Redis answers in one trip. The gateway passes the request to your service and adds the limit notes to the answer. First, a refused request stops after the third step. Takeaway: the check costs one extra trip, and only to memory.
+### What the user notices, and who owns what
+- While the check runs, the user notices nothing, because it adds under 1 millisecond.
+- When the limit is used up, the user sees "too many requests" with a time to wait, and can safely try again later.
+- When Redis breaks, the user still gets answers, and each gateway counts on its own for a while.
+- One team owns the rules, and no other service changes them. The gateway owns the counts.
 ### The parts and why each is there
-|Part|Which requirement needs it|
-|Load balancer|Spreads 1,000,000 requests a second over the gateways|
-|50 API gateways|Identify the caller and run the check before any service works|
-|Redis with 16 shards|One shared count, with 100 million callers|
-|Admin API and PostgreSQL|Change rules without a release|
-|Change messages|A new rule reaches every gateway quickly|
-|Metrics and alerts|Nobody else can see that the limiter stopped limiting|
-@limiter d6 | The whole rate limiter in one picture
+|Part|In simple words|Which need it meets|
+|Load balancer|Shares the requests between the front computers|1,000,000 requests a second|
+|50 API gateways|The front doors: they see who is asking and run the check|Stop bad requests before any real work|
+|Redis with 16 shards|16 computers that keep the shared counts in memory|One count for 100 million users|
+|Admin API and PostgreSQL|The control panel and the safe store for rules|Change rules while running|
+|Change messages|A quick note sent to every gateway|New rules arrive fast|
+|Metrics and alerts|Numbers and alarms about how the limiter behaves|Know when the limiter stops limiting|
+@limiter d8 | The whole rate limiter in one picture
   how: Follow the numbers 1 to 4 for a request. The red line is a refusal. The dashed lines carry rules and measurements.
-  desc: A request goes from the client to the load balancer (step 1) and on to one of 50 gateways (step 2). The gateway takes one token from the shared counter in Redis (step 3). If a token is left, the request reaches your services (step 4). If none is left, the client gets 429 and the services never see it. Along the bottom, an engineer saves a rule through the admin API, PostgreSQL keeps it, and a change message carries it into each gateway's memory. Takeaway: the request path touches only memory, and rules travel to the gateways ahead of time.
+  desc: An app's request goes to the load balancer (step 1) and on to one of 50 gateways (step 2). The gateway takes one token from the shared count in Redis (step 3). If a token is left, the request reaches your services (step 4). If none is left, the app gets 429 and your services never see it. Along the bottom, an engineer saves a rule through the admin API, PostgreSQL keeps it, and a change message carries it into each gateway's memory. Takeaway: a request only touches memory, and rules arrive ahead of time.
+@photo p6 | Server computers in a rack
+  rl_server
+  how: Each flat box is one computer.
+  desc: These are servers mounted one above another. Our gateways and Redis computers are machines like these. First, each box does one job from the diagram. Second, when one box breaks, the others keep working. Takeaway: every square in the diagram is a real machine or a program on one.
 ## 6
-For each hard problem, say four things: the tension, who pays, the choice and what breaks [2].
-### Hard problem 1: two gateways take the last token
-Two gateways can read "1 token left" at the same moment, and both allow a request. This is a race condition (the result depends on who is faster).
+Now come the hard problems. For each one, say four things: the tension (two wishes that fight), who pays, your choice and what breaks [2].
+### Hard problem 1: two front computers take the last token
+Only 1 token is left. Two gateways look at the same moment, and both see "1 left". Both allow a request. Two requests pass instead of one.
+This is called a race condition (the result depends on who is a little faster).
+@seq d9 | Two gateways grab the last token at the same time
+  actors: Gateway A; Redis database; Gateway B
+  0>1 how many tokens?
+  2>1 how many tokens?
+  1>0 one token
+  1>2 one token
+  0>1 take it
+  2>1 take it
+  how: Read from top to bottom.
+  desc: Both gateways ask before either has taken the token. Redis truthfully tells both "one token". Then both take it. First, each gateway did nothing wrong on its own. Second, the mistake is the gap between looking and taking. Takeaway: looking and taking must happen as one step.
 |Move|Answer|
-|The tension|We want many gateways at once, but they must not spend one token twice|
-|Who pays|Redis pays, because it now does the thinking as well as the storing|
-|The choice|Run the read, refill and take as one Lua script (a small program that Redis runs alone, start to finish) [1] [2]. I would use a plain counter instead if a fixed window were enough|
-|What breaks|A slow script blocks that shard, so the script stays a few lines long and never loops|
-==The read, the refill and the take must happen as one step that nothing can interrupt.== That is, no second gateway can read the count in the middle.
-The script must use the clock of Redis. Gateway clocks differ, and a wrong time gives a wrong refill.
-### Hard problem 2: one caller sends 80,000 requests a second
-One caller's record lives on one shard. Adding shards does not help, because one key cannot be in two places [2].
+|The tension|Many gateways work at once, but one token must not be used twice|
+|Who pays|Redis does more work, because it now thinks as well as stores|
+|The choice|Put "look, refill and take" into one tiny program that Redis runs from start to finish without stopping. It is written in Lua (a small programming language) [1] [2]. For a simple fixed window, a plain counter would be enough|
+|What breaks|A slow tiny program makes that shard wait, so keep it a few lines long, with no repeating loops|
+==Looking, refilling and taking must happen as one step that nothing can interrupt.== That way a second gateway cannot read the old number in the middle.
+The tiny program must use the clock inside Redis. The gateways' clocks differ a little, and a wrong time gives a wrong refill.
+### Hard problem 2: one customer sends 80,000 requests a second
+All of one customer's count lives on one shard. Adding shards does not help, because one count cannot be in two places [2].
 |Move|Answer|
-|The tension|We want one exact count, but one server cannot take every call|
-|Who pays|The limit is exceeded a little, once|
-|The choice|Token leasing: a busy gateway takes 100 tokens at once and hands them out from its own memory. I would check every request if the limit were about money|
-|What breaks|If a gateway dies, its leased tokens are lost, which only refuses a few requests early|
-With leasing, about 80,000 calls a second to Redis become about 800. The overshoot is at most 50 gateways × 100 tokens = 5,000 requests [2].
-Add a blocked list too. When Redis says "wait", the gateway remembers it and refuses without asking again.
-==Leasing trades a small, known overshoot for about 99 percent fewer calls to the store.== That is, it is right for abuse protection and wrong for billing.
-@cols d7 | Without leasing and with leasing
-  Without leasing: every request calls Redis; one shard gets 80K calls a second; that shard saturates
-  With leasing: a gateway takes 100 tokens; most requests stay in memory; about 800 calls a second reach Redis
+|The tension|We want one exact count, but one computer cannot take every question|
+|Who pays|The limit is passed a little, once|
+|The choice|Token leasing: a busy gateway borrows 100 tokens at once and hands them out from its own memory. For money, check every request instead|
+|What breaks|If a gateway dies, its borrowed tokens are lost, so a few requests are refused a little early|
+Without leasing, the shard is asked 80,000 times a second. With batches of 100, it is asked only about 800 times.
+The limit can be passed by at most 50 gateways × 100 tokens = 5,000 requests [2].
+Also keep a blocked list. When Redis says "wait", the gateway remembers it and refuses without asking again.
+==Borrowing tokens in batches gives a small, known extra, and removes about 99 of 100 questions to Redis.== That is fine for stopping harm, and wrong for billing money.
+@cols d10 | Without leasing and with leasing
+  Without leasing: every request asks Redis; one computer gets 80,000 questions a second; that computer is overloaded
+  With leasing: a gateway borrows 100 tokens; most requests stay in its memory; about 800 questions a second reach Redis
   how: Compare the two columns line by line.
-  desc: On the left, every request travels to the same shard. On the right, gateways borrow tokens in batches. First, the other callers on that shard stop suffering. Second, the count can be slightly over the limit. Takeaway: borrow in batches when one key is hot.
-### Hard problem 3: the store becomes slow
-A slow store is worse than a dead one. Threads (the workers inside a server) wait, pile up, and soon every request fails [2].
+  desc: On the left, every request travels to the same computer. On the right, gateways borrow tokens in groups. First, other users of that computer stop suffering. Second, the count can be a little over the limit. Takeaway: borrow in groups when one customer is very busy.
+### Hard problem 3: the counting computer becomes slow
+A slow computer is worse than a broken one. Every request waits for it, the waiting piles up, and soon nothing gets answered [2].
 |Move|Answer|
-|The tension|We want every request checked, but waiting for the check can stop the API|
-|Who pays|Protection pays: for a while, some callers get more than their limit|
-|The choice|Time out after 5 ms, stop calling that shard for 15 seconds, and apply a small local limit. For money, I would refuse with status 503 (service unavailable)|
-|What breaks|The limiter may silently stop limiting, so unchecked requests are counted and alerted when they pass 1%|
-Stopping the calls for a while is done by a circuit breaker (a switch in code that stops calls to a failing part).
-==A limiter that fails silently is dangerous, so every unchecked request must be counted and alerted.== That is, "fail open" without an alarm means having no limiter and not knowing it.
+|The tension|We want every request checked, but waiting for the check can stop the whole service|
+|Who pays|Protection pays: for a while some users get more than their limit|
+|The choice|Wait at most 5 milliseconds (a "timeout"). After that, stop asking that shard for 15 seconds, and use a small limit of the gateway's own. For money, refuse with 503 (service not available)|
+|What breaks|The limiter may stop limiting without anyone noticing, so count every unchecked request and raise an alarm above 1 in 100|
+Stopping the questions for a while is done by a circuit breaker (code that switches off calls to a broken part, like a fuse in a house).
+==A limiter that fails silently is dangerous, so every unchecked request must be counted and alarmed.== Letting requests through with no alarm is the same as having no limiter and not knowing it.
 ### Smaller problems to mention
-- Shared addresses: one office or mobile network can share one IP address. Limit signed-in users by user ID or API key [2].
-- Invented keys: check that a key is real before making a counter for it.
-- Password guessing: also count failed logins for each target account, whatever address they come from.
-- Regions: one Redis for the world adds about 75 ms between the US and Europe. Give each region its own counters and a share of the limit, moved toward the traffic every 15 seconds [2].
-- An overloaded database: callers can all be inside their limits and still be too many. Give each tenant (one customer organisation) a guaranteed minimum and share the rest, refusing background work first [2].
-Stripe describes running several kinds of limiter together for this last case [4].
-### The bucket in code
-The short program below shows the refill arithmetic for one server. It is a teaching model, not the distributed version.
+- A whole office can share one network address, so one person could use up everyone's limit. Limit signed-in users by their user number or key instead [2].
+- An attacker can invent thousands of keys. Check that a key is real before making a count for it.
+- To stop password guessing, also count failed sign-ins for each account, whatever address they come from.
+- One Redis for the whole world is far from many users. A trip between the US and Europe adds about 75 milliseconds. Give each region (a group of data centres in one part of the world) its own counts and a share of the limit, and move the shares toward the busy region every 15 seconds [2].
+- Sometimes everyone is inside their limit and the database is still overloaded. Then give each customer a guaranteed small share, and refuse less important work first [2].
+Stripe runs several kinds of limiter together for this last case [4].
+### The bucket in a few lines of code
+The short program below shows the token counting on one computer. It is for learning, not the shared version.
 ```
 # bucket.py
 class Bucket:
@@ -248,78 +340,97 @@ b = Bucket(capacity=3, per_second=1)
 print([b.allow(0.0) for _ in range(4)])  # [True, True, True, False]
 print(b.allow(1.0))                      # True: one token came back
 ```
-Line by line, the bucket starts full. Each call first adds the earned tokens, never above the capacity. Then it either takes one token or refuses.
+The first part fills the bucket. Each time a request comes, the code adds the tokens earned since last time, never above the size. Then it takes one token, or refuses.
+@photo p7 | A circuit breaker: the switch that protects a house
+  rl_breaker
+  how: Think of it as a switch that turns off to stop more damage.
+  desc: A circuit breaker cuts the electricity when something goes wrong. The software version stops sending questions to a slow computer. First, it protects the rest of the house or system. Second, it can be switched back on when the problem is gone. Takeaway: stop calling what is broken, and keep the rest working.
 ## 7
-Raise failures before the interviewer asks. It shows that you have run real systems [2].
-### Failure table
-|What fails|What the user sees|What protects you|
-|One gateway|Nothing; another gateway takes the traffic|Stateless gateways behind the load balancer|
-|A Redis shard|A short pause in exact counting|A replica takes over, losing about a second of counts|
-|A slow Redis|Some callers pass their limit for a while|Timeout, circuit breaker and local limit|
-|A wrong rule|A large customer suddenly gets 429|Shadow mode and a switch to turn the rule off|
-|A retry storm|A second wave after the first|A retry time with a little randomness added|
-|PostgreSQL|Nothing; rules cannot be changed for a while|Gateways keep the rules already in memory|
-|A whole region|Callers move to another region|That region has its own counters and share|
-==Bad rules cause more limiter outages than broken machines do== [2]. So a new rule moves through four stages: shadow, warn, a small share of traffic, then everyone.
-### Growth ladder
-==Do not build the large design first.== Add each part when its pain appears [2].
-|Load|Design|What breaks next|
-|Below about 10,000 a second|The limiter built into your gateway or CDN|Rules need your own business data|
-|About 100,000 a second|One Redis server with the atomic script|One server is full|
-|Today: 1,000,000 a second|A Redis cluster of 16 shards|One hot caller fills one shard|
-|10 times: 10,000,000 a second|Leasing, blocked list, regions with split quotas|Distance between regions and the cost of running it|
-|100 times: 100,000,000 a second|Mostly local decisions, with shares corrected in the background|The limit becomes clearly approximate|
-@flow d8 | Growing the limiter one step at a time
-  Built-in limiter > One Redis database > Database cluster > Leasing and regions
+Talk about failures before the interviewer asks. It shows that you have run real systems [2].
+### What breaks, what users see, what saves you
+|What breaks|What users see|What saves you|
+|One gateway|Nothing, another one takes the requests|Gateways keep no memory of their own that matters, so any one can take over|
+|One Redis computer|A short pause in exact counting|A spare copy (a "replica") takes over and loses about one second of counts|
+|Redis is slow|Some users pass their limit for a while|Timeout, circuit breaker and the gateway's own limit|
+|A wrong rule|A big customer is suddenly refused|Shadow mode, and a switch that turns the rule off|
+|Everyone retries at once|A second wave of requests|Give each app a slightly different waiting time|
+|PostgreSQL|Nothing, but rules cannot be changed|Gateways keep the rules already in memory|
+|A whole region|Users move to another region|That region has its own counts and share|
+==Wrong rules cause more limiter failures than broken computers do== [2]. So a new rule goes in four steps: watch only, warn, block a small part, then block everyone.
+### Grow one step at a time
+==Do not build the biggest design first.== Add each part only when its problem appears [2].
+|Requests each second|What to build|What breaks next|
+|Below about 10,000|The limiter that your gateway or CDN already has|Your own rules need your own data|
+|About 100,000|One Redis computer with the tiny program|One computer is full|
+|1,000,000, our design|16 Redis computers|One very busy customer fills one of them|
+|10,000,000|Leasing, blocked lists, and regions with shares|Long distances and running cost|
+|100,000,000|Most decisions made locally, shares corrected later|The limit becomes only approximate|
+@flow d11 | Growing the limiter one step at a time
+  Built-in limiter > One Redis database > 16 Redis computers > Leasing and regions
   how: Read from left to right.
-  desc: Start with the limiter your gateway already has. Move to one shared store when you need your own rules. Add shards for more traffic. Add leasing and regions for hot callers and distance. Takeaway: each step answers a pain you can name.
-### Cost and upkeep
-- Cost: I expect the Redis fleet to cost most, 16 servers and their replicas. Leasing lowers it, and load is measured before shards are added.
-- Upkeep: upgrade gateways a few at a time. Upgrade a Redis replica first, then let it take over.
-- Retiring: move an old rule to shadow mode, watch that nobody would be blocked, then delete it.
-### What to watch
-- The share of requests refused, for each rule.
-- The share of requests decided by the local limit, which should be near zero.
-- The time of one check at p99, and the load on the busiest shard rather than the average.
-- Errors and delay for the gateway, and how late rule changes arrive.
-- The gateway team is called when an alert fires.
-- Logs record each refusal with a hashed caller (a scrambled form that cannot be read back). They never hold passwords or raw API keys, and IP addresses are treated as personal data.
+  desc: Start with what your gateway already has. Move to one shared Redis when you need your own rules. Add more computers for more requests. Add leasing and regions for very busy customers and long distances. Takeaway: each step answers a problem you can name.
+@photo p8 | Another circuit breaker view of the same idea, at the rack
+  rl_breaker
+  how: Failures are planned for, not hoped against.
+  desc: The same kind of switch reminds us that real systems expect faults. Our design plans for them with timeouts, spare copies and alarms. First, each failure has a planned answer in the table above. Second, nothing should fail silently. Takeaway: decide what happens before it happens.
+### Cost and looking after it
+- Cost: the 16 Redis computers and their spare copies are likely to cost the most. Leasing lowers the load, so measure before adding more.
+- Updates: update the gateways a few at a time. Update a spare Redis copy first, then let it take over.
+- Removing a rule: put it in shadow mode, check that nobody would be blocked, then delete it.
+### What to watch every day
+- How many requests each rule refuses.
+- How many requests were decided without Redis. This should be near zero.
+- How long one check takes for the slowest 1 in 100, and how busy the busiest shard is, not the average.
+- Errors and delays at the gateway, and how late new rules arrive.
+- The team that owns the gateway is called when an alarm rings.
+- Records keep a scrambled form of who was refused (a "hash", which cannot be read back). They never keep passwords or secret keys, and network addresses are treated as personal data.
 ## 8
+Use this section to practise the interview itself.
 ### A forty-five minute plan
-|Minutes|Do this for a rate limiter|
-|0 to 5|Ask what the limit protects, say the first sentence and fix the scope|
-|5 to 10|The check function, the 429 answer, the rule and the counter|
-|10 to 25|Shared store, token bucket, one rule written and one request read|
-|25 to 40|The race, the hot caller and the slow store|
+|Minutes|What to do|
+|0 to 5|Ask what the limit protects, say your first sentence and fix the size of the work|
+|5 to 10|The check function, the 429 answer, the rule and the count|
+|10 to 25|The shared store, the token bucket, one rule change and one request|
+|25 to 40|The race, the busy customer and the slow store|
 |40 to 45|One insight, what to watch and who owns it|
-==Start making decisions by minute 10.== That is, a long list of questions leaves no time for the part that decides the result.
-### The closing sentence
+==Start making decisions by minute 10.== A long list of questions leaves no time for the part that decides your result.
+@flow d12 | The interview in five steps
+  Ask and scope > Define the check > Draw the design > Solve hard problems > Close
+  how: Follow the arrows from left to right.
+  desc: First ask questions and set the size. Then define what the system is asked and what it answers. Next draw the design and follow one request. Then solve the three hard problems. Finally close with one clear sentence. Takeaway: a plan stops you from spending all your time on one step.
+@photo p9 | People working out a design at whiteboards
+  rl_board
+  how: An interview looks like this: you draw and talk at the same time.
+  desc: In a real interview you stand or sit at a board and explain. First, say what you are drawing while you draw it. Second, let the other person stop you and ask. Takeaway: the talk matters as much as the drawing.
+### A closing sentence
 ```
 The hard part of a rate limiter is not counting.
-It is giving a shared answer fast, even when the store is slow.
+It is giving every front computer a shared answer fast,
+even when the counting computer is slow.
 I would watch unchecked requests, and the gateway team owns it.
 ```
-### Follow-ups and how to start the answer
+### Follow-up questions and short answers
 |Question|A short, strong answer|
-|What breaks first at 10 times the load?|The shard that holds the busiest caller|
-|How do you handle a very popular caller?|Lease tokens in batches and remember refusals|
-|Strong or eventual consistency?|One atomic count inside a region; approximate between regions|
-|How do you change it without downtime?|Run the new rule in shadow mode, compare, then switch|
-|Why Redis and not the main database?|A million writes a second to short-lived records, with expiry and atomic scripts|
-|Why not send each user to one fixed gateway?|The count is then simple, but the load stops spreading evenly|
-|429 or 503?|429 says you are over your limit. 503 says our service cannot decide|
-|How do you pick capacity and rate?|Measure real traffic, run the rule in shadow mode, then count who would be blocked|
+|What breaks first at 10 times the load?|The computer that holds the busiest customer|
+|How do you handle one very busy customer?|Borrow tokens in batches and remember refusals|
+|Exact, or nearly exact?|Exact inside one region, nearly exact between regions|
+|How do you change a rule without stopping?|Run it in shadow mode, compare, then switch it on|
+|Why Redis and not the main database?|A million tiny changes a second, which expire, need memory and a tiny program|
+|Why not send each user to one fixed gateway?|Counting is then easy, but the work no longer spreads evenly|
+|429 or 503?|429 means "you are over your limit". 503 means "we cannot decide right now"|
+|How do you choose the capacity and speed?|Measure real use, run in shadow mode, then count who would be blocked|
 ### Before you finish, check
 |Check|In this design|
-|Did the first five minutes change the design?|Yes: abuse protection, so fail open with a local limit|
-|Does every requirement have a number?|Yes: 1 ms, 1,000,000 a second, 80,000 from one caller|
-|Did you choose, and say who pays?|Yes, for the race, the hot caller and the slow store|
-|Did you raise a failure without being asked?|Yes, the slow store and the wrong rule|
-|Can you say it in one minute?|Gateways check a token bucket in Redis, lease for hot callers and fail open with an alarm|
+|Did the first five minutes change the design?|Yes: we protect against harm, so we let requests through with a small limit when Redis breaks|
+|Does every need have a number?|Yes: 1 millisecond, 1,000,000 a second, 80,000 from one customer|
+|Did you choose, and say who pays?|Yes, for the race, the busy customer and the slow computer|
+|Did you raise a failure without being asked?|Yes, the slow computer and the wrong rule|
+|Can you say it in one minute?|Gateways take a token from a shared count in Redis, borrow tokens for busy customers, and keep working with an alarm when Redis fails|
 ### Check yourself
 - Why can two gateways both allow the last token, and what stops it?
-- What is the largest overshoot with 50 gateways and batches of 100?
-- Why is ten gigabytes of memory not the hard part?
+- With 50 gateways and batches of 100, how far over the limit can it go?
+- Why is 10 GB of memory not the hard part?
+- What should happen when Redis is slow, and why?
 ### References
 [1] Alex Xu, System Design Interview, Volume 1, chapter 4, "Design a Rate Limiter".
 [2] Staff System Design Interview, chapter 5, "Design a Distributed Rate Limiter".
