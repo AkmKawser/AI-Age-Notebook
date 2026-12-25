@@ -7199,3 +7199,9 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **User:** Remake the rate limiter note using the new template. Add a diagram for this rate limiter (with the link to the note).
 
 **Agent:** Rewrote `case-study-5.note` to the Generic Template for System Design and added a full architecture picture, `rate_limiter_architecture()` in `alex_xu_patterns.py` (note kind `@limiter`). The note passed the rules gate. Uploaded the new doc to the `Case Study 5 - Rate Limiter` folder and moved the old copy to `.trash`.
+
+## 2026-12-26 - Rate Limiter note in plain words, with pictures in every section
+
+**User:** (in Bengali, with the note's link) The explanation has too many unknown terms. Make notes understandable from beginner to advanced, add this to the rules, rewrite this note with more detail, and put real-life pictures and diagrams in every section.
+
+**Agent:** Added Rule 132 (plain words, beginner to advanced) and Rule 133 (a diagram and a real-life photo in every section) to the universal rules, with a gate check for Rule 133. Rewrote `case-study-5.note` with 12 diagrams and 9 credited Wikimedia Commons photos. It passed the rules gate. Uploaded the new doc to the `Case Study 5 - Rate Limiter` folder, moved the old copy to `.trash`, and checked the rendered pages.
