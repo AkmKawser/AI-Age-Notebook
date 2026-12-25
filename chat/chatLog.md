@@ -6944,3 +6944,7 @@ This file records the chronological session log of all user requests, architectu
 ### 2026-12-25 (Claude): Ingestion holds only Random; link index removed
 - User (in Bengali): Ingestion should hold only a Random folder, documented and synced; then: remove source_index.csv, not needed.
 - Claude: removed Ingestion/Books, Ingestion/Courses, the link index and its script; added Ingestion/Random/README.md. Dropped files are kept out of Git until the user accepts publishing them.
+
+### 2026-12-25 (Claude): source links restored
+- User (in Bengali): source links must stay, a local CSV and a Google Drive cloud copy; they had not asked to remove that.
+- Claude: restored the CSV, the script and the instructions.
