@@ -7049,3 +7049,11 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **Actions:** Took the course name and URL from the Udemy course page. Added a `Source Links` tab to the Master Index with one row (Operating System). Removed the empty Source Links section from the outline tab. Updated the local .docx, AGENTS.md, README.md and Rule 128.
 
 **Response:** Saved on the new tab, then committed and pushed.
+
+## 2026-12-25: Source Links tab format, watchers, add-source script
+
+**User:** (Bengali) Build a script that, given a pasted URL, updates the table in exactly this format, so no agent tokens are spent; make it generic. Arrange the new tab in the same format as the other notes. Are all the watchers working? Activate all of them.
+
+**Actions:** Restarted the universal-rules, autopush and rules-gate watchers, which were running old code; all six run now. The login launchers use the old System-Design path, which is a link to this folder, so they were left as they are. AGENTS.md now says to run start_watchers.ps1 at every session start. Formatted the Source Links tab (it was portrait, now landscape) and added the same intro and heading to the local copy. Wrote engine/scripts/add_source_link.py with 16 tests (all pass), a dry run and a trial on a copy of the index; the live Google write is untested until the one-time setup is done. Found that reading several rule pages at once loses records in the rules gate.
+
+**Response:** Watchers active, tab formatted, script ready after a one-time Google setup.
