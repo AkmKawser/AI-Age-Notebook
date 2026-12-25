@@ -1697,8 +1697,8 @@ That is, the same icons, boxes, arrows, step circles, colours and layouts.
 | `3. Case Studies` | `0.0 Case Studies - Overview`, `Case Study Plan`, `Case Studies`, `Interview Questions`, `Shared` |
 | `Case Studies` (inside `3. Case Studies`) | `Case Study N - <Name>`, all docs of one case study |
 | `4. Real-World Projects` | `0.0 Real-World Projects - Overview` and `Project N - <Name>`, all docs of one project |
-| `Source Links` | one entry per subject: `System Design`, `Artificial Intelligence`, `Coding` |
-| `Source Links/<Subject>` | the Drive copy of that subject's source link list (set by the user, 2026-12-25) |
+| `Source Links` | one list per subject: `Source Links - System Design`, `Source Links - Artificial Intelligence`, `Source Links - Coding` |
+| `Source Links - <Subject>` | the Drive copy of that subject's source link list; a dash, never a slash (set by the user, 2026-12-25) |
 
 1. **Look first**: before creating anything, look for the folder or doc by name in its parent. Never create a second one.
 2. **New note**: create its folder, then the note inside it, then its `Slides - ...` folder.

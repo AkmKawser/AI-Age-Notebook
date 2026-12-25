@@ -6927,3 +6927,4 @@ This file records the chronological session log of all user requests, architectu
 ### 2026-12-25 (Claude): source links per subject
 - User (in Bengali): source links are split the same way: Source Links/System Design, /Artificial Intelligence, /Coding.
 - Claude: updated Rule 127. No Drive folder created.
+- User: a dash, not a slash. Names are now Source Links - <Subject>.
