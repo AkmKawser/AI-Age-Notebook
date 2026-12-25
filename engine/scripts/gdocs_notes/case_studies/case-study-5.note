@@ -25,11 +25,22 @@ With a rate limiter, the company sets a rule: each shop may ask 100 times a minu
   rl_queue
   how: Look at how one crowded entrance makes everyone wait.
   desc: This is a queue of people at a busy entrance. A server is the same kind of door for requests. First, only a few can be served at one moment. Second, if one person took hundreds of places, everyone behind would wait much longer. Takeaway: a shared door needs a fair rule.
-@cols d1 | The same broken program, without a limiter and with one
-  Without a limiter: the broken program asks 5,000 times; the servers try to answer all of them; other shops wait
-  With a limiter: the broken program asks 5,000 times; 100 are answered and the rest get 429; other shops notice nothing
-  how: Compare the two columns line by line.
-  desc: Both columns start with the same broken program. On the left nothing stops it. On the right a limit of 100 a minute stops it at the door. First, the broken program behaves the same in both. Second, only the right side protects the other shops. Takeaway: the program with the mistake should be the one that waits, not everyone else.
+### The same broken program, without and with a limiter
+|What we compare|Without a limiter|With a limiter|
+|The broken program sends|5,000 requests in one minute|5,000 requests in one minute|
+|The company's computers answer|All 5,000, one after another|Only the first 100|
+|The broken program gets back|Slow answers, to questions it keeps repeating|100 answers, then "429, please wait"|
+|The other shops|Wait, and their customers cannot pay|Notice nothing|
+@seq d1 | What the limiter does with the broken program
+  actors: Shop program; Limiter; Company computers
+  0>1 requests 1 to 100
+  1>2 pass them on
+  2>1 100 answers
+  1>0 100 answers
+  0>1 request 101
+  1>0 429, please wait
+  how: Read from top to bottom, following the numbers.
+  desc: The shop's program sends its first 100 requests to the limiter. The limiter passes them to the company's computers and carries the answers back. Then the program sends request 101. First, the limiter answers that one itself. Second, the company's computers never see it, so they stay free for other shops. Takeaway: the refusal happens before any real work.
 ### First sentence to say in an interview
 An interview is a talk where you design the system aloud. Begin with three facts: what you are building, the hard part and what must never happen [2].
 ```
@@ -85,11 +96,17 @@ An SLA (service level agreement) is the written promise a service makes about it
 A perfectly exact count needs every request to wait in one line at one place. That is slow.
 A very fast check must sometimes guess a little.
 ==For stopping harm, a slightly wrong count is fine, but a slow or stopped service is not.== So we choose speed, and we tell the interviewer that we chose it.
-@cols d2 | The two lists side by side
-  What it does: know who is asking; count each one; refuse with 429; change rules while running
-  How well it does it: under 1 ms added delay; keeps working when a part breaks; 1,000,000 requests a second
-  how: Read the left list as jobs and the right list as promises.
-  desc: The left column holds the jobs. The right column holds the numbers those jobs must meet. First, a job without a number cannot be tested. Second, the numbers on the right are what force the harder parts of the design. Takeaway: always write both lists before drawing.
+### The two lists side by side
+|The job (what it does)|The promise (how well it does it)|
+|Know who is asking|Never keep passwords or secret keys in a record|
+|Count each one's requests|Be right within a few percent|
+|Refuse a request over the limit|Add less than 1 millisecond to each request|
+|Let an engineer change rules|Never lose a rule, and keep working when a part breaks|
+@flow d2 | The jobs done for one request
+  Your app > Find who is asking > Count the requests > Allow or refuse
+  edges: send a request; name or key; compare with limit
+  how: Follow the arrows from left to right.
+  desc: An app sends a request. The limiter first finds out who sent it, from the signed-in user, the API key or the network address. Then it adds this request to that sender's count. Last, it compares the count with the limit and allows or refuses. First, each box is one job from the left list. Second, all of them must finish in under 1 millisecond. Takeaway: the jobs happen for every request, so they must be very fast.
 ## 3
 Now we do quick, rough arithmetic. The goal is not an exact answer. The goal is to find which part will be too small.
 Engineers call this back-of-the-envelope math (a quick estimate, small enough to write on an envelope). The sizes below are assumptions, taken from the targets in section 2 [2].
@@ -297,11 +314,21 @@ Without leasing, the shard is asked 80,000 times a second. With batches of 100, 
 The limit can be passed by at most 50 gateways × 100 tokens = 5,000 requests [2].
 Also keep a blocked list. When Redis says "wait", the gateway remembers it and refuses without asking again.
 ==Borrowing tokens in batches gives a small, known extra, and removes about 99 of 100 questions to Redis.== That is fine for stopping harm, and wrong for billing money.
-@cols d10 | Without leasing and with leasing
-  Without leasing: every request asks Redis; one computer gets 80,000 questions a second; that computer is overloaded
-  With leasing: a gateway borrows 100 tokens; most requests stay in its memory; about 800 questions a second reach Redis
-  how: Compare the two columns line by line.
-  desc: On the left, every request travels to the same computer. On the right, gateways borrow tokens in groups. First, other users of that computer stop suffering. Second, the count can be a little over the limit. Takeaway: borrow in groups when one customer is very busy.
+|What we compare|Without leasing|With leasing|
+|What a gateway does|Asks Redis for every request|Borrows 100 tokens, then counts them itself|
+|Questions reaching Redis for this customer|80,000 a second|About 800 a second|
+|The computer that holds the count|Overloaded|Has room to spare|
+|How exact the limit is|Exact|A little may pass over the limit|
+@seq d10 | A gateway borrows tokens for a busy customer
+  actors: Busy customer; Gateway; Redis database
+  0>1 request 1
+  1>2 lend me 100 tokens
+  2>1 here are 100
+  1>0 allowed
+  0>1 requests 2 to 100
+  1>0 allowed, Redis not asked
+  how: Read from top to bottom, following the numbers.
+  desc: A busy customer sends a first request. The gateway asks Redis to lend it 100 tokens, and Redis takes them off the shared count. The gateway keeps them in its own memory. First, the next 99 requests use those tokens. Second, Redis hears nothing about them, so one question has done the work of 100. Takeaway: borrow in groups to protect the busy computer.
 ### Hard problem 3: the counting computer becomes slow
 A slow computer is worse than a broken one. Every request waits for it, the waiting piles up, and soon nothing gets answered [2].
 |Move|Answer|

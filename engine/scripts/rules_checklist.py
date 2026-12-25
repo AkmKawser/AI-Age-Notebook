@@ -70,6 +70,7 @@ add("na", "About the Master Index 'Added On' column, not a note file", 130)
 add("na", "About the Master Index 'Case Studies' tab and the missing overview file, not a note file", 131)
 add("manual", "Plain words from beginner to advanced, every word explained where it appears (judged by reading)", 132)
 add("gate", "Every section has a diagram and a real-life photo", 133)
+add("manual", "Rows of text are a table, never a picture (note_md.py refuses @cols)", 134)
 
 # --- needs judgement
 add("hand", "Plain mentor English and each unclear line unpacked", 6, 24, 27)

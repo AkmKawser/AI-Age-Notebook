@@ -13,7 +13,7 @@ Format: "TITLE:", "SUB:", optionally "SUBJECT: <key>" (see subject.py), then "##
     graph   "nodes: A; B; C" and "links: 1-2; 2-3"  (ring, mesh)
      down    same as flow, top to bottom
      seq     "actors: A; B; C" then lines "0>1 label"
-     cols    lines "Heading: point; point"
+     (cols is refused: rows of text are a table, Rule 134)
      layers  lines "Label: box; box; box"
      star    "center: X" and "leaves: a; b; c"
      course  one line: a figure name from osi_course_figures.py (redrawn course diagrams)
@@ -115,13 +115,7 @@ def seq(lines):
 
 
 def cols(lines):
-    data = [(h.strip(), [p.strip() for p in rest.split(";")]) for h, rest in (ln.split(":", 1) for ln in lines)]
-    n = len(data)
-    w = (980 - 20 * (n - 1)) / n
-    rows = max(sum(len(wrap(p, max(10, int((w - 20) / 8.6)))) * 22 + 8 for p in points) for _, points in data)
-    height = min(440, 160 + rows)
-    top = 70 + (440 - height) / 2
-    return "".join(column(10 + i * (w + 20) + w / 2, top, head, points, w, height) for i, (head, points) in enumerate(data))
+    raise SystemExit("Rule 134: @cols draws text in boxes. Write it as a table (|a|b|) and draw a real diagram.")
 
 
 def layers(lines):
