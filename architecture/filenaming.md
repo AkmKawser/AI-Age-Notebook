@@ -15,6 +15,7 @@ All script names are lowercase words joined by underscores (`snake_case`). The f
 | Check that only reports | `check_<thing>.py`, `audit_<thing>.py`, `verify_<thing>.py` | `check_index_sync.py` |
 | Add one thing | `add_<thing>.py` | `add_source_link.py` |
 | Take something out of a file | `extract_<thing>.py` | `extract_source_text.py` |
+| Find something in saved text | `search_<thing>.py` | `search_sources.py` |
 | Build a file or page | `build_<thing>.py` | `build_step1_html.py` |
 | Publish to Google | `publish_<thing>.py` | `publish_requirements_series.py` |
 | Change something existing | `fix_<thing>.py`, `apply_<change>.py`, `update_<thing>.py` | `fix_inherited_navy_shading.py` |

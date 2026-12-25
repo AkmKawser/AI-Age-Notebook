@@ -7105,3 +7105,11 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **Actions:** The watcher now adds a new script to the catalog itself (test added), and starts with Windows. Read the course overview, section introductions and summary and compared them with the outline. The outline was not changed.
 
 **Response:** Listed the missing Operating System topics and asked before adding them.
+
+## 2026-12-25: Course search, Operating System index update, one saved picture
+
+**User:** Asked whether the Science_Of_Coding repository has a RAG system, then "Build option A". Approved adding the six missing Operating System topics and the two additions ("YES DO IT"). Sent a picture of an AI application architecture to keep in the AI random ingestion folder for later. Said not to raise the repository being public and to just do what is asked.
+
+**Actions:** Found no RAG system there (a table-of-contents router with keyword search). Wrote engine/scripts/search_sources.py (6 tests): ranked search over the text copies, about 0.2 s a question. Added rows 0.9 to 0.14 to the Master Index (Google Doc and local copy), with fork and copy-on-write on 0.2 and page tables and TLB on 0.3. System Design = Yes for 0.9, 0.10 and 0.13; Domain-specific for 0.11, 0.12 and 0.14. Saved the picture and a short credit note in Ingestion/Random/. Added Rule 129 to the rule tables.
+
+**Response:** Reported the changes. The Operating Systems overview document was not changed, and the picture has no Source Links row yet (there is no AI Master Index).

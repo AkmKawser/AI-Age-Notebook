@@ -36,7 +36,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 62, Rule 64, Rule 74, Rule 75, Rule 83, Rule 86, Rule 87, Rule 88, Rule 89, Rule 101, Rule 102 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71, Rule 100, Rule 105, Rule 106, Rule 111, Rule 113, Rule 116, Rule 122 |
-| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82, Rule 98, Rule 119, Rule 120, Rule 121, Rule 125 |
+| E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82, Rule 98, Rule 119, Rule 120, Rule 121, Rule 125, Rule 129 |
 | F | Repository Structure and Documentation | Rule 8, Rule 10, Rule 11, Rule 12, Rule 13, Rule 16, Rule 57, Rule 61, Rule 76, Rule 90, Rule 91, Rule 96, Rule 97, Rule 126, Rule 127, Rule 128 |
 | G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80, Rule 94, Rule 104, Rule 108, Rule 110, Rule 114, Rule 115, Rule 117, Rule 118, Rule 123, Rule 124 |
 
@@ -166,6 +166,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 126 | One Drive folder per note, holding the note and its slides | F |
 | 127 | Google Drive scaffolding and Master Index names | F |
 | 128 | Data ingestion: ask where a source belongs before using it | F |
+| 129 | Use the sources the user gave when writing a note | E |
 
 ---
 
@@ -1131,7 +1132,7 @@ AI-Age-Notebook/
 │   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── rules/                                    # Rules for every agent
-│   ├── universal_rules.md                    # 122 Permanent Operational Invariants, every subject
+│   ├── universal_rules.md                    # 123 Permanent Operational Invariants, every subject
 │   └── rules-system_design.md                # 7 System Design rules
 │
 ├── chat/                                     # Chat log only

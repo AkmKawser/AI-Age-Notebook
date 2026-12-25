@@ -1,6 +1,6 @@
 # Scripts
 
-What each of the 597 scripts in this repository does.
+What each of the 600 scripts in this repository does.
 
 - **Part 1** explains the reusable scripts in detail: what each does, why it is done that way, and its limits.
 - **Part 2** lists every other script (one-time jobs and the content of single notes or decks) with one line each.
@@ -15,6 +15,7 @@ What each of the 597 scripts in this repository does.
 | Draw a diagram | `create_diagram_script.py`, then `alex_xu_diagrams.py` |
 | Add a course or book link | `add_source_link.py` |
 | Read a course or book cheaply | `extract_source_text.py` |
+| Find where a course or book answers a question | `search_sources.py` |
 | Check a note before publishing | `watch_rules_gate.py check` |
 | Start the background watchers | `start_watchers.ps1` |
 
@@ -122,6 +123,8 @@ Takes in your courses, books and files.
 | [`test_add_source_link.py`](../../engine/scripts/test_add_source_link.py) | Tests for the script above. | Catches a broken change before it touches the real document. | The tests do not contact Google. |
 | [`extract_source_text.py`](../../engine/scripts/extract_source_text.py) | Keeps a small text copy of a course or book, outside the repository, with an outline, term search and pictures on request. | A 3 GB course becomes a few MB. It is made once with no tokens, only changed files are read again, and the originals can stay online. | The first run downloads every file. Scanned PDF pages have no text to take. |
 | [`test_extract_source_text.py`](../../engine/scripts/test_extract_source_text.py) | Tests for the script above. | Catches a broken change early. | - |
+| [`search_sources.py`](../../engine/scripts/search_sources.py) | Takes a question and shows the passages of your courses and books that best answer it, with the file and slide or page. | Runs on this computer with no tokens and ranks by relevance, so only the best few passages are read. | Matches words and their forms, not a different word for the same idea. |
+| [`test_search_sources.py`](../../engine/scripts/test_search_sources.py) | Tests for the script above. | Catches a broken change early. | - |
 | [`route_books.py`](../../engine/scripts/route_books.py) | Moves a new file in `Ingestion/Random/` to the topic you choose. | You choose, the script files it. | - |
 | [`watch_books_inbox.py`](../../engine/scripts/watch_books_inbox.py) | Notices new files in `Ingestion/Random/`. | A folder check is free; an agent looking each time is not. | - |
 | [`gdocs_notes/extract_topic_images.py`](../../engine/scripts/gdocs_notes/extract_topic_images.py) | Finds the pictures of each topic in a saved copy of the document. | Reads the saved file, with no repeated fetching. | - |
@@ -153,6 +156,12 @@ Code the other scripts import.
 ## Part 2: One-time and content scripts
 
 These did one job once, or hold the content of one note or deck. They are kept for reference. Read one before running it again: many change a particular live document.
+
+### Checking: new (1)
+
+| Script | Purpose |
+|---|---|
+| [`test_watch_architecture.py`](../../engine/scripts/test_watch_architecture.py) | Tests for watch_architecture.py. Run: python engine/scripts/test_watch_architecture.py |
 
 ### Checking: one-time or single use (13)
 
