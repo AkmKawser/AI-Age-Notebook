@@ -7073,3 +7073,11 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **Actions:** Confirmed the new row "Operating Systems from scratch - Part 1" is in the local table and pushed. Its saved link kept a Google tracking part (srsltid); the script now removes it, with a test. The existing row was not changed.
 
 **Response:** GitHub is pushed automatically by the watcher. Chat log entries are written by the agent, as summaries; the latest ones were missing until this entry.
+
+## 2026-12-25: Architecture pictures, architecture watcher, file naming
+
+**User:** (Bengali) Update the new things in the architecture pictures; the README must follow any picture change; a watcher may be created for this. Also add a Markdown file in the architecture folder listing how every kind of file is named.
+
+**Actions:** Redrew the pictures (docs/ folder, add_source_link.py, script counts now read from the catalog). Added engine/scripts/watch_architecture.py as the seventh watcher: it redraws changed pictures and flags, without writing, what the README is missing. Added eight scripts to the catalog. Updated README, AGENTS.md, architecture.md, folderstructure.md and docs/scripts/SCRIPTS.md. Wrote architecture/filenaming.md. No existing file was renamed.
+
+**Response:** Pictures, documents and watcher are in place.
