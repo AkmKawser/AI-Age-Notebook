@@ -72,7 +72,8 @@ def describe(name: str, rules: dict) -> tuple:
                 if not own:
                     continue
                 purpose = purpose.replace("{own}", own)
-            return purpose.replace("{stem}", Path(name).stem), use
+            words = Path(name).stem.replace("_", " ").replace("-", " ").strip()
+            return purpose.replace("{words}", words[:1].upper() + words[1:]), use
     return "", ""
 
 
@@ -204,17 +205,16 @@ def write_all() -> str:
     rules = json.loads(RULES.read_text(encoding="utf-8"))
     pages, counts, missing = project_pages(rules)
     pages["drive.md"] = drive_page()
-    pages["README-reference.md"] = "\n".join(
+    pages["INDEX.md"] = "\n".join(
         ["# File reference", "", "Every file in the project and the Drive folder, with its purpose and use case.",
          "", "| Page | Files |", "|---|---|"]
         + [f"| [{PAGES[p]}](files-{p}.md) | {counts[p]} |" for p in PAGES]
         + [f"| [Google Drive](drive.md) | {'live' if LIVE in pages['drive.md'] else 'from the Master Index'} |",
            f"| [Files needing a description](NEEDS-DESCRIPTION.md) | {missing} |"]) + "\n"
-    pages["README-reference.md"] = pages["README-reference.md"]
     OUT.mkdir(parents=True, exist_ok=True)
     changed = 0
     for name, text in pages.items():
-        target = OUT / ("INDEX.md" if name == "README-reference.md" else name)
+        target = OUT / name
         if not target.is_file() or target.read_text(encoding="utf-8") != text:
             target.write_text(text, encoding="utf-8", newline="\n")
             changed += 1

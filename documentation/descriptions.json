@@ -1,0 +1,731 @@
+{
+ "files": [
+  [
+   "AGENTS.md",
+   "Instructions every AI agent follows in this repository",
+   "Read at the start of each session by Claude Code, Antigravity and other agents"
+  ],
+  [
+   "CLAUDE.md",
+   "Points Claude Code to AGENTS.md",
+   "Lets Claude Code load the shared instructions"
+  ],
+  [
+   "README.md",
+   "The project's front page: what it is, how it is laid out, the watchers",
+   "First page a visitor reads on GitHub"
+  ],
+  [
+   "LICENSE",
+   "Copyright terms: all rights reserved",
+   "States that the work may not be copied or reused"
+  ],
+  [
+   ".gitignore",
+   "Names the files Git must not publish",
+   "Keeps private sources and caches out of the public repository"
+  ],
+  [
+   ".agents/hooks.json",
+   "Hooks that run for Antigravity",
+   "Sends it live updates and applies the checks"
+  ],
+  [
+   ".claude/settings.json",
+   "Claude Code settings and hooks for this repository",
+   "Runs the rules gate and live updates automatically"
+  ],
+  [
+   "Ingestion/Random/.gitkeep",
+   "Keeps the drop folder for random source files",
+   "Put a source file in this folder; it stays out of Git"
+  ],
+  [
+   "*/.gitkeep",
+   "Keeps an otherwise empty folder in Git",
+   "Holds the place for future content"
+  ],
+  [
+   "engine/.gitattributes",
+   "Git line-ending settings for the engine",
+   "Keeps scripts identical across machines"
+  ],
+  [
+   "rules/universal_rules.md",
+   "The rules for every subject",
+   "The single source of truth, read before writing any note"
+  ],
+  [
+   "rules/rules-system_design.md",
+   "The extra rules for System Design",
+   "Read together with the universal rules for System Design work"
+  ],
+  [
+   "chat/chatLog.md",
+   "Running record of requests and what was done",
+   "Look up why a change was made"
+  ],
+  [
+   "architecture/architecture.md",
+   "How the system is put together, in words",
+   "Understand the whole project"
+  ],
+  [
+   "architecture/folderstructure.md",
+   "The folder layout",
+   "Find where something belongs"
+  ],
+  [
+   "architecture/filenaming.md",
+   "How new files and folders are named",
+   "Check before creating any file"
+  ],
+  [
+   "architecture/diagram_style_guide.md",
+   "How diagrams should look",
+   "Follow when drawing a diagram"
+  ],
+  [
+   "architecture/architecture image/*",
+   "Picture: {words}",
+   "Shown in the README; redrawn by watch_architecture.py"
+  ],
+  [
+   "documentation/descriptions.json",
+   "The words the documentation watcher uses for files",
+   "Edit to improve a file's description"
+  ],
+  [
+   "documentation/how-it-works.md",
+   "{own}",
+   "Understand the flow from a source to a note"
+  ],
+  [
+   "documentation/scripts/SCRIPTS.md",
+   "{own}",
+   "Find the script for a job"
+  ],
+  [
+   "documentation/*.md",
+   "{own}",
+   "Project documentation"
+  ],
+  [
+   "engine/scripts_catalog.csv",
+   "Table of the scripts, one line each",
+   "Source of SCRIPTS_CATALOG.md and the script picture"
+  ],
+  [
+   "engine/SCRIPTS_CATALOG.md",
+   "{own}",
+   "Browse the scripts by category"
+  ],
+  [
+   "engine/diagram_style/store.json",
+   "Store of diagram icons and settings",
+   "Read by the diagram scripts so drawings look alike"
+  ],
+  [
+   "engine/diagram_style/icons/*",
+   "Diagram icon: {words}",
+   "Placed inside note diagrams"
+  ],
+  [
+   "engine/diagram_style/gallery.png",
+   "Sheet showing every diagram icon",
+   "Pick an icon by eye"
+  ],
+  [
+   "engine/diagram_style/*",
+   "{own}",
+   "Reference for diagram style"
+  ],
+  [
+   "engine/subjects/*.json",
+   "Settings of one subject (ids, paths, names)",
+   "Read by the note scripts to know which subject they serve"
+  ],
+  [
+   "engine/scripts/cache/photos/*",
+   "Cached photograph: {words}",
+   "Reused in notes without downloading again"
+  ],
+  [
+   "engine/scripts/cache/alex_xu_diagrams/*",
+   "Cached diagram image",
+   "Reused when a note is rebuilt; safe to regenerate"
+  ],
+  [
+   "engine/scripts/cache/*",
+   "Cached library or asset",
+   "Lets scripts run without downloading again"
+  ],
+  [
+   "*/networking/learning/*.must",
+   "Learning list of one note: points it has to cover",
+   "Checked before the note is published"
+  ],
+  [
+   "*/networking/learning/*.cover",
+   "Coverage checklist of a source for one note",
+   "Shows that nothing in the source was missed"
+  ],
+  [
+   "*/networking/learning/*.json",
+   "Review record of one note",
+   "Shows what was checked and changed"
+  ],
+  [
+   "*/merge_sources/*",
+   "Older note text kept as material for a merged note",
+   "Source material when the merged note is rewritten"
+  ],
+  [
+   "*/case_studies/*.note",
+   "{own}",
+   "Source text of a case study note; build and publish it from here"
+  ],
+  [
+   "*.note",
+   "{own}",
+   "Source text of a note; build and publish it from here"
+  ],
+  [
+   "*/PatternFormatter.gs",
+   "Google Apps Script that formats pattern documents",
+   "Run inside Google Docs"
+  ],
+  [
+   "*.gs",
+   "Google Apps Script: {words}",
+   "Run inside Google Docs"
+  ],
+  [
+   "engine/scripts/slides/story/*.py",
+   "{own}",
+   "Animated story slides of one note"
+  ],
+  [
+   "engine/scripts/slides/story/*.py",
+   "Animated story slides of note {words}",
+   "Build that note's slide deck"
+  ],
+  [
+   "engine/scripts/architecture_diagrams/*.py",
+   "{own}",
+   "Draws one architecture picture"
+  ],
+  [
+   "engine/scripts/architecture_diagrams/*.py",
+   "Draws the {words} picture",
+   "Run by watch_architecture.py"
+  ],
+  [
+   "*/watch_*.py",
+   "{own}",
+   "Starts with start_watchers.ps1 and keeps running"
+  ],
+  [
+   "*/watch_*.py",
+   "Background watcher: {words} (from its name; the file has no description)",
+   "Starts with start_watchers.ps1 and keeps running"
+  ],
+  [
+   "*/test_*.py",
+   "{own}",
+   "Run after changing the script it tests"
+  ],
+  [
+   "*/test_*.py",
+   "Test: {words} (from its name; the file has no description)",
+   "Run after changing the script it tests"
+  ],
+  [
+   "*/check_*.py",
+   "{own}",
+   "Run to report problems; changes nothing"
+  ],
+  [
+   "*/check_*.py",
+   "Check: {words} (from its name; the file has no description)",
+   "Run to report problems; changes nothing"
+  ],
+  [
+   "*/audit_*.py",
+   "{own}",
+   "Run to report problems; changes nothing"
+  ],
+  [
+   "*/audit_*.py",
+   "Audit: {words} (from its name; the file has no description)",
+   "Run to report problems; changes nothing"
+  ],
+  [
+   "*/verify_*.py",
+   "{own}",
+   "Run after publishing to confirm the result"
+  ],
+  [
+   "*/verify_*.py",
+   "Verification: {words} (from its name; the file has no description)",
+   "Run after publishing to confirm the result"
+  ],
+  [
+   "*/inspect_*.py",
+   "{own}",
+   "Run to look at a document's contents"
+  ],
+  [
+   "*/inspect_*.py",
+   "Inspection: {words} (from its name; the file has no description)",
+   "Run to look at a document's contents"
+  ],
+  [
+   "*/scan_*.py",
+   "{own}",
+   "Run to find text that needs work"
+  ],
+  [
+   "*/scan_*.py",
+   "Scan: {words} (from its name; the file has no description)",
+   "Run to find text that needs work"
+  ],
+  [
+   "*/build_*.py",
+   "{own}",
+   "Run to build a file, page or diagram"
+  ],
+  [
+   "*/build_*.py",
+   "Builder: {words} (from its name; the file has no description)",
+   "Run to build a file, page or diagram"
+  ],
+  [
+   "*/publish_*.py",
+   "{own}",
+   "Run to put a finished note into Google Drive"
+  ],
+  [
+   "*/publish_*.py",
+   "Publisher: {words} (from its name; the file has no description)",
+   "Run to put a finished note into Google Drive"
+  ],
+  [
+   "*/write_*.py",
+   "{own}",
+   "Run to write a note"
+  ],
+  [
+   "*/write_*.py",
+   "Writer: {words} (from its name; the file has no description)",
+   "Run to write a note"
+  ],
+  [
+   "*/add_*.py",
+   "{own}",
+   "One-off change that adds something"
+  ],
+  [
+   "*/add_*.py",
+   "Adds content: {words} (from its name; the file has no description)",
+   "One-off change that adds something"
+  ],
+  [
+   "*/fix_*.py",
+   "{own}",
+   "One-off repair of existing content"
+  ],
+  [
+   "*/fix_*.py",
+   "Fix: {words} (from its name; the file has no description)",
+   "One-off repair of existing content"
+  ],
+  [
+   "*/apply_*.py",
+   "{own}",
+   "One-off change applied to existing content"
+  ],
+  [
+   "*/apply_*.py",
+   "Change: {words} (from its name; the file has no description)",
+   "One-off change applied to existing content"
+  ],
+  [
+   "*/update_*.py",
+   "{own}",
+   "One-off update of existing content"
+  ],
+  [
+   "*/update_*.py",
+   "Update: {words} (from its name; the file has no description)",
+   "One-off update of existing content"
+  ],
+  [
+   "*/insert_*.py",
+   "{own}",
+   "One-off insertion into a document"
+  ],
+  [
+   "*/insert_*.py",
+   "Insert: {words} (from its name; the file has no description)",
+   "One-off insertion into a document"
+  ],
+  [
+   "*/expand_*.py",
+   "{own}",
+   "One-off expansion of a note"
+  ],
+  [
+   "*/expand_*.py",
+   "Expansion: {words} (from its name; the file has no description)",
+   "One-off expansion of a note"
+  ],
+  [
+   "*/enforce_*.py",
+   "{own}",
+   "Run to make content follow a rule"
+  ],
+  [
+   "*/enforce_*.py",
+   "Rule enforcement: {words} (from its name; the file has no description)",
+   "Run to make content follow a rule"
+  ],
+  [
+   "*/extract_*.py",
+   "{own}",
+   "Run to take text or pictures out of a source"
+  ],
+  [
+   "*/extract_*.py",
+   "Extractor: {words} (from its name; the file has no description)",
+   "Run to take text or pictures out of a source"
+  ],
+  [
+   "*/search_*.py",
+   "{own}",
+   "Run to find something in saved source text"
+  ],
+  [
+   "*/search_*.py",
+   "Search: {words} (from its name; the file has no description)",
+   "Run to find something in saved source text"
+  ],
+  [
+   "*/generate_*.py",
+   "{own}",
+   "Run to generate documents"
+  ],
+  [
+   "*/generate_*.py",
+   "Generator: {words} (from its name; the file has no description)",
+   "Run to generate documents"
+  ],
+  [
+   "*/render_*.py",
+   "{own}",
+   "Run to turn drawings into images"
+  ],
+  [
+   "*/render_*.py",
+   "Renderer: {words} (from its name; the file has no description)",
+   "Run to turn drawings into images"
+  ],
+  [
+   "*/topic_*.py",
+   "{own}",
+   "Imported by the builder of that topic"
+  ],
+  [
+   "*/topic_*.py",
+   "Content of one topic: {words} (from its name; the file has no description)",
+   "Imported by the builder of that topic"
+  ],
+  [
+   "*/*.py",
+   "{own}",
+   "Run or imported by the note tools"
+  ],
+  [
+   "*/*.py",
+   "Script: {words} (from its name; the file has no description)",
+   "Run or imported by the note tools"
+  ],
+  [
+   "*.ps1",
+   "{own}",
+   "Run in PowerShell"
+  ],
+  [
+   "*.ps1",
+   "PowerShell script: {words}",
+   "Run in PowerShell"
+  ],
+  [
+   "*.json",
+   "Data or settings: {words}",
+   "Read by the script of the same area"
+  ],
+  [
+   "Archived/*/Data_Ingestion/*.md",
+   "Archived source material: {words}",
+   "Kept for reference; not maintained"
+  ],
+  [
+   "Archived/*/Data_Ingestion/*",
+   "Archived source file: {words}",
+   "Kept for reference; not maintained"
+  ],
+  [
+   "Archived/*.png",
+   "Archived picture: {words}",
+   "Kept for reference; not maintained"
+  ],
+  [
+   "Archived/*.jpg",
+   "Archived picture: {words}",
+   "Kept for reference; not maintained"
+  ],
+  [
+   "Archived/*.jpeg",
+   "Archived picture: {words}",
+   "Kept for reference; not maintained"
+  ],
+  [
+   "Archived/*.svg",
+   "Archived vector picture: {words}",
+   "Kept for reference; not maintained"
+  ],
+  [
+   "Archived/*.pdf",
+   "Archived PDF: {words}",
+   "Kept for reference; not maintained"
+  ],
+  [
+   "Archived/*.pptx",
+   "Archived slide deck: {words}",
+   "Kept for reference; not maintained"
+  ],
+  [
+   "Archived/*.odp",
+   "Archived slide deck: {words}",
+   "Kept for reference; not maintained"
+  ],
+  [
+   "Archived/*.docx",
+   "Archived document: {words}",
+   "Kept for reference; not maintained"
+  ],
+  [
+   "Archived/*.zip",
+   "Archived packed files: {words}",
+   "Kept for reference; not maintained"
+  ],
+  [
+   "Archived/*.sql",
+   "Archived SQL file: {words}",
+   "Kept for reference; not maintained"
+  ],
+  [
+   "Archived/*.java",
+   "Archived Java example: {words}",
+   "Kept for reference; not maintained"
+  ],
+  [
+   "Archived/*.class",
+   "Archived compiled Java: {words}",
+   "Kept for reference; not maintained"
+  ],
+  [
+   "Archived/*.html",
+   "Archived web page: {words}",
+   "Kept for reference; not maintained"
+  ],
+  [
+   "Archived/*.md",
+   "Archived note: {words}",
+   "Kept for reference; not maintained"
+  ],
+  [
+   "Archived/*.py",
+   "Archived script: {words}",
+   "Kept for reference; not maintained"
+  ],
+  [
+   "Archived/*",
+   "Archived file: {words}",
+   "Kept for reference; not maintained"
+  ],
+  [
+   "*/Data_Ingestion/*.md",
+   "Source material: {words}",
+   "Read when writing this topic's notes"
+  ],
+  [
+   "*/Data_Ingestion/*",
+   "Source file: {words}",
+   "Source material for this topic's notes"
+  ],
+  [
+   "*.png",
+   "Picture: {words}",
+   "Figure used by the notes in this area"
+  ],
+  [
+   "*.jpg",
+   "Picture: {words}",
+   "Figure used by the notes in this area"
+  ],
+  [
+   "*.jpeg",
+   "Picture: {words}",
+   "Figure used by the notes in this area"
+  ],
+  [
+   "*.svg",
+   "Vector picture: {words}",
+   "Sharp version of a figure"
+  ],
+  [
+   "*.pdf",
+   "PDF: {words}",
+   "Reading copy or source"
+  ],
+  [
+   "*.pptx",
+   "Slide deck: {words}",
+   "Slides for this topic"
+  ],
+  [
+   "*.odp",
+   "Slide deck: {words}",
+   "Slides for this topic"
+  ],
+  [
+   "*.docx",
+   "Document: {words}",
+   "Local copy of a note or index"
+  ],
+  [
+   "*.zip",
+   "Packed files: {words}",
+   "Original download kept together"
+  ],
+  [
+   "*.sql",
+   "SQL file: {words}",
+   "Database practice"
+  ],
+  [
+   "*.java",
+   "Java example: {words}",
+   "Code example"
+  ],
+  [
+   "*.class",
+   "Compiled Java: {words}",
+   "Build output"
+  ],
+  [
+   "*.html",
+   "Web page: {words}",
+   "Viewable page"
+  ],
+  [
+   "*.md",
+   "Note: {words}",
+   "Read for this topic"
+  ],
+  [
+   "*.py",
+   "Script: {words}",
+   "Old tool"
+  ],
+  [
+   "*",
+   "File: {words}",
+   "Kept with this topic"
+  ]
+ ],
+ "folders": [
+  [
+   "",
+   "Project-wide files."
+  ],
+  [
+   "rules",
+   "The writing rules every note must pass."
+  ],
+  [
+   "architecture*",
+   "How the project is designed."
+  ],
+  [
+   "documentation*",
+   "Guides about the project."
+  ],
+  [
+   "chat",
+   "Conversation record."
+  ],
+  [
+   "Ingestion*",
+   "Where new sources are dropped."
+  ],
+  [
+   "engine/scripts",
+   "Scripts that are not tied to one series of notes, and the watchers."
+  ],
+  [
+   "engine/scripts/gdocs_notes",
+   "Tools that build, check and publish Google Docs notes."
+  ],
+  [
+   "engine/scripts/gdocs_notes/networking*",
+   "The Networking series: note text, learning lists and builders."
+  ],
+  [
+   "engine/scripts/gdocs_notes/case_studies",
+   "Source text of the case study notes and templates."
+  ],
+  [
+   "engine/scripts/slides*",
+   "Tools that build slide decks."
+  ],
+  [
+   "engine/scripts/cache*",
+   "Saved assets; safe to rebuild."
+  ],
+  [
+   "engine/diagram_style*",
+   "The shared look of diagrams."
+  ],
+  [
+   "engine/subjects",
+   "One settings file per subject."
+  ],
+  [
+   "topics/system-design",
+   "System Design: the Master Outline copy and the topic folders."
+  ],
+  [
+   "topics/artificial-intelligence",
+   "Placeholder for Artificial Intelligence notes."
+  ],
+  [
+   "topics/science-of-coding",
+   "Placeholder for coding notes."
+  ],
+  [
+   "*Data_Ingestion*",
+   "Sources gathered for a topic."
+  ],
+  [
+   "*output*",
+   "Generated notes of a topic."
+  ],
+  [
+   "Archived*",
+   "Old work kept for reference; not maintained."
+  ]
+ ]
+}
