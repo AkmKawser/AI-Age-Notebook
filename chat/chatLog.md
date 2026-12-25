@@ -7129,3 +7129,19 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **Actions:** extract_source_text.py now takes one file as well as a folder, and says which types it reads when given another. Two tests added (7 pass). Tried on a real PDF. Updated the courses and books document and AGENTS.md.
 
 **Response:** Done.
+
+## 2026-12-25: `Added On` column in the Master Index
+
+**User:** (Bengali) For every topic in the Master Outline, record the date and time it was added.
+
+**Actions:** Added the `Added On` column (read "row" as column) to the Google Doc and the local copy, filled from the saved history of the local index; topics older than the first saved version show "Before 2026-12-19 02:33". Added Rule 130.
+
+**Response:** Done.
+
+## 2026-12-25: `Case Studies` tab and three books
+
+**User:** (Bengali) No overview file for case studies; list all case studies, done and from the books, in a new `Case Studies` tab. Then shared three system design books.
+
+**Actions:** Created the tab (4 done, 29 from the books). Added the three books to `Source Links`. Removed the case study overview row from the outline; the overview document itself could not be trashed by the Drive connector. Added Rule 131 and updated the Rule 127 table.
+
+**Response:** Reported, with the overview document left for the user to delete.
