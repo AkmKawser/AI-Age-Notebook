@@ -1,9 +1,9 @@
-"""Draws architecture/diagrams/architecture_overview.png. Run: python engine/scripts/architecture_diagrams/architecture_overview.py"""
+"""Draws architecture/architecture image/architecture_overview.png. Run: python engine/scripts/architecture_diagrams/architecture_overview.py"""
 import asyncio, sys
 from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "engine" / "scripts"))
-OUT = str(REPO / "architecture" / "diagrams" / "architecture_overview.png")
+OUT = str(REPO / "architecture" / "architecture image" / "architecture_overview.png")
 from alex_xu_diagrams import wrap_svg, tier_box, _text
 from alex_xu_patterns import icon, step_circle, arrow_head, box
 from watch_diagram_overlap import trim

@@ -6995,3 +6995,8 @@ The user ran the rename script. The folder is now AI-Age-Notebook with a link at
 
 Yes for files inside AI-Age-Notebook while the auto-push watcher runs. Ignored files (Ingestion/Random, .agents_live, Python caches) stay local, and the repository is public.
 
+
+## 2026-12-25 - Architecture images folder
+
+User asked to keep all architecture images in a folder named architecture image. Moved the four PNGs from architecture/diagrams to architecture/architecture image and updated architecture.md, the four drawing scripts and the folder tree in universal_rules.md.
+

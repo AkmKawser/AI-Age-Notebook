@@ -6,11 +6,11 @@
 
 Draw them again with the scripts in `engine/scripts/architecture_diagrams/`.
 
-![Instructions, data ingestion and publishing](diagrams/architecture_overview.png)
+![Instructions, data ingestion and publishing](architecture%20image/architecture_overview.png)
 
-![Script categories](diagrams/script_categories.png)
+![Script categories](architecture%20image/script_categories.png)
 
-![Rule categories](diagrams/rule_categories.png)
+![Rule categories](architecture%20image/rule_categories.png)
 
 ## 1. Big Picture: Engine and Topics
 

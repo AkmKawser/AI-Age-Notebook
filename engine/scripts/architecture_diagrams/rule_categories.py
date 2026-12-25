@@ -1,9 +1,9 @@
-"""Draws architecture/diagrams/rule_categories.png. Run: python engine/scripts/architecture_diagrams/rule_categories.py"""
+"""Draws architecture/architecture image/rule_categories.png. Run: python engine/scripts/architecture_diagrams/rule_categories.py"""
 import asyncio, sys
 from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "engine" / "scripts"))
-OUT = str(REPO / "architecture" / "diagrams" / "rule_categories.png")
+OUT = str(REPO / "architecture" / "architecture image" / "rule_categories.png")
 from alex_xu_diagrams import wrap_svg, tier_box, _text
 from alex_xu_patterns import icon, arrow_head
 from watch_diagram_overlap import trim

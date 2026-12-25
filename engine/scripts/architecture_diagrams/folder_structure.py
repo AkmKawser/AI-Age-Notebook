@@ -1,9 +1,9 @@
-"""Draws architecture/diagrams/folder_structure.png. Run: python engine/scripts/architecture_diagrams/folder_structure.py"""
+"""Draws architecture/architecture image/folder_structure.png. Run: python engine/scripts/architecture_diagrams/folder_structure.py"""
 import asyncio, sys
 from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "engine" / "scripts"))
-OUT = str(REPO / "architecture" / "diagrams" / "folder_structure.png")
+OUT = str(REPO / "architecture" / "architecture image" / "folder_structure.png")
 from alex_xu_diagrams import wrap_svg, tier_box, _text
 from alex_xu_patterns import icon, arrow_head
 from watch_diagram_overlap import trim
@@ -56,7 +56,7 @@ line([(606, 582), (992, 582)])
 for cx in (606, 992):
     line([(cx, 582), (cx, 606)], True)
 card(426, 608, B, "app", "architecture/", "how the project is built", [
-    ("architecture.md", ""), ("folderstructure.md", ""), ("diagram_style_guide.md", ""), ("diagrams/  (these pictures)", "")])
+    ("architecture.md", ""), ("folderstructure.md", ""), ("diagram_style_guide.md", ""), ("architecture image/  (these pictures)", "")])
 card(812, 608, "#555555", "layers", "Archived/", "old things, kept, not used", [
     ("old notes and pictures", ""), ("one-time scripts", "MOVE IN")])
 t(800, 992, "Nothing has been moved yet. Moving files means fixing the paths inside the scripts.", 15, weight=700, color=R)
