@@ -7065,3 +7065,11 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **Actions:** In Google Cloud (project ai-age-notebook): enabled the Docs API, set up the sign-in screen (the user approved the data policy), added the account as a test user, created a Desktop client and moved its key file to the private folder in the user profile. The user signed in; a run with an already listed course reported that both copies had it. Wrote docs/scripts/SCRIPTS.md: reusable scripts explained with why and limits, all others listed.
 
 **Response:** Setup done; a first real new row is still untested. The sign-in expires every 7 days while the app is in Testing. The gdocs tool some scripts need is not installed here.
+
+## 2026-12-25: First real source row, tracking tail fix, chat log check
+
+**User:** I think it's working fine. Are you updating the chat log and GitHub regularly?
+
+**Actions:** Confirmed the new row "Operating Systems from scratch - Part 1" is in the local table and pushed. Its saved link kept a Google tracking part (srsltid); the script now removes it, with a test. The existing row was not changed.
+
+**Response:** GitHub is pushed automatically by the watcher. Chat log entries are written by the agent, as summaries; the latest ones were missing until this entry.
