@@ -7269,3 +7269,11 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **Agentic log:** Built one note of 16 sections from the four earlier notes, without the serialization note. It passed the rules gate, was published to the Science of Backend folder, its pages were checked, and it was added to the Master Index and the local copy. The older notes were left unchanged.
 
 **Agent:** Reported the merged note.
+
+## 2026-12-27 - Old Science of Backend notes moved to .trash
+
+**User:** Yes, move them.
+
+**Agentic log:** Moved `0.0 Data - Overview`, `0.1 Data Flow & Storage Mental Model` and `0.3 Move, Rest, Decide` into the Drive `.trash` folder. One was moved with the Drive connector and two on the Drive website, after its notice that access given through the folder ends. The Master Index rows were left as they are.
+
+**Agent:** Reported the move and asked about the old index rows.
