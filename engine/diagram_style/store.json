@@ -83,6 +83,7 @@
   "alex_xu_patterns.gallery(path: pathlib.Path) -> None": "Draw one sample of every shape so the style can be checked by eye.",
   "alex_xu_patterns.icon(kind, cx, cy, scale=1.0)": "One flat icon from ICONS, centred on (cx, cy).",
   "alex_xu_patterns.mark(cx, cy, ok=True, r=8)": "Green tick or red cross beside an allowed or rejected step.",
+  "alex_xu_patterns.move_rest_decide()": "One request seen as data that moves, data that rests and a decision (the rate limiter's three jobs).",
   "alex_xu_patterns.pipeline(x, cy, stages, current=None, gap=160)": "A row of stages; the same figure is repeated with one stage highlighted each time it is explained.",
   "alex_xu_patterns.rate_limiter_architecture()": "The whole rate limiter: request path, shared counters, the refused answer and how a rule arrives.",
   "alex_xu_patterns.small_rack(cx, top)": "A small green server of four units, for a picture with little room.",

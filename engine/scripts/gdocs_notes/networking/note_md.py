@@ -18,6 +18,7 @@ Format: "TITLE:", "SUB:", optionally "SUBJECT: <key>" (see subject.py), then "##
      star    "center: X" and "leaves: a; b; c"
      course  one line: a figure name from osi_course_figures.py (redrawn course diagrams)
      limiter no data lines: the full rate limiter architecture
+     moverest no data lines: one request as move, rest and decide
      photo   one line: the name of a real photo in ~/.system-design-photos (Rule 111)
 """
 
@@ -180,7 +181,8 @@ def photo(lines):
 
 
 KINDS = {"course": osi_course_figures.draw, "photo": photo, "flow": flow, "down": lambda ls: flow(ls, ls[0].count(" > ") < 4), "seq": seq, "cols": cols, "layers": layers, "star": star, "graph": graph,
-         "limiter": lambda _: pat.rate_limiter_architecture()}
+         "limiter": lambda _: pat.rate_limiter_architecture(),
+         "moverest": lambda _: pat.move_rest_decide()}
 
 
 def parse(path: Path):

@@ -235,6 +235,25 @@ def rate_limiter_architecture():
     return out
 
 
+def move_rest_decide():
+    """One request seen as data that moves, data that rests and a decision (the rate limiter's three jobs)."""
+    def t(x, y, s, size=18, weight=700, color="#111111"):
+        return ax._text(x, y, s, size, color, weight=weight)
+
+    red = ax.COLORS["arrow_red"]
+    out = icon("phone", 100, 230, 1.6) + t(100, 302, "Your app")
+    out += ax.barrier_box(470, 230, h=170, label="Rate limiter")
+    out += ax.server_cluster_icon(860, 230, "") + t(860, 302, "API server")
+    out += ax.db_icon(470, 475, "") + t(605, 468, "Counter store") + t(605, 492, "how many so far", 16, 400)
+    out += ax.arrow(150, 200, 436, 200, color="#2F6690") + ax.step_badge(185, 200, 1) + t(300, 186, "Move: a request", 17, 400)
+    out += ax.arrow(470, 355, 470, 430, color="#2F6690") + ax.step_badge(445, 392, 2)
+    out += t(330, 398, "Rest: read the count", 17, 400)
+    out += ax.step_badge(470, 108, 3) + t(470, 84, "Decide: under the limit?", 17, 400)
+    out += ax.arrow(504, 230, 802, 230, color="#2F6690") + ax.step_badge(540, 230, 4) + t(668, 214, "yes: move it on", 17, 400)
+    out += ax.arrow(436, 262, 150, 262, color=red) + t(300, 286, "no: 429, try later", 17, 400)
+    return out
+
+
 def comparison_column(cx, top, width, height, icon_svg, heading, points):
     """One side of a comparison: dashed cyan group, icon, bold heading lines, then short point lines.
 
