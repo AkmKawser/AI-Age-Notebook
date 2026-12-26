@@ -16,9 +16,9 @@ The project's Drive folder. Holds every note.
 
 Folder for Fundamentals. Holds the notes of this topic.
 
-## `The Notebook/1. Fundamentals/01. Data/`
+## `The Notebook/1. Fundamentals/01. Science of Backend/`
 
-Folder for Data. Holds the notes of this topic.
+Folder for Science of Backend. Holds the notes of this topic.
 
 | File | Purpose | Use case |
 |---|---|---|
