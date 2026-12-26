@@ -72,7 +72,7 @@ Rest answers where data is kept and how it is found again. Decide answers what s
   Move: Request and response; Streaming; Publish and subscribe; Queue
   Rest: Database; Index; Cache; File storage
   Decide: Rate limit; Input validation; Login check; Business rule
-  how: Read one row at a time, from the top. The label on the left is the job, and the steps are its common tools.
+  how: Read one row at a time, from the top. The label on the left is the job, and the icons are its common tools.
   desc: The top row lists the common ways data moves. The middle row lists the places and helpers that keep data. The bottom row lists the common checks that decide. First, find the job you need. Second, pick the tool in that row. Without it: the twelve words look like twelve unrelated subjects. Takeaway: ask which of the three jobs a tool does.
 Why this matters so much: a slow system, a wrong answer and an abused system usually point at different rows. Knowing the row tells you where to look first.
 By this I mean that slowness often points at moving or resting, while a wrong yes or no points at deciding.
@@ -303,12 +303,12 @@ Finally, you type the code. The server reads the stored one, compares and lets y
   1>2 save code
   1>3 add send job
   1>0 code sent
-  how: Read from top to bottom. The number on each arrow matches the order in the text.
+  how: Read from top to bottom. The numbers match the order of the steps in the text.
   desc: The app asks the server, and the server checks the number. It counts the request in the store, compares it with the limit and saves the code. It puts a send job in the queue and answers the app. First, checks happen. Second, data is written. Third, slow work is handed off. Without it: the order of the three jobs stays hidden. Takeaway: one request switches between move, rest and decide several times.
 @photo p8 | A home router, the first stop of your request
   router
-  how: Look at the step with two antennas.
-  desc: This is a home router. Your request leaves the phone by radio, reaches a step like this and continues to the server. Takeaway: the movement in step 1 passes through real devices.
+  how: Look at the box with two antennas.
+  desc: This is a home router. Your request leaves the phone by radio, reaches a box like this and continues to the server. Takeaway: the movement in step 1 passes through real devices.
 ## 9
 Take a tap-to-pay purchase in a shop. It is familiar, and all three jobs happen in about a second. This is a typical simplified design, not one company's system.
 |Word you need|Meaning in this example|
@@ -362,7 +362,7 @@ A shared counter must change in one unbroken step. Otherwise two servers both re
   desc: The limiter receives a request, increases the stored counter and compares the result. The adding happens as one unbroken step. First, receive. Second, count. Third, judge. Without it: two requests at the same moment could both slip through. Takeaway: a tool that looks like one job is often all three.
 @photo p11 | A blade server pulled from its chassis
   blade
-  how: Look at the flat board with processors and drive bays.
+  how: Look at the flat board crowded with parts.
   desc: This is one blade (a thin server that slides into a shared cabinet). Its network ports move data, its memory and drives keep data, and its processors run the checks. Takeaway: one component holds all three jobs.
 ## 12
 The program below runs one request through the jobs in order. It keeps everything in memory, so you can run it as it is.
@@ -375,8 +375,8 @@ outbox = []                      # Move: jobs waiting to be sent
 LIMIT = 3
 
 def send_code(user, phone):
-    if not phone.isdigit():                      # Decide: validation
-        return 400, "phone number must be digits"
+    if not (phone.isdigit() and 10 <= len(phone) <= 15):  # Decide: validation
+        return 400, "phone number must be 10 to 15 digits"
     counts[user] = counts.get(user, 0) + 1       # Rest: count this request
     if counts[user] > LIMIT:                     # Decide: rate limit
         return 429, "too many requests"
@@ -500,7 +500,7 @@ For example, encryption is applied to data both in transit and at rest. That is,
   In transit > At rest > Judged by rules
   how: Read the steps from left to right.
   desc: The first two steps are states that security pages name. The third is the action this note adds. First, data travels. Second, it is kept. Third, rules act on it. Without it: the decision work has no place on the map. Takeaway: states describe data, while deciding describes what we do.
-@photo p18 | A wall socket with its wires exposed
+@photo p18 | The inside of a network wall socket
   walljack
   how: Look at the coloured labels beside the metal terminals.
   desc: This is the inside of a network wall socket. The labels show where each wire of a cable is fixed. It only passes signals on; it stores nothing and judges nothing. Takeaway: a pure Move part is a useful contrast with parts that do more.
