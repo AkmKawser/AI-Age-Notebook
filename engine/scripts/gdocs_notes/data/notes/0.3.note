@@ -297,12 +297,12 @@ Step 6: the server answers "code sent". In other words, the response travels bac
 Finally, you type the code. The server reads the stored one, compares and lets you in.
 @seq d8 | Asking for a code, end to end
   actors: App; Server; Store; Worker
-  0>1 1 send code
-  1>2 2 read count
-  2>1 3 count is 1
-  1>2 4 save code
-  1>3 5 send job
-  1>0 6 code sent
+  0>1 send code
+  1>2 read count
+  2>1 count is 1
+  1>2 save code
+  1>3 send job
+  1>0 code sent
   how: Read from top to bottom. The number on each arrow matches the order in the text.
   desc: The app asks the server. The server reads the count from the store and then saves the new code. It hands the send job to the worker and answers the app. First, checks happen. Second, data is written. Third, slow work is handed off. Without it: the order of the three jobs stays hidden. Takeaway: one request switches between move, rest and decide several times.
 @photo p8 | A home router, the first stop of your request
