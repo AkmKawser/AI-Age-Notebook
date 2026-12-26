@@ -202,7 +202,7 @@ What it uses: databases, indexes, caches and file storage, which run on memory a
   Write the fact > Keep it in a store > Read it later
   how: Follow the arrows from left to right.
   desc: First, a program writes a fact. Second, the store keeps it. Third, a later request reads it back. Without it: each request would start with no memory of the past. Takeaway: resting means write now and read later.
-Database is an organised store of records that programs can write, read and change. NIST calls it "A repository of information or data, which may or may not be a traditional relational database system." [4]
+Database is an organised store of records that programs can write, read and change. NIST calls it "A repository of information or data" [4]. It may or may not be a traditional relational database.
 For example, a table of users holds one row for each person, with a phone number and a name.
 @flow r1 | A database keeps records
   Server writes a user > Database keeps the row > Server reads it back
@@ -214,7 +214,7 @@ The price is more space and slower writes, because the index must be updated too
   Ask for one phone number > Look in the index > Jump to the row
   how: Read from left to right.
   desc: The question arrives with a phone number. The index holds the numbers in a searchable order and points to each row. First, find the number. Second, jump to its row. Without it: the database reads every row until it meets the number. Takeaway: an index trades space for speed.
-Cache is a small fast copy of data kept close to where it is needed. Wikipedia says it "is a hardware or software component that stores data so that future requests for that data can be served faster" [6].
+Cache is a small fast copy of data kept close to where it is needed. It may be hardware or software. Its purpose is that later requests for the same data are served faster [6].
 The danger is a stale copy (an old value shown after the real one changed). That is why cached values usually get an expiry time.
 @seq r3 | A cache in front of a database
   actors: Server; Cache; Database
@@ -258,8 +258,7 @@ A common method is the token bucket (a counter refilled at a steady speed, where
 @moverest e1 | A rate limiter at work
   how: Follow the numbers from 1 to 4. The red arrow is the refusal.
   desc: First, the request reaches the limiter. Second, the limiter reads the count for this user. Third, it compares the count with the limit. Fourth, an allowed request moves on to the server. A refused one gets 429. Without it: one caller could use up the whole service. Takeaway: count, compare, then allow or refuse.
-Validation checks that the input is correct and useful before anything is done with it [7].
-For example, a phone number with letters in it is refused at once, usually with status 400 (bad request).
+Validation checks that the input is correct and useful before anything is done with it [7]. For example, a phone number with letters in it is refused at once, usually with status 400 (bad request).
 @down e2 | Input validation
   Input arrives > Is the format right? > Is the value sensible? > Accept or return 400
   how: Read from the top box to the bottom box.
@@ -541,6 +540,7 @@ That is, ==a good answer names the job, the reason and the price==.
   desc: A crowd arriving at once is like a burst of requests. An organiser must decide who enters, where the rest wait and how fast to admit them. Takeaway: explain a system through a scene you can see.
 ## 21
 Answer each question from memory first. Then compare with the answer column.
+If you miss one, go back to the step that taught it. That is, the gaps show you what to read again.
 |Question|Answer|
 |What are the three jobs?|Move, rest and decide|
 |Which row holds streaming?|Move|

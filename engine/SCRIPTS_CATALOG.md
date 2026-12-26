@@ -10,7 +10,7 @@ The groups come from file names, docstrings and imports, so check a row before r
 | Category | All | Core (reused) | Core with something hard-coded |
 |---|---|---|---|
 | Checking | 26 | 11 | 3 |
-| Note creation | 86 | 7 | 2 |
+| Note creation | 87 | 7 | 2 |
 | Diagrams and pictures | 76 | 13 | 3 |
 | Slides | 313 | 6 | 0 |
 | Publishing to Google | 13 | 0 | 0 |
@@ -18,7 +18,7 @@ The groups come from file names, docstrings and imports, so check a row before r
 | Watchers and repo tools | 10 | 7 | 1 |
 | Sources and ingestion | 13 | 9 | 2 |
 | Shared libraries | 4 | 3 | 3 |
-| **Total** | **603** | **60** | **17** |
+| **Total** | **604** | **60** | **17** |
 
 "Hard-coded" only detects IDs, subject names and topic folders written in the file. A script marked `nothing` can still assume the System Design note layout.
 

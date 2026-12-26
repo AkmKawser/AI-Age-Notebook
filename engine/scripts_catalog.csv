@@ -602,3 +602,4 @@ engine/scripts/test_search_sources.py,Sources and ingestion,core,,48,Tests for s
 engine/scripts/architecture_diagrams/courses_and_books.py,Diagrams and pictures,core,,65,Draws architecture/architecture image/courses_and_books.png. Run: python engine/scripts/architecture_diagrams/courses_and_books.py
 engine/scripts/test_watch_documentation.py,Checking,new,,21,Test of watch_documentation.py: file descriptions and the Drive listing.
 engine/scripts/watch_documentation.py,Watchers,new,,246,Keeps the file documentation in step with the project folder and the Drive folder.
+engine/scripts/gdocs_notes/data/build.py,Note creation,new,,11,Builds the Data series notes (.note files here) into .docx and runs the rules gate.
