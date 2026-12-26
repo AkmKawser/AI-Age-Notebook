@@ -7229,3 +7229,11 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **Agentic log:** Read the rules files fully. Added `move_rest_decide()` to `alex_xu_patterns.py` and the `@moverest` kind to `note_md.py`; built the section and passed the rules gate (type step). Inserted only new content between sections 4 and 5 of the note: two tables, diagram 5, a credited keypad-lock photo as diagram 6, and a key idea. Removed the literal `**` marks the builder left in the new text, and checked the pages as PDF. The whole note still fails the gate on older points (body size, banner, missing diagram descriptions, one missing "How to read", unmeasured old diagrams); those were not touched.
 
 **Agent:** Section added; reported the older gaps.
+
+## 2026-12-26 - Note 0.3 Move, Rest, Decide
+
+**User:** Create a separate, detailed note under Data about the three things a backend does with data: it moves, it rests, something is decided. Show the relationship with the communication patterns, and put under each what falls under it: request and response under move; database, index, cache and file storage under rest; rate limiting, validation, login check and business rules under decide.
+
+**Agentic log:** Wrote a 22-step concept note with its learning list in `gdocs_notes/data/`, with official or named definitions, a part section each for Move, Rest and Decide, drawings and credited photos. A second agent did the beginner review (Rule 118); its findings were fixed. Passed the rules gate, uploaded to the `01. Data` folder, added row 1.0c to the Master Index and refreshed the local copy.
+
+**Agent:** Note published and indexed. Reported three small points the reviewer left open.
