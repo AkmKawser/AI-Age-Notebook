@@ -19,6 +19,7 @@ Format: "TITLE:", "SUB:", optionally "SUBJECT: <key>" (see subject.py), then "##
      course  one line: a figure name from osi_course_figures.py (redrawn course diagrams)
      limiter no data lines: the full rate limiter architecture
      moverest no data lines: one request as move, rest and decide
+     maptop, mapcols  no data lines: the two halves of the Move, Rest, Decide map
      photo   one line: the name of a real photo in ~/.system-design-photos (Rule 111)
 """
 
@@ -38,6 +39,7 @@ import full_lib  # noqa: E402
 import subject  # noqa: E402
 import osi_course_figures  # noqa: E402
 import alex_xu_patterns as pat  # noqa: E402
+import draw_move_rest_decide_map as mrd_map  # noqa: E402
 import watch_rules_gate as gate  # noqa: E402
 from alex_nodes import badge, column, tier, wrap  # noqa: E402
 from note_0_0_1 import arr, box, note, text_width  # noqa: E402
@@ -182,7 +184,9 @@ def photo(lines):
 
 KINDS = {"course": osi_course_figures.draw, "photo": photo, "flow": flow, "down": lambda ls: flow(ls, ls[0].count(" > ") < 4), "seq": seq, "cols": cols, "layers": layers, "star": star, "graph": graph,
          "limiter": lambda _: pat.rate_limiter_architecture(),
-         "moverest": lambda _: pat.move_rest_decide()}
+         "moverest": lambda _: pat.move_rest_decide(),
+         "maptop": lambda _: f'<g transform="translate(0,20) scale(0.8333)">{mrd_map.request_path()}</g>',
+         "mapcols": lambda _: f'<g transform="translate(0,-380) scale(0.8333)">{mrd_map.columns()}</g>'}
 
 
 def parse(path: Path):

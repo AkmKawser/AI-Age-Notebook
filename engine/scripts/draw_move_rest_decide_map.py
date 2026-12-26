@@ -46,7 +46,7 @@ def panel(x, color, tint, name, question, items):
     return out
 
 
-def drawing():
+def request_path():
     out = f'<rect width="{W}" height="{H}" fill="#FFFFFF"/>'
     out += t(600, 46, "A backend does three things with data", 34, INK, 800)
     out += t(600, 78, "It moves it, it rests it, and it decides about it", 19, GREY, 400)
@@ -64,8 +64,11 @@ def drawing():
     out += ax.arrow(636, 215, 1005, 215, color=BLUE) + pill(830, 181, 4, "yes: move it on", BLUE, 205)
     out += ax.arrow(565, 242, 170, 242, color=RED) + t(350, 272, "no: refuse, say why", 17, RED)
 
-    out += f'<line x1="40" y1="505" x2="1160" y2="505" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="7 7"/>'
+    return out
 
+
+def columns():
+    out = ""
     mq = ax.mq_icon(0, 0, "")
     at = lambda svg, x, y, s=0.8: f'<g transform="translate({x},{y}) scale({s})">{svg}</g>'
     out += panel(25, BLUE, "#EFF6FF", "MOVE", "How do two parties talk?", [
@@ -78,6 +81,11 @@ def drawing():
         ("clock", "Rate limit"), ("ok", "Input validation"),
         ("lock", "Login check"), ("building", "Business rule")])
     return out
+
+
+def drawing():
+    divider = '<line x1="40" y1="505" x2="1160" y2="505" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="7 7"/>'
+    return request_path() + divider + columns()
 
 
 def main():
