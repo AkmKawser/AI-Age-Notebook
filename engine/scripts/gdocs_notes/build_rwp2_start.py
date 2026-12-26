@@ -12,7 +12,7 @@ d.append(p('Where earlier tables list several options, this table gives one pick
 d.append(table(['Decision', 'Best choice', 'Why'], [
     ['Hosting', 'A managed LiteSpeed WordPress host with a Singapore server, behind Cloudflare (free plan)', 'Good speed to Bangladesh, and LiteSpeed Cache works fully'],
     ['Cache', 'LiteSpeed Cache', 'Free, and it matches the server'],
-    ['Theme', 'GeneratePress plus a child theme', 'Lightest and most stable'],
+    ['Theme', 'GeneratePress plus a child theme, with Elementor as the page builder', 'Light theme; the owner requires Elementor'],
     ['Images', 'ShortPixel with WebP', 'Simple and reliable'],
     ['SEO', 'Rank Math', 'The free version covers the needs'],
     ['Security', 'Wordfence plus two-factor login', 'Free and widely used'],
@@ -60,7 +60,7 @@ d.append(h2('4. What to avoid'))
 d.append(table(['Avoid', 'Why'], [
     ['Too many plugins (aim for fewer than about 20)', 'Each one slows the site and widens the attack surface. Delete unused plugins, do not only deactivate them'],
     ['Pirated or nulled themes and plugins', 'They often contain malware'],
-    ['A page builder for everything', 'Builders add weight. Use one builder or none'],
+    ['A page builder for everything', 'Builders add weight. Use Elementor only, never a second builder'],
     ['Editing the theme directly', 'Theme updates erase the change. Use a child theme'],
     ['Skipping updates', 'Out-of-date plugins are the main way WordPress sites are hacked. Update on staging first, then live'],
     ['The username "admin" and weak passwords', 'Easy targets. Turn on two-factor login'],

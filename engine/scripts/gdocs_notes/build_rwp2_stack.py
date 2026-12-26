@@ -23,7 +23,7 @@ def d_layers():
     rows = [('Visitor', [('Phone or laptop browser', 'mostly mobile data', 'slate')]),
             ('Edge', [('Cloudflare', 'CDN, firewall, HTTPS', 'amber')]),
             ('Web server', [('LiteSpeed', 'LiteSpeed Cache', 'amber'), ('PHP 8.4', 'runs WordPress', 'blue')]),
-            ('Application', [('WordPress core', 'users, content', 'blue'), ('GeneratePress + child', 'page layout', 'purple'),
+            ('Application', [('WordPress core', 'users, content', 'blue'), ('Elementor + theme', 'page design', 'purple'),
                              ('Plugins', 'shop, courses, SEO', 'green'), ('bd-core (ours)', 'rules, payments', 'green')]),
             ('Data', [('MariaDB 11.8', 'orders, users, progress', 'slate'), ('Private file storage', 'PDFs', 'slate')]),
             ('Outside services', [('Bunny Stream', 'paid video', 'purple'), ('YouTube', 'free video', 'purple'),
@@ -62,7 +62,7 @@ def d_video():
          arrow(145, 286, 145, 174, 'video')]
     return wrap_svg(''.join(s), 680, 400, title='How a paid lesson is protected'), 680, 400
 
-asyncio.run(render_alex_xu_specs([('rwp2_05_stack_layers.png', d_layers()), ('rwp2_06_request_path.png', d_request()),
+asyncio.run(render_alex_xu_specs([('rwp2_05_stack_layers_v2.png', d_layers()), ('rwp2_06_request_path.png', d_request()),
                                   ('rwp2_07_paid_video.png', d_video())], PNG_DIR))
 
 def fig(n, cap): return f'<p class="c"><img src="{RAW}{n}" width="864"></p><p class="c">{E(cap)}</p>'
@@ -84,7 +84,7 @@ d.append(table(['Year', 'Event', 'Why it matters here'], [
 ]))
 d.append(p('Before this, a shop with courses meant writing a custom program, as Project 1 did with Flutter and Spring Boot. That is, WordPress trades some control for a large amount of ready work.'))
 d.append(h2('The stack at a glance'))
-d.append(fig('rwp2_05_stack_layers.png', 'Diagram 1: The technology stack, layer by layer'))
+d.append(fig('rwp2_05_stack_layers_v2.png', 'Diagram 1: The technology stack, layer by layer'))
 d.append(p('How to read Diagram 1: First, a request starts at the top and passes down through the edge and the web server. Second, WordPress and the plugins do the work and keep data in the data layer. Third, video, money and messages are handled by outside services.'))
 d.append(table(['Layer', 'Choice', 'Why this one'], [
     ['Platform', 'WordPress 7.1 (released August 2026)', 'Current release; decided by the owner'],
@@ -93,6 +93,7 @@ d.append(table(['Layer', 'Choice', 'Why this one'], [
     ['Web server', 'LiteSpeed on a managed host with a Singapore server', 'Full speed for LiteSpeed Cache'],
     ['CDN and firewall', 'Cloudflare, free plan', 'Serves files near the visitor and filters attacks'],
     ['Theme', 'GeneratePress with a child theme (bd-learn)', 'Light and stable; our changes survive updates'],
+    ['Page builder', 'Elementor', 'Required by the owner'],
     ['Our own code', 'One plugin, bd-core', 'All business rules in one tested place'],
     ['Paid video', 'Bunny Stream', 'Signed links and playback limited to our domain'],
     ['Free video', 'YouTube embed', 'No bandwidth cost'],
@@ -102,6 +103,7 @@ d.append(table(['Plugin', 'Job', 'When', 'Price type'], [
     ['WooCommerce', 'Catalogue, cart, orders, coupons, downloads', 'Release 1', 'Free'],
     ['SSLCommerz Payment Gateway', 'Cards, internet banking, wallets', 'Release 1', 'Free plugin, fee per payment'],
     ['bd-core (ours)', 'bKash, access rules, audit log, dashboard', 'Release 1', 'Our time'],
+    ['Elementor', 'Page design', 'Release 1', 'Free; Pro is paid yearly'],
     ['Polylang', 'Bangla and English', 'Release 1', 'Free; shop add-on is paid'],
     ['LiteSpeed Cache', 'Page cache and speed', 'Release 1', 'Free'],
     ['ShortPixel Image Optimizer', 'Smaller images, WebP', 'Release 1', 'Free monthly allowance, then paid'],
@@ -169,13 +171,22 @@ d.append(p('One point to watch: doc 1.2 uses Nginx in Docker, while the live hos
 d.append(h2('Order of installation'))
 d.append(table(['Step', 'Install', 'Check before moving on'], [
     ['1', 'Host, domain, HTTPS, Cloudflare, staging site', 'Both sites open over HTTPS'],
-    ['2', 'WordPress, permalinks, child theme', 'Version and PHP match this note'],
+    ['2', 'WordPress, permalinks, child theme, Elementor', 'Version and PHP match; the Elementor editor opens'],
     ['3', 'Wordfence and UpdraftPlus', 'Two-factor works and one restore succeeds'],
     ['4', 'Polylang, then WooCommerce', 'A product exists in both languages'],
     ['5', 'FluentSMTP and Fluent Forms', 'A test email reaches the inbox'],
     ['6', 'SSLCommerz, then bd-core with bKash', 'Sandbox payment, repeated callback and refund pass'],
     ['7', 'Rank Math, ShortPixel, LiteSpeed Cache', 'Checkout still works with cache on'],
     ['8', 'Release 2: Tutor LMS and bunny.net', 'An unpaid account cannot play a paid lesson'],
+]))
+d.append(h2('Page builder: Elementor (required)'))
+d.append(p('Elementor is a drag-and-drop page builder. It is required for Project 2 (decided by the owner on 2026-12-26). It designs the pages, while WooCommerce, Tutor LMS and bd-core still do the selling, teaching and payment rules. By this I mean: Elementor controls how a page looks, not what the shop does.'))
+d.append(table(['Risk', 'How we handle it'], [
+    ['Speed', 'Use few widgets and no add-on packs; keep LiteSpeed Cache on; test the product page against NFR-01 (under 3 seconds) on staging'],
+    ['Cost', 'The free version designs ordinary pages. Header, product and shop templates need the paid yearly Pro version; the owner decides before design work starts. Price not checked'],
+    ['Git and deployment', 'Designs are saved in the database, so export the templates to files in Git after each design change and back up the database daily'],
+    ['Lock-in', 'Accepted. Business rules stay in bd-core and products in WooCommerce, so only the page designs would need rebuilding'],
+    ['Conflicts', 'After every update, run the checkout test on staging with WooCommerce, Tutor LMS, Polylang and caching'],
 ]))
 d.append(h2('Rules for adding any other plugin'))
 d.append(table(['Question', 'Required answer'], [
@@ -188,7 +199,7 @@ d.append(h2('Still to be confirmed'))
 d.append(table(['Item', 'Who', 'How'], [
     ['SSLCommerz plugin works on WordPress 7.1', 'Developer', 'Sandbox test'],
     ['Tutor LMS against FR-12 to FR-16', 'Developer', 'One-week trial'],
-    ['Current prices: Tutor LMS Pro, Polylang add-on, Bunny, ShortPixel', 'Owner and developer', 'Official price pages'],
+    ['Current prices: Elementor Pro, Tutor LMS Pro, Polylang add-on, Bunny, ShortPixel', 'Owner and developer', 'Official price pages'],
     ['bKash merchant application and SMS provider', 'Owner', 'Apply with business documents'],
 ]))
 d.append(h2('Sources'))

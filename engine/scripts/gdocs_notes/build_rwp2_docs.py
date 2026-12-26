@@ -14,7 +14,7 @@ d.append(h2('Why the project has this name in the series'))
 d.append(p('The series calls it "Real-World Project 2" because it is built for a real owner and a real market (Bangladesh), not for a course exercise. WordPress is named after its first job, writing for the web ("word" plus "press", as in a printing press). That is, the platform name tells you its core idea: publish content, and the plugins add commerce and teaching on top.'))
 d.append(h2('Decisions made, and my calls'))
 d.append(table(['Decision', 'Status', 'Choice and reason'], [
-    ['Technology', 'Decided by the owner', 'WordPress. Search engines read it well, thousands of Bangladeshi developers know it, and shop and course plugins already exist'],
+    ['Technology', 'Decided by the owner', 'WordPress, with Elementor as the page builder. Search engines read it well, thousands of Bangladeshi developers know it, and shop and course plugins already exist'],
     ['Practices copied from Project 1', 'Decided by the owner', 'CI/CD, tests, environments, security checks, the 8-step lifecycle. CI/CD is explicitly required'],
     ['Shop engine', 'My call, owner may change', 'WooCommerce. It sells downloadable files and connects to most Bangladeshi payment plugins'],
     ['Course engine', 'My call, owner may change', 'Tutor LMS or LifterLMS, chosen by a one-week trial against requirement FR-12 to FR-16. LearnDash is the third candidate [Barn2 comparison of WooCommerce LMS plugins, https://barn2.com/blog/best-lms-for-woocommerce/]'],
@@ -134,12 +134,12 @@ save('p2_1_requirements.html', 'Project 2 - Requirements and Planning (WordPress
 # ================= DOC B: architecture, plugins, data, payments =================
 d = [h1('Project 2 on WordPress: Architecture, Plugins, Data and Contracts (Steps 2 to 4)'), meta(M2)]
 d.append(h2('Overview'))
-d.append(p('Project 1 had three tiers that we wrote ourselves. WordPress keeps one application that already contains the web server logic, the user system and the admin screens, so our job is to configure it, extend it with one custom plugin and one custom theme, and keep everything in Git. That is, we build less, but we must control more, because every outside plugin is code we did not write and must trust.'))
+d.append(p('Project 1 had three tiers that we wrote ourselves. WordPress keeps one application that already contains the web server logic, the user system and the admin screens, so our job is to configure it, extend it with one custom plugin and one child theme, with pages designed in Elementor, and keep everything in Git. That is, we build less, but we must control more, because every outside plugin is code we did not write and must trust.'))
 d.append(img('rwp2_01_architecture.png', 'Figure 1. The WordPress site and the outside services around it'))
 d.append(p('Read the figure from top to bottom. A student reaches a CDN with a firewall, which serves cached pages. Anything that cannot be cached (cart, checkout, account) goes to the WordPress server. The server talks to the database, private file storage, the video platform and the payment gateways. That is, the heavy things (video, card handling) stay with specialist services and only the business logic stays with us.'))
 d.append(h2('Mapping: Project 1 layers to Project 2 layers'))
 d.append(table(['Project 1 (VMS)', 'Project 2 (WordPress)', 'Notes'], [
-    ['Flutter Web client', 'Custom theme (block theme) plus a small amount of JavaScript', 'Server-rendered pages, good for search engines'],
+    ['Flutter Web client', 'Elementor page designs on a light theme with our child theme, plus a small amount of JavaScript', 'Server-rendered pages, good for search engines'],
     ['Spring Boot REST API', 'Custom plugin with services, plus the WordPress REST API for our own endpoints', 'Business rules live in the plugin, never in the theme'],
     ['Spring Security and JWT', 'WordPress roles and capabilities, nonces, application passwords for machine access, two-factor sign-in', 'Four roles become the roles in FR-04'],
     ['PostgreSQL and Flyway', 'MariaDB, our own tables created by versioned migration files run with WP-CLI', 'Never edit the production database by hand'],
