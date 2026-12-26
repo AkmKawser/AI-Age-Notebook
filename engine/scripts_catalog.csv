@@ -603,3 +603,4 @@ engine/scripts/architecture_diagrams/courses_and_books.py,Diagrams and pictures,
 engine/scripts/test_watch_documentation.py,Checking,new,,21,Test of watch_documentation.py: file descriptions and the Drive listing.
 engine/scripts/watch_documentation.py,Watchers,new,,246,Keeps the file documentation in step with the project folder and the Drive folder.
 engine/scripts/gdocs_notes/data/build.py,Note creation,new,,11,Builds the Data series notes (.note files here) into .docx and runs the rules gate.
+engine/scripts/draw_move_rest_decide_map.py,Diagrams and pictures,one-time or single use,,97,"Draws the one-page Move, Rest, Decide map for note 0.3. Usage: python engine/scripts/draw_move_rest_decide_map.py"

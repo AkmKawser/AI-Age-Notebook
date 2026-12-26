@@ -4,14 +4,14 @@ What each script does, and why: [documentation/scripts/SCRIPTS.md](../documentat
 
 Scripts that read the subject settings in `engine/subjects/`: `subject.py`, `note_md.py`, `note_deck.py`, `check_index_sync.py`, `add_source_link.py`.
 
-597 scripts. The full list, one row per file, is in [scripts_catalog.csv](scripts_catalog.csv).
+598 scripts. The full list, one row per file, is in [scripts_catalog.csv](scripts_catalog.csv).
 The groups come from file names, docstrings and imports, so check a row before relying on it.
 
 | Category | All | Core (reused) | Core with something hard-coded |
 |---|---|---|---|
 | Checking | 26 | 11 | 3 |
 | Note creation | 87 | 7 | 2 |
-| Diagrams and pictures | 76 | 13 | 3 |
+| Diagrams and pictures | 77 | 13 | 3 |
 | Slides | 313 | 6 | 0 |
 | Publishing to Google | 13 | 0 | 0 |
 | Editing existing docs and Drive | 61 | 4 | 3 |
