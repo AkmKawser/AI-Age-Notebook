@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 
 import alex_xu_diagrams as ax
 import alex_xu_patterns as pat
-from watch_diagram_overlap import approve, check
+from watch_diagram_overlap import approve, check, trim
 
 OUT = Path(__file__).parent / "cache" / "alex_xu_diagrams" / "move_rest_decide_map.png"
 W, H = 1200, 960
@@ -96,6 +96,7 @@ def main():
         page.set_content(f"<body style='margin:0'>{ax.wrap_svg(body, W, H)}</body>")
         found = check(page)
         page.screenshot(path=str(OUT))
+        trim(OUT)
         browser.close()
     approve(found, OUT, "move_rest_decide_map")
     print(OUT)
