@@ -7211,3 +7211,9 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **User:** (in Bengali, with a screenshot of the "Without a limiter / With a limiter" cards) Besides real-world photos, draw a diagram based on what is being explained, and add this to the universal rules for every section. That card picture is not a table. Never add such a picture again; put it in a properly formatted table as the universal rules define.
 
 **Agent:** Extended Rule 133 (the diagram is drawn from what the section explains, and the photo stands beside it) and added Rule 134 (rows of text are a table, never a picture; Category C). `note_md.py` now refuses `@cols`. In `case-study-5.note` replaced the three card pictures (sections 1, 2 and 6) with real tables and newly drawn diagrams. It passed the rules gate. Uploaded the new doc (https://docs.google.com/document/d/151h4QR-F_ouNCpM_FXMb4mdRWD0fPbXUin0sUfmiRlo/edit), moved the old copy to `.trash`, checked the rendered pages, and restarted the rules-gate watcher.
+
+## 2026-12-26 - Elementor is required for Real-World Project 2
+
+**User:** for the real world project-2 elementor must be used.
+
+**Done:** Elementor is now the required page builder. Doc 1.5: added to the stack and plugin tables, install order and price check; the "not chosen" section became "Page builder: Elementor (required)" with its risks and handling; new stack diagram. Docs 1.1, 1.2 and 1.4: statements that used a block theme or left the builder open now name Elementor. Builder scripts updated. Elementor prices were not checked. The build stays on hold.
