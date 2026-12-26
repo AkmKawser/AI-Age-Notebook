@@ -1,0 +1,21 @@
+FROM: RFC 9110 (HTTP), RFC 6585 section 4, NIST CSRC glossary, Karan Pratap Singh, System Design (2022), and Alex Xu, System Design Interview, chapter 4
+MAIN: main
+PARTS: Move; Rest; Decide
+EACH: Its job; What goes in; What comes out; What it uses; Worked example; Without it
+PICTURES: 2
+Move | What does it mean that data moves, and what question does this part answer? | both
+Rest | What does it mean that data rests? | both
+Decide | What does the deciding part do with a request? | both
+Communication pattern | What is a communication pattern, and which of the three groups does it describe? | explain
+Request and response | How does request and response work? | both
+Streaming | What is different about streaming? | both
+Publish and subscribe/pub/sub | Who receives a published message? | both
+Queue | How is a queue different from publish and subscribe, and why does it touch rest too? | both
+Database | What is a database used for here? | both
+Index | Why does an index make finding faster, and what does it cost? | both
+Cache | What is a cache, and what can go wrong with it? | both
+File storage | When is file storage used instead of a database row? | both
+Rate limit/rate limiting | How does a rate limiter decide, and what answer does a refused request get? | both
+Validation/input validation | What does input validation check? | both
+Login check | What is the difference between knowing who you are and what you may do? | both
+Business rule | What is a business rule? Give an example. | both

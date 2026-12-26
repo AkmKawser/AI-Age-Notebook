@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1208 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1211 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -423,6 +423,24 @@ Source text of the case study notes and templates.
 | `case-study-5.note` | Case Study 5 - Rate Limiter: Stopping One User From Taking Everything | Source text of a case study note; build and publish it from here |
 | `generic-template.note` | Generic Template for System Design: One Method for Every Case Study | Source text of a case study note; build and publish it from here |
 | `template-comparison.note` | Template Comparison for System Design: Our Template Beside Six Others | Source text of a case study note; build and publish it from here |
+
+## `engine/scripts/gdocs_notes/data/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `build.py` | Builds the Data series notes (.note files here) into .docx and runs the rules gate. | Run or imported by the note tools |
+
+## `engine/scripts/gdocs_notes/data/learning/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.3.must` | File: 0.3 | Kept with this topic |
+
+## `engine/scripts/gdocs_notes/data/notes/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.3.note` | 0.3 Move, Rest, Decide: What a Backend Does with Data | Source text of a note; build and publish it from here |
 
 ## `engine/scripts/gdocs_notes/networking/`
 

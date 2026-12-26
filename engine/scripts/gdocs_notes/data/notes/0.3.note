@@ -1,0 +1,572 @@
+TITLE: 0.3 Move, Rest, Decide: What a Backend Does with Data
+SUB: Data, Beginner to Advanced. Every backend job is one of three things.
+## 1
+In real life: you tap "Send code" on your phone, and after a few taps the app says "please wait a minute". This is software: a program on a faraway physical server counted your taps and said no [12].
+To a beginner, a backend (the programs on a company's computers) looks like a pile of unrelated words. Queue, cache, index, login and rate limit all seem to be separate subjects.
+That is, you learn each word alone and cannot see where the next one belongs. When something breaks, you do not know which part to look at first.
+This note gives one simple map. ==A backend does three things with data: it moves it, it rests it, and it decides about it.==
+For example, your tapped button moves a request, the server reads a stored count, and a rule decides what happens next.
+By this I mean a teaching model, not an official standard. It groups well-known tools so that a new tool has an obvious place to go.
+Keep your own taps in mind, because every later step returns to them.
+@down d1 | One tap, three different jobs
+  Your tap travels to the server > The server looks up how often you tapped > A rule says yes or no > The answer travels back
+  how: Read from the top box to the bottom box.
+  desc: The first box is movement, because the tap crosses the network. The second box is rest, because a count was kept from earlier taps. The third box is a decision, because a rule compares the count with a limit. The fourth box is movement again. Without it: the three jobs look like one mysterious thing called the server. Takeaway: even one tap moves, rests and gets decided.
+@photo p1 | The phone where the tap begins
+  phone
+  how: Look at the phone held in one hand.
+  desc: This is the device that sends the request. Your finger taps the screen, and the app turns the tap into a message for the server. The phone does not keep the official count. Takeaway: the phone starts the movement, and the server decides.
+## 2
+Think of a government office that handles applications. It is a physical place, so you can picture each step with your eyes.
+First, your letter has to travel from your home to the counter. That is, something must carry it, and both sides must agree how.
+Second, the office keeps files in cabinets. A clerk can find yours later because the cabinets are labelled and there is a list at the front.
+Third, a clerk reads your application and accepts it or sends it back. In other words, a rule is applied to what arrived.
+Fourth, the clerk often needs the old file to decide. For example, a second application for the same licence is refused because the first one is in the cabinet.
+Finally, the answer travels back to you, so one visit uses all three jobs.
+Where the analogy stops: an office handles a few hundred letters a day, while one server may handle thousands of requests each second.
+@flow d2 | The office and its three jobs
+  Letter travels to the office > Clerk checks the old file > Clerk accepts or refuses
+  how: Read the three boxes from left to right.
+  desc: The first box is the letter on its way, which is movement. The second box is the file taken from the cabinet, which is rest. The third box is the clerk's answer, which is the decision. First, the letter arrives. Second, the file is read. Third, the rule is applied. Without it: a clerk with no files would accept the same application twice. Takeaway: a decision usually needs something that was kept.
+@photo p2 | People waiting their turn outside a building
+  rl_line
+  how: Look at the line of people along the path.
+  desc: These are people waiting to be served at a building. They arrive faster than the door lets them in, so they stand in order. A backend does the same with waiting requests. Takeaway: when work arrives faster than it is handled, it has to rest somewhere in a line.
+## 3
+Learn these words first. Every later step uses them, and each has one plain meaning here.
+|Word|Plain meaning|Example|
+|Client|The program that asks|The app on your phone|
+|Server|The program or computer that answers|A computer in a data centre|
+|Request|One message asking for something|Send me a login code|
+|Response|The message that answers|Code sent, or try later|
+|Data|Facts a program can keep or send|Your phone number|
+|Store|A place that keeps data|A database|
+|Rule|A condition with an outcome|At most 3 codes an hour|
+|Status code|A number in the response that says what happened|200 means success|
+A protocol (an agreed set of rules for messages) lets the client and the server understand each other.
+That is, without an agreed format the server would receive bytes and not know what they ask for.
+@seq d3 | The basic words in one exchange
+  actors: Client; Server; Store
+  0>1 request
+  1>2 look up data
+  2>1 data
+  1>0 response
+  how: Read from top to bottom, following the numbered arrows.
+  desc: The client is on the left, the server is in the middle and the store is on the right. First, the client sends a request. Second, the server asks the store. Third, the store returns data. Fourth, the server sends a response. Without it: the words client, server and store stay abstract. Takeaway: most exchanges have someone asking, someone answering and something kept.
+@photo p3 | A real cabinet of network equipment
+  rack
+  how: Look at the many white cables plugged into the cabinet.
+  desc: This is a rack (a metal frame that holds computers and network gear). The cables are the physical path along which requests and responses travel. Takeaway: behind the words client and server there are real wires and machines.
+## 4
+Official definition of HTTP (RFC 9110, section 3.4): "HTTP is a stateless request/response protocol for exchanging 'messages' across a connection." [1]
+That is, one side asks, the other answers, and the protocol does not by itself remember your earlier requests. Stateless means exactly that.
+In simple words: you ask a question and get an answer, and anything to be remembered must be kept somewhere else.
+Official definition of rate limiting (RFC 6585, section 4): "The 429 status code indicates that the user has sent too many requests in a given amount of time ('rate limiting')." [2]
+That is, rate limiting is about counting what one user sends during a period, and 429 is the number that reports the refusal.
+In simple words: you asked too often, so please wait.
+Now the map itself. No standards body defines "Move, Rest, Decide"; it is the teaching model of this note.
+Official pages do use a related split: data in transit (travelling over a network) and data at rest (held in storage) [5].
+Move answers the question of how two parties talk. A communication pattern (an agreed way for two programs to exchange messages) belongs here.
+Rest answers where data is kept and how it is found again. Decide answers what should happen to the thing that arrived.
+@layers main | The map: three jobs and what falls under each
+  Move: Request and response; Streaming; Publish and subscribe; Queue
+  Rest: Database; Index; Cache; File storage
+  Decide: Rate limit; Input validation; Login check; Business rule
+  how: Read one row at a time, from the top. The label on the left is the job, and the boxes are its common tools.
+  desc: The top row lists the common ways data moves. The middle row lists the places and helpers that keep data. The bottom row lists the common checks that decide. First, find the job you need. Second, pick the tool in that row. Without it: the twelve words look like twelve unrelated subjects. Takeaway: ask which of the three jobs a tool does.
+Why this matters so much: a slow system, a wrong answer and an abused system usually point at different rows. Knowing the row tells you where to look first.
+By this I mean that slowness often points at moving or resting, while a wrong yes or no points at deciding.
+What this is NOT: it is not three separate machines. One program often does all three within a few milliseconds.
+It is also not a perfect sorting. A queue holds data for a while so that it can move later, so it touches two rows.
+In other words, ==the three jobs are questions you ask, not boxes a tool is locked inside==.
+@photo p4 | A real server where all three jobs run
+  server
+  how: Look at the stack of flat computers, each with small lights.
+  desc: These are servers, mounted one above another. One such machine can receive requests, keep data in memory or on disks and run the checks. Takeaway: the three jobs are done by the same physical kind of computer.
+* Move says how data travels, rest says what is remembered, and decide says what happens next.
+## 5
+We now build a small system and add one piece each time something hurts. The product is a service that sends login codes.
+Stage 1 is only movement. The app sends a request, and the server sends a code. That is, nothing is remembered and nothing is checked.
+Stage 2 adds rest. The server must compare the code you type later, so it has to keep the code somewhere.
+Stage 3 adds the first decision. A wrong or old code must be refused, so the server applies a rule to what you typed.
+Stage 4 brings abuse. Someone asks for thousands of codes, and each text message costs money. A rate limiter counts requests and refuses the extra ones [12].
+Stage 5 brings slowness. Sending a text takes seconds, so the server puts the job in a queue and answers you at once [11].
+That is, ==each new piece exists because an earlier stage failed== in a way you could feel.
+Finally, notice that the pieces came from different rows of the map, one problem at a time.
+@down d4 | The login-code service grows
+  Stage 1: ask and receive a code > Stage 2: keep the code > Stage 3: refuse a wrong code > Stage 4: limit repeated asking
+  how: Read from the top. Each box adds one thing to the box above it.
+  desc: The first box is pure movement. The second adds storage. The third adds a rule about correctness. The fourth adds a rule about how often. First, the simple service works. Second, each new problem forces one addition. Without it: all the parts would be added at once with no reason. Takeaway: add a piece only when a problem asks for it.
+@flow d5 | Stage 5, the slow work waits in a queue
+  Your request > Queue of send jobs > Worker sends the text
+  edges: add job; take job
+  how: Follow the arrows from left to right.
+  desc: The request creates a job (a small description of work to do). The queue keeps the job until a worker (a program that does background work) takes it. First, you get a quick answer. Second, the text is sent a moment later. Without it: you would stare at a spinning button while the phone company replies. Takeaway: a queue lets the answer come before the slow work ends.
+@photo p5 | An opened server showing its parts
+  rack1u
+  how: Look inside the open machine at the boards and drive bays.
+  desc: This server is pulled out and opened. Inside are processors that decide, memory and disks that keep data, and network ports that move it. Takeaway: the growing design still runs on ordinary parts like these.
+## 6
+This map sits above individual tools. It helps at the start of a design, when you are still choosing what you need.
+|Design level|Question the map raises|Example|
+|Requirements|What must be remembered and refused?|Codes expire after five minutes|
+|High-level design (current focus)|Which tools move, keep and check data?|Queue, database, rate limiter|
+|Application design|In what order do the three happen?|Check login before reading data|
+|Low-level design|How is each tool configured?|Index on the phone number|
+The Move row is where the whole subject of communication patterns lives [1][11]. The table shows how those patterns relate to it.
+|Communication pattern|Who starts|Where it sits on the map|
+|Request and response|Client|Move|
+|Short and long polling|Client, repeatedly|Move, asking again and again|
+|WebSockets and server-sent events|Either side, or server|Move, as a stream|
+|Webhooks|Another server|Move, a request sent to you|
+|Publish and subscribe|Publisher|Move, to many receivers|
+|Message queue|Producer|Move, with a short rest|
+That is, every communication pattern is a way of moving, but not every backend tool is a communication pattern.
+For example, an index never talks to anyone. It only helps a store find data that is resting.
+Where each pattern gets its own full lesson, see the Backend Communication Design Patterns notes. This note only places them on the map.
+@flow d6 | Where a communication pattern fits
+  Communication pattern > describes the Move row only > Rest and Decide happen behind it
+  how: Read the three boxes from left to right.
+  desc: The first box is the pattern, such as request and response. The second says it describes movement. The third says that storage and rules work behind the movement. First, a message arrives by some pattern. Second, the server keeps or reads data and applies rules. Without it: you might think a rate limiter is a kind of communication pattern. Takeaway: a pattern carries the data, and other parts treat it.
+@photo p6 | A team planning a design on boards
+  rl_board
+  how: Look at the person writing on the standing board.
+  desc: People draw a design on boards before building it. At this stage they ask what must move, what must be kept and what must be refused. Takeaway: the map is a planning tool first.
+## 7
+The concept has three named parts, one for each job. Each part gets the same layout, so you can compare them.
+|Part|Question it answers|Common tools|
+|Move|How do two parties talk?|Request and response, streaming, publish and subscribe, queue|
+|Rest|Where is it kept, and how is it found?|Database, index, cache, file storage|
+|Decide|What should happen to it?|Rate limit, input validation, login check, business rule|
+### Move: data travelling between programs
+Definition of data in transit (Wikipedia, Digital data): data that "is data en route between source and destination, typically on a computer network." [5]
+That is, it has left one place and has not yet arrived at the other.
+Its job: Move carries a message from the program that has it to the program that needs it.
+What goes in: a message with an address, a type and content, such as your phone number.
+What comes out: the same content at the other end, or an error saying that it did not arrive.
+What it uses: network protocols such as HTTP and WebSocket, and message brokers (programs that pass messages between services) [1][11].
+@flow m0 | Move, sending side and receiving side
+  Sender builds a message > Network carries it > Receiver reads it
+  how: Follow the arrows from left to right.
+  desc: The sender packs the content and the address. The network carries the packet of bytes. The receiver unpacks it. First, the message is built. Second, it travels. Third, it is read. Without it: data would stay where it was created. Takeaway: moving always has a sender, a path and a receiver.
+Request and response is the pattern where a client asks once and waits for one answer. It is what happens when you open a web page [1].
+For example, your app asks for your profile, and the server replies with it. The exchange then ends.
+@seq m1 | Request and response
+  actors: App; Server
+  0>1 ask for profile
+  1>0 profile
+  how: Read from top to bottom.
+  desc: The app is on the left and the server is on the right. First, the app asks. Second, the server answers. The app waits between the two arrows. Without it: the app could not fetch anything on demand. Takeaway: one question, one answer.
+Streaming is sending a continuous flow of pieces over one open connection instead of one finished answer. Live scores and video are common examples.
+In other words, the receiver starts using the data before all of it exists. If the connection drops, it must reconnect and ask where to continue.
+@seq m2 | Streaming
+  actors: App; Server
+  0>1 open the stream
+  1>0 score 1
+  1>0 score 2
+  1>0 score 3
+  how: Read from top to bottom and count the answers.
+  desc: The app asks once to open the stream. The server then sends several pieces as they happen. First, the connection opens. Second, each new score arrives by itself. Without it: the app would ask again every second. Takeaway: one opening, many deliveries.
+Publish and subscribe means a sender publishes a message to a topic (a named channel), and every subscriber receives a copy. The sender does not know who listens [10][11].
+For example, an "order placed" message can reach the email service and the stock service at the same time.
+@graph m3 | Publish and subscribe
+  nodes: Order topic; Order service; Email service; Stock service
+  links: 2-1; 1-3; 1-4
+  how: Start at the order service and follow the lines through the topic.
+  desc: The order service publishes to the topic. The email service and the stock service both subscribe. First, one message is published. Second, each subscriber gets its own copy. Without it: the order service would have to call every other service itself. Takeaway: one publisher, many listeners.
+Queue is a line of jobs that waits until a worker takes each one, usually one worker per job [9][11].
+This is the case that touches two rows. The job moves from sender to worker, and it rests in the line in between.
+@flow m4 | A queue between sender and workers
+  Sender > Queue holds jobs > One worker per job
+  how: Read from left to right.
+  desc: The sender adds jobs at one end. The queue keeps them in order. A free worker takes the next one. First, jobs pile up safely during a rush. Second, workers drain the line at their own speed. Without it: a sudden rush would overload the workers. Takeaway: a queue moves work and also lets it wait.
+|Pattern|Receivers|Good for|
+|Request and response|One|Fetching or saving something now|
+|Streaming|One, over time|Live updates and large media|
+|Publish and subscribe|Every subscriber|Telling many services about an event|
+|Queue|One worker per job|Slow work done later|
+Worked example: you tap "Send code". Request and response carries the tap, and a queue carries the send job to a worker.
+Without it: with no movement, the server never hears your tap, and you never receive the code.
+@photo m9 | A network cable, one physical path for moving data
+  rj45
+  how: Look at the clear plug at the end of the red cable.
+  desc: This is an Ethernet cable with its plug. Bits travel through the copper wires inside it, from one machine to the next. Takeaway: every pattern above finally rides on a physical path like this one.
+### Rest: data kept and found again
+Definition of data at rest (Wikipedia, Digital data): "Data at rest in information technology means data that is housed physically on computer data storage in any digital form" [5]
+That is, the data is written somewhere and is not travelling at that moment.
+Its job: Rest keeps data so that it can be found again later.
+What goes in: a fact to remember, such as a code and the time it expires.
+What comes out: the same fact when somebody asks for it by name or number.
+What it uses: databases, indexes, caches and file storage, which run on memory and disks.
+@flow r0 | Rest, writing and reading
+  Write the fact > Keep it in a store > Read it later
+  how: Follow the arrows from left to right.
+  desc: First, a program writes a fact. Second, the store keeps it. Third, a later request reads it back. Without it: each request would start with no memory of the past. Takeaway: resting means write now and read later.
+Database is an organised store of records that programs can write, read and change. NIST calls it "A repository of information or data, which may or may not be a traditional relational database system." [4]
+For example, a table of users holds one row for each person, with a phone number and a name.
+@flow r1 | A database keeps records
+  Server writes a user > Database keeps the row > Server reads it back
+  how: Read from left to right.
+  desc: The server sends the new user to the database. The database stores it as a row (one record). Later the server asks for it. Without it: users would vanish when the server restarts. Takeaway: a database is the main long memory.
+Index is an extra structure that lets a store find a row without reading every row. It works like the index at the back of a book.
+The price is more space and slower writes, because the index must be updated too. In other words, ==you pay on writing to save on reading==.
+@flow r2 | With and without an index
+  Ask for one phone number > Look in the index > Jump to the row
+  how: Read from left to right.
+  desc: The question arrives with a phone number. The index holds the numbers in a searchable order and points to each row. First, find the number. Second, jump to its row. Without it: the database reads every row until it meets the number. Takeaway: an index trades space for speed.
+Cache is a small fast copy of data kept close to where it is needed. Wikipedia says it "is a hardware or software component that stores data so that future requests for that data can be served faster" [6].
+The danger is a stale copy (an old value shown after the real one changed). That is why cached values usually get an expiry time.
+@seq r3 | A cache in front of a database
+  actors: Server; Cache; Database
+  0>1 ask
+  1>0 not here
+  0>2 ask
+  2>0 value
+  0>1 keep a copy
+  how: Read from top to bottom.
+  desc: The server asks the cache first. The cache does not have the value, so the server asks the database. The server then saves a copy in the cache. Without it: every request reaches the database. Takeaway: the next request for the same value stops at the cache.
+File storage keeps whole files such as photos, videos and documents, each found by a name or path.
+For example, a profile picture goes to file storage, while the database row keeps only its address.
+@flow r4 | File storage beside a database
+  Upload a photo > File storage keeps the file > Database keeps its address
+  how: Read from left to right.
+  desc: The photo itself is large, so it goes to file storage. The database keeps a short address that points to it. First, store the file. Second, save the address. Without it: huge files would swell the database and slow other work. Takeaway: keep big files and their addresses apart.
+|Tool|Speed|What it is for|
+|Database|Medium|The trusted copy of records|
+|Index|Makes finding fast|Looking up rows by a field|
+|Cache|Very fast|Repeated reads of the same value|
+|File storage|Slower per file|Photos, videos and documents|
+Worked example: the login code is written with an expiry time. When you type it, the server reads it back and compares.
+Without it: with no memory, the server could not know which code it sent you.
+@photo r9 | A memory module, where fast data rests
+  rl_ram
+  how: Look at the row of contacts along the bottom edge.
+  desc: This is RAM (fast working memory that forgets when power stops). Caches usually keep their data here. Takeaway: fast storage is a real part, and it loses its contents without power.
+### Decide: rules applied to what arrives
+Official definition of authentication (NIST SP 800-82r3, from FIPS 200): "Verifying the identity of a user, process, or device, often as a prerequisite to allowing access..." [3]
+That is, the system first checks who is asking, before it lets that someone do anything.
+Its job: Decide looks at a request and at what is remembered, then chooses what happens.
+What goes in: the request, the facts read from storage and a rule.
+What comes out: allow, refuse or change, together with a status code that explains it.
+What it uses: rate limiters, validation code, login and permission checks, and the rules of the business.
+@flow e0 | Decide, what goes in and what comes out
+  Request plus stored facts > Rule > Allow or refuse
+  how: Follow the arrows from left to right.
+  desc: The request and the stored facts enter together. The rule compares them. The result is an answer. First, gather the facts. Second, apply the rule. Without it: every request would be accepted. Takeaway: a decision is a rule applied to a request and a memory.
+Rate limit is the largest number of requests one caller may make in a period. The rate limiter counts them and answers 429 when the number is passed [2][12].
+A common method is the token bucket (a counter refilled at a steady speed, where each request takes one token). It allows short bursts [12].
+@moverest e1 | A rate limiter at work
+  how: Follow the numbers from 1 to 4. The red arrow is the refusal.
+  desc: First, the request reaches the limiter. Second, the limiter reads the count for this user. Third, it compares the count with the limit. Fourth, an allowed request moves on to the server. A refused one gets 429. Without it: one caller could use up the whole service. Takeaway: count, compare, then allow or refuse.
+Validation checks that the input is correct and useful before anything is done with it [7].
+For example, a phone number with letters in it is refused at once, usually with status 400 (bad request).
+@down e2 | Input validation
+  Input arrives > Is the format right? > Is the value sensible? > Accept or return 400
+  how: Read from the top box to the bottom box.
+  desc: The input is checked for shape first and for meaning second. First, a phone number must be digits. Second, it must have a believable length. Without it: bad values are stored and break things later. Takeaway: check input before trusting it.
+Login check confirms who is asking, and then a permission check confirms what that person may do.
+The first is called authentication and gives 401 when it fails. The second is called authorisation and gives 403.
+@down e3 | Two questions at the door
+  Who are you? (else 401) > What may you do? (else 403) > Do the work
+  how: Read from the top box to the bottom box.
+  desc: The first box checks identity. The second checks permission. Only then is the work done. First, you prove who you are. Second, the system checks your rights. Without it: anyone could read anyone's data. Takeaway: identity comes before permission.
+Business rule is a condition that comes from how the organisation works, not from how computers work [8].
+For example, a refund is allowed only within thirty days. A computer would happily refund after a year unless somebody wrote that rule.
+@down e4 | One business rule, a refund
+  Customer asks for a refund > Read the purchase date > Within 30 days? > Refund or refuse
+  how: Read from the top box to the bottom box.
+  desc: The request arrives. The system reads the stored date. The rule compares it with today. The answer follows. Without it: the company loses money it never agreed to return. Takeaway: business rules turn company policy into code.
+|Check|Question it asks|Usual answer when it fails|
+|Rate limit|Are you asking too often?|429|
+|Input validation|Is the input correct?|400|
+|Login check|Who are you, and may you do this?|401 or 403|
+|Business rule|Does our policy allow it?|A clear refusal, often 409 or 422|
+Worked example: your fourth code request within an hour is counted, compared with the limit of three, and refused with 429.
+Without it: the service would send endless paid text messages to anyone who asked.
+@photo e9 | A keypad lock, a decision you can touch
+  doorlock
+  how: Look at the keypad lock on the door.
+  desc: The lock receives a code, compares it with the codes it remembers and then opens or stays shut. A backend check does the same with a request. Takeaway: a decision needs an input, a memory and a rule.
+## 8
+Here is one full request, so you can watch the three jobs take turns. You ask for a login code.
+Step 1: the app sends the request to the server. This is Move.
+Step 2: the server checks that the phone number looks right. This is Decide.
+Step 3: the limiter reads your count and compares it with three per hour. That is, it rests and then decides.
+Step 4: the server creates a code and writes it with an expiry time. This is Rest.
+Step 5: the server places a send job in a queue, and a worker takes it later. This is Move again.
+Step 6: the server answers "code sent". In other words, the response travels back before the text has arrived.
+Finally, you type the code. The server reads the stored one, compares and lets you in.
+@seq d8 | Asking for a code, end to end
+  actors: App; Server; Store; Worker
+  0>1 1 send code
+  1>2 2 read count
+  2>1 3 count is 1
+  1>2 4 save code
+  1>3 5 send job
+  1>0 6 code sent
+  how: Read from top to bottom. The number on each arrow matches the order in the text.
+  desc: The app asks the server. The server reads the count from the store and then saves the new code. It hands the send job to the worker and answers the app. First, checks happen. Second, data is written. Third, slow work is handed off. Without it: the order of the three jobs stays hidden. Takeaway: one request switches between move, rest and decide several times.
+@photo p8 | A home router, the first stop of your request
+  router
+  how: Look at the box with two antennas.
+  desc: This is a home router. Your request leaves the phone by radio, reaches a box like this and continues to the server. Takeaway: the movement in step 1 passes through real devices.
+## 9
+Take a tap-to-pay purchase in a shop. It is familiar, and all three jobs happen in about a second. This is a typical simplified design, not one company's system.
+|Word you need|Meaning in this example|
+|Terminal|The small machine you tap your phone on|
+|Balance|The money the account has available|
+|Ledger|The permanent list of payments|
+|Fraud rule|A condition that flags a suspicious payment|
+Step 1: you hold your phone to the terminal, and the payment details travel to the bank's systems. You see a spinning circle.
+Step 2: the system checks the card and reads the balance. That is, it needs identity and stored facts together.
+Step 3: rules compare the amount with the balance and look for unusual behaviour. For example, two purchases in distant cities within minutes may be refused.
+Step 4: the payment is written to the ledger. In other words, it now rests permanently.
+Step 5: "Approved" travels back to the terminal, and a receipt message is queued for your phone.
+Without it: with no rules, a stolen card would work forever. With no stored ledger, nobody could prove that you paid.
+@down d9 | A tap payment
+  Terminal sends payment > Check card and balance > Apply fraud rules > Write to ledger > Approved
+  how: Read from the top box to the bottom box.
+  desc: The payment travels in, is checked against stored facts, is judged by rules, is written down and is answered. First, movement. Second, reading and deciding. Third, writing. Fourth, movement back. Without it: the second of waiting looks like magic. Takeaway: paying is move, rest and decide in one second.
+@photo p9 | A phone held to a payment terminal
+  nfcpay
+  how: Look at the phone close to the white terminal.
+  desc: This is the moment of step 1. The phone and the terminal exchange data over a very short radio link. Takeaway: a tap starts the whole chain.
+What to notice: First, the decision is only as good as the stored facts it reads. Second, the receipt can be late, but the ledger entry cannot be lost.
+## 10
+You will meet this map in ordinary work. Whenever a new feature is requested, ask the three questions in turn.
+That is, what has to travel, what has to be remembered and what has to be refused.
+|Feature|Move|Rest|Decide|
+|Chat app|Stream of messages|Message history|Who may join the group|
+|Online shop|Request and response|Products and orders|Is the item in stock?|
+|Video site|Streaming|Video files and watch history|Is this video allowed here?|
+|Food delivery|Publish order events|Order status|Can the driver take it?|
+For example, a beginner who builds a small shop can list the three answers on one page before writing code.
+@flow d10 | Three questions for any new feature
+  What must travel? > What must be remembered? > What must be refused?
+  how: Read from left to right and answer each question in order.
+  desc: The first box leads you to a communication pattern. The second leads you to storage. The third leads you to checks. First, name the messages. Second, name the facts. Third, name the refusals. Without it: a feature is built and the refusals are forgotten. Takeaway: three questions make a first design.
+@photo p10 | A network switch with cables plugged in
+  switch
+  how: Look at the yellow and red cables in the ports.
+  desc: A switch (a device that passes data between machines on a local network) connects servers together. It serves the Move job only. Takeaway: some hardware does just one of the three jobs.
+## 11
+Now look inside the tools themselves. Each tool also does all three jobs on a small scale.
+A queue product moves messages, keeps them on disk and decides which worker gets the next one.
+A database moves results to you, keeps the rows and decides whether your login may read them.
+A rate limiter receives a request, keeps a counter and decides to pass or refuse [12][13].
+Redis (a store that keeps data in memory) is often chosen for counters, because reading and adding are very fast [12][13].
+That is, ==the map repeats inside every component, only smaller==.
+A shared counter must change in one unbroken step. Otherwise two servers both read "2" and both allow a third request.
+@flow d11 | Inside a rate limiter
+  Receive the request > Add one to the counter > Compare with the limit
+  how: Read from left to right.
+  desc: The limiter receives a request, increases the stored counter and compares the result. The adding happens as one unbroken step. First, receive. Second, count. Third, judge. Without it: two requests at the same moment could both slip through. Takeaway: a tool that looks like one job is often all three.
+@photo p11 | A blade server pulled from its chassis
+  blade
+  how: Look at the flat board with processors and drive bays.
+  desc: This is one blade (a thin server that slides into a shared cabinet). Its network ports move data, its memory and drives keep data, and its processors run the checks. Takeaway: one component holds all three jobs.
+## 12
+The program below runs one request through the jobs in order. It keeps everything in memory, so you can run it as it is.
+That is, it is a teaching sketch and not production code. A real service would use a shared store and would expire the counts.
+```
+# move_rest_decide.py
+counts = {}                      # Rest: requests per user
+codes = {}                       # Rest: code per user
+outbox = []                      # Move: jobs waiting to be sent
+LIMIT = 3
+
+def send_code(user, phone):
+    if not phone.isdigit():                      # Decide: validation
+        return 400, "phone number must be digits"
+    counts[user] = counts.get(user, 0) + 1       # Rest: count this request
+    if counts[user] > LIMIT:                     # Decide: rate limit
+        return 429, "too many requests"
+    codes[user] = f"{counts[user] * 1111:04d}"   # Rest: save the code (never do this for real)
+    outbox.append((phone, codes[user]))          # Move: queue the text
+    return 200, "code sent"
+
+for attempt in range(1, 5):                      # Move: four requests arrive
+    print(attempt, *send_code("asha", "0170000000"))
+print("jobs waiting:", len(outbox))
+```
+Line by line, the dictionaries are the resting data. The list called outbox stands in for a queue.
+For example, the fourth attempt prints 429, and only three jobs wait to be sent.
+Caution: the codes here are predictable on purpose. Real codes must be random, short-lived and limited in wrong guesses.
+@down d12 | What the program does for each request
+  Validate the phone number > Count the request > Compare with the limit > Save a code and queue the text
+  how: Read from the top box to the bottom box.
+  desc: The first box can end the request with 400. The third can end it with 429. Only an allowed request reaches the last box. First, check input. Second, count. Third, judge. Fourth, store and hand off. Without it: the code reads as one block with no structure. Takeaway: the order of checks is part of the design.
+@photo p12 | A network card, where a program's messages leave the machine
+  nic
+  how: Find the green board and the socket on its bracket.
+  desc: This card connects a computer to a cable. A real version of the program would receive its requests through hardware like this. Takeaway: the program's Move job ends in a physical card.
+## 13
+Each job can fail, and each fails in its own way. Test them separately, then together.
+If movement fails, the client may not know whether the request arrived. That is, sending it again might do the work twice.
+The usual answer is an idempotency key (a unique label for one action, so a repeat is recognised).
+If storage fails, a check cannot read its facts. The team must choose beforehand to allow everything or refuse everything.
+For example, a rate limiter often allows requests when its store is down, while a login check must refuse them [12].
+If a rule is wrong, the system fails quietly, because it still answers. In other words, test the edges: the third request and the fourth.
+|Job|Test to run|What should happen|
+|Move|Cut the network after sending|A safe retry, with no double work|
+|Rest|Stop the store|The chosen fail-open or fail-closed answer|
+|Decide|Send the request at the exact limit|The limit is allowed, one more is refused|
+@flow d13 | Testing the edge of a rule
+  Request 3 of 3: allowed > Request 4: refused with 429 > Next hour: allowed again
+  how: Read from left to right.
+  desc: The test sends requests up to the limit and one beyond it, then waits for the period to end. First, the last allowed one succeeds. Second, the next one is refused. Third, the count resets. Without it: an off-by-one mistake goes unnoticed. Takeaway: test exactly at the boundary.
+@photo p13 | Circuit breakers, hardware that refuses
+  rl_breaker
+  how: Look at the two switches on the black breakers.
+  desc: A circuit breaker cuts the power when too much current flows. Software uses the same name for a guard that stops calling a failing part. Takeaway: refusing on purpose can protect the whole system.
+## 14
+At larger sizes the three jobs pull against each other. This step shows the main tensions.
+First, copies make reading faster but make truth harder. A cache or a second database can show an old value for a while.
+Second, many servers must share what they remember. If each keeps its own counter, a limit of three can become thirty across ten servers [12].
+Third, a queue hides slowness but can grow without end. That is, you must watch its length and refuse work when it is too long [11].
+Fourth, checks cost time. In other words, a decision that needs three network reads can be slower than the work itself.
+Fifth, some systems keep recent counts in local memory and sync later. By this I mean they accept small errors in exchange for speed [13].
+Finally, ==most scaling problems are a question of where the data rests and who may see it==.
+@graph d14 | Ten servers, one shared counter
+  nodes: Shared counter; Server 1; Server 2; Server 3
+  links: 1-2; 1-3; 1-4
+  how: Start at any server and follow its line to the shared counter.
+  desc: Three servers stand for many. All of them read and change the same counter. First, a request reaches any server. Second, that server updates the shared count. Without it: each server would allow the full limit by itself. Takeaway: shared decisions need shared memory.
+@photo p14 | Long rows of server racks
+  rl_racks
+  how: Look at the many blue and green lights across the racks.
+  desc: These racks hold many machines working together. A counter or a cached value on one machine is invisible to the others unless it is shared. Takeaway: scale turns memory into a sharing problem.
+## 15
+The words in this map have different ages. The split into moving and stored data is old, while the three-word title was chosen for this note.
+Early networks moved messages between computers with dedicated machines. The IMP (Interface Message Processor) did this for the ARPANET, first in 1969.
+Databases grew up to answer the resting question. Checks such as logins appeared once many people shared one computer.
+The name "rate limiting" is written into the HTTP status code 429, published in RFC 6585 in 2012 [2].
+That is, Move, Rest and Decide are plain names for old ideas. Use them to think, and use the standard names when you speak to others.
+|Name in this note|Standard words you will hear|
+|Move|Data in transit, communication, messaging|
+|Rest|Data at rest, storage, persistence|
+|Decide|Validation, authentication, authorisation, rate limiting, business logic|
+@flow d15 | From plain name to standard name
+  Plain question > Plain name > Standard term
+  how: Read from left to right.
+  desc: A plain question such as how do we talk leads to the name Move, and then to terms like messaging. First, ask. Second, group. Third, use the standard term. Without it: the plain names might be mistaken for official ones. Takeaway: the three words are a memory aid.
+@photo p15 | An early message-moving machine
+  imp
+  how: Read the label on the front panel.
+  desc: This is an Interface Message Processor, one of the machines that passed messages in the ARPANET. Its job was the Move row. Takeaway: moving data once needed a cabinet of its own.
+## 16
+It is three in the morning and users cannot log in. The map gives you an order for searching.
+First, is data arriving? Look for timeouts, refused connections and a growing queue. That is, check the Move row.
+Second, can the service read and write? A full disk or an unreachable database belongs to Rest.
+Third, is a rule refusing people? For example, a limit set too low returns 429 to honest users [12].
+A classic trap links two rows. A cache expires, every server asks the database at once, and the database slows down.
+Retries then add more movement. In other words, one slow part can multiply the load on itself.
+Finally, ==write down which row failed, so the next person starts there==.
+@down d16 | A night-time search order
+  Is data arriving? > Can we read and write? > Is a rule refusing? > Fix that row first
+  how: Read from the top box to the bottom box.
+  desc: Three questions narrow the fault to one job. First, check movement. Second, check storage. Third, check rules. Without it: people restart things at random. Takeaway: search by job, not by guess.
+@photo p16 | Server lights that someone must read at night
+  rl_server
+  how: Look at the green lights on the left and the rows of drives.
+  desc: Lights on real servers show power, network and drive activity. They are a first clue about whether data is moving or resting normally. Takeaway: the three jobs leave visible signs.
+## 17
+These mistakes are common at the start. Each one comes from mixing up the three jobs.
+That is, the fix is usually to ask which job the tool was meant to do.
+|Mistake|Why it hurts|Better choice|
+|Treating a cache as the only copy|A restart loses the data|Keep the trusted copy in a database|
+|Using a queue when an answer is needed now|The user waits with no result|Use request and response|
+|Adding an index to every column|Writes slow down and space grows|Index what you really search by|
+|Checking input only in the app|Anyone can call the server directly|Validate again on the server|
+|One rate counter per server|The real limit is multiplied|Share the counter|
+@flow d17 | The check that must not be skipped
+  App checks the form > Server checks again > Database is safe
+  how: Read from left to right.
+  desc: The app check is for comfort, because it tells the user early. The server check is for safety, because requests can skip the app. First, the friendly check. Second, the real one. Without it: a hand-made request stores bad data. Takeaway: never trust the client.
+@photo p17 | A speed limit sign on a road
+  rl_sign
+  how: Look at the number inside the red circle.
+  desc: A speed limit is a rule shown where it applies. A backend limit works better when the client is told it too, for example with a retry time. Takeaway: a clear limit prevents repeated mistakes.
+## 18
+Some ideas sit close to this map. Knowing the difference stops confusion.
+|Idea|How it relates|
+|CRUD (create, read, update, delete)|Names four actions on resting data only|
+|Data in transit and at rest|Two states of data; they leave out deciding|
+|Input, process, output|An older split; "process" covers deciding and more|
+|MVC (model, view, controller)|Organises code, not the life of data|
+|Communication patterns|The detailed lessons inside the Move row|
+For example, encryption is applied to data both in transit and at rest. That is, one protection can follow data across two rows.
+@flow d18 | Two states and one action
+  In transit > At rest > Judged by rules
+  how: Read the boxes from left to right.
+  desc: The first two boxes are states that security pages name. The third is the action this note adds. First, data travels. Second, it is kept. Third, rules act on it. Without it: the decision work has no place on the map. Takeaway: states describe data, while deciding describes what we do.
+@photo p18 | A wall socket with its wires exposed
+  walljack
+  how: Look at the coloured wires held in their slots.
+  desc: This is the inside of a network wall socket. It only passes signals on; it stores nothing and judges nothing. Takeaway: a pure Move part is a useful contrast with parts that do more.
+## 19
+Use the map when you start a design, read a new tool's page or search for a fault. Do not use it as a strict filing system.
+|Choice|You gain|You pay|
+|Answer now with request and response|Simple and clear|The user waits for slow work|
+|Hand work to a queue|Fast reply and a buffer|Results come later and need tracking|
+|Add a cache|Faster reads|Stale values are possible|
+|Add an index|Faster searches|Slower writes and more space|
+|Add more checks|Safer system|More time for each request|
+In other words, every addition on any row has a price. By this I mean you add it when the problem is worth the price.
+For example, a small club website needs no queue and no cache. A database and input checks are enough.
+@flow d19 | Add only when a problem appears
+  Start simple > Measure what hurts > Add one tool for that row
+  how: Read from left to right.
+  desc: A small system starts with a request, a database and basic checks. Measuring shows which job is slow or unsafe. One tool is then added. Without it: tools are bought before any problem exists. Takeaway: the simplest design that works is the best start.
+@photo p19 | A large reel of optical fibre
+  fibre
+  how: Look at the orange cable wound on the wooden reel.
+  desc: Laying fibre is a big cost paid to move more data faster. Software choices are similar, although cheaper to undo. Takeaway: more capacity on any row has a price.
+## 20
+These questions test whether you can place a tool and explain why. Say the job first, then the trade-off.
+|Question|A short good answer|
+|Where does a rate limiter belong?|Decide, using a counter that rests, usually met during request and response|
+|Is a queue movement or storage?|Both: it moves work and keeps it until a worker takes it|
+|Is every tool a communication pattern?|No, only ways of moving are|
+|Why not count in each server's memory?|Each server would allow the full limit|
+|Cache or database for the trusted copy?|Database; the cache is only a fast copy|
+That is, ==a good answer names the job, the reason and the price==.
+@flow d20 | A way to answer
+  Name the job > Give the reason > State the price
+  how: Read from left to right.
+  desc: The first box places the tool on the map. The second says why it is needed. The third shows you know its cost. First, place it. Second, justify it. Third, be honest about the price. Without it: the answer is a list of product names. Takeaway: reasons matter more than names.
+@photo p20 | A crowd waiting at an event
+  rl_queue
+  how: Look at the people gathered before the entrance.
+  desc: A crowd arriving at once is like a burst of requests. An organiser must decide who enters, where the rest wait and how fast to admit them. Takeaway: explain a system through a scene you can see.
+## 21
+Answer each question from memory first. Then compare with the answer column.
+|Question|Answer|
+|What are the three jobs?|Move, rest and decide|
+|Which row holds streaming?|Move|
+|Which row holds an index?|Rest|
+|What does status 429 mean?|Too many requests in a given time|
+|Who receives a published message?|Every subscriber of the topic|
+|Which check gives 401?|The login check, when identity is not proven|
+@flow d21 | Your own recall loop
+  Cover the answer > Say it aloud > Check and repeat
+  how: Read from left to right.
+  desc: Hide the right column, answer from memory and then look. First, cover. Second, answer. Third, check. Without it: reading the table feels like knowing it. Takeaway: recall builds memory better than rereading.
+@photo p21 | A card and a card reader
+  smartcard
+  how: Look at the card lying beside the small reader.
+  desc: The reader takes data from the card, the card keeps data on its chip and a program decides whether to accept it. Name the three jobs from this photo. Takeaway: you can now find the map in objects around you.
+## 22
+[1] RFC 9110, HTTP Semantics, section 3.4 (request/response). https://www.rfc-editor.org/rfc/rfc9110
+[2] RFC 6585, Additional HTTP Status Codes, section 4 (429, 2012). https://www.rfc-editor.org/rfc/rfc6585
+[3] NIST CSRC Glossary, "authentication" (NIST SP 800-82r3, from FIPS 200). https://csrc.nist.gov/glossary/term/authentication
+[4] NIST CSRC Glossary, "database" (NISTIR 7693). https://csrc.nist.gov/glossary/term/database
+[5] Wikipedia, "Digital data", sections Data at rest and Data in transit. https://en.wikipedia.org/wiki/Digital_data
+[6] Wikipedia, "Cache (computing)". https://en.wikipedia.org/wiki/Cache_(computing)
+[7] Wikipedia, "Data validation". https://en.wikipedia.org/wiki/Data_validation
+[8] Wikipedia, "Business logic". https://en.wikipedia.org/wiki/Business_logic
+[9] Wikipedia, "Message queue". https://en.wikipedia.org/wiki/Message_queue
+[10] Wikipedia, "Publish–subscribe pattern". https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern
+[11] Karan Pratap Singh, System Design (2022), chapters on message queues and publish-subscribe.
+[12] Alex Xu, System Design Interview, Volume 1, chapter 4: Design a rate limiter.
+[13] Zhiyong Tan, Acing the System Design Interview, chapter 8: Design a rate limiting service.
