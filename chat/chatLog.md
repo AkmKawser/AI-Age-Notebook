@@ -7253,3 +7253,11 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **Agentic log:** The Drive connector may not rename or move these folders, so used the Drive website. Renamed `01. Data` to `01. Science of Backend`, renamed the four topic cells in the Master Index, refreshed the local copy and renamed the local folder. Stopped before moving `05. Backend Communication Design Patterns`, because Drive warned that the move changes who can see it.
 
 **Agent:** Asked for approval of the move.
+
+## 2026-12-26 - Patterns folder moved
+
+**User:** Yes, move it.
+
+**Agentic log:** Moved `05. Backend Communication Design Patterns` into `01. Science of Backend` in Drive after the access warning was approved, checked that it is inside, and moved the matching local folder.
+
+**Agent:** Reported the move.
