@@ -804,7 +804,7 @@ Folder for Database. Holds the notes of this topic.
 | File | Purpose | Use case |
 |---|---|---|
 | `0.0 Database - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
-| `0.1 Single-Node Database Fundamentals (SQL & ACID).gdoc` | Note: Single-Node Database Fundamentals (SQL & ACID) | Study this topic |
+| `0.13 ACID Transactions, Concurrency Control & Isolation Levels.gdoc` | Note: ACID Transactions, Concurrency Control & Isolation Levels | Study this topic |
 
 ## `The Notebook/1. Fundamentals/07. Security and IAM/`
 
