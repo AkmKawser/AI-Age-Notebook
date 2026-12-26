@@ -7237,3 +7237,11 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **Agentic log:** Wrote a 22-step concept note with its learning list in `gdocs_notes/data/`, with official or named definitions, a part section each for Move, Rest and Decide, drawings and credited photos. A second agent did the beginner review (Rule 118); its findings were fixed. Passed the rules gate, uploaded to the `01. Data` folder, added row 1.0c to the Master Index and refreshed the local copy.
 
 **Agent:** Note published and indexed. Reported three small points the reviewer left open.
+
+## 2026-12-26 - Move, Rest, Decide diagram
+
+**User:** Create a beautiful diagram of "a backend moves data, rests it and decides about it", to paste into the note.
+
+**Agentic log:** Added `engine/scripts/draw_move_rest_decide_map.py`, drew the map, passed the diagram overlap check and looked at it by eye.
+
+**Agent:** Sent the PNG.
