@@ -7217,3 +7217,15 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **User:** for the real world project-2 elementor must be used.
 
 **Done:** Elementor is now the required page builder. Doc 1.5: added to the stack and plugin tables, install order and price check; the "not chosen" section became "Page builder: Elementor (required)" with its risks and handling; new stack diagram. Docs 1.1, 1.2 and 1.4: statements that used a block theme or left the builder open now name Elementor. Builder scripts updated. Elementor prices were not checked. The build stays on hold.
+
+## 2026-12-26 - "Move, rest, decide" section added to note 0.1
+
+**User (Bengali):** Read our data note, "Data Flow & Storage Mental Model". The rate limiter starts under the request-response communication pattern, right? Does everything fall under some communication pattern? And what is its link with the Data Flow & Storage Mental Model? Think intuitively.
+
+**Agent:** Not everything falls under a communication pattern: only data that moves does. A backend moves data, stores it, and decides about it. The rate limiter is a gate on a flow: a request arrives, a stored count is read, it decides, then passes the request on or returns 429. Offered to add this to note 0.1.
+
+**User:** "Yes, add it"
+
+**Agentic log:** Read the rules files fully. Added `move_rest_decide()` to `alex_xu_patterns.py` and the `@moverest` kind to `note_md.py`; built the section and passed the rules gate (type step). Inserted only new content between sections 4 and 5 of the note: two tables, diagram 5, a credited keypad-lock photo as diagram 6, and a key idea. Removed the literal `**` marks the builder left in the new text, and checked the pages as PDF. The whole note still fails the gate on older points (body size, banner, missing diagram descriptions, one missing "How to read", unmeasured old diagrams); those were not touched.
+
+**Agent:** Section added; reported the older gaps.
