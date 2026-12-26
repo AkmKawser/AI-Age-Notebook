@@ -7277,3 +7277,11 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **Agentic log:** Moved `0.0 Data - Overview`, `0.1 Data Flow & Storage Mental Model` and `0.3 Move, Rest, Decide` into the Drive `.trash` folder. One was moved with the Drive connector and two on the Drive website, after its notice that access given through the folder ends. The Master Index rows were left as they are.
 
 **Agent:** Reported the move and asked about the old index rows.
+
+## 2026-12-27 - Old index rows removed
+
+**User:** Yes, remove them.
+
+**Agentic log:** Removed the rows for 0.0 Data - Overview, 0.1 Data Flow & Storage Mental Model and 0.3 Move, Rest, Decide from the Master Index, keeping the Science of Backend row, then refreshed the local copy.
+
+**Agent:** Reported the removal.
