@@ -29,6 +29,7 @@ Folder for Science of Backend. Holds the notes of this topic.
 | `0.0 Data - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
 | `0.1 Data Flow & Storage Mental Model.gdoc` | Note: Data Flow & Storage Mental Model | Study this topic |
 | `0.3 Move, Rest, Decide  What a Backend Does with Data.gdoc` | Note: Move, Rest, Decide  What a Backend Does with Data | Study this topic |
+| `Science of Backend.gdoc` | Note: Science of Backend | Study this topic |
 
 ## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/`
 
