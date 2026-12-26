@@ -27,6 +27,25 @@ Folder for Science of Backend. Holds the notes of this topic.
 | `0.2 Data Serialization, Encoding & Compression.gdoc` | Note: Data Serialization, Encoding & Compression | Study this topic |
 | `0.3 Move, Rest, Decide  What a Backend Does with Data.gdoc` | Note: Move, Rest, Decide  What a Backend Does with Data | Study this topic |
 
+## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/`
+
+Folder for Backend Communication Design Patterns. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0 Backend Communication Design Patterns - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
+| `0.1 Request–Response Pattern (Anatomy & Mechanics).gdoc` | Note: Request–Response Pattern (Anatomy & Mechanics) | Study this topic |
+| `0.10 Sidecar Pattern (Decoupled Infrastructure Proxy).gdoc` | Note: Sidecar Pattern (Decoupled Infrastructure Proxy) | Study this topic |
+| `0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker).gdoc` | Note: Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker) | Study this topic |
+| `0.2 Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget).gdoc` | Note: Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget) | Study this topic |
+| `0.3 Short Polling vs. Long Polling (The Hanging GET).gdoc` | Note: Short Polling vs. Long Polling (The Hanging GET) | Study this topic |
+| `0.4 Push & WebSockets (Full-Duplex Bidirectional Streams).gdoc` | Note: Push & WebSockets (Full-Duplex Bidirectional Streams) | Study this topic |
+| `0.5 Server-Sent Events (SSE — Unidirectional HTTP Push).gdoc` | Note: Server-Sent Events (SSE — Unidirectional HTTP Push) | Study this topic |
+| `0.6 Webhooks (Reverse APIs & Outbound Event Callbacks).gdoc` | Note: Webhooks (Reverse APIs & Outbound Event Callbacks) | Study this topic |
+| `0.7 Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming.gdoc` | Note: Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming | Study this topic |
+| `0.8 Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling).gdoc` | Note: Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling) | Study this topic |
+| `0.9 Stateful vs. Stateless Backends.gdoc` | Note: Stateful vs. Stateless Backends | Study this topic |
+
 ## `The Notebook/1. Fundamentals/02. Operating Systems/`
 
 Folder for Operating Systems. Holds the notes of this topic.
@@ -773,25 +792,6 @@ Folder for API. Holds the notes of this topic.
 | `0.3 How to Design API.gdoc` | Note: How to Design API | Study this topic |
 | `0.4 REST API.gdoc` | Note: REST API | Study this topic |
 | `0.5 Security, Governance & Observability.gdoc` | Note: Security, Governance & Observability | Study this topic |
-
-## `The Notebook/1. Fundamentals/05. Backend Communication Design Patterns/`
-
-Folder for Backend Communication Design Patterns. Holds the notes of this topic.
-
-| File | Purpose | Use case |
-|---|---|---|
-| `0.0 Backend Communication Design Patterns - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
-| `0.1 Request–Response Pattern (Anatomy & Mechanics).gdoc` | Note: Request–Response Pattern (Anatomy & Mechanics) | Study this topic |
-| `0.10 Sidecar Pattern (Decoupled Infrastructure Proxy).gdoc` | Note: Sidecar Pattern (Decoupled Infrastructure Proxy) | Study this topic |
-| `0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker).gdoc` | Note: Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker) | Study this topic |
-| `0.2 Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget).gdoc` | Note: Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget) | Study this topic |
-| `0.3 Short Polling vs. Long Polling (The Hanging GET).gdoc` | Note: Short Polling vs. Long Polling (The Hanging GET) | Study this topic |
-| `0.4 Push & WebSockets (Full-Duplex Bidirectional Streams).gdoc` | Note: Push & WebSockets (Full-Duplex Bidirectional Streams) | Study this topic |
-| `0.5 Server-Sent Events (SSE — Unidirectional HTTP Push).gdoc` | Note: Server-Sent Events (SSE — Unidirectional HTTP Push) | Study this topic |
-| `0.6 Webhooks (Reverse APIs & Outbound Event Callbacks).gdoc` | Note: Webhooks (Reverse APIs & Outbound Event Callbacks) | Study this topic |
-| `0.7 Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming.gdoc` | Note: Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming | Study this topic |
-| `0.8 Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling).gdoc` | Note: Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling) | Study this topic |
-| `0.9 Stateful vs. Stateless Backends.gdoc` | Note: Stateful vs. Stateless Backends | Study this topic |
 
 ## `The Notebook/1. Fundamentals/06. Database/`
 
