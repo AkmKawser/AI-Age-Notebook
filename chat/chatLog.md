@@ -7261,3 +7261,11 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **Agentic log:** Moved `05. Backend Communication Design Patterns` into `01. Science of Backend` in Drive after the access warning was approved, checked that it is inside, and moved the matching local folder.
 
 **Agent:** Reported the move.
+
+## 2026-12-26 - Science of Backend merged note
+
+**User:** Merge the Science of Backend notes into one note titled Science of Backend. The 22 steps are not needed, but keep the formatting style and include all the relationships. The serialization note was moved out because it is not related.
+
+**Agentic log:** Built one note of 16 sections from the four earlier notes, without the serialization note. It passed the rules gate, was published to the Science of Backend folder, its pages were checked, and it was added to the Master Index and the local copy. The older notes were left unchanged.
+
+**Agent:** Reported the merged note.
