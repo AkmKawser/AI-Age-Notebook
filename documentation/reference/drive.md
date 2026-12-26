@@ -25,6 +25,7 @@ Folder for Data. Holds the notes of this topic.
 | `0.0 Data - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
 | `0.1 Data Flow & Storage Mental Model.gdoc` | Note: Data Flow & Storage Mental Model | Study this topic |
 | `0.2 Data Serialization, Encoding & Compression.gdoc` | Note: Data Serialization, Encoding & Compression | Study this topic |
+| `0.3 Move, Rest, Decide  What a Backend Does with Data.gdoc` | Note: Move, Rest, Decide  What a Backend Does with Data | Study this topic |
 
 ## `The Notebook/1. Fundamentals/02. Operating Systems/`
 
