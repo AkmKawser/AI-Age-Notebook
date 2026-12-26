@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1211 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1212 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -435,6 +435,7 @@ Source text of the case study notes and templates.
 | File | Purpose | Use case |
 |---|---|---|
 | `0.3.must` | File: 0.3 | Kept with this topic |
+| `0.3.review.json` | Data or settings: 0.3.review | Read by the script of the same area |
 
 ## `engine/scripts/gdocs_notes/data/notes/`
 

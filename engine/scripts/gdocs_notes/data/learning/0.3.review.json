@@ -1,0 +1,87 @@
+{
+ "note": "0bd10340d8c556a3002fdb088ad420a952b5aa6f555d079f509488c8521cc272",
+ "date": "2026-12-26",
+ "reviewer": "Claude beginner-reader reviewer (subagent), third pass",
+ "answers": [
+  {
+   "term": "Move",
+   "ok": true,
+   "answer": "A message leaves the program that has it and travels, usually over a network, to the program that needs it. The same content arrives, or an error says it did not. This part answers: how do two parties talk?"
+  },
+  {
+   "term": "Rest",
+   "ok": true,
+   "answer": "Data is written somewhere and is not travelling, so that it can be found again later, such as a login code and its expiry time."
+  },
+  {
+   "term": "Decide",
+   "ok": true,
+   "answer": "It takes the request and the remembered facts, applies a rule, and allows, refuses or changes it, with a status code that explains the result."
+  },
+  {
+   "term": "Communication pattern",
+   "ok": true,
+   "answer": "An agreed way for two programs to exchange messages. It describes only the Move group; storage and rules work behind it."
+  },
+  {
+   "term": "Request and response",
+   "ok": true,
+   "answer": "The client asks once and waits for one answer from the server, then the exchange ends, for example an app asking for a profile."
+  },
+  {
+   "term": "Streaming",
+   "ok": true,
+   "answer": "Over one open connection the data arrives as a continuous flow of pieces, not one finished answer, so it can be used before all of it exists. If the connection drops it must reconnect."
+  },
+  {
+   "term": "Publish and subscribe",
+   "ok": true,
+   "answer": "Every subscriber of the topic receives a copy. The sender does not know who is listening."
+  },
+  {
+   "term": "Queue",
+   "ok": true,
+   "answer": "A queue usually gives each job to one worker, while publish and subscribe gives every subscriber a copy. It touches Rest because the job waits in the line until a worker takes it."
+  },
+  {
+   "term": "Database",
+   "ok": true,
+   "answer": "An organised store of records that programs write, read and change. It is the trusted long-term copy, such as one row per user, so users are not lost when the server restarts."
+  },
+  {
+   "term": "Index",
+   "ok": true,
+   "answer": "It keeps values in a searchable order pointing to rows, so the store does not read every row. The cost is more space and slower writes, because the index must be updated too."
+  },
+  {
+   "term": "Cache",
+   "ok": true,
+   "answer": "A small fast copy of data kept close to where it is needed, so repeated reads are faster. It can show a stale value after the real one changed, so entries usually expire, and it should not be the only copy."
+  },
+  {
+   "term": "File storage",
+   "ok": true,
+   "answer": "For large whole files such as photos, videos and documents. The file goes to file storage and the database row keeps only its address."
+  },
+  {
+   "term": "Rate limit",
+   "ok": true,
+   "answer": "It counts one caller's requests in a period and compares the count with the limit. Under it the request goes on; over it the request is refused with status 429."
+  },
+  {
+   "term": "Validation",
+   "ok": true,
+   "answer": "That the input is correct and useful before it is used: the right format, such as digits in a phone number, and a sensible value, such as a believable length. Bad input usually gets 400."
+  },
+  {
+   "term": "Login check",
+   "ok": true,
+   "answer": "Authentication checks who you are and fails with 401. Authorisation then checks what you may do and fails with 403."
+  },
+  {
+   "term": "Business rule",
+   "ok": true,
+   "answer": "A condition that comes from how the organisation works, not how computers work, such as allowing a refund only within thirty days."
+  }
+ ]
+}
