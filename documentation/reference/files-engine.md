@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1328 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1329 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -245,6 +245,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `watch_documentation.py` | Keeps the file documentation in step with the project folder and the Drive folder. | Starts with start_watchers.ps1 and keeps running |
 | `watch_github_autopush.py` | Automatically watch the AI-Age-Notebook repository and push updates to GitHub. | Starts with start_watchers.ps1 and keeps running |
 | `watch_rules_gate.py` | Universal Rules gate and watcher (Rule 110). | Starts with start_watchers.ps1 and keeps running |
+| `watch_sheet_drive_sync.py` | Two-Way Sheet &lt;-> Drive Deletion & Sync Safety Watcher (Rule 135). | Starts with start_watchers.ps1 and keeps running |
 | `watch_standards_sync.py` | Standards Sync Watcher — tracks which written notes match the latest note, diagram & slide standards. | Starts with start_watchers.ps1 and keeps running |
 | `watch_universal_rules.py` | Keep rules/universal_rules.md and chat/chatLog.md in sync with GitHub (Rule 61). | Starts with start_watchers.ps1 and keeps running |
 

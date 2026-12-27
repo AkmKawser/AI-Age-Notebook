@@ -38,6 +38,14 @@ Whenever a note, slide, diagram, or universal rule standard changes (`documentat
 - After finishing or upgrading a note to the current standard: `python engine/scripts/watch_standards_sync.py mark-synced <CODE>` (e.g., `1.8.13`), then sync the **`Standards Sync`** tab in the Master Index Google Doc (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`).
 - Never mark a note `Synced` unless its note format, Pro C4-Plus diagrams, and Master Storyboard slide deck all match the current active standard.
 
+## Two-Way Sheet ↔ Drive Deletion & Sync Watcher (Rule 135)
+
+`engine/scripts/watch_sheet_drive_sync.py` snapshots every row's linked Google Doc ID and Google Slides ID from the Master Index Google Sheet (`1xuh09LYh2aAujbwUbKl9THtWlonRdUy7eJOEFJuChrk`). It **never** auto-deletes or auto-restores anything:
+
+- If a row is removed from the Master Sheet, it records an approval alert in `engine/state/sheet_drive_sync_alerts.md` asking the user whether to also delete the linked Google Doc & Google Slides deck.
+- If a tracked Google Doc or Slides deck is deleted/trashed in Drive, it asks whether to also remove its row from the Master Sheet.
+- Run with Drive checks: `python engine/scripts/watch_sheet_drive_sync.py --once --verify-drive`.
+
 ## Live updates between agents (Rule 117)
 
 Several agents work here at the same time. `engine/scripts/watch_agent_activity.py` records what each one changes.

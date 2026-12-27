@@ -9,4 +9,5 @@ Start-Process pythonw -ArgumentList "`"$repo\engine\scripts\watch_agent_activity
 Start-Process pythonw -ArgumentList "`"$repo\engine\scripts\watch_architecture.py`" --watch" -WindowStyle Hidden
 Start-Process pythonw -ArgumentList "`"$repo\engine\scripts\watch_documentation.py`" --watch" -WindowStyle Hidden
 Start-Process pythonw -ArgumentList "`"$repo\engine\scripts\watch_standards_sync.py`" --watch" -WindowStyle Hidden
-Write-Output "Started the universal-rules, autopush, rules-gate, diagram-store, diagram-check, agent-activity, architecture, documentation and standards-sync watchers (single-instance locked)."
+Start-Process pythonw -ArgumentList "`"$repo\engine\scripts\watch_sheet_drive_sync.py`" --watch" -WindowStyle Hidden
+Write-Output "Started all 10 repository watchers (single-instance locked)."
