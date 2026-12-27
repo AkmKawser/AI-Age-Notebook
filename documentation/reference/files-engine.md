@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1340 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1333 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -1034,13 +1034,6 @@ The Networking series: note text, learning lists and builders.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `_lnk_cs.tsv` | File: Lnk cs | Kept with this topic |
-| `_lnk_dash.tsv` | File: Lnk dash | Kept with this topic |
-| `_lnk_ext.tsv` | File: Lnk ext | Kept with this topic |
-| `_lnk_fund.tsv` | File: Lnk fund | Kept with this topic |
-| `_lnk_hld.tsv` | File: Lnk hld | Kept with this topic |
-| `_lnk_proj.tsv` | File: Lnk proj | Kept with this topic |
-| `_lnk_src.tsv` | File: Lnk src | Kept with this topic |
 | `note_standards_ledger.json` | Data or settings: Note standards ledger | Read by the script of the same area |
 | `sheet_drive_sync_alerts.md` | Note: Sheet drive sync alerts | Read for this topic |
 | `sheet_drive_sync_snapshot.json` | Data or settings: Sheet drive sync snapshot | Read by the script of the same area |
