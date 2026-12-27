@@ -7456,3 +7456,13 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Ran `watch_rules_gate.py check --type deck` across all **9 decks**: **9/9 `GATE PASS` against rules `a5e49775d77b`**.
   - Updated `add_slide_link()` in `build_013_v2_9section.py` to embed **both** the **linked slide-1 preview thumbnail (`2.8 in`)** and the **linked `▶ Play the animation for section N (press Next)` line** under every section heading (`1`–`9`).
   - Rebuilt and updated live Google Doc `1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI` in-place via `gdrive mutate update`.
+
+
+---
+
+## 2026-12-27 — Updated Rule 125 for Center-Aligned Slide Previews & Links
+
+- **User Request**: Center-align slide previews and play links professionally and update the rules.
+- **Agentic Log**:
+  - Updated **Rule 125** in `rules/universal_rules.md` and `documentation/note-gold-standard.md` to require **`CENTER` alignment** on every slide preview thumbnail and `Play the animation for section N (press Next)` link.
+  - Applied `WD_ALIGN_PARAGRAPH.CENTER` in `add_slide_link()` of `build_013_v2_9section.py`, rebuilt, and updated live Google Doc `1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI` in-place.
