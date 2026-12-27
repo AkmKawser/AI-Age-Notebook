@@ -1816,8 +1816,9 @@ _Dedicated standard for all animated Google Slides presentations across every su
    - **Pro C4-Plus Diagrams (Rule 113)**: Reuse crisp 4× Retina tightly cropped diagrams wherever mechanisms, architectures, or flows are shown.
 4. **Standalone Cheat Sheet Slide(s)**:
    - End with one or more clean cheat-sheet slides containing: core terms with plain meanings, `If X → Pick Y` decision guidance, key failure/3 AM traps, interview answers, and the **2×3 compass** recap (`MOVE / REST / DECIDE | BUILD / RUN / WATCH`).
-5. **Inside the Google Doc Note**:
-   - Place a **center-aligned** preview picture of the deck and a **center-aligned** `Play the animation ... (press Next)` link directly beneath the heading, both linked to the deck's `/present` URL.
+5. **ONE Master Storyboard Deck per Note & Inside the Google Doc**:
+   - **Official standard (replaces old per-section decks):** Build **ONE** Master Storyboard Google Slides deck per note following [`documentation/slide-gold-standard.md`](../documentation/slide-gold-standard.md) (official sample deck: `1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`).
+   - Place **one center-aligned** Slide 1 preview picture and **one center-aligned** `▶ Open Interactive Master Storyboard (...) ↗` link directly beneath the note's top banner, both linked to the deck's `/present` URL.
 6. **Drive Organization & Mandatory Pre-Upload Gate**:
    - Save every deck inside `Slides - <code> <Name>/` inside the note's own Drive folder (**Rules 126 & 127**).
    - Measure every `.pptx` with `slides/check_deck.ps1` (**`overflows: 0`**), visually inspect exported slide PNGs (zero overlap, cut text, or gibberish), and pass `watch_rules_gate.py check DECK.pptx --type deck` before uploading.
