@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1317 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1327 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -697,6 +697,21 @@ The Networking series: note text, learning lists and builders.
 | File | Purpose | Use case |
 |---|---|---|
 | `compass_2x3_relationship_animated.gif` | File: Compass 2x3 relationship animated | Kept with this topic |
+
+## `engine/scripts/gdocs_notes/slides/assets/relation_steps/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `step_01.png` | Picture: Step 01 | Figure used by the notes in this area |
+| `step_02.png` | Picture: Step 02 | Figure used by the notes in this area |
+| `step_03.png` | Picture: Step 03 | Figure used by the notes in this area |
+| `step_04.png` | Picture: Step 04 | Figure used by the notes in this area |
+| `step_05.png` | Picture: Step 05 | Figure used by the notes in this area |
+| `step_06.png` | Picture: Step 06 | Figure used by the notes in this area |
+| `step_07.png` | Picture: Step 07 | Figure used by the notes in this area |
+| `step_08.png` | Picture: Step 08 | Figure used by the notes in this area |
+| `step_09.png` | Picture: Step 09 | Figure used by the notes in this area |
+| `step_10.png` | Picture: Step 10 | Figure used by the notes in this area |
 
 ## `engine/scripts/gdocs_notes/slides/story/`
 
