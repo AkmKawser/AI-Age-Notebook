@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1314 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1316 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -245,6 +245,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `watch_documentation.py` | Keeps the file documentation in step with the project folder and the Drive folder. | Starts with start_watchers.ps1 and keeps running |
 | `watch_github_autopush.py` | Automatically watch the AI-Age-Notebook repository and push updates to GitHub. | Starts with start_watchers.ps1 and keeps running |
 | `watch_rules_gate.py` | Universal Rules gate and watcher (Rule 110). | Starts with start_watchers.ps1 and keeps running |
+| `watch_standards_sync.py` | Standards Sync Watcher — tracks which written notes match the latest note, diagram & slide standards. | Starts with start_watchers.ps1 and keeps running |
 | `watch_universal_rules.py` | Keep rules/universal_rules.md and chat/chatLog.md in sync with GitHub (Rule 61). | Starts with start_watchers.ps1 and keeps running |
 
 ## `engine/scripts/architecture_diagrams/`
@@ -1010,6 +1011,12 @@ The Networking series: note text, learning lists and builders.
 | `n06_s21.py` | Story animation for note 0.6, section 21: Check yourself. Rule 125. | Run or imported by the note tools |
 | `n06_s22.py` | Story animation for note 0.6, section 22: References. Rule 125. | Run or imported by the note tools |
 | `story_kit.py` | Shared scenes for the section story animations (Rule 125). Each call adds one slide per step; what does not change stays in place. Captions say who does what (scenario-based plain language, Rule 63). | Run or imported by the note tools |
+
+## `engine/state/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `note_standards_ledger.json` | Data or settings: Note standards ledger | Read by the script of the same area |
 
 ## `engine/subjects/`
 
