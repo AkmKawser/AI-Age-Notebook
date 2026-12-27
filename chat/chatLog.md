@@ -7489,3 +7489,14 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Rendered smooth looping animated GIF (`seat12a_animated.gif`, `99 KB`, color-coded `MOVE` / `REST` / `DECIDE`) via Playwright + Pillow.
   - Assembled `0.13 ACID Transactions - MASTER STORYBOARD (4 Slides).pptx`, passed **`check_deck.ps1` (`slides: 4, overflows: 0`)** and **`watch_rules_gate.py check --type deck` (`GATE PASS` against rules `d5241c0a873b`)**, and visually inspected all 4 exported slide PNGs.
   - Uploaded as native Google Slides presentation inside `Slides - 0.13 ACID Transactions, Concurrency Control & Isolation Levels` (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`).
+
+
+---
+
+## 2026-12-27 — Added Dedicated Category 1.H for Google Slides & Storyboard Decks (Unlimited Slides)
+
+- **User Request**: Add a dedicated section in `rules/universal_rules.md` describing Google Slides in full detail, explicitly removing any fixed slide count limit (unlimited slides — core ideas and standalone clarity are the top priority).
+- **Agentic Log**:
+  - Added **Category `H | Google Slides & Storyboard Decks`** to the Category Index and created **`## 🌐 1.H Google Slides & Storyboard Decks`** in `rules/universal_rules.md` (unlimited slides, Universal `MOVE · REST · DECIDE · RUN` Compass on Slide 1, custom comics, auto-playing looping GIFs, flipbook steps, standalone cheat sheets, center-aligned previews/links, and mandatory `check_deck.ps1` + rules gate checks).
+  - Synced item #9 in `documentation/note-gold-standard.md`.
+  - Announced via `watch_agent_activity.py`.

@@ -39,6 +39,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82, Rule 98, Rule 119, Rule 120, Rule 121, Rule 125, Rule 129, Rule 132 |
 | F | Repository Structure and Documentation | Rule 8, Rule 10, Rule 11, Rule 12, Rule 13, Rule 16, Rule 57, Rule 61, Rule 76, Rule 90, Rule 91, Rule 96, Rule 97, Rule 126, Rule 127, Rule 128 |
 | G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80, Rule 94, Rule 104, Rule 108, Rule 110, Rule 114, Rule 115, Rule 117, Rule 118, Rule 123, Rule 124, Rule 130 |
+| H | Google Slides & Storyboard Decks | Rule 125 (full dedicated specification: unlimited slides, Universal Compass, comics, GIFs, cheat sheets) |
 
 > **Subject rules** live in their own file, with the same numbers and categories: System Design rules (9, 15, 92, 93, 99, 107 and the Master Outline sync numbered 90) are in [rules-system_design.md](rules-system_design.md). This file holds the rules for every subject; its Rule 90 is the GitHub sync of Claude's own files. A new rule that applies to one subject only goes in `rules-<subject>.md`.
 
@@ -1786,4 +1787,30 @@ Starting 2026-12-27 (set by the user), **Pro C4-Plus** is the **default diagram 
 - **Required behavior**: treat missing items the user may have deleted as intentional. You may ask the user afterwards: *"I noticed you deleted/removed `<item>`. Did you delete it intentionally, or should I re-add it?"*
 - **Re-add only on explicit approval**: restore or recreate the item **only** if the user explicitly confirms they want it back.
 - **Scope**: applies to every local file, Google Drive file/folder, Google Doc/Slides content, and Master Index row across both Claude Code and Google Antigravity. Also recorded in `AGENTS.md` (auto-loaded by `CLAUDE.md` via `@AGENTS.md`).
+
+---
+
+## 🌐 1.H Google Slides & Storyboard Decks
+
+_Dedicated standard for all animated Google Slides presentations across every subject (expands Rule 125, set 2026-12-27)._
+
+1. **No Fixed Slide Limit (Unlimited Slides — Core Ideas First)**:
+   - There is **no** fixed cap of 4, 5, or any number of slides. **Use as many slides as needed** so every core idea is clearly, intuitively, and completely explained.
+   - **#1 Priority (Standalone Mastery)**: A reader who opens **only the slides** (never opening the Google Doc) must understand the entire topic clearly and completely. Never shrink text or skip ideas just to hit a smaller slide count.
+2. **Slide 1 — Universal Big-Picture Compass (Every Deck Opens Here)**:
+   - Every deck starts with the exhaustive 4-verb map from `Science of Backend`: **`[MOVE]` · `[REST]` · `[DECIDE]` · `[RUN]`**.
+   - Highlight the active pill(s) for that exact topic (e.g., `0.13 ACID Transactions` lights up **`[● REST]` + `[● DECIDE]`**; `Kubernetes` / `Monitoring` / `CI/CD` lights up **`[● RUN]`**), and show the compact exhaustive list of what falls under each verb.
+   - Keep the 4-pill mini-compass in the top-right header of every subsequent slide.
+3. **Mental-Model-First Visual Storytelling & Real Motion**:
+   - **Custom Cartoon / Comic Strips**: Use clean editorial flat-vector comics (e.g., via `image-generator` / Nano Banana), tightly auto-cropped (**Rule 116**), to turn abstract problems into unforgettable everyday scenes.
+   - **Auto-Playing Looping GIFs**: Build smooth looping GIFs via Playwright + Pillow (color-coded to **`MOVE`** Blue, **`REST`** Teal, **`DECIDE`** Amber) so packets, locks, and state transitions animate automatically inside Google Slides.
+   - **Same-Position Flipbook Slides**: For multi-step explanations, keep unchanged boxes at the exact same coordinates across consecutive slides so pressing **Next** steps forward like a movie.
+   - **Pro C4-Plus Diagrams (Rule 113)**: Reuse crisp 4× Retina tightly cropped diagrams wherever mechanisms, architectures, or flows are shown.
+4. **Standalone Cheat Sheet Slide(s)**:
+   - End with one or more clean cheat-sheet slides containing: core terms with plain meanings, `If X → Pick Y` decision guidance, key failure/3 AM traps, interview answers, and the 4-line `MOVE / REST / DECIDE / RUN` recap.
+5. **Inside the Google Doc Note**:
+   - Place a **center-aligned** preview picture of the deck and a **center-aligned** `Play the animation ... (press Next)` link directly beneath the heading, both linked to the deck's `/present` URL.
+6. **Drive Organization & Mandatory Pre-Upload Gate**:
+   - Save every deck inside `Slides - <code> <Name>/` inside the note's own Drive folder (**Rules 126 & 127**).
+   - Measure every `.pptx` with `slides/check_deck.ps1` (**`overflows: 0`**), visually inspect exported slide PNGs (zero overlap, cut text, or gibberish), and pass `watch_rules_gate.py check DECK.pptx --type deck` before uploading.
 
