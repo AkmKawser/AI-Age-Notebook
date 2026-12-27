@@ -952,6 +952,10 @@ Slide decks for the note Backend Execution Patterns. Revise the note as slides.
 | `0.12 When to Use Threads (Processes vs. Threads vs. Async I-O) — Master Storyboard.gslides` | Slide deck: When to Use Threads (Processes vs. Threads vs. Async I-O) — Master Storyboard | Revise one section |
 | `0.2 How the Backend Accepts Connections (SYN Queue & Accept Queue) — Master Storyboard.gslides` | Slide deck: How the Backend Accepts Connections (SYN Queue & Accept Queue) — Master Storyboard | Revise one section |
 | `0.3 Reading & Sending Socket Data (Kernel Receive & Send Buffers) — Master Storyboard.gslides` | Slide deck: Reading & Sending Socket Data (Kernel Receive & Send Buffers) — Master Storyboard | Revise one section |
+| `0.4 The Listener, Acceptor & Reader Architecture — Master Storyboard.gslides` | Slide deck: The Listener, Acceptor & Reader Architecture — Master Storyboard | Revise one section |
+| `0.5 Single Listener, Acceptor & Reader Thread Pattern — Master Storyboard.gslides` | Slide deck: Single Listener, Acceptor & Reader Thread Pattern — Master Storyboard | Revise one section |
+| `0.6 Single Listener, Acceptor & Multiple Readers Thread Pattern — Master Storyboard.gslides` | Slide deck: Single Listener, Acceptor & Multiple Readers Thread Pattern — Master Storyboard | Revise one section |
+| `0.7 Single Listener, Acceptor, Reader with Message Load Balancing — Master Storyboard.gslides` | Slide deck: Single Listener, Acceptor, Reader with Message Load Balancing — Master Storyboard | Revise one section |
 
 ## `The Notebook/2. HLD/`
 
