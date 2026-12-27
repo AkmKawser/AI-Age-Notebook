@@ -225,50 +225,37 @@ def set_borders(t, c="CBD5E1"):
         f'</w:tblBorders>'
     ))
 
-def add_slide_link(doc, sec_num):
-    """Rule 125: preview picture + clickable line under each section heading, both linked to /present."""
-    links_path = OUT_DIR / "slides_013_links.json"
-    if not links_path.exists():
-        return
-    info = json.loads(links_path.read_text(encoding="utf-8")).get(str(sec_num))
-    if not info:
-        return
+MASTER_DECK_URL = "https://docs.google.com/presentation/d/1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs/present"
+MASTER_PREVIEW_PNG = Path(r"C:\Users\USER\.gemini\antigravity\brain\c5fa64a7-e4d3-4fda-a5ee-07b9400bc3c5\scratch\db_013_master_deck\check_v10b\s0001.png")
 
-    # Find matching exported slide-1 preview PNG from check_deck.ps1
-    checks_root = OUT_DIR / "deck_checks"
-    preview_png = None
-    if checks_root.exists():
-        matches = sorted(checks_root.glob(f"*_-_{sec_num:02d}_*/s0001.png"))
-        if matches:
-            preview_png = matches[0]
 
-    if preview_png and preview_png.exists():
+def add_master_deck_card(doc):
+    """Single Master Storyboard Deck (Category 1.H gold standard) directly below the banner."""
+    if MASTER_PREVIEW_PNG.exists():
         ip = doc.add_paragraph()
         ip.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        ip.paragraph_format.space_before = Pt(3)
-        ip.paragraph_format.space_after = Pt(1.5)
+        ip.paragraph_format.space_before = Pt(4)
+        ip.paragraph_format.space_after = Pt(2)
         img_run = ip.add_run()
-        img_run.add_picture(str(preview_png), width=Inches(2.8))
-        # Wrap picture drawing run in external hyperlink pointing to /present
+        img_run.add_picture(str(MASTER_PREVIEW_PNG), width=Inches(5.2))
         hlink = OxmlElement("w:hyperlink")
-        hlink.set(qn("r:id"), ip.part.relate_to(info["url"], RT.HYPERLINK, is_external=True))
+        hlink.set(qn("r:id"), ip.part.relate_to(MASTER_DECK_URL, RT.HYPERLINK, is_external=True))
         hlink.append(img_run._r)
         ip._p.append(hlink)
 
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_before = Pt(0)
-    p.paragraph_format.space_after = Pt(6)
+    p.paragraph_format.space_after = Pt(8)
     link = OxmlElement("w:hyperlink")
-    link.set(qn("r:id"), p.part.relate_to(info["url"], RT.HYPERLINK, is_external=True))
-    run = p.add_run(f"▶ Play the animation for section {sec_num} (press Next) — {info['slides']} slides")
-    run.bold = True; run.underline = True; run.font.size = Pt(9.6); run.font.color.rgb = BLUE
+    link.set(qn("r:id"), p.part.relate_to(MASTER_DECK_URL, RT.HYPERLINK, is_external=True))
+    run = p.add_run("▶ Open Interactive Master Storyboard (10 Slides — click any tab or press Next) ↗")
+    run.bold = True; run.underline = True; run.font.size = Pt(10.5); run.font.color.rgb = BLUE
     link.append(run._r)
     p._p.append(link)
 
 
 def add_h2(doc, text):
-    import re
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(14)
     p.paragraph_format.space_after = Pt(4)
@@ -281,9 +268,6 @@ def add_h2(doc, text):
     ))
     r = p.add_run(text)
     r.bold = True; r.font.size = Pt(13.5); r.font.color.rgb = RGBColor(0x1F, 0x3B, 0x8A)
-    m = re.match(r'^(\d+)\.', text.strip())
-    if m:
-        add_slide_link(doc, int(m.group(1)))
     return p
 
 def _add_with_markers(p, seg, size, color):
@@ -419,8 +403,10 @@ def build_docx():
     r1 = bp.add_run("0.13 ACID Transactions, Concurrency Control & Isolation Levels")
     r1.bold = True; r1.font.size = Pt(20); r1.font.color.rgb = WHITE
     r1.add_break()
-    r2 = bp.add_run("9-Section Story Edition  ·  Pro C4-Plus Diagrams  ·  Database Fundamentals (Beginner → Production)")
+    r2 = bp.add_run("9-Section Story Edition  ·  Pro C4-Plus Diagrams  ·  1 Master Storyboard Deck  ·  Database Fundamentals (Beginner → Production)")
     r2.bold = True; r2.font.size = Pt(10.5); r2.font.color.rgb = YELLOW
+
+    add_master_deck_card(doc)
 
     # ---- SECTION 1 ----
     add_h2(doc, "1. The Hook & Quick Takeaway")
