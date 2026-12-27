@@ -613,3 +613,4 @@ engine/scripts/gdocs_notes/slides/universal_opener.py,Shared,new,,336,Reusable U
 engine/scripts/watch_standards_sync.py,Watchers,new,,370,"Standards Sync Watcher — tracks which written notes match the latest note, diagram & slide standards."
 engine/scripts/watch_sheet_drive_sync.py,Watchers,new,,221,Two-Way Sheet <-> Drive Deletion & Sync Safety Watcher (Rule 135).
 engine/scripts/google_api_retry.py,Shared,new,,113,"Reusable Google CLI wrapper with automatic rate-limit retry, jitter, and polite pacing."
+engine/scripts/apps_script_sheet_drive_sync.gs,Shared,new,,441,Two-Way Sheet <-> Drive Sync with Approval Popups + Email/Telegram Alerts (Option C)
