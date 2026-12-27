@@ -1797,10 +1797,12 @@ _Dedicated standard for all animated Google Slides presentations across every su
 1. **No Fixed Slide Limit (Unlimited Slides — Core Ideas First)**:
    - There is **no** fixed cap of 4, 5, or any number of slides. **Use as many slides as needed** so every core idea is clearly, intuitively, and completely explained.
    - **#1 Priority (Standalone Mastery)**: A reader who opens **only the slides** (never opening the Google Doc) must understand the entire topic clearly and completely. Never shrink text or skip ideas just to hit a smaller slide count.
-2. **Slide 1 — Universal Big-Picture Compass (Every Deck Opens Here)**:
-   - Every deck starts with the exhaustive 4-verb map from `Science of Backend`: **`[MOVE]` · `[REST]` · `[DECIDE]` · `[RUN]`**.
-   - Highlight the active pill(s) for that exact topic (e.g., `0.13 ACID Transactions` lights up **`[● REST]` + `[● DECIDE]`**; `Kubernetes` / `Monitoring` / `CI/CD` lights up **`[● RUN]`**), and show the compact exhaustive list of what falls under each verb.
-   - Keep the 4-pill mini-compass in the top-right header of every subsequent slide.
+2. **Slide 1 — Universal Big-Picture Compass (2×3 Grid — Every Deck Opens Here)**:
+   - Every deck starts with the exhaustive **2×3 map** covering all 314 Master Outline rows with zero stretching:
+     - **Row 1 — DATA (what the system does with data):** **`[MOVE]`** *(travels)* · **`[REST]`** *(stored)* · **`[DECIDE]`** *(rules)*
+     - **Row 2 — SYSTEM (what you do around the system):** **`[BUILD]`** *(design, code, test, CI/CD, IaC)* · **`[RUN]`** *(OS, Docker, K8s, cloud, servers)* · **`[WATCH]`** *(logs, metrics, tracing, alerts, SLO, FinOps)*
+   - Highlight the active pill(s) for that exact topic (e.g., `0.13 ACID Transactions` lights up **`[● REST]` + `[● DECIDE]`**; `Prometheus` lights up **`[● WATCH]`**; `Terraform / CI/CD` lights up **`[● BUILD]`**; `Kubernetes` lights up **`[● RUN]`**).
+   - Keep the compact 2-row 6-pill mini-compass in the top-right header of every subsequent slide.
 3. **Mental-Model-First Visual Storytelling & Real Motion**:
    - **Custom Cartoon / Comic Strips**: Use clean editorial flat-vector comics (e.g., via `image-generator` / Nano Banana), tightly auto-cropped (**Rule 116**), to turn abstract problems into unforgettable everyday scenes.
    - **Auto-Playing Looping GIFs**: Build smooth looping GIFs via Playwright + Pillow (color-coded to **`MOVE`** Blue, **`REST`** Teal, **`DECIDE`** Amber) so packets, locks, and state transitions animate automatically inside Google Slides.
