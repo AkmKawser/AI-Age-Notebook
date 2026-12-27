@@ -7477,3 +7477,15 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Non-destructively inserted and styled 4 color-coded `648pt` tables (`MOVE` 6 rows, `REST` 8 rows, `DECIDE` 7 rows, `PLATFORM` 3 rows) right before `5. Move: data travelling between programs` in live Google Doc `16je6iDXAxbsY5UTzozjf49kf_a0Azs1cw2cvjuz9RXY` (zero deletions, Rule 21/22/23/44/50 compliant).
   - Synced the same subsection into local `engine/scripts/gdocs_notes/data/notes/science_of_backend.note`.
   - Announced via `watch_agent_activity.py`.
+
+
+---
+
+## 2026-12-27 — Built 4-Slide Master Storyboard Prototype Deck for 0.13 ACID Transactions
+
+- **User Request**: Build the Master Storyboard prototype for `0.13 ACID Transactions`, opening with **Slide 1: Universal `MOVE · REST · DECIDE · RUN` Exhaustive Compass** (`REST` + `DECIDE` highlighted), followed by a 4-panel comic, live animation, and standalone cheat sheet.
+- **Agentic Log**:
+  - Generated bespoke 4-panel cartoon comic (`acid_4panel_comic_1798339034100.jpg`) via `image-generator` subagent and tightly auto-cropped it (Rule 116).
+  - Rendered smooth looping animated GIF (`seat12a_animated.gif`, `99 KB`, color-coded `MOVE` / `REST` / `DECIDE`) via Playwright + Pillow.
+  - Assembled `0.13 ACID Transactions - MASTER STORYBOARD (4 Slides).pptx`, passed **`check_deck.ps1` (`slides: 4, overflows: 0`)** and **`watch_rules_gate.py check --type deck` (`GATE PASS` against rules `d5241c0a873b`)**, and visually inspected all 4 exported slide PNGs.
+  - Uploaded as native Google Slides presentation inside `Slides - 0.13 ACID Transactions, Concurrency Control & Isolation Levels` (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`).
