@@ -7825,3 +7825,14 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - **Moved** `1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0` (`Owner: kawserreading@gmail.com`) into **`The Notebook` (`1c_UThjNvqRq1J-X69-JAXlpIv6uS2M1J`)**.
   - **Trashed** old duplicate Sheet `1xuh09LYh2aAujbwUbKl9THtWlonRdUy7eJOEFJuChrk` (`kawserrabbi3@gmail.com`).
   - **Trashed** old Master Index Google Doc `1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY` (`kawserreading@gmail.com`).
+
+
+---
+
+## 2026-12-27 — Added Shared Google API Rate-Limit Retry & Pacing System (`google_api_retry.py`)
+
+- **User Request**: Explain why `403 RATE_LIMIT_EXCEEDED` happens (unlike in Claude) and apply a permanent anti-rate-limit system.
+- **Agentic Log**:
+  - Root cause: Antigravity's built-in Google plugins share a global GCP project quota (`defaultPerMinutePerProject = 12,000 req/min`, e.g., `projects/282635748054`), so busy minutes briefly return HTTP 403 `RATE_LIMIT_EXCEEDED`. It is not a limit on `kawserreading@gmail.com` itself.
+  - Created [`engine/scripts/google_api_retry.py`](../engine/scripts/google_api_retry.py): adds `1.5s` minimum pacing between calls, detects `RATE_LIMIT_EXCEEDED` / `429` / `503`, and automatically retries with exponential backoff + jitter (`15s → 30s → 60s → 60s`), supporting `AGY_ACCOUNT`.
+  - Wired `run_google_cli()` into `engine/scripts/watch_sheet_drive_sync.py`, restarted the watcher cleanly, and added **Google API Rate-Limit Protection** rules to `AGENTS.md`.
