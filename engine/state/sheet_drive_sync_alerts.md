@@ -1,5 +1,3 @@
-# Sheet ↔ Drive Sync Alerts (Deletion Approval — Rule 135)
+# Sheet ↔ Drive Sync Alerts
 
-> Last Scan: `2026-12-27 22:11` · **Nothing is auto-deleted or auto-restored.**
-
-- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`—`** (Master Sheet (`1. Fundamentals`, row 174), no linked Doc, no linked Slides).
+> Last Scan: `2026-12-27 22:16` · **All synced — 0 pending deletion alerts.**
