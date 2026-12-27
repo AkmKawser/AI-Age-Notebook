@@ -1803,13 +1803,15 @@ _Dedicated standard for all animated Google Slides presentations across every su
      - **Row 2 — SYSTEM (what you do around the system):** **`[BUILD]`** *(design, code, test, CI/CD, IaC)* · **`[RUN]`** *(OS, Docker, K8s, cloud, servers)* · **`[WATCH]`** *(logs, metrics, tracing, alerts, SLO, FinOps)*
    - Highlight the active pill(s) for that exact topic (e.g., `0.13 ACID Transactions` lights up **`[● REST]` + `[● DECIDE]`**; `Prometheus` lights up **`[● WATCH]`**; `Terraform / CI/CD` lights up **`[● BUILD]`**; `Kubernetes` lights up **`[● RUN]`**).
    - Keep the compact 2-row 6-pill mini-compass in the top-right header of every subsequent slide.
+   - **Slide 2 — Universal 2×3 Relationship Diagram**: Follow Slide 1 with the Pro C4-Plus relationship map showing how the **DATA Plane** (`User/App → MOVE → DECIDE ↔ REST → reply` + async events) connects with the **SYSTEM Plane** (`BUILD → deploy → RUN → emit → WATCH`, `RUN` hosts all 3, `WATCH` observes all 3, feedback loop back to `BUILD`), highlighting the active topic's yellow `★ ACTIVE` pill(s).
+   - **Clickable Navigation Bar on Every Slide**: Every slide includes a uniform bottom navigation bar with real internal slide jump links (`click_action.target_slide` / `hlinksldjump`) — **`◄ Prev`**, direct page-jump buttons for every slide (current slide highlighted yellow), and **`Next ►`** — so readers can jump to any slide in one click in both PowerPoint and Google Slides Present mode.
 3. **Mental-Model-First Visual Storytelling & Real Motion**:
    - **Custom Cartoon / Comic Strips**: Use clean editorial flat-vector comics (e.g., via `image-generator` / Nano Banana), tightly auto-cropped (**Rule 116**), to turn abstract problems into unforgettable everyday scenes.
    - **Auto-Playing Looping GIFs**: Build smooth looping GIFs via Playwright + Pillow (color-coded to **`MOVE`** Blue, **`REST`** Teal, **`DECIDE`** Amber) so packets, locks, and state transitions animate automatically inside Google Slides.
    - **Same-Position Flipbook Slides**: For multi-step explanations, keep unchanged boxes at the exact same coordinates across consecutive slides so pressing **Next** steps forward like a movie.
    - **Pro C4-Plus Diagrams (Rule 113)**: Reuse crisp 4× Retina tightly cropped diagrams wherever mechanisms, architectures, or flows are shown.
 4. **Standalone Cheat Sheet Slide(s)**:
-   - End with one or more clean cheat-sheet slides containing: core terms with plain meanings, `If X → Pick Y` decision guidance, key failure/3 AM traps, interview answers, and the 4-line `MOVE / REST / DECIDE / RUN` recap.
+   - End with one or more clean cheat-sheet slides containing: core terms with plain meanings, `If X → Pick Y` decision guidance, key failure/3 AM traps, interview answers, and the **2×3 compass** recap (`MOVE / REST / DECIDE | BUILD / RUN / WATCH`).
 5. **Inside the Google Doc Note**:
    - Place a **center-aligned** preview picture of the deck and a **center-aligned** `Play the animation ... (press Next)` link directly beneath the heading, both linked to the deck's `/present` URL.
 6. **Drive Organization & Mandatory Pre-Upload Gate**:
