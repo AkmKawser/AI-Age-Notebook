@@ -946,6 +946,10 @@ Folder for Backend Execution Patterns. Holds the notes of this topic.
 | `0.10 Backend Idempotency (Retries, Keys & Safe Execution).gdoc` | Note: Backend Idempotency (Retries, Keys & Safe Execution) | Study this topic |
 | `0.11 Nagle's Algorithm & TCP_NODELAY (Small-Packet Latency).gdoc` | Note: Nagle's Algorithm & TCP_NODELAY (Small-Packet Latency) | Study this topic |
 | `0.12 When to Use Threads (Processes vs. Threads vs. Async I-O).gdoc` | Note: When to Use Threads (Processes vs. Threads vs. Async I-O) | Study this topic |
+| `0.2 How the Backend Accepts Connections (SYN Queue & Accept Queue).gdoc` | Note: How the Backend Accepts Connections (SYN Queue & Accept Queue) | Study this topic |
+| `0.3 Reading & Sending Socket Data (Kernel Receive & Send Buffers).gdoc` | Note: Reading & Sending Socket Data (Kernel Receive & Send Buffers) | Study this topic |
+| `0.4 The Listener, Acceptor & Reader Architecture.gdoc` | Note: The Listener, Acceptor & Reader Architecture | Study this topic |
+| `0.5 Single Listener, Acceptor & Reader Thread Pattern.gdoc` | Note: Single Listener, Acceptor & Reader Thread Pattern | Study this topic |
 
 ## `The Notebook/1. Fundamentals/Backend Execution Patterns/Slides - Backend Execution Patterns/`
 
