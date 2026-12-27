@@ -5492,3 +5492,11 @@ This file records the chronological session log of all user requests, architectu
 - **Added mandatory Rule 136** to `AGENTS.md` (auto-loaded by `CLAUDE.md` via `@AGENTS.md`) and `rules/universal_rules.md` (Category B, index table, and rule body).
 - **Updated & restarted `engine/scripts/watch_sheet_drive_sync.py`** to run `gdrive mutate mv <ID> 1GmS_PTv9_7HL0xYuA7ixZzkXg3-DLcbj` instead of `gdrive mutate trash`.
 - **Relocated `0.2 Data Serialization, Encoding & Compression` (`1nM9ZCyLwKibkDOcLuYvNSVX7J45l2FFSFdBfnGcZXdM`)** out of Drive Trash into `.trash` (`1GmS_PTv9_7HL0xYuA7ixZzkXg3-DLcbj`) and verified live.
+
+
+---
+
+## Note Type Color-Coding (`1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`)
+
+- **Timestamp**: 2026-12-27
+- Applied conditional-format pill colors strictly on data rows across `1. Fundamentals`, `2. HLD`, `4. Projects` (Col `C`) and `Dashboard` Quick Search (Col `D`): `Concept` (`251`, sky blue `#E0F2FE`/`#0369A1`), `Overview` (`17`, amber `#FEF3C7`/`#92400E`), `Catalog` (`29`, lavender `#EDE9FE`/`#5B21B6`), `Case Study` (`16`, rose `#FFE4E6`/`#BE123C`), plus future-ready rules for `Project` and `Step`. Verified live; temp files deleted.
