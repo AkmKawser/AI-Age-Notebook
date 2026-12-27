@@ -43,6 +43,10 @@ Folder for Backend Communication Design Patterns. Holds the notes of this topic.
 | `0.8 Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling).gdoc` | Note: Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling) | Study this topic |
 | `0.9 Stateful vs. Stateless Backends.gdoc` | Note: Stateful vs. Stateless Backends | Study this topic |
 
+## `The Notebook/1. Fundamentals/01. Science of Backend/Slides - Science of Backend/`
+
+Slide decks for the note Science of Backend. Revise the note as slides.
+
 ## `The Notebook/1. Fundamentals/02. Operating Systems/`
 
 Folder for Operating Systems. Holds the notes of this topic.
