@@ -13,7 +13,9 @@ Every AI agent (Antigravity and Claude Code) MUST read and match this exact voic
 4. **Say who does what to whom**: every sentence names the actor and the object (`Alice's app sends a request to the bank's backend`), never vague actorless prose.
 5. **Hardware vs. software upfront (Rule 92)**: state clearly what runs as code vs. what sits on physical RAM/SSD/servers.
 6. **Interactive engagement**: include a **3-bullet `TL;DR` box** in Section 1 and short **`Pause & Guess:`** amber callouts before tricky outcomes or reveals.
-7. **Visuals (Rule 113)**: use **Pro C4-Plus** (`engine/scripts/pro_c4_diagrams.py`, 4× Retina lossless PNG + SVG, built-in legend, color-blind-safe solid/dashed/dotted arrows). Add real-world photos **only** when a physical object genuinely clarifies the concept (no filler racks/cables in Q&A, History, or References).
+7. **Sequential Ordering Markers (Rule 64)**: style `Step 1`, `Step 2`, `Step 3`, `First`, `Second`, `Third`, `Next`, and `Finally` in **Bold Indigo `#302E82`** so step-by-step sequences pop visually.
+8. **Visuals (Rule 113)**: use **Pro C4-Plus** (`engine/scripts/pro_c4_diagrams.py`, 4× Retina lossless PNG + SVG, built-in legend, color-blind-safe solid/dashed/dotted arrows). Add real-world photos **only** when a physical object genuinely clarifies the concept (no filler racks/cables in Q&A, History, or References).
+9. **Animated Google Slides Decks (Rule 125)**: every 9-section note gets **9 focused animated slide decks** (one per section) inside `Slides - <code> <Name>/` (Rules 126–127), with a clickable **`Play the animation for section N (press Next)`** link right under each section heading.
 
 ---
 
