@@ -7432,3 +7432,14 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Updated `engine/scripts/gdocs_notes/database/build_013_v2_9section.py` to auto-crop all 8 diagrams (`pad=12px`) and embed them centered at **`width_in=7.6`** (`~70%` of the `11"` Landscape page).
   - Locked both rules into `documentation/note-gold-standard.md`.
   - Rebuilt and updated live Google Doc `1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI` in-place via `gdrive mutate update`.
+
+
+---
+
+## 2026-12-27 — Added Mandatory Rule 135: Never Auto-Restore User Deletions
+
+- **User Request**: Add a mandatory rule to `AGENTS.md` and `CLAUDE.md` stating that if the user deletes any local/Drive file or removes any content without telling the agent, the agent must **never** restore or re-add it automatically—only ask whether it was intentional or should be re-added.
+- **Agentic Log**:
+  - Added **Never Auto-Restore User Deletions (Rule 135 — Mandatory)** to `AGENTS.md` (which `CLAUDE.md` loads directly via `@AGENTS.md`, honoring `CLAUDE.md`'s *"Edit them there, not here."* note).
+  - Filed **Rule 135** in Category B of `rules/universal_rules.md` and updated both index tables (Rule 36).
+  - Announced via `watch_agent_activity.py`.
