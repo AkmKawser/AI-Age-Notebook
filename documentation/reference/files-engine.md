@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1312 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1314 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -689,6 +689,13 @@ The Networking series: note text, learning lists and builders.
 | `note_deck.py` | Build the animated slide deck of a note straight from its .note source (Rule 125). | Run or imported by the note tools |
 | `scenes.py` | Hand-made animations for the @course figures of a note (Rule 125). Reused by every deck. | Run or imported by the note tools |
 | `slide_lib.py` | Drawing primitives for animated slide decks (Rule 125). Every press of Next advances one step: each step is its own slide, and whatever does not change stays in exactly the same place. | Run or imported by the note tools |
+| `universal_opener.py` | Reusable Universal 3-Slide Opener & Navigation Bar for Google Slides Decks. | Run or imported by the note tools |
+
+## `engine/scripts/gdocs_notes/slides/assets/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `compass_2x3_relationship_animated.gif` | File: Compass 2x3 relationship animated | Kept with this topic |
 
 ## `engine/scripts/gdocs_notes/slides/story/`
 
