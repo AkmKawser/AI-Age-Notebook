@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1327 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1328 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -690,7 +690,7 @@ The Networking series: note text, learning lists and builders.
 | `note_deck.py` | Build the animated slide deck of a note straight from its .note source (Rule 125). | Run or imported by the note tools |
 | `scenes.py` | Hand-made animations for the @course figures of a note (Rule 125). Reused by every deck. | Run or imported by the note tools |
 | `slide_lib.py` | Drawing primitives for animated slide decks (Rule 125). Every press of Next advances one step: each step is its own slide, and whatever does not change stays in exactly the same place. | Run or imported by the note tools |
-| `universal_opener.py` | Reusable Universal 3-Slide Opener & Navigation Bar for Google Slides Decks. | Run or imported by the note tools |
+| `universal_opener.py` | Reusable Universal Opener, Animation Intro & Flipbook Helpers for Google Slides Decks. | Run or imported by the note tools |
 
 ## `engine/scripts/gdocs_notes/slides/assets/`
 
@@ -702,6 +702,7 @@ The Networking series: note text, learning lists and builders.
 
 | File | Purpose | Use case |
 |---|---|---|
+| `overview.png` | Picture: Overview | Figure used by the notes in this area |
 | `step_01.png` | Picture: Step 01 | Figure used by the notes in this area |
 | `step_02.png` | Picture: Step 02 | Figure used by the notes in this area |
 | `step_03.png` | Picture: Step 03 | Figure used by the notes in this area |
