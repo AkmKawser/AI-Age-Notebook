@@ -7525,3 +7525,20 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Verified **`check_deck.ps1` (`slides: 5, overflows: 0`)**, **`watch_rules_gate.py check --type deck` (`GATE PASS` against rules `9541c63c08a4`)**, and visually inspected all 5 exported PNGs (`s0001.png`–`s0005.png`).
   - Uploaded in-place to Google Slides (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`).
   - Updated **Category `1.H`** in `rules/universal_rules.md` and item #9 in `documentation/note-gold-standard.md`.
+
+
+---
+
+## 2026-12-27 — Restructured Deck to Universal 3-Slide Opener (6 Slides Total)
+
+- **User Request**: Make Slide 1 a basic, clean backend concept page (with the 2×3 visual overview), keep Slide 2 as the relationship diagram, and put **"Where This Topic Lives & Why"** on Slide 3.
+- **Agentic Log**:
+  - Rebuilt `build_013_master_storyboard.py` as the **6-Slide Master Storyboard**:
+    - **Slide 1 (`1 · Concept`)**: Clean, beginner-friendly Science of Backend overview (1 plain idea + everyday analogies + 6 visual boxes).
+    - **Slide 2 (`2 · Relation`)**: Pro C4-Plus Universal 2×3 Relationship Map.
+    - **Slide 3 (`3 · Where & Why`)**: Exhaustive 2×3 Compass highlighting `REST` + `DECIDE` + bold **WHY** callout explaining why `0.13 ACID` lives there and what the other 4 pillars do.
+    - **Slides 4–6**: `4 · Comic`, `5 · Live GIF`, `6 · Cheat Sheet`.
+  - Wired clickable bottom navigation bar on all 6 slides (`hlinksldjump` verified: 7/8/8/8/8/7 links).
+  - Verified **`check_deck.ps1` (`slides: 6, overflows: 0`)**, **`watch_rules_gate.py check --type deck` (`GATE PASS` against rules `ed84d1e2cb8c`)**, and visually inspected all 6 exported PNGs.
+  - Uploaded in-place and renamed Drive file to **`0.13 ACID Transactions - MASTER STORYBOARD (6 Slides)`** (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`).
+  - Updated **Category `1.H`** in `rules/universal_rules.md` and item #9 in `documentation/note-gold-standard.md`.
