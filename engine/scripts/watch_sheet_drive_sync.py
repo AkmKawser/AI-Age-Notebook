@@ -41,6 +41,8 @@ TRASH_FOLDER_ID = "1GmS_PTv9_7HL0xYuA7ixZzkXg3-DLcbj"  # Rule 136: .trash quaran
 SNAPSHOT_PATH = REPO / "engine" / "state" / "sheet_drive_sync_snapshot.json"
 ALERTS_PATH = REPO / "engine" / "state" / "sheet_drive_sync_alerts.md"
 DECISIONS_PATH = REPO / "engine" / "state" / "sheet_drive_sync_decisions.jsonl"
+CHANGES_PATH = REPO / "engine" / "state" / "sheet_metadata_changes.jsonl"
+MEMORY_PATH = REPO / "engine" / "state" / "sheet_memory.md"
 LOCK_PATH = REPO / "engine" / "state" / "watch_sheet_drive_sync.lock"
 ACTIVITY_SCRIPT = REPO / "engine" / "scripts" / "watch_agent_activity.py"
 
@@ -84,13 +86,18 @@ def fetch_sheet_links() -> dict[str, dict]:
             doc_m = DOC_RE.search(raw_title) or DOC_RE.search(first)
             slide_m = SLIDE_RE.search(raw_slide)
             key = f"{tab}::{title}"
+            raw_cols = (cols + [""] * 11)[:11]
             items[key] = {
                 "tab": tab,
                 "row": r_idx,
                 "title": title,
+                "note_type": raw_cols[2].strip(),
+                "status": raw_cols[3].strip(),
+                "system_design": raw_cols[5].strip(),
+                "standards_sync": raw_cols[6].strip(),
                 "doc_id": doc_m.group(1) if doc_m else "",
                 "slide_id": slide_m.group(1) if slide_m else "",
-                "raw_cols": (cols + [""] * 11)[:11],
+                "raw_cols": raw_cols,
             }
     return items
 
@@ -328,6 +335,50 @@ def execute_choice(event: dict, choice: str) -> str:
     return "Logged."
 
 
+def write_agent_memory(curr: dict[str, dict], recent_changes: list[dict], now: str) -> None:
+    """Keep a compact live memory file of Sheet metadata & recent changes for AI agents."""
+    from collections import Counter
+    nt_counts = Counter(v.get("note_type", "") for v in curr.values() if v.get("note_type"))
+    st_counts = Counter(v.get("status", "") for v in curr.values() if v.get("status"))
+
+    # Read last 25 persisted metadata changes (most recent first)
+    history: list[dict] = []
+    if CHANGES_PATH.exists():
+        for line in CHANGES_PATH.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                history.append(json.loads(line))
+            except Exception:
+                pass
+    recent = list(reversed(history[-25:]))
+
+    lines = [
+        "# Master Sheet Live Memory (Auto-Synced for Both Agents)",
+        "",
+        f"> Last Sync: `{now}` · Sheet: `1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0` · Tracked rows: **`{len(curr)}`**",
+        "> **Agent Rule:** Before writing, updating, or gating any note, follow its live **`Note Type`** from this Sheet",
+        "> (e.g. if the user changed a row from `Concept` → `Catalog`, write it as a **`Catalog`** and pass `--type catalog`).",
+        "",
+        "## Live Counts",
+        f"- **Note Types:** " + " · ".join(f"`{k}`: {v}" for k, v in sorted(nt_counts.items())),
+        f"- **Status:** " + " · ".join(f"`{k}`: {v}" for k, v in sorted(st_counts.items())),
+        "",
+        "## Recent Sheet Metadata Changes (Newest First — NO GUI Popup)",
+    ]
+    if recent:
+        for ch in recent:
+            lines.append(
+                f"- `{ch['timestamp']}` · **`{ch['title']}`** (`{ch['tab']}`) — "
+                f"`{ch['field']}`: `{ch['old']}` → **`{ch['new']}`**"
+            )
+    else:
+        lines.append("- _(No metadata edits detected since baseline snapshot.)_")
+    lines.append("")
+    MEMORY_PATH.write_text("\n".join(lines), encoding="utf-8")
+
+
 def scan(verify_drive: bool = False, show_gui: bool = True) -> dict:
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
     prev = {}
@@ -342,6 +393,45 @@ def scan(verify_drive: bool = False, show_gui: bool = True) -> dict:
         return {"status": "skipped", "reason": "Could not fetch sheet rows"}
 
     events: list[dict] = []
+    meta_changes: list[dict] = []
+    tracked_fields = [
+        ("note_type", "Note Type"),
+        ("status", "Status"),
+        ("system_design", "System Design?"),
+        ("standards_sync", "Standards Sync"),
+    ]
+
+    # 0. Non-deletion metadata sync (NO blocking GUI popup — silently syncs into agent memory!)
+    for key, item in curr.items():
+        old = prev.get(key)
+        if not old:
+            continue
+        for fkey, flabel in tracked_fields:
+            if fkey not in old:
+                # Baseline field didn't exist in older snapshot — seed silently without false alert
+                continue
+            ov = (old.get(fkey) or "").strip()
+            nv = (item.get(fkey) or "").strip()
+            if ov != nv:
+                ch = {
+                    "timestamp": now,
+                    "tab": item["tab"],
+                    "title": item["title"],
+                    "field": flabel,
+                    "old": ov or "—",
+                    "new": nv or "—",
+                }
+                meta_changes.append(ch)
+    if meta_changes:
+        CHANGES_PATH.parent.mkdir(parents=True, exist_ok=True)
+        with open(CHANGES_PATH, "a", encoding="utf-8") as f:
+            for ch in meta_changes:
+                f.write(json.dumps(ch, ensure_ascii=False) + "\n")
+        for ch in meta_changes[:10]:
+            announce(f"Sheet metadata changed (auto-synced to memory): '{ch['title']}' [{ch['tab']}] {ch['field']}: {ch['old']} -> {ch['new']}")
+        if len(meta_changes) > 10:
+            announce(f"...and {len(meta_changes) - 10} more Sheet metadata changes logged in engine/state/sheet_memory.md")
+    write_agent_memory(curr, meta_changes, now)
 
     # 1. Sheet -> Drive: detect rows deleted from the Master Sheet (DELETIONS ONLY!)
     for key, old in prev.items():
@@ -438,6 +528,7 @@ def scan(verify_drive: bool = False, show_gui: bool = True) -> dict:
         "rows_tracked": len(curr),
         "docs_linked": sum(1 for v in curr.values() if v.get("doc_id")),
         "slides_linked": sum(1 for v in curr.values() if v.get("slide_id")),
+        "meta_changes": len(meta_changes),
         "events": len(events),
     }
 
