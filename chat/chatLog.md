@@ -7707,3 +7707,14 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
     - **`Needs Update` (`134` rows):** Soft red **`#FEE2E2`**
     - **`—` (`179` rows):** Clean white **`#FFFFFF`**
   - Cleaned up temporary JSON scratch files from `engine/state/`.
+
+
+---
+
+## 2026-12-27 — Deleted Redundant `Standards Sync` Tab from Master Index
+
+- **User Request**: Delete the `Standards Sync` tab because the status column is already in the main Master Outline table.
+- **Agentic Log**:
+  - Deleted tab **`Standards Sync` (`t.24755hx16imo`)** from `1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY` via `gdocs mutate delete-tab`.
+  - Removed unused `engine/state/standards_sync_tab.txt`.
+  - Kept the color-coded **`Standards Sync`** column inside **Master Outline (`t.avot8g27g9t9`)** and the local watcher report [`documentation/standards-sync-status.md`](../documentation/standards-sync-status.md).
