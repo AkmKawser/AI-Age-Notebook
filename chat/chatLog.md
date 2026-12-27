@@ -7744,3 +7744,19 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Rebuilt **`ACID Transactions - MASTER STORYBOARD (26 Slides).pptx`**: **`GIF count: 0`**, **`slides: 26, overflows: 0`**, **`GATE PASS`** (rules `55442441fb5e`), visually inspected `s0014.png`.
   - Uploaded in-place & renamed Drive file to **`ACID Transactions - MASTER STORYBOARD (26 Slides)`** (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`), deleted temporary local `.pptx` (**`0` remain**).
   - Synced `documentation/slide-gold-standard.md` and **Category `1.H`** in `rules/universal_rules.md`.
+
+
+---
+
+## 2026-12-27 — Migrated Master Index Google Doc → Colorful, Formula-Driven Native Google Sheet
+
+- **User Request**: Convert the entire `System Design — Master Outline & Document Directory` Google Doc (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`) into a colorful, better-organized **Google Sheet** as the new main index.
+- **Agentic Log**:
+  - Created native Google Sheet **`System Design — Master Outline & Document Directory`** (**ID:** `1xuh09LYh2aAujbwUbKl9THtWlonRdUy7eJOEFJuChrk`).
+  - Built **6 color-coded tabs**:
+    - **`Dashboard`** (navy `#0F172A`): live `SUM`/`COUNTIF`/`COUNTA` KPI cards (`314` total, `135` written, `169` planned, **`1` Synced**, **`134` Needs Update**, **`43.0%`**), Pillar Breakdown table with clickable Drive folder links, Deferred Tracks callout, and Gold Standard sample links.
+    - **`1. Fundamentals`** (blue `#1D4ED8`, `227` rows), **`2. HLD`** (purple `#6D28D9`, `86` rows), **`4. Projects`** (teal `#0F766E`, `1` row) — clean 7 wide columns (no `#` column, no repeating `Topic` column), clickable `=HYPERLINK(...)` formulas, frozen headers, auto-filters, zebra stripes, dropdown validations, and **live conditional formatting** (`Synced` green `#DCFCE7`, `Needs Update` red `#FEE2E2`, `Written` teal `#CCFBF1`, `Yes` blue `#DBEAFE`).
+    - **`Source Links`** (amber `#B45309`, `5` rows) and **`Case Studies`** (rose `#BE123C`, `53` rows, `Done` green / `Planned` slate).
+  - Verified live Dashboard formulas evaluated cleanly (`154` formatting requests applied, exit code `0`).
+  - Added `index_sheet_id` to `engine/subjects/system-design.json` and cleaned up all temporary migration files.
+  - **Rule 135 safety:** Left the old Google Doc (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`) untouched pending explicit confirmation before deletion.
