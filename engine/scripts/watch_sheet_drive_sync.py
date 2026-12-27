@@ -38,9 +38,12 @@ DOC_RE = re.compile(r"docs\.google\.com/document/d/([A-Za-z0-9_-]{25,})")
 SLIDE_RE = re.compile(r"docs\.google\.com/presentation/d/([A-Za-z0-9_-]{25,})")
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from google_api_retry import run_google_cli
+
+
 def run_cli(cmd: str, timeout: int = 30) -> tuple[int, str]:
-    res = subprocess.run(cmd, shell=True, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
-    return res.returncode, res.stdout + res.stderr
+    return run_google_cli(cmd, timeout=timeout, max_retries=4, base_wait=15.0, min_gap_s=1.5)
 
 
 def fetch_sheet_links() -> dict[str, dict]:

@@ -46,6 +46,13 @@ Whenever a note, slide, diagram, or universal rule standard changes (`documentat
 - If a tracked Google Doc or Slides deck is deleted/trashed in Drive, it asks whether to also remove its row from the Master Sheet.
 - Run with Drive checks: `python engine/scripts/watch_sheet_drive_sync.py --once --verify-drive`.
 
+## Google API Rate-Limit Protection
+
+Built-in Google plugins share a global GCP project quota (`defaultPerMinutePerProject = 12,000 req/min`), so burst calls can transiently return `403 RATE_LIMIT_EXCEEDED`:
+
+- Always **batch** Sheet/Doc edits (`gsheets mutate batch` / `raw-batch`, `gdocs mutate batch`) instead of looping per-cell commands.
+- In any Python script calling `gdrive`/`gdocs`/`gsheets`/`gslides`, use **`engine/scripts/google_api_retry.py`** (`run_google_cli()`), which adds 1.5s pacing and automatic exponential backoff + jitter (`15s → 30s → 60s → 60s`).
+
 ## Live updates between agents (Rule 117)
 
 Several agents work here at the same time. `engine/scripts/watch_agent_activity.py` records what each one changes.

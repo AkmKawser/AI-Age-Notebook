@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1332 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1333 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -215,6 +215,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `generate_deep_patterns_catalog.py` | Generates the comprehensive, in-depth architectural patterns manual: 003_complete_architectural_patterns_catalog.md Includes deep conceptual theory, ASCII/text architectural diagrams, step-by-step execution flows, trade- | Run to generate documents |
 | `generate_graphical_patterns_catalog.py` | Generates 003_complete_architectural_patterns_catalog.md with 100% graphical Mermaid diagrams, completely eliminating ASCII art diagrams. Enforces Universal Rule 18: Strict Prohibition of ASCII Diagrams. | Run to generate documents |
 | `generate_polished_patterns_catalog.py` | Polishes 003_complete_architectural_patterns_catalog.md: 1. Re-architects all 28 diagrams into balanced aspect ratios (16:9 to 4:3) with flowchart TD/nested subgraphs. 2. Eliminates text-image paragraph merging by placin | Run to generate documents |
+| `google_api_retry.py` | Reusable Google CLI wrapper with automatic rate-limit retry, jitter, and polite pacing. | Run or imported by the note tools |
 | `note_learning.py` | Rule 118: a note must teach everything on its learning list. | Run or imported by the note tools |
 | `prepare_doc_for_sync.py` | engine/scripts/prepare_doc_for_sync.py Automated Document Preparation & Ultra 4K HD Vector Diagram Compiler Engine | Run or imported by the note tools |
 | `pro_c4_diagrams.py` | Pro C4-Plus diagram builder — the default vector diagram library for AI-Age-Notebook (Rule 113). | Run or imported by the note tools |
