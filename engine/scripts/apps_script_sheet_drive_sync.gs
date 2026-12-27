@@ -219,66 +219,137 @@ function checkDriveToSheet() {
   }
 }
 
-/** Interactive approval popup walking through every pending deletion event. */
+/** Interactive custom HTML modal with STRICTLY 2 buttons: `Move to .trash` and `RESTORE`. */
 function reviewPendingApprovals() {
   const ui = SpreadsheetApp.getUi();
-  const ss = SpreadsheetApp.getActive();
   const pending = getPendingRows_();
   if (!pending.length) {
     ui.alert("Notebook Sync", "No pending deletion approvals. Everything is in sync!", ui.ButtonSet.OK);
     return;
   }
 
-  for (const p of pending) {
-    const isSheetToDrive = p.direction.startsWith("Sheet → Drive");
-    const msg =
-      `Direction: ${p.direction}\n` +
-      `Topic: ${p.title}\n` +
-      `Tab: ${p.tab} (Row ${p.row})\n` +
-      `Doc: ${p.docId || "None"}\n` +
-      `Slides: ${p.slideId || "None"}\n` +
-      `Detected: ${p.detectedAt}\n\n` +
-      (isSheetToDrive
-        ? "YES = Move Linked Drive file(s) to .trash\nNO  = Keep Linked Drive file(s) safe\nCANCEL = Restore deleted row back into Sheet"
-        : "YES = Remove this row from Sheet\nNO  = Keep row safe (clear red highlight)\nCANCEL = Decide later");
+  const p = pending[0];
+  const isSheetToDrive = p.direction.startsWith("Sheet → Drive");
+  const trashBtnLabel = "Move to .trash";
+  const restoreBtnLabel = "RESTORE";
 
-    const resp = ui.alert("⚠ Deletion Approval Required (Rule 135)", msg, ui.ButtonSet.YES_NO_CANCEL);
+  const html = HtmlService.createHtmlOutput(
+    `<!doctype html>
+    <html>
+    <head>
+      <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 18px; background: #0F172A; color: #F8FAFC; }
+        .hdr { background: #DC2626; padding: 10px 14px; border-radius: 6px; font-weight: 700; font-size: 14px; text-align: center; }
+        .info { background: #1E293B; border: 1px solid #334155; border-radius: 6px; padding: 12px 14px; margin: 14px 0; font-size: 13px; line-height: 1.55; }
+        .lbl { color: #94A3B8; font-weight: 700; }
+        .val { color: #FDE047; font-weight: 700; word-break: break-word; }
+        .sub { color: #E2E8F0; word-break: break-all; }
+        .btns { display: flex; gap: 10px; margin-top: 16px; }
+        button { flex: 1; padding: 12px 10px; border: none; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; }
+        .trash { background: #DC2626; color: #FFFFFF; }
+        .trash:hover { background: #B91C1C; }
+        .restore { background: #0F766E; color: #FFFFFF; }
+        .restore:hover { background: #115E59; }
+        .note { color: #94A3B8; font-size: 11px; text-align: center; margin-top: 10px; }
+      </style>
+    </head>
+    <body>
+      <div class="hdr">⚠ Deletion Approval Required (Rule 135)</div>
+      <div class="info">
+        <div><span class="lbl">Direction:</span> <span class="sub">${escapeHtml_(p.direction)}</span></div>
+        <div><span class="lbl">Topic:</span> <span class="val">${escapeHtml_(p.title)}</span></div>
+        <div><span class="lbl">Location:</span> <span class="sub">${escapeHtml_(p.tab)} (Row ${p.row})</span></div>
+        <div><span class="lbl">Linked Doc:</span> <span class="sub">${escapeHtml_(p.docId || "None")}</span></div>
+        <div><span class="lbl">Linked Slides:</span> <span class="sub">${escapeHtml_(p.slideId || "None")}</span></div>
+      </div>
+      <div class="btns">
+        <button class="trash" id="b1" onclick="act('trash')">${trashBtnLabel}</button>
+        <button class="restore" id="b2" onclick="act('restore')">${restoreBtnLabel}</button>
+      </div>
+      <div class="note">${pending.length > 1 ? `1 of ${pending.length} pending item(s). Next item opens automatically.` : "Choose one option above. Files always go to .trash (never Drive Trash)."}</div>
+      <script>
+        function act(choice) {
+          document.getElementById('b1').disabled = true;
+          document.getElementById('b2').disabled = true;
+          google.script.run
+            .withSuccessHandler(function(hasMore) {
+              if (hasMore) {
+                google.script.host.close();
+              } else {
+                google.script.host.close();
+              }
+            })
+            .resolvePendingChoice(${JSON.stringify(p.key)}, choice);
+        }
+      </script>
+    </body>
+    </html>`
+  ).setWidth(460).setHeight(310);
 
-    if (isSheetToDrive) {
-      if (resp === ui.Button.YES) {
-        if (p.docId) moveToQuarantine_(p.docId, "Doc");
-        if (p.slideId) moveToQuarantine_(p.slideId, "Slides");
-        removePending_(p.key);
-      } else if (resp === ui.Button.NO) {
-        removePending_(p.key);
-      } else if (resp === ui.Button.CANCEL) {
-        // Restore deleted row from backup formulas
-        const formulas = JSON.parse(p.formulasJson || "[]");
-        const sheet = ss.getSheetByName(p.tab);
-        if (sheet && formulas.length) {
-          sheet.insertRowBefore(Math.min(Math.max(2, p.row), sheet.getLastRow() + 1));
-          sheet.getRange(Math.min(Math.max(2, p.row), sheet.getLastRow()), 1, 1, formulas.length).setValues([formulas]);
-          refreshBannerCountAbove_(sheet, p.row);
-        }
-        removePending_(p.key);
+  ui.showModalDialog(html, "Notebook Sync — Approval Required");
+}
+
+/** Server handler called by the 2-button modal (`choice`: 'trash' or 'restore'). */
+function resolvePendingChoice(key, choice) {
+  const ss = SpreadsheetApp.getActive();
+  const pending = getPendingRows_();
+  const p = pending.find((x) => x.key === key);
+  if (!p) return false;
+
+  const isSheetToDrive = p.direction.startsWith("Sheet → Drive");
+
+  if (isSheetToDrive) {
+    if (choice === "trash") {
+      if (p.docId) moveToQuarantine_(p.docId, "Doc");
+      if (p.slideId) moveToQuarantine_(p.slideId, "Slides");
+    } else if (choice === "restore") {
+      const formulas = JSON.parse(p.formulasJson || "[]");
+      const sheet = ss.getSheetByName(p.tab);
+      if (sheet && formulas.length) {
+        const targetRow = Math.min(Math.max(2, p.row), sheet.getLastRow() + 1);
+        sheet.insertRowBefore(targetRow);
+        sheet.getRange(targetRow, 1, 1, formulas.length).setValues([formulas]);
+        refreshBannerCountAbove_(sheet, targetRow);
       }
-    } else {
-      if (resp === ui.Button.YES) {
-        const sheet = ss.getSheetByName(p.tab);
-        if (sheet) {
-          sheet.deleteRow(p.row);
-          refreshBannerCountAbove_(sheet, p.row - 1);
-        }
-        removePending_(p.key);
-      } else if (resp === ui.Button.NO) {
-        const sheet = ss.getSheetByName(p.tab);
-        if (sheet) sheet.getRange(p.row, 1, 1, 12).setBackground(null);
-        removePending_(p.key);
+    }
+  } else {
+    // Drive -> Sheet
+    const sheet = ss.getSheetByName(p.tab);
+    if (choice === "trash") {
+      if (sheet) {
+        sheet.deleteRow(p.row);
+        refreshBannerCountAbove_(sheet, p.row - 1);
       }
-      // CANCEL leaves pending for later review
+    } else if (choice === "restore") {
+      if (sheet) sheet.getRange(p.row, 1, 1, 12).setBackground(null);
+      if (p.docId) untrashOrNote_(p.docId);
+      if (p.slideId) untrashOrNote_(p.slideId);
     }
   }
-  saveBackupSnapshot();
+
+  removePending_(p.key);
+  const remaining = getPendingRows_();
+  if (!remaining.length) {
+    saveBackupSnapshot();
+  } else {
+    reviewPendingApprovals();
+  }
+  return remaining.length > 0;
+}
+
+function escapeHtml_(s) {
+  return String(s || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function untrashOrNote_(fileId) {
+  try {
+    const file = DriveApp.getFileById(fileId);
+    if (file.isTrashed()) file.setTrashed(false);
+  } catch (_) {}
 }
 
 /* ==================== HELPERS ==================== */
