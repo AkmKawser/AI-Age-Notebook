@@ -7512,3 +7512,16 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Updated `build_013_master_storyboard.py` with new colors (`BUILD` purple `#6D28D9`, `WATCH` rose `#BE123C`, `RUN` slate `#334155`), a compact 2-row 6-pill header mini-compass, the full **2×3 grid** on Slide 1 covering all 314 Master Outline rows (`REST` and `DECIDE` highlighted as `★ ACTIVE`), and the updated Slide 4 dark navy recap bar.
   - Rebuilt `.pptx`, verified **`check_deck.ps1` (`slides: 4, overflows: 0`)** and **`watch_rules_gate.py check --type deck` (`GATE PASS` against rules `9541c63c08a4`)**, visually inspected exported PNGs (`s0001.png`, `s0004.png`).
   - Uploaded in-place to Google Slides (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`) and announced via `watch_agent_activity.py`.
+
+
+---
+
+## 2026-12-27 — Added Slide 2 Relationship Diagram & Clickable Navigation Bar on Every Slide
+
+- **User Request**: Add the **2×3 Universal Relationship Diagram** as **Slide 2** (after Slide 1 Compass) and add **clickable navigation buttons on every slide** to jump directly to any page in PowerPoint / Google Slides.
+- **Agentic Log**:
+  - Built and polished `compass_2x3_relationship.svg` / `.png` (Pro C4-Plus vector icons, clean arrow routing with `schemas · APIs` routed left of `ROW 2 · SYSTEM PLANE`, visible arrowheads landing on `WATCH` and `RUN`).
+  - Upgraded `build_013_master_storyboard.py` to the **5-Slide Master Storyboard** (`1 · Compass`, `2 · Relation`, `3 · Comic`, `4 · Live GIF`, `5 · Cheat Sheet`) with a uniform dark **bottom clickable navigation bar** (`◄ Prev`, direct page-jump buttons, `Next ►`) wired via `click_action.target_slide` (`hlinksldjump` verified in every slide XML: 6/7/7/7/6 links).
+  - Verified **`check_deck.ps1` (`slides: 5, overflows: 0`)**, **`watch_rules_gate.py check --type deck` (`GATE PASS` against rules `9541c63c08a4`)**, and visually inspected all 5 exported PNGs (`s0001.png`–`s0005.png`).
+  - Uploaded in-place to Google Slides (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`).
+  - Updated **Category `1.H`** in `rules/universal_rules.md` and item #9 in `documentation/note-gold-standard.md`.
