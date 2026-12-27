@@ -7408,3 +7408,15 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Promoted the **9-Section Story Format** to **ACTIVE DEFAULT** in `rules/universal_rules.md` (Rule 105, preserving legacy 22 steps for older notes) and added a top-level pointer in `AGENTS.md` so both Antigravity and Claude Code load it automatically.
   - Rewrote **Sections 2–8** of `engine/scripts/gdocs_notes/database/build_013_v2_9section.py` in full, first-read-clear prose matching Section 1 with **Blue `#1D4ED8` inline bracketed definitions `(...)`** across every section (keeping official quote citations uncolored).
   - Rebuilt and updated live Google Doc `1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI` in-place via `gdrive mutate update`.
+
+
+---
+
+## 2026-12-27 — Added Rule 64 & Rule 125 (9 Animated Google Slides Decks) to 0.13
+
+- **User Request**: Add **Rule 64** (`Bold Indigo #302E82` ordering markers) and **Rule 125** (animated Google Slides decks linked under each section heading).
+- **Agentic Log**:
+  - Updated `documentation/note-gold-standard.md` to lock in **Rule 64** and **Rule 125**.
+  - Created `engine/scripts/gdocs_notes/database/build_013_slides.py` generating and uploading **9 native Google Slides decks (`34` slides total)** inside `Slides - 0.13 ACID Transactions, Concurrency Control & Isolation Levels` (`1VQWyBiQw7Fb5ndDRB4EFf7HNBv1NzQOY`), styled in the matching **Pro C4-Plus** palette and embedding the crisp 4× Retina diagrams.
+  - Upgraded `engine/scripts/gdocs_notes/database/build_013_v2_9section.py` with automatic **Rule 64** `Bold Indigo #302E82` inline marker highlighting and **Rule 125** clickable `/present` links directly beneath every section heading (`1`–`9`).
+  - Rebuilt and updated live Google Doc `1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI` in-place via `gdrive mutate update`.
