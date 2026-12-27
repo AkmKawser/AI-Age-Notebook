@@ -7301,3 +7301,16 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Published in-place to `1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI` via `gdrive mutate update` (preserving doc ID, owner `kawserreading@gmail.com`, link, and permissions). Verified live: 9,400 words, 61,821 characters, all 22 sections + 4 Step 7 sub-headings, 48 inline images.
   - Updated Master Index (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`, tab `t.avot8g27g9t9`, table 1 row 94 col 6) status for `1.8.13` from `Doc Created` to `Written` and refreshed local `.docx` mirror (Rule 90).
 - **Agent Response**: Completed and published `0.13 ACID Transactions, Concurrency Control & Isolation Levels` with link, GATE PASS confirmation, and honest notes on what was not done yet (Rule 125 animated Google Slides decks).
+
+
+---
+
+## 2026-12-27 — Added Missing Topics, Deferred-Tracks Note & 16 HLD Case Studies to Master Index
+
+- **User Request**: Skip AI/ML System Design, Low-Level Design (LLD), and Mobile System Design; note them at the top of the outline as deferred for later; add all remaining missing items from `System Design Resources`.
+- **Agentic Log**:
+  - Read `documentation/index-format.md` (Rule 127.9) and live body JSON of both `Master Outline & Document Directory` (`t.avot8g27g9t9`) and `Case Studies` (`t.ywwf7bbz5lpl`).
+  - Added **Deferred Tracks** amber-bordered callout at the top of `Master Outline & Document Directory` listing AI & ML System Design (278 repos), Low-Level Design / OOD Machine Coding (167 repos), and Mobile System Design as deferred for later.
+  - Inserted **10 new outline rows** (`2.0.1`, `2.1.15`–`2.1.19`, `2.5.8`, `2.6.8`–`2.6.9`, `2.8.0`) with `Status: Planned`, `Added On: 2026-12-27 06:28`, `System Design?: Yes` filled `#B6D7A8` green (Rules 123 & 130), and full `index-format.md` styling.
+  - Inserted **16 missing HLD Case Studies** into their matching groups in the `Case Studies` tab (skipping LLD `Parking Garage` and `Vending Machine`), renumbered `#` sequentially `1`–`46`, and updated the count line to `46 case studies: 4 done, 0 in progress, 1 paused, 41 planned.`.
+  - Refreshed the local `.docx` mirror (Rule 90) and announced via `watch_agent_activity.py`.
