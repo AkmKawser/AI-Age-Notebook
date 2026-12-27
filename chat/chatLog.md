@@ -7443,3 +7443,16 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Added **Never Auto-Restore User Deletions (Rule 135 — Mandatory)** to `AGENTS.md` (which `CLAUDE.md` loads directly via `@AGENTS.md`, honoring `CLAUDE.md`'s *"Edit them there, not here."* note).
   - Filed **Rule 135** in Category B of `rules/universal_rules.md` and updated both index tables (Rule 36).
   - Announced via `watch_agent_activity.py`.
+
+
+---
+
+## 2026-12-27 — Full Rule 125 Implementation on 0.13 (9/9 GATE PASS + Linked Previews)
+
+- **User Request**: Implement Rule 125 completely on `0.13 ACID Transactions`, then discuss how to organize slides.
+- **Agentic Log**:
+  - Ran `slides/check_deck.ps1` on all **9 decks**: **`overflows: 0`** on every single deck (`34` slides total). Visually inspected Deck 01 slide 1 & slide 3 PNGs.
+  - Raised `REVIEWED_UP_TO = 135` in `engine/scripts/watch_rules_gate.py` (Rule 135 is agent behaviour, not file-checkable) and added its `na` entry to `engine/scripts/rules_checklist.py`.
+  - Ran `watch_rules_gate.py check --type deck` across all **9 decks**: **9/9 `GATE PASS` against rules `a5e49775d77b`**.
+  - Updated `add_slide_link()` in `build_013_v2_9section.py` to embed **both** the **linked slide-1 preview thumbnail (`2.8 in`)** and the **linked `▶ Play the animation for section N (press Next)` line** under every section heading (`1`–`9`).
+  - Rebuilt and updated live Google Doc `1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI` in-place via `gdrive mutate update`.
