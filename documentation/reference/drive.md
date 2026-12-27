@@ -46,6 +46,11 @@ Folder for Backend Communication Design Patterns. Holds the notes of this topic.
 
 Slide decks for the note Backend Communication Design Patterns. Revise the note as slides.
 
+| File | Purpose | Use case |
+|---|---|---|
+| `Request–Response Pattern - MASTER STORYBOARD (25 Slides).gslides` | Slide deck: Request–Response Pattern - MASTER STORYBOARD (25 Slides) | Revise one section |
+| `Sync vs. Async (202 Accepted) - MASTER STORYBOARD (25 Slides).gslides` | Slide deck: Sync vs. Async (202 Accepted) - MASTER STORYBOARD (25 Slides) | Revise one section |
+
 ## `The Notebook/1. Fundamentals/01. Science of Backend/Slides - Science of Backend/`
 
 Slide decks for the note Science of Backend. Revise the note as slides.
