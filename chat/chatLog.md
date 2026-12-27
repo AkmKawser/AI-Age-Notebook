@@ -7802,3 +7802,15 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 - **Agentic Log**:
   - Shared `1xuh09LYh2aAujbwUbKl9THtWlonRdUy7eJOEFJuChrk` with **`kawserreading@gmail.com`** as **`writer` (Editor)** via `gsheets mutate share`.
   - Attempted `--role owner`, which returned Google Drive's expected **`consentRequiredForOwnershipTransfer`** (consumer Gmail accounts require UI acceptance to finalize ownership transfer).
+
+
+---
+
+## 2026-12-27 — Recreated Master Google Sheet Directly Under `kawserreading@gmail.com`
+
+- **User Request**: Connected `kawserreading@gmail.com` in Plugins Manager and requested the Master Google Sheet be created under `kawserreading@gmail.com`.
+- **Agentic Log**:
+  - Verified `kawserreading@gmail.com (default)` connected across `gdocs`, `gdrive`, `gsheets`, and `gslides`.
+  - Cloned the complete 7-tab colorful Sheet as **`kawserreading@gmail.com`** → **New ID: `1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`** (`Owner: kawserreading@gmail.com`, verified all 7 tabs & live Dashboard formulas: `314` total, `135` written, `169` planned, `1` Synced, `134` Needs Update, `43.0%`).
+  - Updated `engine/subjects/system-design.json`, `engine/scripts/watch_sheet_drive_sync.py`, `AGENTS.md`, and `README.md` to point to **`1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`**.
+  - Restarted `watch_sheet_drive_sync.py` and refreshed its snapshot.
