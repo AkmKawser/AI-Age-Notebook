@@ -7683,3 +7683,14 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Created dedicated **`Standards Sync`** tab (`t.24755hx16imo`) in the cloud Master Index Google Doc (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`) and populated it with native tables via `gdocs mutate import-md --tab t.24755hx16imo`.
   - Switched `watch_standards_sync.py` to read from the **cloud Master Index** (with ledger cache fallback), added `--sync-tab`, and **deleted** the local `.docx` mirror (`topics/system-design/System Design — Master Outline & Document Directory.docx`).
   - Wired into `engine/scripts/start_watchers.ps1` and added mandatory instructions to `AGENTS.md` (automatically inherited by `CLAUDE.md` via `@AGENTS.md`).
+
+
+---
+
+## 2026-12-27 — Added `Standards Sync` Column Directly Inside Main Master Outline Table
+
+- **User Request**: Add the `Standards Sync` tracking directly as a **visible column** inside the main **Master Outline** table (`t.avot8g27g9t9`), not only on a separate tab.
+- **Agentic Log**:
+  - Inserted column 9 (**`Standards Sync`**) into **Table 3 (`315 rows × 9 cols`)** on tab `t.avot8g27g9t9` of the cloud Master Index (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`).
+  - Populated all 315 cells bottom-up via `gdocs mutate batch` (zero existing links/formatting disturbed): **`1 Synced` (`1.8.13` ACID Transactions)**, **`134 Needs Update`**, **`179 —`**.
+  - Cleaned up all temporary JSON helper files from `engine/state/`.
