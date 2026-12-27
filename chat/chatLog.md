@@ -5410,3 +5410,19 @@ This file records the chronological session log of all user requests, architectu
   - **I · Isolation (`I1–I4`):** Side-by-side `maya_tx1.sql` + `leo_tx2.sql` (`FOR UPDATE` at `t=0ms`), `pg_locks` queue, `EvalPlanQual` re-read, `ORDER BY id FOR UPDATE` deadlock-safety tip, 4 SQL isolation levels, and 5 anomalies incl. Write Skew (`40001`).
   - **D · Durability (`D1–D4`):** Real `durability.sql` (`synchronous_commit = on`), `RAM shared_buffers` vs `SSD Heap Table File (seats · 8 KB)` vs `SSD pg_wal/ (LSN 0/1A4F)`, 3-step `COMMIT` + `fsync()`, `fsync=off` 3 AM gotcha, and `ARIES REDO` replay.
 - **Verification:** `GATE PASS` (`83264c307b9a`), `Slides: 43`, `GIFs: 0`, `Remaining generated local PPTX files: 0`, visually inspected raw frames (`a_02`, `a_03`, `c_03`, `i_02`, `d_02`, `d_03`) + live Google Slides thumbnails (`p17`, `p29`). Temp PNGs deleted.
+
+
+---
+
+## Master Sheet Category Banner Rows Formatting (`1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`)
+
+- **Timestamp**: 2026-12-27
+- **Added full-width merged category banner rows (`A:K`, `38px`, Deep Navy `#0F172A`, `12pt` bold yellow `#FDE047`, yellow bottom border)** matching the `Case Studies` design:
+  - **`1. Fundamentals` (`227` topics, `15` banners):** `SCIENCE OF BACKEND (2)`, `OPERATING SYSTEMS (15)`, `NETWORKING (39)`, `API & BACKEND COMMUNICATION (23)`, `DATABASE (23)`, `SECURITY & IAM (22)`, `CYBERSECURITY (14)`, `SOFTWARE ARCHITECTURE & PRINCIPLES (13)`, `SYSTEM REQUIREMENTS & SLA (9)`, `FRAMEWORKS, FRONTEND & TECH STACK (9)`, `TESTING & LOAD TESTING (10)`, `SDLC (3)`, `CI/CD & DEPLOYMENT (5)`, `DEVOPS & SRE (5)`, `CLOUD COMPUTING, DOCKER & KUBERNETES (35)`.
+  - **`2. HLD` (`86` topics, `10` banners):** `ARCHITECTURE (CHAPTER 1 BUILDUP)`, `HLD OVERVIEW`, `2.1` through `2.8`.
+  - **`4. Projects` (`1` topic, `1` banner):** `REAL-WORLD PROJECTS (1)`.
+- **Safety & Preservation:**
+  - Dropdowns (`D`, `F`, `G`) and conditional format badges applied **strictly on data rows** (never on banner rows, never on `H:K`).
+  - Restored `textFormat.link` + `#1D4ED8` + underline across **all `408` `=HYPERLINK(...)` cells** (`320` + `86` + `2`).
+  - Switched `Dashboard!B9:B11` totals to `COUNTIF` on `Status` so banner rows can never be counted (`314 = 135 + 10 + 169`, `✓ Reconciled`).
+  - Verified live: `Banner A2` (`fs=12, bold=True, dv=None`), `Data B3` (`hdt=LINKED, dv=None`), `Slides H3` (`dv=None`), `0.13 ACID` shows `Synced` + `Open Deck (43 Slides) ↗`. Temp files deleted.
