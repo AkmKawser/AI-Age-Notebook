@@ -7667,3 +7667,19 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
     5. Three separated horizontal bridge lanes (`y=252` purple, `y=274` rose, `y=296` slate) eliminating tangled crossings.
     6. Timescale pills (**`⚡ ms per request`** on Row 1, **`🛠 deploy-time / 24×7`** on Row 2 — shifted left to `x=696` so zero overlap with the rose arrow at `x=882`).
   - Synced shared asset `engine/scripts/gdocs_notes/slides/assets/compass_2x3_relationship_animated.gif`, rebuilt the 10-slide deck, uploaded in-place to `1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`, and deleted the temporary local `.pptx` (`0` remain).
+
+
+---
+
+## 2026-12-27 — Built Standards Sync Watcher, Added Cloud `Standards Sync` Tab & Deleted Local Master Index Copy
+
+- **User Request**:
+  1. Build a dedicated watcher that tracks which notes have NOT been updated whenever note/diagram/slide standards change, synced with the Master Index.
+  2. Add direct instructions for it in `AGENTS.md` (loaded by `CLAUDE.md`).
+  3. Delete the local copy of the Master Index `.docx` (no longer needed).
+- **Agentic Log**:
+  - Created [`engine/scripts/watch_standards_sync.py`](../engine/scripts/watch_standards_sync.py) (Watcher #9, single-instance locked) tracking SHA256 fingerprints across 6 canonical files (`note-gold-standard.md`, `slide-gold-standard.md`, `pro_c4_diagrams.py`, `universal_opener.py`, `compass_2x3_relationship_animated.gif`, `universal_rules.md`).
+  - Seeded `engine/state/note_standards_ledger.json` and generated [`documentation/standards-sync-status.md`](../documentation/standards-sync-status.md) (**`STD-959ae35c`**, `314` total, `135` written: **`1 Synced` (`1.8.13` ACID Transactions)**, **`134 Needs Update`**).
+  - Created dedicated **`Standards Sync`** tab (`t.24755hx16imo`) in the cloud Master Index Google Doc (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`) and populated it with native tables via `gdocs mutate import-md --tab t.24755hx16imo`.
+  - Switched `watch_standards_sync.py` to read from the **cloud Master Index** (with ledger cache fallback), added `--sync-tab`, and **deleted** the local `.docx` mirror (`topics/system-design/System Design — Master Outline & Document Directory.docx`).
+  - Wired into `engine/scripts/start_watchers.ps1` and added mandatory instructions to `AGENTS.md` (automatically inherited by `CLAUDE.md` via `@AGENTS.md`).
