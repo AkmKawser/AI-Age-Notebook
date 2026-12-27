@@ -27,7 +27,7 @@ from datetime import datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-SHEET_ID = "1xuh09LYh2aAujbwUbKl9THtWlonRdUy7eJOEFJuChrk"
+SHEET_ID = "1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0"
 SNAPSHOT_PATH = REPO / "engine" / "state" / "sheet_drive_sync_snapshot.json"
 ALERTS_PATH = REPO / "engine" / "state" / "sheet_drive_sync_alerts.md"
 LOCK_PATH = REPO / "engine" / "state" / "watch_sheet_drive_sync.lock"
