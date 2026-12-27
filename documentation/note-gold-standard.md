@@ -36,7 +36,7 @@ Approved by the user on **2026-12-27** based on `0.13 ACID Transactions, Concurr
 ## 3. Canonical 9-Section Order (Rule 105 Active Standard)
 
 1. **`1. The Hook & Quick Takeaway`** — Concrete failure story + hardware/software upfront + `TL;DR (3 Things to Remember)` + Pro C4-Plus diagram
-2. **`2. The Mental Model & Basics`** — Everyday analogy + *Words You Need* table + official verbatim definitions (Rule 119) + brief origin/name note
+2. **`2. The Mental Model & Basics`** — Everyday analogy + **`Pattern → Protocol → Style → Tool` ladder** + *Words You Need* table + **`Technologies, Protocols & Styles Behind This Pattern`** table (every protocol, style, acronym, or tool named in the title, tables, or diagrams **MUST** have a plain-English definition row — **Rule 138**) + `Do Not Confuse` same-word collision box (e.g., `REST` API style vs. `REST` Data-at-Rest pillar) + official verbatim definitions (Rule 119) + brief origin/name note
 3. **`3. Step-by-Step Buildup (Zero to Scale)`** — Progressive stages (each fixes what broke before) + HLD placement + Pro C4-Plus diagram
 4. **`4. The Parts & How It Works Inside`** — Named parts + internal mechanics + `Pause & Guess:` + swimlane sequence / MVCC Pro C4-Plus diagrams + *Going Deeper* senior tip
 5. **`5. Real-World Scenario & Code`** — One complete runnable example (teal-bordered `Consolas` code box) + line-by-line explanation + error handling & concurrency testing
@@ -57,6 +57,8 @@ Approved by the user on **2026-12-27** based on `0.13 ACID Transactions, Concurr
 
 - [ ] Every section uses full, friendly, first-read-clear prose (no cryptic 1-line summaries).
 - [ ] Every technical term has a Blue `#1D4ED8` inline bracketed definition `( ... )` where it first appears.
+- [ ] Every technical term, protocol, style, acronym, or tool named in the title, headings, tables, or diagrams is defined in Section 2 (`Technologies, Protocols & Styles` table, **Rule 138**).
+- [ ] Same-word collisions (like `REST` API style vs. `REST` Data-at-Rest pillar) have an explicit **`Do Not Confuse`** warning box.
 - [ ] Zero repeated filler stories across sections.
 - [ ] All mechanism diagrams use **Pro C4-Plus** (`4×` Retina PNG, legend, color-blind-safe line styles).
 - [ ] Real photos appear only where a physical object helps (with `Image credit:` line).
