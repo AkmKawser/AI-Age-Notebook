@@ -5396,3 +5396,17 @@ This file records the chronological session log of all user requests, architectu
   - **ACID Lab (`Slides 15–31`):** 16 color-coded jump buttons grouped by clause (`A1–A4` indigo, `C1–C4` teal, `I1–I4` amber, `D1–D4` red).
   - **Seat 12A (`Slides 35–40`):** 5 wide jump buttons (`1 · Ready` … `5 · Rejected`).
 - **Verification:** `GATE PASS` (`83264c307b9a`), visually verified live thumbnails (`p3`, `p15`, `p18`, `p36`), temp files deleted.
+
+
+---
+
+## ACID Lab Standalone Practical SQL + Engine Internals Upgrade (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`)
+
+- **Timestamp**: 2026-12-27
+- **User clarified** `"Alice sends $50 to Bob"` was their own mix-up and asked to make all `ACID Lab` slides **compact, practical, with real SQL + deeper internals so readers never need to open the Doc**.
+- **Upgraded all 16 `ACID Lab` frames (`Slides 16–31`)** to a crisp **3-zone engineering cockpit** (`SQL Terminal` | `Live PostgreSQL DB + Table Columns` | `Engine Internals & Gotchas`):
+  - **A · Atomicity (`A1–A4`):** Real `transfer.sql` (`BEGIN; UPDATE accounts ... WHERE id=101/202; COMMIT;`), `xmin=42`, `pg_xact`, draft invisibility, `SIGKILL` crash, recovery rollback, happy path box, and Postgres MVCC vs MySQL InnoDB Undo Log.
+  - **C · Consistency (`C1–C4`):** Real `CREATE TABLE ... CHECK (balance>=0)` + `WITHDRAW $120` → `SQLSTATE 23514`, why app-level `if` fails, 4 core constraints (`CHECK`, `UNIQUE`, `FK`, `NOT NULL`), exact error codes (`23514/23505/23503 → HTTP 400/409`), and cross-row invariant note.
+  - **I · Isolation (`I1–I4`):** Side-by-side `maya_tx1.sql` + `leo_tx2.sql` (`FOR UPDATE` at `t=0ms`), `pg_locks` queue, `EvalPlanQual` re-read, `ORDER BY id FOR UPDATE` deadlock-safety tip, 4 SQL isolation levels, and 5 anomalies incl. Write Skew (`40001`).
+  - **D · Durability (`D1–D4`):** Real `durability.sql` (`synchronous_commit = on`), `RAM shared_buffers` vs `SSD Heap Table File (seats · 8 KB)` vs `SSD pg_wal/ (LSN 0/1A4F)`, 3-step `COMMIT` + `fsync()`, `fsync=off` 3 AM gotcha, and `ARIES REDO` replay.
+- **Verification:** `GATE PASS` (`83264c307b9a`), `Slides: 43`, `GIFs: 0`, `Remaining generated local PPTX files: 0`, visually inspected raw frames (`a_02`, `a_03`, `c_03`, `i_02`, `d_02`, `d_03`) + live Google Slides thumbnails (`p17`, `p29`). Temp PNGs deleted.
