@@ -5351,28 +5351,4 @@ This file records the chronological session log of all user requests, architectu
 
 ---
 
-## Master Index Google Sheet Audit & Fix (`1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`)
-
-- **Timestamp**: 2026-12-27
-- **Fixes Applied** (batched via `raw-batch` + `batch` + `numberFormat` fix):
-  - **Root cause of red validation error triangles**: `System Design?` (Col F) dropdown only allowed `["Yes", "No"]` while `123` rows in `1. Fundamentals` had `"Domain-specific"`; `Status` (Col D) dropdown only allowed `["Written", "Doc Created", "Planned"]` while `10` rows (`9` in `1. Fundamentals`, `1` in `2. HLD`) had `"Migrated"`.
-  - Normalized all `123` `"Domain-specific"` values → `"Domain Specific"`.
-  - Updated dropdown validations & conditional formatting badges across all 3 pillar tabs (`1. Fundamentals`, `2. HLD`, `4. Projects`, rows `2–500`):
-    - `Status` (Col D): `["Written", "Migrated", "Doc Created", "Planned"]`
-    - `System Design?` (Col F): `["Yes", "Domain Specific", "No"]` (`Yes` blue, `Domain Specific` purple, `No` slate)
-    - `Standards Sync` (Col G): `["Synced", "Needs Update", "—"]` (`Synced` green, `Needs Update` red, `—` muted gray)
-  - Widened columns, standardized `Added On` datetime format (`yyyy-mm-dd h:mm`), centered badge columns, and set crisp header row heights (`36px`).
-  - Removed stale rich-text `textFormat.link` override on `1. Fundamentals!B3` (`0.2 Data Serialization, Encoding & Compression`) so it cleanly matches all other `=HYPERLINK(...)` cells.
-  - Fixed `Case Studies` category banner merges from `A:I` → `A:H` and added `Status` dropdown (`["Done", "Paused", "Planned"]`) + color badges on all 7 data blocks (skipping banner rows).
-  - Updated `Dashboard` to 8 columns (`A:H`) to include **`Migrated`** (`10`), reconciling exact totals (`135 + 10 + 169 = 314`, `✓ Reconciled`), fixed stale percent formatting on `Dashboard!F5` (`13400.0%` → `134`), and aligned all gold-standard sample links.
-  - Verified live values, formulas, validations, and hyperlink rendering across all tabs; removed temporary audit/batch JSON/TSV files.
-
-
----
-
-## Clickable Hyperlink Restoration (`1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`)
-
-- **Timestamp**: 2026-12-27
-- **Root Cause**: Earlier cell-format requests stripped `userEnteredFormat.textFormat.link`, leaving cells visually blue/underlined with `=HYPERLINK(...)` formulas but `hyperlinkDisplayType: PLAIN_TEXT` (`hyperlink: None`, `link: None`) so clicking did nothing.
-- **Fix Applied**: One atomic `raw-batch` restored `userEnteredFormat.textFormat.link = {"uri": url}`, `#1D4ED8`, and `underline: true` across **all `426` `=HYPERLINK(...)` cells** (`Dashboard: 5`, `1. Fundamentals: 320`, `2. HLD: 86`, `4. Projects: 2`, `Source Links: 2`, `External Resources: 11`).
-- **Live Verification**: Spot-checked across all 6 tabs (`Fund A2/B2/B3/H94/I94`, `HLD A2`, `Proj B2`, `SL C2`, `ER E2`, `Dash H9`) — all return `hdt=LINKED`, `hyp=True`, `link=True`. Temp files deleted.
+... [truncated for diff preview]
