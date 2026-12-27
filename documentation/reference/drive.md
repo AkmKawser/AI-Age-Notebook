@@ -16,10 +16,6 @@ The project's Drive folder. Holds every note.
 
 Folder for Fundamentals. Holds the notes of this topic.
 
-| File | Purpose | Use case |
-|---|---|---|
-| `0.2 Data Serialization, Encoding & Compression.gdoc` | Note: Data Serialization, Encoding & Compression | Study this topic |
-
 ## `The Notebook/1. Fundamentals/01. Science of Backend/`
 
 Folder for Science of Backend. Holds the notes of this topic.
