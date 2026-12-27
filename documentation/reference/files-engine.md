@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1337 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1339 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -248,7 +248,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `watch_github_autopush.py` | Automatically watch the AI-Age-Notebook repository and push updates to GitHub. | Starts with start_watchers.ps1 and keeps running |
 | `watch_rules_gate.py` | Universal Rules gate and watcher (Rule 110). | Starts with start_watchers.ps1 and keeps running |
 | `watch_sheet_drive_sync.py` | Two-Way Sheet &lt;-> Drive Deletion Safety Watcher with Blocking GUI Approval (Rule 135). | Starts with start_watchers.ps1 and keeps running |
-| `watch_standards_sync.py` | Standards Sync Watcher — tracks which written notes match the latest note, diagram & slide standards. | Starts with start_watchers.ps1 and keeps running |
+| `watch_standards_sync.py` | Standards Sync Watcher (Sheet-First v2) — tracks which written notes match the latest standards. | Starts with start_watchers.ps1 and keeps running |
 | `watch_universal_rules.py` | Keep rules/universal_rules.md and chat/chatLog.md in sync with GitHub (Rule 61). | Starts with start_watchers.ps1 and keeps running |
 
 ## `engine/scripts/architecture_diagrams/`
@@ -1040,6 +1040,8 @@ The Networking series: note text, learning lists and builders.
 | `sheet_drive_sync_decisions.jsonl` | File: Sheet drive sync decisions | Kept with this topic |
 | `sheet_drive_sync_snapshot.json` | Data or settings: Sheet drive sync snapshot | Read by the script of the same area |
 | `sheet_memory.md` | Note: Sheet memory | Read for this topic |
+| `sheet_standards_sync_batch.json` | Data or settings: Sheet standards sync batch | Read by the script of the same area |
+| `sheet_standards_sync_raw.json` | Data or settings: Sheet standards sync raw | Read by the script of the same area |
 | `standards_sync_tab.txt` | File: Standards sync tab | Kept with this topic |
 | `watch_sheet_drive_sync.lock` | File: Watch sheet drive sync | Kept with this topic |
 | `watch_standards_sync.lock` | File: Watch standards sync | Kept with this topic |

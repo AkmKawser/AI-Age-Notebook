@@ -1,0 +1,334 @@
+{
+  "requests": [
+    {
+      "repeatCell": {
+        "range": {
+          "sheetId": 1611281987,
+          "startRowIndex": 18,
+          "endRowIndex": 19,
+          "startColumnIndex": 7,
+          "endColumnIndex": 8
+        },
+        "cell": {
+          "userEnteredFormat": {
+            "backgroundColor": {
+              "red": 0.996,
+              "green": 0.953,
+              "blue": 0.78
+            },
+            "horizontalAlignment": "CENTER",
+            "textFormat": {
+              "foregroundColor": {
+                "red": 0.573,
+                "green": 0.251,
+                "blue": 0.055
+              },
+              "bold": true
+            }
+          }
+        },
+        "fields": "userEnteredFormat(backgroundColor,horizontalAlignment,textFormat(foregroundColor,bold))"
+      }
+    },
+    {
+      "repeatCell": {
+        "range": {
+          "sheetId": 1611281987,
+          "startRowIndex": 19,
+          "endRowIndex": 20,
+          "startColumnIndex": 7,
+          "endColumnIndex": 8
+        },
+        "cell": {
+          "userEnteredFormat": {
+            "backgroundColor": {
+              "red": 0.996,
+              "green": 0.953,
+              "blue": 0.78
+            },
+            "horizontalAlignment": "CENTER",
+            "textFormat": {
+              "foregroundColor": {
+                "red": 0.573,
+                "green": 0.251,
+                "blue": 0.055
+              },
+              "bold": true
+            }
+          }
+        },
+        "fields": "userEnteredFormat(backgroundColor,horizontalAlignment,textFormat(foregroundColor,bold))"
+      }
+    },
+    {
+      "repeatCell": {
+        "range": {
+          "sheetId": 1611281987,
+          "startRowIndex": 21,
+          "endRowIndex": 22,
+          "startColumnIndex": 7,
+          "endColumnIndex": 8
+        },
+        "cell": {
+          "userEnteredFormat": {
+            "backgroundColor": {
+              "red": 0.996,
+              "green": 0.953,
+              "blue": 0.78
+            },
+            "horizontalAlignment": "CENTER",
+            "textFormat": {
+              "foregroundColor": {
+                "red": 0.573,
+                "green": 0.251,
+                "blue": 0.055
+              },
+              "bold": true
+            }
+          }
+        },
+        "fields": "userEnteredFormat(backgroundColor,horizontalAlignment,textFormat(foregroundColor,bold))"
+      }
+    },
+    {
+      "repeatCell": {
+        "range": {
+          "sheetId": 1611281987,
+          "startRowIndex": 25,
+          "endRowIndex": 26,
+          "startColumnIndex": 7,
+          "endColumnIndex": 8
+        },
+        "cell": {
+          "userEnteredFormat": {
+            "backgroundColor": {
+              "red": 0.996,
+              "green": 0.953,
+              "blue": 0.78
+            },
+            "horizontalAlignment": "CENTER",
+            "textFormat": {
+              "foregroundColor": {
+                "red": 0.573,
+                "green": 0.251,
+                "blue": 0.055
+              },
+              "bold": true
+            }
+          }
+        },
+        "fields": "userEnteredFormat(backgroundColor,horizontalAlignment,textFormat(foregroundColor,bold))"
+      }
+    },
+    {
+      "repeatCell": {
+        "range": {
+          "sheetId": 1611281987,
+          "startRowIndex": 106,
+          "endRowIndex": 107,
+          "startColumnIndex": 7,
+          "endColumnIndex": 8
+        },
+        "cell": {
+          "userEnteredFormat": {
+            "backgroundColor": {
+              "red": 0.996,
+              "green": 0.953,
+              "blue": 0.78
+            },
+            "horizontalAlignment": "CENTER",
+            "textFormat": {
+              "foregroundColor": {
+                "red": 0.573,
+                "green": 0.251,
+                "blue": 0.055
+              },
+              "bold": true
+            }
+          }
+        },
+        "fields": "userEnteredFormat(backgroundColor,horizontalAlignment,textFormat(foregroundColor,bold))"
+      }
+    },
+    {
+      "repeatCell": {
+        "range": {
+          "sheetId": 1611281987,
+          "startRowIndex": 154,
+          "endRowIndex": 155,
+          "startColumnIndex": 7,
+          "endColumnIndex": 8
+        },
+        "cell": {
+          "userEnteredFormat": {
+            "backgroundColor": {
+              "red": 0.996,
+              "green": 0.953,
+              "blue": 0.78
+            },
+            "horizontalAlignment": "CENTER",
+            "textFormat": {
+              "foregroundColor": {
+                "red": 0.573,
+                "green": 0.251,
+                "blue": 0.055
+              },
+              "bold": true
+            }
+          }
+        },
+        "fields": "userEnteredFormat(backgroundColor,horizontalAlignment,textFormat(foregroundColor,bold))"
+      }
+    },
+    {
+      "repeatCell": {
+        "range": {
+          "sheetId": 1611281987,
+          "startRowIndex": 162,
+          "endRowIndex": 163,
+          "startColumnIndex": 7,
+          "endColumnIndex": 8
+        },
+        "cell": {
+          "userEnteredFormat": {
+            "backgroundColor": {
+              "red": 0.996,
+              "green": 0.953,
+              "blue": 0.78
+            },
+            "horizontalAlignment": "CENTER",
+            "textFormat": {
+              "foregroundColor": {
+                "red": 0.573,
+                "green": 0.251,
+                "blue": 0.055
+              },
+              "bold": true
+            }
+          }
+        },
+        "fields": "userEnteredFormat(backgroundColor,horizontalAlignment,textFormat(foregroundColor,bold))"
+      }
+    },
+    {
+      "repeatCell": {
+        "range": {
+          "sheetId": 1611281987,
+          "startRowIndex": 163,
+          "endRowIndex": 164,
+          "startColumnIndex": 7,
+          "endColumnIndex": 8
+        },
+        "cell": {
+          "userEnteredFormat": {
+            "backgroundColor": {
+              "red": 0.996,
+              "green": 0.953,
+              "blue": 0.78
+            },
+            "horizontalAlignment": "CENTER",
+            "textFormat": {
+              "foregroundColor": {
+                "red": 0.573,
+                "green": 0.251,
+                "blue": 0.055
+              },
+              "bold": true
+            }
+          }
+        },
+        "fields": "userEnteredFormat(backgroundColor,horizontalAlignment,textFormat(foregroundColor,bold))"
+      }
+    },
+    {
+      "repeatCell": {
+        "range": {
+          "sheetId": 1611281987,
+          "startRowIndex": 164,
+          "endRowIndex": 165,
+          "startColumnIndex": 7,
+          "endColumnIndex": 8
+        },
+        "cell": {
+          "userEnteredFormat": {
+            "backgroundColor": {
+              "red": 0.996,
+              "green": 0.953,
+              "blue": 0.78
+            },
+            "horizontalAlignment": "CENTER",
+            "textFormat": {
+              "foregroundColor": {
+                "red": 0.573,
+                "green": 0.251,
+                "blue": 0.055
+              },
+              "bold": true
+            }
+          }
+        },
+        "fields": "userEnteredFormat(backgroundColor,horizontalAlignment,textFormat(foregroundColor,bold))"
+      }
+    },
+    {
+      "repeatCell": {
+        "range": {
+          "sheetId": 1611281987,
+          "startRowIndex": 165,
+          "endRowIndex": 166,
+          "startColumnIndex": 7,
+          "endColumnIndex": 8
+        },
+        "cell": {
+          "userEnteredFormat": {
+            "backgroundColor": {
+              "red": 0.996,
+              "green": 0.953,
+              "blue": 0.78
+            },
+            "horizontalAlignment": "CENTER",
+            "textFormat": {
+              "foregroundColor": {
+                "red": 0.573,
+                "green": 0.251,
+                "blue": 0.055
+              },
+              "bold": true
+            }
+          }
+        },
+        "fields": "userEnteredFormat(backgroundColor,horizontalAlignment,textFormat(foregroundColor,bold))"
+      }
+    },
+    {
+      "repeatCell": {
+        "range": {
+          "sheetId": 1012203717,
+          "startRowIndex": 2,
+          "endRowIndex": 3,
+          "startColumnIndex": 7,
+          "endColumnIndex": 8
+        },
+        "cell": {
+          "userEnteredFormat": {
+            "backgroundColor": {
+              "red": 0.996,
+              "green": 0.953,
+              "blue": 0.78
+            },
+            "horizontalAlignment": "CENTER",
+            "textFormat": {
+              "foregroundColor": {
+                "red": 0.573,
+                "green": 0.251,
+                "blue": 0.055
+              },
+              "bold": true
+            }
+          }
+        },
+        "fields": "userEnteredFormat(backgroundColor,horizontalAlignment,textFormat(foregroundColor,bold))"
+      }
+    }
+  ]
+}
