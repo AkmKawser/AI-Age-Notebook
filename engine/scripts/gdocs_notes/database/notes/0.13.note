@@ -1,0 +1,460 @@
+TITLE: 0.13 ACID Transactions, Concurrency Control & Isolation Levels
+SUB: Database Fundamentals, Beginner to Advanced. How databases keep money, orders and seats safe when many people act at once.
+## 1
+In real life: you tap "Send 50 dollars" to your friend in a phone banking app, and the lights flicker in the data centre a millisecond later. This is software running on real hardware: the database program executes on physical server computers using RAM chips for active work and SSD drives for permanent storage [1][2].
+Without a special safety net, the bank database might subtract 50 dollars from your account row and then crash before adding 50 dollars to your friend's account row. Your 50 dollars would vanish into thin air.
+A second problem happens even when nothing crashes. Suppose your account holds 100 dollars, and two apps send requests at the exact same moment to spend 80 dollars each.
+If the database reads the balance for both requests before either write finishes, both requests see 100 dollars and say yes. Suddenly your account drops to minus 60 dollars, even though the bank forbids negative balances.
+That is, ==two things break naive databases: sudden crashes in the middle of multi-step work, and overlapping requests stepping on each other==.
+For example, an airline website that sells the very last window seat to two travellers at once creates an angry fight at the boarding gate.
+By this I mean you cannot just run one SQL statement after another and hope for good luck. Real applications need a way to bundle related steps into one safe package and keep simultaneous users from corrupting each other's numbers.
+@down d1 | Two ways a naive database loses your money
+  App sends transfer request > Subtract 50 from Alice > Crash before adding to Bob > 50 dollars vanish
+  edges: step 1; step 2; power cut
+  how: Read from the top box down to the bottom box.
+  desc: The first box is your phone app sending a transfer request. The second box removes 50 dollars from Alice's account row. The third box shows the server crashing before Bob receives the money. The bottom box shows the broken result where money disappeared. First, the app asks to move money. Second, only half the work finishes. Without it: a single crash leaves accounts out of balance. Takeaway: multi-step work must succeed completely or undo completely.
+@photo p1 | The card payment where two steps must match
+  nfcpay
+  how: Look at the payment card touching the reader terminal.
+  desc: This photo shows a real contactless payment between a card and a terminal. Every tap must deduct money from one account and credit another. Even if the link drops mid-tap, the bank cannot leave half a payment behind. Takeaway: everyday payments depend on all-or-nothing database work.
+## 2
+Think of a careful bank clerk working inside a locked vault with a sealed envelope and a paper ledger.
+First, before changing the main ledger, the clerk writes down every step of a transfer on a private scratch sheet inside the vault. That scratch sheet holds both "take 50 from Alice" and "give 50 to Bob".
+Second, if the clerk faints halfway through copying the sheet into the ledger, the night manager checks the scratch sheet and throws away the half-finished edit. Either both lines enter the ledger together, or neither line enters.
+Third, the vault has a rule painted on the wall: the total money across Alice and Bob must never shrink or grow during a transfer. When the clerk finishes, the rule still holds.
+Fourth, when two clerks work at the same time on different transfers, they close the booth door so neither clerk peeks at the other's half-written pencil marks.
+Finally, once the clerk stamps "DONE" in ink and places the ledger inside a fireproof steel safe, even a power outage cannot erase that stamped transfer.
+Where the analogy stops: a human clerk handles one customer per minute, while a production database server handles tens of thousands of overlapping transfers every single second using fast memory locks and logs.
+@flow d2 | The bank clerk's four promises
+  Write scratch sheet > Check wall rule > Close booth door > Stamp into fireproof safe
+  edges: all or none; stay valid; hide drafts; survive fire
+  how: Read the four boxes from left to right.
+  desc: The first box stands for grouping steps so none is left half done. The second box stands for obeying balance rules before and after. The third box stands for hiding unfinished work from other clerks. The fourth box stands for permanent storage after stamping done. First, prepare all steps. Second, verify rules. Third, keep workers apart. Fourth, save permanently. Without it: clerks overwrite each other's half-written totals. Takeaway: ACID is simply four common-sense vault rules turned into software.
+@photo p2 | A physical lock that keeps one door shut at a time
+  doorlock
+  how: Look at the sturdy lock mounted on the door.
+  desc: This real door lock lets one person work safely inside a room without outsiders barging in. Databases use software locks in a similar spirit to stop two people from editing the same account row at the exact same instant. Takeaway: isolation works by controlling who can touch a row and when.
+## 3
+Before we go deeper, learn these everyday words. Every later section uses them, and each has one clear meaning here.
+|Word|Plain meaning|Everyday comparison|
+|Database|A program that stores organised tables of facts on disk|A giant digital filing cabinet|
+|Row|One single record inside a table, such as Alice's account|One line on a ledger sheet|
+|Read|Asking the database to show you a value without changing it|Looking at your bank balance|
+|Write|Changing, adding, or deleting a row inside the database|Updating a number with a pen|
+|Concurrent|Two or more requests running during overlapping time|Two clerks serving customers together|
+|Crash|A server losing power or stopping unexpectedly mid-work|A blackout while writing a receipt|
+|Commit|Telling the database to save the whole group of changes permanently|Stamping a contract as final|
+|Rollback|Telling the database to cancel and undo every step in the group|Ripping up a draft before filing|
+|Log|An append-only journal file where the database records changes first|A flight black-box recorder|
+|Lock|A temporary software flag that restricts who can read or edit a row|A busy sign on a fitting room|
+|Snapshot|A frozen view of what the database looked like at one moment|A photograph of a scoreboard|
+A schema (the blueprint of tables, columns, and rules) tells the database what valid data looks like.
+That is, when you put a `CHECK (balance >= 0)` rule in the schema, the database refuses any update that tries to make the balance negative.
+@seq d3 | One client talking to a database
+  actors: Phone app; Database server; SSD disk
+  0>1 Start transfer
+  1>2 Write to log
+  2>1 Saved safely
+  1>0 Transfer committed
+  how: Follow the arrows from top to bottom.
+  desc: The phone app is on the left, the database server program is in the middle, and the permanent SSD disk is on the right. First, the app asks to start a transfer. Second, the server writes the change safely into its log on the SSD. Third, the SSD confirms the bytes are durable. Fourth, the server replies that the transfer committed. Without it: the app could see "success" before the data actually survived on disk. Takeaway: commit means the disk confirmed the write, not just RAM.
+@photo p3 | RAM memory sticks where active work happens
+  rl_ram
+  how: Look at the green memory module with black storage chips.
+  desc: This real RAM stick holds temporary data while the database server is running. RAM is very fast, but everything inside it vanishes the instant power stops. That is why a database must copy committed changes onto permanent SSD storage. Takeaway: RAM is for speed, and disk is for durability.
+## 4
+Official definition of SQL-transaction (ISO/IEC 9075 SQL-92, section 3.1): "An SQL-transaction (transaction) is a sequence of executions of SQL-statements that is atomic with respect to recovery. That is to say: either the execution result is completely successful, or it has no effect on any SQL-schemas or SQL-data." [1]
+That is, a transaction is a numbered bundle of SQL reads and writes treated as one indivisible unit. If every statement finishes and commits, all changes stay; if even one statement fails or the server crashes, the database acts as if none of the statements ever ran.
+In simple words: either the whole group of database edits happens together, or zero edits happen.
+Official definition of Dirty Read, Non-repeatable Read, Phantom Read, and Serialization Anomaly (PostgreSQL 17 Documentation, section 13.2): "The four levels of transaction isolation are defined in terms of the phenomena that must not occur between concurrent transactions: dirty read, non-repeatable read, phantom read, and serialization anomaly." [2]
+That is, databases measure isolation (how strongly concurrent transactions are shielded from one another) by listing which specific bad surprises are forbidden at each level. The stronger the level, the fewer surprises can happen, and the more work the database must do to keep things orderly.
+In simple words: isolation levels are safety settings that decide what messy overlap two running transactions are allowed to see.
+Now let us meet the four letters of **ACID**. No single RFC defines the word ACID as a protocol; Jim Gray and later Theo Härder and Andreas Reuter coined and popularized the four-letter acronym in 1983 to describe the four properties every reliable transaction needs [3][4].
+- **Atomicity** means all steps inside a transaction succeed together or roll back together.
+- **Consistency** means a transaction moves the database from one valid state (obeying every rule and constraint) to another valid state.
+- **Isolation** means concurrent transactions running at the same time do not corrupt or expose each other's half-finished changes.
+- **Durability** means once the database confirms a transaction committed, those changes survive crashes, restarts, and power loss.
+Transaction boundaries are written directly in SQL using `BEGIN`, work statements (`SELECT`, `UPDATE`, `INSERT`), and then either `COMMIT` to save everything or `ROLLBACK` to undo everything [2].
+A database transaction can fail in two completely different ways. First, a software error or rule violation (like trying to withdraw more than you own) makes the database roll back. Second, a power failure mid-transaction leaves uncommitted changes in memory that disappear on restart while a recovery log wipes away any partial disk writes.
+Concurrency control (the set of rules and tools a database uses to let many transactions run at once safely) decides whether two transactions may proceed together, wait for each other, or abort and retry.
+Why this matters so much: ==almost every financial bug, double-booking disaster, and missing-order ticket in production traces back to a broken transaction boundary or a too-weak isolation level==.
+What ACID is NOT: it is not a speed boost. Adding strict guarantees costs extra disk writes for logs, extra memory for row versions or locks, and sometimes extra retries when two transactions collide.
+It is also NOT a single setting you flip on once and forget. PostgreSQL, MySQL, and Oracle pick different default isolation levels, so knowing what your exact engine protects saves you from silent money bugs [2][5].
+@layers main | The four pillars of ACID inside one transaction
+  Atomicity: All steps succeed; Or all roll back
+  Consistency: Rules hold before; Rules hold after
+  Isolation: Hide drafts; Stop conflicts
+  Durability: Log to disk; Survive crash
+  how: Read one row at a time from top to bottom. Each left label names one letter of ACID.
+  desc: The top row shows Atomicity keeping a group of edits all-or-nothing. The second row shows Consistency verifying schema and balance rules before and after. The third row shows Isolation hiding unfinished drafts and stopping conflicting edits between concurrent users. The fourth row shows Durability flushing committed changes to permanent disk logs so crashes cannot erase them. First, read each letter's job. Second, remember that all four work together inside every reliable transaction. Without it: beginners mix up Atomicity with Isolation and forget that Durability needs disk writes. Takeaway: ACID combines crash safety, rule checking, overlap safety, and permanent storage.
+@photo p4 | Real server racks where ACID databases run
+  rl_server
+  how: Look at the rows of rack-mounted server machines with status lights.
+  desc: These are physical servers inside a data centre. Database software like PostgreSQL or MySQL runs on machines like these, keeping active transactions in RAM and writing permanent commit logs to SSD arrays. Takeaway: ACID is enforced by software running on real, crash-prone hardware.
+* A transaction groups related edits into one unit; ACID guarantees all-or-none, valid rules, safe overlap, and crash survival.
+## 5
+Let us build a transfer system from scratch and add one safety piece each time a real bug hits.
+Stage 1 has no transactions at all. Your app sends `UPDATE accounts SET balance = balance - 50 WHERE id = 1`, and then sends a separate `UPDATE` to add 50 to Bob. If the server crashes between those two messages, 50 dollars vanish.
+Stage 2 adds Atomicity. We wrap both updates inside `BEGIN` and `COMMIT`, and the database writes undo records before changing rows. Now a crash midway undoes the first update automatically on restart.
+Stage 3 adds Consistency. We add a `CHECK (balance >= 0)` constraint and foreign-key rules inside the schema. Now no transfer can leave a negative balance or send money to a ghost account ID.
+Stage 4 adds Isolation. Suddenly two customers buy the last concert ticket at once. Both read `seats_left = 1` and both write `seats_left = 0`. Adding isolation locks or MVCC checks stops the double booking.
+Stage 5 adds Durability. Earlier, a crash right after "Transfer successful" wiped out a committed transfer sitting only in RAM. Now the database flushes a Write-Ahead Log (WAL, a sequential journal file written to permanent disk before reporting commit) so committed money survives power loss [2][6].
+That is, ==each letter of ACID exists because a simpler database lost real money or broke a real rule==.
+Finally, notice that once you have all four stages together, a production database also needs to choose an isolation level so safety does not freeze the whole system.
+@down d4 | Building ACID one failure at a time
+  Stage 1: Raw SQL loses money > Stage 2: Add Atomicity > Stage 3: Add Consistency > Stage 4: Add Isolation > Stage 5: Add Durability
+  edges: crash fix; rule fix; overlap fix; power fix
+  how: Read from top to bottom as each new failure forces one upgrade.
+  desc: The first box shows separate SQL statements losing money during a crash. The second adds Atomicity so half-edits undo. The third adds Consistency so invalid balances are rejected. The fourth adds Isolation so concurrent buyers stop colliding. The fifth adds Durability via disk logs so power loss cannot wipe committed rows. First, see what breaks. Second, see the exact letter of ACID that repairs it. Without it: ACID looks like four random words to memorize. Takeaway: every letter solves one distinct real-world disaster.
+@photo p5 | A physical server opened to show internal boards and drives
+  rack1u
+  how: Look inside the open 1U server chassis at the processors, memory, and drive bays.
+  desc: This open server shows the actual components involved in the five stages: CPU cores run transaction checks, RAM holds active rows and locks, and front drive bays store permanent Write-Ahead Logs. Takeaway: each upgrade relies on real hardware speed and persistence limits.
+## 6
+Transactions sit at the heart of the storage layer whenever correctness matters more than shaving a single millisecond.
+|System design level|What ACID decides here|Concrete example|
+|Requirements|Can the business accept occasional duplicates or lost edits?|A bank ledger says zero lost cents allowed|
+|High-level design|Single database transaction vs distributed saga or queue|Keep money transfers inside one relational database|
+|Application design (current focus)|Where to place `BEGIN`, `COMMIT`, and retry loops|Retry a transfer on serialization error|
+|Low-level design|Which isolation level, row lock, or version column to use|`SELECT ... FOR UPDATE` on the seat row|
+In the broader storage picture, knowing when a single database's ACID guarantees are enough helps you avoid building complicated distributed transactions too early [6].
+@flow d6 | Where ACID sits in a web application
+  Phone app > API server > Transaction layer > SSD storage
+  edges: HTTP; BEGIN/COMMIT; WAL flush
+  how: Read from left to right along the request path.
+  desc: The phone app sends a request to the API server. The API server opens a database transaction and runs the business edits. The transaction layer enforces ACID rules and locks. Finally, the SSD storage persists the Write-Ahead Log. Without it: engineers put retry logic in the wrong layer and leak inconsistent state. Takeaway: keep multi-step invariants inside one database transaction whenever possible.
+@photo p6 | A wall jack carrying incoming application requests
+  walljack
+  how: Look at the wired network port internals.
+  desc: Every database transaction begins when a request arrives over a physical network connection like this port into the API and database servers. Takeaway: network latency happens outside the database, while ACID runs inside it.
+## 7
+ACID splits cleanly into four named parts. Let us inspect each part with the exact same checklist so you never confuse them.
+### Atomicity
+- **Its job**: Guarantee that a group of SQL edits acts as one indivisible unit—either every edit completes, or none takes effect [1][3].
+- **What goes in**: A sequence of statements wrapped between `BEGIN` and `COMMIT`, plus any error signal or crash event.
+- **What comes out**: Either the complete set of changes committed together, or a clean rollback leaving rows unchanged.
+- **What it uses**: An undo log or MVCC transaction IDs (stamps marking which transaction created each row version) so half-finished writes stay invisible [2].
+- **Worked example**: Moving 50 dollars subtracts from Alice and adds to Bob. When Bob's account is frozen, the subtraction from Alice is rolled back automatically.
+- **Without it**: Crashes or mid-way errors leave money subtracted from one account and never added to the other.
+### Consistency
+- **Its job**: Ensure every committed transaction transforms the database from one valid state obeying all rules to another valid state [3][4].
+- **What goes in**: The data changes proposed by the transaction and the rules defined in the schema and application.
+- **What comes out**: Either acceptance when every constraint passes, or rejection and rollback when any rule breaks.
+- **What it uses**: Primary keys, unique indexes, foreign keys, `NOT NULL`, `CHECK` constraints, and application-level invariants (business rules your code enforces, such as keeping total transferred money equal).
+- **Worked example**: A `CHECK (balance >= 0)` rule stops a transfer from dragging Alice's 30-dollar account down to minus 20 dollars.
+- **Without it**: Invalid states creep in silently—negative balances, orphan order rows with no customer, or duplicate usernames.
+### Isolation
+- **Its job**: Prevent concurrent transactions running at the same time from interfering with each other or exposing half-finished data [2][6].
+- **What goes in**: Overlapping read and write queries arriving from multiple users, plus the chosen isolation level.
+- **What comes out**: Predictable query results free of the anomalies forbidden by that isolation level, or a wait/abort signal on conflict.
+- **What it uses**: Software locks, two-phase locking, or MVCC snapshots that give each transaction a steady view of rows.
+- **Worked example**: Two buyers click "Reserve seat 12A" simultaneously. Isolation ensures only one transaction sees seat 12A free and writes the booking.
+- **Without it**: Concurrent users overwrite each other's updates, read rolled-back drafts, or book the same seat twice.
+### Durability
+- **Its job**: Guarantee that once the database reports `COMMIT` succeeded, the change survives crashes, restarts, and power loss [3][4].
+- **What goes in**: Committed transaction records sitting in fast RAM buffers.
+- **What comes out**: Permanent bytes written to non-volatile storage (SSD/HDD) and optionally replicated to a standby server.
+- **What it uses**: Write-Ahead Logging (WAL), `fsync` operating-system flushes (commands forcing OS caches down onto real disk), and periodic checkpoints.
+- **Worked example**: One second after you see "Order Confirmed", the server loses power. When it reboots, it replays the WAL and your order is still there.
+- **Without it**: Committed orders vanish whenever the database process crashes or the power cable is pulled.
+@star d7 | Four parts centered on one transaction
+  center: Transaction
+  leaves: Atomicity; Consistency; Isolation; Durability
+  how: Start from the center box and read each surrounding box.
+  desc: The center box represents one bundled database transaction. Each outer leaf is one of the four ACID guarantees protecting that bundle: Atomicity handles all-or-nothing, Consistency protects rules, Isolation handles concurrent overlap, and Durability handles crash survival. First, note how each part focuses on a different danger. Second, see that all four meet at the same transaction. Without it: people blur the boundaries between database rules and concurrency. Takeaway: one transaction always rests on four distinct guarantees.
+@photo p7 | Metal server rack holding storage and compute together
+  rack
+  how: Look at the vertical metal rack with switches and cabling.
+  desc: This rack houses physical machines where the four parts run together: software code enforces Atomicity, Consistency, and Isolation in CPU and RAM, while persistent drives enforce Durability. Takeaway: all four parts are software guarantees anchored by reliable hardware.
+## 8
+Now let us watch all four parts cooperate during one real transfer, and let us meet the concurrency anomalies that Isolation fights.
+Step 1: Alice's app starts a transaction (`BEGIN`), and the database assigns it a unique transaction ID (say, `TX 101`).
+Step 2: Isolation takes a snapshot or requests locks so `TX 101` cannot see half-written edits from `TX 102`.
+Step 3: The server reads Alice's balance, checks Consistency rules (`balance >= 50`), subtracts 50 from Alice, and adds 50 to Bob in memory buffers.
+Step 4: The server appends those changes to the Write-Ahead Log on disk and calls `fsync` to guarantee Durability before answering the client.
+Step 5: Finally, the server marks `TX 101` committed (Atomicity complete), releases any held locks, and replies "Transfer complete" to Alice's phone.
+Now consider what happens when two transactions overlap without strong enough isolation. Five classic anomalies appear [2][6]:
+Dirty read happens when Transaction B reads a row modified by Transaction A before Transaction A commits. If Transaction A then hits an error and rolls back, Transaction B has based its decisions on fake data that never officially existed.
+Non-repeatable read happens when Transaction A reads a row once, Transaction B modifies that same row and commits, and then Transaction A reads the exact same row again and sees a different number. Inside a single transaction, the balance mysteriously changed mid-calculation.
+Phantom read happens when Transaction A runs a range query like "find all unpaid orders over 100 dollars", Transaction B inserts a brand-new unpaid order matching that condition and commits, and Transaction A re-runs the same query and sees a new "phantom" row appear. Unlike a non-repeatable read (an existing row changed), a phantom read changes the *set* of matching rows.
+Lost update happens when two people read the same row at the same time (say, `views = 10`), both add 1 in their own memory, and both write `11` back to the database. One person's increment silently overwrites the other person's increment, so the count ends up `11` instead of `12`.
+Write skew happens when two concurrent transactions read the same shared condition, see it as valid, and each updates a *different* row—together breaking a rule that neither transaction broke alone. For example, a hospital requires at least one doctor on call. Alice and Bob are both on call, both read `on_call_count = 2`, and both mark themselves off call simultaneously on their separate rows. When both commit, zero doctors are on call.
+@seq d8 | How a lost update erases one increment
+  actors: User A; Database; User B
+  0>1 Read views (10)
+  2>1 Read views (10)
+  0>1 Write views = 11
+  2>1 Write views = 11 (A lost!)
+  how: Follow the numbered arrows from top to bottom.
+  desc: User A and User B both read `views = 10` before either writes back. Next, User A writes `11`, and then User B overwrites `11` with `11`. Because User B worked from the stale value 10, User A's update vanishes completely. First, both read the same starting number. Second, both compute locally. Third, the second write erases the first. Without it: counters, inventory counts, and balances drift wrong under traffic. Takeaway: overlapping read-modify-write steps need locks, atomic SQL updates, or conflict checks.
+@photo p8 | A line of people waiting their turn
+  rl_line
+  how: Look at the people standing calmly one behind another.
+  desc: Concurrency control solves overlap problems the same way a physical queue keeps order: one conflicting action waits until the previous one finishes. Takeaway: ordering conflicting work prevents lost updates and dirty reads.
+## 9
+Let us walk through one complete airline booking story comparing weak isolation with proper isolation.
+Imagine Flight 402 has exactly 1 window seat left (`seat = '12A'`, `status = 'open'`). Maya and Leo both tap "Book 12A" at the exact same millisecond on their phones.
+- **Without proper isolation**: Both transactions run `SELECT status FROM seats WHERE seat = '12A'`. Both read `'open'`. Both apps show "Confirming..." and run `UPDATE seats SET status = 'booked', passenger = ...`. Leo's write arrives 2 milliseconds after Maya's and silently overwrites Maya's name. Maya got a confirmation email, Leo got a confirmation email, and only one seat exists.
+- **With proper isolation (row lock or serializable check)**: Maya's transaction runs `SELECT ... FOR UPDATE`, which places an exclusive lock on row `12A`. Leo's transaction tries to lock row `12A` and must wait. Maya marks `12A` as `'booked'` and commits, releasing the lock. Leo's query finally wakes up, reads `'booked'`, and tells Leo politely "Sorry, seat 12A was just taken—please pick another seat."
+What to notice first: the database is not slower because it is broken; it pauses only the second user touching the *exact same row* while users booking other seats fly right through.
+What to notice second: checking a value in application code and updating it later (`check-then-act`) is dangerous unless the transaction locks the row or checks the old value in the `WHERE` clause.
+What to notice third: your application must handle the polite refusal cleanly—show a fresh seat map instead of a scary crash page.
+@flow d9 | Two buyers racing for the last seat
+  Maya locks seat 12A > Leo waits > Maya commits booked > Leo sees booked and picks another
+  edges: lock row; blocked; unlock; retry UI
+  how: Read from left to right to watch the handoff.
+  desc: Maya grabs the row lock first while Leo waits on the same seat row. Maya finishes writing `'booked'` and commits. Only then does Leo read the fresh committed status and receive a polite message to pick another seat. Without it: both passengers receive boarding passes for one chair. Takeaway: serialize access only to the contested row.
+@photo p9 | A smartphone where a passenger taps book
+  phone
+  how: Look at the mobile phone held in one hand.
+  desc: Every race condition starts from real users tapping buttons at overlapping moments on phones like this. Even if each app is polite, network timing makes requests collide inside the database server. Takeaway: concurrency bugs appear naturally whenever many phones share one database.
+## 10
+You will meet ACID transactions and isolation tuning in almost every backend system where data accuracy matters.
+|Real-world use case|Why ACID matters|Typical isolation level|
+|Bank transfers and wallets|Money must never vanish, duplicate, or go negative|Repeatable Read or Serializable|
+|E-commerce checkout|Inventory count must match paid orders exactly|Read Committed with `FOR UPDATE` or atomic decrement|
+|Seat and ticket booking|Two people cannot buy the same seat or room|Read Committed + row lock or unique constraint|
+|Payment ledgers|Double-entry debits and credits must stay balanced|Serializable or strict optimistic versioning|
+|Analytics dashboards|Long read queries must not block live writers|Read Committed or MVCC Repeatable Read|
+In contrast, systems like clickstream counters or temporary cache warming sometimes relax strict transactions when tiny inaccuracies are cheaper than waiting on locks.
+@flow d10 | Picking strictness by business risk
+  High money risk > Pick Serializable or row lock > Low risk analytics > Pick MVCC snapshot read
+  edges: strict; safe; fast; non-blocking
+  how: Read left to right comparing high-risk writes with read-heavy dashboards.
+  desc: Critical financial writes require strict isolation or explicit locks to block write skew and lost updates. Read-heavy analytics dashboards prefer snapshot reads so big reports never freeze checkout traffic. Without it: teams either lose money with weak defaults or kill throughput with unnecessary global locks. Takeaway: match isolation strictness to the real cost of a mistake.
+@photo p10 | A ticker display showing changing live numbers
+  ticker
+  how: Look at the electronic display updating numbers continuously.
+  desc: Financial systems track rapidly changing balances and trades where every single update must be accurate and ordered. Takeaway: real-time money data depends on rock-solid transaction isolation.
+## 11
+Inside a real database engine like PostgreSQL or MySQL InnoDB, two major concurrency strategies keep transactions safe: **pessimistic** and **optimistic** concurrency control, plus **MVCC** and **locks** [2][5][6].
+Optimistic concurrency control assumes conflicts are rare, so it lets transactions run without blocking each other and checks at commit time (often using a `version` number column) whether someone else changed the row meanwhile—if so, one transaction aborts and retries. Pessimistic concurrency control assumes conflicts are likely, so it acquires locks *before* reading or changing rows, making other writers wait until commit or rollback.
+A lock prevents two transactions from modifying the same row at the same time. **Two-phase locking (2PL)** is a classic pessimistic protocol with two phases: a **growing phase** where the transaction acquires all the locks it needs (and releases none), followed by a **shrinking phase** where it releases locks (and acquires no new ones). Strict 2PL holds write locks until `COMMIT` or `ROLLBACK`, which guarantees serializable schedules and stops dirty reads [3][6].
+When two transactions hold locks the other needs, a **deadlock** happens. For example, Transaction A locks Alice's row and asks for Bob's row, while Transaction B already holds Bob's row and asks for Alice's row. Neither can ever finish! Inside the engine, a background deadlock detector watches the wait-for graph (a map of who is waiting for whom), detects the cycle, and automatically aborts one victim transaction so the other finishes immediately.
+**MVCC (multi-version concurrency control)** takes a smarter approach so readers never block writers and writers never block readers [2][5]. Instead of overwriting a row in place, the database writes a *new version* of the row stamped with the transaction ID (`xmin` and `xmax` in PostgreSQL). Each reader uses a snapshot to read the latest committed version that existed when its snapshot started, while writers create newer versions without touching the old version still being read.
+Below are the four ANSI/ISO SQL-92 isolation levels and what anomalies each one prevents [1][2][6]:
+|Isolation level|Dirty read|Non-repeatable read|Phantom read|Write skew|
+|Read Uncommitted|Allowed (SQL-92); prevented in Postgres|Allowed|Allowed|Allowed|
+|Read Committed (Postgres default)|Prevented|Allowed|Allowed|Allowed|
+|Repeatable Read (MySQL InnoDB default)|Prevented|Prevented|Allowed in SQL-92; prevented in Postgres MVCC|Possible in snapshot isolation|
+|Serializable|Prevented|Prevented|Prevented|Prevented|
+Read Uncommitted is the weakest SQL level; it lets one transaction read another transaction's uncommitted drafts, causing dirty reads if the writer rolls back. PostgreSQL actually refuses to implement dirty reads and silently upgrades `READ UNCOMMITTED` to `READ COMMITTED` because its MVCC storage never exposes uncommitted tuples [2].
+Read Committed is the default in PostgreSQL, Oracle, and SQL Server. Every individual SQL statement inside a transaction takes a fresh snapshot of only committed data, so dirty reads are impossible—yet if another transaction commits between two `SELECT` statements in your transaction, you can still experience a non-repeatable read or a phantom read [2].
+Repeatable Read fixes the snapshot to the start of the transaction's *first* query (instead of each statement), keeping every read consistent and preventing both dirty reads and non-repeatable reads. In PostgreSQL, Snapshot Isolation also stops phantom reads, though subtle write skew remains possible across two different rows unless you lock or use Serializable [2].
+Serializable is the strongest isolation level. It guarantees that the final result of overlapping transactions matches *some* strict one-at-a-time serial order, eliminating dirty reads, non-repeatable reads, phantom reads, and write skew [2][6]. PostgreSQL implements it using Serializable Snapshot Isolation (SSI), which tracks read/write dependency patterns and aborts one transaction with a serialization error if a dangerous cycle forms—so your application simply retries.
+@seq d11 | How a deadlock cycle freezes two transactions
+  actors: Transaction A; Row Alice; Row Bob; Transaction B
+  0>1 Lock Alice (OK)
+  3>2 Lock Bob (OK)
+  0>2 Wait for Bob
+  3>1 Wait for Alice (DEADLOCK)
+  how: Follow arrows 1 to 4 from top to bottom.
+  desc: Transaction A locks Alice's row while Transaction B locks Bob's row. Next, A waits for Bob and B waits for Alice, forming a closed loop where neither can move. The database's deadlock detector breaks the loop by aborting one victim transaction and releasing its lock. Without it: both requests hang forever until memory fills up. Takeaway: always lock rows in a consistent order (lowest ID first) to prevent deadlocks.
+@photo p11 | A circuit breaker panel that trips to protect a system
+  rl_breaker
+  how: Look at the switches built to trip off automatically under overload.
+  desc: A database deadlock detector acts much like a circuit breaker: when two transactions lock each other in a permanent loop, the database deliberately trips (aborts) one transaction so the rest of the system stays healthy. Takeaway: aborting one victim saves the whole database from freezing.
+## 12
+Here is how a safe money transfer looks in SQL (using PostgreSQL style row locking in sorted ID order to avoid deadlocks) and how optimistic concurrency works with a `version` column.
+```sql
+-- transfer.sql: safe bank transfer preventing lost updates and deadlocks
+BEGIN;
+
+-- Always lock rows in ascending ID order (low ID first) so A->B and B->A cannot deadlock
+SELECT balance FROM accounts WHERE id IN (101, 202) ORDER BY id FOR UPDATE;
+
+UPDATE accounts
+SET balance = balance - 50
+WHERE id = 101 AND balance >= 50;
+
+-- Check that 1 row was updated (otherwise ROLLBACK inside app code)
+UPDATE accounts
+SET balance = balance + 50
+WHERE id = 202;
+
+COMMIT;
+```
+Line by line: `BEGIN` starts the atomic bundle. `ORDER BY id FOR UPDATE` locks both rows in ascending order so two opposite transfers never deadlock. Checking `balance >= 50` protects Consistency, and `COMMIT` flushes both changes durably together.
+Now compare with optimistic concurrency control in Python/SQL where no long lock is held while a user thinks on screen:
+```python
+# optimistic_update.py
+def buy_item(cursor, item_id, expected_version):
+    cursor.execute(
+        "UPDATE inventory SET stock = stock - 1, version = version + 1 "
+        "WHERE id = %s AND version = %s AND stock > 0",
+        (item_id, expected_version),
+    )
+    if cursor.rowcount == 0:
+        raise RuntimeError("Conflict or out of stock: reload and retry")
+```
+That is, `expected_version` acts like a freshness seal: if someone else already updated the row, `version` no longer matches, `rowcount` is `0`, and our code retries cleanly instead of overwriting their work.
+@flow d12 | Optimistic check-and-retry loop
+  Read row + version 3 > Update WHERE version = 3 > 0 rows changed > Reload fresh version and retry
+  edges: save; conflict; refresh
+  how: Read the steps from left to right.
+  desc: First, the app reads the row along with its version number (3). Second, it sends an update requiring `version = 3`. Third, if another writer bumped the version to 4, zero rows change. Fourth, the app reloads version 4 and retries cleanly. Without it: slow users silently overwrite faster users' edits. Takeaway: optimistic locking protects edits without holding long database locks.
+@photo p12 | A whiteboard used to plan version steps
+  rl_board
+  how: Look at the clean glass marker board.
+  desc: Engineers trace version checks and lock ordering on a board like this before writing SQL transaction blocks, because subtle ordering mistakes only appear under heavy concurrent load. Takeaway: sketch the interleaving before coding the transaction.
+## 13
+Good transaction code expects retries and failures instead of assuming every `COMMIT` succeeds on the first try.
+First, wrap `SERIALIZABLE` and optimistic transactions in a bounded retry loop (for example, up to 3 attempts with tiny random backoff delays) when the database returns SQLSTATE `40001` (`serialization_failure`) or `40P01` (`deadlock_detected`) [2].
+Second, keep transactions **as short as possible**. Never call an external payment API, send an email, or wait for a human click while holding a database transaction open—external delays tie up database connections and hold locks that block other users.
+Third, test concurrency bugs deliberately with two parallel database connections in automated tests. Launch thread A and thread B against the same test row simultaneously using a barrier so both collide on the exact same millisecond, and assert that the final balance is exact and only one seat sold.
+Fourth, test crash recovery by asserting that a deliberately thrown exception between debit and credit leaves **both** accounts completely unchanged.
+That is, ==a transaction test that runs sequentially with one thread cannot catch a concurrency bug==.
+@down d13 | Testing a transaction under real failure
+  Spawn two parallel threads > Hit same row together > Verify one wins or retries > Assert exact final balance
+  edges: start; collide; recover; check
+  how: Read from top down through the four test phases.
+  desc: The test opens two separate connections at once so queries genuinely overlap. Both hit the same row together to expose race conditions. One wins while the other waits or retries safely. Finally, the test asserts exact totals with zero lost updates. Without it: race conditions hide in staging and strike only on launch day. Takeaway: always test transactions with real concurrency and forced rollbacks.
+@photo p13 | A hardware security module protecting critical operations
+  hsm
+  how: Look at the tamper-resistant rack appliance used for strict banking verification.
+  desc: Financial systems pair strict transaction testing with tamper-resistant hardware and automated error handling so failed transfers never leak partial state. Takeaway: assume crashes and conflicts will happen, and test the recovery path.
+## 14
+When you scale beyond simple transactions, three deeper internal details separate experienced engineers from beginners.
+First, **Snapshot Isolation vs true Serializability**: PostgreSQL's `REPEATABLE READ` uses Snapshot Isolation, which is super fast and stops dirty reads, non-repeatable reads, and phantom reads—yet it still allows **write skew** when two transactions modify *different* rows based on a shared read [2][6]. Turning on `SERIALIZABLE` activates Serializable Snapshot Isolation (SSI), which tracks predicate locks (lightweight conflict trackers that do not block readers) to catch dangerous read-write cycles.
+Second, **Long transactions hurt MVCC databases**: because MVCC keeps old row versions around so active snapshots can read them, a single forgotten transaction left open for hours prevents PostgreSQL's cleanup worker (`VACUUM`) from freeing dead row versions. Your table swells with garbage (table bloat), slowing every query down [2][5].
+Third, **Lock timeouts and statement timeouts**: always configure `lock_timeout` and `statement_timeout` in production so a stuck transaction fails loudly in a couple of seconds instead of piling up hundreds of blocked requests behind it until the whole API times out.
+In other words, ==even the safest isolation level needs short transactions, retry logic, and timeouts to stay fast in production==.
+@layers d14 | How MVCC keeps old and new row versions
+  Reader TX 10: Sees Row v1 (balance 100); Snapshot at t=1
+  Writer TX 11: Creates Row v2 (balance 50); Committed at t=2
+  Cleanup VACUUM: Deletes v1; Only after TX 10 ends
+  how: Read one row at a time from top to bottom.
+  desc: The top row shows reader TX 10 reading the older version v1 from its snapshot. The middle row shows writer TX 11 creating a brand-new version v2 without erasing v1. The bottom row shows VACUUM reclaiming dead version v1 only once no active snapshot needs it. First, readers avoid waiting for writers. Second, long-open readers delay cleanup. Without it: teams wonder why a single idle report query made disk usage explode. Takeaway: MVCC removes read-write blocking, at the cost of cleaning up old versions.
+@photo p14 | High-density blade servers running concurrent workloads
+  blade
+  how: Look at the densely packed blade server modules.
+  desc: Modern data platforms pack dozens of CPU cores into blades like these, running hundreds of overlapping transactions per second. Understanding MVCC snapshots and cleanup keeps all those cores productive instead of stalled on locks. Takeaway: deeper internals matter most once traffic scales up.
+## 15
+Transactions arrived in the 1970s when banks and airlines moved paper ledgers onto mainframe computers. Database pioneer **Jim Gray** formalized the idea of atomic, recoverable transactions in the late 1970s while working on IBM's System R [3].
+In 1983, **Theo Härder** and **Andreas Reuter** coined the catchy four-letter acronym **ACID** in their classic paper *"Principles of Transaction-Oriented Database Recovery"* [4]. They wanted one simple checklist comparing how well different database engines protected data against failures.
+In 1992, the **ANSI/ISO SQL-92** standard codified the four isolation levels (`Read Uncommitted`, `Read Committed`, `Repeatable Read`, `Serializable`) and the three classic read phenomena (dirty, non-repeatable, phantom) [1].
+Why does it have the name **ACID**? In English, it is simply an acronym formed from the first letters of **A**tomicity, **C**onsistency, **I**solation, and **D**urability—easy to remember in interviews and design reviews, even though the chemistry meaning has nothing to do with databases.
+@flow d15 | Timeline of ACID and isolation standards
+  1970s IBM System R > 1983 ACID paper > 1992 SQL-92 levels > 2010s SSI in Postgres
+  edges: Jim Gray; Harder & Reuter; ANSI/ISO; modern MVCC
+  how: Read the timeline from left to right.
+  desc: Transactions began with Jim Gray's recovery work on IBM System R in the 1970s. Härder and Reuter named ACID in 1983. ANSI/ISO standardized the four isolation levels in 1992. Later, PostgreSQL shipped lock-free Serializable Snapshot Isolation in 2011. Takeaway: ACID is over 40 years old because the laws of crashes and overlap have not changed.
+@photo p15 | Historical ARPANET IMP computing equipment
+  imp
+  how: Look at this classic cabinet-sized early computer hardware.
+  desc: Early networked systems from the 1970s were far smaller and slower than today's racks, yet pioneers like Jim Gray already faced the exact same crash and overlap problems that shaped ACID today. Takeaway: old hardware limits birthed timeless correctness rules.
+## 16
+Here is how transactions actually hurt production teams at 3 AM, plus how to recover quickly.
+|3 AM symptom|Root cause|Blast radius|Fast recovery|
+|API hangs with 504 timeouts|One transaction holds a row lock while calling a slow external API|Every request waiting for that hot row stalls|Kill the blocking PID and move HTTP calls outside `BEGIN...COMMIT`|
+|Frequent `deadlock_detected` errors|Two code paths lock rows A and B in opposite orders|Failed checkouts and retries spike|Sort lock IDs consistently (`ORDER BY id FOR UPDATE`)|
+|Disk usage climbs and queries slow|An idle-in-transaction session blocks MVCC `VACUUM`|Whole table bloats with dead row versions|Set `idle_in_transaction_session_timeout` and kill old idle sessions|
+|Silent double-spend or negative stock|App did read-modify-write under `READ COMMITTED` without locking|Corrupted balances requiring manual refunds|Switch to `UPDATE ... WHERE stock >= qty`, `FOR UPDATE`, or `SERIALIZABLE`|
+That is, ==most 3 AM transaction incidents come from holding locks too long or forgetting to handle retries==.
+@flow d16 | Fast 3 AM incident triage for lock storms
+  Spot stalled queries > Check pg_stat_activity > Identify blocking PID > Kill blocker and fix timeout
+  edges: alert; inspect; isolate; recover
+  how: Follow the triage steps from left to right.
+  desc: When latency spikes suddenly, check active database sessions for waiting locks. Find the single root blocking session (`PID`), terminate it carefully to restore traffic, and then add timeouts plus shorter transaction scopes so it cannot recur. Without it: teams restart the whole database unnecessarily. Takeaway: always inspect blocking locks before restarting production servers.
+@photo p16 | A variable speed limit sign slowing incoming traffic
+  rl_sign
+  how: Look at the roadside sign adjusting allowed speed dynamically.
+  desc: Setting `lock_timeout` and `statement_timeout` works like this sign—protecting the road (your database) from piling up into a total gridlock when one transaction slows down. Takeaway: safe timeouts limit the blast radius of a single stuck query.
+## 17
+Watch out for these common beginner mistakes when writing transactions.
+|Mistake|Why it breaks|Better habit|
+|Calling Stripe or email API inside `BEGIN...COMMIT`|External slowness holds DB locks and drains connection pools|Commit DB state first (or use an outbox row), then call the API|
+|Assuming `READ COMMITTED` stops lost updates|Two reads in separate transactions both see the old balance|Use atomic SQL (`balance = balance - 50 WHERE balance >= 50`), `FOR UPDATE`, or optimistic `version`|
+|Ignoring `serialization_failure` exceptions|Errors bubble straight up as ugly 500 pages to real users|Wrap strict transactions in a small bounded retry loop|
+|Confusing Atomicity with Isolation|Thinking `BEGIN/COMMIT` alone stops concurrent double-booking|Use explicit isolation levels or locks for concurrent safety|
+|Thinking `REPEATABLE READ` stops write skew|Snapshot Isolation misses cross-row rule violations|Use `SERIALIZABLE` or lock a shared parent row|
+That is, every one of these traps happens when a developer writes `BEGIN` and `COMMIT` and stops thinking about overlapping users.
+@flow d17 | Common trap: external HTTP call inside a transaction
+  BEGIN > Lock row > Slow HTTP call (5s) > Other users pile up
+  edges: start; lock; stall; outage
+  how: Read from left to right to see why holding locks over network calls stalls everyone.
+  desc: Calling an external service inside a transaction traps a database connection and row lock for seconds. Other users waiting for that same row pile up quickly and trigger timeouts. Takeaway: keep only fast database reads and writes inside `BEGIN...COMMIT`.
+@photo p17 | A network fibre reel reminding us external calls are slow
+  fibre
+  how: Look at the long reel of fibre cable.
+  desc: Messages leaving your database server over cables and internet links take thousands of times longer than local RAM access. Never hold a database lock while waiting on an external network trip. Takeaway: separate slow network I/O from short database locks.
+## 18
+Several concepts live right beside ACID transactions—knowing the difference prevents mixing them up in interviews.
+|Close relative|How it differs from ACID transactions|
+|BASE (Basically Available, Soft state, Eventual consistency)|A trade-off used by distributed NoSQL stores that prioritizes availability over immediate strict consistency|
+|Distributed transactions (2PC)|Coordinates commits across *multiple* separate databases or services; much slower and harder than single-DB ACID|
+|Saga pattern|Replaces a cross-service lock with a sequence of local ACID transactions plus compensating undo steps on failure|
+|Idempotency keys|Stops a retried HTTP request from running the same transaction twice|
+|Write-Ahead Log (WAL)|The internal durability mechanism that helps achieve Atomicity and Durability|
+In simple words: ==single-database ACID gives you strict safety inside one database; Saga and 2PC try to coordinate work across multiple separate databases==.
+@flow d18 | Single database ACID vs multi-service Saga
+  Single DB: One BEGIN..COMMIT > Multi-service: Local TX 1 > Event > Local TX 2 (with undo)
+  edges: same DB; separate DBs; async
+  how: Read from left to right comparing one database with multiple services.
+  desc: Inside one database, native ACID handles atomicity and rollback directly. Across separate microservices with separate databases, teams often use the Saga pattern—chaining local ACID transactions with compensating undo steps. Takeaway: stay inside one ACID database until scale truly forces you to split.
+@photo p18 | Two network switches connecting separate systems
+  switch
+  how: Look at the ports linking separate computers together.
+  desc: The moment work crosses between separate computers over a switch like this, a single database transaction can no longer lock both sides cheaply. That is where Sagas or distributed protocols enter. Takeaway: network boundaries change how transactions work.
+## 19
+ACID guarantees are a toolbox, not a requirement to run every single query at the slowest possible setting.
+|Choice|What you gain|What you pay|
+|Read Committed (default)|High throughput, minimal retries, stops dirty reads|Non-repeatable reads, phantom reads, lost updates, write skew possible|
+|Repeatable Read (MVCC)|Stable snapshot for multi-query reports, stops non-repeatable reads|Write skew still possible; long readers delay `VACUUM`|
+|Serializable (SSI)|Strongest correctness; stops every classic anomaly including write skew|Application must retry `40001` conflicts under heavy contention|
+|Pessimistic locking (`FOR UPDATE`)|Prevents wasted work when conflicts are very common|Waits block connections; risk of deadlocks if unordered|
+|Optimistic locking (`version`)|Zero locks held during user think-time|High abort/retry rate when many users hit the same hot row|
+For example, a simple blog can safely read articles under `Read Committed`, whereas a double-entry bank ledger or gift-card redemption should pay the retry cost of `Serializable` or strict row locking.
+@flow d19 | Choosing between optimistic and pessimistic control
+  Low contention > Optimistic (version check) > High contention > Pessimistic (FOR UPDATE lock)
+  edges: rare clash; retry ok; frequent clash; wait
+  how: Read from left to right comparing rare clashes with frequent clashes.
+  desc: When users rarely edit the same row, optimistic versioning avoids holding locks and finishes fast. When hundreds of buyers fight over one flash-sale item, pessimistic locking queues them cleanly instead of wasting CPU on constant retries. Takeaway: pick the strategy that matches how often rows actually collide.
+@photo p19 | A crowd queued before an entrance
+  rl_queue
+  how: Look at the dense crowd waiting for one narrow gate.
+  desc: A flash sale creates the same hot-row contention in a database: many transactions fighting over one row at once. Under that kind of pressure, pessimistic locks or atomic updates beat optimistic retry loops. Takeaway: contention shape decides the winning concurrency strategy.
+## 20
+Here are high-value interview questions about ACID transactions, concurrency, and isolation levels.
+|Interview question|Strong, crisp answer|
+|Explain ACID with a real example.|A bank transfer: Atomicity (debit and credit together), Consistency (no negative balance), Isolation (no double-spend), Durability (survives crash via WAL).|
+|What is the difference between a non-repeatable read and a phantom read?|Non-repeatable: an *existing* row you already read gets updated/deleted. Phantom: *new* rows appear/disappear matching your range query condition.|
+|How does PostgreSQL implement `READ UNCOMMITTED`?|It treats it as `READ COMMITTED`, because MVCC never exposes uncommitted changes, so dirty reads never happen.|
+|Why can `REPEATABLE READ` still fail on a hospital on-call rule?|Write skew: two transactions read `count = 2` from the same snapshot and update *different* rows, leaving 0 on call.|
+|How do you prevent deadlocks?|Always acquire locks in one deterministic order (e.g. `ORDER BY id`), keep transactions short, and add bounded retries for `40P01`.|
+|MVCC vs 2PL: what is the main win of MVCC?|Readers never block writers and writers never block readers; each reads its own committed snapshot version.|
+That is, ==a strong interview answer names the exact anomaly, shows a tiny 2-transaction timeline, and states the fix and its trade-off==.
+@flow d20 | Four-part formula for interview answers
+  Name anomaly > Sketch T1 and T2 > Pick fix > State trade-off
+  edges: define; prove; solve; weigh cost
+  how: Read left to right to structure any concurrency answer.
+  desc: Start by naming the exact anomaly (for example, write skew). Sketch how T1 and T2 interleave. Give the fix (such as `SERIALIZABLE` or row locking), and finish with the trade-off (retry loops or lock wait time). Takeaway: timelines make concurrency answers effortless to follow.
+@photo p20 | A server cabinet representing production scale
+  rl_racks
+  how: Look at the full aisle of server cabinets.
+  desc: Interviewers ask about ACID and isolation because real production fleets like this run thousands of overlapping transactions every second, where small misunderstandings turn into expensive data bugs. Takeaway: explain correctness with real scenarios and trade-offs.
+## 21
+Cover the right column and test your memory. If a question stalls you, jump back to the step that taught it.
+|Self-check question|Answer|
+|What does the A in ACID mean?|Atomicity: all steps commit together or all roll back|
+|What anomaly does Read Committed prevent?|Dirty reads|
+|What happens when two transactions wait on each other's locks?|A deadlock; the database aborts one victim transaction|
+|Why does MVCC need cleanup (`VACUUM`)?|To remove old dead row versions once no snapshot needs them|
+|What is the SQL error pattern to handle with `SERIALIZABLE`?|Retry the transaction on `serialization_failure` (`40001`)|
+|Which isolation level prevents write skew automatically?|Serializable|
+@flow d21 | Quick recall loop
+  Hide answers > Explain each aloud > Check misses > Re-read that step
+  edges: quiz; recall; verify; review
+  how: Follow the four boxes from left to right.
+  desc: Cover the right column, speak each answer in your own words, check what you missed, and revisit the matching section. Active recall locks the four isolation levels and anomalies into memory far faster than passive rereading. Takeaway: if you can sketch dirty read, lost update, and write skew from memory, you truly know isolation.
+@photo p21 | A smartcard next to its reader
+  smartcard
+  how: Look at the card and chip reader lying side by side.
+  desc: Every time you tap a card like this, ACID guarantees, isolation levels, locks, and durable logs quietly work together behind the scenes to keep your money accurate. Takeaway: you can now explain what protects every tap.
+## 22
+[1] ISO/IEC 9075 (SQL-92), Database Language SQL, section 3.1 (SQL-transaction definition and isolation levels). https://en.wikipedia.org/wiki/SQL-92
+[2] PostgreSQL Global Development Group, PostgreSQL 17 Documentation, Chapter 13.2: Transaction Isolation (and 13.1 MVCC). https://www.postgresql.org/docs/current/transaction-iso.html
+[3] Jim Gray, "The Transaction Concept: Virtues and Limitations", Proceedings of VLDB, 1981 (and Jim Gray & Andreas Reuter, Transaction Processing: Concepts and Techniques, 1993).
+[4] Theo Härder and Andreas Reuter, "Principles of Transaction-Oriented Database Recovery", ACM Computing Surveys, Vol. 15, No. 4, December 1983.
+[5] MySQL 8.4 Reference Manual, InnoDB Locking and Transaction Model (MVCC and Isolation Levels). https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-transaction-model.html
+[6] Martin Kleppmann, Designing Data-Intensive Applications, Chapter 7: Transactions, O'Reilly Media, 2017.
