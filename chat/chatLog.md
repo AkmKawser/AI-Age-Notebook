@@ -7651,3 +7651,19 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Updated `build_compass_relationship_gif.py`: added **`request`** pill on `User / App → MOVE` (step 1) and `MOVE → DECIDE` (step 2); updated `reply` / `allow/deny` to **`response`** on `DECIDE → MOVE` and `MOVE → User / App`; updated Step 5 ticker text to say `Response returns to User`.
   - Updated Slide 3 static step strip in `engine/scripts/gdocs_notes/slides/universal_opener.py` (`④ Response & Events`) and synced the shared asset `engine/scripts/gdocs_notes/slides/assets/compass_2x3_relationship_animated.gif`.
   - Rebuilt, passed **`check_deck.ps1` (`slides: 10, overflows: 0`)** and **`watch_rules_gate.py check --type deck` (`GATE PASS` against rules `052042c6b48c`)**, visually verified frame `f_003.png`, uploaded in-place to `1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`, and deleted the temporary local `.pptx` (`0` remain).
+
+
+---
+
+## 2026-12-27 — Applied All 6 Architecture & Clarity Upgrades to Shared Slide 3 Relation GIF
+
+- **User Request**: Add all 6 suggested improvements to the 6-pillar animated Relation diagram.
+- **Agentic Log**:
+  - Upgraded `build_compass_relationship_gif.py` (**67 frames, `1536×838`, calm `36.6 s` loop, `3.27 MB`**):
+    1. Full round-trip step numbers (**`1 → 2 → 3 → 4 → 5 → 6`**).
+    2. Protocol/status hints (**`HTTP / JSON`**, **`SQL / KV`**, **`200 / 4xx / 429`**).
+    3. Compact top-right mini-legend (`forward / host` · `return / telemetry` · `async event`).
+    4. Dedicated 3-branch purple **`BUILD`** bus (**`code · APIs · schemas`**) reaching `MOVE`, `DECIDE`, and `REST`.
+    5. Three separated horizontal bridge lanes (`y=252` purple, `y=274` rose, `y=296` slate) eliminating tangled crossings.
+    6. Timescale pills (**`⚡ ms per request`** on Row 1, **`🛠 deploy-time / 24×7`** on Row 2 — shifted left to `x=696` so zero overlap with the rose arrow at `x=882`).
+  - Synced shared asset `engine/scripts/gdocs_notes/slides/assets/compass_2x3_relationship_animated.gif`, rebuilt the 10-slide deck, uploaded in-place to `1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`, and deleted the temporary local `.pptx` (`0` remain).
