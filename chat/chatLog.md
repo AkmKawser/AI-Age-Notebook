@@ -7542,3 +7542,21 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Verified **`check_deck.ps1` (`slides: 6, overflows: 0`)**, **`watch_rules_gate.py check --type deck` (`GATE PASS` against rules `ed84d1e2cb8c`)**, and visually inspected all 6 exported PNGs.
   - Uploaded in-place and renamed Drive file to **`0.13 ACID Transactions - MASTER STORYBOARD (6 Slides)`** (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`).
   - Updated **Category `1.H`** in `rules/universal_rules.md` and item #9 in `documentation/note-gold-standard.md`.
+
+
+---
+
+## 2026-12-27 — Animated Slide 3 Relationship GIF, Swapped Slides 2↔3 & Removed `0.13` Prefix from Slide Terms
+
+- **User Request**: Put the exhaustive 2×3 category map on **Slide 2**, move the relationship map to **Slide 3** as a high-quality looping animation showing what goes where, and remove the indexing serial `0.13` from the term name inside slides (keep only `ACID Transactions`).
+- **Agentic Log**:
+  - Built `build_compass_relationship_gif.py` → rendered **62 crisp `1536×800` vector frames** via Playwright + Pillow into `compass_2x3_relationship_animated.gif` (`2.25 MB`, zero overlapping labels, glowing moving packets across every DATA & SYSTEM path, lit active cards, live status ticker bar).
+  - Updated `build_013_master_storyboard.py`:
+    - **Slide 1 (`1 · Concept`)**: Basic Science of Backend 2×3 overview.
+    - **Slide 2 (`2 · All Topics`)**: Exhaustive 2×3 map + `ACID Transactions` WHY callout.
+    - **Slide 3 (`3 · Relation GIF`)**: Auto-playing looping animated 2×3 Relationship GIF.
+    - **Slides 4–6**: `4 · Comic`, `5 · Live GIF`, `6 · Cheat Sheet`.
+    - Removed **`0.13`** from ALL visible slide & GIF text (`0.13 hits: []` verified across all 6 slide XMLs).
+  - Verified **`check_deck.ps1` (`slides: 6, overflows: 0`)**, **`watch_rules_gate.py check --type deck` (`GATE PASS` against rules `1f43cd02fdff`)**, `hlinksldjump` (`7/8/8/8/8/7`), and visually inspected `s0001.png`–`s0003.png`.
+  - Uploaded in-place to Google Slides (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`).
+  - Updated **Category `1.H`** in `rules/universal_rules.md` and item #9 in `documentation/note-gold-standard.md`.
