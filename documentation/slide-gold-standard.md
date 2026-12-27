@@ -8,7 +8,7 @@
 
 ## 1. Official Reference Sample Deck
 
-- **Title:** `ACID Transactions - MASTER STORYBOARD (25 Slides)`
+- **Title:** `ACID Transactions - MASTER STORYBOARD (26 Slides)`
 - **Google Slides ID:** `1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`
 - **Present URL:** https://docs.google.com/presentation/d/1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs/present
 - **Paired Google Doc Note:** `1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI`
@@ -27,14 +27,15 @@ There is **no fixed cap** on total slide count — **zero `.gif` files allowed**
 | **2** | `2 · List` | Universal *(Neutral)* | Complete **Exhaustive List** covering all 314 topics with **bold pillar-colored sub-category labels**. Zero active markings. |
 | **3** | `Relation` | Universal *(Neutral)* | **`Animation for this concept`** intro slide for the 6-pillar Relation flow (`10 crisp slides · one step per slide · no fast GIFs`). |
 | **4–13** | `Relation` | Universal *(Neutral)* | **10 static PNG flipbook slides** (`Step 1/10` → `Step 10/10`) advancing cleanly with **`Next ►`**. |
-| **14** | `Active` | Topic-Specific | Spotlight cards explaining **which pillar(s) are active and why** + calm cards for supporting pillars + **Rule of Thumb** bar. |
-| **15** | `Vs` | Topic-Specific | Side-by-side **Before vs. After** contrast: Red **`WITHOUT <Topic>`** vs. Green **`WITH <Topic>`**. |
-| **16** | `Comic` | Topic-Specific | Custom 4-panel flat-vector cartoon story (tightly auto-cropped per Rule 116) + Core Idea banner. |
-| **17** | `Seat 12A` | Topic-Specific | **`Animation for this concept`** intro slide for the mechanism walkthrough (`5 crisp slides · one step per slide · no fast GIFs`). |
-| **18–22** | `Seat 12A` | Topic-Specific | **5 static PNG flipbook slides** (`Step 1/5` → `Step 5/5`) — user controls the exact pace with **`Next ►`**. |
-| **23** | `Quiz` | Topic-Specific | Active-recall interview/production scenario with A/B/C/D options + clickable prompt box jumping to the Answer slide. |
-| **24** | `Answer` | Topic-Specific | Same-position flipbook reveal highlighting the right option in green + crisp **WHY** and **FIX**. |
-| **25** | `Cheat` | Topic-Specific | Standalone one-glance summary: core terms, `If X → Pick Y`, failure/3 AM traps, and 2×3 compass recap. |
+| **14** | `1-Line` | Topic-Specific | **`The One Rule to Remember` (One-Line Takeaway / Anchor Sentence)** — one unforgettable sentence summarizing the entire note + detailed plain-English breakdown of every clause. |
+| **15** | `Active` | Topic-Specific | Spotlight cards explaining **which pillar(s) are active and why** + calm cards for supporting pillars + **Rule of Thumb** bar. |
+| **16** | `Vs` | Topic-Specific | Side-by-side **Before vs. After** contrast: Red **`WITHOUT <Topic>`** vs. Green **`WITH <Topic>`**. |
+| **17** | `Comic` | Topic-Specific | Custom 4-panel flat-vector cartoon story (tightly auto-cropped per Rule 116) + Core Idea banner. |
+| **18** | `Seat 12A` | Topic-Specific | **`Animation for this concept`** intro slide for the mechanism walkthrough (`5 crisp slides · one step per slide · no fast GIFs`). |
+| **19–23** | `Seat 12A` | Topic-Specific | **5 static PNG flipbook slides** (`Step 1/5` → `Step 5/5`) — user controls the exact pace with **`Next ►`**. |
+| **24** | `Quiz` | Topic-Specific | Active-recall interview/production scenario with A/B/C/D options + clickable prompt box jumping to the Answer slide. |
+| **25** | `Answer` | Topic-Specific | Same-position flipbook reveal highlighting the right option in green + crisp **WHY** and **FIX**. |
+| **26** | `Cheat` | Topic-Specific | Standalone one-glance summary: core terms, `If X → Pick Y`, failure/3 AM traps, and 2×3 compass recap. |
 
 ---
 
