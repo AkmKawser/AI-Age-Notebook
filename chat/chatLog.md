@@ -7396,3 +7396,15 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Updated `add_p()` in `engine/scripts/gdocs_notes/database/build_013_v2_9section.py` to automatically style inline parenthetical definitions `(...)` in **Blue `#1D4ED8`** across the whole note (skipping tiny tokens like `(12A)`).
   - Rewrote Section 1 (`1. The Hook & Quick Takeaway`) into 4 crystal-clear, progressive paragraphs unpacking `request`, `backend`, `RAM`, `SSD`, `database`, `row`, `concurrency`, `transactions`, and `isolation levels` inline, keeping zero repetition.
   - Rebuilt and updated live Google Doc `1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI` in-place via `gdrive mutate update`.
+
+
+---
+
+## 2026-12-27 — Locked 9-Section Gold Standard & Rewrote Entire 0.13 Note
+
+- **User Request**: Save the approved Section 1 style as a permanent sample & doc so future agents never miss it, update universal rules, and rewrite the entire `0.13 ACID Transactions` note in that exact style.
+- **Agentic Log**:
+  - Created `documentation/note-gold-standard.md` containing the verbatim approved Section 1 sample, 7 core writing rules, canonical 9-section order, and pre-publish checklist.
+  - Promoted the **9-Section Story Format** to **ACTIVE DEFAULT** in `rules/universal_rules.md` (Rule 105, preserving legacy 22 steps for older notes) and added a top-level pointer in `AGENTS.md` so both Antigravity and Claude Code load it automatically.
+  - Rewrote **Sections 2–8** of `engine/scripts/gdocs_notes/database/build_013_v2_9section.py` in full, first-read-clear prose matching Section 1 with **Blue `#1D4ED8` inline bracketed definitions `(...)`** across every section (keeping official quote citations uncolored).
+  - Rebuilt and updated live Google Doc `1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI` in-place via `gdrive mutate update`.
