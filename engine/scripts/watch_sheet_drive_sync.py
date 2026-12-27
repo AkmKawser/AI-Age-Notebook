@@ -47,7 +47,7 @@ def fetch_sheet_links() -> dict[str, dict]:
     """Read rows + embedded HYPERLINK formulas across all pillar tabs."""
     items: dict[str, dict] = {}
     for tab in PILLAR_TABS:
-        rc, out = run_cli(f'gsheets readonly read "{SHEET_ID}" "\'{tab}\'!A2:H300" --value-render FORMULA')
+        rc, out = run_cli(f'gsheets readonly read "{SHEET_ID}" "\'{tab}\'!A2:H300" --value-render-option FORMULA')
         if rc != 0:
             # Fallback without flag if CLI version doesn't accept --value-render
             rc, out = run_cli(f'gsheets readonly read "{SHEET_ID}" "\'{tab}\'!A2:H300"')

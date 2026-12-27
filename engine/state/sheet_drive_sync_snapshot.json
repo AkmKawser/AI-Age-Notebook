@@ -1,33 +1,33 @@
 {
   "sheet_id": "1xuh09LYh2aAujbwUbKl9THtWlonRdUy7eJOEFJuChrk",
-  "last_scan": "2026-12-27 21:13",
+  "last_scan": "2026-12-27 21:14",
   "items": {
     "1. Fundamentals::Science of Backend": {
       "tab": "1. Fundamentals",
       "row": 2,
       "title": "Science of Backend",
-      "doc_id": "",
+      "doc_id": "16je6iDXAxbsY5UTzozjf49kf_a0Azs1cw2cvjuz9RXY",
       "slide_id": ""
     },
     "1. Fundamentals::0.2 Data Serialization, Encoding & Compression": {
       "tab": "1. Fundamentals",
       "row": 3,
       "title": "0.2 Data Serialization, Encoding & Compression",
-      "doc_id": "",
+      "doc_id": "1nM9ZCyLwKibkDOcLuYvNSVX7J45l2FFSFdBfnGcZXdM",
       "slide_id": ""
     },
     "1. Fundamentals::0.0 Operating Systems - Overview": {
       "tab": "1. Fundamentals",
       "row": 4,
       "title": "0.0 Operating Systems - Overview",
-      "doc_id": "",
+      "doc_id": "1RTJ3LTbzJ9XtXayM9wThR1gD2lLCpTqSBnIZH6oWXp0",
       "slide_id": ""
     },
     "1. Fundamentals::0.1 What Is a Server? (Hardware, OS Kernel, Ports & Request Lifecycle)": {
       "tab": "1. Fundamentals",
       "row": 5,
       "title": "0.1 What Is a Server? (Hardware, OS Kernel, Ports & Request Lifecycle)",
-      "doc_id": "",
+      "doc_id": "1RTJ3LTbzJ9XtXayM9wThR1gD2lLCpTqSBnIZH6oWXp0",
       "slide_id": ""
     },
     "1. Fundamentals::0.2 Processes, Threads, Context Switching & CPU Scheduling (fork & Copy-on-Write)": {
@@ -125,287 +125,287 @@
       "tab": "1. Fundamentals",
       "row": 19,
       "title": "0.0 Networking - Overview",
-      "doc_id": "",
+      "doc_id": "1FZRml8bP4Osn88Qv3q03KWY3rqo0aqSCf1bhY-tlmsg",
       "slide_id": ""
     },
     "1. Fundamentals::0.1 What Is a Network? Hosts, Client-Server, Peer-to-Peer, LAN and WAN": {
       "tab": "1. Fundamentals",
       "row": 20,
       "title": "0.1 What Is a Network? Hosts, Client-Server, Peer-to-Peer, LAN and WAN",
-      "doc_id": "",
+      "doc_id": "1EB01-Ilcw5bFTjDwlKC5ClUQyz_Kr0f529GqG0sD-hQ",
       "slide_id": ""
     },
     "1. Fundamentals::0.2 Signals and Media: Bits, Copper, Fibre, Radio, Bandwidth and Latency": {
       "tab": "1. Fundamentals",
       "row": 21,
       "title": "0.2 Signals and Media: Bits, Copper, Fibre, Radio, Bandwidth and Latency",
-      "doc_id": "",
+      "doc_id": "18DUkgnYVTpg8ZI6nOiwEE0x3v4Gv8fwyiSbhMjS04js",
       "slide_id": ""
     },
     "1. Fundamentals::0.3 Protocols and Standards: Message Rules and Packet Switching": {
       "tab": "1. Fundamentals",
       "row": 22,
       "title": "0.3 Protocols and Standards: Message Rules and Packet Switching",
-      "doc_id": "",
+      "doc_id": "1G4PYPkmiLS_2zNf5Kqw8QNkD9qRUO6MF36TOFa8CZDw",
       "slide_id": ""
     },
     "1. Fundamentals::0.4 Layered Models: OSI, TCP/IP, Encapsulation and Headers": {
       "tab": "1. Fundamentals",
       "row": 23,
       "title": "0.4 Layered Models: OSI, TCP/IP, Encapsulation and Headers",
-      "doc_id": "",
+      "doc_id": "1K3ra23UqHnp_gYBtjIsT_pxufOkmdHxYGVFpqC0vL6g",
       "slide_id": ""
     },
     "1. Fundamentals::0.5 Network Devices and Topologies": {
       "tab": "1. Fundamentals",
       "row": 24,
       "title": "0.5 Network Devices and Topologies",
-      "doc_id": "",
+      "doc_id": "15c5f_Z8SLN3WcEsabikksyVvZlGPczagXLKx-qOXkWc",
       "slide_id": ""
     },
     "1. Fundamentals::0.6 Data Link Layer: Ethernet, MAC Addresses, Switching and VLANs": {
       "tab": "1. Fundamentals",
       "row": 25,
       "title": "0.6 Data Link Layer: Ethernet, MAC Addresses, Switching and VLANs",
-      "doc_id": "",
+      "doc_id": "1qVXCLd31q30g8Zodo3AXrcVKTJQyIWvhnqe0FlyYR2g",
       "slide_id": ""
     },
     "1. Fundamentals::0.7 Wireless and Mobile Networking: Wi-Fi, IoT, 4G and 5G": {
       "tab": "1. Fundamentals",
       "row": 26,
       "title": "0.7 Wireless and Mobile Networking: Wi-Fi, IoT, 4G and 5G",
-      "doc_id": "",
+      "doc_id": "1M5mrHzuERFPo29dbiGd9vAmW2eLAl1IYSW0Os_CerBg",
       "slide_id": ""
     },
     "1. Fundamentals::0.8 IPv4 Addressing: Subnet Masks, CIDR and Subnetting": {
       "tab": "1. Fundamentals",
       "row": 27,
       "title": "0.8 IPv4 Addressing: Subnet Masks, CIDR and Subnetting",
-      "doc_id": "",
+      "doc_id": "15GYmXtmLumneqsLmp1joXQfvHr6C0NUmKFK09MgsSAs",
       "slide_id": ""
     },
     "1. Fundamentals::0.9 The IP Packet: Header, TTL, Fragmentation and MTU": {
       "tab": "1. Fundamentals",
       "row": 28,
       "title": "0.9 The IP Packet: Header, TTL, Fragmentation and MTU",
-      "doc_id": "",
+      "doc_id": "1wPx1a3JXZIwiryZBzUxNoMGPxs0IXRclShT92V0P6ZE",
       "slide_id": ""
     },
     "1. Fundamentals::0.10 IP Support Protocols: DHCP, ARP, ICMP, Ping and Traceroute": {
       "tab": "1. Fundamentals",
       "row": 29,
       "title": "0.10 IP Support Protocols: DHCP, ARP, ICMP, Ping and Traceroute",
-      "doc_id": "",
+      "doc_id": "1DOWIZCzDqa4mNKPpob3Fh12dYwqhF7D4CJ7ZCNHJNDk",
       "slide_id": ""
     },
     "1. Fundamentals::0.11 NAT, Port Forwarding and Tunnels": {
       "tab": "1. Fundamentals",
       "row": 30,
       "title": "0.11 NAT, Port Forwarding and Tunnels",
-      "doc_id": "",
+      "doc_id": "1cW4MNm9R0WUc06QtdlG3flwcA8IDsSIYcWvPOIAorbQ",
       "slide_id": ""
     },
     "1. Fundamentals::0.12 IPv6": {
       "tab": "1. Fundamentals",
       "row": 31,
       "title": "0.12 IPv6",
-      "doc_id": "",
+      "doc_id": "1VQNmrdQ84i6efuhUmAVPCuQj8aFipVXlcoHAfPpTmQo",
       "slide_id": ""
     },
     "1. Fundamentals::0.13 Routing: Tables, OSPF, BGP and Autonomous Systems": {
       "tab": "1. Fundamentals",
       "row": 32,
       "title": "0.13 Routing: Tables, OSPF, BGP and Autonomous Systems",
-      "doc_id": "",
+      "doc_id": "1OdqaLdNtt3Lom4DgTDUJdd4kqWhBDI4yYaxoj-OaisM",
       "slide_id": ""
     },
     "1. Fundamentals::0.14 IP Multicast and IGMP": {
       "tab": "1. Fundamentals",
       "row": 33,
       "title": "0.14 IP Multicast and IGMP",
-      "doc_id": "",
+      "doc_id": "15Y8blqe6KRqGr3Dt6tp27d0rxaj2itYsNt8Jb13cDXs",
       "slide_id": ""
     },
     "1. Fundamentals::0.15 TCP in Depth: Segment, Handshake, States and Ports": {
       "tab": "1. Fundamentals",
       "row": 34,
       "title": "0.15 TCP in Depth: Segment, Handshake, States and Ports",
-      "doc_id": "",
+      "doc_id": "1D8SAzz0bsBNWrC44U1r-f713pyRDADn9bfvIreeGxMk",
       "slide_id": ""
     },
     "1. Fundamentals::0.16 TCP Reliability, Flow and Congestion Control": {
       "tab": "1. Fundamentals",
       "row": 35,
       "title": "0.16 TCP Reliability, Flow and Congestion Control",
-      "doc_id": "",
+      "doc_id": "1wAXwiVBnQGGbIdfX8YX7FyVPIpgUDwY0I1Ceb4bIdyI",
       "slide_id": ""
     },
     "1. Fundamentals::0.17 Sockets: TCP and UDP Programming and Kernel Queues": {
       "tab": "1. Fundamentals",
       "row": 36,
       "title": "0.17 Sockets: TCP and UDP Programming and Kernel Queues",
-      "doc_id": "",
+      "doc_id": "1n7RQrF1At3lKADBt_Pn_0LSu1Nc_90BuwhohxdyySjQ",
       "slide_id": ""
     },
     "1. Fundamentals::0.18 DNS: Resolution, Records, Caching and Security": {
       "tab": "1. Fundamentals",
       "row": 37,
       "title": "0.18 DNS: Resolution, Records, Caching and Security",
-      "doc_id": "",
+      "doc_id": "1IaadJQ2pfJHUT6G_rTfac4gV4y4WdbwvYS_3DM4CJ7o",
       "slide_id": ""
     },
     "1. Fundamentals::0.19 Application Protocols: HTTP, Mail, FTP, SSH, NTP and MQTT": {
       "tab": "1. Fundamentals",
       "row": 38,
       "title": "0.19 Application Protocols: HTTP, Mail, FTP, SSH, NTP and MQTT",
-      "doc_id": "",
+      "doc_id": "15RQDmrldokIeShq_r7tv9u_XmdF7VBSCfAoJZ_GixHg",
       "slide_id": ""
     },
     "1. Fundamentals::0.20 TLS, HTTPS, Keys and Certificates": {
       "tab": "1. Fundamentals",
       "row": 39,
       "title": "0.20 TLS, HTTPS, Keys and Certificates",
-      "doc_id": "",
+      "doc_id": "1golV7pX98uq8ZHxBgMio4Otiom0D9buzP3rMotLTQNY",
       "slide_id": ""
     },
     "1. Fundamentals::0.21 Real-Time and Streaming: Polling, SSE, WebSocket and gRPC": {
       "tab": "1. Fundamentals",
       "row": 40,
       "title": "0.21 Real-Time and Streaming: Polling, SSE, WebSocket and gRPC",
-      "doc_id": "",
+      "doc_id": "1nzZk2Ct45YTyi_GFX0mzWqbxPVfAucKz63vK3irO0nQ",
       "slide_id": ""
     },
     "1. Fundamentals::0.22 WebRTC and VoIP": {
       "tab": "1. Fundamentals",
       "row": 41,
       "title": "0.22 WebRTC and VoIP",
-      "doc_id": "",
+      "doc_id": "105_yyZrzrvuLyr3PNqiqvy5MwFsHuQg-WHPIz-S8Bp4",
       "slide_id": ""
     },
     "1. Fundamentals::0.23 Proxies, Load Balancing and Buffering": {
       "tab": "1. Fundamentals",
       "row": 42,
       "title": "0.23 Proxies, Load Balancing and Buffering",
-      "doc_id": "",
+      "doc_id": "1-Bu3mrDbIySHpLb41Y_3Tb6ikLwIQtYbyEWAGqiNClg",
       "slide_id": ""
     },
     "1. Fundamentals::0.24 CDNs, Anycast, Edge Networks and DDoS Protection": {
       "tab": "1. Fundamentals",
       "row": 43,
       "title": "0.24 CDNs, Anycast, Edge Networks and DDoS Protection",
-      "doc_id": "",
+      "doc_id": "1zeS79tDHfnhmkPFMxjdvOJddnMQPhwfC3jpLeKjpqvM",
       "slide_id": ""
     },
     "1. Fundamentals::0.25 Network High Availability: Link Aggregation, VRRP and BFD": {
       "tab": "1. Fundamentals",
       "row": 44,
       "title": "0.25 Network High Availability: Link Aggregation, VRRP and BFD",
-      "doc_id": "",
+      "doc_id": "1KSutVZDNyp9rfdgXA8PviJThhAyqU7hFoZRlS5E5ak0",
       "slide_id": ""
     },
     "1. Fundamentals::0.26 LAN Access Security: 802.1X, Port Security and ARP Inspection": {
       "tab": "1. Fundamentals",
       "row": 45,
       "title": "0.26 LAN Access Security: 802.1X, Port Security and ARP Inspection",
-      "doc_id": "",
+      "doc_id": "1J10WN7iRJCUVKap-gFAHJND5Ek_E3Tc4_nX9d4h1Ly8",
       "slide_id": ""
     },
     "1. Fundamentals::0.27 Network Security: Firewalls, VPN, Zero Trust and Database Access": {
       "tab": "1. Fundamentals",
       "row": 46,
       "title": "0.27 Network Security: Firewalls, VPN, Zero Trust and Database Access",
-      "doc_id": "",
+      "doc_id": "1bS6MLficSk-ayNRDQ7hbRDAIEKu-KQ8sCNZauAPuZxY",
       "slide_id": ""
     },
     "1. Fundamentals::0.28 Network Performance and Tuning: Latency, Round Trips and QUIC": {
       "tab": "1. Fundamentals",
       "row": 47,
       "title": "0.28 Network Performance and Tuning: Latency, Round Trips and QUIC",
-      "doc_id": "",
+      "doc_id": "1nSTJWZhJ1D620nT-2Yw_OcDr3ZQZega7SMTz736sH8k",
       "slide_id": ""
     },
     "1. Fundamentals::0.29 Tools and Packet Analysis": {
       "tab": "1. Fundamentals",
       "row": 48,
       "title": "0.29 Tools and Packet Analysis",
-      "doc_id": "",
+      "doc_id": "1npkXKxye7_OGGDPyJXyxTrITMQWCt49nPsippkygUS4",
       "slide_id": ""
     },
     "1. Fundamentals::0.30 Troubleshooting and a Real Failure Case": {
       "tab": "1. Fundamentals",
       "row": 49,
       "title": "0.30 Troubleshooting and a Real Failure Case",
-      "doc_id": "",
+      "doc_id": "1m22Vd50NPAqn7vrpAjPGePrh9g_KeduP-tZPQlhCpas",
       "slide_id": ""
     },
     "1. Fundamentals::0.31 Virtual and Container Networking": {
       "tab": "1. Fundamentals",
       "row": 50,
       "title": "0.31 Virtual and Container Networking",
-      "doc_id": "",
+      "doc_id": "1GzLNqDmXC8_-_snF_P5g_vaplzhNeTGDoT7kkLPwt_o",
       "slide_id": ""
     },
     "1. Fundamentals::0.32 Cloud Networking: VPC, Subnets and Gateways": {
       "tab": "1. Fundamentals",
       "row": 51,
       "title": "0.32 Cloud Networking: VPC, Subnets and Gateways",
-      "doc_id": "",
+      "doc_id": "1DqR6F1L9lc5pR27GWN1Ym0qhZN4yLaYIZ_WirAV9sB8",
       "slide_id": ""
     },
     "1. Fundamentals::0.33 Kernel Packet Path: NIC Queues, Zero-Copy, eBPF and XDP": {
       "tab": "1. Fundamentals",
       "row": 52,
       "title": "0.33 Kernel Packet Path: NIC Queues, Zero-Copy, eBPF and XDP",
-      "doc_id": "",
+      "doc_id": "11FmCkAK3EGsdxbU3oTy_242c28RxPgs9bkTJ8x8Z-3g",
       "slide_id": ""
     },
     "1. Fundamentals::0.34 Data Centre and Carrier Networks": {
       "tab": "1. Fundamentals",
       "row": 53,
       "title": "0.34 Data Centre and Carrier Networks",
-      "doc_id": "",
+      "doc_id": "1z0s5d8QToHFkK895tCtRvROaP3XdcNL1R2fbZ8hkDDM",
       "slide_id": ""
     },
     "1. Fundamentals::0.35 Internet Scale: BGP Policy, Incidents and Global Load Balancing": {
       "tab": "1. Fundamentals",
       "row": 54,
       "title": "0.35 Internet Scale: BGP Policy, Incidents and Global Load Balancing",
-      "doc_id": "",
+      "doc_id": "1rAvLsw6SZ580gjQ_fURqFvNLknjFwwjP0MDkpcHep9g",
       "slide_id": ""
     },
     "1. Fundamentals::0.36 Beyond TCP in Data Centres: DCTCP, Homa and RDMA": {
       "tab": "1. Fundamentals",
       "row": 55,
       "title": "0.36 Beyond TCP in Data Centres: DCTCP, Homa and RDMA",
-      "doc_id": "",
+      "doc_id": "1YN4z7rRxRavxziz1EMtsHK9p-wJ5L2u5HbJ0kbSWGEM",
       "slide_id": ""
     },
     "1. Fundamentals::0.37 Network Automation, Observability and Capacity Planning": {
       "tab": "1. Fundamentals",
       "row": 56,
       "title": "0.37 Network Automation, Observability and Capacity Planning",
-      "doc_id": "",
+      "doc_id": "1qphNAaiPBJ12dQWbeyihrYkbMEYutO5nbhkcZRtyst0",
       "slide_id": ""
     },
     "1. Fundamentals::0.38 Capstone: What Happens When You Click a Link": {
       "tab": "1. Fundamentals",
       "row": 57,
       "title": "0.38 Capstone: What Happens When You Click a Link",
-      "doc_id": "",
+      "doc_id": "18SRMSfK_9DGjI8HVml73kdDswkx0byQjw8XY-alOjts",
       "slide_id": ""
     },
     "1. Fundamentals::0.0 API - Overview": {
       "tab": "1. Fundamentals",
       "row": 58,
       "title": "0.0 API - Overview",
-      "doc_id": "",
+      "doc_id": "1NrS0ZWeRtBGtZZlkju5IhkX0YF-_dIvE30GNH6sgLiA",
       "slide_id": ""
     },
     "1. Fundamentals::API Overview & Communication Patterns (Core Mental Model, Patterns & Transport)": {
       "tab": "1. Fundamentals",
       "row": 59,
       "title": "API Overview & Communication Patterns (Core Mental Model, Patterns & Transport)",
-      "doc_id": "",
+      "doc_id": "1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0",
       "slide_id": ""
     },
     "1. Fundamentals::API Paradigms & Protocol Selection": {
@@ -419,14 +419,14 @@
       "tab": "1. Fundamentals",
       "row": 61,
       "title": "Rest API",
-      "doc_id": "",
+      "doc_id": "1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0",
       "slide_id": ""
     },
     "1. Fundamentals::How to design api": {
       "tab": "1. Fundamentals",
       "row": 62,
       "title": "How to design api",
-      "doc_id": "",
+      "doc_id": "1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0",
       "slide_id": ""
     },
     "1. Fundamentals::Edge Infrastructure, Gateway & Resiliency": {
@@ -440,7 +440,7 @@
       "tab": "1. Fundamentals",
       "row": 64,
       "title": "Security, Governance & Observability",
-      "doc_id": "",
+      "doc_id": "1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0",
       "slide_id": ""
     },
     "1. Fundamentals::0.6 Cookies, Cookie Attributes (HttpOnly, Secure, SameSite) & Session vs. Persistent Cookies": {
@@ -475,399 +475,399 @@
       "tab": "1. Fundamentals",
       "row": 69,
       "title": "0.0 Backend Communication Design Patterns - Overview",
-      "doc_id": "",
+      "doc_id": "1QRIBhPubRxBDf1e40OAnn9p3TwiFrgeK5xqNhVn6_8I",
       "slide_id": ""
     },
     "1. Fundamentals::0.1 Request–Response Pattern (Anatomy & Mechanics)": {
       "tab": "1. Fundamentals",
       "row": 70,
       "title": "0.1 Request–Response Pattern (Anatomy & Mechanics)",
-      "doc_id": "",
+      "doc_id": "1tqwqFk6mdp-rYYOSMi4-n6AE7VeWebCbgaIb-2zj1EU",
       "slide_id": ""
     },
     "1. Fundamentals::0.2 Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget)": {
       "tab": "1. Fundamentals",
       "row": 71,
       "title": "0.2 Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget)",
-      "doc_id": "",
+      "doc_id": "1hgxDzwrdnfEJuZJlY24ONeNvsZqQlOUSyiA3hdsRyFM",
       "slide_id": ""
     },
     "1. Fundamentals::0.3 Short Polling vs. Long Polling (The Hanging GET)": {
       "tab": "1. Fundamentals",
       "row": 72,
       "title": "0.3 Short Polling vs. Long Polling (The Hanging GET)",
-      "doc_id": "",
+      "doc_id": "11M3GDNltqItJx06nq3J-eJVajQBxWc_yaOAy4SyIBOM",
       "slide_id": ""
     },
     "1. Fundamentals::0.4 Push & WebSockets (Full-Duplex Bidirectional Streams)": {
       "tab": "1. Fundamentals",
       "row": 73,
       "title": "0.4 Push & WebSockets (Full-Duplex Bidirectional Streams)",
-      "doc_id": "",
+      "doc_id": "1OpFmbltiU-rnxSD3upQw8MhX2dqZ9VN3p9yD6T5uHLA",
       "slide_id": ""
     },
     "1. Fundamentals::0.5 Server-Sent Events (SSE — Unidirectional HTTP Push)": {
       "tab": "1. Fundamentals",
       "row": 74,
       "title": "0.5 Server-Sent Events (SSE — Unidirectional HTTP Push)",
-      "doc_id": "",
+      "doc_id": "1FweeDgXRMkIxsKLuojJmbRGV7Rzno6Xqd22paN33zkE",
       "slide_id": ""
     },
     "1. Fundamentals::0.6 Webhooks (Reverse APIs & Outbound Event Callbacks)": {
       "tab": "1. Fundamentals",
       "row": 75,
       "title": "0.6 Webhooks (Reverse APIs & Outbound Event Callbacks)",
-      "doc_id": "",
+      "doc_id": "12W9cOwPHvq9a-XyYMm0ywNQ_Sb9aDZAAhObTMVc38oY",
       "slide_id": ""
     },
     "1. Fundamentals::0.7 Publish–Subscribe (Pub/Sub), Competing Consumers & Event Streaming": {
       "tab": "1. Fundamentals",
       "row": 76,
       "title": "0.7 Publish–Subscribe (Pub/Sub), Competing Consumers & Event Streaming",
-      "doc_id": "",
+      "doc_id": "1NDJVnkB5VruXbWfr2g1gyzNs9epfKEqPBJD_TAwNeuw",
       "slide_id": ""
     },
     "1. Fundamentals::0.8 Multiplexing vs. Demultiplexing (HTTP/2 & Connection Pooling)": {
       "tab": "1. Fundamentals",
       "row": 77,
       "title": "0.8 Multiplexing vs. Demultiplexing (HTTP/2 & Connection Pooling)",
-      "doc_id": "",
+      "doc_id": "1ZK5IMYMRyXyyrBQ99IYV7JxR6cbdBipE52OCuZwVpDU",
       "slide_id": ""
     },
     "1. Fundamentals::0.9 Stateful vs. Stateless Backends": {
       "tab": "1. Fundamentals",
       "row": 78,
       "title": "0.9 Stateful vs. Stateless Backends",
-      "doc_id": "",
+      "doc_id": "1p7mviAO2pZOzOwDgT7OIZZl4L5rbosAcZA4pKtGEKfU",
       "slide_id": ""
     },
     "1. Fundamentals::0.10 Sidecar Pattern (Decoupled Infrastructure Proxy)": {
       "tab": "1. Fundamentals",
       "row": 79,
       "title": "0.10 Sidecar Pattern (Decoupled Infrastructure Proxy)",
-      "doc_id": "",
+      "doc_id": "1mD2Vm0vd2SKwrwl6TtjS4R0XUUQcObnG_eAYX0zvyZg",
       "slide_id": ""
     },
     "1. Fundamentals::0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker)": {
       "tab": "1. Fundamentals",
       "row": 80,
       "title": "0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker)",
-      "doc_id": "",
+      "doc_id": "1Lm7ZOmEnsj_cs-yhB3v-5Q3J3GEHr3g76onmTmuOsno",
       "slide_id": ""
     },
     "1. Fundamentals::0.0 Database - Overview": {
       "tab": "1. Fundamentals",
       "row": 81,
       "title": "0.0 Database - Overview",
-      "doc_id": "",
+      "doc_id": "1jTUiBSlDKI_1WlcCwYsBa_hRqZfDBc6_0yQFfzU0mnI",
       "slide_id": ""
     },
     "1. Fundamentals::0.1 DBMS Foundations, Architecture, Schema, Data Types & OLTP vs. OLAP": {
       "tab": "1. Fundamentals",
       "row": 82,
       "title": "0.1 DBMS Foundations, Architecture, Schema, Data Types & OLTP vs. OLAP",
-      "doc_id": "",
+      "doc_id": "1ZnuaxU54zourIE5ENJtjgKDBkdYWxcheJvs0mg-QU80",
       "slide_id": ""
     },
     "1. Fundamentals::0.2 Data Modeling: Tabular vs. Dimensional & Warehousing": {
       "tab": "1. Fundamentals",
       "row": 83,
       "title": "0.2 Data Modeling: Tabular vs. Dimensional & Warehousing",
-      "doc_id": "",
+      "doc_id": "1OTfE1Xs1trO-gSya3ORkAMATtoMhod8EH9fYG-6yM2A",
       "slide_id": ""
     },
     "1. Fundamentals::0.3 ER & Enhanced ER (EER) Modeling": {
       "tab": "1. Fundamentals",
       "row": 84,
       "title": "0.3 ER & Enhanced ER (EER) Modeling",
-      "doc_id": "",
+      "doc_id": "1p_YKWBDAWykqm8xDTUx_ZPky6f7T5cnroWyZF14xOg8",
       "slide_id": ""
     },
     "1. Fundamentals::0.4 Relational Model, Keys, Integrity & ER-to-Relational Mapping": {
       "tab": "1. Fundamentals",
       "row": 85,
       "title": "0.4 Relational Model, Keys, Integrity & ER-to-Relational Mapping",
-      "doc_id": "",
+      "doc_id": "1cIqwwcS1rhYtHO3wbFaNf1Z645PNMvQWK79v72bCeXE",
       "slide_id": ""
     },
     "1. Fundamentals::0.5 Functional Dependencies & Normalization (1NF–5NF)": {
       "tab": "1. Fundamentals",
       "row": 86,
       "title": "0.5 Functional Dependencies & Normalization (1NF–5NF)",
-      "doc_id": "",
+      "doc_id": "1eJ9fqtXGJ5e_pJtrUc2OBVq9SDZM45FukYT3caAsHJg",
       "slide_id": ""
     },
     "1. Fundamentals::0.6 SQL Core: DDL, DML, DCL, TCL, DQL & Dialect Map": {
       "tab": "1. Fundamentals",
       "row": 87,
       "title": "0.6 SQL Core: DDL, DML, DCL, TCL, DQL & Dialect Map",
-      "doc_id": "",
+      "doc_id": "1pDgNXwFMumkttN-o0FT2MiNlVKXDrethWn1WhpMwpE4",
       "slide_id": ""
     },
     "1. Fundamentals::0.7 Querying Data: Execution Order, Filtering, Joins & Set Ops": {
       "tab": "1. Fundamentals",
       "row": 88,
       "title": "0.7 Querying Data: Execution Order, Filtering, Joins & Set Ops",
-      "doc_id": "",
+      "doc_id": "1qHEWG0MwK6X943aNX0PX4zGvuBVlUu81elijryIdv20",
       "slide_id": ""
     },
     "1. Fundamentals::0.8 SQL Functions, Window Functions & Conditional Logic": {
       "tab": "1. Fundamentals",
       "row": 89,
       "title": "0.8 SQL Functions, Window Functions & Conditional Logic",
-      "doc_id": "",
+      "doc_id": "1k1oZJ41UQEfA5LrXq-Clq_rNgdoUlpuzWo6rSkh_8Xk",
       "slide_id": ""
     },
     "1. Fundamentals::0.9 Subqueries, CTEs, Views, CTAS/Temp Tables, Procedures, Triggers & Cursors": {
       "tab": "1. Fundamentals",
       "row": 90,
       "title": "0.9 Subqueries, CTEs, Views, CTAS/Temp Tables, Procedures, Triggers & Cursors",
-      "doc_id": "",
+      "doc_id": "1msJyVHCJ_EVSM_Vk0W3jN4Mu5fD_7QdV79SJeSOEj8k",
       "slide_id": ""
     },
     "1. Fundamentals::0.10 Relational Algebra & Relational Calculus": {
       "tab": "1. Fundamentals",
       "row": 91,
       "title": "0.10 Relational Algebra & Relational Calculus",
-      "doc_id": "",
+      "doc_id": "1ywLufoZQxGLdMP7Imeg3jd79-fvpYeCmo8OuAqx0Z3s",
       "slide_id": ""
     },
     "1. Fundamentals::0.11 Database Internals: Disk Storage, 8KB Pages & Row vs. Column": {
       "tab": "1. Fundamentals",
       "row": 92,
       "title": "0.11 Database Internals: Disk Storage, 8KB Pages & Row vs. Column",
-      "doc_id": "",
+      "doc_id": "1PhJIAGQb_vxPt_3RUSOE20Y5EqBm8bqx-gYC3MtCJzQ",
       "slide_id": ""
     },
     "1. Fundamentals::0.12 Indexing, Hashing, B-Tree vs. B+Tree & Query Optimizer": {
       "tab": "1. Fundamentals",
       "row": 93,
       "title": "0.12 Indexing, Hashing, B-Tree vs. B+Tree & Query Optimizer",
-      "doc_id": "",
+      "doc_id": "1G4WCK5Bo8dLFXGL5q8JPLw65hGwqwGixTxDqsaAsS8s",
       "slide_id": ""
     },
     "1. Fundamentals::0.13 ACID Transactions, Concurrency Control & Isolation Levels": {
       "tab": "1. Fundamentals",
       "row": 94,
       "title": "0.13 ACID Transactions, Concurrency Control & Isolation Levels",
-      "doc_id": "",
-      "slide_id": ""
+      "doc_id": "1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI",
+      "slide_id": "1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs"
     },
     "1. Fundamentals::0.14 Recovery, WAL, Redo/Undo Logs, Checkpoints & ARIES": {
       "tab": "1. Fundamentals",
       "row": 95,
       "title": "0.14 Recovery, WAL, Redo/Undo Logs, Checkpoints & ARIES",
-      "doc_id": "",
+      "doc_id": "10kzGSKaGb8WgnXdYviREA2Kw2hiCVD9hpiVFpzm8YG4",
       "slide_id": ""
     },
     "1. Fundamentals::0.15 Database Engines: Postgres vs. MySQL & Process Architecture": {
       "tab": "1. Fundamentals",
       "row": 96,
       "title": "0.15 Database Engines: Postgres vs. MySQL & Process Architecture",
-      "doc_id": "",
+      "doc_id": "1ayyB2DAX2aQyB8p775GXDDrls9hW-zuOPSVdEuKxp0E",
       "slide_id": ""
     },
     "1. Fundamentals::0.16 Database Security & Homomorphic Encryption": {
       "tab": "1. Fundamentals",
       "row": 97,
       "title": "0.16 Database Security & Homomorphic Encryption",
-      "doc_id": "",
+      "doc_id": "1xkT7DuQF3YsDVxN3Dt0jXrL_0rzvptzEIMBRXJC9dEI",
       "slide_id": ""
     },
     "1. Fundamentals::0.17 Migrations, Seeding, ORMs & Practical SQL Lab": {
       "tab": "1. Fundamentals",
       "row": 98,
       "title": "0.17 Migrations, Seeding, ORMs & Practical SQL Lab",
-      "doc_id": "",
+      "doc_id": "15gs9FOrMU-xXSKeCx819-d1mm-AoO3d6mrvGHW89m84",
       "slide_id": ""
     },
     "1. Fundamentals::0.18 NoSQL Architecture & MongoDB Fundamentals": {
       "tab": "1. Fundamentals",
       "row": 99,
       "title": "0.18 NoSQL Architecture & MongoDB Fundamentals",
-      "doc_id": "",
+      "doc_id": "1i0vvucFk1OE8lCVRaAIme0dr0okP-TII0omgVQLRR2g",
       "slide_id": ""
     },
     "1. Fundamentals::0.19 Connection Pooling, Read-Write Splitting & Query Caching": {
       "tab": "1. Fundamentals",
       "row": 100,
       "title": "0.19 Connection Pooling, Read-Write Splitting & Query Caching",
-      "doc_id": "",
+      "doc_id": "1zr8VyDcMsj3o0EK6hfyTOZVZnJa6dYXGi4OkHnz-f1Q",
       "slide_id": ""
     },
     "1. Fundamentals::0.20 High-Throughput Writes, Bulk Ops, Bloat (VACUUM) & Retention": {
       "tab": "1. Fundamentals",
       "row": 101,
       "title": "0.20 High-Throughput Writes, Bulk Ops, Bloat (VACUUM) & Retention",
-      "doc_id": "",
+      "doc_id": "1ZWABwGvH1W0ob1n4ignIiQ2ID-S5dCApj_XvaTL3XU0",
       "slide_id": ""
     },
     "1. Fundamentals::0.21 Table Partitioning, Scaling Ladder & Safe Online Changes": {
       "tab": "1. Fundamentals",
       "row": 102,
       "title": "0.21 Table Partitioning, Scaling Ladder & Safe Online Changes",
-      "doc_id": "",
+      "doc_id": "1_bCr6q8FABw-F6WKIulyPQWeoYULDVCdO0zsOK2U9vc",
       "slide_id": ""
     },
     "1. Fundamentals::0.22 NewSQL, Cloud-Native Disaggregated Storage & DB Observability": {
       "tab": "1. Fundamentals",
       "row": 103,
       "title": "0.22 NewSQL, Cloud-Native Disaggregated Storage & DB Observability",
-      "doc_id": "",
+      "doc_id": "1fyoDFMRCsPJiQQdgmgqHyFQT4T_FwRdW72f-emleq4s",
       "slide_id": ""
     },
     "1. Fundamentals::0.0 Security and IAM - Overview": {
       "tab": "1. Fundamentals",
       "row": 104,
       "title": "0.0 Security and IAM - Overview",
-      "doc_id": "",
+      "doc_id": "18a-cHuwQOf_36V9vtx3LJ0xIgQLAKj12Q5wV5dECGyg",
       "slide_id": ""
     },
     "1. Fundamentals::0.1 Authentication, Authorization & IAM": {
       "tab": "1. Fundamentals",
       "row": 105,
       "title": "0.1 Authentication, Authorization & IAM",
-      "doc_id": "",
+      "doc_id": "1VXGqTgVZV6illasdMG_l1jk0crKA1AeoCNWSYF60h4E",
       "slide_id": ""
     },
     "1. Fundamentals::1.1 IAM basics": {
       "tab": "1. Fundamentals",
       "row": 106,
       "title": "1.1 IAM basics",
-      "doc_id": "",
+      "doc_id": "1VXGqTgVZV6illasdMG_l1jk0crKA1AeoCNWSYF60h4E",
       "slide_id": ""
     },
     "1. Fundamentals::1.2 IdP, PEP and PDP": {
       "tab": "1. Fundamentals",
       "row": 107,
       "title": "1.2 IdP, PEP and PDP",
-      "doc_id": "",
+      "doc_id": "1VXGqTgVZV6illasdMG_l1jk0crKA1AeoCNWSYF60h4E",
       "slide_id": ""
     },
     "1. Fundamentals::1.3 Workforce, Customer and Workload IAM": {
       "tab": "1. Fundamentals",
       "row": 108,
       "title": "1.3 Workforce, Customer and Workload IAM",
-      "doc_id": "",
+      "doc_id": "1VXGqTgVZV6illasdMG_l1jk0crKA1AeoCNWSYF60h4E",
       "slide_id": ""
     },
     "1. Fundamentals::2.1 Identity proofing": {
       "tab": "1. Fundamentals",
       "row": 109,
       "title": "2.1 Identity proofing",
-      "doc_id": "",
+      "doc_id": "1VXGqTgVZV6illasdMG_l1jk0crKA1AeoCNWSYF60h4E",
       "slide_id": ""
     },
     "1. Fundamentals::2.2 Identification, authentication and authorization": {
       "tab": "1. Fundamentals",
       "row": 110,
       "title": "2.2 Identification, authentication and authorization",
-      "doc_id": "",
+      "doc_id": "1VXGqTgVZV6illasdMG_l1jk0crKA1AeoCNWSYF60h4E",
       "slide_id": ""
     },
     "1. Fundamentals::2.3 The authentication factors": {
       "tab": "1. Fundamentals",
       "row": 111,
       "title": "2.3 The authentication factors",
-      "doc_id": "",
+      "doc_id": "1VXGqTgVZV6illasdMG_l1jk0crKA1AeoCNWSYF60h4E",
       "slide_id": ""
     },
     "1. Fundamentals::2.4 Password storage": {
       "tab": "1. Fundamentals",
       "row": 112,
       "title": "2.4 Password storage",
-      "doc_id": "",
+      "doc_id": "1VXGqTgVZV6illasdMG_l1jk0crKA1AeoCNWSYF60h4E",
       "slide_id": ""
     },
     "1. Fundamentals::2.5 Password policy and NIST 800-63B": {
       "tab": "1. Fundamentals",
       "row": 113,
       "title": "2.5 Password policy and NIST 800-63B",
-      "doc_id": "",
+      "doc_id": "1VXGqTgVZV6illasdMG_l1jk0crKA1AeoCNWSYF60h4E",
       "slide_id": ""
     },
     "1. Fundamentals::2.6 Multi-factor authentication (MFA)": {
       "tab": "1. Fundamentals",
       "row": 114,
       "title": "2.6 Multi-factor authentication (MFA)",
-      "doc_id": "",
+      "doc_id": "1VXGqTgVZV6illasdMG_l1jk0crKA1AeoCNWSYF60h4E",
       "slide_id": ""
     },
     "1. Fundamentals::2.7 Passkeys (WebAuthn and FIDO2)": {
       "tab": "1. Fundamentals",
       "row": 115,
       "title": "2.7 Passkeys (WebAuthn and FIDO2)",
-      "doc_id": "",
+      "doc_id": "1VXGqTgVZV6illasdMG_l1jk0crKA1AeoCNWSYF60h4E",
       "slide_id": ""
     },
     "1. Fundamentals::2.8 Account recovery": {
       "tab": "1. Fundamentals",
       "row": 116,
       "title": "2.8 Account recovery",
-      "doc_id": "",
+      "doc_id": "1VXGqTgVZV6illasdMG_l1jk0crKA1AeoCNWSYF60h4E",
       "slide_id": ""
     },
     "1. Fundamentals::2.9 OS, SSH, Kerberos and database authentication": {
       "tab": "1. Fundamentals",
       "row": 117,
       "title": "2.9 OS, SSH, Kerberos and database authentication",
-      "doc_id": "",
+      "doc_id": "1VXGqTgVZV6illasdMG_l1jk0crKA1AeoCNWSYF60h4E",
       "slide_id": ""
     },
     "1. Fundamentals::2.10 Mutual TLS (mTLS)": {
       "tab": "1. Fundamentals",
       "row": 118,
       "title": "2.10 Mutual TLS (mTLS)",
-      "doc_id": "",
+      "doc_id": "1VXGqTgVZV6illasdMG_l1jk0crKA1AeoCNWSYF60h4E",
       "slide_id": ""
     },
     "1. Fundamentals::3. Sessions and tokens (Stateful, JWT, PASETO, Phantom Tokens, API Keys, HMAC)": {
       "tab": "1. Fundamentals",
       "row": 119,
       "title": "3. Sessions and tokens (Stateful, JWT, PASETO, Phantom Tokens, API Keys, HMAC)",
-      "doc_id": "",
+      "doc_id": "1VXGqTgVZV6illasdMG_l1jk0crKA1AeoCNWSYF60h4E",
       "slide_id": ""
     },
     "1. Fundamentals::4. Federation and single sign-on (OAuth 2.0/2.1, PKCE, OIDC, SAML 2.0, SCIM 2.0)": {
       "tab": "1. Fundamentals",
       "row": 120,
       "title": "4. Federation and single sign-on (OAuth 2.0/2.1, PKCE, OIDC, SAML 2.0, SCIM 2.0)",
-      "doc_id": "",
+      "doc_id": "1VXGqTgVZV6illasdMG_l1jk0crKA1AeoCNWSYF60h4E",
       "slide_id": ""
     },
     "1. Fundamentals::5. Authorization (ACL, RBAC, ABAC, ReBAC/Zanzibar, OPA/Cedar, Postgres RLS)": {
       "tab": "1. Fundamentals",
       "row": 121,
       "title": "5. Authorization (ACL, RBAC, ABAC, ReBAC/Zanzibar, OPA/Cedar, Postgres RLS)",
-      "doc_id": "",
+      "doc_id": "1VXGqTgVZV6illasdMG_l1jk0crKA1AeoCNWSYF60h4E",
       "slide_id": ""
     },
     "1. Fundamentals::6. Cryptography and secrets (Envelope Encryption, KMS/HSM, Vault, SPIFFE/SPIRE)": {
       "tab": "1. Fundamentals",
       "row": 122,
       "title": "6. Cryptography and secrets (Envelope Encryption, KMS/HSM, Vault, SPIFFE/SPIRE)",
-      "doc_id": "",
+      "doc_id": "1VXGqTgVZV6illasdMG_l1jk0crKA1AeoCNWSYF60h4E",
       "slide_id": ""
     },
     "1. Fundamentals::7. Web and API attack defenses": {
       "tab": "1. Fundamentals",
       "row": 123,
       "title": "7. Web and API attack defenses",
-      "doc_id": "",
+      "doc_id": "1VXGqTgVZV6illasdMG_l1jk0crKA1AeoCNWSYF60h4E",
       "slide_id": ""
     },
     "1. Fundamentals::8. Cloud and infrastructure IAM": {
       "tab": "1. Fundamentals",
       "row": 124,
       "title": "8. Cloud and infrastructure IAM",
-      "doc_id": "",
+      "doc_id": "1VXGqTgVZV6illasdMG_l1jk0crKA1AeoCNWSYF60h4E",
       "slide_id": ""
     },
     "1. Fundamentals::9. Governance, detection and response": {
       "tab": "1. Fundamentals",
       "row": 125,
       "title": "9. Governance, detection and response",
-      "doc_id": "",
+      "doc_id": "1VXGqTgVZV6illasdMG_l1jk0crKA1AeoCNWSYF60h4E",
       "slide_id": ""
     },
     "1. Fundamentals::0.1 Security Principles: CIA Triad, Least Privilege, Defense in Depth & Secure by Design": {
@@ -972,154 +972,154 @@
       "tab": "1. Fundamentals",
       "row": 140,
       "title": "0.0 Software Architecture & Principles - Overview",
-      "doc_id": "",
+      "doc_id": "1XrMioKJ1TpE71mQS-RQaEuKuEi1XGo6uXAir5GQxRQ8",
       "slide_id": ""
     },
     "1. Fundamentals::1. Architecture Styles": {
       "tab": "1. Fundamentals",
       "row": 141,
       "title": "1. Architecture Styles",
-      "doc_id": "",
+      "doc_id": "1Iv3bC7F_fAeaFgfPEOX4ZVgyrtI3-2DNI9uq1A6ZtO8",
       "slide_id": ""
     },
     "1. Fundamentals::Monolithic Architecture": {
       "tab": "1. Fundamentals",
       "row": 142,
       "title": "Monolithic Architecture",
-      "doc_id": "",
+      "doc_id": "1Iv3bC7F_fAeaFgfPEOX4ZVgyrtI3-2DNI9uq1A6ZtO8",
       "slide_id": ""
     },
     "1. Fundamentals::Layered / 3-Tier Architecture": {
       "tab": "1. Fundamentals",
       "row": 143,
       "title": "Layered / 3-Tier Architecture",
-      "doc_id": "",
+      "doc_id": "1Iv3bC7F_fAeaFgfPEOX4ZVgyrtI3-2DNI9uq1A6ZtO8",
       "slide_id": ""
     },
     "1. Fundamentals::Microservices Architecture": {
       "tab": "1. Fundamentals",
       "row": 144,
       "title": "Microservices Architecture",
-      "doc_id": "",
+      "doc_id": "1Iv3bC7F_fAeaFgfPEOX4ZVgyrtI3-2DNI9uq1A6ZtO8",
       "slide_id": ""
     },
     "1. Fundamentals::Event-Driven Architecture (EDA)": {
       "tab": "1. Fundamentals",
       "row": 145,
       "title": "Event-Driven Architecture (EDA)",
-      "doc_id": "",
+      "doc_id": "1Iv3bC7F_fAeaFgfPEOX4ZVgyrtI3-2DNI9uq1A6ZtO8",
       "slide_id": ""
     },
     "1. Fundamentals::Space-Based Architecture": {
       "tab": "1. Fundamentals",
       "row": 146,
       "title": "Space-Based Architecture",
-      "doc_id": "",
+      "doc_id": "1Iv3bC7F_fAeaFgfPEOX4ZVgyrtI3-2DNI9uq1A6ZtO8",
       "slide_id": ""
     },
     "1. Fundamentals::Service-Based Architecture": {
       "tab": "1. Fundamentals",
       "row": 147,
       "title": "Service-Based Architecture",
-      "doc_id": "",
+      "doc_id": "1Iv3bC7F_fAeaFgfPEOX4ZVgyrtI3-2DNI9uq1A6ZtO8",
       "slide_id": ""
     },
     "1. Fundamentals::Modular Monolith": {
       "tab": "1. Fundamentals",
       "row": 148,
       "title": "Modular Monolith",
-      "doc_id": "",
+      "doc_id": "1Iv3bC7F_fAeaFgfPEOX4ZVgyrtI3-2DNI9uq1A6ZtO8",
       "slide_id": ""
     },
     "1. Fundamentals::2. Architecture Patterns": {
       "tab": "1. Fundamentals",
       "row": 149,
       "title": "2. Architecture Patterns",
-      "doc_id": "",
+      "doc_id": "1Iv3bC7F_fAeaFgfPEOX4ZVgyrtI3-2DNI9uq1A6ZtO8",
       "slide_id": ""
     },
     "1. Fundamentals::3. Architecture Modeling": {
       "tab": "1. Fundamentals",
       "row": 150,
       "title": "3. Architecture Modeling",
-      "doc_id": "",
+      "doc_id": "1Iv3bC7F_fAeaFgfPEOX4ZVgyrtI3-2DNI9uq1A6ZtO8",
       "slide_id": ""
     },
     "1. Fundamentals::a. Separation of concerns": {
       "tab": "1. Fundamentals",
       "row": 151,
       "title": "a. Separation of concerns",
-      "doc_id": "",
+      "doc_id": "1wGZ5hVUlV5qhUde0p8dzkxc1EFZM0KqWG36YCzG0788",
       "slide_id": ""
     },
     "1. Fundamentals::b. Coupling and Cohesion": {
       "tab": "1. Fundamentals",
       "row": 152,
       "title": "b. Coupling and Cohesion",
-      "doc_id": "",
+      "doc_id": "1wGZ5hVUlV5qhUde0p8dzkxc1EFZM0KqWG36YCzG0788",
       "slide_id": ""
     },
     "1. Fundamentals::0.0 System Requirements - Overview": {
       "tab": "1. Fundamentals",
       "row": 154,
       "title": "0.0 System Requirements - Overview",
-      "doc_id": "",
+      "doc_id": "1yUYW3pSAgLo-xfznukvzoR709BaP4DK6Jk2dWbZoeF8",
       "slide_id": ""
     },
     "1. Fundamentals::0.1 Requirements Elicitation, Scope & Stakeholder Discovery": {
       "tab": "1. Fundamentals",
       "row": 155,
       "title": "0.1 Requirements Elicitation, Scope & Stakeholder Discovery",
-      "doc_id": "",
+      "doc_id": "1Z6bg6uPtHzjXyCf9cc9DNtfviL8Dve00X8hIePHhVgY",
       "slide_id": ""
     },
     "1. Fundamentals::0.2 Functional Requirements (FR), User Stories & Acceptance Criteria (Gherkin)": {
       "tab": "1. Fundamentals",
       "row": 156,
       "title": "0.2 Functional Requirements (FR), User Stories & Acceptance Criteria (Gherkin)",
-      "doc_id": "",
+      "doc_id": "19X69rzWcqJnRnQB1rRwpjcqqZgK4XF8e-e_MrrU7QtU",
       "slide_id": ""
     },
     "1. Fundamentals::0.3 Non-Functional Requirements (NFR), Durability, Compliance & Constraints": {
       "tab": "1. Fundamentals",
       "row": 157,
       "title": "0.3 Non-Functional Requirements (NFR), Durability, Compliance & Constraints",
-      "doc_id": "",
+      "doc_id": "1K1SYUIYhTvZaqE5jHc6LBiHDSpsNpM003fRS3UMH5Ow",
       "slide_id": ""
     },
     "1. Fundamentals::0.4 HLD vs. LLD Requirements & Production Template": {
       "tab": "1. Fundamentals",
       "row": 158,
       "title": "0.4 HLD vs. LLD Requirements & Production Template",
-      "doc_id": "",
+      "doc_id": "1yDgM10WH1ByYB6cbjAYdBsqhxqx4xyiVX6kRTqjAoOg",
       "slide_id": ""
     },
     "1. Fundamentals::0.5 Product & Engineering Docs: BRD, PRD, SRS, RFCs & ADRs": {
       "tab": "1. Fundamentals",
       "row": 159,
       "title": "0.5 Product & Engineering Docs: BRD, PRD, SRS, RFCs & ADRs",
-      "doc_id": "",
+      "doc_id": "1DBhjG0eNUF7lx9lujh7EhA7WOlVTqZhjAZ8POa32Tf4",
       "slide_id": ""
     },
     "1. Fundamentals::0.6 Visualizing Requirements (UML/C4) & Traceability (RTM)": {
       "tab": "1. Fundamentals",
       "row": 160,
       "title": "0.6 Visualizing Requirements (UML/C4) & Traceability (RTM)",
-      "doc_id": "",
+      "doc_id": "146tSoXTFf9We_2xfPBiaPQeXiq1cSw5anQ48aSgmlUk",
       "slide_id": ""
     },
     "1. Fundamentals::0.7 Technology Stack Selection": {
       "tab": "1. Fundamentals",
       "row": 161,
       "title": "0.7 Technology Stack Selection",
-      "doc_id": "",
+      "doc_id": "1324TP0Ddn97tmI4bvRkkXQOVGVI_pyx5VhkEG6lpgR0",
       "slide_id": ""
     },
     "1. Fundamentals::0.0 Frameworks, Frontend & Tech Stack - Overview": {
       "tab": "1. Fundamentals",
       "row": 162,
       "title": "0.0 Frameworks, Frontend & Tech Stack - Overview",
-      "doc_id": "",
+      "doc_id": "1ucxhmKQjyQIve7-09H7640NMla8CCBydbFL_VhYggnI",
       "slide_id": ""
     },
     "1. Fundamentals::0.1b Sync vs. Async Application Servers (Gunicorn vs. Uvicorn & Hybrid Workers)": {
@@ -1133,42 +1133,42 @@
       "tab": "1. Fundamentals",
       "row": 166,
       "title": "0.1 Design Tokens & Visual Primitives (Taxonomy, WCAG Contrast, Style Dictionary, CSS Vars)",
-      "doc_id": "",
+      "doc_id": "1sPeRsoNnr1bgwZJoFd5amaG9xxtD6uGcMpfXmQtXEuE",
       "slide_id": ""
     },
     "1. Fundamentals::0.2 Component Architecture & Composition (Atomic Design, Props API, Headless, Compound)": {
       "tab": "1. Fundamentals",
       "row": 167,
       "title": "0.2 Component Architecture & Composition (Atomic Design, Props API, Headless, Compound)",
-      "doc_id": "",
+      "doc_id": "1sPeRsoNnr1bgwZJoFd5amaG9xxtD6uGcMpfXmQtXEuE",
       "slide_id": ""
     },
     "1. Fundamentals::0.3 State Management & Data Flow (Local, Global Client & Server State / TanStack Query)": {
       "tab": "1. Fundamentals",
       "row": 168,
       "title": "0.3 State Management & Data Flow (Local, Global Client & Server State / TanStack Query)",
-      "doc_id": "",
+      "doc_id": "1sPeRsoNnr1bgwZJoFd5amaG9xxtD6uGcMpfXmQtXEuE",
       "slide_id": ""
     },
     "1. Fundamentals::0.4 Accessibility (a11y) & Usability Engineering (WCAG 2.1/2.2, ARIA, Focus, Screen Readers)": {
       "tab": "1. Fundamentals",
       "row": 169,
       "title": "0.4 Accessibility (a11y) & Usability Engineering (WCAG 2.1/2.2, ARIA, Focus, Screen Readers)",
-      "doc_id": "",
+      "doc_id": "1sPeRsoNnr1bgwZJoFd5amaG9xxtD6uGcMpfXmQtXEuE",
       "slide_id": ""
     },
     "1. Fundamentals::0.5 Packaging, Governance & Tooling (Storybook, Chromatic, Turborepo, Bundling, SemVer)": {
       "tab": "1. Fundamentals",
       "row": 170,
       "title": "0.5 Packaging, Governance & Tooling (Storybook, Chromatic, Turborepo, Bundling, SemVer)",
-      "doc_id": "",
+      "doc_id": "1sPeRsoNnr1bgwZJoFd5amaG9xxtD6uGcMpfXmQtXEuE",
       "slide_id": ""
     },
     "1. Fundamentals::0.0 Testing - Overview": {
       "tab": "1. Fundamentals",
       "row": 171,
       "title": "0.0 Testing - Overview",
-      "doc_id": "",
+      "doc_id": "1EC0wLvEJDLHOle2Bo7ym5YabZhhDr5-Ym_CTrXd2wkM",
       "slide_id": ""
     },
     "1. Fundamentals::0.1 Testing Pyramid, Test Doubles & Unit Testing": {
@@ -1238,98 +1238,98 @@
       "tab": "1. Fundamentals",
       "row": 181,
       "title": "0.0 SDLC - Overview",
-      "doc_id": "",
+      "doc_id": "1XK1B1C8gFdIK9MLVp8hO35523nPlDh-7tGSowBEGmL8",
       "slide_id": ""
     },
     "1. Fundamentals::0.1 SDLC Overview & Core Phases": {
       "tab": "1. Fundamentals",
       "row": 182,
       "title": "0.1 SDLC Overview & Core Phases",
-      "doc_id": "",
+      "doc_id": "1XK1B1C8gFdIK9MLVp8hO35523nPlDh-7tGSowBEGmL8",
       "slide_id": ""
     },
     "1. Fundamentals::0.2 SDLC Models & Methodologies (Waterfall, Agile, Scrum, Kanban, DevOps)": {
       "tab": "1. Fundamentals",
       "row": 183,
       "title": "0.2 SDLC Models & Methodologies (Waterfall, Agile, Scrum, Kanban, DevOps)",
-      "doc_id": "",
+      "doc_id": "1XK1B1C8gFdIK9MLVp8hO35523nPlDh-7tGSowBEGmL8",
       "slide_id": ""
     },
     "1. Fundamentals::0.0 CI/CD & Deployment - Overview": {
       "tab": "1. Fundamentals",
       "row": 184,
       "title": "0.0 CI/CD & Deployment - Overview",
-      "doc_id": "",
+      "doc_id": "1WkfDTwRrOznKPdpYIyuPozaSOr7Jdt-ASE2K0ZXESR4",
       "slide_id": ""
     },
     "1. Fundamentals::0.1 Version Control, Git Workflows & Code Review": {
       "tab": "1. Fundamentals",
       "row": 185,
       "title": "0.1 Version Control, Git Workflows & Code Review",
-      "doc_id": "",
+      "doc_id": "11sDS2l1ZWSMDvAWpRo9xjg5MqK-TM4ShWJmdCaZHfbA",
       "slide_id": ""
     },
     "1. Fundamentals::0.2 CI Pipelines & Build Automation": {
       "tab": "1. Fundamentals",
       "row": 186,
       "title": "0.2 CI Pipelines & Build Automation",
-      "doc_id": "",
+      "doc_id": "1x5kv3UcMYdJOK9uhvP-yknV6BTLjaWaNYJICKWmZoLA",
       "slide_id": ""
     },
     "1. Fundamentals::0.3 CD & Deployment Strategies": {
       "tab": "1. Fundamentals",
       "row": 187,
       "title": "0.3 CD & Deployment Strategies",
-      "doc_id": "",
+      "doc_id": "1CmmN_dR3V0C9nINCEziAe3SXMJir8QIZEarbyrqeohA",
       "slide_id": ""
     },
     "1. Fundamentals::0.4 Environments, Config & Release Governance": {
       "tab": "1. Fundamentals",
       "row": 188,
       "title": "0.4 Environments, Config & Release Governance",
-      "doc_id": "",
+      "doc_id": "1lJj_pUHLQPkJPBMB7M13FrkK9ZYBY_-jpkHzguyQewg",
       "slide_id": ""
     },
     "1. Fundamentals::0.0 DevOps & SRE - Overview": {
       "tab": "1. Fundamentals",
       "row": 189,
       "title": "0.0 DevOps & SRE - Overview",
-      "doc_id": "",
+      "doc_id": "1MEGXO9gh20BgcF_6vlXitxiVbo51yk1Ew3HkvqCr8qE",
       "slide_id": ""
     },
     "1. Fundamentals::0.1 DevOps Foundations, Linux & Automation Scripting": {
       "tab": "1. Fundamentals",
       "row": 190,
       "title": "0.1 DevOps Foundations, Linux & Automation Scripting",
-      "doc_id": "",
+      "doc_id": "124OQ8VRcm1fZm3t_XC2ls720suQYsuKwYoHWfqrXYfI",
       "slide_id": ""
     },
     "1. Fundamentals::0.2 Infrastructure as Code & Configuration Management": {
       "tab": "1. Fundamentals",
       "row": 191,
       "title": "0.2 Infrastructure as Code & Configuration Management",
-      "doc_id": "",
+      "doc_id": "1Enrhg2sYvckpHJg5XO9pMjQ2cstTAEbTaMfhiRH97xU",
       "slide_id": ""
     },
     "1. Fundamentals::0.3 DevSecOps, Secrets & Supply Chain Security": {
       "tab": "1. Fundamentals",
       "row": 192,
       "title": "0.3 DevSecOps, Secrets & Supply Chain Security",
-      "doc_id": "",
+      "doc_id": "1iXFsp-a_a2Ja_6NOsgGYU0brWuIOmpmnhbb7-yCQ2qk",
       "slide_id": ""
     },
     "1. Fundamentals::0.4 Observability, Monitoring, Incidents & Postmortems": {
       "tab": "1. Fundamentals",
       "row": 193,
       "title": "0.4 Observability, Monitoring, Incidents & Postmortems",
-      "doc_id": "",
+      "doc_id": "1ONoW8NJJ14jrlZXV2K9xq3CIDFm5ucc_7WqzX2kUL4s",
       "slide_id": ""
     },
     "1. Fundamentals::0.0 Cloud Computing - Overview": {
       "tab": "1. Fundamentals",
       "row": 194,
       "title": "0.0 Cloud Computing - Overview",
-      "doc_id": "",
+      "doc_id": "1MtjaUkBRzzyHvypGchm-SQ9MtaR54cjkPSEi7w7RLNk",
       "slide_id": ""
     },
     "1. Fundamentals::0.1 Linux for Backend Engineers": {
@@ -1434,7 +1434,7 @@
       "tab": "1. Fundamentals",
       "row": 209,
       "title": "0.5 Domain, DNS & Web Hosting",
-      "doc_id": "",
+      "doc_id": "1rSOY_vtRbSOjVbNGc13C1Ry_IIlnHnGY4VXMNAP5k_4",
       "slide_id": ""
     },
     "1. Fundamentals::0.1 Docker in Practice": {
@@ -1588,21 +1588,21 @@
       "tab": "2. HLD",
       "row": 4,
       "title": "9-Pillar HLD Roadmap & Relationship Map",
-      "doc_id": "",
+      "doc_id": "1dRZWx-1mmDmLb41epL-5bw4kcMsxQrO3ygBW9XFmUkY",
       "slide_id": ""
     },
     "2. HLD::1.1 What is a Distributed System?": {
       "tab": "2. HLD",
       "row": 5,
       "title": "1.1 What is a Distributed System?",
-      "doc_id": "",
+      "doc_id": "13yKwPuHzpZCtNE44GWI5FB91VV5ZMwPoXqle1Uk3NAg",
       "slide_id": ""
     },
     "2. HLD::1.2 Vertical vs. Horizontal Scaling (Amdahl's & USL)": {
       "tab": "2. HLD",
       "row": 6,
       "title": "1.2 Vertical vs. Horizontal Scaling (Amdahl's & USL)",
-      "doc_id": "",
+      "doc_id": "13yKwPuHzpZCtNE44GWI5FB91VV5ZMwPoXqle1Uk3NAg",
       "slide_id": ""
     },
     "2. HLD::1.3 Latency, Throughput & Tail Latency (p50/p95/p99)": {
@@ -1630,7 +1630,7 @@
       "tab": "2. HLD",
       "row": 10,
       "title": "1.6 CAP & PACELC Theorems",
-      "doc_id": "",
+      "doc_id": "13yKwPuHzpZCtNE44GWI5FB91VV5ZMwPoXqle1Uk3NAg",
       "slide_id": ""
     },
     "2. HLD::1.7 Consistency Models (Strong, Causal, Eventual)": {
@@ -1735,21 +1735,21 @@
       "tab": "2. HLD",
       "row": 25,
       "title": "2.2 CDNs & Edge Caching (PoPs, Origin Shield, DSA, Edge Workers)",
-      "doc_id": "",
+      "doc_id": "1Ncf3b6nYGeX8wxGvKFW2bzSJXlT5BRmRpwaEfIqfocQ",
       "slide_id": ""
     },
     "2. HLD::2.3 Layer 4 vs. Layer 7 Load Balancing & DSR": {
       "tab": "2. HLD",
       "row": 26,
       "title": "2.3 Layer 4 vs. Layer 7 Load Balancing & DSR",
-      "doc_id": "",
+      "doc_id": "1Ncf3b6nYGeX8wxGvKFW2bzSJXlT5BRmRpwaEfIqfocQ",
       "slide_id": ""
     },
     "2. HLD::2.4 Load-Balancing Algorithms & Consistent Hashing": {
       "tab": "2. HLD",
       "row": 27,
       "title": "2.4 Load-Balancing Algorithms & Consistent Hashing",
-      "doc_id": "",
+      "doc_id": "1Ncf3b6nYGeX8wxGvKFW2bzSJXlT5BRmRpwaEfIqfocQ",
       "slide_id": ""
     },
     "2. HLD::2.5 High Availability, Health Checks & Failover": {
@@ -1770,7 +1770,7 @@
       "tab": "2. HLD",
       "row": 30,
       "title": "2.7 Distributed Rate Limiting & Load Shedding",
-      "doc_id": "",
+      "doc_id": "1Ncf3b6nYGeX8wxGvKFW2bzSJXlT5BRmRpwaEfIqfocQ",
       "slide_id": ""
     },
     "2. HLD::2.8 DDoS Protection, WAF & Bot Mitigation at the Edge": {
@@ -1784,7 +1784,7 @@
       "tab": "2. HLD",
       "row": 32,
       "title": "3.1 Choosing the Right Database (SQL vs. NoSQL Families)",
-      "doc_id": "",
+      "doc_id": "10feJI6O4N7W0HWYttDS1D140whpa-zdPMdmrnwAdx-o",
       "slide_id": ""
     },
     "2. HLD::3.2 Storage Engines: B+ Trees vs. LSM-Trees": {
@@ -1903,7 +1903,7 @@
       "tab": "2. HLD",
       "row": 49,
       "title": "5.2 Kafka Internals (Partitions, Consumer Groups, Zero-Copy)",
-      "doc_id": "",
+      "doc_id": "1pxFg0_rOOfqTf2N2OE7RwZtqeVqQ8-PQV1e5pR9d71A",
       "slide_id": ""
     },
     "2. HLD::5.3 Delivery Guarantees (At-Most, At-Least, Exactly-Once)": {
@@ -2176,7 +2176,7 @@
       "tab": "4. Projects",
       "row": 2,
       "title": "0.0 Real-World Projects - Overview",
-      "doc_id": "",
+      "doc_id": "1-O7Z8mhemiJk2qNnvIX9RF4snJu5Whj4DC5lrMM2jX0",
       "slide_id": ""
     }
   }
