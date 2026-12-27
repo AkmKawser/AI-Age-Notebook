@@ -1,0 +1,97 @@
+{
+ "note": "f35dc36fc067dd4bea1fc4957c8b8e8816b018c07899fa72fd12c0ddeb2cd3a7",
+ "date": "2026-12-27",
+ "reviewer": "Antigravity beginner-reader reviewer (independent subagent)",
+ "answers": [
+  {
+   "term": "Transaction",
+   "ok": true,
+   "answer": "A transaction is a numbered bundle of SQL reads and writes treated as one indivisible unit: either every statement finishes and commits so all changes stay, or if even one statement fails or the server crashes, none of the statements take effect. Steps are grouped together so multi-step work (like subtracting $50 from Alice and adding $50 to Bob) does not stop halfway and leave broken data, and so overlapping users do not corrupt each other's numbers."
+  },
+  {
+   "term": "Atomicity",
+   "ok": true,
+   "answer": "Atomicity guarantees that if one step inside a transaction fails (or the server crashes midway), every earlier step in that transaction is rolled back automatically using an undo log or MVCC transaction IDs, leaving zero partial edits behind."
+  },
+  {
+   "term": "Consistency",
+   "ok": true,
+   "answer": "Consistency means every committed transaction moves the database from one valid state to another valid state that obeys every rule and constraint; if any rule is broken, the update is rejected and rolled back. The rules are defined in the schema (constraints like CHECK, primary keys, unique indexes, foreign keys, and NOT NULL) and in application-level invariants (business rules your code enforces, such as keeping total transferred money equal)."
+  },
+  {
+   "term": "Isolation",
+   "ok": true,
+   "answer": "Isolation stops concurrent transactions running at the same time from interfering with each other, corrupting each other's data, or exposing each other's half-finished changes (preventing anomalies such as dirty reads, double bookings, and overwriting each other's updates)."
+  },
+  {
+   "term": "Durability",
+   "ok": true,
+   "answer": "Durability guarantees that once the database reports a transaction is committed, those changes survive crashes, restarts, and power loss because they are flushed to permanent non-volatile storage (SSD/HDD) via a Write-Ahead Log (WAL) and fsync before reporting success (and optionally replicated to a standby server)."
+  },
+  {
+   "term": "Dirty read",
+   "ok": true,
+   "answer": "A dirty read happens when Transaction B reads a row modified by Transaction A before Transaction A commits. It is dangerous because if Transaction A hits an error and rolls back, Transaction B has made decisions based on fake data that never officially existed."
+  },
+  {
+   "term": "Non-repeatable read",
+   "ok": true,
+   "answer": "A non-repeatable read happens inside a single transaction when the same existing row returns different values on two reads because another transaction updated (or deleted) that row and committed in between—for example, reading a balance of $100 first and then reading $40 on the second read."
+  },
+  {
+   "term": "Phantom read",
+   "ok": true,
+   "answer": "A phantom read happens when running the exact same range query twice in a transaction returns a different set of matching rows because another transaction inserted (or removed) a matching row and committed in between—for example, finding 3 unpaid orders over $100 first and 4 the second time. It differs from a non-repeatable read because a non-repeatable read changes or deletes an existing row you already read, whereas a phantom read makes new rows appear or disappear in a range query."
+  },
+  {
+   "term": "Lost update",
+   "ok": true,
+   "answer": "A lost update happens when two people edit the same row/counter at the same time: both read views = 10, both add 1 in memory, and both write 11 back. The second write overwrites the first with a stale calculation, so one increment silently disappears."
+  },
+  {
+   "term": "Write skew",
+   "ok": true,
+   "answer": "Write skew happens when two concurrent transactions read the same shared condition, both see it as valid, and each updates a different row—together breaking a rule that neither broke alone. For example, in a hospital requiring at least one doctor on call, Alice and Bob both read on_call_count = 2 and each marks their own row off call simultaneously, leaving zero doctors on call when both commit."
+  },
+  {
+   "term": "Read Uncommitted",
+   "ok": true,
+   "answer": "Read Uncommitted is the weakest SQL isolation level and allows a transaction to read another transaction's uncommitted drafts (allowing dirty reads, non-repeatable reads, phantom reads, and write skew in SQL-92). PostgreSQL avoids implementing dirty reads and silently upgrades Read Uncommitted to Read Committed because its MVCC storage never exposes uncommitted tuples."
+  },
+  {
+   "term": "Read Committed",
+   "ok": true,
+   "answer": "Read Committed gives every individual SQL statement a fresh snapshot of only committed data, so it prevents dirty reads. However, if another transaction commits between two SELECT statements, you can still get a non-repeatable read or a phantom read (and lost updates or write skew remain possible)."
+  },
+  {
+   "term": "Repeatable Read",
+   "ok": true,
+   "answer": "Repeatable Read fixes the snapshot to the start of the transaction's first query instead of each statement, keeping every read consistent within that transaction. It prevents dirty reads and non-repeatable reads (and in PostgreSQL MVCC Snapshot Isolation it also stops phantom reads), though write skew across different rows is still possible."
+  },
+  {
+   "term": "Serializable",
+   "ok": true,
+   "answer": "Serializable guarantees that the final result of overlapping transactions matches some strict one-at-a-time serial order, eliminating dirty reads, non-repeatable reads, phantom reads, and write skew. PostgreSQL implements it with Serializable Snapshot Isolation (SSI), aborting one transaction with a serialization error (40001) when a dangerous cycle forms so the app can retry."
+  },
+  {
+   "term": "Lock",
+   "ok": true,
+   "answer": "A lock is a temporary software flag restricting who can read or edit a row; an exclusive lock (such as SELECT ... FOR UPDATE) lets one writer hold a row while other buyers/writers wait until the first commits and releases it. Two-phase locking (2PL) is a pessimistic protocol with two phases: a growing phase where the transaction acquires every lock it needs and releases none, and a shrinking phase where it releases locks and takes no new ones (strict 2PL holds write locks until COMMIT or ROLLBACK to prevent dirty reads)."
+  },
+  {
+   "term": "Deadlock",
+   "ok": true,
+   "answer": "A deadlock is a permanent wait loop between two transactions where Transaction A holds Alice's row and waits for Bob's row while Transaction B holds Bob's row and waits for Alice's row, so neither can finish. The database escapes it using a background deadlock detector that checks the wait-for graph, spots the cycle, and aborts one victim transaction so the other can proceed."
+  },
+  {
+   "term": "MVCC",
+   "ok": true,
+   "answer": "Multi-Version Concurrency Control (MVCC) avoids overwriting rows in place by writing a new version of the row stamped with transaction IDs (xmin and xmax in PostgreSQL). Each reader uses a snapshot to read the latest committed version that existed when its snapshot started, while writers create newer versions without touching the old version still being read, so readers never block writers and writers never block readers."
+  },
+  {
+   "term": "Optimistic concurrency control",
+   "ok": true,
+   "answer": "Optimistic concurrency control assumes conflicts are rare, so transactions run without blocking each other and check a version number at commit time; if another writer changed the row meanwhile, one transaction aborts and retries. Pessimistic concurrency control assumes conflicts are likely, so it acquires locks before editing rows."
+  }
+ ]
+}
