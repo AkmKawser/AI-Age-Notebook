@@ -8,31 +8,33 @@
 
 ## 1. Official Reference Sample Deck
 
-- **Title:** `ACID Transactions - MASTER STORYBOARD (10 Slides)`
+- **Title:** `ACID Transactions - MASTER STORYBOARD (25 Slides)`
 - **Google Slides ID:** `1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`
 - **Present URL:** https://docs.google.com/presentation/d/1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs/present
 - **Paired Google Doc Note:** `1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI`
 - **Shared Opener Module:** [`engine/scripts/gdocs_notes/slides/universal_opener.py`](../engine/scripts/gdocs_notes/slides/universal_opener.py)
-- **Shared Animated Asset:** [`engine/scripts/gdocs_notes/slides/assets/compass_2x3_relationship_animated.gif`](../engine/scripts/gdocs_notes/slides/assets/compass_2x3_relationship_animated.gif)
+- **Shared Static Step Frames (Zero GIFs):** `engine/scripts/gdocs_notes/slides/assets/relation_steps/step_01.png`–`step_10.png`
 
 ---
 
-## 2. Canonical 10-Slide Blueprint (Unlimited Slides Allowed)
+## 2. Canonical Zero-GIF Flipbook Blueprint (Unlimited Slides Allowed)
 
-There is **no fixed cap** on total slide count — add extra slides whenever a complex topic needs them so a reader who opens **only the slides** understands 100% of the topic.
+There is **no fixed cap** on total slide count — **zero `.gif` files allowed**. Every animation opens with an **`"Animation for this concept"`** intro slide and runs **one crisp static PNG per slide** via **`Next ►`**.
 
-| Slide | Nav Label | Scope | Purpose |
+| Slide(s) | Nav Label | Scope | Purpose |
 |---|---|---|---|
-| **1** | `1 · Concept` | Universal *(Neutral)* | Clean Science of Backend 2×3 overview (**DATA:** `MOVE · REST · DECIDE` / **SYSTEM:** `BUILD · RUN · WATCH`). Zero active markings, no mini-compass. |
-| **2** | `2 · List` | Universal *(Neutral)* | Complete **Exhaustive List** covering all 314 topics with **bold pillar-colored sub-category labels**. Zero active markings, no mini-compass. |
-| **3** | `3 · Relation` | Universal *(Neutral)* | Slow, readable looping animated 2×3 Relationship GIF (`~34s`, `360–400 ms`/frame + `1.2–1.4 s` step holds) + **static 6-step summary strip** below. Zero active markings. |
-| **4** | `4 · Active` | Topic-Specific | Spotlight cards explaining **which pillar(s) are active and why** + calm cards explaining why the remaining pillars are supporting + one-line **Rule of Thumb** bar. Top-right 2×3 mini-compass begins here. |
-| **5** | `5 · Vs` | Topic-Specific | Side-by-side **Before vs. After** contrast: Red **`WITHOUT <Topic>`** vs. Green **`WITH <Topic>`**. |
-| **6** | `6 · Comic` | Topic-Specific | Custom 4-panel flat-vector cartoon story (tightly auto-cropped per Rule 116) + Core Idea banner. |
-| **7** | `7 · Live GIF` | Topic-Specific | Auto-playing looping mechanism GIF (color-coded to `MOVE` / `REST` / `DECIDE`) + **static numbered step-dot strip** below. |
-| **8** | `8 · Quiz` | Topic-Specific | Active-recall interview/production scenario with A/B/C/D options + clickable prompt box jumping to the Answer slide. |
-| **9** | `9 · Answer` | Topic-Specific | Same-position flipbook reveal highlighting the right option in green + crisp **WHY** and **FIX**. |
-| **10** | `10 · Cheat` | Topic-Specific | Standalone one-glance summary: core terms, `If X → Pick Y` decision guide, failure/3 AM traps, and 2×3 compass recap. |
+| **1** | `1 · Concept` | Universal *(Neutral)* | Clean Science of Backend 2×3 overview (`DATA: MOVE · REST · DECIDE` / `SYSTEM: BUILD · RUN · WATCH`). Zero active markings. |
+| **2** | `2 · List` | Universal *(Neutral)* | Complete **Exhaustive List** covering all 314 topics with **bold pillar-colored sub-category labels**. Zero active markings. |
+| **3** | `Relation` | Universal *(Neutral)* | **`Animation for this concept`** intro slide for the 6-pillar Relation flow (`10 crisp slides · one step per slide · no fast GIFs`). |
+| **4–13** | `Relation` | Universal *(Neutral)* | **10 static PNG flipbook slides** (`Step 1/10` → `Step 10/10`) advancing cleanly with **`Next ►`**. |
+| **14** | `Active` | Topic-Specific | Spotlight cards explaining **which pillar(s) are active and why** + calm cards for supporting pillars + **Rule of Thumb** bar. |
+| **15** | `Vs` | Topic-Specific | Side-by-side **Before vs. After** contrast: Red **`WITHOUT <Topic>`** vs. Green **`WITH <Topic>`**. |
+| **16** | `Comic` | Topic-Specific | Custom 4-panel flat-vector cartoon story (tightly auto-cropped per Rule 116) + Core Idea banner. |
+| **17** | `Seat 12A` | Topic-Specific | **`Animation for this concept`** intro slide for the mechanism walkthrough (`5 crisp slides · one step per slide · no fast GIFs`). |
+| **18–22** | `Seat 12A` | Topic-Specific | **5 static PNG flipbook slides** (`Step 1/5` → `Step 5/5`) — user controls the exact pace with **`Next ►`**. |
+| **23** | `Quiz` | Topic-Specific | Active-recall interview/production scenario with A/B/C/D options + clickable prompt box jumping to the Answer slide. |
+| **24** | `Answer` | Topic-Specific | Same-position flipbook reveal highlighting the right option in green + crisp **WHY** and **FIX**. |
+| **25** | `Cheat` | Topic-Specific | Standalone one-glance summary: core terms, `If X → Pick Y`, failure/3 AM traps, and 2×3 compass recap. |
 
 ---
 
