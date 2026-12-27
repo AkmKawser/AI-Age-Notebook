@@ -5426,3 +5426,17 @@ This file records the chronological session log of all user requests, architectu
   - Restored `textFormat.link` + `#1D4ED8` + underline across **all `408` `=HYPERLINK(...)` cells** (`320` + `86` + `2`).
   - Switched `Dashboard!B9:B11` totals to `COUNTIF` on `Status` so banner rows can never be counted (`314 = 135 + 10 + 169`, `✓ Reconciled`).
   - Verified live: `Banner A2` (`fs=12, bold=True, dv=None`), `Data B3` (`hdt=LINKED, dv=None`), `Slides H3` (`dv=None`), `0.13 ACID` shows `Synced` + `Open Deck (43 Slides) ↗`. Temp files deleted.
+
+
+---
+
+## ACID Name Origins & `TX = Transaction` Definitions (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`)
+
+- **Timestamp**: 2026-12-27
+- **Updated Slide 14 (`The One Rule to Remember`)**:
+  - Added `[Why named ...?]` origin inside all 4 clauses: **Atomicity** (Greek *atomos* = indivisible / cannot be cut in half), **Consistency** (Latin *consistere* = stay in agreement), **Isolation** (Italian *isola* = island), **Durability** (Latin *durare* = to last / endure).
+  - Updated bottom teal strip to explicitly define **`TX = Transaction`** (`TX #42 = Transaction #42 — the unique receipt ID the database stamps on one BEGIN … COMMIT bundle`).
+- **Updated all 16 `ACID Lab` frames (`Slides 16–31`)**:
+  - Expanded top pill badges with each name's origin.
+  - Defined **`TX #42 (Transaction #42)`**, **`txid = Transaction ID`**, **`Maya's Transaction (TX 1)`**, **`Leo's Transaction (TX 2)`**, and **`Maya's Transaction #77 (TX #77)`** right inline inside the SQL terminals, engine cards, and narration strips.
+- **Verification:** `GATE PASS` (`83264c307b9a`), `Remaining generated local PPTX files: 0`, visually inspected live thumbnails (`p14`, `p16`). Temp PNGs deleted.
