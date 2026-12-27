@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1336 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1337 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -203,6 +203,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `add_source_link.py` | Add a course, book or other source to the Source Links table of a subject's Master Index. | One-off change that adds something |
 | `alex_xu_diagrams.py` | Alex Xu (ByteByteGo) System Design Diagram Engine — Full Book Edition. | Run or imported by the note tools |
 | `alex_xu_patterns.py` | Composite diagram patterns in the Alex Xu book style, built on alex_xu_diagrams.py. | Run or imported by the note tools |
+| `apps_script_sheet_drive_sync.gs` | Google Apps Script: Apps script sheet drive sync | Run inside Google Docs |
 | `audit_rendering.py` | scripts/audit_rendering.py Universal Zero-Failure Markdown & Diagram Rendering Auditor | Run to report problems; changes nothing |
 | `build_pro_c4_library.py` | Generate and scaffold the complete Pro C4-Plus diagram asset library (Rule 113). | Run to build a file, page or diagram |
 | `create_diagram_script.py` | Dedicated Diagram Script Generator Engine. | Run or imported by the note tools |
