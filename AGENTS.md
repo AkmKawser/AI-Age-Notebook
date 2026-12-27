@@ -84,11 +84,10 @@ Before asking the user for a source again, search that table.
 
 A book or random source uses the same table, with its title as the name.
 
-There are two copies, and both must stay (set by the user):
+There is one cloud copy (local `.docx` mirror removed on 2026-12-27 per user request):
 
 1. **Cloud**: the Master Index Google Doc (`index_doc_id` in `engine/subjects/system-design.json`), with the account
-   Rule 95 names. Add the row here first.
-2. **Local**: the same table in the `.docx` copy under `topics/system-design/`, refreshed from the cloud copy (Rule 90).
+   Rule 95 names. Add the row here directly.
 
 Without an agent: `python engine/scripts/add_source_link.py` asks for the values and writes both copies. Its one-time setup is at the top of the script.
 

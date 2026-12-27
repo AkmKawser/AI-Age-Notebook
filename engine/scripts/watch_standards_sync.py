@@ -30,6 +30,7 @@ REPORT_PATH = REPO / "documentation" / "standards-sync-status.md"
 LOCK_PATH = REPO / "engine" / "state" / "watch_standards_sync.lock"
 INDEX_DOC_ID = "1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY"
 INDEX_OUTLINE_TAB = "t.avot8g27g9t9"
+INDEX_SYNC_TAB = "t.24755hx16imo"
 ACTIVITY_SCRIPT = REPO / "engine" / "scripts" / "watch_agent_activity.py"
 
 STANDARD_FILES: dict[str, tuple[str, Path]] = {
@@ -300,12 +301,18 @@ def main() -> None:
     ap.add_argument("codes", nargs="*", help="Note codes for mark-synced (e.g., 1.8.13)")
     ap.add_argument("--once", action="store_true", help="Run one scan and exit")
     ap.add_argument("--watch", action="store_true", help="Poll continuously every 60s")
+    ap.add_argument("--sync-tab", action="store_true", help="Push standards-sync-status.md to the Master Index Standards Sync tab")
     args = ap.parse_args()
 
     if args.cmd == "mark-synced":
         if not args.codes:
             ap.error("mark-synced requires at least one note code (e.g., 1.8.13)")
         mark_synced(args.codes)
+        if args.sync_tab:
+            subprocess.run(
+                f'gdocs mutate write {INDEX_DOC_ID} --file "{REPORT_PATH}" --clear --tab {INDEX_SYNC_TAB}',
+                shell=True, timeout=60
+            )
         return
 
     if args.watch:
@@ -324,6 +331,11 @@ def main() -> None:
 
     ledger = scan(announce_on_drift=False)
     print_status(ledger)
+    if args.sync_tab:
+        subprocess.run(
+            f'gdocs mutate write {INDEX_DOC_ID} --file "{REPORT_PATH}" --clear --tab {INDEX_SYNC_TAB}',
+            shell=True, timeout=60
+        )
 
 
 if __name__ == "__main__":
