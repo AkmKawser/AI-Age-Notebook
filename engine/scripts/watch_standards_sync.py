@@ -27,6 +27,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 LEDGER_PATH = REPO / "engine" / "state" / "note_standards_ledger.json"
 REPORT_PATH = REPO / "documentation" / "standards-sync-status.md"
+PLAIN_REPORT_PATH = REPO / "engine" / "state" / "standards_sync_tab.txt"
 LOCK_PATH = REPO / "engine" / "state" / "watch_standards_sync.lock"
 INDEX_DOC_ID = "1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY"
 INDEX_OUTLINE_TAB = "t.avot8g27g9t9"
@@ -264,6 +265,33 @@ def write_report(ledger: dict) -> None:
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     REPORT_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
+    # Plain-text version for reliable Google Docs tab sync via `gdocs mutate write`
+    plain = [
+        "STANDARDS SYNC STATUS DASHBOARD",
+        f"Last Scan: {ledger.get('last_scan', '')}   |   Active Standard: STD-{ledger.get('current_std_hash', '')}",
+        "Managed automatically by engine/scripts/watch_standards_sync.py (Watcher #9)",
+        "",
+        "1. SUMMARY",
+        f"Total Topics : {len(notes)}",
+        f"Written      : {len(written)}",
+        f"Synced       : {len(synced)}   (matches latest 9-Section + Pro C4-Plus + 10-Slide Master Deck)",
+        f"Needs Update : {len(needs)}   (written on older format — queued for upgrade)",
+        f"Not Written  : {len(not_written)}",
+        "",
+        "2. ACTIVE STANDARD FINGERPRINTS",
+    ]
+    for key, (label, _) in STANDARD_FILES.items():
+        plain.append(f"  {label:<28}: {comps.get(key, '')}")
+    plain.extend(["", f"3. SYNCED NOTES ({len(synced)})"])
+    for n in synced:
+        plain.append(f"  [OK] {n['code']}  —  {n['title']}  (synced {n.get('last_synced', '')})")
+    plain.extend(["", f"4. WRITTEN NOTES THAT NEED UPDATE ({len(needs)})"])
+    for n in needs:
+        miss = ", ".join(n["missing_upgrades"]) if n["missing_upgrades"] else "Unverified"
+        plain.append(f"  [NEEDS UPDATE] {n['code']}  —  {n['title']}  |  Missing: {miss}")
+    PLAIN_REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    PLAIN_REPORT_PATH.write_text("\n".join(plain) + "\n", encoding="utf-8")
+
 
 def print_status(ledger: dict) -> None:
     notes = list(ledger["notes"].values())
@@ -310,7 +338,7 @@ def main() -> None:
         mark_synced(args.codes)
         if args.sync_tab:
             subprocess.run(
-                f'gdocs mutate write {INDEX_DOC_ID} --file "{REPORT_PATH}" --clear --tab {INDEX_SYNC_TAB}',
+                f'gdocs mutate write {INDEX_DOC_ID} --file "{PLAIN_REPORT_PATH}" --clear --tab {INDEX_SYNC_TAB}',
                 shell=True, timeout=60
             )
         return
@@ -333,7 +361,7 @@ def main() -> None:
     print_status(ledger)
     if args.sync_tab:
         subprocess.run(
-            f'gdocs mutate write {INDEX_DOC_ID} --file "{REPORT_PATH}" --clear --tab {INDEX_SYNC_TAB}',
+            f'gdocs mutate write {INDEX_DOC_ID} --file "{PLAIN_REPORT_PATH}" --clear --tab {INDEX_SYNC_TAB}',
             shell=True, timeout=60
         )
 
