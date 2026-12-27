@@ -7760,3 +7760,19 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Verified live Dashboard formulas evaluated cleanly (`154` formatting requests applied, exit code `0`).
   - Added `index_sheet_id` to `engine/subjects/system-design.json` and cleaned up all temporary migration files.
   - **Rule 135 safety:** Left the old Google Doc (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`) untouched pending explicit confirmation before deletion.
+
+
+---
+
+## 2026-12-27 — Added `Slides Link` + Resource Columns & `External Resources` Tab to Master Google Sheet
+
+- **User Request**: Add a **Slides Link** column plus multiple **external resource columns** (GitHub repos/notes, docs/articles, videos/books) organized by topic in the new Master Google Sheet.
+- **Agentic Log**:
+  - Extended `1. Fundamentals`, `2. HLD`, and `4. Projects` in `1xuh09LYh2aAujbwUbKl9THtWlonRdUy7eJOEFJuChrk` from 7 → **11 columns** (`A:K`) with color-coded headers & auto-filters:
+    - **`H` `Slides Link`** (teal `#0F766E`) — one Master Storyboard `/present` link per note.
+    - **`I` `GitHub Repos / Notes`** (slate `#1E293B`) — best curated GitHub guide for that topic.
+    - **`J` `Docs / Articles`** (indigo `#3730A3`) — official docs, RFCs, or deep-dive posts.
+    - **`K` `Videos / Books`** (amber `#B45309`) — talks, Udemy modules, or book chapters.
+  - Populated **`1. Fundamentals` Row 94 (`ACID Transactions`)**: `Open Deck (26 Slides) ↗`, `System Design Primer ↗`, `Postgres 17 Isolation ↗`, `DDIA Ch. 7 ↗`.
+  - Added 7th tab **`External Resources`** (indigo `#3730A3`, `sheetId: 715009354`) for **unlimited GitHub/docs/article/book/video links per topic**, pre-seeded with 11 curated links, `Type` dropdown, auto-filter, and color badges.
+  - Cleaned up all temporary JSON/Python helper files from `engine/state/`.
