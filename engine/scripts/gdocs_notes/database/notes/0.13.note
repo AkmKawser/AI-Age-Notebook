@@ -66,7 +66,7 @@ That is, when you put a `CHECK (balance >= 0)` rule in the schema, the database 
 Official definition of SQL-transaction (ISO/IEC 9075 SQL-92, section 3.1): "An SQL-transaction (transaction) is a sequence of executions of SQL-statements that is atomic with respect to recovery. That is to say: either the execution result is completely successful, or it has no effect on any SQL-schemas or SQL-data." [1]
 That is, a transaction is a numbered bundle of SQL reads and writes treated as one indivisible unit. If every statement finishes and commits, all changes stay; if even one statement fails or the server crashes, the database acts as if none of the statements ever ran.
 In simple words: either the whole group of database edits happens together, or zero edits happen.
-Official definition of Dirty Read, Non-repeatable Read, Phantom Read, and Serialization Anomaly (PostgreSQL 17 Documentation, section 13.2): "The four levels of transaction isolation are defined in terms of the phenomena that must not occur between concurrent transactions: dirty read, non-repeatable read, phantom read, and serialization anomaly." [2]
+Official definition of transaction isolation (PostgreSQL 17, section 13.2): "The four levels of transaction isolation are defined in terms of the phenomena that must not occur between concurrent transactions: dirty read, non-repeatable read, phantom read, and serialization anomaly." [2]
 That is, databases measure isolation (how strongly concurrent transactions are shielded from one another) by listing which specific bad surprises are forbidden at each level. The stronger the level, the fewer surprises can happen, and the more work the database must do to keep things orderly.
 In simple words: isolation levels are safety settings that decide what messy overlap two running transactions are allowed to see.
 Now let us meet the four letters of **ACID**. No single RFC defines the word ACID as a protocol. Instead, Jim Gray and later Theo Härder and Andreas Reuter popularized the four-letter acronym in 1983. It names the four promises every reliable transaction keeps [3][4].
@@ -157,7 +157,7 @@ What goes in: The data changes proposed by the transaction, plus every rule defi
 What comes out: Either acceptance when every constraint passes, or rejection and rollback when any rule breaks.
 What it uses: Primary keys, unique indexes, foreign keys, `NOT NULL`, `CHECK` constraints, and application-level invariants (business rules your code enforces, such as keeping total transferred money equal).
 Worked example: A `CHECK (balance >= 0)` rule stops a transfer from dragging Alice's 30-dollar account down to minus 20 dollars. The database rejects the bad update immediately.
-Without it: Invalid states creep in silently. You end up with negative balances, orphan order rows with no customer, or duplicate usernames across the site.
+Without it: Invalid states creep in silently. You end up with negative balances, orphan order rows with no customer, or duplicate usernames across the site. That is, schema rules protect your data even when an app has a bug. For example, a buggy script trying to insert a blank email hits the rule and fails safely.
 @flow d7b | Consistency gates every write against rules
   Valid state (v1) > Apply edits > Check constraints > Valid state (v2)
   edges: before; propose; verify
@@ -173,7 +173,7 @@ What goes in: Overlapping read and write queries arriving from multiple users, p
 What comes out: Predictable query results free of the anomalies forbidden by that isolation level, or a wait/abort signal on conflict.
 What it uses: Software locks, two-phase locking, or MVCC snapshots that give each transaction a steady view of rows.
 Worked example: Two buyers click "Reserve seat 12A" simultaneously. Isolation ensures only one buyer sees seat 12A free and writes the booking while the second waits.
-Without it: Concurrent users overwrite each other's updates, read rolled-back drafts, or book the same seat twice during busy moments.
+Without it: Concurrent users overwrite each other's updates, read rolled-back drafts, or book the same seat twice during busy moments. That is, even correct single-user code fails under heavy traffic. For example, two coupon redemptions racing together can give the same discount twice without isolation.
 @seq d7c | Isolation separates two overlapping buyers
   actors: Buyer A; Row 12A; Buyer B
   0>1 Lock and read (open)
@@ -192,7 +192,7 @@ What goes in: Committed transaction records sitting in fast RAM buffers waiting 
 What comes out: Permanent bytes written to non-volatile storage (SSD/HDD) and optionally replicated to a standby server.
 What it uses: Write-Ahead Logging (WAL), `fsync` operating-system flushes (commands forcing OS caches down onto real disk), and periodic checkpoints.
 Worked example: One second after you see "Order Confirmed", the server loses power. When it reboots, it replays the WAL and your order is still safely recorded.
-Without it: Committed orders vanish whenever the database process crashes or the power cable is pulled by accident.
+Without it: Committed orders vanish whenever the database process crashes or the power cable is pulled by accident. In other words, keeping data only in RAM is like writing receipts on a whiteboard during a storm. For example, a restart would erase every order placed in the last minute.
 @flow d7d | Durability writes the log before replying OK
   RAM change > Append WAL > fsync to SSD > Reply COMMIT OK
   edges: fast; journal; permanent; safe
