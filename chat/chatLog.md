@@ -7500,3 +7500,15 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Added **Category `H | Google Slides & Storyboard Decks`** to the Category Index and created **`## 🌐 1.H Google Slides & Storyboard Decks`** in `rules/universal_rules.md` (unlimited slides, Universal `MOVE · REST · DECIDE · RUN` Compass on Slide 1, custom comics, auto-playing looping GIFs, flipbook steps, standalone cheat sheets, center-aligned previews/links, and mandatory `check_deck.ps1` + rules gate checks).
   - Synced item #9 in `documentation/note-gold-standard.md`.
   - Announced via `watch_agent_activity.py`.
+
+
+---
+
+## 2026-12-27 — Upgraded 0.13 Master Storyboard & Rules to 2×3 Universal Compass
+
+- **User Request**: Implement the **2×3 Universal System Design Compass** (**DATA:** `MOVE · REST · DECIDE` / **SYSTEM:** `BUILD · RUN · WATCH`) in the `0.13 ACID Transactions` Master Storyboard slide deck.
+- **Agentic Log**:
+  - Updated **Category `1.H Google Slides & Storyboard Decks`** (item 2) in `rules/universal_rules.md` and item #9 in `documentation/note-gold-standard.md` to use the **2×3 Universal Compass** instead of a single `RUN` pill.
+  - Updated `build_013_master_storyboard.py` with new colors (`BUILD` purple `#6D28D9`, `WATCH` rose `#BE123C`, `RUN` slate `#334155`), a compact 2-row 6-pill header mini-compass, the full **2×3 grid** on Slide 1 covering all 314 Master Outline rows (`REST` and `DECIDE` highlighted as `★ ACTIVE`), and the updated Slide 4 dark navy recap bar.
+  - Rebuilt `.pptx`, verified **`check_deck.ps1` (`slides: 4, overflows: 0`)** and **`watch_rules_gate.py check --type deck` (`GATE PASS` against rules `9541c63c08a4`)**, visually inspected exported PNGs (`s0001.png`, `s0004.png`).
+  - Uploaded in-place to Google Slides (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`) and announced via `watch_agent_activity.py`.
