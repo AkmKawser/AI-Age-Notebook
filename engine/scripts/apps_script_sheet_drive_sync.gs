@@ -188,7 +188,9 @@ function checkDriveToSheet() {
   const curr = readLiveMap_();
   const trashId = CONFIG.TRASH_FOLDER_ID;
 
-  for (const item of Object.values(curr)) {
+  const prev = loadBackupMap_();
+  for (const [key, item] of Object.entries(curr)) {
+    const oldParents = prev[key] || {};
     for (const [fid, label] of [[item.docId, "Doc"], [item.slideId, "Slides"]]) {
       if (!fid) continue;
       const status = getDriveFileState_(fid, trashId);
@@ -200,6 +202,8 @@ function checkDriveToSheet() {
           title: item.title,
           docId: label === "Doc" ? fid : item.docId,
           slideId: label === "Slides" ? fid : item.slideId,
+          docParent: oldParents.docParent || "",
+          slideParent: oldParents.slideParent || "",
           formulasJson: JSON.stringify(item.formulas),
         });
         if (added) {
@@ -322,8 +326,8 @@ function resolvePendingChoice(key, choice) {
       }
     } else if (choice === "restore") {
       if (sheet) sheet.getRange(p.row, 1, 1, 12).setBackground(null);
-      if (p.docId) untrashOrNote_(p.docId);
-      if (p.slideId) untrashOrNote_(p.slideId);
+      if (p.docId) untrashOrNote_(p.docId, p.docParent || "");
+      if (p.slideId) untrashOrNote_(p.slideId, p.slideParent || "");
     }
   }
 
@@ -345,10 +349,27 @@ function escapeHtml_(s) {
     .replace(/"/g, "&quot;");
 }
 
-function untrashOrNote_(fileId) {
+function getOriginalParentId_(fileId) {
+  if (!fileId) return "";
+  try {
+    const parents = DriveApp.getFileById(fileId).getParents();
+    while (parents.hasNext()) {
+      const pid = parents.next().getId();
+      if (pid !== CONFIG.TRASH_FOLDER_ID) return pid;
+    }
+  } catch (_) {}
+  return "";
+}
+
+function untrashOrNote_(fileId, origParentId) {
   try {
     const file = DriveApp.getFileById(fileId);
     if (file.isTrashed()) file.setTrashed(false);
+    const saved = origParentId || PropertiesService.getScriptProperties().getProperty("origParent_" + fileId) || "";
+    if (saved) {
+      const dest = DriveApp.getFolderById(saved);
+      file.moveTo(dest); // Moves right back to its exact original Drive folder!
+    }
   } catch (_) {}
 }
 
@@ -357,6 +378,18 @@ function untrashOrNote_(fileId) {
 function moveToQuarantine_(fileId, label) {
   try {
     const file = DriveApp.getFileById(fileId);
+    const parents = file.getParents();
+    let origParent = "";
+    while (parents.hasNext()) {
+      const pid = parents.next().getId();
+      if (pid !== CONFIG.TRASH_FOLDER_ID) {
+        origParent = pid;
+        break;
+      }
+    }
+    if (origParent) {
+      PropertiesService.getScriptProperties().setProperty("origParent_" + fileId, origParent);
+    }
     const trash = DriveApp.getFolderById(CONFIG.TRASH_FOLDER_ID);
     file.moveTo(trash); // Rule 136: NEVER call file.setTrashed(true)
     return `Moved ${label} ${fileId} to .trash`;
@@ -422,7 +455,11 @@ function readLiveMap_() {
       const rowData = vals[i].map((v, ci) => forms[i][ci] || v);
       const docId = extractId_(forms[i][CONFIG.COL_TITLE], DOC_RE) || extractId_(forms[i][CONFIG.COL_SUB], DOC_RE);
       const slideId = extractId_(forms[i][CONFIG.COL_SLIDES], SLIDE_RE);
-      map[`${tab}::${title}`] = { tab, row: i + 2, title, docId, slideId, formulas: rowData };
+      // FAST pure-Sheets read (NO DriveApp calls here so onChange runs in < 1 second!)
+      map[`${tab}::${title}`] = {
+        tab, row: i + 2, title, docId, slideId, formulas: rowData,
+        docParent: "", slideParent: "",
+      };
     }
   }
   return map;
@@ -437,20 +474,23 @@ function saveBackupSnapshot() {
   }
   sh.clear();
   const map = readLiveMap_();
-  const rows = [["Key", "Tab", "Row", "Title", "DocId", "SlideId", "FormulasJson"]];
+  const rows = [["Key", "Tab", "Row", "Title", "DocId", "SlideId", "FormulasJson", "DocParent", "SlideParent"]];
   for (const [k, v] of Object.entries(map)) {
-    rows.push([k, v.tab, v.row, v.title, v.docId, v.slideId, JSON.stringify(v.formulas)]);
+    rows.push([k, v.tab, v.row, v.title, v.docId, v.slideId, JSON.stringify(v.formulas), v.docParent || "", v.slideParent || ""]);
   }
-  sh.getRange(1, 1, rows.length, 7).setValues(rows);
+  sh.getRange(1, 1, rows.length, 9).setValues(rows);
 }
 
 function loadBackupMap_() {
   const sh = SpreadsheetApp.getActive().getSheetByName(CONFIG.BACKUP_TAB);
   if (!sh || sh.getLastRow() < 2) return {};
-  const data = sh.getRange(2, 1, sh.getLastRow() - 1, 7).getValues();
+  const data = sh.getRange(2, 1, sh.getLastRow() - 1, 9).getValues();
   const map = {};
   for (const r of data) {
-    map[r[0]] = { tab: r[1], row: Number(r[2]), title: r[3], docId: r[4], slideId: r[5], formulas: JSON.parse(r[6] || "[]") };
+    map[r[0]] = {
+      tab: r[1], row: Number(r[2]), title: r[3], docId: r[4], slideId: r[5],
+      formulas: JSON.parse(r[6] || "[]"), docParent: r[7] || "", slideParent: r[8] || "",
+    };
   }
   return map;
 }
@@ -461,7 +501,7 @@ function getPendingSheet_() {
   if (!sh) {
     sh = ss.insertSheet(CONFIG.PENDING_TAB);
     sh.hideSheet();
-    sh.appendRow(["Key", "Direction", "Tab", "Row", "Title", "DocId", "SlideId", "FormulasJson", "DetectedAt"]);
+    sh.appendRow(["Key", "Direction", "Tab", "Row", "Title", "DocId", "SlideId", "FormulasJson", "DetectedAt", "DocParent", "SlideParent"]);
   }
   return sh;
 }
@@ -471,16 +511,17 @@ function addPending_(ev) {
   const key = `${ev.direction}::${ev.tab}::${ev.title}`;
   const existing = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues().flat() : [];
   if (existing.includes(key)) return false;
-  sh.appendRow([key, ev.direction, ev.tab, ev.row, ev.title, ev.docId || "", ev.slideId || "", ev.formulasJson || "[]", new Date().toISOString()]);
+  sh.appendRow([key, ev.direction, ev.tab, ev.row, ev.title, ev.docId || "", ev.slideId || "", ev.formulasJson || "[]", new Date().toISOString(), ev.docParent || "", ev.slideParent || ""]);
   return true;
 }
 
 function getPendingRows_() {
   const sh = SpreadsheetApp.getActive().getSheetByName(CONFIG.PENDING_TAB);
   if (!sh || sh.getLastRow() < 2) return [];
-  return sh.getRange(2, 1, sh.getLastRow() - 1, 9).getValues().map((r) => ({
+  return sh.getRange(2, 1, sh.getLastRow() - 1, 11).getValues().map((r) => ({
     key: r[0], direction: r[1], tab: r[2], row: Number(r[3]), title: r[4],
     docId: r[5], slideId: r[6], formulasJson: r[7], detectedAt: r[8],
+    docParent: r[9] || "", slideParent: r[10] || "",
   }));
 }
 
