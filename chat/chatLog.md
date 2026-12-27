@@ -7328,3 +7328,17 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Built 15 pure vector SVGs + 15 lossless 4× Retina PNGs (`2320×1140px` per panel) and assembled `Diagram_Style_Comparison_3Way.docx` in scratch (kept out of Git). Verified `t1_C_pro.png` and `t2_C_pro.png` visually via `read_file` and polished pill width + arrow label spacing.
   - Inserted and styled the **Total Topics Tracking Dashboard** (6-card KPI row + Pillar Breakdown table, matching `index-format.md`) right at the top of `Master Outline & Document Directory` (`t.avot8g27g9t9`): **314 total**, **135 Written**, **0 Doc Created**, **179 Planned / Other**, **191 SD: Yes**, **123 Domain-specific**.
   - Exported fresh local `.docx` mirror (`topics/system-design/System Design — Master Outline & Document Directory.docx`).
+
+
+---
+
+## 2026-12-27 — Formatted Entire Master Outline & Document Directory Tab
+
+- **User Request**: Format the entire `Master Outline & Document Directory` tab cleanly like the top tracking box and `Case Studies` tab, sizing fonts so everything fits professionally.
+- **Agentic Log**:
+  - Executed `format_full_master_outline.py` across the live `t.avot8g27g9t9` tab:
+    - Page setup & headings: 47/47 ops (`PAGES` Landscape `792×612pt`, navy `#1F3B8A` H1 banner, `#F2F5FA` H2 with `4.5pt` `#475469` bar, amber Deferred Tracks box).
+    - Column widths: 8/8 fixed widths summing to **`648pt`** (`[38, 80, 108, 206, 46, 48, 64, 58]`).
+    - Cells: 2,520/2,520 ops (`#475469` slate header, `#FFFFFF`/`#F2F5FA` zebra, `0.5pt` `#CBD5E1` borders, `MIDDLE` alignment, semantic Status fills `#B6D7A8`/`#CFE2F3`/`#FFE599`, `#B6D7A8` green on `System Design? = Yes`).
+    - Typography: 5,154/5,154 ops (`8pt` Roboto body, `8.5pt` bold white header, bold indigo `#302E82` Col 0, all hyperlinks preserved intact).
+  - Exported fresh local `.docx` mirror (Rule 90) and announced via `watch_agent_activity.py`.
