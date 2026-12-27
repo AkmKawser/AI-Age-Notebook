@@ -950,6 +950,10 @@ Folder for Backend Execution Patterns. Holds the notes of this topic.
 | `0.3 Reading & Sending Socket Data (Kernel Receive & Send Buffers).gdoc` | Note: Reading & Sending Socket Data (Kernel Receive & Send Buffers) | Study this topic |
 | `0.4 The Listener, Acceptor & Reader Architecture.gdoc` | Note: The Listener, Acceptor & Reader Architecture | Study this topic |
 | `0.5 Single Listener, Acceptor & Reader Thread Pattern.gdoc` | Note: Single Listener, Acceptor & Reader Thread Pattern | Study this topic |
+| `0.6 Single Listener, Acceptor & Multiple Readers Thread Pattern.gdoc` | Note: Single Listener, Acceptor & Multiple Readers Thread Pattern | Study this topic |
+| `0.7 Single Listener, Acceptor, Reader with Message Load Balancing.gdoc` | Note: Single Listener, Acceptor, Reader with Message Load Balancing | Study this topic |
+| `0.8 Multiple Acceptor Threads on a Single Socket Pattern.gdoc` | Note: Multiple Acceptor Threads on a Single Socket Pattern | Study this topic |
+| `0.9 Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT).gdoc` | Note: Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT) | Study this topic |
 
 ## `The Notebook/1. Fundamentals/Backend Execution Patterns/Slides - Backend Execution Patterns/`
 
