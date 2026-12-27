@@ -1,0 +1,23 @@
+FROM: ISO/IEC 9075 (SQL-92), PostgreSQL Documentation section 13.2 (Transaction Isolation), Martin Kleppmann, Designing Data-Intensive Applications, chapter 7, and Jim Gray, Transaction Processing
+MAIN: main
+PARTS: Atomicity; Consistency; Isolation; Durability
+EACH: Its job; What goes in; What comes out; What it uses; Worked example; Without it
+PICTURES: 2
+Transaction | What is a database transaction, and why are several steps grouped into one? | explain
+Atomicity | What does Atomicity guarantee if one step inside a transaction fails? | both
+Consistency | What does Consistency mean in ACID, and who writes the rules it protects? | both
+Isolation | What does Isolation stop two overlapping transactions from doing to each other? | both
+Durability | What does Durability guarantee once the database says committed? | both
+Dirty read | What is a dirty read, and why is it dangerous if the first writer rolls back? | explain
+Non-repeatable read | What is a non-repeatable read inside a single transaction? | explain
+Phantom read | What is a phantom read, and how is it different from a non-repeatable read? | explain
+Lost update | What is a lost update when two people edit the same row at the same time? | explain
+Write skew | What is write skew, and why can two safe-looking transactions break a rule together? | explain
+Read Uncommitted | What does Read Uncommitted allow, and why do databases like PostgreSQL avoid it? | explain
+Read Committed | What does Read Committed prevent, and what can still happen between two reads? | explain
+Repeatable Read | What does Repeatable Read keep stable inside one transaction? | explain
+Serializable | What does Serializable guarantee about overlapping transactions? | explain
+Lock/two-phase locking | How does a lock stop two writers from colliding, and what is two-phase locking? | explain
+Deadlock | What is a deadlock between two transactions, and how does the database escape it? | explain
+MVCC/multi-version concurrency control | How does MVCC let readers read without blocking writers? | explain
+Optimistic concurrency control/pessimistic concurrency control | What is the difference between pessimistic and optimistic concurrency control? | explain
