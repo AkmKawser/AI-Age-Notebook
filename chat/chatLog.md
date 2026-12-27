@@ -7792,3 +7792,13 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Fixed Row 3 typo (`0.2 Data SerializatiScience of Backendon...` → `0.2 Data Serialization, Encoding & Compression`), preserving its exact Google Doc link.
   - Beautified **`Case Studies`** tab (`sheetId: 22673741`): dark rose header (`#9F1239`), merged dark slate category divider bars (`#1E293B` / yellow bold text), zebra striping, centered metadata columns, crisp borders, Status dropdown, and colored status badges (`Done` green, `Paused` amber, `In Progress` blue, `Planned` slate).
   - Created & started **[`engine/scripts/watch_sheet_drive_sync.py`](../engine/scripts/watch_sheet_drive_sync.py)** (Watcher #10, single-instance locked) tracking **`311` rows, `159` linked Google Docs, and `1` linked Slides deck**; wired into `start_watchers.ps1` and documented in `AGENTS.md`.
+
+
+---
+
+## 2026-12-27 — Shared Master Google Sheet with `kawserreading@gmail.com` (Editor) for Ownership Transfer
+
+- **User Request**: Owner of the new Master Google Sheet (`1xuh09LYh2aAujbwUbKl9THtWlonRdUy7eJOEFJuChrk`) should be `kawserreading@gmail.com`.
+- **Agentic Log**:
+  - Shared `1xuh09LYh2aAujbwUbKl9THtWlonRdUy7eJOEFJuChrk` with **`kawserreading@gmail.com`** as **`writer` (Editor)** via `gsheets mutate share`.
+  - Attempted `--role owner`, which returned Google Drive's expected **`consentRequiredForOwnershipTransfer`** (consumer Gmail accounts require UI acceptance to finalize ownership transfer).
