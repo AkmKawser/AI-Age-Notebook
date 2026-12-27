@@ -1,7 +1,7 @@
 # Standards Sync Status (Auto-Generated)
 
 > Managed by `engine/scripts/watch_standards_sync.py`. Do not edit by hand.
-> **Last Scan:** `2026-12-27 09:53` · **Active Standard Hash:** `STD-959ae35c`
+> **Last Scan:** `2026-12-27 09:56` · **Active Standard Hash:** `STD-959ae35c`
 
 ## 1. Summary Dashboard
 
@@ -31,7 +31,7 @@
 | Code | Topic | Title | Missing Upgrades |
 |---|---|---|---|
 | `1.0` | Science of Backend | Science of Backend | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
-| `1.0b` | Science of Backend | 0.2 Data Serialization, Encoding & Compression | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
+| `1.0b` | Science of Backend | 0.2 Data SerializatiScience of Backendon, Encoding & Compression | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
 | `1.7.0` | Operating Systems | 0.0 Operating Systems - Overview | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
 | `1.7.1` | Operating Systems | 0.1 What Is a Server? (Hardware, OS Kernel, Ports & Request Lifecycle) | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
 | `1.0b.0` | Networking | 0.0 Networking - Overview | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
