@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1336 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1339 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -1034,6 +1034,9 @@ The Networking series: note text, learning lists and builders.
 
 | File | Purpose | Use case |
 |---|---|---|
+| `_cat_post.json` | Data or settings: Cat post | Read by the script of the same area |
+| `_cat_pre.json` | Data or settings: Cat pre | Read by the script of the same area |
+| `_cat_vals.json` | Data or settings: Cat vals | Read by the script of the same area |
 | `_grp_fund.tsv` | File: Grp fund | Kept with this topic |
 | `_grp_hld.tsv` | File: Grp hld | Kept with this topic |
 | `_grp_proj.tsv` | File: Grp proj | Kept with this topic |
