@@ -47,6 +47,10 @@ Folder for Backend Communication Design Patterns. Holds the notes of this topic.
 
 Slide decks for the note Science of Backend. Revise the note as slides.
 
+| File | Purpose | Use case |
+|---|---|---|
+| `Science of Backend - MASTER STORYBOARD (33 Slides).gslides` | Slide deck: Science of Backend - MASTER STORYBOARD (33 Slides) | Revise one section |
+
 ## `The Notebook/1. Fundamentals/02. Operating Systems/`
 
 Folder for Operating Systems. Holds the notes of this topic.
