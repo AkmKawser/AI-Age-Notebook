@@ -194,6 +194,36 @@ For example, encryption is applied to data both in transit and at rest. That is,
   walljack
   how: Look at the coloured labels beside the metal terminals.
   desc: This is the inside of a network wall socket. The labels show where each wire of a cable is fixed. It only passes signals on; it stores nothing and judges nothing. Takeaway: a pure Move part is a useful contrast with parts that do more.
+### Complete Exhaustive Map: Every System Design Topic Across MOVE, REST, DECIDE & Platform
+The earlier 12-item map showed quick examples. Below is the complete, exhaustive list covering every pillar and topic across all 314 rows of the System Design Master Outline, plus the Platform layer that runs, measures, and ships all three jobs.
+|MOVE Category|Everything Inside MOVE|
+|Networking & Physical Layer|Cables, fiber, Wi-Fi, radio, NICs, switches, routers, hubs, OSI & TCP/IP layers, IP addressing, CIDR, NAT, subnetting, ARP, ICMP, BGP/OSPF routing|
+|Transport & Security in Transit|TCP, UDP, QUIC, TLS/SSL handshake, mTLS, VPN, SSH, multiplexing, connection pooling, keep-alive, checksums|
+|Discovery & Traffic Entry|DNS, Anycast, CDN, forward/reverse proxy, Load Balancers (L4/L7), API Gateway, Ingress controllers, Service Discovery, Service Mesh / Sidecar|
+|API & Communication Patterns|Request-Response (HTTP/REST), GraphQL, gRPC/RPC, SOAP, Short & Long Polling, Server-Sent Events (SSE), WebSockets, WebRTC, Webhooks, Push vs. Pull|
+|Async Messaging & Streams|Message Queues (SQS, RabbitMQ), Pub/Sub, Event Streaming (Kafka, Pulsar), Change Data Capture (CDC), Gossip Protocol, Heartbeats, Outbox relay|
+|Data Format on the Wire|Serialization & encoding (JSON, Protobuf, Avro, Thrift), compression (gzip, Brotli, zstd), chunking & pagination|
+|REST Category|Everything Inside REST|
+|Storage Hardware & OS Internals|RAM (SRAM/DRAM), SSD/HDD, virtual memory, page cache, zero-copy I/O, file systems, blocks, 8 KB database pages|
+|Relational Databases (SQL)|PostgreSQL, MySQL InnoDB, schema, keys, normalization (1NF-5NF), row vs. column storage, transactions & ACID durability, MVCC snapshots, VACUUM & bloat|
+|Logs, Recovery & Replication|Write-Ahead Log (WAL), Redo/Undo logs, checkpoints, ARIES, single-leader, multi-leader, leaderless (Dynamo), sloppy quorums, hinted handoff|
+|Indexing & Data Structures|B-Tree, B+Tree, LSM-Tree, Hash indexes, inverted indexes (Elasticsearch), Bloom Filters, HyperLogLog, Count-Min Sketch, CRDTs|
+|NoSQL & Analytics Stores|Key-Value, Document (MongoDB), Wide-Column (Cassandra, Bigtable), Graph DBs, Time-Series DBs, NewSQL (Spanner, CockroachDB), OLAP / Warehouses (ClickHouse, Parquet, Iceberg)|
+|Caching & Memory Stores|Redis, Memcached, cache-aside / read-through / write-through / write-back, eviction policies (LRU, LFU, TTL), CDN edge cache, materialized views|
+|File / Object / Blob Storage|S3, GCS, GFS, object storage, data lakes, backups, retention/archiving, table partitioning & sharding, consistent hashing|
+|Stateful Session & Buffer Data|Session stores, dead-letter queues (DLQs), replay logs, idempotency key stores, outbox tables|
+|DECIDE Category|Everything Inside DECIDE|
+|Traffic Protection & Abuse Control|Rate Limiting (token/leaky bucket, sliding window), WAF, DDoS protection, firewalls, IP allow/deny lists, quotas, backpressure|
+|Validation & Contracts|Input validation, schema validation, API contracts, idempotency checks, deduplication, error/status codes (400, 401, 403, 409, 429)|
+|Identity, Auth & Security|Identification, Authentication (OAuth2, OIDC, JWT, Passkeys, Kerberos, SSH), Authorization (RBAC, ABAC, ACL, PDP/PEP), Zero Trust, encryption & KMS, homomorphic encryption|
+|Data Rules & Concurrency Control|CHECK / UNIQUE / FK constraints, business rules, isolation levels (Read Uncommitted to Serializable), 2PL locks, optimistic version checks, deadlock detection, distributed locks (Redlock, etcd, ZooKeeper, Chubby)|
+|Distributed Consensus & Ordering|CAP & PACELC, consistency models (strong, causal, eventual), Paxos, Raft, leader election, fencing tokens, Lamport/vector clocks, 2PC/3PC, Saga compensation|
+|Resilience & Failure Decisions|Circuit breakers, retries with backoff + jitter, timeouts, bulkheads, fallbacks, health checks, failover, cell-based isolation, workflow orchestration (Temporal)|
+|Query & Routing Decisions|SQL query optimizer & planner, consistent-hash routing, shard key selection, feature flags, A/B routing, canary/blue-green traffic splitting|
+|PLATFORM Layer|Everything That Supports All Three Jobs|
+|OS & Cloud Runtime|Processes, threads, epoll/event loops, thread pools, Docker, Kubernetes, VMs, Serverless, AWS/GCP/Azure|
+|Observability & SRE|Logs, metrics, distributed tracing, SLO/SLA/SLI, error budgets, alerting, disaster recovery, FinOps/cost|
+|Delivery, Testing & Design|SDLC, CI/CD, IaC (Terraform), unit/integration/load/chaos testing, requirements, software architecture patterns, frameworks, Frontend & Design Systems|
 ## 5 Move: data travelling between programs
 Definition of data in transit (Wikipedia, Digital data): data that "is data en route between source and destination, typically on a computer network." [5]
 That is, it has left one place and has not yet arrived at the other.
