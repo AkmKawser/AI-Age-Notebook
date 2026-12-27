@@ -48,15 +48,15 @@ Slide decks for the note Backend Communication Design Patterns. Revise the note 
 
 | File | Purpose | Use case |
 |---|---|---|
-| `Distributed Resiliency - MASTER STORYBOARD (29 Slides).gslides` | Slide deck: Distributed Resiliency - MASTER STORYBOARD (29 Slides) | Revise one section |
-| `Multiplexing & Pooling - MASTER STORYBOARD (29 Slides).gslides` | Slide deck: Multiplexing & Pooling - MASTER STORYBOARD (29 Slides) | Revise one section |
+| `Distributed Resiliency - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Distributed Resiliency - MASTER STORYBOARD (30 Slides) | Revise one section |
+| `Multiplexing & Pooling - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Multiplexing & Pooling - MASTER STORYBOARD (30 Slides) | Revise one section |
 | `Pub-Sub & Event Streaming - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Pub-Sub & Event Streaming - MASTER STORYBOARD (30 Slides) | Revise one section |
 | `Push & WebSockets - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Push & WebSockets - MASTER STORYBOARD (30 Slides) | Revise one section |
 | `Request–Response Pattern - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Request–Response Pattern - MASTER STORYBOARD (30 Slides) | Revise one section |
 | `Server-Sent Events (SSE) - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Server-Sent Events (SSE) - MASTER STORYBOARD (30 Slides) | Revise one section |
 | `Short vs. Long Polling - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Short vs. Long Polling - MASTER STORYBOARD (30 Slides) | Revise one section |
-| `Sidecar Pattern - MASTER STORYBOARD (29 Slides).gslides` | Slide deck: Sidecar Pattern - MASTER STORYBOARD (29 Slides) | Revise one section |
-| `Stateful vs. Stateless - MASTER STORYBOARD (29 Slides).gslides` | Slide deck: Stateful vs. Stateless - MASTER STORYBOARD (29 Slides) | Revise one section |
+| `Sidecar Pattern - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Sidecar Pattern - MASTER STORYBOARD (30 Slides) | Revise one section |
+| `Stateful vs. Stateless - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Stateful vs. Stateless - MASTER STORYBOARD (30 Slides) | Revise one section |
 | `Sync vs. Async (202 Accepted) - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Sync vs. Async (202 Accepted) - MASTER STORYBOARD (30 Slides) | Revise one section |
 | `Webhooks (Reverse APIs) - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Webhooks (Reverse APIs) - MASTER STORYBOARD (30 Slides) | Revise one section |
 
