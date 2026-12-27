@@ -14,8 +14,9 @@ from docx import Document
 from docx.enum.section import WD_ORIENT
 from docx.enum.table import WD_TABLE_ALIGNMENT, WD_ALIGN_VERTICAL
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.oxml import parse_xml
-from docx.oxml.ns import nsdecls
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
+from docx.oxml import OxmlElement, parse_xml
+from docx.oxml.ns import nsdecls, qn
 from docx.shared import Inches, Pt, RGBColor
 from playwright.async_api import async_playwright
 
@@ -223,10 +224,30 @@ def set_borders(t, c="CBD5E1"):
         f'</w:tblBorders>'
     ))
 
+def add_slide_link(doc, sec_num):
+    """Rule 125: clickable link directly under each section heading pointing to its Google Slides /present deck."""
+    links_path = OUT_DIR / "slides_013_links.json"
+    if not links_path.exists():
+        return
+    info = json.loads(links_path.read_text(encoding="utf-8")).get(str(sec_num))
+    if not info:
+        return
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(0)
+    p.paragraph_format.space_after = Pt(5)
+    link = OxmlElement("w:hyperlink")
+    link.set(qn("r:id"), p.part.relate_to(info["url"], RT.HYPERLINK, is_external=True))
+    run = p.add_run(f"▶ Play the animation for section {sec_num} (press Next) — {info['slides']} slides")
+    run.bold = True; run.underline = True; run.font.size = Pt(9.6); run.font.color.rgb = BLUE
+    link.append(run._r)
+    p._p.append(link)
+
+
 def add_h2(doc, text):
+    import re
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(14)
-    p.paragraph_format.space_after = Pt(6)
+    p.paragraph_format.space_after = Pt(4)
     pPr = p._p.get_or_add_pPr()
     shade(pPr, "F2F5FA")
     pPr.append(parse_xml(
@@ -236,10 +257,31 @@ def add_h2(doc, text):
     ))
     r = p.add_run(text)
     r.bold = True; r.font.size = Pt(13.5); r.font.color.rgb = RGBColor(0x1F, 0x3B, 0x8A)
+    m = re.match(r'^(\d+)\.', text.strip())
+    if m:
+        add_slide_link(doc, int(m.group(1)))
     return p
 
+def _add_with_markers(p, seg, size, color):
+    """Rule 64: bold-indigo (#302E82) sequential ordering markers."""
+    import re
+    pat = re.compile(r'\b(Step \d+|First|Second|Third|Fourth|Fifth|Next|Finally)\b')
+    pos = 0
+    for m in pat.finditer(seg):
+        if m.start() > pos:
+            r = p.add_run(seg[pos:m.start()])
+            r.font.size = Pt(size); r.font.color.rgb = color
+        rm = p.add_run(m.group(0))
+        rm.bold = True; rm.font.size = Pt(size); rm.font.color.rgb = INDIGO
+        pos = m.end()
+    if pos < len(seg):
+        r = p.add_run(seg[pos:])
+        r.font.size = Pt(size); r.font.color.rgb = color
+
+
 def add_p(doc, text, bold_lead=None, size=10.5, after=5, color=BODY, blue_brackets=True):
-    """Add a paragraph where every inline parenthetical definition (...) is styled in Blue #1D4ED8 (Rule 83)."""
+    """Add a paragraph where inline (...) definitions are Blue #1D4ED8 (Rule 83)
+    and ordering markers are Bold Indigo #302E82 (Rule 64)."""
     import re
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(0)
@@ -249,24 +291,20 @@ def add_p(doc, text, bold_lead=None, size=10.5, after=5, color=BODY, blue_bracke
         rl = p.add_run(bold_lead)
         rl.bold = True; rl.font.size = Pt(size); rl.font.color.rgb = INDIGO
     if not blue_brackets:
-        r = p.add_run(text)
-        r.font.size = Pt(size); r.font.color.rgb = color
+        _add_with_markers(p, text, size, color)
         return p
     pos = 0
     for m in re.finditer(r'\([^()]{3,}\)', text):
-        # Skip plain citation or short numeric tokens like (12A)
         grp = m.group(0)
         if re.fullmatch(r'\([0-9A-Za-z_.,\s]{1,6}\)', grp):
             continue
         if m.start() > pos:
-            r = p.add_run(text[pos:m.start()])
-            r.font.size = Pt(size); r.font.color.rgb = color
+            _add_with_markers(p, text[pos:m.start()], size, color)
         rb = p.add_run(grp)
         rb.font.size = Pt(size); rb.font.color.rgb = BLUE
         pos = m.end()
     if pos < len(text):
-        r = p.add_run(text[pos:])
-        r.font.size = Pt(size); r.font.color.rgb = color
+        _add_with_markers(p, text[pos:], size, color)
     return p
 
 def add_callout(doc, label, text, bg="FEF3C7", bar="D97706", label_rgb=AMBER):

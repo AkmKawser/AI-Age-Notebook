@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1311 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1312 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -583,6 +583,7 @@ Source text of the case study notes and templates.
 | File | Purpose | Use case |
 |---|---|---|
 | `build.py` | Builds the Database series notes (.note files here) into .docx and runs the rules gate. | Run or imported by the note tools |
+| `build_013_slides.py` | Build 9 crisp, step-by-step animated Google Slides decks (PPTX) for the 9-Section Edition of 0.13 ACID Transactions, Concurrency Control & Isolation Levels (Rule 125). | Run to build a file, page or diagram |
 | `build_013_v2_9section.py` | Build the 9-Section Story Format showcase edition of: 0.13 ACID Transactions, Concurrency Control & Isolation Levels | Run to build a file, page or diagram |
 
 ## `engine/scripts/gdocs_notes/database/learning/`

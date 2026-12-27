@@ -814,6 +814,12 @@ Folder for ACID Transactions, Concurrency Control & Isolation Levels. Holds the 
 
 Slide decks for the note 0.13 ACID Transactions, Concurrency Control & Isolation Levels. Revise the note as slides.
 
+| File | Purpose | Use case |
+|---|---|---|
+| `0.13 ACID Transactions - 01 The Hook and Quick Takeaway.gslides` | Slide deck: ACID Transactions - 01 The Hook and Quick Takeaway | Revise one section |
+| `0.13 ACID Transactions - 02 The Mental Model and Basics.gslides` | Slide deck: ACID Transactions - 02 The Mental Model and Basics | Revise one section |
+| `0.13 ACID Transactions - 03 Step-by-Step Buildup (Zero to Scale).gslides` | Slide deck: ACID Transactions - 03 Step-by-Step Buildup (Zero to Scale) | Revise one section |
+
 ## `The Notebook/1. Fundamentals/07. Security and IAM/`
 
 Folder for Security and IAM. Holds the notes of this topic.

@@ -256,9 +256,19 @@ DECKS = [
 
 
 def build_and_upload():
+    import time
     DECK_OUT.mkdir(parents=True, exist_ok=True)
     links = {}
+    if LINKS_JSON.exists():
+        old = json.loads(LINKS_JSON.read_text(encoding="utf-8"))
+        for k, v in old.items():
+            if len(v.get("id", "")) > 30 and "PerMinute" not in v.get("id", ""):
+                links[k] = v
+
     for sec_num, title, subtitle, accent, steps in DECKS:
+        if str(sec_num) in links:
+            print(f"  [SKIP {sec_num}/9] Already uploaded -> {links[str(sec_num)]['id']}", flush=True)
+            continue
         prs = Presentation()
         prs.slide_width = SLIDE_W
         prs.slide_height = SLIDE_H
@@ -270,24 +280,33 @@ def build_and_upload():
         fpath = DECK_OUT / fname
         prs.save(str(fpath))
 
-        res = subprocess.run(
-            f'gdrive mutate upload "{fpath}" --parent {SLIDES_FOLDER_ID} --mime-type "application/vnd.google-apps.presentation"',
-            shell=True, capture_output=True, text=True, encoding="utf-8", errors="replace"
-        )
-        out = res.stdout + res.stderr
-        m = re.search(r"ID:\s*([A-Za-z0-9_-]+)", out)
-        if not m:
-            # fallback: parse any 25+ char drive id
-            m = re.search(r"\b([A-Za-z0-9_-]{25,})\b", out)
-        if not m:
+        pres_id = None
+        for attempt in range(5):
+            res = subprocess.run(
+                f'gdrive mutate upload "{fpath}" --parent {SLIDES_FOLDER_ID} --mime-type "application/vnd.google-apps.presentation"',
+                shell=True, capture_output=True, text=True, encoding="utf-8", errors="replace"
+            )
+            out = res.stdout + res.stderr
+            if res.returncode == 0:
+                m = re.search(r"ID:\s*([A-Za-z0-9_-]{25,})", out)
+                if m:
+                    pres_id = m.group(1)
+                    break
+            if "429" in out or "rateLimit" in out or "Quota" in out:
+                wait = 20 * (attempt + 1)
+                print(f"  [RETRY {sec_num}/9] Rate limit, waiting {wait}s...", flush=True)
+                time.sleep(wait)
+                continue
             raise RuntimeError(f"Upload failed for {fname}:\n{out}")
-        pres_id = m.group(1)
+        if not pres_id:
+            raise RuntimeError(f"Could not upload {fname} after retries")
         present_url = f"https://docs.google.com/presentation/d/{pres_id}/present"
         links[str(sec_num)] = {"title": title, "id": pres_id, "url": present_url, "slides": len(steps) + 1}
+        LINKS_JSON.write_text(json.dumps(links, indent=2), encoding="utf-8")
         print(f"  [UPLOADED {sec_num}/9] {title} ({len(steps)+1} slides) -> {pres_id}", flush=True)
+        time.sleep(6)
 
-    LINKS_JSON.write_text(json.dumps(links, indent=2), encoding="utf-8")
-    print(f"[DONE] Saved 9 deck links to {LINKS_JSON}")
+    print(f"[DONE] Saved {len(links)}/9 deck links to {LINKS_JSON}")
 
 
 if __name__ == "__main__":
