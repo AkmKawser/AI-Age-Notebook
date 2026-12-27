@@ -825,7 +825,7 @@ Slide decks for the note 0.13 ACID Transactions, Concurrency Control & Isolation
 | `0.13 ACID Transactions - 07 When to Use, Trade-offs and Close Relatives.gslides` | Slide deck: ACID Transactions - 07 When to Use, Trade-offs and Close Relatives | Revise one section |
 | `0.13 ACID Transactions - 08 Interview QandA and Quick Recall.gslides` | Slide deck: ACID Transactions - 08 Interview QandA and Quick Recall | Revise one section |
 | `0.13 ACID Transactions - 09 References.gslides` | Slide deck: ACID Transactions - 09 References | Revise one section |
-| `ACID Transactions - MASTER STORYBOARD (26 Slides).gslides` | Slide deck: ACID Transactions - MASTER STORYBOARD (26 Slides) | Revise one section |
+| `ACID Transactions - MASTER STORYBOARD (43 Slides).gslides` | Slide deck: ACID Transactions - MASTER STORYBOARD (43 Slides) | Revise one section |
 
 ## `The Notebook/1. Fundamentals/07. Security and IAM/`
 
