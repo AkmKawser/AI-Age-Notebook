@@ -40,7 +40,7 @@ Whenever a note, slide, diagram, or universal rule standard changes (`documentat
 
 ## Two-Way Sheet ↔ Drive Deletion & Sync Watcher (Rule 135)
 
-`engine/scripts/watch_sheet_drive_sync.py` snapshots every row's linked Google Doc ID and Google Slides ID from the Master Index Google Sheet (`1xuh09LYh2aAujbwUbKl9THtWlonRdUy7eJOEFJuChrk`). It **never** auto-deletes or auto-restores anything:
+`engine/scripts/watch_sheet_drive_sync.py` snapshots every row's linked Google Doc ID and Google Slides ID from the Master Index Google Sheet (`1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`). It **never** auto-deletes or auto-restores anything:
 
 - If a row is removed from the Master Sheet, it records an approval alert in `engine/state/sheet_drive_sync_alerts.md` asking the user whether to also delete the linked Google Doc & Google Slides deck.
 - If a tracked Google Doc or Slides deck is deleted/trashed in Drive, it asks whether to also remove its row from the Master Sheet.

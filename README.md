@@ -72,7 +72,7 @@ AI-Age-Notebook/
 └── Archived/            Older Markdown notes and projects
 ```
 
-Each subject tracks its topics in a **cloud-first Master Index Google Sheet** (local `.docx` mirror retired per user request). So far there is one: [System Design — Master Outline & Document Directory (Google Sheet)](https://docs.google.com/spreadsheets/d/1xuh09LYh2aAujbwUbKl9THtWlonRdUy7eJOEFJuChrk/edit).
+Each subject tracks its topics in a **cloud-first Master Index Google Sheet** (local `.docx` mirror retired per user request). So far there is one: [System Design — Master Outline & Document Directory (Google Sheet)](https://docs.google.com/spreadsheets/d/1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0/edit).
 
 Current finalized standards:
 - **Notes:** 9-Section Story Format + Pro C4-Plus diagrams → [`documentation/note-gold-standard.md`](documentation/note-gold-standard.md)
@@ -115,7 +115,7 @@ How courses and books are read: [documentation/courses-and-books.md](documentati
 
 Files dropped in `Ingestion/Random/` stay on the computer and are never committed.
 
-Links are kept on the **`Source Links`** tab of the [Master Index Google Sheet](https://docs.google.com/spreadsheets/d/1xuh09LYh2aAujbwUbKl9THtWlonRdUy7eJOEFJuChrk/edit), and curated community/GitHub links live on the **`External Resources`** tab.
+Links are kept on the **`Source Links`** tab of the [Master Index Google Sheet](https://docs.google.com/spreadsheets/d/1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0/edit), and curated community/GitHub links live on the **`External Resources`** tab.
 
 ## Scripts
 
