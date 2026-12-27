@@ -1,15 +1,22 @@
-"""Standards Sync Watcher — tracks which written notes match the latest note, diagram & slide standards.
+"""Standards Sync Watcher (Sheet-First v2) — tracks which written notes match the latest standards.
 
-Whenever a canonical standard file changes (note gold standard, slide gold standard, Pro C4-Plus
-diagram library, shared universal opener, animated Relation GIF, or universal rules), this
-watcher computes a new component-level SHA256 fingerprint, automatically marks every previously
-synced note as `Needs Update` (listing the exact components that drifted), regenerates
-`documentation/standards-sync-status.md`, and announces drift via `watch_agent_activity.py`.
+Whenever a canonical standard file changes (9-Section note gold standard, 30-Slide Zero-GIF
+animated slide gold standard, Pro C4-Plus 4K diagram engine, shared universal opener,
+universal rules, system-design rules, or rules gate checker), this watcher computes a new
+component-level SHA256 fingerprint, automatically flags every older written note as
+`Needs Update` (listing the exact components that drifted), regenerates
+`documentation/standards-sync-status.md`, exports an atomic Google Sheets batch payload
+(`engine/state/sheet_standards_sync_batch.json` + `sheet_standards_sync_raw.json`), and
+announces drift via `watch_agent_activity.py`.
+
+Single source of truth: Master Index Google Sheet (`1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`).
+Deprecated legacy Master Index Google Doc and `compass_2x3_relationship_animated.gif` removed.
 
 Usage:
     python engine/scripts/watch_standards_sync.py status
-    python engine/scripts/watch_standards_sync.py mark-synced 1.8.13 [1.0 ...]
-    python engine/scripts/watch_standards_sync.py --once
+    python engine/scripts/watch_standards_sync.py mark-synced "1. Fundamentals:3" ["1. Fundamentals:5" ...]
+    python engine/scripts/watch_standards_sync.py mark-prefix "Backend Execution Patterns"
+    python engine/scripts/watch_standards_sync.py --once --export-sheet-batch
     python engine/scripts/watch_standards_sync.py --watch
 """
 from __future__ import annotations
@@ -27,32 +34,44 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 LEDGER_PATH = REPO / "engine" / "state" / "note_standards_ledger.json"
 REPORT_PATH = REPO / "documentation" / "standards-sync-status.md"
-PLAIN_REPORT_PATH = REPO / "engine" / "state" / "standards_sync_tab.txt"
+SHEET_BATCH_PATH = REPO / "engine" / "state" / "sheet_standards_sync_batch.json"
+SHEET_RAW_PATH = REPO / "engine" / "state" / "sheet_standards_sync_raw.json"
 LOCK_PATH = REPO / "engine" / "state" / "watch_standards_sync.lock"
-INDEX_DOC_ID = "1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY"
-INDEX_OUTLINE_TAB = "t.avot8g27g9t9"
-INDEX_SYNC_TAB = "t.24755hx16imo"
 ACTIVITY_SCRIPT = REPO / "engine" / "scripts" / "watch_agent_activity.py"
 
+MASTER_SHEET_ID = "1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0"
+SHEET_TABS: list[tuple[str, int, str]] = [
+    ("1. Fundamentals", 1611281987, "A1:H260"),
+    ("2. HLD",          1012203717, "A1:H150"),
+    ("4. Projects",      356172344, "A1:H100"),
+]
+
 STANDARD_FILES: dict[str, tuple[str, Path]] = {
-    "note":    ("9-Section Note Standard",    REPO / "documentation" / "note-gold-standard.md"),
-    "slide":   ("10-Slide Master Standard",   REPO / "documentation" / "slide-gold-standard.md"),
-    "diagram": ("Pro C4-Plus Diagram Engine", REPO / "engine" / "scripts" / "pro_c4_diagrams.py"),
-    "opener":  ("Universal Opener Module",    REPO / "engine" / "scripts" / "gdocs_notes" / "slides" / "universal_opener.py"),
-    "rel_gif": ("6-Pillar Relation GIF",      REPO / "engine" / "scripts" / "gdocs_notes" / "slides" / "assets" / "compass_2x3_relationship_animated.gif"),
-    "rules":   ("Universal Rules",            REPO / "rules" / "universal_rules.md"),
+    "note":     ("9-Section Note Standard (Rule 116/138)", REPO / "documentation" / "note-gold-standard.md"),
+    "slide":    ("30-Slide Zero-GIF Standard (Rule 138)",  REPO / "documentation" / "slide-gold-standard.md"),
+    "diagram":  ("Pro C4-Plus 4K Diagram Engine",          REPO / "engine" / "scripts" / "pro_c4_diagrams.py"),
+    "opener":   ("Universal Opener Module",                REPO / "engine" / "scripts" / "gdocs_notes" / "slides" / "universal_opener.py"),
+    "rules":    ("Universal Rules",                        REPO / "rules" / "universal_rules.md"),
+    "sd_rules": ("System Design Rules",                    REPO / "rules" / "rules-system_design.md"),
+    "gate":     ("Rules Gate Checker",                     REPO / "engine" / "scripts" / "watch_rules_gate.py"),
 }
 
 LABELS = {
-    "note":    "Note (9-Section)",
-    "slide":   "Slide (10-Slide Deck)",
-    "diagram": "Diagram (Pro C4-Plus)",
-    "opener":  "Opener (universal_opener.py)",
-    "rel_gif": "Relation GIF",
-    "rules":   "Universal Rules",
+    "note":     "Note (9-Section / 9.7in)",
+    "slide":    "Slide (30-Slide Zero-GIF)",
+    "diagram":  "Diagram (Pro C4-Plus 4K)",
+    "opener":   "Opener (universal_opener.py)",
+    "rules":    "Universal Rules (R138+)",
+    "sd_rules": "System Design Rules",
+    "gate":     "Rules Gate Checker",
 }
 
-WRITTEN_STATUSES = {"written", "done", "complete", "completed", "published"}
+WRITTEN_STATUSES = {"written", "done", "complete", "completed", "published", "migrated"}
+
+GREEN_BG = {"red": 0.863, "green": 0.988, "blue": 0.906}
+GREEN_FG = {"red": 0.086, "green": 0.396, "blue": 0.204}
+AMBER_BG = {"red": 0.996, "green": 0.953, "blue": 0.780}
+AMBER_FG = {"red": 0.573, "green": 0.251, "blue": 0.055}
 
 
 def sha8(path: Path) -> str:
@@ -72,54 +91,72 @@ def compute_standard_hashes() -> tuple[str, dict[str, str]]:
     return overall, comps
 
 
-def read_master_index_notes(existing_notes: dict[str, dict] | None = None) -> list[dict]:
-    """Read outline rows from the CLOUD Master Index Google Doc (fallback: cached ledger)."""
-    try:
-        res = subprocess.run(
-            f'gdocs readonly extract-tables {INDEX_DOC_ID} --tab {INDEX_OUTLINE_TAB} --json',
-            shell=True, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30
-        )
-        if res.returncode == 0 and res.stdout.strip():
+def read_sheet_notes(existing_notes: dict[str, dict] | None = None) -> tuple[list[dict], bool]:
+    """Read live note rows from Master Google Sheet (fallback: cached ledger)."""
+    rows: list[dict] = []
+    live_ok = False
+    for tab_name, gid, rng in SHEET_TABS:
+        try:
+            res = subprocess.run(
+                ["gsheets", "readonly", "read", MASTER_SHEET_ID, f"'{tab_name}'!{rng}", "--json"],
+                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30,
+            )
+            if res.returncode != 0 or not res.stdout.strip():
+                continue
             data = json.loads(res.stdout)
-            tables = data.get("tables", data) if isinstance(data, dict) else data
-            for tbl in tables:
-                trows = tbl.get("rows", []) if isinstance(tbl, dict) else tbl
-                if not trows or len(trows) < 10:
+            if not isinstance(data, list) or len(data) < 2:
+                continue
+            live_ok = True
+            for idx, r in enumerate(data[1:], start=2):
+                if not r or not str(r[0]).strip():
                     continue
-                header = [str(c).strip().lower() for c in (trows[0].get("cells", trows[0]) if isinstance(trows[0], dict) else trows[0])]
-                if any("sub-sub-topic" in h for h in header):
-                    rows = []
-                    for r in trows[1:]:
-                        vals = [str(c).strip().replace("\n", " ") for c in (r.get("cells", r) if isinstance(r, dict) else r)]
-                        if len(vals) < 6 or not vals[0]:
-                            continue
-                        code, topic, sub_topic, title, note_type, status = vals[:6]
-                        is_written = status.lower() in WRITTEN_STATUSES or status.lower().startswith("written")
-                        rows.append({
-                            "code": code, "topic": topic, "sub_topic": sub_topic,
-                            "title": title, "note_type": note_type,
-                            "index_status": status, "written": is_written,
-                        })
-                    if rows:
-                        return rows
-    except Exception:
-        pass
-    # Fallback to already-cached notes in ledger so offline/rate-limited scans still work cleanly
+                sub_topic = str(r[0]).strip()
+                if sub_topic.startswith("▸"):
+                    continue
+                title = str(r[1]).strip() if len(r) > 1 else ""
+                pillars = str(r[2]).strip() if len(r) > 2 else ""
+                note_type = str(r[3]).strip() if len(r) > 3 else ""
+                status = str(r[4]).strip() if len(r) > 4 else ""
+                sheet_sync = str(r[7]).strip() if len(r) > 7 else ""
+                is_written = status.lower() in WRITTEN_STATUSES or status.lower().startswith("written")
+                key = f"{tab_name}:{idx}"
+                rows.append({
+                    "key": key,
+                    "tab": tab_name,
+                    "gid": gid,
+                    "row": idx,
+                    "sub_topic": sub_topic,
+                    "title": title,
+                    "pillars": pillars,
+                    "note_type": note_type,
+                    "index_status": status,
+                    "sheet_sync": sheet_sync,
+                    "written": is_written,
+                })
+        except Exception:
+            continue
+
+    if rows:
+        return rows, live_ok
     if existing_notes:
         return [
-            {k: v[k] for k in ("code", "topic", "sub_topic", "title", "note_type", "index_status", "written")}
+            {k: v.get(k, "") for k in ("key", "tab", "gid", "row", "sub_topic", "title", "pillars", "note_type", "index_status", "sheet_sync", "written")}
             for v in existing_notes.values()
-        ]
-    return []
+            if v.get("key")
+        ], False
+    return [], False
 
 
 def load_ledger() -> dict:
     if LEDGER_PATH.exists():
         try:
-            return json.loads(LEDGER_PATH.read_text(encoding="utf-8"))
+            data = json.loads(LEDGER_PATH.read_text(encoding="utf-8"))
+            if data.get("version") == 2:
+                return data
         except Exception:
             pass
-    return {"version": 1, "current_std_hash": "", "component_hashes": {}, "notes": {}}
+    return {"version": 2, "source": "google-sheet", "sheet_id": MASTER_SHEET_ID,
+            "current_std_hash": "", "component_hashes": {}, "notes": {}}
 
 
 def save_ledger(data: dict) -> None:
@@ -128,11 +165,7 @@ def save_ledger(data: dict) -> None:
 
 
 def recompute_missing(synced_hashes: dict[str, str], current_comps: dict[str, str]) -> list[str]:
-    missing = []
-    for k in ("note", "diagram", "slide", "opener", "rel_gif", "rules"):
-        if synced_hashes.get(k) != current_comps.get(k):
-            missing.append(LABELS[k])
-    return missing
+    return [LABELS[k] for k in STANDARD_FILES if synced_hashes.get(k) != current_comps.get(k)]
 
 
 def scan(announce_on_drift: bool = False) -> dict:
@@ -140,93 +173,152 @@ def scan(announce_on_drift: bool = False) -> dict:
     ledger = load_ledger()
     prev_overall = ledger.get("current_std_hash", "")
     prev_comps = ledger.get("component_hashes", {})
+    changed_components = [LABELS[k] for k in STANDARD_FILES if prev_comps and prev_comps.get(k) != comps.get(k)]
 
-    changed_components = [
-        LABELS[k] for k in STANDARD_FILES if prev_comps and prev_comps.get(k) != comps.get(k)
-    ]
-
-    notes_map: dict[str, dict] = ledger.get("notes", {})
-    index_rows = read_master_index_notes(existing_notes=notes_map)
+    old_notes: dict[str, dict] = ledger.get("notes", {})
+    sheet_rows, live_ok = read_sheet_notes(existing_notes=old_notes)
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
 
-    for row in index_rows:
-        code = row["code"]
-        entry = notes_map.get(code, {})
-        synced_hashes = entry.get("synced_hashes", {})
+    new_notes: dict[str, dict] = {}
+    for row in sheet_rows:
+        key = row["key"]
+        prev = old_notes.get(key, {})
+        synced_hashes = prev.get("synced_hashes", {})
         if row["written"]:
             missing = recompute_missing(synced_hashes, comps)
             sync_state = "Synced" if not missing else "Needs Update"
         else:
             missing = []
-            sync_state = "Not Written"
-
-        notes_map[code] = {
+            sync_state = "—"
+        new_notes[key] = {
             **row,
             "sync_state": sync_state,
             "synced_hashes": synced_hashes,
-            "last_synced": entry.get("last_synced", ""),
+            "last_synced": prev.get("last_synced", ""),
+            "last_synced_hash": prev.get("last_synced_hash", ""),
             "missing_upgrades": missing,
             "last_checked": now,
         }
 
-    ledger["version"] = 1
-    ledger["current_std_hash"] = overall
-    ledger["component_hashes"] = comps
-    ledger["last_scan"] = now
-    ledger["notes"] = notes_map
+    ledger.update({
+        "version": 2,
+        "source": "google-sheet",
+        "sheet_id": MASTER_SHEET_ID,
+        "current_std_hash": overall,
+        "component_hashes": comps,
+        "last_scan": now,
+        "last_scan_live_sheet": live_ok,
+        "notes": new_notes,
+    })
     save_ledger(ledger)
     write_report(ledger)
+    export_sheet_batches(ledger)
 
     if announce_on_drift and prev_overall and prev_overall != overall:
-        msg = f"Standards changed ({prev_overall} -> {overall}): {', '.join(changed_components) or 'config'}. Updated standards-sync-status.md."
+        msg = (
+            f"Standards changed (STD-{prev_overall} -> STD-{overall}): "
+            f"{', '.join(changed_components) or 'standard file'}. "
+            f"Older Synced notes flipped to Needs Update — run sheet_standards_sync_batch.json to sync Sheet!"
+        )
         try:
             subprocess.run(
                 [sys.executable, str(ACTIVITY_SCRIPT), "say", "--agent", "standards-watcher", msg],
-                timeout=15, capture_output=True
+                timeout=15, capture_output=True,
             )
         except Exception:
             pass
     return ledger
 
 
-def mark_synced(codes: list[str]) -> dict:
-    ledger = scan(announce_on_drift=False)
+def mark_synced_keys(keys: list[str], ledger: dict | None = None) -> list[str]:
+    if ledger is None:
+        ledger = scan(announce_on_drift=False)
     comps = ledger["component_hashes"]
+    overall = ledger["current_std_hash"]
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
     updated = []
-    for code in codes:
-        if code in ledger["notes"]:
-            ledger["notes"][code]["synced_hashes"] = dict(comps)
-            ledger["notes"][code]["sync_state"] = "Synced"
-            ledger["notes"][code]["missing_upgrades"] = []
-            ledger["notes"][code]["last_synced"] = now
-            updated.append(code)
+    for k in keys:
+        if k in ledger["notes"]:
+            n = ledger["notes"][k]
+            n["synced_hashes"] = dict(comps)
+            n["sync_state"] = "Synced"
+            n["missing_upgrades"] = []
+            n["last_synced"] = now
+            n["last_synced_hash"] = overall
+            updated.append(k)
         else:
-            print(f"WARNING: code '{code}' not found in Master Index ledger.")
+            print(f"WARNING: key '{k}' not found in Sheet ledger.")
     save_ledger(ledger)
     write_report(ledger)
-    print(f"Marked Synced ({ledger['current_std_hash']}): {', '.join(updated) if updated else 'none'}")
-    return ledger
+    export_sheet_batches(ledger)
+    return updated
+
+
+def export_sheet_batches(ledger: dict) -> tuple[int, int]:
+    """Generate atomic gsheets batch + raw-batch payloads for every row whose Col H drifted."""
+    ops = []
+    reqs = []
+    synced_cnt = needs_cnt = 0
+    for n in ledger["notes"].values():
+        if not n.get("written"):
+            continue
+        desired = n["sync_state"]
+        if desired == "Synced":
+            synced_cnt += 1
+        else:
+            needs_cnt += 1
+        if n.get("sheet_sync") != desired:
+            ops.append({
+                "op": "write",
+                "range": f"'{n['tab']}'!H{n['row']}",
+                "data": [[desired]],
+            })
+            bg, fg = (GREEN_BG, GREEN_FG) if desired == "Synced" else (AMBER_BG, AMBER_FG)
+            reqs.append({
+                "repeatCell": {
+                    "range": {
+                        "sheetId": n["gid"],
+                        "startRowIndex": n["row"] - 1,
+                        "endRowIndex": n["row"],
+                        "startColumnIndex": 7,
+                        "endColumnIndex": 8,
+                    },
+                    "cell": {
+                        "userEnteredFormat": {
+                            "backgroundColor": bg,
+                            "horizontalAlignment": "CENTER",
+                            "textFormat": {"foregroundColor": fg, "bold": True},
+                        }
+                    },
+                    "fields": "userEnteredFormat(backgroundColor,horizontalAlignment,textFormat(foregroundColor,bold))",
+                }
+            })
+    SHEET_BATCH_PATH.parent.mkdir(parents=True, exist_ok=True)
+    SHEET_BATCH_PATH.write_text(json.dumps(ops, indent=2, ensure_ascii=False), encoding="utf-8")
+    SHEET_RAW_PATH.write_text(json.dumps({"requests": reqs}, indent=2, ensure_ascii=False), encoding="utf-8")
+    return len(ops), synced_cnt + needs_cnt
 
 
 def write_report(ledger: dict) -> None:
     notes = list(ledger["notes"].values())
-    written = [n for n in notes if n["written"]]
-    synced = [n for n in written if n["sync_state"] == "Synced"]
-    needs = [n for n in written if n["sync_state"] == "Needs Update"]
-    not_written = [n for n in notes if not n["written"]]
+    written = [n for n in notes if n.get("written")]
+    synced = [n for n in written if n.get("sync_state") == "Synced"]
+    needs = [n for n in written if n.get("sync_state") == "Needs Update"]
+    planned = [n for n in notes if not n.get("written")]
+    drifted_sheet = [n for n in written if n.get("sheet_sync") != n.get("sync_state")]
 
     lines = [
-        "# Standards Sync Status (Auto-Generated)",
+        "# Standards Sync Status (Auto-Generated · Sheet-First v2)",
         "",
         "> Managed by `engine/scripts/watch_standards_sync.py`. Do not edit by hand.",
-        f"> **Last Scan:** `{ledger.get('last_scan', '')}` · **Active Standard Hash:** `STD-{ledger.get('current_std_hash', '')}`",
+        f"> **Last Scan:** `{ledger.get('last_scan', '')}` · **Active Standard Hash:** `STD-{ledger.get('current_std_hash', '')}` · **Sheet Live Read:** `{ledger.get('last_scan_live_sheet', False)}`",
+        f"> **Master Sheet:** [`1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`](https://docs.google.com/spreadsheets/d/{MASTER_SHEET_ID}/edit)",
         "",
         "## 1. Summary Dashboard",
         "",
-        "| Total Topics | Written | Synced (Up-to-Date) | Needs Update | Not Written |",
-        "|---:|---:|---:|---:|---:|",
-        f"| {len(notes)} | {len(written)} | **{len(synced)}** | **{len(needs)}** | {len(not_written)} |",
+        "| Total Topics | Written / Migrated | Synced (Latest Std) | Needs Update | Planned | Sheet Drift Pending |",
+        "|---:|---:|---:|---:|---:|---:|",
+        f"| {len(notes)} | {len(written)} | **{len(synced)}** | **{len(needs)}** | {len(planned)} | **{len(drifted_sheet)}** |",
         "",
         "## 2. Active Standard Fingerprints",
         "",
@@ -238,74 +330,40 @@ def write_report(ledger: dict) -> None:
         rel = path.relative_to(REPO).as_posix()
         lines.append(f"| {label} | `{rel}` | `{comps.get(key, '')}` |")
 
-    lines.extend([
-        "",
-        "## 3. Synced Notes (Match Current Standard)",
-        "",
-    ])
+    lines.extend(["", f"## 3. Synced Notes (`STD-{ledger.get('current_std_hash', '')}`) — {len(synced)}", ""])
     if synced:
-        lines.append("| Code | Topic | Title | Last Synced |")
-        lines.append("|---|---|---|---|")
+        lines.extend(["| Tab:Row | Sub-Topic | Title | Last Synced |", "|---|---|---|---|"])
         for n in synced:
-            lines.append(f"| `{n['code']}` | {n['sub_topic']} | {n['title']} | {n.get('last_synced', '')} |")
+            lines.append(f"| `{n['key']}` | {n['sub_topic']} | {n['title']} | {n.get('last_synced', '')} |")
     else:
         lines.append("_None currently match the active standard hash._")
 
-    lines.extend([
-        "",
-        f"## 4. Written Notes That Need Update ({len(needs)})",
-        "",
-        "| Code | Topic | Title | Missing Upgrades |",
-        "|---|---|---|---|",
-    ])
-    for n in needs:
-        miss = ", ".join(n["missing_upgrades"]) if n["missing_upgrades"] else "Unverified"
-        lines.append(f"| `{n['code']}` | {n['sub_topic']} | {n['title']} | {miss} |")
+    lines.extend(["", f"## 4. Written Notes That Need Update ({len(needs)})", ""])
+    if needs:
+        lines.extend(["| Tab:Row | Sub-Topic | Title | Sheet Currently | Missing Upgrades |", "|---|---|---|---|---|"])
+        for n in needs:
+            miss = ", ".join(n.get("missing_upgrades") or ["Unverified"])
+            lines.append(f"| `{n['key']}` | {n['sub_topic']} | {n['title']} | `{n.get('sheet_sync', '—')}` | {miss} |")
 
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     REPORT_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # Plain-text version for reliable Google Docs tab sync via `gdocs mutate write`
-    plain = [
-        "STANDARDS SYNC STATUS DASHBOARD",
-        f"Last Scan: {ledger.get('last_scan', '')}   |   Active Standard: STD-{ledger.get('current_std_hash', '')}",
-        "Managed automatically by engine/scripts/watch_standards_sync.py (Watcher #9)",
-        "",
-        "1. SUMMARY",
-        f"Total Topics : {len(notes)}",
-        f"Written      : {len(written)}",
-        f"Synced       : {len(synced)}   (matches latest 9-Section + Pro C4-Plus + 10-Slide Master Deck)",
-        f"Needs Update : {len(needs)}   (written on older format — queued for upgrade)",
-        f"Not Written  : {len(not_written)}",
-        "",
-        "2. ACTIVE STANDARD FINGERPRINTS",
-    ]
-    for key, (label, _) in STANDARD_FILES.items():
-        plain.append(f"  {label:<28}: {comps.get(key, '')}")
-    plain.extend(["", f"3. SYNCED NOTES ({len(synced)})"])
-    for n in synced:
-        plain.append(f"  [OK] {n['code']}  —  {n['title']}  (synced {n.get('last_synced', '')})")
-    plain.extend(["", f"4. WRITTEN NOTES THAT NEED UPDATE ({len(needs)})"])
-    for n in needs:
-        miss = ", ".join(n["missing_upgrades"]) if n["missing_upgrades"] else "Unverified"
-        plain.append(f"  [NEEDS UPDATE] {n['code']}  —  {n['title']}  |  Missing: {miss}")
-    PLAIN_REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    PLAIN_REPORT_PATH.write_text("\n".join(plain) + "\n", encoding="utf-8")
-
 
 def print_status(ledger: dict) -> None:
     notes = list(ledger["notes"].values())
-    written = [n for n in notes if n["written"]]
-    synced = [n for n in written if n["sync_state"] == "Synced"]
-    needs = [n for n in written if n["sync_state"] == "Needs Update"]
+    written = [n for n in notes if n.get("written")]
+    synced = [n for n in written if n.get("sync_state") == "Synced"]
+    needs = [n for n in written if n.get("sync_state") == "Needs Update"]
+    drifted = [n for n in written if n.get("sheet_sync") != n.get("sync_state")]
     print(f"Standard Hash : STD-{ledger['current_std_hash']}")
+    print(f"Live Sheet    : {ledger.get('last_scan_live_sheet', False)}")
     print(f"Total Topics  : {len(notes)}")
-    print(f"Written       : {len(written)}")
+    print(f"Written/Mig   : {len(written)}")
     print(f"  Synced      : {len(synced)}")
     print(f"  Needs Update: {len(needs)}")
-    if synced:
-        print("Synced codes  :", ", ".join(n["code"] for n in synced))
+    print(f"  Sheet Drift : {len(drifted)} row(s) pending update")
     print(f"Report        : {REPORT_PATH}")
+    print(f"Sheet Batch   : {SHEET_BATCH_PATH}")
 
 
 def acquire_lock() -> bool:
@@ -324,23 +382,31 @@ def acquire_lock() -> bool:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Track which written notes match the latest standards.")
-    ap.add_argument("cmd", nargs="?", default="status", choices=["status", "mark-synced"])
-    ap.add_argument("codes", nargs="*", help="Note codes for mark-synced (e.g., 1.8.13)")
+    ap = argparse.ArgumentParser(description="Sheet-first Standards Sync Watcher v2.")
+    ap.add_argument("cmd", nargs="?", default="status", choices=["status", "mark-synced", "mark-prefix"])
+    ap.add_argument("targets", nargs="*", help="Keys (e.g. '1. Fundamentals:3') or Sub-Topic prefixes")
     ap.add_argument("--once", action="store_true", help="Run one scan and exit")
     ap.add_argument("--watch", action="store_true", help="Poll continuously every 60s")
-    ap.add_argument("--sync-tab", action="store_true", help="Push standards-sync-status.md to the Master Index Standards Sync tab")
+    ap.add_argument("--export-sheet-batch", action="store_true", help="Export atomic Sheet update JSON files")
     args = ap.parse_args()
 
     if args.cmd == "mark-synced":
-        if not args.codes:
-            ap.error("mark-synced requires at least one note code (e.g., 1.8.13)")
-        mark_synced(args.codes)
-        if args.sync_tab:
-            subprocess.run(
-                f'gdocs mutate write {INDEX_DOC_ID} --file "{PLAIN_REPORT_PATH}" --clear --tab {INDEX_SYNC_TAB}',
-                shell=True, timeout=60
-            )
+        if not args.targets:
+            ap.error("mark-synced requires at least one key (e.g. '1. Fundamentals:3')")
+        updated = mark_synced_keys(args.targets)
+        print(f"Marked Synced: {len(updated)} note(s)")
+        return
+
+    if args.cmd == "mark-prefix":
+        if not args.targets:
+            ap.error("mark-prefix requires at least one sub-topic prefix")
+        ledger = scan(announce_on_drift=False)
+        keys = [
+            k for k, n in ledger["notes"].items()
+            if n.get("written") and any(n.get("sub_topic", "").startswith(p) for p in args.targets)
+        ]
+        updated = mark_synced_keys(keys, ledger=ledger)
+        print(f"Marked Synced by prefix {args.targets}: {len(updated)} note(s)")
         return
 
     if args.watch:
@@ -359,11 +425,6 @@ def main() -> None:
 
     ledger = scan(announce_on_drift=False)
     print_status(ledger)
-    if args.sync_tab:
-        subprocess.run(
-            f'gdocs mutate write {INDEX_DOC_ID} --file "{PLAIN_REPORT_PATH}" --clear --tab {INDEX_SYNC_TAB}',
-            shell=True, timeout=60
-        )
 
 
 if __name__ == "__main__":
