@@ -7466,3 +7466,14 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 - **Agentic Log**:
   - Updated **Rule 125** in `rules/universal_rules.md` and `documentation/note-gold-standard.md` to require **`CENTER` alignment** on every slide preview thumbnail and `Play the animation for section N (press Next)` link.
   - Applied `WD_ALIGN_PARAGRAPH.CENTER` in `add_slide_link()` of `build_013_v2_9section.py`, rebuilt, and updated live Google Doc `1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI` in-place.
+
+
+---
+
+## 2026-12-27 — Added Complete Exhaustive MOVE/REST/DECIDE/PLATFORM Tables to Science of Backend
+
+- **User Request**: Add the exhaustive `MOVE`, `REST`, `DECIDE`, and `PLATFORM` tables covering all 314 Master Outline rows directly into `Science of Backend` before continuing slide design.
+- **Agentic Log**:
+  - Non-destructively inserted and styled 4 color-coded `648pt` tables (`MOVE` 6 rows, `REST` 8 rows, `DECIDE` 7 rows, `PLATFORM` 3 rows) right before `5. Move: data travelling between programs` in live Google Doc `16je6iDXAxbsY5UTzozjf49kf_a0Azs1cw2cvjuz9RXY` (zero deletions, Rule 21/22/23/44/50 compliant).
+  - Synced the same subsection into local `engine/scripts/gdocs_notes/data/notes/science_of_backend.note`.
+  - Announced via `watch_agent_activity.py`.
