@@ -1,0 +1,188 @@
+[
+  {
+    "op": "write",
+    "range": "'Dashboard'!A1:H18",
+    "data": [
+      [
+        "SYSTEM DESIGN \u2014 MASTER OUTLINE & DOCUMENT DIRECTORY",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Live Cloud Dashboard  \u00b7  Google Sheets is the Single Source of Truth  \u00b7  Auto-Updates When You Edit Any Row",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "TOTAL TOPICS",
+        "WRITTEN",
+        "MIGRATED",
+        "PLANNED",
+        "SYNCED (LATEST STD)",
+        "NEEDS UPDATE",
+        "WRITTEN %",
+        "DEFERRED TRACKS"
+      ],
+      [
+        "=SUM(B9:B11)",
+        "=SUM(C9:C11)",
+        "=SUM(D9:D11)",
+        "=SUM(E9:E11)",
+        "=SUM(F9:F11)",
+        "=SUM(G9:G11)",
+        "=IF(A5>0,B5/A5,0)",
+        "AI \u00b7 ML \u00b7 LLD \u00b7 Mobile"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "PILLAR BREAKDOWN (LIVE FORMULAS)",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Pillar / Tab",
+        "Total",
+        "Written",
+        "Migrated",
+        "Planned",
+        "Synced",
+        "Needs Update",
+        "Drive Folder"
+      ],
+      [
+        "1. Fundamentals",
+        "=COUNTA('1. Fundamentals'!B2:B500)",
+        "=COUNTIF('1. Fundamentals'!D2:D500,\"Written\")",
+        "=COUNTIF('1. Fundamentals'!D2:D500,\"Migrated\")",
+        "=COUNTIF('1. Fundamentals'!D2:D500,\"Planned\")",
+        "=COUNTIF('1. Fundamentals'!G2:G500,\"Synced\")",
+        "=COUNTIF('1. Fundamentals'!G2:G500,\"Needs Update\")",
+        "=HYPERLINK(\"https://drive.google.com/drive/folders/1U_sScWwjWa72M5EMReHfT73NNUCo-GNx\",\"Open Folder \u2197\")"
+      ],
+      [
+        "2. High-Level Design (HLD)",
+        "=COUNTA('2. HLD'!B2:B500)",
+        "=COUNTIF('2. HLD'!D2:D500,\"Written\")",
+        "=COUNTIF('2. HLD'!D2:D500,\"Migrated\")",
+        "=COUNTIF('2. HLD'!D2:D500,\"Planned\")",
+        "=COUNTIF('2. HLD'!G2:G500,\"Synced\")",
+        "=COUNTIF('2. HLD'!G2:G500,\"Needs Update\")",
+        "=HYPERLINK(\"https://drive.google.com/drive/folders/1XPcF27WhZi1ICS4LjfC0CrJURQdPYAeq\",\"Open Folder \u2197\")"
+      ],
+      [
+        "4. Real-World Projects",
+        "=COUNTA('4. Projects'!B2:B500)",
+        "=COUNTIF('4. Projects'!D2:D500,\"Written\")",
+        "=COUNTIF('4. Projects'!D2:D500,\"Migrated\")",
+        "=COUNTIF('4. Projects'!D2:D500,\"Planned\")",
+        "=COUNTIF('4. Projects'!G2:G500,\"Synced\")",
+        "=COUNTIF('4. Projects'!G2:G500,\"Needs Update\")",
+        "=HYPERLINK(\"https://drive.google.com/drive/folders/1smzvfLnXhZn5iasg7U_yMVq8ZPX4-Do3\",\"Open Folder \u2197\")"
+      ],
+      [
+        "TOTAL",
+        "=SUM(B9:B11)",
+        "=SUM(C9:C11)",
+        "=SUM(D9:D11)",
+        "=SUM(E9:E11)",
+        "=SUM(F9:F11)",
+        "=SUM(G9:G11)",
+        "=IF(B12=C12+D12+E12,\"\u2713 Reconciled\",\"Check\")"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "DEFERRED TRACKS (NOT STARTED YET)",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "AI System Design  \u00b7  ML System Design  \u00b7  Low-Level Design (LLD)  \u00b7  Mobile System Design \u2014 will be added later as separate tabs.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ACTIVE STANDARDS (GOLD STANDARD SAMPLES)",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Note Standard (9-Section)",
+        "=HYPERLINK(\"https://docs.google.com/document/d/1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI/edit\",\"ACID Transactions \u2014 9-Section Note \u2197\")",
+        "",
+        "",
+        "Slide Standard (Zero-GIF)",
+        "=HYPERLINK(\"https://docs.google.com/presentation/d/1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs/present\",\"ACID Transactions \u2014 26-Slide Deck \u2197\")",
+        "",
+        ""
+      ]
+    ]
+  }
+]
