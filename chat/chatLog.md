@@ -7314,3 +7314,17 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Inserted **10 new outline rows** (`2.0.1`, `2.1.15`–`2.1.19`, `2.5.8`, `2.6.8`–`2.6.9`, `2.8.0`) with `Status: Planned`, `Added On: 2026-12-27 06:28`, `System Design?: Yes` filled `#B6D7A8` green (Rules 123 & 130), and full `index-format.md` styling.
   - Inserted **16 missing HLD Case Studies** into their matching groups in the `Case Studies` tab (skipping LLD `Parking Garage` and `Vending Machine`), renumbered `#` sequentially `1`–`46`, and updated the count line to `46 case studies: 4 done, 0 in progress, 1 paused, 41 planned.`.
   - Refreshed the local `.docx` mirror (Rule 90) and announced via `watch_agent_activity.py`.
+
+
+---
+
+## 2026-12-27 — 3-Way Diagram Style Comparison & Master Outline Tracking Dashboard
+
+- **User Requests**:
+  1. Analyze `modeling-software-architecture-viewpoints-perspectives.pdf` and compare **Alex Xu** vs **Modeling Book (C4 + Viewpoints)** vs **Suggested Pro C4-Plus** side by side in a lossless high-res `.docx` with vector SVGs.
+  2. Clean up `Master Outline & Document Directory` formatting to match `Case Studies` and add a **boxed Total Topics Tracking Dashboard** at the very top.
+- **Agentic Log**:
+  - Extracted TOC, C4 visual conventions (`p.93–101`), and 10 Diagram Best Practices (`p.107–116`) from `modeling-software-architecture-viewpoints-perspectives.pdf` using `pypdf`.
+  - Built 15 pure vector SVGs + 15 lossless 4× Retina PNGs (`2320×1140px` per panel) and assembled `Diagram_Style_Comparison_3Way.docx` in scratch (kept out of Git). Verified `t1_C_pro.png` and `t2_C_pro.png` visually via `read_file` and polished pill width + arrow label spacing.
+  - Inserted and styled the **Total Topics Tracking Dashboard** (6-card KPI row + Pillar Breakdown table, matching `index-format.md`) right at the top of `Master Outline & Document Directory` (`t.avot8g27g9t9`): **314 total**, **135 Written**, **0 Doc Created**, **179 Planned / Other**, **191 SD: Yes**, **123 Domain-specific**.
+  - Exported fresh local `.docx` mirror (`topics/system-design/System Design — Master Outline & Document Directory.docx`).
