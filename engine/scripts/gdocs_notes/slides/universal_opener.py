@@ -1,14 +1,15 @@
-"""Reusable Universal 3-Slide Opener & Navigation Bar for Google Slides Decks.
+"""Reusable Universal Opener, Animation Intro & Flipbook Helpers for Google Slides Decks.
 
-Provides identical, neutral, zero-active-marking opener slides (Slides 1–3) for every
-System Design / AI / Coding deck per Category 1.H of rules/universal_rules.md:
-  - Slide 1: Basic Backend Concept (clean 2x3 overview: DATA MOVE/REST/DECIDE | SYSTEM BUILD/RUN/WATCH)
-  - Slide 2: Exhaustive List (neutral 2x3 map with bold color-coded sub-category labels)
-  - Slide 3: Relation (slow ~34s animated 2x3 GIF + static 6-step summary strip)
+NO GIFs inside PowerPoint/Google Slides (Category 1.H rule, 2026-12-27):
+Every animation starts with an `"Animation for this concept"` intro slide followed by
+one crisp static high-DPI PNG step per slide so pressing Next steps smoothly like a movie.
 
-Also provides:
-  - add_top_bar(): consistent dark navy header + optional 2x3 mini-compass (Slides 4+)
-  - add_nav_bar(): clickable bottom bar (Prev | Slide jump buttons | Note ↗ | Next)
+Provides:
+  - add_top_bar(): consistent dark navy header + optional 2x3 mini-compass (topic slides)
+  - add_nav_bar(): clickable bottom bar (Prev | Section jump buttons | Note ↗ | Next)
+  - add_animation_intro_slide(): standard `"Animation for this concept"` opener slide
+  - add_step_strip(): compact static step-dot strip for quick visual reference
+  - build_universal_slides(): returns Slides 1..13 (Concept, List, Relation intro + 10 step slides)
 """
 from pathlib import Path
 from PIL import Image
@@ -20,7 +21,7 @@ from pptx.util import Inches, Pt
 
 SLIDE_W = Inches(13.333)
 SLIDE_H = Inches(7.5)
-DEFAULT_REL_GIF = Path(__file__).resolve().parent / "assets" / "compass_2x3_relationship_animated.gif"
+REL_STEPS_DIR = Path(__file__).resolve().parent / "assets" / "relation_steps"
 
 # Shared Palette
 C_NAVY   = RGBColor(0x0F, 0x17, 0x2A)
@@ -50,9 +51,21 @@ S_WATCH_BG  = RGBColor(0xFF, 0xE4, 0xE6)
 S_RED_BG    = RGBColor(0xFE, 0xE2, 0xE2)
 S_GREEN_BG  = RGBColor(0xDC, 0xFC, 0xE7)
 
+RELATION_STEP_TITLES = [
+    "Step 1/10 — User Sends HTTP/JSON Request Into MOVE",
+    "Step 2/10 — MOVE Forwards Request to DECIDE",
+    "Step 3/10 — DECIDE Sends SQL / KV Operation to REST",
+    "Step 4/10 — REST Returns OK or Conflict to DECIDE",
+    "Step 5/10 — DECIDE Returns Response to MOVE",
+    "Step 6/10 — Response Reaches User + Async Events",
+    "Step 7/10 — BUILD Ships Code/APIs/Schemas & Deploys to RUN",
+    "Step 8/10 — RUN Hosts & Scales MOVE, DECIDE & REST 24×7",
+    "Step 9/10 — WATCH Collects Logs, Metrics & Traces",
+    "Step 10/10 — Feedback Loop Sends Insights Back to BUILD",
+]
+
 
 def add_top_bar(slide, title, active_pills=(), tag="SCIENCE OF BACKEND", show_compass=False):
-    """Consistent dark navy top bar with optional 2x3 6-pill mini-compass (Slides 4+)."""
     bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), SLIDE_W, Inches(0.86))
     bar.fill.solid(); bar.fill.fore_color.rgb = C_NAVY; bar.line.fill.background()
 
@@ -62,7 +75,7 @@ def add_top_bar(slide, title, active_pills=(), tag="SCIENCE OF BACKEND", show_co
     p0 = tf.paragraphs[0]
     r0 = p0.add_run(); r0.text = tag; r0.font.size = Pt(10.5); r0.font.bold = True; r0.font.color.rgb = C_YELLOW
     p1 = tf.add_paragraph()
-    r1 = p1.add_run(); r1.text = title; r1.font.size = Pt(18.5); r1.font.bold = True; r1.font.color.rgb = C_WHITE
+    r1 = p1.add_run(); r1.text = title; r1.font.size = Pt(18.0); r1.font.bold = True; r1.font.color.rgb = C_WHITE
 
     if show_compass:
         row1 = [("MOVE", C_MOVE), ("REST", C_REST), ("DECIDE", C_DECIDE)]
@@ -83,15 +96,19 @@ def add_top_bar(slide, title, active_pills=(), tag="SCIENCE OF BACKEND", show_co
                 px += 1.30
 
 
-def add_nav_bar(slides, current_idx, nav_labels, note_url=None):
-    """Clickable bottom navigation bar: Prev | Direct Slide Jumps | Note ↗ | Next."""
+def add_nav_bar(slides, current_idx, sections, note_url=None):
+    """Clickable bottom navigation bar: Prev | Section Jumps | Note ↗ | Next.
+
+    sections: list of (label, start_slide_idx) tuples. The section whose range contains
+              current_idx is highlighted yellow.
+    """
     slide = slides[current_idx]
     total = len(slides)
 
     strip = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(7.00), SLIDE_W, Inches(0.50))
     strip.fill.solid(); strip.fill.fore_color.rgb = C_NAVY; strip.line.fill.background()
 
-    def make_btn(x, y, w, h, text, target_idx=None, active=False, disabled=False, accent=None, url=None, fsize=7.9):
+    def make_btn(x, y, w, h, text, target_idx=None, active=False, disabled=False, accent=None, url=None, fsize=7.6):
         btn = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
         btn.fill.solid()
         if active:
@@ -118,7 +135,6 @@ def add_nav_bar(slides, current_idx, nav_labels, note_url=None):
     left_x, left_w = 0.22, 0.72
     make_btn(left_x, by, left_w, bh, "◄ Prev", current_idx - 1 if current_idx > 0 else None, disabled=(current_idx == 0))
 
-    # Reserve right area for Note ↗ (if provided) + Next ►
     right_next_w = 0.72
     note_w = 0.76 if note_url else 0.0
     note_gap = 0.08 if note_url else 0.0
@@ -128,19 +144,23 @@ def add_nav_bar(slides, current_idx, nav_labels, note_url=None):
     if note_url:
         make_btn(next_x - note_gap - note_w, by, note_w, bh, "Note ↗", url=note_url, accent=C_REST, fsize=7.9)
 
-    # Fit all slide jump buttons cleanly in the middle span
+    # Determine active section index
+    active_sec = 0
+    for si, (_, start_i) in enumerate(sections):
+        if current_idx >= start_i:
+            active_sec = si
+
     mid_left = left_x + left_w + 0.10
     mid_right = (next_x - note_gap - note_w - 0.10) if note_url else (next_x - 0.10)
     avail = mid_right - mid_left
     gap = 0.06
-    bw = (avail - (total - 1) * gap) / total
-    fsize = 7.2 if total >= 9 else 8.4
-    for i, label in enumerate(nav_labels):
-        make_btn(mid_left + i * (bw + gap), by, bw, bh, label, i, active=(i == current_idx), fsize=fsize)
+    bw = (avail - (len(sections) - 1) * gap) / len(sections)
+    fsize = 7.3 if len(sections) >= 9 else 8.4
+    for si, (label, start_i) in enumerate(sections):
+        make_btn(mid_left + si * (bw + gap), by, bw, bh, label, start_i, active=(si == active_sec), fsize=fsize)
 
 
 def add_step_strip(slide, y, steps, h=0.38):
-    """Compact static step-dot strip placed below looping GIFs for instant scanning."""
     total = len(steps)
     margin = 0.45
     gap = 0.10
@@ -156,9 +176,50 @@ def add_step_strip(slide, y, steps, h=0.38):
         r2 = p.add_run(); r2.text = text; r2.font.size = Pt(8.4); r2.font.bold = True; r2.font.color.rgb = C_TEXT
 
 
-def build_universal_slides(prs, total_slides=10, topic_name="this topic", rel_gif_path=None):
-    """Build identical neutral Slides 1–3 and return [slide1, slide2, slide3]."""
-    rel_gif = Path(rel_gif_path) if rel_gif_path else DEFAULT_REL_GIF
+def _fit_picture(slide, img_path, max_w=12.40, max_h=5.72, top_offset=0.96, band_h=5.90):
+    im = Image.open(img_path)
+    aspect = im.width / im.height
+    if max_w / max_h > aspect:
+        h = max_h; w = h * aspect
+    else:
+        w = max_w; h = w / aspect
+    left = (13.333 - w) / 2.0
+    top = top_offset + (band_h - h) / 2.0
+    slide.shapes.add_picture(str(img_path), Inches(left), Inches(top), width=Inches(w), height=Inches(h))
+
+
+def add_animation_intro_slide(prs, subtitle, step_count, slide_num, total_slides, active_pills=(), show_compass=False):
+    """Standard opener slide placed before EVERY step-by-step animation sequence."""
+    s = prs.slides.add_slide(prs.slide_layouts[6])
+    s.background.fill.solid(); s.background.fill.fore_color.rgb = C_NAVY
+    add_top_bar(s, "Animation for this concept", active_pills,
+                f"SLIDE {slide_num} OF {total_slides}  ·  STEP-BY-STEP ANIMATION INTRO", show_compass=show_compass)
+
+    card = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(1.45), Inches(1.55), Inches(10.43), Inches(4.25))
+    card.fill.solid(); card.fill.fore_color.rgb = RGBColor(0x1E, 0x29, 0x3B)
+    card.line.color.rgb = C_YELLOW; card.line.width = Pt(2.6)
+
+    tf = card.text_frame; tf.word_wrap = True; tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    p0 = tf.paragraphs[0]; p0.alignment = PP_ALIGN.CENTER; p0.space_after = Pt(14)
+    r0 = p0.add_run(); r0.text = "▶  Animation for this concept"
+    r0.font.size = Pt(34); r0.font.bold = True; r0.font.color.rgb = C_YELLOW
+
+    p1 = tf.add_paragraph(); p1.alignment = PP_ALIGN.CENTER; p1.space_after = Pt(18)
+    r1 = p1.add_run(); r1.text = subtitle
+    r1.font.size = Pt(19); r1.font.bold = True; r1.font.color.rgb = C_WHITE
+
+    p2 = tf.add_paragraph(); p2.alignment = PP_ALIGN.CENTER; p2.space_after = Pt(10)
+    r2 = p2.add_run(); r2.text = f"{step_count} crisp slides  ·  one step per slide  ·  no fast GIFs"
+    r2.font.size = Pt(14); r2.font.color.rgb = RGBColor(0xCB, 0xD5, 0xE1)
+
+    p3 = tf.add_paragraph(); p3.alignment = PP_ALIGN.CENTER
+    r3 = p3.add_run(); r3.text = "Press  Next ►  to step through at your own pace."
+    r3.font.size = Pt(14); r3.font.bold = True; r3.font.color.rgb = C_YELLOW
+    return s
+
+
+def build_universal_slides(prs, total_slides=25, topic_name="this topic"):
+    """Return neutral Slides 1–13: Concept, Exhaustive List, Relation intro + 10 step slides."""
     slides = []
 
     # ── SLIDE 1: BASIC BACKEND CONCEPT ──
@@ -185,7 +246,6 @@ def build_universal_slides(prs, total_slides=10, topic_name="this topic", rel_gi
         btf = bar.text_frame; btf.vertical_anchor = MSO_ANCHOR.MIDDLE
         bp = btf.paragraphs[0]; bp.alignment = PP_ALIGN.CENTER
         br = bp.add_run(); br.text = name; br.font.size = Pt(14); br.font.bold = True; br.font.color.rgb = C_WHITE
-
         tb = s1.shapes.add_textbox(Inches(cx + 0.16), Inches(cy + 0.58), Inches(cw - 0.32), Inches(ch - 0.66))
         tf = tb.text_frame; tf.word_wrap = True
         p0 = tf.paragraphs[0]; p0.alignment = PP_ALIGN.CENTER; p0.space_after = Pt(6)
@@ -222,7 +282,7 @@ def build_universal_slides(prs, total_slides=10, topic_name="this topic", rel_gi
 
     hint = s1.shapes.add_textbox(Inches(0.45), Inches(6.72), Inches(12.43), Inches(0.24))
     hp = hint.text_frame.paragraphs[0]; hp.alignment = PP_ALIGN.CENTER
-    hr = hp.add_run(); hr.text = f"Next → Slide 2: Exhaustive List  ·  Slide 3: Animated Relation  ·  Slide 4: Where {topic_name} Lives & Why"
+    hr = hp.add_run(); hr.text = f"Next → Slide 2: Exhaustive List  ·  Slide 3: Relation Animation (Next → Next)  ·  Then: {topic_name}"
     hr.font.size = Pt(9.5); hr.font.italic = True; hr.font.color.rgb = C_MUTED
     slides.append(s1)
 
@@ -305,32 +365,26 @@ def build_universal_slides(prs, total_slides=10, topic_name="this topic", rel_gi
         draw_card(0.45 + i * (cw2 + gap2), 4.41, cw2, 2.42, *item)
     slides.append(s2)
 
-    # ── SLIDE 3: RELATION (Neutral Animated GIF + Static Step-Dot Strip) ──
-    s3 = prs.slides.add_slide(prs.slide_layouts[6])
-    s3.background.fill.solid(); s3.background.fill.fore_color.rgb = C_BG
-    add_top_bar(s3, "Relation — How All 6 Pillars Connect (Live Flow)",
-                (), f"SLIDE 3 OF {total_slides}  ·  UNIVERSAL RELATIONSHIP ANIMATION", show_compass=False)
+    # ── SLIDE 3: ANIMATION INTRO ("Animation for this concept") ──
+    slides.append(add_animation_intro_slide(
+        prs,
+        "How All 6 Pillars Connect (Data Plane ↔ System Plane)",
+        step_count=10,
+        slide_num=3,
+        total_slides=total_slides,
+        active_pills=(),
+        show_compass=False,
+    ))
 
-    im = Image.open(rel_gif)
-    aspect = im.width / im.height
-    max_w, max_h = 12.20, 5.42
-    if max_w / max_h > aspect:
-        h = max_h; w = h * aspect
-    else:
-        w = max_w; h = w / aspect
-    left = (13.333 - w) / 2.0
-    top = 0.96 + (5.48 - h) / 2.0
-    s3.shapes.add_picture(str(rel_gif), Inches(left), Inches(top), width=Inches(w), height=Inches(h))
-
-    # Static 6-step summary strip so readers don't have to wait for the GIF loop
-    add_step_strip(s3, 6.51, [
-        ("①", "User → MOVE", C_MOVE, S_MOVE_BG),
-        ("②", "MOVE → DECIDE", C_DECIDE, S_DECIDE_BG),
-        ("③", "DECIDE ↔ REST", C_REST, S_REST_BG),
-        ("④", "Response & Events", C_MOVE, S_MOVE_BG),
-        ("⑤", "BUILD → RUN", C_BUILD, S_BUILD_BG),
-        ("⑥", "WATCH ↺ BUILD", C_WATCH, S_WATCH_BG),
-    ], h=0.38)
-    slides.append(s3)
+    # ── SLIDES 4–13: 10 STATIC STEP-BY-STEP FLIPBOOK SLIDES (NO GIF!) ──
+    for step_i, step_title in enumerate(RELATION_STEP_TITLES, 1):
+        sl = prs.slides.add_slide(prs.slide_layouts[6])
+        sl.background.fill.solid(); sl.background.fill.fore_color.rgb = C_BG
+        add_top_bar(sl, step_title, (),
+                    f"SLIDE {3 + step_i} OF {total_slides}  ·  RELATION ANIMATION  ·  STEP {step_i} OF 10  (PRESS NEXT ►)",
+                    show_compass=False)
+        img_path = REL_STEPS_DIR / f"step_{step_i:02d}.png"
+        _fit_picture(sl, img_path, max_w=12.40, max_h=5.82, top_offset=0.96, band_h=5.94)
+        slides.append(sl)
 
     return slides
