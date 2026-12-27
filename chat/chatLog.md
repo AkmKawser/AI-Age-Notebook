@@ -7374,3 +7374,14 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 - **User Request**: Store the exact 22-step → 9-section mapping right under Rule 105 in `rules/universal_rules.md` with full documentation on how it works (keeping the 22 steps untouched while reviewing).
 - **Agentic Log**:
   - Added the complete **Proposed 9-Section Story Format** table and visual/slides/interactivity documentation inside `Rule 105` of `rules/universal_rules.md`, clearly marked `Proposed — Pending Approval`.
+
+
+---
+
+## 2026-12-27 — Rebuilt 0.13 ACID Transactions in 9-Section Story Format + Pro C4-Plus Diagrams
+
+- **User Request**: Implement the new 9-Section Story Format + `Pro C4-Plus` diagram standard on the `0.13 ACID Transactions, Concurrency Control & Isolation Levels` note (`1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI`).
+- **Agentic Log**:
+  - Created `engine/scripts/gdocs_notes/database/build_013_v2_9section.py` building **8 custom Pro C4-Plus 4× Retina diagrams** (`d1_crash_hook`–`d8_decision_tree`) + **2 meaningful real-world photos** (`nfcpay.jpg`, `rl_ram.jpg`, with `Image credit:` lines). Visually inspected `d3_zero_to_acid.png` and `d6_mvcc_versions.png`, widened `d3` cards to eliminate text overflow.
+  - Updated live Google Doc `1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI` in-place via `gdrive mutate update` (**1,843 crisp words**, **10 inline images**, `TL;DR` box, `Pause & Guess:` prompts, official ISO SQL-92 & PostgreSQL 17 definitions, `Consolas` code cards, full `648pt` tables).
+  - Organized Drive folder per **Rules 126 & 127**: moved the note doc into `0.13 ACID Transactions, Concurrency Control & Isolation Levels` (`1DnSUe1Il-PLHSJsVSJwajJ1Wm5gGdVAG`) inside `06. Database`, and created `Slides - 0.13 ACID Transactions, Concurrency Control & Isolation Levels`.
