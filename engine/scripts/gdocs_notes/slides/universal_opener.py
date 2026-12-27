@@ -491,8 +491,8 @@ def build_universal_slides(prs, total_slides=25, topic_name="this topic"):
     add_intro_jump_buttons(
         slides[2], slides,
         [
-            ("DATA (1–6)", C_MOVE, [(rel_short[i][0], 3 + i) for i in range(5)]),
-            ("FLOW (6–10)", C_BUILD, [(rel_short[i][0], 3 + i) for i in range(5, 10)]),
+            ("STEPS 1–5", C_MOVE, [(rel_short[i][0], 3 + i) for i in range(5)]),
+            ("STEPS 6–10", C_BUILD, [(rel_short[i][0], 3 + i) for i in range(5, 10)]),
         ],
         y_start=4.05, row_h=0.66, row_gap=0.22,
     )
