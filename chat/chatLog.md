@@ -7285,3 +7285,19 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
 **Agentic log:** Removed the rows for 0.0 Data - Overview, 0.1 Data Flow & Storage Mental Model and 0.3 Move, Rest, Decide from the Master Index, keeping the Science of Backend row, then refreshed the local copy.
 
 **Agent:** Reported the removal.
+
+
+---
+
+## 2026-12-27 — Completed Note: 0.13 ACID Transactions, Concurrency Control & Isolation Levels
+
+- **User Request**: `complete this note : https://docs.google.com/document/d/1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI/edit?tab=t.0`
+- **Agentic Log**:
+  - Read live Google Doc `1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI` (`t.0`, empty scaffolded Database note `1.8.13`, `Note Type: Concept`, `System Design?: Yes`).
+  - Checked `Source Links` tab (`t.j5fkx2coxa65`) of Master Index (no Database course listed yet) and searched official ISO/IEC 9075 SQL-92 and PostgreSQL 17 Documentation section 13.2 definitions (Rule 119).
+  - Created `engine/scripts/gdocs_notes/database/build.py`, `engine/scripts/gdocs_notes/database/learning/0.13.must`, and `engine/scripts/gdocs_notes/database/notes/0.13.note` (Brain-First 22-Step Concept format, Rule 105; plain everyday English, Rule 132; 24 Alex Xu diagrams + 24 real-life photos with `Image credit:` lines, Rule 133; 4 `###` parts in Step 7 with all 6 `EACH:` labels + diagram + photo each, Rules 120 & 122).
+  - Built `.docx` via `database/build.py` (48 high-res PNG images rendered) and iterated on gate feedback until every check passed.
+  - Generated Rule 118 beginner-review packet (`note_learning.py packet`), ran independent `research` subagent reviewer (18/18 `ok: true`), recorded `engine/scripts/gdocs_notes/database/learning/0.13.review.json`, and obtained `GATE PASS` (`watch_rules_gate.py check --type concept` against rules `dfce081605fc`).
+  - Published in-place to `1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI` via `gdrive mutate update` (preserving doc ID, owner `kawserreading@gmail.com`, link, and permissions). Verified live: 9,400 words, 61,821 characters, all 22 sections + 4 Step 7 sub-headings, 48 inline images.
+  - Updated Master Index (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`, tab `t.avot8g27g9t9`, table 1 row 94 col 6) status for `1.8.13` from `Doc Created` to `Written` and refreshed local `.docx` mirror (Rule 90).
+- **Agent Response**: Completed and published `0.13 ACID Transactions, Concurrency Control & Isolation Levels` with link, GATE PASS confirmation, and honest notes on what was not done yet (Rule 125 animated Google Slides decks).
