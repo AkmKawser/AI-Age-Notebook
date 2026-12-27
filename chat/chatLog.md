@@ -5457,3 +5457,15 @@ This file records the chronological session log of all user requests, architectu
   - Logs every decision to `engine/state/sheet_drive_sync_decisions.jsonl` + `engine/state/sheet_drive_sync_alerts.md` + `watch_agent_activity.py say`.
   - Fixed `fetch_sheet_links()` to skip merged `▸ ...` banner rows and preserve real `Col A` titles for standalone single-doc topics (`313` rows tracked, `285` docs linked, `1` Slides deck linked).
   - Added `--test-gui` for safe non-destructive preview.
+
+
+---
+
+## Slide Standards Synced to `universal_rules.md` (`1.H`) & `slide-gold-standard.md`
+
+- **Timestamp**: 2026-12-27
+- **Updated `rules/universal_rules.md` (summary table row `H` + Category `1.H`)** and **`documentation/slide-gold-standard.md`**:
+  - Removed contradictory `Auto-Playing Looping GIFs` line and stale `360–400 ms` GIF timing rule.
+  - Updated canonical reference sample from `26 Slides` → **`43 Slides`** (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`) and updated slide numbering (`1` Concept · `2` List · `3–13` Relation · `14` One-Line + Name Origins + Shorthand · `15–31` Practical Lab 3-zone SQL/internals cockpit · `32–43` Active & Why, Vs, Comic, Mechanism Walkthrough, Quiz/Answer, Cheat Sheet).
+  - Documented reusable `universal_opener.py` helpers (`add_animation_intro_slide`, `add_intro_jump_buttons`, `add_step_jump_bar`), Playwright 2× SVG→PNG rendering, engine-accurate labeling, inline shorthand glossary (`TX = Transaction`), etymology, two-stage visual QA (raw PNGs + live Google Slides thumbnails), in-place `gdrive mutate update` + Sheet label sync, and strict zero local `.pptx` cloud-only policy.
+- **Verified**: Zero stale contradictory GIF/26-slide lines remain.

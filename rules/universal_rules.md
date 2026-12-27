@@ -39,7 +39,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82, Rule 98, Rule 119, Rule 120, Rule 121, Rule 125, Rule 129, Rule 132 |
 | F | Repository Structure and Documentation | Rule 8, Rule 10, Rule 11, Rule 12, Rule 13, Rule 16, Rule 57, Rule 61, Rule 76, Rule 90, Rule 91, Rule 96, Rule 97, Rule 126, Rule 127, Rule 128 |
 | G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80, Rule 94, Rule 104, Rule 108, Rule 110, Rule 114, Rule 115, Rule 117, Rule 118, Rule 123, Rule 124, Rule 130 |
-| H | Google Slides & Storyboard Decks | Rule 125 (full dedicated specification: unlimited slides, Universal Compass, comics, GIFs, cheat sheets) |
+| H | Google Slides & Storyboard Decks | Rule 125 (full dedicated specification: unlimited slides, Universal Compass, zero-GIF flipbook animations, 3-zone practical SQL/internals labs, per-slide jump buttons, name origins & inline shorthand, comics, cheat sheets) |
 
 > **Subject rules** live in their own file, with the same numbers and categories: System Design rules (9, 15, 92, 93, 99, 107 and the Master Outline sync numbered 90) are in [rules-system_design.md](rules-system_design.md). This file holds the rules for every subject; its Rule 90 is the GitHub sync of Claude's own files. A new rule that applies to one subject only goes in `rules-<subject>.md`.
 
@@ -1792,37 +1792,49 @@ Starting 2026-12-27 (set by the user), **Pro C4-Plus** is the **default diagram 
 
 ## 🌐 1.H Google Slides & Storyboard Decks
 
-_Dedicated standard for all animated Google Slides presentations across every subject (expands Rule 125, set 2026-12-27)._
+_Dedicated standard for all animated Google Slides presentations across every subject (expands Rule 125, finalized 2026-12-27)._
 
-1. **No Fixed Slide Limit (Unlimited Slides — Core Ideas First)**:
+1. **No Fixed Slide Limit — Standalone Mastery First**:
    - There is **no** fixed cap of 4, 5, or any number of slides. **Use as many slides as needed** so every core idea is clearly, intuitively, and completely explained.
-   - **#1 Priority (Standalone Mastery)**: A reader who opens **only the slides** (never opening the Google Doc) must understand the entire topic clearly and completely. Never shrink text or skip ideas just to hit a smaller slide count.
-2. **Universal 3-Slide Neutral Opener + Slide 4 Active & Why (Every Deck Starts Here)**:
-   - **Slide 1 — Basic Backend Concept (2×3 Grid, Neutral)**: Clean, uncluttered overview of the **Science of Backend** — one plain sentence, everyday analogies, and 6 simple boxes with zero walls of text and **no** active markings:
+   - **#1 Priority (Zero-Doc-Needed Mastery)**: A reader who opens **only the slides** (never opening the Google Doc) must understand the entire topic thoroughly—including real runnable SQL/code, live table/system states, exact error codes, and production gotchas. Never shrink content or drop critical technical detail just to hit a smaller slide count.
+2. **Universal Neutral Opener (Slides 1–13) + Topic-Specific Storyboard (Slides 14+)**:
+   - **Slide 1 — Basic Backend Concept (2×3 Grid, Neutral)**: Clean, uncluttered overview of the **Science of Backend** — one plain sentence, everyday analogies, and 6 simple boxes with zero active markings:
      - **Row 1 — DATA (what the system does with data):** **`[MOVE]`** *(travels)* · **`[REST]`** *(stored)* · **`[DECIDE]`** *(rules)*
      - **Row 2 — SYSTEM (what you do around the system):** **`[BUILD]`** *(design, code, test, CI/CD, IaC)* · **`[RUN]`** *(OS, Docker, K8s, cloud, servers)* · **`[WATCH]`** *(logs, metrics, tracing, alerts, SLO, FinOps)*
-   - **Slide 2 — Exhaustive List (Neutral 2×3 Map)**: Complete, unbiased reference map covering all 314 Master Outline rows across all 6 pillars (**no** `★ ACTIVE` stars, **no** dimmed cards, **no** topic-specific highlighting or mini-compass — every pillar shown equally in its signature color).
-   - **Slide 3 — `"Animation for this concept"` + Step-by-Step Relation Flipbook (NO GIFs!)**: Opens with a dedicated dark navy intro slide saying **`Animation for this concept`**, followed by **10 crisp static PNG slides** (one step per slide — press **`Next ►`** to advance across the DATA Plane `1 → 6` and SYSTEM Plane). Zero active markings or topic mentions.
-   - **Slide 4 — Active & Why (Topic-Specific Begins Here)**: Spotlight cards for the topic's active pillar(s) explaining **why** each owns the topic (e.g., `ACID Transactions`: **`REST`** = A + D + MVCC; **`DECIDE`** = C + I + Conflicts), calm cards explaining why the other pillars are supporting, and a one-line Rule of Thumb bar.
+   - **Slide 2 — Exhaustive List (Neutral 2×3 Map)**: Complete, unbiased reference map covering all 314 Master Outline rows across all 6 pillars (**bold colored sub-category labels**, zero `★ ACTIVE` stars, zero dimmed cards, zero topic-specific highlighting or mini-compass).
+   - **Slide 3 — `"Animation for this concept"` + Slides 4–13 Relation Flipbook (NO GIFs!)**: Opens with a dedicated dark navy intro slide saying **`Animation for this concept`** with **10 clickable per-slide jump buttons**, followed by **10 crisp static PNG slides** (one step per slide — advancing across the DATA Plane `1 → 6` and SYSTEM Plane). Zero active markings or topic mentions.
+   - **Slide 14 — One-Line Takeaway (`The One Rule to Remember`) + Name Origins & Shorthand Glossary**: Starts the topic-specific section with **one unforgettable anchor sentence** summarizing the entire note, plus:
+     - **Plain-English breakdown** of every clause inside that sentence;
+     - **Name origins (etymology)** explaining *why* each core term has that exact name (e.g., *Atomicity* ← Greek *atomos* = indivisible; *Consistency* ← Latin *consistere* = stay in agreement; *Isolation* ← Italian *isola* = island; *Durability* ← Latin *durare* = endure);
+     - **Inline shorthand definitions** defining every abbreviation on first use (e.g., **`TX = Transaction`**, `txid = Transaction ID`, `TX #42 = Transaction #42`) — never use unexplained jargon or abbreviations!
+   - **Practical Lab Flipbook (Right After `1-Line` — e.g., `ACID Lab`, Slides 15–31)**: Opens with an `"Animation for this concept"` intro slide (clickable grouped button grid — one separate button per slide), followed by **compact 3-zone practical frames** animating every clause of the one-line rule:
+     1. **Left Zone:** Dark syntax-highlighted **real runnable SQL/code terminal** with the active line highlighted yellow.
+     2. **Center Zone:** **Live database / system state** (3D cylinder, real table columns like `id`, `name`, `balance`, `xmin`, `lock`, `RAM` vs. `SSD WAL`).
+     3. **Right Zone:** **Engine internals, exact error codes, and 3 AM gotchas** (e.g., `SQLSTATE 23514 / 40001`, `pg_locks`, `EvalPlanQual`, `LSN`, `fsync()`, `ARIES REDO`, Postgres vs. MySQL differences).
+   - **High-Retention Topic Slides (Slides 32+):** **`Active & Why`** (spotlight cards + 4 supporting pillar cards + Rule of Thumb), **Before vs. After (`Without` vs. `With`)**, **custom 4-panel cartoon comic** (tightly auto-cropped per Rule 116), **`"Animation for this concept"`** + mechanism walkthrough flipbook slides, **Active-Recall Quiz + same-position Answer reveal** pair, and standalone **Cheat Sheet(s)**.
    - **Term Names Only (No Index Numbers on Slides)**: Never attach outline serial numbers (like `0.13`) to a topic's name inside slide titles, callouts, or animations — use only the clean term name (e.g., **`ACID Transactions`**).
-   - Keep the compact 2-row 6-pill mini-compass in the top-right header starting on Slide 4 onward.
-   - **Reusable Opener Module**: Every new deck imports **`engine/scripts/gdocs_notes/slides/universal_opener.py`** (`build_universal_slides`, `add_top_bar`, `add_nav_bar`, `add_step_strip`) so Slides 1–3 and the navigation bar stay 100% identical across every subject and topic.
-   - **NO Live GIFs — Step-by-Step Flipbook Slides Only (Mandatory, 2026-12-27)**: Never embed `.gif` files inside PowerPoint / Google Slides (GIFs move too fast and cannot be paused or stepped through). Convert every animation into **one crisp static PNG per slide**, preceded by an **`"Animation for this concept"`** intro slide so the reader advances manually with **`Next ► → Next ►`**.
-   - **One-Line Takeaway (`The One Rule to Remember`)**: Start every topic-specific section (right after the universal Slides 1–13) with **one unforgettable anchor sentence** summarizing the entire note + a **detailed plain-English breakdown** of every part of that sentence.
-   - **High-Retention Topic Slides**: After `One-Line Takeaway` and `Active & Why`, include a **Before vs. After (`Without` vs. `With`)** split slide, custom cartoon comic, **`"Animation for this concept"`** + step-by-step mechanism flipbook slides, an **Active-Recall Quiz + same-position Answer reveal** pair, and standalone Cheat Sheet(s).
-   - **Clickable Navigation Bar on Every Slide**: Every slide includes a uniform bottom navigation bar with real internal slide jump links (`click_action.target_slide` / `hlinksldjump`) — **`◄ Prev`**, direct page-jump buttons for every slide (current slide highlighted yellow), **`Note ↗`** linking straight back to the Google Doc note, and **`Next ►`**.
-3. **Mental-Model-First Visual Storytelling & Real Motion**:
-   - **Custom Cartoon / Comic Strips**: Use clean editorial flat-vector comics (e.g., via `image-generator` / Nano Banana), tightly auto-cropped (**Rule 116**), to turn abstract problems into unforgettable everyday scenes.
-   - **Auto-Playing Looping GIFs**: Build smooth looping GIFs via Playwright + Pillow (color-coded to **`MOVE`** Blue, **`REST`** Teal, **`DECIDE`** Amber) so packets, locks, and state transitions animate automatically inside Google Slides.
-   - **Same-Position Flipbook Slides**: For multi-step explanations, keep unchanged boxes at the exact same coordinates across consecutive slides so pressing **Next** steps forward like a movie.
-   - **Pro C4-Plus Diagrams (Rule 113)**: Reuse crisp 4× Retina tightly cropped diagrams wherever mechanisms, architectures, or flows are shown.
+   - **Compact 2×3 Mini-Compass**: Keep the 2-row 6-pill mini-compass in the top-right header on **all topic-specific slides** (starting on Slide 14 onward).
+   - **Reusable Opener Module**: Every new deck imports **`engine/scripts/gdocs_notes/slides/universal_opener.py`** (`build_universal_slides`, `add_top_bar`, `add_nav_bar`, `add_step_strip`, **`add_animation_intro_slide`**, **`add_intro_jump_buttons`**, **`add_step_jump_bar`**) so openers, nav bars, and per-slide jump buttons stay 100% uniform across every subject and topic.
+3. **Zero GIFs — Crisp 2× Vector Flipbooks & Clickable Per-Slide Jump Buttons (Mandatory)**:
+   - **NO Live GIFs Anywhere**: Never embed `.gif` files inside PowerPoint or Google Slides (GIFs move too fast and cannot be paused or stepped through). Every animation must use **one crisp static PNG per slide**, preceded by an **`"Animation for this concept"`** intro slide.
+   - **2× High-DPI SVG → PNG Rendering**: Generate animation frames from pure SVG via **Playwright (`device_scale_factor=2`, e.g. `1080×460` → `2160×920` PNG)** with technically accurate engine labels (e.g., PostgreSQL `seats · 8 KB` heap pages, not MySQL `.ibd`).
+   - **Clickable Per-Slide Jump Buttons on *Every* Animation Sequence**:
+     - Every `"Animation for this concept"` intro slide displays a color-coded grid of **one separate clickable button per slide** (`add_intro_jump_buttons()`).
+     - Every step slide displays a **clickable per-slide jump bar** (`⌂ Intro` + one button per slide, current slide highlighted yellow, `add_step_jump_bar()`).
+   - **Clickable Bottom Navigation Bar on Every Slide**: Uniform bottom nav bar with real internal slide jump links (`◄ Prev`, section jump buttons with current section highlighted yellow, **`Note ↗`** linking straight back to the Google Doc note, and **`Next ►`**).
+   - **Same-Position Flipbook Transitions**: Keep unchanged shapes/cards at exact coordinates across consecutive slides so pressing **Next** advances smoothly like a movie.
+   - **Custom Cartoon / Comic Strips & Pro C4-Plus Diagrams (Rule 113)**: Use tightly auto-cropped (**Rule 116**) flat-vector comics and crisp 4× Retina diagrams wherever mechanisms or architectures are shown.
 4. **Standalone Cheat Sheet Slide(s)**:
    - End with one or more clean cheat-sheet slides containing: core terms with plain meanings, `If X → Pick Y` decision guidance, key failure/3 AM traps, interview answers, and the **2×3 compass** recap (`MOVE / REST / DECIDE | BUILD / RUN / WATCH`).
-5. **ONE Master Storyboard Deck per Note & Inside the Google Doc**:
-   - **Official standard (replaces old per-section decks):** Build **ONE** Master Storyboard Google Slides deck per note following [`documentation/slide-gold-standard.md`](../documentation/slide-gold-standard.md) (official sample deck: `1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`).
+5. **ONE Master Storyboard Deck per Note & Synced Links**:
+   - **Official standard (replaces old per-section decks):** Build **ONE** Master Storyboard Google Slides deck per note following [`documentation/slide-gold-standard.md`](../documentation/slide-gold-standard.md) (official sample deck: **`ACID Transactions - MASTER STORYBOARD (43 Slides)`**, `1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`).
    - Place **one center-aligned** Slide 1 preview picture and **one center-aligned** `▶ Open Interactive Master Storyboard (...) ↗` link directly beneath the note's top banner, both linked to the deck's `/present` URL.
-6. **Drive Organization & Mandatory Pre-Upload Gate**:
+   - **In-Place Updates & Sheet Sync:** Update existing Google Slides decks **in-place** via `gdrive mutate update` (preserving Drive ID, links, sharing, and `watch_sheet_drive_sync.py` tracking) using the deck's owner account (`AGY_ACCOUNT=...`), and immediately sync the slide count label in the **Master Sheet** (`Dashboard` + Pillar tab `Slides Link`) and paired Google Doc caption.
+6. **Drive Organization, Two-Stage Visual QA & Zero Local `.pptx`**:
    - Save every deck inside `Slides - <code> <Name>/` inside the note's own Drive folder (**Rules 126 & 127**).
-   - Measure every `.pptx` with `slides/check_deck.ps1` (**`overflows: 0`**), visually inspect exported slide PNGs (zero overlap, cut text, or gibberish), and pass `watch_rules_gate.py check DECK.pptx --type deck` before uploading.
+   - **Mandatory Pre-Upload & Post-Upload QA**:
+     1. Measure every `.pptx` with `slides/check_deck.ps1` (**`overflows: 0`**) and pass `watch_rules_gate.py check DECK.pptx --type deck`.
+     2. **Stage 1 (pre-upload):** Visually inspect rendered raw PNG frames (zero overlap, clipping, or technical typos).
+     3. **Stage 2 (post-upload):** Export and visually inspect **live Google Slides thumbnails** (`gslides readonly export-thumbnail`) to verify every button, font, diagram, and nav bar rendered cleanly.
    - **Cloud-Only Slides — Zero Local `.pptx` Files**: Immediately after uploading a deck to Google Slides and verifying the Drive ID, **delete the temporary local `.pptx` file** so **no** generated `.pptx` stays on disk anywhere (Google Slides is the single source of truth). Never delete ingested course `.pptx` source files inside `Data_Ingestion/` or `Archived/`.
 
