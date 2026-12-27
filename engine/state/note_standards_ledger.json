@@ -1313,17 +1313,17 @@
       "note_type": "Concept",
       "index_status": "Written",
       "written": true,
-      "sync_state": "Needs Update",
-      "synced_hashes": {},
-      "last_synced": "",
-      "missing_upgrades": [
-        "Note (9-Section)",
-        "Diagram (Pro C4-Plus)",
-        "Slide (10-Slide Deck)",
-        "Opener (universal_opener.py)",
-        "Relation GIF",
-        "Universal Rules"
-      ],
+      "sync_state": "Synced",
+      "synced_hashes": {
+        "note": "50c1d9c6",
+        "slide": "b3deb930",
+        "diagram": "e9ca0f11",
+        "opener": "3b3a3b17",
+        "rel_gif": "affe9d40",
+        "rules": "69350a8f"
+      },
+      "last_synced": "2026-12-28 01:24",
+      "missing_upgrades": [],
       "last_checked": "2026-12-27 09:56"
     },
     "1.5b.3": {
@@ -1334,17 +1334,17 @@
       "note_type": "Concept",
       "index_status": "Written",
       "written": true,
-      "sync_state": "Needs Update",
-      "synced_hashes": {},
-      "last_synced": "",
-      "missing_upgrades": [
-        "Note (9-Section)",
-        "Diagram (Pro C4-Plus)",
-        "Slide (10-Slide Deck)",
-        "Opener (universal_opener.py)",
-        "Relation GIF",
-        "Universal Rules"
-      ],
+      "sync_state": "Synced",
+      "synced_hashes": {
+        "note": "50c1d9c6",
+        "slide": "b3deb930",
+        "diagram": "e9ca0f11",
+        "opener": "3b3a3b17",
+        "rel_gif": "affe9d40",
+        "rules": "69350a8f"
+      },
+      "last_synced": "2026-12-28 01:24",
+      "missing_upgrades": [],
       "last_checked": "2026-12-27 09:56"
     },
     "1.5b.4": {
@@ -1355,17 +1355,17 @@
       "note_type": "Concept",
       "index_status": "Written",
       "written": true,
-      "sync_state": "Needs Update",
-      "synced_hashes": {},
-      "last_synced": "",
-      "missing_upgrades": [
-        "Note (9-Section)",
-        "Diagram (Pro C4-Plus)",
-        "Slide (10-Slide Deck)",
-        "Opener (universal_opener.py)",
-        "Relation GIF",
-        "Universal Rules"
-      ],
+      "sync_state": "Synced",
+      "synced_hashes": {
+        "note": "50c1d9c6",
+        "slide": "b3deb930",
+        "diagram": "e9ca0f11",
+        "opener": "3b3a3b17",
+        "rel_gif": "affe9d40",
+        "rules": "69350a8f"
+      },
+      "last_synced": "2026-12-28 01:24",
+      "missing_upgrades": [],
       "last_checked": "2026-12-27 09:56"
     },
     "1.5b.5": {
@@ -1376,17 +1376,17 @@
       "note_type": "Concept",
       "index_status": "Written",
       "written": true,
-      "sync_state": "Needs Update",
-      "synced_hashes": {},
-      "last_synced": "",
-      "missing_upgrades": [
-        "Note (9-Section)",
-        "Diagram (Pro C4-Plus)",
-        "Slide (10-Slide Deck)",
-        "Opener (universal_opener.py)",
-        "Relation GIF",
-        "Universal Rules"
-      ],
+      "sync_state": "Synced",
+      "synced_hashes": {
+        "note": "50c1d9c6",
+        "slide": "b3deb930",
+        "diagram": "e9ca0f11",
+        "opener": "3b3a3b17",
+        "rel_gif": "affe9d40",
+        "rules": "69350a8f"
+      },
+      "last_synced": "2026-12-28 01:24",
+      "missing_upgrades": [],
       "last_checked": "2026-12-27 09:56"
     },
     "1.5b.6": {
@@ -1397,17 +1397,17 @@
       "note_type": "Concept",
       "index_status": "Written",
       "written": true,
-      "sync_state": "Needs Update",
-      "synced_hashes": {},
-      "last_synced": "",
-      "missing_upgrades": [
-        "Note (9-Section)",
-        "Diagram (Pro C4-Plus)",
-        "Slide (10-Slide Deck)",
-        "Opener (universal_opener.py)",
-        "Relation GIF",
-        "Universal Rules"
-      ],
+      "sync_state": "Synced",
+      "synced_hashes": {
+        "note": "50c1d9c6",
+        "slide": "b3deb930",
+        "diagram": "e9ca0f11",
+        "opener": "3b3a3b17",
+        "rel_gif": "affe9d40",
+        "rules": "69350a8f"
+      },
+      "last_synced": "2026-12-28 01:24",
+      "missing_upgrades": [],
       "last_checked": "2026-12-27 09:56"
     },
     "1.5b.7": {
@@ -1418,17 +1418,17 @@
       "note_type": "Concept",
       "index_status": "Written",
       "written": true,
-      "sync_state": "Needs Update",
-      "synced_hashes": {},
-      "last_synced": "",
-      "missing_upgrades": [
-        "Note (9-Section)",
-        "Diagram (Pro C4-Plus)",
-        "Slide (10-Slide Deck)",
-        "Opener (universal_opener.py)",
-        "Relation GIF",
-        "Universal Rules"
-      ],
+      "sync_state": "Synced",
+      "synced_hashes": {
+        "note": "50c1d9c6",
+        "slide": "b3deb930",
+        "diagram": "e9ca0f11",
+        "opener": "3b3a3b17",
+        "rel_gif": "affe9d40",
+        "rules": "69350a8f"
+      },
+      "last_synced": "2026-12-28 01:24",
+      "missing_upgrades": [],
       "last_checked": "2026-12-27 09:56"
     },
     "1.5b.8": {
@@ -1439,17 +1439,17 @@
       "note_type": "Concept",
       "index_status": "Written",
       "written": true,
-      "sync_state": "Needs Update",
-      "synced_hashes": {},
-      "last_synced": "",
-      "missing_upgrades": [
-        "Note (9-Section)",
-        "Diagram (Pro C4-Plus)",
-        "Slide (10-Slide Deck)",
-        "Opener (universal_opener.py)",
-        "Relation GIF",
-        "Universal Rules"
-      ],
+      "sync_state": "Synced",
+      "synced_hashes": {
+        "note": "50c1d9c6",
+        "slide": "b3deb930",
+        "diagram": "e9ca0f11",
+        "opener": "3b3a3b17",
+        "rel_gif": "affe9d40",
+        "rules": "69350a8f"
+      },
+      "last_synced": "2026-12-28 01:24",
+      "missing_upgrades": [],
       "last_checked": "2026-12-27 09:56"
     },
     "1.5b.9": {
@@ -1460,17 +1460,17 @@
       "note_type": "Concept",
       "index_status": "Written",
       "written": true,
-      "sync_state": "Needs Update",
-      "synced_hashes": {},
-      "last_synced": "",
-      "missing_upgrades": [
-        "Note (9-Section)",
-        "Diagram (Pro C4-Plus)",
-        "Slide (10-Slide Deck)",
-        "Opener (universal_opener.py)",
-        "Relation GIF",
-        "Universal Rules"
-      ],
+      "sync_state": "Synced",
+      "synced_hashes": {
+        "note": "50c1d9c6",
+        "slide": "b3deb930",
+        "diagram": "e9ca0f11",
+        "opener": "3b3a3b17",
+        "rel_gif": "affe9d40",
+        "rules": "69350a8f"
+      },
+      "last_synced": "2026-12-28 01:24",
+      "missing_upgrades": [],
       "last_checked": "2026-12-27 09:56"
     },
     "1.5b.10": {
@@ -1481,17 +1481,17 @@
       "note_type": "Concept",
       "index_status": "Written",
       "written": true,
-      "sync_state": "Needs Update",
-      "synced_hashes": {},
-      "last_synced": "",
-      "missing_upgrades": [
-        "Note (9-Section)",
-        "Diagram (Pro C4-Plus)",
-        "Slide (10-Slide Deck)",
-        "Opener (universal_opener.py)",
-        "Relation GIF",
-        "Universal Rules"
-      ],
+      "sync_state": "Synced",
+      "synced_hashes": {
+        "note": "50c1d9c6",
+        "slide": "b3deb930",
+        "diagram": "e9ca0f11",
+        "opener": "3b3a3b17",
+        "rel_gif": "affe9d40",
+        "rules": "69350a8f"
+      },
+      "last_synced": "2026-12-28 01:24",
+      "missing_upgrades": [],
       "last_checked": "2026-12-27 09:56"
     },
     "1.5b.11": {
@@ -1502,17 +1502,17 @@
       "note_type": "Concept",
       "index_status": "Written",
       "written": true,
-      "sync_state": "Needs Update",
-      "synced_hashes": {},
-      "last_synced": "",
-      "missing_upgrades": [
-        "Note (9-Section)",
-        "Diagram (Pro C4-Plus)",
-        "Slide (10-Slide Deck)",
-        "Opener (universal_opener.py)",
-        "Relation GIF",
-        "Universal Rules"
-      ],
+      "sync_state": "Synced",
+      "synced_hashes": {
+        "note": "50c1d9c6",
+        "slide": "b3deb930",
+        "diagram": "e9ca0f11",
+        "opener": "3b3a3b17",
+        "rel_gif": "affe9d40",
+        "rules": "69350a8f"
+      },
+      "last_synced": "2026-12-28 01:24",
+      "missing_upgrades": [],
       "last_checked": "2026-12-27 09:56"
     },
     "1.8.0": {
@@ -5363,7 +5363,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "Operating Systems": {
       "code": "Operating Systems",
@@ -5377,7 +5377,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "Networking": {
       "code": "Networking",
@@ -5391,7 +5391,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "API": {
       "code": "API",
@@ -5405,7 +5405,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "API Overview & Communication Patterns": {
       "code": "API Overview & Communication Patterns",
@@ -5419,7 +5419,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "API Collection": {
       "code": "API Collection",
@@ -5433,7 +5433,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "Backend Communication Design Patterns": {
       "code": "Backend Communication Design Patterns",
@@ -5447,7 +5447,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "Database": {
       "code": "Database",
@@ -5461,7 +5461,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "Security and IAM": {
       "code": "Security and IAM",
@@ -5475,7 +5475,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "Cybersecurity": {
       "code": "Cybersecurity",
@@ -5489,7 +5489,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "Software Architecture & Principles": {
       "code": "Software Architecture & Principles",
@@ -5503,7 +5503,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "Software Architecture and Modeling": {
       "code": "Software Architecture and Modeling",
@@ -5517,7 +5517,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "Software Principles": {
       "code": "Software Principles",
@@ -5531,7 +5531,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "System Requirements & SLA Thinking": {
       "code": "System Requirements & SLA Thinking",
@@ -5545,7 +5545,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "System Requirements": {
       "code": "System Requirements",
@@ -5559,7 +5559,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "Frameworks, Frontend & Tech Stack": {
       "code": "Frameworks, Frontend & Tech Stack",
@@ -5573,7 +5573,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "Science of Backend Language Frameworks": {
       "code": "Science of Backend Language Frameworks",
@@ -5587,7 +5587,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "Frontend & Design System Fundamentals": {
       "code": "Frontend & Design System Fundamentals",
@@ -5601,7 +5601,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "Testing": {
       "code": "Testing",
@@ -5615,7 +5615,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "Testing & Load Testing for Backend Systems": {
       "code": "Testing & Load Testing for Backend Systems",
@@ -5629,7 +5629,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "SDLC": {
       "code": "SDLC",
@@ -5643,7 +5643,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "12. CI/CD & Deployment": {
       "code": "12. CI/CD & Deployment",
@@ -5657,7 +5657,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "13. DevOps & SRE": {
       "code": "13. DevOps & SRE",
@@ -5671,7 +5671,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "Cloud Computing": {
       "code": "Cloud Computing",
@@ -5685,7 +5685,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "Cloud Computing: Linux, Containers & Cloud Basics": {
       "code": "Cloud Computing: Linux, Containers & Cloud Basics",
@@ -5699,7 +5699,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "Cloud Computing: Cloud Fundamentals, IaC & FinOps": {
       "code": "Cloud Computing: Cloud Fundamentals, IaC & FinOps",
@@ -5713,7 +5713,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "Cloud Computing: Containers & Orchestration (Docker, Kubernetes & Tools)": {
       "code": "Cloud Computing: Containers & Orchestration (Docker, Kubernetes & Tools)",
@@ -5727,7 +5727,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "Cloud Computing: AWS Core Services & Cloud Provider Map": {
       "code": "Cloud Computing: AWS Core Services & Cloud Provider Map",
@@ -5741,7 +5741,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "Architecture (Chapter 1 Buildup)": {
       "code": "Architecture (Chapter 1 Buildup)",
@@ -5755,7 +5755,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "0.0 HLD - Overview": {
       "code": "0.0 HLD - Overview",
@@ -5769,7 +5769,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "2.1 Distributed Systems Foundations": {
       "code": "2.1 Distributed Systems Foundations",
@@ -5783,7 +5783,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "2.2 Traffic Ingress, Edge & Load Balancing": {
       "code": "2.2 Traffic Ingress, Edge & Load Balancing",
@@ -5797,7 +5797,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "2.3 Scaling Databases & Distributed Storage": {
       "code": "2.3 Scaling Databases & Distributed Storage",
@@ -5811,7 +5811,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "2.4 Distributed Caching & Locking": {
       "code": "2.4 Distributed Caching & Locking",
@@ -5825,7 +5825,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "2.5 Messaging, Queues & Stream Processing": {
       "code": "2.5 Messaging, Queues & Stream Processing",
@@ -5839,7 +5839,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "2.6 Resilience & Fault Tolerance": {
       "code": "2.6 Resilience & Fault Tolerance",
@@ -5853,7 +5853,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "2.7 Observability, Deployment & Operations": {
       "code": "2.7 Observability, Deployment & Operations",
@@ -5867,7 +5867,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "2.8 Real-World HLD Case Studies": {
       "code": "2.8 Real-World HLD Case Studies",
@@ -5881,7 +5881,7 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     },
     "Real-World Projects": {
       "code": "Real-World Projects",
@@ -5895,8 +5895,8 @@
       "synced_hashes": {},
       "last_synced": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 01:23"
+      "last_checked": "2026-12-28 01:24"
     }
   },
-  "last_scan": "2026-12-28 01:23"
+  "last_scan": "2026-12-28 01:24"
 }

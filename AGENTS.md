@@ -93,6 +93,12 @@ Before writing a note, look up the topic on the `Source Links` tab and read the 
 - **Why:** If Google Drive Trash is later restored, items trashed straight from their original folders return to the main directory; moving them to **`.trash`** first guarantees they stay quarantined in `.trash` forever and never pollute the main directory again.
 - Applies to every agent (Claude Code, Google Antigravity, scripts, and `watch_sheet_drive_sync.py`).
 
+## No `Overview` Docs (Rule 137 — Mandatory, added 2026-12-28)
+
+- **NEVER** create or add `Overview` (`0.0 ... - Overview`) Google Docs or `Overview` rows to any subject or Master Sheet tab.
+- Every category jumps straight into concrete **`Concept`**, **`Catalog`**, **`Case Study`**, **`Project`**, or **`Step`** notes.
+- All 13 existing `Overview` rows were removed from the Master Sheet and their 9 standalone Docs quarantined in `.trash` (`1GmS_PTv9_7HL0xYuA7ixZzkXg3-DLcbj`); 3 shared multi-tab parent Docs (`OS`, `Frontend`, `SDLC`) were kept safely because they contain non-Overview child notes.
+
 ## Source links: they live in the Master Index
 
 After the user has answered, save the link at once in the table on the `Source Links` tab of the Master Index (its own tab, not the outline tab).

@@ -819,10 +819,6 @@ Folder for API. Holds the notes of this topic.
 
 Folder for Database. Holds the notes of this topic.
 
-| File | Purpose | Use case |
-|---|---|---|
-| `0.0 Database - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
-
 ## `The Notebook/1. Fundamentals/06. Database/0.13 ACID Transactions, Concurrency Control & Isolation Levels/`
 
 Folder for ACID Transactions, Concurrency Control & Isolation Levels. Holds the notes of this topic.
@@ -863,7 +859,6 @@ Folder for Software Architecture & Principles. Holds the notes of this topic.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `0.0 Software Architecture & Principles - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
 | `0.1 System Requirements & SLA Thinking.gdoc` | Note: System Requirements & SLA Thinking | Study this topic |
 | `0.2 Software Principles.gdoc` | Note: Software Principles | Study this topic |
 | `0.2a Separation of Concerns.gdoc` | Note: 0.2a Separation of Concerns | Study this topic |
@@ -880,7 +875,6 @@ Folder for Frameworks, Frontend & Tech Stack. Holds the notes of this topic.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `0.0 Frameworks, Frontend & Tech Stack - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
 | `0.1 Science of Backend Language Frameworks.gdoc` | Note: Science of Backend Language Frameworks | Study this topic |
 | `0.2 Frontend & Design System Fundamentals.gdoc` | Note: Frontend & Design System Fundamentals | Study this topic |
 | `0.3 Technology Stack Selection.gdoc` | Note: Technology Stack Selection | Study this topic |
@@ -891,7 +885,6 @@ Folder for Testing. Holds the notes of this topic.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `0.0 Testing - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
 | `0.1 Testing & Load Testing for Backend Systems.gdoc` | Note: Testing & Load Testing for Backend Systems | Study this topic |
 
 ## `The Notebook/1. Fundamentals/11. SDLC/`
@@ -915,7 +908,6 @@ Folder for CI CD & Deployment. Holds the notes of this topic.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `0.0 CI CD & Deployment - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
 | `0.1 Version Control, Git Workflows & Code Review.gdoc` | Note: Version Control, Git Workflows & Code Review | Study this topic |
 | `0.2 CI Pipelines & Build Automation.gdoc` | Note: CI Pipelines & Build Automation | Study this topic |
 | `0.3 CD & Deployment Strategies.gdoc` | Note: CD & Deployment Strategies | Study this topic |
@@ -927,7 +919,6 @@ Folder for DevOps & SRE. Holds the notes of this topic.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `0.0 DevOps & SRE - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
 | `0.1 DevOps Foundations, Linux & Automation Scripting.gdoc` | Note: DevOps Foundations, Linux & Automation Scripting | Study this topic |
 | `0.2 Infrastructure as Code & Configuration Management.gdoc` | Note: Infrastructure as Code & Configuration Management | Study this topic |
 | `0.3 DevSecOps, Secrets & Supply Chain Security.gdoc` | Note: DevSecOps, Secrets & Supply Chain Security | Study this topic |
@@ -939,7 +930,6 @@ Folder for Cloud Computing. Holds the notes of this topic.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `0.0 Cloud Computing - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
 | `0.1 Linux, Containers & Cloud Basics.gdoc` | Note: Linux, Containers & Cloud Basics | Study this topic |
 | `0.2 AWS Core Services & Cloud Provider Map.gdoc` | Note: AWS Core Services & Cloud Provider Map | Study this topic |
 | `0.3 Containers & Orchestration (Docker, Kubernetes & Tools).gdoc` | Note: Containers & Orchestration (Docker, Kubernetes & Tools) | Study this topic |
@@ -1067,10 +1057,6 @@ Folder for Shared. Holds the notes of this topic.
 ## `The Notebook/4. Real-World Projects/`
 
 Folder for Real-World Projects. Holds the notes of this topic.
-
-| File | Purpose | Use case |
-|---|---|---|
-| `0.0 Real-World Projects - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
 
 ## `The Notebook/4. Real-World Projects/Project 1 - SquareHealth VMS/`
 

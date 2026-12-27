@@ -1,13 +1,13 @@
 # Standards Sync Status (Auto-Generated)
 
 > Managed by `engine/scripts/watch_standards_sync.py`. Do not edit by hand.
-> **Last Scan:** `2026-12-28 01:23` · **Active Standard Hash:** `STD-3af57cb8`
+> **Last Scan:** `2026-12-28 01:24` · **Active Standard Hash:** `STD-3af57cb8`
 
 ## 1. Summary Dashboard
 
 | Total Topics | Written | Synced (Up-to-Date) | Needs Update | Not Written |
 |---:|---:|---:|---:|---:|
-| 353 | 135 | **4** | **131** | 218 |
+| 353 | 135 | **14** | **121** | 218 |
 
 ## 2. Active Standard Fingerprints
 
@@ -27,9 +27,19 @@
 | `1.0` | Science of Backend | Science of Backend | 2026-12-27 22:39 |
 | `1.5b.0` | Backend Communication Design Patterns | 0.0 Backend Communication Design Patterns - Overview | 2026-12-28 01:23 |
 | `1.5b.1` | Backend Communication Design Patterns | 0.1 Request–Response Pattern (Anatomy & Mechanics) | 2026-12-28 01:23 |
+| `1.5b.2` | Backend Communication Design Patterns | 0.2 Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget) | 2026-12-28 01:24 |
+| `1.5b.3` | Backend Communication Design Patterns | 0.3 Short Polling vs. Long Polling (The Hanging GET) | 2026-12-28 01:24 |
+| `1.5b.4` | Backend Communication Design Patterns | 0.4 Push & WebSockets (Full-Duplex Bidirectional Streams) | 2026-12-28 01:24 |
+| `1.5b.5` | Backend Communication Design Patterns | 0.5 Server-Sent Events (SSE — Unidirectional HTTP Push) | 2026-12-28 01:24 |
+| `1.5b.6` | Backend Communication Design Patterns | 0.6 Webhooks (Reverse APIs & Outbound Event Callbacks) | 2026-12-28 01:24 |
+| `1.5b.7` | Backend Communication Design Patterns | 0.7 Publish–Subscribe (Pub/Sub), Competing Consumers & Event Streaming | 2026-12-28 01:24 |
+| `1.5b.8` | Backend Communication Design Patterns | 0.8 Multiplexing vs. Demultiplexing (HTTP/2 & Connection Pooling) | 2026-12-28 01:24 |
+| `1.5b.9` | Backend Communication Design Patterns | 0.9 Stateful vs. Stateless Backends | 2026-12-28 01:24 |
+| `1.5b.10` | Backend Communication Design Patterns | 0.10 Sidecar Pattern (Decoupled Infrastructure Proxy) | 2026-12-28 01:24 |
+| `1.5b.11` | Backend Communication Design Patterns | 0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker) | 2026-12-28 01:24 |
 | `1.8.13` | Database | 0.13 ACID Transactions, Concurrency Control & Isolation Levels | 2026-12-27 09:53 |
 
-## 4. Written Notes That Need Update (131)
+## 4. Written Notes That Need Update (121)
 
 | Code | Topic | Title | Missing Upgrades |
 |---|---|---|---|
@@ -77,16 +87,6 @@
 | `1.0.38` | Networking | 0.38 Capstone: What Happens When You Click a Link | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
 | `1.5.0` | API | 0.0 API - Overview | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
 | `1.5.1` | API Overview & Communication Patterns | API Overview & Communication Patterns (Core Mental Model, Patterns & Transport) | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
-| `1.5b.2` | Backend Communication Design Patterns | 0.2 Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget) | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
-| `1.5b.3` | Backend Communication Design Patterns | 0.3 Short Polling vs. Long Polling (The Hanging GET) | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
-| `1.5b.4` | Backend Communication Design Patterns | 0.4 Push & WebSockets (Full-Duplex Bidirectional Streams) | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
-| `1.5b.5` | Backend Communication Design Patterns | 0.5 Server-Sent Events (SSE — Unidirectional HTTP Push) | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
-| `1.5b.6` | Backend Communication Design Patterns | 0.6 Webhooks (Reverse APIs & Outbound Event Callbacks) | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
-| `1.5b.7` | Backend Communication Design Patterns | 0.7 Publish–Subscribe (Pub/Sub), Competing Consumers & Event Streaming | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
-| `1.5b.8` | Backend Communication Design Patterns | 0.8 Multiplexing vs. Demultiplexing (HTTP/2 & Connection Pooling) | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
-| `1.5b.9` | Backend Communication Design Patterns | 0.9 Stateful vs. Stateless Backends | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
-| `1.5b.10` | Backend Communication Design Patterns | 0.10 Sidecar Pattern (Decoupled Infrastructure Proxy) | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
-| `1.5b.11` | Backend Communication Design Patterns | 0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker) | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
 | `1.8.0` | Database | 0.0 Database - Overview | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
 | `1.8.1` | Database | 0.1 DBMS Foundations, Architecture, Schema, Data Types & OLTP vs. OLAP | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
 | `1.8.2` | Database | 0.2 Data Modeling: Tabular vs. Dimensional & Warehousing | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
