@@ -63,9 +63,9 @@ def fetch_sheet_links() -> dict[str, dict]:
     """Read rows + embedded HYPERLINK formulas across all pillar tabs, skipping category banners."""
     items: dict[str, dict] = {}
     for tab in PILLAR_TABS:
-        rc, out = run_cli(f'gsheets readonly read "{SHEET_ID}" "\'{tab}\'!A2:K500" --value-render-option FORMULA')
+        rc, out = run_cli(f'gsheets readonly read "{SHEET_ID}" "\'{tab}\'!A2:L500" --value-render-option FORMULA')
         if rc != 0:
-            rc, out = run_cli(f'gsheets readonly read "{SHEET_ID}" "\'{tab}\'!A2:K500"')
+            rc, out = run_cli(f'gsheets readonly read "{SHEET_ID}" "\'{tab}\'!A2:L500"')
         if rc != 0:
             continue
         for r_idx, line in enumerate(out.splitlines(), start=2):
@@ -77,7 +77,7 @@ def fetch_sheet_links() -> dict[str, dict]:
             if len(cols) < 2 or not cols[1].strip():
                 continue
             raw_title = cols[1].strip()
-            raw_slide = cols[7].strip() if len(cols) > 7 else ""
+            raw_slide = cols[8].strip() if len(cols) > 8 else ""
             m_hyp = HYP_RE.match(raw_title)
             title = m_hyp.group(2) if m_hyp else raw_title
             if title in ("—", "-") or not title:
@@ -86,15 +86,16 @@ def fetch_sheet_links() -> dict[str, dict]:
             doc_m = DOC_RE.search(raw_title) or DOC_RE.search(first)
             slide_m = SLIDE_RE.search(raw_slide)
             key = f"{tab}::{title}"
-            raw_cols = (cols + [""] * 11)[:11]
+            raw_cols = (cols + [""] * 12)[:12]
             items[key] = {
                 "tab": tab,
                 "row": r_idx,
                 "title": title,
-                "note_type": raw_cols[2].strip(),
-                "status": raw_cols[3].strip(),
-                "system_design": raw_cols[5].strip(),
-                "standards_sync": raw_cols[6].strip(),
+                "backend_pillar": raw_cols[2].strip(),
+                "note_type": raw_cols[3].strip(),
+                "status": raw_cols[4].strip(),
+                "system_design": raw_cols[6].strip(),
+                "standards_sync": raw_cols[7].strip(),
                 "doc_id": doc_m.group(1) if doc_m else "",
                 "slide_id": slide_m.group(1) if slide_m else "",
                 "raw_cols": raw_cols,
@@ -395,6 +396,7 @@ def scan(verify_drive: bool = False, show_gui: bool = True) -> dict:
     events: list[dict] = []
     meta_changes: list[dict] = []
     tracked_fields = [
+        ("backend_pillar", "Backend Pillar(s)"),
         ("note_type", "Note Type"),
         ("status", "Status"),
         ("system_design", "System Design?"),
