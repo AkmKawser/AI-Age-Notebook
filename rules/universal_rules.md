@@ -1797,13 +1797,13 @@ _Dedicated standard for all animated Google Slides presentations across every su
 1. **No Fixed Slide Limit (Unlimited Slides — Core Ideas First)**:
    - There is **no** fixed cap of 4, 5, or any number of slides. **Use as many slides as needed** so every core idea is clearly, intuitively, and completely explained.
    - **#1 Priority (Standalone Mastery)**: A reader who opens **only the slides** (never opening the Google Doc) must understand the entire topic clearly and completely. Never shrink text or skip ideas just to hit a smaller slide count.
-2. **Slide 1 — Universal Big-Picture Compass (2×3 Grid — Every Deck Opens Here)**:
-   - Every deck starts with the exhaustive **2×3 map** covering all 314 Master Outline rows with zero stretching:
+2. **Universal 3-Slide Opener (Every Deck Starts Here)**:
+   - **Slide 1 — Basic Backend Concept (2×3 Grid, Beginner-Friendly)**: A clean, uncluttered overview of the **Science of Backend** — one plain sentence, one everyday analogy, and 6 simple boxes with zero walls of text:
      - **Row 1 — DATA (what the system does with data):** **`[MOVE]`** *(travels)* · **`[REST]`** *(stored)* · **`[DECIDE]`** *(rules)*
      - **Row 2 — SYSTEM (what you do around the system):** **`[BUILD]`** *(design, code, test, CI/CD, IaC)* · **`[RUN]`** *(OS, Docker, K8s, cloud, servers)* · **`[WATCH]`** *(logs, metrics, tracing, alerts, SLO, FinOps)*
-   - Highlight the active pill(s) for that exact topic (e.g., `0.13 ACID Transactions` lights up **`[● REST]` + `[● DECIDE]`**; `Prometheus` lights up **`[● WATCH]`**; `Terraform / CI/CD` lights up **`[● BUILD]`**; `Kubernetes` lights up **`[● RUN]`**).
-   - Keep the compact 2-row 6-pill mini-compass in the top-right header of every subsequent slide.
-   - **Slide 2 — Universal 2×3 Relationship Diagram**: Follow Slide 1 with the Pro C4-Plus relationship map showing how the **DATA Plane** (`User/App → MOVE → DECIDE ↔ REST → reply` + async events) connects with the **SYSTEM Plane** (`BUILD → deploy → RUN → emit → WATCH`, `RUN` hosts all 3, `WATCH` observes all 3, feedback loop back to `BUILD`), highlighting the active topic's yellow `★ ACTIVE` pill(s).
+   - **Slide 2 — Universal 2×3 Relationship Diagram**: A Pro C4-Plus vector map showing how the **DATA Plane** (`User/App → MOVE → DECIDE ↔ REST → reply` + async events) connects with the **SYSTEM Plane** (`BUILD → deploy → RUN → emit → WATCH`, `RUN` hosts all 3, `WATCH` observes all 3, feedback loop back to `BUILD`), highlighting the active topic's yellow `★ ACTIVE` pill(s).
+   - **Slide 3 — Where This Topic Lives & Why**: The exhaustive **2×3 map** covering all 314 Master Outline rows with zero stretching, highlighting the active pill(s) (e.g., `0.13 ACID Transactions` lights up **`[● REST]` + `[● DECIDE]`**; `Prometheus` → **`[● WATCH]`**; `Terraform / CI/CD` → **`[● BUILD]`**; `Kubernetes` → **`[● RUN]`**), plus a bold **WHY** callout explaining why the topic belongs there and what role the other pillars play.
+   - Keep the compact 2-row 6-pill mini-compass in the top-right header of every slide after Slide 1.
    - **Clickable Navigation Bar on Every Slide**: Every slide includes a uniform bottom navigation bar with real internal slide jump links (`click_action.target_slide` / `hlinksldjump`) — **`◄ Prev`**, direct page-jump buttons for every slide (current slide highlighted yellow), and **`Next ►`** — so readers can jump to any slide in one click in both PowerPoint and Google Slides Present mode.
 3. **Mental-Model-First Visual Storytelling & Real Motion**:
    - **Custom Cartoon / Comic Strips**: Use clean editorial flat-vector comics (e.g., via `image-generator` / Nano Banana), tightly auto-cropped (**Rule 116**), to turn abstract problems into unforgettable everyday scenes.
