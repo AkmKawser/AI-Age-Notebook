@@ -327,7 +327,7 @@ def build_universal_slides(prs, total_slides=10, topic_name="this topic", rel_gi
         ("①", "User → MOVE", C_MOVE, S_MOVE_BG),
         ("②", "MOVE → DECIDE", C_DECIDE, S_DECIDE_BG),
         ("③", "DECIDE ↔ REST", C_REST, S_REST_BG),
-        ("④", "Reply & Events", C_MOVE, S_MOVE_BG),
+        ("④", "Response & Events", C_MOVE, S_MOVE_BG),
         ("⑤", "BUILD → RUN", C_BUILD, S_BUILD_BG),
         ("⑥", "WATCH ↺ BUILD", C_WATCH, S_WATCH_BG),
     ], h=0.38)
