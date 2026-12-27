@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-26 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+27 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -10,6 +10,7 @@ Project-wide files.
 |---|---|---|
 | `.gitignore` | Names the files Git must not publish | Keeps private sources and caches out of the public repository |
 | `AGENTS.md` | Instructions every AI agent follows in this repository | Read at the start of each session by Claude Code, Antigravity and other agents |
+| `ALEX_XU_STYLE.md` | Note: ALEX XU STYLE | Read for this topic |
 | `CLAUDE.md` | Points Claude Code to AGENTS.md | Lets Claude Code load the shared instructions |
 | `LICENSE` | Copyright terms: all rights reserved | States that the work may not be copied or reused |
 | `README.md` | The project's front page: what it is, how it is laid out, the watchers | First page a visitor reads on GitHub |

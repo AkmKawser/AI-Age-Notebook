@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1219 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1220 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -85,6 +85,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `generate_polished_patterns_catalog.py` | Polishes 003_complete_architectural_patterns_catalog.md: 1. Re-architects all 28 diagrams into balanced aspect ratios (16:9 to 4:3) with flowchart TD/nested subgraphs. 2. Eliminates text-image paragraph merging by placin | Run to generate documents |
 | `note_learning.py` | Rule 118: a note must teach everything on its learning list. | Run or imported by the note tools |
 | `prepare_doc_for_sync.py` | engine/scripts/prepare_doc_for_sync.py Automated Document Preparation & Ultra 4K HD Vector Diagram Compiler Engine | Run or imported by the note tools |
+| `pro_c4_diagrams.py` | Pro C4-Plus diagram builder — the default vector diagram library for AI-Age-Notebook (Rule 113). | Run or imported by the note tools |
 | `refactor_rich_chapters.py` | refactor_rich_chapters.py | Run or imported by the note tools |
 | `refactor_uml_chapters.py` | refactor_uml_chapters.py | Run or imported by the note tools |
 | `remake_canonical_diagrams.py` | remake_canonical_diagrams.py | Run or imported by the note tools |

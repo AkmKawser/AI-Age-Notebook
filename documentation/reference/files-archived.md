@@ -1,6 +1,6 @@
 # Archived (old work, kept for reference)
 
-860 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+901 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `Archived/0.FUNDAMENTALS/`
 
@@ -1624,6 +1624,61 @@ Old work kept for reference; not maintained.
 | File | Purpose | Use case |
 |---|---|---|
 | `Upcoming Updates.md` | Archived note: Upcoming Updates | Kept for reference; not maintained |
+
+## `Archived/alex_xu_diagram_set/`
+
+Old work kept for reference; not maintained.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `ALEX_XU_STYLE.md` | Archived note: ALEX XU STYLE | Kept for reference; not maintained |
+| `alex_xu_diagrams.py` | Alex Xu (ByteByteGo) System Design Diagram Engine — Full Book Edition. | Run or imported by the note tools |
+| `alex_xu_patterns.py` | Composite diagram patterns in the Alex Xu book style, built on alex_xu_diagrams.py. | Run or imported by the note tools |
+| `gallery.png` | Archived picture: Gallery | Kept for reference; not maintained |
+| `store.json` | Data or settings: Store | Read by the script of the same area |
+
+## `Archived/alex_xu_diagram_set/icons/`
+
+Old work kept for reference; not maintained.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `app.svg` | Archived vector picture: App | Kept for reference; not maintained |
+| `bits.svg` | Archived vector picture: Bits | Kept for reference; not maintained |
+| `building.svg` | Archived vector picture: Building | Kept for reference; not maintained |
+| `cable.svg` | Archived vector picture: Cable | Kept for reference; not maintained |
+| `card.svg` | Archived vector picture: Card | Kept for reference; not maintained |
+| `certificate.svg` | Archived vector picture: Certificate | Kept for reference; not maintained |
+| `chart.svg` | Archived vector picture: Chart | Kept for reference; not maintained |
+| `chip.svg` | Archived vector picture: Chip | Kept for reference; not maintained |
+| `clock.svg` | Archived vector picture: Clock | Kept for reference; not maintained |
+| `cloud.svg` | Archived vector picture: Cloud | Kept for reference; not maintained |
+| `code.svg` | Archived vector picture: Code | Kept for reference; not maintained |
+| `desktop.svg` | Archived vector picture: Desktop | Kept for reference; not maintained |
+| `disk.svg` | Archived vector picture: Disk | Kept for reference; not maintained |
+| `document.svg` | Archived vector picture: Document | Kept for reference; not maintained |
+| `firewall.svg` | Archived vector picture: Firewall | Kept for reference; not maintained |
+| `gateway.svg` | Archived vector picture: Gateway | Kept for reference; not maintained |
+| `gear.svg` | Archived vector picture: Gear | Kept for reference; not maintained |
+| `hub.svg` | Archived vector picture: Hub | Kept for reference; not maintained |
+| `key.svg` | Archived vector picture: Key | Kept for reference; not maintained |
+| `laptop.svg` | Archived vector picture: Laptop | Kept for reference; not maintained |
+| `layers.svg` | Archived vector picture: Layers | Kept for reference; not maintained |
+| `lock.svg` | Archived vector picture: Lock | Kept for reference; not maintained |
+| `ok.svg` | Archived vector picture: Ok | Kept for reference; not maintained |
+| `packet.svg` | Archived vector picture: Packet | Kept for reference; not maintained |
+| `person.svg` | Archived vector picture: Person | Kept for reference; not maintained |
+| `phone.svg` | Archived vector picture: Phone | Kept for reference; not maintained |
+| `port.svg` | Archived vector picture: Port | Kept for reference; not maintained |
+| `question.svg` | Archived vector picture: Question | Kept for reference; not maintained |
+| `retry.svg` | Archived vector picture: Retry | Kept for reference; not maintained |
+| `router.svg` | Archived vector picture: Router | Kept for reference; not maintained |
+| `search.svg` | Archived vector picture: Search | Kept for reference; not maintained |
+| `switch.svg` | Archived vector picture: Switch | Kept for reference; not maintained |
+| `table.svg` | Archived vector picture: Table | Kept for reference; not maintained |
+| `warning.svg` | Archived vector picture: Warning | Kept for reference; not maintained |
+| `wave.svg` | Archived vector picture: Wave | Kept for reference; not maintained |
+| `wifi.svg` | Archived vector picture: Wifi | Kept for reference; not maintained |
 
 ## `Archived/animated_images/`
 
