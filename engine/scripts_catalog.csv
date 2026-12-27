@@ -607,3 +607,4 @@ engine/scripts/draw_move_rest_decide_map.py,Diagrams and pictures,one-time or si
 engine/scripts/gdocs_notes/database/build.py,Note creation,new,,14,Builds the Database series notes (.note files here) into .docx and runs the rules gate.
 engine/scripts/pro_c4_diagrams.py,Shared,new,,198,Pro C4-Plus diagram builder — the default vector diagram library for AI-Age-Notebook (Rule 113).
 engine/scripts/build_pro_c4_library.py,Note creation,new,,281,Generate and scaffold the complete Pro C4-Plus diagram asset library (Rule 113).
+engine/scripts/gdocs_notes/database/build_013_v2_9section.py,Note creation,new,,460,Build the 9-Section Story Format showcase edition of:
