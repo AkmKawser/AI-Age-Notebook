@@ -24,13 +24,12 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from docx import Document
-
 REPO = Path(__file__).resolve().parents[2]
 LEDGER_PATH = REPO / "engine" / "state" / "note_standards_ledger.json"
 REPORT_PATH = REPO / "documentation" / "standards-sync-status.md"
 LOCK_PATH = REPO / "engine" / "state" / "watch_standards_sync.lock"
-INDEX_DOCX = REPO / "topics" / "system-design" / "System Design — Master Outline & Document Directory.docx"
+INDEX_DOC_ID = "1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY"
+INDEX_OUTLINE_TAB = "t.avot8g27g9t9"
 ACTIVITY_SCRIPT = REPO / "engine" / "scripts" / "watch_agent_activity.py"
 
 STANDARD_FILES: dict[str, tuple[str, Path]] = {
@@ -71,31 +70,45 @@ def compute_standard_hashes() -> tuple[str, dict[str, str]]:
     return overall, comps
 
 
-def read_master_index_notes() -> list[dict]:
-    """Read all outline rows (Table 2) from the local Master Index .docx mirror."""
-    if not INDEX_DOCX.exists():
-        return []
-    doc = Document(str(INDEX_DOCX))
-    if len(doc.tables) < 3:
-        return []
-    rows = []
-    tbl = doc.tables[2]
-    for r in tbl.rows[1:]:
-        vals = [c.text.strip().replace("\n", " ") for c in r.cells]
-        if len(vals) < 6 or not vals[0]:
-            continue
-        code, topic, sub_topic, title, note_type, status = vals[:6]
-        is_written = status.lower() in WRITTEN_STATUSES or status.lower().startswith("written")
-        rows.append({
-            "code": code,
-            "topic": topic,
-            "sub_topic": sub_topic,
-            "title": title,
-            "note_type": note_type,
-            "index_status": status,
-            "written": is_written,
-        })
-    return rows
+def read_master_index_notes(existing_notes: dict[str, dict] | None = None) -> list[dict]:
+    """Read outline rows from the CLOUD Master Index Google Doc (fallback: cached ledger)."""
+    try:
+        res = subprocess.run(
+            f'gdocs readonly extract-tables {INDEX_DOC_ID} --tab {INDEX_OUTLINE_TAB} --json',
+            shell=True, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30
+        )
+        if res.returncode == 0 and res.stdout.strip():
+            data = json.loads(res.stdout)
+            tables = data.get("tables", data) if isinstance(data, dict) else data
+            for tbl in tables:
+                trows = tbl.get("rows", []) if isinstance(tbl, dict) else tbl
+                if not trows or len(trows) < 10:
+                    continue
+                header = [str(c).strip().lower() for c in (trows[0].get("cells", trows[0]) if isinstance(trows[0], dict) else trows[0])]
+                if any("sub-sub-topic" in h for h in header):
+                    rows = []
+                    for r in trows[1:]:
+                        vals = [str(c).strip().replace("\n", " ") for c in (r.get("cells", r) if isinstance(r, dict) else r)]
+                        if len(vals) < 6 or not vals[0]:
+                            continue
+                        code, topic, sub_topic, title, note_type, status = vals[:6]
+                        is_written = status.lower() in WRITTEN_STATUSES or status.lower().startswith("written")
+                        rows.append({
+                            "code": code, "topic": topic, "sub_topic": sub_topic,
+                            "title": title, "note_type": note_type,
+                            "index_status": status, "written": is_written,
+                        })
+                    if rows:
+                        return rows
+    except Exception:
+        pass
+    # Fallback to already-cached notes in ledger so offline/rate-limited scans still work cleanly
+    if existing_notes:
+        return [
+            {k: v[k] for k in ("code", "topic", "sub_topic", "title", "note_type", "index_status", "written")}
+            for v in existing_notes.values()
+        ]
+    return []
 
 
 def load_ledger() -> dict:
@@ -131,7 +144,7 @@ def scan(announce_on_drift: bool = False) -> dict:
     ]
 
     notes_map: dict[str, dict] = ledger.get("notes", {})
-    index_rows = read_master_index_notes()
+    index_rows = read_master_index_notes(existing_notes=notes_map)
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
 
     for row in index_rows:

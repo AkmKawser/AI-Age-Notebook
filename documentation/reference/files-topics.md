@@ -1,6 +1,6 @@
 # Topics (the notes themselves)
 
-1333 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1332 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `topics/artificial-intelligence/`
 
@@ -17,14 +17,6 @@ Placeholder for coding notes.
 | File | Purpose | Use case |
 |---|---|---|
 | `.gitkeep` | Keeps an otherwise empty folder in Git | Holds the place for future content |
-
-## `topics/system-design/`
-
-System Design: the Master Outline copy and the topic folders.
-
-| File | Purpose | Use case |
-|---|---|---|
-| `System Design — Master Outline & Document Directory.docx` | Document: System Design — Master Outline & Document Directory | Local copy of a note or index |
 
 ## `topics/system-design/0.FUNDAMENTALS/API Architecture and Design/Data_Ingestion/Books/`
 
