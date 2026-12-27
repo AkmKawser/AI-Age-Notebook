@@ -7597,3 +7597,14 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Verified **`check_deck.ps1` (`slides: 7, overflows: 0`)**, **`watch_rules_gate.py check --type deck` (`GATE PASS` against rules `97cdec65727e`)**, `0.13 hits: []`, `hlinksldjump` (`8/9/9/9/9/9/8`), and visually inspected `check_v7/s0002.png`–`s0004.png`.
   - Uploaded in-place and renamed Drive file to **`ACID Transactions - MASTER STORYBOARD (7 Slides)`** (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`).
   - Updated **Category `1.H`** in `rules/universal_rules.md` and item #9 in `documentation/note-gold-standard.md`.
+
+
+---
+
+## 2026-12-27 — Deleted All Generated Local `.pptx` Files & Added Cloud-Only Rule
+
+- **User Request**: There must be no local version of the `.pptx` — 100% assured nothing local remains.
+- **Agentic Log**:
+  - Deleted all **13 generated `.pptx` files** inside the scratch directory (the 4 Master Storyboard versions + 9 section decks — all safely live as native Google Slides in Drive) and verified **`Remaining generated local PPTX files: 0`**.
+  - Left the user's ingested Udemy source `.pptx` files under `Data_Ingestion/` and `Archived/` untouched.
+  - Added **Cloud-Only Slides — Zero Local `.pptx` Files** to **Category `1.H`** in `rules/universal_rules.md` and item #9 in `documentation/note-gold-standard.md`.

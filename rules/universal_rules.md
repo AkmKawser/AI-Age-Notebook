@@ -1819,4 +1819,5 @@ _Dedicated standard for all animated Google Slides presentations across every su
 6. **Drive Organization & Mandatory Pre-Upload Gate**:
    - Save every deck inside `Slides - <code> <Name>/` inside the note's own Drive folder (**Rules 126 & 127**).
    - Measure every `.pptx` with `slides/check_deck.ps1` (**`overflows: 0`**), visually inspect exported slide PNGs (zero overlap, cut text, or gibberish), and pass `watch_rules_gate.py check DECK.pptx --type deck` before uploading.
+   - **Cloud-Only Slides — Zero Local `.pptx` Files**: Immediately after uploading a deck to Google Slides and verifying the Drive ID, **delete the temporary local `.pptx` file** so **no** generated `.pptx` stays on disk anywhere (Google Slides is the single source of truth). Never delete ingested course `.pptx` source files inside `Data_Ingestion/` or `Archived/`.
 
