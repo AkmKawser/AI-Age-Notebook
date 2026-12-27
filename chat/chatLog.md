@@ -7420,3 +7420,15 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Created `engine/scripts/gdocs_notes/database/build_013_slides.py` generating and uploading **9 native Google Slides decks (`34` slides total)** inside `Slides - 0.13 ACID Transactions, Concurrency Control & Isolation Levels` (`1VQWyBiQw7Fb5ndDRB4EFf7HNBv1NzQOY`), styled in the matching **Pro C4-Plus** palette and embedding the crisp 4× Retina diagrams.
   - Upgraded `engine/scripts/gdocs_notes/database/build_013_v2_9section.py` with automatic **Rule 64** `Bold Indigo #302E82` inline marker highlighting and **Rule 125** clickable `/present` links directly beneath every section heading (`1`–`9`).
   - Rebuilt and updated live Google Doc `1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI` in-place via `gdrive mutate update`.
+
+
+---
+
+## 2026-12-27 — Added Rule 116 Tight Auto-Crop & 70% Landscape Diagram Width (`7.6 in`)
+
+- **User Request**: Enforce **Rule 116** (tightly crop extra white background/margins around every diagram so only the drawn content remains) and increase diagram display width to **70%** of the Landscape page (`7.6 in` / `~547pt`).
+- **Agentic Log**:
+  - Added `auto_crop_png()` inside `engine/scripts/pro_c4_diagrams.py` (enabled by default in `render_svg_to_png()`).
+  - Updated `engine/scripts/gdocs_notes/database/build_013_v2_9section.py` to auto-crop all 8 diagrams (`pad=12px`) and embed them centered at **`width_in=7.6`** (`~70%` of the `11"` Landscape page).
+  - Locked both rules into `documentation/note-gold-standard.md`.
+  - Rebuilt and updated live Google Doc `1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI` in-place via `gdrive mutate update`.
