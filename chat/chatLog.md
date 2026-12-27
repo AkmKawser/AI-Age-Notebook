@@ -5352,3 +5352,17 @@ This file records the chronological session log of all user requests, architectu
 ---
 
 ... [truncated for diff preview]
+
+
+---
+
+## Full Dropdown & Logical Audit Cleanup (`1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`)
+
+- **Timestamp**: 2026-12-27
+- **Root Causes Found & Fixed**:
+  1. **Bogus dropdowns in `Slides Link`, `GitHub Repos / Notes`, `Docs / Articles`, `Videos / Books` (`H:K`)**: Previous `insert-cols --inherit-from-before` after `Standards Sync` (`G`) copied `['Synced', 'Needs Update', '—']` onto `H2:K1000` across all 3 pillar tabs (including `H94:K94`). Cleared `dataValidation` on row `1`, `A:C`, `E`, and `H:AD` across all 3 pillar tabs (`D`, `F`, `G` remain the sole dropdowns).
+  2. **Unwanted header filter arrows (`▾`) on every column**: Ran `clearBasicFilter` across all 5 tabs (`1. Fundamentals`, `2. HLD`, `4. Projects`, `Source Links`, `External Resources`).
+  3. **Misleading `Open Note ↗` label on `Planned` topics in `Dashboard` Quick Search**: Added `_SearchIndex!L` (`Link Label`) and updated `Dashboard!H23:H52` to show honest labels (`Open Note ↗`: `145`, `Parent Doc ↗`: `122`, `Folder ↗`: `4`, `Stub Doc ↗`: `19`, `—`: `24`).
+  4. **Documented logical finding (left untouched)**: `19` `Planned` rows in `1. Fundamentals` (`R119–125`, `R142–148`, `R166–170`) already carry placeholder Google Doc tab URLs in Column B.
+- **Verified Live**: `basicFilter=None` on all 8 tabs; `dv=None` on `A, B, C, E, H:K` (including `H2`, `H94:K94` with `hdt=LINKED`); `"cache"` search returns honest `Parent Doc ↗` labels. Temp files removed.
+... [truncated for diff preview]
