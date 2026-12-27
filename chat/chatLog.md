@@ -5347,3 +5347,22 @@ This file records the chronological session log of all user requests, architectu
   - Created reusable scripts [`engine/scripts/gdocs_notes/topic_ingress_2_3.py`](../engine/scripts/gdocs_notes/topic_ingress_2_3.py) and [`engine/scripts/gdocs_notes/topic_ingress_2_4.py`](../engine/scripts/gdocs_notes/topic_ingress_2_4.py) (**Rule 57**) and executed both sequentially on `--tab t.a1nop1g6zmy9`:
     - **`2.3 Layer 4 vs. Layer 7 Load Balancing & DSR`**: Rendered `10` PNGs (`9` Icon-Tiles + `1` Rule 66 L4/L7/DSR Throughput Chart with Beginner-to-Advanced walkthrough), wrote all `21` steps (**Rules 65, 45/60, 63, 64, 59, 58, 7, 48, 56**), updated Pillar 2 Catalog row `3` to **`Written`** (`hlink=True`).
 ... [truncated for diff preview]
+
+
+---
+
+## Master Index Google Sheet Audit & Fix (`1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`)
+
+- **Timestamp**: 2026-12-27
+- **Fixes Applied** (batched via `raw-batch` + `batch` + `numberFormat` fix):
+  - **Root cause of red validation error triangles**: `System Design?` (Col F) dropdown only allowed `["Yes", "No"]` while `123` rows in `1. Fundamentals` had `"Domain-specific"`; `Status` (Col D) dropdown only allowed `["Written", "Doc Created", "Planned"]` while `10` rows (`9` in `1. Fundamentals`, `1` in `2. HLD`) had `"Migrated"`.
+  - Normalized all `123` `"Domain-specific"` values → `"Domain Specific"`.
+  - Updated dropdown validations & conditional formatting badges across all 3 pillar tabs (`1. Fundamentals`, `2. HLD`, `4. Projects`, rows `2–500`):
+    - `Status` (Col D): `["Written", "Migrated", "Doc Created", "Planned"]`
+    - `System Design?` (Col F): `["Yes", "Domain Specific", "No"]` (`Yes` blue, `Domain Specific` purple, `No` slate)
+    - `Standards Sync` (Col G): `["Synced", "Needs Update", "—"]` (`Synced` green, `Needs Update` red, `—` muted gray)
+  - Widened columns, standardized `Added On` datetime format (`yyyy-mm-dd h:mm`), centered badge columns, and set crisp header row heights (`36px`).
+  - Removed stale rich-text `textFormat.link` override on `1. Fundamentals!B3` (`0.2 Data Serialization, Encoding & Compression`) so it cleanly matches all other `=HYPERLINK(...)` cells.
+  - Fixed `Case Studies` category banner merges from `A:I` → `A:H` and added `Status` dropdown (`["Done", "Paused", "Planned"]`) + color badges on all 7 data blocks (skipping banner rows).
+  - Updated `Dashboard` to 8 columns (`A:H`) to include **`Migrated`** (`10`), reconciling exact totals (`135 + 10 + 169 = 314`, `✓ Reconciled`), fixed stale percent formatting on `Dashboard!F5` (`13400.0%` → `134`), and aligned all gold-standard sample links.
+  - Verified live values, formulas, validations, and hyperlink rendering across all tabs; removed temporary audit/batch JSON/TSV files.
