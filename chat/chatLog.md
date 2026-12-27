@@ -7718,3 +7718,16 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Deleted tab **`Standards Sync` (`t.24755hx16imo`)** from `1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY` via `gdocs mutate delete-tab`.
   - Removed unused `engine/state/standards_sync_tab.txt`.
   - Kept the color-coded **`Standards Sync`** column inside **Master Outline (`t.avot8g27g9t9`)** and the local watcher report [`documentation/standards-sync-status.md`](../documentation/standards-sync-status.md).
+
+
+---
+
+## 2026-12-27 — Replaced All Live GIFs with Step-by-Step Flipbook Slides (`"Animation for this concept"`)
+
+- **User Request**: No more live GIFs in PowerPoint/Google Slides — turn every animation into individual slides (one step per slide), opened with an **`"Animation for this concept"`** slide, advancing via **`Next → Next`**. Fix this deck first, then add to the generic universal rules.
+- **Agentic Log**:
+  - Extracted **10 crisp static Relation PNG frames** (`engine/scripts/gdocs_notes/slides/assets/relation_steps/step_01.png`–`step_10.png` + `overview.png`) and **5 crisp Seat 12A PNG frames**.
+  - Updated `engine/scripts/gdocs_notes/slides/universal_opener.py` with `add_animation_intro_slide()` and section-based `add_nav_bar()`.
+  - Rebuilt **`ACID Transactions - MASTER STORYBOARD (25 Slides).pptx`** — verified **`GIF files inside PPTX: 0 []`**, **`slides: 25, overflows: 0`**, **`GATE PASS`** (rules `052042c6b48c`), and visually inspected `s0003`, `s0004`, `s0017`, `s0020`.
+  - Uploaded in-place and renamed Google Slides to **`ACID Transactions - MASTER STORYBOARD (25 Slides)`** (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`), then deleted the temporary local `.pptx` (**`0` remain**).
+  - Updated **Category `1.H`** in `rules/universal_rules.md`, `documentation/slide-gold-standard.md`, and item #9 in `documentation/note-gold-standard.md`.
