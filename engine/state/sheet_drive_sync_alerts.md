@@ -1,5 +1,5 @@
-# Sheet ↔ Drive Sync Alerts (Approval Required — Rule 135)
+# Sheet ↔ Drive Sync Alerts (Deletion Approval — Rule 135)
 
-> Last Scan: `2026-12-27 22:08` · **Nothing is auto-deleted or auto-restored.** Ask the user before acting.
+> Last Scan: `2026-12-27 22:11` · **Nothing is auto-deleted or auto-restored.**
 
-- **[APPROVAL NEEDED · Sheet → Drive]** Row **`0.2 Data Serialization, Encoding & Compression`** was removed from `1. Fundamentals` (Google Doc `1nM9ZCyLwKibkDOcLuYvNSVX7J45l2FFSFdBfnGcZXdM`, no linked Slides). *Should I also delete the linked Drive file(s)?*
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`—`** (Master Sheet (`1. Fundamentals`, row 174), no linked Doc, no linked Slides).
