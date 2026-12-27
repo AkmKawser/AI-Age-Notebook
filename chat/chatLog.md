@@ -7560,3 +7560,13 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Verified **`check_deck.ps1` (`slides: 6, overflows: 0`)**, **`watch_rules_gate.py check --type deck` (`GATE PASS` against rules `1f43cd02fdff`)**, `hlinksldjump` (`7/8/8/8/8/7`), and visually inspected `s0001.png`–`s0003.png`.
   - Uploaded in-place to Google Slides (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`).
   - Updated **Category `1.H`** in `rules/universal_rules.md` and item #9 in `documentation/note-gold-standard.md`.
+
+
+---
+
+## 2026-12-27 — Slowed Down Slide 3 Animated Relationship GIF to Easy Teaching Pace
+
+- **User Request**: The Slide 3 animation was moving too fast to watch or understand — slow it down.
+- **Agentic Log**:
+  - Updated `build_compass_relationship_gif.py` timing from `105–115 ms`/frame (~7s loop) to **`360–400 ms`/frame** with a **`1.2–1.4 s` pause** at the end of every step and a **`2.5 s` replay pause** (`33.94 s` total loop across 62 frames).
+  - Rebuilt `.pptx`, passed `watch_rules_gate.py check --type deck` (`GATE PASS` against rules `196135fc05be`), and uploaded in-place to Google Slides (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`).
