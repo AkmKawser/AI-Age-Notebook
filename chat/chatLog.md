@@ -5440,3 +5440,20 @@ This file records the chronological session log of all user requests, architectu
   - Expanded top pill badges with each name's origin.
   - Defined **`TX #42 (Transaction #42)`**, **`txid = Transaction ID`**, **`Maya's Transaction (TX 1)`**, **`Leo's Transaction (TX 2)`**, and **`Maya's Transaction #77 (TX #77)`** right inline inside the SQL terminals, engine cards, and narration strips.
 - **Verification:** `GATE PASS` (`83264c307b9a`), `Remaining generated local PPTX files: 0`, visually inspected live thumbnails (`p14`, `p16`). Temp PNGs deleted.
+
+
+---
+
+## Blocking Deletion-Approval GUI Watcher (`engine/scripts/watch_sheet_drive_sync.py`)
+
+- **Timestamp**: 2026-12-27
+- **Built & launched live (`PID 7392`, `pythonw.exe`, 45s polling from `AI-Age-Notebook`)**:
+  - **Deletions ONLY:** Never pops up for normal edits, additions, renames, or formatting.
+  - **Fullscreen, always-on-top blocking `tkinter` modal** (`-fullscreen`, `-topmost`, `WM_DELETE_WINDOW` / `Alt+F4` / `Esc` disabled until user chooses one button) showing **Direction**, **Deleted Item**, **Location**, **Linked Doc/Slides URLs**, and **Detected At**.
+  - **3 Explicit Buttons:**
+    1. `YES — Trash Linked Drive File(s)` (or remove Sheet row) — soft-trash via `gdrive mutate trash` (reversible!).
+    2. `NO — Keep Linked Item Safe` — accepts deletion only, updates snapshot.
+    3. `RESTORE BACK` — `gdrive mutate untrash` or appends backed-up `raw_cols` (`A:K` formulas) back into the Sheet tab.
+  - Logs every decision to `engine/state/sheet_drive_sync_decisions.jsonl` + `engine/state/sheet_drive_sync_alerts.md` + `watch_agent_activity.py say`.
+  - Fixed `fetch_sheet_links()` to skip merged `▸ ...` banner rows and preserve real `Col A` titles for standalone single-doc topics (`313` rows tracked, `285` docs linked, `1` Slides deck linked).
+  - Added `--test-gui` for safe non-destructive preview.
