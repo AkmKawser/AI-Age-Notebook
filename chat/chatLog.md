@@ -7582,3 +7582,18 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Updated **Category `1.H`** in `rules/universal_rules.md` and item #9 in `documentation/note-gold-standard.md`.
   - Verified **`check_deck.ps1` (`slides: 6, overflows: 0`)**, **`watch_rules_gate.py check --type deck` (`GATE PASS` against rules `97cdec65727e`)**, and visually inspected `check_v6/s0002.png`.
   - Uploaded in-place to Google Slides (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`).
+
+
+---
+
+## 2026-12-27 — Finalized 7-Slide Master Storyboard (Neutral Slides 1–3 + Slide 4 Active & Why)
+
+- **User Request**: Rename Slide 2 to **Exhaustive List**, keep **Slide 3 (`Relation`)** neutral with zero active markings, add **Slide 4 (`Active & Why`)** explaining which pillars are active and why, followed by the remaining concept slides.
+- **Agentic Log**:
+  - Updated `build_compass_relationship_gif.py` to remove all active stars and topic references so Slide 3 is **100% universal & neutral** (slow ~34s loop, 62 frames).
+  - Rebuilt `build_013_master_storyboard.py` as **`ACID Transactions - MASTER STORYBOARD (7 Slides).pptx`**:
+    - **Slides 1–3 (Universal Neutral)**: `1 · Concept`, `2 · Exhaustive List`, `3 · Relation` (slow animated GIF) — zero active markings, no mini-compass.
+    - **Slides 4–7 (Topic-Specific)**: `4 · Active & Why` (spotlight cards for `REST` & `DECIDE` + 4 supporting cards + Rule of Thumb bar), `5 · Comic`, `6 · Live GIF`, `7 · Cheat Sheet`.
+  - Verified **`check_deck.ps1` (`slides: 7, overflows: 0`)**, **`watch_rules_gate.py check --type deck` (`GATE PASS` against rules `97cdec65727e`)**, `0.13 hits: []`, `hlinksldjump` (`8/9/9/9/9/9/8`), and visually inspected `check_v7/s0002.png`–`s0004.png`.
+  - Uploaded in-place and renamed Drive file to **`ACID Transactions - MASTER STORYBOARD (7 Slides)`** (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`).
+  - Updated **Category `1.H`** in `rules/universal_rules.md` and item #9 in `documentation/note-gold-standard.md`.
