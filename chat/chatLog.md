@@ -5500,3 +5500,16 @@ This file records the chronological session log of all user requests, architectu
 
 - **Timestamp**: 2026-12-27
 - Applied conditional-format pill colors strictly on data rows across `1. Fundamentals`, `2. HLD`, `4. Projects` (Col `C`) and `Dashboard` Quick Search (Col `D`): `Concept` (`251`, sky blue `#E0F2FE`/`#0369A1`), `Overview` (`17`, amber `#FEF3C7`/`#92400E`), `Catalog` (`29`, lavender `#EDE9FE`/`#5B21B6`), `Case Study` (`16`, rose `#FFE4E6`/`#BE123C`), plus future-ready rules for `Project` and `Step`. Verified live; temp files deleted.
+
+
+---
+
+## `Note Type` Dropdown & Live Sheet → Agent Memory Sync
+
+- **Timestamp**: 2026-12-27
+- **Added `Note Type` dropdown** (`['Concept', 'Overview', 'Catalog', 'Case Study', 'Project', 'Step']`) on **Col `C`** across `1. Fundamentals` (15 data blocks), `2. HLD` (10 data blocks), and `4. Projects` (1 data block) — strictly on data rows only (banner rows `dv=None`).
+- **Upgraded & restarted `engine/scripts/watch_sheet_drive_sync.py` (`PID 27508`)**:
+  - Tracks **`Note Type`**, **`Status`**, **`System Design?`**, and **`Standards Sync`** on every scan.
+  - On any non-deletion edit (e.g., `Concept → Catalog`), **never pops up the blocking GUI** — appends to `engine/state/sheet_metadata_changes.jsonl`, regenerates **`engine/state/sheet_memory.md`**, and announces via `watch_agent_activity.py say` so both Claude Code and Antigravity pick it up automatically via the PreInvocation hook.
+- **Updated `AGENTS.md`** (auto-loaded by `CLAUDE.md`) requiring agents to check `engine/state/sheet_memory.md` before writing, updating, or gating any note.
+- **Verified live**: `rows_tracked: 313`, `meta_changes: 0`, `events: 0`, `Banner A2 dv=None`, `Data C3` dropdown + sky-blue badge verified.
