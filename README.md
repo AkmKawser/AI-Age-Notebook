@@ -60,7 +60,7 @@ AI-Age-Notebook/
 │   ├── subjects/        One settings file per subject
 │   └── diagram_style/   Diagram style guide and icons
 ├── topics/
-│   ├── system-design/       with its Master Outline (.docx)
+│   ├── system-design/       cloud-first Master Sheet index (no local .docx)
 │   │   ├── 0.FUNDAMENTALS/  Networking, APIs, databases, security, modelling and more
 │   │   ├── 1.LLD/           Design patterns
 │   │   └── 2.HLD/           Distributed systems, traffic, storage, messaging, case studies
@@ -72,7 +72,11 @@ AI-Age-Notebook/
 └── Archived/            Older Markdown notes and projects
 ```
 
-Each subject keeps its Master Outline inside its topic folder. So far there is one: [System Design](topics/system-design/System%20Design%20%E2%80%94%20Master%20Outline%20%26%20Document%20Directory.docx).
+Each subject tracks its topics in a **cloud-first Master Index Google Sheet** (local `.docx` mirror retired per user request). So far there is one: [System Design — Master Outline & Document Directory (Google Sheet)](https://docs.google.com/spreadsheets/d/1xuh09LYh2aAujbwUbKl9THtWlonRdUy7eJOEFJuChrk/edit).
+
+Current finalized standards:
+- **Notes:** 9-Section Story Format + Pro C4-Plus diagrams → [`documentation/note-gold-standard.md`](documentation/note-gold-standard.md)
+- **Slides:** ONE Zero-GIF Master Storyboard Deck per note (`universal_opener.py`, cloud-only zero local `.pptx`) → [`documentation/slide-gold-standard.md`](documentation/slide-gold-standard.md)
 
 The same layout as a picture:
 
@@ -111,7 +115,7 @@ How courses and books are read: [documentation/courses-and-books.md](documentati
 
 Files dropped in `Ingestion/Random/` stay on the computer and are never committed.
 
-Links are kept on the `Source Links` tab of the [Master Outline](topics/system-design/System%20Design%20%E2%80%94%20Master%20Outline%20%26%20Document%20Directory.docx), in the Google Doc; the copy here holds them on a page of their own.
+Links are kept on the **`Source Links`** tab of the [Master Index Google Sheet](https://docs.google.com/spreadsheets/d/1xuh09LYh2aAujbwUbKl9THtWlonRdUy7eJOEFJuChrk/edit), and curated community/GitHub links live on the **`External Resources`** tab.
 
 ## Scripts
 
@@ -137,6 +141,8 @@ powershell -ExecutionPolicy Bypass -File engine\scripts\start_watchers.ps1
 | `watch_agent_activity.py` | Records what each agent changes |
 | `watch_architecture.py` | Redraws the architecture pictures and flags what this README is missing |
 | `watch_documentation.py` | Lists every project and Drive file with its purpose and use case, in [documentation/reference/](documentation/reference/INDEX.md) |
+| `watch_standards_sync.py` | Tracks SHA256 fingerprints of note/slide/diagram/rule standards and flags older written notes as `Needs Update` |
+| `watch_sheet_drive_sync.py` | Two-way deletion & sync safety watcher between the Master Google Sheet and Drive (never auto-deletes; asks first) |
 
 ## Working with several agents
 
