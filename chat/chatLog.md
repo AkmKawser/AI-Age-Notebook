@@ -7626,3 +7626,17 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Uploaded in-place and renamed Google Slides to **`ACID Transactions - MASTER STORYBOARD (10 Slides)`** (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`).
   - **Cloud-only cleanup:** Deleted temporary local `.pptx` immediately after upload (`0` generated local `.pptx` files remain).
   - Updated **Category `1.H`** in `rules/universal_rules.md` and item #9 in `documentation/note-gold-standard.md`.
+
+
+---
+
+## 2026-12-27 — Finalized Official 9-Section Note Standard, Slide Gold Standard & Updated 0.13 Google Doc
+
+- **User Request**: Finalize the **10-Slide Master Storyboard** as the official template/sample (ONE deck per note instead of 9 per-section decks), make the **9-Section Story Format** the official permanent replacement of the old 22/24-section template, update the `0.13 ACID Transactions` Google Doc, and sync all universal rules/docs.
+- **Agentic Log**:
+  - Created [`documentation/slide-gold-standard.md`](../documentation/slide-gold-standard.md) locking in `ACID Transactions - MASTER STORYBOARD (10 Slides)` (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`) and the canonical 10-slide blueprint + `universal_opener.py` + cloud-only rule.
+  - Updated `documentation/note-gold-standard.md`, **Category `1.H`** in `rules/universal_rules.md`, and `AGENTS.md` to declare the **9-Section Story Format** (replacing 22/24 steps) and **ONE Master Storyboard Deck per note** as the official standard across every subject.
+  - Updated `engine/scripts/gdocs_notes/database/build_013_v2_9section.py` to remove the 9 old per-section slide links and place **ONE centered Slide 1 preview + clickable `▶ Open Interactive Master Storyboard (10 Slides — click any tab or press Next) ↗` link** directly beneath the top banner.
+  - Rebuilt `.docx` (8 tightly cropped 4× Retina Pro C4-Plus diagrams) and updated Google Doc `1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI` in-place.
+  - **Note logged transparently:** `watch_rules_gate.py check --type concept` still checks legacy 22-step / Alex Xu rules (40 legacy mismatches).
+  - **Rule 135 note:** Left the 9 old section slide decks in Drive folder `1VQWyBiQw7Fb5ndDRB4EFf7HNBv1NzQOY` untouched pending user confirmation.
