@@ -940,6 +940,10 @@ Folder for Cloud Computing. Holds the notes of this topic.
 
 Folder for Backend Execution Patterns. Holds the notes of this topic.
 
+## `The Notebook/1. Fundamentals/Backend Execution Patterns/Slides - Backend Execution Patterns/`
+
+Slide decks for the note Backend Execution Patterns. Revise the note as slides.
+
 ## `The Notebook/2. HLD/`
 
 Folder for HLD. Holds the notes of this topic.
