@@ -1475,6 +1475,26 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
   21. `21. Check yourself`
   22. `22. References`
 - **Rule 103 Addendum (Landscape & `PAGES` Mode Safeguard)**: Newly created Google Docs via `gdocs mutate create` default to **`documentFormat.documentMode = "PAGELESS"`**, and legacy stubs sometimes carry `flipPageOrientation: true`. Every `updateDocumentStyle` call MUST explicitly set **`"documentFormat": {"documentMode": "PAGES"}`**, **`"flipPageOrientation": false`**, and **`pageSize: 792x612pt`** (with `72pt` margins and `"tabId": tab_id`), and `check_and_fix_doc_rules.py` enforces this check automatically on every touched doc.
+- **Proposed 9-Section Story Format (Added 2026-12-27 — Pending Approval Before Switching)**:
+  To eliminate repetition across the 22 rigid steps, make notes enjoyable to read, and pair cleanly with **`Pro C4-Plus`** diagrams (**Rule 113**), the table below maps all 22 existing steps into 9 focused story sections. **Active status: Proposed (keep using the 22-step checker until approved and `watch_rules_gate.py` is updated).**
+
+  | Proposed 9-Section Format | Absorbs Current 22 Steps | How It Works / What Goes Inside |
+  | --- | --- | --- |
+  | **1. The Hook & Quick Takeaway** | Step 1 (`The problem it solves`) + Rule 92 hardware vs. software | Opens with one vivid failure story, explicitly names what is hardware vs. software, and ends with a **3-bullet TL;DR** so the reader cares in 20 seconds. |
+  | **2. The Mental Model & Basics** | Steps 2 (`Real-life analogy`), 3 (`Basics`), 4 (`Concept in detail`), 15 (`Origin & name`) | One analogy, a compact *Words You Need* table, **official verbatim definition** (Rule 119) + `That is,` + `In simple words:`, and a short 2–3 line origin/name note. Zero repeated definitions. |
+  | **3. Step-by-Step Buildup (Zero to Scale)** | Steps 5 (`Concept Buildup`), 6 (`Where it fits in system design`) | Starts from the simplest baseline, adds **one** piece per stage explaining what broke before it, and maps where the concept sits in HLD. Each stage uses a **Pro C4-Plus** diagram. |
+  | **4. The Parts & How It Works Inside** | Steps 7 (`The parts`), 8 (`How the parts cooperate`), 11 (`Inside the tools`), 14 (`Going deeper`) | Explains each named part once (`###` sub-section when applicable), walks one clear end-to-end flow diagram (**Pro C4-Plus**), and closes with a compact *Advanced / Going Deeper* callout. |
+  | **5. Real-World Scenario & Code** | Steps 9 (`Real-world example`), 12 (`See it in code`), 13 (`Error handling and testing`) | **One** complete production scenario paired directly with runnable code, line-by-line walkthrough, retry/timeout handling, and concurrency/failure tests. |
+  | **6. 3 AM Failures & Beginner Mistakes** | Steps 16 (`How it breaks at 3 AM`), 17 (`Common beginner mistakes`) | One high-value **Failure & Fix Playbook** table (`Symptom / Mistake → Root Cause → Blast Radius → Fast Fix`). |
+  | **7. When to Use, Trade-offs & Relatives** | Steps 10 (`Where you will use it`), 18 (`Close relatives`), 19 (`When to use & trade-offs`) | One crisp **Decision Matrix** (*If X → Pick Y*), honest pros/cons, and how it differs from close relatives (e.g., ACID vs. Saga vs. 2PC). |
+  | **8. Interview Q&A & Quick Recall** | Steps 20 (`Questions an interviewer may ask`), 21 (`Check yourself`) | Interactive **“Pause & Guess”** mini-puzzles before reveals, crisp interview answers, and cover-the-answer self-check table. |
+  | **9. References** | Step 22 (`References`) | Unchanged: numbered `[1]`, `[2]` citations matching inline links (Rule 7). |
+
+  - **Visual & Slide Pairing (Proposed)**:
+    - **Diagrams**: Draw every mechanism diagram with `engine/scripts/pro_c4_diagrams.py` (**Pro C4-Plus**, Rule 113). Pure vector SVG + 4× Retina lossless PNG, built-in legend, and color-blind-safe line styles.
+    - **Photos**: Include real-world photos **only** when a physical object genuinely clarifies the concept (no forced generic racks/cables in Q&A, History, or References).
+    - **Slides (Rule 125)**: **9 focused animated Google Slides decks** (one per section) instead of 22 repetitive decks.
+    - **Interactive Reading**: Add short **`Pause & Guess:`** prompts right before tricky outcomes or failure reveals so reading stays active and engaging.
 
 
 ### Rule 106: Catalog Note Standard (9-Section Reference & Decision Matrix, Category D)

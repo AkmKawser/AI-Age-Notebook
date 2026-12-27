@@ -7365,3 +7365,12 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Created `engine/scripts/build_pro_c4_library.py` to generate and maintain the entire library.
   - Generated **89 files** under `engine/diagram_style/pro_c4/`: 36 badge SVGs + 36 4× Retina badge PNGs, 5 template SVGs + 5 4× Retina template PNGs, 6 gallery sheets (`p1–p3` SVG/PNG), and `README.md`.
   - Opened folder in File Explorer and announced via `watch_agent_activity.py`.
+
+
+---
+
+## 2026-12-27 — Added Proposed 9-Section Story Format Mapping Under Rule 105
+
+- **User Request**: Store the exact 22-step → 9-section mapping right under Rule 105 in `rules/universal_rules.md` with full documentation on how it works (keeping the 22 steps untouched while reviewing).
+- **Agentic Log**:
+  - Added the complete **Proposed 9-Section Story Format** table and visual/slides/interactivity documentation inside `Rule 105` of `rules/universal_rules.md`, clearly marked `Proposed — Pending Approval`.
