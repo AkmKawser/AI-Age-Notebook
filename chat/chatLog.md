@@ -5366,3 +5366,18 @@ This file records the chronological session log of all user requests, architectu
   4. **Documented logical finding (left untouched)**: `19` `Planned` rows in `1. Fundamentals` (`R119–125`, `R142–148`, `R166–170`) already carry placeholder Google Doc tab URLs in Column B.
 - **Verified Live**: `basicFilter=None` on all 8 tabs; `dv=None` on `A, B, C, E, H:K` (including `H2`, `H94:K94` with `hdt=LINKED`); `"cache"` search returns honest `Parent Doc ↗` labels. Temp files removed.
 ... [truncated for diff preview]
+
+
+---
+
+## ACID Master Storyboard Upgraded to 43 Slides — Practical Database Animations (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`)
+
+- **Timestamp**: 2026-12-27
+- **Added right after Slide 14 (`The One Rule to Remember`)** — zero GIFs, exact same Drive ID preserved via in-place update:
+  - **Slide 15:** `"Animation for this concept"` intro slide (`“TRANSACTIONS MUST BE ACID” — Live Database Walkthrough`)
+  - **Slides 16–19 (`A · Atomicity` — *All steps succeed together*):** Alice ($100) → Bob ($50) `$50` transfer inside `TX #42` envelope, mid-transfer crash, and `Undo Log` rollback (`Total = $150 ✓`).
+  - **Slides 20–23 (`C · Consistency` — *Rules stay true*):** Alice tries `WITHDRAW $120`, hits `RULE GATE: CHECK (balance >= 0)`, rejected (`ERROR 23514`), table stays `$100` valid.
+  - **Slides 24–27 (`I · Isolation` — *Overlapping users never collide*):** Maya & Leo tap Book on `Seat 12A` at `t=0ms`, row lock holds Maya while Leo waits, Maya commits, Leo sees `TAKEN · $0`.
+  - **Slides 28–31 (`D · Durability` — *Committed data survives a crash*):** `fsync` flushes `[TX#77]` to SSD WAL before `COMMIT OK`, power cut wipes RAM only, restart replays WAL and restores `Seat 12A = Maya ✓`.
+- **Shifted Slides 32–43:** `Active`, `Vs`, `Comic`, `Seat 12A` (intro + 5 steps), `Quiz`, `Answer`, `Cheat` — all top-bar slide counts and the 12-button clickable bottom nav bar (`ACID Lab` highlighted yellow on Slides 15–31) updated.
+- **Verification:** `GATE PASS` (`83264c307b9a`), `LIVE SLIDES: 43`, `GIFs: 0`, visually inspected live thumbnails (`p15`, `p18`, `p22`), **0 local `.pptx` files remaining**, and Master Sheet (`Dashboard!F18`, `1. Fundamentals!H94`) updated to `43 Slides`.
