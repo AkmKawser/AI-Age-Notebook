@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1217 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1218 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -456,6 +456,12 @@ Source text of the case study notes and templates.
 | File | Purpose | Use case |
 |---|---|---|
 | `0.13.must` | File: 0.13 | Kept with this topic |
+
+## `engine/scripts/gdocs_notes/database/notes/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.13.note` | 0.13 ACID Transactions, Concurrency Control & Isolation Levels | Source text of a note; build and publish it from here |
 
 ## `engine/scripts/gdocs_notes/networking/`
 

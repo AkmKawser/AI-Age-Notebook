@@ -604,3 +604,4 @@ engine/scripts/test_watch_documentation.py,Checking,new,,21,Test of watch_docume
 engine/scripts/watch_documentation.py,Watchers,new,,246,Keeps the file documentation in step with the project folder and the Drive folder.
 engine/scripts/gdocs_notes/data/build.py,Note creation,new,,11,Builds the Data series notes (.note files here) into .docx and runs the rules gate.
 engine/scripts/draw_move_rest_decide_map.py,Diagrams and pictures,one-time or single use,,97,"Draws the one-page Move, Rest, Decide map for note 0.3. Usage: python engine/scripts/draw_move_rest_decide_map.py"
+engine/scripts/gdocs_notes/database/build.py,Note creation,new,,14,Builds the Database series notes (.note files here) into .docx and runs the rules gate.
