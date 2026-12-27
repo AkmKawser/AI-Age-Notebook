@@ -7776,3 +7776,19 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Populated **`1. Fundamentals` Row 94 (`ACID Transactions`)**: `Open Deck (26 Slides) ↗`, `System Design Primer ↗`, `Postgres 17 Isolation ↗`, `DDIA Ch. 7 ↗`.
   - Added 7th tab **`External Resources`** (indigo `#3730A3`, `sheetId: 715009354`) for **unlimited GitHub/docs/article/book/video links per topic**, pre-seeded with 11 curated links, `Type` dropdown, auto-filter, and color badges.
   - Cleaned up all temporary JSON/Python helper files from `engine/state/`.
+
+
+---
+
+## 2026-12-27 — Styled All Hyperlinks Blue/Underlined, Beautified `Case Studies` Tab & Launched Two-Way Sheet ↔ Drive Sync Watcher
+
+- **User Request**:
+  1. Ensure all Google Doc URLs in the Master Google Sheet (including `Science of Backend`) are clearly linked and clickable.
+  2. Build a two-way deletion/sync approval watcher between the Master Google Sheet and Google Drive (never auto-delete; ask first both ways).
+  3. Upgrade formatting on the `Case Studies` tab.
+- **Agentic Log**:
+  - Verified **`Science of Backend`** (`B2` → `16je6iDXAxbsY5UTzozjf49kf_a0Azs1cw2cvjuz9RXY`) and **`ACID Transactions`** (`B94` → `1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI`, `H94` → `1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`) already held live `=HYPERLINK(...)` formulas — they had appeared plain black due to missing link styling.
+  - Applied **322 formatting requests** styling ALL hyperlink columns **blue + underlined (`#1D4ED8`)** across `1. Fundamentals`, `2. HLD`, `4. Projects`, `Source Links`, and `External Resources`.
+  - Fixed Row 3 typo (`0.2 Data SerializatiScience of Backendon...` → `0.2 Data Serialization, Encoding & Compression`), preserving its exact Google Doc link.
+  - Beautified **`Case Studies`** tab (`sheetId: 22673741`): dark rose header (`#9F1239`), merged dark slate category divider bars (`#1E293B` / yellow bold text), zebra striping, centered metadata columns, crisp borders, Status dropdown, and colored status badges (`Done` green, `Paused` amber, `In Progress` blue, `Planned` slate).
+  - Created & started **[`engine/scripts/watch_sheet_drive_sync.py`](../engine/scripts/watch_sheet_drive_sync.py)** (Watcher #10, single-instance locked) tracking **`311` rows, `159` linked Google Docs, and `1` linked Slides deck**; wired into `start_watchers.ps1` and documented in `AGENTS.md`.
