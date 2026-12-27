@@ -30,7 +30,6 @@ Folder for Backend Communication Design Patterns. Holds the notes of this topic.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `0.0 Backend Communication Design Patterns - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
 | `0.1 Request–Response Pattern (Anatomy & Mechanics).gdoc` | Note: Request–Response Pattern (Anatomy & Mechanics) | Study this topic |
 | `0.10 Sidecar Pattern (Decoupled Infrastructure Proxy).gdoc` | Note: Sidecar Pattern (Decoupled Infrastructure Proxy) | Study this topic |
 | `0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker).gdoc` | Note: Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker) | Study this topic |
