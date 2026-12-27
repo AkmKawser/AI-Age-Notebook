@@ -226,16 +226,37 @@ def set_borders(t, c="CBD5E1"):
     ))
 
 def add_slide_link(doc, sec_num):
-    """Rule 125: clickable link directly under each section heading pointing to its Google Slides /present deck."""
+    """Rule 125: preview picture + clickable line under each section heading, both linked to /present."""
     links_path = OUT_DIR / "slides_013_links.json"
     if not links_path.exists():
         return
     info = json.loads(links_path.read_text(encoding="utf-8")).get(str(sec_num))
     if not info:
         return
+
+    # Find matching exported slide-1 preview PNG from check_deck.ps1
+    checks_root = OUT_DIR / "deck_checks"
+    preview_png = None
+    if checks_root.exists():
+        matches = sorted(checks_root.glob(f"*_-_{sec_num:02d}_*/s0001.png"))
+        if matches:
+            preview_png = matches[0]
+
+    if preview_png and preview_png.exists():
+        ip = doc.add_paragraph()
+        ip.paragraph_format.space_before = Pt(3)
+        ip.paragraph_format.space_after = Pt(1.5)
+        img_run = ip.add_run()
+        img_run.add_picture(str(preview_png), width=Inches(2.8))
+        # Wrap picture drawing run in external hyperlink pointing to /present
+        hlink = OxmlElement("w:hyperlink")
+        hlink.set(qn("r:id"), ip.part.relate_to(info["url"], RT.HYPERLINK, is_external=True))
+        hlink.append(img_run._r)
+        ip._p.append(hlink)
+
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(0)
-    p.paragraph_format.space_after = Pt(5)
+    p.paragraph_format.space_after = Pt(6)
     link = OxmlElement("w:hyperlink")
     link.set(qn("r:id"), p.part.relate_to(info["url"], RT.HYPERLINK, is_external=True))
     run = p.add_run(f"▶ Play the animation for section {sec_num} (press Next) — {info['slides']} slides")

@@ -113,6 +113,7 @@ add("na", "Sections 3.1 to 3.3 and 3.7 restate Rules 56 to 105 for live tabs", "
 add("na", "One Drive folder per note: where files sit in Drive, not checkable from a file", 126)
 add("na", "Drive scaffolding and Master Index names: where files sit in Drive, not checkable from a file", 127)
 add("na", "Data ingestion, ask before using a source: agent behaviour, not checkable from a note file", 128)
+add("na", "Never auto-restore user deletions without asking: agent behaviour, not checkable from a file", 135)
 
 
 def missing() -> list[str]:
