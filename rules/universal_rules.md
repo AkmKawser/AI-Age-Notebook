@@ -1849,3 +1849,16 @@ _Dedicated standard for all animated Google Slides presentations across every su
      3. **Stage 2 (post-upload):** Export and visually inspect **live Google Slides thumbnails** (`gslides readonly export-thumbnail`) to verify every button, font, diagram, and nav bar rendered cleanly.
    - **Cloud-Only Slides — Zero Local `.pptx` Files**: Immediately after uploading a deck to Google Slides and verifying the Drive ID, **delete the temporary local `.pptx` file** so **no** generated `.pptx` stays on disk anywhere (Google Slides is the single source of truth). Never delete ingested course `.pptx` source files inside `Data_Ingestion/` or `Archived/`.
 
+
+
+---
+
+### Rule 138: Mandatory `Pattern → Protocol → Style → Tool` Layer, Zero Unexplained Terms & Same-Word Collision Guard (Category E, added 2026-12-28)
+
+- **Why (User Catch):** Inline blue definitions (Rule 83) previously covered *body prose*, allowing protocols and tools like `(HTTP / REST / gRPC)`, `(SQS / RabbitMQ)`, `(Kafka / SNS / CDC)`, `EventSource`, and `HMAC` to appear inside headings, tables, and diagram labels without dedicated explanations — and allowing `REST` (API style) to collide silently with `REST` (the Data-at-Rest pillar).
+- **Mandatory in Every Note (Section 2):**
+  1. **`Pattern → Protocol → Style → Tool` Ladder:** Explicitly separate the abstract **pattern/idea** from the **wire protocol**, **API/design style**, and **real-world tools/brokers**.
+  2. **`Technologies, Protocols & Styles Behind This Pattern` Table:** Every protocol, framework, acronym, or tool referenced anywhere in the title, headings, tables, or diagrams **MUST** have its own plain-English row (`Term / Tool | Layer | Plain-English Meaning & Why It Exists`).
+  3. **`Do Not Confuse` Same-Word Collision Warning:** Whenever one word has two meanings in the same note or curriculum (e.g., `REST` API style vs. `REST` Data-at-Rest pillar), include a prominent amber warning callout right beside it.
+- **Mandatory in Every Master Storyboard Deck:** Include **1 dedicated `Protocols, Styles & Tools Behind This Pattern` slide** right after `One-Line Takeaway` (before the moving diagram animation) so slide readers never encounter an undefined technology label.
+- **Mandatory Audit:** Verify zero unexplained acronyms/protocols remain across titles, tables, diagrams, and slides before publishing.
