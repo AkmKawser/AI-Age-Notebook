@@ -188,33 +188,121 @@ def _fit_picture(slide, img_path, max_w=12.40, max_h=5.72, top_offset=0.96, band
     slide.shapes.add_picture(str(img_path), Inches(left), Inches(top), width=Inches(w), height=Inches(h))
 
 
+def add_step_jump_bar(slide, slides, current_idx, intro_idx, items, y=6.48, h=0.38):
+    """Clickable per-slide jump bar inside every animation step slide.
+
+    items: list of (label, target_slide_idx, accent_rgb) — one button per slide.
+    Prepends an `Intro` button back to the animation's intro slide.
+    """
+    margin = 0.45
+    gap = 0.055
+    all_btns = [("⌂ Intro", intro_idx, RGBColor(0x33, 0x41, 0x55))] + list(items)
+    n = len(all_btns)
+    avail = 13.333 - 2 * margin
+    intro_w = 0.88 if n <= 12 else 0.78
+    rest_w = (avail - intro_w - (n - 1) * gap) / (n - 1)
+    fsize = 7.4 if n >= 15 else (8.4 if n >= 10 else 9.2)
+
+    x = margin
+    for bi, (label, target_idx, col) in enumerate(all_btns):
+        bw = intro_w if bi == 0 else rest_w
+        is_cur = (target_idx == current_idx)
+        btn = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(bw), Inches(h))
+        btn.fill.solid()
+        if is_cur:
+            btn.fill.fore_color.rgb = C_YELLOW
+            btn.line.color.rgb = C_NAVY
+            btn.line.width = Pt(2.0)
+            fg = C_NAVY
+        else:
+            btn.fill.fore_color.rgb = col
+            btn.line.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+            btn.line.width = Pt(0.9)
+            fg = C_WHITE
+
+        tf = btn.text_frame
+        tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+        tf.word_wrap = False
+        tf.margin_left = Pt(1); tf.margin_right = Pt(1); tf.margin_top = Pt(1); tf.margin_bottom = Pt(1)
+        p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER
+        r = p.add_run(); r.text = label
+        r.font.size = Pt(fsize); r.font.bold = True; r.font.color.rgb = fg
+
+        if not is_cur:
+            btn.click_action.target_slide = slides[target_idx]
+        x += bw + gap
+
+
+def add_intro_jump_buttons(intro_slide, slides, rows, y_start=3.66, row_h=0.52, row_gap=0.14):
+    """Render clickable per-slide jump buttons inside an `"Animation for this concept"` card.
+
+    rows: list of (row_label_or_None, row_color_rgb, [(btn_label, target_slide_idx), ...])
+    """
+    card_x, card_w = 1.15, 11.03
+    pad_x = 0.28
+    lbl_w = 1.85 if any(r[0] for r in rows) else 0.0
+    gap = 0.12
+
+    y = y_start
+    for row_lbl, col, btns in rows:
+        x = card_x + pad_x
+        if row_lbl:
+            lt = intro_slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(lbl_w - 0.12), Inches(row_h))
+            lt.fill.solid(); lt.fill.fore_color.rgb = col; lt.line.fill.background()
+            ltf = lt.text_frame; ltf.vertical_anchor = MSO_ANCHOR.MIDDLE; ltf.word_wrap = False
+            lp = ltf.paragraphs[0]; lp.alignment = PP_ALIGN.CENTER
+            lr = lp.add_run(); lr.text = row_lbl; lr.font.size = Pt(9.6); lr.font.bold = True; lr.font.color.rgb = C_WHITE
+            x += lbl_w
+
+        avail = card_w - 2 * pad_x - lbl_w
+        bw = (avail - (len(btns) - 1) * gap) / len(btns)
+        fsize = 9.0 if len(btns) <= 4 else (8.2 if len(btns) == 5 else 7.6)
+        for label, target_idx in btns:
+            b = intro_slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(bw), Inches(row_h))
+            b.fill.solid(); b.fill.fore_color.rgb = RGBColor(0x0F, 0x17, 0x2A)
+            b.line.color.rgb = col; b.line.width = Pt(1.8)
+            btf = b.text_frame; btf.vertical_anchor = MSO_ANCHOR.MIDDLE; btf.word_wrap = False
+            btf.margin_left = Pt(2); btf.margin_right = Pt(2)
+            bp = btf.paragraphs[0]; bp.alignment = PP_ALIGN.CENTER
+            br = bp.add_run(); br.text = f"▸ {label}"
+            br.font.size = Pt(fsize); br.font.bold = True; br.font.color.rgb = C_WHITE
+            b.click_action.target_slide = slides[target_idx]
+            x += bw + gap
+        y += row_h + row_gap
+
+
 def add_animation_intro_slide(prs, subtitle, step_count, slide_num, total_slides, active_pills=(), show_compass=False):
-    """Standard opener slide placed before EVERY step-by-step animation sequence."""
+    """Standard opener slide placed before EVERY step-by-step animation sequence.
+
+    Leaves the lower half of the card open for clickable per-slide jump buttons
+    wired via add_intro_jump_buttons() once the target slides are created.
+    """
     s = prs.slides.add_slide(prs.slide_layouts[6])
     s.background.fill.solid(); s.background.fill.fore_color.rgb = C_NAVY
     add_top_bar(s, "Animation for this concept", active_pills,
                 f"SLIDE {slide_num} OF {total_slides}  ·  STEP-BY-STEP ANIMATION INTRO", show_compass=show_compass)
 
-    card = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(1.45), Inches(1.55), Inches(10.43), Inches(4.25))
+    card = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(1.15), Inches(1.18), Inches(11.03), Inches(5.46))
     card.fill.solid(); card.fill.fore_color.rgb = RGBColor(0x1E, 0x29, 0x3B)
     card.line.color.rgb = C_YELLOW; card.line.width = Pt(2.6)
 
-    tf = card.text_frame; tf.word_wrap = True; tf.vertical_anchor = MSO_ANCHOR.MIDDLE
-    p0 = tf.paragraphs[0]; p0.alignment = PP_ALIGN.CENTER; p0.space_after = Pt(14)
+    tb = s.shapes.add_textbox(Inches(1.45), Inches(1.42), Inches(10.43), Inches(1.88))
+    tf = tb.text_frame; tf.word_wrap = True; tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    p0 = tf.paragraphs[0]; p0.alignment = PP_ALIGN.CENTER; p0.space_after = Pt(10)
     r0 = p0.add_run(); r0.text = "▶  Animation for this concept"
-    r0.font.size = Pt(34); r0.font.bold = True; r0.font.color.rgb = C_YELLOW
+    r0.font.size = Pt(31); r0.font.bold = True; r0.font.color.rgb = C_YELLOW
 
-    p1 = tf.add_paragraph(); p1.alignment = PP_ALIGN.CENTER; p1.space_after = Pt(18)
+    p1 = tf.add_paragraph(); p1.alignment = PP_ALIGN.CENTER; p1.space_after = Pt(10)
     r1 = p1.add_run(); r1.text = subtitle
-    r1.font.size = Pt(19); r1.font.bold = True; r1.font.color.rgb = C_WHITE
+    r1.font.size = Pt(17.5); r1.font.bold = True; r1.font.color.rgb = C_WHITE
 
-    p2 = tf.add_paragraph(); p2.alignment = PP_ALIGN.CENTER; p2.space_after = Pt(10)
-    r2 = p2.add_run(); r2.text = f"{step_count} crisp slides  ·  one step per slide  ·  no fast GIFs"
-    r2.font.size = Pt(14); r2.font.color.rgb = RGBColor(0xCB, 0xD5, 0xE1)
+    p2 = tf.add_paragraph(); p2.alignment = PP_ALIGN.CENTER
+    r2 = p2.add_run(); r2.text = f"{step_count} crisp slides  ·  no fast GIFs  ·  click ANY button below to jump straight to that step, or press Next ►"
+    r2.font.size = Pt(12.2); r2.font.color.rgb = RGBColor(0xCB, 0xD5, 0xE1)
 
-    p3 = tf.add_paragraph(); p3.alignment = PP_ALIGN.CENTER
-    r3 = p3.add_run(); r3.text = "Press  Next ►  to step through at your own pace."
-    r3.font.size = Pt(14); r3.font.bold = True; r3.font.color.rgb = C_YELLOW
+    div = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(1.55), Inches(3.38), Inches(10.23), Inches(0.025))
+    div.fill.solid(); div.fill.fore_color.rgb = RGBColor(0x47, 0x55, 0x69); div.line.fill.background()
+
     return s
 
 
@@ -384,7 +472,32 @@ def build_universal_slides(prs, total_slides=25, topic_name="this topic"):
                     f"SLIDE {3 + step_i} OF {total_slides}  ·  RELATION ANIMATION  ·  STEP {step_i} OF 10  (PRESS NEXT ►)",
                     show_compass=False)
         img_path = REL_STEPS_DIR / f"step_{step_i:02d}.png"
-        _fit_picture(sl, img_path, max_w=12.40, max_h=5.82, top_offset=0.96, band_h=5.94)
+        _fit_picture(sl, img_path, max_w=12.40, max_h=5.34, top_offset=0.94, band_h=5.44)
         slides.append(sl)
+
+    # Wire clickable per-slide jump buttons on Slide 3 (intro) & Slides 4–13 (each step)
+    rel_short = [
+        ("1 · HTTP→MOVE", C_MOVE),
+        ("2 · MOVE→DEC", C_MOVE),
+        ("3 · DEC→REST", C_DECIDE),
+        ("4 · REST→DEC", C_REST),
+        ("5 · DEC→MOVE", C_DECIDE),
+        ("6 · Response", C_MOVE),
+        ("7 · BUILD→RUN", C_BUILD),
+        ("8 · RUN 24×7", C_RUN),
+        ("9 · WATCH", C_WATCH),
+        ("10 · Feedback", C_WATCH),
+    ]
+    add_intro_jump_buttons(
+        slides[2], slides,
+        [
+            ("DATA (1–6)", C_MOVE, [(rel_short[i][0], 3 + i) for i in range(5)]),
+            ("FLOW (6–10)", C_BUILD, [(rel_short[i][0], 3 + i) for i in range(5, 10)]),
+        ],
+        y_start=4.05, row_h=0.66, row_gap=0.22,
+    )
+    rel_bar_items = [(lbl, 3 + i, col) for i, (lbl, col) in enumerate(rel_short)]
+    for i in range(10):
+        add_step_jump_bar(slides[3 + i], slides, 3 + i, 2, rel_bar_items, y=6.48, h=0.38)
 
     return slides
