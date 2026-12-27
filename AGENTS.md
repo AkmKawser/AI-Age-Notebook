@@ -85,6 +85,13 @@ Before writing a note, look up the topic on the `Source Links` tab and read the 
 - Instead, **stop and ask the user first**: *"I noticed you deleted/removed `<item>`. Did you delete it intentionally, or should I re-add it?"*
 - Only re-add or restore it after the user explicitly says **yes**. This applies to every local file, Drive file/folder, Google Doc content, and Master Index row.
 
+## Never Move Directly to Google Drive Trash — Use `.trash` Folder (Rule 136 — Mandatory)
+
+- **NEVER** send any Google Drive file/folder directly to Google Drive Trash (`gdrive mutate trash` / Trash API).
+- **ALWAYS** move approved-for-deletion Drive files/folders into the user's **`.trash` folder** (`1GmS_PTv9_7HL0xYuA7ixZzkXg3-DLcbj`, owned by `kawserreading@gmail.com`) via `gdrive mutate mv <file_id> 1GmS_PTv9_7HL0xYuA7ixZzkXg3-DLcbj`!
+- **Why:** If Google Drive Trash is later restored, items trashed straight from their original folders return to the main directory; moving them to **`.trash`** first guarantees they stay quarantined in `.trash` forever and never pollute the main directory again.
+- Applies to every agent (Claude Code, Google Antigravity, scripts, and `watch_sheet_drive_sync.py`).
+
 ## Source links: they live in the Master Index
 
 After the user has answered, save the link at once in the table on the `Source Links` tab of the Master Index (its own tab, not the outline tab).

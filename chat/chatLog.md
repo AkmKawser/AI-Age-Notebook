@@ -5482,3 +5482,13 @@ This file records the chronological session log of all user requests, architectu
   - Updated `1. Fundamentals!A2` banner: `▸  SCIENCE OF BACKEND   ·   1 topic`.
   - Removed row `3` from hidden `_SearchIndex` so Quick Search no longer shows the deleted topic.
   - Logged decision to `engine/state/sheet_drive_sync_decisions.jsonl` and cleared watcher alert (`--once --no-gui`).
+
+
+---
+
+## Rule 136 Added — Never Move Directly to Drive Trash; Always Use `.trash` (`1GmS_PTv9_7HL0xYuA7ixZzkXg3-DLcbj`)
+
+- **Timestamp**: 2026-12-27
+- **Added mandatory Rule 136** to `AGENTS.md` (auto-loaded by `CLAUDE.md` via `@AGENTS.md`) and `rules/universal_rules.md` (Category B, index table, and rule body).
+- **Updated & restarted `engine/scripts/watch_sheet_drive_sync.py`** to run `gdrive mutate mv <ID> 1GmS_PTv9_7HL0xYuA7ixZzkXg3-DLcbj` instead of `gdrive mutate trash`.
+- **Relocated `0.2 Data Serialization, Encoding & Compression` (`1nM9ZCyLwKibkDOcLuYvNSVX7J45l2FFSFdBfnGcZXdM`)** out of Drive Trash into `.trash` (`1GmS_PTv9_7HL0xYuA7ixZzkXg3-DLcbj`) and verified live.

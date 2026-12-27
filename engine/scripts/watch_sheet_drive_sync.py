@@ -37,6 +37,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 SHEET_ID = "1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0"
+TRASH_FOLDER_ID = "1GmS_PTv9_7HL0xYuA7ixZzkXg3-DLcbj"  # Rule 136: .trash quarantine folder (kawserreading@gmail.com)
 SNAPSHOT_PATH = REPO / "engine" / "state" / "sheet_drive_sync_snapshot.json"
 ALERTS_PATH = REPO / "engine" / "state" / "sheet_drive_sync_alerts.md"
 DECISIONS_PATH = REPO / "engine" / "state" / "sheet_drive_sync_decisions.jsonl"
@@ -236,7 +237,7 @@ def show_blocking_deletion_modal(event: dict) -> str:
     btn_frame = tk.Frame(card, bg="#0F172A")
     btn_frame.pack(fill="x", pady=(4, 6))
 
-    del_lbl = "YES — Trash Linked Drive File(s)" if "Sheet → Drive" in event["direction"] else "YES — Remove Row from Sheet"
+    del_lbl = "YES — Move Linked Drive File(s) to .trash" if "Sheet → Drive" in event["direction"] else "YES — Remove Row from Sheet"
     tk.Button(
         btn_frame,
         text=f"🗑  {del_lbl}",
@@ -291,12 +292,12 @@ def execute_choice(event: dict, choice: str) -> str:
             for fid, label in [(event.get("doc_id"), "Doc"), (event.get("slide_id"), "Slides")]:
                 if not fid:
                     continue
-                rc, out = run_cli(f'gdrive mutate trash "{fid}"', timeout=20)
+                rc, out = run_cli(f'gdrive mutate mv "{fid}" "{TRASH_FOLDER_ID}"', timeout=20)
                 if rc == 0:
-                    msgs.append(f"Trashed linked {label} `{fid}`")
+                    msgs.append(f"Moved linked {label} `{fid}` into .trash (`{TRASH_FOLDER_ID}`)")
                 else:
-                    msgs.append(f"PENDING_AGENT_ACTION: failed to trash {label} `{fid}` ({out[:120]})")
-            return "; ".join(msgs) if msgs else "No linked Drive files to trash."
+                    msgs.append(f"PENDING_AGENT_ACTION: failed to move {label} `{fid}` into .trash ({out[:120]})")
+            return "; ".join(msgs) if msgs else "No linked Drive files to move to .trash."
 
         if choice == "restore":
             raw_cols = event.get("raw_cols") or []
