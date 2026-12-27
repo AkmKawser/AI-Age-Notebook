@@ -7385,3 +7385,14 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Created `engine/scripts/gdocs_notes/database/build_013_v2_9section.py` building **8 custom Pro C4-Plus 4× Retina diagrams** (`d1_crash_hook`–`d8_decision_tree`) + **2 meaningful real-world photos** (`nfcpay.jpg`, `rl_ram.jpg`, with `Image credit:` lines). Visually inspected `d3_zero_to_acid.png` and `d6_mvcc_versions.png`, widened `d3` cards to eliminate text overflow.
   - Updated live Google Doc `1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI` in-place via `gdrive mutate update` (**1,843 crisp words**, **10 inline images**, `TL;DR` box, `Pause & Guess:` prompts, official ISO SQL-92 & PostgreSQL 17 definitions, `Consolas` code cards, full `648pt` tables).
   - Organized Drive folder per **Rules 126 & 127**: moved the note doc into `0.13 ACID Transactions, Concurrency Control & Isolation Levels` (`1DnSUe1Il-PLHSJsVSJwajJ1Wm5gGdVAG`) inside `06. Database`, and created `Slides - 0.13 ACID Transactions, Concurrency Control & Isolation Levels`.
+
+
+---
+
+## 2026-12-27 — Upgraded 0.13 Section 1 (Beginner-Friendly Detail + Rule 83 Blue Brackets)
+
+- **User Request**: Keep the praised `Pro C4-Plus` diagrams, make Section 1 genuinely beginner-friendly on the first read (zero repetition, real technical terms clearly unpacked), and restore **Rule 83 blue `#1D4ED8` inline bracketed definitions `(...)`**.
+- **Agentic Log**:
+  - Updated `add_p()` in `engine/scripts/gdocs_notes/database/build_013_v2_9section.py` to automatically style inline parenthetical definitions `(...)` in **Blue `#1D4ED8`** across the whole note (skipping tiny tokens like `(12A)`).
+  - Rewrote Section 1 (`1. The Hook & Quick Takeaway`) into 4 crystal-clear, progressive paragraphs unpacking `request`, `backend`, `RAM`, `SSD`, `database`, `row`, `concurrency`, `transactions`, and `isolation levels` inline, keeping zero repetition.
+  - Rebuilt and updated live Google Doc `1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI` in-place via `gdrive mutate update`.
