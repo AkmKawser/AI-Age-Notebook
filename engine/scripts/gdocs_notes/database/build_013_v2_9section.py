@@ -244,6 +244,7 @@ def add_slide_link(doc, sec_num):
 
     if preview_png and preview_png.exists():
         ip = doc.add_paragraph()
+        ip.alignment = WD_ALIGN_PARAGRAPH.CENTER
         ip.paragraph_format.space_before = Pt(3)
         ip.paragraph_format.space_after = Pt(1.5)
         img_run = ip.add_run()
@@ -255,6 +256,7 @@ def add_slide_link(doc, sec_num):
         ip._p.append(hlink)
 
     p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_before = Pt(0)
     p.paragraph_format.space_after = Pt(6)
     link = OxmlElement("w:hyperlink")
