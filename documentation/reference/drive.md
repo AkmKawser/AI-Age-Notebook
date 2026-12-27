@@ -948,6 +948,10 @@ Slide decks for the note Backend Execution Patterns. Revise the note as slides.
 |---|---|---|
 | `0.1 Processes, Threads & CPU Time Competition (Kernel Scheduling) — Master Storyboard.gslides` | Slide deck: Processes, Threads & CPU Time Competition (Kernel Scheduling) — Master Storyboard | Revise one section |
 | `0.10 Backend Idempotency (Retries, Keys & Safe Execution) — Master Storyboard.gslides` | Slide deck: Backend Idempotency (Retries, Keys & Safe Execution) — Master Storyboard | Revise one section |
+| `0.11 Nagle's Algorithm & TCP_NODELAY (Small-Packet Latency) — Master Storyboard.gslides` | Slide deck: Nagle's Algorithm & TCP_NODELAY (Small-Packet Latency) — Master Storyboard | Revise one section |
+| `0.12 When to Use Threads (Processes vs. Threads vs. Async I-O) — Master Storyboard.gslides` | Slide deck: When to Use Threads (Processes vs. Threads vs. Async I-O) — Master Storyboard | Revise one section |
+| `0.2 How the Backend Accepts Connections (SYN Queue & Accept Queue) — Master Storyboard.gslides` | Slide deck: How the Backend Accepts Connections (SYN Queue & Accept Queue) — Master Storyboard | Revise one section |
+| `0.3 Reading & Sending Socket Data (Kernel Receive & Send Buffers) — Master Storyboard.gslides` | Slide deck: Reading & Sending Socket Data (Kernel Receive & Send Buffers) — Master Storyboard | Revise one section |
 
 ## `The Notebook/2. HLD/`
 
