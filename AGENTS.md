@@ -56,6 +56,12 @@ Without that line the note is System Design.
 
 Before writing a note, look up the topic on the `Source Links` tab and read the matching parts of those sources. Do not open a course's big files directly: run `python engine/scripts/extract_source_text.py "FOLDER or FILE"` once, then read the small text copy it keeps in `.ai-age-notebook/sources/` (`outline.md` first; `--search` for terms, `--pictures` for a lecture's pictures). To find where a source answers a question, run `python engine/scripts/search_sources.py "question"` and read the passages it returns. Write in your own words and credit them. Their pictures may be used with an `Image credit:` line, in the Drive note only, never in Git.
 
+## Never Auto-Restore User Deletions (Rule 135 — Mandatory)
+
+- If the user deletes **any file** (locally or in Google Drive) or removes **any content** from a document **without telling the agent**, **never** restore, recreate, re-upload, or re-add it automatically.
+- Instead, **stop and ask the user first**: *"I noticed you deleted/removed `<item>`. Did you delete it intentionally, or should I re-add it?"*
+- Only re-add or restore it after the user explicitly says **yes**. This applies to every local file, Drive file/folder, Google Doc content, and Master Index row.
+
 ## Source links: they live in the Master Index
 
 After the user has answered, save the link at once in the table on the `Source Links` tab of the Master Index (its own tab, not the outline tab).
