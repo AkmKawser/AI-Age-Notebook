@@ -7814,3 +7814,14 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Cloned the complete 7-tab colorful Sheet as **`kawserreading@gmail.com`** → **New ID: `1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`** (`Owner: kawserreading@gmail.com`, verified all 7 tabs & live Dashboard formulas: `314` total, `135` written, `169` planned, `1` Synced, `134` Needs Update, `43.0%`).
   - Updated `engine/subjects/system-design.json`, `engine/scripts/watch_sheet_drive_sync.py`, `AGENTS.md`, and `README.md` to point to **`1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`**.
   - Restarted `watch_sheet_drive_sync.py` and refreshed its snapshot.
+
+
+---
+
+## 2026-12-27 — Moved New Master Sheet to `The Notebook` & Trashed Old Duplicate Sheet + Old Google Doc
+
+- **User Request**: Place the new `kawserreading@gmail.com` Master Sheet inside **`The Notebook`**, and delete the old duplicate Sheet and the old Master Index Google Doc.
+- **Agentic Log**:
+  - **Moved** `1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0` (`Owner: kawserreading@gmail.com`) into **`The Notebook` (`1c_UThjNvqRq1J-X69-JAXlpIv6uS2M1J`)**.
+  - **Trashed** old duplicate Sheet `1xuh09LYh2aAujbwUbKl9THtWlonRdUy7eJOEFJuChrk` (`kawserrabbi3@gmail.com`).
+  - **Trashed** old Master Index Google Doc `1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY` (`kawserreading@gmail.com`).

@@ -10,7 +10,7 @@ The project's Drive folder. Holds every note.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `System Design — Master Outline & Document Directory.gdoc` | Note: System Design — Master Outline & Document Directory | Study this topic |
+| `System Design — Master Outline & Document Directory.gsheet` | Spreadsheet: System Design — Master Outline & Document Directory | Track or compare |
 
 ## `The Notebook/1. Fundamentals/`
 
