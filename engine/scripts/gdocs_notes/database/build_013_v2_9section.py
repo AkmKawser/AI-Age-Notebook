@@ -71,17 +71,17 @@ def build_diagrams() -> list[tuple[str, str]]:
 
     # 3. Zero-to-ACID 5-stage buildup
     d3 = (
-        ProC4(720, 260)
-        .card(16, 64, 122, 86, "1. Raw SQL", "No safety", "Crash loses $50", "err", "warning")
-        .card(158, 64, 122, 86, "2. Atomicity", "BEGIN..COMMIT", "Undo half-edits", "service", "document")
-        .card(300, 64, 122, 86, "3. Consistency", "CHECK & FK", "Block bad state", "edge", "ok")
-        .card(442, 64, 122, 86, "4. Isolation", "Locks / MVCC", "Stop collisions", "warn", "lock")
-        .card(584, 64, 122, 86, "5. Durability", "WAL + fsync", "Survive power cut", "data", "disk")
-        .arrow(138, 107, 158, 107, "", "flow", 1)
-        .arrow(280, 107, 300, 107, "", "flow", 2)
-        .arrow(422, 107, 442, 107, "", "flow", 3)
-        .arrow(564, 107, 584, 107, "", "flow", 4)
-        .outcome_bar(16, 214, 690, "KEY INSIGHT: Every letter of ACID exists because a simpler database lost real money.")
+        ProC4(810, 260)
+        .card(16, 64, 140, 86, "1. Raw SQL", "No safety", "Crash loses $50", "err", "warning")
+        .card(176, 64, 140, 86, "2. Atomicity", "BEGIN..COMMIT", "Undo half-edits", "service", "document")
+        .card(336, 64, 140, 86, "3. Consistency", "CHECK & FK", "Block bad state", "edge", "ok")
+        .card(496, 64, 140, 86, "4. Isolation", "Locks / MVCC", "Stop collisions", "warn", "lock")
+        .card(656, 64, 140, 86, "5. Durability", "WAL + fsync", "Survive power cut", "data", "disk")
+        .arrow(156, 107, 176, 107, "", "flow", 1)
+        .arrow(316, 107, 336, 107, "", "flow", 2)
+        .arrow(476, 107, 496, 107, "", "flow", 3)
+        .arrow(636, 107, 656, 107, "", "flow", 4)
+        .outcome_bar(16, 214, 780, "KEY INSIGHT: Every letter of ACID exists because a simpler database lost real money.")
         .to_svg()
     )
 
