@@ -1494,7 +1494,7 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
   | **9. References** | Step 22 (`References`) | Unchanged: numbered `[1]`, `[2]` citations matching inline links (Rule 7). |
 
   - **Visual & Slide Pairing (Proposed)**:
-    - **Diagrams**: Draw every mechanism diagram with `engine/scripts/pro_c4_diagrams.py` (**Pro C4-Plus**, Rule 113). Pure vector SVG + 4× Retina lossless PNG, built-in legend, and color-blind-safe line styles.
+    - **Diagrams**: Draw every mechanism diagram with `engine/scripts/pro_c4_diagrams.py` (**Pro C4-Plus**, Rule 113). Pure vector SVG rendered as **lossless 4K PNG (`≥ 3840 px` wide, `5×–6×` Retina, Rule 20)**, tightly auto-cropped (Rule 116), embedded at **`100%` of the printable page width (`9.7 in` / `698.4 pt` in `11"` Landscape with `0.65"` margins, aspect ratio preserved)**, with built-in legend and color-blind-safe line styles.
     - **Photos**: Include real-world photos **only** when a physical object genuinely clarifies the concept (no forced generic racks/cables in Q&A, History, or References).
     - **Slides (Rule 125)**: **9 focused animated Google Slides decks** (one per section) instead of 22 repetitive decks.
     - **Interactive Reading**: Add short **`Pause & Guess:`** prompts right before tricky outcomes or failure reveals so reading stays active and engaging.
@@ -1594,7 +1594,7 @@ Starting 2026-12-27 (set by the user), **Pro C4-Plus** is the **default diagram 
 
 - **Directive (set by the user)**: An image is only as large as what is drawn in it. No empty band above, below or beside the content. This problem must not appear again.
 - **How**: Draw on the working canvas, then crop to the inked area with a very small margin (`crop()` in `engine/scripts/watch_diagram_overlap.py`). Never publish the fixed working canvas as it is.
-- **Sizes**: This replaces the minimum width of Rules 49 and 86 for note pictures. A picture is at most 525 pt wide and 285 pt high and keeps its own shape. It is never padded to reach a width, and a small drawing is not blown up.
+- **Sizes (updated 2026-12-28 by user)**: Every diagram and note image spans **`100%` of the printable page width** (`9.7 in` / `698.4 pt` on an `11"` Landscape page with `0.65"` left/right margins), strictly preserving its natural aspect ratio (never stretched or padded with blank borders). Render every vector SVG diagram as a **lossless 4K PNG (`≥ 3840 px` wide, `device_scale_factor=5–6`, Rule 20)** so sharpness stays ultra-crisp at full page width and when exported/zoomed. *(Note: Google Docs' web viewer caps inline display previews at `=s2048`, while storing the higher-res lossless file for PDF export/zoom.)*
 - **Gate**: `watch_rules_gate.py check` fails a `.docx` holding a picture whose blank border is wider than 2.5 per cent of its width.
 - **Applies to**: every diagram, photo and graph, in every note, document and README, by any builder.
 - **Every image script**: A script that takes a screenshot calls `trim()` on the saved picture (or `crop()` on the page) before anything else uses it. The rules gate fails while any script in `engine/scripts` does not.
