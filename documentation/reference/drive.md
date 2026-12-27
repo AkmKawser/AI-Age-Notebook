@@ -956,6 +956,8 @@ Slide decks for the note Backend Execution Patterns. Revise the note as slides.
 | `0.5 Single Listener, Acceptor & Reader Thread Pattern — Master Storyboard.gslides` | Slide deck: Single Listener, Acceptor & Reader Thread Pattern — Master Storyboard | Revise one section |
 | `0.6 Single Listener, Acceptor & Multiple Readers Thread Pattern — Master Storyboard.gslides` | Slide deck: Single Listener, Acceptor & Multiple Readers Thread Pattern — Master Storyboard | Revise one section |
 | `0.7 Single Listener, Acceptor, Reader with Message Load Balancing — Master Storyboard.gslides` | Slide deck: Single Listener, Acceptor, Reader with Message Load Balancing — Master Storyboard | Revise one section |
+| `0.8 Multiple Acceptor Threads on a Single Socket Pattern — Master Storyboard.gslides` | Slide deck: Multiple Acceptor Threads on a Single Socket Pattern — Master Storyboard | Revise one section |
+| `0.9 Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT) — Master Storyboard.gslides` | Slide deck: Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT) — Master Storyboard | Revise one section |
 
 ## `The Notebook/2. HLD/`
 
