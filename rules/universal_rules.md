@@ -1529,20 +1529,18 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
 
 ---
 
-### Rule 113: Every diagram follows the Alex Xu book pattern (added 2026-12-23)
+### Rule 113: Default Diagram Pattern — Pro C4-Plus (updated 2026-12-27)
 
-All diagrams in every note, document and README must use the drawing pattern of Alex Xu's System Design Interview book.
-That is, the same icons, boxes, arrows, step circles, colours and layouts.
+Starting 2026-12-27 (set by the user), **Pro C4-Plus** is the **default diagram style** for all new study notes, Google Docs, and documentation.
 
-- The pattern is stored in `engine/diagram_style/ALEX_XU_STYLE.md`. Read it before drawing.
-- `engine/diagram_style/gallery.png` shows every shape.
-- Draw only with `engine/scripts/alex_xu_diagrams.py` and `engine/scripts/alex_xu_patterns.py`.
-- Use an icon wherever one exists. A plain box is only for a named service or step with no icon.
-- If a needed shape is missing, look at the book again first.
-- If the book has no such shape, create a new one that matches the existing pattern exactly: the same line weights, colours, flat icon look, corner rounding, font and label placement (added 2026-12-23).
-- A new shape never introduces a second style, such as shadows, gradients, 3D effects or new colour meanings.
-- Every new shape is added to the library, the gallery and the guide, so it is reused and not redrawn differently.
-- Figures from the book are never copied into a note. Only the drawing style is followed.
+- **Library**: Draw with `engine/scripts/pro_c4_diagrams.py` (`ProC4`, `render_svg_to_png`). Pure lossless SVG rendered at 4× Retina PNG via Playwright.
+- **Visual Standard** (combining C4 notation from *Modeling Software Architecture*, Packt Ch. 3–4, with your real vector icons):
+  - Clean rounded cards with semantic accent bar, tinted icon badge holding a real SVG icon from `engine/diagram_style/icons/`, bold title, `[Role · Tech]` pill, and 1-line responsibility.
+  - **Never rely on color alone** (Practice #5): arrow line style carries meaning (`solid` indigo = write, `dashed` teal = read, `dotted` amber = replication, `solid` green = OK/allow, `dashed` red = reject/error).
+  - **Built-in compact legend** on every architecture diagram (Practice #6) and soft-tinted VPC/AZ boundary where scope matters.
+  - **Sequence diagrams**: soft swimlanes, numbered step pills, rounded status chips (`WAIT`, `COMMIT`, `REJECT`), and a dark navy `OUTCOME:` banner.
+- **Alex Xu Complete Set Archived**: All 36 SVG icons, `ALEX_XU_STYLE.md`, `gallery.png`, `store.json`, `alex_xu_diagrams.py`, and `alex_xu_patterns.py` are permanently archived in `Archived/alex_xu_diagram_set/` (and kept in `engine/diagram_style/` so existing scripts and `pro_c4_diagrams.py` keep working without disruption). Reserve Alex Xu style only for optional fast whiteboard interview drills.
+- Figures from any book are never copied into a note. Only the drawing style is followed.
 
 ---
 

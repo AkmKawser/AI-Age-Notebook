@@ -7342,3 +7342,15 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
     - Cells: 2,520/2,520 ops (`#475469` slate header, `#FFFFFF`/`#F2F5FA` zebra, `0.5pt` `#CBD5E1` borders, `MIDDLE` alignment, semantic Status fills `#B6D7A8`/`#CFE2F3`/`#FFE599`, `#B6D7A8` green on `System Design? = Yes`).
     - Typography: 5,154/5,154 ops (`8pt` Roboto body, `8.5pt` bold white header, bold indigo `#302E82` Col 0, all hyperlinks preserved intact).
   - Exported fresh local `.docx` mirror (Rule 90) and announced via `watch_agent_activity.py`.
+
+
+---
+
+## 2026-12-27 — Adopted Pro C4-Plus as Default Diagram Style & Archived Alex Xu Set
+
+- **User Request**: Apply `Pro C4-Plus` as the new default diagram standard from now on, and keep Alex Xu's complete set (all icons & SVGs) in the archive.
+- **Agentic Log**:
+  - Archived complete Alex Xu set (**41 files**: all 36 SVG icons + `ALEX_XU_STYLE.md` + `gallery.png` + `store.json` + `alex_xu_diagrams.py` + `alex_xu_patterns.py`) into `Archived/alex_xu_diagram_set/` (kept originals in `engine/diagram_style/` so existing scripts and `pro_c4_diagrams.py` continue working cleanly).
+  - Created reusable library `engine/scripts/pro_c4_diagrams.py` (`ProC4`, `load_icon`, `render_svg_to_png`).
+  - Updated Rule 113 in `rules/universal_rules.md` to make **Pro C4-Plus** the default diagram standard.
+  - Smoke-tested `pro_c4_diagrams.py` rendering a lossless 4× Retina PNG + SVG and announced via `watch_agent_activity.py`.
