@@ -7608,3 +7608,21 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Deleted all **13 generated `.pptx` files** inside the scratch directory (the 4 Master Storyboard versions + 9 section decks — all safely live as native Google Slides in Drive) and verified **`Remaining generated local PPTX files: 0`**.
   - Left the user's ingested Udemy source `.pptx` files under `Data_Ingestion/` and `Archived/` untouched.
   - Added **Cloud-Only Slides — Zero Local `.pptx` Files** to **Category `1.H`** in `rules/universal_rules.md` and item #9 in `documentation/note-gold-standard.md`.
+
+
+---
+
+## 2026-12-27 — Applied Upgrades #1, #2, #3, #4, #5, #7 → 10-Slide Master Storyboard + Shared Opener Module
+
+- **User Request**: Apply suggestions **1, 2, 3, 4, 5, and 7** to the Master Storyboard structure and rules.
+- **Agentic Log**:
+  - **#7 Reusable Opener Module**: Created `engine/scripts/gdocs_notes/slides/universal_opener.py` (`build_universal_slides`, `add_top_bar`, `add_nav_bar`, `add_step_strip`) + shared asset `engine/scripts/gdocs_notes/slides/assets/compass_2x3_relationship_animated.gif`.
+  - **#4 Scannable Slide 2 (`Exhaustive List`)**: Kept 100% neutral (zero active markings) and formatted every sub-category lead-in in **bold pillar-colored text**.
+  - **#5 Static Step Strips Below GIFs**: Added static numbered step-dot strips directly underneath Slide 3 (`Relation GIF`) and Slide 7 (`Seat 12A Live GIF`).
+  - **#3 Before vs. After (`Without` vs. `With`)**: Added Slide 5 comparing `WITHOUT ACID` (red) vs. `WITH ACID` (green); caught & fixed a 1-line footer spacing issue on `check_v10b/s0005.png`.
+  - **#1 Active-Recall Quiz Pair**: Added Slide 8 (`Quiz` — two doctors write-skew scenario, clickable prompt box) and Slide 9 (`Answer` — same-position flipbook reveal with `SERIALIZABLE` SSI fix).
+  - **#2 `Note ↗` Button**: Added a clickable **`Note ↗`** button in the bottom navigation bar on all 10 slides linking straight back to the Google Doc (`1_vjPDR3xYfALYrvO_66OQIXgJSEebsM13tsms3VOXZI`).
+  - Verified **`check_deck.ps1` (`slides: 10, overflows: 0`)**, **`watch_rules_gate.py check --type deck` (`GATE PASS` against rules `fb834604eda1`)**, `0.13 hits: []`, `Note URL refs: 10`, `hlinksldjump: 11–13`/slide, and visually inspected `s0002`, `s0003`, `s0005` (fixed), `s0007`, `s0008`, `s0009`.
+  - Uploaded in-place and renamed Google Slides to **`ACID Transactions - MASTER STORYBOARD (10 Slides)`** (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`).
+  - **Cloud-only cleanup:** Deleted temporary local `.pptx` immediately after upload (`0` generated local `.pptx` files remain).
+  - Updated **Category `1.H`** in `rules/universal_rules.md` and item #9 in `documentation/note-gold-standard.md`.
