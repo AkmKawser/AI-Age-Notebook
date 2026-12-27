@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1331 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1332 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -1032,6 +1032,7 @@ The Networking series: note text, learning lists and builders.
 
 | File | Purpose | Use case |
 |---|---|---|
+| `_build_master_sheet.py` | Migrate Master Index Google Doc -> Colorful, Formula-Driven Native Google Sheet. | Run or imported by the note tools |
 | `_mig_cases.json` | Data or settings: Mig cases | Read by the script of the same area |
 | `_mig_outline.json` | Data or settings: Mig outline | Read by the script of the same area |
 | `_mig_sources.json` | Data or settings: Mig sources | Read by the script of the same area |
