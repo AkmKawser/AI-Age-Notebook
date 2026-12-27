@@ -238,16 +238,35 @@ def add_h2(doc, text):
     r.bold = True; r.font.size = Pt(13.5); r.font.color.rgb = RGBColor(0x1F, 0x3B, 0x8A)
     return p
 
-def add_p(doc, text, bold_lead=None, size=10.5, after=5, color=BODY):
+def add_p(doc, text, bold_lead=None, size=10.5, after=5, color=BODY, blue_brackets=True):
+    """Add a paragraph where every inline parenthetical definition (...) is styled in Blue #1D4ED8 (Rule 83)."""
+    import re
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(0)
     p.paragraph_format.space_after = Pt(after)
-    p.paragraph_format.line_spacing = 1.18
+    p.paragraph_format.line_spacing = 1.2
     if bold_lead:
         rl = p.add_run(bold_lead)
         rl.bold = True; rl.font.size = Pt(size); rl.font.color.rgb = INDIGO
-    r = p.add_run(text)
-    r.font.size = Pt(size); r.font.color.rgb = color
+    if not blue_brackets:
+        r = p.add_run(text)
+        r.font.size = Pt(size); r.font.color.rgb = color
+        return p
+    pos = 0
+    for m in re.finditer(r'\([^()]{3,}\)', text):
+        # Skip plain citation or short numeric tokens like (12A)
+        grp = m.group(0)
+        if re.fullmatch(r'\([0-9A-Za-z_.,\s]{1,6}\)', grp):
+            continue
+        if m.start() > pos:
+            r = p.add_run(text[pos:m.start()])
+            r.font.size = Pt(size); r.font.color.rgb = color
+        rb = p.add_run(grp)
+        rb.font.size = Pt(size); rb.font.color.rgb = BLUE
+        pos = m.end()
+    if pos < len(text):
+        r = p.add_run(text[pos:])
+        r.font.size = Pt(size); r.font.color.rgb = color
     return p
 
 def add_callout(doc, label, text, bg="FEF3C7", bar="D97706", label_rgb=AMBER):
@@ -343,9 +362,11 @@ def build_docx():
 
     # ---- SECTION 1 ----
     add_h2(doc, "1. The Hook & Quick Takeaway")
-    add_p(doc, "You tap \"Send $50\" to a friend in your banking app. One millisecond later, the power flickers inside the data center. This is software running on real physical servers: active edits sit in fast RAM chips while permanent records live on SSD drives [1][2]. Without transactions, the database can subtract $50 from your account and crash before adding $50 to your friend—your money literally vanishes.")
-    add_p(doc, "A second disaster strikes even with perfect power: two buyers click \"Book Seat 12A\" at the exact same millisecond. Both apps read \"open\" and both confirm. Now two angry passengers hold boarding passes for one chair.")
-    add_callout(doc, "TL;DR (3 Things to Remember):", "1) A transaction bundles multi-step edits into one all-or-nothing switch (ACID).  2) Isolation levels stop overlapping users from reading half-done drafts or double-booking seats.  3) Keep transactions short, handle retry error 40001, and never make external HTTP calls inside BEGIN...COMMIT.", bg="EEF2FF", bar="3730A3", label_rgb=INDIGO)
+    add_p(doc, "Imagine you open your banking app on your phone and tap \"Send $50 to Bob\". Behind the scenes, your app sends a request (a single message asking a server to do one job) over the internet to the bank's backend (the program running on the bank's computers that handles logic and data). That program is software, running on real physical server computers in a data center—using RAM (fast temporary memory chips that forget everything if power stops) while working, and SSD drives (permanent storage chips that keep data even without power) for saved records [1][2].")
+    add_p(doc, "To move $50 from you to Bob, the bank's database (the organized program that stores everyone's account balances in tables) cannot do just one step. It actually has to run two separate steps: Step 1 subtracts $50 from Alice's row (your account record), and Step 2 adds $50 to Bob's row. Now picture what happens if a power cut kills that server right after Step 1 finishes, before Step 2 even starts. Alice already lost $50, Bob received $0, and $50 vanished from the world—with no error message anywhere to warn you.")
+    add_p(doc, "A second problem hits even when the server never crashes. Imagine an airline has exactly 1 window seat left (Seat 12A). Maya in Dhaka and Leo in London both tap \"Book 12A\" at the exact same millisecond. Because both requests arrive at overlapping moments (called concurrency—two or more users hitting the same data at the same time), both servers check the database, both read status = open, and both write their passenger's name. Now two real people hold confirmed boarding passes for one single chair.")
+    add_p(doc, "This entire note teaches the two shields real databases use to stop both disasters: transactions (bundling related steps into one all-or-nothing unit protected by ACID guarantees) and isolation levels (safety settings that decide how strongly overlapping users are separated so they cannot overwrite or mislead each other). Keep both stories—the vanishing $50 and the double-booked Seat 12A—in your head as you read.")
+    add_callout(doc, "TL;DR (3 Things to Remember):", "1) A transaction glues multi-step work into one all-or-nothing switch—either every edit succeeds, or zero edits stay (ACID).  2) Isolation levels stop overlapping users from reading unfinished drafts, losing updates, or booking the same seat twice.  3) In production, keep transactions short, catch retry error 40001, and never call slow external APIs (like Stripe or email) while holding a database lock.", bg="EEF2FF", bar="3730A3", label_rgb=INDIGO)
     add_fig(doc, PNG_DIR / "d1_crash_hook.png", "Diagram 1: Why separate SQL statements lose $50 on a sudden crash.", "Follow the numbered arrows left to right. Step 2 executes the debit, Step 3 crashes before the credit, and the result leaves accounts broken.")
     add_fig(doc, PHOTOS_DIR / "nfcpay.jpg", "Photo 1: A contactless payment—both accounts must update together or neither should. " + CREDITS["nfcpay"], "Real-world tap-to-pay depends on atomic database transactions behind the scenes.", width_in=4.2)
 
