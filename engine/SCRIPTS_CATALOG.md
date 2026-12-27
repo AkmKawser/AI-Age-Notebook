@@ -18,7 +18,7 @@ The groups come from file names, docstrings and imports, so check a row before r
 | Watchers and repo tools | 10 | 7 | 1 |
 | Sources and ingestion | 13 | 9 | 2 |
 | Shared libraries | 4 | 3 | 3 |
-| **Total** | **606** | **60** | **17** |
+| **Total** | **607** | **60** | **17** |
 
 "Hard-coded" only detects IDs, subject names and topic folders written in the file. A script marked `nothing` can still assume the System Design note layout.
 
