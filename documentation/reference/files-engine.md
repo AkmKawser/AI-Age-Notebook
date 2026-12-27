@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1220 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1310 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -63,6 +63,137 @@ The shared look of diagrams.
 | `wave.svg` | Diagram icon: Wave | Placed inside note diagrams |
 | `wifi.svg` | Diagram icon: Wifi | Placed inside note diagrams |
 
+## `engine/diagram_style/pro_c4/`
+
+The shared look of diagrams.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `README.md` | Pro C4-Plus Diagram Library | Reference for diagram style |
+
+## `engine/diagram_style/pro_c4/badges/png/`
+
+The shared look of diagrams.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `app.png` | Picture: App | Figure used by the notes in this area |
+| `bits.png` | Picture: Bits | Figure used by the notes in this area |
+| `building.png` | Picture: Building | Figure used by the notes in this area |
+| `cable.png` | Picture: Cable | Figure used by the notes in this area |
+| `card.png` | Picture: Card | Figure used by the notes in this area |
+| `certificate.png` | Picture: Certificate | Figure used by the notes in this area |
+| `chart.png` | Picture: Chart | Figure used by the notes in this area |
+| `chip.png` | Picture: Chip | Figure used by the notes in this area |
+| `clock.png` | Picture: Clock | Figure used by the notes in this area |
+| `cloud.png` | Picture: Cloud | Figure used by the notes in this area |
+| `code.png` | Picture: Code | Figure used by the notes in this area |
+| `desktop.png` | Picture: Desktop | Figure used by the notes in this area |
+| `disk.png` | Picture: Disk | Figure used by the notes in this area |
+| `document.png` | Picture: Document | Figure used by the notes in this area |
+| `firewall.png` | Picture: Firewall | Figure used by the notes in this area |
+| `gateway.png` | Picture: Gateway | Figure used by the notes in this area |
+| `gear.png` | Picture: Gear | Figure used by the notes in this area |
+| `hub.png` | Picture: Hub | Figure used by the notes in this area |
+| `key.png` | Picture: Key | Figure used by the notes in this area |
+| `laptop.png` | Picture: Laptop | Figure used by the notes in this area |
+| `layers.png` | Picture: Layers | Figure used by the notes in this area |
+| `lock.png` | Picture: Lock | Figure used by the notes in this area |
+| `ok.png` | Picture: Ok | Figure used by the notes in this area |
+| `packet.png` | Picture: Packet | Figure used by the notes in this area |
+| `person.png` | Picture: Person | Figure used by the notes in this area |
+| `phone.png` | Picture: Phone | Figure used by the notes in this area |
+| `port.png` | Picture: Port | Figure used by the notes in this area |
+| `question.png` | Picture: Question | Figure used by the notes in this area |
+| `retry.png` | Picture: Retry | Figure used by the notes in this area |
+| `router.png` | Picture: Router | Figure used by the notes in this area |
+| `search.png` | Picture: Search | Figure used by the notes in this area |
+| `switch.png` | Picture: Switch | Figure used by the notes in this area |
+| `table.png` | Picture: Table | Figure used by the notes in this area |
+| `warning.png` | Picture: Warning | Figure used by the notes in this area |
+| `wave.png` | Picture: Wave | Figure used by the notes in this area |
+| `wifi.png` | Picture: Wifi | Figure used by the notes in this area |
+
+## `engine/diagram_style/pro_c4/badges/svg/`
+
+The shared look of diagrams.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `app.svg` | Vector picture: App | Sharp version of a figure |
+| `bits.svg` | Vector picture: Bits | Sharp version of a figure |
+| `building.svg` | Vector picture: Building | Sharp version of a figure |
+| `cable.svg` | Vector picture: Cable | Sharp version of a figure |
+| `card.svg` | Vector picture: Card | Sharp version of a figure |
+| `certificate.svg` | Vector picture: Certificate | Sharp version of a figure |
+| `chart.svg` | Vector picture: Chart | Sharp version of a figure |
+| `chip.svg` | Vector picture: Chip | Sharp version of a figure |
+| `clock.svg` | Vector picture: Clock | Sharp version of a figure |
+| `cloud.svg` | Vector picture: Cloud | Sharp version of a figure |
+| `code.svg` | Vector picture: Code | Sharp version of a figure |
+| `desktop.svg` | Vector picture: Desktop | Sharp version of a figure |
+| `disk.svg` | Vector picture: Disk | Sharp version of a figure |
+| `document.svg` | Vector picture: Document | Sharp version of a figure |
+| `firewall.svg` | Vector picture: Firewall | Sharp version of a figure |
+| `gateway.svg` | Vector picture: Gateway | Sharp version of a figure |
+| `gear.svg` | Vector picture: Gear | Sharp version of a figure |
+| `hub.svg` | Vector picture: Hub | Sharp version of a figure |
+| `key.svg` | Vector picture: Key | Sharp version of a figure |
+| `laptop.svg` | Vector picture: Laptop | Sharp version of a figure |
+| `layers.svg` | Vector picture: Layers | Sharp version of a figure |
+| `lock.svg` | Vector picture: Lock | Sharp version of a figure |
+| `ok.svg` | Vector picture: Ok | Sharp version of a figure |
+| `packet.svg` | Vector picture: Packet | Sharp version of a figure |
+| `person.svg` | Vector picture: Person | Sharp version of a figure |
+| `phone.svg` | Vector picture: Phone | Sharp version of a figure |
+| `port.svg` | Vector picture: Port | Sharp version of a figure |
+| `question.svg` | Vector picture: Question | Sharp version of a figure |
+| `retry.svg` | Vector picture: Retry | Sharp version of a figure |
+| `router.svg` | Vector picture: Router | Sharp version of a figure |
+| `search.svg` | Vector picture: Search | Sharp version of a figure |
+| `switch.svg` | Vector picture: Switch | Sharp version of a figure |
+| `table.svg` | Vector picture: Table | Sharp version of a figure |
+| `warning.svg` | Vector picture: Warning | Sharp version of a figure |
+| `wave.svg` | Vector picture: Wave | Sharp version of a figure |
+| `wifi.svg` | Vector picture: Wifi | Sharp version of a figure |
+
+## `engine/diagram_style/pro_c4/gallery/`
+
+The shared look of diagrams.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `all_36_icons_p1.png` | Picture: All 36 icons p1 | Figure used by the notes in this area |
+| `all_36_icons_p1.svg` | Vector picture: All 36 icons p1 | Sharp version of a figure |
+| `all_36_icons_p2.png` | Picture: All 36 icons p2 | Figure used by the notes in this area |
+| `all_36_icons_p2.svg` | Vector picture: All 36 icons p2 | Sharp version of a figure |
+| `all_36_icons_p3.png` | Picture: All 36 icons p3 | Figure used by the notes in this area |
+| `all_36_icons_p3.svg` | Vector picture: All 36 icons p3 | Sharp version of a figure |
+
+## `engine/diagram_style/pro_c4/templates/png/`
+
+The shared look of diagrams.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `01_system_architecture.png` | Picture: 01 system architecture | Figure used by the notes in this area |
+| `02_sequence_flow.png` | Picture: 02 sequence flow | Figure used by the notes in this area |
+| `03_layered_view.png` | Picture: 03 layered view | Figure used by the notes in this area |
+| `04_decision_flow.png` | Picture: 04 decision flow | Figure used by the notes in this area |
+| `05_db_replication.png` | Picture: 05 db replication | Figure used by the notes in this area |
+
+## `engine/diagram_style/pro_c4/templates/svg/`
+
+The shared look of diagrams.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `01_system_architecture.svg` | Vector picture: 01 system architecture | Sharp version of a figure |
+| `02_sequence_flow.svg` | Vector picture: 02 sequence flow | Sharp version of a figure |
+| `03_layered_view.svg` | Vector picture: 03 layered view | Sharp version of a figure |
+| `04_decision_flow.svg` | Vector picture: 04 decision flow | Sharp version of a figure |
+| `05_db_replication.svg` | Vector picture: 05 db replication | Sharp version of a figure |
+
 ## `engine/scripts/`
 
 Scripts that are not tied to one series of notes, and the watchers.
@@ -73,6 +204,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `alex_xu_diagrams.py` | Alex Xu (ByteByteGo) System Design Diagram Engine — Full Book Edition. | Run or imported by the note tools |
 | `alex_xu_patterns.py` | Composite diagram patterns in the Alex Xu book style, built on alex_xu_diagrams.py. | Run or imported by the note tools |
 | `audit_rendering.py` | scripts/audit_rendering.py Universal Zero-Failure Markdown & Diagram Rendering Auditor | Run to report problems; changes nothing |
+| `build_pro_c4_library.py` | Generate and scaffold the complete Pro C4-Plus diagram asset library (Rule 113). | Run to build a file, page or diagram |
 | `create_diagram_script.py` | Dedicated Diagram Script Generator Engine. | Run or imported by the note tools |
 | `draw_move_rest_decide_map.py` | Draws the one-page "Move, Rest, Decide" map: one request's path on top, the three jobs and their tools below. | Run or imported by the note tools |
 | `extract_chapters.py` | scripts/extract_chapters.py Parses and generates comprehensive markdown files for all 40 chapters of 'UML Diagramming: A Case Study Approach' by Dr. Suriya Sundaramoorthy. | Run to take text or pictures out of a source |

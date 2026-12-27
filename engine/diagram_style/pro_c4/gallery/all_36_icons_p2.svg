@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 984" width="1120" height="984" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+<rect width="1120" height="984" fill="#FFFFFF" rx="8"/>
+<rect x="18" y="12" width="1084" height="52" rx="8" fill="#0F172A"/>
+<text x="560.0" y="34" text-anchor="middle" font-size="16.5" font-weight="800" fill="#FFFFFF">Complete 36-Icon 3-Way Mapping — Part 2 of 3 (#13–#24)</text>
+<text x="560.0" y="52" text-anchor="middle" font-size="10.2" font-weight="600" fill="#FDE047">A. Existing Alex Xu SVG   vs.   B. Modeling Book (C4 Notation)   vs.   C. Suggested Pro Badge (Hybrid w/ Real Vector Icon)</text>
+<rect x="18" y="74" width="222" height="34" fill="#475569"/>
+<text x="129.0" y="95" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">ICON & ROLE</text>
+<rect x="240" y="74" width="210" height="34" fill="#0E7490"/>
+<text x="345.0" y="95" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">A. ALEX XU (SVG)</text>
+<rect x="450" y="74" width="300" height="34" fill="#1168BD"/>
+<text x="600.0" y="95" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">B. MODELING BOOK (C4)</text>
+<rect x="750" y="74" width="352" height="34" fill="#3730A3"/>
+<text x="926.0" y="95" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">C. SUGGESTED PRO BADGE</text>
+<rect x="18" y="108" width="1084" height="70" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="32" y="138" font-size="11.8" font-weight="700" fill="#1E293B">13. Database / Disk</text>
+<text x="32" y="154" font-size="9" fill="#64748B">Persistent SQL/NoSQL/SSD</text>
+<line x1="240" y1="108" x2="240" y2="178" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="450" y1="108" x2="450" y2="178" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="750" y1="108" x2="750" y2="178" stroke="#CBD5E1" stroke-width="0.8"/>
+<g transform="translate(345,138)"><g transform="scale(0.6250) translate(-0.00,-0.00)"><rect x="-25" y="-24" width="50" height="48" rx="4" fill="#2E6DA4" stroke="none" stroke-width="0"/><rect x="-13" y="-24" width="26" height="16" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/><circle cx="0" cy="10" r="9" fill="#FFFFFF" stroke="none" stroke-width="0"/></g></g>
+<text x="345" y="169" text-anchor="middle" font-size="8.6" fill="#475569">disk.svg</text>
+<path d="M 488 127 L 488 159 A 112.0 8 0 0 0 712 159 L 712 127 Z" fill="#1168BD" stroke="#0B4884" stroke-width="1.2"/>
+<ellipse cx="600.0" cy="127" rx="112.0" ry="8" fill="#1168BD" stroke="#0B4884" stroke-width="1.2"/>
+<text x="600.0" y="147" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Database / Disk</text>
+<text x="600.0" y="159" text-anchor="middle" font-size="8.4" fill="#E0F2FE">[Container: DB]</text>
+<rect x="776" y="117" width="300" height="52" rx="9" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5"/>
+<rect x="776" y="117" width="6" height="52" rx="3" fill="#B45309"/>
+<rect x="791" y="125" width="36" height="36" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1"/>
+<g transform="translate(809,143)"><g transform="scale(0.3750) translate(-0.00,-0.00)"><rect x="-25" y="-24" width="50" height="48" rx="4" fill="#2E6DA4" stroke="none" stroke-width="0"/><rect x="-13" y="-24" width="26" height="16" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/><circle cx="0" cy="10" r="9" fill="#FFFFFF" stroke="none" stroke-width="0"/></g></g>
+<text x="838" y="140" font-size="11.5" font-weight="700" fill="#0F172A">Database / Disk</text>
+<rect x="838" y="145" width="79" height="15" rx="4" fill="#FEF3C7"/>
+<text x="844" y="155.5" font-size="8.1" font-weight="700" fill="#B45309">Container: DB</text>
+<circle cx="1061" cy="143" r="4" fill="#B45309"/>
+<rect x="18" y="178" width="1084" height="70" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="32" y="208" font-size="11.8" font-weight="700" fill="#1E293B">14. Document / Config</text>
+<text x="32" y="224" font-size="9" fill="#64748B">JSON doc, rule or contract</text>
+<line x1="240" y1="178" x2="240" y2="248" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="450" y1="178" x2="450" y2="248" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="750" y1="178" x2="750" y2="248" stroke="#CBD5E1" stroke-width="0.8"/>
+<g transform="translate(345,208)"><g transform="scale(0.6250) translate(-0.00,-0.00)"><path d="M-18,-26 H8 L20,-14 V26 H-18 Z" fill="#2E6DA4"/><path d="M8,-26 V-14 H20 Z" fill="#A9C4E8"/><path d="M-10,-12 H2 M-10,-2 H12 M-10,8 H12 M-10,17 H6" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="345" y="239" text-anchor="middle" font-size="8.6" fill="#475569">document.svg</text>
+<rect x="488" y="189" width="224" height="48" rx="6" fill="#2E6DA4" stroke="#1B4F72" stroke-width="1.2"/>
+<text x="600.0" y="210" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Document / Config</text>
+<text x="600.0" y="224" text-anchor="middle" font-size="8.5" fill="#E0F2FE">[Data: Record]</text>
+<rect x="776" y="187" width="300" height="52" rx="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+<rect x="776" y="187" width="6" height="52" rx="3" fill="#0F766E"/>
+<rect x="791" y="195" width="36" height="36" rx="8" fill="#CCFBF1" stroke="#0F766E" stroke-width="1"/>
+<g transform="translate(809,213)"><g transform="scale(0.3750) translate(-0.00,-0.00)"><path d="M-18,-26 H8 L20,-14 V26 H-18 Z" fill="#2E6DA4"/><path d="M8,-26 V-14 H20 Z" fill="#A9C4E8"/><path d="M-10,-12 H2 M-10,-2 H12 M-10,8 H12 M-10,17 H6" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="838" y="210" font-size="11.5" font-weight="700" fill="#0F172A">Document / Config</text>
+<rect x="838" y="215" width="74" height="15" rx="4" fill="#CCFBF1"/>
+<text x="844" y="225.5" font-size="8.1" font-weight="700" fill="#0F766E">Data: Record</text>
+<circle cx="1061" cy="213" r="4" fill="#0F766E"/>
+<rect x="18" y="248" width="1084" height="70" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="32" y="278" font-size="11.8" font-weight="700" fill="#1E293B">15. Firewall / Rate Limit</text>
+<text x="32" y="294" font-size="9" fill="#64748B">Filter, WAF or limiter</text>
+<line x1="240" y1="248" x2="240" y2="318" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="450" y1="248" x2="450" y2="318" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="750" y1="248" x2="750" y2="318" stroke="#CBD5E1" stroke-width="0.8"/>
+<g transform="translate(345,278)"><g transform="scale(0.6250) translate(-0.00,-0.00)"><rect x="-27" y="-23" width="54" height="46" rx="4" fill="#2E6DA4" stroke="none" stroke-width="0"/><path d="M-27,-8 H27 M-27,8 H27 M-9,-23 V-8 M11,-23 V-8 M0,-8 V8 M-18,-8 V8 M18,-8 V8 M-9,8 V23 M11,8 V23" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="345" y="309" text-anchor="middle" font-size="8.6" fill="#475569">firewall.svg</text>
+<rect x="488" y="259" width="224" height="48" rx="6" fill="#438DD5" stroke="#2E6DA4" stroke-width="1.2"/>
+<text x="600.0" y="280" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Firewall / Rate Limit</text>
+<text x="600.0" y="294" text-anchor="middle" font-size="8.5" fill="#E0F2FE">[Component: WAF]</text>
+<rect x="776" y="257" width="300" height="52" rx="9" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.5"/>
+<rect x="776" y="257" width="6" height="52" rx="3" fill="#BE123C"/>
+<rect x="791" y="265" width="36" height="36" rx="8" fill="#FFE4E6" stroke="#BE123C" stroke-width="1"/>
+<g transform="translate(809,283)"><g transform="scale(0.3750) translate(-0.00,-0.00)"><rect x="-27" y="-23" width="54" height="46" rx="4" fill="#2E6DA4" stroke="none" stroke-width="0"/><path d="M-27,-8 H27 M-27,8 H27 M-9,-23 V-8 M11,-23 V-8 M0,-8 V8 M-18,-8 V8 M18,-8 V8 M-9,8 V23 M11,8 V23" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="838" y="280" font-size="11.5" font-weight="700" fill="#0F172A">Firewall / Rate Limit</text>
+<rect x="838" y="285" width="84" height="15" rx="4" fill="#FFE4E6"/>
+<text x="844" y="295.5" font-size="8.1" font-weight="700" fill="#BE123C">Component: WAF</text>
+<circle cx="1061" cy="283" r="4" fill="#BE123C"/>
+<rect x="18" y="318" width="1084" height="70" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="32" y="348" font-size="11.8" font-weight="700" fill="#1E293B">16. API Gateway / LB</text>
+<text x="32" y="364" font-size="9" fill="#64748B">Edge routing & TLS entry</text>
+<line x1="240" y1="318" x2="240" y2="388" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="450" y1="318" x2="450" y2="388" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="750" y1="318" x2="750" y2="388" stroke="#CBD5E1" stroke-width="0.8"/>
+<g transform="translate(345,348)"><g transform="scale(0.6250) translate(-0.00,-0.00)"><rect x="-24" y="-24" width="48" height="50" rx="4" fill="#2E6DA4" stroke="none" stroke-width="0"/><path d="M-11,26 V-4 a11,11 0 0 1 22,0 V26" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="9" r="2.6" fill="#FFFFFF" stroke="none" stroke-width="0"/></g></g>
+<text x="345" y="379" text-anchor="middle" font-size="8.6" fill="#475569">gateway.svg</text>
+<rect x="488" y="329" width="224" height="48" rx="6" fill="#1168BD" stroke="#0B4884" stroke-width="1.2"/>
+<text x="600.0" y="350" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">API Gateway / LB</text>
+<text x="600.0" y="364" text-anchor="middle" font-size="8.5" fill="#E0F2FE">[Container: NGINX]</text>
+<rect x="776" y="327" width="300" height="52" rx="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+<rect x="776" y="327" width="6" height="52" rx="3" fill="#0F766E"/>
+<rect x="791" y="335" width="36" height="36" rx="8" fill="#CCFBF1" stroke="#0F766E" stroke-width="1"/>
+<g transform="translate(809,353)"><g transform="scale(0.3750) translate(-0.00,-0.00)"><rect x="-24" y="-24" width="48" height="50" rx="4" fill="#2E6DA4" stroke="none" stroke-width="0"/><path d="M-11,26 V-4 a11,11 0 0 1 22,0 V26" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="9" r="2.6" fill="#FFFFFF" stroke="none" stroke-width="0"/></g></g>
+<text x="838" y="350" font-size="11.5" font-weight="700" fill="#0F172A">API Gateway / LB</text>
+<rect x="838" y="355" width="95" height="15" rx="4" fill="#CCFBF1"/>
+<text x="844" y="365.5" font-size="8.1" font-weight="700" fill="#0F766E">Container: NGINX</text>
+<circle cx="1061" cy="353" r="4" fill="#0F766E"/>
+<rect x="18" y="388" width="1084" height="70" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="32" y="418" font-size="11.8" font-weight="700" fill="#1E293B">17. Worker / Processing</text>
+<text x="32" y="434" font-size="9" fill="#64748B">Background job or config</text>
+<line x1="240" y1="388" x2="240" y2="458" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="450" y1="388" x2="450" y2="458" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="750" y1="388" x2="750" y2="458" stroke="#CBD5E1" stroke-width="0.8"/>
+<g transform="translate(345,418)"><g transform="scale(0.6250) translate(-0.00,-0.00)"><path d="M0,0 L0,-26 M0,0 L18,-18 M0,0 L26,0 M0,0 L18,18 M0,0 L0,26 M0,0 L-18,18 M0,0 L-26,0 M0,0 L-18,-18 " fill="none" stroke="#2E6DA4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="0" r="19" fill="#2E6DA4" stroke="none" stroke-width="0"/><circle cx="0" cy="0" r="7" fill="#FFFFFF" stroke="none" stroke-width="0"/></g></g>
+<text x="345" y="449" text-anchor="middle" font-size="8.6" fill="#475569">gear.svg</text>
+<rect x="488" y="399" width="224" height="48" rx="6" fill="#438DD5" stroke="#2E6DA4" stroke-width="1.2"/>
+<text x="600.0" y="420" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Worker / Processing</text>
+<text x="600.0" y="434" text-anchor="middle" font-size="8.5" fill="#E0F2FE">[Component: Worker]</text>
+<rect x="776" y="397" width="300" height="52" rx="9" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.5"/>
+<rect x="776" y="397" width="6" height="52" rx="3" fill="#4F46E5"/>
+<rect x="791" y="405" width="36" height="36" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1"/>
+<g transform="translate(809,423)"><g transform="scale(0.3750) translate(-0.00,-0.00)"><path d="M0,0 L0,-26 M0,0 L18,-18 M0,0 L26,0 M0,0 L18,18 M0,0 L0,26 M0,0 L-18,18 M0,0 L-26,0 M0,0 L-18,-18 " fill="none" stroke="#2E6DA4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="0" r="19" fill="#2E6DA4" stroke="none" stroke-width="0"/><circle cx="0" cy="0" r="7" fill="#FFFFFF" stroke="none" stroke-width="0"/></g></g>
+<text x="838" y="420" font-size="11.5" font-weight="700" fill="#0F172A">Worker / Processing</text>
+<rect x="838" y="425" width="100" height="15" rx="4" fill="#EEF2FF"/>
+<text x="844" y="435.5" font-size="8.1" font-weight="700" fill="#4F46E5">Component: Worker</text>
+<circle cx="1061" cy="423" r="4" fill="#4F46E5"/>
+<rect x="18" y="458" width="1084" height="70" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="32" y="488" font-size="11.8" font-weight="700" fill="#1E293B">18. Hub / Broadcast</text>
+<text x="32" y="504" font-size="9" fill="#64748B">Layer-1 shared broadcast</text>
+<line x1="240" y1="458" x2="240" y2="528" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="450" y1="458" x2="450" y2="528" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="750" y1="458" x2="750" y2="528" stroke="#CBD5E1" stroke-width="0.8"/>
+<g transform="translate(345,488)"><g transform="scale(0.6250) translate(-0.00,-0.00)"><rect x="-28" y="-14" width="56" height="28" rx="4" fill="#2E6DA4" stroke="none" stroke-width="0"/><rect x="-21" y="-4" width="7" height="8" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/><rect x="-9" y="-4" width="7" height="8" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/><rect x="3" y="-4" width="7" height="8" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/><rect x="15" y="-4" width="7" height="8" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/></g></g>
+<text x="345" y="519" text-anchor="middle" font-size="8.6" fill="#475569">hub.svg</text>
+<rect x="488" y="469" width="224" height="48" rx="6" fill="#64748B" stroke="#475569" stroke-width="1.2"/>
+<text x="600.0" y="490" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Hub / Broadcast</text>
+<text x="600.0" y="504" text-anchor="middle" font-size="8.5" fill="#E0F2FE">[Node: Repeater]</text>
+<rect x="776" y="467" width="300" height="52" rx="9" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+<rect x="776" y="467" width="6" height="52" rx="3" fill="#64748B"/>
+<rect x="791" y="475" width="36" height="36" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1"/>
+<g transform="translate(809,493)"><g transform="scale(0.3750) translate(-0.00,-0.00)"><rect x="-28" y="-14" width="56" height="28" rx="4" fill="#2E6DA4" stroke="none" stroke-width="0"/><rect x="-21" y="-4" width="7" height="8" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/><rect x="-9" y="-4" width="7" height="8" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/><rect x="3" y="-4" width="7" height="8" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/><rect x="15" y="-4" width="7" height="8" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/></g></g>
+<text x="838" y="490" font-size="11.5" font-weight="700" fill="#0F172A">Hub / Broadcast</text>
+<rect x="838" y="495" width="84" height="15" rx="4" fill="#F1F5F9"/>
+<text x="844" y="505.5" font-size="8.1" font-weight="700" fill="#64748B">Node: Repeater</text>
+<circle cx="1061" cy="493" r="4" fill="#64748B"/>
+<rect x="18" y="528" width="1084" height="70" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="32" y="558" font-size="11.8" font-weight="700" fill="#1E293B">19. API Key / Secret</text>
+<text x="32" y="574" font-size="9" fill="#64748B">Auth key, token or secret</text>
+<line x1="240" y1="528" x2="240" y2="598" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="450" y1="528" x2="450" y2="598" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="750" y1="528" x2="750" y2="598" stroke="#CBD5E1" stroke-width="0.8"/>
+<g transform="translate(345,558)"><g transform="scale(0.6250) translate(-0.00,-0.00)"><circle cx="-13" cy="0" r="13" fill="none" stroke="#2E6DA4" stroke-width="7"/><path d="M0,0 H27 M18,0 V11 M27,0 V9" fill="none" stroke="#2E6DA4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="345" y="589" text-anchor="middle" font-size="8.6" fill="#475569">key.svg</text>
+<rect x="488" y="539" width="224" height="48" rx="6" fill="#438DD5" stroke="#2E6DA4" stroke-width="1.2"/>
+<text x="600.0" y="560" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">API Key / Secret</text>
+<text x="600.0" y="574" text-anchor="middle" font-size="8.5" fill="#E0F2FE">[Artifact: Key]</text>
+<rect x="776" y="537" width="300" height="52" rx="9" fill="#FFFFFF" stroke="#15803D" stroke-width="1.5"/>
+<rect x="776" y="537" width="6" height="52" rx="3" fill="#15803D"/>
+<rect x="791" y="545" width="36" height="36" rx="8" fill="#DCFCE7" stroke="#15803D" stroke-width="1"/>
+<g transform="translate(809,563)"><g transform="scale(0.3750) translate(-0.00,-0.00)"><circle cx="-13" cy="0" r="13" fill="none" stroke="#2E6DA4" stroke-width="7"/><path d="M0,0 H27 M18,0 V11 M27,0 V9" fill="none" stroke="#2E6DA4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="838" y="560" font-size="11.5" font-weight="700" fill="#0F172A">API Key / Secret</text>
+<rect x="838" y="565" width="79" height="15" rx="4" fill="#DCFCE7"/>
+<text x="844" y="575.5" font-size="8.1" font-weight="700" fill="#15803D">Artifact: Key</text>
+<circle cx="1061" cy="563" r="4" fill="#15803D"/>
+<rect x="18" y="598" width="1084" height="70" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="32" y="628" font-size="11.8" font-weight="700" fill="#1E293B">20. Laptop / Web User</text>
+<text x="32" y="644" font-size="9" fill="#64748B">Web client device</text>
+<line x1="240" y1="598" x2="240" y2="668" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="450" y1="598" x2="450" y2="668" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="750" y1="598" x2="750" y2="668" stroke="#CBD5E1" stroke-width="0.8"/>
+<g transform="translate(345,628)"><g transform="scale(0.6250) translate(-0.00,-0.00)"><rect x="-22" y="-19" width="44" height="29" rx="2" fill="none" stroke="#111111" stroke-width="2.6"/><path d="M-30,17 H30" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="345" y="659" text-anchor="middle" font-size="8.6" fill="#475569">laptop.svg</text>
+<rect x="488" y="609" width="224" height="48" rx="6" fill="#64748B" stroke="#475569" stroke-width="1.2"/>
+<text x="600.0" y="630" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Laptop / Web User</text>
+<text x="600.0" y="644" text-anchor="middle" font-size="8.5" fill="#E0F2FE">[External: Web]</text>
+<rect x="776" y="607" width="300" height="52" rx="9" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+<rect x="776" y="607" width="6" height="52" rx="3" fill="#334155"/>
+<rect x="791" y="615" width="36" height="36" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="1"/>
+<g transform="translate(809,633)"><g transform="scale(0.3750) translate(-0.00,-0.00)"><rect x="-22" y="-19" width="44" height="29" rx="2" fill="none" stroke="#111111" stroke-width="2.6"/><path d="M-30,17 H30" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="838" y="630" font-size="11.5" font-weight="700" fill="#0F172A">Laptop / Web User</text>
+<rect x="838" y="635" width="79" height="15" rx="4" fill="#F1F5F9"/>
+<text x="844" y="645.5" font-size="8.1" font-weight="700" fill="#334155">External: Web</text>
+<circle cx="1061" cy="633" r="4" fill="#334155"/>
+<rect x="18" y="668" width="1084" height="70" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="32" y="698" font-size="11.8" font-weight="700" fill="#1E293B">21. Cache / Stack Layers</text>
+<text x="32" y="714" font-size="9" fill="#64748B">Cache or protocol layers</text>
+<line x1="240" y1="668" x2="240" y2="738" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="450" y1="668" x2="450" y2="738" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="750" y1="668" x2="750" y2="738" stroke="#CBD5E1" stroke-width="0.8"/>
+<g transform="translate(345,698)"><g transform="scale(0.6250) translate(-0.00,-0.00)"><path d="M0,2 L27,12 L0,22 L-27,12 Z" fill="#1F4E79" stroke="#FFFFFF" stroke-width="1.5"/><path d="M0,-10 L27,0 L0,10 L-27,0 Z" fill="#2E6DA4" stroke="#FFFFFF" stroke-width="1.5"/><path d="M0,-22 L27,-12 L0,-2 L-27,-12 Z" fill="#7FA8D9" stroke="#FFFFFF" stroke-width="1.5"/></g></g>
+<text x="345" y="729" text-anchor="middle" font-size="8.6" fill="#475569">layers.svg</text>
+<rect x="488" y="679" width="224" height="48" rx="6" fill="#438DD5" stroke="#2E6DA4" stroke-width="1.2"/>
+<text x="600.0" y="700" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Cache / Stack Layers</text>
+<text x="600.0" y="714" text-anchor="middle" font-size="8.5" fill="#E0F2FE">[Container: Redis]</text>
+<rect x="776" y="677" width="300" height="52" rx="9" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+<rect x="776" y="677" width="6" height="52" rx="3" fill="#0D9488"/>
+<rect x="791" y="685" width="36" height="36" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="1"/>
+<g transform="translate(809,703)"><g transform="scale(0.3750) translate(-0.00,-0.00)"><path d="M0,2 L27,12 L0,22 L-27,12 Z" fill="#1F4E79" stroke="#FFFFFF" stroke-width="1.5"/><path d="M0,-10 L27,0 L0,10 L-27,0 Z" fill="#2E6DA4" stroke="#FFFFFF" stroke-width="1.5"/><path d="M0,-22 L27,-12 L0,-2 L-27,-12 Z" fill="#7FA8D9" stroke="#FFFFFF" stroke-width="1.5"/></g></g>
+<text x="838" y="700" font-size="11.5" font-weight="700" fill="#0F172A">Cache / Stack Layers</text>
+<rect x="838" y="705" width="95" height="15" rx="4" fill="#CCFBF1"/>
+<text x="844" y="715.5" font-size="8.1" font-weight="700" fill="#0D9488">Container: Redis</text>
+<circle cx="1061" cy="703" r="4" fill="#0D9488"/>
+<rect x="18" y="738" width="1084" height="70" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="32" y="768" font-size="11.8" font-weight="700" fill="#1E293B">22. Security / Row Lock</text>
+<text x="32" y="784" font-size="9" fill="#64748B">Encryption or mutex/lock</text>
+<line x1="240" y1="738" x2="240" y2="808" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="450" y1="738" x2="450" y2="808" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="750" y1="738" x2="750" y2="808" stroke="#CBD5E1" stroke-width="0.8"/>
+<g transform="translate(345,768)"><g transform="scale(0.6250) translate(-0.00,-0.00)"><path d="M-12,-4 V-13 a12,12 0 0 1 24,0 V-4" fill="none" stroke="#2E6DA4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="-20" y="-5" width="40" height="31" rx="4" fill="#2E6DA4" stroke="none" stroke-width="0"/><circle cx="0" cy="8" r="4.5" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0,9 V17" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="345" y="799" text-anchor="middle" font-size="8.6" fill="#475569">lock.svg</text>
+<rect x="488" y="749" width="224" height="48" rx="6" fill="#438DD5" stroke="#2E6DA4" stroke-width="1.2"/>
+<text x="600.0" y="770" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Security / Row Lock</text>
+<text x="600.0" y="784" text-anchor="middle" font-size="8.5" fill="#E0F2FE">[Component: IAM]</text>
+<rect x="776" y="747" width="300" height="52" rx="9" fill="#FFFFFF" stroke="#15803D" stroke-width="1.5"/>
+<rect x="776" y="747" width="6" height="52" rx="3" fill="#15803D"/>
+<rect x="791" y="755" width="36" height="36" rx="8" fill="#DCFCE7" stroke="#15803D" stroke-width="1"/>
+<g transform="translate(809,773)"><g transform="scale(0.3750) translate(-0.00,-0.00)"><path d="M-12,-4 V-13 a12,12 0 0 1 24,0 V-4" fill="none" stroke="#2E6DA4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="-20" y="-5" width="40" height="31" rx="4" fill="#2E6DA4" stroke="none" stroke-width="0"/><circle cx="0" cy="8" r="4.5" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M0,9 V17" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="838" y="770" font-size="11.5" font-weight="700" fill="#0F172A">Security / Row Lock</text>
+<rect x="838" y="775" width="84" height="15" rx="4" fill="#DCFCE7"/>
+<text x="844" y="785.5" font-size="8.1" font-weight="700" fill="#15803D">Component: IAM</text>
+<circle cx="1061" cy="773" r="4" fill="#15803D"/>
+<rect x="18" y="808" width="1084" height="70" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="32" y="838" font-size="11.8" font-weight="700" fill="#1E293B">23. Success / Valid</text>
+<text x="32" y="854" font-size="9" fill="#64748B">Check passed or committed</text>
+<line x1="240" y1="808" x2="240" y2="878" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="450" y1="808" x2="450" y2="878" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="750" y1="808" x2="750" y2="878" stroke="#CBD5E1" stroke-width="0.8"/>
+<g transform="translate(345,838)"><g transform="scale(0.6250) translate(-0.00,-0.00)"><circle cx="0" cy="0" r="25" fill="#1E7B1E" stroke="none" stroke-width="0"/><path d="M-12,1 L-4,9 L12,-8" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="345" y="869" text-anchor="middle" font-size="8.6" fill="#475569">ok.svg</text>
+<rect x="488" y="819" width="224" height="48" rx="6" fill="#15803D" stroke="#14532D" stroke-width="1.2"/>
+<text x="600.0" y="840" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Success / Valid</text>
+<text x="600.0" y="854" text-anchor="middle" font-size="8.5" fill="#E0F2FE">[State: 200 OK]</text>
+<rect x="776" y="817" width="300" height="52" rx="9" fill="#FFFFFF" stroke="#15803D" stroke-width="1.5"/>
+<rect x="776" y="817" width="6" height="52" rx="3" fill="#15803D"/>
+<rect x="791" y="825" width="36" height="36" rx="8" fill="#DCFCE7" stroke="#15803D" stroke-width="1"/>
+<g transform="translate(809,843)"><g transform="scale(0.3750) translate(-0.00,-0.00)"><circle cx="0" cy="0" r="25" fill="#1E7B1E" stroke="none" stroke-width="0"/><path d="M-12,1 L-4,9 L12,-8" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="838" y="840" font-size="11.5" font-weight="700" fill="#0F172A">Success / Valid</text>
+<rect x="838" y="845" width="79" height="15" rx="4" fill="#DCFCE7"/>
+<text x="844" y="855.5" font-size="8.1" font-weight="700" fill="#15803D">State: 200 OK</text>
+<circle cx="1061" cy="843" r="4" fill="#15803D"/>
+<rect x="18" y="878" width="1084" height="70" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="32" y="908" font-size="11.8" font-weight="700" fill="#1E293B">24. Packet / Message</text>
+<text x="32" y="924" font-size="9" fill="#64748B">Network packet or event</text>
+<line x1="240" y1="878" x2="240" y2="948" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="450" y1="878" x2="450" y2="948" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="750" y1="878" x2="750" y2="948" stroke="#CBD5E1" stroke-width="0.8"/>
+<g transform="translate(345,908)"><g transform="scale(0.6250) translate(-0.00,-0.00)"><rect x="-27" y="-18" width="54" height="36" rx="4" fill="#2E6DA4" stroke="none" stroke-width="0"/><path d="M-25,-15 L0,4 L25,-15" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="345" y="939" text-anchor="middle" font-size="8.6" fill="#475569">packet.svg</text>
+<rect x="488" y="889" width="224" height="48" rx="6" fill="#1168BD" stroke="#0B4884" stroke-width="1.2"/>
+<text x="600.0" y="910" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Packet / Message</text>
+<text x="600.0" y="924" text-anchor="middle" font-size="8.5" fill="#E0F2FE">[Container: Kafka]</text>
+<rect x="776" y="887" width="300" height="52" rx="9" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5"/>
+<rect x="776" y="887" width="6" height="52" rx="3" fill="#7C3AED"/>
+<rect x="791" y="895" width="36" height="36" rx="8" fill="#F3E8FF" stroke="#7C3AED" stroke-width="1"/>
+<g transform="translate(809,913)"><g transform="scale(0.3750) translate(-0.00,-0.00)"><rect x="-27" y="-18" width="54" height="36" rx="4" fill="#2E6DA4" stroke="none" stroke-width="0"/><path d="M-25,-15 L0,4 L25,-15" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="838" y="910" font-size="11.5" font-weight="700" fill="#0F172A">Packet / Message</text>
+<rect x="838" y="915" width="95" height="15" rx="4" fill="#F3E8FF"/>
+<text x="844" y="925.5" font-size="8.1" font-weight="700" fill="#7C3AED">Container: Kafka</text>
+<circle cx="1061" cy="913" r="4" fill="#7C3AED"/>
+<text x="560.0" y="970" text-anchor="middle" font-size="9.5" fill="#475569">Lossless vector SVG · Source icons: engine/diagram_style/icons/ · 4× Retina PNG (4480 px wide)</text>
+</svg>

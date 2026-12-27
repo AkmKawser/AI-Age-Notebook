@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 984" width="1120" height="984" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+<rect width="1120" height="984" fill="#FFFFFF" rx="8"/>
+<rect x="18" y="12" width="1084" height="52" rx="8" fill="#0F172A"/>
+<text x="560.0" y="34" text-anchor="middle" font-size="16.5" font-weight="800" fill="#FFFFFF">Complete 36-Icon 3-Way Mapping — Part 1 of 3 (#1–#12)</text>
+<text x="560.0" y="52" text-anchor="middle" font-size="10.2" font-weight="600" fill="#FDE047">A. Existing Alex Xu SVG   vs.   B. Modeling Book (C4 Notation)   vs.   C. Suggested Pro Badge (Hybrid w/ Real Vector Icon)</text>
+<rect x="18" y="74" width="222" height="34" fill="#475569"/>
+<text x="129.0" y="95" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">ICON & ROLE</text>
+<rect x="240" y="74" width="210" height="34" fill="#0E7490"/>
+<text x="345.0" y="95" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">A. ALEX XU (SVG)</text>
+<rect x="450" y="74" width="300" height="34" fill="#1168BD"/>
+<text x="600.0" y="95" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">B. MODELING BOOK (C4)</text>
+<rect x="750" y="74" width="352" height="34" fill="#3730A3"/>
+<text x="926.0" y="95" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">C. SUGGESTED PRO BADGE</text>
+<rect x="18" y="108" width="1084" height="70" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="32" y="138" font-size="11.8" font-weight="700" fill="#1E293B">1. Application / Service</text>
+<text x="32" y="154" font-size="9" fill="#64748B">Backend or frontend app</text>
+<line x1="240" y1="108" x2="240" y2="178" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="450" y1="108" x2="450" y2="178" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="750" y1="108" x2="750" y2="178" stroke="#CBD5E1" stroke-width="0.8"/>
+<g transform="translate(345,138)"><g transform="scale(0.6250) translate(-0.00,-0.00)"><rect x="-28" y="-22" width="56" height="44" rx="5" fill="#FFFFFF" stroke="#2E6DA4" stroke-width="3"/><rect x="-28" y="-22" width="56" height="11" rx="3" fill="#2E6DA4" stroke="none" stroke-width="0"/><rect x="-20" y="-3" width="17" height="17" rx="2" fill="#2E6DA4" stroke="none" stroke-width="0"/><path d="M3,0 H19 M3,7 H19 M3,13 H13" fill="none" stroke="#2E6DA4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="345" y="169" text-anchor="middle" font-size="8.6" fill="#475569">app.svg</text>
+<rect x="488" y="119" width="224" height="48" rx="6" fill="#438DD5" stroke="#2E6DA4" stroke-width="1.2"/>
+<text x="600.0" y="140" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Application / Service</text>
+<text x="600.0" y="154" text-anchor="middle" font-size="8.5" fill="#E0F2FE">[Container: App]</text>
+<rect x="776" y="117" width="300" height="52" rx="9" fill="#FFFFFF" stroke="#3730A3" stroke-width="1.5"/>
+<rect x="776" y="117" width="6" height="52" rx="3" fill="#3730A3"/>
+<rect x="791" y="125" width="36" height="36" rx="8" fill="#EEF2FF" stroke="#3730A3" stroke-width="1"/>
+<g transform="translate(809,143)"><g transform="scale(0.3750) translate(-0.00,-0.00)"><rect x="-28" y="-22" width="56" height="44" rx="5" fill="#FFFFFF" stroke="#2E6DA4" stroke-width="3"/><rect x="-28" y="-22" width="56" height="11" rx="3" fill="#2E6DA4" stroke="none" stroke-width="0"/><rect x="-20" y="-3" width="17" height="17" rx="2" fill="#2E6DA4" stroke="none" stroke-width="0"/><path d="M3,0 H19 M3,7 H19 M3,13 H13" fill="none" stroke="#2E6DA4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="838" y="140" font-size="11.5" font-weight="700" fill="#0F172A">Application / Service</text>
+<rect x="838" y="145" width="84" height="15" rx="4" fill="#EEF2FF"/>
+<text x="844" y="155.5" font-size="8.1" font-weight="700" fill="#3730A3">Container: App</text>
+<circle cx="1061" cy="143" r="4" fill="#3730A3"/>
+<rect x="18" y="178" width="1084" height="70" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="32" y="208" font-size="11.8" font-weight="700" fill="#1E293B">2. Binary Bits / Data</text>
+<text x="32" y="224" font-size="9" fill="#64748B">Raw 0s and 1s / encoding</text>
+<line x1="240" y1="178" x2="240" y2="248" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="450" y1="178" x2="450" y2="248" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="750" y1="178" x2="750" y2="248" stroke="#CBD5E1" stroke-width="0.8"/>
+<g transform="translate(345,208)"><g transform="scale(0.6250) translate(-0.00,-0.00)"><rect x="-28" y="-16" width="56" height="32" rx="4" fill="#2E6DA4" stroke="none" stroke-width="0"/><text x="0" y="6" text-anchor="middle" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#FFFFFF">0110</text></g></g>
+<text x="345" y="239" text-anchor="middle" font-size="8.6" fill="#475569">bits.svg</text>
+<rect x="488" y="189" width="224" height="48" rx="6" fill="#2E6DA4" stroke="#1B4F72" stroke-width="1.2"/>
+<text x="600.0" y="210" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Binary Bits / Data</text>
+<text x="600.0" y="224" text-anchor="middle" font-size="8.5" fill="#E0F2FE">[Data: Bitstream]</text>
+<rect x="776" y="187" width="300" height="52" rx="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+<rect x="776" y="187" width="6" height="52" rx="3" fill="#0F766E"/>
+<rect x="791" y="195" width="36" height="36" rx="8" fill="#CCFBF1" stroke="#0F766E" stroke-width="1"/>
+<g transform="translate(809,213)"><g transform="scale(0.3750) translate(-0.00,-0.00)"><rect x="-28" y="-16" width="56" height="32" rx="4" fill="#2E6DA4" stroke="none" stroke-width="0"/><text x="0" y="6" text-anchor="middle" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#FFFFFF">0110</text></g></g>
+<text x="838" y="210" font-size="11.5" font-weight="700" fill="#0F172A">Binary Bits / Data</text>
+<rect x="838" y="215" width="90" height="15" rx="4" fill="#CCFBF1"/>
+<text x="844" y="225.5" font-size="8.1" font-weight="700" fill="#0F766E">Data: Bitstream</text>
+<circle cx="1061" cy="213" r="4" fill="#0F766E"/>
+<rect x="18" y="248" width="1084" height="70" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="32" y="278" font-size="11.8" font-weight="700" fill="#1E293B">3. Data Center / Office</text>
+<text x="32" y="294" font-size="9" fill="#64748B">Company site or region DC</text>
+<line x1="240" y1="248" x2="240" y2="318" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="450" y1="248" x2="450" y2="318" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="750" y1="248" x2="750" y2="318" stroke="#CBD5E1" stroke-width="0.8"/>
+<g transform="translate(345,278)"><g transform="scale(0.6250) translate(-0.00,-0.00)"><rect x="-19" y="-26" width="38" height="52" rx="2" fill="#2E6DA4" stroke="none" stroke-width="0"/><rect x="-12" y="-19" width="8" height="7" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/><rect x="-12" y="-7" width="8" height="7" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/><rect x="-12" y="5" width="8" height="7" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/><rect x="4" y="-19" width="8" height="7" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/><rect x="4" y="-7" width="8" height="7" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/><rect x="4" y="5" width="8" height="7" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/><rect x="-5" y="16" width="10" height="10" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/></g></g>
+<text x="345" y="309" text-anchor="middle" font-size="8.6" fill="#475569">building.svg</text>
+<rect x="488" y="259" width="224" height="48" rx="6" fill="#64748B" stroke="#475569" stroke-width="1.2"/>
+<text x="600.0" y="280" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Data Center / Office</text>
+<text x="600.0" y="294" text-anchor="middle" font-size="8.5" fill="#E0F2FE">[Node: Facility]</text>
+<rect x="776" y="257" width="300" height="52" rx="9" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+<rect x="776" y="257" width="6" height="52" rx="3" fill="#475569"/>
+<rect x="791" y="265" width="36" height="36" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="1"/>
+<g transform="translate(809,283)"><g transform="scale(0.3750) translate(-0.00,-0.00)"><rect x="-19" y="-26" width="38" height="52" rx="2" fill="#2E6DA4" stroke="none" stroke-width="0"/><rect x="-12" y="-19" width="8" height="7" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/><rect x="-12" y="-7" width="8" height="7" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/><rect x="-12" y="5" width="8" height="7" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/><rect x="4" y="-19" width="8" height="7" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/><rect x="4" y="-7" width="8" height="7" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/><rect x="4" y="5" width="8" height="7" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/><rect x="-5" y="16" width="10" height="10" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/></g></g>
+<text x="838" y="280" font-size="11.5" font-weight="700" fill="#0F172A">Data Center / Office</text>
+<rect x="838" y="285" width="84" height="15" rx="4" fill="#F1F5F9"/>
+<text x="844" y="295.5" font-size="8.1" font-weight="700" fill="#475569">Node: Facility</text>
+<circle cx="1061" cy="283" r="4" fill="#475569"/>
+<rect x="18" y="318" width="1084" height="70" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="32" y="348" font-size="11.8" font-weight="700" fill="#1E293B">4. Network Cable / Link</text>
+<text x="32" y="364" font-size="9" fill="#64748B">Fiber, Ethernet or bus wire</text>
+<line x1="240" y1="318" x2="240" y2="388" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="450" y1="318" x2="450" y2="388" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="750" y1="318" x2="750" y2="388" stroke="#CBD5E1" stroke-width="0.8"/>
+<g transform="translate(345,348)"><g transform="scale(0.6250) translate(-0.00,-0.00)"><path d="M-14,0 C-4,-20 4,20 14,0" fill="none" stroke="#2E6DA4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="-29" y="-8" width="15" height="16" rx="4" fill="#2E6DA4" stroke="none" stroke-width="0"/><rect x="14" y="-8" width="15" height="16" rx="4" fill="#2E6DA4" stroke="none" stroke-width="0"/></g></g>
+<text x="345" y="379" text-anchor="middle" font-size="8.6" fill="#475569">cable.svg</text>
+<rect x="488" y="329" width="224" height="48" rx="6" fill="#64748B" stroke="#475569" stroke-width="1.2"/>
+<text x="600.0" y="350" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Network Cable / Link</text>
+<text x="600.0" y="364" text-anchor="middle" font-size="8.5" fill="#E0F2FE">[Link: Physical]</text>
+<rect x="776" y="327" width="300" height="52" rx="9" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.5"/>
+<rect x="776" y="327" width="6" height="52" rx="3" fill="#4F46E5"/>
+<rect x="791" y="335" width="36" height="36" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1"/>
+<g transform="translate(809,353)"><g transform="scale(0.3750) translate(-0.00,-0.00)"><path d="M-14,0 C-4,-20 4,20 14,0" fill="none" stroke="#2E6DA4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="-29" y="-8" width="15" height="16" rx="4" fill="#2E6DA4" stroke="none" stroke-width="0"/><rect x="14" y="-8" width="15" height="16" rx="4" fill="#2E6DA4" stroke="none" stroke-width="0"/></g></g>
+<text x="838" y="350" font-size="11.5" font-weight="700" fill="#0F172A">Network Cable / Link</text>
+<rect x="838" y="355" width="84" height="15" rx="4" fill="#EEF2FF"/>
+<text x="844" y="365.5" font-size="8.1" font-weight="700" fill="#4F46E5">Link: Physical</text>
+<circle cx="1061" cy="353" r="4" fill="#4F46E5"/>
+<rect x="18" y="388" width="1084" height="70" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="32" y="418" font-size="11.8" font-weight="700" fill="#1E293B">5. NIC / Network Card</text>
+<text x="32" y="434" font-size="9" fill="#64748B">Hardware network interface</text>
+<line x1="240" y1="388" x2="240" y2="458" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="450" y1="388" x2="450" y2="458" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="750" y1="388" x2="750" y2="458" stroke="#CBD5E1" stroke-width="0.8"/>
+<g transform="translate(345,418)"><g transform="scale(0.6250) translate(-0.00,-0.00)"><rect x="-28" y="-17" width="52" height="32" rx="3" fill="#7BB33A" stroke="none" stroke-width="0"/><rect x="-18" y="-9" width="17" height="15" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M6,-8 H17 M6,0 H17" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M27,-22 V22" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20,19 V23 M-12,19 V23 M-4,19 V23 M4,19 V23" fill="none" stroke="#7BB33A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="345" y="449" text-anchor="middle" font-size="8.6" fill="#475569">card.svg</text>
+<rect x="488" y="399" width="224" height="48" rx="6" fill="#64748B" stroke="#475569" stroke-width="1.2"/>
+<text x="600.0" y="420" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">NIC / Network Card</text>
+<text x="600.0" y="434" text-anchor="middle" font-size="8.5" fill="#E0F2FE">[Node: NIC]</text>
+<rect x="776" y="397" width="300" height="52" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5"/>
+<rect x="776" y="397" width="6" height="52" rx="3" fill="#0284C7"/>
+<rect x="791" y="405" width="36" height="36" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1"/>
+<g transform="translate(809,423)"><g transform="scale(0.3750) translate(-0.00,-0.00)"><rect x="-28" y="-17" width="52" height="32" rx="3" fill="#7BB33A" stroke="none" stroke-width="0"/><rect x="-18" y="-9" width="17" height="15" rx="1" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M6,-8 H17 M6,0 H17" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M27,-22 V22" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20,19 V23 M-12,19 V23 M-4,19 V23 M4,19 V23" fill="none" stroke="#7BB33A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="838" y="420" font-size="11.5" font-weight="700" fill="#0F172A">NIC / Network Card</text>
+<rect x="838" y="425" width="64" height="15" rx="4" fill="#E0F2FE"/>
+<text x="844" y="435.5" font-size="8.1" font-weight="700" fill="#0284C7">Node: NIC</text>
+<circle cx="1061" cy="423" r="4" fill="#0284C7"/>
+<rect x="18" y="458" width="1084" height="70" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="32" y="488" font-size="11.8" font-weight="700" fill="#1E293B">6. TLS Certificate</text>
+<text x="32" y="504" font-size="9" fill="#64748B">Identity proof & HTTPS cert</text>
+<line x1="240" y1="458" x2="240" y2="528" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="450" y1="458" x2="450" y2="528" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="750" y1="458" x2="750" y2="528" stroke="#CBD5E1" stroke-width="0.8"/>
+<g transform="translate(345,488)"><g transform="scale(0.6250) translate(-0.00,-0.00)"><path d="M-18,-26 H8 L20,-14 V26 H-18 Z" fill="#2E6DA4"/><path d="M8,-26 V-14 H20 Z" fill="#A9C4E8"/><path d="M-11,-13 H3 M-11,-4 H13 M-11,4 H1" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="14" r="8" fill="#FFFFFF" stroke="none" stroke-width="0"/><circle cx="7" cy="14" r="4" fill="#2E6DA4" stroke="none" stroke-width="0"/></g></g>
+<text x="345" y="519" text-anchor="middle" font-size="8.6" fill="#475569">certificate.svg</text>
+<rect x="488" y="469" width="224" height="48" rx="6" fill="#438DD5" stroke="#2E6DA4" stroke-width="1.2"/>
+<text x="600.0" y="490" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">TLS Certificate</text>
+<text x="600.0" y="504" text-anchor="middle" font-size="8.5" fill="#E0F2FE">[Artifact: X.509]</text>
+<rect x="776" y="467" width="300" height="52" rx="9" fill="#FFFFFF" stroke="#15803D" stroke-width="1.5"/>
+<rect x="776" y="467" width="6" height="52" rx="3" fill="#15803D"/>
+<rect x="791" y="475" width="36" height="36" rx="8" fill="#DCFCE7" stroke="#15803D" stroke-width="1"/>
+<g transform="translate(809,493)"><g transform="scale(0.3750) translate(-0.00,-0.00)"><path d="M-18,-26 H8 L20,-14 V26 H-18 Z" fill="#2E6DA4"/><path d="M8,-26 V-14 H20 Z" fill="#A9C4E8"/><path d="M-11,-13 H3 M-11,-4 H13 M-11,4 H1" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="14" r="8" fill="#FFFFFF" stroke="none" stroke-width="0"/><circle cx="7" cy="14" r="4" fill="#2E6DA4" stroke="none" stroke-width="0"/></g></g>
+<text x="838" y="490" font-size="11.5" font-weight="700" fill="#0F172A">TLS Certificate</text>
+<rect x="838" y="495" width="90" height="15" rx="4" fill="#DCFCE7"/>
+<text x="844" y="505.5" font-size="8.1" font-weight="700" fill="#15803D">Artifact: X.509</text>
+<circle cx="1061" cy="493" r="4" fill="#15803D"/>
+<rect x="18" y="528" width="1084" height="70" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="32" y="558" font-size="11.8" font-weight="700" fill="#1E293B">7. Metrics / Monitoring</text>
+<text x="32" y="574" font-size="9" fill="#64748B">Latency, SLO & dashboards</text>
+<line x1="240" y1="528" x2="240" y2="598" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="450" y1="528" x2="450" y2="598" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="750" y1="528" x2="750" y2="598" stroke="#CBD5E1" stroke-width="0.8"/>
+<g transform="translate(345,558)"><g transform="scale(0.6250) translate(-0.00,-0.00)"><rect x="-23" y="2" width="12" height="22" rx="1" fill="#2E6DA4" stroke="none" stroke-width="0"/><rect x="-6" y="-10" width="12" height="34" rx="1" fill="#2E6DA4" stroke="none" stroke-width="0"/><rect x="11" y="-24" width="12" height="48" rx="1" fill="#2E6DA4" stroke="none" stroke-width="0"/><path d="M-28,25 H28" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="345" y="589" text-anchor="middle" font-size="8.6" fill="#475569">chart.svg</text>
+<rect x="488" y="539" width="224" height="48" rx="6" fill="#438DD5" stroke="#2E6DA4" stroke-width="1.2"/>
+<text x="600.0" y="560" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Metrics / Monitoring</text>
+<text x="600.0" y="574" text-anchor="middle" font-size="8.5" fill="#E0F2FE">[Container: Prom]</text>
+<rect x="776" y="537" width="300" height="52" rx="9" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+<rect x="776" y="537" width="6" height="52" rx="3" fill="#D97706"/>
+<rect x="791" y="545" width="36" height="36" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+<g transform="translate(809,563)"><g transform="scale(0.3750) translate(-0.00,-0.00)"><rect x="-23" y="2" width="12" height="22" rx="1" fill="#2E6DA4" stroke="none" stroke-width="0"/><rect x="-6" y="-10" width="12" height="34" rx="1" fill="#2E6DA4" stroke="none" stroke-width="0"/><rect x="11" y="-24" width="12" height="48" rx="1" fill="#2E6DA4" stroke="none" stroke-width="0"/><path d="M-28,25 H28" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="838" y="560" font-size="11.5" font-weight="700" fill="#0F172A">Metrics / Monitoring</text>
+<rect x="838" y="565" width="90" height="15" rx="4" fill="#FEF3C7"/>
+<text x="844" y="575.5" font-size="8.1" font-weight="700" fill="#D97706">Container: Prom</text>
+<circle cx="1061" cy="563" r="4" fill="#D97706"/>
+<rect x="18" y="598" width="1084" height="70" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="32" y="628" font-size="11.8" font-weight="700" fill="#1E293B">8. CPU / Kernel</text>
+<text x="32" y="644" font-size="9" fill="#64748B">Compute core or OS kernel</text>
+<line x1="240" y1="598" x2="240" y2="668" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="450" y1="598" x2="450" y2="668" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="750" y1="598" x2="750" y2="668" stroke="#CBD5E1" stroke-width="0.8"/>
+<g transform="translate(345,628)"><g transform="scale(0.6250) translate(-0.00,-0.00)"><rect x="-19" y="-19" width="38" height="38" rx="4" fill="#2E6DA4" stroke="none" stroke-width="0"/><rect x="-8" y="-8" width="16" height="16" rx="2" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M-10,-26 V-20 M-10,20 V26 M-26,-10 H-20 M20,-10 H26 M0,-26 V-20 M0,20 V26 M-26,0 H-20 M20,0 H26 M10,-26 V-20 M10,20 V26 M-26,10 H-20 M20,10 H26 " fill="none" stroke="#2E6DA4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="345" y="659" text-anchor="middle" font-size="8.6" fill="#475569">chip.svg</text>
+<rect x="488" y="609" width="224" height="48" rx="6" fill="#64748B" stroke="#475569" stroke-width="1.2"/>
+<text x="600.0" y="630" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">CPU / Kernel</text>
+<text x="600.0" y="644" text-anchor="middle" font-size="8.5" fill="#E0F2FE">[Node: Processor]</text>
+<rect x="776" y="607" width="300" height="52" rx="9" fill="#FFFFFF" stroke="#3730A3" stroke-width="1.5"/>
+<rect x="776" y="607" width="6" height="52" rx="3" fill="#3730A3"/>
+<rect x="791" y="615" width="36" height="36" rx="8" fill="#EEF2FF" stroke="#3730A3" stroke-width="1"/>
+<g transform="translate(809,633)"><g transform="scale(0.3750) translate(-0.00,-0.00)"><rect x="-19" y="-19" width="38" height="38" rx="4" fill="#2E6DA4" stroke="none" stroke-width="0"/><rect x="-8" y="-8" width="16" height="16" rx="2" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M-10,-26 V-20 M-10,20 V26 M-26,-10 H-20 M20,-10 H26 M0,-26 V-20 M0,20 V26 M-26,0 H-20 M20,0 H26 M10,-26 V-20 M10,20 V26 M-26,10 H-20 M20,10 H26 " fill="none" stroke="#2E6DA4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="838" y="630" font-size="11.5" font-weight="700" fill="#0F172A">CPU / Kernel</text>
+<rect x="838" y="635" width="90" height="15" rx="4" fill="#EEF2FF"/>
+<text x="844" y="645.5" font-size="8.1" font-weight="700" fill="#3730A3">Node: Processor</text>
+<circle cx="1061" cy="633" r="4" fill="#3730A3"/>
+<rect x="18" y="668" width="1084" height="70" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="32" y="698" font-size="11.8" font-weight="700" fill="#1E293B">9. Timer / Latency</text>
+<text x="32" y="714" font-size="9" fill="#64748B">Timeout, expiry or latency</text>
+<line x1="240" y1="668" x2="240" y2="738" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="450" y1="668" x2="450" y2="738" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="750" y1="668" x2="750" y2="738" stroke="#CBD5E1" stroke-width="0.8"/>
+<g transform="translate(345,698)"><g transform="scale(0.6250) translate(-0.00,-0.00)"><circle cx="0" cy="0" r="26" fill="#2E6DA4" stroke="none" stroke-width="0"/><path d="M0,-15 V0 L11,8" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="0" r="3" fill="#FFFFFF" stroke="none" stroke-width="0"/></g></g>
+<text x="345" y="729" text-anchor="middle" font-size="8.6" fill="#475569">clock.svg</text>
+<rect x="488" y="679" width="224" height="48" rx="6" fill="#B45309" stroke="#92400E" stroke-width="1.2"/>
+<text x="600.0" y="700" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Timer / Latency</text>
+<text x="600.0" y="714" text-anchor="middle" font-size="8.5" fill="#E0F2FE">[Constraint: TTL]</text>
+<rect x="776" y="677" width="300" height="52" rx="9" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5"/>
+<rect x="776" y="677" width="6" height="52" rx="3" fill="#B45309"/>
+<rect x="791" y="685" width="36" height="36" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1"/>
+<g transform="translate(809,703)"><g transform="scale(0.3750) translate(-0.00,-0.00)"><circle cx="0" cy="0" r="26" fill="#2E6DA4" stroke="none" stroke-width="0"/><path d="M0,-15 V0 L11,8" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="0" r="3" fill="#FFFFFF" stroke="none" stroke-width="0"/></g></g>
+<text x="838" y="700" font-size="11.5" font-weight="700" fill="#0F172A">Timer / Latency</text>
+<rect x="838" y="705" width="90" height="15" rx="4" fill="#FEF3C7"/>
+<text x="844" y="715.5" font-size="8.1" font-weight="700" fill="#B45309">Constraint: TTL</text>
+<circle cx="1061" cy="703" r="4" fill="#B45309"/>
+<rect x="18" y="738" width="1084" height="70" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="32" y="768" font-size="11.8" font-weight="700" fill="#1E293B">10. Cloud / Internet</text>
+<text x="32" y="784" font-size="9" fill="#64748B">Public internet, CDN, AWS</text>
+<line x1="240" y1="738" x2="240" y2="808" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="450" y1="738" x2="450" y2="808" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="750" y1="738" x2="750" y2="808" stroke="#CBD5E1" stroke-width="0.8"/>
+<g transform="translate(345,768)"><g transform="scale(0.6250) translate(-0.00,-0.00)"><path d="M-20,18 a13,13 0 0 1 -2,-26 a17,17 0 0 1 31,-8 a13,13 0 0 1 18,10 a12,12 0 0 1 -4,24 Z" fill="#7FD3F7"/></g></g>
+<text x="345" y="799" text-anchor="middle" font-size="8.6" fill="#475569">cloud.svg</text>
+<rect x="488" y="749" width="224" height="48" rx="6" fill="#64748B" stroke="#475569" stroke-width="1.2"/>
+<text x="600.0" y="770" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Cloud / Internet</text>
+<text x="600.0" y="784" text-anchor="middle" font-size="8.5" fill="#E0F2FE">[External / Edge]</text>
+<rect x="776" y="747" width="300" height="52" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5"/>
+<rect x="776" y="747" width="6" height="52" rx="3" fill="#0284C7"/>
+<rect x="791" y="755" width="36" height="36" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1"/>
+<g transform="translate(809,773)"><g transform="scale(0.3750) translate(-0.00,-0.00)"><path d="M-20,18 a13,13 0 0 1 -2,-26 a17,17 0 0 1 31,-8 a13,13 0 0 1 18,10 a12,12 0 0 1 -4,24 Z" fill="#7FD3F7"/></g></g>
+<text x="838" y="770" font-size="11.5" font-weight="700" fill="#0F172A">Cloud / Internet</text>
+<rect x="838" y="775" width="90" height="15" rx="4" fill="#E0F2FE"/>
+<text x="844" y="785.5" font-size="8.1" font-weight="700" fill="#0284C7">External / Edge</text>
+<circle cx="1061" cy="773" r="4" fill="#0284C7"/>
+<rect x="18" y="808" width="1084" height="70" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="32" y="838" font-size="11.8" font-weight="700" fill="#1E293B">11. Source Code / Script</text>
+<text x="32" y="854" font-size="9" fill="#64748B">Implementation or function</text>
+<line x1="240" y1="808" x2="240" y2="878" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="450" y1="808" x2="450" y2="878" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="750" y1="808" x2="750" y2="878" stroke="#CBD5E1" stroke-width="0.8"/>
+<g transform="translate(345,838)"><g transform="scale(0.6250) translate(-0.00,-0.00)"><rect x="-28" y="-22" width="56" height="44" rx="4" fill="#2E6DA4" stroke="none" stroke-width="0"/><path d="M-9,-9 L-18,0 L-9,9 M9,-9 L18,0 L9,9 M4,-12 L-4,12" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="345" y="869" text-anchor="middle" font-size="8.6" fill="#475569">code.svg</text>
+<rect x="488" y="819" width="224" height="48" rx="6" fill="#438DD5" stroke="#2E6DA4" stroke-width="1.2"/>
+<text x="600.0" y="840" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Source Code / Script</text>
+<text x="600.0" y="854" text-anchor="middle" font-size="8.5" fill="#E0F2FE">[Code: Module]</text>
+<rect x="776" y="817" width="300" height="52" rx="9" fill="#FFFFFF" stroke="#3730A3" stroke-width="1.5"/>
+<rect x="776" y="817" width="6" height="52" rx="3" fill="#3730A3"/>
+<rect x="791" y="825" width="36" height="36" rx="8" fill="#EEF2FF" stroke="#3730A3" stroke-width="1"/>
+<g transform="translate(809,843)"><g transform="scale(0.3750) translate(-0.00,-0.00)"><rect x="-28" y="-22" width="56" height="44" rx="4" fill="#2E6DA4" stroke="none" stroke-width="0"/><path d="M-9,-9 L-18,0 L-9,9 M9,-9 L18,0 L9,9 M4,-12 L-4,12" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="838" y="840" font-size="11.5" font-weight="700" fill="#0F172A">Source Code / Script</text>
+<rect x="838" y="845" width="74" height="15" rx="4" fill="#EEF2FF"/>
+<text x="844" y="855.5" font-size="8.1" font-weight="700" fill="#3730A3">Code: Module</text>
+<circle cx="1061" cy="843" r="4" fill="#3730A3"/>
+<rect x="18" y="878" width="1084" height="70" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="32" y="908" font-size="11.8" font-weight="700" fill="#1E293B">12. Desktop Client</text>
+<text x="32" y="924" font-size="9" fill="#64748B">Desktop browser or CLI</text>
+<line x1="240" y1="878" x2="240" y2="948" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="450" y1="878" x2="450" y2="948" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="750" y1="878" x2="750" y2="948" stroke="#CBD5E1" stroke-width="0.8"/>
+<g transform="translate(345,908)"><g transform="scale(0.6250) translate(-0.00,-0.00)"><rect x="-26" y="-23" width="52" height="34" rx="3" fill="none" stroke="#111111" stroke-width="2.6"/><path d="M0,11 V22 M-13,23 H13" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="345" y="939" text-anchor="middle" font-size="8.6" fill="#475569">desktop.svg</text>
+<rect x="488" y="889" width="224" height="48" rx="6" fill="#64748B" stroke="#475569" stroke-width="1.2"/>
+<text x="600.0" y="910" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Desktop Client</text>
+<text x="600.0" y="924" text-anchor="middle" font-size="8.5" fill="#E0F2FE">[External: Browser]</text>
+<rect x="776" y="887" width="300" height="52" rx="9" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+<rect x="776" y="887" width="6" height="52" rx="3" fill="#334155"/>
+<rect x="791" y="895" width="36" height="36" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="1"/>
+<g transform="translate(809,913)"><g transform="scale(0.3750) translate(-0.00,-0.00)"><rect x="-26" y="-23" width="52" height="34" rx="3" fill="none" stroke="#111111" stroke-width="2.6"/><path d="M0,11 V22 M-13,23 H13" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="838" y="910" font-size="11.5" font-weight="700" fill="#0F172A">Desktop Client</text>
+<rect x="838" y="915" width="100" height="15" rx="4" fill="#F1F5F9"/>
+<text x="844" y="925.5" font-size="8.1" font-weight="700" fill="#334155">External: Browser</text>
+<circle cx="1061" cy="913" r="4" fill="#334155"/>
+<text x="560.0" y="970" text-anchor="middle" font-size="9.5" fill="#475569">Lossless vector SVG · Source icons: engine/diagram_style/icons/ · 4× Retina PNG (4480 px wide)</text>
+</svg>
