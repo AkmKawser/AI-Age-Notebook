@@ -1,33 +1,35 @@
 # Standards Sync Status (Auto-Generated)
 
 > Managed by `engine/scripts/watch_standards_sync.py`. Do not edit by hand.
-> **Last Scan:** `2026-12-27 22:39` · **Active Standard Hash:** `STD-1b1c3179`
+> **Last Scan:** `2026-12-28 01:23` · **Active Standard Hash:** `STD-3af57cb8`
 
 ## 1. Summary Dashboard
 
 | Total Topics | Written | Synced (Up-to-Date) | Needs Update | Not Written |
 |---:|---:|---:|---:|---:|
-| 353 | 135 | **2** | **133** | 218 |
+| 353 | 135 | **4** | **131** | 218 |
 
 ## 2. Active Standard Fingerprints
 
 | Component | File | SHA8 |
 |---|---|---|
-| 9-Section Note Standard | `documentation/note-gold-standard.md` | `fac38c4e` |
+| 9-Section Note Standard | `documentation/note-gold-standard.md` | `50c1d9c6` |
 | 10-Slide Master Standard | `documentation/slide-gold-standard.md` | `b3deb930` |
 | Pro C4-Plus Diagram Engine | `engine/scripts/pro_c4_diagrams.py` | `e9ca0f11` |
 | Universal Opener Module | `engine/scripts/gdocs_notes/slides/universal_opener.py` | `3b3a3b17` |
 | 6-Pillar Relation GIF | `engine/scripts/gdocs_notes/slides/assets/compass_2x3_relationship_animated.gif` | `affe9d40` |
-| Universal Rules | `rules/universal_rules.md` | `8bdd5d67` |
+| Universal Rules | `rules/universal_rules.md` | `69350a8f` |
 
 ## 3. Synced Notes (Match Current Standard)
 
 | Code | Topic | Title | Last Synced |
 |---|---|---|---|
 | `1.0` | Science of Backend | Science of Backend | 2026-12-27 22:39 |
+| `1.5b.0` | Backend Communication Design Patterns | 0.0 Backend Communication Design Patterns - Overview | 2026-12-28 01:23 |
+| `1.5b.1` | Backend Communication Design Patterns | 0.1 Request–Response Pattern (Anatomy & Mechanics) | 2026-12-28 01:23 |
 | `1.8.13` | Database | 0.13 ACID Transactions, Concurrency Control & Isolation Levels | 2026-12-27 09:53 |
 
-## 4. Written Notes That Need Update (133)
+## 4. Written Notes That Need Update (131)
 
 | Code | Topic | Title | Missing Upgrades |
 |---|---|---|---|
@@ -75,8 +77,6 @@
 | `1.0.38` | Networking | 0.38 Capstone: What Happens When You Click a Link | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
 | `1.5.0` | API | 0.0 API - Overview | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
 | `1.5.1` | API Overview & Communication Patterns | API Overview & Communication Patterns (Core Mental Model, Patterns & Transport) | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
-| `1.5b.0` | Backend Communication Design Patterns | 0.0 Backend Communication Design Patterns - Overview | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
-| `1.5b.1` | Backend Communication Design Patterns | 0.1 Request–Response Pattern (Anatomy & Mechanics) | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
 | `1.5b.2` | Backend Communication Design Patterns | 0.2 Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget) | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
 | `1.5b.3` | Backend Communication Design Patterns | 0.3 Short Polling vs. Long Polling (The Hanging GET) | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
 | `1.5b.4` | Backend Communication Design Patterns | 0.4 Push & WebSockets (Full-Duplex Bidirectional Streams) | Note (9-Section), Diagram (Pro C4-Plus), Slide (10-Slide Deck), Opener (universal_opener.py), Relation GIF, Universal Rules |
