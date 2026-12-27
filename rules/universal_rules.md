@@ -33,7 +33,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | Category | Topic | Rules |
 |---|---|---|
 | A | Process and Communication | Rule 36, Rule 1, Rule 3, Rule 4, Rule 6, Rule 24, Rule 27, Rule 28, Rule 40, Rule 41, Rule 55, Rule 63, Rule 70, Rule 72, Rule 81, Rule 84, Rule 85, Rule 95, Rule 103, Rule 109, Rule 112 |
-| B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32, Rule 135 |
+| B | Text Editing and Document Safety | Rule 5, Rule 21, Rule 22, Rule 23, Rule 32, Rule 135, Rule 136 |
 | C | Formatting and Rendering | Rule 2, Rule 26, Rule 38, Rule 43, Rule 44, Rule 50, Rule 51, Rule 52, Rule 53, Rule 54, Rule 56, Rule 58, Rule 62, Rule 64, Rule 74, Rule 75, Rule 83, Rule 86, Rule 87, Rule 88, Rule 89, Rule 101, Rule 102, Rule 134 |
 | D | Diagrams and Images | Rule 14, Rule 17, Rule 18, Rule 19, Rule 20, Rule 31, Rule 34, Rule 35, Rule 39, Rule 47, Rule 49, Rule 66, Rule 71, Rule 100, Rule 105, Rule 106, Rule 111, Rule 113, Rule 116, Rule 122, Rule 133 |
 | E | Content: What to Write and How | Rule 7, Rule 25, Rule 29, Rule 30, Rule 33, Rule 37, Rule 42, Rule 45, Rule 46, Rule 48, Rule 59, Rule 60, Rule 65, Rule 67, Rule 68, Rule 69, Rule 73, Rule 82, Rule 98, Rule 119, Rule 120, Rule 121, Rule 125, Rule 129, Rule 132 |
@@ -173,6 +173,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | 133 | Every section has a diagram and a real-life photo | D |
 | 134 | Rows of text are a table, never a picture | C |
 | 135 | Never auto-restore user deletions without asking | B |
+| 136 | Never move directly to Google Drive Trash — always move to `.trash` folder | B |
 
 ---
 
@@ -1787,6 +1788,16 @@ Starting 2026-12-27 (set by the user), **Pro C4-Plus** is the **default diagram 
 - **Required behavior**: treat missing items the user may have deleted as intentional. You may ask the user afterwards: *"I noticed you deleted/removed `<item>`. Did you delete it intentionally, or should I re-add it?"*
 - **Re-add only on explicit approval**: restore or recreate the item **only** if the user explicitly confirms they want it back.
 - **Scope**: applies to every local file, Google Drive file/folder, Google Doc/Slides content, and Master Index row across both Claude Code and Google Antigravity. Also recorded in `AGENTS.md` (auto-loaded by `CLAUDE.md` via `@AGENTS.md`).
+
+### Rule 136: Never move directly to Google Drive Trash — always move to `.trash` folder (Category B, added 2026-12-27)
+
+- **Directive (mandatory, set by the user)**: **NEVER** move any Google Drive file or folder directly to Google Drive Trash (`gdrive mutate trash` or `trashed: true` from its original parent folder).
+- **Required action**: after obtaining explicit user approval to delete a Drive file/folder (**Rule 135**), **move** it into the user's **`.trash`** quarantine folder (`1GmS_PTv9_7HL0xYuA7ixZzkXg3-DLcbj`, owned by `kawserreading@gmail.com`) via:
+  ```bash
+  gdrive mutate mv <FILE_ID> 1GmS_PTv9_7HL0xYuA7ixZzkXg3-DLcbj
+  ```
+- **Why**: if Google Drive Trash is ever restored later, files sent directly to Trash pop back into their original main directory folders. Quarantining them inside **`.trash`** first guarantees that even after a deletion/restore cycle they always stay inside `.trash` and never clutter the main directory.
+- **Scope**: applies to every AI agent (Claude Code & Google Antigravity), scripts, and `watch_sheet_drive_sync.py`. Also recorded in `AGENTS.md` (auto-loaded by `CLAUDE.md` via `@AGENTS.md`).
 
 ---
 
