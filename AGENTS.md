@@ -3,6 +3,7 @@
 This repository is actively worked on by **both Claude Code and Google Antigravity**. To keep every tool and machine synchronized without conflicts:
 
 1. **Always Read Universal Rules First**: Follow [`rules/universal_rules.md`](rules/universal_rules.md) as the single source of truth for every subject (including Rule 85: always respond in English).
+   - For writing any study note, always follow the approved **9-Section Story Format** & **Blue `#1D4ED8` inline definition** voice in [`documentation/note-gold-standard.md`](documentation/note-gold-standard.md) and **Pro C4-Plus** diagrams (`engine/scripts/pro_c4_diagrams.py`, Rule 113).
    - For System Design work, also follow [`rules/rules-system_design.md`](rules/rules-system_design.md) (including the Cloud-First `System Design — Master Outline & Document Directory`, its Rule 90).
    - A new rule for one subject only goes in `rules/rules-<subject>.md`; a rule for every subject goes in the universal file.
 2. **Sync Before & After Every Task (Rule 91)**:

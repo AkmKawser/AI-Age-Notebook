@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-27 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+28 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -77,6 +77,7 @@ Guides about the project.
 | `how-it-works.md` | How this project works | Understand the flow from a source to a note |
 | `index-format.md` | Master Index format | Project documentation |
 | `master-index.md` | Master Index: Master Outline & Document Directory | Project documentation |
+| `note-gold-standard.md` | Note Writing Gold Standard (9-Section Story Format + Pro C4-Plus) | Project documentation |
 
 ## `documentation/scripts/`
 
