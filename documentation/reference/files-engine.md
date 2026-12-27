@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1333 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1337 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -1034,6 +1034,10 @@ The Networking series: note text, learning lists and builders.
 
 | File | Purpose | Use case |
 |---|---|---|
+| `_clean_validations.json` | Data or settings: Clean validations | Read by the script of the same area |
+| `_lbl_fund.tsv` | File: Lbl fund | Kept with this topic |
+| `_lbl_hld.tsv` | File: Lbl hld | Kept with this topic |
+| `_lbl_proj.tsv` | File: Lbl proj | Kept with this topic |
 | `note_standards_ledger.json` | Data or settings: Note standards ledger | Read by the script of the same area |
 | `sheet_drive_sync_alerts.md` | Note: Sheet drive sync alerts | Read for this topic |
 | `sheet_drive_sync_snapshot.json` | Data or settings: Sheet drive sync snapshot | Read by the script of the same area |
