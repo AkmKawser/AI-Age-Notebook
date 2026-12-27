@@ -44,6 +44,7 @@ Whenever a note, slide, diagram, or universal rule standard changes (`documentat
 
 - If a row is removed from the Master Sheet, it records an approval alert in `engine/state/sheet_drive_sync_alerts.md` asking the user whether to also delete the linked Google Doc & Google Slides deck.
 - If a tracked Google Doc or Slides deck is deleted/trashed in Drive, it asks whether to also remove its row from the Master Sheet.
+- **Live Metadata Sync into Agent Memory (no popup):** Non-deletion edits to **`Note Type`**, **`Status`**, **`System Design?`**, or **`Standards Sync`** never pop up the blocking GUI — instead they are auto-logged to `engine/state/sheet_metadata_changes.jsonl`, summarized in **`engine/state/sheet_memory.md`**, and announced to the agent activity feed. **Before writing, updating, or gating any note, check `engine/state/sheet_memory.md` (or run `--once --no-gui`)** and follow the row's current live `Note Type` (e.g., if changed from `Concept` → `Catalog`, write it as a `Catalog` and pass `--type catalog`).
 - Run with Drive checks: `python engine/scripts/watch_sheet_drive_sync.py --once --verify-drive`.
 
 ## Google API Rate-Limit Protection
