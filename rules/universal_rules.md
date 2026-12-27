@@ -1475,8 +1475,8 @@ Every new or updated study note MUST open with the *System Design Interview* Cha
   21. `21. Check yourself`
   22. `22. References`
 - **Rule 103 Addendum (Landscape & `PAGES` Mode Safeguard)**: Newly created Google Docs via `gdocs mutate create` default to **`documentFormat.documentMode = "PAGELESS"`**, and legacy stubs sometimes carry `flipPageOrientation: true`. Every `updateDocumentStyle` call MUST explicitly set **`"documentFormat": {"documentMode": "PAGES"}`**, **`"flipPageOrientation": false`**, and **`pageSize: 792x612pt`** (with `72pt` margins and `"tabId": tab_id`), and `check_and_fix_doc_rules.py` enforces this check automatically on every touched doc.
-- **Proposed 9-Section Story Format (Added 2026-12-27 — Pending Approval Before Switching)**:
-  To eliminate repetition across the 22 rigid steps, make notes enjoyable to read, and pair cleanly with **`Pro C4-Plus`** diagrams (**Rule 113**), the table below maps all 22 existing steps into 9 focused story sections. **Active status: Proposed (keep using the 22-step checker until approved and `watch_rules_gate.py` is updated).**
+- **ACTIVE 9-Section Story Format (Approved & Activated 2026-12-27 — Supersedes 22-Step Order for All New & Rewritten Notes)**:
+  Read [`documentation/note-gold-standard.md`](../documentation/note-gold-standard.md) **before writing any note**. Every section MUST match the approved **Section 1 voice** of `0.13 ACID Transactions`: concrete scene first, real technical terms clearly unpacked on the very first read with **Blue `#1D4ED8` inline bracketed definitions `(...)`** (**Rule 83**), zero repeated filler stories, **Pro C4-Plus** diagrams (**Rule 113**), meaningful real photos only, a **3-bullet `TL;DR` box**, and interactive **`Pause & Guess:`** prompts. The legacy 22-step list above is preserved for reference and older notes.
 
   | Proposed 9-Section Format | Absorbs Current 22 Steps | How It Works / What Goes Inside |
   | --- | --- | --- |
