@@ -940,6 +940,13 @@ Folder for Cloud Computing. Holds the notes of this topic.
 
 Folder for Backend Execution Patterns. Holds the notes of this topic.
 
+| File | Purpose | Use case |
+|---|---|---|
+| `0.1 Processes, Threads & CPU Time Competition (Kernel Scheduling).gdoc` | Note: Processes, Threads & CPU Time Competition (Kernel Scheduling) | Study this topic |
+| `0.10 Backend Idempotency (Retries, Keys & Safe Execution).gdoc` | Note: Backend Idempotency (Retries, Keys & Safe Execution) | Study this topic |
+| `0.11 Nagle's Algorithm & TCP_NODELAY (Small-Packet Latency).gdoc` | Note: Nagle's Algorithm & TCP_NODELAY (Small-Packet Latency) | Study this topic |
+| `0.12 When to Use Threads (Processes vs. Threads vs. Async I-O).gdoc` | Note: When to Use Threads (Processes vs. Threads vs. Async I-O) | Study this topic |
+
 ## `The Notebook/1. Fundamentals/Backend Execution Patterns/Slides - Backend Execution Patterns/`
 
 Slide decks for the note Backend Execution Patterns. Revise the note as slides.
