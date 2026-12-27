@@ -5381,3 +5381,18 @@ This file records the chronological session log of all user requests, architectu
   - **Slides 28–31 (`D · Durability` — *Committed data survives a crash*):** `fsync` flushes `[TX#77]` to SSD WAL before `COMMIT OK`, power cut wipes RAM only, restart replays WAL and restores `Seat 12A = Maya ✓`.
 - **Shifted Slides 32–43:** `Active`, `Vs`, `Comic`, `Seat 12A` (intro + 5 steps), `Quiz`, `Answer`, `Cheat` — all top-bar slide counts and the 12-button clickable bottom nav bar (`ACID Lab` highlighted yellow on Slides 15–31) updated.
 - **Verification:** `GATE PASS` (`83264c307b9a`), `LIVE SLIDES: 43`, `GIFs: 0`, visually inspected live thumbnails (`p15`, `p18`, `p22`), **0 local `.pptx` files remaining**, and Master Sheet (`Dashboard!F18`, `1. Fundamentals!H94`) updated to `43 Slides`.
+
+
+---
+
+## Clickable Per-Slide Jump Buttons Inside All `Animation for this concept` Sequences (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`)
+
+- **Timestamp**: 2026-12-27
+- **Added reusable helpers in `engine/scripts/gdocs_notes/slides/universal_opener.py`**:
+  - `add_intro_jump_buttons()` — renders a color-coded grid of individual clickable jump buttons inside every `"Animation for this concept"` intro slide.
+  - `add_step_jump_bar()` — renders a clickable per-slide pill bar (`⌂ Intro` + one button per slide, current slide highlighted bright yellow) beneath every animation step slide.
+- **Wired across ALL 3 animation sequences** (updated in-place on `1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`, `43` slides, `0` GIFs, `0` local `.pptx`):
+  - **Relation (`Slides 3–13`):** 10 jump buttons (`1 · HTTP→MOVE` … `10 · Feedback`).
+  - **ACID Lab (`Slides 15–31`):** 16 color-coded jump buttons grouped by clause (`A1–A4` indigo, `C1–C4` teal, `I1–I4` amber, `D1–D4` red).
+  - **Seat 12A (`Slides 35–40`):** 5 wide jump buttons (`1 · Ready` … `5 · Rejected`).
+- **Verification:** `GATE PASS` (`83264c307b9a`), visually verified live thumbnails (`p3`, `p15`, `p18`, `p36`), temp files deleted.
