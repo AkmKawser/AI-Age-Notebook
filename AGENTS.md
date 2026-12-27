@@ -30,6 +30,14 @@ Before publishing or adding any note: read the whole of `rules/universal_rules.m
 `python engine/scripts/watch_rules_gate.py check NOTE.docx --type concept|catalog|case-study|project|overview|step`
 and publish only the file that passed. If the check fails or cannot run, do not add the note.
 
+## Standards Sync Watcher (Mandatory — Both Agents)
+
+Whenever a note, slide, diagram, or universal rule standard changes (`documentation/note-gold-standard.md`, `documentation/slide-gold-standard.md`, `engine/scripts/pro_c4_diagrams.py`, `engine/scripts/gdocs_notes/slides/universal_opener.py`, `compass_2x3_relationship_animated.gif`, or `rules/universal_rules.md`), **`engine/scripts/watch_standards_sync.py`** detects the new SHA256 fingerprint, flags every older written note as **`Needs Update`**, and regenerates [`documentation/standards-sync-status.md`](documentation/standards-sync-status.md).
+
+- Before starting work or auditing notes: `python engine/scripts/watch_standards_sync.py status`
+- After finishing or upgrading a note to the current standard: `python engine/scripts/watch_standards_sync.py mark-synced <CODE>` (e.g., `1.8.13`), then sync the **`Standards Sync`** tab in the Master Index Google Doc (`1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY`).
+- Never mark a note `Synced` unless its note format, Pro C4-Plus diagrams, and Master Storyboard slide deck all match the current active standard.
+
 ## Live updates between agents (Rule 117)
 
 Several agents work here at the same time. `engine/scripts/watch_agent_activity.py` records what each one changes.

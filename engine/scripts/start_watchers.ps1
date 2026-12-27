@@ -8,4 +8,5 @@ Start-Process pythonw -ArgumentList "`"$repo\engine\scripts\watch_diagram_overla
 Start-Process pythonw -ArgumentList "`"$repo\engine\scripts\watch_agent_activity.py`" --watch" -WindowStyle Hidden
 Start-Process pythonw -ArgumentList "`"$repo\engine\scripts\watch_architecture.py`" --watch" -WindowStyle Hidden
 Start-Process pythonw -ArgumentList "`"$repo\engine\scripts\watch_documentation.py`" --watch" -WindowStyle Hidden
-Write-Output "Started the universal-rules, autopush, rules-gate, diagram-store, diagram-check, agent-activity, architecture and documentation watchers (single-instance locked)."
+Start-Process pythonw -ArgumentList "`"$repo\engine\scripts\watch_standards_sync.py`" --watch" -WindowStyle Hidden
+Write-Output "Started the universal-rules, autopush, rules-gate, diagram-store, diagram-check, agent-activity, architecture, documentation and standards-sync watchers (single-instance locked)."
