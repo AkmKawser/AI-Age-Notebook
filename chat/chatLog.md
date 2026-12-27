@@ -7731,3 +7731,16 @@ User asked (in Bengali) to change the GitHub About text and topic tags to cover 
   - Rebuilt **`ACID Transactions - MASTER STORYBOARD (25 Slides).pptx`** — verified **`GIF files inside PPTX: 0 []`**, **`slides: 25, overflows: 0`**, **`GATE PASS`** (rules `052042c6b48c`), and visually inspected `s0003`, `s0004`, `s0017`, `s0020`.
   - Uploaded in-place and renamed Google Slides to **`ACID Transactions - MASTER STORYBOARD (25 Slides)`** (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`), then deleted the temporary local `.pptx` (**`0` remain**).
   - Updated **Category `1.H`** in `rules/universal_rules.md`, `documentation/slide-gold-standard.md`, and item #9 in `documentation/note-gold-standard.md`.
+
+
+---
+
+## 2026-12-27 — Added `The One Rule to Remember` (One-Line Takeaway) Slide → 26-Slide Deck
+
+- **User Request**: Add a single-sentence whole-note summary slide (like **`Transactions must be ACID`**) with a detailed plain-English breakdown underneath, and analyze whether this applies to all 314 topics.
+- **Agentic Log**:
+  - Confirmed **yes** — works universally across all 314 topics (called a **One-Line Takeaway / Anchor Sentence / Core Thesis / BLUF**).
+  - Added **Slide 14 (`1·Line` — `The One Rule to Remember`)** directly after the universal opener Slides 1–13.
+  - Rebuilt **`ACID Transactions - MASTER STORYBOARD (26 Slides).pptx`**: **`GIF count: 0`**, **`slides: 26, overflows: 0`**, **`GATE PASS`** (rules `55442441fb5e`), visually inspected `s0014.png`.
+  - Uploaded in-place & renamed Drive file to **`ACID Transactions - MASTER STORYBOARD (26 Slides)`** (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`), deleted temporary local `.pptx` (**`0` remain**).
+  - Synced `documentation/slide-gold-standard.md` and **Category `1.H`** in `rules/universal_rules.md`.
