@@ -48,8 +48,12 @@ Slide decks for the note Backend Communication Design Patterns. Revise the note 
 
 | File | Purpose | Use case |
 |---|---|---|
+| `Push & WebSockets - MASTER STORYBOARD (25 Slides).gslides` | Slide deck: Push & WebSockets - MASTER STORYBOARD (25 Slides) | Revise one section |
 | `Request–Response Pattern - MASTER STORYBOARD (25 Slides).gslides` | Slide deck: Request–Response Pattern - MASTER STORYBOARD (25 Slides) | Revise one section |
+| `Server-Sent Events (SSE) - MASTER STORYBOARD (25 Slides).gslides` | Slide deck: Server-Sent Events (SSE) - MASTER STORYBOARD (25 Slides) | Revise one section |
+| `Short vs. Long Polling - MASTER STORYBOARD (25 Slides).gslides` | Slide deck: Short vs. Long Polling - MASTER STORYBOARD (25 Slides) | Revise one section |
 | `Sync vs. Async (202 Accepted) - MASTER STORYBOARD (25 Slides).gslides` | Slide deck: Sync vs. Async (202 Accepted) - MASTER STORYBOARD (25 Slides) | Revise one section |
+| `Webhooks (Reverse APIs) - MASTER STORYBOARD (25 Slides).gslides` | Slide deck: Webhooks (Reverse APIs) - MASTER STORYBOARD (25 Slides) | Revise one section |
 
 ## `The Notebook/1. Fundamentals/01. Science of Backend/Slides - Science of Backend/`
 
