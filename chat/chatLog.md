@@ -5469,3 +5469,16 @@ This file records the chronological session log of all user requests, architectu
   - Updated canonical reference sample from `26 Slides` → **`43 Slides`** (`1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs`) and updated slide numbering (`1` Concept · `2` List · `3–13` Relation · `14` One-Line + Name Origins + Shorthand · `15–31` Practical Lab 3-zone SQL/internals cockpit · `32–43` Active & Why, Vs, Comic, Mechanism Walkthrough, Quiz/Answer, Cheat Sheet).
   - Documented reusable `universal_opener.py` helpers (`add_animation_intro_slide`, `add_intro_jump_buttons`, `add_step_jump_bar`), Playwright 2× SVG→PNG rendering, engine-accurate labeling, inline shorthand glossary (`TX = Transaction`), etymology, two-stage visual QA (raw PNGs + live Google Slides thumbnails), in-place `gdrive mutate update` + Sheet label sync, and strict zero local `.pptx` cloud-only policy.
 - **Verified**: Zero stale contradictory GIF/26-slide lines remain.
+
+
+---
+
+## Approved Trash: `0.2 Data Serialization, Encoding & Compression`
+
+- **Timestamp**: 2026-12-27
+- **User explicitly approved** trashing the linked Google Doc (`1nM9ZCyLwKibkDOcLuYvNSVX7J45l2FFSFdBfnGcZXdM`, `kawserreading@gmail.com`) after deleting its row from `1. Fundamentals`.
+- **Completed**:
+  - Soft-trashed `1nM9ZCyLwKibkDOcLuYvNSVX7J45l2FFSFdBfnGcZXdM` via `gdrive mutate trash` (reversible in Drive Trash).
+  - Updated `1. Fundamentals!A2` banner: `▸  SCIENCE OF BACKEND   ·   1 topic`.
+  - Removed row `3` from hidden `_SearchIndex` so Quick Search no longer shows the deleted topic.
+  - Logged decision to `engine/state/sheet_drive_sync_decisions.jsonl` and cleared watcher alert (`--once --no-gui`).
