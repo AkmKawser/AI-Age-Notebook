@@ -608,3 +608,4 @@ engine/scripts/gdocs_notes/database/build.py,Note creation,new,,14,Builds the Da
 engine/scripts/pro_c4_diagrams.py,Shared,new,,198,Pro C4-Plus diagram builder — the default vector diagram library for AI-Age-Notebook (Rule 113).
 engine/scripts/build_pro_c4_library.py,Note creation,new,,281,Generate and scaffold the complete Pro C4-Plus diagram asset library (Rule 113).
 engine/scripts/gdocs_notes/database/build_013_v2_9section.py,Note creation,new,,460,Build the 9-Section Story Format showcase edition of:
+engine/scripts/gdocs_notes/database/build_013_slides.py,Note creation,new,,313,"Build 9 crisp, step-by-step animated Google Slides decks (PPTX) for the"

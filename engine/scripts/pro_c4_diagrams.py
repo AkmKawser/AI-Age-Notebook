@@ -190,9 +190,29 @@ async def _render_async(svg_path: Path, png_path: Path, scale: int = 4) -> None:
         await browser.close()
 
 
-def render_svg_to_png(svg_path: str | Path, png_path: str | Path, scale: int = 4) -> Path:
-    """Render a vector SVG to a lossless high-DPI PNG via Playwright."""
+def auto_crop_png(png_path: str | Path, pad: int = 10) -> Path:
+    """Rule 116: tightly crop empty white background around rendered diagram content."""
+    from PIL import Image, ImageChops
+    p = Path(png_path)
+    img = Image.open(p).convert("RGB")
+    bg = Image.new("RGB", img.size, (255, 255, 255))
+    diff = ImageChops.difference(img, bg)
+    bbox = diff.getbbox()
+    if bbox:
+        l, t, r, b = bbox
+        l = max(0, l - pad)
+        t = max(0, t - pad)
+        r = min(img.width, r + pad)
+        b = min(img.height, b + pad)
+        img.crop((l, t, r, b)).save(p)
+    return p
+
+
+def render_svg_to_png(svg_path: str | Path, png_path: str | Path, scale: int = 4, crop: bool = True) -> Path:
+    """Render a vector SVG to a lossless high-DPI PNG via Playwright, auto-cropped per Rule 116."""
     sp, pp = Path(svg_path), Path(png_path)
     pp.parent.mkdir(parents=True, exist_ok=True)
     asyncio.run(_render_async(sp, pp, scale))
+    if crop:
+        auto_crop_png(pp)
     return pp

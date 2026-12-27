@@ -22,7 +22,7 @@ from playwright.async_api import async_playwright
 
 SCRIPT_DIR = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(SCRIPT_DIR))
-from pro_c4_diagrams import FONT, PALETTE, ProC4, defs_block, load_icon
+from pro_c4_diagrams import FONT, PALETTE, ProC4, auto_crop_png, defs_block, load_icon
 
 OUT_DIR = Path(r"C:\Users\USER\.gemini\antigravity\brain\c5fa64a7-e4d3-4fda-a5ee-07b9400bc3c5\scratch\db_013_v2")
 SVG_DIR = OUT_DIR / "svg"
@@ -204,8 +204,9 @@ async def render_svgs(items: list[tuple[str, str]]):
             await page.set_content(f'<html><body style="margin:0;padding:0;background:#fff;">{svg_txt}</body></html>', wait_until="load")
             el = await page.query_selector("svg")
             await el.screenshot(path=str(pp), type="png")
+            auto_crop_png(pp, pad=12)
         await browser.close()
-    print(f"Rendered {len(items)} Pro C4-Plus diagrams at 4x Retina resolution.")
+    print(f"Rendered & tightly cropped (Rule 116) {len(items)} Pro C4-Plus diagrams at 4x Retina resolution.")
 
 
 # ==================== DOCX HELPERS ====================
@@ -364,7 +365,7 @@ def add_table(doc, headers, rows, widths_in):
                 cr.font.color.rgb = BODY
     sp = doc.add_paragraph(); sp.paragraph_format.space_before = sp.paragraph_format.space_after = Pt(2)
 
-def add_fig(doc, png_path, caption, how_text, width_in=6.8):
+def add_fig(doc, png_path, caption, how_text, width_in=7.6):
     ip = doc.add_paragraph()
     ip.alignment = WD_ALIGN_PARAGRAPH.CENTER
     ip.paragraph_format.space_before = Pt(6); ip.paragraph_format.space_after = Pt(2)
