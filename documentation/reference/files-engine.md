@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1215 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1217 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -444,6 +444,18 @@ Source text of the case study notes and templates.
 |---|---|---|
 | `0.3.note` | 0.3 Move, Rest, Decide: What a Backend Does with Data | Source text of a note; build and publish it from here |
 | `science_of_backend.note` | Science of Backend | Source text of a note; build and publish it from here |
+
+## `engine/scripts/gdocs_notes/database/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `build.py` | Builds the Database series notes (.note files here) into .docx and runs the rules gate. | Run or imported by the note tools |
+
+## `engine/scripts/gdocs_notes/database/learning/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.13.must` | File: 0.13 | Kept with this topic |
 
 ## `engine/scripts/gdocs_notes/networking/`
 
