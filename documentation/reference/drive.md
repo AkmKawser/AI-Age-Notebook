@@ -801,7 +801,18 @@ Folder for Database. Holds the notes of this topic.
 | File | Purpose | Use case |
 |---|---|---|
 | `0.0 Database - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
+
+## `The Notebook/1. Fundamentals/06. Database/0.13 ACID Transactions, Concurrency Control & Isolation Levels/`
+
+Folder for ACID Transactions, Concurrency Control & Isolation Levels. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
 | `0.13 ACID Transactions, Concurrency Control & Isolation Levels.gdoc` | Note: ACID Transactions, Concurrency Control & Isolation Levels | Study this topic |
+
+## `The Notebook/1. Fundamentals/06. Database/0.13 ACID Transactions, Concurrency Control & Isolation Levels/Slides - 0.13 ACID Transactions, Concurrency Control & Isolation Levels/`
+
+Slide decks for the note 0.13 ACID Transactions, Concurrency Control & Isolation Levels. Revise the note as slides.
 
 ## `The Notebook/1. Fundamentals/07. Security and IAM/`
 
