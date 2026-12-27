@@ -610,3 +610,4 @@ engine/scripts/build_pro_c4_library.py,Note creation,new,,281,Generate and scaff
 engine/scripts/gdocs_notes/database/build_013_v2_9section.py,Note creation,new,,460,Build the 9-Section Story Format showcase edition of:
 engine/scripts/gdocs_notes/database/build_013_slides.py,Note creation,new,,313,"Build 9 crisp, step-by-step animated Google Slides decks (PPTX) for the"
 engine/scripts/gdocs_notes/slides/universal_opener.py,Shared,new,,336,Reusable Universal 3-Slide Opener & Navigation Bar for Google Slides Decks.
+engine/scripts/watch_standards_sync.py,Watchers,new,,370,"Standards Sync Watcher — tracks which written notes match the latest note, diagram & slide standards."
