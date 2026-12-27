@@ -372,26 +372,29 @@ def build_docx():
 
     # ---- SECTION 2 ----
     add_h2(doc, "2. The Mental Model & Basics")
-    add_p(doc, "Picture a careful bank clerk working inside a locked vault. Before touching the main ledger, the clerk writes every line of a transfer on a private scratch sheet (Atomicity). A rule on the wall reminds them balances can never go negative (Consistency). They close the booth door so no other clerk peeks at half-written pencil marks (Isolation). Once stamped DONE, the ledger goes inside a fireproof safe (Durability).")
+    add_p(doc, "Picture a careful bank clerk working inside a locked vault with a big paper ledger (the master record book holding every customer's balance). Before erasing or changing any number in that master ledger, the clerk writes every step of a transfer—both \"subtract $50 from Alice\" and \"add $50 to Bob\"—onto a private scratch sheet. If the clerk suddenly faints halfway through copying that sheet into the main ledger, the night manager throws away the half-finished edit so neither line takes effect (this is Atomicity—all steps succeed together or zero steps happen).")
+    add_p(doc, "Next, a rule painted on the vault wall says balances may never go below zero. When the clerk finishes copying, that rule must still be true (this is Consistency—every rule holds before and after). While two clerks serve different customers at the same moment, they shut their booth doors so neither clerk peeks at the other's half-written pencil marks (this is Isolation—overlapping work stays cleanly separated). Finally, once the clerk stamps DONE in permanent ink and locks the ledger inside a fireproof steel safe, even a fire cannot erase it (this is Durability—confirmed work survives crashes and power loss).")
     add_fig(doc, PNG_DIR / "d2_vault_model.png", "Diagram 2: Bank vault mental model mapped directly to the four letters of ACID.", "Scan each card left to right: the top title is the vault analogy; the colored pill below it names the exact database guarantee.")
-    add_p(doc, "\"An SQL-transaction (transaction) is a sequence of executions of SQL-statements that is atomic with respect to recovery. That is to say: either the execution result is completely successful, or it has no effect on any SQL-schemas or SQL-data.\" [1]", bold_lead="Official definition of SQL-transaction (ISO/IEC 9075 SQL-92, section 3.1): ")
-    add_p(doc, "Every statement inside BEGIN...COMMIT is glued together into one indivisible package. If one step fails, the database acts as if none of them ever ran.", bold_lead="In simple words: ")
-    add_p(doc, "\"The four levels of transaction isolation are defined in terms of the phenomena that must not occur between concurrent transactions: dirty read, non-repeatable read, phantom read, and serialization anomaly.\" [2]", bold_lead="Official definition of transaction isolation (PostgreSQL 17, section 13.2): ")
-    add_p(doc, "Isolation levels are simply safety knobs choosing which messy overlap surprises your database refuses to allow.", bold_lead="In simple words: ")
+    add_p(doc, "\"An SQL-transaction (transaction) is a sequence of executions of SQL-statements that is atomic with respect to recovery. That is to say: either the execution result is completely successful, or it has no effect on any SQL-schemas or SQL-data.\" [1]", bold_lead="Official definition of SQL-transaction (ISO/IEC 9075 SQL-92, section 3.1): ", blue_brackets=False)
+    add_p(doc, "Every SQL statement placed between BEGIN and COMMIT is glued together into one indivisible package. If every statement finishes, the whole bundle saves; if even one statement fails or the server crashes, the database rolls everything back as if none of them ever ran.", bold_lead="In simple words: ")
+    add_p(doc, "\"The four levels of transaction isolation are defined in terms of the phenomena that must not occur between concurrent transactions: dirty read, non-repeatable read, phantom read, and serialization anomaly.\" [2]", bold_lead="Official definition of transaction isolation (PostgreSQL 17, section 13.2): ", blue_brackets=False)
+    add_p(doc, "Isolation levels are safety settings that decide which messy overlap surprises (such as reading half-finished data or seeing a row change mid-calculation) your database is allowed or forbidden to show you.", bold_lead="In simple words: ")
     add_table(doc, ["Word", "Plain Meaning", "Everyday Comparison"], [
-        ["Transaction", "A bundled group of SQL reads and writes", "One sealed envelope of instructions"],
-        ["Commit / Rollback", "Save all edits permanently / undo all edits", "Stamp FINAL / rip up the draft"],
-        ["Concurrent", "Two requests running during overlapping time", "Two clerks serving at once"],
-        ["Lock", "Temporary flag blocking conflicting edits", "BUSY sign on a fitting room"],
-        ["WAL (Log)", "Append-only journal written to SSD first", "An airplane black-box recorder"],
-        ["Snapshot", "Frozen view of committed rows at one instant", "A photo of a live scoreboard"],
-    ], [1.6, 3.8, 3.8])
-    add_p(doc, "Jim Gray formalized recoverable transactions at IBM System R in the 1970s [3]. In 1983, Theo Härder and Andreas Reuter coined the catchy acronym ACID (Atomicity, Consistency, Isolation, Durability) [4]. ANSI/ISO SQL-92 standardized the four isolation levels in 1992 [1].", bold_lead="Origin & name: ")
+        ["Transaction", "A bundled group of SQL reads and writes treated as one unit", "One sealed envelope of instructions"],
+        ["Commit / Rollback", "Save all changes permanently / cancel and undo every step", "Stamp FINAL / rip up the draft"],
+        ["Concurrent", "Two or more requests running during overlapping time", "Two clerks serving at once"],
+        ["Constraint", "A rule checked automatically on every write (e.g. balance >= 0)", "A bouncer enforcing house rules"],
+        ["Lock", "A temporary software flag restricting who can edit a row", "A BUSY sign on a fitting room"],
+        ["WAL (Write-Ahead Log)", "An append-only journal written to SSD before reporting commit", "An airplane black-box recorder"],
+        ["Snapshot", "A frozen view of committed rows at one exact instant", "A photo of a live scoreboard"],
+    ], [1.7, 3.8, 3.7])
+    add_p(doc, "Database pioneer Jim Gray formalized atomic, recoverable transactions at IBM System R in the 1970s [3]. In 1983, Theo Härder and Andreas Reuter coined the catchy acronym ACID (Atomicity, Consistency, Isolation, Durability) so engineers could compare databases with one checklist [4]. Nine years later, the ANSI/ISO SQL-92 standard formally defined the four isolation levels [1].", bold_lead="Origin & name: ")
 
     # ---- SECTION 3 ----
     add_h2(doc, "3. Step-by-Step Buildup (Zero to Scale)")
-    add_p(doc, "Every letter of ACID was invented to fix a real production failure. Watch a naive database grow one safety layer at a time:")
+    add_p(doc, "Notice that ACID is not four random textbook words—each letter was invented because a simpler database broke in a painful, expensive way. Start with raw SQL in Stage 1 and watch each new safety layer solve the exact failure of the stage right before it:")
     add_fig(doc, PNG_DIR / "d3_zero_to_acid.png", "Diagram 3: Building ACID step by step—each upgrade stops one real disaster.", "Read stages 1 through 5 left to right. Notice each new box solves the exact failure of the stage right before it.")
+    add_p(doc, "At Stage 1, your app sends two separate UPDATE statements with no wrapper—a crash between them erases $50. At Stage 2, wrapping them inside BEGIN and COMMIT adds Atomicity so half-done edits undo automatically. At Stage 3, adding schema constraints (database rules like CHECK balance >= 0 and foreign keys linking orders to real customers) adds Consistency so bad data cannot slip in. At Stage 4, adding locks or snapshots brings Isolation so simultaneous buyers stop colliding on Seat 12A. Finally, at Stage 5, flushing a Write-Ahead Log (WAL—a sequential journal file saved onto physical SSD storage before replying OK) adds Durability so committed money survives a sudden power cut [2][6].")
     add_table(doc, ["Stage", "What Broke Before It", "What We Add", "Where It Lives in HLD"], [
         ["1. Raw SQL", "Crash between debit & credit loses $50", "Nothing yet (baseline)", "Unprotected app code"],
         ["2. Atomicity", "Partial writes survive failures", "BEGIN / COMMIT / ROLLBACK", "DB Transaction Engine"],
@@ -402,11 +405,13 @@ def build_docx():
 
     # ---- SECTION 4 ----
     add_h2(doc, "4. The Parts & How It Works Inside")
+    add_p(doc, "Inside a real database engine like PostgreSQL or MySQL InnoDB, all four ACID guarantees cooperate during every single transaction. Atomicity relies on an undo record or transaction ID tag so half-finished writes remain invisible if you roll back. Consistency checks every schema rule (primary keys, unique indexes, foreign keys, and CHECK expressions) before approving the commit. Isolation shields overlapping users from seeing each other's drafts. Durability calls fsync (an operating-system command that forces data out of volatile RAM caches down onto permanent SSD chips) before your app ever sees \"Transfer complete\" [2][5].")
     add_fig(doc, PNG_DIR / "d4_acid_layers.png", "Diagram 4: The four ACID guarantees, their job, and the engine tool behind each.", "Scan each row top to bottom: Letter → Job → Mechanism → Guarantee badge.")
     add_callout(doc, "Pause & Guess:", "Flight 402 has 1 window seat left (12A). Maya locks row 12A with SELECT ... FOR UPDATE. One millisecond later, Leo runs the same query. Does Leo get an error immediately, overwrite Maya, or wait? (Scroll down to Diagram 5!)", bg="FEF3C7", bar="D97706", label_rgb=AMBER)
     add_fig(doc, PNG_DIR / "d5_seat_race_seq.png", "Diagram 5: Maya vs. Leo racing for Seat 12A under row locking.", "Follow the numbered swimlane steps 1 → 4 top to bottom. Rounded pills show lock state and the dark bottom bar gives the exact outcome.")
 
-    add_p(doc, "Databases balance safety and speed using three internal tools: Locks (Two-Phase Locking holds write locks until commit), Deadlock Detectors (spot wait-for cycles and abort one victim), and MVCC (Multi-Version Concurrency Control—writes create new row versions so readers never block writers and writers never block readers) [2][5][6].", bold_lead="How concurrency control works inside the engine: ")
+    add_p(doc, "When two transactions overlap without strong enough isolation, five famous bugs appear. A dirty read (reading a row modified by another user before they commit) misleads you if they roll back. A non-repeatable read (reading the same existing row twice inside one transaction and getting two different values because someone committed a change in between) breaks multi-step math. A phantom read (running the same range search twice and seeing brand-new matching rows appear) alters totals mid-report. A lost update (two users reading count=10, both adding 1 locally, and both writing 11) silently erases one increment. And write skew (two transactions reading the same shared rule, then each updating a different row so together they break it—like both on-call doctors marking themselves off call at once) slips past even snapshot-based reads [2][6].", bold_lead="The 5 concurrency anomalies to know: ")
+    add_p(doc, "To stop those anomalies without freezing the whole server, modern engines combine three tools. First, two-phase locking (2PL—a pessimistic rule where a transaction collects all locks it needs during a growing phase and releases them only after finishing) prevents two writers from touching the same row together. Second, a deadlock detector (a background watchman checking a wait-for graph—a map of who waits on whom—to spot closed loops like A waiting for B while B waits for A) automatically aborts one victim transaction so the other finishes. Third, MVCC (Multi-Version Concurrency Control—instead of overwriting a row in place, each write creates a brand-new row version stamped with transaction IDs called xmin and xmax in PostgreSQL) lets readers keep reading the old committed snapshot so readers never block writers and writers never block readers [2][5].", bold_lead="How the engine implements isolation: ")
     add_fig(doc, PNG_DIR / "d6_mvcc_versions.png", "Diagram 6: How MVCC serves old snapshots while writers create new row versions.", "Notice the line styles: dashed teal = non-blocking read, solid indigo = new row write, dotted amber = later VACUUM cleanup.")
     add_fig(doc, PHOTOS_DIR / "rl_ram.jpg", "Photo 2: Physical RAM stick—fast temporary workspace that empties on power loss, which is why Durability flushes WAL to SSD. " + CREDITS["rl_ram"], "RAM handles active reads/writes quickly; SSD persistence guarantees Durability.", width_in=4.2)
 
@@ -416,19 +421,21 @@ def build_docx():
         ["Repeatable Read (MySQL default)", "Prevented", "Prevented", "SQL-92: Allowed · PG: Prevented", "Possible"],
         ["Serializable (SSI)", "Prevented", "Prevented", "Prevented", "Prevented"],
     ], [2.4, 1.8, 1.6, 2.0, 1.4])
-    add_callout(doc, "Going Deeper (Senior Tip):", "Long-open transactions silently kill MVCC databases! Because active snapshots hold old row versions alive, one forgotten idle session blocks VACUUM and causes severe table bloat. Always configure lock_timeout, statement_timeout, and idle_in_transaction_session_timeout in production.", bg="EEF2FF", bar="3730A3", label_rgb=INDIGO)
+    add_callout(doc, "Going Deeper (Senior Tip):", "Long-open transactions silently kill MVCC databases! Because active snapshots pin old row versions in memory and disk, one forgotten idle session blocks VACUUM (PostgreSQL's background garbage collector that removes dead row versions) and causes table bloat (tables swelling with dead copies until every query slows down). Always set lock_timeout, statement_timeout, and idle_in_transaction_session_timeout in production.", bg="EEF2FF", bar="3730A3", label_rgb=INDIGO)
 
     # ---- SECTION 5 ----
     add_h2(doc, "5. Real-World Scenario & Code")
-    add_p(doc, "Here is a production-safe bank transfer in SQL. Notice ORDER BY id FOR UPDATE locks both rows in ascending ID order—so A→B and B→A transfers can never deadlock!")
+    add_p(doc, "Let us put everything together in one real bank transfer written in SQL. The trick to notice is ORDER BY id FOR UPDATE (locking both account rows in ascending ID order—lowest ID first). Why? Because if Alice transfers to Bob at the exact same moment Bob transfers to Alice, both transactions still ask for row 101 before row 202—making a deadlock mathematically impossible.")
     add_code(doc, "-- transfer.sql: deadlock-safe bank transfer\nBEGIN;\nSELECT balance FROM accounts WHERE id IN (101, 202) ORDER BY id FOR UPDATE;\nUPDATE accounts SET balance = balance - 50 WHERE id = 101 AND balance >= 50;\n-- Verify rowcount == 1 in app code (otherwise ROLLBACK)\nUPDATE accounts SET balance = balance + 50 WHERE id = 202;\nCOMMIT;")
-    add_p(doc, "When users spend seconds thinking on a checkout screen, never hold a database lock! Use optimistic concurrency control with a version column instead:")
+    add_p(doc, "What if a user spends 30 seconds thinking on a shopping checkout page before clicking Buy? Holding a pessimistic lock (locking the row upfront before editing so others must wait) during human think-time would stall other shoppers. Instead, use optimistic concurrency control (assuming conflicts are rare, letting everyone edit freely without locks, and checking a version column at save time to catch stale edits):")
     add_code(doc, "# optimistic_update.py: lock-free version check\ndef buy_item(cursor, item_id, expected_version):\n    cursor.execute(\n        \"UPDATE inventory SET stock = stock - 1, version = version + 1 \"\n        \"WHERE id = %s AND version = %s AND stock > 0\",\n        (item_id, expected_version),\n    )\n    if cursor.rowcount == 0:\n        raise RuntimeError(\"Conflict or out of stock: reload and retry\")")
+    add_p(doc, "Line by line: expected_version works like a freshness seal. If another shopper bought the item a millisecond earlier and bumped version from 3 to 4, our WHERE version = 3 condition matches zero rows (rowcount == 0), so our code politely reloads fresh data and retries instead of silently overwriting their purchase.")
     add_fig(doc, PNG_DIR / "d7_optimistic_loop.png", "Diagram 7: Optimistic concurrency check-and-retry loop.", "Read steps 1 → 4 left to right. A conflict returns 0 updated rows, triggering a clean reload and retry.")
-    add_p(doc, "Wrap SERIALIZABLE transactions in a bounded retry loop (e.g., 3 tries with jitter) catching SQLSTATE 40001 (serialization_failure) and 40P01 (deadlock_detected). Always test concurrency with two parallel threads hitting the same row at the exact same millisecond—single-thread tests hide race bugs!", bold_lead="Error handling & testing rule: ")
+    add_p(doc, "Always wrap SERIALIZABLE and optimistic transactions inside a bounded retry loop (trying again up to 3 times with short random delays) whenever PostgreSQL raises SQLSTATE 40001 (serialization_failure—meaning two overlapping transactions clashed in a way that cannot run serially) or 40P01 (deadlock_detected—meaning the deadlock detector aborted one victim). And remember: a single-threaded test can never catch race conditions! Always spawn two parallel threads hitting the exact same test row at the exact same millisecond.", bold_lead="Error handling & testing rule: ")
 
     # ---- SECTION 6 ----
     add_h2(doc, "6. 3 AM Failures & Beginner Mistakes")
+    add_p(doc, "Most real-world database outages tied to transactions fall into five repeatable patterns. Bookmark this playbook table—it pairs each 3 AM symptom directly with its root cause and fastest safe fix:")
     add_table(doc, ["Symptom / Mistake", "Why It Breaks", "Fast Recovery / Better Habit"], [
         ["API hangs with 504 timeouts", "Transaction holds row lock during slow Stripe/email HTTP call", "Kill blocking PID; move HTTP calls outside BEGIN...COMMIT"],
         ["Frequent deadlock_detected (40P01)", "Two code paths lock rows A & B in opposite orders", "Always sort IDs (ORDER BY id FOR UPDATE) + retry loop"],
@@ -439,16 +446,19 @@ def build_docx():
 
     # ---- SECTION 7 ----
     add_h2(doc, "7. When to Use, Trade-offs & Close Relatives")
+    add_p(doc, "Stricter isolation is not free: it costs extra dependency tracking and occasional retry loops when busy rows collide. A good system designer matches isolation strictness directly to the real cost of a mistake—blogs and click counters happily run on fast Read Committed, whereas bank ledgers and gift-card redemptions pay the small retry cost of Serializable (SSI). Similarly, use optimistic versioning when clashes are rare, and pessimistic FOR UPDATE locking when hundreds of shoppers fight over one hot flash-sale item.")
     add_fig(doc, PNG_DIR / "d8_decision_tree.png", "Diagram 8: Picking isolation level and locking strategy by risk and contention.", "Top row picks isolation level by risk; bottom row picks optimistic vs. pessimistic locking by clash frequency.")
+    add_p(doc, "In system design interviews, candidates often confuse single-database ACID with related multi-service patterns. Keep these four close relatives cleanly separated:")
     add_table(doc, ["Close Relative", "How It Differs from Single-DB ACID"], [
-        ["BASE (NoSQL)", "Trades strict immediate consistency for higher availability & eventual consistency"],
-        ["2-Phase Commit (2PC)", "Coordinates commits across multiple separate databases—much slower & fragile"],
-        ["Saga Pattern", "Replaces cross-service locks with local ACID transactions + compensating undo steps"],
-        ["Idempotency Keys", "Prevents a retried HTTP request from running the same transaction twice"],
-    ], [2.4, 6.8])
+        ["BASE (Basically Available, Soft state, Eventual consistency)", "Used by distributed NoSQL stores that prioritize staying online over strict immediate consistency"],
+        ["2-Phase Commit (2PC)", "Coordinates one atomic commit across multiple separate databases—much slower and fragile on network failure"],
+        ["Saga Pattern", "Replaces cross-service locks with a chain of local ACID transactions plus compensating undo steps if a later step fails"],
+        ["Idempotency Keys", "Unique request tokens that stop a retried HTTP call (like tapping Pay twice on bad Wi-Fi) from running the same transaction twice"],
+    ], [2.7, 6.5])
 
     # ---- SECTION 8 ----
     add_h2(doc, "8. Interview Q&A & Quick Recall")
+    add_p(doc, "A strong interview answer follows a simple formula: name the exact anomaly, sketch a tiny 2-transaction timeline (T1 vs. T2), give the fix, and state the trade-off. Test yourself on this classic trap first before peeking at the table below:")
     add_callout(doc, "Pause & Guess (Classic Interview Trap):", "Under PostgreSQL REPEATABLE READ, Alice and Bob are both on call (count = 2). Alice runs TX1 marking herself off call; Bob runs TX2 marking himself off call at the same moment. Both succeed! What anomaly is this, and why didn't REPEATABLE READ stop it?", bg="FEF3C7", bar="D97706", label_rgb=AMBER)
     add_table(doc, ["Question", "Crisp Interview Answer"], [
         ["Answer to Pause & Guess above", "Write skew! Both read count=2 from the same snapshot and updated DIFFERENT rows. Fix: SERIALIZABLE (SSI) or lock a shared shift row."],
