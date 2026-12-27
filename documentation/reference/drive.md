@@ -944,6 +944,11 @@ Folder for Backend Execution Patterns. Holds the notes of this topic.
 
 Slide decks for the note Backend Execution Patterns. Revise the note as slides.
 
+| File | Purpose | Use case |
+|---|---|---|
+| `0.1 Processes, Threads & CPU Time Competition (Kernel Scheduling) — Master Storyboard.gslides` | Slide deck: Processes, Threads & CPU Time Competition (Kernel Scheduling) — Master Storyboard | Revise one section |
+| `0.10 Backend Idempotency (Retries, Keys & Safe Execution) — Master Storyboard.gslides` | Slide deck: Backend Idempotency (Retries, Keys & Safe Execution) — Master Storyboard | Revise one section |
+
 ## `The Notebook/2. HLD/`
 
 Folder for HLD. Holds the notes of this topic.
