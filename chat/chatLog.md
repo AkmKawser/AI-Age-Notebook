@@ -5381,3 +5381,10 @@ This file records the chronological session log of all user requests, architectu
   2. Relocated `02_osi_model_hook.png` (`L7 -> L1` technical stack) to **Section 2** right before the Rule 138 Glossary (where readers understand the layers). Verified **zero back-to-back diagrams** across all **13 figures**.
   3. Rebuilt `.docx` (`4,706 KB`) and updated Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` **in-place**.
   4. Permanently updated **Rule 145** & **Agent 05** across `rules/universal_rules.md`, `AGENTS.md`, `documentation/note-gold-standard.md`, `multi_agent/agents/03_content_writer.md`, and `multi_agent/agents/05_rules_auditor.md` to mandate Intro-First in Section 1 and audit `Figure 1` labels against preceding text.
+
+## 2026-12-28 23:19 — Rule 149 Added via Multi-Agent Mode (`3-Tier Web & Engineering Blog Research Policy`)
+- **User Decision:** Approved adding the **3-Tier Web & Engineering Blog Research Policy** to `Agent 02` and governance files in **Multi-Agent Mode** (`multi_agent/`).
+- **Subagents Executed in Parallel:**
+  1. **Rule 149 Policy Author (`Agent 02`):** Added Rule 149 across `rules/universal_rules.md`, `AGENTS.md`, `multi_agent/agents/02_research_source.md`, and `multi_agent/agents/05_rules_auditor.md` (Tier 1 Primary Truth, Tier 2 trusted company engineering blogs & top educator/architecture sites with cross-check + `Agent Research (External)` provenance, Tier 3 SEO spam blocked as sole source).
+  2. **Rules Gate Verifier (`Agent 05`):** Audited rule-number references across `engine/scripts/` and `rules/`, updated `REVIEWED_UP_TO = 149` in `engine/scripts/watch_rules_gate.py`.
+- **Verification:** Polished Rule 149 inline comment in `watch_rules_gate.py` and pushed all changes cleanly to `origin/main`.
