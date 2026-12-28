@@ -95,8 +95,8 @@ class WatcherControlApp:
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
         self.root.title("AI-Age-Notebook · Watcher Control Panel")
-        self.root.geometry("690x560")
-        self.root.minsize(640, 500)
+        self.root.geometry("720x700")
+        self.root.minsize(640, 660)
         self.root.configure(bg="#F8FAFC")
 
         self.running: dict[str, list[int]] = {}
