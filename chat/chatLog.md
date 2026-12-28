@@ -5452,3 +5452,7 @@ This file records the chronological session log of all user requests, architectu
   - Reverted all `15` awkward pasted-on prefixes in `osi_source_only_spec.json`.
   - Inserted **`7` genuine Rule 37 unpacking paragraphs** across Sections 1–7 (100% pure `SOURCE_ONLY`, **`23`** total Bold-Teal `#0F766E` connectors: bridge visibility, nesting-doll decoupling, protocol ossification, why `SYN` stops at L5, cross-language serialization, why L7 proxies are slower, and TCP/IP numbering collision).
   - Rebuilt `.docx` (`3,518 KB`) and updated Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` **in-place** (`8` sections, `10/10` figures OK, `0` issues).
+
+## 2026-12-29 04:53 — Upgraded Rule 37: Keep Instructor's Explanation + Frequent Plain-English Unpacking (`≥ 15–20+` Per Note)
+- **User Mandate:** Instructors often explain hard concepts in dense technical terms — **keep the instructor's own faithful explanation** (yellow `[Source: ...]`), **AND frequently unpack what you understood from it right beside it** using Bold-Teal `#0F766E` bridge phrases (`That is,`, `In other words,`, `By this I mean,`, `Simply put,`, `For example,`, `As a result,`, `Because of this,`, `In contrast,`) — **required even in `SOURCE_ONLY` mode**, never decorative prefixes!
+- **Updated:** `rules/universal_rules.md` (`### Rule 37`), `AGENTS.md`, `documentation/note-gold-standard.md`, `multi_agent/agents/03_content_writer.md`, and `05_rules_auditor.md`.
