@@ -1,7 +1,7 @@
 # Note Writing Gold Standard (9-Section Story Format + Pro C4-Plus)
 
 Approved by the user on **2026-12-27** based on `0.13 ACID Transactions, Concurrency Control & Isolation Levels`, and upgraded on **2026-12-28** with **`0.2 OSI Model (Backend Engineer's View of the 7 Layers)`** (`1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg`, `48`-slide deck `1oUd5BwMVGxwXm7Qyto8D_d77rpB0QBwtIkXKgTVLIzQ`) as the **Official Zero-to-Senior Gold Standard Sample Note** (Rules 138–147: `8,698` words, `62` Rule 138 rows, `27` yellow `#FEF08A` `[Source: ...]` tags, Nano Banana illustrated analogies, adapted 4K source visuals, recreated Slides animations + direct `#slide=id.<OBJECT_ID>` deep links).
-> **OFFICIAL STANDARD (2026-12-27):** The **9-Section Story Format** below permanently replaces the older 22- and 24-section templates across every note and subject. Every note pairs with **ONE Master Storyboard Google Slides deck** (see [`slide-gold-standard.md`](slide-gold-standard.md)).
+> **OFFICIAL STANDARD (2026-12-29 — Rule 151):** The **8-Section Story Format** (`Interview Q&A` retired; `7. When to Use, Trade-offs & Close Relatives` kept; `8. References` renumbered) with **`11.5 pt` body prose (`1.28` spacing)**, **Option A color-coded `20 pt` centered `Heading 2` banners**, and **Large-Font `960 px` `100%` Zoom 4K diagrams** is the active standard across every note and subject. Every note pairs with **ONE Master Storyboard Google Slides deck** (see [`slide-gold-standard.md`](slide-gold-standard.md)).
 
 ---
 

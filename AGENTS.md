@@ -186,6 +186,14 @@ Before writing a note, look up the topic on the `Source Links` tab and read the 
 - **Never wait for the user to ask for an intuitive diagram!** Even when a raw source has no figure, scan **every prose paragraph** for the **5 Visual Triggers**: (1) **multi-layer stack**, (2) **end-to-end user action** (*"after you tap Send..."*), (3) **side-by-side comparison** (*X vs. Y*), (4) **decision / trade-off**, or (5) **data transformation / wrapping**.
 - Automatically place a crisp **4K conceptual diagram** directly below any triggered key paragraph (with Rule 148 `What Figure N Teaches:` walkthrough and **zero back-to-back diagrams**). **Agent 05** audits for missed visual triggers and fails core stack/journey paragraphs left prose-only.
 
+## Rule 151 — Official 8-Section Standard, `11.5 pt` Typography, Option A `20 pt` Headings & `960 px` Diagrams (Mandatory, added 2026-12-29)
+
+- **8-Section Order:** `1. Hook & Takeaway` → `2. Mental Model & Basics` → `3. Step-by-Step Buildup` → `4. Parts & Mechanics` → `5. Real-World Scenario & Code` → `6. 3 AM Failures` → `7. When to Use, Trade-offs & Close Relatives` *(kept!)* → `8. References` *(**`Interview Q&A` retired**).*
+- **Mandatory Topic Sentence (Line 1 of Sec 1):** Always open with a plain-English Topic Sentence summarizing the entire note — **even in `SOURCE_ONLY` mode when the source lacks one**.
+- **Typography (`universal_note_builder.py`):** Title `21 pt` · Body **`11.5 pt`** (`1.28` spacing) · Callouts `10.5 pt` · Tables/Code `10 pt` · **All 8 H2 titles `20 pt` bold centered** with **Option A soft color-coded banner + `3 pt` left/bottom accent** (native `Heading 2` preserves sidebar outline!).
+- **Diagrams:** **`960 px` logical `viewBox × 4` (~`3,800 px` 4K)** with **`12–15 px` bold labels** for 1:1 readability at `100%` zoom (plus `SOURCE_ONLY` pixel-leak audit inside PNGs).
+- **Master Sheet:** Teal **`P:W` Source Switcher** inside `1. Fundamentals`, `2. HLD`, `4. Projects` (`Col P` dropdown → `_NoteSourcesDB`), with **Row 1 + Columns `A` & `B` frozen**.
+
 ## Single `README.md` Policy (Rule 10 — Mandatory Across All Projects)
 
 - There MUST be **exactly ONE `README.md`** in the entire repository — at the repository root (`README.md`).

@@ -5432,3 +5432,9 @@ This file records the chronological session log of all user requests, architectu
 - **User Choice:** **Option A — Soft Color-Coded Banner Bar + `3 pt` colored left/bottom accent** keeping native `Heading 2` for clickable Google Docs left sidebar outline.
 - **Palette:** `1` Teal (`#F0FDFA/#0D9488`), `2` Indigo (`#EEF2FF/#4F46E5`), `3` Blue (`#EFF6FF/#2563EB`), `4` Purple (`#F5F3FF/#7C3AED`), `5` Emerald (`#ECFDF5/#059669`), `6` Rose (`#FEF2F2/#DC2626`), `7` Amber (`#FFFBEB/#D97706`), `8` Slate (`#F1F5F9/#475569`).
 - **Live Update:** Rebuilt & updated `0.2 OSI Model` (`1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg`, `3,517 KB`) **in-place**.
+
+## 2026-12-29 04:42 — Locked Rule 151 (Official 8-Section Standard, `11.5 pt` Typography, Option A `20 pt` Headings & `960 px` Diagrams)
+- **User Mandate:** Make all finalized visual/structural updates from `0.2 OSI Model` a permanent universal rule for every future note.
+- **Updated:**
+  - `rules/universal_rules.md` — added **`### Rule 151`** covering: 8-Section Order (`Interview Q&A` retired, `7. Trade-offs` kept, `8. References`), Mandatory Topic Sentence at Line 1 of Sec 1 (even in `SOURCE_ONLY`), `11.5 pt` body / `1.28` spacing / `10 pt` tables & code / `21 pt` title, Option A color-coded `20 pt` centered native `Heading 2` banners, `960 px × 4` Large-Font `100%` Zoom 4K diagrams (plus `SOURCE_ONLY` PNG pixel audit), and Teal `P:W` Source Switcher + Frozen Row 1 / Cols A & B.
+  - Synced `AGENTS.md`, `documentation/note-gold-standard.md`, and `engine/scripts/watch_rules_gate.py` (`REVIEWED_UP_TO = 151`).

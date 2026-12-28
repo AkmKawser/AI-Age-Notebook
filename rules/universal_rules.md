@@ -2025,3 +2025,25 @@ _Dedicated standard for all animated Google Slides presentations across every su
 - **Mandatory Execution:**
   - Whenever a key prose paragraph triggers any pattern above (and lacks a nearby matching visual), **Agent 03** flags an explicit `diagram_brief` right below that paragraph, and **Agent 04** generates a crisp **4K lossless diagram** (Pro C4-Plus / Rule 147 3-Tier pipeline) paired with **`What Figure N Teaches:`** (Rule 148) and **zero back-to-back diagrams**.
   - **Agent 05 Audit Gate:** Actively scan prose for **missed high-value visual triggers** — return **`FAIL`** if a core multi-layer stack or end-to-end user journey paragraph is left diagram-less!
+
+---
+
+### Rule 151: Official 8-Section Standard, `11.5 pt` Landscape Typography, Option A `20 pt` Color-Coded Headings & `960 px` Large-Font Diagrams (Category C/D/E, added 2026-12-29)
+
+- **Why (User Mandate on `0.2 OSI Model`):** Consolidates the finalized, approved visual & structural standard from `0.2 OSI Model` (`1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg`) so **every future note** matches it identically from the very first draft.
+- **Mandatory Standard (All New & Upgraded Notes — `engine/scripts/universal_note_builder.py`):**
+  1. **Canonical 8-Section Order (`Interview Q&A & Quick Recall` permanently retired):**
+     - `1. The Hook & Quick Takeaway` · `2. The Mental Model & Basics` · `3. Step-by-Step Buildup (Zero to Scale)` · `4. The Parts & How It Works Inside` · `5. Real-World Scenario & Code` · `6. 3 AM Failures & Beginner Mistakes` · `7. When to Use, Trade-offs & Close Relatives` *(kept!)* · `8. References` *(renumbered from `9. References`; `[1]` only in `SOURCE_ONLY` mode)*.
+  2. **Mandatory Opening Plain-English Topic Sentence (Line 1 of Section 1):**
+     - Always open Section 1 with a crisp plain-English **Topic Sentence** stating what the entire note covers — **required even in `SOURCE_ONLY` mode when the user's source lacks one**.
+  3. **Approved Landscape Typography (`11" × 8.5"` US Letter, `0.65"` margins, `100%` Google Docs zoom):**
+     - Title Banner **`21.0 pt`** (Tagline `11.0 pt`) · Body Prose **`11.5 pt`** (`1.28` line spacing, `6.5 pt` space after) · Callouts **`10.5 pt`** (`1.25` line spacing) · Tables **`10.2 pt` header / `10.0 pt` body** (`1.20` line spacing) · Code (`Consolas`) **`10.0 pt`** · Steps **`10.6 pt`** · Captions **`9.4 pt`** · Math **`12.0 pt`**.
+  4. **Option A Color-Coded `20 pt` Centered Section Headings (Native `Heading 2`):**
+     - Style all 8 main section titles at **`20.0 pt` bold, center-aligned**, keeping native **`Heading 2`** so the clickable Google Docs left sidebar Document Outline stays intact — with soft pastel paragraph shading + **`3 pt` left & bottom accent border**:
+       - `1` Teal (`#F0FDFA` / `#0D9488`) · `2` Indigo (`#EEF2FF` / `#4F46E5`) · `3` Blue (`#EFF6FF` / `#2563EB`) · `4` Purple (`#F5F3FF` / `#7C3AED`) · `5` Emerald (`#ECFDF5` / `#059669`) · `6` Rose (`#FEF2F2` / `#DC2626`) · `7` Amber (`#FFFBEB` / `#D97706`) · `8` Slate (`#F1F5F9` / `#475569`).
+  5. **Large-Font `960 px` `100%` Zoom 4K Diagrams (Zero Micro-Text):**
+     - Design every vector diagram on a **`960 px` logical `viewBox`** rendered at `device_scale_factor=4` (`~3,800 px` wide lossless 4K PNG, tightly auto-cropped, embedded at **`9.7 in`** printable width) with **`12–15 px` bold body labels** (`14–16 px` card titles, `20 px` banner) so `1 px ≈ 1 px` on screen at `100%` zoom — zero micro-text, zero wasted empty whitespace.
+     - Pair every diagram with **`What Figure N Teaches:`** (Rule 148) and **zero back-to-back diagrams**. In **`SOURCE_ONLY`** mode, audit **embedded PNG pixels** alongside text for zero external leaks!
+  6. **Master Sheet Source Tracking & Freeze Layout:**
+     - Embed the **Teal `P:W` Source Switcher** directly inside `1. Fundamentals`, `2. HLD`, and `4. Projects` (`Col P` `Ref # ▼` dropdown `1..N` switching `Q:W` live from `_NoteSourcesDB`), with **Row 1 + Columns `A` & `B` frozen** (`frozenRowCount = 1, frozenColumnCount = 2`).
+- **Enforcement:** Implemented in `engine/scripts/universal_note_builder.py` and audited by **Agent 05 (`rules-auditor`)**.
