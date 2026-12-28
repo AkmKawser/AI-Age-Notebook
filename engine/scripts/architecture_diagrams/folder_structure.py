@@ -35,7 +35,7 @@ t(40, 52, "Local project folder", 21, "start", 700)
 t(1560, 52, "Notes and slides stay on Google Drive.", 14, "end", color="#555555")
 s.append(icon("layers", 800, 82, 0.8))
 t(800, 140, "AI-Age-Notebook/", 20, weight=700)
-t(800, 164, "README.md   AGENTS.md   CLAUDE.md   LICENSE   .gitignore", 14, color="#444444")
+t(800, 164, "README.md   AGENTS.md   CLAUDE.md   LICENSE", 14, color="#444444")
 xs = [40, 426, 812, 1198]
 line([(800, 180), (800, 582)])
 line([(xs[0] + 180, 196), (xs[3] + 180, 196)])
@@ -59,8 +59,8 @@ card(xs[0], 608, R, "document", "rules/", "what every agent follows", [
     ("universal_rules.md", ""), ("rules-system_design.md", "")])
 card(xs[1], 608, B, "app", "architecture/", "how the project is built", [
     ("architecture.md", ""), ("folderstructure.md", ""), ("diagram_style_guide.md", ""), ("filenaming.md", ""), ("architecture image/  (these pictures)", "")])
-card(xs[3], 608, "#555555", "layers", "Archived/", "old things, kept, not used", [
-    ("old notes and pictures", ""), ("Database Management System", "")])
+card(xs[3], 608, "#0F766E", "layers", "multi_agent/", "6-agent specialist pipeline", [
+    ("agents/  (01..06 roles)", ""), ("config.json  (Neon High pins)", ""), ("schemas/handoff_contract.md", ""), ("Archived/  (legacy backups)", "")])
 
 card(xs[2], 608, G, "document", "documentation/", "explanations", [
     ("scripts/SCRIPTS.md", ""), ("      what each script does", "")])

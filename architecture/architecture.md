@@ -10,12 +10,21 @@
 
 | Agent | File | Assigned Model | Write Tools | Web | Responsibility |
 |---|---|---|---|---|---|
-| **01 · Orchestrator** | `multi_agent/agents/01_orchestrator.md` | `inherit` | Yes | No | HITL check (Rule 139), stage routing (`02 → 06`), retry loops (`max 2`), final report |
-| **02 · Research & Source** | `multi_agent/agents/02_research_source.md` | `inherit` | No | Yes | Stream-extract lectures, verify RFCs/docs, supply `source_tag` (Rule 141) & Prerequisite / Concept-Placement Plan |
-| **03 · Content Writer** | `multi_agent/agents/03_content_writer.md` | **`Gemini Neon (High)`** | Yes | No | Author **Inverted Pyramid + `TEEL`** 9-Section notes, 1-term-per-row Rule 138 glossaries, Rule 141 tags, newline Rule 64 markers & runnable Section 5 code/CLI |
-| **04 · Visual & Deck Builder** | `multi_agent/agents/04_visual_deck_builder.md` | **`Gemini Neon (High)`** | Yes | No | Render 4K PNGs, moving frames, comics, **Diagram-First** `.docx` (`#FEF08A` Rule 141 highlights & real `*italic*`), `30-Slide` `.pptx` |
-| **05 · Rules Gate & Auditor** | `multi_agent/agents/05_rules_auditor.md` | **`Gemini Neon (High)`** | No | No | Independent `watch_rules_gate.py`, strict **Cold-Read Fresher Audit**, **Intro/`TEEL`/no-forward-reference check**, Rule 138/140/141/64 & visual QA |
-| **06 · Cloud Publisher & Sheet Manager** | `multi_agent/agents/06_cloud_publisher.md` | `inherit` | Yes | No | Bare PowerShell Drive/Sheets, in-place updates, `403` backoff, `PASTE_FORMAT`, `/present` Slides links (Col `D`), PNG Sheet QA, `.trash` safety |
+| **01 · Orchestrator** | `multi_agent/agents/01_orchestrator.md` | `inherit` | Yes | No | HITL check (Rule 139), reads `sheet_memory.md`, stage routing (`02 → 06`), retry loops (`max 2`), final report |
+| **02 · Research & Source** | `multi_agent/agents/02_research_source.md` | `inherit` | No | Yes | Stream-extract lectures/PDFs, build **near-100% `concept_checklist`** (Rule 142), extract **`source_images`** (Rule 143), verify RFCs/docs, supply `source_tag` (Rule 141) & Prerequisite Plan |
+| **03 · Content Writer** | `multi_agent/agents/03_content_writer.md` | **`Gemini Neon (High)`** | Yes | No | Author **Inverted Pyramid + `TEEL`** 9-Section notes covering **95–100%** of `concept_checklist`, 1-term-per-row Rule 138 glossaries, Rule 141 tags, newline Rule 64 markers & runnable Section 5 code/CLI |
+| **04 · Visual & Deck Builder** | `multi_agent/agents/04_visual_deck_builder.md` | **`Gemini Neon (High)`** | Yes | No | **Adapt & redraw `source_images` (Rule 143)** into 4K (`5×`) Pro C4-Plus PNGs, 8 moving frames, comics, **Diagram-First** `.docx` (`#FEF08A` Rule 141 highlights & real `*italic*`), `30-Slide` Zero-GIF `.pptx` |
+| **05 · Rules Gate & Auditor** | `multi_agent/agents/05_rules_auditor.md` | **`Gemini Neon (High)`** | No | No | Independent `watch_rules_gate.py`, strict **Cold-Read Fresher Audit**, **Concept-Level Coverage Audit (`FAIL < 90%`, Rule 142)**, **Source Visual Adaptation Check (Rule 143)**, Rule 138/140/141/64 & visual QA |
+| **06 · Cloud Publisher & Sheet Manager** | `multi_agent/agents/06_cloud_publisher.md` | `inherit` | Yes | No | Bare PowerShell Drive/Sheets, in-place updates, `403` backoff, `PASTE_FORMAT`, `/present` Slides links (Col `D`), `Note Sources` tab (`A:J` + `L4:R19`), Drive-API `audit_master_sheet.py`, `0` local `.pptx`, `.trash` safety |
+
+### Cloud Master Sheet & Source Attribution Schema (Updated 2026-12-28)
+
+- **Outline Tabs (`1. Fundamentals`, `2. HLD`, `4. Projects` — Columns `A:N`):**
+  - `A` Sub-Topic · `B` Sub-Sub-Topic · `C` Backend Pillar(s) · **`D` Slides Link (`/present`)** · **`E` Related Source** · **`F` Source Coverage %** *(live `TEXTJOIN`/`FILTER` from `Note Sources`)* · **`G` Note Type** *(dropdown; no `Overview`)* · **`H` Status** *(dropdown)* · `I` Added On · **`J` System Design?** *(dropdown)* · **`K` Standards Sync** *(dropdown)* · `L–N` External Resources.
+- **`Note Sources` Tab (`A:J` Registry + `L4:R19` Per-Course Summary Panel):**
+  - `A` Tab · `B` Note Title · `C` Ref # · `D` Source Name · **`E` Source Type** *(4-option dropdown: `Course (User Provided)` / `PDF (User Provided)` / `URL (User Provided)` / `Agent Research (External)`)* · **`F` Source URL** *(native clickable `link.uri` — Drive `.md`/PDF links for user sources)* · `G` Section / Chapter · **`H` Coverage %** *(Note Share %)* · `I` What Was Used · **`J` Course % (Concept)** *(Rule 142 real technical-concept coverage, target `95–100%`)*.
+  - **`L4:R19` Summary Panel:** Per-source notes count, units used, `Avg .txt Used %`, and live KPI strip (`L2`).
+- **Permanent Sheet Health Gate:** Every Sheet mutation runs `gdrive readonly export <ID> <tmp.xlsx> --format xlsx; python engine/scripts/audit_master_sheet.py --xlsx <tmp.xlsx>` (Drive-API read bypasses the `300/min` Sheets quota) and must return `0 issues found`.
 
 > **Source Attribution**: Derived from `rules/universal_rules.md` (Universal Rules and canonical folder structure), `engine/` computational core, and the repository layout of `0.FUNDAMENTALS/`, `1.LLD/`, and `2.HLD/`.
 
