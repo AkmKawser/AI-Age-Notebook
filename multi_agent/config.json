@@ -1,0 +1,20 @@
+{
+  "architecture": "multi-agent-v1",
+  "branch": "multi-agent",
+  "single_agent_branch": "main",
+  "hitl_required_before_batch": true,
+  "max_audit_retries": 2,
+  "cloud_targets": {
+    "master_sheet_id": "1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0",
+    "trash_quarantine_folder_id": "1GmS_PTv9_7HL0xYuA7ixZzkXg3-DLcbj",
+    "fundamentals_folder_id": "1U_sScWwjWa72M5EMReHfT73NNUCo-GNx"
+  },
+  "agents": [
+    { "id": "orchestrator",         "role": "Orchestrator & Cloud Publisher", "write_tools": true,  "web": false, "prompt": "multi_agent/agents/01_orchestrator.md" },
+    { "id": "research-source",      "role": "Research & Source Specialist",   "write_tools": false, "web": true,  "prompt": "multi_agent/agents/02_research_source.md" },
+    { "id": "content-writer",       "role": "Content Writer Specialist",      "write_tools": true,  "web": false, "prompt": "multi_agent/agents/03_content_writer.md" },
+    { "id": "visual-deck-builder",  "role": "Visual & Deck Builder",          "write_tools": true,  "web": false, "prompt": "multi_agent/agents/04_visual_deck_builder.md" },
+    { "id": "rules-auditor",        "role": "Rules Gate & Clarity Auditor",   "write_tools": false, "web": false, "prompt": "multi_agent/agents/05_rules_auditor.md" }
+  ],
+  "mandatory_rules": [85, 105, 110, 113, 116, 125, 129, 135, 136, 137, 138, 139]
+}
