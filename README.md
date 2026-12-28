@@ -31,7 +31,7 @@ flowchart TB
     PUB -->|"publish_report.json"| ORCH
 ```
 
-See [`multi_agent/README.md`](multi_agent/README.md), [`multi_agent/config.json`](multi_agent/config.json), and [`multi_agent/schemas/handoff_contract.md`](multi_agent/schemas/handoff_contract.md).
+See [`multi_agent/MULTI_AGENT_GUIDE.md`](multi_agent/MULTI_AGENT_GUIDE.md), [`multi_agent/config.json`](multi_agent/config.json), and [`multi_agent/schemas/handoff_contract.md`](multi_agent/schemas/handoff_contract.md).
 
 ### Sub-Agent Model & Task Assignment
 

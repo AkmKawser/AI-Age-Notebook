@@ -140,6 +140,12 @@ Before writing a note, look up the topic on the `Source Links` tab and read the 
 - **Adapt / modify / redraw** those source visuals into our clean **Pro C4-Plus 4K** diagrams and Master Storyboard animations (crediting the source with `Image credit:` / yellow-highlighted `[Source: ...]` per Rules 129 & 141; keep raw copyrighted course/book screenshots out of the public Git repo).
 - Enforced across **Agent 02** (`source_images` extraction), **Agent 04** (Pro C4-Plus visual adaptation), and **Agent 05** (audit check that source visuals were not skipped).
 
+## Single `README.md` Policy (Rule 10 — Mandatory Across All Projects)
+
+- There MUST be **exactly ONE `README.md`** in the entire repository — at the repository root (`README.md`).
+- **NEVER** create a second `README.md` (any casing) inside any subfolder (`multi_agent/`, `engine/`, `documentation/`, `topics/`, etc.). Name subfolder guides after their topic instead (e.g., `MULTI_AGENT_GUIDE.md`, `PRO_C4_GUIDE.md`, `SCRIPTS_CATALOG.md`).
+- Applies across **all projects** and is loaded by both **Claude Code** (`CLAUDE.md` → `@AGENTS.md`) and **Google Antigravity**.
+
 ## Source links: they live in the Master Index
 
 After the user has answered, save the link at once in the table on the `Source Links` tab of the Master Index (its own tab, not the outline tab).
