@@ -2034,9 +2034,10 @@ _Dedicated standard for all animated Google Slides presentations across every su
 - **Mandatory Standard (All New & Upgraded Notes — `engine/scripts/universal_note_builder.py`):**
   1. **Canonical 8-Section Order (`Interview Q&A & Quick Recall` permanently retired):**
      - `1. The Hook & Quick Takeaway` · `2. The Mental Model & Basics` · `3. Step-by-Step Buildup (Zero to Scale)` · `4. The Parts & How It Works Inside` · `5. Real-World Scenario & Code` · `6. 3 AM Failures & Beginner Mistakes` · `7. When to Use, Trade-offs & Close Relatives` *(kept!)* · `8. References` *(renumbered from `9. References`; `[1]` only in `SOURCE_ONLY` mode)*.
-  2. **Mandatory Highlighted `Topic Sentence` Box + Separate `Full-Note Summary` Box (Section 1 — Updated 2026-12-29):**
-     - Open Section 1 with a distinct **`topic_sentence` Sky-Blue box (`#E0F2FE` fill, `#0284C7` bar, `📌 TOPIC SENTENCE (IN ONE LINE):`)** stating what the entire note covers — **required even in `SOURCE_ONLY` mode when the user's source lacks one**.
-     - Follow with a separate **`note_summary` Soft-Indigo box (`#EEF2FF` fill, `#4F46E5` bar, `🧭 FULL-NOTE SUMMARY:`)** summarizing the entire note end-to-end in 3–4 short, crisp lines so readers grasp the big picture before diving in.
+  2. **Mandatory Highlighted `Topic Sentence` Box + `Full-Note Summary` Table (Section 1 — Updated 2026-12-29):**
+     - Open Section 1 with a distinct **`topic_summary_card` (`universal_note_builder.py`)**:
+       - Top: Sky-Blue **`Topic Sentence` box (`#E0F2FE` fill, `#0284C7` borders, `13.0 pt` centered)** stating what the entire note covers — **required even in `SOURCE_ONLY` mode when the user's source lacks one**.
+       - Bottom: **Full-Note Summary ALWAYS formatted as a structured table** (`summary_rows`: **`Stage / Part | What You Will Learn (Plain English)`**, `#4F46E5` Indigo header banner, `#E0E7FF` subheaders, zebra `#FFFFFF` / `#EEF2FF` rows, `10.5 pt` readable text, `#C7D2FE` borders — **zero unexplained jargon**, every domain term defined inline in Blue `#1D4ED8` brackets!). Never write the Full-Note Summary as stacked plain lines or a prose paragraph.
   3. **Approved Landscape Typography (`11" × 8.5"` US Letter, `0.65"` margins, `100%` Google Docs zoom):**
      - Title Banner **`21.0 pt`** (Tagline `11.0 pt`) · Body Prose **`11.5 pt`** (`1.28` line spacing, `6.5 pt` space after) · Callouts **`10.5 pt`** (`1.25` line spacing) · Tables **`10.2 pt` header / `10.0 pt` body** (`1.20` line spacing) · Code (`Consolas`) **`10.0 pt`** · Steps **`10.6 pt`** · Captions **`9.4 pt`** · Math **`12.0 pt`**.
   4. **Option A Color-Coded `20 pt` Centered Section Headings (Native `Heading 2`):**
