@@ -117,7 +117,7 @@ def _add_defs_and_seq(p, chunk, size, base_color):
         _add_italic_and_seq(p, chunk[idx:], size, base_color)
 
 
-def add_rich(p, text: str, size=11.0, base_color=BODY):
+def add_rich(p, text: str, size=11.5, base_color=BODY):
     clean = NEWLINE_SEQ_RE.sub(r"\1\n\2", _strip_md(text))
     idx = 0
     for m in SRC_RE.finditer(clean):
@@ -144,8 +144,8 @@ def render_block(doc: Document, block: dict):
     elif btype == "prose":
         p = doc.add_paragraph(); p.paragraph_format.space_after = Pt(6.5); p.paragraph_format.line_spacing = 1.28
         if block.get("bold_lead"):
-            lr = p.add_run(block["bold_lead"]); lr.font.name = "Calibri"; lr.font.size = Pt(11.0); lr.font.bold = True; lr.font.color.rgb = INDIGO
-        add_rich(p, block.get("text", ""), size=11.0, base_color=BODY)
+            lr = p.add_run(block["bold_lead"]); lr.font.name = "Calibri"; lr.font.size = Pt(11.5); lr.font.bold = True; lr.font.color.rgb = INDIGO
+        add_rich(p, block.get("text", ""), size=11.5, base_color=BODY)
 
     elif btype == "callout":
         bg, bar, lbl_rgb = CALLOUT_STYLES.get(block.get("kind", "reference"), ("EEF2FF", "3730A3", INDIGO))
