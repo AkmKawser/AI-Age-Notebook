@@ -45,7 +45,7 @@ card(1244, 110, P, "app", "4. Slides", "Zero-GIF animated decks", "universal_ope
 for a, b in [(344, 444), (744, 844), (1144, 1244)]:
     path([(a, 225), (b, 225)])
 # row 2
-card(1244, 410, G, "ok", "5. Checking", "Must pass before publishing", "audit_source_completeness.py, audit_master_sheet.py", "Checking", w=312)
+card(1244, 410, G, "ok", "5. Checking", "Must pass before publishing", "audit_source_completeness, audit_master_sheet", "Checking", w=312)
 card(844, 410, O, "layers", "6. Publishing", "Puts a note into Google Docs", "publish_*.py, setup_*.py", "Publishing to Google")
 card(444, 410, O, "document", "7. Editing docs, Drive", "Fixes and reorders old docs", "update_*.py, fix_*.py", "Editing existing docs and Drive")
 path([(1400, 340), (1400, 410)])
