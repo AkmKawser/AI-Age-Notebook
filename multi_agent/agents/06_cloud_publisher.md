@@ -24,8 +24,9 @@ Own **100% of Google Drive and Google Sheets operations** inside the 6-agent not
    - **Always** run a `gsheets mutate raw-batch` right after `insert-rows`:
      - `copyPaste` with `pasteType: PASTE_FORMAT` from a gold banner row (e.g. row `4`) → new section banner row.
      - `copyPaste` with `pasteType: PASTE_FORMAT` from a gold data row (e.g. row `5`) → new data rows.
-     - **`copyPaste` with `pasteType: PASTE_DATA_VALIDATION`** from row `5` onto **`F` (`Note Type`), `G` (`Status`), `I` (`System Design?`), and `J` (`Standards Sync`)** for every new or repaired data row so dropdowns never disappear!
-     - Clear any stray `dataValidation` dropdowns on link/input columns (`B`, `D` `Slides Link`, `E` `Related Source`, `K:M` resources).
+     - **`copyPaste` with `pasteType: PASTE_DATA_VALIDATION`** from row `5` onto **`G` (`Note Type`), `H` (`Status`), `J` (`System Design?`), and `K` (`Standards Sync`)** for every new or repaired data row so dropdowns never disappear!
+     - Clear any stray `dataValidation` dropdowns on link/input columns (`B`, `D` `Slides Link`, `E` `Related Source`, `F` `Source Coverage %`, `L:N` resources).
+     - Track multi-source references (`Ref 1`, `Ref 2`, ...) and numeric concept-coverage `%` inside the normalized **`Note Sources`** tab; `Col F` (`Source Coverage %`) displays the live `TEXTJOIN`/`FILTER` summary.
      - Never put retired `Overview` back into the `Note Type` dropdown.
      - Normalize data row heights to `28 px` (`pixelSize: 28`).
      - Preserve clickable blue hyperlinks (`#1155CC`, underlined) and exact pill styles (`Synced` green / `Needs Update` amber / `Written` teal).
