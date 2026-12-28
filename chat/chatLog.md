@@ -5626,3 +5626,10 @@ This file records the chronological session log of all user requests, architectu
 
 - **Timestamp**: 2026-12-28
 - Audited root `README.md` and fixed 8 stale/missing items: embedded `multi_agent_architecture.png`, removed internal rule numbers from the public sub-agent table (keeping exact `Gemini Neon (High)` pinning on Agents `03`, `04`, `05` and updating `04` to `30–82+` slides), added HITL mode / yellow `[Source: ...]` / Cold-Read audit to `How a note is made`, added `multi_agent/` to the folder tree, refreshed `Current finalized standards` (Inverted Pyramid + `TEEL`, Diagram-First, newline ordering markers, 82-slide `Science of Backend Engineering` deck, `/present` Column `D` links), removed retired `overview` note type, and fixed watcher count (`eight` → `ten`).
+
+---
+
+## Added Empty `Related Source` Column (Column `E`) on Master Sheet
+
+- **Timestamp**: 2026-12-28
+- Inserted empty **`Related Source`** column (**Column `E`**, `240 px`, wrapped plain text, `dataValidation: null`, zero dropdowns) directly right of `Slides Link` (Column `D`) across `1. Fundamentals`, `2. HLD`, and `4. Projects` (`A:M`). Merged section banners expanded cleanly, `Dashboard` formulas auto-shifted (`321` Total · `13` Synced · `140` Needs Update · `✓ Reconciled`), and Page 2 PNG visually verified.
