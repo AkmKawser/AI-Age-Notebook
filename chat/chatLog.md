@@ -5376,3 +5376,9 @@ This file records the chronological session log of all user requests, architectu
   2. Populated all **13 live Backend Protocols rows (`1. Fundamentals!P17:W29`)** powered by live `INDEX/MATCH` + `HYPERLINK` formulas reading from `_NoteSourcesDB`, with clickable Google Sheets **dropdowns** (`1..12` on Row 18 `0.2 OSI Model`; `1..2` on all other 12 rows).
   3. Kept `_NoteSourcesDB` as the backing data engine and left the old `Note Sources` tab untouched until the user explicitly confirms removing/hiding it (Rule 135).
   4. Verified **`SHEET AUDIT PASS: 0 issues found across all checks.`** via `audit_master_sheet.py`.
+
+## 2026-12-29 00:09 — Frozen Row 1 + Columns A & B Across Main Tabs (`1. Fundamentals`, `2. HLD`, `4. Projects`)
+- **User Request:** Freeze **Columns A & B** so the topic/note name stays visible while scrolling right to `P:W`.
+- **Actions Completed:**
+  - Split all `A<r>:N<r>` section banner merges cleanly into **`A<r>:B<r>`** (pinned section title) + **`C<r>:N<r>`** (scrollable banner bar) across `1. Fundamentals` (18 banners), `2. HLD` (10 banners), and `4. Projects` (1 banner).
+  - Applied **`frozenRowCount = 1, frozenColumnCount = 2`** across all 3 main tabs in one `raw-batch` (`90` requests, `Raw batch request executed successfully`).
