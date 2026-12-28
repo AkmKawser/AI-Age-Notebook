@@ -5633,3 +5633,10 @@ This file records the chronological session log of all user requests, architectu
 
 - **Timestamp**: 2026-12-28
 - Inserted empty **`Related Source`** column (**Column `E`**, `240 px`, wrapped plain text, `dataValidation: null`, zero dropdowns) directly right of `Slides Link` (Column `D`) across `1. Fundamentals`, `2. HLD`, and `4. Projects` (`A:M`). Merged section banners expanded cleanly, `Dashboard` formulas auto-shifted (`321` Total · `13` Synced · `140` Needs Update · `✓ Reconciled`), and Page 2 PNG visually verified.
+
+---
+
+## Restored Missing Dropdown Validations on `Backend Protocols` (`1. Fundamentals` Rows `17:29`)
+
+- **Timestamp**: 2026-12-28
+- User caught missing dropdowns on `Backend Protocols` rows `17:29` (`0.1`–`0.13`) — restored all 4 exact dropdowns via `copyPaste` (`PASTE_DATA_VALIDATION` from row `5`): **`F17:F29` (`Note Type`)**, **`G17:G29` (`Status`)**, **`I17:I29` (`System Design?`)**, and **`J17:J29` (`Standards Sync`)**. Verified live via Drive `.xlsx` export.
