@@ -5360,3 +5360,11 @@ This file records the chronological session log of all user requests, architectu
   1. Rendered crisp 4K Pro C4-Plus conceptual diagram `bp02_tap_send_7layers.png` (`4014x2518px`, visually verified zero overlap/clipping) mapping all **7 OSI layers (`L7 → L1`)** after tapping *"Send Order"* alongside concrete data examples, middlebox placement, CPU cost, and TLS decryption badges.
   2. Embedded as **Figure 2** directly below Hussein Nasser's paragraph in Section 1 of `0.2 OSI Model` with uniform **`What Figure 2 Teaches:`** walkthrough, renumbered all **`14/14` figures** cleanly (`0` back-to-back diagrams), rebuilt `.docx` (`5,293 KB`), and updated Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` **in-place**.
   3. Permanently added **Rule 150 — Proactive Paragraph-to-Diagram Visual Trigger Scan** (5 mandatory triggers + Agent 05 hard-`FAIL` gate) across `rules/universal_rules.md`, `AGENTS.md`, `multi_agent/agents/03_content_writer.md`, `04_visual_deck_builder.md`, `05_rules_auditor.md`, and `engine/scripts/watch_rules_gate.py` (`REVIEWED_UP_TO = 150`).
+
+## 2026-12-29 00:03 — Interactive 1-Row-Per-Note `Ref #` Dropdown Switcher Built in `Note Sources` Sheet
+- **User Request:** Make ALL resources for each note fit cleanly inside **ONE single row**, where selecting `1`, `2`, `3`... in a `Ref #` dropdown dynamically switches `Source Name`, `Source Type`, clickable `Source URL`, `Section / Chapter`, `Coverage %`, `What Was Used`, and `Course %`.
+- **Actions Completed (Single-Agent Mode, Zero Data Loss):**
+  1. Extracted all `36` source rows (`13` unique notes, `12` refs for `0.2 OSI Model`) with exact values & URLs into new backing tab **`_NoteSourcesDB`** (`A1:L37`).
+  2. Rebuilt **`Note Sources`** (`A5:J17`) as **13 crisp rows (1 row per note)** powered by live `INDEX/MATCH` + `HYPERLINK` formulas driven by `Col C` (`Ref #`).
+  3. Added native clickable **Google Sheets Dropdowns** on `C5:C17` (`1,2,...,12` for Row 6 `0.2 OSI Model`; `1,2` for the other 12 notes), styled `#EEF2FF` centered bold.
+  4. Verified live evaluated formulas (`R5..R8` zero errors) and **`SHEET AUDIT PASS: 0 issues found across all checks.`** via `audit_master_sheet.py`.
