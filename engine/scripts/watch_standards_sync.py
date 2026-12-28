@@ -41,27 +41,29 @@ ACTIVITY_SCRIPT = REPO / "engine" / "scripts" / "watch_agent_activity.py"
 
 MASTER_SHEET_ID = "1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0"
 SHEET_TABS: list[tuple[str, int, str]] = [
-    ("1. Fundamentals", 1611281987, "A1:H260"),
-    ("2. HLD",          1012203717, "A1:H150"),
-    ("4. Projects",      356172344, "A1:H100"),
+    ("1. Fundamentals", 1611281987, "A1:I300"),
+    ("2. HLD",          1012203717, "A1:I150"),
+    ("4. Projects",      356172344, "A1:I100"),
 ]
 
 STANDARD_FILES: dict[str, tuple[str, Path]] = {
-    "note":     ("9-Section Note Standard (Rule 116/138)", REPO / "documentation" / "note-gold-standard.md"),
-    "slide":    ("30-Slide Zero-GIF Standard (Rule 138)",  REPO / "documentation" / "slide-gold-standard.md"),
-    "diagram":  ("Pro C4-Plus 4K Diagram Engine",          REPO / "engine" / "scripts" / "pro_c4_diagrams.py"),
-    "opener":   ("Universal Opener Module",                REPO / "engine" / "scripts" / "gdocs_notes" / "slides" / "universal_opener.py"),
-    "rules":    ("Universal Rules",                        REPO / "rules" / "universal_rules.md"),
-    "sd_rules": ("System Design Rules",                    REPO / "rules" / "rules-system_design.md"),
-    "gate":     ("Rules Gate Checker",                     REPO / "engine" / "scripts" / "watch_rules_gate.py"),
+    "note":     ("9-Section Note Standard (Rule 116/138/151)", REPO / "documentation" / "note-gold-standard.md"),
+    "builder":  ("Universal Note Builder (Rule 151)",          REPO / "engine" / "scripts" / "universal_note_builder.py"),
+    "slide":    ("30-Slide Zero-GIF Standard (Rule 138)",      REPO / "documentation" / "slide-gold-standard.md"),
+    "diagram":  ("Pro C4-Plus 4K Diagram Engine",              REPO / "engine" / "scripts" / "pro_c4_diagrams.py"),
+    "opener":   ("Universal Opener Module",                    REPO / "engine" / "scripts" / "gdocs_notes" / "slides" / "universal_opener.py"),
+    "rules":    ("Universal Rules",                            REPO / "rules" / "universal_rules.md"),
+    "sd_rules": ("System Design Rules",                        REPO / "rules" / "rules-system_design.md"),
+    "gate":     ("Rules Gate Checker",                         REPO / "engine" / "scripts" / "watch_rules_gate.py"),
 }
 
 LABELS = {
-    "note":     "Note (9-Section / 9.7in)",
-    "slide":    "Slide (30-Slide Zero-GIF)",
+    "note":     "Note (8-Section / 9.7in / R151)",
+    "builder":  "Universal Note Builder (R151)",
+    "slide":    "Slide (Zero-GIF / R138+)",
     "diagram":  "Diagram (Pro C4-Plus 4K)",
     "opener":   "Opener (universal_opener.py)",
-    "rules":    "Universal Rules (R138+)",
+    "rules":    "Universal Rules (R151)",
     "sd_rules": "System Design Rules",
     "gate":     "Rules Gate Checker",
 }
@@ -115,9 +117,10 @@ def read_sheet_notes(existing_notes: dict[str, dict] | None = None) -> tuple[lis
                     continue
                 title = str(r[1]).strip() if len(r) > 1 else ""
                 pillars = str(r[2]).strip() if len(r) > 2 else ""
-                note_type = str(r[3]).strip() if len(r) > 3 else ""
-                status = str(r[4]).strip() if len(r) > 4 else ""
-                sheet_sync = str(r[7]).strip() if len(r) > 7 else ""
+                # Canonical Rule 151 columns: D=Slides, E=Note Type, F=Status, G=Added On, H=System Design?, I=Standards Sync
+                note_type = str(r[4]).strip() if len(r) > 4 else ""
+                status = str(r[5]).strip() if len(r) > 5 else ""
+                sheet_sync = str(r[8]).strip() if len(r) > 8 else ""
                 is_written = status.lower() in WRITTEN_STATUSES or status.lower().startswith("written")
                 key = f"{tab_name}:{idx}"
                 rows.append({
@@ -255,7 +258,7 @@ def mark_synced_keys(keys: list[str], ledger: dict | None = None) -> list[str]:
 
 
 def export_sheet_batches(ledger: dict) -> tuple[int, int]:
-    """Generate atomic gsheets batch + raw-batch payloads for every row whose Col H drifted."""
+    """Generate atomic gsheets batch + raw-batch payloads for every row whose Col I (Standards Sync) drifted."""
     ops = []
     reqs = []
     synced_cnt = needs_cnt = 0
@@ -270,7 +273,7 @@ def export_sheet_batches(ledger: dict) -> tuple[int, int]:
         if n.get("sheet_sync") != desired:
             ops.append({
                 "op": "write",
-                "range": f"'{n['tab']}'!H{n['row']}",
+                "range": f"'{n['tab']}'!I{n['row']}",
                 "data": [[desired]],
             })
             bg, fg = (GREEN_BG, GREEN_FG) if desired == "Synced" else (AMBER_BG, AMBER_FG)
@@ -280,8 +283,8 @@ def export_sheet_batches(ledger: dict) -> tuple[int, int]:
                         "sheetId": n["gid"],
                         "startRowIndex": n["row"] - 1,
                         "endRowIndex": n["row"],
-                        "startColumnIndex": 7,
-                        "endColumnIndex": 8,
+                        "startColumnIndex": 8,
+                        "endColumnIndex": 9,
                     },
                     "cell": {
                         "userEnteredFormat": {

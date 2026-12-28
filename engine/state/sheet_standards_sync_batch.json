@@ -1,7 +1,7 @@
 [
   {
     "op": "write",
-    "range": "'1. Fundamentals'!H3",
+    "range": "'1. Fundamentals'!I3",
     "data": [
       [
         "Needs Update"
@@ -10,7 +10,7 @@
   },
   {
     "op": "write",
-    "range": "'1. Fundamentals'!H5",
+    "range": "'1. Fundamentals'!I5",
     "data": [
       [
         "Needs Update"
@@ -19,7 +19,7 @@
   },
   {
     "op": "write",
-    "range": "'1. Fundamentals'!H6",
+    "range": "'1. Fundamentals'!I6",
     "data": [
       [
         "Needs Update"
@@ -28,7 +28,7 @@
   },
   {
     "op": "write",
-    "range": "'1. Fundamentals'!H7",
+    "range": "'1. Fundamentals'!I7",
     "data": [
       [
         "Needs Update"
@@ -37,7 +37,7 @@
   },
   {
     "op": "write",
-    "range": "'1. Fundamentals'!H8",
+    "range": "'1. Fundamentals'!I8",
     "data": [
       [
         "Needs Update"
@@ -46,7 +46,7 @@
   },
   {
     "op": "write",
-    "range": "'1. Fundamentals'!H9",
+    "range": "'1. Fundamentals'!I9",
     "data": [
       [
         "Needs Update"
@@ -55,7 +55,7 @@
   },
   {
     "op": "write",
-    "range": "'1. Fundamentals'!H10",
+    "range": "'1. Fundamentals'!I10",
     "data": [
       [
         "Needs Update"
@@ -64,7 +64,7 @@
   },
   {
     "op": "write",
-    "range": "'1. Fundamentals'!H11",
+    "range": "'1. Fundamentals'!I11",
     "data": [
       [
         "Needs Update"
@@ -73,7 +73,7 @@
   },
   {
     "op": "write",
-    "range": "'1. Fundamentals'!H12",
+    "range": "'1. Fundamentals'!I12",
     "data": [
       [
         "Needs Update"
@@ -82,7 +82,7 @@
   },
   {
     "op": "write",
-    "range": "'1. Fundamentals'!H13",
+    "range": "'1. Fundamentals'!I13",
     "data": [
       [
         "Needs Update"
@@ -91,7 +91,7 @@
   },
   {
     "op": "write",
-    "range": "'1. Fundamentals'!H14",
+    "range": "'1. Fundamentals'!I14",
     "data": [
       [
         "Needs Update"
@@ -100,7 +100,7 @@
   },
   {
     "op": "write",
-    "range": "'1. Fundamentals'!H15",
+    "range": "'1. Fundamentals'!I15",
     "data": [
       [
         "Needs Update"
@@ -109,7 +109,7 @@
   },
   {
     "op": "write",
-    "range": "'1. Fundamentals'!H57",
+    "range": "'1. Fundamentals'!I17",
     "data": [
       [
         "Needs Update"
@@ -118,7 +118,7 @@
   },
   {
     "op": "write",
-    "range": "'1. Fundamentals'!H58",
+    "range": "'1. Fundamentals'!I19",
     "data": [
       [
         "Needs Update"
@@ -127,7 +127,7 @@
   },
   {
     "op": "write",
-    "range": "'1. Fundamentals'!H59",
+    "range": "'1. Fundamentals'!I20",
     "data": [
       [
         "Needs Update"
@@ -136,7 +136,7 @@
   },
   {
     "op": "write",
-    "range": "'1. Fundamentals'!H60",
+    "range": "'1. Fundamentals'!I21",
     "data": [
       [
         "Needs Update"
@@ -145,7 +145,7 @@
   },
   {
     "op": "write",
-    "range": "'1. Fundamentals'!H61",
+    "range": "'1. Fundamentals'!I22",
     "data": [
       [
         "Needs Update"
@@ -154,7 +154,7 @@
   },
   {
     "op": "write",
-    "range": "'1. Fundamentals'!H62",
+    "range": "'1. Fundamentals'!I23",
     "data": [
       [
         "Needs Update"
@@ -163,7 +163,7 @@
   },
   {
     "op": "write",
-    "range": "'1. Fundamentals'!H63",
+    "range": "'1. Fundamentals'!I24",
     "data": [
       [
         "Needs Update"
@@ -172,7 +172,7 @@
   },
   {
     "op": "write",
-    "range": "'1. Fundamentals'!H64",
+    "range": "'1. Fundamentals'!I25",
     "data": [
       [
         "Needs Update"
@@ -181,7 +181,7 @@
   },
   {
     "op": "write",
-    "range": "'1. Fundamentals'!H65",
+    "range": "'1. Fundamentals'!I26",
     "data": [
       [
         "Needs Update"
@@ -190,7 +190,7 @@
   },
   {
     "op": "write",
-    "range": "'1. Fundamentals'!H66",
+    "range": "'1. Fundamentals'!I27",
     "data": [
       [
         "Needs Update"
@@ -199,7 +199,7 @@
   },
   {
     "op": "write",
-    "range": "'1. Fundamentals'!H67",
+    "range": "'1. Fundamentals'!I28",
     "data": [
       [
         "Needs Update"
@@ -208,7 +208,7 @@
   },
   {
     "op": "write",
-    "range": "'1. Fundamentals'!H68",
+    "range": "'1. Fundamentals'!I29",
     "data": [
       [
         "Needs Update"
@@ -217,7 +217,115 @@
   },
   {
     "op": "write",
-    "range": "'2. HLD'!H3",
+    "range": "'1. Fundamentals'!I57",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!I58",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!I59",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!I60",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!I61",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!I62",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!I63",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!I64",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!I65",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!I66",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!I67",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!I68",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'2. HLD'!I3",
     "data": [
       [
         "Needs Update"
