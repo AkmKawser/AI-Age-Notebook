@@ -1,8 +1,41 @@
-# The AI-Age Notebook
+# The AI-Age Notebook — Multi-Agent Edition (`multi-agent` branch)
 
-A personal study notebook for **System Design**, **Artificial Intelligence** and **Coding**. Notes are written with AI agents, grounded in sources, and explained mainly with graphical diagrams.
+> **Branch Role (Rule 139):** This branch (`multi-agent`) runs the **5-Agent Notebook Factory** (`multi_agent/`). The `main` branch keeps the fast **Single-Agent** flow. **Both branches write to the exact same Google Drive & Master Sheet outputs** — zero output conflict!
 
-The notes and slides live on Google Drive. This repository holds everything that produces them: the rules, the scripts, the source material by topic, and the source links.
+A personal study notebook for **System Design**, **Artificial Intelligence** and **Coding**. Notes are written with a **5-agent specialist pipeline**, grounded in sources, verified by an independent Rules & Clarity Auditor, and explained mainly with 4K graphical diagrams and Zero-GIF animated slide decks.
+
+## Multi-Agent Pipeline (`multi_agent/`)
+
+```mermaid
+flowchart TB
+    USER(["You (User Request + Source Folder)"])
+    ORCH["1. Orchestrator & Cloud Publisher<br/>(multi_agent/agents/01_orchestrator.md)"]
+    RES["2. Research & Source Specialist<br/>(multi_agent/agents/02_research_source.md)"]
+    WRT["3. Content Writer Specialist<br/>(multi_agent/agents/03_content_writer.md)"]
+    BLD["4. Visual & Deck Builder<br/>(multi_agent/agents/04_visual_deck_builder.md)"]
+    QA["5. Rules Gate & Clarity Auditor<br/>(multi_agent/agents/05_rules_auditor.md)"]
+    CLOUD[("Google Drive + Master Sheet<br/>(Single Cloud Source of Truth)")]
+
+    USER --> ORCH
+    ORCH --> RES
+    RES -->|"Source Brief + Citations"| WRT
+    WRT -->|"Notes / Tech / Anim Specs"| BLD
+    BLD -->|"DOCX + temp PPTX + 4K PNGs"| QA
+    QA -->|"GATE PASS (STD hash)"| ORCH
+    QA -.->|"GATE FAIL: exact fix list"| WRT
+    ORCH -->|"Upload & delete local PPTX"| CLOUD
+```
+
+See [`multi_agent/README.md`](multi_agent/README.md), [`multi_agent/config.json`](multi_agent/config.json), and [`multi_agent/schemas/handoff_contract.md`](multi_agent/schemas/handoff_contract.md).
+
+## Dual-Branch Workflow (Rule 139)
+
+| Branch | Mode | When to Use |
+|---|---|---|
+| **`main`** | Single-Agent | Fast end-to-end single-agent execution |
+| **`multi-agent`** *(this branch)* | 5-Agent Factory | Specialized Research → Writing → 4K Visuals → Independent QA Audit |
+
+Pull rule/script updates from `main` anytime: `git checkout multi-agent && git merge main --no-edit && git push origin multi-agent`.
 
 ![Instructions, data ingestion and publishing](architecture/architecture%20image/architecture_overview.png)
 
