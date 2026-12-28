@@ -140,6 +140,11 @@ Before writing a note, look up the topic on the `Source Links` tab and read the 
 - **Adapt / modify / redraw** those source visuals into our clean **Pro C4-Plus 4K** diagrams and Master Storyboard animations (crediting the source with `Image credit:` / yellow-highlighted `[Source: ...]` per Rules 129 & 141; keep raw copyrighted course/book screenshots out of the public Git repo).
 - Enforced across **Agent 02** (`source_images` extraction), **Agent 04** (Pro C4-Plus visual adaptation), and **Agent 05** (audit check that source visuals were not skipped).
 
+## Rule 144 — Dynamic Course Animation Recreation in Slides & Doc-to-Slides Link Boxes (Mandatory, added 2026-12-28)
+
+- Whenever a source demonstrates step-by-step animated walkthroughs that cannot animate in Google Docs, **recreate them faithfully as `2×` Retina Zero-GIF flipbook sequences** inside the note's Master Storyboard Google Slides deck (expanding slide count dynamically — never drop an animation for a fixed cap!).
+- Inside the Google Doc, add a clickable **`▶ Watch Step-by-Step Course Animation in Slides (...) ↗`** link box (`animation_link` block in `universal_note_builder.py`) right inside the matching section pointing to the deck's `/present` URL.
+
 ## Single `README.md` Policy (Rule 10 — Mandatory Across All Projects)
 
 - There MUST be **exactly ONE `README.md`** in the entire repository — at the repository root (`README.md`).

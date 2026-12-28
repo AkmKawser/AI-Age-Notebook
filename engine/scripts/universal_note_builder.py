@@ -205,6 +205,19 @@ def render_block(doc: Document, block: dict):
             p = doc.add_paragraph(); p.paragraph_format.space_after = Pt(3.5); p.paragraph_format.left_indent = Inches(0.18)
             add_rich(p, item, size=10.0, base_color=BODY)
 
+    elif btype == "animation_link":
+        # Rule 144: prominent clickable Doc-to-Slides callout linking straight to the recreated course animation
+        tbl = doc.add_table(rows=1, cols=1); tbl.alignment = WD_TABLE_ALIGNMENT.CENTER; tbl.autofit = False
+        c = tbl.cell(0, 0); c.width = Inches(9.7); shade(c, "EFF6FF"); cell_margins(c, 85, 85, 145, 145)
+        c._tc.get_or_add_tcPr().append(parse_xml(f'<w:tcBorders {nsdecls("w")}><w:left w:val="single" w:sz="24" w:space="0" w:color="1D4ED8"/><w:top w:val="single" w:sz="6" w:space="0" w:color="BFDBFE"/><w:right w:val="single" w:sz="6" w:space="0" w:color="BFDBFE"/><w:bottom w:val="single" w:sz="6" w:space="0" w:color="BFDBFE"/></w:tcBorders>'))
+        p = c.paragraphs[0]; p.paragraph_format.space_after = Pt(2)
+        lr = p.add_run("🎬 INTERACTIVE COURSE ANIMATION (IN SLIDES):  "); lr.font.name = "Calibri"; lr.font.size = Pt(9.6); lr.font.bold = True; lr.font.color.rgb = INDIGO
+        add_hyperlink(p, block.get("label", "▶ Watch Step-by-Step Animation in Slides ↗"), block["url"], color="1D4ED8", size=10.0, bold=True)
+        if block.get("note"):
+            np = c.add_paragraph(); np.paragraph_format.space_after = Pt(0)
+            add_rich(np, block["note"], size=9.2, base_color=SLATE)
+        doc.add_paragraph().paragraph_format.space_after = Pt(3)
+
 
 def build_universal_note(spec: dict, out_path: pathlib.Path) -> pathlib.Path:
     doc = Document(); sec = doc.sections[0]
