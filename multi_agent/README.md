@@ -1,13 +1,13 @@
-# Multi-Agent Architecture (`multi-agent` branch)
+# Multi-Agent Architecture (`multi_agent/` on `main`)
 
-> This branch implements the **5-Agent Notebook Factory** for **AI-Age-Notebook**.
-> It produces the **exact same cloud outputs** (Google Docs, 30-Slide Zero-GIF Animated Decks, and Master Google Sheet updates) as `main` (Single-Agent Mode) — zero output conflict!
+> This folder implements the optional **5-Agent Notebook Factory** inside the single **`main`** branch — right alongside the default **Single-Agent** flow.
+> Zero branch switching needed, zero merge drift, and the **exact same cloud outputs** (Google Docs, 30-Slide Zero-GIF Animated Decks, and Master Google Sheet)!
 
 ## HITL Execution Mode Gate (Rule 139)
 
 Before writing any new note or section batch, the agent MUST ask the user:
-- **Single-Agent Mode (`main` branch):** Existing fast end-to-end single-agent flow.
-- **Multi-Agent Mode (`multi-agent` branch):** This 5-agent specialist pipeline.
+- **Single-Agent Mode (default):** Fast end-to-end single-agent flow.
+- **Multi-Agent Mode (`multi_agent/`):** This 5-agent specialist pipeline.
 
 ## Architecture Diagram
 

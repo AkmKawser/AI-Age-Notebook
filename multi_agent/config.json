@@ -1,6 +1,6 @@
 {
   "architecture": "multi-agent-v1",
-  "branch": "multi-agent",
+  "branch": "main",
   "single_agent_branch": "main",
   "hitl_required_before_batch": true,
   "max_audit_retries": 2,
