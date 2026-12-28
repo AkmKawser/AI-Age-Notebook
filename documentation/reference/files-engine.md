@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1615 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1616 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -307,6 +307,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `copyright_mark.py` | The AkmKawser copyright mark every architecture picture carries: a faint tiled text and a corner line. | Draws one architecture picture |
 | `courses_and_books.py` | Draws architecture/architecture image/courses_and_books.png. Run: python engine/scripts/architecture_diagrams/courses_and_books.py | Draws one architecture picture |
 | `folder_structure.py` | Draws architecture/architecture image/folder_structure.png. Run: python engine/scripts/architecture_diagrams/folder_structure.py | Draws one architecture picture |
+| `multi_agent_architecture.py` | Render the canonical 6-Agent Single-Branch Dual-Mode Architecture diagram to architecture/architecture image/multi_agent_architecture.png (2x Retina PNG). | Draws one architecture picture |
 | `rule_categories.py` | Draws architecture/architecture image/rule_categories.png. Run: python engine/scripts/architecture_diagrams/rule_categories.py | Draws one architecture picture |
 | `script_categories.py` | Draws architecture/architecture image/script_categories.png. Run: python engine/scripts/architecture_diagrams/script_categories.py | Draws one architecture picture |
 
