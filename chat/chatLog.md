@@ -5412,3 +5412,9 @@ This file records the chronological session log of all user requests, architectu
   5. **AWS** (`[16]`, S7): Modern cloud mapping table (`Direct Connect`, `VPC`, `NLB`, `ACM TLS`, `ALB`).
   6. **freeCodeCamp** (`[17]`, S2): Certified-mail (`TCP`) vs. postcard (`UDP`) intuition & alternate `L1→L7` mnemonic.
 - **Verification:** `79` 1-term Rule 138 glossary rows · `17` verified references · `13/13` figures with `What Figure N Teaches:` walkthroughs · `0` back-to-back diagrams · Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` updated **in-place** (`4,711 KB`) · **`SHEET AUDIT PASS: 0 issues found across all checks.`**
+
+## 2026-12-28 23:47 — Rule 149 Extended with GitHub Curated Repos, Awesome-Lists & Reading Paths (Multi-Agent Mode)
+- **User Decision:** Approved adding **GitHub curated repositories, awesome-lists, study guides & roadmap repos** (linked to Master Sheet **`GitHub Repos`** tab `gid=1924231275`, `1,864` curated repos) to **Rule 149** in **Multi-Agent Mode**.
+- **Subagents Executed in Parallel:**
+  1. **Rule 149 GitHub Policy Updater:** Updated `rules/universal_rules.md`, `AGENTS.md`, `multi_agent/agents/02_research_source.md`, and `multi_agent/agents/05_rules_auditor.md` (mandatory Tier 1 cross-check, real URLs in Section 9, `Agent Research (External)` provenance, zero fake yellow tags).
+  2. **Agent 02 — GitHub Curated Repo Finder:** Verified 3 high-star repos for conceptual linking & reading paths: `donnemartin/system-design-primer`, `ByteByteGoHq/system-design-101` (dedicated OSI visual guide), and `karanpratapsingh/system-design`.
