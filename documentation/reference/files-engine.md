@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1622 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1623 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -9,6 +9,12 @@
 | `.gitattributes` | Git line-ending settings for the engine | Keeps scripts identical across machines |
 | `SCRIPTS_CATALOG.md` | Script catalog (2026-12-25) | Browse the scripts by category |
 | `scripts_catalog.csv` | Table of the scripts, one line each | Source of SCRIPTS_CATALOG.md and the script picture |
+
+## `engine/assets/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `universal_slide1_preview.png` | Picture: Universal slide1 preview | Figure used by the notes in this area |
 
 ## `engine/diagram_style/`
 
