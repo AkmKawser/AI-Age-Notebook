@@ -1951,3 +1951,15 @@ _Dedicated standard for all animated Google Slides presentations across every su
   3. **Stage 3 — Senior / Staff System Design Mastery (Sections 6–8):**
      - Teach real production failure modes (`3 AM` debugging playbook), subtle security & protocol traps (e.g., MITM Root CA, protocol ossification), benchmarked architectural trade-offs (e.g., L4 vs. L5 vs. L7 latency/throughput/EWMA), and Staff-level system design interview answers.
 - **Enforcement:** Enforced across `documentation/note-gold-standard.md`, `AGENTS.md`, `multi_agent/agents/03_content_writer.md`, and `05_rules_auditor.md` (Agent 05 audits BOTH *"0-Knowledge Beginner Readability"* AND *"Senior/Staff System Design Depth"* — returning **`FAIL`** if either end is weak).
+
+---
+
+### Rule 146: Direct Deep-Slide URL Anchors (`#slide=id.<OBJECT_ID>`) for Google Docs → Google Slides References (Category E, added 2026-12-28)
+
+- **Why (User Mandate):** When a section inside a Google Doc references a specific animation or topic inside its paired Google Slides deck (e.g., Course Animation A on Slide 31 or Course Animation B on Slide 42), linking only to the deck root `/present` drops the reader on Slide 1 and forces manual clicking.
+- **Mandatory Standard (Every Note, Every Subject, Single-Agent & Multi-Agent):**
+  1. **Fetch Exact Slide `objectId` After Deck Upload:** Immediately after uploading or updating a Google Slides deck, read its live slide object IDs (via `gslides readonly info <DECK_ID> --json` or `gslides readonly list-slides`) to get the exact `objectId` of every topic/animation intro slide.
+  2. **Deep-Link Directly to That Exact Slide:** Every section-level Google Slides link inside a Google Doc (`animation_link` box or inline Slides reference) **MUST** use the exact deep-slide `/present` URL:
+     `https://docs.google.com/presentation/d/<DECK_ID>/present#slide=id.<SLIDE_OBJECT_ID>`
+     *(The top-of-note Hero Banner link and Master Sheet Column `D` continue pointing to `/present` for starting from Slide 1.)*
+  3. **Pipeline Enforcement:** **Agent 06 (`cloud-publisher`)** uploads the deck first (or retrieves live slide IDs), passes exact `#slide=id.<OBJECT_ID>` deep links into the `.docx` build before publishing the Google Doc, and **Agent 05 (`rules-auditor`)** verifies every section-level Slides link includes `#slide=id.<OBJECT_ID>`.
