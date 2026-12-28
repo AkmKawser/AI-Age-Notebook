@@ -1914,3 +1914,14 @@ _Dedicated standard for all animated Google Slides presentations across every su
   2. **Near-100% Coverage Target (`Agent 03`):** Weave **every** extracted concept cleanly into the 9-Section Gold Standard note (placing introductory intuition in Sec 1–3, wire/code mechanics in Sec 4–5, and advanced caveats/papers in Sec 6–8). Target **95–100% real technical-concept coverage**.
   3. **Concept-Level Audit Gate (`Agent 05`):** Measure **true concept-level coverage** against the source's concept checklist — **never** rely on raw word-matching that penalizes Whisper speech-to-text typos (`SDB` for `SDP`, `ISE` for `ICE`, `HDB` for `HTTP`). Return **`FAIL`** if real conceptual coverage of a user-provided source is **below 90%** or omits any named technical concept from the lecture/chapter!
   4. **Transparent Tracking (`Note Sources` Tab):** Record the real concept-level coverage % in **`Col J` (`Course % (.txt Used)`)** alongside `Col E` (`Source Type`: `Course (User Provided)` / `PDF (User Provided)` / `URL (User Provided)` / `Agent Research (External)`) and `Col F` (direct clickable Drive `.md` / PDF / external link).
+
+---
+
+### Rule 143: Extract & Adapt Images from User-Provided Sources — Not Text Only (Category E, added 2026-12-28)
+
+- **Why (User Mandate):** User-provided sources (Google Drive course `.md`/slide folders, PDF books/chapters, and web URLs) often teach their clearest architecture, packet layouts, and mental models **visually through diagrams and figures**. Taking only the text discards high-value visual teaching.
+- **Mandatory Standard (Every Note & Slide Deck, Single-Agent & Multi-Agent):**
+  1. **Always Extract Source Visuals (`Agent 02`):** Whenever a user supplies a course `.md`/folder, PDF book, or URL, inspect and extract its substantive diagrams/figures alongside the text (e.g. `extract_source_text.py --pictures`, PDF figure extraction, or URL image inspection) and list them in `source_brief.json` (`source_images`).
+  2. **Modify & Redraw in Our House Style (`Agent 04`):** Do **not** blindly copy ugly/blurry screenshots when a crisp house-style diagram is better — **adapt and redraw** the source's visual ideas (packet headers, topologies, timelines, comparisons) into our clean **Pro C4-Plus 4K** diagram & 2× animation style, OR include the adapted figure in the Drive note with a clear **`Image credit:`** line and yellow-highlighted **`[Source: ...]`** tag (Rules 129 & 141).
+  3. **Public-Repo Safety:** Raw extracted course/book images live in local scratch or inside the private Google Drive note/deck — **never** commit copyrighted raw course/book screenshots into the public Git repository.
+  4. **Audit Verification (`Agent 05`):** Before returning `PASS`, confirm that substantive diagrams/figures from the user-provided source were actually reviewed and adapted into the note's diagrams/slides rather than ignored.

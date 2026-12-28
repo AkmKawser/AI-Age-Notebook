@@ -134,6 +134,12 @@ Before writing a note, look up the topic on the `Source Links` tab and read the 
 - **Agent 02** extracts a complete concept checklist; **Agent 03** covers every item across Sections 1–8; **Agent 05** audits **true concept-level coverage** (never raw Whisper-typo word counts) and returns **`FAIL`** if coverage is `< 90%` or any core concept from the source is missing.
 - Track real concept coverage % in `Note Sources` (`Col J`) alongside `Source Type` (`Col E`) and direct clickable Google Drive `.md`/PDF links (`Col F`).
 
+## Rule 143 — Extract & Adapt Images from User-Provided Sources, Not Text Only (Mandatory, added 2026-12-28)
+
+- From every user-provided source (Google Drive course `.md`/slides, PDF book, or web URL), agents **MUST** extract and inspect the **images/diagrams/figures** alongside the text — never text only.
+- **Adapt / modify / redraw** those source visuals into our clean **Pro C4-Plus 4K** diagrams and Master Storyboard animations (crediting the source with `Image credit:` / yellow-highlighted `[Source: ...]` per Rules 129 & 141; keep raw copyrighted course/book screenshots out of the public Git repo).
+- Enforced across **Agent 02** (`source_images` extraction), **Agent 04** (Pro C4-Plus visual adaptation), and **Agent 05** (audit check that source visuals were not skipped).
+
 ## Source links: they live in the Master Index
 
 After the user has answered, save the link at once in the table on the `Source Links` tab of the Master Index (its own tab, not the outline tab).
