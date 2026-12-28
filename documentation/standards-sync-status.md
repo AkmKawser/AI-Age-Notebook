@@ -1,14 +1,14 @@
 # Standards Sync Status (Auto-Generated · Sheet-First v2)
 
 > Managed by `engine/scripts/watch_standards_sync.py`. Do not edit by hand.
-> **Last Scan:** `2026-12-28 10:13` · **Active Standard Hash:** `STD-7a439967` · **Sheet Live Read:** `False`
+> **Last Scan:** `2026-12-28 10:14` · **Active Standard Hash:** `STD-7a439967` · **Sheet Live Read:** `False`
 > **Master Sheet:** [`1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`](https://docs.google.com/spreadsheets/d/1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0/edit)
 
 ## 1. Summary Dashboard
 
 | Total Topics | Written / Migrated | Synced (Latest Std) | Needs Update | Planned | Sheet Drift Pending |
 |---:|---:|---:|---:|---:|---:|
-| 321 | 153 | **0** | **153** | 168 | **38** |
+| 321 | 153 | **13** | **140** | 168 | **25** |
 
 ## 2. Active Standard Fingerprints
 
@@ -22,11 +22,25 @@
 | System Design Rules | `rules/rules-system_design.md` | `7274bdb1` |
 | Rules Gate Checker | `engine/scripts/watch_rules_gate.py` | `21d2c2bf` |
 
-## 3. Synced Notes (`STD-7a439967`) — 0
+## 3. Synced Notes (`STD-7a439967`) — 13
 
-_None currently match the active standard hash._
+| Tab:Row | Sub-Topic | Title | Last Synced |
+|---|---|---|---|
+| `1. Fundamentals:17` | Backend Protocols | 0.1 Protocol Properties (Format, State, Duplex, Framing & Encoding) | 2026-12-28 10:14 |
+| `1. Fundamentals:18` | Backend Protocols | 0.2 OSI Model (Backend Engineer's View of the 7 Layers) | 2026-12-28 10:14 |
+| `1. Fundamentals:19` | Backend Protocols | 0.3 Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation) | 2026-12-28 10:14 |
+| `1. Fundamentals:20` | Backend Protocols | 0.4 UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases) | 2026-12-28 10:14 |
+| `1. Fundamentals:21` | Backend Protocols | 0.5 TCP (3-Way Handshake, Segments, Flow & Congestion Control) | 2026-12-28 10:14 |
+| `1. Fundamentals:22` | Backend Protocols | 0.6 TLS (Transport Layer Security — Handshake, Keys & 0-RTT) | 2026-12-28 10:14 |
+| `1. Fundamentals:23` | Backend Protocols | 0.7 HTTP/1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking) | 2026-12-28 10:14 |
+| `1. Fundamentals:24` | Backend Protocols | 0.8 HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) | 2026-12-28 10:14 |
+| `1. Fundamentals:25` | Backend Protocols | 0.9 WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) | 2026-12-28 10:14 |
+| `1. Fundamentals:26` | Backend Protocols | 0.10 HTTP/2 (Binary Framing, Streams, Multiplexing & HPACK) | 2026-12-28 10:14 |
+| `1. Fundamentals:27` | Backend Protocols | 0.11 HTTP/3 (QUIC over UDP, 0-RTT & Stream Independence) | 2026-12-28 10:14 |
+| `1. Fundamentals:28` | Backend Protocols | 0.12 gRPC (HTTP/2 + Protobuf, RPC Modes & Deadlines) | 2026-12-28 10:14 |
+| `1. Fundamentals:29` | Backend Protocols | 0.13 WebRTC (Peer-to-Peer, STUN, TURN, ICE & SDP) | 2026-12-28 10:14 |
 
-## 4. Written Notes That Need Update (153)
+## 4. Written Notes That Need Update (140)
 
 | Tab:Row | Sub-Topic | Title | Sheet Currently | Missing Upgrades |
 |---|---|---|---|---|
@@ -42,19 +56,6 @@ _None currently match the active standard hash._
 | `1. Fundamentals:13` | Backend Communication Design Patterns | 0.9 Stateful vs. Stateless Backends | `Synced` | Note (9-Section / 9.7in), Universal Rules (R138+), Rules Gate Checker |
 | `1. Fundamentals:14` | Backend Communication Design Patterns | 0.10 Sidecar Pattern (Decoupled Infrastructure Proxy) | `Synced` | Note (9-Section / 9.7in), Universal Rules (R138+), Rules Gate Checker |
 | `1. Fundamentals:15` | Backend Communication Design Patterns | 0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker) | `Synced` | Note (9-Section / 9.7in), Universal Rules (R138+), Rules Gate Checker |
-| `1. Fundamentals:17` | Backend Protocols | 0.1 Protocol Properties (Format, State, Duplex, Framing & Encoding) | `Synced` | Note (9-Section / 9.7in), Universal Rules (R138+), Rules Gate Checker |
-| `1. Fundamentals:18` | Backend Protocols | 0.2 OSI Model (Backend Engineer's View of the 7 Layers) | `Synced` | Note (9-Section / 9.7in), Universal Rules (R138+), Rules Gate Checker |
-| `1. Fundamentals:19` | Backend Protocols | 0.3 Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation) | `Synced` | Note (9-Section / 9.7in), Universal Rules (R138+), Rules Gate Checker |
-| `1. Fundamentals:20` | Backend Protocols | 0.4 UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases) | `Synced` | Note (9-Section / 9.7in), Universal Rules (R138+), Rules Gate Checker |
-| `1. Fundamentals:21` | Backend Protocols | 0.5 TCP (3-Way Handshake, Segments, Flow & Congestion Control) | `Synced` | Note (9-Section / 9.7in), Universal Rules (R138+), Rules Gate Checker |
-| `1. Fundamentals:22` | Backend Protocols | 0.6 TLS (Transport Layer Security — Handshake, Keys & 0-RTT) | `Synced` | Note (9-Section / 9.7in), Universal Rules (R138+), Rules Gate Checker |
-| `1. Fundamentals:23` | Backend Protocols | 0.7 HTTP/1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking) | `Synced` | Note (9-Section / 9.7in), Universal Rules (R138+), Rules Gate Checker |
-| `1. Fundamentals:24` | Backend Protocols | 0.8 HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) | `Synced` | Note (9-Section / 9.7in), Universal Rules (R138+), Rules Gate Checker |
-| `1. Fundamentals:25` | Backend Protocols | 0.9 WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) | `Synced` | Note (9-Section / 9.7in), Universal Rules (R138+), Rules Gate Checker |
-| `1. Fundamentals:26` | Backend Protocols | 0.10 HTTP/2 (Binary Framing, Streams, Multiplexing & HPACK) | `Synced` | Note (9-Section / 9.7in), Universal Rules (R138+), Rules Gate Checker |
-| `1. Fundamentals:27` | Backend Protocols | 0.11 HTTP/3 (QUIC over UDP, 0-RTT & Stream Independence) | `Synced` | Note (9-Section / 9.7in), Universal Rules (R138+), Rules Gate Checker |
-| `1. Fundamentals:28` | Backend Protocols | 0.12 gRPC (HTTP/2 + Protobuf, RPC Modes & Deadlines) | `Synced` | Note (9-Section / 9.7in), Universal Rules (R138+), Rules Gate Checker |
-| `1. Fundamentals:29` | Backend Protocols | 0.13 WebRTC (Peer-to-Peer, STUN, TURN, ICE & SDP) | `Synced` | Note (9-Section / 9.7in), Universal Rules (R138+), Rules Gate Checker |
 | `1. Fundamentals:31` | API Overview & Communication Patterns | API Overview & Communication Patterns (Core Mental Model, Patterns & Transport) | `Needs Update` | Note (9-Section / 9.7in), Slide (30-Slide Zero-GIF), Diagram (Pro C4-Plus 4K), Opener (universal_opener.py), Universal Rules (R138+), System Design Rules, Rules Gate Checker |
 | `1. Fundamentals:33` | API Overview & Communication Patterns | Rest API | `Needs Update` | Note (9-Section / 9.7in), Slide (30-Slide Zero-GIF), Diagram (Pro C4-Plus 4K), Opener (universal_opener.py), Universal Rules (R138+), System Design Rules, Rules Gate Checker |
 | `1. Fundamentals:34` | API Overview & Communication Patterns | How to design api | `Needs Update` | Note (9-Section / 9.7in), Slide (30-Slide Zero-GIF), Diagram (Pro C4-Plus 4K), Opener (universal_opener.py), Universal Rules (R138+), System Design Rules, Rules Gate Checker |

@@ -12,7 +12,7 @@
     "sd_rules": "7274bdb1",
     "gate": "21d2c2bf"
   },
-  "last_scan": "2026-12-28 10:13",
+  "last_scan": "2026-12-28 10:14",
   "last_scan_live_sheet": false,
   "notes": {
     "1. Fundamentals:3": {
@@ -44,7 +44,7 @@
         "Universal Rules (R138+)",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:5": {
       "key": "1. Fundamentals:5",
@@ -75,7 +75,7 @@
         "Universal Rules (R138+)",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:6": {
       "key": "1. Fundamentals:6",
@@ -106,7 +106,7 @@
         "Universal Rules (R138+)",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:7": {
       "key": "1. Fundamentals:7",
@@ -137,7 +137,7 @@
         "Universal Rules (R138+)",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:8": {
       "key": "1. Fundamentals:8",
@@ -168,7 +168,7 @@
         "Universal Rules (R138+)",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:9": {
       "key": "1. Fundamentals:9",
@@ -199,7 +199,7 @@
         "Universal Rules (R138+)",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:10": {
       "key": "1. Fundamentals:10",
@@ -230,7 +230,7 @@
         "Universal Rules (R138+)",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:11": {
       "key": "1. Fundamentals:11",
@@ -261,7 +261,7 @@
         "Universal Rules (R138+)",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:12": {
       "key": "1. Fundamentals:12",
@@ -292,7 +292,7 @@
         "Universal Rules (R138+)",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:13": {
       "key": "1. Fundamentals:13",
@@ -323,7 +323,7 @@
         "Universal Rules (R138+)",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:14": {
       "key": "1. Fundamentals:14",
@@ -354,7 +354,7 @@
         "Universal Rules (R138+)",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:15": {
       "key": "1. Fundamentals:15",
@@ -385,7 +385,7 @@
         "Universal Rules (R138+)",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:17": {
       "key": "1. Fundamentals:17",
@@ -399,24 +399,20 @@
       "index_status": "Written",
       "sheet_sync": "Synced",
       "written": true,
-      "sync_state": "Needs Update",
+      "sync_state": "Synced",
       "synced_hashes": {
-        "note": "2c22629f",
+        "note": "d3caf093",
         "slide": "83e55a2c",
         "diagram": "e9ca0f11",
         "opener": "3b3a3b17",
-        "rules": "7388b7ce",
+        "rules": "af950841",
         "sd_rules": "7274bdb1",
-        "gate": "eb823552"
+        "gate": "21d2c2bf"
       },
-      "last_synced": "2026-12-28 06:11",
-      "last_synced_hash": "f593c38f",
-      "missing_upgrades": [
-        "Note (9-Section / 9.7in)",
-        "Universal Rules (R138+)",
-        "Rules Gate Checker"
-      ],
-      "last_checked": "2026-12-28 10:13"
+      "last_synced": "2026-12-28 10:14",
+      "last_synced_hash": "7a439967",
+      "missing_upgrades": [],
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:18": {
       "key": "1. Fundamentals:18",
@@ -430,24 +426,20 @@
       "index_status": "Written",
       "sheet_sync": "Synced",
       "written": true,
-      "sync_state": "Needs Update",
+      "sync_state": "Synced",
       "synced_hashes": {
-        "note": "2c22629f",
+        "note": "d3caf093",
         "slide": "83e55a2c",
         "diagram": "e9ca0f11",
         "opener": "3b3a3b17",
-        "rules": "7388b7ce",
+        "rules": "af950841",
         "sd_rules": "7274bdb1",
-        "gate": "eb823552"
+        "gate": "21d2c2bf"
       },
-      "last_synced": "2026-12-28 06:11",
-      "last_synced_hash": "f593c38f",
-      "missing_upgrades": [
-        "Note (9-Section / 9.7in)",
-        "Universal Rules (R138+)",
-        "Rules Gate Checker"
-      ],
-      "last_checked": "2026-12-28 10:13"
+      "last_synced": "2026-12-28 10:14",
+      "last_synced_hash": "7a439967",
+      "missing_upgrades": [],
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:19": {
       "key": "1. Fundamentals:19",
@@ -461,24 +453,20 @@
       "index_status": "Written",
       "sheet_sync": "Synced",
       "written": true,
-      "sync_state": "Needs Update",
+      "sync_state": "Synced",
       "synced_hashes": {
-        "note": "2c22629f",
+        "note": "d3caf093",
         "slide": "83e55a2c",
         "diagram": "e9ca0f11",
         "opener": "3b3a3b17",
-        "rules": "7388b7ce",
+        "rules": "af950841",
         "sd_rules": "7274bdb1",
-        "gate": "eb823552"
+        "gate": "21d2c2bf"
       },
-      "last_synced": "2026-12-28 06:11",
-      "last_synced_hash": "f593c38f",
-      "missing_upgrades": [
-        "Note (9-Section / 9.7in)",
-        "Universal Rules (R138+)",
-        "Rules Gate Checker"
-      ],
-      "last_checked": "2026-12-28 10:13"
+      "last_synced": "2026-12-28 10:14",
+      "last_synced_hash": "7a439967",
+      "missing_upgrades": [],
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:20": {
       "key": "1. Fundamentals:20",
@@ -492,24 +480,20 @@
       "index_status": "Written",
       "sheet_sync": "Synced",
       "written": true,
-      "sync_state": "Needs Update",
+      "sync_state": "Synced",
       "synced_hashes": {
-        "note": "2c22629f",
+        "note": "d3caf093",
         "slide": "83e55a2c",
         "diagram": "e9ca0f11",
         "opener": "3b3a3b17",
-        "rules": "7388b7ce",
+        "rules": "af950841",
         "sd_rules": "7274bdb1",
-        "gate": "eb823552"
+        "gate": "21d2c2bf"
       },
-      "last_synced": "2026-12-28 06:11",
-      "last_synced_hash": "f593c38f",
-      "missing_upgrades": [
-        "Note (9-Section / 9.7in)",
-        "Universal Rules (R138+)",
-        "Rules Gate Checker"
-      ],
-      "last_checked": "2026-12-28 10:13"
+      "last_synced": "2026-12-28 10:14",
+      "last_synced_hash": "7a439967",
+      "missing_upgrades": [],
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:21": {
       "key": "1. Fundamentals:21",
@@ -523,24 +507,20 @@
       "index_status": "Written",
       "sheet_sync": "Synced",
       "written": true,
-      "sync_state": "Needs Update",
+      "sync_state": "Synced",
       "synced_hashes": {
-        "note": "2c22629f",
+        "note": "d3caf093",
         "slide": "83e55a2c",
         "diagram": "e9ca0f11",
         "opener": "3b3a3b17",
-        "rules": "7388b7ce",
+        "rules": "af950841",
         "sd_rules": "7274bdb1",
-        "gate": "eb823552"
+        "gate": "21d2c2bf"
       },
-      "last_synced": "2026-12-28 06:11",
-      "last_synced_hash": "f593c38f",
-      "missing_upgrades": [
-        "Note (9-Section / 9.7in)",
-        "Universal Rules (R138+)",
-        "Rules Gate Checker"
-      ],
-      "last_checked": "2026-12-28 10:13"
+      "last_synced": "2026-12-28 10:14",
+      "last_synced_hash": "7a439967",
+      "missing_upgrades": [],
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:22": {
       "key": "1. Fundamentals:22",
@@ -554,24 +534,20 @@
       "index_status": "Written",
       "sheet_sync": "Synced",
       "written": true,
-      "sync_state": "Needs Update",
+      "sync_state": "Synced",
       "synced_hashes": {
-        "note": "2c22629f",
+        "note": "d3caf093",
         "slide": "83e55a2c",
         "diagram": "e9ca0f11",
         "opener": "3b3a3b17",
-        "rules": "7388b7ce",
+        "rules": "af950841",
         "sd_rules": "7274bdb1",
-        "gate": "eb823552"
+        "gate": "21d2c2bf"
       },
-      "last_synced": "2026-12-28 06:11",
-      "last_synced_hash": "f593c38f",
-      "missing_upgrades": [
-        "Note (9-Section / 9.7in)",
-        "Universal Rules (R138+)",
-        "Rules Gate Checker"
-      ],
-      "last_checked": "2026-12-28 10:13"
+      "last_synced": "2026-12-28 10:14",
+      "last_synced_hash": "7a439967",
+      "missing_upgrades": [],
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:23": {
       "key": "1. Fundamentals:23",
@@ -585,24 +561,20 @@
       "index_status": "Written",
       "sheet_sync": "Synced",
       "written": true,
-      "sync_state": "Needs Update",
+      "sync_state": "Synced",
       "synced_hashes": {
-        "note": "2c22629f",
+        "note": "d3caf093",
         "slide": "83e55a2c",
         "diagram": "e9ca0f11",
         "opener": "3b3a3b17",
-        "rules": "7388b7ce",
+        "rules": "af950841",
         "sd_rules": "7274bdb1",
-        "gate": "eb823552"
+        "gate": "21d2c2bf"
       },
-      "last_synced": "2026-12-28 06:11",
-      "last_synced_hash": "f593c38f",
-      "missing_upgrades": [
-        "Note (9-Section / 9.7in)",
-        "Universal Rules (R138+)",
-        "Rules Gate Checker"
-      ],
-      "last_checked": "2026-12-28 10:13"
+      "last_synced": "2026-12-28 10:14",
+      "last_synced_hash": "7a439967",
+      "missing_upgrades": [],
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:24": {
       "key": "1. Fundamentals:24",
@@ -616,24 +588,20 @@
       "index_status": "Written",
       "sheet_sync": "Synced",
       "written": true,
-      "sync_state": "Needs Update",
+      "sync_state": "Synced",
       "synced_hashes": {
-        "note": "2c22629f",
+        "note": "d3caf093",
         "slide": "83e55a2c",
         "diagram": "e9ca0f11",
         "opener": "3b3a3b17",
-        "rules": "7388b7ce",
+        "rules": "af950841",
         "sd_rules": "7274bdb1",
-        "gate": "eb823552"
+        "gate": "21d2c2bf"
       },
-      "last_synced": "2026-12-28 06:11",
-      "last_synced_hash": "f593c38f",
-      "missing_upgrades": [
-        "Note (9-Section / 9.7in)",
-        "Universal Rules (R138+)",
-        "Rules Gate Checker"
-      ],
-      "last_checked": "2026-12-28 10:13"
+      "last_synced": "2026-12-28 10:14",
+      "last_synced_hash": "7a439967",
+      "missing_upgrades": [],
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:25": {
       "key": "1. Fundamentals:25",
@@ -647,24 +615,20 @@
       "index_status": "Written",
       "sheet_sync": "Synced",
       "written": true,
-      "sync_state": "Needs Update",
+      "sync_state": "Synced",
       "synced_hashes": {
-        "note": "2c22629f",
+        "note": "d3caf093",
         "slide": "83e55a2c",
         "diagram": "e9ca0f11",
         "opener": "3b3a3b17",
-        "rules": "7388b7ce",
+        "rules": "af950841",
         "sd_rules": "7274bdb1",
-        "gate": "eb823552"
+        "gate": "21d2c2bf"
       },
-      "last_synced": "2026-12-28 06:11",
-      "last_synced_hash": "f593c38f",
-      "missing_upgrades": [
-        "Note (9-Section / 9.7in)",
-        "Universal Rules (R138+)",
-        "Rules Gate Checker"
-      ],
-      "last_checked": "2026-12-28 10:13"
+      "last_synced": "2026-12-28 10:14",
+      "last_synced_hash": "7a439967",
+      "missing_upgrades": [],
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:26": {
       "key": "1. Fundamentals:26",
@@ -678,24 +642,20 @@
       "index_status": "Written",
       "sheet_sync": "Synced",
       "written": true,
-      "sync_state": "Needs Update",
+      "sync_state": "Synced",
       "synced_hashes": {
-        "note": "2c22629f",
+        "note": "d3caf093",
         "slide": "83e55a2c",
         "diagram": "e9ca0f11",
         "opener": "3b3a3b17",
-        "rules": "7388b7ce",
+        "rules": "af950841",
         "sd_rules": "7274bdb1",
-        "gate": "eb823552"
+        "gate": "21d2c2bf"
       },
-      "last_synced": "2026-12-28 06:11",
-      "last_synced_hash": "f593c38f",
-      "missing_upgrades": [
-        "Note (9-Section / 9.7in)",
-        "Universal Rules (R138+)",
-        "Rules Gate Checker"
-      ],
-      "last_checked": "2026-12-28 10:13"
+      "last_synced": "2026-12-28 10:14",
+      "last_synced_hash": "7a439967",
+      "missing_upgrades": [],
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:27": {
       "key": "1. Fundamentals:27",
@@ -709,24 +669,20 @@
       "index_status": "Written",
       "sheet_sync": "Synced",
       "written": true,
-      "sync_state": "Needs Update",
+      "sync_state": "Synced",
       "synced_hashes": {
-        "note": "2c22629f",
+        "note": "d3caf093",
         "slide": "83e55a2c",
         "diagram": "e9ca0f11",
         "opener": "3b3a3b17",
-        "rules": "7388b7ce",
+        "rules": "af950841",
         "sd_rules": "7274bdb1",
-        "gate": "eb823552"
+        "gate": "21d2c2bf"
       },
-      "last_synced": "2026-12-28 06:11",
-      "last_synced_hash": "f593c38f",
-      "missing_upgrades": [
-        "Note (9-Section / 9.7in)",
-        "Universal Rules (R138+)",
-        "Rules Gate Checker"
-      ],
-      "last_checked": "2026-12-28 10:13"
+      "last_synced": "2026-12-28 10:14",
+      "last_synced_hash": "7a439967",
+      "missing_upgrades": [],
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:28": {
       "key": "1. Fundamentals:28",
@@ -740,24 +696,20 @@
       "index_status": "Written",
       "sheet_sync": "Synced",
       "written": true,
-      "sync_state": "Needs Update",
+      "sync_state": "Synced",
       "synced_hashes": {
-        "note": "2c22629f",
+        "note": "d3caf093",
         "slide": "83e55a2c",
         "diagram": "e9ca0f11",
         "opener": "3b3a3b17",
-        "rules": "7388b7ce",
+        "rules": "af950841",
         "sd_rules": "7274bdb1",
-        "gate": "eb823552"
+        "gate": "21d2c2bf"
       },
-      "last_synced": "2026-12-28 06:11",
-      "last_synced_hash": "f593c38f",
-      "missing_upgrades": [
-        "Note (9-Section / 9.7in)",
-        "Universal Rules (R138+)",
-        "Rules Gate Checker"
-      ],
-      "last_checked": "2026-12-28 10:13"
+      "last_synced": "2026-12-28 10:14",
+      "last_synced_hash": "7a439967",
+      "missing_upgrades": [],
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:29": {
       "key": "1. Fundamentals:29",
@@ -771,24 +723,20 @@
       "index_status": "Written",
       "sheet_sync": "Synced",
       "written": true,
-      "sync_state": "Needs Update",
+      "sync_state": "Synced",
       "synced_hashes": {
-        "note": "2c22629f",
+        "note": "d3caf093",
         "slide": "83e55a2c",
         "diagram": "e9ca0f11",
         "opener": "3b3a3b17",
-        "rules": "7388b7ce",
+        "rules": "af950841",
         "sd_rules": "7274bdb1",
-        "gate": "eb823552"
+        "gate": "21d2c2bf"
       },
-      "last_synced": "2026-12-28 06:11",
-      "last_synced_hash": "f593c38f",
-      "missing_upgrades": [
-        "Note (9-Section / 9.7in)",
-        "Universal Rules (R138+)",
-        "Rules Gate Checker"
-      ],
-      "last_checked": "2026-12-28 10:13"
+      "last_synced": "2026-12-28 10:14",
+      "last_synced_hash": "7a439967",
+      "missing_upgrades": [],
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:31": {
       "key": "1. Fundamentals:31",
@@ -815,7 +763,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:32": {
       "key": "1. Fundamentals:32",
@@ -834,7 +782,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:33": {
       "key": "1. Fundamentals:33",
@@ -861,7 +809,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:34": {
       "key": "1. Fundamentals:34",
@@ -888,7 +836,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:35": {
       "key": "1. Fundamentals:35",
@@ -907,7 +855,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:36": {
       "key": "1. Fundamentals:36",
@@ -934,7 +882,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:37": {
       "key": "1. Fundamentals:37",
@@ -953,7 +901,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:38": {
       "key": "1. Fundamentals:38",
@@ -972,7 +920,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:39": {
       "key": "1. Fundamentals:39",
@@ -991,7 +939,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:40": {
       "key": "1. Fundamentals:40",
@@ -1018,7 +966,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:42": {
       "key": "1. Fundamentals:42",
@@ -1045,7 +993,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:43": {
       "key": "1. Fundamentals:43",
@@ -1064,7 +1012,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:44": {
       "key": "1. Fundamentals:44",
@@ -1083,7 +1031,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:45": {
       "key": "1. Fundamentals:45",
@@ -1102,7 +1050,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:46": {
       "key": "1. Fundamentals:46",
@@ -1121,7 +1069,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:47": {
       "key": "1. Fundamentals:47",
@@ -1140,7 +1088,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:48": {
       "key": "1. Fundamentals:48",
@@ -1159,7 +1107,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:49": {
       "key": "1. Fundamentals:49",
@@ -1178,7 +1126,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:50": {
       "key": "1. Fundamentals:50",
@@ -1197,7 +1145,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:51": {
       "key": "1. Fundamentals:51",
@@ -1216,7 +1164,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:52": {
       "key": "1. Fundamentals:52",
@@ -1235,7 +1183,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:53": {
       "key": "1. Fundamentals:53",
@@ -1254,7 +1202,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:54": {
       "key": "1. Fundamentals:54",
@@ -1273,7 +1221,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:55": {
       "key": "1. Fundamentals:55",
@@ -1292,7 +1240,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:57": {
       "key": "1. Fundamentals:57",
@@ -1323,7 +1271,7 @@
         "Universal Rules (R138+)",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:58": {
       "key": "1. Fundamentals:58",
@@ -1354,7 +1302,7 @@
         "Universal Rules (R138+)",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:59": {
       "key": "1. Fundamentals:59",
@@ -1385,7 +1333,7 @@
         "Universal Rules (R138+)",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:60": {
       "key": "1. Fundamentals:60",
@@ -1416,7 +1364,7 @@
         "Universal Rules (R138+)",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:61": {
       "key": "1. Fundamentals:61",
@@ -1447,7 +1395,7 @@
         "Universal Rules (R138+)",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:62": {
       "key": "1. Fundamentals:62",
@@ -1478,7 +1426,7 @@
         "Universal Rules (R138+)",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:63": {
       "key": "1. Fundamentals:63",
@@ -1509,7 +1457,7 @@
         "Universal Rules (R138+)",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:64": {
       "key": "1. Fundamentals:64",
@@ -1540,7 +1488,7 @@
         "Universal Rules (R138+)",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:65": {
       "key": "1. Fundamentals:65",
@@ -1571,7 +1519,7 @@
         "Universal Rules (R138+)",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:66": {
       "key": "1. Fundamentals:66",
@@ -1602,7 +1550,7 @@
         "Universal Rules (R138+)",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:67": {
       "key": "1. Fundamentals:67",
@@ -1633,7 +1581,7 @@
         "Universal Rules (R138+)",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:68": {
       "key": "1. Fundamentals:68",
@@ -1664,7 +1612,7 @@
         "Universal Rules (R138+)",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:70": {
       "key": "1. Fundamentals:70",
@@ -1691,7 +1639,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:71": {
       "key": "1. Fundamentals:71",
@@ -1718,7 +1666,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:72": {
       "key": "1. Fundamentals:72",
@@ -1745,7 +1693,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:73": {
       "key": "1. Fundamentals:73",
@@ -1772,7 +1720,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:74": {
       "key": "1. Fundamentals:74",
@@ -1799,7 +1747,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:75": {
       "key": "1. Fundamentals:75",
@@ -1826,7 +1774,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:76": {
       "key": "1. Fundamentals:76",
@@ -1853,7 +1801,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:77": {
       "key": "1. Fundamentals:77",
@@ -1880,7 +1828,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:78": {
       "key": "1. Fundamentals:78",
@@ -1907,7 +1855,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:79": {
       "key": "1. Fundamentals:79",
@@ -1934,7 +1882,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:80": {
       "key": "1. Fundamentals:80",
@@ -1961,7 +1909,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:81": {
       "key": "1. Fundamentals:81",
@@ -1988,7 +1936,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:82": {
       "key": "1. Fundamentals:82",
@@ -2015,7 +1963,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:83": {
       "key": "1. Fundamentals:83",
@@ -2042,7 +1990,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:84": {
       "key": "1. Fundamentals:84",
@@ -2069,7 +2017,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:85": {
       "key": "1. Fundamentals:85",
@@ -2096,7 +2044,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:86": {
       "key": "1. Fundamentals:86",
@@ -2123,7 +2071,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:87": {
       "key": "1. Fundamentals:87",
@@ -2150,7 +2098,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:88": {
       "key": "1. Fundamentals:88",
@@ -2177,7 +2125,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:89": {
       "key": "1. Fundamentals:89",
@@ -2204,7 +2152,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:90": {
       "key": "1. Fundamentals:90",
@@ -2231,7 +2179,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:91": {
       "key": "1. Fundamentals:91",
@@ -2258,7 +2206,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:92": {
       "key": "1. Fundamentals:92",
@@ -2285,7 +2233,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:93": {
       "key": "1. Fundamentals:93",
@@ -2312,7 +2260,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:94": {
       "key": "1. Fundamentals:94",
@@ -2339,7 +2287,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:95": {
       "key": "1. Fundamentals:95",
@@ -2366,7 +2314,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:96": {
       "key": "1. Fundamentals:96",
@@ -2393,7 +2341,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:97": {
       "key": "1. Fundamentals:97",
@@ -2420,7 +2368,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:98": {
       "key": "1. Fundamentals:98",
@@ -2447,7 +2395,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:99": {
       "key": "1. Fundamentals:99",
@@ -2474,7 +2422,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:100": {
       "key": "1. Fundamentals:100",
@@ -2501,7 +2449,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:101": {
       "key": "1. Fundamentals:101",
@@ -2528,7 +2476,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:102": {
       "key": "1. Fundamentals:102",
@@ -2555,7 +2503,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:103": {
       "key": "1. Fundamentals:103",
@@ -2582,7 +2530,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:104": {
       "key": "1. Fundamentals:104",
@@ -2609,7 +2557,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:105": {
       "key": "1. Fundamentals:105",
@@ -2636,7 +2584,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:106": {
       "key": "1. Fundamentals:106",
@@ -2663,7 +2611,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:107": {
       "key": "1. Fundamentals:107",
@@ -2690,7 +2638,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:109": {
       "key": "1. Fundamentals:109",
@@ -2717,7 +2665,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:110": {
       "key": "1. Fundamentals:110",
@@ -2744,7 +2692,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:111": {
       "key": "1. Fundamentals:111",
@@ -2771,7 +2719,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:112": {
       "key": "1. Fundamentals:112",
@@ -2798,7 +2746,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:113": {
       "key": "1. Fundamentals:113",
@@ -2825,7 +2773,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:114": {
       "key": "1. Fundamentals:114",
@@ -2852,7 +2800,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:115": {
       "key": "1. Fundamentals:115",
@@ -2879,7 +2827,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:116": {
       "key": "1. Fundamentals:116",
@@ -2906,7 +2854,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:117": {
       "key": "1. Fundamentals:117",
@@ -2933,7 +2881,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:118": {
       "key": "1. Fundamentals:118",
@@ -2960,7 +2908,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:119": {
       "key": "1. Fundamentals:119",
@@ -2987,7 +2935,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:120": {
       "key": "1. Fundamentals:120",
@@ -3014,7 +2962,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:121": {
       "key": "1. Fundamentals:121",
@@ -3041,7 +2989,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:122": {
       "key": "1. Fundamentals:122",
@@ -3068,7 +3016,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:123": {
       "key": "1. Fundamentals:123",
@@ -3095,7 +3043,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:124": {
       "key": "1. Fundamentals:124",
@@ -3122,7 +3070,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:125": {
       "key": "1. Fundamentals:125",
@@ -3149,7 +3097,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:126": {
       "key": "1. Fundamentals:126",
@@ -3176,7 +3124,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:127": {
       "key": "1. Fundamentals:127",
@@ -3203,7 +3151,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:128": {
       "key": "1. Fundamentals:128",
@@ -3230,7 +3178,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:129": {
       "key": "1. Fundamentals:129",
@@ -3257,7 +3205,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:130": {
       "key": "1. Fundamentals:130",
@@ -3284,7 +3232,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:132": {
       "key": "1. Fundamentals:132",
@@ -3311,7 +3259,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:133": {
       "key": "1. Fundamentals:133",
@@ -3338,7 +3286,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:134": {
       "key": "1. Fundamentals:134",
@@ -3365,7 +3313,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:135": {
       "key": "1. Fundamentals:135",
@@ -3392,7 +3340,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:136": {
       "key": "1. Fundamentals:136",
@@ -3419,7 +3367,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:137": {
       "key": "1. Fundamentals:137",
@@ -3446,7 +3394,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:138": {
       "key": "1. Fundamentals:138",
@@ -3473,7 +3421,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:139": {
       "key": "1. Fundamentals:139",
@@ -3500,7 +3448,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:140": {
       "key": "1. Fundamentals:140",
@@ -3527,7 +3475,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:141": {
       "key": "1. Fundamentals:141",
@@ -3554,7 +3502,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:142": {
       "key": "1. Fundamentals:142",
@@ -3581,7 +3529,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:143": {
       "key": "1. Fundamentals:143",
@@ -3608,7 +3556,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:144": {
       "key": "1. Fundamentals:144",
@@ -3635,7 +3583,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:145": {
       "key": "1. Fundamentals:145",
@@ -3662,7 +3610,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:146": {
       "key": "1. Fundamentals:146",
@@ -3681,7 +3629,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:147": {
       "key": "1. Fundamentals:147",
@@ -3700,7 +3648,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:148": {
       "key": "1. Fundamentals:148",
@@ -3719,7 +3667,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:149": {
       "key": "1. Fundamentals:149",
@@ -3738,7 +3686,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:150": {
       "key": "1. Fundamentals:150",
@@ -3757,7 +3705,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:151": {
       "key": "1. Fundamentals:151",
@@ -3776,7 +3724,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:152": {
       "key": "1. Fundamentals:152",
@@ -3795,7 +3743,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:154": {
       "key": "1. Fundamentals:154",
@@ -3814,7 +3762,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:155": {
       "key": "1. Fundamentals:155",
@@ -3833,7 +3781,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:156": {
       "key": "1. Fundamentals:156",
@@ -3852,7 +3800,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:157": {
       "key": "1. Fundamentals:157",
@@ -3871,7 +3819,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:158": {
       "key": "1. Fundamentals:158",
@@ -3890,7 +3838,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:159": {
       "key": "1. Fundamentals:159",
@@ -3909,7 +3857,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:160": {
       "key": "1. Fundamentals:160",
@@ -3928,7 +3876,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:161": {
       "key": "1. Fundamentals:161",
@@ -3947,7 +3895,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:162": {
       "key": "1. Fundamentals:162",
@@ -3966,7 +3914,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:163": {
       "key": "1. Fundamentals:163",
@@ -3985,7 +3933,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:164": {
       "key": "1. Fundamentals:164",
@@ -4004,7 +3952,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:165": {
       "key": "1. Fundamentals:165",
@@ -4023,7 +3971,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:166": {
       "key": "1. Fundamentals:166",
@@ -4042,7 +3990,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:167": {
       "key": "1. Fundamentals:167",
@@ -4061,7 +4009,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:169": {
       "key": "1. Fundamentals:169",
@@ -4088,7 +4036,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:170": {
       "key": "1. Fundamentals:170",
@@ -4107,7 +4055,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:171": {
       "key": "1. Fundamentals:171",
@@ -4126,7 +4074,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:172": {
       "key": "1. Fundamentals:172",
@@ -4145,7 +4093,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:173": {
       "key": "1. Fundamentals:173",
@@ -4164,7 +4112,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:174": {
       "key": "1. Fundamentals:174",
@@ -4183,7 +4131,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:175": {
       "key": "1. Fundamentals:175",
@@ -4202,7 +4150,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:176": {
       "key": "1. Fundamentals:176",
@@ -4221,7 +4169,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:177": {
       "key": "1. Fundamentals:177",
@@ -4248,7 +4196,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:178": {
       "key": "1. Fundamentals:178",
@@ -4275,7 +4223,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:179": {
       "key": "1. Fundamentals:179",
@@ -4302,7 +4250,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:180": {
       "key": "1. Fundamentals:180",
@@ -4329,7 +4277,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:182": {
       "key": "1. Fundamentals:182",
@@ -4356,7 +4304,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:183": {
       "key": "1. Fundamentals:183",
@@ -4383,7 +4331,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:184": {
       "key": "1. Fundamentals:184",
@@ -4410,7 +4358,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:185": {
       "key": "1. Fundamentals:185",
@@ -4437,7 +4385,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:186": {
       "key": "1. Fundamentals:186",
@@ -4464,7 +4412,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:187": {
       "key": "1. Fundamentals:187",
@@ -4491,7 +4439,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:188": {
       "key": "1. Fundamentals:188",
@@ -4518,7 +4466,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:189": {
       "key": "1. Fundamentals:189",
@@ -4545,7 +4493,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:191": {
       "key": "1. Fundamentals:191",
@@ -4572,7 +4520,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:192": {
       "key": "1. Fundamentals:192",
@@ -4591,7 +4539,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:193": {
       "key": "1. Fundamentals:193",
@@ -4610,7 +4558,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:194": {
       "key": "1. Fundamentals:194",
@@ -4629,7 +4577,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:195": {
       "key": "1. Fundamentals:195",
@@ -4648,7 +4596,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:196": {
       "key": "1. Fundamentals:196",
@@ -4667,7 +4615,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:197": {
       "key": "1. Fundamentals:197",
@@ -4686,7 +4634,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:199": {
       "key": "1. Fundamentals:199",
@@ -4705,7 +4653,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:200": {
       "key": "1. Fundamentals:200",
@@ -4724,7 +4672,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:201": {
       "key": "1. Fundamentals:201",
@@ -4743,7 +4691,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:202": {
       "key": "1. Fundamentals:202",
@@ -4762,7 +4710,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:203": {
       "key": "1. Fundamentals:203",
@@ -4781,7 +4729,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:204": {
       "key": "1. Fundamentals:204",
@@ -4800,7 +4748,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:205": {
       "key": "1. Fundamentals:205",
@@ -4819,7 +4767,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:206": {
       "key": "1. Fundamentals:206",
@@ -4838,7 +4786,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:207": {
       "key": "1. Fundamentals:207",
@@ -4857,7 +4805,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:209": {
       "key": "1. Fundamentals:209",
@@ -4884,7 +4832,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:210": {
       "key": "1. Fundamentals:210",
@@ -4911,7 +4859,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:212": {
       "key": "1. Fundamentals:212",
@@ -4938,7 +4886,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:213": {
       "key": "1. Fundamentals:213",
@@ -4965,7 +4913,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:214": {
       "key": "1. Fundamentals:214",
@@ -4992,7 +4940,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:215": {
       "key": "1. Fundamentals:215",
@@ -5019,7 +4967,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:217": {
       "key": "1. Fundamentals:217",
@@ -5046,7 +4994,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:218": {
       "key": "1. Fundamentals:218",
@@ -5073,7 +5021,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:219": {
       "key": "1. Fundamentals:219",
@@ -5100,7 +5048,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:220": {
       "key": "1. Fundamentals:220",
@@ -5127,7 +5075,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:222": {
       "key": "1. Fundamentals:222",
@@ -5146,7 +5094,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:223": {
       "key": "1. Fundamentals:223",
@@ -5165,7 +5113,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:224": {
       "key": "1. Fundamentals:224",
@@ -5184,7 +5132,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:225": {
       "key": "1. Fundamentals:225",
@@ -5203,7 +5151,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:226": {
       "key": "1. Fundamentals:226",
@@ -5222,7 +5170,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:227": {
       "key": "1. Fundamentals:227",
@@ -5241,7 +5189,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:228": {
       "key": "1. Fundamentals:228",
@@ -5260,7 +5208,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:229": {
       "key": "1. Fundamentals:229",
@@ -5279,7 +5227,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:230": {
       "key": "1. Fundamentals:230",
@@ -5298,7 +5246,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:231": {
       "key": "1. Fundamentals:231",
@@ -5317,7 +5265,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:232": {
       "key": "1. Fundamentals:232",
@@ -5336,7 +5284,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:233": {
       "key": "1. Fundamentals:233",
@@ -5355,7 +5303,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:234": {
       "key": "1. Fundamentals:234",
@@ -5374,7 +5322,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:235": {
       "key": "1. Fundamentals:235",
@@ -5393,7 +5341,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:236": {
       "key": "1. Fundamentals:236",
@@ -5420,7 +5368,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:237": {
       "key": "1. Fundamentals:237",
@@ -5439,7 +5387,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:238": {
       "key": "1. Fundamentals:238",
@@ -5458,7 +5406,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:239": {
       "key": "1. Fundamentals:239",
@@ -5477,7 +5425,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:240": {
       "key": "1. Fundamentals:240",
@@ -5496,7 +5444,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:241": {
       "key": "1. Fundamentals:241",
@@ -5515,7 +5463,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:242": {
       "key": "1. Fundamentals:242",
@@ -5534,7 +5482,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:243": {
       "key": "1. Fundamentals:243",
@@ -5553,7 +5501,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:244": {
       "key": "1. Fundamentals:244",
@@ -5572,7 +5520,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:245": {
       "key": "1. Fundamentals:245",
@@ -5591,7 +5539,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:246": {
       "key": "1. Fundamentals:246",
@@ -5610,7 +5558,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:247": {
       "key": "1. Fundamentals:247",
@@ -5629,7 +5577,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:248": {
       "key": "1. Fundamentals:248",
@@ -5648,7 +5596,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:249": {
       "key": "1. Fundamentals:249",
@@ -5667,7 +5615,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:250": {
       "key": "1. Fundamentals:250",
@@ -5686,7 +5634,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:251": {
       "key": "1. Fundamentals:251",
@@ -5705,7 +5653,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:252": {
       "key": "1. Fundamentals:252",
@@ -5724,7 +5672,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:253": {
       "key": "1. Fundamentals:253",
@@ -5743,7 +5691,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:254": {
       "key": "1. Fundamentals:254",
@@ -5762,7 +5710,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "1. Fundamentals:255": {
       "key": "1. Fundamentals:255",
@@ -5781,7 +5729,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:3": {
       "key": "2. HLD:3",
@@ -5808,7 +5756,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:5": {
       "key": "2. HLD:5",
@@ -5827,7 +5775,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:6": {
       "key": "2. HLD:6",
@@ -5854,7 +5802,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:8": {
       "key": "2. HLD:8",
@@ -5881,7 +5829,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:9": {
       "key": "2. HLD:9",
@@ -5908,7 +5856,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:10": {
       "key": "2. HLD:10",
@@ -5927,7 +5875,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:11": {
       "key": "2. HLD:11",
@@ -5946,7 +5894,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:12": {
       "key": "2. HLD:12",
@@ -5965,7 +5913,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:13": {
       "key": "2. HLD:13",
@@ -5992,7 +5940,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:14": {
       "key": "2. HLD:14",
@@ -6011,7 +5959,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:15": {
       "key": "2. HLD:15",
@@ -6030,7 +5978,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:16": {
       "key": "2. HLD:16",
@@ -6049,7 +5997,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:17": {
       "key": "2. HLD:17",
@@ -6068,7 +6016,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:18": {
       "key": "2. HLD:18",
@@ -6087,7 +6035,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:19": {
       "key": "2. HLD:19",
@@ -6106,7 +6054,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:20": {
       "key": "2. HLD:20",
@@ -6125,7 +6073,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:21": {
       "key": "2. HLD:21",
@@ -6144,7 +6092,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:22": {
       "key": "2. HLD:22",
@@ -6163,7 +6111,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:23": {
       "key": "2. HLD:23",
@@ -6182,7 +6130,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:24": {
       "key": "2. HLD:24",
@@ -6201,7 +6149,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:25": {
       "key": "2. HLD:25",
@@ -6220,7 +6168,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:26": {
       "key": "2. HLD:26",
@@ -6239,7 +6187,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:28": {
       "key": "2. HLD:28",
@@ -6258,7 +6206,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:29": {
       "key": "2. HLD:29",
@@ -6285,7 +6233,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:30": {
       "key": "2. HLD:30",
@@ -6312,7 +6260,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:31": {
       "key": "2. HLD:31",
@@ -6339,7 +6287,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:32": {
       "key": "2. HLD:32",
@@ -6358,7 +6306,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:33": {
       "key": "2. HLD:33",
@@ -6377,7 +6325,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:34": {
       "key": "2. HLD:34",
@@ -6404,7 +6352,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:35": {
       "key": "2. HLD:35",
@@ -6423,7 +6371,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:37": {
       "key": "2. HLD:37",
@@ -6450,7 +6398,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:38": {
       "key": "2. HLD:38",
@@ -6469,7 +6417,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:39": {
       "key": "2. HLD:39",
@@ -6488,7 +6436,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:40": {
       "key": "2. HLD:40",
@@ -6507,7 +6455,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:41": {
       "key": "2. HLD:41",
@@ -6526,7 +6474,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:42": {
       "key": "2. HLD:42",
@@ -6545,7 +6493,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:43": {
       "key": "2. HLD:43",
@@ -6564,7 +6512,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:44": {
       "key": "2. HLD:44",
@@ -6583,7 +6531,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:45": {
       "key": "2. HLD:45",
@@ -6602,7 +6550,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:46": {
       "key": "2. HLD:46",
@@ -6621,7 +6569,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:47": {
       "key": "2. HLD:47",
@@ -6640,7 +6588,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:49": {
       "key": "2. HLD:49",
@@ -6659,7 +6607,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:50": {
       "key": "2. HLD:50",
@@ -6678,7 +6626,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:51": {
       "key": "2. HLD:51",
@@ -6697,7 +6645,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:52": {
       "key": "2. HLD:52",
@@ -6716,7 +6664,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:53": {
       "key": "2. HLD:53",
@@ -6735,7 +6683,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:55": {
       "key": "2. HLD:55",
@@ -6754,7 +6702,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:56": {
       "key": "2. HLD:56",
@@ -6781,7 +6729,7 @@
         "System Design Rules",
         "Rules Gate Checker"
       ],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:57": {
       "key": "2. HLD:57",
@@ -6800,7 +6748,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:58": {
       "key": "2. HLD:58",
@@ -6819,7 +6767,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:59": {
       "key": "2. HLD:59",
@@ -6838,7 +6786,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:60": {
       "key": "2. HLD:60",
@@ -6857,7 +6805,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:61": {
       "key": "2. HLD:61",
@@ -6876,7 +6824,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:62": {
       "key": "2. HLD:62",
@@ -6895,7 +6843,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:64": {
       "key": "2. HLD:64",
@@ -6914,7 +6862,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:65": {
       "key": "2. HLD:65",
@@ -6933,7 +6881,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:66": {
       "key": "2. HLD:66",
@@ -6952,7 +6900,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:67": {
       "key": "2. HLD:67",
@@ -6971,7 +6919,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:68": {
       "key": "2. HLD:68",
@@ -6990,7 +6938,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:69": {
       "key": "2. HLD:69",
@@ -7009,7 +6957,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:70": {
       "key": "2. HLD:70",
@@ -7028,7 +6976,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:71": {
       "key": "2. HLD:71",
@@ -7047,7 +6995,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:72": {
       "key": "2. HLD:72",
@@ -7066,7 +7014,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:74": {
       "key": "2. HLD:74",
@@ -7085,7 +7033,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:75": {
       "key": "2. HLD:75",
@@ -7104,7 +7052,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:76": {
       "key": "2. HLD:76",
@@ -7123,7 +7071,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:77": {
       "key": "2. HLD:77",
@@ -7142,7 +7090,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:78": {
       "key": "2. HLD:78",
@@ -7161,7 +7109,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:79": {
       "key": "2. HLD:79",
@@ -7180,7 +7128,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:81": {
       "key": "2. HLD:81",
@@ -7199,7 +7147,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:82": {
       "key": "2. HLD:82",
@@ -7218,7 +7166,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:83": {
       "key": "2. HLD:83",
@@ -7237,7 +7185,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:84": {
       "key": "2. HLD:84",
@@ -7256,7 +7204,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:85": {
       "key": "2. HLD:85",
@@ -7275,7 +7223,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:86": {
       "key": "2. HLD:86",
@@ -7294,7 +7242,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:87": {
       "key": "2. HLD:87",
@@ -7313,7 +7261,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:88": {
       "key": "2. HLD:88",
@@ -7332,7 +7280,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:89": {
       "key": "2. HLD:89",
@@ -7351,7 +7299,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:90": {
       "key": "2. HLD:90",
@@ -7370,7 +7318,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:91": {
       "key": "2. HLD:91",
@@ -7389,7 +7337,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:92": {
       "key": "2. HLD:92",
@@ -7408,7 +7356,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:93": {
       "key": "2. HLD:93",
@@ -7427,7 +7375,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:94": {
       "key": "2. HLD:94",
@@ -7446,7 +7394,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:95": {
       "key": "2. HLD:95",
@@ -7465,7 +7413,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     },
     "2. HLD:96": {
       "key": "2. HLD:96",
@@ -7484,7 +7432,7 @@
       "last_synced": "",
       "last_synced_hash": "",
       "missing_upgrades": [],
-      "last_checked": "2026-12-28 10:13"
+      "last_checked": "2026-12-28 10:14"
     }
   }
 }
