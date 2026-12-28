@@ -13,7 +13,7 @@
     { "id": "orchestrator",         "role": "Orchestrator (Control Plane)",     "model": "inherit",           "write_tools": true,  "web": false, "prompt": "multi_agent/agents/01_orchestrator.md" },
     { "id": "research-source",      "role": "Research & Source Specialist",     "model": "inherit",           "write_tools": false, "web": true,  "prompt": "multi_agent/agents/02_research_source.md" },
     { "id": "content-writer",       "role": "Content Writer Specialist",        "model": "Gemini Neon (High)","write_tools": true,  "web": false, "prompt": "multi_agent/agents/03_content_writer.md" },
-    { "id": "visual-deck-builder",  "role": "Visual & Deck Builder",            "model": "inherit",           "write_tools": true,  "web": false, "prompt": "multi_agent/agents/04_visual_deck_builder.md" },
+    { "id": "visual-deck-builder",  "role": "Visual & Deck Builder",            "model": "Gemini Neon (High)","write_tools": true,  "web": false, "prompt": "multi_agent/agents/04_visual_deck_builder.md" },
     { "id": "rules-auditor",        "role": "Rules Gate & Clarity Auditor",     "model": "Gemini Neon (High)","write_tools": false, "web": false, "prompt": "multi_agent/agents/05_rules_auditor.md" },
     { "id": "cloud-publisher",      "role": "Cloud Publisher & Sheet Manager",  "model": "inherit",           "write_tools": true,  "web": false, "prompt": "multi_agent/agents/06_cloud_publisher.md" }
   ],
