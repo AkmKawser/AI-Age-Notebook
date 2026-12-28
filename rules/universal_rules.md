@@ -1968,13 +1968,15 @@ _Dedicated standard for all animated Google Slides presentations across every su
 
 ---
 
-### Rule 147: Mandatory Illustrated Analogies & Proactive Concept-Enrichment Visuals (Category D/E, added 2026-12-28)
+### Rule 147: Mandatory Illustrated Analogies, 3-Tier Resilient Fallback Pipeline & Concept-Enrichment Visuals (Category D/E, added 2026-12-28)
 
-- **Why (User Catch on `0.2 OSI Model`):** Teaching an everyday visual analogy in prose (like Russian Matryoshka nesting dolls for the 7 OSI layers) while embedding only 4 generic rectangular boxes (`Inner Doll → Port Doll`) wastes the power of visual learning for absolute beginners.
-- **Mandatory Standard (Every Note, Every Subject, Single-Agent & Multi-Agent):**
-  1. **Mandatory Nano Banana (`image-generator`) Analogy Illustration (`Section 2`):** Whenever a note uses a real-world analogy or metaphor (e.g., Russian Matryoshka dolls, nested envelopes, airport security lanes, traffic intersections, restaurant order tickets), you **MUST use Nano Banana (`image-generator` subagent)** to generate a crisp, labeled custom editorial illustration depicting the actual analogy object mapped directly to the technical layers/parts. **NEVER** substitute generic rectangular boxes or fallback SVG boxes for an analogy!
-  2. **Proactive Visual-Opportunity Scan (`Agent 03` + `Agent 04`):** Before finalizing any note, actively scan every section for any concept, metaphor, hardware component, or mental model that becomes 2× easier for a 0-knowledge beginner to grasp with an illustration, diagram, or adapted visual — and add it!
-  3. **Audit Gate (`Agent 05`):** Verify that Section 2's analogy visual actually illustrates the named real-world metaphor (not generic placeholder boxes) and that every major visualizable concept in the note has a clear, crisp, typo-free visual.
+- **Why (User Catch on `0.2 OSI Model`):** Teaching an everyday visual analogy in prose (like Russian Matryoshka nesting dolls for the 7 OSI layers) while embedding only 4 generic rectangular boxes (`Inner Doll → Port Doll`) wastes the power of visual learning for absolute beginners — and relying solely on one cloud image model can block publishing during `HTTP 503` capacity outages.
+- **Mandatory 3-Tier Resilient Illustration Pipeline (Every Note, Every Subject, Single-Agent & Multi-Agent):**
+  1. **Tier 1 — Primary: Nano Banana (`image-generator` subagent):** Always try **Nano Banana (`image-generator`)** first to generate a crisp, labeled custom editorial illustration depicting the actual analogy object mapped directly to the technical layers/parts. If it hits a transient `HTTP 503` / timeout, retry once after a short backoff.
+  2. **Tier 2 — Optional Secondary AI Image API:** If the user configures an external image API (e.g., Imagen, OpenAI `gpt-image-1`, or Flux), automatically fall back to it using the same prompt before dropping to Tier 3.
+  3. **Tier 3 — Guaranteed Fallback: Local Playwright Layered Vector Editorial Scene (`4K PNG`):** When cloud AI image capacity is unavailable, render a **rich, shaded, layered flat-vector editorial illustration** via Playwright Chromium → lossless **4K PNG** (tightly auto-cropped per Rule 116) drawing the **actual physical metaphor objects** (envelopes, locked safes, mailrooms, towers, phones, waiting rooms, tunnels) with **exact, typo-free labels** — **NEVER** generic plain rectangular boxes! Mark it `vector_fallback` in the spec/caption log so it can optionally be upgraded to Nano Banana art later.
+- **Proactive Visual-Opportunity Scan (`Agent 03` + `Agent 04`):** Before finalizing any note, actively scan every section for any concept, metaphor, hardware component, or mental model that becomes 2× easier for a 0-knowledge beginner to grasp with an illustration, diagram, or adapted visual — and add it!
+- **Audit Gate (`Agent 05`):** Verify that every analogy visual genuinely depicts the named real-world metaphor (whether via Tier 1 Nano Banana or Tier 3 Layered Vector Editorial Art — return **`FAIL`** if plain generic placeholder boxes are used!) and that every major visualizable concept in the note has a clear, crisp, typo-free visual.
 
 ---
 
