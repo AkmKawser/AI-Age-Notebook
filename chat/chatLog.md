@@ -5390,3 +5390,7 @@ This file records the chronological session log of all user requests, architectu
   - Callouts: `9.8 pt -> 10.5 pt` (`1.25` line spacing) · Tables: `9.4/9.1 pt -> 10.2/10.0 pt` (`1.20` line spacing)
   - Code (`Consolas`): `9.2 pt -> 10.0 pt` · Captions: `8.9 pt -> 9.4 pt` · H2: `14.0 pt -> 15.5 pt` · Title: `19.5 pt -> 21.0 pt`
 - **Live Upload:** Rebuilt & updated `0.2 OSI Model` (`1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg`, `5,293 KB`) **in-place**.
+
+## 2026-12-29 00:22 — Added 2-Mode Source Scope Switch (`SOURCE_ONLY` vs. `FULL_RESEARCH`) to Rule 149
+- **User Decision:** Approved adding the closed-book **`SOURCE_ONLY`** mode so users can specify *"no external research"* and have agents format/visualize **100% strictly from the provided source(s)** (`Ref #1 = 100%`, zero `search_web` calls, zero Tier 2 additions).
+- **Updated:** `rules/universal_rules.md`, `AGENTS.md`, `multi_agent/agents/02_research_source.md`, `03_content_writer.md`, and `05_rules_auditor.md` (allowing plain-English Blue `#1D4ED8` inline definitions and proactive Rule 150 diagrams of *that source's* concepts).
