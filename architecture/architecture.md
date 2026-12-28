@@ -6,16 +6,16 @@
 
 ![AI-Age Notebook — 6-Agent Multi-Agent Architecture](architecture%20image/multi_agent_architecture.png)
 
-### Agent Separation of Duties
+### Agent Separation of Duties (Model & Task Roster)
 
-| Agent | File | Write Tools | Web | Responsibility |
-|---|---|---|---|---|
-| **01 · Orchestrator** | `multi_agent/agents/01_orchestrator.md` | Yes | No | HITL check, stage routing, retry loops, final report |
-| **02 · Research & Source** | `multi_agent/agents/02_research_source.md` | No | Yes | Stream-extract lectures, verify RFCs/docs, gather Sheet links |
-| **03 · Content Writer** | `multi_agent/agents/03_content_writer.md` | Yes | No | Author beginner-friendly 9-Section + Rule 138 specs |
-| **04 · Visual & Deck Builder** | `multi_agent/agents/04_visual_deck_builder.md` | Yes | No | Render 4K PNGs, moving frames, comics, `.docx`, `30-Slide` `.pptx` |
-| **05 · Rules Gate & Auditor** | `multi_agent/agents/05_rules_auditor.md` | No | No | Independent `watch_rules_gate.py`, Rule 138 & visual QA gate |
-| **06 · Cloud Publisher & Sheet Manager** | `multi_agent/agents/06_cloud_publisher.md` | Yes | No | Bare PowerShell Drive/Sheets, in-place updates, `PASTE_FORMAT`, PNG Sheet QA, `.trash` safety |
+| Agent | File | Assigned Model | Write Tools | Web | Responsibility |
+|---|---|---|---|---|---|
+| **01 · Orchestrator** | `multi_agent/agents/01_orchestrator.md` | `inherit` | Yes | No | HITL check (Rule 139), stage routing (`02 → 06`), retry loops (`max 2`), final report |
+| **02 · Research & Source** | `multi_agent/agents/02_research_source.md` | `inherit` | No | Yes | Stream-extract lectures, verify RFCs/docs, supply `source_tag` (Rule 141) & Prerequisite / Concept-Placement Plan |
+| **03 · Content Writer** | `multi_agent/agents/03_content_writer.md` | **`Gemini Neon (High)`** | Yes | No | Author **Inverted Pyramid + `TEEL`** 9-Section notes, 1-term-per-row Rule 138 glossaries, Rule 141 tags, newline Rule 64 markers & runnable Section 5 code/CLI |
+| **04 · Visual & Deck Builder** | `multi_agent/agents/04_visual_deck_builder.md` | `inherit` | Yes | No | Render 4K PNGs, moving frames, comics, **Diagram-First** `.docx` (`#FEF08A` Rule 141 highlights & real `*italic*`), `30-Slide` `.pptx` |
+| **05 · Rules Gate & Auditor** | `multi_agent/agents/05_rules_auditor.md` | **`Gemini Neon (High)`** | No | No | Independent `watch_rules_gate.py`, strict **Cold-Read Fresher Audit**, **Intro/`TEEL`/no-forward-reference check**, Rule 138/140/141/64 & visual QA |
+| **06 · Cloud Publisher & Sheet Manager** | `multi_agent/agents/06_cloud_publisher.md` | `inherit` | Yes | No | Bare PowerShell Drive/Sheets, in-place updates, `403` backoff, `PASTE_FORMAT`, `/present` Slides links (Col `D`), PNG Sheet QA, `.trash` safety |
 
 > **Source Attribution**: Derived from `rules/universal_rules.md` (Universal Rules and canonical folder structure), `engine/` computational core, and the repository layout of `0.FUNDAMENTALS/`, `1.LLD/`, and `2.HLD/`.
 

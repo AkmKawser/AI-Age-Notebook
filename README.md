@@ -31,6 +31,17 @@ flowchart TB
 
 See [`multi_agent/README.md`](multi_agent/README.md), [`multi_agent/config.json`](multi_agent/config.json), and [`multi_agent/schemas/handoff_contract.md`](multi_agent/schemas/handoff_contract.md).
 
+### Sub-Agent Model & Task Assignment
+
+| # | Sub-Agent | Assigned Model | Write | Web | Assigned Tasks |
+|---|---|---|---|---|---|
+| **01** | **Orchestrator** (`01_orchestrator.md`) | `inherit` | Yes | No | HITL gate (Rule 139), reads `sheet_memory.md`, routes stages `02 → 06`, manages audit retries (`max 2`), announces & reports |
+| **02** | **Research & Source** (`02_research_source.md`) | `inherit` | No | Yes | Stream-extracts course transcripts & PDFs, verifies official RFCs/docs, builds `source_tag` (Rule 141) & **Prerequisite / Concept-Placement Plan** |
+| **03** | **Content Writer** (`03_content_writer.md`) | **`Gemini Neon (High)`** | Yes | No | Writes **Inverted Pyramid Intro + `TEEL`** 9-Section notes, Blue `#1D4ED8` inline defs, newline Rule 64 markers, 1-term-per-row Rule 138 glossaries, Rule 141 `[Source: ...]` tags, and runnable Section 5 code/CLI |
+| **04** | **Visual & Deck Builder** (`04_visual_deck_builder.md`) | `inherit` | Yes | No | Renders 4K `5×` Retina Pro C4-Plus PNGs (`9.7 in`), 8 moving wire frames, 4-panel comics, **Diagram-First** `.docx` (with `#FEF08A` yellow highlights & real `*italic*`), and `30-Slide` Zero-GIF `.pptx` decks |
+| **05** | **Rules Gate & Clarity Auditor** (`05_rules_auditor.md`) | **`Gemini Neon (High)`** | No | No | Runs `watch_rules_gate.py`, strict **Cold-Read Fresher Audit**, **Inverted Pyramid / `TEEL` & no-forward-reference check**, Rule 138/140/141/64 verification, markdown leak check & visual PNG QA |
+| **06** | **Cloud Publisher & Sheet Manager** (`06_cloud_publisher.md`) | `inherit` | Yes | No | Owns 100% of bare PowerShell `gdrive`/`gsheets`: in-place updates, `403` backoff, `PASTE_FORMAT`, `28 px` rows, `/present` Slides links in Col `D`, PNG visual Sheet QA, `0` local `.pptx`, `.trash` quarantine (Rules 135/136) & `Dashboard` reconciliation |
+
 ## Dual-Mode Workflow (`main`)
 
 | Mode | Folder | When to Use |
