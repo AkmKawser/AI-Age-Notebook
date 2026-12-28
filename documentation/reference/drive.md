@@ -984,6 +984,10 @@ Folder for Backend Protocols. Holds the notes of this topic.
 | `0.10 HTTP-2 (Binary Framing, Streams, Multiplexing & HPACK).gdoc` | Note: HTTP-2 (Binary Framing, Streams, Multiplexing & HPACK) | Study this topic |
 | `0.11 HTTP-3 (QUIC over UDP, 0-RTT & Stream Independence).gdoc` | Note: HTTP-3 (QUIC over UDP, 0-RTT & Stream Independence) | Study this topic |
 | `0.12 gRPC (HTTP-2 + Protobuf, RPC Modes & Deadlines).gdoc` | Note: gRPC (HTTP-2 + Protobuf, RPC Modes & Deadlines) | Study this topic |
+| `0.13 WebRTC (Peer-to-Peer, STUN, TURN, ICE & SDP).gdoc` | Note: WebRTC (Peer-to-Peer, STUN, TURN, ICE & SDP) | Study this topic |
+| `0.2 OSI Model (Backend Engineer's View of the 7 Layers).gdoc` | Note: OSI Model (Backend Engineer's View of the 7 Layers) | Study this topic |
+| `0.3 Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation).gdoc` | Note: Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation) | Study this topic |
+| `0.4 UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases).gdoc` | Note: UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases) | Study this topic |
 
 ## `The Notebook/1. Fundamentals/Backend Protocols/Slides - Backend Protocols/`
 
