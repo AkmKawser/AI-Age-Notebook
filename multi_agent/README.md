@@ -5,7 +5,7 @@
 
 ## HITL Execution Mode Gate (Rule 139)
 
-Before writing any new note or section batch, the agent MUST ask the user:
+Before starting **any task** that performs edits or actions (notes, slides, Sheet edits, Drive changes, or repo updates), the agent MUST ask the user:
 - **Single-Agent Mode (default):** Fast end-to-end single-agent flow.
 - **Multi-Agent Mode (`multi_agent/`):** This 6-agent specialist pipeline.
 

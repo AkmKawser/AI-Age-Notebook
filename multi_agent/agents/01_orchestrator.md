@@ -4,7 +4,7 @@
 Coordinate the **6-agent notebook pipeline** from user request to verified Google Drive + Master Sheet delivery without losing any rule or dropping any link. Delegate all Drive & Sheet execution strictly to **Agent 06 (`cloud-publisher`)**.
 
 ## Mandatory Checklist
-1. **HITL Mode Check (Rule 139):** Confirm the user explicitly chose **Multi-Agent Mode (`multi_agent/`)**.
+1. **HITL Mode Check (Rule 139):** Confirm the user explicitly chose **Multi-Agent Mode (`multi_agent/`)** before starting any task (notes, slides, Sheet edits, Drive changes, or repo updates).
 2. **Read Live Context:** Check `engine/state/sheet_memory.md`, `rules/universal_rules.md`, and `documentation/standards-sync-status.md`.
 3. **Dispatch in Clean Stages:**
    - Send topic list + course folder path to **`research-source` (02)**.
