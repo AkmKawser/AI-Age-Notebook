@@ -1,5 +1,22 @@
 # Live agent activity (newest first, information only)
 
+- 05:58 [agent not identified] changed: .agents_live/events.jsonl
+- 05:58 [agent not identified] changed: .agents_live/FEED.md
+- 05:58 [agent not identified] changed: .agents_live/events.jsonl
+- 05:58 [agent not identified] changed: .agents_live/FEED.md
+- 05:58 [agent not identified] changed: .agents_live/events.jsonl
+- 05:58 [agent not identified] changed: .agents_live/FEED.md
+- 05:58 [agent not identified] changed: documentation/reference/files-project.md
+- 05:58 [agent not identified] changed: documentation/reference/INDEX.md
+- 05:58 [agent not identified] changed: .agents_live/events.jsonl
+- 05:58 [agent not identified] changed: .agents_live/FEED.md
+- 05:57 [agent not identified] changed: engine/state/note_standards_ledger.json
+- 05:57 [agent not identified] changed: documentation/standards-sync-status.md
+- 05:57 [agent not identified] changed: .agents_live/events.jsonl
+- 05:57 [agent not identified] changed: .agents_live/FEED.md
+- 05:57 [agent not identified] changed: .agents_live/events.jsonl
+- 05:57 [agent not identified] changed: .agents_live/FEED.md
+- 05:57 [agent not identified] commit: b67d3f75 Update project engine and documentation
 - 05:57 [agent not identified] changed: .agents_live/events.jsonl
 - 05:57 [agent not identified] changed: .agents_live/FEED.md
 - 05:57 [agent not identified] changed: .agents_live/events.jsonl
@@ -23,20 +40,3 @@
 - 05:57 [antigravity] cloud write: gdrive update
 - 05:57 [agent not identified] changed: .agents_live/events.jsonl
 - 05:57 [agent not identified] changed: .agents_live/FEED.md
-- 05:56 [agent not identified] changed: engine/state/sheet_standards_sync_raw.json
-- 05:56 [agent not identified] changed: engine/state/sheet_standards_sync_batch.json
-- 05:56 [agent not identified] changed: engine/state/note_standards_ledger.json
-- 05:56 [agent not identified] changed: documentation/standards-sync-status.md
-- 05:56 [agent not identified] changed: .agents_live/events.jsonl
-- 05:56 [agent not identified] changed: .agents_live/cursor-antigravity-79ecc361-13c.json
-- 05:56 [agent not identified] changed: .agents_live/FEED.md
-- 05:56 [standards-watcher] note: Standards changed (STD-739d2e87 -  STD-8caf1f64): Universal Note Builder (R151). Older Synced notes flipped to Needs Update — run sheet_standards_sync_batch.jso
-- 05:56 [antigravity] cloud write: gdrive update
-- 05:56 [agent not identified] changed: .agents_live/events.jsonl
-- 05:56 [agent not identified] changed: .agents_live/FEED.md
-- 05:56 [agent not identified] changed: .agents_live/events.jsonl
-- 05:56 [agent not identified] changed: .agents_live/FEED.md
-- 05:56 [agent not identified] changed: .agents_live/events.jsonl
-- 05:56 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
-- 05:56 [agent not identified] changed: .agents_live/FEED.md
-- 05:56 [agent not identified] changed: .agents_live/events.jsonl
