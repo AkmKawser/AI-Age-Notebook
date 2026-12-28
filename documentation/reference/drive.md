@@ -995,6 +995,8 @@ Slide decks for the note Backend Protocols. Revise the note as slides.
 | `0.5 TCP (3-Way Handshake, Segments, Flow & Congestion Control) — Master Storyboard.gslides` | Slide deck: TCP (3-Way Handshake, Segments, Flow & Congestion Control) — Master Storyboard | Revise one section |
 | `0.6 TLS (Transport Layer Security — Handshake, Keys & 0-RTT) — Master Storyboard.gslides` | Slide deck: TLS (Transport Layer Security — Handshake, Keys & 0-RTT) — Master Storyboard | Revise one section |
 | `0.7 HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking) — Master Storyboard.gslides` | Slide deck: HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking) — Master Storyboard | Revise one section |
+| `0.8 HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) — Master Storyboard.gslides` | Slide deck: HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) — Master Storyboard | Revise one section |
+| `0.9 WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) — Master Storyboard.gslides` | Slide deck: WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) — Master Storyboard | Revise one section |
 
 ## `The Notebook/2. HLD/`
 
