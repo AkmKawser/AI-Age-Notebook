@@ -30,7 +30,7 @@ B, G, P, T, R = "#2F6690", "#1E7B1E", "#6B4C9A", "#0F756E", "#C2410C"
 s.append(tier_box(20, 20, 1560, 860, "", "#3FB0CE"))
 t(44, 56, "Where the rules are", 21, "start", 700)
 s.append(icon("document", 800, 80, 0.8))
-t(800, 140, "universal_rules.md  |  122 rules, every subject", 17, weight=700)
+t(800, 140, "universal_rules.md  |  Rules 1–145, every subject", 17, weight=700)
 xs = [44, 432, 820, 1208]
 line([(800, 156), (800, 180)], head=False)
 line([(214, 180), (1378, 180)], head=False)
@@ -39,15 +39,15 @@ card(xs[0], 210, B, "gear", "A. Process, communication", "21 rules", ["How the a
 card(xs[1], 210, B, "ok", "B. Editing, document safety", "5 rules", ["Never delete or change", "what you wrote"])
 card(xs[2], 210, P, "document", "C. Formatting, rendering", "23 rules", ["Fonts, tables, highlights,", "page layout"])
 card(xs[3], 210, P, "app", "D. Diagrams, images", "20 rules", ["Picture style, size,", "real photos"])
-card(xs[0], 540, G, "search", "E. Content: what to write", "23 rules", ["History, definitions,", "examples, references"])
-card(xs[1], 540, G, "disk", "F. Folders, documentation", "16 rules", ["Where files live,", "ingestion (Rule 128)"])
-card(xs[2], 540, T, "table", "G. Watchers, auto-checks", "14 rules", ["Rules gate and", "background checks"])
+card(xs[0], 540, G, "search", "E. Content: what to write", "40 rules", ["Zero-to-Senior (R145), 100% source", "images (R143) & animations (R144)"])
+card(xs[1], 540, G, "disk", "F. Folders, documentation", "16 rules", ["Single README.md (R10),", "ingestion & .trash (R136)"])
+card(xs[2], 540, T, "table", "G. Watchers, auto-checks", "14 rules", ["Rules gate, Sheet audit,", "10 background watchers"])
 card(xs[3], 540, G, "ok", "Separate file", "7 rules", ["rules-system_design.md", "System Design only"])
 # branch to the second row
 line([(800, 180), (800, 510)], head=False)
 line([(214, 510), (1378, 510)], head=False)
 for x in xs: line([(x + 170, 510), (x + 170, 538)])
-t(800, 852, "128 rule numbers in all; number 90 appears once in each file", 15, weight=700, color=R)
+t(800, 852, "145 rule numbers in universal_rules.md (through Rule 145) + 7 System Design rules", 15, weight=700, color=R)
 
 async def main():
     async with async_playwright() as p:

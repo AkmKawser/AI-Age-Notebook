@@ -38,14 +38,14 @@ t(1556, 56, "core = reused again and again  |  NEW = now works for System Design
 
 # row 1: the path of a note
 t(44, 92, "The path of a note", 16, "start", 700, B)
-card(44, 110, G, "disk", "1. Sources", "Takes in your material", "add_source_link.py, route_books.py", "Sources and ingestion")
-card(444, 110, B, "document", "2. Note creation", "Writes the note", "note_md.py, full_lib.py", "Note creation")
-card(844, 110, B, "app", "3. Diagrams, pictures", "Draws the figures", "alex_xu_diagrams.py", "Diagrams and pictures")
-card(1244, 110, P, "app", "4. Slides", "Makes animated decks", "note_deck.py, slide_lib.py", "Slides", w=312)
+card(44, 110, G, "disk", "1. Sources", "Ingests text + visuals", "ingest_universal_source.py", "Sources and ingestion")
+card(444, 110, B, "document", "2. Note creation", "Composable 9-Section Doc", "universal_note_builder.py", "Note creation")
+card(844, 110, B, "app", "3. Diagrams, pictures", "4K Pro C4-Plus + extractor", "pro_c4_diagrams.py, extract_md_visuals.py", "Diagrams and pictures")
+card(1244, 110, P, "app", "4. Slides", "Zero-GIF animated decks", "universal_opener.py", "Slides", w=312)
 for a, b in [(344, 444), (744, 844), (1144, 1244)]:
     path([(a, 225), (b, 225)])
 # row 2
-card(1244, 410, G, "ok", "5. Checking", "Must pass before publishing", "watch_rules_gate.py", "Checking", w=312)
+card(1244, 410, G, "ok", "5. Checking", "Must pass before publishing", "audit_source_completeness.py, audit_master_sheet.py", "Checking", w=312)
 card(844, 410, O, "layers", "6. Publishing", "Puts a note into Google Docs", "publish_*.py, setup_*.py", "Publishing to Google")
 card(444, 410, O, "document", "7. Editing docs, Drive", "Fixes and reorders old docs", "update_*.py, fix_*.py", "Editing existing docs and Drive")
 path([(1400, 340), (1400, 410)])
@@ -59,9 +59,9 @@ t(800, 710, "Support: used all along the path", 16, weight=700, color=GR)
 def new(cx, y, text):
     s.append(f'<rect x="{cx-118}" y="{y-15}" width="236" height="22" rx="12" fill="#FFF1E6" stroke="#C2410C"/>')
     t(cx, y + 1, text, 13, weight=700, color="#C2410C")
-new(594, 294, "NEW: note_md.py, all subjects")
-new(1400, 294, "NEW: note_deck.py, all subjects")
-new(1400, 594, "NEW: index check, per subject")
+new(594, 294, "NEW: Composable 9-Section")
+new(1400, 294, "NEW: Course Animations")
+new(1400, 594, "NEW: 4-Dim & Sheet Audit")
 
 s.append(tier_box(70, 722, 330, 230, "", "#C2410C"))
 s.append(icon("table", 235, 774, 0.85))

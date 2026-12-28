@@ -47,11 +47,11 @@ card(xs[0], 216, B, "document", "chat/", "history only", [
 card(xs[1], 216, G, "disk", "Ingestion/", "what you give in", [
     ("Random/  (dropped files)", "")])
 card(xs[2], 216, P, "gear", "engine/", "code that does the work", [
-    ("scripts/  (all the code)", ""), ("subjects/  (one per subject)", ""),
-    ("diagram_style/  (icons, shapes)", ""), ("SCRIPTS_CATALOG.md", "")])
-card(xs[3], 216, T, "search", "topics/", "study material, by subject", [
-    ("system-design/", ""), ("      0.FUNDAMENTALS, 1.LLD, 2.HLD", ""), ("      Master Outline (.docx)", ""),
-    ("artificial-intelligence/", ""), ("science-of-coding/", "")])
+    ("scripts/  (3-layer universal engine)", ""), ("subjects/  (one per subject)", ""),
+    ("diagram_style/  (Pro C4-Plus)", ""), ("SCRIPTS_CATALOG.md", "")])
+card(xs[3], 216, "#555555", "layers", "Archived/", "archived legacy backups", [
+    ("topics/  (archived local folders)", ""), ("old notes and pictures", ""),
+    ("Database Management System", "")])
 line([(xs[0] + 180, 582), (xs[3] + 180, 582)])
 for cx in [x + 180 for x in xs]:
     line([(cx, 582), (cx, 606)], True)
@@ -60,7 +60,7 @@ card(xs[0], 608, R, "document", "rules/", "what every agent follows", [
 card(xs[1], 608, B, "app", "architecture/", "how the project is built", [
     ("architecture.md", ""), ("folderstructure.md", ""), ("diagram_style_guide.md", ""), ("filenaming.md", ""), ("architecture image/  (these pictures)", "")])
 card(xs[3], 608, "#0F766E", "layers", "multi_agent/", "6-agent specialist pipeline", [
-    ("agents/  (01..06 roles)", ""), ("config.json  (Neon High pins)", ""), ("schemas/handoff_contract.md", ""), ("Archived/  (legacy backups)", "")])
+    ("MULTI_AGENT_GUIDE.md", ""), ("agents/  (01..06 roles)", ""), ("config.json  (Neon High pins)", ""), ("schemas/handoff_contract.md", "")])
 
 card(xs[2], 608, G, "document", "documentation/", "explanations", [
     ("scripts/SCRIPTS.md", ""), ("      what each script does", "")])

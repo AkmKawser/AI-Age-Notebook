@@ -136,8 +136,8 @@ SVG = """<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" view
     <text x="1184" y="339" text-anchor="middle" class="f pill" fill="#FFFFFF">03 · CONTENT WRITER</text>
     <rect x="1394" y="324" width="146" height="22" rx="11" fill="#FDE047" stroke="#CA8A04" stroke-width="1"/>
     <text x="1467" y="339" text-anchor="middle" class="f pill" fill="#713F12">Gemini Neon (High)</text>
-    <text x="1092" y="368" class="f card-t">Fresher-First 9-Section Story Author</text>
-    <text x="1092" y="389" class="f card-b">• Inverted Pyramid Intro + TEEL body + Diagram-First flow</text>
+    <text x="1092" y="368" class="f card-t">Zero-to-Senior A-to-Z Story Author</text>
+    <text x="1092" y="389" class="f card-b">• Standalone 0→Staff arc, 3–4 sent paragraphs, TEEL + Diagram-First</text>
     <text x="1092" y="408" class="f card-b">• Covers 95–100% of concept_checklist + [Source: ...] badges</text>
     <text x="1092" y="427" class="f card-b">• 1-term-per-row glossary + Blue defs + Newline Indigo markers</text>
     <text x="1092" y="446" class="f card-b">• Real runnable Sec 5 code/CLI + 8-frame moving anim specs</text>
@@ -158,7 +158,7 @@ SVG = """<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" view
     <text x="60" y="603" class="f card-b">• Adapts &amp; redraws source_images into 4K (5×) Pro C4-Plus PNGs</text>
     <text x="60" y="622" class="f card-b">• Builds Diagram-First .docx (#FEF08A yellow tags, real *italic*)</text>
     <text x="60" y="641" class="f card-b">• Renders 2× moving packet frames &amp; 4-panel comics</text>
-    <text x="60" y="660" class="f card-b">• Builds 30-Slide Zero-GIF Master Storyboard with jump buttons</text>
+    <text x="60" y="660" class="f card-b">• Recreates dynamic Course Animations in Slides + Doc link boxes</text>
     <text x="60" y="682" class="f pill" fill="#6B21A8">Write: Yes  ·  Web: No  ·  File: 04_visual_deck_builder.md</text>
   </g>
 
@@ -172,7 +172,7 @@ SVG = """<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" view
     <rect x="882" y="538" width="146" height="22" rx="11" fill="#FDE047" stroke="#CA8A04" stroke-width="1"/>
     <text x="955" y="553" text-anchor="middle" class="f pill" fill="#713F12">Gemini Neon (High)</text>
     <text x="576" y="582" class="f card-t">Cold-Read Fresher &amp; Concept-Level Gate</text>
-    <text x="576" y="603" class="f card-b">• Cold-reads entire note as 100% fresher (0 unexplained terms)</text>
+    <text x="576" y="603" class="f card-b">• Dual-End Cold-Read Audit (0-Knowledge Beginner + Staff Depth)</text>
     <text x="576" y="622" class="f card-b">• Concept-level source audit (FAIL &lt; 90%, ignores Whisper typos)</text>
     <text x="576" y="641" class="f card-b">• Verifies source visuals adapted, yellow tags &amp; watch_rules_gate</text>
     <text x="576" y="660" class="f card-b">• Stage-1 PNG visual QA + Stage-2 Sheet PNG verification</text>
@@ -238,7 +238,7 @@ SVG = """<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" view
   <!-- Bottom Footer Strip -->
   <rect x="24" y="936" width="1552" height="80" rx="12" fill="#0F172A"/>
   <text x="52" y="968" class="f foot" fill="#FDE047">QUALITY INVARIANTS:</text>
-  <text x="218" y="968" class="f foot">Inverted Pyramid + TEEL  ·  Diagram-First  ·  95–100% Source Concept Capture  ·  Adapt Source Images  ·  Yellow [Source: ...] Badges</text>
+  <text x="218" y="968" class="f foot">Zero-to-Senior A-to-Z  ·  95–100% Source Capture  ·  Adapt Source Images  ·  Recreated Slides Animations  ·  Yellow [Source: ...] Badges</text>
   <text x="52" y="994" class="f sub">Both Single-Agent &amp; Multi-Agent modes run on origin/main and produce the exact same verified Cloud Docs, /present Slides &amp; Master Sheet.</text>
 </svg>
 """
