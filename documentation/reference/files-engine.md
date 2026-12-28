@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1617 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1620 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -208,6 +208,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `apps_script_sheet_drive_sync.gs` | Google Apps Script: Apps script sheet drive sync | Run inside Google Docs |
 | `audit_master_sheet.py` | Permanent read-only health auditor for the System Design Master Outline Google Sheet. | Run to report problems; changes nothing |
 | `audit_rendering.py` | scripts/audit_rendering.py Universal Zero-Failure Markdown & Diagram Rendering Auditor | Run to report problems; changes nothing |
+| `audit_source_completeness.py` | Layer 3 — 4-Dimension Universal Source Completeness Auditor (Rules 138, 140, 141, 142, 143). | Run to report problems; changes nothing |
 | `build_pro_c4_library.py` | Generate and scaffold the complete Pro C4-Plus diagram asset library (Rule 113). | Run to build a file, page or diagram |
 | `create_diagram_script.py` | Dedicated Diagram Script Generator Engine. | Run or imported by the note tools |
 | `draw_move_rest_decide_map.py` | Draws the one-page "Move, Rest, Decide" map: one request's path on top, the three jobs and their tools below. | Run or imported by the note tools |
@@ -221,6 +222,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `generate_graphical_patterns_catalog.py` | Generates 003_complete_architectural_patterns_catalog.md with 100% graphical Mermaid diagrams, completely eliminating ASCII art diagrams. Enforces Universal Rule 18: Strict Prohibition of ASCII Diagrams. | Run to generate documents |
 | `generate_polished_patterns_catalog.py` | Polishes 003_complete_architectural_patterns_catalog.md: 1. Re-architects all 28 diagrams into balanced aspect ratios (16:9 to 4:3) with flowchart TD/nested subgraphs. 2. Eliminates text-image paragraph merging by placin | Run to generate documents |
 | `google_api_retry.py` | Reusable Google CLI wrapper with automatic rate-limit retry, jitter, and polite pacing. | Run or imported by the note tools |
+| `ingest_universal_source.py` | Layer 1 — Universal Source Ingestion Engine (Rules 129, 141, 142, 143). | Run or imported by the note tools |
 | `note_learning.py` | Rule 118: a note must teach everything on its learning list. | Run or imported by the note tools |
 | `prepare_doc_for_sync.py` | engine/scripts/prepare_doc_for_sync.py Automated Document Preparation & Ultra 4K HD Vector Diagram Compiler Engine | Run or imported by the note tools |
 | `pro_c4_diagrams.py` | Pro C4-Plus diagram builder — the default vector diagram library for AI-Age-Notebook (Rule 113). | Run or imported by the note tools |
@@ -241,6 +243,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `test_search_sources.py` | Tests for search_sources.py. Run: python engine/scripts/test_search_sources.py | Run after changing the script it tests |
 | `test_watch_architecture.py` | Tests for watch_architecture.py. Run: python engine/scripts/test_watch_architecture.py | Run after changing the script it tests |
 | `test_watch_documentation.py` | Test of watch_documentation.py: file descriptions and the Drive listing. | Run after changing the script it tests |
+| `universal_note_builder.py` | Layer 2 — Composable Block-Based 9-Section Universal Note Builder. | Run or imported by the note tools |
 | `vectorize_book_images.py` | scripts/vectorize_book_images.py Extracts and converts all images from '[BEST] UML Diagramming.pdf' into Scalable Vector Graphics (.svg) files organized by chapter. Uses visioncortex VTracer engine for high-fidelity vect | Run or imported by the note tools |
 | `watch_agent_activity.py` | Watch what every AI agent changes in this repository and tell the other agents. | Starts with start_watchers.ps1 and keeps running |
 | `watch_architecture.py` | Keeps the architecture pictures and the README in step with the project. | Starts with start_watchers.ps1 and keeps running |

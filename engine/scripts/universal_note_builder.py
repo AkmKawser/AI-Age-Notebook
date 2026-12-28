@@ -1,0 +1,258 @@
+"""Layer 2 — Composable Block-Based 9-Section Universal Note Builder.
+
+Keeps the approved 9-Section Gold Standard Story Format (Inverted Pyramid Intro + TEEL,
+Diagram-First, Blue #1D4ED8 inline definitions [Rule 83], Newline Bold Indigo #302E82
+ordering markers [Rule 64], real *italic*, Yellow #FEF08A [Source: ...] badges [Rule 141],
+100% Landscape 9.7 in diagrams [Rule 113/116]), while replacing rigid single slots with
+UNLIMITED composable typed blocks inside EVERY section (1..9):
+  - {"type": "diagram", "path": "...", "caption": "...", "width_in": 9.7}
+  - {"type": "prose",   "text": "...", "bold_lead": "..."}
+  - {"type": "table",   "headers": [...], "rows": [[...]], "widths": [...]}
+  - {"type": "code",    "code": "...", "title": "..."}
+  - {"type": "callout", "kind": "tldr|pause_guess|do_not_confuse|rule138|reference|warning", "label": "...", "text": "..."}
+  - {"type": "math",    "formula": "...", "explanation": "..."}
+  - {"type": "steps",   "items": ["Step 1: ...", "Step 2: ..."]}
+
+Usage:
+    python engine/scripts/universal_note_builder.py note_spec.json --out output.docx
+"""
+import argparse
+import json
+import pathlib
+import re
+
+from docx import Document
+from docx.enum.section import WD_ORIENT
+from docx.enum.table import WD_TABLE_ALIGNMENT, WD_ALIGN_VERTICAL
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
+from docx.oxml import OxmlElement, parse_xml
+from docx.oxml.ns import nsdecls, qn
+from docx.shared import Inches, Pt, RGBColor
+
+NAVY   = RGBColor(0x0F, 0x17, 0x2A)
+INDIGO = RGBColor(0x30, 0x2E, 0x82)
+BLUE   = RGBColor(0x1D, 0x4E, 0xD8)
+SLATE  = RGBColor(0x47, 0x55, 0x69)
+BODY   = RGBColor(0x1E, 0x29, 0x3B)
+WHITE  = RGBColor(0xFF, 0xFF, 0xFF)
+YELLOW = RGBColor(0xFD, 0xE0, 0x47)
+TEAL   = RGBColor(0x0F, 0x76, 0x6E)
+AMBER  = RGBColor(0x92, 0x40, 0x0E)
+RED    = RGBColor(0x99, 0x1B, 0x1B)
+
+SEQ_RE = re.compile(r"\b(Step \d+|First|Second|Third|Fourth|Fifth|Firstly|Secondly|Thirdly|Next|Finally)\b")
+DEF_RE = re.compile(r"(\([^()]{10,}\))")
+SRC_RE = re.compile(r"(\[Source:[^\]]+\])")
+ITALIC_RE = re.compile(r"(?<!\*)\*(?!\s)([^*\n]+?)(?<!\s)\*(?!\*)")
+NEWLINE_SEQ_RE = re.compile(r"([.?!:;])\s+((?:Step \d+|First|Second|Third|Fourth|Fifth|Firstly|Secondly|Thirdly|Next|Finally)\b[,:]?)")
+
+CALLOUT_STYLES = {
+    "tldr":           ("CCFBF1", "0F766E", TEAL),
+    "pause_guess":    ("FEF3C7", "D97706", AMBER),
+    "do_not_confuse": ("FEF3C7", "D97706", AMBER),
+    "rule138":        ("E0F2FE", "0284C7", BLUE),
+    "reference":      ("EEF2FF", "3730A3", INDIGO),
+    "warning":        ("FEF2F2", "DC2626", RED),
+}
+
+
+def shade(cell, fill):
+    cell._tc.get_or_add_tcPr().append(parse_xml(f'<w:shd {nsdecls("w")} w:fill="{fill}"/>'))
+
+
+def cell_margins(cell, top=75, bottom=75, left=115, right=115):
+    cell._tc.get_or_add_tcPr().append(
+        parse_xml(f'<w:tcMar {nsdecls("w")}><w:top w:w="{top}" w:type="dxa"/><w:bottom w:w="{bottom}" w:type="dxa"/><w:left w:w="{left}" w:type="dxa"/><w:right w:w="{right}" w:type="dxa"/></w:tcMar>')
+    )
+
+
+def add_hyperlink(p, text, url, color="1D4ED8", size=10.8, bold=True):
+    r_id = p.part.relate_to(url, RT.HYPERLINK, is_external=True)
+    hl = OxmlElement("w:hyperlink"); hl.set(qn("r:id"), r_id)
+    r = OxmlElement("w:r"); rPr = OxmlElement("w:rPr")
+    rPr.append(parse_xml(f'<w:rFonts {nsdecls("w")} w:ascii="Calibri" w:hAnsi="Calibri"/>'))
+    rPr.append(parse_xml(f'<w:b {nsdecls("w")}/>' if bold else f'<w:b {nsdecls("w")} w:val="0"/>'))
+    rPr.append(parse_xml(f'<w:u {nsdecls("w")} w:val="single"/>'))
+    rPr.append(parse_xml(f'<w:color {nsdecls("w")} w:val="{color}"/>'))
+    rPr.append(parse_xml(f'<w:sz {nsdecls("w")} w:val="{int(size*2)}"/>'))
+    r.append(rPr); t = OxmlElement("w:t"); t.text = text; r.append(t)
+    hl.append(r); p._p.append(hl)
+
+
+def _strip_md(text: str) -> str:
+    return text.replace("**", "").replace("`", "")
+
+
+def _add_seq(p, chunk, size, base_color, italic=False):
+    idx = 0
+    for m in SEQ_RE.finditer(chunk):
+        if m.start() > idx:
+            r = p.add_run(chunk[idx:m.start()]); r.font.name = "Calibri"; r.font.size = Pt(size); r.font.color.rgb = base_color; r.font.italic = italic
+        sr = p.add_run(m.group(1)); sr.font.name = "Calibri"; sr.font.size = Pt(size); sr.font.bold = True; sr.font.color.rgb = INDIGO; sr.font.italic = italic
+        idx = m.end()
+    if idx < len(chunk):
+        r = p.add_run(chunk[idx:]); r.font.name = "Calibri"; r.font.size = Pt(size); r.font.color.rgb = base_color; r.font.italic = italic
+
+
+def _add_italic_and_seq(p, chunk, size, base_color):
+    idx = 0
+    for m in ITALIC_RE.finditer(chunk):
+        if m.start() > idx:
+            _add_seq(p, chunk[idx:m.start()], size, base_color, italic=False)
+        _add_seq(p, m.group(1), size, base_color, italic=True)
+        idx = m.end()
+    if idx < len(chunk):
+        _add_seq(p, chunk[idx:], size, base_color, italic=False)
+
+
+def _add_defs_and_seq(p, chunk, size, base_color):
+    idx = 0
+    for m in DEF_RE.finditer(chunk):
+        if m.start() > idx:
+            _add_italic_and_seq(p, chunk[idx:m.start()], size, base_color)
+        _add_italic_and_seq(p, m.group(1), size, BLUE)
+        idx = m.end()
+    if idx < len(chunk):
+        _add_italic_and_seq(p, chunk[idx:], size, base_color)
+
+
+def add_rich(p, text: str, size=10.2, base_color=BODY):
+    clean = NEWLINE_SEQ_RE.sub(r"\1\n\2", _strip_md(text))
+    idx = 0
+    for m in SRC_RE.finditer(clean):
+        if m.start() > idx:
+            _add_defs_and_seq(p, clean[idx:m.start()], size, base_color)
+        sr = p.add_run(m.group(1))
+        sr.font.name = "Calibri"; sr.font.size = Pt(max(size - 0.5, 9.0)); sr.font.bold = True; sr.font.color.rgb = AMBER
+        sr._r.get_or_add_rPr().append(parse_xml(f'<w:shd {nsdecls("w")} w:val="clear" w:color="auto" w:fill="FEF08A"/>'))
+        idx = m.end()
+    if idx < len(clean):
+        _add_defs_and_seq(p, clean[idx:], size, base_color)
+
+
+def render_block(doc: Document, block: dict):
+    btype = block.get("type", "prose")
+    if btype == "diagram":
+        p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.space_before = Pt(4); p.paragraph_format.space_after = Pt(2)
+        p.add_run().add_picture(str(block["path"]), width=Inches(block.get("width_in", 9.7)))
+        if block.get("caption"):
+            cp = doc.add_paragraph(); cp.alignment = WD_ALIGN_PARAGRAPH.CENTER; cp.paragraph_format.space_after = Pt(5)
+            add_rich(cp, block["caption"], size=8.9, base_color=SLATE)
+
+    elif btype == "prose":
+        p = doc.add_paragraph(); p.paragraph_format.space_after = Pt(4.5); p.paragraph_format.line_spacing = 1.18
+        if block.get("bold_lead"):
+            lr = p.add_run(block["bold_lead"]); lr.font.name = "Calibri"; lr.font.size = Pt(10.2); lr.font.bold = True; lr.font.color.rgb = INDIGO
+        add_rich(p, block.get("text", ""), size=10.2, base_color=BODY)
+
+    elif btype == "callout":
+        bg, bar, lbl_rgb = CALLOUT_STYLES.get(block.get("kind", "reference"), ("EEF2FF", "3730A3", INDIGO))
+        tbl = doc.add_table(rows=1, cols=1); tbl.alignment = WD_TABLE_ALIGNMENT.CENTER; tbl.autofit = False
+        c = tbl.cell(0, 0); c.width = Inches(9.7); shade(c, bg); cell_margins(c, 90, 90, 145, 145)
+        c._tc.get_or_add_tcPr().append(parse_xml(f'<w:tcBorders {nsdecls("w")}><w:left w:val="single" w:sz="24" w:space="0" w:color="{bar}"/><w:top w:val="none"/><w:right w:val="none"/><w:bottom w:val="none"/></w:tcBorders>'))
+        p = c.paragraphs[0]; p.paragraph_format.space_after = Pt(0); p.paragraph_format.line_spacing = 1.16
+        if block.get("label"):
+            lr = p.add_run(block["label"] + " "); lr.font.name = "Calibri"; lr.font.size = Pt(9.8); lr.font.bold = True; lr.font.color.rgb = lbl_rgb
+        add_rich(p, block.get("text", ""), size=9.8, base_color=BODY)
+        doc.add_paragraph().paragraph_format.space_after = Pt(3)
+
+    elif btype == "table":
+        headers = block["headers"]; rows = block["rows"]
+        widths = block.get("widths") or [round(9.7 / len(headers), 2)] * len(headers)
+        tbl = doc.add_table(rows=1 + len(rows), cols=len(headers)); tbl.alignment = WD_TABLE_ALIGNMENT.CENTER; tbl.autofit = False
+        for ci, h in enumerate(headers):
+            c = tbl.cell(0, ci); c.width = Inches(widths[ci]); shade(c, "0F172A"); cell_margins(c, 75, 75, 100, 100)
+            p = c.paragraphs[0]; p.paragraph_format.space_after = Pt(0)
+            r = p.add_run(h); r.font.name = "Calibri"; r.font.size = Pt(9.4); r.font.bold = True; r.font.color.rgb = WHITE
+        for ri, row in enumerate(rows):
+            bg = "FFFFFF" if ri % 2 == 0 else "F8FAFC"
+            for ci, val in enumerate(row):
+                c = tbl.cell(1 + ri, ci); c.width = Inches(widths[ci]); c.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+                shade(c, bg); cell_margins(c, 68, 68, 95, 95)
+                p = c.paragraphs[0]; p.paragraph_format.space_after = Pt(0); p.paragraph_format.line_spacing = 1.14
+                if ci == 0:
+                    r = p.add_run(_strip_md(str(val))); r.font.name = "Calibri"; r.font.size = Pt(9.1); r.font.bold = True; r.font.color.rgb = NAVY
+                else:
+                    add_rich(p, str(val), size=9.1, base_color=BODY)
+        doc.add_paragraph().paragraph_format.space_after = Pt(3)
+
+    elif btype == "code":
+        if block.get("title"):
+            tp = doc.add_paragraph(); tp.paragraph_format.space_after = Pt(2)
+            tr = tp.add_run(block["title"]); tr.font.name = "Calibri"; tr.font.size = Pt(9.4); tr.font.bold = True; tr.font.color.rgb = INDIGO
+        tbl = doc.add_table(rows=1, cols=1); tbl.alignment = WD_TABLE_ALIGNMENT.CENTER; tbl.autofit = False
+        c = tbl.cell(0, 0); c.width = Inches(9.7); shade(c, "0F172A"); cell_margins(c, 100, 100, 155, 155)
+        c._tc.get_or_add_tcPr().append(parse_xml(f'<w:tcBorders {nsdecls("w")}><w:left w:val="single" w:sz="24" w:space="0" w:color="14B8A6"/><w:top w:val="none"/><w:right w:val="none"/><w:bottom w:val="none"/></w:tcBorders>'))
+        p = c.paragraphs[0]; p.paragraph_format.space_after = Pt(0); p.paragraph_format.line_spacing = 1.16
+        r = p.add_run(block.get("code", "")); r.font.name = "Consolas"; r.font.size = Pt(9.2); r.font.color.rgb = RGBColor(0xE2, 0xE8, 0xF0)
+        doc.add_paragraph().paragraph_format.space_after = Pt(3)
+
+    elif btype == "math":
+        tbl = doc.add_table(rows=1, cols=1); tbl.alignment = WD_TABLE_ALIGNMENT.CENTER; tbl.autofit = False
+        c = tbl.cell(0, 0); c.width = Inches(9.7); shade(c, "F8FAFC"); cell_margins(c, 85, 85, 140, 140)
+        c._tc.get_or_add_tcPr().append(parse_xml(f'<w:tcBorders {nsdecls("w")}><w:left w:val="single" w:sz="18" w:space="0" w:color="4F46E5"/></w:tcBorders>'))
+        p = c.paragraphs[0]; p.alignment = WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_after = Pt(2)
+        r = p.add_run(block.get("formula", "")); r.font.name = "Cambria Math"; r.font.size = Pt(11.5); r.font.bold = True; r.font.color.rgb = INDIGO
+        if block.get("explanation"):
+            ep = c.add_paragraph(); ep.paragraph_format.space_after = Pt(0)
+            add_rich(ep, block["explanation"], size=9.5, base_color=BODY)
+        doc.add_paragraph().paragraph_format.space_after = Pt(3)
+
+    elif btype == "steps":
+        for item in block.get("items", []):
+            p = doc.add_paragraph(); p.paragraph_format.space_after = Pt(3.5); p.paragraph_format.left_indent = Inches(0.18)
+            add_rich(p, item, size=10.0, base_color=BODY)
+
+
+def build_universal_note(spec: dict, out_path: pathlib.Path) -> pathlib.Path:
+    doc = Document(); sec = doc.sections[0]
+    sec.orientation = WD_ORIENT.LANDSCAPE; sec.page_width = Inches(11.0); sec.page_height = Inches(8.5)
+    sec.left_margin = Inches(0.65); sec.right_margin = Inches(0.65); sec.top_margin = Inches(0.55); sec.bottom_margin = Inches(0.55)
+
+    # Top Navy Hero Banner
+    bt = doc.add_table(rows=1, cols=1); bt.alignment = WD_TABLE_ALIGNMENT.CENTER; bt.autofit = False
+    bc = bt.cell(0, 0); bc.width = Inches(9.7); shade(bc, "0F172A"); cell_margins(bc, 155, 155, 220, 220)
+    p0 = bc.paragraphs[0]; p0.alignment = WD_ALIGN_PARAGRAPH.CENTER; p0.space_after = Pt(3)
+    r0 = p0.add_run(spec.get("kicker", "STUDY NOTE  ·  9-SECTION UNIVERSAL GOLD STANDARD"))
+    r0.font.name = "Calibri"; r0.font.size = Pt(9.5); r0.font.bold = True; r0.font.color.rgb = YELLOW
+    p1 = bc.add_paragraph(); p1.alignment = WD_ALIGN_PARAGRAPH.CENTER; p1.space_after = Pt(3)
+    r1 = p1.add_run(spec["title"]); r1.font.name = "Calibri"; r1.font.size = Pt(19.5); r1.font.bold = True; r1.font.color.rgb = WHITE
+    if spec.get("tagline"):
+        p2 = bc.add_paragraph(); p2.alignment = WD_ALIGN_PARAGRAPH.CENTER; p2.space_after = Pt(0)
+        r2 = p2.add_run(_strip_md(spec["tagline"])); r2.font.name = "Calibri"; r2.font.size = Pt(10.6); r2.font.color.rgb = RGBColor(0xCB, 0xD5, 0xE1)
+
+    if spec.get("slide1_preview") and pathlib.Path(spec["slide1_preview"]).exists():
+        sp = doc.add_paragraph(); sp.alignment = WD_ALIGN_PARAGRAPH.CENTER; sp.paragraph_format.space_before = Pt(7); sp.paragraph_format.space_after = Pt(2)
+        sp.add_run().add_picture(str(spec["slide1_preview"]), width=Inches(5.4))
+    if spec.get("slides_url"):
+        slp = doc.add_paragraph(); slp.alignment = WD_ALIGN_PARAGRAPH.CENTER; slp.paragraph_format.space_after = Pt(5)
+        add_hyperlink(slp, spec.get("slides_label", "▶ Open Interactive Master Storyboard ↗"), spec["slides_url"], size=10.8)
+
+    # Render all 9 sections (each with unlimited composable blocks; diagrams placed first!)
+    for section in spec.get("sections", []):
+        h = doc.add_heading(section["heading"], level=2)
+        h.paragraph_format.space_before = Pt(10); h.paragraph_format.space_after = Pt(4)
+        for run in h.runs:
+            run.font.name = "Calibri"; run.font.size = Pt(14.0); run.font.bold = True; run.font.color.rgb = NAVY
+        for blk in section.get("blocks", []):
+            render_block(doc, blk)
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    doc.save(str(out_path))
+    return out_path
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Layer 2: Composable Block-Based 9-Section Universal Note Builder")
+    ap.add_argument("spec_json", help="Path to note_spec.json")
+    ap.add_argument("--out", required=True, help="Output .docx path")
+    args = ap.parse_args()
+    spec = json.loads(pathlib.Path(args.spec_json).read_text(encoding="utf-8"))
+    out = build_universal_note(spec, pathlib.Path(args.out))
+    print(f"BUILT UNIVERSAL DOCX: {out} ({out.stat().st_size // 1024} KB)")
+
+
+if __name__ == "__main__":
+    main()
