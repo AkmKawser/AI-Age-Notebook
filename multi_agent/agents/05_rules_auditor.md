@@ -32,6 +32,7 @@ Act as an **independent, strict quality gate** — AND as a **cold-reading fresh
    - **Rule 143 Check (Source Visuals Captured & Adapted):** Confirm that substantive diagrams/figures from user-provided courses, PDFs, or URLs were reviewed and adapted into the note's Pro C4-Plus diagrams / slide animations (not ignored as text-only).
    - **Rule 145 Check (Zero-to-Senior A-to-Z Dual-End Gate):** Verify BOTH ends: (a) **Absolute Beginner End (Sections 1–2):** short 3–4 sentence paragraphs, zero jargon walls, every basic word (`byte`, `port`, `server`, `proxy`) defined in plain English; AND (b) **Senior / Staff System Design End (Sections 4–8):** real wire math, production trade-offs, benchmarks, security traps, and Staff-level interview Q&A. Return **`FAIL`** if either end is weak!
    - **Rule 146 Check (Deep-Slide URL Anchors):** Verify every section-level Google Slides link (`animation_link` or topic reference) inside a Google Doc uses a direct slide anchor **`/present#slide=id.<SLIDE_OBJECT_ID>`** pointing to that exact slide, never just Slide 1.
+   - **Rule 147 Check (Illustrated Analogy & Visual Enrichment):** Verify Section 2's analogy visual actually illustrates the named real-world metaphor (never generic placeholder boxes) and that major visualizable concepts have crisp, typo-free visuals.
    - **Rule 64 Newline Check:** Verify ordering markers (`First`, `Second`, `Third`, `Fourth`, `Fifth`, `Next`, `Finally`, `Step N`) each start on their **own new line** (not buried mid-paragraph).
 
 5. **Visual QA (Stage 1 Pre-Upload):**

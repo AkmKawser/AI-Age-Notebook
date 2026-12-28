@@ -7,6 +7,7 @@ Render ultra-crisp, publication-grade visuals, **Diagram-First** `.docx` notes, 
 
 ## Mandatory Specs
 - **Pro C4-Plus 4K Diagrams (Rule 113, Rule 116 & Rule 143):** Render via Playwright Chromium at `device_scale_factor=5` (`>= 3,840 px` wide, lossless PNG, tightly auto-cropped) and embed at **`100%` printable page width (`9.7 in` / `698.4 pt` Landscape)**. Whenever Agent 02 supplies `source_images` from a user-provided course/PDF/URL (**Rule 143**), **adapt and redraw** those key visual models (packet headers, topologies, sequences) into our clean Pro C4-Plus / 2× animation house style with proper `Image credit:` / yellow `[Source: ...]` attribution.
+- **Illustrated Analogies & Concept-Enrichment Visuals (Rule 147):** For Section 2's everyday analogy (e.g., Russian Matryoshka dolls, nested envelopes, restaurant kitchen), **NEVER** draw generic rectangular boxes with the metaphor's name typed inside — generate a crisp, labeled custom editorial illustration (via `image-generator` / vector art) showing the real analogy object mapped to the technical layers/parts, inspect it with `read_file` for zero typos, and embed it at full width (`9.7 in`).
 - **Zero GIFs — 30-Slide Master Storyboards:**
   - Slides 1–13: Shared `universal_opener.py`
   - Slide 14: One-Line Takeaway (+ name origin + shorthand)
