@@ -99,9 +99,10 @@ Before writing a note, look up the topic on the `Source Links` tab and read the 
 - Every category jumps straight into concrete **`Concept`**, **`Catalog`**, **`Case Study`**, **`Project`**, or **`Step`** notes.
 - All 13 existing `Overview` rows were removed from the Master Sheet and their 9 standalone Docs quarantined in `.trash` (`1GmS_PTv9_7HL0xYuA7ixZzkXg3-DLcbj`); 3 shared multi-tab parent Docs (`OS`, `Frontend`, `SDLC`) were kept safely because they contain non-Overview child notes.
 
-## Rule 138 — `Pattern → Protocol → Style → Tool` & Zero Unexplained Terms (Mandatory, added 2026-12-28)
+## Rule 138 — `Pattern → Protocol → Style → Tool` & Zero Unexplained Terms (Mandatory, updated 2026-12-28)
 
-- Every note's **Section 2** MUST include a **`Technologies, Protocols & Styles Behind This Pattern`** table defining every protocol, framework, acronym, or tool appearing in titles, tables, or diagrams — plus a **`Do Not Confuse`** box for same-word collisions (e.g. `REST` API style vs. `REST` Data-at-Rest pillar).
+- Every note's **Section 2** MUST present the **`Pattern → Protocol → Style → Tool` Ladder** as a **4K 4-Step Zoom-In Visual Diagram** (with Rule 148 `How to Read Figure N:` walkthrough) **+ Clean 4-Row Table (`Level | Plain-English Question | In This Topic | Concrete Example`)** — **NEVER** a dense wall-of-text paragraph!
+- Section 2 MUST also include a **`Technologies, Protocols & Styles Behind This Pattern`** 1-term-per-row table defining every protocol, framework, acronym, or tool appearing in titles, tables, or diagrams — plus a **`Do Not Confuse`** box for same-word collisions (e.g. `REST` API style vs. `REST` Data-at-Rest pillar).
 - Every Master Storyboard deck MUST include **1 dedicated `Protocols, Styles & Tools` slide** right after `One-Line Takeaway` and before the moving diagram animation.
 
 ## Rule 139 — HITL Execution Mode Choice: Single-Agent vs. Multi-Agent (`main` branch) (Mandatory, added 2026-12-28)

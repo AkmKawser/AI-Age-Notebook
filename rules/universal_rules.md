@@ -1857,7 +1857,9 @@ _Dedicated standard for all animated Google Slides presentations across every su
 
 - **Why (User Catch):** Inline blue definitions (Rule 83) previously covered *body prose*, allowing protocols and tools like `(HTTP / REST / gRPC)`, `(SQS / RabbitMQ)`, `(Kafka / SNS / CDC)`, `EventSource`, and `HMAC` to appear inside headings, tables, and diagram labels without dedicated explanations — and allowing `REST` (API style) to collide silently with `REST` (the Data-at-Rest pillar).
 - **Mandatory in Every Note (Section 2):**
-  1. **`Pattern → Protocol → Style → Tool` Ladder:** Explicitly separate the abstract **pattern/idea** from the **wire protocol**, **API/design style**, and **real-world tools/brokers**.
+  1. **`Pattern → Protocol → Style → Tool` Visual Ladder + Clean 4-Row Table (Updated 2026-12-28):** Explicitly separate the abstract **Pattern (Big Idea)** from **Wire Protocols (Rules)**, **Style (Architecture Choice)**, and **Tools (Software You Install)**. **NEVER** cram this into a dense wall-of-text paragraph with `->` arrows! Always present it as:
+     - **A crisp 4K 4-Step Zoom-In Visual Diagram** (`ABSTRACT → CONCRETE`, 4 color-coded tiers) with its mandatory **`How to Read Figure N:`** walkthrough (Rule 148), **AND**
+     - **A clean 4-Row Summary Table** (`Level | Plain-English Question | In This Topic | Concrete Example`) scannable in 5 seconds.
   2. **`Technologies, Protocols & Styles Behind This Pattern` Table:** Every protocol, framework, acronym, or tool referenced anywhere in the title, headings, tables, or diagrams **MUST** have its own plain-English row (`Term / Tool | Layer | Plain-English Meaning & Why It Exists`).
   3. **`Do Not Confuse` Same-Word Collision Warning:** Whenever one word has two meanings in the same note or curriculum (e.g., `REST` API style vs. `REST` Data-at-Rest pillar), include a prominent amber warning callout right beside it.
 - **Mandatory in Every Master Storyboard Deck:** Include **1 dedicated `Protocols, Styles & Tools Behind This Pattern` slide** right after `One-Line Takeaway` (before the moving diagram animation) so slide readers never encounter an undefined technology label.

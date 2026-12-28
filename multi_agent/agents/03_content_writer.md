@@ -37,7 +37,7 @@ Transform the Research Agent's verified Source Brief into a **deep, 100% standal
 
 4. **Section-by-Section Depth (Zero Stubs, Zero Recycling):**
    - **Section 1 (Hook & Quick Takeaway):** Plain-English motivation + exact-count TL;DR. Zero unexplained buzzword dumps.
-   - **Section 2 (Mental Model, Glossary & `Rule 138`):** Everyday analogy mapped step-by-step + `Do Not Confuse` collision box + complete **1-term-per-row** `TECH_STACKS` table covering every term used in the note.
+   - **Section 2 (Mental Model, Glossary & `Rule 138`):** Everyday analogy mapped step-by-step (Nano Banana illustration + `How to Read` walkthrough) + **`Pattern → Protocol → Style → Tool` 4-Step Zoom-In Visual Diagram + Clean 4-Row Table** (`Level | Plain-English Question | In This Topic | Concrete Example` — NEVER a dense wall-of-text paragraph!) + `Do Not Confuse` collision box + complete **1-term-per-row** `TECH_STACKS` table covering every term used in the note.
    - **Section 3 (Step-by-Step Buildup):** Walk through **each property/mechanism in detail** with concrete "what breaks without it → what happens when you add it" prose, NOT a recycled 5-row summary table.
    - **Section 4 (The Parts & How It Works Inside):** Deep internal mechanics — bytes, headers, frames, OS/kernel behavior, and `Pause & Guess` traps with complete reveals.
    - **Section 5 (Real-World Scenario & Runnable Code):** **Must contain REAL, runnable code or real wire captures** (e.g., actual Python TCP socket demo showing byte-stream merging vs. message framing, or real HTTP/1.1 bytes vs. HTTP/2 frame fields) — **NEVER** a static Python `dict` just restating a table!
