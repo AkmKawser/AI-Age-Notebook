@@ -978,6 +978,13 @@ Slide decks for the note Backend Execution Patterns. Revise the note as slides.
 
 Folder for Backend Protocols. Holds the notes of this topic.
 
+| File | Purpose | Use case |
+|---|---|---|
+| `0.1 Protocol Properties (Format, State, Duplex, Framing & Encoding).gdoc` | Note: Protocol Properties (Format, State, Duplex, Framing & Encoding) | Study this topic |
+| `0.10 HTTP-2 (Binary Framing, Streams, Multiplexing & HPACK).gdoc` | Note: HTTP-2 (Binary Framing, Streams, Multiplexing & HPACK) | Study this topic |
+| `0.11 HTTP-3 (QUIC over UDP, 0-RTT & Stream Independence).gdoc` | Note: HTTP-3 (QUIC over UDP, 0-RTT & Stream Independence) | Study this topic |
+| `0.12 gRPC (HTTP-2 + Protobuf, RPC Modes & Deadlines).gdoc` | Note: gRPC (HTTP-2 + Protobuf, RPC Modes & Deadlines) | Study this topic |
+
 ## `The Notebook/1. Fundamentals/Backend Protocols/Slides - Backend Protocols/`
 
 Slide decks for the note Backend Protocols. Revise the note as slides.
