@@ -992,6 +992,7 @@ Folder for Backend Protocols. Holds the notes of this topic.
 | `0.6 TLS (Transport Layer Security — Handshake, Keys & 0-RTT).gdoc` | Note: TLS (Transport Layer Security — Handshake, Keys & 0-RTT) | Study this topic |
 | `0.7 HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking).gdoc` | Note: HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking) | Study this topic |
 | `0.8 HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS).gdoc` | Note: HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) | Study this topic |
+| `0.9 WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging).gdoc` | Note: WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) | Study this topic |
 
 ## `The Notebook/1. Fundamentals/Backend Protocols/Slides - Backend Protocols/`
 
