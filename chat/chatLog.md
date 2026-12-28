@@ -5619,3 +5619,10 @@ This file records the chronological session log of all user requests, architectu
 - Rendered **48 `2×` Retina moving-packet PNG frames** (`8` Communication Patterns × `6` steps covering unified `Entry → Wire → DECIDE → REST → Delivery → BUILD/RUN/WATCH` arc; caught & replaced monochrome emoji glyphs with full-color icons, visually verified zero clipping/overlap).
 - Upgraded **`Science of Backend Engineering`** deck (`1eORBgrmt7oLdAlEHAYsTTY6dYNa8v2ojK9og7gZwH8c`) **33 → 42 → 82 Slides** (`Slide 15`: Master 8-Pattern Animation Hub with 8 clickable jump buttons; `Slides 16–63`: 8 separate 6-step moving-packet animations with 7-button per-pattern jump bars), passed `watch_rules_gate.py check --type deck` (`GATE PASS a5980232eff6`), published in-place via **Agent 06**, deleted temp `.pptx` (`remaining_local_pptx: 0`), and updated **`1. Fundamentals!D3`** to **`Open Deck (82 Slides) ↗`**.
 - Fixed stale `.git/rebase-merge` blocker (which had stalled `watch_github_autopush.py` for `15` queued commits) and synced all commits + backfilled `chat/chatLog.md` to `origin/main`.
+
+---
+
+## Audited & Updated Root `README.md`
+
+- **Timestamp**: 2026-12-28
+- Audited root `README.md` and fixed 8 stale/missing items: embedded `multi_agent_architecture.png`, removed internal rule numbers from the public sub-agent table (keeping exact `Gemini Neon (High)` pinning on Agents `03`, `04`, `05` and updating `04` to `30–82+` slides), added HITL mode / yellow `[Source: ...]` / Cold-Read audit to `How a note is made`, added `multi_agent/` to the folder tree, refreshed `Current finalized standards` (Inverted Pyramid + `TEEL`, Diagram-First, newline ordering markers, 82-slide `Science of Backend Engineering` deck, `/present` Column `D` links), removed retired `overview` note type, and fixed watcher count (`eight` → `ten`).
