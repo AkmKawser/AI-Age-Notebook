@@ -128,6 +128,12 @@ Before writing a note, look up the topic on the `Source Links` tab and read the 
 - **MUST be highlighted with yellow highlighter (`#FEF08A`)** in Google Docs / `.docx` so readers immediately distinguish user-provided material from normal prose and Blue `#1D4ED8` inline definitions (Rule 83).
 - Enforced across **Agents 02, 03, 04, and 05** (`research-source` supplies `source_tag`, `content-writer` embeds `[Source: ...]`, `visual-deck-builder` applies `#FEF08A` highlight, `rules-auditor` verifies presence before `PASS`).
 
+## Rule 142 — Near-100% Concept Capture from User-Provided External Sources (Mandatory, added 2026-12-28)
+
+- Whenever the user supplies an external source (Google Drive course `.md`/`.txt`, PDF book/chapter, or URL), agents **MUST** aim for **~95–100% real technical-concept coverage** of everything taught in that source (skipping only spoken filler/chatter).
+- **Agent 02** extracts a complete concept checklist; **Agent 03** covers every item across Sections 1–8; **Agent 05** audits **true concept-level coverage** (never raw Whisper-typo word counts) and returns **`FAIL`** if coverage is `< 90%` or any core concept from the source is missing.
+- Track real concept coverage % in `Note Sources` (`Col J`) alongside `Source Type` (`Col E`) and direct clickable Google Drive `.md`/PDF links (`Col F`).
+
 ## Source links: they live in the Master Index
 
 After the user has answered, save the link at once in the table on the `Source Links` tab of the Master Index (its own tab, not the outline tab).

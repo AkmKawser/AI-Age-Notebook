@@ -49,6 +49,7 @@ Transform the Research Agent's verified Source Brief into a **deep, self-contain
 5. **Voice, Provenance & Styling:**
    - Plain English (Rule 85), **Blue `#1D4ED8`** inline definitions `(like this)` (Rule 83), **Bold Indigo `#302E82`** sequential markers (`Step 1`, `First`, `Second`, `Third`, `Fourth`, `Fifth`, `Next`, `Finally`) — **ALWAYS start each marker on its own NEW line** (never buried mid-paragraph, Rule 64 updated 2026-12-28).
    - **Rule 141 (Mandatory Highlighted Source Tags):** Whenever you draw an idea, story, analogy, number, or claim from a **user-provided external source** (PDF book, Google Drive course, `.md` transcript, or link — distinct from general research), add **`[Source: <Exact Book/Course/File>, <Section/Chapter/Lecture>]`** inline right beside it so Agent 04 highlights it in **yellow (`#FEF08A`)**!
+   - **Rule 142 (Near-100% Source Concept Capture):** Aim for **95–100% real technical-concept coverage** of every item in Agent 02's `concept_checklist` from any user-provided source (skipping only spoken filler/chatter). Never drop a taught concept, gotcha, or demo idea just to keep a note short.
    - **No `Overview` Notes (Rule 137):** Jump straight into concrete `Concept`, `Catalog`, `Case Study`, `Project`, or `Step` topics.
 
 6. **Animation Specs:** Provide crisp 5-node architecture + **8 true moving packet-animation frames** + 4-panel real-icon comic captions.
