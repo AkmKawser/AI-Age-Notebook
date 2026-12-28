@@ -1903,3 +1903,14 @@ _Dedicated standard for all animated Google Slides presentations across every su
      - **Agent 03 (`content-writer`):** Embed `[Source: ...]` inline wherever user-provided material is used.
      - **Agent 04 (`visual-deck-builder`):** Automatically apply `#FEF08A` yellow highlighter styling to every `[Source: ...]` tag in `.docx` / Google Docs builders.
      - **Agent 05 (`rules-auditor`):** Check that every user-provided course/book note includes highlighted `[Source: ...]` inline tags — **`FAIL`** if missing!
+
+---
+
+### Rule 142: Near-100% Concept Capture from User-Provided External Sources (Category E, added 2026-12-28)
+
+- **Why (User Mandate):** Whenever the user provides an external source (Google Drive course `.md`/`.txt` lecture, PDF book/chapter, or URL), the study note MUST capture **almost 100% (~95–100%)** of every substantive technical concept, mechanism, edge case, analogy, gotcha, and code/demo idea taught in that source — skipping **only** spoken filler, greetings, or off-topic chatter.
+- **Mandatory Standard (Every Note, Every Subject, Single-Agent & Multi-Agent):**
+  1. **Exhaustive Concept Extraction (`Agent 02`):** Extract a complete **concept checklist** of every technical concept, diagram, protocol field, gotcha, and demo from the user-provided source (not a thin 60–75% summary).
+  2. **Near-100% Coverage Target (`Agent 03`):** Weave **every** extracted concept cleanly into the 9-Section Gold Standard note (placing introductory intuition in Sec 1–3, wire/code mechanics in Sec 4–5, and advanced caveats/papers in Sec 6–8). Target **95–100% real technical-concept coverage**.
+  3. **Concept-Level Audit Gate (`Agent 05`):** Measure **true concept-level coverage** against the source's concept checklist — **never** rely on raw word-matching that penalizes Whisper speech-to-text typos (`SDB` for `SDP`, `ISE` for `ICE`, `HDB` for `HTTP`). Return **`FAIL`** if real conceptual coverage of a user-provided source is **below 90%** or omits any named technical concept from the lecture/chapter!
+  4. **Transparent Tracking (`Note Sources` Tab):** Record the real concept-level coverage % in **`Col J` (`Course % (.txt Used)`)** alongside `Col E` (`Source Type`: `Course (User Provided)` / `PDF (User Provided)` / `URL (User Provided)` / `Agent Research (External)`) and `Col F` (direct clickable Drive `.md` / PDF / external link).
