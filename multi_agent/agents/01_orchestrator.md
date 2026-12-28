@@ -15,6 +15,7 @@ Coordinate the 5-agent notebook pipeline from user request to verified Google Dr
 4. **Cloud Upload & Cleanup (Rule 136 / Zero Local `.pptx`):**
    - Upload Docs & Decks via bare `gdrive mutate upload` with retry/backoff.
    - Delete every local temp `.pptx` immediately after verifying the Drive ID.
-   - Update Master Sheet via `gsheets mutate batch` + `raw-batch` (restore blue hyperlink formatting, clear stray validations, mark **`Synced`**).
+   - Update Master Sheet via `gsheets mutate batch` + `raw-batch` (when inserting new rows, always `copyPaste` `PASTE_FORMAT` from an existing gold banner row and gold data row, restore blue hyperlink formatting, clear stray validations, normalize row heights, and mark **`Synced`**).
+   - **Mandatory Post-Publish Visual Sheet QA:** Export the affected Master Sheet page via `gsheets readonly export <SHEET_ID> <out.png> --format png --page <N>` and visually inspect it (`read_file`) to confirm clean backgrounds, row heights, pill colors, and readable blue links before reporting completion.
    - Never auto-delete or move directly to Drive Trash — always quarantine approved deletions to `.trash` (`1GmS_PTv9_7HL0xYuA7ixZzkXg3-DLcbj`).
 5. **Resync & Report:** Run `watch_standards_sync.py`, announce via `watch_agent_activity.py say`, and reply concisely in English (Rule 85) with direct clickable links.
