@@ -180,6 +180,11 @@ Before writing a note, look up the topic on the `Source Links` tab and read the 
 - **Tier 3 (Blocked / Never Sole Source):** Random SEO farms, AI-rehashed listicles, and unverified forum answers — never used as a factual source.
 - **Agent 05** audits cited web/blog sources (Tier 1/2 only, no Tier 3 sole source, and no fake yellow user-source tag on external blog research).
 
+## Rule 150 — Proactive Paragraph-to-Diagram Visual Trigger Scan (Mandatory, added 2026-12-28)
+
+- **Never wait for the user to ask for an intuitive diagram!** Even when a raw source has no figure, scan **every prose paragraph** for the **5 Visual Triggers**: (1) **multi-layer stack**, (2) **end-to-end user action** (*"after you tap Send..."*), (3) **side-by-side comparison** (*X vs. Y*), (4) **decision / trade-off**, or (5) **data transformation / wrapping**.
+- Automatically place a crisp **4K conceptual diagram** directly below any triggered key paragraph (with Rule 148 `What Figure N Teaches:` walkthrough and **zero back-to-back diagrams**). **Agent 05** audits for missed visual triggers and fails core stack/journey paragraphs left prose-only.
+
 ## Single `README.md` Policy (Rule 10 — Mandatory Across All Projects)
 
 - There MUST be **exactly ONE `README.md`** in the entire repository — at the repository root (`README.md`).

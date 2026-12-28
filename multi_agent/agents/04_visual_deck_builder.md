@@ -12,6 +12,7 @@ Render ultra-crisp, publication-grade visuals, **Diagram-First** `.docx` notes, 
   2. **Tier 2 (Optional):** Secondary AI image API if configured by the user.
   3. **Tier 3 (Guaranteed Fallback):** **Local Playwright Layered Vector Editorial Scene (`4K PNG`, tightly auto-cropped)** drawing the **actual shaded metaphor objects** with exact typo-free labels — **NEVER** plain generic rectangular boxes! Record `vector_fallback` so it can optionally be upgraded later when Nano Banana capacity returns.
   Visually inspect every generated image with `read_file` for zero typos/clipping and embed at full width (`9.7 in`).
+- **Rule 150 (Proactive Conceptual Diagrams):** Whenever Agent 03 flags a prose `diagram_brief` — OR you spot an unillustrated paragraph explaining a multi-layer stack, end-to-end click-to-wire flow, comparison, or transformation — proactively render a crisp 4K diagram right below that paragraph (keeping **zero back-to-back diagrams** and pairing with **`What Figure N Teaches:`**).
 - **Zero GIFs — 30-Slide Master Storyboards:**
   - Slides 1–13: Shared `universal_opener.py`
   - Slide 14: One-Line Takeaway (+ name origin + shorthand)

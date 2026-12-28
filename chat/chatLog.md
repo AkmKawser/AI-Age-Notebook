@@ -5353,3 +5353,10 @@ This file records the chronological session log of all user requests, architectu
 
 ... [truncated for diff preview]
 ... [truncated for diff preview]
+
+## 2026-12-28 23:54 — Proactive 7-Layer "Tap Send Order" Diagram (`0.2 OSI Model`) & Rule 150 Locked
+- **User Catch:** Right below Hussein Nasser's *"where does your application live on the 7-layer stack..."* paragraph, requested a visual diagram showing all 7 layers after tapping inside an app — AND asked to permanently wire proactive conceptual diagramming into our rules & agents.
+- **Actions Completed:**
+  1. Rendered crisp 4K Pro C4-Plus conceptual diagram `bp02_tap_send_7layers.png` (`4014x2518px`, visually verified zero overlap/clipping) mapping all **7 OSI layers (`L7 → L1`)** after tapping *"Send Order"* alongside concrete data examples, middlebox placement, CPU cost, and TLS decryption badges.
+  2. Embedded as **Figure 2** directly below Hussein Nasser's paragraph in Section 1 of `0.2 OSI Model` with uniform **`What Figure 2 Teaches:`** walkthrough, renumbered all **`14/14` figures** cleanly (`0` back-to-back diagrams), rebuilt `.docx` (`5,293 KB`), and updated Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` **in-place**.
+  3. Permanently added **Rule 150 — Proactive Paragraph-to-Diagram Visual Trigger Scan** (5 mandatory triggers + Agent 05 hard-`FAIL` gate) across `rules/universal_rules.md`, `AGENTS.md`, `multi_agent/agents/03_content_writer.md`, `04_visual_deck_builder.md`, `05_rules_auditor.md`, and `engine/scripts/watch_rules_gate.py` (`REVIEWED_UP_TO = 150`).

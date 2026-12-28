@@ -2007,3 +2007,18 @@ _Dedicated standard for all animated Google Slides presentations across every su
   3. **Tier 3 — Blocked / Never Sole Source:**
      - Random SEO content farms *(not GeeksforGeeks, which is authorized under Tier 2 when cross-checked against Tier 1 specs)*, AI-rehashed listicles, scraped mirror blogs, and unverified forum answers — **NEVER** use as a factual source or sole citation.
 - **Enforcement:** Enforced across **Agent 02 (`research-source`)** (source discovery, cross-checking & provenance tagging) and **Agent 05 (`rules-auditor`)** (rejects Tier 3 sole sources and fake yellow `[Source: ...]` tags on external blog research).
+
+---
+
+### Rule 150: Proactive Paragraph-to-Diagram Visual Trigger Scan (Category D/E, added 2026-12-28)
+
+- **Why (User Mandate on `0.2 OSI Model`):** Agents must **never** wait for the user to ask for an intuitive conceptual diagram when a paragraph clearly describes a multi-layer stack, an end-to-end click-to-server journey, or a comparison/trade-off. Even if the raw source text has no diagram, agents MUST proactively recognize visual opportunities and generate crisp 4K diagrams automatically!
+- **Mandatory 5-Trigger Visual Scan (Run on Every Draft Note):**
+  1. **Multi-layer / vertical stack** (*"on the 7-layer stack"*, *"top to bottom"*, *"layers L1–L7"*).
+  2. **End-to-end journey / user action** (*"after you tap Send"*, *"when a request arrives"*).
+  3. **Side-by-side comparison** (*"X vs. Y"*, *"L4 vs. L7"*, *"before vs. after"*).
+  4. **Branching decision / trade-off** (*"CPU cost vs. visibility"*, *"if X, choose A; else B"*).
+  5. **Data transformation / wrapping** (*"bytes → headers → encrypted frame → signal"*).
+- **Mandatory Execution:**
+  - Whenever a key prose paragraph triggers any pattern above (and lacks a nearby matching visual), **Agent 03** flags an explicit `diagram_brief` right below that paragraph, and **Agent 04** generates a crisp **4K lossless diagram** (Pro C4-Plus / Rule 147 3-Tier pipeline) paired with **`What Figure N Teaches:`** (Rule 148) and **zero back-to-back diagrams**.
+  - **Agent 05 Audit Gate:** Actively scan prose for **missed high-value visual triggers** — return **`FAIL`** if a core multi-layer stack or end-to-end user journey paragraph is left diagram-less!
