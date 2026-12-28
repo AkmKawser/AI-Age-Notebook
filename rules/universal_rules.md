@@ -1935,3 +1935,19 @@ _Dedicated standard for all animated Google Slides presentations across every su
   1. **Recreate Source Animations Dynamically in Slides (Zero Fixed Cap):** Whenever a user-provided course `.md` (timestamped slide frames + transcript), video, or visual source demonstrates a step-by-step animated walkthrough, **recreate every step faithfully as crisp `2×` Retina static PNG flipbook slides** inside that note's Master Storyboard Google Slides deck (with an `"Animation for this concept"` intro hub + clickable per-slide jump buttons, zero GIFs). Expand the deck dynamically (`30 → 40 → 48 → 82+` slides as needed — **never** drop an animation to hit a fixed slide count!).
   2. **Clickable Doc-to-Slides Animation Link Boxes (`animation_link` block):** Inside the Google Doc, right beside every section whose mechanism is animated in Slides, insert a prominent clickable callout link box (e.g., `▶ Watch Step-by-Step Course Animation in Slides (<Name> — Slides X–Y) ↗`) pointing directly to the deck's `/present` URL so readers jump seamlessly from the static Doc diagram to the interactive step-by-step animation!
   3. **Composable Support:** Supported natively via the `animation_link` block in `engine/scripts/universal_note_builder.py` and synced to the Master Sheet `Slides Link` (`Col D` slide count label).
+
+---
+
+### Rule 145: Standalone Zero-to-Senior A-to-Z Textbook Progression (Category E, added 2026-12-28)
+
+- **Why (User Mandate):** Every Google Doc study note must be 100% self-contained so an **absolute beginner with zero prior knowledge** can read **only that single document** and progress smoothly from **Level 0 (Total Beginner)** all the way to **Level 100 (Senior / Staff System Design Engineer)** without ever feeling lost or needing to Google a missing prerequisite.
+- **Mandatory 3-Stage Learning Arc Inside Every Note:**
+  1. **Stage 1 — Absolute Beginner Foundation (Sections 1–2):**
+     - Short, breathing paragraphs (**3–4 sentences max**, never a 160-word jargon wall!).
+     - Start from a **0-knowledge everyday mental model** before introducing a single protocol name or acronym.
+     - Define **every** basic computer word (`server`, `wire`, `byte`, `port`, `IP`, `encrypt`, `proxy`) inline in **Blue `#1D4ED8`** parentheses `(like this)` on first use, followed by a complete 1-term-per-row Rule 138 glossary.
+  2. **Stage 2 — Working Engineer Mastery (Sections 3–5):**
+     - Walk through the mechanism **step by step** with concrete numbers, exact byte/header math, adapted 4K source visuals (Rule 143), clickable Slides course-animation links (Rule 144), and **real runnable code + CLI commands** explained line by line.
+  3. **Stage 3 — Senior / Staff System Design Mastery (Sections 6–8):**
+     - Teach real production failure modes (`3 AM` debugging playbook), subtle security & protocol traps (e.g., MITM Root CA, protocol ossification), benchmarked architectural trade-offs (e.g., L4 vs. L5 vs. L7 latency/throughput/EWMA), and Staff-level system design interview answers.
+- **Enforcement:** Enforced across `documentation/note-gold-standard.md`, `AGENTS.md`, `multi_agent/agents/03_content_writer.md`, and `05_rules_auditor.md` (Agent 05 audits BOTH *"0-Knowledge Beginner Readability"* AND *"Senior/Staff System Design Depth"* — returning **`FAIL`** if either end is weak).
