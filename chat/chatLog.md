@@ -5445,3 +5445,10 @@ This file records the chronological session log of all user requests, architectu
   1. Added **`CONNECTOR_RE`** to `engine/scripts/universal_note_builder.py` auto-styling **16 explanatory signal phrases** in **Bold Teal `#0F766E`** (distinct from Indigo `#302E82` ordering markers, Blue `#1D4ED8` inline definitions & Yellow `#FEF08A` `[Source: ...]` tags).
   2. Carried **Rule 37** into `documentation/note-gold-standard.md`, `AGENTS.md`, `multi_agent/agents/03_content_writer.md`, and `05_rules_auditor.md` (`≥ 10` per full note).
   3. Wove **13 natural Rule 37 phrases** across Sections 1–7 of `0.2 OSI Model` (`18` total Bold-Teal hits across `15` distinct phrases, 100% pure `SOURCE_ONLY`), rebuilt `.docx` (`3,517 KB`), and updated Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` **in-place**.
+
+## 2026-12-29 04:50 — Replaced Fake Rule 37 Prefixes with Genuine Unpacking Sentences (`0.2 OSI Model`)
+- **User Catch:** Caught that slapping `"For example,"` / `"In other words,"` on front of existing paragraphs was decorative — Rule 37 requires **genuinely unpacking** technical statements into simpler re-explanations, concrete examples, and consequences.
+- **Fixes Applied:**
+  - Reverted all `15` awkward pasted-on prefixes in `osi_source_only_spec.json`.
+  - Inserted **`7` genuine Rule 37 unpacking paragraphs** across Sections 1–7 (100% pure `SOURCE_ONLY`, **`23`** total Bold-Teal `#0F766E` connectors: bridge visibility, nesting-doll decoupling, protocol ossification, why `SYN` stops at L5, cross-language serialization, why L7 proxies are slower, and TCP/IP numbering collision).
+  - Rebuilt `.docx` (`3,518 KB`) and updated Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` **in-place** (`8` sections, `10/10` figures OK, `0` issues).
