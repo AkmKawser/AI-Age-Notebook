@@ -5469,3 +5469,9 @@ This file records the chronological session log of all user requests, architectu
   - Added two callout styles to `engine/scripts/universal_note_builder.py`: **`topic_sentence`** (Sky-Blue `#E0F2FE` / `#0284C7` bar) and **`note_summary`** (Soft-Indigo `#EEF2FF` / `#4F46E5` bar).
   - Inserted both boxes cleanly at the top of Section 1 of `0.2 OSI Model` (deduplicating the old inline opening sentence), rebuilt `.docx` (`3,519 KB`), and updated Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` **in-place**.
   - Locked both boxes into **Rule 151** across `rules/universal_rules.md`, `AGENTS.md`, and `documentation/note-gold-standard.md`.
+
+## 2026-12-29 05:02 — Unified Centered `topic_summary_card` (Single Box + Middle Divider + Larger Centered Text)
+- **User Request:** Replace the two separate side-bar boxes with **ONE unified box**, a **crisp divider in the middle**, and **larger center-aligned text**.
+- **Completed:**
+  - Added **`topic_summary_card`** block type to `engine/scripts/universal_note_builder.py` (Top: Sky-Blue `#E0F2FE`, `13.0 pt` centered Topic Sentence · Middle divider border · Bottom: Soft-Indigo `#EEF2FF`, `11.8 pt` centered 4-line Full-Note Summary).
+  - Updated `0.2 OSI Model` (`1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg`, `3,519 KB`) **in-place**.

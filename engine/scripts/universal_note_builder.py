@@ -166,6 +166,43 @@ def render_block(doc: Document, block: dict):
             lr = p.add_run(block["bold_lead"]); lr.font.name = "Calibri"; lr.font.size = Pt(11.5); lr.font.bold = True; lr.font.color.rgb = INDIGO
         add_rich(p, block.get("text", ""), size=11.5, base_color=BODY)
 
+    elif btype == "topic_summary_card":
+        # Single unified highlighted card: Top = larger centered Topic Sentence | Middle divider | Bottom = centered Full-Note Summary
+        tbl = doc.add_table(rows=2, cols=1); tbl.alignment = WD_TABLE_ALIGNMENT.CENTER; tbl.autofit = False
+        # Top cell: Topic Sentence (slightly larger, center-aligned)
+        c_top = tbl.cell(0, 0); c_top.width = Inches(9.7); shade(c_top, "E0F2FE"); cell_margins(c_top, 130, 115, 200, 200)
+        c_top._tc.get_or_add_tcPr().append(parse_xml(
+            f'<w:tcBorders {nsdecls("w")}>'
+            f'<w:top w:val="single" w:sz="20" w:space="0" w:color="0284C7"/>'
+            f'<w:left w:val="single" w:sz="8" w:space="0" w:color="7DD3FC"/>'
+            f'<w:right w:val="single" w:sz="8" w:space="0" w:color="7DD3FC"/>'
+            f'<w:bottom w:val="single" w:sz="16" w:space="0" w:color="0284C7"/>'
+            f'</w:tcBorders>'
+        ))
+        pk1 = c_top.paragraphs[0]; pk1.alignment = WD_ALIGN_PARAGRAPH.CENTER; pk1.paragraph_format.space_after = Pt(4)
+        rk1 = pk1.add_run(block.get("topic_label", "📌 TOPIC SENTENCE"))
+        rk1.font.name = "Calibri"; rk1.font.size = Pt(10.0); rk1.font.bold = True; rk1.font.color.rgb = BLUE
+        pt1 = c_top.add_paragraph(); pt1.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        pt1.paragraph_format.space_after = Pt(0); pt1.paragraph_format.line_spacing = 1.28
+        add_rich(pt1, block.get("topic_text", ""), size=13.0, base_color=NAVY)
+        # Bottom cell: Full-Note Summary (center-aligned, slightly larger)
+        c_bot = tbl.cell(1, 0); c_bot.width = Inches(9.7); shade(c_bot, "EEF2FF"); cell_margins(c_bot, 115, 130, 200, 200)
+        c_bot._tc.get_or_add_tcPr().append(parse_xml(
+            f'<w:tcBorders {nsdecls("w")}>'
+            f'<w:top w:val="single" w:sz="16" w:space="0" w:color="4F46E5"/>'
+            f'<w:left w:val="single" w:sz="8" w:space="0" w:color="C7D2FE"/>'
+            f'<w:right w:val="single" w:sz="8" w:space="0" w:color="C7D2FE"/>'
+            f'<w:bottom w:val="single" w:sz="20" w:space="0" w:color="4F46E5"/>'
+            f'</w:tcBorders>'
+        ))
+        pk2 = c_bot.paragraphs[0]; pk2.alignment = WD_ALIGN_PARAGRAPH.CENTER; pk2.paragraph_format.space_after = Pt(4)
+        rk2 = pk2.add_run(block.get("summary_label", "🧭 FULL-NOTE SUMMARY"))
+        rk2.font.name = "Calibri"; rk2.font.size = Pt(10.0); rk2.font.bold = True; rk2.font.color.rgb = INDIGO
+        ps = c_bot.add_paragraph(); ps.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        ps.paragraph_format.space_after = Pt(0); ps.paragraph_format.line_spacing = 1.30
+        add_rich(ps, block.get("summary_text", ""), size=11.8, base_color=BODY)
+        doc.add_paragraph().paragraph_format.space_after = Pt(6)
+
     elif btype == "callout":
         bg, bar, lbl_rgb = CALLOUT_STYLES.get(block.get("kind", "reference"), ("EEF2FF", "3730A3", INDIGO))
         tbl = doc.add_table(rows=1, cols=1); tbl.alignment = WD_TABLE_ALIGNMENT.CENTER; tbl.autofit = False
