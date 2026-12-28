@@ -617,3 +617,6 @@ engine/scripts/apps_script_sheet_drive_sync.gs,Shared,new,,441,Two-Way Sheet <->
 engine/scripts/audit_master_sheet.py,Checking,new,,215,Permanent read-only health auditor for the System Design Master Outline Google Sheet.
 engine/scripts/architecture_diagrams/multi_agent_architecture.py,Shared,new,,258,Render the canonical 6-Agent Single-Branch Dual-Mode Architecture diagram
 engine/scripts/extract_md_visuals.py,Sources and ingestion,new,,236,"Universal Source Visual Extractor & Key-Frame Deduplicator (Rules 129, 142, 143)."
+engine/scripts/audit_source_completeness.py,Checking,new,,131,"Layer 3 — 4-Dimension Universal Source Completeness Auditor (Rules 138, 140, 141, 142, 143)."
+engine/scripts/ingest_universal_source.py,Shared,new,,215,"Layer 1 — Universal Source Ingestion Engine (Rules 129, 141, 142, 143)."
+engine/scripts/universal_note_builder.py,Shared,new,,258,Layer 2 — Composable Block-Based 9-Section Universal Note Builder.

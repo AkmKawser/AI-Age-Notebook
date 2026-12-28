@@ -1769,3 +1769,24 @@
 {"t": 1798469635.2653372, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
 {"t": 1798469640.3897047, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
 {"t": 1798469640.3900244, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798469645.5954518, "kind": "commit", "what": "f3d03fe7 Update project architecture documentation in README", "agent": "", "session": ""}
+{"t": 1798469650.6737032, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798469650.6742442, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798469655.7799482, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798469655.7802465, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798469660.8808315, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798469660.8811264, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798469665.9952736, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798469665.995582, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798469667.0935526, "kind": "note", "what": "added to the script catalog, check category and purpose: engine/scripts/audit_source_completeness.py, engine/scripts/ingest_universal_source.py, engine/scripts/", "agent": "architecture-watcher", "session": "cli"}
+{"t": 1798469668.6048133, "kind": "note", "what": "redrew script_categories; check that README.md and architecture/ still describe them", "agent": "architecture-watcher", "session": "cli"}
+{"t": 1798469671.107557, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798469671.1078591, "kind": "changed", "what": ".agents_live/architecture_state.json", "agent": "", "session": ""}
+{"t": 1798469671.1080704, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798469671.1082633, "kind": "changed", "what": "architecture/architecture image/script_categories.png", "agent": "", "session": ""}
+{"t": 1798469671.1084678, "kind": "changed", "what": "engine/SCRIPTS_CATALOG.md", "agent": "", "session": ""}
+{"t": 1798469671.10866, "kind": "changed", "what": "engine/scripts_catalog.csv", "agent": "", "session": ""}
+{"t": 1798469676.2163916, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798469676.2166917, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798469681.329385, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798469681.3296978, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
