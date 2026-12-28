@@ -1988,3 +1988,21 @@ _Dedicated standard for all animated Google Slides presentations across every su
   1. **`What Figure N Teaches:` + Light Explanation:** Directly below **every** embedded diagram, source figure, or illustration (immediately after its caption), start with **`What Figure N Teaches:`** — **1 crisp plain-English sentence stating what the diagram is actually trying to teach** — followed by a **light, brief walkthrough** (2–4 short lines on new lines using Bold Indigo ordering markers `First,`, `Second,`, `Finally,`; **never** a dense 900-character paragraph wall!).
   2. **Zero Back-to-Back Diagrams:** **NEVER** place two diagrams directly back-to-back (even separated only by a diagram caption/walkthrough). Always insert substantive teaching prose, a table, an `animation_link`, or a callout between any two diagrams inside the same section.
   3. **Audit Gate (`Agent 05`):** Verify every embedded figure (`Figure 1..K`) has a **`What Figure N Teaches:`** light walkthrough immediately below it AND zero back-to-back diagrams — return **`FAIL`** otherwise!
+
+---
+
+### Rule 149: 3-Tier Web & Engineering Blog Research Policy (Category E, added 2026-12-28)
+
+- **Why (User Mandate):** Authoritative specs tell you *what* a protocol requires, while top company engineering blogs and trusted educators show *how* systems actually behave, break at 3 AM, and scale in production — whereas random SEO farms introduce errors and hallucinated advice. Every agent needs a clear, repeatable source-trust hierarchy.
+- **Mandatory 3-Tier Source Hierarchy (Every Note, Every Subject, Single-Agent & Multi-Agent):**
+  1. **Tier 1 — Primary Truth (Always Check First):**
+     - **User-provided sources** (Google Drive courses, PDF books, `.md` transcripts, shared links — Rule 129, yellow `[Source: ...]` tag per Rule 141, 95–100% real concept capture per Rule 142).
+     - **Official standards & technical documentation:** IETF RFCs, MDN Web Docs, Linux man-pages, official product/engine docs (e.g., PostgreSQL, Kubernetes, NGINX, Envoy, AWS/GCP official specs), and canonical GitHub source repositories.
+  2. **Tier 2 — Trusted Engineering Blogs & High-Traffic Architecture Sites (Authorized):**
+     - **Company engineering blogs:** Cloudflare, Stripe, Netflix, Uber, Meta, Discord, AWS Architecture, Google SRE, LinkedIn, Dropbox, and Buoyant/Linkerd.
+     - **Top educator & architecture sites:** Martin Kleppmann, Hussein Nasser, High Scalability, ByteByteGo, InfoQ, Julia Evans, and Architecture Notes.
+     - **Permitted uses:** Real-world production war stories, benchmarks, 3 AM failure cases, intuitive analogies, and architectural trade-offs.
+     - **Mandatory guardrails:** (a) **Cross-check** all wire-level, protocol, and technical facts against **Tier 1** primary specs before publishing; (b) **Cite with real, verified URLs** in Section 9 (`References`); and (c) **Log in `Note Sources`** as **`Agent Research (External)`** — **NEVER** give Tier 2 general research a fake user-provided yellow **`[Source: ...]`** tag (reserved strictly for user-provided sources under Rule 141).
+  3. **Tier 3 — Blocked / Never Sole Source:**
+     - Random SEO content farms, AI-rehashed listicles, scraped mirror blogs, and unverified forum answers — **NEVER** use as a factual source or sole citation.
+- **Enforcement:** Enforced across **Agent 02 (`research-source`)** (source discovery, cross-checking & provenance tagging) and **Agent 05 (`rules-auditor`)** (rejects Tier 3 sole sources and fake yellow `[Source: ...]` tags on external blog research).
