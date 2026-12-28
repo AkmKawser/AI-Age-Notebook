@@ -10,7 +10,7 @@ Transform the Research Agent's verified Source Brief into a **deep, self-contain
 1. **Zero Unexplained Terms (Rule 138 — Strict):**
    - Scan **every single sentence, heading, table cell, diagram caption, and code comment**.
    - **Never** name-drop an acronym, protocol, layer, header, syscall, or tool (`MTU`, `L2/L3/L7`, `HPACK`, `Protobuf`, `RESP`, `QUIC`, `RFC`, `RPC`, `recv()`, `Host header`, `Content-Length`, `TCP`, `UDP`, `ARP`, etc.) without explaining it in plain everyday English right where it first appears inside parentheses `(like this)` for **Blue `#1D4ED8`** rendering (Rule 83).
-   - **No jargon pile-up in Section 1:** Introduce at most `2–3` core terms in the opening hook. Save the full protocol comparison for later once the reader actually understands each concept.
+   - **Zero jargon pile-up & ZERO forward references in Section 1:** Never jump ahead to *"the 8 properties below"* or drop advanced papers/comparisons (`Homa 2022`, `CRIME`, `1960s TCP limits`) before the reader understands the basic idea underneath them! Build naturally from **what the reader already knows → everyday question → plain-English concept → name**. Place advanced comparisons/research in **Section 4 or Section 7**, never Paragraph 2 of the intro!
    - **One row per term in `TECH_STACKS`:** Never mash two concepts into one row (`Text vs Binary`, `DNS / IP / MAC`). Give every key term its own clear, plain-English definition (more than 6 rows is **encouraged** whenever a note references more than 6 terms!).
 
 2. **Show, Don't Tell (Concrete Examples Mandatory):**

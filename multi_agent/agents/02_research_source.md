@@ -9,6 +9,12 @@ Gather 100% accurate, verified facts from the user's course sources (Rule 129) a
 - Verify real official URLs (RFCs, MDN, Linux man-pages, official docs, GitHub repos) for citations and Sheet resource columns (`J:L`).
 - Flag any gaps, broken/auto-translated transcripts, or version updates (e.g., deprecated HTTP/2 Server Push → `103 Early Hints`, TLS 1.3 vs 1.2).
 - **Rule 141 (Exact Source Tagging):** For every fact, analogy, number, or example extracted from a **user-provided** PDF book, course, `.md` transcript, or shared link, record an exact human-readable `source_tag` string (e.g. `"Hussein Nasser — Backend Engineering, Sec 3 Lec 04"` or `"DDIA PDF, Ch. 7"`) so **`content-writer` (03)** can embed yellow-highlighted `[Source: ...]` inline badges!
+- **Prerequisite Link-Up & Concept-Placement Plan (Mandatory):** Never dump extracted source facts into a flat list for Paragraph 1! Tag every extracted fact with **where it belongs in the beginner's learning arc**:
+  - `intro_intuition` (Sec 1: simple everyday scene & problem ONLY — no advanced papers or forward references!)
+  - `foundation` (Sec 2–3: core definitions & step-by-step buildup)
+  - `deep_mechanics` (Sec 4–5: wire bytes, headers, OS behavior & runnable code)
+  - `advanced_or_future` (Sec 7–8: caveats, historical comparisons like 1960s TCP, or research papers like Homa 2022)
+  Also note **what the reader already knows** from prior notes so the writer links new material naturally onto existing knowledge.
 
 ## Output
 Return a compact **Source Brief** following `multi_agent/schemas/handoff_contract.md` (exact lecture concepts, real-world analogies/numbers, edge cases, verified citations, and 3 Sheet links per topic).
