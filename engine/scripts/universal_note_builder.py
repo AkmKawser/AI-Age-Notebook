@@ -246,9 +246,10 @@ def build_universal_note(spec: dict, out_path: pathlib.Path) -> pathlib.Path:
     # Render all 9 sections (each with unlimited composable blocks; diagrams placed first!)
     for section in spec.get("sections", []):
         h = doc.add_heading(section["heading"], level=2)
-        h.paragraph_format.space_before = Pt(12); h.paragraph_format.space_after = Pt(5)
+        h.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        h.paragraph_format.space_before = Pt(16); h.paragraph_format.space_after = Pt(8)
         for run in h.runs:
-            run.font.name = "Calibri"; run.font.size = Pt(15.5); run.font.bold = True; run.font.color.rgb = NAVY
+            run.font.name = "Calibri"; run.font.size = Pt(20.0); run.font.bold = True; run.font.color.rgb = NAVY
         for blk in section.get("blocks", []):
             render_block(doc, blk)
 

@@ -5416,3 +5416,7 @@ This file records the chronological session log of all user requests, architectu
 - **Updated Live:**
   - `0.2 OSI Model` (`1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg`, `3,285 KB`, updated **in-place**): added crisp opening Topic Sentence summarizing the entire note, removed `Interview Q&A & Quick Recall`, kept `7. When to Use, Trade-offs & Close Relatives` (`OSI vs. TCP/IP`), renumbered `8. References` (`8` sections, `10/10` figures OK, `0` issues).
   - Updated `documentation/note-gold-standard.md`, `rules/universal_rules.md`, `multi_agent/agents/03_content_writer.md`, and `05_rules_auditor.md`.
+
+## 2026-12-29 04:25 — Main 8 Section Headings Upgraded to `20 pt` Center-Aligned
+- **User Request:** Make all 8 main section headings (`1..8`) larger (**`20 pt`**) and **center-aligned** so they stand out cleanly.
+- **Updated:** `engine/scripts/universal_note_builder.py` (`H2`: `15.5 pt` left → **`20.0 pt` centered**, `space_before=16pt`, `space_after=8pt`); rebuilt & updated `0.2 OSI Model` (`1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg`, `3,285 KB`) **in-place**.
