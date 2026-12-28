@@ -16,9 +16,9 @@ The groups come from file names, docstrings and imports, so check a row before r
 | Publishing to Google | 13 | 0 | 0 |
 | Editing existing docs and Drive | 61 | 4 | 3 |
 | Watchers and repo tools | 10 | 7 | 1 |
-| Sources and ingestion | 13 | 9 | 2 |
+| Sources and ingestion | 14 | 9 | 2 |
 | Shared libraries | 4 | 3 | 3 |
-| **Total** | **617** | **60** | **17** |
+| **Total** | **618** | **60** | **17** |
 
 "Hard-coded" only detects IDs, subject names and topic folders written in the file. A script marked `nothing` can still assume the System Design note layout.
 
