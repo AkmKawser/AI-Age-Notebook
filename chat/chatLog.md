@@ -5410,3 +5410,9 @@ This file records the chronological session log of all user requests, architectu
   - `engine/scripts/watcher_control_gui.py` — built-in `tkinter` GUI (`▶ Start All`, `■ Stop All`, `↻ Refresh`, per-watcher `Start/Stop` toggle, live green/gray dots, PIDs, non-blocking 2.5s auto-refresh, zero external dependencies).
   - `engine/scripts/Watcher_Control.vbs` — silent double-clickable Windows launcher (no black console window).
 - **Verified:** `py_compile` passed, `tkinter` OK, live detection found all `7` currently running watchers.
+
+## 2026-12-29 04:22 — Retired `Interview Q&A & Quick Recall` (8-Section Standard) & Mandatory Topic Sentence in `SOURCE_ONLY` Mode
+- **User Decision:** Removed **`8. Interview Q&A & Quick Recall`**, kept **`7. When to Use, Trade-offs & Close Relatives`**, renumbered **`9. References` -> `8. References`**, and made a clear **plain-English Topic Sentence at Line 1 of Section 1** mandatory even in `SOURCE_ONLY` mode (Single-Agent Mode).
+- **Updated Live:**
+  - `0.2 OSI Model` (`1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg`, `3,285 KB`, updated **in-place**): added crisp opening Topic Sentence summarizing the entire note, removed `Interview Q&A & Quick Recall`, kept `7. When to Use, Trade-offs & Close Relatives` (`OSI vs. TCP/IP`), renumbered `8. References` (`8` sections, `10/10` figures OK, `0` issues).
+  - Updated `documentation/note-gold-standard.md`, `rules/universal_rules.md`, `multi_agent/agents/03_content_writer.md`, and `05_rules_auditor.md`.

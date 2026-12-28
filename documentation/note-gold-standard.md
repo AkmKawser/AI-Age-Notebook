@@ -35,17 +35,16 @@ Approved by the user on **2026-12-27** based on `0.13 ACID Transactions, Concurr
 
 ---
 
-## 3. Canonical 9-Section Order (Rule 105 Active Standard)
+## 3. Canonical 8-Section Order (Updated 2026-12-29 — `Interview Q&A` Removed)
 
-1. **`1. The Hook & Quick Takeaway`** — Concrete failure story + hardware/software upfront + `TL;DR (3 Things to Remember)` + Pro C4-Plus diagram
-2. **`2. The Mental Model & Basics`** — Everyday analogy (Nano Banana illustration + Rule 148 walkthrough) + **`Pattern → Protocol → Style → Tool` 4-Step Zoom-In Visual Diagram (with `What Figure N Teaches:` walkthrough) + Clean 4-Row Table** (`Level | Plain-English Question | In This Topic | Concrete Example` — NEVER a dense paragraph!) + `Do Not Confuse` same-word collision box (e.g., `REST` API style vs. `REST` Data-at-Rest pillar) + official verbatim definitions (Rule 119) + brief origin/name note *(**NO giant glossary table** — Rule 83 Blue `#1D4ED8` inline bracketed definitions cover every unfamiliar term right where it first appears!)*
+1. **`1. The Hook & Quick Takeaway`** — **Mandatory plain-English Topic Sentence FIRST** (summarizing what the entire note is about — **required even in `SOURCE_ONLY` mode when the source lacks one!**) + background + core definition + everyday hook + hardware/software upfront + `TL;DR (3 Things to Remember)` + beginner-readable `Figure 1`
+2. **`2. The Mental Model & Basics`** — Everyday analogy (Nano Banana / Tier 3 illustration + Rule 148 walkthrough) + **`Pattern → Protocol → Style → Tool` 4-Step Zoom-In Visual Diagram (with `What Figure N Teaches:` walkthrough) + Clean 4-Row Table** (`Level | Plain-English Question | In This Topic | Concrete Example` — NEVER a dense paragraph!) + `Do Not Confuse` same-word collision box (e.g., `REST` API style vs. `REST` Data-at-Rest pillar) + official verbatim definitions (Rule 119) + brief origin/name note *(**NO giant glossary table** — Rule 83 Blue `#1D4ED8` inline bracketed definitions cover every unfamiliar term right where it first appears!)*
 3. **`3. Step-by-Step Buildup (Zero to Scale)`** — Progressive stages (each fixes what broke before) + HLD placement + Pro C4-Plus diagram
 4. **`4. The Parts & How It Works Inside`** — Named parts + internal mechanics + `Pause & Guess:` + swimlane sequence / MVCC Pro C4-Plus diagrams + *Going Deeper* senior tip
 5. **`5. Real-World Scenario & Code`** — One complete runnable example (teal-bordered `Consolas` code box) + line-by-line explanation + error handling & concurrency testing
 6. **`6. 3 AM Failures & Beginner Mistakes`** — Single `Symptom / Mistake → Why It Breaks → Fast Recovery` playbook table
 7. **`7. When to Use, Trade-offs & Close Relatives`** — Decision Pro C4-Plus diagram + close-relatives comparison table
-8. **`8. Interview Q&A & Quick Recall`** — `Pause & Guess:` trap + crisp Q&A recall table
-9. **`9. References`** — Numbered `[1]`, `[2]` citations matching inline links (Rule 7)
+8. **`8. References`** — Numbered `[1]`, `[2]` citations matching inline links (Rule 7; `[1]` only in `SOURCE_ONLY` mode)
 
 ---
 
