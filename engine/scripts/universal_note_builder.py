@@ -243,13 +243,36 @@ def build_universal_note(spec: dict, out_path: pathlib.Path) -> pathlib.Path:
         slp = doc.add_paragraph(); slp.alignment = WD_ALIGN_PARAGRAPH.CENTER; slp.paragraph_format.space_after = Pt(5)
         add_hyperlink(slp, spec.get("slides_label", "▶ Open Interactive Master Storyboard ↗"), spec["slides_url"], size=10.8)
 
-    # Render all 9 sections (each with unlimited composable blocks; diagrams placed first!)
-    for section in spec.get("sections", []):
+    # Section Heading Color-Coded Banner Palette (Option A: soft pastel fill + 3pt matching bottom accent + native H2 outline!)
+    SECTION_STYLES = [
+        ("F0FDFA", "0D9488", RGBColor(0x0F, 0x76, 0x6E)),  # 1. Teal
+        ("EEF2FF", "4F46E5", RGBColor(0x37, 0x30, 0xA3)),  # 2. Indigo
+        ("EFF6FF", "2563EB", RGBColor(0x1E, 0x40, 0xAF)),  # 3. Blue
+        ("F5F3FF", "7C3AED", RGBColor(0x6B, 0x21, 0xA8)),  # 4. Purple
+        ("ECFDF5", "059669", RGBColor(0x06, 0x5F, 0x46)),  # 5. Emerald
+        ("FEF2F2", "DC2626", RGBColor(0x99, 0x1B, 0x1B)),  # 6. Rose/Red
+        ("FFFBEB", "D97706", RGBColor(0x92, 0x40, 0x0E)),  # 7. Amber
+        ("F1F5F9", "475569", RGBColor(0x0F, 0x17, 0x2A)),  # 8. Slate
+    ]
+
+    # Render all 8 sections (native Heading 2 preserves clickable Google Docs left sidebar outline!)
+    for s_idx, section in enumerate(spec.get("sections", [])):
+        s_bg, s_accent, s_ink = SECTION_STYLES[s_idx % len(SECTION_STYLES)]
         h = doc.add_heading(section["heading"], level=2)
         h.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        h.paragraph_format.space_before = Pt(16); h.paragraph_format.space_after = Pt(8)
+        h.paragraph_format.space_before = Pt(18); h.paragraph_format.space_after = Pt(10)
+        pPr = h._p.get_or_add_pPr()
+        pPr.append(parse_xml(f'<w:shd {nsdecls("w")} w:val="clear" w:color="auto" w:fill="{s_bg}"/>'))
+        pPr.append(parse_xml(
+            f'<w:pBdr {nsdecls("w")}>'
+            f'<w:top w:val="single" w:sz="4" w:space="6" w:color="{s_bg}"/>'
+            f'<w:left w:val="single" w:sz="24" w:space="10" w:color="{s_accent}"/>'
+            f'<w:bottom w:val="single" w:sz="24" w:space="6" w:color="{s_accent}"/>'
+            f'<w:right w:val="single" w:sz="4" w:space="10" w:color="{s_bg}"/>'
+            f'</w:pBdr>'
+        ))
         for run in h.runs:
-            run.font.name = "Calibri"; run.font.size = Pt(20.0); run.font.bold = True; run.font.color.rgb = NAVY
+            run.font.name = "Calibri"; run.font.size = Pt(20.0); run.font.bold = True; run.font.color.rgb = s_ink
         for blk in section.get("blocks", []):
             render_block(doc, blk)
 
