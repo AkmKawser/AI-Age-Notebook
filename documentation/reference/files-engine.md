@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1342 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1615 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -254,6 +254,51 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `watch_standards_sync.py` | Standards Sync Watcher (Sheet-First v2) — tracks which written notes match the latest standards. | Starts with start_watchers.ps1 and keeps running |
 | `watch_universal_rules.py` | Keep rules/universal_rules.md and chat/chatLog.md in sync with GitHub (Rule 61). | Starts with start_watchers.ps1 and keeps running |
 
+## `engine/scripts/__pycache__/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `alex_xu_diagrams.cpython-314.pyc` | File: Alex xu diagrams.cpython 314 | Kept with this topic |
+| `alex_xu_patterns.cpython-314.pyc` | File: Alex xu patterns.cpython 314 | Kept with this topic |
+| `audit_rendering.cpython-314.pyc` | File: Audit rendering.cpython 314 | Kept with this topic |
+| `convert_all_svgs_to_gif.cpython-314.pyc` | File: Convert all svgs to gif.cpython 314 | Kept with this topic |
+| `create_diagram_script.cpython-314.pyc` | File: Create diagram script.cpython 314 | Kept with this topic |
+| `draw_move_rest_decide_map.cpython-314.pyc` | File: Draw move rest decide map.cpython 314 | Kept with this topic |
+| `extract_chapters.cpython-314.pyc` | File: Extract chapters.cpython 314 | Kept with this topic |
+| `extract_highres_book_images.cpython-314.pyc` | File: Extract highres book images.cpython 314 | Kept with this topic |
+| `generate_chapter_markdowns.cpython-314.pyc` | File: Generate chapter markdowns.cpython 314 | Kept with this topic |
+| `generate_deep_patterns_catalog.cpython-314.pyc` | File: Generate deep patterns catalog.cpython 314 | Kept with this topic |
+| `generate_graphical_patterns_catalog.cpython-314.pyc` | File: Generate graphical patterns catalog.cpython 314 | Kept with this topic |
+| `generate_polished_patterns_catalog.cpython-314.pyc` | File: Generate polished patterns catalog.cpython 314 | Kept with this topic |
+| `google_api_retry.cpython-314.pyc` | File: Google api retry.cpython 314 | Kept with this topic |
+| `hybrid_diagrams.cpython-314.pyc` | File: Hybrid diagrams.cpython 314 | Kept with this topic |
+| `note_learning.cpython-314.pyc` | File: Note learning.cpython 314 | Kept with this topic |
+| `prepare_doc_for_sync.cpython-314.pyc` | File: Prepare doc for sync.cpython 314 | Kept with this topic |
+| `pro_c4_diagrams.cpython-314.pyc` | File: Pro c4 diagrams.cpython 314 | Kept with this topic |
+| `refactor_rich_chapters.cpython-314.pyc` | File: Refactor rich chapters.cpython 314 | Kept with this topic |
+| `refactor_uml_chapters.cpython-314.pyc` | File: Refactor uml chapters.cpython 314 | Kept with this topic |
+| `remake_canonical_diagrams.cpython-314.pyc` | File: Remake canonical diagrams.cpython 314 | Kept with this topic |
+| `render_all_catalog_diagrams.cpython-314.pyc` | File: Render all catalog diagrams.cpython 314 | Kept with this topic |
+| `route_books.cpython-314.pyc` | File: Route books.cpython 314 | Kept with this topic |
+| `rules_checklist.cpython-314.pyc` | File: Rules checklist.cpython 314 | Kept with this topic |
+| `scaffold_engine.cpython-314.pyc` | File: Scaffold engine.cpython 314 | Kept with this topic |
+| `source_index.cpython-314.pyc` | File: Source index.cpython 314 | Kept with this topic |
+| `subject.cpython-314.pyc` | File: Subject.cpython 314 | Kept with this topic |
+| `suggest_commit_msg.cpython-314.pyc` | File: Suggest commit msg.cpython 314 | Kept with this topic |
+| `test_note_learning.cpython-314.pyc` | File: Test note learning.cpython 314 | Kept with this topic |
+| `vectorize_book_images.cpython-314.pyc` | File: Vectorize book images.cpython 314 | Kept with this topic |
+| `watch_agent_activity.cpython-314.pyc` | File: Watch agent activity.cpython 314 | Kept with this topic |
+| `watch_books_inbox.cpython-314.pyc` | File: Watch books inbox.cpython 314 | Kept with this topic |
+| `watch_chatlog.cpython-314.pyc` | File: Watch chatlog.cpython 314 | Kept with this topic |
+| `watch_diagram_overlap.cpython-314.pyc` | File: Watch diagram overlap.cpython 314 | Kept with this topic |
+| `watch_diagram_store.cpython-314.pyc` | File: Watch diagram store.cpython 314 | Kept with this topic |
+| `watch_documentation.cpython-314.pyc` | File: Watch documentation.cpython 314 | Kept with this topic |
+| `watch_github_autopush.cpython-314.pyc` | File: Watch github autopush.cpython 314 | Kept with this topic |
+| `watch_rules_gate.cpython-314.pyc` | File: Watch rules gate.cpython 314 | Kept with this topic |
+| `watch_sheet_drive_sync.cpython-314.pyc` | File: Watch sheet drive sync.cpython 314 | Kept with this topic |
+| `watch_standards_sync.cpython-314.pyc` | File: Watch standards sync.cpython 314 | Kept with this topic |
+| `watch_universal_rules.cpython-314.pyc` | File: Watch universal rules.cpython 314 | Kept with this topic |
+
 ## `engine/scripts/architecture_diagrams/`
 
 | File | Purpose | Use case |
@@ -264,6 +309,12 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `folder_structure.py` | Draws architecture/architecture image/folder_structure.png. Run: python engine/scripts/architecture_diagrams/folder_structure.py | Draws one architecture picture |
 | `rule_categories.py` | Draws architecture/architecture image/rule_categories.png. Run: python engine/scripts/architecture_diagrams/rule_categories.py | Draws one architecture picture |
 | `script_categories.py` | Draws architecture/architecture image/script_categories.png. Run: python engine/scripts/architecture_diagrams/script_categories.py | Draws one architecture picture |
+
+## `engine/scripts/architecture_diagrams/__pycache__/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `copyright_mark.cpython-314.pyc` | File: Copyright mark.cpython 314 | Kept with this topic |
 
 ## `engine/scripts/cache/`
 
@@ -555,6 +606,235 @@ Tools that build, check and publish Google Docs notes.
 | `write_1_3_note_pass1.py` | Writer: Write 1 3 note pass1 (from its name; the file has no description) | Run to write a note |
 | `write_2_1_note_pass1.py` | Writer: Write 2 1 note pass1 (from its name; the file has no description) | Run to write a note |
 
+## `engine/scripts/gdocs_notes/__pycache__/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `add_arch_styles_subtopics.cpython-314.pyc` | File: Add arch styles subtopics.cpython 314 | Kept with this topic |
+| `add_design_system_subtopics.cpython-314.pyc` | File: Add design system subtopics.cpython 314 | Kept with this topic |
+| `add_diagram_descriptions_05.cpython-314.pyc` | File: Add diagram descriptions 05.cpython 314 | Kept with this topic |
+| `add_ds_attributes_from_pdf.cpython-314.pyc` | File: Add ds attributes from pdf.cpython 314 | Kept with this topic |
+| `add_graph_explanations_ds.cpython-314.pyc` | File: Add graph explanations ds.cpython 314 | Kept with this topic |
+| `add_hld_root_relationship_map.cpython-314.pyc` | File: Add hld root relationship map.cpython 314 | Kept with this topic |
+| `add_missing_udemy_networking.cpython-314.pyc` | File: Add missing udemy networking.cpython 314 | Kept with this topic |
+| `add_note_type_column_master.cpython-314.pyc` | File: Add note type column master.cpython 314 | Kept with this topic |
+| `add_overviews_to_master_outline.cpython-314.pyc` | File: Add overviews to master outline.cpython 314 | Kept with this topic |
+| `add_requirements_to_master_outline.cpython-314.pyc` | File: Add requirements to master outline.cpython 314 | Kept with this topic |
+| `add_security_subtopics_to_master.cpython-314.pyc` | File: Add security subtopics to master.cpython 314 | Kept with this topic |
+| `append_api_overview_t0.cpython-314.pyc` | File: Append api overview t0.cpython 314 | Kept with this topic |
+| `apply_1_3_visuals_and_tables.cpython-314.pyc` | File: Apply 1 3 visuals and tables.cpython 314 | Kept with this topic |
+| `apply_2_1_pass2.cpython-314.pyc` | File: Apply 2 1 pass2.cpython 314 | Kept with this topic |
+| `apply_all_5_lenses.cpython-314.pyc` | File: Apply all 5 lenses.cpython 314 | Kept with this topic |
+| `apply_all_overviews_alex_xu.cpython-314.pyc` | File: Apply all overviews alex xu.cpython 314 | Kept with this topic |
+| `apply_cross_topic_overviews.cpython-314.pyc` | File: Apply cross topic overviews.cpython 314 | Kept with this topic |
+| `apply_rule63_plain_english.cpython-314.pyc` | File: Apply rule63 plain english.cpython 314 | Kept with this topic |
+| `apply_rule64_ordering_markers.cpython-314.pyc` | File: Apply rule64 ordering markers.cpython 314 | Kept with this topic |
+| `apply_rule7_references.cpython-314.pyc` | File: Apply rule7 references.cpython 314 | Kept with this topic |
+| `apply_yellow_highlights.cpython-314.pyc` | File: Apply yellow highlights.cpython 314 | Kept with this topic |
+| `audit_all_overviews.cpython-314.pyc` | File: Audit all overviews.cpython 314 | Kept with this topic |
+| `audit_all_tables_live.cpython-314.pyc` | File: Audit all tables live.cpython 314 | Kept with this topic |
+| `audit_tab_universal_rules.cpython-314.pyc` | File: Audit tab universal rules.cpython 314 | Kept with this topic |
+| `audit_universal.cpython-314.pyc` | File: Audit universal.cpython 314 | Kept with this topic |
+| `build_1_3_diagrams.cpython-314.pyc` | File: Build 1 3 diagrams.cpython 314 | Kept with this topic |
+| `build_2_1_diagrams.cpython-314.pyc` | File: Build 2 1 diagrams.cpython 314 | Kept with this topic |
+| `build_all_overview_diagrams.cpython-314.pyc` | File: Build all overview diagrams.cpython 314 | Kept with this topic |
+| `build_api_overview_diagrams.cpython-314.pyc` | File: Build api overview diagrams.cpython 314 | Kept with this topic |
+| `build_backend_mastery_video_diagrams.cpython-314.pyc` | File: Build backend mastery video diagrams.cpython 314 | Kept with this topic |
+| `build_book_showcase_diagrams.cpython-314.pyc` | File: Build book showcase diagrams.cpython 314 | Kept with this topic |
+| `build_cd_addendum.cpython-314.pyc` | File: Build cd addendum.cpython 314 | Kept with this topic |
+| `build_cd_tool_neutral_diagrams.cpython-314.pyc` | File: Build cd tool neutral diagrams.cpython 314 | Kept with this topic |
+| `build_ch1_clone_diagrams.cpython-314.pyc` | File: Build ch1 clone diagrams.cpython 314 | Kept with this topic |
+| `build_cicd_addendum.cpython-314.pyc` | File: Build cicd addendum.cpython 314 | Kept with this topic |
+| `build_cicd_all_diagrams.cpython-314.pyc` | File: Build cicd all diagrams.cpython 314 | Kept with this topic |
+| `build_cicd_tool_neutral_diagrams.cpython-314.pyc` | File: Build cicd tool neutral diagrams.cpython 314 | Kept with this topic |
+| `build_coverage_matrix_html.cpython-314.pyc` | File: Build coverage matrix html.cpython 314 | Kept with this topic |
+| `build_data_mental_model_diagrams.cpython-314.pyc` | File: Build data mental model diagrams.cpython 314 | Kept with this topic |
+| `build_domain_hosting_diagrams.cpython-314.pyc` | File: Build domain hosting diagrams.cpython 314 | Kept with this topic |
+| `build_hld_outline_tab.cpython-314.pyc` | File: Build hld outline tab.cpython 314 | Kept with this topic |
+| `build_net_perf_http3_diagrams.cpython-314.pyc` | File: Build net perf http3 diagrams.cpython 314 | Kept with this topic |
+| `build_networking_diagrams.cpython-314.pyc` | File: Build networking diagrams.cpython 314 | Kept with this topic |
+| `build_os_server_diagrams.cpython-314.pyc` | File: Build os server diagrams.cpython 314 | Kept with this topic |
+| `build_p2_diagrams.cpython-314.pyc` | File: Build p2 diagrams.cpython 314 | Kept with this topic |
+| `build_p2_lanesheet_html.cpython-314.pyc` | File: Build p2 lanesheet html.cpython 314 | Kept with this topic |
+| `build_p2_problem_html.cpython-314.pyc` | File: Build p2 problem html.cpython 314 | Kept with this topic |
+| `build_p2s1_diagrams.cpython-314.pyc` | File: Build p2s1 diagrams.cpython 314 | Kept with this topic |
+| `build_p2s1_html.cpython-314.pyc` | File: Build p2s1 html.cpython 314 | Kept with this topic |
+| `build_p2s2_diagrams.cpython-314.pyc` | File: Build p2s2 diagrams.cpython 314 | Kept with this topic |
+| `build_p2s2_html.cpython-314.pyc` | File: Build p2s2 html.cpython 314 | Kept with this topic |
+| `build_p2s3_diagrams.cpython-314.pyc` | File: Build p2s3 diagrams.cpython 314 | Kept with this topic |
+| `build_p2s3_html.cpython-314.pyc` | File: Build p2s3 html.cpython 314 | Kept with this topic |
+| `build_p2s4_diagrams.cpython-314.pyc` | File: Build p2s4 diagrams.cpython 314 | Kept with this topic |
+| `build_p2s4_html.cpython-314.pyc` | File: Build p2s4 html.cpython 314 | Kept with this topic |
+| `build_p2s5_diagrams.cpython-314.pyc` | File: Build p2s5 diagrams.cpython 314 | Kept with this topic |
+| `build_p2s5_html.cpython-314.pyc` | File: Build p2s5 html.cpython 314 | Kept with this topic |
+| `build_p3_diagrams.cpython-314.pyc` | File: Build p3 diagrams.cpython 314 | Kept with this topic |
+| `build_p3_lanesheet_html.cpython-314.pyc` | File: Build p3 lanesheet html.cpython 314 | Kept with this topic |
+| `build_p3_problem_html.cpython-314.pyc` | File: Build p3 problem html.cpython 314 | Kept with this topic |
+| `build_p3s1_diagrams.cpython-314.pyc` | File: Build p3s1 diagrams.cpython 314 | Kept with this topic |
+| `build_p3s1_html.cpython-314.pyc` | File: Build p3s1 html.cpython 314 | Kept with this topic |
+| `build_p3s2_diagrams.cpython-314.pyc` | File: Build p3s2 diagrams.cpython 314 | Kept with this topic |
+| `build_p3s2_html.cpython-314.pyc` | File: Build p3s2 html.cpython 314 | Kept with this topic |
+| `build_p3s3_diagrams.cpython-314.pyc` | File: Build p3s3 diagrams.cpython 314 | Kept with this topic |
+| `build_p3s3_html.cpython-314.pyc` | File: Build p3s3 html.cpython 314 | Kept with this topic |
+| `build_p3s4_diagrams.cpython-314.pyc` | File: Build p3s4 diagrams.cpython 314 | Kept with this topic |
+| `build_p3s4_html.cpython-314.pyc` | File: Build p3s4 html.cpython 314 | Kept with this topic |
+| `build_p3s5_diagrams.cpython-314.pyc` | File: Build p3s5 diagrams.cpython 314 | Kept with this topic |
+| `build_p3s5_html.cpython-314.pyc` | File: Build p3s5 html.cpython 314 | Kept with this topic |
+| `build_p3s6_diagrams.cpython-314.pyc` | File: Build p3s6 diagrams.cpython 314 | Kept with this topic |
+| `build_p3s6_html.cpython-314.pyc` | File: Build p3s6 html.cpython 314 | Kept with this topic |
+| `build_p3s7_diagrams.cpython-314.pyc` | File: Build p3s7 diagrams.cpython 314 | Kept with this topic |
+| `build_p3s7_html.cpython-314.pyc` | File: Build p3s7 html.cpython 314 | Kept with this topic |
+| `build_p3s8_diagrams.cpython-314.pyc` | File: Build p3s8 diagrams.cpython 314 | Kept with this topic |
+| `build_p3s8_html.cpython-314.pyc` | File: Build p3s8 html.cpython 314 | Kept with this topic |
+| `build_p4_diagrams.cpython-314.pyc` | File: Build p4 diagrams.cpython 314 | Kept with this topic |
+| `build_p4_problem_html.cpython-314.pyc` | File: Build p4 problem html.cpython 314 | Kept with this topic |
+| `build_p4s1_diagrams.cpython-314.pyc` | File: Build p4s1 diagrams.cpython 314 | Kept with this topic |
+| `build_p4s1_html.cpython-314.pyc` | File: Build p4s1 html.cpython 314 | Kept with this topic |
+| `build_p4s2_diagrams.cpython-314.pyc` | File: Build p4s2 diagrams.cpython 314 | Kept with this topic |
+| `build_p4s2_html.cpython-314.pyc` | File: Build p4s2 html.cpython 314 | Kept with this topic |
+| `build_proxies_routing_diagrams.cpython-314.pyc` | File: Build proxies routing diagrams.cpython 314 | Kept with this topic |
+| `build_realtime_streaming_diagrams.cpython-314.pyc` | File: Build realtime streaming diagrams.cpython 314 | Kept with this topic |
+| `build_requirements_diagrams.cpython-314.pyc` | File: Build requirements diagrams.cpython 314 | Kept with this topic |
+| `build_requirements_series_diagrams.cpython-314.pyc` | File: Build requirements series diagrams.cpython 314 | Kept with this topic |
+| `build_rwp1_diagrams.cpython-314.pyc` | File: Build rwp1 diagrams.cpython 314 | Kept with this topic |
+| `build_rwp2_diagrams.cpython-314.pyc` | File: Build rwp2 diagrams.cpython 314 | Kept with this topic |
+| `build_rwp2_docs.cpython-314.pyc` | File: Build rwp2 docs.cpython 314 | Kept with this topic |
+| `build_rwp2_stack.cpython-314.pyc` | File: Build rwp2 stack.cpython 314 | Kept with this topic |
+| `build_rwp2_start.cpython-314.pyc` | File: Build rwp2 start.cpython 314 | Kept with this topic |
+| `build_rwp_docs.cpython-314.pyc` | File: Build rwp docs.cpython 314 | Kept with this topic |
+| `build_sdlc_diagrams.cpython-314.pyc` | File: Build sdlc diagrams.cpython 314 | Kept with this topic |
+| `build_sdlc_full_diagrams.cpython-314.pyc` | File: Build sdlc full diagrams.cpython 314 | Kept with this topic |
+| `build_step10_diagrams.cpython-314.pyc` | File: Build step10 diagrams.cpython 314 | Kept with this topic |
+| `build_step10_html.cpython-314.pyc` | File: Build step10 html.cpython 314 | Kept with this topic |
+| `build_step11_diagrams.cpython-314.pyc` | File: Build step11 diagrams.cpython 314 | Kept with this topic |
+| `build_step11_html.cpython-314.pyc` | File: Build step11 html.cpython 314 | Kept with this topic |
+| `build_step12_diagrams.cpython-314.pyc` | File: Build step12 diagrams.cpython 314 | Kept with this topic |
+| `build_step12_html.cpython-314.pyc` | File: Build step12 html.cpython 314 | Kept with this topic |
+| `build_step13_diagrams.cpython-314.pyc` | File: Build step13 diagrams.cpython 314 | Kept with this topic |
+| `build_step13_html.cpython-314.pyc` | File: Build step13 html.cpython 314 | Kept with this topic |
+| `build_step14_diagrams.cpython-314.pyc` | File: Build step14 diagrams.cpython 314 | Kept with this topic |
+| `build_step14_html.cpython-314.pyc` | File: Build step14 html.cpython 314 | Kept with this topic |
+| `build_step1_html.cpython-314.pyc` | File: Build step1 html.cpython 314 | Kept with this topic |
+| `build_step2_html.cpython-314.pyc` | File: Build step2 html.cpython 314 | Kept with this topic |
+| `build_step3_html.cpython-314.pyc` | File: Build step3 html.cpython 314 | Kept with this topic |
+| `build_step4_html.cpython-314.pyc` | File: Build step4 html.cpython 314 | Kept with this topic |
+| `build_step5_html.cpython-314.pyc` | File: Build step5 html.cpython 314 | Kept with this topic |
+| `build_step6_diagrams.cpython-314.pyc` | File: Build step6 diagrams.cpython 314 | Kept with this topic |
+| `build_step6_html.cpython-314.pyc` | File: Build step6 html.cpython 314 | Kept with this topic |
+| `build_step7_diagrams.cpython-314.pyc` | File: Build step7 diagrams.cpython 314 | Kept with this topic |
+| `build_step7_html.cpython-314.pyc` | File: Build step7 html.cpython 314 | Kept with this topic |
+| `build_step8_diagrams.cpython-314.pyc` | File: Build step8 diagrams.cpython 314 | Kept with this topic |
+| `build_step8_html.cpython-314.pyc` | File: Build step8 html.cpython 314 | Kept with this topic |
+| `build_step9_diagrams.cpython-314.pyc` | File: Build step9 diagrams.cpython 314 | Kept with this topic |
+| `build_step9_html.cpython-314.pyc` | File: Build step9 html.cpython 314 | Kept with this topic |
+| `build_step_by_step_diagrams.cpython-314.pyc` | File: Build step by step diagrams.cpython 314 | Kept with this topic |
+| `build_system_design_resources.cpython-314.pyc` | File: Build system design resources.cpython 314 | Kept with this topic |
+| `build_tcp_udp_sockets_diagrams.cpython-314.pyc` | File: Build tcp udp sockets diagrams.cpython 314 | Kept with this topic |
+| `build_techstack_diagrams.cpython-314.pyc` | File: Build techstack diagrams.cpython 314 | Kept with this topic |
+| `build_tls_https_diagrams.cpython-314.pyc` | File: Build tls https diagrams.cpython 314 | Kept with this topic |
+| `check_and_fix_doc_rules.cpython-314.pyc` | File: Check and fix doc rules.cpython 314 | Kept with this topic |
+| `check_claude_step_media.cpython-314.pyc` | File: Check claude step media.cpython 314 | Kept with this topic |
+| `check_index_sync.cpython-314.pyc` | File: Check index sync.cpython 314 | Kept with this topic |
+| `claude_icon_tiles.cpython-314.pyc` | File: Claude icon tiles.cpython 314 | Kept with this topic |
+| `doc_builder.cpython-314.pyc` | File: Doc builder.cpython 314 | Kept with this topic |
+| `enforce_rule45_media.cpython-314.pyc` | File: Enforce rule45 media.cpython 314 | Kept with this topic |
+| `expand_ingress_rule68.cpython-314.pyc` | File: Expand ingress rule68.cpython 314 | Kept with this topic |
+| `expand_msg_5_2_rule68_70.cpython-314.pyc` | File: Expand msg 5 2 rule68 70.cpython 314 | Kept with this topic |
+| `extract_topic_images.cpython-314.pyc` | File: Extract topic images.cpython 314 | Kept with this topic |
+| `fix_all_tables_and_dropdowns.cpython-314.pyc` | File: Fix all tables and dropdowns.cpython 314 | Kept with this topic |
+| `fix_drive_structure.cpython-314.pyc` | File: Fix drive structure.cpython 314 | Kept with this topic |
+| `fix_hld_pillar_heading_numbers.cpython-314.pyc` | File: Fix hld pillar heading numbers.cpython 314 | Kept with this topic |
+| `fix_inherited_navy_shading.cpython-314.pyc` | File: Fix inherited navy shading.cpython 314 | Kept with this topic |
+| `fix_sdlc_landscape_and_images.cpython-314.pyc` | File: Fix sdlc landscape and images.cpython 314 | Kept with this topic |
+| `format_step_doc.cpython-314.pyc` | File: Format step doc.cpython 314 | Kept with this topic |
+| `gdocs_manifest.cpython-314.pyc` | File: Gdocs manifest.cpython 314 | Kept with this topic |
+| `generate_gdocs_portal_docx.cpython-314.pyc` | File: Generate gdocs portal docx.cpython 314 | Kept with this topic |
+| `html_depth_gate.cpython-314.pyc` | File: Html depth gate.cpython 314 | Kept with this topic |
+| `html_note_base.cpython-314.pyc` | File: Html note base.cpython 314 | Kept with this topic |
+| `icon_specs_part1.cpython-314.pyc` | File: Icon specs part1.cpython 314 | Kept with this topic |
+| `icon_specs_part2.cpython-314.pyc` | File: Icon specs part2.cpython 314 | Kept with this topic |
+| `ingress_rule68_content.cpython-314.pyc` | File: Ingress rule68 content.cpython 314 | Kept with this topic |
+| `insert_all_pillar_intros.cpython-314.pyc` | File: Insert all pillar intros.cpython 314 | Kept with this topic |
+| `insert_pillar5_intro.cpython-314.pyc` | File: Insert pillar5 intro.cpython 314 | Kept with this topic |
+| `insert_tab_relationship_diagrams.cpython-314.pyc` | File: Insert tab relationship diagrams.cpython 314 | Kept with this topic |
+| `inspect_order.cpython-314.pyc` | File: Inspect order.cpython 314 | Kept with this topic |
+| `inspect_rule7.cpython-314.pyc` | File: Inspect rule7.cpython 314 | Kept with this topic |
+| `note_engine.cpython-314.pyc` | File: Note engine.cpython 314 | Kept with this topic |
+| `note_quality_gate.cpython-314.pyc` | File: Note quality gate.cpython 314 | Kept with this topic |
+| `organize_fundamentals_drive.cpython-314.pyc` | File: Organize fundamentals drive.cpython 314 | Kept with this topic |
+| `polish_domain_hosting_universal.cpython-314.pyc` | File: Polish domain hosting universal.cpython 314 | Kept with this topic |
+| `populate_all_overviews.cpython-314.pyc` | File: Populate all overviews.cpython 314 | Kept with this topic |
+| `populate_cicd_devops_overviews.cpython-314.pyc` | File: Populate cicd devops overviews.cpython 314 | Kept with this topic |
+| `publish_cicd_all_notes.cpython-314.pyc` | File: Publish cicd all notes.cpython 314 | Kept with this topic |
+| `publish_domain_hosting_22step.cpython-314.pyc` | File: Publish domain hosting 22step.cpython 314 | Kept with this topic |
+| `publish_real_world_projects_overview.cpython-314.pyc` | File: Publish real world projects overview.cpython 314 | Kept with this topic |
+| `publish_requirements_note.cpython-314.pyc` | File: Publish requirements note.cpython 314 | Kept with this topic |
+| `publish_requirements_series.cpython-314.pyc` | File: Publish requirements series.cpython 314 | Kept with this topic |
+| `publish_sdlc_22step.cpython-314.pyc` | File: Publish sdlc 22step.cpython 314 | Kept with this topic |
+| `publish_sdlc_all.cpython-314.pyc` | File: Publish sdlc all.cpython 314 | Kept with this topic |
+| `publish_techstack_catalog.cpython-314.pyc` | File: Publish techstack catalog.cpython 314 | Kept with this topic |
+| `read_dropdowns.cpython-314.pyc` | File: Read dropdowns.cpython 314 | Kept with this topic |
+| `real_world_examples.cpython-314.pyc` | File: Real world examples.cpython 314 | Kept with this topic |
+| `rebuild_master_outline_tab.cpython-314.pyc` | File: Rebuild master outline tab.cpython 314 | Kept with this topic |
+| `rename_lens1_headings.cpython-314.pyc` | File: Rename lens1 headings.cpython 314 | Kept with this topic |
+| `render_all_5_lenses.cpython-314.pyc` | File: Render all 5 lenses.cpython 314 | Kept with this topic |
+| `render_all_icon_tiles.cpython-314.pyc` | File: Render all icon tiles.cpython 314 | Kept with this topic |
+| `render_all_overviews_alex_xu.cpython-314.pyc` | File: Render all overviews alex xu.cpython 314 | Kept with this topic |
+| `reorder_fundamentals.cpython-314.pyc` | File: Reorder fundamentals.cpython 314 | Kept with this topic |
+| `reorder_hld_tabs.cpython-314.pyc` | File: Reorder hld tabs.cpython 314 | Kept with this topic |
+| `reorder_note_steps.cpython-314.pyc` | File: Reorder note steps.cpython 314 | Kept with this topic |
+| `replace_claude_relationship_graphs.cpython-314.pyc` | File: Replace claude relationship graphs.cpython 314 | Kept with this topic |
+| `replace_icon_tile_diagrams.cpython-314.pyc` | File: Replace icon tile diagrams.cpython 314 | Kept with this topic |
+| `resume_pass2.cpython-314.pyc` | File: Resume pass2.cpython 314 | Kept with this topic |
+| `rule63_prose_engine.cpython-314.pyc` | File: Rule63 prose engine.cpython 314 | Kept with this topic |
+| `run_wave.cpython-314.pyc` | File: Run wave.cpython 314 | Kept with this topic |
+| `scaffold_database_docs.cpython-314.pyc` | File: Scaffold database docs.cpython 314 | Kept with this topic |
+| `scan_heavy_english.cpython-314.pyc` | File: Scan heavy english.cpython 314 | Kept with this topic |
+| `sdlc_22step_data.cpython-314.pyc` | File: Sdlc 22step data.cpython 314 | Kept with this topic |
+| `setup_bcp_docs_and_outline.cpython-314.pyc` | File: Setup bcp docs and outline.cpython 314 | Kept with this topic |
+| `setup_folder_overviews.cpython-314.pyc` | File: Setup folder overviews.cpython 314 | Kept with this topic |
+| `split_all_remaining_multitabs.cpython-314.pyc` | File: Split all remaining multitabs.cpython 314 | Kept with this topic |
+| `split_networking_tabs.cpython-314.pyc` | File: Split networking tabs.cpython 314 | Kept with this topic |
+| `style_1_3_tables_and_catalog.cpython-314.pyc` | File: Style 1 3 tables and catalog.cpython 314 | Kept with this topic |
+| `style_rule60_table.cpython-314.pyc` | File: Style rule60 table.cpython 314 | Kept with this topic |
+| `svg_helpers.cpython-314.pyc` | File: Svg helpers.cpython 314 | Kept with this topic |
+| `sync_written_to_outline_tabs.cpython-314.pyc` | File: Sync written to outline tabs.cpython 314 | Kept with this topic |
+| `topic_2_10.cpython-314.pyc` | File: Topic 2 10.cpython 314 | Kept with this topic |
+| `topic_2_2.cpython-314.pyc` | File: Topic 2 2.cpython 314 | Kept with this topic |
+| `topic_2_3.cpython-314.pyc` | File: Topic 2 3.cpython 314 | Kept with this topic |
+| `topic_2_4.cpython-314.pyc` | File: Topic 2 4.cpython 314 | Kept with this topic |
+| `topic_2_5.cpython-314.pyc` | File: Topic 2 5.cpython 314 | Kept with this topic |
+| `topic_2_6.cpython-314.pyc` | File: Topic 2 6.cpython 314 | Kept with this topic |
+| `topic_2_7.cpython-314.pyc` | File: Topic 2 7.cpython 314 | Kept with this topic |
+| `topic_2_8.cpython-314.pyc` | File: Topic 2 8.cpython 314 | Kept with this topic |
+| `topic_2_9.cpython-314.pyc` | File: Topic 2 9.cpython 314 | Kept with this topic |
+| `topic_db_3_1.cpython-314.pyc` | File: Topic db 3 1.cpython 314 | Kept with this topic |
+| `topic_ds_1_1.cpython-314.pyc` | File: Topic ds 1 1.cpython 314 | Kept with this topic |
+| `topic_ds_1_2.cpython-314.pyc` | File: Topic ds 1 2.cpython 314 | Kept with this topic |
+| `topic_ds_1_6.cpython-314.pyc` | File: Topic ds 1 6.cpython 314 | Kept with this topic |
+| `topic_ingress_2_2.cpython-314.pyc` | File: Topic ingress 2 2.cpython 314 | Kept with this topic |
+| `topic_ingress_2_3.cpython-314.pyc` | File: Topic ingress 2 3.cpython 314 | Kept with this topic |
+| `topic_ingress_2_4.cpython-314.pyc` | File: Topic ingress 2 4.cpython 314 | Kept with this topic |
+| `topic_ingress_2_7.cpython-314.pyc` | File: Topic ingress 2 7.cpython 314 | Kept with this topic |
+| `topic_msg_5_2.cpython-314.pyc` | File: Topic msg 5 2.cpython 314 | Kept with this topic |
+| `update_ds_1_2_step1.cpython-314.pyc` | File: Update ds 1 2 step1.cpython 314 | Kept with this topic |
+| `update_master_outline_api.cpython-314.pyc` | File: Update master outline api.cpython 314 | Kept with this topic |
+| `update_master_outline_bcp.cpython-314.pyc` | File: Update master outline bcp.cpython 314 | Kept with this topic |
+| `update_master_outline_database.cpython-314.pyc` | File: Update master outline database.cpython 314 | Kept with this topic |
+| `update_master_outline_missing_udemy.cpython-314.pyc` | File: Update master outline missing udemy.cpython 314 | Kept with this topic |
+| `update_master_outline_move_serialization.cpython-314.pyc` | File: Update master outline move serialization.cpython 314 | Kept with this topic |
+| `update_master_outline_sdlc.cpython-314.pyc` | File: Update master outline sdlc.cpython 314 | Kept with this topic |
+| `update_master_outline_testing.cpython-314.pyc` | File: Update master outline testing.cpython 314 | Kept with this topic |
+| `upgrade_cicd_overview_rules.cpython-314.pyc` | File: Upgrade cicd overview rules.cpython 314 | Kept with this topic |
+| `upgrade_networking_01_06.cpython-314.pyc` | File: Upgrade networking 01 06.cpython 314 | Kept with this topic |
+| `verify_1_3_final.cpython-314.pyc` | File: Verify 1 3 final.cpython 314 | Kept with this topic |
+| `verify_2_1_final.cpython-314.pyc` | File: Verify 2 1 final.cpython 314 | Kept with this topic |
+| `verify_auth_category2_all.cpython-314.pyc` | File: Verify auth category2 all.cpython 314 | Kept with this topic |
+| `verify_rule45_live.cpython-314.pyc` | File: Verify rule45 live.cpython 314 | Kept with this topic |
+| `verify_rule7.cpython-314.pyc` | File: Verify rule7.cpython 314 | Kept with this topic |
+| `write_1_3_note_pass1.cpython-314.pyc` | File: Write 1 3 note pass1.cpython 314 | Kept with this topic |
+| `write_2_1_note_pass1.cpython-314.pyc` | File: Write 2 1 note pass1.cpython 314 | Kept with this topic |
+
 ## `engine/scripts/gdocs_notes/case_studies/`
 
 Source text of the case study notes and templates.
@@ -630,6 +910,20 @@ The Networking series: note text, learning lists and builders.
 | `osi_course_figures.py` | The diagrams of the OSI section of the course "Introduction to Computer Networks for Non-Techies" (Instructor Alton, Udemy), redrawn box by box for note 0.4 because the user asked for the same diagrams. Used by note_md.p | Run or imported by the note tools |
 | `sheet.py` | Contact sheet of one note's diagrams for review. Usage: python sheet.py &lt;folder> | Run or imported by the note tools |
 
+## `engine/scripts/gdocs_notes/networking/__pycache__/`
+
+The Networking series: note text, learning lists and builders.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `alex_nodes.cpython-314.pyc` | File: Alex nodes.cpython 314 | Kept with this topic |
+| `build.cpython-314.pyc` | File: Build.cpython 314 | Kept with this topic |
+| `full_lib.cpython-314.pyc` | File: Full lib.cpython 314 | Kept with this topic |
+| `note_0_0_1.cpython-314.pyc` | File: Note 0 0 1.cpython 314 | Kept with this topic |
+| `note_0_0_1_text.cpython-314.pyc` | File: Note 0 0 1 text.cpython 314 | Kept with this topic |
+| `note_md.cpython-314.pyc` | File: Note md.cpython 314 | Kept with this topic |
+| `osi_course_figures.cpython-314.pyc` | File: Osi course figures.cpython 314 | Kept with this topic |
+
 ## `engine/scripts/gdocs_notes/networking/learning/`
 
 The Networking series: note text, learning lists and builders.
@@ -697,6 +991,12 @@ The Networking series: note text, learning lists and builders.
 | `scenes.py` | Hand-made animations for the @course figures of a note (Rule 125). Reused by every deck. | Run or imported by the note tools |
 | `slide_lib.py` | Drawing primitives for animated slide decks (Rule 125). Every press of Next advances one step: each step is its own slide, and whatever does not change stays in exactly the same place. | Run or imported by the note tools |
 | `universal_opener.py` | Reusable Universal Opener, Animation Intro & Flipbook Helpers for Google Slides Decks. | Run or imported by the note tools |
+
+## `engine/scripts/gdocs_notes/slides/__pycache__/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `universal_opener.cpython-314.pyc` | File: Universal opener.cpython 314 | Kept with this topic |
 
 ## `engine/scripts/gdocs_notes/slides/assets/`
 

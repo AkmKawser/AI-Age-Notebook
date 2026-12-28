@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-40 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+87 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -8,7 +8,6 @@ Project-wide files.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `.gitignore` | Names the files Git must not publish | Keeps private sources and caches out of the public repository |
 | `AGENTS.md` | Instructions every AI agent follows in this repository | Read at the start of each session by Claude Code, Antigravity and other agents |
 | `ALEX_XU_STYLE.md` | Note: ALEX XU STYLE | Read for this topic |
 | `CLAUDE.md` | Points Claude Code to AGENTS.md | Lets Claude Code load the shared instructions |
@@ -20,6 +19,57 @@ Project-wide files.
 | File | Purpose | Use case |
 |---|---|---|
 | `hooks.json` | Hooks that run for Antigravity | Sends it live updates and applies the checks |
+
+## `.agents_live/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `FEED.md` | Note: FEED | Read for this topic |
+| `architecture_state.json` | Data or settings: Architecture state | Read by the script of the same area |
+| `cursor-antigravity-07724e92-21c.json` | Data or settings: Cursor antigravity 07724e92 21c | Read by the script of the same area |
+| `cursor-antigravity-0cb29491-8e1.json` | Data or settings: Cursor antigravity 0cb29491 8e1 | Read by the script of the same area |
+| `cursor-antigravity-148c56ad-d8e.json` | Data or settings: Cursor antigravity 148c56ad d8e | Read by the script of the same area |
+| `cursor-antigravity-288248c1-b37.json` | Data or settings: Cursor antigravity 288248c1 b37 | Read by the script of the same area |
+| `cursor-antigravity-2fa298fe-2af.json` | Data or settings: Cursor antigravity 2fa298fe 2af | Read by the script of the same area |
+| `cursor-antigravity-374c70d5-8f8.json` | Data or settings: Cursor antigravity 374c70d5 8f8 | Read by the script of the same area |
+| `cursor-antigravity-555deb86-ce4.json` | Data or settings: Cursor antigravity 555deb86 ce4 | Read by the script of the same area |
+| `cursor-antigravity-5a9a0316-94b.json` | Data or settings: Cursor antigravity 5a9a0316 94b | Read by the script of the same area |
+| `cursor-antigravity-61a2bfd0-546.json` | Data or settings: Cursor antigravity 61a2bfd0 546 | Read by the script of the same area |
+| `cursor-antigravity-6b939918-05b.json` | Data or settings: Cursor antigravity 6b939918 05b | Read by the script of the same area |
+| `cursor-antigravity-6be52162-b31.json` | Data or settings: Cursor antigravity 6be52162 b31 | Read by the script of the same area |
+| `cursor-antigravity-6cad6447-39f.json` | Data or settings: Cursor antigravity 6cad6447 39f | Read by the script of the same area |
+| `cursor-antigravity-7700d964-37b.json` | Data or settings: Cursor antigravity 7700d964 37b | Read by the script of the same area |
+| `cursor-antigravity-7a5b49a0-fd1.json` | Data or settings: Cursor antigravity 7a5b49a0 fd1 | Read by the script of the same area |
+| `cursor-antigravity-7b91248f-6cc.json` | Data or settings: Cursor antigravity 7b91248f 6cc | Read by the script of the same area |
+| `cursor-antigravity-8cc63310-8ab.json` | Data or settings: Cursor antigravity 8cc63310 8ab | Read by the script of the same area |
+| `cursor-antigravity-91398d31-ab0.json` | Data or settings: Cursor antigravity 91398d31 ab0 | Read by the script of the same area |
+| `cursor-antigravity-99ee02b1-9c8.json` | Data or settings: Cursor antigravity 99ee02b1 9c8 | Read by the script of the same area |
+| `cursor-antigravity-9ede7f54-039.json` | Data or settings: Cursor antigravity 9ede7f54 039 | Read by the script of the same area |
+| `cursor-antigravity-a722bcaa-343.json` | Data or settings: Cursor antigravity a722bcaa 343 | Read by the script of the same area |
+| `cursor-antigravity-a9cba092-327.json` | Data or settings: Cursor antigravity a9cba092 327 | Read by the script of the same area |
+| `cursor-antigravity-bedb390b-5b6.json` | Data or settings: Cursor antigravity bedb390b 5b6 | Read by the script of the same area |
+| `cursor-antigravity-bf561d9e-fe2.json` | Data or settings: Cursor antigravity bf561d9e fe2 | Read by the script of the same area |
+| `cursor-antigravity-c4af5c97-6b0.json` | Data or settings: Cursor antigravity c4af5c97 6b0 | Read by the script of the same area |
+| `cursor-antigravity-c5fa64a7-e4d.json` | Data or settings: Cursor antigravity c5fa64a7 e4d | Read by the script of the same area |
+| `cursor-antigravity-d6f8433e-d02.json` | Data or settings: Cursor antigravity d6f8433e d02 | Read by the script of the same area |
+| `cursor-antigravity-d944029f-9ea.json` | Data or settings: Cursor antigravity d944029f 9ea | Read by the script of the same area |
+| `cursor-antigravity-dee479ff-cd2.json` | Data or settings: Cursor antigravity dee479ff cd2 | Read by the script of the same area |
+| `cursor-antigravity-df006c4e-410.json` | Data or settings: Cursor antigravity df006c4e 410 | Read by the script of the same area |
+| `cursor-antigravity-dfcb3133-2de.json` | Data or settings: Cursor antigravity dfcb3133 2de | Read by the script of the same area |
+| `cursor-antigravity-eb5c533c-2fb.json` | Data or settings: Cursor antigravity eb5c533c 2fb | Read by the script of the same area |
+| `cursor-antigravity-ec60d900-087.json` | Data or settings: Cursor antigravity ec60d900 087 | Read by the script of the same area |
+| `cursor-antigravity-ecfbef9e-a70.json` | Data or settings: Cursor antigravity ecfbef9e a70 | Read by the script of the same area |
+| `cursor-antigravity-f3caf6b4-a58.json` | Data or settings: Cursor antigravity f3caf6b4 a58 | Read by the script of the same area |
+| `cursor-antigravity-fa3ae36c-6d6.json` | Data or settings: Cursor antigravity fa3ae36c 6d6 | Read by the script of the same area |
+| `cursor-antigravity-fbb44a44-5b1.json` | Data or settings: Cursor antigravity fbb44a44 5b1 | Read by the script of the same area |
+| `cursor-antigravity-fcde826a-94c.json` | Data or settings: Cursor antigravity fcde826a 94c | Read by the script of the same area |
+| `cursor-antigravity-livetest.json` | Data or settings: Cursor antigravity livetest | Read by the script of the same area |
+| `cursor-check-cli.json` | Data or settings: Cursor check cli | Read by the script of the same area |
+| `cursor-claude-184a1d86-4a7.json` | Data or settings: Cursor claude 184a1d86 4a7 | Read by the script of the same area |
+| `cursor-claude-86efd6ac-be3.json` | Data or settings: Cursor claude 86efd6ac be3 | Read by the script of the same area |
+| `cursor-claude-cli.json` | Data or settings: Cursor claude cli | Read by the script of the same area |
+| `events.jsonl` | File: Events | Kept with this topic |
+| `watcher.lock` | File: Watcher | Kept with this topic |
 
 ## `.claude/`
 
@@ -34,6 +84,8 @@ Where new sources are dropped.
 | File | Purpose | Use case |
 |---|---|---|
 | `.gitkeep` | Keeps the drop folder for random source files | Put a source file in this folder; it stays out of Git |
+| `ai-application-architecture.md` | Note: Ai application architecture | Read for this topic |
+| `ai-application-architecture.webp` | File: Ai application architecture | Kept with this topic |
 
 ## `architecture/`
 
