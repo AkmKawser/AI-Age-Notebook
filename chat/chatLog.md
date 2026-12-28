@@ -5403,3 +5403,10 @@ This file records the chronological session log of all user requests, architectu
   3. **`Agent 05` (`Gemini Neon (High)`):** Passed JSON text (`0` leaks, `99%` concept capture!) and caught **5 reused `FULL_RESEARCH` PNGs** containing external brands/facts + 5 tiny first-mention inline defs (`API`, `URL`, `CA`, `JSON`, `SYN-ACK`/`ACK`).
   4. **Fix Pass & Build:** Rendered **5 brand-new pure `SOURCE_ONLY` 4K PNGs** (`osi_so_fig1_any_wire.png`, `osi_so_fig4_proxies.png`, `osi_so_fig7_session.png`, `osi_so_fig9_kazakhstan.png`, `osi_so_fig10_osi_vs_tcpip.png` — visually verified zero clipping/overlap/leaks), patched the inline defs, rebuilt `.docx` (`3,287 KB`) with **Sweet Spot `11 pt` body / `1.28` spacing / `10 pt` tables & code / `15.5 pt` H2**, and updated Google Doc **in-place**.
   5. **Master Sheet Sync:** Updated `_NoteSourcesDB!I4:L4` (`Ref #1 = 100%` note share, `100%` concept coverage, `SOURCE_ONLY`) and `1. Fundamentals!P18 = 1`; verified **`SHEET AUDIT PASS: 0 issues found across all checks.`**
+
+## 2026-12-29 03:14 — Built Zero-Dependency Watcher Control Panel GUI
+- **User Request:** `"only create the gui"` to turn all 10 background watchers ON/OFF whenever desired.
+- **Created:**
+  - `engine/scripts/watcher_control_gui.py` — built-in `tkinter` GUI (`▶ Start All`, `■ Stop All`, `↻ Refresh`, per-watcher `Start/Stop` toggle, live green/gray dots, PIDs, non-blocking 2.5s auto-refresh, zero external dependencies).
+  - `engine/scripts/Watcher_Control.vbs` — silent double-clickable Windows launcher (no black console window).
+- **Verified:** `py_compile` passed, `tkinter` OK, live detection found all `7` currently running watchers.
