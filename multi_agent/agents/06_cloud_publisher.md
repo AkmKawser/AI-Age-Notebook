@@ -24,13 +24,16 @@ Own **100% of Google Drive and Google Sheets operations** inside the 6-agent not
    - **Always** run a `gsheets mutate raw-batch` right after `insert-rows`:
      - `copyPaste` with `pasteType: PASTE_FORMAT` from a gold banner row (e.g. row `4`) → new section banner row.
      - `copyPaste` with `pasteType: PASTE_FORMAT` from a gold data row (e.g. row `5`) → new data rows.
-     - Clear any stray `dataValidation` dropdowns on link columns (`B`, `I:L`).
+     - **`copyPaste` with `pasteType: PASTE_DATA_VALIDATION`** from row `5` onto **`F` (`Note Type`), `G` (`Status`), `I` (`System Design?`), and `J` (`Standards Sync`)** for every new or repaired data row so dropdowns never disappear!
+     - Clear any stray `dataValidation` dropdowns on link/input columns (`B`, `D` `Slides Link`, `E` `Related Source`, `K:M` resources).
+     - Never put retired `Overview` back into the `Note Type` dropdown.
      - Normalize data row heights to `28 px` (`pixelSize: 28`).
      - Preserve clickable blue hyperlinks (`#1155CC`, underlined) and exact pill styles (`Synced` green / `Needs Update` amber / `Written` teal).
      - **Slides Link Column & Format:** `Slides Link` sits in **Column `D`** (immediately to the right of `Backend Pillar(s)` Column `C`) and **always** uses a direct slideshow URL with `/present` (`=HYPERLINK("https://docs.google.com/presentation/d/<ID>/present","Open Deck (30 Slides) ↗")`), never `/edit`.
      - **Merged Section Banner Move Safety:** If moving columns across merged banners, always `unmergeCells` → `moveDimension` → `mergeCells` in ONE atomic `raw-batch`.
-6. **Mandatory Post-Publish Visual Sheet QA:**
-   - Before reporting completion to the Orchestrator, export the affected Master Sheet page via:
+6. **Mandatory Post-Publish Sheet Health Audit & Visual QA:**
+   - **ALWAYS** run `gdrive readonly export 1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0 <tmp.xlsx> --format xlsx; python engine/scripts/audit_master_sheet.py --xlsx <tmp.xlsx>` (bare PowerShell `gdrive`, zero Sheets read-quota hit!) after ANY Sheet edit and confirm **`SHEET AUDIT PASS: 0 issues found`** (checks formula errors, missing/stray dropdowns, retired `Overview` options, `/present` links, `Dashboard` reconciliation, and `_SearchIndex` freshness).
+   - Export the affected Master Sheet page via:
      ```powershell
      gsheets readonly export 1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0 <out.png> --format png --page <N>
      ```

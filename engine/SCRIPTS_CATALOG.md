@@ -112,3 +112,5 @@ The groups come from file names, docstrings and imports, so check a row before r
 | `gdocs_notes/gdocs_manifest.py` | Doc tab ID |
 | `gdocs_notes/note_engine.py` | Doc/folder ID, Doc tab ID |
 | `subject.py` | subject name |
+
+- `engine/scripts/audit_master_sheet.py` — Permanent read-only health auditor for the Master Sheet (`--xlsx` mode with bare PowerShell `gdrive readonly export`); verifies zero formula errors, dropdown coverage (`F/G/I/J`), zero stray dropdowns (`B/D/E/K:M`), no retired `Overview` dropdown option, `/present` Slides links, `Dashboard` reconciliation, and `_SearchIndex` freshness.
