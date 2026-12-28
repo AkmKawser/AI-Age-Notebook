@@ -31,13 +31,18 @@ Every handoff between agents uses concise, structured JSON or Python specs — n
 ```json
 {
   "verdict": "PASS | FAIL",
-  "rules_hash": "6e56f41d8b48",
+  "fresher_cold_read_pass": true,
+  "fresher_summary": "A fresher with zero prior background can explain all 8 protocol properties with concrete examples.",
+  "unexplained_terms_found": [],
+  "repetition_or_count_issues": [],
+  "section5_real_code": true,
+  "rules_hash": "a9e9a01ca743",
   "std_hash": "STD-f593c38f",
-  "checked_count": 13,
+  "checked_count": 1,
   "issues": []
 }
 ```
-On `FAIL`, the Orchestrator routes `issues[]` back to the owning agent (up to `max_audit_retries: 2`).
+On `FAIL` (including **any** unexplained term, count mismatch, fake code dict, or `fresher_cold_read_pass: false`), the Orchestrator routes `issues[]` back to the owning agent (up to `max_audit_retries: 2`).
 On `PASS`, the Orchestrator dispatches the approved artifacts + target Drive IDs to **Agent 06 (`cloud-publisher`)**.
 
 ## 5. Cloud Publisher → Orchestrator (`publish_report.json`)
