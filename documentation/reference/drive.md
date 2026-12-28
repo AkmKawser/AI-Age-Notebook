@@ -986,6 +986,11 @@ Slide decks for the note Backend Protocols. Revise the note as slides.
 |---|---|---|
 | `0.1 Protocol Properties (Format, State, Duplex, Framing & Encoding) — Master Storyboard.gslides` | Slide deck: Protocol Properties (Format, State, Duplex, Framing & Encoding) — Master Storyboard | Revise one section |
 | `0.10 HTTP-2 (Binary Framing, Streams, Multiplexing & HPACK) — Master Storyboard.gslides` | Slide deck: HTTP-2 (Binary Framing, Streams, Multiplexing & HPACK) — Master Storyboard | Revise one section |
+| `0.11 HTTP-3 (QUIC over UDP, 0-RTT & Stream Independence) — Master Storyboard.gslides` | Slide deck: HTTP-3 (QUIC over UDP, 0-RTT & Stream Independence) — Master Storyboard | Revise one section |
+| `0.12 gRPC (HTTP-2 + Protobuf, RPC Modes & Deadlines) — Master Storyboard.gslides` | Slide deck: gRPC (HTTP-2 + Protobuf, RPC Modes & Deadlines) — Master Storyboard | Revise one section |
+| `0.13 WebRTC (Peer-to-Peer, STUN, TURN, ICE & SDP) — Master Storyboard.gslides` | Slide deck: WebRTC (Peer-to-Peer, STUN, TURN, ICE & SDP) — Master Storyboard | Revise one section |
+| `0.2 OSI Model (Backend Engineer's View of the 7 Layers) — Master Storyboard.gslides` | Slide deck: OSI Model (Backend Engineer's View of the 7 Layers) — Master Storyboard | Revise one section |
+| `0.3 Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation) — Master Storyboard.gslides` | Slide deck: Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation) — Master Storyboard | Revise one section |
 
 ## `The Notebook/2. HLD/`
 
