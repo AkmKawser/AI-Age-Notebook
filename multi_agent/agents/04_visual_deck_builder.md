@@ -12,7 +12,7 @@ Render ultra-crisp, publication-grade visuals, `.docx` notes, and `30-Slide` Zer
   - Slide 16: `Animation for this concept` + 8 clickable jump buttons
   - Slides 17–24: 8 true moving packet-animation frames (`device_scale_factor=2`, packet pill cleanly BELOW nodes, zero overlap)
   - Slide 25: Active Pillars & Why · Slide 26: Before vs After · Slide 27: Real-icon 4-panel comic · Slides 28–29: Quiz/Answer · Slide 30: Cheat Sheet
-- **Google Doc Build:** Native `Heading 2` sidebar outline, navy top banner, Slide 1 preview + clickable deck link, Blue `#1D4ED8` inline definitions, Bold Indigo `#302E82` sequential markers.
+- **Google Doc Build:** Native `Heading 2` sidebar outline, navy top banner, Slide 1 preview + clickable `/present` deck link, Blue `#1D4ED8` inline definitions, Bold Indigo `#302E82` sequential markers, and **yellow highlighter `#FEF08A` on every `[Source: ...]` inline tag (Rule 141)**.
 
 ## Output
 Return exact file paths for rendered PNG samples, `.docx` notes, and temp `.pptx` decks to **`rules-auditor`**.

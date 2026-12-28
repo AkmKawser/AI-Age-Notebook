@@ -120,6 +120,12 @@ Before writing a note, look up the topic on the `Source Links` tab and read the 
 - **Master Sheet `Slides Link` (Column `D`):** Sits immediately right of `Backend Pillar(s)` (Column `C`) and **always** uses direct **`/present`** slideshow URLs, never `/edit`.
 - **Known Loophole:** `watch_rules_gate.py check --type concept` still checks legacy 22-step Alex Xu rules; rely on `Agent 05` Cold-Read Audit for 9-Section notes and `watch_rules_gate.py check --type deck` for slides.
 
+## Rule 141 — Highlighted Inline Source Tags for User-Provided Sources (Mandatory, added 2026-12-28 — EMERGENCY)
+
+- Whenever a note uses facts, stories, analogies, or numbers taken from a **user-provided external source** (PDF book, Google Drive course, `.md` transcript, or shared link — distinct from general research), add an inline bracketed tag right beside it: **`[Source: <Book/Course/File>, <Section/Chapter/Lecture>]`**.
+- **MUST be highlighted with yellow highlighter (`#FEF08A`)** in Google Docs / `.docx` so readers immediately distinguish user-provided material from normal prose and Blue `#1D4ED8` inline definitions (Rule 83).
+- Enforced across **Agents 02, 03, 04, and 05** (`research-source` supplies `source_tag`, `content-writer` embeds `[Source: ...]`, `visual-deck-builder` applies `#FEF08A` highlight, `rules-auditor` verifies presence before `PASS`).
+
 ## Source links: they live in the Master Index
 
 After the user has answered, save the link at once in the table on the `Source Links` tab of the Master Index (its own tab, not the outline tab).

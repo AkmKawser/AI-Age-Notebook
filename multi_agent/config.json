@@ -17,5 +17,5 @@
     { "id": "rules-auditor",        "role": "Rules Gate & Clarity Auditor",     "write_tools": false, "web": false, "prompt": "multi_agent/agents/05_rules_auditor.md" },
     { "id": "cloud-publisher",      "role": "Cloud Publisher & Sheet Manager",  "write_tools": true,  "web": false, "prompt": "multi_agent/agents/06_cloud_publisher.md" }
   ],
-  "mandatory_rules": [85, 105, 110, 113, 116, 125, 129, 135, 136, 137, 138, 139, 140]
+  "mandatory_rules": [85, 105, 110, 113, 116, 125, 129, 135, 136, 137, 138, 139, 140, 141]
 }

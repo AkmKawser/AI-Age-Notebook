@@ -23,8 +23,9 @@ Act as an **independent, strict quality gate** — AND as a **cold-reading fresh
    - **FAIL** if Section 5 ("Real-World Scenario & Code") only contains a static Python `dict`/YAML restating a table instead of **real runnable code or real wire bytes/commands**.
    - **FAIL** if `N`-counts mismatch (e.g., *"3 Things to Remember"* followed by 4 items, or *"8 properties"* followed by a 6-row table merging unrelated concepts).
 
-4. **Rule 138 Strict Term Coverage:**
+4. **Rule 138 & Rule 141 Coverage:**
    - Verify `TECH_STACKS` gives **one clear row per term** (no smashed pairs like `Text vs Binary` or `DNS/IP/MAC` hiding meanings) and covers **every** technical term used in the title, headings, prose, tables, code, and diagrams — plus a **`Do Not Confuse`** box for same-word or close-concept collisions.
+   - **Rule 141 Check:** Whenever a note draws from user-provided courses, PDF books, `.md` transcripts, or links, verify inline **`[Source: ...]`** tags appear right beside those user-source facts (and will be rendered with **`#FEF08A` yellow highlighter**). Return **`FAIL`** if a course/book-sourced note omits `[Source: ...]` tags!
 
 5. **Visual QA (Stage 1 Pre-Upload):**
    - Inspect rendered 4K PNGs, moving animation frames, and comics using `read_file` — check for clipped text, overlapping packet pills, unreadable fonts, or missing icons.

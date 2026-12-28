@@ -1885,3 +1885,21 @@ _Dedicated standard for all animated Google Slides presentations across every su
   5. **Mandatory Cold-Read Fresher Audit (Agent 05):** Before publishing, read the **entire exported note text cold** pretending to be a 100% fresher who has read nothing else. **FAIL** on even **1 unexplained core term**, recycled stub table, count mismatch, or fake code dict.
   6. **Master Sheet `Slides Link` Standard (Agent 06):** Place **`Slides Link`** directly to the right of **`Backend Pillar(s)`** (Column `D` on `1. Fundamentals`, `2. HLD`, `4. Projects`), and always link directly in **`/present`** slideshow format (`https://docs.google.com/presentation/d/<ID>/present`), never `/edit`.
 - **Known Tooling Loophole (Documented 2026-12-28):** `watch_rules_gate.py check --type concept` still checks legacy 22-step Alex Xu rules (`expected 22 steps, found 9`, `alex_xu_diagrams.py`, `648pt`). Until the Python gate script is migrated to the 9-Section Pro C4-Plus standard, **Agent 05's Cold-Read Fresher Audit** is the authoritative comprehension & Rule 138 gate for notes (while `watch_rules_gate.py check --type deck` continues enforcing Rule 125 for slides).
+
+---
+
+### Rule 141: Mandatory Highlighted Inline Source Attribution for User-Provided Sources (Category E, added 2026-12-28 — EMERGENCY)
+
+- **Why (User Mandate):** Notes combine two distinct kinds of knowledge: (1) the agent's own general engineering research, and (2) **user-provided external sources** (Google Drive courses, PDF books, `.md` transcripts, or links shared by the user). Readers must be able to spot **at a glance** which exact facts, analogies, numbers, or examples came from a user-provided book, course, or `.md` file.
+- **Mandatory Standard (Every Note, Every Subject, Single-Agent & Multi-Agent):**
+  1. **Inline Bracketed Tag:** Immediately beside every idea, story, number, analogy, or claim taken from a user-provided course, PDF book, or `.md` file, write an explicit bracketed attribution naming the exact source:
+     - Course example: `[Source: Hussein Nasser — Fundamentals of Backend Engineering, Sec 3 Lec 04]`
+     - Book / PDF example: `[Source: DDIA PDF, Ch. 7]`
+     - Markdown transcript example: `[Source: 09_HTTPS_TLS.md]`
+  2. **Mandatory Visible Highlighter (`#FEF08A` Yellow Highlight):** Every `[Source: ...]` tag **MUST** be visually highlighted with a **soft yellow highlighter background (`#FEF08A` / Word `yellow` highlight + bold dark text `#854D0E` or `#1E293B`)** in Google Docs and `.docx` builds so it stands out unmistakably from normal prose and from Blue `#1D4ED8` inline definitions (Rule 83).
+  3. **Research Distinction:** Facts from the agent's own general knowledge/official RFC research do NOT get a fake `[Source: ...]` user-course tag — only **user-provided** courses, PDFs, `.md` files, and links carry the highlighted `[Source: ...]` badge (plus standard numbered `[1]`, `[2]` References in Section 9).
+  4. **Pipeline Enforcement:**
+     - **Agent 02 (`research-source`):** Record exact `source_tag` string for every extracted fact in `source_brief.json`.
+     - **Agent 03 (`content-writer`):** Embed `[Source: ...]` inline wherever user-provided material is used.
+     - **Agent 04 (`visual-deck-builder`):** Automatically apply `#FEF08A` yellow highlighter styling to every `[Source: ...]` tag in `.docx` / Google Docs builders.
+     - **Agent 05 (`rules-auditor`):** Check that every user-provided course/book note includes highlighted `[Source: ...]` inline tags — **`FAIL`** if missing!

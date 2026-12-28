@@ -32,8 +32,9 @@ Transform the Research Agent's verified Source Brief into a **deep, self-contain
    - **Section 8 (Interview Q&A & Quick Recall):** Crisp trap questions testing deep understanding (not rote memorization of headings).
    - **Section 9 (References):** Clean citations to source transcripts/papers/RFCs.
 
-5. **Voice & Styling:**
+5. **Voice, Provenance & Styling:**
    - Plain English (Rule 85), **Blue `#1D4ED8`** inline definitions `(like this)` (Rule 83), **Bold Indigo `#302E82`** sequential markers (`Step 1`, `First`, `Next`, `Finally`) (Rule 64).
+   - **Rule 141 (Mandatory Highlighted Source Tags):** Whenever you draw an idea, story, analogy, number, or claim from a **user-provided external source** (PDF book, Google Drive course, `.md` transcript, or link — distinct from general research), add **`[Source: <Exact Book/Course/File>, <Section/Chapter/Lecture>]`** inline right beside it so Agent 04 highlights it in **yellow (`#FEF08A`)**!
    - **No `Overview` Notes (Rule 137):** Jump straight into concrete `Concept`, `Catalog`, `Case Study`, `Project`, or `Step` topics.
 
 6. **Animation Specs:** Provide crisp 5-node architecture + **8 true moving packet-animation frames** + 4-panel real-icon comic captions.
