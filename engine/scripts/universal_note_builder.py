@@ -167,10 +167,10 @@ def render_block(doc: Document, block: dict):
         add_rich(p, block.get("text", ""), size=11.5, base_color=BODY)
 
     elif btype == "topic_summary_card":
-        # Single unified highlighted card: Top = larger centered Topic Sentence | Middle divider | Bottom = centered Full-Note Summary
-        tbl = doc.add_table(rows=2, cols=1); tbl.alignment = WD_TABLE_ALIGNMENT.CENTER; tbl.autofit = False
-        # Top cell: Topic Sentence (slightly larger, center-aligned)
-        c_top = tbl.cell(0, 0); c_top.width = Inches(9.7); shade(c_top, "E0F2FE"); cell_margins(c_top, 130, 115, 200, 200)
+        # Rule 151: Unified Topic Sentence (Sky-Blue centered) + Full-Note Summary ALWAYS as a structured table
+        # Part A: Topic Sentence banner (full-width centered Sky-Blue box)
+        tbl_top = doc.add_table(rows=1, cols=1); tbl_top.alignment = WD_TABLE_ALIGNMENT.CENTER; tbl_top.autofit = False
+        c_top = tbl_top.cell(0, 0); c_top.width = Inches(9.7); shade(c_top, "E0F2FE"); cell_margins(c_top, 130, 115, 200, 200)
         c_top._tc.get_or_add_tcPr().append(parse_xml(
             f'<w:tcBorders {nsdecls("w")}>'
             f'<w:top w:val="single" w:sz="20" w:space="0" w:color="0284C7"/>'
@@ -180,27 +180,63 @@ def render_block(doc: Document, block: dict):
             f'</w:tcBorders>'
         ))
         pk1 = c_top.paragraphs[0]; pk1.alignment = WD_ALIGN_PARAGRAPH.CENTER; pk1.paragraph_format.space_after = Pt(4)
-        rk1 = pk1.add_run(block.get("topic_label", "📌 TOPIC SENTENCE"))
+        rk1 = pk1.add_run(block.get("topic_label", "📌  TOPIC SENTENCE  ·  THE WHOLE NOTE IN ONE LINE"))
         rk1.font.name = "Calibri"; rk1.font.size = Pt(10.0); rk1.font.bold = True; rk1.font.color.rgb = BLUE
         pt1 = c_top.add_paragraph(); pt1.alignment = WD_ALIGN_PARAGRAPH.CENTER
         pt1.paragraph_format.space_after = Pt(0); pt1.paragraph_format.line_spacing = 1.28
         add_rich(pt1, block.get("topic_text", ""), size=13.0, base_color=NAVY)
-        # Bottom cell: Full-Note Summary (center-aligned, slightly larger)
-        c_bot = tbl.cell(1, 0); c_bot.width = Inches(9.7); shade(c_bot, "EEF2FF"); cell_margins(c_bot, 115, 130, 200, 200)
-        c_bot._tc.get_or_add_tcPr().append(parse_xml(
-            f'<w:tcBorders {nsdecls("w")}>'
+
+        # Tiny spacer between Topic Sentence and Summary Table
+        sp = doc.add_paragraph(); sp.paragraph_format.space_before = Pt(0); sp.paragraph_format.space_after = Pt(4)
+
+        # Part B: Full-Note Summary ALWAYS rendered as a clean structured table
+        summary_rows = block.get("summary_rows")
+        if not summary_rows:
+            raw_lines = [ln.strip() for ln in block.get("summary_text", "").splitlines() if ln.strip()]
+            summary_rows = [[f"Part {i + 1}", ln] for i, ln in enumerate(raw_lines)]
+        summary_headers = block.get("summary_headers") or ["Stage / Part", "What You Will Learn (Plain English)"]
+        col_widths = block.get("summary_widths") or [2.1, 7.6]
+
+        tbl_sum = doc.add_table(rows=2 + len(summary_rows), cols=2)
+        tbl_sum.alignment = WD_TABLE_ALIGNMENT.CENTER; tbl_sum.autofit = False
+        tbl_sum._tbl.tblPr.append(parse_xml(
+            f'<w:tblBorders {nsdecls("w")}>'
             f'<w:top w:val="single" w:sz="16" w:space="0" w:color="4F46E5"/>'
             f'<w:left w:val="single" w:sz="8" w:space="0" w:color="C7D2FE"/>'
             f'<w:right w:val="single" w:sz="8" w:space="0" w:color="C7D2FE"/>'
             f'<w:bottom w:val="single" w:sz="20" w:space="0" w:color="4F46E5"/>'
-            f'</w:tcBorders>'
+            f'<w:insideH w:val="single" w:sz="6" w:space="0" w:color="C7D2FE"/>'
+            f'<w:insideV w:val="single" w:sz="6" w:space="0" w:color="C7D2FE"/>'
+            f'</w:tblBorders>'
         ))
-        pk2 = c_bot.paragraphs[0]; pk2.alignment = WD_ALIGN_PARAGRAPH.CENTER; pk2.paragraph_format.space_after = Pt(4)
-        rk2 = pk2.add_run(block.get("summary_label", "🧭 FULL-NOTE SUMMARY"))
-        rk2.font.name = "Calibri"; rk2.font.size = Pt(10.0); rk2.font.bold = True; rk2.font.color.rgb = INDIGO
-        ps = c_bot.add_paragraph(); ps.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        ps.paragraph_format.space_after = Pt(0); ps.paragraph_format.line_spacing = 1.30
-        add_rich(ps, block.get("summary_text", ""), size=11.8, base_color=BODY)
+        # Merged banner row for summary_label
+        ban = tbl_sum.cell(0, 0).merge(tbl_sum.cell(0, 1))
+        ban.width = Inches(9.7); shade(ban, "4F46E5"); cell_margins(ban, 80, 80, 140, 140)
+        pban = ban.paragraphs[0]; pban.alignment = WD_ALIGN_PARAGRAPH.CENTER; pban.paragraph_format.space_after = Pt(0)
+        rban = pban.add_run(block.get("summary_label", "🧭  FULL-NOTE SUMMARY  ·  WHAT YOU WILL LEARN"))
+        rban.font.name = "Calibri"; rban.font.size = Pt(10.2); rban.font.bold = True; rban.font.color.rgb = WHITE
+
+        # Column header row
+        for ci, h in enumerate(summary_headers):
+            ch = tbl_sum.cell(1, ci); ch.width = Inches(col_widths[ci]); shade(ch, "E0E7FF"); cell_margins(ch, 70, 70, 120, 120)
+            ph = ch.paragraphs[0]; ph.paragraph_format.space_after = Pt(0)
+            ph.alignment = WD_ALIGN_PARAGRAPH.CENTER if ci == 0 else WD_ALIGN_PARAGRAPH.LEFT
+            rh = ph.add_run(h); rh.font.name = "Calibri"; rh.font.size = Pt(10.2); rh.font.bold = True; rh.font.color.rgb = INDIGO
+
+        # Data rows (zebra-shaded, readable 10.5 pt)
+        for ri, row in enumerate(summary_rows):
+            rbg = "FFFFFF" if ri % 2 == 0 else "EEF2FF"
+            for ci in range(2):
+                val = str(row[ci]) if ci < len(row) else ""
+                cell = tbl_sum.cell(2 + ri, ci); cell.width = Inches(col_widths[ci])
+                cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+                shade(cell, rbg); cell_margins(cell, 80, 80, 120, 120)
+                pr = cell.paragraphs[0]; pr.paragraph_format.space_after = Pt(0); pr.paragraph_format.line_spacing = 1.24
+                if ci == 0:
+                    pr.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                    rr = pr.add_run(_strip_md(val)); rr.font.name = "Calibri"; rr.font.size = Pt(10.4); rr.font.bold = True; rr.font.color.rgb = INDIGO
+                else:
+                    add_rich(pr, val, size=10.5, base_color=BODY)
         doc.add_paragraph().paragraph_format.space_after = Pt(6)
 
     elif btype == "callout":

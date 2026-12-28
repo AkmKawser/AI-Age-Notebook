@@ -5481,3 +5481,17 @@ This file records the chronological session log of all user requests, architectu
 - **Permanent System Fix:**
   - Upgraded **Agent 05** (`multi_agent/agents/05_rules_auditor.md`) & **`AGENTS.md`** with the **Full-Surface + Post-Edit Cold-Read Gate** — every newly added/edited card, tagline, caption, `What Figure N Teaches:`, or SVG label MUST be re-scanned for unexplained domain terms before Drive upload.
   - Rewrote `0.2 OSI Model`'s top `topic_summary_card` in **zero-jargon beginner English** (`middleboxes`, `HTTPS`, `proxies` all clearly explained on first appearance), rebuilt `.docx` (`3,519 KB`), and updated Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` **in-place**.
+
+---
+
+## 📅 Session: Full-Note Summary ALWAYS as a Table (Rule 151 Upgrade)
+
+- **Timestamp**: 2026-12-29
+- **User Instruction**:
+  > *"সামারি অলওয়েজ একটা টেবিলে হবে।"* ("The Full-Note Summary must ALWAYS be formatted as a table.")
+- **Actions Executed**:
+  1. Upgraded `topic_summary_card` in [`engine/scripts/universal_note_builder.py`](../engine/scripts/universal_note_builder.py):
+     - Kept Top as the centered Sky-Blue `#E0F2FE` **`13.0 pt` Topic Sentence** box (`#0284C7` borders).
+     - Changed Bottom (**Full-Note Summary**) to **ALWAYS render as a clean 2-column structured table** (`summary_rows`: `Stage / Part | What You Will Learn (Plain English)`, merged `#4F46E5` Indigo header banner, `#E0E7FF` subheaders, zebra `#FFFFFF`/`#EEF2FF` rows, `#C7D2FE` borders, `10.5 pt` readable text; auto-splits legacy `summary_text` into rows).
+  2. Updated `0.2 OSI Model` (`osi_source_only_spec.json`) with 4 crisp, **zero-jargon** `summary_rows` (plainly defining `Wi-Fi`, `HTTPS`, `middleboxes`, `proxies`, `TCP/IP`), rebuilt the `.docx` (`3519 KB`), and updated live Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` **in-place**.
+  3. Locked the rule permanently into **Rule 151** across `rules/universal_rules.md`, `AGENTS.md`, `documentation/note-gold-standard.md`, `multi_agent/agents/03_content_writer.md`, and `multi_agent/agents/05_rules_auditor.md`.
