@@ -5711,3 +5711,8 @@ This file records the chronological session log of all user requests, architectu
   - Uploaded all `1,864` rows with native clickable `link.uri` cells (`Repository` + `Open Repo ↗`), formatted Star counts (`#,##0`), live KPI strip, auto-filter (`A4:F1918`), and direct clickable link to the `System Design Resources` Google Doc in the Row 1 Hero Banner (`GitHub Repos`, `gid=1924231275`).
   - Verified Master Sheet via `gdrive readonly export` + `audit_master_sheet.py`: **`SHEET AUDIT PASS: 0 issues found across all checks.`**
   - Moved `topics/` (`1,332` files / `1.55 GB`) safely into `Archived/topics/` (zero data loss, preserving Git history).
+
+- **2026-12-28 — Enforced Single `README.md` Policy (Rule 10) Across Entire Repo & `AGENTS.md` / `CLAUDE.md` (Single-Agent Mode, Antigravity):**
+  - Renamed the 2 non-root `README.md` files: `multi_agent/README.md` → `multi_agent/MULTI_AGENT_GUIDE.md` and `engine/diagram_style/pro_c4/README.md` → `engine/diagram_style/pro_c4/PRO_C4_GUIDE.md`.
+  - Updated all markdown references in root `README.md` and `documentation/note-gold-standard.md`.
+  - Added explicit **Single `README.md` Policy (Rule 10)** section to `AGENTS.md` (inherited by `CLAUDE.md` via `@AGENTS.md`). Verified strictly 1 `README.md` remains at repository root.
