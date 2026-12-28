@@ -5360,3 +5360,7 @@ This file records the chronological session log of all user requests, architectu
 
 - **2026-12-28 — Updated Rule 147: Made Nano Banana (`image-generator`) Strictly Mandatory for All Analogy Illustrations (Single-Agent Mode, Antigravity):**
   - Tightened **Rule 147** across `rules/universal_rules.md`, `AGENTS.md`, `documentation/note-gold-standard.md`, and `multi_agent/agents/` (`03_content_writer.md`, `04_visual_deck_builder.md`, `05_rules_auditor.md`): every real-world analogy in Section 2 **MUST** be illustrated using **Nano Banana (`image-generator`)** (never generic boxes or fallback SVGs; Agent 05 returns `FAIL` otherwise).
+
+- **2026-12-28 — Added Rule 148 (Mandatory `How to Read Figure N:` Walkthrough Below Every Image) & Added Walkthroughs to All 8 Figures in `0.2 OSI Model` (Single-Agent Mode, Antigravity):**
+  - Added **Rule 148** across `rules/universal_rules.md`, `AGENTS.md`, `documentation/note-gold-standard.md`, `multi_agent/agents/` (`03_content_writer.md`, `05_rules_auditor.md`), and `engine/scripts/watch_rules_gate.py` (`REVIEWED_UP_TO = 148`): bans orphan pictures; every diagram/source figure/Nano Banana illustration MUST be immediately followed by a plain-English **`How to Read Figure N:`** walkthrough explaining its boxes, colors, arrows, and key takeaway.
+  - Added direct **`How to Read Figure 1–8:`** walkthroughs immediately below all **8 embedded figures** in `0.2 OSI Model`, rebuilt `.docx`, and updated Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` **in-place**.
