@@ -5640,3 +5640,12 @@ This file records the chronological session log of all user requests, architectu
 
 - **Timestamp**: 2026-12-28
 - User caught missing dropdowns on `Backend Protocols` rows `17:29` (`0.1`–`0.13`) — restored all 4 exact dropdowns via `copyPaste` (`PASTE_DATA_VALIDATION` from row `5`): **`F17:F29` (`Note Type`)**, **`G17:G29` (`Status`)**, **`I17:I29` (`System Design?`)**, and **`J17:J29` (`Standards Sync`)**. Verified live via Drive `.xlsx` export.
+
+---
+
+## Fixed Remaining Master Sheet Issues & Installed Permanent `audit_master_sheet.py` Safeguard
+
+- **Timestamp**: 2026-12-28
+- Created permanent Drive-API-backed auditor `engine/scripts/audit_master_sheet.py` (bypasses `300/min` Sheets read quota; checks formula errors, missing dropdowns on `F/G/I/J`, stray dropdowns on `B/D/E/K:M`, retired `Overview` dropdown option, `/present` Slides links, `Dashboard` reconciliation, and `_SearchIndex` freshness).
+- Fixed all 5 live Sheet issues: removed retired `Overview` from `Note Type` dropdowns on `1. Fundamentals` & `2. HLD`, added all 4 standard dropdowns to `4. Projects` (`F2:J50`), rebuilt `_SearchIndex` (`321` live topics, `0` stale `Standards Sync` rows), and expanded `Dashboard` Quick Search formulas from row `314` → **`500`**.
+- Wired `audit_master_sheet.py` + `PASTE_DATA_VALIDATION` rule permanently into `multi_agent/agents/06_cloud_publisher.md` and `AGENTS.md`.
