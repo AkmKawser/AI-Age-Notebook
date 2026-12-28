@@ -53,14 +53,19 @@ Approved by the user on **2026-12-27** based on `0.13 ACID Transactions, Concurr
 - Diagram library: [`engine/scripts/pro_c4_diagrams.py`](../engine/scripts/pro_c4_diagrams.py)
 - Asset library (89 files): [`engine/diagram_style/pro_c4/README.md`](../engine/diagram_style/pro_c4/README.md)
 
-## 5. Pre-Publish Self-Check
+## 5. Pre-Publish Self-Check (Updated 2026-12-28 — Rule 140)
 
-- [ ] Every section uses full, friendly, first-read-clear prose (no cryptic 1-line summaries).
-- [ ] Every technical term has a Blue `#1D4ED8` inline bracketed definition `( ... )` where it first appears.
-- [ ] Every technical term, protocol, style, acronym, or tool named in the title, headings, tables, or diagrams is defined in Section 2 (`Technologies, Protocols & Styles` table, **Rule 138**).
-- [ ] Same-word collisions (like `REST` API style vs. `REST` Data-at-Rest pillar) have an explicit **`Do Not Confuse`** warning box.
-- [ ] Zero repeated filler stories across sections.
-- [ ] All mechanism diagrams use **Pro C4-Plus** (`4×` Retina PNG, legend, color-blind-safe line styles).
+- [ ] **Cold-Read Fresher Pass:** A 100% fresher reading **only** this note understands every section end-to-end without Googling.
+- [ ] **Anti-Box-Filling:** Every concept is taught **once, deeply** with concrete byte/packet/message examples — zero recycled stub tables across Sections 1–8.
+- [ ] **Blue `#1D4ED8` inline definitions (Rule 83):** Every technical term has a plain-English bracketed definition `( ... )` on first use (no jargon pile-ups in Section 1; introduce instructors/authors on first mention).
+- [ ] **Strict 1-term-per-row Rule 138 glossary:** Every protocol, acronym, layer (`L2/L3/L4/L7`), status code (`404`/`500`), CLI tool (`curl`), or header named in the title, headings, prose, tables, code, or diagrams has its **own** row in Section 2's `Technologies, Protocols & Styles` table (no smashed pairs like `MAC & ARP` or `Proxy & Host`).
+- [ ] **Do Not Confuse:** Same-word or close-concept collisions (e.g., `REST` API style vs. `REST` Data-at-Rest pillar, `Stream` vs. `Message`, `Flow Control` vs. `Congestion Control`) have an explicit warning box.
+- [ ] **Exact `N`-count integrity:** Promised counts match delivered items (`TL;DR: 3 Things` = 3 items; `8 properties` = 8 rows).
+- [ ] **Real runnable code & CLI in Section 5:** Tested runnable code + real CLI commands (never a static Python `dict` restating a table).
+- [ ] All mechanism diagrams use **Pro C4-Plus** (`5×` Retina PNG, `≥ 3,840 px` wide, auto-cropped, `9.7 in` / `100%` Landscape width, legend, color-blind-safe line styles).
 - [ ] Real photos appear only where a physical object helps (with `Image credit:` line).
 - [ ] At least one `TL;DR` box and `Pause & Guess:` prompt are included.
-- [ ] Live Google Doc is organized under Rule 126/127 (`<code> <Name>/` holding doc + `Slides - <code> <Name>/`).
+- [ ] Linked Slides deck URL uses **`/present`** slideshow format in Column `D` (right of `Backend Pillar(s)`).
+- [ ] Live Google Doc is updated **in-place** under Rule 126/127 (existing Sheet links preserved).
+
+> **Note on `watch_rules_gate.py check --type concept`:** The Python checker still contains legacy 22-step Alex Xu checks (`expected 22 steps, found 9`, `alex_xu_diagrams.py`, `648pt`). Use **Agent 05's Cold-Read Fresher Audit** (`multi_agent/agents/05_rules_auditor.md`) as the authoritative 9-Section comprehension & Rule 138 gate, and keep running `watch_rules_gate.py check --type deck` for slide decks.

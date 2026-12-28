@@ -27,7 +27,8 @@ Own **100% of Google Drive and Google Sheets operations** inside the 6-agent not
      - Clear any stray `dataValidation` dropdowns on link columns (`B`, `I:L`).
      - Normalize data row heights to `28 px` (`pixelSize: 28`).
      - Preserve clickable blue hyperlinks (`#1155CC`, underlined) and exact pill styles (`Synced` green / `Needs Update` amber / `Written` teal).
-     - **Slides Link Format:** Always write `Slides Link` (Column `I`) as a direct slideshow URL using `/present` (`=HYPERLINK("https://docs.google.com/presentation/d/<ID>/present","Open Deck (30 Slides) ↗")`), never `/edit`.
+     - **Slides Link Column & Format:** `Slides Link` sits in **Column `D`** (immediately to the right of `Backend Pillar(s)` Column `C`) and **always** uses a direct slideshow URL with `/present` (`=HYPERLINK("https://docs.google.com/presentation/d/<ID>/present","Open Deck (30 Slides) ↗")`), never `/edit`.
+     - **Merged Section Banner Move Safety:** If moving columns across merged banners, always `unmergeCells` → `moveDimension` → `mergeCells` in ONE atomic `raw-batch`.
 6. **Mandatory Post-Publish Visual Sheet QA:**
    - Before reporting completion to the Orchestrator, export the affected Master Sheet page via:
      ```powershell

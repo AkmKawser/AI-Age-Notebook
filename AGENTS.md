@@ -111,6 +111,15 @@ Before writing a note, look up the topic on the `Source Links` tab and read the 
   - **Multi-Agent Mode (`multi_agent/` folder):** Dedicated 6-agent specialist pipeline (Orchestrator, Research & Source, Content Writer, Visual & Deck Builder, Rules Gate & Clarity Auditor, Cloud Publisher & Sheet Manager).
 - **Mandatory HITL Gate:** Before starting **any task** that performs edits or actions (writing/rewriting notes, slide decks, Google Sheet edits, formatting, Drive changes, or repo/script updates), **ask the user first** whether to run in **Single-Agent Mode** or **Multi-Agent Mode (`multi_agent/`)** — and wait for their answer before starting!
 
+## Rule 140 — Cold-Read Fresher Audit, Anti-Box-Filling, Real Code & `/present` Slides Links (Mandatory, added 2026-12-28)
+
+- **Teach once, deeply (no box-filling):** Never recycle the same short summary table across Sections 1–8. Show concrete byte/packet examples (`send("Hello") + send("World") → recv(4)`).
+- **1-term-per-row Rule 138:** Split smashed pairs (`MAC` and `ARP`, `Proxy` and `Host`); expand every acronym (`XML`, `curl`, `RTT`, `ISP`, `LAN`, `CLI`, `L4`, `RFC`, etc.) and explain every term on first use.
+- **Exact `N`-counts & Real Section 5 Code:** Match every promised count (`3 Things` = 3; `8 properties` = 8 rows), and write **real runnable code / CLI commands** (never a static dict restating a table).
+- **Mandatory Cold-Read Fresher Audit (`05_rules_auditor.md`):** Read the full note cold as a 100% fresher — even **1** unexplained core term returns **`FAIL`** before Drive upload.
+- **Master Sheet `Slides Link` (Column `D`):** Sits immediately right of `Backend Pillar(s)` (Column `C`) and **always** uses direct **`/present`** slideshow URLs, never `/edit`.
+- **Known Loophole:** `watch_rules_gate.py check --type concept` still checks legacy 22-step Alex Xu rules; rely on `Agent 05` Cold-Read Audit for 9-Section notes and `watch_rules_gate.py check --type deck` for slides.
+
 ## Source links: they live in the Master Index
 
 After the user has answered, save the link at once in the table on the `Source Links` tab of the Master Index (its own tab, not the outline tab).

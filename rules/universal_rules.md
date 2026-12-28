@@ -1871,3 +1871,17 @@ _Dedicated standard for all animated Google Slides presentations across every su
   1. **Single-Agent Mode (default):** Current fast end-to-end single-agent workflow.
   2. **Multi-Agent Mode (`multi_agent/`):** Dedicated 6-agent specialist system (Orchestrator, Research & Source, Content Writer, Visual & Deck Builder, Rules Gate & Clarity Auditor, Cloud Publisher & Sheet Manager).
 - **Mandatory HITL Prompt:** Before starting **any task** that performs edits or actions (writing/rewriting notes, slide decks, Google Sheet edits, formatting, Drive changes, or repo/script updates), **ask the user to choose `Single-Agent` or `Multi-Agent (multi_agent/)`** and wait for their selection before proceeding.
+
+---
+
+### Rule 140: Mandatory Cold-Read Fresher Audit, Anti-Box-Filling, Real Code & Slides Link Standard (Category E, added 2026-12-28)
+
+- **Why (User Catch on `0.1 Protocol Properties`):** Even with dedicated Orchestrator & subagents, shallow agent prompts produced a compressed cheat sheet that recycled the same summary table 6–8 times, left core acronyms unexplained (`XML`, `curl`, `RTT`, `ISP`, `LAN`, `CLI`, `L4`, `MTU` math), smashed pairs into single glossary rows (`MAC & ARP`), mismatched counts (`TL;DR: 3` with 4 items; `8 properties` in 6 rows), and put a static Python `dict` in Section 5 instead of real runnable code.
+- **Mandatory Standard (All New & Upgraded Notes):**
+  1. **Anti-Box-Filling & First-Read Teaching:** The 9-Section Gold Standard is a **story**, not 9 tiny recycled tables. Teach every concept **once, deeply** (`Problem → Concrete Example → Mechanism → Name → Trade-off`), showing exact byte/packet/message behavior (e.g., `send("Hello") + send("World") → recv(4)` returning `b'Hell'`, `b'oWor'`, `b'ld'`).
+  2. **Strict 1-Term-Per-Row Rule 138 Glossary:** Every protocol, acronym, layer, header, status code, or tool used in prose, headings, tables, code, or diagrams gets its **own** plain-English row in `TECH_STACKS` — never smash pairs together (`MAC & ARP`, `Proxy & Host`). Introduce authors/instructors and expand every acronym on first use.
+  3. **Exact `N`-Count Integrity:** If a heading promises `3 Things to Remember` or `8 properties`, deliver that exact count (zero mismatches).
+  4. **Real Runnable Code & CLI in Section 5:** Section 5 **MUST** contain real runnable code (tested live) and/or real CLI commands (`curl`, `nc`, SQL, etc.) — **never** a static dictionary just restating a table.
+  5. **Mandatory Cold-Read Fresher Audit (Agent 05):** Before publishing, read the **entire exported note text cold** pretending to be a 100% fresher who has read nothing else. **FAIL** on even **1 unexplained core term**, recycled stub table, count mismatch, or fake code dict.
+  6. **Master Sheet `Slides Link` Standard (Agent 06):** Place **`Slides Link`** directly to the right of **`Backend Pillar(s)`** (Column `D` on `1. Fundamentals`, `2. HLD`, `4. Projects`), and always link directly in **`/present`** slideshow format (`https://docs.google.com/presentation/d/<ID>/present`), never `/edit`.
+- **Known Tooling Loophole (Documented 2026-12-28):** `watch_rules_gate.py check --type concept` still checks legacy 22-step Alex Xu rules (`expected 22 steps, found 9`, `alex_xu_diagrams.py`, `648pt`). Until the Python gate script is migrated to the 9-Section Pro C4-Plus standard, **Agent 05's Cold-Read Fresher Audit** is the authoritative comprehension & Rule 138 gate for notes (while `watch_rules_gate.py check --type deck` continues enforcing Rule 125 for slides).
