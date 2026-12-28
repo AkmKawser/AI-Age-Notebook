@@ -2046,6 +2046,10 @@ _Dedicated standard for all animated Google Slides presentations across every su
   5. **Large-Font `960 px` `100%` Zoom 4K Diagrams (Zero Micro-Text):**
      - Design every vector diagram on a **`960 px` logical `viewBox`** rendered at `device_scale_factor=4` (`~3,800 px` wide lossless 4K PNG, tightly auto-cropped, embedded at **`9.7 in`** printable width) with **`12–15 px` bold body labels** (`14–16 px` card titles, `20 px` banner) so `1 px ≈ 1 px` on screen at `100%` zoom — zero micro-text, zero wasted empty whitespace.
      - Pair every diagram with **`What Figure N Teaches:`** (Rule 148) and **zero back-to-back diagrams**. In **`SOURCE_ONLY`** mode, audit **embedded PNG pixels** alongside text for zero external leaks!
-  6. **Master Sheet Source Tracking & Freeze Layout:**
-     - Embed the **Teal `P:W` Source Switcher** directly inside `1. Fundamentals`, `2. HLD`, and `4. Projects` (`Col P` `Ref # ▼` dropdown `1..N` switching `Q:W` live from `_NoteSourcesDB`), with **Row 1 + Columns `A` & `B` frozen** (`frozenRowCount = 1, frozenColumnCount = 2`).
+  6. **Canonical Master Sheet Outline Standard (All Current & Future Master Sheets — Updated 2026-12-29):**
+     - Exact column order on outline tabs (`1. Fundamentals`, `2. HLD`, `4. Projects`, and any future subject Master Sheet):
+       - `A`: `Sub-Topic` · `B`: `Sub-Sub-Topic` · `C`: `Backend Pillar(s)` · `D`: `Slides Link` (direct **`/present`** URL, never `/edit`) · `E`: `Note Type` (dropdown, no `Overview`) · `F`: `Status` (dropdown) · `G`: `Added On` (**`dd/mm/yyyy hh:mm AM/PM`**, Day/Month/Year + 12-hour time) · `H`: `System Design?` (dropdown) · `I`: `Standards Sync` (dropdown) · `J:L`: `GitHub Repos / Notes`, `Docs / Articles`, `Videos / Books` · `M`: `Online Resources` · **`N:U`**: **Teal Source Switcher** (`Ref # ▼` dropdown `1..N` pulling live from `_NoteSourcesDB`: `Source Name | Source Type | Source URL | Section / Chapter | Coverage % | What Was Used | Course % (Concept)`).
+       - Old static `Related Source` and `Source Coverage %` columns are **permanently retired**.
+     - **Frozen Layout:** **Row 1 + Columns `A` & `B`** frozen (`frozenRowCount = 1, frozenColumnCount = 2`); split banner merges into `A:B` + `C:M`.
+     - **Page Alignment:** **Vertical Alignment = `TOP`** across **every tab** of the Google Sheet.
 - **Enforcement:** Implemented in `engine/scripts/universal_note_builder.py` and audited by **Agent 05 (`rules-auditor`)**.
