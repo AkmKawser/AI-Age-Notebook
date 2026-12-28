@@ -104,6 +104,13 @@ Before writing a note, look up the topic on the `Source Links` tab and read the 
 - Every note's **Section 2** MUST include a **`Technologies, Protocols & Styles Behind This Pattern`** table defining every protocol, framework, acronym, or tool appearing in titles, tables, or diagrams — plus a **`Do Not Confuse`** box for same-word collisions (e.g. `REST` API style vs. `REST` Data-at-Rest pillar).
 - Every Master Storyboard deck MUST include **1 dedicated `Protocols, Styles & Tools` slide** right after `One-Line Takeaway` and before the moving diagram animation.
 
+## Rule 139 — HITL Execution Mode Choice: Single-Agent (`main`) vs. Multi-Agent (`multi-agent` branch) (Mandatory, added 2026-12-28)
+
+- This repository maintains **two parallel execution architectures** sharing the exact same cloud Google Drive & Master Sheet outputs:
+  - **`main` branch (Single-Agent Mode):** Existing fast end-to-end single-agent flow.
+  - **`multi-agent` branch (Multi-Agent Mode):** Dedicated 5-agent architecture (`multi_agent/`: Orchestrator, Research & Source, Content Writer, Visual & Deck Builder, Rules Gate & Clarity Auditor).
+- **Mandatory HITL Gate:** Whenever the user asks to write a new note or batch of notes, **ask the user first** whether to run in **Single-Agent Mode (`main`)** or **Multi-Agent Mode (`multi-agent`)** — and wait for their answer before starting!
+
 ## Source links: they live in the Master Index
 
 After the user has answered, save the link at once in the table on the `Source Links` tab of the Master Index (its own tab, not the outline tab).
