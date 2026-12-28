@@ -1973,3 +1973,13 @@ _Dedicated standard for all animated Google Slides presentations across every su
   1. **Mandatory Nano Banana (`image-generator`) Analogy Illustration (`Section 2`):** Whenever a note uses a real-world analogy or metaphor (e.g., Russian Matryoshka dolls, nested envelopes, airport security lanes, traffic intersections, restaurant order tickets), you **MUST use Nano Banana (`image-generator` subagent)** to generate a crisp, labeled custom editorial illustration depicting the actual analogy object mapped directly to the technical layers/parts. **NEVER** substitute generic rectangular boxes or fallback SVG boxes for an analogy!
   2. **Proactive Visual-Opportunity Scan (`Agent 03` + `Agent 04`):** Before finalizing any note, actively scan every section for any concept, metaphor, hardware component, or mental model that becomes 2× easier for a 0-knowledge beginner to grasp with an illustration, diagram, or adapted visual — and add it!
   3. **Audit Gate (`Agent 05`):** Verify that Section 2's analogy visual actually illustrates the named real-world metaphor (not generic placeholder boxes) and that every major visualizable concept in the note has a clear, crisp, typo-free visual.
+
+---
+
+### Rule 148: Mandatory Direct Diagram Walkthrough (`How to Read Figure N:`) Below Every Image (Category D/E, added 2026-12-28)
+
+- **Why (User Catch on `0.2 OSI Model` Figure 1):** Placing a diagram at the top of a section without explicitly explaining what its boxes, arrows, colors, and labels represent leaves an absolute beginner staring at the picture wondering what it means.
+- **Mandatory Standard (Every Diagram & Illustration in Every Note):**
+  1. **Explain Every Visual Immediately Beneath It:** Directly below **every** embedded diagram, source figure, or Nano Banana illustration (immediately after its caption), include a concise **`How to Read Figure N:`** plain-English walkthrough (`bold_lead: "How to Read Figure N: "`) that walks the reader step by step through what the picture shows (left-to-right or top-to-bottom), what each box/color/arrow represents, and the single key takeaway to notice.
+  2. **Zero Orphan Pictures:** Never drop an image whose visual elements are not explicitly referenced and explained right underneath it.
+  3. **Audit Gate (`Agent 05`):** Verify every embedded figure (`Figure 1..K`) has a direct **`How to Read Figure N:`** walkthrough immediately below it — return **`FAIL`** if any picture is left unexplained!
