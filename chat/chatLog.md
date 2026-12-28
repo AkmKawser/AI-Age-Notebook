@@ -5368,3 +5368,11 @@ This file records the chronological session log of all user requests, architectu
   2. Rebuilt **`Note Sources`** (`A5:J17`) as **13 crisp rows (1 row per note)** powered by live `INDEX/MATCH` + `HYPERLINK` formulas driven by `Col C` (`Ref #`).
   3. Added native clickable **Google Sheets Dropdowns** on `C5:C17` (`1,2,...,12` for Row 6 `0.2 OSI Model`; `1,2` for the other 12 notes), styled `#EEF2FF` centered bold.
   4. Verified live evaluated formulas (`R5..R8` zero errors) and **`SHEET AUDIT PASS: 0 issues found across all checks.`** via `audit_master_sheet.py`.
+
+## 2026-12-29 00:07 — Color-Coded Source Switcher (`P:W`) Embedded Directly Into Main Tabs (`1. Fundamentals`, `2. HLD`, `4. Projects`)
+- **User Request:** Embed the 1-row-per-note interactive `Ref #` Source Switcher directly inside the main tabs (`1. Fundamentals`, `2. HLD`, `4. Projects`), color-code all belonging columns as ONE group, and add a clear instruction banner at the top explaining how it works.
+- **Actions Completed (Single-Agent Mode):**
+  1. Added **Teal-color-coded `P:W` Source Switcher** (`#0F766E` dark teal header, `#CCFBF1` merged `P2:W2` instruction banner & `Ref # ▼` pill, `#F0FDFA` soft body tint, `#0F766E` left divider border separating `Col O` from `Col P`) across **`1. Fundamentals`**, **`2. HLD`**, and **`4. Projects`**.
+  2. Populated all **13 live Backend Protocols rows (`1. Fundamentals!P17:W29`)** powered by live `INDEX/MATCH` + `HYPERLINK` formulas reading from `_NoteSourcesDB`, with clickable Google Sheets **dropdowns** (`1..12` on Row 18 `0.2 OSI Model`; `1..2` on all other 12 rows).
+  3. Kept `_NoteSourcesDB` as the backing data engine and left the old `Note Sources` tab untouched until the user explicitly confirms removing/hiding it (Rule 135).
+  4. Verified **`SHEET AUDIT PASS: 0 issues found across all checks.`** via `audit_master_sheet.py`.
