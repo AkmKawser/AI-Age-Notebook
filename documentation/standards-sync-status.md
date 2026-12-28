@@ -1,7 +1,7 @@
 # Standards Sync Status (Auto-Generated · Sheet-First v2)
 
 > Managed by `engine/scripts/watch_standards_sync.py`. Do not edit by hand.
-> **Last Scan:** `2026-12-29 05:57` · **Active Standard Hash:** `STD-8caf1f64` · **Sheet Live Read:** `False`
+> **Last Scan:** `2026-12-29 05:58` · **Active Standard Hash:** `STD-8caf1f64` · **Sheet Live Read:** `False`
 > **Master Sheet:** [`1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`](https://docs.google.com/spreadsheets/d/1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0/edit)
 
 ## 1. Summary Dashboard
