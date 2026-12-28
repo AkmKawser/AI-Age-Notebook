@@ -5353,3 +5353,14 @@ This file records the chronological session log of all user requests, architectu
 
 ... [truncated for diff preview]
 ... [truncated for diff preview]
+
+## 2026-12-28 23:03 — Rule 147 Upgraded to 3-Tier Resilient Illustration Pipeline & 4 Pending `0.2 OSI Model` Illustrations Completed
+- **User Decision:** Approved recommended **3-Tier Resilient Illustration Pipeline** (`Tier 1: Nano Banana -> Tier 2: Optional secondary AI API -> Tier 3: Guaranteed Local Playwright Layered Vector Editorial Scene 4K PNG, tagged vector_fallback`).
+- **Actions Completed:**
+  1. Upgraded **Rule 147** across `rules/universal_rules.md`, `AGENTS.md`, `documentation/note-gold-standard.md`, `multi_agent/agents/04_visual_deck_builder.md`, and `multi_agent/agents/05_rules_auditor.md`.
+  2. Built `render_osi_editorial_vectors.py` and rendered all **4 pending `0.2 OSI Model` illustrations** as crisp 4K (`3960 px` wide) layered flat-vector editorial PNGs (tightly auto-cropped Rule 116, visually verified zero clipping):
+     - `osi_vec_sec1_any_wire.png` (Sec 1: *One App, Any Physical Wire*) — widened lane boxes after visual QA caught right-edge text spill.
+     - `osi_vec_sec3_mailroom.png` (Sec 3: *The Middlebox Mailroom*)
+     - `osi_vec_sec4_session_lobby.png` (Sec 4: *Layer 5 Session Waiting Room*)
+     - `osi_vec_sec6_envelope_safe_vpn.png` (Sec 6: *HTTP Postcard vs. HTTPS Locked Safe vs. WireGuard VPN Tunnel*)
+  3. Embedded all 4 into `0.2 OSI Model` with Rule 148 `How to Read Figure N:` walkthroughs, renumbered all figures cleanly (`Figure 1..13`), rebuilt `.docx` (`4,707 KB`), and updated Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` **in-place**.
