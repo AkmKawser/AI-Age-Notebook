@@ -1865,9 +1865,9 @@ _Dedicated standard for all animated Google Slides presentations across every su
 
 ---
 
-### Rule 139: Mandatory HITL Execution Mode Choice — Single-Agent (`main`) vs. Multi-Agent (`multi-agent` branch) (Category E, added 2026-12-28)
+### Rule 139: Mandatory HITL Execution Mode Choice — Single-Agent vs. Multi-Agent (`main` branch) (Category E, added 2026-12-28)
 
-- This repository keeps **two identical-output architectures on separate GitHub branches** (all final Docs, Slides & Master Sheet live in Google Drive, so there is zero output conflict):
-  1. **`main` (Single-Agent Mode):** Current end-to-end single-agent workflow.
-  2. **`multi-agent` (Multi-Agent Mode):** Dedicated 5-agent system under `multi_agent/` (Orchestrator, Research & Source, Content Writer, Visual & Deck Builder, Rules Gate & Clarity Auditor).
-- **Mandatory HITL Prompt:** Before writing any new note or section batch, **ask the user to choose `Single-Agent (main)` or `Multi-Agent (multi-agent)`** and wait for their selection before proceeding.
+- This repository lives on **one single branch (`main`)** containing **two selectable execution modes** (no branch switching needed; all final Docs, Slides & Master Sheet live in Google Drive):
+  1. **Single-Agent Mode (default):** Current fast end-to-end single-agent workflow.
+  2. **Multi-Agent Mode (`multi_agent/`):** Dedicated 5-agent specialist system (Orchestrator, Research & Source, Content Writer, Visual & Deck Builder, Rules Gate & Clarity Auditor).
+- **Mandatory HITL Prompt:** Before writing any new note or section batch, **ask the user to choose `Single-Agent` or `Multi-Agent (multi_agent/)`** and wait for their selection before proceeding.
