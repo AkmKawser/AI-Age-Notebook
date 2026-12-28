@@ -153,6 +153,11 @@ Before writing a note, look up the topic on the `Source Links` tab and read the 
   3. **Sections 6–8 (Senior / Staff System Design):** Production 3 AM failures, security/ossification traps, benchmarked trade-offs, and Staff-level design interview Q&A.
 - Audited by **Agent 05** on BOTH ends (0-knowledge beginner clarity AND Staff-level depth).
 
+## Rule 146 — Direct Deep-Slide URLs (`#slide=id.<OBJECT_ID>`) for Doc → Slides Links (Mandatory, added 2026-12-28)
+
+- Whenever a section inside a Google Doc references a specific topic or animation inside a Google Slides deck, the link **MUST** point directly to that exact slide using **`https://docs.google.com/presentation/d/<DECK_ID>/present#slide=id.<SLIDE_OBJECT_ID>`** (never just Slide 1 `/present`).
+- Fetch exact slide `objectId`s from the live Google Slides deck right after upload (`gslides`) and embed them in `animation_link` blocks before publishing the Google Doc.
+
 ## Single `README.md` Policy (Rule 10 — Mandatory Across All Projects)
 
 - There MUST be **exactly ONE `README.md`** in the entire repository — at the repository root (`README.md`).

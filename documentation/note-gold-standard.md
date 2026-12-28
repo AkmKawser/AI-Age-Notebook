@@ -68,7 +68,7 @@ Approved by the user on **2026-12-27** based on `0.13 ACID Transactions, Concurr
 - [ ] All mechanism diagrams use **Pro C4-Plus** (`5×` Retina PNG, `≥ 3,840 px` wide, auto-cropped, `9.7 in` / `100%` Landscape width, legend, color-blind-safe line styles).
 - [ ] Real photos appear only where a physical object helps (with `Image credit:` line).
 - [ ] At least one `TL;DR` box and `Pause & Guess:` prompt are included.
-- [ ] Linked Slides deck URL uses **`/present`** slideshow format in Column `D` (right of `Backend Pillar(s)`).
+- [ ] Linked Slides deck URL uses **`/present`** slideshow format in Column `D` (right of `Backend Pillar(s)`), and every section-level Doc → Slides link (`animation_link` or topic reference) uses a direct deep-slide anchor **`/present#slide=id.<SLIDE_OBJECT_ID>`** (Rule 146).
 - [ ] Live Google Doc is updated **in-place** under Rule 126/127 (existing Sheet links preserved).
 
 > **Note on `watch_rules_gate.py check --type concept`:** The Python checker still contains legacy 22-step Alex Xu checks (`expected 22 steps, found 9`, `alex_xu_diagrams.py`, `648pt`). Use **Agent 05's Cold-Read Fresher Audit** (`multi_agent/agents/05_rules_auditor.md`) as the authoritative 9-Section comprehension & Rule 138 gate, and keep running `watch_rules_gate.py check --type deck` for slide decks.
