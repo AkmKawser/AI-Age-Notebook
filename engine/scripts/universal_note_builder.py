@@ -328,9 +328,14 @@ def build_universal_note(spec: dict, out_path: pathlib.Path) -> pathlib.Path:
         p2 = bc.add_paragraph(); p2.alignment = WD_ALIGN_PARAGRAPH.CENTER; p2.space_after = Pt(0)
         r2 = p2.add_run(_strip_md(spec["tagline"])); r2.font.name = "Calibri"; r2.font.size = Pt(11.0); r2.font.color.rgb = RGBColor(0xCB, 0xD5, 0xE1)
 
-    if spec.get("slide1_preview") and pathlib.Path(spec["slide1_preview"]).exists():
+    preview_path = spec.get("slide1_preview")
+    if not preview_path and spec.get("slides_url"):
+        default_prev = pathlib.Path(__file__).resolve().parents[1] / "assets" / "universal_slide1_preview.png"
+        if default_prev.exists():
+            preview_path = str(default_prev)
+    if preview_path and pathlib.Path(preview_path).exists():
         sp = doc.add_paragraph(); sp.alignment = WD_ALIGN_PARAGRAPH.CENTER; sp.paragraph_format.space_before = Pt(7); sp.paragraph_format.space_after = Pt(2)
-        sp.add_run().add_picture(str(spec["slide1_preview"]), width=Inches(5.4))
+        sp.add_run().add_picture(str(preview_path), width=Inches(5.4))
     if spec.get("slides_url"):
         slp = doc.add_paragraph(); slp.alignment = WD_ALIGN_PARAGRAPH.CENTER; slp.paragraph_format.space_after = Pt(5)
         add_hyperlink(slp, spec.get("slides_label", "▶ Open Interactive Master Storyboard ↗"), spec["slides_url"], size=10.8)
