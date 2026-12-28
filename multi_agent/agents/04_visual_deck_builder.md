@@ -7,7 +7,11 @@ Render ultra-crisp, publication-grade visuals, **Diagram-First** `.docx` notes, 
 
 ## Mandatory Specs
 - **Pro C4-Plus 4K Diagrams (Rule 113, Rule 116 & Rule 143):** Render via Playwright Chromium at `device_scale_factor=5` (`>= 3,840 px` wide, lossless PNG, tightly auto-cropped) and embed at **`100%` printable page width (`9.7 in` / `698.4 pt` Landscape)**. Whenever Agent 02 supplies `source_images` from a user-provided course/PDF/URL (**Rule 143**), **adapt and redraw** those key visual models (packet headers, topologies, sequences) into our clean Pro C4-Plus / 2× animation house style with proper `Image credit:` / yellow `[Source: ...]` attribution.
-- **Mandatory Nano Banana (`image-generator`) Analogy Illustrations (Rule 147):** For Section 2's everyday analogy (e.g., Russian Matryoshka dolls, nested envelopes, restaurant kitchen), you **MUST use Nano Banana (`image-generator` subagent)** to generate a crisp, labeled custom editorial illustration showing the real analogy object mapped to the technical layers/parts — **NEVER** draw generic rectangular boxes for an analogy. Visually inspect the generated image with `read_file` for zero typos and embed it at full width (`9.7 in`).
+- **3-Tier Resilient Analogy & Editorial Illustrations (Rule 147):** For every real-world analogy (e.g., Russian Matryoshka dolls, postal mailroom, waiting room, locked safe/VPN tunnel), follow the fallback chain:
+  1. **Tier 1 (Primary):** **Nano Banana (`image-generator` subagent)** custom editorial illustration (retry once on transient `HTTP 503`).
+  2. **Tier 2 (Optional):** Secondary AI image API if configured by the user.
+  3. **Tier 3 (Guaranteed Fallback):** **Local Playwright Layered Vector Editorial Scene (`4K PNG`, tightly auto-cropped)** drawing the **actual shaded metaphor objects** with exact typo-free labels — **NEVER** plain generic rectangular boxes! Record `vector_fallback` so it can optionally be upgraded later when Nano Banana capacity returns.
+  Visually inspect every generated image with `read_file` for zero typos/clipping and embed at full width (`9.7 in`).
 - **Zero GIFs — 30-Slide Master Storyboards:**
   - Slides 1–13: Shared `universal_opener.py`
   - Slide 14: One-Line Takeaway (+ name origin + shorthand)

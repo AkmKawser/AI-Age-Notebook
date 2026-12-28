@@ -159,9 +159,12 @@ Before writing a note, look up the topic on the `Source Links` tab and read the 
 - Whenever a section inside a Google Doc references a specific topic or animation inside a Google Slides deck, the link **MUST** point directly to that exact slide using **`https://docs.google.com/presentation/d/<DECK_ID>/present#slide=id.<SLIDE_OBJECT_ID>`** (never just Slide 1 `/present`).
 - Fetch exact slide `objectId`s from the live Google Slides deck right after upload (`gslides`) and embed them in `animation_link` blocks before publishing the Google Doc.
 
-## Rule 147 — Mandatory Illustrated Analogies & Proactive Concept-Enrichment Visuals (Mandatory, added 2026-12-28)
+## Rule 147 — Mandatory Illustrated Analogies & 3-Tier Resilient Fallback Pipeline (Mandatory, updated 2026-12-28)
 
-- Whenever a note teaches a real-world analogy (e.g., Russian Matryoshka dolls, postal envelopes, airport security, kitchen tickets), **NEVER** replace it with generic boxes — you **MUST use Nano Banana (`image-generator`)** to generate a custom editorial illustration showing the actual analogy object mapped directly to the technical layers/parts.
+- Whenever a note teaches a real-world analogy (e.g., Russian Matryoshka dolls, postal envelopes, airport security, kitchen tickets), **NEVER** replace it with generic boxes — follow the **3-Tier Resilient Illustration Pipeline**:
+  1. **Tier 1 (Primary):** **Nano Banana (`image-generator`)** custom editorial illustration (retry once on transient `503`).
+  2. **Tier 2 (Optional):** Secondary AI image API if configured by the user.
+  3. **Tier 3 (Guaranteed Fallback):** **Local Playwright Layered Vector Editorial Scene (4K PNG)** drawing the actual shaded metaphor objects with exact typo-free labels (tagged `vector_fallback` for optional future upgrade).
 - Proactively scan every section for concepts that become clearer with an illustration or diagram; **Agent 05** checks that analogy visuals genuinely illustrate the metaphor.
 
 ## Rule 148 — Mandatory `How to Read Figure N:` Walkthrough Below Every Image (Mandatory, added 2026-12-28)
