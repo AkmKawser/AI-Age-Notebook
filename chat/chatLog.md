@@ -5364,3 +5364,11 @@ This file records the chronological session log of all user requests, architectu
      - `osi_vec_sec4_session_lobby.png` (Sec 4: *Layer 5 Session Waiting Room*)
      - `osi_vec_sec6_envelope_safe_vpn.png` (Sec 6: *HTTP Postcard vs. HTTPS Locked Safe vs. WireGuard VPN Tunnel*)
   3. Embedded all 4 into `0.2 OSI Model` with Rule 148 `How to Read Figure N:` walkthroughs, renumbered all figures cleanly (`Figure 1..13`), rebuilt `.docx` (`4,707 KB`), and updated Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` **in-place**.
+
+## 2026-12-28 23:11 — `0.2 OSI Model` Formatting Polish (Zero Back-to-Back Diagrams + `What Figure N Teaches:` Light Style) & Rule 148 Upgrade
+- **User Feedback:** Requested diagram descriptions start with **what the diagram is trying to teach** followed by a **light brief explanation**, and flagged **back-to-back diagrams** in `0.2 OSI Model`.
+- **Actions Completed:**
+  1. Audited every section (`S1..S9`) of `0.2 OSI Model` and separated all **4 back-to-back diagram pairs** (`S1: Fig 1/2`, `S3: Fig 5/6`, `S4: Fig 7/8`, `S6: Fig 10/11`) with substantive teaching prose, tables, and `animation_link` blocks (`ZERO BACK-TO-BACK DIAGRAMS VERIFIED`).
+  2. Rewrote all **13 diagram descriptions (`Figure 1..13`)** in the requested style: **`What Figure N Teaches:`** (1 crisp plain-English sentence) + 2–4 short newline lines with Bold Indigo ordering markers (`First,`, `Second,`, `Finally,`).
+  3. Rebuilt `.docx` (`4,706 KB`) and updated Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` **in-place**.
+  4. Permanently upgraded **Rule 148** across `rules/universal_rules.md`, `AGENTS.md`, `multi_agent/agents/03_content_writer.md`, and `multi_agent/agents/05_rules_auditor.md`.

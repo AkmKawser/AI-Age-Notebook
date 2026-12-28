@@ -167,10 +167,11 @@ Before writing a note, look up the topic on the `Source Links` tab and read the 
   3. **Tier 3 (Guaranteed Fallback):** **Local Playwright Layered Vector Editorial Scene (4K PNG)** drawing the actual shaded metaphor objects with exact typo-free labels (tagged `vector_fallback` for optional future upgrade).
 - Proactively scan every section for concepts that become clearer with an illustration or diagram; **Agent 05** checks that analogy visuals genuinely illustrate the metaphor.
 
-## Rule 148 — Mandatory `How to Read Figure N:` Walkthrough Below Every Image (Mandatory, added 2026-12-28)
+## Rule 148 — Mandatory `What Figure N Teaches:` Walkthrough & Zero Back-to-Back Diagrams (Mandatory, updated 2026-12-28)
 
-- Never drop an image or diagram without explaining it! Directly below **every** diagram, source figure, or Nano Banana illustration, include a crisp **`How to Read Figure N:`** plain-English walkthrough explaining what its boxes, colors, arrows, and flow mean for a beginner.
-- **Agent 05** returns **`FAIL`** if any embedded figure lacks a direct walkthrough immediately beneath it.
+- Directly below **every** diagram, source figure, or illustration, include **`What Figure N Teaches:`** (1 crisp sentence stating what the diagram means) followed by a **light, brief walkthrough** (2–4 short lines on new lines — never a dense paragraph wall!).
+- **Zero back-to-back diagrams:** Always place substantial teaching prose, a table, or a callout between any two diagrams inside the same section.
+- **Agent 05** returns **`FAIL`** if any embedded figure lacks its walkthrough or sits back-to-back with another diagram.
 
 ## Single `README.md` Policy (Rule 10 — Mandatory Across All Projects)
 

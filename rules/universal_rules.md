@@ -1980,10 +1980,10 @@ _Dedicated standard for all animated Google Slides presentations across every su
 
 ---
 
-### Rule 148: Mandatory Direct Diagram Walkthrough (`How to Read Figure N:`) Below Every Image (Category D/E, added 2026-12-28)
+### Rule 148: Mandatory `What Figure N Teaches:` Walkthrough & Zero Back-to-Back Diagrams (Category D/E, updated 2026-12-28)
 
-- **Why (User Catch on `0.2 OSI Model` Figure 1):** Placing a diagram at the top of a section without explicitly explaining what its boxes, arrows, colors, and labels represent leaves an absolute beginner staring at the picture wondering what it means.
+- **Why (User Catch on `0.2 OSI Model`):** Placing a diagram without explaining what it teaches leaves beginners guessing — and stacking two diagrams back-to-back breaks reading flow.
 - **Mandatory Standard (Every Diagram & Illustration in Every Note):**
-  1. **Explain Every Visual Immediately Beneath It:** Directly below **every** embedded diagram, source figure, or Nano Banana illustration (immediately after its caption), include a concise **`How to Read Figure N:`** plain-English walkthrough (`bold_lead: "How to Read Figure N: "`) that walks the reader step by step through what the picture shows (left-to-right or top-to-bottom), what each box/color/arrow represents, and the single key takeaway to notice.
-  2. **Zero Orphan Pictures:** Never drop an image whose visual elements are not explicitly referenced and explained right underneath it.
-  3. **Audit Gate (`Agent 05`):** Verify every embedded figure (`Figure 1..K`) has a direct **`How to Read Figure N:`** walkthrough immediately below it — return **`FAIL`** if any picture is left unexplained!
+  1. **`What Figure N Teaches:` + Light Explanation:** Directly below **every** embedded diagram, source figure, or illustration (immediately after its caption), start with **`What Figure N Teaches:`** — **1 crisp plain-English sentence stating what the diagram is actually trying to teach** — followed by a **light, brief walkthrough** (2–4 short lines on new lines using Bold Indigo ordering markers `First,`, `Second,`, `Finally,`; **never** a dense 900-character paragraph wall!).
+  2. **Zero Back-to-Back Diagrams:** **NEVER** place two diagrams directly back-to-back (even separated only by a diagram caption/walkthrough). Always insert substantive teaching prose, a table, an `animation_link`, or a callout between any two diagrams inside the same section.
+  3. **Audit Gate (`Agent 05`):** Verify every embedded figure (`Figure 1..K`) has a **`What Figure N Teaches:`** light walkthrough immediately below it AND zero back-to-back diagrams — return **`FAIL`** otherwise!
