@@ -51,7 +51,7 @@ Then:
 `arrow_head` is a solid head for a thick arrow, `step_circle` is a numbered step, and `small_rack` is a server for a picture with little room.
 
 <!-- icon-store:start -->
-Stored icons (36), each also a file in `engine/diagram_style/icons/`: app, bits, building, cable, card, certificate, chart, chip, clock, cloud, code, desktop, disk, document, firewall, gateway, gear, hub, key, laptop, layers, lock, ok, packet, person, phone, port, question, retry, router, search, switch, table, warning, wave, wifi.
+Stored icons (38), each also a file in `engine/diagram_style/icons/`: app, bits, building, cable, card, certificate, chart, chip, clock, cloud, code, desktop, disk, document, firewall, gateway, gear, globe, hub, key, laptop, layers, lock, ok, packet, person, phone, port, question, retry, router, search, shield, switch, table, warning, wave, wifi.
 <!-- icon-store:end -->
 
 ## Catalogue by chapter

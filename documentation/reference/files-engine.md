@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1339 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1341 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -43,6 +43,7 @@ The shared look of diagrams.
 | `firewall.svg` | Diagram icon: Firewall | Placed inside note diagrams |
 | `gateway.svg` | Diagram icon: Gateway | Placed inside note diagrams |
 | `gear.svg` | Diagram icon: Gear | Placed inside note diagrams |
+| `globe.svg` | Diagram icon: Globe | Placed inside note diagrams |
 | `hub.svg` | Diagram icon: Hub | Placed inside note diagrams |
 | `key.svg` | Diagram icon: Key | Placed inside note diagrams |
 | `laptop.svg` | Diagram icon: Laptop | Placed inside note diagrams |
@@ -57,6 +58,7 @@ The shared look of diagrams.
 | `retry.svg` | Diagram icon: Retry | Placed inside note diagrams |
 | `router.svg` | Diagram icon: Router | Placed inside note diagrams |
 | `search.svg` | Diagram icon: Search | Placed inside note diagrams |
+| `shield.svg` | Diagram icon: Shield | Placed inside note diagrams |
 | `switch.svg` | Diagram icon: Switch | Placed inside note diagrams |
 | `table.svg` | Diagram icon: Table | Placed inside note diagrams |
 | `warning.svg` | Diagram icon: Warning | Placed inside note diagrams |
