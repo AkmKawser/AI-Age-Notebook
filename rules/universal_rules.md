@@ -1963,3 +1963,13 @@ _Dedicated standard for all animated Google Slides presentations across every su
      `https://docs.google.com/presentation/d/<DECK_ID>/present#slide=id.<SLIDE_OBJECT_ID>`
      *(The top-of-note Hero Banner link and Master Sheet Column `D` continue pointing to `/present` for starting from Slide 1.)*
   3. **Pipeline Enforcement:** **Agent 06 (`cloud-publisher`)** uploads the deck first (or retrieves live slide IDs), passes exact `#slide=id.<OBJECT_ID>` deep links into the `.docx` build before publishing the Google Doc, and **Agent 05 (`rules-auditor`)** verifies every section-level Slides link includes `#slide=id.<OBJECT_ID>`.
+
+---
+
+### Rule 147: Mandatory Illustrated Analogies & Proactive Concept-Enrichment Visuals (Category D/E, added 2026-12-28)
+
+- **Why (User Catch on `0.2 OSI Model`):** Teaching an everyday visual analogy in prose (like Russian Matryoshka nesting dolls for the 7 OSI layers) while embedding only 4 generic rectangular boxes (`Inner Doll → Port Doll`) wastes the power of visual learning for absolute beginners.
+- **Mandatory Standard (Every Note, Every Subject, Single-Agent & Multi-Agent):**
+  1. **Illustrate the Actual Analogy Object (`Section 2`):** Whenever a note uses a real-world analogy or metaphor (e.g., Russian Matryoshka dolls, nested envelopes, airport security lanes, traffic intersections, restaurant order tickets), **NEVER** substitute generic rectangular boxes with the word typed inside! Generate or embed a **true custom editorial illustration** (via `image-generator` / Nano Banana or custom vector art) depicting the actual analogy object cleanly mapped to the technical concept.
+  2. **Proactive Visual-Opportunity Scan (`Agent 03` + `Agent 04`):** Before finalizing any note, actively scan every section for any concept, metaphor, hardware component, or mental model that becomes 2× easier for a 0-knowledge beginner to grasp with an illustration, diagram, or adapted visual — and add it!
+  3. **Audit Gate (`Agent 05`):** Verify that Section 2's analogy visual actually illustrates the named real-world metaphor (not generic placeholder boxes) and that every major visualizable concept in the note has a clear, crisp, typo-free visual.
