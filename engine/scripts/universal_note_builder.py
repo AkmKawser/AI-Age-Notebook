@@ -195,7 +195,7 @@ def render_block(doc: Document, block: dict):
             raw_lines = [ln.strip() for ln in block.get("summary_text", "").splitlines() if ln.strip()]
             summary_rows = [[f"Part {i + 1}", ln] for i, ln in enumerate(raw_lines)]
         summary_headers = block.get("summary_headers") or ["Stage / Part", "What You Will Learn (Plain English)"]
-        col_widths = block.get("summary_widths") or [2.1, 7.6]
+        col_widths = block.get("summary_widths") or [2.35, 7.35]
 
         tbl_sum = doc.add_table(rows=2 + len(summary_rows), cols=2)
         tbl_sum.alignment = WD_TABLE_ALIGNMENT.CENTER; tbl_sum.autofit = False
@@ -214,27 +214,27 @@ def render_block(doc: Document, block: dict):
         ban.width = Inches(9.7); shade(ban, "4F46E5"); cell_margins(ban, 80, 80, 140, 140)
         pban = ban.paragraphs[0]; pban.alignment = WD_ALIGN_PARAGRAPH.CENTER; pban.paragraph_format.space_after = Pt(0)
         rban = pban.add_run(block.get("summary_label", "🧭  FULL-NOTE SUMMARY  ·  WHAT YOU WILL LEARN"))
-        rban.font.name = "Calibri"; rban.font.size = Pt(10.2); rban.font.bold = True; rban.font.color.rgb = WHITE
+        rban.font.name = "Calibri"; rban.font.size = Pt(10.5); rban.font.bold = True; rban.font.color.rgb = WHITE
 
         # Column header row
         for ci, h in enumerate(summary_headers):
-            ch = tbl_sum.cell(1, ci); ch.width = Inches(col_widths[ci]); shade(ch, "E0E7FF"); cell_margins(ch, 70, 70, 120, 120)
+            ch = tbl_sum.cell(1, ci); ch.width = Inches(col_widths[ci]); shade(ch, "E0E7FF"); cell_margins(ch, 75, 75, 120, 120)
             ph = ch.paragraphs[0]; ph.paragraph_format.space_after = Pt(0)
             ph.alignment = WD_ALIGN_PARAGRAPH.CENTER if ci == 0 else WD_ALIGN_PARAGRAPH.LEFT
-            rh = ph.add_run(h); rh.font.name = "Calibri"; rh.font.size = Pt(10.2); rh.font.bold = True; rh.font.color.rgb = INDIGO
+            rh = ph.add_run(h); rh.font.name = "Calibri"; rh.font.size = Pt(11.5 if ci == 0 else 10.5); rh.font.bold = True; rh.font.color.rgb = INDIGO
 
-        # Data rows (zebra-shaded, readable 10.5 pt)
+        # Data rows (zebra-shaded; larger bold Indigo Stage/Part column)
         for ri, row in enumerate(summary_rows):
             rbg = "FFFFFF" if ri % 2 == 0 else "EEF2FF"
             for ci in range(2):
                 val = str(row[ci]) if ci < len(row) else ""
                 cell = tbl_sum.cell(2 + ri, ci); cell.width = Inches(col_widths[ci])
                 cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
-                shade(cell, rbg); cell_margins(cell, 80, 80, 120, 120)
+                shade(cell, rbg); cell_margins(cell, 85, 85, 125, 125)
                 pr = cell.paragraphs[0]; pr.paragraph_format.space_after = Pt(0); pr.paragraph_format.line_spacing = 1.24
                 if ci == 0:
                     pr.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                    rr = pr.add_run(_strip_md(val)); rr.font.name = "Calibri"; rr.font.size = Pt(10.4); rr.font.bold = True; rr.font.color.rgb = INDIGO
+                    rr = pr.add_run(_strip_md(val)); rr.font.name = "Calibri"; rr.font.size = Pt(11.8); rr.font.bold = True; rr.font.color.rgb = INDIGO
                 else:
                     add_rich(pr, val, size=10.5, base_color=BODY)
         doc.add_paragraph().paragraph_format.space_after = Pt(6)
