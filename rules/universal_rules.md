@@ -2007,6 +2007,9 @@ _Dedicated standard for all animated Google Slides presentations across every su
   3. **Tier 3 — Blocked / Never Sole Source:**
      - Random SEO content farms *(not GeeksforGeeks, which is authorized under Tier 2 when cross-checked against Tier 1 specs)*, AI-rehashed listicles, scraped mirror blogs, and unverified forum answers — **NEVER** use as a factual source or sole citation.
 - **Enforcement:** Enforced across **Agent 02 (`research-source`)** (source discovery, cross-checking & provenance tagging) and **Agent 05 (`rules-auditor`)** (rejects Tier 3 sole sources and fake yellow `[Source: ...]` tags on external blog research).
+- **2-Mode Source Scope Switch (`SOURCE_ONLY` vs. `FULL_RESEARCH`, added 2026-12-29):**
+  1. **`SOURCE_ONLY` Mode (Closed-Book — User Triggered):** Whenever the user says *"no external research"*, *"only from this source"*, or picks **`Source-Only`** at the HITL prompt, agents **MUST NOT** call `search_web` or add any Tier 2 blog, GeeksforGeeks, GitHub repo, or outside fact/story. Extract and format **100% strictly from the user-supplied source(s)** (still keeping near-100% concept capture, adapted visuals, Slides animations, yellow `[Source: ...]` tags, proactive Rule 150 diagrams of concepts *in* that source, and plain-English Blue `#1D4ED8` inline definitions for basic terms inside the source). Log **`Ref #1`** only (`100%` note share) in `_NoteSourcesDB` / `P:W`.
+  2. **`FULL_RESEARCH` Mode (Default):** Uses user-supplied source(s) (**Tier 1**) **+** official RFCs/docs (**Tier 1**) **+** authorized engineering blogs, GeeksforGeeks & curated GitHub repos (**Tier 2**).
 
 ---
 
