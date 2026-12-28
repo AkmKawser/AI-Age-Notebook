@@ -1726,3 +1726,40 @@
 {"t": 1798492447.663587, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
 {"t": 1798492452.7670016, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
 {"t": 1798492452.7673166, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798492457.9442918, "kind": "commit", "what": "e5a62af8 Update project engine and documentation", "agent": "", "session": ""}
+{"t": 1798492463.0112314, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798492463.0115142, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798492468.1133542, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798492468.1136456, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798492473.2150214, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798492473.2153234, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798492478.320582, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798492478.3209093, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798492483.4257267, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798492483.426025, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798492488.52972, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798492488.5300174, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798492493.6422555, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798492493.642554, "kind": "changed", "what": ".agents_live/cursor-antigravity-c5fa64a7-e4d.json", "agent": "", "session": ""}
+{"t": 1798492493.642854, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798492496.4150796, "kind": "note", "what": "added to the script catalog, check category and purpose: engine/scripts/watcher_control_gui.py", "agent": "architecture-watcher", "session": "cli"}
+{"t": 1798492498.7493649, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798492498.7496648, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798492498.7498763, "kind": "changed", "what": "engine/SCRIPTS_CATALOG.md", "agent": "", "session": ""}
+{"t": 1798492498.750148, "kind": "changed", "what": "engine/scripts_catalog.csv", "agent": "", "session": ""}
+{"t": 1798492499.5386066, "kind": "note", "what": "redrew script_categories; check that README.md and architecture/ still describe them", "agent": "architecture-watcher", "session": "cli"}
+{"t": 1798492503.8583286, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798492503.858619, "kind": "changed", "what": ".agents_live/architecture_state.json", "agent": "", "session": ""}
+{"t": 1798492503.8588283, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798492503.859042, "kind": "changed", "what": "architecture/architecture image/script_categories.png", "agent": "", "session": ""}
+{"t": 1798492503.8592315, "kind": "changed", "what": "watcher_gui/Watcher_Control.vbs", "agent": "", "session": ""}
+{"t": 1798492503.8594112, "kind": "changed", "what": "watcher_gui/watcher_control_gui.py", "agent": "", "session": ""}
+{"t": 1798492503.8595884, "kind": "changed", "what": "watcher_gui/__pycache__/watcher_control_gui.cpython-314.pyc", "agent": "", "session": ""}
+{"t": 1798492508.9593413, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798492508.9596279, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798492514.0967894, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798492514.0971065, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798492514.0973356, "kind": "changed", "what": "documentation/reference/INDEX.md", "agent": "", "session": ""}
+{"t": 1798492514.0975487, "kind": "changed", "what": "documentation/reference/files-engine.md", "agent": "", "session": ""}
+{"t": 1798492514.0977478, "kind": "changed", "what": "documentation/reference/files-project.md", "agent": "", "session": ""}
+{"t": 1798492514.1828766, "kind": "commit", "what": "e585311e Move Watcher Control Panel GUI & launcher to watcher_gui/", "agent": "", "session": ""}

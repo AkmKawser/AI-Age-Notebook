@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-106 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+109 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -193,3 +193,16 @@ The writing rules every note must pass.
 |---|---|---|
 | `rules-system_design.md` | The extra rules for System Design | Read together with the universal rules for System Design work |
 | `universal_rules.md` | The rules for every subject | The single source of truth, read before writing any note |
+
+## `watcher_gui/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `Watcher_Control.vbs` | File: Watcher Control | Kept with this topic |
+| `watcher_control_gui.py` | Lightweight Windows GUI Control Panel to view, start, and stop all 10 repository background watchers (zero external dependencies; uses built-in tkinter). | Run or imported by the note tools |
+
+## `watcher_gui/__pycache__/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `watcher_control_gui.cpython-314.pyc` | File: Watcher control gui.cpython 314 | Kept with this topic |

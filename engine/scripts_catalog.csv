@@ -620,3 +620,4 @@ engine/scripts/extract_md_visuals.py,Sources and ingestion,new,,236,"Universal S
 engine/scripts/audit_source_completeness.py,Checking,new,,131,"Layer 3 — 4-Dimension Universal Source Completeness Auditor (Rules 138, 140, 141, 142, 143)."
 engine/scripts/ingest_universal_source.py,Shared,new,,215,"Layer 1 — Universal Source Ingestion Engine (Rules 129, 141, 142, 143)."
 engine/scripts/universal_note_builder.py,Shared,new,,258,Layer 2 — Composable Block-Based 9-Section Universal Note Builder.
+engine/scripts/watcher_control_gui.py,Shared,new,,310,"Lightweight Windows GUI Control Panel to view, start, and stop all 10 repository background watchers (zero external dependencies; uses built-in tkinter)."
