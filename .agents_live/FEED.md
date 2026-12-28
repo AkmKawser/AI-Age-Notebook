@@ -1,5 +1,30 @@
 # Live agent activity (newest first, information only)
 
+- 00:22 [agent not identified] changed: .agents_live/events.jsonl
+- 00:22 [agent not identified] changed: .agents_live/FEED.md
+- 00:22 [agent not identified] changed: .agents_live/events.jsonl
+- 00:22 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
+- 00:22 [agent not identified] changed: .agents_live/FEED.md
+- 00:22 [agent not identified] changed: .agents_live/events.jsonl
+- 00:22 [agent not identified] changed: .agents_live/FEED.md
+- 00:22 [agent not identified] changed: .agents_live/events.jsonl
+- 00:22 [agent not identified] changed: .agents_live/FEED.md
+- 00:22 [agent not identified] changed: .agents_live/events.jsonl
+- 00:22 [agent not identified] changed: .agents_live/FEED.md
+- 00:22 [agent not identified] changed: .agents_live/events.jsonl
+- 00:22 [agent not identified] changed: .agents_live/FEED.md
+- 00:22 [agent not identified] changed: .agents_live/events.jsonl
+- 00:22 [agent not identified] changed: .agents_live/FEED.md
+- 00:21 [agent not identified] changed: .agents_live/events.jsonl
+- 00:21 [agent not identified] changed: .agents_live/FEED.md
+- 00:21 [agent not identified] changed: .agents_live/events.jsonl
+- 00:21 [agent not identified] changed: .agents_live/FEED.md
+- 00:21 [agent not identified] changed: .agents_live/events.jsonl
+- 00:21 [agent not identified] changed: .agents_live/FEED.md
+- 00:21 [agent not identified] changed: .agents_live/events.jsonl
+- 00:21 [agent not identified] changed: .agents_live/FEED.md
+- 00:21 [agent not identified] commit: 7f23bfcf Add SOURCE_ONLY vs FULL_RESEARCH switch to Rule 149 & agents
+- 00:21 [agent not identified] commit: 8d89f11e Update project engine and documentation
 - 00:21 [agent not identified] commit: 25ef208e auto-sync: update universal rules and chat log (2026-12-29 00:21)
 - 00:21 [agent not identified] changed: multi_agent/agents/05_rules_auditor.md
 - 00:21 [agent not identified] changed: .agents_live/events.jsonl
@@ -15,28 +40,3 @@
 - 00:21 [agent not identified] changed: AGENTS.md
 - 00:21 [agent not identified] changed: .agents_live/events.jsonl
 - 00:21 [agent not identified] changed: .agents_live/FEED.md
-- 00:21 [agent not identified] changed: .agents_live/events.jsonl
-- 00:21 [agent not identified] changed: .agents_live/FEED.md
-- 00:21 [agent not identified] changed: .agents_live/events.jsonl
-- 00:21 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
-- 00:21 [agent not identified] changed: .agents_live/FEED.md
-- 00:20 [agent not identified] changed: .agents_live/events.jsonl
-- 00:20 [agent not identified] changed: .agents_live/FEED.md
-- 00:20 [agent not identified] changed: .agents_live/events.jsonl
-- 00:20 [agent not identified] changed: .agents_live/FEED.md
-- 00:20 [agent not identified] changed: .agents_live/events.jsonl
-- 00:20 [agent not identified] changed: .agents_live/FEED.md
-- 00:20 [agent not identified] changed: .agents_live/events.jsonl
-- 00:20 [agent not identified] changed: .agents_live/FEED.md
-- 00:20 [agent not identified] commit: bed70822 Update project engine and documentation
-- 00:20 [agent not identified] changed: .agents_live/events.jsonl
-- 00:20 [agent not identified] changed: .agents_live/FEED.md
-- 00:20 [agent not identified] changed: .agents_live/events.jsonl
-- 00:20 [agent not identified] changed: .agents_live/FEED.md
-- 00:20 [agent not identified] changed: .agents_live/events.jsonl
-- 00:20 [agent not identified] changed: .agents_live/FEED.md
-- 00:20 [agent not identified] changed: .agents_live/events.jsonl
-- 00:20 [agent not identified] changed: .agents_live/FEED.md
-- 00:20 [agent not identified] changed: .agents_live/events.jsonl
-- 00:20 [agent not identified] changed: .agents_live/FEED.md
-- 00:20 [agent not identified] commit: e74de5e8 Update project engine and documentation
