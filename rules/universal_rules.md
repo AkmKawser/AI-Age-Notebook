@@ -2000,9 +2000,9 @@ _Dedicated standard for all animated Google Slides presentations across every su
      - **Official standards & technical documentation:** IETF RFCs, MDN Web Docs, Linux man-pages, official product/engine docs (e.g., PostgreSQL, Kubernetes, NGINX, Envoy, AWS/GCP official specs), and canonical GitHub source repositories.
   2. **Tier 2 — Trusted Engineering Blogs & High-Traffic Architecture Sites (Authorized):**
      - **Company engineering blogs:** Cloudflare, Stripe, Netflix, Uber, Meta, Discord, AWS Architecture, Google SRE, LinkedIn, Dropbox, and Buoyant/Linkerd.
-     - **Top educator & architecture sites:** Martin Kleppmann, Hussein Nasser, High Scalability, ByteByteGo, InfoQ, Julia Evans, and Architecture Notes.
+     - **Top educator & architecture sites:** Martin Kleppmann, Hussein Nasser, High Scalability, ByteByteGo, InfoQ, Julia Evans, Architecture Notes, and **GeeksforGeeks (`geeksforgeeks.org`)** *(MUST cross-check exact wire/spec facts against Tier 1 RFCs/official docs before publishing)*.
      - **Permitted uses:** Real-world production war stories, benchmarks, 3 AM failure cases, intuitive analogies, and architectural trade-offs.
      - **Mandatory guardrails:** (a) **Cross-check** all wire-level, protocol, and technical facts against **Tier 1** primary specs before publishing; (b) **Cite with real, verified URLs** in Section 9 (`References`); and (c) **Log in `Note Sources`** as **`Agent Research (External)`** — **NEVER** give Tier 2 general research a fake user-provided yellow **`[Source: ...]`** tag (reserved strictly for user-provided sources under Rule 141).
   3. **Tier 3 — Blocked / Never Sole Source:**
-     - Random SEO content farms, AI-rehashed listicles, scraped mirror blogs, and unverified forum answers — **NEVER** use as a factual source or sole citation.
+     - Random SEO content farms *(not GeeksforGeeks, which is authorized under Tier 2 when cross-checked against Tier 1 specs)*, AI-rehashed listicles, scraped mirror blogs, and unverified forum answers — **NEVER** use as a factual source or sole citation.
 - **Enforcement:** Enforced across **Agent 02 (`research-source`)** (source discovery, cross-checking & provenance tagging) and **Agent 05 (`rules-auditor`)** (rejects Tier 3 sole sources and fake yellow `[Source: ...]` tags on external blog research).
