@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-101 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+103 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -37,6 +37,7 @@ Project-wide files.
 | `cursor-antigravity-2fa298fe-2af.json` | Data or settings: Cursor antigravity 2fa298fe 2af | Read by the script of the same area |
 | `cursor-antigravity-374c70d5-8f8.json` | Data or settings: Cursor antigravity 374c70d5 8f8 | Read by the script of the same area |
 | `cursor-antigravity-555deb86-ce4.json` | Data or settings: Cursor antigravity 555deb86 ce4 | Read by the script of the same area |
+| `cursor-antigravity-56fca78a-762.json` | Data or settings: Cursor antigravity 56fca78a 762 | Read by the script of the same area |
 | `cursor-antigravity-5a9a0316-94b.json` | Data or settings: Cursor antigravity 5a9a0316 94b | Read by the script of the same area |
 | `cursor-antigravity-61a2bfd0-546.json` | Data or settings: Cursor antigravity 61a2bfd0 546 | Read by the script of the same area |
 | `cursor-antigravity-6b939918-05b.json` | Data or settings: Cursor antigravity 6b939918 05b | Read by the script of the same area |
@@ -47,6 +48,7 @@ Project-wide files.
 | `cursor-antigravity-7700d964-37b.json` | Data or settings: Cursor antigravity 7700d964 37b | Read by the script of the same area |
 | `cursor-antigravity-7a5b49a0-fd1.json` | Data or settings: Cursor antigravity 7a5b49a0 fd1 | Read by the script of the same area |
 | `cursor-antigravity-7b91248f-6cc.json` | Data or settings: Cursor antigravity 7b91248f 6cc | Read by the script of the same area |
+| `cursor-antigravity-882f46df-fca.json` | Data or settings: Cursor antigravity 882f46df fca | Read by the script of the same area |
 | `cursor-antigravity-88df4af7-9c4.json` | Data or settings: Cursor antigravity 88df4af7 9c4 | Read by the script of the same area |
 | `cursor-antigravity-8cc63310-8ab.json` | Data or settings: Cursor antigravity 8cc63310 8ab | Read by the script of the same area |
 | `cursor-antigravity-8cee3086-332.json` | Data or settings: Cursor antigravity 8cee3086 332 | Read by the script of the same area |
