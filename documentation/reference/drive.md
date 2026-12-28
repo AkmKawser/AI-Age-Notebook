@@ -982,6 +982,11 @@ Folder for Backend Protocols. Holds the notes of this topic.
 
 Slide decks for the note Backend Protocols. Revise the note as slides.
 
+| File | Purpose | Use case |
+|---|---|---|
+| `0.1 Protocol Properties (Format, State, Duplex, Framing & Encoding) — Master Storyboard.gslides` | Slide deck: Protocol Properties (Format, State, Duplex, Framing & Encoding) — Master Storyboard | Revise one section |
+| `0.10 HTTP-2 (Binary Framing, Streams, Multiplexing & HPACK) — Master Storyboard.gslides` | Slide deck: HTTP-2 (Binary Framing, Streams, Multiplexing & HPACK) — Master Storyboard | Revise one section |
+
 ## `The Notebook/2. HLD/`
 
 Folder for HLD. Holds the notes of this topic.
