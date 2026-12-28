@@ -1,5 +1,29 @@
 # Live agent activity (newest first, information only)
 
+- 03:16 [agent not identified] changed: .agents_live/events.jsonl
+- 03:16 [agent not identified] changed: .agents_live/FEED.md
+- 03:16 [agent not identified] changed: .agents_live/events.jsonl
+- 03:16 [agent not identified] changed: .agents_live/FEED.md
+- 03:16 [agent not identified] changed: .agents_live/events.jsonl
+- 03:16 [agent not identified] changed: .agents_live/FEED.md
+- 03:16 [agent not identified] changed: .agents_live/events.jsonl
+- 03:16 [agent not identified] changed: .agents_live/FEED.md
+- 03:15 [agent not identified] changed: .agents_live/events.jsonl
+- 03:15 [agent not identified] changed: .agents_live/FEED.md
+- 03:15 [agent not identified] changed: .agents_live/events.jsonl
+- 03:15 [agent not identified] changed: .agents_live/FEED.md
+- 03:15 [agent not identified] changed: .agents_live/events.jsonl
+- 03:15 [agent not identified] changed: .agents_live/FEED.md
+- 03:15 [agent not identified] changed: .agents_live/events.jsonl
+- 03:15 [agent not identified] changed: .agents_live/FEED.md
+- 03:15 [agent not identified] changed: .agents_live/events.jsonl
+- 03:15 [agent not identified] changed: .agents_live/FEED.md
+- 03:15 [architecture-watcher] note: please update: README.md does not show the folder watcher_gui/; folder_structure.py does not draw the folder watcher_gui/
+- 03:15 [agent not identified] changed: .agents_live/events.jsonl
+- 03:15 [agent not identified] changed: .agents_live/FEED.md
+- 03:15 [agent not identified] changed: .agents_live/events.jsonl
+- 03:15 [agent not identified] changed: .agents_live/FEED.md
+- 03:15 [agent not identified] commit: f0eb56d4 Update project engine and documentation
 - 03:15 [agent not identified] commit: e585311e Move Watcher Control Panel GUI & launcher to watcher_gui/
 - 03:15 [agent not identified] changed: documentation/reference/files-project.md
 - 03:15 [agent not identified] changed: documentation/reference/files-engine.md
@@ -16,27 +40,3 @@
 - 03:15 [agent not identified] changed: .agents_live/architecture_state.json
 - 03:15 [agent not identified] changed: .agents_live/FEED.md
 - 03:14 [architecture-watcher] note: redrew script_categories; check that README.md and architecture/ still describe them
-- 03:14 [agent not identified] changed: engine/scripts_catalog.csv
-- 03:14 [agent not identified] changed: engine/SCRIPTS_CATALOG.md
-- 03:14 [agent not identified] changed: .agents_live/events.jsonl
-- 03:14 [agent not identified] changed: .agents_live/FEED.md
-- 03:14 [architecture-watcher] note: added to the script catalog, check category and purpose: engine/scripts/watcher_control_gui.py
-- 03:14 [agent not identified] changed: .agents_live/events.jsonl
-- 03:14 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
-- 03:14 [agent not identified] changed: .agents_live/FEED.md
-- 03:14 [agent not identified] changed: .agents_live/events.jsonl
-- 03:14 [agent not identified] changed: .agents_live/FEED.md
-- 03:14 [agent not identified] changed: .agents_live/events.jsonl
-- 03:14 [agent not identified] changed: .agents_live/FEED.md
-- 03:14 [agent not identified] changed: .agents_live/events.jsonl
-- 03:14 [agent not identified] changed: .agents_live/FEED.md
-- 03:14 [agent not identified] changed: .agents_live/events.jsonl
-- 03:14 [agent not identified] changed: .agents_live/FEED.md
-- 03:14 [agent not identified] changed: .agents_live/events.jsonl
-- 03:14 [agent not identified] changed: .agents_live/FEED.md
-- 03:14 [agent not identified] changed: .agents_live/events.jsonl
-- 03:14 [agent not identified] changed: .agents_live/FEED.md
-- 03:14 [agent not identified] commit: e5a62af8 Update project engine and documentation
-- 03:14 [agent not identified] changed: .agents_live/events.jsonl
-- 03:14 [agent not identified] changed: .agents_live/FEED.md
-- 03:14 [agent not identified] changed: .agents_live/events.jsonl
