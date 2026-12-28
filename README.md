@@ -88,43 +88,54 @@ The System Design track also aims to turn a project idea, or a system already bu
 | 1. Choose mode | Before any task runs, pick **Single-Agent** (fast) or **Multi-Agent (`multi_agent/`)** (6-agent pipeline) |
 | 2. Give a source | A Google Drive link for a book or course; a link or a file for anything else |
 | 3. Ask first | The agent asks which subject and topic the source belongs to, and waits |
-| 4. Save the link | It goes into the Source Links tab of the outline, so it is never asked for twice. `add_source_link.py` can add it without an agent |
-| 5. Read and write | The agent maps prerequisites, reads the source, writes the note with yellow-highlighted `[Source: ...]` tags, and draws 4K diagrams |
-| 6. Pass the gates | Every note passes a **Cold-Read Fresher Audit** (and every slide deck passes the automated deck gate) before publishing |
-| 7. Publish | The note and deck update in-place on Google Drive (`0` local `.pptx`), and the Master Sheet links straight to `/present` |
+| 4. Save the link | It goes into the `Source Links` / `Note Sources` tab of the Master Sheet (`Source Type`: Course / PDF / URL / Agent Research), so it is never asked for twice |
+| 5. Extract text & visuals | **Layer 1** (`ingest_universal_source.py` + `extract_md_visuals.py`) extracts near-100% concepts AND deduplicates all embedded course `.md` / PDF figures into a contact sheet |
+| 6. Write & adapt visuals | **Layer 2** (`universal_note_builder.py`) builds a composable 9-Section note with unlimited per-section adapted 4K Pro C4-Plus diagrams, yellow `[Source: ...]` tags, and runnable code |
+| 7. Pass the gates | **Layer 3** (`audit_source_completeness.py`) + **Cold-Read Fresher Audit** verify ≥ 90% concept capture, source visual adaptation, zero unexplained terms, and deck gate pass |
+| 8. Publish & audit Sheet | The note and deck update in-place on Google Drive (`0` local `.pptx`), Master Sheet links straight to `/present` & `Online Resources`, and `audit_master_sheet.py` verifies `0` issues |
+
+### 3-Layer Universal Source-to-Note Engine
+
+To absorb **~95–100% of any source** (course `.md` with embedded images, PDF book, research paper, RFC, GitHub repo, or web article) across any subject without losing diagrams, tables, math, or live demos:
+
+| Layer | Script | What It Does |
+|---|---|---|
+| **Layer 1 · Ingestion** | [`engine/scripts/ingest_universal_source.py`](engine/scripts/ingest_universal_source.py) + [`extract_md_visuals.py`](engine/scripts/extract_md_visuals.py) | Plug-in adapters (`CourseMd`, `PdfBook`, `WebUrl`, `PlainText`) that output one canonical `UniversalSourceBundle` (`concept_inventory`, perceptual-hash deduplicated `visual_inventory` + contact sheet, `code_demo_inventory`, `table_data_inventory`) |
+| **Layer 2 · Builder** | [`engine/scripts/universal_note_builder.py`](engine/scripts/universal_note_builder.py) | Composable block-based 9-Section `.docx` builder supporting **unlimited** `diagram`, `prose`, `table`, `code`, `callout`, `math`, and `steps` blocks inside every section |
+| **Layer 3 · Auditor** | [`engine/scripts/audit_source_completeness.py`](engine/scripts/audit_source_completeness.py) | 4-Dimension Completeness Auditor checking Concept Coverage %, Visual Coverage, Code/Table Coverage, `[Source: ...]` provenance tags, and zero leaked markdown |
 
 The agent may also use web research; the pages it relies on are saved in the same table.
 
 ## Repository layout
 
+> **Single `README.md` Policy:** Strictly one `README.md` exists at the repository root; subfolder guides are named after their topic (e.g., `MULTI_AGENT_GUIDE.md`, `PRO_C4_GUIDE.md`, `SCRIPTS_CATALOG.md`).
+
 ```
 AI-Age-Notebook/
+├── README.md            Single root project overview
 ├── AGENTS.md            Instructions for every AI agent
 ├── CLAUDE.md            Points Claude Code to AGENTS.md
-├── multi_agent/         Optional 6-agent specialist pipeline (config.json, agents/01–06, schemas/)
+├── multi_agent/         Optional 6-agent specialist pipeline (MULTI_AGENT_GUIDE.md, config.json, agents/01–06, schemas/)
 ├── rules/               Rules for every agent
 ├── chat/                Chat log only
 ├── engine/
-│   ├── scripts/         Note, diagram, slide, publishing and watcher scripts
+│   ├── scripts/         Universal 3-layer engine, note/diagram/slide/publishing, audit & watcher scripts
 │   ├── subjects/        One settings file per subject
-│   └── diagram_style/   Diagram style guide and icons
-├── topics/
-│   ├── system-design/       cloud-first Master Sheet index (no local .docx)
-│   │   ├── 0.FUNDAMENTALS/  Networking, APIs, databases, security, modelling and more
-│   │   ├── 1.LLD/           Design patterns
-│   │   └── 2.HLD/           Distributed systems, traffic, storage, messaging, case studies
-│   ├── artificial-intelligence/
-│   └── science-of-coding/
-├── Ingestion/           The drop-off folder for random files
-├── architecture/        Architecture documents and pictures
-├── documentation/       How it works, courses and books, scripts
-└── Archived/            Older Markdown notes and projects
+│   └── diagram_style/   Pro C4-Plus style guide (PRO_C4_GUIDE.md) and icons
+├── Ingestion/           Drop-off folder for random files
+├── architecture/        Architecture documents and auto-refreshed diagrams
+├── documentation/       Gold standards, how it works, courses/books guide, reference catalog
+└── Archived/            Archived topics/ folder, legacy Markdown notes, and older projects
 ```
 
-Each subject tracks its topics in a **cloud-first Master Index Google Sheet** (local `.docx` mirror retired per user request). So far there is one: [System Design — Master Outline & Document Directory (Google Sheet)](https://docs.google.com/spreadsheets/d/1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0/edit).
+Each subject tracks its topics in a **cloud-first Master Index Google Sheet** ([System Design — Master Outline & Document Directory](https://docs.google.com/spreadsheets/d/1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0/edit)):
+- **Outline Tabs (`1. Fundamentals`, `2. HLD`, `4. Projects` — `A:O`):** Direct **`/present`** Slides links (`Col D`), `Related Source` (`Col E`), live `Source Coverage %` (`Col F`), dropdowns on `G/H/J/K`, and 1-click **`Online Resources`** jump links (`Col O`).
+- **`Note Sources` Tab (`A:J` + `L4:R19` Summary):** Tracks multi-reference provenance per note with a 4-option **`Source Type`** dropdown (`Course / PDF / URL / Agent Research`), native clickable links (`Col F`), Note Share % (`Col H`), and real **Concept Coverage %** (`Col J`).
+- **`GitHub Repos` & `Online Resources` Tabs:** **`1,864`** star-sorted System Design GitHub repositories across 7 groups (`GitHub Repos`) plus a per-topic 1-click resource hub (`Online Resources`).
+- **Permanent Sheet Health Gate:** Every Sheet edit is verified via `gdrive readonly export` + [`engine/scripts/audit_master_sheet.py`](engine/scripts/audit_master_sheet.py) (`0` issues).
 
 Current finalized standards:
-- **Notes:** 9-Section Story Format with **Inverted Pyramid Intro + `TEEL` body paragraphs**, **Diagram-First** layout (`Pro C4-Plus` 4K PNGs at `9.7 in`), newline **Bold Indigo `#302E82`** ordering markers, **Blue `#1D4ED8`** inline definitions, strict **1-term-per-row** `Pattern → Protocol → Style → Tool` glossaries, yellow-highlighted (`#FEF08A`) inline **`[Source: ...]`** provenance tags, runnable Section 5 code/CLI, and a **Cold-Read Fresher Audit** → [`documentation/note-gold-standard.md`](documentation/note-gold-standard.md)
+- **Notes:** Composable 9-Section Story Format with **Inverted Pyramid Intro + `TEEL` body paragraphs**, **Diagram-First** layout with **unlimited per-section 4K Pro C4-Plus diagrams** (including adapted source visuals), **95–100% concept capture** from user-provided sources, newline **Bold Indigo `#302E82`** ordering markers, **Blue `#1D4ED8`** inline definitions, strict **1-term-per-row** `Pattern → Protocol → Style → Tool` glossaries, yellow-highlighted (`#FEF08A`) inline **`[Source: ...]`** provenance tags, runnable Section 5 code/CLI, and a **Cold-Read Fresher Audit** → [`documentation/note-gold-standard.md`](documentation/note-gold-standard.md)
 - **Slides:** ONE **Zero-GIF Master Storyboard Deck** per note (`universal_opener.py`, Slides 3–13 labeled **`Example for Request–Response Communication Pattern`**, flagship **82-slide `Science of Backend Engineering` deck** showcasing all **8 Communication Patterns × 6 moving-packet steps**, direct **`/present`** links in Column `D`, cloud-only zero local `.pptx`) → [`documentation/slide-gold-standard.md`](documentation/slide-gold-standard.md)
 
 The same layout as a picture:
@@ -162,9 +173,7 @@ How courses and books are read: [documentation/courses-and-books.md](documentati
 | Course | Google Drive link |
 | Random (paper, article, image, audio) | A link, or a file in [`Ingestion/Random/`](Ingestion/Random/) |
 
-Files dropped in `Ingestion/Random/` stay on the computer and are never committed.
-
-Links are kept on the **`Source Links`** tab of the [Master Index Google Sheet](https://docs.google.com/spreadsheets/d/1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0/edit), and curated community/GitHub links live on the **`External Resources`** tab.
+Links and provenance live across the **`Source Links`**, **`Note Sources`**, **`GitHub Repos`** (`1,864` repos), **`Online Resources`**, and **`External Resources`** tabs of the [Master Index Google Sheet](https://docs.google.com/spreadsheets/d/1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0/edit).
 
 ## Scripts
 
@@ -214,7 +223,7 @@ You need Git, Python 3 and Windows for the watchers. The diagram scripts also ne
 
 ## Archive
 
-[`Archived/`](Archived/) keeps the earlier Markdown notes. It also holds the former [Database Management System](Archived/Database-Management-System/Database_Management_System.md) project, with its commit history.
+[`Archived/`](Archived/) keeps the archived `topics/` folder, earlier Markdown notes, and the former [Database Management System](Archived/Database-Management-System/Database_Management_System.md) project, with full commit history.
 
 ## Copyright
 

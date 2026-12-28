@@ -5353,3 +5353,6 @@ This file records the chronological session log of all user requests, architectu
 
 ... [truncated for diff preview]
 ... [truncated for diff preview]
+
+- **2026-12-28 — Updated Root `README.md` with Latest Architecture, 3-Layer Universal Engine, Master Sheet Tabs & Layout (Single-Agent Mode, Antigravity):**
+  - Updated `README.md` with the 3-Layer Universal Source-to-Note Engine (`ingest_universal_source.py` + `extract_md_visuals.py` → `universal_note_builder.py` → `audit_source_completeness.py`), unlimited per-section adapted 4K diagrams, `95–100%` concept capture, Master Sheet tabs (`Note Sources`, `GitHub Repos` 1,864 repos, `Online Resources` + `Col O` jump links, `audit_master_sheet.py`), `Archived/topics/` tree, and Single `README.md` Policy (zero internal rule numbers exposed per Rule 10).
