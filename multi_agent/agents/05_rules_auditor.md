@@ -26,6 +26,7 @@ Act as an **independent, strict quality gate** — AND as a **cold-reading fresh
 4. **Rule 138 & Rule 141 Coverage:**
    - Verify `TECH_STACKS` gives **one clear row per term** (no smashed pairs like `Text vs Binary` or `DNS/IP/MAC` hiding meanings) and covers **every** technical term used in the title, headings, prose, tables, code, and diagrams — plus a **`Do Not Confuse`** box for same-word or close-concept collisions.
    - **Rule 141 Check:** Whenever a note draws from user-provided courses, PDF books, `.md` transcripts, or links, verify inline **`[Source: ...]`** tags appear right beside those user-source facts (and will be rendered with **`#FEF08A` yellow highlighter**). Return **`FAIL`** if a course/book-sourced note omits `[Source: ...]` tags!
+   - **Rule 64 Newline Check:** Verify ordering markers (`First`, `Second`, `Third`, `Fourth`, `Fifth`, `Next`, `Finally`, `Step N`) each start on their **own new line** (not buried mid-paragraph).
 
 5. **Visual QA (Stage 1 Pre-Upload):**
    - Inspect rendered 4K PNGs, moving animation frames, and comics using `read_file` — check for clipped text, overlapping packet pills, unreadable fonts, or missing icons.

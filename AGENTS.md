@@ -117,6 +117,7 @@ Before writing a note, look up the topic on the `Source Links` tab and read the 
 - **1-term-per-row Rule 138:** Split smashed pairs (`MAC` and `ARP`, `Proxy` and `Host`); expand every acronym (`XML`, `curl`, `RTT`, `ISP`, `LAN`, `CLI`, `L4`, `RFC`, etc.) and explain every term on first use.
 - **Exact `N`-counts & Real Section 5 Code:** Match every promised count (`3 Things` = 3; `8 properties` = 8 rows), and write **real runnable code / CLI commands** (never a static dict restating a table).
 - **Mandatory Cold-Read Fresher Audit (`05_rules_auditor.md`):** Read the full note cold as a 100% fresher — even **1** unexplained core term returns **`FAIL`** before Drive upload.
+- **Ordering Markers on New Lines (Rule 64, updated 2026-12-28):** Every `First`, `Second`, `Third`, `Fourth`, `Fifth`, `Next`, `Finally`, and `Step N` **MUST** start on its **own new line** in **Bold Indigo `#302E82`** (never buried mid-paragraph).
 - **Master Sheet `Slides Link` (Column `D`):** Sits immediately right of `Backend Pillar(s)` (Column `C`) and **always** uses direct **`/present`** slideshow URLs, never `/edit`.
 - **Known Loophole:** `watch_rules_gate.py check --type concept` still checks legacy 22-step Alex Xu rules; rely on `Agent 05` Cold-Read Audit for 9-Section notes and `watch_rules_gate.py check --type deck` for slides.
 
