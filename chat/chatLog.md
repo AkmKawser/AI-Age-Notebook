@@ -5353,21 +5353,3 @@ This file records the chronological session log of all user requests, architectu
 
 ... [truncated for diff preview]
 ... [truncated for diff preview]
-
-- **2026-12-28 — Added Rule 147 (Mandatory Illustrated Analogies & Proactive Concept-Enrichment Visuals) & Embedded Custom Russian Matryoshka Doll ↔ 7 OSI Layers Illustration in `0.2 OSI Model` (Single-Agent Mode, Antigravity):**
-  - Added **Rule 147** across `rules/universal_rules.md`, `AGENTS.md`, `documentation/note-gold-standard.md`, `multi_agent/agents/` (`03_content_writer.md`, `04_visual_deck_builder.md`, `05_rules_auditor.md`), and `engine/scripts/watch_rules_gate.py` (`REVIEWED_UP_TO = 147`): bans replacing real-world analogies with generic rectangular boxes; mandates custom editorial illustrations (`image-generator`) mapping the actual analogy object to technical layers/parts + proactive visual scanning across all sections.
-  - Generated & visually verified a custom 16:9 flat-vector **Russian Matryoshka Nesting Dolls ↔ 7 OSI Layers** illustration (`osi_matryoshka_nesting_dolls_1798475211496.jpg`, zero typos, color-matched to L1 Red → L7 Teal), replaced the old 4-box analogy placeholder in Section 2 of `0.2 OSI Model`, rebuilt `.docx`, and updated Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` **in-place**.
-
-- **2026-12-28 — Updated Rule 147: Made Nano Banana (`image-generator`) Strictly Mandatory for All Analogy Illustrations (Single-Agent Mode, Antigravity):**
-  - Tightened **Rule 147** across `rules/universal_rules.md`, `AGENTS.md`, `documentation/note-gold-standard.md`, and `multi_agent/agents/` (`03_content_writer.md`, `04_visual_deck_builder.md`, `05_rules_auditor.md`): every real-world analogy in Section 2 **MUST** be illustrated using **Nano Banana (`image-generator`)** (never generic boxes or fallback SVGs; Agent 05 returns `FAIL` otherwise).
-
-- **2026-12-28 — Added Rule 148 (Mandatory `How to Read Figure N:` Walkthrough Below Every Image) & Added Walkthroughs to All 8 Figures in `0.2 OSI Model` (Single-Agent Mode, Antigravity):**
-  - Added **Rule 148** across `rules/universal_rules.md`, `AGENTS.md`, `documentation/note-gold-standard.md`, `multi_agent/agents/` (`03_content_writer.md`, `05_rules_auditor.md`), and `engine/scripts/watch_rules_gate.py` (`REVIEWED_UP_TO = 148`): bans orphan pictures; every diagram/source figure/Nano Banana illustration MUST be immediately followed by a plain-English **`How to Read Figure N:`** walkthrough explaining its boxes, colors, arrows, and key takeaway.
-  - Added direct **`How to Read Figure 1–8:`** walkthroughs immediately below all **8 embedded figures** in `0.2 OSI Model`, rebuilt `.docx`, and updated Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` **in-place**.
-
-## 2026-12-28 22:45 — Rule 138 Upgrade (`Pattern -> Protocol -> Style -> Tool` 4-Step Visual Ladder + 4-Row Table) & `0.2 OSI Model` In-Place Update
-- **User Request:** Flagged dense wall-of-text `Pattern -> Protocol -> Style -> Tool Ladder:` paragraph in `0.2 OSI Model` as unreadable; approved **(Recommended) Clean 4-Row Table + 4-Step Visual Zoom-In Diagram** in **Single-Agent Mode** (Rule 139).
-- **Actions Completed:**
-  1. Rendered 4K lossless Pro C4-Plus visual diagram `bp02_pattern_ladder.png` (`3903x2273px`) showing the 4-tier `ABSTRACT -> CONCRETE` Zoom-In Ladder (`Level 1: Pattern` -> `Level 2: Protocols` -> `Level 3: Style` -> `Level 4: Tools`) and visually verified zero clipping/overlap.
-  2. Replaced the dense `rule138` callout paragraph in `0.2 OSI Model` with `Figure 3` (`bp02_pattern_ladder.png`) + Rule 148 `How to Read Figure 3:` walkthrough + Clean 4-Row Table (`Level | Plain-English Question | In the OSI Model | Concrete Example`), renumbered all figures cleanly (`Figure 1..9`), rebuilt `.docx` (`2,877 KB`), and updated Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` **in-place**.
-  3. Permanently upgraded **Rule 138** across `rules/universal_rules.md`, `AGENTS.md`, `documentation/note-gold-standard.md`, `multi_agent/agents/03_content_writer.md`, and `multi_agent/agents/05_rules_auditor.md` to forbid wall-of-text ladders and mandate the 4K Zoom-In Diagram + 4-Row Table across all future notes.
