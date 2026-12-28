@@ -5649,3 +5649,12 @@ This file records the chronological session log of all user requests, architectu
 - Created permanent Drive-API-backed auditor `engine/scripts/audit_master_sheet.py` (bypasses `300/min` Sheets read quota; checks formula errors, missing dropdowns on `F/G/I/J`, stray dropdowns on `B/D/E/K:M`, retired `Overview` dropdown option, `/present` Slides links, `Dashboard` reconciliation, and `_SearchIndex` freshness).
 - Fixed all 5 live Sheet issues: removed retired `Overview` from `Note Type` dropdowns on `1. Fundamentals` & `2. HLD`, added all 4 standard dropdowns to `4. Projects` (`F2:J50`), rebuilt `_SearchIndex` (`321` live topics, `0` stale `Standards Sync` rows), and expanded `Dashboard` Quick Search formulas from row `314` → **`500`**.
 - Wired `audit_master_sheet.py` + `PASTE_DATA_VALIDATION` rule permanently into `multi_agent/agents/06_cloud_publisher.md` and `AGENTS.md`.
+
+---
+
+## Implemented Option B: `Note Sources` Tab + Live `Source Coverage %` Column (`Col F`)
+
+- **Timestamp**: 2026-12-28
+- Created normalized **`Note Sources`** tab (`sheetId: 1822248475`, columns `A:H`: `Tab | Note Title | Ref # | Source Name | Source URL | Section / Chapter | Coverage % | What Was Used`) and seeded **`26` clickable rows** (`Ref 1` + `Ref 2`) for all **13 Backend Protocols (`0.1`–`0.13`)**.
+- Inserted **`Source Coverage %`** column (**Column `F`**, `180 px`, zero dropdowns) directly right of `Related Source` (`Col E`) across `1. Fundamentals`, `2. HLD`, and `4. Projects` (`A:N`), wired with live `TEXTJOIN`/`FILTER` formulas on `1. Fundamentals!F17:F29` (`Ref 1: 85% · Ref 2: 15%`).
+- Updated `engine/scripts/audit_master_sheet.py`, `multi_agent/agents/06_cloud_publisher.md`, and `AGENTS.md` to shifted columns (`G/H/J/K` dropdowns; `B/D/E/F/L:N` no dropdowns).
