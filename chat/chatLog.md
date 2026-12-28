@@ -5353,3 +5353,7 @@ This file records the chronological session log of all user requests, architectu
 
 ... [truncated for diff preview]
 ... [truncated for diff preview]
+
+- **2026-12-28 — Added Rule 147 (Mandatory Illustrated Analogies & Proactive Concept-Enrichment Visuals) & Embedded Custom Russian Matryoshka Doll ↔ 7 OSI Layers Illustration in `0.2 OSI Model` (Single-Agent Mode, Antigravity):**
+  - Added **Rule 147** across `rules/universal_rules.md`, `AGENTS.md`, `documentation/note-gold-standard.md`, `multi_agent/agents/` (`03_content_writer.md`, `04_visual_deck_builder.md`, `05_rules_auditor.md`), and `engine/scripts/watch_rules_gate.py` (`REVIEWED_UP_TO = 147`): bans replacing real-world analogies with generic rectangular boxes; mandates custom editorial illustrations (`image-generator`) mapping the actual analogy object to technical layers/parts + proactive visual scanning across all sections.
+  - Generated & visually verified a custom 16:9 flat-vector **Russian Matryoshka Nesting Dolls ↔ 7 OSI Layers** illustration (`osi_matryoshka_nesting_dolls_1798475211496.jpg`, zero typos, color-matched to L1 Red → L7 Teal), replaced the old 4-box analogy placeholder in Section 2 of `0.2 OSI Model`, rebuilt `.docx`, and updated Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` **in-place**.
