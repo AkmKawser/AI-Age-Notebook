@@ -9,8 +9,9 @@ import threading
 import tkinter as tk
 from pathlib import Path
 
-SCRIPTS_DIR = Path(__file__).resolve().parent
-REPO_ROOT = SCRIPTS_DIR.parent.parent
+GUI_DIR = Path(__file__).resolve().parent
+REPO_ROOT = GUI_DIR.parent
+SCRIPTS_DIR = REPO_ROOT / "engine" / "scripts"
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 WATCHERS: list[tuple[str, str, str]] = [
