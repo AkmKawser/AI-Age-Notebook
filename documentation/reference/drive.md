@@ -991,6 +991,10 @@ Slide decks for the note Backend Protocols. Revise the note as slides.
 | `0.13 WebRTC (Peer-to-Peer, STUN, TURN, ICE & SDP) — Master Storyboard.gslides` | Slide deck: WebRTC (Peer-to-Peer, STUN, TURN, ICE & SDP) — Master Storyboard | Revise one section |
 | `0.2 OSI Model (Backend Engineer's View of the 7 Layers) — Master Storyboard.gslides` | Slide deck: OSI Model (Backend Engineer's View of the 7 Layers) — Master Storyboard | Revise one section |
 | `0.3 Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation) — Master Storyboard.gslides` | Slide deck: Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation) — Master Storyboard | Revise one section |
+| `0.4 UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases) — Master Storyboard.gslides` | Slide deck: UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases) — Master Storyboard | Revise one section |
+| `0.5 TCP (3-Way Handshake, Segments, Flow & Congestion Control) — Master Storyboard.gslides` | Slide deck: TCP (3-Way Handshake, Segments, Flow & Congestion Control) — Master Storyboard | Revise one section |
+| `0.6 TLS (Transport Layer Security — Handshake, Keys & 0-RTT) — Master Storyboard.gslides` | Slide deck: TLS (Transport Layer Security — Handshake, Keys & 0-RTT) — Master Storyboard | Revise one section |
+| `0.7 HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking) — Master Storyboard.gslides` | Slide deck: HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking) — Master Storyboard | Revise one section |
 
 ## `The Notebook/2. HLD/`
 
