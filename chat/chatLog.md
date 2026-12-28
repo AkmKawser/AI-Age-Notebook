@@ -5438,3 +5438,10 @@ This file records the chronological session log of all user requests, architectu
 - **Updated:**
   - `rules/universal_rules.md` — added **`### Rule 151`** covering: 8-Section Order (`Interview Q&A` retired, `7. Trade-offs` kept, `8. References`), Mandatory Topic Sentence at Line 1 of Sec 1 (even in `SOURCE_ONLY`), `11.5 pt` body / `1.28` spacing / `10 pt` tables & code / `21 pt` title, Option A color-coded `20 pt` centered native `Heading 2` banners, `960 px × 4` Large-Font `100%` Zoom 4K diagrams (plus `SOURCE_ONLY` PNG pixel audit), and Teal `P:W` Source Switcher + Frozen Row 1 / Cols A & B.
   - Synced `AGENTS.md`, `documentation/note-gold-standard.md`, and `engine/scripts/watch_rules_gate.py` (`REVIEWED_UP_TO = 151`).
+
+## 2026-12-29 04:45 — Restored Rule 37 Explanatory Signal Phrases (`CONNECTOR_RE` Auto-Bold Teal `#0F766E`) & Applied to `0.2 OSI Model`
+- **User Catch:** Noticed explanatory phrases (`That is,`, `For example,`, `In other words,`, etc.) were missing because **Rule 37** wasn't carried into the 8-Section pipeline and `universal_note_builder.py` only highlighted ordering markers (`SEQ_RE`).
+- **Fixes Applied (Single-Agent Mode):**
+  1. Added **`CONNECTOR_RE`** to `engine/scripts/universal_note_builder.py` auto-styling **16 explanatory signal phrases** in **Bold Teal `#0F766E`** (distinct from Indigo `#302E82` ordering markers, Blue `#1D4ED8` inline definitions & Yellow `#FEF08A` `[Source: ...]` tags).
+  2. Carried **Rule 37** into `documentation/note-gold-standard.md`, `AGENTS.md`, `multi_agent/agents/03_content_writer.md`, and `05_rules_auditor.md` (`≥ 10` per full note).
+  3. Wove **13 natural Rule 37 phrases** across Sections 1–7 of `0.2 OSI Model` (`18` total Bold-Teal hits across `15` distinct phrases, 100% pure `SOURCE_ONLY`), rebuilt `.docx` (`3,517 KB`), and updated Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` **in-place**.
