@@ -5674,3 +5674,9 @@ This file records the chronological session log of all user requests, architectu
 
 - **2026-12-28 — Removed `.gitignore` and pushed all files to GitHub (`origin/main`) (Single-Agent Mode, Antigravity):**
   - Per user's explicit request and confirmation (including public-repo awareness for `.agents_live/`, `Ingestion/Random/*`, `__pycache__/`, and `engine/state/*.lock`), deleted `.gitignore`, staged all previously ignored/untracked files, committed, and pushed to `origin/main`.
+
+- **2026-12-28 — `Note Sources` Real `.txt` Transcript Coverage % in `Col I` & `P4:P19` (Single-Agent Mode, Antigravity):**
+  - Clarified `Col G` (`Note Share %`, e.g. `85%` Hussein + `15%` RFC = `100%`) vs. `Col I` (`Course % (.txt Used)` — real measured % of each Hussein Nasser `.txt` transcript captured in Notes `0.1–0.13`).
+  - Audited all 13 `.txt` transcripts (`01_Protocols Intro.txt`–`14_WebRTC.txt`) directly against rebuilt `.docx` notes (`0.1–0.13`): `0.1=95%`, `0.2=85%`, `0.3=80%`, `0.4=85%`, `0.5=81%`, `0.6=82%`, `0.7=84%`, `0.8=97%` *(Italian auto-transcript)*, `0.9=84%`, `0.10=79%`, `0.11=85%`, `0.12=79%`, `0.13=72%` (**avg `83.7%`**).
+  - Updated `Note Sources!I4:I30`, `P4:P19` (`Avg .txt Used %`), `G2`, `K2`, `K3`, and added per-row cell notes listing core term counts and top gaps; set RFC/Paper/Docs rows (`I6, I8, ... I30`) to `—`.
+  - Verified via `gdrive readonly export` + `audit_master_sheet.py`: **`SHEET AUDIT PASS: 0 issues found across all checks.`**
