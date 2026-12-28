@@ -163,6 +163,11 @@ Before writing a note, look up the topic on the `Source Links` tab and read the 
 - Whenever a note teaches a real-world analogy (e.g., Russian Matryoshka dolls, postal envelopes, airport security, kitchen tickets), **NEVER** replace it with generic boxes — you **MUST use Nano Banana (`image-generator`)** to generate a custom editorial illustration showing the actual analogy object mapped directly to the technical layers/parts.
 - Proactively scan every section for concepts that become clearer with an illustration or diagram; **Agent 05** checks that analogy visuals genuinely illustrate the metaphor.
 
+## Rule 148 — Mandatory `How to Read Figure N:` Walkthrough Below Every Image (Mandatory, added 2026-12-28)
+
+- Never drop an image or diagram without explaining it! Directly below **every** diagram, source figure, or Nano Banana illustration, include a crisp **`How to Read Figure N:`** plain-English walkthrough explaining what its boxes, colors, arrows, and flow mean for a beginner.
+- **Agent 05** returns **`FAIL`** if any embedded figure lacks a direct walkthrough immediately beneath it.
+
 ## Single `README.md` Policy (Rule 10 — Mandatory Across All Projects)
 
 - There MUST be **exactly ONE `README.md`** in the entire repository — at the repository root (`README.md`).
