@@ -6,6 +6,8 @@ A personal study notebook for **System Design**, **Artificial Intelligence** and
 
 ## Multi-Agent Pipeline (`multi_agent/`)
 
+![AI-Age Notebook — 6-Agent Multi-Agent Architecture](architecture/architecture%20image/multi_agent_architecture.png)
+
 ```mermaid
 flowchart TB
     USER(["You (User Request + Source Folder)"])
@@ -35,12 +37,12 @@ See [`multi_agent/README.md`](multi_agent/README.md), [`multi_agent/config.json`
 
 | # | Sub-Agent | Assigned Model | Write | Web | Assigned Tasks |
 |---|---|---|---|---|---|
-| **01** | **Orchestrator** (`01_orchestrator.md`) | `inherit` | Yes | No | HITL gate (Rule 139), reads `sheet_memory.md`, routes stages `02 → 06`, manages audit retries (`max 2`), announces & reports |
-| **02** | **Research & Source** (`02_research_source.md`) | `inherit` | No | Yes | Stream-extracts course transcripts & PDFs, verifies official RFCs/docs, builds `source_tag` (Rule 141) & **Prerequisite / Concept-Placement Plan** |
-| **03** | **Content Writer** (`03_content_writer.md`) | **`Gemini Neon (High)`** | Yes | No | Writes **Inverted Pyramid Intro + `TEEL`** 9-Section notes, Blue `#1D4ED8` inline defs, newline Rule 64 markers, 1-term-per-row Rule 138 glossaries, Rule 141 `[Source: ...]` tags, and runnable Section 5 code/CLI |
-| **04** | **Visual & Deck Builder** (`04_visual_deck_builder.md`) | **`Gemini Neon (High)`** | Yes | No | Renders 4K `5×` Retina Pro C4-Plus PNGs (`9.7 in`), 8 moving wire frames, 4-panel comics, **Diagram-First** `.docx` (with `#FEF08A` yellow highlights & real `*italic*`), and `30-Slide` Zero-GIF `.pptx` decks |
-| **05** | **Rules Gate & Clarity Auditor** (`05_rules_auditor.md`) | **`Gemini Neon (High)`** | No | No | Runs `watch_rules_gate.py`, strict **Cold-Read Fresher Audit**, **Inverted Pyramid / `TEEL` & no-forward-reference check**, Rule 138/140/141/64 verification, markdown leak check & visual PNG QA |
-| **06** | **Cloud Publisher & Sheet Manager** (`06_cloud_publisher.md`) | `inherit` | Yes | No | Owns 100% of bare PowerShell `gdrive`/`gsheets`: in-place updates, `403` backoff, `PASTE_FORMAT`, `28 px` rows, `/present` Slides links in Col `D`, PNG visual Sheet QA, `0` local `.pptx`, `.trash` quarantine (Rules 135/136) & `Dashboard` reconciliation |
+| **01** | **Orchestrator** (`01_orchestrator.md`) | `inherit` | Yes | No | Asks user to pick Single-Agent vs. Multi-Agent mode before every task, reads `sheet_memory.md`, routes stages `02 → 06`, manages audit retries (`max 2`), announces & reports |
+| **02** | **Research & Source** (`02_research_source.md`) | `inherit` | No | Yes | Stream-extracts course transcripts & PDFs, verifies official RFCs/docs, supplies exact `source_tag` labels & builds a **Prerequisite / Concept-Placement Plan** |
+| **03** | **Content Writer** (`03_content_writer.md`) | **`Gemini Neon (High)`** | Yes | No | Writes **Inverted Pyramid Intro + `TEEL`** 9-Section notes, Blue `#1D4ED8` inline definitions, newline ordering markers, 1-term-per-row glossaries, yellow-highlighted `[Source: ...]` tags, and runnable Section 5 code/CLI |
+| **04** | **Visual & Deck Builder** (`04_visual_deck_builder.md`) | **`Gemini Neon (High)`** | Yes | No | Renders 4K `5×` Retina Pro C4-Plus PNGs (`9.7 in`), moving wire-animation frames, 4-panel comics, **Diagram-First** `.docx` (with `#FEF08A` yellow source highlights & real italics), and **Zero-GIF Master Storyboard `.pptx` decks (`30–82+` slides)** |
+| **05** | **Rules Gate & Clarity Auditor** (`05_rules_auditor.md`) | **`Gemini Neon (High)`** | No | No | Runs `watch_rules_gate.py`, strict **Cold-Read Fresher Audit**, **Inverted Pyramid / `TEEL` & no-forward-reference check**, glossary/source/newline verification, markdown leak check & visual PNG QA |
+| **06** | **Cloud Publisher & Sheet Manager** (`06_cloud_publisher.md`) | `inherit` | Yes | No | Owns 100% of bare PowerShell `gdrive`/`gsheets`: in-place updates, `403` backoff, `PASTE_FORMAT`, `28 px` rows, direct `/present` Slides links in Column `D`, PNG visual Sheet QA, `0` local `.pptx`, `.trash` quarantine & `Dashboard` reconciliation |
 
 ## Dual-Mode Workflow (`main`)
 
@@ -83,12 +85,13 @@ The System Design track also aims to turn a project idea, or a system already bu
 
 | Step | What happens |
 |---|---|
-| 1. Give a source | A Google Drive link for a book or course; a link or a file for anything else |
-| 2. Ask first | The agent asks which subject and topic the source belongs to, and waits |
-| 3. Save the link | It goes into the Source Links tab of the outline, so it is never asked for twice. `add_source_link.py` can add it without an agent |
-| 4. Read and write | The agent reads the source, then writes the note and draws its diagrams |
-| 5. Pass the gate | The note must pass the rules check before it can be published |
-| 6. Publish | The note and its slides go to Google Drive, and the outline links to them |
+| 1. Choose mode | Before any task runs, pick **Single-Agent** (fast) or **Multi-Agent (`multi_agent/`)** (6-agent pipeline) |
+| 2. Give a source | A Google Drive link for a book or course; a link or a file for anything else |
+| 3. Ask first | The agent asks which subject and topic the source belongs to, and waits |
+| 4. Save the link | It goes into the Source Links tab of the outline, so it is never asked for twice. `add_source_link.py` can add it without an agent |
+| 5. Read and write | The agent maps prerequisites, reads the source, writes the note with yellow-highlighted `[Source: ...]` tags, and draws 4K diagrams |
+| 6. Pass the gates | Every note passes a **Cold-Read Fresher Audit** (and every slide deck passes the automated deck gate) before publishing |
+| 7. Publish | The note and deck update in-place on Google Drive (`0` local `.pptx`), and the Master Sheet links straight to `/present` |
 
 The agent may also use web research; the pages it relies on are saved in the same table.
 
@@ -98,6 +101,7 @@ The agent may also use web research; the pages it relies on are saved in the sam
 AI-Age-Notebook/
 ├── AGENTS.md            Instructions for every AI agent
 ├── CLAUDE.md            Points Claude Code to AGENTS.md
+├── multi_agent/         Optional 6-agent specialist pipeline (config.json, agents/01–06, schemas/)
 ├── rules/               Rules for every agent
 ├── chat/                Chat log only
 ├── engine/
@@ -120,8 +124,8 @@ AI-Age-Notebook/
 Each subject tracks its topics in a **cloud-first Master Index Google Sheet** (local `.docx` mirror retired per user request). So far there is one: [System Design — Master Outline & Document Directory (Google Sheet)](https://docs.google.com/spreadsheets/d/1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0/edit).
 
 Current finalized standards:
-- **Notes:** 9-Section Story Format + Pro C4-Plus diagrams → [`documentation/note-gold-standard.md`](documentation/note-gold-standard.md)
-- **Slides:** ONE Zero-GIF Master Storyboard Deck per note (`universal_opener.py`, cloud-only zero local `.pptx`) → [`documentation/slide-gold-standard.md`](documentation/slide-gold-standard.md)
+- **Notes:** 9-Section Story Format with **Inverted Pyramid Intro + `TEEL` body paragraphs**, **Diagram-First** layout (`Pro C4-Plus` 4K PNGs at `9.7 in`), newline **Bold Indigo `#302E82`** ordering markers, **Blue `#1D4ED8`** inline definitions, strict **1-term-per-row** `Pattern → Protocol → Style → Tool` glossaries, yellow-highlighted (`#FEF08A`) inline **`[Source: ...]`** provenance tags, runnable Section 5 code/CLI, and a **Cold-Read Fresher Audit** → [`documentation/note-gold-standard.md`](documentation/note-gold-standard.md)
+- **Slides:** ONE **Zero-GIF Master Storyboard Deck** per note (`universal_opener.py`, Slides 3–13 labeled **`Example for Request–Response Communication Pattern`**, flagship **82-slide `Science of Backend Engineering` deck** showcasing all **8 Communication Patterns × 6 moving-packet steps**, direct **`/present`** links in Column `D`, cloud-only zero local `.pptx`) → [`documentation/slide-gold-standard.md`](documentation/slide-gold-standard.md)
 
 The same layout as a picture:
 
@@ -144,7 +148,7 @@ No note is published without the rules gate. Read every rules file, then run:
 python engine/scripts/watch_rules_gate.py check NOTE.docx --type concept
 ```
 
-The other types are `catalog`, `case-study`, `project`, `overview`, `step` and `deck`. Publish only the file that passed.
+The other types are `catalog`, `case-study`, `project`, `step` and `deck`. Publish only the file that passed. *(No `Overview` notes are created.)*
 
 ## Sources and ingestion
 
@@ -170,7 +174,7 @@ Most scripts build one particular note or slide deck; a smaller core is reused. 
 
 ## Watchers and sync
 
-On Windows, one command starts all eight background watchers:
+On Windows, one command starts all ten background watchers:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File engine\scripts\start_watchers.ps1
