@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1616 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1617 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -213,6 +213,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `draw_move_rest_decide_map.py` | Draws the one-page "Move, Rest, Decide" map: one request's path on top, the three jobs and their tools below. | Run or imported by the note tools |
 | `extract_chapters.py` | scripts/extract_chapters.py Parses and generates comprehensive markdown files for all 40 chapters of 'UML Diagramming: A Case Study Approach' by Dr. Suriya Sundaramoorthy. | Run to take text or pictures out of a source |
 | `extract_highres_book_images.py` | extract_highres_book_images.py | Run to take text or pictures out of a source |
+| `extract_md_visuals.py` | Universal Source Visual Extractor & Key-Frame Deduplicator (Rules 129, 142, 143). | Run to take text or pictures out of a source |
 | `extract_source_text.py` | Keep a small text copy of a course or book, so its big originals can stay online. | Run to take text or pictures out of a source |
 | `finish_folder_rename.ps1` | Renames the local folder System-Design to AI-Age-Notebook. Run it once, after quitting the Claude app, | Run in PowerShell |
 | `generate_chapter_markdowns.py` | scripts/generate_chapter_markdowns.py Generates individual Markdown (.md) files for all 40 chapters of 'UML Diagramming: A Case Study Approach' by Dr. Suriya Sundaramoorthy. | Run to generate documents |
