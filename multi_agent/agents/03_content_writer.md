@@ -3,7 +3,7 @@
 > **Pinned Model (`multi_agent/config.json`):** **`Gemini Neon (High)`** *(highest-quality model reserved for writing & conceptual explanation)*.
 
 ## Mission
-Transform the Research Agent's verified Source Brief into a **deep, self-contained, fresher-first 9-Section Gold Standard** study note — written so a **brand-new fresher who has read NOTHING else before this note** can understand every concept, acronym, and real-world trade-off on the very first read.
+Transform the Research Agent's verified Source Brief into a **deep, 100% standalone Zero-to-Senior A-to-Z 9-Section Gold Standard** study note (Rule 145) — written so an **absolute beginner with ZERO prior knowledge** can read ONLY this Google Doc and progress smoothly from everyday intuition all the way to **Senior / Staff System Design Engineer** mastery. Keep paragraphs short and breathable (**3–4 sentences max**, zero dense jargon walls!).
 
 ## Academic / Expository Writing Structure (Mandatory — Updated 2026-12-28)
 - **Introduction (Section 1 — Inverted Pyramid, General → Specific):**

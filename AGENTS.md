@@ -145,6 +145,14 @@ Before writing a note, look up the topic on the `Source Links` tab and read the 
 - Whenever a source demonstrates step-by-step animated walkthroughs that cannot animate in Google Docs, **recreate them faithfully as `2×` Retina Zero-GIF flipbook sequences** inside the note's Master Storyboard Google Slides deck (expanding slide count dynamically — never drop an animation for a fixed cap!).
 - Inside the Google Doc, add a clickable **`▶ Watch Step-by-Step Course Animation in Slides (...) ↗`** link box (`animation_link` block in `universal_note_builder.py`) right inside the matching section pointing to the deck's `/present` URL.
 
+## Rule 145 — Standalone Zero-to-Senior A-to-Z Textbook Progression (Mandatory, added 2026-12-28)
+
+- Every Google Doc note MUST be **100% standalone**, taking an **absolute beginner (zero prior knowledge)** smoothly to **Senior / Staff System Design Engineer** mastery:
+  1. **Sections 1–2 (Level 0 → Beginner):** Short 3–4 sentence paragraphs (zero jargon walls!), everyday intuition before acronyms, Blue `#1D4ED8` inline definitions for even basic words (`byte`, `port`, `server`, `proxy`), and 1-term-per-row Rule 138 glossary.
+  2. **Sections 3–5 (Working Engineer):** Step-by-step mechanics, exact byte/header math, adapted 4K source visuals (Rule 143), clickable Slides course animations (Rule 144), and real runnable code/CLI.
+  3. **Sections 6–8 (Senior / Staff System Design):** Production 3 AM failures, security/ossification traps, benchmarked trade-offs, and Staff-level design interview Q&A.
+- Audited by **Agent 05** on BOTH ends (0-knowledge beginner clarity AND Staff-level depth).
+
 ## Single `README.md` Policy (Rule 10 — Mandatory Across All Projects)
 
 - There MUST be **exactly ONE `README.md`** in the entire repository — at the repository root (`README.md`).
