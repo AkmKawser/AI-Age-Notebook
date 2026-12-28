@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-30 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+38 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -88,6 +88,29 @@ Guides about the project.
 | File | Purpose | Use case |
 |---|---|---|
 | `SCRIPTS.md` | Scripts | Find the script for a job |
+
+## `multi_agent/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `README.md` | Note: README | Read for this topic |
+| `config.json` | Data or settings: Config | Read by the script of the same area |
+
+## `multi_agent/agents/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `01_orchestrator.md` | Note: 01 orchestrator | Read for this topic |
+| `02_research_source.md` | Note: 02 research source | Read for this topic |
+| `03_content_writer.md` | Note: 03 content writer | Read for this topic |
+| `04_visual_deck_builder.md` | Note: 04 visual deck builder | Read for this topic |
+| `05_rules_auditor.md` | Note: 05 rules auditor | Read for this topic |
+
+## `multi_agent/schemas/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `handoff_contract.md` | Note: Handoff contract | Read for this topic |
 
 ## `rules/`
 
