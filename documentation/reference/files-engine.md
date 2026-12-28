@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1621 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1624 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -202,6 +202,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 
 | File | Purpose | Use case |
 |---|---|---|
+| `Watcher_Control.vbs` | File: Watcher Control | Kept with this topic |
 | `add_source_link.py` | Add a course, book or other source to the Source Links table of a subject's Master Index. | One-off change that adds something |
 | `alex_xu_diagrams.py` | Alex Xu (ByteByteGo) System Design Diagram Engine — Full Book Edition. | Run or imported by the note tools |
 | `alex_xu_patterns.py` | Composite diagram patterns in the Alex Xu book style, built on alex_xu_diagrams.py. | Run or imported by the note tools |
@@ -257,6 +258,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `watch_sheet_drive_sync.py` | Two-Way Sheet &lt;-> Drive Deletion Safety Watcher with Blocking GUI Approval (Rule 135). | Starts with start_watchers.ps1 and keeps running |
 | `watch_standards_sync.py` | Standards Sync Watcher (Sheet-First v2) — tracks which written notes match the latest standards. | Starts with start_watchers.ps1 and keeps running |
 | `watch_universal_rules.py` | Keep rules/universal_rules.md and chat/chatLog.md in sync with GitHub (Rule 61). | Starts with start_watchers.ps1 and keeps running |
+| `watcher_control_gui.py` | Lightweight Windows GUI Control Panel to view, start, and stop all 10 repository background watchers (zero external dependencies; uses built-in tkinter). | Run or imported by the note tools |
 
 ## `engine/scripts/__pycache__/`
 
@@ -303,6 +305,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `watch_sheet_drive_sync.cpython-314.pyc` | File: Watch sheet drive sync.cpython 314 | Kept with this topic |
 | `watch_standards_sync.cpython-314.pyc` | File: Watch standards sync.cpython 314 | Kept with this topic |
 | `watch_universal_rules.cpython-314.pyc` | File: Watch universal rules.cpython 314 | Kept with this topic |
+| `watcher_control_gui.cpython-314.pyc` | File: Watcher control gui.cpython 314 | Kept with this topic |
 
 ## `engine/scripts/architecture_diagrams/`
 
