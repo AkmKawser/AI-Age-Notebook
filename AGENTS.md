@@ -160,7 +160,7 @@ Before writing a note, look up the topic on the `Source Links` tab and read the 
 
 ## Rule 147 — Mandatory Illustrated Analogies & Proactive Concept-Enrichment Visuals (Mandatory, added 2026-12-28)
 
-- Whenever a note teaches a real-world analogy (e.g., Russian Matryoshka dolls, postal envelopes, airport security, kitchen tickets), **NEVER** replace it with generic boxes — generate or embed a **true custom illustration** (`image-generator` / vector art) showing the actual analogy object mapped directly to the technical layers/parts.
+- Whenever a note teaches a real-world analogy (e.g., Russian Matryoshka dolls, postal envelopes, airport security, kitchen tickets), **NEVER** replace it with generic boxes — you **MUST use Nano Banana (`image-generator`)** to generate a custom editorial illustration showing the actual analogy object mapped directly to the technical layers/parts.
 - Proactively scan every section for concepts that become clearer with an illustration or diagram; **Agent 05** checks that analogy visuals genuinely illustrate the metaphor.
 
 ## Single `README.md` Policy (Rule 10 — Mandatory Across All Projects)
