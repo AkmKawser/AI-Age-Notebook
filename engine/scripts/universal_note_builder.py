@@ -42,6 +42,12 @@ AMBER  = RGBColor(0x92, 0x40, 0x0E)
 RED    = RGBColor(0x99, 0x1B, 0x1B)
 
 SEQ_RE = re.compile(r"\b(Step \d+|First|Second|Third|Fourth|Fifth|Firstly|Secondly|Thirdly|Next|Finally)\b")
+CONNECTOR_RE = re.compile(
+    r"\b(For example|For instance|That is|In other words|By this I mean|Simply put|"
+    r"To put it simply|Specifically|As a result|Because of this|Therefore|In contrast|"
+    r"However|Notice that|This means|Think of it as)\b",
+    re.IGNORECASE,
+)
 DEF_RE = re.compile(r"(\([^()]{10,}\))")
 SRC_RE = re.compile(r"(\[Source:[^\]]+\])")
 ITALIC_RE = re.compile(r"(?<!\*)\*(?!\s)([^*\n]+?)(?<!\s)\*(?!\*)")
@@ -84,15 +90,26 @@ def _strip_md(text: str) -> str:
     return text.replace("**", "").replace("`", "")
 
 
+def _add_connectors(p, chunk, size, base_color, italic=False):
+    idx = 0
+    for m in CONNECTOR_RE.finditer(chunk):
+        if m.start() > idx:
+            r = p.add_run(chunk[idx:m.start()]); r.font.name = "Calibri"; r.font.size = Pt(size); r.font.color.rgb = base_color; r.font.italic = italic
+        cr = p.add_run(m.group(1)); cr.font.name = "Calibri"; cr.font.size = Pt(size); cr.font.bold = True; cr.font.color.rgb = TEAL; cr.font.italic = italic
+        idx = m.end()
+    if idx < len(chunk):
+        r = p.add_run(chunk[idx:]); r.font.name = "Calibri"; r.font.size = Pt(size); r.font.color.rgb = base_color; r.font.italic = italic
+
+
 def _add_seq(p, chunk, size, base_color, italic=False):
     idx = 0
     for m in SEQ_RE.finditer(chunk):
         if m.start() > idx:
-            r = p.add_run(chunk[idx:m.start()]); r.font.name = "Calibri"; r.font.size = Pt(size); r.font.color.rgb = base_color; r.font.italic = italic
+            _add_connectors(p, chunk[idx:m.start()], size, base_color, italic=italic)
         sr = p.add_run(m.group(1)); sr.font.name = "Calibri"; sr.font.size = Pt(size); sr.font.bold = True; sr.font.color.rgb = INDIGO; sr.font.italic = italic
         idx = m.end()
     if idx < len(chunk):
-        r = p.add_run(chunk[idx:]); r.font.name = "Calibri"; r.font.size = Pt(size); r.font.color.rgb = base_color; r.font.italic = italic
+        _add_connectors(p, chunk[idx:], size, base_color, italic=italic)
 
 
 def _add_italic_and_seq(p, chunk, size, base_color):
