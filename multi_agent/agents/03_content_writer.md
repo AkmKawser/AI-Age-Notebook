@@ -36,7 +36,7 @@ Transform the Research Agent's verified Source Brief into a **deep, 100% standal
    - If a heading or intro promises **`N` properties / `N` steps / `3 Things to Remember`**, deliver **exact count `N`** — never promise `3` and list `4`, or promise `8` and only put `6` rows in a table.
 
 4. **Section-by-Section Depth (Zero Stubs, Zero Recycling):**
-   - **Section 1 (Hook & Quick Takeaway):** Plain-English motivation + exact-count TL;DR. Zero unexplained buzzword dumps.
+   - **Section 1 (Hook & Quick Takeaway — Intro FIRST, Zero-Jargon `Figure 1`):** Open with **Plain-English Topic Sentence + Core Definition + Everyday Hook FIRST** (explaining basic numbering/concepts before any diagram!). Only then show a **beginner-readable `Figure 1`** — NEVER drop unexplained `L7`, `L5`, `QUIC`, `gRPC`, or `Linkerd` labels in `Figure 1`! Follow with exact-count TL;DR.
    - **Section 2 (Mental Model, Glossary & `Rule 138`):** Everyday analogy mapped step-by-step (Nano Banana illustration + `How to Read` walkthrough) + **`Pattern → Protocol → Style → Tool` 4-Step Zoom-In Visual Diagram + Clean 4-Row Table** (`Level | Plain-English Question | In This Topic | Concrete Example` — NEVER a dense wall-of-text paragraph!) + `Do Not Confuse` collision box + complete **1-term-per-row** `TECH_STACKS` table covering every term used in the note.
    - **Section 3 (Step-by-Step Buildup):** Walk through **each property/mechanism in detail** with concrete "what breaks without it → what happens when you add it" prose, NOT a recycled 5-row summary table.
    - **Section 4 (The Parts & How It Works Inside):** Deep internal mechanics — bytes, headers, frames, OS/kernel behavior, and `Pause & Guess` traps with complete reveals.

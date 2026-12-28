@@ -5372,3 +5372,12 @@ This file records the chronological session log of all user requests, architectu
   2. Rewrote all **13 diagram descriptions (`Figure 1..13`)** in the requested style: **`What Figure N Teaches:`** (1 crisp plain-English sentence) + 2–4 short newline lines with Bold Indigo ordering markers (`First,`, `Second,`, `Finally,`).
   3. Rebuilt `.docx` (`4,706 KB`) and updated Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` **in-place**.
   4. Permanently upgraded **Rule 148** across `rules/universal_rules.md`, `AGENTS.md`, `multi_agent/agents/03_content_writer.md`, and `multi_agent/agents/05_rules_auditor.md`.
+
+## 2026-12-28 23:16 — Section 1 Intro-First Exception & Zero-Jargon `Figure 1` Fix (`0.2 OSI Model` + Rule 145)
+- **User Catch:** Flagged that putting the jargon-heavy `L7 App -> L5 TLS/Linkerd -> L4 QUIC -> L3->L1` diagram at Line 1 of Section 1 introduced `L7` before explaining what a layer or `L7` even is.
+- **Root Cause:** Blindly applying `Diagram First` in Section 1 conflicted with Inverted Pyramid / Zero-to-Senior (Rule 145); Agent 05 audited prose text but did not audit text labels inside `Figure 1`.
+- **Actions Completed:**
+  1. Reordered **Section 1** of `0.2 OSI Model`: **Plain-English Topic Sentence + Core Definition (explaining `Layer 7 -> Layer 1` numbering!) → Cafe Phone Story → Zero-Jargon `Figure 1` (*One App, Any Physical Wire*) → `What Figure 1 Teaches:` → Hussein Nasser story → Hardware vs. Software → `TL;DR`**.
+  2. Relocated `02_osi_model_hook.png` (`L7 -> L1` technical stack) to **Section 2** right before the Rule 138 Glossary (where readers understand the layers). Verified **zero back-to-back diagrams** across all **13 figures**.
+  3. Rebuilt `.docx` (`4,706 KB`) and updated Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` **in-place**.
+  4. Permanently updated **Rule 145** & **Agent 05** across `rules/universal_rules.md`, `AGENTS.md`, `documentation/note-gold-standard.md`, `multi_agent/agents/03_content_writer.md`, and `multi_agent/agents/05_rules_auditor.md` to mandate Intro-First in Section 1 and audit `Figure 1` labels against preceding text.

@@ -1945,6 +1945,7 @@ _Dedicated standard for all animated Google Slides presentations across every su
 - **Why (User Mandate):** Every Google Doc study note must be 100% self-contained so an **absolute beginner with zero prior knowledge** can read **only that single document** and progress smoothly from **Level 0 (Total Beginner)** all the way to **Level 100 (Senior / Staff System Design Engineer)** without ever feeling lost or needing to Google a missing prerequisite.
 - **Mandatory 3-Stage Learning Arc Inside Every Note:**
   1. **Stage 1 — Absolute Beginner Foundation (Sections 1–2):**
+     - **Section 1 Opens With Plain-English Intro FIRST (Mandatory Exception to "Diagram First"):** Always open Section 1 with **Topic Sentence + Core Definition + Everyday Hook FIRST** — explaining basic concepts and numbering (e.g. `Layer 7 = app` down to `Layer 1 = wire`) **before** showing `Figure 1`! `Figure 1` must use **everyday beginner-readable labels** (NEVER drop unexplained `L7`, `L5`, `QUIC`, `gRPC`, or `Linkerd` inside `Figure 1` before the text teaches them!).
      - Short, breathing paragraphs (**3–4 sentences max**, never a 160-word jargon wall!).
      - Start from a **0-knowledge everyday mental model** before introducing a single protocol name or acronym.
      - Define **every** basic computer word (`server`, `wire`, `byte`, `port`, `IP`, `encrypt`, `proxy`) inline in **Blue `#1D4ED8`** parentheses `(like this)` on first use, followed by a complete 1-term-per-row Rule 138 glossary.
