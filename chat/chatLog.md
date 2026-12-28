@@ -5475,3 +5475,9 @@ This file records the chronological session log of all user requests, architectu
 - **Completed:**
   - Added **`topic_summary_card`** block type to `engine/scripts/universal_note_builder.py` (Top: Sky-Blue `#E0F2FE`, `13.0 pt` centered Topic Sentence · Middle divider border · Bottom: Soft-Indigo `#EEF2FF`, `11.8 pt` centered 4-line Full-Note Summary).
   - Updated `0.2 OSI Model` (`1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg`, `3,519 KB`) **in-place**.
+
+## 2026-12-29 05:04 — Closed Unexplained-Term Loophole (Full-Surface + Post-Edit Gate) & Cleaned `0.2 OSI Model` Top Card
+- **User Catch:** Caught unexplained `middleboxes` inside the newly added top `topic_summary_card` (root cause: post-audit edits/cards were not re-scanned by Agent 05!).
+- **Permanent System Fix:**
+  - Upgraded **Agent 05** (`multi_agent/agents/05_rules_auditor.md`) & **`AGENTS.md`** with the **Full-Surface + Post-Edit Cold-Read Gate** — every newly added/edited card, tagline, caption, `What Figure N Teaches:`, or SVG label MUST be re-scanned for unexplained domain terms before Drive upload.
+  - Rewrote `0.2 OSI Model`'s top `topic_summary_card` in **zero-jargon beginner English** (`middleboxes`, `HTTPS`, `proxies` all clearly explained on first appearance), rebuilt `.docx` (`3,519 KB`), and updated Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` **in-place**.
