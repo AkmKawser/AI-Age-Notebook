@@ -2,31 +2,9 @@
 
 > **Branch Role (Rule 139):** On `multi-agent`, work runs through the **5-agent specialist pipeline** in [`multi_agent/`](../multi_agent/) (Orchestrator · Research & Source · Content Writer · Visual & Deck Builder · Rules Gate & Clarity Auditor). It shares the exact same cloud Google Drive & Master Sheet outputs as `main` (Single-Agent Mode).
 
-## 0. Multi-Agent Pipeline (`multi-agent` branch)
+## 0. Multi-Agent Pipeline (`multi_agent/` on `main`)
 
-```mermaid
-flowchart TB
-    USER(["User Request + Source Folder"])
-    HITL{"Rule 139 HITL Gate:<br/>Single (main) or Multi-Agent?"}
-    ORCH["01 · Orchestrator & Cloud Publisher<br/>Checks sheet_memory · Routes stages · Uploads to Drive/Sheet"]
-    RES["02 · Research & Source Agent<br/>(read-only + web)<br/>Stream-extracts transcripts · Verifies RFCs & GitHub links"]
-    WRT["03 · Content Writer Agent<br/>9-Section Story · Blue #1D4ED8 · Rule 138 tables & Do Not Confuse"]
-    BLD["04 · Visual & Deck Builder Agent<br/>4K Pro C4-Plus (9.7 in) · 8 moving frames · 30-Slide Zero-GIF decks"]
-    QA["05 · Rules Gate & Clarity Auditor<br/>(read-only + checker)<br/>watch_rules_gate.py · Visual QA · Rule 138 coverage"]
-    CLOUD[("Google Drive + Master Sheet<br/>(1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0)")]
-    WATCH["Background Watchers<br/>watch_standards_sync v2 · watch_rules_gate<br/>watch_agent_activity · Apps Script .trash Guard"]
-
-    USER --> HITL
-    HITL -->|"Multi-Agent"| ORCH
-    ORCH --> RES
-    RES -->|"source_brief.json"| WRT
-    WRT -->|"notes / tech / anim specs"| BLD
-    BLD -->|"DOCX + temp PPTX + PNGs"| QA
-    QA -->|"PASS (STD hash)"| ORCH
-    QA -.->|"FAIL (fix list, max 2 retries)"| WRT
-    ORCH -->|"Upload Docs/Decks, delete local PPTX"| CLOUD
-    WATCH -.->|"Drift alerts & sync"| ORCH
-```
+![AI-Age Notebook — 5-Agent Multi-Agent Architecture](architecture%20image/multi_agent_architecture.png)
 
 ### Agent Separation of Duties
 

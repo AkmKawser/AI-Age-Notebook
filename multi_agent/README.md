@@ -11,25 +11,7 @@ Before writing any new note or section batch, the agent MUST ask the user:
 
 ## Architecture Diagram
 
-```mermaid
-flowchart TB
-    USER(["User Request + Source Folder"])
-    ORCH["1. Orchestrator Agent<br/>(HITL gate · sheet_memory · Drive/Sheet upload)"]
-    RES["2. Research & Source Agent<br/>(Stream-extract transcripts · RFCs · GitHub links)"]
-    WRT["3. Content Writer Agent<br/>(9-Section Story · Rule 138 tables · Do Not Confuse)"]
-    BLD["4. Visual & Deck Builder Agent<br/>(4K Pro C4-Plus 9.7 in · 8 moving frames · 30-Slide decks)"]
-    QA["5. Rules Gate & Clarity Auditor Agent<br/>(watch_rules_gate.py · Slide 15 Tech · visual QA)"]
-    CLOUD[("Google Drive + Master Sheet<br/>(Single Cloud Source of Truth)")]
-
-    USER --> ORCH
-    ORCH --> RES
-    RES -->|"Source Brief + Citations"| WRT
-    WRT -->|"Structured Note Spec"| BLD
-    BLD -->|"DOCX + temp PPTX + PNGs"| QA
-    QA -->|"GATE PASS (rules hash)"| ORCH
-    QA -.->|"GATE FAIL: exact fix list"| WRT
-    ORCH -->|"Upload & delete local PPTX"| CLOUD
-```
+![AI-Age Notebook — 5-Agent Multi-Agent Architecture](../architecture/architecture%20image/multi_agent_architecture.png)
 
 ## Agents Directory
 
