@@ -1869,5 +1869,5 @@ _Dedicated standard for all animated Google Slides presentations across every su
 
 - This repository lives on **one single branch (`main`)** containing **two selectable execution modes** (no branch switching needed; all final Docs, Slides & Master Sheet live in Google Drive):
   1. **Single-Agent Mode (default):** Current fast end-to-end single-agent workflow.
-  2. **Multi-Agent Mode (`multi_agent/`):** Dedicated 5-agent specialist system (Orchestrator, Research & Source, Content Writer, Visual & Deck Builder, Rules Gate & Clarity Auditor).
+  2. **Multi-Agent Mode (`multi_agent/`):** Dedicated 6-agent specialist system (Orchestrator, Research & Source, Content Writer, Visual & Deck Builder, Rules Gate & Clarity Auditor, Cloud Publisher & Sheet Manager).
 - **Mandatory HITL Prompt:** Before writing any new note or section batch, **ask the user to choose `Single-Agent` or `Multi-Agent (multi_agent/)`** and wait for their selection before proceeding.
