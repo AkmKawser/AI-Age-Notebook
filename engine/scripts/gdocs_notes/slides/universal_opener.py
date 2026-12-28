@@ -456,7 +456,7 @@ def build_universal_slides(prs, total_slides=25, topic_name="this topic"):
     # ── SLIDE 3: ANIMATION INTRO ("Animation for this concept") ──
     slides.append(add_animation_intro_slide(
         prs,
-        "How All 6 Pillars Connect (Data Plane ↔ System Plane)",
+        "How All 6 Pillars Connect — Example for Request–Response Communication Pattern",
         step_count=10,
         slide_num=3,
         total_slides=total_slides,
@@ -469,7 +469,7 @@ def build_universal_slides(prs, total_slides=25, topic_name="this topic"):
         sl = prs.slides.add_slide(prs.slide_layouts[6])
         sl.background.fill.solid(); sl.background.fill.fore_color.rgb = C_BG
         add_top_bar(sl, step_title, (),
-                    f"SLIDE {3 + step_i} OF {total_slides}  ·  RELATION ANIMATION  ·  STEP {step_i} OF 10  (PRESS NEXT ►)",
+                    f"SLIDE {3 + step_i} OF {total_slides}  ·  EXAMPLE FOR REQUEST–RESPONSE COMMUNICATION PATTERN  ·  STEP {step_i} OF 10",
                     show_compass=False)
         img_path = REL_STEPS_DIR / f"step_{step_i:02d}.png"
         _fit_picture(sl, img_path, max_w=12.40, max_h=5.34, top_offset=0.94, band_h=5.44)
