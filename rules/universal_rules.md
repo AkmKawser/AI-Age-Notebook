@@ -1862,3 +1862,12 @@ _Dedicated standard for all animated Google Slides presentations across every su
   3. **`Do Not Confuse` Same-Word Collision Warning:** Whenever one word has two meanings in the same note or curriculum (e.g., `REST` API style vs. `REST` Data-at-Rest pillar), include a prominent amber warning callout right beside it.
 - **Mandatory in Every Master Storyboard Deck:** Include **1 dedicated `Protocols, Styles & Tools Behind This Pattern` slide** right after `One-Line Takeaway` (before the moving diagram animation) so slide readers never encounter an undefined technology label.
 - **Mandatory Audit:** Verify zero unexplained acronyms/protocols remain across titles, tables, diagrams, and slides before publishing.
+
+---
+
+### Rule 139: Mandatory HITL Execution Mode Choice — Single-Agent (`main`) vs. Multi-Agent (`multi-agent` branch) (Category E, added 2026-12-28)
+
+- This repository keeps **two identical-output architectures on separate GitHub branches** (all final Docs, Slides & Master Sheet live in Google Drive, so there is zero output conflict):
+  1. **`main` (Single-Agent Mode):** Current end-to-end single-agent workflow.
+  2. **`multi-agent` (Multi-Agent Mode):** Dedicated 5-agent system under `multi_agent/` (Orchestrator, Research & Source, Content Writer, Visual & Deck Builder, Rules Gate & Clarity Auditor).
+- **Mandatory HITL Prompt:** Before writing any new note or section batch, **ask the user to choose `Single-Agent (main)` or `Multi-Agent (multi-agent)`** and wait for their selection before proceeding.
