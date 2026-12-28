@@ -5418,3 +5418,10 @@ This file records the chronological session log of all user requests, architectu
 - **Subagents Executed in Parallel:**
   1. **Rule 149 GitHub Policy Updater:** Updated `rules/universal_rules.md`, `AGENTS.md`, `multi_agent/agents/02_research_source.md`, and `multi_agent/agents/05_rules_auditor.md` (mandatory Tier 1 cross-check, real URLs in Section 9, `Agent Research (External)` provenance, zero fake yellow tags).
   2. **Agent 02 — GitHub Curated Repo Finder:** Verified 3 high-star repos for conceptual linking & reading paths: `donnemartin/system-design-primer`, `ByteByteGoHq/system-design-101` (dedicated OSI visual guide), and `karanpratapsingh/system-design`.
+
+## 2026-12-28 23:50 — Giant Glossary Table Removed from `0.2 OSI Model` & Retired from Rule 138
+- **User Decision:** Removed the redundant 79-row Section 2 glossary table (since **Rule 83** already defines every unfamiliar term inline in Blue `#1D4ED8` brackets `( ... )` right where it first appears) in **Single-Agent Mode**.
+- **Actions Completed:**
+  1. Stripped the 79-row glossary table and its intro line from `0.2 OSI Model` (keeping the Matryoshka analogy, `Pattern -> Protocol -> Style -> Tool` 4K Zoom-In Diagram + 4-row table, `Hybrid L4+L7` shortcut, `Memory Hooks & PDU Ladder`, `Do Not Confuse`, and `L7->L1` overview diagram).
+  2. Verified `13/13` figures intact with `What Figure N Teaches:` walkthroughs and `0` back-to-back diagrams; rebuilt `.docx` (`4,703 KB`) and updated Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` **in-place**.
+  3. Retired the giant Section 2 glossary table mandate across `rules/universal_rules.md`, `AGENTS.md`, `documentation/note-gold-standard.md`, `multi_agent/agents/03_content_writer.md`, and `multi_agent/agents/05_rules_auditor.md`.
