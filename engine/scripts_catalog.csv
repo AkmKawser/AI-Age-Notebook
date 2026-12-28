@@ -615,3 +615,4 @@ engine/scripts/watch_sheet_drive_sync.py,Watchers,new,,221,Two-Way Sheet <-> Dri
 engine/scripts/google_api_retry.py,Shared,new,,113,"Reusable Google CLI wrapper with automatic rate-limit retry, jitter, and polite pacing."
 engine/scripts/apps_script_sheet_drive_sync.gs,Shared,new,,441,Two-Way Sheet <-> Drive Sync with Approval Popups + Email/Telegram Alerts (Option C)
 engine/scripts/audit_master_sheet.py,Checking,new,,215,Permanent read-only health auditor for the System Design Master Outline Google Sheet.
+engine/scripts/architecture_diagrams/multi_agent_architecture.py,Shared,new,,258,Render the canonical 6-Agent Single-Branch Dual-Mode Architecture diagram
