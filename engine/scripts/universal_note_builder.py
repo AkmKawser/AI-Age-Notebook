@@ -54,6 +54,8 @@ ITALIC_RE = re.compile(r"(?<!\*)\*(?!\s)([^*\n]+?)(?<!\s)\*(?!\*)")
 NEWLINE_SEQ_RE = re.compile(r"([.?!:;])\s+((?:Step \d+|First|Second|Third|Fourth|Fifth|Firstly|Secondly|Thirdly|Next|Finally)\b[,:]?)")
 
 CALLOUT_STYLES = {
+    "topic_sentence": ("E0F2FE", "0284C7", BLUE),
+    "note_summary":   ("EEF2FF", "4F46E5", INDIGO),
     "tldr":           ("CCFBF1", "0F766E", TEAL),
     "pause_guess":    ("FEF3C7", "D97706", AMBER),
     "do_not_confuse": ("FEF3C7", "D97706", AMBER),
