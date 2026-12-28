@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-39 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+40 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -106,6 +106,7 @@ Guides about the project.
 | `03_content_writer.md` | Note: 03 content writer | Read for this topic |
 | `04_visual_deck_builder.md` | Note: 04 visual deck builder | Read for this topic |
 | `05_rules_auditor.md` | Note: 05 rules auditor | Read for this topic |
+| `06_cloud_publisher.md` | Note: 06 cloud publisher | Read for this topic |
 
 ## `multi_agent/schemas/`
 

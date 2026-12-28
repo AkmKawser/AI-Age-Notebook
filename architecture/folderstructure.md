@@ -1,24 +1,25 @@
-# Canonical Folder Structure Blueprint (`multi-agent` branch)
+# Canonical Folder Structure Blueprint (Single Branch `main`)
 
-This document details the complete canonical filesystem topology, file naming conventions, and directory hierarchy of the **Multi-Agent Edition (`multi-agent` branch)**. All final Docs, Slides, and Master Sheet outputs are shared identically with `main` (Single-Agent Mode) on Google Drive.
+This document details the complete canonical filesystem topology, file naming conventions, and directory hierarchy of **AI-Age-Notebook** on **`main`** — hosting both **Single-Agent Mode** and the **6-Agent Pipeline (`multi_agent/`)**. All final Docs, Slides, and Master Sheet outputs live on Google Drive.
 
 ---
 
 ## 1. Repository tree
 
 ```
-AI-Age-Notebook/   (branch: multi-agent)
+AI-Age-Notebook/   (branch: main)
 ├── README.md, AGENTS.md, CLAUDE.md, LICENSE
 ├── .agents/  .claude/              # Hooks and settings of the agents
-├── multi_agent/                    # ★ 5-Agent Notebook Factory (multi-agent branch ONLY)
-│   ├── README.md                   # Pipeline overview, Mermaid diagram & sync guide
+├── multi_agent/                    # ★ 6-Agent Notebook Factory (selectable via HITL)
+│   ├── README.md                   # Pipeline overview, diagram & agent index
 │   ├── config.json                 # Agent roster, retry caps & cloud Drive/Sheet IDs
 │   ├── agents/                     # One focused role prompt per specialist agent
-│   │   ├── 01_orchestrator.md      # HITL gate, routing & cloud publishing
+│   │   ├── 01_orchestrator.md      # HITL gate, routing, retries & final report
 │   │   ├── 02_research_source.md   # Read-only transcript extraction & RFC/GitHub verify
 │   │   ├── 03_content_writer.md    # 9-Section Gold Standard & Rule 138 author
 │   │   ├── 04_visual_deck_builder.md # 4K Pro C4-Plus, moving frames & 30-Slide decks
-│   │   └── 05_rules_auditor.md     # Independent rules gate, Rule 138 & visual QA
+│   │   ├── 05_rules_auditor.md     # Independent rules gate, Rule 138 & visual QA
+│   │   └── 06_cloud_publisher.md   # 100% Drive/Sheets ops, PASTE_FORMAT, PNG QA & .trash
 │   └── schemas/
 │       └── handoff_contract.md     # Strict JSON/Python agent handoff formats
 ├── architecture/                   # How the multi-agent project is built, with diagrams

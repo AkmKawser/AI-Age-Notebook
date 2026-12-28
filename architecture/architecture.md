@@ -1,20 +1,21 @@
-# How This Project Works (Multi-Agent Branch Architecture)
+# How This Project Works (Single-Branch Dual-Mode Architecture)
 
-> **Branch Role (Rule 139):** On `multi-agent`, work runs through the **5-agent specialist pipeline** in [`multi_agent/`](../multi_agent/) (Orchestrator · Research & Source · Content Writer · Visual & Deck Builder · Rules Gate & Clarity Auditor). It shares the exact same cloud Google Drive & Master Sheet outputs as `main` (Single-Agent Mode).
+> **Dual Mode on `main` (Rule 139):** Work runs in either **Single-Agent Mode (default)** or the **6-agent specialist pipeline** in [`multi_agent/`](../multi_agent/) (Orchestrator · Research & Source · Content Writer · Visual & Deck Builder · Rules Gate & Clarity Auditor · Cloud Publisher & Sheet Manager). Both modes share the exact same cloud Google Drive & Master Sheet outputs.
 
 ## 0. Multi-Agent Pipeline (`multi_agent/` on `main`)
 
-![AI-Age Notebook — 5-Agent Multi-Agent Architecture](architecture%20image/multi_agent_architecture.png)
+![AI-Age Notebook — 6-Agent Multi-Agent Architecture](architecture%20image/multi_agent_architecture.png)
 
 ### Agent Separation of Duties
 
 | Agent | File | Write Tools | Web | Responsibility |
 |---|---|---|---|---|
-| **01 · Orchestrator** | `multi_agent/agents/01_orchestrator.md` | Yes | No | HITL check, stage routing, Drive/Sheet publish, `.trash` safety |
+| **01 · Orchestrator** | `multi_agent/agents/01_orchestrator.md` | Yes | No | HITL check, stage routing, retry loops, final report |
 | **02 · Research & Source** | `multi_agent/agents/02_research_source.md` | No | Yes | Stream-extract lectures, verify RFCs/docs, gather Sheet links |
 | **03 · Content Writer** | `multi_agent/agents/03_content_writer.md` | Yes | No | Author beginner-friendly 9-Section + Rule 138 specs |
 | **04 · Visual & Deck Builder** | `multi_agent/agents/04_visual_deck_builder.md` | Yes | No | Render 4K PNGs, moving frames, comics, `.docx`, `30-Slide` `.pptx` |
 | **05 · Rules Gate & Auditor** | `multi_agent/agents/05_rules_auditor.md` | No | No | Independent `watch_rules_gate.py`, Rule 138 & visual QA gate |
+| **06 · Cloud Publisher & Sheet Manager** | `multi_agent/agents/06_cloud_publisher.md` | Yes | No | Bare PowerShell Drive/Sheets, in-place updates, `PASTE_FORMAT`, PNG Sheet QA, `.trash` safety |
 
 > **Source Attribution**: Derived from `rules/universal_rules.md` (Universal Rules and canonical folder structure), `engine/` computational core, and the repository layout of `0.FUNDAMENTALS/`, `1.LLD/`, and `2.HLD/`.
 

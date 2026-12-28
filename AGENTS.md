@@ -108,7 +108,7 @@ Before writing a note, look up the topic on the `Source Links` tab and read the 
 
 - This repository runs on **one single branch (`main`)** housing **two execution modes** sharing the exact same rules, scripts, and cloud Google Drive & Master Sheet outputs:
   - **Single-Agent Mode (default):** Fast end-to-end single-agent flow.
-  - **Multi-Agent Mode (`multi_agent/` folder):** Dedicated 5-agent specialist pipeline (Orchestrator, Research & Source, Content Writer, Visual & Deck Builder, Rules Gate & Clarity Auditor).
+  - **Multi-Agent Mode (`multi_agent/` folder):** Dedicated 6-agent specialist pipeline (Orchestrator, Research & Source, Content Writer, Visual & Deck Builder, Rules Gate & Clarity Auditor, Cloud Publisher & Sheet Manager).
 - **Mandatory HITL Gate:** Whenever the user asks to write a new note or batch of notes, **ask the user first** whether to run in **Single-Agent Mode** or **Multi-Agent Mode (`multi_agent/`)** — and wait for their answer before starting!
 
 ## Source links: they live in the Master Index
