@@ -26,6 +26,12 @@
   - **`L4:R19` Summary Panel:** Per-source notes count, units used, `Avg .txt Used %`, and live KPI strip (`L2`).
 - **Permanent Sheet Health Gate:** Every Sheet mutation runs `gdrive readonly export <ID> <tmp.xlsx> --format xlsx; python engine/scripts/audit_master_sheet.py --xlsx <tmp.xlsx>` (Drive-API read bypasses the `300/min` Sheets quota) and must return `0 issues found`.
 
+### 3-Layer Universal Source-to-Note Engine (Generic Across Any Source & Subject)
+
+1. **Layer 1 — Universal Ingestion (`engine/scripts/ingest_universal_source.py` + `extract_md_visuals.py`):** Plug-in adapters for course `.md` (with base64 images), PDF books/papers, web URLs/RFCs, and plain text — all outputting one canonical `UniversalSourceBundle` (`concept_inventory`, `visual_inventory` with perceptual-hash deduplication & contact sheet, `code_demo_inventory`, `table_data_inventory`).
+2. **Layer 2 — Composable Block-Based 9-Section Builder (`engine/scripts/universal_note_builder.py`):** Preserves the 9-Section Gold Standard skeleton while replacing fixed single slots with **unlimited composable blocks** (`diagram`, `prose`, `table`, `code`, `callout`, `math`, `steps`) in every section so no source diagram, table, formula, or live demo is ever dropped.
+3. **Layer 3 — 4-Dimension Completeness Auditor (`engine/scripts/audit_source_completeness.py`):** Audits every built `.docx` against its `source_bundle.json` across Concept Coverage %, Visual Coverage, Code/Table Coverage, Rule 141 `[Source: ...]` tags, and zero leaked markdown before Drive upload.
+
 > **Source Attribution**: Derived from `rules/universal_rules.md` (Universal Rules and canonical folder structure), `engine/` computational core, and the repository layout of `0.FUNDAMENTALS/`, `1.LLD/`, and `2.HLD/`.
 
 ## Current architecture pictures

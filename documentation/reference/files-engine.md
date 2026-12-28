@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1620 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1621 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -270,6 +270,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `draw_move_rest_decide_map.cpython-314.pyc` | File: Draw move rest decide map.cpython 314 | Kept with this topic |
 | `extract_chapters.cpython-314.pyc` | File: Extract chapters.cpython 314 | Kept with this topic |
 | `extract_highres_book_images.cpython-314.pyc` | File: Extract highres book images.cpython 314 | Kept with this topic |
+| `extract_md_visuals.cpython-314.pyc` | File: Extract md visuals.cpython 314 | Kept with this topic |
 | `generate_chapter_markdowns.cpython-314.pyc` | File: Generate chapter markdowns.cpython 314 | Kept with this topic |
 | `generate_deep_patterns_catalog.cpython-314.pyc` | File: Generate deep patterns catalog.cpython 314 | Kept with this topic |
 | `generate_graphical_patterns_catalog.cpython-314.pyc` | File: Generate graphical patterns catalog.cpython 314 | Kept with this topic |
