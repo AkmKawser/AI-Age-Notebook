@@ -5462,3 +5462,10 @@ This file records the chronological session log of all user requests, architectu
 - **Completed:**
   - Updated **Rule 37** wording across `rules/universal_rules.md`, `AGENTS.md`, `documentation/note-gold-standard.md`, `multi_agent/agents/03_content_writer.md`, and `05_rules_auditor.md`.
   - Merged all **`7/7`** Rule 37 unpacking blocks inline inside the exact preceding paragraphs across Sections 1–7 of `0.2 OSI Model`, rebuilt `.docx` (`3,518 KB`), and updated Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` **in-place** (`8` sections, `10/10` figures OK, `0` issues).
+
+## 2026-12-29 05:00 — Added Distinct `Topic Sentence` & `Full-Note Summary` Highlighted Boxes (`universal_note_builder.py`, Rule 151 & `0.2 OSI Model`)
+- **User Request:** Highlight the **Topic Sentence** distinctly and put the **full-note Summary** in its own separate highlighted box.
+- **Completed:**
+  - Added two callout styles to `engine/scripts/universal_note_builder.py`: **`topic_sentence`** (Sky-Blue `#E0F2FE` / `#0284C7` bar) and **`note_summary`** (Soft-Indigo `#EEF2FF` / `#4F46E5` bar).
+  - Inserted both boxes cleanly at the top of Section 1 of `0.2 OSI Model` (deduplicating the old inline opening sentence), rebuilt `.docx` (`3,519 KB`), and updated Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg` **in-place**.
+  - Locked both boxes into **Rule 151** across `rules/universal_rules.md`, `AGENTS.md`, and `documentation/note-gold-standard.md`.
