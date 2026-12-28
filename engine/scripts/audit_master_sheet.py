@@ -25,8 +25,8 @@ NS = {
 }
 ERRS = ("#REF!", "#ERROR!", "#VALUE!", "#NAME?", "#N/A", "#DIV/0!", "#NUM!")
 OUTLINE_TABS = ("1. Fundamentals", "2. HLD", "4. Projects")
-DROPDOWN_COLS = ("G", "H", "J", "K")
-NO_DROPDOWN_COLS = ("B", "D", "E", "F", "L", "M", "N")
+DROPDOWN_COLS = ("E", "F", "H", "I")
+NO_DROPDOWN_COLS = ("B", "D", "J", "K", "L")
 
 
 def col_to_idx(col_str: str) -> int:
@@ -133,11 +133,11 @@ def audit(xlsx_path: pathlib.Path) -> list:
                 continue
             data_rows.append(r)
             live_topics += 1
-            live_sync_by_key[f"{name}|{a}|{b}"] = vals.get(f"K{r}", "")
+            live_sync_by_key[f"{name}|{a}|{b}"] = vals.get(f"I{r}", "")
             d_f = fmls.get(f"D{r}", "")
             if "/presentation/d/" in d_f and "/present" not in d_f:
                 issues.append(f"[{name}!D{r}] Slides link uses non-/present URL: {d_f[:75]}")
-            if vals.get(f"K{r}") == "Synced" and "/presentation/d/" not in d_f:
+            if vals.get(f"I{r}") == "Synced" and "/presentation/d/" not in d_f:
                 issues.append(f"[{name}!D{r}] Marked Synced but missing Slides link")
 
         covered = {c: set() for c in DROPDOWN_COLS}
