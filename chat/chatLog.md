@@ -5680,3 +5680,9 @@ This file records the chronological session log of all user requests, architectu
   - Audited all 13 `.txt` transcripts (`01_Protocols Intro.txt`–`14_WebRTC.txt`) directly against rebuilt `.docx` notes (`0.1–0.13`): `0.1=95%`, `0.2=85%`, `0.3=80%`, `0.4=85%`, `0.5=81%`, `0.6=82%`, `0.7=84%`, `0.8=97%` *(Italian auto-transcript)*, `0.9=84%`, `0.10=79%`, `0.11=85%`, `0.12=79%`, `0.13=72%` (**avg `83.7%`**).
   - Updated `Note Sources!I4:I30`, `P4:P19` (`Avg .txt Used %`), `G2`, `K2`, `K3`, and added per-row cell notes listing core term counts and top gaps; set RFC/Paper/Docs rows (`I6, I8, ... I30`) to `—`.
   - Verified via `gdrive readonly export` + `audit_master_sheet.py`: **`SHEET AUDIT PASS: 0 issues found across all checks.`**
+
+- **2026-12-28 — `Note Sources` Added `Source Type` (`Col E`) + Native Clickable Links (`Col F`) (Single-Agent Mode, Antigravity):**
+  - Inserted **`Source Type` (`Col E`)** right after `Source Name` with a styled 4-option dropdown & color badges: `Course (User Provided)` (Blue), `PDF (User Provided)` (Pink), `URL (User Provided)` (Amber), `Agent Research (External)` (Slate).
+  - Converted all 13 external Agent Research links (`F6, F8, ..., F30`) from `=HYPERLINK(...)` to native clickable `textFormatRuns` (`link.uri`) links.
+  - Updated all 13 Hussein Nasser course rows (`F5, F7, ..., F29`) with their exact `.md` filenames (`01_Protocols Intro.md + 02_Protocol Properties.md` through `14_WebRTC.md`) and full `Psnl-2/.../03_Protocols/` path notes; waiting on `Psnl-2` Drive access (`gdrive` plugin or folder share with `kawserreading@gmail.com`) to attach the permanent `https://drive.google.com/file/d/<ID>/view` links.
+  - Auto-shifted `1. Fundamentals!F17:F29`, `H2`, `L2:R19`, and Auto-Filter (`A4:J500`) cleanly; verified via `audit_master_sheet.py`: **`SHEET AUDIT PASS: 0 issues found across all checks.`**
