@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-104 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+105 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -44,6 +44,7 @@ Project-wide files.
 | `cursor-antigravity-6b939918-05b.json` | Data or settings: Cursor antigravity 6b939918 05b | Read by the script of the same area |
 | `cursor-antigravity-6be52162-b31.json` | Data or settings: Cursor antigravity 6be52162 b31 | Read by the script of the same area |
 | `cursor-antigravity-6be76423-f1b.json` | Data or settings: Cursor antigravity 6be76423 f1b | Read by the script of the same area |
+| `cursor-antigravity-6c18b3b1-176.json` | Data or settings: Cursor antigravity 6c18b3b1 176 | Read by the script of the same area |
 | `cursor-antigravity-6cad6447-39f.json` | Data or settings: Cursor antigravity 6cad6447 39f | Read by the script of the same area |
 | `cursor-antigravity-6f712265-70a.json` | Data or settings: Cursor antigravity 6f712265 70a | Read by the script of the same area |
 | `cursor-antigravity-7700d964-37b.json` | Data or settings: Cursor antigravity 7700d964 37b | Read by the script of the same area |
