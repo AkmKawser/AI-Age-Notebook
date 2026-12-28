@@ -5382,3 +5382,11 @@ This file records the chronological session log of all user requests, architectu
 - **Actions Completed:**
   - Split all `A<r>:N<r>` section banner merges cleanly into **`A<r>:B<r>`** (pinned section title) + **`C<r>:N<r>`** (scrollable banner bar) across `1. Fundamentals` (18 banners), `2. HLD` (10 banners), and `4. Projects` (1 banner).
   - Applied **`frozenRowCount = 1, frozenColumnCount = 2`** across all 3 main tabs in one `raw-batch` (`90` requests, `Raw batch request executed successfully`).
+
+## 2026-12-29 00:20 — Landscape Typography Upgraded to Sweet Spot (`universal_note_builder.py` & `0.2 OSI Model`)
+- **User Decision:** Approved **Sweet Spot** typography for `11" x 8.5"` US Letter Landscape at `100%` Google Docs zoom in **Single-Agent Mode**.
+- **Updated (`engine/scripts/universal_note_builder.py`):**
+  - Body prose: `10.2 pt -> 11.0 pt` · line spacing: `1.18 -> 1.28` · space after: `4.5 pt -> 6.5 pt`
+  - Callouts: `9.8 pt -> 10.5 pt` (`1.25` line spacing) · Tables: `9.4/9.1 pt -> 10.2/10.0 pt` (`1.20` line spacing)
+  - Code (`Consolas`): `9.2 pt -> 10.0 pt` · Captions: `8.9 pt -> 9.4 pt` · H2: `14.0 pt -> 15.5 pt` · Title: `19.5 pt -> 21.0 pt`
+- **Live Upload:** Rebuilt & updated `0.2 OSI Model` (`1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg`, `5,293 KB`) **in-place**.

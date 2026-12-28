@@ -117,7 +117,7 @@ def _add_defs_and_seq(p, chunk, size, base_color):
         _add_italic_and_seq(p, chunk[idx:], size, base_color)
 
 
-def add_rich(p, text: str, size=10.2, base_color=BODY):
+def add_rich(p, text: str, size=11.0, base_color=BODY):
     clean = NEWLINE_SEQ_RE.sub(r"\1\n\2", _strip_md(text))
     idx = 0
     for m in SRC_RE.finditer(clean):
@@ -139,84 +139,84 @@ def render_block(doc: Document, block: dict):
         p.add_run().add_picture(str(block["path"]), width=Inches(block.get("width_in", 9.7)))
         if block.get("caption"):
             cp = doc.add_paragraph(); cp.alignment = WD_ALIGN_PARAGRAPH.CENTER; cp.paragraph_format.space_after = Pt(5)
-            add_rich(cp, block["caption"], size=8.9, base_color=SLATE)
+            add_rich(cp, block["caption"], size=9.4, base_color=SLATE)
 
     elif btype == "prose":
-        p = doc.add_paragraph(); p.paragraph_format.space_after = Pt(4.5); p.paragraph_format.line_spacing = 1.18
+        p = doc.add_paragraph(); p.paragraph_format.space_after = Pt(6.5); p.paragraph_format.line_spacing = 1.28
         if block.get("bold_lead"):
-            lr = p.add_run(block["bold_lead"]); lr.font.name = "Calibri"; lr.font.size = Pt(10.2); lr.font.bold = True; lr.font.color.rgb = INDIGO
-        add_rich(p, block.get("text", ""), size=10.2, base_color=BODY)
+            lr = p.add_run(block["bold_lead"]); lr.font.name = "Calibri"; lr.font.size = Pt(11.0); lr.font.bold = True; lr.font.color.rgb = INDIGO
+        add_rich(p, block.get("text", ""), size=11.0, base_color=BODY)
 
     elif btype == "callout":
         bg, bar, lbl_rgb = CALLOUT_STYLES.get(block.get("kind", "reference"), ("EEF2FF", "3730A3", INDIGO))
         tbl = doc.add_table(rows=1, cols=1); tbl.alignment = WD_TABLE_ALIGNMENT.CENTER; tbl.autofit = False
-        c = tbl.cell(0, 0); c.width = Inches(9.7); shade(c, bg); cell_margins(c, 90, 90, 145, 145)
+        c = tbl.cell(0, 0); c.width = Inches(9.7); shade(c, bg); cell_margins(c, 95, 95, 150, 150)
         c._tc.get_or_add_tcPr().append(parse_xml(f'<w:tcBorders {nsdecls("w")}><w:left w:val="single" w:sz="24" w:space="0" w:color="{bar}"/><w:top w:val="none"/><w:right w:val="none"/><w:bottom w:val="none"/></w:tcBorders>'))
-        p = c.paragraphs[0]; p.paragraph_format.space_after = Pt(0); p.paragraph_format.line_spacing = 1.16
+        p = c.paragraphs[0]; p.paragraph_format.space_after = Pt(0); p.paragraph_format.line_spacing = 1.25
         if block.get("label"):
-            lr = p.add_run(block["label"] + " "); lr.font.name = "Calibri"; lr.font.size = Pt(9.8); lr.font.bold = True; lr.font.color.rgb = lbl_rgb
-        add_rich(p, block.get("text", ""), size=9.8, base_color=BODY)
-        doc.add_paragraph().paragraph_format.space_after = Pt(3)
+            lr = p.add_run(block["label"] + " "); lr.font.name = "Calibri"; lr.font.size = Pt(10.5); lr.font.bold = True; lr.font.color.rgb = lbl_rgb
+        add_rich(p, block.get("text", ""), size=10.5, base_color=BODY)
+        doc.add_paragraph().paragraph_format.space_after = Pt(4)
 
     elif btype == "table":
         headers = block["headers"]; rows = block["rows"]
         widths = block.get("widths") or [round(9.7 / len(headers), 2)] * len(headers)
         tbl = doc.add_table(rows=1 + len(rows), cols=len(headers)); tbl.alignment = WD_TABLE_ALIGNMENT.CENTER; tbl.autofit = False
         for ci, h in enumerate(headers):
-            c = tbl.cell(0, ci); c.width = Inches(widths[ci]); shade(c, "0F172A"); cell_margins(c, 75, 75, 100, 100)
+            c = tbl.cell(0, ci); c.width = Inches(widths[ci]); shade(c, "0F172A"); cell_margins(c, 80, 80, 105, 105)
             p = c.paragraphs[0]; p.paragraph_format.space_after = Pt(0)
-            r = p.add_run(h); r.font.name = "Calibri"; r.font.size = Pt(9.4); r.font.bold = True; r.font.color.rgb = WHITE
+            r = p.add_run(h); r.font.name = "Calibri"; r.font.size = Pt(10.2); r.font.bold = True; r.font.color.rgb = WHITE
         for ri, row in enumerate(rows):
             bg = "FFFFFF" if ri % 2 == 0 else "F8FAFC"
             for ci, val in enumerate(row):
                 c = tbl.cell(1 + ri, ci); c.width = Inches(widths[ci]); c.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
-                shade(c, bg); cell_margins(c, 68, 68, 95, 95)
-                p = c.paragraphs[0]; p.paragraph_format.space_after = Pt(0); p.paragraph_format.line_spacing = 1.14
+                shade(c, bg); cell_margins(c, 72, 72, 100, 100)
+                p = c.paragraphs[0]; p.paragraph_format.space_after = Pt(0); p.paragraph_format.line_spacing = 1.20
                 if ci == 0:
-                    r = p.add_run(_strip_md(str(val))); r.font.name = "Calibri"; r.font.size = Pt(9.1); r.font.bold = True; r.font.color.rgb = NAVY
+                    r = p.add_run(_strip_md(str(val))); r.font.name = "Calibri"; r.font.size = Pt(10.0); r.font.bold = True; r.font.color.rgb = NAVY
                 else:
-                    add_rich(p, str(val), size=9.1, base_color=BODY)
-        doc.add_paragraph().paragraph_format.space_after = Pt(3)
+                    add_rich(p, str(val), size=10.0, base_color=BODY)
+        doc.add_paragraph().paragraph_format.space_after = Pt(4)
 
     elif btype == "code":
         if block.get("title"):
             tp = doc.add_paragraph(); tp.paragraph_format.space_after = Pt(2)
-            tr = tp.add_run(block["title"]); tr.font.name = "Calibri"; tr.font.size = Pt(9.4); tr.font.bold = True; tr.font.color.rgb = INDIGO
+            tr = tp.add_run(block["title"]); tr.font.name = "Calibri"; tr.font.size = Pt(10.2); tr.font.bold = True; tr.font.color.rgb = INDIGO
         tbl = doc.add_table(rows=1, cols=1); tbl.alignment = WD_TABLE_ALIGNMENT.CENTER; tbl.autofit = False
-        c = tbl.cell(0, 0); c.width = Inches(9.7); shade(c, "0F172A"); cell_margins(c, 100, 100, 155, 155)
+        c = tbl.cell(0, 0); c.width = Inches(9.7); shade(c, "0F172A"); cell_margins(c, 105, 105, 160, 160)
         c._tc.get_or_add_tcPr().append(parse_xml(f'<w:tcBorders {nsdecls("w")}><w:left w:val="single" w:sz="24" w:space="0" w:color="14B8A6"/><w:top w:val="none"/><w:right w:val="none"/><w:bottom w:val="none"/></w:tcBorders>'))
-        p = c.paragraphs[0]; p.paragraph_format.space_after = Pt(0); p.paragraph_format.line_spacing = 1.16
-        r = p.add_run(block.get("code", "")); r.font.name = "Consolas"; r.font.size = Pt(9.2); r.font.color.rgb = RGBColor(0xE2, 0xE8, 0xF0)
-        doc.add_paragraph().paragraph_format.space_after = Pt(3)
+        p = c.paragraphs[0]; p.paragraph_format.space_after = Pt(0); p.paragraph_format.line_spacing = 1.22
+        r = p.add_run(block.get("code", "")); r.font.name = "Consolas"; r.font.size = Pt(10.0); r.font.color.rgb = RGBColor(0xE2, 0xE8, 0xF0)
+        doc.add_paragraph().paragraph_format.space_after = Pt(4)
 
     elif btype == "math":
         tbl = doc.add_table(rows=1, cols=1); tbl.alignment = WD_TABLE_ALIGNMENT.CENTER; tbl.autofit = False
         c = tbl.cell(0, 0); c.width = Inches(9.7); shade(c, "F8FAFC"); cell_margins(c, 85, 85, 140, 140)
         c._tc.get_or_add_tcPr().append(parse_xml(f'<w:tcBorders {nsdecls("w")}><w:left w:val="single" w:sz="18" w:space="0" w:color="4F46E5"/></w:tcBorders>'))
         p = c.paragraphs[0]; p.alignment = WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_after = Pt(2)
-        r = p.add_run(block.get("formula", "")); r.font.name = "Cambria Math"; r.font.size = Pt(11.5); r.font.bold = True; r.font.color.rgb = INDIGO
+        r = p.add_run(block.get("formula", "")); r.font.name = "Cambria Math"; r.font.size = Pt(12.0); r.font.bold = True; r.font.color.rgb = INDIGO
         if block.get("explanation"):
             ep = c.add_paragraph(); ep.paragraph_format.space_after = Pt(0)
-            add_rich(ep, block["explanation"], size=9.5, base_color=BODY)
-        doc.add_paragraph().paragraph_format.space_after = Pt(3)
+            add_rich(ep, block["explanation"], size=10.0, base_color=BODY)
+        doc.add_paragraph().paragraph_format.space_after = Pt(4)
 
     elif btype == "steps":
         for item in block.get("items", []):
-            p = doc.add_paragraph(); p.paragraph_format.space_after = Pt(3.5); p.paragraph_format.left_indent = Inches(0.18)
-            add_rich(p, item, size=10.0, base_color=BODY)
+            p = doc.add_paragraph(); p.paragraph_format.space_after = Pt(4.5); p.paragraph_format.left_indent = Inches(0.18); p.paragraph_format.line_spacing = 1.24
+            add_rich(p, item, size=10.6, base_color=BODY)
 
     elif btype == "animation_link":
         # Rule 144: prominent clickable Doc-to-Slides callout linking straight to the recreated course animation
         tbl = doc.add_table(rows=1, cols=1); tbl.alignment = WD_TABLE_ALIGNMENT.CENTER; tbl.autofit = False
-        c = tbl.cell(0, 0); c.width = Inches(9.7); shade(c, "EFF6FF"); cell_margins(c, 85, 85, 145, 145)
+        c = tbl.cell(0, 0); c.width = Inches(9.7); shade(c, "EFF6FF"); cell_margins(c, 90, 90, 150, 150)
         c._tc.get_or_add_tcPr().append(parse_xml(f'<w:tcBorders {nsdecls("w")}><w:left w:val="single" w:sz="24" w:space="0" w:color="1D4ED8"/><w:top w:val="single" w:sz="6" w:space="0" w:color="BFDBFE"/><w:right w:val="single" w:sz="6" w:space="0" w:color="BFDBFE"/><w:bottom w:val="single" w:sz="6" w:space="0" w:color="BFDBFE"/></w:tcBorders>'))
         p = c.paragraphs[0]; p.paragraph_format.space_after = Pt(2)
-        lr = p.add_run("🎬 INTERACTIVE COURSE ANIMATION (IN SLIDES):  "); lr.font.name = "Calibri"; lr.font.size = Pt(9.6); lr.font.bold = True; lr.font.color.rgb = INDIGO
-        add_hyperlink(p, block.get("label", "▶ Watch Step-by-Step Animation in Slides ↗"), block["url"], color="1D4ED8", size=10.0, bold=True)
+        lr = p.add_run("🎬 INTERACTIVE COURSE ANIMATION (IN SLIDES):  "); lr.font.name = "Calibri"; lr.font.size = Pt(10.0); lr.font.bold = True; lr.font.color.rgb = INDIGO
+        add_hyperlink(p, block.get("label", "▶ Watch Step-by-Step Animation in Slides ↗"), block["url"], color="1D4ED8", size=10.5, bold=True)
         if block.get("note"):
             np = c.add_paragraph(); np.paragraph_format.space_after = Pt(0)
-            add_rich(np, block["note"], size=9.2, base_color=SLATE)
-        doc.add_paragraph().paragraph_format.space_after = Pt(3)
+            add_rich(np, block["note"], size=9.6, base_color=SLATE)
+        doc.add_paragraph().paragraph_format.space_after = Pt(4)
 
 
 def build_universal_note(spec: dict, out_path: pathlib.Path) -> pathlib.Path:
@@ -231,10 +231,10 @@ def build_universal_note(spec: dict, out_path: pathlib.Path) -> pathlib.Path:
     r0 = p0.add_run(spec.get("kicker", "STUDY NOTE  ·  9-SECTION UNIVERSAL GOLD STANDARD"))
     r0.font.name = "Calibri"; r0.font.size = Pt(9.5); r0.font.bold = True; r0.font.color.rgb = YELLOW
     p1 = bc.add_paragraph(); p1.alignment = WD_ALIGN_PARAGRAPH.CENTER; p1.space_after = Pt(3)
-    r1 = p1.add_run(spec["title"]); r1.font.name = "Calibri"; r1.font.size = Pt(19.5); r1.font.bold = True; r1.font.color.rgb = WHITE
+    r1 = p1.add_run(spec["title"]); r1.font.name = "Calibri"; r1.font.size = Pt(21.0); r1.font.bold = True; r1.font.color.rgb = WHITE
     if spec.get("tagline"):
         p2 = bc.add_paragraph(); p2.alignment = WD_ALIGN_PARAGRAPH.CENTER; p2.space_after = Pt(0)
-        r2 = p2.add_run(_strip_md(spec["tagline"])); r2.font.name = "Calibri"; r2.font.size = Pt(10.6); r2.font.color.rgb = RGBColor(0xCB, 0xD5, 0xE1)
+        r2 = p2.add_run(_strip_md(spec["tagline"])); r2.font.name = "Calibri"; r2.font.size = Pt(11.0); r2.font.color.rgb = RGBColor(0xCB, 0xD5, 0xE1)
 
     if spec.get("slide1_preview") and pathlib.Path(spec["slide1_preview"]).exists():
         sp = doc.add_paragraph(); sp.alignment = WD_ALIGN_PARAGRAPH.CENTER; sp.paragraph_format.space_before = Pt(7); sp.paragraph_format.space_after = Pt(2)
@@ -246,9 +246,9 @@ def build_universal_note(spec: dict, out_path: pathlib.Path) -> pathlib.Path:
     # Render all 9 sections (each with unlimited composable blocks; diagrams placed first!)
     for section in spec.get("sections", []):
         h = doc.add_heading(section["heading"], level=2)
-        h.paragraph_format.space_before = Pt(10); h.paragraph_format.space_after = Pt(4)
+        h.paragraph_format.space_before = Pt(12); h.paragraph_format.space_after = Pt(5)
         for run in h.runs:
-            run.font.name = "Calibri"; run.font.size = Pt(14.0); run.font.bold = True; run.font.color.rgb = NAVY
+            run.font.name = "Calibri"; run.font.size = Pt(15.5); run.font.bold = True; run.font.color.rgb = NAVY
         for blk in section.get("blocks", []):
             render_block(doc, blk)
 
