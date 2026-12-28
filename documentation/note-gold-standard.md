@@ -7,7 +7,7 @@ Approved by the user on **2026-12-27** based on `0.13 ACID Transactions, Concurr
 
 ## 1. The Approved Voice (Copy This Standard)
 
-1. **Concrete scene first, technical terms second**: open with an everyday action the reader can picture (`tap "Send $50"`), then introduce real engineering terms immediately in the same sentence.
+1. **Topic Sentence / Main Theme First (Inverted Pyramid Intro + `TEEL` Body Paragraphs — Updated 2026-12-28)**: open **every** note's Section 1 using standard academic/expository structure — **Hook / Topic Sentence (main theme of the entire note)** → **Background / Context (why it matters)** → **Core Definition / Scope** → **Thesis / Roadmap (what this note covers)**. Structure every body paragraph with **`TEEL`** (**T**opic Sentence → **E**xplanation → **E**xample → **L**ink). Never open with an abrupt random story before stating the main theme!
 2. **Unpack EVERY unfamiliar term inline in Blue `#1D4ED8` brackets (Rule 83)**: write `request (a single message asking a server to do one job)` — never skip basic words (`request`, `backend`, `RAM`, `SSD`, `database`, `row`, `concurrency`). Keep short tokens like `(12A)` or citations like `[1]` uncolored.
 3. **First-read clarity, zero repetition**: explain each idea **once**, thoroughly enough that a beginner understands it on the very first read. Never repeat the same story 5 times across sections.
 4. **Say who does what to whom**: every sentence names the actor and the object (`Alice's app sends a request to the bank's backend`), never vague actorless prose.
