@@ -183,6 +183,18 @@
   .truth-item.amber { border-left-color: var(--amber); }
   .truth-item.teal { border-left-color: var(--teal); }
   .truth-item.slate { border-left-color: #64748b; }
+  .osi-pat-mini {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; flex: 1; min-height: 0;
+  }
+  .osi-pat-chip {
+    border: 1.3px solid #cbd5e1; border-left: 4px solid var(--blue); border-radius: 7px; background: #fff;
+    padding: 5px 8px; display: flex; align-items: center; gap: 7px; min-height: 0;
+  }
+  .osi-pat-chip.teal { border-left-color: var(--teal); }
+  .osi-pat-chip.purple { border-left-color: var(--purple); }
+  .osi-pat-chip.amber { border-left-color: var(--amber); }
+  .osi-pat-chip b { font-size: clamp(9px, 0.74vw, 11.5px); display: block; line-height: 1.15; }
+  .osi-pat-chip small { font-size: clamp(7.4px, 0.6vw, 9.2px); color: var(--muted); display: block; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   /* LAYER DEEP DIVE VIEW */
   .layer-grid {
@@ -693,12 +705,29 @@ function viewOSI() {
           ${bot.map(renderBand).join("")}
         </div>
       </div>
-      <div class="truth-box">
-        <h3 style="font-size:14.5px;">Exact Real-World Mapping</h3>
-        <div class="truth-item"><b>Every Layer Has Real Protocols</b><br>Not just L7! TLS/JSON/Protobuf live at <b>L6</b>, Keep-Alive/socket state at <b>L5</b>, TCP/UDP/QUIC at <b>L4</b>, IP at <b>L3</b>, MAC/Ethernet/Wi-Fi at <b>L2</b>, bits at <b>L1</b>.</div>
-        <div class="truth-item teal"><b>8 Patterns Span L7 → L4</b><br>L7 defines the rules, L6 encrypts/encodes, L5 manages lifetime, and L4 picks TCP vs. QUIC/UDP &amp; ports.</div>
-        <div class="truth-item slate"><b>L3 → L1 Are Shared Bedrock</b><br>Routers (IP), switches (MAC), and cables/radio forward REST, WebSocket, and Kafka packets identically.</div>
-        <div class="truth-item amber"><b>Execution Sits Outside OSI</b><br>At <b>L4</b>, the OS hands the socket across the server door into RAM/CPU (click <b>Server Execution</b>).</div>
+      <div class="truth-box" style="padding:11px 13px;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 style="font-size:13.5px;">All 8 Communication Patterns (L7–L4)</h3>
+          <span class="badge clickable" style="background:#1d4ed8;" onclick="go('patterns')">Full Stack ↗</span>
+        </div>
+        <div class="osi-pat-mini">
+          ${PATTERNS.map(p => {
+            const ic = p.col==='teal'?'#0f766e':p.col==='purple'?'#6d28d9':p.col==='amber'?'#b45309':'#1d4ed8';
+            const bg = p.col==='teal'?'#ecfdf5':p.col==='purple'?'#f5f3ff':p.col==='amber'?'#fffbeb':'#eff6ff';
+            return `
+            <div class="osi-pat-chip ${p.col} clickable" onclick="openPattern(${p.n})">
+              <span class="pat-icon-sm" style="width:26px;height:26px;color:${ic};background:${bg};border-color:${ic}33;">${PAT_ICONS[p.n]}</span>
+              <div style="min-width:0;flex:1;">
+                <b>${p.n}. ${p.name}</b>
+                <small>${p.proto}</small>
+              </div>
+            </div>`;
+          }).join("")}
+        </div>
+        <div class="truth-item amber" style="font-size:clamp(8.4px,0.68vw,10.5px);padding:5px 9px;">
+          <b>Boundary:</b> Patterns run on the wire (<b>L7–L4</b>); <b>L3–L1</b> are shared bedrock. At <b>L4 (:443)</b>, the OS hands the socket to <b>12 Execution Patterns</b> →
+          <span class="clickable" style="color:#b45309;font-weight:800;text-decoration:underline;" onclick="go('exec')">Open Server Execution</span>
+        </div>
       </div>
     </div>`;
 }
