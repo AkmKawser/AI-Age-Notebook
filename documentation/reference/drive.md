@@ -35,6 +35,7 @@ Folder for Request–Response Pattern (Anatomy & Mechanics). Holds the notes of 
 | File | Purpose | Use case |
 |---|---|---|
 | `0.1 Request–Response Pattern (Anatomy & Mechanics).gdoc` | Note: Request–Response Pattern (Anatomy & Mechanics) | Study this topic |
+| `Request–Response Pattern - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Request–Response Pattern - MASTER STORYBOARD (30 Slides) | Revise one section |
 
 ## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.10 Sidecar Pattern (Decoupled Infrastructure Proxy)/`
 
@@ -55,6 +56,7 @@ Folder for Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retri
 | File | Purpose | Use case |
 |---|---|---|
 | `0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker).gdoc` | Note: Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker) | Study this topic |
+| `Distributed Resiliency - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Distributed Resiliency - MASTER STORYBOARD (30 Slides) | Revise one section |
 
 ## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.2 Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget)/`
 
@@ -71,6 +73,7 @@ Folder for Short Polling vs. Long Polling (The Hanging GET). Holds the notes of 
 | File | Purpose | Use case |
 |---|---|---|
 | `0.3 Short Polling vs. Long Polling (The Hanging GET).gdoc` | Note: Short Polling vs. Long Polling (The Hanging GET) | Study this topic |
+| `Short vs. Long Polling - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Short vs. Long Polling - MASTER STORYBOARD (30 Slides) | Revise one section |
 
 ## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.4 Push & WebSockets (Full-Duplex Bidirectional Streams)/`
 
@@ -79,6 +82,7 @@ Folder for Push & WebSockets (Full-Duplex Bidirectional Streams). Holds the note
 | File | Purpose | Use case |
 |---|---|---|
 | `0.4 Push & WebSockets (Full-Duplex Bidirectional Streams).gdoc` | Note: Push & WebSockets (Full-Duplex Bidirectional Streams) | Study this topic |
+| `Push & WebSockets - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Push & WebSockets - MASTER STORYBOARD (30 Slides) | Revise one section |
 
 ## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.5 Server-Sent Events (SSE — Unidirectional HTTP Push)/`
 
@@ -87,6 +91,7 @@ Folder for Server-Sent Events (SSE — Unidirectional HTTP Push). Holds the note
 | File | Purpose | Use case |
 |---|---|---|
 | `0.5 Server-Sent Events (SSE — Unidirectional HTTP Push).gdoc` | Note: Server-Sent Events (SSE — Unidirectional HTTP Push) | Study this topic |
+| `Server-Sent Events (SSE) - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Server-Sent Events (SSE) - MASTER STORYBOARD (30 Slides) | Revise one section |
 
 ## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.6 Webhooks (Reverse APIs & Outbound Event Callbacks)/`
 
@@ -107,6 +112,7 @@ Folder for Publish–Subscribe (Pub-Sub), Competing Consumers & Event Streaming.
 | File | Purpose | Use case |
 |---|---|---|
 | `0.7 Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming.gdoc` | Note: Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming | Study this topic |
+| `Pub-Sub & Event Streaming - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Pub-Sub & Event Streaming - MASTER STORYBOARD (30 Slides) | Revise one section |
 
 ## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.8 Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling)/`
 
@@ -115,6 +121,7 @@ Folder for Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling). Holds 
 | File | Purpose | Use case |
 |---|---|---|
 | `0.8 Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling).gdoc` | Note: Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling) | Study this topic |
+| `Multiplexing & Pooling - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Multiplexing & Pooling - MASTER STORYBOARD (30 Slides) | Revise one section |
 
 ## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.9 Stateful vs. Stateless Backends/`
 
@@ -130,13 +137,6 @@ Slide decks for the note Backend Communication Design Patterns. Revise the note 
 
 | File | Purpose | Use case |
 |---|---|---|
-| `Distributed Resiliency - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Distributed Resiliency - MASTER STORYBOARD (30 Slides) | Revise one section |
-| `Multiplexing & Pooling - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Multiplexing & Pooling - MASTER STORYBOARD (30 Slides) | Revise one section |
-| `Pub-Sub & Event Streaming - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Pub-Sub & Event Streaming - MASTER STORYBOARD (30 Slides) | Revise one section |
-| `Push & WebSockets - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Push & WebSockets - MASTER STORYBOARD (30 Slides) | Revise one section |
-| `Request–Response Pattern - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Request–Response Pattern - MASTER STORYBOARD (30 Slides) | Revise one section |
-| `Server-Sent Events (SSE) - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Server-Sent Events (SSE) - MASTER STORYBOARD (30 Slides) | Revise one section |
-| `Short vs. Long Polling - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Short vs. Long Polling - MASTER STORYBOARD (30 Slides) | Revise one section |
 | `Sidecar Pattern - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Sidecar Pattern - MASTER STORYBOARD (30 Slides) | Revise one section |
 | `Stateful vs. Stateless - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Stateful vs. Stateless - MASTER STORYBOARD (30 Slides) | Revise one section |
 | `Sync vs. Async (202 Accepted) - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Sync vs. Async (202 Accepted) - MASTER STORYBOARD (30 Slides) | Revise one section |
