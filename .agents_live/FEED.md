@@ -1,5 +1,23 @@
 # Live agent activity (newest first, information only)
 
+- 10:02 [agent not identified] changed: .agents_live/events.jsonl
+- 10:02 [agent not identified] changed: .agents_live/FEED.md
+- 10:02 [agent not identified] changed: .agents_live/events.jsonl
+- 10:02 [agent not identified] changed: .agents_live/FEED.md
+- 10:01 [agent not identified] changed: .agents_live/events.jsonl
+- 10:01 [agent not identified] changed: .agents_live/FEED.md
+- 10:01 [agent not identified] changed: engine/state/sheet_standards_changelog_raw.json
+- 10:01 [agent not identified] changed: engine/state/note_standards_ledger.json
+- 10:01 [agent not identified] changed: documentation/standards-sync-status.md
+- 10:01 [agent not identified] changed: .agents_live/events.jsonl
+- 10:01 [agent not identified] changed: .agents_live/FEED.md
+- 10:01 [agent not identified] changed: .agents_live/events.jsonl
+- 10:01 [agent not identified] changed: .agents_live/FEED.md
+- 10:01 [agent not identified] changed: .agents_live/events.jsonl
+- 10:01 [agent not identified] changed: .agents_live/FEED.md
+- 10:01 [agent not identified] changed: .agents_live/events.jsonl
+- 10:01 [agent not identified] changed: .agents_live/FEED.md
+- 10:01 [agent not identified] commit: 5bb78ba2 Update project engine and documentation
 - 10:01 [agent not identified] changed: .agents_live/events.jsonl
 - 10:01 [agent not identified] changed: .agents_live/FEED.md
 - 10:01 [agent not identified] changed: .agents_live/events.jsonl
@@ -22,21 +40,3 @@
 - 10:00 [agent not identified] changed: .agents_live/events.jsonl
 - 10:00 [agent not identified] changed: .agents_live/FEED.md
 - 10:00 [agent not identified] changed: .agents_live/events.jsonl
-- 10:00 [agent not identified] changed: .agents_live/FEED.md
-- 10:00 [agent not identified] commit: ffa9a6e1 Update project engine and documentation
-- 10:00 [agent not identified] changed: .agents_live/events.jsonl
-- 10:00 [agent not identified] changed: .agents_live/FEED.md
-- 10:00 [agent not identified] changed: .agents_live/events.jsonl
-- 10:00 [agent not identified] changed: .agents_live/FEED.md
-- 10:00 [antigravity] cloud write: gsheets mutate
-- 10:00 [agent not identified] changed: engine/state/sheet_safe_autosync_raw.json
-- 10:00 [agent not identified] changed: engine/state/sheet_autosync_log.md
-- 10:00 [agent not identified] changed: .agents_live/events.jsonl
-- 10:00 [agent not identified] changed: .agents_live/FEED.md
-- 10:00 [agent not identified] changed: .agents_live/events.jsonl
-- 10:00 [agent not identified] changed: .agents_live/FEED.md
-- 10:00 [agent not identified] changed: .agents_live/events.jsonl
-- 10:00 [agent not identified] changed: .agents_live/FEED.md
-- 10:00 [agent not identified] changed: .agents_live/events.jsonl
-- 10:00 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
-- 10:00 [agent not identified] changed: .agents_live/FEED.md
