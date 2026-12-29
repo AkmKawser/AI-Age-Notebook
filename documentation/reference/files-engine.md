@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1629 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1631 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -259,10 +259,12 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `watch_chatlog.py` | Watcher for chat/chatLog.md. | Starts with start_watchers.ps1 and keeps running |
 | `watch_diagram_overlap.py` | Diagram checker and watcher (Rule 115). No diagram is published before it has been measured. | Starts with start_watchers.ps1 and keeps running |
 | `watch_diagram_store.py` | Watcher for the diagram store (Rule 114). | Starts with start_watchers.ps1 and keeps running |
+| `watch_diagrams.py` | Unified Diagram Watcher — merges watch_diagram_store.py and watch_diagram_overlap.py into one daemon. | Starts with start_watchers.ps1 and keeps running |
 | `watch_documentation.py` | Keeps the file documentation in step with the project folder and the Drive folder. | Starts with start_watchers.ps1 and keeps running |
 | `watch_github_autopush.py` | Automatically watch the AI-Age-Notebook repository and push updates to GitHub. | Starts with start_watchers.ps1 and keeps running |
 | `watch_rules_gate.py` | Universal Rules gate and watcher (Rule 110). | Starts with start_watchers.ps1 and keeps running |
 | `watch_sheet_drive_sync.py` | Two-Way Sheet &lt;-> Drive Deletion Safety Watcher with Blocking GUI Approval (Rule 135). | Starts with start_watchers.ps1 and keeps running |
+| `watch_sheet_standards.py` | Unified Sheet & Standards Watcher — merges watch_standards_sync.py and watch_sheet_drive_sync.py into one daemon. | Starts with start_watchers.ps1 and keeps running |
 | `watch_standards_sync.py` | Standards Sync Watcher (Sheet-First v2) — tracks which written notes match the latest standards. | Starts with start_watchers.ps1 and keeps running |
 | `watch_universal_rules.py` | Keep rules/universal_rules.md and chat/chatLog.md in sync with GitHub (Rule 61). | Starts with start_watchers.ps1 and keeps running |
 

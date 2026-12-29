@@ -183,26 +183,24 @@ Most scripts build one particular note or slide deck; a smaller core is reused. 
 
 ## Watchers and sync
 
-On Windows, one command starts all ten background watchers (or open the GUI control panel at [`watcher_gui/Watcher_Control.vbs`](watcher_gui/Watcher_Control.vbs)):
+On Windows, one command starts all eight background watchers (or open the GUI control panel at [`watcher_gui/Watcher_Control.vbs`](watcher_gui/Watcher_Control.vbs)):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File engine\scripts\start_watchers.ps1
 ```
 
-![AI-Age Notebook — Watcher Control Panel (10/10 Running)](architecture/architecture%20image/watcher_control_panel.png)
+![AI-Age Notebook — Watcher Control Panel (8/8 Running)](architecture/architecture%20image/watcher_control_panel.png)
 
 | Watcher | Job |
 |---|---|
 | `watch_github_autopush.py` | Commits changes once they settle, pulls and pushes |
 | `watch_universal_rules.py` | Keeps the rules files and chat log in sync |
 | `watch_rules_gate.py` | Enforces the rules gate |
-| `watch_diagram_store.py` | Keeps the store of diagram designs and icons |
-| `watch_diagram_overlap.py` | Checks diagrams for overlaps |
+| `watch_diagrams.py` | Merged daemon: icon store sync (`watch_diagram_store.py`) + overlap checks (`watch_diagram_overlap.py`) |
 | `watch_agent_activity.py` | Records what each agent changes |
 | `watch_architecture.py` | Redraws the architecture pictures and flags what this README is missing |
 | `watch_documentation.py` | Lists every project and Drive file with its purpose and use case, in [documentation/reference/](documentation/reference/INDEX.md) |
-| `watch_standards_sync.py` | Tracks SHA256 fingerprints of note/slide/diagram/rule standards and flags older written notes as `Needs Update` |
-| `watch_sheet_drive_sync.py` | Two-way deletion & sync safety watcher between the Master Google Sheet and Drive (never auto-deletes; asks first) |
+| `watch_sheet_standards.py` | Merged daemon: dual Doc/Slide standards sync (`watch_standards_sync.py`) + two-way Sheet ↔ Drive safety sync (`watch_sheet_drive_sync.py`) |
 
 ## Working with several agents
 

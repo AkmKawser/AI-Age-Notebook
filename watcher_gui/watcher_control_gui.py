@@ -1,4 +1,4 @@
-"""Lightweight Windows GUI Control Panel to view, start, and stop all 10 repository background watchers (zero external dependencies; uses built-in tkinter)."""
+"""Lightweight Windows GUI Control Panel to view, start, and stop all 8 repository background watchers (zero external dependencies; uses built-in tkinter)."""
 
 from __future__ import annotations
 
@@ -18,13 +18,11 @@ WATCHERS: list[tuple[str, str, str]] = [
     ("watch_universal_rules.py", "", "Syncs universal rules & chat log"),
     ("watch_github_autopush.py", "", "Auto-commits, rebases & pushes to GitHub"),
     ("watch_rules_gate.py", "--watch", "Guards rules compliance gate"),
-    ("watch_diagram_store.py", "--watch", "Tracks diagram assets store"),
-    ("watch_diagram_overlap.py", "--watch", "Checks diagram text overlap"),
+    ("watch_diagrams.py", "--watch", "Syncs icon store & checks diagram overlaps"),
     ("watch_agent_activity.py", "--watch", "Logs live multi-agent activity feed"),
     ("watch_architecture.py", "--watch", "Redraws architecture diagrams on change"),
     ("watch_documentation.py", "--watch", "Regenerates documentation/reference/"),
-    ("watch_standards_sync.py", "--watch", "Flags notes needing standard updates"),
-    ("watch_sheet_drive_sync.py", "--watch", "Syncs Master Sheet <-> Google Drive"),
+    ("watch_sheet_standards.py", "--watch", "Tracks Doc/Slide standards & Sheet <-> Drive sync"),
 ]
 
 
@@ -116,7 +114,7 @@ class WatcherControlApp:
         ).pack(anchor="w")
         tk.Label(
             title_col,
-            text="Turn all 10 background watchers ON or OFF with one click",
+            text="Turn all 8 background watchers ON or OFF with one click",
             font=("Segoe UI", 9),
             fg="#CBD5E1",
             bg="#0F172A",

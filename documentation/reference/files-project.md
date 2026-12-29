@@ -206,7 +206,7 @@ Guides about the project.
 | `master-index.md` | Master Index: Master Outline & Document Directory | Project documentation |
 | `note-gold-standard.md` | Note Writing Gold Standard (9-Section Story Format + Pro C4-Plus) | Project documentation |
 | `slide-gold-standard.md` | Slide Gold Standard — Official Master Storyboard Template | Project documentation |
-| `standards-sync-status.md` | Standards Sync Status (Auto-Generated · Sheet-First v2) | Project documentation |
+| `standards-sync-status.md` | Standards Sync Status (Auto-Generated · Dual Doc/Slide v3) | Project documentation |
 
 ## `documentation/scripts/`
 
@@ -254,7 +254,7 @@ The writing rules every note must pass.
 | File | Purpose | Use case |
 |---|---|---|
 | `Watcher_Control.vbs` | File: Watcher Control | Kept with this topic |
-| `watcher_control_gui.py` | Lightweight Windows GUI Control Panel to view, start, and stop all 10 repository background watchers (zero external dependencies; uses built-in tkinter). | Run or imported by the note tools |
+| `watcher_control_gui.py` | Lightweight Windows GUI Control Panel to view, start, and stop all 8 repository background watchers (zero external dependencies; uses built-in tkinter). | Run or imported by the note tools |
 
 ## `watcher_gui/__pycache__/`
 
