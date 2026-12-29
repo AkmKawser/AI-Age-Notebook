@@ -2743,3 +2743,11 @@
 {"t": 1798515558.0338874, "kind": "changed", "what": "documentation/standards-sync-status.md", "agent": "", "session": ""}
 {"t": 1798515558.0343392, "kind": "changed", "what": "engine/state/note_standards_ledger.json", "agent": "", "session": ""}
 {"t": 1798515558.0346622, "kind": "changed", "what": "engine/state/sheet_standards_changelog_raw.json", "agent": "", "session": ""}
+{"t": 1798515563.2431605, "kind": "commit", "what": "97b0b532 Update project engine and documentation", "agent": "", "session": ""}
+{"t": 1798515568.321784, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798515568.3221626, "kind": "changed", "what": ".agents_live/cursor-antigravity-c5fa64a7-e4d.json", "agent": "", "session": ""}
+{"t": 1798515568.3225396, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798515573.4381387, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798515573.4384916, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798515578.5525494, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798515578.552843, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
