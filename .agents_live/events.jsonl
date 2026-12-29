@@ -2070,3 +2070,33 @@
 {"t": 1798587559.9141102, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
 {"t": 1798587559.9144301, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
 {"t": 1798587561.453629, "kind": "cloud write", "what": "gsheets mutate", "agent": "antigravity", "session": "c5fa64a7-e4d"}
+{"t": 1798587565.0418508, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798587565.0421886, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798587570.1602402, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798587570.1604984, "kind": "changed", "what": ".agents_live/cursor-antigravity-c5fa64a7-e4d.json", "agent": "", "session": ""}
+{"t": 1798587570.1606934, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798587570.2479427, "kind": "commit", "what": "5a3c3466 Update project engine and documentation", "agent": "", "session": ""}
+{"t": 1798587575.3155413, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798587575.3158352, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798587580.421504, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798587580.4217877, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798587585.5253513, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798587585.5257206, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798587590.6331823, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798587590.6334686, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798587593.6165833, "kind": "cloud write", "what": "gsheets mutate", "agent": "antigravity", "session": "c5fa64a7-e4d"}
+{"t": 1798587595.7491086, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798587595.749451, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798587600.8693378, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798587600.8697248, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798587605.9800253, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798587605.9802845, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798587611.0826893, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798587611.0829728, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798587616.1899836, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798587616.1902628, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798587616.19047, "kind": "changed", "what": "documentation/standards-sync-status.md", "agent": "", "session": ""}
+{"t": 1798587616.1906602, "kind": "changed", "what": "engine/state/note_standards_ledger.json", "agent": "", "session": ""}
+{"t": 1798587616.1908393, "kind": "changed", "what": "engine/state/sheet_standards_changelog_raw.json", "agent": "", "session": ""}
+{"t": 1798587621.2957828, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798587621.2960715, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
