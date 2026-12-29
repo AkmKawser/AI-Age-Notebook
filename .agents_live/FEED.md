@@ -1,5 +1,20 @@
 # Live agent activity (newest first, information only)
 
+- 08:02 [agent not identified] changed: .agents_live/events.jsonl
+- 08:02 [agent not identified] changed: .agents_live/FEED.md
+- 08:02 [agent not identified] changed: .agents_live/events.jsonl
+- 08:02 [agent not identified] changed: .agents_live/FEED.md
+- 08:01 [agent not identified] changed: engine/state/note_standards_ledger.json
+- 08:01 [agent not identified] changed: documentation/standards-sync-status.md
+- 08:01 [agent not identified] changed: .agents_live/events.jsonl
+- 08:01 [agent not identified] changed: .agents_live/FEED.md
+- 08:01 [agent not identified] changed: .agents_live/events.jsonl
+- 08:01 [agent not identified] changed: .agents_live/FEED.md
+- 08:01 [agent not identified] changed: .agents_live/events.jsonl
+- 08:01 [agent not identified] changed: .agents_live/FEED.md
+- 08:01 [agent not identified] changed: .agents_live/events.jsonl
+- 08:01 [agent not identified] changed: .agents_live/FEED.md
+- 08:01 [agent not identified] commit: 8672d87d Update project engine and documentation
 - 08:01 [agent not identified] changed: .agents_live/events.jsonl
 - 08:01 [agent not identified] changed: .agents_live/FEED.md
 - 08:01 [agent not identified] changed: .agents_live/events.jsonl
@@ -24,19 +39,4 @@
 - 08:00 [agent not identified] changed: .agents_live/FEED.md
 - 08:00 [agent not identified] changed: .agents_live/events.jsonl
 - 08:00 [agent not identified] changed: .agents_live/FEED.md
-- 08:00 [agent not identified] changed: .agents_live/events.jsonl
-- 08:00 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
-- 08:00 [agent not identified] changed: .agents_live/FEED.md
-- 08:00 [agent not identified] changed: engine/scripts_catalog.csv
-- 08:00 [agent not identified] changed: engine/SCRIPTS_CATALOG.md
-- 08:00 [agent not identified] changed: architecture/architecture image/script_categories.png
-- 08:00 [agent not identified] changed: .agents_live/events.jsonl
-- 08:00 [agent not identified] changed: .agents_live/architecture_state.json
-- 08:00 [agent not identified] changed: .agents_live/FEED.md
-- 08:00 [architecture-watcher] note: redrew script_categories; check that README.md and architecture/ still describe them
-- 08:00 [architecture-watcher] note: added to the script catalog, check category and purpose: engine/scripts/build_standards_changelog.py
-- 08:00 [agent not identified] changed: .agents_live/events.jsonl
-- 08:00 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
-- 08:00 [agent not identified] changed: .agents_live/FEED.md
-- 08:00 [agent not identified] changed: documentation/reference/files-project.md
 - 08:00 [agent not identified] changed: .agents_live/events.jsonl
