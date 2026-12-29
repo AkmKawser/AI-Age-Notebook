@@ -2121,3 +2121,15 @@ _Dedicated standard for all animated Google Slides presentations across every su
      - *Verify 1-glance clarity:* Can a beginner trace the whole story from this single chart without reading the prose?
 - **Archive Permanently (Rule 154):** Save every Master Map in true original format inside **`<Note Name>/Assets/Images/`** across **`1. Coding`**, **`2. Development`**, and **`3. Artificial Intelligence`**.
 - **Enforcement:** Required in **every** new note and slide deck; checked by **Agent 05 (`rules-auditor`)** alongside Rule 148 (`What Figure N Teaches:`).
+
+
+### Rule 156: True Technical Diagrams Only — Strictly NO Posters (All 3 Projects, added 2026-12-30)
+
+- **Directive:** **A diagram MUST be a diagram — NEVER a poster, landing page, or CSS card-grid dashboard.**
+- **Strictly Banned:** Dark gradient hero banners, pill badges, emoji icons, ratio ribbons, marketing footer takeaway bars, and rounded HTML/CSS card grids pretending to be diagrams.
+- **Strictly Required:**
+  1. **Clean white `#FFFFFF` canvas** with a plain-ink title and thin hairline divider (zero heavy background banners).
+  2. **Pure SVG architectural geometry:** Thin `1–1.5 px` ink/slate strokes, minimalist vector line-art icons (no emojis), dashed system boundaries, solid/dashed directional arrows, forks, feedback loops, cylinders, and real wiring between subsystems.
+  3. **Minimal labels:** Short technical labels on nodes and arrows (no paragraphs inside boxes) + optional 1-line subtle legend at bottom.
+- **Reference Implementation:** `engine/diagram_style/VISUAL_ARCHITECTURES.md` (*Banned vs. Required* table).
+- **Enforcement:** Applies across **`1. Coding`**, **`2. Development`**, and **`3. Artificial Intelligence`**; any poster-style graphic is automatically **`FAIL`** during visual QA and must be redrawn as pure SVG.
