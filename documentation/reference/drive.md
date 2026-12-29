@@ -30,8 +30,6 @@ Folder for Backend Communication Design Patterns. Holds the notes of this topic.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `0.1 Request–Response Pattern (Anatomy & Mechanics).gdoc` | Note: Request–Response Pattern (Anatomy & Mechanics) | Study this topic |
-| `0.10 Sidecar Pattern (Decoupled Infrastructure Proxy).gdoc` | Note: Sidecar Pattern (Decoupled Infrastructure Proxy) | Study this topic |
 | `0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker).gdoc` | Note: Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker) | Study this topic |
 | `0.2 Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget).gdoc` | Note: Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget) | Study this topic |
 | `0.3 Short Polling vs. Long Polling (The Hanging GET).gdoc` | Note: Short Polling vs. Long Polling (The Hanging GET) | Study this topic |
@@ -41,6 +39,22 @@ Folder for Backend Communication Design Patterns. Holds the notes of this topic.
 | `0.7 Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming.gdoc` | Note: Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming | Study this topic |
 | `0.8 Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling).gdoc` | Note: Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling) | Study this topic |
 | `0.9 Stateful vs. Stateless Backends.gdoc` | Note: Stateful vs. Stateless Backends | Study this topic |
+
+## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.1 Request–Response Pattern (Anatomy & Mechanics)/`
+
+Folder for Request–Response Pattern (Anatomy & Mechanics). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.1 Request–Response Pattern (Anatomy & Mechanics).gdoc` | Note: Request–Response Pattern (Anatomy & Mechanics) | Study this topic |
+
+## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.10 Sidecar Pattern (Decoupled Infrastructure Proxy)/`
+
+Folder for Sidecar Pattern (Decoupled Infrastructure Proxy). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.10 Sidecar Pattern (Decoupled Infrastructure Proxy).gdoc` | Note: Sidecar Pattern (Decoupled Infrastructure Proxy) | Study this topic |
 
 ## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/Slides - Backend Communication Design Patterns/`
 
