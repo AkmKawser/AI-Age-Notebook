@@ -5540,3 +5540,16 @@ This file records the chronological session log of all user requests, architectu
 - Every future note now defaults directly in `universal_note_builder.py` to: **US Letter Portrait `8.5" × 11.0"`** (`7.20 in` printable width), `9.8 pt` body (`1.18` spacing), `15.0 pt` Option A centered `Heading 2` banners, `8.6 / 8.4 pt` tables & `Consolas` code, pure-SVG 4K diagrams (`7.15 in` wide, `3.85 in` max height, **Rule 156**), **`keep_with_next` / `cantSplit` / `widow_control` anti-gap pagination**, and **zero raw `##/###/####` markdown leaks**.
 - Smoke-tested `universal_note_builder.py` (`4,661 KB` clean `.docx`).
 - Standards sync hash automatically rolled to **`STD-55250d63`** (**Doc: `DOC-eff6c971` | Slide: `SLD-281be5ef`**) so all older notes stay flagged **`Needs Update`**.
+
+## 2026-12-30 — Added 8 Pure-SVG 4K OSI-Layer Relationship Diagrams (`OSI P1–P8`) Under Every Pattern
+- Created, visually verified (`MediaResolution="high"`), and permanently archived **8 new pure-SVG 4K OSI mapping diagrams** (`Rule 156`, zero posters) in **`01. Science of Backend / Assets / Images/`** (`1OyGzKVYU9zJlfYy2vzwcdj2a0Rz7P3jR`):
+  - `osi_p1_request_response.png` (`1AIuL4h-lE8o-UxP2i85jAYpKqya-zQ0w`)
+  - `osi_p2_polling.png` (`1rx-fKuVdKgi81l8HgvX-8e_ImF-vV9UG`)
+  - `osi_p3_sse.png` (`1lP6FMIcJMbvZQnbr2rVkr33xLC6IhxVW`)
+  - `osi_p4_websockets.png` (`1K9VWIfiWFs127cszEaaLPccQBIvuTn8z`)
+  - `osi_p5_webhooks.png` (`1RD0Fs1mCBFWOtOXHzAddmeZb3MtuFgMw`)
+  - `osi_p6_task_queues.png` (`1sRHea0RJcHkocXU_4dYqrYq7rBafPLu5`)
+  - `osi_p7_pubsub_kafka.png` (`1LAEUH6s7b547yVUgedk6oas-BfftvtBc`)
+  - `osi_p8_cron_batch_stream.png` (`1v925EzjTXBgvYQlI4Ay6qdV6BrIlf8_A`)
+- Placed each `osi_pN_*.png` cleanly below its pattern's prose/`OSI Stack on the Wire` bullets inside Section `4.1` with **`What Figure N Teaches:`** + 3 bolded Rule 64 lines (**0 back-to-back diagrams**, sequential **`Figure 1`–`Figure 23`**).
+- Rebuilt **`sbe_rule158_final.docx`** (`7,432 KB`) directly via **`engine/scripts/universal_note_builder.py`** (**Rule 158 PDF-Book Portrait**) and uploaded cleanly in-place to **`16je6iDXAxbsY5UTzozjf49kf_a0Azs1cw2cvjuz9RXY`** (`24` total images = Slide 1 preview + `23` pure-SVG 4K diagrams; **`8. References`** strictly last).
