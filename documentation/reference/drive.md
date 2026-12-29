@@ -942,7 +942,6 @@ Folder for Application Frameworks. Holds the notes of this topic.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `0.1 Programming Languages & Frameworks.gdoc` | Note: Programming Languages & Frameworks | Study this topic |
 | `0.10 Migrations & Seeders.gdoc` | Note: Migrations & Seeders | Study this topic |
 | `0.10 Migrations & Seeders.md` | Note: Migrations & Seeders | Study this topic |
 | `0.11 Testing Frameworks.gdoc` | Note: Testing Frameworks | Study this topic |
@@ -954,7 +953,6 @@ Folder for Application Frameworks. Holds the notes of this topic.
 | `0.17 Validation.gdoc` | Note: Validation | Study this topic |
 | `0.18 Dependency Injection   IoC Container.gdoc` | Note: Dependency Injection   IoC Container | Study this topic |
 | `0.19 Error & Exception Handling.gdoc` | Note: Error & Exception Handling | Study this topic |
-| `0.2 Package & Dependency Managers.gdoc` | Note: Package & Dependency Managers | Study this topic |
 | `0.20 Security Hardening (CORS, CSRF, XSS, Rate Limiting).gdoc` | Note: Security Hardening (CORS, CSRF, XSS, Rate Limiting) | Study this topic |
 | `0.21 Sessions & Cookies.gdoc` | Note: Sessions & Cookies | Study this topic |
 | `0.22 File Uploads & Storage.gdoc` | Note: File Uploads & Storage | Study this topic |
@@ -965,7 +963,6 @@ Folder for Application Frameworks. Holds the notes of this topic.
 | `0.27 Pagination, Filtering & Sorting.gdoc` | Note: Pagination, Filtering & Sorting | Study this topic |
 | `0.28 Internationalization (i18n).gdoc` | Note: Internationalization (i18n) | Study this topic |
 | `0.29 GraphQL Support.gdoc` | Note: GraphQL Support | Study this topic |
-| `0.3 Application Starter Kits.gdoc` | Note: Application Starter Kits | Study this topic |
 | `0.30 Admin Panels.gdoc` | Note: Admin Panels | Study this topic |
 | `0.31 Frontend Assets & Bundling.gdoc` | Note: Frontend Assets & Bundling | Study this topic |
 | `0.31 Frontend Assets & Bundling.md` | Note: Frontend Assets & Bundling | Study this topic |
@@ -973,11 +970,7 @@ Folder for Application Frameworks. Holds the notes of this topic.
 | `0.33 API Versioning & Health Checks.gdoc` | Note: API Versioning & Health Checks | Study this topic |
 | `0.34 Microservices & Messaging (gRPC, Kafka, RabbitMQ).gdoc` | Note: Microservices & Messaging (gRPC, Kafka, RabbitMQ) | Study this topic |
 | `0.35 ORM Extras (Relationships, Query Builders, Factories, Soft Deletes).gdoc` | Note: ORM Extras (Relationships, Query Builders, Factories, Soft Deletes) | Study this topic |
-| `0.4 Template Engines.gdoc` | 0.4 Template Engines: the method or comparison used for case studies | Start any new case study from it |
-| `0.5 Framework Architecture Deep Dive (MVC MVT).gdoc` | Note: Framework Architecture Deep Dive (MVC MVT) | Study this topic |
 | `0.5 Framework Architecture Deep Dive (MVC MVT).md` | Note: Framework Architecture Deep Dive (MVC MVT) | Study this topic |
-| `0.6 Request-Response Lifecycle & APIs.gdoc` | Note: Request-Response Lifecycle & APIs | Study this topic |
-| `0.7 Environment Variables.gdoc` | Note: Environment Variables | Study this topic |
 | `0.8 CLI Tools & Local Servers.gdoc` | Note: CLI Tools & Local Servers | Study this topic |
 | `0.9 ORM   Database Layer.gdoc` | Note: ORM   Database Layer | Study this topic |
 
@@ -988,6 +981,62 @@ Folder for Project Types and Features (23 Domains · 77 App Types). Holds the no
 | File | Purpose | Use case |
 |---|---|---|
 | `0.0 Project Types and Features (23 Domains · 77 App Types).gdoc` | Note: Project Types and Features (23 Domains · 77 App Types) | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.1 Programming Languages & Frameworks/`
+
+Folder for Programming Languages & Frameworks. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.1 Programming Languages & Frameworks.gdoc` | Note: Programming Languages & Frameworks | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.2 Package & Dependency Managers/`
+
+Folder for Package & Dependency Managers. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.2 Package & Dependency Managers.gdoc` | Note: Package & Dependency Managers | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.3 Application Starter Kits/`
+
+Folder for Application Starter Kits. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.3 Application Starter Kits.gdoc` | Note: Application Starter Kits | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.4 Template Engines/`
+
+Folder for Template Engines. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.4 Template Engines.gdoc` | 0.4 Template Engines: the method or comparison used for case studies | Start any new case study from it |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.5 Framework Architecture Deep Dive (MVC MVT)/`
+
+Folder for Framework Architecture Deep Dive (MVC MVT). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.5 Framework Architecture Deep Dive (MVC MVT).gdoc` | Note: Framework Architecture Deep Dive (MVC MVT) | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.6 Request-Response Lifecycle & APIs/`
+
+Folder for Request-Response Lifecycle & APIs. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.6 Request-Response Lifecycle & APIs.gdoc` | Note: Request-Response Lifecycle & APIs | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.7 Environment Variables/`
+
+Folder for Environment Variables. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.7 Environment Variables.gdoc` | Note: Environment Variables | Study this topic |
 
 ## `The Notebook/1. Fundamentals/Backend Execution Patterns/`
 
