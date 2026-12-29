@@ -5505,3 +5505,9 @@ This file records the chronological session log of all user requests, architectu
 - Rebuilt `sbe_gold_official.docx` (`2,897 KB`, `11"` Landscape) through **`engine/scripts/universal_note_builder.py`**: Navy hero banner, Slide 1 preview (`388.8 pt`), Sky-Blue `📌 TOPIC SENTENCE` + `🧭 FULL-NOTE SUMMARY` table, Option A color-coded `20 pt` centered `Heading 2` banners, `11.5 pt / 1.28` prose, Blue `#1D4ED8` inline definitions, Bold Teal `#0F766E` Rule 37 connectors, Bold Indigo `#302E82` Rule 64 ordering markers on new lines, teal-bordered `Consolas` code boxes, and all **8 pure-SVG 4K diagrams at full `698.4 pt` (`9.7 in`) Landscape width**.
 - Uploaded cleanly in-place to **`16je6iDXAxbsY5UTzozjf49kf_a0Azs1cw2cvjuz9RXY`** (`8/8` diagrams + clean `1.` → `8. References` TOC verified).
 - **User Approved Diagram Standard:** Pure-SVG 4K diagrams (`#FFFFFF` clean canvas, thin `1–1.5 px` strokes, minimalist vector geometry, dashed boundaries, zero poster chrome/cards/emojis) locked in as our permanent standard going forward.
+
+## 2026-12-30 — Removed Retired `75% / 25%` Concept from `Science of Backend Engineering` (Kept File Archived in `Assets/Images/`)
+- Removed all `75% / 25%` prose, `Restaurant Analogy` blocks, `Coder's Gyan` framing + `[16]` reference, duplicate summary table, and `system_design_75_25_diagram.png` embedding from `sbe_spec.json` (`0` remaining mentions verified).
+- Renumbered active diagrams cleanly (`Figure 1`–`Figure 7`).
+- Rebuilt `sbe_gold_official.docx` (`2,473 KB`) via **`engine/scripts/universal_note_builder.py`** and updated **`16je6iDXAxbsY5UTzozjf49kf_a0Azs1cw2cvjuz9RXY`** in-place (`7/7` active pure-SVG 4K diagrams at `698.4 pt` + Slide 1 preview `i.0`).
+- **Rule 154 Archive Preserved:** `system_design_75_25_diagram.png` remains safely stored inside `01. Science of Backend / Assets / Images/` (`1OyGzKVYU9zJlfYy2vzwcdj2a0Rz7P3jR`) — never deleted, simply unused in the Doc.
