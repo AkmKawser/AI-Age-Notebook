@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1631 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1633 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -309,10 +309,12 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `watch_chatlog.cpython-314.pyc` | File: Watch chatlog.cpython 314 | Kept with this topic |
 | `watch_diagram_overlap.cpython-314.pyc` | File: Watch diagram overlap.cpython 314 | Kept with this topic |
 | `watch_diagram_store.cpython-314.pyc` | File: Watch diagram store.cpython 314 | Kept with this topic |
+| `watch_diagrams.cpython-314.pyc` | File: Watch diagrams.cpython 314 | Kept with this topic |
 | `watch_documentation.cpython-314.pyc` | File: Watch documentation.cpython 314 | Kept with this topic |
 | `watch_github_autopush.cpython-314.pyc` | File: Watch github autopush.cpython 314 | Kept with this topic |
 | `watch_rules_gate.cpython-314.pyc` | File: Watch rules gate.cpython 314 | Kept with this topic |
 | `watch_sheet_drive_sync.cpython-314.pyc` | File: Watch sheet drive sync.cpython 314 | Kept with this topic |
+| `watch_sheet_standards.cpython-314.pyc` | File: Watch sheet standards.cpython 314 | Kept with this topic |
 | `watch_standards_sync.cpython-314.pyc` | File: Watch standards sync.cpython 314 | Kept with this topic |
 | `watch_universal_rules.cpython-314.pyc` | File: Watch universal rules.cpython 314 | Kept with this topic |
 | `watcher_control_gui.cpython-314.pyc` | File: Watcher control gui.cpython 314 | Kept with this topic |
