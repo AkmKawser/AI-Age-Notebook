@@ -438,7 +438,7 @@ const PATTERNS = [
   { n: 8, name: "Cron / Batch / Stream", proto: "SQL · S3 · RPC", col: "amber", desc: "Zero user click! Clock or stream wakes Spark/Flink workers.",
     osi: {
       l7: "SQL · S3-HTTPS · RPC (job schedules)",
-      l6: "TLS 1.3 · gzip / Arrow (Parquet on disk)",
+      l6: "TLS 1.3 · gzip / Arrow / JSON",
       l5: "Pooled worker-to-storage connections",
       l4: "TCP (:5432, :443) high-throughput",
       l3: "IPv4 / IPv6 routing",
