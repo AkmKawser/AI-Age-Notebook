@@ -2106,3 +2106,18 @@ _Dedicated standard for all animated Google Slides presentations across every su
   2. **Never Delete on Rewrite:** Rewriting, replacing, or reformatting the entire Google Doc or Google Slides deck **MUST NEVER** delete or overwrite historical files in **`Assets/Images/`**. Version updated diagrams cleanly (e.g., `fig1-encapsulation-v2.png`) so the full visual history survives permanently.
   3. **Create Automatically:** Whenever creating a new note folder (Rule 153) or adding images to an existing note, ensure `<Note Name>/Assets/Images/` exists and upload the assets there.
 - **Enforcement:** Applies to every agent, script, and deck/note builder across all three projects.
+
+
+### Rule 155: Mandatory Unified Concept Synthesis Diagram ("1-Glance Master Map", All 3 Projects, added 2026-12-29)
+
+- **The Core Principle (Synthesis > Scattered Boxes):** Drawing 5 disconnected small diagrams is not enough. After understanding all **10–12+ concepts** in a topic, every agent **MUST apply deep cognitive synthesis**:
+  1. **Find the Real Relationships First:** Map how every concept *feeds into, constrains, contrasts with, or depends on* the others (causality, lifecycle, feedback loops, hierarchy, trade-off axis).
+  2. **Unify Into One "1-Glance Master Map" Chart:** Design **1 flagship synthesis diagram** per note (modeled on the editorial *field-guide architecture* style — e.g., Page 1 of *The Art of Thinking*) that pulls **all core concepts together on one canvas** so a reader looking at **that single image alone** understands the entire topic end-to-end.
+  3. **Use Creative Visual Anchors & Contrast:** Use physical metaphors, icons, directional loops, and side-by-side contrasts (`Trap/Without` vs. `Fix/With`, `1st-Order` vs. `2nd-Order`, `Analogy` vs. `First Principles`) — **never** a grid of text-heavy rectangles.
+  4. **Pre-Draw Cognitive Checklist (Mandatory Before Rendering):**
+     - *List all core concepts* taught in the note (`N = 6–15`).
+     - *Group & connect them* by real relationship (flow, loop, layer, axis, contrast).
+     - *Pick 1 unifying visual structure / metaphor* that fits the relationships naturally.
+     - *Verify 1-glance clarity:* Can a beginner trace the whole story from this single chart without reading the prose?
+- **Archive Permanently (Rule 154):** Save every Master Map in true original format inside **`<Note Name>/Assets/Images/`** across **`1. Coding`**, **`2. Development`**, and **`3. Artificial Intelligence`**.
+- **Enforcement:** Required in **every** new note and slide deck; checked by **Agent 05 (`rules-auditor`)** alongside Rule 148 (`What Figure N Teaches:`).
