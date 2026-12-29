@@ -940,6 +940,10 @@ Folder for Cloud Computing. Holds the notes of this topic.
 
 Folder for Application Frameworks. Holds the notes of this topic.
 
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0 Project Types and Features (23 Domains · 77 App Types).gdoc` | Note: Project Types and Features (23 Domains · 77 App Types) | Study this topic |
+
 ## `The Notebook/1. Fundamentals/Application Frameworks/Slides - Application Frameworks/`
 
 Slide decks for the note Application Frameworks. Revise the note as slides.
