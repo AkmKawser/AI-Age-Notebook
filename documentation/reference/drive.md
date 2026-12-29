@@ -8,6 +8,49 @@ Source: live listing of the Drive folder.
 
 The project's Drive folder. Holds every note.
 
+## `The Notebook/0. Visual Reference Library/`
+
+Folder for Visual Reference Library. Holds the notes of this topic.
+
+## `The Notebook/0. Visual Reference Library/01_Master_Maps/`
+
+Folder for 01_Master_Maps. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `01_The_Art_of_Thinking_Master_Map.jpg` | Note: 01_The_Art_of_Thinking_Master_Map | Study this topic |
+
+## `The Notebook/0. Visual Reference Library/02_Metaphors_And_Analogies/`
+
+Folder for 02_Metaphors_And_Analogies. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `02_First_Principles_Thinking.jpg` | Note: 02_First_Principles_Thinking | Study this topic |
+| `04_Second_Order_Thinking_Chestertons_Fence.jpg` | Note: 04_Second_Order_Thinking_Chestertons_Fence | Study this topic |
+| `05_Occams_And_Hanlons_Razors.jpg` | Note: 05_Occams_And_Hanlons_Razors | Study this topic |
+| `08_The_Ladder_Of_Inference.jpg` | Note: 08_The_Ladder_Of_Inference | Study this topic |
+| `09_Thought_Experiments.jpg` | Note: 09_Thought_Experiments | Study this topic |
+| `10_Systems_Thinking_And_Epistemic_Humility.jpg` | Note: 10_Systems_Thinking_And_Epistemic_Humility | Study this topic |
+
+## `The Notebook/0. Visual Reference Library/03_Contrasts_And_Protocols/`
+
+Folder for 03_Contrasts_And_Protocols. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `03_The_Inversion_Principle.jpg` | Note: 03_The_Inversion_Principle | Study this topic |
+| `06_Bayesian_Updating.jpg` | Note: 06_Bayesian_Updating | Study this topic |
+| `07_Cognitive_Bias_Auditing.jpg` | Note: 07_Cognitive_Bias_Auditing | Study this topic |
+
+## `The Notebook/0. Visual Reference Library/04_Cartoons_And_Comics/`
+
+Folder for 04_Cartoons_And_Comics. Holds the notes of this topic.
+
+## `The Notebook/0. Visual Reference Library/05_Layouts_And_Typography/`
+
+Folder for 05_Layouts_And_Typography. Holds the notes of this topic.
+
 ## `The Notebook/1. Coding/`
 
 Folder for Coding. Holds the notes of this topic.
@@ -1721,25 +1764,4 @@ Folder for Artificial Intelligence. Holds the notes of this topic.
 | File | Purpose | Use case |
 |---|---|---|
 | `Artificial Intelligence — Master Outline & Document Directory.gsheet` | Spreadsheet: Artificial Intelligence — Master Outline & Document Directory | Track or compare |
-
-## `The Notebook/Agent Images/`
-
-Folder for Agent Images. Holds the notes of this topic.
-
-## `The Notebook/Agent Images/The Art of Thinking (10 Cognitive Frameworks)/`
-
-Folder for The Art of Thinking (10 Cognitive Frameworks). Holds the notes of this topic.
-
-| File | Purpose | Use case |
-|---|---|---|
-| `01_The_Art_of_Thinking_Master_Map.jpg` | Note: 01_The_Art_of_Thinking_Master_Map | Study this topic |
-| `02_First_Principles_Thinking.jpg` | Note: 02_First_Principles_Thinking | Study this topic |
-| `03_The_Inversion_Principle.jpg` | Note: 03_The_Inversion_Principle | Study this topic |
-| `04_Second_Order_Thinking_Chestertons_Fence.jpg` | Note: 04_Second_Order_Thinking_Chestertons_Fence | Study this topic |
-| `05_Occams_And_Hanlons_Razors.jpg` | Note: 05_Occams_And_Hanlons_Razors | Study this topic |
-| `06_Bayesian_Updating.jpg` | Note: 06_Bayesian_Updating | Study this topic |
-| `07_Cognitive_Bias_Auditing.jpg` | Note: 07_Cognitive_Bias_Auditing | Study this topic |
-| `08_The_Ladder_Of_Inference.jpg` | Note: 08_The_Ladder_Of_Inference | Study this topic |
-| `09_Thought_Experiments.jpg` | Note: 09_Thought_Experiments | Study this topic |
-| `10_Systems_Thinking_And_Epistemic_Humility.jpg` | Note: 10_Systems_Thinking_And_Epistemic_Humility | Study this topic |
 
