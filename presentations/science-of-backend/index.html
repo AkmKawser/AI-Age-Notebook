@@ -100,9 +100,9 @@
   .found-card b { font-size: clamp(8.4px, 0.7vw, 10.6px); display: block; margin-bottom: 1px; }
   .found-card span { color: var(--muted); }
   .plug-row {
-    display: grid; grid-template-columns: 1fr 1fr 1fr 0.92fr; gap: 10px; align-items: stretch;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; align-items: stretch;
   }
-  .plug-row .plug-spacer { visibility: hidden; }
+  .plug-row .plug-spacer { display: none; }
   .plug {
     border: 1.5px dashed var(--blue); background: var(--blue-soft); border-radius: 8px; padding: 7px 10px; text-align: center;
     display: flex; flex-direction: column; justify-content: center; gap: 2px;
@@ -341,10 +341,12 @@
 <script>
 const INFO = {
   nfr: ["Requirements & Sizing Math (NFRs)", "Before drawing servers, calculate peak/avg QPS, Read:Write ratio, storage/day, bandwidth, p50/p95/p99 latency, and availability.", "Why First?", "Numbers decide WHEN every dashed plug-in box is actually needed.", "Example", "10 QPS fits on 1 VPS. 100k QPS needs Cache + LB + Queue + Replicas."],
+  dns: ["+ DNS (Route 53 / Geo-DNS)", "Step 0 before any TCP connection: translates domain names (api.site.com) into IP addresses and routes users to the nearest region or CDN edge.", "If: Trigger", "Always needed for public domains; Geo-DNS for multi-region routing.", "Cost", "DNS TTL caching delays instant failover propagation."],
+  s3: ["+ Object Storage (S3 / Blob / GCS)", "Stores large unstructured blobs — images, videos, PDFs, backups & data-lake files — far cheaper and infinitely more scalable than SQL rows.", "If: Trigger", "Media uploads, static assets, backups, or analytics Parquet lakes.", "Cost", "Higher latency than RAM/DB; egress fees & signed URL management."],
   cdn: ["+ CDN Edge (MOVE)", "Serves static & cacheable files from edge servers physically close to users worldwide.", "If: Trigger", "Global users face high RTT latency.", "Cost", "Stale edge cache & purge/invalidation logic."],
-  gw: ["+ API Gateway / WAF (DECIDE)", "Single front door handling TLS, auth (JWT/OAuth2), rate limits (429), and routing.", "If: Trigger", "Abuse/DDoS, shared auth, or many services.", "Cost", "Extra hop (+1–5 ms) & single config risk."],
+  gw: ["+ API Gateway / WAF / Rate Limiter", "Single front door handling TLS termination, Auth (JWT/OAuth2/IdP), rate limits (429), and routing across microservices.", "If: Trigger", "Abuse/DDoS, shared auth, or many services (pair with Service Mesh/Envoy internally).", "Cost", "Extra hop (+1–5 ms) & single config risk."],
   redis: ["+ Redis Cache (REST · RAM)", "Stores hot keys & rate-limit counters in RAM (~0.2 ms) instead of hitting disk (~5–50 ms).", "If: Trigger", "Identical DB reads repeat constantly.", "Cost", "Cache invalidation bugs & volatile RAM."],
-  lb: ["+ Load Balancer & App Server ×N (RUN)", "Spreads traffic across stateless App Server clones so 1 machine can't kill the product.", "If: Trigger", "1 server hits CPU/RAM cap or SPOF.", "Cost", "Externalize sessions into Redis/JWT."],
+  lb: ["+ Load Balancer (L4/L7) & App Server ×N", "L4/L7 Load Balancer spreads traffic evenly across stateless App Server clones so 1 machine can't kill the product.", "If: Trigger", "1 server hits CPU/RAM cap or SPOF (Single Point of Failure).", "Cost", "Must keep App Servers stateless — externalize sessions into Redis/JWT."],
   queue: ["+ Queue (SQS / Kafka) + Workers", "Returns 202 Accepted fast (~2 ms) while background workers process slow/spiky jobs safely.", "If: Trigger", "Slow work blocks user requests.", "Cost", "Eventual consistency, retries & DLQ ops."],
   obs: ["+ Multi-Region + Logs / Metrics / Traces", "Survives data-center outages & alerts on p95/p99 tail latency before users complain.", "If: Trigger", "1 DC outage breaks SLA or blind bugs.", "Cost", "Higher cloud bill & failover drills."],
   replicas: ["+ Read Replicas & Shards (REST)", "Replicas scale reads; sharding splits rows across multiple DBs for write/disk limits.", "If: Trigger", "Primary DB CPU/IOPS/disk maxes out.", "Cost", "Replication lag & hard cross-shard joins."],
@@ -560,13 +562,18 @@ function viewHome() {
       </div>
       <div class="skel-frame">
         <div class="plug-row">
+          <div class="plug slate clickable" onclick="info('dns')">
+            <b>+ DNS (Route 53 / Geo-DNS)</b>
+            <span class="trig">Step 0: domain → IP &amp; region</span>
+            <span class="cost">Cost: TTL lag on failover</span>
+          </div>
           <div class="plug clickable" onclick="info('cdn')">
             <b>+ CDN Edge (MOVE)</b>
             <span class="trig">If: global users lag (high RTT)</span>
             <span class="cost">Cost: stale cache · purges</span>
           </div>
           <div class="plug amber clickable" onclick="info('gw')">
-            <b>+ API Gateway / WAF (DECIDE)</b>
+            <b>+ API Gateway / WAF / Rate Limit</b>
             <span class="trig">If: abuse, auth, or many services</span>
             <span class="cost">Cost: extra hop · config risk</span>
           </div>
@@ -575,22 +582,26 @@ function viewHome() {
             <span class="trig">If: repeated DB reads are slow</span>
             <span class="cost">Cost: invalidation · stale reads</span>
           </div>
-          <div class="plug-spacer"></div>
         </div>
 
         <svg class="conn-strip" viewBox="0 0 1000 26" preserveAspectRatio="none">
-          <line x1="126" y1="0" x2="126" y2="12" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="126" y1="12" x2="212" y2="12" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="212" y1="12" x2="212" y2="21" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <polygon points="207,20 217,20 212,26" fill="#1d4ed8"/>
+          <line x1="122" y1="0" x2="122" y2="12" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <line x1="122" y1="12" x2="196" y2="12" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <line x1="196" y1="12" x2="196" y2="21" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <polygon points="191,20 201,20 196,26" fill="#475569"/>
 
-          <line x1="382" y1="0" x2="382" y2="12" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="382" y1="12" x2="296" y2="12" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="296" y1="12" x2="296" y2="21" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <polygon points="291,20 301,20 296,26" fill="#b45309"/>
+          <line x1="374" y1="0" x2="374" y2="12" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <line x1="374" y1="12" x2="236" y2="12" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <line x1="236" y1="12" x2="236" y2="21" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <polygon points="231,20 241,20 236,26" fill="#1d4ed8"/>
 
-          <line x1="636" y1="0" x2="636" y2="12" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="636" y1="12" x2="572" y2="12" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <line x1="626" y1="0" x2="626" y2="12" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <line x1="626" y1="12" x2="288" y2="12" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <line x1="288" y1="12" x2="288" y2="21" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <polygon points="283,20 293,20 288,26" fill="#b45309"/>
+
+          <line x1="878" y1="0" x2="878" y2="12" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <line x1="878" y1="12" x2="572" y2="12" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 4"/>
           <line x1="572" y1="12" x2="572" y2="21" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 4"/>
           <polygon points="567,20 577,20 572,26" fill="#0f766e"/>
         </svg>
@@ -622,39 +633,48 @@ function viewHome() {
         </div>
 
         <svg class="conn-strip" viewBox="0 0 1000 26" preserveAspectRatio="none">
-          <line x1="126" y1="26" x2="126" y2="14" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="126" y1="14" x2="250" y2="14" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="250" y1="14" x2="250" y2="5" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <polygon points="245,6 255,6 250,0" fill="#1d4ed8"/>
+          <line x1="122" y1="26" x2="122" y2="14" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <line x1="122" y1="14" x2="338" y2="14" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <line x1="338" y1="14" x2="338" y2="5" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <polygon points="333,6 343,6 338,0" fill="#1d4ed8"/>
 
-          <line x1="382" y1="26" x2="382" y2="14" stroke="#6d28d9" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="382" y1="14" x2="424" y2="14" stroke="#6d28d9" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <line x1="374" y1="26" x2="374" y2="14" stroke="#6d28d9" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <line x1="374" y1="14" x2="424" y2="14" stroke="#6d28d9" stroke-width="1.8" stroke-dasharray="5 4"/>
           <line x1="424" y1="14" x2="424" y2="5" stroke="#6d28d9" stroke-width="1.8" stroke-dasharray="5 4"/>
           <polygon points="419,6 429,6 424,0" fill="#6d28d9"/>
 
-          <line x1="636" y1="26" x2="636" y2="14" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="636" y1="14" x2="660" y2="14" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="660" y1="14" x2="660" y2="5" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <polygon points="655,6 665,6 660,0" fill="#475569"/>
+          <line x1="626" y1="26" x2="626" y2="14" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <line x1="626" y1="14" x2="480" y2="14" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <line x1="480" y1="14" x2="480" y2="5" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <polygon points="475,6 485,6 480,0" fill="#0f766e"/>
+
+          <line x1="878" y1="26" x2="878" y2="14" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <line x1="878" y1="14" x2="690" y2="14" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <line x1="690" y1="14" x2="690" y2="5" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <polygon points="685,6 695,6 690,0" fill="#475569"/>
         </svg>
 
         <div class="plug-row">
           <div class="plug clickable" onclick="info('lb')">
-            <b>+ LB &amp; App Server ×N (RUN)</b>
+            <b>+ Load Balancer (L4/L7) &amp; App ×N</b>
             <span class="trig">If: 1 server hits CPU cap / SPOF</span>
             <span class="cost">Cost: stateless app · external sessions</span>
           </div>
           <div class="plug purple clickable" onclick="info('queue')">
             <b>+ Queue (SQS/Kafka) + Workers</b>
             <span class="trig">If: slow or spiky jobs block users</span>
-            <span class="cost">Cost: eventual consistency · retries &amp; DLQ</span>
+            <span class="cost">Cost: eventual consistency · DLQ</span>
+          </div>
+          <div class="plug teal clickable" onclick="info('s3')">
+            <b>+ Object Storage (S3 / Blob)</b>
+            <span class="trig">If: videos, images, PDFs, backups</span>
+            <span class="cost">Cost: higher latency · egress fees</span>
           </div>
           <div class="plug slate clickable" onclick="info('obs')">
             <b>+ Multi-Region + Logs / Metrics</b>
             <span class="trig">If: DC outage kills SLA or blind bugs</span>
-            <span class="cost">Cost: higher cloud bill · failover drills</span>
+            <span class="cost">Cost: cloud bill · failover drills</span>
           </div>
-          <div class="plug-spacer"></div>
         </div>
       </div>
       <div class="found-strip">
