@@ -968,6 +968,10 @@ Folder for Application Frameworks. Holds the notes of this topic.
 | `0.29 GraphQL Support.gdoc` | Note: GraphQL Support | Study this topic |
 | `0.3 Application Starter Kits.gdoc` | Note: Application Starter Kits | Study this topic |
 | `0.30 Admin Panels.gdoc` | Note: Admin Panels | Study this topic |
+| `0.31 Frontend Assets & Bundling.gdoc` | Note: Frontend Assets & Bundling | Study this topic |
+| `0.31 Frontend Assets & Bundling.md` | Note: Frontend Assets & Bundling | Study this topic |
+| `0.32 Search.gdoc` | Note: Search | Study this topic |
+| `0.33 API Versioning & Health Checks.gdoc` | Note: API Versioning & Health Checks | Study this topic |
 | `0.4 Template Engines.gdoc` | 0.4 Template Engines: the method or comparison used for case studies | Start any new case study from it |
 | `0.5 Framework Architecture Deep Dive (MVC MVT).gdoc` | Note: Framework Architecture Deep Dive (MVC MVT) | Study this topic |
 | `0.5 Framework Architecture Deep Dive (MVC MVT).md` | Note: Framework Architecture Deep Dive (MVC MVT) | Study this topic |
