@@ -964,6 +964,18 @@ Folder for API. Holds the notes of this topic.
 | `0.4 REST API.gdoc` | Note: REST API | Study this topic |
 | `0.5 Security, Governance & Observability.gdoc` | Note: Security, Governance & Observability | Study this topic |
 
+## `The Notebook/2. Development/1. Fundamentals/04. API/Assets/`
+
+Folder for Assets. Holds the notes of this topic.
+
+## `The Notebook/2. Development/1. Fundamentals/04. API/Assets/Images/`
+
+Folder for Images. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `12_API_Design_Patterns.jpg` | Note: 12_API_Design_Patterns | Study this topic |
+
 ## `The Notebook/2. Development/1. Fundamentals/06. Database/`
 
 Folder for Database. Holds the notes of this topic.
