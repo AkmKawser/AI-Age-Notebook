@@ -5397,3 +5397,19 @@ This file records the chronological session log of all user requests, architectu
      - **Scenes 4–10:** Tier 3 **Playwright Layered Vector Cartoon Scenes** (`2560×1440` PNGs per Rule 147 after Nano Banana hit daily quota on Scene 4).
   2. Built & passed `watch_rules_gate.py check --type deck` (`39` slides, `S1..S10` jump bar pills, `Movie` top-nav button), updated live Google Slides deck **`1DqboO1IOz7g4DGkbBVUS351FxvTYfmfPQTSszcupflo`** **in-place**, deleted temp `.pptx` (Rule 125).
   3. Updated Master Sheet **`1. Fundamentals!D29`** link label to **`Open Deck (39 Slides · Movie) ↗`**.
+
+---
+
+## 📅 Session: Rule 152 Universal Standard & 34/34 Decks Upgraded to Pure Cartoon Movie Storyboards
+
+- **Timestamp**: 2026-12-29
+- **User Instruction**:
+  > *"ইউনিভার্সাল রুলসটা অ্যাড করো এবং আমাদের এখন পর্যন্ত যতগুলো নোট আছে, সবগুলোতে এই কার্টুনের বিষয়গুলো অ্যাড করো। এটাই আমাদের এখনকার নতুন স্ট্যান্ডার্ড।"*
+- **Actions Executed:**
+  1. Locked **Rule 152 (Multi-Scene Pure Cartoon Movie Storyboard Standard)** into `rules/universal_rules.md`, `AGENTS.md`, `documentation/slide-gold-standard.md`, and `engine/scripts/watch_rules_gate.py` (`REVIEWED_UP_TO = 152`).
+  2. Built permanent reusable **Tier 3 Cartoon Movie Engine** ([`engine/scripts/render_cartoon_movie.py`](../engine/scripts/render_cartoon_movie.py)) featuring consistent characters (**Alex** blue hoodie + glasses + laptop, **Maya** teal sweater + headphones + phone), helper bots, and plain-English bottom subtitles (`2560×1440` PNGs).
+  3. Built, gate-checked (`watch_rules_gate.py check --type deck`), uploaded **live in-place**, and deleted temp `.pptx` (Rule 125) for **ALL `34/34` Hussein Nasser Master Storyboard decks**:
+     - **13/13 Backend Protocols:** `0.1`, `0.3`–`0.12` (`39` slides), `0.13 WebRTC` (`39` slides, Tier 1 Nano Banana S1–S3 + Tier 3 S4–S10), **`0.2 OSI Model` (`58` slides**, preserving Course Animations A & B `p31–p48` + Movie `Slides 49–58`).
+     - **9/9 Communication Patterns:** `0.1`–`0.5`, `0.7`–`0.10` (`39` slides each).
+     - **12/12 Execution Patterns:** `0.1`–`0.12` (`39` slides each).
+  4. Updated all **34** Master Sheet `Slides Link` (`Col D`) labels to **`Open Deck (39 Slides · Movie) ↗`** (`58 Slides · Movie` for `0.2`), marked all 34 `Synced` under `STD-2bc762ac`, verified `SHEET AUDIT PASS`, and pushed to `origin/main`.

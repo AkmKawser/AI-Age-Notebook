@@ -1,14 +1,14 @@
 # Standards Sync Status (Auto-Generated · Sheet-First v2)
 
 > Managed by `engine/scripts/watch_standards_sync.py`. Do not edit by hand.
-> **Last Scan:** `2026-12-29 06:26` · **Active Standard Hash:** `STD-2bc762ac` · **Sheet Live Read:** `False`
+> **Last Scan:** `2026-12-29 06:27` · **Active Standard Hash:** `STD-2bc762ac` · **Sheet Live Read:** `False`
 > **Master Sheet:** [`1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`](https://docs.google.com/spreadsheets/d/1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0/edit)
 
 ## 1. Summary Dashboard
 
 | Total Topics | Written / Migrated | Synced (Latest Std) | Needs Update | Planned | Sheet Drift Pending |
 |---:|---:|---:|---:|---:|---:|
-| 321 | 153 | **0** | **153** | 168 | **38** |
+| 321 | 153 | **34** | **119** | 168 | **4** |
 
 ## 2. Active Standard Fingerprints
 
@@ -23,57 +23,58 @@
 | System Design Rules | `rules/rules-system_design.md` | `7274bdb1` |
 | Rules Gate Checker | `engine/scripts/watch_rules_gate.py` | `2b0bfe98` |
 
-## 3. Synced Notes (`STD-2bc762ac`) — 0
+## 3. Synced Notes (`STD-2bc762ac`) — 34
 
-_None currently match the active standard hash._
+| Tab:Row | Sub-Topic | Title | Last Synced |
+|---|---|---|---|
+| `1. Fundamentals:5` | Backend Communication Design Patterns | 0.1 Request–Response Pattern (Anatomy & Mechanics) | 2026-12-29 06:27 |
+| `1. Fundamentals:6` | Backend Communication Design Patterns | 0.2 Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget) | 2026-12-29 06:27 |
+| `1. Fundamentals:7` | Backend Communication Design Patterns | 0.3 Short Polling vs. Long Polling (The Hanging GET) | 2026-12-29 06:27 |
+| `1. Fundamentals:8` | Backend Communication Design Patterns | 0.4 Push & WebSockets (Full-Duplex Bidirectional Streams) | 2026-12-29 06:27 |
+| `1. Fundamentals:9` | Backend Communication Design Patterns | 0.5 Server-Sent Events (SSE — Unidirectional HTTP Push) | 2026-12-29 06:27 |
+| `1. Fundamentals:11` | Backend Communication Design Patterns | 0.7 Publish–Subscribe (Pub/Sub), Competing Consumers & Event Streaming | 2026-12-29 06:27 |
+| `1. Fundamentals:12` | Backend Communication Design Patterns | 0.8 Multiplexing vs. Demultiplexing (HTTP/2 & Connection Pooling) | 2026-12-29 06:27 |
+| `1. Fundamentals:13` | Backend Communication Design Patterns | 0.9 Stateful vs. Stateless Backends | 2026-12-29 06:27 |
+| `1. Fundamentals:14` | Backend Communication Design Patterns | 0.10 Sidecar Pattern (Decoupled Infrastructure Proxy) | 2026-12-29 06:27 |
+| `1. Fundamentals:17` | Backend Protocols | 0.1 Protocol Properties (Format, State, Duplex, Framing & Encoding) | 2026-12-29 06:27 |
+| `1. Fundamentals:18` | Backend Protocols | 0.2 OSI Model (Backend Engineer's View of the 7 Layers) | 2026-12-29 06:27 |
+| `1. Fundamentals:19` | Backend Protocols | 0.3 Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation) | 2026-12-29 06:27 |
+| `1. Fundamentals:20` | Backend Protocols | 0.4 UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases) | 2026-12-29 06:27 |
+| `1. Fundamentals:21` | Backend Protocols | 0.5 TCP (3-Way Handshake, Segments, Flow & Congestion Control) | 2026-12-29 06:27 |
+| `1. Fundamentals:22` | Backend Protocols | 0.6 TLS (Transport Layer Security — Handshake, Keys & 0-RTT) | 2026-12-29 06:27 |
+| `1. Fundamentals:23` | Backend Protocols | 0.7 HTTP/1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking) | 2026-12-29 06:27 |
+| `1. Fundamentals:24` | Backend Protocols | 0.8 HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) | 2026-12-29 06:27 |
+| `1. Fundamentals:25` | Backend Protocols | 0.9 WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) | 2026-12-29 06:27 |
+| `1. Fundamentals:26` | Backend Protocols | 0.10 HTTP/2 (Binary Framing, Streams, Multiplexing & HPACK) | 2026-12-29 06:27 |
+| `1. Fundamentals:27` | Backend Protocols | 0.11 HTTP/3 (QUIC over UDP, 0-RTT & Stream Independence) | 2026-12-29 06:27 |
+| `1. Fundamentals:28` | Backend Protocols | 0.12 gRPC (HTTP/2 + Protobuf, RPC Modes & Deadlines) | 2026-12-29 06:27 |
+| `1. Fundamentals:29` | Backend Protocols | 0.13 WebRTC (Peer-to-Peer, STUN, TURN, ICE & SDP) | 2026-12-29 06:27 |
+| `1. Fundamentals:57` | Backend Execution Patterns | 0.1 Processes, Threads & CPU Time Competition (Kernel Scheduling) | 2026-12-29 06:27 |
+| `1. Fundamentals:58` | Backend Execution Patterns | 0.2 How the Backend Accepts Connections (SYN Queue & Accept Queue) | 2026-12-29 06:27 |
+| `1. Fundamentals:59` | Backend Execution Patterns | 0.3 Reading & Sending Socket Data (Kernel Receive & Send Buffers) | 2026-12-29 06:27 |
+| `1. Fundamentals:60` | Backend Execution Patterns | 0.4 The Listener, Acceptor & Reader Architecture | 2026-12-29 06:27 |
+| `1. Fundamentals:61` | Backend Execution Patterns | 0.5 Single Listener, Acceptor & Reader Thread Pattern | 2026-12-29 06:27 |
+| `1. Fundamentals:62` | Backend Execution Patterns | 0.6 Single Listener, Acceptor & Multiple Readers Thread Pattern | 2026-12-29 06:27 |
+| `1. Fundamentals:63` | Backend Execution Patterns | 0.7 Single Listener, Acceptor, Reader with Message Load Balancing | 2026-12-29 06:27 |
+| `1. Fundamentals:64` | Backend Execution Patterns | 0.8 Multiple Acceptor Threads on a Single Socket Pattern | 2026-12-29 06:27 |
+| `1. Fundamentals:65` | Backend Execution Patterns | 0.9 Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT) | 2026-12-29 06:27 |
+| `1. Fundamentals:66` | Backend Execution Patterns | 0.10 Backend Idempotency (Retries, Keys & Safe Execution) | 2026-12-29 06:27 |
+| `1. Fundamentals:67` | Backend Execution Patterns | 0.11 Nagle's Algorithm & TCP_NODELAY (Small-Packet Latency) | 2026-12-29 06:27 |
+| `1. Fundamentals:68` | Backend Execution Patterns | 0.12 When to Use Threads (Processes vs. Threads vs. Async I/O) | 2026-12-29 06:27 |
 
-## 4. Written Notes That Need Update (153)
+## 4. Written Notes That Need Update (119)
 
 | Tab:Row | Sub-Topic | Title | Sheet Currently | Missing Upgrades |
 |---|---|---|---|---|
 | `1. Fundamentals:3` | Science of Backend Engineering | Science of Backend Engineering | `Synced` | Note (8-Section / 9.7in / R151), Universal Note Builder (R151), Slide (Zero-GIF / R138+), Opener (universal_opener.py), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:5` | Backend Communication Design Patterns | 0.1 Request–Response Pattern (Anatomy & Mechanics) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:6` | Backend Communication Design Patterns | 0.2 Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:7` | Backend Communication Design Patterns | 0.3 Short Polling vs. Long Polling (The Hanging GET) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:8` | Backend Communication Design Patterns | 0.4 Push & WebSockets (Full-Duplex Bidirectional Streams) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:9` | Backend Communication Design Patterns | 0.5 Server-Sent Events (SSE — Unidirectional HTTP Push) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
 | `1. Fundamentals:10` | Backend Communication Design Patterns | 0.6 Webhooks (Reverse APIs & Outbound Event Callbacks) | `Synced` | Note (8-Section / 9.7in / R151), Universal Note Builder (R151), Slide (Zero-GIF / R138+), Opener (universal_opener.py), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:11` | Backend Communication Design Patterns | 0.7 Publish–Subscribe (Pub/Sub), Competing Consumers & Event Streaming | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:12` | Backend Communication Design Patterns | 0.8 Multiplexing vs. Demultiplexing (HTTP/2 & Connection Pooling) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:13` | Backend Communication Design Patterns | 0.9 Stateful vs. Stateless Backends | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:14` | Backend Communication Design Patterns | 0.10 Sidecar Pattern (Decoupled Infrastructure Proxy) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
 | `1. Fundamentals:15` | Backend Communication Design Patterns | 0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker) | `Synced` | Note (8-Section / 9.7in / R151), Universal Note Builder (R151), Slide (Zero-GIF / R138+), Opener (universal_opener.py), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:17` | Backend Protocols | 0.1 Protocol Properties (Format, State, Duplex, Framing & Encoding) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:18` | Backend Protocols | 0.2 OSI Model (Backend Engineer's View of the 7 Layers) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:19` | Backend Protocols | 0.3 Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:20` | Backend Protocols | 0.4 UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:21` | Backend Protocols | 0.5 TCP (3-Way Handshake, Segments, Flow & Congestion Control) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:22` | Backend Protocols | 0.6 TLS (Transport Layer Security — Handshake, Keys & 0-RTT) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:23` | Backend Protocols | 0.7 HTTP/1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:24` | Backend Protocols | 0.8 HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:25` | Backend Protocols | 0.9 WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:26` | Backend Protocols | 0.10 HTTP/2 (Binary Framing, Streams, Multiplexing & HPACK) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:27` | Backend Protocols | 0.11 HTTP/3 (QUIC over UDP, 0-RTT & Stream Independence) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:28` | Backend Protocols | 0.12 gRPC (HTTP/2 + Protobuf, RPC Modes & Deadlines) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:29` | Backend Protocols | 0.13 WebRTC (Peer-to-Peer, STUN, TURN, ICE & SDP) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
 | `1. Fundamentals:31` | API Overview & Communication Patterns | API Overview & Communication Patterns (Core Mental Model, Patterns & Transport) | `Needs Update` | Note (8-Section / 9.7in / R151), Universal Note Builder (R151), Slide (Zero-GIF / R138+), Diagram (Pro C4-Plus 4K), Opener (universal_opener.py), Universal Rules (R151), System Design Rules, Rules Gate Checker |
 | `1. Fundamentals:33` | API Overview & Communication Patterns | Rest API | `Needs Update` | Note (8-Section / 9.7in / R151), Universal Note Builder (R151), Slide (Zero-GIF / R138+), Diagram (Pro C4-Plus 4K), Opener (universal_opener.py), Universal Rules (R151), System Design Rules, Rules Gate Checker |
 | `1. Fundamentals:34` | API Overview & Communication Patterns | How to design api | `Needs Update` | Note (8-Section / 9.7in / R151), Universal Note Builder (R151), Slide (Zero-GIF / R138+), Diagram (Pro C4-Plus 4K), Opener (universal_opener.py), Universal Rules (R151), System Design Rules, Rules Gate Checker |
 | `1. Fundamentals:36` | API Overview & Communication Patterns | Security, Governance & Observability | `Needs Update` | Note (8-Section / 9.7in / R151), Universal Note Builder (R151), Slide (Zero-GIF / R138+), Diagram (Pro C4-Plus 4K), Opener (universal_opener.py), Universal Rules (R151), System Design Rules, Rules Gate Checker |
 | `1. Fundamentals:40` | API Collection | — | `Needs Update` | Note (8-Section / 9.7in / R151), Universal Note Builder (R151), Slide (Zero-GIF / R138+), Diagram (Pro C4-Plus 4K), Opener (universal_opener.py), Universal Rules (R151), System Design Rules, Rules Gate Checker |
 | `1. Fundamentals:42` | Operating Systems | 0.1 What Is a Server? (Hardware, OS Kernel, Ports & Request Lifecycle) | `Needs Update` | Note (8-Section / 9.7in / R151), Universal Note Builder (R151), Slide (Zero-GIF / R138+), Diagram (Pro C4-Plus 4K), Opener (universal_opener.py), Universal Rules (R151), System Design Rules, Rules Gate Checker |
-| `1. Fundamentals:57` | Backend Execution Patterns | 0.1 Processes, Threads & CPU Time Competition (Kernel Scheduling) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:58` | Backend Execution Patterns | 0.2 How the Backend Accepts Connections (SYN Queue & Accept Queue) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:59` | Backend Execution Patterns | 0.3 Reading & Sending Socket Data (Kernel Receive & Send Buffers) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:60` | Backend Execution Patterns | 0.4 The Listener, Acceptor & Reader Architecture | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:61` | Backend Execution Patterns | 0.5 Single Listener, Acceptor & Reader Thread Pattern | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:62` | Backend Execution Patterns | 0.6 Single Listener, Acceptor & Multiple Readers Thread Pattern | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:63` | Backend Execution Patterns | 0.7 Single Listener, Acceptor, Reader with Message Load Balancing | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:64` | Backend Execution Patterns | 0.8 Multiple Acceptor Threads on a Single Socket Pattern | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:65` | Backend Execution Patterns | 0.9 Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:66` | Backend Execution Patterns | 0.10 Backend Idempotency (Retries, Keys & Safe Execution) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:67` | Backend Execution Patterns | 0.11 Nagle's Algorithm & TCP_NODELAY (Small-Packet Latency) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
-| `1. Fundamentals:68` | Backend Execution Patterns | 0.12 When to Use Threads (Processes vs. Threads vs. Async I/O) | `Synced` | Slide (Zero-GIF / R138+), Universal Rules (R151), Rules Gate Checker |
 | `1. Fundamentals:70` | Networking | 0.1 What Is a Network? Hosts, Client-Server, Peer-to-Peer, LAN and WAN | `Needs Update` | Note (8-Section / 9.7in / R151), Universal Note Builder (R151), Slide (Zero-GIF / R138+), Diagram (Pro C4-Plus 4K), Opener (universal_opener.py), Universal Rules (R151), System Design Rules, Rules Gate Checker |
 | `1. Fundamentals:71` | Networking | 0.2 Signals and Media: Bits, Copper, Fibre, Radio, Bandwidth and Latency | `Needs Update` | Note (8-Section / 9.7in / R151), Universal Note Builder (R151), Slide (Zero-GIF / R138+), Diagram (Pro C4-Plus 4K), Opener (universal_opener.py), Universal Rules (R151), System Design Rules, Rules Gate Checker |
 | `1. Fundamentals:72` | Networking | 0.3 Protocols and Standards: Message Rules and Packet Switching | `Needs Update` | Note (8-Section / 9.7in / R151), Universal Note Builder (R151), Slide (Zero-GIF / R138+), Diagram (Pro C4-Plus 4K), Opener (universal_opener.py), Universal Rules (R151), System Design Rules, Rules Gate Checker |
