@@ -236,3 +236,8 @@ share link in the table. There is no separate source file, list or folder.
   - Consistent characters (**Alex** blue hoodie + glasses + laptop/phone, **Maya** teal sweater + headphones + smartphone + topic-specific actors).
   - Follows **Rule 147 3-Tier Pipeline**: Tier 1 **Nano Banana (`image-generator`)** primary → Tier 3 **Playwright Layered Vector Cartoon Scenes (`2560×1440` PNG)** guaranteed fallback on daily quota exhaustion.
   - **Reference Deck:** `0.13 WebRTC` (`1DqboO1IOz7g4DGkbBVUS351FxvTYfmfPQTSszcupflo`, **39 slides**).
+
+## Rule 153 — Mandatory Per-Note Folder Structure on Google Drive (added 2026-12-29)
+
+- **One Note = One Matching Folder:** Every sub-topic/note **MUST** live inside its own Google Drive folder with the **exact same name** as its Google Doc and Google Slides deck (`<Category>/<Note Name>/<Note Name>` Doc + matching Slides deck inside that same folder).
+- **NEVER** dump multiple Docs flat inside one parent category folder or create a shared `Slides - <Category>` folder mixing multiple topics.
