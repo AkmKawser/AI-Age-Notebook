@@ -183,11 +183,13 @@ Most scripts build one particular note or slide deck; a smaller core is reused. 
 
 ## Watchers and sync
 
-On Windows, one command starts all ten background watchers:
+On Windows, one command starts all ten background watchers (or open the GUI control panel at [`watcher_gui/Watcher_Control.vbs`](watcher_gui/Watcher_Control.vbs)):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File engine\scripts\start_watchers.ps1
 ```
+
+![AI-Age Notebook — Watcher Control Panel (10/10 Running)](architecture/architecture%20image/watcher_control_panel.png)
 
 | Watcher | Job |
 |---|---|
