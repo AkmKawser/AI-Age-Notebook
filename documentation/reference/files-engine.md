@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1623 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1624 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -236,6 +236,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `refactor_uml_chapters.py` | refactor_uml_chapters.py | Run or imported by the note tools |
 | `remake_canonical_diagrams.py` | remake_canonical_diagrams.py | Run or imported by the note tools |
 | `render_all_catalog_diagrams.py` | Renderer: Render all catalog diagrams (from its name; the file has no description) | Run to turn drawings into images |
+| `render_cartoon_movie.py` | Rule 152 Reusable Cartoon Movie Engine (Tier 3 Playwright Layered Vector Scenes, 2560x1440). | Run to turn drawings into images |
 | `route_books.py` | engine/scripts/route_books.py Scans AI-Age-Notebook/Ingestion/Random/ for newly uploaded files, lists valid topics/**/Data_Ingestion/&lt;Channel> targets for HITL selection, and routes the chosen file into its target Dat | Run or imported by the note tools |
 | `rules_checklist.py` | One entry for EVERY rule in rules/universal_rules.md, plus the deep content checks of a Concept note. | Run or imported by the note tools |
 | `scaffold_engine.py` | scripts/scaffold_engine.py Automated Query Subfolder Creator & Real-Time Directory Watcher | Run or imported by the note tools |
