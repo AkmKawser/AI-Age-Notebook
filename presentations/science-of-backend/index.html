@@ -404,12 +404,22 @@
   .api-bar code { font-family: Consolas, monospace; background: #fff; border: 1px solid #bfdbfe; padding: 1px 5px; border-radius: 4px; color: #0f172a; font-size: 0.94em; }
 
   /* FOUNDATION BLUEPRINT (NEW LANDING SCREEN BEFORE ANIMATION) */
-  .bp-banner {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
-    background: linear-gradient(90deg, #eff6ff 0%, #ecfdf5 100%); border: 1.6px solid #1d4ed8;
-    border-radius: 8px; padding: 7px 14px; font-size: clamp(9.5px, 0.8vw, 12px); color: #0f172a;
+  @keyframes goldenGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(250,204,21,0.55), 0 0 14px rgba(250,204,21,0.45); }
+    50% { box-shadow: 0 0 0 5px rgba(250,204,21,0.18), 0 0 26px rgba(245,158,11,0.72); }
   }
-  .bp-banner b.hl { color: #1d4ed8; }
+  .bp-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0;
+    background: linear-gradient(90deg, #fef08a 0%, #fde047 50%, #fef9c3 100%);
+    border: 2px solid #eab308; border-radius: 9px; padding: 9px 15px;
+    font-size: clamp(10.5px, 0.88vw, 13.5px); font-weight: 700; color: #1c1917;
+    animation: goldenGlow 2.4s ease-in-out infinite;
+  }
+  .bp-banner b { font-weight: 900; color: #0f172a; }
+  .bp-banner b.hl {
+    background: #854d0e; color: #fef08a; padding: 2px 8px; border-radius: 5px;
+    font-weight: 900; letter-spacing: 0.4px; margin-right: 4px;
+  }
   .bp-pills { display: flex; gap: 6px; flex-shrink: 0; }
   .bp-layout {
     flex: 1; min-height: 0; display: grid; grid-template-columns: 1.58fr 1fr; gap: 12px;
