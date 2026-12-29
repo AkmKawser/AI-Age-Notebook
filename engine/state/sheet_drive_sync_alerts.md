@@ -1,3 +1,29 @@
-# Sheet ↔ Drive Sync Alerts
+# Sheet ↔ Drive Sync Alerts (Deletion Approval — Rule 135)
 
-> Last Scan: `2026-12-27 22:28` · **All synced — 0 pending deletion alerts.**
+> Last Scan: `2026-12-29 08:50` · **Nothing is auto-deleted or auto-restored.**
+
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`Science of Backend`** (Master Sheet (`1. Fundamentals`, row 3), Google Doc `16je6iDXAxbsY5UTzozjf49kf_a0Azs1cw2cvjuz9RXY`, no linked Slides).
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`0.0 Operating Systems - Overview`** (Master Sheet (`1. Fundamentals`, row 5), Google Doc `1RTJ3LTbzJ9XtXayM9wThR1gD2lLCpTqSBnIZH6oWXp0`, no linked Slides).
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`0.0 Networking - Overview`** (Master Sheet (`1. Fundamentals`, row 21), Google Doc `1FZRml8bP4Osn88Qv3q03KWY3rqo0aqSCf1bhY-tlmsg`, no linked Slides).
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`0.0 API - Overview`** (Master Sheet (`1. Fundamentals`, row 61), Google Doc `1NrS0ZWeRtBGtZZlkju5IhkX0YF-_dIvE30GNH6sgLiA`, no linked Slides).
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`0.0 Backend Communication Design Patterns - Overview`** (Master Sheet (`1. Fundamentals`, row 72), Google Doc `1QRIBhPubRxBDf1e40OAnn9p3TwiFrgeK5xqNhVn6_8I`, no linked Slides).
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`0.0 Database - Overview`** (Master Sheet (`1. Fundamentals`, row 85), Google Doc `1jTUiBSlDKI_1WlcCwYsBa_hRqZfDBc6_0yQFfzU0mnI`, no linked Slides).
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`0.0 Security and IAM - Overview`** (Master Sheet (`1. Fundamentals`, row 109), Google Doc `18a-cHuwQOf_36V9vtx3LJ0xIgQLAKj12Q5wV5dECGyg`, no linked Slides).
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`0.0 Software Architecture & Principles - Overview`** (Master Sheet (`1. Fundamentals`, row 147), Google Doc `1XrMioKJ1TpE71mQS-RQaEuKuEi1XGo6uXAir5GQxRQ8`, no linked Slides).
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`0.0 System Requirements - Overview`** (Master Sheet (`1. Fundamentals`, row 162), Google Doc `1yUYW3pSAgLo-xfznukvzoR709BaP4DK6Jk2dWbZoeF8`, no linked Slides).
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`0.0 Frameworks, Frontend & Tech Stack - Overview`** (Master Sheet (`1. Fundamentals`, row 171), Google Doc `1ucxhmKQjyQIve7-09H7640NMla8CCBydbFL_VhYggnI`, no linked Slides).
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`Science of Backend Language Frameworks`** (Master Sheet (`1. Fundamentals`, row 172), Google Doc `19p1xvc54cTzRmdBTxolF1oezTDF4QTKamZoHQjRxG0Y`, no linked Slides).
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`0.1b Sync vs. Async Application Servers (Gunicorn vs. Uvicorn & Hybrid Workers)`** (Master Sheet (`1. Fundamentals`, row 173), Google Doc `19p1xvc54cTzRmdBTxolF1oezTDF4QTKamZoHQjRxG0Y`, no linked Slides).
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`Frontend & Design System Fundamentals`** (Master Sheet (`1. Fundamentals`, row 174), Google Doc `1sPeRsoNnr1bgwZJoFd5amaG9xxtD6uGcMpfXmQtXEuE`, no linked Slides).
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`0.1 Design Tokens & Visual Primitives (Taxonomy, WCAG Contrast, Style Dictionary, CSS Vars)`** (Master Sheet (`1. Fundamentals`, row 175), Google Doc `1sPeRsoNnr1bgwZJoFd5amaG9xxtD6uGcMpfXmQtXEuE`, no linked Slides).
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`0.2 Component Architecture & Composition (Atomic Design, Props API, Headless, Compound)`** (Master Sheet (`1. Fundamentals`, row 176), Google Doc `1sPeRsoNnr1bgwZJoFd5amaG9xxtD6uGcMpfXmQtXEuE`, no linked Slides).
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`0.3 State Management & Data Flow (Local, Global Client & Server State / TanStack Query)`** (Master Sheet (`1. Fundamentals`, row 177), Google Doc `1sPeRsoNnr1bgwZJoFd5amaG9xxtD6uGcMpfXmQtXEuE`, no linked Slides).
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`0.4 Accessibility (a11y) & Usability Engineering (WCAG 2.1/2.2, ARIA, Focus, Screen Readers)`** (Master Sheet (`1. Fundamentals`, row 178), Google Doc `1sPeRsoNnr1bgwZJoFd5amaG9xxtD6uGcMpfXmQtXEuE`, no linked Slides).
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`0.5 Packaging, Governance & Tooling (Storybook, Chromatic, Turborepo, Bundling, SemVer)`** (Master Sheet (`1. Fundamentals`, row 179), Google Doc `1sPeRsoNnr1bgwZJoFd5amaG9xxtD6uGcMpfXmQtXEuE`, no linked Slides).
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`0.0 Testing - Overview`** (Master Sheet (`1. Fundamentals`, row 181), Google Doc `1EC0wLvEJDLHOle2Bo7ym5YabZhhDr5-Ym_CTrXd2wkM`, no linked Slides).
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`0.0 SDLC - Overview`** (Master Sheet (`1. Fundamentals`, row 192), Google Doc `1XK1B1C8gFdIK9MLVp8hO35523nPlDh-7tGSowBEGmL8`, no linked Slides).
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`0.0 CI/CD & Deployment - Overview`** (Master Sheet (`1. Fundamentals`, row 196), Google Doc `1WkfDTwRrOznKPdpYIyuPozaSOr7Jdt-ASE2K0ZXESR4`, no linked Slides).
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`0.0 DevOps & SRE - Overview`** (Master Sheet (`1. Fundamentals`, row 202), Google Doc `1MEGXO9gh20BgcF_6vlXitxiVbo51yk1Ew3HkvqCr8qE`, no linked Slides).
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`0.0 Cloud Computing - Overview`** (Master Sheet (`1. Fundamentals`, row 208), Google Doc `1MtjaUkBRzzyHvypGchm-SQ9MtaR54cjkPSEi7w7RLNk`, no linked Slides).
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`8.0 How to Answer a System Design Interview (Framework)`** (Master Sheet (`2. HLD`, row 81), no linked Doc, no linked Slides).
+- **[APPROVAL NEEDED · Sheet → Drive (Row Deleted)]** Row **`0.0 Real-World Projects - Overview`** (Master Sheet (`4. Projects`, row 3), Google Doc `1-O7Z8mhemiJk2qNnvIX9RF4snJu5Whj4DC5lrMM2jX0`, no linked Slides).
