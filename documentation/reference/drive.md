@@ -206,6 +206,7 @@ Folder for Images. Holds the notes of this topic.
 
 | File | Purpose | Use case |
 |---|---|---|
+| `all_8_patterns_osi_stack.png` | Note: all_8_patterns_osi_stack | Study this topic |
 | `system_design_75_25_diagram.png` | Note: system_design_75_25_diagram | Study this topic |
 | `system_design_inside_osi.png` | Note: system_design_inside_osi | Study this topic |
 
