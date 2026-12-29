@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-163 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+164 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -183,6 +183,7 @@ How the project is designed.
 | `multi_agent_architecture.png` | Picture: Multi agent architecture | Shown in the README; redrawn by watch_architecture.py |
 | `rule_categories.png` | Picture: Rule categories | Shown in the README; redrawn by watch_architecture.py |
 | `script_categories.png` | Picture: Script categories | Shown in the README; redrawn by watch_architecture.py |
+| `watcher_control_panel.png` | Picture: Watcher control panel | Shown in the README; redrawn by watch_architecture.py |
 
 ## `chat/`
 
