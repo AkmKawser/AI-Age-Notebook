@@ -445,9 +445,14 @@
   .bp-ex {
     border: 1px solid #fde68a; border-left: 3.5px solid #d97706; background: #fff; border-radius: 6px;
     padding: 4px 7px; cursor: pointer; display: flex; flex-direction: column; justify-content: center;
-    transition: transform 0.12s, border-color 0.12s;
+    transition: transform 0.16s, border-color 0.16s, opacity 0.18s, background 0.16s, box-shadow 0.16s;
   }
   .bp-ex:hover { transform: translateY(-1px); border-color: #b45309; background: #fffbeb; }
+  .bp-ex.lit {
+    background: #fef3c7; border-color: #b45309; border-left-width: 5px;
+    box-shadow: 0 4px 14px rgba(180,83,9,0.28); transform: scale(1.03); opacity: 1 !important; z-index: 2;
+  }
+  .bp-ex.dim { opacity: 0.32; }
   .bp-ex b { font-size: clamp(8.2px, 0.66vw, 10.2px); color: #92400e; line-height: 1.15; }
   .bp-ex span { font-size: clamp(7.2px, 0.57vw, 8.8px); color: var(--muted); line-height: 1.18; margin-top: 1px; }
 </style>
@@ -844,7 +849,7 @@ function viewBlueprint() {
             </thead>
             <tbody>
               ${rows.map(([n, name, trig, cont, cls, badge, fmt]) => `
-                <tr class="bp-row" onclick="selectedPat=${n};storyStep=0;go('story')">
+                <tr class="bp-row" onmouseenter="hlExec(${n})" onmouseleave="hlExec(0)" onclick="selectedPat=${n};storyStep=0;go('story')">
                   <td><b>${n}</b></td>
                   <td><b>${name}</b></td>
                   <td>${trig}</td>
@@ -855,7 +860,7 @@ function viewBlueprint() {
             </tbody>
           </table>
           <div style="font-size:9px;color:#475569;border-top:1px solid #e2e8f0;padding-top:4px;">
-            <b>Shared Bedrock (L3–L1):</b> IP · MAC · Ethernet/Wi-Fi · Fiber/Radio are identical for all 8 patterns.
+            <b>Hover any row</b> to light up which Execution Patterns power it → · <b>Shared Bedrock (L3–L1):</b> IP · MAC · Fiber/Wi-Fi.
           </div>
         </div>
         <div class="bp-panel exec">
@@ -865,17 +870,45 @@ function viewBlueprint() {
           </div>
           <div class="bp-exec-grid">
             ${exec12.map(([num, title, desc, key]) => `
-              <div class="bp-ex" onclick="info('${key}')">
+              <div class="bp-ex" data-ex="${num}" onclick="info('${key}')">
                 <b>${num} · ${title}</b>
                 <span>${desc}</span>
               </div>`).join("")}
           </div>
-          <div style="font-size:8.6px;color:#92400e;border-top:1px solid #fde68a;padding-top:4px;">
+          <div id="bpExecNote" style="font-size:8.6px;color:#92400e;border-top:1px solid #fde68a;padding-top:4px;">
             Starts at <b>L4 (:443)</b>: OS socket → Listener → Acceptor → epoll → SO_REUSEPORT → Worker Pool.
           </div>
         </div>
       </div>
     </div>`;
+}
+
+const PAT_EXEC_MAP = {
+  1: { list: ["0.2", "0.6", "0.7", "0.10"], why: "Request–Response relies on Accept Queue (0.2), Multi-Reader/Msg LB (0.6/0.7) & Idempotency (0.10)." },
+  2: { list: ["0.3", "0.4", "0.12"], why: "Long Polling relies on non-blocking epoll/buffers (0.3/0.4) & event loops (0.12) to hold idle GETs." },
+  3: { list: ["0.3", "0.5", "0.12"], why: "SSE relies on non-blocking write loops (0.3) & event-loop threads (0.5/0.12) for 1-way push." },
+  4: { list: ["0.3", "0.9", "0.11", "0.12"], why: "WebSockets rely on epoll (0.3), SO_REUSEPORT sharding (0.9), TCP_NODELAY (0.11) & event loops (0.12)!" },
+  5: { list: ["0.2", "0.10"], why: "Webhooks rely on fast Accept/200 OK (0.2) & Idempotency (0.10) so provider retries never double-process!" },
+  6: { list: ["0.10", "0.12"], why: "Task Queues rely on Idempotent job retries (0.10) & isolated worker thread pools (0.12)." },
+  7: { list: ["0.3", "0.10", "0.12"], why: "Kafka / Pub/Sub rely on buffered socket reads (0.3), idempotent consumers (0.10) & worker concurrency (0.12)." },
+  8: { list: ["0.1", "0.12"], why: "Cron / Batch / Stream rely on Processes vs. Threads (0.1) & CPU-bound worker thread pools (0.12)." },
+};
+
+function hlExec(pat) {
+  const cards = document.querySelectorAll(".bp-ex");
+  const note = document.getElementById("bpExecNote");
+  if (!pat || !PAT_EXEC_MAP[pat]) {
+    cards.forEach(c => c.classList.remove("lit", "dim"));
+    if (note) note.innerHTML = `Starts at <b>L4 (:443)</b>: OS socket → Listener → Acceptor → epoll → SO_REUSEPORT → Worker Pool.`;
+    return;
+  }
+  const { list, why } = PAT_EXEC_MAP[pat];
+  cards.forEach(c => {
+    const id = c.getAttribute("data-ex");
+    c.classList.toggle("lit", list.includes(id));
+    c.classList.toggle("dim", !list.includes(id));
+  });
+  if (note) note.innerHTML = `<b>Pattern ${pat}:</b> ${why}`;
 }
 
 function triggerSceneSVG(pat) {
