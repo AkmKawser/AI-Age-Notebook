@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-147 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+150 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -29,6 +29,7 @@ Project-wide files.
 | `cursor-antigravity-0158f5cd-a65.json` | Data or settings: Cursor antigravity 0158f5cd a65 | Read by the script of the same area |
 | `cursor-antigravity-07724e92-21c.json` | Data or settings: Cursor antigravity 07724e92 21c | Read by the script of the same area |
 | `cursor-antigravity-07870119-313.json` | Data or settings: Cursor antigravity 07870119 313 | Read by the script of the same area |
+| `cursor-antigravity-09a81f0b-ce5.json` | Data or settings: Cursor antigravity 09a81f0b ce5 | Read by the script of the same area |
 | `cursor-antigravity-09b4204b-efd.json` | Data or settings: Cursor antigravity 09b4204b efd | Read by the script of the same area |
 | `cursor-antigravity-0bc7f3e6-6f4.json` | Data or settings: Cursor antigravity 0bc7f3e6 6f4 | Read by the script of the same area |
 | `cursor-antigravity-0cb29491-8e1.json` | Data or settings: Cursor antigravity 0cb29491 8e1 | Read by the script of the same area |
@@ -51,6 +52,7 @@ Project-wide files.
 | `cursor-antigravity-37ec174e-737.json` | Data or settings: Cursor antigravity 37ec174e 737 | Read by the script of the same area |
 | `cursor-antigravity-3ae55bb0-cd2.json` | Data or settings: Cursor antigravity 3ae55bb0 cd2 | Read by the script of the same area |
 | `cursor-antigravity-3d9e0589-9f0.json` | Data or settings: Cursor antigravity 3d9e0589 9f0 | Read by the script of the same area |
+| `cursor-antigravity-404a326a-7f3.json` | Data or settings: Cursor antigravity 404a326a 7f3 | Read by the script of the same area |
 | `cursor-antigravity-40664ead-2c4.json` | Data or settings: Cursor antigravity 40664ead 2c4 | Read by the script of the same area |
 | `cursor-antigravity-40d5b18e-a05.json` | Data or settings: Cursor antigravity 40d5b18e a05 | Read by the script of the same area |
 | `cursor-antigravity-40f77646-ff4.json` | Data or settings: Cursor antigravity 40f77646 ff4 | Read by the script of the same area |
@@ -105,6 +107,7 @@ Project-wide files.
 | `cursor-antigravity-d6f8433e-d02.json` | Data or settings: Cursor antigravity d6f8433e d02 | Read by the script of the same area |
 | `cursor-antigravity-d944029f-9ea.json` | Data or settings: Cursor antigravity d944029f 9ea | Read by the script of the same area |
 | `cursor-antigravity-dee479ff-cd2.json` | Data or settings: Cursor antigravity dee479ff cd2 | Read by the script of the same area |
+| `cursor-antigravity-dee9c816-4ca.json` | Data or settings: Cursor antigravity dee9c816 4ca | Read by the script of the same area |
 | `cursor-antigravity-df006c4e-410.json` | Data or settings: Cursor antigravity df006c4e 410 | Read by the script of the same area |
 | `cursor-antigravity-dfcb3133-2de.json` | Data or settings: Cursor antigravity dfcb3133 2de | Read by the script of the same area |
 | `cursor-antigravity-e7a31b97-354.json` | Data or settings: Cursor antigravity e7a31b97 354 | Read by the script of the same area |
