@@ -1718,3 +1718,7 @@ Folder for Related Documents. Holds the notes of this topic.
 
 Folder for Artificial Intelligence. Holds the notes of this topic.
 
+| File | Purpose | Use case |
+|---|---|---|
+| `Artificial Intelligence — Master Outline & Document Directory.gsheet` | Spreadsheet: Artificial Intelligence — Master Outline & Document Directory | Track or compare |
+
