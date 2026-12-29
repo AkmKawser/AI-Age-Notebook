@@ -5413,3 +5413,15 @@ This file records the chronological session log of all user requests, architectu
      - **9/9 Communication Patterns:** `0.1`–`0.5`, `0.7`–`0.10` (`39` slides each).
      - **12/12 Execution Patterns:** `0.1`–`0.12` (`39` slides each).
   4. Updated all **34** Master Sheet `Slides Link` (`Col D`) labels to **`Open Deck (39 Slides · Movie) ↗`** (`58 Slides · Movie` for `0.2`), marked all 34 `Synced` under `STD-2bc762ac`, verified `SHEET AUDIT PASS`, and pushed to `origin/main`.
+
+---
+
+## 📅 Session: Dynamic-Only Rule (Zero Preserved Legacy Slides) & Clean 57-Slide `0.2 OSI Model`
+
+- **Timestamp**: 2026-12-29
+- **User Instruction**:
+  > *"Nothing is preserved. Remove that preserved slide out of our database. Nothing is preserved, okay? We will always work dynamic way. We keep changing our rules and we will work according to that newest rules. So whatever you have done in the newest slide, it's much better than the old one."*
+- **Actions Executed:**
+  1. Permanently updated **Rule 152** in `rules/universal_rules.md` & `AGENTS.md`: **Nothing is preserved / zero legacy slide hoarding** — old static `Comic` slide permanently removed; **TRUE visual cartoon storytelling** (zero recycled note paragraphs, zero generic text boxes) sits directly at `Slides 27–36`.
+  2. Rebuilt **`0.2 OSI Model`** cleanly as a **`57`-slide** deck (`build_osi_clean_57.py`, `GATE PASS`): `Slides 27–36` = **10-Scene Hand-Crafted Visual Cartoon Movie** (*"The Secret Cat Photo"*), `Slides 37–39` = Quiz/Ans/Cheat, `Slides 40–50` = Course Animation A (`p40`), `Slides 51–57` = Course Animation B (`p51`).
+  3. Updated Google Slides deck `1oUd5BwMVGxwXm7Qyto8D_d77rpB0QBwtIkXKgTVLIzQ` in-place, deleted temp `.pptx` (Rule 125), updated deep links in `osi_source_only_spec.json` (`p31→p40`, `p42→p51`) + rebuilt/updated Google Doc `1qa469JF-Lj2HnEIQcSZug4hvem3n9rvtwWqYz9KziSg`, and updated Sheet `1. Fundamentals!D18` → **`Open Deck (57 Slides · Movie) ↗`**.
