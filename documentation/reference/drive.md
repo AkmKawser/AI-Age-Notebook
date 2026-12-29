@@ -44,6 +44,7 @@ Folder for Sidecar Pattern (Decoupled Infrastructure Proxy). Holds the notes of 
 | File | Purpose | Use case |
 |---|---|---|
 | `0.10 Sidecar Pattern (Decoupled Infrastructure Proxy).gdoc` | Note: Sidecar Pattern (Decoupled Infrastructure Proxy) | Study this topic |
+| `Sidecar Pattern - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Sidecar Pattern - MASTER STORYBOARD (30 Slides) | Revise one section |
 
 ## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker)/`
 
@@ -65,6 +66,7 @@ Folder for Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forge
 | File | Purpose | Use case |
 |---|---|---|
 | `0.2 Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget).gdoc` | Note: Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget) | Study this topic |
+| `Sync vs. Async (202 Accepted) - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Sync vs. Async (202 Accepted) - MASTER STORYBOARD (30 Slides) | Revise one section |
 
 ## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.3 Short Polling vs. Long Polling (The Hanging GET)/`
 
@@ -100,6 +102,7 @@ Folder for Webhooks (Reverse APIs & Outbound Event Callbacks). Holds the notes o
 | File | Purpose | Use case |
 |---|---|---|
 | `0.6 Webhooks (Reverse APIs & Outbound Event Callbacks).gdoc` | Note: Webhooks (Reverse APIs & Outbound Event Callbacks) | Study this topic |
+| `Webhooks (Reverse APIs) - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Webhooks (Reverse APIs) - MASTER STORYBOARD (30 Slides) | Revise one section |
 
 ## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.7 Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming/`
 
@@ -130,17 +133,7 @@ Folder for Stateful vs. Stateless Backends. Holds the notes of this topic.
 | File | Purpose | Use case |
 |---|---|---|
 | `0.9 Stateful vs. Stateless Backends.gdoc` | Note: Stateful vs. Stateless Backends | Study this topic |
-
-## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/Slides - Backend Communication Design Patterns/`
-
-Slide decks for the note Backend Communication Design Patterns. Revise the note as slides.
-
-| File | Purpose | Use case |
-|---|---|---|
-| `Sidecar Pattern - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Sidecar Pattern - MASTER STORYBOARD (30 Slides) | Revise one section |
 | `Stateful vs. Stateless - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Stateful vs. Stateless - MASTER STORYBOARD (30 Slides) | Revise one section |
-| `Sync vs. Async (202 Accepted) - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Sync vs. Async (202 Accepted) - MASTER STORYBOARD (30 Slides) | Revise one section |
-| `Webhooks (Reverse APIs) - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Webhooks (Reverse APIs) - MASTER STORYBOARD (30 Slides) | Revise one section |
 
 ## `The Notebook/1. Fundamentals/01. Science of Backend/Slides - Science of Backend/`
 
