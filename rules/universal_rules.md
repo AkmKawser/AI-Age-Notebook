@@ -288,6 +288,7 @@ _How to edit existing text and Google Docs without losing or damaging anything._
   1. **Prohibited Destructive Operations**: Never run `delete`, `delete-range`, `deleteContentRange`, `clear`, `write --clear`, `--replace-all`, `delete-tab`, `delete-row`, `delete-column`, `delete-doc`, or unapproved `replace` / `replace-image-safe` (which deletes an inline object) on any user-shared Google Doc.
   2. **Mandatory HITL Confirmation for Replacements**: Whenever fixing, upgrading, resizing, or updating an existing shared document would require **replacing or overwriting any existing text, paragraph, table, image, or section**, the agent **MUST STOP and explicitly ask the user via Human-in-the-Loop (HITL) approval**—listing the exact existing content/ranges to be replaced and why—before executing any replacement.
   3. **Default Non-Destructive Mode**: Without explicit HITL user confirmation in the current turn, treat all existing user content in shared Google Docs as immutable (`append` / `insert` additions only, never deletions).
+  4. **Updated by Rule 157 (Existing-Note Mode Choice — `Modify In-Place` vs. `Full Remake`)**: Zero-deletion protects against **unapproved** deletions, NOT intentional remakes requested by the user. Whenever adding new content to or updating an existing note, ask the user first via **Rule 157** whether to **Modify In-Place** or **Full Remake (Zero Concept Loss — carrying over every existing concept, insight, fact, analogy, and historical image)**.
 
 ### Rule 22: Mandatory Live Document Read Before Inspecting or Adding Content to Shared Google Docs
 - **Directive**: **ALWAYS fetch and read the latest live version of a user-shared Google Doc (and its specific `--tab` / `#heading` anchor) directly from Google Docs whenever the user posts a doc link AND strictly BEFORE adding or inserting any content.**
@@ -2135,11 +2136,16 @@ _Dedicated standard for all animated Google Slides presentations across every su
 - **Enforcement:** Applies across **`1. Coding`**, **`2. Development`**, and **`3. Artificial Intelligence`**; any poster-style graphic is automatically **`FAIL`** during visual QA and must be redrawn as pure SVG.
 
 
-### Rule 157: Mandatory HITL Placement Proposal Before Adding Content to Any Existing Note (All 3 Projects, added 2026-12-30)
+### Rule 157: Mandatory HITL Existing-Note Mode & Placement Protocol (`Modify In-Place` vs. `Full Remake — Zero Concept Loss`, All 3 Projects, updated 2026-12-30)
 
-- **Directive:** **NEVER blindly append new content at the bottom of an existing note (especially NEVER after `References`!).** Whenever new material is added to an existing Google Doc across **`1. Coding`**, **`2. Development`**, or **`3. Artificial Intelligence`**, agents **MUST** run this **4-step HITL Placement Protocol**:
-  1. **Inspect Live TOC First:** Run `gdocs readonly toc <DOC_ID>` (or read headings) to see the note's real narrative arc.
-  2. **Propose Exact Placement (Table):** Show a concise table mapping each new piece of content → **Recommended Section** → **Why It Fits There** → **Alternative Spot** (and note if the `Topic Summary` table or `Rule 155` Master Map should link to it).
-  3. **Stop & Wait for User Approval:** Ask clearly: *"Approve this placement, or tell me which section you prefer?"* — **do NOT edit the Doc until the user approves.**
-  4. **Insert Cleanly In-Place:** Place each piece inside its approved section (keeping **`References`** strictly as the very last section of the note!). Only dump content at the end if the user explicitly asks to *"append at the bottom for now"*.
-- **Enforcement:** Mandatory across all 3 projects and all agents (`Single-Agent` & `Multi-Agent`).
+- **Directive:** Whenever adding new content to or updating an existing Google Doc across **`1. Coding`**, **`2. Development`**, or **`3. Artificial Intelligence`**, agents **MUST NEVER** blindly append at the bottom (especially **never** after `References`!) and **MUST NEVER** assume whether to patch or rewrite. Always run this **2-Gate HITL Protocol** first:
+  1. **Gate 1 — Ask Mode (`Modify In-Place` vs. `Full Remake`):**
+     - **Option A — Modify In-Place:** Keep the existing note intact and insert/update only the new material inside its best-fitting section (default non-destructive mode under **Rule 21**).
+     - **Option B — Full Remake (Rewrite Fresh, Zero Concept Loss):** Replace/rebuild the entire note cleanly from scratch under the latest standards — **ONLY after explicit user approval**.
+     - **Non-Negotiable Meaning of "Full Remake":** Remaking **never** means dropping existing knowledge! Before rewriting, extract an inventory of **every existing concept, insight, fact, analogy, figure idea, and reference** already inside the old note and carry **100% of them** into the new version alongside the new material (while keeping all historical images permanently archived in `<Note Name>/Assets/Images/` per **Rule 154**). **Layout and wording get rebuilt fresh; zero existing concepts are ever lost.**
+  2. **Gate 2 — Placement Proposal (For `Modify In-Place`):**
+     - **Inspect Live TOC First:** Run `gdocs readonly toc <DOC_ID>` (or read headings) to see the note's real narrative arc.
+     - **Propose Exact Placement (Table):** Show a concise table mapping each new piece of content → **Recommended Section** → **Why It Fits There** → **Alternative Spot** (and note if the `Topic Summary` table or `Rule 155` Master Map should link to it).
+     - **Stop & Wait for User Approval:** Ask clearly: *"Approve this placement, or tell me which section you prefer?"* — **do NOT edit the Doc until the user approves.**
+     - **Insert Cleanly In-Place:** Place each piece inside its approved section (keeping **`References`** strictly as the very last section of the note!). Only dump content at the end if the user explicitly asks to *"append at the bottom for now"*.
+- **Enforcement:** Mandatory across all 3 projects and all agents (`Single-Agent` & `Multi-Agent`). On any **Full Remake**, verify every concept from the previous version is present in the rebuilt note before publishing.

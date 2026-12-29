@@ -5477,3 +5477,10 @@ This file records the chronological session log of all user requests, architectu
 - Inserted **in-place** inside **`1. The Hook & Quick Takeaway`**: *"Request–Response Is NOT All of System Design — Every Arrow Is Actually an OSI Stack"* (`Figure H1`: `system_design_inside_osi.png`) + the **`75% / 25%` Verdict & Complete Restaurant Analogy** (`Figure H2`: `system_design_75_25_diagram.png`), separated by teaching prose (zero back-to-back diagrams, Rule 148).
 - Inserted **`Universal Wire Truth: Every Arrow Across ALL 8 Communication Patterns Rides the Same 7-Layer OSI Stack`** (`Figure P0`: `all_8_patterns_osi_stack.png`) directly before `Pattern 1`, plus a bold **`OSI Stack on the Wire (Pattern N):`** breakdown at the end of **every pattern (`Pattern 1`–`Pattern 8`)**.
 - Reset inherited `HEADING_3` paragraph styles on the 5 `Figure P0` body/walkthrough lines to `NORMAL_TEXT` and verified clean TOC.
+
+## 2026-12-30 — Updated Rule 157 & Rule 21 (`Modify In-Place` vs. `Full Remake — Zero Concept Loss`)
+- Clarified **Rule 21** in `rules/universal_rules.md`: Zero-Deletion protects against *unapproved* deletions, not user-approved remakes.
+- Expanded **Rule 157** across `rules/universal_rules.md`, `AGENTS.md`, `multi_agent/agents/01_orchestrator.md`, and `multi_agent/agents/05_rules_auditor.md`:
+  - **Gate 1 (Mode):** Always ask **`Option A: Modify In-Place`** vs. **`Option B: Full Remake (Zero Concept Loss)`** before editing an existing note.
+  - **Zero Concept Loss Invariant:** A Full Remake rebuilds layout/wording fresh while carrying over **100% of existing concepts, insights, facts, analogies, and archived `Assets/Images/`** (Rule 154).
+  - **Gate 2 (Placement):** For `Modify In-Place`, inspect live TOC, propose exact placement table, wait for approval, and keep `References` strictly last.
