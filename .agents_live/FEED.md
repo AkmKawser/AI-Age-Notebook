@@ -4,6 +4,32 @@
 - 08:34 [agent not identified] changed: .agents_live/FEED.md
 - 08:34 [agent not identified] changed: .agents_live/events.jsonl
 - 08:34 [agent not identified] changed: .agents_live/FEED.md
+- 08:34 [agent not identified] changed: .agents_live/events.jsonl
+- 08:34 [agent not identified] changed: .agents_live/FEED.md
+- 08:34 [agent not identified] changed: engine/state/sheet_standards_changelog_raw.json
+- 08:34 [agent not identified] changed: engine/state/note_standards_ledger.json
+- 08:34 [agent not identified] changed: documentation/standards-sync-status.md
+- 08:34 [agent not identified] changed: architecture/architecture image/script_categories.png
+- 08:34 [agent not identified] changed: .agents_live/events.jsonl
+- 08:34 [agent not identified] changed: .agents_live/architecture_state.json
+- 08:34 [agent not identified] changed: .agents_live/FEED.md
+- 08:34 [architecture-watcher] note: redrew script_categories; check that README.md and architecture/ still describe them
+- 08:34 [agent not identified] changed: engine/scripts_catalog.csv
+- 08:34 [agent not identified] changed: engine/SCRIPTS_CATALOG.md
+- 08:34 [agent not identified] changed: .agents_live/events.jsonl
+- 08:34 [agent not identified] changed: .agents_live/FEED.md
+- 08:34 [architecture-watcher] note: added to the script catalog, check category and purpose: engine/scripts/watch_diagrams.py, engine/scripts/watch_sheet_standards.py
+- 08:34 [agent not identified] changed: .agents_live/events.jsonl
+- 08:34 [agent not identified] changed: .agents_live/FEED.md
+- 08:34 [agent not identified] changed: .agents_live/events.jsonl
+- 08:34 [agent not identified] changed: .agents_live/FEED.md
+- 08:34 [agent not identified] changed: .agents_live/events.jsonl
+- 08:34 [agent not identified] changed: .agents_live/FEED.md
+- 08:34 [agent not identified] commit: 45263b37 Update project engine and documentation
+- 08:34 [agent not identified] changed: .agents_live/events.jsonl
+- 08:34 [agent not identified] changed: .agents_live/FEED.md
+- 08:34 [agent not identified] changed: .agents_live/events.jsonl
+- 08:34 [agent not identified] changed: .agents_live/FEED.md
 - 08:34 [agent not identified] commit: 92990dda Update project engine and documentation
 - 08:33 [agent not identified] changed: architecture/architecture image/watcher_control_panel.png
 - 08:33 [agent not identified] changed: .agents_live/events.jsonl
@@ -14,29 +40,3 @@
 - 08:33 [agent not identified] changed: .agents_live/FEED.md
 - 08:33 [agent not identified] changed: documentation/reference/files-engine.md
 - 08:33 [agent not identified] changed: documentation/reference/INDEX.md
-- 08:33 [agent not identified] changed: .agents_live/events.jsonl
-- 08:33 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
-- 08:33 [agent not identified] changed: .agents_live/FEED.md
-- 08:33 [agent not identified] changed: engine/state/sheet_standards_changelog_raw.json
-- 08:33 [agent not identified] changed: engine/state/note_standards_ledger.json
-- 08:33 [agent not identified] changed: documentation/standards-sync-status.md
-- 08:33 [agent not identified] changed: .agents_live/events.jsonl
-- 08:33 [agent not identified] changed: .agents_live/FEED.md
-- 08:33 [agent not identified] changed: .agents_live/events.jsonl
-- 08:33 [agent not identified] changed: .agents_live/FEED.md
-- 08:33 [agent not identified] changed: engine/scripts/__pycache__/watch_rules_gate.cpython-314.pyc
-- 08:33 [agent not identified] changed: .agents_live/events.jsonl
-- 08:33 [agent not identified] changed: .agents_live/FEED.md
-- 08:33 [agent not identified] changed: .agents_live/events.jsonl
-- 08:33 [agent not identified] changed: .agents_live/FEED.md
-- 08:33 [agent not identified] commit: 0a9625a3 Update project engine and documentation
-- 08:33 [agent not identified] changed: engine/scripts/__pycache__/watch_sheet_standards.cpython-314.pyc
-- 08:33 [agent not identified] changed: engine/scripts/__pycache__/watch_diagrams.cpython-314.pyc
-- 08:33 [agent not identified] changed: .agents_live/events.jsonl
-- 08:33 [agent not identified] changed: .agents_live/FEED.md
-- 08:33 [agent not identified] changed: .agents_live/events.jsonl
-- 08:33 [agent not identified] changed: .agents_live/FEED.md
-- 08:32 [agent not identified] commit: d1271bc3 Update project architecture documentation in README
-- 08:32 [agent not identified] changed: .agents_live/events.jsonl
-- 08:32 [agent not identified] changed: .agents_live/FEED.md
-- 08:32 [agent not identified] changed: .agents_live/events.jsonl
