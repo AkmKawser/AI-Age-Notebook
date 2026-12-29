@@ -211,6 +211,7 @@ Folder for Images. Holds the notes of this topic.
 | `fig2_zero_to_scale.png` | Note: fig2_zero_to_scale | Study this topic |
 | `fig3_rate_limiter_flow.png` | Note: fig3_rate_limiter_flow | Study this topic |
 | `fig4_3am_debugging_tree.png` | Note: fig4_3am_debugging_tree | Study this topic |
+| `fig_ladder_rule138.png` | Note: fig_ladder_rule138 | Study this topic |
 | `system_design_75_25_diagram.png` | Note: system_design_75_25_diagram | Study this topic |
 | `system_design_inside_osi.png` | Note: system_design_inside_osi | Study this topic |
 
