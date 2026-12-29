@@ -36,6 +36,21 @@ Drawing five disconnected mini-diagrams is **not** visual thinking. Before drawi
 
 ---
 
+## 6 Quantitative Chart-Pairing Archetypes (Diagrams + Curves)
+
+*(Reference set stored in Drive: `The Notebook/0. Visual Reference Library/` — files `11_...` through `20_...` from the Cognitive Engineering & Learning reference set. Borrow the **visual layout & pairing** only — always render final labels in typo-free `960 px` → `4×` Playwright vector PNG per Rule 151!)*
+
+| # | Archetype | Visual Pairing / Structure | Best Used When Teaching... |
+|---:|---|---|---|
+| **11** | **Process Loop + Compounding Curve** | Circular flywheel/pipeline directly beside a rising curve (`x = cycles/load`, `y = output/rate`) | Scaling flywheels, TCP throughput ramp-up, caching warm-up, RL reward accumulation, compounding technical debt |
+| **12** | **Phase-Space Sweet-Spot Zone** | Diagonal target channel (`Zone A: Overload` vs. `Sweet Spot` vs. `Zone B: Under-utilized`) + stacked ratio bar + stepped ladder | Capacity sizing, backpressure thresholds, `70/30` learning balance, ML bias-variance / overfitting vs. underfitting |
+| **13** | **Scenario A vs. Scenario B + Decay Curve** | Color-coded **Red/Amber** (`Trap / Delayed`) vs. **Green/Teal** (`Fix / Instant`) horizontal timelines + retention/latency curve + vertical stack | Sync vs. Async, Short vs. Long Polling, batch vs. streaming, delayed vs. immediate feedback, cache miss vs. hit |
+| **14** | **Feynman Diagnostic Loop** | Left = 4-step iterative simplification loop (`Isolate → Plain English → Spot Gap → Fix`); right = *Jargon Mask* vs. *Verified Mastery* + *Analogy Bridge* | De-jargonizing hard specs, debugging misunderstandings, Rule 83/37 plain-English unpacking |
+| **15** | **Isometric Cutaway Scene** | Annotated 3D/isometric physical environment with callout pointers + small quantitative side chart/table | Hardware/OS user-vs-kernel boundaries, server rack topology, NIC/buffer pipelines, RAG ingestion workstations |
+| **16** | **Peer Network Graph + Compounding Formula** | Top-left = compact information pipeline; top-right = labeled node graph (`i, j, k`) with critique/feedback edges; bottom = key equation + growth curve | Distributed consensus, multi-agent orchestration (Agentic AI), pub/sub topologies, knowledge graphs, service meshes |
+
+---
+
 ## Pre-Draw Checklist (Every Agent, Every Note)
 
 - [ ] **Synthesis check:** Does the note include **1 Unified Master Map** tying together all core concepts?
