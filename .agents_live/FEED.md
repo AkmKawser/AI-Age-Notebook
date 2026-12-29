@@ -6,6 +6,20 @@
 - 01:12 [agent not identified] changed: .agents_live/FEED.md
 - 01:12 [agent not identified] changed: .agents_live/events.jsonl
 - 01:12 [agent not identified] changed: .agents_live/FEED.md
+- 01:12 [agent not identified] changed: engine/state/sheet_standards_changelog_raw.json
+- 01:12 [agent not identified] changed: engine/state/note_standards_ledger.json
+- 01:12 [agent not identified] changed: documentation/standards-sync-status.md
+- 01:12 [agent not identified] changed: .agents_live/events.jsonl
+- 01:12 [agent not identified] changed: .agents_live/FEED.md
+- 01:12 [agent not identified] changed: .agents_live/events.jsonl
+- 01:12 [agent not identified] changed: .agents_live/FEED.md
+- 01:12 [agent not identified] commit: 8a646aca Update project engine and documentation
+- 01:12 [agent not identified] changed: .agents_live/events.jsonl
+- 01:12 [agent not identified] changed: .agents_live/FEED.md
+- 01:12 [agent not identified] changed: .agents_live/events.jsonl
+- 01:12 [agent not identified] changed: .agents_live/FEED.md
+- 01:12 [agent not identified] changed: .agents_live/events.jsonl
+- 01:12 [agent not identified] changed: .agents_live/FEED.md
 - 01:12 [agent not identified] changed: .agents_live/events.jsonl
 - 01:12 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
 - 01:12 [agent not identified] changed: .agents_live/FEED.md
@@ -26,17 +40,3 @@
 - 01:11 [agent not identified] changed: .agents_live/events.jsonl
 - 01:11 [agent not identified] changed: .agents_live/FEED.md
 - 01:11 [agent not identified] changed: .agents_live/events.jsonl
-- 01:11 [agent not identified] changed: .agents_live/FEED.md
-- 01:11 [agent not identified] changed: .agents_live/events.jsonl
-- 01:11 [agent not identified] changed: .agents_live/FEED.md
-- 01:11 [agent not identified] changed: .agents_live/events.jsonl
-- 01:11 [agent not identified] changed: .agents_live/FEED.md
-- 01:11 [agent not identified] commit: 983c0736 Update project engine and documentation
-- 01:11 [agent not identified] changed: .agents_live/events.jsonl
-- 01:11 [agent not identified] changed: .agents_live/FEED.md
-- 01:11 [agent not identified] changed: .agents_live/events.jsonl
-- 01:11 [agent not identified] changed: .agents_live/FEED.md
-- 01:10 [agent not identified] changed: .agents_live/events.jsonl
-- 01:10 [agent not identified] changed: .agents_live/FEED.md
-- 01:10 [agent not identified] changed: .agents_live/events.jsonl
-- 01:10 [agent not identified] changed: .agents_live/FEED.md
