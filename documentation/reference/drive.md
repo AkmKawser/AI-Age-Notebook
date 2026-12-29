@@ -949,6 +949,9 @@ Folder for Application Frameworks. Holds the notes of this topic.
 | `0.4 Template Engines.gdoc` | 0.4 Template Engines: the method or comparison used for case studies | Start any new case study from it |
 | `0.5 Framework Architecture Deep Dive (MVC MVT).gdoc` | Note: Framework Architecture Deep Dive (MVC MVT) | Study this topic |
 | `0.5 Framework Architecture Deep Dive (MVC MVT).md` | Note: Framework Architecture Deep Dive (MVC MVT) | Study this topic |
+| `0.6 Request-Response Lifecycle & APIs.gdoc` | Note: Request-Response Lifecycle & APIs | Study this topic |
+| `0.7 Environment Variables.gdoc` | Note: Environment Variables | Study this topic |
+| `0.8 CLI Tools & Local Servers.gdoc` | Note: CLI Tools & Local Servers | Study this topic |
 
 ## `The Notebook/1. Fundamentals/Application Frameworks/Slides - Application Frameworks/`
 
