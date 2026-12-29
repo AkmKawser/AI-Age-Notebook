@@ -318,12 +318,12 @@
   .story-layout { flex: 1; min-height: 0; display: grid; grid-template-columns: 0.72fr 1.85fr; gap: 16px; align-items: center; }
   .phone-stage {
     height: 100%; border: 1.4px solid #cbd5e1; border-radius: 12px; background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 42%);
-    display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 4px; padding: 10px 12px 10px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 12px 12px 10px;
   }
-  .user-scene-svg { width: 100%; max-width: 230px; height: 96px; display: block; flex-shrink: 0; }
+  .user-scene-svg { width: 100%; max-width: 240px; height: 116px; display: block; flex-shrink: 0; margin-bottom: -3px; position: relative; z-index: 2; }
   .phone-mock {
-    width: min(172px, 76%); aspect-ratio: 9 / 14.5; background: #0f172a; border-radius: 24px; padding: 8px;
-    box-shadow: 0 14px 30px rgba(15,23,42,0.26); display: flex; flex-direction: column; position: relative;
+    width: min(186px, 78%); aspect-ratio: 9 / 14.5; background: #0f172a; border-radius: 24px; padding: 8px;
+    box-shadow: 0 14px 30px rgba(15,23,42,0.26); display: flex; flex-direction: column; position: relative; z-index: 3;
   }
   .phone-notch { width: 42%; height: 8px; background: #1e293b; border-radius: 99px; margin: 2px auto 8px; }
   .phone-screen {
@@ -725,7 +725,7 @@ function viewStory() {
             </button>
           </div>
         </div>
-        <div style="font-size:10.5px;color:#475569;text-align:center;line-height:1.3;">
+        <div style="font-size:10.5px;color:#475569;text-align:center;line-height:1.3;margin-top:8px;">
           Click the <b>phone button</b> or any step <b>1–6</b> →
         </div>
       </div>
