@@ -1073,6 +1073,7 @@ function viewStory() {
             ${mainBody}
           </div>
           <div class="story-note">${cardNote}</div>
+          ${storyStep===4&&PAT_EXEC_MAP[selectedPat]?`<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;background:#fffbeb;border:1.2px solid #f59e0b;border-radius:7px;padding:5px 9px;font-size:clamp(8.5px,0.7vw,10.5px);"><b style="color:#92400e;">Used for Pattern ${selectedPat}:</b> ${PAT_EXEC_MAP[selectedPat].list.map(code=>`<span class="badge amber clickable" onclick="info('ep${parseInt(code.split('.')[1],10)}')">Exec ${code}</span>`).join("")}</div>`:""}
           <div class="story-actions">
             <div style="display:flex;gap:6px;">
               <button class="st-btn" ${storyStep===0?'disabled':''} onclick="setStory(${Math.max(0,storyStep-1)})">← Prev</button>
@@ -1331,9 +1332,9 @@ function viewPatterns() {
             <div><b>L6:</b> ${p.osi.l6}</div>
             <div><b>L4:</b> ${p.osi.l4}</div>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
-            <span style="font-size:9px;color:#64748b;font-weight:700;">L3–L1: IP · MAC · Wire</span>
-            <span style="font-weight:800;color:#1d4ed8;font-size:11px;">Full 7 Layers ↗</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;gap:4px;">
+            <span class="bp-api ${p.n<=5?'yes':p.n===6?'part':'no'}" style="font-size:8px;">${p.n<=5?'YES · API':p.n===6?'PARTIAL':'NO Web API'}</span>
+            <span style="font-size:8px;color:#92400e;font-weight:800;">Exec: ${(PAT_EXEC_MAP[p.n]?.list||[]).join('·')}</span>
           </div>
         </div>`;
       }).join("")}
@@ -1367,7 +1368,17 @@ function viewPatternDetail(n) {
             <span>${p.osi[id]}</span>
           </div>`).join("")}
       </div>
-      <div style="font-size:11.5px;color:#475569;text-align:center;">Click <b>any node box</b> for details or click <b>any OSI layer card (L7–L1)</b> above to compare that exact layer across all 8 patterns!</div>
+      <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:8px;width:100%;">
+        <div class="api-bar" style="justify-content:space-between;">
+          <span><b>Contract:</b> ${STORY_PATS[p.n]?.apiType||""}</span>
+          <code>${STORY_PATS[p.n]?.apiSchema||""}</code>
+        </div>
+        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;background:#fffbeb;border:1.3px solid #f59e0b;border-radius:7px;padding:5px 10px;font-size:clamp(8.5px,0.7vw,10.8px);">
+          <b style="color:#92400e;">Exec Patterns:</b>
+          ${(PAT_EXEC_MAP[p.n]?.list||[]).map(code=>`<span class="badge amber clickable" onclick="info('ep${parseInt(code.split('.')[1],10)}')">${code}</span>`).join("")}
+        </div>
+      </div>
+      <div style="font-size:11px;color:#475569;text-align:center;">Click <b>any node</b>, <b>OSI layer (L7–L1)</b>, or <b>Exec pill</b> above — every layer connects together!</div>
     </div>`;
 }
 
@@ -1408,14 +1419,20 @@ function viewExec() {
         <div class="exec-node clickable" style="border-color:#0f766e;background:#ecfdf5;" onclick="info('ex_worker')"><b style="color:#0f766e;">5. Worker Pool</b><small>DECIDE → REST</small></div>
       </div>
       <div class="exec-grid">
-        ${exec12.map(([num, title, desc, key, cls]) => `
+        ${exec12.map(([num, title, desc, key, cls]) => {
+          const usedBy = Object.entries(PAT_EXEC_MAP).filter(([,v])=>v.list.includes(num)).map(([k])=>`P${k}`);
+          return `
           <div class="exec-card ${cls} clickable" onclick="info('${key}')">
             <div>
               <div class="ek">Exec ${num} · Click ↗</div>
               <h5>${title}</h5>
+              <p>${desc}</p>
             </div>
-            <p>${desc}</p>
-          </div>`).join("")}
+            <div style="margin-top:3px;font-size:7.6px;font-weight:800;color:${usedBy.length?'#1d4ed8':'#64748b'};">
+              ${usedBy.length ? `Used by: ${usedBy.join(', ')}` : 'Core OS foundation (all servers)'}
+            </div>
+          </div>`;
+        }).join("")}
       </div>
     </div>`;
 }
