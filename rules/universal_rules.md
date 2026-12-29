@@ -2059,12 +2059,13 @@ _Dedicated standard for all animated Google Slides presentations across every su
 
 - **Why (User Mandate on `0.13 WebRTC`):** A single static 4-panel `Comic` slide is no longer enough. Every Master Storyboard deck MUST include a **full, pure-cartoon animated movie section** so an **absolute beginner watching ONLY the cartoon movie slides understands the entire topic end-to-end**.
 - **Mandatory Standard (All Current & Future Slide Decks):**
-  1. **Replace Single `Comic` Slide → Dynamic Multi-Scene Cartoon Movie (`≥ 8–10` scenes, default `10` scenes `Slides 27–36`, expanding decks dynamically to `39+` slides — no fixed cap!):**
+  1. **Nothing Is Preserved — Always Rebuild Dynamically to Newest Rule (Old Static `Comic` Slide Permanently Removed!):**
+     - **NEVER** keep legacy/old slides preserved when a rule upgrades. Always replace the old single static `Comic` slide directly with the **10-Scene Pure Cartoon Movie (`Slides 27–36`, `39+` slides total — dynamically expandable!)**.
      - Top navigation bar label: **`Movie`** (jumps straight to Scene 1).
      - Bottom jump bar pills: **`S1` .. `S10`** (clickable direct jumps to every scene; pressing `Next ►` plays smoothly like a flipbook movie!).
-  2. **Consistent Characters Holding Real-Life Devices:**
-     - Feature recurring, expressive cartoon characters (**Alex** — blue hoodie, round glasses, laptop; **Maya** — teal sweater, white headphones, smartphone) interacting with topic-specific anthropomorphic actors (**Mr. Router**, **Officer STUN**, **Coach TURN**, **Messenger Bird**, **Proxy Guard**, **Load Balancer**, **Kernel Queue**, etc.).
-     - Every scene MUST include a **crisp bottom subtitle ribbon** telling the story step-by-step in plain everyday English (zero unexplained jargon!).
+  2. **TRUE Visual Storytelling (Zero Recycled Note Paragraphs, Zero Generic Text Boxes!):**
+     - **NEVER** paste prose paragraphs from the note onto generic cartoon backdrops. Think creatively like an animated film director: draw **unique illustrated sets, props, sight gags, and character actions** for every scene (`cat photo`, `lock booth`, `reception desk bell`, `conveyor chef`, `globe stamp`, `highway truck swapping MAC sticker`, `surfing 1s & 0s`, `airport X-ray`, `bursting nesting dolls`, `sunrise satellite`).
+     - Feature recurring, expressive cartoon characters (**Alex** — blue hoodie, round glasses, laptop/phone; **Maya** — teal sweater, white headphones, smartphone) + topic-specific actors + **1 crisp short movie subtitle** per scene (plain everyday English, zero unexplained jargon!).
   3. **3-Tier Resilient Rendering Pipeline (Rule 147):**
      - **Tier 1 (Primary):** **Nano Banana (`image-generator`)** widescreen 16:9 Pixar-style 2D cartoon frames (paced 1–2 at a time to avoid burst `429`).
      - **Tier 2 (Optional):** Secondary AI image API if configured.
