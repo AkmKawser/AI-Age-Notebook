@@ -5553,3 +5553,8 @@ This file records the chronological session log of all user requests, architectu
   - `osi_p8_cron_batch_stream.png` (`1v925EzjTXBgvYQlI4Ay6qdV6BrIlf8_A`)
 - Placed each `osi_pN_*.png` cleanly below its pattern's prose/`OSI Stack on the Wire` bullets inside Section `4.1` with **`What Figure N Teaches:`** + 3 bolded Rule 64 lines (**0 back-to-back diagrams**, sequential **`Figure 1`–`Figure 23`**).
 - Rebuilt **`sbe_rule158_final.docx`** (`7,432 KB`) directly via **`engine/scripts/universal_note_builder.py`** (**Rule 158 PDF-Book Portrait**) and uploaded cleanly in-place to **`16je6iDXAxbsY5UTzozjf49kf_a0Azs1cw2cvjuz9RXY`** (`24` total images = Slide 1 preview + `23` pure-SVG 4K diagrams; **`8. References`** strictly last).
+
+## 2026-12-30 — Placed Unified 4-Layer Map as `Figure 1` at Start of Section 1 (`Science of Backend Engineering`)
+- Inserted **`unified_osi_comm_protocol_exec.png`** (`1SnpV3jfglaJAq9I9uxe8yPsxwF-tJC8Y`) as **`Figure 1`** right after the `topic_summary_card` + opening hook in Section `1. The Hook & Quick Takeaway`.
+- Renumbered **`Figure 1`–`Figure 24`** cleanly (`0` back-to-back violations).
+- Rebuilt **`sbe_rule158_final.docx`** (`7,917 KB`) via **`engine/scripts/universal_note_builder.py`** (**Rule 158 PDF-Book Portrait**) and uploaded cleanly in-place to **`16je6iDXAxbsY5UTzozjf49kf_a0Azs1cw2cvjuz9RXY`**.
