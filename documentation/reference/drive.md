@@ -958,6 +958,10 @@ Folder for Application Frameworks. Holds the notes of this topic.
 | `0.2 Package & Dependency Managers.gdoc` | Note: Package & Dependency Managers | Study this topic |
 | `0.20 Security Hardening (CORS, CSRF, XSS, Rate Limiting).gdoc` | Note: Security Hardening (CORS, CSRF, XSS, Rate Limiting) | Study this topic |
 | `0.21 Sessions & Cookies.gdoc` | Note: Sessions & Cookies | Study this topic |
+| `0.22 File Uploads & Storage.gdoc` | Note: File Uploads & Storage | Study this topic |
+| `0.23 Task Scheduling (Cron-style).gdoc` | Note: Task Scheduling (Cron-style) | Study this topic |
+| `0.24 Events & Listeners.gdoc` | Note: Events & Listeners | Study this topic |
+| `0.25 Email & Notifications.gdoc` | Note: Email & Notifications | Study this topic |
 | `0.3 Application Starter Kits.gdoc` | Note: Application Starter Kits | Study this topic |
 | `0.4 Template Engines.gdoc` | 0.4 Template Engines: the method or comparison used for case studies | Start any new case study from it |
 | `0.5 Framework Architecture Deep Dive (MVC MVT).gdoc` | Note: Framework Architecture Deep Dive (MVC MVT) | Study this topic |
