@@ -1234,7 +1234,6 @@ Folder for Backend Execution Patterns. Holds the notes of this topic.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `0.1 Processes, Threads & CPU Time Competition (Kernel Scheduling).gdoc` | Note: Processes, Threads & CPU Time Competition (Kernel Scheduling) | Study this topic |
 | `0.10 Backend Idempotency (Retries, Keys & Safe Execution).gdoc` | Note: Backend Idempotency (Retries, Keys & Safe Execution) | Study this topic |
 | `0.11 Nagle's Algorithm & TCP_NODELAY (Small-Packet Latency).gdoc` | Note: Nagle's Algorithm & TCP_NODELAY (Small-Packet Latency) | Study this topic |
 | `0.12 When to Use Threads (Processes vs. Threads vs. Async I-O).gdoc` | Note: When to Use Threads (Processes vs. Threads vs. Async I-O) | Study this topic |
@@ -1246,6 +1245,14 @@ Folder for Backend Execution Patterns. Holds the notes of this topic.
 | `0.7 Single Listener, Acceptor, Reader with Message Load Balancing.gdoc` | Note: Single Listener, Acceptor, Reader with Message Load Balancing | Study this topic |
 | `0.8 Multiple Acceptor Threads on a Single Socket Pattern.gdoc` | Note: Multiple Acceptor Threads on a Single Socket Pattern | Study this topic |
 | `0.9 Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT).gdoc` | Note: Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT) | Study this topic |
+
+## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.1 Processes, Threads & CPU Time Competition (Kernel Scheduling)/`
+
+Folder for Processes, Threads & CPU Time Competition (Kernel Scheduling). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.1 Processes, Threads & CPU Time Competition (Kernel Scheduling).gdoc` | Note: Processes, Threads & CPU Time Competition (Kernel Scheduling) | Study this topic |
 
 ## `The Notebook/1. Fundamentals/Backend Execution Patterns/Slides - Backend Execution Patterns/`
 
@@ -1273,7 +1280,6 @@ Folder for Backend Protocols. Holds the notes of this topic.
 | File | Purpose | Use case |
 |---|---|---|
 | `0.8 HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS).gdoc` | Note: HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) | Study this topic |
-| `0.9 WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging).gdoc` | Note: WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) | Study this topic |
 
 ## `The Notebook/1. Fundamentals/Backend Protocols/0.1 Protocol Properties (Format, State, Duplex, Framing & Encoding)/`
 
@@ -1374,6 +1380,19 @@ Folder for HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking). H
 | `0.7 HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking) — Master Storyboard.gslides` | Slide deck: HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking) — Master Storyboard | Revise one section |
 | `0.7 HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking).gdoc` | Note: HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking) | Study this topic |
 
+## `The Notebook/1. Fundamentals/Backend Protocols/0.8 HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS)/`
+
+Folder for HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS). Holds the notes of this topic.
+
+## `The Notebook/1. Fundamentals/Backend Protocols/0.9 WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging)/`
+
+Folder for WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.9 WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) — Master Storyboard.gslides` | Slide deck: WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) — Master Storyboard | Revise one section |
+| `0.9 WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging).gdoc` | Note: WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) | Study this topic |
+
 ## `The Notebook/1. Fundamentals/Backend Protocols/Slides - Backend Protocols/`
 
 Slide decks for the note Backend Protocols. Revise the note as slides.
@@ -1381,7 +1400,6 @@ Slide decks for the note Backend Protocols. Revise the note as slides.
 | File | Purpose | Use case |
 |---|---|---|
 | `0.8 HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) — Master Storyboard.gslides` | Slide deck: HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) — Master Storyboard | Revise one section |
-| `0.9 WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) — Master Storyboard.gslides` | Slide deck: WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) — Master Storyboard | Revise one section |
 
 ## `The Notebook/2. HLD/`
 
