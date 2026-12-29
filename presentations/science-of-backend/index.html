@@ -239,11 +239,25 @@
   .badge { font-weight: 800; font-size: 10px; padding: 3px 9px; border-radius: 99px; background: var(--blue); color: #fff; white-space: nowrap; }
   .badge.teal { background: var(--teal); } .badge.purple { background: var(--purple); } .badge.amber { background: var(--amber); }
 
-  /* EXECUTION PIPELINE VIEW */
-  .exec-chain { display: flex; align-items: center; gap: 6px; padding: 20px 10px; background: var(--amber-soft); border: 1.5px solid #f59e0b; border-radius: 10px; }
-  .exec-node { flex: 1; border: 1.8px solid var(--amber); background: #fff; border-radius: 8px; padding: 14px 10px; text-align: center; }
-  .exec-node b { font-size: clamp(11px, 0.95vw, 15px); display: block; color: #92400e; }
-  .exec-node small { font-size: clamp(8.8px, 0.72vw, 11.5px); color: var(--muted); display: block; margin-top: 4px; }
+  /* EXECUTION PIPELINE + ALL 12 PATTERNS VIEW */
+  .exec-chain { display: flex; align-items: center; gap: 4px; padding: 8px 10px; background: var(--amber-soft); border: 1.4px solid #f59e0b; border-radius: 9px; flex-shrink: 0; }
+  .exec-node { flex: 1; border: 1.5px solid var(--amber); background: #fff; border-radius: 7px; padding: 6px 6px; text-align: center; }
+  .exec-node b { font-size: clamp(9.5px, 0.8vw, 12px); display: block; color: #92400e; }
+  .exec-node small { font-size: clamp(7.5px, 0.62vw, 9.5px); color: var(--muted); display: block; margin-top: 1px; }
+  .exec-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .exec-card {
+    border: 1.3px solid #cbd5e1; border-top: 3.5px solid var(--amber); border-radius: 7px;
+    background: #fff; padding: 7px 9px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .exec-card.teal { border-top-color: var(--teal); }
+  .exec-card.blue { border-top-color: var(--blue); }
+  .exec-card.purple { border-top-color: var(--purple); }
+  .exec-card .ek { font-size: 8.2px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--amber); }
+  .exec-card.teal .ek { color: var(--teal); }
+  .exec-card.blue .ek { color: var(--blue); }
+  .exec-card.purple .ek { color: var(--purple); }
+  .exec-card h5 { font-size: clamp(9.5px, 0.82vw, 12.2px); color: var(--ink); line-height: 1.22; margin: 2px 0; }
+  .exec-card p { font-size: clamp(8px, 0.68vw, 10px); color: var(--muted); line-height: 1.28; }
 
   /* Modal */
   .modal-bg {
@@ -318,6 +332,18 @@ const INFO = {
   ex_epoll: ["3. Reader / epoll / Socket Buffers", "Reads incoming bytes non-blockingly from kernel buffers into RAM so 1 thread can watch 100k sockets.", "Why Epoll", "Blocking 1-thread-per-connection wastes huge RAM on idle users.", "Used By", "Nginx, Node.js, Netty, Redis, Go netpoller."],
   ex_shard: ["4. Message LB / SO_REUSEPORT", "Distributes parsed requests evenly across CPU cores without lock contention.", "Tuning", "TCP_NODELAY disables Nagle buffering for instant low-latency chat/WS.", "Goal", "Keep every CPU core busy evenly."],
   ex_worker: ["5. Worker Pool / Handler", "Executes your actual L7 app code (DECIDE rules → REST DB/cache) and sends the reply back down L7 → L1.", "Important", "Slow blocking calls (4s email) must move to a Queue so workers stay free!", "Return", "Writes response bytes straight back into the socket."],
+  ep1: ["0.1 · Process & Thread", "Processes have isolated memory; threads share RAM and compete for CPU cores via OS context switching.", "Key Trade-off", "More threads = parallelism, but too many causes context-switch overhead & lock contention.", "Used In", "Nginx (processes), JVM/Go/Node (threads & green threads)."],
+  ep2: ["0.2 · How Backend Accepts Connections", "Incoming TCP handshakes enter the kernel SYN Queue, move to the Accept Queue, then wait for accept().", "Bottleneck", "If the Accept Queue overflows during spikes, new clients get dropped or reset.", "Fix", "Tune backlog/somaxconn and accept fast without blocking."],
+  ep3: ["0.3 · Reading & Sending Socket Data", "The OS kernel buffers incoming bytes in recv buffer; app code calls read()/recv() to copy bytes into RAM.", "Latency Rule", "Slow readers cause backpressure; slow writers leave sockets stuck filling send buffers.", "Fix", "Non-blocking I/O (`epoll` / `kqueue`) + bounded buffers."],
+  ep4: ["0.4 · Listener, Acceptor & Reader", "Every backend splits network entry into 3 distinct roles: Listener (:443), Acceptor (accept()), Reader (read bytes).", "Why Split?", "Each role hits a different CPU/RAM bottleneck under heavy load.", "Next", "Patterns 0.5–0.9 show 5 different ways to wire these 3 roles onto threads!"],
+  ep5: ["0.5 · Single Listener, Acceptor & Reader", "One single thread listens, accepts new connections, reads bytes, and runs handlers sequentially.", "Pros", "Zero locks, zero race conditions, ultra-simple code.", "Example", "Redis core loop, Node.js single event loop (with non-blocking I/O)."],
+  ep6: ["0.6 · Single Listener, Acceptor & Multi-Reader", "One Acceptor thread takes connections and hands them to a pool of Reader threads running across CPU cores.", "Pros", "Accept stays snappy while reading/TLS/parsing scales across cores.", "Cons", "Cross-thread handoff & reader load imbalance possible."],
+  ep7: ["0.7 · Single Listener, Acceptor, Reader + Msg LB", "Dedicated Reader parses messages and routes them via a Message Load Balancer to a Worker Pool.", "Pros", "Decouples fast network I/O from heavy CPU or DB worker tasks.", "Example", "Envoy / gRPC / high-throughput proxy worker pools."],
+  ep8: ["0.8 · Multiple Acceptor Threads on 1 Socket", "Multiple threads call accept() concurrently on the same shared listening socket.", "Pros", "Faster connection intake on bursty traffic spikes.", "Cons", "Kernel lock contention & thundering herd on the single socket queue."],
+  ep9: ["0.9 · Multi-Listener, Acceptor & Reader (SO_REUSEPORT)", "Multiple independent sockets bind the exact same port; the kernel shards incoming connections cleanly across them.", "Pros", "Eliminates the single accept queue lock — linear multi-core scaling!", "Used By", "Nginx, Envoy, HAProxy, modern Linux high-QPS services."],
+  ep10: ["0.10 · Backend Idempotency", "Guarantees that retrying the exact same request (timeout/network glitch) produces the exact same result without double-charging.", "How", "Client sends `Idempotency-Key`; server enforces `UNIQUE(key)` in DB/Redis.", "Critical For", "Payments (Stripe), webhooks, order creation, task queue retries."],
+  ep11: ["0.11 · Nagle's Algorithm (TCP_NODELAY)", "Nagle buffers tiny outbound writes waiting for an ACK; clashing with Delayed ACK causes 40–200 ms stalls.", "Fix", "Set `TCP_NODELAY = 1` to send small packets immediately.", "Critical For", "Chat/WebSockets, SSH, RPC, real-time gaming, HTTP APIs."],
+  ep12: ["0.12 · When Do You Use Threads?", "Use threads for parallel CPU work or blocking I/O libraries; use async event loops (`epoll`) for massive idle connections.", "Rule of Thumb", "CPU-bound → ~CPU cores threads. 100k idle sockets → non-blocking event loop!", "Pitfall", "Never spawn unbounded threads per request — RAM & context-switching explode."],
 };
 
 const PATTERNS = [
@@ -745,26 +771,51 @@ function viewPatternDetail(n) {
 }
 
 function viewExec() {
+  const exec12 = [
+    ["0.1","Process & Thread","How processes & threads compete for CPU cores & RAM","ep1","blue"],
+    ["0.2","Accepting Connections","SYN queue, Accept queue & accept() syscall","ep2","blue"],
+    ["0.3","Reading & Sending Data","Kernel recv/send buffers → RAM copy","ep3","blue"],
+    ["0.4","Listener / Acceptor / Reader","The 3 core socket roles inside every server","ep4","blue"],
+    ["0.5","Single L / A / R Thread","1 thread runs all 3 — zero locks (Redis/Node)","ep5",""],
+    ["0.6","Single L/A + Multi-Reader","1 accepts; reader pool parses across cores","ep6",""],
+    ["0.7","Single L/A/R + Msg LB","Reader routes parsed messages to workers","ep7",""],
+    ["0.8","Multi-Acceptor (1 Socket)","Several threads call accept() on 1 socket","ep8",""],
+    ["0.9","SO_REUSEPORT Sharding","Multi-Listener/Acceptor/Reader — no lock!","ep9","teal"],
+    ["0.10","Backend Idempotency","Safe retries via UNIQUE(Idempotency-Key)","ep10","purple"],
+    ["0.11","Nagle's Algorithm","Disable via TCP_NODELAY (no 40–200ms stall)","ep11","purple"],
+    ["0.12","When to Use Threads","CPU-bound vs. epoll event loop decision","ep12","teal"],
+  ];
   return `
     <div class="v-head">
-      <div><div class="v-kicker">Level 1 · Zoomed Inside 1 Server (Where L4 OSI Ends!)</div><div class="v-title">Backend Execution Patterns — OS Socket Pipeline</div></div>
+      <div>
+        <div class="v-kicker">Level 1 · Zoomed Inside 1 Server (Outside OSI — Where L4 Hands Off the Socket!)</div>
+        <div class="v-title">All 12 Backend Execution Patterns (0.1–0.12)</div>
+      </div>
       <button class="tb-btn" style="background:#1d4ed8;" onclick="go('osi')">← Back to Network (OSI)</button>
     </div>
-    <div class="v-sub">OSI brings packets across the network to <b>L4</b>. The moment they enter your server OS, this 5-step pipeline catches and runs them!</div>
     <div class="v-rule"></div>
-    <div class="v-body">
+    <div class="v-body" style="gap:9px;">
       <div class="exec-chain">
-        <div class="exec-node clickable" onclick="info('ex_listen')"><b>1. Listener</b><small>Binds port :443<br>(L4 entry door)</small></div>
+        <div class="exec-node clickable" onclick="info('ex_listen')"><b>1. Listener</b><small>Port :443 (L4 door)</small></div>
         ${arrow("SYN", "#b45309")}
-        <div class="exec-node clickable" onclick="info('ex_accept')"><b>2. Acceptor</b><small>accept() queue<br>Single / Multi</small></div>
+        <div class="exec-node clickable" onclick="info('ex_accept')"><b>2. Acceptor</b><small>accept() queue</small></div>
         ${arrow("fd", "#b45309")}
-        <div class="exec-node clickable" onclick="info('ex_epoll')"><b>3. Reader / epoll</b><small>L1 → RAM<br>Non-blocking</small></div>
+        <div class="exec-node clickable" onclick="info('ex_epoll')"><b>3. Reader / epoll</b><small>L1 → RAM</small></div>
         ${arrow("bytes", "#b45309")}
-        <div class="exec-node clickable" onclick="info('ex_shard')"><b>4. Msg LB / Shard</b><small>SO_REUSEPORT<br>TCP_NODELAY</small></div>
+        <div class="exec-node clickable" onclick="info('ex_shard')"><b>4. Msg LB / Shard</b><small>SO_REUSEPORT</small></div>
         ${arrow("req", "#0f766e")}
-        <div class="exec-node clickable" style="border-color:#0f766e;background:#ecfdf5;" onclick="info('ex_worker')"><b style="color:#0f766e;">5. Worker Pool</b><small>DECIDE → REST<br>(App → DB)</small></div>
+        <div class="exec-node clickable" style="border-color:#0f766e;background:#ecfdf5;" onclick="info('ex_worker')"><b style="color:#0f766e;">5. Worker Pool</b><small>DECIDE → REST</small></div>
       </div>
-      <div class="wire-bar"><span><b>Key Insight:</b> Communication Patterns happen <b>OUTSIDE</b> the server (network/OSI). Execution Patterns happen <b>INSIDE</b> 1 server (OS/RAM/CPU).</span><span class="badge amber">RUN PILLAR</span></div>
+      <div class="exec-grid">
+        ${exec12.map(([num, title, desc, key, cls]) => `
+          <div class="exec-card ${cls} clickable" onclick="info('${key}')">
+            <div>
+              <div class="ek">Exec ${num} · Click ↗</div>
+              <h5>${title}</h5>
+            </div>
+            <p>${desc}</p>
+          </div>`).join("")}
+      </div>
     </div>`;
 }
 
