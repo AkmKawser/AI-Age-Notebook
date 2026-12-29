@@ -317,12 +317,13 @@
   /* SCENE 0 — ONE PHONE TAP JOURNEY */
   .story-layout { flex: 1; min-height: 0; display: grid; grid-template-columns: 0.72fr 1.85fr; gap: 16px; align-items: center; }
   .phone-stage {
-    height: 100%; border: 1.4px solid #cbd5e1; border-radius: 12px; background: #f8fafc;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 12px;
+    height: 100%; border: 1.4px solid #cbd5e1; border-radius: 12px; background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 42%);
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 4px; padding: 10px 12px 10px;
   }
+  .user-scene-svg { width: 100%; max-width: 230px; height: 96px; display: block; flex-shrink: 0; }
   .phone-mock {
-    width: min(175px, 78%); aspect-ratio: 9 / 16.5; background: #0f172a; border-radius: 26px; padding: 10px;
-    box-shadow: 0 18px 36px rgba(15,23,42,0.28); display: flex; flex-direction: column; position: relative;
+    width: min(172px, 76%); aspect-ratio: 9 / 14.5; background: #0f172a; border-radius: 24px; padding: 8px;
+    box-shadow: 0 14px 30px rgba(15,23,42,0.26); display: flex; flex-direction: column; position: relative;
   }
   .phone-notch { width: 42%; height: 8px; background: #1e293b; border-radius: 99px; margin: 2px auto 8px; }
   .phone-screen {
@@ -673,6 +674,43 @@ function viewStory() {
     <div class="v-rule"></div>
     <div class="story-layout">
       <div class="phone-stage">
+        <svg class="user-scene-svg" viewBox="0 0 230 96" aria-label="User holding a smartphone with zoom lens into the screen">
+          <!-- Zoom callout cone from user's tiny phone down to zoomed phone below -->
+          <polygon points="132,68 144,68 206,96 24,96" fill="#1d4ed8" fill-opacity="0.09"/>
+          <line x1="132" y1="68" x2="26" y2="96" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <line x1="144" y1="68" x2="204" y2="96" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <!-- User character (clean editorial vector) -->
+          <!-- Soft backdrop circle -->
+          <circle cx="96" cy="46" r="38" fill="#dbeafe" fill-opacity="0.7"/>
+          <!-- Shoulders / blue hoodie -->
+          <path d="M58,92 C58,68 74,60 96,60 C118,60 132,68 134,92 Z" fill="#1d4ed8"/>
+          <path d="M84,60 Q96,72 108,60" fill="none" stroke="#1e3a8a" stroke-width="2.2"/>
+          <!-- Neck -->
+          <rect x="89" y="50" width="14" height="13" rx="5" fill="#f1c29b"/>
+          <!-- Head -->
+          <circle cx="96" cy="36" r="18" fill="#f1c29b"/>
+          <!-- Hair -->
+          <path d="M78,34 C78,17 114,15 114,34 C110,26 102,22 92,24 C85,25 81,29 78,34 Z" fill="#1e293b"/>
+          <!-- Eyes & smile -->
+          <circle cx="91" cy="36" r="1.8" fill="#0f172a"/>
+          <circle cx="102" cy="36" r="1.8" fill="#0f172a"/>
+          <path d="M92,43 Q96.5,47 101,43" fill="none" stroke="#7c2d12" stroke-width="1.6" stroke-linecap="round"/>
+          <!-- Right arm & hand holding tiny phone -->
+          <path d="M118,74 Q128,72 135,62" fill="none" stroke="#1d4ed8" stroke-width="11" stroke-linecap="round"/>
+          <rect x="131" y="45" width="15" height="24" rx="3" fill="#0f172a"/>
+          <rect x="133" y="48" width="11" height="18" rx="1.5" fill="#eff6ff"/>
+          <rect x="134.5" y="58" width="8" height="5" rx="1" fill="#1d4ed8"/>
+          <!-- Hand -->
+          <circle cx="132" cy="63" r="4.5" fill="#f1c29b"/>
+          <!-- Magnifier ring around tiny phone -->
+          <circle cx="138.5" cy="57" r="17" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="3 2">
+            <animate attributeName="stroke-dashoffset" from="0" to="-10" dur="1.6s" repeatCount="indefinite"/>
+          </circle>
+          <!-- Zoom badge label -->
+          <rect x="160" y="16" width="60" height="18" rx="9" fill="#1d4ed8"/>
+          <text x="190" y="28" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">ZOOM IN ↓</text>
+          <path d="M174,34 L154,48" fill="none" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="3 2"/>
+        </svg>
         <div class="phone-mock">
           <div class="phone-notch"></div>
           <div class="phone-screen">
