@@ -5524,3 +5524,8 @@ This file records the chronological session log of all user requests, architectu
   - `skeleton_p8_cron_batch_stream.png` (`1ry3d1ZoNk29OdD6EuaKLsqxforMl42lX`)
 - After user Rule 157 HITL approval, inserted each skeleton diagram directly under its matching **`Pattern 1`–`Pattern 8`** subsection inside Section `4.1` with **`What Figure N Teaches:`** + 3 bolded Rule 64 walkthrough lines (**0 back-to-back diagrams**, sequential **`Figure 1`–`Figure 15`**).
 - Rebuilt **`sbe_gold_official.docx`** (`4,661 KB`) via **`engine/scripts/universal_note_builder.py`** and updated **`16je6iDXAxbsY5UTzozjf49kf_a0Azs1cw2cvjuz9RXY`** in-place (`16` total embedded images = Slide 1 preview + `15` full-width `698.4 pt` diagrams; **`8. References`** strictly last).
+
+## 2026-12-30 — Scaled `Science of Backend Engineering` to Standard PDF Book Portrait (`8.5" × 11.0"`) & Typography
+- Converted page dimensions from `11.0" × 8.5"` Landscape → **`8.5" × 11.0"` US Letter Portrait** (`0.65"` L/R, `0.60"` T/B → `7.2 in` / `518.4 pt` printable width), scaling all tables and all **15 pure-SVG 4K diagrams** proportionally (`518.4 pt`).
+- Scaled **1,399 text runs** to technical PDF book typography: Hero Title `19 pt`, `Heading 2` banners `15.5 pt`, Topic Sentence `11.5 pt`, Body prose **`10.0 pt` (`1.22` spacing)**, Callouts/steps `9.3–9.5 pt`, Tables `8.8 pt` header / `8.5 pt` body, Code `8.8 pt` `Consolas`, Captions `8.5 pt`.
+- Uploaded cleanly in-place to **`16je6iDXAxbsY5UTzozjf49kf_a0Azs1cw2cvjuz9RXY`**.
