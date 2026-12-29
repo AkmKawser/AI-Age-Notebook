@@ -951,6 +951,8 @@ Folder for Application Frameworks. Holds the notes of this topic.
 | `0.13 Caching.gdoc` | Note: Caching | Study this topic |
 | `0.14 Background Jobs   Task Queues.gdoc` | Note: Background Jobs   Task Queues | Study this topic |
 | `0.15 Logging & Monitoring.gdoc` | Note: Logging & Monitoring | Study this topic |
+| `0.16 Deployment   Containerization.gdoc` | Note: Deployment   Containerization | Study this topic |
+| `0.17 Validation.gdoc` | Note: Validation | Study this topic |
 | `0.2 Package & Dependency Managers.gdoc` | Note: Package & Dependency Managers | Study this topic |
 | `0.3 Application Starter Kits.gdoc` | Note: Application Starter Kits | Study this topic |
 | `0.4 Template Engines.gdoc` | 0.4 Template Engines: the method or comparison used for case studies | Start any new case study from it |
