@@ -1722,3 +1722,18 @@ Folder for Artificial Intelligence. Holds the notes of this topic.
 |---|---|---|
 | `Artificial Intelligence — Master Outline & Document Directory.gsheet` | Spreadsheet: Artificial Intelligence — Master Outline & Document Directory | Track or compare |
 
+## `The Notebook/Agent Images/`
+
+Folder for Agent Images. Holds the notes of this topic.
+
+## `The Notebook/Agent Images/The Art of Thinking (10 Cognitive Frameworks)/`
+
+Folder for The Art of Thinking (10 Cognitive Frameworks). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `01_The_Art_of_Thinking_Master_Map.jpg` | Note: 01_The_Art_of_Thinking_Master_Map | Study this topic |
+| `02_First_Principles_Thinking.jpg` | Note: 02_First_Principles_Thinking | Study this topic |
+| `03_The_Inversion_Principle.jpg` | Note: 03_The_Inversion_Principle | Study this topic |
+| `04_Second_Order_Thinking_Chestertons_Fence.jpg` | Note: 04_Second_Order_Thinking_Chestertons_Fence | Study this topic |
+

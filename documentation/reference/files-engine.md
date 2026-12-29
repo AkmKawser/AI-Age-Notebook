@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1636 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1637 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -23,6 +23,7 @@ The shared look of diagrams.
 | File | Purpose | Use case |
 |---|---|---|
 | `ALEX_XU_STYLE.md` | Alex Xu diagram style | Reference for diagram style |
+| `VISUAL_ARCHITECTURES.md` | Visual Architectures & Cognitive Synthesis Playbook | Reference for diagram style |
 | `gallery.png` | Sheet showing every diagram icon | Pick an icon by eye |
 | `store.json` | Store of diagram icons and settings | Read by the diagram scripts so drawings look alike |
 
