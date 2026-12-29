@@ -2,7 +2,7 @@
 
 > **Applies to all 3 projects:** `1. Coding` · `2. Development` · `3. Artificial Intelligence`  
 > **Enforces:** Rule 147 (3-Tier Illustrations), Rule 148 (`What Figure N Teaches:`), Rule 154 (`Assets/Images/` archive), and **Rule 155 (Unified Concept Synthesis Diagram — "1-Glance Master Map")**.  
-> **Original Reference Images (Private/Cloud, outside public Git):** Google Drive → `The Notebook / Agent Images /`
+> **Original Reference Images (Private/Cloud, outside public Git):** Google Drive → `The Notebook / 0. Visual Reference Library /`
 
 ---
 
@@ -19,7 +19,7 @@ Drawing five disconnected mini-diagrams is **not** visual thinking. Before drawi
 
 ## The 10 Cognitive & Visual-Architecture Archetypes
 
-*(Reference set stored in Drive: `The Notebook/Agent Images/The Art of Thinking (10 Cognitive Frameworks)/`)*
+*(Reference set stored in Drive: `The Notebook/0. Visual Reference Library/` — `01_Master_Maps/`, `02_Metaphors_And_Analogies/`, `03_Contrasts_And_Protocols/`, `04_Cartoons_And_Comics/`, `05_Layouts_And_Typography/`)*
 
 | # | Archetype | Visual Structure / Metaphor | Best Used When Teaching... |
 |---:|---|---|---|

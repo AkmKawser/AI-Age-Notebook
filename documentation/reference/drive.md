@@ -1739,4 +1739,7 @@ Folder for The Art of Thinking (10 Cognitive Frameworks). Holds the notes of thi
 | `05_Occams_And_Hanlons_Razors.jpg` | Note: 05_Occams_And_Hanlons_Razors | Study this topic |
 | `06_Bayesian_Updating.jpg` | Note: 06_Bayesian_Updating | Study this topic |
 | `07_Cognitive_Bias_Auditing.jpg` | Note: 07_Cognitive_Bias_Auditing | Study this topic |
+| `08_The_Ladder_Of_Inference.jpg` | Note: 08_The_Ladder_Of_Inference | Study this topic |
+| `09_Thought_Experiments.jpg` | Note: 09_Thought_Experiments | Study this topic |
+| `10_Systems_Thinking_And_Epistemic_Humility.jpg` | Note: 10_Systems_Thinking_And_Epistemic_Humility | Study this topic |
 
