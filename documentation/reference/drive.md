@@ -936,6 +936,14 @@ Folder for Cloud Computing. Holds the notes of this topic.
 | `0.4 Cloud Fundamentals, IaC & FinOps.gdoc` | Note: Cloud Fundamentals, IaC & FinOps | Study this topic |
 | `0.5 Domain, DNS & Web Hosting.gdoc` | Note: Domain, DNS & Web Hosting | Study this topic |
 
+## `The Notebook/1. Fundamentals/Application Frameworks/`
+
+Folder for Application Frameworks. Holds the notes of this topic.
+
+## `The Notebook/1. Fundamentals/Application Frameworks/Slides - Application Frameworks/`
+
+Slide decks for the note Application Frameworks. Revise the note as slides.
+
 ## `The Notebook/1. Fundamentals/Backend Execution Patterns/`
 
 Folder for Backend Execution Patterns. Holds the notes of this topic.
