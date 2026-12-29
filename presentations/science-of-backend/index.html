@@ -83,10 +83,10 @@
     width: 100%; background: var(--amber-soft); border: 1.4px solid #d97706; border-radius: 7px; padding: 6px 14px;
     display: flex; align-items: center; justify-content: space-between; font-size: clamp(9.5px, 0.8vw, 12px);
   }
-  .nfr-drop { width: 28px; height: 14px; display: block; flex-shrink: 0; }
+  .nfr-drop { width: 32px; height: 18px; display: block; flex-shrink: 0; }
   .skel-frame {
     flex: 1; min-height: 0; border: 1.3px solid #cbd5e1; border-radius: 10px; background: #fbfdff;
-    padding: 8px 12px; display: flex; flex-direction: column; justify-content: center; gap: 0;
+    padding: 12px 14px; display: flex; flex-direction: column; justify-content: center; gap: 0;
   }
   .found-strip {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 7px; flex-shrink: 0;
@@ -114,7 +114,7 @@
   .plug b { font-size: clamp(9.5px, 0.82vw, 12.5px); display: block; line-height: 1.2; }
   .plug .trig { font-size: clamp(8.2px, 0.68vw, 10.5px); color: var(--red); font-weight: 700; display: block; line-height: 1.22; }
   .plug .cost { font-size: clamp(7.8px, 0.63vw, 9.6px); color: var(--muted); font-weight: 500; display: block; line-height: 1.2; }
-  .conn-strip { width: 100%; height: 22px; flex-shrink: 0; display: block; }
+  .conn-strip { width: 100%; height: 52px; flex-shrink: 0; display: block; }
 
   .core-spine {
     display: grid; grid-template-columns: 0.95fr 1.05fr 1.05fr 0.68fr 0.95fr 0.34fr 0.92fr; align-items: center; gap: 0;
@@ -584,26 +584,19 @@ function viewHome() {
           </div>
         </div>
 
-        <svg class="conn-strip" viewBox="0 0 1000 26" preserveAspectRatio="none">
-          <line x1="122" y1="0" x2="122" y2="12" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="122" y1="12" x2="196" y2="12" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="196" y1="12" x2="196" y2="21" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <polygon points="191,20 201,20 196,26" fill="#475569"/>
-
-          <line x1="374" y1="0" x2="374" y2="12" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="374" y1="12" x2="236" y2="12" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="236" y1="12" x2="236" y2="21" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <polygon points="231,20 241,20 236,26" fill="#1d4ed8"/>
-
-          <line x1="626" y1="0" x2="626" y2="12" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="626" y1="12" x2="288" y2="12" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="288" y1="12" x2="288" y2="21" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <polygon points="283,20 293,20 288,26" fill="#b45309"/>
-
-          <line x1="878" y1="0" x2="878" y2="12" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="878" y1="12" x2="572" y2="12" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="572" y1="12" x2="572" y2="21" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <polygon points="567,20 577,20 572,26" fill="#0f766e"/>
+        <svg class="conn-strip" viewBox="0 0 1000 52">
+          <!-- + DNS -->
+          <path d="M122,0 V16 H184 V42" fill="none" stroke="#475569" stroke-width="2.4" stroke-dasharray="7 5"/>
+          <polygon points="177,40 191,40 184,51" fill="#475569"/>
+          <!-- + CDN Edge -->
+          <path d="M374,0 V26 H232 V42" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-dasharray="7 5"/>
+          <polygon points="225,40 239,40 232,51" fill="#1d4ed8"/>
+          <!-- + API Gateway / WAF -->
+          <path d="M626,0 V36 H282 V42" fill="none" stroke="#b45309" stroke-width="2.4" stroke-dasharray="7 5"/>
+          <polygon points="275,40 289,40 282,51" fill="#b45309"/>
+          <!-- + Redis Cache -->
+          <path d="M878,0 V24 H572 V42" fill="none" stroke="#0f766e" stroke-width="2.4" stroke-dasharray="7 5"/>
+          <polygon points="565,40 579,40 572,51" fill="#0f766e"/>
         </svg>
 
         <div class="core-spine">
@@ -632,26 +625,19 @@ function viewHome() {
           </div>
         </div>
 
-        <svg class="conn-strip" viewBox="0 0 1000 26" preserveAspectRatio="none">
-          <line x1="122" y1="26" x2="122" y2="14" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="122" y1="14" x2="338" y2="14" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="338" y1="14" x2="338" y2="5" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <polygon points="333,6 343,6 338,0" fill="#1d4ed8"/>
-
-          <line x1="374" y1="26" x2="374" y2="14" stroke="#6d28d9" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="374" y1="14" x2="424" y2="14" stroke="#6d28d9" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="424" y1="14" x2="424" y2="5" stroke="#6d28d9" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <polygon points="419,6 429,6 424,0" fill="#6d28d9"/>
-
-          <line x1="626" y1="26" x2="626" y2="14" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="626" y1="14" x2="480" y2="14" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="480" y1="14" x2="480" y2="5" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <polygon points="475,6 485,6 480,0" fill="#0f766e"/>
-
-          <line x1="878" y1="26" x2="878" y2="14" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="878" y1="14" x2="690" y2="14" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="690" y1="14" x2="690" y2="5" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <polygon points="685,6 695,6 690,0" fill="#475569"/>
+        <svg class="conn-strip" viewBox="0 0 1000 52">
+          <!-- + Load Balancer & App xN -->
+          <path d="M122,52 V36 H342 V10" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-dasharray="7 5"/>
+          <polygon points="335,12 349,12 342,1" fill="#1d4ed8"/>
+          <!-- + Queue + Workers -->
+          <path d="M374,52 V24 H422 V10" fill="none" stroke="#6d28d9" stroke-width="2.4" stroke-dasharray="7 5"/>
+          <polygon points="415,12 429,12 422,1" fill="#6d28d9"/>
+          <!-- + Object Storage (S3) -->
+          <path d="M626,52 V18 H492 V10" fill="none" stroke="#0f766e" stroke-width="2.4" stroke-dasharray="7 5"/>
+          <polygon points="485,12 499,12 492,1" fill="#0f766e"/>
+          <!-- + Multi-Region + Logs / Metrics -->
+          <path d="M878,52 V30 H700 V10" fill="none" stroke="#475569" stroke-width="2.4" stroke-dasharray="7 5"/>
+          <polygon points="693,12 707,12 700,1" fill="#475569"/>
         </svg>
 
         <div class="plug-row">
