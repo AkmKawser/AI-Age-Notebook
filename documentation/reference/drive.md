@@ -45,6 +45,9 @@ Folder for 03_Contrasts_And_Protocols. Holds the notes of this topic.
 | `06_Bayesian_Updating.jpg` | Note: 06_Bayesian_Updating | Study this topic |
 | `07_Cognitive_Bias_Auditing.jpg` | Note: 07_Cognitive_Bias_Auditing | Study this topic |
 | `13_Micro_Feedback_Latency_Scenarios.jpg` | Note: 13_Micro_Feedback_Latency_Scenarios | Study this topic |
+| `14_70_30_Flow_Channel_Phase_Space.jpg` | Note: 14_70_30_Flow_Channel_Phase_Space | Study this topic |
+| `15_Passive_Vs_Active_Retrieval_Curves.jpg` | Note: 15_Passive_Vs_Active_Retrieval_Curves | Study this topic |
+| `16_Feynman_Synthesis_Diagnostic_Loop.jpg` | Note: 16_Feynman_Synthesis_Diagnostic_Loop | Study this topic |
 
 ## `The Notebook/0. Visual Reference Library/04_Cartoons_And_Comics/`
 
