@@ -311,11 +311,12 @@ def watch() -> None:
 def main() -> int:
     import argparse
     ap = argparse.ArgumentParser(description="Unified Sheet & Standards Auto-Sync Watcher")
-    ap.add_argument("mode", nargs="?", default="--once", choices=["--once", "--watch"])
+    ap.add_argument("--once", action="store_true", help="Run one cycle and exit")
+    ap.add_argument("--watch", action="store_true", help="Poll continuously every 60s")
     ap.add_argument("--xlsx", type=Path, help="Pre-exported Master Sheet .xlsx path")
     ap.add_argument("--dry-run", action="store_true", help="Generate batch JSON only (do not invoke gsheets)")
     args = ap.parse_args()
-    if args.mode == "--watch":
+    if args.watch:
         watch()
         return 0
     if args.xlsx:

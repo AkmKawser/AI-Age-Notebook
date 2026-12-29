@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1633 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1636 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -1360,10 +1360,13 @@ The Networking series: note text, learning lists and builders.
 | File | Purpose | Use case |
 |---|---|---|
 | `note_standards_ledger.json` | Data or settings: Note standards ledger | Read by the script of the same area |
+| `sheet_autosync_log.md` | Note: Sheet autosync log | Read for this topic |
 | `sheet_drive_sync_alerts.md` | Note: Sheet drive sync alerts | Read for this topic |
 | `sheet_drive_sync_decisions.jsonl` | File: Sheet drive sync decisions | Kept with this topic |
 | `sheet_drive_sync_snapshot.json` | Data or settings: Sheet drive sync snapshot | Read by the script of the same area |
 | `sheet_memory.md` | Note: Sheet memory | Read for this topic |
+| `sheet_metadata_changes.jsonl` | File: Sheet metadata changes | Kept with this topic |
+| `sheet_safe_autosync_raw.json` | Data or settings: Sheet safe autosync raw | Read by the script of the same area |
 | `sheet_standards_changelog_raw.json` | Data or settings: Sheet standards changelog raw | Read by the script of the same area |
 | `sheet_standards_sync_batch.json` | Data or settings: Sheet standards sync batch | Read by the script of the same area |
 | `sheet_standards_sync_raw.json` | Data or settings: Sheet standards sync raw | Read by the script of the same area |
