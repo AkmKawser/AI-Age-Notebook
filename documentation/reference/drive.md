@@ -943,12 +943,7 @@ Folder for Application Frameworks. Holds the notes of this topic.
 | File | Purpose | Use case |
 |---|---|---|
 | `0.10 Migrations & Seeders.md` | Note: Migrations & Seeders | Study this topic |
-| `0.31 Frontend Assets & Bundling.gdoc` | Note: Frontend Assets & Bundling | Study this topic |
 | `0.31 Frontend Assets & Bundling.md` | Note: Frontend Assets & Bundling | Study this topic |
-| `0.32 Search.gdoc` | Note: Search | Study this topic |
-| `0.33 API Versioning & Health Checks.gdoc` | Note: API Versioning & Health Checks | Study this topic |
-| `0.34 Microservices & Messaging (gRPC, Kafka, RabbitMQ).gdoc` | Note: Microservices & Messaging (gRPC, Kafka, RabbitMQ) | Study this topic |
-| `0.35 ORM Extras (Relationships, Query Builders, Factories, Soft Deletes).gdoc` | Note: ORM Extras (Relationships, Query Builders, Factories, Soft Deletes) | Study this topic |
 | `0.5 Framework Architecture Deep Dive (MVC MVT).md` | Note: Framework Architecture Deep Dive (MVC MVT) | Study this topic |
 
 ## `The Notebook/1. Fundamentals/Application Frameworks/0.0 Project Types and Features (23 Domains · 77 App Types)/`
@@ -1150,6 +1145,46 @@ Folder for Admin Panels. Holds the notes of this topic.
 | File | Purpose | Use case |
 |---|---|---|
 | `0.30 Admin Panels.gdoc` | Note: Admin Panels | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.31 Frontend Assets & Bundling/`
+
+Folder for Frontend Assets & Bundling. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.31 Frontend Assets & Bundling.gdoc` | Note: Frontend Assets & Bundling | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.32 Search/`
+
+Folder for Search. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.32 Search.gdoc` | Note: Search | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.33 API Versioning & Health Checks/`
+
+Folder for API Versioning & Health Checks. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.33 API Versioning & Health Checks.gdoc` | Note: API Versioning & Health Checks | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.34 Microservices & Messaging (gRPC, Kafka, RabbitMQ)/`
+
+Folder for Microservices & Messaging (gRPC, Kafka, RabbitMQ). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.34 Microservices & Messaging (gRPC, Kafka, RabbitMQ).gdoc` | Note: Microservices & Messaging (gRPC, Kafka, RabbitMQ) | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.35 ORM Extras (Relationships, Query Builders, Factories, Soft Deletes)/`
+
+Folder for ORM Extras (Relationships, Query Builders, Factories, Soft Deletes). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.35 ORM Extras (Relationships, Query Builders, Factories, Soft Deletes).gdoc` | Note: ORM Extras (Relationships, Query Builders, Factories, Soft Deletes) | Study this topic |
 
 ## `The Notebook/1. Fundamentals/Application Frameworks/0.4 Template Engines/`
 
