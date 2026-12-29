@@ -230,8 +230,9 @@ share link in the table. There is no separate source file, list or folder.
 
 ## Rule 152 — Multi-Scene Pure Cartoon Movie Storyboard Standard (Mandatory, added 2026-12-29)
 
-- **Replace Single `Comic` Slide → Full `10-Scene` Pure Cartoon Movie (`Slides 27–36`, `39+` slides total, no fixed cap!):**
-  - Top-nav button renamed **`Movie`** (jumps to Scene 1) + bottom **`S1..S10`** clickable jump pills so pressing `Next ►` plays like a real storybook movie.
-  - Consistent characters holding real-life devices (**Alex** blue hoodie + glasses + laptop, **Maya** teal sweater + headphones + smartphone + topic-specific actors) + plain-English bottom subtitle ribbon per scene — an **absolute beginner watching ONLY the movie** understands the entire topic!
+- **Nothing Is Preserved (Always Dynamic to Newest Rule):** NEVER preserve legacy/old slides when rules upgrade — permanently **remove** the old single static `Comic` slide and put the **10-Scene Pure Cartoon Movie** directly at **`Slides 27–36`** (`39+` slides total, no fixed cap!).
+- **TRUE Visual Storytelling (Zero Recycled Text Boxes):** Every scene MUST be a **unique illustrated cartoon set with character acting, props & sight gags** (NEVER paste note paragraphs onto generic boxes!).
+  - Top-nav button **`Movie`** (jumps to Scene 1) + bottom **`S1..S10`** clickable jump pills + 1 short plain-English movie subtitle per scene.
+  - Consistent characters (**Alex** blue hoodie + glasses + laptop/phone, **Maya** teal sweater + headphones + smartphone + topic-specific actors).
   - Follows **Rule 147 3-Tier Pipeline**: Tier 1 **Nano Banana (`image-generator`)** primary → Tier 3 **Playwright Layered Vector Cartoon Scenes (`2560×1440` PNG)** guaranteed fallback on daily quota exhaustion.
   - **Reference Deck:** `0.13 WebRTC` (`1DqboO1IOz7g4DGkbBVUS351FxvTYfmfPQTSszcupflo`, **39 slides**).
