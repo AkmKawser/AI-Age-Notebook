@@ -1544,6 +1544,10 @@ Folder for WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging). Holds the 
 | `0.9 WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) — Master Storyboard.gslides` | Slide deck: WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) — Master Storyboard | Revise one section |
 | `0.9 WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging).gdoc` | Note: WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) | Study this topic |
 
+## `The Notebook/2. Development/`
+
+Folder for Development. Holds the notes of this topic.
+
 ## `The Notebook/2. HLD/`
 
 Folder for HLD. Holds the notes of this topic.
