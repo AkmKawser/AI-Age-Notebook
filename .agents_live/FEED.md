@@ -1,42 +1,42 @@
 # Live agent activity (newest first, information only)
 
+- 06:20 [agent not identified] changed: engine/scripts_catalog.csv
+- 06:20 [agent not identified] changed: engine/SCRIPTS_CATALOG.md
+- 06:20 [agent not identified] changed: architecture/architecture image/script_categories.png
+- 06:20 [agent not identified] changed: .agents_live/events.jsonl
+- 06:20 [agent not identified] changed: .agents_live/architecture_state.json
+- 06:20 [agent not identified] changed: .agents_live/FEED.md
+- 06:20 [architecture-watcher] note: redrew script_categories; check that README.md and architecture/ still describe them
+- 06:20 [architecture-watcher] note: added to the script catalog, check category and purpose: engine/scripts/render_cartoon_movie.py
+- 06:20 [agent not identified] changed: .agents_live/events.jsonl
+- 06:20 [agent not identified] changed: .agents_live/FEED.md
+- 06:19 [agent not identified] changed: .agents_live/events.jsonl
+- 06:19 [agent not identified] changed: .agents_live/FEED.md
+- 06:19 [agent not identified] changed: engine/state/note_standards_ledger.json
+- 06:19 [agent not identified] changed: documentation/standards-sync-status.md
+- 06:19 [agent not identified] changed: .agents_live/events.jsonl
+- 06:19 [agent not identified] changed: .agents_live/FEED.md
+- 06:19 [standards-watcher] note: Standards changed (STD-40624bad -  STD-2bc762ac): Rules Gate Checker. Older Synced notes flipped to Needs Update — run sheet_standards_sync_batch.json to sync S
 - 06:19 [agent not identified] changed: .agents_live/events.jsonl
 - 06:19 [agent not identified] changed: .agents_live/FEED.md
 - 06:19 [agent not identified] changed: .agents_live/events.jsonl
 - 06:19 [agent not identified] changed: .agents_live/FEED.md
-- 06:18 [agent not identified] changed: engine/scripts/__pycache__/render_cartoon_movie.cpython-314.pyc
-- 06:18 [agent not identified] changed: .agents_live/events.jsonl
-- 06:18 [agent not identified] changed: .agents_live/FEED.md
-- 06:18 [agent not identified] changed: engine/state/note_standards_ledger.json
-- 06:18 [agent not identified] changed: documentation/standards-sync-status.md
-- 06:18 [agent not identified] changed: .agents_live/events.jsonl
-- 06:18 [agent not identified] changed: .agents_live/FEED.md
-- 06:18 [agent not identified] changed: .agents_live/events.jsonl
-- 06:18 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
-- 06:18 [agent not identified] changed: .agents_live/FEED.md
-- 06:18 [agent not identified] changed: .agents_live/events.jsonl
-- 06:18 [agent not identified] changed: .agents_live/FEED.md
-- 06:18 [agent not identified] changed: .agents_live/events.jsonl
-- 06:18 [agent not identified] changed: .agents_live/FEED.md
-- 06:18 [agent not identified] changed: .agents_live/events.jsonl
-- 06:18 [agent not identified] changed: .agents_live/FEED.md
-- 06:18 [agent not identified] changed: .agents_live/events.jsonl
-- 06:18 [agent not identified] changed: .agents_live/FEED.md
-- 06:18 [agent not identified] changed: .agents_live/events.jsonl
-- 06:18 [agent not identified] changed: .agents_live/FEED.md
-- 06:18 [agent not identified] commit: c642903b Update project engine and documentation
-- 06:18 [agent not identified] changed: .agents_live/events.jsonl
-- 06:18 [agent not identified] changed: .agents_live/FEED.md
-- 06:18 [agent not identified] changed: .agents_live/events.jsonl
-- 06:18 [agent not identified] changed: .agents_live/FEED.md
-- 06:18 [agent not identified] changed: .agents_live/events.jsonl
-- 06:18 [agent not identified] changed: .agents_live/FEED.md
-- 06:18 [agent not identified] changed: engine/scripts/render_cartoon_movie.py
-- 06:18 [agent not identified] changed: .agents_live/events.jsonl
-- 06:18 [agent not identified] changed: .agents_live/FEED.md
-- 06:17 [agent not identified] changed: engine/state/note_standards_ledger.json
-- 06:17 [agent not identified] changed: documentation/standards-sync-status.md
-- 06:17 [agent not identified] changed: .agents_live/events.jsonl
-- 06:17 [agent not identified] changed: .agents_live/FEED.md
-- 06:17 [agent not identified] changed: .agents_live/events.jsonl
-- 06:17 [agent not identified] changed: .agents_live/FEED.md
+- 06:19 [agent not identified] changed: .agents_live/events.jsonl
+- 06:19 [agent not identified] changed: .agents_live/FEED.md
+- 06:19 [agent not identified] changed: .agents_live/events.jsonl
+- 06:19 [agent not identified] changed: .agents_live/FEED.md
+- 06:19 [agent not identified] changed: .agents_live/events.jsonl
+- 06:19 [agent not identified] changed: .agents_live/FEED.md
+- 06:19 [agent not identified] changed: .agents_live/events.jsonl
+- 06:19 [agent not identified] changed: .agents_live/FEED.md
+- 06:19 [agent not identified] commit: d622ad05 Update project engine and documentation
+- 06:19 [agent not identified] changed: documentation/reference/files-engine.md
+- 06:19 [agent not identified] changed: documentation/reference/INDEX.md
+- 06:19 [agent not identified] changed: .agents_live/events.jsonl
+- 06:19 [agent not identified] changed: .agents_live/FEED.md
+- 06:19 [agent not identified] changed: engine/scripts/watch_rules_gate.py
+- 06:19 [agent not identified] changed: documentation/reference/files-engine.md
+- 06:19 [agent not identified] changed: documentation/reference/INDEX.md
+- 06:19 [agent not identified] changed: .agents_live/events.jsonl
+- 06:19 [agent not identified] changed: .agents_live/FEED.md
+- 06:19 [agent not identified] changed: .agents_live/events.jsonl

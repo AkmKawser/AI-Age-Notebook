@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1624 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1625 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -291,6 +291,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `refactor_uml_chapters.cpython-314.pyc` | File: Refactor uml chapters.cpython 314 | Kept with this topic |
 | `remake_canonical_diagrams.cpython-314.pyc` | File: Remake canonical diagrams.cpython 314 | Kept with this topic |
 | `render_all_catalog_diagrams.cpython-314.pyc` | File: Render all catalog diagrams.cpython 314 | Kept with this topic |
+| `render_cartoon_movie.cpython-314.pyc` | File: Render cartoon movie.cpython 314 | Kept with this topic |
 | `route_books.cpython-314.pyc` | File: Route books.cpython 314 | Kept with this topic |
 | `rules_checklist.cpython-314.pyc` | File: Rules checklist.cpython 314 | Kept with this topic |
 | `scaffold_engine.cpython-314.pyc` | File: Scaffold engine.cpython 314 | Kept with this topic |

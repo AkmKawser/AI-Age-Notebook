@@ -2010,3 +2010,44 @@
 {"t": 1798503542.5933738, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
 {"t": 1798503547.7237656, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
 {"t": 1798503547.7240653, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798503552.8600097, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798503552.8605087, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798503552.860822, "kind": "changed", "what": "documentation/reference/INDEX.md", "agent": "", "session": ""}
+{"t": 1798503552.8610992, "kind": "changed", "what": "documentation/reference/files-engine.md", "agent": "", "session": ""}
+{"t": 1798503552.8614383, "kind": "changed", "what": "engine/scripts/watch_rules_gate.py", "agent": "", "session": ""}
+{"t": 1798503558.0240452, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798503558.0243723, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798503558.0245848, "kind": "changed", "what": "documentation/reference/INDEX.md", "agent": "", "session": ""}
+{"t": 1798503558.0247734, "kind": "changed", "what": "documentation/reference/files-engine.md", "agent": "", "session": ""}
+{"t": 1798503558.1346567, "kind": "commit", "what": "d622ad05 Update project engine and documentation", "agent": "", "session": ""}
+{"t": 1798503563.2185493, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798503563.2189307, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798503568.3960931, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798503568.3967192, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798503573.568523, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798503573.5689094, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798503578.740091, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798503578.740623, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798503583.885849, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798503583.8861787, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798503589.0047412, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798503589.0050437, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798503592.1523888, "kind": "note", "what": "Standards changed (STD-40624bad -  STD-2bc762ac): Rules Gate Checker. Older Synced notes flipped to Needs Update \u2014 run sheet_standards_sync_batch.json to sync S", "agent": "standards-watcher", "session": "cli"}
+{"t": 1798503594.1244383, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798503594.1247718, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798503594.1249857, "kind": "changed", "what": "documentation/standards-sync-status.md", "agent": "", "session": ""}
+{"t": 1798503594.1252089, "kind": "changed", "what": "engine/state/note_standards_ledger.json", "agent": "", "session": ""}
+{"t": 1798503599.2459083, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798503599.2462747, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798503604.3728044, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798503604.3734446, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798503607.206204, "kind": "note", "what": "added to the script catalog, check category and purpose: engine/scripts/render_cartoon_movie.py", "agent": "architecture-watcher", "session": "cli"}
+{"t": 1798503609.2181246, "kind": "note", "what": "redrew script_categories; check that README.md and architecture/ still describe them", "agent": "architecture-watcher", "session": "cli"}
+{"t": 1798503609.5139163, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798503609.514246, "kind": "changed", "what": ".agents_live/architecture_state.json", "agent": "", "session": ""}
+{"t": 1798503609.5144618, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798503609.5147126, "kind": "changed", "what": "architecture/architecture image/script_categories.png", "agent": "", "session": ""}
+{"t": 1798503609.514979, "kind": "changed", "what": "engine/SCRIPTS_CATALOG.md", "agent": "", "session": ""}
+{"t": 1798503609.5151844, "kind": "changed", "what": "engine/scripts_catalog.csv", "agent": "", "session": ""}
+{"t": 1798503614.664902, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798503614.6653883, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
