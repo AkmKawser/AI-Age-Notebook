@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ctext x='16' y='21' font-size='15' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3ESD%3C/text%3E%3C/svg%3E" />
 <title>Science of Backend Engineering — Progressive Zoom Explorer</title>
 <style>
   :root {
@@ -85,8 +86,19 @@
   .nfr-drop { width: 28px; height: 14px; display: block; flex-shrink: 0; }
   .skel-frame {
     flex: 1; min-height: 0; border: 1.3px solid #cbd5e1; border-radius: 10px; background: #fbfdff;
-    padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 0;
+    padding: 8px 12px; display: flex; flex-direction: column; justify-content: center; gap: 0;
   }
+  .found-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 7px; flex-shrink: 0;
+  }
+  .found-card {
+    border: 1.2px solid #cbd5e1; border-left: 4px solid var(--teal); border-radius: 7px; background: #f8fafc;
+    padding: 5px 10px; font-size: clamp(7.8px, 0.65vw, 10px); line-height: 1.26;
+  }
+  .found-card.build { border-left-color: var(--purple); }
+  .found-card.prod { border-left-color: var(--blue); }
+  .found-card b { font-size: clamp(8.4px, 0.7vw, 10.6px); display: block; margin-bottom: 1px; }
+  .found-card span { color: var(--muted); }
   .plug-row {
     display: grid; grid-template-columns: 1fr 1fr 1fr 0.92fr; gap: 10px; align-items: stretch;
   }
@@ -323,10 +335,9 @@ const INFO = {
   replicas: ["+ Read Replicas & Shards (REST)", "Replicas scale reads; sharding splits rows across multiple DBs for write/disk limits.", "If: Trigger", "Primary DB CPU/IOPS/disk maxes out.", "Cost", "Replication lag & hard cross-shard joins."],
   client: ["Client (Phone / Browser)", "Packs ~100–500 bytes of request data and sends it down L7 → L1 over Wi-Fi, cellular, or fiber.", "Rule", "Never trust client input — validate & auth on server.", "Next Hop", "Click the magnifying glass arrow to zoom into the OSI Model!"],
   db: ["Primary DB (Postgres / MySQL)", "Durable relational storage on SSD surviving crashes via WAL, B-Tree indexes, and ACID transactions.", "Scale Path", "Indexes → Redis Cache → Read Replicas → Sharding.", "Key Distinction", "Stateful DBs are harder to scale than stateless App Servers."],
-  osi_l6: ["L6 · Presentation Layer", "Handles TLS 1.3 encryption, compression (gzip/Brotli), and serialization (JSON, Protobuf, Avro).", "Security", "Prevents routers/ISPs from reading user payloads.", "Speed", "Protobuf is compact & much faster than JSON for gRPC."],
-  osi_l5: ["L5 · Session Layer", "Tracks logical conversations, HTTP Keep-Alive reuse, and WebSocket connection state.", "Reality", "Often folded into L7/L4 in modern internet stacks.", "Scale", "Keep servers stateless or store session state in Redis."],
-  osi_l4: ["L4 · Transport Layer (TCP / UDP / QUIC)", "Ports (:443, :5432, :6379), ordering, reliability, congestion control — where packets become an OS socket!", "Key Fact", "At the server, L4 hands the socket straight to Backend Execution Patterns!", "L4 LB", "Forwards by IP:port without decrypting TLS — ultra-fast."],
-  osi_low: ["L3 (IP) → L2 (MAC) → L1 (Physical Wire)", "Identical bedrock underneath ALL 8 communication patterns and ALL protocols!", "Hardware", "Routers stop at L3 (IP); switches rewrite L2 (MAC); L1 carries light/copper/radio bits.", "Rule", "Lower layers = blazingly fast, blind to URLs/headers."],
+  f_data: ["A. Deep Data Internals (REST)", "Storage engine mechanics inside every database: B-Tree vs. LSM-Tree, ACID isolation levels, MVCC, WAL crash recovery, replication & CAP/PACELC.", "Why It Matters", "Completes the remaining 10–15% of System Design beyond network & server wiring.", "Examples", "Postgres (B-Tree + MVCC), Cassandra/RocksDB (LSM), Raft/Paxos consensus."],
+  f_build: ["B. Delivery & Change Safety (BUILD)", "How code and schema changes ship safely without downtime: CI/CD pipelines, Blue/Green & Canary rollouts, Expand–Migrate–Contract DB migrations, IaC & FinOps.", "Why It Matters", "Most production outages happen right after a bad deploy or locking DB migration.", "Safety Rule", "Always keep rollback fast and migrations backward-compatible."],
+  f_prod: ["C. Domain-Specific Engines (PRODUCT)", "Specialized algorithms & data structures built for specific products rather than generic CRUD APIs.", "Examples", "Search: inverted index & BM25 · Feeds: fan-out + ranking · Maps: geohash/quadtree · Payments: double-entry ledger.", "Design Rule", "Add a specialized engine only after your core relational DB can't serve the query fast enough."],
   ex_listen: ["1. Listener Socket (OS Port :443)", "The server OS opens a listening socket bound to a port — the exact door where L4 packets enter.", "Inside OS", "Not part of OSI; it's where the OSI wire ends and RAM/CPU begins!", "Next", "Completed TCP handshakes wait in the Accept Queue."],
   ex_accept: ["2. Acceptor / Accept Queue", "Pulls established connections off the kernel accept queue via accept() syscall.", "Bottleneck", "Under huge traffic spikes, a slow single acceptor drops connections.", "Fix", "Multi-Acceptor threads or SO_REUSEPORT sharding."],
   ex_epoll: ["3. Reader / epoll / Socket Buffers", "Reads incoming bytes non-blockingly from kernel buffers into RAM so 1 thread can watch 100k sockets.", "Why Epoll", "Blocking 1-thread-per-connection wastes huge RAM on idle users.", "Used By", "Nginx, Node.js, Netty, Redis, Go netpoller."],
@@ -382,19 +393,19 @@ const PATTERNS = [
     nodes: [["Browser","EventSource","client","teal"],["Proxy","No Buffer","gw","amber"],["Stream API","Write loop","ex_epoll",""],["Pub/Sub","Events","redis","purple"]], edges: ["1× GET","data →","push"] },
   { n: 4, name: "Push & WebSockets", proto: "RFC 6455 (101 Up)", col: "teal", desc: "Stateful full-duplex 2-way pipe synced across nodes via Redis.",
     osi: {
-      l7: "RFC 6455 101 Upgrade · WS frames",
+      l7: "RFC 6455 (1-time 101 Upgrade) · WS frames",
       l6: "TLS 1.3 (wss://) · JSON / binary",
       l5: "Stateful 2-way socket pinned to node",
-      l4: "Long-lived TCP (:443) + TCP_NODELAY",
+      l4: "Long-lived TCP (:443)",
       l3: "IPv4 / IPv6 routing",
       l2: "Ethernet / Wi-Fi / MAC",
       l1: "Fiber · Copper · Radio bits"
     },
-    nodes: [["Client A","Chat/Game","client","teal"],["LB","Sticky","lb",""],["WS Node","epoll RAM","ex_epoll",""],["Redis Bus","Sync","redis","purple"],["Client B","Node 2","client","teal"]], edges: ["WS ⇄","101","Sync","WS ⇄"] },
+    nodes: [["Client A","Chat/Game","client","teal"],["LB","Sticky","lb",""],["WS Node","epoll RAM","ex_epoll",""],["Redis Bus","Sync","redis","purple"],["Client B","Node 2","client","teal"]], edges: ["WS ⇄","WS ⇄","Sync","WS ⇄"] },
   { n: 5, name: "Webhooks (Reverse)", proto: "HTTPS POST + HMAC", col: "amber", desc: "External provider calls YOUR endpoint directly; verify HMAC & ack fast.",
     osi: {
-      l7: "HTTPS POST · return 200 OK fast",
-      l6: "TLS 1.3 + HMAC-SHA256 signature",
+      l7: "HTTPS POST + HMAC-SHA256 header · 200 OK",
+      l6: "TLS 1.3 · JSON event body",
       l5: "Stateless one-shot callback per event",
       l4: "TCP (:443) new/pooled outbound call",
       l3: "IPv4 / IPv6 routing",
@@ -415,9 +426,9 @@ const PATTERNS = [
     nodes: [["Client","Slow Tap","client",""],["API (202)","~2 ms","ex_worker",""],["Queue","SQS/RMQ","queue","purple"],["Workers","W1..W3","ex_worker","teal"],["DLQ","Retries","gw","red"]], edges: ["POST","Enq","Pull","Fail"] },
   { n: 7, name: "Pub/Sub & Kafka", proto: "Kafka Binary · MQTT", col: "purple", desc: "Append-only disk log; N groups read independently & replay offset 0.",
     osi: {
-      l7: "Kafka Binary · MQTT · CDC (WAL)",
+      l7: "Kafka Binary (offsets) · MQTT · CDC",
       l6: "TLS 1.3 · Avro / Protobuf / snappy",
-      l5: "Consumer group offsets & heartbeats",
+      l5: "Persistent broker socket sessions",
       l4: "Persistent TCP (:9092, :1883) batch",
       l3: "IPv4 / IPv6 routing",
       l2: "Ethernet / Wi-Fi / MAC",
@@ -426,9 +437,9 @@ const PATTERNS = [
     nodes: [["Producer","API/CDC","ex_worker",""],["Kafka Log","off 0→1→2","queue","purple"],["Email","off=3","cdn","teal"],["Inventory","off=2","db","teal"],["Analytics","Replay 0","obs","amber"]], edges: ["Write","Pull","Pull","Replay"] },
   { n: 8, name: "Cron / Batch / Stream", proto: "SQL · S3 · RPC", col: "amber", desc: "Zero user click! Clock or stream wakes Spark/Flink workers.",
     osi: {
-      l7: "SQL · S3-HTTPS · internal RPC",
-      l6: "TLS 1.3 · Parquet / Arrow / gzip",
-      l5: "Scheduled job runs & checkpoints",
+      l7: "SQL · S3-HTTPS · RPC (job schedules)",
+      l6: "TLS 1.3 · gzip / Arrow (Parquet on disk)",
+      l5: "Pooled worker-to-storage connections",
       l4: "TCP (:5432, :443) high-throughput",
       l3: "IPv4 / IPv6 routing",
       l2: "Ethernet / Wi-Fi / MAC",
@@ -439,23 +450,23 @@ const PATTERNS = [
 
 const LAYERS = [
   { id: "l7", num: "L7", name: "Application Layer", cls: "l7", color: "#1d4ed8",
-    role: "Defines message meaning, endpoints, headers, and protocol commands (what the app is asking for).",
-    protos: "HTTP/1.1–3 · gRPC · WS · Kafka · MQTT · AMQP · RESP · SQL · DNS",
+    role: "Defines message meaning, endpoints, headers, offsets, job schedules, and HMAC signatures.",
+    protos: "HTTP/1.1–3 · gRPC · WS · Kafka · MQTT · AMQP · RESP · SQL · DNS · HMAC header",
     where: "Inside the wire stack — defines the rules of all 8 patterns.",
     shared: false },
   { id: "l6", num: "L6", name: "Presentation Layer", cls: "l6", color: "#6d28d9",
-    role: "Transforms bytes via encryption (TLS 1.3), compression (gzip/Brotli), and serialization (JSON/Protobuf/Avro).",
-    protos: "TLS 1.3 · JSON · Protobuf · Avro · Parquet · gzip/Brotli · HMAC",
+    role: "Transforms wire bytes via encryption (TLS 1.3), compression (gzip/Brotli), and serialization (JSON/Protobuf/Avro).",
+    protos: "TLS 1.3 · JSON · Protobuf · Avro · Arrow · gzip/Brotli",
     where: "Inside the wire stack — secures & encodes every pattern's payload.",
     shared: false },
   { id: "l5", num: "L5", name: "Session Layer", cls: "l5", color: "#0284c7",
-    role: "Manages logical conversation lifetime: Keep-Alive reuse, sticky stateful pipes, offsets, and decoupled trips.",
-    protos: "HTTP Keep-Alive · WS/SSE socket state · AMQP channels · offsets",
+    role: "Manages logical conversation lifetime: Keep-Alive reuse, sticky stateful pipes, and pooled connections.",
+    protos: "HTTP Keep-Alive · WS/SSE socket state · AMQP channels",
     where: "Often implemented inside L7/L4 libraries — controls connection lifespan.",
     shared: false },
   { id: "l4", num: "L4", name: "Transport Layer", cls: "l4", color: "#0f766e",
     role: "Handles ports (:443, :5432, :6379, :9092), reliability, ordering, congestion control, and OS socket handoff.",
-    protos: "TCP · UDP · QUIC (HTTP/3) · TCP_NODELAY · Ports",
+    protos: "TCP · UDP · QUIC (HTTP/3) · Ports",
     where: "EXACT boundary where packets leave OSI and enter Server Execution (OS socket)!",
     shared: false },
   { id: "l3", num: "L3", name: "Network Layer", cls: "bedrock", color: "#475569",
@@ -560,9 +571,9 @@ function viewHome() {
             App Server
             <small>⚙ Zoom Server (Execution)</small>
           </div>
-          <div class="zoom-btn-arrow clickable" onclick="go('osi')">
+          <div class="zoom-btn-arrow clickable" onclick="go('osi')" title="App → DB also runs its own separate OSI trip on port :5432!">
             <svg viewBox="0 0 90 26"><line x1="2" y1="13" x2="80" y2="13" stroke="#0f766e" stroke-width="2.2" class="flow-line"/><polygon points="79,7 88,13 79,19" fill="#0f766e"/><circle r="3.6" fill="#0f766e"><animateMotion dur="1.1s" repeatCount="indefinite" path="M4,13 L80,13"/></circle></svg>
-            <span style="font-size:10px;font-weight:800;color:#0f766e;">SQL</span>
+            <span class="lens-pill" style="background:#0f766e;animation:none;">🔍 SQL :5432</span>
           </div>
           <div class="core-node clickable" onclick="info('db')">Primary DB<small>Postgres / MySQL</small></div>
           <svg class="rep-conn" viewBox="0 0 40 24" preserveAspectRatio="xMidYMid meet">
@@ -611,6 +622,11 @@ function viewHome() {
           </div>
           <div class="plug-spacer"></div>
         </div>
+      </div>
+      <div class="found-strip">
+        <div class="found-card clickable" onclick="info('f_data')"><b>A. Deep Data Internals (REST)</b><span>B-Tree vs. LSM · ACID · MVCC · WAL · CAP/PACELC</span></div>
+        <div class="found-card build clickable" onclick="info('f_build')"><b>B. Delivery &amp; Change Safety (BUILD)</b><span>CI/CD · Canary · Expand–Migrate–Contract · IaC</span></div>
+        <div class="found-card prod clickable" onclick="info('f_prod')"><b>C. Domain-Specific Engines (PRODUCT)</b><span>Search (BM25) · Feeds · Maps (Geohash) · Ledger</span></div>
       </div>
     </div>`;
 }
@@ -843,8 +859,20 @@ function go(id) {
   else { stack.push(id); }
   render();
 }
-function openLayer(id) { activeLayer = id; stack.push("layer_detail"); render(); }
-function openPattern(n) { activePat = n; stack.push("pat_detail"); render(); }
+function openLayer(id) {
+  activeLayer = id;
+  const idx = stack.indexOf("layer_detail");
+  if (idx !== -1) { stack = stack.slice(0, idx + 1); }
+  else { stack.push("layer_detail"); }
+  render();
+}
+function openPattern(n) {
+  activePat = n;
+  const idx = stack.indexOf("pat_detail");
+  if (idx !== -1) { stack = stack.slice(0, idx + 1); }
+  else { stack.push("pat_detail"); }
+  render();
+}
 function goBack() { if (stack.length > 1) { stack.pop(); render(); } }
 function jumpStack(idx) { stack = stack.slice(0, idx + 1); render(); }
 function info(key) {
