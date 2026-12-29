@@ -396,6 +396,12 @@
   .pp-chip b { font-size: clamp(8.4px, 0.7vw, 10.6px); display: block; line-height: 1.15; color: var(--ink); }
   .pp-chip small { font-size: clamp(7.2px, 0.58vw, 9px); display: block; color: var(--muted); line-height: 1.18; margin-top: 2px; }
   .pp-chip .pp-trig { font-size: 7.5px; font-weight: 800; color: var(--blue); display: block; margin-bottom: 1px; }
+  .api-bar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    background: #eff6ff; border: 1.3px solid #93c5fd; border-radius: 7px; padding: 6px 10px;
+    font-size: clamp(9px, 0.76vw, 11.4px); color: #1e3a8a; line-height: 1.32;
+  }
+  .api-bar code { font-family: Consolas, monospace; background: #fff; border: 1px solid #bfdbfe; padding: 1px 5px; border-radius: 4px; color: #0f172a; font-size: 0.94em; }
 </style>
 </head>
 <body>
@@ -635,14 +641,62 @@ let activePat = 1;
 let activeLayer = "l7";
 
 const STORY_PATS = {
-  1: { name: "Request–Response", trigger: "📱 Phone Tap", when: "Need 1 quick answer right now", appLbl: "Demo Pay App", item: "Coffee Shop", amt: "$20.00", btn: "Tap to Pay $20", s3: "POST /v1/payments · Sync", s4: "HTTP/gRPC · L7→L1 → Server", s5: "Listener → Worker (1 req)", s6: "✓ Paid $20 (200 OK · 82 ms)", note: "<b>When to pick:</b> Fast CRUD, login, checkout (<300 ms). The client waits for 1 reply." },
-  2: { name: "Short / Long Polling", trigger: "📱 App / Timer", when: "Simple status updates every few sec", appLbl: "Delivery Tracker", item: "Order #402", amt: "Cooking…", btn: "Check Status", s3: "GET /orders/402 (Loop/Hold)", s4: "HTTP GET + ETag · L7→L1", s5: "epoll holds hanging GET", s6: "✓ Out for delivery (304→200)", note: "<b>When to pick:</b> Easy status checks when WebSockets/SSE are overkill." },
-  3: { name: "Server-Sent Events", trigger: "📱 Opens Page", when: "1-way live feed (AI text / ticker)", appLbl: "Live AI Chat", item: "Streaming Reply", amt: "Typing…", btn: "Open Stream", s3: "GET /stream (text/event-stream)", s4: "1 long-lived TCP push pipe", s5: "epoll write loop (no buffer)", s6: "✓ Tokens streamed 1-way!", note: "<b>When to pick:</b> Server pushes continuously to browser; user doesn't send high-freq frames back." },
-  4: { name: "Push & WebSockets", trigger: "📱 Chat / Game", when: "Real-time 2-way instant messages", appLbl: "Team Chat", item: "#general", amt: "Live ⇄", btn: "Send “Hello!”", s3: "wss:// (101 Upgrade + frames)", s4: "Full-duplex stateful TCP", s5: "epoll + Redis Pub/Sub sync", s6: "✓ Delivered 2-way (~18 ms)!", note: "<b>When to pick:</b> Chat, live gaming, collaborative cursors needing instant 2-way flow." },
-  5: { name: "Webhooks (Reverse)", trigger: "🔔 Stripe Server", when: "3rd-party notifies YOUR backend", appLbl: "Stripe → You", item: "NO Phone Tap!", amt: "POST Event", btn: "Simulate Webhook", s3: "POST /webhooks + HMAC header", s4: "External server → L7→L1 → You", s5: "Verify HMAC → Fast 200 OK", s6: "✓ Logged & queued async!", note: "<b>NO phone tap!</b> An external server (Stripe/GitHub) calls YOUR endpoint directly." },
-  6: { name: "Task Queues (202)", trigger: "📱 Slow Action", when: "Heavy job (>1s) shouldn't block UI", appLbl: "Report Export", item: "Yearly PDF", amt: "Heavy Job", btn: "Export PDF", s3: "POST /export → 202 + Job msg", s4: "2 separate OSI trips (API + Q)", s5: "Workers pull SQS/RMQ + DLQ", s6: "✓ 202 in 2ms · PDF done later!", note: "<b>When to pick:</b> Emails, video encoding, PDF exports — return 202 fast, finish in background." },
-  7: { name: "Pub/Sub & Kafka", trigger: "📡 Order Event", when: "1 event fans out to N services", appLbl: "Order Service", item: "DB / CDC Event", amt: "Fan-Out ×3", btn: "Emit Event", s3: "Kafka Binary (Avro schema)", s4: "Persistent TCP (:9092) log", s5: "Offset 0→1→2 · 3 consumers", s6: "✓ Email + Stock + Analytics!", note: "<b>Often internal!</b> 1 event written to an append-only log; N independent groups read & replay." },
-  8: { name: "Cron / Batch / Stream", trigger: "⏰ 2:00 AM Clock", when: "Scheduled jobs — zero user click!", appLbl: "Cron Scheduler", item: "NO Phone Tap!", amt: "02:00 AM", btn: "Run Nightly Job", s3: "SQL / S3-HTTPS / internal RPC", s4: "High-throughput TCP (:5432)", s5: "Batch compute (Spark/Flink)", s6: "✓ Billing report archived!", note: "<b>NO phone tap at all!</b> A clock or continuous stream wakes your workers automatically." },
+  1: { name: "Request–Response", trigger: "📱 Phone Tap", when: "Need 1 quick answer right now",
+    apiType: "Web API (REST / GraphQL / gRPC)", apiSchema: "POST /v1/payments { amount: 20 } → 200 OK",
+    appLbl: "Demo Pay App", item: "Coffee Shop", amt: "$20.00", btn: "Tap to Pay $20",
+    s1Title: "A User Taps “Pay $20” on Their Phone",
+    s1Body: "A human tap creates a request payload (~100–500 bytes) in phone memory with an Idempotency-Key so retries never double-charge.",
+    s2: "api.app.com → 104.18.22.9", s3: "POST /v1/payments · Sync", s4: "HTTP/gRPC · L7→L1 → Server", s5: "Listener → Worker (1 req)", s6: "✓ Paid $20 (200 OK · 82 ms)",
+    note: "<b>When to pick:</b> Fast CRUD, login, checkout (&lt;300 ms). The client waits for 1 reply." },
+  2: { name: "Short / Long Polling", trigger: "📱 App / Timer", when: "Simple status updates every few sec",
+    apiType: "Web API (REST GET + ETag)", apiSchema: "GET /orders/402?since=v3 → 304 / 200 OK",
+    appLbl: "Delivery Tracker", item: "Order #402", amt: "Cooking…", btn: "Start Polling",
+    s1Title: "App Starts Repeatedly Checking for Updates",
+    s1Body: "The user opens an order tracker — now the app fires a GET request on a timer (Short Polling) or sends 1 Hanging GET that the server holds until status changes (Long Polling).",
+    s2: "api.app.com → 104.18.22.9", s3: "GET /orders/402 (Loop/Hold)", s4: "HTTP GET + ETag · L7→L1", s5: "epoll holds hanging GET", s6: "✓ Out for delivery (304→200)",
+    note: "<b>When to pick:</b> Easy status checks when WebSockets/SSE are overkill." },
+  3: { name: "Server-Sent Events", trigger: "📱 Opens Page", when: "1-way live feed (AI text / ticker)",
+    apiType: "HTTP Stream Endpoint (SSE)", apiSchema: "GET /events → text/event-stream (data: lines)",
+    appLbl: "Live AI Chat", item: "Streaming Reply", amt: "Typing…", btn: "Open Stream",
+    s1Title: "Browser Opens 1 Long-Lived Push Stream",
+    s1Body: "The user opens a live page (AI chat reply, stock ticker). The browser sends 1 GET request using EventSource and keeps it open for continuous server-to-client updates.",
+    s2: "stream.app.com → 104.18.22.12", s3: "GET /events (text/event-stream)", s4: "1 long-lived TCP push pipe", s5: "epoll write loop (no buffer)", s6: "✓ Tokens streamed 1-way!",
+    note: "<b>When to pick:</b> Server pushes continuously to browser; user doesn’t send high-freq frames back." },
+  4: { name: "Push & WebSockets", trigger: "📱 Chat / Game", when: "Real-time 2-way instant messages",
+    apiType: "Event Message Schema (AsyncAPI / wss://)", apiSchema: '{ type: "chat.send", text: "Hello!" } ⇄',
+    appLbl: "Team Chat", item: "#general", amt: "Live ⇄", btn: "Send “Hello!”",
+    s1Title: "Client Sends a Frame on an Open 2-Way Pipe",
+    s1Body: "After a one-time HTTP 101 Upgrade handshake, both client and server send lightweight frames anytime in either direction — no new HTTP request headers per message!",
+    s2: "ws.app.com → 104.18.22.20", s3: "wss:// frames (2-way pipe)", s4: "Full-duplex stateful TCP", s5: "epoll + Redis Pub/Sub sync", s6: "✓ Delivered 2-way (~18 ms)!",
+    note: "<b>When to pick:</b> Chat, live gaming, collaborative cursors needing instant 2-way flow." },
+  5: { name: "Webhooks (Reverse)", trigger: "🔔 Stripe Server", when: "3rd-party notifies YOUR backend",
+    apiType: "Callback POST Contract + HMAC Header", apiSchema: "POST /webhooks (Stripe-Signature) · payment.succeeded",
+    appLbl: "Stripe → You", item: "NO Phone Tap!", amt: "POST Event", btn: "Fire Webhook",
+    s1Title: "External Server Calls YOUR Backend (No Phone Tap!)",
+    s1Body: "A payment settles at Stripe’s data center. No user clicks anything — Stripe’s server initiates a reverse HTTPS POST directly to your /webhooks URL with an HMAC signature header.",
+    s2: "Stripe resolves your api.app.com", s3: "POST /webhooks + HMAC header", s4: "External server → L7→L1 → You", s5: "Verify HMAC → Fast 200 OK", s6: "✓ Logged & queued async!",
+    note: "<b>NO phone tap!</b> An external server (Stripe/GitHub) calls YOUR endpoint directly." },
+  6: { name: "Task Queues (202)", trigger: "📱 Slow Action", when: "Heavy job (>1s) shouldn't block UI",
+    apiType: "2 Contracts: HTTP 202 + Job Message Schema", apiSchema: "POST /export → 202 · Q: { jobId, userId }",
+    appLbl: "Report Export", item: "Yearly PDF", amt: "Heavy Job", btn: "Export PDF",
+    s1Title: "User Triggers Heavy Work — Server Replies 202 Fast",
+    s1Body: "Instead of forcing the phone to wait 15 seconds, your API accepts the request, drops a job message onto SQS/RabbitMQ, and returns 202 Accepted in ~2 ms while workers run later.",
+    s2: "api.app.com → 104.18.22.9", s3: "202 Accepted + Queue job msg", s4: "2 separate OSI trips (API + Q)", s5: "Workers pull SQS/RMQ + DLQ", s6: "✓ 202 in 2ms · PDF done later!",
+    note: "<b>When to pick:</b> Emails, video encoding, PDF exports — return 202 fast, finish in background." },
+  7: { name: "Pub/Sub & Kafka", trigger: "📡 Order Event", when: "1 event fans out to N services",
+    apiType: "Topic Event Schema (Avro / Protobuf — NO REST!)", apiSchema: 'Topic: orders.v1 · { orderId, total, ts }',
+    appLbl: "Order Service", item: "DB / CDC Event", amt: "Fan-Out ×3", btn: "Emit Event",
+    s1Title: "Internal Service or DB Change Emits an Event",
+    s1Body: "Often triggered by another service or DB Change Data Capture (WAL/CDC). One event is appended to a durable Kafka log so Email, Inventory, and Analytics read independently at their own offset.",
+    s2: "Broker lookup kafka-01:9092", s3: "Kafka Binary (Avro schema)", s4: "Persistent TCP (:9092) log", s5: "Offset 0→1→2 · 3 consumers", s6: "✓ Email + Stock + Analytics!",
+    note: "<b>Often internal — NO REST needed!</b> 1 event in a durable log; N groups read & replay." },
+  8: { name: "Cron / Batch / Stream", trigger: "⏰ 2:00 AM Clock", when: "Scheduled jobs — zero user click!",
+    apiType: "Internal Data Schema (SQL / Parquet / RPC)", apiSchema: "SELECT * FROM txns → S3 Parquet (NO Web API!)",
+    appLbl: "Cron Scheduler", item: "NO Phone Tap!", amt: "02:00 AM", btn: "Run 2AM Job",
+    s1Title: "A Clock or Stream Wakes Workers (Zero User Click!)",
+    s1Body: "Nobody taps a phone at 2:00 AM. A cron scheduler or continuous stream processor wakes Spark/Flink workers to read raw rows, aggregate billing reports, and archive Parquet files to S3.",
+    s2: "Internal service DNS (db:5432)", s3: "SQL / S3-HTTPS / internal RPC", s4: "High-throughput TCP (:5432)", s5: "Batch compute (Spark/Flink)", s6: "✓ Billing report archived!",
+    note: "<b>NO phone tap & NO public Web API!</b> A clock or stream triggers background compute." },
 };
 
 const STORY = [
@@ -688,14 +742,13 @@ function viewStory() {
   const s = STORY[storyStep];
   const sp = STORY_PATS[selectedPat] || STORY_PATS[1];
   const isLast = storyStep === STORY.length - 1;
-  const phoneStatus = storyStep === 0 ? (selectedPat===5?"External server ready to POST…":selectedPat===8?"Waiting for 02:00 AM trigger…":"Tap received! Packing request…")
-    : storyStep === 1 ? (selectedPat===8?"Internal host lookup (DNS/Service)":"api.app.com → 104.18.22.9")
+  const phoneStatus = storyStep === 0 ? sp.s1Title.split("—")[0].trim().slice(0, 36)
+    : storyStep === 1 ? sp.s2
     : storyStep === 2 ? sp.s3
     : storyStep === 3 ? sp.s4
     : storyStep === 4 ? sp.s5
     : sp.s6;
-  const step3Body = storyStep === 2 ? `
-    <div style="font-size:clamp(10px,0.82vw,12px);color:#334155;">Pick <b>when</b> each pattern fits — click one to update this whole walkthrough live!</div>
+  const pickerGrid = `
     <div class="pat-picker">
       ${Object.entries(STORY_PATS).map(([id, p]) => `
         <button type="button" class="pp-chip ${Number(id)===selectedPat?'selected':''}" onclick="selectStoryPat(${id})">
@@ -703,8 +756,20 @@ function viewStory() {
           <b>${id}. ${p.name}</b>
           <small>${p.when}</small>
         </button>`).join("")}
-    </div>` : `<p style="margin-top:6px;">${s.body}</p>`;
-  const cardNote = storyStep === 2 ? sp.note : s.note;
+    </div>`;
+  const apiBar = `<div class="api-bar"><b>API / Contract:</b> <span>${sp.apiType}</span> <code>${sp.apiSchema}</code></div>`;
+  const mainBody = storyStep === 0 ? `
+    <p style="margin-top:4px;font-size:clamp(10.5px,0.88vw,13px);">${sp.s1Body}</p>
+    <div style="font-size:9.5px;font-weight:800;color:#475569;margin-top:6px;text-transform:uppercase;letter-spacing:0.5px;">Choose How Communication Starts (Not Always a Phone Tap!):</div>
+    ${pickerGrid}`
+    : storyStep === 2 ? `
+    ${apiBar}
+    ${pickerGrid}`
+    : `<p style="margin-top:6px;">${s.body}</p>${storyStep===3||storyStep===4?apiBar:""}`;
+  const cardNote = (storyStep === 0 || storyStep === 2) ? sp.note : s.note;
+  const cardTitle = storyStep === 0 ? sp.s1Title
+    : storyStep === 2 ? `Step 3 — ${sp.name} (${sp.trigger})`
+    : s.title;
   return `
     <div class="v-head">
       <div>
@@ -771,9 +836,9 @@ function viewStory() {
         </div>
         <div class="story-card ${s.cls}">
           <span class="story-where" style="color:${s.color};background:${s.color}18;">${s.where}</span>
-          <div>
-            <h3>${storyStep===2?`Step 3 — Pick 1 of 8 Patterns (${sp.trigger})`:s.title}</h3>
-            ${step3Body}
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <h3>${cardTitle}</h3>
+            ${mainBody}
           </div>
           <div class="story-note">${cardNote}</div>
           <div class="story-actions">
