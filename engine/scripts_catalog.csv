@@ -622,3 +622,4 @@ engine/scripts/ingest_universal_source.py,Shared,new,,215,"Layer 1 — Universal
 engine/scripts/universal_note_builder.py,Shared,new,,258,Layer 2 — Composable Block-Based 9-Section Universal Note Builder.
 engine/scripts/watcher_control_gui.py,Shared,new,,310,"Lightweight Windows GUI Control Panel to view, start, and stop all 10 repository background watchers (zero external dependencies; uses built-in tkinter)."
 engine/scripts/render_cartoon_movie.py,Shared,new,,383,"Rule 152 Reusable Cartoon Movie Engine (Tier 3 Playwright Layered Vector Scenes, 2560x1440)."
+engine/scripts/build_standards_changelog.py,Note creation,new,,372,"Builds the colorful, auto-synced 'Standards Changelog' tab payloads for the Master Google Sheet."
