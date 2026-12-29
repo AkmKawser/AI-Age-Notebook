@@ -150,18 +150,49 @@
   .core-arrow {
     text-align: center; font-size: clamp(8px, 0.65vw, 10px);
     color: var(--blue); font-weight: 800; position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
   }
+  .core-arrow svg { width: 100%; height: 22px; overflow: visible; }
+  .flow-line { stroke-dasharray: 6 5; animation: flowDash 1.0s linear infinite; }
+  .flow-line-slow { stroke-dasharray: 5 5; animation: flowDash 1.7s linear infinite; }
+  .flow-line-rev { stroke-dasharray: 6 5; animation: flowDashRev 1.1s linear infinite; }
+  @keyframes flowDash { to { stroke-dashoffset: -22; } }
+  @keyframes flowDashRev { to { stroke-dashoffset: 22; } }
+
+  /* Interactive cross-column hover highlight */
+  .m-item.linked {
+    background: #dbeafe !important;
+    border-color: #1d4ed8 !important;
+    box-shadow: 0 0 0 2px rgba(29,78,216,0.22);
+    transform: translateX(2px);
+  }
+  .m-col-arrow {
+    display: flex; align-items: center; justify-content: center;
+    width: 18px; flex-shrink: 0;
+  }
+  .m-col-arrow svg { width: 18px; height: 100%; overflow: visible; }
+  .live-flow-strip {
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;
+    padding: 4px 10px; display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+  }
+  .live-flow-strip svg { flex: 1; height: 28px; display: block; }
   .zoom-pill {
-    margin: 0 auto; padding: 2px 12px; border-radius: 99px;
+    margin: 0 auto; padding: 3px 14px; border-radius: 99px;
     background: var(--blue); color: #fff; font-size: clamp(8px, 0.65vw, 9.8px);
     font-weight: 800; letter-spacing: 0.4px; width: fit-content;
+    box-shadow: 0 0 0 0 rgba(29,78,216,0.45);
+    animation: pulseGlow 2.2s ease-in-out infinite;
+  }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(29,78,216,0.42); }
+    50% { box-shadow: 0 0 0 6px rgba(29,78,216,0); }
   }
 
   /* Band 2: Zoomed 4-Layer Engine */
   .m-engine {
     flex: 1; min-height: 0; border: 1.8px solid var(--blue); border-radius: 7px;
     background: #fff; padding: 6px 9px;
-    display: grid; grid-template-columns: 1.12fr 1.12fr 1.15fr 1.1fr; gap: 8px;
+    display: grid; grid-template-columns: 1.12fr 18px 1.12fr 18px 1.15fr 18px 1.1fr; gap: 2px;
     overflow: hidden;
   }
   .m-col { display: flex; flex-direction: column; gap: 3px; min-height: 0; }
@@ -498,9 +529,30 @@ const SLIDES = [
             </div>
             <div class="core-row">
               <div class="core-box clickable" onclick="openNode('client')">Client</div>
-              <div class="core-arrow clickable" onclick="goToSlide(1)">━━🔍━━►<br><span style="font-size:0.8em;">10× Zoom</span></div>
+              <div class="core-arrow clickable" onclick="goToSlide(1)" title="Click to zoom 10× into this arrow">
+                <svg viewBox="0 0 110 22">
+                  <line x1="2" y1="11" x2="100" y2="11" stroke="#0f172a" stroke-width="2" class="flow-line"/>
+                  <polygon points="99,6 108,11 99,16" fill="#0f172a"/>
+                  <circle r="3.6" fill="#1d4ed8">
+                    <animateMotion dur="1.3s" repeatCount="indefinite" path="M4,11 L100,11"/>
+                  </circle>
+                  <circle r="2.6" fill="#10b981">
+                    <animateMotion dur="1.5s" begin="0.6s" repeatCount="indefinite" path="M100,11 L4,11"/>
+                  </circle>
+                </svg>
+                <span style="font-size:0.78em;margin-top:-2px;">10× Zoom 🔍</span>
+              </div>
               <div class="core-box clickable" onclick="openNode('app')">App Server</div>
-              <div class="core-arrow">━━SQL━━►</div>
+              <div class="core-arrow">
+                <svg viewBox="0 0 96 22">
+                  <line x1="2" y1="11" x2="86" y2="11" stroke="#0f766e" stroke-width="2" class="flow-line"/>
+                  <polygon points="85,6 94,11 85,16" fill="#0f766e"/>
+                  <circle r="3.4" fill="#0f766e">
+                    <animateMotion dur="1.2s" repeatCount="indefinite" path="M4,11 L86,11"/>
+                  </circle>
+                </svg>
+                <span style="font-size:0.75em;color:#0f766e;margin-top:-2px;">SQL</span>
+              </div>
               <div class="core-box clickable" onclick="openNode('db')">Primary DB</div>
               <div class="node-box teal clickable" onclick="openNode('replicas')"><span class="nt">+ Replicas / Shards</span><span class="nif">If: DB CPU/disk full</span></div>
             </div>
@@ -513,40 +565,63 @@ const SLIDES = [
 
           <div class="zoom-pill clickable" onclick="goToSlide(1)">MAGNIFIED 10×  ·  Click ANY Pattern, Protocol, OSI Layer, or Execution Step Below</div>
 
-          <!-- Band 2: Zoomed 4-Layer Engine (ALL INDIVIDUAL ITEMS CLICKABLE!) -->
-          <div class="m-engine">
+          <!-- Band 2: Zoomed 4-Layer Engine (ALL INDIVIDUAL ITEMS CLICKABLE + HOVER FLOW!) -->
+          <div class="m-engine" onmouseleave="clearLink()">
             <div class="m-col">
-              <div class="m-col-h">A. Comm. Patterns (Click to Open!)</div>
-              ${PATTERNS.map(p => `<div class="m-item ${p.color} clickable" onclick="goToSlide(${p.n + 5})"><span>${p.n}. ${p.name}</span><span class="sub">↗</span></div>`).join("")}
+              <div class="m-col-h">A. Comm. Patterns (Hover = Trace!)</div>
+              ${PATTERNS.map(p => `<div class="m-item ${p.color} clickable" data-p="${p.n}" onmouseenter="tracePattern(${p.n})" onclick="goToSlide(${p.n + 5})"><span>${p.n}. ${p.name}</span><span class="sub">↗</span></div>`).join("")}
+            </div>
+            <div class="m-col-arrow">
+              <svg viewBox="0 0 18 220" preserveAspectRatio="none">
+                <line x1="1" y1="32" x2="15" y2="32" stroke="#1d4ed8" stroke-width="1.5" class="flow-line-slow"/>
+                <line x1="1" y1="68" x2="15" y2="68" stroke="#1d4ed8" stroke-width="1.5" class="flow-line-slow"/>
+                <line x1="1" y1="104" x2="15" y2="104" stroke="#0f766e" stroke-width="1.5" class="flow-line-slow"/>
+                <line x1="1" y1="140" x2="15" y2="140" stroke="#6d28d9" stroke-width="1.5" class="flow-line-slow"/>
+                <line x1="1" y1="176" x2="15" y2="176" stroke="#b45309" stroke-width="1.5" class="flow-line-slow"/>
+                <circle r="2.6" fill="#1d4ed8"><animateMotion dur="1.1s" repeatCount="indefinite" path="M0,104 L18,104"/></circle>
+              </svg>
             </div>
             <div class="m-col">
               <div class="m-col-h teal">B. Protocols</div>
-              <div class="m-item teal clickable" onclick="openNode('prot')"><span>HTTP/1.1–3 · gRPC</span><span class="sub">P1</span></div>
-              <div class="m-item teal clickable" onclick="openNode('prot')"><span>HTTP GET · ETag / 304</span><span class="sub">P2</span></div>
-              <div class="m-item teal clickable" onclick="openNode('prot')"><span>text/event-stream</span><span class="sub">P3</span></div>
-              <div class="m-item teal clickable" onclick="openNode('prot')"><span>RFC 6455 (101 Upgrade)</span><span class="sub">P4</span></div>
-              <div class="m-item teal clickable" onclick="openNode('prot')"><span>HTTPS POST + HMAC</span><span class="sub">P5</span></div>
-              <div class="m-item teal clickable" onclick="openNode('prot')"><span>AMQP · RESP · SQS</span><span class="sub">P6</span></div>
-              <div class="m-item teal clickable" onclick="openNode('prot')"><span>Kafka Binary · MQTT</span><span class="sub">P7</span></div>
-              <div class="m-item teal clickable" onclick="openNode('prot')"><span>SQL · S3-HTTPS · RPC</span><span class="sub">P8</span></div>
+              <div class="m-item teal clickable" data-prot="1" onclick="openNode('prot')"><span>HTTP/1.1–3 · gRPC</span><span class="sub">P1</span></div>
+              <div class="m-item teal clickable" data-prot="2" onclick="openNode('prot')"><span>HTTP GET · ETag / 304</span><span class="sub">P2</span></div>
+              <div class="m-item teal clickable" data-prot="3" onclick="openNode('prot')"><span>text/event-stream</span><span class="sub">P3</span></div>
+              <div class="m-item teal clickable" data-prot="4" onclick="openNode('prot')"><span>RFC 6455 (101 Upgrade)</span><span class="sub">P4</span></div>
+              <div class="m-item teal clickable" data-prot="5" onclick="openNode('prot')"><span>HTTPS POST + HMAC</span><span class="sub">P5</span></div>
+              <div class="m-item teal clickable" data-prot="6" onclick="openNode('prot')"><span>AMQP · RESP · SQS</span><span class="sub">P6</span></div>
+              <div class="m-item teal clickable" data-prot="7" onclick="openNode('prot')"><span>Kafka Binary · MQTT</span><span class="sub">P7</span></div>
+              <div class="m-item teal clickable" data-prot="8" onclick="openNode('prot')"><span>SQL · S3-HTTPS · RPC</span><span class="sub">P8</span></div>
+            </div>
+            <div class="m-col-arrow">
+              <svg viewBox="0 0 18 220" preserveAspectRatio="none">
+                <path d="M1,32 L9,32 L9,188 L1,188" fill="none" stroke="#0f766e" stroke-width="1.3"/>
+                <line x1="9" y1="42" x2="17" y2="42" stroke="#0f766e" stroke-width="1.8" class="flow-line"/>
+                <circle r="2.8" fill="#0f766e"><animateMotion dur="1.4s" repeatCount="indefinite" path="M9,188 L9,42 L18,42"/></circle>
+              </svg>
             </div>
             <div class="m-col">
               <div class="m-col-h purple">C. OSI Model (7 Layers)</div>
-              <div class="m-item purple clickable" onclick="openNode('osi_l7')"><span>L7 · Application</span><span class="sub">HTTP/WS/SQL</span></div>
-              <div class="m-item purple clickable" onclick="openNode('osi_l6')"><span>L6 · Presentation</span><span class="sub">TLS/JSON</span></div>
-              <div class="m-item clickable" onclick="openNode('osi_l5')"><span>L5 · Session</span><span class="sub">Keep-Alive</span></div>
-              <div class="m-item clickable" onclick="openNode('osi_l4')"><span>L4 · Transport</span><span class="sub">TCP/QUIC</span></div>
-              <div class="m-item slate clickable" onclick="openNode('osi_low')"><span>L3 · Network</span><span class="sub">IPv4 / IPv6</span></div>
-              <div class="m-item slate clickable" onclick="openNode('osi_low')"><span>L2 · Data Link</span><span class="sub">MAC / Wi-Fi</span></div>
-              <div class="m-item slate clickable" onclick="openNode('osi_low')"><span>L1 · Physical</span><span class="sub">Fiber / Bits</span></div>
+              <div class="m-item purple clickable" data-osi="all" onclick="openNode('osi_l7')"><span>L7 · Application</span><span class="sub">HTTP/WS/SQL</span></div>
+              <div class="m-item purple clickable" data-osi="all" onclick="openNode('osi_l6')"><span>L6 · Presentation</span><span class="sub">TLS/JSON</span></div>
+              <div class="m-item clickable" data-osi="all" onclick="openNode('osi_l5')"><span>L5 · Session</span><span class="sub">Keep-Alive</span></div>
+              <div class="m-item clickable" data-osi="all" onclick="openNode('osi_l4')"><span>L4 · Transport</span><span class="sub">TCP/QUIC</span></div>
+              <div class="m-item slate clickable" data-osi="all" onclick="openNode('osi_low')"><span>L3 · Network</span><span class="sub">IPv4 / IPv6</span></div>
+              <div class="m-item slate clickable" data-osi="all" onclick="openNode('osi_low')"><span>L2 · Data Link</span><span class="sub">MAC / Wi-Fi</span></div>
+              <div class="m-item slate clickable" data-osi="all" onclick="openNode('osi_low')"><span>L1 · Physical</span><span class="sub">Fiber / Bits</span></div>
+            </div>
+            <div class="m-col-arrow">
+              <svg viewBox="0 0 18 220" preserveAspectRatio="none">
+                <path d="M1,116 L9,116 L9,36 L17,36" fill="none" stroke="#b45309" stroke-width="1.8" class="flow-line"/>
+                <circle r="2.9" fill="#b45309"><animateMotion dur="1.3s" repeatCount="indefinite" path="M1,116 L9,116 L9,36 L18,36"/></circle>
+              </svg>
             </div>
             <div class="m-col">
               <div class="m-col-h amber">D. Execution (1 Server)</div>
-              <div class="m-item amber clickable" onclick="openNode('exec')"><span>1. Listener Socket</span><span class="sub">:443</span></div>
-              <div class="m-item amber clickable" onclick="openNode('exec')"><span>2. Acceptor / Queue</span><span class="sub">accept()</span></div>
-              <div class="m-item amber clickable" onclick="openNode('exec')"><span>3. Reader / epoll</span><span class="sub">L1 → RAM</span></div>
-              <div class="m-item amber clickable" onclick="openNode('exec')"><span>4. Msg LB / Shard</span><span class="sub">REUSEPORT</span></div>
-              <div class="m-item teal clickable" onclick="openNode('exec')"><span>5. Worker Pool</span><span class="sub">DECIDE→REST</span></div>
+              <div class="m-item amber clickable" data-exec="all" onclick="openNode('exec')"><span>1. Listener Socket</span><span class="sub">:443</span></div>
+              <div class="m-item amber clickable" data-exec="all" onclick="openNode('exec')"><span>2. Acceptor / Queue</span><span class="sub">accept()</span></div>
+              <div class="m-item amber clickable" data-exec="all" onclick="openNode('exec')"><span>3. Reader / epoll</span><span class="sub">L1 → RAM</span></div>
+              <div class="m-item amber clickable" data-exec="all" onclick="openNode('exec')"><span>4. Msg LB / Shard</span><span class="sub">REUSEPORT</span></div>
+              <div class="m-item teal clickable" data-exec="all" onclick="openNode('exec')"><span>5. Worker Pool</span><span class="sub">DECIDE→REST</span></div>
             </div>
           </div>
 
@@ -589,6 +664,12 @@ const SLIDES = [
               <div class="panel-label purple">2. Inside the Wire — 7-Layer OSI (Click to enlarge)</div>
               <div class="img-wrap clickable" onclick="openImgModal('Pattern ${p.n} — 7-Layer OSI Mapping','images/${p.osi}')"><img src="images/${p.osi}" alt="P${p.n} OSI"/></div>
             </div>
+          </div>
+          <div class="live-flow-strip">
+            <span class="badge ${p.color}">LIVE FLOW</span>
+            <svg viewBox="0 0 640 28">
+              ${patternFlowSvg(p.n)}
+            </svg>
           </div>
           <div class="wire-bar">
             <span>${p.wire}</span>
@@ -658,6 +739,100 @@ function imgSlide(kicker, title, file, note) {
         <div class="wire-bar"><span>${note}</span><span class="badge">CLICK IMG TO ZOOM</span></div>
       </div>
     </div>`;
+}
+
+function tracePattern(n) {
+  clearLink();
+  document.querySelectorAll(`[data-p="${n}"], [data-prot="${n}"], [data-osi="all"], [data-exec="all"]`).forEach(el => el.classList.add("linked"));
+}
+function clearLink() {
+  document.querySelectorAll(".m-item.linked").forEach(el => el.classList.remove("linked"));
+}
+
+// Custom animated packet-flow SVG strip for EACH of the 8 Communication Patterns!
+function patternFlowSvg(n) {
+  if (n === 1) return `
+    <rect x="4" y="4" width="76" height="20" rx="4" fill="#fff" stroke="#1d4ed8"/><text x="42" y="17" text-anchor="middle" font-size="9.5" font-weight="700">Client</text>
+    <rect x="280" y="4" width="84" height="20" rx="4" fill="#fff" stroke="#0f172a"/><text x="322" y="17" text-anchor="middle" font-size="9.5" font-weight="700">API Server</text>
+    <rect x="546" y="4" width="90" height="20" rx="4" fill="#fff" stroke="#0f766e"/><text x="591" y="17" text-anchor="middle" font-size="9.5" font-weight="700">Cache / DB</text>
+    <line x1="80" y1="10" x2="278" y2="10" stroke="#1d4ed8" stroke-width="1.6" class="flow-line"/>
+    <line x1="278" y1="18" x2="80" y2="18" stroke="#10b981" stroke-width="1.6" class="flow-line-rev"/>
+    <line x1="364" y1="14" x2="544" y2="14" stroke="#0f766e" stroke-width="1.6" class="flow-line"/>
+    <circle r="3.4" fill="#1d4ed8"><animateMotion dur="1.4s" repeatCount="indefinite" path="M82,10 L276,10"/></circle>
+    <circle r="3.4" fill="#0f766e"><animateMotion dur="1.1s" begin="0.5s" repeatCount="indefinite" path="M366,14 L542,14"/></circle>
+    <circle r="3.4" fill="#10b981"><animateMotion dur="1.4s" begin="1.0s" repeatCount="indefinite" path="M276,18 L82,18"/></circle>`;
+  if (n === 2) return `
+    <rect x="4" y="4" width="92" height="20" rx="4" fill="#fff" stroke="#1d4ed8"/><text x="50" y="17" text-anchor="middle" font-size="9.5" font-weight="700">Client (Timer)</text>
+    <rect x="300" y="4" width="110" height="20" rx="4" fill="#fff" stroke="#0f172a"/><text x="355" y="17" text-anchor="middle" font-size="9.5" font-weight="700">API (Holds GET)</text>
+    <rect x="546" y="4" width="90" height="20" rx="4" fill="#fff" stroke="#0f766e"/><text x="591" y="17" text-anchor="middle" font-size="9.5" font-weight="700">DB / State</text>
+    <line x1="96" y1="10" x2="298" y2="10" stroke="#1d4ed8" stroke-width="1.6" class="flow-line"/>
+    <line x1="298" y1="18" x2="96" y2="18" stroke="#64748b" stroke-width="1.4" class="flow-line-rev"/>
+    <line x1="410" y1="14" x2="544" y2="14" stroke="#0f766e" stroke-width="1.4" class="flow-line"/>
+    <circle r="3.2" fill="#1d4ed8"><animateMotion dur="1.2s" repeatCount="indefinite" path="M98,10 L296,10"/></circle>
+    <circle r="3.2" fill="#1d4ed8"><animateMotion dur="1.2s" begin="0.6s" repeatCount="indefinite" path="M98,10 L296,10"/></circle>
+    <circle r="3.2" fill="#10b981"><animateMotion dur="2.0s" begin="0.9s" repeatCount="indefinite" path="M296,18 L98,18"/></circle>`;
+  if (n === 3) return `
+    <rect x="4" y="4" width="102" height="20" rx="4" fill="#fff" stroke="#0f766e"/><text x="55" y="17" text-anchor="middle" font-size="9.2" font-weight="700">Browser (SSE)</text>
+    <rect x="275" y="4" width="110" height="20" rx="4" fill="#fff" stroke="#0f172a"/><text x="330" y="17" text-anchor="middle" font-size="9.2" font-weight="700">Stream Server</text>
+    <rect x="526" y="4" width="110" height="20" rx="4" fill="#fff" stroke="#6d28d9"/><text x="581" y="17" text-anchor="middle" font-size="9.2" font-weight="700">Redis Pub/Sub</text>
+    <line x1="273" y1="14" x2="108" y2="14" stroke="#10b981" stroke-width="2" class="flow-line-rev"/>
+    <line x1="524" y1="14" x2="387" y2="14" stroke="#6d28d9" stroke-width="1.6" class="flow-line-rev"/>
+    <circle r="3.4" fill="#10b981"><animateMotion dur="1.5s" repeatCount="indefinite" path="M273,14 L108,14"/></circle>
+    <circle r="3.4" fill="#10b981"><animateMotion dur="1.5s" begin="0.5s" repeatCount="indefinite" path="M273,14 L108,14"/></circle>
+    <circle r="3.4" fill="#10b981"><animateMotion dur="1.5s" begin="1.0s" repeatCount="indefinite" path="M273,14 L108,14"/></circle>`;
+  if (n === 4) return `
+    <rect x="4" y="4" width="84" height="20" rx="4" fill="#fff" stroke="#0f766e"/><text x="46" y="17" text-anchor="middle" font-size="9.5" font-weight="700">Client A</text>
+    <rect x="256" y="4" width="128" height="20" rx="4" fill="#fff" stroke="#6d28d9"/><text x="320" y="17" text-anchor="middle" font-size="9.2" font-weight="700">WS Nodes + Redis</text>
+    <rect x="552" y="4" width="84" height="20" rx="4" fill="#fff" stroke="#0f766e"/><text x="594" y="17" text-anchor="middle" font-size="9.5" font-weight="700">Client B</text>
+    <line x1="88" y1="10" x2="254" y2="10" stroke="#10b981" stroke-width="1.8" class="flow-line"/>
+    <line x1="254" y1="18" x2="88" y2="18" stroke="#1d4ed8" stroke-width="1.8" class="flow-line-rev"/>
+    <line x1="384" y1="10" x2="550" y2="10" stroke="#10b981" stroke-width="1.8" class="flow-line"/>
+    <line x1="550" y1="18" x2="384" y2="18" stroke="#1d4ed8" stroke-width="1.8" class="flow-line-rev"/>
+    <circle r="3.2" fill="#10b981"><animateMotion dur="1.1s" repeatCount="indefinite" path="M90,10 L252,10 L386,10 L548,10"/></circle>
+    <circle r="3.2" fill="#1d4ed8"><animateMotion dur="1.1s" begin="0.5s" repeatCount="indefinite" path="M548,18 L386,18 L252,18 L90,18"/></circle>`;
+  if (n === 5) return `
+    <rect x="4" y="4" width="112" height="20" rx="4" fill="#fffbeb" stroke="#b45309"/><text x="60" y="17" text-anchor="middle" font-size="9.2" font-weight="700">Provider (Stripe)</text>
+    <rect x="268" y="4" width="112" height="20" rx="4" fill="#fff" stroke="#0f172a"/><text x="324" y="17" text-anchor="middle" font-size="9.2" font-weight="700">POST /webhooks</text>
+    <rect x="528" y="4" width="108" height="20" rx="4" fill="#f5f3ff" stroke="#6d28d9"/><text x="582" y="17" text-anchor="middle" font-size="9.2" font-weight="700">Queue / Dedup</text>
+    <line x1="116" y1="10" x2="266" y2="10" stroke="#b45309" stroke-width="1.8" class="flow-line"/>
+    <line x1="266" y1="18" x2="116" y2="18" stroke="#10b981" stroke-width="1.5" class="flow-line-rev"/>
+    <line x1="380" y1="14" x2="526" y2="14" stroke="#6d28d9" stroke-width="1.6" class="flow-line"/>
+    <circle r="3.4" fill="#b45309"><animateMotion dur="1.4s" repeatCount="indefinite" path="M118,10 L264,10"/></circle>
+    <circle r="3.4" fill="#10b981"><animateMotion dur="1.2s" begin="0.8s" repeatCount="indefinite" path="M264,18 L118,18"/></circle>
+    <circle r="3.2" fill="#6d28d9"><animateMotion dur="1.2s" begin="0.9s" repeatCount="indefinite" path="M382,14 L524,14"/></circle>`;
+  if (n === 6) return `
+    <rect x="4" y="4" width="76" height="20" rx="4" fill="#fff" stroke="#1d4ed8"/><text x="42" y="17" text-anchor="middle" font-size="9.2" font-weight="700">Client</text>
+    <rect x="164" y="4" width="84" height="20" rx="4" fill="#fff" stroke="#0f172a"/><text x="206" y="17" text-anchor="middle" font-size="9.2" font-weight="700">API (202)</text>
+    <rect x="332" y="4" width="102" height="20" rx="4" fill="#f5f3ff" stroke="#6d28d9"/><text x="383" y="17" text-anchor="middle" font-size="9.2" font-weight="700">Queue (SQS)</text>
+    <rect x="520" y="4" width="116" height="20" rx="4" fill="#ecfdf5" stroke="#0f766e"/><text x="578" y="17" text-anchor="middle" font-size="9.2" font-weight="700">Workers → DLQ</text>
+    <line x1="80" y1="10" x2="162" y2="10" stroke="#1d4ed8" stroke-width="1.6" class="flow-line"/>
+    <line x1="162" y1="18" x2="80" y2="18" stroke="#10b981" stroke-width="1.6" class="flow-line-rev"/>
+    <line x1="248" y1="14" x2="330" y2="14" stroke="#6d28d9" stroke-width="1.6" class="flow-line"/>
+    <line x1="434" y1="14" x2="518" y2="14" stroke="#0f766e" stroke-width="1.6" class="flow-line"/>
+    <circle r="3.2" fill="#1d4ed8"><animateMotion dur="0.9s" repeatCount="indefinite" path="M82,10 L160,10"/></circle>
+    <circle r="3.2" fill="#10b981"><animateMotion dur="0.9s" begin="0.45s" repeatCount="indefinite" path="M160,18 L82,18"/></circle>
+    <circle r="3.2" fill="#6d28d9"><animateMotion dur="1.5s" begin="0.5s" repeatCount="indefinite" path="M250,14 L328,14"/></circle>
+    <circle r="3.2" fill="#0f766e"><animateMotion dur="1.8s" begin="0.9s" repeatCount="indefinite" path="M436,14 L516,14"/></circle>`;
+  if (n === 7) return `
+    <rect x="4" y="4" width="94" height="20" rx="4" fill="#fff" stroke="#1d4ed8"/><text x="51" y="17" text-anchor="middle" font-size="9.2" font-weight="700">Producer / CDC</text>
+    <rect x="220" y="4" width="132" height="20" rx="4" fill="#f5f3ff" stroke="#6d28d9"/><text x="286" y="17" text-anchor="middle" font-size="9.2" font-weight="700">Kafka Log [0→1→2]</text>
+    <rect x="498" y="4" width="138" height="20" rx="4" fill="#ecfdf5" stroke="#0f766e"/><text x="567" y="17" text-anchor="middle" font-size="9.0" font-weight="700">Group A · B · C (replay)</text>
+    <line x1="98" y1="14" x2="218" y2="14" stroke="#6d28d9" stroke-width="1.8" class="flow-line"/>
+    <line x1="352" y1="8" x2="496" y2="8" stroke="#0f766e" stroke-width="1.3" class="flow-line"/>
+    <line x1="352" y1="14" x2="496" y2="14" stroke="#1d4ed8" stroke-width="1.3" class="flow-line"/>
+    <line x1="352" y1="20" x2="496" y2="20" stroke="#b45309" stroke-width="1.3" class="flow-line"/>
+    <circle r="3.2" fill="#6d28d9"><animateMotion dur="1.1s" repeatCount="indefinite" path="M100,14 L216,14"/></circle>
+    <circle r="2.8" fill="#0f766e"><animateMotion dur="1.2s" begin="0.3s" repeatCount="indefinite" path="M354,8 L494,8"/></circle>
+    <circle r="2.8" fill="#1d4ed8"><animateMotion dur="1.6s" begin="0.6s" repeatCount="indefinite" path="M354,14 L494,14"/></circle>
+    <circle r="2.8" fill="#b45309"><animateMotion dur="2.1s" begin="0.9s" repeatCount="indefinite" path="M354,20 L494,20"/></circle>`;
+  return `
+    <rect x="4" y="4" width="110" height="20" rx="4" fill="#fffbeb" stroke="#b45309"/><text x="59" y="17" text-anchor="middle" font-size="9.2" font-weight="700">Clock / Live Stream</text>
+    <rect x="260" y="4" width="120" height="20" rx="4" fill="#fff" stroke="#0f172a"/><text x="320" y="17" text-anchor="middle" font-size="9.2" font-weight="700">Spark / Flink Job</text>
+    <rect x="520" y="4" width="116" height="20" rx="4" fill="#ecfdf5" stroke="#0f766e"/><text x="578" y="17" text-anchor="middle" font-size="9.2" font-weight="700">S3 / Warehouse</text>
+    <line x1="114" y1="14" x2="258" y2="14" stroke="#b45309" stroke-width="1.8" class="flow-line"/>
+    <line x1="380" y1="14" x2="518" y2="14" stroke="#0f766e" stroke-width="1.8" class="flow-line"/>
+    <circle r="3.4" fill="#b45309"><animateMotion dur="1.4s" repeatCount="indefinite" path="M116,14 L256,14"/></circle>
+    <circle r="3.4" fill="#0f766e"><animateMotion dur="1.4s" begin="0.7s" repeatCount="indefinite" path="M382,14 L516,14"/></circle>`;
 }
 
 let cur = 0, simCount = 0;
