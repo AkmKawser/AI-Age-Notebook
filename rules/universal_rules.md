@@ -2149,3 +2149,20 @@ _Dedicated standard for all animated Google Slides presentations across every su
      - **Stop & Wait for User Approval:** Ask clearly: *"Approve this placement, or tell me which section you prefer?"* — **do NOT edit the Doc until the user approves.**
      - **Insert Cleanly In-Place:** Place each piece inside its approved section (keeping **`References`** strictly as the very last section of the note!). Only dump content at the end if the user explicitly asks to *"append at the bottom for now"*.
 - **Enforcement:** Mandatory across all 3 projects and all agents (`Single-Agent` & `Multi-Agent`). On any **Full Remake**, verify every concept from the previous version is present in the rebuilt note before publishing.
+
+
+### Rule 158: Official PDF-Book Portrait Format (`8.5" × 11.0"`), Typography, Anti-Gap Pagination & Zero Raw Markdown (All 3 Projects, added 2026-12-30)
+
+- **Directive:** Starting **2026-12-30**, **every** Google Doc study note across **`1. Coding`**, **`2. Development`**, and **`3. Artificial Intelligence`** MUST be built directly through **`engine/scripts/universal_note_builder.py`** (never ad-hoc HTML converters!) using this exact **Official PDF-Book Standard**:
+  1. **Page Dimensions:** **US Letter Portrait `8.5" × 11.0"`** (`0.65"` left/right margins, `0.58"` top/bottom margins → **`7.20 in` / `518.4 pt` printable width**).
+  2. **Official Book Typography Scale:**
+     - Hero Title **`18.5 pt`** · Hero Tagline **`9.6 pt`** · Hero Kicker **`8.5 pt`**
+     - Section `Heading 2` Option A Color-Coded Banners **`15.0 pt`** (centered)
+     - Topic Sentence Banner **`11.2 pt`**
+     - Body Prose (`Calibri`) **`9.8 pt`** (`1.18` line spacing, `3.5 pt` space after)
+     - Callouts / Steps **`9.1–9.3 pt`** · Tables **`8.6 pt` header / `8.4 pt` body** · Code (`Consolas`) **`8.6 pt`** · Captions **`8.4 pt`**
+  3. **Smart Balanced Diagram Scaling:** Pure-SVG 4K diagrams (**Rule 156**, zero posters!) at **`7.15 in` width** capped at **`3.85 in` max height** (Slide 1 preview **`4.20 in`**) so diagrams + captions + `What Figure N Teaches:` walkthroughs sit comfortably together without swallowing pages.
+  4. **Mandatory Anti-Gap & Anti-Orphan Pagination:** **`keep_with_next = True`** on every `Heading 2`, `▸` subhead, `Pattern N` heading, diagram paragraph, and caption; **`cantSplit`** on every table row; **`widow_control = True`** on every paragraph — eliminating orphaned headings and giant empty bottom-of-page gaps.
+  5. **Zero Raw Markdown Leaks:** Strip/render every `##`, `###`, `####`, `**`, and `` ` `` prefix cleanly (zero literal markdown symbols in the published Doc).
+  6. **Standards Sync Enforcement:** Any older note **not** yet built to **Rule 158** stays flagged **`Needs Update`** (`Doc Sync`, Col `I`) in **`watch_standards_sync.py`** until rebuilt to match. Only notes on this newest standard may be marked **`Synced`**.
+- **Reference Implementation:** `Science of Backend Engineering` (`16je6iDXAxbsY5UTzozjf49kf_a0Azs1cw2cvjuz9RXY`) & `engine/scripts/universal_note_builder.py`.
