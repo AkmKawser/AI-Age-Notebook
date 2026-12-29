@@ -706,10 +706,10 @@ const STORY = [
     note: "<b>Analogy:</b> Either you pick up the phone, someone calls you, an alarm rings, or an office memo goes out.",
     phoneStatus: "Trigger received…", btnLabel: "Next: DNS / Lookup →",
     ctaLabel: "Open Full Skeleton →", ctaFn: "go('home')", ctaCls: "primary" },
-  { n: 2, short: "DNS", sub: "Step 0", cls: "slate", color: "#475569", where: "Step 2 of 6 · Before the Main Request",
-    title: "Phone Asks DNS: “What Is the IP of api.app.com?”",
-    body: "Computers cannot route to human domain names. The phone checks its OS cache first, then asks a DNS resolver for the server’s IP address (often using Geo-DNS to pick the nearest region or CDN edge).",
-    note: "<b>Real-World Detail:</b> DNS runs separately (UDP/TCP :53 or DoH) and caches results for a TTL so your phone doesn’t ask on every single tap.",
+  { n: 2, short: "DNS", sub: "Step 0", cls: "slate", color: "#475569", where: "Step 2 of 6 · Before Sending Bytes",
+    title: "Address Lookup: “Where Do I Send This?” (DNS / Discovery)",
+    body: "Computers cannot route to human domain names. The caller (phone, Stripe server, or internal service) checks its cache first, then asks DNS (or internal service discovery) for the destination IP address — often using Geo-DNS to pick the nearest region.",
+    note: "<b>Real-World Detail:</b> DNS runs separately (UDP/TCP :53 or DoH) and caches results for a TTL so it isn't repeated on every message.",
     phoneStatus: "api.app.com → 104.18.22.9", btnLabel: "Next: Pick Pattern →",
     ctaLabel: "See DNS on Skeleton →", ctaFn: "go('home')", ctaCls: "" },
   { n: 3, short: "Comm. Pattern", sub: "1 of 8", cls: "teal", color: "#0f766e", where: "Step 3 of 6 · On the Arrow (API Contract + L7–L4 Pattern)",
@@ -719,8 +719,8 @@ const STORY = [
     phoneStatus: "POST /v1/payments · Sync", btnLabel: "Next: OSI Wire →",
     ctaLabel: "Explore All 8 Comm. Patterns →", ctaFn: "go('patterns')", ctaCls: "teal" },
   { n: 4, short: "OSI Wire", sub: "L7 → L1", cls: "purple", color: "#6d28d9", where: "Step 4 of 6 · Outside the Server (The Network Wire)",
-    title: "Bytes Wrap Down OSI L7 → L1 & Cross the Internet",
-    body: "At the phone, data wraps through L7 (HTTP/gRPC rules) → L6 (TLS 1.3 + JSON/Protobuf) → L5 (Keep-Alive) → L4 (TCP/QUIC :443) → L3 (IP) → L2 (MAC/Wi-Fi) → L1 (Radio/Fiber bits). At the server, it climbs back up L1 → L4.",
+    title: "Bytes Wrap Down OSI L7 → L1 & Cross the Network",
+    body: "At the sender, data wraps through L7 (protocol rules) → L6 (TLS 1.3 + JSON/Protobuf/Avro) → L5 (Keep-Alive/connection) → L4 (TCP/UDP/QUIC + port) → L3 (IP) → L2 (MAC/Wi-Fi/Ethernet) → L1 (Radio/Fiber bits). At the receiver, it climbs back up L1 → L4.",
     note: "<b>Shared Bedrock Rule:</b> <b>L7–L4</b> differ across the 8 patterns. <b>L3–L1</b> (IP, MAC, Fiber/Wi-Fi) are the <b>exact same road</b> for every single pattern!",
     phoneStatus: "Traveling L7 → L1 → Server…", btnLabel: "Next: Server Door →",
     ctaLabel: "Zoom Into 7-Layer OSI Model →", ctaFn: "go('osi')", ctaCls: "primary" },
@@ -730,9 +730,9 @@ const STORY = [
     note: "<b>Analogy:</b> OSI is the highway <b>between</b> two buildings. The 12 Execution Patterns (0.1–0.12) are the <b>front door, receptionist, and worker desks inside 1 building</b>.",
     phoneStatus: "Inside Server RAM / CPU…", btnLabel: "Next: DB & Reply →",
     ctaLabel: "⚙ Open All 12 Execution Patterns →", ctaFn: "go('exec')", ctaCls: "amber" },
-  { n: 6, short: "DB & Reply", sub: "Return", cls: "teal", color: "#0f766e", where: "Step 6 of 6 · Full System Design & Return Trip",
-    title: "App Checks Redis / DB / Queue → Replies Back to the Phone",
-    body: "The worker checks Redis (~0.2 ms) or Primary DB (its own separate OSI trip on :5432!), commits the payment, optionally pushes slow work (receipt email) to a Queue, and sends HTTP 200 OK back down L7 → L1 to the boy’s screen!",
+  { n: 6, short: "DB & Reply", sub: "Complete", cls: "teal", color: "#0f766e", where: "Step 6 of 6 · Full System Design & Completion",
+    title: "Backend Hits Cache / DB / Queue → Replies or Completes",
+    body: "The worker checks Redis (~0.2 ms) or Primary DB (its own separate OSI trip on :5432!), saves state, optionally pushes slow work to a Queue/Log, and either sends the reply back L7 → L1 to the caller (sync/push) or archives/fans out the result (Kafka/batch)!",
     note: "<b>Zoom Out:</b> Everything in Steps 1–6 lives together on the <b>Level 0 System Design Skeleton</b> — with NFR sizing math deciding when each dashed plug-in box is needed.",
     phoneStatus: "✓ Paid $20 (HTTP 200 OK · 82 ms)", btnLabel: "Open Full Skeleton →",
     ctaLabel: "◫ Open Level 0 Skeleton →", ctaFn: "go('home')", ctaCls: "primary" },
@@ -825,7 +825,7 @@ function viewStory() {
   const s = STORY[storyStep];
   const sp = STORY_PATS[selectedPat] || STORY_PATS[1];
   const isLast = storyStep === STORY.length - 1;
-  const phoneStatus = storyStep === 0 ? sp.s1Title.split("—")[0].trim().slice(0, 36)
+  const phoneStatus = storyStep === 0 ? `${sp.trigger} · Ready`
     : storyStep === 1 ? sp.s2
     : storyStep === 2 ? sp.s3
     : storyStep === 3 ? sp.s4

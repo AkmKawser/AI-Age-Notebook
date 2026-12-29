@@ -1830,3 +1830,11 @@
 {"t": 1798587022.275446, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
 {"t": 1798587027.4041393, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
 {"t": 1798587027.404494, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798587032.5177178, "kind": "changed", "what": "presentations/science-of-backend/index.html", "agent": "", "session": ""}
+{"t": 1798587032.606543, "kind": "commit", "what": "22a125a3 Update project engine and documentation", "agent": "", "session": ""}
+{"t": 1798587037.6765394, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798587037.676836, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798587042.8099415, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798587042.8103626, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798587047.9745388, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798587047.9750443, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
