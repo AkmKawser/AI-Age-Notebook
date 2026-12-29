@@ -12,11 +12,15 @@ The project's Drive folder. Holds every note.
 |---|---|---|
 | `System Design — Master Outline & Document Directory.gsheet` | Spreadsheet: System Design — Master Outline & Document Directory | Track or compare |
 
-## `The Notebook/1. Fundamentals/`
+## `The Notebook/2. Development/`
+
+Folder for Development. Holds the notes of this topic.
+
+## `The Notebook/2. Development/1. Fundamentals/`
 
 Folder for Fundamentals. Holds the notes of this topic.
 
-## `The Notebook/1. Fundamentals/01. Science of Backend/`
+## `The Notebook/2. Development/1. Fundamentals/01. Science of Backend/`
 
 Folder for Science of Backend. Holds the notes of this topic.
 
@@ -24,11 +28,11 @@ Folder for Science of Backend. Holds the notes of this topic.
 |---|---|---|
 | `Science of Backend Engineering.gdoc` | Note: Science of Backend Engineering | Study this topic |
 
-## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/`
+## `The Notebook/2. Development/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/`
 
 Folder for Backend Communication Design Patterns. Holds the notes of this topic.
 
-## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.1 Request–Response Pattern (Anatomy & Mechanics)/`
+## `The Notebook/2. Development/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.1 Request–Response Pattern (Anatomy & Mechanics)/`
 
 Folder for Request–Response Pattern (Anatomy & Mechanics). Holds the notes of this topic.
 
@@ -37,7 +41,7 @@ Folder for Request–Response Pattern (Anatomy & Mechanics). Holds the notes of 
 | `0.1 Request–Response Pattern (Anatomy & Mechanics).gdoc` | Note: Request–Response Pattern (Anatomy & Mechanics) | Study this topic |
 | `Request–Response Pattern - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Request–Response Pattern - MASTER STORYBOARD (30 Slides) | Revise one section |
 
-## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.10 Sidecar Pattern (Decoupled Infrastructure Proxy)/`
+## `The Notebook/2. Development/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.10 Sidecar Pattern (Decoupled Infrastructure Proxy)/`
 
 Folder for Sidecar Pattern (Decoupled Infrastructure Proxy). Holds the notes of this topic.
 
@@ -46,11 +50,11 @@ Folder for Sidecar Pattern (Decoupled Infrastructure Proxy). Holds the notes of 
 | `0.10 Sidecar Pattern (Decoupled Infrastructure Proxy).gdoc` | Note: Sidecar Pattern (Decoupled Infrastructure Proxy) | Study this topic |
 | `Sidecar Pattern - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Sidecar Pattern - MASTER STORYBOARD (30 Slides) | Revise one section |
 
-## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker)/`
+## `The Notebook/2. Development/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker)/`
 
 Folder for Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker). Holds the notes of this topic.
 
-## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker) (1)/`
+## `The Notebook/2. Development/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker) (1)/`
 
 Folder for Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker) (1). Holds the notes of this topic.
 
@@ -59,7 +63,7 @@ Folder for Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retri
 | `0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker).gdoc` | Note: Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker) | Study this topic |
 | `Distributed Resiliency - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Distributed Resiliency - MASTER STORYBOARD (30 Slides) | Revise one section |
 
-## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.2 Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget)/`
+## `The Notebook/2. Development/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.2 Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget)/`
 
 Folder for Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget). Holds the notes of this topic.
 
@@ -68,7 +72,7 @@ Folder for Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forge
 | `0.2 Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget).gdoc` | Note: Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget) | Study this topic |
 | `Sync vs. Async (202 Accepted) - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Sync vs. Async (202 Accepted) - MASTER STORYBOARD (30 Slides) | Revise one section |
 
-## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.3 Short Polling vs. Long Polling (The Hanging GET)/`
+## `The Notebook/2. Development/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.3 Short Polling vs. Long Polling (The Hanging GET)/`
 
 Folder for Short Polling vs. Long Polling (The Hanging GET). Holds the notes of this topic.
 
@@ -77,7 +81,7 @@ Folder for Short Polling vs. Long Polling (The Hanging GET). Holds the notes of 
 | `0.3 Short Polling vs. Long Polling (The Hanging GET).gdoc` | Note: Short Polling vs. Long Polling (The Hanging GET) | Study this topic |
 | `Short vs. Long Polling - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Short vs. Long Polling - MASTER STORYBOARD (30 Slides) | Revise one section |
 
-## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.4 Push & WebSockets (Full-Duplex Bidirectional Streams)/`
+## `The Notebook/2. Development/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.4 Push & WebSockets (Full-Duplex Bidirectional Streams)/`
 
 Folder for Push & WebSockets (Full-Duplex Bidirectional Streams). Holds the notes of this topic.
 
@@ -86,7 +90,7 @@ Folder for Push & WebSockets (Full-Duplex Bidirectional Streams). Holds the note
 | `0.4 Push & WebSockets (Full-Duplex Bidirectional Streams).gdoc` | Note: Push & WebSockets (Full-Duplex Bidirectional Streams) | Study this topic |
 | `Push & WebSockets - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Push & WebSockets - MASTER STORYBOARD (30 Slides) | Revise one section |
 
-## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.5 Server-Sent Events (SSE — Unidirectional HTTP Push)/`
+## `The Notebook/2. Development/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.5 Server-Sent Events (SSE — Unidirectional HTTP Push)/`
 
 Folder for Server-Sent Events (SSE — Unidirectional HTTP Push). Holds the notes of this topic.
 
@@ -95,7 +99,7 @@ Folder for Server-Sent Events (SSE — Unidirectional HTTP Push). Holds the note
 | `0.5 Server-Sent Events (SSE — Unidirectional HTTP Push).gdoc` | Note: Server-Sent Events (SSE — Unidirectional HTTP Push) | Study this topic |
 | `Server-Sent Events (SSE) - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Server-Sent Events (SSE) - MASTER STORYBOARD (30 Slides) | Revise one section |
 
-## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.6 Webhooks (Reverse APIs & Outbound Event Callbacks)/`
+## `The Notebook/2. Development/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.6 Webhooks (Reverse APIs & Outbound Event Callbacks)/`
 
 Folder for Webhooks (Reverse APIs & Outbound Event Callbacks). Holds the notes of this topic.
 
@@ -104,11 +108,11 @@ Folder for Webhooks (Reverse APIs & Outbound Event Callbacks). Holds the notes o
 | `0.6 Webhooks (Reverse APIs & Outbound Event Callbacks).gdoc` | Note: Webhooks (Reverse APIs & Outbound Event Callbacks) | Study this topic |
 | `Webhooks (Reverse APIs) - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Webhooks (Reverse APIs) - MASTER STORYBOARD (30 Slides) | Revise one section |
 
-## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.7 Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming/`
+## `The Notebook/2. Development/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.7 Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming/`
 
 Folder for Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming. Holds the notes of this topic.
 
-## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.7 Publish–Subscribe (Pub-Sub), Competing Consumers & Event Streaming/`
+## `The Notebook/2. Development/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.7 Publish–Subscribe (Pub-Sub), Competing Consumers & Event Streaming/`
 
 Folder for Publish–Subscribe (Pub-Sub), Competing Consumers & Event Streaming. Holds the notes of this topic.
 
@@ -117,7 +121,7 @@ Folder for Publish–Subscribe (Pub-Sub), Competing Consumers & Event Streaming.
 | `0.7 Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming.gdoc` | Note: Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming | Study this topic |
 | `Pub-Sub & Event Streaming - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Pub-Sub & Event Streaming - MASTER STORYBOARD (30 Slides) | Revise one section |
 
-## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.8 Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling)/`
+## `The Notebook/2. Development/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.8 Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling)/`
 
 Folder for Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling). Holds the notes of this topic.
 
@@ -126,7 +130,7 @@ Folder for Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling). Holds 
 | `0.8 Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling).gdoc` | Note: Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling) | Study this topic |
 | `Multiplexing & Pooling - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Multiplexing & Pooling - MASTER STORYBOARD (30 Slides) | Revise one section |
 
-## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.9 Stateful vs. Stateless Backends/`
+## `The Notebook/2. Development/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.9 Stateful vs. Stateless Backends/`
 
 Folder for Stateful vs. Stateless Backends. Holds the notes of this topic.
 
@@ -135,7 +139,7 @@ Folder for Stateful vs. Stateless Backends. Holds the notes of this topic.
 | `0.9 Stateful vs. Stateless Backends.gdoc` | Note: Stateful vs. Stateless Backends | Study this topic |
 | `Stateful vs. Stateless - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Stateful vs. Stateless - MASTER STORYBOARD (30 Slides) | Revise one section |
 
-## `The Notebook/1. Fundamentals/01. Science of Backend/Slides - Science of Backend/`
+## `The Notebook/2. Development/1. Fundamentals/01. Science of Backend/Slides - Science of Backend/`
 
 Slide decks for the note Science of Backend. Revise the note as slides.
 
@@ -143,7 +147,7 @@ Slide decks for the note Science of Backend. Revise the note as slides.
 |---|---|---|
 | `Science of Backend Engineering - MASTER STORYBOARD (33 Slides).gslides` | Slide deck: Science of Backend Engineering - MASTER STORYBOARD (33 Slides) | Revise one section |
 
-## `The Notebook/1. Fundamentals/02. Operating Systems/`
+## `The Notebook/2. Development/1. Fundamentals/02. Operating Systems/`
 
 Folder for Operating Systems. Holds the notes of this topic.
 
@@ -158,7 +162,7 @@ Folder for Operating Systems. Holds the notes of this topic.
 | `0.6 Thread Pools, Async Workers & Server Capacity Limits.gdoc` | Note: Thread Pools, Async Workers & Server Capacity Limits | Study this topic |
 | `0.7 Backend Socket Execution Patterns (Listener, Acceptor, Reader & Socket Sharding).gdoc` | Note: Backend Socket Execution Patterns (Listener, Acceptor, Reader & Socket Sharding) | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/`
 
 Folder for Networking. Holds the notes of this topic.
 
@@ -166,7 +170,7 @@ Folder for Networking. Holds the notes of this topic.
 |---|---|---|
 | `0.0 Networking - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.0.1 What Is a Network/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.0.1 What Is a Network/`
 
 Folder for What Is a Network. Holds the notes of this topic.
 
@@ -174,7 +178,7 @@ Folder for What Is a Network. Holds the notes of this topic.
 |---|---|---|
 | `0.0.1 What Is a Network.gdoc` | Note: What Is a Network | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.0.1 What Is a Network/Slides - 0.0.1 What Is a Network/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.0.1 What Is a Network/Slides - 0.0.1 What Is a Network/`
 
 Slide decks for the note 0.0.1 What Is a Network. Revise the note as slides.
 
@@ -203,7 +207,7 @@ Slide decks for the note 0.0.1 What Is a Network. Revise the note as slides.
 | `0.0.1 What Is a Network - 21 Check yourself.gslides` | Slide deck: What Is a Network - 21 Check yourself | Revise one section |
 | `0.0.1 What Is a Network - 22 References.gslides` | Slide deck: What Is a Network - 22 References | Revise one section |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.0.12 IPv6/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.0.12 IPv6/`
 
 Folder for IPv6. Holds the notes of this topic.
 
@@ -211,7 +215,7 @@ Folder for IPv6. Holds the notes of this topic.
 |---|---|---|
 | `0.0.12 IPv6.gdoc` | Note: IPv6 | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.0.13 Routing/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.0.13 Routing/`
 
 Folder for Routing. Holds the notes of this topic.
 
@@ -219,7 +223,7 @@ Folder for Routing. Holds the notes of this topic.
 |---|---|---|
 | `0.0.13 Routing.gdoc` | Note: Routing | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.0.14 IP Multicast and IGMP/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.0.14 IP Multicast and IGMP/`
 
 Folder for IP Multicast and IGMP. Holds the notes of this topic.
 
@@ -227,7 +231,7 @@ Folder for IP Multicast and IGMP. Holds the notes of this topic.
 |---|---|---|
 | `0.0.14 IP Multicast and IGMP.gdoc` | Note: IP Multicast and IGMP | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.0.15 LAN Access Security (802.1X, RADIUS, Port Security, DHCP Snooping and ARP Inspection)/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.0.15 LAN Access Security (802.1X, RADIUS, Port Security, DHCP Snooping and ARP Inspection)/`
 
 Folder for LAN Access Security (802.1X, RADIUS, Port Security, DHCP Snooping and ARP Inspection). Holds the notes of this topic.
 
@@ -235,7 +239,7 @@ Folder for LAN Access Security (802.1X, RADIUS, Port Security, DHCP Snooping and
 |---|---|---|
 | `0.0.15 LAN Access Security (802.1X, RADIUS, Port Security, DHCP Snooping and ARP Inspection).gdoc` | Note: LAN Access Security (802.1X, RADIUS, Port Security, DHCP Snooping and ARP Inspection) | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.0.2 Signals and Media/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.0.2 Signals and Media/`
 
 Folder for Signals and Media. Holds the notes of this topic.
 
@@ -243,7 +247,7 @@ Folder for Signals and Media. Holds the notes of this topic.
 |---|---|---|
 | `0.0.2 Signals and Media.gdoc` | Note: Signals and Media | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.0.3 Protocols and Standards/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.0.3 Protocols and Standards/`
 
 Folder for Protocols and Standards. Holds the notes of this topic.
 
@@ -251,7 +255,7 @@ Folder for Protocols and Standards. Holds the notes of this topic.
 |---|---|---|
 | `0.0.3 Protocols and Standards.gdoc` | Note: Protocols and Standards | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.10 IP Support Protocols  DHCP, ARP, ICMP, Ping and Traceroute/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.10 IP Support Protocols  DHCP, ARP, ICMP, Ping and Traceroute/`
 
 Folder for IP Support Protocols  DHCP, ARP, ICMP, Ping and Traceroute. Holds the notes of this topic.
 
@@ -259,7 +263,7 @@ Folder for IP Support Protocols  DHCP, ARP, ICMP, Ping and Traceroute. Holds the
 |---|---|---|
 | `0.10 IP Support Protocols  DHCP, ARP, ICMP, Ping and Traceroute.gdoc` | Note: IP Support Protocols  DHCP, ARP, ICMP, Ping and Traceroute | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.10 Kernel Packet Path/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.10 Kernel Packet Path/`
 
 Folder for Kernel Packet Path. Holds the notes of this topic.
 
@@ -267,7 +271,7 @@ Folder for Kernel Packet Path. Holds the notes of this topic.
 |---|---|---|
 | `0.10 Kernel Packet Path.gdoc` | Note: Kernel Packet Path | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.11 Data Centre and Carrier Networks/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.11 Data Centre and Carrier Networks/`
 
 Folder for Data Centre and Carrier Networks. Holds the notes of this topic.
 
@@ -275,7 +279,7 @@ Folder for Data Centre and Carrier Networks. Holds the notes of this topic.
 |---|---|---|
 | `0.11 Data Centre and Carrier Networks.gdoc` | Note: Data Centre and Carrier Networks | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.11 NAT, Port Forwarding and Tunnels/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.11 NAT, Port Forwarding and Tunnels/`
 
 Folder for NAT, Port Forwarding and Tunnels. Holds the notes of this topic.
 
@@ -283,7 +287,7 @@ Folder for NAT, Port Forwarding and Tunnels. Holds the notes of this topic.
 |---|---|---|
 | `0.11 NAT, Port Forwarding and Tunnels.gdoc` | Note: NAT, Port Forwarding and Tunnels | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.12 Internet Scale/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.12 Internet Scale/`
 
 Folder for Internet Scale. Holds the notes of this topic.
 
@@ -291,7 +295,7 @@ Folder for Internet Scale. Holds the notes of this topic.
 |---|---|---|
 | `0.12 Internet Scale.gdoc` | Note: Internet Scale | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.12 Internet Scale/Slides - 0.12 Internet Scale/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.12 Internet Scale/Slides - 0.12 Internet Scale/`
 
 Slide decks for the note 0.12 Internet Scale. Revise the note as slides.
 
@@ -320,7 +324,7 @@ Slide decks for the note 0.12 Internet Scale. Revise the note as slides.
 | `0.12 Internet Scale - 21 Check yourself.gslides` | Slide deck: Internet Scale - 21 Check yourself | Revise one section |
 | `0.12 Internet Scale - 22 References.gslides` | Slide deck: Internet Scale - 22 References | Revise one section |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.12a Replacing TCP Inside Data Centres (DCTCP, Homa and RDMA)/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.12a Replacing TCP Inside Data Centres (DCTCP, Homa and RDMA)/`
 
 Folder for 0.12a Replacing TCP Inside Data Centres (DCTCP, Homa and RDMA). Holds the notes of this topic.
 
@@ -328,7 +332,7 @@ Folder for 0.12a Replacing TCP Inside Data Centres (DCTCP, Homa and RDMA). Holds
 |---|---|---|
 | `0.12a Replacing TCP Inside Data Centres (DCTCP, Homa and RDMA).gdoc` | Note: 0.12a Replacing TCP Inside Data Centres (DCTCP, Homa and RDMA) | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.13 Network Automation, Observability and Capacity Planning/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.13 Network Automation, Observability and Capacity Planning/`
 
 Folder for Network Automation, Observability and Capacity Planning. Holds the notes of this topic.
 
@@ -336,7 +340,7 @@ Folder for Network Automation, Observability and Capacity Planning. Holds the no
 |---|---|---|
 | `0.13 Network Automation, Observability and Capacity Planning.gdoc` | Note: Network Automation, Observability and Capacity Planning | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.17 Sockets/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.17 Sockets/`
 
 Folder for Sockets. Holds the notes of this topic.
 
@@ -344,7 +348,7 @@ Folder for Sockets. Holds the notes of this topic.
 |---|---|---|
 | `0.17 Sockets.gdoc` | Note: Sockets | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.18 DNS/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.18 DNS/`
 
 Folder for DNS. Holds the notes of this topic.
 
@@ -352,7 +356,7 @@ Folder for DNS. Holds the notes of this topic.
 |---|---|---|
 | `0.18 DNS.gdoc` | Note: DNS | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.18 DNS/Slides - 0.18 DNS/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.18 DNS/Slides - 0.18 DNS/`
 
 Slide decks for the note 0.18 DNS. Revise the note as slides.
 
@@ -381,7 +385,7 @@ Slide decks for the note 0.18 DNS. Revise the note as slides.
 | `0.18 DNS - 21 Check yourself.gslides` | Slide deck: DNS - 21 Check yourself | Revise one section |
 | `0.18 DNS - 22 References.gslides` | Slide deck: DNS - 22 References | Revise one section |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.2.1 TCP in Depth/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.2.1 TCP in Depth/`
 
 Folder for TCP in Depth. Holds the notes of this topic.
 
@@ -389,7 +393,7 @@ Folder for TCP in Depth. Holds the notes of this topic.
 |---|---|---|
 | `0.2.1 TCP in Depth.gdoc` | Note: TCP in Depth | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.2.1 TCP in Depth/Slides - 0.2.1 TCP in Depth/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.2.1 TCP in Depth/Slides - 0.2.1 TCP in Depth/`
 
 Slide decks for the note 0.2.1 TCP in Depth. Revise the note as slides.
 
@@ -418,7 +422,7 @@ Slide decks for the note 0.2.1 TCP in Depth. Revise the note as slides.
 | `0.2.1 TCP in Depth - 21 Check yourself.gslides` | Slide deck: TCP in Depth - 21 Check yourself | Revise one section |
 | `0.2.1 TCP in Depth - 22 References.gslides` | Slide deck: TCP in Depth - 22 References | Revise one section |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.2.2 TCP Reliability and Speed Control/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.2.2 TCP Reliability and Speed Control/`
 
 Folder for TCP Reliability and Speed Control. Holds the notes of this topic.
 
@@ -426,7 +430,7 @@ Folder for TCP Reliability and Speed Control. Holds the notes of this topic.
 |---|---|---|
 | `0.2.2 TCP Reliability and Speed Control.gdoc` | Note: TCP Reliability and Speed Control | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.20 TLS, HTTPS, Keys and Certificates/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.20 TLS, HTTPS, Keys and Certificates/`
 
 Folder for TLS, HTTPS, Keys and Certificates. Holds the notes of this topic.
 
@@ -434,7 +438,7 @@ Folder for TLS, HTTPS, Keys and Certificates. Holds the notes of this topic.
 |---|---|---|
 | `0.20 TLS, HTTPS, Keys and Certificates.gdoc` | Note: TLS, HTTPS, Keys and Certificates | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.20 TLS, HTTPS, Keys and Certificates/Slides - 0.20 TLS, HTTPS, Keys and Certificates/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.20 TLS, HTTPS, Keys and Certificates/Slides - 0.20 TLS, HTTPS, Keys and Certificates/`
 
 Slide decks for the note 0.20 TLS, HTTPS, Keys and Certificates. Revise the note as slides.
 
@@ -463,7 +467,7 @@ Slide decks for the note 0.20 TLS, HTTPS, Keys and Certificates. Revise the note
 | `0.20 TLS, HTTPS, Keys and Certificates - 21 Check yourself.gslides` | Slide deck: TLS, HTTPS, Keys and Certificates - 21 Check yourself | Revise one section |
 | `0.20 TLS, HTTPS, Keys and Certificates - 22 References.gslides` | Slide deck: TLS, HTTPS, Keys and Certificates - 22 References | Revise one section |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.23 Proxies, Load Balancing and Buffering/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.23 Proxies, Load Balancing and Buffering/`
 
 Folder for Proxies, Load Balancing and Buffering. Holds the notes of this topic.
 
@@ -471,7 +475,7 @@ Folder for Proxies, Load Balancing and Buffering. Holds the notes of this topic.
 |---|---|---|
 | `0.23 Proxies, Load Balancing and Buffering.gdoc` | Note: Proxies, Load Balancing and Buffering | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.23 Proxies, Load Balancing and Buffering/Slides - 0.23 Proxies, Load Balancing and Buffering/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.23 Proxies, Load Balancing and Buffering/Slides - 0.23 Proxies, Load Balancing and Buffering/`
 
 Slide decks for the note 0.23 Proxies, Load Balancing and Buffering. Revise the note as slides.
 
@@ -500,7 +504,7 @@ Slide decks for the note 0.23 Proxies, Load Balancing and Buffering. Revise the 
 | `0.23 Proxies, Load Balancing and Buffering - 21 Check yourself.gslides` | Slide deck: Proxies, Load Balancing and Buffering - 21 Check yourself | Revise one section |
 | `0.23 Proxies, Load Balancing and Buffering - 22 References.gslides` | Slide deck: Proxies, Load Balancing and Buffering - 22 References | Revise one section |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.27 Network Security/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.27 Network Security/`
 
 Folder for Network Security. Holds the notes of this topic.
 
@@ -508,7 +512,7 @@ Folder for Network Security. Holds the notes of this topic.
 |---|---|---|
 | `0.27 Network Security.gdoc` | Note: Network Security | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.27 Network Security/Slides - 0.27 Network Security/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.27 Network Security/Slides - 0.27 Network Security/`
 
 Slide decks for the note 0.27 Network Security. Revise the note as slides.
 
@@ -537,7 +541,7 @@ Slide decks for the note 0.27 Network Security. Revise the note as slides.
 | `0.27 Network Security - 21 Check yourself.gslides` | Slide deck: Network Security - 21 Check yourself | Revise one section |
 | `0.27 Network Security - 22 References.gslides` | Slide deck: Network Security - 22 References | Revise one section |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.28 Network Performance and Tuning/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.28 Network Performance and Tuning/`
 
 Folder for Network Performance and Tuning. Holds the notes of this topic.
 
@@ -545,7 +549,7 @@ Folder for Network Performance and Tuning. Holds the notes of this topic.
 |---|---|---|
 | `0.28 Network Performance and Tuning.gdoc` | Note: Network Performance and Tuning | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.28 Network Performance and Tuning/Slides - 0.28 Network Performance and Tuning/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.28 Network Performance and Tuning/Slides - 0.28 Network Performance and Tuning/`
 
 Slide decks for the note 0.28 Network Performance and Tuning. Revise the note as slides.
 
@@ -574,7 +578,7 @@ Slide decks for the note 0.28 Network Performance and Tuning. Revise the note as
 | `0.28 Network Performance and Tuning - 21 Check yourself.gslides` | Slide deck: Network Performance and Tuning - 21 Check yourself | Revise one section |
 | `0.28 Network Performance and Tuning - 22 References.gslides` | Slide deck: Network Performance and Tuning - 22 References | Revise one section |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.29 Tools and Packet Analysis/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.29 Tools and Packet Analysis/`
 
 Folder for Tools and Packet Analysis. Holds the notes of this topic.
 
@@ -582,7 +586,7 @@ Folder for Tools and Packet Analysis. Holds the notes of this topic.
 |---|---|---|
 | `0.29 Tools and Packet Analysis.gdoc` | Note: Tools and Packet Analysis | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.3.2 Application Protocols/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.3.2 Application Protocols/`
 
 Folder for Application Protocols. Holds the notes of this topic.
 
@@ -590,7 +594,7 @@ Folder for Application Protocols. Holds the notes of this topic.
 |---|---|---|
 | `0.3.2 Application Protocols.gdoc` | Note: Application Protocols | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.3.2 Application Protocols/Slides - 0.3.2 Application Protocols/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.3.2 Application Protocols/Slides - 0.3.2 Application Protocols/`
 
 Slide decks for the note 0.3.2 Application Protocols. Revise the note as slides.
 
@@ -619,7 +623,7 @@ Slide decks for the note 0.3.2 Application Protocols. Revise the note as slides.
 | `0.3.2 Application Protocols - 21 Check yourself.gslides` | Slide deck: Application Protocols - 21 Check yourself | Revise one section |
 | `0.3.2 Application Protocols - 22 References.gslides` | Slide deck: Application Protocols - 22 References | Revise one section |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.30 Troubleshooting and a Real Failure Case/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.30 Troubleshooting and a Real Failure Case/`
 
 Folder for Troubleshooting and a Real Failure Case. Holds the notes of this topic.
 
@@ -627,7 +631,7 @@ Folder for Troubleshooting and a Real Failure Case. Holds the notes of this topi
 |---|---|---|
 | `0.30 Troubleshooting and a Real Failure Case.gdoc` | Note: Troubleshooting and a Real Failure Case | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.4 Layered Models/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.4 Layered Models/`
 
 Folder for Layered Models. Holds the notes of this topic.
 
@@ -635,7 +639,7 @@ Folder for Layered Models. Holds the notes of this topic.
 |---|---|---|
 | `0.4 Layered Models.gdoc` | Note: Layered Models | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.4 Layered Models/Slides - 0.4 Layered Models/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.4 Layered Models/Slides - 0.4 Layered Models/`
 
 Slide decks for the note 0.4 Layered Models. Revise the note as slides.
 
@@ -664,7 +668,7 @@ Slide decks for the note 0.4 Layered Models. Revise the note as slides.
 | `0.4 Layered Models - 21 Check yourself.gslides` | Slide deck: Layered Models - 21 Check yourself | Revise one section |
 | `0.4 Layered Models - 22 References.gslides` | Slide deck: Layered Models - 22 References | Revise one section |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection/`
 
 Folder for CDNs, Anycast, Edge Networks and DDoS Protection. Holds the notes of this topic.
 
@@ -672,7 +676,7 @@ Folder for CDNs, Anycast, Edge Networks and DDoS Protection. Holds the notes of 
 |---|---|---|
 | `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection.gdoc` | Note: CDNs, Anycast, Edge Networks and DDoS Protection | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection/Slides - 0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection/Slides - 0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection/`
 
 Slide decks for the note 0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection. Revise the note as slides.
 
@@ -701,7 +705,7 @@ Slide decks for the note 0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection.
 | `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection - 21 Check yourself.gslides` | Slide deck: CDNs, Anycast, Edge Networks and DDoS Protection - 21 Check yourself | Revise one section |
 | `0.4.1 CDNs, Anycast, Edge Networks and DDoS Protection - 22 References.gslides` | Slide deck: CDNs, Anycast, Edge Networks and DDoS Protection - 22 References | Revise one section |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.4.4 Network High Availability (Link Aggregation, VRRP and BFD)/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.4.4 Network High Availability (Link Aggregation, VRRP and BFD)/`
 
 Folder for Network High Availability (Link Aggregation, VRRP and BFD). Holds the notes of this topic.
 
@@ -709,7 +713,7 @@ Folder for Network High Availability (Link Aggregation, VRRP and BFD). Holds the
 |---|---|---|
 | `0.4.4 Network High Availability (Link Aggregation, VRRP and BFD).gdoc` | Note: Network High Availability (Link Aggregation, VRRP and BFD) | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.5 Network Devices and Topologies/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.5 Network Devices and Topologies/`
 
 Folder for Network Devices and Topologies. Holds the notes of this topic.
 
@@ -717,7 +721,7 @@ Folder for Network Devices and Topologies. Holds the notes of this topic.
 |---|---|---|
 | `0.5 Network Devices and Topologies.gdoc` | Note: Network Devices and Topologies | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.6 Data Link Layer  Ethernet, MAC Addresses, Switching and VLANs/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.6 Data Link Layer  Ethernet, MAC Addresses, Switching and VLANs/`
 
 Folder for Data Link Layer  Ethernet, MAC Addresses, Switching and VLANs. Holds the notes of this topic.
 
@@ -725,7 +729,7 @@ Folder for Data Link Layer  Ethernet, MAC Addresses, Switching and VLANs. Holds 
 |---|---|---|
 | `0.6 Data Link Layer  Ethernet, MAC Addresses, Switching and VLANs.gdoc` | Note: Data Link Layer  Ethernet, MAC Addresses, Switching and VLANs | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.6 Real-Time & Streaming Networking/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.6 Real-Time & Streaming Networking/`
 
 Folder for Real-Time & Streaming Networking. Holds the notes of this topic.
 
@@ -733,7 +737,7 @@ Folder for Real-Time & Streaming Networking. Holds the notes of this topic.
 |---|---|---|
 | `0.6 Real-Time & Streaming Networking.gdoc` | Note: Real-Time & Streaming Networking | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.6 Real-Time & Streaming Networking/Slides - 0.6 Real-Time & Streaming Networking/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.6 Real-Time & Streaming Networking/Slides - 0.6 Real-Time & Streaming Networking/`
 
 Slide decks for the note 0.6 Real-Time & Streaming Networking. Revise the note as slides.
 
@@ -762,7 +766,7 @@ Slide decks for the note 0.6 Real-Time & Streaming Networking. Revise the note a
 | `0.6 Real-Time & Streaming Networking - 21 Check yourself.gslides` | Slide deck: Real-Time & Streaming Networking - 21 Check yourself | Revise one section |
 | `0.6 Real-Time & Streaming Networking - 22 References.gslides` | Slide deck: Real-Time & Streaming Networking - 22 References | Revise one section |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.6.3 What Happens When You Click a Link (Networking Capstone)/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.6.3 What Happens When You Click a Link (Networking Capstone)/`
 
 Folder for What Happens When You Click a Link (Networking Capstone). Holds the notes of this topic.
 
@@ -770,7 +774,7 @@ Folder for What Happens When You Click a Link (Networking Capstone). Holds the n
 |---|---|---|
 | `0.6.3 What Happens When You Click a Link (Networking Capstone).gdoc` | Note: What Happens When You Click a Link (Networking Capstone) | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.6.3 What Happens When You Click a Link (Networking Capstone)/Slides - 0.6.3 What Happens When You Click a Link (Networking Capstone)/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.6.3 What Happens When You Click a Link (Networking Capstone)/Slides - 0.6.3 What Happens When You Click a Link (Networking Capstone)/`
 
 Slide decks for the note 0.6.3 What Happens When You Click a Link (Networking Capstone). Revise the note as slides.
 
@@ -799,7 +803,7 @@ Slide decks for the note 0.6.3 What Happens When You Click a Link (Networking Ca
 | `0.6.3 What Happens When You Click a Link (Networking Capstone) - 21 Check yourself.gslides` | Slide deck: What Happens When You Click a Link (Networking Capstone) - 21 Check yourself | Revise one section |
 | `0.6.3 What Happens When You Click a Link (Networking Capstone) - 22 References.gslides` | Slide deck: What Happens When You Click a Link (Networking Capstone) - 22 References | Revise one section |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN)/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN)/`
 
 Folder for WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN). Holds the notes of this topic.
 
@@ -807,7 +811,7 @@ Folder for WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN). Holds the notes of th
 |---|---|---|
 | `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN).gdoc` | Note: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN)/Slides - 0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN)/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN)/Slides - 0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN)/`
 
 Slide decks for the note 0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN). Revise the note as slides.
 
@@ -836,7 +840,7 @@ Slide decks for the note 0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN). R
 | `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 21 Check yourself.gslides` | Slide deck: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 21 Check yourself | Revise one section |
 | `0.6.4 WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 22 References.gslides` | Slide deck: WebRTC and VoIP (SIP, RTP, ICE, STUN and TURN) - 22 References | Revise one section |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.7 Wireless and Mobile Networking  Wi-Fi, IoT, 4G and 5G/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.7 Wireless and Mobile Networking  Wi-Fi, IoT, 4G and 5G/`
 
 Folder for Wireless and Mobile Networking  Wi-Fi, IoT, 4G and 5G. Holds the notes of this topic.
 
@@ -844,7 +848,7 @@ Folder for Wireless and Mobile Networking  Wi-Fi, IoT, 4G and 5G. Holds the note
 |---|---|---|
 | `0.7 Wireless and Mobile Networking  Wi-Fi, IoT, 4G and 5G.gdoc` | Note: Wireless and Mobile Networking  Wi-Fi, IoT, 4G and 5G | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.8 IPv4 Addressing  Subnet Masks, CIDR and Subnetting/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.8 IPv4 Addressing  Subnet Masks, CIDR and Subnetting/`
 
 Folder for IPv4 Addressing  Subnet Masks, CIDR and Subnetting. Holds the notes of this topic.
 
@@ -852,7 +856,7 @@ Folder for IPv4 Addressing  Subnet Masks, CIDR and Subnetting. Holds the notes o
 |---|---|---|
 | `0.8 IPv4 Addressing  Subnet Masks, CIDR and Subnetting.gdoc` | Note: IPv4 Addressing  Subnet Masks, CIDR and Subnetting | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.8 Virtual and Container Networking/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.8 Virtual and Container Networking/`
 
 Folder for Virtual and Container Networking. Holds the notes of this topic.
 
@@ -860,7 +864,7 @@ Folder for Virtual and Container Networking. Holds the notes of this topic.
 |---|---|---|
 | `0.8 Virtual and Container Networking.gdoc` | Note: Virtual and Container Networking | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.9 Cloud Networking/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.9 Cloud Networking/`
 
 Folder for Cloud Networking. Holds the notes of this topic.
 
@@ -868,7 +872,7 @@ Folder for Cloud Networking. Holds the notes of this topic.
 |---|---|---|
 | `0.9 Cloud Networking.gdoc` | Note: Cloud Networking | Study this topic |
 
-## `The Notebook/1. Fundamentals/03. Networking/0.9 The IP Packet  Header, TTL, Fragmentation and MTU/`
+## `The Notebook/2. Development/1. Fundamentals/03. Networking/0.9 The IP Packet  Header, TTL, Fragmentation and MTU/`
 
 Folder for The IP Packet  Header, TTL, Fragmentation and MTU. Holds the notes of this topic.
 
@@ -876,7 +880,7 @@ Folder for The IP Packet  Header, TTL, Fragmentation and MTU. Holds the notes of
 |---|---|---|
 | `0.9 The IP Packet  Header, TTL, Fragmentation and MTU.gdoc` | Note: The IP Packet  Header, TTL, Fragmentation and MTU | Study this topic |
 
-## `The Notebook/1. Fundamentals/04. API/`
+## `The Notebook/2. Development/1. Fundamentals/04. API/`
 
 Folder for API. Holds the notes of this topic.
 
@@ -890,11 +894,11 @@ Folder for API. Holds the notes of this topic.
 | `0.4 REST API.gdoc` | Note: REST API | Study this topic |
 | `0.5 Security, Governance & Observability.gdoc` | Note: Security, Governance & Observability | Study this topic |
 
-## `The Notebook/1. Fundamentals/06. Database/`
+## `The Notebook/2. Development/1. Fundamentals/06. Database/`
 
 Folder for Database. Holds the notes of this topic.
 
-## `The Notebook/1. Fundamentals/06. Database/0.13 ACID Transactions, Concurrency Control & Isolation Levels/`
+## `The Notebook/2. Development/1. Fundamentals/06. Database/0.13 ACID Transactions, Concurrency Control & Isolation Levels/`
 
 Folder for ACID Transactions, Concurrency Control & Isolation Levels. Holds the notes of this topic.
 
@@ -902,7 +906,7 @@ Folder for ACID Transactions, Concurrency Control & Isolation Levels. Holds the 
 |---|---|---|
 | `0.13 ACID Transactions, Concurrency Control & Isolation Levels.gdoc` | Note: ACID Transactions, Concurrency Control & Isolation Levels | Study this topic |
 
-## `The Notebook/1. Fundamentals/06. Database/0.13 ACID Transactions, Concurrency Control & Isolation Levels/Slides - 0.13 ACID Transactions, Concurrency Control & Isolation Levels/`
+## `The Notebook/2. Development/1. Fundamentals/06. Database/0.13 ACID Transactions, Concurrency Control & Isolation Levels/Slides - 0.13 ACID Transactions, Concurrency Control & Isolation Levels/`
 
 Slide decks for the note 0.13 ACID Transactions, Concurrency Control & Isolation Levels. Revise the note as slides.
 
@@ -919,7 +923,7 @@ Slide decks for the note 0.13 ACID Transactions, Concurrency Control & Isolation
 | `0.13 ACID Transactions - 09 References.gslides` | Slide deck: ACID Transactions - 09 References | Revise one section |
 | `ACID Transactions - MASTER STORYBOARD (43 Slides).gslides` | Slide deck: ACID Transactions - MASTER STORYBOARD (43 Slides) | Revise one section |
 
-## `The Notebook/1. Fundamentals/07. Security and IAM/`
+## `The Notebook/2. Development/1. Fundamentals/07. Security and IAM/`
 
 Folder for Security and IAM. Holds the notes of this topic.
 
@@ -928,7 +932,7 @@ Folder for Security and IAM. Holds the notes of this topic.
 | `0.0 Security and IAM - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
 | `0.1 Authentication, Authorization & IAM.gdoc` | Note: Authentication, Authorization & IAM | Study this topic |
 
-## `The Notebook/1. Fundamentals/08. Software Architecture & Principles/`
+## `The Notebook/2. Development/1. Fundamentals/08. Software Architecture & Principles/`
 
 Folder for Software Architecture & Principles. Holds the notes of this topic.
 
@@ -944,7 +948,7 @@ Folder for Software Architecture & Principles. Holds the notes of this topic.
 | `0.3b Architecture Styles.gdoc` | Note: 0.3b Architecture Styles | Study this topic |
 | `0.3c Architecture Patterns.gdoc` | Note: 0.3c Architecture Patterns | Study this topic |
 
-## `The Notebook/1. Fundamentals/09. Frameworks, Frontend & Tech Stack/`
+## `The Notebook/2. Development/1. Fundamentals/09. Frameworks, Frontend & Tech Stack/`
 
 Folder for Frameworks, Frontend & Tech Stack. Holds the notes of this topic.
 
@@ -954,7 +958,7 @@ Folder for Frameworks, Frontend & Tech Stack. Holds the notes of this topic.
 | `0.2 Frontend & Design System Fundamentals.gdoc` | Note: Frontend & Design System Fundamentals | Study this topic |
 | `0.3 Technology Stack Selection.gdoc` | Note: Technology Stack Selection | Study this topic |
 
-## `The Notebook/1. Fundamentals/10. Testing/`
+## `The Notebook/2. Development/1. Fundamentals/10. Testing/`
 
 Folder for Testing. Holds the notes of this topic.
 
@@ -962,7 +966,7 @@ Folder for Testing. Holds the notes of this topic.
 |---|---|---|
 | `0.1 Testing & Load Testing for Backend Systems.gdoc` | Note: Testing & Load Testing for Backend Systems | Study this topic |
 
-## `The Notebook/1. Fundamentals/11. SDLC/`
+## `The Notebook/2. Development/1. Fundamentals/11. SDLC/`
 
 Folder for SDLC. Holds the notes of this topic.
 
@@ -977,7 +981,7 @@ Folder for SDLC. Holds the notes of this topic.
 | `0.6 Environments, Config & Postmortems.gdoc` | Note: Environments, Config & Postmortems | Study this topic |
 | `0.7 SDLC Security (DevSecOps).gdoc` | Note: SDLC Security (DevSecOps) | Study this topic |
 
-## `The Notebook/1. Fundamentals/12. CI CD & Deployment/`
+## `The Notebook/2. Development/1. Fundamentals/12. CI CD & Deployment/`
 
 Folder for CI CD & Deployment. Holds the notes of this topic.
 
@@ -988,7 +992,7 @@ Folder for CI CD & Deployment. Holds the notes of this topic.
 | `0.3 CD & Deployment Strategies.gdoc` | Note: CD & Deployment Strategies | Study this topic |
 | `0.4 Environments, Config & Release Governance.gdoc` | Note: Environments, Config & Release Governance | Study this topic |
 
-## `The Notebook/1. Fundamentals/13. DevOps & SRE/`
+## `The Notebook/2. Development/1. Fundamentals/13. DevOps & SRE/`
 
 Folder for DevOps & SRE. Holds the notes of this topic.
 
@@ -999,7 +1003,7 @@ Folder for DevOps & SRE. Holds the notes of this topic.
 | `0.3 DevSecOps, Secrets & Supply Chain Security.gdoc` | Note: DevSecOps, Secrets & Supply Chain Security | Study this topic |
 | `0.4 Observability, Monitoring, Incidents & Postmortems.gdoc` | Note: Observability, Monitoring, Incidents & Postmortems | Study this topic |
 
-## `The Notebook/1. Fundamentals/14. Cloud Computing/`
+## `The Notebook/2. Development/1. Fundamentals/14. Cloud Computing/`
 
 Folder for Cloud Computing. Holds the notes of this topic.
 
@@ -1011,11 +1015,11 @@ Folder for Cloud Computing. Holds the notes of this topic.
 | `0.4 Cloud Fundamentals, IaC & FinOps.gdoc` | Note: Cloud Fundamentals, IaC & FinOps | Study this topic |
 | `0.5 Domain, DNS & Web Hosting.gdoc` | Note: Domain, DNS & Web Hosting | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/`
 
 Folder for Application Frameworks. Holds the notes of this topic.
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.0 Project Types and Features (23 Domains · 77 App Types)/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.0 Project Types and Features (23 Domains · 77 App Types)/`
 
 Folder for Project Types and Features (23 Domains · 77 App Types). Holds the notes of this topic.
 
@@ -1023,7 +1027,7 @@ Folder for Project Types and Features (23 Domains · 77 App Types). Holds the no
 |---|---|---|
 | `0.0 Project Types and Features (23 Domains · 77 App Types).gdoc` | Note: Project Types and Features (23 Domains · 77 App Types) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.1 Programming Languages & Frameworks/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.1 Programming Languages & Frameworks/`
 
 Folder for Programming Languages & Frameworks. Holds the notes of this topic.
 
@@ -1031,7 +1035,7 @@ Folder for Programming Languages & Frameworks. Holds the notes of this topic.
 |---|---|---|
 | `0.1 Programming Languages & Frameworks.gdoc` | Note: Programming Languages & Frameworks | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.10 Migrations & Seeders/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.10 Migrations & Seeders/`
 
 Folder for Migrations & Seeders. Holds the notes of this topic.
 
@@ -1039,7 +1043,7 @@ Folder for Migrations & Seeders. Holds the notes of this topic.
 |---|---|---|
 | `0.10 Migrations & Seeders.gdoc` | Note: Migrations & Seeders | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.11 Testing Frameworks/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.11 Testing Frameworks/`
 
 Folder for Testing Frameworks. Holds the notes of this topic.
 
@@ -1047,7 +1051,7 @@ Folder for Testing Frameworks. Holds the notes of this topic.
 |---|---|---|
 | `0.11 Testing Frameworks.gdoc` | Note: Testing Frameworks | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.12 Authentication & Authorization/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.12 Authentication & Authorization/`
 
 Folder for Authentication & Authorization. Holds the notes of this topic.
 
@@ -1055,7 +1059,7 @@ Folder for Authentication & Authorization. Holds the notes of this topic.
 |---|---|---|
 | `0.12 Authentication & Authorization.gdoc` | Note: Authentication & Authorization | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.13 Caching/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.13 Caching/`
 
 Folder for Caching. Holds the notes of this topic.
 
@@ -1063,7 +1067,7 @@ Folder for Caching. Holds the notes of this topic.
 |---|---|---|
 | `0.13 Caching.gdoc` | Note: Caching | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.14 Background Jobs   Task Queues/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.14 Background Jobs   Task Queues/`
 
 Folder for Background Jobs   Task Queues. Holds the notes of this topic.
 
@@ -1071,7 +1075,7 @@ Folder for Background Jobs   Task Queues. Holds the notes of this topic.
 |---|---|---|
 | `0.14 Background Jobs   Task Queues.gdoc` | Note: Background Jobs   Task Queues | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.15 Logging & Monitoring/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.15 Logging & Monitoring/`
 
 Folder for Logging & Monitoring. Holds the notes of this topic.
 
@@ -1079,7 +1083,7 @@ Folder for Logging & Monitoring. Holds the notes of this topic.
 |---|---|---|
 | `0.15 Logging & Monitoring.gdoc` | Note: Logging & Monitoring | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.16 Deployment   Containerization/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.16 Deployment   Containerization/`
 
 Folder for Deployment   Containerization. Holds the notes of this topic.
 
@@ -1087,7 +1091,7 @@ Folder for Deployment   Containerization. Holds the notes of this topic.
 |---|---|---|
 | `0.16 Deployment   Containerization.gdoc` | Note: Deployment   Containerization | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.17 Validation/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.17 Validation/`
 
 Folder for Validation. Holds the notes of this topic.
 
@@ -1095,7 +1099,7 @@ Folder for Validation. Holds the notes of this topic.
 |---|---|---|
 | `0.17 Validation.gdoc` | Note: Validation | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.18 Dependency Injection   IoC Container/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.18 Dependency Injection   IoC Container/`
 
 Folder for Dependency Injection   IoC Container. Holds the notes of this topic.
 
@@ -1103,7 +1107,7 @@ Folder for Dependency Injection   IoC Container. Holds the notes of this topic.
 |---|---|---|
 | `0.18 Dependency Injection   IoC Container.gdoc` | Note: Dependency Injection   IoC Container | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.19 Error & Exception Handling/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.19 Error & Exception Handling/`
 
 Folder for Error & Exception Handling. Holds the notes of this topic.
 
@@ -1111,7 +1115,7 @@ Folder for Error & Exception Handling. Holds the notes of this topic.
 |---|---|---|
 | `0.19 Error & Exception Handling.gdoc` | Note: Error & Exception Handling | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.2 Package & Dependency Managers/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.2 Package & Dependency Managers/`
 
 Folder for Package & Dependency Managers. Holds the notes of this topic.
 
@@ -1119,7 +1123,7 @@ Folder for Package & Dependency Managers. Holds the notes of this topic.
 |---|---|---|
 | `0.2 Package & Dependency Managers.gdoc` | Note: Package & Dependency Managers | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.20 Security Hardening (CORS, CSRF, XSS, Rate Limiting)/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.20 Security Hardening (CORS, CSRF, XSS, Rate Limiting)/`
 
 Folder for Security Hardening (CORS, CSRF, XSS, Rate Limiting). Holds the notes of this topic.
 
@@ -1127,7 +1131,7 @@ Folder for Security Hardening (CORS, CSRF, XSS, Rate Limiting). Holds the notes 
 |---|---|---|
 | `0.20 Security Hardening (CORS, CSRF, XSS, Rate Limiting).gdoc` | Note: Security Hardening (CORS, CSRF, XSS, Rate Limiting) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.21 Sessions & Cookies/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.21 Sessions & Cookies/`
 
 Folder for Sessions & Cookies. Holds the notes of this topic.
 
@@ -1135,7 +1139,7 @@ Folder for Sessions & Cookies. Holds the notes of this topic.
 |---|---|---|
 | `0.21 Sessions & Cookies.gdoc` | Note: Sessions & Cookies | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.22 File Uploads & Storage/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.22 File Uploads & Storage/`
 
 Folder for File Uploads & Storage. Holds the notes of this topic.
 
@@ -1143,7 +1147,7 @@ Folder for File Uploads & Storage. Holds the notes of this topic.
 |---|---|---|
 | `0.22 File Uploads & Storage.gdoc` | Note: File Uploads & Storage | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.23 Task Scheduling (Cron-style)/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.23 Task Scheduling (Cron-style)/`
 
 Folder for Task Scheduling (Cron-style). Holds the notes of this topic.
 
@@ -1151,7 +1155,7 @@ Folder for Task Scheduling (Cron-style). Holds the notes of this topic.
 |---|---|---|
 | `0.23 Task Scheduling (Cron-style).gdoc` | Note: Task Scheduling (Cron-style) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.24 Events & Listeners/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.24 Events & Listeners/`
 
 Folder for Events & Listeners. Holds the notes of this topic.
 
@@ -1159,7 +1163,7 @@ Folder for Events & Listeners. Holds the notes of this topic.
 |---|---|---|
 | `0.24 Events & Listeners.gdoc` | Note: Events & Listeners | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.25 Email & Notifications/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.25 Email & Notifications/`
 
 Folder for Email & Notifications. Holds the notes of this topic.
 
@@ -1167,7 +1171,7 @@ Folder for Email & Notifications. Holds the notes of this topic.
 |---|---|---|
 | `0.25 Email & Notifications.gdoc` | Note: Email & Notifications | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.26 API Documentation (OpenAPI   Swagger)/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.26 API Documentation (OpenAPI   Swagger)/`
 
 Folder for API Documentation (OpenAPI   Swagger). Holds the notes of this topic.
 
@@ -1175,7 +1179,7 @@ Folder for API Documentation (OpenAPI   Swagger). Holds the notes of this topic.
 |---|---|---|
 | `0.26 API Documentation (OpenAPI   Swagger).gdoc` | Note: API Documentation (OpenAPI   Swagger) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.27 Pagination, Filtering & Sorting/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.27 Pagination, Filtering & Sorting/`
 
 Folder for Pagination, Filtering & Sorting. Holds the notes of this topic.
 
@@ -1183,7 +1187,7 @@ Folder for Pagination, Filtering & Sorting. Holds the notes of this topic.
 |---|---|---|
 | `0.27 Pagination, Filtering & Sorting.gdoc` | Note: Pagination, Filtering & Sorting | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.28 Internationalization (i18n)/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.28 Internationalization (i18n)/`
 
 Folder for Internationalization (i18n). Holds the notes of this topic.
 
@@ -1191,7 +1195,7 @@ Folder for Internationalization (i18n). Holds the notes of this topic.
 |---|---|---|
 | `0.28 Internationalization (i18n).gdoc` | Note: Internationalization (i18n) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.29 GraphQL Support/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.29 GraphQL Support/`
 
 Folder for GraphQL Support. Holds the notes of this topic.
 
@@ -1199,7 +1203,7 @@ Folder for GraphQL Support. Holds the notes of this topic.
 |---|---|---|
 | `0.29 GraphQL Support.gdoc` | Note: GraphQL Support | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.3 Application Starter Kits/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.3 Application Starter Kits/`
 
 Folder for Application Starter Kits. Holds the notes of this topic.
 
@@ -1207,7 +1211,7 @@ Folder for Application Starter Kits. Holds the notes of this topic.
 |---|---|---|
 | `0.3 Application Starter Kits.gdoc` | Note: Application Starter Kits | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.30 Admin Panels/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.30 Admin Panels/`
 
 Folder for Admin Panels. Holds the notes of this topic.
 
@@ -1215,7 +1219,7 @@ Folder for Admin Panels. Holds the notes of this topic.
 |---|---|---|
 | `0.30 Admin Panels.gdoc` | Note: Admin Panels | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.31 Frontend Assets & Bundling/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.31 Frontend Assets & Bundling/`
 
 Folder for Frontend Assets & Bundling. Holds the notes of this topic.
 
@@ -1223,7 +1227,7 @@ Folder for Frontend Assets & Bundling. Holds the notes of this topic.
 |---|---|---|
 | `0.31 Frontend Assets & Bundling.gdoc` | Note: Frontend Assets & Bundling | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.32 Search/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.32 Search/`
 
 Folder for Search. Holds the notes of this topic.
 
@@ -1231,7 +1235,7 @@ Folder for Search. Holds the notes of this topic.
 |---|---|---|
 | `0.32 Search.gdoc` | Note: Search | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.33 API Versioning & Health Checks/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.33 API Versioning & Health Checks/`
 
 Folder for API Versioning & Health Checks. Holds the notes of this topic.
 
@@ -1239,7 +1243,7 @@ Folder for API Versioning & Health Checks. Holds the notes of this topic.
 |---|---|---|
 | `0.33 API Versioning & Health Checks.gdoc` | Note: API Versioning & Health Checks | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.34 Microservices & Messaging (gRPC, Kafka, RabbitMQ)/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.34 Microservices & Messaging (gRPC, Kafka, RabbitMQ)/`
 
 Folder for Microservices & Messaging (gRPC, Kafka, RabbitMQ). Holds the notes of this topic.
 
@@ -1247,7 +1251,7 @@ Folder for Microservices & Messaging (gRPC, Kafka, RabbitMQ). Holds the notes of
 |---|---|---|
 | `0.34 Microservices & Messaging (gRPC, Kafka, RabbitMQ).gdoc` | Note: Microservices & Messaging (gRPC, Kafka, RabbitMQ) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.35 ORM Extras (Relationships, Query Builders, Factories, Soft Deletes)/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.35 ORM Extras (Relationships, Query Builders, Factories, Soft Deletes)/`
 
 Folder for ORM Extras (Relationships, Query Builders, Factories, Soft Deletes). Holds the notes of this topic.
 
@@ -1255,7 +1259,7 @@ Folder for ORM Extras (Relationships, Query Builders, Factories, Soft Deletes). 
 |---|---|---|
 | `0.35 ORM Extras (Relationships, Query Builders, Factories, Soft Deletes).gdoc` | Note: ORM Extras (Relationships, Query Builders, Factories, Soft Deletes) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.4 Template Engines/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.4 Template Engines/`
 
 Folder for Template Engines. Holds the notes of this topic.
 
@@ -1263,7 +1267,7 @@ Folder for Template Engines. Holds the notes of this topic.
 |---|---|---|
 | `0.4 Template Engines.gdoc` | 0.4 Template Engines: the method or comparison used for case studies | Start any new case study from it |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.5 Framework Architecture Deep Dive (MVC MVT)/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.5 Framework Architecture Deep Dive (MVC MVT)/`
 
 Folder for Framework Architecture Deep Dive (MVC MVT). Holds the notes of this topic.
 
@@ -1271,7 +1275,7 @@ Folder for Framework Architecture Deep Dive (MVC MVT). Holds the notes of this t
 |---|---|---|
 | `0.5 Framework Architecture Deep Dive (MVC MVT).gdoc` | Note: Framework Architecture Deep Dive (MVC MVT) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.6 Request-Response Lifecycle & APIs/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.6 Request-Response Lifecycle & APIs/`
 
 Folder for Request-Response Lifecycle & APIs. Holds the notes of this topic.
 
@@ -1279,7 +1283,7 @@ Folder for Request-Response Lifecycle & APIs. Holds the notes of this topic.
 |---|---|---|
 | `0.6 Request-Response Lifecycle & APIs.gdoc` | Note: Request-Response Lifecycle & APIs | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.7 Environment Variables/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.7 Environment Variables/`
 
 Folder for Environment Variables. Holds the notes of this topic.
 
@@ -1287,7 +1291,7 @@ Folder for Environment Variables. Holds the notes of this topic.
 |---|---|---|
 | `0.7 Environment Variables.gdoc` | Note: Environment Variables | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.8 CLI Tools & Local Servers/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.8 CLI Tools & Local Servers/`
 
 Folder for CLI Tools & Local Servers. Holds the notes of this topic.
 
@@ -1295,7 +1299,7 @@ Folder for CLI Tools & Local Servers. Holds the notes of this topic.
 |---|---|---|
 | `0.8 CLI Tools & Local Servers.gdoc` | Note: CLI Tools & Local Servers | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/0.9 ORM   Database Layer/`
+## `The Notebook/2. Development/1. Fundamentals/Application Frameworks/0.9 ORM   Database Layer/`
 
 Folder for ORM   Database Layer. Holds the notes of this topic.
 
@@ -1303,11 +1307,11 @@ Folder for ORM   Database Layer. Holds the notes of this topic.
 |---|---|---|
 | `0.9 ORM   Database Layer.gdoc` | Note: ORM   Database Layer | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Execution Patterns/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Execution Patterns/`
 
 Folder for Backend Execution Patterns. Holds the notes of this topic.
 
-## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.1 Processes, Threads & CPU Time Competition (Kernel Scheduling)/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Execution Patterns/0.1 Processes, Threads & CPU Time Competition (Kernel Scheduling)/`
 
 Folder for Processes, Threads & CPU Time Competition (Kernel Scheduling). Holds the notes of this topic.
 
@@ -1316,7 +1320,7 @@ Folder for Processes, Threads & CPU Time Competition (Kernel Scheduling). Holds 
 | `0.1 Processes, Threads & CPU Time Competition (Kernel Scheduling) — Master Storyboard.gslides` | Slide deck: Processes, Threads & CPU Time Competition (Kernel Scheduling) — Master Storyboard | Revise one section |
 | `0.1 Processes, Threads & CPU Time Competition (Kernel Scheduling).gdoc` | Note: Processes, Threads & CPU Time Competition (Kernel Scheduling) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.10 Backend Idempotency (Retries, Keys & Safe Execution)/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Execution Patterns/0.10 Backend Idempotency (Retries, Keys & Safe Execution)/`
 
 Folder for Backend Idempotency (Retries, Keys & Safe Execution). Holds the notes of this topic.
 
@@ -1325,7 +1329,7 @@ Folder for Backend Idempotency (Retries, Keys & Safe Execution). Holds the notes
 | `0.10 Backend Idempotency (Retries, Keys & Safe Execution) — Master Storyboard.gslides` | Slide deck: Backend Idempotency (Retries, Keys & Safe Execution) — Master Storyboard | Revise one section |
 | `0.10 Backend Idempotency (Retries, Keys & Safe Execution).gdoc` | Note: Backend Idempotency (Retries, Keys & Safe Execution) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.11 Nagle's Algorithm & TCP_NODELAY (Small-Packet Latency)/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Execution Patterns/0.11 Nagle's Algorithm & TCP_NODELAY (Small-Packet Latency)/`
 
 Folder for Nagle's Algorithm & TCP_NODELAY (Small-Packet Latency). Holds the notes of this topic.
 
@@ -1334,7 +1338,7 @@ Folder for Nagle's Algorithm & TCP_NODELAY (Small-Packet Latency). Holds the not
 | `0.11 Nagle's Algorithm & TCP_NODELAY (Small-Packet Latency) — Master Storyboard.gslides` | Slide deck: Nagle's Algorithm & TCP_NODELAY (Small-Packet Latency) — Master Storyboard | Revise one section |
 | `0.11 Nagle's Algorithm & TCP_NODELAY (Small-Packet Latency).gdoc` | Note: Nagle's Algorithm & TCP_NODELAY (Small-Packet Latency) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.12 When to Use Threads (Processes vs. Threads vs. Async I-O)/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Execution Patterns/0.12 When to Use Threads (Processes vs. Threads vs. Async I-O)/`
 
 Folder for When to Use Threads (Processes vs. Threads vs. Async I-O). Holds the notes of this topic.
 
@@ -1343,11 +1347,11 @@ Folder for When to Use Threads (Processes vs. Threads vs. Async I-O). Holds the 
 | `0.12 When to Use Threads (Processes vs. Threads vs. Async I-O) — Master Storyboard.gslides` | Slide deck: When to Use Threads (Processes vs. Threads vs. Async I-O) — Master Storyboard | Revise one section |
 | `0.12 When to Use Threads (Processes vs. Threads vs. Async I-O).gdoc` | Note: When to Use Threads (Processes vs. Threads vs. Async I-O) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.2 How the Backend Accepts Connections (SYN Queue & Accept Queue)/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Execution Patterns/0.2 How the Backend Accepts Connections (SYN Queue & Accept Queue)/`
 
 Folder for How the Backend Accepts Connections (SYN Queue & Accept Queue). Holds the notes of this topic.
 
-## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.2 How the Backend Accepts Connections (SYN Queue & Accept Queue) (1)/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Execution Patterns/0.2 How the Backend Accepts Connections (SYN Queue & Accept Queue) (1)/`
 
 Folder for How the Backend Accepts Connections (SYN Queue & Accept Queue) (1). Holds the notes of this topic.
 
@@ -1356,7 +1360,7 @@ Folder for How the Backend Accepts Connections (SYN Queue & Accept Queue) (1). H
 | `0.2 How the Backend Accepts Connections (SYN Queue & Accept Queue) — Master Storyboard.gslides` | Slide deck: How the Backend Accepts Connections (SYN Queue & Accept Queue) — Master Storyboard | Revise one section |
 | `0.2 How the Backend Accepts Connections (SYN Queue & Accept Queue).gdoc` | Note: How the Backend Accepts Connections (SYN Queue & Accept Queue) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.3 Reading & Sending Socket Data (Kernel Receive & Send Buffers)/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Execution Patterns/0.3 Reading & Sending Socket Data (Kernel Receive & Send Buffers)/`
 
 Folder for Reading & Sending Socket Data (Kernel Receive & Send Buffers). Holds the notes of this topic.
 
@@ -1365,7 +1369,7 @@ Folder for Reading & Sending Socket Data (Kernel Receive & Send Buffers). Holds 
 | `0.3 Reading & Sending Socket Data (Kernel Receive & Send Buffers) — Master Storyboard.gslides` | Slide deck: Reading & Sending Socket Data (Kernel Receive & Send Buffers) — Master Storyboard | Revise one section |
 | `0.3 Reading & Sending Socket Data (Kernel Receive & Send Buffers).gdoc` | Note: Reading & Sending Socket Data (Kernel Receive & Send Buffers) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.4 The Listener, Acceptor & Reader Architecture/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Execution Patterns/0.4 The Listener, Acceptor & Reader Architecture/`
 
 Folder for The Listener, Acceptor & Reader Architecture. Holds the notes of this topic.
 
@@ -1374,7 +1378,7 @@ Folder for The Listener, Acceptor & Reader Architecture. Holds the notes of this
 | `0.4 The Listener, Acceptor & Reader Architecture — Master Storyboard.gslides` | Slide deck: The Listener, Acceptor & Reader Architecture — Master Storyboard | Revise one section |
 | `0.4 The Listener, Acceptor & Reader Architecture.gdoc` | Note: The Listener, Acceptor & Reader Architecture | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.5 Single Listener, Acceptor & Reader Thread Pattern/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Execution Patterns/0.5 Single Listener, Acceptor & Reader Thread Pattern/`
 
 Folder for Single Listener, Acceptor & Reader Thread Pattern. Holds the notes of this topic.
 
@@ -1383,7 +1387,7 @@ Folder for Single Listener, Acceptor & Reader Thread Pattern. Holds the notes of
 | `0.5 Single Listener, Acceptor & Reader Thread Pattern — Master Storyboard.gslides` | Slide deck: Single Listener, Acceptor & Reader Thread Pattern — Master Storyboard | Revise one section |
 | `0.5 Single Listener, Acceptor & Reader Thread Pattern.gdoc` | Note: Single Listener, Acceptor & Reader Thread Pattern | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.6 Single Listener, Acceptor & Multiple Readers Thread Pattern/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Execution Patterns/0.6 Single Listener, Acceptor & Multiple Readers Thread Pattern/`
 
 Folder for Single Listener, Acceptor & Multiple Readers Thread Pattern. Holds the notes of this topic.
 
@@ -1392,7 +1396,7 @@ Folder for Single Listener, Acceptor & Multiple Readers Thread Pattern. Holds th
 | `0.6 Single Listener, Acceptor & Multiple Readers Thread Pattern — Master Storyboard.gslides` | Slide deck: Single Listener, Acceptor & Multiple Readers Thread Pattern — Master Storyboard | Revise one section |
 | `0.6 Single Listener, Acceptor & Multiple Readers Thread Pattern.gdoc` | Note: Single Listener, Acceptor & Multiple Readers Thread Pattern | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.7 Single Listener, Acceptor, Reader with Message Load Balancing/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Execution Patterns/0.7 Single Listener, Acceptor, Reader with Message Load Balancing/`
 
 Folder for Single Listener, Acceptor, Reader with Message Load Balancing. Holds the notes of this topic.
 
@@ -1401,7 +1405,7 @@ Folder for Single Listener, Acceptor, Reader with Message Load Balancing. Holds 
 | `0.7 Single Listener, Acceptor, Reader with Message Load Balancing — Master Storyboard.gslides` | Slide deck: Single Listener, Acceptor, Reader with Message Load Balancing — Master Storyboard | Revise one section |
 | `0.7 Single Listener, Acceptor, Reader with Message Load Balancing.gdoc` | Note: Single Listener, Acceptor, Reader with Message Load Balancing | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.8 Multiple Acceptor Threads on a Single Socket Pattern/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Execution Patterns/0.8 Multiple Acceptor Threads on a Single Socket Pattern/`
 
 Folder for Multiple Acceptor Threads on a Single Socket Pattern. Holds the notes of this topic.
 
@@ -1410,7 +1414,7 @@ Folder for Multiple Acceptor Threads on a Single Socket Pattern. Holds the notes
 | `0.8 Multiple Acceptor Threads on a Single Socket Pattern — Master Storyboard.gslides` | Slide deck: Multiple Acceptor Threads on a Single Socket Pattern — Master Storyboard | Revise one section |
 | `0.8 Multiple Acceptor Threads on a Single Socket Pattern.gdoc` | Note: Multiple Acceptor Threads on a Single Socket Pattern | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.9 Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT)/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Execution Patterns/0.9 Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT)/`
 
 Folder for Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT). Holds the notes of this topic.
 
@@ -1419,11 +1423,11 @@ Folder for Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUS
 | `0.9 Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT) — Master Storyboard.gslides` | Slide deck: Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT) — Master Storyboard | Revise one section |
 | `0.9 Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT).gdoc` | Note: Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Protocols/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Protocols/`
 
 Folder for Backend Protocols. Holds the notes of this topic.
 
-## `The Notebook/1. Fundamentals/Backend Protocols/0.1 Protocol Properties (Format, State, Duplex, Framing & Encoding)/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Protocols/0.1 Protocol Properties (Format, State, Duplex, Framing & Encoding)/`
 
 Folder for Protocol Properties (Format, State, Duplex, Framing & Encoding). Holds the notes of this topic.
 
@@ -1432,7 +1436,7 @@ Folder for Protocol Properties (Format, State, Duplex, Framing & Encoding). Hold
 | `0.1 Protocol Properties (Format, State, Duplex, Framing & Encoding) — Master Storyboard.gslides` | Slide deck: Protocol Properties (Format, State, Duplex, Framing & Encoding) — Master Storyboard | Revise one section |
 | `0.1 Protocol Properties (Format, State, Duplex, Framing & Encoding).gdoc` | Note: Protocol Properties (Format, State, Duplex, Framing & Encoding) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Protocols/0.10 HTTP-2 (Binary Framing, Streams, Multiplexing & HPACK)/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Protocols/0.10 HTTP-2 (Binary Framing, Streams, Multiplexing & HPACK)/`
 
 Folder for HTTP-2 (Binary Framing, Streams, Multiplexing & HPACK). Holds the notes of this topic.
 
@@ -1441,7 +1445,7 @@ Folder for HTTP-2 (Binary Framing, Streams, Multiplexing & HPACK). Holds the not
 | `0.10 HTTP-2 (Binary Framing, Streams, Multiplexing & HPACK) — Master Storyboard.gslides` | Slide deck: HTTP-2 (Binary Framing, Streams, Multiplexing & HPACK) — Master Storyboard | Revise one section |
 | `0.10 HTTP-2 (Binary Framing, Streams, Multiplexing & HPACK).gdoc` | Note: HTTP-2 (Binary Framing, Streams, Multiplexing & HPACK) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Protocols/0.11 HTTP-3 (QUIC over UDP, 0-RTT & Stream Independence)/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Protocols/0.11 HTTP-3 (QUIC over UDP, 0-RTT & Stream Independence)/`
 
 Folder for HTTP-3 (QUIC over UDP, 0-RTT & Stream Independence). Holds the notes of this topic.
 
@@ -1450,7 +1454,7 @@ Folder for HTTP-3 (QUIC over UDP, 0-RTT & Stream Independence). Holds the notes 
 | `0.11 HTTP-3 (QUIC over UDP, 0-RTT & Stream Independence) — Master Storyboard.gslides` | Slide deck: HTTP-3 (QUIC over UDP, 0-RTT & Stream Independence) — Master Storyboard | Revise one section |
 | `0.11 HTTP-3 (QUIC over UDP, 0-RTT & Stream Independence).gdoc` | Note: HTTP-3 (QUIC over UDP, 0-RTT & Stream Independence) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Protocols/0.12 gRPC (HTTP-2 + Protobuf, RPC Modes & Deadlines)/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Protocols/0.12 gRPC (HTTP-2 + Protobuf, RPC Modes & Deadlines)/`
 
 Folder for gRPC (HTTP-2 + Protobuf, RPC Modes & Deadlines). Holds the notes of this topic.
 
@@ -1459,7 +1463,7 @@ Folder for gRPC (HTTP-2 + Protobuf, RPC Modes & Deadlines). Holds the notes of t
 | `0.12 gRPC (HTTP-2 + Protobuf, RPC Modes & Deadlines) — Master Storyboard.gslides` | Slide deck: gRPC (HTTP-2 + Protobuf, RPC Modes & Deadlines) — Master Storyboard | Revise one section |
 | `0.12 gRPC (HTTP-2 + Protobuf, RPC Modes & Deadlines).gdoc` | Note: gRPC (HTTP-2 + Protobuf, RPC Modes & Deadlines) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Protocols/0.13 WebRTC (Peer-to-Peer, STUN, TURN, ICE & SDP)/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Protocols/0.13 WebRTC (Peer-to-Peer, STUN, TURN, ICE & SDP)/`
 
 Folder for WebRTC (Peer-to-Peer, STUN, TURN, ICE & SDP). Holds the notes of this topic.
 
@@ -1468,7 +1472,7 @@ Folder for WebRTC (Peer-to-Peer, STUN, TURN, ICE & SDP). Holds the notes of this
 | `0.13 WebRTC (Peer-to-Peer, STUN, TURN, ICE & SDP) — Master Storyboard.gslides` | Slide deck: WebRTC (Peer-to-Peer, STUN, TURN, ICE & SDP) — Master Storyboard | Revise one section |
 | `0.13 WebRTC (Peer-to-Peer, STUN, TURN, ICE & SDP).gdoc` | Note: WebRTC (Peer-to-Peer, STUN, TURN, ICE & SDP) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Protocols/0.2 OSI Model (Backend Engineer's View of the 7 Layers)/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Protocols/0.2 OSI Model (Backend Engineer's View of the 7 Layers)/`
 
 Folder for OSI Model (Backend Engineer's View of the 7 Layers). Holds the notes of this topic.
 
@@ -1477,7 +1481,7 @@ Folder for OSI Model (Backend Engineer's View of the 7 Layers). Holds the notes 
 | `0.2 OSI Model (Backend Engineer's View of the 7 Layers) — Master Storyboard.gslides` | Slide deck: OSI Model (Backend Engineer's View of the 7 Layers) — Master Storyboard | Revise one section |
 | `0.2 OSI Model (Backend Engineer's View of the 7 Layers).gdoc` | Note: OSI Model (Backend Engineer's View of the 7 Layers) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Protocols/0.3 Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation)/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Protocols/0.3 Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation)/`
 
 Folder for Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation). Holds the notes of this topic.
 
@@ -1486,7 +1490,7 @@ Folder for Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation). Hold
 | `0.3 Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation) — Master Storyboard.gslides` | Slide deck: Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation) — Master Storyboard | Revise one section |
 | `0.3 Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation).gdoc` | Note: Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Protocols/0.4 UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases)/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Protocols/0.4 UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases)/`
 
 Folder for UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases). Holds the notes of this topic.
 
@@ -1495,7 +1499,7 @@ Folder for UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases). Ho
 | `0.4 UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases) — Master Storyboard.gslides` | Slide deck: UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases) — Master Storyboard | Revise one section |
 | `0.4 UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases).gdoc` | Note: UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Protocols/0.5 TCP (3-Way Handshake, Segments, Flow & Congestion Control)/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Protocols/0.5 TCP (3-Way Handshake, Segments, Flow & Congestion Control)/`
 
 Folder for TCP (3-Way Handshake, Segments, Flow & Congestion Control). Holds the notes of this topic.
 
@@ -1504,7 +1508,7 @@ Folder for TCP (3-Way Handshake, Segments, Flow & Congestion Control). Holds the
 | `0.5 TCP (3-Way Handshake, Segments, Flow & Congestion Control) — Master Storyboard.gslides` | Slide deck: TCP (3-Way Handshake, Segments, Flow & Congestion Control) — Master Storyboard | Revise one section |
 | `0.5 TCP (3-Way Handshake, Segments, Flow & Congestion Control).gdoc` | Note: TCP (3-Way Handshake, Segments, Flow & Congestion Control) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Protocols/0.6 TLS (Transport Layer Security — Handshake, Keys & 0-RTT)/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Protocols/0.6 TLS (Transport Layer Security — Handshake, Keys & 0-RTT)/`
 
 Folder for TLS (Transport Layer Security — Handshake, Keys & 0-RTT). Holds the notes of this topic.
 
@@ -1513,7 +1517,7 @@ Folder for TLS (Transport Layer Security — Handshake, Keys & 0-RTT). Holds the
 | `0.6 TLS (Transport Layer Security — Handshake, Keys & 0-RTT) — Master Storyboard.gslides` | Slide deck: TLS (Transport Layer Security — Handshake, Keys & 0-RTT) — Master Storyboard | Revise one section |
 | `0.6 TLS (Transport Layer Security — Handshake, Keys & 0-RTT).gdoc` | Note: TLS (Transport Layer Security — Handshake, Keys & 0-RTT) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Protocols/0.7 HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking)/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Protocols/0.7 HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking)/`
 
 Folder for HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking). Holds the notes of this topic.
 
@@ -1522,11 +1526,11 @@ Folder for HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking). H
 | `0.7 HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking) — Master Storyboard.gslides` | Slide deck: HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking) — Master Storyboard | Revise one section |
 | `0.7 HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking).gdoc` | Note: HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Protocols/0.8 HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS)/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Protocols/0.8 HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS)/`
 
 Folder for HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS). Holds the notes of this topic.
 
-## `The Notebook/1. Fundamentals/Backend Protocols/0.8 HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) (1)/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Protocols/0.8 HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) (1)/`
 
 Folder for HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) (1). Holds the notes of this topic.
 
@@ -1535,7 +1539,7 @@ Folder for HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) (1)
 | `0.8 HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) — Master Storyboard.gslides` | Slide deck: HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) — Master Storyboard | Revise one section |
 | `0.8 HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS).gdoc` | Note: HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Protocols/0.9 WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging)/`
+## `The Notebook/2. Development/1. Fundamentals/Backend Protocols/0.9 WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging)/`
 
 Folder for WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging). Holds the notes of this topic.
 
@@ -1544,11 +1548,7 @@ Folder for WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging). Holds the 
 | `0.9 WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) — Master Storyboard.gslides` | Slide deck: WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) — Master Storyboard | Revise one section |
 | `0.9 WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging).gdoc` | Note: WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) | Study this topic |
 
-## `The Notebook/2. Development/`
-
-Folder for Development. Holds the notes of this topic.
-
-## `The Notebook/2. HLD/`
+## `The Notebook/2. Development/2. HLD/`
 
 Folder for HLD. Holds the notes of this topic.
 
@@ -1566,7 +1566,7 @@ Folder for HLD. Holds the notes of this topic.
 | `2.8 Real-World HLD Case Studies.gdoc` | Note: Real-World HLD Case Studies | Study this topic |
 | `2.9 Modern Data, SaaS & AI Systems HLD.gdoc` | Note: Modern Data, SaaS & AI Systems HLD | Study this topic |
 
-## `The Notebook/3. Case Studies/`
+## `The Notebook/2. Development/3. Case Studies/`
 
 Folder for Case Studies. Holds the notes of this topic.
 
@@ -1574,11 +1574,11 @@ Folder for Case Studies. Holds the notes of this topic.
 |---|---|---|
 | `0.0 Case Studies - Overview.gdoc` | Overview of its folder | Read first, before the folder's notes |
 
-## `The Notebook/3. Case Studies/Case Studies/`
+## `The Notebook/2. Development/3. Case Studies/Case Studies/`
 
 Folder for Case Studies. Holds the notes of this topic.
 
-## `The Notebook/3. Case Studies/Case Studies/Case Study 1 - FoodTown/`
+## `The Notebook/2. Development/3. Case Studies/Case Studies/Case Study 1 - FoodTown/`
 
 Folder of the case study on FoodTown. Practise this system design question.
 
@@ -1600,7 +1600,7 @@ Folder of the case study on FoodTown. Practise this system design question.
 | `Step 8  Too Big for One Codebase, Containers, Kubernetes and Services.gdoc` | Note: Step 8  Too Big for One Codebase, Containers, Kubernetes and Services | Study this topic |
 | `Step 9  Heavy Content, Object Storage, CDN and Search.gdoc` | Note: Step 9  Heavy Content, Object Storage, CDN and Search | Study this topic |
 
-## `The Notebook/3. Case Studies/Case Studies/Case Study 2 - TinyLink/`
+## `The Notebook/2. Development/3. Case Studies/Case Studies/Case Study 2 - TinyLink/`
 
 Folder of the case study on TinyLink. Practise this system design question.
 
@@ -1614,7 +1614,7 @@ Folder of the case study on TinyLink. Practise this system design question.
 | `Case Study 2, Step 4  Counting Clicks.gdoc` | Case study note: Case Study 2, Step 4  Counting Clicks | Interview practice |
 | `Case Study 2, Step 5  Ship and Prove.gdoc` | Case study note: Case Study 2, Step 5  Ship and Prove | Interview practice |
 
-## `The Notebook/3. Case Studies/Case Studies/Case Study 3 - Social Feed/`
+## `The Notebook/2. Development/3. Case Studies/Case Studies/Case Study 3 - Social Feed/`
 
 Folder of the case study on Social Feed. Practise this system design question.
 
@@ -1631,7 +1631,7 @@ Folder of the case study on Social Feed. Practise this system design question.
 | `Case Study 3, Step 7  When It Fails. Lag, Retries, Lost Caches, and Deletes That Must Really Delete.gdoc` | Case study note: Case Study 3, Step 7  When It Fails. Lag, Retries, Lost Caches, and Deletes That Must Really Delete | Interview practice |
 | `Case Study 3, Step 8  Ship and Prove.gdoc` | Case study note: Case Study 3, Step 8  Ship and Prove | Interview practice |
 
-## `The Notebook/3. Case Studies/Case Studies/Case Study 4 - Chat and Messaging/`
+## `The Notebook/2. Development/3. Case Studies/Case Studies/Case Study 4 - Chat and Messaging/`
 
 Folder of the case study on Chat and Messaging. Practise this system design question.
 
@@ -1641,7 +1641,7 @@ Folder of the case study on Chat and Messaging. Practise this system design ques
 | `Case Study 4, Step 1  Polling.gdoc` | Case study note: Case Study 4, Step 1  Polling | Interview practice |
 | `Case Study 4, Step 2  Persistent Connections. WebSocket Gateways, Connection State and Routing a User to a Gateway.gdoc` | Case study note: Case Study 4, Step 2  Persistent Connections. WebSocket Gateways, Connection State and Routing a User to a Gateway | Interview practice |
 
-## `The Notebook/3. Case Studies/Case Studies/Case Study 5 - Rate Limiter/`
+## `The Notebook/2. Development/3. Case Studies/Case Studies/Case Study 5 - Rate Limiter/`
 
 Folder of the case study on Rate Limiter. Practise this system design question.
 
@@ -1649,7 +1649,7 @@ Folder of the case study on Rate Limiter. Practise this system design question.
 |---|---|---|
 | `Case Study 5 - Rate Limiter (1).gdoc` | Case study note: Rate Limiter (1) | Interview practice |
 
-## `The Notebook/3. Case Studies/Case Studies/Generic Template for System Design/`
+## `The Notebook/2. Development/3. Case Studies/Case Studies/Generic Template for System Design/`
 
 Folder for Generic Template for System Design. Holds the notes of this topic.
 
@@ -1658,19 +1658,19 @@ Folder for Generic Template for System Design. Holds the notes of this topic.
 | `Generic Template for System Design.gdoc` | Generic Template for System Design: the method or comparison used for case studies | Start any new case study from it |
 | `Template Comparison for System Design.gdoc` | Template Comparison for System Design: the method or comparison used for case studies | Start any new case study from it |
 
-## `The Notebook/3. Case Studies/Interview Questions/`
+## `The Notebook/2. Development/3. Case Studies/Interview Questions/`
 
 Folder for Interview Questions. Holds the notes of this topic.
 
-## `The Notebook/3. Case Studies/Shared/`
+## `The Notebook/2. Development/3. Case Studies/Shared/`
 
 Folder for Shared. Holds the notes of this topic.
 
-## `The Notebook/4. Real-World Projects/`
+## `The Notebook/2. Development/4. Real-World Projects/`
 
 Folder for Real-World Projects. Holds the notes of this topic.
 
-## `The Notebook/4. Real-World Projects/Project 1 - SquareHealth VMS/`
+## `The Notebook/2. Development/4. Real-World Projects/Project 1 - SquareHealth VMS/`
 
 Folder of the hands-on project SquareHealth VMS. Build it to practise the topic.
 
@@ -1681,7 +1681,7 @@ Folder of the hands-on project SquareHealth VMS. Build it to practise the topic.
 | `1.2 Project 1 - SquareHealth VMS  Architecture, Contracts and Database.gdoc` | Note: Project 1 - SquareHealth VMS  Architecture, Contracts and Database | Study this topic |
 | `1.3 Project 1 - SquareHealth VMS  Testing, Deployment and Findings.gdoc` | Note: Project 1 - SquareHealth VMS  Testing, Deployment and Findings | Study this topic |
 
-## `The Notebook/4. Real-World Projects/Project 2 - Publications, Videos and Courses/`
+## `The Notebook/2. Development/4. Real-World Projects/Project 2 - Publications, Videos and Courses/`
 
 Folder of the hands-on project Publications, Videos and Courses. Build it to practise the topic.
 
@@ -1694,7 +1694,7 @@ Folder of the hands-on project Publications, Videos and Courses. Build it to pra
 | `1.4 Project 2 on WordPress - Getting Started Checklist (what to settle before building).gdoc` | Note: Project 2 on WordPress - Getting Started Checklist (what to settle before building) | Study this topic |
 | `1.5 Project 2 on WordPress - Technology Stack and Plugins in Detail.gdoc` | Note: Project 2 on WordPress - Technology Stack and Plugins in Detail | Study this topic |
 
-## `The Notebook/5. skills Research/`
+## `The Notebook/2. Development/5. skills Research/`
 
 Folder for skills Research. Holds the notes of this topic.
 
@@ -1702,7 +1702,7 @@ Folder for skills Research. Holds the notes of this topic.
 |---|---|---|
 | `skills research.gdoc` | Note: skills research | Study this topic |
 
-## `The Notebook/Related Documents/`
+## `The Notebook/2. Development/Related Documents/`
 
 Folder for Related Documents. Holds the notes of this topic.
 
