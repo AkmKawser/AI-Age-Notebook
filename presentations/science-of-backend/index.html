@@ -126,55 +126,90 @@
   }
   .lens-pill.amber { background: var(--amber); }
 
-  /* LEVEL 1 — OSI MODEL */
-  .osi-layout { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; }
-  .osi-stack { display: flex; flex-direction: column; gap: 6px; justify-content: center; }
+  /* LEVEL 1 — OSI MODEL (REAL L7–L4 vs L3–L1 GROUPING) */
+  .osi-layout { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.58fr 1fr; gap: 14px; }
+  .osi-stack { display: flex; flex-direction: column; gap: 6px; justify-content: center; min-height: 0; }
+  .osi-group {
+    border-radius: 9px; padding: 6px 8px; display: flex; flex-direction: column; gap: 4px; flex: 4; min-height: 0;
+  }
+  .osi-group.top { border: 1.5px solid #93c5fd; background: #f8fbff; }
+  .osi-group.bot { border: 1.5px solid #cbd5e1; background: #f8fafc; flex: 3; }
+  .osi-group-lbl {
+    font-size: clamp(8.2px, 0.68vw, 10.2px); font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+    display: flex; justify-content: space-between; align-items: center; padding: 0 4px; color: var(--blue);
+  }
+  .osi-group.bot .osi-group-lbl { color: #475569; }
   .osi-band {
-    flex: 1; border: 1.5px solid #cbd5e1; border-left: 6px solid var(--purple); border-radius: 8px;
-    padding: 6px 14px; display: flex; align-items: center; justify-content: space-between;
-    background: #fff; gap: 10px;
+    flex: 1; border: 1.4px solid #cbd5e1; border-left: 6px solid var(--purple); border-radius: 7px;
+    padding: 4px 11px; display: flex; align-items: center; justify-content: space-between;
+    background: #fff; gap: 8px; min-height: 0;
   }
-  .osi-band.zoomable {
-    border: 2px solid var(--blue); border-left: 7px solid var(--blue); background: var(--blue-soft);
-    animation: pulseRing 2.6s ease-in-out infinite;
-  }
-  .osi-band.l4 { border-left-color: var(--teal); background: var(--teal-soft); }
+  .osi-band.l7 { border-left-color: var(--blue); background: #eff6ff; border-color: #93c5fd; }
+  .osi-band.l6 { border-left-color: var(--purple); background: #faf5ff; }
+  .osi-band.l5 { border-left-color: #0284c7; background: #f0f9ff; }
+  .osi-band.l4 { border-left-color: var(--teal); background: #ecfdf5; border-color: #6ee7b7; }
   .osi-band.bedrock { border-left-color: #64748b; background: #f1f5f9; }
-  .osi-band b { font-size: clamp(11px, 0.98vw, 15px); }
-  .osi-band span { font-size: clamp(9.5px, 0.8vw, 12.5px); color: var(--muted); }
-  .osi-band .badge { color: #ffffff !important; font-size: 10px; }
+  .osi-band b { font-size: clamp(10.5px, 0.9vw, 13.8px); }
+  .osi-band .sub { font-size: clamp(8.5px, 0.72vw, 11px); color: var(--muted); display: block; line-height: 1.22; }
+  .osi-band .mono {
+    font-family: Consolas, monospace; font-size: clamp(8px, 0.66vw, 10px); background: rgba(255,255,255,0.85);
+    border: 1px solid #cbd5e1; padding: 2px 6px; border-radius: 4px; color: #0f172a; white-space: nowrap;
+  }
+  .osi-band .badge { color: #ffffff !important; font-size: 9.5px; padding: 2px 8px; }
   .truth-box {
-    border: 1.5px solid #cbd5e1; border-radius: 10px; background: #f8fafc; padding: 16px 18px;
-    display: flex; flex-direction: column; justify-content: center; gap: 10px;
+    border: 1.5px solid #cbd5e1; border-radius: 10px; background: #f8fafc; padding: 13px 15px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
   }
   .truth-item {
     border-left: 4px solid var(--blue); padding: 6px 10px; background: #fff; border-radius: 5px;
-    font-size: clamp(10.5px, 0.85vw, 13px); line-height: 1.45;
+    font-size: clamp(9.5px, 0.78vw, 12px); line-height: 1.4;
   }
   .truth-item.amber { border-left-color: var(--amber); }
   .truth-item.teal { border-left-color: var(--teal); }
+  .truth-item.slate { border-left-color: #64748b; }
 
-  /* LEVEL 2 — 8 PATTERNS & PROTOCOLS */
-  .pat-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
+  /* LAYER DEEP DIVE VIEW */
+  .layer-grid {
+    flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px;
+  }
+  .layer-cell {
+    border: 1.4px solid #cbd5e1; border-top: 4px solid var(--blue); border-radius: 8px;
+    background: #fff; padding: 9px 11px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
+  }
+  .layer-cell h5 { font-size: clamp(10.5px, 0.9vw, 13.5px); color: var(--ink); }
+  .layer-cell p { font-size: clamp(9px, 0.76vw, 11.5px); color: #334155; line-height: 1.35; }
+  .layer-cell .ltag { font-family: Consolas, monospace; font-size: clamp(8.2px, 0.66vw, 10px); background: #f1f5f9; padding: 2px 6px; border-radius: 4px; display: inline-block; }
+  .bedrock-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .bedrock-card {
+    border: 1.5px solid #cbd5e1; border-top: 4px solid #475569; border-radius: 9px; background: #f8fafc;
+    padding: 14px 15px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .bedrock-card h4 { font-size: clamp(11.5px, 0.98vw, 15px); }
+  .bedrock-card p { font-size: clamp(10px, 0.82vw, 12.5px); color: #334155; line-height: 1.42; }
+
+  /* LEVEL 2 — 8 PATTERNS & FULL STACK */
+  .pat-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .pat-card {
     border: 1.5px solid #cbd5e1; border-top: 4px solid var(--blue); border-radius: 9px;
-    background: #fff; padding: 12px 13px; display: flex; flex-direction: column; justify-content: space-between;
+    background: #fff; padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between;
   }
   .pat-card.teal { border-top-color: var(--teal); }
   .pat-card.purple { border-top-color: var(--purple); }
   .pat-card.amber { border-top-color: var(--amber); }
-  .pat-card .pk { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: var(--blue); }
-  .pat-card h4 { font-size: clamp(12px, 1.05vw, 16px); margin: 4px 0; }
-  .pat-card .proto { font-family: Consolas, monospace; font-size: clamp(8.8px, 0.74vw, 11px); background: #f1f5f9; padding: 3px 6px; border-radius: 4px; color: #0f172a; }
-  .pat-card p { font-size: clamp(9.5px, 0.8vw, 12px); color: var(--muted); line-height: 1.38; margin: 6px 0; }
+  .pat-card .pk { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: var(--blue); }
+  .pat-card h4 { font-size: clamp(11.5px, 1vw, 15px); margin: 3px 0; }
+  .pat-card p { font-size: clamp(9px, 0.76vw, 11.5px); color: var(--muted); line-height: 1.32; margin: 3px 0 5px; }
+  .pat-layers { display: flex; flex-direction: column; gap: 2px; font-family: Consolas, monospace; font-size: clamp(7.8px, 0.64vw, 9.8px); }
+  .pat-layers div { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 3px; padding: 1.5px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pat-layers b { color: var(--blue); }
 
-  /* LEVEL 3 — PATTERN DEEP DIVE */
-  .node-chain { display: flex; align-items: center; justify-content: center; width: 100%; padding: 18px 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; }
+  /* LEVEL 3 — PATTERN DEEP DIVE + REAL 7-LAYER OSI TABLE */
+  .node-chain { display: flex; align-items: center; justify-content: center; width: 100%; padding: 12px 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; }
   .d-node {
-    flex: 1; border: 1.8px solid var(--blue); background: #fff; border-radius: 8px; padding: 12px 8px; text-align: center;
-    font-weight: 800; font-size: clamp(10.5px, 0.9vw, 14px);
+    flex: 1; border: 1.8px solid var(--blue); background: #fff; border-radius: 8px; padding: 10px 8px; text-align: center;
+    font-weight: 800; font-size: clamp(10px, 0.88vw, 13.5px);
   }
-  .d-node small { display: block; font-size: 0.75em; font-weight: 500; color: var(--muted); margin-top: 3px; }
+  .d-node small { display: block; font-size: 0.75em; font-weight: 500; color: var(--muted); margin-top: 2px; }
   .d-node.teal { border-color: var(--teal); background: var(--teal-soft); }
   .d-node.purple { border-color: var(--purple); background: var(--purple-soft); }
   .d-node.amber { border-color: var(--amber); background: var(--amber-soft); }
@@ -182,9 +217,23 @@
   .d-conn { width: 42px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; }
   .d-conn svg { width: 42px; height: 22px; overflow: visible; }
   .d-conn span { font-size: 8.5px; font-weight: 700; color: var(--muted); }
+  .osi-mini-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; width: 100%;
+  }
+  .osi-mini {
+    border: 1.3px solid #cbd5e1; border-top: 3.5px solid #64748b; border-radius: 6px; background: #f8fafc;
+    padding: 6px 7px; font-size: clamp(7.8px, 0.65vw, 10px); line-height: 1.28; cursor: pointer;
+    transition: transform 0.14s, border-color 0.14s;
+  }
+  .osi-mini:hover { transform: translateY(-2px); border-color: var(--blue); }
+  .osi-mini b { display: block; font-size: 1.05em; margin-bottom: 2px; }
+  .osi-mini.l7 { border-top-color: var(--blue); background: #eff6ff; }
+  .osi-mini.l6 { border-top-color: var(--purple); background: #faf5ff; }
+  .osi-mini.l5 { border-top-color: #0284c7; background: #f0f9ff; }
+  .osi-mini.l4 { border-top-color: var(--teal); background: #ecfdf5; }
   .wire-bar {
-    background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 7px; padding: 8px 14px;
-    font-family: Consolas, monospace; font-size: clamp(9.5px, 0.82vw, 12.5px);
+    background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 7px; padding: 7px 14px;
+    font-family: Consolas, monospace; font-size: clamp(9px, 0.78vw, 12px);
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
   .badge { font-weight: 800; font-size: 10px; padding: 3px 9px; border-radius: 99px; background: var(--blue); color: #fff; white-space: nowrap; }
@@ -237,7 +286,7 @@
 </div>
 
 <div class="bottombar">
-  <div id="bottomHint">Start with the <b>Basic Skeleton</b> → click <b>Zoom Into Arrow (OSI)</b> → click <b>L7</b> for <b>Protocols &amp; All 8 Patterns</b>!</div>
+  <div id="bottomHint">Click <b>Zoom Arrow (OSI)</b> → click <b>ANY layer (L7–L1)</b> to see its exact real protocols &amp; role across all 8 patterns!</div>
   <div style="color:#6ee7b7;font-weight:700;">Progressive Zoom · Zero Static Images</div>
 </div>
 
@@ -272,28 +321,154 @@ const INFO = {
 };
 
 const PATTERNS = [
-  { n: 1, name: "Request–Response", proto: "HTTP/1.1–3 · gRPC", col: "", desc: "1 request → wait → 1 reply on the same connection.", wire: "HTTP/gRPC (L7) → TLS (L6) → TCP/QUIC (L4) → IP (L3) → MAC (L2) → Wire (L1)",
+  { n: 1, name: "Request–Response", proto: "HTTP/1.1–3 · gRPC", col: "", desc: "1 request → wait → 1 reply on the same connection.",
+    osi: {
+      l7: "HTTP/1.1–3 · gRPC methods (GET/POST)",
+      l6: "TLS 1.3 · JSON / Protobuf · gzip",
+      l5: "Short req or HTTP Keep-Alive pool",
+      l4: "TCP (:443) or QUIC/UDP (HTTP/3)",
+      l3: "IPv4 / IPv6 routing",
+      l2: "Ethernet / Wi-Fi / MAC",
+      l1: "Fiber · Copper · Radio bits"
+    },
     nodes: [["Client","App","client",""],["DNS/LB","Route","lb",""],["API Server","Rules","ex_listen",""],["Cache/DB","Redis/PG","db","teal"]], edges: ["HTTP","TLS","SQL"] },
-  { n: 2, name: "Short / Long Polling", proto: "HTTP GET · ETag", col: "", desc: "Repeated GET timer OR 1 Hanging GET held until data changes.", wire: "HTTP GET (L7) → TLS (L6) → TCP Keep-Alive (L4) → IP → MAC → Wire",
+  { n: 2, name: "Short / Long Polling", proto: "HTTP GET · ETag", col: "", desc: "Repeated GET timer OR 1 Hanging GET held until data changes.",
+    osi: {
+      l7: "HTTP GET · ETag / 304 Not Modified",
+      l6: "TLS 1.3 · JSON payloads",
+      l5: "Keep-Alive reused; server holds GET",
+      l4: "TCP (:443) open during wait window",
+      l3: "IPv4 / IPv6 routing",
+      l2: "Ethernet / Wi-Fi / MAC",
+      l1: "Fiber · Copper · Radio bits"
+    },
     nodes: [["Client","2s Timer","client",""],["LB","Route","lb",""],["API Server","Holds GET","ex_epoll","amber"],["DB / State","Check","db","teal"]], edges: ["GET","Wait","Read"] },
-  { n: 3, name: "Server-Sent Events", proto: "text/event-stream", col: "teal", desc: "1 HTTP GET opens a continuous 1-way Server → Client push pipe.", wire: "text/event-stream (L7) → TLS (L6) → long-lived TCP (L4) → IP → MAC → Wire",
+  { n: 3, name: "Server-Sent Events", proto: "text/event-stream", col: "teal", desc: "1 HTTP GET opens a continuous 1-way Server → Client push pipe.",
+    osi: {
+      l7: "HTTP text/event-stream · Last-Event-ID",
+      l6: "TLS 1.3 · UTF-8 data: lines",
+      l5: "1 long-lived unidirectional stream",
+      l4: "Persistent TCP (:443) chunked frames",
+      l3: "IPv4 / IPv6 routing",
+      l2: "Ethernet / Wi-Fi / MAC",
+      l1: "Fiber · Copper · Radio bits"
+    },
     nodes: [["Browser","EventSource","client","teal"],["Proxy","No Buffer","gw","amber"],["Stream API","Write loop","ex_epoll",""],["Pub/Sub","Events","redis","purple"]], edges: ["1× GET","data →","push"] },
-  { n: 4, name: "Push & WebSockets", proto: "RFC 6455 (101 Up)", col: "teal", desc: "Stateful full-duplex 2-way pipe synced across nodes via Redis.", wire: "WS Frames (L7) → TLS (L6) → stateful TCP (L4) → IP → MAC → Wire",
+  { n: 4, name: "Push & WebSockets", proto: "RFC 6455 (101 Up)", col: "teal", desc: "Stateful full-duplex 2-way pipe synced across nodes via Redis.",
+    osi: {
+      l7: "RFC 6455 101 Upgrade · WS frames",
+      l6: "TLS 1.3 (wss://) · JSON / binary",
+      l5: "Stateful 2-way socket pinned to node",
+      l4: "Long-lived TCP (:443) + TCP_NODELAY",
+      l3: "IPv4 / IPv6 routing",
+      l2: "Ethernet / Wi-Fi / MAC",
+      l1: "Fiber · Copper · Radio bits"
+    },
     nodes: [["Client A","Chat/Game","client","teal"],["LB","Sticky","lb",""],["WS Node","epoll RAM","ex_epoll",""],["Redis Bus","Sync","redis","purple"],["Client B","Node 2","client","teal"]], edges: ["WS ⇄","101","Sync","WS ⇄"] },
-  { n: 5, name: "Webhooks (Reverse)", proto: "HTTPS POST + HMAC", col: "amber", desc: "External provider calls YOUR endpoint directly; verify HMAC & ack fast.", wire: "HTTPS POST + HMAC (L7) → TLS (L6) → TCP (L4) → IP → MAC → Wire",
+  { n: 5, name: "Webhooks (Reverse)", proto: "HTTPS POST + HMAC", col: "amber", desc: "External provider calls YOUR endpoint directly; verify HMAC & ack fast.",
+    osi: {
+      l7: "HTTPS POST · return 200 OK fast",
+      l6: "TLS 1.3 + HMAC-SHA256 signature",
+      l5: "Stateless one-shot callback per event",
+      l4: "TCP (:443) new/pooled outbound call",
+      l3: "IPv4 / IPv6 routing",
+      l2: "Ethernet / Wi-Fi / MAC",
+      l1: "Fiber · Copper · Radio bits"
+    },
     nodes: [["Provider","Stripe","cdn","amber"],["LB","HTTPS","lb",""],["/webhooks","200 Fast","ex_listen",""],["HMAC/DB","Dedup","gw","red"],["Queue","Async","queue","purple"]], edges: ["POST","TLS","Verify","Job"] },
-  { n: 6, name: "Task Queues (202)", proto: "AMQP · RESP · SQS", col: "purple", desc: "2 separate OSI trips: instant 202 reply + async workers + DLQ.", wire: "AMQP/RESP/SQS (L7) → TLS (L6) → TCP (L4) → IP → MAC → Wire [2 hops]",
+  { n: 6, name: "Task Queues (202)", proto: "AMQP · RESP · SQS", col: "purple", desc: "2 separate OSI trips: instant 202 reply + async workers + DLQ.",
+    osi: {
+      l7: "HTTP 202 + AMQP / RESP / SQS-HTTPS",
+      l6: "TLS 1.3 · JSON / serialized job msg",
+      l5: "Decoupled: 2 separate sessions/trips",
+      l4: "TCP (:443, :5672, :6379) pooled",
+      l3: "IPv4 / IPv6 routing",
+      l2: "Ethernet / Wi-Fi / MAC",
+      l1: "Fiber · Copper · Radio bits"
+    },
     nodes: [["Client","Slow Tap","client",""],["API (202)","~2 ms","ex_worker",""],["Queue","SQS/RMQ","queue","purple"],["Workers","W1..W3","ex_worker","teal"],["DLQ","Retries","gw","red"]], edges: ["POST","Enq","Pull","Fail"] },
-  { n: 7, name: "Pub/Sub & Kafka", proto: "Kafka Binary · MQTT", col: "purple", desc: "Append-only disk log; N groups read independently & replay offset 0.", wire: "Kafka Binary/MQTT (L7) → TLS (L6) → TCP (L4) → IP → MAC → Wire [1+N]",
+  { n: 7, name: "Pub/Sub & Kafka", proto: "Kafka Binary · MQTT", col: "purple", desc: "Append-only disk log; N groups read independently & replay offset 0.",
+    osi: {
+      l7: "Kafka Binary · MQTT · CDC (WAL)",
+      l6: "TLS 1.3 · Avro / Protobuf / snappy",
+      l5: "Consumer group offsets & heartbeats",
+      l4: "Persistent TCP (:9092, :1883) batch",
+      l3: "IPv4 / IPv6 routing",
+      l2: "Ethernet / Wi-Fi / MAC",
+      l1: "Fiber · Copper · Radio bits"
+    },
     nodes: [["Producer","API/CDC","ex_worker",""],["Kafka Log","off 0→1→2","queue","purple"],["Email","off=3","cdn","teal"],["Inventory","off=2","db","teal"],["Analytics","Replay 0","obs","amber"]], edges: ["Write","Pull","Pull","Replay"] },
-  { n: 8, name: "Cron / Batch / Stream", proto: "SQL · S3 · RPC", col: "amber", desc: "Zero user click! Clock or stream wakes Spark/Flink workers.", wire: "SQL/S3-HTTPS/RPC (L7) → TLS (L6) → TCP (L4) → IP → MAC → Wire",
+  { n: 8, name: "Cron / Batch / Stream", proto: "SQL · S3 · RPC", col: "amber", desc: "Zero user click! Clock or stream wakes Spark/Flink workers.",
+    osi: {
+      l7: "SQL · S3-HTTPS · internal RPC",
+      l6: "TLS 1.3 · Parquet / Arrow / gzip",
+      l5: "Scheduled job runs & checkpoints",
+      l4: "TCP (:5432, :443) high-throughput",
+      l3: "IPv4 / IPv6 routing",
+      l2: "Ethernet / Wi-Fi / MAC",
+      l1: "Fiber · Copper · Radio bits"
+    },
     nodes: [["Trigger","Cron/Stream","gw","amber"],["Compute","Spark/Flink","ex_worker",""],["DB / Logs","Raw","db","teal"],["Warehouse","S3/Parquet","replicas","purple"],["Alerts","Sink","obs","red"]], edges: ["Wake","Read","Write","Alert"] },
+];
+
+const LAYERS = [
+  { id: "l7", num: "L7", name: "Application Layer", cls: "l7", color: "#1d4ed8",
+    role: "Defines message meaning, endpoints, headers, and protocol commands (what the app is asking for).",
+    protos: "HTTP/1.1–3 · gRPC · WS · Kafka · MQTT · AMQP · RESP · SQL · DNS",
+    where: "Inside the wire stack — defines the rules of all 8 patterns.",
+    shared: false },
+  { id: "l6", num: "L6", name: "Presentation Layer", cls: "l6", color: "#6d28d9",
+    role: "Transforms bytes via encryption (TLS 1.3), compression (gzip/Brotli), and serialization (JSON/Protobuf/Avro).",
+    protos: "TLS 1.3 · JSON · Protobuf · Avro · Parquet · gzip/Brotli · HMAC",
+    where: "Inside the wire stack — secures & encodes every pattern's payload.",
+    shared: false },
+  { id: "l5", num: "L5", name: "Session Layer", cls: "l5", color: "#0284c7",
+    role: "Manages logical conversation lifetime: Keep-Alive reuse, sticky stateful pipes, offsets, and decoupled trips.",
+    protos: "HTTP Keep-Alive · WS/SSE socket state · AMQP channels · offsets",
+    where: "Often implemented inside L7/L4 libraries — controls connection lifespan.",
+    shared: false },
+  { id: "l4", num: "L4", name: "Transport Layer", cls: "l4", color: "#0f766e",
+    role: "Handles ports (:443, :5432, :6379, :9092), reliability, ordering, congestion control, and OS socket handoff.",
+    protos: "TCP · UDP · QUIC (HTTP/3) · TCP_NODELAY · Ports",
+    where: "EXACT boundary where packets leave OSI and enter Server Execution (OS socket)!",
+    shared: false },
+  { id: "l3", num: "L3", name: "Network Layer", cls: "bedrock", color: "#475569",
+    role: "Routes packets across separate networks worldwide using IP addresses. Blind to URLs, JSON, or pattern names.",
+    protos: "IPv4 · IPv6 · ICMP · BGP",
+    where: "Shared bedrock — IDENTICAL for all 8 communication patterns.",
+    shared: true,
+    cards: [
+      ["Hardware That Reads L3", "Routers & L3 switches inspect source/dest IP headers and forward packets hop-by-hop across ISPs worldwide."],
+      ["Why All 8 Patterns Share It", "Whether you send REST, WebSockets, or Kafka bytes, routers only see an IP packet envelope and route it identically."],
+      ["System Design Impact", "Anycast IP, VPC private subnets, NAT gateways, and Geo-DNS route traffic closer to the nearest region."]
+    ] },
+  { id: "l2", num: "L2", name: "Data Link Layer", cls: "bedrock", color: "#475569",
+    role: "Delivers frames hop-to-hop across the local link (laptop ↔ Wi-Fi router ↔ switch) using MAC addresses.",
+    protos: "Ethernet · Wi-Fi (802.11) · MAC · ARP · VLAN",
+    where: "Shared bedrock — IDENTICAL for all 8 communication patterns.",
+    shared: true,
+    cards: [
+      ["Hardware That Reads L2", "Network cards (NICs) and switches read 48-bit MAC addresses and rewrite L2 headers on every single network hop."],
+      ["Why All 8 Patterns Share It", "Ethernet/Wi-Fi only moves raw frames across one cable or radio hop; it has zero concept of HTTP, gRPC, or Kafka."],
+      ["System Design Impact", "MTU frame sizes (1500 bytes), jumbo frames in data centers, and VLAN isolation happen down here."]
+    ] },
+  { id: "l1", num: "L1", name: "Physical Layer", cls: "bedrock", color: "#475569",
+    role: "Converts every 0 and 1 into physical signals: laser light in fiber, electrical voltage in copper, or radio waves.",
+    protos: "Fiber Optics · Copper (Cat6) · Radio (5G / Wi-Fi)",
+    where: "Shared bedrock — IDENTICAL for all 8 communication patterns.",
+    shared: true,
+    cards: [
+      ["Physics Limit (Speed of Light)", "Even fiber cannot beat light speed (~200,000 km/s in glass). NYC ↔ London minimum RTT is ~56 ms physically."],
+      ["Why All 8 Patterns Share It", "Every protocol from HTTP/3 to Kafka eventually becomes photons, electrons, or radio waves on a real wire."],
+      ["System Design Impact", "This physical latency law is WHY we add CDN edges, multi-region replicas, and Redis caches!"]
+    ] },
 ];
 
 const arrow = (lbl, col="#1d4ed8", rev=false) => `<div class="d-conn"><span>${lbl}</span><svg viewBox="0 0 42 20"><line x1="2" y1="10" x2="36" y2="10" stroke="${col}" stroke-width="2" class="${rev?'flow-line-rev':'flow-line'}"/><polygon points="${rev?'7,5 0,10 7,15':'35,5 42,10 35,15'}" fill="${col}"/><circle r="3" fill="${col}"><animateMotion dur="1.1s" repeatCount="indefinite" path="${rev?'M37,10 L4,10':'M4,10 L37,10'}"/></circle></svg></div>`;
 
 let stack = ["home"];
 let activePat = 1;
+let activeLayer = "l7";
 
 function viewHome() {
   return `
@@ -415,38 +590,106 @@ function viewHome() {
 }
 
 function viewOSI() {
+  const top = LAYERS.filter(l => !l.shared);
+  const bot = LAYERS.filter(l => l.shared);
+  const renderBand = l => `
+    <div class="osi-band ${l.cls} clickable" onclick="openLayer('${l.id}')">
+      <div>
+        <b>${l.num} · ${l.name}</b>
+        <span class="sub">${l.role.split(".")[0]}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+        <span class="mono">${l.protos.split("·").slice(0,3).join("·").trim()}</span>
+        <span class="badge" style="background:${l.color};">Zoom ↗</span>
+      </div>
+    </div>`;
   return `
     <div class="v-head">
-      <div><div class="v-kicker">Level 1 · Zoomed Inside the Network Arrow</div><div class="v-title">The 7-Layer OSI Model — Click <b>L7</b> to Zoom Into Protocols &amp; Patterns!</div></div>
-      <button class="tb-btn" style="background:#0f172a;" onclick="go('exec')">⚙ See Server Execution →</button>
+      <div>
+        <div class="v-kicker">Level 1 · Every OSI Layer Has Its Own Real Protocols — Click ANY Layer (L7–L1)!</div>
+        <div class="v-title">The 7-Layer OSI Model — Exact Layer Ownership</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="tb-btn" style="background:#1d4ed8;" onclick="go('patterns')">All 8 Patterns (L7–L1) →</button>
+        <button class="tb-btn" style="background:#b45309;" onclick="go('exec')">⚙ Server Execution →</button>
+      </div>
     </div>
     <div class="v-rule"></div>
     <div class="osi-layout">
       <div class="osi-stack">
-        <div class="osi-band zoomable clickable" onclick="go('patterns')">
-          <div><b>L7 · Application</b> <span style="color:#1d4ed8;font-weight:800;">(🔍 CLICK TO ZOOM IN!)</span><br><span>Protocols (HTTP, gRPC, WS, Kafka, SQL) &amp; all 8 Comm. Patterns</span></div>
-          <span class="badge">ZOOM IN ↗</span>
+        <div class="osi-group top">
+          <div class="osi-group-lbl">
+            <span>L7–L4 · Layers Where the 8 Patterns &amp; Protocols Differ</span>
+            <span>Click any layer →</span>
+          </div>
+          ${top.map(renderBand).join("")}
         </div>
-        <div class="osi-band clickable" onclick="info('osi_l6')"><b>L6 · Presentation</b><span>TLS 1.3 encryption · JSON / Protobuf</span></div>
-        <div class="osi-band clickable" onclick="info('osi_l5')"><b>L5 · Session</b><span>Keep-Alive · logical socket state</span></div>
-        <div class="osi-band l4 clickable" onclick="info('osi_l4')"><b>L4 · Transport</b><span>TCP / UDP / QUIC · ports (:443, :5432)</span></div>
-        <div class="osi-band bedrock clickable" onclick="info('osi_low')"><b>L3 · Network</b><span>IPv4 / IPv6 routing (same for all 8)</span></div>
-        <div class="osi-band bedrock clickable" onclick="info('osi_low')"><b>L2 · Data Link</b><span>MAC · Ethernet · Wi-Fi (same for all 8)</span></div>
-        <div class="osi-band bedrock clickable" onclick="info('osi_low')"><b>L1 · Physical</b><span>Fiber · Copper · Radio bits (same for all 8)</span></div>
+        <div class="osi-group bot">
+          <div class="osi-group-lbl">
+            <span>L3–L1 · Shared Bedrock (Identical for All 8 Patterns)</span>
+            <span>Click any layer →</span>
+          </div>
+          ${bot.map(renderBand).join("")}
+        </div>
       </div>
       <div class="truth-box">
-        <h3 style="font-size:15px;">Exact Relationship (Zero Confusion!)</h3>
-        <div class="truth-item"><b>Protocols → INSIDE OSI!</b><br>HTTP/gRPC/WS/SQL live at <b>L7</b>, TLS at <b>L6</b>, TCP/QUIC at <b>L4</b>, IP at <b>L3</b>, MAC at <b>L2</b>, bits at <b>L1</b>.</div>
-        <div class="truth-item teal"><b>Comm. Patterns → SHAPE of L7–L4!</b><br>How protocols flow in time &amp; direction (1-way, 2-way, queue, fan-out). Click <b>L7</b> to zoom into all 8!</div>
-        <div class="truth-item amber"><b>Execution Patterns → NOT Inside OSI!</b><br>They sit <b>at the server door</b> where <b>L4</b> hands an OS socket into RAM/CPU (click <b>See Server Execution</b>!).</div>
+        <h3 style="font-size:14.5px;">Exact Real-World Mapping</h3>
+        <div class="truth-item"><b>Every Layer Has Real Protocols</b><br>Not just L7! TLS/JSON/Protobuf live at <b>L6</b>, Keep-Alive/socket state at <b>L5</b>, TCP/UDP/QUIC at <b>L4</b>, IP at <b>L3</b>, MAC/Ethernet/Wi-Fi at <b>L2</b>, bits at <b>L1</b>.</div>
+        <div class="truth-item teal"><b>8 Patterns Span L7 → L4</b><br>L7 defines the rules, L6 encrypts/encodes, L5 manages lifetime, and L4 picks TCP vs. QUIC/UDP &amp; ports.</div>
+        <div class="truth-item slate"><b>L3 → L1 Are Shared Bedrock</b><br>Routers (IP), switches (MAC), and cables/radio forward REST, WebSocket, and Kafka packets identically.</div>
+        <div class="truth-item amber"><b>Execution Sits Outside OSI</b><br>At <b>L4</b>, the OS hands the socket across the server door into RAM/CPU (click <b>Server Execution</b>).</div>
       </div>
     </div>`;
+}
+
+function viewLayerDetail(id) {
+  const l = LAYERS.find(x => x.id === id) || LAYERS[0];
+  const body = l.shared ? `
+    <div class="bedrock-cards">
+      ${l.cards.map(([t, p]) => `<div class="bedrock-card"><h4>${t}</h4><p>${p}</p></div>`).join("")}
+    </div>
+    <div class="wire-bar">
+      <span><b>Real Protocols at ${l.num}:</b> ${l.protos}</span>
+      <span class="badge" style="background:#475569;">SAME FOR ALL 8</span>
+    </div>` : `
+    <div class="layer-grid">
+      ${PATTERNS.map(p => `
+        <div class="layer-cell clickable" style="border-top-color:${l.color};" onclick="openPattern(${p.n})">
+          <div>
+            <div style="font-size:8.8px;font-weight:800;color:${l.color};text-transform:uppercase;">Pattern ${p.n} · Click Deep Dive ↗</div>
+            <h5>${p.name}</h5>
+          </div>
+          <p>${p.osi[l.id]}</p>
+        </div>`).join("")}
+    </div>
+    <div class="wire-bar">
+      <span><b>${l.num} Owns:</b> ${l.protos}</span>
+      <span class="badge" style="background:${l.color};">${l.num} ACROSS ALL 8</span>
+    </div>`;
+  return `
+    <div class="v-head">
+      <div>
+        <div class="v-kicker">Level 2 · Zoomed Into ${l.num} (${l.where})</div>
+        <div class="v-title">${l.num} · ${l.name}</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        ${l.id === "l4" ? `<button class="tb-btn" style="background:#b45309;" onclick="go('exec')">⚙ L4 → Server Execution →</button>` : ""}
+        <button class="tb-btn" style="background:#0f172a;" onclick="go('osi')">← All 7 OSI Layers</button>
+      </div>
+    </div>
+    <div class="v-sub">${l.role}</div>
+    <div class="v-rule"></div>
+    <div class="v-body">${body}</div>`;
 }
 
 function viewPatterns() {
   return `
     <div class="v-head">
-      <div><div class="v-kicker">Level 2 · Zoomed Inside L7 Application Layer</div><div class="v-title">All 8 Communication Patterns &amp; Protocols — Click Any One!</div></div>
+      <div>
+        <div class="v-kicker">Level 2 · Each Pattern Uses the Entire L7 → L1 Stack (Not Just L7!)</div>
+        <div class="v-title">All 8 Communication Patterns — Real Layer-by-Layer Stack</div>
+      </div>
+      <button class="tb-btn" style="background:#0f172a;" onclick="go('osi')">← Back to OSI</button>
     </div>
     <div class="v-rule"></div>
     <div class="pat-grid">
@@ -457,9 +700,14 @@ function viewPatterns() {
             <h4>${p.name}</h4>
             <p>${p.desc}</p>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
-            <span class="proto">${p.proto}</span>
-            <span style="font-weight:800;color:#1d4ed8;font-size:12px;">Zoom ↗</span>
+          <div class="pat-layers">
+            <div><b>L7:</b> ${p.osi.l7}</div>
+            <div><b>L6:</b> ${p.osi.l6}</div>
+            <div><b>L4:</b> ${p.osi.l4}</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+            <span style="font-size:9px;color:#64748b;font-weight:700;">L3–L1: IP · MAC · Wire</span>
+            <span style="font-weight:800;color:#1d4ed8;font-size:11px;">Full 7 Layers ↗</span>
           </div>
         </div>`).join("")}
     </div>`;
@@ -467,22 +715,32 @@ function viewPatterns() {
 
 function viewPatternDetail(n) {
   const p = PATTERNS.find(x => x.n === n) || PATTERNS[0];
+  const stackOrder = [
+    ["l7","L7 · App"], ["l6","L6 · Pres"], ["l5","L5 · Sess"],
+    ["l4","L4 · Trans"], ["l3","L3 · Net"], ["l2","L2 · Link"], ["l1","L1 · Phys"]
+  ];
   return `
     <div class="v-head">
-      <div><div class="v-kicker">Level 3 · Pattern ${p.n} of 8 · ${p.proto}</div><div class="v-title">Pattern ${p.n} — ${p.name}</div></div>
+      <div><div class="v-kicker">Level 3 · Pattern ${p.n} of 8 · Full L7 → L1 Real Stack</div><div class="v-title">Pattern ${p.n} — ${p.name}</div></div>
       <button class="tb-btn" style="background:#0f172a;" onclick="go('osi')">← Back to OSI</button>
     </div>
     <div class="v-sub">${p.desc}</div>
     <div class="v-rule"></div>
-    <div class="v-body">
+    <div class="v-body" style="gap:10px;">
       <div class="node-chain">
         ${p.nodes.map(([t,s,k,c], i) => `
           <div class="d-node ${c} clickable" onclick="info('${k}')">${t}<small>${s}</small></div>
           ${i < p.nodes.length - 1 ? arrow(p.edges[i] || "", c==="purple"?"#6d28d9":c==="amber"?"#b45309":c==="teal"?"#0f766e":"#1d4ed8") : ""}
         `).join("")}
       </div>
-      <div class="wire-bar"><span>${p.wire}</span><span class="badge ${p.col}">PATTERN ${p.n}</span></div>
-      <div style="font-size:12px;color:#475569;text-align:center;">Click <b>any node box</b> above to inspect its trigger, role &amp; trade-off — or use the top breadcrumbs to zoom back out!</div>
+      <div class="osi-mini-grid">
+        ${stackOrder.map(([id, lbl]) => `
+          <div class="osi-mini ${id}" onclick="openLayer('${id}')" title="Click to inspect ${lbl} across all 8 patterns">
+            <b>${lbl}</b>
+            <span>${p.osi[id]}</span>
+          </div>`).join("")}
+      </div>
+      <div style="font-size:11.5px;color:#475569;text-align:center;">Click <b>any node box</b> for details or click <b>any OSI layer card (L7–L1)</b> above to compare that exact layer across all 8 patterns!</div>
     </div>`;
 }
 
@@ -516,18 +774,20 @@ function render() {
   let html = "";
   if (cur === "home") html = viewHome();
   else if (cur === "osi") html = viewOSI();
+  else if (cur === "layer_detail") html = viewLayerDetail(activeLayer);
   else if (cur === "patterns") html = viewPatterns();
   else if (cur === "pat_detail") html = viewPatternDetail(activePat);
   else if (cur === "exec") html = viewExec();
   stage.innerHTML = `<div class="view active">${html}</div>`;
 
-  const labels = { home: "Skeleton", osi: "OSI Model", patterns: "L7: Patterns & Protocols", pat_detail: `Pattern ${activePat}`, exec: "Server Execution" };
+  const labels = { home: "Skeleton", osi: "OSI Model", layer_detail: `${activeLayer.toUpperCase()} Layer`, patterns: "All 8 Patterns (L7–L1)", pat_detail: `Pattern ${activePat}`, exec: "Server Execution" };
   document.getElementById("crumbs").innerHTML = stack.map((id, i) => `
     ${i > 0 ? '<span class="crumb-sep">›</span>' : ''}
     <span class="crumb ${i === stack.length - 1 ? 'current' : ''}" onclick="jumpStack(${i})">${labels[id]}</span>`).join("");
 }
 
 function go(id) { if (stack[stack.length - 1] !== id) { stack.push(id); render(); } }
+function openLayer(id) { activeLayer = id; stack.push("layer_detail"); render(); }
 function openPattern(n) { activePat = n; stack.push("pat_detail"); render(); }
 function goBack() { if (stack.length > 1) { stack.pop(); render(); } }
 function jumpStack(idx) { stack = stack.slice(0, idx + 1); render(); }
