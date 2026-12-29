@@ -20,6 +20,7 @@ Folder for 01_Master_Maps. Holds the notes of this topic.
 |---|---|---|
 | `01_The_Art_of_Thinking_Master_Map.jpg` | Note: 01_The_Art_of_Thinking_Master_Map | Study this topic |
 | `11_Curiosity_Flywheel_And_Curve.jpg` | Note: 11_Curiosity_Flywheel_And_Curve | Study this topic |
+| `20_Commonplace_And_Peer_Network.jpg` | Note: 20_Commonplace_And_Peer_Network | Study this topic |
 
 ## `The Notebook/0. Visual Reference Library/02_Metaphors_And_Analogies/`
 
@@ -34,6 +35,7 @@ Folder for 02_Metaphors_And_Analogies. Holds the notes of this topic.
 | `09_Thought_Experiments.jpg` | Note: 09_Thought_Experiments | Study this topic |
 | `10_Systems_Thinking_And_Epistemic_Humility.jpg` | Note: 10_Systems_Thinking_And_Epistemic_Humility | Study this topic |
 | `12_Curiosity_Anchor_Brick_Vs_Funnel.jpg` | Note: 12_Curiosity_Anchor_Brick_Vs_Funnel | Study this topic |
+| `19_Isometric_Workspace_Cutaway.jpg` | Note: 19_Isometric_Workspace_Cutaway | Study this topic |
 
 ## `The Notebook/0. Visual Reference Library/03_Contrasts_And_Protocols/`
 
@@ -48,6 +50,8 @@ Folder for 03_Contrasts_And_Protocols. Holds the notes of this topic.
 | `14_70_30_Flow_Channel_Phase_Space.jpg` | Note: 14_70_30_Flow_Channel_Phase_Space | Study this topic |
 | `15_Passive_Vs_Active_Retrieval_Curves.jpg` | Note: 15_Passive_Vs_Active_Retrieval_Curves | Study this topic |
 | `16_Feynman_Synthesis_Diagnostic_Loop.jpg` | Note: 16_Feynman_Synthesis_Diagnostic_Loop | Study this topic |
+| `17_Just_In_Case_Vs_Just_In_Time.jpg` | Note: 17_Just_In_Case_Vs_Just_In_Time | Study this topic |
+| `18_Blocked_Vs_Interleaved_Curves.jpg` | Note: 18_Blocked_Vs_Interleaved_Curves | Study this topic |
 
 ## `The Notebook/0. Visual Reference Library/04_Cartoons_And_Comics/`
 
