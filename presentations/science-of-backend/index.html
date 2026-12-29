@@ -313,6 +313,76 @@
     background: rgba(15,23,42,0.96); border-top: 1px solid rgba(255,255,255,0.08);
     display: flex; align-items: center; justify-content: space-between; padding: 0 18px; color: #cbd5e1; font-size: 12px;
   }
+
+  /* SCENE 0 — ONE PHONE TAP JOURNEY */
+  .story-layout { flex: 1; min-height: 0; display: grid; grid-template-columns: 0.72fr 1.85fr; gap: 16px; align-items: center; }
+  .phone-stage {
+    height: 100%; border: 1.4px solid #cbd5e1; border-radius: 12px; background: #f8fafc;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 12px;
+  }
+  .phone-mock {
+    width: min(175px, 78%); aspect-ratio: 9 / 16.5; background: #0f172a; border-radius: 26px; padding: 10px;
+    box-shadow: 0 18px 36px rgba(15,23,42,0.28); display: flex; flex-direction: column; position: relative;
+  }
+  .phone-notch { width: 42%; height: 8px; background: #1e293b; border-radius: 99px; margin: 2px auto 8px; }
+  .phone-screen {
+    flex: 1; background: #ffffff; border-radius: 17px; padding: 12px 10px; display: flex; flex-direction: column;
+    justify-content: space-between; align-items: center; text-align: center;
+  }
+  .phone-app-lbl { font-size: 9px; font-weight: 800; color: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+  .phone-amt { font-size: 24px; font-weight: 800; color: var(--ink); letter-spacing: -0.5px; }
+  .phone-btn {
+    width: 100%; background: var(--blue); color: #fff; border: none; border-radius: 10px; padding: 10px 6px;
+    font-size: 12px; font-weight: 800; cursor: pointer; animation: pulseRing 2s ease-in-out infinite;
+    transition: transform 0.14s, background 0.14s;
+  }
+  .phone-btn:hover { background: #1e40af; transform: scale(1.03); }
+  .phone-btn.done { background: var(--teal); animation: none; }
+  .phone-status { font-size: 9.5px; font-weight: 700; color: var(--blue); min-height: 24px; line-height: 1.25; }
+
+  .story-right { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; height: 100%; min-height: 0; }
+  .story-steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
+  .st-pill {
+    border: 1.5px solid #cbd5e1; border-top: 4px solid #94a3b8; border-radius: 8px; background: #fff;
+    padding: 8px 6px; text-align: center; cursor: pointer; transition: all 0.16s var(--ease);
+  }
+  .st-pill:hover { border-color: var(--blue); transform: translateY(-2px); }
+  .st-pill.active { border-color: var(--blue); border-top-color: var(--blue); background: var(--blue-soft); box-shadow: 0 6px 16px rgba(29,78,216,0.16); }
+  .st-pill.done { border-top-color: var(--teal); background: #f0fdfa; }
+  .st-pill .sn { font-size: 9px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .st-pill.active .sn { color: var(--blue); }
+  .st-pill b { display: block; font-size: clamp(9.5px, 0.8vw, 12px); margin-top: 3px; line-height: 1.18; }
+  .st-pill small { display: block; font-size: 8.5px; color: var(--muted); margin-top: 2px; line-height: 1.15; }
+
+  .story-card {
+    flex: 1; min-height: 0; border: 1.6px solid #cbd5e1; border-left: 6px solid var(--blue); border-radius: 10px;
+    background: #fff; padding: 16px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+  .story-card.teal { border-left-color: var(--teal); }
+  .story-card.purple { border-left-color: var(--purple); }
+  .story-card.amber { border-left-color: var(--amber); }
+  .story-card.slate { border-left-color: #475569; }
+  .story-where {
+    display: inline-block; font-size: 9.5px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 99px; background: var(--blue-soft); color: var(--blue); align-self: flex-start;
+  }
+  .story-card h3 { font-size: clamp(16px, 1.5vw, 22px); color: var(--ink); }
+  .story-card p { font-size: clamp(11px, 0.95vw, 14px); color: #334155; line-height: 1.5; }
+  .story-note {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 7px; padding: 8px 12px;
+    font-size: clamp(10px, 0.82vw, 12px); color: #334155; line-height: 1.4;
+  }
+  .story-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .st-btn {
+    border: 1px solid #cbd5e1; background: #f1f5f9; color: var(--ink); border-radius: 7px;
+    padding: 7px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .st-btn:hover { background: #e2e8f0; }
+  .st-btn.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .st-btn.primary:hover { background: #1e40af; }
+  .st-btn.amber { background: var(--amber); color: #fff; border-color: var(--amber); }
+  .st-btn.teal { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .st-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 </style>
 </head>
 <body>
@@ -321,7 +391,8 @@
   <div class="crumbs" id="crumbs"></div>
   <div style="display:flex;gap:6px;">
     <button class="tb-btn" onclick="goBack()">← Zoom Out</button>
-    <button class="tb-btn" onclick="go('home')">⌂ Skeleton</button>
+    <button class="tb-btn" onclick="go('story')">📱 Phone Tap</button>
+    <button class="tb-btn" onclick="go('home')">◫ Skeleton</button>
     <button class="tb-btn" onclick="toggleFS()">⛶ Full (F)</button>
   </div>
 </div>
@@ -331,7 +402,7 @@
 </div>
 
 <div class="bottombar">
-  <div id="bottomHint">Click <b>Zoom Arrow (OSI)</b> → click <b>ANY layer (L7–L1)</b> to see its exact real protocols &amp; role across all 8 patterns!</div>
+  <div id="bottomHint">Start at <b>Phone Tap Story</b> → step through <b>1–6</b> (Tap → DNS → 8 Patterns → OSI Wire → 12 Exec Patterns → Skeleton)!</div>
   <div style="color:#6ee7b7;font-weight:700;">Progressive Zoom · Zero Static Images</div>
 </div>
 
@@ -543,9 +614,113 @@ const PAT_ICONS = {
 
 const arrow = (lbl, col="#1d4ed8", rev=false) => `<div class="d-conn"><span>${lbl}</span><svg viewBox="0 0 42 20"><line x1="2" y1="10" x2="36" y2="10" stroke="${col}" stroke-width="2" class="${rev?'flow-line-rev':'flow-line'}"/><polygon points="${rev?'7,5 0,10 7,15':'35,5 42,10 35,15'}" fill="${col}"/><circle r="3" fill="${col}"><animateMotion dur="1.1s" repeatCount="indefinite" path="${rev?'M37,10 L4,10':'M4,10 L37,10'}"/></circle></svg></div>`;
 
-let stack = ["home"];
+let stack = ["story"];
+let storyStep = 0;
 let activePat = 1;
 let activeLayer = "l7";
+
+const STORY = [
+  { n: 1, short: "User Tap", sub: "Client", cls: "", color: "#1d4ed8", where: "Step 1 of 6 · Inside the Phone (Client)",
+    title: "A User Taps “Pay $20” on Their Phone",
+    body: "Nothing has crossed the internet yet. The app builds a small request payload (~100–500 bytes) in memory — containing the action, amount, and an Idempotency-Key so retries never double-charge.",
+    note: "<b>Analogy:</b> Writing a sealed letter at your desk before walking out the door.",
+    phoneStatus: "Tap received! Packing request…", btnLabel: "Next: DNS Lookup →",
+    ctaLabel: "Open Full Skeleton →", ctaFn: "go('home')", ctaCls: "primary" },
+  { n: 2, short: "DNS", sub: "Step 0", cls: "slate", color: "#475569", where: "Step 2 of 6 · Before the Main Request",
+    title: "Phone Asks DNS: “What Is the IP of api.app.com?”",
+    body: "Computers cannot route to human domain names. The phone checks its OS cache first, then asks a DNS resolver for the server’s IP address (often using Geo-DNS to pick the nearest region or CDN edge).",
+    note: "<b>Real-World Detail:</b> DNS runs separately (UDP/TCP :53 or DoH) and caches results for a TTL so your phone doesn’t ask on every single tap.",
+    phoneStatus: "api.app.com → 104.18.22.9", btnLabel: "Next: Pick Pattern →",
+    ctaLabel: "See DNS on Skeleton →", ctaFn: "go('home')", ctaCls: "" },
+  { n: 3, short: "Comm. Pattern", sub: "1 of 8", cls: "teal", color: "#0f766e", where: "Step 3 of 6 · On the Arrow (L7–L4 Conversation Shape)",
+    title: "Choose 1 of 8 Communication Patterns (How Machines Talk)",
+    body: "Before sending bytes, the API design determines the conversation shape: wait for 1 reply (Request–Response), keep a 2-way pipe open (WebSockets), reply 202 and finish later (Task Queue), or fan out (Kafka).",
+    note: "<b>Clear Distinction:</b> Communication Patterns describe the <b>conversation shape on the network wire (L7–L4)</b> between two machines — NOT code threads inside one server.",
+    phoneStatus: "Pattern: Sync Request–Response", btnLabel: "Next: OSI Wire →",
+    ctaLabel: "Explore All 8 Comm. Patterns →", ctaFn: "go('patterns')", ctaCls: "teal" },
+  { n: 4, short: "OSI Wire", sub: "L7 → L1", cls: "purple", color: "#6d28d9", where: "Step 4 of 6 · Outside the Server (The Network Wire)",
+    title: "Bytes Wrap Down OSI L7 → L1 & Cross the Internet",
+    body: "At the phone, data wraps through L7 (HTTP/gRPC rules) → L6 (TLS 1.3 + JSON/Protobuf) → L5 (Keep-Alive) → L4 (TCP/QUIC :443) → L3 (IP) → L2 (MAC/Wi-Fi) → L1 (Radio/Fiber bits). At the server, it climbs back up L1 → L4.",
+    note: "<b>Shared Bedrock Rule:</b> <b>L7–L4</b> differ across the 8 patterns. <b>L3–L1</b> (IP, MAC, Fiber/Wi-Fi) are the <b>exact same road</b> for every single pattern!",
+    phoneStatus: "Traveling L7 → L1 → Server…", btnLabel: "Next: Server Door →",
+    ctaLabel: "Zoom Into 7-Layer OSI Model →", ctaFn: "go('osi')", ctaCls: "primary" },
+  { n: 5, short: "Server Exec", sub: "NOT OSI!", cls: "amber", color: "#b45309", where: "Step 5 of 6 · Inside 1 Server (OS / RAM / CPU — Outside OSI!)",
+    title: "At L4 (:443), the Server OS Takes Over — 12 Execution Patterns",
+    body: "Execution Patterns are <b>NOT inside the OSI model</b>. The millisecond L4 hands the socket to port :443, your server runs: Listener → Acceptor (accept queue) → Reader/epoll → Msg LB / SO_REUSEPORT → Worker Pool.",
+    note: "<b>Analogy:</b> OSI is the highway <b>between</b> two buildings. The 12 Execution Patterns (0.1–0.12) are the <b>front door, receptionist, and worker desks inside 1 building</b>.",
+    phoneStatus: "Inside Server RAM / CPU…", btnLabel: "Next: DB & Reply →",
+    ctaLabel: "⚙ Open All 12 Execution Patterns →", ctaFn: "go('exec')", ctaCls: "amber" },
+  { n: 6, short: "DB & Reply", sub: "Return", cls: "teal", color: "#0f766e", where: "Step 6 of 6 · Full System Design & Return Trip",
+    title: "App Checks Redis / DB / Queue → Replies Back to the Phone",
+    body: "The worker checks Redis (~0.2 ms) or Primary DB (its own separate OSI trip on :5432!), commits the payment, optionally pushes slow work (receipt email) to a Queue, and sends HTTP 200 OK back down L7 → L1 to the boy’s screen!",
+    note: "<b>Zoom Out:</b> Everything in Steps 1–6 lives together on the <b>Level 0 System Design Skeleton</b> — with NFR sizing math deciding when each dashed plug-in box is needed.",
+    phoneStatus: "✓ Paid $20 (HTTP 200 OK · 82 ms)", btnLabel: "Open Full Skeleton →",
+    ctaLabel: "◫ Open Level 0 Skeleton →", ctaFn: "go('home')", ctaCls: "primary" },
+];
+
+function viewStory() {
+  const s = STORY[storyStep];
+  const isLast = storyStep === STORY.length - 1;
+  return `
+    <div class="v-head">
+      <div>
+        <div class="v-kicker">Scene 0 · Start With One Real Moment (Before the Architecture Map!)</div>
+        <div class="v-title">One Phone Tap — Exact Sequence From Click to Reply</div>
+      </div>
+      <button class="tb-btn" style="background:#0f172a;flex-shrink:0;" onclick="go('home')">◫ Skip to Full Skeleton →</button>
+    </div>
+    <div class="v-rule"></div>
+    <div class="story-layout">
+      <div class="phone-stage">
+        <div class="phone-mock">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-app-lbl">Demo Pay App</div>
+            <div>
+              <div style="font-size:10px;color:#64748b;margin-bottom:2px;">Coffee Shop</div>
+              <div class="phone-amt">$20.00</div>
+            </div>
+            <div class="phone-status" style="color:${isLast?'#0f766e':'#1d4ed8'};">${s.phoneStatus}</div>
+            <button class="phone-btn ${isLast?'done':''}" onclick="advanceStory()">
+              ${isLast ? "✓ Paid! Replay" : storyStep === 0 ? "Tap to Pay $20" : s.btnLabel}
+            </button>
+          </div>
+        </div>
+        <div style="font-size:10.5px;color:#475569;text-align:center;line-height:1.3;">
+          Click the <b>phone button</b> or any step <b>1–6</b> →
+        </div>
+      </div>
+
+      <div class="story-right">
+        <div class="story-steps">
+          ${STORY.map((st, idx) => `
+            <div class="st-pill ${idx===storyStep?'active':idx<storyStep?'done':''}" onclick="setStory(${idx})">
+              <div class="sn">Step ${st.n}</div>
+              <b>${st.short}</b>
+              <small>${st.sub}</small>
+            </div>`).join("")}
+        </div>
+        <div class="story-card ${s.cls}">
+          <span class="story-where" style="color:${s.color};background:${s.color}18;">${s.where}</span>
+          <div>
+            <h3>${s.title}</h3>
+            <p style="margin-top:6px;">${s.body}</p>
+          </div>
+          <div class="story-note">${s.note}</div>
+          <div class="story-actions">
+            <div style="display:flex;gap:6px;">
+              <button class="st-btn" ${storyStep===0?'disabled':''} onclick="setStory(${Math.max(0,storyStep-1)})">← Prev</button>
+              <button class="st-btn" onclick="${isLast?"go('home')":`setStory(${storyStep+1})`}">${isLast?"◫ Full Skeleton →":"Next Step →"}</button>
+            </div>
+            <button class="st-btn ${s.ctaCls}" onclick="${s.ctaFn}">${s.ctaLabel}</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function setStory(i) { storyStep = i; render(); }
+function advanceStory() { if (storyStep < STORY.length - 1) { storyStep++; render(); } else { storyStep = 0; render(); } }
 
 function viewHome() {
   return `
@@ -881,7 +1056,8 @@ function render() {
   const cur = stack[stack.length - 1];
   const stage = document.getElementById("stage");
   let html = "";
-  if (cur === "home") html = viewHome();
+  if (cur === "story") html = viewStory();
+  else if (cur === "home") html = viewHome();
   else if (cur === "osi") html = viewOSI();
   else if (cur === "layer_detail") html = viewLayerDetail(activeLayer);
   else if (cur === "patterns") html = viewPatterns();
@@ -889,7 +1065,7 @@ function render() {
   else if (cur === "exec") html = viewExec();
   stage.innerHTML = `<div class="view active">${html}</div>`;
 
-  const labels = { home: "Skeleton", osi: "OSI Model", layer_detail: `${activeLayer.toUpperCase()} Layer`, patterns: "All 8 Patterns (L7–L1)", pat_detail: `Pattern ${activePat}`, exec: "Server Execution" };
+  const labels = { story: "Phone Tap Story", home: "Skeleton", osi: "OSI Model", layer_detail: `${activeLayer.toUpperCase()} Layer`, patterns: "All 8 Patterns (L7–L1)", pat_detail: `Pattern ${activePat}`, exec: "Server Execution" };
   document.getElementById("crumbs").innerHTML = stack.map((id, i) => `
     ${i > 0 ? '<span class="crumb-sep">›</span>' : ''}
     <span class="crumb ${i === stack.length - 1 ? 'current' : ''}" onclick="jumpStack(${i})">${labels[id]}</span>`).join("");
