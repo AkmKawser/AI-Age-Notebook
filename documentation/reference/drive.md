@@ -945,6 +945,10 @@ Folder for Application Frameworks. Holds the notes of this topic.
 | `0.0 Project Types and Features (23 Domains · 77 App Types).gdoc` | Note: Project Types and Features (23 Domains · 77 App Types) | Study this topic |
 | `0.1 Programming Languages & Frameworks.gdoc` | Note: Programming Languages & Frameworks | Study this topic |
 | `0.2 Package & Dependency Managers.gdoc` | Note: Package & Dependency Managers | Study this topic |
+| `0.3 Application Starter Kits.gdoc` | Note: Application Starter Kits | Study this topic |
+| `0.4 Template Engines.gdoc` | 0.4 Template Engines: the method or comparison used for case studies | Start any new case study from it |
+| `0.5 Framework Architecture Deep Dive (MVC MVT).gdoc` | Note: Framework Architecture Deep Dive (MVC MVT) | Study this topic |
+| `0.5 Framework Architecture Deep Dive (MVC MVT).md` | Note: Framework Architecture Deep Dive (MVC MVT) | Study this topic |
 
 ## `The Notebook/1. Fundamentals/Application Frameworks/Slides - Application Frameworks/`
 
