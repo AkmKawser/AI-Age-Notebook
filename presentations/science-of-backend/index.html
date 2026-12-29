@@ -410,7 +410,7 @@
   <div class="crumbs" id="crumbs"></div>
   <div style="display:flex;gap:6px;">
     <button class="tb-btn" onclick="goBack()">← Zoom Out</button>
-    <button class="tb-btn" onclick="go('story')">📱 Phone Tap</button>
+    <button class="tb-btn" onclick="go('story')">⚡ Trigger Story</button>
     <button class="tb-btn" onclick="go('home')">◫ Skeleton</button>
     <button class="tb-btn" onclick="toggleFS()">⛶ Full (F)</button>
   </div>
@@ -421,7 +421,7 @@
 </div>
 
 <div class="bottombar">
-  <div id="bottomHint">Start at <b>Phone Tap Story</b> → step through <b>1–6</b> (Tap → DNS → 8 Patterns → OSI Wire → 12 Exec Patterns → Skeleton)!</div>
+  <div id="bottomHint">Start at <b>Trigger → Reply Story</b> → pick <b>any of 8 triggers</b> (User Tap · External Server · DB Event · Clock) and step through <b>1–6</b>!</div>
   <div style="color:#6ee7b7;font-weight:700;">Progressive Zoom · Zero Static Images</div>
 </div>
 
@@ -700,11 +700,11 @@ const STORY_PATS = {
 };
 
 const STORY = [
-  { n: 1, short: "User Tap", sub: "Client", cls: "", color: "#1d4ed8", where: "Step 1 of 6 · Inside the Phone (Client)",
-    title: "A User Taps “Pay $20” on Their Phone",
-    body: "Nothing has crossed the internet yet. The app builds a small request payload (~100–500 bytes) in memory — containing the action, amount, and an Idempotency-Key so retries never double-charge.",
-    note: "<b>Analogy:</b> Writing a sealed letter at your desk before walking out the door.",
-    phoneStatus: "Tap received! Packing request…", btnLabel: "Next: DNS Lookup →",
+  { n: 1, short: "Trigger", sub: "Event / Tap", cls: "", color: "#1d4ed8", where: "Step 1 of 6 · Where Communication Starts",
+    title: "Communication Starts With a Trigger",
+    body: "Not always a human tap! Depending on the pattern, the trigger is a phone/browser action, an external server (Stripe webhook), an internal DB/service event (Kafka), or a scheduled clock (2:00 AM batch).",
+    note: "<b>Analogy:</b> Either you pick up the phone, someone calls you, an alarm rings, or an office memo goes out.",
+    phoneStatus: "Trigger received…", btnLabel: "Next: DNS / Lookup →",
     ctaLabel: "Open Full Skeleton →", ctaFn: "go('home')", ctaCls: "primary" },
   { n: 2, short: "DNS", sub: "Step 0", cls: "slate", color: "#475569", where: "Step 2 of 6 · Before the Main Request",
     title: "Phone Asks DNS: “What Is the IP of api.app.com?”",
@@ -737,6 +737,89 @@ const STORY = [
     phoneStatus: "✓ Paid $20 (HTTP 200 OK · 82 ms)", btnLabel: "Open Full Skeleton →",
     ctaLabel: "◫ Open Level 0 Skeleton →", ctaFn: "go('home')", ctaCls: "primary" },
 ];
+
+function triggerSceneSVG(pat) {
+  if (pat === 5) {
+    // External Server (Stripe) — NO human tap!
+    return `<svg class="user-scene-svg" viewBox="0 0 230 96" aria-label="External server sending a webhook with no human tap">
+      <polygon points="110,70 124,70 206,96 24,96" fill="#b45309" fill-opacity="0.11"/>
+      <line x1="110" y1="70" x2="26" y2="96" stroke="#b45309" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <line x1="124" y1="70" x2="204" y2="96" stroke="#b45309" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <circle cx="115" cy="46" r="36" fill="#fef3c7" fill-opacity="0.8"/>
+      <rect x="82" y="18" width="66" height="52" rx="6" fill="#92400e"/>
+      <rect x="88" y="25" width="54" height="11" rx="2" fill="#fffbeb"/>
+      <circle cx="96" cy="30.5" r="2.2" fill="#10b981"/>
+      <rect x="104" y="28.5" width="30" height="4" rx="1" fill="#d97706"/>
+      <rect x="88" y="40" width="54" height="11" rx="2" fill="#fffbeb"/>
+      <circle cx="96" cy="45.5" r="2.2" fill="#10b981"/>
+      <rect x="104" y="43.5" width="24" height="4" rx="1" fill="#d97706"/>
+      <rect x="88" y="55" width="54" height="10" rx="2" fill="#fffbeb"/>
+      <circle cx="96" cy="60" r="2.2" fill="#f59e0b"/>
+      <rect x="160" y="14" width="64" height="18" rx="9" fill="#b45309"/>
+      <text x="192" y="26" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">NO TAP! ↓</text>
+      <text x="115" y="12" text-anchor="middle" font-size="8.5" font-weight="800" fill="#92400e">EXTERNAL SERVER (STRIPE)</text>
+    </svg>`;
+  }
+  if (pat === 7) {
+    // Internal DB / Service Event — Fan-Out!
+    return `<svg class="user-scene-svg" viewBox="0 0 230 96" aria-label="Internal service or DB change emitting an event">
+      <polygon points="108,70 122,70 206,96 24,96" fill="#6d28d9" fill-opacity="0.11"/>
+      <line x1="108" y1="70" x2="26" y2="96" stroke="#6d28d9" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <line x1="122" y1="70" x2="204" y2="96" stroke="#6d28d9" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <circle cx="115" cy="46" r="36" fill="#ede9fe" fill-opacity="0.8"/>
+      <ellipse cx="115" cy="28" rx="26" ry="8" fill="#6d28d9"/>
+      <path d="M89,28 V60 A26,8 0 0 0 141,60 V28" fill="#7c3aed"/>
+      <ellipse cx="115" cy="28" rx="26" ry="8" fill="#a78bfa"/>
+      <path d="M141,44 L162,32 M141,46 L166,46 M141,48 L162,60" stroke="#6d28d9" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="166" cy="30" r="4" fill="#0f766e"/><circle cx="170" cy="46" r="4" fill="#0f766e"/><circle cx="166" cy="62" r="4" fill="#0f766e"/>
+      <rect x="160" y="10" width="66" height="16" rx="8" fill="#6d28d9"/>
+      <text x="193" y="21" text-anchor="middle" font-size="7.8" font-weight="800" fill="#ffffff">DB EVENT ↓</text>
+      <text x="115" y="12" text-anchor="middle" font-size="8.2" font-weight="800" fill="#5b21b6">SERVICE / DB (CDC)</text>
+    </svg>`;
+  }
+  if (pat === 8) {
+    // 02:00 AM Clock / Timer — Zero human click!
+    return `<svg class="user-scene-svg" viewBox="0 0 230 96" aria-label="Scheduled clock triggering a batch job automatically">
+      <polygon points="108,72 122,72 206,96 24,96" fill="#0f766e" fill-opacity="0.11"/>
+      <line x1="108" y1="72" x2="26" y2="96" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <line x1="122" y1="72" x2="204" y2="96" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <circle cx="115" cy="46" r="36" fill="#ccfbf1" fill-opacity="0.8"/>
+      <circle cx="115" cy="46" r="26" fill="#ffffff" stroke="#0f766e" stroke-width="4"/>
+      <line x1="115" y1="46" x2="115" y2="30" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+      <line x1="115" y1="46" x2="128" y2="51" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="115" cy="46" r="3" fill="#0f766e"/>
+      <rect x="158" y="14" width="68" height="18" rx="9" fill="#0f766e"/>
+      <text x="192" y="26" text-anchor="middle" font-size="7.8" font-weight="800" fill="#ffffff">NO CLICK! ↓</text>
+      <text x="115" y="12" text-anchor="middle" font-size="8.2" font-weight="800" fill="#115e59">02:00 AM TIMER</text>
+    </svg>`;
+  }
+  // Default: Patterns 1, 2, 3, 4, 6 — Human User holding Smartphone
+  return `<svg class="user-scene-svg" viewBox="0 0 230 96" aria-label="User holding a smartphone with zoom lens into the screen">
+    <polygon points="132,68 144,68 206,96 24,96" fill="#1d4ed8" fill-opacity="0.09"/>
+    <line x1="132" y1="68" x2="26" y2="96" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <line x1="144" y1="68" x2="204" y2="96" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <circle cx="96" cy="46" r="38" fill="#dbeafe" fill-opacity="0.7"/>
+    <path d="M58,92 C58,68 74,60 96,60 C118,60 132,68 134,92 Z" fill="#1d4ed8"/>
+    <path d="M84,60 Q96,72 108,60" fill="none" stroke="#1e3a8a" stroke-width="2.2"/>
+    <rect x="89" y="50" width="14" height="13" rx="5" fill="#f1c29b"/>
+    <circle cx="96" cy="36" r="18" fill="#f1c29b"/>
+    <path d="M78,34 C78,17 114,15 114,34 C110,26 102,22 92,24 C85,25 81,29 78,34 Z" fill="#1e293b"/>
+    <circle cx="91" cy="36" r="1.8" fill="#0f172a"/>
+    <circle cx="102" cy="36" r="1.8" fill="#0f172a"/>
+    <path d="M92,43 Q96.5,47 101,43" fill="none" stroke="#7c2d12" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M118,74 Q128,72 135,62" fill="none" stroke="#1d4ed8" stroke-width="11" stroke-linecap="round"/>
+    <rect x="131" y="45" width="15" height="24" rx="3" fill="#0f172a"/>
+    <rect x="133" y="48" width="11" height="18" rx="1.5" fill="#eff6ff"/>
+    <rect x="134.5" y="58" width="8" height="5" rx="1" fill="#1d4ed8"/>
+    <circle cx="132" cy="63" r="4.5" fill="#f1c29b"/>
+    <circle cx="138.5" cy="57" r="17" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="3 2">
+      <animate attributeName="stroke-dashoffset" from="0" to="-10" dur="1.6s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="160" y="16" width="60" height="18" rx="9" fill="#1d4ed8"/>
+    <text x="190" y="28" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">ZOOM IN ↓</text>
+    <path d="M174,34 L154,48" fill="none" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="3 2"/>
+  </svg>`;
+}
 
 function viewStory() {
   const s = STORY[storyStep];
@@ -781,31 +864,7 @@ function viewStory() {
     <div class="v-rule"></div>
     <div class="story-layout">
       <div class="phone-stage">
-        <svg class="user-scene-svg" viewBox="0 0 230 96" aria-label="User holding a smartphone with zoom lens into the screen">
-          <polygon points="132,68 144,68 206,96 24,96" fill="#1d4ed8" fill-opacity="0.09"/>
-          <line x1="132" y1="68" x2="26" y2="96" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="4 3"/>
-          <line x1="144" y1="68" x2="204" y2="96" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="4 3"/>
-          <circle cx="96" cy="46" r="38" fill="#dbeafe" fill-opacity="0.7"/>
-          <path d="M58,92 C58,68 74,60 96,60 C118,60 132,68 134,92 Z" fill="#1d4ed8"/>
-          <path d="M84,60 Q96,72 108,60" fill="none" stroke="#1e3a8a" stroke-width="2.2"/>
-          <rect x="89" y="50" width="14" height="13" rx="5" fill="#f1c29b"/>
-          <circle cx="96" cy="36" r="18" fill="#f1c29b"/>
-          <path d="M78,34 C78,17 114,15 114,34 C110,26 102,22 92,24 C85,25 81,29 78,34 Z" fill="#1e293b"/>
-          <circle cx="91" cy="36" r="1.8" fill="#0f172a"/>
-          <circle cx="102" cy="36" r="1.8" fill="#0f172a"/>
-          <path d="M92,43 Q96.5,47 101,43" fill="none" stroke="#7c2d12" stroke-width="1.6" stroke-linecap="round"/>
-          <path d="M118,74 Q128,72 135,62" fill="none" stroke="#1d4ed8" stroke-width="11" stroke-linecap="round"/>
-          <rect x="131" y="45" width="15" height="24" rx="3" fill="#0f172a"/>
-          <rect x="133" y="48" width="11" height="18" rx="1.5" fill="#eff6ff"/>
-          <rect x="134.5" y="58" width="8" height="5" rx="1" fill="#1d4ed8"/>
-          <circle cx="132" cy="63" r="4.5" fill="#f1c29b"/>
-          <circle cx="138.5" cy="57" r="17" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="3 2">
-            <animate attributeName="stroke-dashoffset" from="0" to="-10" dur="1.6s" repeatCount="indefinite"/>
-          </circle>
-          <rect x="160" y="16" width="60" height="18" rx="9" fill="#1d4ed8"/>
-          <text x="190" y="28" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">ZOOM IN ↓</text>
-          <path d="M174,34 L154,48" fill="none" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="3 2"/>
-        </svg>
+        ${triggerSceneSVG(selectedPat)}
         <div class="phone-mock">
           <div class="phone-notch"></div>
           <div class="phone-screen">
@@ -1201,7 +1260,7 @@ function render() {
   else if (cur === "exec") html = viewExec();
   stage.innerHTML = `<div class="view active">${html}</div>`;
 
-  const labels = { story: "Phone Tap Story", home: "Skeleton", osi: "OSI Model", layer_detail: `${activeLayer.toUpperCase()} Layer`, patterns: "All 8 Patterns (L7–L1)", pat_detail: `Pattern ${activePat}`, exec: "Server Execution" };
+  const labels = { story: "Trigger → Reply Story", home: "Skeleton", osi: "OSI Model", layer_detail: `${activeLayer.toUpperCase()} Layer`, patterns: "All 8 Patterns (L7–L1)", pat_detail: `Pattern ${activePat}`, exec: "Server Execution" };
   document.getElementById("crumbs").innerHTML = stack.map((id, i) => `
     ${i > 0 ? '<span class="crumb-sep">›</span>' : ''}
     <span class="crumb ${i === stack.length - 1 ? 'current' : ''}" onclick="jumpStack(${i})">${labels[id]}</span>`).join("");
