@@ -196,6 +196,19 @@ Folder for Stateful vs. Stateless Backends. Holds the notes of this topic.
 | `0.9 Stateful vs. Stateless Backends.gdoc` | Note: Stateful vs. Stateless Backends | Study this topic |
 | `Stateful vs. Stateless - MASTER STORYBOARD (30 Slides).gslides` | Slide deck: Stateful vs. Stateless - MASTER STORYBOARD (30 Slides) | Revise one section |
 
+## `The Notebook/2. Development/1. Fundamentals/01. Science of Backend/Assets/`
+
+Folder for Assets. Holds the notes of this topic.
+
+## `The Notebook/2. Development/1. Fundamentals/01. Science of Backend/Assets/Images/`
+
+Folder for Images. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `system_design_75_25_diagram.png` | Note: system_design_75_25_diagram | Study this topic |
+| `system_design_inside_osi.png` | Note: system_design_inside_osi | Study this topic |
+
 ## `The Notebook/2. Development/1. Fundamentals/01. Science of Backend/Slides - Science of Backend/`
 
 Slide decks for the note Science of Backend. Revise the note as slides.
