@@ -670,9 +670,9 @@ function viewOSI() {
         <div class="v-kicker">Level 1 · Every OSI Layer Has Its Own Real Protocols — Click ANY Layer (L7–L1)!</div>
         <div class="v-title">The 7-Layer OSI Model — Exact Layer Ownership</div>
       </div>
-      <div style="display:flex;gap:6px;">
-        <button class="tb-btn" style="background:#1d4ed8;" onclick="go('patterns')">All 8 Patterns (L7–L1) →</button>
-        <button class="tb-btn" style="background:#b45309;" onclick="go('exec')">⚙ Server Execution →</button>
+      <div style="display:flex;gap:6px;flex-shrink:0;">
+        <button class="tb-btn" style="background:#1d4ed8;" onclick="go('patterns')">All 8 Communication Patterns →</button>
+        <button class="tb-btn" style="background:#b45309;" onclick="go('exec')">⚙ All 12 Execution Patterns →</button>
       </div>
     </div>
     <div class="v-rule"></div>
@@ -698,7 +698,7 @@ function viewOSI() {
         <div class="truth-item"><b>Every Layer Has Real Protocols</b><br>Not just L7! TLS/JSON/Protobuf live at <b>L6</b>, Keep-Alive/socket state at <b>L5</b>, TCP/UDP/QUIC at <b>L4</b>, IP at <b>L3</b>, MAC/Ethernet/Wi-Fi at <b>L2</b>, bits at <b>L1</b>.</div>
         <div class="truth-item teal"><b>8 Patterns Span L7 → L4</b><br>L7 defines the rules, L6 encrypts/encodes, L5 manages lifetime, and L4 picks TCP vs. QUIC/UDP &amp; ports.</div>
         <div class="truth-item slate"><b>L3 → L1 Are Shared Bedrock</b><br>Routers (IP), switches (MAC), and cables/radio forward REST, WebSocket, and Kafka packets identically.</div>
-        <div class="truth-item amber"><b>Execution Sits Outside OSI</b><br>At <b>L4</b>, the OS hands the socket across the server door into RAM/CPU (click <b>Server Execution</b>).</div>
+        <div class="truth-item amber"><b>Execution Sits Outside OSI</b><br>At <b>L4</b>, the OS hands the socket across the server door into RAM/CPU (click <b>All 12 Execution Patterns</b>).</div>
       </div>
     </div>`;
 }
