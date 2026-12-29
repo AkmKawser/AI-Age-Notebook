@@ -942,12 +942,7 @@ Folder for Application Frameworks. Holds the notes of this topic.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `0.10 Migrations & Seeders.gdoc` | Note: Migrations & Seeders | Study this topic |
 | `0.10 Migrations & Seeders.md` | Note: Migrations & Seeders | Study this topic |
-| `0.11 Testing Frameworks.gdoc` | Note: Testing Frameworks | Study this topic |
-| `0.12 Authentication & Authorization.gdoc` | Note: Authentication & Authorization | Study this topic |
-| `0.13 Caching.gdoc` | Note: Caching | Study this topic |
-| `0.14 Background Jobs   Task Queues.gdoc` | Note: Background Jobs   Task Queues | Study this topic |
 | `0.15 Logging & Monitoring.gdoc` | Note: Logging & Monitoring | Study this topic |
 | `0.16 Deployment   Containerization.gdoc` | Note: Deployment   Containerization | Study this topic |
 | `0.17 Validation.gdoc` | Note: Validation | Study this topic |
@@ -971,8 +966,6 @@ Folder for Application Frameworks. Holds the notes of this topic.
 | `0.34 Microservices & Messaging (gRPC, Kafka, RabbitMQ).gdoc` | Note: Microservices & Messaging (gRPC, Kafka, RabbitMQ) | Study this topic |
 | `0.35 ORM Extras (Relationships, Query Builders, Factories, Soft Deletes).gdoc` | Note: ORM Extras (Relationships, Query Builders, Factories, Soft Deletes) | Study this topic |
 | `0.5 Framework Architecture Deep Dive (MVC MVT).md` | Note: Framework Architecture Deep Dive (MVC MVT) | Study this topic |
-| `0.8 CLI Tools & Local Servers.gdoc` | Note: CLI Tools & Local Servers | Study this topic |
-| `0.9 ORM   Database Layer.gdoc` | Note: ORM   Database Layer | Study this topic |
 
 ## `The Notebook/1. Fundamentals/Application Frameworks/0.0 Project Types and Features (23 Domains · 77 App Types)/`
 
@@ -989,6 +982,50 @@ Folder for Programming Languages & Frameworks. Holds the notes of this topic.
 | File | Purpose | Use case |
 |---|---|---|
 | `0.1 Programming Languages & Frameworks.gdoc` | Note: Programming Languages & Frameworks | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.10 Migrations & Seeders/`
+
+Folder for Migrations & Seeders. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.10 Migrations & Seeders.gdoc` | Note: Migrations & Seeders | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.11 Testing Frameworks/`
+
+Folder for Testing Frameworks. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.11 Testing Frameworks.gdoc` | Note: Testing Frameworks | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.12 Authentication & Authorization/`
+
+Folder for Authentication & Authorization. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.12 Authentication & Authorization.gdoc` | Note: Authentication & Authorization | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.13 Caching/`
+
+Folder for Caching. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.13 Caching.gdoc` | Note: Caching | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.14 Background Jobs   Task Queues/`
+
+Folder for Background Jobs   Task Queues. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.14 Background Jobs   Task Queues.gdoc` | Note: Background Jobs   Task Queues | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.15 Logging & Monitoring/`
+
+Folder for Logging & Monitoring. Holds the notes of this topic.
 
 ## `The Notebook/1. Fundamentals/Application Frameworks/0.2 Package & Dependency Managers/`
 
@@ -1037,6 +1074,22 @@ Folder for Environment Variables. Holds the notes of this topic.
 | File | Purpose | Use case |
 |---|---|---|
 | `0.7 Environment Variables.gdoc` | Note: Environment Variables | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.8 CLI Tools & Local Servers/`
+
+Folder for CLI Tools & Local Servers. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.8 CLI Tools & Local Servers.gdoc` | Note: CLI Tools & Local Servers | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.9 ORM   Database Layer/`
+
+Folder for ORM   Database Layer. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.9 ORM   Database Layer.gdoc` | Note: ORM   Database Layer | Study this topic |
 
 ## `The Notebook/1. Fundamentals/Backend Execution Patterns/`
 
