@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-156 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+160 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -65,6 +65,7 @@ Project-wide files.
 | `cursor-antigravity-55d6246a-2d7.json` | Data or settings: Cursor antigravity 55d6246a 2d7 | Read by the script of the same area |
 | `cursor-antigravity-56fca78a-762.json` | Data or settings: Cursor antigravity 56fca78a 762 | Read by the script of the same area |
 | `cursor-antigravity-5a9a0316-94b.json` | Data or settings: Cursor antigravity 5a9a0316 94b | Read by the script of the same area |
+| `cursor-antigravity-60568508-220.json` | Data or settings: Cursor antigravity 60568508 220 | Read by the script of the same area |
 | `cursor-antigravity-61a2bfd0-546.json` | Data or settings: Cursor antigravity 61a2bfd0 546 | Read by the script of the same area |
 | `cursor-antigravity-6b939918-05b.json` | Data or settings: Cursor antigravity 6b939918 05b | Read by the script of the same area |
 | `cursor-antigravity-6be52162-b31.json` | Data or settings: Cursor antigravity 6be52162 b31 | Read by the script of the same area |
@@ -98,6 +99,7 @@ Project-wide files.
 | `cursor-antigravity-b05c7ac9-7a4.json` | Data or settings: Cursor antigravity b05c7ac9 7a4 | Read by the script of the same area |
 | `cursor-antigravity-b22d664e-a13.json` | Data or settings: Cursor antigravity b22d664e a13 | Read by the script of the same area |
 | `cursor-antigravity-b402c419-241.json` | Data or settings: Cursor antigravity b402c419 241 | Read by the script of the same area |
+| `cursor-antigravity-b83851ed-6ef.json` | Data or settings: Cursor antigravity b83851ed 6ef | Read by the script of the same area |
 | `cursor-antigravity-b995d2c2-db4.json` | Data or settings: Cursor antigravity b995d2c2 db4 | Read by the script of the same area |
 | `cursor-antigravity-bedb390b-5b6.json` | Data or settings: Cursor antigravity bedb390b 5b6 | Read by the script of the same area |
 | `cursor-antigravity-bf561d9e-fe2.json` | Data or settings: Cursor antigravity bf561d9e fe2 | Read by the script of the same area |
@@ -109,6 +111,7 @@ Project-wide files.
 | `cursor-antigravity-cf989648-292.json` | Data or settings: Cursor antigravity cf989648 292 | Read by the script of the same area |
 | `cursor-antigravity-d1b04afc-c81.json` | Data or settings: Cursor antigravity d1b04afc c81 | Read by the script of the same area |
 | `cursor-antigravity-d491ea17-35c.json` | Data or settings: Cursor antigravity d491ea17 35c | Read by the script of the same area |
+| `cursor-antigravity-d5400486-b0b.json` | Data or settings: Cursor antigravity d5400486 b0b | Read by the script of the same area |
 | `cursor-antigravity-d6f8433e-d02.json` | Data or settings: Cursor antigravity d6f8433e d02 | Read by the script of the same area |
 | `cursor-antigravity-d944029f-9ea.json` | Data or settings: Cursor antigravity d944029f 9ea | Read by the script of the same area |
 | `cursor-antigravity-dee479ff-cd2.json` | Data or settings: Cursor antigravity dee479ff cd2 | Read by the script of the same area |
@@ -129,6 +132,7 @@ Project-wide files.
 | `cursor-antigravity-fbb44a44-5b1.json` | Data or settings: Cursor antigravity fbb44a44 5b1 | Read by the script of the same area |
 | `cursor-antigravity-fbc48978-373.json` | Data or settings: Cursor antigravity fbc48978 373 | Read by the script of the same area |
 | `cursor-antigravity-fcde826a-94c.json` | Data or settings: Cursor antigravity fcde826a 94c | Read by the script of the same area |
+| `cursor-antigravity-fe798fe0-8eb.json` | Data or settings: Cursor antigravity fe798fe0 8eb | Read by the script of the same area |
 | `cursor-antigravity-livetest.json` | Data or settings: Cursor antigravity livetest | Read by the script of the same area |
 | `cursor-check-cli.json` | Data or settings: Cursor check cli | Read by the script of the same area |
 | `cursor-claude-184a1d86-4a7.json` | Data or settings: Cursor claude 184a1d86 4a7 | Read by the script of the same area |
