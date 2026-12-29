@@ -729,7 +729,18 @@ function viewLayerDetail(id) {
     <div class="wire-bar">
       <span><b>${l.num} Owns:</b> ${l.protos}</span>
       <span class="badge" style="background:${l.color};">${l.num} ACROSS ALL 8</span>
-    </div>`;
+    </div>
+    ${l.id === "l4" ? `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fffbeb;border:1.5px solid #f59e0b;border-radius:8px;padding:7px 12px;font-size:clamp(8.5px,0.72vw,11px);">
+      <span style="font-weight:800;color:#92400e;">⚙ L4 Socket Handoff → Execution Patterns Inside 1 Server:</span>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;">
+        <span class="badge amber clickable" onclick="info('ep2')">0.2 Accept Queue</span>
+        <span class="badge amber clickable" onclick="info('ep3')">0.3 Read/Send</span>
+        <span class="badge amber clickable" onclick="info('ep9')">0.9 SO_REUSEPORT</span>
+        <span class="badge amber clickable" onclick="info('ep11')">0.11 Nagle / TCP_NODELAY</span>
+        <span class="badge clickable" style="background:#0f172a;" onclick="go('exec')">All 12 →</span>
+      </div>
+    </div>` : ""}`;
   return `
     <div class="v-head">
       <div>
