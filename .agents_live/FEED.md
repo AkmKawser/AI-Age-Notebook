@@ -1,5 +1,31 @@
 # Live agent activity (newest first, information only)
 
+- 08:35 [agent not identified] changed: .agents_live/events.jsonl
+- 08:35 [agent not identified] changed: .agents_live/FEED.md
+- 08:35 [agent not identified] changed: engine/state/sheet_standards_changelog_raw.json
+- 08:35 [agent not identified] changed: engine/state/note_standards_ledger.json
+- 08:35 [agent not identified] changed: documentation/standards-sync-status.md
+- 08:35 [agent not identified] changed: .agents_live/events.jsonl
+- 08:35 [agent not identified] changed: .agents_live/FEED.md
+- 08:35 [agent not identified] changed: .agents_live/events.jsonl
+- 08:35 [agent not identified] changed: .agents_live/FEED.md
+- 08:35 [agent not identified] changed: .agents_live/events.jsonl
+- 08:35 [agent not identified] changed: .agents_live/FEED.md
+- 08:35 [agent not identified] changed: .agents_live/events.jsonl
+- 08:35 [agent not identified] changed: .agents_live/FEED.md
+- 08:35 [agent not identified] changed: .agents_live/events.jsonl
+- 08:35 [agent not identified] changed: .agents_live/FEED.md
+- 08:35 [agent not identified] changed: .agents_live/events.jsonl
+- 08:35 [agent not identified] changed: .agents_live/FEED.md
+- 08:35 [agent not identified] changed: .agents_live/events.jsonl
+- 08:35 [agent not identified] changed: .agents_live/FEED.md
+- 08:35 [agent not identified] changed: .agents_live/events.jsonl
+- 08:35 [agent not identified] changed: .agents_live/FEED.md
+- 08:35 [agent not identified] changed: .agents_live/events.jsonl
+- 08:35 [agent not identified] changed: .agents_live/FEED.md
+- 08:35 [agent not identified] changed: .agents_live/events.jsonl
+- 08:35 [agent not identified] changed: .agents_live/FEED.md
+- 08:35 [agent not identified] commit: 589be32c Update project engine and documentation
 - 08:34 [agent not identified] changed: .agents_live/events.jsonl
 - 08:34 [agent not identified] changed: .agents_live/FEED.md
 - 08:34 [agent not identified] changed: .agents_live/events.jsonl
@@ -14,29 +40,3 @@
 - 08:34 [agent not identified] changed: .agents_live/architecture_state.json
 - 08:34 [agent not identified] changed: .agents_live/FEED.md
 - 08:34 [architecture-watcher] note: redrew script_categories; check that README.md and architecture/ still describe them
-- 08:34 [agent not identified] changed: engine/scripts_catalog.csv
-- 08:34 [agent not identified] changed: engine/SCRIPTS_CATALOG.md
-- 08:34 [agent not identified] changed: .agents_live/events.jsonl
-- 08:34 [agent not identified] changed: .agents_live/FEED.md
-- 08:34 [architecture-watcher] note: added to the script catalog, check category and purpose: engine/scripts/watch_diagrams.py, engine/scripts/watch_sheet_standards.py
-- 08:34 [agent not identified] changed: .agents_live/events.jsonl
-- 08:34 [agent not identified] changed: .agents_live/FEED.md
-- 08:34 [agent not identified] changed: .agents_live/events.jsonl
-- 08:34 [agent not identified] changed: .agents_live/FEED.md
-- 08:34 [agent not identified] changed: .agents_live/events.jsonl
-- 08:34 [agent not identified] changed: .agents_live/FEED.md
-- 08:34 [agent not identified] commit: 45263b37 Update project engine and documentation
-- 08:34 [agent not identified] changed: .agents_live/events.jsonl
-- 08:34 [agent not identified] changed: .agents_live/FEED.md
-- 08:34 [agent not identified] changed: .agents_live/events.jsonl
-- 08:34 [agent not identified] changed: .agents_live/FEED.md
-- 08:34 [agent not identified] commit: 92990dda Update project engine and documentation
-- 08:33 [agent not identified] changed: architecture/architecture image/watcher_control_panel.png
-- 08:33 [agent not identified] changed: .agents_live/events.jsonl
-- 08:33 [agent not identified] changed: .agents_live/FEED.md
-- 08:33 [agent not identified] changed: .agents_live/events.jsonl
-- 08:33 [agent not identified] changed: .agents_live/FEED.md
-- 08:33 [agent not identified] changed: .agents_live/events.jsonl
-- 08:33 [agent not identified] changed: .agents_live/FEED.md
-- 08:33 [agent not identified] changed: documentation/reference/files-engine.md
-- 08:33 [agent not identified] changed: documentation/reference/INDEX.md
