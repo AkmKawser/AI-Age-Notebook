@@ -5511,3 +5511,16 @@ This file records the chronological session log of all user requests, architectu
 - Renumbered active diagrams cleanly (`Figure 1`–`Figure 7`).
 - Rebuilt `sbe_gold_official.docx` (`2,473 KB`) via **`engine/scripts/universal_note_builder.py`** and updated **`16je6iDXAxbsY5UTzozjf49kf_a0Azs1cw2cvjuz9RXY`** in-place (`7/7` active pure-SVG 4K diagrams at `698.4 pt` + Slide 1 preview `i.0`).
 - **Rule 154 Archive Preserved:** `system_design_75_25_diagram.png` remains safely stored inside `01. Science of Backend / Assets / Images/` (`1OyGzKVYU9zJlfYy2vzwcdj2a0Rz7P3jR`) — never deleted, simply unused in the Doc.
+
+## 2026-12-30 — Integrated 8 Custom Live-Path Skeleton Diagrams (`P1–P8`) into `Science of Backend Engineering`
+- Created, visually verified (`MediaResolution="high"`), and permanently archived **8 pure-SVG 4K live-path skeleton diagrams** (`Rule 156`, zero posters, zero `75%/25%` boxes) in **`01. Science of Backend / Assets / Images/`** (`1OyGzKVYU9zJlfYy2vzwcdj2a0Rz7P3jR`):
+  - `skeleton_p1_request_response.png` (`12EGgRjeBFBRkkNRskF22opMpm9TqMoks`)
+  - `skeleton_p2_polling.png` (`1WHgVrqELRuHx83jrN9XSApImynn4eIxt`)
+  - `skeleton_p3_sse.png` (`1VPWWTECKw4M3WvOhKbopXoYb6LuY0H8K`)
+  - `skeleton_p4_websockets.png` (`1NsL_PQeBVCrYfxKJzOwIxw76l69l_oXT`)
+  - `skeleton_p5_webhooks.png` (`1W8ikEZlKzd9vWOBg_zuFZ6uJF0PdniAb`)
+  - `skeleton_p6_task_queues.png` (`12DR85sEkhDhjsBEFLIsr9das1UeoRrur`)
+  - `skeleton_p7_pubsub_kafka.png` (`1-3QMue0rP5VEoU8kF5g9vc37s6ZZc8l9`)
+  - `skeleton_p8_cron_batch_stream.png` (`1ry3d1ZoNk29OdD6EuaKLsqxforMl42lX`)
+- After user Rule 157 HITL approval, inserted each skeleton diagram directly under its matching **`Pattern 1`–`Pattern 8`** subsection inside Section `4.1` with **`What Figure N Teaches:`** + 3 bolded Rule 64 walkthrough lines (**0 back-to-back diagrams**, sequential **`Figure 1`–`Figure 15`**).
+- Rebuilt **`sbe_gold_official.docx`** (`4,661 KB`) via **`engine/scripts/universal_note_builder.py`** and updated **`16je6iDXAxbsY5UTzozjf49kf_a0Azs1cw2cvjuz9RXY`** in-place (`16` total embedded images = Slide 1 preview + `15` full-width `698.4 pt` diagrams; **`8. References`** strictly last).
