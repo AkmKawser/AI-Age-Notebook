@@ -257,3 +257,8 @@ share link in the table. There is no separate source file, list or folder.
 
 - **A diagram MUST be a diagram — NEVER a poster:** Ban dark gradient hero banners, pill badges, emoji icons, marketing footer bars, and HTML/CSS card grids.
 - Draw on a **clean white `#FFFFFF` canvas** as **pure SVG** (`1–1.5 px` strokes, minimalist line-art icons, real arrows/forks/loops/cylinders/dashed boundaries, short crisp labels). See `engine/diagram_style/VISUAL_ARCHITECTURES.md`.
+
+## Rule 157 — Mandatory HITL Placement Proposal Before Editing Existing Notes (All 3 Projects, added 2026-12-30)
+
+- **NEVER blindly append new content at the bottom of an existing Doc** (especially **never** after `References`!).
+- First read its live TOC (`gdocs readonly toc`), show a **Placement Proposal table** (`Content → Exact Section → Why → Alternative`), **wait for user approval**, and then insert **in-place** keeping `References` strictly last.
