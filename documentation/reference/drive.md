@@ -962,6 +962,8 @@ Folder for Application Frameworks. Holds the notes of this topic.
 | `0.23 Task Scheduling (Cron-style).gdoc` | Note: Task Scheduling (Cron-style) | Study this topic |
 | `0.24 Events & Listeners.gdoc` | Note: Events & Listeners | Study this topic |
 | `0.25 Email & Notifications.gdoc` | Note: Email & Notifications | Study this topic |
+| `0.26 API Documentation (OpenAPI   Swagger).gdoc` | Note: API Documentation (OpenAPI   Swagger) | Study this topic |
+| `0.27 Pagination, Filtering & Sorting.gdoc` | Note: Pagination, Filtering & Sorting | Study this topic |
 | `0.3 Application Starter Kits.gdoc` | Note: Application Starter Kits | Study this topic |
 | `0.4 Template Engines.gdoc` | 0.4 Template Engines: the method or comparison used for case studies | Start any new case study from it |
 | `0.5 Framework Architecture Deep Dive (MVC MVT).gdoc` | Note: Framework Architecture Deep Dive (MVC MVT) | Study this topic |
