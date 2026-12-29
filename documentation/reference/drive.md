@@ -940,12 +940,6 @@ Folder for Cloud Computing. Holds the notes of this topic.
 
 Folder for Application Frameworks. Holds the notes of this topic.
 
-| File | Purpose | Use case |
-|---|---|---|
-| `0.10 Migrations & Seeders.md` | Note: Migrations & Seeders | Study this topic |
-| `0.31 Frontend Assets & Bundling.md` | Note: Frontend Assets & Bundling | Study this topic |
-| `0.5 Framework Architecture Deep Dive (MVC MVT).md` | Note: Framework Architecture Deep Dive (MVC MVT) | Study this topic |
-
 ## `The Notebook/1. Fundamentals/Application Frameworks/0.0 Project Types and Features (23 Domains · 77 App Types)/`
 
 Folder for Project Types and Features (23 Domains · 77 App Types). Holds the notes of this topic.
