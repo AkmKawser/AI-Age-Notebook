@@ -1736,4 +1736,7 @@ Folder for The Art of Thinking (10 Cognitive Frameworks). Holds the notes of thi
 | `02_First_Principles_Thinking.jpg` | Note: 02_First_Principles_Thinking | Study this topic |
 | `03_The_Inversion_Principle.jpg` | Note: 03_The_Inversion_Principle | Study this topic |
 | `04_Second_Order_Thinking_Chestertons_Fence.jpg` | Note: 04_Second_Order_Thinking_Chestertons_Fence | Study this topic |
+| `05_Occams_And_Hanlons_Razors.jpg` | Note: 05_Occams_And_Hanlons_Razors | Study this topic |
+| `06_Bayesian_Updating.jpg` | Note: 06_Bayesian_Updating | Study this topic |
+| `07_Cognitive_Bias_Auditing.jpg` | Note: 07_Cognitive_Bias_Auditing | Study this topic |
 
