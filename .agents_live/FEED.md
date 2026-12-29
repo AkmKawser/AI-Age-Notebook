@@ -1,5 +1,22 @@
 # Live agent activity (newest first, information only)
 
+- 04:23 [agent not identified] changed: .agents_live/events.jsonl
+- 04:23 [agent not identified] changed: .agents_live/FEED.md
+- 04:23 [agent not identified] changed: .agents_live/events.jsonl
+- 04:23 [agent not identified] changed: .agents_live/FEED.md
+- 04:22 [agent not identified] changed: .agents_live/events.jsonl
+- 04:22 [agent not identified] changed: .agents_live/cursor-antigravity-4913b7c6-582.json
+- 04:22 [agent not identified] changed: .agents_live/FEED.md
+- 04:22 [agent not identified] changed: .agents_live/events.jsonl
+- 04:22 [agent not identified] changed: .agents_live/FEED.md
+- 04:22 [agent not identified] changed: .agents_live/events.jsonl
+- 04:22 [agent not identified] changed: .agents_live/FEED.md
+- 04:22 [agent not identified] changed: .agents_live/events.jsonl
+- 04:22 [agent not identified] changed: .agents_live/FEED.md
+- 04:22 [architecture-watcher] note: please update: README.md does not show the folder presentations/; folder_structure.py does not draw the folder presentations/
+- 04:22 [agent not identified] changed: .agents_live/events.jsonl
+- 04:22 [agent not identified] changed: .agents_live/FEED.md
+- 04:22 [agent not identified] commit: 1d84c7a0 Update project engine and documentation
 - 04:22 [agent not identified] changed: .agents_live/events.jsonl
 - 04:22 [agent not identified] changed: .agents_live/FEED.md
 - 04:22 [agent not identified] changed: engine/state/sheet_standards_changelog_raw.json
@@ -23,20 +40,3 @@
 - 04:21 [agent not identified] changed: presentations/science-of-backend/index.html
 - 04:21 [agent not identified] changed: presentations/science-of-backend/images/unified_master_100pct_zoom_v2.png
 - 04:21 [agent not identified] changed: presentations/science-of-backend/images/system_design_inside_osi.png
-- 04:21 [agent not identified] changed: presentations/science-of-backend/images/skeleton_p8_cron_batch_stream.png
-- 04:21 [agent not identified] changed: presentations/science-of-backend/images/skeleton_p7_pubsub_kafka.png
-- 04:21 [agent not identified] changed: presentations/science-of-backend/images/skeleton_p6_task_queues.png
-- 04:21 [agent not identified] changed: presentations/science-of-backend/images/skeleton_p5_webhooks.png
-- 04:21 [agent not identified] changed: presentations/science-of-backend/images/skeleton_p4_websockets.png
-- 04:21 [agent not identified] changed: presentations/science-of-backend/images/skeleton_p3_sse.png
-- 04:21 [agent not identified] changed: presentations/science-of-backend/images/skeleton_p2_polling.png
-- 04:21 [agent not identified] changed: presentations/science-of-backend/images/skeleton_p1_request_response.png
-- 04:21 [agent not identified] changed: presentations/science-of-backend/images/osi_p8_cron_batch_stream.png
-- 04:21 [agent not identified] changed: presentations/science-of-backend/images/osi_p7_pubsub_kafka.png
-- 04:21 [agent not identified] changed: presentations/science-of-backend/images/osi_p6_task_queues.png
-- 04:21 [agent not identified] changed: presentations/science-of-backend/images/osi_p5_webhooks.png
-- 04:21 [agent not identified] changed: presentations/science-of-backend/images/osi_p4_websockets.png
-- 04:21 [agent not identified] changed: presentations/science-of-backend/images/osi_p3_sse.png
-- 04:21 [agent not identified] changed: presentations/science-of-backend/images/osi_p2_polling.png
-- 04:21 [agent not identified] changed: presentations/science-of-backend/images/osi_p1_request_response.png
-- 04:21 [agent not identified] changed: presentations/science-of-backend/images/fig_ladder_rule138.png
