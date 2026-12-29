@@ -5558,3 +5558,8 @@ This file records the chronological session log of all user requests, architectu
 - Inserted **`unified_osi_comm_protocol_exec.png`** (`1SnpV3jfglaJAq9I9uxe8yPsxwF-tJC8Y`) as **`Figure 1`** right after the `topic_summary_card` + opening hook in Section `1. The Hook & Quick Takeaway`.
 - Renumbered **`Figure 1`–`Figure 24`** cleanly (`0` back-to-back violations).
 - Rebuilt **`sbe_rule158_final.docx`** (`7,917 KB`) via **`engine/scripts/universal_note_builder.py`** (**Rule 158 PDF-Book Portrait**) and uploaded cleanly in-place to **`16je6iDXAxbsY5UTzozjf49kf_a0Azs1cw2cvjuz9RXY`**.
+
+## 2026-12-30 — Swapped `Figure 1` to Illustrated `10×` Zoom Master Map v2 (`Science of Backend Engineering`)
+- Replaced **`Figure 1`** at the start of Section `1. The Hook & Quick Takeaway` with **`unified_master_100pct_zoom_v2.png`** (`1ETKwqrwGPw5SGrV2UovWhFZlb6JLDdO5`, `7.15 × 5.55 in` crisp full-page visual) + **ONE crisp summary paragraph** framing it as the summary of the entire document.
+- Rebuilt **`sbe_rule158_final.docx`** (`8,333 KB`) via **`engine/scripts/universal_note_builder.py`** (**Rule 158 PDF-Book Portrait**, `24` diagrams, `0` back-to-back violations) and uploaded cleanly in-place to **`16je6iDXAxbsY5UTzozjf49kf_a0Azs1cw2cvjuz9RXY`**.
+- All earlier draft diagrams remain safely archived in `01. Science of Backend / Assets / Images/` (`1OyGzKVYU9zJlfYy2vzwcdj2a0Rz7P3jR`, Rule 154).
