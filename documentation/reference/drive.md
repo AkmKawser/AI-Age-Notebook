@@ -212,6 +212,10 @@ Folder for Images. Holds the notes of this topic.
 | `fig3_rate_limiter_flow.png` | Note: fig3_rate_limiter_flow | Study this topic |
 | `fig4_3am_debugging_tree.png` | Note: fig4_3am_debugging_tree | Study this topic |
 | `fig_ladder_rule138.png` | Note: fig_ladder_rule138 | Study this topic |
+| `osi_p5_webhooks.png` | Note: osi_p5_webhooks | Study this topic |
+| `osi_p6_task_queues.png` | Note: osi_p6_task_queues | Study this topic |
+| `osi_p7_pubsub_kafka.png` | Note: osi_p7_pubsub_kafka | Study this topic |
+| `osi_p8_cron_batch_stream.png` | Note: osi_p8_cron_batch_stream | Study this topic |
 | `skeleton_p1_request_response.png` | Note: skeleton_p1_request_response | Study this topic |
 | `skeleton_p2_polling.png` | Note: skeleton_p2_polling | Study this topic |
 | `skeleton_p3_sse.png` | Note: skeleton_p3_sse | Study this topic |
