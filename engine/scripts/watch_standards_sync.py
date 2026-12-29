@@ -41,15 +41,19 @@ ACTIVITY_SCRIPT = REPO / "engine" / "scripts" / "watch_agent_activity.py"
 
 MASTER_SHEET_ID = "1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0"
 SHEET_TABS: list[tuple[str, int, str]] = [
-    ("1. Fundamentals", 1611281987, "A1:I300"),
-    ("2. HLD",          1012203717, "A1:I150"),
-    ("4. Projects",      356172344, "A1:I100"),
+    ("1. Fundamentals", 1611281987, "A1:J300"),
+    ("2. HLD",          1012203717, "A1:J150"),
+    ("4. Projects",      356172344, "A1:J100"),
 ]
+
+DOC_KEYS   = ("note", "builder", "diagram", "rules", "sd_rules")
+SLIDE_KEYS = ("slide", "opener", "movie", "gate", "rules")
 
 STANDARD_FILES: dict[str, tuple[str, Path]] = {
     "note":     ("9-Section Note Standard (Rule 116/138/151)", REPO / "documentation" / "note-gold-standard.md"),
     "builder":  ("Universal Note Builder (Rule 151)",          REPO / "engine" / "scripts" / "universal_note_builder.py"),
-    "slide":    ("30-Slide Zero-GIF Standard (Rule 138)",      REPO / "documentation" / "slide-gold-standard.md"),
+    "slide":    ("Cartoon Movie Slide Standard (Rule 152)",    REPO / "documentation" / "slide-gold-standard.md"),
+    "movie":    ("Cartoon Movie Engine (Rule 152)",            REPO / "engine" / "scripts" / "render_cartoon_movie.py"),
     "diagram":  ("Pro C4-Plus 4K Diagram Engine",              REPO / "engine" / "scripts" / "pro_c4_diagrams.py"),
     "opener":   ("Universal Opener Module",                    REPO / "engine" / "scripts" / "gdocs_notes" / "slides" / "universal_opener.py"),
     "rules":    ("Universal Rules",                            REPO / "rules" / "universal_rules.md"),
@@ -60,10 +64,11 @@ STANDARD_FILES: dict[str, tuple[str, Path]] = {
 LABELS = {
     "note":     "Note (8-Section / 9.7in / R151)",
     "builder":  "Universal Note Builder (R151)",
-    "slide":    "Slide (Zero-GIF / R138+)",
+    "slide":    "Slide (Cartoon Movie / R152)",
+    "movie":    "Cartoon Movie Engine (R152)",
     "diagram":  "Diagram (Pro C4-Plus 4K)",
     "opener":   "Opener (universal_opener.py)",
-    "rules":    "Universal Rules (R151)",
+    "rules":    "Universal Rules (R152)",
     "sd_rules": "System Design Rules",
     "gate":     "Rules Gate Checker",
 }
@@ -117,10 +122,11 @@ def read_sheet_notes(existing_notes: dict[str, dict] | None = None) -> tuple[lis
                     continue
                 title = str(r[1]).strip() if len(r) > 1 else ""
                 pillars = str(r[2]).strip() if len(r) > 2 else ""
-                # Canonical Rule 151 columns: D=Slides, E=Note Type, F=Status, G=Added On, H=System Design?, I=Standards Sync
+                # Canonical Rule 151/152 columns: D=Slides, E=Note Type, F=Status, G=Added On, H=System Design?, I=Doc Sync, J=Slide Sync
                 note_type = str(r[4]).strip() if len(r) > 4 else ""
                 status = str(r[5]).strip() if len(r) > 5 else ""
                 sheet_sync = str(r[8]).strip() if len(r) > 8 else ""
+                sheet_slide_sync = str(r[9]).strip() if len(r) > 9 else ""
                 is_written = status.lower() in WRITTEN_STATUSES or status.lower().startswith("written")
                 key = f"{tab_name}:{idx}"
                 rows.append({
@@ -134,6 +140,7 @@ def read_sheet_notes(existing_notes: dict[str, dict] | None = None) -> tuple[lis
                     "note_type": note_type,
                     "index_status": status,
                     "sheet_sync": sheet_sync,
+                    "sheet_slide_sync": sheet_slide_sync,
                     "written": is_written,
                 })
         except Exception:

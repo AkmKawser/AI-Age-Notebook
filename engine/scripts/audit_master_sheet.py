@@ -25,8 +25,8 @@ NS = {
 }
 ERRS = ("#REF!", "#ERROR!", "#VALUE!", "#NAME?", "#N/A", "#DIV/0!", "#NUM!")
 OUTLINE_TABS = ("1. Fundamentals", "2. HLD", "4. Projects")
-DROPDOWN_COLS = ("E", "F", "H", "I")
-NO_DROPDOWN_COLS = ("B", "D", "J", "K", "L")
+DROPDOWN_COLS = ("E", "F", "H", "I", "J")
+NO_DROPDOWN_COLS = ("B", "D", "K", "L", "M")
 
 
 def col_to_idx(col_str: str) -> int:
