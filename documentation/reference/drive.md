@@ -1235,8 +1235,6 @@ Folder for Backend Execution Patterns. Holds the notes of this topic.
 | File | Purpose | Use case |
 |---|---|---|
 | `0.2 How the Backend Accepts Connections (SYN Queue & Accept Queue).gdoc` | Note: How the Backend Accepts Connections (SYN Queue & Accept Queue) | Study this topic |
-| `0.3 Reading & Sending Socket Data (Kernel Receive & Send Buffers).gdoc` | Note: Reading & Sending Socket Data (Kernel Receive & Send Buffers) | Study this topic |
-| `0.4 The Listener, Acceptor & Reader Architecture.gdoc` | Note: The Listener, Acceptor & Reader Architecture | Study this topic |
 | `0.5 Single Listener, Acceptor & Reader Thread Pattern.gdoc` | Note: Single Listener, Acceptor & Reader Thread Pattern | Study this topic |
 | `0.6 Single Listener, Acceptor & Multiple Readers Thread Pattern.gdoc` | Note: Single Listener, Acceptor & Multiple Readers Thread Pattern | Study this topic |
 | `0.7 Single Listener, Acceptor, Reader with Message Load Balancing.gdoc` | Note: Single Listener, Acceptor, Reader with Message Load Balancing | Study this topic |
@@ -1279,6 +1277,32 @@ Folder for When to Use Threads (Processes vs. Threads vs. Async I-O). Holds the 
 | `0.12 When to Use Threads (Processes vs. Threads vs. Async I-O) — Master Storyboard.gslides` | Slide deck: When to Use Threads (Processes vs. Threads vs. Async I-O) — Master Storyboard | Revise one section |
 | `0.12 When to Use Threads (Processes vs. Threads vs. Async I-O).gdoc` | Note: When to Use Threads (Processes vs. Threads vs. Async I-O) | Study this topic |
 
+## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.2 How the Backend Accepts Connections (SYN Queue & Accept Queue)/`
+
+Folder for How the Backend Accepts Connections (SYN Queue & Accept Queue). Holds the notes of this topic.
+
+## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.3 Reading & Sending Socket Data (Kernel Receive & Send Buffers)/`
+
+Folder for Reading & Sending Socket Data (Kernel Receive & Send Buffers). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.3 Reading & Sending Socket Data (Kernel Receive & Send Buffers) — Master Storyboard.gslides` | Slide deck: Reading & Sending Socket Data (Kernel Receive & Send Buffers) — Master Storyboard | Revise one section |
+| `0.3 Reading & Sending Socket Data (Kernel Receive & Send Buffers).gdoc` | Note: Reading & Sending Socket Data (Kernel Receive & Send Buffers) | Study this topic |
+
+## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.4 The Listener, Acceptor & Reader Architecture/`
+
+Folder for The Listener, Acceptor & Reader Architecture. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.4 The Listener, Acceptor & Reader Architecture — Master Storyboard.gslides` | Slide deck: The Listener, Acceptor & Reader Architecture — Master Storyboard | Revise one section |
+| `0.4 The Listener, Acceptor & Reader Architecture.gdoc` | Note: The Listener, Acceptor & Reader Architecture | Study this topic |
+
+## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.5 Single Listener, Acceptor & Reader Thread Pattern/`
+
+Folder for Single Listener, Acceptor & Reader Thread Pattern. Holds the notes of this topic.
+
 ## `The Notebook/1. Fundamentals/Backend Execution Patterns/Slides - Backend Execution Patterns/`
 
 Slide decks for the note Backend Execution Patterns. Revise the note as slides.
@@ -1286,8 +1310,6 @@ Slide decks for the note Backend Execution Patterns. Revise the note as slides.
 | File | Purpose | Use case |
 |---|---|---|
 | `0.2 How the Backend Accepts Connections (SYN Queue & Accept Queue) — Master Storyboard.gslides` | Slide deck: How the Backend Accepts Connections (SYN Queue & Accept Queue) — Master Storyboard | Revise one section |
-| `0.3 Reading & Sending Socket Data (Kernel Receive & Send Buffers) — Master Storyboard.gslides` | Slide deck: Reading & Sending Socket Data (Kernel Receive & Send Buffers) — Master Storyboard | Revise one section |
-| `0.4 The Listener, Acceptor & Reader Architecture — Master Storyboard.gslides` | Slide deck: The Listener, Acceptor & Reader Architecture — Master Storyboard | Revise one section |
 | `0.5 Single Listener, Acceptor & Reader Thread Pattern — Master Storyboard.gslides` | Slide deck: Single Listener, Acceptor & Reader Thread Pattern — Master Storyboard | Revise one section |
 | `0.6 Single Listener, Acceptor & Multiple Readers Thread Pattern — Master Storyboard.gslides` | Slide deck: Single Listener, Acceptor & Multiple Readers Thread Pattern — Master Storyboard | Revise one section |
 | `0.7 Single Listener, Acceptor, Reader with Message Load Balancing — Master Storyboard.gslides` | Slide deck: Single Listener, Acceptor, Reader with Message Load Balancing — Master Storyboard | Revise one section |
