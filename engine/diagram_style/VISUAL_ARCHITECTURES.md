@@ -6,10 +6,19 @@
 
 ---
 
-## Core Principle: Real Technical Diagrams (NOT Posters!)
+## Core Principle: Real Technical Diagrams (A Diagram MUST Be a Diagram — NEVER a Poster!)
 
-- **NEVER build HTML posters:** No dark gradient hero banners, no pill badges, no emoji icons, no marketing footer strips, and no card-grid dashboards.
-- **Build real technical diagrams** (clean white canvas, crisp `1–1.5 px` ink/slate strokes, minimal flat SVG vector symbols, real architectural wiring, dashed system boundaries, branching flows, feedback loops, and plain short labels — just like `0. Visual Reference Library/`).
+> **User Mandate (2026-12-30):** *"I did not ask for a poster, I asked for diagrams."*
+
+| ❌ BANNED (Poster / Infographic UI) | ✅ REQUIRED (True Technical Diagram) |
+|---|---|
+| Dark gradient hero banners & colored title bars | Plain ink title on a **clean white `#FFFFFF` canvas** with a thin divider rule |
+| Rounded CSS card-grids & dashboard widgets | **Real spatial layout & architectural wiring** (solid/dashed arrows, forks, feedback loops, cylinders, dashed system boundaries) |
+| Pill badges, ratio ribbons & marketing footer strips | Short, plain technical labels directly on nodes and arrows + 1 subtle legend line if needed |
+| Emoji icons (`📱`, `🔥`, `🗄️`) | Minimalist **pure-SVG line-art icons** (`1.2–1.5 px` strokes) |
+| Paragraphs or bullet walls shoved into boxes | Crisp 1–4 word labels + meaningful geometry (`inside/outside`, `before/after`, `sync/async`) |
+
+- **Render Method:** Build technical diagrams directly as **pure SVG** (rendered at `4×` scale via Playwright to crisp typo-free PNG, Rule 151) — **never** as styled HTML/CSS landing-page cards.
 
 ## Synthesis First, Illustration Second
 
