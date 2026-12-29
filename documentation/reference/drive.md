@@ -972,6 +972,8 @@ Folder for Application Frameworks. Holds the notes of this topic.
 | `0.31 Frontend Assets & Bundling.md` | Note: Frontend Assets & Bundling | Study this topic |
 | `0.32 Search.gdoc` | Note: Search | Study this topic |
 | `0.33 API Versioning & Health Checks.gdoc` | Note: API Versioning & Health Checks | Study this topic |
+| `0.34 Microservices & Messaging (gRPC, Kafka, RabbitMQ).gdoc` | Note: Microservices & Messaging (gRPC, Kafka, RabbitMQ) | Study this topic |
+| `0.35 ORM Extras (Relationships, Query Builders, Factories, Soft Deletes).gdoc` | Note: ORM Extras (Relationships, Query Builders, Factories, Soft Deletes) | Study this topic |
 | `0.4 Template Engines.gdoc` | 0.4 Template Engines: the method or comparison used for case studies | Start any new case study from it |
 | `0.5 Framework Architecture Deep Dive (MVC MVT).gdoc` | Note: Framework Architecture Deep Dive (MVC MVT) | Study this topic |
 | `0.5 Framework Architecture Deep Dive (MVC MVT).md` | Note: Framework Architecture Deep Dive (MVC MVT) | Study this topic |
