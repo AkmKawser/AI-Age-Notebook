@@ -1,5 +1,14 @@
 # Live agent activity (newest first, information only)
 
+- 07:59 [agent not identified] changed: engine/state/note_standards_ledger.json
+- 07:59 [agent not identified] changed: .agents_live/events.jsonl
+- 07:59 [agent not identified] changed: .agents_live/FEED.md
+- 07:58 [agent not identified] changed: .agents_live/events.jsonl
+- 07:58 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
+- 07:58 [agent not identified] changed: .agents_live/FEED.md
+- 07:58 [agent not identified] commit: 84cafd84 Update project engine and documentation
+- 07:58 [agent not identified] changed: engine/state/note_standards_ledger.json
+- 07:58 [agent not identified] changed: documentation/standards-sync-status.md
 - 07:58 [agent not identified] changed: .agents_live/events.jsonl
 - 07:58 [agent not identified] changed: .agents_live/FEED.md
 - 07:58 [agent not identified] changed: .agents_live/events.jsonl
@@ -31,12 +40,3 @@
 - 07:58 [agent not identified] changed: .agents_live/events.jsonl
 - 07:58 [agent not identified] changed: .agents_live/FEED.md
 - 07:58 [antigravity] cloud write: gsheets mutate
-- 07:58 [agent not identified] changed: engine/scripts/watch_standards_sync.py
-- 07:58 [agent not identified] changed: .agents_live/events.jsonl
-- 07:58 [agent not identified] changed: .agents_live/FEED.md
-- 07:58 [agent not identified] changed: engine/scripts/build_standards_changelog.py
-- 07:58 [agent not identified] changed: .agents_live/events.jsonl
-- 07:58 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
-- 07:58 [agent not identified] changed: .agents_live/FEED.md
-- 07:57 [agent not identified] changed: engine/state/note_standards_ledger.json
-- 07:57 [agent not identified] changed: documentation/standards-sync-status.md

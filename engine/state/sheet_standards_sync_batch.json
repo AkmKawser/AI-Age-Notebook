@@ -1,1 +1,1415 @@
-[]
+[
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!I3",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J3",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J5",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J6",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J7",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J8",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J9",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!I10",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J10",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J11",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J12",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J13",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J14",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!I15",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J15",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J17",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J18",
+    "data": [
+      [
+        "Synced"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J19",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J20",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J21",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J22",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J23",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J24",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J25",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J26",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J27",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J28",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J29",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J31",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J33",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J34",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J36",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J40",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J42",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J57",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J58",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J59",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J60",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J61",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J62",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J63",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J64",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J65",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J66",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J67",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J68",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J70",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J71",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J72",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J73",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J74",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J75",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J76",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J77",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J78",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J79",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J80",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J81",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J82",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J83",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J84",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J85",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J86",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J87",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J88",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J89",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J90",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J91",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J92",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J93",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J94",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J95",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J96",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J97",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J98",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J99",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J100",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J101",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J102",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J103",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J104",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J105",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J106",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J107",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J109",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J110",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J111",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J112",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J113",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J114",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J115",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J116",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J117",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J118",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J119",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J120",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J121",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J122",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J123",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J124",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J125",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J126",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J127",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J128",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J129",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J130",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J132",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J133",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J134",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J135",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J136",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J137",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J138",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J139",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J140",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J141",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J142",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J143",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J144",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J145",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J169",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J177",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J178",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J179",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J180",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J182",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J183",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J184",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J185",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J186",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J187",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J188",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J189",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J191",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J209",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J210",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J212",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J213",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J214",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J215",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J217",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J218",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J219",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J220",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'1. Fundamentals'!J236",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'2. HLD'!I3",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'2. HLD'!J3",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'2. HLD'!J6",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'2. HLD'!J8",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'2. HLD'!J9",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'2. HLD'!J13",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'2. HLD'!J29",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'2. HLD'!J30",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'2. HLD'!J31",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'2. HLD'!J34",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'2. HLD'!J37",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  },
+  {
+    "op": "write",
+    "range": "'2. HLD'!J56",
+    "data": [
+      [
+        "Needs Update"
+      ]
+    ]
+  }
+]
