@@ -2072,3 +2072,19 @@ _Dedicated standard for all animated Google Slides presentations across every su
      - **Tier 3 (Guaranteed Fallback):** **Playwright Layered Vector Cartoon Scenes (`2560×1440` crisp 2K PNG)** starring the exact same consistent characters and props whenever Tier 1 quota is exhausted.
 - **Official Gold Standard Reference:** `0.13 WebRTC` (`1DqboO1IOz7g4DGkbBVUS351FxvTYfmfPQTSszcupflo`, **39 slides**, `Slides 27–36` = 10-scene cartoon movie).
 - **Enforcement:** Built into deck generators and checked by **Agent 05 (`rules-auditor`)** + `watch_rules_gate.py check --type deck`.
+
+
+### Rule 153: Mandatory Per-Note Folder Structure on Google Drive (One Note = One Matching Folder, added 2026-12-29)
+
+- **Directive:** Every sub-topic / study note on Google Drive **MUST** live inside its **own dedicated folder** whose name matches the Google Doc and Google Slides deck **identically** — **NEVER** dump multiple topic Google Docs flat inside one parent category folder, and **NEVER** create a single shared `Slides - <Category>` folder mixing unrelated decks.
+- **Canonical Structure:**
+  ```
+  <Category Folder>/                     (e.g., Application Frameworks/)
+    <Note Name>/                         (exact same name as the Doc & Slide)
+      <Note Name>                        (Google Doc)
+      <Note Name>                        (Google Slides deck — or related decks for that note)
+  ```
+- **Enforcement:**
+  - Applies to **every** new topic, category, and subject created by any agent.
+  - Before creating or uploading any Doc or Slides deck, verify its dedicated `<Note Name>/` folder exists inside the category folder and place both assets inside it.
+  - **Example (Fixed 2026-12-29):** All 36 `Application Frameworks` Docs (`0.0–0.35`) each live in their own identically named folder (`Application Frameworks/0.1 Programming Languages & Frameworks/0.1 Programming Languages & Frameworks`).
