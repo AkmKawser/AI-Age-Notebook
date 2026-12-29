@@ -1,5 +1,19 @@
 # Live agent activity (newest first, information only)
 
+- 08:26 [agent not identified] changed: .agents_live/events.jsonl
+- 08:26 [agent not identified] changed: .agents_live/FEED.md
+- 08:26 [agent not identified] changed: .agents_live/events.jsonl
+- 08:26 [agent not identified] changed: .agents_live/FEED.md
+- 08:25 [agent not identified] changed: .agents_live/events.jsonl
+- 08:25 [agent not identified] changed: .agents_live/FEED.md
+- 08:25 [antigravity] cloud write: gsheets mutate
+- 08:25 [agent not identified] changed: engine/state/note_standards_ledger.json
+- 08:25 [agent not identified] changed: documentation/standards-sync-status.md
+- 08:25 [agent not identified] changed: .agents_live/events.jsonl
+- 08:25 [agent not identified] changed: .agents_live/FEED.md
+- 08:25 [agent not identified] changed: .agents_live/events.jsonl
+- 08:25 [agent not identified] changed: .agents_live/FEED.md
+- 08:25 [agent not identified] commit: e75dede4 Update project engine and documentation
 - 08:25 [agent not identified] changed: .agents_live/events.jsonl
 - 08:25 [agent not identified] changed: .agents_live/FEED.md
 - 08:25 [agent not identified] changed: .agents_live/events.jsonl
@@ -20,20 +34,6 @@
 - 08:24 [agent not identified] changed: .agents_live/FEED.md
 - 08:24 [agent not identified] changed: engine/state/note_standards_ledger.json
 - 08:24 [agent not identified] changed: documentation/standards-sync-status.md
-- 08:24 [agent not identified] changed: .agents_live/events.jsonl
-- 08:24 [agent not identified] changed: .agents_live/FEED.md
-- 08:24 [agent not identified] changed: .agents_live/events.jsonl
-- 08:24 [agent not identified] changed: .agents_live/FEED.md
-- 08:24 [agent not identified] changed: .agents_live/events.jsonl
-- 08:24 [agent not identified] changed: .agents_live/FEED.md
-- 08:24 [agent not identified] commit: 7ea5332d Update project engine and documentation
-- 08:24 [agent not identified] changed: .agents_live/events.jsonl
-- 08:24 [agent not identified] changed: .agents_live/FEED.md
-- 08:24 [agent not identified] changed: .agents_live/events.jsonl
-- 08:24 [agent not identified] changed: .agents_live/FEED.md
-- 08:24 [agent not identified] changed: .agents_live/events.jsonl
-- 08:24 [agent not identified] changed: .agents_live/FEED.md
-- 08:24 [agent not identified] commit: da2715ea Update project engine and documentation
 - 08:24 [agent not identified] changed: .agents_live/events.jsonl
 - 08:24 [agent not identified] changed: .agents_live/FEED.md
 - 08:24 [agent not identified] changed: .agents_live/events.jsonl
