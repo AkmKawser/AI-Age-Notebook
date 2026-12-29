@@ -214,6 +214,7 @@ Folder for Images. Holds the notes of this topic.
 
 | File | Purpose | Use case |
 |---|---|---|
+| `50_Questions_System_Design_Interview.jpg` | Note: 50_Questions_System_Design_Interview | Study this topic |
 | `all_8_patterns_osi_stack.png` | Note: all_8_patterns_osi_stack | Study this topic |
 | `fig1_2x3_master_map.png` | Note: fig1_2x3_master_map | Study this topic |
 | `fig2_zero_to_scale.png` | Note: fig2_zero_to_scale | Study this topic |
