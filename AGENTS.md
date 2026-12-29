@@ -263,3 +263,10 @@ share link in the table. There is no separate source file, list or folder.
 - **NEVER blindly append new content at the bottom of an existing Doc** (especially **never** after `References`!) and **never** wipe old concepts unasked.
 - **Gate 1 — Ask Mode First:** Whenever adding content to or updating an existing note, ask whether the user wants **Option A: Modify In-Place** (keep current note, edit only the approved section) or **Option B: Full Remake (Zero Concept Loss)** (rebuild fresh from scratch **while carrying over 100% of existing concepts, insights, facts, analogies, and archived `Assets/Images/`** — never drop old knowledge!).
 - **Gate 2 — Placement Proposal (for Modify In-Place):** Read the live TOC (`gdocs readonly toc`), show a **Placement Proposal table** (`Content → Exact Section → Why → Alternative`), **wait for user approval**, and then insert **in-place** keeping `References` strictly last.
+
+## Rule 158 — Official PDF-Book Portrait Format (`8.5" × 11.0"`), Anti-Gap Pagination & Zero Raw Markdown (All 3 Projects, added 2026-12-30)
+
+- **Always build Docs through `engine/scripts/universal_note_builder.py`** (never ad-hoc HTML converters!).
+- **US Letter Portrait `8.5" × 11.0"`** (`0.65"` L/R, `0.58"` T/B → `7.20 in` / `518.4 pt` printable width) · **`9.8 pt` body (`1.18` spacing)** · **`15.0 pt` Option A `Heading 2` banners** · **`8.6 / 8.4 pt` tables & `Consolas` code** · **pure-SVG 4K diagrams (`7.15 in` wide, `3.85 in` max height, Rule 156)** · **Slide 1 preview `4.20 in`**.
+- **Anti-Gap Pagination:** `keep_with_next` on headings/subheads/images/captions, `cantSplit` on table rows, `widow_control` on paragraphs, **zero raw `##/###/####` leaks**.
+- **Sync Status:** Any note not built to Rule 158 stays **`Needs Update`** (`Doc Sync`) in `watch_standards_sync.py`.

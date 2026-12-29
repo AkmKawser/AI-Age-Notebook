@@ -214,7 +214,7 @@
             "values": [
               {
                 "userEnteredValue": {
-                  "stringValue": "Auto-synced by watch_standards_sync.py (v3 Dual-Track)   ·   Last Checked: 30/12/2026 02:15 AM   ·   Col I = Doc Sync  |  Col J = Slide Sync"
+                  "stringValue": "Auto-synced by watch_standards_sync.py (v3 Dual-Track)   ·   Last Checked: 30/12/2026 02:16 AM   ·   Col I = Doc Sync  |  Col J = Slide Sync"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -516,7 +516,7 @@
             "values": [
               {
                 "userEnteredValue": {
-                  "stringValue": "Rule 151 · DOC-45529e0c"
+                  "stringValue": "Rule 151 · DOC-620f8f8e"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -580,7 +580,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Rule 152 · SLD-e6471653"
+                  "stringValue": "Rule 152 · SLD-281be5ef"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -1214,7 +1214,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "0d0448d1"
+                  "stringValue": "227dfb46"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -1438,7 +1438,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "06166973"
+                  "stringValue": "bae457ca"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -1662,7 +1662,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "69d9f4ce"
+                  "stringValue": "97c3221c"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -1886,7 +1886,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "69d9f4ce"
+                  "stringValue": "97c3221c"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -2558,7 +2558,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "06166973"
+                  "stringValue": "bae457ca"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -2782,7 +2782,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "0d0448d1"
+                  "stringValue": "227dfb46"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -4818,6 +4818,454 @@
             "values": [
               {
                 "userEnteredValue": {
+                  "stringValue": "30/12/2026 02:16 AM"
+                },
+                "userEnteredFormat": {
+                  "backgroundColor": {
+                    "red": 1.0,
+                    "green": 1.0,
+                    "blue": 1.0
+                  },
+                  "horizontalAlignment": "LEFT",
+                  "verticalAlignment": "TOP",
+                  "wrapStrategy": "WRAP",
+                  "padding": {
+                    "top": 4,
+                    "bottom": 4,
+                    "left": 8,
+                    "right": 8
+                  },
+                  "textFormat": {
+                    "fontFamily": "Arial",
+                    "fontSize": 8,
+                    "bold": false,
+                    "italic": false,
+                    "foregroundColor": {
+                      "red": 0.2,
+                      "green": 0.2549,
+                      "blue": 0.3333
+                    }
+                  }
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "Google Doc\nDOC-620f8f8e"
+                },
+                "userEnteredFormat": {
+                  "backgroundColor": {
+                    "red": 1.0,
+                    "green": 1.0,
+                    "blue": 1.0
+                  },
+                  "horizontalAlignment": "LEFT",
+                  "verticalAlignment": "TOP",
+                  "wrapStrategy": "WRAP",
+                  "padding": {
+                    "top": 4,
+                    "bottom": 4,
+                    "left": 8,
+                    "right": 8
+                  },
+                  "textFormat": {
+                    "fontFamily": "Arial",
+                    "fontSize": 8,
+                    "bold": true,
+                    "italic": false,
+                    "foregroundColor": {
+                      "red": 0.2157,
+                      "green": 0.1882,
+                      "blue": 0.6392
+                    }
+                  }
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "Auto-Detected Standard Drift"
+                },
+                "userEnteredFormat": {
+                  "backgroundColor": {
+                    "red": 1.0,
+                    "green": 1.0,
+                    "blue": 1.0
+                  },
+                  "horizontalAlignment": "LEFT",
+                  "verticalAlignment": "TOP",
+                  "wrapStrategy": "WRAP",
+                  "padding": {
+                    "top": 4,
+                    "bottom": 4,
+                    "left": 8,
+                    "right": 8
+                  },
+                  "textFormat": {
+                    "fontFamily": "Arial",
+                    "fontSize": 8,
+                    "bold": true,
+                    "italic": false,
+                    "foregroundColor": {
+                      "red": 0.0588,
+                      "green": 0.0902,
+                      "blue": 0.1647
+                    }
+                  }
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "Watcher detected modified standard file(s): Universal Note Builder (R151). Older Synced rows flipped to Needs Update."
+                },
+                "userEnteredFormat": {
+                  "backgroundColor": {
+                    "red": 1.0,
+                    "green": 1.0,
+                    "blue": 1.0
+                  },
+                  "horizontalAlignment": "LEFT",
+                  "verticalAlignment": "TOP",
+                  "wrapStrategy": "WRAP",
+                  "padding": {
+                    "top": 4,
+                    "bottom": 4,
+                    "left": 8,
+                    "right": 8
+                  },
+                  "textFormat": {
+                    "fontFamily": "Arial",
+                    "fontSize": 8,
+                    "bold": false,
+                    "italic": false,
+                    "foregroundColor": {
+                      "red": 0.1176,
+                      "green": 0.1608,
+                      "blue": 0.2314
+                    }
+                  }
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "Universal Note Builder (R151)"
+                },
+                "userEnteredFormat": {
+                  "backgroundColor": {
+                    "red": 1.0,
+                    "green": 1.0,
+                    "blue": 1.0
+                  },
+                  "horizontalAlignment": "LEFT",
+                  "verticalAlignment": "TOP",
+                  "wrapStrategy": "WRAP",
+                  "padding": {
+                    "top": 4,
+                    "bottom": 4,
+                    "left": 8,
+                    "right": 8
+                  },
+                  "textFormat": {
+                    "fontFamily": "Arial",
+                    "fontSize": 8,
+                    "bold": false,
+                    "italic": false,
+                    "foregroundColor": {
+                      "red": 0.2784,
+                      "green": 0.3333,
+                      "blue": 0.4118
+                    }
+                  }
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "Active"
+                },
+                "userEnteredFormat": {
+                  "backgroundColor": {
+                    "red": 1.0,
+                    "green": 1.0,
+                    "blue": 1.0
+                  },
+                  "horizontalAlignment": "CENTER",
+                  "verticalAlignment": "TOP",
+                  "wrapStrategy": "WRAP",
+                  "padding": {
+                    "top": 4,
+                    "bottom": 4,
+                    "left": 8,
+                    "right": 8
+                  },
+                  "textFormat": {
+                    "fontFamily": "Arial",
+                    "fontSize": 8,
+                    "bold": true,
+                    "italic": false,
+                    "foregroundColor": {
+                      "red": 0.0824,
+                      "green": 0.502,
+                      "blue": 0.2392
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "fields": "userEnteredValue,userEnteredFormat"
+      }
+    },
+    {
+      "updateDimensionProperties": {
+        "range": {
+          "sheetId": 1009470665,
+          "dimension": "ROWS",
+          "startIndex": 28,
+          "endIndex": 29
+        },
+        "properties": {
+          "pixelSize": 48
+        },
+        "fields": "pixelSize"
+      }
+    },
+    {
+      "updateCells": {
+        "range": {
+          "sheetId": 1009470665,
+          "startRowIndex": 29,
+          "endRowIndex": 30,
+          "startColumnIndex": 0,
+          "endColumnIndex": 6
+        },
+        "rows": [
+          {
+            "values": [
+              {
+                "userEnteredValue": {
+                  "stringValue": "30/12/2026 02:16 AM"
+                },
+                "userEnteredFormat": {
+                  "backgroundColor": {
+                    "red": 0.9412,
+                    "green": 0.9922,
+                    "blue": 0.9804
+                  },
+                  "horizontalAlignment": "LEFT",
+                  "verticalAlignment": "TOP",
+                  "wrapStrategy": "WRAP",
+                  "padding": {
+                    "top": 4,
+                    "bottom": 4,
+                    "left": 8,
+                    "right": 8
+                  },
+                  "textFormat": {
+                    "fontFamily": "Arial",
+                    "fontSize": 8,
+                    "bold": false,
+                    "italic": false,
+                    "foregroundColor": {
+                      "red": 0.2,
+                      "green": 0.2549,
+                      "blue": 0.3333
+                    }
+                  }
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "Doc + Slide\nDOC-eff6c971 / SLD-281be5ef"
+                },
+                "userEnteredFormat": {
+                  "backgroundColor": {
+                    "red": 0.9412,
+                    "green": 0.9922,
+                    "blue": 0.9804
+                  },
+                  "horizontalAlignment": "LEFT",
+                  "verticalAlignment": "TOP",
+                  "wrapStrategy": "WRAP",
+                  "padding": {
+                    "top": 4,
+                    "bottom": 4,
+                    "left": 8,
+                    "right": 8
+                  },
+                  "textFormat": {
+                    "fontFamily": "Arial",
+                    "fontSize": 8,
+                    "bold": true,
+                    "italic": false,
+                    "foregroundColor": {
+                      "red": 0.0588,
+                      "green": 0.4627,
+                      "blue": 0.4314
+                    }
+                  }
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "Auto-Detected Standard Drift"
+                },
+                "userEnteredFormat": {
+                  "backgroundColor": {
+                    "red": 0.9412,
+                    "green": 0.9922,
+                    "blue": 0.9804
+                  },
+                  "horizontalAlignment": "LEFT",
+                  "verticalAlignment": "TOP",
+                  "wrapStrategy": "WRAP",
+                  "padding": {
+                    "top": 4,
+                    "bottom": 4,
+                    "left": 8,
+                    "right": 8
+                  },
+                  "textFormat": {
+                    "fontFamily": "Arial",
+                    "fontSize": 8,
+                    "bold": true,
+                    "italic": false,
+                    "foregroundColor": {
+                      "red": 0.0588,
+                      "green": 0.0902,
+                      "blue": 0.1647
+                    }
+                  }
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "Watcher detected modified standard file(s): Note (8-Section / 9.7in / R151), Universal Note Builder (R151), Universal Rules (R152), Universal Rules (R152). Older Synced rows flipped to Needs Update."
+                },
+                "userEnteredFormat": {
+                  "backgroundColor": {
+                    "red": 0.9412,
+                    "green": 0.9922,
+                    "blue": 0.9804
+                  },
+                  "horizontalAlignment": "LEFT",
+                  "verticalAlignment": "TOP",
+                  "wrapStrategy": "WRAP",
+                  "padding": {
+                    "top": 4,
+                    "bottom": 4,
+                    "left": 8,
+                    "right": 8
+                  },
+                  "textFormat": {
+                    "fontFamily": "Arial",
+                    "fontSize": 8,
+                    "bold": false,
+                    "italic": false,
+                    "foregroundColor": {
+                      "red": 0.1176,
+                      "green": 0.1608,
+                      "blue": 0.2314
+                    }
+                  }
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "Note (8-Section / 9.7in / R151), Universal Note Builder (R151), Universal Rules (R152), Universal Rules (R152)"
+                },
+                "userEnteredFormat": {
+                  "backgroundColor": {
+                    "red": 0.9412,
+                    "green": 0.9922,
+                    "blue": 0.9804
+                  },
+                  "horizontalAlignment": "LEFT",
+                  "verticalAlignment": "TOP",
+                  "wrapStrategy": "WRAP",
+                  "padding": {
+                    "top": 4,
+                    "bottom": 4,
+                    "left": 8,
+                    "right": 8
+                  },
+                  "textFormat": {
+                    "fontFamily": "Arial",
+                    "fontSize": 8,
+                    "bold": false,
+                    "italic": false,
+                    "foregroundColor": {
+                      "red": 0.2784,
+                      "green": 0.3333,
+                      "blue": 0.4118
+                    }
+                  }
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "Previous"
+                },
+                "userEnteredFormat": {
+                  "backgroundColor": {
+                    "red": 0.9412,
+                    "green": 0.9922,
+                    "blue": 0.9804
+                  },
+                  "horizontalAlignment": "CENTER",
+                  "verticalAlignment": "TOP",
+                  "wrapStrategy": "WRAP",
+                  "padding": {
+                    "top": 4,
+                    "bottom": 4,
+                    "left": 8,
+                    "right": 8
+                  },
+                  "textFormat": {
+                    "fontFamily": "Arial",
+                    "fontSize": 8,
+                    "bold": true,
+                    "italic": false,
+                    "foregroundColor": {
+                      "red": 0.3922,
+                      "green": 0.4549,
+                      "blue": 0.5451
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "fields": "userEnteredValue,userEnteredFormat"
+      }
+    },
+    {
+      "updateDimensionProperties": {
+        "range": {
+          "sheetId": 1009470665,
+          "dimension": "ROWS",
+          "startIndex": 29,
+          "endIndex": 30
+        },
+        "properties": {
+          "pixelSize": 48
+        },
+        "fields": "pixelSize"
+      }
+    },
+    {
+      "updateCells": {
+        "range": {
+          "sheetId": 1009470665,
+          "startRowIndex": 30,
+          "endRowIndex": 31,
+          "startColumnIndex": 0,
+          "endColumnIndex": 6
+        },
+        "rows": [
+          {
+            "values": [
+              {
+                "userEnteredValue": {
                   "stringValue": "30/12/2026 01:24 AM"
                 },
                 "userEnteredFormat": {
@@ -4978,7 +5426,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Active"
+                  "stringValue": "Previous"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -5001,9 +5449,9 @@
                     "bold": true,
                     "italic": false,
                     "foregroundColor": {
-                      "red": 0.0824,
-                      "green": 0.502,
-                      "blue": 0.2392
+                      "red": 0.3922,
+                      "green": 0.4549,
+                      "blue": 0.5451
                     }
                   }
                 }
@@ -5019,8 +5467,8 @@
         "range": {
           "sheetId": 1009470665,
           "dimension": "ROWS",
-          "startIndex": 28,
-          "endIndex": 29
+          "startIndex": 30,
+          "endIndex": 31
         },
         "properties": {
           "pixelSize": 48
@@ -5032,8 +5480,8 @@
       "updateCells": {
         "range": {
           "sheetId": 1009470665,
-          "startRowIndex": 29,
-          "endRowIndex": 30,
+          "startRowIndex": 31,
+          "endRowIndex": 32,
           "startColumnIndex": 0,
           "endColumnIndex": 6
         },
@@ -5243,8 +5691,8 @@
         "range": {
           "sheetId": 1009470665,
           "dimension": "ROWS",
-          "startIndex": 29,
-          "endIndex": 30
+          "startIndex": 31,
+          "endIndex": 32
         },
         "properties": {
           "pixelSize": 48
@@ -5256,8 +5704,8 @@
       "updateCells": {
         "range": {
           "sheetId": 1009470665,
-          "startRowIndex": 30,
-          "endRowIndex": 31,
+          "startRowIndex": 32,
+          "endRowIndex": 33,
           "startColumnIndex": 0,
           "endColumnIndex": 6
         },
@@ -5467,8 +5915,8 @@
         "range": {
           "sheetId": 1009470665,
           "dimension": "ROWS",
-          "startIndex": 30,
-          "endIndex": 31
+          "startIndex": 32,
+          "endIndex": 33
         },
         "properties": {
           "pixelSize": 48
@@ -5480,8 +5928,8 @@
       "updateCells": {
         "range": {
           "sheetId": 1009470665,
-          "startRowIndex": 31,
-          "endRowIndex": 32,
+          "startRowIndex": 33,
+          "endRowIndex": 34,
           "startColumnIndex": 0,
           "endColumnIndex": 6
         },
@@ -5691,8 +6139,8 @@
         "range": {
           "sheetId": 1009470665,
           "dimension": "ROWS",
-          "startIndex": 31,
-          "endIndex": 32
+          "startIndex": 33,
+          "endIndex": 34
         },
         "properties": {
           "pixelSize": 48
@@ -5704,8 +6152,8 @@
       "updateCells": {
         "range": {
           "sheetId": 1009470665,
-          "startRowIndex": 32,
-          "endRowIndex": 33,
+          "startRowIndex": 34,
+          "endRowIndex": 35,
           "startColumnIndex": 0,
           "endColumnIndex": 6
         },
@@ -5915,8 +6363,8 @@
         "range": {
           "sheetId": 1009470665,
           "dimension": "ROWS",
-          "startIndex": 32,
-          "endIndex": 33
+          "startIndex": 34,
+          "endIndex": 35
         },
         "properties": {
           "pixelSize": 48
@@ -5928,8 +6376,8 @@
       "updateCells": {
         "range": {
           "sheetId": 1009470665,
-          "startRowIndex": 33,
-          "endRowIndex": 34,
+          "startRowIndex": 35,
+          "endRowIndex": 36,
           "startColumnIndex": 0,
           "endColumnIndex": 6
         },
@@ -6139,8 +6587,8 @@
         "range": {
           "sheetId": 1009470665,
           "dimension": "ROWS",
-          "startIndex": 33,
-          "endIndex": 34
+          "startIndex": 35,
+          "endIndex": 36
         },
         "properties": {
           "pixelSize": 48
@@ -6152,8 +6600,8 @@
       "updateCells": {
         "range": {
           "sheetId": 1009470665,
-          "startRowIndex": 34,
-          "endRowIndex": 35,
+          "startRowIndex": 36,
+          "endRowIndex": 37,
           "startColumnIndex": 0,
           "endColumnIndex": 6
         },
@@ -6363,8 +6811,8 @@
         "range": {
           "sheetId": 1009470665,
           "dimension": "ROWS",
-          "startIndex": 34,
-          "endIndex": 35
+          "startIndex": 36,
+          "endIndex": 37
         },
         "properties": {
           "pixelSize": 48
@@ -6376,8 +6824,8 @@
       "updateCells": {
         "range": {
           "sheetId": 1009470665,
-          "startRowIndex": 35,
-          "endRowIndex": 36,
+          "startRowIndex": 37,
+          "endRowIndex": 38,
           "startColumnIndex": 0,
           "endColumnIndex": 6
         },
@@ -6587,8 +7035,8 @@
         "range": {
           "sheetId": 1009470665,
           "dimension": "ROWS",
-          "startIndex": 35,
-          "endIndex": 36
+          "startIndex": 37,
+          "endIndex": 38
         },
         "properties": {
           "pixelSize": 48
@@ -6600,8 +7048,8 @@
       "updateCells": {
         "range": {
           "sheetId": 1009470665,
-          "startRowIndex": 36,
-          "endRowIndex": 37,
+          "startRowIndex": 38,
+          "endRowIndex": 39,
           "startColumnIndex": 0,
           "endColumnIndex": 6
         },
@@ -6811,8 +7259,8 @@
         "range": {
           "sheetId": 1009470665,
           "dimension": "ROWS",
-          "startIndex": 36,
-          "endIndex": 37
+          "startIndex": 38,
+          "endIndex": 39
         },
         "properties": {
           "pixelSize": 48
@@ -6824,8 +7272,8 @@
       "updateCells": {
         "range": {
           "sheetId": 1009470665,
-          "startRowIndex": 37,
-          "endRowIndex": 38,
+          "startRowIndex": 39,
+          "endRowIndex": 40,
           "startColumnIndex": 0,
           "endColumnIndex": 6
         },
@@ -7035,8 +7483,8 @@
         "range": {
           "sheetId": 1009470665,
           "dimension": "ROWS",
-          "startIndex": 37,
-          "endIndex": 38
+          "startIndex": 39,
+          "endIndex": 40
         },
         "properties": {
           "pixelSize": 48
@@ -7048,8 +7496,8 @@
       "updateCells": {
         "range": {
           "sheetId": 1009470665,
-          "startRowIndex": 38,
-          "endRowIndex": 39,
+          "startRowIndex": 40,
+          "endRowIndex": 41,
           "startColumnIndex": 0,
           "endColumnIndex": 6
         },
@@ -7259,8 +7707,8 @@
         "range": {
           "sheetId": 1009470665,
           "dimension": "ROWS",
-          "startIndex": 38,
-          "endIndex": 39
+          "startIndex": 40,
+          "endIndex": 41
         },
         "properties": {
           "pixelSize": 48
@@ -7272,8 +7720,8 @@
       "updateCells": {
         "range": {
           "sheetId": 1009470665,
-          "startRowIndex": 39,
-          "endRowIndex": 40,
+          "startRowIndex": 41,
+          "endRowIndex": 42,
           "startColumnIndex": 0,
           "endColumnIndex": 6
         },
@@ -7483,8 +7931,8 @@
         "range": {
           "sheetId": 1009470665,
           "dimension": "ROWS",
-          "startIndex": 39,
-          "endIndex": 40
+          "startIndex": 41,
+          "endIndex": 42
         },
         "properties": {
           "pixelSize": 48
@@ -7615,7 +8063,7 @@
         "range": {
           "sheetId": 1009470665,
           "startRowIndex": 27,
-          "endRowIndex": 40,
+          "endRowIndex": 42,
           "startColumnIndex": 0,
           "endColumnIndex": 6
         },

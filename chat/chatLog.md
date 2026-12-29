@@ -5534,3 +5534,9 @@ This file records the chronological session log of all user requests, architectu
 - Caught & stripped **3 leaked raw markdown heading prefixes (`####`)** from `sbe_spec.json` (`0` remaining).
 - Rebuilt via **`engine/scripts/universal_note_builder.py`** and applied typeset **PDF-Book anti-gap rules** (`8.5" × 11.0"` Portrait, `0.58"` T/B, `0.65"` L/R): `keep_with_next` on all `Heading 2`, `▸` subheads, `Pattern N` headings, and image paragraphs; `cantSplit` on all table rows; `widow_control` on all paragraphs; tightened book density (`1.18` line spacing, `3.5 pt` paragraph gap, `3.85 in` max diagram height).
 - Uploaded cleanly in-place to **`16je6iDXAxbsY5UTzozjf49kf_a0Azs1cw2cvjuz9RXY`**.
+
+## 2026-12-30 — Officially Locked Rule 158 (PDF-Book Portrait `8.5" × 11.0"`, Anti-Gap Pagination & Pure-SVG 4K Standard)
+- Updated **all 5 core standard files**: `engine/scripts/universal_note_builder.py`, `documentation/note-gold-standard.md`, `rules/universal_rules.md` (**Rule 158**), `AGENTS.md`, and `multi_agent/agents/05_rules_auditor.md`.
+- Every future note now defaults directly in `universal_note_builder.py` to: **US Letter Portrait `8.5" × 11.0"`** (`7.20 in` printable width), `9.8 pt` body (`1.18` spacing), `15.0 pt` Option A centered `Heading 2` banners, `8.6 / 8.4 pt` tables & `Consolas` code, pure-SVG 4K diagrams (`7.15 in` wide, `3.85 in` max height, **Rule 156**), **`keep_with_next` / `cantSplit` / `widow_control` anti-gap pagination**, and **zero raw `##/###/####` markdown leaks**.
+- Smoke-tested `universal_note_builder.py` (`4,661 KB` clean `.docx`).
+- Standards sync hash automatically rolled to **`STD-55250d63`** (**Doc: `DOC-eff6c971` | Slide: `SLD-281be5ef`**) so all older notes stay flagged **`Needs Update`**.
