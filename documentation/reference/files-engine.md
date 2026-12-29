@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1625 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1629 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -216,6 +216,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `audit_rendering.py` | scripts/audit_rendering.py Universal Zero-Failure Markdown & Diagram Rendering Auditor | Run to report problems; changes nothing |
 | `audit_source_completeness.py` | Layer 3 — 4-Dimension Universal Source Completeness Auditor (Rules 138, 140, 141, 142, 143). | Run to report problems; changes nothing |
 | `build_pro_c4_library.py` | Generate and scaffold the complete Pro C4-Plus diagram asset library (Rule 113). | Run to build a file, page or diagram |
+| `build_standards_changelog.py` | Builds the colorful, auto-synced 'Standards Changelog' tab payloads for the Master Google Sheet. | Run to build a file, page or diagram |
 | `create_diagram_script.py` | Dedicated Diagram Script Generator Engine. | Run or imported by the note tools |
 | `draw_move_rest_decide_map.py` | Draws the one-page "Move, Rest, Decide" map: one request's path on top, the three jobs and their tools below. | Run or imported by the note tools |
 | `extract_chapters.py` | scripts/extract_chapters.py Parses and generates comprehensive markdown files for all 40 chapters of 'UML Diagramming: A Case Study Approach' by Dr. Suriya Sundaramoorthy. | Run to take text or pictures out of a source |
@@ -272,6 +273,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `alex_xu_diagrams.cpython-314.pyc` | File: Alex xu diagrams.cpython 314 | Kept with this topic |
 | `alex_xu_patterns.cpython-314.pyc` | File: Alex xu patterns.cpython 314 | Kept with this topic |
 | `audit_rendering.cpython-314.pyc` | File: Audit rendering.cpython 314 | Kept with this topic |
+| `build_standards_changelog.cpython-314.pyc` | File: Build standards changelog.cpython 314 | Kept with this topic |
 | `convert_all_svgs_to_gif.cpython-314.pyc` | File: Convert all svgs to gif.cpython 314 | Kept with this topic |
 | `create_diagram_script.cpython-314.pyc` | File: Create diagram script.cpython 314 | Kept with this topic |
 | `draw_move_rest_decide_map.cpython-314.pyc` | File: Draw move rest decide map.cpython 314 | Kept with this topic |
@@ -1358,8 +1360,10 @@ The Networking series: note text, learning lists and builders.
 | `sheet_drive_sync_decisions.jsonl` | File: Sheet drive sync decisions | Kept with this topic |
 | `sheet_drive_sync_snapshot.json` | Data or settings: Sheet drive sync snapshot | Read by the script of the same area |
 | `sheet_memory.md` | Note: Sheet memory | Read for this topic |
+| `sheet_standards_changelog_raw.json` | Data or settings: Sheet standards changelog raw | Read by the script of the same area |
 | `sheet_standards_sync_batch.json` | Data or settings: Sheet standards sync batch | Read by the script of the same area |
 | `sheet_standards_sync_raw.json` | Data or settings: Sheet standards sync raw | Read by the script of the same area |
+| `standards_changelog_history.json` | Data or settings: Standards changelog history | Read by the script of the same area |
 | `standards_sync_tab.txt` | File: Standards sync tab | Kept with this topic |
 | `watch_sheet_drive_sync.lock` | File: Watch sheet drive sync | Kept with this topic |
 | `watch_standards_sync.lock` | File: Watch standards sync | Kept with this topic |

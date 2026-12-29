@@ -251,6 +251,11 @@ def scan(announce_on_drift: bool = False) -> dict:
     save_ledger(ledger)
     write_report(ledger)
     export_sheet_batches(ledger)
+    try:
+        import build_standards_changelog
+        build_standards_changelog.build_changelog_payload(ledger, changed_doc=changed_doc, changed_slide=changed_slide)
+    except Exception:
+        pass
 
     drifted_parts = []
     if prev_doc and prev_doc != doc_hash:
