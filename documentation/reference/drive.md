@@ -31,8 +31,6 @@ Folder for Backend Communication Design Patterns. Holds the notes of this topic.
 | File | Purpose | Use case |
 |---|---|---|
 | `0.7 Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming.gdoc` | Note: Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming | Study this topic |
-| `0.8 Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling).gdoc` | Note: Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling) | Study this topic |
-| `0.9 Stateful vs. Stateless Backends.gdoc` | Note: Stateful vs. Stateless Backends | Study this topic |
 
 ## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.1 Request–Response Pattern (Anatomy & Mechanics)/`
 
@@ -94,6 +92,26 @@ Folder for Webhooks (Reverse APIs & Outbound Event Callbacks). Holds the notes o
 | File | Purpose | Use case |
 |---|---|---|
 | `0.6 Webhooks (Reverse APIs & Outbound Event Callbacks).gdoc` | Note: Webhooks (Reverse APIs & Outbound Event Callbacks) | Study this topic |
+
+## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.7 Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming/`
+
+Folder for Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming. Holds the notes of this topic.
+
+## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.8 Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling)/`
+
+Folder for Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.8 Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling).gdoc` | Note: Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling) | Study this topic |
+
+## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.9 Stateful vs. Stateless Backends/`
+
+Folder for Stateful vs. Stateless Backends. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.9 Stateful vs. Stateless Backends.gdoc` | Note: Stateful vs. Stateless Backends | Study this topic |
 
 ## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/Slides - Backend Communication Design Patterns/`
 
