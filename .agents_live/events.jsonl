@@ -1532,3 +1532,21 @@
 {"t": 1798502548.4647245, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
 {"t": 1798502553.5851684, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
 {"t": 1798502553.5855985, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798502558.7103229, "kind": "changed", "what": ".agents_live/cursor-antigravity-1a7d74bb-57c.json", "agent": "", "session": ""}
+{"t": 1798502558.7106493, "kind": "changed", "what": ".agents_live/cursor-antigravity-c53207b7-017.json", "agent": "", "session": ""}
+{"t": 1798502558.7108765, "kind": "changed", "what": ".agents_live/cursor-antigravity-fbc48978-373.json", "agent": "", "session": ""}
+{"t": 1798502558.8338182, "kind": "commit", "what": "9fc9305f Update project engine and documentation", "agent": "", "session": ""}
+{"t": 1798502563.9078422, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798502563.9081974, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798502569.0727403, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798502569.0731647, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798502569.0735073, "kind": "changed", "what": "documentation/reference/INDEX.md", "agent": "", "session": ""}
+{"t": 1798502569.0739152, "kind": "changed", "what": "documentation/reference/files-project.md", "agent": "", "session": ""}
+{"t": 1798502574.2093623, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798502574.209663, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798502574.2098665, "kind": "changed", "what": "documentation/standards-sync-status.md", "agent": "", "session": ""}
+{"t": 1798502574.2101374, "kind": "changed", "what": "engine/state/note_standards_ledger.json", "agent": "", "session": ""}
+{"t": 1798502579.322804, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798502579.3231902, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798502584.4401739, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798502584.4404848, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
