@@ -28,10 +28,6 @@ Folder for Science of Backend. Holds the notes of this topic.
 
 Folder for Backend Communication Design Patterns. Holds the notes of this topic.
 
-| File | Purpose | Use case |
-|---|---|---|
-| `0.7 Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming.gdoc` | Note: Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming | Study this topic |
-
 ## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.1 Request–Response Pattern (Anatomy & Mechanics)/`
 
 Folder for Request–Response Pattern (Anatomy & Mechanics). Holds the notes of this topic.
@@ -47,11 +43,18 @@ Folder for Sidecar Pattern (Decoupled Infrastructure Proxy). Holds the notes of 
 | File | Purpose | Use case |
 |---|---|---|
 | `0.10 Sidecar Pattern (Decoupled Infrastructure Proxy).gdoc` | Note: Sidecar Pattern (Decoupled Infrastructure Proxy) | Study this topic |
-| `0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker).gdoc` | Note: Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker) | Study this topic |
 
 ## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker)/`
 
 Folder for Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker). Holds the notes of this topic.
+
+## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker) (1)/`
+
+Folder for Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker) (1). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker).gdoc` | Note: Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker) | Study this topic |
 
 ## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.2 Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget)/`
 
@@ -96,6 +99,14 @@ Folder for Webhooks (Reverse APIs & Outbound Event Callbacks). Holds the notes o
 ## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.7 Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming/`
 
 Folder for Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming. Holds the notes of this topic.
+
+## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.7 Publish–Subscribe (Pub-Sub), Competing Consumers & Event Streaming/`
+
+Folder for Publish–Subscribe (Pub-Sub), Competing Consumers & Event Streaming. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.7 Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming.gdoc` | Note: Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming | Study this topic |
 
 ## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.8 Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling)/`
 
@@ -1303,10 +1314,6 @@ Folder for ORM   Database Layer. Holds the notes of this topic.
 
 Folder for Backend Execution Patterns. Holds the notes of this topic.
 
-| File | Purpose | Use case |
-|---|---|---|
-| `0.2 How the Backend Accepts Connections (SYN Queue & Accept Queue).gdoc` | Note: How the Backend Accepts Connections (SYN Queue & Accept Queue) | Study this topic |
-
 ## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.1 Processes, Threads & CPU Time Competition (Kernel Scheduling)/`
 
 Folder for Processes, Threads & CPU Time Competition (Kernel Scheduling). Holds the notes of this topic.
@@ -1346,6 +1353,15 @@ Folder for When to Use Threads (Processes vs. Threads vs. Async I-O). Holds the 
 ## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.2 How the Backend Accepts Connections (SYN Queue & Accept Queue)/`
 
 Folder for How the Backend Accepts Connections (SYN Queue & Accept Queue). Holds the notes of this topic.
+
+## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.2 How the Backend Accepts Connections (SYN Queue & Accept Queue) (1)/`
+
+Folder for How the Backend Accepts Connections (SYN Queue & Accept Queue) (1). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.2 How the Backend Accepts Connections (SYN Queue & Accept Queue) — Master Storyboard.gslides` | Slide deck: How the Backend Accepts Connections (SYN Queue & Accept Queue) — Master Storyboard | Revise one section |
+| `0.2 How the Backend Accepts Connections (SYN Queue & Accept Queue).gdoc` | Note: How the Backend Accepts Connections (SYN Queue & Accept Queue) | Study this topic |
 
 ## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.3 Reading & Sending Socket Data (Kernel Receive & Send Buffers)/`
 
@@ -1410,21 +1426,9 @@ Folder for Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUS
 | `0.9 Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT) — Master Storyboard.gslides` | Slide deck: Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT) — Master Storyboard | Revise one section |
 | `0.9 Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT).gdoc` | Note: Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT) | Study this topic |
 
-## `The Notebook/1. Fundamentals/Backend Execution Patterns/Slides - Backend Execution Patterns/`
-
-Slide decks for the note Backend Execution Patterns. Revise the note as slides.
-
-| File | Purpose | Use case |
-|---|---|---|
-| `0.2 How the Backend Accepts Connections (SYN Queue & Accept Queue) — Master Storyboard.gslides` | Slide deck: How the Backend Accepts Connections (SYN Queue & Accept Queue) — Master Storyboard | Revise one section |
-
 ## `The Notebook/1. Fundamentals/Backend Protocols/`
 
 Folder for Backend Protocols. Holds the notes of this topic.
-
-| File | Purpose | Use case |
-|---|---|---|
-| `0.8 HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS).gdoc` | Note: HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) | Study this topic |
 
 ## `The Notebook/1. Fundamentals/Backend Protocols/0.1 Protocol Properties (Format, State, Duplex, Framing & Encoding)/`
 
@@ -1529,6 +1533,15 @@ Folder for HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking). H
 
 Folder for HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS). Holds the notes of this topic.
 
+## `The Notebook/1. Fundamentals/Backend Protocols/0.8 HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) (1)/`
+
+Folder for HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) (1). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.8 HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) — Master Storyboard.gslides` | Slide deck: HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) — Master Storyboard | Revise one section |
+| `0.8 HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS).gdoc` | Note: HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) | Study this topic |
+
 ## `The Notebook/1. Fundamentals/Backend Protocols/0.9 WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging)/`
 
 Folder for WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging). Holds the notes of this topic.
@@ -1537,14 +1550,6 @@ Folder for WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging). Holds the 
 |---|---|---|
 | `0.9 WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) — Master Storyboard.gslides` | Slide deck: WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) — Master Storyboard | Revise one section |
 | `0.9 WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging).gdoc` | Note: WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) | Study this topic |
-
-## `The Notebook/1. Fundamentals/Backend Protocols/Slides - Backend Protocols/`
-
-Slide decks for the note Backend Protocols. Revise the note as slides.
-
-| File | Purpose | Use case |
-|---|---|---|
-| `0.8 HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) — Master Storyboard.gslides` | Slide deck: HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) — Master Storyboard | Revise one section |
 
 ## `The Notebook/2. HLD/`
 
