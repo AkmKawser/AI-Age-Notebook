@@ -1839,3 +1839,27 @@
 {"t": 1798569986.7639434, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
 {"t": 1798569991.8677895, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
 {"t": 1798569991.8681042, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798569996.9841568, "kind": "changed", "what": "documentation/standards-sync-status.md", "agent": "", "session": ""}
+{"t": 1798569996.9844573, "kind": "changed", "what": "engine/state/note_standards_ledger.json", "agent": "", "session": ""}
+{"t": 1798569996.9847617, "kind": "changed", "what": "engine/state/sheet_standards_changelog_raw.json", "agent": "", "session": ""}
+{"t": 1798569997.0672, "kind": "commit", "what": "c546192e Update project engine and documentation", "agent": "", "session": ""}
+{"t": 1798570002.1286175, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798570002.1288886, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798570007.2249408, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798570007.2252629, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798570012.3241208, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798570012.3244379, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798570017.4217327, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798570017.422015, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798570022.5191772, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798570022.519493, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798570025.6280937, "kind": "cloud write", "what": "gdocs mutate", "agent": "antigravity", "session": "c5fa64a7-e4d"}
+{"t": 1798570027.6246963, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798570027.6250322, "kind": "changed", "what": ".agents_live/cursor-antigravity-c5fa64a7-e4d.json", "agent": "", "session": ""}
+{"t": 1798570027.6253057, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798570032.7342663, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798570032.734587, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798570037.8434653, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798570037.8437662, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798570042.9563065, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798570042.9566607, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
