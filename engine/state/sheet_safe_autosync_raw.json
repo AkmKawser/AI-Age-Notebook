@@ -4,8 +4,8 @@
       "updateCells": {
         "range": {
           "sheetId": 1611281987,
-          "startRowIndex": 40,
-          "endRowIndex": 41,
+          "startRowIndex": 29,
+          "endRowIndex": 30,
           "startColumnIndex": 0,
           "endColumnIndex": 1
         },
@@ -14,7 +14,7 @@
             "values": [
               {
                 "userEnteredValue": {
-                  "stringValue": "▸  OPERATING SYSTEMS   ·   14 topics"
+                  "stringValue": "▸  API   ·   11 topics"
                 }
               }
             ]
@@ -28,7 +28,7 @@
         "range": {
           "sheetId": 9001001,
           "startRowIndex": 1,
-          "endRowIndex": 355,
+          "endRowIndex": 356,
           "startColumnIndex": 0,
           "endColumnIndex": 12
         },
@@ -40,7 +40,7 @@
         "range": {
           "sheetId": 9001001,
           "startRowIndex": 1,
-          "endRowIndex": 351,
+          "endRowIndex": 352,
           "startColumnIndex": 0,
           "endColumnIndex": 12
         },
@@ -2207,6 +2207,70 @@
               {
                 "userEnteredValue": {
                   "stringValue": "1. Fundamentals|API|0.8 HATEOAS & When Not to Use REST"
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "3"
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "Planned"
+                }
+              }
+            ]
+          },
+          {
+            "values": [
+              {
+                "userEnteredValue": {
+                  "stringValue": "1. Fundamentals"
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "API"
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "0.9 HTTP Status Codes (1xx–5xx Complete Reference, REST & Error Semantics)"
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "Catalog"
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "Planned"
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "Yes"
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "—"
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": ""
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": ""
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "1. Fundamentals|API|0.9 HTTP Status Codes (1xx–5xx Complete Reference, REST & Error Semantics)"
                 }
               },
               {
