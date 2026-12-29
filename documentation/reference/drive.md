@@ -1235,8 +1235,6 @@ Folder for Backend Execution Patterns. Holds the notes of this topic.
 | File | Purpose | Use case |
 |---|---|---|
 | `0.2 How the Backend Accepts Connections (SYN Queue & Accept Queue).gdoc` | Note: How the Backend Accepts Connections (SYN Queue & Accept Queue) | Study this topic |
-| `0.7 Single Listener, Acceptor, Reader with Message Load Balancing.gdoc` | Note: Single Listener, Acceptor, Reader with Message Load Balancing | Study this topic |
-| `0.8 Multiple Acceptor Threads on a Single Socket Pattern.gdoc` | Note: Multiple Acceptor Threads on a Single Socket Pattern | Study this topic |
 | `0.9 Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT).gdoc` | Note: Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT) | Study this topic |
 
 ## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.1 Processes, Threads & CPU Time Competition (Kernel Scheduling)/`
@@ -1315,6 +1313,23 @@ Folder for Single Listener, Acceptor & Multiple Readers Thread Pattern. Holds th
 | `0.6 Single Listener, Acceptor & Multiple Readers Thread Pattern — Master Storyboard.gslides` | Slide deck: Single Listener, Acceptor & Multiple Readers Thread Pattern — Master Storyboard | Revise one section |
 | `0.6 Single Listener, Acceptor & Multiple Readers Thread Pattern.gdoc` | Note: Single Listener, Acceptor & Multiple Readers Thread Pattern | Study this topic |
 
+## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.7 Single Listener, Acceptor, Reader with Message Load Balancing/`
+
+Folder for Single Listener, Acceptor, Reader with Message Load Balancing. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.7 Single Listener, Acceptor, Reader with Message Load Balancing — Master Storyboard.gslides` | Slide deck: Single Listener, Acceptor, Reader with Message Load Balancing — Master Storyboard | Revise one section |
+| `0.7 Single Listener, Acceptor, Reader with Message Load Balancing.gdoc` | Note: Single Listener, Acceptor, Reader with Message Load Balancing | Study this topic |
+
+## `The Notebook/1. Fundamentals/Backend Execution Patterns/0.8 Multiple Acceptor Threads on a Single Socket Pattern/`
+
+Folder for Multiple Acceptor Threads on a Single Socket Pattern. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.8 Multiple Acceptor Threads on a Single Socket Pattern.gdoc` | Note: Multiple Acceptor Threads on a Single Socket Pattern | Study this topic |
+
 ## `The Notebook/1. Fundamentals/Backend Execution Patterns/Slides - Backend Execution Patterns/`
 
 Slide decks for the note Backend Execution Patterns. Revise the note as slides.
@@ -1322,7 +1337,6 @@ Slide decks for the note Backend Execution Patterns. Revise the note as slides.
 | File | Purpose | Use case |
 |---|---|---|
 | `0.2 How the Backend Accepts Connections (SYN Queue & Accept Queue) — Master Storyboard.gslides` | Slide deck: How the Backend Accepts Connections (SYN Queue & Accept Queue) — Master Storyboard | Revise one section |
-| `0.7 Single Listener, Acceptor, Reader with Message Load Balancing — Master Storyboard.gslides` | Slide deck: Single Listener, Acceptor, Reader with Message Load Balancing — Master Storyboard | Revise one section |
 | `0.8 Multiple Acceptor Threads on a Single Socket Pattern — Master Storyboard.gslides` | Slide deck: Multiple Acceptor Threads on a Single Socket Pattern — Master Storyboard | Revise one section |
 | `0.9 Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT) — Master Storyboard.gslides` | Slide deck: Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT) — Master Storyboard | Revise one section |
 
