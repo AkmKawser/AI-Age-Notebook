@@ -954,7 +954,10 @@ Folder for Application Frameworks. Holds the notes of this topic.
 | `0.16 Deployment   Containerization.gdoc` | Note: Deployment   Containerization | Study this topic |
 | `0.17 Validation.gdoc` | Note: Validation | Study this topic |
 | `0.18 Dependency Injection   IoC Container.gdoc` | Note: Dependency Injection   IoC Container | Study this topic |
+| `0.19 Error & Exception Handling.gdoc` | Note: Error & Exception Handling | Study this topic |
 | `0.2 Package & Dependency Managers.gdoc` | Note: Package & Dependency Managers | Study this topic |
+| `0.20 Security Hardening (CORS, CSRF, XSS, Rate Limiting).gdoc` | Note: Security Hardening (CORS, CSRF, XSS, Rate Limiting) | Study this topic |
+| `0.21 Sessions & Cookies.gdoc` | Note: Sessions & Cookies | Study this topic |
 | `0.3 Application Starter Kits.gdoc` | Note: Application Starter Kits | Study this topic |
 | `0.4 Template Engines.gdoc` | 0.4 Template Engines: the method or comparison used for case studies | Start any new case study from it |
 | `0.5 Framework Architecture Deep Dive (MVC MVT).gdoc` | Note: Framework Architecture Deep Dive (MVC MVT) | Study this topic |
