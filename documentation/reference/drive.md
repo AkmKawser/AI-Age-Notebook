@@ -30,12 +30,6 @@ Folder for Backend Communication Design Patterns. Holds the notes of this topic.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker).gdoc` | Note: Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker) | Study this topic |
-| `0.2 Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget).gdoc` | Note: Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget) | Study this topic |
-| `0.3 Short Polling vs. Long Polling (The Hanging GET).gdoc` | Note: Short Polling vs. Long Polling (The Hanging GET) | Study this topic |
-| `0.4 Push & WebSockets (Full-Duplex Bidirectional Streams).gdoc` | Note: Push & WebSockets (Full-Duplex Bidirectional Streams) | Study this topic |
-| `0.5 Server-Sent Events (SSE — Unidirectional HTTP Push).gdoc` | Note: Server-Sent Events (SSE — Unidirectional HTTP Push) | Study this topic |
-| `0.6 Webhooks (Reverse APIs & Outbound Event Callbacks).gdoc` | Note: Webhooks (Reverse APIs & Outbound Event Callbacks) | Study this topic |
 | `0.7 Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming.gdoc` | Note: Publish–Subscribe (Pub Sub), Competing Consumers & Event Streaming | Study this topic |
 | `0.8 Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling).gdoc` | Note: Multiplexing vs. Demultiplexing (HTTP 2 & Connection Pooling) | Study this topic |
 | `0.9 Stateful vs. Stateless Backends.gdoc` | Note: Stateful vs. Stateless Backends | Study this topic |
@@ -55,6 +49,51 @@ Folder for Sidecar Pattern (Decoupled Infrastructure Proxy). Holds the notes of 
 | File | Purpose | Use case |
 |---|---|---|
 | `0.10 Sidecar Pattern (Decoupled Infrastructure Proxy).gdoc` | Note: Sidecar Pattern (Decoupled Infrastructure Proxy) | Study this topic |
+| `0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker).gdoc` | Note: Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker) | Study this topic |
+
+## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker)/`
+
+Folder for Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker). Holds the notes of this topic.
+
+## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.2 Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget)/`
+
+Folder for Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.2 Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget).gdoc` | Note: Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget) | Study this topic |
+
+## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.3 Short Polling vs. Long Polling (The Hanging GET)/`
+
+Folder for Short Polling vs. Long Polling (The Hanging GET). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.3 Short Polling vs. Long Polling (The Hanging GET).gdoc` | Note: Short Polling vs. Long Polling (The Hanging GET) | Study this topic |
+
+## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.4 Push & WebSockets (Full-Duplex Bidirectional Streams)/`
+
+Folder for Push & WebSockets (Full-Duplex Bidirectional Streams). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.4 Push & WebSockets (Full-Duplex Bidirectional Streams).gdoc` | Note: Push & WebSockets (Full-Duplex Bidirectional Streams) | Study this topic |
+
+## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.5 Server-Sent Events (SSE — Unidirectional HTTP Push)/`
+
+Folder for Server-Sent Events (SSE — Unidirectional HTTP Push). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.5 Server-Sent Events (SSE — Unidirectional HTTP Push).gdoc` | Note: Server-Sent Events (SSE — Unidirectional HTTP Push) | Study this topic |
+
+## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/0.6 Webhooks (Reverse APIs & Outbound Event Callbacks)/`
+
+Folder for Webhooks (Reverse APIs & Outbound Event Callbacks). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.6 Webhooks (Reverse APIs & Outbound Event Callbacks).gdoc` | Note: Webhooks (Reverse APIs & Outbound Event Callbacks) | Study this topic |
 
 ## `The Notebook/1. Fundamentals/01. Science of Backend/05. Backend Communication Design Patterns/Slides - Backend Communication Design Patterns/`
 
