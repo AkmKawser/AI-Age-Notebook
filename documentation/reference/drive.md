@@ -944,6 +944,9 @@ Folder for Application Frameworks. Holds the notes of this topic.
 |---|---|---|
 | `0.0 Project Types and Features (23 Domains · 77 App Types).gdoc` | Note: Project Types and Features (23 Domains · 77 App Types) | Study this topic |
 | `0.1 Programming Languages & Frameworks.gdoc` | Note: Programming Languages & Frameworks | Study this topic |
+| `0.10 Migrations & Seeders.gdoc` | Note: Migrations & Seeders | Study this topic |
+| `0.10 Migrations & Seeders.md` | Note: Migrations & Seeders | Study this topic |
+| `0.11 Testing Frameworks.gdoc` | Note: Testing Frameworks | Study this topic |
 | `0.2 Package & Dependency Managers.gdoc` | Note: Package & Dependency Managers | Study this topic |
 | `0.3 Application Starter Kits.gdoc` | Note: Application Starter Kits | Study this topic |
 | `0.4 Template Engines.gdoc` | 0.4 Template Engines: the method or comparison used for case studies | Start any new case study from it |
@@ -952,6 +955,7 @@ Folder for Application Frameworks. Holds the notes of this topic.
 | `0.6 Request-Response Lifecycle & APIs.gdoc` | Note: Request-Response Lifecycle & APIs | Study this topic |
 | `0.7 Environment Variables.gdoc` | Note: Environment Variables | Study this topic |
 | `0.8 CLI Tools & Local Servers.gdoc` | Note: CLI Tools & Local Servers | Study this topic |
+| `0.9 ORM   Database Layer.gdoc` | Note: ORM   Database Layer | Study this topic |
 
 ## `The Notebook/1. Fundamentals/Application Frameworks/Slides - Application Frameworks/`
 
