@@ -943,11 +943,6 @@ Folder for Application Frameworks. Holds the notes of this topic.
 | File | Purpose | Use case |
 |---|---|---|
 | `0.10 Migrations & Seeders.md` | Note: Migrations & Seeders | Study this topic |
-| `0.15 Logging & Monitoring.gdoc` | Note: Logging & Monitoring | Study this topic |
-| `0.16 Deployment   Containerization.gdoc` | Note: Deployment   Containerization | Study this topic |
-| `0.17 Validation.gdoc` | Note: Validation | Study this topic |
-| `0.18 Dependency Injection   IoC Container.gdoc` | Note: Dependency Injection   IoC Container | Study this topic |
-| `0.19 Error & Exception Handling.gdoc` | Note: Error & Exception Handling | Study this topic |
 | `0.20 Security Hardening (CORS, CSRF, XSS, Rate Limiting).gdoc` | Note: Security Hardening (CORS, CSRF, XSS, Rate Limiting) | Study this topic |
 | `0.21 Sessions & Cookies.gdoc` | Note: Sessions & Cookies | Study this topic |
 | `0.22 File Uploads & Storage.gdoc` | Note: File Uploads & Storage | Study this topic |
@@ -1026,6 +1021,42 @@ Folder for Background Jobs   Task Queues. Holds the notes of this topic.
 ## `The Notebook/1. Fundamentals/Application Frameworks/0.15 Logging & Monitoring/`
 
 Folder for Logging & Monitoring. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.15 Logging & Monitoring.gdoc` | Note: Logging & Monitoring | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.16 Deployment   Containerization/`
+
+Folder for Deployment   Containerization. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.16 Deployment   Containerization.gdoc` | Note: Deployment   Containerization | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.17 Validation/`
+
+Folder for Validation. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.17 Validation.gdoc` | Note: Validation | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.18 Dependency Injection   IoC Container/`
+
+Folder for Dependency Injection   IoC Container. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.18 Dependency Injection   IoC Container.gdoc` | Note: Dependency Injection   IoC Container | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.19 Error & Exception Handling/`
+
+Folder for Error & Exception Handling. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.19 Error & Exception Handling.gdoc` | Note: Error & Exception Handling | Study this topic |
 
 ## `The Notebook/1. Fundamentals/Application Frameworks/0.2 Package & Dependency Managers/`
 
