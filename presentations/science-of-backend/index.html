@@ -596,7 +596,7 @@ function viewOSI() {
     <div class="osi-band ${l.cls} clickable" onclick="openLayer('${l.id}')">
       <div>
         <b>${l.num} · ${l.name}</b>
-        <span class="sub">${l.role.split(".")[0]}</span>
+        <span class="sub">${l.role.split(". ")[0].replace(/\.$/, "")}</span>
       </div>
       <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
         <span class="mono">${l.protos.split("·").slice(0,3).join("·").trim()}</span>
@@ -786,7 +786,12 @@ function render() {
     <span class="crumb ${i === stack.length - 1 ? 'current' : ''}" onclick="jumpStack(${i})">${labels[id]}</span>`).join("");
 }
 
-function go(id) { if (stack[stack.length - 1] !== id) { stack.push(id); render(); } }
+function go(id) {
+  const idx = stack.indexOf(id);
+  if (idx !== -1) { stack = stack.slice(0, idx + 1); }
+  else { stack.push(id); }
+  render();
+}
 function openLayer(id) { activeLayer = id; stack.push("layer_detail"); render(); }
 function openPattern(n) { activePat = n; stack.push("pat_detail"); render(); }
 function goBack() { if (stack.length > 1) { stack.pop(); render(); } }
