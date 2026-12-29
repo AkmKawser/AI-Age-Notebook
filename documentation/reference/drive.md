@@ -1365,6 +1365,15 @@ Folder for TLS (Transport Layer Security — Handshake, Keys & 0-RTT). Holds the
 | `0.6 TLS (Transport Layer Security — Handshake, Keys & 0-RTT) — Master Storyboard.gslides` | Slide deck: TLS (Transport Layer Security — Handshake, Keys & 0-RTT) — Master Storyboard | Revise one section |
 | `0.6 TLS (Transport Layer Security — Handshake, Keys & 0-RTT).gdoc` | Note: TLS (Transport Layer Security — Handshake, Keys & 0-RTT) | Study this topic |
 
+## `The Notebook/1. Fundamentals/Backend Protocols/0.7 HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking)/`
+
+Folder for HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.7 HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking) — Master Storyboard.gslides` | Slide deck: HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking) — Master Storyboard | Revise one section |
+| `0.7 HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking).gdoc` | Note: HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking) | Study this topic |
+
 ## `The Notebook/1. Fundamentals/Backend Protocols/Slides - Backend Protocols/`
 
 Slide decks for the note Backend Protocols. Revise the note as slides.
