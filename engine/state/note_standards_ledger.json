@@ -2,7 +2,7 @@
   "version": 3,
   "source": "google-sheet",
   "sheet_id": "1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0",
-  "current_std_hash": "f1bea439",
+  "current_std_hash": "641958b2",
   "component_hashes": {
     "note": "0d0448d1",
     "builder": "06166973",
@@ -10,13 +10,13 @@
     "movie": "912620f2",
     "diagram": "e9ca0f11",
     "opener": "3f13e803",
-    "rules": "8a53f847",
+    "rules": "748e2cfb",
     "sd_rules": "7274bdb1",
     "gate": "2b0bfe98"
   },
   "notes": {},
-  "last_scan": "2026-12-29 23:36",
+  "last_scan": "2026-12-29 23:37",
   "last_scan_live_sheet": false,
-  "doc_std_hash": "f1023659",
-  "slide_std_hash": "126c1deb"
+  "doc_std_hash": "b2ccde4f",
+  "slide_std_hash": "e1b1bf31"
 }

@@ -214,7 +214,7 @@
             "values": [
               {
                 "userEnteredValue": {
-                  "stringValue": "Auto-synced by watch_standards_sync.py (v3 Dual-Track)   ·   Last Checked: 29/12/2026 11:36 PM   ·   Col I = Doc Sync  |  Col J = Slide Sync"
+                  "stringValue": "Auto-synced by watch_standards_sync.py (v3 Dual-Track)   ·   Last Checked: 29/12/2026 11:37 PM   ·   Col I = Doc Sync  |  Col J = Slide Sync"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -516,7 +516,7 @@
             "values": [
               {
                 "userEnteredValue": {
-                  "stringValue": "Rule 151 · DOC-f1023659"
+                  "stringValue": "Rule 151 · DOC-b2ccde4f"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -580,7 +580,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Rule 152 · SLD-126c1deb"
+                  "stringValue": "Rule 152 · SLD-e1b1bf31"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -1662,7 +1662,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "8a53f847"
+                  "stringValue": "748e2cfb"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -1886,7 +1886,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "8a53f847"
+                  "stringValue": "748e2cfb"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -4818,7 +4818,7 @@
             "values": [
               {
                 "userEnteredValue": {
-                  "stringValue": "29/12/2026 09:55 AM"
+                  "stringValue": "29/12/2026 11:37 PM"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -4850,7 +4850,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Doc + Slide\nDOC-f1023659 / SLD-126c1deb"
+                  "stringValue": "Doc + Slide\nDOC-b2ccde4f / SLD-e1b1bf31"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -5042,7 +5042,7 @@
             "values": [
               {
                 "userEnteredValue": {
-                  "stringValue": "29/12/2026 08:52 AM"
+                  "stringValue": "29/12/2026 09:55 AM"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -5074,7 +5074,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Doc + Slide\nDOC-55d8a1f4 / SLD-d42a65a4"
+                  "stringValue": "Doc + Slide\nDOC-f1023659 / SLD-126c1deb"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -5266,7 +5266,7 @@
             "values": [
               {
                 "userEnteredValue": {
-                  "stringValue": "29/12/2026 07:56 AM"
+                  "stringValue": "29/12/2026 08:52 AM"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -5298,7 +5298,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Doc + Slide\nDOC-fe5bfc4c / SLD-6e5a1da1"
+                  "stringValue": "Doc + Slide\nDOC-55d8a1f4 / SLD-d42a65a4"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -5330,7 +5330,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Dual Sync + Source Tracker"
+                  "stringValue": "Auto-Detected Standard Drift"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -5362,7 +5362,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Split single Standards Sync into independent Doc Sync (Col I) & Slide Sync (Col J); added 34/34 Hussein Nasser 100% SOURCE_ONLY rows to _NoteSourcesDB & O:V Switcher."
+                  "stringValue": "Watcher detected modified standard file(s): Universal Rules (R152), Universal Rules (R152). Older Synced rows flipped to Needs Update."
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -5394,7 +5394,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "watch_standards_sync.py, audit_master_sheet.py, Master Sheet"
+                  "stringValue": "Universal Rules (R152), Universal Rules (R152)"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -5490,7 +5490,7 @@
             "values": [
               {
                 "userEnteredValue": {
-                  "stringValue": "29/12/2026 06:15 AM"
+                  "stringValue": "29/12/2026 07:56 AM"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -5522,7 +5522,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Google Slide\nSLD-6e5a1da1"
+                  "stringValue": "Doc + Slide\nDOC-fe5bfc4c / SLD-6e5a1da1"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -5545,16 +5545,16 @@
                     "bold": true,
                     "italic": false,
                     "foregroundColor": {
-                      "red": 0.4275,
-                      "green": 0.1569,
-                      "blue": 0.851
+                      "red": 0.0588,
+                      "green": 0.4627,
+                      "blue": 0.4314
                     }
                   }
                 }
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Rule 152 (Cartoon Movie)"
+                  "stringValue": "Dual Sync + Source Tracker"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -5586,7 +5586,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Replaced old static Comic slide with dynamic Multi-Scene Pure Cartoon Movie (hand-crafted visual storytelling, zero recycled note text, nothing preserved). 0.2 OSI Model (57 slides) is the gold sample."
+                  "stringValue": "Split single Standards Sync into independent Doc Sync (Col I) & Slide Sync (Col J); added 34/34 Hussein Nasser 100% SOURCE_ONLY rows to _NoteSourcesDB & O:V Switcher."
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -5618,7 +5618,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "slide-gold-standard.md, render_cartoon_movie.py, watch_rules_gate.py"
+                  "stringValue": "watch_standards_sync.py, audit_master_sheet.py, Master Sheet"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -5714,7 +5714,7 @@
             "values": [
               {
                 "userEnteredValue": {
-                  "stringValue": "28/12/2026 11:30 PM"
+                  "stringValue": "29/12/2026 06:15 AM"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -5746,7 +5746,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Google Doc\nDOC-fe5bfc4c"
+                  "stringValue": "Google Slide\nSLD-6e5a1da1"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -5769,16 +5769,16 @@
                     "bold": true,
                     "italic": false,
                     "foregroundColor": {
-                      "red": 0.2157,
-                      "green": 0.1882,
-                      "blue": 0.6392
+                      "red": 0.4275,
+                      "green": 0.1569,
+                      "blue": 0.851
                     }
                   }
                 }
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Rule 151 (8-Section + Summary)"
+                  "stringValue": "Rule 152 (Cartoon Movie)"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -5810,7 +5810,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Upgraded all 34 Hussein Nasser Docs: 9.7 in landscape, 11.5 pt body, 20 pt centered section titles, Sky-Blue Topic Sentence box + 2-col Summary Table (Stage/Part 11.5/11.8 pt), auto-embedded Slide 1 preview card."
+                  "stringValue": "Replaced old static Comic slide with dynamic Multi-Scene Pure Cartoon Movie (hand-crafted visual storytelling, zero recycled note text, nothing preserved). 0.2 OSI Model (57 slides) is the gold sample."
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -5842,7 +5842,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "note-gold-standard.md, universal_note_builder.py"
+                  "stringValue": "slide-gold-standard.md, render_cartoon_movie.py, watch_rules_gate.py"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -5938,7 +5938,7 @@
             "values": [
               {
                 "userEnteredValue": {
-                  "stringValue": "28/12/2026 08:40 PM"
+                  "stringValue": "28/12/2026 11:30 PM"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -5970,7 +5970,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Google Doc\nR149"
+                  "stringValue": "Google Doc\nDOC-fe5bfc4c"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -6002,7 +6002,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Rule 149 (SOURCE_ONLY Mode)"
+                  "stringValue": "Rule 151 (8-Section + Summary)"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -6034,7 +6034,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Added SOURCE_ONLY vs FULL_RESEARCH switch: strict 100% course fidelity with [1] only and 0 external RFCs/blogs when requested."
+                  "stringValue": "Upgraded all 34 Hussein Nasser Docs: 9.7 in landscape, 11.5 pt body, 20 pt centered section titles, Sky-Blue Topic Sentence box + 2-col Summary Table (Stage/Part 11.5/11.8 pt), auto-embedded Slide 1 preview card."
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -6066,7 +6066,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "universal_rules.md"
+                  "stringValue": "note-gold-standard.md, universal_note_builder.py"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -6098,7 +6098,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Superseded"
+                  "stringValue": "Previous"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -6162,7 +6162,7 @@
             "values": [
               {
                 "userEnteredValue": {
-                  "stringValue": "28/12/2026 05:10 PM"
+                  "stringValue": "28/12/2026 08:40 PM"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -6194,7 +6194,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Doc + Slide\nR146–R148"
+                  "stringValue": "Google Doc\nR149"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -6217,16 +6217,16 @@
                     "bold": true,
                     "italic": false,
                     "foregroundColor": {
-                      "red": 0.0588,
-                      "green": 0.4627,
-                      "blue": 0.4314
+                      "red": 0.2157,
+                      "green": 0.1882,
+                      "blue": 0.6392
                     }
                   }
                 }
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Rules 146–148 (Visuals & Links)"
+                  "stringValue": "Rule 149 (SOURCE_ONLY Mode)"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -6258,7 +6258,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Mandated 3-tier illustrated analogies (Nano Banana → Playwright 4K), 'What Figure N Teaches:' walkthroughs (0 back-to-back diagrams), and direct #slide=id.<OBJECT_ID> deep-slide links."
+                  "stringValue": "Added SOURCE_ONLY vs FULL_RESEARCH switch: strict 100% course fidelity with [1] only and 0 external RFCs/blogs when requested."
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -6290,7 +6290,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "universal_rules.md, pro_c4_diagrams.py"
+                  "stringValue": "universal_rules.md"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -6386,7 +6386,7 @@
             "values": [
               {
                 "userEnteredValue": {
-                  "stringValue": "28/12/2026 01:00 PM"
+                  "stringValue": "28/12/2026 05:10 PM"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -6418,7 +6418,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Doc + Slide\nR138–R142"
+                  "stringValue": "Doc + Slide\nR146–R148"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -6450,7 +6450,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Rules 138–142 (Clarity & Sources)"
+                  "stringValue": "Rules 146–148 (Visuals & Links)"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -6482,7 +6482,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Pattern → Protocol → Style → Tool 4-step ladder, removed giant glossary tables in favor of Blue #1D4ED8 inline defs, added yellow #FEF08A [Source: ...] tags and 95–100% concept capture."
+                  "stringValue": "Mandated 3-tier illustrated analogies (Nano Banana → Playwright 4K), 'What Figure N Teaches:' walkthroughs (0 back-to-back diagrams), and direct #slide=id.<OBJECT_ID> deep-slide links."
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -6514,7 +6514,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "universal_rules.md, watch_rules_gate.py"
+                  "stringValue": "universal_rules.md, pro_c4_diagrams.py"
                 },
                 "userEnteredFormat": {
                   "backgroundColor": {
@@ -6589,6 +6589,230 @@
           "dimension": "ROWS",
           "startIndex": 35,
           "endIndex": 36
+        },
+        "properties": {
+          "pixelSize": 48
+        },
+        "fields": "pixelSize"
+      }
+    },
+    {
+      "updateCells": {
+        "range": {
+          "sheetId": 1009470665,
+          "startRowIndex": 36,
+          "endRowIndex": 37,
+          "startColumnIndex": 0,
+          "endColumnIndex": 6
+        },
+        "rows": [
+          {
+            "values": [
+              {
+                "userEnteredValue": {
+                  "stringValue": "28/12/2026 01:00 PM"
+                },
+                "userEnteredFormat": {
+                  "backgroundColor": {
+                    "red": 1.0,
+                    "green": 1.0,
+                    "blue": 1.0
+                  },
+                  "horizontalAlignment": "LEFT",
+                  "verticalAlignment": "TOP",
+                  "wrapStrategy": "WRAP",
+                  "padding": {
+                    "top": 4,
+                    "bottom": 4,
+                    "left": 8,
+                    "right": 8
+                  },
+                  "textFormat": {
+                    "fontFamily": "Arial",
+                    "fontSize": 8,
+                    "bold": false,
+                    "italic": false,
+                    "foregroundColor": {
+                      "red": 0.2,
+                      "green": 0.2549,
+                      "blue": 0.3333
+                    }
+                  }
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "Doc + Slide\nR138–R142"
+                },
+                "userEnteredFormat": {
+                  "backgroundColor": {
+                    "red": 1.0,
+                    "green": 1.0,
+                    "blue": 1.0
+                  },
+                  "horizontalAlignment": "LEFT",
+                  "verticalAlignment": "TOP",
+                  "wrapStrategy": "WRAP",
+                  "padding": {
+                    "top": 4,
+                    "bottom": 4,
+                    "left": 8,
+                    "right": 8
+                  },
+                  "textFormat": {
+                    "fontFamily": "Arial",
+                    "fontSize": 8,
+                    "bold": true,
+                    "italic": false,
+                    "foregroundColor": {
+                      "red": 0.0588,
+                      "green": 0.4627,
+                      "blue": 0.4314
+                    }
+                  }
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "Rules 138–142 (Clarity & Sources)"
+                },
+                "userEnteredFormat": {
+                  "backgroundColor": {
+                    "red": 1.0,
+                    "green": 1.0,
+                    "blue": 1.0
+                  },
+                  "horizontalAlignment": "LEFT",
+                  "verticalAlignment": "TOP",
+                  "wrapStrategy": "WRAP",
+                  "padding": {
+                    "top": 4,
+                    "bottom": 4,
+                    "left": 8,
+                    "right": 8
+                  },
+                  "textFormat": {
+                    "fontFamily": "Arial",
+                    "fontSize": 8,
+                    "bold": true,
+                    "italic": false,
+                    "foregroundColor": {
+                      "red": 0.0588,
+                      "green": 0.0902,
+                      "blue": 0.1647
+                    }
+                  }
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "Pattern → Protocol → Style → Tool 4-step ladder, removed giant glossary tables in favor of Blue #1D4ED8 inline defs, added yellow #FEF08A [Source: ...] tags and 95–100% concept capture."
+                },
+                "userEnteredFormat": {
+                  "backgroundColor": {
+                    "red": 1.0,
+                    "green": 1.0,
+                    "blue": 1.0
+                  },
+                  "horizontalAlignment": "LEFT",
+                  "verticalAlignment": "TOP",
+                  "wrapStrategy": "WRAP",
+                  "padding": {
+                    "top": 4,
+                    "bottom": 4,
+                    "left": 8,
+                    "right": 8
+                  },
+                  "textFormat": {
+                    "fontFamily": "Arial",
+                    "fontSize": 8,
+                    "bold": false,
+                    "italic": false,
+                    "foregroundColor": {
+                      "red": 0.1176,
+                      "green": 0.1608,
+                      "blue": 0.2314
+                    }
+                  }
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "universal_rules.md, watch_rules_gate.py"
+                },
+                "userEnteredFormat": {
+                  "backgroundColor": {
+                    "red": 1.0,
+                    "green": 1.0,
+                    "blue": 1.0
+                  },
+                  "horizontalAlignment": "LEFT",
+                  "verticalAlignment": "TOP",
+                  "wrapStrategy": "WRAP",
+                  "padding": {
+                    "top": 4,
+                    "bottom": 4,
+                    "left": 8,
+                    "right": 8
+                  },
+                  "textFormat": {
+                    "fontFamily": "Arial",
+                    "fontSize": 8,
+                    "bold": false,
+                    "italic": false,
+                    "foregroundColor": {
+                      "red": 0.2784,
+                      "green": 0.3333,
+                      "blue": 0.4118
+                    }
+                  }
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "Superseded"
+                },
+                "userEnteredFormat": {
+                  "backgroundColor": {
+                    "red": 1.0,
+                    "green": 1.0,
+                    "blue": 1.0
+                  },
+                  "horizontalAlignment": "CENTER",
+                  "verticalAlignment": "TOP",
+                  "wrapStrategy": "WRAP",
+                  "padding": {
+                    "top": 4,
+                    "bottom": 4,
+                    "left": 8,
+                    "right": 8
+                  },
+                  "textFormat": {
+                    "fontFamily": "Arial",
+                    "fontSize": 8,
+                    "bold": true,
+                    "italic": false,
+                    "foregroundColor": {
+                      "red": 0.3922,
+                      "green": 0.4549,
+                      "blue": 0.5451
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "fields": "userEnteredValue,userEnteredFormat"
+      }
+    },
+    {
+      "updateDimensionProperties": {
+        "range": {
+          "sheetId": 1009470665,
+          "dimension": "ROWS",
+          "startIndex": 36,
+          "endIndex": 37
         },
         "properties": {
           "pixelSize": 48
@@ -6719,7 +6943,7 @@
         "range": {
           "sheetId": 1009470665,
           "startRowIndex": 27,
-          "endRowIndex": 36,
+          "endRowIndex": 37,
           "startColumnIndex": 0,
           "endColumnIndex": 6
         },

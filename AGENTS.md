@@ -247,3 +247,8 @@ share link in the table. There is no separate source file, list or folder.
 - Across **`1. Coding`**, **`2. Development`**, and **`3. Artificial Intelligence`**, every note folder MUST contain **`Assets/Images/`** (`<Note Name>/Assets/Images/`).
 - Archive **every** image, diagram, and illustration ever added to that note in its **true original format** (`.png`, `.svg`, `.jpg`, `.webp`).
 - **NEVER delete** files from `Assets/Images/` when rewriting or replacing the Google Doc or Slides deck — version updates cleanly instead so visual history is permanent.
+
+## Rule 155 — Unified Concept Synthesis Diagram ("1-Glance Master Map", All 3 Projects, added 2026-12-29)
+
+- **Synthesis > Scattered Boxes:** Before drawing, gather **all 10–12+ concepts** in the topic, discover their **real relationships** (flows, feedback loops, hierarchies, trade-offs, contrasts), and unify them into **1 flagship "1-Glance Master Map"** diagram (field-guide editorial style, creative metaphors, minimal text) so viewing **that single chart alone** makes the entire topic click end-to-end.
+- Save every Master Map permanently inside **`<Note Name>/Assets/Images/`** (Rule 154).
