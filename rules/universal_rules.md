@@ -2133,3 +2133,13 @@ _Dedicated standard for all animated Google Slides presentations across every su
   3. **Minimal labels:** Short technical labels on nodes and arrows (no paragraphs inside boxes) + optional 1-line subtle legend at bottom.
 - **Reference Implementation:** `engine/diagram_style/VISUAL_ARCHITECTURES.md` (*Banned vs. Required* table).
 - **Enforcement:** Applies across **`1. Coding`**, **`2. Development`**, and **`3. Artificial Intelligence`**; any poster-style graphic is automatically **`FAIL`** during visual QA and must be redrawn as pure SVG.
+
+
+### Rule 157: Mandatory HITL Placement Proposal Before Adding Content to Any Existing Note (All 3 Projects, added 2026-12-30)
+
+- **Directive:** **NEVER blindly append new content at the bottom of an existing note (especially NEVER after `References`!).** Whenever new material is added to an existing Google Doc across **`1. Coding`**, **`2. Development`**, or **`3. Artificial Intelligence`**, agents **MUST** run this **4-step HITL Placement Protocol**:
+  1. **Inspect Live TOC First:** Run `gdocs readonly toc <DOC_ID>` (or read headings) to see the note's real narrative arc.
+  2. **Propose Exact Placement (Table):** Show a concise table mapping each new piece of content → **Recommended Section** → **Why It Fits There** → **Alternative Spot** (and note if the `Topic Summary` table or `Rule 155` Master Map should link to it).
+  3. **Stop & Wait for User Approval:** Ask clearly: *"Approve this placement, or tell me which section you prefer?"* — **do NOT edit the Doc until the user approves.**
+  4. **Insert Cleanly In-Place:** Place each piece inside its approved section (keeping **`References`** strictly as the very last section of the note!). Only dump content at the end if the user explicitly asks to *"append at the bottom for now"*.
+- **Enforcement:** Mandatory across all 3 projects and all agents (`Single-Agent` & `Multi-Agent`).
