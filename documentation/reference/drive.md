@@ -947,6 +947,9 @@ Folder for Application Frameworks. Holds the notes of this topic.
 | `0.10 Migrations & Seeders.gdoc` | Note: Migrations & Seeders | Study this topic |
 | `0.10 Migrations & Seeders.md` | Note: Migrations & Seeders | Study this topic |
 | `0.11 Testing Frameworks.gdoc` | Note: Testing Frameworks | Study this topic |
+| `0.12 Authentication & Authorization.gdoc` | Note: Authentication & Authorization | Study this topic |
+| `0.13 Caching.gdoc` | Note: Caching | Study this topic |
+| `0.14 Background Jobs   Task Queues.gdoc` | Note: Background Jobs   Task Queues | Study this topic |
 | `0.2 Package & Dependency Managers.gdoc` | Note: Package & Dependency Managers | Study this topic |
 | `0.3 Application Starter Kits.gdoc` | Note: Application Starter Kits | Study this topic |
 | `0.4 Template Engines.gdoc` | 0.4 Template Engines: the method or comparison used for case studies | Start any new case study from it |
