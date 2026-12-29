@@ -1,5 +1,22 @@
 # Live agent activity (newest first, information only)
 
+- 08:00 [agent not identified] changed: .agents_live/events.jsonl
+- 08:00 [agent not identified] changed: .agents_live/FEED.md
+- 07:59 [agent not identified] changed: .agents_live/events.jsonl
+- 07:59 [agent not identified] changed: .agents_live/FEED.md
+- 07:59 [agent not identified] changed: engine/state/note_standards_ledger.json
+- 07:59 [agent not identified] changed: documentation/standards-sync-status.md
+- 07:59 [agent not identified] changed: .agents_live/events.jsonl
+- 07:59 [agent not identified] changed: .agents_live/FEED.md
+- 07:59 [agent not identified] changed: .agents_live/events.jsonl
+- 07:59 [agent not identified] changed: .agents_live/FEED.md
+- 07:59 [agent not identified] changed: .agents_live/events.jsonl
+- 07:59 [agent not identified] changed: .agents_live/FEED.md
+- 07:59 [agent not identified] changed: .agents_live/events.jsonl
+- 07:59 [agent not identified] changed: .agents_live/FEED.md
+- 07:59 [agent not identified] changed: .agents_live/events.jsonl
+- 07:59 [agent not identified] changed: .agents_live/FEED.md
+- 07:59 [agent not identified] commit: e8a407e2 Update project engine and documentation
 - 07:59 [agent not identified] changed: .agents_live/events.jsonl
 - 07:59 [agent not identified] changed: .agents_live/FEED.md
 - 07:59 [agent not identified] changed: .agents_live/events.jsonl
@@ -23,20 +40,3 @@
 - 07:58 [agent not identified] changed: .agents_live/FEED.md
 - 07:58 [agent not identified] changed: .agents_live/events.jsonl
 - 07:58 [agent not identified] changed: .agents_live/FEED.md
-- 07:58 [agent not identified] changed: .agents_live/events.jsonl
-- 07:58 [agent not identified] changed: .agents_live/FEED.md
-- 07:58 [agent not identified] commit: fc99f0db Update project engine and documentation
-- 07:58 [agent not identified] changed: engine/state/sheet_standards_changelog_raw.json
-- 07:58 [agent not identified] changed: .agents_live/events.jsonl
-- 07:58 [agent not identified] changed: .agents_live/FEED.md
-- 07:58 [antigravity] cloud write: gsheets mutate
-- 07:58 [architecture-watcher] note: please update: the script catalog does not list engine/scripts/build_standards_changelog.py
-- 07:58 [agent not identified] changed: .agents_live/events.jsonl
-- 07:58 [agent not identified] changed: .agents_live/FEED.md
-- 07:58 [agent not identified] changed: engine/scripts/build_standards_changelog.py
-- 07:58 [agent not identified] changed: engine/scripts/watch_standards_sync.py
-- 07:58 [agent not identified] changed: .agents_live/events.jsonl
-- 07:58 [agent not identified] changed: .agents_live/FEED.md
-- 07:58 [agent not identified] changed: engine/state/standards_changelog_history.json
-- 07:58 [agent not identified] changed: engine/state/sheet_standards_changelog_raw.json
-- 07:58 [agent not identified] changed: engine/scripts/__pycache__/build_standards_changelog.cpython-314.pyc
