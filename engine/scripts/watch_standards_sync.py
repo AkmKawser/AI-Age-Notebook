@@ -75,10 +75,10 @@ LABELS = {
 
 WRITTEN_STATUSES = {"written", "done", "complete", "completed", "published", "migrated"}
 
+RED_BG   = {"red": 0.996, "green": 0.886, "blue": 0.886}
+RED_FG   = {"red": 0.725, "green": 0.110, "blue": 0.110}
 GREEN_BG = {"red": 0.863, "green": 0.988, "blue": 0.906}
 GREEN_FG = {"red": 0.086, "green": 0.396, "blue": 0.204}
-AMBER_BG = {"red": 0.996, "green": 0.953, "blue": 0.780}
-AMBER_FG = {"red": 0.573, "green": 0.251, "blue": 0.055}
 
 
 def sha8(path: Path) -> str:
@@ -91,11 +91,17 @@ def sha8(path: Path) -> str:
     return h.hexdigest()[:8]
 
 
-def compute_standard_hashes() -> tuple[str, dict[str, str]]:
+def _join_hash(comps: dict[str, str], keys: tuple[str, ...]) -> str:
+    joined = "|".join(f"{k}:{comps[k]}" for k in sorted(keys))
+    return hashlib.sha256(joined.encode("utf-8")).hexdigest()[:8]
+
+
+def compute_standard_hashes() -> tuple[str, str, str, dict[str, str]]:
     comps = {k: sha8(p) for k, (_, p) in STANDARD_FILES.items()}
-    joined = "|".join(f"{k}:{comps[k]}" for k in sorted(comps))
-    overall = hashlib.sha256(joined.encode("utf-8")).hexdigest()[:8]
-    return overall, comps
+    overall = _join_hash(comps, tuple(STANDARD_FILES.keys()))
+    doc_hash = _join_hash(comps, DOC_KEYS)
+    slide_hash = _join_hash(comps, SLIDE_KEYS)
+    return overall, doc_hash, slide_hash, comps
 
 
 def read_sheet_notes(existing_notes: dict[str, dict] | None = None) -> tuple[list[dict], bool]:
