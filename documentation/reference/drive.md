@@ -1272,10 +1272,6 @@ Folder for Backend Protocols. Holds the notes of this topic.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `0.4 UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases).gdoc` | Note: UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases) | Study this topic |
-| `0.5 TCP (3-Way Handshake, Segments, Flow & Congestion Control).gdoc` | Note: TCP (3-Way Handshake, Segments, Flow & Congestion Control) | Study this topic |
-| `0.6 TLS (Transport Layer Security — Handshake, Keys & 0-RTT).gdoc` | Note: TLS (Transport Layer Security — Handshake, Keys & 0-RTT) | Study this topic |
-| `0.7 HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking).gdoc` | Note: HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking) | Study this topic |
 | `0.8 HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS).gdoc` | Note: HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) | Study this topic |
 | `0.9 WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging).gdoc` | Note: WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) | Study this topic |
 
@@ -1342,16 +1338,39 @@ Folder for Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation). Hold
 | `0.3 Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation) — Master Storyboard.gslides` | Slide deck: Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation) — Master Storyboard | Revise one section |
 | `0.3 Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation).gdoc` | Note: Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation) | Study this topic |
 
+## `The Notebook/1. Fundamentals/Backend Protocols/0.4 UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases)/`
+
+Folder for UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.4 UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases) — Master Storyboard.gslides` | Slide deck: UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases) — Master Storyboard | Revise one section |
+| `0.4 UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases).gdoc` | Note: UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases) | Study this topic |
+
+## `The Notebook/1. Fundamentals/Backend Protocols/0.5 TCP (3-Way Handshake, Segments, Flow & Congestion Control)/`
+
+Folder for TCP (3-Way Handshake, Segments, Flow & Congestion Control). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.5 TCP (3-Way Handshake, Segments, Flow & Congestion Control) — Master Storyboard.gslides` | Slide deck: TCP (3-Way Handshake, Segments, Flow & Congestion Control) — Master Storyboard | Revise one section |
+| `0.5 TCP (3-Way Handshake, Segments, Flow & Congestion Control).gdoc` | Note: TCP (3-Way Handshake, Segments, Flow & Congestion Control) | Study this topic |
+
+## `The Notebook/1. Fundamentals/Backend Protocols/0.6 TLS (Transport Layer Security — Handshake, Keys & 0-RTT)/`
+
+Folder for TLS (Transport Layer Security — Handshake, Keys & 0-RTT). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.6 TLS (Transport Layer Security — Handshake, Keys & 0-RTT) — Master Storyboard.gslides` | Slide deck: TLS (Transport Layer Security — Handshake, Keys & 0-RTT) — Master Storyboard | Revise one section |
+| `0.6 TLS (Transport Layer Security — Handshake, Keys & 0-RTT).gdoc` | Note: TLS (Transport Layer Security — Handshake, Keys & 0-RTT) | Study this topic |
+
 ## `The Notebook/1. Fundamentals/Backend Protocols/Slides - Backend Protocols/`
 
 Slide decks for the note Backend Protocols. Revise the note as slides.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `0.4 UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases) — Master Storyboard.gslides` | Slide deck: UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases) — Master Storyboard | Revise one section |
-| `0.5 TCP (3-Way Handshake, Segments, Flow & Congestion Control) — Master Storyboard.gslides` | Slide deck: TCP (3-Way Handshake, Segments, Flow & Congestion Control) — Master Storyboard | Revise one section |
-| `0.6 TLS (Transport Layer Security — Handshake, Keys & 0-RTT) — Master Storyboard.gslides` | Slide deck: TLS (Transport Layer Security — Handshake, Keys & 0-RTT) — Master Storyboard | Revise one section |
-| `0.7 HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking) — Master Storyboard.gslides` | Slide deck: HTTP-1.1 (Text Wire Format, Keep-Alive, Pipelining & HOL Blocking) — Master Storyboard | Revise one section |
 | `0.8 HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) — Master Storyboard.gslides` | Slide deck: HTTPS, TLS, Keys & Certificates (PKI, CAs, Diffie-Hellman & mTLS) — Master Storyboard | Revise one section |
 | `0.9 WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) — Master Storyboard.gslides` | Slide deck: WebSockets (HTTP Upgrade, Frames & Full-Duplex Messaging) — Master Storyboard | Revise one section |
 
