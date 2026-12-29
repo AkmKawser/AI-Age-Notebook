@@ -943,14 +943,6 @@ Folder for Application Frameworks. Holds the notes of this topic.
 | File | Purpose | Use case |
 |---|---|---|
 | `0.10 Migrations & Seeders.md` | Note: Migrations & Seeders | Study this topic |
-| `0.23 Task Scheduling (Cron-style).gdoc` | Note: Task Scheduling (Cron-style) | Study this topic |
-| `0.24 Events & Listeners.gdoc` | Note: Events & Listeners | Study this topic |
-| `0.25 Email & Notifications.gdoc` | Note: Email & Notifications | Study this topic |
-| `0.26 API Documentation (OpenAPI   Swagger).gdoc` | Note: API Documentation (OpenAPI   Swagger) | Study this topic |
-| `0.27 Pagination, Filtering & Sorting.gdoc` | Note: Pagination, Filtering & Sorting | Study this topic |
-| `0.28 Internationalization (i18n).gdoc` | Note: Internationalization (i18n) | Study this topic |
-| `0.29 GraphQL Support.gdoc` | Note: GraphQL Support | Study this topic |
-| `0.30 Admin Panels.gdoc` | Note: Admin Panels | Study this topic |
 | `0.31 Frontend Assets & Bundling.gdoc` | Note: Frontend Assets & Bundling | Study this topic |
 | `0.31 Frontend Assets & Bundling.md` | Note: Frontend Assets & Bundling | Study this topic |
 | `0.32 Search.gdoc` | Note: Search | Study this topic |
@@ -1087,6 +1079,62 @@ Folder for File Uploads & Storage. Holds the notes of this topic.
 |---|---|---|
 | `0.22 File Uploads & Storage.gdoc` | Note: File Uploads & Storage | Study this topic |
 
+## `The Notebook/1. Fundamentals/Application Frameworks/0.23 Task Scheduling (Cron-style)/`
+
+Folder for Task Scheduling (Cron-style). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.23 Task Scheduling (Cron-style).gdoc` | Note: Task Scheduling (Cron-style) | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.24 Events & Listeners/`
+
+Folder for Events & Listeners. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.24 Events & Listeners.gdoc` | Note: Events & Listeners | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.25 Email & Notifications/`
+
+Folder for Email & Notifications. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.25 Email & Notifications.gdoc` | Note: Email & Notifications | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.26 API Documentation (OpenAPI   Swagger)/`
+
+Folder for API Documentation (OpenAPI   Swagger). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.26 API Documentation (OpenAPI   Swagger).gdoc` | Note: API Documentation (OpenAPI   Swagger) | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.27 Pagination, Filtering & Sorting/`
+
+Folder for Pagination, Filtering & Sorting. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.27 Pagination, Filtering & Sorting.gdoc` | Note: Pagination, Filtering & Sorting | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.28 Internationalization (i18n)/`
+
+Folder for Internationalization (i18n). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.28 Internationalization (i18n).gdoc` | Note: Internationalization (i18n) | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.29 GraphQL Support/`
+
+Folder for GraphQL Support. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.29 GraphQL Support.gdoc` | Note: GraphQL Support | Study this topic |
+
 ## `The Notebook/1. Fundamentals/Application Frameworks/0.3 Application Starter Kits/`
 
 Folder for Application Starter Kits. Holds the notes of this topic.
@@ -1094,6 +1142,14 @@ Folder for Application Starter Kits. Holds the notes of this topic.
 | File | Purpose | Use case |
 |---|---|---|
 | `0.3 Application Starter Kits.gdoc` | Note: Application Starter Kits | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.30 Admin Panels/`
+
+Folder for Admin Panels. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.30 Admin Panels.gdoc` | Note: Admin Panels | Study this topic |
 
 ## `The Notebook/1. Fundamentals/Application Frameworks/0.4 Template Engines/`
 
