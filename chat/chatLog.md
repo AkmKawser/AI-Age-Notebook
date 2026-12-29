@@ -5563,3 +5563,8 @@ This file records the chronological session log of all user requests, architectu
 - Replaced **`Figure 1`** at the start of Section `1. The Hook & Quick Takeaway` with **`unified_master_100pct_zoom_v2.png`** (`1ETKwqrwGPw5SGrV2UovWhFZlb6JLDdO5`, `7.15 × 5.55 in` crisp full-page visual) + **ONE crisp summary paragraph** framing it as the summary of the entire document.
 - Rebuilt **`sbe_rule158_final.docx`** (`8,333 KB`) via **`engine/scripts/universal_note_builder.py`** (**Rule 158 PDF-Book Portrait**, `24` diagrams, `0` back-to-back violations) and uploaded cleanly in-place to **`16je6iDXAxbsY5UTzozjf49kf_a0Azs1cw2cvjuz9RXY`**.
 - All earlier draft diagrams remain safely archived in `01. Science of Backend / Assets / Images/` (`1OyGzKVYU9zJlfYy2vzwcdj2a0Rz7P3jR`, Rule 154).
+
+## 2026-12-30 — Built Standalone PowerPoint-Style Interactive Deck (`presentations/science-of-backend/index.html`)
+- Built a zero-dependency, offline-ready **HTML5 interactive presentation app** (`20` slides, all **`24` pure-SVG 4K diagrams** in `images/`, zero templates).
+- Includes click-to-reveal step animations, **all 8 Communication Patterns** (dual live-path skeleton + OSI wire diagram reveal per pattern), **interactive Rate Limiter simulator** (4 taps → `HTTP 202` ×3 → `HTTP 429`), **click-to-reveal Recall Quiz**, **Slide Grid (`G`)**, **Speaker Notes (`N`)**, **Replay (`R`)**, and **Fullscreen (`F`)**.
+- Verified live at `http://127.0.0.1:8765/` via `browser` subagent: **`24/24` images `200 OK`**, `0` JS errors, smooth step-by-step animations verified, tab left open on Slide 2.
