@@ -226,3 +226,12 @@ Without an agent: `python engine/scripts/add_source_link.py` asks for the values
 
 The repository is public, so whatever is in the local copy is public. Never write a name, an email address or a Drive
 share link in the table. There is no separate source file, list or folder.
+
+
+## Rule 152 — Multi-Scene Pure Cartoon Movie Storyboard Standard (Mandatory, added 2026-12-29)
+
+- **Replace Single `Comic` Slide → Full `10-Scene` Pure Cartoon Movie (`Slides 27–36`, `39+` slides total, no fixed cap!):**
+  - Top-nav button renamed **`Movie`** (jumps to Scene 1) + bottom **`S1..S10`** clickable jump pills so pressing `Next ►` plays like a real storybook movie.
+  - Consistent characters holding real-life devices (**Alex** blue hoodie + glasses + laptop, **Maya** teal sweater + headphones + smartphone + topic-specific actors) + plain-English bottom subtitle ribbon per scene — an **absolute beginner watching ONLY the movie** understands the entire topic!
+  - Follows **Rule 147 3-Tier Pipeline**: Tier 1 **Nano Banana (`image-generator`)** primary → Tier 3 **Playwright Layered Vector Cartoon Scenes (`2560×1440` PNG)** guaranteed fallback on daily quota exhaustion.
+  - **Reference Deck:** `0.13 WebRTC` (`1DqboO1IOz7g4DGkbBVUS351FxvTYfmfPQTSszcupflo`, **39 slides**).

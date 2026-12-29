@@ -58,3 +58,15 @@ There is **no fixed cap** on total slide count — **zero `.gif` files allowed**
    - Visually inspect **raw PNG frames** *before* building and **live Google Slides thumbnails** (`gslides readonly export-thumbnail`) *after* uploading.
    - Run `check_deck.ps1` (**`overflows: 0`**) and pass `watch_rules_gate.py check DECK.pptx --type deck`.
 9. **Cloud-Only (Zero Local `.pptx` Files):** Immediately after uploading to Google Slides and verifying the Drive ID, **delete the temporary local `.pptx` file**. Never keep generated `.pptx` files on disk.
+
+
+---
+
+## Rule 152 Update (2026-12-29): Multi-Scene Pure Cartoon Movie Section
+
+Every Master Storyboard replaces the single static `Comic` slide (old Slide 27) with a **10-Scene Pure Cartoon Movie (Slides 27–36, total `39+` slides — dynamically expandable)**:
+- **Top-nav button:** `Movie` (jumps to Scene 1)
+- **Bottom jump bar:** `S1` .. `S10` direct jump pills
+- **Storytelling:** Consistent characters (**Alex** & **Maya**) holding real devices + topic-specific cartoon helpers + crisp plain-English bottom subtitle ribbon
+- **Rendering (Rule 147):** Tier 1 Nano Banana (`image-generator`) primary → Tier 3 Playwright Layered Vector Cartoon Scenes (`2560×1440` PNG) guaranteed fallback
+- **Gold Standard Deck:** `0.13 WebRTC` (`1DqboO1IOz7g4DGkbBVUS351FxvTYfmfPQTSszcupflo`, 39 slides)
