@@ -943,6 +943,8 @@ Folder for Application Frameworks. Holds the notes of this topic.
 | File | Purpose | Use case |
 |---|---|---|
 | `0.0 Project Types and Features (23 Domains · 77 App Types).gdoc` | Note: Project Types and Features (23 Domains · 77 App Types) | Study this topic |
+| `0.1 Programming Languages & Frameworks.gdoc` | Note: Programming Languages & Frameworks | Study this topic |
+| `0.2 Package & Dependency Managers.gdoc` | Note: Package & Dependency Managers | Study this topic |
 
 ## `The Notebook/1. Fundamentals/Application Frameworks/Slides - Application Frameworks/`
 
