@@ -40,7 +40,7 @@ One exception: the Google Apps Script file is `PatternFormatter.gs`, following A
 
 | Item | Format |
 |---|---|
-| Note folder, Doc, and Slides | `<Category>/<code> <Note name>/` containing BOTH the Google Doc (`<code> <Note name>`) AND its related Google Slides deck(s) (same name) — **Rule 153**; never dump multiple notes flat in one folder or mix unrelated decks in a shared `Slides - <Category>` folder |
+| Note folder, Doc, and Slides | `<Project>/<Category>/<code> <Note name>/` containing the Google Doc (`<code> <Note name>`), its matching Google Slides deck(s), and **`Assets/Images/`** (permanent archive of every image/diagram in true original format — **Rules 153 & 154**, across `1. Coding`, `2. Development`, and `3. Artificial Intelligence`) |
 | Folder overview | `0.0 <Folder name> - Overview` *(retired for new topics per Rule 137)* |
 | Case study folder | `Case Study N - <Name>` |
 | Project folder | `Project N - <Name>` |

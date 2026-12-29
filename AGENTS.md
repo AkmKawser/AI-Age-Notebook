@@ -241,3 +241,9 @@ share link in the table. There is no separate source file, list or folder.
 
 - **One Note = One Matching Folder:** Every sub-topic/note **MUST** live inside its own Google Drive folder with the **exact same name** as its Google Doc and Google Slides deck (`<Category>/<Note Name>/<Note Name>` Doc + matching Slides deck inside that same folder).
 - **NEVER** dump multiple Docs flat inside one parent category folder or create a shared `Slides - <Category>` folder mixing multiple topics.
+
+## Rule 154 — Permanent `Assets/Images/` Folder Inside Every Note Folder (All 3 Projects, added 2026-12-29)
+
+- Across **`1. Coding`**, **`2. Development`**, and **`3. Artificial Intelligence`**, every note folder MUST contain **`Assets/Images/`** (`<Note Name>/Assets/Images/`).
+- Archive **every** image, diagram, and illustration ever added to that note in its **true original format** (`.png`, `.svg`, `.jpg`, `.webp`).
+- **NEVER delete** files from `Assets/Images/` when rewriting or replacing the Google Doc or Slides deck — version updates cleanly instead so visual history is permanent.
