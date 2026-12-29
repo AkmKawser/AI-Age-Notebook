@@ -5383,3 +5383,17 @@ This file records the chronological session log of all user requests, architectu
      - **12/12 Execution Patterns** (`0.1–0.12`)
   4. Rebuilt & re-uploaded all **18 previously published Docs** (`BP 0.1`, `0.3–0.13` + `Comm 0.1–0.5`, `0.7`) so **all 34/34 Hussein Nasser Docs** now show the Slide 1 Storyboard Preview image.
   5. Marked all **34/34** rows (`1. Fundamentals!I5:I9, I11:I14, I17:I29, I57:I68`) **`Synced`** under **`STD-8caf1f64`**, synced `_SearchIndex`, and pushed to `origin/main`.
+
+---
+
+## 📅 Session: `0.13 WebRTC` 10-Scene Pure Cartoon Movie Storyboard (39 Slides)
+
+- **Timestamp**: 2026-12-29
+- **User Instruction**:
+  > *"স্লাইডে অনেক চেঞ্জেস আনতে হবে, স্পেশালি কার্টুন যে সেকশনটা। এখানে পিওর কার্টুন অ্যানিমেশন আনতে হবে। ক্যারেক্টার থাকবে, ... তাদের হাতে বাস্তব রিয়েল লাইফ ডিভাইস থাকবে। ... একটা মুভির মতো হবে। ... 0.13 WebRTC এটার জন্য এই কার্টুনটা জেনারেট করো।"*
+- **Actions Executed:**
+  1. Replaced the single static `Comic` slide in `0.13 WebRTC` with a **10-Scene Pure Cartoon Movie (Slides 27–36)** starring consistent characters holding real devices (**Alex** blue hoodie + round glasses + laptop, **Maya** teal sweater + headphones + phone, **Mr. Router** traffic-cop cap, **Officer STUN** lighthouse mirror, **Coach TURN** orange relay vest, **Messenger Bird** Signaling):
+     - **Scenes 1–3:** Tier 1 **Nano Banana (`image-generator`)** Pixar-style 2D cartoon frames.
+     - **Scenes 4–10:** Tier 3 **Playwright Layered Vector Cartoon Scenes** (`2560×1440` PNGs per Rule 147 after Nano Banana hit daily quota on Scene 4).
+  2. Built & passed `watch_rules_gate.py check --type deck` (`39` slides, `S1..S10` jump bar pills, `Movie` top-nav button), updated live Google Slides deck **`1DqboO1IOz7g4DGkbBVUS351FxvTYfmfPQTSszcupflo`** **in-place**, deleted temp `.pptx` (Rule 125).
+  3. Updated Master Sheet **`1. Fundamentals!D29`** link label to **`Open Deck (39 Slides · Movie) ↗`**.
