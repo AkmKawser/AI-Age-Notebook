@@ -4,8 +4,8 @@
       "updateCells": {
         "range": {
           "sheetId": 1611281987,
-          "startRowIndex": 29,
-          "endRowIndex": 30,
+          "startRowIndex": 241,
+          "endRowIndex": 242,
           "startColumnIndex": 0,
           "endColumnIndex": 1
         },
@@ -14,7 +14,7 @@
             "values": [
               {
                 "userEnteredValue": {
-                  "stringValue": "▸  API   ·   11 topics"
+                  "stringValue": "▸  CI/CD & DEPLOYMENT   ·   5 topics"
                 }
               }
             ]
@@ -28,7 +28,7 @@
         "range": {
           "sheetId": 9001001,
           "startRowIndex": 1,
-          "endRowIndex": 356,
+          "endRowIndex": 357,
           "startColumnIndex": 0,
           "endColumnIndex": 12
         },
@@ -40,7 +40,7 @@
         "range": {
           "sheetId": 9001001,
           "startRowIndex": 1,
-          "endRowIndex": 352,
+          "endRowIndex": 353,
           "startColumnIndex": 0,
           "endColumnIndex": 12
         },
@@ -14459,7 +14459,71 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "0.2 CI Pipelines & Build Automation"
+                  "stringValue": "0.2 Codebase Architecture: Structure, Monorepo vs. Polyrepo & Twelve-Factor Codebase"
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "Concept"
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "Planned"
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "Yes"
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "—"
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": ""
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": ""
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "1. Fundamentals|12. CI/CD & Deployment|0.2 Codebase Architecture: Structure, Monorepo vs. Polyrepo & Twelve-Factor Codebase"
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "3"
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "Planned"
+                }
+              }
+            ]
+          },
+          {
+            "values": [
+              {
+                "userEnteredValue": {
+                  "stringValue": "1. Fundamentals"
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "12. CI/CD & Deployment"
+                }
+              },
+              {
+                "userEnteredValue": {
+                  "stringValue": "0.3 CI Pipelines & Build Automation"
                 }
               },
               {
@@ -14484,7 +14548,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "https://docs.google.com/document/d/1x5kv3UcMYdJOK9uhvP-yknV6BTLjaWaNYJICKWmZoLA/edit"
+                  "stringValue": "https://drive.google.com/drive/folders/1Vi-51058c5Qyy9Hgz4vKu4nG425B3UG3"
                 }
               },
               {
@@ -14494,7 +14558,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "1. Fundamentals|12. CI/CD & Deployment|0.2 CI Pipelines & Build Automation"
+                  "stringValue": "1. Fundamentals|12. CI/CD & Deployment|0.3 CI Pipelines & Build Automation"
                 }
               },
               {
@@ -14523,7 +14587,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "0.3 CD & Deployment Strategies"
+                  "stringValue": "0.4 CD & Deployment Strategies"
                 }
               },
               {
@@ -14548,7 +14612,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "https://docs.google.com/document/d/1CmmN_dR3V0C9nINCEziAe3SXMJir8QIZEarbyrqeohA/edit"
+                  "stringValue": ""
                 }
               },
               {
@@ -14558,7 +14622,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "1. Fundamentals|12. CI/CD & Deployment|0.3 CD & Deployment Strategies"
+                  "stringValue": "1. Fundamentals|12. CI/CD & Deployment|0.4 CD & Deployment Strategies"
                 }
               },
               {
@@ -14568,7 +14632,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Open Note ↗"
+                  "stringValue": "Planned"
                 }
               }
             ]
@@ -14587,7 +14651,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "0.4 Environments, Config & Release Governance"
+                  "stringValue": "0.5 Environments, Config & Release Governance"
                 }
               },
               {
@@ -14612,7 +14676,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "https://docs.google.com/document/d/1lJj_pUHLQPkJPBMB7M13FrkK9ZYBY_-jpkHzguyQewg/edit"
+                  "stringValue": ""
                 }
               },
               {
@@ -14622,7 +14686,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "1. Fundamentals|12. CI/CD & Deployment|0.4 Environments, Config & Release Governance"
+                  "stringValue": "1. Fundamentals|12. CI/CD & Deployment|0.5 Environments, Config & Release Governance"
                 }
               },
               {
@@ -14632,7 +14696,7 @@
               },
               {
                 "userEnteredValue": {
-                  "stringValue": "Open Note ↗"
+                  "stringValue": "Planned"
                 }
               }
             ]
