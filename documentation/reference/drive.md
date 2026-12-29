@@ -943,9 +943,6 @@ Folder for Application Frameworks. Holds the notes of this topic.
 | File | Purpose | Use case |
 |---|---|---|
 | `0.10 Migrations & Seeders.md` | Note: Migrations & Seeders | Study this topic |
-| `0.20 Security Hardening (CORS, CSRF, XSS, Rate Limiting).gdoc` | Note: Security Hardening (CORS, CSRF, XSS, Rate Limiting) | Study this topic |
-| `0.21 Sessions & Cookies.gdoc` | Note: Sessions & Cookies | Study this topic |
-| `0.22 File Uploads & Storage.gdoc` | Note: File Uploads & Storage | Study this topic |
 | `0.23 Task Scheduling (Cron-style).gdoc` | Note: Task Scheduling (Cron-style) | Study this topic |
 | `0.24 Events & Listeners.gdoc` | Note: Events & Listeners | Study this topic |
 | `0.25 Email & Notifications.gdoc` | Note: Email & Notifications | Study this topic |
@@ -1065,6 +1062,30 @@ Folder for Package & Dependency Managers. Holds the notes of this topic.
 | File | Purpose | Use case |
 |---|---|---|
 | `0.2 Package & Dependency Managers.gdoc` | Note: Package & Dependency Managers | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.20 Security Hardening (CORS, CSRF, XSS, Rate Limiting)/`
+
+Folder for Security Hardening (CORS, CSRF, XSS, Rate Limiting). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.20 Security Hardening (CORS, CSRF, XSS, Rate Limiting).gdoc` | Note: Security Hardening (CORS, CSRF, XSS, Rate Limiting) | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.21 Sessions & Cookies/`
+
+Folder for Sessions & Cookies. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.21 Sessions & Cookies.gdoc` | Note: Sessions & Cookies | Study this topic |
+
+## `The Notebook/1. Fundamentals/Application Frameworks/0.22 File Uploads & Storage/`
+
+Folder for File Uploads & Storage. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.22 File Uploads & Storage.gdoc` | Note: File Uploads & Storage | Study this topic |
 
 ## `The Notebook/1. Fundamentals/Application Frameworks/0.3 Application Starter Kits/`
 
