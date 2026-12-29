@@ -1,5 +1,13 @@
 # Live agent activity (newest first, information only)
 
+- 08:52 [agent not identified] changed: .agents_live/events.jsonl
+- 08:52 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
+- 08:52 [agent not identified] changed: .agents_live/FEED.md
+- 08:52 [agent not identified] changed: .agents_live/events.jsonl
+- 08:52 [agent not identified] changed: .agents_live/FEED.md
+- 08:51 [agent not identified] changed: .agents_live/events.jsonl
+- 08:51 [agent not identified] changed: .agents_live/FEED.md
+- 08:51 [agent not identified] commit: 6fe5d617 Update project engine and documentation
 - 08:51 [agent not identified] changed: documentation/reference/files-engine.md
 - 08:51 [agent not identified] changed: documentation/reference/INDEX.md
 - 08:51 [agent not identified] changed: .agents_live/events.jsonl
@@ -32,11 +40,3 @@
 - 08:51 [agent not identified] changed: .agents_live/FEED.md
 - 08:50 [agent not identified] changed: .agents_live/events.jsonl
 - 08:50 [agent not identified] changed: .agents_live/FEED.md
-- 08:50 [agent not identified] changed: engine/state/sheet_metadata_changes.jsonl
-- 08:50 [agent not identified] changed: engine/state/sheet_memory.md
-- 08:50 [agent not identified] changed: engine/state/sheet_drive_sync_snapshot.json
-- 08:50 [agent not identified] changed: engine/state/sheet_drive_sync_alerts.md
-- 08:50 [agent not identified] changed: .agents_live/events.jsonl
-- 08:50 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
-- 08:50 [agent not identified] changed: .agents_live/FEED.md
-- 08:50 [sheet-drive-sync] note: 25 Sheet - Drive deletion approval alert(s) recorded in engine/state/sheet_drive_sync_alerts.md
