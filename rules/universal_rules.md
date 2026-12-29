@@ -2053,3 +2053,21 @@ _Dedicated standard for all animated Google Slides presentations across every su
      - **Frozen Layout:** **Row 1 + Columns `A` & `B`** frozen (`frozenRowCount = 1, frozenColumnCount = 2`); split banner merges into `A:B` + `C:M`.
      - **Page Alignment:** **Vertical Alignment = `TOP`** across **every tab** of the Google Sheet.
 - **Enforcement:** Implemented in `engine/scripts/universal_note_builder.py` and audited by **Agent 05 (`rules-auditor`)**.
+
+
+### Rule 152: Multi-Scene Pure Cartoon Movie Storyboard Standard (Category D/E, added 2026-12-29)
+
+- **Why (User Mandate on `0.13 WebRTC`):** A single static 4-panel `Comic` slide is no longer enough. Every Master Storyboard deck MUST include a **full, pure-cartoon animated movie section** so an **absolute beginner watching ONLY the cartoon movie slides understands the entire topic end-to-end**.
+- **Mandatory Standard (All Current & Future Slide Decks):**
+  1. **Replace Single `Comic` Slide → Dynamic Multi-Scene Cartoon Movie (`≥ 8–10` scenes, default `10` scenes `Slides 27–36`, expanding decks dynamically to `39+` slides — no fixed cap!):**
+     - Top navigation bar label: **`Movie`** (jumps straight to Scene 1).
+     - Bottom jump bar pills: **`S1` .. `S10`** (clickable direct jumps to every scene; pressing `Next ►` plays smoothly like a flipbook movie!).
+  2. **Consistent Characters Holding Real-Life Devices:**
+     - Feature recurring, expressive cartoon characters (**Alex** — blue hoodie, round glasses, laptop; **Maya** — teal sweater, white headphones, smartphone) interacting with topic-specific anthropomorphic actors (**Mr. Router**, **Officer STUN**, **Coach TURN**, **Messenger Bird**, **Proxy Guard**, **Load Balancer**, **Kernel Queue**, etc.).
+     - Every scene MUST include a **crisp bottom subtitle ribbon** telling the story step-by-step in plain everyday English (zero unexplained jargon!).
+  3. **3-Tier Resilient Rendering Pipeline (Rule 147):**
+     - **Tier 1 (Primary):** **Nano Banana (`image-generator`)** widescreen 16:9 Pixar-style 2D cartoon frames (paced 1–2 at a time to avoid burst `429`).
+     - **Tier 2 (Optional):** Secondary AI image API if configured.
+     - **Tier 3 (Guaranteed Fallback):** **Playwright Layered Vector Cartoon Scenes (`2560×1440` crisp 2K PNG)** starring the exact same consistent characters and props whenever Tier 1 quota is exhausted.
+- **Official Gold Standard Reference:** `0.13 WebRTC` (`1DqboO1IOz7g4DGkbBVUS351FxvTYfmfPQTSszcupflo`, **39 slides**, `Slides 27–36` = 10-scene cartoon movie).
+- **Enforcement:** Built into deck generators and checked by **Agent 05 (`rules-auditor`)** + `watch_rules_gate.py check --type deck`.
