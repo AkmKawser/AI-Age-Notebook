@@ -2088,3 +2088,21 @@ _Dedicated standard for all animated Google Slides presentations across every su
   - Applies to **every** new topic, category, and subject created by any agent.
   - Before creating or uploading any Doc or Slides deck, verify its dedicated `<Note Name>/` folder exists inside the category folder and place both assets inside it.
   - **Example (Fixed 2026-12-29):** All 36 `Application Frameworks` Docs (`0.0–0.35`) each live in their own identically named folder (`Application Frameworks/0.1 Programming Languages & Frameworks/0.1 Programming Languages & Frameworks`).
+
+
+### Rule 154: Mandatory Permanent `Assets/Images/` Folder Inside Every Note Folder (All 3 Projects, added 2026-12-29)
+
+- **Universal Scope:** Applies across **all three projects** under `The Notebook`: **`1. Coding`**, **`2. Development`**, and **`3. Artificial Intelligence`**.
+- **Canonical Structure (extends Rule 153):**
+  ```text
+  <Project>/<Category>/<Note Name>/
+    <Note Name>          (Google Doc)
+    <Note Name>          (Google Slides deck)
+    Assets/
+      Images/            (permanent archive of every image & diagram in true original format)
+  ```
+- **Mandatory Preservation Policy:**
+  1. **Store in True Format:** Every image, diagram, illustration, and adapted figure ever created or added for a note **MUST** also be saved inside that note's **`Assets/Images/`** folder in its true original format (`.png`, `.svg`, `.jpg`, `.webp` — never downgraded or converted away).
+  2. **Never Delete on Rewrite:** Rewriting, replacing, or reformatting the entire Google Doc or Google Slides deck **MUST NEVER** delete or overwrite historical files in **`Assets/Images/`**. Version updated diagrams cleanly (e.g., `fig1-encapsulation-v2.png`) so the full visual history survives permanently.
+  3. **Create Automatically:** Whenever creating a new note folder (Rule 153) or adding images to an existing note, ensure `<Note Name>/Assets/Images/` exists and upload the assets there.
+- **Enforcement:** Applies to every agent, script, and deck/note builder across all three projects.
