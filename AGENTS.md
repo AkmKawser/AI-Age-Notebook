@@ -258,7 +258,8 @@ share link in the table. There is no separate source file, list or folder.
 - **A diagram MUST be a diagram — NEVER a poster:** Ban dark gradient hero banners, pill badges, emoji icons, marketing footer bars, and HTML/CSS card grids.
 - Draw on a **clean white `#FFFFFF` canvas** as **pure SVG** (`1–1.5 px` strokes, minimalist line-art icons, real arrows/forks/loops/cylinders/dashed boundaries, short crisp labels). See `engine/diagram_style/VISUAL_ARCHITECTURES.md`.
 
-## Rule 157 — Mandatory HITL Placement Proposal Before Editing Existing Notes (All 3 Projects, added 2026-12-30)
+## Rule 157 — Mandatory HITL Existing-Note Mode & Placement Protocol (All 3 Projects, updated 2026-12-30)
 
-- **NEVER blindly append new content at the bottom of an existing Doc** (especially **never** after `References`!).
-- First read its live TOC (`gdocs readonly toc`), show a **Placement Proposal table** (`Content → Exact Section → Why → Alternative`), **wait for user approval**, and then insert **in-place** keeping `References` strictly last.
+- **NEVER blindly append new content at the bottom of an existing Doc** (especially **never** after `References`!) and **never** wipe old concepts unasked.
+- **Gate 1 — Ask Mode First:** Whenever adding content to or updating an existing note, ask whether the user wants **Option A: Modify In-Place** (keep current note, edit only the approved section) or **Option B: Full Remake (Zero Concept Loss)** (rebuild fresh from scratch **while carrying over 100% of existing concepts, insights, facts, analogies, and archived `Assets/Images/`** — never drop old knowledge!).
+- **Gate 2 — Placement Proposal (for Modify In-Place):** Read the live TOC (`gdocs readonly toc`), show a **Placement Proposal table** (`Content → Exact Section → Why → Alternative`), **wait for user approval**, and then insert **in-place** keeping `References` strictly last.
