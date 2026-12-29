@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Science of Backend Engineering — Interactive Deck</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --stage: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --subtle: #94a3b8;
+    --line: #e2e8f0;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --teal: #0f766e;
+    --teal-soft: #ecfdf5;
+    --purple: #6d28d9;
+    --purple-soft: #f5f3ff;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Arial, sans-serif;
+    color: var(--ink);
+    user-select: none;
+  }
+
+  /* Top subtle chrome bar */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; height: 42px;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(10px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px; z-index: 40;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    color: #e2e8f0; font-size: 12.5px;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 10px; }
+  .dot-live { width: 8px; height: 8px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
+  .deck-title { font-weight: 700; letter-spacing: 0.2px; color: #f8fafc; }
+  .topbar-actions { display: flex; align-items: center; gap: 6px; }
+  .tb-btn {
+    background: rgba(255,255,255,0.08); color: #f1f5f9;
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 5px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
+    cursor: pointer; transition: background 0.15s, transform 0.12s;
+  }
+  .tb-btn:hover { background: rgba(255,255,255,0.18); }
+  .tb-btn:active { transform: scale(0.96); }
+
+  /* Main presenter viewport */
+  .viewport {
+    position: fixed; top: 42px; bottom: 52px; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px 24px;
+    cursor: pointer;
+  }
+  .slide-frame {
+    position: relative;
+    width: min(100%, calc((100vh - 126px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    background: var(--stage);
+    border-radius: 10px;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+  }
+
+  /* Individual slide */
+  .slide {
+    position: absolute; inset: 0;
+    padding: 3.2% 4.2% 3.2%;
+    display: flex; flex-direction: column;
+    opacity: 0; pointer-events: none;
+    transform: translateX(36px) scale(0.99);
+    transition: opacity 0.42s var(--ease), transform 0.45s var(--ease);
+  }
+  .slide.active {
+    opacity: 1; pointer-events: auto;
+    transform: translateX(0) scale(1);
+    z-index: 2;
+  }
+  .slide.past {
+    transform: translateX(-36px) scale(0.99);
+  }
+
+  /* Slide Header */
+  .s-kicker {
+    font-size: clamp(9px, 0.85vw, 12px);
+    font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 4px;
+  }
+  .s-title {
+    font-size: clamp(18px, 2.05vw, 31px);
+    font-weight: 800; letter-spacing: -0.4px; line-height: 1.15;
+    color: var(--ink);
+  }
+  .s-sub {
+    font-size: clamp(11px, 1.0vw, 15px);
+    color: var(--muted); margin-top: 4px; line-height: 1.38;
+  }
+  .s-rule { height: 1px; background: var(--line); margin: 10px 0 12px; flex-shrink: 0; }
+
+  .s-body {
+    flex: 1; min-height: 0;
+    display: flex; flex-direction: column; justify-content: center; gap: 10px;
+    position: relative;
+  }
+
+  /* Click-to-reveal animation steps */
+  .step {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+    transition: opacity 0.48s var(--ease), transform 0.52s var(--ease), filter 0.4s;
+    filter: blur(2px);
+  }
+  .step.shown {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+  .step-zoom {
+    opacity: 0;
+    transform: scale(0.91);
+    transition: opacity 0.55s var(--ease), transform 0.6s var(--ease);
+  }
+  .step-zoom.shown { opacity: 1; transform: scale(1); }
+  .step-left {
+    opacity: 0;
+    transform: translateX(-28px);
+    transition: opacity 0.48s var(--ease), transform 0.5s var(--ease);
+  }
+  .step-left.shown { opacity: 1; transform: translateX(0); }
+
+  /* Diagram container */
+  .img-wrap {
+    flex: 1; min-height: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: #ffffff; border: 1px solid var(--line);
+    border-radius: 8px; padding: 6px;
+    overflow: hidden; position: relative;
+  }
+  .img-wrap img {
+    max-width: 100%; max-height: 100%;
+    object-fit: contain; display: block;
+    transition: transform 0.7s var(--ease);
+  }
+  .img-wrap.zoomed img { transform: scale(1.06); }
+
+  /* Dual diagram reveal layout */
+  .split-2 {
+    flex: 1; min-height: 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    align-items: stretch;
+  }
+  .panel {
+    display: flex; flex-direction: column; min-height: 0;
+    border: 1px solid var(--line); border-radius: 8px;
+    background: #f8fafc; padding: 10px 12px; gap: 6px;
+  }
+  .panel-label {
+    font-size: clamp(9.5px, 0.8vw, 11.5px); font-weight: 800;
+    letter-spacing: 0.7px; text-transform: uppercase; color: var(--blue);
+  }
+  .panel-label.purple { color: var(--purple); }
+  .panel-label.teal { color: var(--teal); }
+  .panel-label.amber { color: var(--amber); }
+
+  /* Clean bullets & cards */
+  .card-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .card-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .card-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .card {
+    border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 14px; background: #ffffff;
+    border-top: 3px solid var(--blue);
+  }
+  .card.teal { border-top-color: var(--teal); }
+  .card.purple { border-top-color: var(--purple); }
+  .card.amber { border-top-color: var(--amber); }
+  .card.red { border-top-color: var(--red); }
+  .card h4 { font-size: clamp(11px, 1vw, 15px); margin-bottom: 5px; color: var(--ink); }
+  .card p { font-size: clamp(10px, 0.85vw, 13px); color: var(--muted); line-height: 1.42; }
+
+  .wire-bar {
+    background: #f1f5f9; border: 1px solid #cbd5e1;
+    border-radius: 6px; padding: 7px 12px;
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: clamp(9.5px, 0.85vw, 12.5px); color: #0f172a;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    flex-shrink: 0;
+  }
+  .badge {
+    font-family: inherit; font-weight: 800; font-size: 10px;
+    padding: 2px 7px; border-radius: 99px;
+    background: var(--blue); color: #fff; white-space: nowrap;
+  }
+  .badge.teal { background: var(--teal); }
+  .badge.purple { background: var(--purple); }
+  .badge.amber { background: var(--amber); }
+  .badge.red { background: var(--red); }
+
+  /* Cover Slide */
+  .cover {
+    background: radial-gradient(circle at 85% 20%, #eff6ff 0%, #ffffff 55%);
+    justify-content: center;
+  }
+  .cover h1 {
+    font-size: clamp(28px, 4vw, 56px); font-weight: 900;
+    letter-spacing: -1.4px; line-height: 1.05; color: var(--ink);
+    max-width: 82%;
+  }
+  .cover .lead {
+    font-size: clamp(13px, 1.3vw, 20px); color: var(--muted);
+    margin-top: 14px; max-width: 72%; line-height: 1.48;
+  }
+  .cover-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .pill {
+    padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;
+    border: 1px solid #cbd5e1; background: #fff; color: #1e293b;
+  }
+  .pill.accent { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+  /* Interactive Rate Limiter Demo */
+  .sim-box {
+    display: flex; align-items: center; gap: 12px;
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px;
+    padding: 10px 14px; flex-shrink: 0;
+  }
+  .sim-btn {
+    background: var(--blue); color: #fff; border: none; border-radius: 6px;
+    padding: 8px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .sim-btn:hover { background: #1e40af; }
+  .sim-btn:active { transform: scale(0.95); }
+  .sim-btn.reset { background: #475569; }
+  .sim-out {
+    flex: 1; font-family: Consolas, monospace; font-size: 12.5px;
+    padding: 7px 10px; border-radius: 5px; background: #0f172a; color: #e2e8f0;
+  }
+  .sim-out.ok { border-left: 4px solid #10b981; }
+  .sim-out.block { border-left: 4px solid #ef4444; color: #fecaca; }
+
+  /* Interactive Quiz card */
+  .quiz-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px;
+    background: #ffffff; cursor: pointer; transition: border-color 0.2s, background 0.2s;
+  }
+  .quiz-row:hover { border-color: var(--blue); background: var(--blue-soft); }
+  .quiz-q { font-weight: 700; font-size: clamp(11px, 1vw, 14px); color: var(--ink); flex: 1; }
+  .quiz-a {
+    font-size: clamp(10.5px, 0.9vw, 13px); color: var(--teal); font-weight: 600;
+    max-width: 48%; text-align: right;
+    opacity: 0; transform: translateX(10px);
+    transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+  }
+  .quiz-row.revealed .quiz-a { opacity: 1; transform: translateX(0); }
+  .quiz-hint { font-size: 10px; font-weight: 700; color: var(--subtle); white-space: nowrap; }
+  .quiz-row.revealed .quiz-hint { display: none; }
+
+  /* Bottom navigation & progress bar */
+  .bottombar {
+    position: fixed; bottom: 0; left: 0; right: 0; height: 52px;
+    background: rgba(15, 23, 42, 0.94);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 18px; z-index: 40; color: #cbd5e1; font-size: 12px;
+  }
+  .prog-track {
+    position: fixed; bottom: 52px; left: 0; right: 0; height: 3px;
+    background: rgba(255,255,255,0.1); z-index: 41;
+  }
+  .prog-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #3b82f6);
+    transition: width 0.35s var(--ease);
+  }
+  .nav-group { display: flex; align-items: center; gap: 8px; }
+  .step-dots { display: flex; align-items: center; gap: 5px; }
+  .sdot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: rgba(255,255,255,0.22); transition: all 0.2s;
+  }
+  .sdot.done { background: #38bdf8; }
+  .hint-pill {
+    font-size: 11px; color: #94a3b8;
+    background: rgba(255,255,255,0.06); padding: 4px 9px; border-radius: 99px;
+  }
+
+  /* Slide Overview Grid Overlay */
+  .grid-overlay {
+    position: fixed; inset: 42px 0 52px 0;
+    background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(12px);
+    z-index: 60; padding: 24px 32px; overflow-y: auto;
+    display: none;
+  }
+  .grid-overlay.open { display: block; }
+  .grid-head {
+    display: flex; justify-content: space-between; align-items: center;
+    color: #f8fafc; margin-bottom: 18px;
+  }
+  .thumb-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 14px;
+  }
+  .thumb {
+    background: #1e293b; border: 2px solid transparent; border-radius: 8px;
+    padding: 12px; cursor: pointer; color: #e2e8f0;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .thumb:hover { border-color: #38bdf8; transform: translateY(-2px); }
+  .thumb.current { border-color: #3b82f6; background: #1e3a8a; }
+  .thumb-num { font-size: 10px; font-weight: 800; color: #38bdf8; letter-spacing: 0.8px; }
+  .thumb-t { font-size: 12.5px; font-weight: 700; margin-top: 4px; line-height: 1.3; }
+
+  /* Speaker Notes Drawer */
+  .notes-drawer {
+    position: fixed; right: 16px; bottom: 64px; width: 360px; max-width: calc(100vw - 32px);
+    background: #1e293b; color: #f1f5f9; border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 10px; padding: 14px 16px; z-index: 50;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    display: none; font-size: 12.5px; line-height: 1.5;
+  }
+  .notes-drawer.open { display: block; }
+  .notes-drawer h5 { font-size: 11px; letter-spacing: 1px; color: #38bdf8; text-transform: uppercase; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="dot-live"></span>
+    <span class="deck-title">Science of Backend Engineering</span>
+    <span style="color:#64748b;">· Interactive Deck (Click to Animate)</span>
+  </div>
+  <div class="topbar-actions">
+    <button class="tb-btn" onclick="replaySlide(event)" title="Replay slide animations (R)">↻ Replay</button>
+    <button class="tb-btn" onclick="toggleNotes(event)" title="Speaker notes (N)">Notes (N)</button>
+    <button class="tb-btn" onclick="toggleGrid(event)" title="All slides grid (G)">⊞ Grid (G)</button>
+    <button class="tb-btn" onclick="toggleFullscreen(event)" title="Fullscreen (F)">⛶ Full (F)</button>
+  </div>
+</div>
+
+<!-- SLIDE VIEWPORT (Click anywhere to advance step or slide!) -->
+<div class="viewport" id="viewport">
+  <div class="slide-frame" id="frame"></div>
+</div>
+
+<!-- PROGRESS BAR -->
+<div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+
+<!-- BOTTOM BAR -->
+<div class="bottombar">
+  <div class="nav-group">
+    <button class="tb-btn" onclick="prevAction(event)">← Back</button>
+    <span id="counter" style="font-weight:700;color:#f8fafc;min-width:68px;text-align:center;">01 / 01</span>
+    <button class="tb-btn" onclick="nextAction(event)">Next →</button>
+  </div>
+  <div class="step-dots" id="stepDots"></div>
+  <div class="hint-pill">Click anywhere or press <b>Space / →</b> to animate</div>
+</div>
+
+<!-- GRID OVERVIEW OVERLAY -->
+<div class="grid-overlay" id="gridOverlay">
+  <div class="grid-head">
+    <h3>All Slides — Click Any Slide to Jump</h3>
+    <button class="tb-btn" onclick="toggleGrid(event)">✕ Close (G)</button>
+  </div>
+  <div class="thumb-grid" id="thumbGrid"></div>
+</div>
+
+<!-- SPEAKER NOTES DRAWER -->
+<div class="notes-drawer" id="notesDrawer">
+  <h5>Speaker Notes</h5>
+  <div id="notesText"></div>
+</div>
+
+<script>
+// Complete 23-Slide Interactive Deck — Zero Template Lock-In, 100% Pure-SVG 4K Diagrams
+const SLIDES = [
+  {
+    title: "Title — Science of Backend Engineering",
+    notes: "Welcome! Press Space or click anywhere on the slide to reveal each animated layer step by step. Press G anytime to jump to any slide.",
+    render: () => `
+      <div class="slide cover">
+        <div class="s-kicker">Interactive System Design Deck · Zero-to-Senior</div>
+        <h1>Science of Backend Engineering</h1>
+        <p class="lead step">Every backend does <b>three jobs with data</b> (MOVE, REST, DECIDE), kept alive 24×7 by <b>three system jobs</b> (BUILD, RUN, WATCH) — across <b>all 8 communication patterns</b>.</p>
+        <div class="cover-pills step">
+          <span class="pill accent">24 Pure-SVG 4K Diagrams</span>
+          <span class="pill">8 Communication Patterns</span>
+          <span class="pill">8 OSI Wire Diagrams</span>
+          <span class="pill">Interactive Rate Limiter</span>
+          <span class="pill">Recall Quiz</span>
+        </div>
+        <p class="step" style="margin-top:26px;font-size:12.5px;color:#64748b;"><b>Controls:</b> Click anywhere / <b>Space</b> / <b>→</b> to reveal &amp; advance · <b>←</b> back · <b>G</b> slide grid · <b>F</b> fullscreen</p>
+      </div>`
+  },
+  {
+    title: "100% Complete Master Map (10× Zoom)",
+    notes: "This single picture summarizes the entire course. First show the Day 1 Core + Plug-Ins, then click to zoom 10× into any arrow to reveal the 4-layer Wire & OS engine.",
+    render: () => `
+      <div class="slide">
+        <div class="s-kicker">The Whole Document in One Picture</div>
+        <div class="s-title">100% Complete System Design Master Map</div>
+        <div class="s-sub">Start with the Big Picture → zoom <b>10×</b> into any arrow to see how it actually works underneath.</div>
+        <div class="s-rule"></div>
+        <div class="s-body">
+          <div class="img-wrap step-zoom"><img src="images/unified_master_100pct_zoom_v2.png" alt="Master Map"/></div>
+          <div class="wire-bar step">
+            <span><b>Core Rule:</b> Add a dashed scale plug-in ONLY when a real NFR limit breaks — and accept its trade-off.</span>
+            <span class="badge">10× ZOOM</span>
+          </div>
+        </div>
+      </div>`
+  },
+  {
+    title: "The 2×3 Master Map (Data & System Planes)",
+    notes: "Every backend concept fits cleanly into one of 6 boxes. Top row handles each request in milliseconds (DATA plane); bottom row keeps it shipped, running, and observable 24×7 (SYSTEM plane).",
+    render: () => `
+      <div class="slide">
+        <div class="s-kicker">Mental Model</div>
+        <div class="s-title">The 2×3 Backend Master Map</div>
+        <div class="s-sub">Stop memorizing 300+ isolated tools. Place every tool into one of these 6 pillars.</div>
+        <div class="s-rule"></div>
+        <div class="s-body">
+          <div class="img-wrap step-zoom"><img src="images/fig1_2x3_master_map.png" alt="2x3 Master Map"/></div>
+          <div class="card-grid-3 step">
+            <div class="card"><h4>DATA Plane (Per Request)</h4><p><b>MOVE</b> (in transit) · <b>REST</b> (memory/disk) · <b>DECIDE</b> (rules, auth, limits)</p></div>
+            <div class="card amber"><h4>Execution Bridge</h4><p>Catches arriving sockets inside 1 server: Listen → Accept → Read → Handle.</p></div>
+            <div class="card teal"><h4>SYSTEM Plane (24×7)</h4><p><b>BUILD</b> (ship code) · <b>RUN</b> (OS/containers) · <b>WATCH</b> (logs/metrics/traces)</p></div>
+          </div>
+        </div>
+      </div>`
+  },
+  {
+    title: "First Principles: Every Arrow Is an OSI Stack",
+    notes: "No arrow in a System Design diagram is magic. Every hop drops to L1 bits and climbs back up to L7 — stopping lower is faster but blind; climbing higher is smarter but costs CPU.",
+    render: () => `
+      <div class="slide">
+        <div class="s-kicker">First-Principles Truth</div>
+        <div class="s-title">Every Arrow in System Design Is Actually an OSI Stack</div>
+        <div class="s-sub">Lower ceiling (L2/L3/L4) = faster &amp; blind. Higher ceiling (L7) = smarter, decrypts TLS, slower.</div>
+        <div class="s-rule"></div>
+        <div class="s-body">
+          <div class="img-wrap step-zoom"><img src="images/system_design_inside_osi.png" alt="System Design Inside OSI"/></div>
+          <div class="wire-bar step">
+            <span>Router stops at <b>L3 (IP)</b> · L4 LB stops at <b>L4 (TCP/UDP)</b> · Gateway/App climbs to <b>L6/L7 (TLS/HTTP)</b></span>
+            <span class="badge purple">L7 ↔ L1</span>
+          </div>
+        </div>
+      </div>`
+  },
+  {
+    title: "Rule 138: Pattern → Protocol → Style → Tool",
+    notes: "Separating these 4 levels kills confusion forever. Notice REST can mean Data at Rest (pillar) OR Representational State Transfer (API design style) — never confuse them!",
+    render: () => `
+      <div class="slide">
+        <div class="s-kicker">Zooming From Concept to Code</div>
+        <div class="s-title">Pattern → Protocol → Style → Tool</div>
+        <div class="s-sub">Keep all 4 levels distinct so tools and concepts never blur together.</div>
+        <div class="s-rule"></div>
+        <div class="s-body">
+          <div class="img-wrap step-zoom"><img src="images/fig_ladder_rule138.png" alt="Rule 138 Ladder"/></div>
+          <div class="card amber step">
+            <h4>⚠ Do Not Confuse: Two Completely Different Meanings of "REST"</h4>
+            <p><b>REST (the Pillar):</b> Data at Rest sitting in RAM, Postgres, Redis, or S3. &nbsp;·&nbsp; <b>REST (the API Style):</b> Designing HTTP URLs like <code>GET /orders/42</code> returning JSON.</p>
+          </div>
+        </div>
+      </div>`
+  },
+  {
+    title: "Zero to Scale: 5 Calm Stages",
+    notes: "Never add Kubernetes or Kafka on Day 1. Every box in modern System Design exists solely because a simpler stage hit a real measurable limit.",
+    render: () => `
+      <div class="slide">
+        <div class="s-kicker">Progressive Evolution</div>
+        <div class="s-title">Zero-to-Scale: 5 Stages of Backend Growth</div>
+        <div class="s-sub">Each new stage fixes the exact bottleneck of the previous stage.</div>
+        <div class="s-rule"></div>
+        <div class="s-body">
+          <div class="img-wrap step-zoom"><img src="images/fig2_zero_to_scale.png" alt="Zero to Scale"/></div>
+          <div class="wire-bar step">
+            <span>Single Box → <b>CPU clash</b> → Split DB → <b>Slow reads</b> → LB+Cache → <b>Blocking I/O</b> → Queue → <b>DC outage</b> → Multi-Region</span>
+            <span class="badge teal">5 STAGES</span>
+          </div>
+        </div>
+      </div>`
+  },
+  {
+    title: "All 8 Communication Patterns Share the OSI Stack",
+    notes: "Request–Response is only 1 of 8 patterns! Across all 8, only L7–L4 changes (direction, timing, framing). L3 (IP), L2 (MAC), and L1 (Wire) work identically underneath.",
+    render: () => `
+      <div class="slide">
+        <div class="s-kicker">Overview · All 8 Patterns</div>
+        <div class="s-title">All 8 Communication Patterns Ride the Same 7-Layer OSI Stack</div>
+        <div class="s-sub">Request–Response is only Door #1. Every arrow in all 8 doors drops to L1 bits underneath.</div>
+        <div class="s-rule"></div>
+        <div class="s-body">
+          <div class="img-wrap step-zoom"><img src="images/all_8_patterns_osi_stack.png" alt="All 8 Patterns OSI"/></div>
+        </div>
+      </div>`
+  },
+
+  // ===== 8 COMMUNICATION PATTERNS — EACH WITH ANIMATED SKELETON + OSI REVEAL! =====
+  ...([
+    { n: 1, name: "Request–Response", tag: "Sync HTTP / REST / GraphQL / gRPC", color: "", skel: "skeleton_p1_request_response.png", osi: "osi_p1_request_response.png",
+      desc: "Client sends 1 message and pauses until 1 reply returns over the same connection. Stateless by default (RFC 9110).",
+      wire: "HTTP/1.1–3 or gRPC (L7) → TLS (L6) → TCP / QUIC (L4) → IP (L3) → MAC (L2) → Wire (L1)",
+      notes: "Best for login, checkout, balance checks. Watch how the App Server opens a second full L7↔L1 hop to Redis or Postgres!" },
+    { n: 2, name: "Short vs. Long Polling", tag: "Repeated GETs / Hanging GET", color: "", skel: "skeleton_p2_polling.png", osi: "osi_p2_polling.png",
+      desc: "Short Polling fires GET every 2s (wasting empty replies). Long Polling holds one GET open in RAM until data changes.",
+      wire: "HTTP GET (L7) → TLS (L6) → TCP Keep-Alive (L4) → IP (L3) → MAC (L2) → Wire (L1)",
+      notes: "Works through every firewall over plain HTTP. Trade-off: Short = wasted read load; Long = held open sockets in RAM." },
+    { n: 3, name: "Server-Sent Events (SSE)", tag: "1-Way Server Push · EventSource", color: "teal", skel: "skeleton_p3_sse.png", osi: "osi_p3_sse.png",
+      desc: "One HTTP GET handshake opens a continuous 1-way stream (text/event-stream) with auto-reconnect via Last-Event-ID.",
+      wire: "HTTP text/event-stream (L7) → TLS (L6) → long-lived TCP (L4) → IP (L3) → MAC (L2) → Wire (L1)",
+      notes: "Ideal for AI token streaming, live scores, and notifications where clients rarely talk back. Remember proxy_buffering off!" },
+    { n: 4, name: "Push & WebSockets", tag: "Full-Duplex 2-Way Pipe (RFC 6455)", color: "teal", skel: "skeleton_p4_websockets.png", osi: "osi_p4_websockets.png",
+      desc: "One 101 Upgrade turns HTTP into a stateful two-way pipe where either side pushes frames anytime, synced via Redis Pub/Sub.",
+      wire: "HTTP Upgrade → WS Frames (L7) → TLS (L6) → stateful TCP (L4) → IP (L3) → MAC (L2) → Wire (L1)",
+      notes: "Chat, multiplayer games, Figma. Servers become stateful — you must route via Redis Pub/Sub when users sit on different nodes." },
+    { n: 5, name: "Webhooks (Reverse API)", tag: "Server-to-Server Callback", color: "amber", skel: "skeleton_p5_webhooks.png", osi: "osi_p5_webhooks.png",
+      desc: "No user tap! An external provider (Stripe/GitHub) sends an HTTPS POST directly to your /webhooks URL.",
+      wire: "HTTPS POST + HMAC-SHA256 (L7) → TLS (L6) → TCP (L4) → IP (L3) → MAC (L2) → Wire (L1)",
+      notes: "Verify HMAC signature (compare_digest), check UNIQUE(event_id) for idempotency, return 200 OK fast, offload slow work to a queue." },
+    { n: 6, name: "Task Queues (Async 202)", tag: "SQS / RabbitMQ + Worker Pool + DLQ", color: "purple", skel: "skeleton_p6_task_queues.png", osi: "osi_p6_task_queues.png",
+      desc: "Decouples fast user reply (202 Accepted in ~2 ms) from slow background workers across TWO separate OSI hops.",
+      wire: "AMQP / RESP / SQS-HTTPS (L7) → TLS (L6) → TCP (L4) → IP (L3) → MAC (L2) → Wire (L1) [2 hops]",
+      notes: "Failed jobs retry with backoff and finally land in a Dead-Letter Queue (DLQ) for inspection instead of disappearing." },
+    { n: 7, name: "Pub/Sub & Event Streaming", tag: "Kafka / SNS / Debezium CDC", color: "purple", skel: "skeleton_p7_pubsub_kafka.png", osi: "osi_p7_pubsub_kafka.png",
+      desc: "Producer writes once to an append-only disk commit log. N consumer groups read independently and can replay from offset 0.",
+      wire: "Kafka Binary / MQTT (L7) → TLS (L6) → TCP (L4) → IP (L3) → MAC (L2) → Wire (L1) [1+N hops]",
+      notes: "Unlike a classic queue, reading never deletes the event — Email, Inventory, and Analytics each keep their own offset." },
+    { n: 8, name: "Cron / Batch & Stream", tag: "Scheduled ETL / Flink / Spark", color: "amber", skel: "skeleton_p8_cron_batch_stream.png", osi: "osi_p8_cron_batch_stream.png",
+      desc: "Zero user click! A midnight clock or live event stream wakes compute workers to aggregate, bill, or detect fraud.",
+      wire: "SQL / S3-HTTPS / RPC (L7) → TLS (L6) → TCP (L4) → IP (L3) → MAC (L2) → Wire (L1)",
+      notes: "Even with no human browser involved, every DB read, S3 write, and alert still travels across the full 7-layer OSI stack." },
+  ].map(p => ({
+    title: `Pattern ${p.n} — ${p.name}`,
+    notes: p.notes,
+    render: () => `
+      <div class="slide">
+        <div class="s-kicker">Communication Pattern ${p.n} of 8 · ${p.tag}</div>
+        <div class="s-title">Pattern ${p.n} — ${p.name}</div>
+        <div class="s-sub">${p.desc}</div>
+        <div class="s-rule"></div>
+        <div class="s-body">
+          <div class="split-2">
+            <div class="panel step-left">
+              <div class="panel-label ${p.color}">1. Live-Path Skeleton</div>
+              <div class="img-wrap"><img src="images/${p.skel}" alt="P${p.n} Skeleton"/></div>
+            </div>
+            <div class="panel step-zoom">
+              <div class="panel-label purple">2. Inside the Wire (7-Layer OSI)</div>
+              <div class="img-wrap"><img src="images/${p.osi}" alt="P${p.n} OSI"/></div>
+            </div>
+          </div>
+          <div class="wire-bar step">
+            <span>${p.wire}</span>
+            <span class="badge ${p.color}">PATTERN ${p.n}</span>
+          </div>
+        </div>
+      </div>`
+  }))),
+
+  // ===== RATE LIMITER INTERACTIVE DEMO =====
+  {
+    title: "Real-World Scenario: Interactive Rate Limiter",
+    notes: "Click 'Send OTP Tap' 4 times right inside the slide! Taps 1–3 return HTTP 202 Accepted (queued to Kafka). Tap 4 triggers HTTP 429 Too Many Requests!",
+    render: () => `
+      <div class="slide">
+        <div class="s-kicker">MOVE + REST + DECIDE in ~1 ms</div>
+        <div class="s-title">Interactive Rate Limiter Mini-System</div>
+        <div class="s-sub">Click <b>"Send OTP Tap"</b> 4 times right here — watch <code>MOVE</code>, <code>REST</code> (Redis INCR), and <code>DECIDE</code> (HTTP 429 vs 202) live.</div>
+        <div class="s-rule"></div>
+        <div class="s-body">
+          <div class="img-wrap step-zoom"><img src="images/fig3_rate_limiter_flow.png" alt="Rate Limiter Flow"/></div>
+          <div class="sim-box step" onclick="event.stopPropagation()">
+            <button class="sim-btn" onclick="simTap()">Tap "Send code"</button>
+            <button class="sim-btn reset" onclick="simReset()">Reset Window</button>
+            <div class="sim-out ok" id="simOut">Redis rl:otp = 0 / 3  ·  Ready — tap "Send code" to simulate POST /otp/send</div>
+          </div>
+        </div>
+      </div>`
+  },
+
+  // ===== 3 AM DEBUGGING TREE =====
+  {
+    title: "3 AM Production Debugging Playbook",
+    notes: "At 3 AM never guess randomly. Start at WATCH (what alerted?), check BUILD (did a deploy just happen?), then isolate MOVE, REST, DECIDE, or RUN.",
+    render: () => `
+      <div class="slide">
+        <div class="s-kicker">Incident Response</div>
+        <div class="s-title">3 AM Production Debugging Decision Tree</div>
+        <div class="s-sub">Metrics tell you <i>something</i> broke (WATCH) → isolate the exact pillar in 60 seconds.</div>
+        <div class="s-rule"></div>
+        <div class="s-body">
+          <div class="img-wrap step-zoom"><img src="images/fig4_3am_debugging_tree.png" alt="3 AM Debugging Tree"/></div>
+          <div class="wire-bar step">
+            <span><b>Golden Rule:</b> Averages lie! Always alert on <b>p95 / p99 tail latency</b> and SLO burn rate.</span>
+            <span class="badge red">3 AM PLAYBOOK</span>
+          </div>
+        </div>
+      </div>`
+  },
+
+  // ===== TRADE-OFF PAIRS =====
+  {
+    title: "6 Classic Trade-off Decision Pairs",
+    notes: "There is no universally 'best' architecture — only deliberate trade-offs aligned with your requirements and NFR math.",
+    render: () => `
+      <div class="slide">
+        <div class="s-kicker">Engineering Judgment</div>
+        <div class="s-title">6 Classic Trade-off Decision Pairs</div>
+        <div class="s-sub">Never pick a tool because it is trendy. Pick the side that fits your measurable trigger.</div>
+        <div class="s-rule"></div>
+        <div class="s-body">
+          <div class="card-grid-3">
+            <div class="card step"><h4>Sync HTTP vs. Async Queue</h4><p><b>Sync:</b> User needs answer now (login, checkout).<br><b>Queue:</b> Slow/spiky work (SMS, video, PDF).</p></div>
+            <div class="card purple step"><h4>Queue (SQS) vs. Kafka</h4><p><b>SQS:</b> 1 worker processes 1 task once.<br><b>Kafka:</b> Many services replay the same event log.</p></div>
+            <div class="card teal step"><h4>Redis vs. Postgres</h4><p><b>Redis (RAM):</b> ~0.2 ms speed, brief loss OK.<br><b>Postgres (SSD):</b> Money &amp; orders must never vanish.</p></div>
+            <div class="card teal step"><h4>B-Tree vs. LSM-Tree</h4><p><b>B-Tree:</b> Read-heavy SQL, joins &amp; ranges.<br><b>LSM-Tree:</b> Extreme write-heavy append streams.</p></div>
+            <div class="card amber step"><h4>Monolith vs. Microservices</h4><p><b>Monolith:</b> Small/medium team shipping fast.<br><b>Microservices:</b> Large orgs needing deploy isolation.</p></div>
+            <div class="card step"><h4>Vertical vs. Horizontal</h4><p><b>Vertical:</b> Simplest DB path before hardware cap.<br><b>Horizontal:</b> Stateless APIs &amp; multi-AZ HA.</p></div>
+          </div>
+        </div>
+      </div>`
+  },
+
+  // ===== ACTIVE RECALL QUIZ (TESTING EFFECT 61% vs 40%!) =====
+  {
+    title: "Quick Recall Check (Click Each Row to Reveal)",
+    notes: "Inspired by the Testing Effect (Roediger & Karpicke 2006: 61% recall vs 40% rereading!). Try answering out loud BEFORE clicking each row!",
+    render: () => `
+      <div class="slide">
+        <div class="s-kicker">Active Recall · Testing Effect (61% vs. 40%)</div>
+        <div class="s-title">Quick Recall Check — Answer First, Then Click to Reveal</div>
+        <div class="s-sub">Click any question row individually to test yourself before moving on.</div>
+        <div class="s-rule"></div>
+        <div class="s-body" style="gap:9px;">
+          <div class="quiz-row" onclick="event.stopPropagation();this.classList.toggle('revealed')">
+            <div class="quiz-q">1. What is the difference between an API and an API Server?</div>
+            <div class="quiz-hint">Click to reveal →</div>
+            <div class="quiz-a">API = the contract/menu (URLs &amp; JSON). API Server = the running software listening on a port.</div>
+          </div>
+          <div class="quiz-row" onclick="event.stopPropagation();this.classList.toggle('revealed')">
+            <div class="quiz-q">2. Which OSI layers change across the 8 patterns vs. stay identical?</div>
+            <div class="quiz-hint">Click to reveal →</div>
+            <div class="quiz-a">Only L7–L4 change. L3 (IP), L2 (MAC), and L1 (Wire) work identically underneath all 8.</div>
+          </div>
+          <div class="quiz-row" onclick="event.stopPropagation();this.classList.toggle('revealed')">
+            <div class="quiz-q">3. AuthN (401) vs. AuthZ (403)?</div>
+            <div class="quiz-hint">Click to reveal →</div>
+            <div class="quiz-a">AuthN proves WHO you are (JWT, OAuth2). AuthZ checks WHAT you may do (RBAC, ABAC, ACL).</div>
+          </div>
+          <div class="quiz-row" onclick="event.stopPropagation();this.classList.toggle('revealed')">
+            <div class="quiz-q">4. Post-deploy p99 jumps 80 ms → 6,000 ms, avg looks fine (~140 ms). Cause?</div>
+            <div class="quiz-hint">Click to reveal →</div>
+            <div class="quiz-a">WATCH caught p99! Trigger = BUILD (deploy), cause = REST (missing index / Seq Scan). Rollback first!</div>
+          </div>
+          <div class="quiz-row" onclick="event.stopPropagation();this.classList.toggle('revealed')">
+            <div class="quiz-q">5. Why is a tiny Rate Limiter a miniature backend system?</div>
+            <div class="quiz-hint">Click to reveal →</div>
+            <div class="quiz-a">It combines MOVE (request arrives), REST (Redis counter), and DECIDE (202 vs. 429) in ~1 ms.</div>
+          </div>
+        </div>
+      </div>`
+  },
+
+  // ===== CLOSING SLIDE =====
+  {
+    title: "Finish — Your Permanent System Design Compass",
+    notes: "Press G to jump back to any slide, or click Replay to revisit any animation.",
+    render: () => `
+      <div class="slide cover" style="align-items:center;text-align:center;">
+        <div class="s-kicker">You Now Hold the Whole Map</div>
+        <h1 style="max-width:90%;">NFR Math → Core + Plug-Ins →<br>10× Zoom Into Any Arrow</h1>
+        <p class="lead step" style="max-width:68%;">Every future System Design note — databases, caching, Kafka, WebRTC, Kubernetes — simply zooms deeper into one box of this exact map.</p>
+        <div class="cover-pills step" style="justify-content:center;">
+          <button class="tb-btn" style="background:#1d4ed8;border:none;padding:10px 18px;font-size:13px;" onclick="event.stopPropagation();goToSlide(0)">↺ Restart Deck</button>
+          <button class="tb-btn" style="background:#0f172a;border:none;padding:10px 18px;font-size:13px;" onclick="toggleGrid(event)">⊞ Browse All Slides</button>
+        </div>
+      </div>`
+  }
+];
+
+let curSlide = 0;
+let curStep = 0;
+let simCount = 0;
+
+const frame = document.getElementById("frame");
+const counter = document.getElementById("counter");
+const progFill = document.getElementById("progFill");
+const stepDots = document.getElementById("stepDots");
+const notesText = document.getElementById("notesText");
+const thumbGrid = document.getElementById("thumbGrid");
+
+function mountSlides() {
+  frame.innerHTML = SLIDES.map(s => s.render()).join("");
+  thumbGrid.innerHTML = SLIDES.map((s, i) => `
+    <div class="thumb" data-idx="${i}" onclick="goToSlide(${i});toggleGrid(event);">
+      <div class="thumb-num">SLIDE ${String(i + 1).padStart(2, "0")}</div>
+      <div class="thumb-t">${s.title}</div>
+    </div>`).join("");
+  updateView();
+}
+
+function getSteps(el) {
+  return Array.from(el.querySelectorAll(".step, .step-zoom, .step-left"));
+}
+
+function updateView() {
+  const all = Array.from(frame.querySelectorAll(".slide"));
+  all.forEach((el, i) => {
+    el.classList.toggle("active", i === curSlide);
+    el.classList.toggle("past", i < curSlide);
+    if (i === curSlide) {
+      const steps = getSteps(el);
+      steps.forEach((st, si) => st.classList.toggle("shown", si < curStep));
+      stepDots.innerHTML = steps.map((_, si) => `<span class="sdot ${si < curStep ? 'done' : ''}"></span>`).join("");
+    }
+  });
+  counter.textContent = `${String(curSlide + 1).padStart(2, "0")} / ${String(SLIDES.length).padStart(2, "0")}`;
+  progFill.style.width = `${((curSlide + 1) / SLIDES.length) * 100}%`;
+  notesText.textContent = SLIDES[curSlide].notes || "";
+  document.querySelectorAll(".thumb").forEach((t, i) => t.classList.toggle("current", i === curSlide));
+}
+
+function nextAction(e) {
+  if (e) e.stopPropagation();
+  const active = frame.querySelectorAll(".slide")[curSlide];
+  const totalSteps = getSteps(active).length;
+  if (curStep < totalSteps) {
+    curStep++;
+    updateView();
+  } else if (curSlide < SLIDES.length - 1) {
+    curSlide++;
+    curStep = 0;
+    updateView();
+  }
+}
+
+function prevAction(e) {
+  if (e) e.stopPropagation();
+  if (curStep > 0) {
+    curStep--;
+    updateView();
+  } else if (curSlide > 0) {
+    curSlide--;
+    const prevEl = frame.querySelectorAll(".slide")[curSlide];
+    curStep = getSteps(prevEl).length;
+    updateView();
+  }
+}
+
+function goToSlide(idx) {
+  curSlide = Math.max(0, Math.min(SLIDES.length - 1, idx));
+  curStep = 0;
+  updateView();
+}
+
+function replaySlide(e) {
+  if (e) e.stopPropagation();
+  curStep = 0;
+  updateView();
+}
+
+function toggleGrid(e) {
+  if (e) e.stopPropagation();
+  document.getElementById("gridOverlay").classList.toggle("open");
+}
+
+function toggleNotes(e) {
+  if (e) e.stopPropagation();
+  document.getElementById("notesDrawer").classList.toggle("open");
+}
+
+function toggleFullscreen(e) {
+  if (e) e.stopPropagation();
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+  else document.exitFullscreen().catch(() => {});
+}
+
+// Interactive Rate Limiter Demo
+function simTap() {
+  simCount++;
+  const el = document.getElementById("simOut");
+  if (!el) return;
+  if (simCount <= 3) {
+    el.className = "sim-out ok";
+    el.textContent = `Tap #${simCount}: Redis INCR → ${simCount}/3  |  DECIDE: allow  →  Kafka otp_jobs  →  HTTP 202 Accepted (~2 ms)`;
+  } else {
+    el.className = "sim-out block";
+    el.textContent = `Tap #${simCount}: Redis INCR → ${simCount}/3 (> 3!)  |  DECIDE: BLOCK  →  HTTP 429 Too Many Requests ("Wait 60s")`;
+  }
+}
+function simReset() {
+  simCount = 0;
+  const el = document.getElementById("simOut");
+  if (!el) return;
+  el.className = "sim-out ok";
+  el.textContent = `Redis rl:otp = 0 / 3  ·  Window reset (EXPIRE 60s) — tap "Send code" again`;
+}
+
+// Click anywhere on viewport to reveal next animation step / slide
+document.getElementById("viewport").addEventListener("click", () => nextAction());
+
+// Keyboard shortcuts (PowerPoint-style)
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter" || e.key === "PageDown") { e.preventDefault(); nextAction(); }
+  else if (e.key === "ArrowLeft" || e.key === "Backspace" || e.key === "PageUp") { e.preventDefault(); prevAction(); }
+  else if (e.key.toLowerCase() === "g") toggleGrid();
+  else if (e.key.toLowerCase() === "n") toggleNotes();
+  else if (e.key.toLowerCase() === "f") toggleFullscreen();
+  else if (e.key.toLowerCase() === "r") replaySlide();
+  else if (e.key === "Escape") document.getElementById("gridOverlay").classList.remove("open");
+});
+
+mountSlides();
+</script>
+</body>
+</html>

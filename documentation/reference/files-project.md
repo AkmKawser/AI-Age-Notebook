@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-172 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+198 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -63,6 +63,7 @@ Project-wide files.
 | `cursor-antigravity-40d5b18e-a05.json` | Data or settings: Cursor antigravity 40d5b18e a05 | Read by the script of the same area |
 | `cursor-antigravity-40f77646-ff4.json` | Data or settings: Cursor antigravity 40f77646 ff4 | Read by the script of the same area |
 | `cursor-antigravity-411fa8c1-452.json` | Data or settings: Cursor antigravity 411fa8c1 452 | Read by the script of the same area |
+| `cursor-antigravity-4913b7c6-582.json` | Data or settings: Cursor antigravity 4913b7c6 582 | Read by the script of the same area |
 | `cursor-antigravity-507e88bd-453.json` | Data or settings: Cursor antigravity 507e88bd 453 | Read by the script of the same area |
 | `cursor-antigravity-508075a5-e30.json` | Data or settings: Cursor antigravity 508075a5 e30 | Read by the script of the same area |
 | `cursor-antigravity-5248e146-292.json` | Data or settings: Cursor antigravity 5248e146 292 | Read by the script of the same area |
@@ -247,6 +248,41 @@ Guides about the project.
 | File | Purpose | Use case |
 |---|---|---|
 | `handoff_contract.md` | Note: Handoff contract | Read for this topic |
+
+## `presentations/science-of-backend/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `index.html` | Web page: Index | Viewable page |
+
+## `presentations/science-of-backend/images/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `all_8_patterns_osi_stack.png` | Picture: All 8 patterns osi stack | Figure used by the notes in this area |
+| `fig1_2x3_master_map.png` | Picture: Fig1 2x3 master map | Figure used by the notes in this area |
+| `fig2_zero_to_scale.png` | Picture: Fig2 zero to scale | Figure used by the notes in this area |
+| `fig3_rate_limiter_flow.png` | Picture: Fig3 rate limiter flow | Figure used by the notes in this area |
+| `fig4_3am_debugging_tree.png` | Picture: Fig4 3am debugging tree | Figure used by the notes in this area |
+| `fig_ladder_rule138.png` | Picture: Fig ladder rule138 | Figure used by the notes in this area |
+| `osi_p1_request_response.png` | Picture: Osi p1 request response | Figure used by the notes in this area |
+| `osi_p2_polling.png` | Picture: Osi p2 polling | Figure used by the notes in this area |
+| `osi_p3_sse.png` | Picture: Osi p3 sse | Figure used by the notes in this area |
+| `osi_p4_websockets.png` | Picture: Osi p4 websockets | Figure used by the notes in this area |
+| `osi_p5_webhooks.png` | Picture: Osi p5 webhooks | Figure used by the notes in this area |
+| `osi_p6_task_queues.png` | Picture: Osi p6 task queues | Figure used by the notes in this area |
+| `osi_p7_pubsub_kafka.png` | Picture: Osi p7 pubsub kafka | Figure used by the notes in this area |
+| `osi_p8_cron_batch_stream.png` | Picture: Osi p8 cron batch stream | Figure used by the notes in this area |
+| `skeleton_p1_request_response.png` | Picture: Skeleton p1 request response | Figure used by the notes in this area |
+| `skeleton_p2_polling.png` | Picture: Skeleton p2 polling | Figure used by the notes in this area |
+| `skeleton_p3_sse.png` | Picture: Skeleton p3 sse | Figure used by the notes in this area |
+| `skeleton_p4_websockets.png` | Picture: Skeleton p4 websockets | Figure used by the notes in this area |
+| `skeleton_p5_webhooks.png` | Picture: Skeleton p5 webhooks | Figure used by the notes in this area |
+| `skeleton_p6_task_queues.png` | Picture: Skeleton p6 task queues | Figure used by the notes in this area |
+| `skeleton_p7_pubsub_kafka.png` | Picture: Skeleton p7 pubsub kafka | Figure used by the notes in this area |
+| `skeleton_p8_cron_batch_stream.png` | Picture: Skeleton p8 cron batch stream | Figure used by the notes in this area |
+| `system_design_inside_osi.png` | Picture: System design inside osi | Figure used by the notes in this area |
+| `unified_master_100pct_zoom_v2.png` | Picture: Unified master 100pct zoom v2 | Figure used by the notes in this area |
 
 ## `rules/`
 
