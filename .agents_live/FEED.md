@@ -1,5 +1,17 @@
 # Live agent activity (newest first, information only)
 
+- 06:10 [agent not identified] changed: .agents_live/events.jsonl
+- 06:10 [agent not identified] changed: .agents_live/FEED.md
+- 06:09 [agent not identified] changed: .agents_live/events.jsonl
+- 06:09 [agent not identified] changed: .agents_live/FEED.md
+- 06:09 [agent not identified] changed: .agents_live/events.jsonl
+- 06:09 [agent not identified] changed: .agents_live/FEED.md
+- 06:09 [agent not identified] changed: .agents_live/events.jsonl
+- 06:09 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
+- 06:09 [agent not identified] changed: .agents_live/FEED.md
+- 06:09 [agent not identified] changed: .agents_live/events.jsonl
+- 06:09 [agent not identified] changed: .agents_live/FEED.md
+- 06:09 [agent not identified] commit: edb13fce Update project engine and documentation
 - 06:09 [agent not identified] changed: .agents_live/events.jsonl
 - 06:09 [agent not identified] changed: .agents_live/FEED.md
 - 06:09 [antigravity] cloud write: gsheets mutate
@@ -28,15 +40,3 @@
 - 06:08 [agent not identified] changed: documentation/standards-sync-status.md
 - 06:08 [agent not identified] changed: .agents_live/events.jsonl
 - 06:08 [agent not identified] changed: .agents_live/FEED.md
-- 06:08 [agent not identified] changed: .agents_live/events.jsonl
-- 06:08 [agent not identified] changed: .agents_live/FEED.md
-- 06:08 [agent not identified] changed: .agents_live/events.jsonl
-- 06:08 [agent not identified] changed: .agents_live/FEED.md
-- 06:08 [agent not identified] commit: 3b2d11dd Update project engine and documentation
-- 06:08 [agent not identified] changed: .agents_live/events.jsonl
-- 06:08 [agent not identified] changed: .agents_live/FEED.md
-- 06:08 [agent not identified] changed: .agents_live/events.jsonl
-- 06:08 [agent not identified] changed: .agents_live/FEED.md
-- 06:08 [agent not identified] changed: .agents_live/events.jsonl
-- 06:08 [agent not identified] changed: .agents_live/FEED.md
-- 06:08 [agent not identified] changed: .agents_live/events.jsonl
