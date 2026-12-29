@@ -1,5 +1,24 @@
 # Live agent activity (newest first, information only)
 
+- 07:52 [agent not identified] changed: .agents_live/events.jsonl
+- 07:52 [agent not identified] changed: .agents_live/FEED.md
+- 07:52 [agent not identified] changed: engine/state/sheet_standards_sync_raw.json
+- 07:52 [agent not identified] changed: engine/state/sheet_standards_sync_batch.json
+- 07:52 [agent not identified] changed: engine/state/note_standards_ledger.json
+- 07:52 [agent not identified] changed: documentation/standards-sync-status.md
+- 07:52 [agent not identified] changed: .agents_live/events.jsonl
+- 07:52 [agent not identified] changed: .agents_live/FEED.md
+- 07:52 [agent not identified] changed: engine/scripts/watch_standards_sync.py
+- 07:52 [agent not identified] changed: .agents_live/events.jsonl
+- 07:52 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
+- 07:52 [agent not identified] changed: .agents_live/FEED.md
+- 07:51 [agent not identified] changed: .agents_live/events.jsonl
+- 07:51 [agent not identified] changed: .agents_live/FEED.md
+- 07:51 [agent not identified] changed: engine/state/note_standards_ledger.json
+- 07:51 [agent not identified] changed: documentation/standards-sync-status.md
+- 07:51 [agent not identified] changed: .agents_live/events.jsonl
+- 07:51 [agent not identified] changed: .agents_live/FEED.md
+- 07:51 [agent not identified] commit: 8bb0d98a Update project engine and documentation
 - 07:51 [agent not identified] changed: .agents_live/events.jsonl
 - 07:51 [agent not identified] changed: .agents_live/FEED.md
 - 07:51 [agent not identified] changed: .agents_live/events.jsonl
@@ -21,22 +40,3 @@
 - 07:51 [agent not identified] changed: .agents_live/events.jsonl
 - 07:51 [agent not identified] changed: .agents_live/FEED.md
 - 07:50 [agent not identified] changed: engine/state/note_standards_ledger.json
-- 07:50 [agent not identified] changed: documentation/standards-sync-status.md
-- 07:50 [agent not identified] changed: .agents_live/events.jsonl
-- 07:50 [agent not identified] changed: .agents_live/FEED.md
-- 07:50 [standards-watcher] note: Standards changed (STD-3aab7637 -  STD-add49218): Universal Rules (R151). Older Synced notes flipped to Needs Update — run sheet_standards_sync_batch.json to sy
-- 07:50 [agent not identified] changed: rules/universal_rules.md
-- 07:50 [agent not identified] changed: engine/scripts/watch_standards_sync.py
-- 07:50 [agent not identified] changed: engine/scripts/audit_master_sheet.py
-- 07:50 [agent not identified] changed: AGENTS.md
-- 07:50 [agent not identified] changed: .agents_live/events.jsonl
-- 07:50 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
-- 07:50 [agent not identified] changed: .agents_live/FEED.md
-- 07:50 [agent not identified] changed: .agents_live/events.jsonl
-- 07:50 [agent not identified] changed: .agents_live/FEED.md
-- 07:50 [agent not identified] changed: .agents_live/events.jsonl
-- 07:50 [agent not identified] changed: .agents_live/FEED.md
-- 07:50 [agent not identified] changed: .agents_live/events.jsonl
-- 07:50 [agent not identified] changed: .agents_live/FEED.md
-- 07:50 [antigravity] cloud write: gsheets mutate
-- 07:50 [agent not identified] changed: .agents_live/events.jsonl
