@@ -6,7 +6,12 @@
 
 ---
 
-## Core Principle: Synthesis First, Illustration Second
+## Core Principle: Real Technical Diagrams (NOT Posters!)
+
+- **NEVER build HTML posters:** No dark gradient hero banners, no pill badges, no emoji icons, no marketing footer strips, and no card-grid dashboards.
+- **Build real technical diagrams** (clean white canvas, crisp `1–1.5 px` ink/slate strokes, minimal flat SVG vector symbols, real architectural wiring, dashed system boundaries, branching flows, feedback loops, and plain short labels — just like `0. Visual Reference Library/`).
+
+## Synthesis First, Illustration Second
 
 Drawing five disconnected mini-diagrams is **not** visual thinking. Before drawing any graphic:
 
