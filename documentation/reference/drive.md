@@ -61,6 +61,14 @@ Folder for 04_Cartoons_And_Comics. Holds the notes of this topic.
 
 Folder for 05_Layouts_And_Typography. Holds the notes of this topic.
 
+| File | Purpose | Use case |
+|---|---|---|
+| `21_AI_Learning_Guide_p01_Tutor_Problem.jpg` | Note: 21_AI_Learning_Guide_p01_Tutor_Problem | Study this topic |
+| `22_AI_Learning_Guide_p02_Harvard_Experiment.jpg` | Note: 22_AI_Learning_Guide_p02_Harvard_Experiment | Study this topic |
+| `23_AI_Learning_Guide_p03_Answers_Not_Learning.jpg` | Note: 23_AI_Learning_Guide_p03_Answers_Not_Learning | Study this topic |
+| `24_AI_Learning_Guide_p04_Map_And_Struggle.jpg` | Note: 24_AI_Learning_Guide_p04_Map_And_Struggle | Study this topic |
+| `25_AI_Learning_Guide_p05_Testing_Effect.jpg` | Note: 25_AI_Learning_Guide_p05_Testing_Effect | Study this topic |
+
 ## `The Notebook/1. Coding/`
 
 Folder for Coding. Holds the notes of this topic.
