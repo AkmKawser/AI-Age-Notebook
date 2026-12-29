@@ -231,6 +231,7 @@ Folder for Images. Holds the notes of this topic.
 | `skeleton_p8_cron_batch_stream.png` | Note: skeleton_p8_cron_batch_stream | Study this topic |
 | `system_design_75_25_diagram.png` | Note: system_design_75_25_diagram | Study this topic |
 | `system_design_inside_osi.png` | Note: system_design_inside_osi | Study this topic |
+| `unified_master_100pct.png` | Note: unified_master_100pct | Study this topic |
 | `unified_master_5_axis.png` | Note: unified_master_5_axis | Study this topic |
 | `unified_osi_comm_protocol_exec.png` | Note: unified_osi_comm_protocol_exec | Study this topic |
 
