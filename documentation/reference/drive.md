@@ -207,6 +207,10 @@ Folder for Images. Holds the notes of this topic.
 | File | Purpose | Use case |
 |---|---|---|
 | `all_8_patterns_osi_stack.png` | Note: all_8_patterns_osi_stack | Study this topic |
+| `fig1_2x3_master_map.png` | Note: fig1_2x3_master_map | Study this topic |
+| `fig2_zero_to_scale.png` | Note: fig2_zero_to_scale | Study this topic |
+| `fig3_rate_limiter_flow.png` | Note: fig3_rate_limiter_flow | Study this topic |
+| `fig4_3am_debugging_tree.png` | Note: fig4_3am_debugging_tree | Study this topic |
 | `system_design_75_25_diagram.png` | Note: system_design_75_25_diagram | Study this topic |
 | `system_design_inside_osi.png` | Note: system_design_inside_osi | Study this topic |
 
