@@ -1272,7 +1272,6 @@ Folder for Backend Protocols. Holds the notes of this topic.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `0.3 Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation).gdoc` | Note: Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation) | Study this topic |
 | `0.4 UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases).gdoc` | Note: UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases) | Study this topic |
 | `0.5 TCP (3-Way Handshake, Segments, Flow & Congestion Control).gdoc` | Note: TCP (3-Way Handshake, Segments, Flow & Congestion Control) | Study this topic |
 | `0.6 TLS (Transport Layer Security — Handshake, Keys & 0-RTT).gdoc` | Note: TLS (Transport Layer Security — Handshake, Keys & 0-RTT) | Study this topic |
@@ -1325,13 +1324,30 @@ Folder for WebRTC (Peer-to-Peer, STUN, TURN, ICE & SDP). Holds the notes of this
 | `0.13 WebRTC (Peer-to-Peer, STUN, TURN, ICE & SDP) — Master Storyboard.gslides` | Slide deck: WebRTC (Peer-to-Peer, STUN, TURN, ICE & SDP) — Master Storyboard | Revise one section |
 | `0.13 WebRTC (Peer-to-Peer, STUN, TURN, ICE & SDP).gdoc` | Note: WebRTC (Peer-to-Peer, STUN, TURN, ICE & SDP) | Study this topic |
 
+## `The Notebook/1. Fundamentals/Backend Protocols/0.2 OSI Model (Backend Engineer's View of the 7 Layers)/`
+
+Folder for OSI Model (Backend Engineer's View of the 7 Layers). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.2 OSI Model (Backend Engineer's View of the 7 Layers) — Master Storyboard.gslides` | Slide deck: OSI Model (Backend Engineer's View of the 7 Layers) — Master Storyboard | Revise one section |
+| `0.2 OSI Model (Backend Engineer's View of the 7 Layers).gdoc` | Note: OSI Model (Backend Engineer's View of the 7 Layers) | Study this topic |
+
+## `The Notebook/1. Fundamentals/Backend Protocols/0.3 Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation)/`
+
+Folder for Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.3 Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation) — Master Storyboard.gslides` | Slide deck: Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation) — Master Storyboard | Revise one section |
+| `0.3 Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation).gdoc` | Note: Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation) | Study this topic |
+
 ## `The Notebook/1. Fundamentals/Backend Protocols/Slides - Backend Protocols/`
 
 Slide decks for the note Backend Protocols. Revise the note as slides.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `0.3 Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation) — Master Storyboard.gslides` | Slide deck: Internet Protocol (IPv4, Packets, Subnets, MTU & Fragmentation) — Master Storyboard | Revise one section |
 | `0.4 UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases) — Master Storyboard.gslides` | Slide deck: UDP (User Datagram Protocol — Datagrams, Checksums & Use Cases) — Master Storyboard | Revise one section |
 | `0.5 TCP (3-Way Handshake, Segments, Flow & Congestion Control) — Master Storyboard.gslides` | Slide deck: TCP (3-Way Handshake, Segments, Flow & Congestion Control) — Master Storyboard | Revise one section |
 | `0.6 TLS (Transport Layer Security — Handshake, Keys & 0-RTT) — Master Storyboard.gslides` | Slide deck: TLS (Transport Layer Security — Handshake, Keys & 0-RTT) — Master Storyboard | Revise one section |
