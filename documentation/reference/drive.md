@@ -220,6 +220,7 @@ Folder for Images. Holds the notes of this topic.
 | `osi_p6_task_queues.png` | Note: osi_p6_task_queues | Study this topic |
 | `osi_p7_pubsub_kafka.png` | Note: osi_p7_pubsub_kafka | Study this topic |
 | `osi_p8_cron_batch_stream.png` | Note: osi_p8_cron_batch_stream | Study this topic |
+| `sample_core_plus_plugins.png` | Note: sample_core_plus_plugins | Study this topic |
 | `skeleton_p1_request_response.png` | Note: skeleton_p1_request_response | Study this topic |
 | `skeleton_p2_polling.png` | Note: skeleton_p2_polling | Study this topic |
 | `skeleton_p3_sse.png` | Note: skeleton_p3_sse | Study this topic |
