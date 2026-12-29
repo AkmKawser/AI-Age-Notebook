@@ -942,7 +942,6 @@ Folder for Application Frameworks. Holds the notes of this topic.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `0.0 Project Types and Features (23 Domains · 77 App Types).gdoc` | Note: Project Types and Features (23 Domains · 77 App Types) | Study this topic |
 | `0.1 Programming Languages & Frameworks.gdoc` | Note: Programming Languages & Frameworks | Study this topic |
 | `0.10 Migrations & Seeders.gdoc` | Note: Migrations & Seeders | Study this topic |
 | `0.10 Migrations & Seeders.md` | Note: Migrations & Seeders | Study this topic |
@@ -982,9 +981,13 @@ Folder for Application Frameworks. Holds the notes of this topic.
 | `0.8 CLI Tools & Local Servers.gdoc` | Note: CLI Tools & Local Servers | Study this topic |
 | `0.9 ORM   Database Layer.gdoc` | Note: ORM   Database Layer | Study this topic |
 
-## `The Notebook/1. Fundamentals/Application Frameworks/Slides - Application Frameworks/`
+## `The Notebook/1. Fundamentals/Application Frameworks/0.0 Project Types and Features (23 Domains · 77 App Types)/`
 
-Slide decks for the note Application Frameworks. Revise the note as slides.
+Folder for Project Types and Features (23 Domains · 77 App Types). Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `0.0 Project Types and Features (23 Domains · 77 App Types).gdoc` | Note: Project Types and Features (23 Domains · 77 App Types) | Study this topic |
 
 ## `The Notebook/1. Fundamentals/Backend Execution Patterns/`
 
