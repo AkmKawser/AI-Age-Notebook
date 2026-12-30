@@ -449,6 +449,7 @@
   }
   .bp-table tr.bp-row { cursor: pointer; transition: background 0.12s; }
   .bp-table tr.bp-row:hover { background: #eff6ff; }
+  .bp-table tr.bp-row.pinned { background: #dbeafe; box-shadow: inset 4px 0 0 #1d4ed8; }
   .bp-api {
     display: inline-block; font-size: 0.86em; font-weight: 800; padding: 1.5px 6px; border-radius: 99px; white-space: nowrap;
   }
@@ -708,6 +709,7 @@ const arrow = (lbl, col="#1d4ed8", rev=false) => `<div class="d-conn"><span>${lb
 let stack = ["blueprint"];
 let storyStep = 0;
 let selectedPat = 1;
+let pinnedPat = 0;
 let activePat = 1;
 let activeLayer = "l7";
 
@@ -864,7 +866,7 @@ function viewBlueprint() {
         <div class="bp-panel">
           <div class="bp-ph">
             <h4>All 8 Communication Patterns (Outside Server · L7–L4 Wire)</h4>
-            <span style="font-size:9px;color:#64748b;font-weight:700;">Click any row to animate →</span>
+            <span style="font-size:9px;color:#64748b;font-weight:700;">Hover or click to pin Execution Patterns →</span>
           </div>
           <table class="bp-table">
             <thead>
@@ -872,7 +874,7 @@ function viewBlueprint() {
             </thead>
             <tbody>
               ${rows.map(([n, name, trig, cont, cls, badge, fmt, proto]) => `
-                <tr class="bp-row" onmouseenter="hlExec(${n})" onmouseleave="hlExec(0)" onclick="selectedPat=${n};storyStep=0;go('story')">
+                <tr class="bp-row ${pinnedPat===n?'pinned':''}" data-pat="${n}" onmouseenter="hlExec(${n})" onmouseleave="hlExec(pinnedPat)" onclick="pinPat(${n})">
                   <td><b>${n}</b></td>
                   <td><b>${name}</b></td>
                   <td>${trig}</td>
@@ -884,7 +886,7 @@ function viewBlueprint() {
             </tbody>
           </table>
           <div style="font-size:9px;color:#475569;border-top:1px solid #e2e8f0;padding-top:4px;">
-            <b>Hover any row</b> to light up which Execution Patterns power it → · <b>Shared Bedrock (L3–L1):</b> IP · MAC · Fiber/Wi-Fi.
+            <b>Hover or click any row</b> to lock its Execution Patterns → (click again to clear) · <b>Shared Bedrock (L3–L1):</b> IP · MAC · Fiber/Wi-Fi.
           </div>
         </div>
         <div class="bp-panel exec">
@@ -937,6 +939,15 @@ const PAT_PROTO_JOB = {
   8: { name: "SQL · S3-HTTPS · RPC / TCP (:5432)", job: "Streams bulk rows/objects over reliable ordered TCP connections for high throughput." },
 };
 
+function pinPat(n) {
+  pinnedPat = (pinnedPat === n) ? 0 : n;
+  if (pinnedPat) selectedPat = pinnedPat;
+  document.querySelectorAll(".bp-row").forEach(r => {
+    r.classList.toggle("pinned", Number(r.getAttribute("data-pat")) === pinnedPat);
+  });
+  hlExec(pinnedPat);
+}
+
 function hlExec(pat) {
   const cards = document.querySelectorAll(".bp-ex");
   const note = document.getElementById("bpExecNote");
@@ -951,7 +962,7 @@ function hlExec(pat) {
     c.classList.toggle("lit", list.includes(id));
     c.classList.toggle("dim", !list.includes(id));
   });
-  if (note) note.innerHTML = `<b>Pattern ${pat}:</b> ${why}`;
+  if (note) note.innerHTML = `<b>Pattern ${pat}${pinnedPat===pat?' (pinned)':''}:</b> ${why} ${pinnedPat===pat?`<span class="clickable" style="color:#1d4ed8;font-weight:800;text-decoration:underline;margin-left:4px;" onclick="storyStep=0;go('story')">Open Story →</span>`:''}`;
 }
 
 function triggerSceneSVG(pat) {
@@ -1521,6 +1532,7 @@ function render() {
     <span class="crumb ${i === stack.length - 1 ? 'current' : ''}" onclick="jumpStack(${i})">${labels[id]}</span>`).join("");
 
   if (cur === "home") requestAnimationFrame(() => requestAnimationFrame(drawSkeletonArrows));
+  if (cur === "blueprint" && pinnedPat) hlExec(pinnedPat);
 }
 
 function drawSkeletonArrows() {
