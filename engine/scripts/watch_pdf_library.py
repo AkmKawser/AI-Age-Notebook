@@ -199,6 +199,19 @@ def write_status_md(cfg: dict, books: dict[str, dict], events: list[dict], stamp
     STATUS_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def _iso_utc_to_local_12h(iso_str: str) -> str:
+    s = str(iso_str or "").strip()
+    if not s:
+        return ""
+    try:
+        dt = datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
+        if dt.tzinfo is not None:
+            dt = dt.astimezone()
+        return dt.strftime("%Y-%m-%d %I:%M:%S %p")
+    except Exception:
+        return s
+
+
 def _clean_title_from_filename(name: str) -> str:
     stem = Path(name).stem
     stem = re.sub(r"^\[BEST\]\s*", "", stem, flags=re.I)
@@ -233,6 +246,7 @@ def run_from_json(json_path: str):
             "account": it.get("account", default_folder.get("account", "kawserrabbi3@gmail.com")),
             "subject": it.get("subject", default_folder.get("subject", "")),
             "size": str(it.get("size", "")),
+            "createdTime": it.get("createdTime") or prev_b.get("createdTime") or "",
             "modifiedTime": it.get("modifiedTime", ""),
         }
 
@@ -268,17 +282,22 @@ def run_from_json(json_path: str):
         for e in events:
             if e["event"] == "ADDED":
                 nb = new_books.get(e["id"], {})
+                ct_iso = nb.get("createdTime") or nb.get("modifiedTime") or ""
                 newly_added_now.append({
                     "id": e["id"],
                     "title": nb.get("title") or _clean_title_from_filename(e["name"]),
                     "author": nb.get("author") or "—",
                     "folder": nb.get("rel_dir") or "/",
                     "filename": e["name"],
+                    "createdTime": ct_iso,
+                    "drive_added_at": _iso_utc_to_local_12h(ct_iso) or stamp,
+                    "synced_at": stamp,
                     "added_at": stamp,
                 })
         if newly_added_now:
-            recent_added = newly_added_now + [x for x in recent_added if x.get("id") not in {n["id"] for n in newly_added_now}]
-            recent_added = recent_added[:30]
+            merged = [x for x in recent_added if x.get("id") not in {n["id"] for n in newly_added_now}] + newly_added_now
+            merged.sort(key=lambda x: str(x.get("createdTime") or x.get("drive_added_at") or ""))
+            recent_added = merged[-40:]
 
     last_change_summary = old_snap.get("last_change_summary", {})
     if events:

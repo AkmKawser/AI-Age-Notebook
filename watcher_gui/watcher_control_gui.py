@@ -868,21 +868,34 @@ class WatcherControlApp:
         self.pdf_lbl = tk.Label(self.pdf_sb, text="Checking PDF snapshot…", font=("Consolas", 9, "bold"), fg="#065F46", bg="#ECFDF5", anchor="w", padx=9, pady=6)
         self.pdf_lbl.pack(side="left", fill="x", expand=True)
 
-        # Embedded New Books Table inside PDF Card: Title | Author | Folder
+        # Embedded New Books Table inside PDF Card: # | Title | Author | Folder | Added to Drive | Synced At
         new_hdr = tk.Frame(pdf_card, bg="#FFFBEB", padx=8, pady=4)
         new_hdr.pack(fill="x", pady=(6, 0), padx=(28, 0))
-        self.pdf_new_hdr_var = tk.StringVar(value="Latest Newly Added PDF Books (Title · Author · Folder)")
+        self.pdf_new_hdr_var = tk.StringVar(value="Newly Added PDF Books (Ordered by Google Drive Upload Time — Latest at Bottom)")
         tk.Label(new_hdr, textvariable=self.pdf_new_hdr_var, font=("Segoe UI", 9, "bold"), fg="#92400E", bg="#FFFBEB").pack(side="left")
 
         pdf_tbl_wrap = tk.Frame(pdf_card, bg="#FFFFFF")
         pdf_tbl_wrap.pack(fill="x", pady=(2, 0), padx=(28, 0))
-        self.pdf_books_tree = ttk.Treeview(pdf_tbl_wrap, columns=("title", "author", "folder"), show="headings", height=5)
+        self.pdf_books_tree = ttk.Treeview(
+            pdf_tbl_wrap,
+            columns=("ord", "title", "author", "folder", "drive_at", "synced_at"),
+            show="headings",
+            height=6,
+        )
+        self.pdf_books_tree.heading("ord", text="#")
         self.pdf_books_tree.heading("title", text="Book Title")
         self.pdf_books_tree.heading("author", text="Author")
         self.pdf_books_tree.heading("folder", text="Folder")
-        self.pdf_books_tree.column("title", width=290, minwidth=170, stretch=True)
-        self.pdf_books_tree.column("author", width=210, minwidth=130, stretch=True)
-        self.pdf_books_tree.column("folder", width=165, minwidth=100, stretch=False)
+        self.pdf_books_tree.heading("drive_at", text="Added to Drive (12h)")
+        self.pdf_books_tree.heading("synced_at", text="Synced At (12h)")
+        self.pdf_books_tree.column("ord", width=32, minwidth=28, stretch=False, anchor="center")
+        self.pdf_books_tree.column("title", width=215, minwidth=140, stretch=True)
+        self.pdf_books_tree.column("author", width=140, minwidth=100, stretch=True)
+        self.pdf_books_tree.column("folder", width=110, minwidth=70, stretch=False)
+        self.pdf_books_tree.column("drive_at", width=145, minwidth=125, stretch=False)
+        self.pdf_books_tree.column("synced_at", width=145, minwidth=125, stretch=False)
+        self.pdf_books_tree.tag_configure("latest", background="#DCFCE7", foreground="#065F46")
+        self.pdf_books_tree.tag_configure("normal", background="#FFFFFF", foreground="#0F172A")
         psb = ttk.Scrollbar(pdf_tbl_wrap, orient="vertical", command=self.pdf_books_tree.yview)
         self.pdf_books_tree.configure(yscrollcommand=psb.set)
         self.pdf_books_tree.pack(side="left", fill="x", expand=True)
@@ -1396,15 +1409,26 @@ class WatcherControlApp:
         self.pdf_accent.configure(bg=pbar)
         self.pdf_lbl.configure(text=pdf_details["summary"], bg=pbg, fg=pfg)
 
-        recent_books = pdf_details.get("recent_added", [])
-        self.pdf_new_hdr_var.set(f"Latest Newly Added PDF Books ({len(recent_books)} shown — Title · Author · Folder)")
+        recent_books = list(pdf_details.get("recent_added", []))
+        recent_books.sort(key=lambda x: str(x.get("createdTime") or x.get("drive_added_at") or ""))
+        self.pdf_new_hdr_var.set(f"Newly Added PDF Books ({len(recent_books)} · Ordered by Google Drive Upload Time — Latest at Bottom)")
         for item in self.pdf_books_tree.get_children():
             self.pdf_books_tree.delete(item)
         if recent_books:
-            for nb in recent_books:
-                self.pdf_books_tree.insert("", "end", values=(nb.get("title", "—"), nb.get("author", "—"), nb.get("folder") or "/"))
+            last_iid = None
+            for idx, nb in enumerate(recent_books, 1):
+                tag = "latest" if idx == len(recent_books) else "normal"
+                drive_at = _to_12h(nb.get("drive_added_at") or "")
+                synced_at = _to_12h(nb.get("synced_at") or nb.get("added_at") or "")
+                last_iid = self.pdf_books_tree.insert(
+                    "", "end",
+                    values=(idx, nb.get("title", "—"), nb.get("author", "—"), nb.get("folder") or "/", drive_at, synced_at),
+                    tags=(tag,),
+                )
+            if last_iid:
+                self.pdf_books_tree.see(last_iid)
         else:
-            self.pdf_books_tree.insert("", "end", values=("No newly added books recorded yet", "—", "—"))
+            self.pdf_books_tree.insert("", "end", values=("—", "No newly added books recorded yet", "—", "—", "—", "—"), tags=("normal",))
 
         pc = counts.get(PDF_WATCHER_TITLE, {"done": 0, "pending": 0})
         if pc["pending"] > 0:
