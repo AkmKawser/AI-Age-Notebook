@@ -1899,6 +1899,10 @@ Slide decks for the note 0.1 Introduction to Agentic AI. Revise the note as slid
 
 Folder for Workflows & Control Logic (Prompt Chaining, Routing, Parallelization & Orchestrator-Worker). Holds the notes of this topic.
 
+| File | Purpose | Use case |
+|---|---|---|
+| `agentic_02_rule158.gdoc` | Note: agentic_02_rule158 | Study this topic |
+
 ## `The Notebook/3. Artificial Intelligence/Agentic AI/0.2 Workflows & Control Logic (Prompt Chaining, Routing, Parallelization & Orchestrator-Worker)/Assets/`
 
 Folder for Assets. Holds the notes of this topic.
