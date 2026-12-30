@@ -1,5 +1,13 @@
 # Live agent activity (newest first, information only)
 
+- 15:01 [agent not identified] changed: .agents_live/events.jsonl
+- 15:01 [agent not identified] changed: .agents_live/FEED.md
+- 15:01 [agent not identified] changed: .agents_live/events.jsonl
+- 15:01 [architecture-watcher] note: please update: README.md does not show the folder presentations/; folder_structure.py does not draw the folder presentations/; folder_structure.py does not draw
+- 11:46 [agent not identified] commit: f544c0d7 Update project engine and documentation
+- 11:46 [agent not identified] changed: engine/state/sheet_standards_changelog_raw.json
+- 11:46 [agent not identified] changed: engine/state/note_standards_ledger.json
+- 11:46 [agent not identified] changed: documentation/standards-sync-status.md
 - 11:46 [agent not identified] changed: .agents_live/events.jsonl
 - 11:46 [agent not identified] changed: .agents_live/FEED.md
 - 11:46 [agent not identified] changed: .agents_live/events.jsonl
@@ -26,14 +34,6 @@
 - 11:45 [agent not identified] changed: engine/state/sheet_standards_changelog_raw.json
 - 11:45 [agent not identified] changed: engine/state/note_standards_ledger.json
 - 11:45 [agent not identified] changed: documentation/standards-sync-status.md
-- 11:45 [agent not identified] changed: .agents_live/events.jsonl
-- 11:45 [agent not identified] changed: .agents_live/FEED.md
-- 11:45 [agent not identified] changed: .agents_live/events.jsonl
-- 11:45 [agent not identified] changed: .agents_live/FEED.md
-- 11:45 [agent not identified] changed: .agents_live/events.jsonl
-- 11:45 [agent not identified] changed: .agents_live/FEED.md
-- 11:45 [agent not identified] changed: .agents_live/events.jsonl
-- 11:45 [agent not identified] changed: .agents_live/FEED.md
 - 11:45 [agent not identified] changed: .agents_live/events.jsonl
 - 11:45 [agent not identified] changed: .agents_live/FEED.md
 - 11:45 [agent not identified] changed: .agents_live/events.jsonl
