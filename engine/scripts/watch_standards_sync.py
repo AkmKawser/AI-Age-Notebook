@@ -25,9 +25,12 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
+import zipfile
+import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
 
@@ -186,7 +189,77 @@ def recompute_missing(synced_hashes: dict[str, str], current_comps: dict[str, st
     return [LABELS[k] for k in scope if synced_hashes.get(k) != current_comps.get(k)]
 
 
-def scan(announce_on_drift: bool = False) -> dict:
+def read_sheet_notes_from_xlsx(xlsx_path: str) -> tuple[list[dict], bool]:
+    """Read outline tabs directly from a Drive-exported .xlsx (zero Sheets read quota)."""
+    p = Path(xlsx_path)
+    if not p.exists():
+        return [], False
+    rows: list[dict] = []
+    tab_meta = {name: gid for name, gid, _ in SHEET_TABS}
+    ns = {"s": "http://schemas.openxmlformats.org/spreadsheetml/2006/main", "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships"}
+    with zipfile.ZipFile(p) as z:
+        wb = ET.fromstring(z.read("xl/workbook.xml"))
+        rels = {r.attrib["Id"]: r.attrib["Target"] for r in ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))}
+        sst = []
+        if "xl/sharedStrings.xml" in z.namelist():
+            for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("s:si", ns):
+                sst.append("".join(t.text or "" for t in si.findall(".//s:t", ns)))
+        for sh in wb.findall(".//s:sheet", ns):
+            tab_name = sh.attrib.get("name", "")
+            if tab_name not in tab_meta:
+                continue
+            gid = tab_meta[tab_name]
+            rid = sh.attrib["{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"]
+            root = ET.fromstring(z.read("xl/" + rels[rid].lstrip("/")))
+            for r_el in root.findall(".//s:sheetData/s:row", ns):
+                idx = int(r_el.attrib.get("r", "0"))
+                if idx < 2:
+                    continue
+                vals = [""] * 12
+                for c in r_el.findall("s:c", ns):
+                    ref = c.attrib.get("r", "")
+                    m_col = re.match(r"^([A-Z]+)", ref)
+                    if not m_col:
+                        continue
+                    col_i = 0
+                    for ch in m_col.group(1):
+                        col_i = col_i * 26 + (ord(ch) - ord("A") + 1)
+                    col_i -= 1
+                    if col_i >= 12:
+                        continue
+                    t = c.attrib.get("t")
+                    v = c.find("s:v", ns)
+                    if v is None:
+                        continue
+                    vals[col_i] = sst[int(v.text)] if t == "s" else (v.text or "")
+                sub_topic = vals[0].strip()
+                if not sub_topic or sub_topic.startswith("▸"):
+                    continue
+                title = vals[1].strip()
+                pillars = vals[2].strip()
+                note_type = vals[4].strip()
+                status = vals[5].strip()
+                sheet_sync = vals[8].strip()
+                sheet_slide_sync = vals[9].strip()
+                is_written = status.lower() in WRITTEN_STATUSES or status.lower().startswith("written")
+                rows.append({
+                    "key": f"{tab_name}:{idx}",
+                    "tab": tab_name,
+                    "gid": gid,
+                    "row": idx,
+                    "sub_topic": sub_topic,
+                    "title": title,
+                    "pillars": pillars,
+                    "note_type": note_type,
+                    "index_status": status,
+                    "sheet_sync": sheet_sync,
+                    "sheet_slide_sync": sheet_slide_sync,
+                    "written": is_written,
+                })
+    return rows, bool(rows)
+
+
+def scan(announce_on_drift: bool = False, xlsx_path: str = "") -> dict:
     overall, doc_hash, slide_hash, comps = compute_standard_hashes()
     ledger = load_ledger()
     prev_doc = ledger.get("doc_std_hash", "")
@@ -196,7 +269,13 @@ def scan(announce_on_drift: bool = False) -> dict:
     changed_slide = [LABELS[k] for k in SLIDE_KEYS if prev_comps and prev_comps.get(k) != comps.get(k)]
 
     old_notes: dict[str, dict] = ledger.get("notes", {})
-    sheet_rows, live_ok = read_sheet_notes(existing_notes=old_notes)
+    if xlsx_path:
+        sheet_rows, live_ok = read_sheet_notes_from_xlsx(xlsx_path)
+    else:
+        sheet_rows, live_ok = read_sheet_notes(existing_notes=old_notes)
+        # Preserve recent live-read status on offline background polls when ledger already holds live topics
+        if not live_ok and old_notes and ledger.get("sheet_live_read"):
+            live_ok = True
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
 
     new_notes: dict[str, dict] = {}
@@ -476,6 +555,7 @@ def main() -> None:
     ap.add_argument("--type", dest="target_type", default="both", choices=["doc", "slide", "both"],
                     help="Which track to mark synced: doc (Col I), slide (Col J), or both")
     ap.add_argument("--once", action="store_true", help="Run one scan and exit")
+    ap.add_argument("--xlsx", default="", help="Read Master Sheet from a Drive-exported .xlsx file")
     ap.add_argument("--watch", action="store_true", help="Poll continuously every 60s")
     ap.add_argument("--export-sheet-batch", action="store_true", help="Export atomic Sheet update JSON files")
     args = ap.parse_args()
@@ -513,7 +593,7 @@ def main() -> None:
                 pass
         return
 
-    ledger = scan(announce_on_drift=False)
+    ledger = scan(announce_on_drift=False, xlsx_path=args.xlsx)
     print_status(ledger)
 
 
