@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-200 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+197 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -8,6 +8,7 @@ Project-wide files.
 
 | File | Purpose | Use case |
 |---|---|---|
+| `.gitignore` | Names the files Git must not publish | Keeps private sources and caches out of the public repository |
 | `AGENTS.md` | Instructions every AI agent follows in this repository | Read at the start of each session by Claude Code, Antigravity and other agents |
 | `ALEX_XU_STYLE.md` | Note: ALEX XU STYLE | Read for this topic |
 | `CLAUDE.md` | Points Claude Code to AGENTS.md | Lets Claude Code load the shared instructions |
@@ -159,17 +160,6 @@ Project-wide files.
 | File | Purpose | Use case |
 |---|---|---|
 | `settings.json` | Claude Code settings and hooks for this repository | Runs the rules gate and live updates automatically |
-
-## `Ingestion/Random/`
-
-Where new sources are dropped.
-
-| File | Purpose | Use case |
-|---|---|---|
-| `.gitkeep` | Keeps the drop folder for random source files | Put a source file in this folder; it stays out of Git |
-| `Api-design-backend-30-patterns.pdf` | PDF: Api design backend 30 patterns | Reading copy or source |
-| `ai-application-architecture.md` | Note: Ai application architecture | Read for this topic |
-| `ai-application-architecture.webp` | File: Ai application architecture | Kept with this topic |
 
 ## `architecture/`
 
