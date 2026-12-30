@@ -1,0 +1,23 @@
+﻿{
+    "SBE":  {
+                "top_has_preview":  true,
+                "doc_modified":  "2026-12-30T01:58:14.400Z",
+                "top_has_link":  true,
+                "drive_size":  180722,
+                "drive_modified":  "2026-12-30T02:22:37.478Z"
+            },
+    "AI 0.2":  {
+                   "top_has_preview":  true,
+                   "doc_modified":  "2026-12-30T19:32:49.749Z",
+                   "top_has_link":  true,
+                   "drive_size":  94504,
+                   "drive_modified":  "2026-12-30T11:05:13.294Z"
+               },
+    "AI 0.1":  {
+                   "top_has_preview":  true,
+                   "doc_modified":  "2026-12-30T19:32:40.520Z",
+                   "top_has_link":  true,
+                   "drive_size":  108084,
+                   "drive_modified":  "2026-12-30T10:47:13.337Z"
+               }
+}

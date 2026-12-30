@@ -1,0 +1,31 @@
+{
+  "account": "kawserreading@gmail.com",
+  "poll_interval_seconds": 300,
+  "grace_seconds": 300,
+  "pairs": [
+    {
+      "code": "SBE",
+      "subject": "System Design",
+      "title": "Science of Backend Engineering",
+      "doc_id": "16je6iDXAxbsY5UTzozjf49kf_a0Azs1cw2cvjuz9RXY",
+      "local_html": "presentations/science-of-backend/index.html",
+      "drive_html_id": "1BE82jAas1C9-sbI91GLRo8H2y5XE0Cno"
+    },
+    {
+      "code": "AI 0.1",
+      "subject": "Artificial Intelligence",
+      "title": "0.1 Introduction to Agentic AI & Core Agent Loops",
+      "doc_id": "1Z2L1vxyYetsz2Eog35Ow8WNBA6z694WFpnyH_33f42Y",
+      "local_html": "presentations/agentic-ai-0-1-intro/index.html",
+      "drive_html_id": "1s-iBadIBqmiffbojdvTR1IMqdsBEqmx3"
+    },
+    {
+      "code": "AI 0.2",
+      "subject": "Artificial Intelligence",
+      "title": "0.2 Workflows & Control Logic",
+      "doc_id": "1d0GBjs26bOMpQuX0TkW4sPbZwGbFpweHqM-1pCcUn_o",
+      "local_html": "presentations/agentic-ai-0-2-workflows/index.html",
+      "drive_html_id": "1IiW4ZbbDtGtqZtw_IhGpRVErnfW008d1"
+    }
+  ]
+}
