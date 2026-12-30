@@ -1,13 +1,13 @@
 {
   "sheet_id": "1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0",
-  "last_scan": "2026-12-29 08:50",
+  "last_scan": "2026-12-31 00:36",
   "items": {
     "1. Fundamentals::Science of Backend Engineering": {
       "tab": "1. Fundamentals",
       "row": 3,
       "title": "Science of Backend Engineering",
       "backend_pillar": "ALL 6",
-      "note_type": "=HYPERLINK(\"https://docs.google.com/presentation/d/1eORBgrmt7oLdAlEHAYsTTY6dYNa8v2ojK9og7gZwH8c/present\",\"Open Deck (82 Slides) ↗\")",
+      "note_type": "=HYPERLINK(\"https://drive.google.com/file/d/1BE82jAas1C9-sbI91GLRo8H2y5XE0Cno/view\",\"Open Interactive HTML Deck (7 Slides) ↗\")",
       "status": "Concept",
       "system_design": "46382.4229166666",
       "standards_sync": "Yes",
@@ -17,7 +17,7 @@
         "Science of Backend Engineering",
         "=HYPERLINK(\"https://docs.google.com/document/d/16je6iDXAxbsY5UTzozjf49kf_a0Azs1cw2cvjuz9RXY/edit\",\"Science of Backend Engineering\")",
         "ALL 6",
-        "=HYPERLINK(\"https://docs.google.com/presentation/d/1eORBgrmt7oLdAlEHAYsTTY6dYNa8v2ojK9og7gZwH8c/present\",\"Open Deck (82 Slides) ↗\")",
+        "=HYPERLINK(\"https://drive.google.com/file/d/1BE82jAas1C9-sbI91GLRo8H2y5XE0Cno/view\",\"Open Interactive HTML Deck (7 Slides) ↗\")",
         "Concept",
         "Written",
         "46382.4229166666",
@@ -40,7 +40,7 @@
       "doc_id": "1tqwqFk6mdp-rYYOSMi4-n6AE7VeWebCbgaIb-2zj1EU",
       "slide_id": "",
       "raw_cols": [
-        "=HYPERLINK(\"https://drive.google.com/drive/folders/1TSQDCNvxhoB_HT893xm59V5OWsS_NOeQ\",\"Backend Communication Design Patterns\")",
+        "=HYPERLINK(\"https://drive.google.com/drive/folders/1TSQDCNvxhoB_HT893xm59V5OWsS_NOeQ\",\"Backend Communication Patterns\")",
         "=HYPERLINK(\"https://docs.google.com/document/d/1tqwqFk6mdp-rYYOSMi4-n6AE7VeWebCbgaIb-2zj1EU/edit?tab=t.0\",\"0.1 Request–Response Pattern (Anatomy & Mechanics)\")",
         "MOVE",
         "=HYPERLINK(\"https://docs.google.com/presentation/d/1Z4kw4EEaXYokgQTvNYdTdVdNY1TZm7dPS0ld59CL0pw/present\",\"Open Deck (39 Slides · Movie) ↗\")",
@@ -66,7 +66,7 @@
       "doc_id": "1hgxDzwrdnfEJuZJlY24ONeNvsZqQlOUSyiA3hdsRyFM",
       "slide_id": "",
       "raw_cols": [
-        "=HYPERLINK(\"https://drive.google.com/drive/folders/1TSQDCNvxhoB_HT893xm59V5OWsS_NOeQ\",\"Backend Communication Design Patterns\")",
+        "=HYPERLINK(\"https://drive.google.com/drive/folders/1TSQDCNvxhoB_HT893xm59V5OWsS_NOeQ\",\"Backend Communication Patterns\")",
         "=HYPERLINK(\"https://docs.google.com/document/d/1hgxDzwrdnfEJuZJlY24ONeNvsZqQlOUSyiA3hdsRyFM/edit?tab=t.0\",\"0.2 Synchronous vs. Asynchronous Workloads (202 Accepted & Fire-and-Forget)\")",
         "MOVE",
         "=HYPERLINK(\"https://docs.google.com/presentation/d/1adbOtCMb4kA9rpkXnO3XWfEXeDOipxzvvkZgTAMD8VY/present\",\"Open Deck (39 Slides · Movie) ↗\")",
@@ -92,7 +92,7 @@
       "doc_id": "11M3GDNltqItJx06nq3J-eJVajQBxWc_yaOAy4SyIBOM",
       "slide_id": "",
       "raw_cols": [
-        "=HYPERLINK(\"https://drive.google.com/drive/folders/1TSQDCNvxhoB_HT893xm59V5OWsS_NOeQ\",\"Backend Communication Design Patterns\")",
+        "=HYPERLINK(\"https://drive.google.com/drive/folders/1TSQDCNvxhoB_HT893xm59V5OWsS_NOeQ\",\"Backend Communication Patterns\")",
         "=HYPERLINK(\"https://docs.google.com/document/d/11M3GDNltqItJx06nq3J-eJVajQBxWc_yaOAy4SyIBOM/edit?tab=t.0\",\"0.3 Short Polling vs. Long Polling (The Hanging GET)\")",
         "MOVE",
         "=HYPERLINK(\"https://docs.google.com/presentation/d/1MCmDrv3JjJ8Vs_BgMjUsZlv5C-is_aJguKVZ-wFo4Po/present\",\"Open Deck (39 Slides · Movie) ↗\")",
@@ -118,7 +118,7 @@
       "doc_id": "1OpFmbltiU-rnxSD3upQw8MhX2dqZ9VN3p9yD6T5uHLA",
       "slide_id": "",
       "raw_cols": [
-        "=HYPERLINK(\"https://drive.google.com/drive/folders/1TSQDCNvxhoB_HT893xm59V5OWsS_NOeQ\",\"Backend Communication Design Patterns\")",
+        "=HYPERLINK(\"https://drive.google.com/drive/folders/1TSQDCNvxhoB_HT893xm59V5OWsS_NOeQ\",\"Backend Communication Patterns\")",
         "=HYPERLINK(\"https://docs.google.com/document/d/1OpFmbltiU-rnxSD3upQw8MhX2dqZ9VN3p9yD6T5uHLA/edit?tab=t.0\",\"0.4 Push & WebSockets (Full-Duplex Bidirectional Streams)\")",
         "MOVE",
         "=HYPERLINK(\"https://docs.google.com/presentation/d/1IxbjAdphSfT1utq_Sr2_npWIzgl46AEODSQcXj3DDkY/present\",\"Open Deck (39 Slides · Movie) ↗\")",
@@ -144,7 +144,7 @@
       "doc_id": "1FweeDgXRMkIxsKLuojJmbRGV7Rzno6Xqd22paN33zkE",
       "slide_id": "",
       "raw_cols": [
-        "=HYPERLINK(\"https://drive.google.com/drive/folders/1TSQDCNvxhoB_HT893xm59V5OWsS_NOeQ\",\"Backend Communication Design Patterns\")",
+        "=HYPERLINK(\"https://drive.google.com/drive/folders/1TSQDCNvxhoB_HT893xm59V5OWsS_NOeQ\",\"Backend Communication Patterns\")",
         "=HYPERLINK(\"https://docs.google.com/document/d/1FweeDgXRMkIxsKLuojJmbRGV7Rzno6Xqd22paN33zkE/edit?tab=t.0\",\"0.5 Server-Sent Events (SSE — Unidirectional HTTP Push)\")",
         "MOVE",
         "=HYPERLINK(\"https://docs.google.com/presentation/d/1aH9awev1CB8XZOalNwF_MPSMKoAusVrEdzS5lLmvD8E/present\",\"Open Deck (39 Slides · Movie) ↗\")",
@@ -170,7 +170,7 @@
       "doc_id": "12W9cOwPHvq9a-XyYMm0ywNQ_Sb9aDZAAhObTMVc38oY",
       "slide_id": "",
       "raw_cols": [
-        "=HYPERLINK(\"https://drive.google.com/drive/folders/1TSQDCNvxhoB_HT893xm59V5OWsS_NOeQ\",\"Backend Communication Design Patterns\")",
+        "=HYPERLINK(\"https://drive.google.com/drive/folders/1TSQDCNvxhoB_HT893xm59V5OWsS_NOeQ\",\"Backend Communication Patterns\")",
         "=HYPERLINK(\"https://docs.google.com/document/d/12W9cOwPHvq9a-XyYMm0ywNQ_Sb9aDZAAhObTMVc38oY/edit?tab=t.0\",\"0.6 Webhooks (Reverse APIs & Outbound Event Callbacks)\")",
         "MOVE",
         "=HYPERLINK(\"https://docs.google.com/presentation/d/1stuNEAZBuU3ua8AqFEqWIcnkp-U8UsylS_eyxUwFpt4/present\",\"Open Deck (30 Slides) ↗\")",
@@ -196,7 +196,7 @@
       "doc_id": "1NDJVnkB5VruXbWfr2g1gyzNs9epfKEqPBJD_TAwNeuw",
       "slide_id": "",
       "raw_cols": [
-        "=HYPERLINK(\"https://drive.google.com/drive/folders/1TSQDCNvxhoB_HT893xm59V5OWsS_NOeQ\",\"Backend Communication Design Patterns\")",
+        "=HYPERLINK(\"https://drive.google.com/drive/folders/1TSQDCNvxhoB_HT893xm59V5OWsS_NOeQ\",\"Backend Communication Patterns\")",
         "=HYPERLINK(\"https://docs.google.com/document/d/1NDJVnkB5VruXbWfr2g1gyzNs9epfKEqPBJD_TAwNeuw/edit?tab=t.0\",\"0.7 Publish–Subscribe (Pub/Sub), Competing Consumers & Event Streaming\")",
         "MOVE · REST",
         "=HYPERLINK(\"https://docs.google.com/presentation/d/1pdLGZ8X1QRNhbsNS40P6PCY4WP3r38G8vE0_J11eddU/present\",\"Open Deck (39 Slides · Movie) ↗\")",
@@ -222,7 +222,7 @@
       "doc_id": "1ZK5IMYMRyXyyrBQ99IYV7JxR6cbdBipE52OCuZwVpDU",
       "slide_id": "",
       "raw_cols": [
-        "=HYPERLINK(\"https://drive.google.com/drive/folders/1TSQDCNvxhoB_HT893xm59V5OWsS_NOeQ\",\"Backend Communication Design Patterns\")",
+        "=HYPERLINK(\"https://drive.google.com/drive/folders/1TSQDCNvxhoB_HT893xm59V5OWsS_NOeQ\",\"Backend Communication Patterns\")",
         "=HYPERLINK(\"https://docs.google.com/document/d/1ZK5IMYMRyXyyrBQ99IYV7JxR6cbdBipE52OCuZwVpDU/edit?tab=t.0\",\"0.8 Multiplexing vs. Demultiplexing (HTTP/2 & Connection Pooling)\")",
         "MOVE",
         "=HYPERLINK(\"https://docs.google.com/presentation/d/1UF_YPPOD2F_OsNHXnXlfACT-tTMlnLuTE_Ku4kCbzwc/present\",\"Open Deck (39 Slides · Movie) ↗\")",
@@ -248,7 +248,7 @@
       "doc_id": "1p7mviAO2pZOzOwDgT7OIZZl4L5rbosAcZA4pKtGEKfU",
       "slide_id": "",
       "raw_cols": [
-        "=HYPERLINK(\"https://drive.google.com/drive/folders/1TSQDCNvxhoB_HT893xm59V5OWsS_NOeQ\",\"Backend Communication Design Patterns\")",
+        "=HYPERLINK(\"https://drive.google.com/drive/folders/1TSQDCNvxhoB_HT893xm59V5OWsS_NOeQ\",\"Backend Communication Patterns\")",
         "=HYPERLINK(\"https://docs.google.com/document/d/1p7mviAO2pZOzOwDgT7OIZZl4L5rbosAcZA4pKtGEKfU/edit?tab=t.0\",\"0.9 Stateful vs. Stateless Backends\")",
         "MOVE · REST",
         "=HYPERLINK(\"https://docs.google.com/presentation/d/1AqNG5J7-OMdCtGUJ5BW6cYZc81zQ_3pvmeHKOdVdh90/present\",\"Open Deck (39 Slides · Movie) ↗\")",
@@ -274,7 +274,7 @@
       "doc_id": "1mD2Vm0vd2SKwrwl6TtjS4R0XUUQcObnG_eAYX0zvyZg",
       "slide_id": "",
       "raw_cols": [
-        "=HYPERLINK(\"https://drive.google.com/drive/folders/1TSQDCNvxhoB_HT893xm59V5OWsS_NOeQ\",\"Backend Communication Design Patterns\")",
+        "=HYPERLINK(\"https://drive.google.com/drive/folders/1TSQDCNvxhoB_HT893xm59V5OWsS_NOeQ\",\"Backend Communication Patterns\")",
         "=HYPERLINK(\"https://docs.google.com/document/d/1mD2Vm0vd2SKwrwl6TtjS4R0XUUQcObnG_eAYX0zvyZg/edit?tab=t.0\",\"0.10 Sidecar Pattern (Decoupled Infrastructure Proxy)\")",
         "MOVE · RUN",
         "=HYPERLINK(\"https://docs.google.com/presentation/d/1Ffjd0jf8wzBLCmFht39eqndPWudRMM4jExHOfgxCFZY/present\",\"Open Deck (39 Slides · Movie) ↗\")",
@@ -300,7 +300,7 @@
       "doc_id": "1Lm7ZOmEnsj_cs-yhB3v-5Q3J3GEHr3g76onmTmuOsno",
       "slide_id": "",
       "raw_cols": [
-        "=HYPERLINK(\"https://drive.google.com/drive/folders/1TSQDCNvxhoB_HT893xm59V5OWsS_NOeQ\",\"Backend Communication Design Patterns\")",
+        "=HYPERLINK(\"https://drive.google.com/drive/folders/1TSQDCNvxhoB_HT893xm59V5OWsS_NOeQ\",\"Backend Communication Patterns\")",
         "=HYPERLINK(\"https://docs.google.com/document/d/1Lm7ZOmEnsj_cs-yhB3v-5Q3J3GEHr3g76onmTmuOsno/edit?tab=t.0\",\"0.11 Distributed Messaging & Resiliency (ECST, Transactional Outbox, Retries & Circuit Breaker)\")",
         "MOVE · DECIDE · REST",
         "=HYPERLINK(\"https://docs.google.com/presentation/d/1iMxtTp6367nSgEdf3qbTR4EWspl2RDqXTEqheQ2Max4/present\",\"Open Deck (30 Slides) ↗\")",
@@ -652,10 +652,10 @@
         "=HYPERLINK(\"https://github.com/coturn/coturn\",\"coturn TURN Server ↗\")"
       ]
     },
-    "1. Fundamentals::API Overview & Communication Patterns (Core Mental Model, Patterns & Transport)": {
+    "1. Fundamentals::0.1 Contract Fundamentals (Contract vs. API, Schema, Interface & Pattern Mapping)": {
       "tab": "1. Fundamentals",
       "row": 31,
-      "title": "API Overview & Communication Patterns (Core Mental Model, Patterns & Transport)",
+      "title": "0.1 Contract Fundamentals (Contract vs. API, Schema, Interface & Pattern Mapping)",
       "backend_pillar": "MOVE · DECIDE",
       "note_type": "",
       "status": "Concept",
@@ -664,8 +664,8 @@
       "doc_id": "1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0",
       "slide_id": "",
       "raw_cols": [
-        "=HYPERLINK(\"https://docs.google.com/document/d/1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0/edit?tab=t.0\",\"API Overview & Communication Patterns\")",
-        "=HYPERLINK(\"https://docs.google.com/document/d/1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0/edit?tab=t.0#heading=h.ajjz59qo3ui3\",\"API Overview & Communication Patterns (Core Mental Model, Patterns & Transport)\")",
+        "=HYPERLINK(\"https://docs.google.com/document/d/1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0/edit?tab=t.0\",\"Contracts\")",
+        "=HYPERLINK(\"https://docs.google.com/document/d/1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0/edit?tab=t.0#heading=h.ajjz59qo3ui3\",\"0.1 Contract Fundamentals (Contract vs. API, Schema, Interface & Pattern Mapping)\")",
         "MOVE · DECIDE",
         "",
         "Concept",
@@ -678,10 +678,10 @@
         ""
       ]
     },
-    "1. Fundamentals::API Paradigms & Protocol Selection": {
+    "1. Fundamentals::0.2 Web API Styles & Paradigm Selection (REST, GraphQL, gRPC, tRPC, SOAP)": {
       "tab": "1. Fundamentals",
       "row": 32,
-      "title": "API Paradigms & Protocol Selection",
+      "title": "0.2 Web API Styles & Paradigm Selection (REST, GraphQL, gRPC, tRPC, SOAP)",
       "backend_pillar": "MOVE · BUILD",
       "note_type": "",
       "status": "Catalog",
@@ -690,8 +690,8 @@
       "doc_id": "1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0",
       "slide_id": "",
       "raw_cols": [
-        "=HYPERLINK(\"https://docs.google.com/document/d/1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0/edit?tab=t.0\",\"API Overview & Communication Patterns\")",
-        "API Paradigms & Protocol Selection",
+        "=HYPERLINK(\"https://docs.google.com/document/d/1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0/edit?tab=t.0\",\"Contracts\")",
+        "0.2 Web API Styles & Paradigm Selection (REST, GraphQL, gRPC, tRPC, SOAP)",
         "MOVE · BUILD",
         "",
         "Catalog",
@@ -704,10 +704,10 @@
         ""
       ]
     },
-    "1. Fundamentals::Rest API": {
+    "1. Fundamentals::0.3 REST APIs, Resources, Uniform Interface & HATEOAS": {
       "tab": "1. Fundamentals",
       "row": 33,
-      "title": "Rest API",
+      "title": "0.3 REST APIs, Resources, Uniform Interface & HATEOAS",
       "backend_pillar": "MOVE · BUILD",
       "note_type": "",
       "status": "Concept",
@@ -716,8 +716,8 @@
       "doc_id": "1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0",
       "slide_id": "",
       "raw_cols": [
-        "=HYPERLINK(\"https://docs.google.com/document/d/1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0/edit?tab=t.0\",\"API Overview & Communication Patterns\")",
-        "=HYPERLINK(\"https://docs.google.com/document/d/1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0/edit?tab=t.zga07mjwv1v3\",\"Rest API\")",
+        "=HYPERLINK(\"https://docs.google.com/document/d/1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0/edit?tab=t.0\",\"Contracts\")",
+        "=HYPERLINK(\"https://docs.google.com/document/d/1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0/edit?tab=t.zga07mjwv1v3\",\"0.3 REST APIs, Resources, Uniform Interface & HATEOAS\")",
         "MOVE · BUILD",
         "",
         "Concept",
@@ -730,10 +730,10 @@
         ""
       ]
     },
-    "1. Fundamentals::How to design api": {
+    "1. Fundamentals::0.4 API Design Best Practices (Pagination, Errors, Idempotency Keys, Filtering & OpenAPI 3.1)": {
       "tab": "1. Fundamentals",
       "row": 34,
-      "title": "How to design api",
+      "title": "0.4 API Design Best Practices (Pagination, Errors, Idempotency Keys, Filtering & OpenAPI 3.1)",
       "backend_pillar": "BUILD · MOVE",
       "note_type": "",
       "status": "Concept",
@@ -742,8 +742,8 @@
       "doc_id": "1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0",
       "slide_id": "",
       "raw_cols": [
-        "=HYPERLINK(\"https://docs.google.com/document/d/1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0/edit?tab=t.0\",\"API Overview & Communication Patterns\")",
-        "=HYPERLINK(\"https://docs.google.com/document/d/1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0/edit?tab=t.qx3ctt9a4h26\",\"How to design api\")",
+        "=HYPERLINK(\"https://docs.google.com/document/d/1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0/edit?tab=t.0\",\"Contracts\")",
+        "=HYPERLINK(\"https://docs.google.com/document/d/1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0/edit?tab=t.qx3ctt9a4h26\",\"0.4 API Design Best Practices (Pagination, Errors, Idempotency Keys, Filtering & OpenAPI 3.1)\")",
         "BUILD · MOVE",
         "",
         "Concept",
@@ -756,11 +756,11 @@
         ""
       ]
     },
-    "1. Fundamentals::Edge Infrastructure, Gateway & Resiliency": {
+    "1. Fundamentals::0.5 Event & Message Contracts (AsyncAPI, WebSockets, Webhooks, HMAC & Queue Job Schemas)": {
       "tab": "1. Fundamentals",
       "row": 35,
-      "title": "Edge Infrastructure, Gateway & Resiliency",
-      "backend_pillar": "MOVE · DECIDE · RUN",
+      "title": "0.5 Event & Message Contracts (AsyncAPI, WebSockets, Webhooks, HMAC & Queue Job Schemas)",
+      "backend_pillar": "MOVE · DECIDE",
       "note_type": "",
       "status": "Concept",
       "system_design": "Before 19/12/2026 02:33 AM",
@@ -768,9 +768,9 @@
       "doc_id": "1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0",
       "slide_id": "",
       "raw_cols": [
-        "=HYPERLINK(\"https://docs.google.com/document/d/1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0/edit?tab=t.0\",\"API Overview & Communication Patterns\")",
-        "Edge Infrastructure, Gateway & Resiliency",
-        "MOVE · DECIDE · RUN",
+        "=HYPERLINK(\"https://docs.google.com/document/d/1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0/edit?tab=t.0\",\"Contracts\")",
+        "0.5 Event & Message Contracts (AsyncAPI, WebSockets, Webhooks, HMAC & Queue Job Schemas)",
+        "MOVE · DECIDE",
         "",
         "Concept",
         "Planned",
@@ -782,10 +782,10 @@
         ""
       ]
     },
-    "1. Fundamentals::Security, Governance & Observability": {
+    "1. Fundamentals::0.6 Security, Governance & Observability (Auth, Rate Limits, Versioning & Deprecation)": {
       "tab": "1. Fundamentals",
       "row": 36,
-      "title": "Security, Governance & Observability",
+      "title": "0.6 Security, Governance & Observability (Auth, Rate Limits, Versioning & Deprecation)",
       "backend_pillar": "DECIDE · WATCH",
       "note_type": "",
       "status": "Concept",
@@ -794,8 +794,8 @@
       "doc_id": "1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0",
       "slide_id": "",
       "raw_cols": [
-        "=HYPERLINK(\"https://docs.google.com/document/d/1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0/edit?tab=t.0\",\"API Overview & Communication Patterns\")",
-        "=HYPERLINK(\"https://docs.google.com/document/d/1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0/edit?tab=t.un62xqdakewt\",\"Security, Governance & Observability\")",
+        "=HYPERLINK(\"https://docs.google.com/document/d/1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0/edit?tab=t.0\",\"Contracts\")",
+        "=HYPERLINK(\"https://docs.google.com/document/d/1_VMVoIgfH0vIaBtmFQFSPfmPw3ANKNYB4pYbWO8E2A0/edit?tab=t.un62xqdakewt\",\"0.6 Security, Governance & Observability (Auth, Rate Limits, Versioning & Deprecation)\")",
         "DECIDE · WATCH",
         "",
         "Concept",
@@ -808,11 +808,11 @@
         ""
       ]
     },
-    "1. Fundamentals::0.6 Cookies, Cookie Attributes (HttpOnly, Secure, SameSite) & Session vs. Persistent Cookies": {
+    "1. Fundamentals::0.7 Data & Serialization Schemas (JSON Schema, Protobuf, Avro, Schema Registry & Compatibility)": {
       "tab": "1. Fundamentals",
       "row": 37,
-      "title": "0.6 Cookies, Cookie Attributes (HttpOnly, Secure, SameSite) & Session vs. Persistent Cookies",
-      "backend_pillar": "MOVE · REST · DECIDE",
+      "title": "0.7 Data & Serialization Schemas (JSON Schema, Protobuf, Avro, Schema Registry & Compatibility)",
+      "backend_pillar": "BUILD · REST",
       "note_type": "",
       "status": "Concept",
       "system_design": "46376.1680555555",
@@ -820,9 +820,9 @@
       "doc_id": "",
       "slide_id": "",
       "raw_cols": [
-        "=HYPERLINK(\"https://drive.google.com/drive/folders/1YQxGv092XSDVBq7UTlzsgytZXa6aytMp\",\"API\")",
-        "0.6 Cookies, Cookie Attributes (HttpOnly, Secure, SameSite) & Session vs. Persistent Cookies",
-        "MOVE · REST · DECIDE",
+        "Contracts",
+        "0.7 Data & Serialization Schemas (JSON Schema, Protobuf, Avro, Schema Registry & Compatibility)",
+        "BUILD · REST",
         "",
         "Concept",
         "Planned",
@@ -834,11 +834,11 @@
         ""
       ]
     },
-    "1. Fundamentals::0.7 Middleware Pipelines, Request Ordering & OpenAPI / Swagger Specification": {
+    "1. Fundamentals::0.8 Storage, Batch & Internal Contracts (SQL Schemas, Parquet, CSV, CDC/WAL & Internal RPC)": {
       "tab": "1. Fundamentals",
       "row": 38,
-      "title": "0.7 Middleware Pipelines, Request Ordering & OpenAPI / Swagger Specification",
-      "backend_pillar": "MOVE · DECIDE · BUILD",
+      "title": "0.8 Storage, Batch & Internal Contracts (SQL Schemas, Parquet, CSV, CDC/WAL & Internal RPC)",
+      "backend_pillar": "REST · MOVE",
       "note_type": "",
       "status": "Concept",
       "system_design": "46376.1680555555",
@@ -846,9 +846,9 @@
       "doc_id": "",
       "slide_id": "",
       "raw_cols": [
-        "=HYPERLINK(\"https://drive.google.com/drive/folders/1YQxGv092XSDVBq7UTlzsgytZXa6aytMp\",\"API\")",
-        "0.7 Middleware Pipelines, Request Ordering & OpenAPI / Swagger Specification",
-        "MOVE · DECIDE · BUILD",
+        "Contracts",
+        "0.8 Storage, Batch & Internal Contracts (SQL Schemas, Parquet, CSV, CDC/WAL & Internal RPC)",
+        "REST · MOVE",
         "",
         "Concept",
         "Planned",
@@ -860,11 +860,11 @@
         ""
       ]
     },
-    "1. Fundamentals::0.8 HATEOAS & When Not to Use REST": {
+    "1. Fundamentals::0.9 Edge Infrastructure, API Gateway, Middleware Pipelines & Request Ordering": {
       "tab": "1. Fundamentals",
       "row": 39,
-      "title": "0.8 HATEOAS & When Not to Use REST",
-      "backend_pillar": "MOVE · BUILD",
+      "title": "0.9 Edge Infrastructure, API Gateway, Middleware Pipelines & Request Ordering",
+      "backend_pillar": "MOVE · DECIDE · RUN",
       "note_type": "",
       "status": "Concept",
       "system_design": "46376.1680555555",
@@ -872,9 +872,9 @@
       "doc_id": "",
       "slide_id": "",
       "raw_cols": [
-        "=HYPERLINK(\"https://drive.google.com/drive/folders/1YQxGv092XSDVBq7UTlzsgytZXa6aytMp\",\"API\")",
-        "0.8 HATEOAS & When Not to Use REST",
-        "MOVE · BUILD",
+        "Contracts",
+        "0.9 Edge Infrastructure, API Gateway, Middleware Pipelines & Request Ordering",
+        "MOVE · DECIDE · RUN",
         "",
         "Concept",
         "Planned",
@@ -886,10 +886,36 @@
         ""
       ]
     },
-    "1. Fundamentals::API Collection": {
+    "1. Fundamentals::0.10 HTTP Status Codes (1xx–5xx), Headers, Caching (ETag/304) & Cookies": {
       "tab": "1. Fundamentals",
       "row": 40,
-      "title": "API Collection",
+      "title": "0.10 HTTP Status Codes (1xx–5xx), Headers, Caching (ETag/304) & Cookies",
+      "backend_pillar": "MOVE",
+      "note_type": "",
+      "status": "Catalog",
+      "system_design": "29/12/2026 10:00 AM",
+      "standards_sync": "Yes",
+      "doc_id": "",
+      "slide_id": "",
+      "raw_cols": [
+        "Contracts",
+        "0.10 HTTP Status Codes (1xx–5xx), Headers, Caching (ETag/304) & Cookies",
+        "MOVE",
+        "",
+        "Catalog",
+        "Planned",
+        "29/12/2026 10:00 AM",
+        "Yes",
+        "—",
+        "—",
+        "",
+        ""
+      ]
+    },
+    "1. Fundamentals::0.11 API & Contract Collection (Real-World Reference Patterns & Examples)": {
+      "tab": "1. Fundamentals",
+      "row": 41,
+      "title": "0.11 API & Contract Collection (Real-World Reference Patterns & Examples)",
       "backend_pillar": "MOVE · BUILD",
       "note_type": "",
       "status": "Catalog",
@@ -898,8 +924,8 @@
       "doc_id": "1Q9fS4UbytNT5wmWJApUvnF0RgcPkZtIfVsx6__D1VH0",
       "slide_id": "",
       "raw_cols": [
-        "=HYPERLINK(\"https://docs.google.com/document/d/1Q9fS4UbytNT5wmWJApUvnF0RgcPkZtIfVsx6__D1VH0/edit?tab=t.0\",\"API Collection\")",
-        "—",
+        "=HYPERLINK(\"https://docs.google.com/document/d/1Q9fS4UbytNT5wmWJApUvnF0RgcPkZtIfVsx6__D1VH0/edit?tab=t.0\",\"Contracts Collection\")",
+        "0.11 API & Contract Collection (Real-World Reference Patterns & Examples)",
         "MOVE · BUILD",
         "",
         "Catalog",
@@ -914,7 +940,7 @@
     },
     "1. Fundamentals::0.1 What Is a Server? (Hardware, OS Kernel, Ports & Request Lifecycle)": {
       "tab": "1. Fundamentals",
-      "row": 42,
+      "row": 43,
       "title": "0.1 What Is a Server? (Hardware, OS Kernel, Ports & Request Lifecycle)",
       "backend_pillar": "RUN · MOVE",
       "note_type": "",
@@ -940,7 +966,7 @@
     },
     "1. Fundamentals::0.2 Processes, Threads, Context Switching & CPU Scheduling (fork & Copy-on-Write)": {
       "tab": "1. Fundamentals",
-      "row": 43,
+      "row": 44,
       "title": "0.2 Processes, Threads, Context Switching & CPU Scheduling (fork & Copy-on-Write)",
       "backend_pillar": "RUN",
       "note_type": "",
@@ -966,7 +992,7 @@
     },
     "1. Fundamentals::0.3 Virtual Memory, Page Cache & Zero-Copy I/O (Page Tables & TLB)": {
       "tab": "1. Fundamentals",
-      "row": 44,
+      "row": 45,
       "title": "0.3 Virtual Memory, Page Cache & Zero-Copy I/O (Page Tables & TLB)",
       "backend_pillar": "RUN · REST",
       "note_type": "",
@@ -992,7 +1018,7 @@
     },
     "1. Fundamentals::0.4 Concurrency, Locks, Mutexes & Deadlocks": {
       "tab": "1. Fundamentals",
-      "row": 45,
+      "row": 46,
       "title": "0.4 Concurrency, Locks, Mutexes & Deadlocks",
       "backend_pillar": "RUN · DECIDE",
       "note_type": "",
@@ -1018,7 +1044,7 @@
     },
     "1. Fundamentals::0.5 Blocking vs. Non-Blocking I/O, epoll & Event Loops": {
       "tab": "1. Fundamentals",
-      "row": 46,
+      "row": 47,
       "title": "0.5 Blocking vs. Non-Blocking I/O, epoll & Event Loops",
       "backend_pillar": "RUN · MOVE",
       "note_type": "",
@@ -1044,7 +1070,7 @@
     },
     "1. Fundamentals::0.6 Thread Pools, Async Workers & Server Capacity Limits": {
       "tab": "1. Fundamentals",
-      "row": 47,
+      "row": 48,
       "title": "0.6 Thread Pools, Async Workers & Server Capacity Limits",
       "backend_pillar": "RUN · DECIDE",
       "note_type": "",
@@ -1070,7 +1096,7 @@
     },
     "1. Fundamentals::0.7 Backend Socket Execution Patterns (Listener, Acceptor, Reader & Socket Sharding)": {
       "tab": "1. Fundamentals",
-      "row": 48,
+      "row": 49,
       "title": "0.7 Backend Socket Execution Patterns (Listener, Acceptor, Reader & Socket Sharding)",
       "backend_pillar": "RUN · MOVE",
       "note_type": "",
@@ -1096,7 +1122,7 @@
     },
     "1. Fundamentals::0.8 Hardware Threads, Multiprocessing & IO-Bound vs. CPU-Bound (asyncio)": {
       "tab": "1. Fundamentals",
-      "row": 49,
+      "row": 50,
       "title": "0.8 Hardware Threads, Multiprocessing & IO-Bound vs. CPU-Bound (asyncio)",
       "backend_pillar": "RUN",
       "note_type": "",
@@ -1122,7 +1148,7 @@
     },
     "1. Fundamentals::0.9 Why an OS: Kernel, User Mode, System Calls & Drivers": {
       "tab": "1. Fundamentals",
-      "row": 50,
+      "row": 51,
       "title": "0.9 Why an OS: Kernel, User Mode, System Calls & Drivers",
       "backend_pillar": "RUN",
       "note_type": "",
@@ -1148,7 +1174,7 @@
     },
     "1. Fundamentals::0.10 Anatomy of a Process: Code, Data, Stack & Heap": {
       "tab": "1. Fundamentals",
-      "row": 51,
+      "row": 52,
       "title": "0.10 Anatomy of a Process: Code, Data, Stack & Heap",
       "backend_pillar": "RUN · REST",
       "note_type": "",
@@ -1174,7 +1200,7 @@
     },
     "1. Fundamentals::0.11 Memory Hardware: SRAM, DRAM, DDR & DMA": {
       "tab": "1. Fundamentals",
-      "row": 52,
+      "row": 53,
       "title": "0.11 Memory Hardware: SRAM, DRAM, DDR & DMA",
       "backend_pillar": "RUN · REST",
       "note_type": "",
@@ -1200,7 +1226,7 @@
     },
     "1. Fundamentals::0.12 Inside the CPU: Registers, Caches, Instruction Cycle & Pipelining": {
       "tab": "1. Fundamentals",
-      "row": 53,
+      "row": 54,
       "title": "0.12 Inside the CPU: Registers, Caches, Instruction Cycle & Pipelining",
       "backend_pillar": "RUN",
       "note_type": "",
@@ -1226,7 +1252,7 @@
     },
     "1. Fundamentals::0.13 Storage & File Systems: HDD, SSD, Blocks & File I/O": {
       "tab": "1. Fundamentals",
-      "row": 54,
+      "row": 55,
       "title": "0.13 Storage & File Systems: HDD, SSD, Blocks & File I/O",
       "backend_pillar": "REST · RUN",
       "note_type": "",
@@ -1252,7 +1278,7 @@
     },
     "1. Fundamentals::0.14 Compilers, Linkers & Executables": {
       "tab": "1. Fundamentals",
-      "row": 55,
+      "row": 56,
       "title": "0.14 Compilers, Linkers & Executables",
       "backend_pillar": "BUILD · RUN",
       "note_type": "",
@@ -1278,7 +1304,7 @@
     },
     "1. Fundamentals::0.1 Processes, Threads & CPU Time Competition (Kernel Scheduling)": {
       "tab": "1. Fundamentals",
-      "row": 57,
+      "row": 58,
       "title": "0.1 Processes, Threads & CPU Time Competition (Kernel Scheduling)",
       "backend_pillar": "RUN",
       "note_type": "=HYPERLINK(\"https://docs.google.com/presentation/d/1RgkGFO8sJLlwxMdBO17lqjKzy4UWGZWKtgfDEPwclqE/present\",\"Open Deck (39 Slides · Movie) ↗\")",
@@ -1304,7 +1330,7 @@
     },
     "1. Fundamentals::0.2 How the Backend Accepts Connections (SYN Queue & Accept Queue)": {
       "tab": "1. Fundamentals",
-      "row": 58,
+      "row": 59,
       "title": "0.2 How the Backend Accepts Connections (SYN Queue & Accept Queue)",
       "backend_pillar": "RUN · MOVE",
       "note_type": "=HYPERLINK(\"https://docs.google.com/presentation/d/1yaGh9FzNJfGzDsW53PqmBxJhZjRKLGt9tKGnNKM_iwA/present\",\"Open Deck (39 Slides · Movie) ↗\")",
@@ -1330,7 +1356,7 @@
     },
     "1. Fundamentals::0.3 Reading & Sending Socket Data (Kernel Receive & Send Buffers)": {
       "tab": "1. Fundamentals",
-      "row": 59,
+      "row": 60,
       "title": "0.3 Reading & Sending Socket Data (Kernel Receive & Send Buffers)",
       "backend_pillar": "RUN · MOVE",
       "note_type": "=HYPERLINK(\"https://docs.google.com/presentation/d/1quU8LBP7NoNlpARYuz14uhAwI12wuHVlZ9nEL6Nuyyc/present\",\"Open Deck (39 Slides · Movie) ↗\")",
@@ -1356,7 +1382,7 @@
     },
     "1. Fundamentals::0.4 The Listener, Acceptor & Reader Architecture": {
       "tab": "1. Fundamentals",
-      "row": 60,
+      "row": 61,
       "title": "0.4 The Listener, Acceptor & Reader Architecture",
       "backend_pillar": "RUN · MOVE",
       "note_type": "=HYPERLINK(\"https://docs.google.com/presentation/d/1HiNN8ECdjyIj4XkeJtqB0A0rcEgbptJSvmTTWvBGopo/present\",\"Open Deck (39 Slides · Movie) ↗\")",
@@ -1382,7 +1408,7 @@
     },
     "1. Fundamentals::0.5 Single Listener, Acceptor & Reader Thread Pattern": {
       "tab": "1. Fundamentals",
-      "row": 61,
+      "row": 62,
       "title": "0.5 Single Listener, Acceptor & Reader Thread Pattern",
       "backend_pillar": "RUN · MOVE",
       "note_type": "=HYPERLINK(\"https://docs.google.com/presentation/d/1paq1ghV5929PP62oAYAvKe18e8umh7Y0-vMndHQpc2E/present\",\"Open Deck (39 Slides · Movie) ↗\")",
@@ -1408,7 +1434,7 @@
     },
     "1. Fundamentals::0.6 Single Listener, Acceptor & Multiple Readers Thread Pattern": {
       "tab": "1. Fundamentals",
-      "row": 62,
+      "row": 63,
       "title": "0.6 Single Listener, Acceptor & Multiple Readers Thread Pattern",
       "backend_pillar": "RUN · MOVE",
       "note_type": "=HYPERLINK(\"https://docs.google.com/presentation/d/1FVmyBgzOqblGw98RXtUrs-hH8Pp0UgwP2hQSFgd1X_w/present\",\"Open Deck (39 Slides · Movie) ↗\")",
@@ -1434,7 +1460,7 @@
     },
     "1. Fundamentals::0.7 Single Listener, Acceptor, Reader with Message Load Balancing": {
       "tab": "1. Fundamentals",
-      "row": 63,
+      "row": 64,
       "title": "0.7 Single Listener, Acceptor, Reader with Message Load Balancing",
       "backend_pillar": "RUN · MOVE",
       "note_type": "=HYPERLINK(\"https://docs.google.com/presentation/d/1f143bWnpuidB7QGuaIev1wGL6ugaLO8B0WIUPlKWdpA/present\",\"Open Deck (39 Slides · Movie) ↗\")",
@@ -1460,7 +1486,7 @@
     },
     "1. Fundamentals::0.8 Multiple Acceptor Threads on a Single Socket Pattern": {
       "tab": "1. Fundamentals",
-      "row": 64,
+      "row": 65,
       "title": "0.8 Multiple Acceptor Threads on a Single Socket Pattern",
       "backend_pillar": "RUN · MOVE",
       "note_type": "=HYPERLINK(\"https://docs.google.com/presentation/d/14-gbyUjiUnIvVfqmZ3KJ2zxYy_PRCplHfn9e0xmMOxY/present\",\"Open Deck (39 Slides · Movie) ↗\")",
@@ -1486,7 +1512,7 @@
     },
     "1. Fundamentals::0.9 Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT)": {
       "tab": "1. Fundamentals",
-      "row": 65,
+      "row": 66,
       "title": "0.9 Multiple Listeners, Acceptors & Readers with Socket Sharding (SO_REUSEPORT)",
       "backend_pillar": "RUN · MOVE",
       "note_type": "=HYPERLINK(\"https://docs.google.com/presentation/d/1Il2EHwtDrZY_sF4DfzvMEp_8VZFJl8WO_ahtfsBr7SY/present\",\"Open Deck (39 Slides · Movie) ↗\")",
@@ -1512,7 +1538,7 @@
     },
     "1. Fundamentals::0.10 Backend Idempotency (Retries, Keys & Safe Execution)": {
       "tab": "1. Fundamentals",
-      "row": 66,
+      "row": 67,
       "title": "0.10 Backend Idempotency (Retries, Keys & Safe Execution)",
       "backend_pillar": "DECIDE · REST",
       "note_type": "=HYPERLINK(\"https://docs.google.com/presentation/d/1neXA_iJQcielSjeVNSJRkTUKlOapNHH-WZ2vXGOwIgw/present\",\"Open Deck (39 Slides · Movie) ↗\")",
@@ -1538,7 +1564,7 @@
     },
     "1. Fundamentals::0.11 Nagle's Algorithm & TCP_NODELAY (Small-Packet Latency)": {
       "tab": "1. Fundamentals",
-      "row": 67,
+      "row": 68,
       "title": "0.11 Nagle's Algorithm & TCP_NODELAY (Small-Packet Latency)",
       "backend_pillar": "MOVE · RUN",
       "note_type": "=HYPERLINK(\"https://docs.google.com/presentation/d/1N4qHqUiW0g1FsyA5YVp3sGzAPtVPCjSAIkmkC7F-3ZY/present\",\"Open Deck (39 Slides · Movie) ↗\")",
@@ -1564,7 +1590,7 @@
     },
     "1. Fundamentals::0.12 When to Use Threads (Processes vs. Threads vs. Async I/O)": {
       "tab": "1. Fundamentals",
-      "row": 68,
+      "row": 69,
       "title": "0.12 When to Use Threads (Processes vs. Threads vs. Async I/O)",
       "backend_pillar": "RUN",
       "note_type": "=HYPERLINK(\"https://docs.google.com/presentation/d/1wiJvGt7HhQ-eBIihXsereEdsL5yI6NKzZnUrkdg5v-Y/present\",\"Open Deck (39 Slides · Movie) ↗\")",
@@ -1590,7 +1616,7 @@
     },
     "1. Fundamentals::0.1 What Is a Network? Hosts, Client-Server, Peer-to-Peer, LAN and WAN": {
       "tab": "1. Fundamentals",
-      "row": 70,
+      "row": 71,
       "title": "0.1 What Is a Network? Hosts, Client-Server, Peer-to-Peer, LAN and WAN",
       "backend_pillar": "MOVE",
       "note_type": "",
@@ -1616,7 +1642,7 @@
     },
     "1. Fundamentals::0.2 Signals and Media: Bits, Copper, Fibre, Radio, Bandwidth and Latency": {
       "tab": "1. Fundamentals",
-      "row": 71,
+      "row": 72,
       "title": "0.2 Signals and Media: Bits, Copper, Fibre, Radio, Bandwidth and Latency",
       "backend_pillar": "MOVE",
       "note_type": "",
@@ -1642,7 +1668,7 @@
     },
     "1. Fundamentals::0.3 Protocols and Standards: Message Rules and Packet Switching": {
       "tab": "1. Fundamentals",
-      "row": 72,
+      "row": 73,
       "title": "0.3 Protocols and Standards: Message Rules and Packet Switching",
       "backend_pillar": "MOVE",
       "note_type": "",
@@ -1668,7 +1694,7 @@
     },
     "1. Fundamentals::0.4 Layered Models: OSI, TCP/IP, Encapsulation and Headers": {
       "tab": "1. Fundamentals",
-      "row": 73,
+      "row": 74,
       "title": "0.4 Layered Models: OSI, TCP/IP, Encapsulation and Headers",
       "backend_pillar": "MOVE",
       "note_type": "",
@@ -1694,7 +1720,7 @@
     },
     "1. Fundamentals::0.5 Network Devices and Topologies": {
       "tab": "1. Fundamentals",
-      "row": 74,
+      "row": 75,
       "title": "0.5 Network Devices and Topologies",
       "backend_pillar": "MOVE",
       "note_type": "",
@@ -1720,7 +1746,7 @@
     },
     "1. Fundamentals::0.6 Data Link Layer: Ethernet, MAC Addresses, Switching and VLANs": {
       "tab": "1. Fundamentals",
-      "row": 75,
+      "row": 76,
       "title": "0.6 Data Link Layer: Ethernet, MAC Addresses, Switching and VLANs",
       "backend_pillar": "MOVE",
       "note_type": "",
@@ -1746,7 +1772,7 @@
     },
     "1. Fundamentals::0.7 Wireless and Mobile Networking: Wi-Fi, IoT, 4G and 5G": {
       "tab": "1. Fundamentals",
-      "row": 76,
+      "row": 77,
       "title": "0.7 Wireless and Mobile Networking: Wi-Fi, IoT, 4G and 5G",
       "backend_pillar": "MOVE",
       "note_type": "",
@@ -1772,7 +1798,7 @@
     },
     "1. Fundamentals::0.8 IPv4 Addressing: Subnet Masks, CIDR and Subnetting": {
       "tab": "1. Fundamentals",
-      "row": 77,
+      "row": 78,
       "title": "0.8 IPv4 Addressing: Subnet Masks, CIDR and Subnetting",
       "backend_pillar": "MOVE",
       "note_type": "",
@@ -1798,7 +1824,7 @@
     },
     "1. Fundamentals::0.9 The IP Packet: Header, TTL, Fragmentation and MTU": {
       "tab": "1. Fundamentals",
-      "row": 78,
+      "row": 79,
       "title": "0.9 The IP Packet: Header, TTL, Fragmentation and MTU",
       "backend_pillar": "MOVE",
       "note_type": "",
@@ -1824,7 +1850,7 @@
     },
     "1. Fundamentals::0.10 IP Support Protocols: DHCP, ARP, ICMP, Ping and Traceroute": {
       "tab": "1. Fundamentals",
-      "row": 79,
+      "row": 80,
       "title": "0.10 IP Support Protocols: DHCP, ARP, ICMP, Ping and Traceroute",
       "backend_pillar": "MOVE · WATCH",
       "note_type": "",
@@ -1850,7 +1876,7 @@
     },
     "1. Fundamentals::0.11 NAT, Port Forwarding and Tunnels": {
       "tab": "1. Fundamentals",
-      "row": 80,
+      "row": 81,
       "title": "0.11 NAT, Port Forwarding and Tunnels",
       "backend_pillar": "MOVE",
       "note_type": "",
@@ -1876,7 +1902,7 @@
     },
     "1. Fundamentals::0.12 IPv6": {
       "tab": "1. Fundamentals",
-      "row": 81,
+      "row": 82,
       "title": "0.12 IPv6",
       "backend_pillar": "MOVE",
       "note_type": "",
@@ -1902,7 +1928,7 @@
     },
     "1. Fundamentals::0.13 Routing: Tables, OSPF, BGP and Autonomous Systems": {
       "tab": "1. Fundamentals",
-      "row": 82,
+      "row": 83,
       "title": "0.13 Routing: Tables, OSPF, BGP and Autonomous Systems",
       "backend_pillar": "MOVE · DECIDE",
       "note_type": "",
@@ -1928,7 +1954,7 @@
     },
     "1. Fundamentals::0.14 IP Multicast and IGMP": {
       "tab": "1. Fundamentals",
-      "row": 83,
+      "row": 84,
       "title": "0.14 IP Multicast and IGMP",
       "backend_pillar": "MOVE",
       "note_type": "",
@@ -1954,7 +1980,7 @@
     },
     "1. Fundamentals::0.15 TCP in Depth: Segment, Handshake, States and Ports": {
       "tab": "1. Fundamentals",
-      "row": 84,
+      "row": 85,
       "title": "0.15 TCP in Depth: Segment, Handshake, States and Ports",
       "backend_pillar": "MOVE",
       "note_type": "",
@@ -1980,7 +2006,7 @@
     },
     "1. Fundamentals::0.16 TCP Reliability, Flow and Congestion Control": {
       "tab": "1. Fundamentals",
-      "row": 85,
+      "row": 86,
       "title": "0.16 TCP Reliability, Flow and Congestion Control",
       "backend_pillar": "MOVE · DECIDE",
       "note_type": "",
@@ -2006,7 +2032,7 @@
     },
     "1. Fundamentals::0.17 Sockets: TCP and UDP Programming and Kernel Queues": {
       "tab": "1. Fundamentals",
-      "row": 86,
+      "row": 87,
       "title": "0.17 Sockets: TCP and UDP Programming and Kernel Queues",
       "backend_pillar": "MOVE · RUN",
       "note_type": "",
@@ -2032,7 +2058,7 @@
     },
     "1. Fundamentals::0.18 DNS: Resolution, Records, Caching and Security": {
       "tab": "1. Fundamentals",
-      "row": 87,
+      "row": 88,
       "title": "0.18 DNS: Resolution, Records, Caching and Security",
       "backend_pillar": "MOVE · REST",
       "note_type": "",
@@ -2058,7 +2084,7 @@
     },
     "1. Fundamentals::0.19 Application Protocols: HTTP, Mail, FTP, SSH, NTP and MQTT": {
       "tab": "1. Fundamentals",
-      "row": 88,
+      "row": 89,
       "title": "0.19 Application Protocols: HTTP, Mail, FTP, SSH, NTP and MQTT",
       "backend_pillar": "MOVE",
       "note_type": "",
@@ -2084,7 +2110,7 @@
     },
     "1. Fundamentals::0.20 TLS, HTTPS, Keys and Certificates": {
       "tab": "1. Fundamentals",
-      "row": 89,
+      "row": 90,
       "title": "0.20 TLS, HTTPS, Keys and Certificates",
       "backend_pillar": "MOVE · DECIDE",
       "note_type": "",
@@ -2110,7 +2136,7 @@
     },
     "1. Fundamentals::0.21 Real-Time and Streaming: Polling, SSE, WebSocket and gRPC": {
       "tab": "1. Fundamentals",
-      "row": 90,
+      "row": 91,
       "title": "0.21 Real-Time and Streaming: Polling, SSE, WebSocket and gRPC",
       "backend_pillar": "MOVE",
       "note_type": "",
@@ -2136,7 +2162,7 @@
     },
     "1. Fundamentals::0.22 WebRTC and VoIP": {
       "tab": "1. Fundamentals",
-      "row": 91,
+      "row": 92,
       "title": "0.22 WebRTC and VoIP",
       "backend_pillar": "MOVE",
       "note_type": "",
@@ -2162,7 +2188,7 @@
     },
     "1. Fundamentals::0.23 Proxies, Load Balancing and Buffering": {
       "tab": "1. Fundamentals",
-      "row": 92,
+      "row": 93,
       "title": "0.23 Proxies, Load Balancing and Buffering",
       "backend_pillar": "MOVE · DECIDE",
       "note_type": "",
@@ -2188,7 +2214,7 @@
     },
     "1. Fundamentals::0.24 CDNs, Anycast, Edge Networks and DDoS Protection": {
       "tab": "1. Fundamentals",
-      "row": 93,
+      "row": 94,
       "title": "0.24 CDNs, Anycast, Edge Networks and DDoS Protection",
       "backend_pillar": "MOVE · REST · DECIDE",
       "note_type": "",
@@ -2214,7 +2240,7 @@
     },
     "1. Fundamentals::0.25 Network High Availability: Link Aggregation, VRRP and BFD": {
       "tab": "1. Fundamentals",
-      "row": 94,
+      "row": 95,
       "title": "0.25 Network High Availability: Link Aggregation, VRRP and BFD",
       "backend_pillar": "MOVE · RUN",
       "note_type": "",
@@ -2240,7 +2266,7 @@
     },
     "1. Fundamentals::0.26 LAN Access Security: 802.1X, Port Security and ARP Inspection": {
       "tab": "1. Fundamentals",
-      "row": 95,
+      "row": 96,
       "title": "0.26 LAN Access Security: 802.1X, Port Security and ARP Inspection",
       "backend_pillar": "MOVE · DECIDE",
       "note_type": "",
@@ -2266,7 +2292,7 @@
     },
     "1. Fundamentals::0.27 Network Security: Firewalls, VPN, Zero Trust and Database Access": {
       "tab": "1. Fundamentals",
-      "row": 96,
+      "row": 97,
       "title": "0.27 Network Security: Firewalls, VPN, Zero Trust and Database Access",
       "backend_pillar": "MOVE · DECIDE",
       "note_type": "",
@@ -2292,7 +2318,7 @@
     },
     "1. Fundamentals::0.28 Network Performance and Tuning: Latency, Round Trips and QUIC": {
       "tab": "1. Fundamentals",
-      "row": 97,
+      "row": 98,
       "title": "0.28 Network Performance and Tuning: Latency, Round Trips and QUIC",
       "backend_pillar": "MOVE · WATCH",
       "note_type": "",
@@ -2318,7 +2344,7 @@
     },
     "1. Fundamentals::0.29 Tools and Packet Analysis": {
       "tab": "1. Fundamentals",
-      "row": 98,
+      "row": 99,
       "title": "0.29 Tools and Packet Analysis",
       "backend_pillar": "WATCH · MOVE",
       "note_type": "",
@@ -2344,7 +2370,7 @@
     },
     "1. Fundamentals::0.30 Troubleshooting and a Real Failure Case": {
       "tab": "1. Fundamentals",
-      "row": 99,
+      "row": 100,
       "title": "0.30 Troubleshooting and a Real Failure Case",
       "backend_pillar": "WATCH · MOVE",
       "note_type": "",
@@ -2370,7 +2396,7 @@
     },
     "1. Fundamentals::0.31 Virtual and Container Networking": {
       "tab": "1. Fundamentals",
-      "row": 100,
+      "row": 101,
       "title": "0.31 Virtual and Container Networking",
       "backend_pillar": "MOVE · RUN",
       "note_type": "",
@@ -2396,7 +2422,7 @@
     },
     "1. Fundamentals::0.32 Cloud Networking: VPC, Subnets and Gateways": {
       "tab": "1. Fundamentals",
-      "row": 101,
+      "row": 102,
       "title": "0.32 Cloud Networking: VPC, Subnets and Gateways",
       "backend_pillar": "MOVE · RUN",
       "note_type": "",
@@ -2422,7 +2448,7 @@
     },
     "1. Fundamentals::0.33 Kernel Packet Path: NIC Queues, Zero-Copy, eBPF and XDP": {
       "tab": "1. Fundamentals",
-      "row": 102,
+      "row": 103,
       "title": "0.33 Kernel Packet Path: NIC Queues, Zero-Copy, eBPF and XDP",
       "backend_pillar": "MOVE · RUN",
       "note_type": "",
@@ -2448,7 +2474,7 @@
     },
     "1. Fundamentals::0.34 Data Centre and Carrier Networks": {
       "tab": "1. Fundamentals",
-      "row": 103,
+      "row": 104,
       "title": "0.34 Data Centre and Carrier Networks",
       "backend_pillar": "MOVE · RUN",
       "note_type": "",
@@ -2474,7 +2500,7 @@
     },
     "1. Fundamentals::0.35 Internet Scale: BGP Policy, Incidents and Global Load Balancing": {
       "tab": "1. Fundamentals",
-      "row": 104,
+      "row": 105,
       "title": "0.35 Internet Scale: BGP Policy, Incidents and Global Load Balancing",
       "backend_pillar": "MOVE · DECIDE",
       "note_type": "",
@@ -2500,7 +2526,7 @@
     },
     "1. Fundamentals::0.36 Beyond TCP in Data Centres: DCTCP, Homa and RDMA": {
       "tab": "1. Fundamentals",
-      "row": 105,
+      "row": 106,
       "title": "0.36 Beyond TCP in Data Centres: DCTCP, Homa and RDMA",
       "backend_pillar": "MOVE · RUN",
       "note_type": "",
@@ -2526,7 +2552,7 @@
     },
     "1. Fundamentals::0.37 Network Automation, Observability and Capacity Planning": {
       "tab": "1. Fundamentals",
-      "row": 106,
+      "row": 107,
       "title": "0.37 Network Automation, Observability and Capacity Planning",
       "backend_pillar": "WATCH · BUILD · MOVE",
       "note_type": "",
@@ -2552,7 +2578,7 @@
     },
     "1. Fundamentals::0.38 Capstone: What Happens When You Click a Link": {
       "tab": "1. Fundamentals",
-      "row": 107,
+      "row": 108,
       "title": "0.38 Capstone: What Happens When You Click a Link",
       "backend_pillar": "MOVE · REST · DECIDE",
       "note_type": "",
@@ -2578,7 +2604,7 @@
     },
     "1. Fundamentals::0.1 DBMS Foundations, Architecture, Schema, Data Types & OLTP vs. OLAP": {
       "tab": "1. Fundamentals",
-      "row": 109,
+      "row": 110,
       "title": "0.1 DBMS Foundations, Architecture, Schema, Data Types & OLTP vs. OLAP",
       "backend_pillar": "REST",
       "note_type": "",
@@ -2604,7 +2630,7 @@
     },
     "1. Fundamentals::0.2 Data Modeling: Tabular vs. Dimensional & Warehousing": {
       "tab": "1. Fundamentals",
-      "row": 110,
+      "row": 111,
       "title": "0.2 Data Modeling: Tabular vs. Dimensional & Warehousing",
       "backend_pillar": "REST · BUILD",
       "note_type": "",
@@ -2630,7 +2656,7 @@
     },
     "1. Fundamentals::0.3 ER & Enhanced ER (EER) Modeling": {
       "tab": "1. Fundamentals",
-      "row": 111,
+      "row": 112,
       "title": "0.3 ER & Enhanced ER (EER) Modeling",
       "backend_pillar": "REST · BUILD",
       "note_type": "",
@@ -2656,7 +2682,7 @@
     },
     "1. Fundamentals::0.4 Relational Model, Keys, Integrity & ER-to-Relational Mapping": {
       "tab": "1. Fundamentals",
-      "row": 112,
+      "row": 113,
       "title": "0.4 Relational Model, Keys, Integrity & ER-to-Relational Mapping",
       "backend_pillar": "REST · DECIDE",
       "note_type": "",
@@ -2682,7 +2708,7 @@
     },
     "1. Fundamentals::0.5 Functional Dependencies & Normalization (1NF–5NF)": {
       "tab": "1. Fundamentals",
-      "row": 113,
+      "row": 114,
       "title": "0.5 Functional Dependencies & Normalization (1NF–5NF)",
       "backend_pillar": "REST · BUILD",
       "note_type": "",
@@ -2708,7 +2734,7 @@
     },
     "1. Fundamentals::0.6 SQL Core: DDL, DML, DCL, TCL, DQL & Dialect Map": {
       "tab": "1. Fundamentals",
-      "row": 114,
+      "row": 115,
       "title": "0.6 SQL Core: DDL, DML, DCL, TCL, DQL & Dialect Map",
       "backend_pillar": "REST · DECIDE",
       "note_type": "",
@@ -2734,7 +2760,7 @@
     },
     "1. Fundamentals::0.7 Querying Data: Execution Order, Filtering, Joins & Set Ops": {
       "tab": "1. Fundamentals",
-      "row": 115,
+      "row": 116,
       "title": "0.7 Querying Data: Execution Order, Filtering, Joins & Set Ops",
       "backend_pillar": "REST · DECIDE",
       "note_type": "",
@@ -2760,7 +2786,7 @@
     },
     "1. Fundamentals::0.8 SQL Functions, Window Functions & Conditional Logic": {
       "tab": "1. Fundamentals",
-      "row": 116,
+      "row": 117,
       "title": "0.8 SQL Functions, Window Functions & Conditional Logic",
       "backend_pillar": "REST · DECIDE",
       "note_type": "",
@@ -2786,7 +2812,7 @@
     },
     "1. Fundamentals::0.9 Subqueries, CTEs, Views, CTAS/Temp Tables, Procedures, Triggers & Cursors": {
       "tab": "1. Fundamentals",
-      "row": 117,
+      "row": 118,
       "title": "0.9 Subqueries, CTEs, Views, CTAS/Temp Tables, Procedures, Triggers & Cursors",
       "backend_pillar": "REST · DECIDE",
       "note_type": "",
@@ -2812,7 +2838,7 @@
     },
     "1. Fundamentals::0.10 Relational Algebra & Relational Calculus": {
       "tab": "1. Fundamentals",
-      "row": 118,
+      "row": 119,
       "title": "0.10 Relational Algebra & Relational Calculus",
       "backend_pillar": "REST · DECIDE",
       "note_type": "",
@@ -2838,7 +2864,7 @@
     },
     "1. Fundamentals::0.11 Database Internals: Disk Storage, 8KB Pages & Row vs. Column": {
       "tab": "1. Fundamentals",
-      "row": 119,
+      "row": 120,
       "title": "0.11 Database Internals: Disk Storage, 8KB Pages & Row vs. Column",
       "backend_pillar": "REST · RUN",
       "note_type": "",
@@ -2864,7 +2890,7 @@
     },
     "1. Fundamentals::0.12 Indexing, Hashing, B-Tree vs. B+Tree & Query Optimizer": {
       "tab": "1. Fundamentals",
-      "row": 120,
+      "row": 121,
       "title": "0.12 Indexing, Hashing, B-Tree vs. B+Tree & Query Optimizer",
       "backend_pillar": "REST · DECIDE",
       "note_type": "",
@@ -2890,7 +2916,7 @@
     },
     "1. Fundamentals::0.13 ACID Transactions, Concurrency Control & Isolation Levels": {
       "tab": "1. Fundamentals",
-      "row": 121,
+      "row": 122,
       "title": "0.13 ACID Transactions, Concurrency Control & Isolation Levels",
       "backend_pillar": "REST · DECIDE",
       "note_type": "=HYPERLINK(\"https://docs.google.com/presentation/d/1dHz1ugS-pgINOxOJ-GozZYmcGmbDXosfiX0grIR1BBs/present\",\"Open Deck (43 Slides) ↗\")",
@@ -2916,7 +2942,7 @@
     },
     "1. Fundamentals::0.14 Recovery, WAL, Redo/Undo Logs, Checkpoints & ARIES": {
       "tab": "1. Fundamentals",
-      "row": 122,
+      "row": 123,
       "title": "0.14 Recovery, WAL, Redo/Undo Logs, Checkpoints & ARIES",
       "backend_pillar": "REST",
       "note_type": "",
@@ -2942,7 +2968,7 @@
     },
     "1. Fundamentals::0.15 Database Engines: Postgres vs. MySQL & Process Architecture": {
       "tab": "1. Fundamentals",
-      "row": 123,
+      "row": 124,
       "title": "0.15 Database Engines: Postgres vs. MySQL & Process Architecture",
       "backend_pillar": "REST · RUN",
       "note_type": "",
@@ -2968,7 +2994,7 @@
     },
     "1. Fundamentals::0.16 Database Security & Homomorphic Encryption": {
       "tab": "1. Fundamentals",
-      "row": 124,
+      "row": 125,
       "title": "0.16 Database Security & Homomorphic Encryption",
       "backend_pillar": "REST · DECIDE",
       "note_type": "",
@@ -2994,7 +3020,7 @@
     },
     "1. Fundamentals::0.17 Migrations, Seeding, ORMs & Practical SQL Lab": {
       "tab": "1. Fundamentals",
-      "row": 125,
+      "row": 126,
       "title": "0.17 Migrations, Seeding, ORMs & Practical SQL Lab",
       "backend_pillar": "REST · BUILD",
       "note_type": "",
@@ -3020,7 +3046,7 @@
     },
     "1. Fundamentals::0.18 NoSQL Architecture & MongoDB Fundamentals": {
       "tab": "1. Fundamentals",
-      "row": 126,
+      "row": 127,
       "title": "0.18 NoSQL Architecture & MongoDB Fundamentals",
       "backend_pillar": "REST",
       "note_type": "",
@@ -3046,7 +3072,7 @@
     },
     "1. Fundamentals::0.19 Connection Pooling, Read-Write Splitting & Query Caching": {
       "tab": "1. Fundamentals",
-      "row": 127,
+      "row": 128,
       "title": "0.19 Connection Pooling, Read-Write Splitting & Query Caching",
       "backend_pillar": "REST · MOVE",
       "note_type": "",
@@ -3072,7 +3098,7 @@
     },
     "1. Fundamentals::0.20 High-Throughput Writes, Bulk Ops, Bloat (VACUUM) & Retention": {
       "tab": "1. Fundamentals",
-      "row": 128,
+      "row": 129,
       "title": "0.20 High-Throughput Writes, Bulk Ops, Bloat (VACUUM) & Retention",
       "backend_pillar": "REST · RUN",
       "note_type": "",
@@ -3098,7 +3124,7 @@
     },
     "1. Fundamentals::0.21 Table Partitioning, Scaling Ladder & Safe Online Changes": {
       "tab": "1. Fundamentals",
-      "row": 129,
+      "row": 130,
       "title": "0.21 Table Partitioning, Scaling Ladder & Safe Online Changes",
       "backend_pillar": "REST · BUILD",
       "note_type": "",
@@ -3124,7 +3150,7 @@
     },
     "1. Fundamentals::0.22 NewSQL, Cloud-Native Disaggregated Storage & DB Observability": {
       "tab": "1. Fundamentals",
-      "row": 130,
+      "row": 131,
       "title": "0.22 NewSQL, Cloud-Native Disaggregated Storage & DB Observability",
       "backend_pillar": "REST · RUN · WATCH",
       "note_type": "",
@@ -3150,7 +3176,7 @@
     },
     "1. Fundamentals::0.1 Authentication, Authorization & IAM": {
       "tab": "1. Fundamentals",
-      "row": 132,
+      "row": 133,
       "title": "0.1 Authentication, Authorization & IAM",
       "backend_pillar": "DECIDE",
       "note_type": "",
@@ -3176,7 +3202,7 @@
     },
     "1. Fundamentals::1.1 IAM basics": {
       "tab": "1. Fundamentals",
-      "row": 133,
+      "row": 134,
       "title": "1.1 IAM basics",
       "backend_pillar": "DECIDE",
       "note_type": "",
@@ -3202,7 +3228,7 @@
     },
     "1. Fundamentals::1.2 IdP, PEP and PDP": {
       "tab": "1. Fundamentals",
-      "row": 134,
+      "row": 135,
       "title": "1.2 IdP, PEP and PDP",
       "backend_pillar": "DECIDE · MOVE",
       "note_type": "",
@@ -3228,7 +3254,7 @@
     },
     "1. Fundamentals::1.3 Workforce, Customer and Workload IAM": {
       "tab": "1. Fundamentals",
-      "row": 135,
+      "row": 136,
       "title": "1.3 Workforce, Customer and Workload IAM",
       "backend_pillar": "DECIDE",
       "note_type": "",
@@ -3254,7 +3280,7 @@
     },
     "1. Fundamentals::2.1 Identity proofing": {
       "tab": "1. Fundamentals",
-      "row": 136,
+      "row": 137,
       "title": "2.1 Identity proofing",
       "backend_pillar": "DECIDE",
       "note_type": "",
@@ -3280,7 +3306,7 @@
     },
     "1. Fundamentals::2.2 Identification, authentication and authorization": {
       "tab": "1. Fundamentals",
-      "row": 137,
+      "row": 138,
       "title": "2.2 Identification, authentication and authorization",
       "backend_pillar": "DECIDE",
       "note_type": "",
@@ -3306,7 +3332,7 @@
     },
     "1. Fundamentals::2.3 The authentication factors": {
       "tab": "1. Fundamentals",
-      "row": 138,
+      "row": 139,
       "title": "2.3 The authentication factors",
       "backend_pillar": "DECIDE",
       "note_type": "",
@@ -3332,7 +3358,7 @@
     },
     "1. Fundamentals::2.4 Password storage": {
       "tab": "1. Fundamentals",
-      "row": 139,
+      "row": 140,
       "title": "2.4 Password storage",
       "backend_pillar": "DECIDE · REST",
       "note_type": "",
@@ -3358,7 +3384,7 @@
     },
     "1. Fundamentals::2.5 Password policy and NIST 800-63B": {
       "tab": "1. Fundamentals",
-      "row": 140,
+      "row": 141,
       "title": "2.5 Password policy and NIST 800-63B",
       "backend_pillar": "DECIDE",
       "note_type": "",
@@ -3384,7 +3410,7 @@
     },
     "1. Fundamentals::2.6 Multi-factor authentication (MFA)": {
       "tab": "1. Fundamentals",
-      "row": 141,
+      "row": 142,
       "title": "2.6 Multi-factor authentication (MFA)",
       "backend_pillar": "DECIDE",
       "note_type": "",
@@ -3410,7 +3436,7 @@
     },
     "1. Fundamentals::2.7 Passkeys (WebAuthn and FIDO2)": {
       "tab": "1. Fundamentals",
-      "row": 142,
+      "row": 143,
       "title": "2.7 Passkeys (WebAuthn and FIDO2)",
       "backend_pillar": "DECIDE · MOVE",
       "note_type": "",
@@ -3436,7 +3462,7 @@
     },
     "1. Fundamentals::2.8 Account recovery": {
       "tab": "1. Fundamentals",
-      "row": 143,
+      "row": 144,
       "title": "2.8 Account recovery",
       "backend_pillar": "DECIDE",
       "note_type": "",
@@ -3462,7 +3488,7 @@
     },
     "1. Fundamentals::2.9 OS, SSH, Kerberos and database authentication": {
       "tab": "1. Fundamentals",
-      "row": 144,
+      "row": 145,
       "title": "2.9 OS, SSH, Kerberos and database authentication",
       "backend_pillar": "DECIDE · RUN · REST",
       "note_type": "",
@@ -3488,7 +3514,7 @@
     },
     "1. Fundamentals::2.10 Mutual TLS (mTLS)": {
       "tab": "1. Fundamentals",
-      "row": 145,
+      "row": 146,
       "title": "2.10 Mutual TLS (mTLS)",
       "backend_pillar": "DECIDE · MOVE",
       "note_type": "",
@@ -3514,7 +3540,7 @@
     },
     "1. Fundamentals::3. Sessions and tokens (Stateful, JWT, PASETO, Phantom Tokens, API Keys, HMAC)": {
       "tab": "1. Fundamentals",
-      "row": 146,
+      "row": 147,
       "title": "3. Sessions and tokens (Stateful, JWT, PASETO, Phantom Tokens, API Keys, HMAC)",
       "backend_pillar": "DECIDE · REST · MOVE",
       "note_type": "",
@@ -3540,7 +3566,7 @@
     },
     "1. Fundamentals::4. Federation and single sign-on (OAuth 2.0/2.1, PKCE, OIDC, SAML 2.0, SCIM 2.0)": {
       "tab": "1. Fundamentals",
-      "row": 147,
+      "row": 148,
       "title": "4. Federation and single sign-on (OAuth 2.0/2.1, PKCE, OIDC, SAML 2.0, SCIM 2.0)",
       "backend_pillar": "DECIDE · MOVE",
       "note_type": "",
@@ -3566,7 +3592,7 @@
     },
     "1. Fundamentals::5. Authorization (ACL, RBAC, ABAC, ReBAC/Zanzibar, OPA/Cedar, Postgres RLS)": {
       "tab": "1. Fundamentals",
-      "row": 148,
+      "row": 149,
       "title": "5. Authorization (ACL, RBAC, ABAC, ReBAC/Zanzibar, OPA/Cedar, Postgres RLS)",
       "backend_pillar": "DECIDE · REST",
       "note_type": "",
@@ -3592,7 +3618,7 @@
     },
     "1. Fundamentals::6. Cryptography and secrets (Envelope Encryption, KMS/HSM, Vault, SPIFFE/SPIRE)": {
       "tab": "1. Fundamentals",
-      "row": 149,
+      "row": 150,
       "title": "6. Cryptography and secrets (Envelope Encryption, KMS/HSM, Vault, SPIFFE/SPIRE)",
       "backend_pillar": "DECIDE · REST",
       "note_type": "",
@@ -3618,7 +3644,7 @@
     },
     "1. Fundamentals::7. Web and API attack defenses": {
       "tab": "1. Fundamentals",
-      "row": 150,
+      "row": 151,
       "title": "7. Web and API attack defenses",
       "backend_pillar": "DECIDE · MOVE",
       "note_type": "",
@@ -3644,7 +3670,7 @@
     },
     "1. Fundamentals::8. Cloud and infrastructure IAM": {
       "tab": "1. Fundamentals",
-      "row": 151,
+      "row": 152,
       "title": "8. Cloud and infrastructure IAM",
       "backend_pillar": "DECIDE · RUN",
       "note_type": "",
@@ -3670,7 +3696,7 @@
     },
     "1. Fundamentals::9. Governance, detection and response": {
       "tab": "1. Fundamentals",
-      "row": 152,
+      "row": 153,
       "title": "9. Governance, detection and response",
       "backend_pillar": "DECIDE · WATCH",
       "note_type": "",
@@ -3696,7 +3722,7 @@
     },
     "1. Fundamentals::0.1 Security Principles: CIA Triad, Least Privilege, Defense in Depth & Secure by Design": {
       "tab": "1. Fundamentals",
-      "row": 154,
+      "row": 155,
       "title": "0.1 Security Principles: CIA Triad, Least Privilege, Defense in Depth & Secure by Design",
       "backend_pillar": "DECIDE · BUILD",
       "note_type": "",
@@ -3722,7 +3748,7 @@
     },
     "1. Fundamentals::0.2 Threat Modeling: STRIDE, Attack Surface & Trust Boundaries": {
       "tab": "1. Fundamentals",
-      "row": 155,
+      "row": 156,
       "title": "0.2 Threat Modeling: STRIDE, Attack Surface & Trust Boundaries",
       "backend_pillar": "DECIDE · BUILD",
       "note_type": "",
@@ -3748,7 +3774,7 @@
     },
     "1. Fundamentals::0.3 Data Protection & Privacy: PII Classification, Encryption, Masking, Tokenization & GDPR": {
       "tab": "1. Fundamentals",
-      "row": 156,
+      "row": 157,
       "title": "0.3 Data Protection & Privacy: PII Classification, Encryption, Masking, Tokenization & GDPR",
       "backend_pillar": "DECIDE · REST",
       "note_type": "",
@@ -3774,7 +3800,7 @@
     },
     "1. Fundamentals::0.4 Audit Logging & Security Monitoring": {
       "tab": "1. Fundamentals",
-      "row": 157,
+      "row": 158,
       "title": "0.4 Audit Logging & Security Monitoring",
       "backend_pillar": "WATCH · DECIDE",
       "note_type": "",
@@ -3800,7 +3826,7 @@
     },
     "1. Fundamentals::0.5 Abuse, Fraud & Bot Prevention: Account Takeover, Credential Stuffing & Spam": {
       "tab": "1. Fundamentals",
-      "row": 158,
+      "row": 159,
       "title": "0.5 Abuse, Fraud & Bot Prevention: Account Takeover, Credential Stuffing & Spam",
       "backend_pillar": "DECIDE · WATCH",
       "note_type": "",
@@ -3826,7 +3852,7 @@
     },
     "1. Fundamentals::0.6 Multi-Tenant Isolation & Sandboxing": {
       "tab": "1. Fundamentals",
-      "row": 159,
+      "row": 160,
       "title": "0.6 Multi-Tenant Isolation & Sandboxing",
       "backend_pillar": "DECIDE · RUN",
       "note_type": "",
@@ -3852,7 +3878,7 @@
     },
     "1. Fundamentals::0.7 Common Cyber Attacks & Malware: Ransomware, Trojans & Worms": {
       "tab": "1. Fundamentals",
-      "row": 160,
+      "row": 161,
       "title": "0.7 Common Cyber Attacks & Malware: Ransomware, Trojans & Worms",
       "backend_pillar": "DECIDE",
       "note_type": "",
@@ -3878,7 +3904,7 @@
     },
     "1. Fundamentals::0.8 Social Engineering & Phishing": {
       "tab": "1. Fundamentals",
-      "row": 161,
+      "row": 162,
       "title": "0.8 Social Engineering & Phishing",
       "backend_pillar": "DECIDE",
       "note_type": "",
@@ -3904,7 +3930,7 @@
     },
     "1. Fundamentals::0.9 Vulnerability Management: CVE, CVSS & Patching": {
       "tab": "1. Fundamentals",
-      "row": 162,
+      "row": 163,
       "title": "0.9 Vulnerability Management: CVE, CVSS & Patching",
       "backend_pillar": "DECIDE · WATCH · BUILD",
       "note_type": "",
@@ -3930,7 +3956,7 @@
     },
     "1. Fundamentals::0.10 Penetration Testing, Red Team & Blue Team": {
       "tab": "1. Fundamentals",
-      "row": 163,
+      "row": 164,
       "title": "0.10 Penetration Testing, Red Team & Blue Team",
       "backend_pillar": "BUILD · DECIDE · WATCH",
       "note_type": "",
@@ -3956,7 +3982,7 @@
     },
     "1. Fundamentals::0.11 Intrusion Detection & Prevention: IDS, IPS & Honeypots": {
       "tab": "1. Fundamentals",
-      "row": 164,
+      "row": 165,
       "title": "0.11 Intrusion Detection & Prevention: IDS, IPS & Honeypots",
       "backend_pillar": "WATCH · DECIDE · MOVE",
       "note_type": "",
@@ -3982,7 +4008,7 @@
     },
     "1. Fundamentals::0.12 Endpoint Security: Antivirus & EDR": {
       "tab": "1. Fundamentals",
-      "row": 165,
+      "row": 166,
       "title": "0.12 Endpoint Security: Antivirus & EDR",
       "backend_pillar": "RUN · DECIDE · WATCH",
       "note_type": "",
@@ -4008,7 +4034,7 @@
     },
     "1. Fundamentals::0.13 Incident Response & Digital Forensics": {
       "tab": "1. Fundamentals",
-      "row": 166,
+      "row": 167,
       "title": "0.13 Incident Response & Digital Forensics",
       "backend_pillar": "WATCH · DECIDE",
       "note_type": "",
@@ -4034,7 +4060,7 @@
     },
     "1. Fundamentals::0.14 Security Standards & Compliance: ISO 27001, SOC 2 & PCI DSS": {
       "tab": "1. Fundamentals",
-      "row": 167,
+      "row": 168,
       "title": "0.14 Security Standards & Compliance: ISO 27001, SOC 2 & PCI DSS",
       "backend_pillar": "DECIDE · WATCH",
       "note_type": "",
@@ -4060,7 +4086,7 @@
     },
     "1. Fundamentals::1. Architecture Styles": {
       "tab": "1. Fundamentals",
-      "row": 169,
+      "row": 170,
       "title": "1. Architecture Styles",
       "backend_pillar": "BUILD",
       "note_type": "",
@@ -4086,7 +4112,7 @@
     },
     "1. Fundamentals::Monolithic Architecture": {
       "tab": "1. Fundamentals",
-      "row": 170,
+      "row": 171,
       "title": "Monolithic Architecture",
       "backend_pillar": "BUILD · RUN",
       "note_type": "",
@@ -4112,7 +4138,7 @@
     },
     "1. Fundamentals::Layered / 3-Tier Architecture": {
       "tab": "1. Fundamentals",
-      "row": 171,
+      "row": 172,
       "title": "Layered / 3-Tier Architecture",
       "backend_pillar": "BUILD",
       "note_type": "",
@@ -4138,7 +4164,7 @@
     },
     "1. Fundamentals::Microservices Architecture": {
       "tab": "1. Fundamentals",
-      "row": 172,
+      "row": 173,
       "title": "Microservices Architecture",
       "backend_pillar": "BUILD · MOVE · RUN",
       "note_type": "",
@@ -4164,7 +4190,7 @@
     },
     "1. Fundamentals::Event-Driven Architecture (EDA)": {
       "tab": "1. Fundamentals",
-      "row": 173,
+      "row": 174,
       "title": "Event-Driven Architecture (EDA)",
       "backend_pillar": "BUILD · MOVE",
       "note_type": "",
@@ -4190,7 +4216,7 @@
     },
     "1. Fundamentals::Space-Based Architecture": {
       "tab": "1. Fundamentals",
-      "row": 174,
+      "row": 175,
       "title": "Space-Based Architecture",
       "backend_pillar": "BUILD · REST · RUN",
       "note_type": "",
@@ -4216,7 +4242,7 @@
     },
     "1. Fundamentals::Service-Based Architecture": {
       "tab": "1. Fundamentals",
-      "row": 175,
+      "row": 176,
       "title": "Service-Based Architecture",
       "backend_pillar": "BUILD · MOVE",
       "note_type": "",
@@ -4242,7 +4268,7 @@
     },
     "1. Fundamentals::Modular Monolith": {
       "tab": "1. Fundamentals",
-      "row": 176,
+      "row": 177,
       "title": "Modular Monolith",
       "backend_pillar": "BUILD",
       "note_type": "",
@@ -4268,7 +4294,7 @@
     },
     "1. Fundamentals::2. Architecture Patterns": {
       "tab": "1. Fundamentals",
-      "row": 177,
+      "row": 178,
       "title": "2. Architecture Patterns",
       "backend_pillar": "BUILD",
       "note_type": "",
@@ -4294,7 +4320,7 @@
     },
     "1. Fundamentals::3. Architecture Modeling": {
       "tab": "1. Fundamentals",
-      "row": 178,
+      "row": 179,
       "title": "3. Architecture Modeling",
       "backend_pillar": "BUILD",
       "note_type": "",
@@ -4320,7 +4346,7 @@
     },
     "1. Fundamentals::a. Separation of concerns": {
       "tab": "1. Fundamentals",
-      "row": 179,
+      "row": 180,
       "title": "a. Separation of concerns",
       "backend_pillar": "BUILD",
       "note_type": "",
@@ -4346,7 +4372,7 @@
     },
     "1. Fundamentals::b. Coupling and Cohesion": {
       "tab": "1. Fundamentals",
-      "row": 180,
+      "row": 181,
       "title": "b. Coupling and Cohesion",
       "backend_pillar": "BUILD",
       "note_type": "",
@@ -4372,7 +4398,7 @@
     },
     "1. Fundamentals::System Requirements & SLA Thinking": {
       "tab": "1. Fundamentals",
-      "row": 182,
+      "row": 183,
       "title": "System Requirements & SLA Thinking",
       "backend_pillar": "BUILD · WATCH",
       "note_type": "",
@@ -4398,7 +4424,7 @@
     },
     "1. Fundamentals::0.1 Requirements Elicitation, Scope & Stakeholder Discovery": {
       "tab": "1. Fundamentals",
-      "row": 183,
+      "row": 184,
       "title": "0.1 Requirements Elicitation, Scope & Stakeholder Discovery",
       "backend_pillar": "BUILD",
       "note_type": "",
@@ -4424,7 +4450,7 @@
     },
     "1. Fundamentals::0.2 Functional Requirements (FR), User Stories & Acceptance Criteria (Gherkin)": {
       "tab": "1. Fundamentals",
-      "row": 184,
+      "row": 185,
       "title": "0.2 Functional Requirements (FR), User Stories & Acceptance Criteria (Gherkin)",
       "backend_pillar": "BUILD · DECIDE",
       "note_type": "",
@@ -4450,7 +4476,7 @@
     },
     "1. Fundamentals::0.3 Non-Functional Requirements (NFR), Durability, Compliance & Constraints": {
       "tab": "1. Fundamentals",
-      "row": 185,
+      "row": 186,
       "title": "0.3 Non-Functional Requirements (NFR), Durability, Compliance & Constraints",
       "backend_pillar": "BUILD · WATCH · DECIDE",
       "note_type": "",
@@ -4476,7 +4502,7 @@
     },
     "1. Fundamentals::0.4 HLD vs. LLD Requirements & Production Template": {
       "tab": "1. Fundamentals",
-      "row": 186,
+      "row": 187,
       "title": "0.4 HLD vs. LLD Requirements & Production Template",
       "backend_pillar": "BUILD",
       "note_type": "",
@@ -4502,7 +4528,7 @@
     },
     "1. Fundamentals::0.5 Product & Engineering Docs: BRD, PRD, SRS, RFCs & ADRs": {
       "tab": "1. Fundamentals",
-      "row": 187,
+      "row": 188,
       "title": "0.5 Product & Engineering Docs: BRD, PRD, SRS, RFCs & ADRs",
       "backend_pillar": "BUILD",
       "note_type": "",
@@ -4528,7 +4554,7 @@
     },
     "1. Fundamentals::0.6 Visualizing Requirements (UML/C4) & Traceability (RTM)": {
       "tab": "1. Fundamentals",
-      "row": 188,
+      "row": 189,
       "title": "0.6 Visualizing Requirements (UML/C4) & Traceability (RTM)",
       "backend_pillar": "BUILD",
       "note_type": "",
@@ -4554,7 +4580,7 @@
     },
     "1. Fundamentals::0.7 Technology Stack Selection": {
       "tab": "1. Fundamentals",
-      "row": 189,
+      "row": 190,
       "title": "0.7 Technology Stack Selection",
       "backend_pillar": "BUILD · RUN",
       "note_type": "",
@@ -4580,7 +4606,7 @@
     },
     "1. Fundamentals::0.0 Project Types and Features (23 Domains · 77 App Types)": {
       "tab": "1. Fundamentals",
-      "row": 192,
+      "row": 193,
       "title": "0.0 Project Types and Features (23 Domains · 77 App Types)",
       "backend_pillar": "CORE",
       "note_type": "",
@@ -4606,7 +4632,7 @@
     },
     "1. Fundamentals::0.1 Programming Languages & Frameworks": {
       "tab": "1. Fundamentals",
-      "row": 193,
+      "row": 194,
       "title": "0.1 Programming Languages & Frameworks",
       "backend_pillar": "CORE",
       "note_type": "",
@@ -4632,7 +4658,7 @@
     },
     "1. Fundamentals::0.2 Package & Dependency Managers": {
       "tab": "1. Fundamentals",
-      "row": 194,
+      "row": 195,
       "title": "0.2 Package & Dependency Managers",
       "backend_pillar": "CORE",
       "note_type": "",
@@ -4658,7 +4684,7 @@
     },
     "1. Fundamentals::0.3 Application Starter Kits": {
       "tab": "1. Fundamentals",
-      "row": 195,
+      "row": 196,
       "title": "0.3 Application Starter Kits",
       "backend_pillar": "CORE",
       "note_type": "",
@@ -4684,7 +4710,7 @@
     },
     "1. Fundamentals::0.4 Template Engines": {
       "tab": "1. Fundamentals",
-      "row": 196,
+      "row": 197,
       "title": "0.4 Template Engines",
       "backend_pillar": "CORE",
       "note_type": "",
@@ -4710,7 +4736,7 @@
     },
     "1. Fundamentals::0.5 Framework Architecture Deep Dive (MVC/MVT)": {
       "tab": "1. Fundamentals",
-      "row": 197,
+      "row": 198,
       "title": "0.5 Framework Architecture Deep Dive (MVC/MVT)",
       "backend_pillar": "CORE",
       "note_type": "",
@@ -4736,7 +4762,7 @@
     },
     "1. Fundamentals::0.6 Request-Response Lifecycle & APIs": {
       "tab": "1. Fundamentals",
-      "row": 198,
+      "row": 199,
       "title": "0.6 Request-Response Lifecycle & APIs",
       "backend_pillar": "MOVE",
       "note_type": "",
@@ -4762,7 +4788,7 @@
     },
     "1. Fundamentals::0.7 Environment Variables": {
       "tab": "1. Fundamentals",
-      "row": 199,
+      "row": 200,
       "title": "0.7 Environment Variables",
       "backend_pillar": "OPS",
       "note_type": "",
@@ -4788,7 +4814,7 @@
     },
     "1. Fundamentals::0.8 CLI Tools & Local Servers": {
       "tab": "1. Fundamentals",
-      "row": 200,
+      "row": 201,
       "title": "0.8 CLI Tools & Local Servers",
       "backend_pillar": "OPS",
       "note_type": "",
@@ -4814,7 +4840,7 @@
     },
     "1. Fundamentals::0.9 ORM / Database Layer": {
       "tab": "1. Fundamentals",
-      "row": 201,
+      "row": 202,
       "title": "0.9 ORM / Database Layer",
       "backend_pillar": "DATA",
       "note_type": "",
@@ -4840,7 +4866,7 @@
     },
     "1. Fundamentals::0.10 Migrations & Seeders": {
       "tab": "1. Fundamentals",
-      "row": 202,
+      "row": 203,
       "title": "0.10 Migrations & Seeders",
       "backend_pillar": "DATA",
       "note_type": "",
@@ -4866,7 +4892,7 @@
     },
     "1. Fundamentals::0.11 Testing Frameworks": {
       "tab": "1. Fundamentals",
-      "row": 203,
+      "row": 204,
       "title": "0.11 Testing Frameworks",
       "backend_pillar": "OPS",
       "note_type": "",
@@ -4892,7 +4918,7 @@
     },
     "1. Fundamentals::0.12 Authentication & Authorization": {
       "tab": "1. Fundamentals",
-      "row": 204,
+      "row": 205,
       "title": "0.12 Authentication & Authorization",
       "backend_pillar": "SAFE",
       "note_type": "",
@@ -4918,7 +4944,7 @@
     },
     "1. Fundamentals::0.13 Caching": {
       "tab": "1. Fundamentals",
-      "row": 205,
+      "row": 206,
       "title": "0.13 Caching",
       "backend_pillar": "SCALE",
       "note_type": "",
@@ -4944,7 +4970,7 @@
     },
     "1. Fundamentals::0.14 Background Jobs / Task Queues": {
       "tab": "1. Fundamentals",
-      "row": 206,
+      "row": 207,
       "title": "0.14 Background Jobs / Task Queues",
       "backend_pillar": "SCALE",
       "note_type": "",
@@ -4970,7 +4996,7 @@
     },
     "1. Fundamentals::0.15 Logging & Monitoring": {
       "tab": "1. Fundamentals",
-      "row": 207,
+      "row": 208,
       "title": "0.15 Logging & Monitoring",
       "backend_pillar": "OPS",
       "note_type": "",
@@ -4996,7 +5022,7 @@
     },
     "1. Fundamentals::0.16 Deployment / Containerization": {
       "tab": "1. Fundamentals",
-      "row": 208,
+      "row": 209,
       "title": "0.16 Deployment / Containerization",
       "backend_pillar": "OPS",
       "note_type": "",
@@ -5022,7 +5048,7 @@
     },
     "1. Fundamentals::0.17 Validation": {
       "tab": "1. Fundamentals",
-      "row": 209,
+      "row": 210,
       "title": "0.17 Validation",
       "backend_pillar": "SAFE",
       "note_type": "",
@@ -5048,7 +5074,7 @@
     },
     "1. Fundamentals::0.18 Dependency Injection / IoC Container": {
       "tab": "1. Fundamentals",
-      "row": 210,
+      "row": 211,
       "title": "0.18 Dependency Injection / IoC Container",
       "backend_pillar": "CORE",
       "note_type": "",
@@ -5074,7 +5100,7 @@
     },
     "1. Fundamentals::0.19 Error & Exception Handling": {
       "tab": "1. Fundamentals",
-      "row": 211,
+      "row": 212,
       "title": "0.19 Error & Exception Handling",
       "backend_pillar": "OPS",
       "note_type": "",
@@ -5100,7 +5126,7 @@
     },
     "1. Fundamentals::0.20 Security Hardening (CORS, CSRF, XSS, Rate Limiting)": {
       "tab": "1. Fundamentals",
-      "row": 212,
+      "row": 213,
       "title": "0.20 Security Hardening (CORS, CSRF, XSS, Rate Limiting)",
       "backend_pillar": "SAFE",
       "note_type": "",
@@ -5126,7 +5152,7 @@
     },
     "1. Fundamentals::0.21 Sessions & Cookies": {
       "tab": "1. Fundamentals",
-      "row": 213,
+      "row": 214,
       "title": "0.21 Sessions & Cookies",
       "backend_pillar": "SAFE",
       "note_type": "",
@@ -5152,7 +5178,7 @@
     },
     "1. Fundamentals::0.22 File Uploads & Storage": {
       "tab": "1. Fundamentals",
-      "row": 214,
+      "row": 215,
       "title": "0.22 File Uploads & Storage",
       "backend_pillar": "DATA",
       "note_type": "",
@@ -5178,7 +5204,7 @@
     },
     "1. Fundamentals::0.23 Task Scheduling (Cron-style)": {
       "tab": "1. Fundamentals",
-      "row": 215,
+      "row": 216,
       "title": "0.23 Task Scheduling (Cron-style)",
       "backend_pillar": "OPS",
       "note_type": "",
@@ -5204,7 +5230,7 @@
     },
     "1. Fundamentals::0.24 Events & Listeners": {
       "tab": "1. Fundamentals",
-      "row": 216,
+      "row": 217,
       "title": "0.24 Events & Listeners",
       "backend_pillar": "MOVE",
       "note_type": "",
@@ -5230,7 +5256,7 @@
     },
     "1. Fundamentals::0.25 Email & Notifications": {
       "tab": "1. Fundamentals",
-      "row": 217,
+      "row": 218,
       "title": "0.25 Email & Notifications",
       "backend_pillar": "MOVE",
       "note_type": "",
@@ -5256,7 +5282,7 @@
     },
     "1. Fundamentals::0.26 API Documentation (OpenAPI / Swagger)": {
       "tab": "1. Fundamentals",
-      "row": 218,
+      "row": 219,
       "title": "0.26 API Documentation (OpenAPI / Swagger)",
       "backend_pillar": "MOVE",
       "note_type": "",
@@ -5282,7 +5308,7 @@
     },
     "1. Fundamentals::0.27 Pagination, Filtering & Sorting": {
       "tab": "1. Fundamentals",
-      "row": 219,
+      "row": 220,
       "title": "0.27 Pagination, Filtering & Sorting",
       "backend_pillar": "DATA",
       "note_type": "",
@@ -5308,7 +5334,7 @@
     },
     "1. Fundamentals::0.28 Internationalization (i18n)": {
       "tab": "1. Fundamentals",
-      "row": 220,
+      "row": 221,
       "title": "0.28 Internationalization (i18n)",
       "backend_pillar": "CORE",
       "note_type": "",
@@ -5334,7 +5360,7 @@
     },
     "1. Fundamentals::0.29 GraphQL Support": {
       "tab": "1. Fundamentals",
-      "row": 221,
+      "row": 222,
       "title": "0.29 GraphQL Support",
       "backend_pillar": "MOVE",
       "note_type": "",
@@ -5360,7 +5386,7 @@
     },
     "1. Fundamentals::0.30 Admin Panels": {
       "tab": "1. Fundamentals",
-      "row": 222,
+      "row": 223,
       "title": "0.30 Admin Panels",
       "backend_pillar": "OPS",
       "note_type": "",
@@ -5386,7 +5412,7 @@
     },
     "1. Fundamentals::0.31 Frontend Assets & Bundling": {
       "tab": "1. Fundamentals",
-      "row": 223,
+      "row": 224,
       "title": "0.31 Frontend Assets & Bundling",
       "backend_pillar": "CORE",
       "note_type": "",
@@ -5412,7 +5438,7 @@
     },
     "1. Fundamentals::0.32 Search": {
       "tab": "1. Fundamentals",
-      "row": 224,
+      "row": 225,
       "title": "0.32 Search",
       "backend_pillar": "DATA",
       "note_type": "",
@@ -5438,7 +5464,7 @@
     },
     "1. Fundamentals::0.33 API Versioning & Health Checks": {
       "tab": "1. Fundamentals",
-      "row": 225,
+      "row": 226,
       "title": "0.33 API Versioning & Health Checks",
       "backend_pillar": "OPS",
       "note_type": "",
@@ -5464,7 +5490,7 @@
     },
     "1. Fundamentals::0.34 Microservices & Messaging (gRPC, Kafka, RabbitMQ)": {
       "tab": "1. Fundamentals",
-      "row": 226,
+      "row": 227,
       "title": "0.34 Microservices & Messaging (gRPC, Kafka, RabbitMQ)",
       "backend_pillar": "MOVE",
       "note_type": "",
@@ -5490,7 +5516,7 @@
     },
     "1. Fundamentals::0.35 ORM Extras (Relationships, Query Builders, Factories, Soft Deletes)": {
       "tab": "1. Fundamentals",
-      "row": 227,
+      "row": 228,
       "title": "0.35 ORM Extras (Relationships, Query Builders, Factories, Soft Deletes)",
       "backend_pillar": "DATA",
       "note_type": "",
@@ -5516,7 +5542,7 @@
     },
     "1. Fundamentals::0.1 Testing Pyramid, Test Doubles & Unit Testing": {
       "tab": "1. Fundamentals",
-      "row": 229,
+      "row": 230,
       "title": "0.1 Testing Pyramid, Test Doubles & Unit Testing",
       "backend_pillar": "BUILD",
       "note_type": "",
@@ -5542,7 +5568,7 @@
     },
     "1. Fundamentals::0.2 Integration, Contract & API Testing (Testcontainers & Pact)": {
       "tab": "1. Fundamentals",
-      "row": 230,
+      "row": 231,
       "title": "0.2 Integration, Contract & API Testing (Testcontainers & Pact)",
       "backend_pillar": "BUILD · MOVE",
       "note_type": "",
@@ -5568,7 +5594,7 @@
     },
     "1. Fundamentals::0.3 End-to-End (E2E), Smoke & Regression Testing": {
       "tab": "1. Fundamentals",
-      "row": 231,
+      "row": 232,
       "title": "0.3 End-to-End (E2E), Smoke & Regression Testing",
       "backend_pillar": "BUILD",
       "note_type": "",
@@ -5594,7 +5620,7 @@
     },
     "1. Fundamentals::0.4 Load, Stress, Spike & Soak (Endurance) Testing": {
       "tab": "1. Fundamentals",
-      "row": 232,
+      "row": 233,
       "title": "0.4 Load, Stress, Spike & Soak (Endurance) Testing",
       "backend_pillar": "BUILD · WATCH · RUN",
       "note_type": "",
@@ -5620,7 +5646,7 @@
     },
     "1. Fundamentals::0.5 Chaos Engineering & Fault Injection": {
       "tab": "1. Fundamentals",
-      "row": 233,
+      "row": 234,
       "title": "0.5 Chaos Engineering & Fault Injection",
       "backend_pillar": "BUILD · WATCH · RUN",
       "note_type": "",
@@ -5646,7 +5672,7 @@
     },
     "1. Fundamentals::0.6 Production Testing: Canary, Shadow Traffic & Feature Flags": {
       "tab": "1. Fundamentals",
-      "row": 234,
+      "row": 235,
       "title": "0.6 Production Testing: Canary, Shadow Traffic & Feature Flags",
       "backend_pillar": "BUILD · WATCH · MOVE",
       "note_type": "",
@@ -5672,7 +5698,7 @@
     },
     "1. Fundamentals::0.7 Security, Fuzzing & Data Integrity Testing": {
       "tab": "1. Fundamentals",
-      "row": 235,
+      "row": 236,
       "title": "0.7 Security, Fuzzing & Data Integrity Testing",
       "backend_pillar": "BUILD · DECIDE",
       "note_type": "",
@@ -5698,7 +5724,7 @@
     },
     "1. Fundamentals::0.8 CI/CD Test Automation, Flakiness & Quality Gates": {
       "tab": "1. Fundamentals",
-      "row": 236,
+      "row": 237,
       "title": "0.8 CI/CD Test Automation, Flakiness & Quality Gates",
       "backend_pillar": "BUILD",
       "note_type": "",
@@ -5724,7 +5750,7 @@
     },
     "1. Fundamentals::0.9 Latency vs. Response Time, Why Averages Mislead & Tail Latency (p50/p95/p99)": {
       "tab": "1. Fundamentals",
-      "row": 237,
+      "row": 238,
       "title": "0.9 Latency vs. Response Time, Why Averages Mislead & Tail Latency (p50/p95/p99)",
       "backend_pillar": "WATCH · MOVE",
       "note_type": "",
@@ -5750,7 +5776,7 @@
     },
     "1. Fundamentals::0.1 SDLC Overview & Core Phases": {
       "tab": "1. Fundamentals",
-      "row": 239,
+      "row": 240,
       "title": "0.1 SDLC Overview & Core Phases",
       "backend_pillar": "BUILD",
       "note_type": "",
@@ -5776,7 +5802,7 @@
     },
     "1. Fundamentals::0.2 SDLC Models & Methodologies (Waterfall, Agile, Scrum, Kanban, DevOps)": {
       "tab": "1. Fundamentals",
-      "row": 240,
+      "row": 241,
       "title": "0.2 SDLC Models & Methodologies (Waterfall, Agile, Scrum, Kanban, DevOps)",
       "backend_pillar": "BUILD",
       "note_type": "",
@@ -5802,7 +5828,7 @@
     },
     "1. Fundamentals::0.1 Version Control, Git Workflows & Code Review": {
       "tab": "1. Fundamentals",
-      "row": 242,
+      "row": 243,
       "title": "0.1 Version Control, Git Workflows & Code Review",
       "backend_pillar": "BUILD",
       "note_type": "",
@@ -5826,10 +5852,36 @@
         ""
       ]
     },
-    "1. Fundamentals::0.2 CI Pipelines & Build Automation": {
+    "1. Fundamentals::0.2 Codebase Architecture: Structure, Monorepo vs. Polyrepo & Twelve-Factor Codebase": {
       "tab": "1. Fundamentals",
-      "row": 243,
-      "title": "0.2 CI Pipelines & Build Automation",
+      "row": 244,
+      "title": "0.2 Codebase Architecture: Structure, Monorepo vs. Polyrepo & Twelve-Factor Codebase",
+      "backend_pillar": "BUILD",
+      "note_type": "",
+      "status": "Concept",
+      "system_design": "29/12/2026 11:25 PM",
+      "standards_sync": "Yes",
+      "doc_id": "",
+      "slide_id": "",
+      "raw_cols": [
+        "12. CI/CD & Deployment",
+        "0.2 Codebase Architecture: Structure, Monorepo vs. Polyrepo & Twelve-Factor Codebase",
+        "BUILD",
+        "",
+        "Concept",
+        "Planned",
+        "29/12/2026 11:25 PM",
+        "Yes",
+        "—",
+        "—",
+        "",
+        ""
+      ]
+    },
+    "1. Fundamentals::0.3 CI Pipelines & Build Automation": {
+      "tab": "1. Fundamentals",
+      "row": 245,
+      "title": "0.3 CI Pipelines & Build Automation",
       "backend_pillar": "BUILD",
       "note_type": "",
       "status": "Concept",
@@ -5839,7 +5891,7 @@
       "slide_id": "",
       "raw_cols": [
         "=HYPERLINK(\"https://drive.google.com/drive/folders/1Vi-51058c5Qyy9Hgz4vKu4nG425B3UG3\",\"12. CI/CD & Deployment\")",
-        "=HYPERLINK(\"https://docs.google.com/document/d/1x5kv3UcMYdJOK9uhvP-yknV6BTLjaWaNYJICKWmZoLA/edit\",\"0.2 CI Pipelines & Build Automation\")",
+        "=HYPERLINK(\"https://docs.google.com/document/d/1x5kv3UcMYdJOK9uhvP-yknV6BTLjaWaNYJICKWmZoLA/edit\",\"0.3 CI Pipelines & Build Automation\")",
         "BUILD",
         "",
         "Concept",
@@ -5852,10 +5904,10 @@
         ""
       ]
     },
-    "1. Fundamentals::0.3 CD & Deployment Strategies": {
+    "1. Fundamentals::0.4 CD & Deployment Strategies": {
       "tab": "1. Fundamentals",
-      "row": 244,
-      "title": "0.3 CD & Deployment Strategies",
+      "row": 246,
+      "title": "0.4 CD & Deployment Strategies",
       "backend_pillar": "BUILD · RUN",
       "note_type": "",
       "status": "Concept",
@@ -5865,7 +5917,7 @@
       "slide_id": "",
       "raw_cols": [
         "=HYPERLINK(\"https://drive.google.com/drive/folders/1Vi-51058c5Qyy9Hgz4vKu4nG425B3UG3\",\"12. CI/CD & Deployment\")",
-        "=HYPERLINK(\"https://docs.google.com/document/d/1CmmN_dR3V0C9nINCEziAe3SXMJir8QIZEarbyrqeohA/edit\",\"0.3 CD & Deployment Strategies\")",
+        "=HYPERLINK(\"https://docs.google.com/document/d/1CmmN_dR3V0C9nINCEziAe3SXMJir8QIZEarbyrqeohA/edit\",\"0.4 CD & Deployment Strategies\")",
         "BUILD · RUN",
         "",
         "Concept",
@@ -5878,10 +5930,10 @@
         ""
       ]
     },
-    "1. Fundamentals::0.4 Environments, Config & Release Governance": {
+    "1. Fundamentals::0.5 Environments, Config & Release Governance": {
       "tab": "1. Fundamentals",
-      "row": 245,
-      "title": "0.4 Environments, Config & Release Governance",
+      "row": 247,
+      "title": "0.5 Environments, Config & Release Governance",
       "backend_pillar": "BUILD · DECIDE · RUN",
       "note_type": "",
       "status": "Concept",
@@ -5891,7 +5943,7 @@
       "slide_id": "",
       "raw_cols": [
         "=HYPERLINK(\"https://drive.google.com/drive/folders/1Vi-51058c5Qyy9Hgz4vKu4nG425B3UG3\",\"12. CI/CD & Deployment\")",
-        "=HYPERLINK(\"https://docs.google.com/document/d/1lJj_pUHLQPkJPBMB7M13FrkK9ZYBY_-jpkHzguyQewg/edit\",\"0.4 Environments, Config & Release Governance\")",
+        "=HYPERLINK(\"https://docs.google.com/document/d/1lJj_pUHLQPkJPBMB7M13FrkK9ZYBY_-jpkHzguyQewg/edit\",\"0.5 Environments, Config & Release Governance\")",
         "BUILD · DECIDE · RUN",
         "",
         "Concept",
@@ -5906,7 +5958,7 @@
     },
     "1. Fundamentals::0.1 DevOps Foundations, Linux & Automation Scripting": {
       "tab": "1. Fundamentals",
-      "row": 247,
+      "row": 249,
       "title": "0.1 DevOps Foundations, Linux & Automation Scripting",
       "backend_pillar": "RUN · BUILD",
       "note_type": "",
@@ -5932,7 +5984,7 @@
     },
     "1. Fundamentals::0.2 Infrastructure as Code & Configuration Management": {
       "tab": "1. Fundamentals",
-      "row": 248,
+      "row": 250,
       "title": "0.2 Infrastructure as Code & Configuration Management",
       "backend_pillar": "BUILD · RUN",
       "note_type": "",
@@ -5958,7 +6010,7 @@
     },
     "1. Fundamentals::0.3 DevSecOps, Secrets & Supply Chain Security": {
       "tab": "1. Fundamentals",
-      "row": 249,
+      "row": 251,
       "title": "0.3 DevSecOps, Secrets & Supply Chain Security",
       "backend_pillar": "BUILD · DECIDE · RUN",
       "note_type": "",
@@ -5984,7 +6036,7 @@
     },
     "1. Fundamentals::0.4 Observability, Monitoring, Incidents & Postmortems": {
       "tab": "1. Fundamentals",
-      "row": 250,
+      "row": 252,
       "title": "0.4 Observability, Monitoring, Incidents & Postmortems",
       "backend_pillar": "WATCH",
       "note_type": "",
@@ -6010,7 +6062,7 @@
     },
     "1. Fundamentals::0.1 Linux for Backend Engineers": {
       "tab": "1. Fundamentals",
-      "row": 252,
+      "row": 254,
       "title": "0.1 Linux for Backend Engineers",
       "backend_pillar": "RUN",
       "note_type": "",
@@ -6036,7 +6088,7 @@
     },
     "1. Fundamentals::0.2 Virtual Machines vs. Containers": {
       "tab": "1. Fundamentals",
-      "row": 253,
+      "row": 255,
       "title": "0.2 Virtual Machines vs. Containers",
       "backend_pillar": "RUN",
       "note_type": "",
@@ -6062,7 +6114,7 @@
     },
     "1. Fundamentals::0.3 Cloud Models & the Shared Responsibility Model": {
       "tab": "1. Fundamentals",
-      "row": 254,
+      "row": 256,
       "title": "0.3 Cloud Models & the Shared Responsibility Model",
       "backend_pillar": "RUN · DECIDE",
       "note_type": "",
@@ -6088,7 +6140,7 @@
     },
     "1. Fundamentals::0.4 Cloud Compute Choices (VMs, Containers & Serverless)": {
       "tab": "1. Fundamentals",
-      "row": 255,
+      "row": 257,
       "title": "0.4 Cloud Compute Choices (VMs, Containers & Serverless)",
       "backend_pillar": "RUN",
       "note_type": "",
@@ -6114,7 +6166,7 @@
     },
     "1. Fundamentals::0.1 Cloud Networking: VPCs, Subnets & Gateways": {
       "tab": "1. Fundamentals",
-      "row": 256,
+      "row": 258,
       "title": "0.1 Cloud Networking: VPCs, Subnets & Gateways",
       "backend_pillar": "MOVE · RUN",
       "note_type": "",
@@ -6140,7 +6192,7 @@
     },
     "1. Fundamentals::0.2 Cloud Storage & Managed Data Services": {
       "tab": "1. Fundamentals",
-      "row": 257,
+      "row": 259,
       "title": "0.2 Cloud Storage & Managed Data Services",
       "backend_pillar": "REST · RUN",
       "note_type": "",
@@ -6166,7 +6218,7 @@
     },
     "1. Fundamentals::0.3 Cloud IAM, Secrets & Encryption": {
       "tab": "1. Fundamentals",
-      "row": 258,
+      "row": 260,
       "title": "0.3 Cloud IAM, Secrets & Encryption",
       "backend_pillar": "DECIDE · RUN",
       "note_type": "",
@@ -6192,7 +6244,7 @@
     },
     "1. Fundamentals::0.4 Serverless & Event-Driven on the Cloud": {
       "tab": "1. Fundamentals",
-      "row": 259,
+      "row": 261,
       "title": "0.4 Serverless & Event-Driven on the Cloud",
       "backend_pillar": "RUN · MOVE",
       "note_type": "",
@@ -6218,7 +6270,7 @@
     },
     "1. Fundamentals::0.5 Infrastructure as Code & GitOps (Terraform, CloudFormation & Pulumi)": {
       "tab": "1. Fundamentals",
-      "row": 260,
+      "row": 262,
       "title": "0.5 Infrastructure as Code & GitOps (Terraform, CloudFormation & Pulumi)",
       "backend_pillar": "BUILD · RUN",
       "note_type": "",
@@ -6244,7 +6296,7 @@
     },
     "1. Fundamentals::0.6 CI/CD & Deployment Strategies on the Cloud": {
       "tab": "1. Fundamentals",
-      "row": 261,
+      "row": 263,
       "title": "0.6 CI/CD & Deployment Strategies on the Cloud",
       "backend_pillar": "BUILD · RUN",
       "note_type": "",
@@ -6270,7 +6322,7 @@
     },
     "1. Fundamentals::0.7 Reliability & Disaster Recovery on the Cloud": {
       "tab": "1. Fundamentals",
-      "row": 262,
+      "row": 264,
       "title": "0.7 Reliability & Disaster Recovery on the Cloud",
       "backend_pillar": "WATCH · RUN · REST",
       "note_type": "",
@@ -6296,7 +6348,7 @@
     },
     "1. Fundamentals::0.8 FinOps: Cloud Pricing, Cost Control & Capacity": {
       "tab": "1. Fundamentals",
-      "row": 263,
+      "row": 265,
       "title": "0.8 FinOps: Cloud Pricing, Cost Control & Capacity",
       "backend_pillar": "WATCH · RUN",
       "note_type": "",
@@ -6322,7 +6374,7 @@
     },
     "1. Fundamentals::0.9 Cloud Security Posture, Network Defense & Compliance": {
       "tab": "1. Fundamentals",
-      "row": 264,
+      "row": 266,
       "title": "0.9 Cloud Security Posture, Network Defense & Compliance",
       "backend_pillar": "DECIDE · WATCH · RUN",
       "note_type": "",
@@ -6348,7 +6400,7 @@
     },
     "1. Fundamentals::0.10 Cloud Migration, Multi-Cloud & Vendor Lock-In": {
       "tab": "1. Fundamentals",
-      "row": 265,
+      "row": 267,
       "title": "0.10 Cloud Migration, Multi-Cloud & Vendor Lock-In",
       "backend_pillar": "RUN · BUILD",
       "note_type": "",
@@ -6374,7 +6426,7 @@
     },
     "1. Fundamentals::0.5 Domain, DNS & Web Hosting": {
       "tab": "1. Fundamentals",
-      "row": 266,
+      "row": 268,
       "title": "0.5 Domain, DNS & Web Hosting",
       "backend_pillar": "MOVE · RUN",
       "note_type": "",
@@ -6400,7 +6452,7 @@
     },
     "1. Fundamentals::0.1 Docker in Practice": {
       "tab": "1. Fundamentals",
-      "row": 267,
+      "row": 269,
       "title": "0.1 Docker in Practice",
       "backend_pillar": "RUN · BUILD",
       "note_type": "",
@@ -6426,7 +6478,7 @@
     },
     "1. Fundamentals::0.2 Docker Compose & Local Multi-Service Environments": {
       "tab": "1. Fundamentals",
-      "row": 268,
+      "row": 270,
       "title": "0.2 Docker Compose & Local Multi-Service Environments",
       "backend_pillar": "RUN · BUILD",
       "note_type": "",
@@ -6452,7 +6504,7 @@
     },
     "1. Fundamentals::0.3 Kubernetes Core Objects (Pods, Deployments, Services & Ingress)": {
       "tab": "1. Fundamentals",
-      "row": 269,
+      "row": 271,
       "title": "0.3 Kubernetes Core Objects (Pods, Deployments, Services & Ingress)",
       "backend_pillar": "RUN · MOVE",
       "note_type": "",
@@ -6478,7 +6530,7 @@
     },
     "1. Fundamentals::0.4 Kubernetes Scheduling, Scaling & Self-Healing": {
       "tab": "1. Fundamentals",
-      "row": 270,
+      "row": 272,
       "title": "0.4 Kubernetes Scheduling, Scaling & Self-Healing",
       "backend_pillar": "RUN · WATCH",
       "note_type": "",
@@ -6504,7 +6556,7 @@
     },
     "1. Fundamentals::0.5 Kubernetes Networking & Storage": {
       "tab": "1. Fundamentals",
-      "row": 271,
+      "row": 273,
       "title": "0.5 Kubernetes Networking & Storage",
       "backend_pillar": "MOVE · REST · RUN",
       "note_type": "",
@@ -6530,7 +6582,7 @@
     },
     "1. Fundamentals::0.6 Kubernetes Security & Operations": {
       "tab": "1. Fundamentals",
-      "row": 272,
+      "row": 274,
       "title": "0.6 Kubernetes Security & Operations",
       "backend_pillar": "DECIDE · RUN · WATCH",
       "note_type": "",
@@ -6556,7 +6608,7 @@
     },
     "1. Fundamentals::0.7 Packaging & GitOps Tooling (Helm, Kustomize, Argo CD & Flux)": {
       "tab": "1. Fundamentals",
-      "row": 273,
+      "row": 275,
       "title": "0.7 Packaging & GitOps Tooling (Helm, Kustomize, Argo CD & Flux)",
       "backend_pillar": "BUILD · RUN",
       "note_type": "",
@@ -6582,7 +6634,7 @@
     },
     "1. Fundamentals::0.8 Orchestration Alternatives (Docker Swarm, Nomad, ECS, Fargate & Cloud Run)": {
       "tab": "1. Fundamentals",
-      "row": 274,
+      "row": 276,
       "title": "0.8 Orchestration Alternatives (Docker Swarm, Nomad, ECS, Fargate & Cloud Run)",
       "backend_pillar": "RUN",
       "note_type": "",
@@ -6608,7 +6660,7 @@
     },
     "1. Fundamentals::0.9 Service Mesh & Sidecars (Envoy, Istio & Linkerd)": {
       "tab": "1. Fundamentals",
-      "row": 275,
+      "row": 277,
       "title": "0.9 Service Mesh & Sidecars (Envoy, Istio & Linkerd)",
       "backend_pillar": "MOVE · DECIDE · RUN",
       "note_type": "",
@@ -6634,7 +6686,7 @@
     },
     "1. Fundamentals::0.10 Workflow, Batch & Job Orchestration (Argo Workflows, Airflow, Temporal & Step Functions)": {
       "tab": "1. Fundamentals",
-      "row": 276,
+      "row": 278,
       "title": "0.10 Workflow, Batch & Job Orchestration (Argo Workflows, Airflow, Temporal & Step Functions)",
       "backend_pillar": "DECIDE · RUN · MOVE",
       "note_type": "",
@@ -6660,7 +6712,7 @@
     },
     "1. Fundamentals::0.1 AWS Global Infrastructure & Account Structure": {
       "tab": "1. Fundamentals",
-      "row": 277,
+      "row": 279,
       "title": "0.1 AWS Global Infrastructure & Account Structure",
       "backend_pillar": "RUN · DECIDE",
       "note_type": "",
@@ -6686,7 +6738,7 @@
     },
     "1. Fundamentals::0.2 AWS Compute (EC2, Auto Scaling, Lambda, ECS, EKS & Fargate)": {
       "tab": "1. Fundamentals",
-      "row": 278,
+      "row": 280,
       "title": "0.2 AWS Compute (EC2, Auto Scaling, Lambda, ECS, EKS & Fargate)",
       "backend_pillar": "RUN",
       "note_type": "",
@@ -6712,7 +6764,7 @@
     },
     "1. Fundamentals::0.3 AWS Networking & Delivery (VPC, ELB, Route 53, CloudFront & API Gateway)": {
       "tab": "1. Fundamentals",
-      "row": 279,
+      "row": 281,
       "title": "0.3 AWS Networking & Delivery (VPC, ELB, Route 53, CloudFront & API Gateway)",
       "backend_pillar": "MOVE · RUN",
       "note_type": "",
@@ -6738,7 +6790,7 @@
     },
     "1. Fundamentals::0.4 AWS Storage & Databases (S3, EBS, EFS, RDS, Aurora, DynamoDB & ElastiCache)": {
       "tab": "1. Fundamentals",
-      "row": 280,
+      "row": 282,
       "title": "0.4 AWS Storage & Databases (S3, EBS, EFS, RDS, Aurora, DynamoDB & ElastiCache)",
       "backend_pillar": "REST · RUN",
       "note_type": "",
@@ -6764,7 +6816,7 @@
     },
     "1. Fundamentals::0.5 AWS Messaging & Integration (SQS, SNS, EventBridge, Kinesis & MSK)": {
       "tab": "1. Fundamentals",
-      "row": 281,
+      "row": 283,
       "title": "0.5 AWS Messaging & Integration (SQS, SNS, EventBridge, Kinesis & MSK)",
       "backend_pillar": "MOVE · REST · RUN",
       "note_type": "",
@@ -6790,7 +6842,7 @@
     },
     "1. Fundamentals::0.6 AWS Security & Identity (IAM, KMS, Secrets Manager, Cognito, WAF & Shield)": {
       "tab": "1. Fundamentals",
-      "row": 282,
+      "row": 284,
       "title": "0.6 AWS Security & Identity (IAM, KMS, Secrets Manager, Cognito, WAF & Shield)",
       "backend_pillar": "DECIDE · RUN",
       "note_type": "",
@@ -6816,7 +6868,7 @@
     },
     "1. Fundamentals::0.7 AWS Operations & Observability (CloudWatch, X-Ray, CloudTrail & Systems Manager)": {
       "tab": "1. Fundamentals",
-      "row": 283,
+      "row": 285,
       "title": "0.7 AWS Operations & Observability (CloudWatch, X-Ray, CloudTrail & Systems Manager)",
       "backend_pillar": "WATCH · RUN",
       "note_type": "",
@@ -6842,7 +6894,7 @@
     },
     "1. Fundamentals::0.8 AWS Cost, Well-Architected Framework & Reference Architectures": {
       "tab": "1. Fundamentals",
-      "row": 284,
+      "row": 286,
       "title": "0.8 AWS Cost, Well-Architected Framework & Reference Architectures",
       "backend_pillar": "WATCH · BUILD · RUN",
       "note_type": "",
@@ -6868,7 +6920,7 @@
     },
     "1. Fundamentals::0.9 AWS vs. GCP vs. Azure Service Map": {
       "tab": "1. Fundamentals",
-      "row": 285,
+      "row": 287,
       "title": "0.9 AWS vs. GCP vs. Azure Service Map",
       "backend_pillar": "RUN · BUILD",
       "note_type": "",
