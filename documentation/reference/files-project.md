@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-201 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+202 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -243,6 +243,12 @@ Guides about the project.
 | File | Purpose | Use case |
 |---|---|---|
 | `handoff_contract.md` | Note: Handoff contract | Read for this topic |
+
+## `presentations/agentic-ai-0-1-intro/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `index.html` | Web page: Index | Viewable page |
 
 ## `presentations/science-of-backend/`
 
