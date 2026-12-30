@@ -1,12 +1,21 @@
 [
   {
+    "date": "30/12/2026 04:01 PM",
+    "track": "Doc + Slide",
+    "hash": "DOC-5a88cd9c / SLD-02d45114",
+    "rule": "Auto-Detected Standard Drift",
+    "summary": "Watcher detected modified standard file(s): Universal Rules (R152), Universal Rules (R152). Older Synced rows flipped to Needs Update.",
+    "files": "Universal Rules (R152), Universal Rules (R152)",
+    "status": "Active"
+  },
+  {
     "date": "30/12/2026 10:25 AM",
     "track": "Doc + Slide",
     "hash": "DOC-307116e0 / SLD-89111f67",
     "rule": "Auto-Detected Standard Drift",
     "summary": "Watcher detected modified standard file(s): Universal Rules (R152), Universal Rules (R152). Older Synced rows flipped to Needs Update.",
     "files": "Universal Rules (R152), Universal Rules (R152)",
-    "status": "Active"
+    "status": "Previous"
   },
   {
     "date": "30/12/2026 10:24 AM",
