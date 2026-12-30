@@ -480,10 +480,10 @@
   <div class="crumbs" id="crumbs"></div>
   <div style="display:flex;gap:6px;">
     <button class="tb-btn" onclick="goBack()">← Zoom Out</button>
-    <button class="tb-btn" onclick="go('blueprint')">📋 Foundation</button>
-    <button class="tb-btn" onclick="go('story')">⚡ Trigger Story</button>
-    <button class="tb-btn" onclick="go('osi')">🧱 OSI Model</button>
-    <button class="tb-btn" onclick="go('home')">◫ Skeleton</button>
+    <button class="tb-btn" onclick="go('blueprint')">1. Blueprint</button>
+    <button class="tb-btn" onclick="go('home')">2. Skeleton</button>
+    <button class="tb-btn" onclick="go('osi')">3. OSI Model</button>
+    <button class="tb-btn" onclick="go('story')">4. Story</button>
     <button class="tb-btn" onclick="toggleFS()">⛶ Full (F)</button>
   </div>
 </div>
@@ -493,7 +493,7 @@
 </div>
 
 <div class="bottombar">
-  <div id="bottomHint">Start at <b>Trigger → Reply Story</b> → pick <b>any of 8 triggers</b> (User Tap · External Server · DB Event · Clock) and step through <b>1–6</b>!</div>
+  <div id="bottomHint">Flow: <b>1. Foundation Blueprint</b> → <b>2. Skeleton</b> → <b>3. OSI Model</b> → <b>4. Interactive Story</b> (click any layer, box, or row to explore!)</div>
   <div style="color:#6ee7b7;font-weight:700;">Progressive Zoom · Zero Static Images</div>
 </div>
 
@@ -839,12 +839,11 @@ function viewBlueprint() {
   return `
     <div class="v-head">
       <div>
-        <div class="v-kicker">0. Exhaustive Overview · Contract vs. API · 8 Comm. Patterns · 12 Execution Patterns</div>
+        <div class="v-kicker">Foundation Blueprint · Page 1 of 3 · Contract vs. API · Protocols · Patterns</div>
         <div class="v-title">Foundation Blueprint</div>
       </div>
       <div style="display:flex;gap:6px;flex-shrink:0;">
-        <button class="tb-btn" style="background:#1d4ed8;" onclick="go('story')">▶ Start Interactive Story →</button>
-        <button class="tb-btn" style="background:#0f172a;" onclick="go('home')">◫ Skeleton</button>
+        <button class="tb-btn" style="background:#1d4ed8;" onclick="go('home')">Next: Skeleton (Page 2) →</button>
       </div>
     </div>
     <div class="v-rule" style="margin:8px 0 9px;"></div>
@@ -1099,10 +1098,10 @@ function viewStory() {
   return `
     <div class="v-head">
       <div>
-        <div class="v-kicker">Scene 0 · Active Scenario: ${sp.trigger} — ${selectedPat}. ${sp.name}</div>
+        <div class="v-kicker">Page 4 · Interactive Story · Active Scenario: ${sp.trigger} — ${selectedPat}. ${sp.name}</div>
         <div class="v-title">From Trigger to Reply — Exact System Design Sequence</div>
       </div>
-      <button class="tb-btn" style="background:#0f172a;flex-shrink:0;" onclick="go('home')">◫ Skip to Full Skeleton →</button>
+      <button class="tb-btn" style="background:#0f172a;flex-shrink:0;" onclick="go('osi')">← Back to OSI (Page 3)</button>
     </div>
     <div class="v-rule"></div>
     <div class="story-layout">
@@ -1163,7 +1162,11 @@ function advanceStory() { if (storyStep < STORY.length - 1) { storyStep++; rende
 function viewHome() {
   return `
     <div class="v-head">
-      <div><div class="v-kicker">Level 0 · Start Solid Day 1 Core — Plug In Dashed Boxes Only When an "If:" Trigger Breaks</div><div class="v-title">System Design Skeleton — When Each Component Is Needed</div></div>
+      <div><div class="v-kicker">Foundation Blueprint · Page 2 of 3 · Start Solid Day 1 Core — Plug In Only When an "If:" Trigger Breaks</div><div class="v-title">System Design Skeleton — When Each Component Is Needed</div></div>
+      <div style="display:flex;gap:6px;flex-shrink:0;">
+        <button class="tb-btn" style="background:#0f172a;" onclick="go('blueprint')">← Page 1</button>
+        <button class="tb-btn" style="background:#1d4ed8;" onclick="go('osi')">Next: OSI Model (Page 3) →</button>
+      </div>
     </div>
     <div class="v-rule"></div>
     <div class="v-body" style="gap:0;">
@@ -1281,12 +1284,14 @@ function viewOSI() {
   return `
     <div class="v-head">
       <div>
-        <div class="v-kicker">Level 1 · Every OSI Layer Has Its Own Real Protocols — Click ANY Layer (L7–L1)!</div>
+        <div class="v-kicker">Foundation Blueprint · Page 3 of 3 · Every OSI Layer Has Its Own Real Protocols — Click ANY Layer!</div>
         <div class="v-title">The 7-Layer OSI Model — Exact Layer Ownership</div>
       </div>
       <div style="display:flex;gap:6px;flex-shrink:0;">
+        <button class="tb-btn" style="background:#0f172a;" onclick="go('home')">← Page 2</button>
         <button class="tb-btn" style="background:#1d4ed8;" onclick="go('patterns')">All 8 Communication Patterns →</button>
         <button class="tb-btn" style="background:#b45309;" onclick="go('exec')">⚙ All 12 Execution Patterns →</button>
+        <button class="tb-btn" style="background:#0f766e;" onclick="go('story')">Next: Story →</button>
       </div>
     </div>
     <div class="v-rule"></div>
