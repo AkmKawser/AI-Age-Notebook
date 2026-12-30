@@ -4,6 +4,28 @@
 
 A personal study notebook for **System Design**, **Artificial Intelligence** and **Coding**. Notes are grounded in sources, verified by an independent Rules & Clarity Auditor, published safely by a dedicated Cloud Publisher, and explained mainly with 4K graphical diagrams and Zero-GIF animated slide decks.
 
+## PDF Book Architecture (Extract Once, Reuse Forever — Zero Git Bloat)
+
+```mermaid
+flowchart LR
+    DRIVE[("Google Drive<br/>Raw PDFs Only<br/>(Never in GitHub)")] -->|"1. Download temp<br/>(delete right after)"| EXT["extract_source_text.py<br/>+ extract_md_visuals.py"]
+    EXT -->|"2. Save ONCE"| CACHE[("~/.ai-age-notebook/sources/<br/>Cached text + outline.md<br/>+ manifest.json (outside Git)")]
+    EXT -->|"3. Archive figures"| ASSETS[("Google Drive<br/>Note/Assets/Images/<br/>(Rule 154)")]
+    CACHE -->|"4. Millisecond BM25 search"| SEARCH["search_sources.py<br/>(SQLite FTS5)"]
+    SEARCH -->|"5. Exact passages + pages"| NOTE["9-Section Note<br/>+ Interactive HTML Deck"]
+    DRIVE -.->|"Catalog & citations"| SHEET[("Master Sheet<br/>Source Links + _NoteSourcesDB")]
+```
+
+| Layer | Where It Lives | Reusable? | In GitHub? | Why |
+|---|---|---|---|---|
+| **Raw PDF Books** | Google Drive (e.g., `3.AGENTIC AI/.BOOKS`) | Yes (canonical copy) | **No** | Public repo + huge copyrighted files |
+| **Temp Download** | `scratch/tmp_*` (deleted immediately after extract) | Deleted right after | **No** | Prevents duplicate GBs on local disk |
+| **Text & TOC Cache** | `~/.ai-age-notebook/sources/` (`outline.md`, `.txt`, `manifest.json`) | **Yes — never re-extracted unless changed** | **No** | Instant future search with **SQLite FTS5 (BM25)** |
+| **Extracted Book Figures** | Drive `<Note>/Assets/Images/` (Rule 154) | **Yes — permanent archive** | **No** | Keeps original visual history forever |
+| **Book Registry & Citations** | Master Sheet (`Source Links` + `_NoteSourcesDB`) | **Yes — live index** | Metadata only | Verified main title, inside-book author (Rule 162), Drive link & coverage `%` |
+
+**Efficiency rule:** When a new topic needs a book that's already cached, we **never re-download or re-extract the PDF** — `search_sources.py` pulls only the exact matching pages (`~250-word` passages, BM25-ranked) in milliseconds.
+
 ## Multi-Agent Pipeline (`multi_agent/`)
 
 ![AI-Age Notebook — 6-Agent Multi-Agent Architecture](architecture/architecture%20image/multi_agent_architecture.png)
