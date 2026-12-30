@@ -58,6 +58,33 @@ When a Master Index is created for a subject, all of this happens in the same tu
 5. Put the doc's id in `index_doc_id` in `engine/subjects/<subject>.json`, and its local `.docx` path in `index_file`.
 6. Save the local `.docx` copy under `topics/<subject>/`.
 
+## The 3-Part Source Architecture (Master Outline Google Sheets)
+
+Every standardized Master Outline Google Sheet separates **source storage**, **note citations**, and **live display** into three connected pieces. **Nothing is duplicated** — each piece has one distinct job:
+
+| # | Component | Analogy | Objective | Stores Data? | One Row / Cell Is |
+|---|---|---|---|---|---|
+| 1 | **`Source Links` tab** | Library master shelf | Catalog *every* book, course, random PDF, or URL you own — even before any note uses it — so you never have to search for or re-share a source twice. | **Yes** | One owned source |
+| 2 | **`_NoteSourcesDB` tab** | Citation index database | Backend lookup table mapping each written note to the exact source(s), chapter/section, clickable link, and `Coverage %` (Rule 142) it actually used. Key format: `<Note Title>\|<Ref #>`. | **Yes** | One `(Note, Ref #)` citation |
+| 3 | **Teal Source Switcher** (`O:V` or `N:U` on Outline tabs) | Frontend viewer / dropdown | Live display inside the outline tab. Pick `1, 2, 3…` in `Ref # ▼` to inspect one cited source at a time on that note's row without adding dozens of columns. | **No** *(formulas only: `INDEX/MATCH` reading `_NoteSourcesDB`)* | Formula pulling 1 row from `_NoteSourcesDB` |
+
+### Step-by-Step Source Workflow
+
+1. **Register the raw source** in **`Source Links`** (for `3. Artificial Intelligence`, all books in `3.AGENTIC AI/.BOOKS` are registered here per `rules/rules-artificial_intelligence.md`; random files in `Ingestion/Random/` are uploaded to `<Category>/Random Sources/` on Drive per Rule 160).
+2. **Write the note** from the matched source(s) (extract text via `engine/scripts/extract_source_text.py`, search via `search_sources.py`, add yellow `[Source: ...]` tags per Rule 141, target 95–100% concept capture per Rule 142).
+3. **Log each citation** as a row in **`_NoteSourcesDB`** (`<Note Title>|<Ref #>`, source name, type, clickable URL, chapter/section, coverage %).
+4. **View it live** in the Outline tab's **Teal Source Switcher** — switching `Ref # ▼` automatically updates `Source Name`, `Source Type`, `Source URL`, `Section / Chapter`, `Coverage %`, `What Was Used`, and `Course %` from `_NoteSourcesDB`.
+
+### Live Sheet Status Across All Projects
+
+| Project | Google Sheet | `Source Links` | `_NoteSourcesDB` | Teal Source Switcher |
+|---|---|---|---|---|
+| **2. Development (System Design)** | `System Design — Master Outline & Document Directory` (`1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`) | ✅ Present | ✅ Present (active) | ✅ Wired on `1. Fundamentals`, `2. HLD`, `4. Projects` (`O:V`) |
+| **3. Artificial Intelligence** | `Artificial Intelligence — Master Outline & Document Directory` (`1uT0dggweXPYVQ0SkoLJtqhGOrgRGnbVx7dJYEOVa6YM`) | ✅ Present *(ready to populate from `3.AGENTIC AI/.BOOKS`)* | ✅ Present *(empty until notes written)* | ✅ Headers present on `1. Core Outline` (`N:U`) |
+| **1. Coding** | `Coding Index` (`1drcxwTwpe2IF1ylpRRL7zMqYxYcbZ4j2noWoiGbZPCQ`) | ❌ Missing | ❌ Missing | ❌ Missing |
+
+*(Note: **Database** is a topic section inside `2. Development` → `1. Fundamentals`, not a separate Master Outline spreadsheet.)*
+
 ## Where each subject stands
 
 | Subject | Master Index | Third tab |
