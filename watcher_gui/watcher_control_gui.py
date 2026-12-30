@@ -391,17 +391,17 @@ class WatcherControlApp:
         left = tk.Frame(hdr, bg="#0F172A")
         left.pack(side="left", fill="x", expand=True)
         tk.Label(left, text="AI-Age-Notebook  ·  Watcher Mission Control", font=("Segoe UI", 17, "bold"), fg="#FFFFFF", bg="#0F172A").pack(anchor="w")
-        tk.Label(left, text="Full telemetry, live unsynced-file detector, per-watcher status bars & 1-click manual force controls", font=("Segoe UI", 9.5), fg="#94A3B8", bg="#0F172A").pack(anchor="w", pady=(2, 0))
+        tk.Label(left, text="Full telemetry, live unsynced-file detector, per-watcher status bars & 1-click manual force controls", font=("Segoe UI", 10), fg="#94A3B8", bg="#0F172A").pack(anchor="w", pady=(2, 0))
 
         badges = tk.Frame(hdr, bg="#0F172A")
         badges.pack(side="right")
 
         self.git_badge_var = tk.StringVar(value="Git: Checking…")
-        self.git_badge = tk.Label(badges, textvariable=self.git_badge_var, font=("Segoe UI", 9.5, "bold"), fg="#0F172A", bg="#E2E8F0", padx=12, pady=6)
+        self.git_badge = tk.Label(badges, textvariable=self.git_badge_var, font=("Segoe UI", 10, "bold"), fg="#0F172A", bg="#E2E8F0", padx=12, pady=6)
         self.git_badge.pack(side="left", padx=(0, 8))
 
         self.run_badge_var = tk.StringVar(value="Watchers: …")
-        self.run_badge = tk.Label(badges, textvariable=self.run_badge_var, font=("Segoe UI", 9.5, "bold"), fg="#0F172A", bg="#E2E8F0", padx=12, pady=6)
+        self.run_badge = tk.Label(badges, textvariable=self.run_badge_var, font=("Segoe UI", 10, "bold"), fg="#0F172A", bg="#E2E8F0", padx=12, pady=6)
         self.run_badge.pack(side="left")
 
     def _build_toolbar(self) -> None:
@@ -447,7 +447,8 @@ class WatcherControlApp:
 
         def _on_wheel(event):
             canvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
-        canvas.bind_all("<MouseWheel>", _on_wheel)
+        left_wrap.bind("<Enter>", lambda e: canvas.bind_all("<MouseWheel>", _on_wheel))
+        left_wrap.bind("<Leave>", lambda e: canvas.unbind_all("<MouseWheel>"))
 
         self.row_widgets: dict[str, dict[str, tk.Widget]] = {}
         for w in WATCHERS:
@@ -465,28 +466,28 @@ class WatcherControlApp:
             title_box.pack(side="left", fill="x", expand=True, padx=(4, 8))
             tline = tk.Frame(title_box, bg="#FFFFFF")
             tline.pack(anchor="w", fill="x")
-            tk.Label(tline, text=w["title"], font=("Segoe UI", 10.5, "bold"), fg="#0F172A", bg="#FFFFFF").pack(side="left")
-            tk.Label(tline, text=f"  ({script})", font=("Consolas", 8.5), fg="#64748B", bg="#FFFFFF").pack(side="left")
-            tk.Label(title_box, text=w["desc"], font=("Segoe UI", 8.8), fg="#475569", bg="#FFFFFF", anchor="w").pack(anchor="w", pady=(1, 0))
+            tk.Label(tline, text=w["title"], font=("Segoe UI", 11, "bold"), fg="#0F172A", bg="#FFFFFF").pack(side="left")
+            tk.Label(tline, text=f"  ({script})", font=("Consolas", 9), fg="#64748B", bg="#FFFFFF").pack(side="left")
+            tk.Label(title_box, text=w["desc"], font=("Segoe UI", 9), fg="#475569", bg="#FFFFFF", anchor="w").pack(anchor="w", pady=(1, 0))
 
-            pid_lbl = tk.Label(top, text="Stopped", font=("Consolas", 8.5, "bold"), fg="#64748B", bg="#F1F5F9", padx=8, pady=3)
+            pid_lbl = tk.Label(top, text="Stopped", font=("Consolas", 9, "bold"), fg="#64748B", bg="#F1F5F9", padx=8, pady=3)
             pid_lbl.pack(side="left", padx=(0, 8))
 
             # Per-watcher manual control buttons
             btns = tk.Frame(top, bg="#FFFFFF")
             btns.pack(side="right")
-            toggle_btn = self._btn(btns, "▶ Start", "#10B981", lambda cfg=w: self.toggle_one(cfg), px=9, py=4, font_sz=8.5, width=7)
+            toggle_btn = self._btn(btns, "▶ Start", "#10B981", lambda cfg=w: self.toggle_one(cfg), px=9, py=4, font_sz=9, width=7)
             toggle_btn.pack(side="left", padx=2)
-            self._btn(btns, "↻", "#475569", lambda cfg=w: self.restart_one(cfg), px=7, py=4, font_sz=8.5).pack(side="left", padx=2)
-            self._btn(btns, "⚡ Run Once", "#2563EB", lambda cfg=w: self.force_run_one(cfg), px=8, py=4, font_sz=8.5).pack(side="left", padx=2)
-            self._btn(btns, "📄 Log", "#64748B", lambda cfg=w: self.inspect_watcher_log(cfg), px=7, py=4, font_sz=8.5).pack(side="left", padx=2)
+            self._btn(btns, "↻", "#475569", lambda cfg=w: self.restart_one(cfg), px=7, py=4, font_sz=9).pack(side="left", padx=2)
+            self._btn(btns, "⚡ Run Once", "#2563EB", lambda cfg=w: self.force_run_one(cfg), px=8, py=4, font_sz=9).pack(side="left", padx=2)
+            self._btn(btns, "📄 Log", "#64748B", lambda cfg=w: self.inspect_watcher_log(cfg), px=7, py=4, font_sz=9).pack(side="left", padx=2)
 
             # Dedicated per-watcher status bar
             sb = tk.Frame(card, bg="#F1F5F9")
             sb.pack(fill="x", pady=(8, 0), padx=(28, 0))
             accent = tk.Frame(sb, bg="#94A3B8", width=5)
             accent.pack(side="left", fill="y")
-            sb_lbl = tk.Label(sb, text="Checking latest activity…", font=("Consolas", 8.5), fg="#475569", bg="#F1F5F9", anchor="w", padx=9, pady=5)
+            sb_lbl = tk.Label(sb, text="Checking latest activity…", font=("Consolas", 9), fg="#475569", bg="#F1F5F9", anchor="w", padx=9, pady=5)
             sb_lbl.pack(side="left", fill="x", expand=True)
 
             self.row_widgets[script] = {
@@ -502,16 +503,16 @@ class WatcherControlApp:
         tk.Label(ptop, text="📚", font=("Segoe UI", 12), bg="#FFFFFF", width=2).pack(side="left")
         pinfo = tk.Frame(ptop, bg="#FFFFFF")
         pinfo.pack(side="left", fill="x", expand=True, padx=(4, 8))
-        tk.Label(pinfo, text="PDF Book Library Watcher  (watch_pdf_library.py · Rule 162)", font=("Segoe UI", 10.5, "bold"), fg="#0F172A", bg="#FFFFFF").pack(anchor="w")
-        tk.Label(pinfo, text="Tracks ADDED, RENAMED, MOVED, MODIFIED & DELETED PDFs in shared Drive book folders (PDF-only).", font=("Segoe UI", 8.8), fg="#475569", bg="#FFFFFF").pack(anchor="w")
-        self._btn(ptop, "⚡ Scan Drive PDFs", "#B45309", self.force_pdf_scan, px=10, py=5, font_sz=8.5).pack(side="right", padx=2)
-        self._btn(ptop, "📄 Report", "#64748B", lambda: self.show_file_in_console(STATE_DIR / "pdf_library_status.md", "PDF Library Report"), px=8, py=5, font_sz=8.5).pack(side="right", padx=2)
+        tk.Label(pinfo, text="PDF Book Library Watcher  (watch_pdf_library.py · Rule 162)", font=("Segoe UI", 11, "bold"), fg="#0F172A", bg="#FFFFFF").pack(anchor="w")
+        tk.Label(pinfo, text="Tracks ADDED, RENAMED, MOVED, MODIFIED & DELETED PDFs in shared Drive book folders (PDF-only).", font=("Segoe UI", 9), fg="#475569", bg="#FFFFFF").pack(anchor="w")
+        self._btn(ptop, "⚡ Scan Drive PDFs", "#B45309", self.force_pdf_scan, px=10, py=5, font_sz=9).pack(side="right", padx=2)
+        self._btn(ptop, "📄 Report", "#64748B", lambda: self.show_file_in_console(STATE_DIR / "pdf_library_status.md", "PDF Library Report"), px=8, py=5, font_sz=9).pack(side="right", padx=2)
 
         self.pdf_sb = tk.Frame(pdf_card, bg="#ECFDF5")
         self.pdf_sb.pack(fill="x", pady=(8, 0), padx=(28, 0))
         self.pdf_accent = tk.Frame(self.pdf_sb, bg="#059669", width=5)
         self.pdf_accent.pack(side="left", fill="y")
-        self.pdf_lbl = tk.Label(self.pdf_sb, text="Checking PDF snapshot…", font=("Consolas", 8.5), fg="#065F46", bg="#ECFDF5", anchor="w", padx=9, pady=5)
+        self.pdf_lbl = tk.Label(self.pdf_sb, text="Checking PDF snapshot…", font=("Consolas", 9), fg="#065F46", bg="#ECFDF5", anchor="w", padx=9, pady=5)
         self.pdf_lbl.pack(side="left", fill="x", expand=True)
 
         # ── RIGHT PANE: 3-Tab Telemetry & Manual Override Inspector ────────
@@ -529,14 +530,14 @@ class WatcherControlApp:
         gbar.pack(fill="x", pady=(0, 8))
         self.git_summary_var = tk.StringVar(value="Checking repository…")
         tk.Label(gbar, textvariable=self.git_summary_var, font=("Segoe UI", 10, "bold"), fg="#0F172A", bg="#FFFFFF").pack(side="left")
-        self._btn(gbar, "⚡ Force Commit & Push", "#1D4ED8", self.force_git_sync, px=10, py=4, font_sz=8.5).pack(side="right")
+        self._btn(gbar, "⚡ Force Commit & Push", "#1D4ED8", self.force_git_sync, px=10, py=4, font_sz=9).pack(side="right")
 
         tk.Label(t_git, text="Modified / Untracked / Unsynced Files (git status --porcelain):", font=("Segoe UI", 9, "bold"), fg="#334155", bg="#FFFFFF").pack(anchor="w")
         self.git_dirty_box = tk.Text(t_git, height=13, font=("Consolas", 9), bg="#0B1220", fg="#FDE68A", insertbackground="#FFFFFF", relief="flat", padx=10, pady=8, wrap="none")
         self.git_dirty_box.pack(fill="both", expand=True, pady=(4, 10))
 
         tk.Label(t_git, text="Latest 10 Commits on Repo:", font=("Segoe UI", 9, "bold"), fg="#334155", bg="#FFFFFF").pack(anchor="w")
-        self.git_log_box = tk.Text(t_git, height=12, font=("Consolas", 8.8), bg="#F8FAFC", fg="#0F172A", relief="solid", bd=1, padx=8, pady=6, wrap="none")
+        self.git_log_box = tk.Text(t_git, height=12, font=("Consolas", 9), bg="#F8FAFC", fg="#0F172A", relief="solid", bd=1, padx=8, pady=6, wrap="none")
         self.git_log_box.pack(fill="both", expand=True, pady=(4, 0))
 
         # Tab 2: Live Command Console & Log Viewer
@@ -561,7 +562,7 @@ class WatcherControlApp:
         t_feed = tk.Frame(self.nb, bg="#FFFFFF", padx=10, pady=10)
         self.nb.add(t_feed, text="⚡ Live Activity Feed")
         tk.Label(t_feed, text="Last 40 Repository Events (.agents_live/events.jsonl — newest at top):", font=("Segoe UI", 9, "bold"), fg="#334155", bg="#FFFFFF").pack(anchor="w", pady=(0, 6))
-        self.feed_box = tk.Text(t_feed, font=("Consolas", 8.8), bg="#0F172A", fg="#A7F3D0", relief="flat", padx=10, pady=8, wrap="word")
+        self.feed_box = tk.Text(t_feed, font=("Consolas", 9), bg="#0F172A", fg="#A7F3D0", relief="flat", padx=10, pady=8, wrap="word")
         fsb = ttk.Scrollbar(t_feed, orient="vertical", command=self.feed_box.yview)
         self.feed_box.configure(yscrollcommand=fsb.set)
         self.feed_box.pack(side="left", fill="both", expand=True)
@@ -570,10 +571,10 @@ class WatcherControlApp:
     def _build_footer(self) -> None:
         ftr = tk.Frame(self.root, bg="#0F172A", padx=18, pady=7)
         ftr.pack(fill="x")
-        tk.Label(ftr, text=f"Repo: {REPO_ROOT}", font=("Segoe UI", 8.5), fg="#CBD5E1", bg="#0F172A").pack(side="left")
+        tk.Label(ftr, text=f"Repo: {REPO_ROOT}", font=("Segoe UI", 9), fg="#CBD5E1", bg="#0F172A").pack(side="left")
         self._btn(ftr, "📂 Open Repo Folder", "#1E293B", lambda: os.startfile(str(REPO_ROOT)), px=10, py=3, font_sz=8).pack(side="right", padx=(8, 0))
         self.clock_var = tk.StringVar(value="Last refresh: —")
-        tk.Label(ftr, textvariable=self.clock_var, font=("Consolas", 8.5), fg="#7DD3FC", bg="#0F172A").pack(side="right")
+        tk.Label(ftr, textvariable=self.clock_var, font=("Consolas", 9), fg="#7DD3FC", bg="#0F172A").pack(side="right")
 
     # ── Console & Inspector Helpers ────────────────────────────────────────
     def _log_console(self, text: str) -> None:
