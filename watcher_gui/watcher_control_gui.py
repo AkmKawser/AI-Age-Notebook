@@ -167,120 +167,110 @@ WATCHER_JOBS: list[dict] = [
     {
         "title": PDF_WATCHER_TITLE,
         "script": PDF_WATCHER_SCRIPT,
-        "scan_job": "Scans kawserrabbi3@gmail.com → 3.AGENTIC AI/.BOOKS every 5 min (PDF-only, Drive createdTime order).",
-        "action_job": "Adds every newly detected PDF (verified Title, Author, Folder & Drive link) into AI Master Sheet 'Source Links' (Rule 162).",
-        "auto_solve": "Detects ADDED, RENAMED, MOVED, MODIFIED & DELETED PDFs every 5 min; records Drive createdTime order & Prev → Now counts.",
-        "needs_ai": "Reading inside title/copyright pages of newly added PDFs to extract verified Main Title, Author & Category before appending to Source Links (Rule 162).",
         "tasks": [
-            "1. Poll shared Drive PDF folders every 5 min (PDF-only, keyed by immutable Drive ID).",
-            "2. Detect ADDED, RENAMED, MOVED, MODIFIED & DELETED PDFs with exact Drive upload time (createdTime).",
-            "3. Record Prev → Now counts & new book details into pdf_library_snapshot.json & pdf_library_status.md.",
-            "4. Verify every newly detected PDF is added to AI Master Sheet 'Source Links' (turns ✅ Job badge GREEN).",
+            "1. [Script Auto] Poll kawserrabbi3@gmail.com → 3.AGENTIC AI/.BOOKS every 5 minutes (PDF-only, keyed by immutable Drive File ID).",
+            "2. [Script Auto] Recursively scan all subfolders while skipping non-PDF files and companion code folders.",
+            "3. [Script Auto] Detect ADDED, RENAMED, MOVED, MODIFIED, and DELETED PDFs using exact Google Drive upload time (createdTime).",
+            "4. [Script Auto] Record Prev → Now counts (+New, -Deleted, Renamed) into engine/state/pdf_library_snapshot.json and pdf_library_status.md.",
+            "5. [Script Auto] Append every PDF change event into engine/state/pdf_library_events.jsonl and .agents_live/events.jsonl.",
+            "6. [Script Auto] Never auto-delete, rename, or restore any Google Drive PDF (Rule 135 safety lock).",
+            "7. [Needs AI] Read inside title/copyright pages of newly added PDFs to extract verified Main Title, Author, Publisher & Pages (Rule 162).",
+            "8. [Needs AI] Append verified new books to the AI Master Sheet 'Source Links' tab in exact Drive upload order (turns ✅ Job badge GREEN).",
         ],
     },
     {
         "title": "GitHub Auto-Push",
         "script": "watch_github_autopush.py",
-        "scan_job": "Watches local repo working tree & git status for modified/added files (excluding .gitignore).",
-        "action_job": "Auto-commits, pulls/rebases with origin/main, and pushes so 0 dirty files & 0 unpushed commits remain.",
-        "auto_solve": "Auto-commits settled edits, pulls with --rebase --autostash, and pushes to origin/main ($0 AI cost, 24/7).",
-        "needs_ai": "Resolving a real Git merge conflict when two agents edit the exact same lines simultaneously.",
         "tasks": [
-            "1. Detect settled file changes in the repository.",
-            "2. Auto-commit tracked & non-ignored files (never touches Ingestion/Random/ or .agents_live/).",
-            "3. Rebase onto origin/main and push cleanly (turns ✅ Job badge GREEN when 0 dirty & ↑0 ↓0).",
+            "1. [Script Auto] Continuously monitor the local repository working tree for added, modified, or deleted files.",
+            "2. [Script Auto] Wait until edits settle so half-written files are never committed mid-edit.",
+            "3. [Script Auto] Strictly respect .gitignore (never stage or push Ingestion/Random/ or .agents_live/).",
+            "4. [Script Auto] Auto-stage and auto-commit all tracked/non-ignored changes with descriptive commit messages.",
+            "5. [Script Auto] Pull remote changes from origin/main every 60 seconds using git pull --rebase --autostash.",
+            "6. [Script Auto] Push committed changes to origin/main cleanly so 0 dirty files and ↑0 ↓0 remain (turns ✅ Job badge GREEN).",
+            "7. [Needs AI] Resolve real Git merge conflicts if two agents edit the exact same lines simultaneously.",
         ],
     },
     {
         "title": "Universal Rules & Chat Sync",
         "script": "watch_universal_rules.py",
-        "scan_job": "Watches rules/universal_rules.md, rules/rules-*.md, and chat/chatLog.md.",
-        "action_job": "Commits and pushes rule/chat updates cleanly with zero pull conflicts so all agents share one truth.",
-        "auto_solve": "Auto-commits, rebases, pulls, and pushes rule/chat edits + logs clean recovery automatically.",
-        "needs_ai": "Resolving conflicting rule edits if two agents modify the same rule number at the same time.",
         "tasks": [
-            "1. Monitor universal_rules.md, subject rules, and chat/chatLog.md.",
-            "2. Pull/rebase remote rule edits and push local updates immediately.",
-            "3. Turns ✅ Job badge GREEN when 0 dirty rule/chat files & latest pull/push succeeded.",
+            "1. [Script Auto] Monitor rules/universal_rules.md, rules/rules-system_design.md, rules/rules-artificial_intelligence.md, and chat/chatLog.md.",
+            "2. [Script Auto] Wait 10 quiet seconds after any edit before syncing.",
+            "3. [Script Auto] Stage and commit ONLY the rules and chat log files (never touches unrelated files).",
+            "4. [Script Auto] Pull/rebase remote rule & chat updates from origin/main every 5 minutes.",
+            "5. [Script Auto] Push rule & chat commits to origin/main and log clean recovery into universal_rules_watcher.log (turns ✅ Job badge GREEN).",
+            "6. [Needs AI] Resolve conflicting edits if two agents modify the exact same rule number at the same time.",
         ],
     },
     {
         "title": "Standards & Sheet <-> Drive Sync",
         "script": "watch_sheet_standards.py",
-        "scan_job": "Scans Doc/Slide standard SHA8 fingerprints & Master Sheet <-> Drive links every 60s.",
-        "action_job": "Verifies live Sheet read (Sheet Live Read = YES), flags Needs Update notes, and logs deletion approval alerts safely.",
-        "auto_solve": "Computes Doc/Slide SHA8 hashes, updates standards ledgers, recounts Sheet banners & rebuilds _SearchIndex.",
-        "needs_ai": "1) Deletion approvals (Rule 135 forbids auto-deleting/restoring Drive or Sheet items); 2) Live OAuth Sheet scan if background pythonw lacks Antigravity token; 3) Upgrading Needs Update notes.",
         "tasks": [
-            "1. Track Doc & Slide gold-standard SHA256/SHA8 hashes in note_standards_ledger.json.",
-            "2. Perform live Master Sheet read & safe _SearchIndex / banner recount auto-sync.",
-            "3. Detect Sheet <-> Drive deletions without auto-deleting (Rule 135) and alert user.",
-            "4. Turns ✅ Job badge GREEN when Sheet Live Read = YES and 0 unresolved alerts remain.",
+            "1. [Script Auto] Compute SHA256/SHA8 fingerprints for all Doc & Slide gold-standard files every 60 seconds.",
+            "2. [Script Auto] Update engine/state/note_standards_ledger.json and documentation/standards-sync-status.md.",
+            "3. [Script Auto] Export the live System Design Master Sheet (.xlsx) and flag any older notes as Needs Update.",
+            "4. [Script Auto] Rebuild _SearchIndex whenever topics are added, renamed, or removed.",
+            "5. [Script Auto] Recount section banner labels (▸ ... · N topics) whenever row counts drift.",
+            "6. [Script Auto] Log non-deletion metadata changes (Note Type, Status, Standards Sync) into engine/state/sheet_memory.md.",
+            "7. [Script Auto] Detect Sheet ↔ Drive deletions without ever auto-deleting or auto-restoring (Rule 135), writing alerts to sheet_drive_sync_alerts.md.",
+            "8. [Needs AI] Run authenticated live OAuth Sheet scan if background pythonw lacks Antigravity credentials (turns Sheet Live Read = YES).",
+            "9. [Needs AI] Review and resolve Sheet ↔ Drive deletion approval alerts with the user (Rule 135 & Rule 136 .trash quarantine).",
+            "10. [Needs AI] Upgrade any notes/decks flagged Needs Update to match the current active standard.",
         ],
     },
     {
         "title": "Multi-Agent Live Activity",
         "script": "watch_agent_activity.py",
-        "scan_job": "Watches repository file system & git commits across Claude Code and Antigravity.",
-        "action_job": "Appends every change/commit to .agents_live/events.jsonl & FEED.md for real-time agent coordination.",
-        "auto_solve": "100% automated by script — logs all file edits, commits & agent messages continuously.",
-        "needs_ai": "None (pure background telemetry daemon).",
         "tasks": [
-            "1. Record file edits, commits, and agent announcements in .agents_live/events.jsonl.",
-            "2. Keep .agents_live/FEED.md updated for PreInvocation agent hooks (Rule 117).",
-            "3. Turns ✅ Job badge GREEN while daemon is running and logging live events.",
+            "1. [Script Auto] Watch the repository continuously for file additions, edits, and Git commits.",
+            "2. [Script Auto] Append structured event records (timestamp, kind, file/commit, agent) to .agents_live/events.jsonl.",
+            "3. [Script Auto] Regenerate human-readable .agents_live/FEED.md so Claude Code and Antigravity see live changes via PreInvocation hooks (Rule 117).",
+            "4. [Script Auto] Keep .agents_live/ strictly local (gitignored, never pushed to public GitHub).",
+            "5. [Script Auto] Serve Mission Control's Live Activity Feed and Completed Tasks timeline (turns ✅ Job badge GREEN while running).",
         ],
     },
     {
         "title": "Documentation Reference Sync",
         "script": "watch_documentation.py",
-        "scan_job": "Watches project files, scripts, and folders for additions or edits.",
-        "action_job": "Regenerates documentation/reference/*.md pages so every file has an up-to-date purpose & catalog entry.",
-        "auto_solve": "100% automated regeneration of documentation/reference/INDEX.md and files-*.md from script docstrings.",
-        "needs_ai": "Writing a missing docstring or adding a new file-type rule in documentation/descriptions.json.",
         "tasks": [
-            "1. Detect added/edited scripts and project files.",
-            "2. Regenerate documentation/reference/INDEX.md and files-*.md automatically.",
-            "3. Turns ✅ Job badge GREEN when 0 dirty .py scripts are awaiting doc regeneration.",
+            "1. [Script Auto] Monitor every repository folder, script, and documentation file for additions or edits.",
+            "2. [Script Auto] Parse Python script docstrings and documentation/descriptions.json rules.",
+            "3. [Script Auto] Automatically regenerate documentation/reference/INDEX.md and files-*.md catalog pages.",
+            "4. [Script Auto] Verify zero scripts are left without a description (turns ✅ Job badge GREEN when 0 dirty .py files await refresh).",
+            "5. [Needs AI] Add a docstring to a new script or add a new file-type rule in documentation/descriptions.json if flagged.",
         ],
     },
     {
         "title": "Architecture Diagram Watcher",
         "script": "watch_architecture.py",
-        "scan_job": "Watches repository folder structure and script categories.",
-        "action_job": "Redraws architecture/architecture image/*.png diagrams and flags missing README/architecture descriptions.",
-        "auto_solve": "Automatically redraws architecture PNG diagrams whenever folder/script layout changes.",
-        "needs_ai": "Updating human-written prose in README.md or architecture/*.md when new folders or scripts are flagged.",
         "tasks": [
-            "1. Detect new top-level folders or script categories.",
-            "2. Redraw architecture diagrams in architecture/architecture image/.",
-            "3. Turns ✅ Job badge GREEN when all diagrams are up to date and 0 wording alerts remain.",
+            "1. [Script Auto] Monitor repository top-level folders, scripts, and rule categories for structural changes.",
+            "2. [Script Auto] Automatically redraw PNG diagrams in architecture/architecture image/ (folder_structure, script_categories, rule_categories, etc.).",
+            "3. [Script Auto] Audit README.md and architecture/*.md to detect any newly added folders or scripts missing from documentation.",
+            "4. [Script Auto] Emit an alert into .agents_live/events.jsonl if documentation prose needs updating.",
+            "5. [Needs AI] Update human-written descriptions in README.md or architecture/*.md when a new folder or script category is flagged.",
         ],
     },
     {
         "title": "Rules Compliance Gate",
         "script": "watch_rules_gate.py",
-        "scan_job": "Watches rules/*.md hashes and note/deck compliance checks (Rule 110).",
-        "action_job": "Ensures zero failed compliance gates before any note or deck is published.",
-        "auto_solve": "Tracks rule hashes and runs deterministic gate checks automatically.",
-        "needs_ai": "Rewriting a note or HTML slide deck to fix a failed Cold-Read Fresher Audit or rule violation.",
         "tasks": [
-            "1. Track all rules/*.md files for live rule updates.",
-            "2. Enforce Rule 110 compliance checks before publishing notes or decks.",
-            "3. Turns ✅ Job badge GREEN when daemon is running and 0 gate failures exist.",
+            "1. [Script Auto] Watch all rules/*.md files and track active rule hashes and total rule count.",
+            "2. [Script Auto] Provide automated compliance checks (watch_rules_gate.py check NOTE.docx --type ...) before publishing (Rule 110).",
+            "3. [Script Auto] Detect newly added universal rules that need automated gate checks.",
+            "4. [Script Auto] Log gate PASS/FAIL verdicts to .agents_live/events.jsonl (turns ✅ Job badge GREEN when 0 failures exist).",
+            "5. [Needs AI] Fix any failed Cold-Read Fresher Audit, missing inline definition, or rule violation inside a note or HTML deck.",
         ],
     },
     {
         "title": "Diagram Store & Overlap Check",
         "script": "watch_diagrams.py",
-        "scan_job": "Watches engine/diagram_style/ icon store and rendered diagram outputs.",
-        "action_job": "Syncs diagram style icons and verifies zero text/box overlap defects across rendered diagrams.",
-        "auto_solve": "Syncs diagram icon store and mathematically detects text/box bounding-box overlaps automatically.",
-        "needs_ai": "Adjusting SVG/diagram coordinates or typography to fix a detected visual overlap.",
         "tasks": [
-            "1. Keep engine/diagram_style/ assets and icon store synced.",
-            "2. Run automated overlap checks on rendered diagram PNGs.",
-            "3. Turns ✅ Job badge GREEN when daemon is running and 0 overlap alerts exist.",
+            "1. [Script Auto] Watch engine/diagram_style/ assets and keep the diagram icon store synchronized.",
+            "2. [Script Auto] Scan rendered diagram outputs mathematically for text/box bounding-box overlaps.",
+            "3. [Script Auto] Log overlap defects or clean verification results into .agents_live/events.jsonl (turns ✅ Job badge GREEN when 0 overlaps exist).",
+            "4. [Needs AI] Adjust SVG/diagram layout coordinates, spacing, or typography when a visual overlap defect is detected.",
         ],
     },
 ]
@@ -1525,7 +1515,7 @@ class WatcherControlApp:
         jdet_frame = tk.Frame(jsplit, bg="#FFFFFF")
         jdet_frame.grid(row=2, column=0, sticky="nsew")
         jdet_frame.pack_propagate(False)
-        tk.Label(jdet_frame, text="Selected Watcher — Script Auto-Solve vs. Needs AI Agent:", font=("Segoe UI", 9, "bold"), fg="#1E3A8A", bg="#EFF6FF", anchor="w", padx=8, pady=5).pack(fill="x")
+        tk.Label(jdet_frame, text="Selected Watcher — All Tasks (1, 2, 3… · [Script Auto] vs. [Needs AI]):", font=("Segoe UI", 9, "bold"), fg="#1E3A8A", bg="#EFF6FF", anchor="w", padx=8, pady=5).pack(fill="x")
         jbox_wrap = tk.Frame(jdet_frame, bg="#FFFFFF")
         jbox_wrap.pack(fill="both", expand=True, pady=(3, 0))
         self.job_detail_box = tk.Text(jbox_wrap, font=("Segoe UI", 9), bg="#F8FAFC", fg="#0F172A", relief="solid", bd=1, padx=10, pady=8, wrap="word")
@@ -1548,14 +1538,11 @@ class WatcherControlApp:
         info = JOB_BY_TITLE.get(title)
         if not info:
             return
+        tasks_txt = "\n\n".join(info["tasks"])
         txt = (
-            f"{info['title']}  ({info['script']})\n"
+            f"{info['title']}  ({info['script']})  —  {len(info['tasks'])} Total Tasks\n"
             f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-            f"⚙ AUTO-SOLVED BY SCRIPT (No AI, $0, 24/7):\n  {info['auto_solve']}\n\n"
-            f"🤖 REQUIRES AI AGENT (Judgment / Safety / Auth):\n  {info['needs_ai']}\n\n"
-            f"🔍 STEP 1 (SCAN):  {info['scan_job']}\n"
-            f"✅ STEP 2 (JOB):   {info['action_job']}\n\n"
-            f"📋 FULL CHECKLIST:\n  " + "\n  ".join(info["tasks"])
+            f"{tasks_txt}"
         )
         self.job_detail_box.configure(state="normal")
         self.job_detail_box.delete("1.0", "end")
