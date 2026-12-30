@@ -1879,6 +1879,9 @@ Folder for Images. Holds the notes of this topic.
 | `fig-05-four-levels-agentic-pyramid-gulli-p16.jpg` | Note: fig-05-four-levels-agentic-pyramid-gulli-p16 | Study this topic |
 | `fig-06-four-step-loop-and-when-not-gulli2-p28.jpg` | Note: fig-06-four-step-loop-and-when-not-gulli2-p28 | Study this topic |
 | `fig-07-react-loop-reason-and-act-marco-p2.png` | Note: fig-07-react-loop-reason-and-act-marco-p2 | Study this topic |
+| `fig-08-layered-agent-architecture-ma-wang-p2.png` | Note: fig-08-layered-agent-architecture-ma-wang-p2 | Study this topic |
+| `fig-09-classic-agent-environment-alammar-p16.jpg` | Note: fig-09-classic-agent-environment-alammar-p16 | Study this topic |
+| `fig-10-modern-llm-agent-alammar-p17.jpg` | Note: fig-10-modern-llm-agent-alammar-p17 | Study this topic |
 
 ## `The Notebook/3. Artificial Intelligence/Agentic AI/0.1 Introduction to Agentic AI & Core Agent Loops (ReAct, Plan-and-Execute)/Slides - 0.1 Introduction to Agentic AI/`
 
