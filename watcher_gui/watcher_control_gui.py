@@ -1160,10 +1160,11 @@ class WatcherControlApp:
 
         pbtns = tk.Frame(pctrl, bg="#FFFFFF")
         pbtns.pack(side="right")
-        self.pdf_toggle_btn = self._btn(pbtns, "▶ Start", "#059669", self.toggle_pdf_daemon, px=8, py=3, font_sz=8)
+        self.pdf_toggle_btn = self._btn(pbtns, "▶ Start", "#059669", self.toggle_pdf_daemon, px=7, py=3, font_sz=8)
         self.pdf_toggle_btn.pack(side="left", padx=2)
-        self._btn(pbtns, "🔍 Force Scan", "#B45309", self.force_pdf_scan, px=8, py=3, font_sz=8).pack(side="left", padx=2)
-        self._btn(pbtns, "📄 Report", "#64748B", lambda: self.show_file_in_console(STATE_DIR / "pdf_library_status.md", "PDF Library Report"), px=7, py=3, font_sz=8).pack(side="left", padx=2)
+        self._btn(pbtns, "🔍 Scan", "#B45309", self.force_pdf_scan, px=7, py=3, font_sz=8).pack(side="left", padx=2)
+        self._btn(pbtns, "⚡ Force Complete", "#0D9488", lambda: self.force_complete_watcher(PDF_WATCHER_TITLE), px=7, py=3, font_sz=8).pack(side="left", padx=2)
+        self._btn(pbtns, "📄 Report", "#64748B", lambda: self.show_file_in_console(STATE_DIR / "pdf_library_status.md", "PDF Library Report"), px=6, py=3, font_sz=8).pack(side="left", padx=2)
 
         self.pdf_sb, self.pdf_accent, self.pdf_lbl = self._make_wrapped_status_bar(
             pdf_card, "Checking PDF snapshot…", bg="#ECFDF5", accent_col="#059669", fg="#065F46", bold=True,
@@ -1220,11 +1221,12 @@ class WatcherControlApp:
 
             btns = tk.Frame(ctrl, bg="#FFFFFF")
             btns.pack(side="right")
-            toggle_btn = self._btn(btns, "▶ Start", "#059669", lambda cfg=w: self.toggle_one(cfg), px=8, py=3, font_sz=8)
+            toggle_btn = self._btn(btns, "▶ Start", "#059669", lambda cfg=w: self.toggle_one(cfg), px=7, py=3, font_sz=8)
             toggle_btn.pack(side="left", padx=2)
-            self._btn(btns, "🔍 Force Scan", "#2563EB", lambda cfg=w: self.force_run_one(cfg), px=8, py=3, font_sz=8).pack(side="left", padx=2)
-            self._btn(btns, "↻", "#475569", lambda cfg=w: self.restart_one(cfg), px=6, py=3, font_sz=8).pack(side="left", padx=2)
-            self._btn(btns, "📄 Log", "#64748B", lambda cfg=w: self.inspect_watcher_log(cfg), px=6, py=3, font_sz=8).pack(side="left", padx=2)
+            self._btn(btns, "🔍 Scan", "#2563EB", lambda cfg=w: self.force_run_one(cfg), px=7, py=3, font_sz=8).pack(side="left", padx=2)
+            self._btn(btns, "⚡ Force Complete", "#0D9488", lambda t=title: self.force_complete_watcher(t), px=7, py=3, font_sz=8).pack(side="left", padx=2)
+            self._btn(btns, "↻", "#475569", lambda cfg=w: self.restart_one(cfg), px=5, py=3, font_sz=8).pack(side="left", padx=2)
+            self._btn(btns, "📄 Log", "#64748B", lambda cfg=w: self.inspect_watcher_log(cfg), px=5, py=3, font_sz=8).pack(side="left", padx=2)
 
             sb, accent, sb_lbl = self._make_wrapped_status_bar(card, "Checking latest activity…", bold=True)
 
@@ -1265,12 +1267,13 @@ class WatcherControlApp:
         filter_cb.bind("<<ComboboxSelected>>", lambda e: self._render_task_tables())
         self._btn(fbar, "Show All", "#475569", lambda: (self.task_filter.set("All Watchers"), self._render_task_tables()), px=7, py=3, font_sz=8).pack(side="left")
 
-        # Dedicated Pending-Task Force Complete Action Bar right above Incomplete Table
+        # Dedicated Pending-Task Force Complete Action Bar right above Incomplete Table (Individual + ALL)
         act_bar = tk.Frame(t_tasks, bg="#FFF7ED", padx=8, pady=5, highlightbackground="#FDBA74", highlightthickness=1)
         act_bar.pack(fill="x", pady=(0, 6))
-        tk.Label(act_bar, text="Selected Pending:", font=("Segoe UI", 9, "bold"), fg="#9A3412", bg="#FFF7ED").pack(side="left")
-        self._btn(act_bar, "⚡ Force Complete", "#059669", self.force_selected_incomplete_task, px=9, py=4, font_sz=8).pack(side="right", padx=(6, 0))
-        self._btn(act_bar, "🤖 Send to Agent", "#7C3AED", self.send_selected_task_to_agent, px=9, py=4, font_sz=8).pack(side="right")
+        tk.Label(act_bar, text="Pending:", font=("Segoe UI", 9, "bold"), fg="#9A3412", bg="#FFF7ED").pack(side="left")
+        self._btn(act_bar, "⚡ Force Complete ALL", "#DC2626", self.force_complete_all_pending, px=8, py=4, font_sz=8).pack(side="right", padx=(5, 0))
+        self._btn(act_bar, "⚡ Complete Selected", "#059669", self.force_selected_incomplete_task, px=8, py=4, font_sz=8).pack(side="right", padx=(5, 0))
+        self._btn(act_bar, "🤖 To Agent", "#7C3AED", self.send_selected_task_to_agent, px=8, py=4, font_sz=8).pack(side="right")
 
         vsplit = tk.Frame(t_tasks, bg="#FFFFFF")
         vsplit.pack(fill="both", expand=True)
@@ -1505,63 +1508,8 @@ class WatcherControlApp:
         else:
             self.done_tree.insert("", "end", values=("—", filt, "No completed tasks logged for this filter yet."), tags=("even",))
 
-    def force_selected_incomplete_task(self) -> None:
-        sel = self.inc_tree.selection()
-        if not sel:
-            # Convenience: auto-select the top incomplete task if user didn't click a row first
-            children = self.inc_tree.get_children()
-            if not children:
-                self.action_var.set("No pending tasks to complete")
-                return
-            sel = (children[0],)
-            self.inc_tree.selection_set(sel[0])
-        vals = self.inc_tree.item(sel[0], "values")
-        if not vals or vals[0] == "OK":
-            self.action_var.set("✓ All tasks are already complete")
-            return
-        status, watcher_title, task_desc = vals[0], vals[1], str(vals[2])
-        if watcher_title == PDF_WATCHER_TITLE:
-            if status == "STOPPED":
-                self.toggle_pdf_daemon()
-            else:
-                self.force_pdf_scan()
-            return
-        cfg = TITLE_TO_CFG.get(watcher_title)
-        if not cfg:
-            self.force_git_sync()
-            return
-        if status == "STOPPED":
-            self.toggle_one(cfg)
-        elif watcher_title in ("GitHub Auto-Push", "Universal Rules & Chat Sync") and status == "FAILED":
-            # Pull/rebase first, then run watcher once to recover from pull conflict
-            cmd = [
-                "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
-                f"git -C \"{REPO_ROOT}\" pull --rebase --autostash origin main; python \"{SCRIPTS_DIR / cfg['script']}\" --once",
-            ]
-            self._run_cmd_async(watcher_title, f"Force Complete ({watcher_title})", cmd)
-        elif watcher_title == "Standards & Sheet <-> Drive Sync" and "approval alert" in task_desc.lower():
-            self.send_selected_task_to_agent()
-        elif watcher_title == "Architecture Diagram Watcher" and "wording update" in task_desc.lower():
-            self.send_selected_task_to_agent()
-        else:
-            self.force_run_one(cfg)
-
-    def send_selected_task_to_agent(self) -> None:
-        """Dispatch the selected pending task directly to Antigravity (ConversationService API if available) + queue in .agents_live + copy prompt to clipboard."""
-        sel = self.inc_tree.selection()
-        if not sel:
-            children = self.inc_tree.get_children()
-            if not children:
-                self.action_var.set("No pending tasks to send")
-                return
-            sel = (children[0],)
-            self.inc_tree.selection_set(sel[0])
-        vals = self.inc_tree.item(sel[0], "values")
-        if not vals or vals[0] == "OK":
-            self.action_var.set("✓ No incomplete tasks to send to agent")
-            return
-        status, watcher_title, task_desc, detected = vals[0], vals[1], str(vals[2]), str(vals[3])
-
+    def _dispatch_prompt_to_agent(self, watcher_title: str, status: str, task_desc: str, detected: str) -> None:
+        """Shared helper to send any pending task to Antigravity API + .agents_live queue + clipboard."""
         prompt = (
             f"[Watcher Mission Control — Force Complete Task]\n"
             f"Watcher: {watcher_title}\n"
@@ -1569,8 +1517,6 @@ class WatcherControlApp:
             f"Task to complete: {task_desc}\n\n"
             f"Please resolve and verify this pending watcher task completely, then confirm it is cleared."
         )
-
-        # 1. Copy prompt to Windows clipboard immediately
         try:
             self.root.clipboard_clear()
             self.root.clipboard_append(prompt)
@@ -1578,7 +1524,6 @@ class WatcherControlApp:
         except Exception:
             pass
 
-        # 2. Queue into .agents_live/pending_agent_tasks.jsonl & announce in events.jsonl
         stamp = _now_12h_full()
         try:
             AGENT_QUEUE_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -1598,10 +1543,6 @@ class WatcherControlApp:
         except Exception:
             pass
 
-        self.nb.select(2)
-        self._log_console(f"\n[{_now_12h_time()}] 🤖 FORCE COMPLETE VIA AGENT: {watcher_title}\n  Task: {task_desc}\n")
-
-        # 3. If Antigravity local ConversationService env vars are active, trigger live agent conversation!
         ls_addr = os.environ.get("ANTIGRAVITY_LS_ADDRESS", "").strip()
         csrf = os.environ.get("ANTIGRAVITY_CSRF_TOKEN", "").strip()
         proj_id = os.environ.get("ANTIGRAVITY_PROJECT_ID", "").strip()
@@ -1636,16 +1577,165 @@ class WatcherControlApp:
             else:
                 live_msg = (
                     "✓ Queued in .agents_live/pending_agent_tasks.jsonl (visible to active agents)\n"
-                    "✓ Ready-to-paste prompt copied to Clipboard — press Ctrl+V in your Antigravity chat to run immediately!\n"
+                    "✓ Prompt copied to Clipboard — press Ctrl+V in your Antigravity chat!\n"
                 )
             _append_manual_task_record(watcher_title, "DONE", f"Sent to Agent: {task_desc}")
-            self.root.after(0, lambda: (
-                self._log_console(live_msg),
-                self.action_var.set("🤖 Sent to Agent (Queued + Copied)"),
-                self.refresh_async(),
-            ))
+            try:
+                self.root.after(0, lambda: (
+                    self._log_console(live_msg),
+                    self.action_var.set(f"🤖 Sent {watcher_title} to Agent"),
+                    self.refresh_async(),
+                ))
+            except Exception:
+                pass
 
         threading.Thread(target=dispatch, daemon=True).start()
+
+    def force_complete_watcher(self, watcher_title: str) -> None:
+        """Per-card LEFT-SIDE Force Complete: starts daemon if stopped, executes recovery scan, and dispatches any AI-only pending item to Agent."""
+        self.nb.select(2)
+        self.action_var.set(f"⚡ Force Completing: {watcher_title}…")
+        self._log_console(f"\n[{_now_12h_time()}] ⚡ INDIVIDUAL FORCE COMPLETE: {watcher_title}\n")
+
+        pending_for_w = [x for x in self.last_audit.get("incomplete", []) if x["watcher"] == watcher_title]
+
+        if watcher_title == PDF_WATCHER_TITLE:
+            if not self.running.get(PDF_WATCHER_SCRIPT):
+                start_pdf_daemon()
+                self._log_console("  ▶ Started PDF Book Library background daemon.\n")
+            unsynced_tasks = [x for x in pending_for_w if "not yet added" in x["task"].lower()]
+            if unsynced_tasks:
+                self._dispatch_prompt_to_agent(PDF_WATCHER_TITLE, "PENDING", unsynced_tasks[0]["task"], unsynced_tasks[0]["ts"])
+            else:
+                self.force_pdf_scan()
+            return
+
+        cfg = TITLE_TO_CFG.get(watcher_title)
+        if not cfg:
+            self.force_git_sync()
+            return
+
+        if not self.running.get(cfg["script"]):
+            start_watcher(cfg["script"], cfg["daemon_args"])
+            self._log_console(f"  ▶ Started {cfg['script']} daemon.\n")
+
+        if watcher_title in ("GitHub Auto-Push", "Universal Rules & Chat Sync"):
+            cmd = [
+                "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
+                f"git -C \"{REPO_ROOT}\" pull --rebase --autostash origin main; python \"{SCRIPTS_DIR / cfg['script']}\" --once",
+            ]
+            self._run_cmd_async(watcher_title, f"Force Complete ({watcher_title})", cmd)
+            return
+
+        # Run local recovery command first, and if an AI-only alert exists, also dispatch it to Agent
+        ai_alerts = [
+            x for x in pending_for_w
+            if any(k in x["task"].lower() for k in ("approval alert", "wording update", "gate check failed", "overlap"))
+        ]
+        if ai_alerts:
+            self._dispatch_prompt_to_agent(watcher_title, ai_alerts[0]["status"], ai_alerts[0]["task"], ai_alerts[0]["ts"])
+        self._run_cmd_async(watcher_title, f"Force Complete ({watcher_title})", cfg["once_cmd"])
+
+    def force_complete_all_pending(self) -> None:
+        """RIGHT-SIDE Force Complete ALL: resolves every currently pending/incomplete task across all 9 watchers in one click."""
+        inc = list(self.last_audit.get("incomplete", []))
+        if not inc:
+            self.action_var.set("✓ Zero pending tasks — everything is complete!")
+            return
+        self.nb.select(2)
+        self.action_var.set(f"⚡ Force Completing ALL ({len(inc)} pending)…")
+        self._log_console(f"\n[{_now_12h_time()}] ⚡ FORCE COMPLETE ALL PENDING TASKS ({len(inc)} item(s))\n")
+
+        def work() -> None:
+            handled_watchers: set[str] = set()
+            ai_items: list[dict] = []
+            for item in inc:
+                wtitle = item["watcher"]
+                status = item["status"]
+                tdesc = item["task"]
+                if status == "STOPPED":
+                    if wtitle == PDF_WATCHER_TITLE:
+                        start_pdf_daemon()
+                    elif wtitle in TITLE_TO_CFG:
+                        c = TITLE_TO_CFG[wtitle]
+                        start_watcher(c["script"], c["daemon_args"])
+                    self.root.after(0, lambda wt=wtitle: self._log_console(f"  ▶ Started stopped daemon: {wt}\n"))
+                    _append_manual_task_record(wtitle, "DONE", "Force Complete ALL: Started daemon")
+                    continue
+                if any(k in tdesc.lower() for k in ("approval alert", "wording update", "not yet added", "gate check failed")):
+                    ai_items.append(item)
+                    continue
+                if wtitle in handled_watchers:
+                    continue
+                handled_watchers.add(wtitle)
+                if wtitle == PDF_WATCHER_TITLE:
+                    cmd = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(SCRIPTS_DIR / "run_pdf_library_watch.ps1")]
+                elif wtitle in ("GitHub Auto-Push", "Universal Rules & Chat Sync"):
+                    c = TITLE_TO_CFG[wtitle]
+                    cmd = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", f"git -C \"{REPO_ROOT}\" pull --rebase --autostash origin main; python \"{SCRIPTS_DIR / c['script']}\" --once"]
+                elif wtitle in TITLE_TO_CFG:
+                    cmd = TITLE_TO_CFG[wtitle]["once_cmd"]
+                else:
+                    continue
+                self.root.after(0, lambda wt=wtitle: self._log_console(f"  ⚡ Running recovery for {wt}…\n"))
+                try:
+                    res = subprocess.run(cmd, cwd=str(REPO_ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=150, creationflags=NO_WINDOW)
+                    out = ((res.stdout or "") + (res.stderr or "")).strip()[:500] or "(ok)"
+                    code = res.returncode
+                except Exception as exc:
+                    out = str(exc)
+                    code = -1
+                _append_manual_task_record(wtitle, "DONE" if code == 0 else "FAILED", f"Force Complete ALL: {out.splitlines()[-1] if out.splitlines() else 'ok'}")
+                self.root.after(0, lambda m=f"    [exit {code}] {out.splitlines()[-1] if out.splitlines() else 'ok'}\n": self._log_console(m))
+
+            if ai_items:
+                summary_blob = " | ".join(f"[{x['watcher']}] {x['task']}" for x in ai_items)
+                self.root.after(0, lambda sb=summary_blob: self._dispatch_prompt_to_agent("All Pending AI Tasks", "PENDING", sb, _now_12h_full()))
+
+            try:
+                self.root.after(0, lambda: (
+                    self._log_console(f"✓ Force Complete ALL finished at {_now_12h_time()}.\n"),
+                    self.action_var.set("✓ Force Complete ALL done"),
+                    self.refresh_async(),
+                ))
+            except Exception:
+                pass
+
+        threading.Thread(target=work, daemon=True).start()
+
+    def force_selected_incomplete_task(self) -> None:
+        sel = self.inc_tree.selection()
+        if not sel:
+            children = self.inc_tree.get_children()
+            if not children:
+                self.action_var.set("No pending tasks to complete")
+                return
+            sel = (children[0],)
+            self.inc_tree.selection_set(sel[0])
+        vals = self.inc_tree.item(sel[0], "values")
+        if not vals or vals[0] == "OK":
+            self.action_var.set("✓ All tasks are already complete")
+            return
+        self.force_complete_watcher(vals[1])
+
+    def send_selected_task_to_agent(self) -> None:
+        """Dispatch the selected pending task directly to Antigravity + queue in .agents_live + copy prompt to clipboard."""
+        sel = self.inc_tree.selection()
+        if not sel:
+            children = self.inc_tree.get_children()
+            if not children:
+                self.action_var.set("No pending tasks to send")
+                return
+            sel = (children[0],)
+            self.inc_tree.selection_set(sel[0])
+        vals = self.inc_tree.item(sel[0], "values")
+        if not vals or vals[0] == "OK":
+            self.action_var.set("✓ No incomplete tasks to send to agent")
+            return
+        status, watcher_title, task_desc, detected = vals[0], vals[1], str(vals[2]), str(vals[3])
+        self.nb.select(2)
+        self._log_console(f"\n[{_now_12h_time()}] 🤖 FORCE COMPLETE VIA AGENT: {watcher_title}\n  Task: {task_desc}\n")
+        self._dispatch_prompt_to_agent(watcher_title, status, task_desc, detected)
 
     # ── Console & Inspector Helpers ────────────────────────────────────────
     def _log_console(self, text: str) -> None:
