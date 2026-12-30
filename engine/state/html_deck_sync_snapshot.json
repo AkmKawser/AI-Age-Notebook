@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-31 01:44:44 AM",
+  "updated_at": "2026-12-31 02:38:19 AM",
   "account": "kawserreading@gmail.com",
   "total_pairs": 3,
-  "synced_count": 3,
-  "outdated_count": 0,
+  "synced_count": 1,
+  "outdated_count": 2,
   "drive_drift_count": 0,
   "preview_missing_count": 0,
   "pairs": [
@@ -44,8 +44,8 @@
       "local_size": 109160,
       "local_sha12": "a728452f1fe7",
       "local_mtime": "2026-12-31 01:43:49 AM",
-      "doc_modified_iso": "2026-12-30T19:32:40.520Z",
-      "doc_modified": "2026-12-31 01:32:40 AM",
+      "doc_modified_iso": "2026-12-30T20:37:42.732Z",
+      "doc_modified": "2026-12-31 02:37:42 AM",
       "drive_modified_iso": "2026-12-30T19:44:19.573Z",
       "drive_modified": "2026-12-31 01:44:19 AM",
       "drive_size": 109160,
@@ -54,8 +54,8 @@
       "top_has_preview": true,
       "top_preview": "✓ Link + Preview",
       "drive_sync": "✓ Synced",
-      "parity_status": "✓ Synced",
-      "solver": "✓ Done"
+      "parity_status": "⚠ Deck Outdated",
+      "solver": "🤖 Needs AI"
     },
     {
       "code": "AI 0.2",
@@ -69,8 +69,8 @@
       "local_size": 95237,
       "local_sha12": "33a0f0983300",
       "local_mtime": "2026-12-31 01:43:50 AM",
-      "doc_modified_iso": "2026-12-30T19:32:49.749Z",
-      "doc_modified": "2026-12-31 01:32:49 AM",
+      "doc_modified_iso": "2026-12-30T20:35:56.237Z",
+      "doc_modified": "2026-12-31 02:35:56 AM",
       "drive_modified_iso": "2026-12-30T19:44:22.150Z",
       "drive_modified": "2026-12-31 01:44:22 AM",
       "drive_size": 95237,
@@ -79,8 +79,8 @@
       "top_has_preview": true,
       "top_preview": "✓ Link + Preview",
       "drive_sync": "✓ Synced",
-      "parity_status": "✓ Synced",
-      "solver": "✓ Done"
+      "parity_status": "⚠ Deck Outdated",
+      "solver": "🤖 Needs AI"
     }
   ]
 }
