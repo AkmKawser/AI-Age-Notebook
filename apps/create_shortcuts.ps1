@@ -1,33 +1,33 @@
-# Regenerate Windows taskbar-pinnable .lnk shortcuts inside apps/ pointing to the current repo location.
-$repo = Split-Path -Parent $PSScriptRoot
+﻿# Regenerate Windows taskbar-pinnable .lnk shortcuts inside apps/ pointing straight to pythonw.exe (zero fragile VBS indirection).
+$pyw = (Get-Command pythonw.exe -ErrorAction SilentlyContinue).Source
+if (-not $pyw) { $pyw = "C:\Users\USER\AppData\Local\Programs\Python\Python314\pythonw.exe" }
 $wsh = New-Object -ComObject WScript.Shell
-$wscript = "$env:WINDIR\System32\wscript.exe"
 
 $shortcuts = @(
   @{
     Name = "AI-Age Watcher Control.lnk"
-    Vbs  = Join-Path $PSScriptRoot "watcher_gui\Watcher_Control.vbs"
+    Py   = Join-Path $PSScriptRoot "watcher_gui\watcher_control_gui.py"
     Ico  = Join-Path $PSScriptRoot "watcher_gui\watcher_app.ico"
     Dir  = Join-Path $PSScriptRoot "watcher_gui"
     Desc = "AI-Age-Notebook Watcher Mission Control (9 live daemons, Note + HTML Sync)"
   },
   @{
     Name = "AI-Age Architecture & Rules Hub.lnk"
-    Vbs  = Join-Path $PSScriptRoot "docs_gui\Docs_Hub.vbs"
+    Py   = Join-Path $PSScriptRoot "docs_gui\docs_hub_gui.py"
     Ico  = Join-Path $PSScriptRoot "docs_gui\docs_app.ico"
     Dir  = Join-Path $PSScriptRoot "docs_gui"
-    Desc = "AI-Age-Notebook Architecture, Rules, Content Writing, Books & Courses Hub"
+    Desc = "AI-Age-Notebook Content Writing, Universal Rules & Dedicated Domain Rules Hub"
   }
 )
 
 foreach ($s in $shortcuts) {
   $lnkPath = Join-Path $PSScriptRoot $s.Name
   $sc = $wsh.CreateShortcut($lnkPath)
-  $sc.TargetPath = $wscript
-  $sc.Arguments = "`"$($s.Vbs)`""
+  $sc.TargetPath = $pyw
+  $sc.Arguments = "`"$($s.Py)`""
   $sc.WorkingDirectory = $s.Dir
   $sc.IconLocation = "$($s.Ico),0"
   $sc.Description = $s.Desc
   $sc.Save()
-  Write-Output "Created: $lnkPath -> $($s.Vbs)"
+  Write-Output "Created: $lnkPath -> $pyw $($s.Py)"
 }
