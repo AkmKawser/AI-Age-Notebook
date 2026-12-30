@@ -2264,3 +2264,17 @@ _Dedicated standard for all animated Google Slides presentations across every su
   1. **Append every contributing source** into **`_NoteSourcesDB`** (`<Note Title>|<Ref #>`, `Tab`, `Note Title`, `Ref #`, `Source Name` [main title only, Rule 162], `Source Type`, `Source URL Label`, `Raw URL`, `Section / Chapter`, `Coverage %`, `What Was Used`, `Course %`).
   2. **Wire the Teal Source Switcher (`Ref # ▼` + `INDEX/MATCH` formulas)** right on that note's row in the Outline tab (default `Ref # = 1`, dropdown covering `1..K` for all `K` cited sources so flipping `Ref #` live-updates `Source Name`, `Source Type`, clickable `Source URL`, `Section / Chapter`, `Coverage %`, `What Was Used`, and `Course %`).
   3. **Keep in Sync When New Sources Arrive:** Whenever a new book, PDF, course, or URL is later added to a note, append its row(s) to `_NoteSourcesDB` and expand the `Ref #` dropdown range on that row so the right-side Source Switcher always stays 100% up to date.
+
+
+### Rule 168: Mandatory Automated Script Self-Healing for All Script-Fixable Issues (All Projects, added 2026-12-31)
+
+- **Directive (Mandatory — User Mandate, Universal Across ALL Projects):** Any repository, sync, watcher, documentation, or build issue that **can be resolved deterministically by a script** (`⚙ Auto-Fix`) **MUST be fixed automatically by our watcher/auto-heal scripts without waiting for manual clicks or AI intervention.**
+- **Scope — What MUST Auto-Fix Automatically (`⚙ Auto-Fix`):**
+  1. **Dirty / Unpushed Repo & Rule Edits:** Auto-commit, `git pull --rebase --autostash`, and push cleanly (including automatic retry after transient `.git/index.lock` or pull-race failures, logging clean `synced: clean` recovery).
+  2. **Stale Reference Docs & Architecture Diagrams:** Automatically re-run `watch_documentation.py` when `.py` scripts change and `watch_architecture.py` when folder/script structure changes.
+  3. **Unexpectedly Crashed Watchers:** Automatically restart any watcher daemon that exits unexpectedly (while strictly respecting explicit user `■ Stop` / `■ Stop All` actions).
+  4. **Deterministic Gate / Diagram Store Syncs:** Automatically keep `engine/diagram_style/`, rule hashes, and PDF library snapshots up to date.
+- **Strict Safety Boundary — What MUST NEVER Auto-Fix (Always Remains `🤖 Needs AI` / HITL):**
+  - Never auto-delete or auto-restore Google Drive files or Master Sheet rows (**Rule 135 & Rule 136**).
+  - Never auto-guess inside-book titles/authors for newly added PDFs (**Rule 162**), rewrite human prose (`README.md`, study notes, HTML decks), or auto-resolve conflicting Git merge lines.
+- **Enforcement:** Enabled by default via the **`Auto-Heal (R168)`** engine in [`watcher_gui/watcher_control_gui.py`](../watcher_gui/watcher_control_gui.py) (60s per-watcher cooldown) and across all background watcher scripts.
