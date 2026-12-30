@@ -1244,7 +1244,13 @@
       "createdTime": "2026-11-30T10:45:01.250Z",
       "drive_added_at": "2026-11-30 04:45:01 PM",
       "synced_at": "2026-12-31 12:05:09 AM",
-      "in_sheet": true
+      "in_sheet": true,
+      "category": "AI Engineering",
+      "top_category": "AI Engineering",
+      "related_written_notes": [],
+      "used_in_notes": [],
+      "missing_from_notes": [],
+      "note_sync_status": "— Planned Only"
     },
     {
       "id": "1YAhQvyfZ6bO0SYiIIJnWdoX6QO1aXAy6",
@@ -1256,7 +1262,19 @@
       "createdTime": "2026-12-08T19:19:55.702Z",
       "drive_added_at": "2026-12-09 01:19:55 AM",
       "synced_at": "2026-12-31 12:05:09 AM",
-      "in_sheet": true
+      "in_sheet": true,
+      "category": "Agentic AI / Graph Engineering",
+      "top_category": "Agentic AI",
+      "related_written_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "used_in_notes": [],
+      "missing_from_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "note_sync_status": "⚠ Missing: 0.1, 0.2"
     },
     {
       "id": "1x1DdvNibS8HunYqffSAcqjGc5dIZNt5_",
@@ -1268,7 +1286,19 @@
       "createdTime": "2026-12-08T19:19:55.766Z",
       "drive_added_at": "2026-12-09 01:19:55 AM",
       "synced_at": "2026-12-31 12:05:09 AM",
-      "in_sheet": true
+      "in_sheet": true,
+      "category": "Agentic AI / Claude Code",
+      "top_category": "Agentic AI",
+      "related_written_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "used_in_notes": [],
+      "missing_from_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "note_sync_status": "⚠ Missing: 0.1, 0.2"
     },
     {
       "id": "1-MqZBgPNVN7_NykxEp4aP5luI7scKJ_8",
@@ -1280,7 +1310,19 @@
       "createdTime": "2026-12-08T19:19:55.837Z",
       "drive_added_at": "2026-12-09 01:19:55 AM",
       "synced_at": "2026-12-31 12:05:09 AM",
-      "in_sheet": true
+      "in_sheet": true,
+      "category": "Agentic AI / Harness Engineering",
+      "top_category": "Agentic AI",
+      "related_written_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "used_in_notes": [],
+      "missing_from_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "note_sync_status": "⚠ Missing: 0.1, 0.2"
     },
     {
       "id": "1Gx95kkyGMiKwG-y2qP1h7_4fD1eyaU7_",
@@ -1292,7 +1334,19 @@
       "createdTime": "2026-12-08T19:19:55.879Z",
       "drive_added_at": "2026-12-09 01:19:55 AM",
       "synced_at": "2026-12-31 12:05:09 AM",
-      "in_sheet": true
+      "in_sheet": true,
+      "category": "Agentic AI",
+      "top_category": "Agentic AI",
+      "related_written_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "used_in_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "missing_from_notes": [],
+      "note_sync_status": "✓ Synced (0.1, 0.2)"
     },
     {
       "id": "1RCo4gKyeROWfZ5uFZceBwqTahbUf9XPl",
@@ -1304,7 +1358,19 @@
       "createdTime": "2026-12-08T19:19:55.915Z",
       "drive_added_at": "2026-12-09 01:19:55 AM",
       "synced_at": "2026-12-31 12:05:09 AM",
-      "in_sheet": true
+      "in_sheet": true,
+      "category": "Agentic AI / Claude Code",
+      "top_category": "Agentic AI",
+      "related_written_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "used_in_notes": [],
+      "missing_from_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "note_sync_status": "⚠ Missing: 0.1, 0.2"
     },
     {
       "id": "1wy412HJsrZc529JGKWX6ChJLkhHSPxC2",
@@ -1316,7 +1382,19 @@
       "createdTime": "2026-12-08T19:19:55.974Z",
       "drive_added_at": "2026-12-09 01:19:55 AM",
       "synced_at": "2026-12-31 12:05:09 AM",
-      "in_sheet": true
+      "in_sheet": true,
+      "category": "Agentic AI",
+      "top_category": "Agentic AI",
+      "related_written_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "used_in_notes": [],
+      "missing_from_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "note_sync_status": "⚠ Missing: 0.1, 0.2"
     },
     {
       "id": "1JP2LMrJyBajqGe7kDrVYf1UnKn4iUyYR",
@@ -1328,7 +1406,19 @@
       "createdTime": "2026-12-13T04:36:45.244Z",
       "drive_added_at": "2026-12-13 10:36:45 AM",
       "synced_at": "2026-12-31 12:05:09 AM",
-      "in_sheet": true
+      "in_sheet": true,
+      "category": "Agentic AI / Claude Code & Skills",
+      "top_category": "Agentic AI",
+      "related_written_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "used_in_notes": [],
+      "missing_from_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "note_sync_status": "⚠ Missing: 0.1, 0.2"
     },
     {
       "id": "1YJWp-6CydCBZnopvrKtCliPLEADvh-zp",
@@ -1340,7 +1430,19 @@
       "createdTime": "2026-12-23T22:56:20.576Z",
       "drive_added_at": "2026-12-24 04:56:20 AM",
       "synced_at": "2026-12-31 12:05:09 AM",
-      "in_sheet": true
+      "in_sheet": true,
+      "category": "Agentic AI",
+      "top_category": "Agentic AI",
+      "related_written_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "used_in_notes": [],
+      "missing_from_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "note_sync_status": "⚠ Missing: 0.1, 0.2"
     },
     {
       "id": "1g_-qja7jbeak8aIkkjg1e7z1ZPNN3tbP",
@@ -1352,7 +1454,19 @@
       "createdTime": "2026-12-28T14:42:32.045Z",
       "drive_added_at": "2026-12-28 08:42:32 PM",
       "synced_at": "2026-12-31 12:05:09 AM",
-      "in_sheet": true
+      "in_sheet": true,
+      "category": "Agentic AI / Voice & Multimodal",
+      "top_category": "Agentic AI",
+      "related_written_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "used_in_notes": [],
+      "missing_from_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "note_sync_status": "⚠ Missing: 0.1, 0.2"
     },
     {
       "id": "12L2VRFS9zhqeAVCFm7Irx39BKm-hUYKq",
@@ -1364,7 +1478,13 @@
       "createdTime": "2026-12-28T15:25:58.646Z",
       "drive_added_at": "2026-12-28 09:25:58 PM",
       "synced_at": "2026-12-31 12:05:09 AM",
-      "in_sheet": true
+      "in_sheet": true,
+      "category": "Generative AI / LLMs & LLMOps",
+      "top_category": "Generative AI",
+      "related_written_notes": [],
+      "used_in_notes": [],
+      "missing_from_notes": [],
+      "note_sync_status": "— Planned Only"
     },
     {
       "id": "1DFCIcWnMp77b1u_D2PFPdavhR4zrLNGd",
@@ -1376,7 +1496,19 @@
       "createdTime": "2026-12-28T21:28:21.726Z",
       "drive_added_at": "2026-12-29 03:28:21 AM",
       "synced_at": "2026-12-31 12:05:09 AM",
-      "in_sheet": true
+      "in_sheet": true,
+      "category": "Agentic AI / Browser Automation",
+      "top_category": "Agentic AI",
+      "related_written_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "used_in_notes": [],
+      "missing_from_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "note_sync_status": "⚠ Missing: 0.1, 0.2"
     },
     {
       "id": "1FCK_iEFZl3vjWdepLLfIGOyfD7LqMnNy",
@@ -1388,7 +1520,13 @@
       "createdTime": "2026-12-28T21:53:35.467Z",
       "drive_added_at": "2026-12-29 03:53:35 AM",
       "synced_at": "2026-12-31 12:05:09 AM",
-      "in_sheet": true
+      "in_sheet": true,
+      "category": "Generative AI / LLMs & LLMOps",
+      "top_category": "Generative AI",
+      "related_written_notes": [],
+      "used_in_notes": [],
+      "missing_from_notes": [],
+      "note_sync_status": "— Planned Only"
     },
     {
       "id": "1RtTDpUPsZBnurRglX5VLea4OyC5SHPpH",
@@ -1400,7 +1538,19 @@
       "createdTime": "2026-12-29T01:18:25.127Z",
       "drive_added_at": "2026-12-29 07:18:25 AM",
       "synced_at": "2026-12-31 12:05:09 AM",
-      "in_sheet": true
+      "in_sheet": true,
+      "category": "Agentic AI / Skills",
+      "top_category": "Agentic AI",
+      "related_written_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "used_in_notes": [],
+      "missing_from_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "note_sync_status": "⚠ Missing: 0.1, 0.2"
     },
     {
       "id": "1DeNzz9YIEkfV1nYz8aai2-mxNwRo6WAZ",
@@ -1412,7 +1562,19 @@
       "createdTime": "2026-12-29T01:41:27.701Z",
       "drive_added_at": "2026-12-29 07:41:27 AM",
       "synced_at": "2026-12-31 12:05:09 AM",
-      "in_sheet": true
+      "in_sheet": true,
+      "category": "Agentic AI / RAG & Retrieval",
+      "top_category": "Agentic AI",
+      "related_written_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "used_in_notes": [],
+      "missing_from_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "note_sync_status": "⚠ Missing: 0.1, 0.2"
     },
     {
       "id": "14U6T46IgWRb5ArIHkb3D18AkXqvETA7w",
@@ -1424,7 +1586,19 @@
       "createdTime": "2026-12-29T07:39:23.024Z",
       "drive_added_at": "2026-12-29 01:39:23 PM",
       "synced_at": "2026-12-31 12:05:09 AM",
-      "in_sheet": true
+      "in_sheet": true,
+      "category": "Agentic AI / Loop Engineering",
+      "top_category": "Agentic AI",
+      "related_written_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "used_in_notes": [],
+      "missing_from_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "note_sync_status": "⚠ Missing: 0.1, 0.2"
     },
     {
       "id": "1P9f4WoclUz4caWk-UUnonL_r5WXjBWvj",
@@ -1436,7 +1610,13 @@
       "createdTime": "2026-12-29T19:27:59.343Z",
       "drive_added_at": "2026-12-30 01:27:59 AM",
       "synced_at": "2026-12-31 12:05:09 AM",
-      "in_sheet": true
+      "in_sheet": true,
+      "category": "Generative AI / Reasoning Models",
+      "top_category": "Generative AI",
+      "related_written_notes": [],
+      "used_in_notes": [],
+      "missing_from_notes": [],
+      "note_sync_status": "— Planned Only"
     },
     {
       "id": "1I5BWhkIUUyDgTbjyWx43n6MMXYqzKI7a",
@@ -1448,7 +1628,13 @@
       "createdTime": "2026-12-29T19:32:01.493Z",
       "drive_added_at": "2026-12-30 01:32:01 AM",
       "synced_at": "2026-12-31 12:05:09 AM",
-      "in_sheet": true
+      "in_sheet": true,
+      "category": "Generative AI / SLMs",
+      "top_category": "Generative AI",
+      "related_written_notes": [],
+      "used_in_notes": [],
+      "missing_from_notes": [],
+      "note_sync_status": "— Planned Only"
     },
     {
       "id": "1boVtZl9h4Fbp2vFlXhHxO7HImuQOR3JN",
@@ -1460,7 +1646,26 @@
       "createdTime": "2026-12-30T17:15:48.459Z",
       "drive_added_at": "2026-12-30 11:15:48 PM",
       "synced_at": "2026-12-31 12:05:09 AM",
-      "in_sheet": true
+      "in_sheet": true,
+      "category": "Agentic AI",
+      "top_category": "Agentic AI",
+      "related_written_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "used_in_notes": [],
+      "missing_from_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "note_sync_status": "⚠ Missing: 0.1, 0.2"
     }
-  ]
+  ],
+  "coverage_updated_at": "2026-12-31 01:05:14 AM",
+  "written_notes_by_category": {
+    "Agentic AI": [
+      "0.1",
+      "0.2"
+    ]
+  }
 }
