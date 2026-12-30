@@ -626,3 +626,4 @@ engine/scripts/build_standards_changelog.py,Note creation,new,,372,"Builds the c
 engine/scripts/watch_diagrams.py,Watchers,new,,105,Unified Diagram Watcher — merges watch_diagram_store.py and watch_diagram_overlap.py into one daemon.
 engine/scripts/watch_sheet_standards.py,Watchers,new,,81,Unified Sheet & Standards Watcher — merges watch_standards_sync.py and watch_sheet_drive_sync.py into one daemon.
 engine/scripts/watch_pdf_library.py,Watchers,new,,318,"Track PDF books inside shared Google Drive folders (added, renamed, moved, modified, deleted)."
+engine/scripts/run_pdf_library_watch.ps1,Shared,new,,53,No description yet.
