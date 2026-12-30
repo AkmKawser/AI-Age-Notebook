@@ -811,12 +811,21 @@ class WatcherControlApp:
         tk.Label(right, textvariable=self.action_var, font=("Segoe UI", 9, "bold"), fg="#1D4ED8", bg="#EFF6FF", padx=10, pady=4).pack(side="left")
 
     def _build_main_panes(self) -> None:
-        paned = tk.PanedWindow(self.root, orient="horizontal", sashwidth=7, bg="#CBD5E1", bd=0)
-        paned.pack(fill="both", expand=True, padx=10, pady=10)
+        # 100% FIXED 2-column split (56% Left | 2px divider | 44% Right) — never shifts or drags
+        main_grid = tk.Frame(self.root, bg="#CBD5E1")
+        main_grid.pack(fill="both", expand=True, padx=10, pady=10)
+        main_grid.grid_rowconfigure(0, weight=1)
+        main_grid.grid_columnconfigure(0, weight=56, uniform="mainpane")
+        main_grid.grid_columnconfigure(1, weight=0, minsize=4)
+        main_grid.grid_columnconfigure(2, weight=44, uniform="mainpane")
 
-        # ── LEFT PANE: Scrollable Watcher Cards (All 9) ────────────────────
-        left_wrap = tk.Frame(paned, bg="#F8FAFC")
-        paned.add(left_wrap, minsize=720, width=840)
+        # ── LEFT PANE (Fixed 56%): Scrollable Watcher Cards (All 9) ────────
+        left_wrap = tk.Frame(main_grid, bg="#F8FAFC")
+        left_wrap.grid(row=0, column=0, sticky="nsew")
+        left_wrap.pack_propagate(False)
+
+        # Fixed vertical divider line
+        tk.Frame(main_grid, bg="#94A3B8", width=4).grid(row=0, column=1, sticky="ns")
 
         canvas = tk.Canvas(left_wrap, bg="#F8FAFC", highlightthickness=0)
         vsb = ttk.Scrollbar(left_wrap, orient="vertical", command=canvas.yview)
@@ -965,9 +974,10 @@ class WatcherControlApp:
                 "sb": sb, "accent": accent, "sb_lbl": sb_lbl,
             }
 
-        # ── RIGHT PANE: 4-Tab Telemetry, Tasks & Manual Override Inspector ─
-        right_wrap = tk.Frame(paned, bg="#FFFFFF")
-        paned.add(right_wrap, minsize=480, width=620)
+        # ── RIGHT PANE (Fixed 44%): 4-Tab Telemetry & Tasks Inspector ──────
+        right_wrap = tk.Frame(main_grid, bg="#FFFFFF")
+        right_wrap.grid(row=0, column=2, sticky="nsew")
+        right_wrap.pack_propagate(False)
 
         self.nb = ttk.Notebook(right_wrap)
         self.nb.pack(fill="both", expand=True, padx=6, pady=6)
@@ -988,11 +998,17 @@ class WatcherControlApp:
         self._btn(fbar, "Show All", "#475569", lambda: (self.task_filter.set("All Watchers"), self._render_task_tables()), px=8, py=3, font_sz=8).pack(side="left")
         self._btn(fbar, "🔍 Fix / Force Selected", "#DC2626", self.force_selected_incomplete_task, px=10, py=4, font_sz=8).pack(side="right")
 
-        vpaned = tk.PanedWindow(t_tasks, orient="vertical", sashwidth=6, bg="#CBD5E1", bd=0)
-        vpaned.pack(fill="both", expand=True)
+        # Fixed vertical split inside Tasks Tab (44% Incomplete / 56% Completed)
+        vsplit = tk.Frame(t_tasks, bg="#FFFFFF")
+        vsplit.pack(fill="both", expand=True)
+        vsplit.grid_columnconfigure(0, weight=1)
+        vsplit.grid_rowconfigure(0, weight=44, uniform="taskpane")
+        vsplit.grid_rowconfigure(1, weight=0, minsize=6)
+        vsplit.grid_rowconfigure(2, weight=56, uniform="taskpane")
 
-        inc_frame = tk.Frame(vpaned, bg="#FFFFFF")
-        vpaned.add(inc_frame, minsize=180, height=270)
+        inc_frame = tk.Frame(vsplit, bg="#FFFFFF")
+        inc_frame.grid(row=0, column=0, sticky="nsew")
+        inc_frame.pack_propagate(False)
         inc_hdr = tk.Frame(inc_frame, bg="#FEF2F2", padx=10, pady=6, highlightbackground="#FECACA", highlightthickness=1)
         inc_hdr.pack(fill="x")
         self.inc_hdr_var = tk.StringVar(value="❌ Incomplete / Pending / Failed Watcher Tasks (0)")
@@ -1019,8 +1035,9 @@ class WatcherControlApp:
         self.inc_tree.pack(side="left", fill="both", expand=True)
         inc_sb.pack(side="right", fill="y")
 
-        done_frame = tk.Frame(vpaned, bg="#FFFFFF")
-        vpaned.add(done_frame, minsize=220)
+        done_frame = tk.Frame(vsplit, bg="#FFFFFF")
+        done_frame.grid(row=2, column=0, sticky="nsew")
+        done_frame.pack_propagate(False)
         done_hdr = tk.Frame(done_frame, bg="#ECFDF5", padx=10, pady=6, highlightbackground="#A7F3D0", highlightthickness=1)
         done_hdr.pack(fill="x", pady=(4, 0))
         self.done_hdr_var = tk.StringVar(value="✅ Completed Previous Watcher Tasks (0)")
