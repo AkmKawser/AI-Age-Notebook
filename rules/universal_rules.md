@@ -2227,3 +2227,15 @@ _Dedicated standard for all animated Google Slides presentations across every su
   4. **Artificial Intelligence** → `rules/rules-artificial_intelligence.md`
   5. **Any new future project** added to `engine/subjects/*.json` **MUST** automatically be included as an extra option (`rules/rules-<project>.md`).
 - **Action:** Wait for the user's choice before writing or editing any rule file. (Allow multi-select if the user wants a rule applied to more than one specific project.)
+
+
+### Rule 165: Google Drive `_PDF_Extract_Cache/` Cloud Cache Architecture (All Projects, added 2026-12-30)
+
+- **Directive (User Mandate — 5 TB Google Drive):** Store reusable extracted PDF text/TOC/manifest caches in Google Drive **`<Project>/_PDF_Extract_Cache/`** (e.g., `3. Artificial Intelligence/_PDF_Extract_Cache/`, `1eoRvlEJMCIgv0ZEHnZ2TmjOD3CVY_3HL`) — never inside the public GitHub repository.
+- **Complete 6-Layer PDF Lifecycle (All Projects):**
+  1. **Raw PDF Storage (Google Drive Only):** Single canonical copy (e.g., `3.AGENTIC AI/.BOOKS`), tracked read-only by `watch_pdf_library.py` / `run_pdf_library_watch.ps1` (Rule 162).
+  2. **Temporary Download (`scratch/tmp_*`):** Downloaded only during extraction, then **deleted immediately** after extraction so local disk never bloats with duplicate GBs.
+  3. **Permanent Text & TOC Cache (Local + Drive `_PDF_Extract_Cache/`):** Compact `.txt` (`## Page N`), `outline.md`, and `manifest.json` cached outside Git (`~/.ai-age-notebook/sources/`) and backed up as a tiny `.zip` bundle inside Google Drive **`_PDF_Extract_Cache/`** (e.g., `27` books = **`0.61 MB`**) so any machine/agent can reuse it without re-downloading raw PDFs.
+  4. **Extracted Book Figures Archive (`<Note>/Assets/Images/`, Rule 154):** Curated real diagrams extracted from the PDFs archived permanently in true original format inside the note's Drive folder.
+  5. **Instant Retrieval (`search_sources.py`):** SQLite FTS5 (BM25) ranks ~250-word passages from cached `.txt` in milliseconds.
+  6. **Live Registry & Citations (Master Sheet):** `Source Links` (verified main title + inside-book author per Rule 162 + Drive URL) and `_NoteSourcesDB` (per-note citations & coverage `%`).
