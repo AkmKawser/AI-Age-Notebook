@@ -848,19 +848,22 @@ def query_task_audit(running: dict[str, list[int]], git_info: dict, events: list
                 f"{len(unsynced_sheet)} newly detected PDF(s) NOT yet added to AI Master Sheet Source Links: {sample_titles}",
                 pts,
             )
-        missing_in_notes = sorted(
-            [nb for nb in pdf_details.get("recent_added", []) if nb.get("missing_from_notes")],
+        planned_books = sorted(
+            [
+                nb for nb in pdf_details.get("recent_added", [])
+                if "planned" in str(nb.get("note_sync_status") or "").lower()
+            ],
             key=lambda x: str(x.get("createdTime") or x.get("drive_added_at") or ""),
             reverse=True,
         )
-        for idx_bn, nb in enumerate(missing_in_notes, 1):
-            codes = ", ".join(nb.get("missing_from_notes", []))
+        for idx_bn, nb in enumerate(planned_books, 1):
+            st_lbl = str(nb.get("note_sync_status") or "Planned").lstrip("— ").strip()
             book_note_pending.append({
                 "ord": idx_bn,
                 "title": nb.get("title", "—"),
                 "author": nb.get("author", "—"),
                 "category": nb.get("category") or nb.get("top_category") or "—",
-                "missing": codes,
+                "missing": st_lbl,
                 "drive_at": _to_12h(nb.get("drive_added_at") or ""),
             })
         for nb in pdf_details.get("recent_added", [])[:20]:
@@ -1309,7 +1312,7 @@ class WatcherControlApp:
 
         bn_desc = tk.Label(
             bn_card,
-            text="PDF books already in Source Links whose content has NOT yet been integrated into their related written notes (_NoteSourcesDB). Select a row or click Send to update via AI.",
+            text="Showing ONLY Planned books awaiting future notes (_NoteSourcesDB). Books already synced into written notes are excluded here.",
             font=("Segoe UI", 8), fg="#4C1D95", bg="#FFFFFF", anchor="w", justify="left",
         )
         bn_desc.pack(fill="x", pady=(4, 4))
@@ -1317,11 +1320,11 @@ class WatcherControlApp:
 
         bn_cols = (
             ("ord", "#", 28, False, "center"),
-            ("missing", "Missing In", 90, False, "center"),
-            ("title", "Book Title", 215, True, "w"),
-            ("author", "Author", 140, True, "w"),
-            ("category", "Category", 130, False, "w"),
-            ("drive_at", "Added to Drive (12h)", 142, False, "w"),
+            ("missing", "Status", 122, False, "center"),
+            ("title", "Book Title", 200, True, "w"),
+            ("author", "Author", 130, True, "w"),
+            ("category", "Category", 125, False, "w"),
+            ("drive_at", "Added to Drive (12h)", 140, False, "w"),
         )
         _, self.bn_tree = self._make_scrollable_tree(bn_card, bn_cols, height=6)
         self.bn_tree.tag_configure("missing", background="#FFFBEB", foreground="#92400E")
@@ -1690,9 +1693,9 @@ class WatcherControlApp:
             self.bn_tree.delete(item)
         if bn_all:
             for b in bn_all:
-                self.bn_tree.insert("", "end", values=(b["ord"], f"⚠ {b['missing']}", b["title"], b["author"], b["category"], b["drive_at"]), tags=("missing",))
+                self.bn_tree.insert("", "end", values=(b["ord"], b["missing"], b["title"], b["author"], b["category"], b["drive_at"]), tags=("missing",))
         else:
-            self.bn_tree.insert("", "end", values=("✓", "Synced", "All tracked PDF books are integrated into their related written notes!", "—", "—", "—"), tags=("clean",))
+            self.bn_tree.insert("", "end", values=("✓", "Synced", "No Planned books pending note updates!", "—", "—", "—"), tags=("clean",))
 
         for item in self.done_tree.get_children():
             self.done_tree.delete(item)
