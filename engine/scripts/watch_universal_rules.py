@@ -20,7 +20,7 @@ import time
 from pathlib import Path
 
 REPO = str(Path(__file__).resolve().parents[2])  # this repository, wherever it is cloned
-FILES = ["rules/universal_rules.md", "rules/rules-system_design.md", "chat/chatLog.md"]
+FILES = ["rules/universal_rules.md", "rules/rules-system_design.md", "rules/rules-artificial_intelligence.md", "chat/chatLog.md"]
 HOME = os.path.expanduser("~")
 LOG = os.path.join(HOME, "universal_rules_watcher.log")
 LOCK = os.path.join(HOME, ".universal_rules_watcher.lock")
@@ -89,6 +89,19 @@ def sync():
             log(f"PUSH FAILED: {short(push)}")
             return False
         log(f"pushed: {git('log', '--oneline', '-1').stdout.strip()}")
+    else:
+        # Log clean recovery when --once runs or when recovering from an earlier PULL/PUSH FAILED line
+        need_log = "--once" in sys.argv
+        if not need_log and os.path.exists(LOG):
+            try:
+                with open(LOG, "r", encoding="utf-8", errors="replace") as f:
+                    last_ln = [l.strip() for l in f if l.strip()][-1].lower()
+                if "fail" in last_ln or "error" in last_ln:
+                    need_log = True
+            except Exception:
+                pass
+        if need_log:
+            log(f"synced: clean ({git('log', '--oneline', '-1').stdout.strip()})")
     return True
 
 

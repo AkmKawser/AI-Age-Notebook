@@ -180,7 +180,8 @@ powershell -ExecutionPolicy Bypass -File engine\scripts\start_watchers.ps1
 | **PDF Book Library Tracker (Card #1 — Top Priority)** | Shows **`Prev → Now (+New · -Del · Renamed)`** and a 6-column table (`# · Book Title · Author · Folder · Added to Drive · Synced At`) ordered by exact Google Drive upload time (`createdTime`) with the **newest book highlighted in green at Row `#1`** |
 | **Left & Right `⚡ Force Complete` + `🤖 To Agent`** | Every individual watcher card on the left has its own **`⚡ Force Complete`** button (plus `■ Stop` / `▶ Start`, `🔍 Scan`, `↻`, `📄 Log`). On the right, **`⚡ Force Complete ALL`** clears all pending items in one click, and **`🤖 To Agent`** dispatches AI-only tasks straight to Antigravity's `ConversationService` API + `.agents_live/pending_agent_tasks.jsonl` + Clipboard |
 | **12-Hour `AM/PM` Clock Everywhere** | Every timestamp across cards, tables, commits, logs, and footer uses strict 12-hour `AM/PM` format (zero 24-hour times) |
-| **5 Right-Pane Inspector Tabs** | **`📋 Tasks`** (Incomplete vs. Completed tables with watcher filter & Force Complete) · **`🔍 Git Sync`** (live dirty files + `⚡ Commit & Push` + commits) · **`📜 Logs`** (dark console + 1-click log viewers) · **`⚡ Feed`** (last 50 live events) · **`📖 Jobs`** (all 9 watchers' exact Scan/Job checklists) |
+| **Right-Click Copy Everywhere (`📋` + `Ctrl+C`)** | Right-click any row in **any** watcher table, Incomplete/Completed tasks table, or log box to **`📋 Copy Row / Issue`** or **`🤖 Copy Prompt for Agent`** straight to your clipboard |
+| **5 Right-Pane Inspector Tabs** | **`📋 Tasks`** (Incomplete vs. Completed tables with watcher filter & Force Complete) · **`🔍 Git Sync`** (live dirty files + `⚡ Commit & Push` + commits) · **`📜 Logs`** (dark console + 1-click log viewers) · **`⚡ Feed`** (last 50 live events) · **`📖 Jobs`** (all 9 watchers' **Script Auto-Solve vs. Needs AI Agent** breakdown) |
 
 ### All 9 Live Background Watchers
 
@@ -195,6 +196,15 @@ powershell -ExecutionPolicy Bypass -File engine\scripts\start_watchers.ps1
 | **7** | [`watch_architecture.py`](engine/scripts/watch_architecture.py) | Watches top-level folder structure and script categories | Redraws `architecture/architecture image/*.png` and confirms `0` missing README descriptions |
 | **8** | [`watch_rules_gate.py`](engine/scripts/watch_rules_gate.py) | Watches `rules/*.md` hashes and note/deck compliance checks | Enforces **Rule 110** with `0` failed compliance gates |
 | **9** | [`watch_diagrams.py`](engine/scripts/watch_diagrams.py) | Watches `engine/diagram_style/` icon store and rendered PNGs | Syncs icon store and verifies `0` text/box overlap defects |
+
+### What Watchers Solve Automatically vs. When an AI Agent Is Needed
+
+| Solved 100% by Watcher Scripts (No AI · `$0` · 24/7) | Handed Off to an AI Agent (`🤖 To Agent` / Right-Click Copy) |
+|---|---|
+| Auto-committing, rebasing & pushing repo edits, rules, and `chat/chatLog.md` | Resolving real Git merge conflicts when two agents edit the exact same lines |
+| Detecting `ADDED / RENAMED / MOVED / MODIFIED / DELETED` PDFs in Drive every 5 min with exact `createdTime` order | Reading inside title/copyright pages of newly added PDFs to extract true Main Title, Author & Category for `Source Links` (**Rule 162**) |
+| Regenerating `documentation/reference/*.md`, redrawing `architecture/architecture image/*.png`, computing Doc/Slide SHA8 hashes & recounting Sheet banners | Updating human-written prose in `README.md`, rewriting notes/HTML decks to pass Cold-Read / `getBBox()` audits, or fixing visual SVG overlaps |
+| Logging live events & detecting Sheet ↔ Drive deletions | Approving/clearing Sheet ↔ Drive deletion alerts (**Rule 135** intentionally blocks auto-delete/auto-restore) and running live OAuth Sheet scans when background `pythonw` lacks credentials |
 
 ---
 

@@ -169,6 +169,8 @@ WATCHER_JOBS: list[dict] = [
         "script": PDF_WATCHER_SCRIPT,
         "scan_job": "Scans kawserrabbi3@gmail.com → 3.AGENTIC AI/.BOOKS every 5 min (PDF-only, Drive createdTime order).",
         "action_job": "Adds every newly detected PDF (verified Title, Author, Folder & Drive link) into AI Master Sheet 'Source Links' (Rule 162).",
+        "auto_solve": "Detects ADDED, RENAMED, MOVED, MODIFIED & DELETED PDFs every 5 min; records Drive createdTime order & Prev → Now counts.",
+        "needs_ai": "Reading inside title/copyright pages of newly added PDFs to extract verified Main Title, Author & Category before appending to Source Links (Rule 162).",
         "tasks": [
             "1. Poll shared Drive PDF folders every 5 min (PDF-only, keyed by immutable Drive ID).",
             "2. Detect ADDED, RENAMED, MOVED, MODIFIED & DELETED PDFs with exact Drive upload time (createdTime).",
@@ -181,6 +183,8 @@ WATCHER_JOBS: list[dict] = [
         "script": "watch_github_autopush.py",
         "scan_job": "Watches local repo working tree & git status for modified/added files (excluding .gitignore).",
         "action_job": "Auto-commits, pulls/rebases with origin/main, and pushes so 0 dirty files & 0 unpushed commits remain.",
+        "auto_solve": "Auto-commits settled edits, pulls with --rebase --autostash, and pushes to origin/main ($0 AI cost, 24/7).",
+        "needs_ai": "Resolving a real Git merge conflict when two agents edit the exact same lines simultaneously.",
         "tasks": [
             "1. Detect settled file changes in the repository.",
             "2. Auto-commit tracked & non-ignored files (never touches Ingestion/Random/ or .agents_live/).",
@@ -192,6 +196,8 @@ WATCHER_JOBS: list[dict] = [
         "script": "watch_universal_rules.py",
         "scan_job": "Watches rules/universal_rules.md, rules/rules-*.md, and chat/chatLog.md.",
         "action_job": "Commits and pushes rule/chat updates cleanly with zero pull conflicts so all agents share one truth.",
+        "auto_solve": "Auto-commits, rebases, pulls, and pushes rule/chat edits + logs clean recovery automatically.",
+        "needs_ai": "Resolving conflicting rule edits if two agents modify the same rule number at the same time.",
         "tasks": [
             "1. Monitor universal_rules.md, subject rules, and chat/chatLog.md.",
             "2. Pull/rebase remote rule edits and push local updates immediately.",
@@ -203,6 +209,8 @@ WATCHER_JOBS: list[dict] = [
         "script": "watch_sheet_standards.py",
         "scan_job": "Scans Doc/Slide standard SHA8 fingerprints & Master Sheet <-> Drive links every 60s.",
         "action_job": "Verifies live Sheet read (Sheet Live Read = YES), flags Needs Update notes, and logs deletion approval alerts safely.",
+        "auto_solve": "Computes Doc/Slide SHA8 hashes, updates standards ledgers, recounts Sheet banners & rebuilds _SearchIndex.",
+        "needs_ai": "1) Deletion approvals (Rule 135 forbids auto-deleting/restoring Drive or Sheet items); 2) Live OAuth Sheet scan if background pythonw lacks Antigravity token; 3) Upgrading Needs Update notes.",
         "tasks": [
             "1. Track Doc & Slide gold-standard SHA256/SHA8 hashes in note_standards_ledger.json.",
             "2. Perform live Master Sheet read & safe _SearchIndex / banner recount auto-sync.",
@@ -215,6 +223,8 @@ WATCHER_JOBS: list[dict] = [
         "script": "watch_agent_activity.py",
         "scan_job": "Watches repository file system & git commits across Claude Code and Antigravity.",
         "action_job": "Appends every change/commit to .agents_live/events.jsonl & FEED.md for real-time agent coordination.",
+        "auto_solve": "100% automated by script — logs all file edits, commits & agent messages continuously.",
+        "needs_ai": "None (pure background telemetry daemon).",
         "tasks": [
             "1. Record file edits, commits, and agent announcements in .agents_live/events.jsonl.",
             "2. Keep .agents_live/FEED.md updated for PreInvocation agent hooks (Rule 117).",
@@ -226,6 +236,8 @@ WATCHER_JOBS: list[dict] = [
         "script": "watch_documentation.py",
         "scan_job": "Watches project files, scripts, and folders for additions or edits.",
         "action_job": "Regenerates documentation/reference/*.md pages so every file has an up-to-date purpose & catalog entry.",
+        "auto_solve": "100% automated regeneration of documentation/reference/INDEX.md and files-*.md from script docstrings.",
+        "needs_ai": "Writing a missing docstring or adding a new file-type rule in documentation/descriptions.json.",
         "tasks": [
             "1. Detect added/edited scripts and project files.",
             "2. Regenerate documentation/reference/INDEX.md and files-*.md automatically.",
@@ -237,6 +249,8 @@ WATCHER_JOBS: list[dict] = [
         "script": "watch_architecture.py",
         "scan_job": "Watches repository folder structure and script categories.",
         "action_job": "Redraws architecture/architecture image/*.png diagrams and flags missing README/architecture descriptions.",
+        "auto_solve": "Automatically redraws architecture PNG diagrams whenever folder/script layout changes.",
+        "needs_ai": "Updating human-written prose in README.md or architecture/*.md when new folders or scripts are flagged.",
         "tasks": [
             "1. Detect new top-level folders or script categories.",
             "2. Redraw architecture diagrams in architecture/architecture image/.",
@@ -248,6 +262,8 @@ WATCHER_JOBS: list[dict] = [
         "script": "watch_rules_gate.py",
         "scan_job": "Watches rules/*.md hashes and note/deck compliance checks (Rule 110).",
         "action_job": "Ensures zero failed compliance gates before any note or deck is published.",
+        "auto_solve": "Tracks rule hashes and runs deterministic gate checks automatically.",
+        "needs_ai": "Rewriting a note or HTML slide deck to fix a failed Cold-Read Fresher Audit or rule violation.",
         "tasks": [
             "1. Track all rules/*.md files for live rule updates.",
             "2. Enforce Rule 110 compliance checks before publishing notes or decks.",
@@ -259,6 +275,8 @@ WATCHER_JOBS: list[dict] = [
         "script": "watch_diagrams.py",
         "scan_job": "Watches engine/diagram_style/ icon store and rendered diagram outputs.",
         "action_job": "Syncs diagram style icons and verifies zero text/box overlap defects across rendered diagrams.",
+        "auto_solve": "Syncs diagram icon store and mathematically detects text/box bounding-box overlaps automatically.",
+        "needs_ai": "Adjusting SVG/diagram coordinates or typography to fix a detected visual overlap.",
         "tasks": [
             "1. Keep engine/diagram_style/ assets and icon store synced.",
             "2. Run automated overlap checks on rendered diagram PNGs.",
@@ -544,8 +562,8 @@ def query_watcher_cards_data(git_info: dict, events: list[dict]) -> dict[str, di
     for idx, ln in enumerate(ur_lines, 1):
         ts, body = _parse_log_ts_and_body(ln)
         low = body.lower()
-        if low.startswith("pushed:"):
-            st, tag, item, det = "SYNCED", "ok", body[7:].strip(), "Rules & chatLog pushed"
+        if low.startswith("pushed:") or low.startswith("synced:"):
+            st, tag, item, det = "SYNCED", "ok", body.split(":", 1)[1].strip(), "Rules & chatLog synced"
         elif any(k in low for k in ("fail", "error", "conflict")):
             st, tag, item, det = "FAILED", "err", body[:65], body[65:155]
         elif low.startswith("commit "):
@@ -731,9 +749,9 @@ def query_task_audit(running: dict[str, list[int]], git_info: dict, events: list
         ts, body = _parse_log_ts_and_body(ln)
         t_val = _sort_key_ts(ts)
         low = body.lower()
-        if low.startswith("pushed:"):
+        if low.startswith("pushed:") or low.startswith("synced:"):
             last_ur_push_t = max(last_ur_push_t, t_val)
-            add_done(ur_title, f"Synced rules/chat: {body[7:].strip()}", ts)
+            add_done(ur_title, f"Synced rules/chat: {body.split(':', 1)[1].strip()}", ts)
         elif any(k in low for k in ("pull failed", "push failed", "error", "conflict")):
             last_ur_fail = (t_val, ts, body)
     if last_ur_fail and last_ur_fail[0] > last_ur_push_t:
@@ -1037,7 +1055,76 @@ class WatcherControlApp:
         hsb.grid(row=1, column=0, sticky="ew")
 
         self._inner_trees.append((wrap, tree))
+        self._bind_tree_copy_menu(tree)
         return wrap, tree
+
+    def _copy_text(self, text: str, label: str = "Copied to clipboard") -> None:
+        if not text:
+            return
+        try:
+            self.root.clipboard_clear()
+            self.root.clipboard_append(text)
+            self.root.update()
+            self.action_var.set(f"📋 {label}")
+        except Exception:
+            pass
+
+    def _bind_tree_copy_menu(self, tree: ttk.Treeview, is_incomplete: bool = False) -> None:
+        """Universal Right-Click Copy + Ctrl+C on any Treeview table."""
+        def _selected_text(as_prompt: bool = False) -> str:
+            sel = tree.selection()
+            if not sel:
+                return ""
+            vals = [str(v) for v in tree.item(sel[0], "values")]
+            if as_prompt:
+                if is_incomplete and len(vals) >= 4:
+                    return (
+                        f"[Watcher Mission Control — Issue to Fix]\n"
+                        f"Watcher: {vals[1]}\nStatus: {vals[0]} (detected {vals[3]})\n"
+                        f"Issue: {vals[2]}\n\nPlease resolve and verify this issue."
+                    )
+                return f"[Watcher Mission Control — Item]\n" + " | ".join(vals) + "\n\nPlease inspect and resolve this item if needed."
+            return " | ".join(vals)
+
+        def _show_menu(event) -> None:
+            row_id = tree.identify_row(event.y)
+            if row_id:
+                tree.selection_set(row_id)
+            if not tree.selection():
+                return
+            menu = tk.Menu(self.root, tearoff=0)
+            menu.add_command(label="📋 Copy Row / Issue", command=lambda: self._copy_text(_selected_text(False), "Copied row!"))
+            menu.add_command(label="🤖 Copy Prompt for Agent", command=lambda: self._copy_text(_selected_text(True), "Copied Agent prompt!"))
+            if is_incomplete:
+                menu.add_separator()
+                menu.add_command(label="⚡ Force Complete This Task", command=self.force_selected_incomplete_task)
+            try:
+                menu.tk_popup(event.x_root, event.y_root)
+            finally:
+                menu.grab_release()
+
+        tree.bind("<Button-3>", _show_menu)
+        tree.bind("<Control-c>", lambda e: self._copy_text(_selected_text(False), "Copied row!"))
+
+    def _bind_text_copy_menu(self, box: tk.Text) -> None:
+        """Universal Right-Click Copy menu on any read-only Text console/box."""
+        def _copy_sel() -> None:
+            try:
+                txt = box.get("sel.first", "sel.last")
+            except Exception:
+                txt = box.get("1.0", "end-1c").strip()
+            self._copy_text(txt, "Copied text!")
+
+        def _show_menu(event) -> None:
+            menu = tk.Menu(self.root, tearoff=0)
+            menu.add_command(label="📋 Copy Selected Text", command=_copy_sel)
+            menu.add_command(label="📋 Copy All Text", command=lambda: self._copy_text(box.get("1.0", "end-1c").strip(), "Copied all!"))
+            try:
+                menu.tk_popup(event.x_root, event.y_root)
+            finally:
+                menu.grab_release()
+
+        box.bind("<Button-3>", _show_menu)
 
     def _build_header(self) -> None:
         hdr = tk.Frame(self.root, bg="#0F172A", padx=18, pady=11)
@@ -1314,6 +1401,7 @@ class WatcherControlApp:
         self.inc_tree.grid(row=0, column=0, sticky="nsew")
         inc_vsb.grid(row=0, column=1, sticky="ns")
         inc_hsb.grid(row=1, column=0, sticky="ew")
+        self._bind_tree_copy_menu(self.inc_tree, is_incomplete=True)
 
         done_frame = tk.Frame(vsplit, bg="#FFFFFF")
         done_frame.grid(row=2, column=0, sticky="nsew")
@@ -1342,6 +1430,7 @@ class WatcherControlApp:
         self.done_tree.grid(row=0, column=0, sticky="nsew")
         done_vsb.grid(row=0, column=1, sticky="ns")
         done_hsb.grid(row=1, column=0, sticky="ew")
+        self._bind_tree_copy_menu(self.done_tree)
 
         # TAB 2: Pending Git & Unsynced Changes
         t_git = tk.Frame(self.nb, bg="#FFFFFF", padx=10, pady=10)
@@ -1356,10 +1445,12 @@ class WatcherControlApp:
         tk.Label(t_git, text="Modified / Untracked / Unsynced Files (git status --porcelain):", font=("Segoe UI", 9, "bold"), fg="#334155", bg="#FFFFFF").pack(anchor="w")
         self.git_dirty_box = tk.Text(t_git, height=13, font=("Consolas", 9), bg="#0B1220", fg="#FDE68A", insertbackground="#FFFFFF", relief="flat", padx=10, pady=8, wrap="none")
         self.git_dirty_box.pack(fill="both", expand=True, pady=(4, 10))
+        self._bind_text_copy_menu(self.git_dirty_box)
 
         tk.Label(t_git, text="Latest 12 Commits on Repo (12-hour AM/PM):", font=("Segoe UI", 9, "bold"), fg="#334155", bg="#FFFFFF").pack(anchor="w")
         self.git_log_box = tk.Text(t_git, height=12, font=("Consolas", 9), bg="#F8FAFC", fg="#0F172A", relief="solid", bd=1, padx=8, pady=6, wrap="none")
         self.git_log_box.pack(fill="both", expand=True, pady=(4, 0))
+        self._bind_text_copy_menu(self.git_log_box)
 
         # TAB 3: Live Command Console & Log Viewer
         t_con = tk.Frame(self.nb, bg="#FFFFFF", padx=10, pady=10)
@@ -1379,6 +1470,7 @@ class WatcherControlApp:
         self.console.configure(yscrollcommand=csb.set)
         self.console.pack(side="left", fill="both", expand=True)
         csb.pack(side="right", fill="y")
+        self._bind_text_copy_menu(self.console)
 
         # TAB 4: Live Activity Feed
         t_feed = tk.Frame(self.nb, bg="#FFFFFF", padx=10, pady=10)
@@ -1389,6 +1481,7 @@ class WatcherControlApp:
         self.feed_box.configure(yscrollcommand=fsb.set)
         self.feed_box.pack(side="left", fill="both", expand=True)
         fsb.pack(side="right", fill="y")
+        self._bind_text_copy_menu(self.feed_box)
 
         # TAB 5: Watcher Jobs & Duties Guide (Fixed 46% compact table / 54% wrapped detail viewer — zero horizontal clipping)
         t_jobs = tk.Frame(self.nb, bg="#FFFFFF", padx=10, pady=8)
@@ -1427,11 +1520,12 @@ class WatcherControlApp:
         self.jobs_tree.pack(side="left", fill="both", expand=True)
         jsb.pack(side="right", fill="y")
         self.jobs_tree.bind("<<TreeviewSelect>>", self._on_job_row_select)
+        self._bind_tree_copy_menu(self.jobs_tree)
 
         jdet_frame = tk.Frame(jsplit, bg="#FFFFFF")
         jdet_frame.grid(row=2, column=0, sticky="nsew")
         jdet_frame.pack_propagate(False)
-        tk.Label(jdet_frame, text="Selected Watcher — Complete Duties & Task Checklist:", font=("Segoe UI", 9, "bold"), fg="#1E3A8A", bg="#EFF6FF", anchor="w", padx=8, pady=5).pack(fill="x")
+        tk.Label(jdet_frame, text="Selected Watcher — Script Auto-Solve vs. Needs AI Agent:", font=("Segoe UI", 9, "bold"), fg="#1E3A8A", bg="#EFF6FF", anchor="w", padx=8, pady=5).pack(fill="x")
         jbox_wrap = tk.Frame(jdet_frame, bg="#FFFFFF")
         jbox_wrap.pack(fill="both", expand=True, pady=(3, 0))
         self.job_detail_box = tk.Text(jbox_wrap, font=("Segoe UI", 9), bg="#F8FAFC", fg="#0F172A", relief="solid", bd=1, padx=10, pady=8, wrap="word")
@@ -1439,6 +1533,7 @@ class WatcherControlApp:
         self.job_detail_box.configure(yscrollcommand=jbox_sb.set)
         self.job_detail_box.pack(side="left", fill="both", expand=True)
         jbox_sb.pack(side="right", fill="y")
+        self._bind_text_copy_menu(self.job_detail_box)
         self._show_job_detail(PDF_WATCHER_TITLE)
 
     def _build_footer(self) -> None:
@@ -1455,10 +1550,12 @@ class WatcherControlApp:
             return
         txt = (
             f"{info['title']}  ({info['script']})\n"
-            f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-            f"🔍 STEP 1 (SCAN / DETECT):\n  {info['scan_job']}\n\n"
-            f"✅ STEP 2 (REAL JOB — TURNS GREEN WHEN DONE):\n  {info['action_job']}\n\n"
-            f"📋 FULL TASK LIST:\n  " + "\n  ".join(info["tasks"])
+            f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+            f"⚙ AUTO-SOLVED BY SCRIPT (No AI, $0, 24/7):\n  {info['auto_solve']}\n\n"
+            f"🤖 REQUIRES AI AGENT (Judgment / Safety / Auth):\n  {info['needs_ai']}\n\n"
+            f"🔍 STEP 1 (SCAN):  {info['scan_job']}\n"
+            f"✅ STEP 2 (JOB):   {info['action_job']}\n\n"
+            f"📋 FULL CHECKLIST:\n  " + "\n  ".join(info["tasks"])
         )
         self.job_detail_box.configure(state="normal")
         self.job_detail_box.delete("1.0", "end")
