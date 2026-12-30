@@ -71,7 +71,7 @@ Guides about the project.
 | `how-it-works.md` | How this project works | Understand the flow from a source to a note |
 | `index-format.md` | Master Index format | Project documentation |
 | `master-index.md` | Master Index: Master Outline & Document Directory | Project documentation |
-| `note-gold-standard.md` | Note Writing Gold Standard (9-Section Story Format + Pro C4-Plus) | Project documentation |
+| `note-gold-standard.md` | Note Writing Gold Standard — Cognitive 8-Block Universal Architecture | Project documentation |
 | `slide-gold-standard.md` | Slide Gold Standard — Interactive HTML Decks (Legacy Google Slides Reference) | Project documentation |
 | `standards-sync-status.md` | Standards Sync Status (Auto-Generated · Dual Doc/Slide v3) | Project documentation |
 
