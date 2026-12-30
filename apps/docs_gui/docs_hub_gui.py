@@ -717,12 +717,12 @@ class DocsHubApp:
         self.notebook.pack(fill="both", expand=True)
         self.notebook.bind("<<NotebookTabChanged>>", self._on_tab_changed)
 
-        self.tab_arch = self._make_split_doc_tab("arch", "🏛 Architecture")
         self.tab_writing = self._make_split_doc_tab("writing", "📝 Content Writing")
         self.tab_rules = self._make_rules_tab()
-        self.tab_domains = self._make_split_doc_tab("domains", "🧩 Domain Rules")
-        self.tab_pdfs = self._make_pdfs_tab()
+        self.tab_domains = self._make_split_doc_tab("domains", "🧩 Dedicated Rules")
         self.tab_courses = self._make_courses_tab()
+        self.tab_pdfs = self._make_pdfs_tab()
+        self.tab_arch = self._make_split_doc_tab("arch", "🏛 Architecture")
         self.tab_agents = self._make_split_doc_tab("agents", "🤖 Multi-Agent")
         self.tab_diagrams = self._make_diagrams_tab()
 
@@ -785,10 +785,33 @@ class DocsHubApp:
         left = tk.Frame(paned, bg=BG_SUBTLE, width=360, highlightbackground=BORDER, highlightthickness=1)
         hdr = tk.Frame(left, bg=BG_SUBTLE, padx=8, pady=6)
         hdr.pack(fill="x")
-        tk.Label(hdr, text="RULE INDEX (LIVE)", font=("Segoe UI", 8, "bold"), fg=TEXT_MUTED, bg=BG_SUBTLE).pack(anchor="w")
+        tk.Label(hdr, text="UNIVERSAL RULES · BY CATEGORY (LIVE)", font=("Segoe UI", 8, "bold"), fg=TEXT_MUTED, bg=BG_SUBTLE).pack(anchor="w")
         f_entry = tk.Entry(hdr, textvariable=self.rule_filter_var, font=("Segoe UI", 9), bg=BG_PANEL, fg=TEXT_MAIN, relief="solid", bd=1)
-        f_entry.pack(fill="x", pady=(4, 0), ipady=2)
+        f_entry.pack(fill="x", pady=(4, 4), ipady=2)
         self.rule_filter_var.trace_add("write", lambda *_a: self._populate_rules_list())
+
+        self._rule_cat_var = tk.StringVar(value="All")
+        cat_wrap = tk.Frame(hdr, bg=BG_SUBTLE)
+        cat_wrap.pack(fill="x", pady=(2, 0))
+        self._cat_btns: dict[str, tk.Button] = {}
+        cats = ["All", "Writing & Voice", "Diagrams", "Slides / HTML", "Books & Sources", "Sheets & Sync"]
+        for i, cname in enumerate(cats):
+            row, col = divmod(i, 3)
+            b = tk.Button(
+                cat_wrap,
+                text=cname,
+                font=("Segoe UI", 7, "bold"),
+                relief="flat",
+                bd=0,
+                padx=5,
+                pady=3,
+                cursor="hand2",
+                command=lambda c=cname: self._set_rule_cat(c),
+            )
+            b.grid(row=row, column=col, sticky="ew", padx=1, pady=1)
+            cat_wrap.columnconfigure(col, weight=1)
+            self._cat_btns[cname] = b
+        self._style_cat_btns()
 
         lb_wrap = tk.Frame(left, bg=BG_PANEL)
         lb_wrap.pack(fill="both", expand=True)
@@ -1242,20 +1265,51 @@ class DocsHubApp:
         if path:
             self.status_var.set(f"Viewing: {item['label']}  ·  {path}")
 
+    def _set_rule_cat(self, cat: str) -> None:
+        self._rule_cat_var.set(cat)
+        self._style_cat_btns()
+        self._populate_rules_list()
+
+    def _style_cat_btns(self) -> None:
+        cur = self._rule_cat_var.get()
+        for cname, btn in getattr(self, "_cat_btns", {}).items():
+            if cname == cur:
+                btn.configure(bg=INDIGO, fg="#FFFFFF", activebackground=INDIGO, activeforeground="#FFFFFF")
+            else:
+                btn.configure(bg="#E2E8F0", fg=TEXT_MAIN, activebackground="#CBD5E1", activeforeground=NAVY)
+
+    @staticmethod
+    def _classify_rule_group(r: dict) -> str:
+        blob = f"{r.get('title', '')} {r.get('category', '')} {r.get('body', '')[:300]}".lower()
+        if any(k in blob for k in ("slide", "html deck", "presentation", "rule 159", "rule 166", "rule 170")):
+            return "Slides / HTML"
+        if any(k in blob for k in ("diagram", "svg", "image", "chart", "figure", "crop", "overlap", "icon", "photo", "nano banana", "4k")):
+            return "Diagrams"
+        if any(k in blob for k in ("book", "pdf", "source", "course", "ingestion", "source_only", "citation", "author", "reference", "extract")):
+            return "Books & Sources"
+        if any(k in blob for k in ("sheet", "drive", "sync", "watcher", "trash", "git", "autopush", "standards", "ledger", "dropdown", "auto-heal")):
+            return "Sheets & Sync"
+        return "Writing & Voice"
+
     def _populate_rules_list(self) -> None:
         q = self.rule_filter_var.get().strip().lower()
+        cat = getattr(self, "_rule_cat_var", None)
+        sel_cat = cat.get() if cat else "All"
         self._lb_rules.delete(0, "end")
         self._filtered_rules = []
 
-        if not q:
+        if not q and sel_cat == "All":
             self._lb_rules.insert("end", "📄 [View Full universal_rules.md]")
             self._filtered_rules.append({"_full": True})
 
         for r in self.universal_rules:
+            grp = self._classify_rule_group(r)
+            if sel_cat != "All" and grp != sel_cat:
+                continue
             label = f"Rule {r['num']} — {r['title']}"
             if q and (q not in label.lower() and q not in r["body"].lower() and q not in r["category"].lower()):
                 continue
-            self._lb_rules.insert("end", label)
+            self._lb_rules.insert("end", f"[{grp}]  {label}")
             self._filtered_rules.append(r)
 
         if self._filtered_rules:
