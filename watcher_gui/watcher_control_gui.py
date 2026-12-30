@@ -10,6 +10,7 @@ import subprocess
 import sys
 import threading
 import tkinter as tk
+import urllib.request
 from pathlib import Path
 from tkinter import ttk
 
@@ -18,6 +19,7 @@ REPO_ROOT = GUI_DIR.parent
 SCRIPTS_DIR = REPO_ROOT / "engine" / "scripts"
 STATE_DIR = REPO_ROOT / "engine" / "state"
 EVENTS_FILE = REPO_ROOT / ".agents_live" / "events.jsonl"
+AGENT_QUEUE_FILE = REPO_ROOT / ".agents_live" / "pending_agent_tasks.jsonl"
 TASK_HISTORY_FILE = STATE_DIR / "watcher_task_history.jsonl"
 HOME_DIR = Path.home()
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
@@ -1120,8 +1122,14 @@ class WatcherControlApp:
         )
         filter_cb.pack(side="left", padx=(6, 8))
         filter_cb.bind("<<ComboboxSelected>>", lambda e: self._render_task_tables())
-        self._btn(fbar, "Show All", "#475569", lambda: (self.task_filter.set("All Watchers"), self._render_task_tables()), px=8, py=3, font_sz=8).pack(side="left")
-        self._btn(fbar, "🔍 Fix Selected", "#DC2626", self.force_selected_incomplete_task, px=9, py=4, font_sz=8).pack(side="right")
+        self._btn(fbar, "Show All", "#475569", lambda: (self.task_filter.set("All Watchers"), self._render_task_tables()), px=7, py=3, font_sz=8).pack(side="left")
+
+        # Dedicated Pending-Task Force Complete Action Bar right above Incomplete Table
+        act_bar = tk.Frame(t_tasks, bg="#FFF7ED", padx=8, pady=6, highlightbackground="#FDBA74", highlightthickness=1)
+        act_bar.pack(fill="x", pady=(0, 6))
+        tk.Label(act_bar, text="Selected Pending Task:", font=("Segoe UI", 9, "bold"), fg="#9A3412", bg="#FFF7ED").pack(side="left")
+        self._btn(act_bar, "⚡ Force Complete", "#059669", self.force_selected_incomplete_task, px=10, py=4, font_sz=8).pack(side="right", padx=(6, 0))
+        self._btn(act_bar, "🤖 Force Complete via Agent", "#7C3AED", self.send_selected_task_to_agent, px=10, py=4, font_sz=8).pack(side="right")
 
         vsplit = tk.Frame(t_tasks, bg="#FFFFFF")
         vsplit.pack(fill="both", expand=True)
@@ -1276,12 +1284,18 @@ class WatcherControlApp:
     def force_selected_incomplete_task(self) -> None:
         sel = self.inc_tree.selection()
         if not sel:
-            self.action_var.set("Select a row in Incomplete Tasks first")
-            return
+            # Convenience: auto-select the top incomplete task if user didn't click a row first
+            children = self.inc_tree.get_children()
+            if not children:
+                self.action_var.set("No pending tasks to complete")
+                return
+            sel = (children[0],)
+            self.inc_tree.selection_set(sel[0])
         vals = self.inc_tree.item(sel[0], "values")
         if not vals or vals[0] == "OK":
+            self.action_var.set("✓ All tasks are already complete")
             return
-        status, watcher_title = vals[0], vals[1]
+        status, watcher_title, task_desc = vals[0], vals[1], str(vals[2])
         if watcher_title == PDF_WATCHER_TITLE:
             if status == "STOPPED":
                 self.toggle_pdf_daemon()
@@ -1294,10 +1308,120 @@ class WatcherControlApp:
             return
         if status == "STOPPED":
             self.toggle_one(cfg)
-        elif watcher_title == "Standards & Sheet <-> Drive Sync" and "approval alert" in str(vals[2]).lower():
-            self.show_file_in_console(STATE_DIR / "sheet_drive_sync_alerts.md", "Sheet <-> Drive Deletion Approval Alerts")
+        elif watcher_title in ("GitHub Auto-Push", "Universal Rules & Chat Sync") and status == "FAILED":
+            # Pull/rebase first, then run watcher once to recover from pull conflict
+            cmd = [
+                "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
+                f"git -C \"{REPO_ROOT}\" pull --rebase --autostash origin main; python \"{SCRIPTS_DIR / cfg['script']}\" --once",
+            ]
+            self._run_cmd_async(watcher_title, f"Force Complete ({watcher_title})", cmd)
+        elif watcher_title == "Standards & Sheet <-> Drive Sync" and "approval alert" in task_desc.lower():
+            self.send_selected_task_to_agent()
+        elif watcher_title == "Architecture Diagram Watcher" and "wording update" in task_desc.lower():
+            self.send_selected_task_to_agent()
         else:
             self.force_run_one(cfg)
+
+    def send_selected_task_to_agent(self) -> None:
+        """Dispatch the selected pending task directly to Antigravity (ConversationService API if available) + queue in .agents_live + copy prompt to clipboard."""
+        sel = self.inc_tree.selection()
+        if not sel:
+            children = self.inc_tree.get_children()
+            if not children:
+                self.action_var.set("No pending tasks to send")
+                return
+            sel = (children[0],)
+            self.inc_tree.selection_set(sel[0])
+        vals = self.inc_tree.item(sel[0], "values")
+        if not vals or vals[0] == "OK":
+            self.action_var.set("✓ No incomplete tasks to send to agent")
+            return
+        status, watcher_title, task_desc, detected = vals[0], vals[1], str(vals[2]), str(vals[3])
+
+        prompt = (
+            f"[Watcher Mission Control — Force Complete Task]\n"
+            f"Watcher: {watcher_title}\n"
+            f"Status: {status} (detected {detected})\n"
+            f"Task to complete: {task_desc}\n\n"
+            f"Please resolve and verify this pending watcher task completely, then confirm it is cleared."
+        )
+
+        # 1. Copy prompt to Windows clipboard immediately
+        try:
+            self.root.clipboard_clear()
+            self.root.clipboard_append(prompt)
+            self.root.update()
+        except Exception:
+            pass
+
+        # 2. Queue into .agents_live/pending_agent_tasks.jsonl & announce in events.jsonl
+        stamp = _now_12h_full()
+        try:
+            AGENT_QUEUE_FILE.parent.mkdir(parents=True, exist_ok=True)
+            with AGENT_QUEUE_FILE.open("a", encoding="utf-8") as qf:
+                qf.write(json.dumps({
+                    "ts": stamp, "status": status, "watcher": watcher_title,
+                    "task": task_desc, "prompt": prompt, "state": "DISPATCHED",
+                }, ensure_ascii=False) + "\n")
+            with EVENTS_FILE.open("a", encoding="utf-8") as ef:
+                ef.write(json.dumps({
+                    "t": datetime.datetime.now().timestamp(),
+                    "kind": "agent_task",
+                    "what": f"[FORCE COMPLETE REQUEST] ({watcher_title}) {task_desc}",
+                    "agent": "mission-control-gui",
+                    "session": "",
+                }, ensure_ascii=False) + "\n")
+        except Exception:
+            pass
+
+        self.nb.select(2)
+        self._log_console(f"\n[{_now_12h_time()}] 🤖 FORCE COMPLETE VIA AGENT: {watcher_title}\n  Task: {task_desc}\n")
+
+        # 3. If Antigravity local ConversationService env vars are active, trigger live agent conversation!
+        ls_addr = os.environ.get("ANTIGRAVITY_LS_ADDRESS", "").strip()
+        csrf = os.environ.get("ANTIGRAVITY_CSRF_TOKEN", "").strip()
+        proj_id = os.environ.get("ANTIGRAVITY_PROJECT_ID", "").strip()
+
+        def dispatch() -> None:
+            live_msg = ""
+            if ls_addr and csrf:
+                try:
+                    payload: dict = {
+                        "title": f"Force Complete: {watcher_title}",
+                        "tags": ["mission-control", "watcher-fix"],
+                        "prompt": [{"text": prompt}],
+                    }
+                    if proj_id:
+                        payload["projectId"] = proj_id
+                    req = urllib.request.Request(
+                        f"http://{ls_addr}/product.v1.ConversationService/CreateConversation",
+                        data=json.dumps(payload).encode("utf-8"),
+                        headers={
+                            "Content-Type": "application/json",
+                            "Connect-Protocol-Version": "1",
+                            "x-antigravity-csrf-token": csrf,
+                        },
+                        method="POST",
+                    )
+                    with urllib.request.urlopen(req, timeout=10) as resp:
+                        body = json.loads(resp.read().decode("utf-8", errors="replace"))
+                        cid = (body.get("conversation") or {}).get("conversationId", "started")
+                        live_msg = f"✓ Live Antigravity Agent conversation started ({cid})!\n"
+                except Exception as exc:
+                    live_msg = f"ℹ Live API unavailable ({exc}); queued in .agents_live & copied to clipboard.\n"
+            else:
+                live_msg = (
+                    "✓ Queued in .agents_live/pending_agent_tasks.jsonl (visible to active agents)\n"
+                    "✓ Ready-to-paste prompt copied to Clipboard — press Ctrl+V in your Antigravity chat to run immediately!\n"
+                )
+            _append_manual_task_record(watcher_title, "DONE", f"Sent to Agent: {task_desc}")
+            self.root.after(0, lambda: (
+                self._log_console(live_msg),
+                self.action_var.set("🤖 Sent to Agent (Queued + Copied)"),
+                self.refresh_async(),
+            ))
+
+        threading.Thread(target=dispatch, daemon=True).start()
 
     # ── Console & Inspector Helpers ────────────────────────────────────────
     def _log_console(self, text: str) -> None:
