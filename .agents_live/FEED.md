@@ -1,5 +1,20 @@
 # Live agent activity (newest first, information only)
 
+- 11:35 [agent not identified] changed: .agents_live/events.jsonl
+- 11:35 [agent not identified] changed: .agents_live/FEED.md
+- 11:35 [agent not identified] changed: .agents_live/events.jsonl
+- 11:35 [agent not identified] changed: .agents_live/FEED.md
+- 11:35 [agent not identified] changed: .agents_live/events.jsonl
+- 11:35 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
+- 11:35 [agent not identified] changed: .agents_live/FEED.md
+- 11:35 [antigravity] cloud write: gsheets mutate
+- 11:35 [agent not identified] changed: .agents_live/events.jsonl
+- 11:35 [agent not identified] changed: .agents_live/FEED.md
+- 11:34 [agent not identified] changed: .agents_live/events.jsonl
+- 11:34 [agent not identified] changed: .agents_live/FEED.md
+- 11:34 [agent not identified] changed: .agents_live/events.jsonl
+- 11:34 [agent not identified] changed: .agents_live/FEED.md
+- 11:34 [agent not identified] commit: 68dd3311 Update project engine and documentation
 - 11:34 [agent not identified] changed: .agents_live/events.jsonl
 - 11:34 [agent not identified] changed: .agents_live/FEED.md
 - 11:34 [agent not identified] changed: .agents_live/events.jsonl
@@ -25,18 +40,3 @@
 - 11:34 [agent not identified] changed: .agents_live/FEED.md
 - 11:34 [agent not identified] commit: 15ec7802 Update project engine and documentation
 - 11:34 [agent not identified] changed: .agents_live/events.jsonl
-- 11:34 [agent not identified] changed: .agents_live/FEED.md
-- 11:33 [agent not identified] changed: .agents_live/events.jsonl
-- 11:33 [agent not identified] changed: .agents_live/FEED.md
-- 11:33 [agent not identified] changed: .agents_live/events.jsonl
-- 11:33 [agent not identified] changed: .agents_live/FEED.md
-- 11:33 [agent not identified] changed: engine/scripts_catalog.csv
-- 11:33 [agent not identified] changed: engine/SCRIPTS_CATALOG.md
-- 11:33 [agent not identified] changed: architecture/architecture image/script_categories.png
-- 11:33 [agent not identified] changed: .agents_live/events.jsonl
-- 11:33 [agent not identified] changed: .agents_live/architecture_state.json
-- 11:33 [agent not identified] changed: .agents_live/FEED.md
-- 11:33 [architecture-watcher] note: redrew script_categories; check that README.md and architecture/ still describe them
-- 11:33 [architecture-watcher] note: added to the script catalog, check category and purpose: engine/scripts/watch_pdf_library.py
-- 11:33 [agent not identified] changed: .agents_live/events.jsonl
-- 11:33 [agent not identified] changed: .agents_live/FEED.md
