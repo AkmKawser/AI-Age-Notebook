@@ -29,3 +29,12 @@ Subject-specific mandatory rules for **Project 3 — `3. Artificial Intelligence
 - **Live Index in AI Master Sheet (`Source Links` tab):** Every book (and any newly added future book) is cataloged with its category/subfolder, exact title, Drive File ID, and direct clickable Drive URL.
 - **Local On-Demand Text Cache (`.ai-age-notebook/sources/`):** Extracted chapter text, `outline.md` (TOC), and figure references are cached outside the repo so agents can search across all 87+ books in seconds without re-downloading large PDFs.
 - **Git-Tracked Registry Only:** Only lightweight metadata (this rule file, scripts, and the AI Master Sheet links) lives in Git — never copyrighted PDFs or raw book screenshots.
+
+---
+
+## AI-Rule 3: Proper Book Title & Inside-Book Author Extraction
+
+- **`Source Name` column (Book Title):** Write **only the proper book title** verified from the PDF's real title/copyright page (never guess from filenames). If the official title is long, use **only the main title before the colon (`:`), dash (`—` / `-`), or subtitle**.
+- **NEVER put the author's name inside `Source Name`.**
+- **`Author / Creator` column:** Always extract the exact author name(s) from **inside the book** (title/copyright page or PDF metadata) and place them strictly in `Author / Creator`.
+- **PDF Library Watcher:** Track additions, renames, folder moves, modifications, and deletions across watched Drive book folders (PDF files only) using `engine/scripts/watch_pdf_library.py` and `engine/scripts/run_pdf_library_watch.ps1` (`engine/state/pdf_library_status.md`).
