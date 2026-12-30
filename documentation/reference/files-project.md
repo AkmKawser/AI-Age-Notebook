@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-197 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+198 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -282,6 +282,7 @@ The writing rules every note must pass.
 
 | File | Purpose | Use case |
 |---|---|---|
+| `rules-artificial_intelligence.md` | Note: Rules artificial intelligence | Read for this topic |
 | `rules-system_design.md` | The extra rules for System Design | Read together with the universal rules for System Design work |
 | `universal_rules.md` | The rules for every subject | The single source of truth, read before writing any note |
 
