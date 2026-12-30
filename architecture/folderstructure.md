@@ -15,6 +15,11 @@ AI-Age-Notebook/   (branch: main)
 │   ├── watcher_control_gui.py      # Fixed 58/42 GUI, 9 rich cards, Card 1B (Planned Books), Rule 168 Auto-Heal
 │   ├── watcher_app.ico / .png      # Multi-resolution custom app icon (16–256 px)
 │   └── make_watcher_icon.py        # Icon generator script
+├── docs_gui/                       # ★ Plane 4: Architecture & Rules Hub Desktop App
+│   ├── docs_hub_gui.py             # Desktop hub for browsing architecture docs & rules
+│   ├── Docs_Hub.vbs                # Silent Windows taskbar launcher (zero console popup)
+│   ├── docs_app.ico / .png         # Multi-resolution custom app icon (16–256 px)
+│   └── make_docs_icon.py           # Icon generator script
 ├── presentations/                  # ★ Standalone Interactive HTML Slide Decks (Rules 159 & 166 F1–F8)
 │   ├── science-of-backend/         # Flagship 7-slide benchmark HTML deck
 │   ├── agentic-ai-0-1-intro/       # Agentic AI 0.1 Interactive HTML deck

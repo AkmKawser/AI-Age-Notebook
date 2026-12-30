@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-75 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+79 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -59,6 +59,17 @@ Conversation record.
 | File | Purpose | Use case |
 |---|---|---|
 | `chatLog.md` | Running record of requests and what was done | Look up why a change was made |
+
+## `docs_gui/`
+
+Windows taskbar desktop app for browsing architecture docs and rules.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `Docs_Hub.vbs` | File: Docs Hub | Kept with this topic |
+| `docs_app.ico` | File: Docs app | Kept with this topic |
+| `docs_app.png` | Picture: Docs app | Figure used by the notes in this area |
+| `make_docs_icon.py` | Generate crisp multi-resolution Windows app icon for AI-Age-Notebook Architecture & Rules Hub. | Run or imported by the note tools |
 
 ## `documentation/`
 

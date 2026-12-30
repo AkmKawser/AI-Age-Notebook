@@ -656,6 +656,10 @@
    "The writing rules every note must pass."
   ],
   [
+   "docs_gui",
+   "Windows taskbar desktop app for browsing architecture docs and rules."
+  ],
+  [
    "architecture*",
    "How the project is designed."
   ],
