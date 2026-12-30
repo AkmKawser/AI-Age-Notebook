@@ -1710,7 +1710,7 @@ Starting 2026-12-27 (set by the user), **Pro C4-Plus** is the **default diagram 
 | Book | always a Google Drive link from the user | yes |
 | Course | always a Google Drive link from the user | yes |
 | Random (article, image, audio, document, note) | a file dropped into `Ingestion/Random/` (uploaded to `<Category>/Random Sources/` on Drive, Rule 160) | yes |
-| URL (web page, official docs, RFC, blog post, YouTube video, GitHub repo) | a URL pasted directly in chat | yes |
+| URL (any link: Google Drive link, website, docs, RFC, blog, YouTube video, GitHub repo) | any link pasted directly in chat | yes |
 | Web research | the agent finds it with search and page tools | yes, with the date read |
 | Training knowledge | already inside the model | no, never cited |
 
