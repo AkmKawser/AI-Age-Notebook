@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1643 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1644 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -1363,6 +1363,7 @@ The Networking series: note text, learning lists and builders.
 | File | Purpose | Use case |
 |---|---|---|
 | `note_standards_ledger.json` | Data or settings: Note standards ledger | Read by the script of the same area |
+| `pdf_library_events.jsonl` | File: Pdf library events | Kept with this topic |
 | `pdf_library_snapshot.json` | Data or settings: Pdf library snapshot | Read by the script of the same area |
 | `pdf_library_status.md` | Note: Pdf library status | Read for this topic |
 | `pdf_library_watch_config.json` | Data or settings: Pdf library watch config | Read by the script of the same area |

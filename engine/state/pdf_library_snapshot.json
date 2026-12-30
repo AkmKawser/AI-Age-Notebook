@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 23:45:45",
+  "updated_at": "2026-12-31 12:05:09 AM",
   "count": 105,
   "books": {
     "1adZBbYE0MWl0ctdaXwhWiy8fxvsXK3qQ": {
@@ -264,7 +264,9 @@
       "account": "kawserrabbi3@gmail.com",
       "subject": "Artificial Intelligence",
       "size": "25008277",
-      "modifiedTime": "2026-12-28T00:55:04.000Z"
+      "modifiedTime": "2026-12-28T00:55:04.000Z",
+      "title": "Build a DeepSeek Model (From Scratch)",
+      "author": "Raj Abhijit Dandekar, Rajat Dandekar, Naman Dwivedi & Sreedath Panat"
     },
     "1wphVb1wMzdTi-6cyYT839XE8QuWOI-vG": {
       "id": "1wphVb1wMzdTi-6cyYT839XE8QuWOI-vG",
@@ -297,7 +299,9 @@
       "account": "kawserrabbi3@gmail.com",
       "subject": "Artificial Intelligence",
       "size": "24449346",
-      "modifiedTime": "2026-12-27T15:54:48.000Z"
+      "modifiedTime": "2026-12-27T15:54:48.000Z",
+      "title": "Fine-Tuning AI",
+      "author": "Laurence Moroney"
     },
     "1sMxTg77bvI9gyjKv-SynzBe04nbPiGff": {
       "id": "1sMxTg77bvI9gyjKv-SynzBe04nbPiGff",
@@ -638,7 +642,9 @@
       "account": "kawserrabbi3@gmail.com",
       "subject": "Artificial Intelligence",
       "size": "84417489",
-      "modifiedTime": "2026-12-23T22:56:27.630Z"
+      "modifiedTime": "2026-12-23T22:56:27.630Z",
+      "title": "Systems Thinking for Agentic AI",
+      "author": "Ediz Najim"
     },
     "1CZlTXPG6UuNq-cuIZxFkn0srz3pEzACH": {
       "id": "1CZlTXPG6UuNq-cuIZxFkn0srz3pEzACH",
@@ -671,7 +677,9 @@
       "account": "kawserrabbi3@gmail.com",
       "subject": "Artificial Intelligence",
       "size": "33718766",
-      "modifiedTime": "2026-12-01T19:16:42.000Z"
+      "modifiedTime": "2026-12-01T19:16:42.000Z",
+      "title": "Agentic AI Engineering",
+      "author": "Mohsen Amiribesheli"
     },
     "1aWBguZQpmpt-VLg39z2p89HjrW70OKIK": {
       "id": "1aWBguZQpmpt-VLg39z2p89HjrW70OKIK",
@@ -781,7 +789,9 @@
       "account": "kawserrabbi3@gmail.com",
       "subject": "Artificial Intelligence",
       "size": "7836885",
-      "modifiedTime": "2026-12-29T10:29:52.000Z"
+      "modifiedTime": "2026-12-29T10:29:52.000Z",
+      "title": "AI Agents: The Definitive Guide",
+      "author": "Nicole Koenigstein"
     },
     "13i9KRvXfGlYaDVqYR5E6BBaacUNaTXRB": {
       "id": "13i9KRvXfGlYaDVqYR5E6BBaacUNaTXRB",
@@ -792,7 +802,9 @@
       "account": "kawserrabbi3@gmail.com",
       "subject": "Artificial Intelligence",
       "size": "4077823",
-      "modifiedTime": "2026-11-21T17:34:10.000Z"
+      "modifiedTime": "2026-11-21T17:34:10.000Z",
+      "title": "The AI Engineering Bootcamp",
+      "author": "Dr. Greg Loughnane, Christopher Brousseau & C. S. Alexiuk"
     },
     "1E47whbWE6_SOXVAKQigBLYZejj80WOAK": {
       "id": "1E47whbWE6_SOXVAKQigBLYZejj80WOAK",
@@ -825,7 +837,9 @@
       "account": "kawserrabbi3@gmail.com",
       "subject": "Artificial Intelligence",
       "size": "1311945",
-      "modifiedTime": "2026-12-23T17:35:40.752Z"
+      "modifiedTime": "2026-12-23T17:35:40.752Z",
+      "title": "Agent Skills for Browser Automation",
+      "author": "Yuri Syuganov"
     },
     "15X6qfL6GoSIst_jM_zFlLFXlJ5fAZRYH": {
       "id": "15X6qfL6GoSIst_jM_zFlLFXlJ5fAZRYH",
@@ -847,7 +861,9 @@
       "account": "kawserrabbi3@gmail.com",
       "subject": "Artificial Intelligence",
       "size": "10136024",
-      "modifiedTime": "2026-12-29T19:28:08.292Z"
+      "modifiedTime": "2026-12-29T19:28:08.292Z",
+      "title": "Build a Reasoning Model (From Scratch)",
+      "author": "Sebastian Raschka"
     },
     "1txAtIA9M7bYyN2mnan3Bp3NzUYklHTAV": {
       "id": "1txAtIA9M7bYyN2mnan3Bp3NzUYklHTAV",
@@ -902,7 +918,9 @@
       "account": "kawserrabbi3@gmail.com",
       "subject": "Artificial Intelligence",
       "size": "13037195",
-      "modifiedTime": "2026-11-16T13:31:18.000Z"
+      "modifiedTime": "2026-11-16T13:31:18.000Z",
+      "title": "Building Agentic AI Systems (Second Edition)",
+      "author": "Anjanava Biswas & Wrick Talukdar"
     },
     "1g_-qja7jbeak8aIkkjg1e7z1ZPNN3tbP": {
       "id": "1g_-qja7jbeak8aIkkjg1e7z1ZPNN3tbP",
@@ -913,7 +931,9 @@
       "account": "kawserrabbi3@gmail.com",
       "subject": "Artificial Intelligence",
       "size": "23408874",
-      "modifiedTime": "2026-12-27T07:58:42.000Z"
+      "modifiedTime": "2026-12-27T07:58:42.000Z",
+      "title": "Building Live Voice Agents",
+      "author": "Heiko Hotz & Sokratis Kartakis"
     },
     "1RCo4gKyeROWfZ5uFZceBwqTahbUf9XPl": {
       "id": "1RCo4gKyeROWfZ5uFZceBwqTahbUf9XPl",
@@ -924,7 +944,9 @@
       "account": "kawserrabbi3@gmail.com",
       "subject": "Artificial Intelligence",
       "size": "33435740",
-      "modifiedTime": "2026-11-29T00:34:22.000Z"
+      "modifiedTime": "2026-11-29T00:34:22.000Z",
+      "title": "Advanced Claude Code",
+      "author": "Javier Rayón"
     },
     "10HiXsVPrKDfgjS6eawZd2-Nq_OKqFuJ0": {
       "id": "10HiXsVPrKDfgjS6eawZd2-Nq_OKqFuJ0",
@@ -946,7 +968,9 @@
       "account": "kawserrabbi3@gmail.com",
       "subject": "Artificial Intelligence",
       "size": "18230341",
-      "modifiedTime": "2026-12-13T04:38:13.137Z"
+      "modifiedTime": "2026-12-13T04:38:13.137Z",
+      "title": "Building Claude Skills",
+      "author": "Pietro Montaldo"
     },
     "1ZOH9NV3559c2x24f1JRrTPWg2qxvzUEA": {
       "id": "1ZOH9NV3559c2x24f1JRrTPWg2qxvzUEA",
@@ -979,7 +1003,9 @@
       "account": "kawserrabbi3@gmail.com",
       "subject": "Artificial Intelligence",
       "size": "22155787",
-      "modifiedTime": "2026-11-28T03:51:12.000Z"
+      "modifiedTime": "2026-11-28T03:51:12.000Z",
+      "title": "Learn Claude AI by Building 9 Projects",
+      "author": "Bogdan Vaida"
     },
     "1Ln_vtGE626N8bdcGFOnkVHHVSYCiy6Uk": {
       "id": "1Ln_vtGE626N8bdcGFOnkVHHVSYCiy6Uk",
@@ -1012,7 +1038,9 @@
       "account": "kawserrabbi3@gmail.com",
       "subject": "Artificial Intelligence",
       "size": "40526801",
-      "modifiedTime": "2026-12-29T19:32:40.275Z"
+      "modifiedTime": "2026-12-29T19:32:40.275Z",
+      "title": "Domain-Specific Small Language Models",
+      "author": "Guglielmo Iozzia"
     },
     "1YAhQvyfZ6bO0SYiIIJnWdoX6QO1aXAy6": {
       "id": "1YAhQvyfZ6bO0SYiIIJnWdoX6QO1aXAy6",
@@ -1023,7 +1051,9 @@
       "account": "kawserrabbi3@gmail.com",
       "subject": "Artificial Intelligence",
       "size": "7592674",
-      "modifiedTime": "2026-11-01T20:27:26.000Z"
+      "modifiedTime": "2026-11-01T20:27:26.000Z",
+      "title": "Graph Engineering for Agentic AI Systems",
+      "author": "Ken Huang"
     },
     "1rIgwyG5cnMDw-SyaKDgn8ImifRf8iRrQ": {
       "id": "1rIgwyG5cnMDw-SyaKDgn8ImifRf8iRrQ",
@@ -1045,7 +1075,9 @@
       "account": "kawserrabbi3@gmail.com",
       "subject": "Artificial Intelligence",
       "size": "6419597",
-      "modifiedTime": "2026-10-21T01:58:04.000Z"
+      "modifiedTime": "2026-10-21T01:58:04.000Z",
+      "title": "Harness Engineering",
+      "author": "Ian Johnson"
     },
     "1ANRgYwBu_eS6IyUGIaNEn_IgsvNA0S_K": {
       "id": "1ANRgYwBu_eS6IyUGIaNEn_IgsvNA0S_K",
@@ -1067,7 +1099,9 @@
       "account": "kawserrabbi3@gmail.com",
       "subject": "Artificial Intelligence",
       "size": "8989663",
-      "modifiedTime": "2026-10-31T03:01:34.031Z"
+      "modifiedTime": "2026-10-31T03:01:34.031Z",
+      "title": "Loop Engineering for AI Agents",
+      "author": "Enrico Papalini"
     },
     "1FQbWW1iFKBpyKWEUIjL_xPem4ztWHEHH": {
       "id": "1FQbWW1iFKBpyKWEUIjL_xPem4ztWHEHH",
@@ -1144,7 +1178,9 @@
       "account": "kawserrabbi3@gmail.com",
       "subject": "Artificial Intelligence",
       "size": "13505683",
-      "modifiedTime": "2026-12-27T18:02:42.000Z"
+      "modifiedTime": "2026-12-27T18:02:42.000Z",
+      "title": "Scaling Search and Retrieval for Contextual AI",
+      "author": "Nicholas Knize"
     },
     "1RtTDpUPsZBnurRglX5VLea4OyC5SHPpH": {
       "id": "1RtTDpUPsZBnurRglX5VLea4OyC5SHPpH",
@@ -1155,7 +1191,181 @@
       "account": "kawserrabbi3@gmail.com",
       "subject": "Artificial Intelligence",
       "size": "14633767",
-      "modifiedTime": "2026-12-28T15:22:51.613Z"
+      "modifiedTime": "2026-12-28T15:22:51.613Z",
+      "title": "Agent Skills",
+      "author": "Lucas B. Nicolosi Soares"
     }
-  }
+  },
+  "prev_count": 86,
+  "last_scan_diff": {
+    "ADDED": 19,
+    "DELETED": 0,
+    "RENAMED": 0,
+    "MOVED": 0,
+    "MODIFIED": 0
+  },
+  "last_change_summary": {
+    "at": "2026-12-31 12:05:09 AM",
+    "prev_count": 86,
+    "new_count": 105,
+    "added": 19,
+    "deleted": 0,
+    "renamed": 0,
+    "moved": 0,
+    "modified": 0
+  },
+  "recent_added_books": [
+    {
+      "id": "1I5BWhkIUUyDgTbjyWx43n6MMXYqzKI7a",
+      "title": "Domain-Specific Small Language Models",
+      "author": "Guglielmo Iozzia",
+      "folder": "/",
+      "filename": "Domain-Specific Small Language Models.pdf",
+      "added_at": "2026-12-31 12:05:09 AM"
+    },
+    {
+      "id": "1P9f4WoclUz4caWk-UUnonL_r5WXjBWvj",
+      "title": "Build a Reasoning Model (From Scratch)",
+      "author": "Sebastian Raschka",
+      "folder": "Build a",
+      "filename": "Build a Reasoning Model.pdf",
+      "added_at": "2026-12-31 12:05:09 AM"
+    },
+    {
+      "id": "1boVtZl9h4Fbp2vFlXhHxO7HImuQOR3JN",
+      "title": "AI Agents: The Definitive Guide",
+      "author": "Nicole Koenigstein",
+      "folder": "/",
+      "filename": "ai-agents-definitive-deployment-production.pdf",
+      "added_at": "2026-12-31 12:05:09 AM"
+    },
+    {
+      "id": "1RtTDpUPsZBnurRglX5VLea4OyC5SHPpH",
+      "title": "Agent Skills",
+      "author": "Lucas B. Nicolosi Soares",
+      "folder": "Skills",
+      "filename": "agent-skills-practical-packaging-expertise.pdf",
+      "added_at": "2026-12-31 12:05:09 AM"
+    },
+    {
+      "id": "1FCK_iEFZl3vjWdepLLfIGOyfD7LqMnNy",
+      "title": "Build a DeepSeek Model (From Scratch)",
+      "author": "Raj Abhijit Dandekar, Rajat Dandekar, Naman Dwivedi & Sreedath Panat",
+      "folder": "2.GENERATIVE AI/LLM & LLMOps",
+      "filename": "build-deepseek-model-scratch.pdf",
+      "added_at": "2026-12-31 12:05:09 AM"
+    },
+    {
+      "id": "1DeNzz9YIEkfV1nYz8aai2-mxNwRo6WAZ",
+      "title": "Scaling Search and Retrieval for Contextual AI",
+      "author": "Nicholas Knize",
+      "folder": "/",
+      "filename": "scaling-search-retrieval-contextual-ai-structures.pdf",
+      "added_at": "2026-12-31 12:05:09 AM"
+    },
+    {
+      "id": "12L2VRFS9zhqeAVCFm7Irx39BKm-hUYKq",
+      "title": "Fine-Tuning AI",
+      "author": "Laurence Moroney",
+      "folder": "2.GENERATIVE AI/LLM & LLMOps",
+      "filename": "fine-tuning-ai-customizing-large-language-models.pdf",
+      "added_at": "2026-12-31 12:05:09 AM"
+    },
+    {
+      "id": "1g_-qja7jbeak8aIkkjg1e7z1ZPNN3tbP",
+      "title": "Building Live Voice Agents",
+      "author": "Heiko Hotz & Sokratis Kartakis",
+      "folder": "/",
+      "filename": "building-live-voice-agents-deploying-production.pdf",
+      "added_at": "2026-12-31 12:05:09 AM"
+    },
+    {
+      "id": "1YJWp-6CydCBZnopvrKtCliPLEADvh-zp",
+      "title": "Systems Thinking for Agentic AI",
+      "author": "Ediz Najim",
+      "folder": "/",
+      "filename": "[BEST] systems-thinking-agentic-ai-software-architects.pdf",
+      "added_at": "2026-12-31 12:05:09 AM"
+    },
+    {
+      "id": "1DFCIcWnMp77b1u_D2PFPdavhR4zrLNGd",
+      "title": "Agent Skills for Browser Automation",
+      "author": "Yuri Syuganov",
+      "folder": "Automation",
+      "filename": "agent-skills-browser-automation-ai-augmented.pdf",
+      "added_at": "2026-12-31 12:05:09 AM"
+    },
+    {
+      "id": "1JP2LMrJyBajqGe7kDrVYf1UnKn4iUyYR",
+      "title": "Building Claude Skills",
+      "author": "Pietro Montaldo",
+      "folder": "Claude Code",
+      "filename": "Building Claude Skills.pdf",
+      "added_at": "2026-12-31 12:05:09 AM"
+    },
+    {
+      "id": "1wy412HJsrZc529JGKWX6ChJLkhHSPxC2",
+      "title": "Agentic AI Engineering",
+      "author": "Mohsen Amiribesheli",
+      "folder": "/",
+      "filename": "agentic-ai-engineering-secure-production-grade.pdf",
+      "added_at": "2026-12-31 12:05:09 AM"
+    },
+    {
+      "id": "1RCo4gKyeROWfZ5uFZceBwqTahbUf9XPl",
+      "title": "Advanced Claude Code",
+      "author": "Javier Rayón",
+      "folder": "Claude Code",
+      "filename": "advanced-claude-code-development-software-factories.pdf",
+      "added_at": "2026-12-31 12:05:09 AM"
+    },
+    {
+      "id": "1x1DdvNibS8HunYqffSAcqjGc5dIZNt5_",
+      "title": "Learn Claude AI by Building 9 Projects",
+      "author": "Bogdan Vaida",
+      "folder": "Claude Code",
+      "filename": "learn-claude-ai-building-9-projects-practical.pdf",
+      "added_at": "2026-12-31 12:05:09 AM"
+    },
+    {
+      "id": "13i9KRvXfGlYaDVqYR5E6BBaacUNaTXRB",
+      "title": "The AI Engineering Bootcamp",
+      "author": "Dr. Greg Loughnane, Christopher Brousseau & C. S. Alexiuk",
+      "folder": "/",
+      "filename": "ai-engineering-bootcamp-build-ship-share.pdf",
+      "added_at": "2026-12-31 12:05:09 AM"
+    },
+    {
+      "id": "1Gx95kkyGMiKwG-y2qP1h7_4fD1eyaU7_",
+      "title": "Building Agentic AI Systems (Second Edition)",
+      "author": "Anjanava Biswas & Wrick Talukdar",
+      "folder": "/",
+      "filename": "building-agentic-ai-systems-engineering-deployment-2nd.pdf",
+      "added_at": "2026-12-31 12:05:09 AM"
+    },
+    {
+      "id": "1YAhQvyfZ6bO0SYiIIJnWdoX6QO1aXAy6",
+      "title": "Graph Engineering for Agentic AI Systems",
+      "author": "Ken Huang",
+      "folder": "Graph Engineering",
+      "filename": "graph-engineering-ai-agents-design-topolog.pdf",
+      "added_at": "2026-12-31 12:05:09 AM"
+    },
+    {
+      "id": "14U6T46IgWRb5ArIHkb3D18AkXqvETA7w",
+      "title": "Loop Engineering for AI Agents",
+      "author": "Enrico Papalini",
+      "folder": "Loop Engineering",
+      "filename": "loop-engineering-ai-agents-design-prompt.pdf",
+      "added_at": "2026-12-31 12:05:09 AM"
+    },
+    {
+      "id": "1-MqZBgPNVN7_NykxEp4aP5luI7scKJ_8",
+      "title": "Harness Engineering",
+      "author": "Ian Johnson",
+      "folder": "Harness Engineering",
+      "filename": "harness-engineering-non-deterministic-agents.pdf",
+      "added_at": "2026-12-31 12:05:09 AM"
+    }
+  ]
 }
