@@ -1846,3 +1846,23 @@ Folder for Artificial Intelligence. Holds the notes of this topic.
 |---|---|---|
 | `Artificial Intelligence — Master Outline & Document Directory.gsheet` | Spreadsheet: Artificial Intelligence — Master Outline & Document Directory | Track or compare |
 
+## `The Notebook/3. Artificial Intelligence/Agentic AI/`
+
+Folder for Agentic AI. Holds the notes of this topic.
+
+## `The Notebook/3. Artificial Intelligence/Agentic AI/0.1 Introduction to Agentic AI & Core Agent Loops (ReAct, Plan-and-Execute)/`
+
+Folder for Introduction to Agentic AI & Core Agent Loops (ReAct, Plan-and-Execute). Holds the notes of this topic.
+
+## `The Notebook/3. Artificial Intelligence/Agentic AI/0.1 Introduction to Agentic AI & Core Agent Loops (ReAct, Plan-and-Execute)/Assets/`
+
+Folder for Assets. Holds the notes of this topic.
+
+## `The Notebook/3. Artificial Intelligence/Agentic AI/0.1 Introduction to Agentic AI & Core Agent Loops (ReAct, Plan-and-Execute)/Assets/Images/`
+
+Folder for Images. Holds the notes of this topic.
+
+## `The Notebook/3. Artificial Intelligence/Agentic AI/0.1 Introduction to Agentic AI & Core Agent Loops (ReAct, Plan-and-Execute)/Slides - 0.1 Introduction to Agentic AI/`
+
+Slide decks for the note 0.1 Introduction to Agentic AI. Revise the note as slides.
+
