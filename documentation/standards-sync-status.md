@@ -1,7 +1,7 @@
 # Standards Sync Status (Auto-Generated · Dual Doc/Slide v3)
 
 > Managed by `engine/scripts/watch_standards_sync.py`. Do not edit by hand.
-> **Last Scan:** `2026-12-30 16:33` · **Doc Hash:** `DOC-93e5d2cb` · **Slide Hash:** `SLD-e1725277` · **Sheet Live Read:** `False`
+> **Last Scan:** `2026-12-30 16:34` · **Doc Hash:** `DOC-93e5d2cb` · **Slide Hash:** `SLD-51fdf937` · **Sheet Live Read:** `False`
 > **Master Sheet:** [`1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`](https://docs.google.com/spreadsheets/d/1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0/edit)
 
 ## 1. Summary Dashboard
@@ -19,7 +19,7 @@ Total Topics: **0** · Planned: **0**
 |---|---|---|---|
 | Doc | 9-Section Note Standard (Rule 116/138/151) | `documentation/note-gold-standard.md` | `227dfb46` |
 | Doc | Universal Note Builder (Rule 151) | `engine/scripts/universal_note_builder.py` | `bae457ca` |
-| Slide | Cartoon Movie Slide Standard (Rule 152) | `documentation/slide-gold-standard.md` | `c5161d63` |
+| Slide | Cartoon Movie Slide Standard (Rule 152) | `documentation/slide-gold-standard.md` | `ed8741b4` |
 | Slide | Cartoon Movie Engine (Rule 152) | `engine/scripts/render_cartoon_movie.py` | `912620f2` |
 | Doc | Pro C4-Plus 4K Diagram Engine | `engine/scripts/pro_c4_diagrams.py` | `e9ca0f11` |
 | Slide | Universal Opener Module | `engine/scripts/gdocs_notes/slides/universal_opener.py` | `3f13e803` |
@@ -27,7 +27,7 @@ Total Topics: **0** · Planned: **0**
 | Doc | System Design Rules | `rules/rules-system_design.md` | `7274bdb1` |
 | Slide | Rules Gate Checker | `engine/scripts/watch_rules_gate.py` | `2b0bfe98` |
 
-## 3. Slide Sync — Synced (`SLD-e1725277`) — 0
+## 3. Slide Sync — Synced (`SLD-51fdf937`) — 0
 
 _None currently match the active slide standard hash._
 

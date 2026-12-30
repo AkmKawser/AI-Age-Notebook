@@ -5,6 +5,21 @@
 - 16:34 [agent not identified] changed: .agents_live/events.jsonl
 - 16:34 [agent not identified] changed: .agents_live/FEED.md
 - 16:34 [agent not identified] changed: .agents_live/events.jsonl
+- 16:34 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
+- 16:34 [agent not identified] changed: .agents_live/FEED.md
+- 16:34 [agent not identified] changed: .agents_live/events.jsonl
+- 16:34 [agent not identified] changed: .agents_live/FEED.md
+- 16:34 [agent not identified] commit: ae06e44d Update project engine and documentation
+- 16:34 [agent not identified] changed: engine/state/sheet_standards_changelog_raw.json
+- 16:34 [agent not identified] changed: engine/state/note_standards_ledger.json
+- 16:34 [agent not identified] changed: documentation/standards-sync-status.md
+- 16:34 [agent not identified] changed: .agents_live/events.jsonl
+- 16:34 [standards-watcher] note: Standards changed: Slide Sync SLD-e1725277 -  SLD-51fdf937 (Slide (Cartoon Movie / R152)). Older Synced rows flipped to Needs Update — run sheet_standards_sync_
+- 16:34 [agent not identified] changed: .agents_live/events.jsonl
+- 16:34 [agent not identified] changed: .agents_live/FEED.md
+- 16:34 [agent not identified] changed: .agents_live/events.jsonl
+- 16:34 [agent not identified] changed: .agents_live/FEED.md
+- 16:34 [agent not identified] changed: .agents_live/events.jsonl
 - 16:34 [agent not identified] changed: .agents_live/FEED.md
 - 16:34 [agent not identified] changed: documentation/slide-gold-standard.md
 - 16:34 [agent not identified] changed: .agents_live/events.jsonl
@@ -25,18 +40,3 @@
 - 16:33 [agent not identified] changed: .agents_live/events.jsonl
 - 16:33 [agent not identified] changed: .agents_live/FEED.md
 - 16:33 [agent not identified] commit: 3a110fa6 Update project engine and documentation
-- 16:33 [agent not identified] changed: engine/state/standards_changelog_history.json
-- 16:33 [agent not identified] changed: engine/state/sheet_standards_changelog_raw.json
-- 16:33 [agent not identified] changed: engine/state/note_standards_ledger.json
-- 16:33 [agent not identified] changed: documentation/standards-sync-status.md
-- 16:33 [agent not identified] changed: .agents_live/events.jsonl
-- 16:33 [agent not identified] changed: .agents_live/FEED.md
-- 16:33 [standards-watcher] note: Standards changed: Doc Sync DOC-3b2f93e6 -  DOC-93e5d2cb (Universal Rules (R152)); Slide Sync SLD-cdd41841 -  SLD-e1725277 (Universal Rules (R152)). Older Synce
-- 16:33 [agent not identified] changed: .agents_live/events.jsonl
-- 16:33 [agent not identified] changed: .agents_live/FEED.md
-- 16:33 [agent not identified] commit: c41ba587 auto-sync: update universal rules and chat log (2026-12-30 16:33)
-- 16:33 [agent not identified] changed: .agents_live/events.jsonl
-- 16:33 [agent not identified] changed: .agents_live/FEED.md
-- 16:33 [agent not identified] changed: .agents_live/events.jsonl
-- 16:33 [agent not identified] changed: .agents_live/FEED.md
-- 16:33 [agent not identified] changed: .agents_live/events.jsonl
