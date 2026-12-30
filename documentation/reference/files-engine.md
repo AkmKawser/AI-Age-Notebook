@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1644 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1645 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -315,6 +315,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `watch_diagrams.cpython-314.pyc` | File: Watch diagrams.cpython 314 | Kept with this topic |
 | `watch_documentation.cpython-314.pyc` | File: Watch documentation.cpython 314 | Kept with this topic |
 | `watch_github_autopush.cpython-314.pyc` | File: Watch github autopush.cpython 314 | Kept with this topic |
+| `watch_pdf_library.cpython-314.pyc` | File: Watch pdf library.cpython 314 | Kept with this topic |
 | `watch_rules_gate.cpython-314.pyc` | File: Watch rules gate.cpython 314 | Kept with this topic |
 | `watch_sheet_drive_sync.cpython-314.pyc` | File: Watch sheet drive sync.cpython 314 | Kept with this topic |
 | `watch_sheet_standards.cpython-314.pyc` | File: Watch sheet standards.cpython 314 | Kept with this topic |

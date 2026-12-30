@@ -172,7 +172,7 @@ The writing rules every note must pass.
 | `make_watcher_icon.py` | Generate crisp multi-resolution Windows app icon for AI-Age Watcher Control. | Run or imported by the note tools |
 | `watcher_app.ico` | File: Watcher app | Kept with this topic |
 | `watcher_app.png` | Picture: Watcher app | Figure used by the notes in this area |
-| `watcher_control_gui.py` | AI-Age-Notebook Mission Control — Full-size Windows GUI to monitor, control, audit completed vs. incomplete tasks, and manually force-sync all repository watchers (zero external dependencies; built-in tkinter + ttk). | Run or imported by the note tools |
+| `watcher_control_gui.py` | AI-Age-Notebook Mission Control — Full-size Windows GUI to monitor, control, audit completed vs. incomplete tasks, track PDF book diffs (Title/Author/Folder), and manually force-scan all 9 repository watchers (12-hour AM | Run or imported by the note tools |
 
 ## `watcher_gui/__pycache__/`
 
