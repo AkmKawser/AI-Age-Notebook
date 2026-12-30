@@ -1,42 +1,42 @@
 # Live agent activity (newest first, information only)
 
+- 10:25 [agent not identified] changed: architecture/architecture image/architecture_overview.png
+- 10:25 [agent not identified] changed: .agents_live/events.jsonl
+- 10:25 [agent not identified] changed: .agents_live/FEED.md
+- 10:24 [agent not identified] changed: rules/universal_rules.md
+- 10:24 [agent not identified] changed: engine/scripts/architecture_diagrams/courses_and_books.py
+- 10:24 [agent not identified] changed: engine/scripts/architecture_diagrams/architecture_overview.py
 - 10:24 [agent not identified] changed: .agents_live/events.jsonl
 - 10:24 [agent not identified] changed: .agents_live/FEED.md
+- 10:24 [agent not identified] changed: architecture/architecture image/architecture_overview.png
 - 10:24 [agent not identified] changed: .agents_live/events.jsonl
+- 10:24 [agent not identified] changed: .agents_live/architecture_state.json
 - 10:24 [agent not identified] changed: .agents_live/FEED.md
+- 10:24 [architecture-watcher] note: redrew architecture_overview, courses_and_books; check that README.md and architecture/ still describe them
+- 10:24 [agent not identified] changed: architecture/architecture image/architecture_overview.png
 - 10:24 [agent not identified] changed: .agents_live/events.jsonl
 - 10:24 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
 - 10:24 [agent not identified] changed: .agents_live/FEED.md
-- 10:23 [agent not identified] changed: .agents_live/events.jsonl
-- 10:23 [agent not identified] changed: .agents_live/FEED.md
-- 10:23 [agent not identified] changed: .agents_live/events.jsonl
-- 10:23 [agent not identified] changed: .agents_live/FEED.md
-- 10:23 [agent not identified] changed: .agents_live/events.jsonl
-- 10:23 [agent not identified] changed: .agents_live/FEED.md
-- 10:23 [agent not identified] changed: .agents_live/events.jsonl
-- 10:23 [agent not identified] changed: .agents_live/FEED.md
-- 10:23 [agent not identified] changed: .agents_live/events.jsonl
-- 10:23 [agent not identified] changed: .agents_live/FEED.md
-- 10:23 [agent not identified] changed: .agents_live/events.jsonl
-- 10:23 [agent not identified] changed: .agents_live/FEED.md
-- 10:23 [agent not identified] changed: .agents_live/events.jsonl
-- 10:23 [agent not identified] changed: .agents_live/FEED.md
-- 10:23 [agent not identified] changed: engine/state/sheet_standards_changelog_raw.json
-- 10:23 [agent not identified] changed: engine/state/note_standards_ledger.json
-- 10:23 [agent not identified] changed: documentation/standards-sync-status.md
-- 10:23 [agent not identified] changed: .agents_live/events.jsonl
-- 10:23 [agent not identified] changed: .agents_live/FEED.md
-- 10:23 [agent not identified] commit: c268f50d Update project engine and documentation
-- 10:23 [agent not identified] changed: .agents_live/events.jsonl
-- 10:23 [agent not identified] changed: .agents_live/FEED.md
-- 10:23 [agent not identified] changed: .agents_live/events.jsonl
-- 10:23 [agent not identified] changed: .agents_live/FEED.md
-- 10:23 [agent not identified] changed: .agents_live/events.jsonl
-- 10:23 [agent not identified] changed: .agents_live/FEED.md
-- 10:22 [agent not identified] changed: .agents_live/events.jsonl
-- 10:22 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
-- 10:22 [agent not identified] changed: .agents_live/FEED.md
-- 10:22 [agent not identified] changed: documentation/reference/files-project.md
-- 10:22 [agent not identified] changed: documentation/reference/INDEX.md
-- 10:22 [agent not identified] changed: .agents_live/events.jsonl
-- 10:22 [agent not identified] changed: .agents_live/FEED.md
+- 10:24 [agent not identified] changed: .agents_live/events.jsonl
+- 10:24 [agent not identified] changed: .agents_live/FEED.md
+- 10:24 [agent not identified] commit: 47b439cf auto-sync: update universal rules and chat log (2026-12-30 10:24)
+- 10:24 [agent not identified] changed: engine/scripts/architecture_diagrams/courses_and_books.py
+- 10:24 [agent not identified] changed: architecture/architecture image/courses_and_books.png
+- 10:24 [agent not identified] changed: .agents_live/events.jsonl
+- 10:24 [agent not identified] changed: .agents_live/FEED.md
+- 10:24 [agent not identified] changed: architecture/architecture image/architecture_overview.png
+- 10:24 [agent not identified] changed: .agents_live/events.jsonl
+- 10:24 [agent not identified] changed: .agents_live/FEED.md
+- 10:24 [agent not identified] changed: rules/universal_rules.md
+- 10:24 [agent not identified] changed: engine/state/standards_changelog_history.json
+- 10:24 [agent not identified] changed: engine/state/sheet_standards_changelog_raw.json
+- 10:24 [agent not identified] changed: engine/state/note_standards_ledger.json
+- 10:24 [agent not identified] changed: engine/scripts/architecture_diagrams/courses_and_books.py
+- 10:24 [agent not identified] changed: engine/scripts/architecture_diagrams/architecture_overview.py
+- 10:24 [agent not identified] changed: documentation/standards-sync-status.md
+- 10:24 [agent not identified] changed: .agents_live/events.jsonl
+- 10:24 [agent not identified] changed: .agents_live/FEED.md
+- 10:24 [standards-watcher] note: Standards changed: Doc Sync DOC-20963ab3 -  DOC-e3725693 (Universal Rules (R152)); Slide Sync SLD-811665e0 -  SLD-c59aa10e (Universal Rules (R152)). Older Synce
+- 10:24 [agent not identified] changed: .agents_live/events.jsonl
+- 10:24 [agent not identified] changed: .agents_live/FEED.md
+- 10:24 [agent not identified] commit: 7a6f6ec6 Update project engine and documentation

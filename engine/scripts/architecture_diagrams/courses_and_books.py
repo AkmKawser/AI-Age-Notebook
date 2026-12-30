@@ -26,13 +26,14 @@ def node(cx, cy, kind, title, sub="", sub2="", num=None):
     if sub2: t(cx, cy + 94, sub2, 13, color="#555555")
     if num: s.append(step_circle(cx - 52, cy - 30, num))
 
-t(30, 40, "How a course or a PDF book becomes a note", 19, 700, anchor="start")
+t(30, 40, "How a course, book, random file, or URL becomes a note", 19, 700, anchor="start")
 
-s.append(tier_box(20, 70, 250, 590, "", GREEN))
-t(145, 98, "YOU GIVE", 16, 700, GREEN)
-node(145, 180, "app", "Course folder", ".md lessons, PDFs", "Google Drive")
-node(145, 360, "document", "PDF book", "Google Drive")
-node(145, 540, "disk", "Random file", "Ingestion/Random/")
+s.append(tier_box(20, 70, 250, 610, "", GREEN))
+t(145, 96, "YOU GIVE", 16, 700, GREEN)
+node(145, 165, "app", "Course folder", ".md lessons, PDFs", "Google Drive")
+node(145, 305, "document", "PDF book", "Google Drive")
+node(145, 445, "disk", "Random file", "Ingestion/Random/")
+node(145, 585, "wifi", "URL", "any link (Drive / web)", "docs, video, blog, repo")
 path((270, 360), (375, 360))
 
 node(430, 360, "gear", "Agent asks", "which subject", "and topic?", num=1)

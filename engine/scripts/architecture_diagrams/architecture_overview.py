@@ -39,8 +39,8 @@ def group(y, h, title, sub, color, items):
         s.append(icon(k, 92, iy, 0.65))
         t(132, iy - 3, a, 14.5, "start", 700); t(132, iy + 16, b, 12.5, "start", color="#555555")
 group(238, 355, "User sources", "you give these", "#1E7B1E", [
-    (328, "document", "Book", "Drive link"), (438, "app", "Course", "Drive link"),
-    (548, "disk", "Random", "link or Random folder")])
+    (320, "document", "Book", "Drive link"), (398, "app", "Course", "Drive link"),
+    (476, "disk", "Random", "Ingestion/Random/"), (554, "wifi", "URL", "any link (Drive / web)")])
 group(608, 245, "Agent sources", "the agent gets these itself", "#6B4C9A", [
     (693, "wifi", "Web research", "search + page tools"), (798, "chip", "Training knowledge", "never cited")])
 
