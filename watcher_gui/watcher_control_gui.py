@@ -341,13 +341,23 @@ def query_live_statuses() -> dict[str, tuple[str, str]]:
 
 def query_pdf_library_summary() -> tuple[str, str]:
     snap = STATE_DIR / "pdf_library_snapshot.json"
+    cfg = STATE_DIR / "pdf_library_watch_config.json"
+    label = "3.AGENTIC AI/.BOOKS"
+    acct = "kawserrabbi3@gmail.com"
+    if cfg.exists():
+        try:
+            f0 = json.loads(cfg.read_text(encoding="utf-8-sig")).get("folders", [{}])[0]
+            label = f0.get("label", label)
+            acct = f0.get("account", acct)
+        except Exception:
+            pass
     if not snap.exists():
         return ("Not seeded yet — click Scan Drive PDFs", "warn")
     try:
         d = json.loads(snap.read_text(encoding="utf-8-sig"))
         cnt = d.get("count", len(d.get("books", {})))
         ts = str(d.get("updated_at") or _fmt_mtime(snap))
-        return (f"{cnt} PDFs tracked (3.AGENTIC AI/.BOOKS)  ·  Last scan: {ts}", "ok")
+        return (f"{cnt} PDFs tracked ({acct} → {label})  ·  Last scan: {ts}", "ok")
     except Exception:
         return ("PDF snapshot readable", "info")
 
@@ -550,8 +560,8 @@ def query_task_audit(running: dict[str, list[int]], git_info: dict, events: list
 
 def query_running_watchers() -> dict[str, list[int]]:
     ps_cmd = (
-        "Get-CimInstance Win32_Process -Filter \"Name='python.exe' OR Name='pythonw.exe'\" "
-        "| Where-Object { $_.CommandLine -match 'watch_[a-z_]+\\.py' } "
+        "Get-CimInstance Win32_Process -Filter \"Name='python.exe' OR Name='pythonw.exe' OR Name='powershell.exe'\" "
+        "| Where-Object { $_.CommandLine -match 'watch_[a-z_]+\\.py' -or $_.CommandLine -like '*run_pdf_library_watch.ps1*-Watch*' } "
         "| Select-Object ProcessId, CommandLine "
         "| ConvertTo-Json -Compress"
     )
@@ -578,11 +588,25 @@ def query_running_watchers() -> dict[str, list[int]]:
         pid = int(item.get("ProcessId") or 0)
         if not pid:
             continue
+        if "run_pdf_library_watch.ps1" in cmd and "-Watch" in cmd:
+            found.setdefault(PDF_WATCHER_SCRIPT, []).append(pid)
+            continue
         for w in WATCHERS:
             if w["script"] in cmd:
                 found.setdefault(w["script"], []).append(pid)
                 break
     return found
+
+
+def start_pdf_daemon() -> None:
+    ps1 = SCRIPTS_DIR / "run_pdf_library_watch.ps1"
+    if not ps1.exists():
+        return
+    subprocess.Popen(
+        ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-File", str(ps1), "-Watch"],
+        cwd=str(REPO_ROOT),
+        creationflags=NO_WINDOW,
+    )
 
 
 def start_watcher(script: str, args: list[str]) -> None:
@@ -772,22 +796,28 @@ class WatcherControlApp:
                 "sb": sb, "accent": accent, "sb_lbl": sb_lbl,
             }
 
-        # Card 9: On-Demand PDF Book Library Tracker
+        # Card 9: Live PDF Book Library Watcher Daemon (auto-polls Drive every 5 min)
         pdf_card = tk.Frame(self.cards_frame, bg="#FFFFFF", padx=13, pady=10, highlightbackground="#F59E0B", highlightthickness=1)
         pdf_card.pack(fill="x", pady=5)
         ptop = tk.Frame(pdf_card, bg="#FFFFFF")
         ptop.pack(fill="x")
-        tk.Label(ptop, text="📚", font=("Segoe UI", 12), bg="#FFFFFF", width=2).pack(side="left")
+        self.pdf_dot = tk.Label(ptop, text="○", font=("Segoe UI", 14, "bold"), fg="#94A3B8", bg="#FFFFFF", width=2)
+        self.pdf_dot.pack(side="left")
         pinfo = tk.Frame(ptop, bg="#FFFFFF")
         pinfo.pack(side="left", fill="x", expand=True, padx=(4, 6))
         tk.Label(pinfo, text=f"{PDF_WATCHER_TITLE}  (watch_pdf_library.py · Rule 162)", font=("Segoe UI", 11, "bold"), fg="#0F172A", bg="#FFFFFF").pack(anchor="w")
-        tk.Label(pinfo, text="Tracks ADDED, RENAMED, MOVED, MODIFIED & DELETED PDFs in shared Drive book folders (PDF-only).", font=("Segoe UI", 9), fg="#475569", bg="#FFFFFF").pack(anchor="w")
+        tk.Label(pinfo, text="Auto-polls Drive every 5 min for ADDED, RENAMED, MOVED, MODIFIED & DELETED PDFs (PDF-only).", font=("Segoe UI", 9), fg="#475569", bg="#FFFFFF").pack(anchor="w")
 
         self.pdf_pill = tk.Label(ptop, text="…", font=("Segoe UI", 8, "bold"), fg="#065F46", bg="#ECFDF5", padx=7, pady=3, cursor="hand2")
         self.pdf_pill.pack(side="left", padx=(0, 6))
         self.pdf_pill.bind("<Button-1>", lambda e: self.focus_watcher_tasks(PDF_WATCHER_TITLE))
 
-        self._btn(ptop, "⚡ Scan Drive PDFs", "#B45309", self.force_pdf_scan, px=9, py=4, font_sz=8).pack(side="right", padx=2)
+        self.pdf_pid = tk.Label(ptop, text="STOPPED", font=("Consolas", 8, "bold"), fg="#64748B", bg="#F1F5F9", padx=7, pady=3)
+        self.pdf_pid.pack(side="left", padx=(0, 6))
+
+        self.pdf_toggle_btn = self._btn(ptop, "▶ Start", "#10B981", self.toggle_pdf_daemon, px=8, py=4, font_sz=8, width=7)
+        self.pdf_toggle_btn.pack(side="right", padx=2)
+        self._btn(ptop, "⚡ Scan Now", "#B45309", self.force_pdf_scan, px=8, py=4, font_sz=8).pack(side="right", padx=2)
         self._btn(ptop, "📄 Report", "#64748B", lambda: self.show_file_in_console(STATE_DIR / "pdf_library_status.md", "PDF Library Report"), px=7, py=4, font_sz=8).pack(side="right", padx=2)
 
         self.pdf_sb = tk.Frame(pdf_card, bg="#ECFDF5")
@@ -1092,7 +1122,7 @@ class WatcherControlApp:
 
     # ── Start / Stop / Restart Controls ────────────────────────────────────
     def start_all(self) -> None:
-        self.action_var.set("Starting all 8 watchers…")
+        self.action_var.set("Starting all 9 watchers…")
 
         def work() -> None:
             cur = query_running_watchers()
@@ -1101,9 +1131,27 @@ class WatcherControlApp:
                 if not cur.get(cfg["script"]):
                     start_watcher(cfg["script"], cfg["daemon_args"])
                     started += 1
+            if not cur.get(PDF_WATCHER_SCRIPT):
+                start_pdf_daemon()
+                started += 1
             self.root.after(900, lambda: (self.action_var.set(f"✓ Started {started} watcher(s)"), self.refresh_async()))
 
         threading.Thread(target=work, daemon=True).start()
+
+    def toggle_pdf_daemon(self) -> None:
+        pids = self.running.get(PDF_WATCHER_SCRIPT, [])
+        if pids:
+            self.action_var.set("Stopping PDF Library Watcher…")
+            def work() -> None:
+                stop_pids(pids)
+                self.root.after(500, lambda: (self.action_var.set("■ Stopped PDF Library Watcher"), self.refresh_async()))
+            threading.Thread(target=work, daemon=True).start()
+        else:
+            self.action_var.set("Starting PDF Library Watcher…")
+            def work() -> None:
+                start_pdf_daemon()
+                self.root.after(700, lambda: (self.action_var.set("▶ Started PDF Library Watcher"), self.refresh_async()))
+            threading.Thread(target=work, daemon=True).start()
 
     def stop_all(self) -> None:
         self.action_var.set("Stopping all watchers…")
@@ -1164,8 +1212,8 @@ class WatcherControlApp:
         self.running = running
         self.last_audit = audit
 
-        cnt = sum(1 for w in WATCHERS if running.get(w["script"]))
-        tot = len(WATCHERS)
+        cnt = sum(1 for w in WATCHERS if running.get(w["script"])) + (1 if running.get(PDF_WATCHER_SCRIPT) else 0)
+        tot = len(WATCHERS) + 1
         self.run_badge_var.set(f"Watchers: {cnt} / {tot} Running")
         if cnt == 0:
             self.run_badge.configure(bg="#FEE2E2", fg="#991B1B")
@@ -1241,8 +1289,17 @@ class WatcherControlApp:
             w["accent"].configure(bg=bar_col)
             w["sb_lbl"].configure(text=text, bg=bg, fg=fg)
 
-        # PDF card + pill
+        # PDF card + daemon status + pill
         ptxt, ptone = pdf_info
+        pdf_pids = running.get(PDF_WATCHER_SCRIPT, [])
+        if pdf_pids:
+            self.pdf_dot.configure(text="●", fg="#10B981")
+            self.pdf_pid.configure(text=f"PID {pdf_pids[0]}", bg="#DCFCE7", fg="#166534")
+            self.pdf_toggle_btn.configure(text="■ Stop", bg="#EF4444", activebackground="#DC2626")
+        else:
+            self.pdf_dot.configure(text="○", fg="#94A3B8")
+            self.pdf_pid.configure(text="STOPPED", bg="#F1F5F9", fg="#64748B")
+            self.pdf_toggle_btn.configure(text="▶ Start", bg="#10B981", activebackground="#059669")
         pbg, pbar, pfg = TONE_COLORS.get(ptone, TONE_COLORS["ok"])
         self.pdf_sb.configure(bg=pbg)
         self.pdf_accent.configure(bg=pbar)
