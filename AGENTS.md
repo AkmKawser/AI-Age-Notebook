@@ -280,3 +280,7 @@ share link in the table. There is no separate source file, list or folder.
 - **NEVER commit or push `Ingestion/Random/*` to GitHub** (keep untracked locally).
 - **100% of files dropped into `Ingestion/Random/` MUST be uploaded to Google Drive** so nothing is ever lost: check the **latest category name in the live Master Sheet** first, create/rename the matching Drive folder (`<Category>/Random Sources/`), upload the file, verify its Drive ID, and record it in **`Source Links`** + **`_NoteSourcesDB`**.
 - **Reference:** `Api-design-backend-30-patterns.pdf` → `04. Contracts/Random Sources/` (`1VgDQ3DUSZPPgQzFLKc1wyHBzS42gR1wq`).
+
+## Rule 164 — Mandatory HITL Rule-Scope Gate (All Projects, added 2026-12-30)
+
+- Before saving **any new rule**, **ask the user first** where it belongs (never guess): **(1) Universal (`rules/universal_rules.md`)**, **(2) Coding (`rules/rules-coding.md`)**, **(3) Development / System Design (`rules/rules-system_design.md`)**, **(4) Artificial Intelligence (`rules/rules-artificial_intelligence.md`)**, plus **any future project** found in `engine/subjects/*.json`. Wait for the answer before editing any rule file.
