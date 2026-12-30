@@ -20,7 +20,7 @@ Render ultra-crisp, publication-grade visuals, **Diagram-First** `.docx` notes, 
   - Slide 16: `Animation for this concept` + 8 clickable jump buttons
   - Slides 17–24: 8 true moving packet-animation frames (`device_scale_factor=2`, packet pill cleanly BELOW nodes, zero overlap)
   - Slide 25: Active Pillars & Why · Slide 26: Before vs After · Slide 27: Real-icon 4-panel comic · Slides 28–29: Quiz/Answer · Slide 30: Cheat Sheet
-- **Google Doc Build:** **Diagram First** in every illustrated section (`H2 → Diagram → Description`), native `Heading 2` sidebar outline, navy top banner, Slide 1 preview + clickable `/present` deck link, Blue `#1D4ED8` inline definitions, **Newline Rule 64** Bold Indigo `#302E82` sequential markers, **real `*italic*`** rendering (preserving literal `*` in `SELECT *` & `* * *`), and **yellow highlighter `#FEF08A` on every `[Source: ...]` inline tag (Rule 141)**.
+- **Google Doc Build:** **Diagram First** in every illustrated section (`H2 → Diagram → Description`), native `Heading 2` sidebar outline, navy top banner, **directly below the Topic Title banner (above Section 1): clickable live Drive HTML Deck link + crisp `1406×791` (2×) Slide 1 preview screenshot (Rule 159 — never a placeholder, never buried below the summary table!)**, Blue `#1D4ED8` inline definitions, **Newline Rule 64** Bold Indigo `#302E82` sequential markers, **real `*italic*`** rendering (preserving literal `*` in `SELECT *` & `* * *`), and **yellow highlighter `#FEF08A` on every `[Source: ...]` inline tag (Rule 141)**.
 
 ## Output
 Return exact file paths for rendered PNG samples, `.docx` notes, and temp `.pptx` decks to **`rules-auditor`**.

@@ -48,6 +48,7 @@ Act as an **independent, strict quality gate** — AND as a **cold-reading fresh
      2. **SVG Bounding-Box Check (`getBBox()`):** Verify every `<text>` inside an `<svg>` fits comfortably inside its enclosing `<rect>`/box (≥ `6 px` horizontal/vertical padding, zero overhang outside `viewBox`).
      3. **Zero-Scroll Stage & Console:** Confirm `scrollHeight <= clientHeight`, `scrollWidth <= clientWidth`, `0` console errors, `0` `<img>` tags, `0` external CDN links, and working interactive buttons/simulators/navigation.
      4. **Any clipped bracket, overflowing SVG text, or overlap on ANY slide = immediate `GATE FAIL`** with exact slide number + element + fix instruction!
+     5. **Google Doc Top Preview Check (Rule 159):** Verify the paired Google Doc contains **both** the **live clickable Google Drive HTML deck link** AND the **embedded Slide 1 preview screenshot** **directly beneath the Topic Title banner (above Section 1)** — zero stale placeholder text (`to be built`, `placeholder link`). Missing preview image or link = immediate **`GATE FAIL`**!
 
 6. **Standards Hash & Post-Publish Sheet Visual QA (Stage 2):**
    - Confirm every built asset matches the current active `STD-xxxxxxxx` hash from `watch_standards_sync.py`.
