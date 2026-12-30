@@ -2194,3 +2194,24 @@ _Dedicated standard for all animated Google Slides presentations across every su
   4. **Record in Master Sheet:** Log the uploaded Drive file in **`Source Links`** (`Category`, `Course Name`, `Course URL`, `Course Location` with Drive path + ID) and link it in **`_NoteSourcesDB`** to the target note so it appears in the teal Source Switcher (`O:V`).
   5. **Keep Safe (Never Auto-Delete):** Never delete a file from `Ingestion/Random/` until its Google Drive upload is verified and the user explicitly asks to remove the local copy.
 - **Reference Implementation:** `Api-design-backend-30-patterns.pdf` → **`04. Contracts/Random Sources/`** (`1VgDQ3DUSZPPgQzFLKc1wyHBzS42gR1wq`), logged in `Source Links` & `_NoteSourcesDB` (`0.11 API & Contract Collection`).
+
+
+### Rule 161: PDF Book Library Storage & On-Demand Indexing Policy (All 3 Projects, added 2026-12-30)
+
+- **Raw PDFs stay ONLY in Google Drive** — zero duplicate copyrighted PDF copies pushed to the public GitHub repository.
+- **Live Index in each subject's Master Sheet (`Source Links` tab):** Every PDF book (and any newly added future book) is cataloged with its category, exact title, author(s), Drive File ID, and direct clickable Drive URL.
+- **Local On-Demand Text Cache (`.ai-age-notebook/sources/`):** Extracted chapter text, `outline.md` (TOC), and figure references are cached outside the repo via `engine/scripts/extract_source_text.py` and searched via `engine/scripts/search_sources.py` without re-downloading large PDFs.
+- **Git-Tracked Registry Only:** Only lightweight metadata (rules, scripts, and Master Sheet links) lives in Git.
+
+
+### Rule 162: Proper Book Title, Inside-Book Author Extraction & PDF Library Watcher (All 3 Projects, added 2026-12-30)
+
+- **`Source Name` column (Book Title):** Write **only the proper main book title** verified from the PDF's real title/copyright page (never guess from filenames). If the official title is long, use **only the main title before the colon (`:`), dash (`—` / `-`), or subtitle**.
+- **NEVER put the author's name inside `Source Name`.**
+- **`Author / Creator` column:** Always extract exact author name(s) from **inside the book** (title/copyright page or PDF metadata) and place them strictly in `Author / Creator`.
+- **PDF Library Watcher:** Track additions, renames, folder moves, modifications, and deletions across watched Drive book folders (**PDF files only**, keyed by immutable Drive File ID) using `engine/scripts/watch_pdf_library.py` and `engine/scripts/run_pdf_library_watch.ps1` (`engine/state/pdf_library_status.md`). Never modify, delete, or restore Drive files automatically (Rule 135).
+
+
+### Rule 163: Preserve Exact Existing Topic & Column Names (All 3 Projects, added 2026-12-30)
+
+- **Never rename existing top-level topic/category names or column headers** on any Master Index Google Sheet (`1. Coding`, `2. Development`, `3. Artificial Intelligence`) without explicit user instruction (e.g., keep exact **`Agentic AI`**, never expand it to `Agentic AI, Tools & Multi-Agent Systems` or sub-variants).
