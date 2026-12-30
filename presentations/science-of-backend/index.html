@@ -343,36 +343,33 @@
 
   .story-right { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; height: 100%; min-height: 0; }
   .story-steps { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-  .scale-toggles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
-  .sc-btn {
-    border: 1.3px solid #cbd5e1; border-radius: 7px; background: #f8fafc; padding: 5px 6px; text-align: left;
-    cursor: pointer; font-size: clamp(7.4px, 0.6vw, 9.2px); line-height: 1.18; transition: all 0.14s var(--ease);
+  @keyframes popBox {
+    0% { opacity: 0; transform: scale(0.72) translateY(8px); }
+    65% { opacity: 1; transform: scale(1.06) translateY(-1px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
   }
-  .sc-btn:hover { border-color: var(--blue); background: #eff6ff; }
-  .sc-btn.on { border-color: var(--teal); background: #ecfdf5; box-shadow: 0 2px 8px rgba(15,118,110,0.2); }
-  .sc-btn b { display: block; font-size: 1.06em; color: var(--ink); }
-  .sc-btn.on b { color: #065f46; }
-  .sc-btn span { color: var(--muted); display: block; margin-top: 1px; }
-  .live-arch {
-    display: flex; flex-direction: column; gap: 5px; background: #fbfdff; border: 1.3px solid #cbd5e1;
-    border-radius: 8px; padding: 7px 10px;
+  .scale-stage-bar { display: flex; gap: 4px; align-items: center; }
+  .ss-dot {
+    flex: 1; border: 1.3px solid #cbd5e1; border-radius: 6px; background: #f8fafc;
+    padding: 3px 2px; font-size: 8.5px; font-weight: 800; color: #64748b; text-align: center; cursor: pointer;
+    transition: all 0.16s var(--ease);
   }
-  .live-arch-row { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
-  .la-box {
-    border: 2px solid var(--ink); background: #fff; border-radius: 7px; padding: 4px 10px;
-    font-size: clamp(8.2px, 0.68vw, 10.4px); font-weight: 800; color: var(--ink);
+  .ss-dot.done { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+  .ss-dot.cur { background: #1d4ed8; border-color: #1d4ed8; color: #fff; box-shadow: 0 3px 10px rgba(29,78,216,0.28); }
+  .pf-card {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
   }
-  .la-plug {
-    border: 1.4px dashed #94a3b8; background: #f1f5f9; color: #94a3b8; border-radius: 6px;
-    padding: 3px 8px; font-size: clamp(7.4px, 0.6vw, 9.2px); font-weight: 700; transition: all 0.18s;
+  .pf-box { border-radius: 8px; padding: 7px 10px; font-size: clamp(8.8px, 0.72vw, 11px); line-height: 1.32; }
+  .pf-box.prob { background: #fef2f2; border: 1.4px solid #fca5a5; color: #7f1d1d; }
+  .pf-box.fix { background: #ecfdf5; border: 1.4px solid #6ee7b7; color: #064e3b; }
+  .pf-box.day1 { background: #eff6ff; border: 1.4px solid #93c5fd; color: #1e3a8a; grid-column: span 2; }
+  .pf-box b { display: block; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+  .scale-svg-wrap {
+    flex: 1; min-height: 135px; border: 1.4px solid #cbd5e1; border-radius: 9px; background: #fbfdff;
+    display: flex; align-items: center; justify-content: center; padding: 4px 8px; overflow: hidden;
   }
-  .la-plug.on {
-    border-style: solid; border-color: var(--teal); background: #d1fae5; color: #065f46;
-    box-shadow: 0 2px 8px rgba(15,118,110,0.18);
-  }
-  .la-plug.blue.on { border-color: var(--blue); background: #dbeafe; color: #1e3a8a; }
-  .la-plug.amber.on { border-color: var(--amber); background: #fef3c7; color: #92400e; }
-  .la-plug.purple.on { border-color: var(--purple); background: #ede9fe; color: #5b21b6; }
+  .scale-svg-wrap svg { width: 100%; height: 100%; max-height: 185px; display: block; }
+  .sc-anim { transform-box: fill-box; transform-origin: center; animation: popBox 0.48s var(--ease) both; }
   .st-pill {
     border: 1.5px solid #cbd5e1; border-top: 4px solid #94a3b8; border-radius: 8px; background: #fff;
     padding: 8px 6px; text-align: center; cursor: pointer; transition: all 0.16s var(--ease);
@@ -740,7 +737,8 @@ let stack = ["blueprint"];
 let storyStep = 0;
 let selectedPat = 1;
 let pinnedPat = 0;
-let scaleOn = { cdn: false, gw: false, redis: false, lb: false, queue: false, s3: false, rep: false, obs: false };
+let scaleStage = 0;
+let scaleTimer = null;
 let activePat = 1;
 let activeLayer = "l7";
 
@@ -848,19 +846,77 @@ const STORY = [
     ctaLabel: "◫ Open Full Skeleton →", ctaFn: "go('home')", ctaCls: "primary" },
 ];
 
-const SCALE_ITEMS = [
-  ["cdn", "🌍 Global users lag", "+ CDN Edge", "blue", "Stale cache · purges"],
-  ["gw", "🛡 Abuse / Auth / Services", "+ API Gateway / WAF", "amber", "Extra hop · config risk"],
-  ["redis", "🐢 Repeated DB reads slow", "+ Redis Cache (RAM)", "", "Invalidation · stale reads"],
-  ["lb", "🔥 1 server CPU / SPOF", "+ LB (L4/L7) & App ×N", "blue", "Stateless app · ext sessions"],
-  ["queue", "⏳ Slow jobs block users", "+ Queue + Workers", "purple", "Eventual consistency · DLQ"],
-  ["s3", "🎬 Videos / Images / PDFs", "+ Object Storage (S3)", "", "Higher latency · egress"],
-  ["rep", "💾 DB CPU / disk full", "+ Replicas / Shards", "", "Lag · cross-shard joins"],
-  ["obs", "🚨 Outage / blind bugs", "+ Multi-Region + Logs", "amber", "Cloud bill · failover drills"],
+const SCALE_STAGES = [
+  { tag: "Day 1", users: "10–100 users", prob: "", fix: "Start with ONLY the solid core: Client → App Server → Primary DB.", cost: "Zero extra boxes, zero wasted complexity." },
+  { tag: "1. CDN", users: "1k global users", prob: "🌍 Users in Tokyo & London wait 350 ms for every image, CSS & JS file!", fix: "Add + CDN Edge — serve cached static files from a city server near each user (~15 ms).", cost: "Stale cache & purge/invalidation logic." },
+  { tag: "2. Gateway", users: "10k users · bots", prob: "🛡 Bots spam endpoints, auth logic is duplicated, and traffic spikes hit App Server raw!", fix: "Add + API Gateway / WAF — single front door for TLS, auth, rate limits (429) & routing.", cost: "Extra network hop (+1–5 ms) & config risk." },
+  { tag: "3. Redis", users: "50k read-heavy", prob: "🐢 Primary DB burns CPU re-running the exact same hot queries 5,000 times/sec!", fix: "Add + Redis Cache (RAM) — serve hot keys in ~0.2 ms instead of hitting SSD disk (~20 ms).", cost: "Cache invalidation bugs & stale reads." },
+  { tag: "4. LB ×N", users: "200k users", prob: "🔥 1 App Server hits 100% CPU — and if that single machine dies, the whole app goes down (SPOF)!", fix: "Add + Load Balancer (L4/L7) & App Server ×N — spread traffic across stateless clones.", cost: "Keep apps stateless; move sessions to Redis/JWT." },
+  { tag: "5. Queue", users: "500k spiky", prob: "⏳ Slow 4-second PDF/email jobs block worker threads and make users stare at a spinner!", fix: "Add + Queue (SQS/Kafka) + Workers — reply 202 in ~2 ms, finish heavy work in background.", cost: "Eventual consistency, retries & DLQ ops." },
+  { tag: "6. S3", users: "1M+ media", prob: "🎬 Storing user videos, images & PDFs inside Postgres bloats backups and crashes DB disk!", fix: "Add + Object Storage (S3 / Blob) — store huge unstructured blobs cheaply outside SQL.", cost: "Higher latency than RAM & egress fees." },
+  { tag: "7. Replicas", users: "5M writes/reads", prob: "💾 Primary DB CPU, IOPS & disk max out even with Redis caching hot keys!", fix: "Add ⇢ Read Replicas / Shards — offload reads to replicas; split writes across shards.", cost: "Replication lag & hard cross-shard joins." },
+  { tag: "8. Region", users: "10M+ SLA 99.99%", prob: "🚨 1 data-center outage kills your entire product, and engineers are blind to p99 spikes!", fix: "Add + Multi-Region + Logs / Metrics / Traces — survive outages & spot bugs fast.", cost: "Higher cloud bill & failover drills." },
 ];
 
-function toggleScale(k) { scaleOn[k] = !scaleOn[k]; render(); }
-function setAllScale(v) { Object.keys(scaleOn).forEach(k => scaleOn[k] = v); render(); }
+function stopScaleAuto() { if (scaleTimer) { clearInterval(scaleTimer); scaleTimer = null; } }
+function setScaleStage(i) { stopScaleAuto(); scaleStage = Math.max(0, Math.min(8, i)); render(); }
+function toggleScaleAuto() {
+  if (scaleTimer) { stopScaleAuto(); render(); return; }
+  if (scaleStage >= 8) scaleStage = 0;
+  render();
+  scaleTimer = setInterval(() => {
+    if (scaleStage < 8) { scaleStage++; render(); }
+    else { stopScaleAuto(); render(); }
+  }, 1700);
+}
+
+function buildScaleSVG(st, pat) {
+  const clientLbl = pat === 5 ? "Stripe Server" : pat === 8 ? "02:00 AM Clock" : "Client (App)";
+  const box = (x, y, w, h, title, sub, fill, stroke, anim) =>
+    `<g class="${anim ? 'sc-anim' : ''}">
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="${anim?2.4:1.8}"/>
+      <text x="${x+w/2}" y="${y+h/2-2}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${stroke}">${title}</text>
+      <text x="${x+w/2}" y="${y+h/2+11}" text-anchor="middle" font-size="8.2" font-weight="600" fill="#475569">${sub}</text>
+    </g>`;
+  const dashArrow = (d, col, markerId) =>
+    `<path d="${d}" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#${markerId})" class="sc-anim"/>`;
+  return `<svg viewBox="0 0 820 192" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="mBlue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0,0 7,3.5 0,7" fill="#1d4ed8"/></marker>
+      <marker id="mTeal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0,0 7,3.5 0,7" fill="#0f766e"/></marker>
+      <marker id="mAmber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0,0 7,3.5 0,7" fill="#b45309"/></marker>
+      <marker id="mPurple" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0,0 7,3.5 0,7" fill="#6d28d9"/></marker>
+      <marker id="mSlate" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0,0 7,3.5 0,7" fill="#475569"/></marker>
+    </defs>
+
+    <!-- Core animated spine (Always ON from Day 1!) -->
+    <line x1="154" y1="96" x2="296" y2="96" stroke="#1d4ed8" stroke-width="2.4" class="flow-line" marker-end="url(#mBlue)"/>
+    <circle r="4" fill="#1d4ed8"><animateMotion dur="1.3s" repeatCount="indefinite" path="M154,96 L296,96"/></circle>
+    <line x1="434" y1="96" x2="546" y2="96" stroke="#0f766e" stroke-width="2.4" class="flow-line" marker-end="url(#mTeal)"/>
+    <circle r="3.8" fill="#0f766e"><animateMotion dur="1.2s" repeatCount="indefinite" path="M434,96 L546,96"/></circle>
+
+    ${box(22, 74, 130, 44, clientLbl, "Day 1 Core", "#ffffff", "#0f172a", false)}
+    ${box(300, 74, 132, 44, st>=4 ? "App Server ×N" : "App Server", st>=4 ? "Stateless clones" : "Day 1 Core", st>=4?"#eff6ff":"#fffbeb", st>=4?"#1d4ed8":"#b45309", st===4)}
+    ${box(550, 74, 118, 44, "Primary DB", "Postgres / SQL", "#ffffff", "#0f172a", false)}
+
+    <!-- Stage 1: + CDN Edge -->
+    ${st>=1 ? dashArrow("M116,52 V74", "#1d4ed8", "mBlue") + box(56, 12, 120, 38, "+ CDN Edge", "Near user (~15ms)", "#dbeafe", "#1d4ed8", st===1) : ""}
+    <!-- Stage 2: + API Gateway / WAF -->
+    ${st>=2 ? dashArrow("M244,52 V96", "#b45309", "mAmber") + box(188, 12, 124, 38, "+ API GW / WAF", "TLS · Auth · 429", "#fef3c7", "#b45309", st===2) : ""}
+    <!-- Stage 3: + Redis Cache -->
+    ${st>=3 ? dashArrow("M488,52 V94", "#0f766e", "mTeal") + box(428, 12, 122, 38, "+ Redis Cache", "RAM (~0.2ms)", "#d1fae5", "#0f766e", st===3) : ""}
+    <!-- Stage 4: + Load Balancer -->
+    ${st>=4 ? dashArrow("M264,142 V102", "#1d4ed8", "mBlue") + box(198, 142, 128, 38, "+ LB (L4 / L7)", "No SPOF!", "#dbeafe", "#1d4ed8", st===4) : ""}
+    <!-- Stage 5: + Queue + Workers -->
+    ${st>=5 ? dashArrow("M386,142 V118", "#6d28d9", "mPurple") + box(338, 142, 128, 38, "+ Queue + Workers", "202 Async · DLQ", "#ede9fe", "#6d28d9", st===5) : ""}
+    <!-- Stage 6: + Object Storage (S3) -->
+    ${st>=6 ? dashArrow("M538,142 L420,118", "#0f766e", "mTeal") + box(478, 142, 122, 38, "+ S3 / Blob", "Media & PDFs", "#d1fae5", "#0f766e", st===6) : ""}
+    <!-- Stage 7: Replicas / Shards -->
+    ${st>=7 ? dashArrow("M668,96 H692", "#0f766e", "mTeal") + box(696, 74, 108, 44, "⇢ Replicas", "& Shards", "#d1fae5", "#0f766e", st===7) : ""}
+    <!-- Stage 8: Multi-Region + Logs -->
+    ${st>=8 ? dashArrow("M680,142 L614,118", "#475569", "mSlate") + box(614, 142, 184, 38, "+ Multi-Region + Logs", "Failover · p99 Alerts", "#f1f5f9", "#475569", st===8) : ""}
+  </svg>`;
+}
 
 function viewBlueprint() {
   const rows = [
@@ -1108,7 +1164,7 @@ function viewStory() {
     : storyStep === 3 ? sp.s4
     : storyStep === 4 ? sp.s5
     : storyStep === 5 ? sp.s6
-    : `${Object.values(scaleOn).filter(Boolean).length}/8 Scale Plug-Ins ON`;
+    : `Stage ${scaleStage}/8 · ${SCALE_STAGES[scaleStage].users}`;
   const pickerGrid = `
     <div class="pat-picker">
       ${Object.entries(STORY_PATS).map(([id, p]) => `
@@ -1130,44 +1186,26 @@ function viewStory() {
           <span>${patObj.osi[id]}</span>
         </div>`).join("")}
     </div>`;
-  const activeScaleCount = Object.values(scaleOn).filter(Boolean).length;
-  const activeCosts = SCALE_ITEMS.filter(([k]) => scaleOn[k]).map(([, , lbl, , cost]) => `<b>${lbl}:</b> ${cost}`);
+  const curSc = SCALE_STAGES[scaleStage];
   const step7Body = `
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-      <span style="font-size:clamp(8.8px,0.72vw,11px);color:#334155;"><b>Toggle real-world bottlenecks</b> — watch Day 1 grow into a 10M-user HLD:</span>
-      <div style="display:flex;gap:5px;">
-        <button class="st-btn" style="padding:3px 9px;font-size:10px;background:#0f766e;color:#fff;border-color:#0f766e;" onclick="setAllScale(true)">⚡ Scale to 10M</button>
-        <button class="st-btn" style="padding:3px 9px;font-size:10px;" onclick="setAllScale(false)">Reset Day 1</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+      <div class="scale-stage-bar" style="flex:1;">
+        ${SCALE_STAGES.map((st, idx) => `
+          <div class="ss-dot ${idx===scaleStage?'cur':idx<scaleStage?'done':''}" onclick="setScaleStage(${idx})">${idx===0?'Day 1':idx}</div>`).join("")}
+      </div>
+      <div style="display:flex;gap:4px;flex-shrink:0;">
+        <button class="st-btn" style="padding:3px 8px;font-size:10px;" ${scaleStage===0?'disabled':''} onclick="setScaleStage(${scaleStage-1})">← Prev</button>
+        <button class="st-btn" style="padding:3px 9px;font-size:10px;background:${scaleTimer?'#b45309':'#0f766e'};color:#fff;border-color:${scaleTimer?'#b45309':'#0f766e'};" onclick="toggleScaleAuto()">${scaleTimer?'⏸ Pause':'▶ Auto-Play'}</button>
+        <button class="st-btn" style="padding:3px 8px;font-size:10px;background:#1d4ed8;color:#fff;border-color:#1d4ed8;" ${scaleStage===8?'disabled':''} onclick="setScaleStage(${scaleStage+1})">Next Problem →</button>
       </div>
     </div>
-    <div class="scale-toggles">
-      ${SCALE_ITEMS.map(([k, prob, addLbl]) => `
-        <button type="button" class="sc-btn ${scaleOn[k]?'on':''}" onclick="toggleScale('${k}')">
-          <b>${scaleOn[k]?'✓ ':''}${prob}</b>
-          <span>${addLbl}</span>
-        </button>`).join("")}
+    <div class="pf-card">
+      ${scaleStage === 0 ? `
+        <div class="pf-box day1"><b>Day 1 · ${curSc.users} (No Bottlenecks Yet!)</b>${curSc.fix} Click <b>Next Problem →</b> or <b>▶ Auto-Play</b> to watch real failures trigger each upgrade one by one!</div>` : `
+        <div class="pf-box prob"><b>⚠ Problem at ${curSc.users}</b>${curSc.prob}</div>
+        <div class="pf-box fix"><b>✓ Fix Added (${curSc.tag})</b>${curSc.fix}</div>`}
     </div>
-    <div class="live-arch">
-      <div class="live-arch-row">
-        <span class="la-plug blue ${scaleOn.cdn?'on':''}">+ CDN Edge</span>
-        <span class="la-plug amber ${scaleOn.gw?'on':''}">+ API GW / WAF</span>
-        <span class="la-plug ${scaleOn.redis?'on':''}">+ Redis Cache</span>
-      </div>
-      <div class="live-arch-row">
-        <span class="la-box">Client (${selectedPat===5?'Stripe':selectedPat===8?'Clock':'App'})</span>
-        <span style="font-size:10px;color:#1d4ed8;font-weight:800;">── OSI L7→L1 ──►</span>
-        <span class="la-box" style="border-color:#b45309;color:#92400e;">App Server${scaleOn.lb?' ×N':''}</span>
-        <span style="font-size:10px;color:#0f766e;font-weight:800;">── SQL ──►</span>
-        <span class="la-box">Primary DB</span>
-        <span class="la-plug ${scaleOn.rep?'on':''}">⇢ Replicas/Shards</span>
-      </div>
-      <div class="live-arch-row">
-        <span class="la-plug blue ${scaleOn.lb?'on':''}">+ LB (L4/L7)</span>
-        <span class="la-plug purple ${scaleOn.queue?'on':''}">+ Queue + Workers</span>
-        <span class="la-plug ${scaleOn.s3?'on':''}">+ Object Storage (S3)</span>
-        <span class="la-plug amber ${scaleOn.obs?'on':''}">+ Multi-Region + Logs</span>
-      </div>
-    </div>`;
+    <div class="scale-svg-wrap">${buildScaleSVG(scaleStage, selectedPat)}</div>`;
   const step3Body = `
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2px;">
       <div style="border:1.5px solid #93c5fd;background:#eff6ff;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;">
@@ -1201,7 +1239,7 @@ function viewStory() {
     : `<p style="margin-top:6px;">${s.body}</p>${storyStep===4?`${apiBar}${protoBar}`:""}`;
   const cardNote = storyStep === 0 ? sp.note
     : storyStep === 2 ? s.note
-    : storyStep === 6 ? (activeScaleCount ? `<b>Active Trade-offs (${activeScaleCount}/8):</b> ${activeCosts.slice(0,3).join(" · ")}${activeScaleCount>3?` · +${activeScaleCount-3} more`:""}` : s.note)
+    : storyStep === 6 ? `<b>Trade-off (${curSc.tag}):</b> ${curSc.cost}`
     : s.note;
   const cardTitle = storyStep === 0 ? sp.s1Title
     : storyStep === 2 ? `Contract & Protocol — ${selectedPat}. ${sp.name}`
@@ -1267,7 +1305,7 @@ function viewStory() {
 }
 
 function selectStoryPat(n) { selectedPat = n; render(); }
-function setStory(i) { storyStep = i; render(); }
+function setStory(i) { stopScaleAuto(); storyStep = i; render(); }
 function advanceStory() { if (storyStep < STORY.length - 1) { storyStep++; render(); } else { storyStep = 0; render(); } }
 
 function viewHome() {
@@ -1478,7 +1516,7 @@ function viewLayerDetail(id) {
         <div class="v-title">${l.num} · ${l.name}</div>
       </div>
       <div style="display:flex;gap:6px;">
-        ${l.id === "l4" ? `<button class="tb-btn" style="background:#b45309;" onclick="go('exec')">⚙ L4 → Server Execution →</button>` : ""}
+        ${l.id === "l4" ? `<button class="tb-btn" style="background:#b45309;" onclick="go('exec')">⚙ L4 → 12 Execution Patterns →</button>` : ""}
         <button class="tb-btn" style="background:#0f172a;" onclick="go('osi')">← All 7 OSI Layers</button>
       </div>
     </div>
@@ -1642,7 +1680,7 @@ function render() {
   else if (cur === "exec") html = viewExec();
   stage.innerHTML = `<div class="view active">${html}</div>`;
 
-  const labels = { blueprint: "Foundation Blueprint", story: "Trigger → Reply Story", home: "Skeleton", osi: "OSI Model", layer_detail: `${activeLayer.toUpperCase()} Layer`, patterns: "All 8 Patterns (L7–L1)", pat_detail: `Pattern ${activePat}`, exec: "Server Execution" };
+  const labels = { blueprint: "Foundation Blueprint", story: "Trigger → Reply Story", home: "Skeleton", osi: "OSI Model", layer_detail: `${activeLayer.toUpperCase()} Layer`, patterns: "All 8 Communication Patterns", pat_detail: `Pattern ${activePat}`, exec: "Server Execution" };
   document.getElementById("crumbs").innerHTML = stack.map((id, i) => `
     ${i > 0 ? '<span class="crumb-sep">›</span>' : ''}
     <span class="crumb ${i === stack.length - 1 ? 'current' : ''}" onclick="jumpStack(${i})">${labels[id]}</span>`).join("");
@@ -1701,6 +1739,7 @@ window.addEventListener("resize", () => {
 });
 
 function go(id) {
+  stopScaleAuto();
   const idx = stack.indexOf(id);
   if (idx !== -1) { stack = stack.slice(0, idx + 1); }
   else { stack.push(id); }
