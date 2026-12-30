@@ -1139,7 +1139,6 @@ class WatcherControlApp:
         self.pdf_dot = tk.Label(ptop, text="○", font=("Segoe UI", 13, "bold"), fg="#94A3B8", bg="#FFFFFF", width=2)
         self.pdf_dot.pack(side="left")
         tk.Label(ptop, text=f"📚 {PDF_WATCHER_TITLE}", font=("Segoe UI", 11, "bold"), fg="#0F172A", bg="#FFFFFF").pack(side="left", padx=(2, 6))
-        tk.Label(ptop, text="(watch_pdf_library.py · Rule 162)", font=("Consolas", 8), fg="#64748B", bg="#FFFFFF").pack(side="left")
         self.pdf_state_lbl = tk.Label(ptop, text="○ STOPPED", font=("Consolas", 8, "bold"), fg="#64748B", bg="#F1F5F9", padx=8, pady=3)
         self.pdf_state_lbl.pack(side="right")
         self.pdf_pill = tk.Label(ptop, text="…", font=("Segoe UI", 8, "bold"), fg="#065F46", bg="#ECFDF5", padx=7, pady=3, cursor="hand2")
@@ -1199,7 +1198,6 @@ class WatcherControlApp:
             dot = tk.Label(top, text="○", font=("Segoe UI", 13, "bold"), fg="#94A3B8", bg="#FFFFFF", width=2)
             dot.pack(side="left")
             tk.Label(top, text=f"{w['icon']} {title}", font=("Segoe UI", 11, "bold"), fg="#0F172A", bg="#FFFFFF").pack(side="left", padx=(2, 6))
-            tk.Label(top, text=f"({script})", font=("Consolas", 8), fg="#64748B", bg="#FFFFFF").pack(side="left")
 
             state_lbl = tk.Label(top, text="○ STOPPED", font=("Consolas", 8, "bold"), fg="#64748B", bg="#F1F5F9", padx=8, pady=3)
             state_lbl.pack(side="right")
@@ -1348,9 +1346,9 @@ class WatcherControlApp:
 
         gbar = tk.Frame(t_git, bg="#FFFFFF")
         gbar.pack(fill="x", pady=(0, 8))
+        self._btn(gbar, "⚡ Commit & Push", "#1D4ED8", self.force_git_sync, px=9, py=4, font_sz=8).pack(side="right")
         self.git_summary_var = tk.StringVar(value="Checking repository…")
-        tk.Label(gbar, textvariable=self.git_summary_var, font=("Segoe UI", 10, "bold"), fg="#0F172A", bg="#FFFFFF").pack(side="left")
-        self._btn(gbar, "⚡ Force Commit & Push", "#1D4ED8", self.force_git_sync, px=10, py=4, font_sz=9).pack(side="right")
+        tk.Label(gbar, textvariable=self.git_summary_var, font=("Segoe UI", 9, "bold"), fg="#0F172A", bg="#FFFFFF", anchor="w").pack(side="left", fill="x", expand=True)
 
         tk.Label(t_git, text="Modified / Untracked / Unsynced Files (git status --porcelain):", font=("Segoe UI", 9, "bold"), fg="#334155", bg="#FFFFFF").pack(anchor="w")
         self.git_dirty_box = tk.Text(t_git, height=13, font=("Consolas", 9), bg="#0B1220", fg="#FDE68A", insertbackground="#FFFFFF", relief="flat", padx=10, pady=8, wrap="none")
@@ -1844,7 +1842,10 @@ class WatcherControlApp:
             pdf_details = query_pdf_library_details()
             cards_data = query_watcher_cards_data(git_info, events)
             audit = query_task_audit(running, git_info, events, pdf_details)
-            self.root.after(0, lambda: self._apply_ui(running, cards_data, git_info, pdf_details, events, audit))
+            try:
+                self.root.after(0, lambda: self._apply_ui(running, cards_data, git_info, pdf_details, events, audit))
+            except Exception:
+                pass
 
         threading.Thread(target=work, daemon=True).start()
 
