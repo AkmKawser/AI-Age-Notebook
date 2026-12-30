@@ -977,7 +977,7 @@ class WatcherControlApp:
             pass
         style.configure("Treeview", font=("Segoe UI", 9), rowheight=23, background="#FFFFFF", fieldbackground="#FFFFFF")
         style.configure("Treeview.Heading", font=("Segoe UI", 9, "bold"), background="#E2E8F0", foreground="#0F172A")
-        style.configure("TNotebook.Tab", font=("Segoe UI", 9, "bold"), padding=(12, 6))
+        style.configure("TNotebook.Tab", font=("Segoe UI", 9, "bold"), padding=(9, 6))
 
     def _btn(self, parent: tk.Widget, text: str, bg: str, cmd, fg: str = "#FFFFFF", px: int = 11, py: int = 6, font_sz: int = 9, width: int = 0) -> tk.Button:
         kw = dict(
@@ -1040,53 +1040,55 @@ class WatcherControlApp:
         return wrap, tree
 
     def _build_header(self) -> None:
-        hdr = tk.Frame(self.root, bg="#0F172A", padx=22, pady=13)
+        hdr = tk.Frame(self.root, bg="#0F172A", padx=18, pady=11)
         hdr.pack(fill="x")
 
         left = tk.Frame(hdr, bg="#0F172A")
         left.pack(side="left", fill="x", expand=True)
-        tk.Label(left, text="AI-Age-Notebook  ·  Watcher Mission Control", font=("Segoe UI", 17, "bold"), fg="#FFFFFF", bg="#0F172A").pack(anchor="w")
-        tk.Label(left, text="Fixed-pane 12-hour AM/PM telemetry · Item-by-item detail tables on every watcher · Completed vs. Incomplete tasks · Force Scan", font=("Segoe UI", 10), fg="#94A3B8", bg="#0F172A").pack(anchor="w", pady=(2, 0))
+        tk.Label(left, text="AI-Age-Notebook  ·  Watcher Mission Control", font=("Segoe UI", 15, "bold"), fg="#FFFFFF", bg="#0F172A").pack(anchor="w")
+        sub_lbl = tk.Label(left, text="12h AM/PM telemetry · 2-Stage Scan & Job verification · Detail tables on all 9 watchers · Force Complete", font=("Segoe UI", 9), fg="#94A3B8", bg="#0F172A", anchor="w", justify="left")
+        sub_lbl.pack(anchor="w", fill="x", pady=(2, 0))
+        left.bind("<Configure>", lambda e, l=sub_lbl: l.configure(wraplength=max(240, e.width - 12)))
 
         badges = tk.Frame(hdr, bg="#0F172A")
         badges.pack(side="right")
 
-        self.tasks_badge_var = tk.StringVar(value="Tasks: Checking…")
-        self.tasks_badge = tk.Label(badges, textvariable=self.tasks_badge_var, font=("Segoe UI", 10, "bold"), fg="#0F172A", bg="#E2E8F0", padx=12, pady=6, cursor="hand2")
-        self.tasks_badge.pack(side="left", padx=(0, 8))
+        self.tasks_badge_var = tk.StringVar(value="Tasks: …")
+        self.tasks_badge = tk.Label(badges, textvariable=self.tasks_badge_var, font=("Segoe UI", 9, "bold"), fg="#0F172A", bg="#E2E8F0", padx=10, pady=5, cursor="hand2")
+        self.tasks_badge.pack(side="left", padx=(0, 6))
         self.tasks_badge.bind("<Button-1>", lambda e: self.nb.select(0))
 
-        self.git_badge_var = tk.StringVar(value="Git: Checking…")
-        self.git_badge = tk.Label(badges, textvariable=self.git_badge_var, font=("Segoe UI", 10, "bold"), fg="#0F172A", bg="#E2E8F0", padx=12, pady=6, cursor="hand2")
-        self.git_badge.pack(side="left", padx=(0, 8))
+        self.git_badge_var = tk.StringVar(value="Git: …")
+        self.git_badge = tk.Label(badges, textvariable=self.git_badge_var, font=("Segoe UI", 9, "bold"), fg="#0F172A", bg="#E2E8F0", padx=10, pady=5, cursor="hand2")
+        self.git_badge.pack(side="left", padx=(0, 6))
         self.git_badge.bind("<Button-1>", lambda e: self.nb.select(1))
 
         self.run_badge_var = tk.StringVar(value="Watchers: …")
-        self.run_badge = tk.Label(badges, textvariable=self.run_badge_var, font=("Segoe UI", 10, "bold"), fg="#0F172A", bg="#E2E8F0", padx=12, pady=6)
+        self.run_badge = tk.Label(badges, textvariable=self.run_badge_var, font=("Segoe UI", 9, "bold"), fg="#0F172A", bg="#E2E8F0", padx=10, pady=5)
         self.run_badge.pack(side="left")
 
     def _build_toolbar(self) -> None:
-        bar = tk.Frame(self.root, bg="#FFFFFF", padx=18, pady=9, highlightbackground="#CBD5E1", highlightthickness=1)
+        bar = tk.Frame(self.root, bg="#FFFFFF", padx=14, pady=8, highlightbackground="#CBD5E1", highlightthickness=1)
         bar.pack(fill="x")
 
-        self._btn(bar, "▶ Start All (9)", "#059669", self.start_all).pack(side="left", padx=(0, 6))
-        self._btn(bar, "■ Stop All", "#DC2626", self.stop_all).pack(side="left", padx=(0, 12))
+        self._btn(bar, "▶ Start All (9)", "#059669", self.start_all, px=9, py=5, font_sz=9).pack(side="left", padx=(0, 5))
+        self._btn(bar, "■ Stop All", "#DC2626", self.stop_all, px=9, py=5, font_sz=9).pack(side="left", padx=(0, 10))
 
-        self._btn(bar, "⚡ Force Git Sync", "#1D4ED8", self.force_git_sync).pack(side="left", padx=(0, 6))
-        self._btn(bar, "🔍 Force Scan ALL (9)", "#6D28D9", self.force_run_all_once).pack(side="left", padx=(0, 6))
-        self._btn(bar, "⬇ Git Pull --Rebase", "#0F766E", self.force_git_pull).pack(side="left", padx=(0, 6))
-        self._btn(bar, "📚 Scan PDF Books", "#B45309", self.force_pdf_scan).pack(side="left", padx=(0, 12))
+        self._btn(bar, "⚡ Force Git Sync", "#1D4ED8", self.force_git_sync, px=9, py=5, font_sz=9).pack(side="left", padx=(0, 5))
+        self._btn(bar, "🔍 Force Scan ALL (9)", "#6D28D9", self.force_run_all_once, px=9, py=5, font_sz=9).pack(side="left", padx=(0, 5))
+        self._btn(bar, "⬇ Git Pull", "#0F766E", self.force_git_pull, px=9, py=5, font_sz=9).pack(side="left", padx=(0, 5))
+        self._btn(bar, "📚 Scan PDFs", "#B45309", self.force_pdf_scan, px=9, py=5, font_sz=9).pack(side="left", padx=(0, 10))
 
-        self._btn(bar, "↻ Refresh", "#334155", self.refresh_async).pack(side="left")
+        self._btn(bar, "↻ Refresh", "#334155", self.refresh_async, px=9, py=5, font_sz=9).pack(side="left")
 
         right = tk.Frame(bar, bg="#FFFFFF")
         right.pack(side="right")
         tk.Checkbutton(
-            right, text="Auto-Refresh (3s)", variable=self.auto_refresh,
+            right, text="Auto (3s)", variable=self.auto_refresh,
             font=("Segoe UI", 9), bg="#FFFFFF", fg="#334155", activebackground="#FFFFFF",
-        ).pack(side="left", padx=(0, 10))
+        ).pack(side="left", padx=(0, 8))
         self.action_var = tk.StringVar(value="Idle")
-        tk.Label(right, textvariable=self.action_var, font=("Segoe UI", 9, "bold"), fg="#1D4ED8", bg="#EFF6FF", padx=10, pady=4).pack(side="left")
+        tk.Label(right, textvariable=self.action_var, font=("Segoe UI", 9, "bold"), fg="#1D4ED8", bg="#EFF6FF", padx=9, pady=4).pack(side="left")
 
     def _build_main_panes(self) -> None:
         # 100% FIXED 2-column split (58% Left | 4px divider | 42% Right)
@@ -1127,92 +1129,105 @@ class WatcherControlApp:
         left_wrap.bind("<Enter>", lambda e: canvas.bind_all("<MouseWheel>", _on_wheel))
         left_wrap.bind("<Leave>", lambda e: canvas.unbind_all("<MouseWheel>"))
 
-        # ── CARD 1: PDF Book Library Watcher (Rich Wrapped Bar + 6-Col Table) ──
-        pdf_card = tk.Frame(self.cards_frame, bg="#FFFFFF", padx=13, pady=11, highlightbackground="#D97706", highlightthickness=2)
+        # ── CARD 1: PDF Book Library Watcher (Clean 2-Row Header — Zero Clipped Buttons!) ──
+        pdf_card = tk.Frame(self.cards_frame, bg="#FFFFFF", padx=12, pady=10, highlightbackground="#D97706", highlightthickness=2)
         pdf_card.pack(fill="x", pady=(4, 8))
+
+        # Row 1: Dot + Title on Left | State Pill + Task Pill on Right
         ptop = tk.Frame(pdf_card, bg="#FFFFFF")
         ptop.pack(fill="x")
-
-        self.pdf_dot = tk.Label(ptop, text="○", font=("Segoe UI", 14, "bold"), fg="#94A3B8", bg="#FFFFFF", width=2)
+        self.pdf_dot = tk.Label(ptop, text="○", font=("Segoe UI", 13, "bold"), fg="#94A3B8", bg="#FFFFFF", width=2)
         self.pdf_dot.pack(side="left")
-
-        pinfo = tk.Frame(ptop, bg="#FFFFFF")
-        pinfo.pack(side="left", fill="x", expand=True, padx=(4, 6))
-        tk.Label(pinfo, text=f"📚 {PDF_WATCHER_TITLE}  (watch_pdf_library.py · Rule 162)", font=("Segoe UI", 11, "bold"), fg="#0F172A", bg="#FFFFFF").pack(anchor="w")
-        tk.Label(pinfo, text="Auto-polls Drive every 5 min · Tracks Prev → Now count, New Books, Titles, Authors, Folders & Upload Order (PDF-only).", font=("Segoe UI", 9), fg="#475569", bg="#FFFFFF").pack(anchor="w")
-
+        tk.Label(ptop, text=f"📚 {PDF_WATCHER_TITLE}", font=("Segoe UI", 11, "bold"), fg="#0F172A", bg="#FFFFFF").pack(side="left", padx=(2, 6))
+        tk.Label(ptop, text="(watch_pdf_library.py · Rule 162)", font=("Consolas", 8), fg="#64748B", bg="#FFFFFF").pack(side="left")
+        self.pdf_state_lbl = tk.Label(ptop, text="○ STOPPED", font=("Consolas", 8, "bold"), fg="#64748B", bg="#F1F5F9", padx=8, pady=3)
+        self.pdf_state_lbl.pack(side="right")
         self.pdf_pill = tk.Label(ptop, text="…", font=("Segoe UI", 8, "bold"), fg="#065F46", bg="#ECFDF5", padx=7, pady=3, cursor="hand2")
-        self.pdf_pill.pack(side="left", padx=(0, 6))
+        self.pdf_pill.pack(side="right", padx=(0, 6))
         self.pdf_pill.bind("<Button-1>", lambda e: self.focus_watcher_tasks(PDF_WATCHER_TITLE))
 
-        self.pdf_state_lbl = tk.Label(ptop, text="○ STOPPED", font=("Consolas", 8, "bold"), fg="#64748B", bg="#F1F5F9", padx=8, pady=3)
-        self.pdf_state_lbl.pack(side="left", padx=(0, 6))
+        # Row 2: Wrapped Description
+        pdesc = tk.Label(pdf_card, text="Auto-polls Drive every 5 min · Tracks Prev → Now count, New Books, Titles, Authors, Folders & Upload Order (PDF-only).", font=("Segoe UI", 9), fg="#475569", bg="#FFFFFF", anchor="w", justify="left")
+        pdesc.pack(fill="x", padx=(24, 0), pady=(2, 0))
+        pdf_card.bind("<Configure>", lambda e, l=pdesc: l.configure(wraplength=max(260, e.width - 52)))
 
-        pbtns = tk.Frame(ptop, bg="#FFFFFF")
+        # Row 3: 2-Stage Scan/Job Badges (Left) + Full Unclipped Action Buttons (Right)
+        pctrl = tk.Frame(pdf_card, bg="#FFFFFF")
+        pctrl.pack(fill="x", padx=(24, 0), pady=(6, 0))
+        self.pdf_scan_badge = tk.Label(pctrl, text="🔍 Scan: …", font=("Segoe UI", 8, "bold"), fg="#475569", bg="#F1F5F9", padx=8, pady=3)
+        self.pdf_scan_badge.pack(side="left", padx=(0, 6))
+        self.pdf_job_badge = tk.Label(pctrl, text="✅ Job: …", font=("Segoe UI", 8, "bold"), fg="#475569", bg="#F1F5F9", padx=8, pady=3)
+        self.pdf_job_badge.pack(side="left")
+
+        pbtns = tk.Frame(pctrl, bg="#FFFFFF")
         pbtns.pack(side="right")
-        self.pdf_toggle_btn = self._btn(pbtns, "▶ Start", "#059669", self.toggle_pdf_daemon, px=9, py=4, font_sz=8, width=8)
+        self.pdf_toggle_btn = self._btn(pbtns, "▶ Start", "#059669", self.toggle_pdf_daemon, px=8, py=3, font_sz=8)
         self.pdf_toggle_btn.pack(side="left", padx=2)
-        self._btn(pbtns, "🔍 Force Scan", "#B45309", self.force_pdf_scan, px=9, py=4, font_sz=8).pack(side="left", padx=2)
-        self._btn(pbtns, "📄 Report", "#64748B", lambda: self.show_file_in_console(STATE_DIR / "pdf_library_status.md", "PDF Library Report"), px=7, py=4, font_sz=8).pack(side="left", padx=2)
+        self._btn(pbtns, "🔍 Force Scan", "#B45309", self.force_pdf_scan, px=8, py=3, font_sz=8).pack(side="left", padx=2)
+        self._btn(pbtns, "📄 Report", "#64748B", lambda: self.show_file_in_console(STATE_DIR / "pdf_library_status.md", "PDF Library Report"), px=7, py=3, font_sz=8).pack(side="left", padx=2)
 
-        self.pdf_scan_badge, self.pdf_job_badge = self._make_stage_badges(pdf_card)
         self.pdf_sb, self.pdf_accent, self.pdf_lbl = self._make_wrapped_status_bar(
             pdf_card, "Checking PDF snapshot…", bg="#ECFDF5", accent_col="#059669", fg="#065F46", bold=True,
         )
 
         new_hdr = tk.Frame(pdf_card, bg="#FFFBEB", padx=8, pady=4)
         new_hdr.pack(fill="x", pady=(6, 0), padx=(24, 0))
-        self.pdf_new_hdr_var = tk.StringVar(value="Newly Added PDF Books (Ordered by Google Drive Upload Time — Latest at Bottom)")
+        self.pdf_new_hdr_var = tk.StringVar(value="Newly Added PDF Books (Newest Google Drive Upload First — Latest at Top)")
         tk.Label(new_hdr, textvariable=self.pdf_new_hdr_var, font=("Segoe UI", 9, "bold"), fg="#92400E", bg="#FFFBEB").pack(side="left")
 
         pdf_cols = (
             ("ord", "#", 32, False, "center"),
-            ("title", "Book Title", 220, True, "w"),
-            ("author", "Author", 150, True, "w"),
-            ("folder", "Folder", 115, False, "w"),
-            ("drive_at", "Added to Drive (12h)", 155, False, "w"),
-            ("synced_at", "Synced At (12h)", 155, False, "w"),
+            ("title", "Book Title", 200, True, "w"),
+            ("author", "Author", 135, True, "w"),
+            ("folder", "Folder", 105, False, "w"),
+            ("drive_at", "Added to Drive (12h)", 148, False, "w"),
+            ("synced_at", "Synced At (12h)", 148, False, "w"),
         )
         _, self.pdf_books_tree = self._make_scrollable_tree(pdf_card, pdf_cols, height=7)
 
-        # ── CARDS 2–9: Unified Rich Format for All 8 Python Watchers ───────
+        # ── CARDS 2–9: Unified 2-Row Header + Wrapped Bar + Detail Table (Zero Clipped Buttons!) ──
         self.row_widgets: dict[str, dict] = {}
         for w in WATCHERS:
             script = w["script"]
             title = w["title"]
-            card = tk.Frame(self.cards_frame, bg="#FFFFFF", padx=13, pady=10, highlightbackground="#CBD5E1", highlightthickness=1)
+            card = tk.Frame(self.cards_frame, bg="#FFFFFF", padx=12, pady=10, highlightbackground="#CBD5E1", highlightthickness=1)
             card.pack(fill="x", pady=6)
 
+            # Row 1: Dot + Title + Script on Left | State Pill + Task Pill on Right
             top = tk.Frame(card, bg="#FFFFFF")
             top.pack(fill="x")
-
-            dot = tk.Label(top, text="○", font=("Segoe UI", 14, "bold"), fg="#94A3B8", bg="#FFFFFF", width=2)
+            dot = tk.Label(top, text="○", font=("Segoe UI", 13, "bold"), fg="#94A3B8", bg="#FFFFFF", width=2)
             dot.pack(side="left")
-
-            title_box = tk.Frame(top, bg="#FFFFFF")
-            title_box.pack(side="left", fill="x", expand=True, padx=(4, 6))
-            tline = tk.Frame(title_box, bg="#FFFFFF")
-            tline.pack(anchor="w", fill="x")
-            tk.Label(tline, text=f"{w['icon']} {title}", font=("Segoe UI", 11, "bold"), fg="#0F172A", bg="#FFFFFF").pack(side="left")
-            tk.Label(tline, text=f"  ({script})", font=("Consolas", 9), fg="#64748B", bg="#FFFFFF").pack(side="left")
-            tk.Label(title_box, text=w["desc"], font=("Segoe UI", 9), fg="#475569", bg="#FFFFFF", anchor="w").pack(anchor="w", pady=(1, 0))
-
-            task_pill = tk.Label(top, text="…", font=("Segoe UI", 8, "bold"), fg="#475569", bg="#F1F5F9", padx=7, pady=3, cursor="hand2")
-            task_pill.pack(side="left", padx=(0, 6))
-            task_pill.bind("<Button-1>", lambda e, t=title: self.focus_watcher_tasks(t))
+            tk.Label(top, text=f"{w['icon']} {title}", font=("Segoe UI", 11, "bold"), fg="#0F172A", bg="#FFFFFF").pack(side="left", padx=(2, 6))
+            tk.Label(top, text=f"({script})", font=("Consolas", 8), fg="#64748B", bg="#FFFFFF").pack(side="left")
 
             state_lbl = tk.Label(top, text="○ STOPPED", font=("Consolas", 8, "bold"), fg="#64748B", bg="#F1F5F9", padx=8, pady=3)
-            state_lbl.pack(side="left", padx=(0, 6))
+            state_lbl.pack(side="right")
+            task_pill = tk.Label(top, text="…", font=("Segoe UI", 8, "bold"), fg="#475569", bg="#F1F5F9", padx=7, pady=3, cursor="hand2")
+            task_pill.pack(side="right", padx=(0, 6))
+            task_pill.bind("<Button-1>", lambda e, t=title: self.focus_watcher_tasks(t))
 
-            btns = tk.Frame(top, bg="#FFFFFF")
+            # Row 2: Wrapped Description
+            desc_lbl = tk.Label(card, text=w["desc"], font=("Segoe UI", 9), fg="#475569", bg="#FFFFFF", anchor="w", justify="left")
+            desc_lbl.pack(fill="x", padx=(24, 0), pady=(2, 0))
+            card.bind("<Configure>", lambda e, l=desc_lbl: l.configure(wraplength=max(260, e.width - 52)))
+
+            # Row 3: 2-Stage Scan/Job Badges (Left) + Full Unclipped Action Buttons (Right)
+            ctrl = tk.Frame(card, bg="#FFFFFF")
+            ctrl.pack(fill="x", padx=(24, 0), pady=(6, 0))
+            scan_badge = tk.Label(ctrl, text="🔍 Scan: …", font=("Segoe UI", 8, "bold"), fg="#475569", bg="#F1F5F9", padx=8, pady=3)
+            scan_badge.pack(side="left", padx=(0, 6))
+            job_badge = tk.Label(ctrl, text="✅ Job: …", font=("Segoe UI", 8, "bold"), fg="#475569", bg="#F1F5F9", padx=8, pady=3)
+            job_badge.pack(side="left")
+
+            btns = tk.Frame(ctrl, bg="#FFFFFF")
             btns.pack(side="right")
-            toggle_btn = self._btn(btns, "▶ Start", "#059669", lambda cfg=w: self.toggle_one(cfg), px=9, py=4, font_sz=8, width=8)
+            toggle_btn = self._btn(btns, "▶ Start", "#059669", lambda cfg=w: self.toggle_one(cfg), px=8, py=3, font_sz=8)
             toggle_btn.pack(side="left", padx=2)
-            self._btn(btns, "🔍 Force Scan", "#2563EB", lambda cfg=w: self.force_run_one(cfg), px=8, py=4, font_sz=8).pack(side="left", padx=2)
-            self._btn(btns, "↻", "#475569", lambda cfg=w: self.restart_one(cfg), px=6, py=4, font_sz=8).pack(side="left", padx=2)
-            self._btn(btns, "📄 Log", "#64748B", lambda cfg=w: self.inspect_watcher_log(cfg), px=6, py=4, font_sz=8).pack(side="left", padx=2)
+            self._btn(btns, "🔍 Force Scan", "#2563EB", lambda cfg=w: self.force_run_one(cfg), px=8, py=3, font_sz=8).pack(side="left", padx=2)
+            self._btn(btns, "↻", "#475569", lambda cfg=w: self.restart_one(cfg), px=6, py=3, font_sz=8).pack(side="left", padx=2)
+            self._btn(btns, "📄 Log", "#64748B", lambda cfg=w: self.inspect_watcher_log(cfg), px=6, py=3, font_sz=8).pack(side="left", padx=2)
 
-            scan_badge, job_badge = self._make_stage_badges(card)
             sb, accent, sb_lbl = self._make_wrapped_status_bar(card, "Checking latest activity…", bold=True)
 
             sub_hdr = tk.Frame(card, bg="#F8FAFC", padx=8, pady=4, highlightbackground="#E2E8F0", highlightthickness=1)
@@ -1237,15 +1252,15 @@ class WatcherControlApp:
         self.nb = ttk.Notebook(right_wrap)
         self.nb.pack(fill="both", expand=True, padx=6, pady=6)
 
-        # TAB 1: Completed vs. Incomplete Watcher Tasks
-        t_tasks = tk.Frame(self.nb, bg="#FFFFFF", padx=10, pady=8)
-        self.nb.add(t_tasks, text="📋 Tasks (Pending & Done)")
+        # TAB 1: Completed vs. Incomplete Watcher Tasks (Crisp short tab label so all 5 tabs ALWAYS fit!)
+        t_tasks = tk.Frame(self.nb, bg="#FFFFFF", padx=8, pady=8)
+        self.nb.add(t_tasks, text="📋 Tasks")
 
-        fbar = tk.Frame(t_tasks, bg="#F8FAFC", padx=8, pady=6, highlightbackground="#E2E8F0", highlightthickness=1)
-        fbar.pack(fill="x", pady=(0, 8))
-        tk.Label(fbar, text="Filter Watcher:", font=("Segoe UI", 9, "bold"), fg="#334155", bg="#F8FAFC").pack(side="left")
+        fbar = tk.Frame(t_tasks, bg="#F8FAFC", padx=8, pady=5, highlightbackground="#E2E8F0", highlightthickness=1)
+        fbar.pack(fill="x", pady=(0, 6))
+        tk.Label(fbar, text="Filter:", font=("Segoe UI", 9, "bold"), fg="#334155", bg="#F8FAFC").pack(side="left")
         filter_cb = ttk.Combobox(
-            fbar, textvariable=self.task_filter, state="readonly", width=26,
+            fbar, textvariable=self.task_filter, state="readonly", width=24,
             values=["All Watchers", *ALL_WATCHER_TITLES],
         )
         filter_cb.pack(side="left", padx=(6, 8))
@@ -1253,11 +1268,11 @@ class WatcherControlApp:
         self._btn(fbar, "Show All", "#475569", lambda: (self.task_filter.set("All Watchers"), self._render_task_tables()), px=7, py=3, font_sz=8).pack(side="left")
 
         # Dedicated Pending-Task Force Complete Action Bar right above Incomplete Table
-        act_bar = tk.Frame(t_tasks, bg="#FFF7ED", padx=8, pady=6, highlightbackground="#FDBA74", highlightthickness=1)
+        act_bar = tk.Frame(t_tasks, bg="#FFF7ED", padx=8, pady=5, highlightbackground="#FDBA74", highlightthickness=1)
         act_bar.pack(fill="x", pady=(0, 6))
-        tk.Label(act_bar, text="Selected Pending Task:", font=("Segoe UI", 9, "bold"), fg="#9A3412", bg="#FFF7ED").pack(side="left")
-        self._btn(act_bar, "⚡ Force Complete", "#059669", self.force_selected_incomplete_task, px=10, py=4, font_sz=8).pack(side="right", padx=(6, 0))
-        self._btn(act_bar, "🤖 Force Complete via Agent", "#7C3AED", self.send_selected_task_to_agent, px=10, py=4, font_sz=8).pack(side="right")
+        tk.Label(act_bar, text="Selected Pending:", font=("Segoe UI", 9, "bold"), fg="#9A3412", bg="#FFF7ED").pack(side="left")
+        self._btn(act_bar, "⚡ Force Complete", "#059669", self.force_selected_incomplete_task, px=9, py=4, font_sz=8).pack(side="right", padx=(6, 0))
+        self._btn(act_bar, "🤖 Send to Agent", "#7C3AED", self.send_selected_task_to_agent, px=9, py=4, font_sz=8).pack(side="right")
 
         vsplit = tk.Frame(t_tasks, bg="#FFFFFF")
         vsplit.pack(fill="both", expand=True)
@@ -1269,59 +1284,67 @@ class WatcherControlApp:
         inc_frame = tk.Frame(vsplit, bg="#FFFFFF")
         inc_frame.grid(row=0, column=0, sticky="nsew")
         inc_frame.pack_propagate(False)
-        inc_hdr = tk.Frame(inc_frame, bg="#FEF2F2", padx=10, pady=6, highlightbackground="#FECACA", highlightthickness=1)
+        inc_hdr = tk.Frame(inc_frame, bg="#FEF2F2", padx=8, pady=5, highlightbackground="#FECACA", highlightthickness=1)
         inc_hdr.pack(fill="x")
-        self.inc_hdr_var = tk.StringVar(value="❌ Incomplete / Pending / Failed Watcher Tasks (0)")
-        tk.Label(inc_hdr, textvariable=self.inc_hdr_var, font=("Segoe UI", 10, "bold"), fg="#991B1B", bg="#FEF2F2").pack(side="left")
+        self.inc_hdr_var = tk.StringVar(value="❌ Incomplete / Pending / Failed Tasks (0)")
+        tk.Label(inc_hdr, textvariable=self.inc_hdr_var, font=("Segoe UI", 9, "bold"), fg="#991B1B", bg="#FEF2F2").pack(side="left")
 
         inc_wrap = tk.Frame(inc_frame, bg="#FFFFFF")
-        inc_wrap.pack(fill="both", expand=True, pady=(4, 0))
+        inc_wrap.pack(fill="both", expand=True, pady=(3, 0))
+        inc_wrap.grid_columnconfigure(0, weight=1)
+        inc_wrap.grid_rowconfigure(0, weight=1)
         self.inc_tree = ttk.Treeview(inc_wrap, columns=("status", "watcher", "task", "ts"), show="headings", selectmode="browse")
         self.inc_tree.heading("status", text="Status")
         self.inc_tree.heading("watcher", text="Watcher")
         self.inc_tree.heading("task", text="What Is Incomplete / Action Needed")
         self.inc_tree.heading("ts", text="Detected (12h)")
-        self.inc_tree.column("status", width=70, minwidth=64, stretch=False)
-        self.inc_tree.column("watcher", width=145, minwidth=110, stretch=False)
-        self.inc_tree.column("task", width=260, minwidth=150, stretch=True)
-        self.inc_tree.column("ts", width=148, minwidth=125, stretch=False)
+        self.inc_tree.column("status", width=66, minwidth=58, stretch=False)
+        self.inc_tree.column("watcher", width=130, minwidth=95, stretch=False)
+        self.inc_tree.column("task", width=210, minwidth=120, stretch=True)
+        self.inc_tree.column("ts", width=136, minwidth=115, stretch=False)
         self.inc_tree.tag_configure("FAILED", background="#FEE2E2", foreground="#991B1B")
         self.inc_tree.tag_configure("PENDING", background="#FEF3C7", foreground="#92400E")
         self.inc_tree.tag_configure("ALERT", background="#FFEDD5", foreground="#9A3412")
         self.inc_tree.tag_configure("STOPPED", background="#F1F5F9", foreground="#475569")
         self.inc_tree.tag_configure("CLEAN", background="#ECFDF5", foreground="#065F46")
-        inc_sb = ttk.Scrollbar(inc_wrap, orient="vertical", command=self.inc_tree.yview)
-        self.inc_tree.configure(yscrollcommand=inc_sb.set)
-        self.inc_tree.pack(side="left", fill="both", expand=True)
-        inc_sb.pack(side="right", fill="y")
+        inc_vsb = ttk.Scrollbar(inc_wrap, orient="vertical", command=self.inc_tree.yview)
+        inc_hsb = ttk.Scrollbar(inc_wrap, orient="horizontal", command=self.inc_tree.xview)
+        self.inc_tree.configure(yscrollcommand=inc_vsb.set, xscrollcommand=inc_hsb.set)
+        self.inc_tree.grid(row=0, column=0, sticky="nsew")
+        inc_vsb.grid(row=0, column=1, sticky="ns")
+        inc_hsb.grid(row=1, column=0, sticky="ew")
 
         done_frame = tk.Frame(vsplit, bg="#FFFFFF")
         done_frame.grid(row=2, column=0, sticky="nsew")
         done_frame.pack_propagate(False)
-        done_hdr = tk.Frame(done_frame, bg="#ECFDF5", padx=10, pady=6, highlightbackground="#A7F3D0", highlightthickness=1)
-        done_hdr.pack(fill="x", pady=(4, 0))
-        self.done_hdr_var = tk.StringVar(value="✅ Completed Previous Watcher Tasks (0)")
-        tk.Label(done_hdr, textvariable=self.done_hdr_var, font=("Segoe UI", 10, "bold"), fg="#065F46", bg="#ECFDF5").pack(side="left")
+        done_hdr = tk.Frame(done_frame, bg="#ECFDF5", padx=8, pady=5, highlightbackground="#A7F3D0", highlightthickness=1)
+        done_hdr.pack(fill="x", pady=(3, 0))
+        self.done_hdr_var = tk.StringVar(value="✅ Completed Previous Tasks (0)")
+        tk.Label(done_hdr, textvariable=self.done_hdr_var, font=("Segoe UI", 9, "bold"), fg="#065F46", bg="#ECFDF5").pack(side="left")
 
         done_wrap = tk.Frame(done_frame, bg="#FFFFFF")
-        done_wrap.pack(fill="both", expand=True, pady=(4, 0))
+        done_wrap.pack(fill="both", expand=True, pady=(3, 0))
+        done_wrap.grid_columnconfigure(0, weight=1)
+        done_wrap.grid_rowconfigure(0, weight=1)
         self.done_tree = ttk.Treeview(done_wrap, columns=("ts", "watcher", "task"), show="headings", selectmode="browse")
         self.done_tree.heading("ts", text="Completed At (12h)")
         self.done_tree.heading("watcher", text="Watcher")
         self.done_tree.heading("task", text="Completed Task")
-        self.done_tree.column("ts", width=148, minwidth=125, stretch=False)
-        self.done_tree.column("watcher", width=155, minwidth=115, stretch=False)
-        self.done_tree.column("task", width=310, minwidth=160, stretch=True)
+        self.done_tree.column("ts", width=136, minwidth=115, stretch=False)
+        self.done_tree.column("watcher", width=135, minwidth=100, stretch=False)
+        self.done_tree.column("task", width=260, minwidth=130, stretch=True)
         self.done_tree.tag_configure("even", background="#FFFFFF", foreground="#0F172A")
         self.done_tree.tag_configure("odd", background="#F8FAFC", foreground="#0F172A")
-        done_sb = ttk.Scrollbar(done_wrap, orient="vertical", command=self.done_tree.yview)
-        self.done_tree.configure(yscrollcommand=done_sb.set)
-        self.done_tree.pack(side="left", fill="both", expand=True)
-        done_sb.pack(side="right", fill="y")
+        done_vsb = ttk.Scrollbar(done_wrap, orient="vertical", command=self.done_tree.yview)
+        done_hsb = ttk.Scrollbar(done_wrap, orient="horizontal", command=self.done_tree.xview)
+        self.done_tree.configure(yscrollcommand=done_vsb.set, xscrollcommand=done_hsb.set)
+        self.done_tree.grid(row=0, column=0, sticky="nsew")
+        done_vsb.grid(row=0, column=1, sticky="ns")
+        done_hsb.grid(row=1, column=0, sticky="ew")
 
         # TAB 2: Pending Git & Unsynced Changes
         t_git = tk.Frame(self.nb, bg="#FFFFFF", padx=10, pady=10)
-        self.nb.add(t_git, text="🔍 Unsynced / Git Status")
+        self.nb.add(t_git, text="🔍 Git Sync")
 
         gbar = tk.Frame(t_git, bg="#FFFFFF")
         gbar.pack(fill="x", pady=(0, 8))
@@ -1339,7 +1362,7 @@ class WatcherControlApp:
 
         # TAB 3: Live Command Console & Log Viewer
         t_con = tk.Frame(self.nb, bg="#FFFFFF", padx=10, pady=10)
-        self.nb.add(t_con, text="📜 Live Output & Logs")
+        self.nb.add(t_con, text="📜 Logs")
 
         cbar = tk.Frame(t_con, bg="#FFFFFF")
         cbar.pack(fill="x", pady=(0, 6))
@@ -1358,7 +1381,7 @@ class WatcherControlApp:
 
         # TAB 4: Live Activity Feed
         t_feed = tk.Frame(self.nb, bg="#FFFFFF", padx=10, pady=10)
-        self.nb.add(t_feed, text="⚡ Live Activity Feed")
+        self.nb.add(t_feed, text="⚡ Feed")
         tk.Label(t_feed, text="Last 50 Repository Events (12-hour AM/PM — newest at top):", font=("Segoe UI", 9, "bold"), fg="#334155", bg="#FFFFFF").pack(anchor="w", pady=(0, 6))
         self.feed_box = tk.Text(t_feed, font=("Consolas", 9), bg="#0F172A", fg="#A7F3D0", relief="flat", padx=10, pady=8, wrap="word")
         fsb = ttk.Scrollbar(t_feed, orient="vertical", command=self.feed_box.yview)
@@ -1366,9 +1389,9 @@ class WatcherControlApp:
         self.feed_box.pack(side="left", fill="both", expand=True)
         fsb.pack(side="right", fill="y")
 
-        # TAB 5: Watcher Jobs & Duties Guide (Fixed 45% compact table / 55% wrapped detail viewer — zero horizontal clipping)
+        # TAB 5: Watcher Jobs & Duties Guide (Fixed 46% compact table / 54% wrapped detail viewer — zero horizontal clipping)
         t_jobs = tk.Frame(self.nb, bg="#FFFFFF", padx=10, pady=8)
-        self.nb.add(t_jobs, text="📖 Watcher Jobs")
+        self.nb.add(t_jobs, text="📖 Jobs")
 
         j_title = tk.Label(
             t_jobs,
