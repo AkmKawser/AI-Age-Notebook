@@ -1917,7 +1917,11 @@ class WatcherControlApp:
         self._run_cmd_async("GitHub Auto-Push", "GitHub Auto-Push (Force Sync)", [sys.executable, str(SCRIPTS_DIR / "watch_github_autopush.py"), "--once"])
 
     def force_git_pull(self) -> None:
-        self._run_cmd_async("GitHub Auto-Push", "Git Pull --Rebase --Autostash", ["git", "-C", str(REPO_ROOT), "pull", "--rebase", "--autostash", "origin", "main"])
+        cmd = [
+            "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
+            f"git -C \"{REPO_ROOT}\" pull --rebase --autostash origin main; if ($LASTEXITCODE -ne 0) {{ Start-Sleep -Seconds 2; git -C \"{REPO_ROOT}\" pull --rebase --autostash origin main }}",
+        ]
+        self._run_cmd_async("GitHub Auto-Push", "Git Pull --Rebase --Autostash", cmd)
 
     def force_pdf_scan(self) -> None:
         ps1 = SCRIPTS_DIR / "run_pdf_library_watch.ps1"
