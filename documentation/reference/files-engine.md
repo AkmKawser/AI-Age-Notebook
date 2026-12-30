@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1647 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1648 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -306,6 +306,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `source_index.cpython-314.pyc` | File: Source index.cpython 314 | Kept with this topic |
 | `subject.cpython-314.pyc` | File: Subject.cpython 314 | Kept with this topic |
 | `suggest_commit_msg.cpython-314.pyc` | File: Suggest commit msg.cpython 314 | Kept with this topic |
+| `sync_book_note_coverage.cpython-314.pyc` | File: Sync book note coverage.cpython 314 | Kept with this topic |
 | `test_note_learning.cpython-314.pyc` | File: Test note learning.cpython 314 | Kept with this topic |
 | `vectorize_book_images.cpython-314.pyc` | File: Vectorize book images.cpython 314 | Kept with this topic |
 | `watch_agent_activity.cpython-314.pyc` | File: Watch agent activity.cpython 314 | Kept with this topic |
