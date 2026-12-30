@@ -1,12 +1,21 @@
 [
   {
+    "date": "30/12/2026 10:14 AM",
+    "track": "Doc + Slide",
+    "hash": "DOC-20963ab3 / SLD-811665e0",
+    "rule": "Auto-Detected Standard Drift",
+    "summary": "Watcher detected modified standard file(s): Universal Rules (R152), Slide (Cartoon Movie / R152), Universal Rules (R152). Older Synced rows flipped to Needs Update.",
+    "files": "Universal Rules (R152), Slide (Cartoon Movie / R152), Universal Rules (R152)",
+    "status": "Active"
+  },
+  {
     "date": "30/12/2026 02:16 AM",
     "track": "Google Doc",
     "hash": "DOC-620f8f8e",
     "rule": "Auto-Detected Standard Drift",
     "summary": "Watcher detected modified standard file(s): Universal Note Builder (R151). Older Synced rows flipped to Needs Update.",
     "files": "Universal Note Builder (R151)",
-    "status": "Active"
+    "status": "Previous"
   },
   {
     "date": "30/12/2026 02:16 AM",

@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-198 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+200 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -99,6 +99,7 @@ Project-wide files.
 | `cursor-antigravity-9ede7f54-039.json` | Data or settings: Cursor antigravity 9ede7f54 039 | Read by the script of the same area |
 | `cursor-antigravity-9fd22ab0-cbd.json` | Data or settings: Cursor antigravity 9fd22ab0 cbd | Read by the script of the same area |
 | `cursor-antigravity-a0073fb5-2a9.json` | Data or settings: Cursor antigravity a0073fb5 2a9 | Read by the script of the same area |
+| `cursor-antigravity-a59ec291-9ba.json` | Data or settings: Cursor antigravity a59ec291 9ba | Read by the script of the same area |
 | `cursor-antigravity-a722bcaa-343.json` | Data or settings: Cursor antigravity a722bcaa 343 | Read by the script of the same area |
 | `cursor-antigravity-a7abeaa4-89a.json` | Data or settings: Cursor antigravity a7abeaa4 89a | Read by the script of the same area |
 | `cursor-antigravity-a9cba092-327.json` | Data or settings: Cursor antigravity a9cba092 327 | Read by the script of the same area |
@@ -166,6 +167,7 @@ Where new sources are dropped.
 | File | Purpose | Use case |
 |---|---|---|
 | `.gitkeep` | Keeps the drop folder for random source files | Put a source file in this folder; it stays out of Git |
+| `Api-design-backend-30-patterns.pdf` | PDF: Api design backend 30 patterns | Reading copy or source |
 | `ai-application-architecture.md` | Note: Ai application architecture | Read for this topic |
 | `ai-application-architecture.webp` | File: Ai application architecture | Kept with this topic |
 
@@ -214,7 +216,7 @@ Guides about the project.
 | `index-format.md` | Master Index format | Project documentation |
 | `master-index.md` | Master Index: Master Outline & Document Directory | Project documentation |
 | `note-gold-standard.md` | Note Writing Gold Standard (9-Section Story Format + Pro C4-Plus) | Project documentation |
-| `slide-gold-standard.md` | Slide Gold Standard — Official Master Storyboard Template | Project documentation |
+| `slide-gold-standard.md` | Slide Gold Standard — Interactive HTML Decks (Legacy Google Slides Reference) | Project documentation |
 | `standards-sync-status.md` | Standards Sync Status (Auto-Generated · Dual Doc/Slide v3) | Project documentation |
 
 ## `documentation/scripts/`
