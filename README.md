@@ -220,6 +220,7 @@ AI-Age-Notebook/
 ├── .gitignore           Strictly ignores ONLY Ingestion/Random/ and .agents_live/
 ├── presentations/       Standalone Interactive HTML slide decks (Rules 159 & 166)
 ├── watcher_gui/         Windows Taskbar Watcher Mission Control GUI + custom icon
+├── docs_gui/            Windows Taskbar Architecture & Rules Hub GUI (`Docs_Hub.vbs`, `docs_app.ico`)
 ├── multi_agent/         6-agent specialist pipeline (MULTI_AGENT_GUIDE.md, config.json, agents/01–06, schemas/)
 ├── rules/               Universal rules (1–169) + subject-specific rules (HITL Rule-Scope Gate, Rule 164)
 ├── chat/                Chat log only (Episodic Long-Term Memory)
