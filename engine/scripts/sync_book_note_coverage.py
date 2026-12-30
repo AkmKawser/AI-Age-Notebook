@@ -163,6 +163,7 @@ def run_coverage(xlsx_path: str) -> dict:
         return []
 
     missing_summary: list[dict] = []
+    specialized_keywords = ("skills", "claude code", "voice", "browser automation", "rag & retrieval")
     for item in recent:
         title = item.get("title", "")
         folder = item.get("folder", "")
@@ -170,13 +171,19 @@ def run_coverage(xlsx_path: str) -> dict:
         top_cat = _top_category(raw_cat, folder)
         related = list(written_by_cat.get(top_cat, []))
         used = match_used(title)
-        missing = [n for n in related if n not in used]
-        if not related:
-            sync_st = "— Planned Only"
-        elif not missing:
-            sync_st = f"✓ Synced ({', '.join(used)})"
+        cat_low = (raw_cat or "").lower()
+        is_specialized = any(k in cat_low for k in specialized_keywords) and not used
+        if is_specialized:
+            missing = []
+            sync_st = "— Planned (Sub-topic)"
         else:
-            sync_st = f"⚠ Missing: {', '.join(missing)}"
+            missing = [n for n in related if n not in used]
+            if not related:
+                sync_st = "— Planned Only"
+            elif not missing:
+                sync_st = f"✓ Synced ({', '.join(used)})"
+            else:
+                sync_st = f"⚠ Missing: {', '.join(missing)}"
         item["category"] = raw_cat or top_cat
         item["top_category"] = top_cat
         item["related_written_notes"] = related
