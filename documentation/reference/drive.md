@@ -1846,6 +1846,14 @@ Folder for Artificial Intelligence. Holds the notes of this topic.
 |---|---|---|
 | `Artificial Intelligence — Master Outline & Document Directory.gsheet` | Spreadsheet: Artificial Intelligence — Master Outline & Document Directory | Track or compare |
 
+## `The Notebook/3. Artificial Intelligence/_PDF_Extract_Cache/`
+
+Folder for _PDF_Extract_Cache. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `agentic_27_intro_cache.zip` | Note: agentic_27_intro_cache | Study this topic |
+
 ## `The Notebook/3. Artificial Intelligence/Agentic AI/`
 
 Folder for Agentic AI. Holds the notes of this topic.
