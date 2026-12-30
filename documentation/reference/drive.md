@@ -1862,6 +1862,10 @@ Folder for Agentic AI. Holds the notes of this topic.
 
 Folder for Introduction to Agentic AI & Core Agent Loops (ReAct, Plan-and-Execute). Holds the notes of this topic.
 
+| File | Purpose | Use case |
+|---|---|---|
+| `agentic_01_rule158.gdoc` | Note: agentic_01_rule158 | Study this topic |
+
 ## `The Notebook/3. Artificial Intelligence/Agentic AI/0.1 Introduction to Agentic AI & Core Agent Loops (ReAct, Plan-and-Execute)/Assets/`
 
 Folder for Assets. Holds the notes of this topic.
@@ -1886,4 +1890,8 @@ Folder for Images. Holds the notes of this topic.
 ## `The Notebook/3. Artificial Intelligence/Agentic AI/0.1 Introduction to Agentic AI & Core Agent Loops (ReAct, Plan-and-Execute)/Slides - 0.1 Introduction to Agentic AI/`
 
 Slide decks for the note 0.1 Introduction to Agentic AI. Revise the note as slides.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `index.html` | Note: index | Study this topic |
 
