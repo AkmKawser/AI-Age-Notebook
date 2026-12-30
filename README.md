@@ -26,6 +26,31 @@ flowchart LR
 
 **Efficiency rule:** When a new topic needs a book that's already cached, we **never re-download or re-extract the PDF** — `search_sources.py` pulls only the exact matching pages (`~250-word` passages, BM25-ranked) in milliseconds.
 
+## Long-Term Memory Architecture (Shared Across Claude Code & Antigravity)
+
+```mermaid
+flowchart TB
+    STM["Short-Term (Working) Memory<br/>Active LLM Context Window<br/>(Resets on new chat / compaction)"]
+    subgraph LTM["Long-Term External Memory (Survives Restarts & Shared Across Agents)"]
+        EP["Episodic Memory (What & When)<br/>chat/chatLog.md · .agents_live/events.jsonl<br/>engine/state/pdf_library_events.jsonl"]
+        SEM["Semantic Memory (Facts & Knowledge)<br/>Google Docs Notes · HTML Decks<br/>Master Sheets · _PDF_Extract_Cache/"]
+        PROC["Procedural Memory (Rules & How-To)<br/>rules/universal_rules.md · rules-*.md<br/>AGENTS.md · multi_agent/agents/*.md"]
+        STATE["Operational State (Live Snapshots)<br/>engine/state/sheet_memory.md<br/>pdf_library_snapshot.json · standards ledgers"]
+    end
+    LTM -->|"Load only needed slice<br/>(search_sources.py / read)"| STM
+    STM -->|"Persist new facts, rules,<br/>logs & sync state"| LTM
+```
+
+| Memory Type | Cognitive Role | Stored Where (This Project) | Persists Across Sessions? |
+|---|---|---|---|
+| **Short-Term (Working)** | Active reasoning right now | Current LLM chat context window | **No** (vanishes on reset/compaction) |
+| **Long-Term · Episodic** | *"What happened and when"* | **`chat/chatLog.md`**, `.agents_live/events.jsonl`, `engine/state/pdf_library_events.jsonl` | **Yes** (Git-synced chronological log) |
+| **Long-Term · Semantic** | *"Facts, concepts & sources"* | Google Docs notes, Interactive HTML decks, Master Sheets (`Source Links` + `_NoteSourcesDB`), **`_PDF_Extract_Cache/`** | **Yes** (Google Drive + 5 TB cache) |
+| **Long-Term · Procedural** | *"Rules, workflows & how-to"* | **`rules/universal_rules.md`**, `rules/rules-*.md`, **`AGENTS.md`**, `multi_agent/agents/*.md`, `documentation/*-gold-standard.md` | **Yes** (loaded before every task) |
+| **Long-Term · Operational State** | *"Current live reality"* | `engine/state/sheet_memory.md`, `pdf_library_snapshot.json`, `note_standards_ledger.json` | **Yes** (auto-updated by watchers) |
+
+**How recall works:** Long-term files stay outside the context window until needed. On each task, an agent loads only the relevant slice (e.g., matching rules, `sheet_memory.md`, or BM25 passages from `search_sources.py`) into **short-term working memory**, then writes new decisions, rules, and state back out to **long-term memory**.
+
 ## Multi-Agent Pipeline (`multi_agent/`)
 
 ![AI-Age Notebook — 6-Agent Multi-Agent Architecture](architecture/architecture%20image/multi_agent_architecture.png)
