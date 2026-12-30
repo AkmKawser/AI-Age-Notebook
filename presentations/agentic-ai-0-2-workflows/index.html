@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ctext x='16' y='21' font-size='12' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E0.2%3C/text%3E%3C/svg%3E" />
+<title>0.2 Workflows &amp; Control Logic — Interactive Deck</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --stage: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --subtle: #64748b;
+    --line: #e2e8f0;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --blue-border: #93c5fd;
+    --teal: #0f766e;
+    --teal-soft: #ecfdf5;
+    --teal-border: #6ee7b7;
+    --purple: #6d28d9;
+    --purple-soft: #f5f3ff;
+    --purple-border: #c4b5fd;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --amber-border: #fcd34d;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --red-border: #fca5a5;
+    --slate-soft: #f8fafc;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden; background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Arial, sans-serif;
+    color: var(--ink);
+  }
+
+  /* ── Top Bar ─────────────────────────────────────────────────────────── */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; height: 44px; z-index: 40;
+    background: rgba(15, 23, 42, 0.96);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px; color: #e2e8f0; font-size: 12px; gap: 10px;
+  }
+  .tb-left { display: flex; align-items: center; gap: 8px; white-space: nowrap; overflow: hidden; }
+  .tb-badge {
+    background: var(--blue); color: #fff; font-weight: 800; font-size: 10.5px;
+    padding: 3px 8px; border-radius: 5px; letter-spacing: 0.3px;
+  }
+  .tb-title { font-weight: 700; color: #f8fafc; font-size: 12.5px; }
+  .tb-mode {
+    background: #fef08a; color: #713f12; font-weight: 800; font-size: 9.5px;
+    padding: 2px 7px; border-radius: 99px; letter-spacing: 0.3px;
+  }
+  .tb-nav { display: flex; align-items: center; gap: 4px; }
+  .tb-jump {
+    background: rgba(255, 255, 255, 0.07); color: #cbd5e1;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s; white-space: nowrap;
+  }
+  .tb-jump:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+  .tb-jump.active { background: var(--blue); border-color: #60a5fa; color: #fff; }
+  .tb-right { display: flex; align-items: center; gap: 6px; }
+  .tb-btn {
+    background: rgba(255, 255, 255, 0.08); color: #f1f5f9;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 4px 9px; border-radius: 6px; font-size: 11px; font-weight: 600;
+    cursor: pointer; transition: background 0.14s;
+  }
+  .tb-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+  /* ── Fixed 16:9 Stage (1406 × 791 zero-scroll fit) ───────────────────── */
+  .viewport {
+    position: fixed; top: 44px; bottom: 54px; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: center; padding: 10px 14px;
+  }
+  .stage {
+    position: relative;
+    width: min(100%, 1406px, calc((100vh - 118px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    background: var(--stage);
+    border-radius: 12px;
+    box-shadow: 0 26px 76px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+  }
+  .slide {
+    position: absolute; inset: 0; padding: 16px 26px 12px;
+    display: flex; flex-direction: column; overflow: hidden;
+    opacity: 0; pointer-events: none; transform: translateX(18px) scale(0.99);
+    transition: opacity 0.28s var(--ease), transform 0.32s var(--ease);
+  }
+  .slide.active { opacity: 1; pointer-events: auto; transform: translateX(0) scale(1); z-index: 2; }
+
+  /* ── Slide Header ────────────────────────────────────────────────────── */
+  .s-head {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 12px; flex-shrink: 0;
+  }
+  .s-kicker {
+    font-size: 10px; font-weight: 800; letter-spacing: 0.9px;
+    text-transform: uppercase; color: var(--blue);
+  }
+  .s-title {
+    font-size: clamp(18px, 1.8vw, 24px); font-weight: 800;
+    letter-spacing: -0.35px; line-height: 1.12; color: var(--ink);
+  }
+  .s-sub { font-size: clamp(10.5px, 0.85vw, 12px); color: var(--muted); margin-top: 2px; }
+  .s-src {
+    background: #fef08a; border: 1px solid #facc15; color: #713f12;
+    font-size: 9.5px; font-weight: 700; padding: 3px 8px; border-radius: 5px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .s-rule { height: 1px; background: var(--line); margin: 7px 0 9px; flex-shrink: 0; }
+  .s-body {
+    flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; overflow: hidden;
+  }
+
+  .src-tag {
+    background: #fef08a; color: #713f12; font-weight: 700; font-size: 0.86em;
+    padding: 1px 4px; border-radius: 3px; white-space: nowrap;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em; background: #f1f5f9; color: #1e293b;
+    padding: 1px 4px; border-radius: 3px;
+  }
+
+  /* ── Shared Animations ───────────────────────────────────────────────── */
+  .flow-line { stroke-dasharray: 7 5; animation: flowDash 1.05s linear infinite; }
+  @keyframes flowDash { to { stroke-dashoffset: -24; } }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.45); }
+    50% { box-shadow: 0 0 0 6px rgba(29, 78, 216, 0); }
+  }
+  @keyframes amberGlow {
+    0%, 100% { box-shadow: 0 0 12px rgba(250, 204, 21, 0.25); }
+    50% { box-shadow: 0 0 22px rgba(245, 158, 11, 0.45); }
+  }
+
+  /* ── Bottom Guided Navigation Bar ────────────────────────────────────── */
+  .botbar {
+    position: fixed; bottom: 0; left: 0; right: 0; height: 54px; z-index: 40;
+    background: rgba(15, 23, 42, 0.97);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px; gap: 12px; color: #e2e8f0;
+  }
+  .nav-prev {
+    background: rgba(255, 255, 255, 0.08); color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 8px 16px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    cursor: pointer; transition: all 0.15s; white-space: nowrap;
+  }
+  .nav-prev:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
+  .nav-prev:disabled { opacity: 0.35; cursor: not-allowed; }
+  .nav-center { display: flex; align-items: center; gap: 14px; }
+  .nav-dots { display: flex; align-items: center; gap: 7px; }
+  .dot {
+    width: 11px; height: 11px; border-radius: 99px; border: none;
+    background: rgba(255, 255, 255, 0.25); cursor: pointer;
+    transition: all 0.2s var(--ease);
+  }
+  .dot:hover { background: rgba(255, 255, 255, 0.55); }
+  .dot.active { width: 28px; background: #60a5fa; }
+  .nav-count { font-size: 11.5px; font-weight: 800; color: #cbd5e1; letter-spacing: 0.6px; }
+  .nav-next {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #fff; border: 1px solid #93c5fd;
+    padding: 8px 18px; border-radius: 8px; font-size: 12px; font-weight: 800;
+    cursor: pointer; white-space: nowrap; animation: pulseGlow 2.4s infinite;
+    transition: transform 0.12s, filter 0.15s;
+  }
+  .nav-next:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+  /* ── Cards (strictly scoped header selector per QA rules!) ───────────── */
+  .card {
+    background: var(--slate-soft); border: 1px solid var(--line);
+    border-radius: 9px; padding: 9px 11px; overflow: hidden;
+    display: flex; flex-direction: column; gap: 4px;
+    transition: border-color 0.16s, background 0.16s, transform 0.14s, opacity 0.16s;
+  }
+  .card > b:first-child {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 6px; font-size: 12px; line-height: 1.2; color: var(--ink);
+  }
+  .card p { font-size: 10.6px; line-height: 1.36; color: var(--muted); }
+
+  /* Badges / Pills */
+  .pill {
+    font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 99px;
+    text-transform: uppercase; letter-spacing: 0.35px; white-space: nowrap; flex-shrink: 0;
+  }
+  .p-blue { background: #dbeafe; color: #1e40af; }
+  .p-teal { background: #d1fae5; color: #065f46; }
+  .p-purple { background: #ede9fe; color: #5b21b6; }
+  .p-amber { background: #fef3c7; color: #92400e; }
+  .p-red { background: #fee2e2; color: #991b1b; }
+  .p-slate { background: #e2e8f0; color: #334155; }
+
+  /* ── Slide 1: Master Map ─────────────────────────────────────────────── */
+  .map-wrap {
+    flex: 1; min-height: 0; background: #f8fafc; border: 1px solid var(--line);
+    border-radius: 10px; padding: 6px; display: flex; align-items: center; justify-content: center;
+  }
+  .svg-node { cursor: pointer; transition: filter 0.15s; }
+  .svg-node:hover { filter: brightness(0.97); }
+  .svg-node.sel rect.node-box { stroke-width: 3; }
+  .detail-strip {
+    flex-shrink: 0; background: var(--blue-soft); border: 1px solid var(--blue-border);
+    border-radius: 9px; padding: 9px 14px;
+    display: grid; grid-template-columns: 1.2fr 1.6fr 0.9fr 0.9fr; gap: 12px; align-items: center;
+  }
+  .ds-col small {
+    display: block; font-size: 9px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.5px; color: var(--blue); margin-bottom: 2px;
+  }
+  .ds-col span { font-size: 11.2px; color: var(--ink); font-weight: 600; line-height: 1.3; }
+  .ds-col p { font-size: 10.6px; color: #1e3a8a; line-height: 1.3; }
+
+  /* ── Slide 2: Taxonomy Filter Grid ───────────────────────────────────── */
+  .filter-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
+  }
+  .f-pills { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+  .f-btn {
+    background: #f1f5f9; border: 1px solid var(--line); color: var(--muted);
+    font-size: 11px; font-weight: 700; padding: 4px 11px; border-radius: 99px;
+    cursor: pointer; transition: all 0.14s; white-space: nowrap;
+  }
+  .f-btn:hover { background: #e2e8f0; color: var(--ink); }
+  .f-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .f-search {
+    width: 240px; padding: 5px 10px; border-radius: 7px; border: 1px solid #cbd5e1;
+    font-size: 11.5px; color: var(--ink); outline: none; background: #fff;
+  }
+  .f-search:focus { border-color: var(--blue); box-shadow: 0 0 0 2px #dbeafe; }
+  .tax-grid {
+    flex: 1; min-height: 0; display: grid;
+    grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr);
+    gap: 8px; overflow: hidden;
+  }
+  .tax-card.dim { opacity: 0.22; filter: grayscale(0.6); }
+  .tax-card.match { border-color: var(--blue-border); background: #fff; }
+  .tax-meta {
+    margin-top: auto; padding-top: 4px; border-top: 1px dashed var(--line);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 9.4px; color: var(--subtle); font-weight: 600;
+  }
+
+  /* ── Slide 3: Golden Rules & Cross-Highlight Matrix ──────────────────── */
+  .golden-banner {
+    flex-shrink: 0; background: linear-gradient(90deg, #fef9c3, #fef3c7, #fffbeb);
+    border: 1.5px solid #f59e0b; border-radius: 9px; padding: 8px 14px;
+    display: grid; grid-template-columns: auto repeat(3, 1fr); gap: 14px; align-items: center;
+    animation: amberGlow 3.2s infinite;
+  }
+  .gb-badge {
+    background: #b45309; color: #fff; font-size: 10px; font-weight: 800;
+    padding: 5px 9px; border-radius: 6px; letter-spacing: 0.5px; text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .gb-item { font-size: 10.6px; color: #78350f; line-height: 1.28; }
+  .gb-item b { color: #451a03; }
+  .matrix-wrap {
+    flex: 1; min-height: 0; border: 1px solid var(--line); border-radius: 9px;
+    overflow: hidden; display: flex; flex-direction: column; background: #fff;
+  }
+  table.clean { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  table.clean th {
+    background: #0f172a; color: #f8fafc; font-size: 10px; font-weight: 700;
+    text-align: left; padding: 8px 10px; letter-spacing: 0.3px; text-transform: uppercase;
+  }
+  table.clean td {
+    padding: 9px 10px; font-size: 10.8px; color: var(--ink);
+    border-bottom: 1px solid var(--line); line-height: 1.32; vertical-align: middle;
+  }
+  table.clean tr:last-child td { border-bottom: none; }
+  .m-row { cursor: pointer; transition: background 0.14s, opacity 0.14s; }
+  .m-row:hover { background: #eff6ff; }
+  .m-row.active { background: #dbeafe; }
+  .m-row.dim { opacity: 0.45; }
+  .m-row.active td:first-child { box-shadow: inset 4px 0 0 var(--blue); font-weight: 800; }
+  .ladder-strip {
+    flex-shrink: 0; background: #f8fafc; border: 1px solid var(--line);
+    border-radius: 9px; padding: 8px 12px;
+    display: grid; grid-template-columns: 1.1fr 0.9fr 1fr 1fr 1fr; gap: 10px; align-items: center;
+  }
+  .lad-box {
+    background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 5px 8px;
+  }
+  .lad-box small {
+    display: block; font-size: 8.6px; font-weight: 800; text-transform: uppercase;
+    color: var(--subtle); letter-spacing: 0.4px;
+  }
+  .lad-box span { font-size: 10.8px; font-weight: 700; color: var(--ink); }
+
+  /* ── Slide 4: Failure & Limits ───────────────────────────────────────── */
+  .fail-switches {
+    flex-shrink: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px;
+  }
+  .sw-card {
+    border-radius: 9px; padding: 8px 11px; border: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .sw-card > b:first-child { font-size: 11.2px; display: flex; justify-content: space-between; align-items: center; }
+  .sw-card p { font-size: 10.2px; line-height: 1.32; color: var(--muted); }
+  .sw-red { background: var(--red-soft); border-color: var(--red-border); }
+  .sw-amber { background: var(--amber-soft); border-color: var(--amber-border); }
+  .sw-blue { background: var(--blue-soft); border-color: var(--blue-border); }
+
+  /* ── Slide 5: 5-Component Orchestration Skeleton ─────────────────────── */
+  .skel-wrap {
+    flex: 1; min-height: 0; background: #f8fafc; border: 1px solid var(--line);
+    border-radius: 10px; padding: 6px; display: flex; align-items: center; justify-content: center;
+  }
+  .skel-inspector {
+    flex-shrink: 0; background: #f5f3ff; border: 1px solid var(--purple-border);
+    border-radius: 9px; padding: 9px 14px;
+    display: grid; grid-template-columns: 1.1fr 2fr 1.2fr 0.9fr; gap: 12px; align-items: center;
+  }
+  .skel-inspector small {
+    display: block; font-size: 9px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.45px; color: var(--purple); margin-bottom: 2px;
+  }
+  .skel-inspector span, .skel-inspector p { font-size: 10.8px; color: var(--ink); line-height: 1.3; }
+
+  /* ── Slide 6: Live Diff Explorer ─────────────────────────────────────── */
+  .diff-controls {
+    flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .seg-group { display: flex; background: #f1f5f9; border: 1px solid var(--line); border-radius: 9px; padding: 3px; gap: 3px; }
+  .seg-btn {
+    border: none; background: transparent; color: var(--muted); font-size: 11.5px;
+    font-weight: 700; padding: 6px 14px; border-radius: 7px; cursor: pointer; transition: all 0.15s;
+  }
+  .seg-btn.active { background: var(--blue); color: #fff; box-shadow: 0 2px 6px rgba(29, 78, 216, 0.3); }
+  .diff-legend { display: flex; align-items: center; gap: 10px; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .leg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+  .diff-grid {
+    flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr); gap: 9px; overflow: hidden;
+  }
+  .diff-card {
+    border: 1.5px solid var(--line); border-radius: 9px; padding: 10px 11px;
+    background: #fff; display: flex; flex-direction: column; gap: 5px; overflow: hidden;
+    transition: all 0.2s var(--ease);
+  }
+  .diff-card.same { background: #f8fafc; border-color: #cbd5e1; opacity: 0.85; }
+  .diff-card.changed { background: #eff6ff; border-color: #2563eb; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12); }
+  .diff-card.span2 { grid-column: span 2; }
+  .diff-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .diff-head b { font-size: 11.4px; color: var(--ink); }
+  .diff-val { font-size: 11.2px; font-weight: 700; color: #0f172a; line-height: 1.3; }
+  .diff-base { font-size: 9.8px; color: var(--subtle); line-height: 1.28; margin-top: auto; }
+  .diff-summary {
+    flex-shrink: 0; background: #ecfdf5; border: 1px solid var(--teal-border);
+    border-radius: 9px; padding: 8px 14px; font-size: 11px; color: #064e3b;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+
+  /* ── Slide 7: Step-by-Step Workflow Simulator ────────────────────────── */
+  .sim-bar {
+    flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .sim-modes { display: flex; gap: 6px; }
+  .sim-mode {
+    background: #f1f5f9; border: 1px solid var(--line); color: var(--muted);
+    font-size: 11px; font-weight: 700; padding: 5px 11px; border-radius: 7px; cursor: pointer;
+  }
+  .sim-mode.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .sim-actions { display: flex; align-items: center; gap: 6px; }
+  .sim-btn {
+    border: 1px solid #cbd5e1; background: #fff; color: var(--ink);
+    font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 7px; cursor: pointer;
+  }
+  .sim-btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .sim-btn:hover { filter: brightness(0.95); }
+  .sim-stat {
+    background: #0f172a; color: #f8fafc; font-size: 10.6px; font-weight: 700;
+    padding: 5px 10px; border-radius: 7px; font-family: ui-monospace, Menlo, monospace;
+  }
+  .sim-stage {
+    flex: 1.35; min-height: 0; background: #f8fafc; border: 1px solid var(--line);
+    border-radius: 10px; padding: 6px; display: flex; align-items: center; justify-content: center;
+  }
+  .sim-bottom {
+    flex: 0.9; min-height: 0; display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px;
+  }
+  .sim-narration {
+    background: var(--blue-soft); border: 1px solid var(--blue-border); border-radius: 9px;
+    padding: 10px 13px; display: flex; flex-direction: column; gap: 5px; overflow: hidden;
+  }
+  .sim-narration small {
+    font-size: 9.5px; font-weight: 800; text-transform: uppercase; color: var(--blue); letter-spacing: 0.5px;
+  }
+  .sim-narration b { font-size: 13px; color: var(--ink); }
+  .sim-narration p { font-size: 11px; color: #1e3a8a; line-height: 1.36; }
+  .sim-json {
+    background: #0f172a; border: 1px solid #334155; border-radius: 9px;
+    padding: 9px 12px; color: #e2e8f0; display: flex; flex-direction: column; gap: 4px; overflow: hidden;
+  }
+  .sim-json small {
+    font-size: 9px; font-weight: 800; text-transform: uppercase; color: #93c5fd; letter-spacing: 0.5px;
+  }
+  .sim-json pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.2px; line-height: 1.34; color: #d1fae5; white-space: pre-wrap; margin: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Top Bar ─────────────────────────────────────────────────────────────── -->
+<header class="topbar">
+  <div class="tb-left">
+    <span class="tb-badge">0.2</span>
+    <span class="tb-title">Workflows &amp; Control Logic</span>
+    <span class="tb-mode">SOURCE_ONLY</span>
+  </div>
+  <nav class="tb-nav" aria-label="Slide jumps">
+    <button class="tb-jump active" data-go="0">1. Map</button>
+    <button class="tb-jump" data-go="1">2. Taxonomy</button>
+    <button class="tb-jump" data-go="2">3. Rules</button>
+    <button class="tb-jump" data-go="3">4. Failures</button>
+    <button class="tb-jump" data-go="4">5. Skeleton</button>
+    <button class="tb-jump" data-go="5">6. Diff</button>
+    <button class="tb-jump" data-go="6">7. Simulator</button>
+  </nav>
+  <div class="tb-right">
+    <button class="tb-btn" id="fsBtn" title="Toggle fullscreen (F)">⛶ Full</button>
+  </div>
+</header>
+
+<!-- ── Stage Viewport ──────────────────────────────────────────────────────── -->
+<main class="viewport">
+  <div class="stage">
+
+    <!-- ════════════════ SLIDE 1: MASTER MAP (F2) ════════════════ -->
+    <section class="slide active" data-title="Control-Flow Master Map">
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">Slide 1 · F2 Master Map · Intro → Working Engineer</div>
+          <h1 class="s-title">Control-Flow Master Map: How Workflows Route Work</h1>
+          <p class="s-sub">Click any box to inspect who controls the next step, its latency equation, and its exact book source.</p>
+        </div>
+        <span class="s-src">Adapted from Diagrams #22, #51, #77, #78</span>
+      </div>
+      <div class="s-rule"></div>
+      <div class="s-body">
+        <div class="map-wrap">
+          <svg id="masterMapSvg" viewBox="0 0 1340 420" width="100%" height="100%" aria-label="Workflow Control-Flow Master Map">
+            <defs>
+              <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+              </marker>
+              <marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+              </marker>
+              <marker id="arrPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#6d28d9" />
+              </marker>
+              <marker id="arrAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+              </marker>
+              <marker id="arrSlate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+              </marker>
+            </defs>
+
+            <!-- Subtle lane backing -->
+            <rect x="430" y="14" width="600" height="392" rx="14" fill="#f1f5f9" stroke="#e2e8f0" stroke-dasharray="6 4" />
+            <text x="730" y="34" font-size="11" font-weight="800" fill="#64748b" text-anchor="middle" letter-spacing="0.8">CHOOSE OR COMPOSE EXECUTION PATTERNS</text>
+
+            <!-- Animated flow paths -->
+            <path id="pIn" d="M 166 210 L 218 210" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#arrSlate)" />
+            <path id="pChain" d="M 388 182 L 456 88" stroke="#1d4ed8" stroke-width="2.3" fill="none" class="flow-line" marker-end="url(#arrBlue)" />
+            <path id="pPar" d="M 388 198 L 456 176" stroke="#0f766e" stroke-width="2.3" fill="none" class="flow-line" marker-end="url(#arrTeal)" />
+            <path id="pOrch" d="M 388 220 L 456 266" stroke="#6d28d9" stroke-width="2.3" fill="none" class="flow-line" marker-end="url(#arrPurple)" />
+            <path id="pEval" d="M 388 238 L 456 354" stroke="#b45309" stroke-width="2.3" fill="none" class="flow-line" marker-end="url(#arrAmber)" />
+
+            <path id="pChainOut" d="M 1004 88 L 1094 182" stroke="#1d4ed8" stroke-width="2.3" fill="none" class="flow-line" marker-end="url(#arrBlue)" />
+            <path id="pParOut" d="M 1004 176 L 1094 198" stroke="#0f766e" stroke-width="2.3" fill="none" class="flow-line" marker-end="url(#arrTeal)" />
+            <path id="pOrchOut" d="M 1004 266 L 1094 220" stroke="#6d28d9" stroke-width="2.3" fill="none" class="flow-line" marker-end="url(#arrPurple)" />
+            <path id="pEvalOut" d="M 1004 354 L 1094 238" stroke="#b45309" stroke-width="2.3" fill="none" class="flow-line" marker-end="url(#arrAmber)" />
+
+            <!-- Moving packet dots -->
+            <circle r="5" fill="#1d4ed8"><animateMotion dur="2.6s" repeatCount="indefinite" path="M 388 182 L 456 88 L 1004 88 L 1094 182" /></circle>
+            <circle r="5" fill="#0f766e"><animateMotion dur="2.2s" begin="0.5s" repeatCount="indefinite" path="M 388 198 L 456 176 L 1004 176 L 1094 198" /></circle>
+            <circle r="5" fill="#6d28d9"><animateMotion dur="3.1s" begin="1.0s" repeatCount="indefinite" path="M 388 220 L 456 266 L 1004 266 L 1094 220" /></circle>
+            <circle r="5" fill="#b45309"><animateMotion dur="3.4s" begin="1.4s" repeatCount="indefinite" path="M 388 238 L 456 354 L 1004 354 L 1094 238" /></circle>
+
+            <!-- Node: Input -->
+            <g class="svg-node" data-node="input">
+              <rect class="node-box" x="18" y="160" width="148" height="100" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="2" />
+              <text x="92" y="196" font-size="14" font-weight="800" fill="#0f172a" text-anchor="middle">User Input</text>
+              <text x="92" y="218" font-size="11" fill="#475569" text-anchor="middle">Task / Query</text>
+              <text x="92" y="240" font-size="10" font-weight="700" fill="#64748b" text-anchor="middle">Single or Multi-step</text>
+            </g>
+
+            <!-- Node: Router -->
+            <g class="svg-node" data-node="router">
+              <rect class="node-box" x="220" y="146" width="168" height="128" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
+              <text x="304" y="182" font-size="14" font-weight="800" fill="#1e3a8a" text-anchor="middle">Router</text>
+              <text x="304" y="204" font-size="11" fill="#1d4ed8" text-anchor="middle">Deterministic Rule</text>
+              <text x="304" y="220" font-size="10.5" fill="#64748b" text-anchor="middle">or</text>
+              <text x="304" y="236" font-size="11" fill="#1d4ed8" text-anchor="middle">Semantic Classifier</text>
+              <text x="304" y="258" font-size="9.5" font-weight="700" fill="#713f12" text-anchor="middle">Book #51 · Tiered Cost</text>
+            </g>
+
+            <!-- Lane 1: Prompt Chain -->
+            <g class="svg-node sel" data-node="chain">
+              <rect class="node-box" x="458" y="48" width="546" height="74" rx="11" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
+              <text x="538" y="79" font-size="13.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Prompt Chain</text>
+              <text x="538" y="99" font-size="10" font-weight="700" fill="#1d4ed8" text-anchor="middle">Sequential · Fixed</text>
+
+              <rect x="646" y="64" width="76" height="42" rx="7" fill="#fff" stroke="#93c5fd" stroke-width="1.5" />
+              <text x="684" y="89" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Step A</text>
+              <line x1="722" y1="85" x2="746" y2="85" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrBlue)" />
+
+              <rect x="748" y="64" width="76" height="42" rx="7" fill="#fff" stroke="#93c5fd" stroke-width="1.5" />
+              <text x="786" y="89" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Step B</text>
+              <line x1="824" y1="85" x2="848" y2="85" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrBlue)" />
+
+              <rect x="850" y="64" width="76" height="42" rx="7" fill="#fff" stroke="#93c5fd" stroke-width="1.5" />
+              <text x="888" y="89" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Step C</text>
+
+              <text x="964" y="89" font-size="10.5" font-weight="800" fill="#1e40af" text-anchor="middle">Σ Latency</text>
+            </g>
+
+            <!-- Lane 2: Parallel Fan-Out -->
+            <g class="svg-node" data-node="parallel">
+              <rect class="node-box" x="458" y="138" width="546" height="74" rx="11" fill="#ecfdf5" stroke="#0f766e" stroke-width="2" />
+              <text x="540" y="169" font-size="13.5" font-weight="800" fill="#064e3b" text-anchor="middle">Parallel Fan-Out</text>
+              <text x="540" y="189" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">Concurrent · Voting</text>
+
+              <rect x="646" y="156" width="76" height="38" rx="7" fill="#fff" stroke="#6ee7b7" stroke-width="1.5" />
+              <text x="684" y="179" font-size="10.5" font-weight="700" fill="#065f46" text-anchor="middle">Dispatch</text>
+
+              <rect x="752" y="145" width="70" height="19" rx="4" fill="#fff" stroke="#6ee7b7" />
+              <text x="787" y="158" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">Branch A</text>
+              <rect x="752" y="166" width="70" height="19" rx="4" fill="#fff" stroke="#6ee7b7" />
+              <text x="787" y="179" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">Branch B</text>
+              <rect x="752" y="187" width="70" height="19" rx="4" fill="#fff" stroke="#6ee7b7" />
+              <text x="787" y="200" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">Branch C</text>
+
+              <line x1="722" y1="175" x2="750" y2="155" stroke="#0f766e" stroke-width="1.5" />
+              <line x1="722" y1="175" x2="750" y2="175" stroke="#0f766e" stroke-width="1.5" />
+              <line x1="722" y1="175" x2="750" y2="195" stroke="#0f766e" stroke-width="1.5" />
+
+              <rect x="850" y="156" width="76" height="38" rx="7" fill="#fff" stroke="#6ee7b7" stroke-width="1.5" />
+              <text x="888" y="179" font-size="10.5" font-weight="700" fill="#065f46" text-anchor="middle">Synthesize</text>
+              <line x1="822" y1="155" x2="848" y2="175" stroke="#0f766e" stroke-width="1.5" />
+              <line x1="822" y1="175" x2="848" y2="175" stroke="#0f766e" stroke-width="1.5" />
+              <line x1="822" y1="195" x2="848" y2="175" stroke="#0f766e" stroke-width="1.5" />
+
+              <text x="964" y="179" font-size="10.5" font-weight="800" fill="#065f46" text-anchor="middle">max(A,B,C)</text>
+            </g>
+
+            <!-- Lane 3: Orchestrator-Worker -->
+            <g class="svg-node" data-node="orchestrator">
+              <rect class="node-box" x="458" y="228" width="546" height="74" rx="11" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2" />
+              <text x="540" y="259" font-size="13.5" font-weight="800" fill="#4c1d95" text-anchor="middle">Orchestrator–Worker</text>
+              <text x="540" y="279" font-size="10" font-weight="700" fill="#6d28d9" text-anchor="middle">Manager · As-Tools</text>
+
+              <rect x="646" y="246" width="112" height="38" rx="7" fill="#fff" stroke="#c4b5fd" stroke-width="1.5" />
+              <text x="702" y="269" font-size="11" font-weight="800" fill="#5b21b6" text-anchor="middle">Manager LLM</text>
+
+              <rect x="794" y="240" width="60" height="22" rx="5" fill="#fff" stroke="#c4b5fd" />
+              <text x="824" y="255" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">W1</text>
+              <rect x="862" y="240" width="60" height="22" rx="5" fill="#fff" stroke="#c4b5fd" />
+              <text x="892" y="255" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">W2</text>
+              <rect x="828" y="269" width="60" height="22" rx="5" fill="#fff" stroke="#c4b5fd" />
+              <text x="858" y="284" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">W3</text>
+
+              <line x1="758" y1="260" x2="792" y2="251" stroke="#6d28d9" stroke-width="1.5" marker-end="url(#arrPurple)" />
+              <line x1="758" y1="270" x2="826" y2="280" stroke="#6d28d9" stroke-width="1.5" marker-end="url(#arrPurple)" />
+
+              <text x="964" y="269" font-size="10.2" font-weight="800" fill="#5b21b6" text-anchor="middle">Dynamic</text>
+            </g>
+
+            <!-- Lane 4: Evaluator Loop -->
+            <g class="svg-node" data-node="evaluator">
+              <rect class="node-box" x="458" y="318" width="546" height="74" rx="11" fill="#fffbeb" stroke="#b45309" stroke-width="2" />
+              <text x="540" y="349" font-size="13.5" font-weight="800" fill="#78350f" text-anchor="middle">Evaluator Loop</text>
+              <text x="540" y="369" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">Reflection · Debate</text>
+
+              <rect x="646" y="334" width="90" height="36" rx="7" fill="#fff" stroke="#fcd34d" stroke-width="1.5" />
+              <text x="691" y="356" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Generate</text>
+              <line x1="736" y1="352" x2="764" y2="352" stroke="#b45309" stroke-width="2" marker-end="url(#arrAmber)" />
+
+              <rect x="766" y="334" width="90" height="36" rx="7" fill="#fff" stroke="#fcd34d" stroke-width="1.5" />
+              <text x="811" y="356" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Critique</text>
+              <line x1="856" y1="352" x2="884" y2="352" stroke="#b45309" stroke-width="2" marker-end="url(#arrAmber)" />
+
+              <rect x="886" y="334" width="60" height="36" rx="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
+              <text x="916" y="356" font-size="10.5" font-weight="800" fill="#92400e" text-anchor="middle">Pass?</text>
+
+              <path d="M 811 370 C 811 386, 691 386, 691 370" stroke="#b45309" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#arrAmber)" />
+              <text x="976" y="356" font-size="10" font-weight="800" fill="#92400e" text-anchor="middle">k × Iter</text>
+            </g>
+
+            <!-- Node: Gate & Output -->
+            <g class="svg-node" data-node="output">
+              <rect class="node-box" x="1096" y="146" width="222" height="128" rx="12" fill="#ecfdf5" stroke="#0f766e" stroke-width="2" />
+              <text x="1207" y="182" font-size="14" font-weight="800" fill="#064e3b" text-anchor="middle">Gate &amp; Output</text>
+              <text x="1207" y="206" font-size="11" fill="#065f46" text-anchor="middle">Verify Structured Schema</text>
+              <text x="1207" y="226" font-size="11" fill="#065f46" text-anchor="middle">HITL Escalation if Risky</text>
+              <text x="1207" y="250" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">Return Final Answer</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="detail-strip" id="mapDetail">
+          <div class="ds-col"><small>Selected Node</small><span id="mdName">Prompt Chain</span></div>
+          <div class="ds-col"><small>Plain-English Role</small><p id="mdDesc">Connects focused LLM calls in a fixed sequence where output of Step N becomes input of Step N+1.</p></div>
+          <div class="ds-col"><small>Control &amp; Latency</small><span id="mdMeta">Developer · Σ all stages</span></div>
+          <div class="ds-col"><small>Source Citation</small><span class="src-tag" id="mdSrc">Agentic Design Patterns, p. 29</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════ SLIDE 2: TOPOLOGY TAXONOMY (F3) ════════════════ -->
+    <section class="slide" data-title="Topology Taxonomy">
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">Slide 2 · F3 Topology Taxonomy · Searchable Grid</div>
+          <h1 class="s-title">12 Workflow Patterns, Control Primitives &amp; Topologies</h1>
+          <p class="s-sub">Filter by category or type a keyword — zero hidden cards, zero scrollbars.</p>
+        </div>
+        <span class="s-src">27-Book SOURCE_ONLY Synthesis</span>
+      </div>
+      <div class="s-rule"></div>
+      <div class="s-body">
+        <div class="filter-bar">
+          <div class="f-pills" id="taxFilters">
+            <button class="f-btn active" data-cat="all">All (12)</button>
+            <button class="f-btn" data-cat="pattern">Patterns (6)</button>
+            <button class="f-btn" data-cat="control">Control (2)</button>
+            <button class="f-btn" data-cat="state">State (1)</button>
+            <button class="f-btn" data-cat="topology">Topologies (3)</button>
+          </div>
+          <input class="f-search" id="taxSearch" type="text" placeholder="Search patterns, routing, DAG, state…" />
+        </div>
+
+        <div class="tax-grid" id="taxGrid">
+          <div class="card tax-card" data-cat="pattern" data-text="prompt chaining sequential cascade relay pipeline step output input">
+            <b>Prompt Chaining <span class="pill p-blue">Pattern</span></b>
+            <p>Connects focused LLM calls in order: output of Step <code>N</code> feeds Step <code>N+1</code>. Beats monolithic prompts using structured outputs and gates.</p>
+            <div class="tax-meta"><span>Σ latency</span><span class="src-tag">Agentic Design Patterns, p. 29</span></div>
+          </div>
+
+          <div class="card tax-card" data-cat="pattern" data-text="routing intent model cost aware tiered branch classifier">
+            <b>Routing <span class="pill p-blue">Pattern</span></b>
+            <p>Classifies incoming requests to dispatch them to the right specialist, sub-chain, or model tier (cheap fast model vs. heavyweight).</p>
+            <div class="tax-meta"><span>1 branch</span><span class="src-tag">A Practical Guide to Building Agents, p. 8</span></div>
+          </div>
+
+          <div class="card tax-card" data-cat="pattern" data-text="parallelization fan out fan in concurrent specialists voting consensus">
+            <b>Parallelization <span class="pill p-blue">Pattern</span></b>
+            <p>Dispatches independent subtasks concurrently (sectioning) or runs replicas to aggregate via majority voting or weighted expertise.</p>
+            <div class="tax-meta"><span>max(branches)</span><span class="src-tag">Multi-Agent AI Engineering, p. 2</span></div>
+          </div>
+
+          <div class="card tax-card" data-cat="pattern" data-text="orchestrator worker manager agents as tools supervisor">
+            <b>Orchestrator–Worker <span class="pill p-blue">Pattern</span></b>
+            <p>Central Manager LLM calls specialist worker agents as tools, keeps full control of the conversation, and synthesizes final results.</p>
+            <div class="tax-meta"><span>Dynamic</span><span class="src-tag">A Practical Guide to Building Agents, p. 17</span></div>
+          </div>
+
+          <div class="card tax-card" data-cat="pattern" data-text="decentralized handoff peer transfer triage order sales support">
+            <b>Decentralized Handoff <span class="pill p-blue">Pattern</span></b>
+            <p>Peer agents trigger a <b>one-way transfer</b> carrying conversation state to the next specialist (e.g., <code>triage → order_mgmt</code>).</p>
+            <div class="tax-meta"><span>One-way hop</span><span class="src-tag">A Practical Guide to Building Agents, p. 21</span></div>
+          </div>
+
+          <div class="card tax-card" data-cat="pattern" data-text="evaluator optimizer reflection debate critique refine loop">
+            <b>Evaluator–Optimizer <span class="pill p-blue">Pattern</span></b>
+            <p>Iterative generate → critique → refine loop. Peer-critique beats self-critique, but requires convergence criteria and cost caps.</p>
+            <div class="tax-meta"><span>k iterations</span><span class="src-tag">Multi-Agent AI Engineering, p. 16</span></div>
+          </div>
+
+          <div class="card tax-card" data-cat="control" data-text="deterministic routing slash command exact rule script code">
+            <b>Deterministic Route <span class="pill p-teal">Control</span></b>
+            <p>Exact match trigger (like <code>/pr-create</code>) runs predictable code steps with zero LLM routing ambiguity or extra token latency.</p>
+            <div class="tax-meta"><span>Predictable</span><span class="src-tag">The Claude Code Operating Model, p. 2</span></div>
+          </div>
+
+          <div class="card tax-card" data-cat="control" data-text="semantic routing natural language description match llm classifier">
+            <b>Semantic Route <span class="pill p-teal">Control</span></b>
+            <p>Natural-language input matched by the LLM against tool or skill descriptions to select and load the right handler dynamically.</p>
+            <div class="tax-meta"><span>Flexible</span><span class="src-tag">The Claude Code Operating Model, p. 2</span></div>
+          </div>
+
+          <div class="card tax-card" data-cat="state" data-text="simple structured state messages plan current step hitl approval">
+            <b>Simple vs. Structured State <span class="pill p-amber">State</span></b>
+            <p>Upgrades from raw <code>messages: []</code> to typed dicts tracking <code>plan</code>, <code>current_step</code>, and <code>needs_human_approval</code> flags.</p>
+            <div class="tax-meta"><span>Typed schema</span><span class="src-tag">Building AI Agents, p. 32</span></div>
+          </div>
+
+          <div class="card tax-card" data-cat="topology" data-text="dag directed acyclic graph critical path longest dependency">
+            <b>DAG &amp; Critical Path <span class="pill p-purple">Topology</span></b>
+            <p>Directed Acyclic Graph mixing sequential edges and fan-out/fan-in branches. Total runtime equals the <b>longest dependency path</b>.</p>
+            <div class="tax-meta"><span>Critical path</span><span class="src-tag">Multi-Agent AI Engineering, p. 2</span></div>
+          </div>
+
+          <div class="card tax-card" data-cat="topology" data-text="stategraph state machine nodes edges conditional langgraph">
+            <b>StateGraph / Machine <span class="pill p-purple">Topology</span></b>
+            <p>Declarative graph of typed state, node functions, and conditional edges—ideal for auditable claims or approval flows.</p>
+            <div class="tax-meta"><span>Explicit edges</span><span class="src-tag">AI Agents and Applications, p. 12</span></div>
+          </div>
+
+          <div class="card tax-card" data-cat="topology" data-text="composition nesting chaining concurrent debate cascade hybrid">
+            <b>3-Pattern Composition <span class="pill p-purple">Topology</span></b>
+            <p>Real systems combine patterns: <b>Concurrent</b> (generate) → <b>Debate</b> (evaluate) → <b>Cascade</b> (refine) with payload handoffs.</p>
+            <div class="tax-meta"><span>Hybrid chain</span><span class="src-tag">Multi-Agent AI Engineering, p. 2</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════ SLIDE 3: GOLDEN RULES & MATRIX (F4) ════════════════ -->
+    <section class="slide" data-title="Golden Rules & Matrix">
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">Slide 3 · F4 Golden Rules &amp; Cross-Highlight Matrix</div>
+          <h1 class="s-title">Golden Rules &amp; Pattern Decision Matrix</h1>
+          <p class="s-sub">Click or hover any row to highlight who controls flow, latency math, cost, and the Rule 138 Ladder mapping.</p>
+        </div>
+        <span class="s-src">Rule 138 · SOURCE_ONLY</span>
+      </div>
+      <div class="s-rule"></div>
+      <div class="s-body">
+        <div class="golden-banner">
+          <span class="gb-badge">★ Golden Rules</span>
+          <div class="gb-item"><b>1. Skip Agents for Scripts:</b> Don’t spend months building an agent for a 20-line deterministic Python script. <span class="src-tag">Building AI Agents, p. 32</span></div>
+          <div class="gb-item"><b>2. Start Single, Split Late:</b> Begin with 1 agent + tools; split only on tangled branches or overlapping tool overload. <span class="src-tag">A Practical Guide to Building Agents, p. 16</span></div>
+          <div class="gb-item"><b>3. Hybrid Beats All-or-Nothing:</b> Embed agent nodes inside deterministic workflows to cap cost &amp; enable safe fallbacks. <span class="src-tag">Build an AI Agent (From Scratch), p. 30</span></div>
+        </div>
+
+        <div class="matrix-wrap">
+          <table class="clean" id="matrixTable">
+            <thead>
+              <tr>
+                <th style="width: 17%">Pattern</th>
+                <th style="width: 15%">Who Controls Flow</th>
+                <th style="width: 16%">Latency Formula</th>
+                <th style="width: 13%">Cost Profile</th>
+                <th style="width: 24%">Best Use Case</th>
+                <th style="width: 15%">Primary Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="m-row active" data-pat="chain">
+                <td>Prompt Chaining</td>
+                <td><span class="pill p-teal">Developer</span></td>
+                <td><code>Σ all stages</code></td>
+                <td>Low–Medium</td>
+                <td>Multi-step transform, doc → slides, search → fetch → summarize</td>
+                <td><span class="src-tag">Agentic Design Patterns, p. 29</span></td>
+              </tr>
+              <tr class="m-row" data-pat="routing">
+                <td>Routing</td>
+                <td><span class="pill p-blue">Rule / Classifier</span></td>
+                <td><code>route + 1 branch</code></td>
+                <td>Lowest (tiered)</td>
+                <td>Intent triage, cost-aware model selection, RAG chain routing</td>
+                <td><span class="src-tag">A Practical Guide to Building Agents, p. 8</span></td>
+              </tr>
+              <tr class="m-row" data-pat="parallel">
+                <td>Parallelization</td>
+                <td><span class="pill p-teal">Developer</span></td>
+                <td><code>max(branches) + join</code></td>
+                <td>High (burst)</td>
+                <td>Research fan-out, multi-modal checks, majority voting</td>
+                <td><span class="src-tag">Multi-Agent AI Engineering, p. 2</span></td>
+              </tr>
+              <tr class="m-row" data-pat="orch">
+                <td>Orchestrator–Worker</td>
+                <td><span class="pill p-purple">Manager LLM</span></td>
+                <td><code>Dynamic depth × calls</code></td>
+                <td>High</td>
+                <td>Open-ended tasks, multi-domain tools, centralized synthesis</td>
+                <td><span class="src-tag">A Practical Guide to Building Agents, p. 17</span></td>
+              </tr>
+              <tr class="m-row" data-pat="eval">
+                <td>Evaluator–Optimizer</td>
+                <td><span class="pill p-amber">Loop + Judge</span></td>
+                <td><code>k × (gen + critique)</code></td>
+                <td>Very High</td>
+                <td>Strict quality rubric, code refinement, peer-critique debate</td>
+                <td><span class="src-tag">Multi-Agent AI Engineering, p. 16</span></td>
+              </tr>
+              <tr class="m-row" data-pat="dag">
+                <td>DAG / StateGraph</td>
+                <td><span class="pill p-purple">Hybrid Graph</span></td>
+                <td><code>Longest dependency path</code></td>
+                <td>Tuned / Audited</td>
+                <td>Claims state machines, conditional retries, HITL approvals</td>
+                <td><span class="src-tag">AI Agents and Applications, p. 12</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ladder-strip" id="ladderStrip">
+          <div style="font-size: 10.5px; font-weight: 800; color: var(--blue);">RULE 138 LADDER FOR:<br/><span id="ladTarget" style="color: var(--ink); font-size: 12px;">Prompt Chaining</span></div>
+          <div class="lad-box"><small>1. Pattern</small><span id="ladP">Sequential Chain</span></div>
+          <div class="lad-box"><small>2. Protocol</small><span id="ladPr">Structured JSON Output</span></div>
+          <div class="lad-box"><small>3. Style</small><span id="ladSt">Deterministic Pipeline</span></div>
+          <div class="lad-box"><small>4. Tool</small><span id="ladT">Python / LCEL</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════ SLIDE 4: FAILURE & LIMITS (F5) ════════════════ -->
+    <section class="slide" data-title="Failure Modes & Safeguards">
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">Slide 4 · F5 Failure Modes &amp; Limits · Senior / Staff</div>
+          <h1 class="s-title">What Breaks First, Hard Limits &amp; Production Safeguards</h1>
+          <p class="s-sub">Every workflow pattern trades predictability for autonomy—here is how each one fails and how senior engineers guard it.</p>
+        </div>
+        <span class="s-src">Multi-Agent AI Engineering, p. 18</span>
+      </div>
+      <div class="s-rule"></div>
+      <div class="s-body">
+        <div class="matrix-wrap">
+          <table class="clean">
+            <thead>
+              <tr>
+                <th style="width: 18%">What Breaks First</th>
+                <th style="width: 17%">Trigger / Limit</th>
+                <th style="width: 21%">Visible Symptom</th>
+                <th style="width: 28%">Fix / Senior Safeguard</th>
+                <th style="width: 16%">Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>Error Cascading</b><br/><span class="pill p-blue">Chain</span></td>
+                <td>Bad JSON or hallucinated Step 1 payload</td>
+                <td>Silent garbage propagates and amplifies across Steps 2 → N</td>
+                <td><b>Schema validation &amp; judge gate</b> between hops; fail fast before calling next LLM</td>
+                <td><span class="src-tag">Multi-Agent AI Engineering, p. 18</span></td>
+              </tr>
+              <tr>
+                <td><b>Misrouting / Wrong Tool</b><br/><span class="pill p-teal">Router</span></td>
+                <td>&lt;10 overlapping tools or vague descriptions</td>
+                <td>Traffic sent to wrong specialist or low-tier model drops accuracy</td>
+                <td>Eval baseline on best model first; add <b>confidence escalation</b> &amp; fallback route</td>
+                <td><span class="src-tag">A Practical Guide to Building Agents, p. 8, 16</span></td>
+              </tr>
+              <tr>
+                <td><b>Runaway Orchestrator</b><br/><span class="pill p-purple">Loop</span></td>
+                <td>No exit condition or stalled tool call</td>
+                <td>Token bill spikes, latency explodes, infinite retry loop</td>
+                <td>Enforce <b>4 exit gates</b>: final output tool, no tool call, error, or <code>max_turns</code> cap</td>
+                <td><span class="src-tag">A Practical Guide to Building Agents, p. 14–15</span></td>
+              </tr>
+              <tr>
+                <td><b>Fan-In Merge Conflicts</b><br/><span class="pill p-teal">Parallel</span></td>
+                <td>Contradictory branch outputs</td>
+                <td>Duplicate facts, split decisions, or partial timeout stalls join</td>
+                <td>Explicit <b>aggregation policy</b> (majority vote / weighted / judge) + hedging timeouts</td>
+                <td><span class="src-tag">Agentic Architectural Patterns, p. 18</span></td>
+              </tr>
+              <tr>
+                <td><b>Compliance Audit Fail</b><br/><span class="pill p-red">Supervisor</span></td>
+                <td>DiscountAgent succeeds, Audit returns <code>FAIL</code></td>
+                <td>Policy violation committed to production DB without undo</td>
+                <td><b>Idempotency first</b> + compensating revert action + HITL gate (Book Diagram #7)</td>
+                <td><span class="src-tag">Agentic Architectural Patterns, p. 2</span></td>
+              </tr>
+              <tr>
+                <td><b>Long-Horizon Drift</b><br/><span class="pill p-amber">DAG</span></td>
+                <td>Reliability drops over long multi-turn runs</td>
+                <td>Forgets early constraints, stalls after API timeout</td>
+                <td><b>Durable checkpoints</b>, session handoffs, error budgets, SLOs &amp; replanning</td>
+                <td><span class="src-tag">Multi-Agent AI Engineering, p. 18</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="fail-switches">
+          <div class="sw-card sw-red">
+            <b>When NOT to Use an Agent <span class="pill p-red">Stop</span></b>
+            <p>Steps are fixed &amp; known in advance · guaranteed execution order needed · latency matters (each loop = 1 LLM call) · basic CRUD. <span class="src-tag">Building AI Agents, p. 32</span></p>
+          </div>
+          <div class="sw-card sw-amber">
+            <b>Two-Question Decision Gate <span class="pill p-amber">Check</span></b>
+            <p><b>Q1:</b> Does this task require an LLM? <b>Q2:</b> If yes, does it require an agent—or will a predictable workflow suffice? <span class="src-tag">Build an AI Agent (From Scratch), p. 30</span></p>
+          </div>
+          <div class="sw-card sw-blue">
+            <b>First-Principles Debug Order <span class="pill p-blue">Triage</span></b>
+            <p>When a run fails, check in order: <b>(1)</b> insufficient model intelligence, <b>(2)</b> missing context/data, or <b>(3)</b> bad tool/edge result. <span class="src-tag">Build an AI Agent (From Scratch), p. 33</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════ SLIDE 5: 5-COMPONENT SKELETON (F6) ════════════════ -->
+    <section class="slide" data-title="Orchestration Skeleton">
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">Slide 5 · F6 Architecture Skeleton · Control Plane</div>
+          <h1 class="s-title">5-Component Orchestration Layer Blueprint</h1>
+          <p class="s-sub">Click any control-plane component to inspect its exact job, resilience hook, and source anchor.</p>
+        </div>
+        <span class="s-src">Adapted from Book Diagrams #6 &amp; #80</span>
+      </div>
+      <div class="s-rule"></div>
+      <div class="s-body">
+        <div class="skel-wrap">
+          <svg id="skelSvg" viewBox="0 0 1340 400" width="100%" height="100%" aria-label="5-Component Orchestration Layer">
+            <defs>
+              <marker id="skArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+              </marker>
+              <marker id="skPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#6d28d9" />
+              </marker>
+            </defs>
+
+            <!-- Tier 1: Application Layer -->
+            <rect x="30" y="14" width="1010" height="70" rx="11" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8" />
+            <text x="535" y="41" font-size="13.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">APPLICATION LAYER</text>
+            <text x="535" y="64" font-size="11.5" fill="#1d4ed8" text-anchor="middle">User Request  ·  API Gateway  ·  Web / Chat UI  ·  Guardrails</text>
+
+            <line x1="535" y1="84" x2="535" y2="112" stroke="#64748b" stroke-width="2.2" marker-end="url(#skArr)" />
+
+            <!-- Tier 2: Orchestration Layer (5 Components) -->
+            <rect x="30" y="114" width="1010" height="156" rx="13" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2.2" />
+            <text x="535" y="138" font-size="11.5" font-weight="800" fill="#5b21b6" text-anchor="middle" letter-spacing="0.9">ORCHESTRATION LAYER — CONTROL PLANE (DIAGRAM #80)</text>
+
+            <!-- 5 plug-in boxes -->
+            <g class="svg-node sel" data-sk="planner">
+              <rect class="node-box" x="50" y="156" width="174" height="94" rx="10" fill="#fff" stroke="#6d28d9" stroke-width="2" />
+              <text x="137" y="188" font-size="13" font-weight="800" fill="#4c1d95" text-anchor="middle">1. Planner</text>
+              <text x="137" y="210" font-size="10.5" fill="#475569" text-anchor="middle">Decompose · Assign</text>
+              <text x="137" y="232" font-size="9.5" font-weight="700" fill="#7c3aed" text-anchor="middle">Task Graph / Subtasks</text>
+            </g>
+            <line x1="224" y1="203" x2="246" y2="203" stroke="#6d28d9" stroke-width="2" marker-end="url(#skPurple)" />
+
+            <g class="svg-node" data-sk="scheduler">
+              <rect class="node-box" x="248" y="156" width="174" height="94" rx="10" fill="#fff" stroke="#6d28d9" stroke-width="2" />
+              <text x="335" y="188" font-size="13" font-weight="800" fill="#4c1d95" text-anchor="middle">2. Scheduler</text>
+              <text x="335" y="210" font-size="10.5" fill="#475569" text-anchor="middle">When to Run</text>
+              <text x="335" y="232" font-size="9.5" font-weight="700" fill="#7c3aed" text-anchor="middle">Order · Parallel · Cron</text>
+            </g>
+            <line x1="422" y1="203" x2="444" y2="203" stroke="#6d28d9" stroke-width="2" marker-end="url(#skPurple)" />
+
+            <g class="svg-node" data-sk="router">
+              <rect class="node-box" x="446" y="156" width="174" height="94" rx="10" fill="#fff" stroke="#6d28d9" stroke-width="2" />
+              <text x="533" y="188" font-size="13" font-weight="800" fill="#4c1d95" text-anchor="middle">3. Router</text>
+              <text x="533" y="210" font-size="10.5" fill="#475569" text-anchor="middle">Who Handles It</text>
+              <text x="533" y="232" font-size="9.5" font-weight="700" fill="#7c3aed" text-anchor="middle">Model Tier · Specialist</text>
+            </g>
+            <line x1="620" y1="203" x2="642" y2="203" stroke="#6d28d9" stroke-width="2" marker-end="url(#skPurple)" />
+
+            <g class="svg-node" data-sk="aggregator">
+              <rect class="node-box" x="644" y="156" width="174" height="94" rx="10" fill="#fff" stroke="#6d28d9" stroke-width="2" />
+              <text x="731" y="188" font-size="13" font-weight="800" fill="#4c1d95" text-anchor="middle">4. Aggregator</text>
+              <text x="731" y="210" font-size="10.5" fill="#475569" text-anchor="middle">Join Outputs</text>
+              <text x="731" y="232" font-size="9.5" font-weight="700" fill="#7c3aed" text-anchor="middle">Merge · Vote · Judge</text>
+            </g>
+            <line x1="818" y1="203" x2="840" y2="203" stroke="#6d28d9" stroke-width="2" marker-end="url(#skPurple)" />
+
+            <g class="svg-node" data-sk="state">
+              <rect class="node-box" x="842" y="156" width="178" height="94" rx="10" fill="#fff" stroke="#6d28d9" stroke-width="2" />
+              <text x="931" y="188" font-size="13" font-weight="800" fill="#4c1d95" text-anchor="middle">5. State &amp; Error Mgr</text>
+              <text x="931" y="210" font-size="10.5" fill="#475569" text-anchor="middle">Progress · Retries</text>
+              <text x="931" y="232" font-size="9.5" font-weight="700" fill="#7c3aed" text-anchor="middle">Checkpoints · Durability</text>
+            </g>
+
+            <!-- Arrows down to Agent Layer -->
+            <line x1="250" y1="270" x2="250" y2="306" stroke="#0f766e" stroke-width="2.2" class="flow-line" marker-end="url(#skArr)" />
+            <line x1="535" y1="270" x2="535" y2="306" stroke="#0f766e" stroke-width="2.2" class="flow-line" marker-end="url(#skArr)" />
+            <line x1="820" y1="270" x2="820" y2="306" stroke="#0f766e" stroke-width="2.2" class="flow-line" marker-end="url(#skArr)" />
+
+            <!-- Tier 3: Agent / Worker Layer -->
+            <rect x="30" y="308" width="1010" height="76" rx="11" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.8" />
+            <rect x="115" y="324" width="270" height="44" rx="8" fill="#fff" stroke="#0f766e" stroke-width="1.5" />
+            <text x="250" y="351" font-size="12" font-weight="800" fill="#064e3b" text-anchor="middle">Worker Agent A (Specialist)</text>
+            <rect x="400" y="324" width="270" height="44" rx="8" fill="#fff" stroke="#0f766e" stroke-width="1.5" />
+            <text x="535" y="351" font-size="12" font-weight="800" fill="#064e3b" text-anchor="middle">Worker Agent B (Specialist)</text>
+            <rect x="685" y="324" width="270" height="44" rx="8" fill="#fff" stroke="#0f766e" stroke-width="1.5" />
+            <text x="820" y="351" font-size="12" font-weight="800" fill="#064e3b" text-anchor="middle">Worker Agent C (Specialist)</text>
+
+            <!-- Right Side Infra Strip (Book #6) -->
+            <rect x="1066" y="14" width="254" height="370" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.8" />
+            <text x="1193" y="42" font-size="11.5" font-weight="800" fill="#334155" text-anchor="middle" letter-spacing="0.6">ASYNC INFRA (DIAGRAM #6)</text>
+
+            <rect x="1086" y="64" width="214" height="68" rx="9" fill="#fff" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="1193" y="92" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">Message Bus</text>
+            <text x="1193" y="114" font-size="10.2" fill="#64748b" text-anchor="middle">Events &amp; Async Queues</text>
+
+            <rect x="1086" y="152" width="214" height="68" rx="9" fill="#fff" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="1193" y="180" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">Shared Memory</text>
+            <text x="1193" y="202" font-size="10.2" fill="#64748b" text-anchor="middle">Redis / DB Checkpoints</text>
+
+            <rect x="1086" y="240" width="214" height="68" rx="9" fill="#fff" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="1193" y="268" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">Tool &amp; Agent Registry</text>
+            <text x="1193" y="290" font-size="10.2" fill="#64748b" text-anchor="middle">MCP / A2A Discovery</text>
+
+            <rect x="1086" y="328" width="214" height="38" rx="8" fill="#fef08a" stroke="#facc15" stroke-width="1.2" />
+            <text x="1193" y="351" font-size="10" font-weight="800" fill="#713f12" text-anchor="middle">Decouples Scale &amp; Recovery</text>
+
+            <line x1="1040" y1="192" x2="1066" y2="192" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3" />
+            <line x1="1040" y1="344" x2="1066" y2="344" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3" />
+          </svg>
+        </div>
+
+        <div class="skel-inspector" id="skelInspector">
+          <div><small>Selected Component</small><span id="skName" style="font-weight: 800;">1. Planner</span></div>
+          <div><small>Responsibility</small><p id="skDesc">Breaks a high-level user goal into a dependency-aware task graph and assigns subtasks to worker roles.</p></div>
+          <div><small>Failure Safeguard</small><span id="skGuard">Replanning loop when tool outputs deviate from plan</span></div>
+          <div><small>Source</small><span class="src-tag" id="skSrc">Multi-Agent AI Engineering, p. 2</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════ SLIDE 6: LIVE DIFF EXPLORER (F7) ════════════════ -->
+    <section class="slide" data-title="Live Diff Explorer">
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">Slide 6 · F7 Live Diff Explorer · Baseline Comparison</div>
+          <h1 class="s-title">Live Diff: Workflow vs. Hybrid vs. Autonomous Agent</h1>
+          <p class="s-sub">Select an architecture mode to highlight <b>only what CHANGES</b> compared to a deterministic Workflow baseline.</p>
+        </div>
+        <span class="s-src">Build an AI Agent (From Scratch), p. 25–30</span>
+      </div>
+      <div class="s-rule"></div>
+      <div class="s-body">
+        <div class="diff-controls">
+          <div class="seg-group" id="diffSeg">
+            <button class="seg-btn active" data-mode="workflow">1. Deterministic Workflow (Baseline)</button>
+            <button class="seg-btn" data-mode="hybrid">2. Hybrid Agentic Workflow</button>
+            <button class="seg-btn" data-mode="agent">3. Autonomous Agent</button>
+          </div>
+          <div class="diff-legend">
+            <span><i class="leg-dot" style="background: #f8fafc; border: 1.5px solid #cbd5e1;"></i>Same as Baseline</span>
+            <span><i class="leg-dot" style="background: #eff6ff; border: 1.5px solid #2563eb;"></i>Changes from Baseline</span>
+          </div>
+        </div>
+
+        <div class="diff-grid" id="diffGrid"></div>
+
+        <div class="diff-summary" id="diffSummary">
+          <span><b>Engineering Takeaway:</b> Most production systems do NOT choose binary workflow vs. agent—they ask <i>where inside the workflow</i> agentic autonomy pays for its latency &amp; cost.</span>
+          <span class="src-tag">Build an AI Agent (From Scratch), p. 30</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════ SLIDE 7: WORKFLOW SIMULATOR (F8) ════════════════ -->
+    <section class="slide" data-title="Workflow Simulator">
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">Slide 7 · F8 Live Simulator · Interactive Walkthrough</div>
+          <h1 class="s-title">Step-by-Step Workflow Simulator &amp; State Trace</h1>
+          <p class="s-sub">Switch pattern mode and hit <b>▶ Auto-Play</b> or <b>Step →</b> to watch packets and structured state evolve.</p>
+        </div>
+        <span class="s-src">Simulated from Source State Dict, p. 32</span>
+      </div>
+      <div class="s-rule"></div>
+      <div class="s-body">
+        <div class="sim-bar">
+          <div class="sim-modes" id="simModes">
+            <button class="sim-mode active" data-sim="chain">Prompt Chain</button>
+            <button class="sim-mode" data-sim="parallel">Parallel Fan-Out</button>
+            <button class="sim-mode" data-sim="orch">Orchestrator–Worker</button>
+          </div>
+          <div class="sim-actions">
+            <button class="sim-btn primary" id="simPlay">▶ Auto-Play</button>
+            <button class="sim-btn" id="simStep">Step →</button>
+            <button class="sim-btn" id="simReset">↺ Reset</button>
+            <span class="sim-stat" id="simStat">Step 0 / 4 · 0.0 s</span>
+          </div>
+        </div>
+
+        <div class="sim-stage">
+          <svg id="simSvg" viewBox="0 0 1340 280" width="100%" height="100%" aria-label="Interactive Workflow Simulator"></svg>
+        </div>
+
+        <div class="sim-bottom">
+          <div class="sim-narration">
+            <small id="simPhase">READY · PRESS STEP OR AUTO-PLAY</small>
+            <b id="simHeadline">Select a pattern and run the live execution trace</b>
+            <p id="simCopy">Watch how control flow, latency accumulation (Σ vs. max vs. dynamic manager hops), and the structured state dict change across steps.</p>
+          </div>
+          <div class="sim-json">
+            <small>LIVE STRUCTURED STATE (BUILDING AI AGENTS, P. 32)</small>
+            <pre id="simJson">{}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ── Bottom Guided Navigation Bar ────────────────────────────────────────── -->
+<footer class="botbar">
+  <button class="nav-prev" id="prevBtn" disabled>← PREV</button>
+  <div class="nav-center">
+    <div class="nav-dots" id="navDots"></div>
+    <span class="nav-count" id="navCount">SLIDE 1 / 7</span>
+  </div>
+  <button class="nav-next" id="nextBtn">NEXT: Topology Taxonomy →</button>
+</footer>
+
+<script>
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const topJumps = Array.from(document.querySelectorAll('.tb-jump'));
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const navDots = document.getElementById('navDots');
+  const navCount = document.getElementById('navCount');
+  let cur = 0;
+
+  // Build clickable dots
+  slides.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.className = 'dot' + (i === 0 ? ' active' : '');
+    b.title = `Slide ${i + 1}: ${slides[i].dataset.title}`;
+    b.addEventListener('click', () => go(i));
+    navDots.appendChild(b);
+  });
+  const dots = Array.from(navDots.querySelectorAll('.dot'));
+
+  function go(idx) {
+    if (idx < 0 || idx >= slides.length) return;
+    slides[cur].classList.remove('active');
+    topJumps[cur].classList.remove('active');
+    dots[cur].classList.remove('active');
+    cur = idx;
+    slides[cur].classList.add('active');
+    topJumps[cur].classList.add('active');
+    dots[cur].classList.add('active');
+    prevBtn.disabled = cur === 0;
+    navCount.textContent = `SLIDE ${cur + 1} / ${slides.length}`;
+    if (cur === slides.length - 1) {
+      nextBtn.textContent = 'RESTART DECK ↺';
+    } else {
+      nextBtn.textContent = `NEXT: ${slides[cur + 1].dataset.title} →`;
+    }
+  }
+
+  topJumps.forEach(btn => btn.addEventListener('click', () => go(Number(btn.dataset.go))));
+  prevBtn.addEventListener('click', () => go(cur - 1));
+  nextBtn.addEventListener('click', () => go(cur === slides.length - 1 ? 0 : cur + 1));
+
+  document.getElementById('fsBtn').addEventListener('click', toggleFs);
+  function toggleFs() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(Math.min(slides.length - 1, cur + 1)); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(Math.max(0, cur - 1)); }
+    else if (e.key.toLowerCase() === 'f') { toggleFs(); }
+    else if (e.key >= '1' && e.key <= '7') { go(Number(e.key) - 1); }
+  });
+
+  // ── Slide 1: Master Map Interactive Detail Panel ────────────────────────
+  const mapInfo = {
+    input: {
+      name: 'User Input',
+      desc: 'Incoming request, ticket, document, or goal. Ask the 2-question gate first: does it need an LLM, and does it need an agent?',
+      meta: 'Entry Point · 0 LLM calls',
+      src: 'Build an AI Agent (From Scratch), p. 30'
+    },
+    router: {
+      name: 'Router (Deterministic vs. Semantic)',
+      desc: 'Fast deterministic rules (/slash commands) or semantic classifiers send requests to the cheapest capable model tier or specialist.',
+      meta: 'Rule / Classifier · 1 branch',
+      src: 'The Claude Code Operating Model, p. 2'
+    },
+    chain: {
+      name: 'Prompt Chain',
+      desc: 'Connects focused LLM calls in a fixed sequence where output of Step N becomes input of Step N+1. Add schema gates between hops.',
+      meta: 'Developer · Σ all stages',
+      src: 'Agentic Design Patterns, p. 29'
+    },
+    parallel: {
+      name: 'Parallel Fan-Out / Fan-In',
+      desc: 'Dispatches independent subtasks concurrently and joins outputs via merge, majority voting, or weighted expertise.',
+      meta: 'Developer · max(A, B, C)',
+      src: 'Multi-Agent AI Engineering, p. 2'
+    },
+    orchestrator: {
+      name: 'Orchestrator–Worker (Manager)',
+      desc: 'Central Manager LLM calls specialist worker agents as tools, keeps conversation ownership, and synthesizes final answers.',
+      meta: 'Manager LLM · Dynamic',
+      src: 'A Practical Guide to Building Agents, p. 17'
+    },
+    evaluator: {
+      name: 'Evaluator–Optimizer Loop',
+      desc: 'Generate → critique → refine loop. Peer-critique is tunable; always enforce convergence criteria and iteration caps.',
+      meta: 'Loop + Judge · k × Iter',
+      src: 'Multi-Agent AI Engineering, p. 16'
+    },
+    output: {
+      name: 'Gate & Output',
+      desc: 'Validates final structured output, enforces guardrails, triggers HITL escalation on high-stakes mutations, and returns the result.',
+      meta: 'Exit Gate · Safe Finish',
+      src: 'A Practical Guide to Building Agents, p. 24'
+    }
+  };
+  document.querySelectorAll('#masterMapSvg .svg-node').forEach(el => {
+    el.addEventListener('click', () => {
+      document.querySelectorAll('#masterMapSvg .svg-node').forEach(n => n.classList.remove('sel'));
+      el.classList.add('sel');
+      const d = mapInfo[el.dataset.node];
+      document.getElementById('mdName').textContent = d.name;
+      document.getElementById('mdDesc').textContent = d.desc;
+      document.getElementById('mdMeta').textContent = d.meta;
+      document.getElementById('mdSrc').textContent = d.src;
+    });
+  });
+
+  // ── Slide 2: Taxonomy Filter & Search ───────────────────────────────────
+  let activeCat = 'all';
+  const taxCards = Array.from(document.querySelectorAll('.tax-card'));
+  const taxSearch = document.getElementById('taxSearch');
+
+  function applyTaxFilter() {
+    const q = taxSearch.value.trim().toLowerCase();
+    taxCards.forEach(c => {
+      const catOk = activeCat === 'all' || c.dataset.cat === activeCat;
+      const qOk = !q || (c.textContent + ' ' + c.dataset.text).toLowerCase().includes(q);
+      const hit = catOk && qOk;
+      c.classList.toggle('dim', !hit);
+      c.classList.toggle('match', hit && (activeCat !== 'all' || q.length > 0));
+    });
+  }
+  document.querySelectorAll('#taxFilters .f-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#taxFilters .f-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.dataset.cat;
+      applyTaxFilter();
+    });
+  });
+  taxSearch.addEventListener('input', applyTaxFilter);
+
+  // ── Slide 3: Golden Rules Matrix Cross-Highlight ────────────────────────
+  const ladders = {
+    chain:   ['Prompt Chaining',     'Sequential Chain',       'Structured JSON Output',   'Deterministic Pipeline',  'Python / LCEL'],
+    routing: ['Routing',             'Conditional Branching',  'Function Calling / Enum',  'Tiered Cost Routing',     'Router / MoE / Slash Rule'],
+    parallel:['Parallelization',     'Fan-Out / Fan-In',       'Typed Async Results',      'Concurrent Specialists',  'asyncio / Parallel Graph'],
+    orch:    ['Orchestrator–Worker', 'Manager (As-Tools)',     'Tool Call / MCP / A2A',    'Centralized Supervision', 'OpenAI Agents SDK'],
+    eval:    ['Evaluator–Optimizer', 'Reflection / Debate',    'Rubric Verdict JSON',      'Bounded Iterative Loop',  'Generator + Judge Prompt'],
+    dag:     ['DAG / StateGraph',    'Graph w/ Feedback',      'Typed State Schema',       'Declarative State Graph', 'LangGraph StateGraph']
+  };
+  const mRows = Array.from(document.querySelectorAll('.m-row'));
+  function selectMatrixRow(pat) {
+    mRows.forEach(r => {
+      r.classList.toggle('active', r.dataset.pat === pat);
+      r.classList.toggle('dim', r.dataset.pat !== pat);
+    });
+    const l = ladders[pat];
+    document.getElementById('ladTarget').textContent = l[0];
+    document.getElementById('ladP').textContent = l[1];
+    document.getElementById('ladPr').textContent = l[2];
+    document.getElementById('ladSt').textContent = l[3];
+    document.getElementById('ladT').textContent = l[4];
+  }
+  mRows.forEach(r => {
+    r.addEventListener('click', () => selectMatrixRow(r.dataset.pat));
+    r.addEventListener('mouseenter', () => selectMatrixRow(r.dataset.pat));
+  });
+
+  // ── Slide 5: 5-Component Orchestration Skeleton Inspector ───────────────
+  const skelInfo = {
+    planner: {
+      name: '1. Planner',
+      desc: 'Breaks a user goal into a dependency-aware task graph and assigns subtasks to specialized workers.',
+      guard: 'Replanning loop triggered when tool outputs deviate',
+      src: 'Multi-Agent AI Engineering, p. 2'
+    },
+    scheduler: {
+      name: '2. Scheduler',
+      desc: 'Decides WHEN each subtask executes: sequential order, parallel fan-out batches, or delayed follow-ups.',
+      guard: 'Respects critical path & concurrency rate limits',
+      src: 'Multi-Agent AI Engineering, p. 2'
+    },
+    router: {
+      name: '3. Router',
+      desc: 'Decides WHO handles each step—selecting the right specialist agent, tool, or cost-tiered model.',
+      guard: 'Confidence-based escalation + fallback route',
+      src: '30 Agents Every AI Engineer Should Make, p. 4'
+    },
+    aggregator: {
+      name: '4. Aggregator',
+      desc: 'Joins outputs from concurrent workers or branches using merge rules, majority voting, or a judge.',
+      guard: 'Timeout hedging so 1 slow branch never stalls all',
+      src: 'Agentic Architectural Patterns, p. 18'
+    },
+    state: {
+      name: '5. State & Error Manager',
+      desc: 'Tracks progress, handles retries, saves durable checkpoints, and runs compensating rollbacks on failure.',
+      guard: 'Idempotency first + circuit breakers + HITL gate',
+      src: 'Multi-Agent AI Engineering, p. 18'
+    }
+  };
+  document.querySelectorAll('#skelSvg .svg-node').forEach(el => {
+    el.addEventListener('click', () => {
+      document.querySelectorAll('#skelSvg .svg-node').forEach(n => n.classList.remove('sel'));
+      el.classList.add('sel');
+      const d = skelInfo[el.dataset.sk];
+      document.getElementById('skName').textContent = d.name;
+      document.getElementById('skDesc').textContent = d.desc;
+      document.getElementById('skGuard').textContent = d.guard;
+      document.getElementById('skSrc').textContent = d.src;
+    });
+  });
+
+  // ── Slide 6: Live Diff Explorer (Workflow vs. Hybrid vs. Agent) ─────────
+  const diffSpecs = [
+    {
+      key: 'Control Owner',
+      workflow: ['Developer code', false],
+      hybrid:   ['Developer outer frame · LLM inside select nodes', true],
+      agent:    ['LLM owns next step, tools & stop condition', true]
+    },
+    {
+      key: 'Branching Logic',
+      workflow: ['Static if/else & fixed sequence', false],
+      hybrid:   ['Explicit graph edges + LLM router branches', true],
+      agent:    ['Dynamic runtime branching from observations', true]
+    },
+    {
+      key: 'Retry & Recovery',
+      workflow: ['Scripted try/except & fallback', false],
+      hybrid:   ['Scripted try/except & fallback + checkpoint', false],
+      agent:    ['Self-correction loop + max_turns exit gate', true]
+    },
+    {
+      key: 'Determinism',
+      workflow: ['High — same input follows same path', false],
+      hybrid:   ['Medium-High — bounded non-determinism', true],
+      agent:    ['Low — path varies run to run', true]
+    },
+    {
+      key: 'Latency Profile',
+      workflow: ['Fixed (Σ stages or max parallel)', false],
+      hybrid:   ['Bounded (fixed path + small inner loops)', true],
+      agent:    ['Unbounded without turn cap (1 LLM call/loop)', true]
+    },
+    {
+      key: 'Token & Call Cost',
+      workflow: ['Predictable & minimal', false],
+      hybrid:   ['Tiered — cheap rules + LLM only where needed', true],
+      agent:    ['High & variable (context grows every turn)', true]
+    },
+    {
+      key: 'Evaluation & Debug',
+      span2: true,
+      workflow: ['Unit-testable per step; deterministic replay of exact failure hop', false],
+      hybrid:   ['Unit-test deterministic edges + eval individual agent nodes with graceful degradation', true],
+      agent:    ['Trace full trajectory (tool args, observations, context, exit reason) to isolate root cause', true]
+    }
+  ];
+  const diffSummaries = {
+    workflow: '<b>Baseline Mode (Workflow):</b> Best when steps are known in advance, order must be guaranteed, or task is basic CRUD.',
+    hybrid:   '<b>Hybrid Mode (Recommended Default):</b> <b>6 of 7</b> dimensions adapt safely—only retry stays baseline-predictable while agent nodes handle ambiguity.',
+    agent:    '<b>Autonomous Agent Mode:</b> <b>ALL 7 of 7</b> dimensions shift from baseline—use only when next steps are unknown upfront (e.g., GAIA multi-step tasks).'
+  };
+  function renderDiff(mode) {
+    const grid = document.getElementById('diffGrid');
+    grid.innerHTML = '';
+    diffSpecs.forEach(item => {
+      const [val, changed] = item[mode];
+      const baseVal = item.workflow[0];
+      const card = document.createElement('div');
+      card.className = 'diff-card ' + (changed ? 'changed' : 'same') + (item.span2 ? ' span2' : '');
+      card.innerHTML = `
+        <div class="diff-head">
+          <b>${item.key}</b>
+          <span class="pill ${changed ? 'p-blue' : 'p-slate'}">${mode === 'workflow' ? 'BASELINE' : (changed ? 'CHANGED' : 'SAME')}</span>
+        </div>
+        <div class="diff-val">${val}</div>
+        <div class="diff-base">${mode === 'workflow' ? 'Reference baseline for comparison.' : (changed ? 'Baseline was: ' + baseVal : 'Unchanged from Workflow baseline.')}</div>
+      `;
+      grid.appendChild(card);
+    });
+    document.getElementById('diffSummary').innerHTML = `<span>${diffSummaries[mode]}</span><span class="src-tag">Build an AI Agent (From Scratch), p. 28–32</span>`;
+  }
+  document.querySelectorAll('#diffSeg .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#diffSeg .seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderDiff(btn.dataset.mode);
+    });
+  });
+  renderDiff('workflow');
+
+  // ── Slide 7: Interactive Step-by-Step Workflow Simulator ────────────────
+  const sims = {
+    chain: {
+      nodes: [
+        { id: 'in', x: 55, y: 102, w: 165, h: 76, label: 'User Input', sub: 'Raw report', color: '#475569' },
+        { id: 's1', x: 295, y: 102, w: 185, h: 76, label: 'Step 1: Extract', sub: '1.2 s · JSON', color: '#1d4ed8' },
+        { id: 's2', x: 555, y: 102, w: 185, h: 76, label: 'Step 2: Summarize', sub: '1.8 s · Gate OK', color: '#1d4ed8' },
+        { id: 's3', x: 815, y: 102, w: 185, h: 76, label: 'Step 3: Outline', sub: '1.5 s · Slides', color: '#1d4ed8' },
+        { id: 'out', x: 1075, y: 102, w: 195, h: 76, label: 'Final Output', sub: 'Total Σ = 4.5 s', color: '#0f766e' }
+      ],
+      edges: [['in','s1'],['s1','s2'],['s2','s3'],['s3','out']],
+      steps: [
+        { active: ['in'], done: [], t: 0.0, head: '1. Receive task ("Analyze doc & build outline")', copy: 'Developer controls the fixed 3-step pipeline. Structured state is initialized before Step 1 runs.', state: { plan: ['extract','summarize','outline'], current_step: 0, latency_s: 0.0, needs_human_approval: false } },
+        { active: ['s1'], done: ['in'], t: 1.2, head: '2. Step 1 extracts structured facts', copy: 'Focused prompt yields clean JSON. Output of Step 1 becomes the exact input for Step 2.', state: { plan: ['extract','summarize','outline'], current_step: 1, latency_s: 1.2, gate: 'json_valid=true' } },
+        { active: ['s2'], done: ['in','s1'], t: 3.0, head: '3. Step 2 summarizes + schema gate check', copy: 'Latency adds sequentially: 1.2 s + 1.8 s = 3.0 s. Verification gate stops bad data from cascading.', state: { plan: ['extract','summarize','outline'], current_step: 2, latency_s: 3.0, gate: 'length_ok=true' } },
+        { active: ['s3','out'], done: ['in','s1','s2'], t: 4.5, head: '4. Step 3 formats outline & returns output', copy: 'Total chain latency = Σ all stages (1.2 + 1.8 + 1.5 = 4.5 s). Same input follows the exact same path.', state: { plan: ['extract','summarize','outline'], current_step: 3, latency_s: 4.5, status: 'COMPLETE' } }
+      ]
+    },
+    parallel: {
+      nodes: [
+        { id: 'disp', x: 55, y: 102, w: 185, h: 76, label: 'Dispatch', sub: '0.2 s · Split 3', color: '#0f766e' },
+        { id: 'b1', x: 425, y: 20, w: 220, h: 66, label: 'Branch A: Risks', sub: '1.4 s (async)', color: '#1d4ed8' },
+        { id: 'b2', x: 425, y: 107, w: 220, h: 66, label: 'Branch B: Metrics', sub: '2.1 s (slowest)', color: '#1d4ed8' },
+        { id: 'b3', x: 425, y: 194, w: 220, h: 66, label: 'Branch C: Quotes', sub: '1.1 s (async)', color: '#1d4ed8' },
+        { id: 'join', x: 825, y: 102, w: 200, h: 76, label: 'Synthesize', sub: '0.4 s · Merge', color: '#0f766e' },
+        { id: 'out', x: 1095, y: 102, w: 185, h: 76, label: 'Final Output', sub: 'max + overhead', color: '#0f766e' }
+      ],
+      edges: [['disp','b1'],['disp','b2'],['disp','b3'],['b1','join'],['b2','join'],['b3','join'],['join','out']],
+      steps: [
+        { active: ['disp'], done: [], t: 0.2, head: '1. Dispatch launches 3 independent subtasks', copy: 'Fan-out starts Risks, Metrics, and Quotes simultaneously instead of waiting one by one.', state: { mode: 'parallel', branches: 3, current_step: 1, latency_s: 0.2 } },
+        { active: ['b1','b2','b3'], done: ['disp'], t: 1.6, head: '2. All 3 specialist branches execute in parallel', copy: 'Branch C (1.1 s) and Branch A (1.4 s) finish early; fan-in waits only for Branch B (2.1 s).', state: { completed: ['C','A'], running: ['B'], elapsed_s: 1.6, formula: 'max(1.4, 2.1, 1.1)' } },
+        { active: ['join'], done: ['disp','b1','b2','b3'], t: 2.7, head: '3. Aggregator joins & resolves conflicts', copy: 'Merges all 3 payloads once the slowest branch completes (0.2 + 2.1 + 0.4 = 2.7 s vs. 4.6 s serial!).', state: { completed: ['A','B','C'], aggregation: 'merge_all', latency_s: 2.7 } },
+        { active: ['out'], done: ['disp','b1','b2','b3','join'], t: 2.7, head: '4. Return synthesized output', copy: 'Parallelization saved 1.9 s compared to sequential execution—at the cost of higher burst token usage.', state: { status: 'COMPLETE', latency_s: 2.7, saved_vs_serial_s: 1.9 } }
+      ]
+    },
+    orch: {
+      nodes: [
+        { id: 'mgr', x: 55, y: 102, w: 225, h: 76, label: 'Manager LLM', sub: 'Owns conversation', color: '#6d28d9' },
+        { id: 'es', x: 465, y: 20, w: 215, h: 66, label: 'spanish_agent', sub: 'as_tool · 0.9 s', color: '#1d4ed8' },
+        { id: 'fr', x: 465, y: 107, w: 215, h: 66, label: 'french_agent', sub: 'as_tool · 1.0 s', color: '#1d4ed8' },
+        { id: 'it', x: 465, y: 194, w: 215, h: 66, label: 'italian_agent', sub: 'as_tool · 0.8 s', color: '#1d4ed8' },
+        { id: 'syn', x: 840, y: 102, w: 200, h: 76, label: 'Manager Review', sub: 'Check exit gates', color: '#6d28d9' },
+        { id: 'out', x: 1105, y: 102, w: 175, h: 76, label: 'Final Reply', sub: '1 unified voice', color: '#0f766e' }
+      ],
+      edges: [['mgr','es'],['mgr','fr'],['mgr','it'],['es','syn'],['fr','syn'],['it','syn'],['syn','out']],
+      steps: [
+        { active: ['mgr'], done: [], t: 0.6, head: '1. Manager parses "Translate hello to 3 languages"', copy: 'Central orchestrator decides dynamically which worker tools to invoke—it keeps full control of the user thread.', state: { manager: 'manager_agent', selected_tools: ['es','fr','it'], turn: 1 } },
+        { active: ['es','fr','it'], done: ['mgr'], t: 1.6, head: '2. Workers execute as specialized tools', copy: 'Each worker returns a focused translation back to the Manager (unlike one-way decentralized handoffs).', state: { es: 'hola', fr: 'bonjour', it: 'ciao', latency_s: 1.6 } },
+        { active: ['syn'], done: ['mgr','es','fr','it'], t: 2.2, head: '3. Manager inspects results & checks exit gate', copy: 'No more tool calls needed and max_turns not hit—Manager prepares a single coherent response.', state: { exit_reason: 'no_more_tool_calls', turn: 2, needs_human_approval: false } },
+        { active: ['out'], done: ['mgr','es','fr','it','syn'], t: 2.2, head: '4. Return unified answer to user', copy: 'Exact pattern from A Practical Guide to Building Agents (p. 19–20): Manager calls agents via .as_tool().', state: { status: 'COMPLETE', latency_s: 2.2, turns: 2 } }
+      ]
+    }
+  };
+
+  let simMode = 'chain';
+  let simIdx = -1;
+  let simTimer = null;
+
+  function stopSim() {
+    if (simTimer) { clearInterval(simTimer); simTimer = null; }
+    document.getElementById('simPlay').textContent = '▶ Auto-Play';
+  }
+
+  function renderSimSvg() {
+    const cfg = sims[simMode];
+    const step = simIdx >= 0 ? cfg.steps[simIdx] : null;
+    const byId = Object.fromEntries(cfg.nodes.map(n => [n.id, n]));
+    let svg = `<defs>
+      <marker id="simArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+      </marker>
+      <marker id="simArrOk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+      </marker>
+    </defs>`;
+
+    cfg.edges.forEach(([a, b]) => {
+      const n1 = byId[a], n2 = byId[b];
+      const x1 = n1.x + n1.w, y1 = n1.y + n1.h / 2;
+      const x2 = n2.x, y2 = n2.y + n2.h / 2;
+      const isActive = step && (step.done.includes(a) || step.active.includes(a)) && (step.active.includes(b) || step.done.includes(b));
+      const stroke = isActive ? '#0f766e' : '#94a3b8';
+      const cls = isActive ? 'flow-line' : '';
+      svg += `<line x1="${x1}" y1="${y1}" x2="${x2 - 2}" y2="${y2}" stroke="${stroke}" stroke-width="${isActive ? 2.8 : 2}" class="${cls}" marker-end="url(#${isActive ? 'simArrOk' : 'simArr'})" />`;
+      if (step && step.active.includes(b)) {
+        svg += `<circle r="5" fill="#f59e0b"><animateMotion dur="0.9s" repeatCount="indefinite" path="M ${x1} ${y1} L ${x2} ${y2}" /></circle>`;
+      }
+    });
+
+    cfg.nodes.forEach(n => {
+      const act = step && step.active.includes(n.id);
+      const dn = step && step.done.includes(n.id);
+      const fill = act ? '#fef9c3' : (dn ? '#ecfdf5' : '#ffffff');
+      const stroke = act ? '#d97706' : (dn ? '#0f766e' : n.color);
+      const sw = act ? 3.4 : 2;
+      svg += `<g>
+        <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />
+        <text x="${n.x + n.w / 2}" y="${n.y + n.h / 2 - 4}" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">${n.label}</text>
+        <text x="${n.x + n.w / 2}" y="${n.y + n.h / 2 + 15}" font-size="10.2" font-weight="600" fill="#475569" text-anchor="middle">${n.sub}</text>
+      </g>`;
+    });
+
+    document.getElementById('simSvg').innerHTML = svg;
+
+    if (!step) {
+      document.getElementById('simStat').textContent = `Step 0 / ${cfg.steps.length} · 0.0 s`;
+      document.getElementById('simPhase').textContent = 'READY · ' + simMode.toUpperCase();
+      document.getElementById('simHeadline').textContent = 'Press Step → or ▶ Auto-Play to trace execution';
+      document.getElementById('simCopy').textContent = 'Watch node states, animated packets, and the live structured state JSON update together.';
+      document.getElementById('simJson').textContent = JSON.stringify({ messages: [], plan: [], current_step: 0, needs_human_approval: false }, null, 2);
+    } else {
+      document.getElementById('simStat').textContent = `Step ${simIdx + 1} / ${cfg.steps.length} · ${step.t.toFixed(1)} s`;
+      document.getElementById('simPhase').textContent = `ACTIVE · STEP ${simIdx + 1} OF ${cfg.steps.length}`;
+      document.getElementById('simHeadline').textContent = step.head;
+      document.getElementById('simCopy').textContent = step.copy;
+      document.getElementById('simJson').textContent = JSON.stringify(step.state, null, 2);
+    }
+  }
+
+  function stepSim() {
+    const max = sims[simMode].steps.length;
+    if (simIdx < max - 1) simIdx++;
+    else { stopSim(); simIdx = max - 1; }
+    renderSimSvg();
+  }
+
+  document.querySelectorAll('#simModes .sim-mode').forEach(btn => {
+    btn.addEventListener('click', () => {
+      stopSim();
+      document.querySelectorAll('#simModes .sim-mode').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      simMode = btn.dataset.sim;
+      simIdx = -1;
+      renderSimSvg();
+    });
+  });
+  document.getElementById('simStep').addEventListener('click', () => { stopSim(); stepSim(); });
+  document.getElementById('simReset').addEventListener('click', () => { stopSim(); simIdx = -1; renderSimSvg(); });
+  document.getElementById('simPlay').addEventListener('click', () => {
+    if (simTimer) { stopSim(); return; }
+    if (simIdx >= sims[simMode].steps.length - 1) simIdx = -1;
+    document.getElementById('simPlay').textContent = '⏸ Pause';
+    stepSim();
+    simTimer = setInterval(() => {
+      if (simIdx >= sims[simMode].steps.length - 1) stopSim();
+      else stepSim();
+    }, 1800);
+  });
+
+  renderSimSvg();
+})();
+</script>
+</body>
+</html>
