@@ -1901,7 +1901,7 @@ Folder for Workflows & Control Logic (Prompt Chaining, Routing, Parallelization 
 
 | File | Purpose | Use case |
 |---|---|---|
-| `agentic_02_rule158.gdoc` | Note: agentic_02_rule158 | Study this topic |
+| `0.2 Workflows & Control Logic (Prompt Chaining, Routing, Parallelization & Orchestrator-Worker).gdoc` | Note: Workflows & Control Logic (Prompt Chaining, Routing, Parallelization & Orchestrator-Worker) | Study this topic |
 
 ## `The Notebook/3. Artificial Intelligence/Agentic AI/0.2 Workflows & Control Logic (Prompt Chaining, Routing, Parallelization & Orchestrator-Worker)/Assets/`
 
@@ -1929,5 +1929,5 @@ Slide decks for the note 0.2 Workflows & Control Logic. Revise the note as slide
 
 | File | Purpose | Use case |
 |---|---|---|
-| `index.html` | Note: index | Study this topic |
+| `0.2 Workflows & Control Logic - Interactive Deck.html` | Note: Workflows & Control Logic - Interactive Deck | Study this topic |
 
