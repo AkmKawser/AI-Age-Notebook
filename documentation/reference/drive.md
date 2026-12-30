@@ -1923,3 +1923,7 @@ Folder for Images. Holds the notes of this topic.
 
 Slide decks for the note 0.2 Workflows & Control Logic. Revise the note as slides.
 
+| File | Purpose | Use case |
+|---|---|---|
+| `index.html` | Note: index | Study this topic |
+
