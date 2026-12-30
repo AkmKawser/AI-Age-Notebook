@@ -1887,7 +1887,7 @@ class WatcherControlApp:
         self.pdf_lbl.configure(text=pdf_details["summary"], bg=pbg, fg=pfg)
 
         recent_books = list(pdf_details.get("recent_added", []))
-        recent_books.sort(key=lambda x: str(x.get("createdTime") or x.get("drive_added_at") or ""))
+        recent_books.sort(key=lambda x: str(x.get("createdTime") or x.get("drive_added_at") or ""), reverse=True)
         unsynced_pdfs = [nb for nb in recent_books if nb.get("in_sheet") is False]
 
         # 2-Stage Badges for Card 1 (PDF Book Library Watcher)
@@ -1904,15 +1904,15 @@ class WatcherControlApp:
             fg="#166534" if pdf_job_ok else "#92400E",
         )
 
-        self.pdf_new_hdr_var.set(f"Newly Added PDF Books ({len(recent_books)} · Ordered by Google Drive Upload Time — Latest at Bottom)")
+        self.pdf_new_hdr_var.set(f"Newly Added PDF Books ({len(recent_books)} · Newest Google Drive Upload First — Latest at Top)")
         pdf_rows = [
             (
-                "warn" if nb.get("in_sheet") is False else ("latest" if idx == len(recent_books) else "normal"),
+                "warn" if nb.get("in_sheet") is False else ("latest" if idx == 1 else "normal"),
                 (idx, nb.get("title", "—"), nb.get("author", "—"), nb.get("folder") or "/", _to_12h(nb.get("drive_added_at") or ""), _to_12h(nb.get("synced_at") or nb.get("added_at") or "")),
             )
             for idx, nb in enumerate(recent_books, 1)
         ]
-        self._update_tree_if_changed(PDF_WATCHER_SCRIPT, self.pdf_books_tree, pdf_rows, scroll_to_end=True)
+        self._update_tree_if_changed(PDF_WATCHER_SCRIPT, self.pdf_books_tree, pdf_rows, scroll_to_end=False)
 
         pc = counts.get(PDF_WATCHER_TITLE, {"done": 0, "pending": 0})
         if pc["pending"] > 0:
