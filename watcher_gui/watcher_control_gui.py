@@ -848,16 +848,17 @@ def query_task_audit(running: dict[str, list[int]], git_info: dict, events: list
                 f"{len(unsynced_sheet)} newly detected PDF(s) NOT yet added to AI Master Sheet Source Links: {sample_titles}",
                 pts,
             )
-        planned_books = sorted(
+        missing_books = sorted(
             [
                 nb for nb in pdf_details.get("recent_added", [])
-                if "planned" in str(nb.get("note_sync_status") or "").lower()
+                if nb.get("missing_from_notes")
             ],
             key=lambda x: str(x.get("createdTime") or x.get("drive_added_at") or ""),
             reverse=True,
         )
-        for idx_bn, nb in enumerate(planned_books, 1):
-            st_lbl = str(nb.get("note_sync_status") or "Planned").lstrip("— ").strip()
+        for idx_bn, nb in enumerate(missing_books, 1):
+            miss_list = nb.get("missing_from_notes") or []
+            st_lbl = f"Missing: {', '.join(miss_list)}"
             book_note_pending.append({
                 "ord": idx_bn,
                 "title": nb.get("title", "—"),
@@ -1312,7 +1313,7 @@ class WatcherControlApp:
 
         bn_desc = tk.Label(
             bn_card,
-            text="Showing ONLY Planned books awaiting future notes (_NoteSourcesDB). Books already synced into written notes are excluded here.",
+            text="Showing ONLY books with existing written notes that are STILL missing integration (_NoteSourcesDB). Planned Only & Synced books are excluded.",
             font=("Segoe UI", 8), fg="#4C1D95", bg="#FFFFFF", anchor="w", justify="left",
         )
         bn_desc.pack(fill="x", pady=(4, 4))
@@ -1695,7 +1696,7 @@ class WatcherControlApp:
             for b in bn_all:
                 self.bn_tree.insert("", "end", values=(b["ord"], b["missing"], b["title"], b["author"], b["category"], b["drive_at"]), tags=("missing",))
         else:
-            self.bn_tree.insert("", "end", values=("✓", "Synced", "No Planned books pending note updates!", "—", "—", "—"), tags=("clean",))
+            self.bn_tree.insert("", "end", values=("✓", "All Done", "All applicable books are synced to written notes!", "—", "—", "—"), tags=("clean",))
 
         for item in self.done_tree.get_children():
             self.done_tree.delete(item)
