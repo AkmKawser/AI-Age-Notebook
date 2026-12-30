@@ -38,3 +38,9 @@ Subject-specific mandatory rules for **Project 3 — `3. Artificial Intelligence
 - **NEVER put the author's name inside `Source Name`.**
 - **`Author / Creator` column:** Always extract the exact author name(s) from **inside the book** (title/copyright page or PDF metadata) and place them strictly in `Author / Creator`.
 - **PDF Library Watcher:** Track additions, renames, folder moves, modifications, and deletions across watched Drive book folders (PDF files only) using `engine/scripts/watch_pdf_library.py` and `engine/scripts/run_pdf_library_watch.ps1` (`engine/state/pdf_library_status.md`).
+
+---
+
+## AI-Rule 4: Preserve Exact Topic & Column Names
+
+- **Never rename existing top-level topic/category names or column headers** on the AI Master Sheet without explicit user instruction (e.g., always use exact **`Agentic AI`**, never expand it to `Agentic AI, Tools & Multi-Agent Systems` or sub-variants).
