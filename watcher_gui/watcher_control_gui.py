@@ -85,20 +85,24 @@ def _short(text: str, limit: int = 108) -> str:
     return text if len(text) <= limit else text[: limit - 1] + "…"
 
 
+def _fmt_event(ev: dict, limit: int = 94) -> str:
+    raw_t = ev.get("t")
+    if isinstance(raw_t, (int, float)):
+        ts = datetime.datetime.fromtimestamp(raw_t).strftime("%H:%M:%S")
+    else:
+        ts = str(ev.get("ts") or ev.get("time") or "")[-8:]
+    kind = str(ev.get("kind") or ev.get("type") or "event")
+    what = str(ev.get("what") or ev.get("message") or ev.get("summary") or ev.get("detail") or "")
+    who = str(ev.get("agent") or ev.get("who") or "").strip()
+    body = f"[{who}] {kind}: {what}" if who else f"{kind}: {what}"
+    return f"{ts}  ·  {_short(body, limit)}" if ts else _short(body, limit + 8)
+
+
 def _latest_event_matching(events: list[dict], needles: tuple[str, ...]) -> str:
     for ev in reversed(events):
         blob = json.dumps(ev, ensure_ascii=False).lower()
         if any(n in blob for n in needles):
-            ts = str(ev.get("ts") or ev.get("time") or "")[-8:]
-            msg = ev.get("message") or ev.get("summary") or ev.get("detail") or ""
-            files = ev.get("files") or ev.get("paths") or []
-            if not msg and files:
-                names = [Path(str(x)).name for x in files[:3]]
-                more = f" (+{len(files) - 3})" if len(files) > 3 else ""
-                msg = f"Updated {', '.join(names)}{more}"
-            if not msg:
-                msg = str(ev.get("kind") or ev.get("type") or "Activity recorded")
-            return f"{ts}  ·  {_short(msg, 94)}" if ts else _short(msg, 102)
+            return _fmt_event(ev)
     return ""
 
 
@@ -156,15 +160,7 @@ def query_live_statuses() -> dict[str, tuple[str, str]]:
 
     # 5. watch_agent_activity.py
     if events:
-        ev = events[-1]
-        ts = str(ev.get("ts") or ev.get("time") or "")[-8:]
-        who = ev.get("agent") or ev.get("who") or "activity"
-        msg = ev.get("message") or ev.get("summary") or ""
-        if not msg and ev.get("files"):
-            names = [Path(str(x)).name for x in ev["files"][:3]]
-            msg = f"Changed {', '.join(names)}"
-        txt = f"{ts}  ·  [{who}] {_short(msg or 'event logged', 80)}" if ts else _short(f"[{who}] {msg}", 100)
-        statuses["watch_agent_activity.py"] = (txt, "ok")
+        statuses["watch_agent_activity.py"] = (_fmt_event(events[-1]), "ok")
     else:
         statuses["watch_agent_activity.py"] = ("No activity events yet", "idle")
 
