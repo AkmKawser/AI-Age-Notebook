@@ -1,4 +1,4 @@
-"""AI-Age-Notebook Mission Control — Full-size Windows GUI to monitor, control, audit completed vs. incomplete tasks, and manually force-sync all repository watchers (zero external dependencies; built-in tkinter + ttk)."""
+"""AI-Age-Notebook Mission Control — Full-size Windows GUI to monitor, control, audit completed vs. incomplete tasks, track PDF book diffs (Title/Author/Folder), and manually force-scan all 9 repository watchers (12-hour AM/PM clock; zero external dependencies)."""
 
 from __future__ import annotations
 
@@ -83,7 +83,10 @@ WATCHERS: list[dict] = [
         "title": "Standards & Sheet <-> Drive Sync",
         "script": "watch_sheet_standards.py",
         "daemon_args": ["--watch"],
-        "once_cmd": [sys.executable, str(SCRIPTS_DIR / "watch_sheet_standards.py"), "--once"],
+        "once_cmd": [
+            "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
+            f"$env:AGY_ACCOUNT='kawserreading@gmail.com'; python \"{SCRIPTS_DIR / 'watch_sheet_standards.py'}\" --once",
+        ],
         "desc": "Tracks Doc/Slide standard SHA256 hashes and monitors Master Sheet <-> Drive sync.",
         "log": REPO_ROOT / "documentation" / "standards-sync-status.md",
     },
@@ -103,16 +106,70 @@ TONE_COLORS = {
 }
 
 
+# ── Strict 12-Hour AM/PM Clock Helpers (Zero 24-Hour Timestamps) ───────────
+def _now_12h_full() -> str:
+    return datetime.datetime.now().strftime("%Y-%m-%d %I:%M:%S %p")
+
+
+def _now_12h_time() -> str:
+    return datetime.datetime.now().strftime("%I:%M:%S %p")
+
+
+def _to_12h(raw: str, time_only: bool = False) -> str:
+    """Convert any 24h timestamp string into 12-hour AM/PM format cleanly."""
+    s = str(raw or "").strip()
+    if not s or s == "—":
+        return "—"
+    if re.search(r"\b(AM|PM)\b", s, re.I):
+        if time_only:
+            m = re.search(r"(\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM))", s, re.I)
+            return m.group(1).upper() if m else s
+        return s
+    fmts = (
+        "%Y-%m-%d %H:%M:%S",
+        "%Y-%m-%d %H:%M",
+        "%Y-%m-%dT%H:%M:%S",
+        "%H:%M:%S",
+        "%H:%M",
+    )
+    cleaned = s.replace("Z", "").split(".")[0]
+    for fmt in fmts:
+        try:
+            dt = datetime.datetime.strptime(cleaned, fmt)
+            if time_only or fmt in ("%H:%M:%S", "%H:%M"):
+                return dt.strftime("%I:%M:%S %p" if "S" in fmt else "%I:%M %p")
+            return dt.strftime("%Y-%m-%d %I:%M:%S %p" if "S" in fmt else "%Y-%m-%d %I:%M %p")
+        except ValueError:
+            continue
+    return s
+
+
+def _sort_key_ts(ts_str: str) -> float:
+    """Parse 12h or 24h timestamp into epoch float for reliable newest-first sorting."""
+    s = str(ts_str or "").strip()
+    for fmt in (
+        "%Y-%m-%d %I:%M:%S %p",
+        "%Y-%m-%d %I:%M %p",
+        "%Y-%m-%d %H:%M:%S",
+        "%Y-%m-%d %H:%M",
+    ):
+        try:
+            return datetime.datetime.strptime(s, fmt).timestamp()
+        except ValueError:
+            continue
+    return 0.0
+
+
 def _fmt_mtime(path: Path) -> str:
     try:
-        return datetime.datetime.fromtimestamp(path.stat().st_mtime).strftime("%Y-%m-%d %H:%M:%S")
+        return datetime.datetime.fromtimestamp(path.stat().st_mtime).strftime("%Y-%m-%d %I:%M:%S %p")
     except Exception:
         return "—"
 
 
 def _fmt_mtime_short(path: Path) -> str:
     try:
-        return datetime.datetime.fromtimestamp(path.stat().st_mtime).strftime("%H:%M:%S")
+        return datetime.datetime.fromtimestamp(path.stat().st_mtime).strftime("%I:%M:%S %p")
     except Exception:
         return "—"
 
@@ -152,11 +209,10 @@ def _read_recent_events(limit: int = 120) -> list[dict]:
 
 
 def _append_manual_task_record(watcher: str, status: str, summary: str) -> None:
-    """Persist manual GUI force runs into engine/state/watcher_task_history.jsonl."""
     try:
         STATE_DIR.mkdir(parents=True, exist_ok=True)
         rec = {
-            "ts": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "ts": _now_12h_full(),
             "watcher": watcher,
             "status": status,
             "task": _short(summary, 180),
@@ -189,21 +245,21 @@ def _short(text: str, limit: int = 115) -> str:
 def _fmt_event(ev: dict, limit: int = 100) -> str:
     raw_t = ev.get("t")
     if isinstance(raw_t, (int, float)):
-        ts = datetime.datetime.fromtimestamp(raw_t).strftime("%H:%M:%S")
+        ts = datetime.datetime.fromtimestamp(raw_t).strftime("%I:%M:%S %p")
     else:
-        ts = str(ev.get("ts") or ev.get("time") or "")[-8:]
+        ts = _to_12h(str(ev.get("ts") or ev.get("time") or ""), time_only=True)
     kind = str(ev.get("kind") or ev.get("type") or "event")
     what = str(ev.get("what") or ev.get("message") or ev.get("summary") or ev.get("detail") or "")
     who = str(ev.get("agent") or ev.get("who") or "").strip()
     body = f"[{who}] {kind}: {what}" if who else f"{kind}: {what}"
-    return f"{ts}  ·  {_short(body, limit)}" if ts else _short(body, limit + 8)
+    return f"{ts}  ·  {_short(body, limit)}" if ts and ts != "—" else _short(body, limit + 8)
 
 
 def _event_ts_full(ev: dict) -> str:
     raw_t = ev.get("t")
     if isinstance(raw_t, (int, float)):
-        return datetime.datetime.fromtimestamp(raw_t).strftime("%Y-%m-%d %H:%M:%S")
-    return str(ev.get("ts") or ev.get("time") or "")
+        return datetime.datetime.fromtimestamp(raw_t).strftime("%Y-%m-%d %I:%M:%S %p")
+    return _to_12h(str(ev.get("ts") or ev.get("time") or ""))
 
 
 def _latest_event_matching(events: list[dict], needles: tuple[str, ...]) -> str:
@@ -228,41 +284,40 @@ def _latest_file_in(folder: Path) -> tuple[str, str]:
 def _parse_log_ts_and_body(line: str) -> tuple[str, str]:
     m = re.match(r"^(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2})\s+(.*)$", line.strip())
     if m:
-        return m.group(1), m.group(2).strip()
+        return _to_12h(m.group(1)), m.group(2).strip()
     return ("", line.strip())
 
 
+def _format_log_line_12h(line: str) -> str:
+    ts, body = _parse_log_ts_and_body(line)
+    return f"{_to_12h(ts, time_only=True)}  ·  {body}" if ts else line
+
+
 def query_git_status() -> dict:
-    """Return live git dirty files, ahead/behind counts, and recent commits."""
+    """Return live git dirty files, ahead/behind counts, and recent commits (12h AM/PM)."""
     def _git(*args: str) -> str:
         try:
             r = subprocess.run(
                 ["git", "-C", str(REPO_ROOT), "-c", "core.quotepath=off", *args],
-                capture_output=True,
-                text=True,
-                encoding="utf-8",
-                errors="replace",
-                timeout=8,
-                creationflags=NO_WINDOW,
+                capture_output=True, text=True, encoding="utf-8", errors="replace",
+                timeout=8, creationflags=NO_WINDOW,
             )
-            return r.stdout.strip()
+            return r.stdout
         except Exception:
             return ""
 
-    # Preserve exact 2-char XY status prefix on first line (avoid stripping leading space)
-    raw_status = ""
-    try:
-        raw_status = subprocess.run(
-            ["git", "-C", str(REPO_ROOT), "-c", "core.quotepath=off", "status", "--porcelain"],
-            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=8, creationflags=NO_WINDOW,
-        ).stdout
-    except Exception:
-        raw_status = ""
-    porcelain = [ln.rstrip() for ln in raw_status.splitlines() if ln.strip()]
-    ahead = _git("rev-list", "--count", "@{u}..HEAD") or "0"
-    behind = _git("rev-list", "--count", "HEAD..@{u}") or "0"
-    commits = [ln for ln in _git("log", "-n", "12", "--pretty=format:%h  %ad  %s", "--date=format:%H:%M").splitlines() if ln.strip()]
-    branch = _git("rev-parse", "--abbrev-ref", "HEAD") or "main"
+    porcelain = [ln.rstrip() for ln in _git("status", "--porcelain").splitlines() if ln.strip()]
+    ahead = _git("rev-list", "--count", "@{u}..HEAD").strip() or "0"
+    behind = _git("rev-list", "--count", "HEAD..@{u}").strip() or "0"
+    raw_commits = [ln.strip() for ln in _git("log", "-n", "12", "--pretty=format:%h|%ad|%s", "--date=format:%Y-%m-%d %H:%M").splitlines() if ln.strip()]
+    commits = []
+    for c in raw_commits:
+        parts = c.split("|", 2)
+        if len(parts) == 3:
+            commits.append(f"{parts[0]}  {_to_12h(parts[1], time_only=True):<10}  {parts[2]}")
+        else:
+            commits.append(c)
+    branch = _git("rev-parse", "--abbrev-ref", "HEAD").strip() or "main"
     return {
         "branch": branch,
         "dirty": porcelain,
@@ -280,14 +335,14 @@ def query_live_statuses() -> dict[str, tuple[str, str]]:
     if line:
         low = line.lower()
         tone = "err" if any(k in low for k in ("error", "fail", "conflict", "abort")) else "ok"
-        statuses["watch_github_autopush.py"] = (_short(line), tone)
+        statuses["watch_github_autopush.py"] = (_short(_format_log_line_12h(line)), tone)
     else:
-        statuses["watch_github_autopush.py"] = ("No autopush log yet — click Force Run to sync now", "idle")
+        statuses["watch_github_autopush.py"] = ("No autopush log yet — click Force Scan to sync now", "idle")
 
     line = _tail_line(HOME_DIR / "universal_rules_watcher.log")
     if line:
         tone = "err" if any(k in line.lower() for k in ("error", "fail", "conflict")) else "ok"
-        statuses["watch_universal_rules.py"] = (_short(line), tone)
+        statuses["watch_universal_rules.py"] = (_short(_format_log_line_12h(line)), tone)
     else:
         statuses["watch_universal_rules.py"] = ("No rule sync log yet — waiting for rule or chatLog changes", "idle")
 
@@ -323,23 +378,32 @@ def query_live_statuses() -> dict[str, tuple[str, str]]:
         statuses["watch_documentation.py"] = ("Ready — regenerates documentation/reference/", "idle")
 
     ledger_p = STATE_DIR / "note_standards_ledger.json"
+    std_md = REPO_ROOT / "documentation" / "standards-sync-status.md"
     if ledger_p.exists():
         ts = _fmt_mtime_short(ledger_p)
+        offline_note = ""
+        if std_md.exists():
+            try:
+                if "Sheet Live Read:** `False`" in std_md.read_text(encoding="utf-8-sig", errors="replace"):
+                    offline_note = "  ⚠ Offline scan — click Force Scan"
+            except Exception:
+                pass
         try:
             led = json.loads(ledger_p.read_text(encoding="utf-8-sig"))
             dh = str(led.get("active_doc_hash") or led.get("doc_hash") or "")[:12]
             sh = str(led.get("active_slide_hash") or led.get("slide_hash") or "")[:12]
-            msg = f"{ts}  ·  Doc {dh or '—'}  |  Slide {sh or '—'}" if (dh or sh) else f"{ts}  ·  Standards ledger updated ({len(led)} keys)"
-            statuses["watch_sheet_standards.py"] = (msg, "ok")
+            msg = f"Last scan: {ts}  ·  Doc {dh or '—'} | Slide {sh or '—'}{offline_note}"
+            statuses["watch_sheet_standards.py"] = (msg, "warn" if offline_note else "ok")
         except Exception:
-            statuses["watch_sheet_standards.py"] = (f"{ts}  ·  Standards ledger refreshed", "ok")
+            statuses["watch_sheet_standards.py"] = (f"Last scan: {ts}  ·  Standards ledger refreshed{offline_note}", "warn" if offline_note else "ok")
     else:
-        statuses["watch_sheet_standards.py"] = ("No ledger snapshot yet", "idle")
+        statuses["watch_sheet_standards.py"] = ("No ledger snapshot yet — click Force Scan", "idle")
 
     return statuses
 
 
-def query_pdf_library_summary() -> tuple[str, str]:
+def query_pdf_library_details() -> dict:
+    """Return full PDF tracker telemetry: prev -> now count, +new/-del diff, 12h AM/PM time, and recent added books (Title, Author, Folder)."""
     snap = STATE_DIR / "pdf_library_snapshot.json"
     cfg = STATE_DIR / "pdf_library_watch_config.json"
     label = "3.AGENTIC AI/.BOOKS"
@@ -352,34 +416,63 @@ def query_pdf_library_summary() -> tuple[str, str]:
         except Exception:
             pass
     if not snap.exists():
-        return ("Not seeded yet — click Scan Drive PDFs", "warn")
+        return {
+            "summary": f"Not scanned yet ({acct} → {label}) — click Force Scan",
+            "tone": "warn",
+            "recent_added": [],
+            "count": 0,
+            "prev_count": 0,
+            "added": 0,
+        }
     try:
         d = json.loads(snap.read_text(encoding="utf-8-sig"))
-        cnt = d.get("count", len(d.get("books", {})))
-        ts = str(d.get("updated_at") or _fmt_mtime(snap))
-        return (f"{cnt} PDFs tracked ({acct} → {label})  ·  Last scan: {ts}", "ok")
+        cnt = int(d.get("count", len(d.get("books", {}))))
+        chg = d.get("last_change_summary") or {}
+        prev_cnt = int(chg.get("prev_count", d.get("prev_count", cnt)))
+        added = int(chg.get("added", d.get("last_scan_diff", {}).get("ADDED", 0)))
+        deleted = int(chg.get("deleted", d.get("last_scan_diff", {}).get("DELETED", 0)))
+        renamed = int(chg.get("renamed", d.get("last_scan_diff", {}).get("RENAMED", 0)))
+        ts = _to_12h(str(d.get("updated_at") or _fmt_mtime(snap)))
+        recent_added = list(d.get("recent_added_books", []))
+        summary = (
+            f"Prev: {prev_cnt} → Now: {cnt}  (+{added} New · -{deleted} Del · {renamed} Renamed)  ·  "
+            f"Last scan: {ts}  ·  {acct} → {label}"
+        )
+        return {
+            "summary": summary,
+            "tone": "ok" if added >= 0 else "info",
+            "recent_added": recent_added,
+            "count": cnt,
+            "prev_count": prev_cnt,
+            "added": added,
+            "updated_at": ts,
+            "acct": acct,
+            "label": label,
+        }
     except Exception:
-        return ("PDF snapshot readable", "info")
+        return {
+            "summary": f"PDF snapshot readable ({acct} → {label})",
+            "tone": "info",
+            "recent_added": [],
+            "count": 0,
+            "prev_count": 0,
+            "added": 0,
+        }
 
 
-def query_task_audit(running: dict[str, list[int]], git_info: dict, events: list[dict]) -> dict:
-    """
-    Build real-time lists of:
-      - incomplete: tasks that failed, are pending sync, need approval/attention, or belong to stopped watchers
-      - completed: previous tasks actually completed across all watchers + manual runs
-      - counts_by_watcher: {watcher_title: {"done": int, "pending": int}}
-    """
+def query_task_audit(running: dict[str, list[int]], git_info: dict, events: list[dict], pdf_details: dict) -> dict:
+    """Build live Incomplete vs. Completed task lists across all 9 watchers (12-hour AM/PM clock)."""
     incomplete: list[dict] = []
     completed: list[dict] = []
-    now_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    now_str = _now_12h_full()
 
     def add_inc(status: str, watcher: str, task: str, ts: str = "") -> None:
-        incomplete.append({"status": status, "watcher": watcher, "task": _short(task, 140), "ts": ts or now_str})
+        incomplete.append({"status": status, "watcher": watcher, "task": _short(task, 145), "ts": _to_12h(ts) if ts else now_str})
 
     def add_done(watcher: str, task: str, ts: str) -> None:
-        completed.append({"watcher": watcher, "task": _short(task, 140), "ts": ts or ""})
+        completed.append({"watcher": watcher, "task": _short(task, 145), "ts": _to_12h(ts) if ts else now_str})
 
-    # ── 1. GitHub Auto-Push ────────────────────────────────────────────────
+    # 1. GitHub Auto-Push
     gh_title = "GitHub Auto-Push"
     dirty = git_info.get("dirty", [])
     ahead = git_info.get("ahead", 0)
@@ -387,47 +480,49 @@ def query_task_audit(running: dict[str, list[int]], git_info: dict, events: list
     if dirty:
         sample = ", ".join(ln[3:] if len(ln) > 3 else ln for ln in dirty[:3])
         extra = f" (+{len(dirty) - 3} more)" if len(dirty) > 3 else ""
-        add_inc("PENDING", gh_title, f"{len(dirty)} unsynced file(s) not yet committed/pushed: {sample}{extra}")
+        add_inc("PENDING", gh_title, f"{len(dirty)} unsynced file(s) not yet pushed: {sample}{extra}")
     if ahead > 0:
         add_inc("PENDING", gh_title, f"{ahead} local commit(s) ahead of origin/main — not pushed yet")
     if behind > 0:
         add_inc("PENDING", gh_title, f"{behind} remote commit(s) behind origin/main — pull needed")
 
     gh_lines = _tail_lines(HOME_DIR / "github_autopush_watcher.log", count=60, max_bytes=65536)
-    last_gh_fail: tuple[str, str] | None = None
-    last_gh_push_ts = ""
+    last_gh_fail: tuple[float, str, str] | None = None
+    last_gh_push_t = 0.0
     for ln in gh_lines:
         ts, body = _parse_log_ts_and_body(ln)
+        t_val = _sort_key_ts(ts)
         low = body.lower()
         if low.startswith("pushed:"):
-            last_gh_push_ts = ts
+            last_gh_push_t = max(last_gh_push_t, t_val)
             add_done(gh_title, f"Pushed to GitHub: {body[7:].strip()}", ts)
         elif any(k in low for k in ("pull failed", "push failed", "error", "conflict", "abort")):
-            last_gh_fail = (ts, body)
-    if last_gh_fail and last_gh_fail[0] > last_gh_push_ts:
-        add_inc("FAILED", gh_title, f"Last sync failed (not yet recovered): {last_gh_fail[1]}", last_gh_fail[0])
+            last_gh_fail = (t_val, ts, body)
+    if last_gh_fail and last_gh_fail[0] > last_gh_push_t:
+        add_inc("FAILED", gh_title, f"Last sync failed: {last_gh_fail[2]}", last_gh_fail[1])
 
-    # ── 2. Universal Rules & Chat Sync ─────────────────────────────────────
+    # 2. Universal Rules & Chat Sync
     ur_title = "Universal Rules & Chat Sync"
     dirty_rules = [ln[3:] for ln in dirty if any(p in ln for p in ("rules/", "chat/chatLog.md"))]
     if dirty_rules:
         add_inc("PENDING", ur_title, f"Unsynced rule/chat file(s): {', '.join(dirty_rules[:3])}")
 
     ur_lines = _tail_lines(HOME_DIR / "universal_rules_watcher.log", count=50, max_bytes=65536)
-    last_ur_fail: tuple[str, str] | None = None
-    last_ur_push_ts = ""
+    last_ur_fail: tuple[float, str, str] | None = None
+    last_ur_push_t = 0.0
     for ln in ur_lines:
         ts, body = _parse_log_ts_and_body(ln)
+        t_val = _sort_key_ts(ts)
         low = body.lower()
         if low.startswith("pushed:"):
-            last_ur_push_ts = ts
+            last_ur_push_t = max(last_ur_push_t, t_val)
             add_done(ur_title, f"Synced rules/chat: {body[7:].strip()}", ts)
         elif any(k in low for k in ("pull failed", "push failed", "error", "conflict")):
-            last_ur_fail = (ts, body)
-    if last_ur_fail and last_ur_fail[0] > last_ur_push_ts:
-        add_inc("FAILED", ur_title, f"Last rules/chat pull failed: {last_ur_fail[1]}", last_ur_fail[0])
+            last_ur_fail = (t_val, ts, body)
+    if last_ur_fail and last_ur_fail[0] > last_ur_push_t:
+        add_inc("FAILED", ur_title, f"Last rules/chat pull failed: {last_ur_fail[2]}", last_ur_fail[1])
 
-    # ── 3. Rules Gate, Diagrams, Architecture, Activity from events.jsonl ──
+    # 3. Events feed (Rules Gate, Diagrams, Architecture, Activity, Docs)
     for ev in events:
         ts = _event_ts_full(ev)
         blob = json.dumps(ev, ensure_ascii=False).lower()
@@ -453,36 +548,34 @@ def query_task_audit(running: dict[str, list[int]], git_info: dict, events: list
         elif kind == "changed" and "documentation/reference/" in what:
             add_done("Documentation Reference Sync", f"Regenerated {what}", ts)
 
-    # ── 4. Documentation Reference Sync freshness check ────────────────────
+    # 4. Documentation Reference Sync freshness
     doc_index = REPO_ROOT / "documentation" / "reference" / "INDEX.md"
     if doc_index.exists():
         add_done("Documentation Reference Sync", "Reference index up to date (documentation/reference/INDEX.md)", _fmt_mtime(doc_index))
-        # Check if any newly added/dirty .py script isn't reflected yet
         dirty_scripts = [ln[3:] for ln in dirty if ln.strip().endswith(".py")]
         if dirty_scripts:
             add_inc("PENDING", "Documentation Reference Sync", f"Script edit pending reference doc refresh: {', '.join(dirty_scripts[:2])}")
     else:
         add_inc("PENDING", "Documentation Reference Sync", "documentation/reference/INDEX.md has not been generated yet")
 
-    # ── 5. Architecture images completed record ────────────────────────────
+    # 5. Architecture images
     arch_dir = REPO_ROOT / "architecture" / "architecture image"
     if arch_dir.exists():
         imgs = sorted([p for p in arch_dir.iterdir() if p.suffix.lower() == ".png"], key=lambda p: p.stat().st_mtime, reverse=True)
         for p in imgs[:4]:
             add_done("Architecture Diagram Watcher", f"Architecture diagram rendered: {p.name}", _fmt_mtime(p))
 
-    # ── 6. Standards & Sheet <-> Drive Sync ────────────────────────────────
+    # 6. Standards & Sheet <-> Drive Sync
     std_title = "Standards & Sheet <-> Drive Sync"
     std_md = REPO_ROOT / "documentation" / "standards-sync-status.md"
     if std_md.exists():
         txt = std_md.read_text(encoding="utf-8-sig", errors="replace")
         scan_m = re.search(r"Last Scan:\*\*\s*`([^`]+)`", txt)
-        scan_ts = scan_m.group(1) if scan_m else _fmt_mtime(std_md)
+        scan_ts = _to_12h(scan_m.group(1)) if scan_m else _fmt_mtime(std_md)
         if "Sheet Live Read:** `False`" in txt:
-            add_inc("ALERT", std_title, "Standards scan ran offline (Sheet Live Read = False) — click Run Once to verify live Sheet", scan_ts)
+            add_inc("ALERT", std_title, "Standards scan ran offline (Sheet Live Read = False) — click Force Scan", scan_ts)
         else:
             add_done(std_title, f"Verified live Sheet standards sync ({scan_ts})", scan_ts)
-        # Check for Needs Update notes in markdown
         needs_upd = re.findall(r"\|\s*`?([0-9]+\.[0-9]+[^|]*)`?\s*\|[^|\n]*Needs Update", txt)
         if needs_upd:
             add_inc("PENDING", std_title, f"{len(needs_upd)} note(s) flagged 'Needs Update' in standards-sync-status.md", scan_ts)
@@ -496,52 +589,50 @@ def query_task_audit(running: dict[str, list[int]], git_info: dict, events: list
         if approvals:
             add_inc("ALERT", std_title, f"{len(approvals)} unresolved Sheet <-> Drive deletion approval alert(s) in sheet_drive_sync_alerts.md", _fmt_mtime(alerts_md))
 
-    # ── 7. PDF Book Library Watcher ────────────────────────────────────────
-    pdf_snap = STATE_DIR / "pdf_library_snapshot.json"
-    if pdf_snap.exists():
-        try:
-            d = json.loads(pdf_snap.read_text(encoding="utf-8-sig"))
-            cnt = d.get("count", len(d.get("books", {})))
-            pts = str(d.get("updated_at") or _fmt_mtime(pdf_snap))
-            add_done(PDF_WATCHER_TITLE, f"Scanned 3.AGENTIC AI/.BOOKS — {cnt} PDFs indexed & tracked", pts)
-            # Flag if last scan > 24 hours old
-            age_h = (datetime.datetime.now().timestamp() - pdf_snap.stat().st_mtime) / 3600.0
-            if age_h > 24:
-                add_inc("PENDING", PDF_WATCHER_TITLE, f"PDF Drive library scan is {int(age_h)}h old — click Scan Drive PDFs", pts)
-        except Exception:
-            add_inc("FAILED", PDF_WATCHER_TITLE, "Could not parse pdf_library_snapshot.json")
+    # 7. PDF Book Library Watcher — include every newly tracked book with Title, Author & Folder
+    if pdf_details.get("count", 0) > 0:
+        pts = pdf_details.get("updated_at") or now_str
+        add_done(
+            PDF_WATCHER_TITLE,
+            f"Scanned {pdf_details.get('label')}: Prev {pdf_details.get('prev_count')} → Now {pdf_details.get('count')} (+{pdf_details.get('added')} New)",
+            pts,
+        )
+        for nb in pdf_details.get("recent_added", [])[:20]:
+            add_done(
+                PDF_WATCHER_TITLE,
+                f"[NEW BOOK] {nb.get('title')} — {nb.get('author')}  [{nb.get('folder') or '/'}]",
+                nb.get("added_at") or pts,
+            )
     else:
-        add_inc("PENDING", PDF_WATCHER_TITLE, "PDF Book Library baseline not scanned yet — click Scan Drive PDFs")
+        add_inc("PENDING", PDF_WATCHER_TITLE, "PDF Book Library not scanned yet — click Force Scan")
 
-    # ── 8. Stopped Background Watchers (never hide a stopped watcher!) ─────
+    # 8. Stopped Background Watchers
     for cfg in WATCHERS:
         if not running.get(cfg["script"]):
-            add_inc("STOPPED", cfg["title"], f"Watcher daemon is NOT running ({cfg['script']}) — click Start to resume automatic tracking")
+            add_inc("STOPPED", cfg["title"], f"Watcher daemon is STOPPED ({cfg['script']}) — click Start to resume")
     if not running.get(PDF_WATCHER_SCRIPT):
-        add_inc("STOPPED", PDF_WATCHER_TITLE, "PDF Book Library Drive Watcher daemon is NOT running — click Start to auto-poll every 5 min")
+        add_inc("STOPPED", PDF_WATCHER_TITLE, "PDF Book Library Daemon is STOPPED — click Start to auto-poll every 5 min")
 
-    # ── 9. Persistent Manual Runs From GUI ─────────────────────────────────
+    # 9. Persistent Manual Runs From GUI
     for rec in _read_manual_task_records(limit=50):
         wname = str(rec.get("watcher") or "Manual Action")
         st = str(rec.get("status") or "DONE")
-        ts = str(rec.get("ts") or "")
+        ts = _to_12h(str(rec.get("ts") or ""))
         task = str(rec.get("task") or "")
         if st == "FAILED":
-            add_inc("FAILED", wname, f"[Manual Run] {task}", ts)
+            add_inc("FAILED", wname, f"[Manual Scan] {task}", ts)
         else:
-            add_done(wname, f"[Manual Run] {task}", ts)
+            add_done(wname, f"[Manual Scan] {task}", ts)
 
-    # Sort completed newest-first and deduplicate near-identical entries
     seen_done: set[tuple[str, str, str]] = set()
     uniq_done: list[dict] = []
-    for item in sorted(completed, key=lambda x: x["ts"], reverse=True):
+    for item in sorted(completed, key=lambda x: _sort_key_ts(x["ts"]), reverse=True):
         key = (item["ts"], item["watcher"], item["task"])
         if key not in seen_done:
             seen_done.add(key)
             uniq_done.append(item)
-    uniq_done = uniq_done[:120]
+    uniq_done = uniq_done[:140]
 
-    # Severity sort for incomplete: FAILED -> PENDING -> ALERT -> STOPPED
     sev = {"FAILED": 0, "PENDING": 1, "ALERT": 2, "STOPPED": 3}
     incomplete.sort(key=lambda x: (sev.get(x["status"], 9), x["watcher"]))
 
@@ -553,11 +644,7 @@ def query_task_audit(running: dict[str, list[int]], git_info: dict, events: list
         if x["watcher"] in counts:
             counts[x["watcher"]]["done"] += 1
 
-    return {
-        "incomplete": incomplete,
-        "completed": uniq_done,
-        "counts": counts,
-    }
+    return {"incomplete": incomplete, "completed": uniq_done, "counts": counts}
 
 
 def query_running_watchers() -> dict[str, list[int]]:
@@ -570,10 +657,7 @@ def query_running_watchers() -> dict[str, list[int]]:
     try:
         res = subprocess.run(
             ["powershell", "-NoProfile", "-Command", ps_cmd],
-            capture_output=True,
-            text=True,
-            timeout=8,
-            creationflags=NO_WINDOW,
+            capture_output=True, text=True, timeout=8, creationflags=NO_WINDOW,
         )
         raw = res.stdout.strip()
         if not raw:
@@ -600,17 +684,6 @@ def query_running_watchers() -> dict[str, list[int]]:
     return found
 
 
-def start_pdf_daemon() -> None:
-    ps1 = SCRIPTS_DIR / "run_pdf_library_watch.ps1"
-    if not ps1.exists():
-        return
-    subprocess.Popen(
-        ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-File", str(ps1), "-Watch"],
-        cwd=str(REPO_ROOT),
-        creationflags=NO_WINDOW,
-    )
-
-
 def start_watcher(script: str, args: list[str]) -> None:
     script_path = SCRIPTS_DIR / script
     if not script_path.exists():
@@ -623,6 +696,17 @@ def start_watcher(script: str, args: list[str]) -> None:
         subprocess.Popen(cmd, cwd=str(REPO_ROOT), creationflags=NO_WINDOW)
 
 
+def start_pdf_daemon() -> None:
+    ps1 = SCRIPTS_DIR / "run_pdf_library_watch.ps1"
+    if not ps1.exists():
+        return
+    subprocess.Popen(
+        ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-File", str(ps1), "-Watch"],
+        cwd=str(REPO_ROOT),
+        creationflags=NO_WINDOW,
+    )
+
+
 def stop_pids(pids: list[int]) -> None:
     for pid in pids:
         subprocess.run(["taskkill", "/PID", str(pid), "/F"], capture_output=True, creationflags=NO_WINDOW)
@@ -632,8 +716,8 @@ class WatcherControlApp:
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
         self.root.title("AI-Age-Notebook · Watcher Mission Control")
-        self.root.geometry("1460x900")
-        self.root.minsize(1160, 760)
+        self.root.geometry("1500x920")
+        self.root.minsize(1200, 760)
         self.root.configure(bg="#E2E8F0")
         try:
             self.root.state("zoomed")
@@ -652,7 +736,7 @@ class WatcherControlApp:
         self._build_main_panes()
         self._build_footer()
 
-        self._log_console("Mission Control ready. View Completed vs. Incomplete tasks on the right, or click '⚡ Run Once' on any watcher to force sync immediately.\n")
+        self._log_console("Mission Control ready (12-hour AM/PM clock). Every watcher has ONE clear Start/Stop toggle + a '🔍 Force Scan' button.\n")
         self.refresh_async()
         self.root.after(3000, self._poll_loop)
 
@@ -662,11 +746,10 @@ class WatcherControlApp:
             style.theme_use("clam")
         except Exception:
             pass
-        style.configure("Treeview", font=("Segoe UI", 9), rowheight=25, background="#FFFFFF", fieldbackground="#FFFFFF")
+        style.configure("Treeview", font=("Segoe UI", 9), rowheight=24, background="#FFFFFF", fieldbackground="#FFFFFF")
         style.configure("Treeview.Heading", font=("Segoe UI", 9, "bold"), background="#E2E8F0", foreground="#0F172A")
         style.configure("TNotebook.Tab", font=("Segoe UI", 9, "bold"), padding=(12, 6))
 
-    # ── UI Builders ────────────────────────────────────────────────────────
     def _btn(self, parent: tk.Widget, text: str, bg: str, cmd, fg: str = "#FFFFFF", px: int = 11, py: int = 6, font_sz: int = 9, width: int = 0) -> tk.Button:
         kw = dict(
             text=text, font=("Segoe UI", font_sz, "bold"), bg=bg, fg=fg,
@@ -684,7 +767,7 @@ class WatcherControlApp:
         left = tk.Frame(hdr, bg="#0F172A")
         left.pack(side="left", fill="x", expand=True)
         tk.Label(left, text="AI-Age-Notebook  ·  Watcher Mission Control", font=("Segoe UI", 17, "bold"), fg="#FFFFFF", bg="#0F172A").pack(anchor="w")
-        tk.Label(left, text="Completed & incomplete task tracker, live unsynced-file detector, per-watcher status bars & 1-click manual force controls", font=("Segoe UI", 10), fg="#94A3B8", bg="#0F172A").pack(anchor="w", pady=(2, 0))
+        tk.Label(left, text="Live 12-hour AM/PM telemetry · Completed vs. Incomplete tasks · PDF Book Diff (Title, Author, Folder) · Force Scan on every watcher", font=("Segoe UI", 10), fg="#94A3B8", bg="#0F172A").pack(anchor="w", pady=(2, 0))
 
         badges = tk.Frame(hdr, bg="#0F172A")
         badges.pack(side="right")
@@ -710,10 +793,10 @@ class WatcherControlApp:
         self._btn(bar, "▶ Start All (9)", "#059669", self.start_all).pack(side="left", padx=(0, 6))
         self._btn(bar, "■ Stop All", "#DC2626", self.stop_all).pack(side="left", padx=(0, 12))
 
-        self._btn(bar, "⚡ Force Git Sync Now", "#1D4ED8", self.force_git_sync).pack(side="left", padx=(0, 6))
-        self._btn(bar, "⚡ Force Run ALL Once", "#6D28D9", self.force_run_all_once).pack(side="left", padx=(0, 6))
+        self._btn(bar, "⚡ Force Git Sync", "#1D4ED8", self.force_git_sync).pack(side="left", padx=(0, 6))
+        self._btn(bar, "🔍 Force Scan ALL (9)", "#6D28D9", self.force_run_all_once).pack(side="left", padx=(0, 6))
         self._btn(bar, "⬇ Git Pull --Rebase", "#0F766E", self.force_git_pull).pack(side="left", padx=(0, 6))
-        self._btn(bar, "📚 Scan PDF Library", "#B45309", self.force_pdf_scan).pack(side="left", padx=(0, 12))
+        self._btn(bar, "📚 Scan PDF Books", "#B45309", self.force_pdf_scan).pack(side="left", padx=(0, 12))
 
         self._btn(bar, "↻ Refresh", "#334155", self.refresh_async).pack(side="left")
 
@@ -730,9 +813,9 @@ class WatcherControlApp:
         paned = tk.PanedWindow(self.root, orient="horizontal", sashwidth=7, bg="#CBD5E1", bd=0)
         paned.pack(fill="both", expand=True, padx=10, pady=10)
 
-        # ── LEFT PANE: Scrollable Watcher Cards ────────────────────────────
+        # ── LEFT PANE: Scrollable Watcher Cards (All 9) ────────────────────
         left_wrap = tk.Frame(paned, bg="#F8FAFC")
-        paned.add(left_wrap, minsize=680, width=780)
+        paned.add(left_wrap, minsize=720, width=840)
 
         canvas = tk.Canvas(left_wrap, bg="#F8FAFC", highlightthickness=0)
         vsb = ttk.Scrollbar(left_wrap, orient="vertical", command=canvas.yview)
@@ -749,12 +832,69 @@ class WatcherControlApp:
         left_wrap.bind("<Enter>", lambda e: canvas.bind_all("<MouseWheel>", _on_wheel))
         left_wrap.bind("<Leave>", lambda e: canvas.unbind_all("<MouseWheel>"))
 
+        # ── CARD 1 (TOP PRIORITY): PDF Book Library Watcher with Full Diff + New Books Table ──
+        pdf_card = tk.Frame(self.cards_frame, bg="#FFFFFF", padx=13, pady=11, highlightbackground="#D97706", highlightthickness=2)
+        pdf_card.pack(fill="x", pady=(4, 8))
+        ptop = tk.Frame(pdf_card, bg="#FFFFFF")
+        ptop.pack(fill="x")
+
+        self.pdf_dot = tk.Label(ptop, text="○", font=("Segoe UI", 14, "bold"), fg="#94A3B8", bg="#FFFFFF", width=2)
+        self.pdf_dot.pack(side="left")
+
+        pinfo = tk.Frame(ptop, bg="#FFFFFF")
+        pinfo.pack(side="left", fill="x", expand=True, padx=(4, 6))
+        tk.Label(pinfo, text=f"📚 {PDF_WATCHER_TITLE}  (watch_pdf_library.py · Rule 162)", font=("Segoe UI", 11, "bold"), fg="#0F172A", bg="#FFFFFF").pack(anchor="w")
+        tk.Label(pinfo, text="Auto-polls Drive every 5 min · Tracks Prev → Now count, New Books, Titles, Authors & Folders (PDF-only).", font=("Segoe UI", 9), fg="#475569", bg="#FFFFFF").pack(anchor="w")
+
+        self.pdf_pill = tk.Label(ptop, text="…", font=("Segoe UI", 8, "bold"), fg="#065F46", bg="#ECFDF5", padx=7, pady=3, cursor="hand2")
+        self.pdf_pill.pack(side="left", padx=(0, 6))
+        self.pdf_pill.bind("<Button-1>", lambda e: self.focus_watcher_tasks(PDF_WATCHER_TITLE))
+
+        self.pdf_state_lbl = tk.Label(ptop, text="○ STOPPED", font=("Consolas", 8, "bold"), fg="#64748B", bg="#F1F5F9", padx=8, pady=3)
+        self.pdf_state_lbl.pack(side="left", padx=(0, 6))
+
+        pbtns = tk.Frame(ptop, bg="#FFFFFF")
+        pbtns.pack(side="right")
+        self.pdf_toggle_btn = self._btn(pbtns, "▶ Start", "#059669", self.toggle_pdf_daemon, px=9, py=4, font_sz=8, width=8)
+        self.pdf_toggle_btn.pack(side="left", padx=2)
+        self._btn(pbtns, "🔍 Force Scan", "#B45309", self.force_pdf_scan, px=9, py=4, font_sz=8).pack(side="left", padx=2)
+        self._btn(pbtns, "📄 Report", "#64748B", lambda: self.show_file_in_console(STATE_DIR / "pdf_library_status.md", "PDF Library Report"), px=7, py=4, font_sz=8).pack(side="left", padx=2)
+
+        # Rich Diff Status Bar (Prev -> Now + New count + 12h AM/PM Last Scan)
+        self.pdf_sb = tk.Frame(pdf_card, bg="#ECFDF5")
+        self.pdf_sb.pack(fill="x", pady=(8, 0), padx=(28, 0))
+        self.pdf_accent = tk.Frame(self.pdf_sb, bg="#059669", width=5)
+        self.pdf_accent.pack(side="left", fill="y")
+        self.pdf_lbl = tk.Label(self.pdf_sb, text="Checking PDF snapshot…", font=("Consolas", 9, "bold"), fg="#065F46", bg="#ECFDF5", anchor="w", padx=9, pady=6)
+        self.pdf_lbl.pack(side="left", fill="x", expand=True)
+
+        # Embedded New Books Table inside PDF Card: Title | Author | Folder
+        new_hdr = tk.Frame(pdf_card, bg="#FFFBEB", padx=8, pady=4)
+        new_hdr.pack(fill="x", pady=(6, 0), padx=(28, 0))
+        self.pdf_new_hdr_var = tk.StringVar(value="Latest Newly Added PDF Books (Title · Author · Folder)")
+        tk.Label(new_hdr, textvariable=self.pdf_new_hdr_var, font=("Segoe UI", 9, "bold"), fg="#92400E", bg="#FFFBEB").pack(side="left")
+
+        pdf_tbl_wrap = tk.Frame(pdf_card, bg="#FFFFFF")
+        pdf_tbl_wrap.pack(fill="x", pady=(2, 0), padx=(28, 0))
+        self.pdf_books_tree = ttk.Treeview(pdf_tbl_wrap, columns=("title", "author", "folder"), show="headings", height=5)
+        self.pdf_books_tree.heading("title", text="Book Title")
+        self.pdf_books_tree.heading("author", text="Author")
+        self.pdf_books_tree.heading("folder", text="Folder")
+        self.pdf_books_tree.column("title", width=290, minwidth=170, stretch=True)
+        self.pdf_books_tree.column("author", width=210, minwidth=130, stretch=True)
+        self.pdf_books_tree.column("folder", width=165, minwidth=100, stretch=False)
+        psb = ttk.Scrollbar(pdf_tbl_wrap, orient="vertical", command=self.pdf_books_tree.yview)
+        self.pdf_books_tree.configure(yscrollcommand=psb.set)
+        self.pdf_books_tree.pack(side="left", fill="x", expand=True)
+        psb.pack(side="right", fill="y")
+
+        # ── CARDS 2–9: All 8 Repository Watchers (Unified Start/Stop Toggle + Force Scan) ──
         self.row_widgets: dict[str, dict[str, tk.Widget]] = {}
         for w in WATCHERS:
             script = w["script"]
             title = w["title"]
             card = tk.Frame(self.cards_frame, bg="#FFFFFF", padx=13, pady=10, highlightbackground="#CBD5E1", highlightthickness=1)
-            card.pack(fill="x", pady=5)
+            card.pack(fill="x", pady=4)
 
             top = tk.Frame(card, bg="#FFFFFF")
             top.pack(fill="x")
@@ -770,20 +910,20 @@ class WatcherControlApp:
             tk.Label(tline, text=f"  ({script})", font=("Consolas", 9), fg="#64748B", bg="#FFFFFF").pack(side="left")
             tk.Label(title_box, text=w["desc"], font=("Segoe UI", 9), fg="#475569", bg="#FFFFFF", anchor="w").pack(anchor="w", pady=(1, 0))
 
-            # Task count pill (clickable -> filters Task History tab to this watcher!)
             task_pill = tk.Label(top, text="…", font=("Segoe UI", 8, "bold"), fg="#475569", bg="#F1F5F9", padx=7, pady=3, cursor="hand2")
             task_pill.pack(side="left", padx=(0, 6))
             task_pill.bind("<Button-1>", lambda e, t=title: self.focus_watcher_tasks(t))
 
-            pid_lbl = tk.Label(top, text="STOPPED", font=("Consolas", 8, "bold"), fg="#64748B", bg="#F1F5F9", padx=7, pady=3)
-            pid_lbl.pack(side="left", padx=(0, 6))
+            state_lbl = tk.Label(top, text="○ STOPPED", font=("Consolas", 8, "bold"), fg="#64748B", bg="#F1F5F9", padx=8, pady=3)
+            state_lbl.pack(side="left", padx=(0, 6))
 
+            # ONE single Start/Stop daemon toggle + Force Scan Now + Restart + Log
             btns = tk.Frame(top, bg="#FFFFFF")
             btns.pack(side="right")
-            toggle_btn = self._btn(btns, "▶ Start", "#10B981", lambda cfg=w: self.toggle_one(cfg), px=8, py=4, font_sz=8, width=7)
+            toggle_btn = self._btn(btns, "▶ Start", "#059669", lambda cfg=w: self.toggle_one(cfg), px=9, py=4, font_sz=8, width=8)
             toggle_btn.pack(side="left", padx=2)
+            self._btn(btns, "🔍 Force Scan", "#2563EB", lambda cfg=w: self.force_run_one(cfg), px=8, py=4, font_sz=8).pack(side="left", padx=2)
             self._btn(btns, "↻", "#475569", lambda cfg=w: self.restart_one(cfg), px=6, py=4, font_sz=8).pack(side="left", padx=2)
-            self._btn(btns, "⚡ Run", "#2563EB", lambda cfg=w: self.force_run_one(cfg), px=7, py=4, font_sz=8).pack(side="left", padx=2)
             self._btn(btns, "📄 Log", "#64748B", lambda cfg=w: self.inspect_watcher_log(cfg), px=6, py=4, font_sz=8).pack(side="left", padx=2)
 
             sb = tk.Frame(card, bg="#F1F5F9")
@@ -794,49 +934,18 @@ class WatcherControlApp:
             sb_lbl.pack(side="left", fill="x", expand=True)
 
             self.row_widgets[script] = {
-                "dot": dot, "pid": pid_lbl, "toggle": toggle_btn, "pill": task_pill,
+                "dot": dot, "state": state_lbl, "toggle": toggle_btn, "pill": task_pill,
                 "sb": sb, "accent": accent, "sb_lbl": sb_lbl,
             }
 
-        # Card 9: Live PDF Book Library Watcher Daemon (auto-polls Drive every 5 min)
-        pdf_card = tk.Frame(self.cards_frame, bg="#FFFFFF", padx=13, pady=10, highlightbackground="#F59E0B", highlightthickness=1)
-        pdf_card.pack(fill="x", pady=5)
-        ptop = tk.Frame(pdf_card, bg="#FFFFFF")
-        ptop.pack(fill="x")
-        self.pdf_dot = tk.Label(ptop, text="○", font=("Segoe UI", 14, "bold"), fg="#94A3B8", bg="#FFFFFF", width=2)
-        self.pdf_dot.pack(side="left")
-        pinfo = tk.Frame(ptop, bg="#FFFFFF")
-        pinfo.pack(side="left", fill="x", expand=True, padx=(4, 6))
-        tk.Label(pinfo, text=f"{PDF_WATCHER_TITLE}  (watch_pdf_library.py · Rule 162)", font=("Segoe UI", 11, "bold"), fg="#0F172A", bg="#FFFFFF").pack(anchor="w")
-        tk.Label(pinfo, text="Auto-polls Drive every 5 min for ADDED, RENAMED, MOVED, MODIFIED & DELETED PDFs (PDF-only).", font=("Segoe UI", 9), fg="#475569", bg="#FFFFFF").pack(anchor="w")
-
-        self.pdf_pill = tk.Label(ptop, text="…", font=("Segoe UI", 8, "bold"), fg="#065F46", bg="#ECFDF5", padx=7, pady=3, cursor="hand2")
-        self.pdf_pill.pack(side="left", padx=(0, 6))
-        self.pdf_pill.bind("<Button-1>", lambda e: self.focus_watcher_tasks(PDF_WATCHER_TITLE))
-
-        self.pdf_pid = tk.Label(ptop, text="STOPPED", font=("Consolas", 8, "bold"), fg="#64748B", bg="#F1F5F9", padx=7, pady=3)
-        self.pdf_pid.pack(side="left", padx=(0, 6))
-
-        self.pdf_toggle_btn = self._btn(ptop, "▶ Start", "#10B981", self.toggle_pdf_daemon, px=8, py=4, font_sz=8, width=7)
-        self.pdf_toggle_btn.pack(side="right", padx=2)
-        self._btn(ptop, "⚡ Scan Now", "#B45309", self.force_pdf_scan, px=8, py=4, font_sz=8).pack(side="right", padx=2)
-        self._btn(ptop, "📄 Report", "#64748B", lambda: self.show_file_in_console(STATE_DIR / "pdf_library_status.md", "PDF Library Report"), px=7, py=4, font_sz=8).pack(side="right", padx=2)
-
-        self.pdf_sb = tk.Frame(pdf_card, bg="#ECFDF5")
-        self.pdf_sb.pack(fill="x", pady=(8, 0), padx=(28, 0))
-        self.pdf_accent = tk.Frame(self.pdf_sb, bg="#059669", width=5)
-        self.pdf_accent.pack(side="left", fill="y")
-        self.pdf_lbl = tk.Label(self.pdf_sb, text="Checking PDF snapshot…", font=("Consolas", 9), fg="#065F46", bg="#ECFDF5", anchor="w", padx=9, pady=5)
-        self.pdf_lbl.pack(side="left", fill="x", expand=True)
-
         # ── RIGHT PANE: 4-Tab Telemetry, Tasks & Manual Override Inspector ─
         right_wrap = tk.Frame(paned, bg="#FFFFFF")
-        paned.add(right_wrap, minsize=500, width=640)
+        paned.add(right_wrap, minsize=480, width=620)
 
         self.nb = ttk.Notebook(right_wrap)
         self.nb.pack(fill="both", expand=True, padx=6, pady=6)
 
-        # ── TAB 1 (DEFAULT): Completed vs. Incomplete Watcher Tasks ────────
+        # TAB 1: Completed vs. Incomplete Watcher Tasks
         t_tasks = tk.Frame(self.nb, bg="#FFFFFF", padx=10, pady=8)
         self.nb.add(t_tasks, text="📋 Tasks (Pending & Done)")
 
@@ -850,21 +959,17 @@ class WatcherControlApp:
         filter_cb.pack(side="left", padx=(6, 10))
         filter_cb.bind("<<ComboboxSelected>>", lambda e: self._render_task_tables())
         self._btn(fbar, "Show All", "#475569", lambda: (self.task_filter.set("All Watchers"), self._render_task_tables()), px=8, py=3, font_sz=8).pack(side="left")
-        self._btn(fbar, "⚡ Fix / Force Selected Task", "#DC2626", self.force_selected_incomplete_task, px=10, py=4, font_sz=8).pack(side="right")
+        self._btn(fbar, "🔍 Fix / Force Selected", "#DC2626", self.force_selected_incomplete_task, px=10, py=4, font_sz=8).pack(side="right")
 
-        # Vertical split inside Tasks Tab: Top = Incomplete, Bottom = Completed
         vpaned = tk.PanedWindow(t_tasks, orient="vertical", sashwidth=6, bg="#CBD5E1", bd=0)
         vpaned.pack(fill="both", expand=True)
 
-        # TOP: Incomplete / Pending / Failed Tasks
         inc_frame = tk.Frame(vpaned, bg="#FFFFFF")
-        vpaned.add(inc_frame, minsize=180, height=280)
-
+        vpaned.add(inc_frame, minsize=180, height=270)
         inc_hdr = tk.Frame(inc_frame, bg="#FEF2F2", padx=10, pady=6, highlightbackground="#FECACA", highlightthickness=1)
         inc_hdr.pack(fill="x")
         self.inc_hdr_var = tk.StringVar(value="❌ Incomplete / Pending / Failed Watcher Tasks (0)")
         tk.Label(inc_hdr, textvariable=self.inc_hdr_var, font=("Segoe UI", 10, "bold"), fg="#991B1B", bg="#FEF2F2").pack(side="left")
-        tk.Label(inc_hdr, text="Select any row & click 'Fix / Force Selected Task'", font=("Segoe UI", 8), fg="#B91C1C", bg="#FEF2F2").pack(side="right")
 
         inc_wrap = tk.Frame(inc_frame, bg="#FFFFFF")
         inc_wrap.pack(fill="both", expand=True, pady=(4, 0))
@@ -872,11 +977,11 @@ class WatcherControlApp:
         self.inc_tree.heading("status", text="Status")
         self.inc_tree.heading("watcher", text="Watcher")
         self.inc_tree.heading("task", text="What Is Incomplete / Action Needed")
-        self.inc_tree.heading("ts", text="Detected")
-        self.inc_tree.column("status", width=78, minwidth=70, stretch=False)
-        self.inc_tree.column("watcher", width=165, minwidth=120, stretch=False)
-        self.inc_tree.column("task", width=320, minwidth=180, stretch=True)
-        self.inc_tree.column("ts", width=128, minwidth=105, stretch=False)
+        self.inc_tree.heading("ts", text="Detected (12h)")
+        self.inc_tree.column("status", width=74, minwidth=68, stretch=False)
+        self.inc_tree.column("watcher", width=155, minwidth=115, stretch=False)
+        self.inc_tree.column("task", width=290, minwidth=160, stretch=True)
+        self.inc_tree.column("ts", width=155, minwidth=130, stretch=False)
         self.inc_tree.tag_configure("FAILED", background="#FEE2E2", foreground="#991B1B")
         self.inc_tree.tag_configure("PENDING", background="#FEF3C7", foreground="#92400E")
         self.inc_tree.tag_configure("ALERT", background="#FFEDD5", foreground="#9A3412")
@@ -887,25 +992,22 @@ class WatcherControlApp:
         self.inc_tree.pack(side="left", fill="both", expand=True)
         inc_sb.pack(side="right", fill="y")
 
-        # BOTTOM: Completed Previous Tasks
         done_frame = tk.Frame(vpaned, bg="#FFFFFF")
         vpaned.add(done_frame, minsize=220)
-
         done_hdr = tk.Frame(done_frame, bg="#ECFDF5", padx=10, pady=6, highlightbackground="#A7F3D0", highlightthickness=1)
         done_hdr.pack(fill="x", pady=(4, 0))
         self.done_hdr_var = tk.StringVar(value="✅ Completed Previous Watcher Tasks (0)")
         tk.Label(done_hdr, textvariable=self.done_hdr_var, font=("Segoe UI", 10, "bold"), fg="#065F46", bg="#ECFDF5").pack(side="left")
-        tk.Label(done_hdr, text="Newest first · logs + events + manual runs", font=("Segoe UI", 8), fg="#047857", bg="#ECFDF5").pack(side="right")
 
         done_wrap = tk.Frame(done_frame, bg="#FFFFFF")
         done_wrap.pack(fill="both", expand=True, pady=(4, 0))
         self.done_tree = ttk.Treeview(done_wrap, columns=("ts", "watcher", "task"), show="headings", selectmode="browse")
-        self.done_tree.heading("ts", text="Completed At")
+        self.done_tree.heading("ts", text="Completed At (12h)")
         self.done_tree.heading("watcher", text="Watcher")
         self.done_tree.heading("task", text="Completed Task")
-        self.done_tree.column("ts", width=132, minwidth=110, stretch=False)
-        self.done_tree.column("watcher", width=175, minwidth=130, stretch=False)
-        self.done_tree.column("task", width=360, minwidth=200, stretch=True)
+        self.done_tree.column("ts", width=155, minwidth=130, stretch=False)
+        self.done_tree.column("watcher", width=165, minwidth=120, stretch=False)
+        self.done_tree.column("task", width=330, minwidth=180, stretch=True)
         self.done_tree.tag_configure("even", background="#FFFFFF", foreground="#0F172A")
         self.done_tree.tag_configure("odd", background="#F8FAFC", foreground="#0F172A")
         done_sb = ttk.Scrollbar(done_wrap, orient="vertical", command=self.done_tree.yview)
@@ -913,7 +1015,7 @@ class WatcherControlApp:
         self.done_tree.pack(side="left", fill="both", expand=True)
         done_sb.pack(side="right", fill="y")
 
-        # ── TAB 2: Pending Git & Unsynced Changes ──────────────────────────
+        # TAB 2: Pending Git & Unsynced Changes
         t_git = tk.Frame(self.nb, bg="#FFFFFF", padx=10, pady=10)
         self.nb.add(t_git, text="🔍 Unsynced / Git Status")
 
@@ -927,11 +1029,11 @@ class WatcherControlApp:
         self.git_dirty_box = tk.Text(t_git, height=13, font=("Consolas", 9), bg="#0B1220", fg="#FDE68A", insertbackground="#FFFFFF", relief="flat", padx=10, pady=8, wrap="none")
         self.git_dirty_box.pack(fill="both", expand=True, pady=(4, 10))
 
-        tk.Label(t_git, text="Latest 12 Commits on Repo:", font=("Segoe UI", 9, "bold"), fg="#334155", bg="#FFFFFF").pack(anchor="w")
+        tk.Label(t_git, text="Latest 12 Commits on Repo (12-hour AM/PM):", font=("Segoe UI", 9, "bold"), fg="#334155", bg="#FFFFFF").pack(anchor="w")
         self.git_log_box = tk.Text(t_git, height=12, font=("Consolas", 9), bg="#F8FAFC", fg="#0F172A", relief="solid", bd=1, padx=8, pady=6, wrap="none")
         self.git_log_box.pack(fill="both", expand=True, pady=(4, 0))
 
-        # ── TAB 3: Live Command Console & Log Viewer ───────────────────────
+        # TAB 3: Live Command Console & Log Viewer
         t_con = tk.Frame(self.nb, bg="#FFFFFF", padx=10, pady=10)
         self.nb.add(t_con, text="📜 Live Output & Logs")
 
@@ -950,10 +1052,10 @@ class WatcherControlApp:
         self.console.pack(side="left", fill="both", expand=True)
         csb.pack(side="right", fill="y")
 
-        # ── TAB 4: Live Activity Feed ──────────────────────────────────────
+        # TAB 4: Live Activity Feed
         t_feed = tk.Frame(self.nb, bg="#FFFFFF", padx=10, pady=10)
         self.nb.add(t_feed, text="⚡ Live Activity Feed")
-        tk.Label(t_feed, text="Last 50 Repository Events (.agents_live/events.jsonl — newest at top):", font=("Segoe UI", 9, "bold"), fg="#334155", bg="#FFFFFF").pack(anchor="w", pady=(0, 6))
+        tk.Label(t_feed, text="Last 50 Repository Events (12-hour AM/PM — newest at top):", font=("Segoe UI", 9, "bold"), fg="#334155", bg="#FFFFFF").pack(anchor="w", pady=(0, 6))
         self.feed_box = tk.Text(t_feed, font=("Consolas", 9), bg="#0F172A", fg="#A7F3D0", relief="flat", padx=10, pady=8, wrap="word")
         fsb = ttk.Scrollbar(t_feed, orient="vertical", command=self.feed_box.yview)
         self.feed_box.configure(yscrollcommand=fsb.set)
@@ -1013,7 +1115,10 @@ class WatcherControlApp:
             return
         status, watcher_title = vals[0], vals[1]
         if watcher_title == PDF_WATCHER_TITLE:
-            self.force_pdf_scan()
+            if status == "STOPPED":
+                self.toggle_pdf_daemon()
+            else:
+                self.force_pdf_scan()
             return
         cfg = TITLE_TO_CFG.get(watcher_title)
         if not cfg:
@@ -1053,15 +1158,15 @@ class WatcherControlApp:
     def _run_cmd_async(self, watcher_title: str, label: str, cmd: list[str], switch_to_console: bool = True) -> None:
         if switch_to_console:
             self.nb.select(2)
-        self.action_var.set(f"Running: {label}…")
-        stamp = datetime.datetime.now().strftime("%H:%M:%S")
-        self._log_console(f"\n[{stamp}] ▶ MANUAL FORCE: {label}\n$ {' '.join(cmd)}\n")
+        self.action_var.set(f"Scanning: {label}…")
+        stamp = _now_12h_time()
+        self._log_console(f"\n[{stamp}] 🔍 MANUAL FORCE SCAN: {label}\n")
 
         def work() -> None:
             try:
                 res = subprocess.run(
                     cmd, cwd=str(REPO_ROOT), capture_output=True, text=True,
-                    encoding="utf-8", errors="replace", timeout=180, creationflags=NO_WINDOW,
+                    encoding="utf-8", errors="replace", timeout=240, creationflags=NO_WINDOW,
                 )
                 out = (res.stdout or "") + (res.stderr or "")
                 code = res.returncode
@@ -1073,7 +1178,7 @@ class WatcherControlApp:
             _append_manual_task_record(watcher_title, "DONE" if code == 0 else "FAILED", f"{label}: {summary_line}")
 
             def done() -> None:
-                self._log_console((out.strip() or "(no output)") + f"\n[EXIT {code}] {label} finished.\n")
+                self._log_console((out.strip() or "(no output)") + f"\n[EXIT {code}] {label} finished at {_now_12h_time()}.\n")
                 self.action_var.set(f"{'✓ Done' if code == 0 else '✗ Failed'}: {label}")
                 self.refresh_async()
 
@@ -1081,25 +1186,25 @@ class WatcherControlApp:
 
         threading.Thread(target=work, daemon=True).start()
 
-    # ── Manual Override Actions ────────────────────────────────────────────
+    # ── Manual Force-Scan Actions ──────────────────────────────────────────
     def force_run_one(self, cfg: dict) -> None:
-        self._run_cmd_async(cfg["title"], f"{cfg['title']} (--once)", cfg["once_cmd"])
+        self._run_cmd_async(cfg["title"], f"{cfg['title']} (Force Scan)", cfg["once_cmd"])
 
     def force_git_sync(self) -> None:
-        self._run_cmd_async("GitHub Auto-Push", "GitHub Auto-Push (--once)", [sys.executable, str(SCRIPTS_DIR / "watch_github_autopush.py"), "--once"])
+        self._run_cmd_async("GitHub Auto-Push", "GitHub Auto-Push (Force Sync)", [sys.executable, str(SCRIPTS_DIR / "watch_github_autopush.py"), "--once"])
 
     def force_git_pull(self) -> None:
         self._run_cmd_async("GitHub Auto-Push", "Git Pull --Rebase --Autostash", ["git", "-C", str(REPO_ROOT), "pull", "--rebase", "--autostash", "origin", "main"])
 
     def force_pdf_scan(self) -> None:
         ps1 = SCRIPTS_DIR / "run_pdf_library_watch.ps1"
-        self._run_cmd_async(PDF_WATCHER_TITLE, "PDF Library Drive Scan", ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ps1)])
+        self._run_cmd_async(PDF_WATCHER_TITLE, "PDF Book Library Drive Scan", ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ps1)])
 
     def force_run_all_once(self) -> None:
         self.nb.select(2)
-        self.action_var.set("Running ALL watchers once…")
-        stamp = datetime.datetime.now().strftime("%H:%M:%S")
-        self._log_console(f"\n[{stamp}] ⚡ FORCE SYNC ALL WATCHERS (ONE-SHOT SEQUENCE)\n")
+        self.action_var.set("Force scanning ALL 9 watchers…")
+        stamp = _now_12h_time()
+        self._log_console(f"\n[{stamp}] 🔍 FORCE SCAN ALL 9 WATCHERS (ONE-SHOT SEQUENCE)\n")
 
         def work() -> None:
             for cfg in WATCHERS:
@@ -1107,7 +1212,7 @@ class WatcherControlApp:
                 try:
                     res = subprocess.run(
                         cfg["once_cmd"], cwd=str(REPO_ROOT), capture_output=True, text=True,
-                        encoding="utf-8", errors="replace", timeout=90, creationflags=NO_WINDOW,
+                        encoding="utf-8", errors="replace", timeout=120, creationflags=NO_WINDOW,
                     )
                     out = ((res.stdout or "") + (res.stderr or "")).strip()[:800] or "(ok)"
                     code = res.returncode
@@ -1118,7 +1223,23 @@ class WatcherControlApp:
                     msg = f"[ERR] {exc}\n"
                 _append_manual_task_record(cfg["title"], "DONE" if code == 0 else "FAILED", f"Force ALL: {out.splitlines()[-1] if out.splitlines() else 'ok'}")
                 self.root.after(0, lambda m=msg: self._log_console(m))
-            self.root.after(0, lambda: (self.action_var.set("✓ Force Sync ALL complete"), self.refresh_async()))
+            # Also scan PDF library as #9
+            self.root.after(0, lambda: self._log_console(f"--- {PDF_WATCHER_TITLE} ---\n"))
+            ps1 = SCRIPTS_DIR / "run_pdf_library_watch.ps1"
+            try:
+                res = subprocess.run(
+                    ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ps1)],
+                    cwd=str(REPO_ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace",
+                    timeout=180, creationflags=NO_WINDOW,
+                )
+                out = ((res.stdout or "") + (res.stderr or "")).strip()[:800] or "(ok)"
+                code = res.returncode
+            except Exception as exc:
+                out = str(exc)
+                code = -1
+            _append_manual_task_record(PDF_WATCHER_TITLE, "DONE" if code == 0 else "FAILED", f"Force ALL: {out.splitlines()[-1] if out.splitlines() else 'ok'}")
+            self.root.after(0, lambda m=f"{out}\n[exit {code}]\n": self._log_console(m))
+            self.root.after(0, lambda: (self.action_var.set("✓ Force Scan ALL (9) complete"), self.refresh_async()))
 
         threading.Thread(target=work, daemon=True).start()
 
@@ -1140,6 +1261,17 @@ class WatcherControlApp:
 
         threading.Thread(target=work, daemon=True).start()
 
+    def stop_all(self) -> None:
+        self.action_var.set("Stopping all watchers…")
+
+        def work() -> None:
+            cur = query_running_watchers()
+            all_pids = [p for pids in cur.values() for p in pids]
+            stop_pids(all_pids)
+            self.root.after(600, lambda: (self.action_var.set(f"■ Stopped {len(all_pids)} process(es)"), self.refresh_async()))
+
+        threading.Thread(target=work, daemon=True).start()
+
     def toggle_pdf_daemon(self) -> None:
         pids = self.running.get(PDF_WATCHER_SCRIPT, [])
         if pids:
@@ -1154,17 +1286,6 @@ class WatcherControlApp:
                 start_pdf_daemon()
                 self.root.after(700, lambda: (self.action_var.set("▶ Started PDF Library Watcher"), self.refresh_async()))
             threading.Thread(target=work, daemon=True).start()
-
-    def stop_all(self) -> None:
-        self.action_var.set("Stopping all watchers…")
-
-        def work() -> None:
-            cur = query_running_watchers()
-            all_pids = [p for pids in cur.values() for p in pids]
-            stop_pids(all_pids)
-            self.root.after(600, lambda: (self.action_var.set(f"■ Stopped {len(all_pids)} process(es)"), self.refresh_async()))
-
-        threading.Thread(target=work, daemon=True).start()
 
     def toggle_one(self, cfg: dict) -> None:
         script = cfg["script"]
@@ -1203,14 +1324,14 @@ class WatcherControlApp:
             running = query_running_watchers()
             statuses = query_live_statuses()
             git_info = query_git_status()
-            pdf_info = query_pdf_library_summary()
+            pdf_details = query_pdf_library_details()
             events = _read_recent_events(limit=120)
-            audit = query_task_audit(running, git_info, events)
-            self.root.after(0, lambda: self._apply_ui(running, statuses, git_info, pdf_info, events, audit))
+            audit = query_task_audit(running, git_info, events, pdf_details)
+            self.root.after(0, lambda: self._apply_ui(running, statuses, git_info, pdf_details, events, audit))
 
         threading.Thread(target=work, daemon=True).start()
 
-    def _apply_ui(self, running: dict, statuses: dict, git_info: dict, pdf_info: tuple[str, str], events: list[dict], audit: dict) -> None:
+    def _apply_ui(self, running: dict, statuses: dict, git_info: dict, pdf_details: dict, events: list[dict], audit: dict) -> None:
         self.running = running
         self.last_audit = audit
 
@@ -1224,7 +1345,6 @@ class WatcherControlApp:
         else:
             self.run_badge.configure(bg="#FEF3C7", fg="#92400E")
 
-        # Top Tasks Badge
         n_inc = len(audit["incomplete"])
         n_done = len(audit["completed"])
         if n_inc > 0:
@@ -1235,7 +1355,6 @@ class WatcherControlApp:
             self.tasks_badge_var.set(f"✓ 0 Incomplete · {n_done} Done")
             self.tasks_badge.configure(bg="#DCFCE7", fg="#166534")
 
-        # Git badge & Tab 2
         dirty = git_info["dirty"]
         ahead, behind = git_info["ahead"], git_info["behind"]
         if dirty or ahead or behind:
@@ -1260,8 +1379,40 @@ class WatcherControlApp:
         self.git_log_box.insert("1.0", "\n".join(git_info["commits"]) or "(no commits)")
         self.git_log_box.configure(state="disabled")
 
-        # Watcher cards + per-watcher Task Pill
+        # Update Card 1: PDF Book Library Watcher (Diff + Title/Author/Folder table)
         counts = audit["counts"]
+        pdf_pids = running.get(PDF_WATCHER_SCRIPT, [])
+        if pdf_pids:
+            self.pdf_dot.configure(text="●", fg="#059669")
+            self.pdf_state_lbl.configure(text=f"● RUNNING (PID {pdf_pids[0]})", bg="#DCFCE7", fg="#166534")
+            self.pdf_toggle_btn.configure(text="■ Stop", bg="#DC2626", activebackground="#B91C1C")
+        else:
+            self.pdf_dot.configure(text="○", fg="#94A3B8")
+            self.pdf_state_lbl.configure(text="○ STOPPED", bg="#F1F5F9", fg="#64748B")
+            self.pdf_toggle_btn.configure(text="▶ Start", bg="#059669", activebackground="#047857")
+
+        pbg, pbar, pfg = TONE_COLORS.get(pdf_details.get("tone", "ok"), TONE_COLORS["ok"])
+        self.pdf_sb.configure(bg=pbg)
+        self.pdf_accent.configure(bg=pbar)
+        self.pdf_lbl.configure(text=pdf_details["summary"], bg=pbg, fg=pfg)
+
+        recent_books = pdf_details.get("recent_added", [])
+        self.pdf_new_hdr_var.set(f"Latest Newly Added PDF Books ({len(recent_books)} shown — Title · Author · Folder)")
+        for item in self.pdf_books_tree.get_children():
+            self.pdf_books_tree.delete(item)
+        if recent_books:
+            for nb in recent_books:
+                self.pdf_books_tree.insert("", "end", values=(nb.get("title", "—"), nb.get("author", "—"), nb.get("folder") or "/"))
+        else:
+            self.pdf_books_tree.insert("", "end", values=("No newly added books recorded yet", "—", "—"))
+
+        pc = counts.get(PDF_WATCHER_TITLE, {"done": 0, "pending": 0})
+        if pc["pending"] > 0:
+            self.pdf_pill.configure(text=f"⚠ {pc['pending']} pending · ✓ {pc['done']}", bg="#FEF3C7", fg="#92400E")
+        else:
+            self.pdf_pill.configure(text=f"✓ {pc['done']} done", bg="#ECFDF5", fg="#065F46")
+
+        # Update Cards 2–9: All 8 Python Watchers
         for cfg in WATCHERS:
             script = cfg["script"]
             title = cfg["title"]
@@ -1276,13 +1427,13 @@ class WatcherControlApp:
                 w["pill"].configure(text=f"✓ {c_info['done']} done", bg="#ECFDF5", fg="#065F46")
 
             if pids:
-                w["dot"].configure(text="●", fg="#10B981")
-                w["pid"].configure(text=f"PID {pids[0]}", bg="#DCFCE7", fg="#166534")
-                w["toggle"].configure(text="■ Stop", bg="#EF4444", activebackground="#DC2626")
+                w["dot"].configure(text="●", fg="#059669")
+                w["state"].configure(text=f"● RUNNING (PID {pids[0]})", bg="#DCFCE7", fg="#166534")
+                w["toggle"].configure(text="■ Stop", bg="#DC2626", activebackground="#B91C1C")
             else:
                 w["dot"].configure(text="○", fg="#94A3B8")
-                w["pid"].configure(text="STOPPED", bg="#F1F5F9", fg="#64748B")
-                w["toggle"].configure(text="▶ Start", bg="#10B981", activebackground="#059669")
+                w["state"].configure(text="○ STOPPED", bg="#F1F5F9", fg="#64748B")
+                w["toggle"].configure(text="▶ Start", bg="#059669", activebackground="#047857")
                 if tone == "ok":
                     tone = "idle"
                     text = f"[STOPPED]  Last: {text}"
@@ -1291,31 +1442,8 @@ class WatcherControlApp:
             w["accent"].configure(bg=bar_col)
             w["sb_lbl"].configure(text=text, bg=bg, fg=fg)
 
-        # PDF card + daemon status + pill
-        ptxt, ptone = pdf_info
-        pdf_pids = running.get(PDF_WATCHER_SCRIPT, [])
-        if pdf_pids:
-            self.pdf_dot.configure(text="●", fg="#10B981")
-            self.pdf_pid.configure(text=f"PID {pdf_pids[0]}", bg="#DCFCE7", fg="#166534")
-            self.pdf_toggle_btn.configure(text="■ Stop", bg="#EF4444", activebackground="#DC2626")
-        else:
-            self.pdf_dot.configure(text="○", fg="#94A3B8")
-            self.pdf_pid.configure(text="STOPPED", bg="#F1F5F9", fg="#64748B")
-            self.pdf_toggle_btn.configure(text="▶ Start", bg="#10B981", activebackground="#059669")
-        pbg, pbar, pfg = TONE_COLORS.get(ptone, TONE_COLORS["ok"])
-        self.pdf_sb.configure(bg=pbg)
-        self.pdf_accent.configure(bg=pbar)
-        self.pdf_lbl.configure(text=ptxt, bg=pbg, fg=pfg)
-        pc = counts.get(PDF_WATCHER_TITLE, {"done": 0, "pending": 0})
-        if pc["pending"] > 0:
-            self.pdf_pill.configure(text=f"⚠ {pc['pending']} pending · ✓ {pc['done']}", bg="#FEF3C7", fg="#92400E")
-        else:
-            self.pdf_pill.configure(text=f"✓ {pc['done']} done", bg="#ECFDF5", fg="#065F46")
-
-        # Tab 1: Task Tables
         self._render_task_tables()
 
-        # Tab 4: Live Feed
         self.feed_box.configure(state="normal")
         self.feed_box.delete("1.0", "end")
         if events:
@@ -1324,7 +1452,7 @@ class WatcherControlApp:
             self.feed_box.insert("1.0", "(No events recorded in .agents_live/events.jsonl yet)")
         self.feed_box.configure(state="disabled")
 
-        self.clock_var.set(f"Last refresh: {datetime.datetime.now().strftime('%H:%M:%S')}")
+        self.clock_var.set(f"Last refresh: {_now_12h_time()}")
         self._busy = False
 
     def _poll_loop(self) -> None:
