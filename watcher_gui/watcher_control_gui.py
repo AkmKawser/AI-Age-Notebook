@@ -1297,6 +1297,36 @@ class WatcherControlApp:
         )
         _, self.pdf_books_tree = self._make_scrollable_tree(pdf_card, pdf_cols, height=7)
 
+        # ── PANEL 1B (STACKED RIGHT BELOW PDF BOOK LIBRARY WATCHER): Book → Note Content Updates Pending ──
+        bn_card = tk.Frame(self.cards_frame, bg="#FFFFFF", padx=12, pady=10, highlightbackground="#7C3AED", highlightthickness=2)
+        bn_card.pack(fill="x", pady=(0, 8))
+
+        bn_hdr = tk.Frame(bn_card, bg="#EDE9FE", padx=10, pady=6, highlightbackground="#C4B5FD", highlightthickness=1)
+        bn_hdr.pack(fill="x")
+        self.bn_hdr_var = tk.StringVar(value="📚 Book → Note Content Updates Pending (0)")
+        tk.Label(bn_hdr, textvariable=self.bn_hdr_var, font=("Segoe UI", 10, "bold"), fg="#5B21B6", bg="#EDE9FE").pack(side="left")
+        self._btn(bn_hdr, "🤖 Send Book(s) to Agent", "#6D28D9", self.send_missing_book_to_agent, px=9, py=3, font_sz=8).pack(side="right")
+
+        bn_desc = tk.Label(
+            bn_card,
+            text="PDF books already in Source Links whose content has NOT yet been integrated into their related written notes (_NoteSourcesDB). Select a row or click Send to update via AI.",
+            font=("Segoe UI", 8), fg="#4C1D95", bg="#FFFFFF", anchor="w", justify="left",
+        )
+        bn_desc.pack(fill="x", pady=(4, 4))
+        bn_card.bind("<Configure>", lambda e, l=bn_desc: l.configure(wraplength=max(260, e.width - 36)))
+
+        bn_cols = (
+            ("ord", "#", 28, False, "center"),
+            ("missing", "Missing In", 90, False, "center"),
+            ("title", "Book Title", 215, True, "w"),
+            ("author", "Author", 140, True, "w"),
+            ("category", "Category", 130, False, "w"),
+            ("drive_at", "Added to Drive (12h)", 142, False, "w"),
+        )
+        _, self.bn_tree = self._make_scrollable_tree(bn_card, bn_cols, height=6)
+        self.bn_tree.tag_configure("missing", background="#FFFBEB", foreground="#92400E")
+        self.bn_tree.tag_configure("clean", background="#ECFDF5", foreground="#065F46")
+
         # ── CARDS 2–9: Unified 2-Row Header + Wrapped Bar + Detail Table (Zero Clipped Buttons!) ──
         self.row_widgets: dict[str, dict] = {}
         for w in WATCHERS:
@@ -1390,11 +1420,9 @@ class WatcherControlApp:
         vsplit = tk.Frame(t_tasks, bg="#FFFFFF")
         vsplit.pack(fill="both", expand=True)
         vsplit.grid_columnconfigure(0, weight=1)
-        vsplit.grid_rowconfigure(0, weight=32, uniform="taskpane")
+        vsplit.grid_rowconfigure(0, weight=44, uniform="taskpane")
         vsplit.grid_rowconfigure(1, weight=0, minsize=6)
-        vsplit.grid_rowconfigure(2, weight=34, uniform="taskpane")
-        vsplit.grid_rowconfigure(3, weight=0, minsize=6)
-        vsplit.grid_rowconfigure(4, weight=34, uniform="taskpane")
+        vsplit.grid_rowconfigure(2, weight=56, uniform="taskpane")
 
         # BOX 1: Operational Watcher / System Fixes (NO book-to-note items mixed in!)
         inc_frame = tk.Frame(vsplit, bg="#FFFFFF")
@@ -1433,46 +1461,9 @@ class WatcherControlApp:
         inc_hsb.grid(row=1, column=0, sticky="ew")
         self._bind_tree_copy_menu(self.inc_tree, is_incomplete=True)
 
-        # BOX 2 (SEPARATE): Book Content -> Written Notes Pending Updates
-        bn_frame = tk.Frame(vsplit, bg="#FFFFFF")
-        bn_frame.grid(row=2, column=0, sticky="nsew")
-        bn_frame.pack_propagate(False)
-        bn_hdr = tk.Frame(bn_frame, bg="#EDE9FE", padx=8, pady=4, highlightbackground="#C4B5FD", highlightthickness=1)
-        bn_hdr.pack(fill="x")
-        self.bn_hdr_var = tk.StringVar(value="📚 Book → Note Content Updates Pending (0)")
-        tk.Label(bn_hdr, textvariable=self.bn_hdr_var, font=("Segoe UI", 9, "bold"), fg="#5B21B6", bg="#EDE9FE").pack(side="left")
-        self._btn(bn_hdr, "🤖 Send Book(s) to Agent", "#6D28D9", self.send_missing_book_to_agent, px=7, py=2, font_sz=8).pack(side="right")
-
-        bn_wrap = tk.Frame(bn_frame, bg="#FFFFFF")
-        bn_wrap.pack(fill="both", expand=True, pady=(3, 0))
-        bn_wrap.grid_columnconfigure(0, weight=1)
-        bn_wrap.grid_rowconfigure(0, weight=1)
-        self.bn_tree = ttk.Treeview(bn_wrap, columns=("ord", "missing", "title", "author", "category", "drive_at"), show="headings", selectmode="browse")
-        self.bn_tree.heading("ord", text="#")
-        self.bn_tree.heading("missing", text="Missing In")
-        self.bn_tree.heading("title", text="Book Title")
-        self.bn_tree.heading("author", text="Author")
-        self.bn_tree.heading("category", text="Category")
-        self.bn_tree.heading("drive_at", text="Added to Drive (12h)")
-        self.bn_tree.column("ord", width=28, minwidth=24, stretch=False, anchor="center")
-        self.bn_tree.column("missing", width=86, minwidth=72, stretch=False, anchor="center")
-        self.bn_tree.column("title", width=185, minwidth=115, stretch=True)
-        self.bn_tree.column("author", width=115, minwidth=85, stretch=True)
-        self.bn_tree.column("category", width=110, minwidth=80, stretch=False)
-        self.bn_tree.column("drive_at", width=132, minwidth=112, stretch=False)
-        self.bn_tree.tag_configure("missing", background="#FFFBEB", foreground="#92400E")
-        self.bn_tree.tag_configure("clean", background="#ECFDF5", foreground="#065F46")
-        bn_vsb = ttk.Scrollbar(bn_wrap, orient="vertical", command=self.bn_tree.yview)
-        bn_hsb = ttk.Scrollbar(bn_wrap, orient="horizontal", command=self.bn_tree.xview)
-        self.bn_tree.configure(yscrollcommand=bn_vsb.set, xscrollcommand=bn_hsb.set)
-        self.bn_tree.grid(row=0, column=0, sticky="nsew")
-        bn_vsb.grid(row=0, column=1, sticky="ns")
-        bn_hsb.grid(row=1, column=0, sticky="ew")
-        self._bind_tree_copy_menu(self.bn_tree)
-
-        # BOX 3: Completed Previous Tasks
+        # BOX 2: Completed Previous Tasks
         done_frame = tk.Frame(vsplit, bg="#FFFFFF")
-        done_frame.grid(row=4, column=0, sticky="nsew")
+        done_frame.grid(row=2, column=0, sticky="nsew")
         done_frame.pack_propagate(False)
         done_hdr = tk.Frame(done_frame, bg="#ECFDF5", padx=8, pady=5, highlightbackground="#A7F3D0", highlightthickness=1)
         done_hdr.pack(fill="x", pady=(3, 0))
