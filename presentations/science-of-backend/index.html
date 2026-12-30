@@ -1413,6 +1413,19 @@ function viewHome() {
         <div class="found-card build clickable" onclick="info('f_build')"><b>B. Delivery &amp; Change Safety (BUILD)</b><span>CI/CD · Canary · Expand–Migrate–Contract · IaC</span></div>
         <div class="found-card prod clickable" onclick="info('f_prod')"><b>C. Domain-Specific Engines (PRODUCT)</b><span>Search (BM25) · Feeds · Maps (Geohash) · Ledger</span></div>
       </div>
+      <div style="margin-top:6px;background:#fffbeb;border:1.3px solid #f59e0b;border-radius:7px;padding:4px 9px;flex-shrink:0;">
+        <div style="font-size:clamp(7.5px,0.62vw,9.4px);font-weight:800;color:#92400e;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:3px;">How Each Comm. Pattern Scales (Switching Patterns Is Itself a Scaling Tool!):</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:3px 8px;font-size:clamp(7.2px,0.58vw,9px);line-height:1.22;color:#1c1917;">
+          <div class="clickable" onclick="selectedPat=1;storyStep=6;go('story')"><b>1. Req–Res:</b> LB + App ×N + Redis</div>
+          <div class="clickable" onclick="selectedPat=2;storyStep=6;go('story')"><b>2. Polling:</b> ETag/304 → SSE/WS</div>
+          <div class="clickable" onclick="selectedPat=3;storyStep=6;go('story')"><b>3. SSE:</b> epoll + Redis Pub/Sub</div>
+          <div class="clickable" onclick="selectedPat=4;storyStep=6;go('story')"><b>4. WS:</b> Sticky LB + Redis bus (hard!)</div>
+          <div class="clickable" onclick="selectedPat=5;storyStep=6;go('story')"><b>5. Webhooks:</b> Fast 200 → Q + Key</div>
+          <div class="clickable" onclick="selectedPat=6;storyStep=6;go('story')"><b>6. Queue:</b> Autoscale Workers</div>
+          <div class="clickable" onclick="selectedPat=7;storyStep=6;go('story')"><b>7. Kafka:</b> Partitions + Groups</div>
+          <div class="clickable" onclick="selectedPat=8;storyStep=6;go('story')"><b>8. Batch:</b> Isolated cluster + S3</div>
+        </div>
+      </div>
     </div>`;
 }
 
