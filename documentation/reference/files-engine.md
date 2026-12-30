@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1639 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1642 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -241,6 +241,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `render_cartoon_movie.py` | Rule 152 Reusable Cartoon Movie Engine (Tier 3 Playwright Layered Vector Scenes, 2560x1440). | Run to turn drawings into images |
 | `route_books.py` | engine/scripts/route_books.py Scans AI-Age-Notebook/Ingestion/Random/ for newly uploaded files, lists valid topics/**/Data_Ingestion/&lt;Channel> targets for HITL selection, and routes the chosen file into its target Dat | Run or imported by the note tools |
 | `rules_checklist.py` | One entry for EVERY rule in rules/universal_rules.md, plus the deep content checks of a Concept note. | Run or imported by the note tools |
+| `run_pdf_library_watch.ps1` | Live Google Drive PDF Library Watcher runner (uses bare PowerShell gdrive credentials). | Run in PowerShell |
 | `scaffold_engine.py` | scripts/scaffold_engine.py Automated Query Subfolder Creator & Real-Time Directory Watcher | Run or imported by the note tools |
 | `search_sources.py` | Find the passages of your courses and books that best answer a question. | Run to find something in saved source text |
 | `start_watchers.ps1` | Start the repository watchers silently in the background (safe to re-run; single-instance locked) | Run in PowerShell |
@@ -1362,6 +1363,8 @@ The Networking series: note text, learning lists and builders.
 | File | Purpose | Use case |
 |---|---|---|
 | `note_standards_ledger.json` | Data or settings: Note standards ledger | Read by the script of the same area |
+| `pdf_library_snapshot.json` | Data or settings: Pdf library snapshot | Read by the script of the same area |
+| `pdf_library_status.md` | Note: Pdf library status | Read for this topic |
 | `pdf_library_watch_config.json` | Data or settings: Pdf library watch config | Read by the script of the same area |
 | `sheet_autosync_log.md` | Note: Sheet autosync log | Read for this topic |
 | `sheet_drive_sync_alerts.md` | Note: Sheet drive sync alerts | Read for this topic |
