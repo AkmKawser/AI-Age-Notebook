@@ -685,23 +685,43 @@ const LAYERS = [
   { id: "l7", num: "L7", name: "Application Layer", cls: "l7", color: "#1d4ed8",
     role: "Defines message meaning, endpoints, headers, offsets, job schedules, and HMAC signatures.",
     protos: "HTTP/1.1–3 · gRPC · WS · Kafka · MQTT · AMQP · RESP · SQL · DNS · HMAC header",
-    where: "Inside the wire stack — defines the rules of all 8 patterns.",
-    shared: false },
+    where: "Top of the wire stack — where your app code & protocols speak.",
+    shared: false,
+    cards: [
+      ["Core Job (What L7 Does)", "Defines the actual meaning & grammar of the conversation: URLs (/v1/orders), methods (GET/POST), status codes (200/404/429), headers, Kafka topics, and SQL queries."],
+      ["Unit & Who Reads It", "Unit: Application Data / Message. Read by your App Server, Browser, API Gateway, and L7 Load Balancers (which can route by URL path or header)."],
+      ["System Design Impact", "API design, Contract/Schema validation, HMAC webhook signatures, rate limiting, caching headers (ETag/Cache-Control), and Kafka offsets all live right here."]
+    ] },
   { id: "l6", num: "L6", name: "Presentation Layer", cls: "l6", color: "#6d28d9",
     role: "Transforms wire bytes via encryption (TLS 1.3), compression (gzip/Brotli), and serialization (JSON/Protobuf/Avro).",
     protos: "TLS 1.3 · JSON · Protobuf · Avro · Arrow · gzip/Brotli",
-    where: "Inside the wire stack — secures & encodes every pattern's payload.",
-    shared: false },
+    where: "Translates, compresses & encrypts data before L5/L4 sends it.",
+    shared: false,
+    cards: [
+      ["Core Job (What L6 Does)", "Makes sure both sides read the exact same format safely: encrypts bytes (TLS 1.3), shrinks size (gzip/Brotli), and encodes objects into bytes (JSON, Protobuf, Avro)."],
+      ["Unit & Who Reads It", "Unit: Formatted / Encrypted Bytes. Handled by TLS libraries (OpenSSL/BoringSSL) and serializers before hitting the network socket."],
+      ["System Design Impact", "JSON is human-readable; Protobuf/Avro are compact & faster for high-QPS internal services. TLS 1.3 prevents ISPs & attackers from reading payloads."]
+    ] },
   { id: "l5", num: "L5", name: "Session Layer", cls: "l5", color: "#0284c7",
     role: "Manages logical conversation lifetime: Keep-Alive reuse, sticky stateful pipes, and pooled connections.",
     protos: "HTTP Keep-Alive · WS/SSE socket state · AMQP channels",
-    where: "Often implemented inside L7/L4 libraries — controls connection lifespan.",
-    shared: false },
+    where: "Controls how long a logical conversation stays open.",
+    shared: false,
+    cards: [
+      ["Core Job (What L5 Does)", "Opens, keeps alive, coordinates, and cleanly closes logical conversations — avoiding the cost of rebuilding a brand-new connection on every single message."],
+      ["Unit & Reality in Modern Stacks", "Usually merged into L7/L4 libraries today (e.g., HTTP Keep-Alive connection pools, AMQP channels, stateful WebSocket sessions)."],
+      ["System Design Impact", "Stateful sessions pin users to one server (hard to scale). Modern backends keep servers stateless and store session tokens in JWT or Redis."]
+    ] },
   { id: "l4", num: "L4", name: "Transport Layer", cls: "l4", color: "#0f766e",
     role: "Handles ports (:443, :5432, :6379, :9092), reliability, ordering, congestion control, and OS socket handoff.",
     protos: "TCP · UDP · QUIC (HTTP/3) · Ports",
     where: "EXACT boundary where packets leave OSI and enter Server Execution (OS socket)!",
-    shared: false },
+    shared: false,
+    cards: [
+      ["Core Job (What L4 Does)", "Uses port numbers (:443, :5432, :6379) to deliver bytes to the right process. TCP guarantees order & retries lost packets; UDP sends fast without waiting; QUIC combines speed + reliability."],
+      ["Unit & Who Reads It", "Unit: Segment (TCP) / Datagram (UDP). Managed directly by the OS Kernel network stack and ultra-fast L4 Load Balancers."],
+      ["System Design Impact", "L4 LBs route millions of packets/sec without decrypting TLS. At the server door (:443), L4 hands the OS socket straight to Backend Execution Patterns (0.1–0.12)!"]
+    ] },
   { id: "l3", num: "L3", name: "Network Layer", cls: "bedrock", color: "#475569",
     role: "Routes packets across separate networks worldwide using IP addresses. Blind to URLs, JSON, or pattern names.",
     protos: "IPv4 · IPv6 · ICMP · BGP",
@@ -1560,30 +1580,15 @@ function viewOSI() {
 
 function viewLayerDetail(id) {
   const l = LAYERS.find(x => x.id === id) || LAYERS[0];
-  const body = l.shared ? `
+  const body = `
     <div class="bedrock-cards">
-      ${l.cards.map(([t, p]) => `<div class="bedrock-card"><h4>${t}</h4><p>${p}</p></div>`).join("")}
+      ${l.cards.map(([t, p]) => `<div class="bedrock-card" style="border-top-color:${l.color};background:#fff;"><h4>${t}</h4><p>${p}</p></div>`).join("")}
     </div>
-    <div class="wire-bar">
+    <div class="wire-bar" style="flex-wrap:wrap;">
       <span><b>Real Protocols at ${l.num}:</b> ${l.protos}</span>
-      <span class="badge" style="background:#475569;">SAME FOR ALL 8</span>
-    </div>` : `
-    <div class="layer-grid">
-      ${PATTERNS.map(p => `
-        <div class="layer-cell clickable" style="border-top-color:${l.color};" onclick="openPattern(${p.n})">
-          <div style="width:100%;">
-            <div style="font-size:8.6px;font-weight:800;color:${l.color};text-transform:uppercase;letter-spacing:0.4px;">Pattern ${p.n} · Click Deep Dive ↗</div>
-            <h5>${p.name}</h5>
-          </div>
-          <div class="pat-icon-box" style="color:${l.color};background:${l.id==='l4'?'#ecfdf5':l.id==='l6'?'#f5f3ff':l.id==='l5'?'#f0f9ff':'#eff6ff'};border-color:${l.color}33;">
-            ${PAT_ICONS[p.n]}
-          </div>
-          <p>${p.osi[l.id]}</p>
-        </div>`).join("")}
-    </div>
-    <div class="wire-bar">
-      <span><b>${l.num} Owns:</b> ${l.protos}</span>
-      <span class="badge" style="background:${l.color};">${l.num} ACROSS ALL 8</span>
+      <div style="display:flex;gap:6px;align-items:center;">
+        ${!l.shared ? `<span class="badge clickable" style="background:${l.color};" onclick="go('patterns')">Compare Across 8 Patterns →</span>` : `<span class="badge" style="background:#475569;">SAME FOR ALL 8</span>`}
+      </div>
     </div>
     ${l.id === "l4" ? `
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fffbeb;border:1.5px solid #f59e0b;border-radius:8px;padding:7px 12px;font-size:clamp(8.5px,0.72vw,11px);">
