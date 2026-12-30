@@ -284,3 +284,8 @@ share link in the table. There is no separate source file, list or folder.
 ## Rule 164 — Mandatory HITL Rule-Scope Gate (All Projects, added 2026-12-30)
 
 - Before saving **any new rule**, **ask the user first** where it belongs (never guess): **(1) Universal (`rules/universal_rules.md`)**, **(2) Coding (`rules/rules-coding.md`)**, **(3) Development / System Design (`rules/rules-system_design.md`)**, **(4) Artificial Intelligence (`rules/rules-artificial_intelligence.md`)**, plus **any future project** found in `engine/subjects/*.json`. Wait for the answer before editing any rule file.
+
+## Rule 166 — `Science of Backend` HTML Deck = Official Standard for Every Slide (All Projects, added 2026-12-30)
+
+- **`presentations/science-of-backend/index.html`** (`1BE82jAas1C9-sbI91GLRo8H2y5XE0Cno`) is the **official Gold Standard** for **every** slide deck across all projects.
+- Every deck MUST synthesize the **entire** paired Google Doc into an **out-of-the-box, intuitive, step-by-step animated visual summary** (animated `<animateMotion>` SVG master map, clickable deep-dives, interactive simulator/walkthrough, decision gate / progression builder, searchable explorer, guided `← PREV / NEXT →` nav, pure inline HTML/CSS/JS/SVG, exact `1406×791` fit, `0` console errors).

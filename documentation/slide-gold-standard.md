@@ -1,8 +1,10 @@
 # Slide Gold Standard — Interactive HTML Decks (Legacy Google Slides Reference)
 
 > [!IMPORTANT]
-> **SUPERSEDED BY RULE 159 (added 2026-12-30):** All **new** topic presentations across **`1. Coding`**, **`2. Development`**, and **`3. Artificial Intelligence`** MUST be built as **standalone, self-contained interactive HTML files** (`presentations/<topic-slug>/index.html`), uploaded into the note's `Slides - <Note Name>` Google Drive folder, and linked in Master Sheet Column `D` (`https://drive.google.com/file/d/<FILE_ID>/view`). Reference implementation: `presentations/science-of-backend/index.html` (`1BE82jAas1C9-sbI91GLRo8H2y5XE0Cno`).  
-> Existing Google Slides decks remain safely preserved in Drive for reference (never auto-deleted per Rules 135/136). The legacy specification below applies only when inspecting or updating older Google Slides decks.
+> **SUPERSEDED BY RULE 159 & RULE 166 (added 2026-12-30):** **Every** new topic deck across **`1. Coding`**, **`2. Development`**, and **`3. Artificial Intelligence`** MUST follow the **Gold Standard Benchmark: [`presentations/science-of-backend/index.html`](../presentations/science-of-backend/index.html)** (`1BE82jAas1C9-sbI91GLRo8H2y5XE0Cno`).  
+> - **Out-of-the-box animated synthesis** (NOT static bullet slides!): transform the **entire** paired Google Doc into an **intuitive, step-by-step, animated visual summary** showing how every concept connects end-to-end.  
+> - **Required interactive elements:** animated pure-SVG master map (`<animateMotion>` pulses), clickable layers/cards/modals, interactive step-by-step simulator or walkthrough, decision gate / problem→solution builder, searchable/filterable taxonomy or source explorer, guided bottom nav (`← PREV` · numbered dots · `SLIDE X / N` · glowing `NEXT →`), zero external CDN, zero `<img>` blur, exact `1406×791` fit, and `0` console errors.  
+> - Upload to the note's `Slides - <Note Name>` Google Drive folder and link in Master Sheet Column `D` (`https://drive.google.com/file/d/<FILE_ID>/view`). Existing Google Slides decks remain safely preserved in Drive (Rules 135/136).
 
 > **Status (Legacy):** Reference only for existing Google Slides decks.  
 > **Replaces:** Old per-section slide decks (9 separate decks per note).  
