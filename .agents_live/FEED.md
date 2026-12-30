@@ -1,5 +1,37 @@
 # Live agent activity (newest first, information only)
 
+- 11:34 [agent not identified] changed: .agents_live/events.jsonl
+- 11:34 [agent not identified] changed: .agents_live/FEED.md
+- 11:33 [agent not identified] changed: .agents_live/events.jsonl
+- 11:33 [agent not identified] changed: .agents_live/FEED.md
+- 11:33 [agent not identified] changed: .agents_live/events.jsonl
+- 11:33 [agent not identified] changed: .agents_live/FEED.md
+- 11:33 [agent not identified] changed: engine/scripts_catalog.csv
+- 11:33 [agent not identified] changed: engine/SCRIPTS_CATALOG.md
+- 11:33 [agent not identified] changed: architecture/architecture image/script_categories.png
+- 11:33 [agent not identified] changed: .agents_live/events.jsonl
+- 11:33 [agent not identified] changed: .agents_live/architecture_state.json
+- 11:33 [agent not identified] changed: .agents_live/FEED.md
+- 11:33 [architecture-watcher] note: redrew script_categories; check that README.md and architecture/ still describe them
+- 11:33 [architecture-watcher] note: added to the script catalog, check category and purpose: engine/scripts/watch_pdf_library.py
+- 11:33 [agent not identified] changed: .agents_live/events.jsonl
+- 11:33 [agent not identified] changed: .agents_live/FEED.md
+- 11:33 [agent not identified] changed: .agents_live/events.jsonl
+- 11:33 [agent not identified] changed: .agents_live/FEED.md
+- 11:33 [agent not identified] changed: .agents_live/events.jsonl
+- 11:33 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
+- 11:33 [agent not identified] changed: .agents_live/FEED.md
+- 11:33 [antigravity] cloud write: gsheets mutate
+- 11:33 [agent not identified] changed: .agents_live/events.jsonl
+- 11:33 [agent not identified] changed: .agents_live/FEED.md
+- 11:33 [agent not identified] changed: engine/state/sheet_standards_changelog_raw.json
+- 11:33 [agent not identified] changed: engine/state/note_standards_ledger.json
+- 11:33 [agent not identified] changed: documentation/standards-sync-status.md
+- 11:33 [agent not identified] changed: .agents_live/events.jsonl
+- 11:33 [agent not identified] changed: .agents_live/FEED.md
+- 11:33 [agent not identified] changed: .agents_live/events.jsonl
+- 11:33 [agent not identified] changed: .agents_live/FEED.md
+- 11:33 [agent not identified] commit: 127c917f Update project engine and documentation
 - 11:33 [agent not identified] changed: .agents_live/events.jsonl
 - 11:33 [agent not identified] changed: .agents_live/FEED.md
 - 11:33 [agent not identified] changed: .agents_live/events.jsonl
@@ -8,35 +40,3 @@
 - 11:32 [agent not identified] changed: .agents_live/events.jsonl
 - 11:32 [agent not identified] changed: .agents_live/FEED.md
 - 11:32 [agent not identified] changed: .agents_live/events.jsonl
-- 11:32 [agent not identified] changed: .agents_live/FEED.md
-- 11:32 [agent not identified] changed: .agents_live/events.jsonl
-- 11:32 [agent not identified] changed: .agents_live/FEED.md
-- 11:32 [agent not identified] commit: 01163da7 Update project engine and documentation
-- 11:32 [agent not identified] changed: .agents_live/events.jsonl
-- 11:32 [agent not identified] changed: .agents_live/FEED.md
-- 11:32 [agent not identified] changed: .agents_live/events.jsonl
-- 11:32 [agent not identified] changed: .agents_live/FEED.md
-- 11:32 [agent not identified] changed: .agents_live/events.jsonl
-- 11:32 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
-- 11:32 [agent not identified] changed: .agents_live/FEED.md
-- 11:32 [agent not identified] changed: documentation/reference/files-engine.md
-- 11:32 [agent not identified] changed: documentation/reference/INDEX.md
-- 11:32 [agent not identified] changed: .agents_live/events.jsonl
-- 11:32 [agent not identified] changed: .agents_live/FEED.md
-- 11:32 [agent not identified] changed: engine/state/sheet_standards_changelog_raw.json
-- 11:32 [agent not identified] changed: engine/state/note_standards_ledger.json
-- 11:32 [agent not identified] changed: documentation/standards-sync-status.md
-- 11:32 [agent not identified] changed: .agents_live/events.jsonl
-- 11:32 [agent not identified] changed: .agents_live/FEED.md
-- 11:32 [architecture-watcher] note: please update: the script catalog does not list engine/scripts/run_pdf_library_watch.ps1
-- 11:32 [agent not identified] commit: aaad5817 Update project engine and documentation
-- 11:32 [agent not identified] changed: .agents_live/events.jsonl
-- 11:32 [agent not identified] changed: .agents_live/FEED.md
-- 11:31 [agent not identified] changed: .agents_live/events.jsonl
-- 11:31 [agent not identified] changed: .agents_live/FEED.md
-- 11:31 [agent not identified] changed: .agents_live/events.jsonl
-- 11:31 [agent not identified] changed: .agents_live/FEED.md
-- 11:31 [agent not identified] changed: engine/state/pdf_library_status.md
-- 11:31 [agent not identified] changed: engine/state/pdf_library_snapshot.json
-- 11:31 [agent not identified] changed: engine/scripts/run_pdf_library_watch.ps1
-- 11:31 [agent not identified] changed: .agents_live/events.jsonl

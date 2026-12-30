@@ -625,3 +625,4 @@ engine/scripts/render_cartoon_movie.py,Shared,new,,383,"Rule 152 Reusable Cartoo
 engine/scripts/build_standards_changelog.py,Note creation,new,,372,"Builds the colorful, auto-synced 'Standards Changelog' tab payloads for the Master Google Sheet."
 engine/scripts/watch_diagrams.py,Watchers,new,,105,Unified Diagram Watcher — merges watch_diagram_store.py and watch_diagram_overlap.py into one daemon.
 engine/scripts/watch_sheet_standards.py,Watchers,new,,81,Unified Sheet & Standards Watcher — merges watch_standards_sync.py and watch_sheet_drive_sync.py into one daemon.
+engine/scripts/watch_pdf_library.py,Watchers,new,,318,"Track PDF books inside shared Google Drive folders (added, renamed, moved, modified, deleted)."

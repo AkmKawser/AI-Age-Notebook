@@ -2931,3 +2931,35 @@
 {"t": 1798608780.1229107, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
 {"t": 1798608785.2507694, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
 {"t": 1798608785.2510653, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798608790.4617004, "kind": "commit", "what": "127c917f Update project engine and documentation", "agent": "", "session": ""}
+{"t": 1798608795.539105, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798608795.5395503, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798608800.659523, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798608800.6598198, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798608800.6600432, "kind": "changed", "what": "documentation/standards-sync-status.md", "agent": "", "session": ""}
+{"t": 1798608800.6602547, "kind": "changed", "what": "engine/state/note_standards_ledger.json", "agent": "", "session": ""}
+{"t": 1798608800.660447, "kind": "changed", "what": "engine/state/sheet_standards_changelog_raw.json", "agent": "", "session": ""}
+{"t": 1798608805.778941, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798608805.7792366, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798608809.652337, "kind": "cloud write", "what": "gsheets mutate", "agent": "antigravity", "session": "c5fa64a7-e4d"}
+{"t": 1798608810.9238958, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798608810.9242642, "kind": "changed", "what": ".agents_live/cursor-antigravity-c5fa64a7-e4d.json", "agent": "", "session": ""}
+{"t": 1798608810.924615, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798608816.04879, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798608816.0492642, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798608821.162783, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798608821.1631515, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798608822.2593756, "kind": "note", "what": "added to the script catalog, check category and purpose: engine/scripts/watch_pdf_library.py", "agent": "architecture-watcher", "session": "cli"}
+{"t": 1798608824.6443298, "kind": "note", "what": "redrew script_categories; check that README.md and architecture/ still describe them", "agent": "architecture-watcher", "session": "cli"}
+{"t": 1798608826.2850437, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798608826.2854507, "kind": "changed", "what": ".agents_live/architecture_state.json", "agent": "", "session": ""}
+{"t": 1798608826.2858038, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798608826.2861338, "kind": "changed", "what": "architecture/architecture image/script_categories.png", "agent": "", "session": ""}
+{"t": 1798608826.2864194, "kind": "changed", "what": "engine/SCRIPTS_CATALOG.md", "agent": "", "session": ""}
+{"t": 1798608826.2867062, "kind": "changed", "what": "engine/scripts_catalog.csv", "agent": "", "session": ""}
+{"t": 1798608831.4314616, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798608831.431835, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798608836.5389132, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798608836.5393348, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798608841.651172, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798608841.6514554, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
