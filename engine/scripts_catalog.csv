@@ -630,3 +630,4 @@ engine/scripts/run_pdf_library_watch.ps1,Shared,new,,53,No description yet.
 engine/scripts/sync_book_note_coverage.py,Shared,new,,222,Cross-check tracked PDF books against written notes in Master Sheet (_NoteSourcesDB + 1. Outline + Source Links).
 engine/scripts/run_html_deck_sync.ps1,Shared,new,,77,No description yet.
 engine/scripts/watch_html_deck_sync.py,Watchers,new,,240,"Track Google Doc <-> Interactive HTML Deck parity, Drive sync, and Rule 159.4 top previews."
+engine/scripts/backup_watcher_to_drive.ps1,Shared,new,,95,No description yet.
