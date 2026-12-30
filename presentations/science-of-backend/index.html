@@ -1039,19 +1039,19 @@ function viewPillars() {
             <div class="pk" style="color:#1d4ed8;">Pillar 1 · Data in Transit</div>
             <h4>MOVE</h4>
             <p>Carries bytes across networks, wires &amp; sockets — DNS, HTTP/gRPC/WS, Kafka/SQS, and OSI L7–L1.</p>
-            <small>8 Comm. Patterns · Protocols · CDN · Queue</small>
+            <small>8 Patterns · HTTP/gRPC/WS · Kafka · DNS · CDN</small>
           </div>
           <div class="pil-card decide" onclick="info('p_decide')">
             <div class="pk" style="color:#b45309;">Pillar 2 · Rules on Data</div>
             <h4>DECIDE</h4>
             <p>Judges, validates &amp; protects data: AuthN (401), AuthZ (403), HMAC, rate limits (429), idempotency.</p>
-            <small>API GW / WAF · JWT · Rate Limit · Rules</small>
+            <small>API GW / WAF · JWT · OAuth2 · Rate Limit</small>
           </div>
           <div class="pil-card rest" onclick="info('p_rest')">
             <div class="pk" style="color:#0f766e;">Pillar 3 · Data at Rest</div>
             <h4>REST</h4>
             <p>Holds data safely: fast volatile <b>RAM</b> (Redis ~0.2 ms) or durable <b>SSD</b> (Postgres, S3, Replicas).</p>
-            <small>Redis · B-Tree/LSM · S3 · Replicas/Shards</small>
+            <small>Redis · Postgres · Cassandra · S3 · Shards</small>
           </div>
         </div>
       </div>
@@ -1073,21 +1073,28 @@ function viewPillars() {
             <div class="pk" style="color:#6d28d9;">Pillar 4 · Design &amp; Ship</div>
             <h4>BUILD</h4>
             <p>Requirements, Contracts/Schemas, code, tests, CI/CD, Canary deploys &amp; safe DB migrations.</p>
-            <small>Contracts · OpenAPI · CI/CD · Migrations</small>
+            <small>OpenAPI · Protobuf · Avro · CI/CD · Tests</small>
           </div>
           <div class="pil-card run" onclick="info('p_run')">
             <div class="pk" style="color:#0284c7;">Pillar 5 · Host &amp; Execute</div>
             <h4>RUN</h4>
             <p>Linux OS kernel, sockets, threads, event loops (epoll), Load Balancers, Containers &amp; K8s.</p>
-            <small>OS Kernel · Threads · LB · App ×N · K8s</small>
+            <small>Nginx · Envoy · epoll · LB · Docker / K8s</small>
           </div>
           <div class="pil-card watch" onclick="info('p_watch')">
             <div class="pk" style="color:#b91c1c;">Pillar 6 · Observe &amp; Recover</div>
             <h4>WATCH</h4>
             <p>Structured logs, p50/p95/p99 tail latency metrics, traces, alerts, failover &amp; backups.</p>
-            <small>Logs · Metrics · Traces · Multi-Region</small>
+            <small>Prometheus · Grafana · Traces · Failover</small>
           </div>
         </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex-shrink:0;">
+        <div class="found-card prod clickable" onclick="go('osi')" style="padding:4px 8px;"><b>8 Patterns + Protocols + OSI</b><span>= how <span class="pil-tag move" style="font-size:7px;padding:0.5px 4px;">MOVE</span> works on the wire</span></div>
+        <div class="found-card build clickable" onclick="go('blueprint')" style="padding:4px 8px;"><b>Contracts / APIs / Schemas</b><span><span class="pil-tag build" style="font-size:7px;padding:0.5px 4px;">BUILD</span> → <span class="pil-tag decide" style="font-size:7px;padding:0.5px 4px;">DECIDE</span> → <span class="pil-tag move" style="font-size:7px;padding:0.5px 4px;">MOVE</span></span></div>
+        <div class="found-card clickable" onclick="go('exec')" style="padding:4px 8px;border-left-color:#d97706;"><b>12 Execution Patterns</b><span>= gold bridge <span class="pil-tag run" style="font-size:7px;padding:0.5px 4px;">MOVE ↔ RUN</span></span></div>
+        <div class="found-card clickable" onclick="go('scaling_bp')" style="padding:4px 8px;border-left-color:#b91c1c;"><b>Scaling (Skeleton &amp; Step 7)</b><span><span class="pil-tag watch" style="font-size:7px;padding:0.5px 4px;">WATCH</span> finds limit → scale pillar</span></div>
       </div>
 
       <div style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;background:#fef2f2;border:1.3px solid #fca5a5;border-radius:7px;padding:4px 10px;font-size:clamp(7.8px,0.66vw,10px);flex-shrink:0;">
