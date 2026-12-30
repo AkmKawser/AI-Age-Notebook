@@ -289,3 +289,7 @@ share link in the table. There is no separate source file, list or folder.
 
 - **`presentations/science-of-backend/index.html`** (`1BE82jAas1C9-sbI91GLRo8H2y5XE0Cno`) is the **official Gold Standard** for **every** slide deck across all projects.
 - Every deck MUST synthesize the **entire** paired Google Doc into an **out-of-the-box, intuitive, step-by-step animated visual summary** (animated `<animateMotion>` SVG master map, clickable deep-dives, interactive simulator/walkthrough, decision gate / progression builder, searchable explorer, guided `← PREV / NEXT →` nav, pure inline HTML/CSS/JS/SVG, exact `1406×791` fit, `0` console errors).
+
+## Rule 167 — Mandatory Same-Turn Source Population (All Projects, added 2026-12-30)
+
+- **NEVER** mark a Master Sheet row `Written` or `Doc Sync = Synced` without **simultaneously** (1) writing every contributing source to **`_NoteSourcesDB`**, AND (2) wiring the row's **Teal Source Switcher (`Ref # ▼` dropdown + live `INDEX/MATCH` formulas)** in the **exact same turn**. Keep both synced whenever new sources are added.

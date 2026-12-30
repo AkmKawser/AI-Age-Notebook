@@ -300,7 +300,19 @@ class WatcherControlApp:
 
 
 def main() -> None:
+    if sys.platform == "win32":
+        try:
+            import ctypes
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("AIAgeNotebook.WatcherControl")
+        except Exception:
+            pass
     root = tk.Tk()
+    icon_path = GUI_DIR / "watcher_app.ico"
+    if icon_path.exists():
+        try:
+            root.iconbitmap(default=str(icon_path))
+        except Exception:
+            pass
     WatcherControlApp(root)
     root.mainloop()
 
