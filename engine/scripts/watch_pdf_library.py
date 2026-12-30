@@ -293,6 +293,7 @@ def run_from_json(json_path: str):
                     "drive_added_at": _iso_utc_to_local_12h(ct_iso) or stamp,
                     "synced_at": stamp,
                     "added_at": stamp,
+                    "in_sheet": False,
                 })
         if newly_added_now:
             merged = [x for x in recent_added if x.get("id") not in {n["id"] for n in newly_added_now}] + newly_added_now
