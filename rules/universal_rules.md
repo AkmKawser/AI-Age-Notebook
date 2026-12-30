@@ -2215,3 +2215,15 @@ _Dedicated standard for all animated Google Slides presentations across every su
 ### Rule 163: Preserve Exact Existing Topic & Column Names (All 3 Projects, added 2026-12-30)
 
 - **Never rename existing top-level topic/category names or column headers** on any Master Index Google Sheet (`1. Coding`, `2. Development`, `3. Artificial Intelligence`) without explicit user instruction (e.g., keep exact **`Agentic AI`**, never expand it to `Agentic AI, Tools & Multi-Agent Systems` or sub-variants).
+
+
+### Rule 164: Mandatory HITL Rule-Scope Gate — Universal vs. Project-Specific (All Projects, added 2026-12-30)
+
+- **Directive (Mandatory — User Mandate):** Whenever the user asks to create or save **any new rule**, the agent **MUST stop and ask first (HITL)** which rule file it belongs to — **never** guess whether a rule is universal or subject-specific.
+- **Required Options (Dynamic — Always Check `engine/subjects/`):**
+  1. **Universal Rule** → `rules/universal_rules.md` *(applies to every project)*
+  2. **Coding** → `rules/rules-coding.md`
+  3. **Development (System Design)** → `rules/rules-system_design.md`
+  4. **Artificial Intelligence** → `rules/rules-artificial_intelligence.md`
+  5. **Any new future project** added to `engine/subjects/*.json` **MUST** automatically be included as an extra option (`rules/rules-<project>.md`).
+- **Action:** Wait for the user's choice before writing or editing any rule file. (Allow multi-select if the user wants a rule applied to more than one specific project.)
