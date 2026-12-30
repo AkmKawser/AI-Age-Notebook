@@ -26,7 +26,7 @@ flowchart LR
 
 **Efficiency rule:** When a new topic needs a book that's already cached, we **never re-download or re-extract the PDF** — `search_sources.py` pulls only the exact matching pages (`~250-word` passages, BM25-ranked) in milliseconds.
 
-## Long-Term Memory Architecture (Shared Across Claude Code & Antigravity)
+## Long-Term Memory Architecture
 
 ```mermaid
 flowchart TB
