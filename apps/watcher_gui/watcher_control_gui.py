@@ -15,7 +15,7 @@ from pathlib import Path
 from tkinter import ttk
 
 GUI_DIR = Path(__file__).resolve().parent
-REPO_ROOT = GUI_DIR.parent
+REPO_ROOT = GUI_DIR.parent.parent
 SCRIPTS_DIR = REPO_ROOT / "engine" / "scripts"
 STATE_DIR = REPO_ROOT / "engine" / "state"
 EVENTS_FILE = REPO_ROOT / ".agents_live" / "events.jsonl"

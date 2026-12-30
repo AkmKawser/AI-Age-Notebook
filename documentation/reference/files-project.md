@@ -27,6 +27,38 @@ Project-wide files.
 |---|---|---|
 | `settings.json` | Claude Code settings and hooks for this repository | Runs the rules gate and live updates automatically |
 
+## `apps/docs_gui/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `Docs_Hub.vbs` | File: Docs Hub | Kept with this topic |
+| `docs_app.ico` | File: Docs app | Kept with this topic |
+| `docs_app.png` | Picture: Docs app | Figure used by the notes in this area |
+| `docs_hub_gui.py` | AI-Age-Notebook · Architecture & Rules Hub — Live-reading Python Tkinter Desktop App. | Run or imported by the note tools |
+| `make_docs_icon.py` | Generate crisp multi-resolution Windows app icon for AI-Age-Notebook Architecture & Rules Hub. | Run or imported by the note tools |
+
+## `apps/docs_gui/__pycache__/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `docs_hub_gui.cpython-314.pyc` | File: Docs hub gui.cpython 314 | Kept with this topic |
+
+## `apps/watcher_gui/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `Watcher_Control.vbs` | File: Watcher Control | Kept with this topic |
+| `make_watcher_icon.py` | Generate crisp multi-resolution Windows app icon for AI-Age Watcher Control. | Run or imported by the note tools |
+| `watcher_app.ico` | File: Watcher app | Kept with this topic |
+| `watcher_app.png` | Picture: Watcher app | Figure used by the notes in this area |
+| `watcher_control_gui.py` | AI-Age-Notebook Mission Control — Full-size Fixed-Pane Windows GUI with unified rich item-by-item detail tables, wrapped multi-line status bars, dedicated scrollbars, 12-hour AM/PM clock, Completed vs. Incomplete task tr | Run or imported by the note tools |
+
+## `apps/watcher_gui/__pycache__/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `watcher_control_gui.cpython-314.pyc` | File: Watcher control gui.cpython 314 | Kept with this topic |
+
 ## `architecture/`
 
 How the project is designed.
@@ -59,24 +91,6 @@ Conversation record.
 | File | Purpose | Use case |
 |---|---|---|
 | `chatLog.md` | Running record of requests and what was done | Look up why a change was made |
-
-## `docs_gui/`
-
-Windows taskbar desktop app for browsing architecture docs and rules.
-
-| File | Purpose | Use case |
-|---|---|---|
-| `Docs_Hub.vbs` | File: Docs Hub | Kept with this topic |
-| `docs_app.ico` | File: Docs app | Kept with this topic |
-| `docs_app.png` | Picture: Docs app | Figure used by the notes in this area |
-| `docs_hub_gui.py` | AI-Age-Notebook · Architecture & Rules Hub — Live-reading Python Tkinter Desktop App. | Run or imported by the note tools |
-| `make_docs_icon.py` | Generate crisp multi-resolution Windows app icon for AI-Age-Notebook Architecture & Rules Hub. | Run or imported by the note tools |
-
-## `docs_gui/__pycache__/`
-
-| File | Purpose | Use case |
-|---|---|---|
-| `docs_hub_gui.cpython-314.pyc` | File: Docs hub gui.cpython 314 | Kept with this topic |
 
 ## `documentation/`
 
@@ -182,19 +196,3 @@ The writing rules every note must pass.
 | `rules-coding.md` | Note: Rules coding | Read for this topic |
 | `rules-system_design.md` | The extra rules for System Design | Read together with the universal rules for System Design work |
 | `universal_rules.md` | The rules for every subject | The single source of truth, read before writing any note |
-
-## `watcher_gui/`
-
-| File | Purpose | Use case |
-|---|---|---|
-| `Watcher_Control.vbs` | File: Watcher Control | Kept with this topic |
-| `make_watcher_icon.py` | Generate crisp multi-resolution Windows app icon for AI-Age Watcher Control. | Run or imported by the note tools |
-| `watcher_app.ico` | File: Watcher app | Kept with this topic |
-| `watcher_app.png` | Picture: Watcher app | Figure used by the notes in this area |
-| `watcher_control_gui.py` | AI-Age-Notebook Mission Control — Full-size Fixed-Pane Windows GUI with unified rich item-by-item detail tables, wrapped multi-line status bars, dedicated scrollbars, 12-hour AM/PM clock, Completed vs. Incomplete task tr | Run or imported by the note tools |
-
-## `watcher_gui/__pycache__/`
-
-| File | Purpose | Use case |
-|---|---|---|
-| `watcher_control_gui.cpython-314.pyc` | File: Watcher control gui.cpython 314 | Kept with this topic |

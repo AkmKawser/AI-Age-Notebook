@@ -26,7 +26,7 @@ except Exception:
     HAS_PIL = False
 
 GUI_DIR = Path(__file__).resolve().parent
-REPO_ROOT = GUI_DIR.parent
+REPO_ROOT = GUI_DIR.parent.parent
 RULES_DIR = REPO_ROOT / "rules"
 ARCH_DIR = REPO_ROOT / "architecture"
 ARCH_IMG_DIR = ARCH_DIR / "architecture image"
