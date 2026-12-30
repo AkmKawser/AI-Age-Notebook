@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1654 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1656 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -216,6 +216,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `audit_master_sheet.py` | Permanent read-only health auditor for the System Design Master Outline Google Sheet. | Run to report problems; changes nothing |
 | `audit_rendering.py` | scripts/audit_rendering.py Universal Zero-Failure Markdown & Diagram Rendering Auditor | Run to report problems; changes nothing |
 | `audit_source_completeness.py` | Layer 3 — 4-Dimension Universal Source Completeness Auditor (Rules 138, 140, 141, 142, 143). | Run to report problems; changes nothing |
+| `backup_watcher_to_drive.ps1` | Create/update a clean zip backup of watcher_gui/ + engine/state/ + launcher scripts on Google Drive. | Run in PowerShell |
 | `build_pro_c4_library.py` | Generate and scaffold the complete Pro C4-Plus diagram asset library (Rule 113). | Run to build a file, page or diagram |
 | `build_standards_changelog.py` | Builds the colorful, auto-synced 'Standards Changelog' tab payloads for the Master Google Sheet. | Run to build a file, page or diagram |
 | `create_diagram_script.py` | Dedicated Diagram Script Generator Engine. | Run or imported by the note tools |
@@ -1391,6 +1392,7 @@ The Networking series: note text, learning lists and builders.
 | `standards_sync_tab.txt` | File: Standards sync tab | Kept with this topic |
 | `watch_sheet_drive_sync.lock` | File: Watch sheet drive sync | Kept with this topic |
 | `watch_standards_sync.lock` | File: Watch standards sync | Kept with this topic |
+| `watcher_drive_backup.json` | Data or settings: Watcher drive backup | Read by the script of the same area |
 | `watcher_task_history.jsonl` | File: Watcher task history | Kept with this topic |
 
 ## `engine/subjects/`
