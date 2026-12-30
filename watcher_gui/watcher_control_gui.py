@@ -536,14 +536,15 @@ def query_watcher_cards_data(git_info: dict, events: list[dict]) -> dict[str, di
         ts, body = _parse_log_ts_and_body(ln)
         low = body.lower()
         if low.startswith("pushed:"):
-            st, tag, item, det = "PUSHED", "ok", body[7:].strip(), "Synced to origin/main"
+            st, solver, tag, item, det = "PUSHED", "✓ Done", "ok", body[7:].strip(), "Synced to origin/main"
         elif low.startswith("commit "):
-            st, tag, item, det = "COMMIT", "normal", body.split("|")[0].strip(), (body.split("|", 1)[1].strip() if "|" in body else "")
+            st, solver, tag, item, det = "COMMIT", "✓ Done", "normal", body.split("|")[0].strip(), (body.split("|", 1)[1].strip() if "|" in body else "")
         elif any(k in low for k in ("fail", "error", "conflict")):
+            solver = "🤖 Needs AI" if "conflict" in low and "cannot rebase" not in low else "⚙ Auto-Fix"
             st, tag, item, det = "FAILED", "err", body[:70], body[70:160]
         else:
-            st, tag, item, det = "INFO", "normal", body[:75], ""
-        gh_rows.append((tag, (idx, st, _short(item, 68), _short(det, 58), ts or "—")))
+            st, solver, tag, item, det = "INFO", "✓ Auto", "normal", body[:75], ""
+        gh_rows.append((tag, (idx, st, solver, _short(item, 68), _short(det, 58), ts or "—")))
     dirty_n = len(git_info.get("dirty", []))
     last_gh = _format_log_line_12h(gh_lines[-1]) if gh_lines else "No autopush activity yet"
     gh_tone = "err" if gh_lines and any(k in gh_lines[-1].lower() for k in ("fail", "error", "conflict")) else ("warn" if dirty_n else "ok")
@@ -561,14 +562,14 @@ def query_watcher_cards_data(git_info: dict, events: list[dict]) -> dict[str, di
         ts, body = _parse_log_ts_and_body(ln)
         low = body.lower()
         if low.startswith("pushed:") or low.startswith("synced:"):
-            st, tag, item, det = "SYNCED", "ok", body.split(":", 1)[1].strip(), "Rules & chatLog synced"
+            st, solver, tag, item, det = "SYNCED", "✓ Done", "ok", body.split(":", 1)[1].strip(), "Rules & chatLog synced"
         elif any(k in low for k in ("fail", "error", "conflict")):
-            st, tag, item, det = "FAILED", "err", body[:65], body[65:155]
+            st, solver, tag, item, det = "FAILED", "⚙ Auto-Fix", "err", body[:65], body[65:155]
         elif low.startswith("commit "):
-            st, tag, item, det = "COMMIT", "normal", body.split("|")[0].strip(), (body.split("|", 1)[1].strip() if "|" in body else "")
+            st, solver, tag, item, det = "COMMIT", "✓ Done", "normal", body.split("|")[0].strip(), (body.split("|", 1)[1].strip() if "|" in body else "")
         else:
-            st, tag, item, det = "INFO", "normal", body[:75], ""
-        ur_rows.append((tag, (idx, st, _short(item, 68), _short(det, 58), ts or "—")))
+            st, solver, tag, item, det = "INFO", "✓ Auto", "normal", body[:75], ""
+        ur_rows.append((tag, (idx, st, solver, _short(item, 68), _short(det, 58), ts or "—")))
     last_ur = _format_log_line_12h(ur_lines[-1]) if ur_lines else "Waiting for rules/*.md or chat/chatLog.md edits"
     ur_tone = "err" if ur_lines and any(k in ur_lines[-1].lower() for k in ("fail", "error", "conflict")) else "ok"
     out["watch_universal_rules.py"] = {
@@ -599,16 +600,16 @@ def query_watcher_cards_data(git_info: dict, events: list[dict]) -> dict[str, di
         if m_scn:
             last_scan_12 = _to_12h(m_scn.group(1))
         for m in re.finditer(r"^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*`([^`]+)`\s*\|\s*`([0-9a-f]{6,12})`\s*\|$", txt, re.M):
-            std_rows.append(("normal", (len(std_rows) + 1, m.group(1).strip(), m.group(2).strip(), f"SHA8: {m.group(4)} ({m.group(3)})", last_scan_12)))
+            std_rows.append(("normal", (len(std_rows) + 1, m.group(1).strip(), "✓ Auto", m.group(2).strip(), f"SHA8: {m.group(4)} ({m.group(3)})", last_scan_12)))
     if alerts_md.exists():
         atxt = alerts_md.read_text(encoding="utf-8-sig", errors="replace")
         al_cnt = len(re.findall(r"\[APPROVAL NEEDED[^\]]*\]", atxt))
         if al_cnt:
-            std_rows.append(("warn", (len(std_rows) + 1, "ALERT", f"{al_cnt} Sheet <-> Drive deletion approval alert(s)", "Open Sheet Alerts in Log tab", _fmt_mtime(alerts_md))))
+            std_rows.append(("warn", (len(std_rows) + 1, "ALERT", "🤖 Needs AI", f"{al_cnt} Sheet <-> Drive deletion approval alert(s)", "Rule 135 — ask user/AI to review", _fmt_mtime(alerts_md))))
     if not live_read:
-        std_rows.append(("err", (len(std_rows) + 1, "OFFLINE", "Sheet Live Read = False (click Force Scan)", "Needs active Google credentials", last_scan_12)))
+        std_rows.append(("err", (len(std_rows) + 1, "OFFLINE", "🤖 Needs AI", "Sheet Live Read = False (background token missing)", "Run live OAuth scan via Agent", last_scan_12)))
     out["watch_sheet_standards.py"] = {
-        "summary": f"Doc Hash: {doc_h}  ·  Slide Hash: {slide_h}  ·  Sheet Live Read: {'YES ✓' if live_read else 'OFFLINE ⚠ (Click Force Scan)'}\nLast scan: {last_scan_12}",
+        "summary": f"Doc Hash: {doc_h}  ·  Slide Hash: {slide_h}  ·  Sheet Live Read: {'YES ✓' if live_read else 'OFFLINE ⚠ (Needs AI OAuth)'}\nLast scan: {last_scan_12}",
         "tone": "ok" if live_read else "warn",
         "hdr": f"Tracked Standard Fingerprints & Sheet Alerts ({len(std_rows)} items)",
         "rows": std_rows,
@@ -622,7 +623,8 @@ def query_watcher_cards_data(git_info: dict, events: list[dict]) -> dict[str, di
         who = str(ev.get("agent") or "auto")
         ts = _event_ts_full(ev)
         tag = "ok" if kind == "COMMIT" else "normal"
-        act_rows.append((tag, (idx, kind, _short(what, 72), who, ts)))
+        solver = "🤖 Agent" if kind == "AGENT_TASK" else "✓ Auto"
+        act_rows.append((tag, (idx, kind, solver, _short(what, 72), who, ts)))
     last_act = _fmt_event(events[-1]) if events else "No live events recorded yet"
     out["watch_agent_activity.py"] = {
         "summary": f"Total recent events loaded: {len(events)}  ·  Tracking file edits, commits & agent messages\nLatest: {_short(last_act, 125)}",
@@ -634,7 +636,7 @@ def query_watcher_cards_data(git_info: dict, events: list[dict]) -> dict[str, di
     # 5. Documentation Reference Sync
     doc_dir = REPO_ROOT / "documentation" / "reference"
     doc_files = sorted([p for p in doc_dir.iterdir() if p.is_file()], key=lambda p: p.stat().st_mtime) if doc_dir.exists() else []
-    doc_rows = [("normal", (idx, "SYNCED", p.name, _fmt_size(p), _fmt_mtime(p))) for idx, p in enumerate(doc_files, 1)]
+    doc_rows = [("normal", (idx, "SYNCED", "✓ Auto", p.name, _fmt_size(p), _fmt_mtime(p))) for idx, p in enumerate(doc_files, 1)]
     newest_doc = doc_files[-1] if doc_files else None
     out["watch_documentation.py"] = {
         "summary": f"Generated Reference Pages: {len(doc_files)} file(s) in documentation/reference/\nLast updated: {newest_doc.name + ' at ' + _fmt_mtime(newest_doc) if newest_doc else '—'}",
@@ -646,11 +648,11 @@ def query_watcher_cards_data(git_info: dict, events: list[dict]) -> dict[str, di
     # 6. Architecture Diagram Watcher
     arch_dir = REPO_ROOT / "architecture" / "architecture image"
     arch_files = sorted([p for p in arch_dir.iterdir() if p.is_file()], key=lambda p: p.stat().st_mtime) if arch_dir.exists() else []
-    arch_rows: list[tuple[str, tuple]] = [("normal", (idx, "RENDERED", p.name, _fmt_size(p), _fmt_mtime(p))) for idx, p in enumerate(arch_files, 1)]
+    arch_rows: list[tuple[str, tuple]] = [("normal", (idx, "RENDERED", "✓ Auto", p.name, _fmt_size(p), _fmt_mtime(p))) for idx, p in enumerate(arch_files, 1)]
     for ev in events[-30:]:
         blob = json.dumps(ev, ensure_ascii=False).lower()
         if "architecture-watcher" in blob and ("please update" in blob or "missing" in blob):
-            arch_rows.append(("warn", (len(arch_rows) + 1, "ALERT", _short(str(ev.get("what") or ""), 65), "Needs manual wording update", _event_ts_full(ev))))
+            arch_rows.append(("warn", (len(arch_rows) + 1, "ALERT", "🤖 Needs AI", _short(str(ev.get("what") or ""), 65), "Needs README/doc wording edit", _event_ts_full(ev))))
     newest_arch = arch_files[-1] if arch_files else None
     out["watch_architecture.py"] = {
         "summary": f"Architecture Diagrams: {len(arch_files)} rendered image(s) in architecture/architecture image/\nLatest render: {newest_arch.name + ' at ' + _fmt_mtime(newest_arch) if newest_arch else '—'}",
@@ -662,12 +664,12 @@ def query_watcher_cards_data(git_info: dict, events: list[dict]) -> dict[str, di
     # 7. Rules Compliance Gate
     rules_dir = REPO_ROOT / "rules"
     rule_files = sorted([p for p in rules_dir.glob("*.md")], key=lambda p: p.stat().st_mtime) if rules_dir.exists() else []
-    rg_rows: list[tuple[str, tuple]] = [("normal", (idx, "TRACKED", f"rules/{p.name}", _fmt_size(p), _fmt_mtime(p))) for idx, p in enumerate(rule_files, 1)]
+    rg_rows: list[tuple[str, tuple]] = [("normal", (idx, "TRACKED", "✓ Auto", f"rules/{p.name}", _fmt_size(p), _fmt_mtime(p))) for idx, p in enumerate(rule_files, 1)]
     for ev in events[-40:]:
         blob = json.dumps(ev, ensure_ascii=False).lower()
         if any(k in blob for k in ("rules-gate", "rules_gate", "gate pass", "gate fail")):
             is_fail = "fail" in blob
-            rg_rows.append(("err" if is_fail else "ok", (len(rg_rows) + 1, "FAIL" if is_fail else "PASS", _short(str(ev.get("what") or ""), 65), "Rules Gate Audit", _event_ts_full(ev))))
+            rg_rows.append(("err" if is_fail else "ok", (len(rg_rows) + 1, "FAIL" if is_fail else "PASS", "🤖 Needs AI" if is_fail else "✓ Done", _short(str(ev.get("what") or ""), 65), "Rules Gate Audit", _event_ts_full(ev))))
     newest_rf = rule_files[-1] if rule_files else None
     out["watch_rules_gate.py"] = {
         "summary": f"Tracked Rule Files: {len(rule_files)}  ·  Enforces Rule 110 before every note/deck publish\nLatest rule edit: {newest_rf.name + ' at ' + _fmt_mtime(newest_rf) if newest_rf else '—'}",
@@ -679,12 +681,12 @@ def query_watcher_cards_data(git_info: dict, events: list[dict]) -> dict[str, di
     # 8. Diagram Store & Overlap Check
     style_dir = REPO_ROOT / "engine" / "diagram_style"
     style_files = sorted([p for p in style_dir.iterdir() if p.is_file()], key=lambda p: p.stat().st_mtime) if style_dir.exists() else []
-    dg_rows: list[tuple[str, tuple]] = [("normal", (idx, "ASSET", p.name, _fmt_size(p), _fmt_mtime(p))) for idx, p in enumerate(style_files[-15:], 1)]
+    dg_rows: list[tuple[str, tuple]] = [("normal", (idx, "ASSET", "✓ Auto", p.name, _fmt_size(p), _fmt_mtime(p))) for idx, p in enumerate(style_files[-15:], 1)]
     for ev in events[-40:]:
         blob = json.dumps(ev, ensure_ascii=False).lower()
         if any(k in blob for k in ("diagram-watcher", "overlap", "diagram_style")):
             is_err = any(k in blob for k in ("overlap", "defect", "fail"))
-            dg_rows.append(("err" if is_err else "ok", (len(dg_rows) + 1, "ALERT" if is_err else "CHECKED", _short(str(ev.get("what") or ""), 65), "Overlap / Store Check", _event_ts_full(ev))))
+            dg_rows.append(("err" if is_err else "ok", (len(dg_rows) + 1, "ALERT" if is_err else "CHECKED", "🤖 Needs AI" if is_err else "✓ Done", _short(str(ev.get("what") or ""), 65), "Overlap / Store Check", _event_ts_full(ev))))
     newest_dg = style_files[-1] if style_files else None
     out["watch_diagrams.py"] = {
         "summary": f"Style Assets Tracked: {len(style_files)} in engine/diagram_style/  ·  Watches icon store & overlap checks\nLatest asset: {newest_dg.name + ' at ' + _fmt_mtime(newest_dg) if newest_dg else '—'}",
@@ -702,7 +704,13 @@ def query_task_audit(running: dict[str, list[int]], git_info: dict, events: list
     now_str = _now_12h_full()
 
     def add_inc(status: str, watcher: str, task: str, ts: str = "") -> None:
-        incomplete.append({"status": status, "watcher": watcher, "task": _short(task, 145), "ts": _to_12h(ts) if ts else now_str})
+        low = task.lower()
+        needs_ai = any(k in low for k in (
+            "approval alert", "offline", "sheet live read = false", "wording update",
+            "not yet added", "gate check failed", "overlap", "needs update",
+        ))
+        solver = "🤖 Needs AI" if needs_ai else "⚙ Auto-Fix"
+        incomplete.append({"status": status, "solver": solver, "watcher": watcher, "task": _short(task, 145), "ts": _to_12h(ts) if ts else now_str})
 
     def add_done(watcher: str, task: str, ts: str) -> None:
         completed.append({"watcher": watcher, "task": _short(task, 145), "ts": _to_12h(ts) if ts else now_str})
@@ -1075,11 +1083,11 @@ class WatcherControlApp:
                 return ""
             vals = [str(v) for v in tree.item(sel[0], "values")]
             if as_prompt:
-                if is_incomplete and len(vals) >= 4:
+                if is_incomplete and len(vals) >= 5:
                     return (
                         f"[Watcher Mission Control — Issue to Fix]\n"
-                        f"Watcher: {vals[1]}\nStatus: {vals[0]} (detected {vals[3]})\n"
-                        f"Issue: {vals[2]}\n\nPlease resolve and verify this issue."
+                        f"Watcher: {vals[2]}\nStatus: {vals[0]} | Fix By: {vals[1]} (detected {vals[4]})\n"
+                        f"Issue: {vals[3]}\n\nPlease resolve and verify this issue."
                     )
                 return f"[Watcher Mission Control — Item]\n" + " | ".join(vals) + "\n\nPlease inspect and resolve this item if needed."
             return " | ".join(vals)
@@ -1261,12 +1269,13 @@ class WatcherControlApp:
         tk.Label(new_hdr, textvariable=self.pdf_new_hdr_var, font=("Segoe UI", 9, "bold"), fg="#92400E", bg="#FFFBEB").pack(side="left")
 
         pdf_cols = (
-            ("ord", "#", 32, False, "center"),
-            ("title", "Book Title", 200, True, "w"),
-            ("author", "Author", 135, True, "w"),
-            ("folder", "Folder", 105, False, "w"),
-            ("drive_at", "Added to Drive (12h)", 148, False, "w"),
-            ("synced_at", "Synced At (12h)", 148, False, "w"),
+            ("ord", "#", 28, False, "center"),
+            ("solver", "Sheet / Fix", 80, False, "center"),
+            ("title", "Book Title", 190, True, "w"),
+            ("author", "Author", 125, True, "w"),
+            ("folder", "Folder", 95, False, "w"),
+            ("drive_at", "Added to Drive (12h)", 142, False, "w"),
+            ("synced_at", "Synced At (12h)", 142, False, "w"),
         )
         _, self.pdf_books_tree = self._make_scrollable_tree(pdf_card, pdf_cols, height=7)
 
@@ -1379,15 +1388,17 @@ class WatcherControlApp:
         inc_wrap.pack(fill="both", expand=True, pady=(3, 0))
         inc_wrap.grid_columnconfigure(0, weight=1)
         inc_wrap.grid_rowconfigure(0, weight=1)
-        self.inc_tree = ttk.Treeview(inc_wrap, columns=("status", "watcher", "task", "ts"), show="headings", selectmode="browse")
+        self.inc_tree = ttk.Treeview(inc_wrap, columns=("status", "solver", "watcher", "task", "ts"), show="headings", selectmode="browse")
         self.inc_tree.heading("status", text="Status")
+        self.inc_tree.heading("solver", text="Fix By")
         self.inc_tree.heading("watcher", text="Watcher")
         self.inc_tree.heading("task", text="What Is Incomplete / Action Needed")
         self.inc_tree.heading("ts", text="Detected (12h)")
-        self.inc_tree.column("status", width=66, minwidth=58, stretch=False)
-        self.inc_tree.column("watcher", width=130, minwidth=95, stretch=False)
-        self.inc_tree.column("task", width=210, minwidth=120, stretch=True)
-        self.inc_tree.column("ts", width=136, minwidth=115, stretch=False)
+        self.inc_tree.column("status", width=62, minwidth=56, stretch=False)
+        self.inc_tree.column("solver", width=80, minwidth=72, stretch=False, anchor="center")
+        self.inc_tree.column("watcher", width=122, minwidth=92, stretch=False)
+        self.inc_tree.column("task", width=190, minwidth=115, stretch=True)
+        self.inc_tree.column("ts", width=132, minwidth=112, stretch=False)
         self.inc_tree.tag_configure("FAILED", background="#FEE2E2", foreground="#991B1B")
         self.inc_tree.tag_configure("PENDING", background="#FEF3C7", foreground="#92400E")
         self.inc_tree.tag_configure("ALERT", background="#FFEDD5", foreground="#9A3412")
@@ -1527,6 +1538,9 @@ class WatcherControlApp:
         jbox_wrap = tk.Frame(jdet_frame, bg="#FFFFFF")
         jbox_wrap.pack(fill="both", expand=True, pady=(3, 0))
         self.job_detail_box = tk.Text(jbox_wrap, font=("Segoe UI", 9), bg="#F8FAFC", fg="#0F172A", relief="solid", bd=1, padx=10, pady=8, wrap="word")
+        self.job_detail_box.tag_configure("auto_tag", foreground="#047857", font=("Segoe UI", 9, "bold"))
+        self.job_detail_box.tag_configure("ai_tag", foreground="#6D28D9", font=("Segoe UI", 9, "bold"))
+        self.job_detail_box.tag_configure("hdr", foreground="#0F172A", font=("Segoe UI", 10, "bold"))
         jbox_sb = ttk.Scrollbar(jbox_wrap, orient="vertical", command=self.job_detail_box.yview)
         self.job_detail_box.configure(yscrollcommand=jbox_sb.set)
         self.job_detail_box.pack(side="left", fill="both", expand=True)
@@ -1546,15 +1560,23 @@ class WatcherControlApp:
         info = JOB_BY_TITLE.get(title)
         if not info:
             return
-        tasks_txt = "\n\n".join(info["tasks"])
-        txt = (
-            f"{info['title']}  ({info['script']})  —  {len(info['tasks'])} Total Tasks\n"
-            f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-            f"{tasks_txt}"
-        )
         self.job_detail_box.configure(state="normal")
         self.job_detail_box.delete("1.0", "end")
-        self.job_detail_box.insert("1.0", txt)
+        self.job_detail_box.insert("end", f"{info['title']}  ({info['script']})  —  {len(info['tasks'])} Total Tasks\n", "hdr")
+        self.job_detail_box.insert("end", "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n")
+        for t in info["tasks"]:
+            if "[Script Auto]" in t:
+                pre, post = t.split("[Script Auto]", 1)
+                self.job_detail_box.insert("end", pre)
+                self.job_detail_box.insert("end", "[Script Auto]", "auto_tag")
+                self.job_detail_box.insert("end", post + "\n\n")
+            elif "[Needs AI]" in t:
+                pre, post = t.split("[Needs AI]", 1)
+                self.job_detail_box.insert("end", pre)
+                self.job_detail_box.insert("end", "[Needs AI]", "ai_tag")
+                self.job_detail_box.insert("end", post + "\n\n")
+            else:
+                self.job_detail_box.insert("end", t + "\n\n")
         self.job_detail_box.configure(state="disabled")
 
     def _on_job_row_select(self, _event=None) -> None:
@@ -1587,9 +1609,9 @@ class WatcherControlApp:
             self.inc_tree.delete(item)
         if inc:
             for x in inc:
-                self.inc_tree.insert("", "end", values=(x["status"], x["watcher"], x["task"], x["ts"]), tags=(x["status"],))
+                self.inc_tree.insert("", "end", values=(x["status"], x["solver"], x["watcher"], x["task"], x["ts"]), tags=(x["status"],))
         else:
-            self.inc_tree.insert("", "end", values=("OK", filt, "✓ All tasks completed — no failures, pending syncs, or stopped watchers!", "—"), tags=("CLEAN",))
+            self.inc_tree.insert("", "end", values=("OK", "✓ Done", filt, "✓ All tasks completed — no failures, pending syncs, or stopped watchers!", "—"), tags=("CLEAN",))
 
         for item in self.done_tree.get_children():
             self.done_tree.delete(item)
@@ -1808,7 +1830,7 @@ class WatcherControlApp:
         if not vals or vals[0] == "OK":
             self.action_var.set("✓ All tasks are already complete")
             return
-        self.force_complete_watcher(vals[1])
+        self.force_complete_watcher(vals[2])
 
     def send_selected_task_to_agent(self) -> None:
         """Dispatch the selected pending task directly to Antigravity + queue in .agents_live + copy prompt to clipboard."""
@@ -1824,7 +1846,7 @@ class WatcherControlApp:
         if not vals or vals[0] == "OK":
             self.action_var.set("✓ No incomplete tasks to send to agent")
             return
-        status, watcher_title, task_desc, detected = vals[0], vals[1], str(vals[2]), str(vals[3])
+        status, _solver, watcher_title, task_desc, detected = vals[0], vals[1], vals[2], str(vals[3]), str(vals[4])
         self.nb.select(2)
         self._log_console(f"\n[{_now_12h_time()}] 🤖 FORCE COMPLETE VIA AGENT: {watcher_title}\n  Task: {task_desc}\n")
         self._dispatch_prompt_to_agent(watcher_title, status, task_desc, detected)
@@ -2133,7 +2155,15 @@ class WatcherControlApp:
         pdf_rows = [
             (
                 "warn" if nb.get("in_sheet") is False else ("latest" if idx == 1 else "normal"),
-                (idx, nb.get("title", "—"), nb.get("author", "—"), nb.get("folder") or "/", _to_12h(nb.get("drive_added_at") or ""), _to_12h(nb.get("synced_at") or nb.get("added_at") or "")),
+                (
+                    idx,
+                    "🤖 Needs AI" if nb.get("in_sheet") is False else "✓ In Sheet",
+                    nb.get("title", "—"),
+                    nb.get("author", "—"),
+                    nb.get("folder") or "/",
+                    _to_12h(nb.get("drive_added_at") or ""),
+                    _to_12h(nb.get("synced_at") or nb.get("added_at") or ""),
+                ),
             )
             for idx, nb in enumerate(recent_books, 1)
         ]
