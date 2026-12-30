@@ -2239,3 +2239,12 @@ _Dedicated standard for all animated Google Slides presentations across every su
   4. **Extracted Book Figures Archive (`<Note>/Assets/Images/`, Rule 154):** Curated real diagrams extracted from the PDFs archived permanently in true original format inside the note's Drive folder.
   5. **Instant Retrieval (`search_sources.py`):** SQLite FTS5 (BM25) ranks ~250-word passages from cached `.txt` in milliseconds.
   6. **Live Registry & Citations (Master Sheet):** `Source Links` (verified main title + inside-book author per Rule 162 + Drive URL) and `_NoteSourcesDB` (per-note citations & coverage `%`).
+
+
+### Rule 166: `Science of Backend` Interactive HTML Deck = Official Standard for Every Slide (All Projects, added 2026-12-30)
+
+- **Official Gold-Standard Benchmark:** **`presentations/science-of-backend/index.html`** (`1BE82jAas1C9-sbI91GLRo8H2y5XE0Cno`) is the **mandatory visual, structural, and UX standard** for **every slide deck** across **`1. Coding`**, **`2. Development`**, and **`3. Artificial Intelligence`**.
+- **Core Design Mandate (Out-of-the-Box Animated Synthesis — NOT Static Bullet Slides):**
+  1. **Whole-Doc Visual Summary:** Turn the *entire* paired Google Doc into an **intuitive, out-of-the-box, end-to-end animated summary** — someone opening *only* the HTML deck must intuitively grasp how every concept fits together.
+  2. **Step-by-Step Interactive Storytelling:** Include animated master SVG maps (`<animateMotion>` data/control pulses), interactive clickable layers/cards/modals, live step-by-step simulators/walkthroughs, interactive decision gates or problem→solution builders, and searchable/filterable concept or source explorers.
+  3. **Pure Self-Contained Quality (Rule 159):** Single HTML file, inline CSS/JS/SVG only (zero external CDN, zero raster `<img>`), crisp `16:9` viewport fit (`1406×791`, zero overflow/scrollbars), guided bottom navigation (`← PREV` · numbered dots · `SLIDE X / N` · bold glowing `NEXT →` + keyboard `←`/`→`/`F`), and **0 console errors**.
