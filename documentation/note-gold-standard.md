@@ -58,6 +58,7 @@
 5. **Diagrams:** Pure-SVG 4K PNGs (`≥ 3840 px`, tightly auto-cropped), **`What Figure N Teaches:`** walkthrough directly below every diagram, and **zero back-to-back diagrams**.
 6. **PDF-Book Portrait Layout:** US Letter Portrait (`8.5" × 11.0"`), `keep_with_next` / `cantSplit` anti-gap pagination, zero raw markdown leaks (`##`, `###`).
 7. **Live Counts & Sync:** Source counts in prose/headers must match the actual synced `_NoteSourcesDB` count. Update `Doc ↔ HTML Deck` parity and Rule 159.4 top preview together.
+8. **Large Center-Aligned In-Section Slide Links (Rule 170 — Permanent):** Wherever a slide from the paired HTML deck helps explain a concept, embed a **large (`12–13 pt` bold), center-aligned** clickable link (**`▶ Open Interactive Slide <N>: <Slide Title> ↗`**) right at that teaching point. This stays fixed regardless of future structure changes.
 
 ---
 

@@ -2309,3 +2309,15 @@ _Dedicated standard for all animated Google Slides presentations across every su
   - **Development / System Design:** [`rules/rules-system_design.md`](rules-system_design.md)
   - **Coding:** [`rules/rules-coding.md`](rules-coding.md)
   - **Artificial Intelligence:** [`rules/rules-artificial_intelligence.md`](rules-artificial_intelligence.md) (`AI-Rule 2`)
+
+
+### Rule 170: Large Center-Aligned In-Section Interactive Slide Links (Permanent, Structure-Independent, All Projects, added 2026-12-31)
+
+- **Directive (Mandatory — User Mandate, Universal Across ALL Projects):** Wherever inside **any** Google Doc study note a specific slide from the paired **Interactive HTML Deck** helps explain, animate, or visualize a concept (e.g., animated master map, taxonomy filter, relationship matrix, failure map, architecture skeleton, live diff explorer, or step-by-step simulator), **insert a clickable link to that exact slide right in that section — formatted LARGE and CENTER-ALIGNED.**
+- **Formatting Standard (Fixed Regardless of Note Structure):**
+  1. **Placement:** Placed directly beside/below the concept, diagram, or walkthrough where that slide adds interactive value (in addition to the Block 0 top HTML Deck link + 2× Slide 1 preview screenshot under **Rule 159.4**).
+  2. **Alignment & Size:** **Center-aligned**, **large bold clickable link** (e.g., `12–13 pt` bold inside a subtle shaded Indigo/Sky `#EEF2FF` callout strip or centered line) so readers never miss it while scrolling.
+  3. **Link Label Format:** **`▶ Open Interactive Slide <N>: <Slide Title> ↗`** pointing to the live Google Drive HTML deck URL (or deep slide anchor when supported, e.g., `#slide-<N>`).
+  4. **Permanent & Structure-Independent:** Even if note section names, counts, or templates evolve in the future, this requirement **always stays fixed** across **`1. Coding`**, **`2. Development (System Design)`**, **`3. Artificial Intelligence`**, and any future project.
+- **Enforcement:** **Agent 04** inserts the large center-aligned slide links at every matching teaching point, and **Agent 05** audits presence and formatting before `PASS`.
+

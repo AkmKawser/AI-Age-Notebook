@@ -51,6 +51,7 @@ Act as an **independent, strict quality gate** — AND as a **cold-reading fresh
      3. **Zero-Scroll Stage & Console:** Confirm `scrollHeight <= clientHeight`, `scrollWidth <= clientWidth`, `0` console errors, `0` `<img>` tags, `0` external CDN links, and working interactive buttons/simulators/navigation.
      4. **Any clipped bracket, overflowing SVG text, or overlap on ANY slide = immediate `GATE FAIL`** with exact slide number + element + fix instruction!
      5. **Google Doc Top Preview Check (Rule 159):** Verify the paired Google Doc contains **both** the **live clickable Google Drive HTML deck link** AND the **embedded Slide 1 preview screenshot** **directly beneath the Topic Title banner (above Section 1)** — zero stale placeholder text (`to be built`, `placeholder link`). Missing preview image or link = immediate **`GATE FAIL`**!
+     6. **In-Section Slide Links Check (Rule 170 — Permanent):** Verify that wherever a slide in the paired HTML deck helps teach a concept, a **large, center-aligned** clickable link (`▶ Open Interactive Slide <N>: <Slide Title> ↗`) is embedded right in that section.
 
 6. **Standards Hash & Post-Publish Sheet Visual QA (Stage 2):**
    - Confirm every built asset matches the current active `STD-xxxxxxxx` hash from `watch_standards_sync.py`.
