@@ -814,13 +814,13 @@ const STORY = [
     title: "Address Lookup: “Where Do I Send This?” (DNS / Discovery)",
     body: "Computers cannot route to human domain names. The caller (phone, Stripe server, or internal service) checks its cache first, then asks DNS (or internal service discovery) for the destination IP address — often using Geo-DNS to pick the nearest region.",
     note: "<b>Real-World Detail:</b> DNS runs separately (UDP/TCP :53 or DoH) and caches results for a TTL so it isn't repeated on every message.",
-    phoneStatus: "api.app.com → 104.18.22.9", btnLabel: "Next: Pick Pattern →",
+    phoneStatus: "api.app.com → 104.18.22.9", btnLabel: "Next: Contract & Protocol →",
     ctaLabel: "See DNS on Skeleton →", ctaFn: "go('home')", ctaCls: "" },
-  { n: 3, short: "Comm. Pattern", sub: "1 of 8", cls: "teal", color: "#0f766e", where: "Step 3 of 7 · On the Arrow (API Contract + L7–L4 Pattern)",
-    title: "Define the API Contract & Pick 1 of 8 Communication Patterns",
-    body: "The <b>API Contract (L7)</b> defines <i>what</i> you ask for (e.g., <code>POST /v1/payments { amount: 20 }</code>). The <b>Communication Pattern</b> chooses <i>how</i> it travels: wait for 1 reply (Request–Response), keep a 2-way pipe open (WebSockets), reply 202 and finish later (Task Queue), or fan out (Kafka).",
-    note: "<b>Clear Distinction:</b> The API is the <b>menu/contract at L7</b> (executed inside App Server). Web APIs are optional — Queues/Kafka/files work too — as long as both sides agree on a schema.",
-    phoneStatus: "POST /v1/payments · Sync", btnLabel: "Next: OSI Wire →",
+  { n: 3, short: "Contract", sub: "& Protocol", cls: "teal", color: "#0f766e", where: "Step 3 of 7 · Agreed Shape (Contract) + Wire Rules (Protocol)",
+    title: "Contract & Protocol for Your Chosen Pattern",
+    body: "",
+    note: "<b>Remember Golden Rules #1 &amp; #2:</b> Every communication pattern MUST have a <b>Contract</b> (what it means) and a <b>Protocol</b> (wire rules that carry it). Only some need a Web <b>API</b>!",
+    phoneStatus: "Contract & Protocol locked", btnLabel: "Next: OSI Wire →",
     ctaLabel: "Explore All 8 Comm. Patterns →", ctaFn: "go('patterns')", ctaCls: "teal" },
   { n: 4, short: "OSI Wire", sub: "L7 → L1", cls: "purple", color: "#6d28d9", where: "Step 4 of 7 · Outside the Server (The Network Wire)",
     title: "Bytes Wrap Down OSI L7 → L1 & Cross the Network",
@@ -1168,25 +1168,43 @@ function viewStory() {
         <span class="la-plug amber ${scaleOn.obs?'on':''}">+ Multi-Region + Logs</span>
       </div>
     </div>`;
+  const step3Body = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2px;">
+      <div style="border:1.5px solid #93c5fd;background:#eff6ff;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <b style="font-size:11px;color:#1e3a8a;text-transform:uppercase;letter-spacing:0.4px;">1. Contract (What It Means)</b>
+          <span class="bp-api ${selectedPat<=5?'yes':selectedPat===6?'part':'no'}">${selectedPat<=5?'YES · Web API':selectedPat===6?'PARTIAL':'NO Web API'}</span>
+        </div>
+        <div style="font-size:12px;font-weight:800;color:#0f172a;">${sp.apiType}</div>
+        <code style="font-family:Consolas,monospace;font-size:10.5px;background:#fff;border:1px solid #bfdbfe;border-radius:5px;padding:5px 7px;color:#0f172a;">${sp.apiSchema}</code>
+      </div>
+      <div style="border:1.5px solid #6ee7b7;background:#ecfdf5;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;">
+        <b style="font-size:11px;color:#065f46;text-transform:uppercase;letter-spacing:0.4px;">2. Protocol (Wire Rules · L7–L4)</b>
+        <code style="font-family:Consolas,monospace;font-size:11px;background:#fff;border:1px solid #a7f3d0;border-radius:5px;padding:4px 7px;color:#0f172a;font-weight:700;">${pj.name}</code>
+        <div style="font-size:11px;color:#064e3b;line-height:1.38;">${pj.job}</div>
+      </div>
+    </div>
+    <div style="font-size:10.5px;color:#475569;margin-top:2px;">
+      Selected scenario: <b>${selectedPat}. ${sp.name}</b> (${sp.trigger}) ·
+      <span class="clickable" style="color:#1d4ed8;font-weight:800;text-decoration:underline;" onclick="setStory(0)">← Change pattern in Step 1</span>
+    </div>`;
   const mainBody = storyStep === 0 ? `
     <p style="margin-top:4px;font-size:clamp(10.5px,0.88vw,13px);">${sp.s1Body}</p>
     <div style="font-size:9.5px;font-weight:800;color:#475569;margin-top:6px;text-transform:uppercase;letter-spacing:0.5px;">Choose How Communication Starts (Not Always a Phone Tap!):</div>
     ${pickerGrid}`
-    : storyStep === 2 ? `
-    ${apiBar}
-    ${protoBar}
-    ${pickerGrid}`
+    : storyStep === 2 ? step3Body
     : storyStep === 3 ? `
     <p style="margin-top:2px;font-size:clamp(9.8px,0.8vw,12px);">${s.body}</p>
     ${step4OsiStrip}
     ${protoBar}`
     : storyStep === 6 ? step7Body
     : `<p style="margin-top:6px;">${s.body}</p>${storyStep===4?`${apiBar}${protoBar}`:""}`;
-  const cardNote = (storyStep === 0 || storyStep === 2) ? sp.note
+  const cardNote = storyStep === 0 ? sp.note
+    : storyStep === 2 ? s.note
     : storyStep === 6 ? (activeScaleCount ? `<b>Active Trade-offs (${activeScaleCount}/8):</b> ${activeCosts.slice(0,3).join(" · ")}${activeScaleCount>3?` · +${activeScaleCount-3} more`:""}` : s.note)
     : s.note;
   const cardTitle = storyStep === 0 ? sp.s1Title
-    : storyStep === 2 ? `Step 3 — ${sp.name} (${sp.trigger})`
+    : storyStep === 2 ? `Contract & Protocol — ${selectedPat}. ${sp.name}`
     : s.title;
   return `
     <div class="v-head">
