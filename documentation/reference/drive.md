@@ -252,8 +252,8 @@ Slide decks for the note Science of Backend. Revise the note as slides.
 
 | File | Purpose | Use case |
 |---|---|---|
+| `Science of Backend Engineering - Interactive Deck.gsite` | Note: Science of Backend Engineering - Interactive Deck | Study this topic |
 | `Science of Backend Engineering - Interactive Deck.html` | Note: Science of Backend Engineering - Interactive Deck | Study this topic |
-| `Science of Backend Engineering - MASTER STORYBOARD (33 Slides).gslides` | Slide deck: Science of Backend Engineering - MASTER STORYBOARD (33 Slides) | Revise one section |
 
 ## `The Notebook/2. Development/1. Fundamentals/02. Operating Systems/`
 
@@ -988,9 +988,9 @@ Folder for The IP Packet  Header, TTL, Fragmentation and MTU. Holds the notes of
 |---|---|---|
 | `0.9 The IP Packet  Header, TTL, Fragmentation and MTU.gdoc` | Note: The IP Packet  Header, TTL, Fragmentation and MTU | Study this topic |
 
-## `The Notebook/2. Development/1. Fundamentals/04. API/`
+## `The Notebook/2. Development/1. Fundamentals/04. Contracts/`
 
-Folder for API. Holds the notes of this topic.
+Folder for Contracts. Holds the notes of this topic.
 
 | File | Purpose | Use case |
 |---|---|---|
@@ -1002,17 +1002,25 @@ Folder for API. Holds the notes of this topic.
 | `0.4 REST API.gdoc` | Note: REST API | Study this topic |
 | `0.5 Security, Governance & Observability.gdoc` | Note: Security, Governance & Observability | Study this topic |
 
-## `The Notebook/2. Development/1. Fundamentals/04. API/Assets/`
+## `The Notebook/2. Development/1. Fundamentals/04. Contracts/Assets/`
 
 Folder for Assets. Holds the notes of this topic.
 
-## `The Notebook/2. Development/1. Fundamentals/04. API/Assets/Images/`
+## `The Notebook/2. Development/1. Fundamentals/04. Contracts/Assets/Images/`
 
 Folder for Images. Holds the notes of this topic.
 
 | File | Purpose | Use case |
 |---|---|---|
 | `12_API_Design_Patterns.jpg` | Note: 12_API_Design_Patterns | Study this topic |
+
+## `The Notebook/2. Development/1. Fundamentals/04. Contracts/Random Sources/`
+
+Folder for Random Sources. Holds the notes of this topic.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `Api-design-backend-30-patterns.pdf` | Note: Api-design-backend-30-patterns | Study this topic |
 
 ## `The Notebook/2. Development/1. Fundamentals/06. Database/`
 
