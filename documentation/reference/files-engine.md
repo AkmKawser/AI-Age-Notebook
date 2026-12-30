@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1646 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1647 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -1364,6 +1364,7 @@ The Networking series: note text, learning lists and builders.
 
 | File | Purpose | Use case |
 |---|---|---|
+| `book_note_coverage.json` | Data or settings: Book note coverage | Read by the script of the same area |
 | `note_standards_ledger.json` | Data or settings: Note standards ledger | Read by the script of the same area |
 | `pdf_library_events.jsonl` | File: Pdf library events | Kept with this topic |
 | `pdf_library_snapshot.json` | Data or settings: Pdf library snapshot | Read by the script of the same area |
