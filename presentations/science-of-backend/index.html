@@ -342,7 +342,37 @@
   .phone-status { font-size: 9.5px; font-weight: 700; color: var(--blue); min-height: 24px; line-height: 1.25; }
 
   .story-right { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; height: 100%; min-height: 0; }
-  .story-steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
+  .story-steps { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .scale-toggles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .sc-btn {
+    border: 1.3px solid #cbd5e1; border-radius: 7px; background: #f8fafc; padding: 5px 6px; text-align: left;
+    cursor: pointer; font-size: clamp(7.4px, 0.6vw, 9.2px); line-height: 1.18; transition: all 0.14s var(--ease);
+  }
+  .sc-btn:hover { border-color: var(--blue); background: #eff6ff; }
+  .sc-btn.on { border-color: var(--teal); background: #ecfdf5; box-shadow: 0 2px 8px rgba(15,118,110,0.2); }
+  .sc-btn b { display: block; font-size: 1.06em; color: var(--ink); }
+  .sc-btn.on b { color: #065f46; }
+  .sc-btn span { color: var(--muted); display: block; margin-top: 1px; }
+  .live-arch {
+    display: flex; flex-direction: column; gap: 5px; background: #fbfdff; border: 1.3px solid #cbd5e1;
+    border-radius: 8px; padding: 7px 10px;
+  }
+  .live-arch-row { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+  .la-box {
+    border: 2px solid var(--ink); background: #fff; border-radius: 7px; padding: 4px 10px;
+    font-size: clamp(8.2px, 0.68vw, 10.4px); font-weight: 800; color: var(--ink);
+  }
+  .la-plug {
+    border: 1.4px dashed #94a3b8; background: #f1f5f9; color: #94a3b8; border-radius: 6px;
+    padding: 3px 8px; font-size: clamp(7.4px, 0.6vw, 9.2px); font-weight: 700; transition: all 0.18s;
+  }
+  .la-plug.on {
+    border-style: solid; border-color: var(--teal); background: #d1fae5; color: #065f46;
+    box-shadow: 0 2px 8px rgba(15,118,110,0.18);
+  }
+  .la-plug.blue.on { border-color: var(--blue); background: #dbeafe; color: #1e3a8a; }
+  .la-plug.amber.on { border-color: var(--amber); background: #fef3c7; color: #92400e; }
+  .la-plug.purple.on { border-color: var(--purple); background: #ede9fe; color: #5b21b6; }
   .st-pill {
     border: 1.5px solid #cbd5e1; border-top: 4px solid #94a3b8; border-radius: 8px; background: #fff;
     padding: 8px 6px; text-align: center; cursor: pointer; transition: all 0.16s var(--ease);
@@ -710,6 +740,7 @@ let stack = ["blueprint"];
 let storyStep = 0;
 let selectedPat = 1;
 let pinnedPat = 0;
+let scaleOn = { cdn: false, gw: false, redis: false, lb: false, queue: false, s3: false, rep: false, obs: false };
 let activePat = 1;
 let activeLayer = "l7";
 
@@ -773,43 +804,63 @@ const STORY_PATS = {
 };
 
 const STORY = [
-  { n: 1, short: "Trigger", sub: "Event / Tap", cls: "", color: "#1d4ed8", where: "Step 1 of 6 · Where Communication Starts",
+  { n: 1, short: "Trigger", sub: "Event / Tap", cls: "", color: "#1d4ed8", where: "Step 1 of 7 · Where Communication Starts",
     title: "Communication Starts With a Trigger",
     body: "Not always a human tap! Depending on the pattern, the trigger is a phone/browser action, an external server (Stripe webhook), an internal DB/service event (Kafka), or a scheduled clock (2:00 AM batch).",
     note: "<b>Analogy:</b> Either you pick up the phone, someone calls you, an alarm rings, or an office memo goes out.",
     phoneStatus: "Trigger received…", btnLabel: "Next: DNS / Lookup →",
     ctaLabel: "Open Full Skeleton →", ctaFn: "go('home')", ctaCls: "primary" },
-  { n: 2, short: "DNS", sub: "Step 0", cls: "slate", color: "#475569", where: "Step 2 of 6 · Before Sending Bytes",
+  { n: 2, short: "DNS", sub: "Step 0", cls: "slate", color: "#475569", where: "Step 2 of 7 · Before Sending Bytes",
     title: "Address Lookup: “Where Do I Send This?” (DNS / Discovery)",
     body: "Computers cannot route to human domain names. The caller (phone, Stripe server, or internal service) checks its cache first, then asks DNS (or internal service discovery) for the destination IP address — often using Geo-DNS to pick the nearest region.",
     note: "<b>Real-World Detail:</b> DNS runs separately (UDP/TCP :53 or DoH) and caches results for a TTL so it isn't repeated on every message.",
     phoneStatus: "api.app.com → 104.18.22.9", btnLabel: "Next: Pick Pattern →",
     ctaLabel: "See DNS on Skeleton →", ctaFn: "go('home')", ctaCls: "" },
-  { n: 3, short: "Comm. Pattern", sub: "1 of 8", cls: "teal", color: "#0f766e", where: "Step 3 of 6 · On the Arrow (API Contract + L7–L4 Pattern)",
+  { n: 3, short: "Comm. Pattern", sub: "1 of 8", cls: "teal", color: "#0f766e", where: "Step 3 of 7 · On the Arrow (API Contract + L7–L4 Pattern)",
     title: "Define the API Contract & Pick 1 of 8 Communication Patterns",
     body: "The <b>API Contract (L7)</b> defines <i>what</i> you ask for (e.g., <code>POST /v1/payments { amount: 20 }</code>). The <b>Communication Pattern</b> chooses <i>how</i> it travels: wait for 1 reply (Request–Response), keep a 2-way pipe open (WebSockets), reply 202 and finish later (Task Queue), or fan out (Kafka).",
     note: "<b>Clear Distinction:</b> The API is the <b>menu/contract at L7</b> (executed inside App Server). Web APIs are optional — Queues/Kafka/files work too — as long as both sides agree on a schema.",
     phoneStatus: "POST /v1/payments · Sync", btnLabel: "Next: OSI Wire →",
     ctaLabel: "Explore All 8 Comm. Patterns →", ctaFn: "go('patterns')", ctaCls: "teal" },
-  { n: 4, short: "OSI Wire", sub: "L7 → L1", cls: "purple", color: "#6d28d9", where: "Step 4 of 6 · Outside the Server (The Network Wire)",
+  { n: 4, short: "OSI Wire", sub: "L7 → L1", cls: "purple", color: "#6d28d9", where: "Step 4 of 7 · Outside the Server (The Network Wire)",
     title: "Bytes Wrap Down OSI L7 → L1 & Cross the Network",
     body: "At the sender, data wraps through L7 (protocol rules) → L6 (TLS 1.3 + JSON/Protobuf/Avro) → L5 (Keep-Alive/connection) → L4 (TCP/UDP/QUIC + port) → L3 (IP) → L2 (MAC/Wi-Fi/Ethernet) → L1 (Radio/Fiber bits). At the receiver, it climbs back up L1 → L4.",
     note: "<b>Shared Bedrock Rule:</b> <b>L7–L4</b> differ across the 8 patterns. <b>L3–L1</b> (IP, MAC, Fiber/Wi-Fi) are the <b>exact same road</b> for every single pattern!",
     phoneStatus: "Traveling L7 → L1 → Server…", btnLabel: "Next: Server Door →",
     ctaLabel: "Zoom Into 7-Layer OSI Model →", ctaFn: "go('osi')", ctaCls: "primary" },
-  { n: 5, short: "Server Exec", sub: "NOT OSI!", cls: "amber", color: "#b45309", where: "Step 5 of 6 · Inside 1 Server (OS / RAM / CPU — Outside OSI!)",
+  { n: 5, short: "Server Exec", sub: "NOT OSI!", cls: "amber", color: "#b45309", where: "Step 5 of 7 · Inside 1 Server (OS / RAM / CPU — Outside OSI!)",
     title: "At L4 (:443), the Server OS Takes Over — 12 Execution Patterns",
     body: "Execution Patterns are <b>NOT inside the OSI model</b>. The millisecond L4 hands the socket to port :443, your server runs: Listener → Acceptor (accept queue) → Reader/epoll → Msg LB / SO_REUSEPORT → Worker Pool.",
     note: "<b>Analogy:</b> OSI is the highway <b>between</b> two buildings. The 12 Execution Patterns (0.1–0.12) are the <b>front door, receptionist, and worker desks inside 1 building</b>.",
     phoneStatus: "Inside Server RAM / CPU…", btnLabel: "Next: DB & Reply →",
     ctaLabel: "⚙ Open All 12 Execution Patterns →", ctaFn: "go('exec')", ctaCls: "amber" },
-  { n: 6, short: "DB & Reply", sub: "Complete", cls: "teal", color: "#0f766e", where: "Step 6 of 6 · Full System Design & Completion",
+  { n: 6, short: "DB & Reply", sub: "Complete", cls: "teal", color: "#0f766e", where: "Step 6 of 7 · Full System Design & Completion",
     title: "Backend Hits Cache / DB / Queue → Replies or Completes",
     body: "The worker checks Redis (~0.2 ms) or Primary DB (its own separate OSI trip on :5432!), saves state, optionally pushes slow work to a Queue/Log, and either sends the reply back L7 → L1 to the caller (sync/push) or archives/fans out the result (Kafka/batch)!",
-    note: "<b>Zoom Out:</b> Everything in Steps 1–6 lives together on the <b>Level 0 System Design Skeleton</b> — with NFR sizing math deciding when each dashed plug-in box is needed.",
-    phoneStatus: "✓ Paid $20 (HTTP 200 OK · 82 ms)", btnLabel: "Open Full Skeleton →",
-    ctaLabel: "◫ Open Level 0 Skeleton →", ctaFn: "go('home')", ctaCls: "primary" },
+    note: "<b>Next Step:</b> Day 1 works with just <b>Client → App Server → Primary DB</b>. Click <b>Step 7 (Scale It!)</b> to trigger real-world problems and watch the HLD upgrade live!",
+    phoneStatus: "✓ Paid $20 (HTTP 200 OK · 82 ms)", btnLabel: "Next: Scale It! →",
+    ctaLabel: "Next: Step 7 (Scale It!) →", ctaFn: "setStory(6)", ctaCls: "teal" },
+  { n: 7, short: "Scale It!", sub: "HLD Growth", cls: "amber", color: "#b45309", where: "Step 7 of 7 · Live HLD Evolution (Day 1 → 10M Users)",
+    title: "Trigger Real-World Problems — Watch Your Architecture Grow!",
+    body: "",
+    note: "<b>Rule of Senior Engineers:</b> Never add a dashed box on Day 1 without a real bottleneck. Toggle each <b>If:</b> problem above to see <b>what gets added</b> and its <b>trade-off</b>!",
+    phoneStatus: "Scaling live…", btnLabel: "Replay Story",
+    ctaLabel: "◫ Open Full Skeleton →", ctaFn: "go('home')", ctaCls: "primary" },
 ];
+
+const SCALE_ITEMS = [
+  ["cdn", "🌍 Global users lag", "+ CDN Edge", "blue", "Stale cache · purges"],
+  ["gw", "🛡 Abuse / Auth / Services", "+ API Gateway / WAF", "amber", "Extra hop · config risk"],
+  ["redis", "🐢 Repeated DB reads slow", "+ Redis Cache (RAM)", "", "Invalidation · stale reads"],
+  ["lb", "🔥 1 server CPU / SPOF", "+ LB (L4/L7) & App ×N", "blue", "Stateless app · ext sessions"],
+  ["queue", "⏳ Slow jobs block users", "+ Queue + Workers", "purple", "Eventual consistency · DLQ"],
+  ["s3", "🎬 Videos / Images / PDFs", "+ Object Storage (S3)", "", "Higher latency · egress"],
+  ["rep", "💾 DB CPU / disk full", "+ Replicas / Shards", "", "Lag · cross-shard joins"],
+  ["obs", "🚨 Outage / blind bugs", "+ Multi-Region + Logs", "amber", "Cloud bill · failover drills"],
+];
+
+function toggleScale(k) { scaleOn[k] = !scaleOn[k]; render(); }
+function setAllScale(v) { Object.keys(scaleOn).forEach(k => scaleOn[k] = v); render(); }
 
 function viewBlueprint() {
   const rows = [
@@ -1056,7 +1107,8 @@ function viewStory() {
     : storyStep === 2 ? sp.s3
     : storyStep === 3 ? sp.s4
     : storyStep === 4 ? sp.s5
-    : sp.s6;
+    : storyStep === 5 ? sp.s6
+    : `${Object.values(scaleOn).filter(Boolean).length}/8 Scale Plug-Ins ON`;
   const pickerGrid = `
     <div class="pat-picker">
       ${Object.entries(STORY_PATS).map(([id, p]) => `
@@ -1078,6 +1130,44 @@ function viewStory() {
           <span>${patObj.osi[id]}</span>
         </div>`).join("")}
     </div>`;
+  const activeScaleCount = Object.values(scaleOn).filter(Boolean).length;
+  const activeCosts = SCALE_ITEMS.filter(([k]) => scaleOn[k]).map(([, , lbl, , cost]) => `<b>${lbl}:</b> ${cost}`);
+  const step7Body = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+      <span style="font-size:clamp(8.8px,0.72vw,11px);color:#334155;"><b>Toggle real-world bottlenecks</b> — watch Day 1 grow into a 10M-user HLD:</span>
+      <div style="display:flex;gap:5px;">
+        <button class="st-btn" style="padding:3px 9px;font-size:10px;background:#0f766e;color:#fff;border-color:#0f766e;" onclick="setAllScale(true)">⚡ Scale to 10M</button>
+        <button class="st-btn" style="padding:3px 9px;font-size:10px;" onclick="setAllScale(false)">Reset Day 1</button>
+      </div>
+    </div>
+    <div class="scale-toggles">
+      ${SCALE_ITEMS.map(([k, prob, addLbl]) => `
+        <button type="button" class="sc-btn ${scaleOn[k]?'on':''}" onclick="toggleScale('${k}')">
+          <b>${scaleOn[k]?'✓ ':''}${prob}</b>
+          <span>${addLbl}</span>
+        </button>`).join("")}
+    </div>
+    <div class="live-arch">
+      <div class="live-arch-row">
+        <span class="la-plug blue ${scaleOn.cdn?'on':''}">+ CDN Edge</span>
+        <span class="la-plug amber ${scaleOn.gw?'on':''}">+ API GW / WAF</span>
+        <span class="la-plug ${scaleOn.redis?'on':''}">+ Redis Cache</span>
+      </div>
+      <div class="live-arch-row">
+        <span class="la-box">Client (${selectedPat===5?'Stripe':selectedPat===8?'Clock':'App'})</span>
+        <span style="font-size:10px;color:#1d4ed8;font-weight:800;">── OSI L7→L1 ──►</span>
+        <span class="la-box" style="border-color:#b45309;color:#92400e;">App Server${scaleOn.lb?' ×N':''}</span>
+        <span style="font-size:10px;color:#0f766e;font-weight:800;">── SQL ──►</span>
+        <span class="la-box">Primary DB</span>
+        <span class="la-plug ${scaleOn.rep?'on':''}">⇢ Replicas/Shards</span>
+      </div>
+      <div class="live-arch-row">
+        <span class="la-plug blue ${scaleOn.lb?'on':''}">+ LB (L4/L7)</span>
+        <span class="la-plug purple ${scaleOn.queue?'on':''}">+ Queue + Workers</span>
+        <span class="la-plug ${scaleOn.s3?'on':''}">+ Object Storage (S3)</span>
+        <span class="la-plug amber ${scaleOn.obs?'on':''}">+ Multi-Region + Logs</span>
+      </div>
+    </div>`;
   const mainBody = storyStep === 0 ? `
     <p style="margin-top:4px;font-size:clamp(10.5px,0.88vw,13px);">${sp.s1Body}</p>
     <div style="font-size:9.5px;font-weight:800;color:#475569;margin-top:6px;text-transform:uppercase;letter-spacing:0.5px;">Choose How Communication Starts (Not Always a Phone Tap!):</div>
@@ -1090,8 +1180,11 @@ function viewStory() {
     <p style="margin-top:2px;font-size:clamp(9.8px,0.8vw,12px);">${s.body}</p>
     ${step4OsiStrip}
     ${protoBar}`
+    : storyStep === 6 ? step7Body
     : `<p style="margin-top:6px;">${s.body}</p>${storyStep===4?`${apiBar}${protoBar}`:""}`;
-  const cardNote = (storyStep === 0 || storyStep === 2) ? sp.note : s.note;
+  const cardNote = (storyStep === 0 || storyStep === 2) ? sp.note
+    : storyStep === 6 ? (activeScaleCount ? `<b>Active Trade-offs (${activeScaleCount}/8):</b> ${activeCosts.slice(0,3).join(" · ")}${activeScaleCount>3?` · +${activeScaleCount-3} more`:""}` : s.note)
+    : s.note;
   const cardTitle = storyStep === 0 ? sp.s1Title
     : storyStep === 2 ? `Step 3 — ${sp.name} (${sp.trigger})`
     : s.title;
@@ -1122,7 +1215,7 @@ function viewStory() {
           </div>
         </div>
         <div style="font-size:10.5px;color:#475569;text-align:center;line-height:1.3;margin-top:8px;">
-          Click the <b>button</b> or any step <b>1–6</b> →
+          Click the <b>button</b> or any step <b>1–7</b> →
         </div>
       </div>
 
