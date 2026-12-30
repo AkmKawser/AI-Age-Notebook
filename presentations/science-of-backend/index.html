@@ -1562,10 +1562,12 @@ function viewOSI() {
       </div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:7px;flex-shrink:0;">
-      ${PATTERNS.map(pt => `
-        <button type="button" class="pp-chip ${pt.n===osiPat?'selected':''}" style="padding:4px 5px;text-align:center;" onclick="selectOsiPat(${pt.n})">
-          <b style="font-size:clamp(7.5px,0.62vw,9.4px);">${pt.n}. ${pt.name.split(' ')[0].replace('/','')}</b>
-        </button>`).join("")}
+      ${PATTERNS.map(pt => {
+        const sn = {1:"Req–Res",2:"Polling",3:"SSE",4:"WebSockets",5:"Webhooks",6:"Queue 202",7:"Kafka",8:"Batch"}[pt.n] || pt.name;
+        return `<button type="button" class="pp-chip ${pt.n===osiPat?'selected':''}" style="padding:4px 5px;text-align:center;" onclick="selectOsiPat(${pt.n})">
+          <b style="font-size:clamp(7.8px,0.64vw,9.8px);">${pt.n}. ${sn}</b>
+        </button>`;
+      }).join("")}
     </div>
     <div class="v-rule" style="margin:7px 0 8px;"></div>
     <div class="osi-layout" style="grid-template-columns:1.65fr 1fr;gap:12px;">
