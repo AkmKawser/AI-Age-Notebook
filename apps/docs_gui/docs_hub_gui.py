@@ -1038,49 +1038,26 @@ class DocsHubApp:
             f"Live disk read  ·  Last loaded: {now_12h()}  ·  Repo: {REPO_ROOT.name}"
         )
 
-        # Populate each tab
-        self._load_doc_tab("arch", [
-            {"label": "architecture.md", "path": ARCH_DIR / "architecture.md"},
-            {"label": "folderstructure.md", "path": ARCH_DIR / "folderstructure.md"},
-            {"label": "diagram_style_guide.md", "path": ARCH_DIR / "diagram_style_guide.md"},
-            {"label": "filenaming.md", "path": ARCH_DIR / "filenaming.md"},
-            {"label": "README.md", "path": REPO_ROOT / "README.md"},
-        ])
-
-        self._load_doc_tab("writing", [
+        # Populate ONLY the 3 focused tabs: Content Writing, Universal Rules, Dedicated Rules
+        writing_items = [
             {"label": "⚡ Quick Ref: Rule 169 & Rule 170", "content": self._build_writing_quick_ref(), "path": RULES_DIR / "universal_rules.md"},
             {"label": "note-gold-standard.md", "path": DOCS_DIR / "note-gold-standard.md"},
             {"label": "slide-gold-standard.md", "path": DOCS_DIR / "slide-gold-standard.md"},
-        ])
+        ]
+        course_items = self._build_course_items()
+        if course_items:
+            writing_items.append(course_items[0])
+        self._load_doc_tab("writing", writing_items)
 
         self._populate_rules_list()
 
         self._load_doc_tab("domains", [
-            {"label": "System Design (rules-system_design.md)", "path": RULES_DIR / "rules-system_design.md"},
+            {"label": "Development / System Design (rules-system_design.md)", "path": RULES_DIR / "rules-system_design.md"},
             {"label": "Coding (rules-coding.md)", "path": RULES_DIR / "rules-coding.md"},
             {"label": "Artificial Intelligence (rules-artificial_intelligence.md)", "path": RULES_DIR / "rules-artificial_intelligence.md"},
         ])
 
-        self._populate_pdf_kpis()
-        self._load_doc_tab("pdfs", self._build_pdf_items())
-        self._load_doc_tab("courses", self._build_course_items())
-
-        agent_items: list[dict] = []
-        guide_path = MULTI_AGENT_DIR / "MULTI_AGENT_GUIDE.md"
-        if guide_path.exists():
-            agent_items.append({"label": "MULTI_AGENT_GUIDE.md", "path": guide_path})
-        elif (MULTI_AGENT_DIR / "README.md").exists():
-            agent_items.append({"label": "multi_agent/README.md", "path": MULTI_AGENT_DIR / "README.md"})
-        if (MULTI_AGENT_DIR / "handoff_contract.md").exists():
-            agent_items.append({"label": "handoff_contract.md", "path": MULTI_AGENT_DIR / "handoff_contract.md"})
-        agents_dir = MULTI_AGENT_DIR / "agents"
-        if agents_dir.exists():
-            for p in sorted(agents_dir.glob("0[1-6]_*.md")):
-                agent_items.append({"label": p.name, "path": p})
-        self._load_doc_tab("agents", agent_items)
-
-        self._populate_diagrams_list()
-        self.status_var.set(f"Reloaded live from disk at {now_12h()} · {len(self.universal_rules)} universal rules · {pdf_count} PDFs · {len(self._diagram_files)} diagrams")
+        self.status_var.set(f"Reloaded live from disk at {now_12h()} · {len(self.universal_rules)} universal rules · 3 dedicated domain rule files")
 
     def _build_writing_quick_ref(self) -> str:
         r169 = self.rules_by_num.get("169", {}).get("body", "_Rule 169 not found in universal_rules.md._")
@@ -1375,16 +1352,11 @@ class DocsHubApp:
     def _current_tab_key(self) -> str:
         sel = self.notebook.select()
         mapping = {
-            str(self.tab_arch): "arch",
             str(self.tab_writing): "writing",
             str(self.tab_rules): "rules",
             str(self.tab_domains): "domains",
-            str(self.tab_pdfs): "pdfs",
-            str(self.tab_courses): "courses",
-            str(self.tab_agents): "agents",
-            str(self.tab_diagrams): "diagrams",
         }
-        return mapping.get(sel, "arch")
+        return mapping.get(sel, "writing")
 
     def _on_tab_changed(self, _event: tk.Event) -> None:
         key = self._current_tab_key()
