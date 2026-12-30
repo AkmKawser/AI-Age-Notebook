@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1637 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1639 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -263,6 +263,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `watch_diagrams.py` | Unified Diagram Watcher — merges watch_diagram_store.py and watch_diagram_overlap.py into one daemon. | Starts with start_watchers.ps1 and keeps running |
 | `watch_documentation.py` | Keeps the file documentation in step with the project folder and the Drive folder. | Starts with start_watchers.ps1 and keeps running |
 | `watch_github_autopush.py` | Automatically watch the AI-Age-Notebook repository and push updates to GitHub. | Starts with start_watchers.ps1 and keeps running |
+| `watch_pdf_library.py` | Track PDF books inside shared Google Drive folders (added, renamed, moved, modified, deleted). | Starts with start_watchers.ps1 and keeps running |
 | `watch_rules_gate.py` | Universal Rules gate and watcher (Rule 110). | Starts with start_watchers.ps1 and keeps running |
 | `watch_sheet_drive_sync.py` | Two-Way Sheet &lt;-> Drive Deletion Safety Watcher with Blocking GUI Approval (Rule 135). | Starts with start_watchers.ps1 and keeps running |
 | `watch_sheet_standards.py` | Unified Sheet & Standards Auto-Sync Watcher — watches ONLY the System Design Master Sheet. | Starts with start_watchers.ps1 and keeps running |
@@ -1361,6 +1362,7 @@ The Networking series: note text, learning lists and builders.
 | File | Purpose | Use case |
 |---|---|---|
 | `note_standards_ledger.json` | Data or settings: Note standards ledger | Read by the script of the same area |
+| `pdf_library_watch_config.json` | Data or settings: Pdf library watch config | Read by the script of the same area |
 | `sheet_autosync_log.md` | Note: Sheet autosync log | Read for this topic |
 | `sheet_drive_sync_alerts.md` | Note: Sheet drive sync alerts | Read for this topic |
 | `sheet_drive_sync_decisions.jsonl` | File: Sheet drive sync decisions | Kept with this topic |
