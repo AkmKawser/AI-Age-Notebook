@@ -1788,7 +1788,10 @@ class WatcherControlApp:
                 self.action_var.set(f"{'✓ Done' if code == 0 else '✗ Failed'}: {label}")
                 self.refresh_async()
 
-            self.root.after(0, done)
+            try:
+                self.root.after(0, done)
+            except Exception:
+                pass
 
         threading.Thread(target=work, daemon=True).start()
 
@@ -2024,12 +2027,12 @@ class WatcherControlApp:
         pdf_scanned_ok = pdf_details.get("count", 0) > 0
         pdf_job_ok = pdf_scanned_ok and len(unsynced_pdfs) == 0
         self.pdf_scan_badge.configure(
-            text=f"🔍 Scan: {'✓ OK (' + str(pdf_details.get('count', 0)) + ' PDFs)' if pdf_scanned_ok else '⚠ Not Scanned'}",
+            text=f"🔍 Scan: {'✓ ' + str(pdf_details.get('count', 0)) + ' PDFs' if pdf_scanned_ok else '⚠ Pending'}",
             bg="#DCFCE7" if pdf_scanned_ok else "#FEF3C7",
             fg="#166534" if pdf_scanned_ok else "#92400E",
         )
         self.pdf_job_badge.configure(
-            text=("✅ Job: ✓ All Books Synced to Source Links" if pdf_job_ok else f"⚠ Job Pending: {len(unsynced_pdfs)} book(s) NOT in Source Links"),
+            text=("✅ Job: ✓ In Source Links" if pdf_job_ok else f"⚠ Job: {len(unsynced_pdfs)} Not in Sheet"),
             bg="#DCFCE7" if pdf_job_ok else "#FEF3C7",
             fg="#166534" if pdf_job_ok else "#92400E",
         )
