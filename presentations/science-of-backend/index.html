@@ -481,6 +481,7 @@
     <button class="tb-btn" onclick="goBack()">← Zoom Out</button>
     <button class="tb-btn" onclick="go('blueprint')">📋 Foundation</button>
     <button class="tb-btn" onclick="go('story')">⚡ Trigger Story</button>
+    <button class="tb-btn" onclick="go('osi')">🧱 OSI Model</button>
     <button class="tb-btn" onclick="go('home')">◫ Skeleton</button>
     <button class="tb-btn" onclick="toggleFS()">⛶ Full (F)</button>
   </div>
@@ -903,6 +904,14 @@ function viewBlueprint() {
           </div>
         </div>
       </div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;background:#f8fafc;border:1.3px solid #cbd5e1;border-radius:8px;padding:5px 10px;font-size:clamp(8.2px,0.68vw,10.5px);flex-shrink:0;">
+        <b style="color:#0f172a;">FULL SEQUENCE:</b>
+        <span class="badge clickable" style="background:#475569;" onclick="storyStep=0;go('story')">1. Trigger</span> →
+        <span class="badge clickable" style="background:#1d4ed8;" onclick="info('api_contract')">2. Contract (L7)</span> →
+        <span class="badge clickable" style="background:#0f766e;" onclick="go('osi')">3. OSI L7–L4 (8 Patterns + Protocols)</span> →
+        <span class="badge clickable" style="background:#64748b;" onclick="openLayer('l3')">4. OSI L3–L1 (Shared Bedrock)</span> →
+        <span class="badge clickable" style="background:#b45309;" onclick="go('exec')">5. L4 :443 → 12 Exec Patterns (Inside Server)</span>
+      </div>
     </div>`;
 }
 
@@ -1050,6 +1059,15 @@ function viewStory() {
   const apiBar = `<div class="api-bar"><b>Contract:</b> <span>${sp.apiType}</span> <code>${sp.apiSchema}</code></div>`;
   const pj = PAT_PROTO_JOB[selectedPat] || PAT_PROTO_JOB[1];
   const protoBar = `<div class="proto-bar"><b>Protocol (Wire Rules):</b> <code>${pj.name}</code> <span>— ${pj.job}</span></div>`;
+  const patObj = PATTERNS.find(x => x.n === selectedPat) || PATTERNS[0];
+  const step4OsiStrip = `
+    <div class="osi-mini-grid" style="margin-top:2px;">
+      ${[["l7","L7 · App"],["l6","L6 · Pres"],["l5","L5 · Sess"],["l4","L4 · Trans"],["l3","L3 · Net"],["l2","L2 · Link"],["l1","L1 · Phys"]].map(([id,lbl]) => `
+        <div class="osi-mini ${id}" onclick="openLayer('${id}')" title="Click to inspect ${lbl}">
+          <b>${lbl}</b>
+          <span>${patObj.osi[id]}</span>
+        </div>`).join("")}
+    </div>`;
   const mainBody = storyStep === 0 ? `
     <p style="margin-top:4px;font-size:clamp(10.5px,0.88vw,13px);">${sp.s1Body}</p>
     <div style="font-size:9.5px;font-weight:800;color:#475569;margin-top:6px;text-transform:uppercase;letter-spacing:0.5px;">Choose How Communication Starts (Not Always a Phone Tap!):</div>
@@ -1058,7 +1076,11 @@ function viewStory() {
     ${apiBar}
     ${protoBar}
     ${pickerGrid}`
-    : `<p style="margin-top:6px;">${s.body}</p>${storyStep===3||storyStep===4?`${apiBar}${protoBar}`:""}`;
+    : storyStep === 3 ? `
+    <p style="margin-top:2px;font-size:clamp(9.8px,0.8vw,12px);">${s.body}</p>
+    ${step4OsiStrip}
+    ${protoBar}`
+    : `<p style="margin-top:6px;">${s.body}</p>${storyStep===4?`${apiBar}${protoBar}`:""}`;
   const cardNote = (storyStep === 0 || storyStep === 2) ? sp.note : s.note;
   const cardTitle = storyStep === 0 ? sp.s1Title
     : storyStep === 2 ? `Step 3 — ${sp.name} (${sp.trigger})`
