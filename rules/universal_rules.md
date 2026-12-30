@@ -2166,3 +2166,30 @@ _Dedicated standard for all animated Google Slides presentations across every su
   5. **Zero Raw Markdown Leaks:** Strip/render every `##`, `###`, `####`, `**`, and `` ` `` prefix cleanly (zero literal markdown symbols in the published Doc).
   6. **Standards Sync Enforcement:** Any older note **not** yet built to **Rule 158** stays flagged **`Needs Update`** (`Doc Sync`, Col `I`) in **`watch_standards_sync.py`** until rebuilt to match. Only notes on this newest standard may be marked **`Synced`**.
 - **Reference Implementation:** `Science of Backend Engineering` (`16je6iDXAxbsY5UTzozjf49kf_a0Azs1cw2cvjuz9RXY`) & `engine/scripts/universal_note_builder.py`.
+
+
+### Rule 159: Interactive HTML Decks Replace Google Slides (All 3 Projects, added 2026-12-30)
+
+- **Directive:** Starting **2026-12-30**, **Google Slides is retired for all new decks** across **`1. Coding`**, **`2. Development`**, and **`3. Artificial Intelligence`**. Every new topic presentation/deck MUST be built as a **single, self-contained, 100% interactive HTML file** (pure inline CSS/JS/SVG — zero external CDN dependencies, zero raster `<img>` blur, works both online and offline).
+- **Storage & Naming:**
+  1. **Local Repo:** Store source HTML decks cleanly under `presentations/<topic-slug>/index.html` (auto-pushed to GitHub).
+  2. **Google Drive:** Upload the standalone HTML file inside the **exact same `Slides - <Note Name>` subfolder** where Google Slides decks were placed (e.g., `01. Science of Backend / Slides - Science of Backend / Science of Backend Engineering - Interactive Deck.html`).
+  3. **Master Sheet (`Slides Link`, Column `D`):** Link directly to the uploaded Google Drive HTML file URL (`https://drive.google.com/file/d/<FILE_ID>/view`) with a clear label (e.g., `Open Interactive HTML Deck (7 Slides) ↗`).
+- **Legacy Google Slides:** Keep existing already-created Google Slides decks safely intact in Drive (**never** delete or trash without explicit user approval per Rules 135/136). Do **not** create new Google Slides / `.pptx` decks unless the user explicitly asks for one.
+- **Quality Standard:** Every interactive HTML deck must feature:
+  1. Clear **guided sequence navigation** (`← PREV` · numbered slide dots · big bold `NEXT →` + keyboard `←` / `→`) plus compact top-bar jump links.
+  2. **Zero console errors**, zero overflow/clipping inside 16:9 (`1406×791`), and full browser verification before delivery.
+  3. Interactive clickable layers, modals, live filtering/search, or animated problem-to-solution walkthroughs where appropriate.
+- **Reference Implementation:** `presentations/science-of-backend/index.html` (`1BE82jAas1C9-sbI91GLRo8H2y5XE0Cno`).
+
+
+### Rule 160: Mandatory Untracked `Ingestion/Random/` → Google Drive Upload Policy (All 3 Projects, added 2026-12-30)
+
+- **Directive (Mandatory — User Mandate):** Files placed in `Ingestion/Random/` **MUST stay untracked in Git (NEVER committed or pushed to GitHub)** and **MUST be 100% uploaded to their proper Google Drive folder** so no user file is ever lost.
+- **Exact Workflow for Every File in `Ingestion/Random/`:**
+  1. **Keep Untracked Locally:** Leave `Ingestion/Random/*` out of Git (never `git add` or `git add -f`).
+  2. **Verify Latest Category Name in Google Sheet First:** Before uploading or creating a folder, check the **live Master Index Google Sheet** for the topic's current official category name (e.g., `04. API` was renamed to **`04. Contracts`** in `1. Fundamentals!A30:C41`). Rename/create the matching Google Drive folder accordingly.
+  3. **Upload to `<Category>/Random Sources/` on Google Drive:** Upload the file into `<Category>/Random Sources/` (preserving original filename and MIME type) and verify the returned Drive File ID.
+  4. **Record in Master Sheet:** Log the uploaded Drive file in **`Source Links`** (`Category`, `Course Name`, `Course URL`, `Course Location` with Drive path + ID) and link it in **`_NoteSourcesDB`** to the target note so it appears in the teal Source Switcher (`O:V`).
+  5. **Keep Safe (Never Auto-Delete):** Never delete a file from `Ingestion/Random/` until its Google Drive upload is verified and the user explicitly asks to remove the local copy.
+- **Reference Implementation:** `Api-design-backend-30-patterns.pdf` → **`04. Contracts/Random Sources/`** (`1VgDQ3DUSZPPgQzFLKc1wyHBzS42gR1wq`), logged in `Source Links` & `_NoteSourcesDB` (`0.11 API & Contract Collection`).

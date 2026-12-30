@@ -1,6 +1,10 @@
-# Slide Gold Standard — Official Master Storyboard Template
+# Slide Gold Standard — Interactive HTML Decks (Legacy Google Slides Reference)
 
-> **Status:** FINAL & MANDATORY across every subject (`system-design`, `artificial-intelligence`, `coding`).  
+> [!IMPORTANT]
+> **SUPERSEDED BY RULE 159 (added 2026-12-30):** All **new** topic presentations across **`1. Coding`**, **`2. Development`**, and **`3. Artificial Intelligence`** MUST be built as **standalone, self-contained interactive HTML files** (`presentations/<topic-slug>/index.html`), uploaded into the note's `Slides - <Note Name>` Google Drive folder, and linked in Master Sheet Column `D` (`https://drive.google.com/file/d/<FILE_ID>/view`). Reference implementation: `presentations/science-of-backend/index.html` (`1BE82jAas1C9-sbI91GLRo8H2y5XE0Cno`).  
+> Existing Google Slides decks remain safely preserved in Drive for reference (never auto-deleted per Rules 135/136). The legacy specification below applies only when inspecting or updating older Google Slides decks.
+
+> **Status (Legacy):** Reference only for existing Google Slides decks.  
 > **Replaces:** Old per-section slide decks (9 separate decks per note).  
 > **Official Policy:** **ONE Master Storyboard Google Slides deck per note**, paired with the **9-Section Story Format** note (`documentation/note-gold-standard.md`). A reader who opens **only the slides** must master the whole topic without needing to open the Google Doc.
 

@@ -3,7 +3,7 @@
 This repository is actively worked on by **both Claude Code and Google Antigravity**. To keep every tool and machine synchronized without conflicts:
 
 1. **Always Read Universal Rules First**: Follow [`rules/universal_rules.md`](rules/universal_rules.md) as the single source of truth for every subject (including Rule 85: always respond in English).
-   - For writing any study note, always follow the official **9-Section Story Format** (replaces the old 22/24-section template) & **Blue `#1D4ED8` inline definition** voice in [`documentation/note-gold-standard.md`](documentation/note-gold-standard.md), **Pro C4-Plus** diagrams (`engine/scripts/pro_c4_diagrams.py`, Rule 113), and **ONE Master Storyboard Google Slides deck per note** ([`documentation/slide-gold-standard.md`](documentation/slide-gold-standard.md), shared opener `engine/scripts/gdocs_notes/slides/universal_opener.py`, cloud-only zero local `.pptx`).
+   - For writing any study note, always follow the official **9-Section Story Format** (replaces the old 22/24-section template) & **Blue `#1D4ED8` inline definition** voice in [`documentation/note-gold-standard.md`](documentation/note-gold-standard.md), **Pro C4-Plus** diagrams (`engine/scripts/pro_c4_diagrams.py`, Rule 113), and **ONE standalone interactive HTML deck per note** (Rule 159 — replaces Google Slides for all new decks, stored in `presentations/<topic-slug>/index.html` and uploaded to the note's `Slides - <Note Name>` Drive folder, zero new `.pptx`).
    - For System Design work, also follow [`rules/rules-system_design.md`](rules/rules-system_design.md) (including the Cloud-First `System Design — Master Outline & Document Directory`, its Rule 90).
    - A new rule for one subject only goes in `rules/rules-<subject>.md`; a rule for every subject goes in the universal file.
 2. **Sync Before & After Every Task (Rule 91)**:
@@ -270,3 +270,13 @@ share link in the table. There is no separate source file, list or folder.
 - **US Letter Portrait `8.5" × 11.0"`** (`0.65"` L/R, `0.58"` T/B → `7.20 in` / `518.4 pt` printable width) · **`9.8 pt` body (`1.18` spacing)** · **`15.0 pt` Option A `Heading 2` banners** · **`8.6 / 8.4 pt` tables & `Consolas` code** · **pure-SVG 4K diagrams (`7.15 in` wide, `3.85 in` max height, Rule 156)** · **Slide 1 preview `4.20 in`**.
 - **Anti-Gap Pagination:** `keep_with_next` on headings/subheads/images/captions, `cantSplit` on table rows, `widow_control` on paragraphs, **zero raw `##/###/####` leaks**.
 - **Sync Status:** Any note not built to Rule 158 stays **`Needs Update`** (`Doc Sync`) in `watch_standards_sync.py`.
+
+## Rule 159 — Interactive HTML Decks Replace Google Slides (All 3 Projects, added 2026-12-30)
+
+- **Google Slides is retired for all new decks.** Build every new deck as a **single self-contained interactive HTML file** stored at `presentations/<topic-slug>/index.html`, uploaded to the note's **`Slides - <Note Name>`** Drive subfolder, and linked in Master Sheet **`Slides Link` (Col `D`)**. Keep legacy Google Slides intact (never delete without approval).
+
+## Rule 160 — Mandatory Untracked `Ingestion/Random/` → Google Drive Upload Policy (All 3 Projects, added 2026-12-30)
+
+- **NEVER commit or push `Ingestion/Random/*` to GitHub** (keep untracked locally).
+- **100% of files dropped into `Ingestion/Random/` MUST be uploaded to Google Drive** so nothing is ever lost: check the **latest category name in the live Master Sheet** first, create/rename the matching Drive folder (`<Category>/Random Sources/`), upload the file, verify its Drive ID, and record it in **`Source Links`** + **`_NoteSourcesDB`**.
+- **Reference:** `Api-design-backend-30-patterns.pdf` → `04. Contracts/Random Sources/` (`1VgDQ3DUSZPPgQzFLKc1wyHBzS42gR1wq`).

@@ -613,9 +613,9 @@
 
 <div class="topbar">
   <div class="crumbs" id="crumbs"></div>
-  <div style="display:flex;gap:6px;">
+  <div style="display:flex;gap:5px;">
     <button class="tb-btn" onclick="goBack()">← Zoom Out</button>
-    <button class="tb-btn" onclick="go('pillars')">1. 6 Pillars</button>
+    <button class="tb-btn" onclick="go('pillars')">1. 2×3 Map</button>
     <button class="tb-btn" onclick="go('taxonomy')">2. All Concepts</button>
     <button class="tb-btn" onclick="go('blueprint')">3. Blueprint</button>
     <button class="tb-btn" onclick="go('scaling_bp')">4. Scaling Map</button>
@@ -865,6 +865,21 @@ const PAT_ICONS = {
   8: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/><path d="M19 3l2 2"/><path d="M5 3 3 5"/></svg>`,
 };
 
+const EXEC_ICONS = {
+  "0.1": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>`,
+  "0.2": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>`,
+  "0.3": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>`,
+  "0.4": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+  "0.5": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>`,
+  "0.6": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 11 15.5 7"/><path d="M8.5 13 15.5 17"/></svg>`,
+  "0.7": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><line x1="8.4" y1="10.7" x2="15.6" y2="6.3"/><line x1="8.4" y1="13.3" x2="15.6" y2="17.7"/><line x1="8.5" y1="12" x2="21" y2="12"/></svg>`,
+  "0.8": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M8.5 7 15.5 11"/><path d="M8.5 17 15.5 13"/></svg>`,
+  "0.9": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
+  "0.10": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+  "0.11": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+  "0.12": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/><circle cx="12" cy="14" r="1.5" fill="currentColor"/></svg>`,
+};
+
 const arrow = (lbl, col="#1d4ed8", rev=false) => `<div class="d-conn"><span>${lbl}</span><svg viewBox="0 0 42 20"><line x1="2" y1="10" x2="36" y2="10" stroke="${col}" stroke-width="2" class="${rev?'flow-line-rev':'flow-line'}"/><polygon points="${rev?'7,5 0,10 7,15':'35,5 42,10 35,15'}" fill="${col}"/><circle r="3" fill="${col}"><animateMotion dur="1.1s" repeatCount="indefinite" path="${rev?'M37,10 L4,10':'M4,10 L37,10'}"/></circle></svg></div>`;
 
 let stack = ["pillars"];
@@ -1059,75 +1074,187 @@ function viewPillars() {
   return `
     <div class="v-head">
       <div>
-        <div class="v-kicker">Master Mental Model · Slide 1 of 6 · Every Backend Request Is Data Flowing Through 6 Pillars</div>
-        <div class="v-title">The 2×3 Six-Pillar Data Flow Map</div>
+        <div class="v-kicker">Master Mental Model · Slide 1 of 7 · Merged 2×3 Architecture (Click Any Box!)</div>
+        <div class="v-title">The 2×3 Backend Master Map (Data Plane + System Plane)</div>
       </div>
       <div style="display:flex;gap:6px;flex-shrink:0;">
-        <button class="tb-btn" style="background:#1d4ed8;" onclick="go('blueprint')">Next: Blueprint →</button>
+        <button class="tb-btn" style="background:#1d4ed8;" onclick="go('taxonomy')">All 100+ Concepts →</button>
       </div>
     </div>
-    <div class="v-rule" style="margin:7px 0 8px;"></div>
-    <div class="v-body" style="gap:8px;justify-content:space-between;">
-      <div class="pillar-plane data">
-        <div class="pp-head data">
-          <span>DATA PLANE — Processes Every Live Byte in Milliseconds (MOVE → DECIDE → REST → MOVE)</span>
-          <span>Click any pillar →</span>
-        </div>
-        <div class="pillar-row">
-          <div class="pil-card move" onclick="info('p_move')">
-            <div class="pk" style="color:#1d4ed8;">Pillar 1 · Data in Transit</div>
-            <h4>MOVE</h4>
-            <p>Carries bytes across networks, wires &amp; sockets — DNS, HTTP/gRPC/WS, Kafka/SQS, and OSI L7–L1.</p>
-            <small>8 Patterns · HTTP/gRPC/WS · Kafka · DNS · CDN</small>
-          </div>
-          <div class="pil-card decide" onclick="info('p_decide')">
-            <div class="pk" style="color:#b45309;">Pillar 2 · Rules on Data</div>
-            <h4>DECIDE</h4>
-            <p>Judges, validates &amp; protects data: AuthN (401), AuthZ (403), HMAC, rate limits (429), idempotency.</p>
-            <small>API GW / WAF · JWT · OAuth2 · Rate Limit</small>
-          </div>
-          <div class="pil-card rest" onclick="info('p_rest')">
-            <div class="pk" style="color:#0f766e;">Pillar 3 · Data at Rest</div>
-            <h4>REST</h4>
-            <p>Holds data safely: fast volatile <b>RAM</b> (Redis ~0.2 ms) or durable <b>SSD</b> (Postgres, S3, Replicas).</p>
-            <small>Redis · Postgres · Cassandra · S3 · Shards</small>
-          </div>
-        </div>
-      </div>
+    <div class="v-rule" style="margin:5px 0 6px;"></div>
+    <div class="v-body" style="gap:6px;justify-content:space-between;">
+      <svg viewBox="0 0 1160 468" style="width:100%;flex:1;min-height:0;display:block;" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="mmBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="#1d4ed8"/></marker>
+          <marker id="mmTeal" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="#0f766e"/></marker>
+          <marker id="mmPurp" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="#6d28d9"/></marker>
+          <marker id="mmAmb" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="#b45309"/></marker>
+          <marker id="mmAmbR" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto"><polygon points="8,0 0,4 8,8" fill="#b45309"/></marker>
+          <marker id="mmSlate" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="#334155"/></marker>
+          <style>
+            .mm-box { cursor: pointer; transition: filter 0.16s ease, transform 0.16s ease; transform-box: fill-box; transform-origin: center; }
+            .mm-box:hover { filter: drop-shadow(0 6px 14px rgba(15,23,42,0.18)); transform: translateY(-2px); }
+          </style>
+        </defs>
 
-      <div class="pil-bridge" onclick="go('exec')">
-        <span>⚙ GOLD BRIDGE (MOVE ↔ RUN):</span>
-        <span style="color:#0f172a;">12 Backend Execution Patterns (0.1–0.12)</span>
-        <span>— Listener :443 → Acceptor → epoll → SO_REUSEPORT → Worker Pool</span>
-        <span class="badge amber">Explore All 12 →</span>
-      </div>
+        <!-- DATA PLANE OUTER DASHED CONTAINER -->
+        <rect x="18" y="6" width="1124" height="168" rx="10" fill="#f8fbff" stroke="#64748b" stroke-width="1.4" stroke-dasharray="7 5"/>
+        <text x="34" y="24" font-size="11" font-weight="800" fill="#1e3a8a" letter-spacing="0.5">DATA PLANE — WHAT HAPPENS TO USER DATA</text>
+        <text x="1126" y="24" text-anchor="end" font-size="10.5" font-weight="800" fill="#0f766e">Live Request Order: MOVE → DECIDE → REST → MOVE  ·  Arrows Below = Data Lifecycle</text>
 
-      <div class="pillar-plane sys">
-        <div class="pp-head sys">
-          <span>SYSTEM PLANE — Builds, Hosts &amp; Watches the Machinery 24/7</span>
-          <span>Click any pillar →</span>
-        </div>
-        <div class="pillar-row">
-          <div class="pil-card build" onclick="info('p_build')">
-            <div class="pk" style="color:#6d28d9;">Pillar 4 · Design &amp; Ship</div>
-            <h4>BUILD</h4>
-            <p>Requirements, Contracts/Schemas, code, tests, CI/CD, Canary deploys &amp; safe DB migrations.</p>
-            <small>OpenAPI · Protobuf · Avro · CI/CD · Tests</small>
-          </div>
-          <div class="pil-card run" onclick="info('p_run')">
-            <div class="pk" style="color:#0284c7;">Pillar 5 · Host &amp; Execute</div>
-            <h4>RUN</h4>
-            <p>Linux OS kernel, sockets, threads, event loops (epoll), Load Balancers, Containers &amp; K8s.</p>
-            <small>Nginx · Envoy · epoll · LB · Docker / K8s</small>
-          </div>
-          <div class="pil-card watch" onclick="info('p_watch')">
-            <div class="pk" style="color:#b91c1c;">Pillar 6 · Observe &amp; Recover</div>
-            <h4>WATCH</h4>
-            <p>Structured logs, p50/p95/p99 tail latency metrics, traces, alerts, failover &amp; backups.</p>
-            <small>Prometheus · Grafana · Traces · Failover</small>
-          </div>
-        </div>
-      </div>
+        <!-- 1. MOVE -->
+        <g class="mm-box" onclick="info('p_move')">
+          <rect x="34" y="34" width="310" height="128" rx="9" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.1"/>
+          <line x1="34" y1="80" x2="344" y2="80" stroke="#cbd5e1" stroke-width="1.2"/>
+          <text x="189" y="57" text-anchor="middle" font-size="15.5" font-weight="800" fill="#1d4ed8">1. MOVE</text>
+          <text x="189" y="73" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Data in Transit</text>
+          <text x="189" y="100" text-anchor="middle" font-size="11" fill="#475569">HTTP · Web pipes · Queues · Networks</text>
+          <text x="189" y="117" text-anchor="middle" font-size="11" fill="#475569">Traffic routing · Proxies · Messages</text>
+          <rect x="46" y="130" width="286" height="22" rx="5" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+          <text x="189" y="144.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e40af">8 Patterns · HTTP/gRPC/WS · Kafka · DNS · CDN</text>
+        </g>
+
+        <!-- 2. REST -->
+        <g class="mm-box" onclick="info('p_rest')">
+          <rect x="425" y="34" width="310" height="128" rx="9" fill="#ffffff" stroke="#0f766e" stroke-width="2.1"/>
+          <line x1="425" y1="80" x2="735" y2="80" stroke="#cbd5e1" stroke-width="1.2"/>
+          <text x="580" y="57" text-anchor="middle" font-size="15.5" font-weight="800" fill="#0f766e">2. REST</text>
+          <text x="580" y="73" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Data at Rest</text>
+          <text x="580" y="100" text-anchor="middle" font-size="11" fill="#475569">Memory · Databases · Indexes · Files</text>
+          <text x="580" y="117" text-anchor="middle" font-size="11" fill="#475569">Fast caches · Backups · Copies</text>
+          <rect x="437" y="130" width="286" height="22" rx="5" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1"/>
+          <text x="580" y="144.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f766e">Redis (~0.2 ms) · Postgres · Cassandra · S3 · Shards</text>
+        </g>
+
+        <!-- 3. DECIDE -->
+        <g class="mm-box" onclick="info('p_decide')">
+          <rect x="816" y="34" width="310" height="128" rx="9" fill="#ffffff" stroke="#6d28d9" stroke-width="2.1"/>
+          <line x1="816" y1="80" x2="1126" y2="80" stroke="#cbd5e1" stroke-width="1.2"/>
+          <text x="971" y="57" text-anchor="middle" font-size="15.5" font-weight="800" fill="#6d28d9">3. DECIDE</text>
+          <text x="971" y="73" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Rules on Data</text>
+          <text x="971" y="100" text-anchor="middle" font-size="11" fill="#475569">Login · Limits · Validation · Safety</text>
+          <text x="971" y="117" text-anchor="middle" font-size="11" fill="#475569">Permissions · Checks · Workflows</text>
+          <rect x="828" y="130" width="286" height="22" rx="5" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1"/>
+          <text x="971" y="144.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#5b21b6">API GW / WAF · JWT · OAuth2 · HMAC · Rate Limit</text>
+        </g>
+
+        <!-- ANIMATED ARROWS: MOVE <-> REST -->
+        <line x1="346" y1="84" x2="421" y2="84" stroke="#1d4ed8" stroke-width="2.1" marker-end="url(#mmBlue)"/>
+        <text x="384" y="76" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1d4ed8">save / read</text>
+        <circle r="3.5" fill="#1d4ed8"><animateMotion dur="1.4s" repeatCount="indefinite" path="M346,84 L421,84"/></circle>
+
+        <line x1="423" y1="110" x2="348" y2="110" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#mmTeal)"/>
+        <text x="384" y="126" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f766e">stored data</text>
+        <circle r="3.1" fill="#0f766e"><animateMotion dur="1.6s" begin="0.5s" repeatCount="indefinite" path="M423,110 L348,110"/></circle>
+
+        <!-- ANIMATED ARROWS: REST <-> DECIDE -->
+        <line x1="737" y1="84" x2="812" y2="84" stroke="#0f766e" stroke-width="2.1" marker-end="url(#mmTeal)"/>
+        <text x="775" y="76" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f766e">saved state</text>
+        <circle r="3.5" fill="#0f766e"><animateMotion dur="1.4s" begin="0.2s" repeatCount="indefinite" path="M737,84 L812,84"/></circle>
+
+        <line x1="814" y1="110" x2="739" y2="110" stroke="#6d28d9" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#mmPurp)"/>
+        <text x="775" y="126" text-anchor="middle" font-size="9.8" font-weight="700" fill="#6d28d9">allow / block</text>
+        <circle r="3.1" fill="#6d28d9"><animateMotion dur="1.6s" begin="0.7s" repeatCount="indefinite" path="M814,110 L739,110"/></circle>
+
+        <!-- VERTICAL CROSS-PLANE ARROWS -->
+        <line x1="86" y1="291" x2="86" y2="177" stroke="#334155" stroke-width="2.2" marker-end="url(#mmSlate)"/>
+        <circle r="3.6" fill="#334155"><animateMotion dur="2.1s" repeatCount="indefinite" path="M86,291 L86,177"/></circle>
+        <text x="98" y="224" font-size="10.5" font-weight="800" fill="#0f172a">BUILD → all</text>
+        <text x="98" y="238" font-size="9.5" fill="#475569">ships code &amp;</text>
+        <text x="98" y="250" font-size="9.5" fill="#475569">settings to all 6</text>
+
+        <line x1="712" y1="291" x2="712" y2="177" stroke="#0f766e" stroke-width="2.2" marker-end="url(#mmTeal)"/>
+        <circle r="3.6" fill="#0f766e"><animateMotion dur="2.0s" begin="0.4s" repeatCount="indefinite" path="M712,291 L712,177"/></circle>
+        <text x="724" y="224" font-size="10.5" font-weight="800" fill="#0f766e">RUN hosts</text>
+        <text x="724" y="238" font-size="9.5" fill="#475569">Data Plane</text>
+        <text x="724" y="250" font-size="9.5" fill="#475569">(CPU, memory, disk)</text>
+
+        <line x1="971" y1="175" x2="971" y2="289" stroke="#6d28d9" stroke-width="2.1" stroke-dasharray="6 4" marker-end="url(#mmPurp)"/>
+        <circle r="3.6" fill="#6d28d9"><animateMotion dur="2.2s" begin="0.8s" repeatCount="indefinite" path="M971,175 L971,289"/></circle>
+        <text x="983" y="224" font-size="10.5" font-weight="800" fill="#6d28d9">WATCH</text>
+        <text x="983" y="238" font-size="9.5" fill="#475569">monitors all</text>
+        <text x="983" y="250" font-size="9.5" fill="#475569">(speed, errors, logs)</text>
+
+        <!-- EXECUTION BRIDGE (MOVE <-> RUN) -->
+        <line x1="258" y1="164" x2="258" y2="195" stroke="#b45309" stroke-width="2.1" marker-start="url(#mmAmbR)" marker-end="url(#mmAmb)"/>
+        <text x="270" y="185" font-size="10" font-weight="800" fill="#92400e">arriving traffic</text>
+        <circle r="3.0" fill="#b45309"><animateMotion dur="1.1s" repeatCount="indefinite" path="M258,164 L258,195"/></circle>
+
+        <line x1="514" y1="268" x2="514" y2="300" stroke="#b45309" stroke-width="2.1" marker-start="url(#mmAmbR)" marker-end="url(#mmAmb)"/>
+        <text x="502" y="288" text-anchor="end" font-size="10" font-weight="800" fill="#92400e">OS &amp; worker threads</text>
+        <circle r="3.0" fill="#b45309"><animateMotion dur="1.1s" begin="0.3s" repeatCount="indefinite" path="M514,268 L514,300"/></circle>
+
+        <g class="mm-box" onclick="go('exec')">
+          <rect x="206" y="198" width="484" height="68" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+          <text x="448" y="216" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">⚙ Gold Execution Bridge (MOVE ↔ RUN): 12 Execution Patterns (0.1–0.12) · Click →</text>
+          <rect x="224" y="226" width="98" height="30" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+          <text x="273" y="245" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">1. Listen :443</text>
+          <line x1="324" y1="241" x2="342" y2="241" stroke="#b45309" stroke-width="1.8" marker-end="url(#mmAmb)"/>
+          <rect x="346" y="226" width="96" height="30" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+          <text x="394" y="245" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">2. Accept</text>
+          <line x1="444" y1="241" x2="462" y2="241" stroke="#b45309" stroke-width="1.8" marker-end="url(#mmAmb)"/>
+          <rect x="466" y="226" width="98" height="30" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+          <text x="515" y="245" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">3. Read (epoll)</text>
+          <line x1="566" y1="241" x2="584" y2="241" stroke="#b45309" stroke-width="1.8" marker-end="url(#mmAmb)"/>
+          <rect x="588" y="226" width="84" height="30" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+          <text x="630" y="245" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">4. Handle</text>
+          <circle r="3.8" fill="#d97709" opacity="0.9">
+            <animateMotion dur="2.6s" repeatCount="indefinite" path="M273,241 L394,241 L515,241 L630,241"/>
+          </circle>
+        </g>
+
+        <!-- SYSTEM PLANE OUTER DASHED CONTAINER -->
+        <rect x="18" y="293" width="1124" height="162" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4" stroke-dasharray="7 5"/>
+        <text x="34" y="444" font-size="11" font-weight="800" fill="#334155" letter-spacing="0.5">SYSTEM PLANE — HOW THE BACKEND IS BUILT, HOSTED, AND MONITORED</text>
+
+        <!-- 4. BUILD -->
+        <g class="mm-box" onclick="info('p_build')">
+          <rect x="34" y="302" width="310" height="126" rx="9" fill="#ffffff" stroke="#334155" stroke-width="2.1"/>
+          <line x1="34" y1="348" x2="344" y2="348" stroke="#cbd5e1" stroke-width="1.2"/>
+          <text x="189" y="325" text-anchor="middle" font-size="15.5" font-weight="800" fill="#1e293b">4. BUILD</text>
+          <text x="189" y="341" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Design &amp; Ship</text>
+          <text x="189" y="368" text-anchor="middle" font-size="11" fill="#475569">Design · Code · Tests · Deploys</text>
+          <text x="189" y="385" text-anchor="middle" font-size="11" fill="#475569">Version history · Safe rollouts</text>
+          <rect x="46" y="398" width="286" height="22" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+          <text x="189" y="412.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#334155">OpenAPI · Protobuf · Avro · CI/CD · Tests</text>
+        </g>
+
+        <!-- 5. RUN -->
+        <g class="mm-box" onclick="info('p_run')">
+          <rect x="425" y="302" width="310" height="126" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="2.1"/>
+          <line x1="425" y1="348" x2="735" y2="348" stroke="#fde68a" stroke-width="1.4"/>
+          <text x="580" y="325" text-anchor="middle" font-size="15.5" font-weight="800" fill="#b45309">5. RUN</text>
+          <text x="580" y="341" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Host &amp; Execute</text>
+          <text x="580" y="368" text-anchor="middle" font-size="11" fill="#475569">Servers · OS · Containers · Cloud</text>
+          <text x="580" y="385" text-anchor="middle" font-size="11" fill="#475569">Processes · Memory · Private networks</text>
+          <rect x="437" y="398" width="286" height="22" rx="5" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+          <text x="580" y="412.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#92400e">Nginx · Envoy · epoll · LB · Docker / K8s</text>
+        </g>
+
+        <!-- 6. WATCH -->
+        <g class="mm-box" onclick="info('p_watch')">
+          <rect x="816" y="302" width="310" height="126" rx="9" fill="#ffffff" stroke="#334155" stroke-width="2.1"/>
+          <line x1="816" y1="348" x2="1126" y2="348" stroke="#cbd5e1" stroke-width="1.2"/>
+          <text x="971" y="325" text-anchor="middle" font-size="15.5" font-weight="800" fill="#1e293b">6. WATCH</text>
+          <text x="971" y="341" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Monitor Health</text>
+          <text x="971" y="368" text-anchor="middle" font-size="11" fill="#475569">Logs · Metrics · Traces · Alerts</text>
+          <text x="971" y="385" text-anchor="middle" font-size="11" fill="#475569">Uptime goals · Health checks · Reports</text>
+          <rect x="828" y="398" width="286" height="22" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+          <text x="971" y="412.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#334155">Prometheus · Grafana · Traces · Failover</text>
+        </g>
+
+        <!-- ANIMATED ARROWS: BUILD -> RUN -> WATCH -->
+        <line x1="346" y1="364" x2="421" y2="364" stroke="#334155" stroke-width="2.1" marker-end="url(#mmSlate)"/>
+        <text x="384" y="355" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">deploy</text>
+        <circle r="3.5" fill="#334155"><animateMotion dur="1.5s" repeatCount="indefinite" path="M346,364 L421,364"/></circle>
+
+        <line x1="737" y1="364" x2="812" y2="364" stroke="#334155" stroke-width="2.1" marker-end="url(#mmSlate)"/>
+        <text x="775" y="355" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">health data</text>
+        <circle r="3.5" fill="#334155"><animateMotion dur="1.5s" begin="0.4s" repeatCount="indefinite" path="M737,364 L812,364"/></circle>
+
+        <!-- LEGEND -->
+        <text x="580" y="464" text-anchor="middle" font-size="10" fill="#64748b">Solid arrows = live request &amp; runtime paths  ·  Dashed arrows = responses &amp; monitoring  ·  Execution Bridge links incoming traffic (MOVE) to running servers (RUN)</text>
+      </svg>
 
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex-shrink:0;">
         <div class="found-card prod clickable" onclick="go('osi')" style="padding:4px 8px;"><b>8 Patterns + Protocols + OSI</b><span>= how <span class="pil-tag move" style="font-size:7px;padding:0.5px 4px;">MOVE</span> works on the wire</span></div>
@@ -2044,12 +2171,19 @@ function viewExec() {
       <div class="exec-grid">
         ${exec12.map(([num, title, desc, key, cls]) => {
           const usedBy = Object.entries(PAT_EXEC_MAP).filter(([,v])=>v.list.includes(num)).map(([k])=>`P${k}`);
+          const ic = cls==='teal'?'#0f766e':cls==='blue'?'#1d4ed8':cls==='purple'?'#6d28d9':'#b45309';
+          const bg = cls==='teal'?'#ecfdf5':cls==='blue'?'#eff6ff':cls==='purple'?'#f5f3ff':'#fffbeb';
           return `
           <div class="exec-card ${cls} clickable" onclick="info('${key}')">
             <div>
-              <div class="ek">Exec ${num} · Click ↗</div>
-              <h5>${title}</h5>
-              <p>${desc}</p>
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                <div>
+                  <div class="ek">Exec ${num} · Click ↗</div>
+                  <h5>${title}</h5>
+                </div>
+                <span class="pat-icon-sm" style="width:28px;height:28px;color:${ic};background:${bg};border-color:${ic}33;">${EXEC_ICONS[num]||''}</span>
+              </div>
+              <p style="margin-top:3px;">${desc}</p>
             </div>
             <div style="margin-top:3px;font-size:7.6px;font-weight:800;color:${usedBy.length?'#1d4ed8':'#64748b'};">
               ${usedBy.length ? `Used by: ${usedBy.join(', ')}` : 'Core OS foundation (all servers)'}
@@ -2077,7 +2211,7 @@ function render() {
   else if (cur === "exec") html = viewExec();
   stage.innerHTML = `<div class="view active">${html}</div>`;
 
-  const labels = { pillars: "6 Pillars (Data Flow)", taxonomy: "All Concepts Taxonomy", blueprint: "Foundation Blueprint", scaling_bp: "Blueprint 2 · Scaling", story: "Trigger → Reply Story", home: "Skeleton", osi: "OSI Model", layer_detail: `${activeLayer.toUpperCase()} Layer`, patterns: "All 8 Communication Patterns", pat_detail: `Pattern ${activePat}`, exec: "Server Execution" };
+  const labels = { pillars: "1. 2×3 Master Map", taxonomy: "All Concepts Taxonomy", blueprint: "Foundation Blueprint", scaling_bp: "Blueprint 2 · Scaling", story: "Trigger → Reply Story", home: "Skeleton", osi: "OSI Model", layer_detail: `${activeLayer.toUpperCase()} Layer`, patterns: "All 8 Communication Patterns", pat_detail: `Pattern ${activePat}`, exec: "Server Execution" };
   document.getElementById("crumbs").innerHTML = stack.map((id, i) => `
     ${i > 0 ? '<span class="crumb-sep">›</span>' : ''}
     <span class="crumb ${i === stack.length - 1 ? 'current' : ''}" onclick="jumpStack(${i})">${labels[id]}</span>`).join("");
@@ -2088,7 +2222,7 @@ function render() {
 }
 
 const MAIN_SEQ = [
-  { id: "pillars", label: "1. 6 Pillars" },
+  { id: "pillars", label: "1. 2×3 Map" },
   { id: "taxonomy", label: "2. All Concepts" },
   { id: "blueprint", label: "3. Blueprint" },
   { id: "scaling_bp", label: "4. Scaling Map" },
@@ -2128,7 +2262,7 @@ function renderBottomNav(cur) {
       <span style="font-size:12px;font-weight:800;color:#e2e8f0;white-space:nowrap;">SLIDE ${idx + 1} / ${MAIN_SEQ.length} · ${MAIN_SEQ[idx].label}</span>
     </div>
     <button class="seq-btn next" onclick="${nextItem ? `goSeq(${idx + 1})` : `goSeq(0)`}">
-      ${nextItem ? `NEXT: ${nextItem.label} →` : "↻ Restart: 1. 6 Pillars"}
+      ${nextItem ? `NEXT: ${nextItem.label} →` : "↻ Restart: 1. 2×3 Map"}
     </button>`;
 }
 
