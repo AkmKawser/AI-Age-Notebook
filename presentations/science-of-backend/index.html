@@ -508,9 +508,10 @@
   <div style="display:flex;gap:6px;">
     <button class="tb-btn" onclick="goBack()">← Zoom Out</button>
     <button class="tb-btn" onclick="go('blueprint')">1. Blueprint</button>
-    <button class="tb-btn" onclick="go('home')">2. Skeleton</button>
-    <button class="tb-btn" onclick="go('osi')">3. OSI Model</button>
-    <button class="tb-btn" onclick="go('story')">4. Story</button>
+    <button class="tb-btn" onclick="go('scaling_bp')">2. Scaling Map</button>
+    <button class="tb-btn" onclick="go('home')">3. Skeleton</button>
+    <button class="tb-btn" onclick="go('osi')">4. OSI Model</button>
+    <button class="tb-btn" onclick="go('story')">5. Story</button>
     <button class="tb-btn" onclick="toggleFS()">⛶ Full (F)</button>
   </div>
 </div>
@@ -520,7 +521,7 @@
 </div>
 
 <div class="bottombar">
-  <div id="bottomHint">Flow: <b>1. Foundation Blueprint</b> → <b>2. Skeleton</b> → <b>3. OSI Model</b> → <b>4. Interactive Story</b> (click any layer, box, or row to explore!)</div>
+  <div id="bottomHint">Flow: <b>1. Blueprint</b> → <b>2. Scaling Map (Blueprint 2)</b> → <b>3. Skeleton</b> → <b>4. OSI Model</b> → <b>5. Interactive Story</b></div>
   <div style="color:#6ee7b7;font-weight:700;">Progressive Zoom · Zero Static Images</div>
 </div>
 
@@ -946,11 +947,11 @@ function viewBlueprint() {
   return `
     <div class="v-head">
       <div>
-        <div class="v-kicker">Foundation Blueprint · Page 1 of 3 · Contract vs. API · Protocols · Patterns</div>
+        <div class="v-kicker">Foundation Blueprint · Page 1 of 4 · Contract vs. API · Protocols · Patterns</div>
         <div class="v-title">Foundation Blueprint</div>
       </div>
       <div style="display:flex;gap:6px;flex-shrink:0;">
-        <button class="tb-btn" style="background:#1d4ed8;" onclick="go('home')">Next: Skeleton (Page 2) →</button>
+        <button class="tb-btn" style="background:#1d4ed8;" onclick="go('scaling_bp')">Next: Scaling Map (Blueprint 2) →</button>
       </div>
     </div>
     <div class="v-rule" style="margin:8px 0 9px;"></div>
@@ -1069,6 +1070,58 @@ function hlExec(pat) {
     c.classList.toggle("dim", !list.includes(id));
   });
   if (note) note.innerHTML = `<b>Pattern ${pat}${pinnedPat===pat?' (pinned)':''}:</b> ${why} ${pinnedPat===pat?`<span class="clickable" style="color:#1d4ed8;font-weight:800;text-decoration:underline;margin-left:4px;" onclick="storyStep=0;go('story')">Open Story →</span>`:''}`;
+}
+
+function viewScalingBlueprint() {
+  const rows = [
+    [1, "Request–Response", "CPU & repeated DB reads", "easy", "Easiest", "Stateless LB + App ×N + Redis + Read Replicas"],
+    [2, "Short / Long Polling", "Wasted empty GETs or held idle sockets", "med", "Moderate", "ETag / 304 caching, epoll, or upgrade → SSE / WS"],
+    [3, "Server-Sent Events (SSE)", "Open TCP socket memory & proxy buffers", "med", "Moderate", "Non-blocking epoll, disable proxy buffering, Redis Pub/Sub"],
+    [4, "Push & WebSockets", "Stateful connections pinned to 1 server", "hard", "Hardest", "Sticky LB + SO_REUSEPORT (0.9) + Redis Pub/Sub bus"],
+    [5, "Webhooks (Reverse)", "Provider retry storms when you slow down", "med", "Moderate", "Fast 200 OK → Queue + Idempotency Key (0.10)"],
+    [6, "Task Queues (202)", "Spiky / slow jobs blocking web threads", "easy", "Built for spikes", "Queue buffers bursts; Workers autoscale independently"],
+    [7, "Pub/Sub & Kafka", "High write throughput & N-way fan-out", "easy", "Built for scale", "Add Partitions + Consumer Groups (independent offsets)"],
+    [8, "Cron / Batch / Stream", "Heavy nightly jobs starving live DB/users", "med", "Isolate it", "Dedicated Spark / Flink cluster + Read Replicas / S3"],
+  ];
+  return `
+    <div class="v-head">
+      <div>
+        <div class="v-kicker">Foundation Blueprint 2 · Page 2 of 4 · How Your Pattern Shapes Scaling</div>
+        <div class="v-title">Foundation Blueprint 2 — Comm. Patterns × Scaling</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0;">
+        <button class="tb-btn" style="background:#0f172a;" onclick="go('blueprint')">← Blueprint 1</button>
+        <button class="tb-btn" style="background:#1d4ed8;" onclick="go('home')">Next: Skeleton (Page 3) →</button>
+      </div>
+    </div>
+    <div class="v-rule" style="margin:8px 0 9px;"></div>
+    <div class="v-body" style="gap:9px;">
+      <div class="bp-banner" style="padding:8px 14px;">
+        <span><b class="hl">GOLDEN RULE #3 (SCALING):</b> Your <b>Communication Pattern</b> decides <b>what breaks first</b>. Switching the pattern itself (e.g., <b>Sync → Queue</b> or <b>Polling → SSE/WS</b>) is often the <b>10× better scaling fix</b>!</span>
+      </div>
+      <div class="bp-panel" style="flex:1;padding:10px 14px;">
+        <table class="bp-table" style="font-size:clamp(9px,0.78vw,12px);">
+          <thead>
+            <tr><th style="width:3%;">#</th><th style="width:19%;">Communication Pattern</th><th style="width:27%;">What Hurts First at Scale</th><th style="width:12%;">Scaling</th><th style="width:39%;">How You Scale It (Click Row → Animate Step 7!)</th></tr>
+          </thead>
+          <tbody>
+            ${rows.map(([n, name, hurt, cls, diff, how]) => `
+              <tr class="bp-row" onclick="selectedPat=${n};storyStep=6;go('story')">
+                <td><b>${n}</b></td>
+                <td><b>${name}</b></td>
+                <td style="color:#991b1b;font-weight:600;">${hurt}</td>
+                <td><span class="bp-api ${cls==='easy'?'yes':cls==='hard'?'no':'part'}" style="${cls==='hard'?'background:#fee2e2;color:#991b1b;':cls==='easy'?'background:#d1fae5;color:#065f46;':''}">${diff}</span></td>
+                <td style="font-weight:600;color:#0f172a;">${how}</td>
+              </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex-shrink:0;">
+        <div class="found-card clickable" onclick="selectedPat=6;storyStep=6;go('story')"><b>Slow Sync Blocking Users?</b><span>Switch <b>Request–Response → Task Queue (202)</b></span></div>
+        <div class="found-card build clickable" onclick="selectedPat=3;storyStep=6;go('story')"><b>Polling Hammering Your DB?</b><span>Switch <b>Short Polling → SSE / WebSockets</b></span></div>
+        <div class="found-card prod clickable" onclick="selectedPat=7;storyStep=6;go('story')"><b>5 Services Slowing Checkout?</b><span>Switch <b>5 Sync Calls → 1 Kafka Event</b></span></div>
+      </div>
+    </div>`;
 }
 
 function triggerSceneSVG(pat) {
@@ -1250,7 +1303,7 @@ function viewStory() {
         <div class="v-kicker">Page 4 · Interactive Story · Active Scenario: ${sp.trigger} — ${selectedPat}. ${sp.name}</div>
         <div class="v-title">From Trigger to Reply — Exact System Design Sequence</div>
       </div>
-      <button class="tb-btn" style="background:#0f172a;flex-shrink:0;" onclick="go('osi')">← Back to OSI (Page 3)</button>
+      <button class="tb-btn" style="background:#0f172a;flex-shrink:0;" onclick="go('osi')">← Back to OSI (Page 4)</button>
     </div>
     <div class="v-rule"></div>
     <div class="story-layout">
@@ -1311,10 +1364,10 @@ function advanceStory() { if (storyStep < STORY.length - 1) { storyStep++; rende
 function viewHome() {
   return `
     <div class="v-head">
-      <div><div class="v-kicker">Foundation Blueprint · Page 2 of 3 · Start Solid Day 1 Core — Plug In Only When an "If:" Trigger Breaks</div><div class="v-title">System Design Skeleton — When Each Component Is Needed</div></div>
+      <div><div class="v-kicker">Foundation Blueprint · Page 3 of 4 · Start Solid Day 1 Core — Plug In Only When an "If:" Trigger Breaks</div><div class="v-title">System Design Skeleton — When Each Component Is Needed</div></div>
       <div style="display:flex;gap:6px;flex-shrink:0;">
-        <button class="tb-btn" style="background:#0f172a;" onclick="go('blueprint')">← Page 1</button>
-        <button class="tb-btn" style="background:#1d4ed8;" onclick="go('osi')">Next: OSI Model (Page 3) →</button>
+        <button class="tb-btn" style="background:#0f172a;" onclick="go('scaling_bp')">← Blueprint 2</button>
+        <button class="tb-btn" style="background:#1d4ed8;" onclick="go('osi')">Next: OSI Model (Page 4) →</button>
       </div>
     </div>
     <div class="v-rule"></div>
@@ -1446,11 +1499,11 @@ function viewOSI() {
   return `
     <div class="v-head">
       <div>
-        <div class="v-kicker">Foundation Blueprint · Page 3 of 3 · Click Any Layer (L7–L1)!</div>
+        <div class="v-kicker">Foundation Blueprint · Page 4 of 4 · Click Any Layer (L7–L1)!</div>
         <div class="v-title">The 7-Layer OSI Model — Exact Layer Ownership</div>
       </div>
       <div style="display:flex;gap:6px;flex-shrink:0;">
-        <button class="tb-btn" style="background:#0f172a;" onclick="go('home')">← Page 2</button>
+        <button class="tb-btn" style="background:#0f172a;" onclick="go('home')">← Page 3</button>
         <button class="tb-btn" style="background:#1d4ed8;" onclick="go('patterns')">All 8 Communication Patterns →</button>
         <button class="tb-btn" style="background:#b45309;" onclick="go('exec')">⚙ All 12 Execution Patterns →</button>
         <button class="tb-btn" style="background:#0f766e;" onclick="go('story')">Next: Story →</button>
@@ -1684,6 +1737,7 @@ function render() {
   const stage = document.getElementById("stage");
   let html = "";
   if (cur === "blueprint") html = viewBlueprint();
+  else if (cur === "scaling_bp") html = viewScalingBlueprint();
   else if (cur === "story") html = viewStory();
   else if (cur === "home") html = viewHome();
   else if (cur === "osi") html = viewOSI();
@@ -1693,7 +1747,7 @@ function render() {
   else if (cur === "exec") html = viewExec();
   stage.innerHTML = `<div class="view active">${html}</div>`;
 
-  const labels = { blueprint: "Foundation Blueprint", story: "Trigger → Reply Story", home: "Skeleton", osi: "OSI Model", layer_detail: `${activeLayer.toUpperCase()} Layer`, patterns: "All 8 Communication Patterns", pat_detail: `Pattern ${activePat}`, exec: "Server Execution" };
+  const labels = { blueprint: "Foundation Blueprint", scaling_bp: "Blueprint 2 · Scaling", story: "Trigger → Reply Story", home: "Skeleton", osi: "OSI Model", layer_detail: `${activeLayer.toUpperCase()} Layer`, patterns: "All 8 Communication Patterns", pat_detail: `Pattern ${activePat}`, exec: "Server Execution" };
   document.getElementById("crumbs").innerHTML = stack.map((id, i) => `
     ${i > 0 ? '<span class="crumb-sep">›</span>' : ''}
     <span class="crumb ${i === stack.length - 1 ? 'current' : ''}" onclick="jumpStack(${i})">${labels[id]}</span>`).join("");
