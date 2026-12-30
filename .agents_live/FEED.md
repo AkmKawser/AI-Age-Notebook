@@ -1,5 +1,22 @@
 # Live agent activity (newest first, information only)
 
+- 11:31 [agent not identified] changed: .agents_live/events.jsonl
+- 11:31 [agent not identified] changed: .agents_live/FEED.md
+- 11:31 [agent not identified] changed: .agents_live/events.jsonl
+- 11:31 [agent not identified] changed: .agents_live/FEED.md
+- 11:31 [agent not identified] changed: engine/scripts/watch_pdf_library.py
+- 11:31 [agent not identified] changed: .agents_live/events.jsonl
+- 11:31 [agent not identified] changed: .agents_live/FEED.md
+- 11:31 [agent not identified] changed: .agents_live/events.jsonl
+- 11:31 [agent not identified] changed: .agents_live/FEED.md
+- 11:31 [agent not identified] changed: engine/state/sheet_standards_changelog_raw.json
+- 11:31 [agent not identified] changed: engine/state/note_standards_ledger.json
+- 11:31 [agent not identified] changed: documentation/standards-sync-status.md
+- 11:31 [agent not identified] changed: .agents_live/events.jsonl
+- 11:31 [agent not identified] changed: .agents_live/FEED.md
+- 11:31 [agent not identified] changed: .agents_live/events.jsonl
+- 11:31 [agent not identified] changed: .agents_live/FEED.md
+- 11:30 [agent not identified] commit: 7313889a Update project engine and documentation
 - 11:30 [agent not identified] changed: .agents_live/events.jsonl
 - 11:30 [agent not identified] changed: .agents_live/FEED.md
 - 11:30 [agent not identified] changed: .agents_live/events.jsonl
@@ -23,20 +40,3 @@
 - 11:30 [agent not identified] changed: .agents_live/FEED.md
 - 11:30 [agent not identified] changed: .agents_live/events.jsonl
 - 11:30 [agent not identified] changed: .agents_live/FEED.md
-- 11:30 [agent not identified] changed: engine/state/pdf_library_watch_config.json
-- 11:30 [agent not identified] changed: engine/scripts/watch_pdf_library.py
-- 11:30 [agent not identified] changed: engine/state/sheet_standards_changelog_raw.json
-- 11:30 [agent not identified] changed: engine/state/note_standards_ledger.json
-- 11:30 [agent not identified] changed: documentation/standards-sync-status.md
-- 11:30 [agent not identified] changed: .agents_live/events.jsonl
-- 11:30 [agent not identified] changed: .agents_live/FEED.md
-- 11:29 [agent not identified] changed: .agents_live/events.jsonl
-- 11:29 [agent not identified] changed: .agents_live/FEED.md
-- 11:29 [agent not identified] changed: .agents_live/events.jsonl
-- 11:29 [agent not identified] changed: .agents_live/FEED.md
-- 11:29 [agent not identified] changed: .agents_live/events.jsonl
-- 11:29 [agent not identified] changed: .agents_live/FEED.md
-- 11:29 [agent not identified] commit: 35d23953 Update project engine and documentation
-- 11:29 [agent not identified] changed: .agents_live/events.jsonl
-- 11:29 [agent not identified] changed: .agents_live/FEED.md
-- 11:29 [agent not identified] changed: .agents_live/events.jsonl

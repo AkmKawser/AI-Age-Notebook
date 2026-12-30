@@ -198,6 +198,49 @@ def write_status_md(cfg: dict, books: dict[str, dict], events: list[dict], stamp
     STATUS_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def run_from_json(json_path: str):
+    """Ingest a pre-scanned PowerShell JSON list (PDFs only), diff, and update status files."""
+    cfg = load_json(CONFIG_PATH, {"folders": [], "poll_seconds": 300, "pdf_only": True})
+    old_snap = load_json(SNAPSHOT_PATH, {"books": {}})
+    old_books = old_snap.get("books", {})
+    is_baseline = not SNAPSHOT_PATH.exists()
+
+    raw = json.loads(Path(json_path).read_text(encoding="utf-8-sig"))
+    items = raw if isinstance(raw, list) else raw.get("books", [])
+    default_folder = cfg["folders"][0] if cfg.get("folders") else {"id": "", "label": "Unknown", "subject": ""}
+    new_books: dict[str, dict] = {}
+    for it in items:
+        name = it.get("name", "")
+        if it.get("is_folder") or not name.lower().endswith(".pdf"):
+            continue
+        fid = it["id"]
+        new_books[fid] = {
+            "id": fid,
+            "name": name,
+            "rel_dir": it.get("rel_dir", "") or "",
+            "root_id": it.get("root_id", default_folder["id"]),
+            "root_label": it.get("root_label", default_folder["label"]),
+            "subject": it.get("subject", default_folder.get("subject", "")),
+            "size": str(it.get("size", "")),
+            "modifiedTime": it.get("modifiedTime", ""),
+        }
+
+    stamp = now_iso()
+    events = [] if is_baseline else diff_snapshots(old_books, new_books, stamp)
+    if events:
+        EVENTS_PATH.parent.mkdir(parents=True, exist_ok=True)
+        with EVENTS_PATH.open("a", encoding="utf-8") as ef:
+            for e in events:
+                ef.write(json.dumps(e, ensure_ascii=False) + "\n")
+
+    save_json(SNAPSHOT_PATH, {"updated_at": stamp, "count": len(new_books), "books": new_books})
+    write_status_md(cfg, new_books, events, stamp)
+    label = "Baseline created" if is_baseline else "Scan complete"
+    print(f"{label}: {len(new_books)} PDFs tracked, {len(events)} change(s) -> {STATUS_PATH}", flush=True)
+    for e in events:
+        print("  ", e, flush=True)
+
+
 def run_once(account: str = "kawserreading@gmail.com"):
     cfg = load_json(CONFIG_PATH, {"folders": [], "poll_seconds": 300, "pdf_only": True})
     old_snap = load_json(SNAPSHOT_PATH, {"books": {}})
@@ -233,6 +276,7 @@ def run_once(account: str = "kawserreading@gmail.com"):
 def main():
     ap = argparse.ArgumentParser(description="Watch shared Google Drive folders for PDF book changes.")
     ap.add_argument("--once", action="store_true", help="Run a single scan and exit.")
+    ap.add_argument("--import-json", help="Diff and update state from a PowerShell-scanned JSON file (PDFs only).")
     ap.add_argument("--interval", type=int, default=0, help="Polling interval in seconds (overrides config).")
     ap.add_argument("--add-folder", help="Add a Drive folder ID to watch config.")
     ap.add_argument("--label", default="", help="Human label for --add-folder.")
@@ -250,6 +294,10 @@ def main():
             print("Folder already configured.")
         if not args.once and not args.interval:
             return
+
+    if args.import_json:
+        run_from_json(args.import_json)
+        return
 
     if args.once:
         run_once(account=args.account)
