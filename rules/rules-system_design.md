@@ -81,3 +81,18 @@ Rule numbers and category letters are the same as before the split, so every ref
   6. `6. Deep Dives & Key Bottlenecks`
   7. `7. Failure Modes & Scaling Ladder (10× → 100×)`
   8. `8. Interview Follow-Ups & References`
+
+---
+
+### System Design Cognitive 8-Block Plug-In (Rule 169, added 2026-12-31)
+
+Every standard note in **`2. Development (System Design)`** follows the universal **Cognitive 8-Block Architecture** (`Rule 169`, [`documentation/note-gold-standard.md`](../documentation/note-gold-standard.md)) using these **System Design-specific domain slots**:
+
+1. **Block 1 Upfront Context:** State **Hardware & Software identity upfront** (CPU, RAM, SSD, network, OS process vs. physical machine — aligned with Rule 92).
+2. **Block 2 SD 4-Layer Map:** **`Pattern → Protocol → Style → Tool`** (e.g., `Pub/Sub → HTTP/gRPC → REST → Kafka`).
+3. **Block 3 Buildup:** Progress **`Simple → Single Server → Cache → Queue → Sharded / Distributed + HLD`**.
+4. **Block 4 Internals:** Show **byte/packet layouts, swimlane sequence diagrams, and MVCC/locking traces**.
+5. **Block 5 Code:** Production snippets plus **DB/SQL/concurrency/network tests**.
+6. **Block 6 Failures:** Cover **3 AM outages, deadlocks, OOM, split-brain, and cascading timeouts**.
+7. **Block 7 Decision Gate & Lock-In:** Include **latency vs. consistency vs. cost vs. availability (`CAP`, `ACID`) trade-offs** (`When NOT to Use`) + **3–5 Active-Recall Check Questions** + **1-Minute Cheat Sheet**.
+8. **Clean Textbook Prose:** Never leak internal rule IDs like `(Rule N)` or `(TOC roadmap: ...)` into reader-facing Google Docs.

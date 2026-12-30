@@ -2282,3 +2282,30 @@ _Dedicated standard for all animated Google Slides presentations across every su
   - Never auto-delete or auto-restore Google Drive files or Master Sheet rows (**Rule 135 & Rule 136**).
   - Never auto-guess inside-book titles/authors for newly added PDFs (**Rule 162**), rewrite human prose (`README.md`, study notes, HTML decks), or auto-resolve conflicting Git merge lines.
 - **Enforcement:** Enabled by default via the **`Auto-Heal (R168)`** engine in [`watcher_gui/watcher_control_gui.py`](../watcher_gui/watcher_control_gui.py) (60s per-watcher cooldown) and across all background watcher scripts.
+
+
+### Rule 169: Cognitive 8-Block Universal Note Architecture (All Projects, added 2026-12-31)
+
+- **Official Note Standard (All 3 Subjects):** Every study note across **`1. Coding`**, **`2. Development (System Design)`**, and **`3. Artificial Intelligence`** uses the **Cognitive 8-Block Universal Note Architecture** (*"Zoom In, Zoom Out, Stress-Test, Lock In"*), documented in [`documentation/note-gold-standard.md`](../documentation/note-gold-standard.md).
+- **5 Grounding Cognitive-Science Principles:**
+  1. **Concreteness Fading** *(Bruner / Fyfe)* — Everyday story first → visual map → formal definition → math/code.
+  2. **Cognitive Load Theory** *(Sweller)* — Chunked 3–4 sentence paragraphs, zero undefined jargon.
+  3. **Dual Coding** *(Paivio)* — Every key concept pairs a crisp pure-SVG 4K diagram with a short `What Figure N Teaches:` walkthrough.
+  4. **Variation / Contrastive Theory** *(Marton)* — Every topic teaches boundaries (`Do Not Confuse`, `Close Relatives`, `When NOT to Use`).
+  5. **Active Retrieval & Transfer** *(Testing Effect)* — `Pause & Guess:`, worked runnable example, and 3–5 Active-Recall Check questions + 1-Minute Cheat Sheet.
+- **Canonical Block Order (Blocks 0–8):**
+  - **Block 0 — Quick Anchor (Top):** Topic Title Banner + clickable HTML Deck link + 2× `1406×791` Slide 1 preview (Rule 159.4) + sky-blue `📌 TOPIC SENTENCE` box + `Full-Note Summary` 2-column table + `TL;DR (3 Things)`.
+  - **Block 1 — The Pain & Everyday Analogy:** External origin (what broke before this existed), concrete everyday metaphor, core definition, and **Domain Upfront Context**.
+  - **Block 2 — Big-Picture Map & Boundaries:** Zoom-Out ecosystem visual + **Domain 4-Layer Map** + `Do Not Confuse` collision box + official verbatim definitions *(no giant glossary wall — use inline Blue `#1D4ED8` definitions on first mention)*.
+  - **Block 3 — First-Principles Buildup:** Progressive stages (`Level 0 → Level 1 → Level 2 → Scale`), each fixing a flaw in the previous stage.
+  - **Block 4 — Inside the Black Box (Internals):** Zoom-In named parts, exact step-by-step trace, `Pause & Guess:` amber callout before reveals, mechanism diagrams, and *Going Deeper* senior tip.
+  - **Block 5 — Worked Example & Real Code:** One complete runnable example (teal-bordered `Consolas` code box) + line-by-line walkthrough + verification/test check.
+  - **Block 6 — Limits, Failures & Debugging:** Single `Symptom / Mistake → Why It Breaks → Fast Fix` playbook table covering beginner traps and production failures.
+  - **Block 7 — Decision Map & Synthesis:** Close-relatives comparison table + `When NOT to Use` gate + trade-offs + **3–5 Active-Recall Check Questions** + **1-Minute Cheat Sheet**.
+  - **Block 8 — Sources & Provenance:** Clean numbered `[1], [2]` references + exact **live** source counts matching `_NoteSourcesDB`.
+- **The 4 Directions of Complete Understanding:** **Backward (`WHY`)** = Blocks 1 + 3 · **Inward (`INTERNAL`)** = Blocks 4 + 5 · **Outward (`EXTERNAL`)** = Blocks 2 + 7 · **Downward (`EDGE / STRESS`)** = Blocks 6 + 7 (`Active-Recall Check` + `1-Minute Cheat Sheet`).
+- **Clean Textbook Voice (Zero Internal Jargon Leaks):** Never leak internal agent labels such as `(Rule N)`, `(Rule 138)`, or `(TOC roadmap: ...)` into reader-facing Google Docs. Internal rule IDs live strictly in `rules/*.md`, never inside study notes.
+- **3-Domain Plug-In Rules:** Domain-specific Block 1–7 slots are defined in:
+  - **Development / System Design:** [`rules/rules-system_design.md`](rules-system_design.md)
+  - **Coding:** [`rules/rules-coding.md`](rules-coding.md)
+  - **Artificial Intelligence:** [`rules/rules-artificial_intelligence.md`](rules-artificial_intelligence.md) (`AI-Rule 2`)
