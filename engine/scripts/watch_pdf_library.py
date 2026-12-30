@@ -160,11 +160,11 @@ def write_status_md(cfg: dict, books: dict[str, dict], events: list[dict], stamp
         "",
         "## Watched Folders",
         "",
-        "| Label | Subject | Drive Folder ID |",
-        "|---|---|---|",
+        "| Label | Account | Subject | Drive Folder ID |",
+        "|---|---|---|---|",
     ]
     for f in cfg.get("folders", []):
-        lines.append(f"| `{f['label']}` | {f.get('subject', '—')} | `{f['id']}` |")
+        lines.append(f"| `{f['label']}` | `{f.get('account', 'kawserrabbi3@gmail.com')}` | {f.get('subject', '—')} | `{f['id']}` |")
 
     lines += ["", "## Recent Events (Last 30)", ""]
     recent = []
@@ -220,6 +220,7 @@ def run_from_json(json_path: str):
             "rel_dir": it.get("rel_dir", "") or "",
             "root_id": it.get("root_id", default_folder["id"]),
             "root_label": it.get("root_label", default_folder["label"]),
+            "account": it.get("account", default_folder.get("account", "kawserrabbi3@gmail.com")),
             "subject": it.get("subject", default_folder.get("subject", "")),
             "size": str(it.get("size", "")),
             "modifiedTime": it.get("modifiedTime", ""),
@@ -232,6 +233,20 @@ def run_from_json(json_path: str):
         with EVENTS_PATH.open("a", encoding="utf-8") as ef:
             for e in events:
                 ef.write(json.dumps(e, ensure_ascii=False) + "\n")
+        live_events = REPO / ".agents_live" / "events.jsonl"
+        try:
+            live_events.parent.mkdir(parents=True, exist_ok=True)
+            with live_events.open("a", encoding="utf-8") as lf:
+                for e in events:
+                    lf.write(json.dumps({
+                        "t": time.time(),
+                        "kind": "pdf_library",
+                        "what": f"{e['event']} ({e.get('root','')}): {e.get('name') or e.get('new_name','')}",
+                        "agent": "pdf-library-watcher",
+                        "session": "",
+                    }, ensure_ascii=False) + "\n")
+        except Exception:
+            pass
 
     save_json(SNAPSHOT_PATH, {"updated_at": stamp, "count": len(new_books), "books": new_books})
     write_status_md(cfg, new_books, events, stamp)

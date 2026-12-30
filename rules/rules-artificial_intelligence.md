@@ -6,7 +6,7 @@ Subject-specific mandatory rules for **Project 3 — `3. Artificial Intelligence
 
 ## AI-Rule 1: Mandatory Primary Book Library (`3.AGENTIC AI/.BOOKS`)
 
-- **Official Primary Source Folder (Google Drive):** **`3.AGENTIC AI/.BOOKS`** (`1QubxDteAN7dULbvRKBqFRaSCOrspn6S2`, parent `3.AGENTIC AI` `1SkyJAaSBDjQdP52IJoa21da7z--xgYw6`).
+- **Official Primary Source Folder (Google Drive):** **`3.AGENTIC AI/.BOOKS`** (`1brht1l8556Jv_SF8DSpRc1Ij3qE-InZO`, account `kawserrabbi3@gmail.com`, parent `3.AGENTIC AI` `1KYBHAnWnG3NQDDDDuPCFvBwzbJGytFnl`).
 - **Scope:** All PDFs + companion code repo (`An-Illustrated-Guide-To-AI-Agents-main`) currently in this folder — and **every future book added to it** — serve as the **mandatory primary knowledge base** for writing notes in `3. Artificial Intelligence`.
 - **AI Master Outline Sheet:** `Artificial Intelligence — Master Outline & Document Directory` (`1uT0dggweXPYVQ0SkoLJtqhGOrgRGnbVx7dJYEOVa6YM`).
 
