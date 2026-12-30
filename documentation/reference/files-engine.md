@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1642 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1643 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -1380,6 +1380,7 @@ The Networking series: note text, learning lists and builders.
 | `standards_sync_tab.txt` | File: Standards sync tab | Kept with this topic |
 | `watch_sheet_drive_sync.lock` | File: Watch sheet drive sync | Kept with this topic |
 | `watch_standards_sync.lock` | File: Watch standards sync | Kept with this topic |
+| `watcher_task_history.jsonl` | File: Watcher task history | Kept with this topic |
 
 ## `engine/subjects/`
 
