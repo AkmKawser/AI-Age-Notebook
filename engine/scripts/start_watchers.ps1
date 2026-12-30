@@ -1,4 +1,4 @@
-# Start all 10 repository watchers silently in the background (safe to re-run; single-instance locked)
+# Start all 9 repository watchers silently in the background (safe to re-run; single-instance locked)
 $repo = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 Start-Process pythonw -ArgumentList "`"$repo\engine\scripts\watch_universal_rules.py`"" -WindowStyle Hidden
 Start-Process pythonw -ArgumentList "`"$repo\engine\scripts\watch_github_autopush.py`"" -WindowStyle Hidden
@@ -12,8 +12,4 @@ $pdfRunning = Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" | Wh
 if (-not $pdfRunning) {
   Start-Process powershell -ArgumentList "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$repo\engine\scripts\run_pdf_library_watch.ps1`" -Watch" -WindowStyle Hidden
 }
-$deckRunning = Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" | Where-Object { $_.CommandLine -like '*run_html_deck_sync.ps1*-Watch*' }
-if (-not $deckRunning) {
-  Start-Process powershell -ArgumentList "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$repo\engine\scripts\run_html_deck_sync.ps1`" -Watch" -WindowStyle Hidden
-}
-Write-Output "Started all 10 repository watchers (8 Python + PDF Book Library Drive Watcher + HTML Deck Sync Watcher)."
+Write-Output "Started all 9 repository watchers (8 Python + PDF Book Library Drive Watcher; HTML Deck Parity merged into Standards & Sheet <-> Drive Sync)."

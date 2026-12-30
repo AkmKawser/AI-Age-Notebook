@@ -66,9 +66,9 @@ WATCHERS: list[dict] = [
         "daemon_args": ["--watch"],
         "once_cmd": [
             "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
-            f"$env:AGY_ACCOUNT='kawserreading@gmail.com'; python \"{SCRIPTS_DIR / 'watch_sheet_standards.py'}\" --once",
+            f"$env:AGY_ACCOUNT='kawserreading@gmail.com'; python \"{SCRIPTS_DIR / 'watch_sheet_standards.py'}\" --once; & \"{SCRIPTS_DIR / 'run_html_deck_sync.ps1'}\" -Once",
         ],
-        "desc": "Tracks Doc/Slide standard SHA256 hashes and monitors Master Sheet <-> Drive sync.",
+        "desc": "Tracks Doc/Slide standard SHA256 hashes, Doc <-> HTML Deck parity, Rule 159.4 previews, and Master Sheet <-> Drive sync.",
         "log": REPO_ROOT / "documentation" / "standards-sync-status.md",
         "cols": (
             ("ord", "#", 28, False, "center"),
@@ -225,6 +225,8 @@ WATCHER_JOBS: list[dict] = [
             "8. [Needs AI] Run authenticated live OAuth Sheet scan if background pythonw lacks Antigravity credentials (turns Sheet Live Read = YES).",
             "9. [Needs AI] Review and resolve Sheet ↔ Drive deletion approval alerts with the user (Rule 135 & Rule 136 .trash quarantine).",
             "10. [Needs AI] Upgrade any notes/decks flagged Needs Update to match the current active standard.",
+            "11. [Script Auto] Compare paired Google Doc vs. Interactive HTML Deck modifiedTime, local <-> Drive HTML sync, and Rule 159.4 top previews (run_html_deck_sync.ps1).",
+            "12. [Needs AI] Update any HTML deck flagged Deck Outdated whenever its paired Google Doc changed more recently, then refresh Slide 1 preview.",
         ],
     },
     {
@@ -608,10 +610,25 @@ def query_watcher_cards_data(git_info: dict, events: list[dict]) -> dict[str, di
             std_rows.append(("warn", (len(std_rows) + 1, "ALERT", "🤖 Needs AI", f"{al_cnt} Sheet <-> Drive deletion approval alert(s)", "Rule 135 — ask user/AI to review", _fmt_mtime(alerts_md))))
     if not live_read:
         std_rows.append(("err", (len(std_rows) + 1, "OFFLINE", "🤖 Needs AI", "Sheet Live Read = False (background token missing)", "Run live OAuth scan via Agent", last_scan_12)))
+    deck_snap_path = STATE_DIR / "html_deck_sync_snapshot.json"
+    deck_summary = ""
+    if deck_snap_path.exists():
+        try:
+            ds = json.loads(deck_snap_path.read_text(encoding="utf-8-sig"))
+            for pr in ds.get("pairs", []):
+                par = str(pr.get("parity_status") or "—")
+                slv = str(pr.get("solver") or "✓ Done")
+                dsync = str(pr.get("drive_sync") or "—")
+                tprev = str(pr.get("top_preview") or "—")
+                tag = "ok" if par.startswith("✓") and dsync.startswith("✓") and tprev.startswith("✓") else ("warn" if "⚙" in slv else "err")
+                std_rows.append((tag, (len(std_rows) + 1, f"HTML {par}", slv, f"{pr.get('code', '')} — {pr.get('title', '')}", f"Drive: {dsync} · {tprev}", f"Doc: {_short(pr.get('doc_modified', '—'), 19)}")))
+            deck_summary = f"  ·  HTML Decks: {ds.get('synced_count', 0)}/{ds.get('total_pairs', 0)} Synced ({ds.get('outdated_count', 0)} Outdated)"
+        except Exception:
+            deck_summary = ""
     out["watch_sheet_standards.py"] = {
-        "summary": f"Doc Hash: {doc_h}  ·  Slide Hash: {slide_h}  ·  Sheet Live Read: {'YES ✓' if live_read else 'OFFLINE ⚠ (Needs AI OAuth)'}\nLast scan: {last_scan_12}",
-        "tone": "ok" if live_read else "warn",
-        "hdr": f"Tracked Standard Fingerprints & Sheet Alerts ({len(std_rows)} items)",
+        "summary": f"Doc Hash: {doc_h}  ·  Slide Hash: {slide_h}  ·  Sheet Live Read: {'YES ✓' if live_read else 'OFFLINE ⚠ (Needs AI OAuth)'}{deck_summary}\nLast scan: {last_scan_12}",
+        "tone": "ok" if (live_read and "0 Outdated" in deck_summary) else "warn",
+        "hdr": f"Tracked Standards, Sheet Alerts & HTML Deck Parity ({len(std_rows)} items)",
         "rows": std_rows,
     }
 
@@ -829,6 +846,21 @@ def query_task_audit(running: dict[str, list[int]], git_info: dict, events: list
         approvals = re.findall(r"\[APPROVAL NEEDED[^\]]*\]", atxt)
         if approvals:
             add_inc("ALERT", std_title, f"{len(approvals)} unresolved Sheet <-> Drive deletion approval alert(s) in sheet_drive_sync_alerts.md", _fmt_mtime(alerts_md))
+    deck_snap_a = STATE_DIR / "html_deck_sync_snapshot.json"
+    if deck_snap_a.exists():
+        try:
+            ds_a = json.loads(deck_snap_a.read_text(encoding="utf-8-sig"))
+            for pr in ds_a.get("pairs", []):
+                if str(pr.get("parity_status") or "").startswith("⚠"):
+                    add_inc("PENDING", std_title, f"{pr.get('code')} HTML deck outdated (Doc modified {pr.get('doc_modified')} > Deck {pr.get('drive_modified') or pr.get('local_mtime')})", ds_a.get("updated_at") or now_str)
+                elif str(pr.get("top_preview") or "").startswith("⚠"):
+                    add_inc("PENDING", std_title, f"{pr.get('code')} missing Rule 159.4 top link/preview screenshot in Google Doc", ds_a.get("updated_at") or now_str)
+                elif str(pr.get("drive_sync") or "").startswith("⚙"):
+                    add_inc("PENDING", std_title, f"{pr.get('code')} local HTML differs from Google Drive copy — re-upload in place", ds_a.get("updated_at") or now_str)
+                else:
+                    add_done(std_title, f"✓ {pr.get('code')} Doc ↔ HTML Deck synced + Rule 159.4 preview verified", ds_a.get("updated_at") or now_str)
+        except Exception:
+            pass
 
     # 7. PDF Book Library Watcher (separate Book -> Note content items from watcher/system fixes!)
     book_note_pending: list[dict] = []
