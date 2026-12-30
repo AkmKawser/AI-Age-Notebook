@@ -1,7 +1,7 @@
 # Standards Sync Status (Auto-Generated · Dual Doc/Slide v3)
 
 > Managed by `engine/scripts/watch_standards_sync.py`. Do not edit by hand.
-> **Last Scan:** `2026-12-30 07:10` · **Doc Hash:** `DOC-620f8f8e` · **Slide Hash:** `SLD-281be5ef` · **Sheet Live Read:** `False`
+> **Last Scan:** `2026-12-30 07:11` · **Doc Hash:** `DOC-620f8f8e` · **Slide Hash:** `SLD-281be5ef` · **Sheet Live Read:** `False`
 > **Master Sheet:** [`1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`](https://docs.google.com/spreadsheets/d/1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0/edit)
 
 ## 1. Summary Dashboard
