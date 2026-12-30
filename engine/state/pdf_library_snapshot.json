@@ -1250,7 +1250,10 @@
       "related_written_notes": [],
       "used_in_notes": [],
       "missing_from_notes": [],
-      "note_sync_status": "— Planned Only"
+      "note_sync_status": "— Planned Only",
+      "html_used_in_notes": [],
+      "html_missing_from_notes": [],
+      "html_sync_status": "— Planned Only"
     },
     {
       "id": "1YAhQvyfZ6bO0SYiIIJnWdoX6QO1aXAy6",
@@ -1274,7 +1277,13 @@
         "0.2"
       ],
       "missing_from_notes": [],
-      "note_sync_status": "✓ Synced (0.1, 0.2)"
+      "note_sync_status": "✓ Synced (0.1, 0.2)",
+      "html_used_in_notes": [],
+      "html_missing_from_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "html_sync_status": "⚠ Missing HTML: 0.1, 0.2"
     },
     {
       "id": "1x1DdvNibS8HunYqffSAcqjGc5dIZNt5_",
@@ -1295,7 +1304,10 @@
       ],
       "used_in_notes": [],
       "missing_from_notes": [],
-      "note_sync_status": "— Planned (Sub-topic)"
+      "note_sync_status": "— Planned (Sub-topic)",
+      "html_used_in_notes": [],
+      "html_missing_from_notes": [],
+      "html_sync_status": "— Planned (Sub-topic)"
     },
     {
       "id": "1-MqZBgPNVN7_NykxEp4aP5luI7scKJ_8",
@@ -1319,7 +1331,13 @@
         "0.2"
       ],
       "missing_from_notes": [],
-      "note_sync_status": "✓ Synced (0.1, 0.2)"
+      "note_sync_status": "✓ Synced (0.1, 0.2)",
+      "html_used_in_notes": [],
+      "html_missing_from_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "html_sync_status": "⚠ Missing HTML: 0.1, 0.2"
     },
     {
       "id": "1Gx95kkyGMiKwG-y2qP1h7_4fD1eyaU7_",
@@ -1343,7 +1361,13 @@
         "0.2"
       ],
       "missing_from_notes": [],
-      "note_sync_status": "✓ Synced (0.1, 0.2)"
+      "note_sync_status": "✓ Synced (0.1, 0.2)",
+      "html_used_in_notes": [],
+      "html_missing_from_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "html_sync_status": "⚠ Missing HTML: 0.1, 0.2"
     },
     {
       "id": "1RCo4gKyeROWfZ5uFZceBwqTahbUf9XPl",
@@ -1364,7 +1388,10 @@
       ],
       "used_in_notes": [],
       "missing_from_notes": [],
-      "note_sync_status": "— Planned (Sub-topic)"
+      "note_sync_status": "— Planned (Sub-topic)",
+      "html_used_in_notes": [],
+      "html_missing_from_notes": [],
+      "html_sync_status": "— Planned (Sub-topic)"
     },
     {
       "id": "1wy412HJsrZc529JGKWX6ChJLkhHSPxC2",
@@ -1388,7 +1415,13 @@
         "0.2"
       ],
       "missing_from_notes": [],
-      "note_sync_status": "✓ Synced (0.1, 0.2)"
+      "note_sync_status": "✓ Synced (0.1, 0.2)",
+      "html_used_in_notes": [],
+      "html_missing_from_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "html_sync_status": "⚠ Missing HTML: 0.1, 0.2"
     },
     {
       "id": "1JP2LMrJyBajqGe7kDrVYf1UnKn4iUyYR",
@@ -1409,7 +1442,10 @@
       ],
       "used_in_notes": [],
       "missing_from_notes": [],
-      "note_sync_status": "— Planned (Sub-topic)"
+      "note_sync_status": "— Planned (Sub-topic)",
+      "html_used_in_notes": [],
+      "html_missing_from_notes": [],
+      "html_sync_status": "— Planned (Sub-topic)"
     },
     {
       "id": "1YJWp-6CydCBZnopvrKtCliPLEADvh-zp",
@@ -1433,7 +1469,13 @@
         "0.2"
       ],
       "missing_from_notes": [],
-      "note_sync_status": "✓ Synced (0.1, 0.2)"
+      "note_sync_status": "✓ Synced (0.1, 0.2)",
+      "html_used_in_notes": [],
+      "html_missing_from_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "html_sync_status": "⚠ Missing HTML: 0.1, 0.2"
     },
     {
       "id": "1g_-qja7jbeak8aIkkjg1e7z1ZPNN3tbP",
@@ -1454,7 +1496,10 @@
       ],
       "used_in_notes": [],
       "missing_from_notes": [],
-      "note_sync_status": "— Planned (Sub-topic)"
+      "note_sync_status": "— Planned (Sub-topic)",
+      "html_used_in_notes": [],
+      "html_missing_from_notes": [],
+      "html_sync_status": "— Planned (Sub-topic)"
     },
     {
       "id": "12L2VRFS9zhqeAVCFm7Irx39BKm-hUYKq",
@@ -1472,7 +1517,10 @@
       "related_written_notes": [],
       "used_in_notes": [],
       "missing_from_notes": [],
-      "note_sync_status": "— Planned Only"
+      "note_sync_status": "— Planned Only",
+      "html_used_in_notes": [],
+      "html_missing_from_notes": [],
+      "html_sync_status": "— Planned Only"
     },
     {
       "id": "1DFCIcWnMp77b1u_D2PFPdavhR4zrLNGd",
@@ -1493,7 +1541,10 @@
       ],
       "used_in_notes": [],
       "missing_from_notes": [],
-      "note_sync_status": "— Planned (Sub-topic)"
+      "note_sync_status": "— Planned (Sub-topic)",
+      "html_used_in_notes": [],
+      "html_missing_from_notes": [],
+      "html_sync_status": "— Planned (Sub-topic)"
     },
     {
       "id": "1FCK_iEFZl3vjWdepLLfIGOyfD7LqMnNy",
@@ -1511,7 +1562,10 @@
       "related_written_notes": [],
       "used_in_notes": [],
       "missing_from_notes": [],
-      "note_sync_status": "— Planned Only"
+      "note_sync_status": "— Planned Only",
+      "html_used_in_notes": [],
+      "html_missing_from_notes": [],
+      "html_sync_status": "— Planned Only"
     },
     {
       "id": "1RtTDpUPsZBnurRglX5VLea4OyC5SHPpH",
@@ -1532,7 +1586,10 @@
       ],
       "used_in_notes": [],
       "missing_from_notes": [],
-      "note_sync_status": "— Planned (Sub-topic)"
+      "note_sync_status": "— Planned (Sub-topic)",
+      "html_used_in_notes": [],
+      "html_missing_from_notes": [],
+      "html_sync_status": "— Planned (Sub-topic)"
     },
     {
       "id": "1DeNzz9YIEkfV1nYz8aai2-mxNwRo6WAZ",
@@ -1553,7 +1610,10 @@
       ],
       "used_in_notes": [],
       "missing_from_notes": [],
-      "note_sync_status": "— Planned (Sub-topic)"
+      "note_sync_status": "— Planned (Sub-topic)",
+      "html_used_in_notes": [],
+      "html_missing_from_notes": [],
+      "html_sync_status": "— Planned (Sub-topic)"
     },
     {
       "id": "14U6T46IgWRb5ArIHkb3D18AkXqvETA7w",
@@ -1577,7 +1637,13 @@
         "0.2"
       ],
       "missing_from_notes": [],
-      "note_sync_status": "✓ Synced (0.1, 0.2)"
+      "note_sync_status": "✓ Synced (0.1, 0.2)",
+      "html_used_in_notes": [],
+      "html_missing_from_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "html_sync_status": "⚠ Missing HTML: 0.1, 0.2"
     },
     {
       "id": "1P9f4WoclUz4caWk-UUnonL_r5WXjBWvj",
@@ -1595,7 +1661,10 @@
       "related_written_notes": [],
       "used_in_notes": [],
       "missing_from_notes": [],
-      "note_sync_status": "— Planned Only"
+      "note_sync_status": "— Planned Only",
+      "html_used_in_notes": [],
+      "html_missing_from_notes": [],
+      "html_sync_status": "— Planned Only"
     },
     {
       "id": "1I5BWhkIUUyDgTbjyWx43n6MMXYqzKI7a",
@@ -1613,7 +1682,10 @@
       "related_written_notes": [],
       "used_in_notes": [],
       "missing_from_notes": [],
-      "note_sync_status": "— Planned Only"
+      "note_sync_status": "— Planned Only",
+      "html_used_in_notes": [],
+      "html_missing_from_notes": [],
+      "html_sync_status": "— Planned Only"
     },
     {
       "id": "1boVtZl9h4Fbp2vFlXhHxO7HImuQOR3JN",
@@ -1637,7 +1709,13 @@
         "0.2"
       ],
       "missing_from_notes": [],
-      "note_sync_status": "✓ Synced (0.1, 0.2)"
+      "note_sync_status": "✓ Synced (0.1, 0.2)",
+      "html_used_in_notes": [],
+      "html_missing_from_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "html_sync_status": "⚠ Missing HTML: 0.1, 0.2"
     }
   ],
   "coverage_updated_at": "2026-12-31 01:18:44 AM",
@@ -1646,5 +1724,6 @@
       "0.1",
       "0.2"
     ]
-  }
+  },
+  "html_coverage_updated_at": "2026-12-31 01:42:09 AM"
 }

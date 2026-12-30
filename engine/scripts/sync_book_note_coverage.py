@@ -26,6 +26,65 @@ REPO = Path(__file__).resolve().parents[2]
 STATE = REPO / "engine" / "state"
 SNAPSHOT_PATH = STATE / "pdf_library_snapshot.json"
 COVERAGE_PATH = STATE / "book_note_coverage.json"
+DECK_CFG_PATH = STATE / "html_deck_sync_config.json"
+
+
+def _load_html_deck_texts() -> dict[str, str]:
+    """Map note code (e.g. '0.1', '0.2') -> normalized HTML text of its paired deck."""
+    out: dict[str, str] = {}
+    if not DECK_CFG_PATH.exists():
+        return out
+    try:
+        cfg = json.loads(DECK_CFG_PATH.read_text(encoding="utf-8-sig"))
+    except Exception:
+        return out
+    for pair in cfg.get("pairs", []):
+        rel = pair.get("local_html", "")
+        code_raw = str(pair.get("code", ""))
+        m = re.search(r"([0-9]+(?:\.[0-9]+)+[a-z]?)", code_raw)
+        if not m or not rel:
+            continue
+        p = REPO / rel
+        if p.exists():
+            out[m.group(1)] = _norm(p.read_text(encoding="utf-8", errors="ignore"))
+    return out
+
+
+def _apply_html_sync(recent: list[dict]) -> list[dict]:
+    """Populate html_used_in_notes, html_missing_from_notes, and html_sync_status for every book."""
+    deck_texts = _load_html_deck_texts()
+    html_missing_summary: list[dict] = []
+    for item in recent:
+        title = str(item.get("title", ""))
+        nt = _norm(title)
+        used = list(item.get("used_in_notes") or [])
+        note_st = str(item.get("note_sync_status") or "")
+        html_used: list[str] = []
+        if nt and deck_texts:
+            for code, text_norm in deck_texts.items():
+                if nt in text_norm:
+                    html_used.append(code)
+        # Check whether every note that cites this book ALSO reflects it in its HTML deck
+        html_missing = [n for n in used if n in deck_texts and n not in html_used]
+        if "planned" in note_st.lower() and not used:
+            html_st = note_st
+        elif not used:
+            html_st = "— Pending Note"
+        elif html_missing:
+            html_st = f"⚠ Missing HTML: {', '.join(html_missing)}"
+        else:
+            html_st = f"✓ Synced ({', '.join(html_used or used)})"
+        item["html_used_in_notes"] = html_used
+        item["html_missing_from_notes"] = html_missing
+        item["html_sync_status"] = html_st
+        if html_missing:
+            html_missing_summary.append({
+                "title": title,
+                "author": item.get("author", "—"),
+                "category": item.get("category") or item.get("top_category") or "—",
+                "html_missing_notes": html_missing,
+            })
+    return html_missing_summary
 
 NS = {
     "s": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
@@ -198,6 +257,8 @@ def run_coverage(xlsx_path: str) -> dict:
                 "missing_notes": missing,
             })
 
+    html_missing_summary = _apply_html_sync(recent)
+
     stamp = datetime.datetime.now().strftime("%Y-%m-%d %I:%M:%S %p")
     snap["recent_added_books"] = recent
     snap["coverage_updated_at"] = stamp
@@ -209,20 +270,49 @@ def run_coverage(xlsx_path: str) -> dict:
         "written_notes_by_category": written_by_cat,
         "recent_checked": len(recent),
         "missing_count": len(missing_summary),
+        "html_missing_count": len(html_missing_summary),
         "missing_books": missing_summary,
+        "html_missing_books": html_missing_summary,
     }
     COVERAGE_PATH.write_text(json.dumps(cov, indent=2, ensure_ascii=False), encoding="utf-8")
     return cov
 
 
+def run_html_only() -> dict:
+    snap = json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8-sig")) if SNAPSHOT_PATH.exists() else {"books": {}, "recent_added_books": []}
+    recent = snap.get("recent_added_books", [])
+    html_missing_summary = _apply_html_sync(recent)
+    stamp = datetime.datetime.now().strftime("%Y-%m-%d %I:%M:%S %p")
+    snap["recent_added_books"] = recent
+    snap["html_coverage_updated_at"] = stamp
+    SNAPSHOT_PATH.write_text(json.dumps(snap, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    cov = json.loads(COVERAGE_PATH.read_text(encoding="utf-8-sig")) if COVERAGE_PATH.exists() else {}
+    cov["updated_at"] = stamp
+    cov["html_missing_count"] = len(html_missing_summary)
+    cov["html_missing_books"] = html_missing_summary
+    cov["recent_checked"] = len(recent)
+    COVERAGE_PATH.write_text(json.dumps(cov, indent=2, ensure_ascii=False), encoding="utf-8")
+    return cov
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Cross-check tracked PDF books against written notes in Master Sheet.")
-    ap.add_argument("--xlsx", required=True, help="Path to Drive-exported AI Master Sheet .xlsx")
+    ap = argparse.ArgumentParser(description="Cross-check tracked PDF books against written notes & HTML decks.")
+    ap.add_argument("--xlsx", help="Path to Drive-exported AI Master Sheet .xlsx")
+    ap.add_argument("--html-only", action="store_true", help="Refresh only HTML Sync status from local presentations/*/index.html.")
     args = ap.parse_args()
+    if args.html_only or not args.xlsx:
+        cov = run_html_only()
+        print(f"BOOK_HTML_COVERAGE: checked={cov['recent_checked']} | html_missing={cov['html_missing_count']}")
+        for b in cov.get("html_missing_books", []):
+            print(f"  ⚠ {b['title']} -> missing in HTML deck(s): {b['html_missing_notes']}")
+        return
     cov = run_coverage(args.xlsx)
-    print(f"BOOK_NOTE_COVERAGE: checked={cov['recent_checked']} | written_cats={cov['written_notes_by_category']} | missing_integration={cov['missing_count']}")
+    print(f"BOOK_NOTE_COVERAGE: checked={cov['recent_checked']} | written_cats={cov['written_notes_by_category']} | missing_note={cov['missing_count']} | missing_html={cov['html_missing_count']}")
     for b in cov["missing_books"]:
-        print(f"  ⚠ {b['title']} ({b['category']}) -> missing from notes {b['missing_notes']}")
+        print(f"  ⚠ [NOTE] {b['title']} ({b['category']}) -> missing from notes {b['missing_notes']}")
+    for b in cov["html_missing_books"]:
+        print(f"  ⚠ [HTML] {b['title']} ({b['category']}) -> missing from HTML decks {b['html_missing_notes']}")
 
 
 if __name__ == "__main__":

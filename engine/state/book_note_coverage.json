@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 01:18:44 AM",
+  "updated_at": "2026-12-31 01:42:09 AM",
   "written_notes_by_category": {
     "Agentic AI": [
       "0.1",
@@ -8,5 +8,71 @@
   },
   "recent_checked": 19,
   "missing_count": 0,
-  "missing_books": []
+  "missing_books": [],
+  "html_missing_count": 7,
+  "html_missing_books": [
+    {
+      "title": "Graph Engineering for Agentic AI Systems",
+      "author": "Ken Huang",
+      "category": "Agentic AI / Graph Engineering",
+      "html_missing_notes": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    {
+      "title": "Harness Engineering",
+      "author": "Ian Johnson",
+      "category": "Agentic AI / Harness Engineering",
+      "html_missing_notes": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    {
+      "title": "Building Agentic AI Systems (Second Edition)",
+      "author": "Anjanava Biswas & Wrick Talukdar",
+      "category": "Agentic AI",
+      "html_missing_notes": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    {
+      "title": "Agentic AI Engineering",
+      "author": "Mohsen Amiribesheli",
+      "category": "Agentic AI",
+      "html_missing_notes": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    {
+      "title": "Systems Thinking for Agentic AI",
+      "author": "Ediz Najim",
+      "category": "Agentic AI",
+      "html_missing_notes": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    {
+      "title": "Loop Engineering for AI Agents",
+      "author": "Enrico Papalini",
+      "category": "Agentic AI / Loop Engineering",
+      "html_missing_notes": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    {
+      "title": "AI Agents: The Definitive Guide",
+      "author": "Nicole Koenigstein",
+      "category": "Agentic AI",
+      "html_missing_notes": [
+        "0.1",
+        "0.2"
+      ]
+    }
+  ]
 }
