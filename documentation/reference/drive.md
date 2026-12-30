@@ -1870,6 +1870,16 @@ Folder for Assets. Holds the notes of this topic.
 
 Folder for Images. Holds the notes of this topic.
 
+| File | Purpose | Use case |
+|---|---|---|
+| `fig-01-core-agent-loop-30agents-p4.png` | Note: fig-01-core-agent-loop-30agents-p4 | Study this topic |
+| `fig-02-llms-vs-agents-vs-multiagents-dibia-p28.png` | Note: fig-02-llms-vs-agents-vs-multiagents-dibia-p28 | Study this topic |
+| `fig-03-plan-and-execute-decomposition-dibia-p32.png` | Note: fig-03-plan-and-execute-decomposition-dibia-p32 | Study this topic |
+| `fig-04-workflow-rag-agent-agentic-gulli-p13.png` | Note: fig-04-workflow-rag-agent-agentic-gulli-p13 | Study this topic |
+| `fig-05-four-levels-agentic-pyramid-gulli-p16.jpg` | Note: fig-05-four-levels-agentic-pyramid-gulli-p16 | Study this topic |
+| `fig-06-four-step-loop-and-when-not-gulli2-p28.jpg` | Note: fig-06-four-step-loop-and-when-not-gulli2-p28 | Study this topic |
+| `fig-07-react-loop-reason-and-act-marco-p2.png` | Note: fig-07-react-loop-reason-and-act-marco-p2 | Study this topic |
+
 ## `The Notebook/3. Artificial Intelligence/Agentic AI/0.1 Introduction to Agentic AI & Core Agent Loops (ReAct, Plan-and-Execute)/Slides - 0.1 Introduction to Agentic AI/`
 
 Slide decks for the note 0.1 Introduction to Agentic AI. Revise the note as slides.
