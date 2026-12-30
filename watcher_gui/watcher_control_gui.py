@@ -163,6 +163,111 @@ PDF_WATCHER_SCRIPT = "watch_pdf_library.py"
 ALL_WATCHER_TITLES = [PDF_WATCHER_TITLE] + [w["title"] for w in WATCHERS]
 TITLE_TO_CFG = {w["title"]: w for w in WATCHERS}
 
+WATCHER_JOBS: list[dict] = [
+    {
+        "title": PDF_WATCHER_TITLE,
+        "script": PDF_WATCHER_SCRIPT,
+        "scan_job": "Scans kawserrabbi3@gmail.com → 3.AGENTIC AI/.BOOKS every 5 min (PDF-only, Drive createdTime order).",
+        "action_job": "Adds every newly detected PDF (verified Title, Author, Folder & Drive link) into AI Master Sheet 'Source Links' (Rule 162).",
+        "tasks": [
+            "1. Poll shared Drive PDF folders every 5 min (PDF-only, keyed by immutable Drive ID).",
+            "2. Detect ADDED, RENAMED, MOVED, MODIFIED & DELETED PDFs with exact Drive upload time (createdTime).",
+            "3. Record Prev → Now counts & new book details into pdf_library_snapshot.json & pdf_library_status.md.",
+            "4. Verify every newly detected PDF is added to AI Master Sheet 'Source Links' (turns ✅ Job badge GREEN).",
+        ],
+    },
+    {
+        "title": "GitHub Auto-Push",
+        "script": "watch_github_autopush.py",
+        "scan_job": "Watches local repo working tree & git status for modified/added files (excluding .gitignore).",
+        "action_job": "Auto-commits, pulls/rebases with origin/main, and pushes so 0 dirty files & 0 unpushed commits remain.",
+        "tasks": [
+            "1. Detect settled file changes in the repository.",
+            "2. Auto-commit tracked & non-ignored files (never touches Ingestion/Random/ or .agents_live/).",
+            "3. Rebase onto origin/main and push cleanly (turns ✅ Job badge GREEN when 0 dirty & ↑0 ↓0).",
+        ],
+    },
+    {
+        "title": "Universal Rules & Chat Sync",
+        "script": "watch_universal_rules.py",
+        "scan_job": "Watches rules/universal_rules.md, rules/rules-*.md, and chat/chatLog.md.",
+        "action_job": "Commits and pushes rule/chat updates cleanly with zero pull conflicts so all agents share one truth.",
+        "tasks": [
+            "1. Monitor universal_rules.md, subject rules, and chat/chatLog.md.",
+            "2. Pull/rebase remote rule edits and push local updates immediately.",
+            "3. Turns ✅ Job badge GREEN when 0 dirty rule/chat files & latest pull/push succeeded.",
+        ],
+    },
+    {
+        "title": "Standards & Sheet <-> Drive Sync",
+        "script": "watch_sheet_standards.py",
+        "scan_job": "Scans Doc/Slide standard SHA8 fingerprints & Master Sheet <-> Drive links every 60s.",
+        "action_job": "Verifies live Sheet read (Sheet Live Read = YES), flags Needs Update notes, and logs deletion approval alerts safely.",
+        "tasks": [
+            "1. Track Doc & Slide gold-standard SHA256/SHA8 hashes in note_standards_ledger.json.",
+            "2. Perform live Master Sheet read & safe _SearchIndex / banner recount auto-sync.",
+            "3. Detect Sheet <-> Drive deletions without auto-deleting (Rule 135) and alert user.",
+            "4. Turns ✅ Job badge GREEN when Sheet Live Read = YES and 0 unresolved alerts remain.",
+        ],
+    },
+    {
+        "title": "Multi-Agent Live Activity",
+        "script": "watch_agent_activity.py",
+        "scan_job": "Watches repository file system & git commits across Claude Code and Antigravity.",
+        "action_job": "Appends every change/commit to .agents_live/events.jsonl & FEED.md for real-time agent coordination.",
+        "tasks": [
+            "1. Record file edits, commits, and agent announcements in .agents_live/events.jsonl.",
+            "2. Keep .agents_live/FEED.md updated for PreInvocation agent hooks (Rule 117).",
+            "3. Turns ✅ Job badge GREEN while daemon is running and logging live events.",
+        ],
+    },
+    {
+        "title": "Documentation Reference Sync",
+        "script": "watch_documentation.py",
+        "scan_job": "Watches project files, scripts, and folders for additions or edits.",
+        "action_job": "Regenerates documentation/reference/*.md pages so every file has an up-to-date purpose & catalog entry.",
+        "tasks": [
+            "1. Detect added/edited scripts and project files.",
+            "2. Regenerate documentation/reference/INDEX.md and files-*.md automatically.",
+            "3. Turns ✅ Job badge GREEN when 0 dirty .py scripts are awaiting doc regeneration.",
+        ],
+    },
+    {
+        "title": "Architecture Diagram Watcher",
+        "script": "watch_architecture.py",
+        "scan_job": "Watches repository folder structure and script categories.",
+        "action_job": "Redraws architecture/architecture image/*.png diagrams and flags missing README/architecture descriptions.",
+        "tasks": [
+            "1. Detect new top-level folders or script categories.",
+            "2. Redraw architecture diagrams in architecture/architecture image/.",
+            "3. Turns ✅ Job badge GREEN when all diagrams are up to date and 0 wording alerts remain.",
+        ],
+    },
+    {
+        "title": "Rules Compliance Gate",
+        "script": "watch_rules_gate.py",
+        "scan_job": "Watches rules/*.md hashes and note/deck compliance checks (Rule 110).",
+        "action_job": "Ensures zero failed compliance gates before any note or deck is published.",
+        "tasks": [
+            "1. Track all rules/*.md files for live rule updates.",
+            "2. Enforce Rule 110 compliance checks before publishing notes or decks.",
+            "3. Turns ✅ Job badge GREEN when daemon is running and 0 gate failures exist.",
+        ],
+    },
+    {
+        "title": "Diagram Store & Overlap Check",
+        "script": "watch_diagrams.py",
+        "scan_job": "Watches engine/diagram_style/ icon store and rendered diagram outputs.",
+        "action_job": "Syncs diagram style icons and verifies zero text/box overlap defects across rendered diagrams.",
+        "tasks": [
+            "1. Keep engine/diagram_style/ assets and icon store synced.",
+            "2. Run automated overlap checks on rendered diagram PNGs.",
+            "3. Turns ✅ Job badge GREEN when daemon is running and 0 overlap alerts exist.",
+        ],
+    },
+]
+JOB_BY_TITLE = {j["title"]: j for j in WATCHER_JOBS}
+
 TONE_COLORS = {
     "ok": ("#ECFDF5", "#059669", "#065F46"),
     "info": ("#EFF6FF", "#2563EB", "#1E3A8A"),
@@ -709,10 +814,20 @@ def query_task_audit(running: dict[str, list[int]], git_info: dict, events: list
             f"Scanned {pdf_details.get('label')}: Prev {pdf_details.get('prev_count')} → Now {pdf_details.get('count')} (+{pdf_details.get('added')} New)",
             pts,
         )
+        unsynced_sheet = [nb for nb in pdf_details.get("recent_added", []) if nb.get("in_sheet") is False]
+        if unsynced_sheet:
+            sample_titles = ", ".join(nb.get("title", "?") for nb in unsynced_sheet[:3])
+            add_inc(
+                "PENDING",
+                PDF_WATCHER_TITLE,
+                f"{len(unsynced_sheet)} newly detected PDF(s) NOT yet added to AI Master Sheet Source Links: {sample_titles}",
+                pts,
+            )
         for nb in pdf_details.get("recent_added", [])[:20]:
+            tag_lbl = "[IN SHEET]" if nb.get("in_sheet", True) else "[NOT IN SHEET]"
             add_done(
                 PDF_WATCHER_TITLE,
-                f"[NEW BOOK] {nb.get('title')} — {nb.get('author')}  [{nb.get('folder') or '/'}]",
+                f"{tag_lbl} {nb.get('title')} — {nb.get('author')}  [{nb.get('folder') or '/'}]",
                 nb.get("drive_added_at") or nb.get("synced_at") or pts,
             )
     else:
@@ -874,6 +989,16 @@ class WatcherControlApp:
             kw["width"] = width
         return tk.Button(parent, **kw)
 
+    def _make_stage_badges(self, parent: tk.Widget) -> tuple[tk.Label, tk.Label]:
+        """2-stage verification strip: Step 1 (Scan/Detect) + Step 2 (Real End-to-End Job Done)."""
+        row = tk.Frame(parent, bg="#FFFFFF")
+        row.pack(fill="x", pady=(6, 0), padx=(24, 0))
+        scan_b = tk.Label(row, text="🔍 Scan: Checking…", font=("Segoe UI", 8, "bold"), fg="#475569", bg="#F1F5F9", padx=9, pady=3)
+        scan_b.pack(side="left", padx=(0, 8))
+        job_b = tk.Label(row, text="✅ Job: Checking…", font=("Segoe UI", 8, "bold"), fg="#475569", bg="#F1F5F9", padx=9, pady=3)
+        job_b.pack(side="left")
+        return scan_b, job_b
+
     def _make_wrapped_status_bar(self, parent: tk.Widget, init_text: str, bg: str = "#F1F5F9", accent_col: str = "#94A3B8", fg: str = "#475569", bold: bool = False) -> tuple[tk.Frame, tk.Frame, tk.Label]:
         sb = tk.Frame(parent, bg=bg)
         sb.pack(fill="x", pady=(8, 0), padx=(24, 0))
@@ -1030,6 +1155,7 @@ class WatcherControlApp:
         self._btn(pbtns, "🔍 Force Scan", "#B45309", self.force_pdf_scan, px=9, py=4, font_sz=8).pack(side="left", padx=2)
         self._btn(pbtns, "📄 Report", "#64748B", lambda: self.show_file_in_console(STATE_DIR / "pdf_library_status.md", "PDF Library Report"), px=7, py=4, font_sz=8).pack(side="left", padx=2)
 
+        self.pdf_scan_badge, self.pdf_job_badge = self._make_stage_badges(pdf_card)
         self.pdf_sb, self.pdf_accent, self.pdf_lbl = self._make_wrapped_status_bar(
             pdf_card, "Checking PDF snapshot…", bg="#ECFDF5", accent_col="#059669", fg="#065F46", bold=True,
         )
@@ -1086,6 +1212,7 @@ class WatcherControlApp:
             self._btn(btns, "↻", "#475569", lambda cfg=w: self.restart_one(cfg), px=6, py=4, font_sz=8).pack(side="left", padx=2)
             self._btn(btns, "📄 Log", "#64748B", lambda cfg=w: self.inspect_watcher_log(cfg), px=6, py=4, font_sz=8).pack(side="left", padx=2)
 
+            scan_badge, job_badge = self._make_stage_badges(card)
             sb, accent, sb_lbl = self._make_wrapped_status_bar(card, "Checking latest activity…", bold=True)
 
             sub_hdr = tk.Frame(card, bg="#F8FAFC", padx=8, pady=4, highlightbackground="#E2E8F0", highlightthickness=1)
@@ -1097,6 +1224,7 @@ class WatcherControlApp:
 
             self.row_widgets[script] = {
                 "dot": dot, "state": state_lbl, "toggle": toggle_btn, "pill": task_pill,
+                "scan_b": scan_badge, "job_b": job_badge,
                 "sb": sb, "accent": accent, "sb_lbl": sb_lbl,
                 "hdr_var": sub_hdr_var, "tree": detail_tree,
             }
@@ -1238,6 +1366,41 @@ class WatcherControlApp:
         self.feed_box.pack(side="left", fill="both", expand=True)
         fsb.pack(side="right", fill="y")
 
+        # TAB 5: Watcher Jobs & Duties Guide (What each watcher scans + its real end-to-end job)
+        t_jobs = tk.Frame(self.nb, bg="#FFFFFF", padx=10, pady=8)
+        self.nb.add(t_jobs, text="📖 Watcher Jobs")
+
+        tk.Label(
+            t_jobs,
+            text="All 9 Watchers — Exact Responsibilities (Step 1: Scan/Detect  →  Step 2: Real End-to-End Job)",
+            font=("Segoe UI", 10, "bold"), fg="#0F172A", bg="#FFFFFF",
+        ).pack(anchor="w", pady=(0, 6))
+
+        jwrap = tk.Frame(t_jobs, bg="#FFFFFF")
+        jwrap.pack(fill="both", expand=True)
+        self.jobs_tree = ttk.Treeview(jwrap, columns=("watcher", "scan_st", "job_st", "real_job"), show="headings", selectmode="browse", height=10)
+        self.jobs_tree.heading("watcher", text="Watcher")
+        self.jobs_tree.heading("scan_st", text="1. Scan")
+        self.jobs_tree.heading("job_st", text="2. Job Done?")
+        self.jobs_tree.heading("real_job", text="What Its Real Job Is (Turns Green When Done)")
+        self.jobs_tree.column("watcher", width=155, minwidth=120, stretch=False)
+        self.jobs_tree.column("scan_st", width=88, minwidth=76, stretch=False, anchor="center")
+        self.jobs_tree.column("job_st", width=105, minwidth=86, stretch=False, anchor="center")
+        self.jobs_tree.column("real_job", width=260, minwidth=160, stretch=True)
+        self.jobs_tree.tag_configure("all_ok", background="#ECFDF5", foreground="#065F46")
+        self.jobs_tree.tag_configure("job_pending", background="#FEF3C7", foreground="#92400E")
+        self.jobs_tree.tag_configure("stopped", background="#F1F5F9", foreground="#475569")
+        jsb = ttk.Scrollbar(jwrap, orient="vertical", command=self.jobs_tree.yview)
+        self.jobs_tree.configure(yscrollcommand=jsb.set)
+        self.jobs_tree.pack(side="left", fill="both", expand=True)
+        jsb.pack(side="right", fill="y")
+        self.jobs_tree.bind("<<TreeviewSelect>>", self._on_job_row_select)
+
+        tk.Label(t_jobs, text="Selected Watcher — Complete Task Checklist:", font=("Segoe UI", 9, "bold"), fg="#334155", bg="#FFFFFF").pack(anchor="w", pady=(8, 4))
+        self.job_detail_box = tk.Text(t_jobs, height=10, font=("Segoe UI", 9), bg="#F8FAFC", fg="#0F172A", relief="solid", bd=1, padx=10, pady=8, wrap="word")
+        self.job_detail_box.pack(fill="x", pady=(0, 2))
+        self._show_job_detail(PDF_WATCHER_TITLE)
+
     def _build_footer(self) -> None:
         ftr = tk.Frame(self.root, bg="#0F172A", padx=18, pady=7)
         ftr.pack(fill="x")
@@ -1245,6 +1408,30 @@ class WatcherControlApp:
         self._btn(ftr, "📂 Open Repo Folder", "#1E293B", lambda: os.startfile(str(REPO_ROOT)), px=10, py=3, font_sz=8).pack(side="right", padx=(8, 0))
         self.clock_var = tk.StringVar(value="Last refresh: —")
         tk.Label(ftr, textvariable=self.clock_var, font=("Consolas", 9), fg="#7DD3FC", bg="#0F172A").pack(side="right")
+
+    def _show_job_detail(self, title: str) -> None:
+        info = JOB_BY_TITLE.get(title)
+        if not info:
+            return
+        txt = (
+            f"{info['title']}  ({info['script']})\n"
+            f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+            f"🔍 STEP 1 (SCAN / DETECT):\n  {info['scan_job']}\n\n"
+            f"✅ STEP 2 (REAL JOB — TURNS GREEN WHEN DONE):\n  {info['action_job']}\n\n"
+            f"📋 FULL TASK LIST:\n  " + "\n  ".join(info["tasks"])
+        )
+        self.job_detail_box.configure(state="normal")
+        self.job_detail_box.delete("1.0", "end")
+        self.job_detail_box.insert("1.0", txt)
+        self.job_detail_box.configure(state="disabled")
+
+    def _on_job_row_select(self, _event=None) -> None:
+        sel = self.jobs_tree.selection()
+        if not sel:
+            return
+        vals = self.jobs_tree.item(sel[0], "values")
+        if vals:
+            self._show_job_detail(vals[0])
 
     # ── Task Filter & Fix Helpers ──────────────────────────────────────────
     def focus_watcher_tasks(self, watcher_title: str) -> None:
@@ -1701,10 +1888,26 @@ class WatcherControlApp:
 
         recent_books = list(pdf_details.get("recent_added", []))
         recent_books.sort(key=lambda x: str(x.get("createdTime") or x.get("drive_added_at") or ""))
+        unsynced_pdfs = [nb for nb in recent_books if nb.get("in_sheet") is False]
+
+        # 2-Stage Badges for Card 1 (PDF Book Library Watcher)
+        pdf_scanned_ok = pdf_details.get("count", 0) > 0
+        pdf_job_ok = pdf_scanned_ok and len(unsynced_pdfs) == 0
+        self.pdf_scan_badge.configure(
+            text=f"🔍 Scan: {'✓ OK (' + str(pdf_details.get('count', 0)) + ' PDFs)' if pdf_scanned_ok else '⚠ Not Scanned'}",
+            bg="#DCFCE7" if pdf_scanned_ok else "#FEF3C7",
+            fg="#166534" if pdf_scanned_ok else "#92400E",
+        )
+        self.pdf_job_badge.configure(
+            text=("✅ Job: ✓ All Books Synced to Source Links" if pdf_job_ok else f"⚠ Job Pending: {len(unsynced_pdfs)} book(s) NOT in Source Links"),
+            bg="#DCFCE7" if pdf_job_ok else "#FEF3C7",
+            fg="#166534" if pdf_job_ok else "#92400E",
+        )
+
         self.pdf_new_hdr_var.set(f"Newly Added PDF Books ({len(recent_books)} · Ordered by Google Drive Upload Time — Latest at Bottom)")
         pdf_rows = [
             (
-                "latest" if idx == len(recent_books) else "normal",
+                "warn" if nb.get("in_sheet") is False else ("latest" if idx == len(recent_books) else "normal"),
                 (idx, nb.get("title", "—"), nb.get("author", "—"), nb.get("folder") or "/", _to_12h(nb.get("drive_added_at") or ""), _to_12h(nb.get("synced_at") or nb.get("added_at") or "")),
             )
             for idx, nb in enumerate(recent_books, 1)
@@ -1717,7 +1920,14 @@ class WatcherControlApp:
         else:
             self.pdf_pill.configure(text=f"✓ {pc['done']} done", bg="#ECFDF5", fg="#065F46")
 
-        # Update Cards 2–9: All 8 Python Watchers (same rich wrapped bar + item-by-item table!)
+        job_summary_rows: list[tuple[str, tuple]] = [
+            (
+                "all_ok" if (pdf_scanned_ok and pdf_job_ok) else "job_pending",
+                (PDF_WATCHER_TITLE, "✓ Scanned" if pdf_scanned_ok else "⚠ Pending", "✓ In Sheet" if pdf_job_ok else f"⚠ {len(unsynced_pdfs)} Pending", JOB_BY_TITLE[PDF_WATCHER_TITLE]["action_job"]),
+            )
+        ]
+
+        # Update Cards 2–9: All 8 Python Watchers (2-stage Scan/Job badges + wrapped bar + table!)
         for cfg in WATCHERS:
             script = cfg["script"]
             title = cfg["title"]
@@ -1731,6 +1941,23 @@ class WatcherControlApp:
                 w["pill"].configure(text=f"⚠ {c_info['pending']} pending · ✓ {c_info['done']}", bg="#FEF3C7", fg="#92400E")
             else:
                 w["pill"].configure(text=f"✓ {c_info['done']} done", bg="#ECFDF5", fg="#065F46")
+
+            scan_ok = bool(pids)
+            job_ok = scan_ok and (c_info["pending"] == 0)
+            w["scan_b"].configure(
+                text="🔍 Scan: ✓ Active" if scan_ok else "🔍 Scan: ○ Stopped",
+                bg="#DCFCE7" if scan_ok else "#F1F5F9",
+                fg="#166534" if scan_ok else "#64748B",
+            )
+            w["job_b"].configure(
+                text="✅ Job: ✓ All Done" if job_ok else (f"⚠ Job: {c_info['pending']} Pending" if scan_ok else "⚠ Job: Paused (Stopped)"),
+                bg="#DCFCE7" if job_ok else ("#FEF3C7" if scan_ok else "#FEE2E2"),
+                fg="#166534" if job_ok else ("#92400E" if scan_ok else "#991B1B"),
+            )
+            job_summary_rows.append((
+                "all_ok" if job_ok else ("job_pending" if scan_ok else "stopped"),
+                (title, "✓ Active" if scan_ok else "○ Stopped", "✓ Done" if job_ok else f"⚠ {c_info['pending']} Pending", JOB_BY_TITLE[title]["action_job"]),
+            ))
 
             if pids:
                 w["dot"].configure(text="●", fg="#059669")
@@ -1750,6 +1977,15 @@ class WatcherControlApp:
             w["sb_lbl"].configure(text=text, bg=bg, fg=fg)
             w["hdr_var"].set(cdata["hdr"])
             self._update_tree_if_changed(script, w["tree"], cdata["rows"], scroll_to_end=True)
+
+        # Refresh Tab 5: Watcher Jobs & Duties Guide (preserve selection!)
+        jobs_sig = tuple(r[1] for r in job_summary_rows)
+        if jobs_sig != self._tree_sigs.get("__jobs__"):
+            self._tree_sigs["__jobs__"] = jobs_sig
+            for item in self.jobs_tree.get_children():
+                self.jobs_tree.delete(item)
+            for tag, vals in job_summary_rows:
+                self.jobs_tree.insert("", "end", values=vals, tags=(tag,))
 
         self._render_task_tables()
 
