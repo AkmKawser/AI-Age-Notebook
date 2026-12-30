@@ -460,6 +460,54 @@
   }
   .proto-bar code { font-family: Consolas, monospace; background: #fff; border: 1px solid #a7f3d0; padding: 1px 5px; border-radius: 4px; color: #0f172a; font-size: 0.94em; }
 
+  /* SLIDE 1 — 2x3 SIX-PILLAR DATA FLOW */
+  .pillar-plane {
+    border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 8px 12px 10px; background: #fbfdff;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .pillar-plane.data { border-color: #93c5fd; background: #f8fbff; }
+  .pillar-plane.sys { border-color: #c4b5fd; background: #fcfaff; }
+  .pp-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: clamp(8.5px, 0.7vw, 10.6px); font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase;
+  }
+  .pp-head.data { color: #1d4ed8; }
+  .pp-head.sys { color: #6d28d9; }
+  .pillar-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .pil-card {
+    border: 1.6px solid #cbd5e1; border-top: 5px solid var(--blue); border-radius: 9px; background: #fff;
+    padding: 9px 11px; display: flex; flex-direction: column; gap: 4px; cursor: pointer;
+    transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease);
+  }
+  .pil-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15,23,42,0.12); }
+  .pil-card.move { border-top-color: #1d4ed8; }
+  .pil-card.decide { border-top-color: #b45309; }
+  .pil-card.rest { border-top-color: #0f766e; }
+  .pil-card.build { border-top-color: #6d28d9; }
+  .pil-card.run { border-top-color: #0284c7; }
+  .pil-card.watch { border-top-color: #b91c1c; }
+  .pil-card .pk { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+  .pil-card h4 { font-size: clamp(12.5px, 1.1vw, 16.5px); color: var(--ink); line-height: 1.15; }
+  .pil-card p { font-size: clamp(8.8px, 0.72vw, 11.2px); color: #334155; line-height: 1.32; }
+  .pil-card small { font-size: clamp(7.8px, 0.64vw, 9.6px); font-family: Consolas, monospace; background: #f1f5f9; border-radius: 4px; padding: 2px 6px; color: #0f172a; margin-top: auto; }
+  .pil-bridge {
+    display: flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 14px;
+    background: linear-gradient(90deg, #eff6ff 0%, #fef3c7 50%, #f0f9ff 100%);
+    border: 1.6px dashed #d97706; border-radius: 8px; font-size: clamp(9px, 0.76vw, 11.5px); font-weight: 800; color: #92400e;
+    cursor: pointer; flex-shrink: 0;
+  }
+  .pil-bridge:hover { background: #fef3c7; }
+  .pil-tag {
+    display: inline-block; font-size: 8.5px; font-weight: 800; letter-spacing: 0.4px;
+    padding: 1.5px 7px; border-radius: 99px; color: #fff; text-transform: uppercase;
+  }
+  .pil-tag.move { background: #1d4ed8; }
+  .pil-tag.decide { background: #b45309; }
+  .pil-tag.rest { background: #0f766e; }
+  .pil-tag.build { background: #6d28d9; }
+  .pil-tag.run { background: #0284c7; }
+  .pil-tag.watch { background: #b91c1c; }
+
   /* FOUNDATION BLUEPRINT (NEW LANDING SCREEN BEFORE ANIMATION) */
   @keyframes goldenGlow {
     0%, 100% { box-shadow: 0 0 0 0 rgba(250,204,21,0.55), 0 0 14px rgba(250,204,21,0.45); }
@@ -531,11 +579,12 @@
   <div class="crumbs" id="crumbs"></div>
   <div style="display:flex;gap:6px;">
     <button class="tb-btn" onclick="goBack()">← Zoom Out</button>
-    <button class="tb-btn" onclick="go('blueprint')">1. Blueprint</button>
-    <button class="tb-btn" onclick="go('scaling_bp')">2. Scaling Map</button>
-    <button class="tb-btn" onclick="go('home')">3. Skeleton</button>
-    <button class="tb-btn" onclick="go('osi')">4. OSI Model</button>
-    <button class="tb-btn" onclick="go('story')">5. Story</button>
+    <button class="tb-btn" onclick="go('pillars')">1. 6 Pillars</button>
+    <button class="tb-btn" onclick="go('blueprint')">2. Blueprint</button>
+    <button class="tb-btn" onclick="go('scaling_bp')">3. Scaling Map</button>
+    <button class="tb-btn" onclick="go('home')">4. Skeleton</button>
+    <button class="tb-btn" onclick="go('osi')">5. OSI Model</button>
+    <button class="tb-btn" onclick="go('story')">6. Story</button>
     <button class="tb-btn" onclick="toggleFS()">⛶ Full (F)</button>
   </div>
 </div>
@@ -567,6 +616,12 @@ const INFO = {
   replicas: ["+ Read Replicas & Shards (REST)", "Replicas scale reads; sharding splits rows across multiple DBs for write/disk limits.", "If: Trigger", "Primary DB CPU/IOPS/disk maxes out.", "Cost", "Replication lag & hard cross-shard joins."],
   client: ["Client (Phone / Browser)", "Packs ~100–500 bytes of request data and sends it down L7 → L1 over Wi-Fi, cellular, or fiber.", "Rule", "Never trust client input — validate & auth on server.", "Next Hop", "Click the magnifying glass arrow to zoom into the OSI Model!"],
   api_contract: ["Contract (L7 · Always Mandatory!)", "All 8 communication patterns MUST have an agreed data CONTRACT (fields, types, rules) so sender and receiver understand each other. Web APIs (REST/GraphQL/gRPC) are simply ONE specific type of contract!", "All 8 Have a Contract?", "YES — 100% Mandatory! No two systems can communicate meaningfully without a shared Contract.", "All 8 Have a Web API?", "NO — Patterns 1–5 usually use Web APIs; Patterns 6–8 often use Event Schemas, Job Messages, SQL, or Parquet files."],
+  p_move: ["1. MOVE — Data in Transit (Data Plane)", "Everything that carries bytes between programs: Wi-Fi, fiber, DNS, HTTP/gRPC/WebSockets, Kafka/SQS, and OS network sockets.", "Key Concepts", "All 8 Communication Patterns · Wire Protocols · OSI L7–L1 · CDN · Queues.", "3 AM Failure", "Timeouts, 502 Bad Gateway, expired TLS cert, stale DNS IP, rising queue lag."],
+  p_decide: ["2. DECIDE — Rules on Data (Data Plane)", "The gatekeeper that judges, validates, and protects every piece of data before storing or acting on it.", "Key Concepts", "AuthN (401) · AuthZ (403) · HMAC signatures · Rate Limiter (429) · Idempotency keys.", "3 AM Failure", "Strict rate-limit config, expired JWT signing key, or duplicate charges."],
+  p_rest: ["3. REST — Data at Rest (Data Plane)", "Everything held safely inside memory or storage — from fast volatile RAM to durable SSD disks.", "Key Concepts", "RAM (Redis ~0.2 ms) · SSD (Postgres B-Tree / Cassandra LSM) · Object Storage (S3) · Replicas & Shards.", "3 AM Failure", "Missing B-Tree index (Seq Scan), full disk, cache stampede, replication lag."],
+  p_build: ["4. BUILD — Design & Ship (System Plane)", "How engineers design, write, contract-test, release, and safely evolve backend software.", "Key Concepts", "Requirements (FR/NFR) · Contracts & Schemas · CI/CD · Canary deploys · Expand–Migrate–Contract.", "3 AM Failure", "5xx spike right after a bad deploy or breaking DB column rename."],
+  p_run: ["5. RUN — Host & Execute (System Plane)", "The physical and OS machinery that catches sockets, schedules threads, and executes your code live.", "Key Concepts", "Linux kernel · 12 Execution Patterns (0.1–0.12) · epoll · SO_REUSEPORT · LB · Containers/K8s.", "3 AM Failure", "OOMKilled pods, CPU throttling, accept-queue overflow, blocking threads."],
+  p_watch: ["6. WATCH — Observe & Recover (System Plane)", "How engineers know a system is healthy and diagnose outages calmly at 3 AM instead of guessing.", "Key Concepts", "Structured logs · Metrics (p50/p95/p99 tail latency!) · Distributed traces · Alerts · Failover.", "3 AM Rule", "Always start here! Averages hide severe tail outages (99 fast + 1 user waiting 8s)."],
   db: ["Primary DB (Postgres / MySQL)", "Durable relational storage on SSD surviving crashes via WAL, B-Tree indexes, and ACID transactions.", "Scale Path", "Indexes → Redis Cache → Read Replicas → Sharding.", "Key Distinction", "Stateful DBs are harder to scale than stateless App Servers."],
   f_data: ["A. Deep Data Internals (REST)", "Storage engine mechanics inside every database: B-Tree vs. LSM-Tree, ACID isolation levels, MVCC, WAL crash recovery, replication & CAP/PACELC.", "Why It Matters", "Completes the remaining 10–15% of System Design beyond network & server wiring.", "Examples", "Postgres (B-Tree + MVCC), Cassandra/RocksDB (LSM), Raft/Paxos consensus."],
   f_build: ["B. Delivery & Change Safety (BUILD)", "How code and schema changes ship safely without downtime: CI/CD pipelines, Blue/Green & Canary rollouts, Expand–Migrate–Contract DB migrations, IaC & FinOps.", "Why It Matters", "Most production outages happen right after a bad deploy or locking DB migration.", "Safety Rule", "Always keep rollback fast and migrations backward-compatible."],
@@ -775,7 +830,7 @@ const PAT_ICONS = {
 
 const arrow = (lbl, col="#1d4ed8", rev=false) => `<div class="d-conn"><span>${lbl}</span><svg viewBox="0 0 42 20"><line x1="2" y1="10" x2="36" y2="10" stroke="${col}" stroke-width="2" class="${rev?'flow-line-rev':'flow-line'}"/><polygon points="${rev?'7,5 0,10 7,15':'35,5 42,10 35,15'}" fill="${col}"/><circle r="3" fill="${col}"><animateMotion dur="1.1s" repeatCount="indefinite" path="${rev?'M37,10 L4,10':'M4,10 L37,10'}"/></circle></svg></div>`;
 
-let stack = ["blueprint"];
+let stack = ["pillars"];
 let storyStep = 0;
 let selectedPat = 1;
 let pinnedPat = 0;
@@ -959,6 +1014,90 @@ function buildScaleSVG(st, pat) {
     <!-- Stage 8: Multi-Region + Logs -->
     ${st>=8 ? dashArrow("M680,142 L614,118", "#475569", "mSlate") + box(614, 142, 184, 38, "+ Multi-Region + Logs", "Failover · p99 Alerts", "#f1f5f9", "#475569", st===8) : ""}
   </svg>`;
+}
+
+function viewPillars() {
+  return `
+    <div class="v-head">
+      <div>
+        <div class="v-kicker">Master Mental Model · Slide 1 of 6 · Every Backend Request Is Data Flowing Through 6 Pillars</div>
+        <div class="v-title">The 2×3 Six-Pillar Data Flow Map</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0;">
+        <button class="tb-btn" style="background:#1d4ed8;" onclick="go('blueprint')">Next: Blueprint →</button>
+      </div>
+    </div>
+    <div class="v-rule" style="margin:7px 0 8px;"></div>
+    <div class="v-body" style="gap:8px;justify-content:space-between;">
+      <div class="pillar-plane data">
+        <div class="pp-head data">
+          <span>DATA PLANE — Processes Every Live Byte in Milliseconds (MOVE → DECIDE → REST → MOVE)</span>
+          <span>Click any pillar →</span>
+        </div>
+        <div class="pillar-row">
+          <div class="pil-card move" onclick="info('p_move')">
+            <div class="pk" style="color:#1d4ed8;">Pillar 1 · Data in Transit</div>
+            <h4>MOVE</h4>
+            <p>Carries bytes across networks, wires &amp; sockets — DNS, HTTP/gRPC/WS, Kafka/SQS, and OSI L7–L1.</p>
+            <small>8 Comm. Patterns · Protocols · CDN · Queue</small>
+          </div>
+          <div class="pil-card decide" onclick="info('p_decide')">
+            <div class="pk" style="color:#b45309;">Pillar 2 · Rules on Data</div>
+            <h4>DECIDE</h4>
+            <p>Judges, validates &amp; protects data: AuthN (401), AuthZ (403), HMAC, rate limits (429), idempotency.</p>
+            <small>API GW / WAF · JWT · Rate Limit · Rules</small>
+          </div>
+          <div class="pil-card rest" onclick="info('p_rest')">
+            <div class="pk" style="color:#0f766e;">Pillar 3 · Data at Rest</div>
+            <h4>REST</h4>
+            <p>Holds data safely: fast volatile <b>RAM</b> (Redis ~0.2 ms) or durable <b>SSD</b> (Postgres, S3, Replicas).</p>
+            <small>Redis · B-Tree/LSM · S3 · Replicas/Shards</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="pil-bridge" onclick="go('exec')">
+        <span>⚙ GOLD BRIDGE (MOVE ↔ RUN):</span>
+        <span style="color:#0f172a;">12 Backend Execution Patterns (0.1–0.12)</span>
+        <span>— Listener :443 → Acceptor → epoll → SO_REUSEPORT → Worker Pool</span>
+        <span class="badge amber">Explore All 12 →</span>
+      </div>
+
+      <div class="pillar-plane sys">
+        <div class="pp-head sys">
+          <span>SYSTEM PLANE — Builds, Hosts &amp; Watches the Machinery 24/7</span>
+          <span>Click any pillar →</span>
+        </div>
+        <div class="pillar-row">
+          <div class="pil-card build" onclick="info('p_build')">
+            <div class="pk" style="color:#6d28d9;">Pillar 4 · Design &amp; Ship</div>
+            <h4>BUILD</h4>
+            <p>Requirements, Contracts/Schemas, code, tests, CI/CD, Canary deploys &amp; safe DB migrations.</p>
+            <small>Contracts · OpenAPI · CI/CD · Migrations</small>
+          </div>
+          <div class="pil-card run" onclick="info('p_run')">
+            <div class="pk" style="color:#0284c7;">Pillar 5 · Host &amp; Execute</div>
+            <h4>RUN</h4>
+            <p>Linux OS kernel, sockets, threads, event loops (epoll), Load Balancers, Containers &amp; K8s.</p>
+            <small>OS Kernel · Threads · LB · App ×N · K8s</small>
+          </div>
+          <div class="pil-card watch" onclick="info('p_watch')">
+            <div class="pk" style="color:#b91c1c;">Pillar 6 · Observe &amp; Recover</div>
+            <h4>WATCH</h4>
+            <p>Structured logs, p50/p95/p99 tail latency metrics, traces, alerts, failover &amp; backups.</p>
+            <small>Logs · Metrics · Traces · Multi-Region</small>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;background:#fef2f2;border:1.3px solid #fca5a5;border-radius:7px;padding:4px 10px;font-size:clamp(7.8px,0.66vw,10px);flex-shrink:0;">
+        <b style="color:#991b1b;">3 AM INCIDENT FLOW:</b>
+        <span class="pil-tag watch">WATCH</span> <span>(spot p99 spike)</span> →
+        <span class="pil-tag build">BUILD</span> <span>(bad deploy?)</span> →
+        <span class="pil-tag move">MOVE</span> / <span class="pil-tag rest">REST</span> / <span class="pil-tag decide">DECIDE</span> / <span class="pil-tag run">RUN</span> →
+        <span>fix &amp; add regression test!</span>
+      </div>
+    </div>`;
 }
 
 function viewBlueprint() {
@@ -1336,9 +1475,16 @@ function viewStory() {
     : storyStep === 2 ? s.note
     : storyStep === 6 ? `<b>Trade-off (${curSc.tag}):</b> ${curSc.cost}`
     : s.note;
-  const cardTitle = storyStep === 0 ? sp.s1Title
-    : storyStep === 2 ? `Contract & Protocol — ${selectedPat}. ${sp.name}`
-    : s.title;
+  const stepPillars = [
+    [["move", "MOVE"]],
+    [["move", "MOVE"]],
+    [["build", "BUILD"], ["move", "MOVE"], ["decide", "DECIDE"]],
+    [["move", "MOVE"]],
+    [["run", "RUN · MOVE↔RUN"]],
+    [["decide", "DECIDE"], ["rest", "REST"], ["move", "MOVE"]],
+    [["watch", "WATCH"], ["run", "RUN"], ["rest", "REST"]],
+  ][storyStep] || [["move", "MOVE"]];
+  const pillarBadges = stepPillars.map(([c, t]) => `<span class="pil-tag ${c}">${t}</span>`).join(" ");
   return `
     <div class="v-head">
       <div>
@@ -1380,9 +1526,12 @@ function viewStory() {
             </div>`).join("")}
         </div>
         <div class="story-card ${s.cls}">
-          <span class="story-where" style="color:${s.color};background:${s.color}18;">${s.where}</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span class="story-where" style="color:${s.color};background:${s.color}18;">${s.where}</span>
+            <div style="display:flex;gap:4px;align-items:center;">${pillarBadges}</div>
+          </div>
           <div style="display:flex;flex-direction:column;gap:6px;">
-            <h3>${cardTitle}</h3>
+            <h3>${storyStep === 0 ? sp.s1Title : storyStep === 2 ? `Contract & Protocol — ${selectedPat}. ${sp.name}` : s.title}</h3>
             ${mainBody}
           </div>
           <div class="story-note">${cardNote}</div>
@@ -1781,7 +1930,8 @@ function render() {
   const cur = stack[stack.length - 1];
   const stage = document.getElementById("stage");
   let html = "";
-  if (cur === "blueprint") html = viewBlueprint();
+  if (cur === "pillars") html = viewPillars();
+  else if (cur === "blueprint") html = viewBlueprint();
   else if (cur === "scaling_bp") html = viewScalingBlueprint();
   else if (cur === "story") html = viewStory();
   else if (cur === "home") html = viewHome();
@@ -1792,7 +1942,7 @@ function render() {
   else if (cur === "exec") html = viewExec();
   stage.innerHTML = `<div class="view active">${html}</div>`;
 
-  const labels = { blueprint: "Foundation Blueprint", scaling_bp: "Blueprint 2 · Scaling", story: "Trigger → Reply Story", home: "Skeleton", osi: "OSI Model", layer_detail: `${activeLayer.toUpperCase()} Layer`, patterns: "All 8 Communication Patterns", pat_detail: `Pattern ${activePat}`, exec: "Server Execution" };
+  const labels = { pillars: "6 Pillars (Data Flow)", blueprint: "Foundation Blueprint", scaling_bp: "Blueprint 2 · Scaling", story: "Trigger → Reply Story", home: "Skeleton", osi: "OSI Model", layer_detail: `${activeLayer.toUpperCase()} Layer`, patterns: "All 8 Communication Patterns", pat_detail: `Pattern ${activePat}`, exec: "Server Execution" };
   document.getElementById("crumbs").innerHTML = stack.map((id, i) => `
     ${i > 0 ? '<span class="crumb-sep">›</span>' : ''}
     <span class="crumb ${i === stack.length - 1 ? 'current' : ''}" onclick="jumpStack(${i})">${labels[id]}</span>`).join("");
@@ -1803,11 +1953,12 @@ function render() {
 }
 
 const MAIN_SEQ = [
-  { id: "blueprint", label: "1. Blueprint" },
-  { id: "scaling_bp", label: "2. Scaling Map" },
-  { id: "home", label: "3. Skeleton" },
-  { id: "osi", label: "4. OSI Model" },
-  { id: "story", label: "5. Story" },
+  { id: "pillars", label: "1. 6 Pillars" },
+  { id: "blueprint", label: "2. Blueprint" },
+  { id: "scaling_bp", label: "3. Scaling Map" },
+  { id: "home", label: "4. Skeleton" },
+  { id: "osi", label: "5. OSI Model" },
+  { id: "story", label: "6. Story" },
 ];
 
 function goSeq(idx) {
@@ -1825,7 +1976,7 @@ function renderBottomNav(cur) {
     nav.innerHTML = `
       <button class="seq-btn prev" onclick="goBack()">← Back</button>
       <div class="seq-mid"><span style="color:#94a3b8;font-weight:700;">Deep-Dive View</span></div>
-      <button class="seq-btn next" onclick="goSeq(4)">5. Story →</button>`;
+      <button class="seq-btn next" onclick="goSeq(5)">6. Story →</button>`;
     return;
   }
   const prevItem = idx > 0 ? MAIN_SEQ[idx - 1] : null;
@@ -1841,7 +1992,7 @@ function renderBottomNav(cur) {
       <span style="font-size:12px;font-weight:800;color:#e2e8f0;white-space:nowrap;">SLIDE ${idx + 1} / ${MAIN_SEQ.length} · ${MAIN_SEQ[idx].label}</span>
     </div>
     <button class="seq-btn next" onclick="${nextItem ? `goSeq(${idx + 1})` : `goSeq(0)`}">
-      ${nextItem ? `NEXT: ${nextItem.label} →` : "↻ Restart: 1. Blueprint"}
+      ${nextItem ? `NEXT: ${nextItem.label} →` : "↻ Restart: 1. 6 Pillars"}
     </button>`;
 }
 
