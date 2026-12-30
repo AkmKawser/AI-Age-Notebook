@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1648 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1654 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -241,6 +241,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `render_cartoon_movie.py` | Rule 152 Reusable Cartoon Movie Engine (Tier 3 Playwright Layered Vector Scenes, 2560x1440). | Run to turn drawings into images |
 | `route_books.py` | engine/scripts/route_books.py Scans AI-Age-Notebook/Ingestion/Random/ for newly uploaded files, lists valid topics/**/Data_Ingestion/&lt;Channel> targets for HITL selection, and routes the chosen file into its target Dat | Run or imported by the note tools |
 | `rules_checklist.py` | One entry for EVERY rule in rules/universal_rules.md, plus the deep content checks of a Concept note. | Run or imported by the note tools |
+| `run_html_deck_sync.ps1` | Poll Google Drive + Google Docs metadata for paired HTML decks and run watch_html_deck_sync.py. | Run in PowerShell |
 | `run_pdf_library_watch.ps1` | Live Google Drive PDF Library Watcher runner (multi-account via bare PowerShell gdrive CLI). | Run in PowerShell |
 | `scaffold_engine.py` | scripts/scaffold_engine.py Automated Query Subfolder Creator & Real-Time Directory Watcher | Run or imported by the note tools |
 | `search_sources.py` | Find the passages of your courses and books that best answer a question. | Run to find something in saved source text |
@@ -265,6 +266,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `watch_diagrams.py` | Unified Diagram Watcher — merges watch_diagram_store.py and watch_diagram_overlap.py into one daemon. | Starts with start_watchers.ps1 and keeps running |
 | `watch_documentation.py` | Keeps the file documentation in step with the project folder and the Drive folder. | Starts with start_watchers.ps1 and keeps running |
 | `watch_github_autopush.py` | Automatically watch the AI-Age-Notebook repository and push updates to GitHub. | Starts with start_watchers.ps1 and keeps running |
+| `watch_html_deck_sync.py` | Track Google Doc &lt;-> Interactive HTML Deck parity, Drive sync, and Rule 159.4 top previews. | Starts with start_watchers.ps1 and keeps running |
 | `watch_pdf_library.py` | Track PDF books inside shared Google Drive folders (added, renamed, moved, modified, deleted). | Starts with start_watchers.ps1 and keeps running |
 | `watch_rules_gate.py` | Universal Rules gate and watcher (Rule 110). | Starts with start_watchers.ps1 and keeps running |
 | `watch_sheet_drive_sync.py` | Two-Way Sheet &lt;-> Drive Deletion Safety Watcher with Blocking GUI Approval (Rule 135). | Starts with start_watchers.ps1 and keeps running |
@@ -1366,6 +1368,10 @@ The Networking series: note text, learning lists and builders.
 | File | Purpose | Use case |
 |---|---|---|
 | `book_note_coverage.json` | Data or settings: Book note coverage | Read by the script of the same area |
+| `html_deck_live_meta.json` | Data or settings: Html deck live meta | Read by the script of the same area |
+| `html_deck_sync.log` | File: Html deck sync | Kept with this topic |
+| `html_deck_sync_config.json` | Data or settings: Html deck sync config | Read by the script of the same area |
+| `html_deck_sync_snapshot.json` | Data or settings: Html deck sync snapshot | Read by the script of the same area |
 | `note_standards_ledger.json` | Data or settings: Note standards ledger | Read by the script of the same area |
 | `pdf_library_events.jsonl` | File: Pdf library events | Kept with this topic |
 | `pdf_library_snapshot.json` | Data or settings: Pdf library snapshot | Read by the script of the same area |
