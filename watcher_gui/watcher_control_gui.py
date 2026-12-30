@@ -883,14 +883,18 @@ def query_task_audit(running: dict[str, list[int]], git_info: dict, events: list
         missing_books = sorted(
             [
                 nb for nb in pdf_details.get("recent_added", [])
-                if nb.get("missing_from_notes")
+                if nb.get("missing_from_notes") or nb.get("html_missing_from_notes")
             ],
             key=lambda x: str(x.get("createdTime") or x.get("drive_added_at") or ""),
             reverse=True,
         )
         for idx_bn, nb in enumerate(missing_books, 1):
-            miss_list = nb.get("missing_from_notes") or []
-            st_lbl = f"Missing: {', '.join(miss_list)}"
+            parts = []
+            if nb.get("missing_from_notes"):
+                parts.append(f"Note: {', '.join(nb['missing_from_notes'])}")
+            if nb.get("html_missing_from_notes"):
+                parts.append(f"HTML: {', '.join(nb['html_missing_from_notes'])}")
+            st_lbl = " · ".join(parts)
             book_note_pending.append({
                 "ord": idx_bn,
                 "title": nb.get("title", "—"),
@@ -1325,27 +1329,28 @@ class WatcherControlApp:
         pdf_cols = (
             ("ord", "#", 28, False, "center"),
             ("note_sync", "Note Sync", 112, False, "center"),
-            ("title", "Book Title", 178, True, "w"),
-            ("author", "Author", 120, True, "w"),
-            ("folder", "Folder", 92, False, "w"),
+            ("html_sync", "HTML Sync", 122, False, "center"),
+            ("title", "Book Title", 168, True, "w"),
+            ("author", "Author", 115, True, "w"),
+            ("folder", "Folder", 88, False, "w"),
             ("drive_at", "Added to Drive (12h)", 138, False, "w"),
             ("synced_at", "Synced At (12h)", 138, False, "w"),
         )
         _, self.pdf_books_tree = self._make_scrollable_tree(pdf_card, pdf_cols, height=7)
 
-        # ── PANEL 1B (STACKED RIGHT BELOW PDF BOOK LIBRARY WATCHER): Book → Note Content Updates Pending ──
+        # ── PANEL 1B (STACKED RIGHT BELOW PDF BOOK LIBRARY WATCHER): Book → Note & HTML Content Updates Pending ──
         bn_card = tk.Frame(self.cards_frame, bg="#FFFFFF", padx=12, pady=10, highlightbackground="#7C3AED", highlightthickness=2)
         bn_card.pack(fill="x", pady=(0, 8))
 
         bn_hdr = tk.Frame(bn_card, bg="#EDE9FE", padx=10, pady=6, highlightbackground="#C4B5FD", highlightthickness=1)
         bn_hdr.pack(fill="x")
-        self.bn_hdr_var = tk.StringVar(value="📚 Book → Note Content Updates Pending (0)")
+        self.bn_hdr_var = tk.StringVar(value="📚 Book → Note & HTML Content Updates Pending (0)")
         tk.Label(bn_hdr, textvariable=self.bn_hdr_var, font=("Segoe UI", 10, "bold"), fg="#5B21B6", bg="#EDE9FE").pack(side="left")
         self._btn(bn_hdr, "🤖 Send Book(s) to Agent", "#6D28D9", self.send_missing_book_to_agent, px=9, py=3, font_sz=8).pack(side="right")
 
         bn_desc = tk.Label(
             bn_card,
-            text="Showing ONLY books with existing written notes that are STILL missing integration (_NoteSourcesDB). Planned Only & Synced books are excluded.",
+            text="Showing ONLY books missing integration in existing written Notes or paired HTML Decks. Planned Only & fully synced books are excluded.",
             font=("Segoe UI", 8), fg="#4C1D95", bg="#FFFFFF", anchor="w", justify="left",
         )
         bn_desc.pack(fill="x", pady=(4, 4))
@@ -1711,7 +1716,7 @@ class WatcherControlApp:
 
         scope = "" if filt == "All Watchers" else f"  ·  Filter: {filt}"
         self.inc_hdr_var.set(f"❌ Watcher & System Pending / Failed Fixes ({len(inc)}){scope}")
-        self.bn_hdr_var.set(f"📚 Book → Note Content Updates Pending ({len(bn_all)})")
+        self.bn_hdr_var.set(f"📚 Book → Note & HTML Content Updates Pending ({len(bn_all)})")
         self.done_hdr_var.set(f"✅ Completed Previous Tasks ({len(done)}){scope}")
 
         for item in self.inc_tree.get_children():
@@ -2268,10 +2273,11 @@ class WatcherControlApp:
         recent_books.sort(key=lambda x: str(x.get("createdTime") or x.get("drive_added_at") or ""), reverse=True)
         unsynced_pdfs = [nb for nb in recent_books if nb.get("in_sheet") is False]
         missing_note_pdfs = [nb for nb in recent_books if nb.get("missing_from_notes")]
+        missing_html_pdfs = [nb for nb in recent_books if nb.get("html_missing_from_notes")]
 
         # 2-Stage Badges for Card 1 (PDF Book Library Watcher)
         pdf_scanned_ok = pdf_details.get("count", 0) > 0
-        pdf_job_ok = pdf_scanned_ok and len(unsynced_pdfs) == 0 and len(missing_note_pdfs) == 0
+        pdf_job_ok = pdf_scanned_ok and len(unsynced_pdfs) == 0 and len(missing_note_pdfs) == 0 and len(missing_html_pdfs) == 0
         self.pdf_scan_badge.configure(
             text=f"🔍 Scan: {'✓ ' + str(pdf_details.get('count', 0)) + ' PDFs' if pdf_scanned_ok else '⚠ Pending'}",
             bg="#DCFCE7" if pdf_scanned_ok else "#FEF3C7",
@@ -2281,25 +2287,29 @@ class WatcherControlApp:
             job_txt = f"⚠ Job: {len(unsynced_pdfs)} Not in Sheet"
         elif missing_note_pdfs:
             codes = sorted({c for nb in missing_note_pdfs for c in nb.get("missing_from_notes", [])})
-            job_txt = f"🤖 {len(missing_note_pdfs)} Missing in {', '.join(codes)}"
+            job_txt = f"🤖 {len(missing_note_pdfs)} Missing Note: {', '.join(codes)}"
+        elif missing_html_pdfs:
+            codes = sorted({c for nb in missing_html_pdfs for c in nb.get("html_missing_from_notes", [])})
+            job_txt = f"🤖 {len(missing_html_pdfs)} Missing HTML: {', '.join(codes)}"
         else:
-            job_txt = "✅ Job: ✓ Synced to Notes"
+            job_txt = "✅ Job: ✓ Notes + HTML Synced"
         self.pdf_job_badge.configure(
             text=job_txt,
-            bg="#DCFCE7" if pdf_job_ok else ("#EDE9FE" if missing_note_pdfs and not unsynced_pdfs else "#FEF3C7"),
-            fg="#166534" if pdf_job_ok else ("#5B21B6" if missing_note_pdfs and not unsynced_pdfs else "#92400E"),
+            bg="#DCFCE7" if pdf_job_ok else ("#EDE9FE" if (missing_note_pdfs or missing_html_pdfs) and not unsynced_pdfs else "#FEF3C7"),
+            fg="#166534" if pdf_job_ok else ("#5B21B6" if (missing_note_pdfs or missing_html_pdfs) and not unsynced_pdfs else "#92400E"),
         )
 
-        self.pdf_new_hdr_var.set(f"Newly Added PDF Books ({len(recent_books)} · Newest Upload #1 · Note Integration Tracked via _NoteSourcesDB)")
+        self.pdf_new_hdr_var.set(f"Newly Added PDF Books ({len(recent_books)} · Newest Upload #1 · Note Sync + HTML Sync)")
         pdf_rows = []
         for idx, nb in enumerate(recent_books, 1):
+            html_cell = nb.get("html_sync_status") or "— Pending"
             if nb.get("in_sheet") is False:
                 st_cell, row_tag = "🤖 Not in Sheet", "err"
             else:
                 st_cell = nb.get("note_sync_status") or "— Planned Only"
-                if st_cell.startswith("⚠"):
+                if st_cell.startswith("⚠") or html_cell.startswith("⚠"):
                     row_tag = "warn"
-                elif st_cell.startswith("✓"):
+                elif st_cell.startswith("✓") and html_cell.startswith("✓"):
                     row_tag = "ok"
                 else:
                     row_tag = "latest" if idx == 1 else "normal"
@@ -2308,6 +2318,7 @@ class WatcherControlApp:
                 (
                     idx,
                     st_cell,
+                    html_cell,
                     nb.get("title", "—"),
                     nb.get("author", "—"),
                     nb.get("folder") or "/",
