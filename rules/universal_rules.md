@@ -2245,6 +2245,14 @@ _Dedicated standard for all animated Google Slides presentations across every su
 
 - **Official Gold-Standard Benchmark:** **`presentations/science-of-backend/index.html`** (`1BE82jAas1C9-sbI91GLRo8H2y5XE0Cno`) is the **mandatory visual, structural, and UX standard** for **every slide deck** across **`1. Coding`**, **`2. Development`**, and **`3. Artificial Intelligence`**.
 - **Core Design Mandate (Out-of-the-Box Animated Synthesis — NOT Static Bullet Slides):**
-  1. **Whole-Doc Visual Summary:** Turn the *entire* paired Google Doc into an **intuitive, out-of-the-box, end-to-end animated summary** — someone opening *only* the HTML deck must intuitively grasp how every concept fits together.
-  2. **Step-by-Step Interactive Storytelling:** Include animated master SVG maps (`<animateMotion>` data/control pulses), interactive clickable layers/cards/modals, live step-by-step simulators/walkthroughs, interactive decision gates or problem→solution builders, and searchable/filterable concept or source explorers.
-  3. **Pure Self-Contained Quality (Rule 159):** Single HTML file, inline CSS/JS/SVG only (zero external CDN, zero raster `<img>`), crisp `16:9` viewport fit (`1406×791`, zero overflow/scrollbars), guided bottom navigation (`← PREV` · numbered dots · `SLIDE X / N` · bold glowing `NEXT →` + keyboard `←`/`→`/`F`), and **0 console errors**.
+  1. **Whole-Doc Visual Summary:** Compress the *entire* paired Google Doc (zero walls of prose) into an **intuitive, out-of-the-box, end-to-end animated summary** — someone opening *only* the HTML deck must intuitively grasp how every concept connects.
+  2. **Generic 8-Formula Blueprint (Applies to Every Topic in Coding, Development & AI):**
+     - **F1 — Summary > Copy-Paste:** Replace long prose blocks with crisp visual maps, badges, and interactive state changes.
+     - **F2 — Animated Master Map (Slide 1):** 1-glance pure-SVG system overview with `<animateMotion>` pulses, concrete tool/example tags, clickable boxes, and an end-to-end flow strip.
+     - **F3 — Searchable Concept / Source Taxonomy (Slide 2):** Filterable/searchable card grid organizing all concepts or cited sources with zero internal card scrollbars.
+     - **F4 — Golden Rules + Cross-Highlight Relationship Matrix (Slide 3):** Glowing yellow Golden Rules banner + hover/click-to-pin table lighting up every connected concept.
+     - **F5 — Problem → Limit → Solution Map (Slide 4):** Table of what breaks/hurts first, how you fix or scale it, and key senior trade-off switches.
+     - **F6 — Plug-In Architecture Skeleton (Slide 5):** Symmetric pure-SVG component grid showing where every pattern/feature plugs in with clean snapped arrows.
+     - **F7 — Live Diff / Comparison Explorer (Slide 6):** Pick any option/pattern to highlight **only what CHANGES vs. what stays the SAME** (never repeat full identical stacks).
+     - **F8 — Dynamic Step-by-Step Simulator + `Auto-Play` (Slide 7):** Choose a trigger/scenario → step through every stage interactively and watch the system evolve (`Simple → Scaled / Production`).
+  3. **Pure Self-Contained Quality & Navigation (Rule 159):** Single HTML file (`presentations/<topic-slug>/index.html`), pure inline CSS/JS/SVG only (`0` `<img>` tags, `0` external `http(s)://` CDN links), crisp `16:9` stage (`1406×791`, zero overflow/scrollbars), guided bottom navigation (`← PREV` · clickable numbered dots · `SLIDE X / N` · bold glowing `NEXT →` + keyboard `←`/`→`/`F`), compact top-bar jump links, and **`0` console errors**.
