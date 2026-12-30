@@ -1,5 +1,17 @@
 # Live agent activity (newest first, information only)
 
+- 16:53 [agent not identified] changed: .agents_live/events.jsonl
+- 16:53 [agent not identified] changed: .agents_live/FEED.md
+- 16:53 [agent not identified] changed: .agents_live/events.jsonl
+- 16:53 [agent not identified] changed: .agents_live/FEED.md
+- 16:53 [agent not identified] changed: .agents_live/events.jsonl
+- 16:53 [agent not identified] changed: .agents_live/cursor-antigravity-b64a6661-e81.json
+- 16:53 [agent not identified] changed: .agents_live/FEED.md
+- 16:53 [agent not identified] changed: .agents_live/events.jsonl
+- 16:53 [agent not identified] changed: .agents_live/FEED.md
+- 16:52 [agent not identified] changed: .agents_live/events.jsonl
+- 16:52 [agent not identified] changed: .agents_live/FEED.md
+- 16:52 [agent not identified] commit: f4b8cdfe Update project engine and documentation
 - 16:52 [agent not identified] changed: .agents_live/events.jsonl
 - 16:52 [agent not identified] changed: .agents_live/FEED.md
 - 16:52 [agent not identified] changed: .agents_live/events.jsonl
@@ -28,15 +40,3 @@
 - 16:51 [agent not identified] changed: documentation/reference/INDEX.md
 - 16:51 [agent not identified] changed: .agents_live/events.jsonl
 - 16:51 [agent not identified] changed: .agents_live/FEED.md
-- 16:51 [agent not identified] changed: .agents_live/events.jsonl
-- 16:51 [agent not identified] changed: .agents_live/FEED.md
-- 16:51 [agent not identified] commit: e1caad8c Update project engine and documentation
-- 16:51 [agent not identified] changed: .agents_live/events.jsonl
-- 16:51 [agent not identified] changed: .agents_live/FEED.md
-- 16:51 [agent not identified] changed: .agents_live/events.jsonl
-- 16:51 [agent not identified] changed: .agents_live/FEED.md
-- 16:51 [agent not identified] changed: .agents_live/events.jsonl
-- 16:51 [agent not identified] changed: .agents_live/FEED.md
-- 16:51 [agent not identified] changed: engine/state/sheet_standards_changelog_raw.json
-- 16:51 [agent not identified] changed: engine/state/note_standards_ledger.json
-- 16:51 [agent not identified] changed: documentation/standards-sync-status.md
