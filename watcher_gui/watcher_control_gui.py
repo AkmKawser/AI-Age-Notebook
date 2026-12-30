@@ -981,6 +981,9 @@ class WatcherControlApp:
         self._inner_trees: list[tuple[tk.Widget, ttk.Treeview]] = []
         self._busy = False
         self.auto_refresh = tk.BooleanVar(value=True)
+        self.auto_heal = tk.BooleanVar(value=True)  # Rule 168: auto-fix script-fixable issues
+        self._user_stopped: set[str] = set()
+        self._last_heal_at: dict[str, float] = {}
         self.task_filter = tk.StringVar(value="All Watchers")
 
         self._configure_ttk_styles()
@@ -1177,11 +1180,15 @@ class WatcherControlApp:
         right = tk.Frame(bar, bg="#FFFFFF")
         right.pack(side="right")
         tk.Checkbutton(
+            right, text="Auto-Heal (R168)", variable=self.auto_heal,
+            font=("Segoe UI", 8, "bold"), bg="#FFFFFF", fg="#047857", activebackground="#FFFFFF",
+        ).pack(side="left", padx=(0, 6))
+        tk.Checkbutton(
             right, text="Auto (3s)", variable=self.auto_refresh,
-            font=("Segoe UI", 9), bg="#FFFFFF", fg="#334155", activebackground="#FFFFFF",
-        ).pack(side="left", padx=(0, 8))
+            font=("Segoe UI", 8), bg="#FFFFFF", fg="#334155", activebackground="#FFFFFF",
+        ).pack(side="left", padx=(0, 6))
         self.action_var = tk.StringVar(value="Idle")
-        tk.Label(right, textvariable=self.action_var, font=("Segoe UI", 9, "bold"), fg="#1D4ED8", bg="#EFF6FF", padx=9, pady=4).pack(side="left")
+        tk.Label(right, textvariable=self.action_var, font=("Segoe UI", 8, "bold"), fg="#1D4ED8", bg="#EFF6FF", padx=8, pady=4).pack(side="left")
 
     def _build_main_panes(self) -> None:
         # 100% FIXED 2-column split (58% Left | 4px divider | 42% Right)
@@ -1971,6 +1978,7 @@ class WatcherControlApp:
 
     # ── Start / Stop / Restart Controls ────────────────────────────────────
     def start_all(self) -> None:
+        self._user_stopped.clear()
         self.action_var.set("Starting all 9 watchers…")
 
         def work() -> None:
@@ -1988,6 +1996,8 @@ class WatcherControlApp:
         threading.Thread(target=work, daemon=True).start()
 
     def stop_all(self) -> None:
+        self._user_stopped.update(w["script"] for w in WATCHERS)
+        self._user_stopped.add(PDF_WATCHER_SCRIPT)
         self.action_var.set("Stopping all watchers…")
 
         def work() -> None:
@@ -2001,12 +2011,14 @@ class WatcherControlApp:
     def toggle_pdf_daemon(self) -> None:
         pids = self.running.get(PDF_WATCHER_SCRIPT, [])
         if pids:
+            self._user_stopped.add(PDF_WATCHER_SCRIPT)
             self.action_var.set("Stopping PDF Library Watcher…")
             def work() -> None:
                 stop_pids(pids)
                 self.root.after(500, lambda: (self.action_var.set("■ Stopped PDF Library Watcher"), self.refresh_async()))
             threading.Thread(target=work, daemon=True).start()
         else:
+            self._user_stopped.discard(PDF_WATCHER_SCRIPT)
             self.action_var.set("Starting PDF Library Watcher…")
             def work() -> None:
                 start_pdf_daemon()
@@ -2017,12 +2029,14 @@ class WatcherControlApp:
         script = cfg["script"]
         pids = self.running.get(script, [])
         if pids:
+            self._user_stopped.add(script)
             self.action_var.set(f"Stopping {cfg['title']}…")
             def work() -> None:
                 stop_pids(pids)
                 self.root.after(500, lambda: (self.action_var.set(f"■ Stopped {cfg['title']}"), self.refresh_async()))
             threading.Thread(target=work, daemon=True).start()
         else:
+            self._user_stopped.discard(script)
             self.action_var.set(f"Starting {cfg['title']}…")
             def work() -> None:
                 start_watcher(script, cfg["daemon_args"])
@@ -2090,13 +2104,16 @@ class WatcherControlApp:
         )
 
         n_inc = len(audit["incomplete"])
+        n_ai = sum(1 for x in audit["incomplete"] if x.get("solver") == "🤖 Needs AI")
         n_done = len(audit["completed"])
-        if n_inc > 0:
-            has_fail = any(x["status"] == "FAILED" for x in audit["incomplete"])
-            self.tasks_badge_var.set(f"⚠ {n_inc} Incomplete · ✓ {n_done} Done")
-            self.tasks_badge.configure(bg="#FEE2E2" if has_fail else "#FEF3C7", fg="#991B1B" if has_fail else "#92400E")
+        if n_ai > 0:
+            self.tasks_badge_var.set(f"🤖 {n_ai} Needs AI · ⚠ {n_inc} Total · ✓ {n_done}")
+            self.tasks_badge.configure(bg="#EDE9FE", fg="#5B21B6")
+        elif n_inc > 0:
+            self.tasks_badge_var.set(f"⚙ {n_inc} Auto-Healing · ✓ {n_done} Done")
+            self.tasks_badge.configure(bg="#FEF3C7", fg="#92400E")
         else:
-            self.tasks_badge_var.set(f"✓ 0 Incomplete · {n_done} Done")
+            self.tasks_badge_var.set(f"✓ 0 Pending · {n_done} Done")
             self.tasks_badge.configure(bg="#DCFCE7", fg="#166534")
 
         dirty = git_info["dirty"]
@@ -2255,6 +2272,44 @@ class WatcherControlApp:
 
         self.clock_var.set(f"Last refresh: {_now_12h_time()}")
         self._busy = False
+        if self.auto_heal.get():
+            self._run_rule168_auto_heal(audit["incomplete"])
+
+    def _run_rule168_auto_heal(self, incomplete: list[dict]) -> None:
+        """Rule 168: Automatically fix deterministic '⚙ Auto-Fix' issues on a safe 60s cooldown (never touches '🤖 Needs AI' or user-stopped daemons)."""
+        now_t = datetime.datetime.now().timestamp()
+        for item in incomplete:
+            if item.get("solver") != "⚙ Auto-Fix":
+                continue
+            wtitle = item["watcher"]
+            status = item["status"]
+            # Respect explicit user Stop clicks
+            script_key = PDF_WATCHER_SCRIPT if wtitle == PDF_WATCHER_TITLE else TITLE_TO_CFG.get(wtitle, {}).get("script", "")
+            if status == "STOPPED" and script_key in self._user_stopped:
+                continue
+            if now_t - self._last_heal_at.get(wtitle, 0.0) < 60.0:
+                continue
+            self._last_heal_at[wtitle] = now_t
+            if status == "STOPPED":
+                if wtitle == PDF_WATCHER_TITLE:
+                    start_pdf_daemon()
+                elif wtitle in TITLE_TO_CFG:
+                    c = TITLE_TO_CFG[wtitle]
+                    start_watcher(c["script"], c["daemon_args"])
+                self._log_console(f"\n[{_now_12h_time()}] ⚙ [Rule 168 AUTO-HEAL] Restarted stopped watcher: {wtitle}\n")
+                _append_manual_task_record(wtitle, "DONE", "[Rule 168 Auto-Heal] Restarted daemon")
+                return
+            if wtitle in ("GitHub Auto-Push", "Universal Rules & Chat Sync"):
+                c = TITLE_TO_CFG[wtitle]
+                cmd = [
+                    "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
+                    f"git -C \"{REPO_ROOT}\" pull --rebase --autostash origin main; python \"{SCRIPTS_DIR / c['script']}\" --once",
+                ]
+                self._run_cmd_async(wtitle, f"[Rule 168 Auto-Heal] {wtitle}", cmd, switch_to_console=False)
+                return
+            if wtitle == "Documentation Reference Sync":
+                self._run_cmd_async(wtitle, "[Rule 168 Auto-Heal] Documentation Reference Sync", TITLE_TO_CFG[wtitle]["once_cmd"], switch_to_console=False)
+                return
 
     def _poll_loop(self) -> None:
         if self.auto_refresh.get():
