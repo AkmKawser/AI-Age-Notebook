@@ -1,4 +1,4 @@
-# Live Google Drive PDF Library Watcher runner (multi-account via bare PowerShell gdrive CLI).
+﻿# Live Google Drive PDF Library Watcher runner (multi-account via bare PowerShell gdrive CLI).
 # Reads watched folder IDs + per-folder accounts from engine/state/pdf_library_watch_config.json,
 # scans PDFs only, and feeds the result into engine/scripts/watch_pdf_library.py --import-json.
 param(
@@ -55,6 +55,14 @@ function Invoke-OnePdfScan {
   $script:out | ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 $tmpJson
   python (Join-Path $repo "engine\scripts\watch_pdf_library.py") --import-json $tmpJson
   Remove-Item -ErrorAction SilentlyContinue $tmpJson
+  # Auto cross-check tracked books against AI Master Sheet _NoteSourcesDB (Book -> Written Notes Coverage)
+  $tmpXlsx = Join-Path $repo "engine\state\ai_sheet_cov_tmp.xlsx"
+  $env:AGY_ACCOUNT = "kawserreading@gmail.com"
+  gdrive readonly export 1uT0dggweXPYVQ0SkoLJtqhGOrgRGnbVx7dJYEOVa6YM $tmpXlsx --format xlsx 2>&1 | Out-Null
+  if ($LASTEXITCODE -eq 0 -and (Test-Path $tmpXlsx)) {
+    python (Join-Path $repo "engine\scripts\sync_book_note_coverage.py") --xlsx $tmpXlsx
+    Remove-Item -ErrorAction SilentlyContinue $tmpXlsx
+  }
 }
 
 if ($Watch) {

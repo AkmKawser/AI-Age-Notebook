@@ -707,7 +707,7 @@ def query_task_audit(running: dict[str, list[int]], git_info: dict, events: list
         low = task.lower()
         needs_ai = any(k in low for k in (
             "approval alert", "offline", "sheet live read = false", "wording update",
-            "not yet added", "gate check failed", "overlap", "needs update",
+            "not yet added", "not yet integrated", "gate check failed", "overlap", "needs update",
         ))
         solver = "🤖 Needs AI" if needs_ai else "⚙ Auto-Fix"
         incomplete.append({"status": status, "solver": solver, "watcher": watcher, "task": _short(task, 145), "ts": _to_12h(ts) if ts else now_str})
@@ -845,6 +845,16 @@ def query_task_audit(running: dict[str, list[int]], git_info: dict, events: list
                 "PENDING",
                 PDF_WATCHER_TITLE,
                 f"{len(unsynced_sheet)} newly detected PDF(s) NOT yet added to AI Master Sheet Source Links: {sample_titles}",
+                pts,
+            )
+        missing_in_notes = [nb for nb in pdf_details.get("recent_added", []) if nb.get("missing_from_notes")]
+        if missing_in_notes:
+            all_codes = sorted({c for nb in missing_in_notes for c in nb.get("missing_from_notes", [])})
+            sample_titles = ", ".join(nb.get("title", "?") for nb in reversed(missing_in_notes[-3:]))
+            add_inc(
+                "PENDING",
+                PDF_WATCHER_TITLE,
+                f"{len(missing_in_notes)} new PDF book(s) NOT yet integrated into written notes ({', '.join(all_codes)}): {sample_titles}",
                 pts,
             )
         for nb in pdf_details.get("recent_added", [])[:20]:
@@ -1272,12 +1282,12 @@ class WatcherControlApp:
 
         pdf_cols = (
             ("ord", "#", 28, False, "center"),
-            ("solver", "Sheet / Fix", 80, False, "center"),
-            ("title", "Book Title", 190, True, "w"),
-            ("author", "Author", 125, True, "w"),
-            ("folder", "Folder", 95, False, "w"),
-            ("drive_at", "Added to Drive (12h)", 142, False, "w"),
-            ("synced_at", "Synced At (12h)", 142, False, "w"),
+            ("note_sync", "Note Sync", 112, False, "center"),
+            ("title", "Book Title", 178, True, "w"),
+            ("author", "Author", 120, True, "w"),
+            ("folder", "Folder", 92, False, "w"),
+            ("drive_at", "Added to Drive (12h)", 138, False, "w"),
+            ("synced_at", "Synced At (12h)", 138, False, "w"),
         )
         _, self.pdf_books_tree = self._make_scrollable_tree(pdf_card, pdf_cols, height=7)
 
@@ -2152,37 +2162,54 @@ class WatcherControlApp:
         recent_books = list(pdf_details.get("recent_added", []))
         recent_books.sort(key=lambda x: str(x.get("createdTime") or x.get("drive_added_at") or ""), reverse=True)
         unsynced_pdfs = [nb for nb in recent_books if nb.get("in_sheet") is False]
+        missing_note_pdfs = [nb for nb in recent_books if nb.get("missing_from_notes")]
 
         # 2-Stage Badges for Card 1 (PDF Book Library Watcher)
         pdf_scanned_ok = pdf_details.get("count", 0) > 0
-        pdf_job_ok = pdf_scanned_ok and len(unsynced_pdfs) == 0
+        pdf_job_ok = pdf_scanned_ok and len(unsynced_pdfs) == 0 and len(missing_note_pdfs) == 0
         self.pdf_scan_badge.configure(
             text=f"🔍 Scan: {'✓ ' + str(pdf_details.get('count', 0)) + ' PDFs' if pdf_scanned_ok else '⚠ Pending'}",
             bg="#DCFCE7" if pdf_scanned_ok else "#FEF3C7",
             fg="#166534" if pdf_scanned_ok else "#92400E",
         )
+        if unsynced_pdfs:
+            job_txt = f"⚠ Job: {len(unsynced_pdfs)} Not in Sheet"
+        elif missing_note_pdfs:
+            codes = sorted({c for nb in missing_note_pdfs for c in nb.get("missing_from_notes", [])})
+            job_txt = f"🤖 {len(missing_note_pdfs)} Missing in {', '.join(codes)}"
+        else:
+            job_txt = "✅ Job: ✓ Synced to Notes"
         self.pdf_job_badge.configure(
-            text=("✅ Job: ✓ In Source Links" if pdf_job_ok else f"⚠ Job: {len(unsynced_pdfs)} Not in Sheet"),
-            bg="#DCFCE7" if pdf_job_ok else "#FEF3C7",
-            fg="#166534" if pdf_job_ok else "#92400E",
+            text=job_txt,
+            bg="#DCFCE7" if pdf_job_ok else ("#EDE9FE" if missing_note_pdfs and not unsynced_pdfs else "#FEF3C7"),
+            fg="#166534" if pdf_job_ok else ("#5B21B6" if missing_note_pdfs and not unsynced_pdfs else "#92400E"),
         )
 
-        self.pdf_new_hdr_var.set(f"Newly Added PDF Books ({len(recent_books)} · Newest Google Drive Upload First — Latest at Top)")
-        pdf_rows = [
-            (
-                "warn" if nb.get("in_sheet") is False else ("latest" if idx == 1 else "normal"),
+        self.pdf_new_hdr_var.set(f"Newly Added PDF Books ({len(recent_books)} · Newest Upload #1 · Note Integration Tracked via _NoteSourcesDB)")
+        pdf_rows = []
+        for idx, nb in enumerate(recent_books, 1):
+            if nb.get("in_sheet") is False:
+                st_cell, row_tag = "🤖 Not in Sheet", "err"
+            else:
+                st_cell = nb.get("note_sync_status") or "— Planned Only"
+                if st_cell.startswith("⚠"):
+                    row_tag = "warn"
+                elif st_cell.startswith("✓"):
+                    row_tag = "ok"
+                else:
+                    row_tag = "latest" if idx == 1 else "normal"
+            pdf_rows.append((
+                row_tag,
                 (
                     idx,
-                    "🤖 Needs AI" if nb.get("in_sheet") is False else "✓ In Sheet",
+                    st_cell,
                     nb.get("title", "—"),
                     nb.get("author", "—"),
                     nb.get("folder") or "/",
                     _to_12h(nb.get("drive_added_at") or ""),
                     _to_12h(nb.get("synced_at") or nb.get("added_at") or ""),
                 ),
-            )
-            for idx, nb in enumerate(recent_books, 1)
-        ]
+            ))
         self._update_tree_if_changed(PDF_WATCHER_SCRIPT, self.pdf_books_tree, pdf_rows, scroll_to_end=False)
 
         pc = counts.get(PDF_WATCHER_TITLE, {"done": 0, "pending": 0})
