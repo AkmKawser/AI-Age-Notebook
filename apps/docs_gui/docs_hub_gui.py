@@ -669,16 +669,8 @@ class DocsHubApp:
         p1.bind("<Button-1>", lambda _e: self.notebook.select(self.tab_rules))
 
         p2 = tk.Label(pills, textvariable=self.domains_pill_var, font=("Segoe UI", 9, "bold"), fg="#5B21B6", bg="#EDE9FE", padx=10, pady=5, cursor="hand2")
-        p2.pack(side="left", padx=(0, 6))
+        p2.pack(side="left")
         p2.bind("<Button-1>", lambda _e: self.notebook.select(self.tab_domains))
-
-        p3 = tk.Label(pills, textvariable=self.pdf_pill_var, font=("Segoe UI", 9, "bold"), fg=GREEN_FG, bg=GREEN_BG, padx=10, pady=5, cursor="hand2")
-        p3.pack(side="left", padx=(0, 6))
-        p3.bind("<Button-1>", lambda _e: self.notebook.select(self.tab_pdfs))
-
-        p4 = tk.Label(pills, textvariable=self.html_pill_var, font=("Segoe UI", 9, "bold"), fg=AMBER_FG, bg=AMBER_BG, padx=10, pady=5, cursor="hand2")
-        p4.pack(side="left")
-        p4.bind("<Button-1>", lambda _e: self.notebook.select(self.tab_pdfs))
 
     def _build_toolbar(self) -> None:
         bar = tk.Frame(self.root, bg=BG_PANEL, padx=14, pady=8, highlightbackground=BORDER, highlightthickness=1)
@@ -720,11 +712,6 @@ class DocsHubApp:
         self.tab_writing = self._make_split_doc_tab("writing", "📝 Content Writing")
         self.tab_rules = self._make_rules_tab()
         self.tab_domains = self._make_split_doc_tab("domains", "🧩 Dedicated Rules")
-        self.tab_courses = self._make_courses_tab()
-        self.tab_pdfs = self._make_pdfs_tab()
-        self.tab_arch = self._make_split_doc_tab("arch", "🏛 Architecture")
-        self.tab_agents = self._make_split_doc_tab("agents", "🤖 Multi-Agent")
-        self.tab_diagrams = self._make_diagrams_tab()
 
     def _build_statusbar(self) -> None:
         sb = tk.Frame(self.root, bg=NAVY_SOFT, padx=14, pady=5)
