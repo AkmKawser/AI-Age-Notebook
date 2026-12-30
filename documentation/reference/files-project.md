@@ -172,7 +172,7 @@ The writing rules every note must pass.
 | `make_watcher_icon.py` | Generate crisp multi-resolution Windows app icon for AI-Age Watcher Control. | Run or imported by the note tools |
 | `watcher_app.ico` | File: Watcher app | Kept with this topic |
 | `watcher_app.png` | Picture: Watcher app | Figure used by the notes in this area |
-| `watcher_control_gui.py` | Lightweight Windows GUI Control Panel to view, start, stop, and monitor live status bars for all 8 repository background watchers (zero external dependencies; uses built-in tkinter). | Run or imported by the note tools |
+| `watcher_control_gui.py` | AI-Age-Notebook Mission Control — Full-size Windows GUI to monitor, control, and manually force-sync all repository watchers (zero external dependencies; built-in tkinter + ttk). | Run or imported by the note tools |
 
 ## `watcher_gui/__pycache__/`
 
