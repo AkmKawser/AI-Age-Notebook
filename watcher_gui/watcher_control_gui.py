@@ -1366,27 +1366,35 @@ class WatcherControlApp:
         self.feed_box.pack(side="left", fill="both", expand=True)
         fsb.pack(side="right", fill="y")
 
-        # TAB 5: Watcher Jobs & Duties Guide (What each watcher scans + its real end-to-end job)
+        # TAB 5: Watcher Jobs & Duties Guide (Fixed 45% compact table / 55% wrapped detail viewer — zero horizontal clipping)
         t_jobs = tk.Frame(self.nb, bg="#FFFFFF", padx=10, pady=8)
         self.nb.add(t_jobs, text="📖 Watcher Jobs")
 
-        tk.Label(
+        j_title = tk.Label(
             t_jobs,
-            text="All 9 Watchers — Exact Responsibilities (Step 1: Scan/Detect  →  Step 2: Real End-to-End Job)",
-            font=("Segoe UI", 10, "bold"), fg="#0F172A", bg="#FFFFFF",
-        ).pack(anchor="w", pady=(0, 6))
+            text="All 9 Watchers — Click any watcher below to read its exact Scan & Real Job checklist:",
+            font=("Segoe UI", 9, "bold"), fg="#0F172A", bg="#FFFFFF", anchor="w", justify="left",
+        )
+        j_title.pack(fill="x", pady=(0, 6))
+        t_jobs.bind("<Configure>", lambda e, l=j_title: l.configure(wraplength=max(260, e.width - 28)))
 
-        jwrap = tk.Frame(t_jobs, bg="#FFFFFF")
-        jwrap.pack(fill="both", expand=True)
-        self.jobs_tree = ttk.Treeview(jwrap, columns=("watcher", "scan_st", "job_st", "real_job"), show="headings", selectmode="browse", height=10)
-        self.jobs_tree.heading("watcher", text="Watcher")
+        jsplit = tk.Frame(t_jobs, bg="#FFFFFF")
+        jsplit.pack(fill="both", expand=True)
+        jsplit.grid_columnconfigure(0, weight=1)
+        jsplit.grid_rowconfigure(0, weight=46, uniform="jobpane")
+        jsplit.grid_rowconfigure(1, weight=0, minsize=6)
+        jsplit.grid_rowconfigure(2, weight=54, uniform="jobpane")
+
+        jwrap = tk.Frame(jsplit, bg="#FFFFFF", highlightbackground="#CBD5E1", highlightthickness=1)
+        jwrap.grid(row=0, column=0, sticky="nsew")
+        jwrap.pack_propagate(False)
+        self.jobs_tree = ttk.Treeview(jwrap, columns=("watcher", "scan_st", "job_st"), show="headings", selectmode="browse")
+        self.jobs_tree.heading("watcher", text="Watcher (Click for Full Job Details)")
         self.jobs_tree.heading("scan_st", text="1. Scan")
         self.jobs_tree.heading("job_st", text="2. Job Done?")
-        self.jobs_tree.heading("real_job", text="What Its Real Job Is (Turns Green When Done)")
-        self.jobs_tree.column("watcher", width=155, minwidth=120, stretch=False)
-        self.jobs_tree.column("scan_st", width=88, minwidth=76, stretch=False, anchor="center")
-        self.jobs_tree.column("job_st", width=105, minwidth=86, stretch=False, anchor="center")
-        self.jobs_tree.column("real_job", width=260, minwidth=160, stretch=True)
+        self.jobs_tree.column("watcher", width=240, minwidth=150, stretch=True)
+        self.jobs_tree.column("scan_st", width=92, minwidth=80, stretch=False, anchor="center")
+        self.jobs_tree.column("job_st", width=110, minwidth=92, stretch=False, anchor="center")
         self.jobs_tree.tag_configure("all_ok", background="#ECFDF5", foreground="#065F46")
         self.jobs_tree.tag_configure("job_pending", background="#FEF3C7", foreground="#92400E")
         self.jobs_tree.tag_configure("stopped", background="#F1F5F9", foreground="#475569")
@@ -1396,9 +1404,17 @@ class WatcherControlApp:
         jsb.pack(side="right", fill="y")
         self.jobs_tree.bind("<<TreeviewSelect>>", self._on_job_row_select)
 
-        tk.Label(t_jobs, text="Selected Watcher — Complete Task Checklist:", font=("Segoe UI", 9, "bold"), fg="#334155", bg="#FFFFFF").pack(anchor="w", pady=(8, 4))
-        self.job_detail_box = tk.Text(t_jobs, height=10, font=("Segoe UI", 9), bg="#F8FAFC", fg="#0F172A", relief="solid", bd=1, padx=10, pady=8, wrap="word")
-        self.job_detail_box.pack(fill="x", pady=(0, 2))
+        jdet_frame = tk.Frame(jsplit, bg="#FFFFFF")
+        jdet_frame.grid(row=2, column=0, sticky="nsew")
+        jdet_frame.pack_propagate(False)
+        tk.Label(jdet_frame, text="Selected Watcher — Complete Duties & Task Checklist:", font=("Segoe UI", 9, "bold"), fg="#1E3A8A", bg="#EFF6FF", anchor="w", padx=8, pady=5).pack(fill="x")
+        jbox_wrap = tk.Frame(jdet_frame, bg="#FFFFFF")
+        jbox_wrap.pack(fill="both", expand=True, pady=(3, 0))
+        self.job_detail_box = tk.Text(jbox_wrap, font=("Segoe UI", 9), bg="#F8FAFC", fg="#0F172A", relief="solid", bd=1, padx=10, pady=8, wrap="word")
+        jbox_sb = ttk.Scrollbar(jbox_wrap, orient="vertical", command=self.job_detail_box.yview)
+        self.job_detail_box.configure(yscrollcommand=jbox_sb.set)
+        self.job_detail_box.pack(side="left", fill="both", expand=True)
+        jbox_sb.pack(side="right", fill="y")
         self._show_job_detail(PDF_WATCHER_TITLE)
 
     def _build_footer(self) -> None:
@@ -1923,7 +1939,7 @@ class WatcherControlApp:
         job_summary_rows: list[tuple[str, tuple]] = [
             (
                 "all_ok" if (pdf_scanned_ok and pdf_job_ok) else "job_pending",
-                (PDF_WATCHER_TITLE, "✓ Scanned" if pdf_scanned_ok else "⚠ Pending", "✓ In Sheet" if pdf_job_ok else f"⚠ {len(unsynced_pdfs)} Pending", JOB_BY_TITLE[PDF_WATCHER_TITLE]["action_job"]),
+                (PDF_WATCHER_TITLE, "✓ Scanned" if pdf_scanned_ok else "⚠ Pending", "✓ In Sheet" if pdf_job_ok else f"⚠ {len(unsynced_pdfs)} Pending"),
             )
         ]
 
@@ -1956,7 +1972,7 @@ class WatcherControlApp:
             )
             job_summary_rows.append((
                 "all_ok" if job_ok else ("job_pending" if scan_ok else "stopped"),
-                (title, "✓ Active" if scan_ok else "○ Stopped", "✓ Done" if job_ok else f"⚠ {c_info['pending']} Pending", JOB_BY_TITLE[title]["action_job"]),
+                (title, "✓ Active" if scan_ok else "○ Stopped", "✓ Done" if job_ok else f"⚠ {c_info['pending']} Pending"),
             ))
 
             if pids:
