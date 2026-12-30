@@ -241,7 +241,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `render_cartoon_movie.py` | Rule 152 Reusable Cartoon Movie Engine (Tier 3 Playwright Layered Vector Scenes, 2560x1440). | Run to turn drawings into images |
 | `route_books.py` | engine/scripts/route_books.py Scans AI-Age-Notebook/Ingestion/Random/ for newly uploaded files, lists valid topics/**/Data_Ingestion/&lt;Channel> targets for HITL selection, and routes the chosen file into its target Dat | Run or imported by the note tools |
 | `rules_checklist.py` | One entry for EVERY rule in rules/universal_rules.md, plus the deep content checks of a Concept note. | Run or imported by the note tools |
-| `run_pdf_library_watch.ps1` | Live Google Drive PDF Library Watcher runner (uses bare PowerShell gdrive credentials). | Run in PowerShell |
+| `run_pdf_library_watch.ps1` | Live Google Drive PDF Library Watcher runner (multi-account via bare PowerShell gdrive CLI). | Run in PowerShell |
 | `scaffold_engine.py` | scripts/scaffold_engine.py Automated Query Subfolder Creator & Real-Time Directory Watcher | Run or imported by the note tools |
 | `search_sources.py` | Find the passages of your courses and books that best answer a question. | Run to find something in saved source text |
 | `start_watchers.ps1` | Start the repository watchers silently in the background (safe to re-run; single-instance locked) | Run in PowerShell |
