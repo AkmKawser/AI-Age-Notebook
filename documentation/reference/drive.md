@@ -1907,6 +1907,18 @@ Folder for Assets. Holds the notes of this topic.
 
 Folder for Images. Holds the notes of this topic.
 
+| File | Purpose | Use case |
+|---|---|---|
+| `fig-01-workflow-rag-agent-agentic-gulli-p13.png` | Note: fig-01-workflow-rag-agent-agentic-gulli-p13 | Study this topic |
+| `fig-02-sequential-fanout-dag-ma-wang-p2.png` | Note: fig-02-sequential-fanout-dag-ma-wang-p2 | Study this topic |
+| `fig-03-concurrent-debate-cascade-ma-wang-p2.png` | Note: fig-03-concurrent-debate-cascade-ma-wang-p2 | Study this topic |
+| `fig-04-tiered-routing-cost-opt-30agents-p4.png` | Note: fig-04-tiered-routing-cost-opt-30agents-p4 | Study this topic |
+| `fig-05-deterministic-vs-semantic-routing-huang-p2.png` | Note: fig-05-deterministic-vs-semantic-routing-huang-p2 | Study this topic |
+| `fig-06-orchestrator-agent-microservices-arsanjani-p2.png` | Note: fig-06-orchestrator-agent-microservices-arsanjani-p2 | Study this topic |
+| `fig-07-compliance-rollback-sequence-arsanjani-p2.png` | Note: fig-07-compliance-rollback-sequence-arsanjani-p2 | Study this topic |
+| `fig-08-five-component-orchestration-layer-ma-wang-p2.png` | Note: fig-08-five-component-orchestration-layer-ma-wang-p2 | Study this topic |
+| `fig-09-when-not-to-use-agent-gulli2-p28.jpg` | Note: fig-09-when-not-to-use-agent-gulli2-p28 | Study this topic |
+
 ## `The Notebook/3. Artificial Intelligence/Agentic AI/0.2 Workflows & Control Logic (Prompt Chaining, Routing, Parallelization & Orchestrator-Worker)/Slides - 0.2 Workflows & Control Logic/`
 
 Slide decks for the note 0.2 Workflows & Control Logic. Revise the note as slides.
