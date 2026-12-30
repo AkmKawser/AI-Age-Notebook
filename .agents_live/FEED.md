@@ -1,5 +1,27 @@
 # Live agent activity (newest first, information only)
 
+- 15:55 [agent not identified] changed: .agents_live/events.jsonl
+- 15:55 [agent not identified] changed: .agents_live/FEED.md
+- 15:55 [agent not identified] changed: .agents_live/events.jsonl
+- 15:55 [agent not identified] changed: .agents_live/FEED.md
+- 15:55 [agent not identified] changed: .agents_live/events.jsonl
+- 15:55 [agent not identified] changed: .agents_live/FEED.md
+- 15:54 [agent not identified] changed: engine/state/sheet_standards_changelog_raw.json
+- 15:54 [agent not identified] changed: engine/state/note_standards_ledger.json
+- 15:54 [agent not identified] changed: documentation/standards-sync-status.md
+- 15:54 [agent not identified] changed: .agents_live/events.jsonl
+- 15:54 [agent not identified] changed: .agents_live/FEED.md
+- 15:54 [agent not identified] changed: .agents_live/events.jsonl
+- 15:54 [agent not identified] changed: .agents_live/FEED.md
+- 15:54 [agent not identified] changed: .agents_live/events.jsonl
+- 15:54 [agent not identified] changed: .agents_live/FEED.md
+- 15:54 [agent not identified] changed: .agents_live/events.jsonl
+- 15:54 [agent not identified] changed: .agents_live/FEED.md
+- 15:54 [agent not identified] changed: .agents_live/events.jsonl
+- 15:54 [agent not identified] changed: .agents_live/FEED.md
+- 15:54 [agent not identified] commit: 222bf200 Update project engine and documentation
+- 15:54 [agent not identified] changed: .agents_live/events.jsonl
+- 15:54 [agent not identified] changed: .agents_live/FEED.md
 - 15:54 [agent not identified] changed: .agents_live/events.jsonl
 - 15:54 [agent not identified] changed: .agents_live/FEED.md
 - 15:54 [antigravity] cloud write: gsheets batch
@@ -18,25 +40,3 @@
 - 15:53 [agent not identified] changed: engine/state/sheet_standards_changelog_raw.json
 - 15:53 [agent not identified] changed: engine/state/note_standards_ledger.json
 - 15:53 [agent not identified] changed: documentation/standards-sync-status.md
-- 15:53 [agent not identified] changed: .agents_live/events.jsonl
-- 15:53 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
-- 15:53 [agent not identified] changed: .agents_live/FEED.md
-- 15:53 [agent not identified] changed: .agents_live/events.jsonl
-- 15:53 [agent not identified] changed: .agents_live/FEED.md
-- 15:53 [agent not identified] changed: .agents_live/events.jsonl
-- 15:53 [agent not identified] changed: .agents_live/FEED.md
-- 15:53 [agent not identified] changed: .agents_live/events.jsonl
-- 15:53 [agent not identified] changed: .agents_live/FEED.md
-- 15:53 [agent not identified] changed: .agents_live/events.jsonl
-- 15:53 [agent not identified] changed: .agents_live/FEED.md
-- 15:53 [agent not identified] changed: .agents_live/events.jsonl
-- 15:53 [agent not identified] changed: .agents_live/FEED.md
-- 15:53 [agent not identified] changed: .agents_live/events.jsonl
-- 15:53 [agent not identified] changed: .agents_live/FEED.md
-- 15:53 [agent not identified] commit: 78cb60af Update project engine and documentation
-- 15:53 [agent not identified] changed: .agents_live/events.jsonl
-- 15:53 [agent not identified] changed: .agents_live/FEED.md
-- 15:53 [agent not identified] changed: .agents_live/events.jsonl
-- 15:53 [agent not identified] changed: .agents_live/FEED.md
-- 15:52 [agent not identified] changed: .agents_live/events.jsonl
-- 15:52 [agent not identified] changed: .agents_live/FEED.md
