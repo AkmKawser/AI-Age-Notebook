@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-85 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+86 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -107,6 +107,7 @@ Guides about the project.
 
 | File | Purpose | Use case |
 |---|---|---|
+| `content-writing-manual.md` | Content Writing Manual — Step-by-Step Master Playbook | Project documentation |
 | `courses-and-books.md` | Courses and books: how they are read | Project documentation |
 | `descriptions.json` | The words the documentation watcher uses for files | Edit to improve a file's description |
 | `how-it-works.md` | How this project works | Understand the flow from a source to a note |

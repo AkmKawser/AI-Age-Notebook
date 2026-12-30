@@ -1040,6 +1040,7 @@ class DocsHubApp:
 
         # Populate ONLY the 3 focused tabs: Content Writing, Universal Rules, Dedicated Rules
         writing_items = [
+            {"label": "📘 Step-by-Step Content Writing Manual", "path": DOCS_DIR / "content-writing-manual.md"},
             {"label": "⚡ Quick Ref: Rule 169 & Rule 170", "content": self._build_writing_quick_ref(), "path": RULES_DIR / "universal_rules.md"},
             {"label": "note-gold-standard.md", "path": DOCS_DIR / "note-gold-standard.md"},
             {"label": "slide-gold-standard.md", "path": DOCS_DIR / "slide-gold-standard.md"},
