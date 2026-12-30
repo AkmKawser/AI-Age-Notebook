@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-81 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+85 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -26,6 +26,15 @@ Project-wide files.
 | File | Purpose | Use case |
 |---|---|---|
 | `settings.json` | Claude Code settings and hooks for this repository | Runs the rules gate and live updates automatically |
+
+## `apps/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `AI-Age Architecture & Rules Hub.lnk` | File: AI Age Architecture & Rules Hub | Kept with this topic |
+| `AI-Age Watcher Control.lnk` | File: AI Age Watcher Control | Kept with this topic |
+| `README.md` | Note: README | Read for this topic |
+| `create_shortcuts.ps1` | Regenerate Windows taskbar-pinnable .lnk shortcuts inside apps/ pointing to the current repo location. | Run in PowerShell |
 
 ## `apps/docs_gui/`
 

@@ -14,10 +14,18 @@ if (Test-Path $stageDir) { Remove-Item $stageDir -Recurse -Force }
 if (Test-Path $zipPath)  { Remove-Item $zipPath -Force }
 New-Item -ItemType Directory -Path $stageDir -Force | Out-Null
 
-# Copy watcher_gui/ (excluding __pycache__)
-$dstGui = Join-Path $stageDir "watcher_gui"
+# Copy apps/watcher_gui/ & apps/docs_gui/ (excluding __pycache__)
+$dstGui = Join-Path $stageDir "apps\watcher_gui"
 New-Item -ItemType Directory -Path $dstGui -Force | Out-Null
-Get-ChildItem (Join-Path $repo "watcher_gui") -File | Copy-Item -Destination $dstGui -Force
+Get-ChildItem (Join-Path $repo "apps\watcher_gui") -File | Copy-Item -Destination $dstGui -Force
+
+$dstDocsGui = Join-Path $stageDir "apps\docs_gui"
+New-Item -ItemType Directory -Path $dstDocsGui -Force | Out-Null
+if (Test-Path (Join-Path $repo "apps\docs_gui")) {
+  Get-ChildItem (Join-Path $repo "apps\docs_gui") -File | Copy-Item -Destination $dstDocsGui -Force
+}
+Copy-Item (Join-Path $repo "apps\create_shortcuts.ps1") -Destination (Join-Path $stageDir "apps") -Force -ErrorAction SilentlyContinue
+Copy-Item (Join-Path $repo "apps\README.md") -Destination (Join-Path $stageDir "apps") -Force -ErrorAction SilentlyContinue
 
 # Copy engine/state/
 $dstState = Join-Path $stageDir "engine\state"

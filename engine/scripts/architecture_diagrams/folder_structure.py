@@ -48,11 +48,11 @@ for x in xs:
     line([(x + 176, 196), (x + 176, 214)], True)
 
 # Row 1: Control, Sources, Core Engine, Decks, Archive
-card(xs[0], 216, O, "app", "watcher_gui/", "Mission Control desktop app", [
-    ("watcher_control_gui.py", ""),
-    ("watcher_app.ico  (Taskbar icon)", ""),
-    ("9 live watchers · 2-Stage Scan/Job", ""),
-    ("Rule 168 Auto-Heal + Copy Menu", ""),
+card(xs[0], 216, O, "app", "apps/", "All desktop GUI apps & launchers", [
+    ("AI-Age Watcher Control.lnk", ""),
+    ("AI-Age Arch & Rules Hub.lnk", ""),
+    ("watcher_gui/  ·  docs_gui/", ""),
+    ("create_shortcuts.ps1 · .ico", ""),
 ])
 card(xs[1], 216, G, "disk", "Ingestion/", "local drop-off (untracked)", [
     ("Random/  (dropped files)", ""),

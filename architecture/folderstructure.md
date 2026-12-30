@@ -11,15 +11,13 @@ AI-Age-Notebook/   (branch: main)
 ├── README.md, AGENTS.md, CLAUDE.md, LICENSE
 ├── .gitignore                      # Strictly ignores ONLY Ingestion/Random/ and .agents_live/
 ├── .agents/  .claude/              # Hooks and settings of the agents
-├── watcher_gui/                    # ★ Plane 4: Windows Taskbar Mission Control Desktop App
-│   ├── watcher_control_gui.py      # Fixed 58/42 GUI, 9 rich cards, Card 1B (Planned Books), Rule 168 Auto-Heal
-│   ├── watcher_app.ico / .png      # Multi-resolution custom app icon (16–256 px)
-│   └── make_watcher_icon.py        # Icon generator script
-├── docs_gui/                       # ★ Plane 4: Architecture & Rules Hub Desktop App
-│   ├── docs_hub_gui.py             # Desktop hub for browsing architecture docs & rules
-│   ├── Docs_Hub.vbs                # Silent Windows taskbar launcher (zero console popup)
-│   ├── docs_app.ico / .png         # Multi-resolution custom app icon (16–256 px)
-│   └── make_docs_icon.py           # Icon generator script
+├── apps/                           # ★ Plane 4: All Windows Taskbar Desktop Apps (.lnk launchers)
+│   ├── AI-Age Watcher Control.lnk       # Taskbar-pinnable shortcut (custom icon)
+│   ├── AI-Age Architecture & Rules Hub.lnk # Taskbar-pinnable shortcut (custom icon)
+│   ├── create_shortcuts.ps1             # Regenerate .lnk shortcuts if repo moves
+│   ├── README.md                        # How to pin & use both apps
+│   ├── watcher_gui/                     # Mission Control GUI (`watcher_control_gui.py`, `Watcher_Control.vbs`, `watcher_app.ico`)
+│   └── docs_gui/                        # Architecture & Rules Hub (`docs_hub_gui.py`, `Docs_Hub.vbs`, `docs_app.ico`)
 ├── presentations/                  # ★ Standalone Interactive HTML Slide Decks (Rules 159 & 166 F1–F8)
 │   ├── science-of-backend/         # Flagship 7-slide benchmark HTML deck
 │   ├── agentic-ai-0-1-intro/       # Agentic AI 0.1 Interactive HTML deck

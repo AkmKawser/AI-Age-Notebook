@@ -1,7 +1,7 @@
 # The AI-Age Notebook
 
 > **Single Branch (`main`) · Dual Execution Mode · Cloud-First Knowledge System**
-> A personal, source-grounded engineering notebook for **System Design**, **Artificial Intelligence**, and **Coding** — built with 4K Pro C4-Plus diagrams, **Standalone Interactive HTML Slide Decks** (`presentations/`), a **6-Agent Multi-Agent Pipeline** (`multi_agent/`), and a **Windows Taskbar Watcher Mission Control GUI** (`watcher_gui/`) managing **9 live background daemons**.
+> A personal, source-grounded engineering notebook for **System Design**, **Artificial Intelligence**, and **Coding** — built with 4K Pro C4-Plus diagrams, **Standalone Interactive HTML Slide Decks** (`presentations/`), a **6-Agent Multi-Agent Pipeline** (`multi_agent/`), and **Windows Taskbar Desktop Apps** (`apps/`: Watcher Mission Control + Architecture & Rules Hub).
 
 | Active Subjects | Execution Modes | Live Watchers | Tracked AI PDFs | Active Rules |
 |---|---|---|---|---|
@@ -17,7 +17,7 @@
 2. [Subjects & Cloud Master Outlines](#2-subjects--cloud-master-outlines)
 3. [How a Note & Interactive HTML Deck Are Built](#3-how-a-note--interactive-html-deck-are-built)
 4. [6-Agent Multi-Agent Pipeline (`multi_agent/`)](#4-6-agent-multi-agent-pipeline-multi_agent)
-5. [Watcher Mission Control GUI & 9 Live Daemons (`watcher_gui/`)](#5-watcher-mission-control-gui--9-live-daemons-watcher_gui)
+5. [Desktop Apps (`apps/`) & 9 Live Daemons](#5-watcher-mission-control-gui--9-live-daemons-watcher_gui)
 6. [Repository Layout & Source Ingestion](#6-repository-layout--source-ingestion)
 7. [Rules & Compliance Gate](#7-rules--compliance-gate)
 8. [Scripts, Multi-Agent Sync & Setup](#8-scripts-multi-agent-sync--setup)
@@ -162,7 +162,7 @@ See [`multi_agent/MULTI_AGENT_GUIDE.md`](multi_agent/MULTI_AGENT_GUIDE.md), [`mu
 
 ## 5. Watcher Mission Control GUI & 9 Live Daemons (`watcher_gui/`)
 
-All background automation is managed from the **Windows Taskbar Desktop App** (**`AI-Age Watcher Control`** → [`watcher_gui/watcher_control_gui.py`](watcher_gui/watcher_control_gui.py) with custom multi-resolution icon [`watcher_gui/watcher_app.ico`](watcher_gui/watcher_app.ico)) — or started headless from PowerShell:
+All background automation is managed from the **Windows Taskbar Desktop App** (**`AI-Age Watcher Control.lnk`** inside [`apps/`](apps/) → [`apps/watcher_gui/watcher_control_gui.py`](apps/watcher_gui/watcher_control_gui.py) with custom multi-resolution icon [`apps/watcher_gui/watcher_app.ico`](apps/watcher_gui/watcher_app.ico)) — or started headless from PowerShell:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File engine\scripts\start_watchers.ps1
@@ -170,7 +170,7 @@ powershell -ExecutionPolicy Bypass -File engine\scripts\start_watchers.ps1
 
 ![AI-Age Notebook — Watcher Control Panel](architecture/architecture%20image/watcher_control_panel.png)
 
-### Mission Control GUI Highlights (`watcher_gui/watcher_control_gui.py`)
+### Mission Control GUI Highlights (`apps/watcher_gui/watcher_control_gui.py`)
 
 | Capability | What It Does |
 |---|---|
@@ -219,8 +219,7 @@ AI-Age-Notebook/
 ├── CLAUDE.md            Points Claude Code to AGENTS.md
 ├── .gitignore           Strictly ignores ONLY Ingestion/Random/ and .agents_live/
 ├── presentations/       Standalone Interactive HTML slide decks (Rules 159 & 166)
-├── watcher_gui/         Windows Taskbar Watcher Mission Control GUI + custom icon
-├── docs_gui/            Windows Taskbar Architecture & Rules Hub GUI (`Docs_Hub.vbs`, `docs_app.ico`)
+├── apps/                All Windows Taskbar Desktop Apps (`.lnk` launchers + `watcher_gui/` + `docs_gui/`)
 ├── multi_agent/         6-agent specialist pipeline (MULTI_AGENT_GUIDE.md, config.json, agents/01–06, schemas/)
 ├── rules/               Universal rules (1–169) + subject-specific rules (HITL Rule-Scope Gate, Rule 164)
 ├── chat/                Chat log only (Episodic Long-Term Memory)
