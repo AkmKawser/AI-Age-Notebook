@@ -7,7 +7,7 @@
 ```mermaid
 flowchart TB
     P1["Plane 1 · Source & Cloud Storage<br/>Google Drive (3.AGENTIC AI/.BOOKS, 105 PDFs)<br/>_PDF_Extract_Cache/ · Master Sheets (Source Links + _NoteSourcesDB)"]
-    P2["Plane 2 · Knowledge Factory<br/>Single-Agent or 6-Agent multi_agent/<br/>9-Section Portrait Docs + Standalone Interactive HTML Decks (presentations/)"]
+    P2["Plane 2 · Knowledge Factory<br/>Single-Agent or 6-Agent multi_agent/<br/>Cognitive 8-Block Docs (Rule 169) + Standalone Interactive HTML Decks (presentations/)"]
     P3["Plane 3 · Autonomous Watchers (9 Live Daemons)<br/>watch_pdf_library · autopush · universal_rules · standards<br/>activity · docs · architecture · rules_gate · diagrams<br/>+ sync_book_note_coverage.py"]
     P4["Plane 4 · Mission Control & Self-Healing GUI (watcher_gui/)<br/>Fixed 58/42 Layout · 2-Stage Scan/Job Badges · Card 1B (Planned Books)<br/>Rule 168 Auto-Heal (⚙ Auto-Fix) · 🤖 Needs AI Dispatch"]
 
@@ -20,7 +20,7 @@ flowchart TB
 | Plane | Core Components | Key Capability |
 |---|---|---|
 | **Plane 1 · Source & Cloud Storage** | Google Drive (`kawserrabbi3@gmail.com → 3.AGENTIC AI/.BOOKS`), `_PDF_Extract_Cache/`, Master Sheets | Canonical raw PDFs, 5 TB text cache (**Rule 165**), `Source Links`, `_NoteSourcesDB`, Teal Source Switcher (**Rule 167**) |
-| **Plane 2 · Knowledge Factory** | `multi_agent/` (6 agents) + `engine/scripts/universal_note_builder.py` + `presentations/` | 9-Section Portrait Docs (**Rule 158**) + Standalone Interactive HTML Decks (**Rules 159 & 166 `F1–F8`**) |
+| **Plane 2 · Knowledge Factory** | `multi_agent/` (6 agents) + `engine/scripts/universal_note_builder.py` + `presentations/` | Cognitive 8-Block Universal Note Architecture (**Rule 169**) + Standalone Interactive HTML Decks (**Rules 159 & 166 `F1–F8`**) |
 | **Plane 3 · Autonomous Watchers (9)** | `watch_pdf_library.py` + 8 Python daemons + `sync_book_note_coverage.py` + `watch_standards_sync.py --xlsx` | 24/7 deterministic sync, Drive `createdTime` PDF tracking, Book → Written Notes coverage checks, live `.xlsx` Standards scan |
 | **Plane 4 · Mission Control GUI** | [`watcher_gui/watcher_control_gui.py`](../watcher_gui/watcher_control_gui.py) + `watcher_app.ico` | Fixed `58% / 42%` split, 2-stage **`🔍 Scan` + `✅ Job`**, **Card 1B (`Planned` Books)**, **`Fix By`** badges, **Rule 168 Auto-Heal**, Right-Click Copy, and **`🤖 To Agent`** live dispatch |
 

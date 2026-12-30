@@ -5,7 +5,7 @@
 
 | Active Subjects | Execution Modes | Live Watchers | Tracked AI PDFs | Active Rules |
 |---|---|---|---|---|
-| **System Design · AI · Coding** | **Single-Agent** & **6-Agent Multi-Agent** | **9 / 9 Daemons + Taskbar GUI** | **105 PDFs** (`3.AGENTIC AI/.BOOKS`) | **167 Universal + Subject Rules** |
+| **System Design · AI · Coding** | **Single-Agent** & **6-Agent Multi-Agent** | **9 / 9 Daemons + Taskbar GUI** | **105 PDFs** (`3.AGENTIC AI/.BOOKS`) | **169 Universal + Subject Rules** |
 
 ---
 
@@ -44,7 +44,7 @@ flowchart LR
     EXT -->|"2. Save ONCE (text + TOC)"| CACHE[("~/.ai-age-notebook/sources/<br/>+ Drive _PDF_Extract_Cache/<br/>(Rule 165 · 27 books = 0.61 MB)")]
     EXT -->|"3. Archive figures"| ASSETS[("Google Drive<br/>Note/Assets/Images/<br/>(Rule 154)")]
     CACHE -->|"4. Millisecond BM25 search"| SEARCH["search_sources.py<br/>(SQLite FTS5)"]
-    SEARCH -->|"5. Exact passages + pages"| NOTE["9-Section Note<br/>+ Interactive HTML Deck"]
+    SEARCH -->|"5. Exact passages + pages"| NOTE["Cognitive 8-Block Note<br/>+ Interactive HTML Deck"]
     DRIVE -.->|"Live 5-min PDF watcher"| SHEET[("Master Sheet<br/>Source Links + _NoteSourcesDB")]
 ```
 
@@ -112,13 +112,13 @@ Every Master Sheet edit is validated through `gdrive readonly export` + [`engine
 | **3** | **Confirm Topic** | Agent asks which subject and topic the source belongs to before using it (**Rule 128**) |
 | **4** | **Index Source** | Saves verified metadata to `Source Links` (and uploads `Ingestion/Random/*` 100% to Drive per **Rule 160**) |
 | **5** | **Extract (Layer 1)** | [`ingest_universal_source.py`](engine/scripts/ingest_universal_source.py) + [`extract_md_visuals.py`](engine/scripts/extract_md_visuals.py) extract ~95–100% concepts + deduplicated figures |
-| **6** | **Build (Layer 2)** | [`universal_note_builder.py`](engine/scripts/universal_note_builder.py) builds the 9-Section Portrait `.docx` (**Rule 158**) + standalone Interactive HTML Deck (**Rule 159 & Rule 166**) |
+| **6** | **Build (Layer 2)** | [`universal_note_builder.py`](engine/scripts/universal_note_builder.py) builds the Cognitive 8-Block Portrait `.docx` (**Rules 158 & 169**) + standalone Interactive HTML Deck (**Rule 159 & Rule 166**) |
 | **7** | **Audit (Layer 3)** | [`audit_source_completeness.py`](engine/scripts/audit_source_completeness.py) + **Cold-Read Fresher Audit** + **Live Browser `getBBox()` Audit (`1406×791`)** verify zero defects |
 | **8** | **Publish & Sync** | Updates Google Doc & Drive HTML deck in place, archives original figures in `Assets/Images/`, wires `_NoteSourcesDB` + Teal Source Switcher (**Rule 167**), and passes `audit_master_sheet.py` |
 
 ### Finalized Gold Standards
 
-- **Study Notes ([`documentation/note-gold-standard.md`](documentation/note-gold-standard.md)):** 9-Section Story Format (`8.5" × 11.0"` Portrait, **Rule 158**), Inverted Pyramid intro + `TEEL` paragraphs, Diagram-First layout with unlimited 4K Pro C4-Plus diagrams, Blue `#1D4ED8` inline definitions, newline Bold Indigo `#302E82` ordering markers, yellow-highlighted (`#FEF08A`) inline `[Source: ...]` provenance tags (**Rule 141**), ~95–100% concept capture (**Rule 142**), runnable Section 5 code/CLI, and mandatory Cold-Read Fresher Audit.
+- **Study Notes ([`documentation/note-gold-standard.md`](documentation/note-gold-standard.md)):** **Cognitive 8-Block Universal Note Architecture** (**Rule 169**, `8.5" × 11.0"` Portrait, **Rule 158**), 3-domain plug-ins (`Development / System Design`, `Coding`, `Artificial Intelligence`), Diagram-First layout with 4K Pro C4-Plus diagrams, Blue `#1D4ED8` inline definitions, newline Bold Indigo `#302E82` ordering markers, yellow-highlighted (`#FEF08A`) inline `[Source: ...]` provenance tags (**Rule 141**), ~95–100% concept capture (**Rule 142**), runnable Block 5 code/tests, **Active-Recall Check (3–5 Qs) + 1-Minute Cheat Sheet** in Block 7, and zero leaked internal rule jargon.
 - **Interactive HTML Slide Decks ([`documentation/slide-gold-standard.md`](documentation/slide-gold-standard.md)):** **Rules 159 & 166** permanently replace legacy Google Slides / `.pptx`. Every note gets ONE standalone self-contained HTML deck in `presentations/<topic-slug>/index.html` (zero external CDN, zero `<img>`, pure inline animated SVG + interactive controls following the **Generic `F1–F8` Blueprint** modeled on `Science of Backend Engineering`), live browser + `getBBox()` audited at `1406×791`.
 
 ---
@@ -151,7 +151,7 @@ flowchart TB
 |---|---|---|---|---|---|
 | **01** | **Orchestrator** (`01_orchestrator.md`) | `inherit` | Yes | No | Confirms Single vs. Multi-Agent mode, reads `sheet_memory.md`, coordinates stages `02 → 06`, manages audit retries (`max 2`), and reports results |
 | **02** | **Research & Source** (`02_research_source.md`) | `inherit` | No | Yes | Extracts PDFs/courses via cache, checks official RFCs/docs (skipped in `SOURCE_ONLY` mode), supplies exact `source_tag` labels & concept inventory |
-| **03** | **Content Writer** (`03_content_writer.md`) | **`Gemini Neon (High)`** | Yes | No | Writes standalone Zero-to-Senior 9-Section notes with Blue `#1D4ED8` definitions, yellow `[Source: ...]` tags, newline ordering markers & runnable Section 5 code |
+| **03** | **Content Writer** (`03_content_writer.md`) | **`Gemini Neon (High)`** | Yes | No | Writes standalone Zero-to-Senior Cognitive 8-Block notes (**Rule 169**) with Blue `#1D4ED8` definitions, yellow `[Source: ...]` tags, newline ordering markers, runnable Block 5 code & Block 7 Active-Recall Check + Cheat Sheet |
 | **04** | **Visual & Deck Builder** (`04_visual_deck_builder.md`) | **`Gemini Neon (High)`** | Yes | No | Renders 4K Pro C4-Plus PNGs, builds Portrait `.docx` (with `#FEF08A` yellow highlights), and builds the **Standalone Interactive HTML Deck (`F1–F8` Blueprint)** |
 | **05** | **Rules & Browser Auditor** (`05_rules_auditor.md`) | **`Gemini Neon (High)`** | No | No | Runs `watch_rules_gate.py`, Cold-Read Fresher Audit, concept-coverage audit, AND **live browser screenshot + SVG `getBBox()` check at `1406×791`** |
 | **06** | **Cloud Publisher** (`06_cloud_publisher.md`) | `inherit` | Yes | No | Handles all bare PowerShell `gdrive`/`gsheets` ops: in-place uploads, `Assets/Images/` archival, `_NoteSourcesDB` + Teal Source Switcher wiring, `.trash` quarantine & Sheet audit |
@@ -221,7 +221,7 @@ AI-Age-Notebook/
 ├── presentations/       Standalone Interactive HTML slide decks (Rules 159 & 166)
 ├── watcher_gui/         Windows Taskbar Watcher Mission Control GUI + custom icon
 ├── multi_agent/         6-agent specialist pipeline (MULTI_AGENT_GUIDE.md, config.json, agents/01–06, schemas/)
-├── rules/               Universal rules (1–167) + subject-specific rules (HITL Rule-Scope Gate, Rule 164)
+├── rules/               Universal rules (1–169) + subject-specific rules (HITL Rule-Scope Gate, Rule 164)
 ├── chat/                Chat log only (Episodic Long-Term Memory)
 ├── engine/
 │   ├── scripts/         3-layer universal engine, note/diagram/HTML-deck/publishing, audit & 9 watcher scripts
@@ -253,9 +253,10 @@ AI-Age-Notebook/
 
 | Rule File | Scope |
 |---|---|
-| [`rules/universal_rules.md`](rules/universal_rules.md) | Every subject (**Rules 1–167**) |
+| [`rules/universal_rules.md`](rules/universal_rules.md) | Every subject (**Rules 1–169**) |
+| [`rules/rules-coding.md`](rules/rules-coding.md) | Coding only (`Coding-Rule 1`: Cognitive 8-Block Coding plug-in) |
 | [`rules/rules-system_design.md`](rules/rules-system_design.md) | System Design only |
-| [`rules/rules-artificial_intelligence.md`](rules/rules-artificial_intelligence.md) | Artificial Intelligence only (`AI-Rule 1`: primary PDF book library) |
+| [`rules/rules-artificial_intelligence.md`](rules/rules-artificial_intelligence.md) | Artificial Intelligence only (`AI-Rule 1`: primary PDF book library · `AI-Rule 2`: Cognitive 8-Block AI plug-in) |
 
 Before saving any new rule, agents run the mandatory **HITL Rule-Scope Gate (Rule 164)** to confirm whether it belongs in Universal Rules or a specific subject file.
 

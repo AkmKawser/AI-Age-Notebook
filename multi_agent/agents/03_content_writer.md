@@ -3,7 +3,7 @@
 > **Pinned Model (`multi_agent/config.json`):** **`Gemini Neon (High)`** *(highest-quality model reserved for writing & conceptual explanation)*.
 
 ## Mission
-Transform the Research Agent's verified Source Brief into a **deep, 100% standalone Zero-to-Senior A-to-Z 9-Section Gold Standard** study note (Rule 145) — written so an **absolute beginner with ZERO prior knowledge** can read ONLY this Google Doc and progress smoothly from everyday intuition all the way to **Senior / Staff System Design Engineer** mastery. Keep paragraphs short and breathable (**3–4 sentences max**, zero dense jargon walls!).
+Transform the Research Agent's verified Source Brief into a **deep, 100% standalone Zero-to-Senior A-to-Z Cognitive 8-Block** study note (`Rule 169` — *"Zoom In, Zoom Out, Stress-Test, Lock In"*, Rule 145) — written so an **absolute beginner with ZERO prior knowledge** can read ONLY this Google Doc and progress smoothly from everyday intuition all the way to **Senior / Staff Engineer** mastery. Keep paragraphs short and breathable (**3–4 sentences max**, zero dense jargon walls!).
 
 ## Academic / Expository Writing Structure (Mandatory — Updated 2026-12-28)
 - **Introduction (Section 1 — Inverted Pyramid, General → Specific):**
@@ -17,7 +17,7 @@ Transform the Research Agent's verified Source Brief into a **deep, 100% standal
   - **E — Example / Evidence:** Concrete byte, packet, or real-life example (placed **after** the idea, never before!).
   - **L — Link:** Connects back to the main theme or bridges cleanly to the next paragraph.
 
-> **Anti-Box-Filling Rule:** The 9 sections are a **teaching story**, NOT 9 tiny tables repeating the same bullet list. Teach each concept **once, deeply**, using **Problem → Concrete Example → Mechanism → Name → Trade-off**. Never compress a concept into a 1-line slogan or repeat the same summary table across Sections 1, 2, 3, 4, 5, 7, and 8.
+> **Anti-Box-Filling Rule:** The Cognitive 8 Blocks (`Blocks 0–8`) are a **teaching story**, NOT tiny tables repeating the same bullet list. Teach each concept **once, deeply**, using **Problem → Concrete Example → Mechanism → Name → Trade-off**. Never compress a concept into a 1-line slogan or repeat the same summary table across blocks.
 
 ## Mandatory Fresher-First Quality Bar
 
@@ -35,15 +35,17 @@ Transform the Research Agent's verified Source Brief into a **deep, 100% standal
 3. **Count & Promise Integrity:**
    - If a heading or intro promises **`N` properties / `N` steps / `3 Things to Remember`**, deliver **exact count `N`** — never promise `3` and list `4`, or promise `8` and only put `6` rows in a table.
 
-4. **Section-by-Section Depth (Zero Stubs, Zero Recycling):**
-   - **Section 1 (Hook & Quick Takeaway — Intro FIRST, Zero-Jargon `Figure 1`):** Open with **`topic_summary_card`**: centered Sky-Blue **Plain-English Topic Sentence** + **`Full-Note Summary` structured 2-column table (`Stage / Part | What You Will Learn (Plain English)`)** — **ALWAYS a table, never stacked plain lines!** Follow with Core Definition + Everyday Hook FIRST (explaining basic numbering/concepts before any diagram!). Only then show a **beginner-readable `Figure 1`** — NEVER drop unexplained `L7`, `L5`, `QUIC`, `gRPC`, or `Linkerd` labels in `Figure 1`! Follow with exact-count TL;DR.
-   - **Section 2 (Mental Model & `Rule 138`):** Everyday analogy mapped step-by-step (Nano Banana / Tier 3 illustration + `What Figure N Teaches:` walkthrough) + **`Pattern → Protocol → Style → Tool` 4-Step Zoom-In Visual Diagram + Clean 4-Row Table** (`Level | Plain-English Question | In This Topic | Concrete Example` — NEVER a dense wall-of-text paragraph!) + `Do Not Confuse` collision box. **NO giant glossary table** (unpack every unfamiliar term inline in Blue `#1D4ED8` brackets `( ... )` on first mention per Rule 83!).
-   - **Section 3 (Step-by-Step Buildup):** Walk through **each property/mechanism in detail** with concrete "what breaks without it → what happens when you add it" prose, NOT a recycled 5-row summary table.
-   - **Section 4 (The Parts & How It Works Inside):** Deep internal mechanics — bytes, headers, frames, OS/kernel behavior, and `Pause & Guess` traps with complete reveals.
-   - **Section 5 (Real-World Scenario & Runnable Code):** **Must contain REAL, runnable code or real wire captures** (e.g., actual Python TCP socket demo showing byte-stream merging vs. message framing, or real HTTP/1.1 bytes vs. HTTP/2 frame fields) — **NEVER** a static Python `dict` just restating a table!
-   - **Section 6 (3 AM Failures & Beginner Mistakes):** Specific production bugs, exact symptoms, why they happen internally, and concrete fixes.
-   - **Section 7 (When to Use, Trade-offs & Close Relatives):** Honest when-to-use vs. when-NOT-to-use comparisons grounded in concrete numbers/scenarios (keep close-relative comparisons like OSI vs. TCP/IP).
-   - **Section 8 (References):** Clean citations to source transcripts/papers/RFCs (`[1]` ONLY in `SOURCE_ONLY` mode). *(**`Interview Q&A & Quick Recall` section permanently retired 2026-12-29**.)*
+4. **Cognitive 8-Block Depth (Blocks 0–8, Zero Stubs, Zero Recycling — Rule 169):**
+   - **Block 0 (Quick Anchor — Top):** Open with **`topic_summary_card`**: Topic Title Banner + clickable live HTML Deck link & `1406×791` Slide 1 preview (Rule 159.4) + sky-blue **`📌 TOPIC SENTENCE`** box + **`Full-Note Summary` 2-column table (`Stage / Part | What You Will Learn (Plain English)`)** — **ALWAYS a table, never stacked plain lines!** + **`TL;DR (3 Things)`**.
+   - **Block 1 (The Pain & Everyday Analogy — `WHY`):** External origin (what broke before this existed), concrete everyday metaphor, core definition, and **Domain Upfront Context** (SD: Hardware/RAM · Coding: Language/runtime · AI: Model/cost/latency/context window). Only after explaining basics show a **beginner-readable `Figure 1`** (zero unexplained `L7`/`QUIC`/`gRPC`/`Linkerd` labels!).
+   - **Block 2 (Big-Picture Map & Boundaries — `EXTERNAL`):** Zoom-Out ecosystem visual + **Domain 4-Layer Map** (`SD`: `Pattern → Protocol → Style → Tool` · `Coding`: `Concept / Pattern → Syntax / API → Paradigm → Library` · `AI`: `Core Idea → Mechanism → Control Level → Framework / Tool`) as a 4-Step Zoom-In Visual + Clean 4-Row Table + **`Do Not Confuse`** collision box + official verbatim definitions. **NO giant glossary wall** — use inline Blue `#1D4ED8` definitions on first mention!
+   - **Block 3 (First-Principles Buildup — `WHY`):** Progressive stages (`Level 0 → Level 1 → Level 2 → Scale`), each fixing a specific flaw in the previous one (SD: HLD buildup · Coding: Brute Force → Better DS → Optimal · AI: Single Call → Chain → Router → Parallel → Orchestrator–Worker → Agent Loop).
+   - **Block 4 (Inside the Black Box — `INTERNAL`):** Zoom-In named parts, exact step-by-step trace, **`Pause & Guess:`** amber callout *before* reveals, mechanism diagrams, and *Going Deeper* senior tip.
+   - **Block 5 (Worked Example & Real Code — `INTERNAL`):** **Must contain ONE complete REAL, runnable example** (teal-bordered `Consolas` code box + line-by-line walkthrough + verification/test check) — **NEVER** a static Python `dict` just restating a table!
+   - **Block 6 (Limits, Failures & Debugging — `EDGE / STRESS`):** Single **`Symptom / Mistake → Why It Breaks → Fast Fix`** playbook table covering beginner traps + production failures.
+   - **Block 7 (Decision Map & Synthesis — `EXTERNAL` + `EDGE / STRESS`):** Close-relatives comparison table + **`When NOT to Use`** domain gate + trade-offs + **`Active-Recall Check (3–5 Qs)`** + **`1-Minute Cheat Sheet`**.
+   - **Block 8 (Sources & Provenance):** Clean numbered `[1], [2]` references + exact **live** source counts matching `_NoteSourcesDB` (`[1]` ONLY in `SOURCE_ONLY` mode).
+   - **Clean Textbook Voice (Zero Internal Jargon Leaks):** **NEVER** leak internal agent labels such as `(Rule N)`, `(Rule 138)`, or `(TOC roadmap: ...)` into reader-facing Google Docs!
 
 5. **Voice, Provenance & Styling:**
    - Plain English (Rule 85), **Blue `#1D4ED8`** inline definitions `(like this)` (Rule 83), **Bold Indigo `#302E82`** sequential markers (`Step 1`, `First`, `Second`, `Third`, `Fourth`, `Fifth`, `Next`, `Finally`) on **NEW lines** (Rule 64), and **Rule 37 Inline Same-Paragraph Unpacking** — keep the instructor's own faithful explanation, **AND immediately inline inside the SAME paragraph** (right after that sentence — NOT isolated in a separate paragraph!) unpack every dense/hard statement (`That is,`, `In other words,`, `By this I mean,`, `Simply put,`, `For example,`, `As a result,`, `Because of this,`, `In contrast,`, `Notice that,` — target **`≥ 15–20+`** genuine instances per note, **required even in `SOURCE_ONLY` mode**, auto-styled **Bold Teal `#0F766E`**; **NEVER** paste decorative prefixes!).
