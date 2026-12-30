@@ -517,6 +517,8 @@ def query_task_audit(running: dict[str, list[int]], git_info: dict, events: list
     for cfg in WATCHERS:
         if not running.get(cfg["script"]):
             add_inc("STOPPED", cfg["title"], f"Watcher daemon is NOT running ({cfg['script']}) — click Start to resume automatic tracking")
+    if not running.get(PDF_WATCHER_SCRIPT):
+        add_inc("STOPPED", PDF_WATCHER_TITLE, "PDF Book Library Drive Watcher daemon is NOT running — click Start to auto-poll every 5 min")
 
     # ── 9. Persistent Manual Runs From GUI ─────────────────────────────────
     for rec in _read_manual_task_records(limit=50):
@@ -705,7 +707,7 @@ class WatcherControlApp:
         bar = tk.Frame(self.root, bg="#FFFFFF", padx=18, pady=9, highlightbackground="#CBD5E1", highlightthickness=1)
         bar.pack(fill="x")
 
-        self._btn(bar, "▶ Start All (8)", "#059669", self.start_all).pack(side="left", padx=(0, 6))
+        self._btn(bar, "▶ Start All (9)", "#059669", self.start_all).pack(side="left", padx=(0, 6))
         self._btn(bar, "■ Stop All", "#DC2626", self.stop_all).pack(side="left", padx=(0, 12))
 
         self._btn(bar, "⚡ Force Git Sync Now", "#1D4ED8", self.force_git_sync).pack(side="left", padx=(0, 6))
