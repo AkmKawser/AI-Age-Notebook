@@ -2176,6 +2176,10 @@ _Dedicated standard for all animated Google Slides presentations across every su
   1. **Local Repo:** Store source HTML decks cleanly under `presentations/<topic-slug>/index.html` (auto-pushed to GitHub).
   2. **Google Drive:** Upload the standalone HTML file inside the **exact same `Slides - <Note Name>` subfolder** where Google Slides decks were placed (e.g., `01. Science of Backend / Slides - Science of Backend / Science of Backend Engineering - Interactive Deck.html`).
   3. **Master Sheet (`Slides Link`, Column `D`):** Link directly to the uploaded Google Drive HTML file URL (`https://drive.google.com/file/d/<FILE_ID>/view`) with a clear label (e.g., `Open Interactive HTML Deck (7 Slides) ↗`).
+  4. **Mandatory Inside-Doc Top Placement (Slide 1 Preview Screenshot + Clickable Link — updated 2026-12-31):** Directly beneath the Google Doc's **Topic Title banner** (above `Section 1` — **never** buried below the summary table and **never** left as a placeholder!), every note MUST embed:
+     - **ONE clickable link line** pointing directly to the live Google Drive HTML deck URL (`https://drive.google.com/file/d/<FILE_ID>/view`), AND
+     - **ONE crisp `1406×791` (2× Retina) Slide 1 preview screenshot** rendered from the finished `presentations/<topic-slug>/index.html`.
+     - If the HTML deck is built *after* the Google Doc draft, **Agent 04** MUST go back immediately after uploading the deck to replace any placeholder with the live link + Slide 1 preview image, and **Agent 05** MUST return **`FAIL`** if either is missing or still a placeholder.
 - **Legacy Google Slides:** Keep existing already-created Google Slides decks safely intact in Drive (**never** delete or trash without explicit user approval per Rules 135/136). Do **not** create new Google Slides / `.pptx` decks unless the user explicitly asks for one.
 - **Quality Standard:** Every interactive HTML deck must feature:
   1. Clear **guided sequence navigation** (`← PREV` · numbered slide dots · big bold `NEXT →` + keyboard `←` / `→`) plus compact top-bar jump links.
