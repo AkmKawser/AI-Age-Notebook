@@ -1,5 +1,15 @@
 # Live agent activity (newest first, information only)
 
+- 16:08 [agent not identified] changed: .agents_live/events.jsonl
+- 16:08 [agent not identified] changed: .agents_live/FEED.md
+- 16:07 [agent not identified] changed: .agents_live/events.jsonl
+- 16:07 [agent not identified] changed: .agents_live/FEED.md
+- 16:07 [agent not identified] changed: .agents_live/events.jsonl
+- 16:07 [agent not identified] changed: .agents_live/FEED.md
+- 16:07 [agent not identified] changed: .agents_live/events.jsonl
+- 16:07 [agent not identified] changed: .agents_live/cursor-antigravity-c5fa64a7-e4d.json
+- 16:07 [agent not identified] changed: .agents_live/FEED.md
+- 16:07 [agent not identified] commit: 3ec46965 Update project engine and documentation
 - 16:07 [agent not identified] changed: .agents_live/events.jsonl
 - 16:07 [agent not identified] changed: .agents_live/FEED.md
 - 16:07 [agent not identified] changed: .agents_live/events.jsonl
@@ -27,16 +37,6 @@
 - 16:06 [agent not identified] changed: .agents_live/FEED.md
 - 16:06 [agent not identified] changed: .agents_live/events.jsonl
 - 16:06 [agent not identified] changed: .agents_live/FEED.md
-- 16:06 [agent not identified] changed: .agents_live/events.jsonl
-- 16:06 [agent not identified] changed: .agents_live/FEED.md
-- 16:06 [agent not identified] changed: .agents_live/events.jsonl
-- 16:06 [agent not identified] changed: .agents_live/FEED.md
-- 16:06 [agent not identified] changed: .agents_live/events.jsonl
-- 16:06 [agent not identified] changed: .agents_live/FEED.md
-- 16:06 [agent not identified] commit: 20915ede Update project engine and documentation
-- 16:06 [agent not identified] changed: engine/state/sheet_standards_changelog_raw.json
-- 16:06 [agent not identified] changed: engine/state/note_standards_ledger.json
-- 16:06 [agent not identified] changed: documentation/standards-sync-status.md
 - 16:06 [agent not identified] changed: .agents_live/events.jsonl
 - 16:06 [agent not identified] changed: .agents_live/FEED.md
 - 16:06 [agent not identified] changed: .agents_live/events.jsonl
