@@ -9,7 +9,7 @@ A personal study notebook for **System Design**, **Artificial Intelligence** and
 ```mermaid
 flowchart LR
     DRIVE[("Google Drive<br/>Raw PDFs Only<br/>(Never in GitHub)")] -->|"1. Download temp<br/>(delete right after)"| EXT["extract_source_text.py<br/>+ extract_md_visuals.py"]
-    EXT -->|"2. Save ONCE"| CACHE[("~/.ai-age-notebook/sources/<br/>Cached text + outline.md<br/>+ manifest.json (outside Git)")]
+    EXT -->|"2. Save ONCE (text + TOC)"| CACHE[("~/.ai-age-notebook/sources/<br/>+ Drive _PDF_Extract_Cache/<br/>(Rule 165 · 27 books = 0.61 MB)")]
     EXT -->|"3. Archive figures"| ASSETS[("Google Drive<br/>Note/Assets/Images/<br/>(Rule 154)")]
     CACHE -->|"4. Millisecond BM25 search"| SEARCH["search_sources.py<br/>(SQLite FTS5)"]
     SEARCH -->|"5. Exact passages + pages"| NOTE["9-Section Note<br/>+ Interactive HTML Deck"]
@@ -20,7 +20,7 @@ flowchart LR
 |---|---|---|---|---|
 | **Raw PDF Books** | Google Drive (e.g., `3.AGENTIC AI/.BOOKS`) | Yes (canonical copy) | **No** | Public repo + huge copyrighted files |
 | **Temp Download** | `scratch/tmp_*` (deleted immediately after extract) | Deleted right after | **No** | Prevents duplicate GBs on local disk |
-| **Text & TOC Cache** | `~/.ai-age-notebook/sources/` (`outline.md`, `.txt`, `manifest.json`) | **Yes — never re-extracted unless changed** | **No** | Instant future search with **SQLite FTS5 (BM25)** |
+| **Text & TOC Cache** | `~/.ai-age-notebook/sources/` + **Drive `_PDF_Extract_Cache/`** (Rule 165) | **Yes — backed up on 5 TB Drive, reused forever** | **No** | Instant future search with **SQLite FTS5 (BM25)** across any machine |
 | **Extracted Book Figures** | Drive `<Note>/Assets/Images/` (Rule 154) | **Yes — permanent archive** | **No** | Keeps original visual history forever |
 | **Book Registry & Citations** | Master Sheet (`Source Links` + `_NoteSourcesDB`) | **Yes — live index** | Metadata only | Verified main title, inside-book author (Rule 162), Drive link & coverage `%` |
 
