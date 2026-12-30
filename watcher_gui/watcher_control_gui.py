@@ -1167,15 +1167,10 @@ class WatcherControlApp:
         bar = tk.Frame(self.root, bg="#FFFFFF", padx=14, pady=8, highlightbackground="#CBD5E1", highlightthickness=1)
         bar.pack(fill="x")
 
-        self._btn(bar, "▶ Start All (9)", "#059669", self.start_all, px=9, py=5, font_sz=9).pack(side="left", padx=(0, 5))
-        self._btn(bar, "■ Stop All", "#DC2626", self.stop_all, px=9, py=5, font_sz=9).pack(side="left", padx=(0, 10))
-
-        self._btn(bar, "⚡ Force Git Sync", "#1D4ED8", self.force_git_sync, px=9, py=5, font_sz=9).pack(side="left", padx=(0, 5))
-        self._btn(bar, "🔍 Force Scan ALL (9)", "#6D28D9", self.force_run_all_once, px=9, py=5, font_sz=9).pack(side="left", padx=(0, 5))
-        self._btn(bar, "⬇ Git Pull", "#0F766E", self.force_git_pull, px=9, py=5, font_sz=9).pack(side="left", padx=(0, 5))
-        self._btn(bar, "📚 Scan PDFs", "#B45309", self.force_pdf_scan, px=9, py=5, font_sz=9).pack(side="left", padx=(0, 10))
-
-        self._btn(bar, "↻ Refresh", "#334155", self.refresh_async, px=9, py=5, font_sz=9).pack(side="left")
+        self._btn(bar, "▶ Start All (9)", "#059669", self.start_all, px=10, py=5, font_sz=9).pack(side="left", padx=(0, 6))
+        self._btn(bar, "■ Stop All", "#DC2626", self.stop_all, px=10, py=5, font_sz=9).pack(side="left", padx=(0, 12))
+        self._btn(bar, "🔍 Force Scan ALL (9)", "#6D28D9", self.force_run_all_once, px=10, py=5, font_sz=9).pack(side="left", padx=(0, 6))
+        self._btn(bar, "↻ Refresh", "#334155", self.refresh_async, px=10, py=5, font_sz=9).pack(side="left")
 
         right = tk.Frame(bar, bg="#FFFFFF")
         right.pack(side="right")
