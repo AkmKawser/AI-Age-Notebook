@@ -1,10 +1,34 @@
 # Slide Gold Standard — Interactive HTML Decks (Legacy Google Slides Reference)
 
 > [!IMPORTANT]
-> **SUPERSEDED BY RULE 159 & RULE 166 (added 2026-12-30):** **Every** new topic deck across **`1. Coding`**, **`2. Development`**, and **`3. Artificial Intelligence`** MUST follow the **Gold Standard Benchmark: [`presentations/science-of-backend/index.html`](../presentations/science-of-backend/index.html)** (`1BE82jAas1C9-sbI91GLRo8H2y5XE0Cno`).  
-> - **Out-of-the-box animated synthesis** (NOT static bullet slides!): transform the **entire** paired Google Doc into an **intuitive, step-by-step, animated visual summary** showing how every concept connects end-to-end.  
-> - **Required interactive elements:** animated pure-SVG master map (`<animateMotion>` pulses), clickable layers/cards/modals, interactive step-by-step simulator or walkthrough, decision gate / problem→solution builder, searchable/filterable taxonomy or source explorer, guided bottom nav (`← PREV` · numbered dots · `SLIDE X / N` · glowing `NEXT →`), zero external CDN, zero `<img>` blur, exact `1406×791` fit, and `0` console errors.  
-> - Upload to the note's `Slides - <Note Name>` Google Drive folder and link in Master Sheet Column `D` (`https://drive.google.com/file/d/<FILE_ID>/view`). Existing Google Slides decks remain safely preserved in Drive (Rules 135/136).
+> **OFFICIAL GOLD STANDARD — RULE 159 & RULE 166 (Updated 2026-12-30):** **Every** new topic deck across **`1. Coding`**, **`2. Development`**, and **`3. Artificial Intelligence`** MUST be a standalone, self-contained **Interactive HTML Deck** modeled on **[`presentations/science-of-backend/index.html`](../presentations/science-of-backend/index.html)** (`1BE82jAas1C9-sbI91GLRo8H2y5XE0Cno`).  
+> - **File path:** `presentations/<topic-slug>/index.html` → upload to the note's `Slides - <Note Name>` Google Drive folder → link in Master Sheet Column `D` (`https://drive.google.com/file/d/<FILE_ID>/view`).  
+> - **Zero legacy destruction:** Existing Google Slides decks remain preserved in Drive (Rules 135/136).
+
+## 0. Generic 8-Formula Blueprint for Every Interactive HTML Deck (`Rule 166`)
+
+Apply these **8 topic-agnostic formulas** to turn *any* Google Doc (Coding, System Design, or AI) into an intuitive, out-of-the-box animated deck:
+
+| # | Formula / Slide Slot | Generic Purpose (Works for Any Topic) |
+|---|---|---|
+| **F1** | **Summary > Copy-Paste** | Never paste walls of prose — compress the whole Doc into crisp visual maps, badges, and interactive state changes. |
+| **F2** | **Slide 1 — Animated Master Map** | 1-glance pure-SVG overview with `<animateMotion>` pulses, concrete tool/example tags, clickable boxes, and an end-to-end flow strip. |
+| **F3** | **Slide 2 — Searchable Taxonomy** | Instant filter/search card grid organizing every concept or cited source (zero scrollbars inside cards). |
+| **F4** | **Slide 3 — Golden Rules + Cross-Highlight Matrix** | Glowing yellow Golden Rules banner + hover/click-to-pin table highlighting every connected concept. |
+| **F5** | **Slide 4 — Problem → Limit → Solution Map** | Table showing what hurts/breaks first, how to fix or scale it, and key senior trade-off switches. |
+| **F6** | **Slide 5 — Plug-In Architecture Skeleton** | Symmetric pure-SVG component grid showing where each pattern/feature plugs in with clean snapped arrows. |
+| **F7** | **Slide 6 — Live Diff / Comparison Explorer** | Switch between options/patterns to highlight **only what CHANGES vs. what stays the SAME**. |
+| **F8** | **Slide 7 — Dynamic Step-by-Step Simulator (`Auto-Play`)** | Pick a trigger/scenario → step through every stage interactively and watch the architecture evolve (`Simple → Production`). |
+
+### Mandatory Technical & UX Bar (Every Deck)
+- **Single self-contained HTML file:** Pure inline CSS/JS/SVG — **`0` `<img>` tags**, **`0` external `http(s)://` CDN links** (works 100% offline).
+- **Zero-scroll `16:9` viewport:** Fits cleanly inside **`1406×791`** with `0` overflow, `0` clipping, and `0` console errors.
+- **Dual navigation:** Big bottom guided bar (`← PREV` · clickable numbered dots · `SLIDE X / N` · bold glowing `NEXT →` + keyboard `←`/`→`/`F`) **plus** compact top-bar jump buttons and optional deep-dive views.
+- **Verification before delivery:** Syntax check (`node --check`) + live browser screenshot QA confirming zero clipping/overlap.
+
+---
+
+## Legacy Google Slides Reference (Older Decks Only)
 
 > **Status (Legacy):** Reference only for existing Google Slides decks.  
 > **Replaces:** Old per-section slide decks (9 separate decks per note).  
