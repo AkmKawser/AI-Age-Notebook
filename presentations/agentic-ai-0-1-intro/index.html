@@ -387,7 +387,7 @@
   .risk-card.amber { border-left-color: var(--amber); }
   .risk-card.blue { border-left-color: var(--blue); }
   .risk-card.teal { border-left-color: var(--teal); }
-  .risk-card b { font-size: 11.2px; color: var(--ink); display: flex; justify-content: space-between; align-items: center; }
+  .risk-card > b:first-child { font-size: 11.2px; color: var(--ink); display: flex; justify-content: space-between; align-items: center; }
   .risk-card span.badge-sm {
     font-size: 9px; font-weight: 800; padding: 1px 6px; border-radius: 99px;
     background: var(--red-soft); color: var(--red);
@@ -535,7 +535,7 @@
 
               <!-- Outer Harness Boundary -->
               <rect x="208" y="20" width="444" height="340" rx="16" fill="#f0f7ff" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="8 5"/>
-              <text x="224" y="42" font-size="11.5" font-weight="800" fill="#1d4ed8" letter-spacing="0.8">AGENT HARNESS (CONTEXT · TOOLS · MEMORY · GUARDRAILS · LOOP)</text>
+              <text x="430" y="41" font-size="9.8" font-weight="800" fill="#1d4ed8" letter-spacing="0.25" text-anchor="middle">AGENT HARNESS (CONTEXT · TOOLS · MEMORY · GUARDRAILS · LOOP)</text>
 
               <!-- Paths for animated dots -->
               <path id="p_ug" d="M 98 188 L 122 188" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrB)"/>
@@ -547,7 +547,6 @@
               <path id="p_lt" d="M 524 180 L 552 180" stroke="#0f766e" stroke-width="2.4" class="flow-line" marker-end="url(#arrT)"/>
               <path id="p_te" d="M 642 180 L 682 180" stroke="#0f766e" stroke-width="2.4" class="flow-line" marker-end="url(#arrT)"/>
               <!-- Feedback Loop (Observe) -->
-              <path id="p_fb" d="M 744 226 L 744 334 L 434 334 L 434 328" fill="none" stroke="#0f766e" stroke-width="2.2" class="flow-line"/>
               <path id="p_fb2" d="M 744 226 L 744 334 L 272 334 L 272 204 L 328 204" fill="none" stroke="#0f766e" stroke-width="2.4" class="flow-line" marker-end="url(#arrT)"/>
 
               <!-- Animated Signal Dots -->
@@ -702,15 +701,15 @@
 
             <div class="evo-chart-box">
               <h5><span>YC Startups Building AI Agents (5,622 cos.)</span><span class="src-tag">7.8×</span></h5>
-              <svg viewBox="0 0 320 96" style="width:100%;height:96px;display:block;">
-                <line x1="28" y1="76" x2="306" y2="76" stroke="#cbd5e1" stroke-width="1"/>
-                <polyline points="42,68 92,68 142,60 192,43 242,33 292,12" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>
-                <circle cx="42" cy="68" r="3.8" fill="#1d4ed8"/><text x="42" y="61" font-size="8.5" text-anchor="middle" font-weight="700" fill="#1e293b">6.1%</text><text x="42" y="88" font-size="8.5" text-anchor="middle" fill="#64748b">2020</text>
-                <circle cx="92" cy="68" r="3.8" fill="#1d4ed8"/><text x="92" y="61" font-size="8.5" text-anchor="middle" font-weight="700" fill="#1e293b">6.0%</text><text x="92" y="88" font-size="8.5" text-anchor="middle" fill="#64748b">2021</text>
-                <circle cx="142" cy="60" r="3.8" fill="#1d4ed8"/><text x="142" y="53" font-size="8.5" text-anchor="middle" font-weight="700" fill="#1e293b">11.5%</text><text x="142" y="88" font-size="8.5" text-anchor="middle" fill="#64748b">2022</text>
-                <circle cx="192" cy="43" r="3.8" fill="#1d4ed8"/><text x="192" y="36" font-size="8.5" text-anchor="middle" font-weight="700" fill="#1e293b">24.5%</text><text x="192" y="88" font-size="8.5" text-anchor="middle" fill="#64748b">2023</text>
-                <circle cx="242" cy="33" r="3.8" fill="#1d4ed8"/><text x="242" y="26" font-size="8.5" text-anchor="middle" font-weight="700" fill="#1e293b">31.9%</text><text x="242" y="88" font-size="8.5" text-anchor="middle" fill="#64748b">2024</text>
-                <circle cx="292" cy="12" r="4.5" fill="#0f766e"/><text x="292" y="26" font-size="8.8" text-anchor="middle" font-weight="800" fill="#0f766e" dx="-22">47.7%</text><text x="292" y="88" font-size="8.5" text-anchor="middle" font-weight="700" fill="#0f766e">2025</text>
+              <svg viewBox="0 0 320 104" style="width:100%;height:102px;display:block;">
+                <line x1="28" y1="84" x2="306" y2="84" stroke="#cbd5e1" stroke-width="1"/>
+                <polyline points="42,76 92,76 142,68 192,51 242,41 292,20" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>
+                <circle cx="42" cy="76" r="3.8" fill="#1d4ed8"/><text x="42" y="69" font-size="8.5" text-anchor="middle" font-weight="700" fill="#1e293b">6.1%</text><text x="42" y="96" font-size="8.5" text-anchor="middle" fill="#64748b">2020</text>
+                <circle cx="92" cy="76" r="3.8" fill="#1d4ed8"/><text x="92" y="69" font-size="8.5" text-anchor="middle" font-weight="700" fill="#1e293b">6.0%</text><text x="92" y="96" font-size="8.5" text-anchor="middle" fill="#64748b">2021</text>
+                <circle cx="142" cy="68" r="3.8" fill="#1d4ed8"/><text x="142" y="61" font-size="8.5" text-anchor="middle" font-weight="700" fill="#1e293b">11.5%</text><text x="142" y="96" font-size="8.5" text-anchor="middle" fill="#64748b">2022</text>
+                <circle cx="192" cy="51" r="3.8" fill="#1d4ed8"/><text x="192" y="44" font-size="8.5" text-anchor="middle" font-weight="700" fill="#1e293b">24.5%</text><text x="192" y="96" font-size="8.5" text-anchor="middle" fill="#64748b">2023</text>
+                <circle cx="242" cy="41" r="3.8" fill="#1d4ed8"/><text x="242" y="34" font-size="8.5" text-anchor="middle" font-weight="700" fill="#1e293b">31.9%</text><text x="242" y="96" font-size="8.5" text-anchor="middle" fill="#64748b">2024</text>
+                <circle cx="292" cy="20" r="4.5" fill="#0f766e"/><text x="292" y="12" font-size="8.8" text-anchor="middle" font-weight="800" fill="#0f766e">47.7%</text><text x="292" y="96" font-size="8.5" text-anchor="middle" font-weight="700" fill="#0f766e">2025</text>
               </svg>
               <div style="font-size:8.8px;color:#64748b;margin-top:2px;"><span class="src-tag">[Source: Designing Multi-Agent Systems, p. 26]</span></div>
             </div>
