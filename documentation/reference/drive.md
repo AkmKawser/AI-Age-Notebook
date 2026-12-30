@@ -1864,7 +1864,7 @@ Folder for Introduction to Agentic AI & Core Agent Loops (ReAct, Plan-and-Execut
 
 | File | Purpose | Use case |
 |---|---|---|
-| `agentic_01_rule158.gdoc` | Note: agentic_01_rule158 | Study this topic |
+| `0.1 Introduction to Agentic AI & Core Agent Loops (ReAct, Plan-and-Execute).gdoc` | Note: Introduction to Agentic AI & Core Agent Loops (ReAct, Plan-and-Execute) | Study this topic |
 
 ## `The Notebook/3. Artificial Intelligence/Agentic AI/0.1 Introduction to Agentic AI & Core Agent Loops (ReAct, Plan-and-Execute)/Assets/`
 
@@ -1893,5 +1893,5 @@ Slide decks for the note 0.1 Introduction to Agentic AI. Revise the note as slid
 
 | File | Purpose | Use case |
 |---|---|---|
-| `index.html` | Note: index | Study this topic |
+| `0.1 Introduction to Agentic AI - Interactive Deck.html` | Note: Introduction to Agentic AI - Interactive Deck | Study this topic |
 
