@@ -628,3 +628,5 @@ engine/scripts/watch_sheet_standards.py,Watchers,new,,81,Unified Sheet & Standar
 engine/scripts/watch_pdf_library.py,Watchers,new,,318,"Track PDF books inside shared Google Drive folders (added, renamed, moved, modified, deleted)."
 engine/scripts/run_pdf_library_watch.ps1,Shared,new,,53,No description yet.
 engine/scripts/sync_book_note_coverage.py,Shared,new,,222,Cross-check tracked PDF books against written notes in Master Sheet (_NoteSourcesDB + 1. Outline + Source Links).
+engine/scripts/run_html_deck_sync.ps1,Shared,new,,77,No description yet.
+engine/scripts/watch_html_deck_sync.py,Watchers,new,,240,"Track Google Doc <-> Interactive HTML Deck parity, Drive sync, and Rule 159.4 top previews."

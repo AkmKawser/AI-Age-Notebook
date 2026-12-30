@@ -245,7 +245,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `run_pdf_library_watch.ps1` | Live Google Drive PDF Library Watcher runner (multi-account via bare PowerShell gdrive CLI). | Run in PowerShell |
 | `scaffold_engine.py` | scripts/scaffold_engine.py Automated Query Subfolder Creator & Real-Time Directory Watcher | Run or imported by the note tools |
 | `search_sources.py` | Find the passages of your courses and books that best answer a question. | Run to find something in saved source text |
-| `start_watchers.ps1` | Start all 9 repository watchers silently in the background (safe to re-run; single-instance locked) | Run in PowerShell |
+| `start_watchers.ps1` | Start all 10 repository watchers silently in the background (safe to re-run; single-instance locked) | Run in PowerShell |
 | `subject.py` | Subject settings: what differs between System Design, Artificial Intelligence and Coding notes. | Run or imported by the note tools |
 | `suggest_commit_msg.py` | engine/scripts/suggest_commit_msg.py Outputs a clean, feature-focused commit message describing WHAT features or improvements were added/updated (ignoring chat/ and avoiding raw filename lists). | Run or imported by the note tools |
 | `sync_book_note_coverage.py` | Cross-check tracked PDF books against written notes in Master Sheet (_NoteSourcesDB + 1. Outline + Source Links). | Run or imported by the note tools |
