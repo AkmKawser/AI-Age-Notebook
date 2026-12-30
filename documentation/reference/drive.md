@@ -1895,3 +1895,19 @@ Slide decks for the note 0.1 Introduction to Agentic AI. Revise the note as slid
 |---|---|---|
 | `0.1 Introduction to Agentic AI - Interactive Deck.html` | Note: Introduction to Agentic AI - Interactive Deck | Study this topic |
 
+## `The Notebook/3. Artificial Intelligence/Agentic AI/0.2 Workflows & Control Logic (Prompt Chaining, Routing, Parallelization & Orchestrator-Worker)/`
+
+Folder for Workflows & Control Logic (Prompt Chaining, Routing, Parallelization & Orchestrator-Worker). Holds the notes of this topic.
+
+## `The Notebook/3. Artificial Intelligence/Agentic AI/0.2 Workflows & Control Logic (Prompt Chaining, Routing, Parallelization & Orchestrator-Worker)/Assets/`
+
+Folder for Assets. Holds the notes of this topic.
+
+## `The Notebook/3. Artificial Intelligence/Agentic AI/0.2 Workflows & Control Logic (Prompt Chaining, Routing, Parallelization & Orchestrator-Worker)/Assets/Images/`
+
+Folder for Images. Holds the notes of this topic.
+
+## `The Notebook/3. Artificial Intelligence/Agentic AI/0.2 Workflows & Control Logic (Prompt Chaining, Routing, Parallelization & Orchestrator-Worker)/Slides - 0.2 Workflows & Control Logic/`
+
+Slide decks for the note 0.2 Workflows & Control Logic. Revise the note as slides.
+
