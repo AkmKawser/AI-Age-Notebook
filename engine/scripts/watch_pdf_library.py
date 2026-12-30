@@ -34,7 +34,7 @@ NO_WINDOW = 0x08000000 if os.name == "nt" else 0
 
 
 def now_iso() -> str:
-    return datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    return datetime.datetime.now().strftime("%Y-%m-%d %I:%M:%S %p")
 
 
 def load_json(path: Path, default):
@@ -198,6 +198,12 @@ def write_status_md(cfg: dict, books: dict[str, dict], events: list[dict], stamp
     STATUS_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def _clean_title_from_filename(name: str) -> str:
+    stem = Path(name).stem
+    stem = re.sub(r"^\[BEST\]\s*", "", stem, flags=re.I)
+    return stem.replace("_", " ").replace("-", " ").strip()
+
+
 def run_from_json(json_path: str):
     """Ingest a pre-scanned PowerShell JSON list (PDFs only), diff, and update status files."""
     cfg = load_json(CONFIG_PATH, {"folders": [], "poll_seconds": 300, "pdf_only": True})
@@ -214,9 +220,12 @@ def run_from_json(json_path: str):
         if it.get("is_folder") or not name.lower().endswith(".pdf"):
             continue
         fid = it["id"]
+        prev_b = old_books.get(fid, {})
         new_books[fid] = {
             "id": fid,
             "name": name,
+            "title": it.get("title") or prev_b.get("title") or _clean_title_from_filename(name),
+            "author": it.get("author") or prev_b.get("author") or "—",
             "rel_dir": it.get("rel_dir", "") or "",
             "root_id": it.get("root_id", default_folder["id"]),
             "root_label": it.get("root_label", default_folder["label"]),
@@ -228,6 +237,13 @@ def run_from_json(json_path: str):
 
     stamp = now_iso()
     events = [] if is_baseline else diff_snapshots(old_books, new_books, stamp)
+    counts = {"ADDED": 0, "RENAMED": 0, "MOVED": 0, "MODIFIED": 0, "DELETED": 0}
+    for e in events:
+        counts[e["event"]] = counts.get(e["event"], 0) + 1
+
+    # Preserve last non-zero batch diff & newly added books so UI never goes blank on quiet polls
+    prev_count = len(old_books) if not is_baseline else old_snap.get("prev_count", len(new_books))
+    recent_added = list(old_snap.get("recent_added_books", []))
     if events:
         EVENTS_PATH.parent.mkdir(parents=True, exist_ok=True)
         with EVENTS_PATH.open("a", encoding="utf-8") as ef:
@@ -247,11 +263,47 @@ def run_from_json(json_path: str):
                     }, ensure_ascii=False) + "\n")
         except Exception:
             pass
+        newly_added_now = []
+        for e in events:
+            if e["event"] == "ADDED":
+                nb = new_books.get(e["id"], {})
+                newly_added_now.append({
+                    "id": e["id"],
+                    "title": nb.get("title") or _clean_title_from_filename(e["name"]),
+                    "author": nb.get("author") or "—",
+                    "folder": nb.get("rel_dir") or "/",
+                    "filename": e["name"],
+                    "added_at": stamp,
+                })
+        if newly_added_now:
+            recent_added = newly_added_now + [x for x in recent_added if x.get("id") not in {n["id"] for n in newly_added_now}]
+            recent_added = recent_added[:30]
 
-    save_json(SNAPSHOT_PATH, {"updated_at": stamp, "count": len(new_books), "books": new_books})
+    last_change_summary = old_snap.get("last_change_summary", {})
+    if events:
+        last_change_summary = {
+            "at": stamp,
+            "prev_count": prev_count,
+            "new_count": len(new_books),
+            "added": counts["ADDED"],
+            "deleted": counts["DELETED"],
+            "renamed": counts["RENAMED"],
+            "moved": counts["MOVED"],
+            "modified": counts["MODIFIED"],
+        }
+
+    save_json(SNAPSHOT_PATH, {
+        "updated_at": stamp,
+        "prev_count": prev_count,
+        "count": len(new_books),
+        "last_scan_diff": counts,
+        "last_change_summary": last_change_summary,
+        "recent_added_books": recent_added,
+        "books": new_books,
+    })
     write_status_md(cfg, new_books, events, stamp)
     label = "Baseline created" if is_baseline else "Scan complete"
-    print(f"{label}: {len(new_books)} PDFs tracked, {len(events)} change(s) -> {STATUS_PATH}", flush=True)
+    print(f"{label}: {len(new_books)} PDFs tracked (prev {prev_count}, +{counts['ADDED']} new, -{counts['DELETED']} deleted) -> {STATUS_PATH}", flush=True)
     for e in events:
         print("  ", e, flush=True)
 
