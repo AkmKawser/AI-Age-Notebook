@@ -508,6 +508,41 @@
   .pil-tag.run { background: #0284c7; }
   .pil-tag.watch { background: #b91c1c; }
 
+  /* SLIDE 2 — EXHAUSTIVE SYSTEM DESIGN TAXONOMY */
+  .tax-toolbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; flex-shrink: 0;
+  }
+  .tax-search {
+    border: 1.5px solid #cbd5e1; border-radius: 7px; padding: 5px 10px; font-size: 11.5px;
+    width: min(260px, 45%); outline: none; background: #fff; color: var(--ink);
+  }
+  .tax-search:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(29,78,216,0.12); }
+  .tax-filters { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tf-btn {
+    border: 1.2px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 99px;
+    padding: 3px 9px; font-size: 9.5px; font-weight: 800; cursor: pointer; transition: all 0.12s;
+  }
+  .tf-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .tf-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .tax-grid {
+    flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; overflow: hidden;
+  }
+  .tax-grid.single { grid-template-columns: 1fr; }
+  .tax-col {
+    border: 1.4px solid #cbd5e1; border-top: 4px solid var(--blue); border-radius: 8px; background: #fff;
+    padding: 7px 9px; display: flex; flex-direction: column; gap: 4px; overflow: auto; min-height: 0;
+  }
+  .tax-col.move { border-top-color: #1d4ed8; }
+  .tax-col.decide { border-top-color: #b45309; }
+  .tax-col.rest { border-top-color: #0f766e; }
+  .tax-col.build { border-top-color: #6d28d9; }
+  .tax-col.run { border-top-color: #0284c7; }
+  .tax-col.watch { border-top-color: #b91c1c; }
+  .tax-col h4 { font-size: clamp(10px, 0.84vw, 12.6px); display: flex; justify-content: space-between; align-items: center; }
+  .tax-grp { font-size: clamp(7.2px, 0.58vw, 8.8px); line-height: 1.28; color: #334155; border-top: 1px solid #f1f5f9; padding-top: 3px; }
+  .tax-grp b { color: #0f172a; font-weight: 800; }
+  .tax-hit { background: #fef08a; border-radius: 2px; padding: 0 2px; font-weight: 800; color: #0f172a; }
+
   /* FOUNDATION BLUEPRINT (NEW LANDING SCREEN BEFORE ANIMATION) */
   @keyframes goldenGlow {
     0%, 100% { box-shadow: 0 0 0 0 rgba(250,204,21,0.55), 0 0 14px rgba(250,204,21,0.45); }
@@ -580,11 +615,12 @@
   <div style="display:flex;gap:6px;">
     <button class="tb-btn" onclick="goBack()">← Zoom Out</button>
     <button class="tb-btn" onclick="go('pillars')">1. 6 Pillars</button>
-    <button class="tb-btn" onclick="go('blueprint')">2. Blueprint</button>
-    <button class="tb-btn" onclick="go('scaling_bp')">3. Scaling Map</button>
-    <button class="tb-btn" onclick="go('home')">4. Skeleton</button>
-    <button class="tb-btn" onclick="go('osi')">5. OSI Model</button>
-    <button class="tb-btn" onclick="go('story')">6. Story</button>
+    <button class="tb-btn" onclick="go('taxonomy')">2. All Concepts</button>
+    <button class="tb-btn" onclick="go('blueprint')">3. Blueprint</button>
+    <button class="tb-btn" onclick="go('scaling_bp')">4. Scaling Map</button>
+    <button class="tb-btn" onclick="go('home')">5. Skeleton</button>
+    <button class="tb-btn" onclick="go('osi')">6. OSI Model</button>
+    <button class="tb-btn" onclick="go('story')">7. Story</button>
     <button class="tb-btn" onclick="toggleFS()">⛶ Full (F)</button>
   </div>
 </div>
@@ -836,6 +872,8 @@ let selectedPat = 1;
 let pinnedPat = 0;
 let scaleStage = 0;
 let scaleTimer = null;
+let taxFilter = "all";
+let taxQuery = "";
 let activePat = 1;
 let osiPat = 1;
 let activeLayer = "l7";
@@ -1105,6 +1143,94 @@ function viewPillars() {
         <span>fix &amp; add regression test!</span>
       </div>
     </div>`;
+}
+
+const TAXONOMY = [
+  { id: "move", title: "1. MOVE · Data in Transit", color: "#1d4ed8", groups: [
+    ["Addressing & Edge", "DNS, Geo-DNS, Anycast IP, CDN Edge, PoPs, Edge Caching"],
+    ["OSI & Transport", "OSI L7–L1, TCP (3-way handshake, congestion, TIME_WAIT), UDP, QUIC, TLS 1.3"],
+    ["8 Comm. Patterns", "Request–Response, Short/Long Polling, SSE, WebSockets (101 Upgrade), Webhooks, Task Queues (202), Pub/Sub & Kafka, Cron/Batch/Stream"],
+    ["Wire Protocols", "HTTP/1.1–3, gRPC, GraphQL, MQTT, AMQP, RESP, WebRTC, SQL wire"],
+    ["Messaging & Async", "SQS, RabbitMQ, Kafka (Partitions, Offsets, Consumer Groups), DLQ, CDC/WAL, Backpressure"],
+  ] },
+  { id: "decide", title: "2. DECIDE · Rules on Data", color: "#b45309", groups: [
+    ["Identity & Access", "AuthN (401), AuthZ (403), JWT, OAuth2, OIDC, Session Cookies (HttpOnly/SameSite), RBAC/ABAC, API Keys, mTLS"],
+    ["API & Security", "API Gateway, WAF, CORS, CSRF, XSS, SQL Injection, HMAC-SHA256 Signatures, Input Validation"],
+    ["Traffic & Resilience", "Rate Limiting (Token/Leaky Bucket, Sliding Window, 429), Circuit Breaker, Retry + Backoff + Jitter, Timeouts, Bulkhead, Load Shedding"],
+    ["Correctness", "Idempotency Keys (UNIQUE), Distributed Locking (Redlock/Lease), Two-Phase Commit, Saga Pattern, Business Rules"],
+  ] },
+  { id: "rest", title: "3. REST · Data at Rest", color: "#0f766e", groups: [
+    ["Memory & Cache", "Redis, Memcached, Cache-Aside, Write-Through, Write-Back, TTL, Invalidation, Hot Key / Stampede, Bloom Filter, LRU/LFU"],
+    ["Relational & Engines", "Postgres/MySQL, B-Tree vs. LSM-Tree, ACID, Isolation Levels, MVCC, WAL Crash Recovery, Indexes (Composite, Covering, GIN)"],
+    ["NoSQL & Specialized", "MongoDB (Document), Cassandra/DynamoDB (Wide-Column), Neo4j (Graph), ClickHouse (OLAP), Elasticsearch (BM25/Inverted), Vector DB (HNSW)"],
+    ["Scale & Storage", "Read Replicas, Replication Lag, Partitioning/Sharding (Consistent Hashing, Shard Keys), CAP/PACELC, Raft/Paxos, S3/Blob, Parquet"],
+  ] },
+  { id: "build", title: "4. BUILD · Design & Ship", color: "#6d28d9", groups: [
+    ["Requirements & Math", "FR vs. NFR, Back-of-the-Envelope Sizing (QPS, Read:Write, Storage/day, Bandwidth), SLA/SLO/SLI"],
+    ["Contracts & Schemas", "Data Contract, OpenAPI/Swagger, AsyncAPI, JSON Schema, Protobuf, Avro, Schema Registry, Versioning & Deprecation"],
+    ["Architecture", "Modular Monolith, Microservices, DDD, Event-Driven, CQRS, Clean/Hexagonal Architecture, Twelve-Factor App"],
+    ["Delivery & Testing", "Git/CI/CD, Blue/Green & Canary Deploys, Feature Flags, Expand–Migrate–Contract Migrations, IaC (Terraform), Contract & Load Testing"],
+  ] },
+  { id: "run", title: "5. RUN · Host & Execute", color: "#0284c7", groups: [
+    ["OS & Kernel", "Processes vs. Threads, Context Switching, Virtual RAM, File Descriptors, SYN & Accept Queues, Kernel Recv/Send Buffers"],
+    ["12 Execution Patterns", "Listener, Acceptor, Reader, Single/Multi-Reader, Msg LB, Multi-Acceptor, SO_REUSEPORT, epoll/kqueue, TCP_NODELAY, Idempotency, CPU vs. I/O"],
+    ["Proxies & LB", "L4 vs. L7 Load Balancer (Round Robin, Least Conn, Consistent Hash), Reverse Proxy (Nginx, Envoy, HAProxy), Sticky Sessions, Stateless ×N"],
+    ["Infra & Compute", "VMs, Docker Containers, Kubernetes (Pods, HPA, Probes, Service Mesh), Serverless/FaaS, Auto-Scaling, FinOps"],
+  ] },
+  { id: "watch", title: "6. WATCH · Observe & Recover", color: "#b91c1c", groups: [
+    ["Telemetry", "Structured Logging (ELK/Loki), Metrics (Prometheus, Grafana, RED/USE), Distributed Tracing (OpenTelemetry, Jaeger), Correlation IDs"],
+    ["Latency & Health", "p50 / p95 / p99 Tail Latency, Error Rate, Saturation, Apdex, Health Checks, Synthetic Monitoring, Error Budgets"],
+    ["Recovery & Ops", "Alerting/PagerDuty, On-Call Runbooks, Multi-Region Active-Active/Passive, DNS Failover, Backups, RPO/RTO, Chaos, Postmortems"],
+  ] },
+];
+
+function setTaxFilter(f) { taxFilter = f; render(); }
+function setTaxQuery(v) {
+  taxQuery = v;
+  const grid = document.getElementById("taxGrid");
+  if (grid) grid.innerHTML = renderTaxonomyCols();
+}
+
+function renderTaxonomyCols() {
+  const q = taxQuery.trim().toLowerCase();
+  const hi = txt => {
+    if (!q) return txt;
+    const esc = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return txt.replace(new RegExp(`(${esc})`, "gi"), `<span class="tax-hit">$1</span>`);
+  };
+  return TAXONOMY.filter(col => taxFilter === "all" || col.id === taxFilter).map(col => {
+    const groups = col.groups.filter(([g, items]) => !q || g.toLowerCase().includes(q) || items.toLowerCase().includes(q));
+    if (q && !groups.length) return "";
+    return `
+      <div class="tax-col ${col.id}">
+        <h4><span style="color:${col.color};">${col.title}</span><span class="badge" style="background:${col.color};font-size:8px;padding:1px 6px;">${groups.length} groups</span></h4>
+        ${groups.map(([g, items]) => `<div class="tax-grp"><b>${hi(g)}:</b> ${hi(items)}</div>`).join("")}
+      </div>`;
+  }).join("") || `<div style="grid-column:span 3;text-align:center;padding:30px;color:#64748b;font-weight:700;">No matching concepts found for “${taxQuery}”.</div>`;
+}
+
+function viewTaxonomy() {
+  return `
+    <div class="v-head">
+      <div>
+        <div class="v-kicker">Exhaustive Reference · Slide 2 of 7 · Every System Design Concept Mapped to Its Exact Pillar</div>
+        <div class="v-title">Complete System Design Taxonomy (100+ Concepts)</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0;">
+        <button class="tb-btn" style="background:#0f172a;" onclick="go('pillars')">← 6 Pillars</button>
+        <button class="tb-btn" style="background:#1d4ed8;" onclick="go('blueprint')">Next: Blueprint →</button>
+      </div>
+    </div>
+    <div class="v-rule" style="margin:6px 0 7px;"></div>
+    <div class="tax-toolbar" style="margin-bottom:7px;">
+      <input type="text" class="tax-search" placeholder="Search any concept (e.g., Kafka, B-Tree, epoll, JWT, p99)…" value="${taxQuery.replace(/"/g,'&quot;')}" oninput="setTaxQuery(this.value)" />
+      <div class="tax-filters">
+        ${[["all","ALL 6"],["move","MOVE"],["decide","DECIDE"],["rest","REST"],["build","BUILD"],["run","RUN"],["watch","WATCH"]].map(([id,lbl]) =>
+          `<button type="button" class="tf-btn ${taxFilter===id?'active':''}" onclick="setTaxFilter('${id}')">${lbl}</button>`
+        ).join("")}
+      </div>
+    </div>
+    <div id="taxGrid" class="tax-grid ${taxFilter!=='all'?'single':''}">${renderTaxonomyCols()}</div>`;
 }
 
 function viewBlueprint() {
@@ -1938,6 +2064,7 @@ function render() {
   const stage = document.getElementById("stage");
   let html = "";
   if (cur === "pillars") html = viewPillars();
+  else if (cur === "taxonomy") html = viewTaxonomy();
   else if (cur === "blueprint") html = viewBlueprint();
   else if (cur === "scaling_bp") html = viewScalingBlueprint();
   else if (cur === "story") html = viewStory();
@@ -1949,7 +2076,7 @@ function render() {
   else if (cur === "exec") html = viewExec();
   stage.innerHTML = `<div class="view active">${html}</div>`;
 
-  const labels = { pillars: "6 Pillars (Data Flow)", blueprint: "Foundation Blueprint", scaling_bp: "Blueprint 2 · Scaling", story: "Trigger → Reply Story", home: "Skeleton", osi: "OSI Model", layer_detail: `${activeLayer.toUpperCase()} Layer`, patterns: "All 8 Communication Patterns", pat_detail: `Pattern ${activePat}`, exec: "Server Execution" };
+  const labels = { pillars: "6 Pillars (Data Flow)", taxonomy: "All Concepts Taxonomy", blueprint: "Foundation Blueprint", scaling_bp: "Blueprint 2 · Scaling", story: "Trigger → Reply Story", home: "Skeleton", osi: "OSI Model", layer_detail: `${activeLayer.toUpperCase()} Layer`, patterns: "All 8 Communication Patterns", pat_detail: `Pattern ${activePat}`, exec: "Server Execution" };
   document.getElementById("crumbs").innerHTML = stack.map((id, i) => `
     ${i > 0 ? '<span class="crumb-sep">›</span>' : ''}
     <span class="crumb ${i === stack.length - 1 ? 'current' : ''}" onclick="jumpStack(${i})">${labels[id]}</span>`).join("");
@@ -1961,11 +2088,12 @@ function render() {
 
 const MAIN_SEQ = [
   { id: "pillars", label: "1. 6 Pillars" },
-  { id: "blueprint", label: "2. Blueprint" },
-  { id: "scaling_bp", label: "3. Scaling Map" },
-  { id: "home", label: "4. Skeleton" },
-  { id: "osi", label: "5. OSI Model" },
-  { id: "story", label: "6. Story" },
+  { id: "taxonomy", label: "2. All Concepts" },
+  { id: "blueprint", label: "3. Blueprint" },
+  { id: "scaling_bp", label: "4. Scaling Map" },
+  { id: "home", label: "5. Skeleton" },
+  { id: "osi", label: "6. OSI Model" },
+  { id: "story", label: "7. Story" },
 ];
 
 function goSeq(idx) {
@@ -1983,7 +2111,7 @@ function renderBottomNav(cur) {
     nav.innerHTML = `
       <button class="seq-btn prev" onclick="goBack()">← Back</button>
       <div class="seq-mid"><span style="color:#94a3b8;font-weight:700;">Deep-Dive View</span></div>
-      <button class="seq-btn next" onclick="goSeq(5)">6. Story →</button>`;
+      <button class="seq-btn next" onclick="goSeq(6)">7. Story →</button>`;
     return;
   }
   const prevItem = idx > 0 ? MAIN_SEQ[idx - 1] : null;
