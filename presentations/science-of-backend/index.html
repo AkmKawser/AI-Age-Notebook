@@ -782,6 +782,7 @@ let pinnedPat = 0;
 let scaleStage = 0;
 let scaleTimer = null;
 let activePat = 1;
+let osiPat = 1;
 let activeLayer = "l7";
 
 const STORY_PATS = {
@@ -1523,57 +1524,73 @@ function viewHome() {
     </div>`;
 }
 
+function selectOsiPat(n) { osiPat = n; render(); }
+
 function viewOSI() {
-  const top = LAYERS.filter(l => !l.shared);
-  const bot = LAYERS.filter(l => l.shared);
-  const renderBand = l => `
-    <div class="osi-band ${l.cls} clickable" onclick="openLayer('${l.id}')">
-      <div>
-        <b>${l.num} · ${l.name}</b>
-        <span class="sub">${l.role.split(". ")[0].replace(/\.$/, "")}</span>
+  const p = PATTERNS.find(x => x.n === osiPat) || PATTERNS[0];
+  const lMeta = [
+    ["l7", "L7 · Application", "l7", "#1d4ed8", false],
+    ["l6", "L6 · Presentation", "l6", "#6d28d9", false],
+    ["l5", "L5 · Session", "l5", "#0284c7", false],
+    ["l4", "L4 · Transport", "l4", "#0f766e", false],
+    ["l3", "L3 · Network", "bedrock", "#64748b", true],
+    ["l2", "L2 · Data Link", "bedrock", "#64748b", true],
+    ["l1", "L1 · Physical", "bedrock", "#64748b", true],
+  ];
+  const execInfo = PAT_EXEC_MAP[osiPat] || PAT_EXEC_MAP[1];
+  const renderBand = ([id, name, cls, col, same]) => `
+    <div class="osi-band ${cls}" style="padding:5px 11px;${!same?'border-width:1.6px;':''}">
+      <div style="min-width:0;flex:1;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <b>${name}</b>
+          <span class="badge" style="background:${same?'#64748b':col};font-size:8.2px;padding:1px 6px;">${same?'SAME (NO CHANGE)':'CHANGES!'}</span>
+        </div>
+        <span class="sub" style="color:${same?'#475569':'#0f172a'};font-weight:${same?'500':'700'};margin-top:1px;">${p.osi[id]}</span>
       </div>
-      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-        <span class="mono">${l.protos.split("·").slice(0,3).join("·").trim()}</span>
-        <span class="badge" style="background:${l.color};">Zoom ↗</span>
-      </div>
+      ${id==='l4' ? `<span class="badge amber clickable" style="font-size:8.6px;padding:2px 7px;" onclick="go('exec')">⚙ L4 → Exec</span>` : ''}
     </div>`;
   return `
     <div class="v-head">
       <div>
-        <div class="v-kicker">Foundation Blueprint · Page 4 of 4 · Click Any Layer (L7–L1)!</div>
-        <div class="v-title">The 7-Layer OSI Model — Exact Layer Ownership</div>
+        <div class="v-kicker">Foundation Blueprint · Page 4 of 4 · Click Any of the 8 Patterns to See What Changes Across L7 → L1!</div>
+        <div class="v-title">OSI Model — What Changes in All 7 Layers?</div>
       </div>
       <div style="display:flex;gap:6px;flex-shrink:0;">
         <button class="tb-btn" style="background:#0f172a;" onclick="go('home')">← Page 3</button>
-        <button class="tb-btn" style="background:#1d4ed8;" onclick="go('patterns')">All 8 Communication Patterns →</button>
-        <button class="tb-btn" style="background:#b45309;" onclick="go('exec')">⚙ All 12 Execution Patterns →</button>
-        <button class="tb-btn" style="background:#0f766e;" onclick="go('story')">Next: Story →</button>
+        <button class="tb-btn" style="background:#1d4ed8;" onclick="go('patterns')">All 8 Comm. Patterns →</button>
+        <button class="tb-btn" style="background:#b45309;" onclick="go('exec')">⚙ All 12 Exec Patterns →</button>
       </div>
     </div>
-    <div class="v-rule"></div>
-    <div class="osi-layout">
-      <div class="osi-stack">
-        <div class="osi-group top">
+    <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:7px;flex-shrink:0;">
+      ${PATTERNS.map(pt => `
+        <button type="button" class="pp-chip ${pt.n===osiPat?'selected':''}" style="padding:4px 5px;text-align:center;" onclick="selectOsiPat(${pt.n})">
+          <b style="font-size:clamp(7.5px,0.62vw,9.4px);">${pt.n}. ${pt.name.split(' ')[0].replace('/','')}</b>
+        </button>`).join("")}
+    </div>
+    <div class="v-rule" style="margin:7px 0 8px;"></div>
+    <div class="osi-layout" style="grid-template-columns:1.65fr 1fr;gap:12px;">
+      <div class="osi-stack" style="gap:5px;">
+        <div class="osi-group top" style="flex:4;padding:5px 7px;gap:4px;">
           <div class="osi-group-lbl">
-            <span>L7–L4 · Layers Where the 8 Patterns &amp; Protocols Differ</span>
-            <span>Click any layer →</span>
+            <span>L7–L4 · Layers That CHANGE for Pattern ${p.n} (${p.name})</span>
+            <span>4 CHANGING</span>
           </div>
-          ${top.map(renderBand).join("")}
+          ${lMeta.filter(x => !x[4]).map(renderBand).join("")}
         </div>
-        <div class="osi-group bot">
+        <div class="osi-group bot" style="flex:3;padding:5px 7px;gap:4px;">
           <div class="osi-group-lbl">
-            <span>L3–L1 · Shared Bedrock (Identical for All 8 Patterns)</span>
-            <span>Click any layer →</span>
+            <span>L3–L1 · Shared Bedrock (ZERO Change Across All 8 Patterns!)</span>
+            <span>3 IDENTICAL</span>
           </div>
-          ${bot.map(renderBand).join("")}
+          ${lMeta.filter(x => x[4]).map(renderBand).join("")}
         </div>
       </div>
-      <div class="truth-box">
-        <h3 style="font-size:14.5px;">Exact Real-World Mapping</h3>
-        <div class="truth-item"><b>Every Layer Has Real Protocols</b><br>Not just L7! TLS/JSON/Protobuf live at <b>L6</b>, Keep-Alive/socket state at <b>L5</b>, TCP/UDP/QUIC at <b>L4</b>, IP at <b>L3</b>, MAC/Ethernet/Wi-Fi at <b>L2</b>, bits at <b>L1</b>.</div>
-        <div class="truth-item teal"><b>8 Patterns Span L7 → L4</b><br>L7 defines the rules, L6 encrypts/encodes, L5 manages lifetime, and L4 picks TCP vs. QUIC/UDP &amp; ports.</div>
-        <div class="truth-item slate"><b>L3 → L1 Are Shared Bedrock</b><br>Routers (IP), switches (MAC), and cables/radio forward REST, WebSocket, and Kafka packets identically.</div>
-        <div class="truth-item amber"><b>Execution Sits Outside OSI</b><br>At <b>L4</b>, the OS hands the socket across the server door into RAM/CPU (click <b>All 12 Execution Patterns</b>).</div>
+      <div class="truth-box" style="padding:11px 13px;gap:7px;justify-content:flex-start;">
+        <h3 style="font-size:13.5px;">Live Diff — ${p.n}. ${p.name}</h3>
+        <div class="truth-item" style="font-size:clamp(8.8px,0.72vw,11px);"><b>Contract (L7):</b> ${STORY_PATS[p.n]?.apiType||""}<br><code style="font-family:Consolas,monospace;font-size:0.92em;">${STORY_PATS[p.n]?.apiSchema||""}</code></div>
+        <div class="truth-item teal" style="font-size:clamp(8.8px,0.72vw,11px);"><b>Protocol Job (L7–L4):</b><br>${PAT_PROTO_JOB[p.n]?.job||""}</div>
+        <div class="truth-item slate" style="font-size:clamp(8.8px,0.72vw,11px);"><b>Why L3–L1 Never Change:</b><br>Routers (<b>IP</b>), switches (<b>MAC</b>), and fiber/Wi-Fi (<b>bits</b>) never open the envelope — all 8 patterns ride the exact same road.</div>
+        <div class="truth-item amber" style="font-size:clamp(8.8px,0.72vw,11px);"><b>After L4 → Inside 1 Server:</b><br>${execInfo.why}<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;">${execInfo.list.map(c=>`<span class="badge amber clickable" style="font-size:8.5px;padding:1.5px 6px;" onclick="info('ep${parseInt(c.split('.')[1],10)}')">Exec ${c}</span>`).join("")}</div></div>
       </div>
     </div>`;
 }

@@ -1739,3 +1739,14 @@
 {"t": 1798593669.293854, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
 {"t": 1798593674.395191, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
 {"t": 1798593674.3955505, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798593679.4989886, "kind": "changed", "what": "presentations/science-of-backend/index.html", "agent": "", "session": ""}
+{"t": 1798593679.5900502, "kind": "commit", "what": "48117e43 Update project engine and documentation", "agent": "", "session": ""}
+{"t": 1798593684.657666, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798593684.6579719, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798593689.7676463, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798593689.767926, "kind": "changed", "what": ".agents_live/cursor-antigravity-4913b7c6-582.json", "agent": "", "session": ""}
+{"t": 1798593689.7681253, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798593694.8905056, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798593694.8910148, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
+{"t": 1798593700.0520203, "kind": "changed", "what": ".agents_live/FEED.md", "agent": "", "session": ""}
+{"t": 1798593700.0523803, "kind": "changed", "what": ".agents_live/events.jsonl", "agent": "", "session": ""}
