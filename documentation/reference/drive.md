@@ -252,6 +252,7 @@ Slide decks for the note Science of Backend. Revise the note as slides.
 
 | File | Purpose | Use case |
 |---|---|---|
+| `Science of Backend Engineering - Interactive Deck.html` | Note: Science of Backend Engineering - Interactive Deck | Study this topic |
 | `Science of Backend Engineering - MASTER STORYBOARD (33 Slides).gslides` | Slide deck: Science of Backend Engineering - MASTER STORYBOARD (33 Slides) | Revise one section |
 
 ## `The Notebook/2. Development/1. Fundamentals/02. Operating Systems/`
