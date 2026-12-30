@@ -830,7 +830,8 @@ def query_task_audit(running: dict[str, list[int]], git_info: dict, events: list
         if approvals:
             add_inc("ALERT", std_title, f"{len(approvals)} unresolved Sheet <-> Drive deletion approval alert(s) in sheet_drive_sync_alerts.md", _fmt_mtime(alerts_md))
 
-    # 7. PDF Book Library Watcher
+    # 7. PDF Book Library Watcher (separate Book -> Note content items from watcher/system fixes!)
+    book_note_pending: list[dict] = []
     if pdf_details.get("count", 0) > 0:
         pts = pdf_details.get("updated_at") or now_str
         add_done(
@@ -847,16 +848,21 @@ def query_task_audit(running: dict[str, list[int]], git_info: dict, events: list
                 f"{len(unsynced_sheet)} newly detected PDF(s) NOT yet added to AI Master Sheet Source Links: {sample_titles}",
                 pts,
             )
-        missing_in_notes = [nb for nb in pdf_details.get("recent_added", []) if nb.get("missing_from_notes")]
-        if missing_in_notes:
-            all_codes = sorted({c for nb in missing_in_notes for c in nb.get("missing_from_notes", [])})
-            sample_titles = ", ".join(nb.get("title", "?") for nb in reversed(missing_in_notes[-3:]))
-            add_inc(
-                "PENDING",
-                PDF_WATCHER_TITLE,
-                f"{len(missing_in_notes)} new PDF book(s) NOT yet integrated into written notes ({', '.join(all_codes)}): {sample_titles}",
-                pts,
-            )
+        missing_in_notes = sorted(
+            [nb for nb in pdf_details.get("recent_added", []) if nb.get("missing_from_notes")],
+            key=lambda x: str(x.get("createdTime") or x.get("drive_added_at") or ""),
+            reverse=True,
+        )
+        for idx_bn, nb in enumerate(missing_in_notes, 1):
+            codes = ", ".join(nb.get("missing_from_notes", []))
+            book_note_pending.append({
+                "ord": idx_bn,
+                "title": nb.get("title", "—"),
+                "author": nb.get("author", "—"),
+                "category": nb.get("category") or nb.get("top_category") or "—",
+                "missing": codes,
+                "drive_at": _to_12h(nb.get("drive_added_at") or ""),
+            })
         for nb in pdf_details.get("recent_added", [])[:20]:
             tag_lbl = "[IN SHEET]" if nb.get("in_sheet", True) else "[NOT IN SHEET]"
             add_done(
@@ -905,7 +911,7 @@ def query_task_audit(running: dict[str, list[int]], git_info: dict, events: list
         if x["watcher"] in counts:
             counts[x["watcher"]]["done"] += 1
 
-    return {"incomplete": incomplete, "completed": uniq_done, "counts": counts}
+    return {"incomplete": incomplete, "book_note_pending": book_note_pending, "completed": uniq_done, "counts": counts}
 
 
 def query_running_watchers() -> dict[str, list[int]]:
@@ -1384,16 +1390,19 @@ class WatcherControlApp:
         vsplit = tk.Frame(t_tasks, bg="#FFFFFF")
         vsplit.pack(fill="both", expand=True)
         vsplit.grid_columnconfigure(0, weight=1)
-        vsplit.grid_rowconfigure(0, weight=44, uniform="taskpane")
+        vsplit.grid_rowconfigure(0, weight=32, uniform="taskpane")
         vsplit.grid_rowconfigure(1, weight=0, minsize=6)
-        vsplit.grid_rowconfigure(2, weight=56, uniform="taskpane")
+        vsplit.grid_rowconfigure(2, weight=34, uniform="taskpane")
+        vsplit.grid_rowconfigure(3, weight=0, minsize=6)
+        vsplit.grid_rowconfigure(4, weight=34, uniform="taskpane")
 
+        # BOX 1: Operational Watcher / System Fixes (NO book-to-note items mixed in!)
         inc_frame = tk.Frame(vsplit, bg="#FFFFFF")
         inc_frame.grid(row=0, column=0, sticky="nsew")
         inc_frame.pack_propagate(False)
         inc_hdr = tk.Frame(inc_frame, bg="#FEF2F2", padx=8, pady=5, highlightbackground="#FECACA", highlightthickness=1)
         inc_hdr.pack(fill="x")
-        self.inc_hdr_var = tk.StringVar(value="❌ Incomplete / Pending / Failed Tasks (0)")
+        self.inc_hdr_var = tk.StringVar(value="❌ Watcher & System Pending / Failed Fixes (0)")
         tk.Label(inc_hdr, textvariable=self.inc_hdr_var, font=("Segoe UI", 9, "bold"), fg="#991B1B", bg="#FEF2F2").pack(side="left")
 
         inc_wrap = tk.Frame(inc_frame, bg="#FFFFFF")
@@ -1404,7 +1413,7 @@ class WatcherControlApp:
         self.inc_tree.heading("status", text="Status")
         self.inc_tree.heading("solver", text="Fix By")
         self.inc_tree.heading("watcher", text="Watcher")
-        self.inc_tree.heading("task", text="What Is Incomplete / Action Needed")
+        self.inc_tree.heading("task", text="Watcher / System Issue")
         self.inc_tree.heading("ts", text="Detected (12h)")
         self.inc_tree.column("status", width=62, minwidth=56, stretch=False)
         self.inc_tree.column("solver", width=80, minwidth=72, stretch=False, anchor="center")
@@ -1424,8 +1433,46 @@ class WatcherControlApp:
         inc_hsb.grid(row=1, column=0, sticky="ew")
         self._bind_tree_copy_menu(self.inc_tree, is_incomplete=True)
 
+        # BOX 2 (SEPARATE): Book Content -> Written Notes Pending Updates
+        bn_frame = tk.Frame(vsplit, bg="#FFFFFF")
+        bn_frame.grid(row=2, column=0, sticky="nsew")
+        bn_frame.pack_propagate(False)
+        bn_hdr = tk.Frame(bn_frame, bg="#EDE9FE", padx=8, pady=4, highlightbackground="#C4B5FD", highlightthickness=1)
+        bn_hdr.pack(fill="x")
+        self.bn_hdr_var = tk.StringVar(value="📚 Book → Note Content Updates Pending (0)")
+        tk.Label(bn_hdr, textvariable=self.bn_hdr_var, font=("Segoe UI", 9, "bold"), fg="#5B21B6", bg="#EDE9FE").pack(side="left")
+        self._btn(bn_hdr, "🤖 Send Book(s) to Agent", "#6D28D9", self.send_missing_book_to_agent, px=7, py=2, font_sz=8).pack(side="right")
+
+        bn_wrap = tk.Frame(bn_frame, bg="#FFFFFF")
+        bn_wrap.pack(fill="both", expand=True, pady=(3, 0))
+        bn_wrap.grid_columnconfigure(0, weight=1)
+        bn_wrap.grid_rowconfigure(0, weight=1)
+        self.bn_tree = ttk.Treeview(bn_wrap, columns=("ord", "missing", "title", "author", "category", "drive_at"), show="headings", selectmode="browse")
+        self.bn_tree.heading("ord", text="#")
+        self.bn_tree.heading("missing", text="Missing In")
+        self.bn_tree.heading("title", text="Book Title")
+        self.bn_tree.heading("author", text="Author")
+        self.bn_tree.heading("category", text="Category")
+        self.bn_tree.heading("drive_at", text="Added to Drive (12h)")
+        self.bn_tree.column("ord", width=28, minwidth=24, stretch=False, anchor="center")
+        self.bn_tree.column("missing", width=86, minwidth=72, stretch=False, anchor="center")
+        self.bn_tree.column("title", width=185, minwidth=115, stretch=True)
+        self.bn_tree.column("author", width=115, minwidth=85, stretch=True)
+        self.bn_tree.column("category", width=110, minwidth=80, stretch=False)
+        self.bn_tree.column("drive_at", width=132, minwidth=112, stretch=False)
+        self.bn_tree.tag_configure("missing", background="#FFFBEB", foreground="#92400E")
+        self.bn_tree.tag_configure("clean", background="#ECFDF5", foreground="#065F46")
+        bn_vsb = ttk.Scrollbar(bn_wrap, orient="vertical", command=self.bn_tree.yview)
+        bn_hsb = ttk.Scrollbar(bn_wrap, orient="horizontal", command=self.bn_tree.xview)
+        self.bn_tree.configure(yscrollcommand=bn_vsb.set, xscrollcommand=bn_hsb.set)
+        self.bn_tree.grid(row=0, column=0, sticky="nsew")
+        bn_vsb.grid(row=0, column=1, sticky="ns")
+        bn_hsb.grid(row=1, column=0, sticky="ew")
+        self._bind_tree_copy_menu(self.bn_tree)
+
+        # BOX 3: Completed Previous Tasks
         done_frame = tk.Frame(vsplit, bg="#FFFFFF")
-        done_frame.grid(row=2, column=0, sticky="nsew")
+        done_frame.grid(row=4, column=0, sticky="nsew")
         done_frame.pack_propagate(False)
         done_hdr = tk.Frame(done_frame, bg="#ECFDF5", padx=8, pady=5, highlightbackground="#A7F3D0", highlightthickness=1)
         done_hdr.pack(fill="x", pady=(3, 0))
@@ -1605,17 +1652,40 @@ class WatcherControlApp:
         self.nb.select(0)
         self._render_task_tables()
 
+    def send_missing_book_to_agent(self) -> None:
+        """Dispatch the selected missing Book -> Note update (or all missing books) directly to Antigravity."""
+        sel = self.bn_tree.selection()
+        if sel:
+            vals = self.bn_tree.item(sel[0], "values")
+            if not vals or vals[0] == "✓":
+                self.action_var.set("✓ All books are already integrated into notes")
+                return
+            task_desc = f"Integrate book '{vals[2]}' ({vals[3]}, {vals[4]}) into written note(s): {vals[1]} and log in _NoteSourcesDB (Rule 167)."
+        else:
+            bnp = self.last_audit.get("book_note_pending", [])
+            if not bnp:
+                self.action_var.set("✓ No books pending note integration")
+                return
+            sample = "; ".join(f"{b['title']} (missing {b['missing']})" for b in bnp[:5])
+            extra = f" (+{len(bnp)-5} more)" if len(bnp) > 5 else ""
+            task_desc = f"Integrate {len(bnp)} newly added PDF book(s) into their related written notes & _NoteSourcesDB: {sample}{extra}"
+        self.nb.select(2)
+        self._log_console(f"\n[{_now_12h_time()}] 📚🤖 BOOK → NOTE UPDATE SENT TO AGENT:\n  {task_desc}\n")
+        self._dispatch_prompt_to_agent(PDF_WATCHER_TITLE, "PENDING", task_desc, _now_12h_full())
+
     def _render_task_tables(self) -> None:
         filt = self.task_filter.get()
         inc_all = self.last_audit.get("incomplete", [])
+        bn_all = self.last_audit.get("book_note_pending", [])
         done_all = self.last_audit.get("completed", [])
 
         inc = inc_all if filt == "All Watchers" else [x for x in inc_all if x["watcher"] == filt]
         done = done_all if filt == "All Watchers" else [x for x in done_all if x["watcher"] == filt]
 
         scope = "" if filt == "All Watchers" else f"  ·  Filter: {filt}"
-        self.inc_hdr_var.set(f"❌ Incomplete / Pending / Failed Watcher Tasks ({len(inc)}){scope}")
-        self.done_hdr_var.set(f"✅ Completed Previous Watcher Tasks ({len(done)}){scope}")
+        self.inc_hdr_var.set(f"❌ Watcher & System Pending / Failed Fixes ({len(inc)}){scope}")
+        self.bn_hdr_var.set(f"📚 Book → Note Content Updates Pending ({len(bn_all)})")
+        self.done_hdr_var.set(f"✅ Completed Previous Tasks ({len(done)}){scope}")
 
         for item in self.inc_tree.get_children():
             self.inc_tree.delete(item)
@@ -1623,7 +1693,15 @@ class WatcherControlApp:
             for x in inc:
                 self.inc_tree.insert("", "end", values=(x["status"], x["solver"], x["watcher"], x["task"], x["ts"]), tags=(x["status"],))
         else:
-            self.inc_tree.insert("", "end", values=("OK", "✓ Done", filt, "✓ All tasks completed — no failures, pending syncs, or stopped watchers!", "—"), tags=("CLEAN",))
+            self.inc_tree.insert("", "end", values=("OK", "✓ Done", filt, "✓ Zero watcher/system fixes pending!", "—"), tags=("CLEAN",))
+
+        for item in self.bn_tree.get_children():
+            self.bn_tree.delete(item)
+        if bn_all:
+            for b in bn_all:
+                self.bn_tree.insert("", "end", values=(b["ord"], f"⚠ {b['missing']}", b["title"], b["author"], b["category"], b["drive_at"]), tags=("missing",))
+        else:
+            self.bn_tree.insert("", "end", values=("✓", "Synced", "All tracked PDF books are integrated into their related written notes!", "—", "—", "—"), tags=("clean",))
 
         for item in self.done_tree.get_children():
             self.done_tree.delete(item)
