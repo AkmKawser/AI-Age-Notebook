@@ -41,8 +41,13 @@ Act as an **independent, strict quality gate** — AND as a **cold-reading fresh
    - **Rule 158 Check (Official PDF-Book Portrait Format & Anti-Gap QA):** Verify the note was built via **`engine/scripts/universal_note_builder.py`** in **`8.5" × 11.0"` Portrait**, with `9.8 pt` body / `15.0 pt` H2 / `8.6–8.4 pt` tables & code, pure-SVG 4K diagrams (`≤ 7.15 in` × `3.85 in`, **Rule 156**), **`keep_with_next`** + **`cantSplit`** anti-gap pagination, and **zero raw `##/###/####` markdown leaks**.
    - **Rule 64 Newline & Rule 37 Inline Same-Paragraph Unpacking Check:** Verify ordering markers (`First`, `Second`, `Third`, `Fourth`, `Fifth`, `Next`, `Finally`, `Step N`) each start on their **own new line**, AND verify **Rule 37**: dense instructor/technical statements are **frequently unpacked inline inside the SAME paragraph** (NOT isolated as separate blocks far below!) with **genuinely new** plain-English explanations (`That is,`, `In other words,`, `By this I mean,`, `Simply put,`, `For example,`, `As a result,`, `Because of this,`, `In contrast,`, etc. — target **`≥ 15–20+`** genuine instances per full note, **even in `SOURCE_ONLY` mode**!). Return **`FAIL`** if phrases are merely pasted as decorative prefixes OR if hard instructor statements are left unpacked!
 
-5. **Visual QA (Stage 1 Pre-Upload):**
-   - Inspect rendered 4K PNGs, moving animation frames, and comics using `read_file` — check for clipped text, overlapping packet pills, unreadable fonts, or missing icons.
+5. **Visual QA & Interactive HTML Deck Live Browser Audit (MANDATORY — Rule 159 / Rule 166):**
+   - For **DOCX / PNGs:** Inspect rendered 4K PNGs and embedded diagrams using `read_file` — check for clipped text, overlapping labels, unreadable fonts, or missing icons.
+   - For **Interactive HTML Decks (`presentations/<slug>/index.html`):** **NEVER pass an HTML deck by static regex/HTML check alone!** You **MUST** open it live in a browser at **`1406×791`** and verify on **EVERY SINGLE SLIDE (`1..N`)**:
+     1. **Visual Screenshot Inspection:** Actually view each slide screenshot and confirm zero clipped brackets `()` / `[]`, zero truncated words, zero overlapping arrows/text, and balanced spacing.
+     2. **SVG Bounding-Box Check (`getBBox()`):** Verify every `<text>` inside an `<svg>` fits comfortably inside its enclosing `<rect>`/box (≥ `6 px` horizontal/vertical padding, zero overhang outside `viewBox`).
+     3. **Zero-Scroll Stage & Console:** Confirm `scrollHeight <= clientHeight`, `scrollWidth <= clientWidth`, `0` console errors, `0` `<img>` tags, `0` external CDN links, and working interactive buttons/simulators/navigation.
+     4. **Any clipped bracket, overflowing SVG text, or overlap on ANY slide = immediate `GATE FAIL`** with exact slide number + element + fix instruction!
 
 6. **Standards Hash & Post-Publish Sheet Visual QA (Stage 2):**
    - Confirm every built asset matches the current active `STD-xxxxxxxx` hash from `watch_standards_sync.py`.
