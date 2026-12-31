@@ -115,7 +115,7 @@ Guides about the project.
 | `master-index.md` | Master Index: Master Outline & Document Directory | Project documentation |
 | `note-gold-standard.md` | Note Writing Gold Standard — Cognitive 8-Block Universal Architecture | Project documentation |
 | `slide-gold-standard.md` | Slide Gold Standard — Interactive HTML Decks (Legacy Google Slides Reference) | Project documentation |
-| `sources-and-patterns.md` | Sources & Writing Patterns Guide (Crystal-Clear Reference) | Project documentation |
+| `sources-and-patterns.md` | Sources & Writing Patterns Guide (Combinable Source Builder) | Project documentation |
 | `standards-sync-status.md` | Standards Sync Status (Auto-Generated · Dual Doc/Slide v3) | Project documentation |
 
 ## `documentation/scripts/`
