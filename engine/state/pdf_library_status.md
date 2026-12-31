@@ -1,8 +1,8 @@
 # PDF Book Library Watch Status
 
-- **Last scan:** `2026-12-30 23:45:45`
-- **Total tracked PDFs:** **105**
-- **Changes this scan:** Added `0` · Renamed `0` · Moved `0` · Modified `0` · Deleted `0`
+- **Last scan:** `2026-12-31 07:16:08 PM`
+- **Total tracked PDFs:** **108**
+- **Changes this scan:** Added `3` · Renamed `3` · Moved `0` · Modified `3` · Deleted `0`
 
 ## Watched Folders
 
@@ -12,9 +12,36 @@
 
 ## Recent Events (Last 30)
 
-_No changes recorded yet since baseline snapshot._
+- `2026-12-31 07:16:08 PM` **MODIFIED** (`3.AGENTIC AI/.BOOKS`): `//Build an AI Agent (From Scratch).pdf` (`1txAtIA9M7bYyN2mnan3Bp3NzUYklHTAV`)
+- `2026-12-31 07:16:08 PM` **RENAMED** (`3.AGENTIC AI/.BOOKS`): `build-ai-agent-scratch-autonomously.pdf` → `Build an AI Agent (From Scratch).pdf`
+- `2026-12-31 07:16:08 PM` **MODIFIED** (`3.AGENTIC AI/.BOOKS`): `//Build a Reasoning Model (From Scratch).pdf` (`1P9f4WoclUz4caWk-UUnonL_r5WXjBWvj`)
+- `2026-12-31 07:16:08 PM` **RENAMED** (`3.AGENTIC AI/.BOOKS`): `Build a Reasoning Model.pdf` → `Build a Reasoning Model (From Scratch).pdf`
+- `2026-12-31 07:16:08 PM` **MODIFIED** (`3.AGENTIC AI/.BOOKS`): `//Build a Large Language Model (From Scratch).pdf` (`15X6qfL6GoSIst_jM_zFlLFXlJ5fAZRYH`)
+- `2026-12-31 07:16:08 PM` **RENAMED** (`3.AGENTIC AI/.BOOKS`): `Build a Large Language Model (From Scratch)-Manning (2024).pdf` → `Build a Large Language Model (From Scratch).pdf`
+- `2026-12-31 07:16:08 PM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `Build a/Build a DeepSeek Model (From Scratch).pdf` (`1oTqdmp0TWz8I_z-ZcIv1A5upVjonTdiM`)
+- `2026-12-31 07:16:08 PM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `//ai-augmented-domain-driven-design-workflows.pdf` (`1PavFUpbQjJ8RlX7Xo5ZsJyC3j9nZLiZe`)
+- `2026-12-31 07:16:08 PM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `//AI Agents in Action.pdf` (`1PNvn1gH8S-DF8n4tyVQiXiS76OvxYmoo`)
+- `2026-12-31 12:05:09 AM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `Harness Engineering/harness-engineering-non-deterministic-agents.pdf` (`1-MqZBgPNVN7_NykxEp4aP5luI7scKJ_8`)
+- `2026-12-31 12:05:09 AM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `Loop Engineering/loop-engineering-ai-agents-design-prompt.pdf` (`14U6T46IgWRb5ArIHkb3D18AkXqvETA7w`)
+- `2026-12-31 12:05:09 AM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `Graph Engineering/graph-engineering-ai-agents-design-topolog.pdf` (`1YAhQvyfZ6bO0SYiIIJnWdoX6QO1aXAy6`)
+- `2026-12-31 12:05:09 AM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `//building-agentic-ai-systems-engineering-deployment-2nd.pdf` (`1Gx95kkyGMiKwG-y2qP1h7_4fD1eyaU7_`)
+- `2026-12-31 12:05:09 AM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `//ai-engineering-bootcamp-build-ship-share.pdf` (`13i9KRvXfGlYaDVqYR5E6BBaacUNaTXRB`)
+- `2026-12-31 12:05:09 AM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `Claude Code/learn-claude-ai-building-9-projects-practical.pdf` (`1x1DdvNibS8HunYqffSAcqjGc5dIZNt5_`)
+- `2026-12-31 12:05:09 AM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `Claude Code/advanced-claude-code-development-software-factories.pdf` (`1RCo4gKyeROWfZ5uFZceBwqTahbUf9XPl`)
+- `2026-12-31 12:05:09 AM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `//agentic-ai-engineering-secure-production-grade.pdf` (`1wy412HJsrZc529JGKWX6ChJLkhHSPxC2`)
+- `2026-12-31 12:05:09 AM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `Claude Code/Building Claude Skills.pdf` (`1JP2LMrJyBajqGe7kDrVYf1UnKn4iUyYR`)
+- `2026-12-31 12:05:09 AM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `Automation/agent-skills-browser-automation-ai-augmented.pdf` (`1DFCIcWnMp77b1u_D2PFPdavhR4zrLNGd`)
+- `2026-12-31 12:05:09 AM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `//[BEST] systems-thinking-agentic-ai-software-architects.pdf` (`1YJWp-6CydCBZnopvrKtCliPLEADvh-zp`)
+- `2026-12-31 12:05:09 AM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `//building-live-voice-agents-deploying-production.pdf` (`1g_-qja7jbeak8aIkkjg1e7z1ZPNN3tbP`)
+- `2026-12-31 12:05:09 AM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `2.GENERATIVE AI/LLM & LLMOps/fine-tuning-ai-customizing-large-language-models.pdf` (`12L2VRFS9zhqeAVCFm7Irx39BKm-hUYKq`)
+- `2026-12-31 12:05:09 AM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `//scaling-search-retrieval-contextual-ai-structures.pdf` (`1DeNzz9YIEkfV1nYz8aai2-mxNwRo6WAZ`)
+- `2026-12-31 12:05:09 AM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `2.GENERATIVE AI/LLM & LLMOps/build-deepseek-model-scratch.pdf` (`1FCK_iEFZl3vjWdepLLfIGOyfD7LqMnNy`)
+- `2026-12-31 12:05:09 AM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `Skills/agent-skills-practical-packaging-expertise.pdf` (`1RtTDpUPsZBnurRglX5VLea4OyC5SHPpH`)
+- `2026-12-31 12:05:09 AM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `//ai-agents-definitive-deployment-production.pdf` (`1boVtZl9h4Fbp2vFlXhHxO7HImuQOR3JN`)
+- `2026-12-31 12:05:09 AM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `Build a/Build a Reasoning Model.pdf` (`1P9f4WoclUz4caWk-UUnonL_r5WXjBWvj`)
+- `2026-12-31 12:05:09 AM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `//Domain-Specific Small Language Models.pdf` (`1I5BWhkIUUyDgTbjyWx43n6MMXYqzKI7a`)
 
-## Full Tracked PDF List (105)
+## Full Tracked PDF List (108)
 
 | Folder | PDF Filename | Size | Drive ID |
 |---|---|---|---|
@@ -27,8 +54,10 @@ _No changes recorded yet since baseline snapshot._
 | `3.AGENTIC AI/.BOOKS/` | `Advances and Challenges in Foundation Agents.pdf` | 12.4 MB | `1eGTkrqD2gv1EyzJF2UkZWeo6Ri8lNHWW` |
 | `3.AGENTIC AI/.BOOKS/` | `agentic-ai-engineering-secure-production-grade.pdf` | 32.2 MB | `1wy412HJsrZc529JGKWX6ChJLkhHSPxC2` |
 | `3.AGENTIC AI/.BOOKS/` | `AI Agents and Applications.pdf` | 11.5 MB | `1aWBguZQpmpt-VLg39z2p89HjrW70OKIK` |
+| `3.AGENTIC AI/.BOOKS/` | `AI Agents in Action.pdf` | 38.2 MB | `1PNvn1gH8S-DF8n4tyVQiXiS76OvxYmoo` |
 | `3.AGENTIC AI/.BOOKS/` | `AI AGENTS IN PRACTICE.pdf` | 10.8 MB | `1hjM01O-TfMKp6owWvrizE1bZc9Psw_Oa` |
 | `3.AGENTIC AI/.BOOKS/` | `ai-agents-definitive-deployment-production.pdf` | 7.5 MB | `1boVtZl9h4Fbp2vFlXhHxO7HImuQOR3JN` |
+| `3.AGENTIC AI/.BOOKS/` | `ai-augmented-domain-driven-design-workflows.pdf` | 15.6 MB | `1PavFUpbQjJ8RlX7Xo5ZsJyC3j9nZLiZe` |
 | `3.AGENTIC AI/.BOOKS/` | `ai-engineering-bootcamp-build-ship-share.pdf` | 3.9 MB | `13i9KRvXfGlYaDVqYR5E6BBaacUNaTXRB` |
 | `3.AGENTIC AI/.BOOKS/` | `Building Agent-Powered Applications.pdf` | 16.8 MB | `1XNnrqKA1-WJMHX230hKoPIcFfpcO3PYn` |
 | `3.AGENTIC AI/.BOOKS/` | `Building Agentic AI Systems.pdf` | 19.7 MB | `1_l2aSe3eZz6MUUZjruSLxQh5zXYl2sOI` |
@@ -106,9 +135,10 @@ _No changes recorded yet since baseline snapshot._
 | `3.AGENTIC AI/.BOOKS/Antonio Gulli` | `[part-1] Agentic Design Patterns.pdf` | 21.9 MB | `1E47whbWE6_SOXVAKQigBLYZejj80WOAK` |
 | `3.AGENTIC AI/.BOOKS/Antonio Gulli` | `[part-2] building-ai-agents-design-patterns-production.pdf` | 8.9 MB | `1xnkvDWabZbCT_zod_7asXPddtJGjAiDg` |
 | `3.AGENTIC AI/.BOOKS/Automation` | `agent-skills-browser-automation-ai-augmented.pdf` | 1.3 MB | `1DFCIcWnMp77b1u_D2PFPdavhR4zrLNGd` |
-| `3.AGENTIC AI/.BOOKS/Build a` | `Build a Large Language Model (From Scratch)-Manning (2024).pdf` | 17.3 MB | `15X6qfL6GoSIst_jM_zFlLFXlJ5fAZRYH` |
-| `3.AGENTIC AI/.BOOKS/Build a` | `Build a Reasoning Model.pdf` | 9.7 MB | `1P9f4WoclUz4caWk-UUnonL_r5WXjBWvj` |
-| `3.AGENTIC AI/.BOOKS/Build a` | `build-ai-agent-scratch-autonomously.pdf` | 29.6 MB | `1txAtIA9M7bYyN2mnan3Bp3NzUYklHTAV` |
+| `3.AGENTIC AI/.BOOKS/Build a` | `Build a DeepSeek Model (From Scratch).pdf` | 23.8 MB | `1oTqdmp0TWz8I_z-ZcIv1A5upVjonTdiM` |
+| `3.AGENTIC AI/.BOOKS/Build a` | `Build a Large Language Model (From Scratch).pdf` | 17.3 MB | `15X6qfL6GoSIst_jM_zFlLFXlJ5fAZRYH` |
+| `3.AGENTIC AI/.BOOKS/Build a` | `Build a Reasoning Model (From Scratch).pdf` | 9.7 MB | `1P9f4WoclUz4caWk-UUnonL_r5WXjBWvj` |
+| `3.AGENTIC AI/.BOOKS/Build a` | `Build an AI Agent (From Scratch).pdf` | 29.6 MB | `1txAtIA9M7bYyN2mnan3Bp3NzUYklHTAV` |
 | `3.AGENTIC AI/.BOOKS/Claude Code` | `advanced-claude-code-development-software-factories.pdf` | 31.9 MB | `1RCo4gKyeROWfZ5uFZceBwqTahbUf9XPl` |
 | `3.AGENTIC AI/.BOOKS/Claude Code` | `Agentic Coding with Claude Code.pdf` | 77.2 MB | `10HiXsVPrKDfgjS6eawZd2-Nq_OKqFuJ0` |
 | `3.AGENTIC AI/.BOOKS/Claude Code` | `Building Claude Skills.pdf` | 17.4 MB | `1JP2LMrJyBajqGe7kDrVYf1UnKn4iUyYR` |
