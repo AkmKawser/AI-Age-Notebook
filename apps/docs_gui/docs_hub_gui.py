@@ -723,6 +723,9 @@ class DocsHubApp:
         frame = tk.Frame(self.notebook, bg=BG_PANEL, padx=8, pady=8)
         self.notebook.add(frame, text=title)
 
+        if key == "writing":
+            self._build_source_builder(frame)
+
         paned = ttk.PanedWindow(frame, orient="horizontal")
         paned.pack(fill="both", expand=True)
 
@@ -761,6 +764,118 @@ class DocsHubApp:
 
         lb.bind("<<ListboxSelect>>", lambda _e, k=key: self._on_doc_select(k))
         return frame
+
+    def _build_source_builder(self, parent: tk.Frame) -> None:
+        """Interactive graphical button-based Source Combination Builder (incl. Model's Own Reasoning)."""
+        card = tk.Frame(parent, bg="#F8FAFC", padx=10, pady=8, highlightbackground="#C7D2FE", highlightthickness=2)
+        card.pack(fill="x", pady=(0, 8))
+
+        # Top row: Title + Mode Badge + One-Click Presets
+        top = tk.Frame(card, bg="#F8FAFC")
+        top.pack(fill="x")
+        tk.Label(top, text="🎛 SOURCE COMBINATION BUILDER", font=("Segoe UI", 9, "bold"), fg=NAVY, bg="#F8FAFC").pack(side="left")
+        self._sb_mode_badge = tk.Label(top, text="", font=("Segoe UI", 8, "bold"), padx=9, pady=2)
+        self._sb_mode_badge.pack(side="left", padx=(8, 12))
+
+        presets = tk.Frame(top, bg="#F8FAFC")
+        presets.pack(side="right")
+        tk.Label(presets, text="Presets:", font=("Segoe UI", 8, "bold"), fg=TEXT_MUTED, bg="#F8FAFC").pack(side="left", padx=(0, 4))
+        for plabel, pkeys in [
+            ("📘 Book Only", ("books",)),
+            ("🎓 Course Only", ("courses",)),
+            ("📚 Book + Course", ("books", "courses")),
+            ("🚀 All + Reasoning", ("books", "courses", "random", "web", "reasoning")),
+        ]:
+            self._btn(presets, plabel, "#475569", lambda ks=pkeys: self._apply_source_preset(ks), px=7, py=2, font_sz=8).pack(side="left", padx=(0, 3))
+
+        # Row 2: 5 Clickable Graphical Toggle Buttons (Mix & Match ANY combo!)
+        btn_row = tk.Frame(card, bg="#F8FAFC")
+        btn_row.pack(fill="x", pady=(6, 5))
+
+        self._sb_defs = [
+            ("books", "📘 PDF Books", "Yellow [Source: ...]", "#1D4ED8", "#DBEAFE"),
+            ("courses", "🎓 Courses", "Yellow [Source: ...]", "#0F766E", "#CCFBF1"),
+            ("random", "📎 Random Files", "Ingestion/Random/", "#B45309", "#FEF3C7"),
+            ("web", "🌐 Web / RFCs / GitHub", "Tier 1 + Tier 2 [1]", "#6D28D9", "#EDE9FE"),
+            ("reasoning", "🧠 Model's Own Reasoning", "Analogies & synthesis", "#BE123C", "#FFE4E6"),
+        ]
+        self._sb_state: dict[str, bool] = {k: True for k, *_ in self._sb_defs}
+        self._sb_btns: dict[str, tk.Button] = {}
+        for idx, (skey, slabel, ssub, _fg, _bg) in enumerate(self._sb_defs):
+            btn_row.columnconfigure(idx, weight=1)
+            b = tk.Button(
+                btn_row,
+                text=f"{slabel}\n{ssub}",
+                font=("Segoe UI", 8, "bold"),
+                relief="solid",
+                bd=1,
+                padx=6,
+                pady=4,
+                cursor="hand2",
+                command=lambda k=skey: self._toggle_source_btn(k),
+            )
+            b.grid(row=0, column=idx, sticky="ew", padx=(0 if idx == 0 else 5, 0))
+            self._sb_btns[skey] = b
+
+        # Row 3: Live Generated Prompt Strip + Copy Button
+        prow = tk.Frame(card, bg="#EEF2FF", padx=8, pady=5, highlightbackground="#C7D2FE", highlightthickness=1)
+        prow.pack(fill="x")
+        self._sb_prompt_var = tk.StringVar(value="")
+        tk.Label(prow, textvariable=self._sb_prompt_var, font=("Consolas", 8), fg=INDIGO_DEEP, bg="#EEF2FF", anchor="w", justify="left").pack(side="left", fill="x", expand=True)
+        self._btn(prow, "📋 Copy Prompt", INDIGO, self._copy_source_prompt, px=9, py=3, font_sz=8).pack(side="right", padx=(8, 0))
+
+        self._render_source_builder()
+
+    def _toggle_source_btn(self, key: str) -> None:
+        self._sb_state[key] = not self._sb_state[key]
+        if not any(self._sb_state.values()):
+            self._sb_state[key] = True  # always keep at least 1 active
+        self._render_source_builder()
+
+    def _apply_source_preset(self, keys: tuple[str, ...]) -> None:
+        for k in self._sb_state:
+            self._sb_state[k] = k in keys
+        self._render_source_builder()
+
+    def _render_source_builder(self) -> None:
+        active = [k for k, v in self._sb_state.items() if v]
+        for skey, slabel, ssub, fg_on, bg_on in self._sb_defs:
+            on = self._sb_state[skey]
+            btn = self._sb_btns[skey]
+            if on:
+                btn.configure(text=f"✓ {slabel}\n{ssub}", bg=bg_on, fg=fg_on, activebackground=bg_on, activeforeground=fg_on)
+            else:
+                btn.configure(text=f"○ {slabel}\n(OFF)", bg="#FFFFFF", fg="#94A3B8", activebackground="#F1F5F9", activeforeground="#64748B")
+
+        names = {
+            "books": "PDF Books",
+            "courses": "Courses",
+            "random": "Ingestion/Random Files",
+            "web": "External Web/RFCs/GitHub (Tier 1+2)",
+            "reasoning": "Model's Own Reasoning",
+        }
+        has_web = self._sb_state["web"]
+        has_reas = self._sb_state["reasoning"]
+        if not has_web and not has_reas:
+            mode_txt, mbg, mfg = "STRICT SOURCE_ONLY (Closed)", "#FEF3C7", "#92400E"
+        elif not has_web and has_reas:
+            mode_txt, mbg, mfg = "USER SOURCES + REASONING", "#DBEAFE", "#1E40AF"
+        elif has_web and has_reas:
+            mode_txt, mbg, mfg = "FULL RESEARCH + REASONING", "#DCFCE7", "#166534"
+        else:
+            mode_txt, mbg, mfg = "FULL RESEARCH (Grounded Only)", "#EDE9FE", "#5B21B6"
+        self._sb_mode_badge.configure(text=mode_txt, bg=mbg, fg=mfg)
+
+        on_list = " + ".join(names[k] for k in active)
+        off_list = [names[k] for k in self._sb_state if not self._sb_state[k]]
+        block_clause = f" Do NOT use: {', '.join(off_list)}." if off_list else ""
+        self._sb_prompt_var.set(f'Prompt: "Write this note using ONLY: {on_list}.{block_clause}"')
+
+    def _copy_source_prompt(self) -> None:
+        raw = self._sb_prompt_var.get().removeprefix('Prompt: "').removesuffix('"')
+        self.root.clipboard_clear()
+        self.root.clipboard_append(raw)
+        self.status_var.set(f"✓ Copied Source Combination prompt: {raw}")
 
     def _make_rules_tab(self) -> tk.Frame:
         frame = tk.Frame(self.notebook, bg=BG_PANEL, padx=8, pady=8)
