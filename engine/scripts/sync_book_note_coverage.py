@@ -222,7 +222,7 @@ def run_coverage(xlsx_path: str) -> dict:
         return []
 
     missing_summary: list[dict] = []
-    specialized_keywords = ("skills", "claude code", "voice", "browser automation", "rag & retrieval")
+    specialized_keywords = ("skills", "claude code", "voice", "browser automation", "rag & retrieval", "domain-driven")
     for item in recent:
         title = item.get("title", "")
         folder = item.get("folder", "")
