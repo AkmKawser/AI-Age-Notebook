@@ -107,7 +107,7 @@ Guides about the project.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `agentic-ai-techniques.md` | Agentic AI Techniques Playbook (`AI Tricks · 19 / 20 Cards`) | Project documentation |
+| `agentic-ai-techniques.md` | Agentic AI Techniques Playbook (`AI Tricks · 20 / 20 COMPLETE`) | Project documentation |
 | `content-writing-manual.md` | Content Writing Manual — Step-by-Step Master Playbook | Project documentation |
 | `courses-and-books.md` | Courses and books: how they are read | Project documentation |
 | `descriptions.json` | The words the documentation watcher uses for files | Edit to improve a file's description |
