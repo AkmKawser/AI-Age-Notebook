@@ -190,3 +190,14 @@ Output:
 - [ ] Looks sharp and fully legible in both Light and Dark themes.
 - [ ] Contains no `<script>`, no `<foreignObject>`, and no external links.
 - [ ] Displays correctly when embedded via Markdown image syntax on GitHub and GitBook.
+
+---
+
+## `draw.io` (`app.diagrams.net`) / IEEE CS Systems Schematic Standard (Rule 171)
+
+All technical and systems architecture diagrams MUST use our **draw.io / IEEE-style CS schematic** style — **never** rounded pastel postcard/infographic card grids.
+
+- **Gold-Standard Reference Script:** [`engine/scripts/architecture_diagrams/agentic_20_architecture.py`](../engine/scripts/architecture_diagrams/agentic_20_architecture.py)
+- **Gold-Standard Rendered Sample:** [`architecture/architecture image/agentic_20_architecture.png`](architecture%20image/agentic_20_architecture.png) (`3840×2280 px`)
+- **Key Elements:** White drafting grid · dark top spec strip (`FIG X.Y | TITLE | REV`) · lower-right legend/title block · sharp `2px` rectilinear nodes with thin left status stripe · UML diamonds, fork/join bars & cylinder datastores · dashed trust/zone boundaries · orthogonal Manhattan-routed sync/async/fail arrows.
+
