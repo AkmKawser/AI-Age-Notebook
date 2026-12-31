@@ -1,4 +1,4 @@
-﻿# Live Google Drive PDF Library Watcher runner (multi-account via bare PowerShell gdrive CLI).
+# Live Google Drive PDF Library Watcher runner (multi-account via bare PowerShell gdrive CLI).
 # Reads watched folder IDs + per-folder accounts from engine/state/pdf_library_watch_config.json,
 # scans PDFs only, logs every run to engine/state/pdf_library_watch.log (12h AM/PM),
 # and feeds the result into engine/scripts/watch_pdf_library.py --import-json.

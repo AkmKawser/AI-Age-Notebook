@@ -13,13 +13,30 @@
 
 ![Agentic System Architecture](architecture/architecture%20image/agentic_20_architecture.png)
 
-> Full technique reference & proactive suggestion triggers: [`documentation/agentic-ai-techniques.md`](documentation/agentic-ai-techniques.md)
+| # | Technique | Status | Short Description |
+|---:|---|---|---|
+| **01** | **Context Engineering** | **● Active** | Choosing what the model sees each turn (goal, rules, relevant files, trimmed history) so quality stays high. |
+| **02** | **Rules Files (`CLAUDE.md`, `AGENTS.md`)** | **● Active** | Short project rulebooks read at startup so the agent always follows exact commands and standards. |
+| **03** | **Spec-First Prompting** | **◐ Partial** | Writing the goal, scope, out-of-scope, and testable acceptance checks *before* asking for code. |
+| **04** | **Plan Mode Before Code** | **● Active** | Having the agent read code, propose a clear plan, and wait for approval before editing files. |
+| **05** | **Subagents for Parallel Work** | **● Active** | Splitting independent subtasks across separate agent runs and merging only short summaries back. |
+| **06** | **Overnight Agent Loops** | **○ Not Used** | Multi-round builds driven by `roadmap.md` + `progress.md` files with a hard stop condition. |
+| **07** | **Prompt Caching** | **◐ Partial** | Putting stable instructions/docs first so repeated calls reuse the cached prefix instead of reprocessing it. |
+| **08** | **Structured Outputs (JSON Schema)** | **◐ Partial** | Forcing strict typed JSON (with enums and code validation) whenever code reads the model output. |
+| **09** | **Model Routing** | **◐ Partial** | Sending simple tasks to cheap/fast models and hard reasoning/code tasks to stronger models. |
+| **10** | **MCP Servers** | **● Active** | Standard protocol connecting agents to external tools/data (GitHub, Drive, Sheets, Docs, browser). |
+| **11** | **Agent Skills (`SKILL.md`)** | **● Active** | Reusable, single-workflow instruction folders loaded on demand only when a task matches. |
+| **12** | **Evals Before Shipping** | **◐ Partial** | Fixed regression test set of real past failures re-run before every prompt, model, or tool change. |
+| **13** | **LLM-as-Judge** | **● Active** | Using a rubric-guided model (with pass/fail examples and reasoning first) to score open-ended outputs. |
+| **14** | **Tracing & Observability** | **◐ Partial** | Logging prompts, tool inputs/outputs, durations, and trace IDs to pinpoint slow or failing steps. |
+| **15** | **Guardrails Against Prompt Injection** | **◐ Partial** | Treating untrusted text as data (not instructions), limiting tool permissions, and gating risky actions. |
+| **16** | **Human-in-the-Loop Approvals** | **● Active** | Pausing before high-impact or irreversible steps (deletes, deploys, payments, sends) for human approval. |
+| **17** | **Git Worktrees for Agents** | **○ Not Used** | Separate working folders/branches of the same repo so parallel agents never overwrite each other. |
+| **18** | **Token Cost Per Task** | **○ Not Used** | Measuring total spend across *all* calls, retries, and tool steps per successful task (not price per token). |
+| **19** | **Fallbacks & Retries** | **● Active** | Capped backoff retries for timeouts/rate limits, falling back to a backup model only after retry limit. |
+| **20** | **Local Models for Private Data** | **○ Not Used** | Running open-weight models locally (e.g., Ollama) so sensitive files never leave your machine. |
 
-| Status | Count | Techniques Included |
-|---|---|---|
-| **● Active** | **9** | `#01` Context Engineering · `#02` Rules Files · `#04` Plan Mode · `#05` Subagents · `#10` MCP Servers · `#11` Agent Skills · `#13` LLM-as-Judge · `#16` HITL Approvals · `#19` Fallbacks & Retries |
-| **◐ Partial** | **7** | `#03` Spec-First · `#07` Prompt Caching · `#08` Structured Outputs · `#09` Model Routing · `#12` Evals Before Shipping · `#14` Tracing & Observability · `#15` Prompt-Injection Guardrails |
-| **○ Not Used Yet** | **4** | `#06` Overnight Agent Loops · `#17` Git Worktrees · `#18` Token Cost Per Task · `#20` Local Models (Private Data) |
+> Summary: **● Active (9)** · **◐ Partial (7)** · **○ Not Used Yet (4)** — Full playbook & proactive triggers: [`documentation/agentic-ai-techniques.md`](documentation/agentic-ai-techniques.md)
 
 ---
 
