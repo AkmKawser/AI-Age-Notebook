@@ -22,16 +22,16 @@
   "recent_added_books": [
     {
       "id": "1PavFUpbQjJ8RlX7Xo5ZsJyC3j9nZLiZe",
-      "title": "ai augmented domain driven design workflows",
-      "author": "—",
+      "title": "AI-Augmented Domain-Driven Design",
+      "author": "Alberto Acerbis & Alessandro Colla",
       "folder": "/",
       "filename": "ai-augmented-domain-driven-design-workflows.pdf",
       "createdTime": "2026-10-09T06:41:31.860Z",
       "drive_added_at": "2026-10-09 12:41:31 PM",
       "synced_at": "2026-12-31 07:16:08 PM",
       "added_at": "2026-12-31 07:16:08 PM",
-      "in_sheet": false,
-      "category": "Agentic AI",
+      "in_sheet": true,
+      "category": "Agentic AI / Domain-Driven Design",
       "top_category": "Agentic AI",
       "related_written_notes": [
         "0.1",
@@ -532,15 +532,15 @@
     },
     {
       "id": "1PNvn1gH8S-DF8n4tyVQiXiS76OvxYmoo",
-      "title": "AI Agents in Action",
-      "author": "—",
+      "title": "AI Agents in Action, Second Edition",
+      "author": "Micheal Lanham",
       "folder": "/",
       "filename": "AI Agents in Action.pdf",
       "createdTime": "2026-12-31T05:19:23.008Z",
       "drive_added_at": "2026-12-31 11:19:23 AM",
       "synced_at": "2026-12-31 07:16:08 PM",
       "added_at": "2026-12-31 07:16:08 PM",
-      "in_sheet": false,
+      "in_sheet": true,
       "category": "Agentic AI",
       "top_category": "Agentic AI",
       "related_written_notes": [
@@ -560,14 +560,14 @@
     {
       "id": "1oTqdmp0TWz8I_z-ZcIv1A5upVjonTdiM",
       "title": "Build a DeepSeek Model (From Scratch)",
-      "author": "—",
+      "author": "Raj Abhijit Dandekar, Rajat Dandekar, Naman Dwivedi & Sreedath Panat",
       "folder": "Build a",
       "filename": "Build a DeepSeek Model (From Scratch).pdf",
       "createdTime": "2026-12-31T12:13:58.953Z",
       "drive_added_at": "2026-12-31 06:13:58 PM",
       "synced_at": "2026-12-31 07:16:08 PM",
       "added_at": "2026-12-31 07:16:08 PM",
-      "in_sheet": false,
+      "in_sheet": true,
       "category": "Generative AI / LLMs & LLMOps",
       "top_category": "Generative AI",
       "related_written_notes": [],
@@ -2099,5 +2099,6 @@
       "0.1",
       "0.2"
     ]
-  }
+  },
+  "html_coverage_updated_at": "2026-12-31 07:22:11 PM"
 }
