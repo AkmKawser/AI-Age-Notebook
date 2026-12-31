@@ -93,7 +93,7 @@ def arrow_label(x: int, y: int, text: str, anchor: str = "middle") -> str:
 
 
 def build_svg() -> str:
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="726" viewBox="0 0 1280 726">
   <defs>
     <marker id="arr" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 0 1 L 7.5 4 L 0 7 z" fill="{BUS}"/>
@@ -109,14 +109,10 @@ def build_svg() -> str:
     </pattern>
   </defs>
 
-  <!-- Drafting Sheet Background + Fine Engineering Grid -->
-  <rect x="0" y="0" width="1280" height="760" fill="#FFFFFF"/>
-  <rect x="16" y="16" width="1248" height="728" fill="url(#grid)" stroke="#0F172A" stroke-width="1.4"/>
-
-  <!-- Top Header Strip (Compact Technical Spec Bar) -->
-  <rect x="16" y="16" width="1248" height="36" fill="#0F172A"/>
-  <text x="32" y="39" font-family="Consolas, monospace" font-size="13.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.5">FIG 1.0  |  AGENTIC AI SYSTEM ARCHITECTURE — 20-TECHNIQUE CONTROL, DATA &amp; TELEMETRY GRAPH</text>
-  <text x="1248" y="39" text-anchor="end" font-family="Consolas, monospace" font-size="10" fill="#CBD5E1">REV 2.0  ·  2026-12-31</text>
+  <!-- Drafting Sheet Background + Fine Engineering Grid (no embedded title) -->
+  <rect x="0" y="0" width="1280" height="726" fill="#FFFFFF"/>
+  <g transform="translate(0,-34)">
+  <rect x="16" y="50" width="1248" height="694" fill="url(#grid)" stroke="#0F172A" stroke-width="1.4"/>
 
   <!-- ══ ZONE 1: CONTROL & CONTEXT PLANE (TOP) ══ -->
   {zone(34, 72, 1212, 108, "CONTROL &amp; CONTEXT PLANE  (PRE-INVOCATION ASSEMBLY)")}
@@ -272,7 +268,8 @@ def build_svg() -> str:
   <text x="1070" y="688" font-family="Consolas, monospace" font-size="8.2" fill="{SUB}">async / planned</text>
   <line x1="1156" y1="685" x2="1182" y2="685" stroke="#991B1B" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arr-r)"/>
   <text x="1188" y="688" font-family="Consolas, monospace" font-size="8.2" fill="#991B1B">fail/trust</text>
-  <text x="932" y="715" font-family="Consolas, monospace" font-size="7.8" fill="{SUB}">AI-Age-Notebook · SVG 3840×2280 · agentic-ai-techniques.md</text>
+  <text x="932" y="715" font-family="Consolas, monospace" font-size="7.8" fill="{SUB}">AI-Age-Notebook · SVG 3840×2178 · agentic-ai-techniques.md</text>
+  </g>
 </svg>"""
 
 
@@ -282,7 +279,7 @@ def main() -> None:
     html = f"<!doctype html><html><body style='margin:0;padding:0;background:#FFFFFF'>{svg}</body></html>"
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        page = browser.new_page(viewport={"width": 1280, "height": 760}, device_scale_factor=3)
+        page = browser.new_page(viewport={"width": 1280, "height": 726}, device_scale_factor=3)
         page.set_content(html, wait_until="load")
         page.screenshot(path=str(OUT_PNG), full_page=False)
         browser.close()

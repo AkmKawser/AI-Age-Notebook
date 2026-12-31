@@ -9,9 +9,9 @@
 
 ---
 
-## Agentic AI 20-Technique System Architecture
+## Agentic System Architecture
 
-![AI-Age-Notebook — 20-Technique Agentic AI System Architecture](architecture/architecture%20image/agentic_20_architecture.png)
+![Agentic System Architecture](architecture/architecture%20image/agentic_20_architecture.png)
 
 > Full technique reference & proactive suggestion triggers: [`documentation/agentic-ai-techniques.md`](documentation/agentic-ai-techniques.md)
 
