@@ -26,3 +26,5 @@
 {"ts": "2026-12-31 07:16:08 PM", "event": "MODIFIED", "id": "1P9f4WoclUz4caWk-UUnonL_r5WXjBWvj", "name": "Build a Reasoning Model (From Scratch).pdf", "old_size": "10136024", "new_size": "10136024", "root": "3.AGENTIC AI/.BOOKS"}
 {"ts": "2026-12-31 07:16:08 PM", "event": "RENAMED", "id": "1txAtIA9M7bYyN2mnan3Bp3NzUYklHTAV", "old_name": "build-ai-agent-scratch-autonomously.pdf", "new_name": "Build an AI Agent (From Scratch).pdf", "rel_dir": "Build a", "root": "3.AGENTIC AI/.BOOKS"}
 {"ts": "2026-12-31 07:16:08 PM", "event": "MODIFIED", "id": "1txAtIA9M7bYyN2mnan3Bp3NzUYklHTAV", "name": "Build an AI Agent (From Scratch).pdf", "old_size": "31023721", "new_size": "31023721", "root": "3.AGENTIC AI/.BOOKS"}
+{"ts": "2026-12-31 11:26:49 PM", "event": "ADDED", "id": "1N8pLhin-qsMWgckx0x6eW942yhYSHClF", "name": "Building Agentic AI Systems.....pdf", "rel_dir": "", "root": "3.AGENTIC AI/.BOOKS"}
+{"ts": "2026-12-31 11:26:49 PM", "event": "ADDED", "id": "1QYODXKD9Jt6osO8RyVJLdZrP7zEA0y6X", "name": "agentic-graphrag-integrating-graphs-enterprise-ai.pdf", "rel_dir": "2.GENERATIVE AI/RAG", "root": "3.AGENTIC AI/.BOOKS"}

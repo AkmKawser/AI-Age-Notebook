@@ -1,1 +1,5 @@
 ﻿[2026-12-31 11:26:20 PM] Scanning 3.AGENTIC AI/.BOOKS (1brht1l8556Jv_SF8DSpRc1Ij3qE-InZO) [kawserrabbi3@gmail.com | PDF only]...
+[2026-12-31 11:26:49 PM] Scan complete: 110 PDFs tracked (prev 108, +2 new, -0 deleted) -> C:\Users\USER\Documents\.MYGITHUB\AI-Age-Notebook\engine\state\pdf_library_status.md
+   {'ts': '2026-12-31 11:26:49 PM', 'event': 'ADDED', 'id': '1N8pLhin-qsMWgckx0x6eW942yhYSHClF', 'name': 'Building Agentic AI Systems.....pdf', 'rel_dir': '', 'root': '3.AGENTIC AI/.BOOKS'}
+   {'ts': '2026-12-31 11:26:49 PM', 'event': 'ADDED', 'id': '1QYODXKD9Jt6osO8RyVJLdZrP7zEA0y6X', 'name': 'agentic-graphrag-integrating-graphs-enterprise-ai.pdf', 'rel_dir': '2.GENERATIVE AI/RAG', 'root': '3.AGENTIC AI/.BOOKS'}
+[2026-12-31 11:26:49 PM] [OK] Live scan finished in 29s (110 PDFs).

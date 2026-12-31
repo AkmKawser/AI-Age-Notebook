@@ -1,8 +1,8 @@
 # PDF Book Library Watch Status
 
-- **Last scan:** `2026-12-31 07:16:08 PM`
-- **Total tracked PDFs:** **108**
-- **Changes this scan:** Added `3` · Renamed `3` · Moved `0` · Modified `3` · Deleted `0`
+- **Last scan:** `2026-12-31 11:26:49 PM`
+- **Total tracked PDFs:** **110**
+- **Changes this scan:** Added `2` · Renamed `0` · Moved `0` · Modified `0` · Deleted `0`
 
 ## Watched Folders
 
@@ -12,6 +12,8 @@
 
 ## Recent Events (Last 30)
 
+- `2026-12-31 11:26:49 PM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `2.GENERATIVE AI/RAG/agentic-graphrag-integrating-graphs-enterprise-ai.pdf` (`1QYODXKD9Jt6osO8RyVJLdZrP7zEA0y6X`)
+- `2026-12-31 11:26:49 PM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `//Building Agentic AI Systems.....pdf` (`1N8pLhin-qsMWgckx0x6eW942yhYSHClF`)
 - `2026-12-31 07:16:08 PM` **MODIFIED** (`3.AGENTIC AI/.BOOKS`): `//Build an AI Agent (From Scratch).pdf` (`1txAtIA9M7bYyN2mnan3Bp3NzUYklHTAV`)
 - `2026-12-31 07:16:08 PM` **RENAMED** (`3.AGENTIC AI/.BOOKS`): `build-ai-agent-scratch-autonomously.pdf` → `Build an AI Agent (From Scratch).pdf`
 - `2026-12-31 07:16:08 PM` **MODIFIED** (`3.AGENTIC AI/.BOOKS`): `//Build a Reasoning Model (From Scratch).pdf` (`1P9f4WoclUz4caWk-UUnonL_r5WXjBWvj`)
@@ -41,7 +43,7 @@
 - `2026-12-31 12:05:09 AM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `Build a/Build a Reasoning Model.pdf` (`1P9f4WoclUz4caWk-UUnonL_r5WXjBWvj`)
 - `2026-12-31 12:05:09 AM` **ADDED** (`3.AGENTIC AI/.BOOKS`): `//Domain-Specific Small Language Models.pdf` (`1I5BWhkIUUyDgTbjyWx43n6MMXYqzKI7a`)
 
-## Full Tracked PDF List (108)
+## Full Tracked PDF List (110)
 
 | Folder | PDF Filename | Size | Drive ID |
 |---|---|---|---|
@@ -60,6 +62,7 @@
 | `3.AGENTIC AI/.BOOKS/` | `ai-augmented-domain-driven-design-workflows.pdf` | 15.6 MB | `1PavFUpbQjJ8RlX7Xo5ZsJyC3j9nZLiZe` |
 | `3.AGENTIC AI/.BOOKS/` | `ai-engineering-bootcamp-build-ship-share.pdf` | 3.9 MB | `13i9KRvXfGlYaDVqYR5E6BBaacUNaTXRB` |
 | `3.AGENTIC AI/.BOOKS/` | `Building Agent-Powered Applications.pdf` | 16.8 MB | `1XNnrqKA1-WJMHX230hKoPIcFfpcO3PYn` |
+| `3.AGENTIC AI/.BOOKS/` | `Building Agentic AI Systems.....pdf` | 15.7 MB | `1N8pLhin-qsMWgckx0x6eW942yhYSHClF` |
 | `3.AGENTIC AI/.BOOKS/` | `Building Agentic AI Systems.pdf` | 19.7 MB | `1_l2aSe3eZz6MUUZjruSLxQh5zXYl2sOI` |
 | `3.AGENTIC AI/.BOOKS/` | `Building AI Agents with LLMs, RAG, and Knowledge Graphs.pdf` | 46.4 MB | `168Dy8vWweA_N_Ug0gqtCphp4391ZmrfB` |
 | `3.AGENTIC AI/.BOOKS/` | `building-agentic-ai-systems-engineering-deployment-2nd.pdf` | 12.4 MB | `1Gx95kkyGMiKwG-y2qP1h7_4fD1eyaU7_` |
@@ -119,6 +122,7 @@
 | `3.AGENTIC AI/.BOOKS/2.GENERATIVE AI/OpenAI` | `Henry Habib - OpenAI API Cookbook_ Build intelligent applications including chatbots, virtual assistants, and content generators-Packt Publishing (2024).pdf` | 18.5 MB | `11nArnZ6xW1qf8o1-rfrUETLdxyZaHZTo` |
 | `3.AGENTIC AI/.BOOKS/2.GENERATIVE AI/RAG` | `[BEST] Rag from first principles.pdf` | 18.0 MB | `1c-qXHuusatFZKdoqWCqtPy1f54Z9vSve` |
 | `3.AGENTIC AI/.BOOKS/2.GENERATIVE AI/RAG` | `advanced-retrieval-augmented-generation-bridging.pdf` | 6.4 MB | `1mo6jFwLHGk6qVRmt9OJnz2EvqtH5GB4z` |
+| `3.AGENTIC AI/.BOOKS/2.GENERATIVE AI/RAG` | `agentic-graphrag-integrating-graphs-enterprise-ai.pdf` | 13.1 MB | `1QYODXKD9Jt6osO8RyVJLdZrP7zEA0y6X` |
 | `3.AGENTIC AI/.BOOKS/2.GENERATIVE AI/RAG` | `Denis Rothman - RAG-Driven Generative AI(2024).pdf` | 20.4 MB | `1umJrzJ6n1zzNmNcxFOxu_9zfkRpGvC2t` |
 | `3.AGENTIC AI/.BOOKS/2.GENERATIVE AI/RAG` | `rag-driven-generative-ai-2nd.pdf` | 12.5 MB | `15aoQl-5QN1jfeJLbcHqXkhoxL8rTmMsU` |
 | `3.AGENTIC AI/.BOOKS/2.GENERATIVE AI/RAG` | `rag-python-cookbook-preprocessing-llm-agents.pdf` | 17.4 MB | `17k1vEbGZ1rpqDYwoJagr4MzSFl4E1TSt` |

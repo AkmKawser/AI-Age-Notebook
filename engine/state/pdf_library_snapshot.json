@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-31 07:16:08 PM",
-  "prev_count": 105,
-  "count": 108,
+  "updated_at": "2026-12-31 11:26:49 PM",
+  "prev_count": 108,
+  "count": 110,
   "last_scan_diff": {
-    "ADDED": 3,
-    "RENAMED": 3,
+    "ADDED": 2,
+    "RENAMED": 0,
     "MOVED": 0,
-    "MODIFIED": 3,
+    "MODIFIED": 0,
     "DELETED": 0
   },
   "last_change_summary": {
-    "at": "2026-12-31 07:16:08 PM",
-    "prev_count": 105,
-    "new_count": 108,
-    "added": 3,
+    "at": "2026-12-31 11:26:49 PM",
+    "prev_count": 108,
+    "new_count": 110,
+    "added": 2,
     "deleted": 0,
-    "renamed": 3,
+    "renamed": 0,
     "moved": 0,
-    "modified": 3
+    "modified": 0
   },
   "recent_added_books": [
     {
@@ -498,6 +498,18 @@
       "html_sync_status": "— Planned Only"
     },
     {
+      "id": "1QYODXKD9Jt6osO8RyVJLdZrP7zEA0y6X",
+      "title": "agentic graphrag integrating graphs enterprise ai",
+      "author": "—",
+      "folder": "2.GENERATIVE AI/RAG",
+      "filename": "agentic-graphrag-integrating-graphs-enterprise-ai.pdf",
+      "createdTime": "2026-12-30T02:32:52.000Z",
+      "drive_added_at": "2026-12-30 08:32:52 AM",
+      "synced_at": "2026-12-31 11:26:49 PM",
+      "added_at": "2026-12-31 11:26:49 PM",
+      "in_sheet": false
+    },
+    {
       "id": "1boVtZl9h4Fbp2vFlXhHxO7HImuQOR3JN",
       "title": "AI Agents: The Definitive Guide",
       "author": "Nicole Koenigstein",
@@ -577,6 +589,18 @@
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
       "html_sync_status": "— Planned Only"
+    },
+    {
+      "id": "1N8pLhin-qsMWgckx0x6eW942yhYSHClF",
+      "title": "Building Agentic AI Systems....",
+      "author": "—",
+      "folder": "/",
+      "filename": "Building Agentic AI Systems.....pdf",
+      "createdTime": "2026-12-31T17:04:43.821Z",
+      "drive_added_at": "2026-12-31 11:04:43 PM",
+      "synced_at": "2026-12-31 11:26:49 PM",
+      "added_at": "2026-12-31 11:26:49 PM",
+      "in_sheet": false
     }
   ],
   "books": {
@@ -1210,6 +1234,20 @@
       "createdTime": "",
       "modifiedTime": "2026-07-29T05:26:44.000Z"
     },
+    "1QYODXKD9Jt6osO8RyVJLdZrP7zEA0y6X": {
+      "id": "1QYODXKD9Jt6osO8RyVJLdZrP7zEA0y6X",
+      "name": "agentic-graphrag-integrating-graphs-enterprise-ai.pdf",
+      "title": "agentic graphrag integrating graphs enterprise ai",
+      "author": "—",
+      "rel_dir": "2.GENERATIVE AI/RAG",
+      "root_id": "1brht1l8556Jv_SF8DSpRc1Ij3qE-InZO",
+      "root_label": "3.AGENTIC AI/.BOOKS",
+      "account": "kawserrabbi3@gmail.com",
+      "subject": "Artificial Intelligence",
+      "size": "13752908",
+      "createdTime": "",
+      "modifiedTime": "2026-12-30T02:32:52.000Z"
+    },
     "1umJrzJ6n1zzNmNcxFOxu_9zfkRpGvC2t": {
       "id": "1umJrzJ6n1zzNmNcxFOxu_9zfkRpGvC2t",
       "name": "Denis Rothman - RAG-Driven Generative AI(2024).pdf",
@@ -1728,6 +1766,20 @@
       "createdTime": "",
       "modifiedTime": "2026-08-05T15:38:43.790Z"
     },
+    "1N8pLhin-qsMWgckx0x6eW942yhYSHClF": {
+      "id": "1N8pLhin-qsMWgckx0x6eW942yhYSHClF",
+      "name": "Building Agentic AI Systems.....pdf",
+      "title": "Building Agentic AI Systems....",
+      "author": "—",
+      "rel_dir": "",
+      "root_id": "1brht1l8556Jv_SF8DSpRc1Ij3qE-InZO",
+      "root_label": "3.AGENTIC AI/.BOOKS",
+      "account": "kawserrabbi3@gmail.com",
+      "subject": "Artificial Intelligence",
+      "size": "16473877",
+      "createdTime": "",
+      "modifiedTime": "2026-12-31T17:04:43.821Z"
+    },
     "1_l2aSe3eZz6MUUZjruSLxQh5zXYl2sOI": {
       "id": "1_l2aSe3eZz6MUUZjruSLxQh5zXYl2sOI",
       "name": "Building Agentic AI Systems.pdf",
@@ -2092,13 +2144,5 @@
       "createdTime": "2026-12-29T01:18:25.127Z",
       "modifiedTime": "2026-12-28T15:22:51.613Z"
     }
-  },
-  "coverage_updated_at": "2026-12-31 07:28:33 PM",
-  "written_notes_by_category": {
-    "Agentic AI": [
-      "0.1",
-      "0.2"
-    ]
-  },
-  "html_coverage_updated_at": "2026-12-31 07:22:11 PM"
+  }
 }
