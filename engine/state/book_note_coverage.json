@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 07:22:11 PM",
+  "updated_at": "2026-12-31 07:28:33 PM",
   "written_notes_by_category": {
     "Agentic AI": [
       "0.1",
@@ -7,27 +7,8 @@
     ]
   },
   "recent_checked": 22,
-  "missing_count": 2,
+  "missing_count": 0,
   "html_missing_count": 0,
-  "missing_books": [
-    {
-      "title": "ai augmented domain driven design workflows",
-      "author": "—",
-      "category": "Agentic AI",
-      "missing_notes": [
-        "0.1",
-        "0.2"
-      ]
-    },
-    {
-      "title": "AI Agents in Action",
-      "author": "—",
-      "category": "Agentic AI",
-      "missing_notes": [
-        "0.1",
-        "0.2"
-      ]
-    }
-  ],
+  "missing_books": [],
   "html_missing_books": []
 }

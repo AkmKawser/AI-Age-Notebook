@@ -632,3 +632,4 @@ engine/scripts/run_html_deck_sync.ps1,Shared,new,,77,No description yet.
 engine/scripts/watch_html_deck_sync.py,Watchers,new,,240,"Track Google Doc <-> Interactive HTML Deck parity, Drive sync, and Rule 159.4 top previews."
 engine/scripts/backup_watcher_to_drive.ps1,Shared,new,,95,No description yet.
 engine/scripts/architecture_diagrams/agentic_20_architecture.py,Shared,new,,186,Render the pure-SVG 4K Agentic AI 20-Technique Layered Architecture Diagram.
+engine/scripts/architecture_diagrams/multi_agent_pipeline_schematic.py,Shared,new,,238,Render the 6-Agent Multi-Agent Pipeline as a Rule 171 draw.io / IEEE CS Systems Schematic.
