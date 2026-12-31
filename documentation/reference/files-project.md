@@ -43,7 +43,7 @@ Project-wide files.
 | `Docs_Hub.vbs` | File: Docs Hub | Kept with this topic |
 | `docs_app.ico` | File: Docs app | Kept with this topic |
 | `docs_app.png` | Picture: Docs app | Figure used by the notes in this area |
-| `docs_hub_gui.py` | AI-Age-Notebook · Architecture & Rules Hub — Live-reading Python Tkinter Desktop App. | Run or imported by the note tools |
+| `docs_hub_gui.py` | AI-Age Notebook Content Writing Manual — Live-reading Python Tkinter Desktop App. | Run or imported by the note tools |
 | `make_docs_icon.py` | Generate crisp multi-resolution Windows app icon for AI-Age-Notebook Architecture & Rules Hub. | Run or imported by the note tools |
 
 ## `apps/docs_gui/__pycache__/`
