@@ -1,23 +1,23 @@
 ﻿{
     "SBE":  {
-                "top_has_preview":  true,
-                "doc_modified":  "2026-12-30T01:58:14.400Z",
-                "top_has_link":  true,
-                "drive_size":  180722,
-                "drive_modified":  "2026-12-30T02:22:37.478Z"
+                "top_has_preview":  false,
+                "doc_modified":  "",
+                "top_has_link":  false,
+                "drive_size":  0,
+                "drive_modified":  ""
             },
     "AI 0.2":  {
-                   "top_has_preview":  true,
-                   "doc_modified":  "2026-12-31T13:27:36.182Z",
-                   "top_has_link":  true,
-                   "drive_size":  95293,
-                   "drive_modified":  "2026-12-31T13:28:28.757Z"
+                   "top_has_preview":  false,
+                   "doc_modified":  "",
+                   "top_has_link":  false,
+                   "drive_size":  0,
+                   "drive_modified":  ""
                },
     "AI 0.1":  {
-                   "top_has_preview":  true,
-                   "doc_modified":  "2026-12-31T13:27:30.531Z",
-                   "top_has_link":  true,
-                   "drive_size":  109315,
-                   "drive_modified":  "2026-12-31T13:28:26.095Z"
+                   "top_has_preview":  false,
+                   "doc_modified":  "",
+                   "top_has_link":  false,
+                   "drive_size":  0,
+                   "drive_modified":  ""
                }
 }

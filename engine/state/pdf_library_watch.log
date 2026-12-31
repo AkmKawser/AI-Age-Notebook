@@ -5,3 +5,4 @@
 [2026-12-31 11:26:49 PM] [OK] Live scan finished in 29s (110 PDFs).
 [2026-12-31 11:26:52 PM] BOOK_NOTE_COVERAGE: checked=24 | written_cats={'Agentic AI': ['0.1', '0.2']} | missing_note=0 | missing_html=0
 [2026-12-31 11:37:55 PM] [ERROR] 'gdrive' CLI not found on PATH - live scan requires Antigravity/plugin environment.
+[2026-12-31 11:38:32 PM] [ERROR] 'gdrive' CLI not found on PATH - live scan requires Antigravity/plugin environment.

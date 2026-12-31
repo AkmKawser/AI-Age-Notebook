@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-31 07:28:45 PM",
+  "updated_at": "2026-12-31 11:38:41 PM",
   "account": "kawserreading@gmail.com",
   "total_pairs": 3,
-  "synced_count": 3,
+  "synced_count": 0,
   "outdated_count": 0,
   "drive_drift_count": 0,
-  "preview_missing_count": 0,
+  "preview_missing_count": 3,
   "pairs": [
     {
       "code": "SBE",
@@ -23,14 +23,14 @@
       "doc_modified": "2026-12-30 07:58:14 AM",
       "drive_modified_iso": "2026-12-30T02:22:37.478Z",
       "drive_modified": "2026-12-30 08:22:37 AM",
-      "drive_size": 180722,
+      "drive_size": 0,
       "has_live": true,
-      "top_has_link": true,
-      "top_has_preview": true,
-      "top_preview": "✓ Link + Preview",
+      "top_has_link": false,
+      "top_has_preview": false,
+      "top_preview": "⚠ Missing Link + Preview",
       "drive_sync": "✓ Synced",
       "parity_status": "✓ Synced",
-      "solver": "✓ Done"
+      "solver": "🤖 Needs AI"
     },
     {
       "code": "AI 0.1",
@@ -48,14 +48,14 @@
       "doc_modified": "2026-12-31 07:27:30 PM",
       "drive_modified_iso": "2026-12-31T13:28:26.095Z",
       "drive_modified": "2026-12-31 07:28:26 PM",
-      "drive_size": 109315,
+      "drive_size": 0,
       "has_live": true,
-      "top_has_link": true,
-      "top_has_preview": true,
-      "top_preview": "✓ Link + Preview",
+      "top_has_link": false,
+      "top_has_preview": false,
+      "top_preview": "⚠ Missing Link + Preview",
       "drive_sync": "✓ Synced",
       "parity_status": "✓ Synced",
-      "solver": "✓ Done"
+      "solver": "🤖 Needs AI"
     },
     {
       "code": "AI 0.2",
@@ -73,14 +73,14 @@
       "doc_modified": "2026-12-31 07:27:36 PM",
       "drive_modified_iso": "2026-12-31T13:28:28.757Z",
       "drive_modified": "2026-12-31 07:28:28 PM",
-      "drive_size": 95293,
+      "drive_size": 0,
       "has_live": true,
-      "top_has_link": true,
-      "top_has_preview": true,
-      "top_preview": "✓ Link + Preview",
+      "top_has_link": false,
+      "top_has_preview": false,
+      "top_preview": "⚠ Missing Link + Preview",
       "drive_sync": "✓ Synced",
       "parity_status": "✓ Synced",
-      "solver": "✓ Done"
+      "solver": "🤖 Needs AI"
     }
   ]
 }
