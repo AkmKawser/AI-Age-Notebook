@@ -5,7 +5,21 @@
 
 | Active Subjects | Execution Modes | Live Watchers | Tracked AI PDFs | Active Rules |
 |---|---|---|---|---|
-| **System Design · AI · Coding** | **Single-Agent** & **6-Agent Multi-Agent** | **9 / 9 Daemons + Taskbar GUI** | **105 PDFs** (`3.AGENTIC AI/.BOOKS`) | **169 Universal + Subject Rules** |
+| **System Design · AI · Coding** | **Single-Agent** & **6-Agent Multi-Agent** | **9 / 9 Daemons + Taskbar GUI** | **105 PDFs** (`3.AGENTIC AI/.BOOKS`) | **170 Universal + Subject Rules** |
+
+---
+
+## Agentic AI 20-Technique System Architecture
+
+![AI-Age-Notebook — 20-Technique Agentic AI System Architecture](architecture/architecture%20image/agentic_20_architecture.png)
+
+> Full technique reference & proactive suggestion triggers: [`documentation/agentic-ai-techniques.md`](documentation/agentic-ai-techniques.md)
+
+| Status | Count | Techniques Included |
+|---|---|---|
+| **● Active** | **9** | `#01` Context Engineering · `#02` Rules Files · `#04` Plan Mode · `#05` Subagents · `#10` MCP Servers · `#11` Agent Skills · `#13` LLM-as-Judge · `#16` HITL Approvals · `#19` Fallbacks & Retries |
+| **◐ Partial** | **7** | `#03` Spec-First · `#07` Prompt Caching · `#08` Structured Outputs · `#09` Model Routing · `#12` Evals Before Shipping · `#14` Tracing & Observability · `#15` Prompt-Injection Guardrails |
+| **○ Not Used Yet** | **4** | `#06` Overnight Agent Loops · `#17` Git Worktrees · `#18` Token Cost Per Task · `#20` Local Models (Private Data) |
 
 ---
 
