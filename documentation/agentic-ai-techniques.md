@@ -1,6 +1,6 @@
-# Agentic AI Techniques Playbook (`AI Tricks · 19 / 20 Cards`)
+# Agentic AI Techniques Playbook (`AI Tricks · 20 / 20 COMPLETE`)
 
-> **Reference source:** *AI Tricks* card series by **`@suraj_sharma14`** (19 unique cards captured: `01, 02, 04–20 / 20`; `03/20` not yet uploaded).
+> **Reference source:** *AI Tricks* card series by **`@suraj_sharma14`** — **all 20 / 20 cards captured (`01–20`).**
 > **Image Archive (Google Drive — NEVER committed to public Git per Rules 129 & 160):** [`AI Tricks Reference Cards (@suraj_sharma14)`](https://drive.google.com/drive/folders/1YH8nDYKswbSSdATKK3dUWxYDPq_3ooVs) (`1YH8nDYKswbSSdATKK3dUWxYDPq_3ooVs`)
 > **Goal:** Make **AI-Age-Notebook** a **pure agentic project** by actively using every applicable technique and proactively suggesting the right one whenever a matching use case appears.
 
@@ -12,7 +12,7 @@
 |---|---|---|---|---|
 | **01** | **Context Engineering** | ✅ **Active** | `sheet_memory.md`, `_PDF_Extract_Cache/`, compact summaries, targeted reads | Any long chat or large-file task where context starts getting crowded |
 | **02** | **Rules Files (`CLAUDE.md`, `AGENTS.md`)** | ✅ **Active** | `AGENTS.md`, `CLAUDE.md`, `rules/universal_rules.md`, 3 domain rule files | Whenever the same mistake happens twice → add a concise rule |
-| **03** | *(Card 03/20 missing)* | — | Upload card `03/20` anytime to complete the set | — |
+| **03** | **Spec-First Prompting** | 🟡 **Partial** | Define goal, scope, out-of-scope & acceptance checks before building | Whenever a one-line prompt could miss the point or add unwanted features |
 | **04** | **Plan Mode Before Code** | ✅ **Active** | `update_steps`, `/plan`, HITL approval before multi-file edits | Any change touching multiple scripts, Docs, or rules |
 | **05** | **Subagents for Parallel Work** | ✅ **Active** | Multi-Agent Mode (`multi_agent/` + `invoke_subagent` parallel workers) | Tasks that split cleanly into independent files/notes/checks |
 | **06** | **Overnight Agent Loops (`roadmap.md` + `progress.md`)** | ⬜ **Adopt Next** | Add file-based loop state for long multi-note batch builds (`/goal`) | Overnight / multi-note batch generation where each round checks its work |
@@ -31,7 +31,7 @@
 | **19** | **Fallbacks and Retries** | ✅ **Active** | `google_api_retry.py` backoff (`15s → 30s → 60s`), 3-Tier image pipeline (`Rule 147`) | Transient rate limits/timeouts (never retry bad requests blindly) |
 | **20** | **Local Models for Private Data** | ⬜ **Adopt Next** | Optional Ollama local runs for drafts/extraction on sensitive local files | Tasks involving private docs that must never leave your machine |
 
-**Summary:** **`9` Active (`✅`) · `6` Partial (`🟡`) · `4` Adopt Next (`⬜`) · `1` Missing Card (`03/20`)**
+**Summary:** **`9` Active (`✅`) · `7` Partial (`🟡`) · `4` Adopt Next (`⬜`) · Complete `20 / 20` Set**
 
 ---
 
@@ -48,6 +48,12 @@
 - **When to use:** When you keep repeating the same setup, commands, or style rules every chat.
 - **3 Tips:** (1) Write commands that actually work as written. (2) Keep it short and specific so important lines don't get skimmed. (3) Add a rule whenever the same mistake happens twice.
 - **Best Free Resources:** `AGENTS.md` open format · *How Claude remembers your project* (Claude Code Docs).
+
+### 03 — Spec-First Prompting
+- **Idea:** Writing what to build, the constraints, and how you will check it *before* asking for code (`spec → plan → code → review`).
+- **When to use:** When a one-line prompt gives you something that looks done but misses the point.
+- **3 Tips:** (1) Describe the user flow, not the implementation. (2) List what is **out of scope** (agents often add unasked-for features). (3) Add testable acceptance checks (done should be testable, not a feeling).
+- **Best Free Resources:** *GitHub Spec Kit* (GitHub) · *Spec-driven development with AI* (GitHub Blog).
 
 ### 04 — Plan Mode Before Code
 - **Idea:** Agent reads the code and proposes a plan before editing any files.
