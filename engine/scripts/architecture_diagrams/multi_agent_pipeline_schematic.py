@@ -125,7 +125,7 @@ def build_svg() -> str:
   <line x1="186" y1="220" x2="210" y2="220" stroke="{BUS}" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr)"/>
 
   {datastore(52, 276, 168, 64, "STATE", "Rules &amp; Sheet Memory", "universal · domain · R135")}
-  <path d="M 136 276 L 136 164 L 320 164 L 320 150" fill="none" stroke="#64748B" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arr-t)"/>
+  <path d="M 52 308 L 42 308 L 42 164 L 320 164 L 320 150" fill="none" stroke="#64748B" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arr-t)"/>
 
   {datastore(242, 276, 188, 64, "CONTRACT", "Handoff Schema", "handoff_contract.md")}
   <line x1="321" y1="254" x2="321" y2="274" stroke="#64748B" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arr-t)"/>
@@ -178,7 +178,7 @@ def build_svg() -> str:
   <text x="640" y="385" text-anchor="middle" font-family="Consolas, monospace" font-size="8" font-weight="700" fill="#991B1B">CLOUD STORAGE &amp; LIVE WATCHERS</text>
 
   <!-- ══ BOTTOM: OUTPUT SINKS & VERIFICATION PLANE ══ -->
-  {zone(34, 404, 860, 210, "PERSISTENT OUTPUTS, SYNC &amp; TELEMETRY PLANE")}
+  {zone(34, 404, 860, 210, "OUTPUTS &amp; SYNC PLANE")}
 
   {node(56, 434, 186, 68, "SINK 1", "Google Docs (Notes)", "Portrait · R159.4 · R170", "active")}
   {node(266, 434, 186, 68, "SINK 2", "HTML Decks (Drive)", "presentations/ · 8-formula", "active")}
