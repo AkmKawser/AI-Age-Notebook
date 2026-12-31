@@ -1,7 +1,7 @@
 # Agentic AI Techniques Playbook (`AI Tricks · 19 / 20 Cards`)
 
 > **Reference source:** *AI Tricks* card series by **`@suraj_sharma14`** (19 unique cards captured: `01, 02, 04–20 / 20`; `03/20` not yet uploaded).
-> **Image Archive (Google Drive — NEVER committed to public Git per Rules 129 & 160):** *(Folder link added below right after upload verification.)*
+> **Image Archive (Google Drive — NEVER committed to public Git per Rules 129 & 160):** [`AI Tricks Reference Cards (@suraj_sharma14)`](https://drive.google.com/drive/folders/1YH8nDYKswbSSdATKK3dUWxYDPq_3ooVs) (`1YH8nDYKswbSSdATKK3dUWxYDPq_3ooVs`)
 > **Goal:** Make **AI-Age-Notebook** a **pure agentic project** by actively using every applicable technique and proactively suggesting the right one whenever a matching use case appears.
 
 ---
