@@ -1,6 +1,7 @@
-# Live Google Drive PDF Library Watcher runner (multi-account via bare PowerShell gdrive CLI).
+﻿# Live Google Drive PDF Library Watcher runner (multi-account via bare PowerShell gdrive CLI).
 # Reads watched folder IDs + per-folder accounts from engine/state/pdf_library_watch_config.json,
-# scans PDFs only, and feeds the result into engine/scripts/watch_pdf_library.py --import-json.
+# scans PDFs only, logs every run to engine/state/pdf_library_watch.log (12h AM/PM),
+# and feeds the result into engine/scripts/watch_pdf_library.py --import-json.
 param(
   [string]$DefaultAccount = "kawserrabbi3@gmail.com",
   [switch]$Watch
@@ -8,15 +9,26 @@ param(
 $repo = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $cfgPath = Join-Path $repo "engine\state\pdf_library_watch_config.json"
 $tmpJson = Join-Path $repo "engine\state\pdf_library_scan_tmp.json"
+$logPath = Join-Path $repo "engine\state\pdf_library_watch.log"
+
+function Write-WatchLog([string]$msg) {
+  $stamp = Get-Date -Format "yyyy-MM-dd hh:mm:ss tt"
+  $line = "[$stamp] $msg"
+  Add-Content -Path $logPath -Value $line -Encoding UTF8
+  Write-Output $msg
+}
 
 function Scan-PdfFolder([string]$id, [string]$rel, [string]$rootId, [string]$rootLabel, [string]$subject, [string]$account) {
   $env:AGY_ACCOUNT = $account
-  for ($a = 1; $a -le 4; $a++) {
+  $lastErr = ""
+  for ($a = 1; $a -le 3; $a++) {
     $raw = gdrive readonly ls $id --max 200 --json 2>&1
     if ($LASTEXITCODE -eq 0) {
-      $parsed = ($raw -join "`n") | ConvertFrom-Json
+      $txt = ($raw -join "`n").Trim()
+      if (-not $txt) { return }
+      $parsed = $txt | ConvertFrom-Json
       $files = if ($parsed -is [array]) { $parsed } elseif ($parsed.files) { $parsed.files } else { @() }
-      Start-Sleep -Milliseconds 900
+      Start-Sleep -Milliseconds 300
       foreach ($it in $files) {
         if ($it.mimeType -eq "application/vnd.google-apps.folder") {
           if ($it.name -eq "An-Illustrated-Guide-To-AI-Agents-main") { continue }
@@ -40,37 +52,66 @@ function Scan-PdfFolder([string]$id, [string]$rel, [string]$rootId, [string]$roo
       }
       return
     }
-    Start-Sleep -Seconds (15 * $a)
+    $lastErr = ($raw -join " ").Trim()
+    if ($lastErr -match "RATE_LIMIT|rateLimitExceeded|403") {
+      $wait = 8 * $a
+      Write-WatchLog "[WARN] Rate limit on '$rel' ($id) — retry $a/3 in ${wait}s"
+      Start-Sleep -Seconds $wait
+    } else {
+      $script:scanErrors++
+      Write-WatchLog "[ERROR] gdrive failed on '$rel' ($id): $lastErr"
+      return
+    }
   }
+  $script:scanErrors++
+  Write-WatchLog "[ERROR] Exhausted retries on '$rel' ($id): $lastErr"
 }
 
 function Invoke-OnePdfScan {
+  if (-not (Get-Command gdrive -ErrorAction SilentlyContinue)) {
+    Write-WatchLog "[ERROR] 'gdrive' CLI not found on PATH — live scan requires Antigravity/plugin environment."
+    return
+  }
+  $sw = [System.Diagnostics.Stopwatch]::StartNew()
   $cfg = Get-Content -Raw $cfgPath | ConvertFrom-Json
   $script:out = @()
+  $script:scanErrors = 0
   foreach ($f in $cfg.folders) {
     $acct = if ($f.account) { $f.account } else { $DefaultAccount }
-    Write-Output "Scanning $($f.label) ($($f.id)) [$acct · PDF only]..."
+    Write-WatchLog "Scanning $($f.label) ($($f.id)) [$acct · PDF only]..."
     Scan-PdfFolder $f.id "" $f.id $f.label $f.subject $acct
   }
+  $sw.Stop()
+  if ($script:out.Count -eq 0 -or $script:scanErrors -gt 0) {
+    Write-WatchLog "[ABORT] Found $($script:out.Count) PDFs with $($script:scanErrors) error(s) in $([int]$sw.Elapsed.TotalSeconds)s — snapshot NOT overwritten."
+    return
+  }
   $script:out | ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 $tmpJson
-  python (Join-Path $repo "engine\scripts\watch_pdf_library.py") --import-json $tmpJson
+  $pyOut = python (Join-Path $repo "engine\scripts\watch_pdf_library.py") --import-json $tmpJson 2>&1 | Out-String
+  Write-WatchLog $pyOut.Trim()
   Remove-Item -ErrorAction SilentlyContinue $tmpJson
-  # Auto cross-check tracked books against AI Master Sheet _NoteSourcesDB (Book -> Written Notes Coverage)
+  Write-WatchLog "[OK] Live scan finished in $([int]$sw.Elapsed.TotalSeconds)s ($($script:out.Count) PDFs)."
+
+  # Auto cross-check tracked books against AI Master Sheet _NoteSourcesDB (Book -> Written Notes + HTML Coverage)
   $tmpXlsx = Join-Path $repo "engine\state\ai_sheet_cov_tmp.xlsx"
   $env:AGY_ACCOUNT = "kawserreading@gmail.com"
   gdrive readonly export 1uT0dggweXPYVQ0SkoLJtqhGOrgRGnbVx7dJYEOVa6YM $tmpXlsx --format xlsx 2>&1 | Out-Null
   if ($LASTEXITCODE -eq 0 -and (Test-Path $tmpXlsx)) {
-    python (Join-Path $repo "engine\scripts\sync_book_note_coverage.py") --xlsx $tmpXlsx
+    $covOut = python (Join-Path $repo "engine\scripts\sync_book_note_coverage.py") --xlsx $tmpXlsx 2>&1 | Out-String
+    Write-WatchLog $covOut.Trim()
     Remove-Item -ErrorAction SilentlyContinue $tmpXlsx
+  } else {
+    Write-WatchLog "[WARN] Could not export AI Master Sheet for coverage check — running --html-only."
+    python (Join-Path $repo "engine\scripts\sync_book_note_coverage.py") --html-only | Out-Null
   }
 }
 
 if ($Watch) {
   $cfg = Get-Content -Raw $cfgPath | ConvertFrom-Json
   $interval = if ($cfg.poll_seconds) { [int]$cfg.poll_seconds } else { 300 }
-  Write-Output "PDF Library Watcher running every ${interval}s..."
+  Write-WatchLog "PDF Library Watcher daemon started (interval=${interval}s)..."
   while ($true) {
-    try { Invoke-OnePdfScan } catch { Write-Output "[ERROR] $_" }
+    try { Invoke-OnePdfScan } catch { Write-WatchLog "[ERROR] $_" }
     Start-Sleep -Seconds $interval
   }
 } else {
