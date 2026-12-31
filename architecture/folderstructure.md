@@ -13,7 +13,7 @@ AI-Age-Notebook/   (branch: main)
 ├── .agents/  .claude/              # Hooks and settings of the agents
 ├── apps/                           # ★ Plane 4: All Windows Taskbar Desktop Apps (.lnk launchers)
 │   ├── AI-Age Watcher Control.lnk       # Taskbar-pinnable shortcut (custom icon)
-│   ├── AI-Age Architecture & Rules Hub.lnk # Taskbar-pinnable shortcut (custom icon)
+│   ├── AI-Age Notebook Content Writing Manual.lnk # Taskbar-pinnable shortcut (custom icon)
 │   ├── create_shortcuts.ps1             # Regenerate .lnk shortcuts if repo moves
 │   ├── README.md                        # How to pin & use both apps
 │   ├── watcher_gui/                     # Mission Control GUI (`watcher_control_gui.py`, `Watcher_Control.vbs`, `watcher_app.ico`)

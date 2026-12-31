@@ -31,7 +31,7 @@ Project-wide files.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `AI-Age Architecture & Rules Hub.lnk` | File: AI Age Architecture & Rules Hub | Kept with this topic |
+| `AI-Age Notebook Content Writing Manual.lnk` | File: AI Age Notebook Content Writing Manual | Kept with this topic |
 | `AI-Age Watcher Control.lnk` | File: AI Age Watcher Control | Kept with this topic |
 | `README.md` | Note: README | Read for this topic |
 | `create_shortcuts.ps1` | Regenerate Windows taskbar-pinnable .lnk shortcuts inside apps/ pointing straight to pythonw.exe (zero fragile VBS indirection). | Run in PowerShell |

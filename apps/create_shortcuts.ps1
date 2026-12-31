@@ -12,11 +12,11 @@ $shortcuts = @(
     Desc = "AI-Age-Notebook Watcher Mission Control (9 live daemons, Note + HTML Sync)"
   },
   @{
-    Name = "AI-Age Architecture & Rules Hub.lnk"
+    Name = "AI-Age Notebook Content Writing Manual.lnk"
     Py   = Join-Path $PSScriptRoot "docs_gui\docs_hub_gui.py"
     Ico  = Join-Path $PSScriptRoot "docs_gui\docs_app.ico"
     Dir  = Join-Path $PSScriptRoot "docs_gui"
-    Desc = "AI-Age-Notebook Content Writing, Universal Rules & Dedicated Domain Rules Hub"
+    Desc = "AI-Age Notebook Content Writing Manual (Content Writing, Universal Rules & Dedicated Rules)"
   }
 )
 
