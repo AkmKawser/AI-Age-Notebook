@@ -1293,7 +1293,7 @@ class WatcherControlApp:
 
         pt_desc = tk.Label(
             pt_card,
-            text="Manual roadmap & improvement tasks backed by engine/state/pending_tasks.json · Pending items marked red · 12-hour AM/PM clock.",
+            text="Manual roadmap & improvement tasks backed by engine/state/pending_tasks.json.",
             font=("Segoe UI", 9), fg="#475569", bg="#FFFFFF", anchor="w", justify="left",
         )
         pt_desc.pack(fill="x", padx=(24, 0), pady=(2, 0))
@@ -1304,17 +1304,11 @@ class WatcherControlApp:
         self._btn(pt_ctrl, "🤖 Send Task to Agent", "#4F46E5", self.send_pending_task_to_agent, px=8, py=3, font_sz=8).pack(side="right")
         self._btn(pt_ctrl, "📄 Open JSON", "#64748B", lambda: os.startfile(str(STATE_DIR / "pending_tasks.json")), px=7, py=3, font_sz=8).pack(side="right", padx=(0, 4))
 
-        pt_cols = (
-            ("id", "#", 30, False, "center"),
-            ("status", "Status", 74, False, "center"),
-            ("title", "Title", 168, True, "w"),
-            ("objective", "Objective", 210, True, "w"),
-            ("why", "Why We Want to Add This", 210, True, "w"),
-            ("added_on", "Added On (12h)", 130, False, "w"),
-        )
-        _, self.pt_tree = self._make_scrollable_tree(pt_card, pt_cols, height=4)
-        self.pt_tree.tag_configure("pending", background="#FEF2F2", foreground="#B91C1C")
-        self.pt_tree.tag_configure("done", background="#ECFDF5", foreground="#065F46")
+        # Wrapped multi-line grid table so 100% of Title & Reason text is always visible (zero truncation)
+        self.pt_table_wrap = tk.Frame(pt_card, bg="#E2E8F0", bd=0, highlightbackground="#CBD5E1", highlightthickness=1)
+        self.pt_table_wrap.pack(fill="x", padx=(24, 0), pady=(2, 2))
+        self._pt_wrap_labels: list[tk.Label] = []
+        pt_card.bind("<Configure>", lambda e: self._update_pt_wrap(e.width), add="+")
 
         # ── CARD 2: PDF Book Library Watcher (ONE Unified Card Containing Both Related Book Tables) ──
         pdf_card = tk.Frame(self.cards_frame, bg="#FFFFFF", padx=12, pady=10, highlightbackground="#CBD5E1", highlightthickness=1)
@@ -1740,34 +1734,32 @@ class WatcherControlApp:
         self._dispatch_prompt_to_agent(PDF_WATCHER_TITLE, "PENDING", task_desc, _now_12h_full())
 
     def send_pending_task_to_agent(self) -> None:
-        sel = self.pt_tree.selection()
-        if sel:
-            vals = self.pt_tree.item(sel[0], "values")
-            if not vals or str(vals[1]).upper() == "DONE":
-                self.action_var.set("✓ Selected pending task is already DONE")
-                return
-            task_desc = f"[Pending Task #{vals[0]}] {vals[2]} — Objective: {vals[3]} | Why: {vals[4]}"
-        else:
-            pfile = STATE_DIR / "pending_tasks.json"
-            if not pfile.exists():
-                self.action_var.set("No pending_tasks.json found")
-                return
-            data = json.loads(pfile.read_text(encoding="utf-8-sig"))
-            pend = [t for t in data.get("tasks", []) if str(t.get("status", "")).upper() == "PENDING"]
-            if not pend:
-                self.action_var.set("✓ Zero Pending Tasks!")
-                return
-            t = pend[0]
-            task_desc = f"[Pending Task #{t.get('id')}] {t.get('title')} — Objective: {t.get('objective')} | Why: {t.get('why')}"
+        pfile = STATE_DIR / "pending_tasks.json"
+        if not pfile.exists():
+            self.action_var.set("No pending_tasks.json found")
+            return
+        data = json.loads(pfile.read_text(encoding="utf-8-sig"))
+        pend = [t for t in data.get("tasks", []) if str(t.get("status", "")).upper() == "PENDING"]
+        if not pend:
+            self.action_var.set("✓ Zero Pending Tasks!")
+            return
+        t = pend[0]
+        task_desc = f"[Pending Task #{t.get('id')}] {t.get('title')} — Reason: {t.get('why') or t.get('objective')}"
         self.nb.select(2)
         self._log_console(f"\n[{_now_12h_time()}] ⏳🤖 PENDING TASK SENT TO AGENT:\n  {task_desc}\n")
         self._dispatch_prompt_to_agent("Pending Tasks", "PENDING", task_desc, _now_12h_full())
 
+    def _update_pt_wrap(self, card_w: int) -> None:
+        avail = max(240, card_w - 310)
+        t_w = max(120, int(avail * 0.34))
+        r_w = max(160, int(avail * 0.66))
+        for idx, lbl in enumerate(getattr(self, "_pt_wrap_labels", [])):
+            if lbl.winfo_exists():
+                lbl.configure(wraplength=t_w if idx % 2 == 0 else r_w)
+
     def _render_pending_tasks_card(self) -> None:
-        if not hasattr(self, "pt_tree"):
+        if not hasattr(self, "pt_table_wrap"):
             return
-        for item in self.pt_tree.get_children():
-            self.pt_tree.delete(item)
         pfile = STATE_DIR / "pending_tasks.json"
         tasks: list[dict] = []
         if pfile.exists():
@@ -1775,23 +1767,50 @@ class WatcherControlApp:
                 tasks = list(json.loads(pfile.read_text(encoding="utf-8-sig")).get("tasks", []))
             except Exception:
                 tasks = []
+        sig = json.dumps(tasks, sort_keys=True, ensure_ascii=False)
+        if getattr(self, "_pt_last_sig", None) == sig:
+            return
+        self._pt_last_sig = sig
+
+        for child in self.pt_table_wrap.winfo_children():
+            child.destroy()
+        self._pt_wrap_labels = []
+
         pend_cnt = sum(1 for t in tasks if str(t.get("status", "")).upper() == "PENDING")
-        self.pt_hdr_var.set(f"⏳ Pending Tasks ({pend_cnt} Pending · {len(tasks)} Total)")
-        for t in tasks:
+        self.pt_hdr_var.set(f"{pend_cnt} Pending · {len(tasks)} Total")
+
+        headers = [("#", 4, "center"), ("Title", 28, "w"), ("Reason", 48, "w"), ("Added On", 18, "center"), ("Status", 9, "center")]
+        for col, (htxt, minw, anc) in enumerate(headers):
+            weight = 2 if col == 1 else (4 if col == 2 else 0)
+            self.pt_table_wrap.columnconfigure(col, weight=weight)
+            tk.Label(
+                self.pt_table_wrap, text=htxt, font=("Segoe UI", 8, "bold"),
+                bg="#F1F5F9", fg="#334155", anchor=anc, padx=8, pady=5,
+            ).grid(row=0, column=col, sticky="nsew", padx=(0 if col == 0 else 1, 0), pady=(0, 1))
+
+        if not tasks:
+            tk.Label(
+                self.pt_table_wrap, text="No pending tasks.", font=("Segoe UI", 9),
+                bg="#FFFFFF", fg="#64748B", padx=10, pady=10, anchor="w",
+            ).grid(row=1, column=0, columnspan=5, sticky="nsew")
+            return
+
+        for r_idx, t in enumerate(tasks, 1):
             st = str(t.get("status", "PENDING")).upper()
-            tag = "pending" if st == "PENDING" else "done"
-            self.pt_tree.insert(
-                "", "end",
-                values=(
-                    t.get("id", "—"),
-                    st,
-                    t.get("title", "—"),
-                    t.get("objective", "—"),
-                    t.get("why", "—"),
-                    _to_12h(str(t.get("added_on", "—"))),
-                ),
-                tags=(tag,),
-            )
+            bg = "#FEF2F2" if st == "PENDING" else "#ECFDF5"
+            fg = "#991B1B" if st == "PENDING" else "#065F46"
+            reason = str(t.get("why") or t.get("objective") or "—")
+            added = _to_12h(str(t.get("added_on", "—")))
+
+            tk.Label(self.pt_table_wrap, text=str(t.get("id", r_idx)), font=("Segoe UI", 9, "bold"), bg=bg, fg=fg, padx=6, pady=7, anchor="n").grid(row=r_idx, column=0, sticky="nsew", pady=(0, 1))
+            t_lbl = tk.Label(self.pt_table_wrap, text=str(t.get("title", "—")), font=("Segoe UI", 9, "bold"), bg=bg, fg="#0F172A", padx=8, pady=7, anchor="nw", justify="left", wraplength=180)
+            t_lbl.grid(row=r_idx, column=1, sticky="nsew", padx=(1, 0), pady=(0, 1))
+            r_lbl = tk.Label(self.pt_table_wrap, text=reason, font=("Segoe UI", 9), bg=bg, fg="#334155", padx=8, pady=7, anchor="nw", justify="left", wraplength=340)
+            r_lbl.grid(row=r_idx, column=2, sticky="nsew", padx=(1, 0), pady=(0, 1))
+            tk.Label(self.pt_table_wrap, text=added, font=("Segoe UI", 8), bg=bg, fg="#475569", padx=6, pady=7, anchor="n").grid(row=r_idx, column=3, sticky="nsew", padx=(1, 0), pady=(0, 1))
+            tk.Label(self.pt_table_wrap, text=st, font=("Segoe UI", 8, "bold"), bg=bg, fg=fg, padx=6, pady=7, anchor="n").grid(row=r_idx, column=4, sticky="nsew", padx=(1, 0), pady=(0, 1))
+            self._pt_wrap_labels.extend([t_lbl, r_lbl])
+        self._update_pt_wrap(max(620, self.pt_table_wrap.winfo_width() + 48))
 
     def _render_task_tables(self) -> None:
         self._render_pending_tasks_card()
