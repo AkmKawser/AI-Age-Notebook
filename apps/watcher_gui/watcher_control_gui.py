@@ -920,13 +920,29 @@ def query_task_audit(running: dict[str, list[int]], git_info: dict, events: list
     if not running.get(PDF_WATCHER_SCRIPT):
         add_inc("STOPPED", PDF_WATCHER_TITLE, "PDF Book Library Daemon is STOPPED — click Start to auto-poll every 5 min")
 
-    # 9. Persistent Manual Runs
-    for rec in _read_manual_task_records(limit=50):
+    # 9. Persistent Manual Runs (auto-clear older FAILED entries superseded by a newer success!)
+    manual_recs = _read_manual_task_records(limit=50)
+    latest_ok_key: dict[str, tuple] = {}
+    for rec in manual_recs:
+        wname = str(rec.get("watcher") or "Manual Action")
+        if str(rec.get("status") or "DONE") != "FAILED":
+            sk = _sort_key_ts(_to_12h(str(rec.get("ts") or "")))
+            if wname not in latest_ok_key or sk > latest_ok_key[wname]:
+                latest_ok_key[wname] = sk
+    if pdf_details.get("count", 0) > 0 and pdf_details.get("updated_at"):
+        pdf_sk = _sort_key_ts(_to_12h(str(pdf_details.get("updated_at") or "")))
+        if PDF_WATCHER_TITLE not in latest_ok_key or pdf_sk > latest_ok_key[PDF_WATCHER_TITLE]:
+            latest_ok_key[PDF_WATCHER_TITLE] = pdf_sk
+    for rec in manual_recs:
         wname = str(rec.get("watcher") or "Manual Action")
         st = str(rec.get("status") or "DONE")
         ts = _to_12h(str(rec.get("ts") or ""))
         task = str(rec.get("task") or "")
         if st == "FAILED":
+            # Skip historical FAILED manual scan if a newer scan/run for this watcher succeeded
+            ok_sk = latest_ok_key.get(wname)
+            if ok_sk is not None and _sort_key_ts(ts) < ok_sk:
+                continue
             add_inc("FAILED", wname, f"[Manual Scan] {task}", ts)
         else:
             add_done(wname, f"[Manual Scan] {task}", ts)
