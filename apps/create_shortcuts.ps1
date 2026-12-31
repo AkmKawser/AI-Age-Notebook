@@ -1,4 +1,4 @@
-﻿# Regenerate Windows taskbar-pinnable .lnk shortcuts inside apps/ pointing straight to pythonw.exe (zero fragile VBS indirection).
+# Regenerate Windows taskbar-pinnable .lnk shortcuts inside apps/ pointing straight to pythonw.exe (zero fragile VBS indirection).
 $pyw = (Get-Command pythonw.exe -ErrorAction SilentlyContinue).Source
 if (-not $pyw) { $pyw = "C:\Users\USER\AppData\Local\Programs\Python\Python314\pythonw.exe" }
 $wsh = New-Object -ComObject WScript.Shell
