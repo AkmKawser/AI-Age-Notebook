@@ -106,8 +106,9 @@ Every standard note in **`2. Development (System Design)`** follows the universa
   - **Title:** *Fluent Web Development: A Practical Guide for Senior Engineers*
   - **Author:** Stefan Baumgartner
   - **Publisher / Edition:** O'Reilly Media, First Edition (November 2026) · 319 pp. · ISBN `979-8-341-60868-9`
-  - **Google Drive ID:** `14rOewFAmMpRgZU3wBrWq4h2d4wKzZXlG` (`kawserrabbi3@gmail.com`) · [Open PDF](https://drive.google.com/file/d/14rOewFAmMpRgZU3wBrWq4h2d4wKzZXlG/view)
-  - **Local Path:** `My Drive/All Drive Access [2027]/My Development [2027]/3.SE/1.SYS ARCH or DESIGN/3.BOOKS/2.FRAMEWORKS & LIBRARY/fluent-web-development-practical-senior-engineers.pdf`
+  - **Google Drive ID (Canonical Source — `kawserrabbi3@gmail.com`):** `14rOewFAmMpRgZU3wBrWq4h2d4wKzZXlG` · [Open PDF](https://drive.google.com/file/d/14rOewFAmMpRgZU3wBrWq4h2d4wKzZXlG/view?usp=drivesdk)
+  - **Parent Folder:** [`2.FRAMEWORKS & LIBRARY`](https://drive.google.com/drive/folders/1alQuaN76xoF3KRssbmgvx7xDZR60G_Ub) (ID: `1alQuaN76xoF3KRssbmgvx7xDZR60G_Ub`)
+  - **Access Rule:** Always access and read this book directly from **Google Drive** via `AGY_ACCOUNT=kawserrabbi3@gmail.com gdrive readonly download 14rOewFAmMpRgZU3wBrWq4h2d4wKzZXlG` (never depend on a local `c:\GDrive Folders\...` path).
 - **Priority Chapters to Pull From:**
   - **Ch. 1:** *The Love-Hate Relationship with Frameworks* (p. 8)
   - **Ch. 2:** *JavaScript Tooling* — npm, dependency hell, Vite, bundling (p. 13)
