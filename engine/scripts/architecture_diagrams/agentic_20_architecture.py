@@ -1,8 +1,12 @@
-"""Render the pure-SVG 4K Agentic AI 20-Technique Layered Architecture Diagram.
+"""Render a publication-grade CS Systems Architecture Schematic for the 20 Agentic AI Techniques.
 
-Produces `architecture/architecture image/agentic_20_architecture.png` (3840x2220 px)
-as a clean technical system diagram showing all 20 techniques grouped across 5 execution
-layers with clear status indicators: Active (9), Partial (7), and Not Used Yet (4).
+Outputs `architecture/architecture image/agentic_20_architecture.png` (3840x2280 px)
+using authentic software-engineering schematic notation:
+  - Orthogonal Manhattan-routed data/control/telemetry buses
+  - Dashed trust & zone boundaries (Control Plane, Runtime, Trust Boundary, Local Zone)
+  - UML-style diamond decision nodes, datastore cylinders, and fork/join bars
+  - Crisp rectilinear boxes (solid = Active, amber-marked = Partial, dashed = Not Used Yet)
+  - Engineering title block (lower-right), zero poster/postcard card clutter
 """
 from __future__ import annotations
 
@@ -12,170 +16,270 @@ from playwright.sync_api import sync_playwright
 REPO = Path(__file__).resolve().parents[3]
 OUT_PNG = REPO / "architecture" / "architecture image" / "agentic_20_architecture.png"
 
-# Status palette (true technical diagram — clean white canvas, subtle borders)
-STATUS_STYLE = {
-    "active":  {"fill": "#ECFDF5", "stroke": "#059669", "dot": "#059669", "badge_bg": "#D1FAE5", "badge_fg": "#065F46", "badge": "ACTIVE", "dash": ""},
-    "partial": {"fill": "#FFFBEB", "stroke": "#D97706", "dot": "#D97706", "badge_bg": "#FEF3C7", "badge_fg": "#92400E", "badge": "PARTIAL", "dash": ""},
-    "planned": {"fill": "#F8FAFC", "stroke": "#64748B", "dot": "#64748B", "badge_bg": "#E2E8F0", "badge_fg": "#334155", "badge": "NOT USED", "dash": 'stroke-dasharray="5,4"'},
-}
+# Restraint CS schematic palette (high-contrast white drafting sheet)
+INK = "#0F172A"
+SUB = "#475569"
+BUS = "#334155"
+ACT = "#047857"      # Active marker
+PAR = "#B45309"      # Partial marker
+PLN = "#64748B"      # Not used marker
+ZONE_BG = "#F8FAFC"
+ZONE_BD = "#94A3B8"
 
 
-def node(x: int, y: int, w: int, h: int, num: str, title: str, sub: str, status: str) -> str:
-    st = STATUS_STYLE[status]
-    cx = x + w // 2
-    dot_x = x + 13
-    dot_y = y + 14
-    badge_w = 54
-    badge_x = x + w - badge_w - 8
-    badge_y = y + 6
+def box(x: int, y: int, w: int, h: int, code: str, title: str, detail: str, status: str) -> str:
+    if status == "active":
+        bd, sw, dash, fill, tag_col, tag = INK, 1.5, "", "#FFFFFF", ACT, "●"
+    elif status == "partial":
+        bd, sw, dash, fill, tag_col, tag = PAR, 1.5, "", "#FFFDF7", PAR, "◐"
+    else:
+        bd, sw, dash, fill, tag_col, tag = PLN, 1.3, 'stroke-dasharray="5,3"', "#F8FAFC", PLN, "○"
+    cx = x + w / 2
     return f"""
     <g>
-      <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="7" fill="{st['fill']}" stroke="{st['stroke']}" stroke-width="1.6" {st['dash']}/>
-      <circle cx="{dot_x}" cy="{dot_y}" r="4.5" fill="{st['dot']}"/>
-      <text x="{dot_x + 9}" y="{dot_y + 3.5}" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="{st['stroke']}">#{num}</text>
-      <rect x="{badge_x}" y="{badge_y}" width="{badge_w}" height="15" rx="4" fill="{st['badge_bg']}"/>
-      <text x="{badge_x + badge_w/2}" y="{badge_y + 10.5}" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.2" font-weight="700" fill="{st['badge_fg']}" letter-spacing="0.4">{st['badge']}</text>
-      <text x="{cx}" y="{y + 42}" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">{title}</text>
-      <text x="{cx}" y="{y + 59}" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.8" fill="#475569">{sub}</text>
+      <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2" fill="{fill}" stroke="{bd}" stroke-width="{sw}" {dash}/>
+      <rect x="{x}" y="{y}" width="3.5" height="{h}" fill="{tag_col}"/>
+      <text x="{x + 9}" y="{y + 13}" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="{tag_col}">{tag} {code}</text>
+      <text x="{cx}" y="{y + h/2 + 2}" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.2" font-weight="700" fill="{INK}">{title}</text>
+      <text x="{cx}" y="{y + h - 8}" text-anchor="middle" font-family="Consolas, monospace" font-size="8.6" fill="{SUB}">{detail}</text>
     </g>"""
 
 
-def layer_box(x: int, y: int, w: int, h: int, label: str, accent: str) -> str:
+def diamond(cx: int, cy: int, rx: int, ry: int, code: str, line1: str, line2: str, status: str) -> str:
+    bd = INK if status == "active" else (PAR if status == "partial" else PLN)
+    fill = "#FFFFFF" if status == "active" else "#FFFDF7"
+    tc = ACT if status == "active" else PAR
+    pts = f"{cx},{cy-ry} {cx+rx},{cy} {cx},{cy+ry} {cx-rx},{cy}"
     return f"""
     <g>
-      <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
-      <rect x="{x}" y="{y}" width="6" height="{h}" rx="3" fill="{accent}"/>
-      <text x="{x + 18}" y="{y + 21}" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="{accent}" letter-spacing="0.9">{label}</text>
+      <polygon points="{pts}" fill="{fill}" stroke="{bd}" stroke-width="1.5"/>
+      <text x="{cx}" y="{cy - 12}" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" font-weight="700" fill="{tc}">{code}</text>
+      <text x="{cx}" y="{cy + 2}" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.2" font-weight="700" fill="{INK}">{line1}</text>
+      <text x="{cx}" y="{cy + 14}" text-anchor="middle" font-family="Consolas, monospace" font-size="8" fill="{SUB}">{line2}</text>
     </g>"""
+
+
+def datastore(x: int, y: int, w: int, h: int, code: str, title: str, detail: str, status: str) -> str:
+    bd = INK if status == "active" else PLN
+    dash = "" if status == "active" else 'stroke-dasharray="4,3"'
+    fill = "#FFFFFF" if status == "active" else "#F8FAFC"
+    tc = ACT if status == "active" else PLN
+    ry = 7
+    cx = x + w / 2
+    return f"""
+    <g>
+      <path d="M {x} {y+ry} L {x} {y+h-ry} A {w/2} {ry} 0 0 0 {x+w} {y+h-ry} L {x+w} {y+ry} Z" fill="{fill}" stroke="{bd}" stroke-width="1.3" {dash}/>
+      <ellipse cx="{cx}" cy="{y+ry}" rx="{w/2}" ry="{ry}" fill="{fill}" stroke="{bd}" stroke-width="1.3" {dash}/>
+      <text x="{cx}" y="{y + 22}" text-anchor="middle" font-family="Consolas, monospace" font-size="8.2" font-weight="700" fill="{tc}">{code}</text>
+      <text x="{cx}" y="{y + 35}" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.8" font-weight="700" fill="{INK}">{title}</text>
+      <text x="{cx}" y="{y + 47}" text-anchor="middle" font-family="Consolas, monospace" font-size="7.6" fill="{SUB}">{detail}</text>
+    </g>"""
+
+
+def zone(x: int, y: int, w: int, h: int, label: str, fill: str = ZONE_BG, stroke: str = ZONE_BD) -> str:
+    return f"""
+    <g>
+      <rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" stroke="{stroke}" stroke-width="1.1" stroke-dasharray="6,4"/>
+      <rect x="{x + 8}" y="{y - 8}" width="{len(label) * 6.4 + 12}" height="15" fill="#FFFFFF"/>
+      <text x="{x + 14}" y="{y + 3}" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#334155" letter-spacing="0.6">{label}</text>
+    </g>"""
+
+
+def arrow_label(x: int, y: int, text: str, anchor: str = "middle") -> str:
+    return f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-family="Consolas, monospace" font-size="8.2" fill="#334155">{text}</text>'
 
 
 def build_svg() -> str:
-    parts = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="772" viewBox="0 0 1280 772">',
-        '<defs>',
-        '  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">',
-        '    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>',
-        '  </marker>',
-        '  <marker id="arr-dash" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">',
-        '    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748B"/>',
-        '  </marker>',
-        '  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">',
-        '    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>',
-        '  </marker>',
-        '</defs>',
-        '<rect x="0" y="0" width="1280" height="772" fill="#F8FAFC"/>',
-        # Header bar (clean technical title, NOT poster art)
-        '<rect x="24" y="18" width="1232" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>',
-        '<text x="42" y="42" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#0F172A">AI-Age-Notebook — 20-Technique Agentic AI System Architecture</text>',
-        '<text x="42" y="60" font-family="Segoe UI, sans-serif" font-size="11" fill="#475569">Layered execution flow mapping all 20 techniques (Active · Partial · Not Used Yet) across the live multi-agent pipeline</text>',
-        # Legend inside header right
-        '<circle cx="842" cy="45" r="5" fill="#059669"/>',
-        '<text x="853" y="49" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#065F46">Active (9)</text>',
-        '<circle cx="952" cy="45" r="5" fill="#D97706"/>',
-        '<text x="963" y="49" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">Partial (7)</text>',
-        '<rect x="1055" y="39" width="14" height="12" rx="3" fill="#F8FAFC" stroke="#64748B" stroke-width="1.4" stroke-dasharray="3,2"/>',
-        '<text x="1076" y="49" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#334155">Not Used Yet (4)</text>',
-        '<text x="1240" y="49" text-anchor="end" font-family="Consolas, monospace" font-size="10.5" fill="#64748B">TOTAL: 20</text>',
-    ]
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760">
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="{BUS}"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#991B1B"/>
+    </marker>
+    <marker id="arr-t" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#64748B"/>
+    </marker>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" stroke-width="0.7"/>
+    </pattern>
+  </defs>
 
-    # ── LAYER 1: INPUT, RULES & CONTEXT (y=86, h=116) ────────────────────────
-    parts.append(layer_box(24, 86, 1232, 116, "LAYER 1  ·  INPUT, RULES &amp; CONTEXT PREPARATION", "#1D4ED8"))
-    l1_w, l1_h, l1_y, l1_gap = 216, 72, 118, 22
-    l1_x0 = 46
-    l1_nodes = [
-        ("02", "Rules Files", "AGENTS.md · CLAUDE.md · rules/", "active"),
-        ("03", "Spec-First Prompting", "goal · scope · acceptance checks", "partial"),
-        ("04", "Plan Mode Before Code", "read → propose → approve → edit", "active"),
-        ("01", "Context Engineering", "sheet_memory · _PDF_Extract_Cache", "active"),
-        ("07", "Prompt Caching", "stable prefix first, query last", "partial"),
-    ]
-    for i, (num, t, s, st) in enumerate(l1_nodes):
-        x = l1_x0 + i * (l1_w + l1_gap)
-        parts.append(node(x, l1_y, l1_w, l1_h, num, t, s, st))
-        if i < len(l1_nodes) - 1:
-            parts.append(f'<line x1="{x + l1_w}" y1="{l1_y + 36}" x2="{x + l1_w + l1_gap - 2}" y2="{l1_y + 36}" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>')
+  <!-- Drafting Sheet Background + Fine Engineering Grid -->
+  <rect x="0" y="0" width="1280" height="760" fill="#FFFFFF"/>
+  <rect x="16" y="16" width="1248" height="728" fill="url(#grid)" stroke="#0F172A" stroke-width="1.4"/>
 
-    # Down connector Layer 1 -> Layer 2
-    parts.append('<path d="M 640 202 L 640 218" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>')
+  <!-- Top Header Strip (Compact Technical Spec Bar) -->
+  <rect x="16" y="16" width="1248" height="36" fill="#0F172A"/>
+  <text x="32" y="39" font-family="Consolas, monospace" font-size="13.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.5">FIG 1.0  |  AGENTIC AI SYSTEM ARCHITECTURE — 20-TECHNIQUE CONTROL, DATA &amp; TELEMETRY GRAPH</text>
+  <text x="1248" y="39" text-anchor="end" font-family="Consolas, monospace" font-size="10" fill="#CBD5E1">REV 2.0  ·  2026-12-31</text>
 
-    # ── LAYER 2: ORCHESTRATION & EXECUTION (y=222, h=124) ────────────────────
-    parts.append(layer_box(24, 222, 1232, 124, "LAYER 2  ·  ORCHESTRATION, ROUTING &amp; PARALLEL EXECUTION", "#4F46E5"))
-    l2_nodes = [
-        ("09", "Model Routing", "flash (cheap) vs. pro (hard)", "partial"),
-        ("05", "Subagents (Parallel)", "multi_agent/ 01–06 fan-out", "active"),
-        ("11", "Agent Skills", "SKILL.md on-demand workflows", "active"),
-        ("17", "Git Worktrees", "isolated branch per parallel agent", "planned"),
-        ("06", "Overnight Loops", "roadmap.md + progress.md rounds", "planned"),
-    ]
-    l2_y = 256
-    for i, (num, t, s, st) in enumerate(l2_nodes):
-        x = l1_x0 + i * (l1_w + l1_gap)
-        parts.append(node(x, l2_y, l1_w, l1_h, num, t, s, st))
-        if i < len(l2_nodes) - 1:
-            d = ' stroke-dasharray="4,3"' if i >= 2 else ""
-            parts.append(f'<line x1="{x + l1_w}" y1="{l2_y + 36}" x2="{x + l1_w + l1_gap - 2}" y2="{l2_y + 36}" stroke="#475569" stroke-width="1.6"{d} marker-end="url(#arr)"/>')
-    # Subtle feedback arc from #06 back to #05
-    parts.append('<path d="M 1106 328 L 1106 339 L 392 339 L 392 330" fill="none" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arr-dash)"/>')
+  <!-- ══ ZONE 1: CONTROL & CONTEXT PLANE (TOP) ══ -->
+  {zone(34, 72, 1212, 108, "CONTROL &amp; CONTEXT PLANE  (PRE-INVOCATION ASSEMBLY)")}
 
-    # Down connector Layer 2 -> Layer 3
-    parts.append('<path d="M 640 346 L 640 362" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>')
+  {box(54, 98, 178, 62, "#02", "Rules Files", "AGENTS.md · rules/*.md", "active")}
+  {box(258, 98, 178, 62, "#03", "Spec-First Prompt", "scope · acceptance", "partial")}
+  {box(462, 98, 178, 62, "#04", "Plan Mode Gate", "read → plan → approve", "active")}
+  {box(666, 98, 198, 62, "#01", "Context Assembler", "memory · PDF cache · trim", "active")}
+  {box(890, 98, 180, 62, "#07", "Prefix Cache", "static prefix / dyn tail", "partial")}
+  {datastore(1098, 96, 128, 64, "STORE", "Repo &amp; State", "git · JSON · Sheet", "active")}
 
-    # ── LAYER 3: TOOLS, CONTRACTS, SECURITY & PRIVACY (y=366, h=116) ─────────
-    parts.append(layer_box(24, 366, 1232, 116, "LAYER 3  ·  TOOLS, CONTRACTS, SAFETY &amp; PRIVACY BOUNDARY", "#0F766E"))
-    l3_nodes = [
-        ("10", "MCP Servers", "gdocs · gsheets · gdrive · playwright", "active"),
-        ("08", "Structured Outputs", "JSON snapshots &amp; audit schemas", "partial"),
-        ("15", "Prompt-Inj. Guardrails", "data ≠ instructions · least priv.", "partial"),
-        ("16", "HITL Approvals", "Rule 139 · Rule 164 · Rule 135/136", "active"),
-        ("20", "Local Models", "Ollama for private offline data", "planned"),
-    ]
-    l3_y = 398
-    for i, (num, t, s, st) in enumerate(l3_nodes):
-        x = l1_x0 + i * (l1_w + l1_gap)
-        parts.append(node(x, l3_y, l1_w, l1_h, num, t, s, st))
-        if i < len(l3_nodes) - 1:
-            d = ' stroke-dasharray="4,3"' if i == 3 else ""
-            parts.append(f'<line x1="{x + l1_w}" y1="{l3_y + 36}" x2="{x + l1_w + l1_gap - 2}" y2="{l3_y + 36}" stroke="#475569" stroke-width="1.6"{d} marker-end="url(#arr)"/>')
+  <!-- Control plane internal horizontal bus -->
+  <line x1="232" y1="129" x2="256" y2="129" stroke="{BUS}" stroke-width="1.3" marker-end="url(#arr)"/>
+  <line x1="436" y1="129" x2="460" y2="129" stroke="{BUS}" stroke-width="1.3" marker-end="url(#arr)"/>
+  <line x1="640" y1="129" x2="664" y2="129" stroke="{BUS}" stroke-width="1.3" marker-end="url(#arr)"/>
+  <line x1="864" y1="129" x2="888" y2="129" stroke="{BUS}" stroke-width="1.3" marker-end="url(#arr)"/>
+  <line x1="1098" y1="129" x2="1072" y2="129" stroke="{BUS}" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arr-t)"/>
 
-    # Down connector Layer 3 -> Layer 4
-    parts.append('<path d="M 640 482 L 640 498" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>')
+  <!-- ══ LEFT: OPERATOR / USER ACTOR + HITL ══ -->
+  <g>
+    <rect x="34" y="294" width="96" height="68" rx="2" fill="#FFFFFF" stroke="{INK}" stroke-width="1.5"/>
+    <text x="82" y="317" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" font-weight="700" fill="{SUB}">ACTOR</text>
+    <text x="82" y="334" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="{INK}">Operator</text>
+    <text x="82" y="349" text-anchor="middle" font-family="Consolas, monospace" font-size="8" fill="{SUB}">prompt / review</text>
+  </g>
 
-    # ── LAYER 4: VERIFICATION & RESILIENCE (y=502, h=116) ────────────────────
-    parts.append(layer_box(24, 502, 1232, 116, "LAYER 4  ·  VERIFICATION, EVALUATION &amp; RESILIENCE GATE", "#B45309"))
-    l4_w, l4_gap, l4_x0, l4_y = 360, 54, 46, 534
-    l4_nodes = [
-        ("19", "Fallbacks &amp; Retries", "google_api_retry.py backoff · 3-Tier image pipeline", "active"),
-        ("12", "Evals Before Shipping", "watch_rules_gate · audit_master_sheet · Playwright QA", "partial"),
-        ("13", "LLM-as-Judge", "Agent 05 Cold-Read Fresher Audit + pass/fail rubric", "active"),
-    ]
-    for i, (num, t, s, st) in enumerate(l4_nodes):
-        x = l4_x0 + i * (l4_w + l4_gap)
-        parts.append(node(x, l4_y, l4_w, l1_h, num, t, s, st))
-        if i < len(l4_nodes) - 1:
-            parts.append(f'<line x1="{x + l4_w}" y1="{l4_y + 36}" x2="{x + l4_w + l4_gap - 2}" y2="{l4_y + 36}" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>')
+  {diamond(216, 328, 60, 42, "● #16", "HITL Gate", "R139 · R164", "active")}
+  <line x1="130" y1="328" x2="154" y2="328" stroke="{BUS}" stroke-width="1.4" marker-end="url(#arr)"/>
+  {arrow_label(142, 320, "req")}
 
-    # Dashed telemetry taps Layer 4 -> Layer 5
-    parts.append('<path d="M 330 618 L 330 632" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr-dash)"/>')
-    parts.append('<path d="M 950 618 L 950 632" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr-dash)"/>')
+  <!-- ══ ZONE 2: AGENT RUNTIME CORE (CENTER) ══ -->
+  {zone(298, 206, 514, 272, "AGENT RUNTIME CORE  (ORCHESTRATION &amp; EXECUTION)")}
 
-    # ── LAYER 5: TELEMETRY & COST PLANE (y=634, h=114) ───────────────────────
-    parts.append(layer_box(24, 634, 1232, 114, "LAYER 5  ·  CROSS-CUTTING TELEMETRY, OBSERVABILITY &amp; COST PLANE", "#334155"))
-    parts.append(node(46, 666, 566, 72, "14", "Tracing &amp; Observability", "watcher_task_history.jsonl · .agents_live/events.jsonl · Mission Control GUI", "partial"))
-    parts.append(node(668, 666, 566, 72, "18", "Token Cost Per Task", "total spend across calls, retries &amp; tool steps vs. pass rate (next upgrade)", "planned"))
+  <!-- Vertical context feed from #07 & #01 into runtime -->
+  <path d="M 980 160 L 980 192 L 382 192 L 382 284" fill="none" stroke="{BUS}" stroke-width="1.3" marker-end="url(#arr)"/>
+  {arrow_label(680, 188, "assembled prompt + cached prefix")}
 
-    # Footer micro-line
-    parts.append('<text x="1256" y="764" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="9.5" fill="#64748B">AI-Age-Notebook  ·  Pure Vector SVG → 4K PNG (3840×2316)  ·  docs: documentation/agentic-ai-techniques.md</text>')
-    parts.append('</svg>')
-    return "\n".join(parts)
+  <!-- Router Decision Diamond #09 -->
+  {diamond(382, 328, 58, 42, "◐ #09", "Router", "cheap vs. pro", "partial")}
+  <line x1="276" y1="328" x2="322" y2="328" stroke="{BUS}" stroke-width="1.4" marker-end="url(#arr)"/>
+  {arrow_label(299, 320, "ok")}
+
+  <!-- Fork bar -->
+  <rect x="470" y="246" width="5" height="164" fill="{INK}"/>
+  <line x1="440" y1="328" x2="468" y2="328" stroke="{BUS}" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <!-- Parallel execution branches inside runtime -->
+  {box(494, 232, 168, 56, "#05", "Subagents (Fan-Out)", "01..06 parallel workers", "active")}
+  {box(494, 300, 168, 56, "#11", "Agent Skills", "SKILL.md on-demand", "active")}
+  {box(494, 368, 168, 56, "#17", "Git Worktrees", "1 branch / parallel agent", "planned")}
+
+  <line x1="475" y1="260" x2="492" y2="260" stroke="{BUS}" stroke-width="1.2" marker-end="url(#arr)"/>
+  <line x1="475" y1="328" x2="492" y2="328" stroke="{BUS}" stroke-width="1.2" marker-end="url(#arr)"/>
+  <line x1="475" y1="396" x2="492" y2="396" stroke="{PLN}" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr-t)"/>
+
+  <!-- Join bar -->
+  <rect x="680" y="246" width="5" height="164" fill="{INK}"/>
+  <line x1="662" y1="260" x2="678" y2="260" stroke="{BUS}" stroke-width="1.2" marker-end="url(#arr)"/>
+  <line x1="662" y1="328" x2="678" y2="328" stroke="{BUS}" stroke-width="1.2" marker-end="url(#arr)"/>
+  <line x1="662" y1="396" x2="678" y2="396" stroke="{PLN}" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr-t)"/>
+
+  <!-- Overnight Loop Controller #06 + State Store -->
+  {box(340, 424, 180, 42, "#06", "Overnight Loop Ctrl", "bounded rounds + stop", "planned")}
+  {datastore(558, 417, 134, 56, "#06", "Loop State", "roadmap + progress", "planned")}
+  <line x1="558" y1="445" x2="522" y2="445" stroke="{PLN}" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arr-t)"/>
+  <path d="M 340 445 L 316 445 L 316 328 L 322 328" fill="none" stroke="{PLN}" stroke-width="1.1" stroke-dasharray="4,3"/>
+  {arrow_label(748, 318, "tool call")}
+
+  <!-- ══ TRUST BOUNDARY VERTICAL DIVIDER ══ -->
+  <line x1="836" y1="202" x2="836" y2="482" stroke="#991B1B" stroke-width="1.8" stroke-dasharray="7,4"/>
+  <rect x="794" y="191" width="84" height="13" fill="#FFFFFF"/>
+  <text x="836" y="201" text-anchor="middle" font-family="Consolas, monospace" font-size="7.2" font-weight="700" fill="#991B1B">TRUST BOUNDARY</text>
+
+  <!-- ══ ZONE 3: TOOL & EXTERNAL I/O BOUNDARY (RIGHT) ══ -->
+  {zone(856, 206, 390, 166, "EXTERNAL TOOLS &amp; APIs  (UNTRUSTED I/O)", "#F8FAFC", "#64748B")}
+
+  {box(874, 232, 162, 56, "#15", "Injection Guardrail", "data ≠ instructions", "partial")}
+  {box(1062, 232, 166, 56, "#10", "MCP Tool Servers", "gdocs·gsheets·gdrive", "active")}
+  {box(968, 304, 186, 54, "#08", "JSON Schema Validator", "typed enums · strict parse", "partial")}
+
+  <!-- Runtime -> Guardrail -> MCP -> Validator -> back -->
+  <path d="M 685 328 L 780 328 L 780 260 L 872 260" fill="none" stroke="{BUS}" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="1036" y1="260" x2="1060" y2="260" stroke="{BUS}" stroke-width="1.3" marker-end="url(#arr)"/>
+  <path d="M 1190 288 L 1190 331 L 1156 331" fill="none" stroke="{BUS}" stroke-width="1.3" marker-end="url(#arr)"/>
+  <path d="M 968 331 L 780 331" fill="none" stroke="{BUS}" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arr)"/>
+  {arrow_label(898, 325, "validated payload")}
+
+  <!-- ══ ZONE 4: LOCAL PRIVATE ZONE (BOTTOM-RIGHT) ══ -->
+  {zone(856, 392, 390, 86, "LOCAL PRIVATE ZONE  (NO CLOUD EGRESS)", "#F1F5F9", "#475569")}
+  {box(874, 408, 354, 54, "#20", "Local Models (Ollama)", "open-weight on local RAM/GPU · sensitive files stay on disk", "planned")}
+  <path d="M 780 331 L 780 435 L 872 435" fill="none" stroke="{PLN}" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#arr-t)"/>
+  <rect x="786" y="422" width="60" height="11" fill="#FFFFFF"/>
+  {arrow_label(816, 430, "offline only")}
+
+  <!-- ══ ZONE 5: VERIFICATION & RESILIENCE PIPELINE ══ -->
+  {zone(34, 508, 860, 102, "VERIFICATION, EVALUATION &amp; RESILIENCE GATE")}
+
+  {box(54, 534, 214, 60, "#19", "Retries &amp; Fallbacks", "backoff 15→30→60s · cap", "active")}
+  {box(306, 534, 224, 60, "#12", "Regression Eval Suite", "rules_gate · sheet_audit · QA", "partial")}
+  {box(568, 534, 206, 60, "#13", "LLM-as-Judge", "Agent 05 rubric + reason", "active")}
+  {diamond(840, 564, 38, 30, "GATE", "PASS?", "", "active")}
+
+  <!-- Runtime -> Verification -->
+  <path d="M 744 328 L 744 494 L 161 494 L 161 532" fill="none" stroke="{BUS}" stroke-width="1.4" marker-end="url(#arr)"/>
+  {arrow_label(450, 490, "candidate artifact / diff")}
+  <line x1="268" y1="564" x2="304" y2="564" stroke="{BUS}" stroke-width="1.3" marker-end="url(#arr)"/>
+  <line x1="530" y1="564" x2="566" y2="564" stroke="{BUS}" stroke-width="1.3" marker-end="url(#arr)"/>
+  <line x1="774" y1="564" x2="800" y2="564" stroke="{BUS}" stroke-width="1.3" marker-end="url(#arr)"/>
+
+  <!-- Fail loopback edge (red) back to HITL/Operator -->
+  <path d="M 840 534 L 840 501 L 216 501 L 216 372" fill="none" stroke="#991B1B" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arr-r)"/>
+  {arrow_label(540, 514, "FAIL → revise / escalate")}
+
+  <!-- PASS -> Publish / Commit -->
+  <rect x="920" y="534" width="150" height="60" rx="2" fill="#ECFDF5" stroke="{ACT}" stroke-width="1.6"/>
+  <text x="995" y="558" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" font-weight="700" fill="{ACT}">OUTPUT SINK</text>
+  <text x="995" y="575" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="{INK}">Publish &amp; Sync</text>
+  <text x="995" y="588" text-anchor="middle" font-family="Consolas, monospace" font-size="8" fill="{SUB}">Drive · Sheet · Git</text>
+  <line x1="878" y1="564" x2="918" y2="564" stroke="{ACT}" stroke-width="1.5" marker-end="url(#arr)"/>
+  {arrow_label(898, 556, "PASS")}
+
+  <!-- ══ CROSS-CUTTING TELEMETRY BUS (BOTTOM) ══ -->
+  <line x1="54" y1="636" x2="1070" y2="636" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3,2"/>
+  {arrow_label(180, 631, "TELEMETRY &amp; SPAN BUS (ASYNC)")}
+
+  <!-- Vertical taps into telemetry bus -->
+  <line x1="161" y1="594" x2="161" y2="636" stroke="#64748B" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="418" y1="594" x2="418" y2="636" stroke="#64748B" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="671" y1="594" x2="671" y2="636" stroke="#64748B" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="995" y1="594" x2="995" y2="636" stroke="#64748B" stroke-width="1" stroke-dasharray="3,2"/>
+
+  {box(54, 650, 420, 62, "#14", "Tracing &amp; Observability", "watcher_task_history · events.jsonl · Mission Control", "partial")}
+  {box(498, 650, 396, 62, "#18", "Token Cost Accounting", "cost per finished task (calls + retries + tools)", "planned")}
+  <line x1="264" y1="636" x2="264" y2="648" stroke="#64748B" stroke-width="1.1" marker-end="url(#arr-t)"/>
+  <line x1="696" y1="636" x2="696" y2="648" stroke="#64748B" stroke-width="1.1" marker-end="url(#arr-t)"/>
+
+  <!-- ══ ENGINEERING TITLE BLOCK / LEGEND (LOWER-RIGHT) ══ -->
+  <rect x="920" y="624" width="326" height="104" fill="#FFFFFF" stroke="{INK}" stroke-width="1.3"/>
+  <line x1="920" y1="650" x2="1246" y2="650" stroke="{INK}" stroke-width="1"/>
+  <line x1="920" y1="696" x2="1246" y2="696" stroke="{INK}" stroke-width="1"/>
+  <text x="932" y="641" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="{INK}">LEGEND &amp; COVERAGE  (N = 20 TECHNIQUES)</text>
+  <rect x="932" y="660" width="12" height="12" fill="#FFFFFF" stroke="{INK}" stroke-width="1.4"/>
+  <rect x="932" y="660" width="3.5" height="12" fill="{ACT}"/>
+  <text x="950" y="670" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="{ACT}">● Active: 9</text>
+  <rect x="1038" y="660" width="12" height="12" fill="#FFFDF7" stroke="{PAR}" stroke-width="1.4"/>
+  <rect x="1038" y="660" width="3.5" height="12" fill="{PAR}"/>
+  <text x="1056" y="670" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="{PAR}">◐ Partial: 7</text>
+  <rect x="1146" y="660" width="12" height="12" fill="#F8FAFC" stroke="{PLN}" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="1164" y="670" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="{PLN}">○ Next: 4</text>
+  <line x1="932" y1="685" x2="958" y2="685" stroke="{BUS}" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="964" y="688" font-family="Consolas, monospace" font-size="8.2" fill="{SUB}">sync flow</text>
+  <line x1="1038" y1="685" x2="1064" y2="685" stroke="#64748B" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arr-t)"/>
+  <text x="1070" y="688" font-family="Consolas, monospace" font-size="8.2" fill="{SUB}">async / planned</text>
+  <line x1="1156" y1="685" x2="1182" y2="685" stroke="#991B1B" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arr-r)"/>
+  <text x="1188" y="688" font-family="Consolas, monospace" font-size="8.2" fill="#991B1B">fail/trust</text>
+  <text x="932" y="715" font-family="Consolas, monospace" font-size="7.8" fill="{SUB}">AI-Age-Notebook · SVG 3840×2280 · agentic-ai-techniques.md</text>
+</svg>"""
 
 
 def main() -> None:
     svg = build_svg()
     OUT_PNG.parent.mkdir(parents=True, exist_ok=True)
-    html = f"<!doctype html><html><body style='margin:0;padding:0;background:#F8FAFC'>{svg}</body></html>"
+    html = f"<!doctype html><html><body style='margin:0;padding:0;background:#FFFFFF'>{svg}</body></html>"
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        page = browser.new_page(viewport={"width": 1280, "height": 772}, device_scale_factor=3)
+        page = browser.new_page(viewport={"width": 1280, "height": 760}, device_scale_factor=3)
         page.set_content(html, wait_until="load")
         page.screenshot(path=str(OUT_PNG), full_page=False)
         browser.close()
