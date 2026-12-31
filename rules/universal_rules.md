@@ -2321,3 +2321,15 @@ _Dedicated standard for all animated Google Slides presentations across every su
   4. **Permanent & Structure-Independent:** Even if note section names, counts, or templates evolve in the future, this requirement **always stays fixed** across **`1. Coding`**, **`2. Development (System Design)`**, **`3. Artificial Intelligence`**, and any future project.
 - **Enforcement:** **Agent 04** inserts the large center-aligned slide links at every matching teaching point, and **Agent 05** audits presence and formatting before `PASS`.
 
+
+### Rule 171: `draw.io` (`app.diagrams.net`) / IEEE CS Systems Schematic Standard for Architecture Diagrams (All Projects, added 2026-12-31)
+
+- **Directive (Mandatory — User Approved Benchmark):** Every technical / systems architecture diagram across **`1. Coding`**, **`2. Development (System Design)`**, and **`3. Artificial Intelligence`** MUST follow the **`draw.io` (`https://app.diagrams.net/`) / IEEE CS Systems Schematic** aesthetic — **NEVER** rounded pastel postcard/infographic grids!
+- **Canonical Reference Implementation:** [`engine/scripts/architecture_diagrams/agentic_20_architecture.py`](../engine/scripts/architecture_diagrams/agentic_20_architecture.py) → [`architecture/architecture image/agentic_20_architecture.png`](../architecture/architecture%20image/agentic_20_architecture.png) (`REV 2.0`, `3840×2280 px`).
+- **Required Technical Notation:**
+  1. **Drafting Sheet & Title Block:** Clean white canvas with subtle drafting grid, crisp top spec strip (`FIG X.Y | TITLE | REV`), and lower-right engineering **Legend & Coverage** block.
+  2. **Rectilinear Nodes & Status Coding:** Sharp `2px` architectural corners with a thin left accent bar — **solid** (`#0F172A` / `#047857` = Active), **amber** (`#B45309` = Partial), **dashed** (`#64748B` = Planned / Not Used Yet).
+  3. **Real CS / UML Shapes:** Diamond decision nodes (`Router`, `HITL Gate`, `PASS?`), parallel fork/join synchronization bars, cylinder datastores, actor boxes, dashed trust/network boundaries (`TRUST BOUNDARY`, `LOCAL PRIVATE ZONE`), and orthogonal Manhattan-routed control/data/async-telemetry buses.
+  4. **Zero Overlap QA:** Visually inspect every rendered 4K PNG via `read_file` before embedding.
+
+
