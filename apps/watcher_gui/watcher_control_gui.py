@@ -1368,6 +1368,36 @@ class WatcherControlApp:
         self.bn_tree.tag_configure("missing", background="#FFFBEB", foreground="#92400E")
         self.bn_tree.tag_configure("clean", background="#ECFDF5", foreground="#065F46")
 
+        # ── PANEL 1C (Pending Tasks Tracker — Red Highlight, 12h AM/PM Clock) ──
+        pt_card = tk.Frame(self.cards_frame, bg="#FFFFFF", padx=12, pady=10, highlightbackground="#DC2626", highlightthickness=2)
+        pt_card.pack(fill="x", pady=(0, 8))
+
+        pt_hdr = tk.Frame(pt_card, bg="#FEE2E2", padx=10, pady=6, highlightbackground="#FCA5A5", highlightthickness=1)
+        pt_hdr.pack(fill="x")
+        self.pt_hdr_var = tk.StringVar(value="⏳ Pending Tasks (0)")
+        tk.Label(pt_hdr, textvariable=self.pt_hdr_var, font=("Segoe UI", 10, "bold"), fg="#991B1B", bg="#FEE2E2").pack(side="left")
+        self._btn(pt_hdr, "🤖 Send Task to Agent", "#DC2626", self.send_pending_task_to_agent, px=9, py=3, font_sz=8).pack(side="right")
+
+        pt_desc = tk.Label(
+            pt_card,
+            text="Manual roadmap & improvement tasks backed by engine/state/pending_tasks.json · Pending items highlighted in RED · 12-hour AM/PM clock.",
+            font=("Segoe UI", 8), fg="#7F1D1D", bg="#FFFFFF", anchor="w", justify="left",
+        )
+        pt_desc.pack(fill="x", pady=(4, 4))
+        pt_card.bind("<Configure>", lambda e, l=pt_desc: l.configure(wraplength=max(260, e.width - 36)))
+
+        pt_cols = (
+            ("id", "#", 30, False, "center"),
+            ("status", "Status", 74, False, "center"),
+            ("title", "Title", 168, True, "w"),
+            ("objective", "Objective", 210, True, "w"),
+            ("why", "Why We Want to Add This", 210, True, "w"),
+            ("added_on", "Added On (12h)", 130, False, "w"),
+        )
+        _, self.pt_tree = self._make_scrollable_tree(pt_card, pt_cols, height=4)
+        self.pt_tree.tag_configure("pending", background="#FEE2E2", foreground="#991B1B")
+        self.pt_tree.tag_configure("done", background="#ECFDF5", foreground="#065F46")
+
         # ── CARDS 2–9: Unified 2-Row Header + Wrapped Bar + Detail Table (Zero Clipped Buttons!) ──
         self.row_widgets: dict[str, dict] = {}
         for w in WATCHERS:
@@ -1705,7 +1735,62 @@ class WatcherControlApp:
         self._log_console(f"\n[{_now_12h_time()}] 📚🤖 BOOK → NOTE UPDATE SENT TO AGENT:\n  {task_desc}\n")
         self._dispatch_prompt_to_agent(PDF_WATCHER_TITLE, "PENDING", task_desc, _now_12h_full())
 
+    def send_pending_task_to_agent(self) -> None:
+        sel = self.pt_tree.selection()
+        if sel:
+            vals = self.pt_tree.item(sel[0], "values")
+            if not vals or str(vals[1]).upper() == "DONE":
+                self.action_var.set("✓ Selected pending task is already DONE")
+                return
+            task_desc = f"[Pending Task #{vals[0]}] {vals[2]} — Objective: {vals[3]} | Why: {vals[4]}"
+        else:
+            pfile = STATE_DIR / "pending_tasks.json"
+            if not pfile.exists():
+                self.action_var.set("No pending_tasks.json found")
+                return
+            data = json.loads(pfile.read_text(encoding="utf-8-sig"))
+            pend = [t for t in data.get("tasks", []) if str(t.get("status", "")).upper() == "PENDING"]
+            if not pend:
+                self.action_var.set("✓ Zero Pending Tasks!")
+                return
+            t = pend[0]
+            task_desc = f"[Pending Task #{t.get('id')}] {t.get('title')} — Objective: {t.get('objective')} | Why: {t.get('why')}"
+        self.nb.select(2)
+        self._log_console(f"\n[{_now_12h_time()}] ⏳🤖 PENDING TASK SENT TO AGENT:\n  {task_desc}\n")
+        self._dispatch_prompt_to_agent("Pending Tasks", "PENDING", task_desc, _now_12h_full())
+
+    def _render_pending_tasks_card(self) -> None:
+        if not hasattr(self, "pt_tree"):
+            return
+        for item in self.pt_tree.get_children():
+            self.pt_tree.delete(item)
+        pfile = STATE_DIR / "pending_tasks.json"
+        tasks: list[dict] = []
+        if pfile.exists():
+            try:
+                tasks = list(json.loads(pfile.read_text(encoding="utf-8-sig")).get("tasks", []))
+            except Exception:
+                tasks = []
+        pend_cnt = sum(1 for t in tasks if str(t.get("status", "")).upper() == "PENDING")
+        self.pt_hdr_var.set(f"⏳ Pending Tasks ({pend_cnt} Pending · {len(tasks)} Total)")
+        for t in tasks:
+            st = str(t.get("status", "PENDING")).upper()
+            tag = "pending" if st == "PENDING" else "done"
+            self.pt_tree.insert(
+                "", "end",
+                values=(
+                    t.get("id", "—"),
+                    st,
+                    t.get("title", "—"),
+                    t.get("objective", "—"),
+                    t.get("why", "—"),
+                    _to_12h(str(t.get("added_on", "—"))),
+                ),
+                tags=(tag,),
+            )
+
     def _render_task_tables(self) -> None:
+        self._render_pending_tasks_card()
         filt = self.task_filter.get()
         inc_all = self.last_audit.get("incomplete", [])
         bn_all = self.last_audit.get("book_note_pending", [])

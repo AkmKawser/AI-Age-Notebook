@@ -1,0 +1,13 @@
+{
+  "updated_at": "2026-12-31 07:33:26 PM",
+  "tasks": [
+    {
+      "id": 1,
+      "status": "PENDING",
+      "title": "Source Combination System (Fix Book-Only Gap)",
+      "objective": "Wire combinable source presets (PDF Books, Courses, Random Files, Web/RFCs/GitHub, and Model's Own Reasoning) into our HITL workflow so choosing 'Book Only' never drops important connecting/organizing explanations that aren't literally written inside the book.",
+      "why": "Pure Book-Only mode leaves out clarifying bridges, structural organization, and practical synthesis; combining user sources with controlled reasoning/official docs yields complete, crystal-clear notes without inventing fake citations.",
+      "added_on": "2026-12-31 07:33 PM"
+    }
+  ]
+}
