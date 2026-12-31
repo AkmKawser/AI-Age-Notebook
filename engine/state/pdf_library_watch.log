@@ -6,3 +6,5 @@
 [2026-12-31 11:26:52 PM] BOOK_NOTE_COVERAGE: checked=24 | written_cats={'Agentic AI': ['0.1', '0.2']} | missing_note=0 | missing_html=0
 [2026-12-31 11:37:55 PM] [ERROR] 'gdrive' CLI not found on PATH - live scan requires Antigravity/plugin environment.
 [2026-12-31 11:38:32 PM] [ERROR] 'gdrive' CLI not found on PATH - live scan requires Antigravity/plugin environment.
+[2027-01-01 12:41:49 AM] PDF Library Watcher daemon started (interval=300s)...
+[2027-01-01 12:41:49 AM] [ERROR] 'gdrive' CLI not found on PATH - live scan requires Antigravity/plugin environment.
