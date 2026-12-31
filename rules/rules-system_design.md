@@ -12,6 +12,7 @@ Rule numbers and category letters are the same as before the split, so every ref
 | 93 | Three-Folder Format Separation (`Step by Step` vs. `Foundations` & `High-Level Design`) + Multi-Diagram 22-Step Mandate | F |
 | 99 | One Drive Folder Per Project (`Projects/Project N - <Name>`) | F |
 | 107 | Case-Study Note Standard | D |
+| 172 | Mandatory Book Source for Web Frameworks & Bundle Size (*Fluent Web Development*, Stefan Baumgartner, 2026) | F |
 
 ---
 
@@ -96,3 +97,22 @@ Every standard note in **`2. Development (System Design)`** follows the universa
 6. **Block 6 Failures:** Cover **3 AM outages, deadlocks, OOM, split-brain, and cascading timeouts**.
 7. **Block 7 Decision Gate & Lock-In:** Include **latency vs. consistency vs. cost vs. availability (`CAP`, `ACID`) trade-offs** (`When NOT to Use`) + **3–5 Active-Recall Check Questions** + **1-Minute Cheat Sheet**.
 8. **Clean Textbook Prose:** Never leak internal rule IDs like `(Rule N)` or `(TOC roadmap: ...)` into reader-facing Google Docs.
+
+---
+
+### Rule 172: Mandatory Book Source for Web Frameworks & Bundle Size (*Fluent Web Development*, added 2026-12-31)
+
+- **Directive:** Whenever starting, writing, or updating **any** System Design note related to **Web Frameworks, Metaframeworks, Rendering, Routing, State Management, or Frontend Assets & Bundling** (including `Application Frameworks` `0.1`, `0.5`, and `0.31`), agents **MUST** consult and pull concrete insights from:
+  - **Title:** *Fluent Web Development: A Practical Guide for Senior Engineers*
+  - **Author:** Stefan Baumgartner
+  - **Publisher / Edition:** O'Reilly Media, First Edition (November 2026) · 319 pp. · ISBN `979-8-341-60868-9`
+  - **Google Drive ID:** `14rOewFAmMpRgZU3wBrWq4h2d4wKzZXlG` (`kawserrabbi3@gmail.com`) · [Open PDF](https://drive.google.com/file/d/14rOewFAmMpRgZU3wBrWq4h2d4wKzZXlG/view)
+  - **Local Path:** `My Drive/All Drive Access [2027]/My Development [2027]/3.SE/1.SYS ARCH or DESIGN/3.BOOKS/2.FRAMEWORKS & LIBRARY/fluent-web-development-practical-senior-engineers.pdf`
+- **Priority Chapters to Pull From:**
+  - **Ch. 1:** *The Love-Hate Relationship with Frameworks* (p. 8)
+  - **Ch. 2:** *JavaScript Tooling* — npm, dependency hell, Vite, bundling (p. 13)
+  - **Ch. 5:** *Rendering* — SSR, CSR, SSG, hydration, islands, resumability, PPR, ISR (p. 89)
+  - **Ch. 6:** *Routing and State Management* (p. 123)
+  - **Ch. 8:** *Writing Bundler-Friendly Code* — *"The Code You Write Is the Code You Ship"*, tree shaking, side effects, code splitting, **Measuring What You Ship / framework bundle size** (pp. 198–207)
+  - **Ch. 9:** *Frameworks* — metaframeworks, coupling, libraries vs. framework, framework spike, five questions before you commit (pp. 227–245)
+- **Citation:** Tag material pulled from this book with yellow-highlighted **`[Source: Fluent Web Development, Ch. X]`** (Rule 141) and list it in `Source Links` Row `8` of the System Design Master Sheet (`1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`).
