@@ -20,20 +20,23 @@ OUT_PNG = REPO / "architecture" / "architecture image" / "agentic_20_architectur
 INK = "#0F172A"
 SUB = "#475569"
 BUS = "#334155"
-ACT = "#047857"      # Active marker
-PAR = "#B45309"      # Partial marker
-PLN = "#64748B"      # Not used marker
+ACT = "#047857"      # Active marker (green)
+ACT_BG = "#DCFCE7"   # Active light green fill
+PAR = "#C2410C"      # Partial marker (orange)
+PAR_BG = "#FFEDD5"   # Partial light orange fill
+PLN = "#111827"      # Not used marker (black & white)
+PLN_BG = "#FFFFFF"   # Not used white fill
 ZONE_BG = "#F8FAFC"
 ZONE_BD = "#94A3B8"
 
 
 def box(x: int, y: int, w: int, h: int, code: str, title: str, detail: str, status: str) -> str:
     if status == "active":
-        bd, sw, dash, fill, tag_col, tag = INK, 1.5, "", "#FFFFFF", ACT, "●"
+        bd, sw, dash, fill, tag_col, tag = ACT, 1.5, "", ACT_BG, ACT, "●"
     elif status == "partial":
-        bd, sw, dash, fill, tag_col, tag = PAR, 1.5, "", "#FFFDF7", PAR, "◐"
+        bd, sw, dash, fill, tag_col, tag = PAR, 1.5, "", PAR_BG, PAR, "◐"
     else:
-        bd, sw, dash, fill, tag_col, tag = PLN, 1.3, 'stroke-dasharray="5,3"', "#F8FAFC", PLN, "○"
+        bd, sw, dash, fill, tag_col, tag = PLN, 1.3, 'stroke-dasharray="5,3"', PLN_BG, PLN, "○"
     cx = x + w / 2
     return f"""
     <g>
@@ -46,9 +49,9 @@ def box(x: int, y: int, w: int, h: int, code: str, title: str, detail: str, stat
 
 
 def diamond(cx: int, cy: int, rx: int, ry: int, code: str, line1: str, line2: str, status: str) -> str:
-    bd = INK if status == "active" else (PAR if status == "partial" else PLN)
-    fill = "#FFFFFF" if status == "active" else "#FFFDF7"
-    tc = ACT if status == "active" else PAR
+    bd = ACT if status == "active" else (PAR if status == "partial" else PLN)
+    fill = ACT_BG if status == "active" else (PAR_BG if status == "partial" else PLN_BG)
+    tc = ACT if status == "active" else (PAR if status == "partial" else PLN)
     pts = f"{cx},{cy-ry} {cx+rx},{cy} {cx},{cy+ry} {cx-rx},{cy}"
     return f"""
     <g>
@@ -60,9 +63,9 @@ def diamond(cx: int, cy: int, rx: int, ry: int, code: str, line1: str, line2: st
 
 
 def datastore(x: int, y: int, w: int, h: int, code: str, title: str, detail: str, status: str) -> str:
-    bd = INK if status == "active" else PLN
+    bd = ACT if status == "active" else PLN
     dash = "" if status == "active" else 'stroke-dasharray="4,3"'
-    fill = "#FFFFFF" if status == "active" else "#F8FAFC"
+    fill = ACT_BG if status == "active" else PLN_BG
     tc = ACT if status == "active" else PLN
     ry = 7
     cx = x + w / 2
@@ -255,13 +258,13 @@ def build_svg() -> str:
   <line x1="920" y1="650" x2="1246" y2="650" stroke="{INK}" stroke-width="1"/>
   <line x1="920" y1="696" x2="1246" y2="696" stroke="{INK}" stroke-width="1"/>
   <text x="932" y="641" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="{INK}">LEGEND &amp; COVERAGE  (N = 20 TECHNIQUES)</text>
-  <rect x="932" y="660" width="12" height="12" fill="#FFFFFF" stroke="{INK}" stroke-width="1.4"/>
+  <rect x="932" y="660" width="12" height="12" fill="{ACT_BG}" stroke="{ACT}" stroke-width="1.4"/>
   <rect x="932" y="660" width="3.5" height="12" fill="{ACT}"/>
   <text x="950" y="670" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="{ACT}">● Active: 9</text>
-  <rect x="1038" y="660" width="12" height="12" fill="#FFFDF7" stroke="{PAR}" stroke-width="1.4"/>
+  <rect x="1038" y="660" width="12" height="12" fill="{PAR_BG}" stroke="{PAR}" stroke-width="1.4"/>
   <rect x="1038" y="660" width="3.5" height="12" fill="{PAR}"/>
   <text x="1056" y="670" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="{PAR}">◐ Partial: 7</text>
-  <rect x="1146" y="660" width="12" height="12" fill="#F8FAFC" stroke="{PLN}" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <rect x="1146" y="660" width="12" height="12" fill="{PLN_BG}" stroke="{PLN}" stroke-width="1.2" stroke-dasharray="3,2"/>
   <text x="1164" y="670" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="{PLN}">○ Next: 4</text>
   <line x1="932" y1="685" x2="958" y2="685" stroke="{BUS}" stroke-width="1.3" marker-end="url(#arr)"/>
   <text x="964" y="688" font-family="Consolas, monospace" font-size="8.2" fill="{SUB}">sync flow</text>
