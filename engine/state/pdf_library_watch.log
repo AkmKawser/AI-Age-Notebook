@@ -3,3 +3,4 @@
    {'ts': '2026-12-31 11:26:49 PM', 'event': 'ADDED', 'id': '1N8pLhin-qsMWgckx0x6eW942yhYSHClF', 'name': 'Building Agentic AI Systems.....pdf', 'rel_dir': '', 'root': '3.AGENTIC AI/.BOOKS'}
    {'ts': '2026-12-31 11:26:49 PM', 'event': 'ADDED', 'id': '1QYODXKD9Jt6osO8RyVJLdZrP7zEA0y6X', 'name': 'agentic-graphrag-integrating-graphs-enterprise-ai.pdf', 'rel_dir': '2.GENERATIVE AI/RAG', 'root': '3.AGENTIC AI/.BOOKS'}
 [2026-12-31 11:26:49 PM] [OK] Live scan finished in 29s (110 PDFs).
+[2026-12-31 11:26:52 PM] BOOK_NOTE_COVERAGE: checked=24 | written_cats={'Agentic AI': ['0.1', '0.2']} | missing_note=0 | missing_html=0

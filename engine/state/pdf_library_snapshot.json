@@ -507,7 +507,16 @@
       "drive_added_at": "2026-12-30 08:32:52 AM",
       "synced_at": "2026-12-31 11:26:49 PM",
       "added_at": "2026-12-31 11:26:49 PM",
-      "in_sheet": false
+      "in_sheet": false,
+      "category": "Generative AI",
+      "top_category": "Generative AI",
+      "related_written_notes": [],
+      "used_in_notes": [],
+      "missing_from_notes": [],
+      "note_sync_status": "— Planned Only",
+      "html_used_in_notes": [],
+      "html_missing_from_notes": [],
+      "html_sync_status": "— Planned Only"
     },
     {
       "id": "1boVtZl9h4Fbp2vFlXhHxO7HImuQOR3JN",
@@ -600,7 +609,25 @@
       "drive_added_at": "2026-12-31 11:04:43 PM",
       "synced_at": "2026-12-31 11:26:49 PM",
       "added_at": "2026-12-31 11:26:49 PM",
-      "in_sheet": false
+      "in_sheet": false,
+      "category": "Agentic AI",
+      "top_category": "Agentic AI",
+      "related_written_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "used_in_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "missing_from_notes": [],
+      "note_sync_status": "✓ Synced (0.1, 0.2)",
+      "html_used_in_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "html_missing_from_notes": [],
+      "html_sync_status": "✓ Synced (0.1, 0.2)"
     }
   ],
   "books": {
@@ -2144,5 +2171,12 @@
       "createdTime": "2026-12-29T01:18:25.127Z",
       "modifiedTime": "2026-12-28T15:22:51.613Z"
     }
+  },
+  "coverage_updated_at": "2026-12-31 11:26:52 PM",
+  "written_notes_by_category": {
+    "Agentic AI": [
+      "0.1",
+      "0.2"
+    ]
   }
 }
