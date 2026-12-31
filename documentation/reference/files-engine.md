@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1656 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1657 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -332,6 +332,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 
 | File | Purpose | Use case |
 |---|---|---|
+| `agentic_20_architecture.py` | Render the pure-SVG 4K Agentic AI 20-Technique Layered Architecture Diagram. | Draws one architecture picture |
 | `architecture_overview.py` | Draws architecture/architecture image/architecture_overview.png. Run: python engine/scripts/architecture_diagrams/architecture_overview.py | Draws one architecture picture |
 | `copyright_mark.py` | The AkmKawser copyright mark every architecture picture carries: a faint tiled text and a corner line. | Draws one architecture picture |
 | `courses_and_books.py` | Draws architecture/architecture image/courses_and_books.png. Run: python engine/scripts/architecture_diagrams/courses_and_books.py | Draws one architecture picture |

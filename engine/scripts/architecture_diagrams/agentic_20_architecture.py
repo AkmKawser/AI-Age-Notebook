@@ -51,7 +51,7 @@ def layer_box(x: int, y: int, w: int, h: int, label: str, accent: str) -> str:
 
 def build_svg() -> str:
     parts = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="740" viewBox="0 0 1280 740">',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="772" viewBox="0 0 1280 772">',
         '<defs>',
         '  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">',
         '    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>',
@@ -63,7 +63,7 @@ def build_svg() -> str:
         '    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>',
         '  </marker>',
         '</defs>',
-        '<rect x="0" y="0" width="1280" height="740" fill="#F8FAFC"/>',
+        '<rect x="0" y="0" width="1280" height="772" fill="#F8FAFC"/>',
         # Header bar (clean technical title, NOT poster art)
         '<rect x="24" y="18" width="1232" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>',
         '<text x="42" y="42" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#0F172A">AI-Age-Notebook — 20-Technique Agentic AI System Architecture</text>',
@@ -158,13 +158,13 @@ def build_svg() -> str:
     parts.append('<path d="M 330 618 L 330 632" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr-dash)"/>')
     parts.append('<path d="M 950 618 L 950 632" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr-dash)"/>')
 
-    # ── LAYER 5: TELEMETRY & COST PLANE (y=634, h=90) ────────────────────────
-    parts.append(layer_box(24, 634, 1232, 90, "LAYER 5  ·  CROSS-CUTTING TELEMETRY, OBSERVABILITY &amp; COST PLANE", "#334155"))
-    parts.append(node(46, 661, 566, 54, "14", "Tracing &amp; Observability", "watcher_task_history.jsonl · .agents_live/events.jsonl · Mission Control GUI", "partial"))
-    parts.append(node(668, 661, 566, 54, "18", "Token Cost Per Task", "total spend across calls, retries &amp; tool steps vs. pass rate (next upgrade)", "planned"))
+    # ── LAYER 5: TELEMETRY & COST PLANE (y=634, h=114) ───────────────────────
+    parts.append(layer_box(24, 634, 1232, 114, "LAYER 5  ·  CROSS-CUTTING TELEMETRY, OBSERVABILITY &amp; COST PLANE", "#334155"))
+    parts.append(node(46, 666, 566, 72, "14", "Tracing &amp; Observability", "watcher_task_history.jsonl · .agents_live/events.jsonl · Mission Control GUI", "partial"))
+    parts.append(node(668, 666, 566, 72, "18", "Token Cost Per Task", "total spend across calls, retries &amp; tool steps vs. pass rate (next upgrade)", "planned"))
 
     # Footer micro-line
-    parts.append('<text x="1256" y="735" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="9.5" fill="#64748B">AI-Age-Notebook  ·  Pure Vector SVG → 4K PNG (3840×2220)  ·  docs: documentation/agentic-ai-techniques.md</text>')
+    parts.append('<text x="1256" y="764" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="9.5" fill="#64748B">AI-Age-Notebook  ·  Pure Vector SVG → 4K PNG (3840×2316)  ·  docs: documentation/agentic-ai-techniques.md</text>')
     parts.append('</svg>')
     return "\n".join(parts)
 
@@ -175,7 +175,7 @@ def main() -> None:
     html = f"<!doctype html><html><body style='margin:0;padding:0;background:#F8FAFC'>{svg}</body></html>"
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        page = browser.new_page(viewport={"width": 1280, "height": 740}, device_scale_factor=3)
+        page = browser.new_page(viewport={"width": 1280, "height": 772}, device_scale_factor=3)
         page.set_content(html, wait_until="load")
         page.screenshot(path=str(OUT_PNG), full_page=False)
         browser.close()

@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-88 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+89 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -85,6 +85,7 @@ How the project is designed.
 
 | File | Purpose | Use case |
 |---|---|---|
+| `agentic_20_architecture.png` | Picture: Agentic 20 architecture | Shown in the README; redrawn by watch_architecture.py |
 | `architecture_overview.png` | Picture: Architecture overview | Shown in the README; redrawn by watch_architecture.py |
 | `courses_and_books.png` | Picture: Courses and books | Shown in the README; redrawn by watch_architecture.py |
 | `folder_structure.png` | Picture: Folder structure | Shown in the README; redrawn by watch_architecture.py |
