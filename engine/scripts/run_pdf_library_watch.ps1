@@ -55,7 +55,7 @@ function Scan-PdfFolder([string]$id, [string]$rel, [string]$rootId, [string]$roo
     $lastErr = ($raw -join " ").Trim()
     if ($lastErr -match "RATE_LIMIT|rateLimitExceeded|403") {
       $wait = 8 * $a
-      Write-WatchLog "[WARN] Rate limit on '$rel' ($id) — retry $a/3 in ${wait}s"
+      Write-WatchLog "[WARN] Rate limit on '$rel' ($id) - retry $a/3 in ${wait}s"
       Start-Sleep -Seconds $wait
     } else {
       $script:scanErrors++
@@ -69,7 +69,7 @@ function Scan-PdfFolder([string]$id, [string]$rel, [string]$rootId, [string]$roo
 
 function Invoke-OnePdfScan {
   if (-not (Get-Command gdrive -ErrorAction SilentlyContinue)) {
-    Write-WatchLog "[ERROR] 'gdrive' CLI not found on PATH — live scan requires Antigravity/plugin environment."
+    Write-WatchLog "[ERROR] 'gdrive' CLI not found on PATH - live scan requires Antigravity/plugin environment."
     return
   }
   $sw = [System.Diagnostics.Stopwatch]::StartNew()
@@ -78,12 +78,12 @@ function Invoke-OnePdfScan {
   $script:scanErrors = 0
   foreach ($f in $cfg.folders) {
     $acct = if ($f.account) { $f.account } else { $DefaultAccount }
-    Write-WatchLog "Scanning $($f.label) ($($f.id)) [$acct · PDF only]..."
+    Write-WatchLog "Scanning $($f.label) ($($f.id)) [$acct | PDF only]..."
     Scan-PdfFolder $f.id "" $f.id $f.label $f.subject $acct
   }
   $sw.Stop()
   if ($script:out.Count -eq 0 -or $script:scanErrors -gt 0) {
-    Write-WatchLog "[ABORT] Found $($script:out.Count) PDFs with $($script:scanErrors) error(s) in $([int]$sw.Elapsed.TotalSeconds)s — snapshot NOT overwritten."
+    Write-WatchLog "[ABORT] Found $($script:out.Count) PDFs with $($script:scanErrors) error(s) in $([int]$sw.Elapsed.TotalSeconds)s - snapshot NOT overwritten."
     return
   }
   $script:out | ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 $tmpJson
@@ -101,7 +101,7 @@ function Invoke-OnePdfScan {
     Write-WatchLog $covOut.Trim()
     Remove-Item -ErrorAction SilentlyContinue $tmpXlsx
   } else {
-    Write-WatchLog "[WARN] Could not export AI Master Sheet for coverage check — running --html-only."
+    Write-WatchLog "[WARN] Could not export AI Master Sheet for coverage check - running --html-only."
     python (Join-Path $repo "engine\scripts\sync_book_note_coverage.py") --html-only | Out-Null
   }
 }

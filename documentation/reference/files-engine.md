@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1659 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1660 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -1379,6 +1379,7 @@ The Networking series: note text, learning lists and builders.
 | `pdf_library_events.jsonl` | File: Pdf library events | Kept with this topic |
 | `pdf_library_snapshot.json` | Data or settings: Pdf library snapshot | Read by the script of the same area |
 | `pdf_library_status.md` | Note: Pdf library status | Read for this topic |
+| `pdf_library_watch.log` | File: Pdf library watch | Kept with this topic |
 | `pdf_library_watch_config.json` | Data or settings: Pdf library watch config | Read by the script of the same area |
 | `pending_tasks.json` | Data or settings: Pending tasks | Read by the script of the same area |
 | `sheet_autosync_log.md` | Note: Sheet autosync log | Read for this topic |
