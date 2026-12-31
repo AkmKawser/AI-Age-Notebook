@@ -1280,9 +1280,45 @@ class WatcherControlApp:
         left_wrap.bind("<Enter>", lambda e: canvas.bind_all("<MouseWheel>", _on_wheel))
         left_wrap.bind("<Leave>", lambda e: canvas.unbind_all("<MouseWheel>"))
 
-        # ── CARD 1: PDF Book Library Watcher (Clean 2-Row Header — Zero Clipped Buttons!) ──
-        pdf_card = tk.Frame(self.cards_frame, bg="#FFFFFF", padx=12, pady=10, highlightbackground="#D97706", highlightthickness=2)
-        pdf_card.pack(fill="x", pady=(4, 8))
+        # ── CARD 1 (ALWAYS #1 AT TOP): Standalone Pending Tasks Watcher (Clean Standard Card Format) ──
+        pt_card = tk.Frame(self.cards_frame, bg="#FFFFFF", padx=12, pady=10, highlightbackground="#CBD5E1", highlightthickness=1)
+        pt_card.pack(fill="x", pady=(4, 8))
+
+        pt_top = tk.Frame(pt_card, bg="#FFFFFF")
+        pt_top.pack(fill="x")
+        tk.Label(pt_top, text="●", font=("Segoe UI", 13, "bold"), fg="#0F172A", bg="#FFFFFF", width=2).pack(side="left")
+        tk.Label(pt_top, text="⏳ Pending Tasks", font=("Segoe UI", 11, "bold"), fg="#0F172A", bg="#FFFFFF").pack(side="left", padx=(2, 6))
+        self.pt_hdr_var = tk.StringVar(value="0 Pending · 0 Total")
+        tk.Label(pt_top, textvariable=self.pt_hdr_var, font=("Segoe UI", 8, "bold"), fg="#991B1B", bg="#FEE2E2", padx=8, pady=3).pack(side="right")
+
+        pt_desc = tk.Label(
+            pt_card,
+            text="Manual roadmap & improvement tasks backed by engine/state/pending_tasks.json · Pending items marked red · 12-hour AM/PM clock.",
+            font=("Segoe UI", 9), fg="#475569", bg="#FFFFFF", anchor="w", justify="left",
+        )
+        pt_desc.pack(fill="x", padx=(24, 0), pady=(2, 0))
+        pt_card.bind("<Configure>", lambda e, l=pt_desc: l.configure(wraplength=max(260, e.width - 52)))
+
+        pt_ctrl = tk.Frame(pt_card, bg="#FFFFFF")
+        pt_ctrl.pack(fill="x", padx=(24, 0), pady=(6, 4))
+        self._btn(pt_ctrl, "🤖 Send Task to Agent", "#4F46E5", self.send_pending_task_to_agent, px=8, py=3, font_sz=8).pack(side="right")
+        self._btn(pt_ctrl, "📄 Open JSON", "#64748B", lambda: os.startfile(str(STATE_DIR / "pending_tasks.json")), px=7, py=3, font_sz=8).pack(side="right", padx=(0, 4))
+
+        pt_cols = (
+            ("id", "#", 30, False, "center"),
+            ("status", "Status", 74, False, "center"),
+            ("title", "Title", 168, True, "w"),
+            ("objective", "Objective", 210, True, "w"),
+            ("why", "Why We Want to Add This", 210, True, "w"),
+            ("added_on", "Added On (12h)", 130, False, "w"),
+        )
+        _, self.pt_tree = self._make_scrollable_tree(pt_card, pt_cols, height=4)
+        self.pt_tree.tag_configure("pending", background="#FEF2F2", foreground="#B91C1C")
+        self.pt_tree.tag_configure("done", background="#ECFDF5", foreground="#065F46")
+
+        # ── CARD 2: PDF Book Library Watcher (ONE Unified Card Containing Both Related Book Tables) ──
+        pdf_card = tk.Frame(self.cards_frame, bg="#FFFFFF", padx=12, pady=10, highlightbackground="#CBD5E1", highlightthickness=1)
+        pdf_card.pack(fill="x", pady=(0, 8))
 
         # Row 1: Dot + Title on Left | State Pill + Task Pill on Right
         ptop = tk.Frame(pdf_card, bg="#FFFFFF")
@@ -1321,6 +1357,7 @@ class WatcherControlApp:
             pdf_card, "Checking PDF snapshot…", bg="#ECFDF5", accent_col="#059669", fg="#065F46", bold=True,
         )
 
+        # Sub-table A (inside PDF Book Library Watcher): Newly Added PDF Books
         new_hdr = tk.Frame(pdf_card, bg="#FFFBEB", padx=8, pady=4)
         new_hdr.pack(fill="x", pady=(6, 0), padx=(24, 0))
         self.pdf_new_hdr_var = tk.StringVar(value="Newly Added PDF Books (Newest Google Drive Upload First — Latest at Top)")
@@ -1338,23 +1375,20 @@ class WatcherControlApp:
         )
         _, self.pdf_books_tree = self._make_scrollable_tree(pdf_card, pdf_cols, height=7)
 
-        # ── PANEL 1B (STACKED RIGHT BELOW PDF BOOK LIBRARY WATCHER): Book → Note & HTML Content Updates Pending ──
-        bn_card = tk.Frame(self.cards_frame, bg="#FFFFFF", padx=12, pady=10, highlightbackground="#7C3AED", highlightthickness=2)
-        bn_card.pack(fill="x", pady=(0, 8))
-
-        bn_hdr = tk.Frame(bn_card, bg="#EDE9FE", padx=10, pady=6, highlightbackground="#C4B5FD", highlightthickness=1)
-        bn_hdr.pack(fill="x")
+        # Sub-table B (NESTED INSIDE PDF Book Library Watcher): Book → Note & HTML Content Updates Pending
+        bn_hdr = tk.Frame(pdf_card, bg="#EDE9FE", padx=8, pady=4, highlightbackground="#C4B5FD", highlightthickness=1)
+        bn_hdr.pack(fill="x", pady=(10, 0), padx=(24, 0))
         self.bn_hdr_var = tk.StringVar(value="📚 Book → Note & HTML Content Updates Pending (0)")
-        tk.Label(bn_hdr, textvariable=self.bn_hdr_var, font=("Segoe UI", 10, "bold"), fg="#5B21B6", bg="#EDE9FE").pack(side="left")
-        self._btn(bn_hdr, "🤖 Send Book(s) to Agent", "#6D28D9", self.send_missing_book_to_agent, px=9, py=3, font_sz=8).pack(side="right")
+        tk.Label(bn_hdr, textvariable=self.bn_hdr_var, font=("Segoe UI", 9, "bold"), fg="#5B21B6", bg="#EDE9FE").pack(side="left")
+        self._btn(bn_hdr, "🤖 Send Book(s) to Agent", "#6D28D9", self.send_missing_book_to_agent, px=8, py=2, font_sz=8).pack(side="right")
 
         bn_desc = tk.Label(
-            bn_card,
+            pdf_card,
             text="Showing ONLY books missing integration in existing written Notes or paired HTML Decks. Planned Only & fully synced books are excluded.",
             font=("Segoe UI", 8), fg="#4C1D95", bg="#FFFFFF", anchor="w", justify="left",
         )
-        bn_desc.pack(fill="x", pady=(4, 4))
-        bn_card.bind("<Configure>", lambda e, l=bn_desc: l.configure(wraplength=max(260, e.width - 36)))
+        bn_desc.pack(fill="x", padx=(24, 0), pady=(3, 3))
+        pdf_card.bind("<Configure>", lambda e, l=bn_desc: l.configure(wraplength=max(260, e.width - 52)), add="+")
 
         bn_cols = (
             ("ord", "#", 28, False, "center"),
@@ -1364,39 +1398,9 @@ class WatcherControlApp:
             ("category", "Category", 125, False, "w"),
             ("drive_at", "Added to Drive (12h)", 140, False, "w"),
         )
-        _, self.bn_tree = self._make_scrollable_tree(bn_card, bn_cols, height=6)
+        _, self.bn_tree = self._make_scrollable_tree(pdf_card, bn_cols, height=5)
         self.bn_tree.tag_configure("missing", background="#FFFBEB", foreground="#92400E")
         self.bn_tree.tag_configure("clean", background="#ECFDF5", foreground="#065F46")
-
-        # ── PANEL 1C (Pending Tasks Tracker — Red Highlight, 12h AM/PM Clock) ──
-        pt_card = tk.Frame(self.cards_frame, bg="#FFFFFF", padx=12, pady=10, highlightbackground="#DC2626", highlightthickness=2)
-        pt_card.pack(fill="x", pady=(0, 8))
-
-        pt_hdr = tk.Frame(pt_card, bg="#FEE2E2", padx=10, pady=6, highlightbackground="#FCA5A5", highlightthickness=1)
-        pt_hdr.pack(fill="x")
-        self.pt_hdr_var = tk.StringVar(value="⏳ Pending Tasks (0)")
-        tk.Label(pt_hdr, textvariable=self.pt_hdr_var, font=("Segoe UI", 10, "bold"), fg="#991B1B", bg="#FEE2E2").pack(side="left")
-        self._btn(pt_hdr, "🤖 Send Task to Agent", "#DC2626", self.send_pending_task_to_agent, px=9, py=3, font_sz=8).pack(side="right")
-
-        pt_desc = tk.Label(
-            pt_card,
-            text="Manual roadmap & improvement tasks backed by engine/state/pending_tasks.json · Pending items highlighted in RED · 12-hour AM/PM clock.",
-            font=("Segoe UI", 8), fg="#7F1D1D", bg="#FFFFFF", anchor="w", justify="left",
-        )
-        pt_desc.pack(fill="x", pady=(4, 4))
-        pt_card.bind("<Configure>", lambda e, l=pt_desc: l.configure(wraplength=max(260, e.width - 36)))
-
-        pt_cols = (
-            ("id", "#", 30, False, "center"),
-            ("status", "Status", 74, False, "center"),
-            ("title", "Title", 168, True, "w"),
-            ("objective", "Objective", 210, True, "w"),
-            ("why", "Why We Want to Add This", 210, True, "w"),
-            ("added_on", "Added On (12h)", 130, False, "w"),
-        )
-        _, self.pt_tree = self._make_scrollable_tree(pt_card, pt_cols, height=4)
-        self.pt_tree.tag_configure("pending", background="#FEE2E2", foreground="#991B1B")
-        self.pt_tree.tag_configure("done", background="#ECFDF5", foreground="#065F46")
 
         # ── CARDS 2–9: Unified 2-Row Header + Wrapped Bar + Detail Table (Zero Clipped Buttons!) ──
         self.row_widgets: dict[str, dict] = {}
