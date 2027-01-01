@@ -5568,3 +5568,8 @@ This file records the chronological session log of all user requests, architectu
 - Built a zero-dependency, offline-ready **HTML5 interactive presentation app** (`20` slides, all **`24` pure-SVG 4K diagrams** in `images/`, zero templates).
 - Includes click-to-reveal step animations, **all 8 Communication Patterns** (dual live-path skeleton + OSI wire diagram reveal per pattern), **interactive Rate Limiter simulator** (4 taps → `HTTP 202` ×3 → `HTTP 429`), **click-to-reveal Recall Quiz**, **Slide Grid (`G`)**, **Speaker Notes (`N`)**, **Replay (`R`)**, and **Fullscreen (`F`)**.
 - Verified live at `http://127.0.0.1:8765/` via `browser` subagent: **`24/24` images `200 OK`**, `0` JS errors, smooth step-by-step animations verified, tab left open on Slide 2.
+
+## 2027-01-01 — Project 2 docs: seven fixes and a system design diagram
+- Fixed in docs 0.0, 1.1, 1.2 and 1.5: brief status, PHP support dates, backup frequency, video hosting wording, coupon release, video tutorials release, and two missing order states (On hold → Failed, Paid → Refunded).
+- Drew the system design diagram (`architecture/architecture image/project2_wordpress_architecture.svg` and 3840×2280 `.png`). Design only; the build stays on hold.
+- Open: Figure 3 in doc 1.2 does not yet show the two new order states.
