@@ -193,7 +193,7 @@ See [`multi_agent/MULTI_AGENT_GUIDE.md`](multi_agent/MULTI_AGENT_GUIDE.md), [`mu
 
 ## 5. Watcher Mission Control GUI & 9 Live Daemons (`watcher_gui/`)
 
-All background automation is managed from the **Windows Taskbar Desktop App** (**`AI-Age Watcher Control.lnk`** inside [`apps/`](apps/) → [`apps/watcher_gui/watcher_control_gui.py`](apps/watcher_gui/watcher_control_gui.py) with custom multi-resolution icon [`apps/watcher_gui/watcher_app.ico`](apps/watcher_gui/watcher_app.ico)) — or started headless from PowerShell:
+All background automation is managed from the **Windows Taskbar Desktop App** (**`Multi-Agent Watcher Control.lnk`** inside [`apps/`](apps/) → [`apps/watcher_gui/watcher_control_gui.py`](apps/watcher_gui/watcher_control_gui.py) with custom multi-resolution icon [`apps/watcher_gui/watcher_app.ico`](apps/watcher_gui/watcher_app.ico)) — or started headless from PowerShell:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File engine\scripts\start_watchers.ps1

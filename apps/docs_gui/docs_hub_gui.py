@@ -1,4 +1,4 @@
-"""Multi-Agent Notebook Content Writing Manual — Live-reading Python Tkinter Desktop App.
+"""Multi-Agent Architecture and Rules Hub — Live-reading Python Tkinter Desktop App.
 
 Reads repository documentation, rules, live JSON state snapshots, multi-agent specs,
 and architecture PNG diagrams directly from disk on launch and on Reload. Matches
@@ -560,11 +560,11 @@ class MarkdownViewer(tk.Frame):
 # ── Main Application ─────────────────────────────────────────────────────────
 
 class DocsHubApp:
-    """Main Tkinter window for Multi-Agent Notebook Content Writing Manual."""
+    """Main Tkinter window for Multi-Agent Architecture and Rules Hub."""
 
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
-        self.root.title("Multi-Agent Notebook Content Writing Manual")
+        self.root.title("Multi-Agent Architecture and Rules Hub")
         self.root.geometry("1360x840")
         self.root.minsize(1050, 660)
         self.root.configure(bg=BG_APP)
@@ -648,7 +648,7 @@ class DocsHubApp:
         left.pack(side="left", fill="x", expand=True)
         tk.Label(
             left,
-            text="Multi-Agent Notebook Content Writing Manual",
+            text="Multi-Agent Architecture and Rules Hub",
             font=("Segoe UI", 15, "bold"),
             fg="#FFFFFF",
             bg=NAVY,

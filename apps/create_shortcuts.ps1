@@ -5,18 +5,18 @@ $wsh = New-Object -ComObject WScript.Shell
 
 $shortcuts = @(
   @{
-    Name = "AI-Age Watcher Control.lnk"
+    Name = "Multi-Agent Watcher Control.lnk"
     Py   = Join-Path $PSScriptRoot "watcher_gui\watcher_control_gui.py"
     Ico  = Join-Path $PSScriptRoot "watcher_gui\watcher_app.ico"
     Dir  = Join-Path $PSScriptRoot "watcher_gui"
-    Desc = "Multi-Agent-Notebook Watcher Mission Control (9 live daemons, Note + HTML Sync)"
+    Desc = "Multi-Agent Watcher Control (9 live daemons, Note + HTML Sync)"
   },
   @{
-    Name = "Multi-Agent Notebook Content Writing Manual.lnk"
+    Name = "Multi-Agent Architecture and Rules Hub.lnk"
     Py   = Join-Path $PSScriptRoot "docs_gui\docs_hub_gui.py"
     Ico  = Join-Path $PSScriptRoot "docs_gui\docs_app.ico"
     Dir  = Join-Path $PSScriptRoot "docs_gui"
-    Desc = "Multi-Agent Notebook Content Writing Manual (Content Writing, Universal Rules & Dedicated Rules)"
+    Desc = "Multi-Agent Architecture and Rules Hub (Content Writing, Universal Rules & Dedicated Rules)"
   }
 )
 
