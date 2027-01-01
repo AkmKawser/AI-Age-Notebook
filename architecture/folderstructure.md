@@ -1,19 +1,19 @@
 # Canonical Folder Structure Blueprint (4-Plane Architecture · Single Branch `main`)
 
-This document details the complete canonical filesystem topology of **AI-Age-Notebook** on **`main`** — hosting **Single-Agent Mode**, the **6-Agent Pipeline (`multi_agent/`)**, **Standalone Interactive HTML Decks (`presentations/`)**, **9 Live Background Watchers**, and the **Windows Taskbar Mission Control GUI (`watcher_gui/`)**. All final Docs, raw PDFs, caches, and Master Sheets live on Google Drive.
+This document details the complete canonical filesystem topology of **Multi-Agent-Notebook** on **`main`** — hosting **Single-Agent Mode**, the **6-Agent Pipeline (`multi_agent/`)**, **Standalone Interactive HTML Decks (`presentations/`)**, **9 Live Background Watchers**, and the **Windows Taskbar Mission Control GUI (`watcher_gui/`)**. All final Docs, raw PDFs, caches, and Master Sheets live on Google Drive.
 
 ---
 
 ## 1. Repository Tree
 
 ```
-AI-Age-Notebook/   (branch: main)
+Multi-Agent-Notebook/   (branch: main)
 ├── README.md, AGENTS.md, CLAUDE.md, LICENSE
 ├── .gitignore                      # Strictly ignores ONLY Ingestion/Random/ and .agents_live/
 ├── .agents/  .claude/              # Hooks and settings of the agents
 ├── apps/                           # ★ Plane 4: All Windows Taskbar Desktop Apps (.lnk launchers)
 │   ├── AI-Age Watcher Control.lnk       # Taskbar-pinnable shortcut (custom icon)
-│   ├── AI-Age Notebook Content Writing Manual.lnk # Taskbar-pinnable shortcut (custom icon)
+│   ├── Multi-Agent Notebook Content Writing Manual.lnk # Taskbar-pinnable shortcut (custom icon)
 │   ├── create_shortcuts.ps1             # Regenerate .lnk shortcuts if repo moves
 │   ├── README.md                        # How to pin & use both apps
 │   ├── watcher_gui/                     # Mission Control GUI (`watcher_control_gui.py`, `Watcher_Control.vbs`, `watcher_app.ico`)

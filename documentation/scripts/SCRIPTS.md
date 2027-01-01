@@ -749,6 +749,6 @@ These did one job once, or hold the content of one note or deck. They are kept f
 |---|---|
 | [`scaffold_engine.py`](../../engine/scripts/scaffold_engine.py) | Automated Query Subfolder Creator & Real-Time Directory Watcher |
 | [`watch_chatlog.py`](../../engine/scripts/watch_chatlog.py) | Watcher for chat/chatLog.md. |
-| [`finish_folder_rename.ps1`](../../engine/scripts/finish_folder_rename.ps1) | Renamed the old local folder to AI-Age-Notebook. |
+| [`finish_folder_rename.ps1`](../../engine/scripts/finish_folder_rename.ps1) | Renamed the old local folder to Multi-Agent-Notebook. |
 
 Descriptions for scripts that have none of their own were worked out from their names and code.

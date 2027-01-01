@@ -268,7 +268,7 @@ def build_svg() -> str:
   <text x="1070" y="688" font-family="Consolas, monospace" font-size="8.2" fill="{SUB}">async / planned</text>
   <line x1="1156" y1="685" x2="1182" y2="685" stroke="#991B1B" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arr-r)"/>
   <text x="1188" y="688" font-family="Consolas, monospace" font-size="8.2" fill="#991B1B">fail/trust</text>
-  <text x="932" y="715" font-family="Consolas, monospace" font-size="7.8" fill="{SUB}">AI-Age-Notebook · SVG 3840×2178 · agentic-ai-techniques.md</text>
+  <text x="932" y="715" font-family="Consolas, monospace" font-size="7.8" fill="{SUB}">Multi-Agent-Notebook · SVG 3840×2178 · agentic-ai-techniques.md</text>
   </g>
 </svg>"""
 

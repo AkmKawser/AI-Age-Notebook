@@ -1,4 +1,4 @@
-"""Automatically watch the AI-Age-Notebook repository and push updates to GitHub.
+"""Automatically watch the Multi-Agent-Notebook repository and push updates to GitHub.
 
 Whenever any tracked or untracked non-ignored file changes in the repository, this
 watcher waits until edits settle (QUIET_SECONDS), stages changes (excluding temporary

@@ -38,7 +38,7 @@ s.append(tier_box(16, 16, W - 32, H - 32, "", "#3FB0CE"))
 t(40, 52, "Local project folder (4-Plane Architecture)", 21, "start", 700)
 t(W - 40, 52, "Notes, PDFs & HTML decks also live on Google Drive.", 14, "end", color="#555555")
 s.append(icon("layers", W // 2, 82, 0.8))
-t(W // 2, 140, "AI-Age-Notebook/", 20, weight=700)
+t(W // 2, 140, "Multi-Agent-Notebook/", 20, weight=700)
 t(W // 2, 164, "README.md   AGENTS.md   CLAUDE.md   .gitignore   LICENSE", 14, color="#444444")
 
 xs = [40, 412, 784, 1156, 1528]

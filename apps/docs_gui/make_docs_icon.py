@@ -1,4 +1,4 @@
-"""Generate crisp multi-resolution Windows app icon for AI-Age-Notebook Architecture & Rules Hub."""
+"""Generate crisp multi-resolution Windows app icon for Multi-Agent-Notebook Architecture & Rules Hub."""
 
 from pathlib import Path
 from PIL import Image, ImageDraw

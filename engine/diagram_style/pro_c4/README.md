@@ -1,6 +1,6 @@
 # Pro C4-Plus Diagram Library
 
-Default diagram standard for **AI-Age-Notebook** (Rule 113, adopted 2026-12-27).
+Default diagram standard for **Multi-Agent-Notebook** (Rule 113, adopted 2026-12-27).
 
 ## Folder Layout
 

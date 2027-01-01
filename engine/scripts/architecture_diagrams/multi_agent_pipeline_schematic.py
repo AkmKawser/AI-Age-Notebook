@@ -217,7 +217,7 @@ def build_svg() -> str:
   <text x="956" y="561" font-family="Consolas, monospace" font-size="9" fill="{SUB}">Parallel Fork / Join barrier</text>
 
   <line x1="920" y1="582" x2="1246" y2="582" stroke="{INK}" stroke-width="1"/>
-  <text x="934" y="601" font-family="Consolas, monospace" font-size="8.1" fill="{SUB}">AI-Age-Notebook · SVG 3840×1950 · Rule 171</text>
+  <text x="934" y="601" font-family="Consolas, monospace" font-size="8.1" fill="{SUB}">Multi-Agent-Notebook · SVG 3840×1950 · Rule 171</text>
 </svg>"""
 
 

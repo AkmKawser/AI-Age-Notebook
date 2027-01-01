@@ -2,13 +2,13 @@
 
 > **Reference source:** *AI Tricks* card series — **all 20 / 20 cards captured (`01–20`).**
 > **Image Archive (Google Drive — NEVER committed to public Git per Rules 129 & 160):** [`AI Tricks Reference Cards`](https://drive.google.com/drive/folders/1YH8nDYKswbSSdATKK3dUWxYDPq_3ooVs) (`1YH8nDYKswbSSdATKK3dUWxYDPq_3ooVs`)
-> **Goal:** Make **AI-Age-Notebook** a **pure agentic project** by actively using every applicable technique and proactively suggesting the right one whenever a matching use case appears.
+> **Goal:** Make **Multi-Agent-Notebook** a **pure agentic project** by actively using every applicable technique and proactively suggesting the right one whenever a matching use case appears.
 
 ---
 
 ## 1. Status Matrix — What We Use Today vs. Adopt Next
 
-| # | Technique | Project Status | How It Applies in AI-Age-Notebook | Proactive Trigger (When to Suggest) |
+| # | Technique | Project Status | How It Applies in Multi-Agent-Notebook | Proactive Trigger (When to Suggest) |
 |---|---|---|---|---|
 | **01** | **Context Engineering** | ✅ **Active** | `sheet_memory.md`, `_PDF_Extract_Cache/`, compact summaries, targeted reads | Any long chat or large-file task where context starts getting crowded |
 | **02** | **Rules Files (`CLAUDE.md`, `AGENTS.md`)** | ✅ **Active** | `AGENTS.md`, `CLAUDE.md`, `rules/universal_rules.md`, 3 domain rule files | Whenever the same mistake happens twice → add a concise rule |

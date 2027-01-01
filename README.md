@@ -1,4 +1,4 @@
-# The AI-Age Notebook
+# Multi-Agent-Notebook
 
 > **Single Branch (`main`) · Dual Execution Mode · Cloud-First Knowledge System**
 > A personal, source-grounded engineering notebook for **System Design**, **Artificial Intelligence**, and **Coding** — built with 4K Pro C4-Plus diagrams, **Standalone Interactive HTML Slide Decks** (`presentations/`), a **6-Agent Multi-Agent Pipeline** (`multi_agent/`), and **Windows Taskbar Desktop Apps** (`apps/`: Watcher Mission Control + Architecture & Rules Hub).
@@ -156,7 +156,7 @@ Every Master Sheet edit is validated through `gdrive readonly export` + [`engine
 
 ## 4. 6-Agent Multi-Agent Pipeline (`multi_agent/`)
 
-![AI-Age Notebook — 6-Agent Multi-Agent Architecture](architecture/architecture%20image/multi_agent_architecture.png)
+![Multi-Agent Notebook — 6-Agent Multi-Agent Architecture](architecture/architecture%20image/multi_agent_architecture.png)
 
 ```mermaid
 flowchart TB
@@ -199,7 +199,7 @@ All background automation is managed from the **Windows Taskbar Desktop App** (*
 powershell -ExecutionPolicy Bypass -File engine\scripts\start_watchers.ps1
 ```
 
-![AI-Age Notebook — Watcher Control Panel](architecture/architecture%20image/watcher_control_panel.png)
+![Multi-Agent Notebook — Watcher Control Panel](architecture/architecture%20image/watcher_control_panel.png)
 
 ### Mission Control GUI Highlights (`apps/watcher_gui/watcher_control_gui.py`)
 
@@ -244,7 +244,7 @@ powershell -ExecutionPolicy Bypass -File engine\scripts\start_watchers.ps1
 > **Single `README.md` Policy:** Strictly one `README.md` lives at the repository root; subfolder guides are named after their topic (e.g., `MULTI_AGENT_GUIDE.md`, `PRO_C4_GUIDE.md`, `SCRIPTS_CATALOG.md`).
 
 ```
-AI-Age-Notebook/
+Multi-Agent-Notebook/
 ├── README.md            Single root project overview
 ├── AGENTS.md            Master instructions for every AI agent
 ├── CLAUDE.md            Points Claude Code to AGENTS.md

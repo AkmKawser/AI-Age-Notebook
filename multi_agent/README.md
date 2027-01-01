@@ -11,7 +11,7 @@ Before starting **any task** that performs edits or actions (notes, slides, Shee
 
 ## Architecture Diagram
 
-![AI-Age Notebook — 6-Agent Multi-Agent Architecture](../architecture/architecture%20image/multi_agent_architecture.png)
+![Multi-Agent Notebook — 6-Agent Multi-Agent Architecture](../architecture/architecture%20image/multi_agent_architecture.png)
 
 ## Agents Directory
 

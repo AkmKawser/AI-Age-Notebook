@@ -1,4 +1,4 @@
-"""Pro C4-Plus diagram builder — the default vector diagram library for AI-Age-Notebook (Rule 113).
+"""Pro C4-Plus diagram builder — the default vector diagram library for Multi-Agent-Notebook (Rule 113).
 
 Combines the clarity of C4 architecture notation (Modeling Software Architecture, Packt Ch. 3-4)
 with crisp rounded cards, real vector SVG icons from engine/diagram_style/icons/, semantic

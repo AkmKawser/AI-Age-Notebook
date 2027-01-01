@@ -26,7 +26,7 @@ flowchart TB
 
 ## 0. Multi-Agent Pipeline (`multi_agent/` on `main`)
 
-![AI-Age Notebook — 6-Agent Multi-Agent Architecture](architecture%20image/multi_agent_architecture.png)
+![Multi-Agent Notebook — 6-Agent Multi-Agent Architecture](architecture%20image/multi_agent_architecture.png)
 
 ### Agent Separation of Duties (Model & Task Roster)
 
@@ -86,7 +86,7 @@ flowchart LR
 ```mermaid
 flowchart TD
     USER["You (the user)"] -->|"adds a topic"| TOPIC
-    subgraph REPO["AI-Age-Notebook repository"]
+    subgraph REPO["Multi-Agent-Notebook repository"]
         subgraph ENGINE["engine (shared computational core)"]
             RULES["rules/universal_rules.md - Universal Rules"]
             TEMPL["Templates - modeling blueprints"]

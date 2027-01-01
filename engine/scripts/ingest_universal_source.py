@@ -124,7 +124,7 @@ def ingest_pdf(src: pathlib.Path, out_dir: pathlib.Path):
 
 
 def ingest_web_url(url: str, out_dir: pathlib.Path):
-    req = urllib.request.Request(url, headers={"User-Agent": "AI-Age-Notebook/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Multi-Agent-Notebook/1.0"})
     html = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", errors="ignore")
     # Strip scripts/styles and tags lightly for clean extraction
     no_script = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", html, flags=re.S | re.I)
