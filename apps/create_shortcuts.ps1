@@ -5,11 +5,11 @@ $wsh = New-Object -ComObject WScript.Shell
 
 $shortcuts = @(
   @{
-    Name = "Multi-Agent Watcher Control.lnk"
+    Name = "Notebook Watcher Control.lnk"
     Py   = Join-Path $PSScriptRoot "watcher_gui\watcher_control_gui.py"
     Ico  = Join-Path $PSScriptRoot "watcher_gui\watcher_app.ico"
     Dir  = Join-Path $PSScriptRoot "watcher_gui"
-    Desc = "Multi-Agent Watcher Control (9 live daemons, Note + HTML Sync)"
+    Desc = "Notebook Watcher Control (9 live daemons, Note + HTML Sync)"
   },
   @{
     Name = "Multi-Agent Architecture and Rules Hub.lnk"

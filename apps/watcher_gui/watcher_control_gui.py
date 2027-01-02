@@ -1221,7 +1221,7 @@ def stop_pids(pids: list[int]) -> None:
 class WatcherControlApp:
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
-        self.root.title("Multi-Agent Watcher Control")
+        self.root.title("Notebook Watcher Control")
         self.root.geometry("1500x920")
         self.root.minsize(1200, 760)
         self.root.configure(bg="#E2E8F0")
@@ -1396,7 +1396,7 @@ class WatcherControlApp:
 
         left = tk.Frame(hdr, bg="#0F172A")
         left.pack(side="left", fill="x", expand=True)
-        tk.Label(left, text="Multi-Agent Watcher Control", font=("Segoe UI", 15, "bold"), fg="#FFFFFF", bg="#0F172A").pack(anchor="w")
+        tk.Label(left, text="Notebook Watcher Control", font=("Segoe UI", 15, "bold"), fg="#FFFFFF", bg="#0F172A").pack(anchor="w")
         sub_lbl = tk.Label(left, text="12h AM/PM telemetry · 2-Stage Scan & Job verification · Detail tables on all 9 watchers · Force Complete", font=("Segoe UI", 9), fg="#94A3B8", bg="#0F172A", anchor="w", justify="left")
         sub_lbl.pack(anchor="w", fill="x", pady=(2, 0))
         left.bind("<Configure>", lambda e, l=sub_lbl: l.configure(wraplength=max(240, e.width - 12)))

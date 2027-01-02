@@ -12,7 +12,7 @@ Multi-Agent-Notebook/   (branch: main)
 ├── .gitignore                      # Strictly ignores Ingestion/Random/, .agents_live/, and chat/ (Rule 174 Drive-only)
 ├── .agents/  .claude/              # Hooks and settings of the agents
 ├── apps/                           # ★ Plane 4: All Windows Taskbar Desktop Apps (.lnk launchers)
-│   ├── Multi-Agent Watcher Control.lnk         # Taskbar-pinnable shortcut (custom icon)
+│   ├── Notebook Watcher Control.lnk            # Taskbar-pinnable shortcut (custom icon)
 │   ├── Multi-Agent Architecture and Rules Hub.lnk # Taskbar-pinnable shortcut (custom icon)
 │   ├── create_shortcuts.ps1             # Regenerate .lnk shortcuts if repo moves
 │   ├── README.md                        # How to pin & use both apps

@@ -49,7 +49,7 @@ for x in xs:
 
 # Row 1: Control, Sources, Core Engine, Decks, Archive
 card(xs[0], 216, O, "app", "apps/", "All desktop GUI apps & launchers", [
-    ("Multi-Agent Watcher Control.lnk", ""),
+    ("Notebook Watcher Control.lnk", ""),
     ("Multi-Agent Arch & Rules Hub.lnk", ""),
     ("watcher_gui/  ·  docs_gui/", ""),
     ("create_shortcuts.ps1 · .ico", ""),
