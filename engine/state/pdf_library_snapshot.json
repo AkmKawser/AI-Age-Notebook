@@ -294,10 +294,7 @@
       ],
       "missing_from_notes": [],
       "note_sync_status": "— Planned Only",
-      "html_used_in_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "html_used_in_notes": [],
       "html_missing_from_notes": [],
       "html_sync_status": "✓ Synced (0.1, 0.2)",
       "subject": "Artificial Intelligence",
@@ -346,10 +343,7 @@
       ],
       "missing_from_notes": [],
       "note_sync_status": "— Planned Only",
-      "html_used_in_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "html_used_in_notes": [],
       "html_missing_from_notes": [],
       "html_sync_status": "✓ Synced (0.1, 0.2)",
       "subject": "Artificial Intelligence",
@@ -375,10 +369,7 @@
       ],
       "missing_from_notes": [],
       "note_sync_status": "— Planned Only",
-      "html_used_in_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "html_used_in_notes": [],
       "html_missing_from_notes": [],
       "html_sync_status": "✓ Synced (0.1, 0.2)",
       "subject": "Artificial Intelligence",
@@ -427,10 +418,7 @@
       ],
       "missing_from_notes": [],
       "note_sync_status": "— Planned Only",
-      "html_used_in_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "html_used_in_notes": [],
       "html_missing_from_notes": [],
       "html_sync_status": "✓ Synced (0.1, 0.2)",
       "subject": "Artificial Intelligence",
@@ -479,10 +467,7 @@
       ],
       "missing_from_notes": [],
       "note_sync_status": "— Planned Only",
-      "html_used_in_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "html_used_in_notes": [],
       "html_missing_from_notes": [],
       "html_sync_status": "✓ Synced (0.1, 0.2)",
       "subject": "Artificial Intelligence",
@@ -646,10 +631,7 @@
       ],
       "missing_from_notes": [],
       "note_sync_status": "— Planned Only",
-      "html_used_in_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "html_used_in_notes": [],
       "html_missing_from_notes": [],
       "html_sync_status": "✓ Synced (0.1, 0.2)",
       "subject": "Artificial Intelligence",
@@ -675,10 +657,7 @@
       ],
       "missing_from_notes": [],
       "note_sync_status": "— Planned Only",
-      "html_used_in_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "html_used_in_notes": [],
       "html_missing_from_notes": [],
       "html_sync_status": "✓ Synced (0.1, 0.2)",
       "subject": "Artificial Intelligence",
@@ -704,10 +683,7 @@
       ],
       "missing_from_notes": [],
       "note_sync_status": "— Planned Only",
-      "html_used_in_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "html_used_in_notes": [],
       "html_missing_from_notes": [],
       "html_sync_status": "✓ Synced (0.1, 0.2)",
       "subject": "Artificial Intelligence",
@@ -825,10 +801,7 @@
       ],
       "missing_from_notes": [],
       "note_sync_status": "— Planned Only",
-      "html_used_in_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "html_used_in_notes": [],
       "html_missing_from_notes": [],
       "html_sync_status": "✓ Synced (0.1, 0.2)",
       "subject": "Artificial Intelligence",
@@ -854,10 +827,7 @@
       ],
       "missing_from_notes": [],
       "note_sync_status": "— Planned Only",
-      "html_used_in_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "html_used_in_notes": [],
       "html_missing_from_notes": [],
       "html_sync_status": "✓ Synced (0.1, 0.2)",
       "subject": "Artificial Intelligence",
@@ -929,10 +899,7 @@
       ],
       "missing_from_notes": [],
       "note_sync_status": "— Planned Only",
-      "html_used_in_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "html_used_in_notes": [],
       "html_missing_from_notes": [],
       "html_sync_status": "✓ Synced (0.1, 0.2)",
       "subject": "Artificial Intelligence",
@@ -958,10 +925,7 @@
       ],
       "missing_from_notes": [],
       "note_sync_status": "— Planned Only",
-      "html_used_in_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "html_used_in_notes": [],
       "html_missing_from_notes": [],
       "html_sync_status": "✓ Synced (0.1, 0.2)",
       "subject": "Artificial Intelligence",
@@ -3003,5 +2967,7 @@
       "createdTime": "",
       "modifiedTime": "2024-01-26T12:55:13.253Z"
     }
-  }
+  },
+  "coverage_updated_at": "2027-01-02 06:07:32 PM",
+  "written_notes_by_category": {}
 }
