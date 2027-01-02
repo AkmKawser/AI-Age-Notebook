@@ -689,14 +689,17 @@ def query_pdf_library_details() -> dict:
                 item["subsection"] = b_sub
                 all_books.append(item)
 
-        # Clean 2-line rich summary
+        # Clean 3-line aligned summary with explicit Previous & Latest scan date/time (12h AM/PM)
         subj_totals: dict[str, int] = {}
         for b in all_books:
             subj_totals[b["subject"]] = subj_totals.get(b["subject"], 0) + 1
-        subj_str = "  ·  ".join(f"{k}: {v}" for k, v in sorted(subj_totals.items()))
+        subj_str = " · ".join(f"{k}: {v}" for k, v in sorted(subj_totals.items()))
+        prev_ts_raw = str(d.get("prev_scan_at") or chg.get("at") or "")
+        prev_ts = _to_12h(prev_ts_raw) if prev_ts_raw else "Initial baseline"
         summary = (
-            f"Prev: {prev_cnt}  →  Now: {len(all_books)} PDFs   ({subj_str})\n"
-            f"Last scan: {ts}   ·   +{added} New · -{deleted} Deleted · {renamed} Renamed"
+            f"Previous scan ({prev_ts}):  {prev_cnt} PDFs\n"
+            f"Latest scan   ({ts}):  {len(all_books)} PDFs   ({subj_str})\n"
+            f"Changes:  +{added} New · -{deleted} Deleted · {renamed} Renamed"
         )
         return {
             "summary": summary, "tone": "ok", "recent_added": recent_added, "all_books": all_books,

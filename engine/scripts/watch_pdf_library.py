@@ -313,8 +313,10 @@ def run_from_json(json_path: str):
             "modified": counts["MODIFIED"],
         }
 
+    prev_scan_at = str(old_snap.get("updated_at") or stamp)
     save_json(SNAPSHOT_PATH, {
         "updated_at": stamp,
+        "prev_scan_at": prev_scan_at,
         "prev_count": prev_count,
         "count": len(new_books),
         "last_scan_diff": counts,
