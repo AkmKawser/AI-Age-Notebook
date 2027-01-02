@@ -2383,7 +2383,15 @@ _Dedicated standard for all animated Google Slides presentations across every su
      - **`Source Links`** *(Visible · Frozen Row 1 · `A:H` `#91400D` Brown header · Data rows `Arial 10pt`, bold Col `B`, `v=top | wrap=ON` · Google Drive URLs only per Rule 176)*
      - **`_NoteSourcesDB`** *(Hidden `hidden: true` · Frozen Row 1 · `A:L` `#334054` Slate header · `Arial 10pt | v=top | wrap=ON` — powers `M:T` Source Switcher formulas and `PDF Book Library Watcher`; keep hidden so the tab bar stays clean)*
   2. **No `Dashboard` or `Standards Changelog` Tabs in Google Sheets:** All live dashboards, rules, and standards documentation live in **Notebook Watcher Control** (`apps/watcher_gui/watcher_control_gui.py`) and **Multi-Agent Architecture and Rules Hub** (`apps/docs_gui/docs_hub_gui.py`).
-  3. **Row Heights & Format Gate:** Apply Rule 173 zero-clipping row heights and verify **`0 issue(s) found`** with `engine/scripts/audit_sheet_formatting.py` (Rule 177) before reporting any new sheet or row edit complete.
+  3. **Row Heights & Format Gate:** Apply Rule 173 compact row heights and verify **`0 issue(s) found`** with `engine/scripts/audit_sheet_formatting.py` (Rule 177) before reporting any new sheet or row edit complete.
+
+
+### Rule 179: Keep Column `A` Blank on Child Topic Rows (Mandatory, All Master Sheets, added 2027-01-02)
+
+- **Directive (No Repeated Section Names in Column `A`):** On every Master Sheet outline tab (`Development Index → Outline` and all future 3-layer outlines), **Column `A` on child topic rows underneath a section/sub-section banner MUST ALWAYS stay completely blank** unless the user explicitly writes something there.
+- **Why:** The parent Magenta/Green section banner above already names the section; repeating that name in Column `A` on every child row adds visual clutter.
+- **Enforcement:** Whenever inserting or adding new child topic rows under a section banner, leave Column `A` empty (`""`) and put the topic title/link in Column `B` (`Sub-Sub-Topic`).
+
 
 
 
