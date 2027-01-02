@@ -1,13 +1,15 @@
 {
-  "updated_at": "2026-12-31 07:33:26 PM",
+  "updated_at": "2027-01-02 01:30:00 PM",
   "tasks": [
     {
       "id": 1,
-      "status": "PENDING",
+      "status": "DONE",
       "title": "Source Combination System (Fix Book-Only Gap)",
       "objective": "Wire combinable source presets (PDF Books, Courses, Random Files, Web/RFCs/GitHub, and Model's Own Reasoning) into our HITL workflow so choosing 'Book Only' never drops important connecting/organizing explanations that aren't literally written inside the book.",
       "why": "Pure Book-Only mode leaves out clarifying bridges, structural organization, and practical synthesis; combining user sources with controlled reasoning/official docs yields complete, crystal-clear notes without inventing fake citations.",
-      "added_on": "2026-12-31 07:33 PM"
+      "added_on": "2026-12-31 07:33 PM",
+      "completed_on": "2027-01-02 01:30 PM",
+      "resolution": "Implemented Rule 181 (5-layer Source Recipe + 5 color-coded 'Source Mode' dropdown options on both Development Index Col F and Artificial Intelligence Index 2027 Col I, right next to '📌 User URLs (Must-Use)'), updated sheet-gold-standard.md, and wired source_recipe through multi_agent/01, 02, 03, and 05."
     }
   ]
 }
