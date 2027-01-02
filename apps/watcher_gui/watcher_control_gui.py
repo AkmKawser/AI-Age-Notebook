@@ -2411,6 +2411,21 @@ class WatcherControlApp:
         self._run_cmd_async("GitHub Auto-Push", "Git Pull --Rebase --Autostash", cmd)
 
     def force_pdf_scan(self) -> None:
+        import shutil
+        if not shutil.which("gdrive"):
+            stamp = _now_12h_time()
+            self.nb.select(2)
+            self._log_console(
+                f"\n[{stamp}] 🔍 MANUAL FORCE SCAN: Standalone desktop shell detected "
+                "(gdrive plugin runs inside Antigravity) — dispatching live multi-subject scan to Antigravity Agent…\n"
+            )
+            self._dispatch_prompt_to_agent(
+                PDF_WATCHER_TITLE,
+                "SCAN_REQUEST",
+                "Run live multi-subject Google Drive PDF Book Library scan (powershell -NoProfile -ExecutionPolicy Bypass -File engine\\scripts\\run_pdf_library_watch.ps1) across all folders in engine/state/pdf_library_watch_config.json (AI, Development, Coding) and confirm updated counts.",
+                _now_12h_full(),
+            )
+            return
         ps1 = SCRIPTS_DIR / "run_pdf_library_watch.ps1"
         self._run_cmd_async(PDF_WATCHER_TITLE, "PDF Book Library Drive Scan", ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ps1)])
 
