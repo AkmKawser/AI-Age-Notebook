@@ -225,14 +225,14 @@
     },
     {
       "id": "1Gx95kkyGMiKwG-y2qP1h7_4fD1eyaU7_",
-      "title": "Building Agentic AI Systems (Apress)",
-      "author": "Abhishek Raj Permani & Jithin Jude Paul",
+      "title": "Building Agentic AI Systems (Second Edition)",
+      "author": "Anjanava Biswas & Wrick Talukdar",
       "folder": "/",
       "filename": "building-agentic-ai-systems-engineering-deployment-2nd.pdf",
       "added_at": "2026-12-31 12:05:09 AM",
       "createdTime": "2026-12-08T19:19:55.879Z",
       "drive_added_at": "2026-12-09 01:19:55 AM",
-      "synced_at": "2026-12-31 11:31:00 PM",
+      "synced_at": "2026-12-31 12:05:00 AM",
       "in_sheet": true,
       "category": "Agentic AI",
       "top_category": "Agentic AI",
@@ -245,13 +245,13 @@
         "0.2"
       ],
       "missing_from_notes": [],
-      "note_sync_status": "— Planned (New Edition)",
+      "note_sync_status": "✓ Synced (0.1, 0.2)",
       "html_used_in_notes": [
         "0.1",
         "0.2"
       ],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Planned (New Edition)",
+      "html_sync_status": "✓ Synced (0.1, 0.2)",
       "subject": "Artificial Intelligence",
       "subsection": "Agentic AI"
     },
