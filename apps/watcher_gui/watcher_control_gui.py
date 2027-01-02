@@ -1407,12 +1407,12 @@ class WatcherControlApp:
         self.tasks_badge_var = tk.StringVar(value="Tasks: …")
         self.tasks_badge = tk.Label(badges, textvariable=self.tasks_badge_var, font=("Segoe UI", 9, "bold"), fg="#0F172A", bg="#E2E8F0", padx=10, pady=5, cursor="hand2")
         self.tasks_badge.pack(side="left", padx=(0, 6))
-        self.tasks_badge.bind("<Button-1>", lambda e: self.nb.select(0))
+        self.tasks_badge.bind("<Button-1>", lambda e: (self._select_panel("audit"), self.nb.select(0)))
 
         self.git_badge_var = tk.StringVar(value="Git: …")
         self.git_badge = tk.Label(badges, textvariable=self.git_badge_var, font=("Segoe UI", 9, "bold"), fg="#0F172A", bg="#E2E8F0", padx=10, pady=5, cursor="hand2")
         self.git_badge.pack(side="left", padx=(0, 6))
-        self.git_badge.bind("<Button-1>", lambda e: self.nb.select(1))
+        self.git_badge.bind("<Button-1>", lambda e: (self._select_panel("audit"), self.nb.select(1)))
 
         self.run_badge_var = tk.StringVar(value="Watchers: …")
         self.run_badge = tk.Label(badges, textvariable=self.run_badge_var, font=("Segoe UI", 9, "bold"), fg="#0F172A", bg="#E2E8F0", padx=10, pady=5)
@@ -1440,24 +1440,90 @@ class WatcherControlApp:
         self.action_var = tk.StringVar(value="Idle")
         tk.Label(right, textvariable=self.action_var, font=("Segoe UI", 8, "bold"), fg="#1D4ED8", bg="#EFF6FF", padx=8, pady=4).pack(side="left")
 
+    def _make_nav_item(self, parent: tk.Widget, key: str, icon: str, label: str) -> None:
+        row = tk.Frame(parent, bg="#0F172A", padx=10, pady=7, cursor="hand2")
+        row.pack(fill="x", padx=6, pady=1)
+        dot = tk.Label(row, text="●", font=("Segoe UI", 9, "bold"), fg="#64748B", bg="#0F172A", width=2)
+        dot.pack(side="left")
+        lbl = tk.Label(row, text=f"{icon}  {label}", font=("Segoe UI", 9), fg="#E2E8F0", bg="#0F172A", anchor="w")
+        lbl.pack(side="left", fill="x", expand=True)
+        badge = tk.Label(row, text="", font=("Segoe UI", 7, "bold"), fg="#CBD5E1", bg="#1E293B", padx=5, pady=1)
+        badge.pack(side="right", padx=(4, 0))
+        for w in (row, dot, lbl, badge):
+            w.bind("<Button-1>", lambda _e, k=key: self._select_panel(k))
+        self._nav_items[key] = {"row": row, "dot": dot, "lbl": lbl, "badge": badge}
+
+    def _select_panel(self, key: str) -> None:
+        """Show ONLY the selected single panel at full width & height on the right stage."""
+        if key not in self._panels:
+            return
+        self._active_panel = key
+        for k, frame in self._panels.items():
+            if k == key:
+                frame.pack(fill="both", expand=True)
+            else:
+                frame.pack_forget()
+        for k, nav in self._nav_items.items():
+            is_sel = (k == key)
+            bg = "#312E81" if is_sel else "#0F172A"
+            fg = "#FFFFFF" if is_sel else "#CBD5E1"
+            nav["row"].configure(bg=bg)
+            nav["dot"].configure(bg=bg)
+            nav["lbl"].configure(bg=bg, fg=fg, font=("Segoe UI", 9, "bold" if is_sel else "normal"))
+            nav["badge"].configure(bg="#4F46E5" if is_sel else "#1E293B", fg="#FFFFFF" if is_sel else "#CBD5E1")
+        if hasattr(self, "_stage_canvas"):
+            self._stage_canvas.yview_moveto(0)
+
+    def _update_nav_badge(self, key: str, dot_col: str, badge_txt: str, badge_bg: str = "#1E293B", badge_fg: str = "#CBD5E1") -> None:
+        nav = getattr(self, "_nav_items", {}).get(key)
+        if not nav:
+            return
+        is_sel = (getattr(self, "_active_panel", None) == key)
+        nav["dot"].configure(fg=dot_col)
+        nav["badge"].configure(
+            text=badge_txt,
+            bg=("#4F46E5" if is_sel and badge_bg == "#1E293B" else badge_bg),
+            fg=("#FFFFFF" if is_sel and badge_bg == "#1E293B" else badge_fg),
+        )
+
     def _build_main_panes(self) -> None:
-        # 100% FIXED 2-column split (58% Left | 4px divider | 42% Right)
-        main_grid = tk.Frame(self.root, bg="#CBD5E1")
-        main_grid.pack(fill="both", expand=True, padx=10, pady=10)
-        main_grid.grid_rowconfigure(0, weight=1)
-        main_grid.grid_columnconfigure(0, weight=58, uniform="mainpane")
-        main_grid.grid_columnconfigure(1, weight=0, minsize=4)
-        main_grid.grid_columnconfigure(2, weight=42, uniform="mainpane")
+        # Modern Sidebar + Single-Panel Stage Layout
+        shell = tk.Frame(self.root, bg="#E2E8F0")
+        shell.pack(fill="both", expand=True)
 
-        left_wrap = tk.Frame(main_grid, bg="#F8FAFC")
-        left_wrap.grid(row=0, column=0, sticky="nsew")
-        left_wrap.pack_propagate(False)
+        # Left Navigation Sidebar (265px fixed dark navy)
+        sidebar = tk.Frame(shell, bg="#0F172A", width=265)
+        sidebar.pack(side="left", fill="y")
+        sidebar.pack_propagate(False)
 
-        tk.Frame(main_grid, bg="#94A3B8", width=4).grid(row=0, column=1, sticky="ns")
+        self._nav_items: dict[str, dict] = {}
+        self._panels: dict[str, tk.Frame] = {}
+        self._active_panel = "pending_tasks"
 
-        canvas = tk.Canvas(left_wrap, bg="#F8FAFC", highlightthickness=0)
-        vsb = ttk.Scrollbar(left_wrap, orient="vertical", command=canvas.yview)
-        self.cards_frame = tk.Frame(canvas, bg="#F8FAFC", padx=8, pady=6)
+        tk.Label(sidebar, text="PANELS & WATCHERS", font=("Segoe UI", 7, "bold"), fg="#64748B", bg="#0F172A", anchor="w", padx=16, pady=8).pack(fill="x", pady=(6, 0))
+        self._make_nav_item(sidebar, "pending_tasks", "⏳", "Pending Tasks")
+        self._make_nav_item(sidebar, PDF_WATCHER_SCRIPT, "📚", "PDF Book Library")
+
+        tk.Frame(sidebar, bg="#1E293B", height=1).pack(fill="x", padx=14, pady=6)
+        tk.Label(sidebar, text="BACKGROUND DAEMONS", font=("Segoe UI", 7, "bold"), fg="#64748B", bg="#0F172A", anchor="w", padx=16, pady=4).pack(fill="x")
+        for w in WATCHERS:
+            short_title = w["title"].replace(" Reference Sync", " Sync").replace(" <-> ", " ↔ ")
+            if len(short_title) > 22:
+                short_title = short_title[:21] + "…"
+            self._make_nav_item(sidebar, w["script"], w["icon"], short_title)
+
+        tk.Frame(sidebar, bg="#1E293B", height=1).pack(fill="x", padx=14, pady=6)
+        tk.Label(sidebar, text="SYSTEM & AUDIT", font=("Segoe UI", 7, "bold"), fg="#64748B", bg="#0F172A", anchor="w", padx=16, pady=4).pack(fill="x")
+        self._make_nav_item(sidebar, "audit", "📋", "Tasks, Git & Console")
+
+        # Right Single-Panel Content Stage (100% remaining width & height!)
+        stage_outer = tk.Frame(shell, bg="#F1F5F9")
+        stage_outer.pack(side="left", fill="both", expand=True)
+
+        canvas = tk.Canvas(stage_outer, bg="#F1F5F9", highlightthickness=0)
+        vsb = ttk.Scrollbar(stage_outer, orient="vertical", command=canvas.yview)
+        self._stage_canvas = canvas
+        self.cards_frame = tk.Frame(canvas, bg="#F1F5F9", padx=16, pady=12)
         self.cards_frame.bind("<Configure>", lambda e: canvas.configure(scrollregion=canvas.bbox("all")))
         win_id = canvas.create_window((0, 0), window=self.cards_frame, anchor="nw")
         canvas.bind("<Configure>", lambda e: canvas.itemconfigure(win_id, width=e.width))
@@ -1465,7 +1531,6 @@ class WatcherControlApp:
         canvas.pack(side="left", fill="both", expand=True)
         vsb.pack(side="right", fill="y")
 
-        # Smart MouseWheel: scrolls whichever inner watcher table the cursor is over, or the outer canvas otherwise
         def _on_wheel(event):
             w = self.root.winfo_containing(event.x_root, event.y_root)
             cur = w
@@ -1476,12 +1541,12 @@ class WatcherControlApp:
                         return "break"
                 cur = getattr(cur, "master", None)
             canvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
-        left_wrap.bind("<Enter>", lambda e: canvas.bind_all("<MouseWheel>", _on_wheel))
-        left_wrap.bind("<Leave>", lambda e: canvas.unbind_all("<MouseWheel>"))
+        stage_outer.bind("<Enter>", lambda e: canvas.bind_all("<MouseWheel>", _on_wheel))
+        stage_outer.bind("<Leave>", lambda e: canvas.unbind_all("<MouseWheel>"))
 
-        # ── CARD 1 (ALWAYS #1 AT TOP): Standalone Pending Tasks Watcher (Clean Standard Card Format) ──
-        pt_card = tk.Frame(self.cards_frame, bg="#FFFFFF", padx=12, pady=10, highlightbackground="#CBD5E1", highlightthickness=1)
-        pt_card.pack(fill="x", pady=(4, 8))
+        # ── PANEL 1: Standalone Pending Tasks ──
+        pt_card = tk.Frame(self.cards_frame, bg="#FFFFFF", padx=16, pady=14, highlightbackground="#CBD5E1", highlightthickness=1)
+        self._panels["pending_tasks"] = pt_card
 
         pt_top = tk.Frame(pt_card, bg="#FFFFFF")
         pt_top.pack(fill="x")
@@ -1510,9 +1575,9 @@ class WatcherControlApp:
         self._pt_wrap_labels: list[tk.Label] = []
         pt_card.bind("<Configure>", lambda e: self._update_pt_wrap(e.width), add="+")
 
-        # ── CARD 2: PDF Book Library Watcher (ONE Unified Card Containing Both Related Book Tables) ──
-        pdf_card = tk.Frame(self.cards_frame, bg="#FFFFFF", padx=12, pady=10, highlightbackground="#CBD5E1", highlightthickness=1)
-        pdf_card.pack(fill="x", pady=(0, 8))
+        # ── PANEL 2: PDF Book Library Watcher (ONE Unified Panel Containing Both Related Book Tables) ──
+        pdf_card = tk.Frame(self.cards_frame, bg="#FFFFFF", padx=16, pady=14, highlightbackground="#CBD5E1", highlightthickness=1)
+        self._panels[PDF_WATCHER_SCRIPT] = pdf_card
 
         # Row 1: Dot + Title on Left | State Pill + Task Pill on Right
         ptop = tk.Frame(pdf_card, bg="#FFFFFF")
@@ -1653,8 +1718,8 @@ class WatcherControlApp:
         for w in WATCHERS:
             script = w["script"]
             title = w["title"]
-            card = tk.Frame(self.cards_frame, bg="#FFFFFF", padx=12, pady=10, highlightbackground="#CBD5E1", highlightthickness=1)
-            card.pack(fill="x", pady=6)
+            card = tk.Frame(self.cards_frame, bg="#FFFFFF", padx=16, pady=14, highlightbackground="#CBD5E1", highlightthickness=1)
+            self._panels[script] = card
 
             # Row 1: Dot + Title + Script on Left | State Pill + Task Pill on Right
             top = tk.Frame(card, bg="#FFFFFF")
@@ -1707,13 +1772,12 @@ class WatcherControlApp:
                 "hdr_var": sub_hdr_var, "tree": detail_tree,
             }
 
-        # ── RIGHT PANE (Fixed 42%): 4-Tab Telemetry & Tasks Inspector ──────
-        right_wrap = tk.Frame(main_grid, bg="#FFFFFF")
-        right_wrap.grid(row=0, column=2, sticky="nsew")
-        right_wrap.pack_propagate(False)
+        # ── AUDIT / CONSOLE PANEL (Full-Width Tabbed Inspector) ──────
+        right_wrap = tk.Frame(self.cards_frame, bg="#FFFFFF", highlightbackground="#CBD5E1", highlightthickness=1)
+        self._panels["audit"] = right_wrap
 
         self.nb = ttk.Notebook(right_wrap)
-        self.nb.pack(fill="both", expand=True, padx=6, pady=6)
+        self.nb.pack(fill="both", expand=True, padx=8, pady=8)
 
         # TAB 1: Completed vs. Incomplete Watcher Tasks (Crisp short tab label so all 5 tabs ALWAYS fit!)
         t_tasks = tk.Frame(self.nb, bg="#FFFFFF", padx=8, pady=8)
