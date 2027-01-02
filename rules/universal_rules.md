@@ -2419,13 +2419,12 @@ _Dedicated standard for all animated Google Slides presentations across every su
 ### Rule 182: Unified Content-Type Standard & 9-Step Cognitive Spine (Mandatory, All Subjects, added 2027-01-02)
 
 - **Directive (One Shared Spine, Tailored to Each `Note Type`):** Every study note across all subjects (`Development`, `System Design`, `Artificial Intelligence`, `Coding`, and all future domains) **MUST** follow [`documentation/content-types-standard.md`](../documentation/content-types-standard.md) based on its live **Master Sheet `Note Type` (Column `E`)**:
-  - **4 Core Formats + Optional 5th:**
+  - **5 Final Categories ONLY (updated 2027-01-02 — `Case Study`, `Project`, `Step`, and `Overview` removed from all dropdowns):**
     1. **`Concept`** (*How does this work?* → Explain and implement)
     2. **`Concept + Comparison`** (*How does each tool solve the same problem?* → Compare and choose)
     3. **`Catalog`** (*What options exist?* → Find and select)
     4. **`Pattern`** (*How should I design this recurring solution?* → Apply and adapt)
-    5. **`Walkthrough`** *(Optional 5th — How do I build this end-to-end? → Complete a working project)*
-  - Legacy dropdown options (`Case Study`, `Project`, `Step`) remain valid for backward compatibility; **`Overview` remains strictly prohibited (Rule 137)**.
+    5. **`Walkthrough`** *(How do I build this end-to-end? → Complete a working project)*
 - **9 Unique Cognitive Verbs (`0 → 8`):** Every format walks in exact order through **`0 Orient` → `1 Motivate` → `2 Model` → `3 Understand` → `4 Inspect` → `5 Apply` → `6 Diagnose` → `7 Judge` → `8 Retain`**, using its exact cell-by-cell blueprint in `documentation/content-types-standard.md`.
 - **4 Universal Quality Rules (Mandatory for ALL Formats):**
   1. **Progressive disclosure** (plain-English big picture → core behavior → internals → edge cases → judgment; Blue `#1D4ED8` inline definitions per Rule 83).
