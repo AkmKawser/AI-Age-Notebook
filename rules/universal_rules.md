@@ -2408,8 +2408,10 @@ _Dedicated standard for all animated Google Slides presentations across every su
   - **`Strict Source-Only [B+C+U]`** *(Soft Amber)*: Verbatim archival mode — strictly limited to user-provided PDFs/courses/URLs (zero `[W]`, zero `[R]`).
   - **`Web + User URLs [U+W+R]`** *(Soft Sky)*: For topics with pasted URLs in `📌 User URLs (Must-Use)` but no PDF book yet.
   - **`Book + Reasoning [B+R]`** *(Soft Purple)*: PDF books + controlled structural organization.
-- **Automatic Pickup & Citation Honesty:**
-  1. Before writing or updating any note, the agent **MUST** read that row's **`Source Mode`** and **`📌 User URLs (Must-Use)`** directly from the Master Sheet. If `Source Mode` is filled, obey it automatically; if blank, default to **`User Sources + Organizer [B+C+U+R]`** (or confirm in HITL).
+- **Automatic Pickup, Section-Level Inheritance & Citation Honesty:**
+  1. **Section-Level Inheritance (1-Click Generic Section Mode):** Every Purple/Magenta (Layer 1) and Green (Layer 2) section banner also has the **`Source Mode`** dropdown in **Column `C`**. Before writing or updating any note, the agent resolves the active mode strictly in this priority order:
+     **`Child Row Col C` *(explicit override)* → `Green Sub-Section Banner Col C` → `Purple/Magenta Root Banner Col C` → `Default (User Sources + Organizer [B+C+U+R])`**.
+     The agent also reads **`📌 User URLs (Must-Use)`** on that row automatically.
   2. **Visual Provenance:** Yellow `#FEF08A` `[Source: ...]` tags are strictly reserved for **`[B]/[C]/[U]`** (Rule 141); verified external **`[W]`** specs use neutral `[Ref: ...]` tags linked in Section 9; **`[R]`** connecting/organizing prose carries no fake source tag and must never fabricate numbers, dates, or quotes.
   3. Every note & HTML deck header displays its active recipe badge (e.g., `Recipe: [B+C+U+R] · User Sources + Organizer`).
 
