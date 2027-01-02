@@ -636,3 +636,4 @@ engine/scripts/architecture_diagrams/multi_agent_pipeline_schematic.py,Shared,ne
 engine/scripts/architecture_diagrams/project2_wordpress_architecture.py,Shared,new,,145,"System design schematic for Project 2 (WordPress), from docs 1.2 and 1.5. Rule 171 style."
 engine/scripts/sync_chatlog_drive.py,Shared,new,,169,Sync the local Git-ignored chat/ folder with Google Drive 'Chatlog (never delete)' (Rule 174).
 engine/scripts/sync_chatlog_drive.ps1,Shared,new,,94,No description yet.
+engine/scripts/audit_sheet_formatting.py,Checking,new,,221,Audit (and optionally auto-heal) visual formatting consistency on Master Google Sheets.
