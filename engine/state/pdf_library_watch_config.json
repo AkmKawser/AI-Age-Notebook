@@ -5,9 +5,27 @@
       "parent_id": "1KYBHAnWnG3NQDDDDuPCFvBwzbJGytFnl",
       "label": "3.AGENTIC AI/.BOOKS",
       "account": "kawserrabbi3@gmail.com",
-      "subject": "Artificial Intelligence"
+      "subject": "Artificial Intelligence",
+      "subsection": "Agentic AI"
+    },
+    {
+      "id": "1nPWx9WIW3PAhbD-isAbsguaFWTdW9fYL",
+      "parent_id": "",
+      "label": "SEO AEO",
+      "account": "kawserrabbi3@gmail.com",
+      "subject": "Development",
+      "subsection": "SEO & AEO"
+    },
+    {
+      "id": "1alQuaN76xoF3KRssbmgvx7xDZR60G_Ub",
+      "parent_id": "",
+      "label": "2.FRAMEWORKS & LIBRARY",
+      "account": "kawserrabbi3@gmail.com",
+      "subject": "Development",
+      "subsection": "Application Frameworks"
     }
   ],
   "poll_seconds": 300,
-  "pdf_only": true
+  "pdf_only": true,
+  "track_subfolders": true
 }

@@ -168,6 +168,80 @@ WATCHERS: list[dict] = [
 
 PDF_WATCHER_TITLE = "PDF Book Library Watcher"
 PDF_WATCHER_SCRIPT = "watch_pdf_library.py"
+
+SUBJECT_SUBSECTIONS: dict[str, list[str]] = {
+    "All": ["All"],
+    "Artificial Intelligence": [
+        "All",
+        "Agentic AI",
+        "Agentic AI / Claude Code",
+        "Agentic AI / Loop Engineering",
+        "Agentic AI / GraphRAG",
+        "Agentic AI / RAG & Retrieval",
+        "Agentic AI / Domain-Driven Design",
+        "Agentic AI / Skills",
+        "Agentic AI / Browser Automation",
+        "Agentic AI / Harness Engineering",
+        "Agentic AI / Voice & Multimodal",
+        "Generative AI",
+        "AI Engineering",
+    ],
+    "Development": [
+        "All",
+        "Science of Backend Engineering",
+        "Backend Communication Patterns",
+        "Backend Execution Patterns",
+        "Backend Protocols",
+        "Contracts",
+        "Operating Systems",
+        "Networking",
+        "Databases",
+        "Security & IAM",
+        "Cybersecurity",
+        "Software Architecture & Principles",
+        "System Requirements & SLA",
+        "Application Frameworks",
+        "Testing & Load Testing",
+        "SDLC",
+        "CI/CD & Deployment",
+        "DevOps & SRE",
+        "Cloud Computing, Docker & Kubernetes",
+        "High-Level Design",
+        "SEO & AEO",
+    ],
+    "Coding": [
+        "All",
+        "DSA",
+        "Languages",
+        "Problem Solving",
+    ],
+}
+
+
+def _infer_book_subject_subsection(nb: dict) -> tuple[str, str]:
+    """Return (subject, subsection) for any tracked PDF book entry."""
+    subj = str(nb.get("subject") or "").strip()
+    sub = str(nb.get("subsection") or "").strip()
+    cat = str(nb.get("category") or nb.get("top_category") or "").strip()
+    folder = str(nb.get("folder") or nb.get("root_label") or "").strip()
+    if not subj:
+        low_all = f"{cat} {folder}".lower()
+        if any(k in low_all for k in ("seo", "aeo", "framework", "backend", "system design", "hld", "networking", "database", "devops")):
+            subj = "Development"
+        elif any(k in low_all for k in ("dsa", "leetcode", "coding")):
+            subj = "Coding"
+        else:
+            subj = "Artificial Intelligence"
+    if not sub:
+        if cat:
+            sub = cat
+        elif "seo" in folder.lower():
+            sub = "SEO & AEO"
+        elif "framework" in folder.lower():
+            sub = "Application Frameworks"
+        else:
+            sub = "Agentic AI" if subj == "Artificial Intelligence" else "General"
+    return subj, sub
 ALL_WATCHER_TITLES = [PDF_WATCHER_TITLE] + [w["title"] for w in WATCHERS]
 TITLE_TO_CFG = {w["title"]: w for w in WATCHERS}
 
@@ -895,11 +969,14 @@ def query_task_audit(running: dict[str, list[int]], git_info: dict, events: list
             if nb.get("html_missing_from_notes"):
                 parts.append(f"HTML: {', '.join(nb['html_missing_from_notes'])}")
             st_lbl = " · ".join(parts)
+            b_subj, b_sub = _infer_book_subject_subsection(nb)
             book_note_pending.append({
                 "ord": idx_bn,
+                "subject": b_subj,
+                "subsection": b_sub,
                 "title": nb.get("title", "—"),
                 "author": nb.get("author", "—"),
-                "category": nb.get("category") or nb.get("top_category") or "—",
+                "category": nb.get("category") or nb.get("top_category") or b_sub,
                 "missing": st_lbl,
                 "drive_at": _to_12h(nb.get("drive_added_at") or ""),
             })
@@ -1366,6 +1443,47 @@ class WatcherControlApp:
         self.pdf_sb, self.pdf_accent, self.pdf_lbl = self._make_wrapped_status_bar(
             pdf_card, "Checking PDF snapshot…", bg="#ECFDF5", accent_col="#059669", fg="#065F46", bold=True,
         )
+
+        # Global Multi-Directory New-Book / New-Folder Monitor Banner (with 1-click Jump!)
+        self.gm_bar = tk.Frame(pdf_card, bg="#FFFBEB", padx=12, pady=8, highlightbackground="#F59E0B", highlightthickness=1)
+        self.gm_bar.pack(fill="x", padx=(24, 0), pady=(8, 0))
+        self.gm_var = tk.StringVar(value="🔔 Global Directory Monitor: Checking AI, Development & Coding folders…")
+        self.gm_lbl = tk.Label(self.gm_bar, textvariable=self.gm_var, font=("Segoe UI", 9, "bold"), fg="#92400E", bg="#FFFBEB", anchor="w", justify="left")
+        self.gm_lbl.pack(side="left", fill="x", expand=True)
+        self.gm_jump_target: tuple[str, str] = ("All", "All")
+        self.gm_jump_btn = self._btn(self.gm_bar, "↪ Jump to Subsection", "#D97706", self._jump_to_global_alert, px=10, py=3, font_sz=8)
+        self.gm_jump_btn.pack(side="right", padx=(10, 0))
+        pdf_card.bind("<Configure>", lambda e, l=self.gm_lbl: l.configure(wraplength=max(220, e.width - 230)), add="+")
+
+        # Polished 2-Layer Cascading Filter Bar (Layer 1: Subject -> Layer 2: Sub-Section)
+        fbar = tk.Frame(pdf_card, bg="#EEF2FF", padx=12, pady=8, highlightbackground="#A5B4FC", highlightthickness=1)
+        fbar.pack(fill="x", padx=(24, 0), pady=(6, 0))
+        tk.Label(fbar, text="📂 Subject:", font=("Segoe UI", 9, "bold"), fg="#1E1B4B", bg="#EEF2FF").pack(side="left")
+        self.pdf_subj_var = tk.StringVar(value="All")
+        self.pdf_subj_cb = ttk.Combobox(
+            fbar, textvariable=self.pdf_subj_var, state="readonly", width=21,
+            values=list(SUBJECT_SUBSECTIONS.keys()), font=("Segoe UI", 9),
+        )
+        self.pdf_subj_cb.pack(side="left", padx=(6, 10))
+        self.pdf_subj_cb.bind("<<ComboboxSelected>>", self._on_pdf_subject_changed)
+
+        tk.Label(fbar, text="➜  Sub-Section:", font=("Segoe UI", 9, "bold"), fg="#0F766E", bg="#EEF2FF").pack(side="left")
+        self.pdf_subsec_var = tk.StringVar(value="All")
+        self.pdf_subsec_cb = ttk.Combobox(
+            fbar, textvariable=self.pdf_subsec_var, state="readonly", width=31,
+            values=["All"], font=("Segoe UI", 9),
+        )
+        self.pdf_subsec_cb.pack(side="left", padx=(6, 10))
+        self.pdf_subsec_cb.bind("<<ComboboxSelected>>", lambda _e=None: self._render_pdf_filtered_tables())
+
+        self.pdf_filter_count_var = tk.StringVar(value="Showing: All")
+        tk.Label(
+            fbar, textvariable=self.pdf_filter_count_var,
+            font=("Segoe UI", 8, "bold"), fg="#312E81", bg="#FFFFFF", padx=10, pady=3,
+            highlightbackground="#C7D2FE", highlightthickness=1,
+        ).pack(side="right")
+
+        self._last_pdf_recent_books: list[dict] = []
 
         # Sub-table A (inside PDF Book Library Watcher): Newly Added PDF Books
         new_hdr = tk.Frame(pdf_card, bg="#FFFBEB", padx=8, pady=4)
@@ -1840,7 +1958,6 @@ class WatcherControlApp:
 
         scope = "" if filt == "All Watchers" else f"  ·  Filter: {filt}"
         self.inc_hdr_var.set(f"❌ Watcher & System Pending / Failed Fixes ({len(inc)}){scope}")
-        self.bn_hdr_var.set(f"📚 Book → Note & HTML Content Updates Pending ({len(bn_all)})")
         self.done_hdr_var.set(f"✅ Completed Previous Tasks ({len(done)}){scope}")
 
         for item in self.inc_tree.get_children():
@@ -1851,13 +1968,7 @@ class WatcherControlApp:
         else:
             self.inc_tree.insert("", "end", values=("OK", "✓ Done", filt, "✓ Zero watcher/system fixes pending!", "—"), tags=("CLEAN",))
 
-        for item in self.bn_tree.get_children():
-            self.bn_tree.delete(item)
-        if bn_all:
-            for b in bn_all:
-                self.bn_tree.insert("", "end", values=(b["ord"], b["missing"], b["title"], b["author"], b["category"], b["drive_at"]), tags=("missing",))
-        else:
-            self.bn_tree.insert("", "end", values=("✓", "All Done", "All applicable books are synced to written notes!", "—", "—", "—"), tags=("clean",))
+        self._render_bn_filtered_table()
 
         for item in self.done_tree.get_children():
             self.done_tree.delete(item)
@@ -1867,6 +1978,136 @@ class WatcherControlApp:
                 self.done_tree.insert("", "end", values=(x["ts"], x["watcher"], x["task"]), tags=(tag,))
         else:
             self.done_tree.insert("", "end", values=("—", filt, "No completed tasks logged for this filter yet."), tags=("even",))
+
+    def _on_pdf_subject_changed(self, _event=None) -> None:
+        """Layer 1 -> Layer 2 cascade: repopulate Sub-Section dropdown when Subject changes."""
+        subj = self.pdf_subj_var.get() or "All"
+        opts = list(SUBJECT_SUBSECTIONS.get(subj, ["All"]))
+        # Also include any dynamically seen subsection from tracked books under this subject
+        for nb in self._last_pdf_recent_books:
+            b_subj, b_sub = _infer_book_subject_subsection(nb)
+            if (subj == "All" or b_subj == subj) and b_sub and b_sub not in opts:
+                opts.append(b_sub)
+        self.pdf_subsec_cb.configure(values=opts)
+        if self.pdf_subsec_var.get() not in opts:
+            self.pdf_subsec_var.set("All")
+        self._render_pdf_filtered_tables()
+
+    def _jump_to_global_alert(self) -> None:
+        """1-click jump from the Global Monitor banner straight to the alerted Subject -> Sub-Section."""
+        subj, sub = self.gm_jump_target
+        if subj in SUBJECT_SUBSECTIONS:
+            self.pdf_subj_var.set(subj)
+            self._on_pdf_subject_changed()
+            if sub in list(self.pdf_subsec_cb.cget("values")):
+                self.pdf_subsec_var.set(sub)
+        self._render_pdf_filtered_tables()
+
+    def _matches_pdf_filter(self, subj: str, sub: str) -> bool:
+        sel_subj = self.pdf_subj_var.get() or "All"
+        sel_sub = self.pdf_subsec_var.get() or "All"
+        if sel_subj != "All" and subj != sel_subj:
+            return False
+        if sel_sub != "All":
+            if sub.lower() == sel_sub.lower():
+                return True
+            if sel_sub.lower() in sub.lower():
+                return True
+            return False
+        return True
+
+    def _update_global_monitor_bar(self, recent_books: list[dict], pdf_details: dict) -> None:
+        """Global directory checker across AI, Development & Coding: alerts on any new/unsynced books or folders."""
+        alerts_by_bucket: dict[tuple[str, str], list[str]] = {}
+        for nb in recent_books:
+            if nb.get("in_sheet") is False or nb.get("missing_from_notes") or nb.get("html_missing_from_notes"):
+                b_subj, b_sub = _infer_book_subject_subsection(nb)
+                alerts_by_bucket.setdefault((b_subj, b_sub), []).append(str(nb.get("title") or "New Book"))
+
+        if alerts_by_bucket:
+            # Prefer Development/newest bucket first so user immediately sees newly added books
+            ranked = sorted(alerts_by_bucket.items(), key=lambda kv: (0 if kv[0][0] == "Development" else 1, -len(kv[1])))
+            top_bucket, top_titles = ranked[0]
+            self.gm_jump_target = top_bucket
+            parts = [f"{len(titles)} in {s} → {sub}" for (s, sub), titles in ranked[:3]]
+            extra = f" (+{len(ranked) - 3} more)" if len(ranked) > 3 else ""
+            sample = ", ".join(top_titles[:2]) + ("…" if len(top_titles) > 2 else "")
+            self.gm_var.set(f"🔔 Global Monitor: New/pending books detected — {'  ·  '.join(parts)}{extra}  ({sample})")
+            self.gm_bar.configure(bg="#FFFBEB", highlightbackground="#F59E0B")
+            self.gm_lbl.configure(bg="#FFFBEB", fg="#92400E")
+            self.gm_jump_btn.configure(text=f"↪ Jump to {top_bucket[1]}", bg="#D97706")
+            if not self.gm_jump_btn.winfo_ismapped():
+                self.gm_jump_btn.pack(side="right", padx=(10, 0))
+        else:
+            self.gm_jump_target = ("All", "All")
+            self.gm_var.set(f"✓ Global Monitor: All watched directories (AI, Development & Coding) are synced ({pdf_details.get('count', 0)} PDFs tracked)")
+            self.gm_bar.configure(bg="#ECFDF5", highlightbackground="#10B981")
+            self.gm_lbl.configure(bg="#ECFDF5", fg="#065F46")
+            if self.gm_jump_btn.winfo_ismapped():
+                self.gm_jump_btn.pack_forget()
+
+    def _render_bn_filtered_table(self) -> None:
+        """Render Sub-Table B (Book -> Note & HTML Content Updates Pending) honoring the active 2-layer dropdowns."""
+        bn_all = self.last_audit.get("book_note_pending", [])
+        bn_filt = [b for b in bn_all if self._matches_pdf_filter(b.get("subject", "Artificial Intelligence"), b.get("subsection", b.get("category", "")))]
+        sel_subj = self.pdf_subj_var.get() or "All"
+        sel_sub = self.pdf_subsec_var.get() or "All"
+        scope = "" if (sel_subj == "All" and sel_sub == "All") else f"  ·  {sel_subj}" + (f" → {sel_sub}" if sel_sub != "All" else "")
+        self.bn_hdr_var.set(f"📚 Book → Note & HTML Content Updates Pending ({len(bn_filt)}){scope}")
+        for item in self.bn_tree.get_children():
+            self.bn_tree.delete(item)
+        if bn_filt:
+            for idx, b in enumerate(bn_filt, 1):
+                self.bn_tree.insert("", "end", values=(idx, b["missing"], b["title"], b["author"], b["category"], b["drive_at"]), tags=("missing",))
+        else:
+            msg = "All applicable books in this section are synced!" if scope else "All applicable books are synced to written notes!"
+            self.bn_tree.insert("", "end", values=("✓", "All Done", msg, "—", "—", "—"), tags=("clean",))
+
+    def _render_pdf_filtered_tables(self) -> None:
+        """Render Sub-Table A + Sub-Table B together using the selected Subject -> Sub-Section filter."""
+        recent_books = self._last_pdf_recent_books
+        filtered = []
+        for nb in recent_books:
+            b_subj, b_sub = _infer_book_subject_subsection(nb)
+            if self._matches_pdf_filter(b_subj, b_sub):
+                filtered.append(nb)
+
+        sel_subj = self.pdf_subj_var.get() or "All"
+        sel_sub = self.pdf_subsec_var.get() or "All"
+        scope_txt = "All Subjects" if sel_subj == "All" else (f"{sel_subj} → {sel_sub}" if sel_sub != "All" else sel_subj)
+        self.pdf_filter_count_var.set(f"Showing: {len(filtered)} book(s) ({scope_txt})")
+        self.pdf_new_hdr_var.set(f"Newly Added PDF Books ({len(filtered)} shown · {scope_txt} · Note Sync + HTML Sync)")
+
+        pdf_rows = []
+        for idx, nb in enumerate(filtered, 1):
+            html_cell = nb.get("html_sync_status") or "— Pending"
+            if nb.get("in_sheet") is False:
+                st_cell, row_tag = "🤖 Not in Sheet", "err"
+            else:
+                st_cell = nb.get("note_sync_status") or "— Planned Only"
+                if st_cell.startswith("⚠") or html_cell.startswith("⚠"):
+                    row_tag = "warn"
+                elif st_cell.startswith("✓") and html_cell.startswith("✓"):
+                    row_tag = "ok"
+                else:
+                    row_tag = "latest" if idx == 1 else "normal"
+            pdf_rows.append((
+                row_tag,
+                (
+                    idx,
+                    st_cell,
+                    html_cell,
+                    nb.get("title", "—"),
+                    nb.get("author", "—"),
+                    nb.get("folder") or "/",
+                    _to_12h(nb.get("drive_added_at") or ""),
+                    _to_12h(nb.get("synced_at") or nb.get("added_at") or ""),
+                ),
+            ))
+        if not pdf_rows:
+            pdf_rows.append(("normal", ("—", "—", "—", f"No tracked books yet in {scope_txt}", "—", "—", "—", "—")))
+        self._update_tree_if_changed(f"{PDF_WATCHER_SCRIPT}:{scope_txt}", self.pdf_books_tree, pdf_rows, scroll_to_end=False)
+        self._render_bn_filtered_table()
 
     def _dispatch_prompt_to_agent(self, watcher_title: str, status: str, task_desc: str, detected: str) -> None:
         """Shared helper to send any pending task to Antigravity API + .agents_live queue + clipboard."""
@@ -2423,34 +2664,9 @@ class WatcherControlApp:
             fg="#166534" if pdf_job_ok else ("#5B21B6" if (missing_note_pdfs or missing_html_pdfs) and not unsynced_pdfs else "#92400E"),
         )
 
-        self.pdf_new_hdr_var.set(f"Newly Added PDF Books ({len(recent_books)} · Newest Upload #1 · Note Sync + HTML Sync)")
-        pdf_rows = []
-        for idx, nb in enumerate(recent_books, 1):
-            html_cell = nb.get("html_sync_status") or "— Pending"
-            if nb.get("in_sheet") is False:
-                st_cell, row_tag = "🤖 Not in Sheet", "err"
-            else:
-                st_cell = nb.get("note_sync_status") or "— Planned Only"
-                if st_cell.startswith("⚠") or html_cell.startswith("⚠"):
-                    row_tag = "warn"
-                elif st_cell.startswith("✓") and html_cell.startswith("✓"):
-                    row_tag = "ok"
-                else:
-                    row_tag = "latest" if idx == 1 else "normal"
-            pdf_rows.append((
-                row_tag,
-                (
-                    idx,
-                    st_cell,
-                    html_cell,
-                    nb.get("title", "—"),
-                    nb.get("author", "—"),
-                    nb.get("folder") or "/",
-                    _to_12h(nb.get("drive_added_at") or ""),
-                    _to_12h(nb.get("synced_at") or nb.get("added_at") or ""),
-                ),
-            ))
-        self._update_tree_if_changed(PDF_WATCHER_SCRIPT, self.pdf_books_tree, pdf_rows, scroll_to_end=False)
+        self._last_pdf_recent_books = list(recent_books)
+        self._update_global_monitor_bar(recent_books, pdf_details)
+        self._render_pdf_filtered_tables()
 
         pc = counts.get(PDF_WATCHER_TITLE, {"done": 0, "pending": 0})
         if pc["pending"] > 0:

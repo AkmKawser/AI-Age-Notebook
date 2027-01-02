@@ -1,7 +1,7 @@
 {
   "updated_at": "2026-12-31 11:26:49 PM",
   "prev_count": 108,
-  "count": 110,
+  "count": 113,
   "last_scan_diff": {
     "ADDED": 2,
     "RENAMED": 0,
@@ -20,6 +20,70 @@
     "modified": 0
   },
   "recent_added_books": [
+    {
+      "id": "1J4u-b9ooecnlrZ1YZoqbDLan4eMMuYKM",
+      "title": "The Art of SEO (4th Edition)",
+      "author": "Eric Enge, Stephan Spencer & Jessie Stricchiola",
+      "subject": "Development",
+      "subsection": "SEO & AEO",
+      "category": "SEO & AEO",
+      "folder": "SEO AEO",
+      "in_sheet": true,
+      "note_sync_status": "⚠ Pending Notes (SEO & AEO)",
+      "html_sync_status": "⚠ Pending HTML (SEO & AEO)",
+      "missing_from_notes": [
+        "SEO & AEO"
+      ],
+      "html_missing_from_notes": [
+        "SEO & AEO"
+      ],
+      "drive_added_at": "2027-01-02 07:37:16 AM",
+      "synced_at": "2027-01-02 08:54:00 AM"
+    },
+    {
+      "id": "1G06R71hMpE4g7f8kYbwXh0Ed6dsDpxTB",
+      "title": "Answer Engine Optimization",
+      "author": "Rodrigo Stockebrand",
+      "subject": "Development",
+      "subsection": "SEO & AEO",
+      "category": "SEO & AEO",
+      "folder": "SEO AEO",
+      "in_sheet": true,
+      "note_sync_status": "⚠ Pending Notes (SEO & AEO)",
+      "html_sync_status": "⚠ Pending HTML (SEO & AEO)",
+      "missing_from_notes": [
+        "SEO & AEO"
+      ],
+      "html_missing_from_notes": [
+        "SEO & AEO"
+      ],
+      "drive_added_at": "2027-01-02 07:36:58 AM",
+      "synced_at": "2027-01-02 08:54:00 AM"
+    },
+    {
+      "id": "14rOewFAmMpRgZU3wBrWq4h2d4wKzZXlG",
+      "title": "Fluent Web Development",
+      "author": "Stefan Baumgartner",
+      "subject": "Development",
+      "subsection": "Application Frameworks",
+      "category": "Application Frameworks",
+      "folder": "2.FRAMEWORKS & LIBRARY",
+      "in_sheet": true,
+      "note_sync_status": "⚠ Pending Notes (0.1, 0.5, 0.31)",
+      "html_sync_status": "⚠ Pending HTML (0.1, 0.5, 0.31)",
+      "missing_from_notes": [
+        "0.1",
+        "0.5",
+        "0.31"
+      ],
+      "html_missing_from_notes": [
+        "0.1",
+        "0.5",
+        "0.31"
+      ],
+      "drive_added_at": "2026-12-31 11:24:43 PM",
+      "synced_at": "2026-12-31 11:44:00 PM"
+    },
     {
       "id": "1PavFUpbQjJ8RlX7Xo5ZsJyC3j9nZLiZe",
       "title": "AI-Augmented Domain-Driven Design",
@@ -42,7 +106,9 @@
       "note_sync_status": "— Planned (Sub-topic)",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Planned (Sub-topic)"
+      "html_sync_status": "— Planned (Sub-topic)",
+      "subject": "Artificial Intelligence",
+      "subsection": "Agentic AI / Domain-Driven Design"
     },
     {
       "id": "13i9KRvXfGlYaDVqYR5E6BBaacUNaTXRB",
@@ -63,7 +129,9 @@
       "note_sync_status": "— Planned Only",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Planned Only"
+      "html_sync_status": "— Planned Only",
+      "subject": "Artificial Intelligence",
+      "subsection": "AI Engineering"
     },
     {
       "id": "1YAhQvyfZ6bO0SYiIIJnWdoX6QO1aXAy6",
@@ -93,7 +161,9 @@
         "0.2"
       ],
       "html_missing_from_notes": [],
-      "html_sync_status": "✓ Synced (0.1, 0.2)"
+      "html_sync_status": "✓ Synced (0.1, 0.2)",
+      "subject": "Artificial Intelligence",
+      "subsection": "Agentic AI / Graph Engineering"
     },
     {
       "id": "1x1DdvNibS8HunYqffSAcqjGc5dIZNt5_",
@@ -117,7 +187,9 @@
       "note_sync_status": "— Planned (Sub-topic)",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Planned (Sub-topic)"
+      "html_sync_status": "— Planned (Sub-topic)",
+      "subject": "Artificial Intelligence",
+      "subsection": "Agentic AI / Claude Code"
     },
     {
       "id": "1-MqZBgPNVN7_NykxEp4aP5luI7scKJ_8",
@@ -147,7 +219,9 @@
         "0.2"
       ],
       "html_missing_from_notes": [],
-      "html_sync_status": "✓ Synced (0.1, 0.2)"
+      "html_sync_status": "✓ Synced (0.1, 0.2)",
+      "subject": "Artificial Intelligence",
+      "subsection": "Agentic AI / Harness Engineering"
     },
     {
       "id": "1Gx95kkyGMiKwG-y2qP1h7_4fD1eyaU7_",
@@ -177,7 +251,9 @@
         "0.2"
       ],
       "html_missing_from_notes": [],
-      "html_sync_status": "✓ Synced (0.1, 0.2)"
+      "html_sync_status": "✓ Synced (0.1, 0.2)",
+      "subject": "Artificial Intelligence",
+      "subsection": "Agentic AI"
     },
     {
       "id": "1RCo4gKyeROWfZ5uFZceBwqTahbUf9XPl",
@@ -201,7 +277,9 @@
       "note_sync_status": "— Planned (Sub-topic)",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Planned (Sub-topic)"
+      "html_sync_status": "— Planned (Sub-topic)",
+      "subject": "Artificial Intelligence",
+      "subsection": "Agentic AI / Claude Code"
     },
     {
       "id": "1wy412HJsrZc529JGKWX6ChJLkhHSPxC2",
@@ -231,7 +309,9 @@
         "0.2"
       ],
       "html_missing_from_notes": [],
-      "html_sync_status": "✓ Synced (0.1, 0.2)"
+      "html_sync_status": "✓ Synced (0.1, 0.2)",
+      "subject": "Artificial Intelligence",
+      "subsection": "Agentic AI"
     },
     {
       "id": "1JP2LMrJyBajqGe7kDrVYf1UnKn4iUyYR",
@@ -255,7 +335,9 @@
       "note_sync_status": "— Planned (Sub-topic)",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Planned (Sub-topic)"
+      "html_sync_status": "— Planned (Sub-topic)",
+      "subject": "Artificial Intelligence",
+      "subsection": "Agentic AI / Claude Code & Skills"
     },
     {
       "id": "1YJWp-6CydCBZnopvrKtCliPLEADvh-zp",
@@ -285,7 +367,9 @@
         "0.2"
       ],
       "html_missing_from_notes": [],
-      "html_sync_status": "✓ Synced (0.1, 0.2)"
+      "html_sync_status": "✓ Synced (0.1, 0.2)",
+      "subject": "Artificial Intelligence",
+      "subsection": "Agentic AI"
     },
     {
       "id": "1g_-qja7jbeak8aIkkjg1e7z1ZPNN3tbP",
@@ -309,7 +393,9 @@
       "note_sync_status": "— Planned (Sub-topic)",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Planned (Sub-topic)"
+      "html_sync_status": "— Planned (Sub-topic)",
+      "subject": "Artificial Intelligence",
+      "subsection": "Agentic AI / Voice & Multimodal"
     },
     {
       "id": "12L2VRFS9zhqeAVCFm7Irx39BKm-hUYKq",
@@ -330,7 +416,9 @@
       "note_sync_status": "— Planned Only",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Planned Only"
+      "html_sync_status": "— Planned Only",
+      "subject": "Artificial Intelligence",
+      "subsection": "Generative AI / LLMs & LLMOps"
     },
     {
       "id": "1DFCIcWnMp77b1u_D2PFPdavhR4zrLNGd",
@@ -354,7 +442,9 @@
       "note_sync_status": "— Planned (Sub-topic)",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Planned (Sub-topic)"
+      "html_sync_status": "— Planned (Sub-topic)",
+      "subject": "Artificial Intelligence",
+      "subsection": "Agentic AI / Browser Automation"
     },
     {
       "id": "1FCK_iEFZl3vjWdepLLfIGOyfD7LqMnNy",
@@ -375,7 +465,9 @@
       "note_sync_status": "— Planned Only",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Planned Only"
+      "html_sync_status": "— Planned Only",
+      "subject": "Artificial Intelligence",
+      "subsection": "Generative AI / LLMs & LLMOps"
     },
     {
       "id": "1RtTDpUPsZBnurRglX5VLea4OyC5SHPpH",
@@ -399,7 +491,9 @@
       "note_sync_status": "— Planned (Sub-topic)",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Planned (Sub-topic)"
+      "html_sync_status": "— Planned (Sub-topic)",
+      "subject": "Artificial Intelligence",
+      "subsection": "Agentic AI / Skills"
     },
     {
       "id": "1DeNzz9YIEkfV1nYz8aai2-mxNwRo6WAZ",
@@ -423,7 +517,9 @@
       "note_sync_status": "— Planned (Sub-topic)",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Planned (Sub-topic)"
+      "html_sync_status": "— Planned (Sub-topic)",
+      "subject": "Artificial Intelligence",
+      "subsection": "Agentic AI / RAG & Retrieval"
     },
     {
       "id": "14U6T46IgWRb5ArIHkb3D18AkXqvETA7w",
@@ -453,7 +549,9 @@
         "0.2"
       ],
       "html_missing_from_notes": [],
-      "html_sync_status": "✓ Synced (0.1, 0.2)"
+      "html_sync_status": "✓ Synced (0.1, 0.2)",
+      "subject": "Artificial Intelligence",
+      "subsection": "Agentic AI / Loop Engineering"
     },
     {
       "id": "1P9f4WoclUz4caWk-UUnonL_r5WXjBWvj",
@@ -474,7 +572,9 @@
       "note_sync_status": "— Planned Only",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Planned Only"
+      "html_sync_status": "— Planned Only",
+      "subject": "Artificial Intelligence",
+      "subsection": "Generative AI / Reasoning Models"
     },
     {
       "id": "1I5BWhkIUUyDgTbjyWx43n6MMXYqzKI7a",
@@ -495,7 +595,9 @@
       "note_sync_status": "— Planned Only",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Planned Only"
+      "html_sync_status": "— Planned Only",
+      "subject": "Artificial Intelligence",
+      "subsection": "Generative AI / SLMs"
     },
     {
       "id": "1QYODXKD9Jt6osO8RyVJLdZrP7zEA0y6X",
@@ -516,7 +618,9 @@
       "note_sync_status": "— Planned Only",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Planned Only"
+      "html_sync_status": "— Planned Only",
+      "subject": "Artificial Intelligence",
+      "subsection": "Generative AI"
     },
     {
       "id": "1boVtZl9h4Fbp2vFlXhHxO7HImuQOR3JN",
@@ -546,7 +650,9 @@
         "0.2"
       ],
       "html_missing_from_notes": [],
-      "html_sync_status": "✓ Synced (0.1, 0.2)"
+      "html_sync_status": "✓ Synced (0.1, 0.2)",
+      "subject": "Artificial Intelligence",
+      "subsection": "Agentic AI"
     },
     {
       "id": "1PNvn1gH8S-DF8n4tyVQiXiS76OvxYmoo",
@@ -576,7 +682,9 @@
         "0.2"
       ],
       "html_missing_from_notes": [],
-      "html_sync_status": "✓ Synced (0.1, 0.2)"
+      "html_sync_status": "✓ Synced (0.1, 0.2)",
+      "subject": "Artificial Intelligence",
+      "subsection": "Agentic AI"
     },
     {
       "id": "1oTqdmp0TWz8I_z-ZcIv1A5upVjonTdiM",
@@ -597,7 +705,9 @@
       "note_sync_status": "— Planned Only",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Planned Only"
+      "html_sync_status": "— Planned Only",
+      "subject": "Artificial Intelligence",
+      "subsection": "Generative AI / LLMs & LLMOps"
     },
     {
       "id": "1N8pLhin-qsMWgckx0x6eW942yhYSHClF",
@@ -627,7 +737,9 @@
         "0.2"
       ],
       "html_missing_from_notes": [],
-      "html_sync_status": "✓ Synced (0.1, 0.2)"
+      "html_sync_status": "✓ Synced (0.1, 0.2)",
+      "subject": "Artificial Intelligence",
+      "subsection": "Agentic AI"
     }
   ],
   "books": {

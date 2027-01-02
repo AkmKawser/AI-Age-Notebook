@@ -18,7 +18,7 @@ function Write-WatchLog([string]$msg) {
   Write-Output $msg
 }
 
-function Scan-PdfFolder([string]$id, [string]$rel, [string]$rootId, [string]$rootLabel, [string]$subject, [string]$account) {
+function Scan-PdfFolder([string]$id, [string]$rel, [string]$rootId, [string]$rootLabel, [string]$subject, [string]$subsection, [string]$account) {
   $env:AGY_ACCOUNT = $account
   $lastErr = ""
   for ($a = 1; $a -le 3; $a++) {
@@ -33,7 +33,20 @@ function Scan-PdfFolder([string]$id, [string]$rel, [string]$rootId, [string]$roo
         if ($it.mimeType -eq "application/vnd.google-apps.folder") {
           if ($it.name -eq "An-Illustrated-Guide-To-AI-Agents-main") { continue }
           $sub = if ($rel) { "$rel/$($it.name)" } else { $it.name }
-          Scan-PdfFolder $it.id $sub $rootId $rootLabel $subject $account
+          $script:folders += [pscustomobject]@{
+            id           = $it.id
+            name         = $it.name
+            rel_dir      = $sub
+            root_id      = $rootId
+            root_label   = $rootLabel
+            account      = $account
+            subject      = $subject
+            subsection   = $subsection
+            createdTime  = "$($it.createdTime)"
+            modifiedTime = "$($it.modifiedTime)"
+            is_folder    = $true
+          }
+          Scan-PdfFolder $it.id $sub $rootId $rootLabel $subject $subsection $account
         } elseif ($it.mimeType -eq "application/pdf" -or $it.name -match '\.pdf$') {
           $script:out += [pscustomobject]@{
             id           = $it.id
@@ -43,6 +56,7 @@ function Scan-PdfFolder([string]$id, [string]$rel, [string]$rootId, [string]$roo
             root_label   = $rootLabel
             account      = $account
             subject      = $subject
+            subsection   = $subsection
             size         = "$($it.size)"
             createdTime  = "$($it.createdTime)"
             modifiedTime = "$($it.modifiedTime)"
@@ -75,11 +89,13 @@ function Invoke-OnePdfScan {
   $sw = [System.Diagnostics.Stopwatch]::StartNew()
   $cfg = Get-Content -Raw $cfgPath | ConvertFrom-Json
   $script:out = @()
+  $script:folders = @()
   $script:scanErrors = 0
   foreach ($f in $cfg.folders) {
     $acct = if ($f.account) { $f.account } else { $DefaultAccount }
-    Write-WatchLog "Scanning $($f.label) ($($f.id)) [$acct | PDF only]..."
-    Scan-PdfFolder $f.id "" $f.id $f.label $f.subject $acct
+    $subsec = if ($f.subsection) { $f.subsection } else { $f.label }
+    Write-WatchLog "Scanning $($f.label) ($($f.id)) [$acct | $($f.subject) -> $subsec]..."
+    Scan-PdfFolder $f.id "" $f.id $f.label $f.subject $subsec $acct
   }
   $sw.Stop()
   if ($script:out.Count -eq 0 -or $script:scanErrors -gt 0) {
