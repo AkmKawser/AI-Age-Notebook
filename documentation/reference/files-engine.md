@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1686 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1688 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -269,6 +269,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `watch_architecture.py` | Keeps the architecture pictures and the README in step with the project. | Starts with start_watchers.ps1 and keeps running |
 | `watch_books_inbox.py` | engine/scripts/watch_books_inbox.py Watches Multi-Agent-Notebook/Ingestion/Random/ for newly added files. - --check [--json]: Instant check used automatically by the agent to trigger HITL. - --watch [--interval 3] [--gui | Starts with start_watchers.ps1 and keeps running |
 | `watch_chatlog.py` | Watcher for chat/chatLog.md. | Starts with start_watchers.ps1 and keeps running |
+| `watch_chatlog_health.py` | Monitor chat/chatLog.md freshness and Google Drive sync parity (Rule 174). | Starts with start_watchers.ps1 and keeps running |
 | `watch_diagram_overlap.py` | Diagram checker and watcher (Rule 115). No diagram is published before it has been measured. | Starts with start_watchers.ps1 and keeps running |
 | `watch_diagram_store.py` | Watcher for the diagram store (Rule 114). | Starts with start_watchers.ps1 and keeps running |
 | `watch_diagrams.py` | Unified Diagram Watcher — merges watch_diagram_store.py and watch_diagram_overlap.py into one daemon. | Starts with start_watchers.ps1 and keeps running |
@@ -1398,6 +1399,7 @@ The Networking series: note text, learning lists and builders.
 |---|---|---|
 | `book_note_coverage.json` | Data or settings: Book note coverage | Read by the script of the same area |
 | `chatlog_drive_sync.json` | Data or settings: Chatlog drive sync | Read by the script of the same area |
+| `chatlog_health.json` | Data or settings: Chatlog health | Read by the script of the same area |
 | `html_deck_live_meta.json` | Data or settings: Html deck live meta | Read by the script of the same area |
 | `html_deck_sync.log` | File: Html deck sync | Kept with this topic |
 | `html_deck_sync_config.json` | Data or settings: Html deck sync config | Read by the script of the same area |
