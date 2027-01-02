@@ -2623,23 +2623,38 @@ class WatcherControlApp:
             if not self.running.get(PDF_WATCHER_SCRIPT):
                 start_pdf_daemon()
                 self._log_console("  ▶ Started PDF Book Library background daemon.\n")
-            # Filter-aware Force Complete: target ONLY unsynced books in the active Subject -> Sub-Section!
+            # Filter-aware Force Complete: covers ALL 3 missing layers inside the active Subject -> Sub-Section!
+            #   1) Not in Sheet (Source Links)
+            #   2) Missing in written Google Doc Notes (+ _NoteSourcesDB)
+            #   3) Missing in paired HTML Decks
             sel_subj = _strip_count_label(self.pdf_subj_var.get())
             sel_sub = _strip_count_label(self.pdf_subsec_var.get())
             books_pool = self._last_pdf_all_books or self._last_pdf_recent_books
-            filtered_unsynced = [
-                nb for nb in books_pool
-                if nb.get("in_sheet") is False
-                and self._matches_pdf_filter(*_infer_book_subject_subsection(nb))
-            ]
-            if filtered_unsynced:
+            in_scope = [nb for nb in books_pool if self._matches_pdf_filter(*_infer_book_subject_subsection(nb))]
+            missing_sheet = [nb for nb in in_scope if nb.get("in_sheet") is False]
+            missing_notes = [nb for nb in in_scope if nb.get("missing_from_notes")]
+            missing_html = [nb for nb in in_scope if nb.get("html_missing_from_notes")]
+
+            if missing_sheet or missing_notes or missing_html:
                 sheet_name = "Development Index" if sel_subj == "Development" else ("Coding Master Sheet" if sel_subj == "Coding" else "Master Sheet")
                 scope_lbl = "All Subjects" if sel_subj == "All" else (f"{sel_subj} → {sel_sub}" if sel_sub != "All" else sel_subj)
-                sample = ", ".join(str(nb.get("title") or "?") for nb in filtered_unsynced[:5])
-                extra = f" (+{len(filtered_unsynced) - 5} more)" if len(filtered_unsynced) > 5 else ""
-                task_txt = f"[{scope_lbl}] {len(filtered_unsynced)} newly detected PDF(s) NOT yet added to {sheet_name} Source Links: {sample}{extra}"
+                parts = []
+                if missing_sheet:
+                    s_names = ", ".join(str(nb.get("title") or "?") for nb in missing_sheet[:5])
+                    extra = f" (+{len(missing_sheet) - 5} more)" if len(missing_sheet) > 5 else ""
+                    parts.append(f"1) Add {len(missing_sheet)} PDF(s) to {sheet_name} Source Links (Rule 162 verified title/author & Drive URLs per Rule 176): {s_names}{extra}")
+                if missing_notes:
+                    n_names = ", ".join(f"{nb.get('title', '?')} (missing {', '.join(nb['missing_from_notes'])})" for nb in missing_notes[:5])
+                    extra = f" (+{len(missing_notes) - 5} more)" if len(missing_notes) > 5 else ""
+                    parts.append(f"2) Integrate {len(missing_notes)} book(s) into written Google Doc Note(s) & _NoteSourcesDB: {n_names}{extra}")
+                if missing_html:
+                    h_names = ", ".join(f"{nb.get('title', '?')} (missing HTML {', '.join(nb['html_missing_from_notes'])})" for nb in missing_html[:5])
+                    extra = f" (+{len(missing_html) - 5} more)" if len(missing_html) > 5 else ""
+                    parts.append(f"3) Update paired HTML Deck(s) for {len(missing_html)} book(s): {h_names}{extra}")
+                task_txt = f"[{scope_lbl}] Force Complete ALL pending book syncs:\n" + "\n".join(parts)
                 self._dispatch_prompt_to_agent(PDF_WATCHER_TITLE, "PENDING", task_txt, _now_12h_full())
             else:
+                self._log_console("  ✓ All books in the selected scope are synced to Sheet, Notes, and HTML Decks — running verification scan…\n")
                 self.force_pdf_scan()
             return
 
