@@ -2363,6 +2363,18 @@ _Dedicated standard for all animated Google Slides presentations across every su
 - **Privacy Reminder:** Never expose personal email addresses (`@gmail.com`) in public `README.md` or public documentation; write `Google Drive` instead.
 
 
+### Rule 177: Mandatory Sheet Format Guard After Any Row Insert or Append (Mandatory, All Projects, added 2027-01-02)
+
+- **Directive (Zero Unformatted Rows & Zero Banner Bleed — Universal Across ALL Google Sheets):**
+  - `gsheets mutate write` / `batch` only writes **cell values** and leaves newly appended rows unformatted (`wrapText=OFF`, missing `verticalAlignment=TOP`, wrong font/borders), while `insertDimension` directly above a dark section banner bleeds the banner background onto normal topic rows.
+  - Therefore, **after EVERY row insert or append on any Master Sheet (`Development Index`, `Artificial Intelligence`, `Coding`)**, the agent **MUST** copy canonical formatting (and data validation on outline tabs) from an existing template row via `copyPaste` (`PASTE_FORMAT` / `PASTE_DATA_VALIDATION`) + `autoResizeDimensions` (Rule 173), and run:
+    ```powershell
+    python engine/scripts/audit_sheet_formatting.py --xlsx <exported.xlsx> --sheet ai|dev
+    ```
+  - Pass `--fix` to auto-heal any detected banner bleed, `wrap_off`, or `valign != top` drift immediately. Do **not** report completion until `audit_sheet_formatting.py` reports **`0 issue(s) found`**.
+
+
+
 
 
 
