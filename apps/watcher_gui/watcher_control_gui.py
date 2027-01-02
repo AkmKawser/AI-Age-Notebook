@@ -1595,12 +1595,44 @@ class WatcherControlApp:
         pdf_card = tk.Frame(self.cards_frame, bg="#F2F5FA", padx=4, pady=2)
         self._panels[PDF_WATCHER_SCRIPT] = pdf_card
 
-        # Workspace Hero Intro
+        # Workspace Hero Intro (Left: Title | Right: Quick-Open Master Sheets & Docs Bar)
         intro = tk.Frame(pdf_card, bg="#F2F5FA")
         intro.pack(fill="x", pady=(0, 12))
-        tk.Label(intro, text="LIBRARY WORKSPACE", font=("Segoe UI", 8, "bold"), fg="#60718B", bg="#F2F5FA").pack(anchor="w")
-        tk.Label(intro, text="Library Dashboard", font=("Segoe UI", 24, "bold"), fg="#18253B", bg="#F2F5FA").pack(anchor="w", pady=(1, 2))
-        tk.Label(intro, text="Monitor Drive books, sync status and pending updates.", font=("Segoe UI", 10), fg="#61718A", bg="#F2F5FA").pack(anchor="w")
+        intro_left = tk.Frame(intro, bg="#F2F5FA")
+        intro_left.pack(side="left", fill="x", expand=True)
+        tk.Label(intro_left, text="LIBRARY WORKSPACE", font=("Segoe UI", 8, "bold"), fg="#60718B", bg="#F2F5FA").pack(anchor="w")
+        tk.Label(intro_left, text="Library Dashboard", font=("Segoe UI", 24, "bold"), fg="#18253B", bg="#F2F5FA").pack(anchor="w", pady=(1, 2))
+        tk.Label(intro_left, text="Monitor Drive books, sync status and pending updates.", font=("Segoe UI", 10), fg="#61718A", bg="#F2F5FA").pack(anchor="w")
+
+        intro_right = tk.Frame(intro, bg="#FFFFFF", padx=12, pady=10, highlightbackground="#DCE3ED", highlightthickness=1)
+        intro_right.pack(side="right", anchor="s", pady=(4, 2))
+        tk.Label(intro_right, text="QUICK OPEN MASTER SHEETS (📌 USER URLs)", font=("Segoe UI", 7, "bold"), fg="#60718B", bg="#FFFFFF").pack(anchor="w", pady=(0, 6))
+        q_btns = tk.Frame(intro_right, bg="#FFFFFF")
+        q_btns.pack(anchor="w")
+        tk.Button(
+            q_btns,
+            text="📊 AI Master Sheet ↗",
+            command=lambda: webbrowser.open("https://docs.google.com/spreadsheets/d/1uT0dggweXPYVQ0SkoLJtqhGOrgRGnbVx7dJYEOVa6YM/edit"),
+            bg="#EEF2FF", fg="#3730A3", activebackground="#E0E7FF", activeforeground="#1E1B4B",
+            font=("Segoe UI", 9, "bold"), relief="flat", padx=10, pady=5, cursor="hand2",
+            highlightbackground="#C7D2FE", highlightthickness=1,
+        ).pack(side="left", padx=(0, 6))
+        tk.Button(
+            q_btns,
+            text="📊 Development Index ↗",
+            command=lambda: webbrowser.open("https://docs.google.com/spreadsheets/d/1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0/edit"),
+            bg="#ECFDF5", fg="#065F46", activebackground="#D1FAE5", activeforeground="#064E3B",
+            font=("Segoe UI", 9, "bold"), relief="flat", padx=10, pady=5, cursor="hand2",
+            highlightbackground="#A7F3D0", highlightthickness=1,
+        ).pack(side="left", padx=(0, 6))
+        tk.Button(
+            q_btns,
+            text="📖 Docs",
+            command=lambda: self._select_panel("documentation"),
+            bg="#F1F5F9", fg="#334155", activebackground="#E2E8F0", activeforeground="#0F172A",
+            font=("Segoe UI", 9, "bold"), relief="flat", padx=9, pady=5, cursor="hand2",
+            highlightbackground="#CBD5E1", highlightthickness=1,
+        ).pack(side="left")
 
         # Section 0 (TOP — Right below Library Dashboard header!): Watched Google Drive Directories Panel
         dir_card = tk.Frame(pdf_card, bg="#FFFFFF", padx=18, pady=12, highlightbackground="#DCE3ED", highlightthickness=1)
