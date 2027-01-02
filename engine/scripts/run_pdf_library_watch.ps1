@@ -31,7 +31,7 @@ function Scan-PdfFolder([string]$id, [string]$rel, [string]$rootId, [string]$roo
       Start-Sleep -Milliseconds 300
       foreach ($it in $files) {
         if ($it.mimeType -eq "application/vnd.google-apps.folder") {
-          if ($it.name -eq "An-Illustrated-Guide-To-AI-Agents-main") { continue }
+          if ($it.name -in @("An-Illustrated-Guide-To-AI-Agents-main", "2.COURSE", "0.COURSES", "node_modules")) { continue }
           $sub = if ($rel) { "$rel/$($it.name)" } else { $it.name }
           $script:folders += [pscustomobject]@{
             id           = $it.id
