@@ -11,6 +11,7 @@ import sys
 import threading
 import tkinter as tk
 import urllib.request
+import webbrowser
 from pathlib import Path
 from tkinter import ttk
 
