@@ -1701,6 +1701,30 @@ class WatcherControlApp:
         self.gm_jump_btn.pack(side="right", padx=(12, 0))
         pdf_card.bind("<Configure>", lambda e, l=self.gm_lbl: l.configure(wraplength=max(260, e.width - 210)), add="+")
 
+        # Section 3.5: Watched Google Drive Directories Panel (Live list from pdf_library_watch_config.json!)
+        dir_card = tk.Frame(pdf_card, bg="#FFFFFF", padx=18, pady=12, highlightbackground="#DCE3ED", highlightthickness=1)
+        dir_card.pack(fill="x", pady=(0, 12))
+        dir_head = tk.Frame(dir_card, bg="#FFFFFF")
+        dir_head.pack(fill="x", pady=(0, 6))
+        dir_tcol = tk.Frame(dir_head, bg="#FFFFFF")
+        dir_tcol.pack(side="left")
+        tk.Label(dir_tcol, text="SAVED SCAN TARGETS", font=("Segoe UI", 8, "bold"), fg="#60718B", bg="#FFFFFF").pack(anchor="w")
+        self.pdf_dirs_hdr_var = tk.StringVar(value="Watched Google Drive Directories (0)")
+        tk.Label(dir_tcol, textvariable=self.pdf_dirs_hdr_var, font=("Segoe UI", 13, "bold"), fg="#18253B", bg="#FFFFFF").pack(anchor="w")
+        self._btn(dir_head, "Open Config", "#475569", lambda: os.startfile(str(STATE_DIR / "pdf_library_watch_config.json")), px=10, py=4, font_sz=8).pack(side="right")
+
+        dir_cols = (
+            ("ord", "#", 34, False, "center"),
+            ("subject", "Subject", 165, False, "w"),
+            ("subsection", "Sub-Section", 185, False, "w"),
+            ("label", "Folder Name", 195, False, "w"),
+            ("pdfs", "PDFs", 65, False, "center"),
+            ("url", "Google Drive Folder URL (double-click to open)", 430, False, "w"),
+        )
+        dir_tw, self.pdf_dirs_tree = self._make_scrollable_tree(dir_card, dir_cols, height=4)
+        dir_tw.pack_configure(padx=0)
+        self.pdf_dirs_tree.bind("<Double-1>", self._open_selected_watched_dir)
+
         # Section 4: Tracked PDF Books (Subject + Sub-section + Search bar + Table)
         trk_card = tk.Frame(pdf_card, bg="#FFFFFF", padx=18, pady=14, highlightbackground="#DCE3ED", highlightthickness=1)
         trk_card.pack(fill="x", pady=(0, 12))
@@ -2379,6 +2403,46 @@ class WatcherControlApp:
                 f"📊 {sel_subj} ({len(sub_pool)} books)  —  {breakdown or 'No books yet'}{extra}"
             )
 
+    def _open_selected_watched_dir(self, _event=None) -> None:
+        sel = self.pdf_dirs_tree.selection()
+        if not sel:
+            return
+        vals = self.pdf_dirs_tree.item(sel[0], "values")
+        if len(vals) >= 6 and str(vals[5]).startswith("http"):
+            import webbrowser
+            webbrowser.open(str(vals[5]))
+
+    def _render_watched_dirs_panel(self) -> None:
+        """Populate the Watched Google Drive Directories panel directly from pdf_library_watch_config.json."""
+        if not hasattr(self, "pdf_dirs_tree"):
+            return
+        cfg_path = STATE_DIR / "pdf_library_watch_config.json"
+        folders: list[dict] = []
+        if cfg_path.exists():
+            try:
+                folders = list(json.loads(cfg_path.read_text(encoding="utf-8-sig")).get("folders", []))
+            except Exception:
+                folders = []
+        all_b = self._last_pdf_all_books or []
+        counts_by_root: dict[str, int] = {}
+        for b in all_b:
+            rl = str(b.get("root_label") or "")
+            counts_by_root[rl] = counts_by_root.get(rl, 0) + 1
+
+        self.pdf_dirs_hdr_var.set(f"Watched Google Drive Directories ({len(folders)})")
+        rows = []
+        for idx, f in enumerate(folders, 1):
+            fid = str(f.get("id") or "")
+            lbl = str(f.get("label") or fid)
+            subj = str(f.get("subject") or "—")
+            sub = str(f.get("subsection") or "—")
+            url = f"https://drive.google.com/drive/folders/{fid}" if fid else "—"
+            cnt = counts_by_root.get(lbl, 0)
+            rows.append(("ok" if cnt > 0 else "normal", (idx, subj, sub, lbl, cnt, url)))
+        if not rows:
+            rows.append(("normal", ("—", "—", "—", "No watched folders configured", 0, "—")))
+        self._update_tree_if_changed("pdf_watched_dirs", self.pdf_dirs_tree, rows, scroll_to_end=False)
+
     def _on_pdf_book_select(self, _event=None) -> None:
         sel = self.pdf_books_tree.selection()
         if not sel:
@@ -2860,12 +2924,36 @@ class WatcherControlApp:
 
     def force_pdf_scan(self) -> None:
         import shutil
-        if not shutil.which("gdrive"):
-            stamp = _now_12h_time()
-            self.nb.select(2)
+        stamp = _now_12h_time()
+        self.nb.select(2)
+
+        # Always print every saved directory being scanned!
+        cfg_path = STATE_DIR / "pdf_library_watch_config.json"
+        folders: list[dict] = []
+        if cfg_path.exists():
+            try:
+                folders = list(json.loads(cfg_path.read_text(encoding="utf-8-sig")).get("folders", []))
+            except Exception:
+                folders = []
+        self._log_console(f"\n[{stamp}] 🔍 SCAN NOW: Scanning {len(folders)} saved Google Drive director(ies)…\n")
+        for f in folders:
             self._log_console(
-                f"\n[{stamp}] 🔍 MANUAL FORCE SCAN: Standalone desktop shell detected "
-                "(gdrive plugin runs inside Antigravity) — dispatching live multi-subject scan to Antigravity Agent…\n"
+                f"  • Scanning [{f.get('subject', '?')} → {f.get('subsection', '?')}] "
+                f"{f.get('label', '?')}  ({f.get('id', '?')})\n"
+            )
+
+        if not shutil.which("gdrive"):
+            # Report current snapshot diff immediately so the Logs tab always shows a clear verdict!
+            pdf_now = query_pdf_library_details()
+            added_n = int(pdf_now.get("added", 0))
+            cnt_n = int(pdf_now.get("count", 0))
+            ts_n = pdf_now.get("updated_at") or "unknown"
+            if added_n > 0:
+                self._log_console(f"  ✨ Last live scan ({ts_n}): {added_n} new PDF(s) detected ({cnt_n} total tracked).\n")
+            else:
+                self._log_console(f"  ✓ Last live scan ({ts_n}): No new PDFs detected ({cnt_n} total tracked).\n")
+            self._log_console(
+                "  ⏳ Desktop shell has no direct 'gdrive' token — live Drive refresh queued to Antigravity Agent.\n"
             )
             self._dispatch_prompt_to_agent(
                 PDF_WATCHER_TITLE,
@@ -3129,6 +3217,7 @@ class WatcherControlApp:
 
         self._last_pdf_recent_books = list(recent_books)
         self._last_pdf_all_books = list(pdf_details.get("all_books") or recent_books)
+        self._render_watched_dirs_panel()
         self._refresh_pdf_dropdown_counts()
         self._update_global_monitor_bar(recent_books, pdf_details)
         self._render_pdf_filtered_tables()
