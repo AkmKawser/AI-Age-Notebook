@@ -1452,7 +1452,7 @@ class WatcherControlApp:
         row.pack(fill="x", padx=6, pady=1)
         dot = tk.Label(row, text="●", font=("Segoe UI", 9, "bold"), fg="#64748B", bg="#0F172A", width=2)
         dot.pack(side="left")
-        lbl = tk.Label(row, text=f"{icon}  {label}", font=("Segoe UI", 9), fg="#E2E8F0", bg="#0F172A", anchor="w")
+        lbl = tk.Label(row, text=label, font=("Segoe UI", 9), fg="#E2E8F0", bg="#0F172A", anchor="w")
         lbl.pack(side="left", fill="x", expand=True)
         badge = tk.Label(row, text="", font=("Segoe UI", 7, "bold"), fg="#CBD5E1", bg="#1E293B", padx=5, pady=1)
         badge.pack(side="right", padx=(4, 0))
@@ -1515,8 +1515,8 @@ class WatcherControlApp:
         tk.Label(sidebar, text="BACKGROUND DAEMONS", font=("Segoe UI", 7, "bold"), fg="#64748B", bg="#0F172A", anchor="w", padx=16, pady=4).pack(fill="x")
         for w in WATCHERS:
             short_title = w["title"].replace(" Reference Sync", " Sync").replace(" <-> ", " ↔ ")
-            if len(short_title) > 20:
-                short_title = short_title[:19] + "…"
+            if len(short_title) > 24:
+                short_title = short_title[:23] + "…"
             self._make_nav_item(sidebar, w["script"], w["icon"], short_title)
 
         tk.Frame(sidebar, bg="#1E293B", height=1).pack(fill="x", padx=14, pady=6)
