@@ -4,8 +4,8 @@ Every file in the project and the Drive folder, with its purpose and use case.
 
 | Page | Files |
 |---|---|
-| [Project files (rules, documentation, architecture, chat, settings)](files-project.md) | 66 |
-| [Engine (scripts, note sources, diagram style)](files-engine.md) | 1671 |
+| [Project files (rules, documentation, architecture, chat, settings)](files-project.md) | 65 |
+| [Engine (scripts, note sources, diagram style)](files-engine.md) | 1669 |
 | [Topics (the notes themselves)](files-topics.md) | 0 |
 | [Archived (old work, kept for reference)](files-archived.md) | 2233 |
 | [Google Drive](drive.md) | live |

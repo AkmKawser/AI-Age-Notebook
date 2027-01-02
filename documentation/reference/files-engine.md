@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1671 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1669 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -1379,7 +1379,6 @@ The Networking series: note text, learning lists and builders.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `backup_sd_master_before_theory.xlsx` | File: Backup sd master before theory | Kept with this topic |
 | `book_note_coverage.json` | Data or settings: Book note coverage | Read by the script of the same area |
 | `chatlog_drive_sync.json` | Data or settings: Chatlog drive sync | Read by the script of the same area |
 | `html_deck_live_meta.json` | Data or settings: Html deck live meta | Read by the script of the same area |
@@ -1404,7 +1403,6 @@ The Networking series: note text, learning lists and builders.
 | `sheet_standards_sync_batch.json` | Data or settings: Sheet standards sync batch | Read by the script of the same area |
 | `sheet_standards_sync_raw.json` | Data or settings: Sheet standards sync raw | Read by the script of the same area |
 | `standards_changelog_history.json` | Data or settings: Standards changelog history | Read by the script of the same area |
-| `standards_sync_tab.txt` | File: Standards sync tab | Kept with this topic |
 | `watch_sheet_drive_sync.lock` | File: Watch sheet drive sync | Kept with this topic |
 | `watch_standards_sync.lock` | File: Watch standards sync | Kept with this topic |
 | `watcher_drive_backup.json` | Data or settings: Watcher drive backup | Read by the script of the same area |
