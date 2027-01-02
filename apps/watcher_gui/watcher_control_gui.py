@@ -1595,6 +1595,30 @@ class WatcherControlApp:
         tk.Label(intro, text="Library Dashboard", font=("Segoe UI", 24, "bold"), fg="#18253B", bg="#F2F5FA").pack(anchor="w", pady=(1, 2))
         tk.Label(intro, text="Monitor Drive books, sync status and pending updates.", font=("Segoe UI", 10), fg="#61718A", bg="#F2F5FA").pack(anchor="w")
 
+        # Section 0 (TOP — Right below Library Dashboard header!): Watched Google Drive Directories Panel
+        dir_card = tk.Frame(pdf_card, bg="#FFFFFF", padx=18, pady=12, highlightbackground="#DCE3ED", highlightthickness=1)
+        dir_card.pack(fill="x", pady=(0, 12))
+        dir_head = tk.Frame(dir_card, bg="#FFFFFF")
+        dir_head.pack(fill="x", pady=(0, 6))
+        dir_tcol = tk.Frame(dir_head, bg="#FFFFFF")
+        dir_tcol.pack(side="left")
+        tk.Label(dir_tcol, text="SAVED SCAN TARGETS", font=("Segoe UI", 8, "bold"), fg="#60718B", bg="#FFFFFF").pack(anchor="w")
+        self.pdf_dirs_hdr_var = tk.StringVar(value="Watched Google Drive Directories (0)")
+        tk.Label(dir_tcol, textvariable=self.pdf_dirs_hdr_var, font=("Segoe UI", 13, "bold"), fg="#18253B", bg="#FFFFFF").pack(anchor="w")
+        self._btn(dir_head, "Open Config", "#475569", lambda: os.startfile(str(STATE_DIR / "pdf_library_watch_config.json")), px=10, py=4, font_sz=8).pack(side="right")
+
+        dir_cols = (
+            ("ord", "#", 34, False, "center"),
+            ("subject", "Subject", 165, False, "w"),
+            ("subsection", "Sub-Section", 185, False, "w"),
+            ("label", "Folder Name", 195, False, "w"),
+            ("pdfs", "PDFs", 65, False, "center"),
+            ("url", "Google Drive Folder URL (double-click to open)", 430, False, "w"),
+        )
+        dir_tw, self.pdf_dirs_tree = self._make_scrollable_tree(dir_card, dir_cols, height=4)
+        dir_tw.pack_configure(padx=0)
+        self.pdf_dirs_tree.bind("<Double-1>", self._open_selected_watched_dir)
+
         # Section 1: Watcher status card
         ws_card = tk.Frame(pdf_card, bg="#FFFFFF", padx=18, pady=14, highlightbackground="#DCE3ED", highlightthickness=1)
         ws_card.pack(fill="x", pady=(0, 12))
@@ -1700,30 +1724,6 @@ class WatcherControlApp:
         )
         self.gm_jump_btn.pack(side="right", padx=(12, 0))
         pdf_card.bind("<Configure>", lambda e, l=self.gm_lbl: l.configure(wraplength=max(260, e.width - 210)), add="+")
-
-        # Section 3.5: Watched Google Drive Directories Panel (Live list from pdf_library_watch_config.json!)
-        dir_card = tk.Frame(pdf_card, bg="#FFFFFF", padx=18, pady=12, highlightbackground="#DCE3ED", highlightthickness=1)
-        dir_card.pack(fill="x", pady=(0, 12))
-        dir_head = tk.Frame(dir_card, bg="#FFFFFF")
-        dir_head.pack(fill="x", pady=(0, 6))
-        dir_tcol = tk.Frame(dir_head, bg="#FFFFFF")
-        dir_tcol.pack(side="left")
-        tk.Label(dir_tcol, text="SAVED SCAN TARGETS", font=("Segoe UI", 8, "bold"), fg="#60718B", bg="#FFFFFF").pack(anchor="w")
-        self.pdf_dirs_hdr_var = tk.StringVar(value="Watched Google Drive Directories (0)")
-        tk.Label(dir_tcol, textvariable=self.pdf_dirs_hdr_var, font=("Segoe UI", 13, "bold"), fg="#18253B", bg="#FFFFFF").pack(anchor="w")
-        self._btn(dir_head, "Open Config", "#475569", lambda: os.startfile(str(STATE_DIR / "pdf_library_watch_config.json")), px=10, py=4, font_sz=8).pack(side="right")
-
-        dir_cols = (
-            ("ord", "#", 34, False, "center"),
-            ("subject", "Subject", 165, False, "w"),
-            ("subsection", "Sub-Section", 185, False, "w"),
-            ("label", "Folder Name", 195, False, "w"),
-            ("pdfs", "PDFs", 65, False, "center"),
-            ("url", "Google Drive Folder URL (double-click to open)", 430, False, "w"),
-        )
-        dir_tw, self.pdf_dirs_tree = self._make_scrollable_tree(dir_card, dir_cols, height=4)
-        dir_tw.pack_configure(padx=0)
-        self.pdf_dirs_tree.bind("<Double-1>", self._open_selected_watched_dir)
 
         # Section 4: Tracked PDF Books (Subject + Sub-section + Search bar + Table)
         trk_card = tk.Frame(pdf_card, bg="#FFFFFF", padx=18, pady=14, highlightbackground="#DCE3ED", highlightthickness=1)
