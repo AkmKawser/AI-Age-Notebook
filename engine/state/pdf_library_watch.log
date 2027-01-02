@@ -377,3 +377,4 @@ UnicodeEncodeError: 'charmap' codec can't encode character '\u26a0' in position 
 [2027-01-02 05:30:47 PM] [WARN] Rate limit on 'Python/Django' (1j5a4oKw6rZRiyLxn1PIGaPH2m8vC2vvd) - retry 1/3 in 8s
 [2027-01-02 05:30:57 PM] [WARN] Rate limit on 'Python/Django/1.INDEX' (1dkCBdLONZsID4x-bjEkOYTiymoRNHRAI) - retry 1/3 in 8s
 [2027-01-02 05:31:07 PM] [WARN] Rate limit on 'Python/Django/PROJECTS' (1UGbqDaBuLGx-dJCpQ7ZZ2bOG6OB_EfKf) - retry 1/3 in 8s
+[2027-01-02 05:31:19 PM] BOOK_NOTE_COVERAGE: checked=40 | written_cats={} | missing_note=0 | missing_html=0
