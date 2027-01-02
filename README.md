@@ -81,7 +81,7 @@ flowchart LR
 
 | Layer | Where It Lives | Reusable? | In GitHub? | Purpose |
 |---|---|---|---|---|
-| **Raw PDF Books** | Google Drive (`kawserrabbi3@gmail.com → 3.AGENTIC AI/.BOOKS`, **105 PDFs**) | Yes (canonical copy, live-tracked every 5 min) | **No** | Keeps copyrighted multi-GB binaries out of the public repo |
+| **Raw PDF Books** | Google Drive (`3.AGENTIC AI/.BOOKS`, **110+ PDFs**) | Yes (canonical copy, live-tracked every 5 min) | **No** | Keeps copyrighted multi-GB binaries out of the public repo |
 | **Temp Download** | Local scratch (deleted immediately after extraction) | Deleted right after | **No** | Prevents duplicate GBs on local disk |
 | **Text & TOC Cache** | `~/.ai-age-notebook/sources/` + **Drive `_PDF_Extract_Cache/`** (Rule 165) | **Yes — backed up on 5 TB Drive, reused forever** | **No** | Instant future search with **SQLite FTS5 (BM25)** across any machine |
 | **Extracted Book Figures** | Drive `<Note>/Assets/Images/` (Rule 154) | **Yes — permanent archive** | **No** | Preserves original source figures without polluting Git |
@@ -119,7 +119,7 @@ Each subject has its own configuration in [`engine/subjects/`](engine/subjects/)
 | Subject | Status | Cloud Master Outline & Highlights |
 |---|---|---|
 | **System Design** | **Active** | [System Design — Master Outline & Document Directory](https://docs.google.com/spreadsheets/d/1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0/edit) · Outline tabs (`1. Fundamentals`, `2. HLD`, `4. Projects`), `1,864` star-sorted `GitHub Repos`, `Online Resources`, and flagship **`Science of Backend Engineering`** Interactive HTML Deck |
-| **Artificial Intelligence** | **Active** | [Artificial Intelligence — Master Outline & Document Directory](https://docs.google.com/spreadsheets/d/1uT0dggweXPYVQ0SkoLJtqhGOrgRGnbVx7dJYEOVa6YM/edit) · `109` topics (`28` Agentic AI), **`105` live-tracked PDFs** (`kawserrabbi3@gmail.com → 3.AGENTIC AI/.BOOKS`), `_PDF_Extract_Cache/`, and published `0.1` & `0.2` notes + Interactive HTML Decks |
+| **Artificial Intelligence** | **Active** | [Artificial Intelligence — Master Outline & Document Directory](https://docs.google.com/spreadsheets/d/1uT0dggweXPYVQ0SkoLJtqhGOrgRGnbVx7dJYEOVa6YM/edit) · `109` topics (`28` Agentic AI), **`110+` live-tracked PDFs** (Google Drive `3.AGENTIC AI/.BOOKS`), `_PDF_Extract_Cache/`, and published `0.1` & `0.2` notes + Interactive HTML Decks |
 | **Coding** | **Configured** | Settings file ready in [`engine/subjects/coding.json`](engine/subjects/coding.json) |
 
 ### 3-Part Source Tracking Architecture (Every Master Sheet)
@@ -218,7 +218,7 @@ powershell -ExecutionPolicy Bypass -File engine\scripts\start_watchers.ps1
 
 | # | Watcher Script | Step 1 · What It Scans / Watches | Step 2 · Real End-to-End Job (Turns `✅ Job` Green) |
 |---:|---|---|---|
-| **1** | [`watch_pdf_library.py`](engine/scripts/watch_pdf_library.py) (`run_pdf_library_watch.ps1 -Watch`) | Polls `kawserrabbi3@gmail.com → 3.AGENTIC AI/.BOOKS` (`105` PDFs) every 5 min (PDF-only, Drive `createdTime` order) | Every newly added PDF is verified inside AI Master Sheet **`Source Links`** with inside-book title & author (**Rule 162**) |
+| **1** | [`watch_pdf_library.py`](engine/scripts/watch_pdf_library.py) (`run_pdf_library_watch.ps1 -Watch`) | Polls watched Google Drive PDF folders every 5 min (PDF-only, Drive `createdTime` order) | Every newly added PDF is verified inside Master Sheet **`Source Links`** with inside-book title & author (**Rule 162**) |
 | **2** | [`watch_github_autopush.py`](engine/scripts/watch_github_autopush.py) | Watches local working tree & git status (respecting `.gitignore`) | Commits, rebases, and pushes to `origin/main` so `0` dirty files and `↑0 ↓0` remain |
 | **3** | [`watch_universal_rules.py`](engine/scripts/watch_universal_rules.py) | Watches `rules/*.md` (GitHub) and Git-ignored `chat/` (Google Drive) | Pushes rule updates to GitHub and auto-uploads `chat/` to Drive **`Chatlog (never delete)`** (**Rule 174**) |
 | **4** | [`watch_sheet_standards.py`](engine/scripts/watch_sheet_standards.py) | Scans Doc/Slide SHA8 hashes & Master Sheet ↔ Drive links every 60s | `Sheet Live Read = YES`, safe `_SearchIndex` / banner recount sync, and `0` unresolved deletion alerts (**Rule 135**) |
@@ -273,7 +273,7 @@ Multi-Agent-Notebook/
 
 | Source Input | How It Is Shared | Handling Policy |
 |---|---|---|
-| **PDF Book Library** | Shared Google Drive folder (e.g., `kawserrabbi3@gmail.com → 3.AGENTIC AI/.BOOKS`) | Auto-tracked every 5 min by `watch_pdf_library.py`; ordered by Drive upload `createdTime`; main title + inside-book author verified (**Rule 162**); cached in 5 TB Drive `_PDF_Extract_Cache/` (**Rule 165**) |
+| **PDF Book Library** | Shared Google Drive folders (AI, Development & Coding) | Auto-tracked every 5 min by `watch_pdf_library.py`; ordered by Drive upload `createdTime`; main title + inside-book author verified (**Rule 162**); cached in Google Drive `_PDF_Extract_Cache/` (**Rule 165**) |
 | **Course** | Google Drive link | Stream-extracted via `extract_source_text.py` + `extract_md_visuals.py` into `~/.ai-age-notebook/sources/` |
 | **URL (Any Link)** | Any website, engineering blog, IETF RFC, GitHub repo, or Drive link | Cross-checked under 3-Tier Research Policy (**Rule 149**); skipped in `SOURCE_ONLY` mode |
 | **Random File** | Dropped in [`Ingestion/Random/`](Ingestion/Random/) | Strictly untracked in `.gitignore`; **100% uploaded** to `<Category>/Random Sources/` on Google Drive (**Rule 160**) |
