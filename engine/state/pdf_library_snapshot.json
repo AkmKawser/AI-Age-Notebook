@@ -1,5 +1,6 @@
 {
-  "updated_at": "2027-01-02 12:17:48 PM",
+  "updated_at": "2027-01-02 03:20:40 PM",
+  "prev_scan_at": "2027-01-02 12:17:48 PM",
   "prev_count": 142,
   "count": 142,
   "last_scan_diff": {
@@ -217,10 +218,7 @@
       "in_sheet": true,
       "category": "Agentic AI / Domain-Driven Design",
       "top_category": "Agentic AI",
-      "related_written_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "related_written_notes": [],
       "used_in_notes": [],
       "missing_from_notes": [],
       "note_sync_status": "— Planned (Sub-topic)",
@@ -289,16 +287,13 @@
       "in_sheet": true,
       "category": "Agentic AI / Graph Engineering",
       "top_category": "Agentic AI",
-      "related_written_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "related_written_notes": [],
       "used_in_notes": [
         "0.1",
         "0.2"
       ],
       "missing_from_notes": [],
-      "note_sync_status": "✓ Synced (0.1, 0.2)",
+      "note_sync_status": "— Planned Only",
       "html_used_in_notes": [
         "0.1",
         "0.2"
@@ -321,10 +316,7 @@
       "in_sheet": true,
       "category": "Agentic AI / Claude Code",
       "top_category": "Agentic AI",
-      "related_written_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "related_written_notes": [],
       "used_in_notes": [],
       "missing_from_notes": [],
       "note_sync_status": "— Planned (Sub-topic)",
@@ -347,16 +339,13 @@
       "in_sheet": true,
       "category": "Agentic AI / Harness Engineering",
       "top_category": "Agentic AI",
-      "related_written_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "related_written_notes": [],
       "used_in_notes": [
         "0.1",
         "0.2"
       ],
       "missing_from_notes": [],
-      "note_sync_status": "✓ Synced (0.1, 0.2)",
+      "note_sync_status": "— Planned Only",
       "html_used_in_notes": [
         "0.1",
         "0.2"
@@ -379,16 +368,13 @@
       "in_sheet": true,
       "category": "Agentic AI",
       "top_category": "Agentic AI",
-      "related_written_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "related_written_notes": [],
       "used_in_notes": [
         "0.1",
         "0.2"
       ],
       "missing_from_notes": [],
-      "note_sync_status": "✓ Synced (0.1, 0.2)",
+      "note_sync_status": "— Planned Only",
       "html_used_in_notes": [
         "0.1",
         "0.2"
@@ -411,10 +397,7 @@
       "in_sheet": true,
       "category": "Agentic AI / Claude Code",
       "top_category": "Agentic AI",
-      "related_written_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "related_written_notes": [],
       "used_in_notes": [],
       "missing_from_notes": [],
       "note_sync_status": "— Planned (Sub-topic)",
@@ -437,16 +420,13 @@
       "in_sheet": true,
       "category": "Agentic AI",
       "top_category": "Agentic AI",
-      "related_written_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "related_written_notes": [],
       "used_in_notes": [
         "0.1",
         "0.2"
       ],
       "missing_from_notes": [],
-      "note_sync_status": "✓ Synced (0.1, 0.2)",
+      "note_sync_status": "— Planned Only",
       "html_used_in_notes": [
         "0.1",
         "0.2"
@@ -469,10 +449,7 @@
       "in_sheet": true,
       "category": "Agentic AI / Claude Code & Skills",
       "top_category": "Agentic AI",
-      "related_written_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "related_written_notes": [],
       "used_in_notes": [],
       "missing_from_notes": [],
       "note_sync_status": "— Planned (Sub-topic)",
@@ -495,16 +472,13 @@
       "in_sheet": true,
       "category": "Agentic AI",
       "top_category": "Agentic AI",
-      "related_written_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "related_written_notes": [],
       "used_in_notes": [
         "0.1",
         "0.2"
       ],
       "missing_from_notes": [],
-      "note_sync_status": "✓ Synced (0.1, 0.2)",
+      "note_sync_status": "— Planned Only",
       "html_used_in_notes": [
         "0.1",
         "0.2"
@@ -527,10 +501,7 @@
       "in_sheet": true,
       "category": "Agentic AI / Voice & Multimodal",
       "top_category": "Agentic AI",
-      "related_written_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "related_written_notes": [],
       "used_in_notes": [],
       "missing_from_notes": [],
       "note_sync_status": "— Planned (Sub-topic)",
@@ -576,10 +547,7 @@
       "in_sheet": true,
       "category": "Agentic AI / Browser Automation",
       "top_category": "Agentic AI",
-      "related_written_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "related_written_notes": [],
       "used_in_notes": [],
       "missing_from_notes": [],
       "note_sync_status": "— Planned (Sub-topic)",
@@ -625,10 +593,7 @@
       "in_sheet": true,
       "category": "Agentic AI / Skills",
       "top_category": "Agentic AI",
-      "related_written_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "related_written_notes": [],
       "used_in_notes": [],
       "missing_from_notes": [],
       "note_sync_status": "— Planned (Sub-topic)",
@@ -651,10 +616,7 @@
       "in_sheet": true,
       "category": "Agentic AI / RAG & Retrieval",
       "top_category": "Agentic AI",
-      "related_written_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "related_written_notes": [],
       "used_in_notes": [],
       "missing_from_notes": [],
       "note_sync_status": "— Planned (Sub-topic)",
@@ -677,16 +639,13 @@
       "in_sheet": true,
       "category": "Agentic AI / Loop Engineering",
       "top_category": "Agentic AI",
-      "related_written_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "related_written_notes": [],
       "used_in_notes": [
         "0.1",
         "0.2"
       ],
       "missing_from_notes": [],
-      "note_sync_status": "✓ Synced (0.1, 0.2)",
+      "note_sync_status": "— Planned Only",
       "html_used_in_notes": [
         "0.1",
         "0.2"
@@ -709,16 +668,13 @@
       "in_sheet": true,
       "category": "Agentic AI / Evals",
       "top_category": "Agentic AI",
-      "related_written_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "related_written_notes": [],
       "used_in_notes": [
         "0.1",
         "0.2"
       ],
       "missing_from_notes": [],
-      "note_sync_status": "✓ Synced (0.1, 0.2)",
+      "note_sync_status": "— Planned Only",
       "html_used_in_notes": [
         "0.1",
         "0.2"
@@ -741,16 +697,13 @@
       "in_sheet": true,
       "category": "Agentic AI",
       "top_category": "Agentic AI",
-      "related_written_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "related_written_notes": [],
       "used_in_notes": [
         "0.1",
         "0.2"
       ],
       "missing_from_notes": [],
-      "note_sync_status": "✓ Synced (0.1, 0.2)",
+      "note_sync_status": "— Planned Only",
       "html_used_in_notes": [
         "0.1",
         "0.2"
@@ -842,10 +795,7 @@
       "in_sheet": true,
       "category": "Agentic AI / GraphRAG",
       "top_category": "Agentic AI",
-      "related_written_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "related_written_notes": [],
       "used_in_notes": [],
       "missing_from_notes": [],
       "note_sync_status": "— Planned (Sub-topic)",
@@ -868,16 +818,13 @@
       "in_sheet": true,
       "category": "Agentic AI",
       "top_category": "Agentic AI",
-      "related_written_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "related_written_notes": [],
       "used_in_notes": [
         "0.1",
         "0.2"
       ],
       "missing_from_notes": [],
-      "note_sync_status": "✓ Synced (0.1, 0.2)",
+      "note_sync_status": "— Planned Only",
       "html_used_in_notes": [
         "0.1",
         "0.2"
@@ -900,16 +847,13 @@
       "in_sheet": true,
       "category": "Agentic AI",
       "top_category": "Agentic AI",
-      "related_written_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "related_written_notes": [],
       "used_in_notes": [
         "0.1",
         "0.2"
       ],
       "missing_from_notes": [],
-      "note_sync_status": "✓ Synced (0.1, 0.2)",
+      "note_sync_status": "— Planned Only",
       "html_used_in_notes": [
         "0.1",
         "0.2"
@@ -978,16 +922,13 @@
       "in_sheet": true,
       "category": "Agentic AI / MCP",
       "top_category": "Agentic AI",
-      "related_written_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "related_written_notes": [],
       "used_in_notes": [
         "0.1",
         "0.2"
       ],
       "missing_from_notes": [],
-      "note_sync_status": "✓ Synced (0.1, 0.2)",
+      "note_sync_status": "— Planned Only",
       "html_used_in_notes": [
         "0.1",
         "0.2"
@@ -1010,16 +951,13 @@
       "in_sheet": true,
       "category": "Agentic AI",
       "top_category": "Agentic AI",
-      "related_written_notes": [
-        "0.1",
-        "0.2"
-      ],
+      "related_written_notes": [],
       "used_in_notes": [
         "0.1",
         "0.2"
       ],
       "missing_from_notes": [],
-      "note_sync_status": "✓ Synced (0.1, 0.2)",
+      "note_sync_status": "— Planned Only",
       "html_used_in_notes": [
         "0.1",
         "0.2"
@@ -3066,5 +3004,6 @@
       "modifiedTime": "2024-01-26T12:55:13.253Z"
     }
   },
-  "html_coverage_updated_at": "2027-01-02 12:17:49 PM"
+  "coverage_updated_at": "2027-01-02 03:20:41 PM",
+  "written_notes_by_category": {}
 }
