@@ -2393,6 +2393,13 @@ _Dedicated standard for all animated Google Slides presentations across every su
 - **Enforcement:** Whenever inserting or adding new child topic rows under a section banner, leave Column `A` empty (`""`) and put the topic title/link in Column `B` (`Sub-Sub-Topic`).
 
 
+### Rule 180: ALL CAPS Mandatory on Purple/Magenta & Green Section Banners (All Master Sheets, added 2027-01-02)
+
+- **Directive (Always UPPERCASE):** Every Layer-1 **Purple/Magenta (`#FF00FF`)** root banner, Layer-2 **Green (`#00FF00`)** sub-section banner, and **`▸` section banner** across all Master Sheets **MUST ALWAYS be written in ALL CAPITAL LETTERS (`UPPERCASE`)**.
+- **Enforcement:** Any agent writing or editing a section banner MUST call `.upper()` before writing to Google Sheets. For live manual edits in Google Sheets, install the 8-line `onEdit(e)` Google Apps Script trigger documented in `documentation/sheet-gold-standard.md` so any lowercase or mixed-case entry in a Purple/Magenta or Green banner auto-converts to `UPPERCASE` immediately.
+
+
+
 
 
 
