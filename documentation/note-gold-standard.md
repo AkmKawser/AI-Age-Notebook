@@ -37,7 +37,7 @@
 
 ## 2. Universal vs. 3-Domain Plug-In Matrix
 
-| Slot | **Development / System Design** (`rules-system_design.md`) | **Coding** (`rules-coding.md`) | **Artificial Intelligence** (`rules-artificial_intelligence.md`) |
+| Slot | **Development / System Design** (`rules-development.md`) | **Coding** (`rules-coding.md`) | **Artificial Intelligence** (`rules-artificial_intelligence.md`) |
 |---|---|---|---|
 | **Block 1 Upfront Context** | Hardware & Software upfront (CPU, RAM, SSD, network) | Language, runtime & core constraints upfront | Model type, token cost, latency & context-window upfront |
 | **Block 2 4-Layer Map** | `Pattern → Protocol → Style → Tool` (`Pub/Sub → HTTP/gRPC → REST → Kafka`) | `Concept / Pattern → Syntax / API → Paradigm → Library` | **`Core Idea → Mechanism → Control Level → Framework / Tool`** (`Automation → Chain/Router → Workflow vs. Agent → LangGraph`) |

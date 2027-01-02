@@ -295,7 +295,7 @@ Multi-Agent-Notebook/
 |---|---|
 | [`rules/universal_rules.md`](rules/universal_rules.md) | Every subject (**Rules 1–169**) |
 | [`rules/rules-coding.md`](rules/rules-coding.md) | Coding only (`Coding-Rule 1`: Cognitive 8-Block Coding plug-in) |
-| [`rules/rules-system_design.md`](rules/rules-system_design.md) | System Design only |
+| [`rules/rules-development.md`](rules/rules-development.md) | System Design only |
 | [`rules/rules-artificial_intelligence.md`](rules/rules-artificial_intelligence.md) | Artificial Intelligence only (`AI-Rule 1`: primary PDF book library · `AI-Rule 2`: Cognitive 8-Block AI plug-in) |
 
 Before saving any new rule, agents run the mandatory **HITL Rule-Scope Gate (Rule 164)** to confirm whether it belongs in Universal Rules or a specific subject file.

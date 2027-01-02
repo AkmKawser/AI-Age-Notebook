@@ -24,7 +24,7 @@ Total Topics: **352** · Planned: **164**
 | Doc | Pro C4-Plus 4K Diagram Engine | `engine/scripts/pro_c4_diagrams.py` | `2c0e4f32` |
 | Slide | Universal Opener Module | `engine/scripts/gdocs_notes/slides/universal_opener.py` | `3f13e803` |
 | Doc + Slide | Universal Rules | `rules/universal_rules.md` | `be5f900e` |
-| Doc | System Design Rules | `rules/rules-system_design.md` | `008bea7f` |
+| Doc | System Design Rules | `rules/rules-development.md` | `008bea7f` |
 | Slide | Rules Gate Checker | `engine/scripts/watch_rules_gate.py` | `2b0bfe98` |
 
 ## 3. Slide Sync — Synced (`SLD-d8fa5254`) — 0

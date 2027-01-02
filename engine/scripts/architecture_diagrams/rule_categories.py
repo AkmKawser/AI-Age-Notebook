@@ -42,7 +42,7 @@ card(xs[3], 210, P, "app", "D. Diagrams, images", "20 rules", ["Picture style, s
 card(xs[0], 540, G, "search", "E. Content: what to write", "40 rules", ["Zero-to-Senior (R145), 100% source", "images (R143) & animations (R144)"])
 card(xs[1], 540, G, "disk", "F. Folders, documentation", "16 rules", ["Single README.md (R10),", "ingestion & .trash (R136)"])
 card(xs[2], 540, T, "table", "G. Watchers, auto-checks", "14 rules", ["Rules gate, Sheet audit,", "10 background watchers"])
-card(xs[3], 540, G, "ok", "Separate file", "7 rules", ["rules-system_design.md", "System Design only"])
+card(xs[3], 540, G, "ok", "Separate file", "7 rules", ["rules-development.md", "System Design only"])
 # branch to the second row
 line([(800, 180), (800, 510)], head=False)
 line([(214, 510), (1378, 510)], head=False)

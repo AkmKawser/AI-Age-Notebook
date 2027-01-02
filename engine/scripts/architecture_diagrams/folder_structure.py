@@ -84,7 +84,7 @@ for x in xs:
 # Row 2: Rules, Architecture, Documentation, Multi-Agent, Chat
 card(xs[0], 608, R, "document", "rules/", "what every agent follows", [
     ("universal_rules.md  (R1-R174)", ""),
-    ("rules-system_design.md", ""),
+    ("rules-development.md", ""),
     ("rules-coding.md", ""),
     ("rules-artificial_intelligence.md", ""),
 ])

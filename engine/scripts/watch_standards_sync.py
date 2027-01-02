@@ -60,7 +60,7 @@ STANDARD_FILES: dict[str, tuple[str, Path]] = {
     "diagram":  ("Pro C4-Plus 4K Diagram Engine",              REPO / "engine" / "scripts" / "pro_c4_diagrams.py"),
     "opener":   ("Universal Opener Module",                    REPO / "engine" / "scripts" / "gdocs_notes" / "slides" / "universal_opener.py"),
     "rules":    ("Universal Rules",                            REPO / "rules" / "universal_rules.md"),
-    "sd_rules": ("System Design Rules",                        REPO / "rules" / "rules-system_design.md"),
+    "sd_rules": ("System Design Rules",                        REPO / "rules" / "rules-development.md"),
     "gate":     ("Rules Gate Checker",                         REPO / "engine" / "scripts" / "watch_rules_gate.py"),
 }
 

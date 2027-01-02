@@ -1,4 +1,4 @@
-# System Design Rules
+# Development Rules
 
 Rules that apply only to System Design. Read them together with [universal_rules.md](universal_rules.md), which holds the rules for every subject.
 Rule numbers and category letters are the same as before the split, so every reference such as "Rule 93" stays valid.

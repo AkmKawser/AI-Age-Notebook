@@ -41,7 +41,7 @@ These rules are permanent operational constraints. The agent must enforce them p
 | G | Watchers, Auto-Checks & Automated Hooks | Rule 77, Rule 78, Rule 79, Rule 80, Rule 94, Rule 104, Rule 108, Rule 110, Rule 114, Rule 115, Rule 117, Rule 118, Rule 123, Rule 124, Rule 130 |
 | H | Google Slides & Storyboard Decks | Rule 125 (full dedicated specification: unlimited slides, Universal Compass, zero-GIF flipbook animations, 3-zone practical SQL/internals labs, per-slide jump buttons, name origins & inline shorthand, comics, cheat sheets) |
 
-> **Subject rules** live in their own file, with the same numbers and categories: System Design rules (9, 15, 92, 93, 99, 107 and the Master Outline sync numbered 90) are in [rules-system_design.md](rules-system_design.md). This file holds the rules for every subject; its Rule 90 is the GitHub sync of Claude's own files. A new rule that applies to one subject only goes in `rules-<subject>.md`.
+> **Subject rules** live in their own file, with the same numbers and categories: System Design rules (9, 15, 92, 93, 99, 107 and the Master Outline sync numbered 90) are in [rules-development.md](rules-development.md). This file holds the rules for every subject; its Rule 90 is the GitHub sync of Claude's own files. A new rule that applies to one subject only goes in `rules-<subject>.md`.
 
 | Rule | Title | Category |
 |---|---|---|
@@ -1141,7 +1141,7 @@ Multi-Agent-Notebook/
 │
 ├── rules/                                    # Rules for every agent
 │   ├── universal_rules.md                    # 127 Permanent Operational Invariants, every subject
-│   └── rules-system_design.md                # 7 System Design rules
+│   └── rules-development.md                # 7 System Design rules
 │
 ├── chat/                                     # Chat log only
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
@@ -2227,7 +2227,7 @@ _Dedicated standard for all animated Google Slides presentations across every su
 - **Required Options (Dynamic — Always Check `engine/subjects/`):**
   1. **Universal Rule** → `rules/universal_rules.md` *(applies to every project)*
   2. **Coding** → `rules/rules-coding.md`
-  3. **Development (System Design)** → `rules/rules-system_design.md`
+  3. **Development (System Design)** → `rules/rules-development.md`
   4. **Artificial Intelligence** → `rules/rules-artificial_intelligence.md`
   5. **Any new future project** added to `engine/subjects/*.json` **MUST** automatically be included as an extra option (`rules/rules-<project>.md`).
 - **Action:** Wait for the user's choice before writing or editing any rule file. (Allow multi-select if the user wants a rule applied to more than one specific project.)
@@ -2306,7 +2306,7 @@ _Dedicated standard for all animated Google Slides presentations across every su
 - **The 4 Directions of Complete Understanding:** **Backward (`WHY`)** = Blocks 1 + 3 · **Inward (`INTERNAL`)** = Blocks 4 + 5 · **Outward (`EXTERNAL`)** = Blocks 2 + 7 · **Downward (`EDGE / STRESS`)** = Blocks 6 + 7 (`Active-Recall Check` + `1-Minute Cheat Sheet`).
 - **Clean Textbook Voice (Zero Internal Jargon Leaks):** Never leak internal agent labels such as `(Rule N)`, `(Rule 138)`, or `(TOC roadmap: ...)` into reader-facing Google Docs. Internal rule IDs live strictly in `rules/*.md`, never inside study notes.
 - **3-Domain Plug-In Rules:** Domain-specific Block 1–7 slots are defined in:
-  - **Development / System Design:** [`rules/rules-system_design.md`](rules-system_design.md)
+  - **Development / System Design:** [`rules/rules-development.md`](rules-development.md)
   - **Coding:** [`rules/rules-coding.md`](rules-coding.md)
   - **Artificial Intelligence:** [`rules/rules-artificial_intelligence.md`](rules-artificial_intelligence.md) (`AI-Rule 2`)
 

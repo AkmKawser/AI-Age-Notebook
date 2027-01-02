@@ -1,7 +1,7 @@
 # Content Writing Manual — Step-by-Step Master Playbook
 
 > **Single unified manual** consolidating every active content-writing, formatting, diagram, HTML deck, source-provenance, audit, and sync rule from:
-> [`rules/universal_rules.md`](../rules/universal_rules.md) · [`documentation/note-gold-standard.md`](note-gold-standard.md) · [`documentation/slide-gold-standard.md`](slide-gold-standard.md) · [`rules/rules-system_design.md`](../rules/rules-system_design.md) · [`rules/rules-coding.md`](../rules/rules-coding.md) · [`rules/rules-artificial_intelligence.md`](../rules/rules-artificial_intelligence.md)
+> [`rules/universal_rules.md`](../rules/universal_rules.md) · [`documentation/note-gold-standard.md`](note-gold-standard.md) · [`documentation/slide-gold-standard.md`](slide-gold-standard.md) · [`rules/rules-development.md`](../rules/rules-development.md) · [`rules/rules-coding.md`](../rules/rules-coding.md) · [`rules/rules-artificial_intelligence.md`](../rules/rules-artificial_intelligence.md)
 
 ---
 

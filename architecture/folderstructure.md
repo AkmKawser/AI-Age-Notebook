@@ -27,7 +27,7 @@ Multi-Agent-Notebook/   (branch: main)
 │   ├── config.json                 # Agent roster, retry caps & cloud Drive/Sheet IDs
 │   ├── agents/                     # One focused role prompt per specialist agent (01..06)
 │   └── schemas/handoff_contract.md # Strict handoff formats
-├── rules/                          # universal_rules.md (R1–R174), rules-system_design.md, rules-coding.md, rules-artificial_intelligence.md
+├── rules/                          # universal_rules.md (R1–R174), rules-development.md, rules-coding.md, rules-artificial_intelligence.md
 ├── engine/
 │   ├── scripts/                    # Plane 3: 9 watchers, sync_book_note_coverage.py, builders & audits
 │   │   ├── gdocs_notes/            # Note builders

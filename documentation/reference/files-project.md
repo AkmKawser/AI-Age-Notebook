@@ -233,5 +233,5 @@ The writing rules every note must pass.
 |---|---|---|
 | `rules-artificial_intelligence.md` | Note: Rules artificial intelligence | Read for this topic |
 | `rules-coding.md` | Note: Rules coding | Read for this topic |
-| `rules-system_design.md` | The extra rules for System Design | Read together with the universal rules for System Design work |
+| `rules-development.md` | The extra rules for System Design | Read together with the universal rules for System Design work |
 | `universal_rules.md` | The rules for every subject | The single source of truth, read before writing any note |

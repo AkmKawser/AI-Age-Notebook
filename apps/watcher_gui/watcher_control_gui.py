@@ -329,7 +329,7 @@ WATCHER_JOBS: list[dict] = [
         "title": "Universal Rules & Chat Sync",
         "script": "watch_universal_rules.py",
         "tasks": [
-            "1. [Script Auto] Monitor rules/universal_rules.md, rules/rules-system_design.md, rules/rules-artificial_intelligence.md, and chat/chatLog.md.",
+            "1. [Script Auto] Monitor rules/universal_rules.md, rules/rules-development.md, rules/rules-artificial_intelligence.md, and chat/chatLog.md.",
             "2. [Script Auto] Wait 10 quiet seconds after any edit before syncing.",
             "3. [Script Auto] Stage and commit ONLY the rules and chat log files (never touches unrelated files).",
             "4. [Script Auto] Pull/rebase remote rule & chat updates from origin/main every 5 minutes.",

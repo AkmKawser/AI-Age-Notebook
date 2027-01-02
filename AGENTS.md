@@ -8,7 +8,7 @@ This repository is actively worked on by **both Claude Code and Google Antigravi
    - **If `chat/chatLog.md` is missing** (e.g., on a new PC), **STOP IMMEDIATELY — do NOT proceed with any other work.** Tell the user to download `chatLog.md` from Google Drive (`Chatlog (never delete)` / `powershell -File engine/scripts/sync_chatlog_drive.ps1 -Download`), and **keep reminding them on every turn until `chat/chatLog.md` exists locally.**
 1. **Always Read Universal Rules First**: Follow [`rules/universal_rules.md`](rules/universal_rules.md) as the single source of truth for every subject (including Rule 85: always respond in English).
    - For writing any study note, always follow the official **9-Section Story Format** (replaces the old 22/24-section template) & **Blue `#1D4ED8` inline definition** voice in [`documentation/note-gold-standard.md`](documentation/note-gold-standard.md), **Pro C4-Plus** diagrams (`engine/scripts/pro_c4_diagrams.py`, Rule 113), and **ONE standalone interactive HTML deck per note** (Rule 159 — replaces Google Slides for all new decks, stored in `presentations/<topic-slug>/index.html` and uploaded to the note's `Slides - <Note Name>` Drive folder, zero new `.pptx`).
-   - For System Design work, also follow [`rules/rules-system_design.md`](rules/rules-system_design.md) (including the Cloud-First `System Design — Master Outline & Document Directory`, its Rule 90).
+   - For System Design work, also follow [`rules/rules-development.md`](rules/rules-development.md) (including the Cloud-First `System Design — Master Outline & Document Directory`, its Rule 90).
    - A new rule for one subject only goes in `rules/rules-<subject>.md`; a rule for every subject goes in the universal file.
 2. **Sync Before & After Every Task (Rule 91)**:
    - Before editing any files, ensure the latest remote changes from the other agent are pulled:
@@ -287,7 +287,7 @@ share link in the table. There is no separate source file, list or folder.
 
 ## Rule 164 — Mandatory HITL Rule-Scope Gate (All Projects, added 2026-12-30)
 
-- Before saving **any new rule**, **ask the user first** where it belongs (never guess): **(1) Universal (`rules/universal_rules.md`)**, **(2) Coding (`rules/rules-coding.md`)**, **(3) Development / System Design (`rules/rules-system_design.md`)**, **(4) Artificial Intelligence (`rules/rules-artificial_intelligence.md`)**, plus **any future project** found in `engine/subjects/*.json`. Wait for the answer before editing any rule file.
+- Before saving **any new rule**, **ask the user first** where it belongs (never guess): **(1) Universal (`rules/universal_rules.md`)**, **(2) Coding (`rules/rules-coding.md`)**, **(3) Development / System Design (`rules/rules-development.md`)**, **(4) Artificial Intelligence (`rules/rules-artificial_intelligence.md`)**, plus **any future project** found in `engine/subjects/*.json`. Wait for the answer before editing any rule file.
 
 ## Rule 166 — `Science of Backend` HTML Deck = Official Standard for Every Slide (All Projects, added 2026-12-30)
 

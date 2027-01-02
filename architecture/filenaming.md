@@ -70,7 +70,7 @@ One exception: the Google Apps Script file is `PatternFormatter.gs`, following A
 | Other guide | named after its topic, `<Topic>.md` | `filenaming.md` |
 | Instructions read by tools | capitals | `AGENTS.md`, `CLAUDE.md`, `SCRIPTS.md` |
 | Rules for every subject | `rules/universal_rules.md` | |
-| Rules for one subject | `rules/rules-<subject>.md` | `rules-system_design.md` |
+| Rules for one subject | `rules/rules-<subject>.md` | `rules-development.md` |
 | Subject settings | `engine/subjects/<subject>.json`, lowercase with hyphens | `system-design.json` |
 
 ## What is checked automatically

@@ -56,7 +56,7 @@
    "The single source of truth, read before writing any note"
   ],
   [
-   "rules/rules-system_design.md",
+   "rules/rules-development.md",
    "The extra rules for System Design",
    "Read together with the universal rules for System Design work"
   ],

@@ -12,7 +12,7 @@ Courses and books in detail: [courses-and-books.md](courses-and-books.md).
 | Part | Where | What it holds |
 |---|---|---|
 | Instructions | [`AGENTS.md`](../AGENTS.md) | What every agent reads first. `CLAUDE.md` only imports it, so there is one set for Claude and the others |
-| Rules | [`rules/`](../rules/) | `universal_rules.md` for every subject, `rules-system_design.md` for System Design only |
+| Rules | [`rules/`](../rules/) | `universal_rules.md` for every subject, `rules-development.md` for System Design only |
 | Scripts | [`engine/scripts/`](../engine/scripts/) | The programs that build, check, copy and publish |
 | Topics | [`topics/`](../topics/) | One folder per subject, with the local copy of the Master Index |
 | Sources you drop in | `Ingestion/Random/` | Random files; Git ignores them |

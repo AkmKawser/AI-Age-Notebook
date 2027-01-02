@@ -1135,7 +1135,7 @@ class DocsHubApp:
         # Update header pills
         self.rules_pill_var.set(f"📜 {len(self.universal_rules)} Rules")
         domain_files = [
-            RULES_DIR / "rules-system_design.md",
+            RULES_DIR / "rules-development.md",
             RULES_DIR / "rules-coding.md",
             RULES_DIR / "rules-artificial_intelligence.md",
         ]
@@ -1169,7 +1169,7 @@ class DocsHubApp:
         self._populate_rules_list()
 
         self._load_doc_tab("domains", [
-            {"label": "Development / System Design (rules-system_design.md)", "path": RULES_DIR / "rules-system_design.md"},
+            {"label": "Development / System Design (rules-development.md)", "path": RULES_DIR / "rules-development.md"},
             {"label": "Coding (rules-coding.md)", "path": RULES_DIR / "rules-coding.md"},
             {"label": "Artificial Intelligence (rules-artificial_intelligence.md)", "path": RULES_DIR / "rules-artificial_intelligence.md"},
         ])
@@ -1532,7 +1532,7 @@ class DocsHubApp:
             REPO_ROOT / "README.md",
             DOCS_DIR / "note-gold-standard.md",
             DOCS_DIR / "slide-gold-standard.md",
-            RULES_DIR / "rules-system_design.md",
+            RULES_DIR / "rules-development.md",
             RULES_DIR / "rules-coding.md",
             RULES_DIR / "rules-artificial_intelligence.md",
         ]

@@ -23,7 +23,7 @@ from pathlib import Path
 REPO = str(Path(__file__).resolve().parents[2])  # this repository, wherever it is cloned
 FILES = [
     "rules/universal_rules.md",
-    "rules/rules-system_design.md",
+    "rules/rules-development.md",
     "rules/rules-artificial_intelligence.md",
     "rules/rules-coding.md",
 ]
