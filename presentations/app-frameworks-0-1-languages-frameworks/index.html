@@ -599,7 +599,7 @@
           <div class="hero-meta">
             <span class="meta-chip gold">Full Hybrid [B+C+U+W+R]</span>
             <span class="meta-chip">5 User Books [B]</span>
-            <span class="meta-chip">13 Frameworks &amp; Platforms</span>
+            <span class="meta-chip">5 Backend + 3 Frontend Frameworks</span>
             <span class="meta-chip">WordPress Deep Dive</span>
           </div>
         </div>
@@ -789,7 +789,7 @@
       <div class="s-head">
         <div>
           <div class="s-kicker">Slide 4 · Multi-Language Comparison Matrix</div>
-          <h1 class="s-title">13 Frameworks &amp; WordPress — Side-by-Side</h1>
+          <h1 class="s-title">5 Backend + 3 Frontend Frameworks — Side-by-Side</h1>
           <p class="s-sub">Filter by architectural family. WordPress is highlighted because it powers ~37.6% of all websites (W3Techs, late 2026) with a fundamentally different CMS model.</p>
         </div>
         <span class="s-src-ext">[W] Official Docs + W3Techs (2025/2026)</span>
@@ -799,13 +799,13 @@
       <div class="s-body">
         <div class="matrix-bar">
           <div class="filter-bar" id="fwFilters">
-            <button class="pill-btn active" data-f="all">All (13)</button>
+            <button class="pill-btn active" data-f="all">All (8)</button>
             <button class="pill-btn purple" data-f="cms">CMS / Platform</button>
             <button class="pill-btn" data-f="full">Full-Stack</button>
-            <button class="pill-btn teal" data-f="micro">Micro / API</button>
+            <button class="pill-btn teal" data-f="fe">Frontend (3)</button>
             <button class="pill-btn" data-f="ent">Enterprise</button>
-            <button class="pill-btn" data-f="js">JS / TS</button>
-            <button class="pill-btn" data-f="conc">High-Concurrency</button>
+            
+            <button class="pill-btn" data-f="be">Backend (5)</button>
           </div>
           <span class="matrix-count" id="fwCount">Showing 13 of 13</span>
         </div>
@@ -1314,58 +1314,38 @@
 
   /* ==================== SLIDE 4: 13-FRAMEWORK MATRIX ==================== */
   const frameworks = [
-    { name: "WordPress ★", lang: "PHP + MySQL", fam: "CMS Platform", fc: "f-cms", tags: ["cms"], wp: true,
+    { name: "WordPress ★", lang: "PHP + MySQL", fam: "Backend · CMS", fc: "f-cms", tags: ["be", "cms"], wp: true,
       power: "W3Techs: ~43% (2025) → ~37.6% (late 2026) of web. Actions/Filters hooks, Gutenberg blocks, WP REST API (/wp-json/wp/v2/), Headless WP.",
       trap: "wp_postmeta EAV bottlenecks (no FKs), plugin bloat & supply-chain risk.",
       best: "Content sites, publishing, SME/marketing, editorial teams" },
-    { name: "Laravel", lang: "PHP", fam: "Full-Stack", fc: "f-full", tags: ["full"],
+    { name: "Laravel", lang: "PHP", fam: "Backend · Full-Stack", fc: "f-full", tags: ["be", "full"],
       power: "Eloquent ORM, Blade, queues, auth kits, first-party ecosystem & clean conventions.",
       trap: "PHP runtime footprint; heavy magic if team ignores patterns.",
       best: "Custom SaaS, B2B web apps, rapid full-stack products" },
-    { name: "Django", lang: "Python", fam: "Full-Stack", fc: "f-full", tags: ["full"],
+    { name: "Django", lang: "Python", fam: "Backend · Full-Stack", fc: "f-full", tags: ["be", "full"],
       power: "Batteries-included: ORM, Admin panel, Auth, CSRF, Migrations, Forms built in.",
-      trap: "Monolithic default; async ecosystem still maturing vs. FastAPI.",
+      trap: "Monolithic default; heavier for tiny bespoke async APIs.",
       best: "Data-rich web apps, internal tools, ML-adjacent backends" },
-    { name: "Flask", lang: "Python", fam: "Micro", fc: "f-micro", tags: ["micro"],
-      power: "Minimal core (routing + Jinja2); scales cleanly with App Factory & Blueprints.",
-      trap: "You pick ORM, auth, validation & migrations yourself.",
-      best: "Small services, custom APIs, prototypes, learning HTTP" },
-    { name: "FastAPI", lang: "Python", fam: "Micro / API", fc: "f-micro", tags: ["micro", "conc"],
-      power: "Async-first, Python type hints drive validation + automatic OpenAPI docs.",
-      trap: "No built-in admin/ORM; async DB driver discipline required.",
-      best: "AI/ML inference APIs, microservices, typed JSON APIs" },
-    { name: "Spring Boot", lang: "Java", fam: "Enterprise", fc: "f-ent", tags: ["full", "ent", "conc"],
+    { name: "Spring Boot", lang: "Java", fam: "Backend · Enterprise", fc: "f-ent", tags: ["be", "full", "ent"],
       power: "IoC / Dependency Injection, auto-config, Spring Data/Security/Cloud, runnable JAR.",
       trap: "Higher memory baseline, steeper initial learning curve.",
       best: "Banks, large orgs, mission-critical microservices" },
-    { name: "Express.js", lang: "JS / TS", fam: "Micro", fc: "f-micro", tags: ["micro", "js"],
-      power: "Classic minimal Node.js middleware pipeline; unmatched npm ecosystem.",
-      trap: "Unopinionated—inconsistent structure across teams.",
-      best: "Lightweight REST APIs, BFF layers, quick JS services" },
-    { name: "NestJS", lang: "TypeScript", fam: "Full-Stack", fc: "f-ent", tags: ["full", "ent", "js"],
-      power: "Angular-style modules, controllers, services & DI on top of Node.js.",
-      trap: "Boilerplate overhead feels heavy for tiny APIs.",
-      best: "Large TypeScript teams wanting strict structure" },
-    { name: "Fastify", lang: "JS / TS", fam: "Micro / API", fc: "f-micro", tags: ["micro", "js", "conc"],
-      power: "Plugin encapsulation, JSON-schema validation/serialization, built-in Pino logger.",
-      trap: "Smaller plugin pool than Express; schema discipline needed.",
-      best: "High-throughput Node.js JSON APIs" },
-    { name: "Next.js", lang: "JS / TS", fam: "Meta-FW", fc: "f-meta", tags: ["full", "js"],
-      power: "React full-stack: file routing, SSR/SSG, Server Components, API Route Handlers.",
-      trap: "Caching/rendering complexity; easy to couple to one host.",
-      best: "Modern web UIs, Headless WP frontends, SEO apps" },
-    { name: "Ruby on Rails", lang: "Ruby", fam: "Full-Stack", fc: "f-full", tags: ["full"],
-      power: "Convention over Configuration, MVC, Active Record, Hotwire MVP speed.",
-      trap: "Higher memory/CPU per worker (Puma multi-process).",
-      best: "Startups, CRUD SaaS, fast product iteration" },
-    { name: "ASP.NET Core", lang: "C# / .NET", fam: "Enterprise", fc: "f-ent", tags: ["full", "ent", "conc"],
-      power: "Middleware pipeline, first-class DI, Minimal APIs, gRPC, JIT/Native AOT speed.",
-      trap: "More verbose configuration & enterprise concepts.",
-      best: "High-throughput enterprise APIs, cloud backends" },
-    { name: "Go (Gin/Fiber)", lang: "Go", fam: "High-Perf", fc: "f-go", tags: ["micro", "conc"],
-      power: "Static binaries, goroutines, tiny RAM. stdlib net/http, Gin (radix), Fiber (fasthttp).",
-      trap: "Fiber isolates from net/http middleware; fewer UI batteries.",
-      best: "High-concurrency APIs, gateways, infra & CLI services" }
+    { name: "Express.js", lang: "JS (Node.js)", fam: "Backend · Micro", fc: "f-micro", tags: ["be", "micro"],
+      power: "The classic minimal Node.js backend middleware pipeline; massive npm ecosystem.",
+      trap: "Unopinionated — inconsistent structure if team lacks rules.",
+      best: "Lightweight REST APIs, BFF layers, quick JS backends" },
+    { name: "React", lang: "JS / TS", fam: "Frontend · UI Library", fc: "f-meta", tags: ["fe"],
+      power: "Largest ecosystem, component model, hooks, virtual DOM & React Native reuse.",
+      trap: "UI-only — you still choose routing, state & bundler.",
+      best: "Interactive SPAs, large product UIs, design systems" },
+    { name: "Angular", lang: "TypeScript", fam: "Frontend · Enterprise", fc: "f-ent", tags: ["fe", "ent"],
+      power: "Batteries-included frontend: routing, forms, HTTP, DI, RxJS & strict TS.",
+      trap: "Steeper learning curve & boilerplate for small apps.",
+      best: "Large enterprise frontends with strict structure" },
+    { name: "Vue.js", lang: "JS / TS", fam: "Frontend · Progressive", fc: "f-full", tags: ["fe"],
+      power: "Gentle learning curve, Single-File Components (.vue), Vue Router & Pinia.",
+      trap: "Smaller enterprise hiring pool in some regions vs. React.",
+      best: "Progressive UIs, SaaS dashboards, fast team onboarding" }
   ];
 
   function renderFw(filter) {
