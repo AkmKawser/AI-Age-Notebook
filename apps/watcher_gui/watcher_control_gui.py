@@ -2023,12 +2023,12 @@ class WatcherControlApp:
 
         cbar = tk.Frame(t_con, bg="#FFFFFF")
         cbar.pack(fill="x", pady=(0, 6))
-        self._btn(cbar, "Autopush Log", "#334155", lambda: self.show_file_in_console(HOME_DIR / "github_autopush_watcher.log", "GitHub Autopush Log"), px=8, py=4, font_sz=8).pack(side="left", padx=2)
-        self._btn(cbar, "Rules Log", "#334155", lambda: self.show_file_in_console(HOME_DIR / "universal_rules_watcher.log", "Universal Rules Log"), px=8, py=4, font_sz=8).pack(side="left", padx=2)
-        self._btn(cbar, "Standards", "#334155", lambda: self.show_file_in_console(REPO_ROOT / "documentation" / "standards-sync-status.md", "Standards Sync Status"), px=8, py=4, font_sz=8).pack(side="left", padx=2)
-        self._btn(cbar, "Sheet Alerts", "#334155", lambda: self.show_file_in_console(STATE_DIR / "sheet_drive_sync_alerts.md", "Sheet <-> Drive Deletion Alerts"), px=8, py=4, font_sz=8).pack(side="left", padx=2)
-        self._btn(cbar, "PDF Report", "#334155", lambda: self.show_file_in_console(STATE_DIR / "pdf_library_status.md", "PDF Library Status"), px=8, py=4, font_sz=8).pack(side="left", padx=2)
-        self._btn(cbar, "Clear", "#94A3B8", self.clear_console, px=8, py=4, font_sz=8).pack(side="right")
+        self._btn(cbar, "Autopush", "#334155", lambda: self.show_file_in_console(HOME_DIR / "github_autopush_watcher.log", "GitHub Autopush Log"), px=5, py=4, font_sz=8).pack(side="left", padx=1)
+        self._btn(cbar, "Rules", "#334155", lambda: self.show_file_in_console(HOME_DIR / "universal_rules_watcher.log", "Universal Rules Log"), px=5, py=4, font_sz=8).pack(side="left", padx=1)
+        self._btn(cbar, "Standards", "#334155", lambda: self.show_file_in_console(REPO_ROOT / "documentation" / "standards-sync-status.md", "Standards Sync Status"), px=5, py=4, font_sz=8).pack(side="left", padx=1)
+        self._btn(cbar, "Alerts", "#334155", lambda: self.show_file_in_console(STATE_DIR / "sheet_drive_sync_alerts.md", "Sheet <-> Drive Deletion Alerts"), px=5, py=4, font_sz=8).pack(side="left", padx=1)
+        self._btn(cbar, "PDF Report", "#334155", lambda: self.show_file_in_console(STATE_DIR / "pdf_library_status.md", "PDF Library Status"), px=5, py=4, font_sz=8).pack(side="left", padx=1)
+        self._btn(cbar, "Clear", "#94A3B8", self.clear_console, px=6, py=4, font_sz=8).pack(side="right")
 
         self.console = tk.Text(t_con, font=("Consolas", 9), bg="#0B1220", fg="#E2E8F0", insertbackground="#FFFFFF", relief="flat", padx=10, pady=8, wrap="word")
         csb = ttk.Scrollbar(t_con, orient="vertical", command=self.console.yview)
@@ -2036,6 +2036,27 @@ class WatcherControlApp:
         self.console.pack(side="left", fill="both", expand=True)
         csb.pack(side="right", fill="y")
         self._bind_text_copy_menu(self.console)
+
+        # TAB 6 (Clean Dedicated PDF Scan Status Panel — opened automatically by "Scan now"!)
+        t_scan = tk.Frame(self.nb, bg="#FFFFFF", padx=14, pady=14)
+        self._scan_tab = t_scan
+        self.nb.add(t_scan, text="🔎 Scan")
+
+        self.scan_banner = tk.Frame(t_scan, bg="#EFF6FF", padx=16, pady=16, highlightbackground="#93C5FD", highlightthickness=2)
+        self.scan_banner.pack(fill="x", pady=(0, 12))
+        self.scan_banner_title = tk.Label(self.scan_banner, text="Ready to scan", font=("Segoe UI", 16, "bold"), fg="#1E3A8A", bg="#EFF6FF", anchor="w")
+        self.scan_banner_title.pack(anchor="w")
+        self.scan_banner_sub = tk.Label(self.scan_banner, text="Click 'Scan now' to check all watched Google Drive directories for new or pending books.", font=("Segoe UI", 9), fg="#1E40AF", bg="#EFF6FF", anchor="w", justify="left")
+        self.scan_banner_sub.pack(anchor="w", pady=(4, 0))
+        t_scan.bind("<Configure>", lambda e, l=self.scan_banner_sub: l.configure(wraplength=max(200, e.width - 70)))
+
+        tk.Label(t_scan, text="SCAN OUTPUT", font=("Segoe UI", 8, "bold"), fg="#64748B", bg="#FFFFFF").pack(anchor="w", pady=(4, 4))
+        self.scan_output_box = tk.Text(t_scan, font=("Segoe UI", 10), bg="#F8FAFC", fg="#0F172A", relief="solid", bd=1, padx=12, pady=10, wrap="word", state="disabled")
+        scan_sb = ttk.Scrollbar(t_scan, orient="vertical", command=self.scan_output_box.yview)
+        self.scan_output_box.configure(yscrollcommand=scan_sb.set)
+        self.scan_output_box.pack(side="left", fill="both", expand=True)
+        scan_sb.pack(side="right", fill="y")
+        self._bind_text_copy_menu(self.scan_output_box)
 
         # TAB 4: Live Activity Feed
         t_feed = tk.Frame(self.nb, bg="#FFFFFF", padx=10, pady=10)
@@ -2922,12 +2943,29 @@ class WatcherControlApp:
         ]
         self._run_cmd_async("GitHub Auto-Push", "Git Pull --Rebase --Autostash", cmd)
 
+    def _set_scan_panel(self, state: str, title: str, subtitle: str, body_lines: list[str]) -> None:
+        """Update the dedicated clean Scan Status tab (no Git/Auto-Heal noise!)."""
+        if not hasattr(self, "_scan_tab"):
+            return
+        palette = {
+            "scanning": ("#EFF6FF", "#93C5FD", "#1E3A8A", "#1E40AF"),
+            "clean": ("#DCFCE7", "#4ADE80", "#166534", "#15803D"),
+            "found": ("#FEF3C7", "#F59E0B", "#92400E", "#B45309"),
+        }
+        bg, brd, fg_t, fg_s = palette.get(state, palette["scanning"])
+        self.scan_banner.configure(bg=bg, highlightbackground=brd)
+        self.scan_banner_title.configure(text=title, bg=bg, fg=fg_t)
+        self.scan_banner_sub.configure(text=subtitle, bg=bg, fg=fg_s)
+        self.scan_output_box.configure(state="normal")
+        self.scan_output_box.delete("1.0", "end")
+        self.scan_output_box.insert("1.0", "\n".join(body_lines))
+        self.scan_output_box.configure(state="disabled")
+        self.nb.select(self._scan_tab)
+
     def force_pdf_scan(self) -> None:
         import shutil
         stamp = _now_12h_time()
-        self.nb.select(2)
 
-        # Always print every saved directory being scanned!
         cfg_path = STATE_DIR / "pdf_library_watch_config.json"
         folders: list[dict] = []
         if cfg_path.exists():
@@ -2935,35 +2973,80 @@ class WatcherControlApp:
                 folders = list(json.loads(cfg_path.read_text(encoding="utf-8-sig")).get("folders", []))
             except Exception:
                 folders = []
-        self._log_console(f"\n[{stamp}] 🔍 SCAN NOW: Scanning {len(folders)} saved Google Drive director(ies)…\n")
-        for f in folders:
-            self._log_console(
-                f"  • Scanning [{f.get('subject', '?')} → {f.get('subsection', '?')}] "
-                f"{f.get('label', '?')}  ({f.get('id', '?')})\n"
-            )
+
+        # Step 1: Switch immediately to clean Scan tab & show "Scanning now…"
+        input_lines = [
+            f"Time: {stamp}",
+            f"Checking {len(folders)} watched Google Drive director(ies):",
+            "",
+        ]
+        for idx, f in enumerate(folders, 1):
+            input_lines.append(f"  {idx}. [{f.get('subject', '?')} → {f.get('subsection', '?')}]  {f.get('label', '?')}")
+        self._set_scan_panel(
+            "scanning",
+            "🔍 Scanning now…",
+            "Checking your watched Google Drive folders for new or pending books.",
+            input_lines,
+        )
+        self.root.update_idletasks()
 
         if not shutil.which("gdrive"):
-            # Report current snapshot diff immediately so the Logs tab always shows a clear verdict!
+            # Inspect current snapshot for any new/pending books and show crisp color-coded verdict!
             pdf_now = query_pdf_library_details()
-            added_n = int(pdf_now.get("added", 0))
-            cnt_n = int(pdf_now.get("count", 0))
-            ts_n = pdf_now.get("updated_at") or "unknown"
-            if added_n > 0:
-                self._log_console(f"  ✨ Last live scan ({ts_n}): {added_n} new PDF(s) detected ({cnt_n} total tracked).\n")
+            pool = pdf_now.get("all_books") or pdf_now.get("recent_added") or []
+            pending_books = [
+                nb for nb in pool
+                if nb.get("in_sheet") is False or nb.get("missing_from_notes") or nb.get("html_missing_from_notes")
+            ]
+            out_lines = list(input_lines) + ["", "──────────────────────────────", ""]
+            if pending_books:
+                out_lines.append(f"Found {len(pending_books)} book(s) needing attention:")
+                out_lines.append("")
+                for i, nb in enumerate(pending_books[:15], 1):
+                    tags = []
+                    if nb.get("in_sheet") is False:
+                        tags.append("Not in Sheet")
+                    if nb.get("missing_from_notes"):
+                        tags.append(f"Missing Note: {', '.join(nb['missing_from_notes'])}")
+                    if nb.get("html_missing_from_notes"):
+                        tags.append(f"Missing HTML: {', '.join(nb['html_missing_from_notes'])}")
+                    out_lines.append(f"  {i}. {nb.get('title', '—')}  —  {' · '.join(tags)}")
+                out_lines.append("")
+                out_lines.append(f"Total tracked PDFs: {pdf_now.get('count', 0)}  |  Last Drive scan: {pdf_now.get('updated_at', '—')}")
+                out_lines.append("Live Drive refresh prompt copied to clipboard (Ctrl+V in Antigravity to re-poll Drive).")
+                self._set_scan_panel(
+                    "found",
+                    f"📚 Book(s) Found ({len(pending_books)})",
+                    f"{len(pending_books)} book(s) need Sheet, Note, or HTML sync.",
+                    out_lines,
+                )
             else:
-                self._log_console(f"  ✓ Last live scan ({ts_n}): No new PDFs detected ({cnt_n} total tracked).\n")
-            self._log_console(
-                "  ⏳ Desktop shell has no direct 'gdrive' token — live Drive refresh queued to Antigravity Agent.\n"
+                out_lines.append("✓ No new or pending books found.")
+                out_lines.append(f"All {pdf_now.get('count', 0)} tracked PDFs are clean  |  Last Drive scan: {pdf_now.get('updated_at', '—')}")
+                out_lines.append("Live Drive refresh prompt copied to clipboard (Ctrl+V in Antigravity to re-poll Drive).")
+                self._set_scan_panel(
+                    "clean",
+                    "✓ No New Book Found",
+                    f"All {pdf_now.get('count', 0)} tracked PDFs are up to date.",
+                    out_lines,
+                )
+            # Silently queue & copy live Drive scan prompt without overriding the clean Scan tab!
+            prompt_txt = (
+                f"[Scan Now Request — {stamp}]\n"
+                "Run live multi-subject Google Drive PDF Book Library scan "
+                "(powershell -NoProfile -ExecutionPolicy Bypass -File engine\\scripts\\run_pdf_library_watch.ps1) "
+                "across all folders in engine/state/pdf_library_watch_config.json and report new/pending books."
             )
-            self._dispatch_prompt_to_agent(
-                PDF_WATCHER_TITLE,
-                "SCAN_REQUEST",
-                "Run live multi-subject Google Drive PDF Book Library scan (powershell -NoProfile -ExecutionPolicy Bypass -File engine\\scripts\\run_pdf_library_watch.ps1) across all folders in engine/state/pdf_library_watch_config.json (AI, Development, Coding) and confirm updated counts.",
-                _now_12h_full(),
-            )
+            try:
+                self.root.clipboard_clear()
+                self.root.clipboard_append(prompt_txt)
+                self.root.update_idletasks()
+            except Exception:
+                pass
             return
+
         ps1 = SCRIPTS_DIR / "run_pdf_library_watch.ps1"
-        self._run_cmd_async(PDF_WATCHER_TITLE, "PDF Book Library Drive Scan", ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ps1)])
+        self._run_cmd_async(PDF_WATCHER_TITLE, "PDF Book Library Drive Scan", ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ps1)], switch_to_console=False)
 
     def force_run_all_once(self) -> None:
         self.nb.select(2)
