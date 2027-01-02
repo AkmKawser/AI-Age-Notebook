@@ -83,6 +83,10 @@ function Scan-PdfFolder([string]$id, [string]$rel, [string]$rootId, [string]$roo
 }
 
 function Invoke-OnePdfScan {
+  $pluginBin = Join-Path $env:USERPROFILE ".gemini\antigravity\plugin_bin\gdrive"
+  if ((-not (Get-Command gdrive -ErrorAction SilentlyContinue)) -and (Test-Path (Join-Path $pluginBin "gdrive.exe"))) {
+    $env:PATH = "$pluginBin;$env:PATH"
+  }
   if (-not (Get-Command gdrive -ErrorAction SilentlyContinue)) {
     Write-WatchLog "[ERROR] 'gdrive' CLI not found on PATH - live scan requires Antigravity/plugin environment."
     return
