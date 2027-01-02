@@ -93,7 +93,7 @@ flowchart LR
 flowchart TB
     STM["Short-Term (Working) Memory<br/>Active LLM Context Window<br/>(Resets on new chat / compaction)"]
     subgraph LTM["Long-Term External Memory (Survives Restarts & Shared Across Agents)"]
-        EP["Episodic Memory (What & When)<br/>chat/chatLog.md · .agents_live/events.jsonl<br/>engine/state/pdf_library_events.jsonl"]
+        EP["Episodic Memory (What & When)<br/>chat/chatLog.md (Git-ignored · Drive-only, R174)<br/>.agents_live/events.jsonl · pdf_library_events.jsonl"]
         SEM["Semantic Memory (Facts & Knowledge)<br/>Google Docs Notes · HTML Decks<br/>Master Sheets · _PDF_Extract_Cache/"]
         PROC["Procedural Memory (Rules & How-To)<br/>rules/universal_rules.md · rules-*.md<br/>AGENTS.md · multi_agent/agents/*.md"]
         STATE["Operational State (Live Snapshots)<br/>engine/state/sheet_memory.md<br/>pdf_library_snapshot.json · standards ledgers"]
@@ -105,7 +105,7 @@ flowchart TB
 | Memory Type | Cognitive Role | Stored Where | Persists Across Sessions? |
 |---|---|---|---|
 | **Short-Term (Working)** | Active reasoning right now | Current LLM chat context window | **No** (resets on new chat / compaction) |
-| **Long-Term · Episodic** | *"What happened and when"* | [`chat/chatLog.md`](chat/chatLog.md), `.agents_live/events.jsonl`, `engine/state/pdf_library_events.jsonl` | **Yes** |
+| **Long-Term · Episodic** | *"What happened and when"* | `chat/chatLog.md` (**Git-ignored · Google Drive [`Chatlog (never delete)`](https://drive.google.com/drive/folders/1THPThpFC3lfHU2H-59Yo-fZPUQp7UR_T)**, Rule 174 startup gate), `.agents_live/events.jsonl`, `engine/state/pdf_library_events.jsonl` | **Yes** |
 | **Long-Term · Semantic** | *"Facts, concepts & sources"* | Google Docs notes, Interactive HTML decks, Master Sheets (`Source Links` + `_NoteSourcesDB`), `_PDF_Extract_Cache/` | **Yes** |
 | **Long-Term · Procedural** | *"Rules, workflows & how-to"* | [`rules/universal_rules.md`](rules/universal_rules.md), `rules/rules-*.md`, [`AGENTS.md`](AGENTS.md), `multi_agent/agents/*.md` | **Yes** |
 | **Long-Term · Operational State** | *"Current live reality"* | `engine/state/sheet_memory.md`, `pdf_library_snapshot.json`, `note_standards_ledger.json`, `watcher_task_history.jsonl` | **Yes** |
@@ -220,7 +220,7 @@ powershell -ExecutionPolicy Bypass -File engine\scripts\start_watchers.ps1
 |---:|---|---|---|
 | **1** | [`watch_pdf_library.py`](engine/scripts/watch_pdf_library.py) (`run_pdf_library_watch.ps1 -Watch`) | Polls `kawserrabbi3@gmail.com → 3.AGENTIC AI/.BOOKS` (`105` PDFs) every 5 min (PDF-only, Drive `createdTime` order) | Every newly added PDF is verified inside AI Master Sheet **`Source Links`** with inside-book title & author (**Rule 162**) |
 | **2** | [`watch_github_autopush.py`](engine/scripts/watch_github_autopush.py) | Watches local working tree & git status (respecting `.gitignore`) | Commits, rebases, and pushes to `origin/main` so `0` dirty files and `↑0 ↓0` remain |
-| **3** | [`watch_universal_rules.py`](engine/scripts/watch_universal_rules.py) | Watches `rules/universal_rules.md`, `rules/rules-*.md`, and `chat/chatLog.md` | Pulls/pushes rule and chat updates cleanly with zero pull conflicts |
+| **3** | [`watch_universal_rules.py`](engine/scripts/watch_universal_rules.py) | Watches `rules/*.md` (GitHub) and Git-ignored `chat/` (Google Drive) | Pushes rule updates to GitHub and auto-uploads `chat/` to Drive **`Chatlog (never delete)`** (**Rule 174**) |
 | **4** | [`watch_sheet_standards.py`](engine/scripts/watch_sheet_standards.py) | Scans Doc/Slide SHA8 hashes & Master Sheet ↔ Drive links every 60s | `Sheet Live Read = YES`, safe `_SearchIndex` / banner recount sync, and `0` unresolved deletion alerts (**Rule 135**) |
 | **5** | [`watch_agent_activity.py`](engine/scripts/watch_agent_activity.py) | Watches repository edits & commits across Claude Code and Antigravity | Appends live events to `.agents_live/events.jsonl` & `FEED.md` (**Rule 117**) |
 | **6** | [`watch_documentation.py`](engine/scripts/watch_documentation.py) | Watches project scripts and files for additions or edits | Regenerates [`documentation/reference/`](documentation/reference/INDEX.md) with `0` stale script pages |
@@ -232,7 +232,7 @@ powershell -ExecutionPolicy Bypass -File engine\scripts\start_watchers.ps1
 
 | Solved 100% by Watcher Scripts (No AI · `$0` · 24/7) | Handed Off to an AI Agent (`🤖 To Agent` / Right-Click Copy) |
 |---|---|
-| Auto-committing, rebasing & pushing repo edits, rules, and `chat/chatLog.md` | Resolving real Git merge conflicts when two agents edit the exact same lines |
+| Auto-committing, rebasing & pushing repo edits & rules; auto-uploading Git-ignored `chat/` to Google Drive (**Rule 174**) | Resolving real Git merge conflicts when two agents edit the exact same lines |
 | Detecting `ADDED / RENAMED / MOVED / MODIFIED / DELETED` PDFs in Drive every 5 min with exact `createdTime` order | Reading inside title/copyright pages of newly added PDFs to extract true Main Title, Author & Category for `Source Links` (**Rule 162**) |
 | Regenerating `documentation/reference/*.md`, redrawing `architecture/architecture image/*.png`, computing Doc/Slide SHA8 hashes & recounting Sheet banners | Updating human-written prose in `README.md`, rewriting notes/HTML decks to pass Cold-Read / `getBBox()` audits, or fixing visual SVG overlaps |
 | Logging live events & detecting Sheet ↔ Drive deletions | Approving/clearing Sheet ↔ Drive deletion alerts (**Rule 135** intentionally blocks auto-delete/auto-restore) and running live OAuth Sheet scans when background `pythonw` lacks credentials |
@@ -252,8 +252,8 @@ Multi-Agent-Notebook/
 ├── presentations/       Standalone Interactive HTML slide decks (Rules 159 & 166)
 ├── apps/                All Windows Taskbar Desktop Apps (`.lnk` launchers + `watcher_gui/` + `docs_gui/`)
 ├── multi_agent/         6-agent specialist pipeline (MULTI_AGENT_GUIDE.md, config.json, agents/01–06, schemas/)
-├── rules/               Universal rules (1–169) + subject-specific rules (HITL Rule-Scope Gate, Rule 164)
-├── chat/                Chat log only (Episodic Long-Term Memory)
+├── rules/               Universal rules (1–174) + subject-specific rules (HITL Rule-Scope Gate, Rule 164)
+├── chat/                Git-ignored · Google Drive-only (`Chatlog (never delete)`, mandatory new-PC download gate, Rule 174)
 ├── engine/
 │   ├── scripts/         3-layer universal engine, note/diagram/HTML-deck/publishing, audit & 9 watcher scripts
 │   ├── state/           Live snapshots, PDF tracker state, standards ledgers & persistent task history

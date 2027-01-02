@@ -9,11 +9,11 @@ This document details the complete canonical filesystem topology of **Multi-Agen
 ```
 Multi-Agent-Notebook/   (branch: main)
 ├── README.md, AGENTS.md, CLAUDE.md, LICENSE
-├── .gitignore                      # Strictly ignores ONLY Ingestion/Random/ and .agents_live/
+├── .gitignore                      # Strictly ignores Ingestion/Random/, .agents_live/, and chat/ (Rule 174 Drive-only)
 ├── .agents/  .claude/              # Hooks and settings of the agents
 ├── apps/                           # ★ Plane 4: All Windows Taskbar Desktop Apps (.lnk launchers)
-│   ├── AI-Age Watcher Control.lnk       # Taskbar-pinnable shortcut (custom icon)
-│   ├── Multi-Agent Notebook Content Writing Manual.lnk # Taskbar-pinnable shortcut (custom icon)
+│   ├── Multi-Agent Watcher Control.lnk         # Taskbar-pinnable shortcut (custom icon)
+│   ├── Multi-Agent Architecture and Rules Hub.lnk # Taskbar-pinnable shortcut (custom icon)
 │   ├── create_shortcuts.ps1             # Regenerate .lnk shortcuts if repo moves
 │   ├── README.md                        # How to pin & use both apps
 │   ├── watcher_gui/                     # Mission Control GUI (`watcher_control_gui.py`, `Watcher_Control.vbs`, `watcher_app.ico`)
@@ -27,7 +27,7 @@ Multi-Agent-Notebook/   (branch: main)
 │   ├── config.json                 # Agent roster, retry caps & cloud Drive/Sheet IDs
 │   ├── agents/                     # One focused role prompt per specialist agent (01..06)
 │   └── schemas/handoff_contract.md # Strict handoff formats
-├── rules/                          # universal_rules.md (R1–R168), rules-system_design.md, rules-artificial_intelligence.md
+├── rules/                          # universal_rules.md (R1–R174), rules-system_design.md, rules-coding.md, rules-artificial_intelligence.md
 ├── engine/
 │   ├── scripts/                    # Plane 3: 9 watchers, sync_book_note_coverage.py, builders & audits
 │   │   ├── gdocs_notes/            # Note builders
@@ -40,7 +40,7 @@ Multi-Agent-Notebook/   (branch: main)
 │   └── SCRIPTS_CATALOG.md, scripts_catalog.csv
 ├── architecture/                   # 4-Plane architecture docs and auto-refreshed diagrams
 ├── documentation/                  # Gold standards, workflows, Master Index specs & auto-generated reference/
-├── chat/chatLog.md                 # Episodic long-term memory log
+├── chat/chatLog.md                 # Episodic memory log (Git-ignored · auto-uploaded to Google Drive 'Chatlog (never delete)', Rule 174)
 ├── Ingestion/Random/               # Local drop-off folder (untracked; 100% uploaded to Drive per Rule 160)
 └── Archived/                       # Old work, kept safely, not actively edited
 ```

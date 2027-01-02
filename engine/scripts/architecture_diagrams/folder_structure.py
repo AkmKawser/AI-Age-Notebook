@@ -49,8 +49,8 @@ for x in xs:
 
 # Row 1: Control, Sources, Core Engine, Decks, Archive
 card(xs[0], 216, O, "app", "apps/", "All desktop GUI apps & launchers", [
-    ("AI-Age Watcher Control.lnk", ""),
-    ("AI-Age Arch & Rules Hub.lnk", ""),
+    ("Multi-Agent Watcher Control.lnk", ""),
+    ("Multi-Agent Arch & Rules Hub.lnk", ""),
     ("watcher_gui/  ·  docs_gui/", ""),
     ("create_shortcuts.ps1 · .ico", ""),
 ])
@@ -83,8 +83,9 @@ for x in xs:
 
 # Row 2: Rules, Architecture, Documentation, Multi-Agent, Chat
 card(xs[0], 608, R, "document", "rules/", "what every agent follows", [
-    ("universal_rules.md  (R1-R168)", ""),
+    ("universal_rules.md  (R1-R174)", ""),
     ("rules-system_design.md", ""),
+    ("rules-coding.md", ""),
     ("rules-artificial_intelligence.md", ""),
 ])
 card(xs[1], 608, B, "app", "architecture/", "how the project is built", [
@@ -106,8 +107,11 @@ card(xs[3], 608, T, "layers", "multi_agent/", "6-agent specialist pipeline", [
     ("config.json  (Neon High pins)", ""),
     ("schemas/handoff_contract.md", ""),
 ])
-card(xs[4], 608, B, "document", "chat/", "episodic memory log", [
-    ("chatLog.md  (chronological log)", ""),
+card(xs[4], 608, B, "document", "chat/", "Drive-only episodic log (R174)", [
+    ("chatLog.md  (local only)", "GIT-IGNORED"),
+    ("Auto-sync -> Google Drive", ""),
+    ("Chatlog (never delete)", ""),
+    ("Mandatory new-PC download gate", ""),
 ])
 
 async def main():

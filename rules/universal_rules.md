@@ -2333,3 +2333,28 @@ _Dedicated standard for all animated Google Slides presentations across every su
   4. **Zero Overlap QA:** Visually inspect every rendered 4K PNG via `read_file` before embedding.
 
 
+### Rule 173: Google Sheets Zero-Clipping Wrapped Row Heights & Vertical Breathing Padding (Mandatory, All Projects, added 2027-01-02)
+
+- **Directive (Mandatory — User Mandate, Universal Across ALL Google Sheets):** In every Google Sheet across **`1. Coding`**, **`2. Development`**, **`3. Artificial Intelligence`**, and any future project, **NO row border line may ever cut through, clip, or touch wrapped text.** Every row MUST have clean vertical breathing space above/below its wrapped content (matching the clean spacing standard where text sits comfortably inside its cell with visible margin above the bottom border).
+- **Never Hardcode a Single Flat Height Across Wrapped Rows:**
+  - Setting a fixed `28px` or `36px` row height across rows with varying text lengths causes 2-line and 3-line wrapped cells to clip at the bottom border.
+- **Required Row-Height Formula (Computed Per Row Against Actual Column Pixel Widths & Font Size):**
+  - Estimate wrapped line count (`max_lines`) across **all** visible text columns in that row using word-wrap simulation against each column's pixel width and font size, then set `pixelSize` with generous breathing padding:
+    - **Layer-1 Root Banner (`15pt Bold`):** `max(54, lines * 24 + 22)` px · `verticalAlignment = MIDDLE`
+    - **Layer-2 Sub-Section Banner (`12pt Bold`):** `max(38, lines * 20 + 18)` px · `verticalAlignment = MIDDLE`
+    - **Layer-3 Data / Leaf Rows (`9pt–11pt`):** `max(28, max_lines * 15 + 14)` px (for `9pt`) or `max(32, max_lines * 17 + 14)` px (for `10–11pt`) · `wrapStrategy = WRAP`
+- **Enforcement:** Whenever creating, rebuilding, or bulk-editing any Google Sheet tab, agents MUST compute per-row non-clipping heights and batch-apply `updateDimensionProperties` (`pixelSize`) before reporting completion.
+
+
+### Rule 174: Git-Ignored, Google Drive-Only `chat/` Architecture & Mandatory New-PC Startup Gate (Mandatory, All Projects, added 2027-01-02)
+
+- **Directive (Zero `chat/` on GitHub — Privacy & Cloud Sync):**
+  1. **Strictly Out of GitHub:** The `chat/` directory (including `chat/chatLog.md` and anything related to chat logs) MUST be listed in `.gitignore` and **NEVER** committed, tracked, or pushed to GitHub (`origin/main`).
+  2. **Automatic Google Drive Backup Only:** Every file inside local `chat/` MUST automatically upload/update in place inside the user's Google Drive folder **`Chatlog (never delete)`** (`1THPThpFC3lfHU2H-59Yo-fZPUQp7UR_T`, owned by `kawserreading@gmail.com`) via `engine/scripts/sync_chatlog_drive.ps1 -Upload` (automatically triggered by `engine/scripts/watch_universal_rules.py` whenever `chat/` changes).
+- **Mandatory New-PC / Missing-Chatlog Startup Gate (HARD STOP — NO EXCEPTIONS):**
+  1. **First Check Before Any Work or Chat:** Whenever starting a session on **any** PC (especially after cloning/downloading this repository on a different PC), the agent **MUST** check whether local `chat/chatLog.md` exists (`Test-Path chat/chatLog.md` or `python engine/scripts/sync_chatlog_drive.py --check`).
+  2. **Refuse to Proceed Until Downloaded:** If `chat/` or `chat/chatLog.md` is missing locally, **NO chatting, editing, or task execution may happen.** The agent MUST immediately stop and tell the user to download the chat log from Google Drive folder **`Chatlog (never delete)`** (`https://drive.google.com/drive/folders/1THPThpFC3lfHU2H-59Yo-fZPUQp7UR_T` — or run `powershell -File engine/scripts/sync_chatlog_drive.ps1 -Download`), and **keep repeating this instruction on every turn until `chat/chatLog.md` is present on the local PC.**
+
+
+
+

@@ -91,7 +91,7 @@ flowchart TD
             RULES["rules/universal_rules.md - Universal Rules"]
             TEMPL["Templates - modeling blueprints"]
             TOOLS["engine/scripts - audit_rendering.py and helpers"]
-            LOG["chat/chatLog.md - decision log"]
+            LOG["chat/chatLog.md - local only (Git-ignored · auto-synced to Drive, Rule 174)"]
         end
         subgraph FUND["0.FUNDAMENTALS"]
             FD["Architecture Styles & SDLC"]
@@ -149,7 +149,7 @@ flowchart TD
 |---|---|
 | `engine/` | Shared computational core: scripts, tools, and query hubs |
 | `rules/` | Operational rules (`universal_rules.md`, `rules-<subject>.md`) |
-| `chat/` | Session history (`chatLog.md`) only |
+| `chat/` | Session history (`chatLog.md`) — **Git-ignored, auto-uploaded to Google Drive `Chatlog (never delete)` (`1THPThpFC3lfHU2H-59Yo-fZPUQp7UR_T`), mandatory new-PC download gate (Rule 174)** |
 | `architecture/` | System architecture models and canonical folder structure |
 | `documentation/` | How the project works, how courses and books are read, what each script does |
 | `topics/system-design/0.FUNDAMENTALS/` | Core architecture fundamentals, SDLC, tech stack selection |

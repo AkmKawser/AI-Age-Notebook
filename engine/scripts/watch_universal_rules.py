@@ -1,11 +1,12 @@
-"""Keep rules/universal_rules.md and chat/chatLog.md in sync with GitHub (Rule 61).
+"""Keep rules/*.md synced with GitHub (Rule 61) and Git-ignored chat/ synced to Google Drive (Rule 174).
 
-Whichever tool edits these files (Claude Code, Gemini, Antigravity, an editor), this
+Whichever tool edits rules/*.md (Claude Code, Gemini, Antigravity, an editor), this
 watcher notices the change, waits until the files have been quiet for a few seconds,
-then commits ONLY those two files, pulls with rebase, and pushes to origin/main.
+then commits ONLY those rules files, pulls with rebase, and pushes to origin/main.
 
-It never force-pushes, never stages any other file, and stops retrying after a
-merge conflict until the file changes again. Every action is written to the log.
+Separately, chat/ is Git-ignored (never pushed to GitHub) and automatically uploaded
+to Google Drive folder 'Chatlog (never delete)' (1THPThpFC3lfHU2H-59Yo-fZPUQp7UR_T)
+via engine/scripts/sync_chatlog_drive.py --upload whenever any file in chat/ changes.
 
 Usage:
     pythonw watch_universal_rules.py          run the watcher (background)
@@ -20,7 +21,14 @@ import time
 from pathlib import Path
 
 REPO = str(Path(__file__).resolve().parents[2])  # this repository, wherever it is cloned
-FILES = ["rules/universal_rules.md", "rules/rules-system_design.md", "rules/rules-artificial_intelligence.md", "chat/chatLog.md"]
+FILES = [
+    "rules/universal_rules.md",
+    "rules/rules-system_design.md",
+    "rules/rules-artificial_intelligence.md",
+    "rules/rules-coding.md",
+]
+CHAT_DIR = os.path.join(REPO, "chat")
+CHAT_SYNC_PS1 = os.path.join(REPO, "engine", "scripts", "sync_chatlog_drive.ps1")
 HOME = os.path.expanduser("~")
 LOG = os.path.join(HOME, "universal_rules_watcher.log")
 LOCK = os.path.join(HOME, ".universal_rules_watcher.lock")
@@ -69,7 +77,7 @@ def sync():
         commit = git(
             "commit",
             "-m",
-            f"auto-sync: update universal rules and chat log ({stamp})",
+            f"auto-sync: update universal rules ({stamp})",
             "--",
             *FILES,
         )
@@ -105,6 +113,34 @@ def sync():
     return True
 
 
+def chat_modified_time():
+    newest = 0.0
+    if os.path.isdir(CHAT_DIR):
+        for entry in os.scandir(CHAT_DIR):
+            if entry.is_file():
+                try:
+                    newest = max(newest, entry.stat().st_mtime)
+                except OSError:
+                    pass
+    return newest
+
+
+def sync_chatlog_drive():
+    """Upload Git-ignored chat/ files to Google Drive 'Chatlog (never delete)' (Rule 174)."""
+    if not os.path.isdir(CHAT_DIR):
+        return False
+    res = subprocess.run(
+        ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", CHAT_SYNC_PS1, "-Upload"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        creationflags=NO_WINDOW,
+    )
+    log(f"chat-drive-sync rc={res.returncode} {short(res)}")
+    return res.returncode == 0
+
+
 def modified_time():
     newest = 0
     for name in FILES:
@@ -126,17 +162,22 @@ def single_instance():
 
 def main():
     if "--once" in sys.argv:
-        print("clean" if sync() else "see log: " + LOG)
+        ok_rules = sync()
+        ok_chat = sync_chatlog_drive()
+        print("clean" if (ok_rules and ok_chat) else "see log: " + LOG)
         return
     lock = single_instance()
     if lock is None:
         return
     log("watcher started")
     last_seen = modified_time()
+    last_chat_seen = chat_modified_time()
     changed_at = None
+    chat_changed_at = None
     blocked = False
     last_sync = 0.0
     sync()
+    sync_chatlog_drive()
     last_sync = time.time()
     while True:
         time.sleep(POLL_SECONDS)
@@ -146,6 +187,10 @@ def main():
                 last_seen = seen
                 changed_at = time.time()
                 blocked = False
+            chat_seen = chat_modified_time()
+            if chat_seen != last_chat_seen:
+                last_chat_seen = chat_seen
+                chat_changed_at = time.time()
             now = time.time()
             if changed_at is not None and now - changed_at >= QUIET_SECONDS and not blocked:
                 blocked = not sync()
@@ -154,6 +199,9 @@ def main():
             elif now - last_sync >= SYNC_EVERY and not blocked:
                 blocked = not sync()
                 last_sync = now
+            if chat_changed_at is not None and now - chat_changed_at >= QUIET_SECONDS:
+                sync_chatlog_drive()
+                chat_changed_at = None
         except Exception as error:  # never let the watcher die silently under pythonw
             log(f"ERROR (will retry): {error!r}")
             time.sleep(30)

@@ -2,6 +2,10 @@
 
 This repository is actively worked on by **both Claude Code and Google Antigravity**. To keep every tool and machine synchronized without conflicts:
 
+0. **MANDATORY STARTUP GATE — Check Local `chat/chatLog.md` FIRST (Rule 174 — HARD STOP):**
+   - `chat/` is **Git-ignored** (never stored on GitHub) and lives on Google Drive in **`Chatlog (never delete)`** (`https://drive.google.com/drive/folders/1THPThpFC3lfHU2H-59Yo-fZPUQp7UR_T`, `kawserreading@gmail.com`).
+   - **Before answering, chatting, or executing ANY task on any PC**, verify that local `chat/chatLog.md` exists.
+   - **If `chat/chatLog.md` is missing** (e.g., on a new PC), **STOP IMMEDIATELY — do NOT proceed with any other work.** Tell the user to download `chatLog.md` from Google Drive (`Chatlog (never delete)` / `powershell -File engine/scripts/sync_chatlog_drive.ps1 -Download`), and **keep reminding them on every turn until `chat/chatLog.md` exists locally.**
 1. **Always Read Universal Rules First**: Follow [`rules/universal_rules.md`](rules/universal_rules.md) as the single source of truth for every subject (including Rule 85: always respond in English).
    - For writing any study note, always follow the official **9-Section Story Format** (replaces the old 22/24-section template) & **Blue `#1D4ED8` inline definition** voice in [`documentation/note-gold-standard.md`](documentation/note-gold-standard.md), **Pro C4-Plus** diagrams (`engine/scripts/pro_c4_diagrams.py`, Rule 113), and **ONE standalone interactive HTML deck per note** (Rule 159 — replaces Google Slides for all new decks, stored in `presentations/<topic-slug>/index.html` and uploaded to the note's `Slides - <Note Name>` Drive folder, zero new `.pptx`).
    - For System Design work, also follow [`rules/rules-system_design.md`](rules/rules-system_design.md) (including the Cloud-First `System Design — Master Outline & Document Directory`, its Rule 90).
@@ -16,7 +20,7 @@ This repository is actively worked on by **both Claude Code and Google Antigravi
      python engine/scripts/watch_github_autopush.py --once
      ```
 3. **Background Watchers**:
-   - `engine/scripts/watch_universal_rules.py` — syncs `rules/universal_rules.md`, `rules/rules-system_design.md` and `chat/chatLog.md`.
+   - `engine/scripts/watch_universal_rules.py` — syncs `rules/*.md` to GitHub and automatically uploads Git-ignored `chat/` to Google Drive **`Chatlog (never delete)`** (`1THPThpFC3lfHU2H-59Yo-fZPUQp7UR_T`, Rule 174).
    - `engine/scripts/watch_github_autopush.py` — auto-commits, rebases, and pushes all repository updates to `origin/main` (and pulls every 60s).
    - At the start of every session, run `engine/scripts/start_watchers.ps1`. It starts all eight watchers silently (rules and chat sync, autopush, rules gate, diagram store, diagram check, agent activity, architecture, documentation) and is safe to run again.
    - A change to the project's structure, scripts or watchers must show in `architecture/` and `README.md`. `watch_architecture.py` redraws the pictures; update the words yourself when it flags them.
