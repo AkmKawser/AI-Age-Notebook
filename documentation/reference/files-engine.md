@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1668 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1671 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -352,7 +352,10 @@ Scripts that are not tied to one series of notes, and the watchers.
 
 | File | Purpose | Use case |
 |---|---|---|
+| `architecture_overview.cpython-314.pyc` | File: Architecture overview.cpython 314 | Kept with this topic |
 | `copyright_mark.cpython-314.pyc` | File: Copyright mark.cpython 314 | Kept with this topic |
+| `folder_structure.cpython-314.pyc` | File: Folder structure.cpython 314 | Kept with this topic |
+| `rule_categories.cpython-314.pyc` | File: Rule categories.cpython 314 | Kept with this topic |
 
 ## `engine/scripts/cache/`
 
