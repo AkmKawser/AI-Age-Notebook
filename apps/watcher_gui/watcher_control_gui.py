@@ -1395,6 +1395,7 @@ class WatcherControlApp:
         pt_ctrl = tk.Frame(pt_card, bg="#FFFFFF")
         pt_ctrl.pack(fill="x", padx=(24, 0), pady=(6, 4))
         self._btn(pt_ctrl, "🤖 Send Task to Agent", "#4F46E5", self.send_pending_task_to_agent, px=8, py=3, font_sz=8).pack(side="right")
+        self._btn(pt_ctrl, "📋 Copy Prompt", "#0D9488", self.copy_pending_task_prompt, px=8, py=3, font_sz=8).pack(side="right", padx=(0, 4))
         self._btn(pt_ctrl, "📄 Open JSON", "#64748B", lambda: os.startfile(str(STATE_DIR / "pending_tasks.json")), px=7, py=3, font_sz=8).pack(side="right", padx=(0, 4))
 
         # Wrapped multi-line grid table so 100% of Title & Reason text is always visible (zero truncation)
@@ -1867,6 +1868,48 @@ class WatcherControlApp:
         self._log_console(f"\n[{_now_12h_time()}] 📚🤖 BOOK → NOTE UPDATE SENT TO AGENT:\n  {task_desc}\n")
         self._dispatch_prompt_to_agent(PDF_WATCHER_TITLE, "PENDING", task_desc, _now_12h_full())
 
+    def _format_pending_task_prompt(self, t: dict) -> str:
+        tid = t.get("id", "?")
+        title = str(t.get("title") or "Untitled Task")
+        obj = str(t.get("objective") or "").strip()
+        why = str(t.get("why") or "").strip()
+        added = _to_12h(str(t.get("added_on") or ""))
+        lines = [
+            f"Please implement Pending Task #{tid}: {title}",
+        ]
+        if obj:
+            lines.append(f"Objective: {obj}")
+        if why and why != obj:
+            lines.append(f"Reason / Why: {why}")
+        if added:
+            lines.append(f"Added On: {added}")
+        lines.append("After completing and verifying it, mark Task #" + str(tid) + " as DONE in engine/state/pending_tasks.json.")
+        return "\n".join(lines)
+
+    def copy_pending_task_prompt(self, task: dict | None = None) -> None:
+        if task is None:
+            pfile = STATE_DIR / "pending_tasks.json"
+            if not pfile.exists():
+                self.action_var.set("No pending_tasks.json found")
+                return
+            data = json.loads(pfile.read_text(encoding="utf-8-sig"))
+            pend = [t for t in data.get("tasks", []) if str(t.get("status", "")).upper() == "PENDING"]
+            if not pend:
+                self.action_var.set("✓ Zero Pending Tasks to copy!")
+                return
+            prompt = "\n\n---\n\n".join(self._format_pending_task_prompt(t) for t in pend)
+            label = f"{len(pend)} pending task(s)"
+        else:
+            prompt = self._format_pending_task_prompt(task)
+            label = f"Task #{task.get('id')} ({task.get('title')})"
+        try:
+            self.root.clipboard_clear()
+            self.root.clipboard_append(prompt)
+            self.root.update_idletasks()
+            self.action_var.set(f"📋 Copied {label} to clipboard — paste straight into prompt!")
+        except Exception as exc:
+            self.action_var.set(f"Clipboard copy failed: {exc}")
+
     def send_pending_task_to_agent(self) -> None:
         pfile = STATE_DIR / "pending_tasks.json"
         if not pfile.exists():
@@ -1913,7 +1956,7 @@ class WatcherControlApp:
         pend_cnt = sum(1 for t in tasks if str(t.get("status", "")).upper() == "PENDING")
         self.pt_hdr_var.set(f"{pend_cnt} Pending · {len(tasks)} Total")
 
-        headers = [("#", 4, "center"), ("Title", 28, "w"), ("Reason", 48, "w"), ("Added On", 18, "center"), ("Status", 9, "center")]
+        headers = [("#", 4, "center"), ("Title", 28, "w"), ("Reason", 48, "w"), ("Added On", 18, "center"), ("Status", 9, "center"), ("Copy", 8, "center")]
         for col, (htxt, minw, anc) in enumerate(headers):
             weight = 2 if col == 1 else (4 if col == 2 else 0)
             self.pt_table_wrap.columnconfigure(col, weight=weight)
@@ -1926,7 +1969,7 @@ class WatcherControlApp:
             tk.Label(
                 self.pt_table_wrap, text="No pending tasks.", font=("Segoe UI", 9),
                 bg="#FFFFFF", fg="#64748B", padx=10, pady=10, anchor="w",
-            ).grid(row=1, column=0, columnspan=5, sticky="nsew")
+            ).grid(row=1, column=0, columnspan=6, sticky="nsew")
             return
 
         for r_idx, t in enumerate(tasks, 1):
@@ -1943,6 +1986,9 @@ class WatcherControlApp:
             r_lbl.grid(row=r_idx, column=2, sticky="nsew", padx=(1, 0), pady=(0, 1))
             tk.Label(self.pt_table_wrap, text=added, font=("Segoe UI", 8), bg=bg, fg="#475569", padx=6, pady=7, anchor="n").grid(row=r_idx, column=3, sticky="nsew", padx=(1, 0), pady=(0, 1))
             tk.Label(self.pt_table_wrap, text=st, font=("Segoe UI", 8, "bold"), bg=bg, fg=fg, padx=6, pady=7, anchor="n").grid(row=r_idx, column=4, sticky="nsew", padx=(1, 0), pady=(0, 1))
+            copy_cell = tk.Frame(self.pt_table_wrap, bg=bg, padx=6, pady=5)
+            copy_cell.grid(row=r_idx, column=5, sticky="nsew", padx=(1, 0), pady=(0, 1))
+            self._btn(copy_cell, "📋 Copy", "#0D9488", lambda task=t: self.copy_pending_task_prompt(task), px=6, py=2, font_sz=8).pack(anchor="n")
             self._pt_wrap_labels.extend([t_lbl, r_lbl])
         self._update_pt_wrap(max(620, self.pt_table_wrap.winfo_width() + 48))
 
