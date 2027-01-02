@@ -1,7 +1,10 @@
 # Multi-Agent-Notebook
 
-> **Single Branch (`main`) · Dual Execution Mode · Cloud-First Knowledge System**
-> A personal, source-grounded engineering notebook for **System Design**, **Artificial Intelligence**, and **Coding** — built with 4K Pro C4-Plus diagrams, **Standalone Interactive HTML Slide Decks** (`presentations/`), a **6-Agent Multi-Agent Pipeline** (`multi_agent/`), and **Windows Taskbar Desktop Apps** (`apps/`: Watcher Mission Control + Architecture & Rules Hub).
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+> **Open Source (MIT) · Single Branch (`main`) · Dual Execution Mode · Cloud-First Knowledge System**
+> An open-source, source-grounded engineering notebook for **System Design**, **Artificial Intelligence**, and **Coding** — built with 4K Pro C4-Plus diagrams, **Standalone Interactive HTML Slide Decks** (`presentations/`), a **6-Agent Multi-Agent Pipeline** (`multi_agent/`), and **Windows Taskbar Desktop Apps** (`apps/`: Notebook Watcher Control + Multi-Agent Architecture & Rules Hub).
 
 | Active Subjects | Execution Modes | Live Watchers | Tracked AI PDFs | Active Rules |
 |---|---|---|---|---|
@@ -52,7 +55,7 @@
 6. [Repository Layout & Source Ingestion](#6-repository-layout--source-ingestion)
 7. [Rules & Compliance Gate](#7-rules--compliance-gate)
 8. [Scripts, Multi-Agent Sync & Setup](#8-scripts-multi-agent-sync--setup)
-9. [Archive, Copyright & Deep-Dive Docs](#9-archive-copyright--deep-dive-docs)
+9. [Archive, License & Deep-Dive Docs](#9-archive-license--deep-dive-docs)
 
 ---
 
@@ -318,15 +321,16 @@ git pull --rebase --autostash origin main
 
 ---
 
-## 9. Archive, Copyright & Deep-Dive Docs
+## 9. Archive, License & Deep-Dive Docs
 
 - **Archive:** [`Archived/`](Archived/) preserves earlier `topics/` folders, legacy Markdown notes, and the former [Database Management System](Archived/Database-Management-System/Database_Management_System.md) project with full Git history.
 - **Deep-Dive Documentation:**
   - [Project Architecture](architecture/architecture.md) · [Folder Structure](architecture/folderstructure.md) · [File Naming Conventions](architecture/filenaming.md)
-  - [How It Works](documentation/how-it-works.md) · [Courses & Books Guide](documentation/courses-and-books.md) · [Master Index Architecture](documentation/master-index.md) · [Diagram Style Guide](architecture/diagram_style_guide.md)
+  - [How It Works](documentation/how-it-works.md) · [Courses & Books Guide](documentation/courses-and-books.md) · [Master Index Architecture](documentation/master-index.md) · [Google Sheet Gold Standard](documentation/sheet-gold-standard.md) · [Watcher Control Guide](documentation/watcher-control-guide.md) · [Diagram Style Guide](architecture/diagram_style_guide.md)
 
-### Copyright
+### Open Source License & Community
 
-**© 2026 AkmKawser. All rights reserved.**
+This project is open source and licensed under the **[MIT License](LICENSE)** (`Copyright (c) 2026-2027 AkmKawser`).
 
-This repository is not open source and is not under the MIT License or any other free license. Do not copy, change, share, or reuse its notes, rules, scripts, or diagrams without written permission. Books, course material, and other third-party works remain the property of their respective owners. See [LICENSE](LICENSE).
+- Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [SECURITY.md](SECURITY.md).
+- Third-party books, courses, and external materials referenced by the study notes remain the property of their respective owners and are excluded from this repository.
