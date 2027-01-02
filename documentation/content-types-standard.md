@@ -16,7 +16,7 @@ This standard locks in **one shared 9-step cognitive spine (`0 Orient → 8 Reta
 | **`Pattern`** | *How should I design this recurring solution?* | **Apply and adapt** | Reusable architectural, coding, or AI design patterns (e.g., Circuit Breaker, Saga, Repository, Orchestrator–Worker). |
 | **`Walkthrough`** *(Optional 5th)* | *How do I build this end-to-end?* | **Complete a working project** | Hands-on step-by-step build tutorials, labs, and end-to-end implementation guides. |
 
-> **Note:** Existing legacy Master Sheet dropdown options (`Case Study`, `Project`, `Step`) remain valid for backward compatibility. **`Overview` is retired (Rule 137) — never create or select `Overview`.**
+> **Note:** These **5 categories** (`Concept`, `Concept + Comparison`, `Catalog`, `Pattern`, `Walkthrough`) are the **final, locked Master Sheet dropdown options**. Legacy `Case Study`, `Project`, `Step`, and `Overview` (Rule 137) are retired — never create or select them.
 
 ---
 

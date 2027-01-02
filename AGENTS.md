@@ -7,7 +7,7 @@ This repository is actively worked on by **both Claude Code and Google Antigravi
    - **Before answering, chatting, or executing ANY task on any PC**, verify that local `chat/chatLog.md` exists.
    - **If `chat/chatLog.md` is missing** (e.g., on a new PC), **STOP IMMEDIATELY — do NOT proceed with any other work.** Tell the user to download `chatLog.md` from Google Drive (`Chatlog (never delete)` / `powershell -File engine/scripts/sync_chatlog_drive.ps1 -Download`), and **keep reminding them on every turn until `chat/chatLog.md` exists locally.**
 1. **Always Read Universal Rules First**: Follow [`rules/universal_rules.md`](rules/universal_rules.md) as the single source of truth for every subject (including Rule 85: always respond in English).
-   - For writing any study note, always follow the official **9-Section Story Format** (replaces the old 22/24-section template) & **Blue `#1D4ED8` inline definition** voice in [`documentation/note-gold-standard.md`](documentation/note-gold-standard.md), **Pro C4-Plus** diagrams (`engine/scripts/pro_c4_diagrams.py`, Rule 113), and **ONE standalone interactive HTML deck per note** (Rule 159 — replaces Google Slides for all new decks, stored in `presentations/<topic-slug>/index.html` and uploaded to the note's `Slides - <Note Name>` Drive folder, zero new `.pptx`).
+   - For writing any study note, always follow the official **9-Section Story Format** (replaces the old 22/24-section template) & **Blue `#1D4ED8` inline definition** voice in [`documentation/note-gold-standard.md`](documentation/note-gold-standard.md), **Pro C4-Plus** diagrams (`engine/scripts/pro_c4_diagrams.py`, Rule 113), and **ONE standalone interactive HTML deck per note** (Rule 159 — replaces Google Slides for all new decks, stored **on Google Drive only** in the note's `Slides - <Note Name>` Drive folder, zero local `presentations/` folder in Git, zero new `.pptx`).
    - For System Design work, also follow [`rules/rules-development.md`](rules/rules-development.md) (including the Cloud-First `System Design — Master Outline & Document Directory`, its Rule 90).
    - A new rule for one subject only goes in `rules/rules-<subject>.md`; a rule for every subject goes in the universal file.
 2. **Sync Before & After Every Task (Rule 91)**:
@@ -277,7 +277,7 @@ share link in the table. There is no separate source file, list or folder.
 
 ## Rule 159 — Interactive HTML Decks Replace Google Slides (All 3 Projects, added 2026-12-30)
 
-- **Google Slides is retired for all new decks.** Build every new deck as a **single self-contained interactive HTML file** stored at `presentations/<topic-slug>/index.html`, uploaded to the note's **`Slides - <Note Name>`** Drive subfolder, and linked in Master Sheet **`Slides Link` (Col `D`)**. Keep legacy Google Slides intact (never delete without approval).
+- **Google Slides is retired for all new decks.** Build every new deck as a **single self-contained interactive HTML file** uploaded **directly to Google Drive** inside the note's **`Slides - <Note Name>`** subfolder (no local `presentations/` folder kept in Git), and linked in Master Sheet **`Slides Link` (Col `D`)**. Keep legacy Google Slides intact (never delete without approval).
 
 ## Rule 160 — Mandatory Untracked `Ingestion/Random/` → Google Drive Upload Policy (All 3 Projects, added 2026-12-30)
 
@@ -291,7 +291,7 @@ share link in the table. There is no separate source file, list or folder.
 
 ## Rule 166 — `Science of Backend` HTML Deck = Official Standard for Every Slide (All Projects, added 2026-12-30)
 
-- **`presentations/science-of-backend/index.html`** (`1BE82jAas1C9-sbI91GLRo8H2y5XE0Cno`) is the **official Gold Standard** for **every** slide deck across all projects.
+- **`Science of Backend Engineering` Interactive Deck** (Google Drive ID `1BE82jAas1C9-sbI91GLRo8H2y5XE0Cno`) is the **official Gold Standard** for **every** slide deck across all projects.
 - Every deck MUST synthesize the **entire** paired Google Doc into an **out-of-the-box, intuitive, step-by-step animated visual summary** (animated `<animateMotion>` SVG master map, clickable deep-dives, interactive simulator/walkthrough, decision gate / progression builder, searchable explorer, guided `← PREV / NEXT →` nav, pure inline HTML/CSS/JS/SVG, exact `1406×791` fit, `0` console errors).
 
 ## Rule 167 — Mandatory Same-Turn Source Population (All Projects, added 2026-12-30)

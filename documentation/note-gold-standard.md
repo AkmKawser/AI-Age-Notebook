@@ -7,7 +7,7 @@
 > 4. **Variation / Contrastive Theory** *(Marton)* — Every topic teaches boundaries (`Do Not Confuse`, `Close Relatives`, `When NOT to Use`).
 > 5. **Active Retrieval & Transfer** *(Testing Effect)* — `Pause & Guess:`, worked runnable example, and 3–5 active-recall questions + 1-minute cheat sheet.
 
-**Companion Presentation Standard:** Every note pairs with **ONE standalone interactive HTML deck** (`presentations/<topic-slug>/index.html`, `Science of Backend` 8-formula standard, Rules 159 & 166). **Directly below the Google Doc's Topic Title banner**, embed the **clickable Google Drive HTML deck link + crisp `1406×791` (2× Retina) Slide 1 preview screenshot** (Rule 159.4).
+**Companion Presentation Standard:** Every note pairs with **ONE standalone interactive HTML deck** (stored on Google Drive only in `Slides - <Note Name>`, `Science of Backend` 8-formula standard, Rules 159 & 166). **Directly below the Google Doc's Topic Title banner**, embed the **clickable Google Drive HTML deck link + crisp `1406×791` (2× Retina) Slide 1 preview screenshot** (Rule 159.4).
 
 **Clean Textbook Voice (Zero Internal Jargon):** Never leak internal agent labels such as `(Rule 138)`, `(Rule 145)`, or `(TOC roadmap: ...)` into reader-facing Google Docs. Internal rule IDs belong in `rules/*.md`, never inside study notes.
 

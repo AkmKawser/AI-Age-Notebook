@@ -49,7 +49,7 @@ Act as an **independent, strict quality gate** — AND as a **cold-reading fresh
 
 5. **Visual QA & Interactive HTML Deck Live Browser Audit (MANDATORY — Rule 159 / Rule 166):**
    - For **DOCX / PNGs:** Inspect rendered 4K PNGs and embedded diagrams using `read_file` — check for clipped text, overlapping labels, unreadable fonts, or missing icons.
-   - For **Interactive HTML Decks (`presentations/<slug>/index.html`):** **NEVER pass an HTML deck by static regex/HTML check alone!** You **MUST** open it live in a browser at **`1406×791`** and verify on **EVERY SINGLE SLIDE (`1..N`)**:
+   - For **Interactive HTML Decks (Google Drive-only; audit the built HTML before upload):** **NEVER pass an HTML deck by static regex/HTML check alone!** You **MUST** open it live in a browser at **`1406×791`** and verify on **EVERY SINGLE SLIDE (`1..N`)**:
      1. **Visual Screenshot Inspection:** Actually view each slide screenshot and confirm zero clipped brackets `()` / `[]`, zero truncated words, zero overlapping arrows/text, and balanced spacing.
      2. **SVG Bounding-Box Check (`getBBox()`):** Verify every `<text>` inside an `<svg>` fits comfortably inside its enclosing `<rect>`/box (≥ `6 px` horizontal/vertical padding, zero overhang outside `viewBox`).
      3. **Zero-Scroll Stage & Console:** Confirm `scrollHeight <= clientHeight`, `scrollWidth <= clientWidth`, `0` console errors, `0` `<img>` tags, `0` external CDN links, and working interactive buttons/simulators/navigation.

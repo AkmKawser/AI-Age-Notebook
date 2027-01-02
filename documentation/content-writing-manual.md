@@ -84,7 +84,7 @@ Every note across **all 3 subjects** follows the same **Cognitive 8-Block** flow
 ## Step 5 — Paired Interactive HTML Deck & Slide Links
 
 1. **One Standalone HTML Deck Per Note (`Rules 159 & 166`):**
-   - Save locally at `presentations/<topic-slug>/index.html` and upload to the matching `Slides - <Note Name>` Drive folder.
+   - Build in scratch, run live browser QA, and upload directly to the matching `Slides - <Note Name>` Drive folder (no local `presentations/` folder kept in Git).
    - Follow the **`Science of Backend` 8-Formula Standard (`F1–F8`)**: Animated Master Map · Searchable Taxonomy · Golden Rules + Matrix · Problem → Solution Map · Plug-In Skeleton · Live Diff Explorer · Step-by-Step Simulator + `Auto-Play`.
    - Zero `<img>` blur, zero external CDN links, `1406×791` zero-scroll stage, `0` console errors.
 2. **Top-of-Doc Preview (`Rule 159.4` — Mandatory):**

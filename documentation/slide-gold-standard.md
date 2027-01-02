@@ -1,8 +1,8 @@
 # Slide Gold Standard — Interactive HTML Decks (Legacy Google Slides Reference)
 
 > [!IMPORTANT]
-> **OFFICIAL GOLD STANDARD — RULE 159 & RULE 166 (Updated 2026-12-30):** **Every** new topic deck across **`1. Coding`**, **`2. Development`**, and **`3. Artificial Intelligence`** MUST be a standalone, self-contained **Interactive HTML Deck** modeled on **[`presentations/science-of-backend/index.html`](../presentations/science-of-backend/index.html)** (`1BE82jAas1C9-sbI91GLRo8H2y5XE0Cno`).  
-> - **File path:** `presentations/<topic-slug>/index.html` → upload to the note's `Slides - <Note Name>` Google Drive folder → link in Master Sheet Column `D` (`https://drive.google.com/file/d/<FILE_ID>/view`).  
+> **OFFICIAL GOLD STANDARD — RULE 159 & RULE 166 (Updated 2026-12-30):** **Every** new topic deck across **`1. Coding`**, **`2. Development`**, and **`3. Artificial Intelligence`** MUST be a standalone, self-contained **Interactive HTML Deck** modeled on **`Science of Backend Engineering - Interactive Deck.html`** (Google Drive ID `1BE82jAas1C9-sbI91GLRo8H2y5XE0Cno`).  
+> - **Storage:** Build in scratch, verify live in browser, upload directly to the note's `Slides - <Note Name>` Google Drive folder (no local `presentations/` folder in Git), and link in Master Sheet (`https://drive.google.com/file/d/<FILE_ID>/view`).  
 > - **Zero legacy destruction:** Existing Google Slides decks remain preserved in Drive (Rules 135/136).
 
 ## 0. Generic 8-Formula Blueprint for Every Interactive HTML Deck (`Rule 166`)

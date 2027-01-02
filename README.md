@@ -13,7 +13,7 @@
 - **Real Multi-Agent Production Architecture (`multi_agent/`):** A battle-tested **6-agent pipeline** (Orchestrator, Research & Source, Content Writer, Visual & HTML Deck Builder, Cold-Read Fresher & Rules Auditor, Cloud Publisher) with strict handoff contracts and automated retry gates.
 - **Zero-Hallucination Source Combination (`Rule 181`):** Choose per-topic recipes directly in Google Sheets (`User Sources + Organizer [B+C+U+R]`, `Full Hybrid`, `Strict Source-Only`, `Web + User URLs`, `Book + Reasoning`) with yellow-highlighted `[Source: ...]` provenance badges.
 - **9 Live Background Watchers + Desktop GUI (`apps/`):** Real-time Windows Mission Control (`Notebook Watcher Control`) tracking GitHub auto-push, Drive PDF book libraries, rules compliance, diagram overlap checks, Sheet ↔ Drive sync, and live multi-agent activity feeds.
-- **Standalone Interactive HTML Decks (`presentations/`):** Zero-dependency, single-file interactive slide decks with live simulators, clickable architecture explorers, and full keyboard navigation.
+- **Standalone Interactive HTML Decks (Google Drive):** Zero-dependency, single-file interactive slide decks with live simulators, clickable architecture explorers, and full keyboard navigation (stored on Google Drive only — no local `presentations/` folder in Git).
 - **100% Open Source (MIT):** Fork it, plug in your own Google Drive / Sheets IDs, and build your own autonomous multi-agent second brain for any field of study.
 
 ---
@@ -159,7 +159,7 @@ Every Master Sheet edit is validated through `gdrive readonly export` + [`engine
 ### Finalized Gold Standards
 
 - **Study Notes ([`documentation/note-gold-standard.md`](documentation/note-gold-standard.md)):** **Cognitive 8-Block Universal Note Architecture** (**Rule 169**, `8.5" × 11.0"` Portrait, **Rule 158**), 3-domain plug-ins (`Development / System Design`, `Coding`, `Artificial Intelligence`), Diagram-First layout with 4K Pro C4-Plus diagrams, Blue `#1D4ED8` inline definitions, newline Bold Indigo `#302E82` ordering markers, yellow-highlighted (`#FEF08A`) inline `[Source: ...]` provenance tags (**Rule 141**), ~95–100% concept capture (**Rule 142**), runnable Block 5 code/tests, **Active-Recall Check (3–5 Qs) + 1-Minute Cheat Sheet** in Block 7, and zero leaked internal rule jargon.
-- **Interactive HTML Slide Decks ([`documentation/slide-gold-standard.md`](documentation/slide-gold-standard.md)):** **Rules 159 & 166** permanently replace legacy Google Slides / `.pptx`. Every note gets ONE standalone self-contained HTML deck in `presentations/<topic-slug>/index.html` (zero external CDN, zero `<img>`, pure inline animated SVG + interactive controls following the **Generic `F1–F8` Blueprint** modeled on `Science of Backend Engineering`), live browser + `getBBox()` audited at `1406×791`.
+- **Interactive HTML Slide Decks ([`documentation/slide-gold-standard.md`](documentation/slide-gold-standard.md)):** **Rules 159 & 166** permanently replace legacy Google Slides / `.pptx`. Every note gets ONE standalone self-contained HTML deck uploaded directly to its `Slides - <Note Name>` Google Drive folder (no local `presentations/` folder in Git; zero external CDN, zero `<img>`, pure inline animated SVG + interactive controls following the **Generic `F1–F8` Blueprint** modeled on `Science of Backend Engineering`), live browser + `getBBox()` audited at `1406×791`.
 
 ---
 
@@ -258,7 +258,6 @@ Multi-Agent-Notebook/
 ├── AGENTS.md            Master instructions for every AI agent
 ├── CLAUDE.md            Points Claude Code to AGENTS.md
 ├── .gitignore           Strictly ignores ONLY Ingestion/Random/ and .agents_live/
-├── presentations/       Standalone Interactive HTML slide decks (Rules 159 & 166)
 ├── apps/                All Windows Taskbar Desktop Apps (`.lnk` launchers + `watcher_gui/` + `docs_gui/`)
 ├── multi_agent/         6-agent specialist pipeline (MULTI_AGENT_GUIDE.md, config.json, agents/01–06, schemas/)
 ├── rules/               Universal rules (1–174) + subject-specific rules (HITL Rule-Scope Gate, Rule 164)

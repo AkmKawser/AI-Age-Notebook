@@ -2173,19 +2173,19 @@ _Dedicated standard for all animated Google Slides presentations across every su
 
 - **Directive:** Starting **2026-12-30**, **Google Slides is retired for all new decks** across **`1. Coding`**, **`2. Development`**, and **`3. Artificial Intelligence`**. Every new topic presentation/deck MUST be built as a **single, self-contained, 100% interactive HTML file** (pure inline CSS/JS/SVG — zero external CDN dependencies, zero raster `<img>` blur, works both online and offline).
 - **Storage & Naming:**
-  1. **Local Repo:** Store source HTML decks cleanly under `presentations/<topic-slug>/index.html` (auto-pushed to GitHub).
+  1. **Google Drive-Only Storage (no local `presentations/` folder in Git):** Build decks in a temporary scratch directory, run the live browser QA audit, upload directly to Google Drive, and keep the repo free of duplicate local HTML decks.
   2. **Google Drive:** Upload the standalone HTML file inside the **exact same `Slides - <Note Name>` subfolder** where Google Slides decks were placed (e.g., `01. Science of Backend / Slides - Science of Backend / Science of Backend Engineering - Interactive Deck.html`).
   3. **Master Sheet (`Slides Link`, Column `D`):** Link directly to the uploaded Google Drive HTML file URL (`https://drive.google.com/file/d/<FILE_ID>/view`) with a clear label (e.g., `Open Interactive HTML Deck (7 Slides) ↗`).
   4. **Mandatory Inside-Doc Top Placement (Slide 1 Preview Screenshot + Clickable Link — updated 2026-12-31):** Directly beneath the Google Doc's **Topic Title banner** (above `Section 1` — **never** buried below the summary table and **never** left as a placeholder!), every note MUST embed:
      - **ONE clickable link line** pointing directly to the live Google Drive HTML deck URL (`https://drive.google.com/file/d/<FILE_ID>/view`), AND
-     - **ONE crisp `1406×791` (2× Retina) Slide 1 preview screenshot** rendered from the finished `presentations/<topic-slug>/index.html`.
+     - **ONE crisp `1406×791` (2× Retina) Slide 1 preview screenshot** rendered from the finished standalone HTML deck before uploading to Drive.
      - If the HTML deck is built *after* the Google Doc draft, **Agent 04** MUST go back immediately after uploading the deck to replace any placeholder with the live link + Slide 1 preview image, and **Agent 05** MUST return **`FAIL`** if either is missing or still a placeholder.
 - **Legacy Google Slides:** Keep existing already-created Google Slides decks safely intact in Drive (**never** delete or trash without explicit user approval per Rules 135/136). Do **not** create new Google Slides / `.pptx` decks unless the user explicitly asks for one.
 - **Quality Standard:** Every interactive HTML deck must feature:
   1. Clear **guided sequence navigation** (`← PREV` · numbered slide dots · big bold `NEXT →` + keyboard `←` / `→`) plus compact top-bar jump links.
   2. **Zero console errors**, zero overflow/clipping inside 16:9 (`1406×791`), and full browser verification before delivery.
   3. Interactive clickable layers, modals, live filtering/search, or animated problem-to-solution walkthroughs where appropriate.
-- **Reference Implementation:** `presentations/science-of-backend/index.html` (`1BE82jAas1C9-sbI91GLRo8H2y5XE0Cno`).
+- **Reference Implementation:** `Science of Backend Engineering - Interactive Deck.html` (Google Drive ID `1BE82jAas1C9-sbI91GLRo8H2y5XE0Cno`).
 
 
 ### Rule 160: Mandatory Untracked `Ingestion/Random/` → Google Drive Upload Policy (All 3 Projects, added 2026-12-30)
@@ -2247,7 +2247,7 @@ _Dedicated standard for all animated Google Slides presentations across every su
 
 ### Rule 166: `Science of Backend` Interactive HTML Deck = Official Standard for Every Slide (All Projects, added 2026-12-30)
 
-- **Official Gold-Standard Benchmark:** **`presentations/science-of-backend/index.html`** (`1BE82jAas1C9-sbI91GLRo8H2y5XE0Cno`) is the **mandatory visual, structural, and UX standard** for **every slide deck** across **`1. Coding`**, **`2. Development`**, and **`3. Artificial Intelligence`**.
+- **Official Gold-Standard Benchmark:** **`Science of Backend Engineering - Interactive Deck.html`** (Google Drive ID `1BE82jAas1C9-sbI91GLRo8H2y5XE0Cno`) is the **mandatory visual, structural, and UX standard** for **every slide deck** across **`1. Coding`**, **`2. Development`**, and **`3. Artificial Intelligence`**.
 - **Core Design Mandate (Out-of-the-Box Animated Synthesis — NOT Static Bullet Slides):**
   1. **Whole-Doc Visual Summary:** Compress the *entire* paired Google Doc (zero walls of prose) into an **intuitive, out-of-the-box, end-to-end animated summary** — someone opening *only* the HTML deck must intuitively grasp how every concept connects.
   2. **Generic 8-Formula Blueprint (Applies to Every Topic in Coding, Development & AI):**
@@ -2259,7 +2259,7 @@ _Dedicated standard for all animated Google Slides presentations across every su
      - **F6 — Plug-In Architecture Skeleton (Slide 5):** Symmetric pure-SVG component grid showing where every pattern/feature plugs in with clean snapped arrows.
      - **F7 — Live Diff / Comparison Explorer (Slide 6):** Pick any option/pattern to highlight **only what CHANGES vs. what stays the SAME** (never repeat full identical stacks).
      - **F8 — Dynamic Step-by-Step Simulator + `Auto-Play` (Slide 7):** Choose a trigger/scenario → step through every stage interactively and watch the system evolve (`Simple → Scaled / Production`).
-  3. **Pure Self-Contained Quality & Navigation (Rule 159):** Single HTML file (`presentations/<topic-slug>/index.html`), pure inline CSS/JS/SVG only (`0` `<img>` tags, `0` external `http(s)://` CDN links), crisp `16:9` stage (`1406×791`, zero overflow/scrollbars), guided bottom navigation (`← PREV` · clickable numbered dots · `SLIDE X / N` · bold glowing `NEXT →` + keyboard `←`/`→`/`F`), compact top-bar jump links, and **`0` console errors**.
+  3. **Pure Self-Contained Quality & Navigation (Rule 159):** Single HTML file uploaded to Google Drive (no local `presentations/` folder kept in Git), pure inline CSS/JS/SVG only (`0` `<img>` tags, `0` external `http(s)://` CDN links), crisp `16:9` stage (`1406×791`, zero overflow/scrollbars), guided bottom navigation (`← PREV` · clickable numbered dots · `SLIDE X / N` · bold glowing `NEXT →` + keyboard `←`/`→`/`F`), compact top-bar jump links, and **`0` console errors**.
 
 
 ### Rule 167: Mandatory Same-Turn Source Population (`_NoteSourcesDB` + Teal Source Switcher, All Projects, added 2026-12-30)
