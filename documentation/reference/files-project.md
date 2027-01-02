@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-96 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+98 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -166,7 +166,19 @@ Guides about the project.
 |---|---|---|
 | `index.html` | Web page: Index | Viewable page |
 
+## `presentations/app-frameworks-0-2-package-managers/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `index.html` | Web page: Index | Viewable page |
+
 ## `presentations/app-frameworks-0-3-starter-kits/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `index.html` | Web page: Index | Viewable page |
+
+## `presentations/app-frameworks-0-4-template-engines/`
 
 | File | Purpose | Use case |
 |---|---|---|
