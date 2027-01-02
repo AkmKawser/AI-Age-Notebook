@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-98 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+66 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -147,83 +147,6 @@ Guides about the project.
 | File | Purpose | Use case |
 |---|---|---|
 | `handoff_contract.md` | Note: Handoff contract | Read for this topic |
-
-## `presentations/agentic-ai-0-1-intro/`
-
-| File | Purpose | Use case |
-|---|---|---|
-| `index.html` | Web page: Index | Viewable page |
-
-## `presentations/agentic-ai-0-2-workflows/`
-
-| File | Purpose | Use case |
-|---|---|---|
-| `index.html` | Web page: Index | Viewable page |
-
-## `presentations/app-frameworks-0-1-languages-frameworks/`
-
-| File | Purpose | Use case |
-|---|---|---|
-| `index.html` | Web page: Index | Viewable page |
-
-## `presentations/app-frameworks-0-2-package-managers/`
-
-| File | Purpose | Use case |
-|---|---|---|
-| `index.html` | Web page: Index | Viewable page |
-
-## `presentations/app-frameworks-0-3-starter-kits/`
-
-| File | Purpose | Use case |
-|---|---|---|
-| `index.html` | Web page: Index | Viewable page |
-
-## `presentations/app-frameworks-0-4-template-engines/`
-
-| File | Purpose | Use case |
-|---|---|---|
-| `index.html` | Web page: Index | Viewable page |
-
-## `presentations/app-frameworks-0-5-mvc-mvt/`
-
-| File | Purpose | Use case |
-|---|---|---|
-| `index.html` | Web page: Index | Viewable page |
-
-## `presentations/science-of-backend/`
-
-| File | Purpose | Use case |
-|---|---|---|
-| `index.html` | Web page: Index | Viewable page |
-
-## `presentations/science-of-backend/images/`
-
-| File | Purpose | Use case |
-|---|---|---|
-| `all_8_patterns_osi_stack.png` | Picture: All 8 patterns osi stack | Figure used by the notes in this area |
-| `fig1_2x3_master_map.png` | Picture: Fig1 2x3 master map | Figure used by the notes in this area |
-| `fig2_zero_to_scale.png` | Picture: Fig2 zero to scale | Figure used by the notes in this area |
-| `fig3_rate_limiter_flow.png` | Picture: Fig3 rate limiter flow | Figure used by the notes in this area |
-| `fig4_3am_debugging_tree.png` | Picture: Fig4 3am debugging tree | Figure used by the notes in this area |
-| `fig_ladder_rule138.png` | Picture: Fig ladder rule138 | Figure used by the notes in this area |
-| `osi_p1_request_response.png` | Picture: Osi p1 request response | Figure used by the notes in this area |
-| `osi_p2_polling.png` | Picture: Osi p2 polling | Figure used by the notes in this area |
-| `osi_p3_sse.png` | Picture: Osi p3 sse | Figure used by the notes in this area |
-| `osi_p4_websockets.png` | Picture: Osi p4 websockets | Figure used by the notes in this area |
-| `osi_p5_webhooks.png` | Picture: Osi p5 webhooks | Figure used by the notes in this area |
-| `osi_p6_task_queues.png` | Picture: Osi p6 task queues | Figure used by the notes in this area |
-| `osi_p7_pubsub_kafka.png` | Picture: Osi p7 pubsub kafka | Figure used by the notes in this area |
-| `osi_p8_cron_batch_stream.png` | Picture: Osi p8 cron batch stream | Figure used by the notes in this area |
-| `skeleton_p1_request_response.png` | Picture: Skeleton p1 request response | Figure used by the notes in this area |
-| `skeleton_p2_polling.png` | Picture: Skeleton p2 polling | Figure used by the notes in this area |
-| `skeleton_p3_sse.png` | Picture: Skeleton p3 sse | Figure used by the notes in this area |
-| `skeleton_p4_websockets.png` | Picture: Skeleton p4 websockets | Figure used by the notes in this area |
-| `skeleton_p5_webhooks.png` | Picture: Skeleton p5 webhooks | Figure used by the notes in this area |
-| `skeleton_p6_task_queues.png` | Picture: Skeleton p6 task queues | Figure used by the notes in this area |
-| `skeleton_p7_pubsub_kafka.png` | Picture: Skeleton p7 pubsub kafka | Figure used by the notes in this area |
-| `skeleton_p8_cron_batch_stream.png` | Picture: Skeleton p8 cron batch stream | Figure used by the notes in this area |
-| `system_design_inside_osi.png` | Picture: System design inside osi | Figure used by the notes in this area |
-| `unified_master_100pct_zoom_v2.png` | Picture: Unified master 100pct zoom v2 | Figure used by the notes in this area |
 
 ## `rules/`
 
