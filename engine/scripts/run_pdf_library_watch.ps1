@@ -18,7 +18,8 @@ function Write-WatchLog([string]$msg) {
   Write-Output $msg
 }
 
-function Scan-PdfFolder([string]$id, [string]$rel, [string]$rootId, [string]$rootLabel, [string]$subject, [string]$subsection, [string]$account) {
+function Scan-PdfFolder([string]$id, [string]$rel, [string]$rootId, [string]$rootLabel, [string]$subject, [string]$subsection, [string]$account, [int]$depth = 0) {
+  if ($depth -gt 3) { return }
   $env:AGY_ACCOUNT = $account
   $lastErr = ""
   for ($a = 1; $a -le 3; $a++) {
@@ -31,7 +32,7 @@ function Scan-PdfFolder([string]$id, [string]$rel, [string]$rootId, [string]$roo
       Start-Sleep -Milliseconds 300
       foreach ($it in $files) {
         if ($it.mimeType -eq "application/vnd.google-apps.folder") {
-          if ($it.name -in @("An-Illustrated-Guide-To-AI-Agents-main", "2.COURSE", "0.COURSES", "node_modules")) { continue }
+          if ($it.name -match '-(master|main)$|^node_modules$|^(2\.COURSE|0\.COURSES|\.\[vest\])') { continue }
           $sub = if ($rel) { "$rel/$($it.name)" } else { $it.name }
           $script:folders += [pscustomobject]@{
             id           = $it.id
@@ -46,7 +47,7 @@ function Scan-PdfFolder([string]$id, [string]$rel, [string]$rootId, [string]$roo
             modifiedTime = "$($it.modifiedTime)"
             is_folder    = $true
           }
-          Scan-PdfFolder $it.id $sub $rootId $rootLabel $subject $subsection $account
+          Scan-PdfFolder $it.id $sub $rootId $rootLabel $subject $subsection $account ($depth + 1)
         } elseif ($it.mimeType -eq "application/pdf" -or $it.name -match '\.pdf$') {
           $script:out += [pscustomobject]@{
             id           = $it.id
