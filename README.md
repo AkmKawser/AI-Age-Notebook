@@ -1,23 +1,20 @@
 # Multi-Agent-Notebook
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/AkmKawser/Multi-Agent-Notebook?style=social)](https://github.com/AkmKawser/Multi-Agent-Notebook/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/AkmKawser/Multi-Agent-Notebook?style=social)](https://github.com/AkmKawser/Multi-Agent-Notebook/network/members)
-[![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-> **Open-Source 6-Agent AI Knowledge Engine & Engineering Study System (MIT)**
-> A production-grade, source-grounded multi-agent notebook for **System Design**, **Agentic AI**, and **Software Engineering** — uniting **Claude Code + Google Antigravity** dual-agent orchestration, a **20-technique agentic architecture**, **9 live background watchers + Windows Desktop Mission Control**, **4K Pro C4-Plus vector diagrams**, **standalone interactive HTML slide decks**, and a **sheet-driven Source Combination System (`[B+C+U+W+R]`)** with zero hallucinated citations.
+> **Open-Source 6-Agent AI Knowledge Engine & Universal Learning System (MIT)**
+> A production-grade, source-grounded multi-agent notebook built for learning **any subject you want** — uniting **Claude Code + Google Antigravity** dual-agent orchestration, a **20-technique agentic architecture**, **9 live background watchers + Windows Desktop Mission Control**, **4K Pro C4-Plus vector diagrams**, **standalone interactive HTML slide decks**, and a **sheet-driven Source Combination System (`[B+C+U+W+R]`)** with zero hallucinated citations.
 
-| Active Subjects | Execution Modes | Live Watchers | Tracked PDF Library | Active Rules |
+| Subject Support | Execution Modes | Live Watchers | Tracked PDF Library | Active Rules |
 |---|---|---|---|---|
-| **System Design · Agentic AI · Coding** | **Single-Agent** & **6-Agent Multi-Agent** | **9 / 9 Daemons + Desktop Mission Control** | **143 PDFs** (AI + Dev + SEO) | **181 Universal + Subject Rules** |
+| **Any Subject** *(Domain-Agnostic)* | **Single-Agent** & **6-Agent Multi-Agent** | **9 / 9 Daemons + Desktop Mission Control** | **143 PDFs** (Live-Tracked) | **181 Universal + Subject Rules** |
 
-### Why Star & Watch This Repository?
-- **Real Multi-Agent Production Architecture (`multi_agent/`):** Not a toy demo — a battle-tested **6-agent pipeline** (Orchestrator, Research & Source, Content Writer, Visual & HTML Deck Builder, Cold-Read Fresher & Rules Auditor, Cloud Publisher) with strict handoff contracts and automated retry gates.
+### Highlights
+- **Real Multi-Agent Production Architecture (`multi_agent/`):** A battle-tested **6-agent pipeline** (Orchestrator, Research & Source, Content Writer, Visual & HTML Deck Builder, Cold-Read Fresher & Rules Auditor, Cloud Publisher) with strict handoff contracts and automated retry gates.
 - **Zero-Hallucination Source Combination (`Rule 181`):** Choose per-topic recipes directly in Google Sheets (`User Sources + Organizer [B+C+U+R]`, `Full Hybrid`, `Strict Source-Only`, `Web + User URLs`, `Book + Reasoning`) with yellow-highlighted `[Source: ...]` provenance badges.
 - **9 Live Background Watchers + Desktop GUI (`apps/`):** Real-time Windows Mission Control (`Notebook Watcher Control`) tracking GitHub auto-push, Drive PDF book libraries, rules compliance, diagram overlap checks, Sheet ↔ Drive sync, and live multi-agent activity feeds.
 - **Standalone Interactive HTML Decks (`presentations/`):** Zero-dependency, single-file interactive slide decks with live simulators, clickable architecture explorers, and full keyboard navigation.
-- **100% Open Source (MIT):** Fork it, plug in your own Google Drive / Sheets IDs, and run your own autonomous multi-agent engineering second brain — see [CONTRIBUTING.md](CONTRIBUTING.md).
+- **100% Open Source (MIT):** Fork it, plug in your own Google Drive / Sheets IDs, and build your own autonomous multi-agent second brain for any field of study.
 
 ---
 
@@ -337,9 +334,8 @@ git pull --rebase --autostash origin main
   - [Project Architecture](architecture/architecture.md) · [Folder Structure](architecture/folderstructure.md) · [File Naming Conventions](architecture/filenaming.md)
   - [How It Works](documentation/how-it-works.md) · [Courses & Books Guide](documentation/courses-and-books.md) · [Master Index Architecture](documentation/master-index.md) · [Google Sheet Gold Standard](documentation/sheet-gold-standard.md) · [Watcher Control Guide](documentation/watcher-control-guide.md) · [Diagram Style Guide](architecture/diagram_style_guide.md)
 
-### Open Source License & Community
+### License
 
 This project is open source and licensed under the **[MIT License](LICENSE)** (`Copyright (c) 2026-2027 AkmKawser`).
 
-- Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [SECURITY.md](SECURITY.md).
-- Third-party books, courses, and external materials referenced by the study notes remain the property of their respective owners and are excluded from this repository.
+Third-party books, courses, and external materials referenced by study notes remain the property of their respective owners and are excluded from this repository.
