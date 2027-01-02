@@ -350,3 +350,6 @@ UnicodeEncodeError: 'charmap' codec can't encode character '\u26a0' in position 
 [2027-01-02 05:17:54 PM] [WARN] Rate limit on 'Claude Code' (1RnF5NSWe-f4zfptfleKMf6L4KjvNKtqR) - retry 2/3 in 16s
 [2027-01-02 05:18:19 PM] Scanning SEO AEO (1nPWx9WIW3PAhbD-isAbsguaFWTdW9fYL) [kawserrabbi3@gmail.com | Development -> SEO & AEO]...
 [2027-01-02 05:18:20 PM] Scanning 2.FRAMEWORKS & LIBRARY (1alQuaN76xoF3KRssbmgvx7xDZR60G_Ub) [kawserrabbi3@gmail.com | Development -> Application Frameworks]...
+[2027-01-02 05:18:37 PM] Scan complete: 142 PDFs tracked (prev 142, +0 new, -0 deleted) -> C:\Users\USER\Documents\.MYGITHUB\AI-Age-Notebook\engine\state\pdf_library_status.md
+[2027-01-02 05:18:37 PM] [OK] Live scan finished in 65s (142 PDFs).
+[2027-01-02 05:18:39 PM] BOOK_NOTE_COVERAGE: checked=40 | written_cats={} | missing_note=0 | missing_html=0
