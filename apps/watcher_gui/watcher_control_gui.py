@@ -2485,12 +2485,10 @@ class WatcherControlApp:
         self._dispatch_prompt_to_agent("Pending Tasks", "PENDING", task_desc, _now_12h_full())
 
     def _update_pt_wrap(self, card_w: int) -> None:
-        avail = max(240, card_w - 310)
-        t_w = max(120, int(avail * 0.34))
-        r_w = max(160, int(avail * 0.66))
-        for idx, lbl in enumerate(getattr(self, "_pt_wrap_labels", [])):
+        w_full = max(240, card_w - 76)
+        for lbl in getattr(self, "_pt_wrap_labels", []):
             if lbl.winfo_exists():
-                lbl.configure(wraplength=t_w if idx % 2 == 0 else r_w)
+                lbl.configure(wraplength=w_full)
 
     def _render_pending_tasks_card(self) -> None:
         if not hasattr(self, "pt_table_wrap"):
@@ -2521,41 +2519,45 @@ class WatcherControlApp:
             "#FFFFFF",
         )
 
-        headers = [("#", 4, "center"), ("Title", 28, "w"), ("Reason", 48, "w"), ("Added On", 18, "center"), ("Status", 9, "center"), ("Copy", 8, "center")]
-        for col, (htxt, minw, anc) in enumerate(headers):
-            weight = 2 if col == 1 else (4 if col == 2 else 0)
-            self.pt_table_wrap.columnconfigure(col, weight=weight)
-            tk.Label(
-                self.pt_table_wrap, text=htxt, font=("Segoe UI", 8, "bold"),
-                bg="#F1F5F9", fg="#334155", anchor=anc, padx=8, pady=5,
-            ).grid(row=0, column=col, sticky="nsew", padx=(0 if col == 0 else 1, 0), pady=(0, 1))
-
         if not tasks:
             tk.Label(
                 self.pt_table_wrap, text="No pending tasks.", font=("Segoe UI", 9),
-                bg="#FFFFFF", fg="#64748B", padx=10, pady=10, anchor="w",
-            ).grid(row=1, column=0, columnspan=6, sticky="nsew")
+                bg="#FFFFFF", fg="#64748B", padx=12, pady=12, anchor="w",
+            ).pack(fill="x")
             return
 
         for r_idx, t in enumerate(tasks, 1):
             st = str(t.get("status", "PENDING")).upper()
             bg = "#FEF2F2" if st == "PENDING" else "#ECFDF5"
+            brd = "#FECACA" if st == "PENDING" else "#A7F3D0"
             fg = "#991B1B" if st == "PENDING" else "#065F46"
+            pill_bg = "#FEE2E2" if st == "PENDING" else "#D1FAE5"
             reason = str(t.get("why") or t.get("objective") or "—")
             added = _to_12h(str(t.get("added_on", "—")))
+            title = str(t.get("title", "—"))
 
-            tk.Label(self.pt_table_wrap, text=str(t.get("id", r_idx)), font=("Segoe UI", 9, "bold"), bg=bg, fg=fg, padx=6, pady=7, anchor="n").grid(row=r_idx, column=0, sticky="nsew", pady=(0, 1))
-            t_lbl = tk.Label(self.pt_table_wrap, text=str(t.get("title", "—")), font=("Segoe UI", 9, "bold"), bg=bg, fg="#0F172A", padx=8, pady=7, anchor="nw", justify="left", wraplength=180)
-            t_lbl.grid(row=r_idx, column=1, sticky="nsew", padx=(1, 0), pady=(0, 1))
-            r_lbl = tk.Label(self.pt_table_wrap, text=reason, font=("Segoe UI", 9), bg=bg, fg="#334155", padx=8, pady=7, anchor="nw", justify="left", wraplength=340)
-            r_lbl.grid(row=r_idx, column=2, sticky="nsew", padx=(1, 0), pady=(0, 1))
-            tk.Label(self.pt_table_wrap, text=added, font=("Segoe UI", 8), bg=bg, fg="#475569", padx=6, pady=7, anchor="n").grid(row=r_idx, column=3, sticky="nsew", padx=(1, 0), pady=(0, 1))
-            tk.Label(self.pt_table_wrap, text=st, font=("Segoe UI", 8, "bold"), bg=bg, fg=fg, padx=6, pady=7, anchor="n").grid(row=r_idx, column=4, sticky="nsew", padx=(1, 0), pady=(0, 1))
-            copy_cell = tk.Frame(self.pt_table_wrap, bg=bg, padx=6, pady=5)
-            copy_cell.grid(row=r_idx, column=5, sticky="nsew", padx=(1, 0), pady=(0, 1))
-            self._btn(copy_cell, "📋 Copy", "#0D9488", lambda task=t: self.copy_pending_task_prompt(task), px=6, py=2, font_sz=8).pack(anchor="n")
+            item = tk.Frame(self.pt_table_wrap, bg=bg, padx=12, pady=10, highlightbackground=brd, highlightthickness=1)
+            item.pack(fill="x", pady=(0 if r_idx == 1 else 6, 0))
+
+            # Top row: #ID + Status Pill + Added On + Copy button
+            hdr = tk.Frame(item, bg=bg)
+            hdr.pack(fill="x", pady=(0, 6))
+            tk.Label(hdr, text=f"#{t.get('id', r_idx)}", font=("Segoe UI", 9, "bold"), bg=pill_bg, fg=fg, padx=7, pady=2).pack(side="left", padx=(0, 6))
+            tk.Label(hdr, text=st, font=("Segoe UI", 8, "bold"), bg=pill_bg, fg=fg, padx=7, pady=2).pack(side="left", padx=(0, 8))
+            tk.Label(hdr, text=f"Added: {added}", font=("Segoe UI", 8), bg=bg, fg="#475569").pack(side="left")
+            self._btn(hdr, "📋 Copy", "#0D9488", lambda task=t: self.copy_pending_task_prompt(task), px=8, py=2, font_sz=8).pack(side="right")
+
+            # Full-width Title (zero truncation!)
+            t_lbl = tk.Label(item, text=title, font=("Segoe UI", 10, "bold"), bg=bg, fg="#0F172A", anchor="w", justify="left", wraplength=540)
+            t_lbl.pack(fill="x", anchor="w", pady=(0, 4))
+
+            # Full-width Reason (100% visible at any window size!)
+            tk.Label(item, text="REASON", font=("Segoe UI", 7, "bold"), bg=bg, fg="#64748B", anchor="w").pack(anchor="w")
+            r_lbl = tk.Label(item, text=reason, font=("Segoe UI", 9), bg=bg, fg="#1E293B", anchor="w", justify="left", wraplength=540)
+            r_lbl.pack(fill="x", anchor="w", pady=(1, 0))
             self._pt_wrap_labels.extend([t_lbl, r_lbl])
-        self._update_pt_wrap(max(620, self.pt_table_wrap.winfo_width() + 48))
+
+        self._update_pt_wrap(max(520, self.pt_table_wrap.winfo_width() + 24))
 
     def _render_task_tables(self) -> None:
         self._render_pending_tasks_card()

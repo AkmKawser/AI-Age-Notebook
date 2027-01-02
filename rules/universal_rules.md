@@ -2338,12 +2338,12 @@ _Dedicated standard for all animated Google Slides presentations across every su
 - **Directive (Mandatory — User Mandate, Universal Across ALL Google Sheets):** In every Google Sheet across **`1. Coding`**, **`2. Development`**, **`3. Artificial Intelligence`**, and any future project, **NO row border line may ever cut through, clip, or touch wrapped text.** Every row MUST have clean vertical breathing space above/below its wrapped content (matching the clean spacing standard where text sits comfortably inside its cell with visible margin above the bottom border).
 - **Never Hardcode a Single Flat Height Across Wrapped Rows:**
   - Setting a fixed `28px` or `36px` row height across rows with varying text lengths causes 2-line and 3-line wrapped cells to clip at the bottom border.
-- **Required Row-Height Formula (Updated 2027-01-02 — Compact Child Rows, Tall Bold Section Banners):**
-  - Never let verbose far-right Source Switcher notes (`What Was Used`) stretch an entire outline row into a tall empty block — set `wrapStrategy = CLIP` on the far-right switcher columns (`O:V` / `M:T`) and compute heights strictly from the primary visible columns (`A–C`):
-    - **Row 1 Header:** `54px` (3-layer sheet) / `34px` (AI sheet) · `verticalAlignment = MIDDLE`
-    - **Layer-1 Purple/Magenta Root Banner (`15pt Bold` — ALWAYS TALL & PROMINENT, exempt from compact rule):** `max(56, lines * 26 + 24)` px · `verticalAlignment = MIDDLE`
-    - **Layer-2 Green Sub-Section Banner (`12pt Bold` — ALWAYS TALL & PROMINENT, exempt from compact rule):** `max(42, lines * 22 + 20)` px · `verticalAlignment = MIDDLE` *(dark-navy `▸` banners: `28px–34px`)*
-    - **Layer-3 Child Data / Leaf Rows (`9pt` — COMPACT):** **`24px`** (1 line) / **`36px`** (2 lines) / **`48px`** (3 lines) · `verticalAlignment = TOP` · `wrapStrategy = WRAP` · `hyperlinkDisplayType = LINKED`
+- **The One Mandatory Symmetric Row-Spacing Rule (Updated 2027-01-02 — Universal Across ALL Google Sheets):**
+  - Every cell has a font size (`font_pt`) and wrapped line count (`lines` — 1 line, 2 lines, etc., measured strictly across primary columns `A–C`; far-right verbose switcher columns `O:V` / `M:T` stay `CLIP` so they never bloat row height).
+  - Every row **MUST** use **`verticalAlignment = MIDDLE`** so there is **equal breathing space above the text and equal breathing space below the text** (`top_pad == bottom_pad`):
+    - Formula: `row_height_px = ceil(lines * font_pt * 1.45) + 2 * pad_px`
+    - **Data / Child Rows (`9pt–10pt`):** `pad_px = 6px` top + `6px` bottom (`+12px` total) → e.g. `9pt`: `25px` (1 line), `38px` (2 lines), `51px` (3 lines) · `wrapStrategy = WRAP` · `verticalAlignment = MIDDLE` · `hyperlinkDisplayType = LINKED`
+    - **Section Banners (`12pt–18pt Bold` — Purple/Magenta, Green, Navy `▸`, Header):** `pad_px = 10px` top + `10px` bottom (`+20px` total) → e.g. `12pt`: `38px` (1 line), `55px` (2 lines); `15pt`: `42px` (1 line), `64px` (2 lines) · `verticalAlignment = MIDDLE`
 - **Enforcement:** Whenever creating, rebuilding, or bulk-editing any Google Sheet tab, agents MUST compute per-row non-clipping heights and batch-apply `updateDimensionProperties` (`pixelSize`) before reporting completion.
 
 
