@@ -713,15 +713,18 @@
         "0.1",
         "0.2"
       ],
-      "used_in_notes": [],
-      "missing_from_notes": [
+      "used_in_notes": [
         "0.1",
         "0.2"
       ],
-      "note_sync_status": "⚠ Missing: 0.1, 0.2",
-      "html_used_in_notes": [],
+      "missing_from_notes": [],
+      "note_sync_status": "✓ Synced (0.1, 0.2)",
+      "html_used_in_notes": [
+        "0.1",
+        "0.2"
+      ],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Pending Note",
+      "html_sync_status": "✓ Synced (0.1, 0.2)",
       "subject": "Artificial Intelligence",
       "subsection": "Agentic AI / Evals"
     },
@@ -749,12 +752,11 @@
       "missing_from_notes": [],
       "note_sync_status": "✓ Synced (0.1, 0.2)",
       "html_used_in_notes": [
-        "0.1"
-      ],
-      "html_missing_from_notes": [
+        "0.1",
         "0.2"
       ],
-      "html_sync_status": "⚠ Missing HTML: 0.2",
+      "html_missing_from_notes": [],
+      "html_sync_status": "✓ Synced (0.1, 0.2)",
       "subject": "Artificial Intelligence",
       "subsection": "Agentic AI"
     },
@@ -980,15 +982,18 @@
         "0.1",
         "0.2"
       ],
-      "used_in_notes": [],
-      "missing_from_notes": [
+      "used_in_notes": [
         "0.1",
         "0.2"
       ],
-      "note_sync_status": "⚠ Missing: 0.1, 0.2",
-      "html_used_in_notes": [],
+      "missing_from_notes": [],
+      "note_sync_status": "✓ Synced (0.1, 0.2)",
+      "html_used_in_notes": [
+        "0.1",
+        "0.2"
+      ],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Pending Note",
+      "html_sync_status": "✓ Synced (0.1, 0.2)",
       "subject": "Artificial Intelligence",
       "subsection": "Agentic AI / MCP"
     },
@@ -1015,12 +1020,12 @@
       ],
       "missing_from_notes": [],
       "note_sync_status": "✓ Synced (0.1, 0.2)",
-      "html_used_in_notes": [],
-      "html_missing_from_notes": [
+      "html_used_in_notes": [
         "0.1",
         "0.2"
       ],
-      "html_sync_status": "⚠ Missing HTML: 0.1, 0.2",
+      "html_missing_from_notes": [],
+      "html_sync_status": "✓ Synced (0.1, 0.2)",
       "subject": "Artificial Intelligence",
       "subsection": "Agentic AI"
     },
@@ -3061,7 +3066,7 @@
       "modifiedTime": "2024-01-26T12:55:13.253Z"
     }
   },
-  "coverage_updated_at": "2027-01-02 12:10:31 PM",
+  "coverage_updated_at": "2027-01-02 12:16:31 PM",
   "written_notes_by_category": {
     "Agentic AI": [
       "0.1",
