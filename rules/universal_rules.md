@@ -2388,7 +2388,7 @@ _Dedicated standard for all animated Google Slides presentations across every su
 
 ### Rule 179: Keep Column `A` Blank on Child Topic Rows (Mandatory, All Master Sheets, added 2027-01-02)
 
-- **Directive (No Repeated Section Names in Column `A`):** On every Master Sheet outline tab (`Development Index → Outline` and all future 3-layer outlines), **Column `A` on child topic rows underneath a section/sub-section banner MUST ALWAYS stay completely blank** unless the user explicitly writes something there.
+- **Directive (No Repeated Section Names in Column `A` — Universal Across ALL Sheets):** On **every** Master Sheet outline tab (`Development Index → Outline`, `Artificial Intelligence Index 2027 → 1. Outline`, `Coding`, and all future sheets), **Column `A` on child topic rows underneath a section/sub-section banner MUST ALWAYS stay completely blank** unless the user explicitly writes something there.
 - **Why:** The parent Magenta/Green section banner above already names the section; repeating that name in Column `A` on every child row adds visual clutter.
 - **Enforcement:** Whenever inserting or adding new child topic rows under a section banner, leave Column `A` empty (`""`) and put the topic title/link in Column `B` (`Sub-Sub-Topic`).
 
