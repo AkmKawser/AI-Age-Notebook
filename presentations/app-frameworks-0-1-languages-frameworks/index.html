@@ -167,8 +167,9 @@
 
   /* Slide 1 — Hero */
   .hero-grid {
-    display: grid; grid-template-columns: 1.28fr 1fr; gap: 18px; flex: 1; min-height: 0; align-items: stretch;
+    display: grid; grid-template-columns: 1.28fr 1fr; gap: 16px; flex: 1; min-height: 0; align-items: stretch;
   }
+  .slide.hero-slide { gap: 12px; }
   .hero-left {
     display: flex; flex-direction: column; justify-content: space-between;
     background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
@@ -352,13 +353,13 @@
   .matrix-wrap {
     flex: 1; min-height: 0; border: 1.2px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff;
   }
-  table.fw-tbl { width: 100%; border-collapse: collapse; font-size: 10.3px; }
+  table.fw-tbl { width: 100%; border-collapse: collapse; font-size: 9.4px; }
   table.fw-tbl thead th {
-    background: #0f172a; color: #f8fafc; text-align: left; padding: 6.5px 9px;
-    font-size: 9.6px; font-weight: 800; letter-spacing: 0.35px; text-transform: uppercase; white-space: nowrap;
+    background: #0f172a; color: #f8fafc; text-align: left; padding: 5px 8px;
+    font-size: 8.9px; font-weight: 800; letter-spacing: 0.3px; text-transform: uppercase; white-space: nowrap;
   }
   table.fw-tbl tbody td {
-    padding: 5.5px 9px; border-bottom: 1px solid #eef2f6; vertical-align: middle; line-height: 1.26; color: #334155;
+    padding: 3.6px 8px; border-bottom: 1px solid #eef2f6; vertical-align: middle; line-height: 1.2; color: #334155;
   }
   table.fw-tbl tbody tr.wp-row { background: #f5f3ff; }
   table.fw-tbl tbody tr.wp-row td:first-child { border-left: 4px solid var(--purple); }
@@ -527,33 +528,33 @@
   .p-stat span { font-size: 9.8px; color: var(--muted); }
 
   .prov-grid {
-    flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; align-content: start;
+    flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; gap: 7px;
     overflow: hidden;
   }
   .src-card {
-    background: #fff; border: 1.2px solid var(--line); border-radius: 9px; padding: 9px 11px;
-    display: flex; flex-direction: column; gap: 3px;
+    background: #fff; border: 1.2px solid var(--line); border-radius: 8px; padding: 6.5px 8.5px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 2px; min-height: 0;
   }
   .src-card.book { background: #fefce8; border-color: #fde047; border-left: 4px solid #ca8a04; }
   .src-card.doc { background: #f0f9ff; border-color: #bae6fd; border-left: 4px solid #0284c7; }
-  .src-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
-  .src-card h5 { font-size: 11.2px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+  .src-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 5px; }
+  .src-card h5 { font-size: 10.1px; font-weight: 800; color: var(--ink); line-height: 1.16; }
   .src-badge {
-    font-size: 8.6px; font-weight: 800; padding: 2px 5px; border-radius: 4px; white-space: nowrap; flex-shrink: 0;
+    font-size: 7.9px; font-weight: 800; padding: 1.5px 4.5px; border-radius: 4px; white-space: nowrap; flex-shrink: 0;
   }
   .sb-mand { background: #b91c1c; color: #fff; }
   .sb-book { background: #fef08a; color: #713f12; border: 1px solid #eab308; }
   .sb-web { background: #e0f2fe; color: #0c4a6e; border: 1px solid #38bdf8; }
-  .src-meta { font-size: 9.6px; color: var(--subtle); font-weight: 600; }
-  .src-desc { font-size: 10.1px; color: #334155; line-height: 1.28; }
+  .src-meta { font-size: 8.6px; color: var(--subtle); font-weight: 600; line-height: 1.15; }
+  .src-desc { font-size: 9px; color: #334155; line-height: 1.22; }
   .src-tag-line {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 8.9px; color: #713f12; background: #fef08a; padding: 2px 5px; border-radius: 3px;
-    margin-top: 2px; width: fit-content; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: 7.8px; color: #713f12; background: #fef08a; padding: 1.5px 4px; border-radius: 3px;
+    margin-top: 1px; width: fit-content; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .src-url-line {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 8.9px; color: #0369a1; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-size: 7.9px; color: #0369a1; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .prov-foot {
     flex-shrink: 0; font-size: 10px; color: var(--muted); display: flex; justify-content: space-between; align-items: center;
@@ -581,7 +582,7 @@
   <div class="stage" id="stage">
 
     <!-- ==================== SLIDE 1: TITLE & BIG PICTURE HOOK ==================== -->
-    <section class="slide active" data-title="Title & Hook">
+    <section class="slide hero-slide active" data-title="Title & Hook">
       <div class="hero-grid">
         <div class="hero-left">
           <div>

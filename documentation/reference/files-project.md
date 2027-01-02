@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-92 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+93 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -154,6 +154,12 @@ Guides about the project.
 | `index.html` | Web page: Index | Viewable page |
 
 ## `presentations/agentic-ai-0-2-workflows/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `index.html` | Web page: Index | Viewable page |
+
+## `presentations/app-frameworks-0-1-languages-frameworks/`
 
 | File | Purpose | Use case |
 |---|---|---|
