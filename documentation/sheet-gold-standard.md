@@ -1,0 +1,89 @@
+# Google Sheet Gold Standard (Rule 178)
+
+**Canonical Reference Sheet:** `Artificial Intelligence — Master Outline & Document Directory` (`1uT0dggweXPYVQ0SkoLJtqhGOrgRGnbVx7dJYEOVa6YM`)
+
+Every new subject Master Sheet created in this repository (e.g., `Coding`, `AI`, or any future domain) **MUST** follow this exact tab structure, column layout, color palette, typography, and formatting standard.
+
+---
+
+## 1. Exact Tab Count & Visibility (4 Tabs Total: 3 Visible + 1 Hidden)
+
+> **NO `Dashboard` Tab:** Live metrics, watcher status, and pending counts live inside **Notebook Watcher Control** (`apps/watcher_gui/watcher_control_gui.py`), never inside a Google Sheet tab.
+
+| # | Tab Name | Visibility | Frozen Panes | Purpose |
+|---|---|---|---|---|
+| 1 | **`1. Outline`** | **Visible** | Row `1` + Cols `A–B` | Primary topic outline, Doc/HTML deck links, status, resources, and Teal Source Switcher (`M:T`). |
+| 2 | **`Source Links`** | **Visible** | Row `1` | Master registry of all user-provided books, courses, docs, and links (Google Drive URLs only — Rule 176). |
+| 3 | **`Standards Changelog`** | **Visible** | Rows `1–2` | Active Doc & HTML Deck standard versions and upgrade changelog. |
+| 4 | **`_NoteSourcesDB`** | **Hidden (`hidden: true`)** | Row `1` | Normalized backing table powering the clickable `Ref # ▼` Teal Source Switcher (`M:T`) and `PDF Book Library Watcher`. **Always kept hidden** so the tab bar stays clean. |
+
+---
+
+## 2. Tab 1 — `1. Outline` Exact Columns & Styling (`A:T`)
+
+### Header Row (Row 1 · Frozen)
+- **Cols `A:L` (Core Outline & Resources):** Background `#0E1729` (Dark Navy) · Font `Arial 9pt Bold` · Text `#FFFFFF` · `verticalAlignment = MIDDLE` · `wrapStrategy = WRAP`
+- **Cols `M:T` (Teal Source Switcher):** Background `#0E756E` (Teal) · Font `Arial 9pt Bold` · Text `#FFFFFF` · `verticalAlignment = MIDDLE` · `wrapStrategy = WRAP`
+
+| Col | Header | Group | Notes |
+|---|---|---|---|
+| `A` | `Sub-Topic` | Core | Frozen |
+| `B` | `Sub-Sub-Topic` | Core | Frozen · Clickable Google Doc link when written |
+| `C` | `Slides Link` | Core | Direct interactive HTML deck Drive URL (Rule 159) |
+| `D` | `Note Type` | Core | Dropdown: `Concept`, `Catalog`, `Case Study`, `Project`, `Step` (no `Overview`, Rule 137) |
+| `E` | `Status` | Core | Dropdown: `Planned`, `In Progress`, `Written` |
+| `F` | `Added On` | Core | 12-hour `AM/PM` format (`dd/mm/yyyy hh:mm AM/PM`) |
+| `G` | `Doc Sync` | Core | `Synced` / `Needs Update` / `—` |
+| `H` | `Slide Sync` | Core | `Synced` / `Needs Update` / `—` |
+| `I` | `GitHub Repos / Notes` | Resources | Curated GitHub links |
+| `J` | `Docs / Articles` | Resources | Official docs & engineering articles |
+| `K` | `Videos / Books` | Resources | Books & video links |
+| `L` | `Online Resources` | Resources | Additional external references |
+| `M` | `Ref # ▼` | Teal Switcher | Dropdown (`1..N`) selecting which source to display in `N:T` |
+| `N` | `Source Name` | Teal Switcher | Formula lookup from `_NoteSourcesDB` |
+| `O` | `Source Type` | Teal Switcher | Formula lookup from `_NoteSourcesDB` |
+| `P` | `Source URL` | Teal Switcher | Clickable `HYPERLINK` from `_NoteSourcesDB` |
+| `Q` | `Section / Chapter` | Teal Switcher | Formula lookup from `_NoteSourcesDB` |
+| `R` | `Coverage %` | Teal Switcher | Formula lookup from `_NoteSourcesDB` |
+| `S` | `What Was Used` | Teal Switcher | Formula lookup from `_NoteSourcesDB` |
+| `T` | `Course %` | Teal Switcher | Formula lookup from `_NoteSourcesDB` |
+
+### Row Styling Rules on `1. Outline`
+- **Section Banner Rows (`▸  SECTION NAME`):** Fill `#0E1729` (Dark Navy) · Font `Arial 10pt Bold` · Text `#FBD34D` (Gold) · `verticalAlignment = MIDDLE` · `wrapStrategy = CLIP`
+- **Topic / Data Rows:** Fill `#FFFFFF` (White) · Font `Arial 9pt` · `verticalAlignment = TOP` · `wrapStrategy = WRAP` · Dynamic zero-clipping row height (Rule 173).
+- **Zero Banner Bleed:** Never insert a topic row directly above a `#0E1729` banner without copying canonical data-row formatting (`PASTE_FORMAT` + `PASTE_DATA_VALIDATION`) from an existing data row (Rule 177).
+
+---
+
+## 3. Tab 2 — `Source Links` Exact Columns & Styling (`A:H`)
+
+- **Header Row (Row 1 · Frozen):** Fill `#91400D` (Warm Brown) · Font `Arial 9pt Bold` · Text `#FFFFFF` · `verticalAlignment = MIDDLE` · `wrapStrategy = WRAP`
+- **Columns:** `A` `Category / Topic` · `B` `Source Name` · `C` `Source Type` · `D` `Author / Creator` · `E` `URL / Drive Link` · `F` `Coverage / Notes` · `G` `Added On` · `H` `Status`
+- **Data Rows:** Font `Arial 10pt` (**Col `B` Bold**) · `verticalAlignment = TOP` · `wrapStrategy = WRAP` · Dynamic zero-clipping row heights (Rule 173) · Canonical Google Drive URLs only (Rule 176).
+
+---
+
+## 4. Tab 3 — `Standards Changelog` Styling
+
+- **Row 1 (Title Banner · Frozen):** Fill `#0E1729` · Font `Arial 13pt Bold` · Text `#FFFFFF` · `wrapStrategy = WRAP`
+- **Row 2 (Legend Strip · Frozen):** Fill `#E2E7F0` · Font `Arial 9pt` · Text `#334054`
+- **Sub-Section Banners:** Fill `#312E81` (Indigo) · Font `Arial 10pt Bold` · Text `#FFFFFF`
+
+---
+
+## 5. Tab 4 — `_NoteSourcesDB` (Hidden Backend Table · `A:L`)
+
+- **Visibility:** `hidden: true` (always hidden from the tab bar; never deleted while `M:T` switcher formulas exist).
+- **Header Row (Row 1 · Frozen):** Fill `#334054` (Slate) · Font `Arial 9pt Bold` · Text `#FFFFFF`
+- **Columns:** `A` `Key (Note|Ref#)` · `B` `Tab` · `C` `Note Title` · `D` `Ref #` · `E` `Source Name` · `F` `Source Type` · `G` `Source URL Label` · `H` `Raw URL` · `I` `Section / Chapter` · `J` `Coverage %` · `K` `What Was Used` · `L` `Course % (Concept)`
+- **Data Rows:** Font `Arial 10pt` · `verticalAlignment = TOP` · `wrapStrategy = WRAP` · Dynamic row heights.
+
+---
+
+## 6. Mandatory Enforcement Gate (Rule 177)
+
+After creating any new Google Sheet or inserting/appending rows to an existing one, always run:
+```powershell
+python engine/scripts/audit_sheet_formatting.py --xlsx <exported.xlsx> --sheet ai|dev
+```
+Pass `--emit-fix <path.json>` + `gsheets mutate raw-batch <SHEET_ID> -f <path.json>` until the audit reports **`0 issue(s) found`** and zero formula errors.
