@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1681 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1686 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -258,6 +258,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `test_add_source_link.py` | Tests for add_source_link.py. Run: python engine/scripts/test_add_source_link.py | Run after changing the script it tests |
 | `test_extract_source_text.py` | Tests for extract_source_text.py. Run: python engine/scripts/test_extract_source_text.py | Run after changing the script it tests |
 | `test_note_learning.py` | Tests for note_learning.py. Usage: python -X utf8 test_note_learning.py | Run after changing the script it tests |
+| `test_pipeline_engineering.py` | Unit tests for handoff schema validation, checkpoint state machine, tracing, cost tracking, and golden evals. | Run after changing the script it tests |
 | `test_search_sources.py` | Tests for search_sources.py. Run: python engine/scripts/test_search_sources.py | Run after changing the script it tests |
 | `test_watch_architecture.py` | Tests for watch_architecture.py. Run: python engine/scripts/test_watch_architecture.py | Run after changing the script it tests |
 | `test_watch_documentation.py` | Test of watch_documentation.py: file descriptions and the Drive listing. | Run after changing the script it tests |
@@ -305,6 +306,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `google_api_retry.cpython-314.pyc` | File: Google api retry.cpython 314 | Kept with this topic |
 | `hybrid_diagrams.cpython-314.pyc` | File: Hybrid diagrams.cpython 314 | Kept with this topic |
 | `note_learning.cpython-314.pyc` | File: Note learning.cpython 314 | Kept with this topic |
+| `pipeline_state.cpython-314.pyc` | File: Pipeline state.cpython 314 | Kept with this topic |
 | `prepare_doc_for_sync.cpython-314.pyc` | File: Prepare doc for sync.cpython 314 | Kept with this topic |
 | `pro_c4_diagrams.cpython-314.pyc` | File: Pro c4 diagrams.cpython 314 | Kept with this topic |
 | `refactor_rich_chapters.cpython-314.pyc` | File: Refactor rich chapters.cpython 314 | Kept with this topic |
@@ -314,6 +316,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `render_cartoon_movie.cpython-314.pyc` | File: Render cartoon movie.cpython 314 | Kept with this topic |
 | `route_books.cpython-314.pyc` | File: Route books.cpython 314 | Kept with this topic |
 | `rules_checklist.cpython-314.pyc` | File: Rules checklist.cpython 314 | Kept with this topic |
+| `run_golden_evals.cpython-314.pyc` | File: Run golden evals.cpython 314 | Kept with this topic |
 | `scaffold_engine.cpython-314.pyc` | File: Scaffold engine.cpython 314 | Kept with this topic |
 | `search_sources.cpython-314.pyc` | File: Search sources.cpython 314 | Kept with this topic |
 | `source_index.cpython-314.pyc` | File: Source index.cpython 314 | Kept with this topic |
@@ -324,9 +327,11 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `test_add_source_link.cpython-314.pyc` | File: Test add source link.cpython 314 | Kept with this topic |
 | `test_extract_source_text.cpython-314.pyc` | File: Test extract source text.cpython 314 | Kept with this topic |
 | `test_note_learning.cpython-314.pyc` | File: Test note learning.cpython 314 | Kept with this topic |
+| `test_pipeline_engineering.cpython-314.pyc` | File: Test pipeline engineering.cpython 314 | Kept with this topic |
 | `test_search_sources.cpython-314.pyc` | File: Test search sources.cpython 314 | Kept with this topic |
 | `test_watch_architecture.cpython-314.pyc` | File: Test watch architecture.cpython 314 | Kept with this topic |
 | `test_watch_documentation.cpython-314.pyc` | File: Test watch documentation.cpython 314 | Kept with this topic |
+| `validate_handoff.cpython-314.pyc` | File: Validate handoff.cpython 314 | Kept with this topic |
 | `vectorize_book_images.cpython-314.pyc` | File: Vectorize book images.cpython 314 | Kept with this topic |
 | `watch_agent_activity.cpython-314.pyc` | File: Watch agent activity.cpython 314 | Kept with this topic |
 | `watch_architecture.cpython-314.pyc` | File: Watch architecture.cpython 314 | Kept with this topic |

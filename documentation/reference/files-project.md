@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-71 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+72 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -120,6 +120,14 @@ Guides about the project.
 | `sources-and-patterns.md` | Sources & Writing Patterns Guide (Combinable Source Builder) | Project documentation |
 | `standards-sync-status.md` | Standards Sync Status (Auto-Generated · Dual Doc/Slide v3) | Project documentation |
 | `watcher-control-guide.md` | Notebook Watcher Control — Complete Documentation & Reference Guide | Project documentation |
+
+## `documentation/Industry Standard Improvements/`
+
+Guides about the project.
+
+| File | Purpose | Use case |
+|---|---|---|
+| `README.md` | Industry Standard Improvements — Before vs. After Report | Project documentation |
 
 ## `documentation/scripts/`
 
