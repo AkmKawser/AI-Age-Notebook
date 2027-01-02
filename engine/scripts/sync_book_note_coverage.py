@@ -221,11 +221,37 @@ def run_coverage(xlsx_path: str) -> dict:
                 return list(codes)
         return []
 
+    books_by_id = snap.get("books") or {}
     missing_summary: list[dict] = []
-    specialized_keywords = ("skills", "claude code", "voice", "browser automation", "rag & retrieval", "domain-driven")
+    specialized_keywords = ("skills", "claude code", "voice", "browser automation", "rag & retrieval", "domain-driven", "graphrag")
     for item in recent:
         title = item.get("title", "")
         folder = item.get("folder", "")
+        bmeta = books_by_id.get(str(item.get("id") or ""), {}) if isinstance(books_by_id, dict) else {}
+        subj = str(item.get("subject") or bmeta.get("subject") or "").strip()
+        subsec = str(item.get("subsection") or bmeta.get("subsection") or "").strip()
+        root_lbl = str(bmeta.get("root_label") or "").strip()
+        if not subj:
+            if root_lbl in ("SEO AEO", "2.FRAMEWORKS & LIBRARY") or any(k in f"{folder} {title}".lower() for k in ("seo", "django", "laravel", "flask", "spring", "react", "fluent web")):
+                subj = "Development"
+            else:
+                subj = "Artificial Intelligence"
+        if not subsec and subj == "Development":
+            subsec = "SEO & AEO" if ("seo" in f"{root_lbl} {title}".lower() or "answer engine" in title.lower()) else "Application Frameworks"
+        item["subject"] = subj
+        if subsec:
+            item["subsection"] = subsec
+
+        # Non-AI subjects (Development / Coding) must NEVER be checked against AI Notes 0.1/0.2!
+        if subj != "Artificial Intelligence":
+            item["category"] = subsec or root_lbl or subj
+            item["top_category"] = subj
+            item["related_written_notes"] = []
+            item["used_in_notes"] = []
+            item["missing_from_notes"] = []
+            item["note_sync_status"] = f"— Tracked ({subsec or subj})"
+            continue
+
         raw_cat = cat_by_title.get(_norm(title), "")
         top_cat = _top_category(raw_cat, folder)
         related = list(written_by_cat.get(top_cat, []))
