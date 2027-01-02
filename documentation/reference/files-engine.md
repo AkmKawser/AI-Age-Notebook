@@ -78,7 +78,7 @@ The shared look of diagrams.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `README.md` | Pro C4-Plus Diagram Library | Reference for diagram style |
+| `pro-c4-overview.md` | Pro C4-Plus Diagram Library | Reference for diagram style |
 
 ## `engine/diagram_style/pro_c4/badges/png/`
 

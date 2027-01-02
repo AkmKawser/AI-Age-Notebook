@@ -38,7 +38,7 @@ Project-wide files.
 |---|---|---|
 | `Multi-Agent Architecture and Rules Hub.lnk` | File: Multi Agent Architecture and Rules Hub | Kept with this topic |
 | `Notebook Watcher Control.lnk` | File: Notebook Watcher Control | Kept with this topic |
-| `README.md` | Note: README | Read for this topic |
+| `apps-guide.md` | Note: Apps guide | Read for this topic |
 | `create_shortcuts.ps1` | Regenerate Windows taskbar-pinnable .lnk shortcuts inside apps/ pointing straight to pythonw.exe (zero fragile VBS indirection). | Run in PowerShell |
 
 ## `apps/docs_gui/`
@@ -127,7 +127,7 @@ Guides about the project.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `README.md` | Industry Standard Improvements — Before vs. After Report | Project documentation |
+| `improvements-report.md` | Industry Standard Improvements — Before vs. After Report | Project documentation |
 
 ## `documentation/scripts/`
 
@@ -141,7 +141,7 @@ Guides about the project.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `README.md` | Note: README | Read for this topic |
+| `MULTI_AGENT_GUIDE.md` | Note: MULTI AGENT GUIDE | Read for this topic |
 | `config.json` | Data or settings: Config | Read by the script of the same area |
 
 ## `multi_agent/agents/`
