@@ -414,3 +414,7 @@ UnicodeEncodeError: 'charmap' codec can't encode character '\u26a0' in position 
 [2027-01-02 06:00:48 PM] [WARN] Rate limit on 'Skills' (17NhLM2fe9LMQAkbs3jEhPJutL-TQ11B-) - retry 2/3 in 16s
 [2027-01-02 06:01:05 PM] Scanning SEO AEO (1nPWx9WIW3PAhbD-isAbsguaFWTdW9fYL) [kawserrabbi3@gmail.com | Development -> SEO & AEO]...
 [2027-01-02 06:01:06 PM] Scanning 2.FRAMEWORKS & LIBRARY (1alQuaN76xoF3KRssbmgvx7xDZR60G_Ub) [kawserrabbi3@gmail.com | Development -> Application Frameworks]...
+[2027-01-02 06:01:23 PM] Scan complete: 142 PDFs tracked (prev 142, +0 new, -0 deleted) -> C:\Users\USER\Documents\.MYGITHUB\AI-Age-Notebook\engine\state\pdf_library_status.md
+[2027-01-02 06:01:23 PM] [OK] Live scan finished in 64s (142 PDFs).
+[2027-01-02 06:07:30 PM] Scan complete: 142 PDFs tracked (prev 142, +0 new, -0 deleted) -> C:\Users\USER\Documents\.MYGITHUB\AI-Age-Notebook\engine\state\pdf_library_status.md
+[2027-01-02 06:07:30 PM] [OK] Live scan finished in 65s (142 PDFs).

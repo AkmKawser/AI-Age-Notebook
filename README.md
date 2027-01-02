@@ -1,8 +1,6 @@
 # Multi-Agent-Notebook
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-
-> **Open-Source 6-Agent AI Knowledge Engine & Universal Learning System (MIT)**
+> **Open-Source 6-Agent AI Knowledge Engine & Universal Learning System**
 > A production-grade, source-grounded multi-agent notebook built for learning **any subject you want** — uniting **Claude Code + Google Antigravity** dual-agent orchestration, a **20-technique agentic architecture**, **9 live background watchers + Windows Desktop Mission Control**, **4K Pro C4-Plus vector diagrams**, **standalone interactive HTML slide decks**, and a **sheet-driven Source Combination System (`[B+C+U+W+R]`)** with zero hallucinated citations.
 
 | Subject Support | Execution Modes | Live Watchers | Tracked PDF Library | Active Rules |
@@ -14,7 +12,7 @@
 - **Zero-Hallucination Source Combination (`Rule 181`):** Choose per-topic recipes directly in Google Sheets (`User Sources + Organizer [B+C+U+R]`, `Full Hybrid`, `Strict Source-Only`, `Web + User URLs`, `Book + Reasoning`) with yellow-highlighted `[Source: ...]` provenance badges.
 - **9 Live Background Watchers + Desktop GUI (`apps/`):** Real-time Windows Mission Control (`Notebook Watcher Control`) tracking GitHub auto-push, Drive PDF book libraries, rules compliance, diagram overlap checks, Sheet ↔ Drive sync, and live multi-agent activity feeds.
 - **Standalone Interactive HTML Decks (Google Drive):** Zero-dependency, single-file interactive slide decks with live simulators, clickable architecture explorers, and full keyboard navigation (stored on Google Drive only — no local `presentations/` folder in Git).
-- **100% Open Source (MIT):** Fork it, plug in your own Google Drive / Sheets IDs, and build your own autonomous multi-agent second brain for any field of study.
+- **100% Open Source:** Fork it, plug in your own Google Drive / Sheets IDs, and build your own autonomous multi-agent second brain for any field of study.
 
 ---
 
@@ -61,7 +59,7 @@
 6. [Repository Layout & Source Ingestion](#6-repository-layout--source-ingestion)
 7. [Rules & Compliance Gate](#7-rules--compliance-gate)
 8. [Scripts, Multi-Agent Sync & Setup](#8-scripts-multi-agent-sync--setup)
-9. [Archive, License & Deep-Dive Docs](#9-archive-license--deep-dive-docs)
+9. [Archive & Deep-Dive Docs](#9-archive--deep-dive-docs)
 
 ---
 
@@ -326,15 +324,9 @@ git pull --rebase --autostash origin main
 
 ---
 
-## 9. Archive, License & Deep-Dive Docs
+## 9. Archive & Deep-Dive Docs
 
 - **Archive:** [`Archived/`](Archived/) preserves earlier `topics/` folders, legacy Markdown notes, and the former [Database Management System](Archived/Database-Management-System/Database_Management_System.md) project with full Git history.
 - **Deep-Dive Documentation:**
   - [Project Architecture](architecture/architecture.md) · [Folder Structure](architecture/folderstructure.md) · [File Naming Conventions](architecture/filenaming.md)
   - [How It Works](documentation/how-it-works.md) · [Courses & Books Guide](documentation/courses-and-books.md) · [Master Index Architecture](documentation/master-index.md) · [Google Sheet Gold Standard](documentation/sheet-gold-standard.md) · [Watcher Control Guide](documentation/watcher-control-guide.md) · [Diagram Style Guide](architecture/diagram_style_guide.md)
-
-### License
-
-This project is open source and licensed under the **[MIT License](LICENSE)** (`Copyright (c) 2026-2027 AkmKawser`).
-
-Third-party books, courses, and external materials referenced by study notes remain the property of their respective owners and are excluded from this repository.
