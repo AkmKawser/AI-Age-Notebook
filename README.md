@@ -121,12 +121,12 @@ flowchart TB
 
 ## 2. Subjects & Cloud Master Outlines
 
-Each subject has its own configuration in [`engine/subjects/`](engine/subjects/) (default is System Design unless a `.note` file declares `SUBJECT: artificial-intelligence` or `SUBJECT: coding`).
+Each subject has its own configuration in [`engine/subjects/`](engine/subjects/) (default is **Development** unless a `.note` file declares `SUBJECT: artificial-intelligence` or `SUBJECT: coding`).
 
 | Subject | Status | Cloud Master Outline & Highlights |
 |---|---|---|
-| **System Design** | **Active** | [System Design — Master Outline & Document Directory](https://docs.google.com/spreadsheets/d/1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0/edit) · Outline tabs (`1. Fundamentals`, `2. HLD`, `4. Projects`), `1,864` star-sorted `GitHub Repos`, `Online Resources`, and flagship **`Science of Backend Engineering`** Interactive HTML Deck |
-| **Artificial Intelligence** | **Active** | [Artificial Intelligence Index 2027](https://docs.google.com/spreadsheets/d/1uT0dggweXPYVQ0SkoLJtqhGOrgRGnbVx7dJYEOVa6YM/edit) · `109` topics (`28` Agentic AI), **`110+` live-tracked PDFs** (Google Drive `3.AGENTIC AI/.BOOKS`), `_PDF_Extract_Cache/`, and published `0.1` & `0.2` notes + Interactive HTML Decks |
+| **Development** | **Active** | [Developing Index 2027](https://docs.google.com/spreadsheets/d/1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0/edit) · 3-tab Gold Standard (`Outline`, `Source Links`, hidden `_NoteSourcesDB`, **Rule 178**), `Source Mode` at Col `C` (**Rule 181**), locked 5 `Note Type` categories (**Rule 182**), and flagship **`Science of Backend Engineering`** Interactive HTML Deck |
+| **Artificial Intelligence** | **Active** | [Artificial Intelligence Index 2027](https://docs.google.com/spreadsheets/d/1uT0dggweXPYVQ0SkoLJtqhGOrgRGnbVx7dJYEOVa6YM/edit) · 3-tab Gold Standard (`Outline`, `Source Links`, hidden `_NoteSourcesDB`, **Rule 178**), `110+` live-tracked PDFs (Google Drive `3.AGENTIC AI/.BOOKS`), `_PDF_Extract_Cache/`, and published `0.1` & `0.2` notes + Interactive HTML Decks |
 | **Coding** | **Configured** | Settings file ready in [`engine/subjects/coding.json`](engine/subjects/coding.json) |
 
 ### 3-Part Source Tracking Architecture (Every Master Sheet)
@@ -156,7 +156,7 @@ Every Master Sheet edit is validated through `gdrive readonly export` + [`engine
 
 ### Finalized Gold Standards
 
-- **Study Notes ([`documentation/note-gold-standard.md`](documentation/note-gold-standard.md)):** **Cognitive 8-Block Universal Note Architecture** (**Rule 169**, `8.5" × 11.0"` Portrait, **Rule 158**), 3-domain plug-ins (`Development / System Design`, `Coding`, `Artificial Intelligence`), Diagram-First layout with 4K Pro C4-Plus diagrams, Blue `#1D4ED8` inline definitions, newline Bold Indigo `#302E82` ordering markers, yellow-highlighted (`#FEF08A`) inline `[Source: ...]` provenance tags (**Rule 141**), ~95–100% concept capture (**Rule 142**), runnable Block 5 code/tests, **Active-Recall Check (3–5 Qs) + 1-Minute Cheat Sheet** in Block 7, and zero leaked internal rule jargon.
+- **Study Notes ([`documentation/note-gold-standard.md`](documentation/note-gold-standard.md)):** **Cognitive 8-Block Universal Note Architecture** (**Rule 169**, `8.5" × 11.0"` Portrait, **Rule 158**), 3-domain plug-ins (`Development`, `Coding`, `Artificial Intelligence`), Diagram-First layout with 4K Pro C4-Plus diagrams, Blue `#1D4ED8` inline definitions, newline Bold Indigo `#302E82` ordering markers, yellow-highlighted (`#FEF08A`) inline `[Source: ...]` provenance tags (**Rule 141**), ~95–100% concept capture (**Rule 142**), runnable Block 5 code/tests, **Active-Recall Check (3–5 Qs) + 1-Minute Cheat Sheet** in Block 7, and zero leaked internal rule jargon.
 - **Interactive HTML Slide Decks ([`documentation/slide-gold-standard.md`](documentation/slide-gold-standard.md)):** **Rules 159 & 166** permanently replace legacy Google Slides / `.pptx`. Every note gets ONE standalone self-contained HTML deck uploaded directly to its `Slides - <Note Name>` Google Drive folder (no local `presentations/` folder in Git; zero external CDN, zero `<img>`, pure inline animated SVG + interactive controls following the **Generic `F1–F8` Blueprint** modeled on `Science of Backend Engineering`), live browser + `getBBox()` audited at `1406×791`.
 
 ---
@@ -248,7 +248,7 @@ powershell -ExecutionPolicy Bypass -File engine\scripts\start_watchers.ps1
 
 ## 6. Repository Layout & Source Ingestion
 
-> **Single `README.md` Policy:** Strictly one `README.md` lives at the repository root; subfolder guides are named after their topic (e.g., `MULTI_AGENT_GUIDE.md`, `PRO_C4_GUIDE.md`, `SCRIPTS_CATALOG.md`).
+> **Single `README.md` Policy:** Strictly one `README.md` lives at the repository root; subfolder guides are named after their topic (e.g., `MULTI_AGENT_GUIDE.md`, `pro-c4-overview.md`, `SCRIPTS_CATALOG.md`).
 
 ```
 Multi-Agent-Notebook/
@@ -283,7 +283,7 @@ Multi-Agent-Notebook/
 |---|---|---|
 | **PDF Book Library** | Shared Google Drive folders (AI, Development & Coding) | Auto-tracked every 5 min by `watch_pdf_library.py`; ordered by Drive upload `createdTime`; main title + inside-book author verified (**Rule 162**); cached in Google Drive `_PDF_Extract_Cache/` (**Rule 165**) |
 | **Course** | Google Drive link | Stream-extracted via `extract_source_text.py` + `extract_md_visuals.py` into `~/.ai-age-notebook/sources/` |
-| **URL (Any Link)** | Any website, engineering blog, IETF RFC, GitHub repo, or Drive link | Cross-checked under 3-Tier Research Policy (**Rule 149**); skipped in `SOURCE_ONLY` mode |
+| **URL (Any Link)** | Any website, engineering blog, IETF RFC, GitHub repo, or Drive link | Cross-checked under 3-Tier Research Policy (**Rule 149**); skipped in `STRICT_SOURCE_ONLY` mode |
 | **Random File** | Dropped in [`Ingestion/Random/`](Ingestion/Random/) | Strictly untracked in `.gitignore`; **100% uploaded** to `<Category>/Random Sources/` on Google Drive (**Rule 160**) |
 
 ---
@@ -294,7 +294,7 @@ Multi-Agent-Notebook/
 |---|---|
 | [`rules/universal_rules.md`](rules/universal_rules.md) | Every subject (**Rules 1–182**) |
 | [`rules/rules-coding.md`](rules/rules-coding.md) | Coding only (`Coding-Rule 1`: Cognitive 8-Block Coding plug-in) |
-| [`rules/rules-development.md`](rules/rules-development.md) | System Design only |
+| [`rules/rules-development.md`](rules/rules-development.md) | Development only |
 | [`rules/rules-artificial_intelligence.md`](rules/rules-artificial_intelligence.md) | Artificial Intelligence only (`AI-Rule 1`: primary PDF book library · `AI-Rule 2`: Cognitive 8-Block AI plug-in) |
 
 Before saving any new rule, agents run the mandatory **HITL Rule-Scope Gate (Rule 164)** to confirm whether it belongs in Universal Rules or a specific subject file.
