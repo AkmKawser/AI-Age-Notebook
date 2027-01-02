@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ctext x='16' y='21' font-size='12' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E0.1%3C/text%3E%3C/svg%3E" />
+<title>0.1 Programming Languages &amp; Frameworks</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --stage: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --subtle: #64748b;
+    --line: #e2e8f0;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --blue-border: #93c5fd;
+    --teal: #0f766e;
+    --teal-soft: #ecfdf5;
+    --teal-border: #6ee7b7;
+    --purple: #6d28d9;
+    --purple-soft: #f5f3ff;
+    --purple-border: #c4b5fd;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --amber-border: #fcd34d;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --red-border: #fca5a5;
+    --slate-soft: #f8fafc;
+    --indigo: #302e82;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden; background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Arial, sans-serif;
+    color: var(--ink);
+  }
+
+  /* Top Bar */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; height: 42px; z-index: 40;
+    background: rgba(15, 23, 42, 0.96); border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 18px;
+    color: #e2e8f0; font-size: 12px;
+  }
+  .tb-left { display: flex; align-items: center; gap: 10px; overflow: hidden; white-space: nowrap; }
+  .tb-badge {
+    background: var(--blue); color: #fff; font-weight: 800; font-size: 10.5px;
+    padding: 3px 8px; border-radius: 5px; letter-spacing: 0.4px;
+  }
+  .tb-title { font-weight: 700; color: #f8fafc; font-size: 12.5px; }
+  .tb-recipe {
+    background: #fef08a; color: #713f12; font-weight: 800; font-size: 10px;
+    padding: 2px 8px; border-radius: 99px; letter-spacing: 0.2px;
+  }
+  .tb-right { display: flex; align-items: center; gap: 8px; }
+  .tb-hint { font-size: 10.5px; color: #94a3b8; }
+  .tb-btn {
+    background: rgba(255, 255, 255, 0.08); color: #f1f5f9; border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer;
+    transition: background 0.14s;
+  }
+  .tb-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+  /* Viewport & Fixed 16:9 Stage (1406 x 791 exact reference ratio) */
+  .viewport {
+    position: fixed; top: 42px; bottom: 52px; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: center; padding: 8px 14px;
+  }
+  .stage {
+    position: relative;
+    width: min(100%, 1406px, calc((100vh - 110px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    background: var(--stage);
+    border-radius: 12px;
+    box-shadow: 0 26px 76px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+  }
+  .slide {
+    position: absolute; inset: 0; padding: 18px 26px 14px;
+    display: flex; flex-direction: column; overflow: hidden;
+    opacity: 0; pointer-events: none; transform: translateX(18px) scale(0.99);
+    transition: opacity 0.28s var(--ease), transform 0.32s var(--ease);
+  }
+  .slide.active {
+    opacity: 1; pointer-events: auto; transform: translateX(0) scale(1); z-index: 2;
+  }
+
+  /* Slide Header */
+  .s-head {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-shrink: 0;
+  }
+  .s-kicker {
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; text-transform: uppercase; color: var(--blue);
+  }
+  .s-title {
+    font-size: clamp(19px, 1.85vw, 25px); font-weight: 800; letter-spacing: -0.4px; line-height: 1.14;
+    color: var(--ink);
+  }
+  .s-sub { font-size: 11.8px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+  .s-src {
+    background: #fef08a; border: 1px solid #facc15; color: #713f12;
+    font-size: 9.8px; font-weight: 700; padding: 3px 8px; border-radius: 5px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .s-src-ext {
+    background: #e0f2fe; border: 1px solid #7dd3fc; color: #0c4a6e;
+    font-size: 9.8px; font-weight: 700; padding: 3px 8px; border-radius: 5px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .s-rule { height: 1px; background: var(--line); margin: 8px 0 10px; flex-shrink: 0; }
+  .s-body {
+    flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow: hidden;
+  }
+
+  /* Yellow inline [Source: ...] badge (Rule 141) */
+  .src-tag {
+    background: #fef08a; color: #713f12; font-weight: 700; font-size: 0.88em;
+    padding: 1px 5px; border-radius: 3px; white-space: nowrap;
+  }
+
+  /* Bottom Pill Navigation Bar */
+  .bottombar {
+    position: fixed; bottom: 0; left: 0; right: 0; height: 52px; z-index: 40;
+    background: rgba(15, 23, 42, 0.96); border-top: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 18px; gap: 10px;
+  }
+  .nav-btn {
+    background: rgba(255, 255, 255, 0.08); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 6px 14px; border-radius: 99px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    transition: background 0.14s; white-space: nowrap;
+  }
+  .nav-btn:hover:not(:disabled) { background: var(--blue); border-color: var(--blue); }
+  .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .pills { display: flex; align-items: center; gap: 6px; overflow: hidden; }
+  .pill {
+    background: rgba(255, 255, 255, 0.07); color: #cbd5e1; border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 5px 11px; border-radius: 99px; font-size: 11px; font-weight: 600; cursor: pointer;
+    transition: all 0.15s; white-space: nowrap;
+  }
+  .pill:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+  .pill.active { background: var(--blue); border-color: #60a5fa; color: #fff; font-weight: 800; }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .slide-count { color: #94a3b8; font-size: 11.5px; font-weight: 700; min-width: 44px; text-align: right; }
+
+  /* Shared Animations */
+  .flow-line { stroke-dasharray: 7 5; animation: flowDash 1.0s linear infinite; }
+  .flow-line-rev { stroke-dasharray: 7 5; animation: flowDashRev 1.1s linear infinite; }
+  @keyframes flowDash { to { stroke-dashoffset: -24; } }
+  @keyframes flowDashRev { to { stroke-dashoffset: 24; } }
+
+  /* Pill Filters */
+  .filter-bar { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; flex-shrink: 0; }
+  .pill-btn {
+    border: 1.2px solid #cbd5e1; background: #fff; color: var(--muted);
+    padding: 4px 11px; border-radius: 99px; font-size: 10.8px; font-weight: 700; cursor: pointer;
+    transition: all 0.14s; white-space: nowrap;
+  }
+  .pill-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .pill-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .pill-btn.teal.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .pill-btn.purple.active { background: var(--purple); border-color: var(--purple); color: #fff; }
+
+  /* Slide 1 — Hero */
+  .hero-grid {
+    display: grid; grid-template-columns: 1.28fr 1fr; gap: 18px; flex: 1; min-height: 0; align-items: stretch;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff; border-radius: 14px; padding: 26px 28px; position: relative; overflow: hidden;
+  }
+  .hero-left::after {
+    content: ""; position: absolute; right: -60px; bottom: -60px; width: 260px; height: 260px;
+    border-radius: 50%; background: rgba(96, 165, 250, 0.14); pointer-events: none;
+  }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #bfdbfe; font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 99px; width: fit-content;
+  }
+  .hero-title {
+    font-size: 38px; font-weight: 900; line-height: 1.07; letter-spacing: -1px; margin-top: 14px;
+  }
+  .hero-title span { color: #93c5fd; }
+  .hero-desc {
+    font-size: 14px; color: #dbeafe; line-height: 1.48; margin-top: 12px; max-width: 96%;
+  }
+  .hero-quote {
+    margin-top: 16px; background: rgba(15, 23, 42, 0.45); border-left: 4px solid #facc15;
+    border-radius: 8px; padding: 12px 14px; position: relative; z-index: 1;
+  }
+  .hero-quote b { font-size: 15px; color: #fef08a; display: block; line-height: 1.3; }
+  .hero-quote small { display: block; font-size: 11px; color: #cbd5e1; margin-top: 4px; }
+  .hero-meta {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; position: relative; z-index: 1;
+  }
+  .meta-chip {
+    background: rgba(255, 255, 255, 0.12); color: #f8fafc; font-size: 10.5px; font-weight: 700;
+    padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  .meta-chip.gold { background: #fef08a; color: #713f12; border-color: #facc15; }
+
+  .hero-right {
+    display: flex; flex-direction: column; gap: 11px; justify-content: space-between;
+  }
+  .arch-card {
+    flex: 1; background: var(--slate-soft); border: 1.4px solid var(--line); border-radius: 12px;
+    padding: 13px 16px; display: flex; gap: 14px; align-items: center;
+  }
+  .arch-card.wp { background: #f5f3ff; border-color: #c4b5fd; border-left: 5px solid var(--purple); }
+  .arch-card.fw { background: var(--blue-soft); border-color: var(--blue-border); border-left: 5px solid var(--blue); }
+  .arch-card.lib { background: var(--teal-soft); border-color: var(--teal-border); border-left: 5px solid var(--teal); }
+  .arch-ico { width: 58px; height: 58px; flex-shrink: 0; }
+  .arch-card h3 { font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+  .arch-card .tag {
+    display: inline-block; font-size: 9.2px; font-weight: 800; text-transform: uppercase;
+    padding: 2px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle;
+  }
+  .arch-card.wp .tag { background: #ede9fe; color: var(--purple); }
+  .arch-card.fw .tag { background: #dbeafe; color: var(--blue); }
+  .arch-card.lib .tag { background: #d1fae5; color: var(--teal); }
+  .arch-card p { font-size: 11.4px; color: var(--muted); line-height: 1.38; margin-top: 4px; }
+  .arch-card .ex { font-size: 10.6px; color: var(--ink); font-weight: 700; margin-top: 4px; }
+
+  .hero-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; flex-shrink: 0;
+  }
+  .kpi-box {
+    background: #fff; border: 1.2px solid var(--line); border-radius: 9px; padding: 8px 12px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .kpi-box b { font-size: 18px; font-weight: 900; color: var(--blue); }
+  .kpi-box.wp b { color: var(--purple); }
+  .kpi-box.tl b { color: var(--teal); }
+  .kpi-box.am b { color: var(--amber); }
+  .kpi-box span { font-size: 10.5px; color: var(--muted); font-weight: 600; text-align: right; line-height: 1.2; }
+
+  /* Slide 2 — IoC + Rule 138 Ladder */
+  .ioc-top {
+    display: grid; grid-template-columns: 1.28fr 1fr; gap: 14px; flex: 1.15; min-height: 0;
+  }
+  .panel {
+    background: #f8fafc; border: 1.3px solid var(--line); border-radius: 11px; padding: 12px 14px;
+    display: flex; flex-direction: column; min-height: 0;
+  }
+  .seg-tabs { display: flex; gap: 6px; margin-bottom: 8px; flex-shrink: 0; }
+  .seg-tab {
+    flex: 1; padding: 7px 10px; border-radius: 8px; border: 1.4px solid #cbd5e1;
+    background: #fff; color: var(--muted); font-size: 11.4px; font-weight: 800; cursor: pointer;
+    transition: all 0.14s; text-align: center;
+  }
+  .seg-tab:hover { border-color: var(--blue); color: var(--ink); }
+  .seg-tab.active.lib { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
+  .seg-tab.active.fw { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+  .seg-tab.active.wp { background: var(--purple-soft); border-color: var(--purple); color: var(--purple); }
+  .svg-box {
+    flex: 1; min-height: 0; background: #fff; border: 1px solid var(--line); border-radius: 9px;
+    display: flex; align-items: center; justify-content: center; padding: 6px;
+  }
+  .svg-box svg { width: 100%; height: 100%; }
+
+  .ioc-info { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+  .info-card {
+    background: #fff; border: 1.2px solid var(--line); border-radius: 9px; padding: 10px 13px;
+  }
+  .info-card h4 { font-size: 12px; font-weight: 800; color: var(--indigo); margin-bottom: 4px; }
+  .info-card p, .info-card li { font-size: 11.2px; color: var(--muted); line-height: 1.38; }
+  .info-card ul { padding-left: 16px; display: flex; flex-direction: column; gap: 3px; }
+  .dnc-box {
+    background: var(--amber-soft); border: 1.3px solid var(--amber-border); border-left: 4px solid var(--amber);
+    border-radius: 9px; padding: 9px 12px;
+  }
+  .dnc-box h4 { font-size: 10.8px; font-weight: 800; color: var(--amber); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 3px; }
+  .dnc-box p { font-size: 10.8px; color: #78350f; line-height: 1.35; }
+
+  .ladder-wrap {
+    flex-shrink: 0; background: #fff; border: 1.3px solid var(--line); border-radius: 11px; padding: 10px 14px;
+  }
+  .ladder-head {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px;
+  }
+  .ladder-head b { font-size: 11.6px; color: var(--ink); }
+  .ladder-head span { font-size: 10px; font-weight: 700; color: var(--blue); background: var(--blue-soft); padding: 2px 8px; border-radius: 99px; }
+  .ladder-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; position: relative; }
+  .step-card {
+    border: 1.2px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; background: #f8fafc;
+    border-top: 3.5px solid var(--blue); position: relative;
+  }
+  .step-card.s2 { border-top-color: var(--teal); }
+  .step-card.s3 { border-top-color: var(--amber); }
+  .step-card.s4 { border-top-color: var(--purple); }
+  .step-card .lbl { font-size: 9.2px; font-weight: 800; text-transform: uppercase; color: var(--subtle); letter-spacing: 0.5px; }
+  .step-card b { font-size: 12.2px; display: block; color: var(--ink); margin: 1px 0 3px; }
+  .step-card .q { font-size: 10px; color: var(--blue); font-style: italic; margin-bottom: 3px; }
+  .step-card p { font-size: 10.2px; color: var(--muted); line-height: 1.28; }
+
+  /* Slide 3 — Request Lifecycle */
+  .lc-controls {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
+  }
+  .lc-left { display: flex; align-items: center; gap: 8px; }
+  .lc-toggle {
+    padding: 6px 14px; border-radius: 8px; border: 1.4px solid #cbd5e1; background: #fff;
+    color: var(--muted); font-size: 11.6px; font-weight: 800; cursor: pointer; transition: all 0.14s;
+  }
+  .lc-toggle.active.dj { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .lc-toggle.active.wp { background: var(--purple); border-color: var(--purple); color: #fff; }
+  .lc-actions { display: flex; align-items: center; gap: 6px; }
+  .act-btn {
+    padding: 5px 11px; border-radius: 7px; border: 1.2px solid #cbd5e1; background: #f8fafc;
+    color: var(--ink); font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .act-btn:hover { background: #e2e8f0; }
+  .act-btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .act-btn.primary:hover { background: #1e40af; }
+
+  .lc-stage {
+    flex: 1; min-height: 0; background: #fbfdff; border: 1.3px solid var(--line); border-radius: 12px;
+    padding: 10px 14px; display: flex; align-items: center; justify-content: center;
+  }
+  .lc-stage svg { width: 100%; height: 100%; }
+
+  .lc-bottom {
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; flex-shrink: 0;
+  }
+  .lc-detail {
+    background: var(--blue-soft); border: 1.2px solid var(--blue-border); border-left: 4px solid var(--blue);
+    border-radius: 9px; padding: 10px 14px;
+  }
+  .lc-detail.wp { background: var(--purple-soft); border-color: var(--purple-border); border-left-color: var(--purple); }
+  .lc-detail .step-num { font-size: 9.8px; font-weight: 800; text-transform: uppercase; color: var(--blue); letter-spacing: 0.5px; }
+  .lc-detail.wp .step-num { color: var(--purple); }
+  .lc-detail h4 { font-size: 13.5px; font-weight: 800; color: var(--ink); margin: 2px 0 3px; }
+  .lc-detail p { font-size: 11.3px; color: var(--muted); line-height: 1.35; }
+  .lc-note {
+    background: #fff; border: 1.2px solid var(--line); border-radius: 9px; padding: 10px 13px;
+    font-size: 10.8px; color: var(--muted); line-height: 1.36; display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  }
+  .lc-note b { color: var(--ink); }
+
+  /* Slide 4 — Matrix */
+  .matrix-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
+  }
+  .matrix-count { font-size: 10.8px; font-weight: 700; color: var(--subtle); white-space: nowrap; }
+  .matrix-wrap {
+    flex: 1; min-height: 0; border: 1.2px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff;
+  }
+  table.fw-tbl { width: 100%; border-collapse: collapse; font-size: 10.3px; }
+  table.fw-tbl thead th {
+    background: #0f172a; color: #f8fafc; text-align: left; padding: 6.5px 9px;
+    font-size: 9.6px; font-weight: 800; letter-spacing: 0.35px; text-transform: uppercase; white-space: nowrap;
+  }
+  table.fw-tbl tbody td {
+    padding: 5.5px 9px; border-bottom: 1px solid #eef2f6; vertical-align: middle; line-height: 1.26; color: #334155;
+  }
+  table.fw-tbl tbody tr.wp-row { background: #f5f3ff; }
+  table.fw-tbl tbody tr.wp-row td:first-child { border-left: 4px solid var(--purple); }
+  table.fw-tbl tbody tr:last-child td { border-bottom: none; }
+  .fw-name { font-weight: 800; color: var(--ink); white-space: nowrap; }
+  .fam-pill {
+    display: inline-block; font-size: 8.8px; font-weight: 800; padding: 2px 6px; border-radius: 99px; white-space: nowrap;
+  }
+  .f-cms { background: #ede9fe; color: #5b21b6; }
+  .f-full { background: #dbeafe; color: #1e40af; }
+  .f-micro { background: #d1fae5; color: #065f46; }
+  .f-ent { background: #fef3c7; color: #92400e; }
+  .f-meta { background: #e0f2fe; color: #075985; }
+  .f-go { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+
+  .js-clarify {
+    flex-shrink: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    background: #f8fafc; border: 1.2px solid var(--line); border-radius: 9px; padding: 7px 11px;
+  }
+  .js-chip { font-size: 10.2px; color: var(--muted); line-height: 1.26; }
+  .js-chip b { color: var(--ink); display: block; font-size: 10.6px; }
+  .js-chip .badge {
+    font-size: 8.6px; font-weight: 800; padding: 1px 5px; border-radius: 4px; margin-left: 4px;
+    text-transform: uppercase; vertical-align: middle;
+  }
+  .b-lib { background: #d1fae5; color: #065f46; }
+  .b-fw { background: #dbeafe; color: #1e40af; }
+  .b-rt { background: #fef3c7; color: #92400e; }
+  .b-meta { background: #ede9fe; color: #5b21b6; }
+
+  /* Slide 5 — Code Tabs */
+  .code-tabs { display: flex; gap: 6px; flex-wrap: nowrap; flex-shrink: 0; }
+  .c-tab {
+    padding: 6px 12px; border-radius: 8px; border: 1.3px solid #cbd5e1; background: #fff;
+    color: var(--muted); font-size: 11px; font-weight: 800; cursor: pointer; transition: all 0.14s; white-space: nowrap;
+  }
+  .c-tab:hover { border-color: var(--blue); color: var(--ink); }
+  .c-tab.active { background: #0f172a; border-color: #0f172a; color: #fef08a; }
+  .code-grid {
+    display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; flex: 1; min-height: 0;
+  }
+  .editor-card {
+    background: #0f172a; border-radius: 11px; overflow: hidden; display: flex; flex-direction: column; min-height: 0;
+    border: 1px solid #334155;
+  }
+  .editor-top {
+    background: #1e293b; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid #334155; flex-shrink: 0;
+  }
+  .editor-dots { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .dot.r { background: #ef4444; } .dot.y { background: #f59e0b; } .dot.g { background: #22c55e; }
+  .editor-file { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: #cbd5e1; margin-left: 8px; }
+  .copy-btn {
+    background: rgba(255, 255, 255, 0.1); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 3px 10px; border-radius: 6px; font-size: 10.2px; font-weight: 700; cursor: pointer;
+  }
+  .copy-btn:hover { background: var(--blue); border-color: var(--blue); }
+  pre.code-pre {
+    flex: 1; min-height: 0; padding: 14px 16px; overflow: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.7px; line-height: 1.5; color: #e2e8f0; tab-size: 2;
+  }
+  .ck { color: #93c5fd; font-weight: 700; }
+  .cs { color: #86efac; }
+  .cc { color: #94a3b8; font-style: italic; }
+  .cf { color: #fde68a; }
+  .ct { color: #c4b5fd; }
+  .cn { color: #fca5a5; }
+
+  .code-side { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  .cs-card {
+    background: #f8fafc; border: 1.2px solid var(--line); border-radius: 10px; padding: 12px 14px;
+  }
+  .cs-card.hl { background: var(--blue-soft); border-color: var(--blue-border); border-left: 4px solid var(--blue); }
+  .cs-card.warn { background: var(--amber-soft); border-color: var(--amber-border); border-left: 4px solid var(--amber); }
+  .cs-card h4 { font-size: 11.5px; font-weight: 800; color: var(--ink); margin-bottom: 5px; }
+  .cs-card p, .cs-card li { font-size: 11.1px; color: var(--muted); line-height: 1.38; }
+  .cs-card ul { padding-left: 16px; display: flex; flex-direction: column; gap: 3px; }
+  .cs-kv { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+  .kv { background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; }
+  .kv small { display: block; font-size: 9px; font-weight: 800; text-transform: uppercase; color: var(--subtle); }
+  .kv b { font-size: 11px; color: var(--ink); }
+
+  /* Slide 6 — Decision Wizard */
+  .wiz-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; flex: 1; min-height: 0; }
+  .wiz-left { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  .q-card {
+    background: #f8fafc; border: 1.2px solid var(--line); border-radius: 10px; padding: 10px 13px;
+  }
+  .q-card .q-lbl { font-size: 10.6px; font-weight: 800; color: var(--indigo); margin-bottom: 6px; display: block; }
+  .q-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .q-opt {
+    padding: 5.5px 10.5px; border-radius: 7px; border: 1.3px solid #cbd5e1; background: #fff;
+    color: var(--muted); font-size: 10.8px; font-weight: 700; cursor: pointer; transition: all 0.13s;
+  }
+  .q-opt:hover { border-color: var(--blue); color: var(--ink); }
+  .q-opt.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  .rec-card {
+    flex: 1; background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+    border: 1.6px solid var(--blue-border); border-left: 6px solid var(--blue);
+    border-radius: 11px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .rec-card.wp { background: linear-gradient(135deg, #f5f3ff 0%, #faf5ff 100%); border-color: var(--purple-border); border-left-color: var(--purple); }
+  .rec-card.tl { background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%); border-color: var(--teal-border); border-left-color: var(--teal); }
+  .rec-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .rec-badge {
+    font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
+    background: var(--blue); color: #fff; padding: 3px 8px; border-radius: 99px;
+  }
+  .rec-card.wp .rec-badge { background: var(--purple); }
+  .rec-card.tl .rec-badge { background: var(--teal); }
+  .rec-alt { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .rec-title { font-size: 23px; font-weight: 900; color: var(--ink); margin-top: 6px; letter-spacing: -0.4px; }
+  .rec-why { font-size: 11.7px; color: #334155; line-height: 1.4; margin-top: 5px; }
+  .rec-trap {
+    background: rgba(255, 255, 255, 0.8); border: 1px solid #fcd34d; border-radius: 7px;
+    padding: 7px 10px; font-size: 10.6px; color: #78350f; margin-top: 8px; line-height: 1.32;
+  }
+
+  .wiz-right { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  .spike-card {
+    background: #0f172a; color: #f8fafc; border-radius: 11px; padding: 13px 15px;
+  }
+  .spike-card h4 { font-size: 12.6px; font-weight: 800; color: #fef08a; margin-bottom: 5px; }
+  .spike-card p { font-size: 11px; color: #cbd5e1; line-height: 1.36; margin-bottom: 8px; }
+  .spike-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .sp-step {
+    background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 7px; padding: 7px 9px; font-size: 10.3px; color: #e2e8f0; line-height: 1.28;
+  }
+  .sp-step b { color: #93c5fd; display: block; margin-bottom: 1px; }
+
+  .fiveq-card {
+    flex: 1; background: #fff; border: 1.2px solid var(--line); border-radius: 11px; padding: 12px 15px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .fiveq-card h4 { font-size: 12.4px; font-weight: 800; color: var(--indigo); margin-bottom: 6px; }
+  .fiveq-list { display: flex; flex-direction: column; gap: 6px; }
+  .fq-item {
+    display: flex; align-items: flex-start; gap: 8px; font-size: 11.1px; color: #334155; line-height: 1.32;
+    background: #f8fafc; border: 1px solid var(--line); border-radius: 7px; padding: 6.5px 9px;
+  }
+  .fq-num {
+    width: 19px; height: 19px; border-radius: 50%; background: var(--blue); color: #fff;
+    font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+
+  /* Slide 7 — Provenance */
+  .prov-summary {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; flex-shrink: 0;
+  }
+  .p-stat {
+    background: #f8fafc; border: 1.2px solid var(--line); border-radius: 9px; padding: 8px 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .p-stat .p-code {
+    font-size: 11px; font-weight: 900; padding: 4px 8px; border-radius: 6px; flex-shrink: 0;
+  }
+  .p-stat .p-code.b { background: #fef08a; color: #713f12; border: 1px solid #facc15; }
+  .p-stat .p-code.w { background: #e0f2fe; color: #0c4a6e; border: 1px solid #7dd3fc; }
+  .p-stat .p-code.r { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+  .p-stat .p-code.n { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+  .p-stat b { font-size: 11.4px; color: var(--ink); display: block; line-height: 1.15; }
+  .p-stat span { font-size: 9.8px; color: var(--muted); }
+
+  .prov-grid {
+    flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; align-content: start;
+    overflow: hidden;
+  }
+  .src-card {
+    background: #fff; border: 1.2px solid var(--line); border-radius: 9px; padding: 9px 11px;
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .src-card.book { background: #fefce8; border-color: #fde047; border-left: 4px solid #ca8a04; }
+  .src-card.doc { background: #f0f9ff; border-color: #bae6fd; border-left: 4px solid #0284c7; }
+  .src-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+  .src-card h5 { font-size: 11.2px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+  .src-badge {
+    font-size: 8.6px; font-weight: 800; padding: 2px 5px; border-radius: 4px; white-space: nowrap; flex-shrink: 0;
+  }
+  .sb-mand { background: #b91c1c; color: #fff; }
+  .sb-book { background: #fef08a; color: #713f12; border: 1px solid #eab308; }
+  .sb-web { background: #e0f2fe; color: #0c4a6e; border: 1px solid #38bdf8; }
+  .src-meta { font-size: 9.6px; color: var(--subtle); font-weight: 600; }
+  .src-desc { font-size: 10.1px; color: #334155; line-height: 1.28; }
+  .src-tag-line {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 8.9px; color: #713f12; background: #fef08a; padding: 2px 5px; border-radius: 3px;
+    margin-top: 2px; width: fit-content; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .src-url-line {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 8.9px; color: #0369a1; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .prov-foot {
+    flex-shrink: 0; font-size: 10px; color: var(--muted); display: flex; justify-content: space-between; align-items: center;
+    padding-top: 4px; border-top: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="tb-left">
+    <span class="tb-badge">0.1</span>
+    <span class="tb-title">Programming Languages &amp; Frameworks — Application Frameworks</span>
+    <span class="tb-recipe">Recipe: [B+C+U+W+R] · Full Hybrid</span>
+  </div>
+  <div class="tb-right">
+    <span class="tb-hint">Keys: ← / → navigate · 1–7 jump · F fullscreen</span>
+    <button class="tb-btn" id="fsBtn" title="Toggle Fullscreen (F)">Fullscreen (F)</button>
+  </div>
+</header>
+
+<!-- STAGE -->
+<main class="viewport">
+  <div class="stage" id="stage">
+
+    <!-- ==================== SLIDE 1: TITLE & BIG PICTURE HOOK ==================== -->
+    <section class="slide active" data-title="Title & Hook">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div>
+            <div class="hero-kicker">Application Frameworks · Interactive Deck · 0.1</div>
+            <h1 class="hero-title">Programming Languages<br /><span>&amp; Frameworks</span></h1>
+            <p class="hero-desc">
+              How software stacks bundle routing, request parsing, databases, security defaults, and file layout—and why choosing between a <strong>Library</strong>, a <strong>Code-First Framework</strong>, and a <strong>CMS Platform (WordPress)</strong> shapes your hiring pool, speed, and 3-year maintenance cost.
+            </p>
+            <div class="hero-quote">
+              <b>"Iterate quickly on a slow-moving platform."</b>
+              <small>Bind core business logic to durable web standards (HTTP, SQL, HTML), not a fast-churning framework release cycle. <span class="src-tag">[Source: Fluent Web Development, Ch. 1, p. 9]</span></small>
+            </div>
+          </div>
+          <div class="hero-meta">
+            <span class="meta-chip gold">Full Hybrid [B+C+U+W+R]</span>
+            <span class="meta-chip">5 User Books [B]</span>
+            <span class="meta-chip">13 Frameworks &amp; Platforms</span>
+            <span class="meta-chip">WordPress Deep Dive</span>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <!-- Furnished House = WordPress -->
+          <div class="arch-card wp">
+            <svg class="arch-ico" viewBox="0 0 60 60" aria-hidden="true">
+              <rect x="3" y="3" width="54" height="54" rx="12" fill="#ede9fe"/>
+              <path d="M12 29 L30 14 L48 29 V46 H12 Z" fill="#7c3aed"/>
+              <path d="M9 30 L30 12 L51 30" fill="none" stroke="#4c1d95" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="25" y="33" width="10" height="13" rx="2" fill="#fef08a"/>
+              <rect x="16" y="32" width="6" height="6" rx="1" fill="#ddd6fe"/>
+              <rect x="38" y="32" width="6" height="6" rx="1" fill="#ddd6fe"/>
+            </svg>
+            <div>
+              <h3>Furnished House <span class="tag">CMS Platform</span></h3>
+              <p>Move in on Day 1: admin dashboard, editorial workflow, media library, roles, and themes/plugins already wired.</p>
+              <div class="ex">WordPress (PHP + MySQL · ~37.6% of web, late 2026)</div>
+            </div>
+          </div>
+
+          <!-- Prefab Kit = Batteries-Included Framework -->
+          <div class="arch-card fw">
+            <svg class="arch-ico" viewBox="0 0 60 60" aria-hidden="true">
+              <rect x="3" y="3" width="54" height="54" rx="12" fill="#dbeafe"/>
+              <rect x="10" y="14" width="18" height="14" rx="3" fill="#1d4ed8"/>
+              <rect x="32" y="14" width="18" height="14" rx="3" fill="#3b82f6"/>
+              <rect x="10" y="32" width="40" height="14" rx="3" fill="#1e40af"/>
+              <line x1="28" y1="21" x2="32" y2="21" stroke="#fef08a" stroke-width="3"/>
+              <line x1="19" y1="28" x2="19" y2="32" stroke="#fef08a" stroke-width="3"/>
+              <line x1="41" y1="28" x2="41" y2="32" stroke="#fef08a" stroke-width="3"/>
+            </svg>
+            <div>
+              <h3>Modular Prefab Kit <span class="tag">Framework</span></h3>
+              <p>Components <strong>plus the "glue"</strong>—routing, ORM, auth, CSRF, config, and folder layout prescribed for every team member.</p>
+              <div class="ex">Laravel · Django · Spring Boot · Rails · ASP.NET Core</div>
+            </div>
+          </div>
+
+          <!-- Empty Plot + Lumber = Micro-Framework / Libraries -->
+          <div class="arch-card lib">
+            <svg class="arch-ico" viewBox="0 0 60 60" aria-hidden="true">
+              <rect x="3" y="3" width="54" height="54" rx="12" fill="#d1fae5"/>
+              <rect x="12" y="34" width="36" height="8" rx="2" fill="#0f766e"/>
+              <rect x="12" y="23" width="24" height="8" rx="2" fill="#14b8a6" transform="rotate(-10 24 27)"/>
+              <circle cx="43" cy="21" r="6" fill="#0f766e"/>
+              <path d="M40 21 H46 M43 18 V24" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <h3>Plot + Lumber <span class="tag">Micro / Library</span></h3>
+              <p>Maximum control &amp; minimal overhead—you pick the ORM, auth, validation, and folder layout yourself.</p>
+              <div class="ex">Flask · FastAPI · Express.js · Fastify · Go net/http · React</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-strip">
+        <div class="kpi-box wp"><b>37.6%</b><span>All websites on WordPress<br/>(W3Techs, late 2026)</span></div>
+        <div class="kpi-box"><b>2 Families</b><span>Batteries-Included vs.<br/>Micro (+ CMS Platform)</span></div>
+        <div class="kpi-box tl"><b>8 Langs</b><span>Live GET /posts code tabs<br/>on Slide 5</span></div>
+        <div class="kpi-box am"><b>2-Day Spike</b><span>Build the hardest 10%<br/>before committing</span></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: INTERACTIVE IoC & 4-LAYER MAP ==================== -->
+    <section class="slide" data-title="IoC & 4-Layer Map">
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">Slide 2 · Core Mental Model &amp; Rule 138 Ladder</div>
+          <h1 class="s-title">Who Calls Whom? Library vs. Framework vs. CMS Platform</h1>
+          <p class="s-sub">Click each mode to see <strong>Inversion of Control (IoC)</strong> in action—and how Pattern → Protocol → Style → Tool stack together.</p>
+        </div>
+        <span class="s-src">[Source: Fluent Web Development, Ch. 9, p. 246]</span>
+      </div>
+      <div class="s-rule"></div>
+
+      <div class="s-body">
+        <div class="ioc-top">
+          <div class="panel">
+            <div class="seg-tabs" id="iocTabs">
+              <button class="seg-tab lib" data-mode="lib">1. Library (You Call It)</button>
+              <button class="seg-tab fw active" data-mode="fw">2. Framework (IoC)</button>
+              <button class="seg-tab wp" data-mode="wp">3. CMS Platform (WordPress)</button>
+            </div>
+            <div class="svg-box">
+              <svg id="iocSvg" viewBox="0 0 640 250"></svg>
+            </div>
+          </div>
+
+          <div class="ioc-info">
+            <div class="info-card" id="iocInfoCard">
+              <h4 id="iocInfoTitle">Framework — Inversion of Control (IoC)</h4>
+              <p id="iocInfoLead">Instead of your code calling helper functions, the framework owns the main HTTP loop and <strong>calls your route/view function</strong> when a matching URL arrives.</p>
+              <ul id="iocInfoList" style="margin-top:6px;"></ul>
+            </div>
+            <div class="dnc-box">
+              <h4>Do Not Confuse — Same-Stack Terms</h4>
+              <p>
+                <strong>Runtime</strong> (Node.js, PHP, JVM) executes code · <strong>Library</strong> (React, Lodash, Axios) solves one focused job · <strong>Framework</strong> (Django, Laravel, Angular, Spring Boot) owns the architecture · <strong>Meta-Framework</strong> (Next.js, Nuxt, SvelteKit) spans UI + server · <strong>CMS Platform</strong> (WordPress) ships a full admin + editorial app ready to use.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ladder-wrap">
+          <div class="ladder-head">
+            <b>Rule 138 — 4-Layer Zoom-In Ladder: Pattern → Protocol → Style → Tool</b>
+            <span>Always zoom from timeless idea → concrete tool</span>
+          </div>
+          <div class="ladder-grid">
+            <div class="step-card">
+              <div class="lbl">Layer 1 · Pattern</div>
+              <b>Architectural Blueprint</b>
+              <div class="q">"How is code organized?"</div>
+              <p>MVC, Layered Architecture, Inversion of Control (IoC), Dependency Injection, Event-Driven Hooks (Actions &amp; Filters).</p>
+            </div>
+            <div class="step-card s2">
+              <div class="lbl">Layer 2 · Protocol</div>
+              <b>Wire Contract</b>
+              <div class="q">"How do machines talk?"</div>
+              <p>HTTP/1.1, HTTP/2, HTTP/3, JSON payloads, SQL queries over TCP, WSGI (Python), CGI/FastCGI (PHP-FPM).</p>
+            </div>
+            <div class="step-card s3">
+              <div class="lbl">Layer 3 · Style</div>
+              <b>Ecosystem Family</b>
+              <div class="q">"How much comes built in?"</div>
+              <p>Batteries-Included vs. Micro-Framework vs. Type-Hint Async API vs. Full-Stack Meta-Framework vs. CMS Platform.</p>
+            </div>
+            <div class="step-card s4">
+              <div class="lbl">Layer 4 · Tool</div>
+              <b>Specific Stack</b>
+              <div class="q">"What do I actually install?"</div>
+              <p>WordPress, Laravel, Django, Flask, FastAPI, Spring Boot, Express.js, NestJS, Fastify, Next.js, Rails, ASP.NET Core, Go Gin.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: INTERACTIVE REQUEST LIFECYCLE ==================== -->
+    <section class="slide" data-title="Request Lifecycle">
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">Slide 3 · Inside a Live HTTP Request</div>
+          <h1 class="s-title">Request Lifecycle Explorer: Django vs. WordPress</h1>
+          <p class="s-sub">Toggle architectures and step through how an incoming browser request becomes HTML or JSON.</p>
+        </div>
+        <span class="s-src" id="lcSrcBadge">[Source: Django in Action, Cover &amp; Ch. 1, p. 8]</span>
+      </div>
+      <div class="s-rule"></div>
+
+      <div class="s-body">
+        <div class="lc-controls">
+          <div class="lc-left">
+            <button class="lc-toggle dj active" id="lcDjBtn">Django (WSGI · ORM · Template)</button>
+            <button class="lc-toggle wp" id="lcWpBtn">WordPress (index.php · Hooks · REST)</button>
+          </div>
+          <div class="lc-actions">
+            <button class="act-btn" id="lcPrevBtn">← Prev Step</button>
+            <button class="act-btn primary" id="lcPlayBtn">▶ Auto-Play</button>
+            <button class="act-btn" id="lcNextBtn">Next Step →</button>
+          </div>
+        </div>
+
+        <div class="lc-stage">
+          <svg id="lcSvg" viewBox="0 0 1120 330"></svg>
+        </div>
+
+        <div class="lc-bottom">
+          <div class="lc-detail" id="lcDetailBox">
+            <div class="step-num" id="lcStepNum">STEP 1 OF 6</div>
+            <h4 id="lcStepTitle">Browser Sends HTTP Request</h4>
+            <p id="lcStepDesc">User visits /songs/ in their browser. The web server forwards the raw HTTP request to Python's WSGI gateway.</p>
+          </div>
+          <div class="lc-note" id="lcCompareNote">
+            <b>Why This Comparison Matters:</b>
+            <span><strong>Django</strong> routes every URL explicitly to a Python view with strict, typed database models. <strong>WordPress</strong> boots Core first, fires <code>add_action</code> / <code>add_filter</code> hooks across all active plugins, and queries generic <code>wp_posts</code> + <code>wp_postmeta</code> tables.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: FULL FRAMEWORK & WORDPRESS MATRIX ==================== -->
+    <section class="slide" data-title="Framework Matrix">
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">Slide 4 · Multi-Language Comparison Matrix</div>
+          <h1 class="s-title">13 Frameworks &amp; WordPress — Side-by-Side</h1>
+          <p class="s-sub">Filter by architectural family. WordPress is highlighted because it powers ~37.6% of all websites (W3Techs, late 2026) with a fundamentally different CMS model.</p>
+        </div>
+        <span class="s-src-ext">[W] Official Docs + W3Techs (2025/2026)</span>
+      </div>
+      <div class="s-rule"></div>
+
+      <div class="s-body">
+        <div class="matrix-bar">
+          <div class="filter-bar" id="fwFilters">
+            <button class="pill-btn active" data-f="all">All (13)</button>
+            <button class="pill-btn purple" data-f="cms">CMS / Platform</button>
+            <button class="pill-btn" data-f="full">Full-Stack</button>
+            <button class="pill-btn teal" data-f="micro">Micro / API</button>
+            <button class="pill-btn" data-f="ent">Enterprise</button>
+            <button class="pill-btn" data-f="js">JS / TS</button>
+            <button class="pill-btn" data-f="conc">High-Concurrency</button>
+          </div>
+          <span class="matrix-count" id="fwCount">Showing 13 of 13</span>
+        </div>
+
+        <div class="matrix-wrap">
+          <table class="fw-tbl">
+            <thead>
+              <tr>
+                <th style="width:13%;">Platform / Framework</th>
+                <th style="width:9%;">Language</th>
+                <th style="width:11%;">Family</th>
+                <th style="width:27%;">Key Superpowers &amp; Architecture</th>
+                <th style="width:21%;">Main Trade-Off / Trap</th>
+                <th style="width:19%;">Best For</th>
+              </tr>
+            </thead>
+            <tbody id="fwBody"></tbody>
+          </table>
+        </div>
+
+        <div class="js-clarify">
+          <div class="js-chip"><b>React <span class="badge b-lib">UI Library</span></b>Builds interactive UI components only—not routing, backend, or DB.</div>
+          <div class="js-chip"><b>Angular <span class="badge b-fw">Framework</span></b>Opinionated full frontend framework: DI, router, forms, HTTP built in.</div>
+          <div class="js-chip"><b>Node.js <span class="badge b-rt">Runtime</span></b>Runs JavaScript on servers (V8 engine)—NOT a web framework itself.</div>
+          <div class="js-chip"><b>Next.js <span class="badge b-meta">Meta-Framework</span></b>Wraps React with file-based routing, SSR/SSG, and API Route Handlers.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: RUNNABLE GET /posts CODE TABS ==================== -->
+    <section class="slide" data-title="GET /posts Code">
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">Slide 5 · Same Endpoint, 8 Philosophies</div>
+          <h1 class="s-title">Runnable Side-by-Side Code: <code>GET /posts</code></h1>
+          <p class="s-sub">Click any language tab to compare how a CMS hook, batteries-included framework, micro-framework, and compiled Go router return 10 blog posts as JSON.</p>
+        </div>
+        <span class="s-src-ext">[W] Real Runnable Snippets</span>
+      </div>
+      <div class="s-rule"></div>
+
+      <div class="s-body">
+        <div class="code-tabs" id="codeTabs">
+          <button class="c-tab active" data-lang="wp">WordPress (PHP)</button>
+          <button class="c-tab" data-lang="laravel">Laravel (PHP)</button>
+          <button class="c-tab" data-lang="django">Django (Python)</button>
+          <button class="c-tab" data-lang="flask">Flask (Python)</button>
+          <button class="c-tab" data-lang="fastapi">FastAPI (Python)</button>
+          <button class="c-tab" data-lang="express">Express.js (Node)</button>
+          <button class="c-tab" data-lang="spring">Spring Boot (Java)</button>
+          <button class="c-tab" data-lang="gin">Go Gin</button>
+        </div>
+
+        <div class="code-grid">
+          <div class="editor-card">
+            <div class="editor-top">
+              <div class="editor-dots">
+                <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                <span class="editor-file" id="codeFile">wp-content/plugins/demo-api/demo-api.php</span>
+              </div>
+              <button class="copy-btn" id="copyCodeBtn">Copy Snippet</button>
+            </div>
+            <pre class="code-pre" id="codePre"></pre>
+          </div>
+
+          <div class="code-side">
+            <div class="cs-card hl">
+              <h4 id="csTitle">WordPress — Event Hook + WP REST API</h4>
+              <p id="csSummary"></p>
+              <div class="cs-kv">
+                <div class="kv"><small>Style</small><b id="csStyle">CMS Hook API</b></div>
+                <div class="kv"><small>Endpoint</small><b id="csEndpoint">/wp-json/demo/v1/posts</b></div>
+              </div>
+            </div>
+            <div class="cs-card">
+              <h4>What the Framework Handled for You</h4>
+              <ul id="csHandled"></ul>
+            </div>
+            <div class="cs-card warn">
+              <h4>Watch Out In Production</h4>
+              <p id="csWarn"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: INTERACTIVE DECISION WIZARD ==================== -->
+    <section class="slide" data-title="Decision Wizard">
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">Slide 6 · Architecture Decision Tool</div>
+          <h1 class="s-title">Which Framework Should I Pick? (Interactive Wizard)</h1>
+          <p class="s-sub">Answer 3 quick questions—then validate your winner with the <strong>2-Day Framework Spike</strong> and <strong>5 Questions Before You Commit</strong>.</p>
+        </div>
+        <span class="s-src">[Source: Fluent Web Development, Ch. 9, pp. 242–246]</span>
+      </div>
+      <div class="s-rule"></div>
+
+      <div class="s-body">
+        <div class="wiz-grid">
+          <div class="wiz-left">
+            <div class="q-card">
+              <span class="q-lbl">1. What are you primarily building?</span>
+              <div class="q-opts" id="q1">
+                <button class="q-opt active" data-v="content">Marketing / Editorial Site</button>
+                <button class="q-opt" data-v="headless">Custom UX + Editorial CMS</button>
+                <button class="q-opt" data-v="saas">Full-Stack SaaS / CRUD</button>
+                <button class="q-opt" data-v="api">Async / AI / Data API</button>
+                <button class="q-opt" data-v="ent">Enterprise / High-Concurrency</button>
+              </div>
+            </div>
+
+            <div class="q-card">
+              <span class="q-lbl">2. Team's strongest language ecosystem?</span>
+              <div class="q-opts" id="q2">
+                <button class="q-opt active" data-v="php">PHP</button>
+                <button class="q-opt" data-v="py">Python</button>
+                <button class="q-opt" data-v="js">JS / TypeScript</button>
+                <button class="q-opt" data-v="java">Java / C#</button>
+                <button class="q-opt" data-v="go">Go</button>
+              </div>
+            </div>
+
+            <div class="q-card">
+              <span class="q-lbl">3. Top priority: launch speed vs. strict control?</span>
+              <div class="q-opts" id="q3">
+                <button class="q-opt active" data-v="speed">Fastest Launch / Ready UI</button>
+                <button class="q-opt" data-v="balanced">Balanced Conventions</button>
+                <button class="q-opt" data-v="scale">Max Throughput / Control</button>
+              </div>
+            </div>
+
+            <div class="rec-card wp" id="recCard">
+              <div>
+                <div class="rec-top">
+                  <span class="rec-badge" id="recBadge">Recommended Pick</span>
+                  <span class="rec-alt" id="recAlt">Runner-up: Laravel</span>
+                </div>
+                <div class="rec-title" id="recTitle">WordPress (CMS Platform)</div>
+                <p class="rec-why" id="recWhy"></p>
+              </div>
+              <div class="rec-trap" id="recTrap"></div>
+            </div>
+          </div>
+
+          <div class="wiz-right">
+            <div class="spike-card">
+              <h4>The 2-Day Framework Spike (Don't Build "Hello World")</h4>
+              <p><em>"The first day in any unfamiliar framework is the worst. The second day is where the truth emerges."</em> <span class="src-tag">[Source: Fluent Web Dev, Ch. 9, p. 242]</span></p>
+              <div class="spike-steps">
+                <div class="sp-step"><b>1. Hardest 10%</b>Pick the trickiest auth, DB query, or integration—never the tutorial.</div>
+                <div class="sp-step"><b>2. Shortlist 2–3</b>Compare genuinely different options (e.g., WP vs. Django vs. Next.js).</div>
+                <div class="sp-step"><b>3. Hard Time-Box</b>2 days per candidate, 1 engineer—stop when the timer ends.</div>
+                <div class="sp-step"><b>4. Judge Friction</b>Where did the framework fight back? How clear were its errors?</div>
+              </div>
+            </div>
+
+            <div class="fiveq-card">
+              <h4>5 Questions to Ask Before You Commit <span class="src-tag">[Source: Fluent Web Dev, p. 244]</span></h4>
+              <div class="fiveq-list">
+                <div class="fq-item"><span class="fq-num">1</span><span><strong>What problem was this framework built to solve?</strong> Does our app fit its grain?</span></div>
+                <div class="fq-item"><span class="fq-num">2</span><span><strong>What decisions does it make for me?</strong> Do we trust those conventions?</span></div>
+                <div class="fq-item"><span class="fq-num">3</span><span><strong>Where does it fight back?</strong> Custom queries, real-time sockets, or SEO?</span></div>
+                <div class="fq-item"><span class="fq-num">4</span><span><strong>What does deployment look like after 3 years?</strong> Upgrades, hosting, lock-in?</span></div>
+                <div class="fq-item"><span class="fq-num">5</span><span><strong>What if it is less popular in 3 years?</strong> Hiring pool, forks, and exit path?</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: PROVENANCE & SOURCE MATRIX ==================== -->
+    <section class="slide" data-title="Sources & Provenance">
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">Slide 7 · Full Hybrid [B+C+U+W+R] Audit Trail</div>
+          <h1 class="s-title">Provenance &amp; Source Matrix</h1>
+          <p class="s-sub">Strict Rule 141 / 149 separation: yellow tags mark <strong>user-provided PDF books [B]</strong>; blue badges mark <strong>external official docs &amp; W3Techs [W]</strong>.</p>
+        </div>
+        <span class="s-src">5 Books [B] · 11 Official Docs [W]</span>
+      </div>
+      <div class="s-rule"></div>
+
+      <div class="s-body">
+        <div class="prov-summary">
+          <div class="p-stat"><span class="p-code b">[B]</span><div><b>5 User Books</b><span>PDFs · Yellow #FEF08A tags</span></div></div>
+          <div class="p-stat"><span class="p-code w">[W]</span><div><b>11 Official Docs</b><span>External · Sec 9 URLs</span></div></div>
+          <div class="p-stat"><span class="p-code r">[R]</span><div><b>Reasoning &amp; Analogy</b><span>House / Prefab / Lumber</span></div></div>
+          <div class="p-stat"><span class="p-code n">[C/U]</span><div><b>0 Course / URLs</b><span>No video course supplied</span></div></div>
+        </div>
+
+        <div class="matrix-bar">
+          <div class="filter-bar" id="provFilters">
+            <button class="pill-btn active" data-p="all">All Sources (16)</button>
+            <button class="pill-btn" data-p="book">User Books [B] (5)</button>
+            <button class="pill-btn teal" data-p="doc">Official Docs [W] (11)</button>
+          </div>
+          <span class="matrix-count" id="provCount">Showing 16 sources</span>
+        </div>
+
+        <div class="prov-grid" id="provGrid"></div>
+
+        <div class="prov-foot">
+          <span><strong>Zero Concept Loss (Rule 157):</strong> Preserves all 9 original table rows + all 7 JS landscape categories + deep WordPress comparison.</span>
+          <span>Deck: standalone zero-dependency HTML (Rule 159) · 1406×791 16:9</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- BOTTOM PILL NAVIGATION -->
+<nav class="bottombar" aria-label="Slide Navigation">
+  <button class="nav-btn" id="prevBtn">← Prev</button>
+  <div class="pills" id="pillNav"></div>
+  <div class="nav-right">
+    <span class="slide-count" id="slideCount">1 / 7</span>
+    <button class="nav-btn" id="nextBtn">Next →</button>
+  </div>
+</nav>
+
+<script>
+(() => {
+  /* ==================== NAVIGATION ==================== */
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const pillNav = document.getElementById("pillNav");
+  const slideCount = document.getElementById("slideCount");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  let current = 0;
+
+  slides.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.className = "pill" + (i === 0 ? " active" : "");
+    b.textContent = `${i + 1}. ${s.dataset.title}`;
+    b.addEventListener("click", () => goTo(i));
+    pillNav.appendChild(b);
+  });
+
+  function goTo(i) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, idx) => s.classList.toggle("active", idx === current));
+    Array.from(pillNav.children).forEach((p, idx) => p.classList.toggle("active", idx === current));
+    slideCount.textContent = `${current + 1} / ${slides.length}`;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === slides.length - 1;
+    if (current !== 2 && lcTimer) stopLcPlay();
+  }
+
+  prevBtn.addEventListener("click", () => goTo(current - 1));
+  nextBtn.addEventListener("click", () => goTo(current + 1));
+
+  document.getElementById("fsBtn").addEventListener("click", () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+    if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); goTo(current + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); goTo(current - 1); }
+    else if (e.key.toLowerCase() === "f") { document.getElementById("fsBtn").click(); }
+    else if (e.key >= "1" && e.key <= "7") { goTo(Number(e.key) - 1); }
+  });
+
+  /* ==================== SLIDE 2: INTERACTIVE IoC DIAGRAM ==================== */
+  const iocData = {
+    lib: {
+      title: "Library — Your Code Is in Charge",
+      lead: "You own the main loop, folder structure, and architecture. Whenever you need one focused capability, your code calls the library directly.",
+      bullets: [
+        "Examples: React (UI), Axios (HTTP), TanStack Query, Lodash, Pandas.",
+        "Low lock-in: swap one library without rewriting your whole app.",
+        "Best when senior engineers want full architectural control."
+      ],
+      svg: `
+        <defs><marker id="aTeal" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0f766e"/></marker></defs>
+        <rect x="28" y="34" width="230" height="182" rx="14" fill="#ecfdf5" stroke="#0f766e" stroke-width="2.5"/>
+        <text x="143" y="64" font-size="15" font-weight="800" fill="#065f46" text-anchor="middle">YOUR APPLICATION</text>
+        <text x="143" y="84" font-size="11" fill="#0f766e" text-anchor="middle">Owns main loop &amp; layout</text>
+        <rect x="54" y="102" width="178" height="36" rx="8" fill="#fff" stroke="#6ee7b7" stroke-width="1.5"/>
+        <text x="143" y="124" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">router.handle(req)</text>
+        <rect x="54" y="150" width="178" height="36" rx="8" fill="#fff" stroke="#6ee7b7" stroke-width="1.5"/>
+        <text x="143" y="172" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">renderUI(data)</text>
+
+        <line x1="258" y1="95" x2="386" y2="75" stroke="#0f766e" stroke-width="2.6" class="flow-line" marker-end="url(#aTeal)"/>
+        <text x="322" y="70" font-size="10.5" font-weight="800" fill="#065f46" text-anchor="middle">YOUR CODE CALLS →</text>
+        <line x1="258" y1="158" x2="386" y2="178" stroke="#0f766e" stroke-width="2.6" class="flow-line" marker-end="url(#aTeal)"/>
+
+        <rect x="394" y="38" width="218" height="68" rx="11" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+        <text x="503" y="68" font-size="13.5" font-weight="800" fill="#0f172a" text-anchor="middle">Library A (e.g. React)</text>
+        <text x="503" y="88" font-size="10.5" fill="#475569" text-anchor="middle">Focused UI rendering only</text>
+
+        <rect x="394" y="144" width="218" height="68" rx="11" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+        <text x="503" y="174" font-size="13.5" font-weight="800" fill="#0f172a" text-anchor="middle">Library B (e.g. Zod / Axios)</text>
+        <text x="503" y="194" font-size="10.5" fill="#475569" text-anchor="middle">Validation / HTTP client</text>
+      `
+    },
+    fw: {
+      title: "Framework — Inversion of Control (IoC)",
+      lead: "Don't call us, we'll call you. The framework owns the HTTP lifecycle, config, middleware, and folder conventions—calling your function when a route matches.",
+      bullets: [
+        "Examples: Laravel, Django, Spring Boot, Rails, Angular, ASP.NET Core.",
+        "Prepackaged 'glue' lets any dev understand any project on Day 1.",
+        "Trade-off: fighting the framework's grain hurts badly."
+      ],
+      svg: `
+        <defs><marker id="aBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d4ed8"/></marker></defs>
+        <rect x="26" y="22" width="588" height="206" rx="16" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.6"/>
+        <text x="320" y="50" font-size="15.5" font-weight="900" fill="#1e3a8a" text-anchor="middle">FRAMEWORK SHELL (Owns Request Loop, Config &amp; Glue)</text>
+
+        <rect x="52" y="74" width="136" height="120" rx="10" fill="#1d4ed8"/>
+        <text x="120" y="114" font-size="12.5" font-weight="800" fill="#fff" text-anchor="middle">HTTP Router</text>
+        <text x="120" y="134" font-size="10" fill="#dbeafe" text-anchor="middle">+ Middleware</text>
+        <text x="120" y="150" font-size="10" fill="#dbeafe" text-anchor="middle">+ Auth / CSRF</text>
+        <text x="120" y="166" font-size="10" fill="#dbeafe" text-anchor="middle">+ DI Container</text>
+
+        <line x1="188" y1="134" x2="246" y2="134" stroke="#1d4ed8" stroke-width="2.8" class="flow-line" marker-end="url(#aBlue)"/>
+        <text x="217" y="118" font-size="9.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">CALLS</text>
+
+        <rect x="254" y="84" width="166" height="100" rx="12" fill="#fef08a" stroke="#ca8a04" stroke-width="2.4"/>
+        <text x="337" y="118" font-size="13.5" font-weight="900" fill="#713f12" text-anchor="middle">YOUR CODE</text>
+        <text x="337" y="138" font-size="10.5" fill="#78350f" text-anchor="middle">Controller / View</text>
+        <text x="337" y="155" font-size="10.5" fill="#78350f" text-anchor="middle">Business Logic Only</text>
+
+        <line x1="420" y1="134" x2="472" y2="134" stroke="#1d4ed8" stroke-width="2.8" class="flow-line" marker-end="url(#aBlue)"/>
+
+        <rect x="480" y="74" width="110" height="120" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="535" y="116" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">ORM &amp;</text>
+        <text x="535" y="134" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">Template</text>
+        <text x="535" y="156" font-size="9.8" fill="#475569" text-anchor="middle">JSON / HTML</text>
+      `
+    },
+    wp: {
+      title: "CMS Platform (WordPress) — Ready App + Hooks",
+      lead: "WordPress boots a complete content management application first—admin dashboard, users, media, themes—then fires Action & Filter hooks where plugins customize behavior.",
+      bullets: [
+        "Never edit WordPress Core! Attach functions via add_action() / add_filter().",
+        "Non-technical editors publish immediately via Gutenberg blocks.",
+        "Trade-off: generic wp_postmeta EAV schema & plugin bloat risk."
+      ],
+      svg: `
+        <defs><marker id="aPurp" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6d28d9"/></marker></defs>
+        <rect x="24" y="18" width="592" height="214" rx="16" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2.6"/>
+        <text x="320" y="45" font-size="15" font-weight="900" fill="#4c1d95" text-anchor="middle">WORDPRESS CORE (Admin UI · Users · Media · Gutenberg · DB)</text>
+
+        <rect x="48" y="64" width="544" height="44" rx="9" fill="#6d28d9"/>
+        <text x="320" y="91" font-size="12.5" font-weight="800" fill="#fff" text-anchor="middle">Event Lifecycle Spine:  init  →  parse_request  →  wp_loaded  →  the_content</text>
+
+        <line x1="145" y1="108" x2="145" y2="140" stroke="#6d28d9" stroke-width="2.4" class="flow-line" marker-end="url(#aPurp)"/>
+        <line x1="320" y1="108" x2="320" y2="140" stroke="#6d28d9" stroke-width="2.4" class="flow-line" marker-end="url(#aPurp)"/>
+        <line x1="495" y1="108" x2="495" y2="140" stroke="#6d28d9" stroke-width="2.4" class="flow-line" marker-end="url(#aPurp)"/>
+
+        <rect x="52" y="146" width="186" height="68" rx="10" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+        <text x="145" y="172" font-size="12" font-weight="800" fill="#713f12" text-anchor="middle">Plugin: add_action()</text>
+        <text x="145" y="191" font-size="10" fill="#78350f" text-anchor="middle">Run side effects (register route)</text>
+
+        <rect x="252" y="146" width="136" height="68" rx="10" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+        <text x="320" y="172" font-size="12" font-weight="800" fill="#713f12" text-anchor="middle">add_filter()</text>
+        <text x="320" y="191" font-size="10" fill="#78350f" text-anchor="middle">Transform &amp; return</text>
+
+        <rect x="402" y="146" width="186" height="68" rx="10" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/>
+        <text x="495" y="172" font-size="12" font-weight="800" fill="#4c1d95" text-anchor="middle">Theme / REST API</text>
+        <text x="495" y="191" font-size="10" fill="#475569" text-anchor="middle">theme.json or /wp-json/wp/v2/</text>
+      `
+    }
+  };
+
+  function setIoc(mode) {
+    const d = iocData[mode];
+    document.getElementById("iocSvg").innerHTML = d.svg;
+    document.getElementById("iocInfoTitle").textContent = d.title;
+    document.getElementById("iocInfoLead").textContent = d.lead;
+    document.getElementById("iocInfoList").innerHTML = d.bullets.map(b => `<li>${b}</li>`).join("");
+    document.querySelectorAll("#iocTabs .seg-tab").forEach(btn => btn.classList.toggle("active", btn.dataset.mode === mode));
+  }
+  document.querySelectorAll("#iocTabs .seg-tab").forEach(btn => btn.addEventListener("click", () => setIoc(btn.dataset.mode)));
+  setIoc("fw");
+
+  /* ==================== SLIDE 3: REQUEST LIFECYCLE EXPLORER ==================== */
+  const lcData = {
+    dj: {
+      badge: "[Source: Django in Action, Cover & Ch. 1, p. 8]",
+      badgeClass: "s-src",
+      color: "#0f766e",
+      soft: "#ecfdf5",
+      steps: [
+        { short: "Browser", sub: "GET /songs/", title: "Browser Sends HTTP Request", desc: "A user visits /songs/. The web server receives the raw TCP/HTTP bytes and passes them to Python's WSGI gateway." },
+        { short: "WSGI", sub: "Gateway", title: "WSGI Adapter Parses Request", desc: "WSGI (Web Server Gateway Interface) turns the raw HTTP request into a Python HttpRequest object for Django." },
+        { short: "URL Router", sub: "urls.py", title: "Django URL Dispatcher", desc: "Django scans urlpatterns in urls.py top-to-bottom and matches /songs/ to the view function show_songs(request)." },
+        { short: "View", sub: "show_songs()", title: "Your View Executes Business Logic", desc: "Built-in Auth, Permissions, and CSRF middleware already ran. Your view coordinates the data lookup and response choice." },
+        { short: "ORM / DB", sub: "models.py", title: "ORM Queries Typed Tables", desc: "Django's ORM translates Python classes (Song.objects.all()) into parameterized SQL—safe against SQL injection." },
+        { short: "Template", sub: "HttpResponse", title: "Template Renders → HttpResponse", desc: "The Template Engine merges context data into reusable HTML (or JsonResponse) and returns it through WSGI to the browser." }
+      ]
+    },
+    wp: {
+      badge: "[W] WordPress Core + REST API Handbook",
+      badgeClass: "s-src-ext",
+      color: "#6d28d9",
+      soft: "#f5f3ff",
+      steps: [
+        { short: "Browser", sub: "GET /posts", title: "Browser or Headless Frontend", desc: "A visitor opens a blog URL (classic theme) OR Next.js fetches /wp-json/wp/v2/posts (Headless WordPress)." },
+        { short: "index.php", sub: "wp-load.php", title: "WordPress Core Bootstraps", desc: "Every request enters index.php, loads wp-config.php, connects MySQL, and initializes active plugins & theme." },
+        { short: "Hooks", sub: "Actions/Filters", title: "Plugin Hooks Fire Across Process", desc: "Core fires init, rest_api_init, and parse_request. Every active plugin can inspect, alter, or short-circuit the request." },
+        { short: "WP_Query", sub: "wp_postmeta", title: "Queries Generic EAV Tables", desc: "WordPress reads wp_posts and joins wp_postmeta (key-value EAV). Easy for custom fields, but heavy joins hurt scale." },
+        { short: "Output", sub: "Blocks / JSON", title: "Gutenberg HTML or REST JSON", desc: "Classic mode renders theme.json + Gutenberg block templates. Headless mode returns JSON payloads to Next.js/mobile." },
+        { short: "Response", sub: "Cache / CDN", title: "Response Cached & Sent Back", desc: "Because booting all plugins per request is costly, production WordPress relies heavily on full-page caching (CDN/Redis)." }
+      ]
+    }
+  };
+
+  let lcMode = "dj";
+  let lcStep = 0;
+  let lcTimer = null;
+
+  function renderLc() {
+    const d = lcData[lcMode];
+    const badge = document.getElementById("lcSrcBadge");
+    badge.textContent = d.badge;
+    badge.className = d.badgeClass;
+
+    const svg = document.getElementById("lcSvg");
+    const boxW = 152, gap = 28, startX = 34, y = 94, boxH = 128;
+    let out = `<defs>
+      <marker id="lcArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8 z" fill="${d.color}"/>
+      </marker>
+    </defs>`;
+
+    // Background band label
+    out += `<rect x="20" y="24" width="1080" height="278" rx="16" fill="${d.soft}" stroke="${d.color}" stroke-opacity="0.28" stroke-width="1.6"/>`;
+    out += `<text x="560" y="56" font-size="14" font-weight="800" fill="${d.color}" text-anchor="middle">${lcMode === "dj" ? "DJANGO EXPLICIT PIPELINE (Click any box to inspect)" : "WORDPRESS HOOK-DRIVEN PIPELINE (Click any box to inspect)"}</text>`;
+
+    d.steps.forEach((st, i) => {
+      const x = startX + i * (boxW + gap);
+      const isAct = i === lcStep;
+      const isDone = i < lcStep;
+      const fill = isAct ? d.color : (isDone ? "#ffffff" : "#f8fafc");
+      const stroke = isAct ? "#0f172a" : (isDone ? d.color : "#cbd5e1");
+      const tc = isAct ? "#ffffff" : "#0f172a";
+      const sc = isAct ? "#fef08a" : d.color;
+
+      out += `<g class="lc-node" data-i="${i}" style="cursor:pointer;">
+        <rect x="${x}" y="${y}" width="${boxW}" height="${boxH}" rx="12" fill="${fill}" stroke="${stroke}" stroke-width="${isAct ? 3 : 1.8}"/>
+        <circle cx="${x + 22}" cy="${y + 22}" r="11" fill="${isAct ? '#fef08a' : d.color}"/>
+        <text x="${x + 22}" y="${y + 26}" font-size="10.5" font-weight="900" fill="${isAct ? '#0f172a' : '#fff'}" text-anchor="middle">${i + 1}</text>
+        <text x="${x + boxW / 2}" y="${y + 66}" font-size="15.5" font-weight="900" fill="${tc}" text-anchor="middle">${st.short}</text>
+        <text x="${x + boxW / 2}" y="${y + 88}" font-size="11.5" font-weight="700" fill="${sc}" text-anchor="middle">${st.sub}</text>
+        ${isAct ? `<text x="${x + boxW / 2}" y="${y + 112}" font-size="9.5" font-weight="800" fill="#dbeafe" text-anchor="middle">ACTIVE</text>` : ""}
+      </g>`;
+
+      if (i < d.steps.length - 1) {
+        const x1 = x + boxW + 2, x2 = x + boxW + gap - 4;
+        out += `<line x1="${x1}" y1="${y + boxH / 2}" x2="${x2}" y2="${y + boxH / 2}" stroke="${d.color}" stroke-width="${i < lcStep ? 3 : 2}" ${i === lcStep - 1 ? 'class="flow-line"' : ''} marker-end="url(#lcArr)"/>`;
+      }
+    });
+
+    // Bottom return loop bar
+    out += `<path d="M ${startX + 5 * (boxW + gap) + boxW / 2} ${y + boxH + 6} L ${startX + 5 * (boxW + gap) + boxW / 2} 266 L ${startX + boxW / 2} 266 L ${startX + boxW / 2} ${y + boxH + 8}" fill="none" stroke="${d.color}" stroke-width="2" class="flow-line" stroke-opacity="0.7" marker-end="url(#lcArr)"/>`;
+    out += `<rect x="440" y="253" width="240" height="24" rx="99" fill="#ffffff" stroke="${d.color}" stroke-width="1.3"/>`;
+    out += `<text x="560" y="269" font-size="10.5" font-weight="800" fill="${d.color}" text-anchor="middle">${lcMode === "dj" ? "HTTP 200 HTML / JSON Response" : "HTML Theme or /wp-json/wp/v2/ JSON"}</text>`;
+
+    svg.innerHTML = out;
+    svg.querySelectorAll(".lc-node").forEach(n => n.addEventListener("click", () => {
+      stopLcPlay();
+      lcStep = Number(n.dataset.i);
+      renderLc();
+    }));
+
+    const st = d.steps[lcStep];
+    const box = document.getElementById("lcDetailBox");
+    box.className = "lc-detail" + (lcMode === "wp" ? " wp" : "");
+    document.getElementById("lcStepNum").textContent = `STEP ${lcStep + 1} OF 6 · ${lcMode === "dj" ? "DJANGO" : "WORDPRESS"}`;
+    document.getElementById("lcStepTitle").textContent = st.title;
+    document.getElementById("lcStepDesc").textContent = st.desc;
+  }
+
+  function stopLcPlay() {
+    if (lcTimer) { clearInterval(lcTimer); lcTimer = null; }
+    document.getElementById("lcPlayBtn").textContent = "▶ Auto-Play";
+  }
+
+  document.getElementById("lcDjBtn").addEventListener("click", () => {
+    stopLcPlay(); lcMode = "dj"; lcStep = 0;
+    document.getElementById("lcDjBtn").classList.add("active");
+    document.getElementById("lcWpBtn").classList.remove("active");
+    renderLc();
+  });
+  document.getElementById("lcWpBtn").addEventListener("click", () => {
+    stopLcPlay(); lcMode = "wp"; lcStep = 0;
+    document.getElementById("lcWpBtn").classList.add("active");
+    document.getElementById("lcDjBtn").classList.remove("active");
+    renderLc();
+  });
+  document.getElementById("lcPrevBtn").addEventListener("click", () => { stopLcPlay(); lcStep = (lcStep + 5) % 6; renderLc(); });
+  document.getElementById("lcNextBtn").addEventListener("click", () => { stopLcPlay(); lcStep = (lcStep + 1) % 6; renderLc(); });
+  document.getElementById("lcPlayBtn").addEventListener("click", () => {
+    if (lcTimer) { stopLcPlay(); return; }
+    document.getElementById("lcPlayBtn").textContent = "⏸ Pause";
+    lcTimer = setInterval(() => { lcStep = (lcStep + 1) % 6; renderLc(); }, 1800);
+  });
+  renderLc();
+
+  /* ==================== SLIDE 4: 13-FRAMEWORK MATRIX ==================== */
+  const frameworks = [
+    { name: "WordPress ★", lang: "PHP + MySQL", fam: "CMS Platform", fc: "f-cms", tags: ["cms"], wp: true,
+      power: "W3Techs: ~43% (2025) → ~37.6% (late 2026) of web. Actions/Filters hooks, Gutenberg blocks, WP REST API (/wp-json/wp/v2/), Headless WP.",
+      trap: "wp_postmeta EAV bottlenecks (no FKs), plugin bloat & supply-chain risk.",
+      best: "Content sites, publishing, SME/marketing, editorial teams" },
+    { name: "Laravel", lang: "PHP", fam: "Full-Stack", fc: "f-full", tags: ["full"],
+      power: "Eloquent ORM, Blade, queues, auth kits, first-party ecosystem & clean conventions.",
+      trap: "PHP runtime footprint; heavy magic if team ignores patterns.",
+      best: "Custom SaaS, B2B web apps, rapid full-stack products" },
+    { name: "Django", lang: "Python", fam: "Full-Stack", fc: "f-full", tags: ["full"],
+      power: "Batteries-included: ORM, Admin panel, Auth, CSRF, Migrations, Forms built in.",
+      trap: "Monolithic default; async ecosystem still maturing vs. FastAPI.",
+      best: "Data-rich web apps, internal tools, ML-adjacent backends" },
+    { name: "Flask", lang: "Python", fam: "Micro", fc: "f-micro", tags: ["micro"],
+      power: "Minimal core (routing + Jinja2); scales cleanly with App Factory & Blueprints.",
+      trap: "You pick ORM, auth, validation & migrations yourself.",
+      best: "Small services, custom APIs, prototypes, learning HTTP" },
+    { name: "FastAPI", lang: "Python", fam: "Micro / API", fc: "f-micro", tags: ["micro", "conc"],
+      power: "Async-first, Python type hints drive validation + automatic OpenAPI docs.",
+      trap: "No built-in admin/ORM; async DB driver discipline required.",
+      best: "AI/ML inference APIs, microservices, typed JSON APIs" },
+    { name: "Spring Boot", lang: "Java", fam: "Enterprise", fc: "f-ent", tags: ["full", "ent", "conc"],
+      power: "IoC / Dependency Injection, auto-config, Spring Data/Security/Cloud, runnable JAR.",
+      trap: "Higher memory baseline, steeper initial learning curve.",
+      best: "Banks, large orgs, mission-critical microservices" },
+    { name: "Express.js", lang: "JS / TS", fam: "Micro", fc: "f-micro", tags: ["micro", "js"],
+      power: "Classic minimal Node.js middleware pipeline; unmatched npm ecosystem.",
+      trap: "Unopinionated—inconsistent structure across teams.",
+      best: "Lightweight REST APIs, BFF layers, quick JS services" },
+    { name: "NestJS", lang: "TypeScript", fam: "Full-Stack", fc: "f-ent", tags: ["full", "ent", "js"],
+      power: "Angular-style modules, controllers, services & DI on top of Node.js.",
+      trap: "Boilerplate overhead feels heavy for tiny APIs.",
+      best: "Large TypeScript teams wanting strict structure" },
+    { name: "Fastify", lang: "JS / TS", fam: "Micro / API", fc: "f-micro", tags: ["micro", "js", "conc"],
+      power: "Plugin encapsulation, JSON-schema validation/serialization, built-in Pino logger.",
+      trap: "Smaller plugin pool than Express; schema discipline needed.",
+      best: "High-throughput Node.js JSON APIs" },
+    { name: "Next.js", lang: "JS / TS", fam: "Meta-FW", fc: "f-meta", tags: ["full", "js"],
+      power: "React full-stack: file routing, SSR/SSG, Server Components, API Route Handlers.",
+      trap: "Caching/rendering complexity; easy to couple to one host.",
+      best: "Modern web UIs, Headless WP frontends, SEO apps" },
+    { name: "Ruby on Rails", lang: "Ruby", fam: "Full-Stack", fc: "f-full", tags: ["full"],
+      power: "Convention over Configuration, MVC, Active Record, Hotwire MVP speed.",
+      trap: "Higher memory/CPU per worker (Puma multi-process).",
+      best: "Startups, CRUD SaaS, fast product iteration" },
+    { name: "ASP.NET Core", lang: "C# / .NET", fam: "Enterprise", fc: "f-ent", tags: ["full", "ent", "conc"],
+      power: "Middleware pipeline, first-class DI, Minimal APIs, gRPC, JIT/Native AOT speed.",
+      trap: "More verbose configuration & enterprise concepts.",
+      best: "High-throughput enterprise APIs, cloud backends" },
+    { name: "Go (Gin/Fiber)", lang: "Go", fam: "High-Perf", fc: "f-go", tags: ["micro", "conc"],
+      power: "Static binaries, goroutines, tiny RAM. stdlib net/http, Gin (radix), Fiber (fasthttp).",
+      trap: "Fiber isolates from net/http middleware; fewer UI batteries.",
+      best: "High-concurrency APIs, gateways, infra & CLI services" }
+  ];
+
+  function renderFw(filter) {
+    const list = filter === "all" ? frameworks : frameworks.filter(f => f.tags.includes(filter));
+    document.getElementById("fwBody").innerHTML = list.map(f => `
+      <tr class="${f.wp ? 'wp-row' : ''}">
+        <td class="fw-name">${f.name}</td>
+        <td>${f.lang}</td>
+        <td><span class="fam-pill ${f.fc}">${f.fam}</span></td>
+        <td>${f.power}</td>
+        <td>${f.trap}</td>
+        <td>${f.best}</td>
+      </tr>
+    `).join("");
+    document.getElementById("fwCount").textContent = `Showing ${list.length} of ${frameworks.length}`;
+  }
+  document.querySelectorAll("#fwFilters .pill-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#fwFilters .pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderFw(btn.dataset.f);
+    });
+  });
+  renderFw("all");
+
+  /* ==================== SLIDE 5: RUNNABLE CODE TABS ==================== */
+  const snippets = {
+    wp: {
+      file: "wp-content/plugins/demo-api/demo-api.php",
+      title: "WordPress — Hook + WP REST API Route",
+      style: "CMS Hook API",
+      endpoint: "/wp-json/demo/v1/posts",
+      summary: "Never modify Core files. You hook into rest_api_init with add_action() and register a JSON endpoint inside a plugin.",
+      handled: [
+        "Admin UI, editorial roles & media library already exist.",
+        "Automatic JSON response encoding & HTTP status handling.",
+        "WP REST auth supports Cookies, App Passwords, or OAuth."
+      ],
+      warn: "Heavy custom meta_query filters on wp_postmeta trigger slow EAV joins with no foreign keys. Cache aggressively!",
+      raw: `<?php
+// Attach to WordPress REST lifecycle hook (never edit Core!)
+add_action( 'rest_api_init', function () {
+  register_rest_route( 'demo/v1', '/posts', [
+    'methods'             => 'GET',
+    'permission_callback' => '__return_true',
+    'callback'            => function () {
+      $posts = get_posts([ 'numberposts' => 10, 'post_status' => 'publish' ]);
+      return array_map( fn($p) => [
+        'id'    => $p->ID,
+        'title' => $p->post_title,
+        'slug'  => $p->post_name,
+      ], $posts );
+    },
+  ]);
+});`,
+      html: `<span class="ck">&lt;?php</span>
+<span class="cc">// Attach to WordPress REST lifecycle hook (never edit Core!)</span>
+<span class="cf">add_action</span>( <span class="cs">'rest_api_init'</span>, <span class="ck">function</span> () {
+  <span class="cf">register_rest_route</span>( <span class="cs">'demo/v1'</span>, <span class="cs">'/posts'</span>, [
+    <span class="cs">'methods'</span>             =&gt; <span class="cs">'GET'</span>,
+    <span class="cs">'permission_callback'</span> =&gt; <span class="cs">'__return_true'</span>,
+    <span class="cs">'callback'</span>            =&gt; <span class="ck">function</span> () {
+      <span class="cn">$posts</span> = <span class="cf">get_posts</span>([ <span class="cs">'numberposts'</span> =&gt; <span class="cn">10</span>, <span class="cs">'post_status'</span> =&gt; <span class="cs">'publish'</span> ]);
+      <span class="ck">return</span> <span class="cf">array_map</span>( <span class="ck">fn</span>(<span class="cn">$p</span>) =&gt; [
+        <span class="cs">'id'</span>    =&gt; <span class="cn">$p</span>-&gt;ID,
+        <span class="cs">'title'</span> =&gt; <span class="cn">$p</span>-&gt;post_title,
+        <span class="cs">'slug'</span>  =&gt; <span class="cn">$p</span>-&gt;post_name,
+      ], <span class="cn">$posts</span> );
+    },
+  ]);
+});`
+    },
+    laravel: {
+      file: "routes/api.php",
+      title: "Laravel — Expressive Route + Eloquent ORM",
+      style: "Batteries-Included",
+      endpoint: "GET /api/posts",
+      summary: "Laravel combines clean route closures with Eloquent ORM models, config glue, and first-party tooling for auth, queues, and tests.",
+      handled: [
+        "Parameterized SQL via Eloquent ORM prevents SQL injection.",
+        "Automatic JSON serialization & API rate-limiting middleware.",
+        "Predictable directory layout shared across all Laravel apps."
+      ],
+      warn: "Watch for N+1 queries when accessing Eloquent relationships inside loops—use eager loading with('author').",
+      raw: `<?php
+use App\\Models\\Post;
+use Illuminate\\Support\\Facades\\Route;
+
+// GET /api/posts -> returns 10 newest published posts as JSON
+Route::get('/posts', function () {
+    return Post::where('published', true)
+        ->latest()
+        ->take(10)
+        ->get(['id', 'title', 'slug']);
+});`,
+      html: `<span class="ck">&lt;?php</span>
+<span class="ck">use</span> <span class="ct">App\\Models\\Post</span>;
+<span class="ck">use</span> <span class="ct">Illuminate\\Support\\Facades\\Route</span>;
+
+<span class="cc">// GET /api/posts -&gt; returns 10 newest published posts as JSON</span>
+<span class="ct">Route</span>::<span class="cf">get</span>(<span class="cs">'/posts'</span>, <span class="ck">function</span> () {
+    <span class="ck">return</span> <span class="ct">Post</span>::<span class="cf">where</span>(<span class="cs">'published'</span>, <span class="cn">true</span>)
+        -&gt;<span class="cf">latest</span>()
+        -&gt;<span class="cf">take</span>(<span class="cn">10</span>)
+        -&gt;<span class="cf">get</span>([<span class="cs">'id'</span>, <span class="cs">'title'</span>, <span class="cs">'slug'</span>]);
+});`
+    },
+    django: {
+      file: "blog/views.py",
+      title: "Django — Explicit View + ORM + JsonResponse",
+      style: "Batteries-Included",
+      endpoint: "GET /api/posts/",
+      summary: "Django maps urls.py explicitly to Python view functions backed by strongly typed models and built-in admin/auth stacks.",
+      handled: [
+        "Typed schema migrations & built-in Django Admin panel.",
+        "CSRF, XSS escaping, and session auth enabled by default.",
+        "ORM compiles .values() into parameterized SQL safely."
+      ],
+      warn: "Default sync WSGI views block on slow external I/O; use Django REST Framework or async views for heavy concurrency.",
+      raw: `from django.http import JsonResponse
+from .models import Post
+
+def list_posts(request):
+    posts = (
+        Post.objects.filter(published=True)
+        .order_by("-created_at")[:10]
+        .values("id", "title", "slug")
+    )
+    return JsonResponse(list(posts), safe=False)`,
+      html: `<span class="ck">from</span> django.http <span class="ck">import</span> <span class="ct">JsonResponse</span>
+<span class="ck">from</span> .models <span class="ck">import</span> <span class="ct">Post</span>
+
+<span class="ck">def</span> <span class="cf">list_posts</span>(request):
+    posts = (
+        <span class="ct">Post</span>.objects.<span class="cf">filter</span>(published=<span class="cn">True</span>)
+        .<span class="cf">order_by</span>(<span class="cs">"-created_at"</span>)[:<span class="cn">10</span>]
+        .<span class="cf">values</span>(<span class="cs">"id"</span>, <span class="cs">"title"</span>, <span class="cs">"slug"</span>)
+    )
+    <span class="ck">return</span> <span class="ct">JsonResponse</span>(<span class="cf">list</span>(posts), safe=<span class="cn">False</span>)`
+    },
+    flask: {
+      file: "app/routes/posts.py",
+      title: "Flask — Minimal Blueprint Route",
+      style: "Micro-Framework",
+      endpoint: "GET /api/posts",
+      summary: "Flask gives you routing + Jinja2 and lets you add only what you need—scaling larger apps via App Factory & Blueprints.",
+      handled: [
+        "Clean URL routing & decorator-based request dispatch.",
+        "Automatic JSON conversion with jsonify().",
+        "Zero forced ORM or directory structure for tiny apps."
+      ],
+      warn: "No built-in auth, migrations, or schema validation—teams must enforce consistent extensions before the codebase grows.",
+      raw: `from flask import Blueprint, jsonify
+from app.models import Post
+
+posts_bp = Blueprint("posts", __name__)
+
+@posts_bp.get("/api/posts")
+def list_posts():
+    rows = Post.query.order_by(Post.created_at.desc()).limit(10).all()
+    return jsonify([
+        {"id": p.id, "title": p.title, "slug": p.slug} for p in rows
+    ])`,
+      html: `<span class="ck">from</span> flask <span class="ck">import</span> <span class="ct">Blueprint</span>, jsonify
+<span class="ck">from</span> app.models <span class="ck">import</span> <span class="ct">Post</span>
+
+posts_bp = <span class="ct">Blueprint</span>(<span class="cs">"posts"</span>, <span class="cn">__name__</span>)
+
+<span class="cf">@posts_bp.get</span>(<span class="cs">"/api/posts"</span>)
+<span class="ck">def</span> <span class="cf">list_posts</span>():
+    rows = <span class="ct">Post</span>.query.<span class="cf">order_by</span>(<span class="ct">Post</span>.created_at.<span class="cf">desc</span>()).<span class="cf">limit</span>(<span class="cn">10</span>).<span class="cf">all</span>()
+    <span class="ck">return</span> <span class="cf">jsonify</span>([
+        {<span class="cs">"id"</span>: p.id, <span class="cs">"title"</span>: p.title, <span class="cs">"slug"</span>: p.slug} <span class="ck">for</span> p <span class="ck">in</span> rows
+    ])`
+    },
+    fastapi: {
+      file: "main.py",
+      title: "FastAPI — Type-Hinted Async API + OpenAPI",
+      style: "Modern Async API",
+      endpoint: "GET /posts",
+      summary: "Python type hints power request validation, response serialization, and interactive Swagger/OpenAPI docs automatically.",
+      handled: [
+        "Pydantic validates input/output schemas at runtime.",
+        "Live /docs OpenAPI UI generated with zero extra config.",
+        "Native async/await for concurrent I/O & AI/ML calls."
+      ],
+      warn: "Calling synchronous blocking DB/file code inside an async def route stalls the event loop—use async drivers or plain def.",
+      raw: `from fastapi import FastAPI, Depends
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class PostOut(BaseModel):
+    id: int
+    title: str
+    slug: str
+
+@app.get("/posts", response_model=list[PostOut])
+async def list_posts(db=Depends(get_db)):
+    return await db.fetch_recent_posts(limit=10)`,
+      html: `<span class="ck">from</span> fastapi <span class="ck">import</span> <span class="ct">FastAPI</span>, <span class="ct">Depends</span>
+<span class="ck">from</span> pydantic <span class="ck">import</span> <span class="ct">BaseModel</span>
+
+app = <span class="ct">FastAPI</span>()
+
+<span class="ck">class</span> <span class="ct">PostOut</span>(<span class="ct">BaseModel</span>):
+    id: <span class="ct">int</span>
+    title: <span class="ct">str</span>
+    slug: <span class="ct">str</span>
+
+<span class="cf">@app.get</span>(<span class="cs">"/posts"</span>, response_model=<span class="ct">list</span>[<span class="ct">PostOut</span>])
+<span class="ck">async def</span> <span class="cf">list_posts</span>(db=<span class="cf">Depends</span>(get_db)):
+    <span class="ck">return await</span> db.<span class="cf">fetch_recent_posts</span>(limit=<span class="cn">10</span>)`
+    },
+    express: {
+      file: "src/server.js",
+      title: "Express.js — Minimal Node.js Middleware",
+      style: "Micro-Framework",
+      endpoint: "GET /api/posts",
+      summary: "Classic unopinionated JavaScript framework: chain middleware functions and wire up whichever ORM, logger, and validator you prefer.",
+      handled: [
+        "Tiny HTTP routing & composable (req, res, next) middleware.",
+        "Massive npm package ecosystem for every integration.",
+        "Shared language (JS/TS) between browser and server."
+      ],
+      warn: "No built-in schema validation or folder rules—large teams often migrate to NestJS or Fastify for stricter contracts.",
+      raw: `import express from "express";
+const app = express();
+
+app.get("/api/posts", async (req, res, next) => {
+  try {
+    const posts = await db.post.findMany({
+      take: 10,
+      orderBy: { createdAt: "desc" },
+      select: { id: true, title: true, slug: true },
+    });
+    res.json(posts);
+  } catch (err) { next(err); }
+});`,
+      html: `<span class="ck">import</span> express <span class="ck">from</span> <span class="cs">"express"</span>;
+<span class="ck">const</span> app = <span class="cf">express</span>();
+
+app.<span class="cf">get</span>(<span class="cs">"/api/posts"</span>, <span class="ck">async</span> (req, res, next) =&gt; {
+  <span class="ck">try</span> {
+    <span class="ck">const</span> posts = <span class="ck">await</span> db.post.<span class="cf">findMany</span>({
+      take: <span class="cn">10</span>,
+      orderBy: { createdAt: <span class="cs">"desc"</span> },
+      select: { id: <span class="cn">true</span>, title: <span class="cn">true</span>, slug: <span class="cn">true</span> },
+    });
+    res.<span class="cf">json</span>(posts);
+  } <span class="ck">catch</span> (err) { <span class="cf">next</span>(err); }
+});`
+    },
+    spring: {
+      file: "PostController.java",
+      title: "Spring Boot — @RestController + Dependency Injection",
+      style: "Enterprise Java",
+      endpoint: "GET /api/posts",
+      summary: "Built on IoC/DI: Spring injects your repository, auto-configures Jackson JSON & Tomcat, and packages everything into one runnable JAR.",
+      handled: [
+        "Constructor Dependency Injection makes unit testing clean.",
+        "Spring Data derives SQL queries from method names.",
+        "Production actuators, security & cloud integrations included."
+      ],
+      warn: "Heavier JVM memory footprint & slower cold start than Go (though Virtual Threads & GraalVM AOT narrow the gap).",
+      raw: `@RestController
+@RequestMapping("/api/posts")
+public class PostController {
+    private final PostRepository repo;
+
+    public PostController(PostRepository repo) {
+        this.repo = repo; // Constructor DI
+    }
+
+    @GetMapping
+    public List<Post> listPosts() {
+        return repo.findTop10ByOrderByCreatedAtDesc();
+    }
+}`,
+      html: `<span class="cf">@RestController</span>
+<span class="cf">@RequestMapping</span>(<span class="cs">"/api/posts"</span>)
+<span class="ck">public class</span> <span class="ct">PostController</span> {
+    <span class="ck">private final</span> <span class="ct">PostRepository</span> repo;
+
+    <span class="ck">public</span> <span class="cf">PostController</span>(<span class="ct">PostRepository</span> repo) {
+        <span class="ck">this</span>.repo = repo; <span class="cc">// Constructor DI</span>
+    }
+
+    <span class="cf">@GetMapping</span>
+    <span class="ck">public</span> <span class="ct">List</span>&lt;<span class="ct">Post</span>&gt; <span class="cf">listPosts</span>() {
+        <span class="ck">return</span> repo.<span class="cf">findTop10ByOrderByCreatedAtDesc</span>();
+    }
+}`
+    },
+    gin: {
+      file: "main.go",
+      title: "Go Gin — Compiled Radix-Tree Router",
+      style: "High-Concurrency",
+      endpoint: "GET /api/posts",
+      summary: "Gin wraps standard net/http with a fast radix-tree router, route groups, and JSON binding—compiling to one tiny static binary.",
+      handled: [
+        "Lightweight goroutines handle thousands of concurrent requests.",
+        "Standard net/http compatibility (unlike fasthttp-based Fiber).",
+        "Single binary deployment with near-instant startup."
+      ],
+      warn: "Explicit error handling & fewer high-level CMS/admin batteries than Django or Laravel—great for APIs, slower for CRUD UIs.",
+      raw: `package main
+
+import (
+    "net/http"
+    "github.com/gin-gonic/gin"
+)
+
+func main() {
+    r := gin.Default()
+    r.GET("/api/posts", func(c *gin.Context) {
+        posts := fetchRecentPosts(10)
+        c.JSON(http.StatusOK, posts)
+    })
+    r.Run(":8080")
+}`,
+      html: `<span class="ck">package</span> main
+
+<span class="ck">import</span> (
+    <span class="cs">"net/http"</span>
+    <span class="cs">"github.com/gin-gonic/gin"</span>
+)
+
+<span class="ck">func</span> <span class="cf">main</span>() {
+    r := gin.<span class="cf">Default</span>()
+    r.<span class="cf">GET</span>(<span class="cs">"/api/posts"</span>, <span class="ck">func</span>(c *<span class="ct">gin.Context</span>) {
+        posts := <span class="cf">fetchRecentPosts</span>(<span class="cn">10</span>)
+        c.<span class="cf">JSON</span>(http.<span class="ct">StatusOK</span>, posts)
+    })
+    r.<span class="cf">Run</span>(<span class="cs">":8080"</span>)
+}`
+    }
+  };
+
+  let activeLang = "wp";
+  function setCode(lang) {
+    activeLang = lang;
+    const s = snippets[lang];
+    document.getElementById("codeFile").textContent = s.file;
+    document.getElementById("codePre").innerHTML = s.html;
+    document.getElementById("csTitle").textContent = s.title;
+    document.getElementById("csSummary").textContent = s.summary;
+    document.getElementById("csStyle").textContent = s.style;
+    document.getElementById("csEndpoint").textContent = s.endpoint;
+    document.getElementById("csHandled").innerHTML = s.handled.map(h => `<li>${h}</li>`).join("");
+    document.getElementById("csWarn").textContent = s.warn;
+    document.querySelectorAll("#codeTabs .c-tab").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  }
+  document.querySelectorAll("#codeTabs .c-tab").forEach(b => b.addEventListener("click", () => setCode(b.dataset.lang)));
+  document.getElementById("copyCodeBtn").addEventListener("click", () => {
+    navigator.clipboard?.writeText(snippets[activeLang].raw).catch(() => {});
+    const btn = document.getElementById("copyCodeBtn");
+    btn.textContent = "Copied!";
+    setTimeout(() => btn.textContent = "Copy Snippet", 1200);
+  });
+  setCode("wp");
+
+  /* ==================== SLIDE 6: DECISION WIZARD ==================== */
+  const state = { q1: "content", q2: "php", q3: "speed" };
+
+  function updateWizard() {
+    let pick = { title: "WordPress (CMS Platform)", badge: "CMS Winner", cls: "wp", alt: "Runner-up: Laravel",
+      why: "Non-technical editors get Gutenberg, media, roles & themes on Day 1—zero boilerplate CRUD code needed.",
+      trap: "Trap: Keep plugins lean and avoid heavy custom EAV filtering on wp_postmeta. Use caching/CDN from day one." };
+
+    if (state.q1 === "content") {
+      pick = { title: "WordPress (CMS Platform)", badge: "CMS Winner", cls: "wp", alt: state.q2 === "js" ? "Alt: Next.js + Headless WP" : "Alt: Laravel / Static Site",
+        why: "Unmatched time-to-launch for marketing sites, blogs, and publishing workflows powered by ~37.6% of the web.",
+        trap: "Trap: Third-party plugin bloat & arbitrary PHP execution enlarge attack surface—audit every plugin." };
+    } else if (state.q1 === "headless") {
+      pick = { title: "Headless WordPress + Next.js", badge: "Hybrid Winner", cls: "wp", alt: "Alt: Django + Next.js",
+        why: "Editors keep WordPress's familiar Gutenberg dashboard while users get Next.js SSR/SSG speed via /wp-json/wp/v2/.",
+        trap: "Trap: 'Worst of both worlds' risk if you inherit wp_postmeta latency, N+1 API round-trips & fragile preview glue." };
+    } else if (state.q1 === "saas") {
+      if (state.q2 === "php") pick = { title: "Laravel", badge: "Full-Stack Winner", cls: "", alt: "Alt: Django / Rails",
+        why: "Eloquent ORM, queues, auth kits & consistent conventions let PHP teams ship complex SaaS products fast.",
+        trap: "Trap: Eager-load relationships to prevent N+1 query bottlenecks as data grows." };
+      else if (state.q2 === "py") pick = { title: "Django", badge: "Full-Stack Winner", cls: "tl", alt: "Alt: FastAPI + React",
+        why: "Built-in Admin, Auth, ORM & CSRF mean you skip wiring boilerplate and ship secure relational SaaS fast.",
+        trap: "Trap: Don't fight Django's conventions—for pure async APIs or custom UIs, pair with DRF/FastAPI." };
+      else if (state.q2 === "js") pick = { title: "Next.js (or NestJS API)", badge: "JS/TS Winner", cls: "", alt: "Alt: Rails / Laravel",
+        why: "Unified TypeScript across UI + Route Handlers accelerates product velocity for JS-native teams.",
+        trap: "Trap: Understand server/client component boundaries & caching rules before scaling." };
+      else pick = { title: "Spring Boot / ASP.NET Core", badge: "Enterprise SaaS", cls: "", alt: "Alt: Laravel / Django",
+        why: "Strong static typing, DI, and mature security libraries shine for multi-team, long-lived SaaS platforms.",
+        trap: "Trap: Higher upfront ceremony—only worth it when team size or compliance demands it." };
+    } else if (state.q1 === "api") {
+      if (state.q2 === "go" || state.q3 === "scale") pick = { title: "Go (net/http or Gin)", badge: "Perf Winner", cls: "tl", alt: "Alt: FastAPI / Fastify",
+        why: "Static binaries + goroutines deliver elite throughput and tiny RAM for high-concurrency JSON APIs & gateways.",
+        trap: "Trap: Prefer Gin/stdlib over Fiber unless you accept fasthttp ecosystem isolation." };
+      else if (state.q2 === "js") pick = { title: "Fastify (or Express.js)", badge: "Node API Winner", cls: "tl", alt: "Alt: NestJS",
+        why: "Schema-driven validation/serialization and Pino logging make Fastify dramatically faster than vanilla Express.",
+        trap: "Trap: Add explicit OpenAPI/Zod contracts so API clients don't drift." };
+      else pick = { title: "FastAPI", badge: "Async API Winner", cls: "tl", alt: "Alt: Flask / Go Gin",
+        why: "Type hints auto-generate validation + OpenAPI docs with native async/await—ideal for AI/ML & data APIs.",
+        trap: "Trap: Don't block the event loop with synchronous DB drivers inside async def routes." };
+    } else if (state.q1 === "ent") {
+      if (state.q2 === "go") pick = { title: "Go (Gin / stdlib net/http)", badge: "Concurrency Winner", cls: "tl", alt: "Alt: Spring Boot",
+        why: "Predictable low latency, simple concurrency, and tiny containers—built for cloud-native infra & microservices.",
+        trap: "Trap: Fewer out-of-the-box business/admin tools than enterprise JVM/.NET stacks." };
+      else if (state.q2 === "js") pick = { title: "NestJS (TypeScript)", badge: "Structured TS", cls: "", alt: "Alt: Spring Boot",
+        why: "Strict modules, controllers, services & DI bring enterprise maintainability to TypeScript backends.",
+        trap: "Trap: Extra boilerplate isn't worth it for small throwaway services." };
+      else pick = { title: "Spring Boot (or ASP.NET Core)", badge: "Enterprise Winner", cls: "", alt: "Alt: Go Gin",
+        why: "IoC/DI, strict typing, battle-tested security & cloud ecosystems built for large regulated engineering orgs.",
+        trap: "Trap: Don't introduce microservices prematurely—start as a clean modular monolith." };
+    }
+
+    const card = document.getElementById("recCard");
+    card.className = "rec-card" + (pick.cls ? " " + pick.cls : "");
+    document.getElementById("recBadge").textContent = pick.badge;
+    document.getElementById("recAlt").textContent = pick.alt;
+    document.getElementById("recTitle").textContent = pick.title;
+    document.getElementById("recWhy").textContent = pick.why;
+    document.getElementById("recTrap").textContent = pick.trap;
+  }
+
+  ["q1", "q2", "q3"].forEach(qid => {
+    document.querySelectorAll(`#${qid} .q-opt`).forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(`#${qid} .q-opt`).forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state[qid] = btn.dataset.v;
+        updateWizard();
+      });
+    });
+  });
+  updateWizard();
+
+  /* ==================== SLIDE 7: PROVENANCE MATRIX ==================== */
+  const sources = [
+    { type: "book", mand: true, title: "Fluent Web Development", meta: "S. Baumgartner · O'Reilly (2026) · 319 pp",
+      desc: "Slow-moving platform thesis, Good Ideas Sink (jQuery 2006), Conway's Law, 4 Conditions, 2-Day Spike & 5 Questions.",
+      ref: "[Source: Fluent Web Development, Ch. 1 & 9]" },
+    { type: "book", title: "Laravel: Up & Running (2nd Ed.)", meta: "M. Stauffer · O'Reilly (2019) · 544 pp",
+      desc: "Why frameworks beat DIY: packages + 'glue' (config, layout, service providers) for onboarding across 4–12 apps.",
+      ref: "[Source: Laravel: Up & Running, Ch. 1, pp. 1–2]" },
+    { type: "book", title: "Django in Action", meta: "C. Trudeau · Manning (2024) · 438 pp",
+      desc: "Request-response architecture: WSGI → URL → View → ORM / Template → HttpResponse + built-in Auth & Admin.",
+      ref: "[Source: Django in Action, Cover & Ch. 1, p. 8]" },
+    { type: "book", title: "Mastering Flask Web & API Dev", meta: "S. J. C. Tragura · Packt (2024) · 494 pp",
+      desc: "Minimal Flask core scaling cleanly via Application Factory, Blueprints, ORM repository layer & error handlers.",
+      ref: "[Source: Mastering Flask Web and API Development, Ch. 1–2]" },
+    { type: "book", title: "Pro Spring 7, Volume I (7th Ed.)", meta: "Cosmina et al. · Apress (2027) · 844 pp",
+      desc: "Enterprise Java identity: Dependency Injection (DI), Inversion of Control (IoC), modular Gradle/Spring decoupling.",
+      ref: "[Source: Pro Spring 7 Vol. I, Ch. 1, pp. 14–57]" },
+    { type: "doc", title: "WordPress Developer Resources", meta: "Official Docs · Agent Research (External)",
+      desc: "Hooks (Actions vs Filters), Plugin/Theme architecture, theme.json & Core extensibility rules.",
+      ref: "developer.wordpress.org/plugins/hooks/" },
+    { type: "doc", title: "WP REST API & Block Editor", meta: "Official Docs · Agent Research (External)",
+      desc: "/wp-json/wp/v2/, register_rest_route(), Auth modes, Gutenberg block.json & Headless WP trade-offs.",
+      ref: "developer.wordpress.org/rest-api/" },
+    { type: "doc", title: "W3Techs WordPress Share", meta: "Market Data · Agent Research (External)",
+      desc: "Verified share: ~43.0–43.6% of all sites (2025) → ~37.6% of all sites / ~57.2% known CMS (late 2026).",
+      ref: "w3techs.com/technologies/details/cm-wordpress" },
+    { type: "doc", title: "Laravel Documentation", meta: "Official Docs · Agent Research (External)",
+      desc: "Routing, Eloquent ORM, Blade templates, queues & first-party ecosystem conventions.",
+      ref: "laravel.com/docs" },
+    { type: "doc", title: "Django Documentation", meta: "Official Docs · Agent Research (External)",
+      desc: "URLconf, ORM, migrations, CSRF/security defaults & JsonResponse views.",
+      ref: "docs.djangoproject.com/" },
+    { type: "doc", title: "Flask & FastAPI Docs", meta: "Official Docs · Agent Research (External)",
+      desc: "Blueprints & App Factory (Flask); Pydantic type-hint validation & OpenAPI (FastAPI).",
+      ref: "fastapi.tiangolo.com/ · flask.palletsprojects.com/" },
+    { type: "doc", title: "Spring Boot Reference", meta: "Official Docs · Agent Research (External)",
+      desc: "Auto-configuration, @RestController, Spring Data & executable JAR packaging.",
+      ref: "docs.spring.io/spring-boot/reference/" },
+    { type: "doc", title: "Express.js Docs", meta: "Official Docs · Agent Research (External)",
+      desc: "Minimal Node.js routing and middleware pipeline architecture.",
+      ref: "expressjs.com/" },
+    { type: "doc", title: "Next.js Documentation", meta: "Official Docs · Agent Research (External)",
+      desc: "React meta-framework: file routing, SSR/SSG, Server Components & API Route Handlers.",
+      ref: "nextjs.org/docs" },
+    { type: "doc", title: "Ruby on Rails Guides", meta: "Official Docs · Agent Research (External)",
+      desc: "Convention over Configuration, Active Record ORM, Action Pack & Hotwire.",
+      ref: "guides.rubyonrails.org/" },
+    { type: "doc", title: "ASP.NET Core & Go Gin Docs", meta: "Official Docs · Agent Research (External)",
+      desc: "Middleware pipeline, DI & Native AOT (.NET); radix-tree router & net/http compat (Go Gin).",
+      ref: "learn.microsoft.com/aspnet/core/ · gin-gonic.com/docs/" }
+  ];
+
+  function renderProv(f) {
+    const list = f === "all" ? sources : sources.filter(s => s.type === f);
+    document.getElementById("provGrid").innerHTML = list.map(s => `
+      <div class="src-card ${s.type}">
+        <div class="src-card-top">
+          <h5>${s.title}</h5>
+          <span class="src-badge ${s.mand ? 'sb-mand' : (s.type === 'book' ? 'sb-book' : 'sb-web')}">${s.mand ? 'MANDATORY' : (s.type === 'book' ? '[B] Book' : '[W] Web')}</span>
+        </div>
+        <div class="src-meta">${s.meta}</div>
+        <div class="src-desc">${s.desc}</div>
+        <div class="${s.type === 'book' ? 'src-tag-line' : 'src-url-line'}">${s.ref}</div>
+      </div>
+    `).join("");
+    document.getElementById("provCount").textContent = `Showing ${list.length} of ${sources.length} sources`;
+  }
+  document.querySelectorAll("#provFilters .pill-btn").forEach(b => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll("#provFilters .pill-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      renderProv(b.dataset.p);
+    });
+  });
+  renderProv("all");
+})();
+</script>
+</body>
+</html>
