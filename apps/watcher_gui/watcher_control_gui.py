@@ -1304,7 +1304,7 @@ class WatcherControlApp:
         tree = ttk.Treeview(wrap, columns=col_ids, show="headings", height=height)
         for cid, heading, width, stretch, anchor in cols:
             tree.heading(cid, text=heading)
-            tree.column(cid, width=width, minwidth=max(28, width - 40), stretch=stretch, anchor=anchor)
+            tree.column(cid, width=width, minwidth=(width if not stretch else max(40, width - 40)), stretch=stretch, anchor=anchor)
 
         tree.tag_configure("latest", background="#DCFCE7", foreground="#065F46")
         tree.tag_configure("ok", background="#ECFDF5", foreground="#065F46")
@@ -1320,6 +1320,7 @@ class WatcherControlApp:
         hsb.grid(row=1, column=0, sticky="ew")
 
         self._inner_trees.append((wrap, tree))
+        tree.bind("<Shift-MouseWheel>", lambda e, t=tree: (t.xview_scroll(int(-1 * (e.delta / 120)), "units"), "break")[1])
         self._bind_tree_copy_menu(tree)
         return wrap, tree
 
@@ -1747,17 +1748,28 @@ class WatcherControlApp:
         self._last_pdf_all_books: list[dict] = []
 
         pdf_cols = (
-            ("ord", "#", 32, False, "center"),
-            ("note_sync", "Note sync", 115, False, "center"),
-            ("html_sync", "HTML sync", 115, False, "center"),
-            ("title", "Book title", 220, True, "w"),
-            ("author", "Author", 145, False, "w"),
-            ("folder", "Drive directory", 240, True, "w"),
-            ("drive_at", "Added to Drive", 136, False, "w"),
-            ("synced_at", "Synced at", 136, False, "w"),
+            ("ord", "#", 36, False, "center"),
+            ("note_sync", "Note sync", 190, False, "w"),
+            ("html_sync", "HTML sync", 190, False, "w"),
+            ("title", "Book title", 330, False, "w"),
+            ("author", "Author", 190, False, "w"),
+            ("folder", "Drive directory", 470, False, "w"),
+            ("drive_at", "Added to Drive", 160, False, "w"),
+            ("synced_at", "Synced at", 160, False, "w"),
         )
         pdf_tw, self.pdf_books_tree = self._make_scrollable_tree(trk_card, pdf_cols, height=9)
         pdf_tw.pack_configure(padx=0)
+
+        # Full unwrapped Selected-Row Directory Bar (click any row to see 100% of title + Drive directory!)
+        sel_bar = tk.Frame(trk_card, bg="#F8FAFC", padx=12, pady=7, highlightbackground="#DCE3ED", highlightthickness=1)
+        sel_bar.pack(fill="x", pady=(6, 0))
+        self.pdf_sel_var = tk.StringVar(value="Tip: Click any row above to view its full title & Drive directory here (or drag the scrollbar / hold Shift + MouseWheel).")
+        sel_lbl = tk.Label(sel_bar, textvariable=self.pdf_sel_var, font=("Segoe UI", 8), fg="#33455E", bg="#F8FAFC", anchor="w", justify="left")
+        sel_lbl.pack(side="left", fill="x", expand=True)
+        self._selected_pdf_dir = ""
+        self._btn(sel_bar, "📋 Copy Dir", "#475569", lambda: self._copy_text(self._selected_pdf_dir, "Copied Drive directory!"), px=8, py=2, font_sz=8).pack(side="right", padx=(8, 0))
+        trk_card.bind("<Configure>", lambda e, l=sel_lbl: l.configure(wraplength=max(260, e.width - 150)), add="+")
+        self.pdf_books_tree.bind("<<TreeviewSelect>>", self._on_pdf_book_select)
 
         # Section 5: Action Queue — Book -> Note & HTML Updates (Lavender header #F6F1FF)
         bn_card = tk.Frame(pdf_card, bg="#FFFFFF", highlightbackground="#DCE3ED", highlightthickness=1)
@@ -2356,6 +2368,16 @@ class WatcherControlApp:
             self.pdf_counts_var.set(
                 f"📊 {sel_subj} ({len(sub_pool)} books)  —  {breakdown or 'No books yet'}{extra}"
             )
+
+    def _on_pdf_book_select(self, _event=None) -> None:
+        sel = self.pdf_books_tree.selection()
+        if not sel:
+            return
+        vals = self.pdf_books_tree.item(sel[0], "values")
+        if len(vals) >= 6:
+            title, author, ddir = str(vals[3]), str(vals[4]), str(vals[5])
+            self._selected_pdf_dir = ddir
+            self.pdf_sel_var.set(f"📘 {title}   |   Author: {author}   |   Drive Directory: {ddir}")
 
     def _toggle_subject_card(self, subject_name: str) -> None:
         """Click one of the 3 pastel Subject cards to toggle filtering to that subject."""
