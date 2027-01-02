@@ -124,3 +124,21 @@
    {'ts': '2027-01-02 10:26:02 AM', 'event': 'MOVED', 'id': '1d2Iwf4xcQgASeTe7ArjsR_GNfNqh1cgm', 'name': 'Prompt Engineering for LLMs (2024).pdf', 'old_dir': 'AI ENGINEERING/PROMPT ENGINEERING', 'new_dir': 'Prompt Engineering', 'root': '3.AGENTIC AI/.BOOKS'}
    {'ts': '2027-01-02 10:26:02 AM', 'event': 'MOVED', 'id': '1s8TgPcEZz4pBfCQTj8avA6qp3Ip-KWOW', 'name': 'Context Engineering for Multi-Agent Systems.pdf', 'old_dir': 'AI ENGINEERING/CONTEXT ENGINEERING', 'new_dir': 'Context Engineering', 'root': '3.AGENTIC AI/.BOOKS'}
 [2027-01-02 10:26:02 AM] [OK] Live scan finished in 56s (142 PDFs).
+[2027-01-02 10:26:05 AM] BOOK_NOTE_COVERAGE: checked=40 | written_cats={'Agentic AI': ['0.1', '0.2']} | missing_note=16 | missing_html=1
+  ⚠ [NOTE] Matt Stauffer   Laravel  Up & Running  A Framework for Building Modern PHP Apps O’Reilly Media (2019) (Agentic AI) -> missing from notes ['0.1', '0.2']
+  ⚠ [NOTE] The Definitive Guide To Django Web Development Done Right Apress (2009) (Agentic AI) -> missing from notes ['0.1', '0.2']
+  ⚠ [NOTE] Daniel and Audrey Roy Greenfeld] Two Scoops of Dj(z lib.org) (Agentic AI) -> missing from notes ['0.1', '0.2']
+  ⚠ [NOTE] 1.Web Development with Django 2nd Edition(2023) (Agentic AI) -> missing from notes ['0.1', '0.2']
+  ⚠ [NOTE] Olatunde Adedeji   Full Stack Flask and React(2023) (Agentic AI) -> missing from notes ['0.1', '0.2']
+  ⚠ [NOTE] Django in Action Manning (2024) (Agentic AI) -> missing from notes ['0.1', '0.2']
+  ⚠ [NOTE] django 5 example applications 5th (Agentic AI) -> missing from notes ['0.1', '0.2']
+  ⚠ [NOTE] mastering flask web api development production (Agentic AI) -> missing from notes ['0.1', '0.2']
+  ⚠ [NOTE] pro spring 7 volume 1 7th (Agentic AI) -> missing from notes ['0.1', '0.2']
+  ⚠ [NOTE] evals ai engineers improving applications (Agentic AI) -> missing from notes ['0.1', '0.2']
+  ⚠ [NOTE] illustrated guide ai agents concepts (Agentic AI) -> missing from notes ['0.1', '0.2']
+  ⚠ [NOTE] fluent web development practical senior engineers (Agentic AI) -> missing from notes ['0.1', '0.2']
+  ⚠ [NOTE] Agentic GraphRAG (Agentic AI / GraphRAG) -> missing from notes ['0.1', '0.2']
+  ⚠ [NOTE] ai agents mcp model context protocol building (Agentic AI) -> missing from notes ['0.1', '0.2']
+  ⚠ [NOTE] answer engine optimization ai driven search (Agentic AI) -> missing from notes ['0.1', '0.2']
+  ⚠ [NOTE] The Art of SEO (Agentic AI) -> missing from notes ['0.1', '0.2']
+  ⚠ [HTML] Building Agentic AI Systems (Apress) (Agentic AI) -> missing from HTML decks ['0.1', '0.2']

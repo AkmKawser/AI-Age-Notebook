@@ -1,14 +1,169 @@
 {
-  "updated_at": "2026-12-31 11:26:52 PM",
+  "updated_at": "2027-01-02 10:26:05 AM",
   "written_notes_by_category": {
     "Agentic AI": [
       "0.1",
       "0.2"
     ]
   },
-  "recent_checked": 24,
-  "missing_count": 0,
-  "html_missing_count": 0,
-  "missing_books": [],
-  "html_missing_books": []
+  "recent_checked": 40,
+  "missing_count": 16,
+  "html_missing_count": 1,
+  "missing_books": [
+    {
+      "title": "Matt Stauffer   Laravel  Up & Running  A Framework for Building Modern PHP Apps O’Reilly Media (2019)",
+      "author": "—",
+      "category": "Agentic AI",
+      "missing_notes": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    {
+      "title": "The Definitive Guide To Django Web Development Done Right Apress (2009)",
+      "author": "—",
+      "category": "Agentic AI",
+      "missing_notes": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    {
+      "title": "Daniel and Audrey Roy Greenfeld] Two Scoops of Dj(z lib.org)",
+      "author": "—",
+      "category": "Agentic AI",
+      "missing_notes": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    {
+      "title": "1.Web Development with Django 2nd Edition(2023)",
+      "author": "—",
+      "category": "Agentic AI",
+      "missing_notes": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    {
+      "title": "Olatunde Adedeji   Full Stack Flask and React(2023)",
+      "author": "—",
+      "category": "Agentic AI",
+      "missing_notes": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    {
+      "title": "Django in Action Manning (2024)",
+      "author": "—",
+      "category": "Agentic AI",
+      "missing_notes": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    {
+      "title": "django 5 example applications 5th",
+      "author": "—",
+      "category": "Agentic AI",
+      "missing_notes": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    {
+      "title": "mastering flask web api development production",
+      "author": "—",
+      "category": "Agentic AI",
+      "missing_notes": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    {
+      "title": "pro spring 7 volume 1 7th",
+      "author": "—",
+      "category": "Agentic AI",
+      "missing_notes": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    {
+      "title": "evals ai engineers improving applications",
+      "author": "—",
+      "category": "Agentic AI",
+      "missing_notes": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    {
+      "title": "illustrated guide ai agents concepts",
+      "author": "—",
+      "category": "Agentic AI",
+      "missing_notes": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    {
+      "title": "fluent web development practical senior engineers",
+      "author": "—",
+      "category": "Agentic AI",
+      "missing_notes": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    {
+      "title": "Agentic GraphRAG",
+      "author": "Anthony Alcaraz & Sam Julien",
+      "category": "Agentic AI / GraphRAG",
+      "missing_notes": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    {
+      "title": "ai agents mcp model context protocol building",
+      "author": "—",
+      "category": "Agentic AI",
+      "missing_notes": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    {
+      "title": "answer engine optimization ai driven search",
+      "author": "—",
+      "category": "Agentic AI",
+      "missing_notes": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    {
+      "title": "The Art of SEO",
+      "author": "—",
+      "category": "Agentic AI",
+      "missing_notes": [
+        "0.1",
+        "0.2"
+      ]
+    }
+  ],
+  "html_missing_books": [
+    {
+      "title": "Building Agentic AI Systems (Apress)",
+      "author": "Abhishek Raj Permani & Jithin Jude Paul",
+      "category": "Agentic AI",
+      "html_missing_notes": [
+        "0.1",
+        "0.2"
+      ]
+    }
+  ]
 }
