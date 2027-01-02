@@ -79,7 +79,7 @@ Folder for Development. Holds the notes of this topic.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `System Design — Master Outline & Document Directory.gsheet` | Spreadsheet: System Design — Master Outline & Document Directory | Track or compare |
+| `Development Index.gsheet` | Spreadsheet: Development Index | Track or compare |
 
 ## `The Notebook/2. Development/1. Fundamentals/`
 

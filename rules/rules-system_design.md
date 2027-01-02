@@ -13,6 +13,7 @@ Rule numbers and category letters are the same as before the split, so every ref
 | 99 | One Drive Folder Per Project (`Projects/Project N - <Name>`) | F |
 | 107 | Case-Study Note Standard | D |
 | 172 | Mandatory Book Source for Web Frameworks & Bundle Size (*Fluent Web Development*, Stefan Baumgartner, 2026) | F |
+| 175 | Mandatory Book Sources for `SEO & AEO` (*The Art of SEO 4e* & *Answer Engine Optimization*, O'Reilly) | F |
 
 ---
 
@@ -117,3 +118,12 @@ Every standard note in **`2. Development (System Design)`** follows the universa
   - **Ch. 8:** *Writing Bundler-Friendly Code* — *"The Code You Write Is the Code You Ship"*, tree shaking, side effects, code splitting, **Measuring What You Ship / framework bundle size** (pp. 198–207)
   - **Ch. 9:** *Frameworks* — metaframeworks, coupling, libraries vs. framework, framework spike, five questions before you commit (pp. 227–245)
 - **Citation:** Tag material pulled from this book with yellow-highlighted **`[Source: Fluent Web Development, Ch. X]`** (Rule 141) and list it in `Source Links` Row `8` of the System Design Master Sheet (`1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`).
+
+---
+
+### Rule 175: Mandatory Book Sources for `SEO & AEO` (*The Art of SEO 4e* & *Answer Engine Optimization*, added 2027-01-02)
+
+- **Directive:** Whenever writing or updating **any** note under **`SEO & AEO`** in **`Development Index` → `Theory`** (`1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`), agents **MUST** consult and pull primary technical content from BOTH user-provided O'Reilly books stored in Google Drive folder **`SEO AEO`** (`1nPWx9WIW3PAhbD-isAbsguaFWTdW9fYL`, **`kawserrabbi3@gmail.com`**):
+  1. ***The Art of SEO: Mastering Search Engine Optimization (4th Edition)*** — Eric Enge, Stephan Spencer & Jessie Stricchiola (O'Reilly Media, 775 pp., ISBN `978-1-098-10261-6`) · Drive ID: `1J4u-b9ooecnlrZ1YZoqbDLan4eMMuYKM` · Local text cache: `~/.ai-age-notebook/sources/the_art_of_seo/`
+  2. ***Answer Engine Optimization: A Field Guide for Navigating AI-Driven Search and Discovery*** — Rodrigo Stockebrand (O'Reilly Media, Aug 2026, 292 pp., ISBN `979-8-341-67255-0`) · Drive ID: `1G06R71hMpE4g7f8kYbwXh0Ed6dsDpxTB` · Local text cache: `~/.ai-age-notebook/sources/answer_engine_optimization/`
+- **Access & Citation:** Always search the cached text (`engine/scripts/search_sources.py` or `~/.ai-age-notebook/sources/`) first (Rule 165), access raw PDFs strictly from Google Drive (`kawserrabbi3@gmail.com`), and tag all facts with yellow-highlighted **`[Source: The Art of SEO 4e, Ch. X]`** or **`[Source: Answer Engine Optimization, Ch. X]`** (Rule 141).

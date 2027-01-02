@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-89 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+90 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -31,8 +31,8 @@ Project-wide files.
 
 | File | Purpose | Use case |
 |---|---|---|
-| `AI-Age Notebook Content Writing Manual.lnk` | File: AI Age Notebook Content Writing Manual | Kept with this topic |
-| `AI-Age Watcher Control.lnk` | File: AI Age Watcher Control | Kept with this topic |
+| `Multi-Agent Architecture and Rules Hub.lnk` | File: Multi Agent Architecture and Rules Hub | Kept with this topic |
+| `Multi-Agent Watcher Control.lnk` | File: Multi Agent Watcher Control | Kept with this topic |
 | `README.md` | Note: README | Read for this topic |
 | `create_shortcuts.ps1` | Regenerate Windows taskbar-pinnable .lnk shortcuts inside apps/ pointing straight to pythonw.exe (zero fragile VBS indirection). | Run in PowerShell |
 
@@ -43,8 +43,8 @@ Project-wide files.
 | `Docs_Hub.vbs` | File: Docs Hub | Kept with this topic |
 | `docs_app.ico` | File: Docs app | Kept with this topic |
 | `docs_app.png` | Picture: Docs app | Figure used by the notes in this area |
-| `docs_hub_gui.py` | AI-Age Notebook Content Writing Manual — Live-reading Python Tkinter Desktop App. | Run or imported by the note tools |
-| `make_docs_icon.py` | Generate crisp multi-resolution Windows app icon for AI-Age-Notebook Architecture & Rules Hub. | Run or imported by the note tools |
+| `docs_hub_gui.py` | Multi-Agent Architecture and Rules Hub — Live-reading Python Tkinter Desktop App. | Run or imported by the note tools |
+| `make_docs_icon.py` | Generate crisp multi-resolution Windows app icon for Multi-Agent-Notebook Architecture & Rules Hub. | Run or imported by the note tools |
 
 ## `apps/docs_gui/__pycache__/`
 
@@ -60,7 +60,7 @@ Project-wide files.
 | `make_watcher_icon.py` | Generate crisp multi-resolution Windows app icon for AI-Age Watcher Control. | Run or imported by the note tools |
 | `watcher_app.ico` | File: Watcher app | Kept with this topic |
 | `watcher_app.png` | Picture: Watcher app | Figure used by the notes in this area |
-| `watcher_control_gui.py` | AI-Age-Notebook Mission Control — Full-size Fixed-Pane Windows GUI with unified rich item-by-item detail tables, wrapped multi-line status bars, dedicated scrollbars, 12-hour AM/PM clock, Completed vs. Incomplete task tr | Run or imported by the note tools |
+| `watcher_control_gui.py` | Multi-Agent-Notebook Mission Control — Full-size Fixed-Pane Windows GUI with unified rich item-by-item detail tables, wrapped multi-line status bars, dedicated scrollbars, 12-hour AM/PM clock, Completed vs. Incomplete ta | Run or imported by the note tools |
 
 ## `apps/watcher_gui/__pycache__/`
 
@@ -90,17 +90,10 @@ How the project is designed.
 | `courses_and_books.png` | Picture: Courses and books | Shown in the README; redrawn by watch_architecture.py |
 | `folder_structure.png` | Picture: Folder structure | Shown in the README; redrawn by watch_architecture.py |
 | `multi_agent_architecture.png` | Picture: Multi agent architecture | Shown in the README; redrawn by watch_architecture.py |
+| `project2_wordpress_architecture.png`<br>`project2_wordpress_architecture.svg` | Picture: Project2 wordpress architecture | Shown in the README; redrawn by watch_architecture.py |
 | `rule_categories.png` | Picture: Rule categories | Shown in the README; redrawn by watch_architecture.py |
 | `script_categories.png` | Picture: Script categories | Shown in the README; redrawn by watch_architecture.py |
 | `watcher_control_panel.png` | Picture: Watcher control panel | Shown in the README; redrawn by watch_architecture.py |
-
-## `chat/`
-
-Conversation record.
-
-| File | Purpose | Use case |
-|---|---|---|
-| `chatLog.md` | Running record of requests and what was done | Look up why a change was made |
 
 ## `documentation/`
 

@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1660 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1666 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -234,13 +234,13 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `ingest_universal_source.py` | Layer 1 — Universal Source Ingestion Engine (Rules 129, 141, 142, 143). | Run or imported by the note tools |
 | `note_learning.py` | Rule 118: a note must teach everything on its learning list. | Run or imported by the note tools |
 | `prepare_doc_for_sync.py` | engine/scripts/prepare_doc_for_sync.py Automated Document Preparation & Ultra 4K HD Vector Diagram Compiler Engine | Run or imported by the note tools |
-| `pro_c4_diagrams.py` | Pro C4-Plus diagram builder — the default vector diagram library for AI-Age-Notebook (Rule 113). | Run or imported by the note tools |
+| `pro_c4_diagrams.py` | Pro C4-Plus diagram builder — the default vector diagram library for Multi-Agent-Notebook (Rule 113). | Run or imported by the note tools |
 | `refactor_rich_chapters.py` | refactor_rich_chapters.py | Run or imported by the note tools |
 | `refactor_uml_chapters.py` | refactor_uml_chapters.py | Run or imported by the note tools |
 | `remake_canonical_diagrams.py` | remake_canonical_diagrams.py | Run or imported by the note tools |
 | `render_all_catalog_diagrams.py` | Renderer: Render all catalog diagrams (from its name; the file has no description) | Run to turn drawings into images |
 | `render_cartoon_movie.py` | Rule 152 Reusable Cartoon Movie Engine (Tier 3 Playwright Layered Vector Scenes, 2560x1440). | Run to turn drawings into images |
-| `route_books.py` | engine/scripts/route_books.py Scans AI-Age-Notebook/Ingestion/Random/ for newly uploaded files, lists valid topics/**/Data_Ingestion/&lt;Channel> targets for HITL selection, and routes the chosen file into its target Dat | Run or imported by the note tools |
+| `route_books.py` | engine/scripts/route_books.py Scans Multi-Agent-Notebook/Ingestion/Random/ for newly uploaded files, lists valid topics/**/Data_Ingestion/&lt;Channel> targets for HITL selection, and routes the chosen file into its targe | Run or imported by the note tools |
 | `rules_checklist.py` | One entry for EVERY rule in rules/universal_rules.md, plus the deep content checks of a Concept note. | Run or imported by the note tools |
 | `run_html_deck_sync.ps1` | Poll Google Drive + Google Docs metadata for paired HTML decks and run watch_html_deck_sync.py. | Run in PowerShell |
 | `run_pdf_library_watch.ps1` | Live Google Drive PDF Library Watcher runner (multi-account via bare PowerShell gdrive CLI). | Run in PowerShell |
@@ -250,6 +250,8 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `subject.py` | Subject settings: what differs between System Design, Artificial Intelligence and Coding notes. | Run or imported by the note tools |
 | `suggest_commit_msg.py` | engine/scripts/suggest_commit_msg.py Outputs a clean, feature-focused commit message describing WHAT features or improvements were added/updated (ignoring chat/ and avoiding raw filename lists). | Run or imported by the note tools |
 | `sync_book_note_coverage.py` | Cross-check tracked PDF books against written notes in Master Sheet (_NoteSourcesDB + 1. Outline + Source Links). | Run or imported by the note tools |
+| `sync_chatlog_drive.ps1` | Sync Git-ignored local chat/ folder with Google Drive 'Chatlog (never delete)' (Rule 174). | Run in PowerShell |
+| `sync_chatlog_drive.py` | Sync the local Git-ignored chat/ folder with Google Drive 'Chatlog (never delete)' (Rule 174). | Run or imported by the note tools |
 | `test_add_source_link.py` | Tests for add_source_link.py. Run: python engine/scripts/test_add_source_link.py | Run after changing the script it tests |
 | `test_extract_source_text.py` | Tests for extract_source_text.py. Run: python engine/scripts/test_extract_source_text.py | Run after changing the script it tests |
 | `test_note_learning.py` | Tests for note_learning.py. Usage: python -X utf8 test_note_learning.py | Run after changing the script it tests |
@@ -260,20 +262,20 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `vectorize_book_images.py` | scripts/vectorize_book_images.py Extracts and converts all images from '[BEST] UML Diagramming.pdf' into Scalable Vector Graphics (.svg) files organized by chapter. Uses visioncortex VTracer engine for high-fidelity vect | Run or imported by the note tools |
 | `watch_agent_activity.py` | Watch what every AI agent changes in this repository and tell the other agents. | Starts with start_watchers.ps1 and keeps running |
 | `watch_architecture.py` | Keeps the architecture pictures and the README in step with the project. | Starts with start_watchers.ps1 and keeps running |
-| `watch_books_inbox.py` | engine/scripts/watch_books_inbox.py Watches AI-Age-Notebook/Ingestion/Random/ for newly added files. - --check [--json]: Instant check used automatically by the agent to trigger HITL. - --watch [--interval 3] [--gui]: Co | Starts with start_watchers.ps1 and keeps running |
+| `watch_books_inbox.py` | engine/scripts/watch_books_inbox.py Watches Multi-Agent-Notebook/Ingestion/Random/ for newly added files. - --check [--json]: Instant check used automatically by the agent to trigger HITL. - --watch [--interval 3] [--gui | Starts with start_watchers.ps1 and keeps running |
 | `watch_chatlog.py` | Watcher for chat/chatLog.md. | Starts with start_watchers.ps1 and keeps running |
 | `watch_diagram_overlap.py` | Diagram checker and watcher (Rule 115). No diagram is published before it has been measured. | Starts with start_watchers.ps1 and keeps running |
 | `watch_diagram_store.py` | Watcher for the diagram store (Rule 114). | Starts with start_watchers.ps1 and keeps running |
 | `watch_diagrams.py` | Unified Diagram Watcher — merges watch_diagram_store.py and watch_diagram_overlap.py into one daemon. | Starts with start_watchers.ps1 and keeps running |
 | `watch_documentation.py` | Keeps the file documentation in step with the project folder and the Drive folder. | Starts with start_watchers.ps1 and keeps running |
-| `watch_github_autopush.py` | Automatically watch the AI-Age-Notebook repository and push updates to GitHub. | Starts with start_watchers.ps1 and keeps running |
+| `watch_github_autopush.py` | Automatically watch the Multi-Agent-Notebook repository and push updates to GitHub. | Starts with start_watchers.ps1 and keeps running |
 | `watch_html_deck_sync.py` | Track Google Doc &lt;-> Interactive HTML Deck parity, Drive sync, and Rule 159.4 top previews. | Starts with start_watchers.ps1 and keeps running |
 | `watch_pdf_library.py` | Track PDF books inside shared Google Drive folders (added, renamed, moved, modified, deleted). | Starts with start_watchers.ps1 and keeps running |
 | `watch_rules_gate.py` | Universal Rules gate and watcher (Rule 110). | Starts with start_watchers.ps1 and keeps running |
 | `watch_sheet_drive_sync.py` | Two-Way Sheet &lt;-> Drive Deletion Safety Watcher with Blocking GUI Approval (Rule 135). | Starts with start_watchers.ps1 and keeps running |
 | `watch_sheet_standards.py` | Unified Sheet & Standards Auto-Sync Watcher — watches ONLY the System Design Master Sheet. | Starts with start_watchers.ps1 and keeps running |
 | `watch_standards_sync.py` | Standards Sync Watcher (Sheet-First v2) — tracks which written notes match the latest standards. | Starts with start_watchers.ps1 and keeps running |
-| `watch_universal_rules.py` | Keep rules/universal_rules.md and chat/chatLog.md in sync with GitHub (Rule 61). | Starts with start_watchers.ps1 and keeps running |
+| `watch_universal_rules.py` | Keep rules/*.md synced with GitHub (Rule 61) and Git-ignored chat/ synced to Google Drive (Rule 174). | Starts with start_watchers.ps1 and keeps running |
 
 ## `engine/scripts/__pycache__/`
 
@@ -310,6 +312,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `subject.cpython-314.pyc` | File: Subject.cpython 314 | Kept with this topic |
 | `suggest_commit_msg.cpython-314.pyc` | File: Suggest commit msg.cpython 314 | Kept with this topic |
 | `sync_book_note_coverage.cpython-314.pyc` | File: Sync book note coverage.cpython 314 | Kept with this topic |
+| `sync_chatlog_drive.cpython-314.pyc` | File: Sync chatlog drive.cpython 314 | Kept with this topic |
 | `test_note_learning.cpython-314.pyc` | File: Test note learning.cpython 314 | Kept with this topic |
 | `vectorize_book_images.cpython-314.pyc` | File: Vectorize book images.cpython 314 | Kept with this topic |
 | `watch_agent_activity.cpython-314.pyc` | File: Watch agent activity.cpython 314 | Kept with this topic |
@@ -339,6 +342,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `folder_structure.py` | Draws architecture/architecture image/folder_structure.png. Run: python engine/scripts/architecture_diagrams/folder_structure.py | Draws one architecture picture |
 | `multi_agent_architecture.py` | Render the canonical 6-Agent Single-Branch Dual-Mode Architecture diagram to architecture/architecture image/multi_agent_architecture.png (2x Retina PNG). | Draws one architecture picture |
 | `multi_agent_pipeline_schematic.py` | Render the 6-Agent Multi-Agent Pipeline as a Rule 171 draw.io / IEEE CS Systems Schematic. | Draws one architecture picture |
+| `project2_wordpress_architecture.py` | System design schematic for Project 2 (WordPress), from docs 1.2 and 1.5. Rule 171 style. Writes SVG and 3840x2280 PNG to architecture/architecture image/. | Draws one architecture picture |
 | `rule_categories.py` | Draws architecture/architecture image/rule_categories.png. Run: python engine/scripts/architecture_diagrams/rule_categories.py | Draws one architecture picture |
 | `script_categories.py` | Draws architecture/architecture image/script_categories.png. Run: python engine/scripts/architecture_diagrams/script_categories.py | Draws one architecture picture |
 
@@ -1370,7 +1374,9 @@ The Networking series: note text, learning lists and builders.
 
 | File | Purpose | Use case |
 |---|---|---|
+| `backup_sd_master_before_theory.xlsx` | File: Backup sd master before theory | Kept with this topic |
 | `book_note_coverage.json` | Data or settings: Book note coverage | Read by the script of the same area |
+| `chatlog_drive_sync.json` | Data or settings: Chatlog drive sync | Read by the script of the same area |
 | `html_deck_live_meta.json` | Data or settings: Html deck live meta | Read by the script of the same area |
 | `html_deck_sync.log` | File: Html deck sync | Kept with this topic |
 | `html_deck_sync_config.json` | Data or settings: Html deck sync config | Read by the script of the same area |
