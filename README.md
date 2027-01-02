@@ -5,7 +5,7 @@
 
 | Subject Support | Execution Modes | Live Watchers | Tracked PDF Library | Active Rules |
 |---|---|---|---|---|
-| **Any Subject** *(Domain-Agnostic)* | **Single-Agent** & **6-Agent Multi-Agent** | **9 / 9 Daemons + Desktop Mission Control** | **143 PDFs** (Live-Tracked) | **181 Universal + Subject Rules** |
+| **Any Subject** *(Domain-Agnostic)* | **Single-Agent** & **6-Agent Multi-Agent (`v3`)** | **9 / 9 Daemons + Desktop Mission Control** | **143 PDFs** (Live-Tracked) | **182 Universal + Subject Rules** |
 
 ### Highlights
 - **Real Multi-Agent Production Architecture (`multi_agent/`):** A battle-tested **6-agent pipeline** (Orchestrator, Research & Source, Content Writer, Visual & HTML Deck Builder, Cold-Read Fresher & Rules Auditor, Cloud Publisher) with strict handoff contracts and automated retry gates.
@@ -29,21 +29,21 @@
 | **05** | **Subagents for Parallel Work** | **● Active** | Splitting independent subtasks across separate agent runs and merging only short summaries back. |
 | **06** | **Overnight Agent Loops** | **○ Not Used** | Multi-round builds driven by `roadmap.md` + `progress.md` files with a hard stop condition. |
 | **07** | **Prompt Caching** | **◐ Partial** | Putting stable instructions/docs first so repeated calls reuse the cached prefix instead of reprocessing it. |
-| **08** | **Structured Outputs (JSON Schema)** | **◐ Partial** | Forcing strict typed JSON (with enums and code validation) whenever code reads the model output. |
-| **09** | **Model Routing** | **◐ Partial** | Sending simple tasks to cheap/fast models and hard reasoning/code tasks to stronger models. |
+| **08** | **Structured Outputs (JSON Schema)** | **● Active** | 4 Draft 2020-12 JSON Schemas in `multi_agent/schemas/` validated by stdlib `validate_handoff.py` on handoffs. |
+| **09** | **Model Routing** | **● Active** | Explicit `fast` (`flash`), `balanced` (`inherit`), and `reasoning` (`Gemini Neon (High)`) tiers in `multi_agent/config.json`. |
 | **10** | **MCP Servers** | **● Active** | Standard protocol connecting agents to external tools/data (GitHub, Drive, Sheets, Docs, browser). |
 | **11** | **Agent Skills (`SKILL.md`)** | **● Active** | Reusable, single-workflow instruction folders loaded on demand only when a task matches. |
-| **12** | **Evals Before Shipping** | **◐ Partial** | Fixed regression test set of real past failures re-run before every prompt, model, or tool change. |
+| **12** | **Evals Before Shipping** | **● Active** | Frozen 9-case golden regression suite (`multi_agent/evals/golden_cases.json`) run locally and in GitHub Actions CI. |
 | **13** | **LLM-as-Judge** | **● Active** | Using a rubric-guided model (with pass/fail examples and reasoning first) to score open-ended outputs. |
-| **14** | **Tracing & Observability** | **◐ Partial** | Logging prompts, tool inputs/outputs, durations, and trace IDs to pinpoint slow or failing steps. |
+| **14** | **Tracing & Observability** | **● Active** | Unified `trace_id` JSONL execution traces (`engine/state/pipeline_traces.jsonl`) via `pipeline_state.py`. |
 | **15** | **Guardrails Against Prompt Injection** | **◐ Partial** | Treating untrusted text as data (not instructions), limiting tool permissions, and gating risky actions. |
 | **16** | **Human-in-the-Loop Approvals** | **● Active** | Pausing before high-impact or irreversible steps (deletes, deploys, payments, sends) for human approval. |
 | **17** | **Git Worktrees for Agents** | **○ Not Used** | Separate working folders/branches of the same repo so parallel agents never overwrite each other. |
-| **18** | **Token Cost Per Task** | **○ Not Used** | Measuring total spend across *all* calls, retries, and tool steps per successful task (not price per token). |
+| **18** | **Token Cost Per Task** | **● Active** | Per-note `tokens_in`, `tokens_out`, `tool_calls`, `retries`, and `cost_usd` tracked via `pipeline_state.py`. |
 | **19** | **Fallbacks & Retries** | **● Active** | Capped backoff retries for timeouts/rate limits, falling back to a backup model only after retry limit. |
 | **20** | **Local Models for Private Data** | **○ Not Used** | Running open-weight models locally (e.g., Ollama) so sensitive files never leave your machine. |
 
-> Summary: **● Active (9)** · **◐ Partial (7)** · **○ Not Used Yet (4)** — Full playbook & proactive triggers: [`documentation/agentic-ai-techniques.md`](documentation/agentic-ai-techniques.md)
+> Summary: **● Active (14)** · **◐ Partial (3)** · **○ Not Used Yet (3)** — Full playbook: [`documentation/agentic-ai-techniques.md`](documentation/agentic-ai-techniques.md) · Upgrade report: [`improvements-report.md`](documentation/Industry%20Standard%20Improvements/improvements-report.md)
 
 ---
 
@@ -185,16 +185,16 @@ flowchart TB
     ORCH -->|"Approved Package"| PUB --> CLOUD
 ```
 
-| # | Sub-Agent | Model | Write | Web | Responsibilities |
-|---|---|---|---|---|---|
-| **01** | **Orchestrator** (`01_orchestrator.md`) | `inherit` | Yes | No | Confirms Single vs. Multi-Agent mode, reads `sheet_memory.md`, coordinates stages `02 → 06`, manages audit retries (`max 2`), and reports results |
-| **02** | **Research & Source** (`02_research_source.md`) | `inherit` | No | Yes | Extracts PDFs/courses via cache, checks official RFCs/docs (skipped in `SOURCE_ONLY` mode), supplies exact `source_tag` labels & concept inventory |
-| **03** | **Content Writer** (`03_content_writer.md`) | **`Gemini Neon (High)`** | Yes | No | Writes standalone Zero-to-Senior Cognitive 8-Block notes (**Rule 169**) with Blue `#1D4ED8` definitions, yellow `[Source: ...]` tags, newline ordering markers, runnable Block 5 code & Block 7 Active-Recall Check + Cheat Sheet |
-| **04** | **Visual & Deck Builder** (`04_visual_deck_builder.md`) | **`Gemini Neon (High)`** | Yes | No | Renders 4K Pro C4-Plus PNGs, builds Portrait `.docx` (with `#FEF08A` yellow highlights), and builds the **Standalone Interactive HTML Deck (`F1–F8` Blueprint)** |
-| **05** | **Rules & Browser Auditor** (`05_rules_auditor.md`) | **`Gemini Neon (High)`** | No | No | Runs `watch_rules_gate.py`, Cold-Read Fresher Audit, concept-coverage audit, AND **live browser screenshot + SVG `getBBox()` check at `1406×791`** |
-| **06** | **Cloud Publisher** (`06_cloud_publisher.md`) | `inherit` | Yes | No | Handles all bare PowerShell `gdrive`/`gsheets` ops: in-place uploads, `Assets/Images/` archival, `_NoteSourcesDB` + Teal Source Switcher wiring, `.trash` quarantine & Sheet audit |
+| # | Sub-Agent | Model Tier (`Model`) | Write | Web | Output Schema | Responsibilities |
+|---|---|---|---|---|---|---|
+| **01** | **Orchestrator** (`01_orchestrator.md`) | `balanced` (`inherit`) | Yes | No | — | Confirms Single vs. Multi-Agent mode, reads `sheet_memory.md`, coordinates stages `02 → 06`, manages checkpoints & retries (`max 2`) via `pipeline_state.py` |
+| **02** | **Research & Source** (`02_research_source.md`) | `fast` (`flash`) | No | Yes | `research_bundle.schema.json` | Extracts PDFs/courses via cache, checks official RFCs/docs (skipped in `STRICT_SOURCE_ONLY`), supplies `source_tag` labels & concept inventory |
+| **03** | **Content Writer** (`03_content_writer.md`) | `reasoning` (**`Gemini Neon (High)`**) | Yes | No | `note_draft.schema.json` | Writes standalone Zero-to-Senior Cognitive 8-Block notes (**Rules 169 & 182**) with Blue `#1D4ED8` definitions, yellow `[Source: ...]` tags, runnable code & Cheat Sheet |
+| **04** | **Visual & Deck Builder** (`04_visual_deck_builder.md`) | `reasoning` (**`Gemini Neon (High)`**) | Yes | No | — | Renders 4K Pro C4-Plus PNGs, builds Portrait `.docx` (`#FEF08A` highlights), and builds the **Standalone Interactive HTML Deck (`F1–F8` Blueprint)** |
+| **05** | **Rules & Browser Auditor** (`05_rules_auditor.md`) | `reasoning` (**`Gemini Neon (High)`**) | No | No | `audit_report.schema.json` | Runs `watch_rules_gate.py`, Cold-Read Fresher Audit, concept-coverage audit, AND **live browser screenshot + SVG `getBBox()` check at `1406×791`** |
+| **06** | **Cloud Publisher** (`06_cloud_publisher.md`) | `fast` (`flash`) | Yes | No | `publish_receipt.schema.json` | Handles bare PowerShell `gdrive`/`gsheets` ops: in-place uploads, `Assets/Images/` archival, `_NoteSourcesDB` + Teal Source Switcher wiring (**Rule 167**), `.trash` quarantine & Sheet audit |
 
-See [`multi_agent/MULTI_AGENT_GUIDE.md`](multi_agent/MULTI_AGENT_GUIDE.md), [`multi_agent/config.json`](multi_agent/config.json), and [`multi_agent/schemas/handoff_contract.md`](multi_agent/schemas/handoff_contract.md).
+See [`multi_agent/MULTI_AGENT_GUIDE.md`](multi_agent/MULTI_AGENT_GUIDE.md), [`multi_agent/config.json`](multi_agent/config.json), [`multi_agent/schemas/handoff_contract.md`](multi_agent/schemas/handoff_contract.md), and [`multi_agent/evals/golden_cases.json`](multi_agent/evals/golden_cases.json).
 
 ---
 
@@ -252,22 +252,24 @@ powershell -ExecutionPolicy Bypass -File engine\scripts\start_watchers.ps1
 
 ```
 Multi-Agent-Notebook/
-├── README.md            Single root project overview
+├── README.md            Single root project overview (Rule 10)
 ├── AGENTS.md            Master instructions for every AI agent
 ├── CLAUDE.md            Points Claude Code to AGENTS.md
-├── .gitignore           Strictly ignores ONLY Ingestion/Random/ and .agents_live/
-├── apps/                All Windows Taskbar Desktop Apps (`.lnk` launchers + `watcher_gui/` + `docs_gui/`)
-├── multi_agent/         6-agent specialist pipeline (MULTI_AGENT_GUIDE.md, config.json, agents/01–06, schemas/)
-├── rules/               Universal rules (1–174) + subject-specific rules (HITL Rule-Scope Gate, Rule 164)
+├── requirements.txt     Core Python runtime dependencies
+├── .github/workflows/   GitHub Actions CI (ci.yml: JSON check, py_compile, unit tests, golden evals)
+├── .gitignore           Strictly ignores Ingestion/Random/, chat/, and .agents_live/
+├── apps/                Windows Taskbar Desktop Apps (`apps-guide.md`, `.lnk` launchers, `watcher_gui/`, `docs_gui/`)
+├── multi_agent/         6-agent pipeline v3 (`MULTI_AGENT_GUIDE.md`, `config.json`, `agents/01–06`, `schemas/*.schema.json`, `evals/`)
+├── rules/               Universal rules (1–182) + subject-specific rules (HITL Rule-Scope Gate, Rule 164)
 ├── chat/                Git-ignored · Google Drive-only (`Chatlog (never delete)`, mandatory new-PC download gate, Rule 174)
 ├── engine/
-│   ├── scripts/         3-layer universal engine, note/diagram/HTML-deck/publishing, audit & 9 watcher scripts
-│   ├── state/           Live snapshots, PDF tracker state, standards ledgers & persistent task history
-│   ├── subjects/        One settings file per subject (System Design, AI, Coding)
-│   └── diagram_style/   Pro C4-Plus style guide (PRO_C4_GUIDE.md) and icons
+│   ├── scripts/         Universal engine, note/diagram/HTML-deck/publishing, CI/schema/state/eval tools & 9 watchers
+│   ├── state/           Live snapshots, PDF tracker state, `pipeline_runs.json`, `pipeline_traces.jsonl` & standards ledgers
+│   ├── subjects/        One settings file per subject (Development, AI, Coding)
+│   └── diagram_style/   Pro C4-Plus style guide (`pro_c4/pro-c4-overview.md`) and icons
 ├── Ingestion/           Local drop-off folder for random files (untracked; 100% uploaded to Drive per Rule 160)
 ├── architecture/        Architecture documents and auto-refreshed diagrams
-├── documentation/       Gold standards, workflows, Master Index specs & auto-generated reference catalog
+├── documentation/       Gold standards, `Industry Standard Improvements/`, Master Index specs & auto-generated reference catalog
 └── Archived/            Archived topics/, legacy Markdown notes, and older projects
 ```
 
@@ -290,7 +292,7 @@ Multi-Agent-Notebook/
 
 | Rule File | Scope |
 |---|---|
-| [`rules/universal_rules.md`](rules/universal_rules.md) | Every subject (**Rules 1–169**) |
+| [`rules/universal_rules.md`](rules/universal_rules.md) | Every subject (**Rules 1–182**) |
 | [`rules/rules-coding.md`](rules/rules-coding.md) | Coding only (`Coding-Rule 1`: Cognitive 8-Block Coding plug-in) |
 | [`rules/rules-development.md`](rules/rules-development.md) | System Design only |
 | [`rules/rules-artificial_intelligence.md`](rules/rules-artificial_intelligence.md) | Artificial Intelligence only (`AI-Rule 1`: primary PDF book library · `AI-Rule 2`: Cognitive 8-Block AI plug-in) |
@@ -305,7 +307,7 @@ No note or deck is published without passing the rules & cold-read gates (**Rule
 python engine/scripts/watch_rules_gate.py check NOTE.docx --type concept
 ```
 
-Supported types: `concept`, `catalog`, `case-study`, `project`, `step`, and `deck`. *(No `Overview` notes are created — **Rule 137**.)*
+Locked **`Note Type` categories (Rule 182):** `Concept`, `Concept + Comparison`, `Catalog`, `Pattern`, and `Walkthrough`. *(Legacy `Case Study`, `Project`, `Step`, and `Overview` [Rule 137] are retired.)*
 
 ---
 
@@ -320,7 +322,15 @@ Supported types: `concept`, `catalog`, `case-study`, `project`, `step`, and `dec
 git pull --rebase --autostash origin main
 ```
 
-- **Prerequisites:** Windows (for the 9 background watchers & Taskbar Mission Control GUI), Git, Python 3 (`pypdf`, `python-docx`, `playwright` for diagram rendering & browser audits), and authenticated `gdrive` / `gsheets` / `gdocs` plugin accounts for cloud publishing.
+- **Prerequisites:** Windows (for the 9 background watchers & Taskbar Mission Control GUI), Git, Python 3.11+ (`pip install -r requirements.txt`), and authenticated `gdrive` / `gsheets` / `gdocs` plugin accounts for cloud publishing.
+- **Automated Verification (CI-Mirrored Locally):**
+
+```bash
+python -m unittest discover -s engine/scripts -p "test_*.py" -v   # 34 unit tests (stdlib)
+python engine/scripts/run_golden_evals.py --ci                   # 9 frozen golden evals
+python engine/scripts/validate_handoff.py audit_report FILE.json # JSON Schema handoff check
+python engine/scripts/pipeline_state.py status                   # resumable note checkpoints & cost
+```
 
 ---
 
@@ -329,4 +339,5 @@ git pull --rebase --autostash origin main
 - **Archive:** [`Archived/`](Archived/) preserves earlier `topics/` folders, legacy Markdown notes, and the former [Database Management System](Archived/Database-Management-System/Database_Management_System.md) project with full Git history.
 - **Deep-Dive Documentation:**
   - [Project Architecture](architecture/architecture.md) · [Folder Structure](architecture/folderstructure.md) · [File Naming Conventions](architecture/filenaming.md)
-  - [How It Works](documentation/how-it-works.md) · [Courses & Books Guide](documentation/courses-and-books.md) · [Master Index Architecture](documentation/master-index.md) · [Google Sheet Gold Standard](documentation/sheet-gold-standard.md) · [Watcher Control Guide](documentation/watcher-control-guide.md) · [Diagram Style Guide](architecture/diagram_style_guide.md)
+  - [Industry Standard Improvements Report](documentation/Industry%20Standard%20Improvements/improvements-report.md) · [Unified Content-Type Standard](documentation/content-types-standard.md)
+  - [How It Works](documentation/how-it-works.md) · [Courses & Books Guide](documentation/courses-and-books.md) · [Master Index Architecture](documentation/master-index.md) · [Google Sheet Gold Standard](documentation/sheet-gold-standard.md) · [Watcher Control Guide](documentation/watcher-control-guide.md) · [Apps Guide](apps/apps-guide.md) · [Pro C4 Overview](engine/diagram_style/pro_c4/pro-c4-overview.md) · [Diagram Style Guide](architecture/diagram_style_guide.md)
