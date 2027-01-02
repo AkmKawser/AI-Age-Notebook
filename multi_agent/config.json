@@ -1,21 +1,33 @@
 {
-  "architecture": "multi-agent-v2",
+  "architecture": "multi-agent-v3",
   "branch": "main",
   "single_agent_branch": "main",
   "hitl_required_before_batch": true,
   "max_audit_retries": 2,
+  "schemas_dir": "multi_agent/schemas",
+  "evals_path": "multi_agent/evals/golden_cases.json",
+  "state_files": {
+    "pipeline_runs": "engine/state/pipeline_runs.json",
+    "pipeline_traces": "engine/state/pipeline_traces.jsonl"
+  },
   "cloud_targets": {
     "master_sheet_id": "1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0",
+    "ai_sheet_id": "1uT0dggweXPYVQ0SkoLJtqhGOrgRGnbVx7dJYEOVa6YM",
     "trash_quarantine_folder_id": "1GmS_PTv9_7HL0xYuA7ixZzkXg3-DLcbj",
     "fundamentals_folder_id": "1U_sScWwjWa72M5EMReHfT73NNUCo-GNx"
   },
+  "model_tiers": {
+    "fast":      { "default_model": "flash",              "use_for": "Mechanical IO, extraction, sheet writes, formatting checks" },
+    "balanced":  { "default_model": "inherit",            "use_for": "Routing, state management, coordination, retries" },
+    "reasoning": { "default_model": "Gemini Neon (High)", "use_for": "Deep technical writing, 4K visual/HTML synthesis, cold-read audit" }
+  },
   "agents": [
-    { "id": "orchestrator",         "role": "Orchestrator (Control Plane)",     "model": "inherit",           "write_tools": true,  "web": false, "prompt": "multi_agent/agents/01_orchestrator.md" },
-    { "id": "research-source",      "role": "Research & Source Specialist",     "model": "inherit",           "write_tools": false, "web": true,  "prompt": "multi_agent/agents/02_research_source.md" },
-    { "id": "content-writer",       "role": "Content Writer Specialist",        "model": "Gemini Neon (High)","write_tools": true,  "web": false, "prompt": "multi_agent/agents/03_content_writer.md" },
-    { "id": "visual-deck-builder",  "role": "Visual & Deck Builder",            "model": "Gemini Neon (High)","write_tools": true,  "web": false, "prompt": "multi_agent/agents/04_visual_deck_builder.md" },
-    { "id": "rules-auditor",        "role": "Rules Gate & Clarity Auditor",     "model": "Gemini Neon (High)","write_tools": false, "web": false, "prompt": "multi_agent/agents/05_rules_auditor.md" },
-    { "id": "cloud-publisher",      "role": "Cloud Publisher & Sheet Manager",  "model": "inherit",           "write_tools": true,  "web": false, "prompt": "multi_agent/agents/06_cloud_publisher.md" }
+    { "id": "orchestrator",         "role": "Orchestrator (Control Plane)",     "model_tier": "balanced",  "model": "inherit",            "write_tools": true,  "web": false, "prompt": "multi_agent/agents/01_orchestrator.md",        "output_schema": null },
+    { "id": "research-source",      "role": "Research & Source Specialist",     "model_tier": "fast",      "model": "flash",              "write_tools": false, "web": true,  "prompt": "multi_agent/agents/02_research_source.md",     "output_schema": "research_bundle.schema.json" },
+    { "id": "content-writer",       "role": "Content Writer Specialist",        "model_tier": "reasoning", "model": "Gemini Neon (High)", "write_tools": true,  "web": false, "prompt": "multi_agent/agents/03_content_writer.md",      "output_schema": "note_draft.schema.json" },
+    { "id": "visual-deck-builder",  "role": "Visual & Deck Builder",            "model_tier": "reasoning", "model": "Gemini Neon (High)", "write_tools": true,  "web": false, "prompt": "multi_agent/agents/04_visual_deck_builder.md", "output_schema": null },
+    { "id": "rules-auditor",        "role": "Rules Gate & Clarity Auditor",     "model_tier": "reasoning", "model": "Gemini Neon (High)", "write_tools": false, "web": false, "prompt": "multi_agent/agents/05_rules_auditor.md",       "output_schema": "audit_report.schema.json" },
+    { "id": "cloud-publisher",      "role": "Cloud Publisher & Sheet Manager",  "model_tier": "fast",      "model": "flash",              "write_tools": true,  "web": false, "prompt": "multi_agent/agents/06_cloud_publisher.md",     "output_schema": "publish_receipt.schema.json" }
   ],
-  "mandatory_rules": [85, 105, 110, 113, 116, 125, 129, 135, 136, 137, 138, 139, 140, 141]
+  "mandatory_rules": [85, 105, 110, 113, 116, 125, 129, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 158, 159, 160, 164, 166, 167, 170, 173, 174, 176, 177, 178, 179, 180, 181, 182]
 }

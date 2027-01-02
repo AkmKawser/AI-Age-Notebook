@@ -1,4 +1,6 @@
-# Agent-to-Agent Handoff Contract (`multi-agent-v2`)
+# Agent-to-Agent Handoff Contract (`multi-agent-v3`)
+
+> **Machine-Enforced Validation:** Every handoff below is now validated by JSON Schema files in this folder (`research_bundle.schema.json`, `note_draft.schema.json`, `audit_report.schema.json`, `publish_receipt.schema.json`) using `python engine/scripts/validate_handoff.py <schema_name> <payload.json>`.
 
 Every handoff between agents uses concise, structured JSON or Python specs — never vague prose summaries.
 
