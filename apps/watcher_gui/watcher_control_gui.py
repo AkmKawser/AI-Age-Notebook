@@ -2054,7 +2054,23 @@ class WatcherControlApp:
         self.scan_fixes_wrap = tk.Frame(t_scan, bg="#FFFFFF")
         self.scan_fixes_wrap.pack(fill="x", pady=(0, 8))
 
-        tk.Label(t_scan, text="SCAN OUTPUT", font=("Segoe UI", 8, "bold"), fg="#64748B", bg="#FFFFFF").pack(anchor="w", pady=(2, 4))
+        scan_hdr_row = tk.Frame(t_scan, bg="#FFFFFF")
+        scan_hdr_row.pack(fill="x", pady=(2, 4))
+        tk.Label(scan_hdr_row, text="SCAN OUTPUT", font=("Segoe UI", 8, "bold"), fg="#64748B", bg="#FFFFFF").pack(side="left")
+        tk.Button(
+            scan_hdr_row,
+            text="🧹 Clear All",
+            command=self._clear_scan_panel,
+            bg="#F1F5F9",
+            fg="#334155",
+            activebackground="#E2E8F0",
+            activeforeground="#0F172A",
+            font=("Segoe UI", 8, "bold"),
+            relief="flat",
+            padx=10,
+            pady=2,
+            cursor="hand2",
+        ).pack(side="right")
         self.scan_output_box = tk.Text(t_scan, font=("Segoe UI", 10), bg="#F8FAFC", fg="#0F172A", relief="solid", bd=1, padx=12, pady=10, wrap="word", state="disabled")
         scan_sb = ttk.Scrollbar(t_scan, orient="vertical", command=self.scan_output_box.yview)
         self.scan_output_box.configure(yscrollcommand=scan_sb.set)
@@ -2946,6 +2962,25 @@ class WatcherControlApp:
             f"git -C \"{REPO_ROOT}\" pull --rebase --autostash origin main; if ($LASTEXITCODE -ne 0) {{ Start-Sleep -Seconds 2; git -C \"{REPO_ROOT}\" pull --rebase --autostash origin main }}",
         ]
         self._run_cmd_async("GitHub Auto-Push", "Git Pull --Rebase --Autostash", cmd)
+
+    def _clear_scan_panel(self) -> None:
+        """Reset the Scan tab banner, clear any pending fix cards, and wipe the Scan Output box."""
+        if not hasattr(self, "_scan_tab"):
+            return
+        self.scan_banner.configure(bg="#F8FAFC", highlightbackground="#CBD5E1")
+        self.scan_banner_title.configure(text="Ready to scan", bg="#F8FAFC", fg="#334155")
+        self.scan_banner_sub.configure(
+            text="Cleared. Click 'Scan now' to check all watched Google Drive directories for new books.",
+            bg="#F8FAFC",
+            fg="#64748B",
+        )
+        if hasattr(self, "scan_fixes_wrap"):
+            for ch in self.scan_fixes_wrap.winfo_children():
+                ch.destroy()
+        self.scan_output_box.configure(state="normal")
+        self.scan_output_box.delete("1.0", "end")
+        self.scan_output_box.configure(state="disabled")
+        self._set_toast("Cleared Scan output panel.", "#0369A1")
 
     def _set_scan_panel(self, state: str, title: str, subtitle: str, body_lines: list[str], fix_items: list[tuple[str, str]] | None = None) -> None:
         """Update the dedicated clean Scan Status tab with per-item Copy Fix buttons."""

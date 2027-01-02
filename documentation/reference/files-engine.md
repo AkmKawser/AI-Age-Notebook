@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1666 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1667 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -215,6 +215,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `apps_script_sheet_drive_sync.gs` | Google Apps Script: Apps script sheet drive sync | Run inside Google Docs |
 | `audit_master_sheet.py` | Permanent read-only health auditor for the System Design Master Outline Google Sheet. | Run to report problems; changes nothing |
 | `audit_rendering.py` | scripts/audit_rendering.py Universal Zero-Failure Markdown & Diagram Rendering Auditor | Run to report problems; changes nothing |
+| `audit_sheet_formatting.py` | Audit (and optionally auto-heal) visual formatting consistency on Master Google Sheets. | Run to report problems; changes nothing |
 | `audit_source_completeness.py` | Layer 3 — 4-Dimension Universal Source Completeness Auditor (Rules 138, 140, 141, 142, 143). | Run to report problems; changes nothing |
 | `backup_watcher_to_drive.ps1` | Create/update a clean zip backup of watcher_gui/ + engine/state/ + launcher scripts on Google Drive. | Run in PowerShell |
 | `build_pro_c4_library.py` | Generate and scaffold the complete Pro C4-Plus diagram asset library (Rule 113). | Run to build a file, page or diagram |
