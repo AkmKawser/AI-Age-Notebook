@@ -640,3 +640,4 @@ engine/scripts/audit_sheet_formatting.py,Checking,new,,221,Audit (and optionally
 engine/scripts/pipeline_state.py,Shared,new,,231,"Lightweight per-note checkpoint state machine, trace logger, and token/cost tracker."
 engine/scripts/run_golden_evals.py,Shared,new,,84,Run frozen golden regression evals against handoff schemas and multi-agent invariants.
 engine/scripts/validate_handoff.py,Shared,new,,125,Validate multi-agent handoff JSON payloads against multi_agent/schemas/*.schema.json.
+engine/scripts/test_pipeline_engineering.py,Checking,new,,108,"Unit tests for handoff schema validation, checkpoint state machine, tracing, cost tracking, and golden evals."
