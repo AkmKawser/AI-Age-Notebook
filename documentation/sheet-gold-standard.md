@@ -52,6 +52,18 @@ Every new subject Master Sheet created in this repository (e.g., `Coding`, `AI`,
 - **Topic / Data Rows:** Fill `#FFFFFF` (White) · Font `Arial 9pt` · `verticalAlignment = TOP` · `wrapStrategy = WRAP` on `A:L` (`CLIP` on far-right switcher `M:T` so verbose notes never bloat row height) · `hyperlinkDisplayType = LINKED` · **Compact Rule 173 height:** **`24px`** (1 line) / **`36px`** (2 lines) / **`48px`** (3 lines), computed from `Cols A–C` only.
 - **Zero Banner Bleed:** Never insert a topic row directly above a `#0E1729` banner without copying canonical data-row formatting (`PASTE_FORMAT` + `PASTE_DATA_VALIDATION`) from an existing data row (Rule 177).
 - **Blank Column `A` on Child Rows (Rule 179):** Underneath a section/sub-section banner, leave Column `A` completely blank on child topic rows unless the user explicitly writes something there.
+- **ALL CAPS on Section Banners (Rule 180):** Every Purple/Magenta (`#FF00FF`), Green (`#00FF00`), and `▸` section banner MUST be `UPPERCASE`. Paste the `onEdit(e)` Apps Script below once under **Extensions → Apps Script** to auto-uppercase live manual edits:
+  ```javascript
+  function onEdit(e) {
+    const r = e.range;
+    if (r.getColumn() !== 1 || r.getRow() <= 1) return;
+    const bg = r.getBackground().toLowerCase();
+    const val = String(r.getValue() || "");
+    if ((bg === "#ff00ff" || bg === "#00ff00" || val.trim().startsWith("▸")) && val !== val.toUpperCase()) {
+      r.setValue(val.toUpperCase());
+    }
+  }
+  ```
 
 ---
 
