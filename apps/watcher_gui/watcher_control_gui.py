@@ -1493,8 +1493,8 @@ class WatcherControlApp:
         shell = tk.Frame(self.root, bg="#E2E8F0")
         shell.pack(fill="both", expand=True)
 
-        # Left Navigation Sidebar (265px fixed dark navy)
-        sidebar = tk.Frame(shell, bg="#0F172A", width=265)
+        # Left Navigation Sidebar (238px fixed dark navy)
+        sidebar = tk.Frame(shell, bg="#0F172A", width=238)
         sidebar.pack(side="left", fill="y")
         sidebar.pack_propagate(False)
 
@@ -1510,17 +1510,17 @@ class WatcherControlApp:
         tk.Label(sidebar, text="BACKGROUND DAEMONS", font=("Segoe UI", 7, "bold"), fg="#64748B", bg="#0F172A", anchor="w", padx=16, pady=4).pack(fill="x")
         for w in WATCHERS:
             short_title = w["title"].replace(" Reference Sync", " Sync").replace(" <-> ", " ↔ ")
-            if len(short_title) > 22:
-                short_title = short_title[:21] + "…"
+            if len(short_title) > 20:
+                short_title = short_title[:19] + "…"
             self._make_nav_item(sidebar, w["script"], w["icon"], short_title)
 
-        tk.Frame(sidebar, bg="#1E293B", height=1).pack(fill="x", padx=14, pady=6)
-        tk.Label(sidebar, text="SYSTEM & AUDIT", font=("Segoe UI", 7, "bold"), fg="#64748B", bg="#0F172A", anchor="w", padx=16, pady=4).pack(fill="x")
-        self._make_nav_item(sidebar, "audit", "📋", "Tasks, Git & Console")
+        # Center + Right Persistent Resizable Split (Single Panel | Draggable Divider | Always-Visible Tasks/Git/Console!)
+        paned = tk.PanedWindow(shell, orient="horizontal", bg="#CBD5E1", sashwidth=5, sashrelief="flat", bd=0)
+        paned.pack(side="left", fill="both", expand=True)
 
-        # Right Single-Panel Content Stage (100% remaining width & height!)
-        stage_outer = tk.Frame(shell, bg="#F1F5F9")
-        stage_outer.pack(side="left", fill="both", expand=True)
+        stage_outer = tk.Frame(paned, bg="#F1F5F9")
+        paned.add(stage_outer, stretch="always", minsize=540)
+        self._main_paned = paned
 
         canvas = tk.Canvas(stage_outer, bg="#F1F5F9", highlightthickness=0)
         vsb = ttk.Scrollbar(stage_outer, orient="vertical", command=canvas.yview)
@@ -1859,12 +1859,12 @@ class WatcherControlApp:
                 "hdr_var": sub_hdr_var, "tree": detail_tree,
             }
 
-        # ── AUDIT / CONSOLE PANEL (Full-Width Tabbed Inspector) ──────
-        right_wrap = tk.Frame(self.cards_frame, bg="#FFFFFF", highlightbackground="#CBD5E1", highlightthickness=1)
-        self._panels["audit"] = right_wrap
+        # ── RIGHT DOCKED PANEL (Always Visible): Tasks, Git & Console ──────
+        right_wrap = tk.Frame(self._main_paned, bg="#FFFFFF", highlightbackground="#CBD5E1", highlightthickness=1)
+        self._main_paned.add(right_wrap, stretch="never", minsize=380, width=520)
 
         self.nb = ttk.Notebook(right_wrap)
-        self.nb.pack(fill="both", expand=True, padx=8, pady=8)
+        self.nb.pack(fill="both", expand=True, padx=6, pady=6)
 
         # TAB 1: Completed vs. Incomplete Watcher Tasks (Crisp short tab label so all 5 tabs ALWAYS fit!)
         t_tasks = tk.Frame(self.nb, bg="#FFFFFF", padx=8, pady=8)
