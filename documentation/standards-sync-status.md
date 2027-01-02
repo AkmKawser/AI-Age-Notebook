@@ -1,7 +1,7 @@
 # Standards Sync Status (Auto-Generated · Dual Doc/Slide v3)
 
 > Managed by `engine/scripts/watch_standards_sync.py`. Do not edit by hand.
-> **Last Scan:** `2027-01-02 17:48` · **Doc Hash:** `DOC-1ec7ade4` · **Slide Hash:** `SLD-d8fa5254` · **Sheet Live Read:** `False`
+> **Last Scan:** `2027-01-02 17:50` · **Doc Hash:** `DOC-5ac0f361` · **Slide Hash:** `SLD-166ab33f` · **Sheet Live Read:** `False`
 > **Master Sheet:** [`1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`](https://docs.google.com/spreadsheets/d/1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0/edit)
 
 ## 1. Summary Dashboard
@@ -17,21 +17,21 @@ Total Topics: **352** · Planned: **164**
 
 | Track | Component | File | SHA8 |
 |---|---|---|---|
-| Doc | 9-Section Note Standard (Rule 116/138/151) | `documentation/note-gold-standard.md` | `5f0b9daa` |
+| Doc | 9-Section Note Standard (Rule 116/138/151) | `documentation/note-gold-standard.md` | `5b4ee2fe` |
 | Doc | Universal Note Builder (Rule 151) | `engine/scripts/universal_note_builder.py` | `bae457ca` |
 | Slide | Cartoon Movie Slide Standard (Rule 152) | `documentation/slide-gold-standard.md` | `ed8741b4` |
 | Slide | Cartoon Movie Engine (Rule 152) | `engine/scripts/render_cartoon_movie.py` | `912620f2` |
 | Doc | Pro C4-Plus 4K Diagram Engine | `engine/scripts/pro_c4_diagrams.py` | `2c0e4f32` |
 | Slide | Universal Opener Module | `engine/scripts/gdocs_notes/slides/universal_opener.py` | `3f13e803` |
-| Doc + Slide | Universal Rules | `rules/universal_rules.md` | `be5f900e` |
-| Doc | System Design Rules | `rules/rules-development.md` | `008bea7f` |
+| Doc + Slide | Universal Rules | `rules/universal_rules.md` | `6cb9d5f1` |
+| Doc | System Design Rules | `rules/rules-system_design.md` | `missing` |
 | Slide | Rules Gate Checker | `engine/scripts/watch_rules_gate.py` | `2b0bfe98` |
 
-## 3. Slide Sync — Synced (`SLD-d8fa5254`) — 0
+## 3. Slide Sync — Synced (`SLD-166ab33f`) — 0
 
 _None currently match the active slide standard hash._
 
-## 4. Doc Sync — Synced (`DOC-1ec7ade4`) — 0
+## 4. Doc Sync — Synced (`DOC-5ac0f361`) — 0
 
 _None currently match the active doc standard hash._
 
