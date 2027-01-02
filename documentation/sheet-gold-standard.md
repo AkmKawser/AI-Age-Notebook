@@ -51,6 +51,7 @@ Every new subject Master Sheet created in this repository (e.g., `Coding`, `AI`,
 - **Section Banner Rows (`▸  SECTION NAME`):** Fill `#0E1729` (Dark Navy) · Font `Arial 10pt Bold` · Text `#FBD34D` (Gold) · `verticalAlignment = MIDDLE` · `wrapStrategy = CLIP` · Compact height **`28px`**.
 - **Topic / Data Rows:** Fill `#FFFFFF` (White) · Font `Arial 9pt` · `verticalAlignment = TOP` · `wrapStrategy = WRAP` on `A:L` (`CLIP` on far-right switcher `M:T` so verbose notes never bloat row height) · `hyperlinkDisplayType = LINKED` · **Compact Rule 173 height:** **`24px`** (1 line) / **`36px`** (2 lines) / **`48px`** (3 lines), computed from `Cols A–C` only.
 - **Zero Banner Bleed:** Never insert a topic row directly above a `#0E1729` banner without copying canonical data-row formatting (`PASTE_FORMAT` + `PASTE_DATA_VALIDATION`) from an existing data row (Rule 177).
+- **Blank Column `A` on Child Rows (Rule 179):** Underneath a section/sub-section banner, leave Column `A` completely blank on child topic rows unless the user explicitly writes something there.
 
 ---
 
