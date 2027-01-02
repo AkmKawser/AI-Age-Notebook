@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-02 04:09:24 PM",
-  "prev_scan_at": "2027-01-02 04:03:16 PM",
+  "updated_at": "2027-01-02 04:15:22 PM",
+  "prev_scan_at": "2027-01-02 04:09:24 PM",
   "prev_count": 142,
   "count": 142,
   "last_scan_diff": {
@@ -3003,7 +3003,5 @@
       "createdTime": "",
       "modifiedTime": "2024-01-26T12:55:13.253Z"
     }
-  },
-  "coverage_updated_at": "2027-01-02 04:09:25 PM",
-  "written_notes_by_category": {}
+  }
 }
