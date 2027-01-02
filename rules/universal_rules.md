@@ -2356,5 +2356,13 @@ _Dedicated standard for all animated Google Slides presentations across every su
   2. **Refuse to Proceed Until Downloaded:** If `chat/` or `chat/chatLog.md` is missing locally, **NO chatting, editing, or task execution may happen.** The agent MUST immediately stop and tell the user to download the chat log from Google Drive folder **`Chatlog (never delete)`** (`https://drive.google.com/drive/folders/1THPThpFC3lfHU2H-59Yo-fZPUQp7UR_T` — or run `powershell -File engine/scripts/sync_chatlog_drive.ps1 -Download`), and **keep repeating this instruction on every turn until `chat/chatLog.md` is present on the local PC.**
 
 
+### Rule 176: Google Drive URLs Only for Source Links & Source Locations (Never Local PC Paths — Mandatory, All Projects, added 2027-01-02)
+
+- **Directive (Mandatory — Universal Across ALL Sheets, Docs, Rules & Notes):** Every `Source Link`, `Source URL`, and `Source Location` across all Master Sheets (`Development Index`, `Artificial Intelligence`, `Coding`), `_NoteSourcesDB`, study notes, and rules **MUST** point to the canonical **Google Drive URL** (`https://drive.google.com/file/d/<FILE_ID>/view` or `https://drive.google.com/drive/folders/<FOLDER_ID>`) — **NEVER** a manual local PC path (`C:\...`, `My Drive/...` without a clickable Drive URL, or desktop mount path).
+- **Why:** Ensures every source link works identically across any PC, browser, or AI agent without depending on a single machine's local filesystem.
+- **Privacy Reminder:** Never expose personal email addresses (`@gmail.com`) in public `README.md` or public documentation; write `Google Drive` instead.
+
+
+
 
 
