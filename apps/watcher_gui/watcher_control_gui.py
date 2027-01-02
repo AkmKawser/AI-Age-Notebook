@@ -1576,141 +1576,215 @@ class WatcherControlApp:
         self._pt_wrap_labels: list[tk.Label] = []
         pt_card.bind("<Configure>", lambda e: self._update_pt_wrap(e.width), add="+")
 
-        # ── PANEL 2: PDF Book Library Watcher (ONE Unified Panel Containing Both Related Book Tables) ──
-        pdf_card = tk.Frame(self.cards_frame, bg="#FFFFFF", padx=16, pady=14, highlightbackground="#CBD5E1", highlightthickness=1)
+        # ── PANEL 2: Library Dashboard (Exact Match to User's Modern Pastel Card Design) ──
+        pdf_card = tk.Frame(self.cards_frame, bg="#F2F5FA", padx=4, pady=2)
         self._panels[PDF_WATCHER_SCRIPT] = pdf_card
 
-        # Row 1: Dot + Title on Left | State Pill + Task Pill on Right
-        ptop = tk.Frame(pdf_card, bg="#FFFFFF")
-        ptop.pack(fill="x")
-        self.pdf_dot = tk.Label(ptop, text="○", font=("Segoe UI", 13, "bold"), fg="#94A3B8", bg="#FFFFFF", width=2)
-        self.pdf_dot.pack(side="left")
-        tk.Label(ptop, text=f"📚 {PDF_WATCHER_TITLE}", font=("Segoe UI", 11, "bold"), fg="#0F172A", bg="#FFFFFF").pack(side="left", padx=(2, 6))
-        self.pdf_state_lbl = tk.Label(ptop, text="○ STOPPED", font=("Consolas", 8, "bold"), fg="#64748B", bg="#F1F5F9", padx=8, pady=3)
-        self.pdf_state_lbl.pack(side="right")
-        self.pdf_pill = tk.Label(ptop, text="…", font=("Segoe UI", 8, "bold"), fg="#065F46", bg="#ECFDF5", padx=7, pady=3, cursor="hand2")
-        self.pdf_pill.pack(side="right", padx=(0, 6))
-        self.pdf_pill.bind("<Button-1>", lambda e: self.focus_watcher_tasks(PDF_WATCHER_TITLE))
+        # Workspace Hero Intro
+        intro = tk.Frame(pdf_card, bg="#F2F5FA")
+        intro.pack(fill="x", pady=(0, 12))
+        tk.Label(intro, text="LIBRARY WORKSPACE", font=("Segoe UI", 8, "bold"), fg="#60718B", bg="#F2F5FA").pack(anchor="w")
+        tk.Label(intro, text="Library Dashboard", font=("Segoe UI", 24, "bold"), fg="#18253B", bg="#F2F5FA").pack(anchor="w", pady=(1, 2))
+        tk.Label(intro, text="Monitor Drive books, sync status and pending updates.", font=("Segoe UI", 10), fg="#61718A", bg="#F2F5FA").pack(anchor="w")
 
-        # Row 2: Wrapped Description
-        pdesc = tk.Label(pdf_card, text="Auto-polls Drive every 5 min · Tracks Prev → Now count, New Books, Titles, Authors, Folders & Upload Order (PDF-only).", font=("Segoe UI", 9), fg="#475569", bg="#FFFFFF", anchor="w", justify="left")
-        pdesc.pack(fill="x", padx=(24, 0), pady=(2, 0))
-        pdf_card.bind("<Configure>", lambda e, l=pdesc: l.configure(wraplength=max(260, e.width - 52)))
+        # Section 1: Watcher status card
+        ws_card = tk.Frame(pdf_card, bg="#FFFFFF", padx=18, pady=14, highlightbackground="#DCE3ED", highlightthickness=1)
+        ws_card.pack(fill="x", pady=(0, 12))
 
-        # Row 3: 2-Stage Scan/Job Badges (Left) + Full Unclipped Action Buttons (Right)
-        pctrl = tk.Frame(pdf_card, bg="#FFFFFF")
-        pctrl.pack(fill="x", padx=(24, 0), pady=(6, 0))
-        self.pdf_scan_badge = tk.Label(pctrl, text="🔍 Scan: …", font=("Segoe UI", 8, "bold"), fg="#475569", bg="#F1F5F9", padx=8, pady=3)
-        self.pdf_scan_badge.pack(side="left", padx=(0, 6))
-        self.pdf_job_badge = tk.Label(pctrl, text="✅ Job: …", font=("Segoe UI", 8, "bold"), fg="#475569", bg="#F1F5F9", padx=8, pady=3)
-        self.pdf_job_badge.pack(side="left")
+        ws_head = tk.Frame(ws_card, bg="#FFFFFF")
+        ws_head.pack(fill="x")
+        ws_title_col = tk.Frame(ws_head, bg="#FFFFFF")
+        ws_title_col.pack(side="left")
+        tk.Label(ws_title_col, text="SYSTEM OVERVIEW", font=("Segoe UI", 8, "bold"), fg="#60718B", bg="#FFFFFF").pack(anchor="w")
+        ws_t_row = tk.Frame(ws_title_col, bg="#FFFFFF")
+        ws_t_row.pack(anchor="w")
+        self.pdf_dot = tk.Label(ws_t_row, text="●", font=("Segoe UI", 11, "bold"), fg="#94A3B8", bg="#FFFFFF")
+        self.pdf_dot.pack(side="left", padx=(0, 5))
+        tk.Label(ws_t_row, text="Watcher status", font=("Segoe UI", 15, "bold"), fg="#18253B", bg="#FFFFFF").pack(side="left")
+        self.pdf_state_lbl = tk.Label(ws_t_row, text="○ STOPPED", font=("Segoe UI", 8, "bold"), fg="#64748B", bg="#F1F5F9", padx=8, pady=3)
+        self.pdf_state_lbl.pack(side="left", padx=(10, 0))
 
-        pbtns = tk.Frame(pctrl, bg="#FFFFFF")
-        pbtns.pack(side="right")
-        self.pdf_toggle_btn = self._btn(pbtns, "▶ Start", "#059669", self.toggle_pdf_daemon, px=7, py=3, font_sz=8)
-        self.pdf_toggle_btn.pack(side="left", padx=2)
-        self._btn(pbtns, "🔍 Scan", "#B45309", self.force_pdf_scan, px=7, py=3, font_sz=8).pack(side="left", padx=2)
-        self._btn(pbtns, "⚡ Force Complete", "#0D9488", lambda: self.force_complete_watcher(PDF_WATCHER_TITLE), px=7, py=3, font_sz=8).pack(side="left", padx=2)
-        self._btn(pbtns, "📄 Report", "#64748B", lambda: self.show_file_in_console(STATE_DIR / "pdf_library_status.md", "PDF Library Report"), px=6, py=3, font_sz=8).pack(side="left", padx=2)
-
-        self.pdf_sb, self.pdf_accent, self.pdf_lbl = self._make_wrapped_status_bar(
-            pdf_card, "Checking PDF snapshot…", bg="#ECFDF5", accent_col="#059669", fg="#065F46", bold=True,
+        pbtns = tk.Frame(ws_head, bg="#FFFFFF")
+        pbtns.pack(side="right", pady=4)
+        self.pdf_toggle_btn = tk.Button(
+            pbtns, text="Stop", command=self.toggle_pdf_daemon,
+            bg="#FCE8E8", fg="#A5222D", activebackground="#F9D6D6", activeforeground="#7F1D1D",
+            relief="flat", bd=0, padx=14, pady=6, font=("Segoe UI", 9, "bold"), cursor="hand2",
         )
+        self.pdf_toggle_btn.pack(side="left", padx=3)
+        self._btn(pbtns, "Scan now", "#315DD8", self.force_pdf_scan, px=14, py=6, font_sz=9).pack(side="left", padx=3)
+        self._btn(pbtns, "Force complete", "#087C68", lambda: self.force_complete_watcher(PDF_WATCHER_TITLE), px=14, py=6, font_sz=9).pack(side="left", padx=3)
+        self._btn(pbtns, "Report", "#253853", lambda: self.show_file_in_console(STATE_DIR / "pdf_library_status.md", "PDF Library Report"), px=14, py=6, font_sz=9).pack(side="left", padx=3)
 
-        # Global Multi-Directory New-Book / New-Folder Monitor Banner (with 1-click Jump!)
-        self.gm_bar = tk.Frame(pdf_card, bg="#FFFBEB", padx=12, pady=8, highlightbackground="#F59E0B", highlightthickness=1)
-        self.gm_bar.pack(fill="x", padx=(24, 0), pady=(8, 0))
-        self.gm_var = tk.StringVar(value="🔔 Global Directory Monitor: Checking AI, Development & Coding folders…")
-        self.gm_lbl = tk.Label(self.gm_bar, textvariable=self.gm_var, font=("Segoe UI", 9, "bold"), fg="#92400E", bg="#FFFBEB", anchor="w", justify="left")
-        self.gm_lbl.pack(side="left", fill="x", expand=True)
+        pills_row = tk.Frame(ws_card, bg="#FFFFFF")
+        pills_row.pack(fill="x", pady=(10, 4))
+        self.pdf_pill = tk.Label(pills_row, text="…", font=("Segoe UI", 9, "bold"), fg="#116749", bg="#E5F6EE", padx=10, pady=3, cursor="hand2")
+        self.pdf_pill.pack(side="left", padx=(0, 8))
+        self.pdf_pill.bind("<Button-1>", lambda e: self.focus_watcher_tasks(PDF_WATCHER_TITLE))
+        self.pdf_scan_badge = tk.Label(pills_row, text="Scan: …", font=("Segoe UI", 9, "bold"), fg="#116749", bg="#E5F6EE", padx=10, pady=3)
+        self.pdf_scan_badge.pack(side="left", padx=(0, 8))
+        self.pdf_job_badge = tk.Label(pills_row, text="Job: …", font=("Segoe UI", 9, "bold"), fg="#945000", bg="#FFF0D8", padx=10, pady=3)
+        self.pdf_job_badge.pack(side="left", padx=(0, 8))
+        tk.Label(pills_row, text="Auto-poll interval · 5 min", font=("Segoe UI", 9), fg="#5E7088", bg="#FFFFFF").pack(side="left", padx=(4, 0))
+
+        self.pdf_sb = tk.Frame(ws_card, bg="#F8FAFC")
+        self.pdf_sb.pack(fill="x", pady=(6, 0))
+        self.pdf_accent = tk.Frame(self.pdf_sb, bg="#087C68", width=4)
+        self.pdf_accent.pack(side="left", fill="y")
+        self.pdf_lbl = tk.Label(self.pdf_sb, text="Checking PDF snapshot…", font=("Segoe UI", 9), fg="#33455E", bg="#F8FAFC", anchor="w", justify="left", padx=10, pady=5)
+        self.pdf_lbl.pack(side="left", fill="x", expand=True)
+        ws_card.bind("<Configure>", lambda e, l=self.pdf_lbl: l.configure(wraplength=max(260, e.width - 70)), add="+")
+
+        # Section 2: Book Inventory (3 Pastel Subject Cards!)
+        inv_card = tk.Frame(pdf_card, bg="#FFFFFF", padx=18, pady=14, highlightbackground="#DCE3ED", highlightthickness=1)
+        inv_card.pack(fill="x", pady=(0, 12))
+
+        inv_head = tk.Frame(inv_card, bg="#FFFFFF")
+        inv_head.pack(fill="x", pady=(0, 10))
+        inv_title_col = tk.Frame(inv_head, bg="#FFFFFF")
+        inv_title_col.pack(side="left")
+        tk.Label(inv_title_col, text="BROWSE BY SUBJECT", font=("Segoe UI", 8, "bold"), fg="#60718B", bg="#FFFFFF").pack(anchor="w")
+        tk.Label(inv_title_col, text="Book Inventory", font=("Segoe UI", 15, "bold"), fg="#18253B", bg="#FFFFFF").pack(anchor="w")
+        self.pdf_total_pill_var = tk.StringVar(value="0 total books")
+        tk.Label(inv_head, textvariable=self.pdf_total_pill_var, font=("Segoe UI", 9, "bold"), fg="#44546D", bg="#EDF1F7", padx=12, pady=5).pack(side="right")
+
+        cards_grid = tk.Frame(inv_card, bg="#FFFFFF")
+        cards_grid.pack(fill="x")
+        for ci in range(3):
+            cards_grid.grid_columnconfigure(ci, weight=1, uniform="subjcards")
+
+        self._subj_cards: dict[str, dict] = {}
+        card_defs = [
+            ("Artificial Intelligence", "AI", "#F0EAFF", "#D7C6FC", "#5931A8"),
+            ("Development", "▣", "#E3F5ED", "#B3DFCC", "#11694C"),
+            ("Coding", "</>", "#E7EFFF", "#C2D4FB", "#2856A4"),
+        ]
+        for ci, (s_name, sym, bg_c, brd_c, ink_c) in enumerate(card_defs):
+            padx = (0, 8) if ci == 0 else ((8, 0) if ci == 2 else (4, 4))
+            cf = tk.Frame(cards_grid, bg=bg_c, padx=16, pady=14, highlightbackground=brd_c, highlightthickness=2, cursor="hand2")
+            cf.grid(row=0, column=ci, sticky="nsew", padx=padx)
+            sym_lbl = tk.Label(cf, text=sym, font=("Segoe UI", 11, "bold"), fg=ink_c, bg="#FFFFFF", width=4, pady=4, cursor="hand2")
+            sym_lbl.pack(anchor="w")
+            ttl_lbl = tk.Label(cf, text=s_name, font=("Segoe UI", 14, "bold"), fg=ink_c, bg=bg_c, anchor="w", cursor="hand2")
+            ttl_lbl.pack(anchor="w", pady=(8, 2))
+            cnt_var = tk.StringVar(value="0 books →")
+            cnt_lbl = tk.Label(cf, textvariable=cnt_var, font=("Segoe UI", 10, "bold"), fg=ink_c, bg=bg_c, anchor="w", cursor="hand2")
+            cnt_lbl.pack(anchor="w")
+            for w_el in (cf, sym_lbl, ttl_lbl, cnt_lbl):
+                w_el.bind("<Button-1>", lambda _e, sn=s_name: self._toggle_subject_card(sn))
+            self._subj_cards[s_name] = {"frame": cf, "border": brd_c, "ink": ink_c, "cnt_var": cnt_var}
+
+        # Section 3: Global monitor banner (soft warm amber #FFF8E9)
+        self.gm_bar = tk.Frame(pdf_card, bg="#FFF8E9", padx=18, pady=12, highlightbackground="#F0D39A", highlightthickness=1)
+        self.gm_bar.pack(fill="x", pady=(0, 12))
+        gm_left = tk.Frame(self.gm_bar, bg="#FFF8E9")
+        gm_left.pack(side="left", fill="x", expand=True)
+        self.gm_eyebrow = tk.Label(gm_left, text="GLOBAL MONITOR", font=("Segoe UI", 8, "bold"), fg="#945000", bg="#FFF8E9")
+        self.gm_eyebrow.pack(anchor="w")
+        self.gm_var = tk.StringVar(value="Checking watched directories across AI, Development & Coding…")
+        self.gm_lbl = tk.Label(gm_left, textvariable=self.gm_var, font=("Segoe UI", 10, "bold"), fg="#854900", bg="#FFF8E9", anchor="w", justify="left")
+        self.gm_lbl.pack(anchor="w", fill="x", pady=(2, 0))
         self.gm_jump_target: tuple[str, str] = ("All", "All")
-        self.gm_jump_btn = self._btn(self.gm_bar, "↪ Jump", "#D97706", self._jump_to_global_alert, px=10, py=3, font_sz=8)
-        self.gm_jump_btn.pack(side="right", padx=(10, 0))
-        pdf_card.bind("<Configure>", lambda e, l=self.gm_lbl: l.configure(wraplength=max(220, e.width - 170)), add="+")
+        self.gm_jump_btn = tk.Button(
+            self.gm_bar, text="View pending ↓", command=self._jump_to_global_alert,
+            bg="#FFE6B2", fg="#784300", activebackground="#FCD589", relief="flat", bd=0,
+            padx=14, pady=7, font=("Segoe UI", 9, "bold"), cursor="hand2",
+        )
+        self.gm_jump_btn.pack(side="right", padx=(12, 0))
+        pdf_card.bind("<Configure>", lambda e, l=self.gm_lbl: l.configure(wraplength=max(260, e.width - 210)), add="+")
 
-        # Polished 2-Layer Cascading Filter Bar (Layer 1: Subject (N) -> Layer 2: Sub-Section (N))
-        fbar = tk.Frame(pdf_card, bg="#EEF2FF", padx=12, pady=8, highlightbackground="#A5B4FC", highlightthickness=1)
-        fbar.pack(fill="x", padx=(24, 0), pady=(6, 0))
-        tk.Label(fbar, text="📂 Subject:", font=("Segoe UI", 9, "bold"), fg="#1E1B4B", bg="#EEF2FF").pack(side="left")
+        # Section 4: Tracked PDF Books (Subject + Sub-section + Search bar + Table)
+        trk_card = tk.Frame(pdf_card, bg="#FFFFFF", padx=18, pady=14, highlightbackground="#DCE3ED", highlightthickness=1)
+        trk_card.pack(fill="x", pady=(0, 12))
+
+        tk.Label(trk_card, text="LIBRARY RECORDS", font=("Segoe UI", 8, "bold"), fg="#60718B", bg="#FFFFFF").pack(anchor="w")
+        self.pdf_new_hdr_var = tk.StringVar(value="Tracked PDF Books")
+        tk.Label(trk_card, textvariable=self.pdf_new_hdr_var, font=("Segoe UI", 15, "bold"), fg="#18253B", bg="#FFFFFF").pack(anchor="w")
+        self.pdf_filter_count_var = tk.StringVar(value="Showing: All")
+        tk.Label(trk_card, textvariable=self.pdf_filter_count_var, font=("Segoe UI", 9), fg="#61718A", bg="#FFFFFF").pack(anchor="w", pady=(1, 8))
+
+        fbar = tk.Frame(trk_card, bg="#FFFFFF")
+        fbar.pack(fill="x", pady=(0, 8))
+        f_subj = tk.Frame(fbar, bg="#FFFFFF")
+        f_subj.pack(side="left", padx=(0, 12))
+        tk.Label(f_subj, text="Subject", font=("Segoe UI", 8, "bold"), fg="#53637B", bg="#FFFFFF").pack(anchor="w")
         self.pdf_subj_var = tk.StringVar(value="All")
         self.pdf_subj_cb = ttk.Combobox(
-            fbar, textvariable=self.pdf_subj_var, state="readonly", width=24,
+            f_subj, textvariable=self.pdf_subj_var, state="readonly", width=24,
             values=list(SUBJECT_SUBSECTIONS.keys()), font=("Segoe UI", 9),
         )
-        self.pdf_subj_cb.pack(side="left", padx=(6, 10))
+        self.pdf_subj_cb.pack(anchor="w", pady=(2, 0))
         self.pdf_subj_cb.bind("<<ComboboxSelected>>", self._on_pdf_subject_changed)
 
-        tk.Label(fbar, text="➜  Sub-Section:", font=("Segoe UI", 9, "bold"), fg="#0F766E", bg="#EEF2FF").pack(side="left")
+        f_sub = tk.Frame(fbar, bg="#FFFFFF")
+        f_sub.pack(side="left", padx=(0, 12))
+        tk.Label(f_sub, text="Sub-section", font=("Segoe UI", 8, "bold"), fg="#53637B", bg="#FFFFFF").pack(anchor="w")
         self.pdf_subsec_var = tk.StringVar(value="All")
         self.pdf_subsec_cb = ttk.Combobox(
-            fbar, textvariable=self.pdf_subsec_var, state="readonly", width=34,
+            f_sub, textvariable=self.pdf_subsec_var, state="readonly", width=32,
             values=["All"], font=("Segoe UI", 9),
         )
-        self.pdf_subsec_cb.pack(side="left", padx=(6, 10))
+        self.pdf_subsec_cb.pack(anchor="w", pady=(2, 0))
         self.pdf_subsec_cb.bind("<<ComboboxSelected>>", lambda _e=None: self._render_pdf_filtered_tables())
 
-        self.pdf_filter_count_var = tk.StringVar(value="Showing: All")
-        tk.Label(
-            fbar, textvariable=self.pdf_filter_count_var,
-            font=("Segoe UI", 8, "bold"), fg="#312E81", bg="#FFFFFF", padx=10, pady=3,
-            highlightbackground="#C7D2FE", highlightthickness=1,
-        ).pack(side="right")
-
-        # Domain / Sub-Section Book Count History Strip (shows exact counts per sub-domain!)
-        self.pdf_counts_var = tk.StringVar(value="Loading domain book counts…")
-        self.pdf_counts_lbl = tk.Label(
-            pdf_card, textvariable=self.pdf_counts_var,
-            font=("Segoe UI", 8), fg="#334155", bg="#F8FAFC", padx=10, pady=4,
-            anchor="w", justify="left", highlightbackground="#E2E8F0", highlightthickness=1,
+        f_search = tk.Frame(fbar, bg="#FFFFFF")
+        f_search.pack(side="right")
+        tk.Label(f_search, text="Search", font=("Segoe UI", 8, "bold"), fg="#53637B", bg="#FFFFFF").pack(anchor="w")
+        self.pdf_search_var = tk.StringVar(value="")
+        search_ent = tk.Entry(
+            f_search, textvariable=self.pdf_search_var, width=28, font=("Segoe UI", 9),
+            bg="#FFFFFF", fg="#23334C", relief="solid", bd=1, highlightthickness=0,
         )
-        self.pdf_counts_lbl.pack(fill="x", padx=(24, 0), pady=(4, 0))
-        pdf_card.bind("<Configure>", lambda e, l=self.pdf_counts_lbl: l.configure(wraplength=max(260, e.width - 56)), add="+")
+        search_ent.pack(anchor="w", pady=(2, 0), ipady=4)
+        self.pdf_search_var.trace_add("write", lambda *_a: self._render_pdf_filtered_tables())
+
+        self.pdf_counts_var = tk.StringVar(value="")
+        self.pdf_counts_lbl = tk.Label(trk_card, textvariable=self.pdf_counts_var, font=("Segoe UI", 8), fg="#5E7088", bg="#FFFFFF", anchor="w", justify="left")
+        self.pdf_counts_lbl.pack(fill="x", pady=(0, 6))
+        trk_card.bind("<Configure>", lambda e, l=self.pdf_counts_lbl: l.configure(wraplength=max(260, e.width - 40)), add="+")
 
         self._last_pdf_recent_books: list[dict] = []
         self._last_pdf_all_books: list[dict] = []
 
-        # Sub-table A (inside PDF Book Library Watcher): Tracked PDF Books
-        new_hdr = tk.Frame(pdf_card, bg="#FFFBEB", padx=8, pady=4)
-        new_hdr.pack(fill="x", pady=(6, 0), padx=(24, 0))
-        self.pdf_new_hdr_var = tk.StringVar(value="Tracked PDF Books (Newest Google Drive Upload First — Latest at Top)")
-        tk.Label(new_hdr, textvariable=self.pdf_new_hdr_var, font=("Segoe UI", 9, "bold"), fg="#92400E", bg="#FFFBEB").pack(side="left")
-
         pdf_cols = (
-            ("ord", "#", 28, False, "center"),
-            ("note_sync", "Note Sync", 112, False, "center"),
-            ("html_sync", "HTML Sync", 115, False, "center"),
-            ("title", "Book Title", 185, True, "w"),
-            ("author", "Author", 115, False, "w"),
-            ("folder", "Drive Directory (Last 4–5 Levels)", 230, True, "w"),
-            ("drive_at", "Added to Drive (12h)", 132, False, "w"),
-            ("synced_at", "Synced At (12h)", 132, False, "w"),
+            ("ord", "#", 32, False, "center"),
+            ("note_sync", "Note sync", 115, False, "center"),
+            ("html_sync", "HTML sync", 115, False, "center"),
+            ("title", "Book title", 220, True, "w"),
+            ("author", "Author", 145, False, "w"),
+            ("folder", "Drive directory", 240, True, "w"),
+            ("drive_at", "Added to Drive", 136, False, "w"),
+            ("synced_at", "Synced at", 136, False, "w"),
         )
-        _, self.pdf_books_tree = self._make_scrollable_tree(pdf_card, pdf_cols, height=7)
+        pdf_tw, self.pdf_books_tree = self._make_scrollable_tree(trk_card, pdf_cols, height=9)
+        pdf_tw.pack_configure(padx=0)
 
-        # Sub-table B (NESTED INSIDE PDF Book Library Watcher): Book → Note & HTML Content Updates Pending
-        bn_hdr = tk.Frame(pdf_card, bg="#EDE9FE", padx=8, pady=4, highlightbackground="#C4B5FD", highlightthickness=1)
-        bn_hdr.pack(fill="x", pady=(10, 0), padx=(24, 0))
-        self.bn_hdr_var = tk.StringVar(value="📚 Book → Note & HTML Content Updates Pending (0)")
-        tk.Label(bn_hdr, textvariable=self.bn_hdr_var, font=("Segoe UI", 9, "bold"), fg="#5B21B6", bg="#EDE9FE").pack(side="left")
-        self._btn(bn_hdr, "🤖 Send Book(s) to Agent", "#6D28D9", self.send_missing_book_to_agent, px=8, py=2, font_sz=8).pack(side="right")
+        # Section 5: Action Queue — Book -> Note & HTML Updates (Lavender header #F6F1FF)
+        bn_card = tk.Frame(pdf_card, bg="#FFFFFF", highlightbackground="#DCE3ED", highlightthickness=1)
+        bn_card.pack(fill="x", pady=(0, 12))
 
-        bn_desc = tk.Label(
-            pdf_card,
-            text="Showing ONLY books missing integration in existing written Notes or paired HTML Decks. Planned Only & fully synced books are excluded.",
-            font=("Segoe UI", 8), fg="#4C1D95", bg="#FFFFFF", anchor="w", justify="left",
-        )
-        bn_desc.pack(fill="x", padx=(24, 0), pady=(3, 3))
-        pdf_card.bind("<Configure>", lambda e, l=bn_desc: l.configure(wraplength=max(260, e.width - 52)), add="+")
+        bn_hdr = tk.Frame(bn_card, bg="#F6F1FF", padx=18, pady=12)
+        bn_hdr.pack(fill="x")
+        bn_left = tk.Frame(bn_hdr, bg="#F6F1FF")
+        bn_left.pack(side="left")
+        tk.Label(bn_left, text="ACTION QUEUE", font=("Segoe UI", 8, "bold"), fg="#6030AA", bg="#F6F1FF").pack(anchor="w")
+        self.bn_hdr_var = tk.StringVar(value="Book → Note & HTML Updates (0)")
+        tk.Label(bn_left, textvariable=self.bn_hdr_var, font=("Segoe UI", 14, "bold"), fg="#18253B", bg="#F6F1FF").pack(anchor="w")
+        tk.Label(bn_left, text="Showing ONLY books missing integration in existing written Notes or paired HTML Decks.", font=("Segoe UI", 9), fg="#61718A", bg="#F6F1FF").pack(anchor="w")
+        self._btn(bn_hdr, "Send book(s) to agent", "#315DD8", self.send_missing_book_to_agent, px=14, py=7, font_sz=9).pack(side="right")
 
         bn_cols = (
-            ("ord", "#", 28, False, "center"),
-            ("missing", "Status", 122, False, "center"),
-            ("title", "Book Title", 200, True, "w"),
-            ("author", "Author", 130, True, "w"),
-            ("category", "Category", 125, False, "w"),
-            ("drive_at", "Added to Drive (12h)", 140, False, "w"),
+            ("ord", "#", 32, False, "center"),
+            ("missing", "Status", 130, False, "center"),
+            ("title", "Book title", 220, True, "w"),
+            ("author", "Author", 150, True, "w"),
+            ("category", "Category", 145, False, "w"),
+            ("drive_at", "Added to Drive", 145, False, "w"),
         )
-        _, self.bn_tree = self._make_scrollable_tree(pdf_card, bn_cols, height=5)
+        bn_body = tk.Frame(bn_card, bg="#FFFFFF", padx=18, pady=12)
+        bn_body.pack(fill="x")
+        bn_tw, self.bn_tree = self._make_scrollable_tree(bn_body, bn_cols, height=5)
+        bn_tw.pack_configure(padx=0)
         self.bn_tree.tag_configure("missing", background="#FFFBEB", foreground="#92400E")
         self.bn_tree.tag_configure("clean", background="#ECFDF5", foreground="#065F46")
 
@@ -2260,6 +2334,17 @@ class WatcherControlApp:
         matched_sub = next((v for v in sub_vals if _strip_count_label(v) == cur_sub), sub_vals[0])
         self.pdf_subsec_var.set(matched_sub)
 
+        # Update the 3 Pastel Subject Cards + Total Pill
+        if hasattr(self, "pdf_total_pill_var"):
+            self.pdf_total_pill_var.set(f"{len(books)} total books")
+        for s_name, cinfo in getattr(self, "_subj_cards", {}).items():
+            cinfo["cnt_var"].set(f"{subj_counts.get(s_name, 0)} books →")
+            is_active = (sel_subj == s_name)
+            cinfo["frame"].configure(
+                highlightbackground=cinfo["ink"] if is_active else cinfo["border"],
+                highlightthickness=3 if is_active else 2,
+            )
+
         # Update the live Domain / Sub-Section Book Count History Strip
         if sel_subj == "All":
             parts = [f"{s}: {subj_counts.get(s, 0)}" for s in SUBJECT_SUBSECTIONS if s != "All"]
@@ -2271,6 +2356,15 @@ class WatcherControlApp:
             self.pdf_counts_var.set(
                 f"📊 {sel_subj} ({len(sub_pool)} books)  —  {breakdown or 'No books yet'}{extra}"
             )
+
+    def _toggle_subject_card(self, subject_name: str) -> None:
+        """Click one of the 3 pastel Subject cards to toggle filtering to that subject."""
+        cur = _strip_count_label(self.pdf_subj_var.get())
+        target = "All" if cur == subject_name else subject_name
+        self.pdf_subj_var.set(target)
+        self.pdf_subsec_var.set("All")
+        self._refresh_pdf_dropdown_counts()
+        self._render_pdf_filtered_tables()
 
     def _on_pdf_subject_changed(self, _event=None) -> None:
         """Layer 1 -> Layer 2 cascade: repopulate Sub-Section dropdown with exact counts when Subject changes."""
@@ -2352,11 +2446,15 @@ class WatcherControlApp:
     def _render_pdf_filtered_tables(self) -> None:
         """Render Sub-Table A (ALL tracked PDFs with Drive Directory path) + Sub-Table B together."""
         books = self._last_pdf_all_books or self._last_pdf_recent_books
+        q = self.pdf_search_var.get().strip().lower() if hasattr(self, "pdf_search_var") else ""
         filtered = []
         for nb in books:
             b_subj, b_sub = _infer_book_subject_subsection(nb)
-            if self._matches_pdf_filter(b_subj, b_sub):
-                filtered.append(nb)
+            if not self._matches_pdf_filter(b_subj, b_sub):
+                continue
+            if q and q not in f"{nb.get('title', '')} {nb.get('author', '')} {nb.get('drive_dir', '')}".lower():
+                continue
+            filtered.append(nb)
 
         sel_subj = _strip_count_label(self.pdf_subj_var.get())
         sel_sub = _strip_count_label(self.pdf_subsec_var.get())
@@ -2941,11 +3039,11 @@ class WatcherControlApp:
         if pdf_pids:
             self.pdf_dot.configure(text="●", fg="#059669")
             self.pdf_state_lbl.configure(text=f"● RUNNING (PID {pdf_pids[0]})", bg="#DCFCE7", fg="#166534")
-            self.pdf_toggle_btn.configure(text="■ Stop", bg="#DC2626", activebackground="#B91C1C")
+            self.pdf_toggle_btn.configure(text="Stop", bg="#FCE8E8", fg="#A5222D", activebackground="#F9D6D6", activeforeground="#7F1D1D")
         else:
             self.pdf_dot.configure(text="○", fg="#94A3B8")
             self.pdf_state_lbl.configure(text="○ STOPPED", bg="#F1F5F9", fg="#64748B")
-            self.pdf_toggle_btn.configure(text="▶ Start", bg="#059669", activebackground="#047857")
+            self.pdf_toggle_btn.configure(text="Start", bg="#E5F6EE", fg="#116749", activebackground="#CBEEDB", activeforeground="#064E3B")
 
         pbg, pbar, pfg = TONE_COLORS.get(pdf_details.get("tone", "ok"), TONE_COLORS["ok"])
         self.pdf_sb.configure(bg=pbg)
