@@ -32,7 +32,7 @@ Project-wide files.
 | File | Purpose | Use case |
 |---|---|---|
 | `Multi-Agent Architecture and Rules Hub.lnk` | File: Multi Agent Architecture and Rules Hub | Kept with this topic |
-| `Multi-Agent Watcher Control.lnk` | File: Multi Agent Watcher Control | Kept with this topic |
+| `Notebook Watcher Control.lnk` | File: Notebook Watcher Control | Kept with this topic |
 | `README.md` | Note: README | Read for this topic |
 | `create_shortcuts.ps1` | Regenerate Windows taskbar-pinnable .lnk shortcuts inside apps/ pointing straight to pythonw.exe (zero fragile VBS indirection). | Run in PowerShell |
 
