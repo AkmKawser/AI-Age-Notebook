@@ -45,7 +45,7 @@ Every new subject Master Sheet created in this repository (e.g., `Coding`, `AI`,
 | `B` | `Sub-Sub-Topic` | Core | Frozen · Clickable Google Doc link when written |
 | `C` | `Source Mode` | Core | **Official position: always directly after `Sub-Sub-Topic`** (Rule 181). Enabled on **all** rows including Purple/Magenta & Green section banners (child rows inherit from their parent banner unless explicitly overridden!). Color-coded dropdown: `User Sources + Organizer [B+C+U+R]`, `Full Hybrid [B+C+U+W+R]`, `Strict Source-Only [B+C+U]`, `Web + User URLs [U+W+R]`, `Book + Reasoning [B+R]` |
 | `D` | `Slides Link` | Core | Direct interactive HTML deck Drive URL (Rule 159) |
-| `E` | `Note Type` | Core | Dropdown: `Concept`, `Catalog`, `Case Study`, `Project`, `Step` (no `Overview`, Rule 137) |
+| `E` | `Note Type` | Core | Dropdown: `Concept`, `Concept + Comparison`, `Catalog`, `Pattern`, `Walkthrough`, `Case Study`, `Project`, `Step` (no `Overview`, Rule 137; blueprints in `documentation/content-types-standard.md`, Rule 182) |
 | `F` | `Status` | Core | Dropdown: `Planned`, `In Progress`, `Written` |
 | `G` | `Added On` | Core | 12-hour `AM/PM` format (`dd/mm/yyyy hh:mm AM/PM`) |
 | `H` | `Doc Sync` | Core | `Synced` / `Needs Update` / `Pending` / `—` |

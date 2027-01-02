@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-93 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+94 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -102,6 +102,7 @@ Guides about the project.
 | File | Purpose | Use case |
 |---|---|---|
 | `agentic-ai-techniques.md` | Agentic AI Techniques Playbook (`AI Tricks · 20 / 20 COMPLETE`) | Project documentation |
+| `content-types-standard.md` | Unified Content-Type Standard (Rule 182) | Project documentation |
 | `content-writing-manual.md` | Content Writing Manual — Step-by-Step Master Playbook | Project documentation |
 | `courses-and-books.md` | Courses and books: how they are read | Project documentation |
 | `descriptions.json` | The words the documentation watcher uses for files | Edit to improve a file's description |

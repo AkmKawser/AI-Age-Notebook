@@ -2416,6 +2416,26 @@ _Dedicated standard for all animated Google Slides presentations across every su
   3. Every note & HTML deck header displays its active recipe badge (e.g., `Recipe: [B+C+U+R] · User Sources + Organizer`).
 
 
+### Rule 182: Unified Content-Type Standard & 9-Step Cognitive Spine (Mandatory, All Subjects, added 2027-01-02)
+
+- **Directive (One Shared Spine, Tailored to Each `Note Type`):** Every study note across all subjects (`Development`, `System Design`, `Artificial Intelligence`, `Coding`, and all future domains) **MUST** follow [`documentation/content-types-standard.md`](../documentation/content-types-standard.md) based on its live **Master Sheet `Note Type` (Column `E`)**:
+  - **4 Core Formats + Optional 5th:**
+    1. **`Concept`** (*How does this work?* → Explain and implement)
+    2. **`Concept + Comparison`** (*How does each tool solve the same problem?* → Compare and choose)
+    3. **`Catalog`** (*What options exist?* → Find and select)
+    4. **`Pattern`** (*How should I design this recurring solution?* → Apply and adapt)
+    5. **`Walkthrough`** *(Optional 5th — How do I build this end-to-end? → Complete a working project)*
+  - Legacy dropdown options (`Case Study`, `Project`, `Step`) remain valid for backward compatibility; **`Overview` remains strictly prohibited (Rule 137)**.
+- **9 Unique Cognitive Verbs (`0 → 8`):** Every format walks in exact order through **`0 Orient` → `1 Motivate` → `2 Model` → `3 Understand` → `4 Inspect` → `5 Apply` → `6 Diagnose` → `7 Judge` → `8 Retain`**, using its exact cell-by-cell blueprint in `documentation/content-types-standard.md`.
+- **4 Universal Quality Rules (Mandatory for ALL Formats):**
+  1. **Progressive disclosure** (plain-English big picture → core behavior → internals → edge cases → judgment; Blue `#1D4ED8` inline definitions per Rule 83).
+  2. **One running example** (one concrete scenario from `Motivate` through `Apply` and `Diagnose` — and the *exact same* scenario across every compared tool in `Concept + Comparison`).
+  3. **Evidence & verification** (explicitly distinguish *official behavior*, *common practice*, and *recommendations*; zero invented stats or fake source tags).
+  4. **Adaptive depth** (scale depth to the topic's real complexity — zero box-filling, zero shallow slogans).
+- **Locked `APPLICATION FRAMEWORKS` Default Stack (`Concept + Comparison`):** Compare across **5 Backend** (`WordPress`, `Laravel`, `Django`, `Spring Boot`, `Express.js`) + **3 Frontend** (`React`, `Angular`, `Vue.js`); mark non-applicable tools `N/A — <1-line reason>` instead of dropping them silently.
+- **Enforcement:** Read Column `E` (`Note Type`) in **Agent 01 (`01_orchestrator.md`)**, author to the exact matrix row in **Agent 03 (`03_content_writer.md`)**, and audit strictly against the matrix + 4 quality rules in **Agent 05 (`05_rules_auditor.md`)**.
+
+
 
 
 
