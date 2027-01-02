@@ -355,3 +355,7 @@ UnicodeEncodeError: 'charmap' codec can't encode character '\u26a0' in position 
 [2027-01-02 05:18:39 PM] BOOK_NOTE_COVERAGE: checked=40 | written_cats={} | missing_note=0 | missing_html=0
 [2027-01-02 05:23:39 PM] Scanning 3.AGENTIC AI/.BOOKS (1brht1l8556Jv_SF8DSpRc1Ij3qE-InZO) [kawserrabbi3@gmail.com | Artificial Intelligence -> Agentic AI]...
 [2027-01-02 05:23:43 PM] [WARN] Rate limit on '2.GENERATIVE AI/LLM & LLMOps' (1WKT0MZ7NZBGTl0ITAOgNaL4--o30SrrT) - retry 1/3 in 8s
+[2027-01-02 05:23:52 PM] [WARN] Rate limit on '2.GENERATIVE AI/LLM & LLMOps' (1WKT0MZ7NZBGTl0ITAOgNaL4--o30SrrT) - retry 2/3 in 16s
+[2027-01-02 05:23:53 PM] Scanning 3.AGENTIC AI/.BOOKS (1brht1l8556Jv_SF8DSpRc1Ij3qE-InZO) [kawserrabbi3@gmail.com | Artificial Intelligence -> Agentic AI]...
+[2027-01-02 05:23:53 PM] [WARN] Rate limit on '' (1brht1l8556Jv_SF8DSpRc1Ij3qE-InZO) - retry 1/3 in 8s
+[2027-01-02 05:24:09 PM] [WARN] Rate limit on '2.GENERATIVE AI/Ollama' (1YkrOIe_Tb7cnFMz38oxkOChQuw5Cfs7R) - retry 1/3 in 8s
