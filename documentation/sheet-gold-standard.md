@@ -28,25 +28,25 @@ Every new subject Master Sheet created in this repository (e.g., `Coding`, `AI`,
 |---|---|---|---|
 | `A` | `Sub-Topic` | Core | Frozen |
 | `B` | `Sub-Sub-Topic` | Core | Frozen · Clickable Google Doc link when written |
-| `C` | `Slides Link` | Core | Direct interactive HTML deck Drive URL (Rule 159) |
-| `D` | `Note Type` | Core | Dropdown: `Concept`, `Catalog`, `Case Study`, `Project`, `Step` (no `Overview`, Rule 137) |
-| `E` | `Status` | Core | Dropdown: `Planned`, `In Progress`, `Written` |
-| `F` | `Added On` | Core | 12-hour `AM/PM` format (`dd/mm/yyyy hh:mm AM/PM`) |
-| `G` | `Doc Sync` | Core | `Synced` / `Needs Update` / `—` |
-| `H` | `📌 User URLs (Must-Use)` | Core | Topic-specific URLs pasted by the user (auto-read & extracted by agents before writing that note — Rule 129) |
-| `I` | `Source Mode` | Core | Color-coded dropdown (Rule 181): `User Sources + Organizer [B+C+U+R]`, `Full Hybrid [B+C+U+W+R]`, `Strict Source-Only [B+C+U]`, `Web + User URLs [U+W+R]`, `Book + Reasoning [B+R]` |
-| `J` | `Slide Sync` | Core | `Synced` / `Needs Update` / `—` |
-| `J` | `GitHub Repos / Notes` | Resources | Curated GitHub links |
-| `K` | `Docs / Articles` | Resources | Official docs & engineering articles |
-| `L` | `Videos / Books` | Resources | Books & video links |
-| `M` | `Ref # ▼` | Teal Switcher | Dropdown (`1..N`) selecting which source to display in `N:T` |
-| `N` | `Source Name` | Teal Switcher | Formula lookup from `_NoteSourcesDB` |
-| `O` | `Source Type` | Teal Switcher | Formula lookup from `_NoteSourcesDB` |
-| `P` | `Source URL` | Teal Switcher | Clickable `HYPERLINK` from `_NoteSourcesDB` |
-| `Q` | `Section / Chapter` | Teal Switcher | Formula lookup from `_NoteSourcesDB` |
-| `R` | `Coverage %` | Teal Switcher | Formula lookup from `_NoteSourcesDB` |
-| `S` | `What Was Used` | Teal Switcher | Formula lookup from `_NoteSourcesDB` |
-| `T` | `Course %` | Teal Switcher | Formula lookup from `_NoteSourcesDB` |
+| `C` | `Source Mode` | Core | **Official position: always directly after `Sub-Sub-Topic`** (Rule 181). Color-coded dropdown: `User Sources + Organizer [B+C+U+R]`, `Full Hybrid [B+C+U+W+R]`, `Strict Source-Only [B+C+U]`, `Web + User URLs [U+W+R]`, `Book + Reasoning [B+R]` |
+| `D` | `Slides Link` | Core | Direct interactive HTML deck Drive URL (Rule 159) |
+| `E` | `Note Type` | Core | Dropdown: `Concept`, `Catalog`, `Case Study`, `Project`, `Step` (no `Overview`, Rule 137) |
+| `F` | `Status` | Core | Dropdown: `Planned`, `In Progress`, `Written` |
+| `G` | `Added On` | Core | 12-hour `AM/PM` format (`dd/mm/yyyy hh:mm AM/PM`) |
+| `H` | `Doc Sync` | Core | `Synced` / `Needs Update` / `Pending` / `—` |
+| `I` | `📌 User URLs (Must-Use)` | Core | Topic-specific URLs pasted by the user (auto-read & extracted by agents before writing that note — Rule 129) |
+| `J` | `Slide Sync` | Core | `Synced` / `Needs Update` / `Pending` / `—` |
+| `K` | `GitHub Repos / Notes` | Resources | Curated GitHub links |
+| `L` | `Docs / Articles` | Resources | Official docs & engineering articles |
+| `M` | `Videos / Books` | Resources | Books & video links |
+| `N` | `Ref # ▼` | Teal Switcher | Dropdown (`1..N`) selecting which source to display in `O:U` |
+| `O` | `Source Name` | Teal Switcher | Formula lookup from `_NoteSourcesDB` |
+| `P` | `Source Type` | Teal Switcher | Formula lookup from `_NoteSourcesDB` |
+| `Q` | `Source URL` | Teal Switcher | Clickable `HYPERLINK` from `_NoteSourcesDB` |
+| `R` | `Section / Chapter` | Teal Switcher | Formula lookup from `_NoteSourcesDB` |
+| `S` | `Coverage %` | Teal Switcher | Formula lookup from `_NoteSourcesDB` |
+| `T` | `What Was Used` | Teal Switcher | Formula lookup from `_NoteSourcesDB` |
+| `U` | `Course %` | Teal Switcher | Formula lookup from `_NoteSourcesDB` |
 
 ### Row Styling Rules on `1. Outline`
 - **Section Banner Rows (`▸  SECTION NAME`):** Fill `#0E1729` (Dark Navy) · Font `Arial 10pt Bold` · Text `#FBD34D` (Gold) · `verticalAlignment = MIDDLE` · `wrapStrategy = CLIP` · Symmetric Rule 173 height (`ceil(lines * font_pt * 1.45) + 20` px).
