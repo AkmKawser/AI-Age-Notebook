@@ -1302,9 +1302,10 @@ class WatcherControlApp:
 
         col_ids = [c[0] for c in cols]
         tree = ttk.Treeview(wrap, columns=col_ids, show="headings", height=height)
-        for cid, heading, width, stretch, anchor in cols:
+        for cid, heading, width, _stretch, anchor in cols:
+            full_w = max(width, 180) if cid in ("title", "author", "item", "detail", "folder", "task") else width
             tree.heading(cid, text=heading)
-            tree.column(cid, width=width, minwidth=(width if not stretch else max(40, width - 40)), stretch=stretch, anchor=anchor)
+            tree.column(cid, width=full_w, minwidth=full_w, stretch=False, anchor=anchor)
 
         tree.tag_configure("latest", background="#DCFCE7", foreground="#065F46")
         tree.tag_configure("ok", background="#ECFDF5", foreground="#065F46")
@@ -1514,13 +1515,19 @@ class WatcherControlApp:
                 short_title = short_title[:19] + "…"
             self._make_nav_item(sidebar, w["script"], w["icon"], short_title)
 
-        # Center + Right Persistent Resizable Split (Single Panel | Draggable Divider | Always-Visible Tasks/Git/Console!)
-        paned = tk.PanedWindow(shell, orient="horizontal", bg="#CBD5E1", sashwidth=5, sashrelief="flat", bd=0)
-        paned.pack(side="left", fill="both", expand=True)
+        # Fixed Exact Ratio Split (Left Sidebar 238px | Center 60% | 4px Divider | Right Docked 40%)
+        content_grid = tk.Frame(shell, bg="#CBD5E1")
+        content_grid.pack(side="left", fill="both", expand=True)
+        content_grid.grid_rowconfigure(0, weight=1)
+        content_grid.grid_columnconfigure(0, weight=60, uniform="mainratio")
+        content_grid.grid_columnconfigure(1, weight=0, minsize=4)
+        content_grid.grid_columnconfigure(2, weight=40, uniform="mainratio")
 
-        stage_outer = tk.Frame(paned, bg="#F1F5F9")
-        paned.add(stage_outer, stretch="always", minsize=540)
-        self._main_paned = paned
+        stage_outer = tk.Frame(content_grid, bg="#F1F5F9")
+        stage_outer.grid(row=0, column=0, sticky="nsew")
+        stage_outer.pack_propagate(False)
+        tk.Frame(content_grid, bg="#94A3B8", width=4).grid(row=0, column=1, sticky="ns")
+        self._content_grid = content_grid
 
         canvas = tk.Canvas(stage_outer, bg="#F1F5F9", highlightthickness=0)
         vsb = ttk.Scrollbar(stage_outer, orient="vertical", command=canvas.yview)
@@ -1786,12 +1793,12 @@ class WatcherControlApp:
         self._btn(bn_hdr, "Send book(s) to agent", "#315DD8", self.send_missing_book_to_agent, px=14, py=7, font_sz=9).pack(side="right")
 
         bn_cols = (
-            ("ord", "#", 32, False, "center"),
-            ("missing", "Status", 130, False, "center"),
-            ("title", "Book title", 220, True, "w"),
-            ("author", "Author", 150, True, "w"),
-            ("category", "Category", 145, False, "w"),
-            ("drive_at", "Added to Drive", 145, False, "w"),
+            ("ord", "#", 36, False, "center"),
+            ("missing", "Status", 165, False, "center"),
+            ("title", "Book title", 340, False, "w"),
+            ("author", "Author", 230, False, "w"),
+            ("category", "Category", 180, False, "w"),
+            ("drive_at", "Added to Drive", 165, False, "w"),
         )
         bn_body = tk.Frame(bn_card, bg="#FFFFFF", padx=18, pady=12)
         bn_body.pack(fill="x")
@@ -1859,9 +1866,10 @@ class WatcherControlApp:
                 "hdr_var": sub_hdr_var, "tree": detail_tree,
             }
 
-        # ── RIGHT DOCKED PANEL (Always Visible): Tasks, Git & Console ──────
-        right_wrap = tk.Frame(self._main_paned, bg="#FFFFFF", highlightbackground="#CBD5E1", highlightthickness=1)
-        self._main_paned.add(right_wrap, stretch="never", minsize=380, width=520)
+        # ── RIGHT DOCKED PANEL (Locked 40% Ratio): Tasks, Git & Console ──────
+        right_wrap = tk.Frame(self._content_grid, bg="#FFFFFF", highlightbackground="#CBD5E1", highlightthickness=1)
+        right_wrap.grid(row=0, column=2, sticky="nsew")
+        right_wrap.pack_propagate(False)
 
         self.nb = ttk.Notebook(right_wrap)
         self.nb.pack(fill="both", expand=True, padx=6, pady=6)
@@ -1915,11 +1923,11 @@ class WatcherControlApp:
         self.inc_tree.heading("watcher", text="Watcher")
         self.inc_tree.heading("task", text="Watcher / System Issue")
         self.inc_tree.heading("ts", text="Detected (12h)")
-        self.inc_tree.column("status", width=62, minwidth=56, stretch=False)
-        self.inc_tree.column("solver", width=80, minwidth=72, stretch=False, anchor="center")
-        self.inc_tree.column("watcher", width=122, minwidth=92, stretch=False)
-        self.inc_tree.column("task", width=190, minwidth=115, stretch=True)
-        self.inc_tree.column("ts", width=132, minwidth=112, stretch=False)
+        self.inc_tree.column("status", width=72, minwidth=72, stretch=False)
+        self.inc_tree.column("solver", width=92, minwidth=92, stretch=False, anchor="center")
+        self.inc_tree.column("watcher", width=190, minwidth=190, stretch=False)
+        self.inc_tree.column("task", width=520, minwidth=520, stretch=False)
+        self.inc_tree.column("ts", width=155, minwidth=155, stretch=False)
         self.inc_tree.tag_configure("FAILED", background="#FEE2E2", foreground="#991B1B")
         self.inc_tree.tag_configure("PENDING", background="#FEF3C7", foreground="#92400E")
         self.inc_tree.tag_configure("ALERT", background="#FFEDD5", foreground="#9A3412")
@@ -1931,6 +1939,7 @@ class WatcherControlApp:
         self.inc_tree.grid(row=0, column=0, sticky="nsew")
         inc_vsb.grid(row=0, column=1, sticky="ns")
         inc_hsb.grid(row=1, column=0, sticky="ew")
+        self.inc_tree.bind("<Shift-MouseWheel>", lambda e, t=self.inc_tree: (t.xview_scroll(int(-1 * (e.delta / 120)), "units"), "break")[1])
         self._bind_tree_copy_menu(self.inc_tree, is_incomplete=True)
 
         # BOX 2: Completed Previous Tasks
@@ -1950,9 +1959,9 @@ class WatcherControlApp:
         self.done_tree.heading("ts", text="Completed At (12h)")
         self.done_tree.heading("watcher", text="Watcher")
         self.done_tree.heading("task", text="Completed Task")
-        self.done_tree.column("ts", width=136, minwidth=115, stretch=False)
-        self.done_tree.column("watcher", width=135, minwidth=100, stretch=False)
-        self.done_tree.column("task", width=260, minwidth=130, stretch=True)
+        self.done_tree.column("ts", width=155, minwidth=155, stretch=False)
+        self.done_tree.column("watcher", width=200, minwidth=200, stretch=False)
+        self.done_tree.column("task", width=560, minwidth=560, stretch=False)
         self.done_tree.tag_configure("even", background="#FFFFFF", foreground="#0F172A")
         self.done_tree.tag_configure("odd", background="#F8FAFC", foreground="#0F172A")
         done_vsb = ttk.Scrollbar(done_wrap, orient="vertical", command=self.done_tree.yview)
@@ -1961,6 +1970,7 @@ class WatcherControlApp:
         self.done_tree.grid(row=0, column=0, sticky="nsew")
         done_vsb.grid(row=0, column=1, sticky="ns")
         done_hsb.grid(row=1, column=0, sticky="ew")
+        self.done_tree.bind("<Shift-MouseWheel>", lambda e, t=self.done_tree: (t.xview_scroll(int(-1 * (e.delta / 120)), "units"), "break")[1])
         self._bind_tree_copy_menu(self.done_tree)
 
         # TAB 2: Pending Git & Unsynced Changes
