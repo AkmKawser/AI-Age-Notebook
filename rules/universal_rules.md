@@ -2388,7 +2388,7 @@ _Dedicated standard for all animated Google Slides presentations across every su
 
 ### Rule 179: Keep Column `A` Blank on Child Topic Rows (Mandatory, All Master Sheets, added 2027-01-02)
 
-- **Directive (No Repeated Section Names in Column `A` — Universal Across ALL Sheets):** On **every** Master Sheet outline tab (`Development Index → Outline`, `Artificial Intelligence Index 2027 → 1. Outline`, `Coding`, and all future sheets), **Column `A` on child topic rows underneath a section/sub-section banner MUST ALWAYS stay completely blank** unless the user explicitly writes something there.
+- **Directive (No Repeated Section Names in Column `A` — Universal Across ALL Sheets):** On **every** Master Sheet outline tab (`Developing Index 2027 → Outline`, `Artificial Intelligence Index 2027 → Outline`, `Coding`, and all future sheets), **Column `A` on child topic rows underneath a section/sub-section banner MUST ALWAYS stay completely blank** unless the user explicitly writes something there.
 - **Why:** The parent Magenta/Green section banner above already names the section; repeating that name in Column `A` on every child row adds visual clutter.
 - **Enforcement:** Whenever inserting or adding new child topic rows under a section banner, leave Column `A` empty (`""`) and put the topic title/link in Column `B` (`Sub-Sub-Topic`).
 
@@ -2402,7 +2402,7 @@ _Dedicated standard for all animated Google Slides presentations across every su
 ### Rule 181: Source Combination System & Sheet-Driven `Source Mode` Column (Mandatory, All Subjects, added 2027-01-02)
 
 - **Directive (Fixes the Book-Only Gap Without Fake Citations):** Replace rigid binary `SOURCE_ONLY` vs. `Open` note authoring with a **5-layer combinable Source Recipe** (`[B]` User PDF Books, `[C]` User Courses, `[U]` User URLs & Random Files from `📌 User URLs (Must-Use)` + `Ingestion/Random/`, `[W]` Verified Web/RFCs/Official Docs/GitHub per Rule 149, and `[R]` Controlled Model Reasoning & Organization for transitions, beginner bridges, and structural flow).
-- **Sheet-Driven `Source Mode` Dropdown Column (Placed Directly Right of `📌 User URLs (Must-Use)` on Every Master Sheet):**
+- **Sheet-Driven `Source Mode` Dropdown Column (Official Position: ALWAYS Column `C`, Directly After `Sub-Sub-Topic` on Every Master Sheet — `Developing Index 2027`, `Artificial Intelligence Index 2027`, `Coding`, and All Future Sheets):**
   - **`User Sources + Organizer [B+C+U+R]`** *(Recommended Default — Soft Indigo)*: All technical facts/numbers/stories come from user sources (`[B]/[C]/[U]`), while `[R]` organizes flow and adds beginner bridges cleanly without inventing facts or fake citations.
   - **`Full Hybrid [B+C+U+W+R]`** *(Soft Teal)*: User sources + verified official docs/RFCs/engineering blogs + structural synthesis.
   - **`Strict Source-Only [B+C+U]`** *(Soft Amber)*: Verbatim archival mode — strictly limited to user-provided PDFs/courses/URLs (zero `[W]`, zero `[R]`).
