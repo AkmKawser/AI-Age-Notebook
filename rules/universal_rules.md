@@ -2399,6 +2399,22 @@ _Dedicated standard for all animated Google Slides presentations across every su
 - **Enforcement:** Any agent writing or editing a section banner MUST call `.upper()` before writing to Google Sheets. For live manual edits in Google Sheets, install the 8-line `onEdit(e)` Google Apps Script trigger documented in `documentation/sheet-gold-standard.md` so any lowercase or mixed-case entry in a Purple/Magenta or Green banner auto-converts to `UPPERCASE` immediately.
 
 
+### Rule 181: Source Combination System & Sheet-Driven `Source Mode` Column (Mandatory, All Subjects, added 2027-01-02)
+
+- **Directive (Fixes the Book-Only Gap Without Fake Citations):** Replace rigid binary `SOURCE_ONLY` vs. `Open` note authoring with a **5-layer combinable Source Recipe** (`[B]` User PDF Books, `[C]` User Courses, `[U]` User URLs & Random Files from `📌 User URLs (Must-Use)` + `Ingestion/Random/`, `[W]` Verified Web/RFCs/Official Docs/GitHub per Rule 149, and `[R]` Controlled Model Reasoning & Organization for transitions, beginner bridges, and structural flow).
+- **Sheet-Driven `Source Mode` Dropdown Column (Placed Directly Right of `📌 User URLs (Must-Use)` on Every Master Sheet):**
+  - **`User Sources + Organizer [B+C+U+R]`** *(Recommended Default — Soft Indigo)*: All technical facts/numbers/stories come from user sources (`[B]/[C]/[U]`), while `[R]` organizes flow and adds beginner bridges cleanly without inventing facts or fake citations.
+  - **`Full Hybrid [B+C+U+W+R]`** *(Soft Teal)*: User sources + verified official docs/RFCs/engineering blogs + structural synthesis.
+  - **`Strict Source-Only [B+C+U]`** *(Soft Amber)*: Verbatim archival mode — strictly limited to user-provided PDFs/courses/URLs (zero `[W]`, zero `[R]`).
+  - **`Web + User URLs [U+W+R]`** *(Soft Sky)*: For topics with pasted URLs in `📌 User URLs (Must-Use)` but no PDF book yet.
+  - **`Book + Reasoning [B+R]`** *(Soft Purple)*: PDF books + controlled structural organization.
+- **Automatic Pickup & Citation Honesty:**
+  1. Before writing or updating any note, the agent **MUST** read that row's **`Source Mode`** and **`📌 User URLs (Must-Use)`** directly from the Master Sheet. If `Source Mode` is filled, obey it automatically; if blank, default to **`User Sources + Organizer [B+C+U+R]`** (or confirm in HITL).
+  2. **Visual Provenance:** Yellow `#FEF08A` `[Source: ...]` tags are strictly reserved for **`[B]/[C]/[U]`** (Rule 141); verified external **`[W]`** specs use neutral `[Ref: ...]` tags linked in Section 9; **`[R]`** connecting/organizing prose carries no fake source tag and must never fabricate numbers, dates, or quotes.
+  3. Every note & HTML deck header displays its active recipe badge (e.g., `Recipe: [B+C+U+R] · User Sources + Organizer`).
+
+
+
 
 
 

@@ -34,7 +34,8 @@ Every new subject Master Sheet created in this repository (e.g., `Coding`, `AI`,
 | `F` | `Added On` | Core | 12-hour `AM/PM` format (`dd/mm/yyyy hh:mm AM/PM`) |
 | `G` | `Doc Sync` | Core | `Synced` / `Needs Update` / `—` |
 | `H` | `📌 User URLs (Must-Use)` | Core | Topic-specific URLs pasted by the user (auto-read & extracted by agents before writing that note — Rule 129) |
-| `I` | `Slide Sync` | Core | `Synced` / `Needs Update` / `—` |
+| `I` | `Source Mode` | Core | Color-coded dropdown (Rule 181): `User Sources + Organizer [B+C+U+R]`, `Full Hybrid [B+C+U+W+R]`, `Strict Source-Only [B+C+U]`, `Web + User URLs [U+W+R]`, `Book + Reasoning [B+R]` |
+| `J` | `Slide Sync` | Core | `Synced` / `Needs Update` / `—` |
 | `J` | `GitHub Repos / Notes` | Resources | Curated GitHub links |
 | `K` | `Docs / Articles` | Resources | Official docs & engineering articles |
 | `L` | `Videos / Books` | Resources | Books & video links |
