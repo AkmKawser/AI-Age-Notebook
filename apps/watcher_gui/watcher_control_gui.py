@@ -1620,7 +1620,7 @@ class WatcherControlApp:
         ).pack(side="left", padx=(0, 6))
         tk.Button(
             q_btns,
-            text="📊 Development Index ↗",
+            text="📊 Developing Index 2027 ↗",
             command=lambda: webbrowser.open("https://docs.google.com/spreadsheets/d/1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0/edit"),
             bg="#ECFDF5", fg="#065F46", activebackground="#D1FAE5", activeforeground="#064E3B",
             font=("Segoe UI", 9, "bold"), relief="flat", padx=10, pady=5, cursor="hand2",

@@ -1,6 +1,6 @@
 """Audit (and optionally auto-heal) visual formatting consistency on Master Google Sheets.
 
-Checks both `Development Index` (1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0) and
+Checks both `Developing Index 2027` (1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0) and
 `Artificial Intelligence Index 2027`
 (1uT0dggweXPYVQ0SkoLJtqhGOrgRGnbVx7dJYEOVa6YM) for:
   1. Banner-color bleed onto normal topic rows (e.g., dark-navy #0E1729 on non-banner rows).
