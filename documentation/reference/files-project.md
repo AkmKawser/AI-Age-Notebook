@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-91 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+92 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -113,6 +113,7 @@ Guides about the project.
 | `slide-gold-standard.md` | Slide Gold Standard — Interactive HTML Decks (Legacy Google Slides Reference) | Project documentation |
 | `sources-and-patterns.md` | Sources & Writing Patterns Guide (Combinable Source Builder) | Project documentation |
 | `standards-sync-status.md` | Standards Sync Status (Auto-Generated · Dual Doc/Slide v3) | Project documentation |
+| `watcher-control-guide.md` | Notebook Watcher Control — Complete Documentation & Reference Guide | Project documentation |
 
 ## `documentation/scripts/`
 
