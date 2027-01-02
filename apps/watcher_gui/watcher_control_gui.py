@@ -1960,7 +1960,7 @@ class WatcherControlApp:
                 ("🎨 Diagram Store & Overlap", "Indexes reusable SVG icons/shapes and checks every diagram for overlapping text or clipped borders (Rules 114–116)."),
             ]),
             ("Google Sheet Gold Standard & Format Guard (Rules 173, 176, 177, 178)", "#ECFEFF", "#67E8F9", "#155E75", [
-                ("4 Tabs Total (Rule 178)", "Every new Master Sheet has 3 Visible tabs (1. Outline, Source Links, Standards Changelog) + 1 Hidden tab (_NoteSourcesDB). ZERO Dashboard tab."),
+                ("3 Tabs Total (Rule 178)", "Every new Master Sheet has 2 Visible tabs (1. Outline, Source Links) + 1 Hidden tab (_NoteSourcesDB). ZERO Dashboard or Standards Changelog tabs."),
                 ("1. Outline Format", "Frozen Row 1 + Cols A–B; A:L Dark Navy (#0E1729) header; M:T Teal (#0E756E) Source Switcher; ▸ Banners (#0E1729 + Gold #FBD34D); Topic rows Arial 9pt v=top wrap=ON."),
                 ("Source Links & _NoteSourcesDB", "Source Links A:H (#91400D Brown header, Google Drive URLs only per Rule 176). _NoteSourcesDB A:L (#334054 Slate, always hidden, powers Ref # ▼ switcher & Watcher)."),
                 ("Format Guard (Rule 177)", "Run engine/scripts/audit_sheet_formatting.py --xlsx <file> --sheet ai|dev after any row insert/append until 0 issues found (--emit-fix auto-heals)."),

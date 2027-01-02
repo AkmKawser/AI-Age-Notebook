@@ -6,16 +6,15 @@ Every new subject Master Sheet created in this repository (e.g., `Coding`, `AI`,
 
 ---
 
-## 1. Exact Tab Count & Visibility (4 Tabs Total: 3 Visible + 1 Hidden)
+## 1. Exact Tab Count & Visibility (3 Tabs Total: 2 Visible + 1 Hidden)
 
-> **NO `Dashboard` Tab:** Live metrics, watcher status, and pending counts live inside **Notebook Watcher Control** (`apps/watcher_gui/watcher_control_gui.py`), never inside a Google Sheet tab.
+> **NO `Dashboard` or `Standards Changelog` Tabs:** Live metrics, watcher status, rules, and standards documentation live inside **Notebook Watcher Control** (`apps/watcher_gui/watcher_control_gui.py`) and **Multi-Agent Architecture and Rules Hub** (`apps/docs_gui/docs_hub_gui.py`), never as extra Google Sheet tabs.
 
 | # | Tab Name | Visibility | Frozen Panes | Purpose |
 |---|---|---|---|---|
 | 1 | **`1. Outline`** | **Visible** | Row `1` + Cols `A–B` | Primary topic outline, Doc/HTML deck links, status, resources, and Teal Source Switcher (`M:T`). |
 | 2 | **`Source Links`** | **Visible** | Row `1` | Master registry of all user-provided books, courses, docs, and links (Google Drive URLs only — Rule 176). |
-| 3 | **`Standards Changelog`** | **Visible** | Rows `1–2` | Active Doc & HTML Deck standard versions and upgrade changelog. |
-| 4 | **`_NoteSourcesDB`** | **Hidden (`hidden: true`)** | Row `1` | Normalized backing table powering the clickable `Ref # ▼` Teal Source Switcher (`M:T`) and `PDF Book Library Watcher`. **Always kept hidden** so the tab bar stays clean. |
+| 3 | **`_NoteSourcesDB`** | **Hidden (`hidden: true`)** | Row `1` | Normalized backing table powering the clickable `Ref # ▼` Teal Source Switcher (`M:T`) and `PDF Book Library Watcher`. **Always kept hidden** so the tab bar stays clean. |
 
 ---
 
@@ -63,15 +62,7 @@ Every new subject Master Sheet created in this repository (e.g., `Coding`, `AI`,
 
 ---
 
-## 4. Tab 3 — `Standards Changelog` Styling
-
-- **Row 1 (Title Banner · Frozen):** Fill `#0E1729` · Font `Arial 13pt Bold` · Text `#FFFFFF` · `wrapStrategy = WRAP`
-- **Row 2 (Legend Strip · Frozen):** Fill `#E2E7F0` · Font `Arial 9pt` · Text `#334054`
-- **Sub-Section Banners:** Fill `#312E81` (Indigo) · Font `Arial 10pt Bold` · Text `#FFFFFF`
-
----
-
-## 5. Tab 4 — `_NoteSourcesDB` (Hidden Backend Table · `A:L`)
+## 4. Tab 3 — `_NoteSourcesDB` (Hidden Backend Table · `A:L`)
 
 - **Visibility:** `hidden: true` (always hidden from the tab bar; never deleted while `M:T` switcher formulas exist).
 - **Header Row (Row 1 · Frozen):** Fill `#334054` (Slate) · Font `Arial 9pt Bold` · Text `#FFFFFF`
@@ -80,7 +71,7 @@ Every new subject Master Sheet created in this repository (e.g., `Coding`, `AI`,
 
 ---
 
-## 6. Mandatory Enforcement Gate (Rule 177)
+## 5. Mandatory Enforcement Gate (Rule 177)
 
 After creating any new Google Sheet or inserting/appending rows to an existing one, always run:
 ```powershell

@@ -2377,12 +2377,11 @@ _Dedicated standard for all animated Google Slides presentations across every su
 ### Rule 178: Canonical Google Sheet Tab Count & Formatting Standard (Mandatory, All New Sheets, added 2027-01-02)
 
 - **Directive (Gold Standard = Current `Artificial Intelligence — Master Outline & Document Directory` Format):** Every new Google Sheet created for any subject MUST follow [`documentation/sheet-gold-standard.md`](../documentation/sheet-gold-standard.md) verbatim:
-  1. **Exact Tab Count — 4 Tabs Total (3 Visible + 1 Hidden, ZERO `Dashboard` Tab):**
+  1. **Exact Tab Count — 3 Tabs Total (2 Visible + 1 Hidden, ZERO `Dashboard` & ZERO `Standards Changelog` Tabs):**
      - **`1. Outline`** *(Visible · Frozen Row 1 + Cols `A–B` · `A:L` Core `#0E1729` Navy header + `M:T` Teal Source Switcher `#0E756E` header · `▸` Section Banners `#0E1729` fill with `#FBD34D` Gold `10pt Bold` text · Topic rows `Arial 9pt | v=top | wrap=ON`)*
      - **`Source Links`** *(Visible · Frozen Row 1 · `A:H` `#91400D` Brown header · Data rows `Arial 10pt`, bold Col `B`, `v=top | wrap=ON` · Google Drive URLs only per Rule 176)*
-     - **`Standards Changelog`** *(Visible · Frozen Rows 1–2 · `#0E1729` title banner, `#E2E7F0` legend strip, `#312E81` section headers)*
      - **`_NoteSourcesDB`** *(Hidden `hidden: true` · Frozen Row 1 · `A:L` `#334054` Slate header · `Arial 10pt | v=top | wrap=ON` — powers `M:T` Source Switcher formulas and `PDF Book Library Watcher`; keep hidden so the tab bar stays clean)*
-  2. **No `Dashboard` Tab in Google Sheets:** All live dashboards and telemetry live in **Notebook Watcher Control** (`apps/watcher_gui/watcher_control_gui.py`).
+  2. **No `Dashboard` or `Standards Changelog` Tabs in Google Sheets:** All live dashboards, rules, and standards documentation live in **Notebook Watcher Control** (`apps/watcher_gui/watcher_control_gui.py`) and **Multi-Agent Architecture and Rules Hub** (`apps/docs_gui/docs_hub_gui.py`).
   3. **Row Heights & Format Gate:** Apply Rule 173 zero-clipping row heights and verify **`0 issue(s) found`** with `engine/scripts/audit_sheet_formatting.py` (Rule 177) before reporting any new sheet or row edit complete.
 
 

@@ -66,9 +66,8 @@ This guide explains every **button**, **right-side panel tab**, **left-sidebar w
 
 ## 5. Google Sheet Gold Standard & Format Guard (Rules 173, 176, 177, 178)
 
-- **Standard Tab Structure (Rule 178 — `documentation/sheet-gold-standard.md`):** Every new Master Sheet has **4 tabs total (3 Visible + 1 Hidden, ZERO `Dashboard` tab)**:
+- **Standard Tab Structure (Rule 178 — `documentation/sheet-gold-standard.md`):** Every new Master Sheet has **3 tabs total (2 Visible + 1 Hidden, ZERO `Dashboard` & ZERO `Standards Changelog` tabs)**:
   1. **`1. Outline`** *(Visible · Frozen Row 1 + Cols A–B · `A:L` `#0E1729` Navy + `M:T` `#0E756E` Teal Source Switcher)*
   2. **`Source Links`** *(Visible · Frozen Row 1 · `A:H` `#91400D` Brown · Google Drive URLs only per Rule 176)*
-  3. **`Standards Changelog`** *(Visible · Frozen Rows 1–2)*
-  4. **`_NoteSourcesDB`** *(Hidden `hidden: true` — backs `Ref # ▼` formulas & PDF Book Library Watcher)*
+  3. **`_NoteSourcesDB`** *(Hidden `hidden: true` — backs `Ref # ▼` formulas & PDF Book Library Watcher)*
 - **Format Guard (`engine/scripts/audit_sheet_formatting.py`, Rule 177):** Audits both `ai` and `dev` Master Sheets for dark-banner bleed, `wrap_off`, missing `valign=top`, and formula errors, and auto-heals them via `--emit-fix` + `gsheets mutate raw-batch`.
