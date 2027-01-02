@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02 10:27:14 AM",
+  "updated_at": "2027-01-02 12:10:31 PM",
   "written_notes_by_category": {
     "Agentic AI": [
       "0.1",
@@ -7,31 +7,22 @@
     ]
   },
   "recent_checked": 40,
-  "missing_count": 3,
-  "html_missing_count": 1,
+  "missing_count": 2,
+  "html_missing_count": 2,
   "missing_books": [
     {
-      "title": "evals ai engineers improving applications",
-      "author": "—",
-      "category": "Agentic AI",
+      "title": "Evals for AI Engineers",
+      "author": "Shreya Shankar & Hamel Husain",
+      "category": "Agentic AI / Evals",
       "missing_notes": [
         "0.1",
         "0.2"
       ]
     },
     {
-      "title": "illustrated guide ai agents concepts",
-      "author": "—",
-      "category": "Agentic AI",
-      "missing_notes": [
-        "0.1",
-        "0.2"
-      ]
-    },
-    {
-      "title": "ai agents mcp model context protocol building",
-      "author": "—",
-      "category": "Agentic AI",
+      "title": "AI Agents with MCP",
+      "author": "Kyle Stratis",
+      "category": "Agentic AI / MCP",
       "missing_notes": [
         "0.1",
         "0.2"
@@ -39,6 +30,14 @@
     }
   ],
   "html_missing_books": [
+    {
+      "title": "An Illustrated Guide to AI Agents",
+      "author": "Maarten Grootendorst & Jay Alammar",
+      "category": "Agentic AI",
+      "html_missing_notes": [
+        "0.2"
+      ]
+    },
     {
       "title": "Building Agentic AI Systems (Apress)",
       "author": "Abhishek Raj Permani & Jithin Jude Paul",

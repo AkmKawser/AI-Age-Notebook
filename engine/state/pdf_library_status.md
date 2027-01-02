@@ -1,8 +1,8 @@
 # PDF Book Library Watch Status
 
-- **Last scan:** `2027-01-02 10:26:02 AM`
+- **Last scan:** `2027-01-02 12:10:30 PM`
 - **Total tracked PDFs:** **142**
-- **Changes this scan:** Added `34` · Renamed `0` · Moved `7` · Modified `0` · Deleted `2`
+- **Changes this scan:** Added `0` · Renamed `2` · Moved `0` · Modified `0` · Deleted `0`
 
 ## Watched Folders
 
@@ -14,6 +14,8 @@
 
 ## Recent Events (Last 30)
 
+- `2027-01-02 12:10:30 PM` **RENAMED** (`2.FRAMEWORKS & LIBRARY`): `Matt Stauffer - Laravel_ Up & Running_ A Framework for Building Modern PHP Apps-O’Reilly Media (2019).pdf` → `Matt Stauffer - Laravel_ Up & Running_ A Framework for Building Modern PHP Apps-OΓÇÖReilly Media (2019).pdf`
+- `2027-01-02 12:10:30 PM` **RENAMED** (`3.AGENTIC AI/.BOOKS`): `Context Engineering MEAP V01 -- Boni GarcÃ.pdf` → `Context Engineering MEAP V01 -- Boni Garc├â.pdf`
 - `2027-01-02 10:26:02 AM` **MOVED** (`3.AGENTIC AI/.BOOKS`): `Context Engineering for Multi-Agent Systems.pdf` (`AI ENGINEERING/CONTEXT ENGINEERING` → `Context Engineering`)
 - `2027-01-02 10:26:02 AM` **MOVED** (`3.AGENTIC AI/.BOOKS`): `Prompt Engineering for LLMs (2024).pdf` (`AI ENGINEERING/PROMPT ENGINEERING` → `Prompt Engineering`)
 - `2027-01-02 10:26:02 AM` **MOVED** (`3.AGENTIC AI/.BOOKS`): `english-programmers-speaktechenglish.pdf` (`AI ENGINEERING/PROMPT ENGINEERING` → `Prompt Engineering`)
@@ -42,8 +44,6 @@
 - `2027-01-02 10:26:02 AM` **ADDED** (`2.FRAMEWORKS & LIBRARY`): `JAVA/Spring Boot/pro-spring-7-volume-1-7th.pdf` (`1XesDl3MyJaKKqpCNuBAgsfKguLoVvKFf`)
 - `2027-01-02 10:26:02 AM` **ADDED** (`2.FRAMEWORKS & LIBRARY`): `Python/Django/3.BOOKS/1.Web Development with Django 2nd Edition(2023).pdf` (`1WECg2lzGHMY-wsSqCWuBKUJbvkN9InmV`)
 - `2027-01-02 10:26:02 AM` **ADDED** (`2.FRAMEWORKS & LIBRARY`): `Python/Django/3.BOOKS/Daniel_and_Audrey_Roy_Greenfeld]_Two_Scoops_of_Dj(z-lib.org).pdf` (`1VzBxk9ORYkVMvL5BnazfgyxKhcRlDNRs`)
-- `2027-01-02 10:26:02 AM` **ADDED** (`2.FRAMEWORKS & LIBRARY`): `Javascript/LIBRARY/React/React 18 Design Patterns and Best Practices(2023).pdf` (`1UMhbuBwHpn5MvKzJurmRzK7TuNPwGzt4`)
-- `2027-01-02 10:26:02 AM` **ADDED** (`2.FRAMEWORKS & LIBRARY`): `Python/Django/3.BOOKS/decoupled-django-nderstand-architectures.pdf` (`1UAknEPWGkVVgNCEVv6XrYBV5Uzu8ljJR`)
 
 ## Full Tracked PDF List (142)
 
@@ -52,7 +52,7 @@
 | `2.FRAMEWORKS & LIBRARY/` | `fluent-web-development-practical-senior-engineers.pdf` | 7.1 MB | `14rOewFAmMpRgZU3wBrWq4h2d4wKzZXlG` |
 | `2.FRAMEWORKS & LIBRARY/JAVA/Spring Boot` | `pro-spring-7-volume-1-7th.pdf` | 35.0 MB | `1XesDl3MyJaKKqpCNuBAgsfKguLoVvKFf` |
 | `2.FRAMEWORKS & LIBRARY/Javascript/LIBRARY/React` | `React 18 Design Patterns and Best Practices(2023).pdf` | 11.0 MB | `1UMhbuBwHpn5MvKzJurmRzK7TuNPwGzt4` |
-| `2.FRAMEWORKS & LIBRARY/PHP/Laravel` | `Matt Stauffer - Laravel_ Up & Running_ A Framework for Building Modern PHP Apps-O’Reilly Media (2019).pdf` | 7.8 MB | `1lOTGXrLYKSzAk3hEYmy4JrdJDlIXqNr5` |
+| `2.FRAMEWORKS & LIBRARY/PHP/Laravel` | `Matt Stauffer - Laravel_ Up & Running_ A Framework for Building Modern PHP Apps-OΓÇÖReilly Media (2019).pdf` | 7.8 MB | `1lOTGXrLYKSzAk3hEYmy4JrdJDlIXqNr5` |
 | `2.FRAMEWORKS & LIBRARY/Python/Django/3.BOOKS` | `1.Web Development with Django 2nd Edition(2023).pdf` | 29.0 MB | `1WECg2lzGHMY-wsSqCWuBKUJbvkN9InmV` |
 | `2.FRAMEWORKS & LIBRARY/Python/Django/3.BOOKS` | `[BEST] Django Design Patterns and Best Practices by Arun Ravindran.pdf` | 5.0 MB | `1Cxs4uADbOwFtMbRPHVGwFHmYUYYGDo44` |
 | `2.FRAMEWORKS & LIBRARY/Python/Django/3.BOOKS` | `[BEST]django-5-example-applications-5th.pdf` | 27.9 MB | `1cmrlcZZOLhnPIddQyzQYYflOpXVUAchU` |
@@ -174,7 +174,7 @@
 | `3.AGENTIC AI/.BOOKS/Claude Code` | `claude-code-operating-model-agent-orchestration.pdf` | 42.3 MB | `1dqnagNN43Hr4sgqx_uqrnvbZUqo9E-cQ` |
 | `3.AGENTIC AI/.BOOKS/Claude Code` | `learn-claude-ai-building-9-projects-practical.pdf` | 21.1 MB | `1x1DdvNibS8HunYqffSAcqjGc5dIZNt5_` |
 | `3.AGENTIC AI/.BOOKS/Context Engineering` | `Context Engineering for Multi-Agent Systems.pdf` | 15.7 MB | `1s8TgPcEZz4pBfCQTj8avA6qp3Ip-KWOW` |
-| `3.AGENTIC AI/.BOOKS/Context Engineering` | `Context Engineering MEAP V01 -- Boni GarcÃ.pdf` | 3.9 MB | `14whKbOwVNlhBm1y-E7HDxkAfiDHo7bRF` |
+| `3.AGENTIC AI/.BOOKS/Context Engineering` | `Context Engineering MEAP V01 -- Boni Garc├â.pdf` | 3.9 MB | `14whKbOwVNlhBm1y-E7HDxkAfiDHo7bRF` |
 | `3.AGENTIC AI/.BOOKS/Deployment & Serving` | `AI Systems Performance Engineering_ Optimizing Model .pdf` | 12.7 MB | `1Ln_vtGE626N8bdcGFOnkVHHVSYCiy6Uk` |
 | `3.AGENTIC AI/.BOOKS/Deployment & Serving` | `Hands-On LLM Serving and Optimization.pdf` | 11.8 MB | `1-8DfbBEM_8THPkkx1-GWhPhkmLsci4v-` |
 | `3.AGENTIC AI/.BOOKS/Evals` | `evals-ai-engineers-improving-applications.pdf` | 6.6 MB | `1t4tP5OmpGFdseSNMoQ5JfotPMcPvWpkU` |

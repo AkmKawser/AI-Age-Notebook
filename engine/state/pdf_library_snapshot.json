@@ -1,22 +1,22 @@
 {
-  "updated_at": "2027-01-02 10:26:02 AM",
-  "prev_count": 110,
+  "updated_at": "2027-01-02 12:10:30 PM",
+  "prev_count": 142,
   "count": 142,
   "last_scan_diff": {
-    "ADDED": 34,
-    "RENAMED": 0,
-    "MOVED": 7,
+    "ADDED": 0,
+    "RENAMED": 2,
+    "MOVED": 0,
     "MODIFIED": 0,
-    "DELETED": 2
+    "DELETED": 0
   },
   "last_change_summary": {
-    "at": "2027-01-02 10:26:02 AM",
-    "prev_count": 110,
+    "at": "2027-01-02 12:10:30 PM",
+    "prev_count": 142,
     "new_count": 142,
-    "added": 34,
-    "deleted": 2,
-    "renamed": 0,
-    "moved": 7,
+    "added": 0,
+    "deleted": 0,
+    "renamed": 2,
+    "moved": 0,
     "modified": 0
   },
   "recent_added_books": [
@@ -39,7 +39,7 @@
       "note_sync_status": "— Tracked (Application Frameworks)",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Tracked (Application Frameworks)",
+      "html_sync_status": "— Pending Note",
       "subject": "Development",
       "subsection": "Application Frameworks"
     },
@@ -62,7 +62,7 @@
       "note_sync_status": "— Tracked (Application Frameworks)",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Tracked (Application Frameworks)",
+      "html_sync_status": "— Pending Note",
       "subject": "Development",
       "subsection": "Application Frameworks"
     },
@@ -85,7 +85,7 @@
       "note_sync_status": "— Tracked (Application Frameworks)",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Tracked (Application Frameworks)",
+      "html_sync_status": "— Pending Note",
       "subject": "Development",
       "subsection": "Application Frameworks"
     },
@@ -108,7 +108,7 @@
       "note_sync_status": "— Tracked (Application Frameworks)",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Tracked (Application Frameworks)",
+      "html_sync_status": "— Pending Note",
       "subject": "Development",
       "subsection": "Application Frameworks"
     },
@@ -131,7 +131,7 @@
       "note_sync_status": "— Tracked (Application Frameworks)",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Tracked (Application Frameworks)",
+      "html_sync_status": "— Pending Note",
       "subject": "Development",
       "subsection": "Application Frameworks"
     },
@@ -154,7 +154,7 @@
       "note_sync_status": "— Tracked (Application Frameworks)",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Tracked (Application Frameworks)",
+      "html_sync_status": "— Pending Note",
       "subject": "Development",
       "subsection": "Application Frameworks"
     },
@@ -177,7 +177,7 @@
       "note_sync_status": "— Tracked (Application Frameworks)",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Tracked (Application Frameworks)",
+      "html_sync_status": "— Pending Note",
       "subject": "Development",
       "subsection": "Application Frameworks"
     },
@@ -200,7 +200,7 @@
       "note_sync_status": "— Tracked (Application Frameworks)",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Tracked (Application Frameworks)",
+      "html_sync_status": "— Pending Note",
       "subject": "Development",
       "subsection": "Application Frameworks"
     },
@@ -272,7 +272,7 @@
       "note_sync_status": "— Tracked (Application Frameworks)",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Tracked (Application Frameworks)",
+      "html_sync_status": "— Pending Note",
       "subject": "Development",
       "subsection": "Application Frameworks"
     },
@@ -714,11 +714,14 @@
         "0.2"
       ],
       "used_in_notes": [],
-      "missing_from_notes": [],
-      "note_sync_status": "— Planned (Sub-topic)",
+      "missing_from_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "note_sync_status": "⚠ Missing: 0.1, 0.2",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Planned (Sub-topic)",
+      "html_sync_status": "— Pending Note",
       "subject": "Artificial Intelligence",
       "subsection": "Agentic AI / Evals"
     },
@@ -739,12 +742,19 @@
         "0.1",
         "0.2"
       ],
-      "used_in_notes": [],
+      "used_in_notes": [
+        "0.1",
+        "0.2"
+      ],
       "missing_from_notes": [],
       "note_sync_status": "✓ Synced (0.1, 0.2)",
-      "html_used_in_notes": [],
-      "html_missing_from_notes": [],
-      "html_sync_status": "✓ Synced (0.1, 0.2)",
+      "html_used_in_notes": [
+        "0.1"
+      ],
+      "html_missing_from_notes": [
+        "0.2"
+      ],
+      "html_sync_status": "⚠ Missing HTML: 0.2",
       "subject": "Artificial Intelligence",
       "subsection": "Agentic AI"
     },
@@ -813,7 +823,7 @@
       "note_sync_status": "— Tracked (Application Frameworks)",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Tracked (Application Frameworks)",
+      "html_sync_status": "— Pending Note",
       "subject": "Development",
       "subsection": "Application Frameworks"
     },
@@ -971,11 +981,14 @@
         "0.2"
       ],
       "used_in_notes": [],
-      "missing_from_notes": [],
-      "note_sync_status": "— Planned (Sub-topic)",
+      "missing_from_notes": [
+        "0.1",
+        "0.2"
+      ],
+      "note_sync_status": "⚠ Missing: 0.1, 0.2",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Planned (Sub-topic)",
+      "html_sync_status": "— Pending Note",
       "subject": "Artificial Intelligence",
       "subsection": "Agentic AI / MCP"
     },
@@ -1030,7 +1043,7 @@
       "note_sync_status": "— Tracked (SEO & AEO)",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Tracked (SEO & AEO)",
+      "html_sync_status": "— Pending Note",
       "subject": "Development",
       "subsection": "SEO & AEO"
     },
@@ -1053,7 +1066,7 @@
       "note_sync_status": "— Tracked (SEO & AEO)",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Tracked (SEO & AEO)",
+      "html_sync_status": "— Pending Note",
       "subject": "Development",
       "subsection": "SEO & AEO"
     }
@@ -2293,7 +2306,7 @@
     },
     "14whKbOwVNlhBm1y-E7HDxkAfiDHo7bRF": {
       "id": "14whKbOwVNlhBm1y-E7HDxkAfiDHo7bRF",
-      "name": "Context Engineering MEAP V01 -- Boni GarcÃ.pdf",
+      "name": "Context Engineering MEAP V01 -- Boni Garc├â.pdf",
       "title": "Context Engineering MEAP V01    Boni GarcÃ",
       "author": "—",
       "rel_dir": "Context Engineering",
@@ -2699,7 +2712,7 @@
     },
     "1lOTGXrLYKSzAk3hEYmy4JrdJDlIXqNr5": {
       "id": "1lOTGXrLYKSzAk3hEYmy4JrdJDlIXqNr5",
-      "name": "Matt Stauffer - Laravel_ Up & Running_ A Framework for Building Modern PHP Apps-O’Reilly Media (2019).pdf",
+      "name": "Matt Stauffer - Laravel_ Up & Running_ A Framework for Building Modern PHP Apps-OΓÇÖReilly Media (2019).pdf",
       "title": "Matt Stauffer   Laravel  Up & Running  A Framework for Building Modern PHP Apps O’Reilly Media (2019)",
       "author": "—",
       "rel_dir": "PHP/Laravel",
@@ -3048,7 +3061,7 @@
       "modifiedTime": "2024-01-26T12:55:13.253Z"
     }
   },
-  "coverage_updated_at": "2027-01-02 10:27:14 AM",
+  "coverage_updated_at": "2027-01-02 12:10:31 PM",
   "written_notes_by_category": {
     "Agentic AI": [
       "0.1",

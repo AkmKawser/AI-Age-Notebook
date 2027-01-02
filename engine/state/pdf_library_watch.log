@@ -142,3 +142,50 @@
   ⚠ [NOTE] answer engine optimization ai driven search (Agentic AI) -> missing from notes ['0.1', '0.2']
   ⚠ [NOTE] The Art of SEO (Agentic AI) -> missing from notes ['0.1', '0.2']
   ⚠ [HTML] Building Agentic AI Systems (Apress) (Agentic AI) -> missing from HTML decks ['0.1', '0.2']
+[2027-01-02 12:09:32 PM] Scanning 3.AGENTIC AI/.BOOKS (1brht1l8556Jv_SF8DSpRc1Ij3qE-InZO) [kawserrabbi3@gmail.com | Artificial Intelligence -> Agentic AI]...
+[2027-01-02 12:09:48 PM] [WARN] Rate limit on 'Graph Engineering' (1Uu34POxUMZFD30V18fFMhif8cP-VPa2l) - retry 1/3 in 8s
+[2027-01-02 12:10:02 PM] Scanning SEO AEO (1nPWx9WIW3PAhbD-isAbsguaFWTdW9fYL) [kawserrabbi3@gmail.com | Development -> SEO & AEO]...
+[2027-01-02 12:10:03 PM] Scanning 2.FRAMEWORKS & LIBRARY (1alQuaN76xoF3KRssbmgvx7xDZR60G_Ub) [kawserrabbi3@gmail.com | Development -> Application Frameworks]...
+[2027-01-02 12:10:11 PM] [WARN] Rate limit on 'PHP/Laravel' (1JyBc-dNqaoe5XkIYbZe4LlMAOzJEI6l-) - retry 1/3 in 8s
+[2027-01-02 12:10:30 PM] Scan complete: 142 PDFs tracked (prev 142, +0 new, -0 deleted) -> C:\Users\USER\Documents\.MYGITHUB\AI-Age-Notebook\engine\state\pdf_library_status.md
+python : Traceback (most recent call last):
+At C:\Users\USER\Documents\.MYGITHUB\AI-Age-Notebook\engine\scripts\run_pdf_library_watch.ps1:111 char:12
++   $pyOut = python (Join-Path $repo "engine\scripts\watch_pdf_library. ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\USER\Documents\.MYGITHUB\AI-Age-Notebook\engine\scripts\watch_pdf_library.py", line 406, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\USER\Documents\.MYGITHUB\AI-Age-Notebook\engine\scripts\watch_pdf_library.py", line 387, in main
+    run_from_json(args.import_json)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\.MYGITHUB\AI-Age-Notebook\engine\scripts\watch_pdf_library.py", line 329, in 
+run_from_json
+    print("  ", e, flush=True)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\AppData\Local\Programs\Python\Python314\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u251c' in position 212: character maps to <undefined>
+[2027-01-02 12:10:30 PM] [OK] Live scan finished in 57s (142 PDFs).
+[2027-01-02 12:10:31 PM] BOOK_NOTE_COVERAGE: checked=40 | written_cats={'Agentic AI': ['0.1', '0.2']} | missing_note=2 | missing_html=2
+python : Traceback (most recent call last):
+At C:\Users\USER\Documents\.MYGITHUB\AI-Age-Notebook\engine\scripts\run_pdf_library_watch.ps1:121 char:15
++ ...   $covOut = python (Join-Path $repo "engine\scripts\sync_book_note_co ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\USER\Documents\.MYGITHUB\AI-Age-Notebook\engine\scripts\sync_book_note_coverage.py", line 345, in 
+<module>
+    main()
+    ~~~~^^
+  File "C:\Users\USER\Documents\.MYGITHUB\AI-Age-Notebook\engine\scripts\sync_book_note_coverage.py", line 339, in main
+    print(f"  \u26a0 [NOTE] {b['title']} ({b['category']}) -> missing from notes {b['missing_notes']}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\AppData\Local\Programs\Python\Python314\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u26a0' in position 2: character maps to <undefined>
