@@ -1,12 +1,21 @@
 [
   {
+    "date": "02/01/2027 03:19 PM",
+    "track": "Doc + Slide",
+    "hash": "DOC-50030028 / SLD-16c0308b",
+    "rule": "Auto-Detected Standard Drift",
+    "summary": "Watcher detected modified standard file(s): Diagram (Pro C4-Plus 4K), Universal Rules (R152), System Design Rules, Universal Rules (R152). Older Synced rows flipped to Needs Update.",
+    "files": "Diagram (Pro C4-Plus 4K), Universal Rules (R152), System Design Rules, Universal Rules (R152)",
+    "status": "Active"
+  },
+  {
     "date": "31/12/2026 11:51 PM",
     "track": "Google Doc",
     "hash": "DOC-7f1ce433",
     "rule": "Auto-Detected Standard Drift",
     "summary": "Watcher detected modified standard file(s): System Design Rules. Older Synced rows flipped to Needs Update.",
     "files": "System Design Rules",
-    "status": "Active"
+    "status": "Previous"
   },
   {
     "date": "31/12/2026 11:45 PM",

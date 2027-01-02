@@ -195,3 +195,6 @@ UnicodeEncodeError: 'charmap' codec can't encode character '\u26a0' in position 
 [2027-01-02 12:17:48 PM] Scan complete: 142 PDFs tracked (prev 142, +0 new, -0 deleted) -> C:\Users\USER\Documents\.MYGITHUB\AI-Age-Notebook\engine\state\pdf_library_status.md
 [2027-01-02 12:17:48 PM] [OK] Live scan finished in 39s (142 PDFs).
 [2027-01-02 12:17:49 PM] [WARN] Could not export AI Master Sheet for coverage check - running --html-only.
+[2027-01-02 03:19:51 PM] PDF Library Watcher daemon started (interval=300s)...
+[2027-01-02 03:19:51 PM] Scanning 3.AGENTIC AI/.BOOKS (1brht1l8556Jv_SF8DSpRc1Ij3qE-InZO) [kawserrabbi3@gmail.com | Artificial Intelligence -> Agentic AI]...
+[2027-01-02 03:19:52 PM] [WARN] Rate limit on '' (1brht1l8556Jv_SF8DSpRc1Ij3qE-InZO) - retry 1/3 in 8s

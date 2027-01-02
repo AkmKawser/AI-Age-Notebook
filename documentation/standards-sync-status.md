@@ -1,7 +1,7 @@
 # Standards Sync Status (Auto-Generated · Dual Doc/Slide v3)
 
 > Managed by `engine/scripts/watch_standards_sync.py`. Do not edit by hand.
-> **Last Scan:** `2027-01-01 05:22` · **Doc Hash:** `DOC-7f1ce433` · **Slide Hash:** `SLD-138e6e2a` · **Sheet Live Read:** `False`
+> **Last Scan:** `2027-01-02 15:19` · **Doc Hash:** `DOC-50030028` · **Slide Hash:** `SLD-16c0308b` · **Sheet Live Read:** `False`
 > **Master Sheet:** [`1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`](https://docs.google.com/spreadsheets/d/1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0/edit)
 
 ## 1. Summary Dashboard
@@ -21,17 +21,17 @@ Total Topics: **352** · Planned: **164**
 | Doc | Universal Note Builder (Rule 151) | `engine/scripts/universal_note_builder.py` | `bae457ca` |
 | Slide | Cartoon Movie Slide Standard (Rule 152) | `documentation/slide-gold-standard.md` | `ed8741b4` |
 | Slide | Cartoon Movie Engine (Rule 152) | `engine/scripts/render_cartoon_movie.py` | `912620f2` |
-| Doc | Pro C4-Plus 4K Diagram Engine | `engine/scripts/pro_c4_diagrams.py` | `e9ca0f11` |
+| Doc | Pro C4-Plus 4K Diagram Engine | `engine/scripts/pro_c4_diagrams.py` | `2c0e4f32` |
 | Slide | Universal Opener Module | `engine/scripts/gdocs_notes/slides/universal_opener.py` | `3f13e803` |
-| Doc + Slide | Universal Rules | `rules/universal_rules.md` | `17c15e5d` |
-| Doc | System Design Rules | `rules/rules-system_design.md` | `cd26f4da` |
+| Doc + Slide | Universal Rules | `rules/universal_rules.md` | `bef10c1a` |
+| Doc | System Design Rules | `rules/rules-system_design.md` | `008bea7f` |
 | Slide | Rules Gate Checker | `engine/scripts/watch_rules_gate.py` | `2b0bfe98` |
 
-## 3. Slide Sync — Synced (`SLD-138e6e2a`) — 0
+## 3. Slide Sync — Synced (`SLD-16c0308b`) — 0
 
 _None currently match the active slide standard hash._
 
-## 4. Doc Sync — Synced (`DOC-7f1ce433`) — 0
+## 4. Doc Sync — Synced (`DOC-50030028`) — 0
 
 _None currently match the active doc standard hash._
 
