@@ -1981,6 +1981,93 @@ class WatcherControlApp:
                 lbl_d.pack(side="left", fill="x", expand=True, padx=(10, 0))
                 box.bind("<Configure>", lambda e, l=lbl_d: l.configure(wraplength=max(240, e.width - 240)), add="+")
 
+        # ── PANEL: 📖 DOCUMENTATION (Bottom Sidebar Tab) ──────────────────────
+        doc_card = tk.Frame(self.cards_frame, bg="#F6F7FB")
+        self._panels["documentation"] = doc_card
+
+        doc_hdr = tk.Frame(doc_card, bg="#F6F7FB")
+        doc_hdr.pack(fill="x", pady=(0, 10))
+        tk.Label(doc_hdr, text="HELP & REFERENCE", font=("Segoe UI", 8, "bold"), fg="#4F46E5", bg="#F6F7FB").pack(anchor="w")
+        doc_title_row = tk.Frame(doc_hdr, bg="#F6F7FB")
+        doc_title_row.pack(fill="x")
+        tk.Label(doc_title_row, text="📖 Documentation & Control Guide", font=("Segoe UI", 18, "bold"), fg="#0F172A", bg="#F6F7FB").pack(side="left")
+        self._btn(
+            doc_title_row, "📐 Sheet Gold Standard", "#0E756E",
+            lambda: self._open_file(REPO_ROOT / "documentation" / "sheet-gold-standard.md"),
+            px=10, py=4, font_sz=8,
+        ).pack(side="right", padx=(6, 0))
+        self._btn(
+            doc_title_row, "📄 Open Full Guide (MD)", "#334155",
+            lambda: self._open_file(REPO_ROOT / "documentation" / "watcher-control-guide.md"),
+            px=10, py=4, font_sz=8,
+        ).pack(side="right")
+        tk.Label(
+            doc_hdr,
+            text="What every button, right-side tab, background watcher, and Google Sheet standard does.",
+            font=("Segoe UI", 9), fg="#64748B", bg="#F6F7FB",
+        ).pack(anchor="w", pady=(2, 0))
+
+        DOC_SECTIONS = [
+            ("Top Toolbar Buttons (Global Controls)", "#EFF6FF", "#93C5FD", "#1E3A8A", [
+                ("▶ Start All (9)", "Starts all 9 background watcher daemons silently (safe to click anytime)."),
+                ("■ Stop All", "Cleanly stops all running background watcher processes."),
+                ("🔎 Force Scan ALL (9)", "Runs an immediate one-shot scan across all 9 watchers instead of waiting for timers."),
+                ("↻ Refresh", "Reloads live PIDs, pending queues, Git status, and PDF book snapshots immediately."),
+                ("☑ Auto-Heal (R168)", "Automatically fixes safe deterministic issues (dirty Git sync, stopped daemons, auto-fix checks)."),
+                ("☑ Auto (3s)", "Auto-refreshes the UI every 3 seconds from local state files."),
+            ]),
+            ("Library Dashboard Buttons (📚 PDF Book Library)", "#F0FDF4", "#86EFAC", "#166534", [
+                ("Scan now", "Scans all saved Google Drive directories, switches right panel to 🔎 Scan, and shows green '✓ No New Book Found' or amber '📚 N New Book(s) Found'."),
+                ("Force complete", "Builds a complete integration prompt covering all 3 layers (Master Sheet Source Links, Notes + _NoteSourcesDB, and HTML Decks) for the AI agent."),
+                ("Stop / Start", "Stops or starts the 5-minute background PDF Book Library Drive polling daemon."),
+                ("Report", "Opens engine/state/pdf_library_status.md with the full tracked PDF book list."),
+                ("Open Config", "Opens engine/state/pdf_library_watch_config.json (watched Drive folders). Double-click any folder row to open it in Google Drive."),
+                ("Book Inventory Cards", "Click Artificial Intelligence, Development, or Coding to instantly filter the book table and Sub-section dropdown."),
+                ("📋 Copy Dir", "Copies the full Google Drive directory path of the selected book row."),
+                ("Send book(s) to agent", "Copies a targeted prompt for only the books missing Note or HTML deck updates."),
+            ]),
+            ("Right-Side Docked Tabs (Tasks, Git, Logs, Scan, Feed, Jobs)", "#FAF5FF", "#D8B4FE", "#581C87", [
+                ("📋 Tasks", "Shows Pending / Failed watcher tasks (Auto-Fix vs Needs AI) + Completed history. Use To Agent / Complete Selected / Force Complete ALL."),
+                ("🐙 Git Sync", "Shows branch, dirty files, ahead/behind counts, recent commits, plus 1-click Pull and Force Push."),
+                ("📜 Logs", "Dark terminal log viewer with quick-view buttons for Autopush, Rules, Standards, Sheet Alerts, PDF Report, and Clear."),
+                ("🔎 Scan", "Dedicated clean scan verdict screen opened by 'Scan now' with Green/Amber banner, per-item '📋 Copy Fix Prompt' buttons, and '🧹 Clear All'."),
+                ("⚡ Feed", "Last 50 multi-agent repository events from .agents_live/FEED.md (12-hour AM/PM)."),
+                ("📊 Jobs", "Background job telemetry (last run time, exit code, and 2-stage Scan vs Job status)."),
+            ]),
+            ("Every Sidebar Watcher & Panel", "#FFFBEB", "#FCD34D", "#92400E", [
+                ("⏳ Pending Tasks", "Manual roadmap & improvement queue backed by engine/state/pending_tasks.json (with 📋 Copy & Send Task to Agent)."),
+                ("📚 PDF Book Library", "Polls watched Google Drive folders every 5 min and cross-checks books against Source Links, Notes (_NoteSourcesDB), and HTML Decks."),
+                ("🐙 GitHub Auto-Push", "Auto-commits, rebases, pulls (every 60s), and pushes changes to origin/main (Rule 91)."),
+                ("📜 Universal Rules & Chatlog", "Syncs rules/*.md to GitHub and backs up Git-ignored chat/chatLog.md to Google Drive 'Chatlog (never delete)' (Rule 174)."),
+                ("📐 Standards & Sheet ↔ Drive", "Tracks gold-standard drift, monitors Sheet ↔ Drive deletions without auto-deleting (Rule 135/136), and guards Sheet formatting (Rule 177)."),
+                ("⚡ Multi-Agent Live Activity", "Logs commits and file changes from all AI agents into .agents_live/FEED.md (Rule 117)."),
+                ("📘 Documentation Sync", "Auto-generates documentation/reference/ listing every script and file."),
+                ("🗺 Architecture Diagram", "Redraws architecture/ diagrams whenever repo structure or scripts change."),
+                ("🛡 Rules Compliance Gate", "Validates .docx notes and slide decks against universal rules before publishing (Rule 110)."),
+                ("🎨 Diagram Store & Overlap", "Indexes reusable SVG icons/shapes and checks every diagram for overlapping text or clipped borders (Rules 114–116)."),
+            ]),
+            ("Google Sheet Gold Standard & Format Guard (Rules 173, 176, 177, 178)", "#ECFEFF", "#67E8F9", "#155E75", [
+                ("3 Tabs Total (Rule 178)", "Every new Master Sheet has 2 Visible tabs (1. Outline, Source Links) + 1 Hidden tab (_NoteSourcesDB). ZERO Dashboard or Standards Changelog tabs."),
+                ("1. Outline Format", "Frozen Row 1 + Cols A–B; A:L Dark Navy (#0E1729) header; M:T Teal (#0E756E) Source Switcher; ▸ Banners (#0E1729 + Gold #FBD34D); Topic rows Arial 9pt v=top wrap=ON."),
+                ("Source Links & _NoteSourcesDB", "Source Links A:H (#91400D Brown header, Google Drive URLs only per Rule 176). _NoteSourcesDB A:L (#334054 Slate, always hidden, powers Ref # ▼ switcher & Watcher)."),
+                ("Format Guard (Rule 177)", "Run engine/scripts/audit_sheet_formatting.py --xlsx <file> --sheet ai|dev after any row insert/append until 0 issues found (--emit-fix auto-heals)."),
+            ]),
+        ]
+
+        for sec_title, s_bg, s_brd, s_fg, items in DOC_SECTIONS:
+            box = tk.Frame(doc_card, bg="#FFFFFF", padx=14, pady=12, highlightbackground="#E2E8F0", highlightthickness=1)
+            box.pack(fill="x", pady=(0, 10))
+            pill = tk.Frame(box, bg=s_bg, padx=10, pady=5, highlightbackground=s_brd, highlightthickness=1)
+            pill.pack(fill="x", pady=(0, 8))
+            tk.Label(pill, text=sec_title, font=("Segoe UI", 10, "bold"), fg=s_fg, bg=s_bg, anchor="w").pack(anchor="w")
+            for k, desc in items:
+                r = tk.Frame(box, bg="#FFFFFF")
+                r.pack(fill="x", pady=3)
+                tk.Label(r, text=k, font=("Segoe UI", 9, "bold"), fg="#0F172A", bg="#F8FAFC", width=26, anchor="w", padx=8, pady=3).pack(side="left", anchor="n")
+                lbl_d = tk.Label(r, text=desc, font=("Segoe UI", 9), fg="#334155", bg="#FFFFFF", anchor="w", justify="left", wraplength=480)
+                lbl_d.pack(side="left", fill="x", expand=True, padx=(10, 0))
+                box.bind("<Configure>", lambda e, l=lbl_d: l.configure(wraplength=max(240, e.width - 240)), add="+")
+
         # ── RIGHT DOCKED PANEL (Locked 40% Ratio): Tasks, Git & Console ──────
         right_wrap = tk.Frame(self._content_grid, bg="#FFFFFF", highlightbackground="#CBD5E1", highlightthickness=1)
         right_wrap.grid(row=0, column=2, sticky="nsew")
