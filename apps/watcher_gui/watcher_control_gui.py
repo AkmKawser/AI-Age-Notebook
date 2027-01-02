@@ -2142,18 +2142,67 @@ class WatcherControlApp:
         else:
             self.done_tree.insert("", "end", values=("—", filt, "No completed tasks logged for this filter yet."), tags=("even",))
 
+    def _refresh_pdf_dropdown_counts(self) -> None:
+        """Populate Subject and Sub-Section dropdowns with exact live book counts from all tracked PDFs."""
+        books = self._last_pdf_all_books or self._last_pdf_recent_books
+        cur_subj = _strip_count_label(self.pdf_subj_var.get())
+        cur_sub = _strip_count_label(self.pdf_subsec_var.get())
+
+        subj_counts: dict[str, int] = {"All": len(books)}
+        for s in SUBJECT_SUBSECTIONS:
+            if s != "All":
+                subj_counts[s] = 0
+        for b in books:
+            bs = b.get("subject") or _infer_book_subject_subsection(b)[0]
+            subj_counts[bs] = subj_counts.get(bs, 0) + 1
+
+        subj_vals = [f"{s} ({subj_counts.get(s, 0)})" for s in SUBJECT_SUBSECTIONS]
+        self.pdf_subj_cb.configure(values=subj_vals)
+        matched_subj = next((v for v in subj_vals if _strip_count_label(v) == cur_subj), subj_vals[0])
+        self.pdf_subj_var.set(matched_subj)
+
+        # Build Sub-Section counts under selected Subject
+        sel_subj = _strip_count_label(matched_subj)
+        sub_pool = [b for b in books if sel_subj == "All" or (b.get("subject") or _infer_book_subject_subsection(b)[0]) == sel_subj]
+        sub_counts: dict[str, int] = {"All": len(sub_pool)}
+        base_opts = list(SUBJECT_SUBSECTIONS.get(sel_subj, ["All"]))
+        for b in sub_pool:
+            bsub = b.get("subsection") or _infer_book_subject_subsection(b)[1]
+            sub_counts[bsub] = sub_counts.get(bsub, 0) + 1
+            if bsub and bsub not in base_opts:
+                base_opts.append(bsub)
+
+        sub_vals = []
+        for opt in base_opts:
+            if opt == "All":
+                cnt = sub_counts["All"]
+            else:
+                cnt = sum(
+                    1 for b in sub_pool
+                    if (b.get("subsection") or _infer_book_subject_subsection(b)[1]).lower() == opt.lower()
+                    or opt.lower() in (b.get("subsection") or _infer_book_subject_subsection(b)[1]).lower()
+                )
+            sub_vals.append(f"{opt} ({cnt})")
+        self.pdf_subsec_cb.configure(values=sub_vals)
+        matched_sub = next((v for v in sub_vals if _strip_count_label(v) == cur_sub), sub_vals[0])
+        self.pdf_subsec_var.set(matched_sub)
+
+        # Update the live Domain / Sub-Section Book Count History Strip
+        if sel_subj == "All":
+            parts = [f"{s}: {subj_counts.get(s, 0)}" for s in SUBJECT_SUBSECTIONS if s != "All"]
+            self.pdf_counts_var.set(f"📊 Book Inventory ({len(books)} total)  —  " + "  ·  ".join(parts))
+        else:
+            non_zero = [(k, v) for k, v in sorted(sub_counts.items(), key=lambda kv: (-kv[1], kv[0])) if k != "All" and v > 0]
+            breakdown = "  ·  ".join(f"{k}: {v}" for k, v in non_zero[:8])
+            extra = f"  (+{len(non_zero) - 8} more)" if len(non_zero) > 8 else ""
+            self.pdf_counts_var.set(
+                f"📊 {sel_subj} ({len(sub_pool)} books)  —  {breakdown or 'No books yet'}{extra}"
+            )
+
     def _on_pdf_subject_changed(self, _event=None) -> None:
-        """Layer 1 -> Layer 2 cascade: repopulate Sub-Section dropdown when Subject changes."""
-        subj = self.pdf_subj_var.get() or "All"
-        opts = list(SUBJECT_SUBSECTIONS.get(subj, ["All"]))
-        # Also include any dynamically seen subsection from tracked books under this subject
-        for nb in self._last_pdf_recent_books:
-            b_subj, b_sub = _infer_book_subject_subsection(nb)
-            if (subj == "All" or b_subj == subj) and b_sub and b_sub not in opts:
-                opts.append(b_sub)
-        self.pdf_subsec_cb.configure(values=opts)
-        if self.pdf_subsec_var.get() not in opts:
-            self.pdf_subsec_var.set("All")
+        """Layer 1 -> Layer 2 cascade: repopulate Sub-Section dropdown with exact counts when Subject changes."""
+        self.pdf_subsec_var.set("All")
+        self._refresh_pdf_dropdown_counts()
         self._render_pdf_filtered_tables()
 
     def _jump_to_global_alert(self) -> None:
@@ -2161,14 +2210,16 @@ class WatcherControlApp:
         subj, sub = self.gm_jump_target
         if subj in SUBJECT_SUBSECTIONS:
             self.pdf_subj_var.set(subj)
-            self._on_pdf_subject_changed()
-            if sub in list(self.pdf_subsec_cb.cget("values")):
-                self.pdf_subsec_var.set(sub)
+            self._refresh_pdf_dropdown_counts()
+            for v in list(self.pdf_subsec_cb.cget("values")):
+                if _strip_count_label(v).lower() == sub.lower():
+                    self.pdf_subsec_var.set(v)
+                    break
         self._render_pdf_filtered_tables()
 
     def _matches_pdf_filter(self, subj: str, sub: str) -> bool:
-        sel_subj = self.pdf_subj_var.get() or "All"
-        sel_sub = self.pdf_subsec_var.get() or "All"
+        sel_subj = _strip_count_label(self.pdf_subj_var.get())
+        sel_sub = _strip_count_label(self.pdf_subsec_var.get())
         if sel_subj != "All" and subj != sel_subj:
             return False
         if sel_sub != "All":
@@ -2188,7 +2239,6 @@ class WatcherControlApp:
                 alerts_by_bucket.setdefault((b_subj, b_sub), []).append(str(nb.get("title") or "New Book"))
 
         if alerts_by_bucket:
-            # Prefer Development/newest bucket first so user immediately sees newly added books
             ranked = sorted(alerts_by_bucket.items(), key=lambda kv: (0 if kv[0][0] == "Development" else 1, -len(kv[1])))
             top_bucket, top_titles = ranked[0]
             self.gm_jump_target = top_bucket
@@ -2198,7 +2248,7 @@ class WatcherControlApp:
             self.gm_var.set(f"🔔 Global Monitor: New/pending books detected — {'  ·  '.join(parts)}{extra}  ({sample})")
             self.gm_bar.configure(bg="#FFFBEB", highlightbackground="#F59E0B")
             self.gm_lbl.configure(bg="#FFFBEB", fg="#92400E")
-            self.gm_jump_btn.configure(text=f"↪ Jump to {top_bucket[1]}", bg="#D97706")
+            self.gm_jump_btn.configure(text="↪ Jump", bg="#D97706")
             if not self.gm_jump_btn.winfo_ismapped():
                 self.gm_jump_btn.pack(side="right", padx=(10, 0))
         else:
@@ -2213,8 +2263,8 @@ class WatcherControlApp:
         """Render Sub-Table B (Book -> Note & HTML Content Updates Pending) honoring the active 2-layer dropdowns."""
         bn_all = self.last_audit.get("book_note_pending", [])
         bn_filt = [b for b in bn_all if self._matches_pdf_filter(b.get("subject", "Artificial Intelligence"), b.get("subsection", b.get("category", "")))]
-        sel_subj = self.pdf_subj_var.get() or "All"
-        sel_sub = self.pdf_subsec_var.get() or "All"
+        sel_subj = _strip_count_label(self.pdf_subj_var.get())
+        sel_sub = _strip_count_label(self.pdf_subsec_var.get())
         scope = "" if (sel_subj == "All" and sel_sub == "All") else f"  ·  {sel_subj}" + (f" → {sel_sub}" if sel_sub != "All" else "")
         self.bn_hdr_var.set(f"📚 Book → Note & HTML Content Updates Pending ({len(bn_filt)}){scope}")
         for item in self.bn_tree.get_children():
@@ -2227,33 +2277,36 @@ class WatcherControlApp:
             self.bn_tree.insert("", "end", values=("✓", "All Done", msg, "—", "—", "—"), tags=("clean",))
 
     def _render_pdf_filtered_tables(self) -> None:
-        """Render Sub-Table A + Sub-Table B together using the selected Subject -> Sub-Section filter."""
-        recent_books = self._last_pdf_recent_books
+        """Render Sub-Table A (ALL tracked PDFs with Drive Directory path) + Sub-Table B together."""
+        books = self._last_pdf_all_books or self._last_pdf_recent_books
         filtered = []
-        for nb in recent_books:
+        for nb in books:
             b_subj, b_sub = _infer_book_subject_subsection(nb)
             if self._matches_pdf_filter(b_subj, b_sub):
                 filtered.append(nb)
 
-        sel_subj = self.pdf_subj_var.get() or "All"
-        sel_sub = self.pdf_subsec_var.get() or "All"
+        sel_subj = _strip_count_label(self.pdf_subj_var.get())
+        sel_sub = _strip_count_label(self.pdf_subsec_var.get())
         scope_txt = "All Subjects" if sel_subj == "All" else (f"{sel_subj} → {sel_sub}" if sel_sub != "All" else sel_subj)
         self.pdf_filter_count_var.set(f"Showing: {len(filtered)} book(s) ({scope_txt})")
-        self.pdf_new_hdr_var.set(f"Newly Added PDF Books ({len(filtered)} shown · {scope_txt} · Note Sync + HTML Sync)")
+        self.pdf_new_hdr_var.set(f"Tracked PDF Books ({len(filtered)} shown · {scope_txt} · Note Sync + HTML Sync + Drive Directory)")
 
         pdf_rows = []
         for idx, nb in enumerate(filtered, 1):
-            html_cell = nb.get("html_sync_status") or "— Pending"
+            html_cell = nb.get("html_sync_status") or "—"
             if nb.get("in_sheet") is False:
                 st_cell, row_tag = "🤖 Not in Sheet", "err"
             else:
-                st_cell = nb.get("note_sync_status") or "— Planned Only"
+                st_cell = nb.get("note_sync_status") or "✓ Tracked"
                 if st_cell.startswith("⚠") or html_cell.startswith("⚠"):
                     row_tag = "warn"
-                elif st_cell.startswith("✓") and html_cell.startswith("✓"):
+                elif st_cell.startswith("✓") and (html_cell.startswith("✓") or html_cell == "—"):
                     row_tag = "ok"
                 else:
                     row_tag = "latest" if idx == 1 else "normal"
+            drive_dir = nb.get("drive_dir") or _build_drive_dir_display(
+                str(nb.get("root_label") or ""), str(nb.get("rel_dir") or nb.get("folder") or "")
+            )
             pdf_rows.append((
                 row_tag,
                 (
@@ -2262,14 +2315,14 @@ class WatcherControlApp:
                     html_cell,
                     nb.get("title", "—"),
                     nb.get("author", "—"),
-                    nb.get("folder") or "/",
+                    drive_dir,
                     _to_12h(nb.get("drive_added_at") or ""),
                     _to_12h(nb.get("synced_at") or nb.get("added_at") or ""),
                 ),
             ))
         if not pdf_rows:
             pdf_rows.append(("normal", ("—", "—", "—", f"No tracked books yet in {scope_txt}", "—", "—", "—", "—")))
-        self._update_tree_if_changed(f"{PDF_WATCHER_SCRIPT}:{scope_txt}", self.pdf_books_tree, pdf_rows, scroll_to_end=False)
+        self._update_tree_if_changed(f"{PDF_WATCHER_SCRIPT}:{scope_txt}:{len(filtered)}", self.pdf_books_tree, pdf_rows, scroll_to_end=False)
         self._render_bn_filtered_table()
 
     def _dispatch_prompt_to_agent(self, watcher_title: str, status: str, task_desc: str, detected: str) -> None:
@@ -2367,9 +2420,22 @@ class WatcherControlApp:
             if not self.running.get(PDF_WATCHER_SCRIPT):
                 start_pdf_daemon()
                 self._log_console("  ▶ Started PDF Book Library background daemon.\n")
-            unsynced_tasks = [x for x in pending_for_w if "not yet added" in x["task"].lower()]
-            if unsynced_tasks:
-                self._dispatch_prompt_to_agent(PDF_WATCHER_TITLE, "PENDING", unsynced_tasks[0]["task"], unsynced_tasks[0]["ts"])
+            # Filter-aware Force Complete: target ONLY unsynced books in the active Subject -> Sub-Section!
+            sel_subj = _strip_count_label(self.pdf_subj_var.get())
+            sel_sub = _strip_count_label(self.pdf_subsec_var.get())
+            books_pool = self._last_pdf_all_books or self._last_pdf_recent_books
+            filtered_unsynced = [
+                nb for nb in books_pool
+                if nb.get("in_sheet") is False
+                and self._matches_pdf_filter(*_infer_book_subject_subsection(nb))
+            ]
+            if filtered_unsynced:
+                sheet_name = "Development Index" if sel_subj == "Development" else ("Coding Master Sheet" if sel_subj == "Coding" else "Master Sheet")
+                scope_lbl = "All Subjects" if sel_subj == "All" else (f"{sel_subj} → {sel_sub}" if sel_sub != "All" else sel_subj)
+                sample = ", ".join(str(nb.get("title") or "?") for nb in filtered_unsynced[:5])
+                extra = f" (+{len(filtered_unsynced) - 5} more)" if len(filtered_unsynced) > 5 else ""
+                task_txt = f"[{scope_lbl}] {len(filtered_unsynced)} newly detected PDF(s) NOT yet added to {sheet_name} Source Links: {sample}{extra}"
+                self._dispatch_prompt_to_agent(PDF_WATCHER_TITLE, "PENDING", task_txt, _now_12h_full())
             else:
                 self.force_pdf_scan()
             return
@@ -2843,6 +2909,8 @@ class WatcherControlApp:
         )
 
         self._last_pdf_recent_books = list(recent_books)
+        self._last_pdf_all_books = list(pdf_details.get("all_books") or recent_books)
+        self._refresh_pdf_dropdown_counts()
         self._update_global_monitor_bar(recent_books, pdf_details)
         self._render_pdf_filtered_tables()
 
