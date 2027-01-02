@@ -402,3 +402,10 @@ UnicodeEncodeError: 'charmap' codec can't encode character '\u26a0' in position 
 [2027-01-02 05:49:19 PM] [OK] Live scan finished in 65s (142 PDFs).
 [2027-01-02 05:49:21 PM] BOOK_NOTE_COVERAGE: checked=40 | written_cats={} | missing_note=0 | missing_html=0
 [2027-01-02 05:54:21 PM] Scanning 3.AGENTIC AI/.BOOKS (1brht1l8556Jv_SF8DSpRc1Ij3qE-InZO) [kawserrabbi3@gmail.com | Artificial Intelligence -> Agentic AI]...
+[2027-01-02 05:54:42 PM] Scanning SEO AEO (1nPWx9WIW3PAhbD-isAbsguaFWTdW9fYL) [kawserrabbi3@gmail.com | Development -> SEO & AEO]...
+[2027-01-02 05:54:42 PM] [WARN] Rate limit on '' (1nPWx9WIW3PAhbD-isAbsguaFWTdW9fYL) - retry 1/3 in 8s
+[2027-01-02 05:54:51 PM] Scanning 2.FRAMEWORKS & LIBRARY (1alQuaN76xoF3KRssbmgvx7xDZR60G_Ub) [kawserrabbi3@gmail.com | Development -> Application Frameworks]...
+[2027-01-02 05:54:52 PM] [WARN] Rate limit on '' (1alQuaN76xoF3KRssbmgvx7xDZR60G_Ub) - retry 1/3 in 8s
+[2027-01-02 05:55:17 PM] Scan complete: 142 PDFs tracked (prev 142, +0 new, -0 deleted) -> C:\Users\USER\Documents\.MYGITHUB\AI-Age-Notebook\engine\state\pdf_library_status.md
+[2027-01-02 05:55:17 PM] [OK] Live scan finished in 56s (142 PDFs).
+[2027-01-02 05:55:19 PM] BOOK_NOTE_COVERAGE: checked=40 | written_cats={} | missing_note=0 | missing_html=0
