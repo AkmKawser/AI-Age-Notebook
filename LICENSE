@@ -1,18 +1,21 @@
-Copyright (c) 2026 AkmKawser. All rights reserved.
+MIT License
 
-This repository is NOT open source. It is not released under the MIT License or
-under any other free or open license.
+Copyright (c) 2026-2027 AkmKawser
 
-No part of the original work in this repository (notes, rules, scripts,
-diagrams, images and documentation) may be copied, modified, published,
-distributed, sublicensed, sold, used to build other works, or used to train
-machine learning models without the prior written permission of the copyright
-holder.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-Making this repository visible on GitHub grants no license. It does not limit
-the rights that GitHub's Terms of Service give to GitHub and its users to view
-and fork public repositories.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-Third-party material: books, course material, quotations, libraries and other
-works made by others remain the property of their owners and stay under their
-own terms. This notice claims no rights over them.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
