@@ -218,29 +218,80 @@ SUBJECT_SUBSECTIONS: dict[str, list[str]] = {
 }
 
 
+ROOT_DRIVE_PREFIX: dict[str, list[str]] = {
+    "3.AGENTIC AI/.BOOKS": ["My Drive", "3.AGENTIC AI", ".BOOKS"],
+    "SEO AEO": ["My Drive", "3.BOOKS", "SEO AEO"],
+    "2.FRAMEWORKS & LIBRARY": ["My Drive", "1.SYS ARCH or DESIGN", "3.BOOKS", "2.FRAMEWORKS & LIBRARY"],
+}
+
+
+def _strip_count_label(label: str) -> str:
+    """Strip trailing ' (N)' count suffix from dropdown display text."""
+    return re.sub(r"\s*\(\d+\)\s*$", "", str(label or "")).strip() or "All"
+
+
+def _build_drive_dir_display(root_label: str, rel_dir: str) -> str:
+    """Return the last 4-5 Google Drive directory levels for a tracked PDF book."""
+    base = list(ROOT_DRIVE_PREFIX.get(root_label, ["My Drive", root_label or "Books"]))
+    rel = str(rel_dir or "").strip().strip("/\\")
+    if rel and rel != "/":
+        base.extend([p.strip() for p in rel.replace("\\", "/").split("/") if p.strip()])
+    tail = base[-5:]
+    prefix = "… / " if len(base) > 5 else ""
+    return prefix + " / ".join(tail)
+
+
 def _infer_book_subject_subsection(nb: dict) -> tuple[str, str]:
     """Return (subject, subsection) for any tracked PDF book entry."""
     subj = str(nb.get("subject") or "").strip()
     sub = str(nb.get("subsection") or "").strip()
     cat = str(nb.get("category") or nb.get("top_category") or "").strip()
-    folder = str(nb.get("folder") or nb.get("root_label") or "").strip()
+    folder = str(nb.get("folder") or nb.get("rel_dir") or "").strip()
+    root_lbl = str(nb.get("root_label") or "").strip()
+    title = str(nb.get("title") or nb.get("name") or "").strip()
+
     if not subj:
-        low_all = f"{cat} {folder}".lower()
-        if any(k in low_all for k in ("seo", "aeo", "framework", "backend", "system design", "hld", "networking", "database", "devops")):
+        low_all = f"{root_lbl} {cat} {folder} {title}".lower()
+        if root_lbl in ("SEO AEO", "2.FRAMEWORKS & LIBRARY") or any(k in low_all for k in ("seo", "aeo", "framework", "django", "laravel", "flask", "spring", "fluent web", "backend", "system design", "hld")):
             subj = "Development"
         elif any(k in low_all for k in ("dsa", "leetcode", "coding")):
             subj = "Coding"
         else:
             subj = "Artificial Intelligence"
+
     if not sub:
         if cat:
             sub = cat
-        elif "seo" in folder.lower():
-            sub = "SEO & AEO"
-        elif "framework" in folder.lower():
-            sub = "Application Frameworks"
+        elif subj == "Development":
+            low_f = f"{root_lbl} {folder} {title}".lower()
+            if "seo" in low_f or "answer engine" in low_f:
+                sub = "SEO & AEO"
+            else:
+                sub = "Application Frameworks"
+        elif subj == "Artificial Intelligence":
+            fl = folder.lower()
+            if "claude" in fl:
+                sub = "Agentic AI / Claude Code"
+            elif "mcp" in fl:
+                sub = "Agentic AI / MCP"
+            elif "eval" in fl:
+                sub = "Agentic AI / Evals"
+            elif "loop" in fl:
+                sub = "Agentic AI / Loop Engineering"
+            elif "skill" in fl:
+                sub = "Agentic AI / Skills"
+            elif "automation" in fl:
+                sub = "Agentic AI / Browser Automation"
+            elif "rag" in fl:
+                sub = "Agentic AI / RAG & Retrieval"
+            elif "generative" in fl or "llm" in fl:
+                sub = "Generative AI"
+            elif "ai engineering" in fl or "context" in fl or "prompt" in fl:
+                sub = "AI Engineering"
+            else:
+                sub = "Agentic AI"
         else:
-            sub = "Agentic AI" if subj == "Artificial Intelligence" else "General"
+            sub = "General"
     return subj, sub
 ALL_WATCHER_TITLES = [PDF_WATCHER_TITLE] + [w["title"] for w in WATCHERS]
 TITLE_TO_CFG = {w["title"]: w for w in WATCHERS}
@@ -587,14 +638,69 @@ def query_pdf_library_details() -> dict:
         renamed = int(chg.get("renamed", d.get("last_scan_diff", {}).get("RENAMED", 0)))
         ts = _to_12h(str(d.get("updated_at") or _fmt_mtime(snap)))
         recent_added = list(d.get("recent_added_books", []))
-        # Clean 2-line rich summary so nothing is ever cut off!
+        recent_by_id = {str(nb.get("id") or ""): nb for nb in recent_added if nb.get("id")}
+        raw_books = d.get("books") or {}
+        all_books: list[dict] = []
+        seen_ids: set[str] = set()
+        # 1. Include all recent_added first (preserving newest-upload order & rich status)
+        for nb in recent_added:
+            bid = str(nb.get("id") or "")
+            raw = raw_books.get(bid, {}) if isinstance(raw_books, dict) else {}
+            merged = dict(nb)
+            r_lbl = str(merged.get("root_label") or raw.get("root_label") or ("SEO AEO" if "seo" in str(merged.get("category", "")).lower() else "3.AGENTIC AI/.BOOKS"))
+            rel_d = str(raw.get("rel_dir") if raw else (merged.get("folder") or ""))
+            if rel_d == "/":
+                rel_d = ""
+            merged["root_label"] = r_lbl
+            merged["rel_dir"] = rel_d
+            merged["drive_dir"] = _build_drive_dir_display(r_lbl, rel_d)
+            b_subj, b_sub = _infer_book_subject_subsection(merged)
+            merged["subject"] = b_subj
+            merged["subsection"] = b_sub
+            all_books.append(merged)
+            if bid:
+                seen_ids.add(bid)
+        # 2. Include every remaining tracked PDF from snapshot["books"] so ALL 142 books are visible & counted!
+        if isinstance(raw_books, dict):
+            for bid, raw in raw_books.items():
+                if bid in seen_ids:
+                    continue
+                r_lbl = str(raw.get("root_label") or "3.AGENTIC AI/.BOOKS")
+                rel_d = str(raw.get("rel_dir") or "")
+                clean_title = re.sub(r"\.pdf$", "", str(raw.get("name") or ""), flags=re.I).replace("_", " ").strip()
+                item = {
+                    "id": bid,
+                    "title": clean_title or str(raw.get("name") or "—"),
+                    "author": "—",
+                    "root_label": r_lbl,
+                    "rel_dir": rel_d,
+                    "folder": rel_d or "/",
+                    "drive_dir": _build_drive_dir_display(r_lbl, rel_d),
+                    "subject": raw.get("subject") or "",
+                    "subsection": raw.get("subsection") or "",
+                    "in_sheet": True,
+                    "note_sync_status": "✓ Tracked",
+                    "html_sync_status": "—",
+                    "drive_added_at": str(raw.get("createdTime") or raw.get("modifiedTime") or ""),
+                    "synced_at": ts,
+                }
+                b_subj, b_sub = _infer_book_subject_subsection(item)
+                item["subject"] = b_subj
+                item["subsection"] = b_sub
+                all_books.append(item)
+
+        # Clean 2-line rich summary
+        subj_totals: dict[str, int] = {}
+        for b in all_books:
+            subj_totals[b["subject"]] = subj_totals.get(b["subject"], 0) + 1
+        subj_str = "  ·  ".join(f"{k}: {v}" for k, v in sorted(subj_totals.items()))
         summary = (
-            f"Prev: {prev_cnt}  →  Now: {cnt} PDFs   (+{added} New · -{deleted} Deleted · {renamed} Renamed)\n"
-            f"Last scan: {ts}   ·   Source: {acct} → {label}"
+            f"Prev: {prev_cnt}  →  Now: {len(all_books)} PDFs   ({subj_str})\n"
+            f"Last scan: {ts}   ·   +{added} New · -{deleted} Deleted · {renamed} Renamed"
         )
         return {
-            "summary": summary, "tone": "ok", "recent_added": recent_added,
-            "count": cnt, "prev_count": prev_cnt, "added": added,
+            "summary": summary, "tone": "ok", "recent_added": recent_added, "all_books": all_books,
+            "count": len(all_books), "prev_count": prev_cnt, "added": added,
             "updated_at": ts, "acct": acct, "label": label,
         }
     except Exception:
@@ -1452,17 +1558,17 @@ class WatcherControlApp:
         self.gm_lbl = tk.Label(self.gm_bar, textvariable=self.gm_var, font=("Segoe UI", 9, "bold"), fg="#92400E", bg="#FFFBEB", anchor="w", justify="left")
         self.gm_lbl.pack(side="left", fill="x", expand=True)
         self.gm_jump_target: tuple[str, str] = ("All", "All")
-        self.gm_jump_btn = self._btn(self.gm_bar, "↪ Jump to Subsection", "#D97706", self._jump_to_global_alert, px=10, py=3, font_sz=8)
+        self.gm_jump_btn = self._btn(self.gm_bar, "↪ Jump", "#D97706", self._jump_to_global_alert, px=10, py=3, font_sz=8)
         self.gm_jump_btn.pack(side="right", padx=(10, 0))
-        pdf_card.bind("<Configure>", lambda e, l=self.gm_lbl: l.configure(wraplength=max(220, e.width - 230)), add="+")
+        pdf_card.bind("<Configure>", lambda e, l=self.gm_lbl: l.configure(wraplength=max(220, e.width - 170)), add="+")
 
-        # Polished 2-Layer Cascading Filter Bar (Layer 1: Subject -> Layer 2: Sub-Section)
+        # Polished 2-Layer Cascading Filter Bar (Layer 1: Subject (N) -> Layer 2: Sub-Section (N))
         fbar = tk.Frame(pdf_card, bg="#EEF2FF", padx=12, pady=8, highlightbackground="#A5B4FC", highlightthickness=1)
         fbar.pack(fill="x", padx=(24, 0), pady=(6, 0))
         tk.Label(fbar, text="📂 Subject:", font=("Segoe UI", 9, "bold"), fg="#1E1B4B", bg="#EEF2FF").pack(side="left")
         self.pdf_subj_var = tk.StringVar(value="All")
         self.pdf_subj_cb = ttk.Combobox(
-            fbar, textvariable=self.pdf_subj_var, state="readonly", width=21,
+            fbar, textvariable=self.pdf_subj_var, state="readonly", width=24,
             values=list(SUBJECT_SUBSECTIONS.keys()), font=("Segoe UI", 9),
         )
         self.pdf_subj_cb.pack(side="left", padx=(6, 10))
@@ -1471,7 +1577,7 @@ class WatcherControlApp:
         tk.Label(fbar, text="➜  Sub-Section:", font=("Segoe UI", 9, "bold"), fg="#0F766E", bg="#EEF2FF").pack(side="left")
         self.pdf_subsec_var = tk.StringVar(value="All")
         self.pdf_subsec_cb = ttk.Combobox(
-            fbar, textvariable=self.pdf_subsec_var, state="readonly", width=31,
+            fbar, textvariable=self.pdf_subsec_var, state="readonly", width=34,
             values=["All"], font=("Segoe UI", 9),
         )
         self.pdf_subsec_cb.pack(side="left", padx=(6, 10))
@@ -1484,23 +1590,34 @@ class WatcherControlApp:
             highlightbackground="#C7D2FE", highlightthickness=1,
         ).pack(side="right")
 
-        self._last_pdf_recent_books: list[dict] = []
+        # Domain / Sub-Section Book Count History Strip (shows exact counts per sub-domain!)
+        self.pdf_counts_var = tk.StringVar(value="Loading domain book counts…")
+        self.pdf_counts_lbl = tk.Label(
+            pdf_card, textvariable=self.pdf_counts_var,
+            font=("Segoe UI", 8), fg="#334155", bg="#F8FAFC", padx=10, pady=4,
+            anchor="w", justify="left", highlightbackground="#E2E8F0", highlightthickness=1,
+        )
+        self.pdf_counts_lbl.pack(fill="x", padx=(24, 0), pady=(4, 0))
+        pdf_card.bind("<Configure>", lambda e, l=self.pdf_counts_lbl: l.configure(wraplength=max(260, e.width - 56)), add="+")
 
-        # Sub-table A (inside PDF Book Library Watcher): Newly Added PDF Books
+        self._last_pdf_recent_books: list[dict] = []
+        self._last_pdf_all_books: list[dict] = []
+
+        # Sub-table A (inside PDF Book Library Watcher): Tracked PDF Books
         new_hdr = tk.Frame(pdf_card, bg="#FFFBEB", padx=8, pady=4)
         new_hdr.pack(fill="x", pady=(6, 0), padx=(24, 0))
-        self.pdf_new_hdr_var = tk.StringVar(value="Newly Added PDF Books (Newest Google Drive Upload First — Latest at Top)")
+        self.pdf_new_hdr_var = tk.StringVar(value="Tracked PDF Books (Newest Google Drive Upload First — Latest at Top)")
         tk.Label(new_hdr, textvariable=self.pdf_new_hdr_var, font=("Segoe UI", 9, "bold"), fg="#92400E", bg="#FFFBEB").pack(side="left")
 
         pdf_cols = (
             ("ord", "#", 28, False, "center"),
             ("note_sync", "Note Sync", 112, False, "center"),
-            ("html_sync", "HTML Sync", 122, False, "center"),
-            ("title", "Book Title", 168, True, "w"),
-            ("author", "Author", 115, True, "w"),
-            ("folder", "Folder", 88, False, "w"),
-            ("drive_at", "Added to Drive (12h)", 138, False, "w"),
-            ("synced_at", "Synced At (12h)", 138, False, "w"),
+            ("html_sync", "HTML Sync", 115, False, "center"),
+            ("title", "Book Title", 185, True, "w"),
+            ("author", "Author", 115, False, "w"),
+            ("folder", "Drive Directory (Last 4–5 Levels)", 230, True, "w"),
+            ("drive_at", "Added to Drive (12h)", 132, False, "w"),
+            ("synced_at", "Synced At (12h)", 132, False, "w"),
         )
         _, self.pdf_books_tree = self._make_scrollable_tree(pdf_card, pdf_cols, height=7)
 
