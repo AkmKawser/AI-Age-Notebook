@@ -309,7 +309,7 @@ WATCHER_JOBS: list[dict] = [
             "5. [Script Auto] Append every PDF change event into engine/state/pdf_library_events.jsonl and .agents_live/events.jsonl.",
             "6. [Script Auto] Never auto-delete, rename, or restore any Google Drive PDF (Rule 135 safety lock).",
             "7. [Needs AI] Read inside title/copyright pages of newly added PDFs to extract verified Main Title, Author, Publisher & Pages (Rule 162).",
-            "8. [Needs AI] Append verified new books to the AI Master Sheet 'Source Links' tab in exact Drive upload order (turns ✅ Job badge GREEN).",
+            "8. [Needs AI] Append verified new books to the Artificial Intelligence Index 2027 'Source Links' tab in exact Drive upload order (turns ✅ Job badge GREEN).",
         ],
     },
     {
@@ -1061,7 +1061,7 @@ def query_task_audit(running: dict[str, list[int]], git_info: dict, events: list
             add_inc(
                 "PENDING",
                 PDF_WATCHER_TITLE,
-                f"{len(unsynced_sheet)} newly detected PDF(s) NOT yet added to AI Master Sheet Source Links: {sample_titles}",
+                f"{len(unsynced_sheet)} newly detected PDF(s) NOT yet added to Artificial Intelligence Index 2027 Source Links: {sample_titles}",
                 pts,
             )
         missing_books = sorted(
@@ -1612,7 +1612,7 @@ class WatcherControlApp:
         q_btns.pack(anchor="w")
         tk.Button(
             q_btns,
-            text="📊 AI Master Sheet ↗",
+            text="📊 AI Index 2027 ↗",
             command=lambda: webbrowser.open("https://docs.google.com/spreadsheets/d/1uT0dggweXPYVQ0SkoLJtqhGOrgRGnbVx7dJYEOVa6YM/edit"),
             bg="#EEF2FF", fg="#3730A3", activebackground="#E0E7FF", activeforeground="#1E1B4B",
             font=("Segoe UI", 9, "bold"), relief="flat", padx=10, pady=5, cursor="hand2",

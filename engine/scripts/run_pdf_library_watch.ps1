@@ -113,7 +113,7 @@ function Invoke-OnePdfScan {
   Remove-Item -ErrorAction SilentlyContinue $tmpJson
   Write-WatchLog "[OK] Live scan finished in $([int]$sw.Elapsed.TotalSeconds)s ($($script:out.Count) PDFs)."
 
-  # Auto cross-check tracked books against AI Master Sheet _NoteSourcesDB (Book -> Written Notes + HTML Coverage)
+  # Auto cross-check tracked books against Artificial Intelligence Index 2027 _NoteSourcesDB (Book -> Written Notes + HTML Coverage)
   $tmpXlsx = Join-Path $repo "engine\state\ai_sheet_cov_tmp.xlsx"
   $env:AGY_ACCOUNT = "kawserreading@gmail.com"
   gdrive readonly export 1uT0dggweXPYVQ0SkoLJtqhGOrgRGnbVx7dJYEOVa6YM $tmpXlsx --format xlsx 2>&1 | Out-Null
@@ -122,7 +122,7 @@ function Invoke-OnePdfScan {
     Write-WatchLog $covOut.Trim()
     Remove-Item -ErrorAction SilentlyContinue $tmpXlsx
   } else {
-    Write-WatchLog "[WARN] Could not export AI Master Sheet for coverage check - running --html-only."
+    Write-WatchLog "[WARN] Could not export Artificial Intelligence Index 2027 for coverage check - running --html-only."
     python (Join-Path $repo "engine\scripts\sync_book_note_coverage.py") --html-only | Out-Null
   }
 }

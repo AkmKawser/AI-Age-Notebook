@@ -119,7 +119,7 @@ Each subject has its own configuration in [`engine/subjects/`](engine/subjects/)
 | Subject | Status | Cloud Master Outline & Highlights |
 |---|---|---|
 | **System Design** | **Active** | [System Design — Master Outline & Document Directory](https://docs.google.com/spreadsheets/d/1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0/edit) · Outline tabs (`1. Fundamentals`, `2. HLD`, `4. Projects`), `1,864` star-sorted `GitHub Repos`, `Online Resources`, and flagship **`Science of Backend Engineering`** Interactive HTML Deck |
-| **Artificial Intelligence** | **Active** | [Artificial Intelligence — Master Outline & Document Directory](https://docs.google.com/spreadsheets/d/1uT0dggweXPYVQ0SkoLJtqhGOrgRGnbVx7dJYEOVa6YM/edit) · `109` topics (`28` Agentic AI), **`110+` live-tracked PDFs** (Google Drive `3.AGENTIC AI/.BOOKS`), `_PDF_Extract_Cache/`, and published `0.1` & `0.2` notes + Interactive HTML Decks |
+| **Artificial Intelligence** | **Active** | [Artificial Intelligence Index 2027](https://docs.google.com/spreadsheets/d/1uT0dggweXPYVQ0SkoLJtqhGOrgRGnbVx7dJYEOVa6YM/edit) · `109` topics (`28` Agentic AI), **`110+` live-tracked PDFs** (Google Drive `3.AGENTIC AI/.BOOKS`), `_PDF_Extract_Cache/`, and published `0.1` & `0.2` notes + Interactive HTML Decks |
 | **Coding** | **Configured** | Settings file ready in [`engine/subjects/coding.json`](engine/subjects/coding.json) |
 
 ### 3-Part Source Tracking Architecture (Every Master Sheet)
@@ -206,7 +206,7 @@ powershell -ExecutionPolicy Bypass -File engine\scripts\start_watchers.ps1
 | Capability | What It Does |
 |---|---|
 | **Fixed Split-Pane Layout (`58%` Left / `42%` Right)** | Pixel-locked 2-column grid (verified **`0` clipping/overflow issues** at both `1920×1020` and `1280×760` / 150% DPI) — panels never shift or drift |
-| **2-Stage Verification on Every Card (`🔍 Scan` + `✅ Job`)** | Separates **Step 1 (`🔍 Scan`: did it scan/watch?)** from **Step 2 (`✅ Job`: did it finish its real end-to-end job?)** — e.g., PDF Watcher's `✅ Job` turns **GREEN** only when every newly detected PDF is verified inside AI Master Sheet `Source Links` |
+| **2-Stage Verification on Every Card (`🔍 Scan` + `✅ Job`)** | Separates **Step 1 (`🔍 Scan`: did it scan/watch?)** from **Step 2 (`✅ Job`: did it finish its real end-to-end job?)** — e.g., PDF Watcher's `✅ Job` turns **GREEN** only when every newly detected PDF is verified inside Artificial Intelligence Index 2027 `Source Links` |
 | **Unified Rich Cards (All 9 Watchers)** | Every card has a 3-row header, a wrapped multi-line status bar (zero clipped text), and its own embedded item-by-item detail table with **dedicated vertical + horizontal scrollbars**, **independent mouse-wheel scrolling**, and preserved scroll position across 3s refreshes |
 | **PDF Book Library Tracker (Card #1 — Top Priority)** | Shows **`Prev → Now (+New · -Del · Renamed)`** and a 6-column table (`# · Book Title · Author · Folder · Added to Drive · Synced At`) ordered by exact Google Drive upload time (`createdTime`) with the **newest book highlighted in green at Row `#1`** |
 | **Left & Right `⚡ Force Complete` + `🤖 To Agent`** | Every individual watcher card on the left has its own **`⚡ Force Complete`** button (plus `■ Stop` / `▶ Start`, `🔍 Scan`, `↻`, `📄 Log`). On the right, **`⚡ Force Complete ALL`** clears all pending items in one click, and **`🤖 To Agent`** dispatches AI-only tasks straight to Antigravity's `ConversationService` API + `.agents_live/pending_agent_tasks.jsonl` + Clipboard |

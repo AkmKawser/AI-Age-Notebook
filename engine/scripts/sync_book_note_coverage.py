@@ -177,7 +177,7 @@ def run_coverage(xlsx_path: str) -> dict:
             sec_raw = col_a.lstrip("▸").split("·")[0].strip()
             cur_section = _top_category(sec_raw)
             continue
-        # AI Master Sheet columns after removing AI Pillar: A=Sub-Topic, B=Note Title, C=Slides, D=Note Type, E=Status
+        # Artificial Intelligence Index 2027 columns after removing AI Pillar: A=Sub-Topic, B=Note Title, C=Slides, D=Note Type, E=Status
         status = (vals[4].strip() or vals[5].strip()).lower()
         if status.startswith("written") or status in ("done", "published", "complete", "completed"):
             code = _extract_note_code(col_b)
@@ -324,7 +324,7 @@ def run_html_only() -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Cross-check tracked PDF books against written notes & HTML decks.")
-    ap.add_argument("--xlsx", help="Path to Drive-exported AI Master Sheet .xlsx")
+    ap.add_argument("--xlsx", help="Path to Drive-exported Artificial Intelligence Index 2027 .xlsx")
     ap.add_argument("--html-only", action="store_true", help="Refresh only HTML Sync status from local presentations/*/index.html.")
     args = ap.parse_args()
     if args.html_only or not args.xlsx:

@@ -80,7 +80,7 @@ Every standardized Master Outline Google Sheet separates **source storage**, **n
 | Project | Google Sheet | `Source Links` | `_NoteSourcesDB` | Teal Source Switcher |
 |---|---|---|---|---|
 | **2. Development (System Design)** | `System Design — Master Outline & Document Directory` (`1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`) | ✅ Present | ✅ Present (active) | ✅ Wired on `1. Fundamentals`, `2. HLD`, `4. Projects` (`O:V`) |
-| **3. Artificial Intelligence** | `Artificial Intelligence — Master Outline & Document Directory` (`1uT0dggweXPYVQ0SkoLJtqhGOrgRGnbVx7dJYEOVa6YM`) | ✅ Present *(ready to populate from `3.AGENTIC AI/.BOOKS`)* | ✅ Present *(empty until notes written)* | ✅ Headers present on `1. Core Outline` (`N:U`) |
+| **3. Artificial Intelligence** | `Artificial Intelligence Index 2027` (`1uT0dggweXPYVQ0SkoLJtqhGOrgRGnbVx7dJYEOVa6YM`) | ✅ Present *(ready to populate from `3.AGENTIC AI/.BOOKS`)* | ✅ Present *(empty until notes written)* | ✅ Headers present on `1. Core Outline` (`N:U`) |
 | **1. Coding** | `Coding Index` (`1drcxwTwpe2IF1ylpRRL7zMqYxYcbZ4j2noWoiGbZPCQ`) | ❌ Missing | ❌ Missing | ❌ Missing |
 
 *(Note: **Database** is a topic section inside `2. Development` → `1. Fundamentals`, not a separate Master Outline spreadsheet.)*

@@ -1,6 +1,6 @@
 # Google Sheet Gold Standard (Rule 178)
 
-**Canonical Reference Sheet:** `Artificial Intelligence — Master Outline & Document Directory` (`1uT0dggweXPYVQ0SkoLJtqhGOrgRGnbVx7dJYEOVa6YM`)
+**Canonical Reference Sheet:** `Artificial Intelligence Index 2027` (`1uT0dggweXPYVQ0SkoLJtqhGOrgRGnbVx7dJYEOVa6YM`)
 
 Every new subject Master Sheet created in this repository (e.g., `Coding`, `AI`, or any future domain) **MUST** follow this exact tab structure, column layout, color palette, typography, and formatting standard.
 
